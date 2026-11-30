@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Resident Assist — Plataforma clínica offline-first por especialidades médicas en México. Escalas determinísticas, protocolos, recetas Art. 29-30 RIS y notas NOM-004." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Resident Assist" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Resident Assist — Plataforma Clínica por Especialidades</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ra_v1_theme");
+        var dark = t !== "light";
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        document.documentElement.dataset.initTheme = dark ? "dark" : "light";
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    /* =======================================================
+       Resident Assist v0.1 · Tema Base44 (residentassist.app)
+    ======================================================= */
+    body {
+      --bg: #f6f3ee;
+      --bg-alt: #efeae2;
+      --card: #ffffff;
+      --card-2: #f3efe8;
+      --inset: #f3f0ea;
+      --text: #1b1814;
+      --text-2: #3b352d;
+      --muted: #6f685e;
+      --muted-2: #7c756a;
+      --line: rgba(40, 30, 15, 0.10);
+      --line-2: rgba(40, 30, 15, 0.16);
+      --tint-1: rgba(40, 30, 15, 0.03);
+      --tint-2: rgba(40, 30, 15, 0.06);
+      --tint-3: rgba(40, 30, 15, 0.12);
+      --gold: #b7862c;
+      --gold-2: #d4a74e;
+      --gold-text: #7f5c12;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(183, 134, 44, 0.12);
+      --gold-line: rgba(183, 134, 44, 0.45);
+      --glow: rgba(214, 165, 64, 0.14);
+      --header-bg: rgba(246, 243, 238, 0.88);
+      --modal-bg: #ffffff;
+      --solid-bg: #1b1814;
+      --solid-ink: #ffffff;
+      --ok-bg: rgba(34, 139, 94, 0.10); --ok-line: rgba(34, 139, 94, 0.28); --ok-ink: #1f6b47;
+      --warn-bg: rgba(183, 134, 44, 0.10); --warn-line: rgba(183, 134, 44, 0.34); --warn-ink: #7a540d;
+      --danger-bg: rgba(200, 50, 50, 0.08); --danger-line: rgba(200, 50, 50, 0.32); --danger-ink: #a12a22;
+      --shadow: 0 14px 34px rgba(60, 45, 20, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --gutter: max(16px, calc((100% - 920px) / 2));
+    }
+    body.dark {
+      --bg: #0b0b0c;
+      --bg-alt: #100f10;
+      --card: #141314;
+      --card-2: #1b1a1a;
+      --inset: #0b0a0c;
+      --text: #f3f1ee;
+      --text-2: #d9d4cc;
+      --muted: #9a948c;
+      --muted-2: #8c867e;
+      --line: rgba(255, 255, 255, 0.07);
+      --line-2: rgba(255, 255, 255, 0.13);
+      --tint-1: rgba(255, 255, 255, 0.03);
+      --tint-2: rgba(255, 255, 255, 0.06);
+      --tint-3: rgba(255, 255, 255, 0.14);
+      --gold: #d6a540;
+      --gold-2: #e3b862;
+      --gold-text: #d6a540;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(214, 165, 64, 0.13);
+      --gold-line: rgba(214, 165, 64, 0.45);
+      --glow: rgba(214, 165, 64, 0.11);
+      --header-bg: rgba(11, 11, 12, 0.86);
+      --modal-bg: #121112;
+      --solid-bg: #f3f1ee;
+      --solid-ink: #111111;
+      --ok-bg: rgba(63, 191, 143, 0.09); --ok-line: rgba(63, 191, 143, 0.28); --ok-ink: #9fe3c4;
+      --warn-bg: rgba(214, 165, 64, 0.09); --warn-line: rgba(214, 165, 64, 0.30); --warn-ink: #ecc672;
+      --danger-bg: rgba(229, 72, 77, 0.11); --danger-line: rgba(229, 72, 77, 0.34); --danger-ink: #f2a199;
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 15px/1.48 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(65% 42% at 12% 18%, var(--glow), transparent 72%),
+        radial-gradient(50% 34% at 88% 85%, var(--glow), transparent 72%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .hidden { display: none !important; }
+    .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ic.gold, .gold-text { color: var(--gold-text); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* Header */
+    .app-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
+      backdrop-filter: saturate(160%) blur(18px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px;
+    }
+    .app-header-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark { width: 40px; height: 40px; border-radius: 11px; flex: none; box-shadow: 0 0 0 1px rgba(214,165,64,0.25), 0 6px 16px rgba(0,0,0,0.3); }
+    .brand-copy { min-width: 0; }
+    .domain-lbl { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-header h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .ver-pill { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+    .hbtn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--tint-1); color: var(--text); font-size: 13px; font-weight: 650;
+    }
+    .hbtn-round { width: 40px; padding: 0; }
+    .hbtn:active { transform: scale(0.96); }
+
+    /* Main layout */
+    main { position: relative; z-index: 1; padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
+    .hero { padding: 28px var(--gutter) 20px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em;
+      background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text);
+    }
+    .hero h2 { font-size: clamp(27px, 5vw, 40px); font-weight: 850; letter-spacing: -0.03em; line-height: 1.08; margin: 14px 0 10px; max-width: 18ch; }
+    .hero p { font-size: 15px; color: var(--muted); max-width: 58ch; }
+
+    /* Search & Resume */
+    .search-wrap { position: relative; margin-top: 20px; max-width: 640px; }
+    .search-box {
+      display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px 0 16px;
+      border-radius: 17px; background: var(--card); border: 1px solid var(--line-2); box-shadow: var(--shadow);
+    }
+    .search-box:focus-within { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
+    .search-box input { flex: 1; min-width: 0; border: none; background: transparent; outline: none; font-size: 15.5px; }
+    .search-menu {
+      position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40;
+      background: var(--card); border: 1px solid var(--line-2); border-radius: 16px; padding: 6px; box-shadow: var(--shadow);
+      max-height: 54vh; overflow: auto;
+    }
+    .search-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+      padding: 11px 12px; border-radius: 11px; border: none; background: none; text-align: left; font-size: 14px;
+    }
+    .search-item:hover { background: var(--tint-2); }
+    .search-item small { color: var(--gold-text); font-weight: 700; font-size: 12px; white-space: nowrap; }
+
+    .resume-bar {
+      margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 13px 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--gold-line);
+      background-image: radial-gradient(90% 80% at 95% 50%, var(--gold-soft), transparent 65%);
+    }
+    .resume-bar strong { font-size: 14.5px; }
+    .resume-bar span { display: block; font-size: 12.5px; color: var(--muted); }
+
+    /* Stats strip */
+    .stats-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-top: 18px; }
+    .stat { padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+    .stat b { display: block; font-size: 24px; font-weight: 850; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--gold-text); }
+    .stat span { font-size: 12.5px; color: var(--muted); }
+
+    /* Section & filters */
+    .sec { padding: 18px var(--gutter); }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sec-head h3 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: none; height: 38px; padding: 0 15px; border-radius: 999px;
+      border: 1px solid var(--line-2); background: var(--card); color: var(--text-2); font-size: 13.5px; font-weight: 650;
+    }
+    .pill.active { background: linear-gradient(90deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--gold-ink); }
+
+    /* Specialty Cards */
+    .spec-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; }
+    @media (min-width: 680px) { .spec-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .spec-card {
+      position: relative; display: flex; flex-direction: column; gap: 12px;
+      padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--line);
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .spec-card.is-live { border-color: var(--line-2); }
+    .spec-card.is-live:hover { border-color: var(--gold-line); box-shadow: var(--shadow); transform: translateY(-1px); }
+    .spec-card.is-soon { opacity: 0.78; background: var(--bg-alt); }
+    .sc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .sc-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .sc-ico {
+      width: 48px; height: 48px; border-radius: 14px; flex: none; overflow: hidden;
+      background: var(--tint-2); border: 1px solid var(--line); display: grid; place-items: center; color: var(--gold-text);
+    }
+    .sc-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sc-title { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+    .sc-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .sc-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.45; }
+    .sc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mini-tag { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--tint-1); border: 1px solid var(--line); color: var(--muted); }
+    .sc-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-line); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); }
+    .badge.muted { background: var(--tint-2); color: var(--muted); border: 1px solid var(--line); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 42px; padding: 9px 16px; border-radius: 13px; border: 1px solid transparent;
+      background: var(--card-2); color: var(--text); font-size: 14px; font-weight: 700;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); box-shadow: 0 8px 18px rgba(214,165,64,0.2); }
+    .btn-secondary { background: var(--tint-1); border-color: var(--line-2); color: var(--text); }
+    .btn-danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 11px; }
+    .pin-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--tint-1); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; flex: none;
+    }
+    .pin-btn.pinned { color: var(--gold-text); border-color: var(--gold-line); background: var(--gold-soft); }
+
+    /* Shared Core Info Card */
+    .core-card {
+      padding: 20px; border-radius: 22px; background: var(--card); border: 1px solid var(--line);
+      display: grid; grid-template-columns: minmax(0,1fr); gap: 14px;
+    }
+    @media (min-width: 720px) { .core-card { grid-template-columns: 1.3fr 1fr; align-items: center; } }
+    .core-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; font-size: 13.5px; color: var(--text-2); }
+    .core-list li { display: flex; align-items: center; gap: 8px; }
+    .core-list .ic { width: 16px; height: 16px; color: var(--gold-text); }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,0.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; background: var(--modal-bg); border: 1px solid var(--line-2); border-bottom: none; border-radius: 24px 24px 0 0; padding: 8px 18px calc(24px + env(safe-area-inset-bottom)); }
+    @media (min-width: 900px) { .modal-backdrop { align-items: center; } .modal { border-radius: 24px; border-bottom: 1px solid var(--line-2); max-height: 86vh; } }
+    .modal-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--tint-3); margin: 4px auto 10px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+    .modal-section h4 { font-size: 15px; font-weight: 750; margin-bottom: 8px; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+    .field + .field, .grid-2 + .field, .field + .grid-2 { margin-top: 10px; }
+    .modal input, .modal select {
+      width: 100%; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line-2);
+      background: var(--inset); color: var(--text); font-size: 15px; outline: none;
+    }
+    .modal input:focus, .modal select:focus { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
+    .grid-2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+    .grid-2 > .field + .field { margin-top: 0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .cfg-help { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 4px 0 8px; }
+    .alert { margin-top: 10px; padding: 11px 13px; border-radius: 14px; font-size: 13px; line-height: 1.45; border: 1px solid var(--line); background: var(--tint-1); color: var(--text-2); }
+    .alert:empty { display: none; }
+    .alert.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .alert.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+
+    footer { padding: 10px var(--gutter) 34px; position: relative; z-index: 1; }
+    .foot-card { border-radius: 20px; background: var(--card); border: 1px solid var(--line); padding: 16px; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 200;
+      transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; max-width: calc(100% - 32px);
+      padding: 11px 16px; border-radius: 14px; background: var(--solid-bg); color: var(--solid-ink);
+      font-size: 13.5px; font-weight: 650; text-align: center; box-shadow: 0 12px 28px rgba(0,0,0,0.3); transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="dark">
+  <!-- Sprite SVG -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2-1.5M2 2l20 20"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.9 15.5A2 2 0 0 0 8.5 14l-6.1-1.6a.5.5 0 0 1 0-.9L8.5 9.9A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 .9 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 .9L15.5 14a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-.9 0z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.5l-2.3 8.3L9.2 2.2 6.8 12H2"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="app-header-in">
+      <div class="brand">
+        <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
+        <div class="brand-copy">
+          <span class="domain-lbl" id="header-sub">residentassist.app · Plataforma Clínica</span>
+          <h1>Resident Assist <span class="ver-pill">v0.1 Beta</span></h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hbtn" id="btn-install-pwa" style="display:none">Instalar</button>
+        <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
+        <button type="button" class="hbtn" id="btn-settings"><svg class="ic gold"><use href="#i-settings"/></svg><span>Ajustes</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="tag"><svg class="ic" style="width:14px;height:14px"><use href="#i-shield"/></svg>100 % Offline · LFPDPPP · NOM-004 / NOM-007</span>
+      <h2>Tu copiloto clínico para cada <span class="gold-text">guardia y servicio</span></h2>
+      <p>Elige tu especialidad para abrir su suite completa de escalas determinísticas, protocolos auditados, recetas Art. 29–30 RIS y notas médicas. Tus datos del médico, tema y puente IA se sincronizan en todo <strong>residentassist.app</strong>.</p>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg class="ic" style="color:var(--muted)"><use href="#i-search"/></svg>
+          <input type="text" id="global-search" placeholder="Buscar especialidad, escala o protocolo (ej. Alvarado, Bishop, NEWS2, Gustilo)..." autocomplete="off" />
+          <button type="button" id="btn-search-clear" class="hidden" style="background:none;border:none;color:var(--muted);padding:4px" aria-label="Limpiar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div id="search-menu" class="search-menu hidden"></div>
+      </div>
+
+      <div id="resume-bar" class="resume-bar hidden">
+        <div>
+          <strong id="resume-title">Continuar en tu último servicio</strong>
+          <span id="resume-sub">Abre directo donde te quedaste</span>
+        </div>
+        <a id="resume-link" href="./" class="btn btn-primary btn-sm">Abrir ahora <svg class="ic" style="width:15px;height:15px"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><b id="stat-live">4</b><span>Especialidades activas</span></div>
+        <div class="stat"><b>60+</b><span>Escalas determinísticas</span></div>
+        <div class="stat"><b id="stat-med-ok">Local</b><span>Datos 100 % privados</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-head">
+        <h3>Especialidades y servicios</h3>
+        <div class="pills" id="filter-pills" role="tablist">
+          <button type="button" class="pill active" data-filter="all">Todas</button>
+          <button type="button" class="pill" data-filter="live">Activas (4)</button>
+          <button type="button" class="pill" data-filter="troncal">Troncales Próximas</button>
+          <button type="button" class="pill" data-filter="spec">Otras Especialidades</button>
+        </div>
+      </div>
+      <div class="spec-grid" id="spec-grid"></div>
+    </section>
+
+    <section class="sec">
+      <div class="core-card">
+        <div>
+          <span class="tag" style="margin-bottom:10px">NÚCLEO COMPARTIDO RESIDENT CORE</span>
+          <h3 style="font-size:20px;font-weight:800;letter-spacing:-0.02em">Configura una vez, úsalo en todas tus especialidades</h3>
+          <ul class="core-list">
+            <li><svg class="ic"><use href="#i-check"/></svg><span><strong>Perfil Médico (Art. 29 RIS):</strong> nombre, cédula y domicilio listos para todas tus recetas y notas.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><strong>Puente IA único:</strong> un solo Cloudflare Worker con API Key oculta para todas las especialidades.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><strong>Respaldo cifrado AES-GCM 256:</strong> exporta e importa tu configuración, historial y rol de guardias.</span></li>
+            <li><svg class="ic"><use href="#i-check"/></svg><span><strong>Modo Offline real:</strong> sin internet en quirófano, urgencias o tococirugía todo lo clínico sigue funcionando.</span></li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <button type="button" class="btn btn-primary" id="btn-open-profile"><svg class="ic"><use href="#i-settings"/></svg>Configurar Perfil y Puente IA</button>
+          <button type="button" class="btn btn-secondary" id="btn-open-backup"><svg class="ic gold"><use href="#i-shield"/></svg>Respaldo cifrado AES-GCM</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-card">
+      <strong>Resident Assist · residentassist.app</strong> (Versión Preliminar v0.1)<br/>
+      Herramienta de apoyo clínico para residentes y médicos. No sustituye el juicio clínico ni los protocolos institucionales.<br/>
+      Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en tu dispositivo.
+    </div>
+  </footer>
+
+  <!-- MODAL AJUSTES GLOBALES COMPARTIDOS -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head">
+        <h3 id="cfg-title">Ajustes Globales · Resident Assist</h3>
+        <button type="button" class="hbtn hbtn-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <p class="cfg-help">Al vivir bajo <strong>residentassist.app</strong>, estos datos se comparten automáticamente con TyO, MG, Cirugía, GyO y las especialidades que se integren.</p>
+
+      <div class="modal-section">
+        <h4>Datos del Médico (Art. 29 RIS y Encabezado NOM-004)</h4>
+        <label class="field">Nombre completo<input type="text" id="g-med-nombre" placeholder="Dr(a). Nombre Apellido Apellido" /></label>
+        <div class="grid-2">
+          <label class="field">Título / Grado<input type="text" id="g-med-titulo-prof" placeholder="Médico Cirujano / R1..." /></label>
+          <label class="field">Cédula profesional<input type="text" id="g-med-cedula" placeholder="12345678" /></label>
+        </div>
+        <label class="field">Institución que expide el título<input type="text" id="g-med-titulo" placeholder="Universidad..." /></label>
+        <label class="field">Hospital / Unidad médica<input type="text" id="g-med-unidad" placeholder="Hospital General..." /></label>
+        <label class="field">Domicilio completo<input type="text" id="g-med-domicilio" placeholder="Calle, número, colonia, C.P., ciudad" /></label>
+        <label class="field">Teléfono<input type="text" id="g-med-tel" placeholder="Teléfono" /></label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-med">Guardar perfil en todas las apps</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>Puente IA Multipack (Cloudflare Worker)</h4>
+        <label class="field">URL del Puente (HTTPS)<input type="text" id="g-proxy-url" placeholder="https://tu-worker.workers.dev" /></label>
+        <label class="field">Token de acceso (X-TyO-Token)<input type="password" id="g-proxy-token" placeholder="APP_ACCESS_TOKEN" /></label>
+        <div id="g-proxy-status"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-proxy">Guardar conexión</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-test-proxy">Probar conexión</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-clear-proxy">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="modal-section" id="sec-backup">
+        <h4>Respaldo cifrado global (AES-GCM 256)</h4>
+        <p class="cfg-help">Respalda en un archivo cifrado tus ajustes compartidos, perfil médico, rol de guardias e historial local (sin tokens ni API keys).</p>
+        <div class="grid-2">
+          <label class="field">Contraseña (&ge;8)<input type="password" id="bk-pass" autocomplete="new-password" /></label>
+          <label class="field">Repetir<input type="password" id="bk-pass2" autocomplete="new-password" /></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-bk-export">Descargar respaldo</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer">Restaurar respaldo<input type="file" id="bk-file" accept=".json" style="display:none" /></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const PREFIX = "ra_v1_";
+      const K = (s) => PREFIX + s;
+      const $ = (id) => document.getElementById(id);
+
+      const escapeHtml = (s) => String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      /* ---------- Catálogo Maestro de Especialidades ---------- */
+      const SPECIALTIES = [
+        {
+          id: "tyo",
+          name: "Traumatología y Ortopedia",
+          appName: "TyO Assist",
+          version: "v62",
+          status: "live",
+          group: "live",
+          href: "./apps/tyo/",
+          icon: "./apps/tyo/icon.svg",
+          desc: "Guardia ortopédica completa: compartimental, cadera adulto mayor, infección ósea, Ottawa, cervical, supracondílea, luxaciones, TAD, MESS, Caprini, Gustilo y recetas PDF.",
+          tags: ["Fractura expuesta", "Compartimental", "TAD · MESS", "77 pruebas"],
+          keywords: ["traumatologia", "ortopedia", "gustilo", "tad", "mess", "ottawa", "compartimental", "cadera", "supracondilea", "luxacion", "cervical", "caprini", "fractura"]
+        },
+        {
+          id: "mg",
+          name: "Medicina General",
+          appName: "MG Assist",
+          version: "v1.0",
+          status: "live",
+          group: "live",
+          href: "./apps/mg/",
+          icon: "./apps/mg/icon.svg",
+          desc: "Primer contacto y consulta externa: 16 escalas (NEWS2, qSOFA, CURB-65, HEART, CHA₂DS₂-VASc, HAS-BLED, Centor, FINDRISC, Wells, Glasgow, EVC, Crisis HTA, OMS/Holliday-Segar) y dosis pediátricas.",
+          tags: ["16 escalas", "Schwartz ped.", "Art. 29-30 RIS", "32 pruebas"],
+          keywords: ["medicina general", "news2", "curb65", "qsofa", "heart", "centor", "findrisc", "wells", "glasgow", "evc", "cincinnati", "crisis hta", "ivu", "faringoamigdalitis", "schwartz"]
+        },
+        {
+          id: "cx",
+          name: "Cirugía General",
+          appName: "Cx Assist",
+          version: "v1.0",
+          status: "live",
+          group: "live",
+          href: "./apps/cx/",
+          icon: "./apps/cx/icon.svg",
+          desc: "Piso y urgencias quirúrgicas: Alvarado, Tokio TG18 (colecistitis/colangitis), BISAP, Hinchey, Child-Pugh/MELD-Na, Blatchford, Bologna, ATLS, Parkland, Clavien-Dindo y notas Preop/Postqx 8.8.",
+          tags: ["16 escalas", "Preop 8.5 / Postqx 8.8", "ERAS · ATLS", "36 pruebas"],
+          keywords: ["cirugia general", "alvarado", "apendicitis", "tokio", "tg18", "colecistitis", "colangitis", "bisap", "pancreatitis", "hinchey", "diverticulitis", "meld", "child", "blatchford", "parkland", "clavien", "atls", "bologna"]
+        },
+        {
+          id: "gyo",
+          name: "Ginecología y Obstetricia",
+          appName: "GyO Assist",
+          version: "v1.0",
+          status: "live",
+          group: "live",
+          href: "./apps/gyo/",
+          icon: "./apps/gyo/icon.svg",
+          desc: "Tococirugía, prenatal y ginecología: SDG/FPP (Naegele/USG), Bishop, Preeclampsia/HELLP/Zuspan, Código Mater (HPP), Parto Pretérmino, RPM, RCTG, CTOG 75 g, Apgar/Silverman y candados por trimestre.",
+          tags: ["16 escalas", "Código Mater", "Candado 3T", "38 pruebas"],
+          keywords: ["ginecologia", "obstetricia", "tococirugia", "sdg", "fpp", "naegele", "bishop", "preeclampsia", "hellp", "eclampsia", "codigo mater", "hpp", "parto pretermino", "rpm", "rctg", "apgar", "silverman", "ctog", "ectopico", "rmi"]
+        },
+        {
+          id: "mi",
+          name: "Medicina Interna",
+          appName: "MI Assist",
+          version: "Próximo",
+          status: "soon",
+          group: "troncal",
+          desc: "Motor metabólico y piso hospitalario: gasometría completa (Anion Gap, Winter, Δ/Δ), reposición de Na⁺/K⁺/Ca²⁺, CAD/EHH, esquemas de insulina basal-bolo y SOFA.",
+          tags: ["Gasometría", "Electrolitos", "CAD / Insulina", "Nivel 1"],
+          keywords: ["medicina interna", "gasometria", "anion gap", "winter", "sodio", "potasio", "insulina", "cetoacidosis", "sofa"]
+        },
+        {
+          id: "pedi",
+          name: "Pediatría",
+          appName: "Pedi Assist",
+          version: "Próximo",
+          status: "soon",
+          group: "troncal",
+          desc: "Conversor exacto mg/kg/dosis → mL por presentación comercial con tope adulto, líquidos y déficit, signos vitales por edad, Westley, Wood-Downes y vacunación.",
+          tags: ["mg/kg → mL", "Signos por edad", "Crup / Asma", "Nivel 1"],
+          keywords: ["pediatria", "dosis", "jarabe", "suspension", "westley", "wood downes", "neonatologia"]
+        },
+        {
+          id: "urg",
+          name: "Urgencias Médico-Quirúrgicas",
+          appName: "Urg Assist",
+          version: "Próximo",
+          status: "soon",
+          group: "troncal",
+          desc: "Bombas de infusión y vasoactivos (mcg/kg/min ↔ mL/h), secuencia rápida de intubación (SRI), ACLS/PALS, toxicología/antídotos y triage.",
+          tags: ["Infusiones mL/h", "SRI / Vía aérea", "ACLS · Tox", "Nivel 1"],
+          keywords: ["urgencias", "sri", "intubacion", "vasopresores", "infusiones", "acls", "toxicologia"]
+        },
+        {
+          id: "anest",
+          name: "Anestesiología",
+          appName: "Anest Assist",
+          version: "Próximo",
+          status: "soon",
+          group: "troncal",
+          desc: "Valoración preanestésica NOM-006 (Mallampati, Apfel, STOP-BANG), dosis por peso real/ideal/ajustado y dosis tóxicas máximas de anestésicos locales.",
+          tags: ["NOM-006", "3 Pesos", "Anestésicos locales", "Nivel 1"],
+          keywords: ["anestesiologia", "mallampati", "apfel", "stop bang", "anestesicos locales", "nom 006"]
+        },
+        {
+          id: "psiq",
+          name: "Psiquiatría",
+          appName: "Psiq Assist",
+          version: "Roadmap",
+          status: "soon",
+          group: "spec",
+          desc: "PHQ-9, GAD-7, SAD PERSONS, CIWA-Ar, COWS, YMRS, Mini-Mental, interacciones psicofarmacológicas y recetas controladas Grupo II/III.",
+          tags: ["PHQ-9 · GAD-7", "CIWA-Ar · COWS", "Nivel 2"],
+          keywords: ["psiquiatria", "phq9", "gad7", "ciwa", "depresion", "ansiedad"]
+        },
+        {
+          id: "geri",
+          name: "Geriatría",
+          appName: "Geri Assist",
+          version: "Roadmap",
+          status: "soon",
+          group: "spec",
+          desc: "Valoración geriátrica integral: Barthel, Lawton-Brody, Katz, 4AT/CAM, Frail, MNA y criterios de Beers / STOPP-START para deprescripción.",
+          tags: ["Barthel · Katz", "Beers / STOPP", "Nivel 2"],
+          keywords: ["geriatria", "barthel", "katz", "beers", "fragilidad", "delirium"]
+        },
+        {
+          id: "uci",
+          name: "Medicina Crítica (UCI)",
+          appName: "UCI Assist",
+          version: "Roadmap",
+          status: "soon",
+          group: "spec",
+          desc: "Ventilación mecánica protectora (PBW, driving pressure, PaO₂/FiO₂), APACHE II, SOFA diario, RASS/CPOT y perfusiones críticas.",
+          tags: ["Ventilación PBW", "APACHE II · SOFA", "Nivel 2"],
+          keywords: ["uci", "terapia intensiva", "ventilacion", "apache", "rass"]
+        },
+        {
+          id: "oftalmo",
+          name: "Oftalmología & ORL & Derma",
+          appName: "Especialidades de Consulta",
+          version: "Roadmap",
+          status: "soon",
+          group: "spec",
+          desc: "Módulos futuros enchufables para Oftalmología (OTS/glaucoma), ORL (HINTS/epistaxis), Dermatología (FTU/PASI/SCORTEN) e Imagenología (RADS).",
+          tags: ["Oftalmo · ORL", "Derma · Radio", "Fase 2"],
+          keywords: ["oftalmologia", "orl", "dermatologia", "imagenologia", "radiologia", "birads"]
+        }
+      ];
+
+      /* ---------- Tema ---------- */
+      function applyTheme(dark) {
+        document.body.classList.toggle("dark", dark);
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        $("meta-theme-color").setAttribute("content", dark ? "#0b0b0c" : "#f6f3ee");
+        $("btn-theme").innerHTML = '<svg class="ic"><use href="#i-' + (dark ? "sun" : "moon") + '"/></svg>';
+        try {
+          localStorage.setItem(K("theme"), dark ? "dark" : "light");
+          localStorage.setItem("tyo_theme_v2", dark ? "dark" : "light");
+          localStorage.setItem("tyo_dark", dark ? "1" : "0");
+        } catch {}
+      }
+      $("btn-theme").addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
+
+      /* ---------- Favoritos y Última App ---------- */
+      function getFavs() {
+        try { return JSON.parse(localStorage.getItem(K("fav_specs")) || "[]"); } catch { return []; }
+      }
+      function toggleFav(id) {
+        const favs = new Set(getFavs());
+        if (favs.has(id)) favs.delete(id); else favs.add(id);
+        try { localStorage.setItem(K("fav_specs"), JSON.stringify([...favs])); } catch {}
+        renderGrid();
+      }
+      function rememberLaunch(id) {
+        try { localStorage.setItem(K("last_app"), id); } catch {}
+      }
+
+      function renderResume() {
+        const lastId = localStorage.getItem(K("last_app"));
+        const sp = SPECIALTIES.find((s) => s.id === lastId && s.status === "live");
+        const bar = $("resume-bar");
+        if (!sp) { bar.classList.add("hidden"); return; }
+        $("resume-title").textContent = "Continuar en " + sp.appName + " (" + sp.name + ")";
+        $("resume-sub").textContent = "Último módulo utilizado en este dispositivo";
+        $("resume-link").setAttribute("href", sp.href);
+        bar.classList.remove("hidden");
+      }
+
+      /* ---------- Render de tarjetas ---------- */
+      let activeFilter = "all";
+      function renderGrid() {
+        const favs = new Set(getFavs());
+        const list = SPECIALTIES.filter((s) => {
+          if (activeFilter === "live") return s.status === "live";
+          if (activeFilter === "troncal") return s.group === "troncal";
+          if (activeFilter === "spec") return s.group === "spec";
+          return true;
+        }).sort((a, b) => {
+          const fa = favs.has(a.id) ? 0 : 1, fb = favs.has(b.id) ? 0 : 1;
+          if (fa !== fb) return fa - fb;
+          if (a.status !== b.status) return a.status === "live" ? -1 : 1;
+          return 0;
+        });
+
+        $("spec-grid").innerHTML = list.map((s) => {
+          const live = s.status === "live";
+          const pinned = favs.has(s.id);
+          const icoHtml = s.icon
+            ? '<img src="' + s.icon + '" alt="' + escapeHtml(s.appName) + '" />'
+            : '<svg class="ic" style="width:22px;height:22px"><use href="#i-activity"/></svg>';
+          const actionHtml = live
+            ? '<a class="btn btn-primary btn-sm" href="' + s.href + '" data-launch="' + s.id + '">Abrir ' + escapeHtml(s.appName) + ' <svg class="ic" style="width:15px;height:15px"><use href="#i-arrow"/></svg></a>'
+            : '<span class="badge muted"><svg class="ic" style="width:13px;height:13px"><use href="#i-clock"/></svg>' + escapeHtml(s.version) + '</span>';
+          return '<article class="spec-card ' + (live ? "is-live" : "is-soon") + '">' +
+            '<div class="sc-top">' +
+              '<div class="sc-brand">' +
+                '<div class="sc-ico">' + icoHtml + '</div>' +
+                '<div><div class="sc-title">' + escapeHtml(s.name) + '</div><div class="sc-sub">' + escapeHtml(s.appName) + ' · ' + escapeHtml(s.version) + '</div></div>' +
+              '</div>' +
+              (live ? '<button type="button" class="pin-btn' + (pinned ? " pinned" : "") + '" data-pin="' + s.id + '" title="Fijar especialidad" aria-label="Fijar especialidad"><svg class="ic" style="width:16px;height:16px"><use href="#i-star"/></svg></button>' : '') +
+            '</div>' +
+            '<p class="sc-desc">' + escapeHtml(s.desc) + '</p>' +
+            '<div class="sc-tags">' + s.tags.map((t) => '<span class="mini-tag">' + escapeHtml(t) + '</span>').join("") + '</div>' +
+            '<div class="sc-foot">' +
+              (live ? '<span class="badge ok">Activa · Offline</span>' : '<span class="badge warn">En roadmap</span>') +
+              actionHtml +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      $("spec-grid").addEventListener("click", (e) => {
+        const pin = e.target.closest("[data-pin]");
+        if (pin) { toggleFav(pin.dataset.pin); showToast("Especialidad fijada/desfijada."); return; }
+        const launch = e.target.closest("[data-launch]");
+        if (launch) rememberLaunch(launch.dataset.launch);
+      });
+
+      $("filter-pills").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-filter]"); if (!b) return;
+        activeFilter = b.dataset.filter;
+        $("filter-pills").querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === b));
+        renderGrid();
+      });
+
+      /* ---------- Buscador global ---------- */
+      $("global-search").addEventListener("input", () => {
+        const q = $("global-search").value.toLowerCase().trim();
+        $("btn-search-clear").classList.toggle("hidden", !q);
+        const menu = $("search-menu");
+        if (!q) { menu.classList.add("hidden"); return; }
+        const hits = SPECIALTIES.filter((s) =>
+          s.name.toLowerCase().includes(q) ||
+          s.appName.toLowerCase().includes(q) ||
+          s.desc.toLowerCase().includes(q) ||
+          s.keywords.some((k) => k.includes(q))
+        );
+        menu.innerHTML = hits.map((s) =>
+          s.status === "live"
+            ? '<a class="search-item" href="' + s.href + '" data-launch="' + s.id + '"><span><strong>' + escapeHtml(s.appName) + '</strong> — ' + escapeHtml(s.name) + '</span><small>Abrir →</small></a>'
+            : '<div class="search-item" style="opacity:0.7"><span><strong>' + escapeHtml(s.appName) + '</strong> — ' + escapeHtml(s.name) + '</span><small>Próximo</small></div>'
+        ).join("") || '<div style="padding:10px;color:var(--muted);font-size:13px">Sin coincidencias.</div>';
+        menu.classList.remove("hidden");
+      });
+      $("search-menu").addEventListener("click", (e) => {
+        const a = e.target.closest("[data-launch]");
+        if (a) rememberLaunch(a.dataset.launch);
+      });
+      $("btn-search-clear").addEventListener("click", () => {
+        $("global-search").value = ""; $("search-menu").classList.add("hidden"); $("btn-search-clear").classList.add("hidden");
+      });
+
+      /* ---------- Ajustes Globales (Sincroniza ra_v1_* y tyo_*) ---------- */
+      const MED_SYNC = [
+        ["g-med-nombre", "med_nombre", "tyo_medico"],
+        ["g-med-titulo-prof", "med_titulo_prof", "tyo_titulo_prof"],
+        ["g-med-cedula", "med_cedula", "tyo_cedula"],
+        ["g-med-titulo", "med_titulo", "tyo_titulo_inst"],
+        ["g-med-unidad", "med_unidad", "tyo_unidad"],
+        ["g-med-domicilio", "med_domicilio", "tyo_domicilio"],
+        ["g-med-tel", "med_tel", "tyo_telefono"]
+      ];
+
+      function openSettings(scrollToBackup) {
+        MED_SYNC.forEach(([id, raKey, tyoKey]) => {
+          $(id).value = localStorage.getItem(K(raKey)) || localStorage.getItem(tyoKey) || "";
+        });
+        $("g-proxy-url").value = localStorage.getItem(K("proxy_url")) || localStorage.getItem("tyo_proxy_url") || "";
+        $("g-proxy-token").value = localStorage.getItem(K("proxy_token")) || localStorage.getItem("tyo_proxy_token") || "";
+        $("g-proxy-status").innerHTML = "";
+        $("modal-settings").classList.add("open");
+        if (scrollToBackup) setTimeout(() => $("sec-backup").scrollIntoView({ behavior: "smooth" }), 120);
+      }
+
+      $("btn-settings").addEventListener("click", () => openSettings(false));
+      $("btn-open-profile").addEventListener("click", () => openSettings(false));
+      $("btn-open-backup").addEventListener("click", () => openSettings(true));
+      $("btn-close-settings").addEventListener("click", () => $("modal-settings").classList.remove("open"));
+      $("modal-settings").addEventListener("click", (e) => { if (e.target === $("modal-settings")) $("modal-settings").classList.remove("open"); });
+
+      function updateProfileStat() {
+        const nom = (localStorage.getItem(K("med_nombre")) || localStorage.getItem("tyo_medico") || "").trim();
+        $("stat-med-ok").textContent = nom ? "Listo" : "Local";
+      }
+
+      $("btn-save-med").addEventListener("click", () => {
+        MED_SYNC.forEach(([id, raKey, tyoKey]) => {
+          const val = $(id).value.trim();
+          try { localStorage.setItem(K(raKey), val); localStorage.setItem(tyoKey, val); } catch {}
+        });
+        updateProfileStat();
+        showToast("Perfil médico guardado y sincronizado con todas las apps.");
+      });
+
+      $("btn-save-proxy").addEventListener("click", () => {
+        const url = $("g-proxy-url").value.trim().replace(/\/+$/, "");
+        const tok = $("g-proxy-token").value.trim();
+        if (url && !/^https:\/\//i.test(url) && !/^http:\/\/(localhost|127\.0\.0\.1)/i.test(url)) {
+          $("g-proxy-status").innerHTML = '<div class="alert danger">La URL del puente debe iniciar con https://</div>';
+          return;
+        }
+        try {
+          localStorage.setItem(K("conn_mode"), "proxy");
+          localStorage.setItem(K("proxy_url"), url);
+          localStorage.setItem(K("proxy_token"), tok);
+          localStorage.setItem("tyo_conn_mode", "proxy");
+          localStorage.setItem("tyo_proxy_url", url);
+          localStorage.setItem("tyo_proxy_token", tok);
+        } catch {}
+        showToast("Puente IA guardado para toda la plataforma.");
+      });
+
+      $("btn-clear-proxy").addEventListener("click", () => {
+        [K("proxy_url"), K("proxy_token"), "tyo_proxy_url", "tyo_proxy_token"].forEach((k) => localStorage.removeItem(k));
+        $("g-proxy-url").value = ""; $("g-proxy-token").value = ""; $("g-proxy-status").innerHTML = "";
+        showToast("Credenciales eliminadas.");
+      });
+
+      $("btn-test-proxy").addEventListener("click", async () => {
+        const url = $("g-proxy-url").value.trim().replace(/\/+$/, "");
+        if (!url) { $("g-proxy-status").innerHTML = '<div class="alert danger">Ingresa la URL HTTPS del Worker.</div>'; return; }
+        const tok = $("g-proxy-token").value.trim();
+        $("g-proxy-status").innerHTML = '<div class="alert">Probando conexión...</div>';
+        try {
+          const r = await fetch(url, { method: "GET", headers: tok ? { "X-TyO-Token": tok } : {} });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.ok) throw new Error(d.error || "HTTP " + r.status);
+          $("g-proxy-status").innerHTML = '<div class="alert ok"><strong>✅ Puente activo:</strong> ' + escapeHtml(d.provider || "IA") + " · especialidades: " + escapeHtml((d.specialties || []).join(", ")) + "</div>";
+        } catch (e) {
+          $("g-proxy-status").innerHTML = '<div class="alert danger">Error: ' + escapeHtml(e.message) + "</div>";
+        }
+      });
+
+      /* ---------- Respaldo cifrado global AES-GCM 256 ---------- */
+      async function deriveKey(pass, salt) {
+        const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 120000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      }
+      $("btn-bk-export").addEventListener("click", async () => {
+        const p1 = $("bk-pass").value, p2 = $("bk-pass2").value;
+        if (p1.length < 8 || p1 !== p2) { showToast("Contraseña mínima de 8 caracteres y coincidente."); return; }
+        const data = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.startsWith(PREFIX) || k.startsWith("tyo_")) && !k.includes("token") && !k.includes("apikey")) {
+            data[k] = localStorage.getItem(k);
+          }
+        }
+        const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveKey(p1, salt);
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify({ app: "resident-assist", schemaVersion: 1, exportedAt: new Date().toISOString(), data })));
+        const b64 = (a) => btoa(String.fromCharCode(...new Uint8Array(a)));
+        const out = JSON.stringify({ app: "resident-assist-backup", v: 1, salt: b64(salt), iv: b64(iv), ct: b64(ct) }, null, 2);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([out], { type: "application/json" }));
+        const d = new Date();
+        const ymd = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        a.download = "resident-assist-respaldo-" + ymd + ".json";
+        a.click();
+        showToast("Respaldo global cifrado descargado.");
+      });
+      $("bk-file").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
+        const pass = $("bk-pass").value;
+        if (pass.length < 8) { showToast("Escribe la contraseña del respaldo arriba."); return; }
+        try {
+          const parsed = JSON.parse(await file.text());
+          const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+          const key = await deriveKey(pass, unb64(parsed.salt));
+          const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(parsed.iv) }, key, unb64(parsed.ct));
+          const payload = JSON.parse(new TextDecoder().decode(pt));
+          Object.entries(payload.data || {}).forEach(([k, v]) => {
+            if (k.startsWith(PREFIX) || k.startsWith("tyo_")) localStorage.setItem(k, v);
+          });
+          renderGrid(); renderResume(); updateProfileStat();
+          showToast("Respaldo global restaurado.");
+        } catch { showToast("Contraseña incorrecta o archivo inválido."); }
+      });
+
+      /* ---------- PWA Install & SW ---------- */
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault(); deferredPrompt = e;
+        $("btn-install-pwa").style.display = "inline-flex";
+      });
+      $("btn-install-pwa").addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt(); await deferredPrompt.userChoice;
+        deferredPrompt = null; $("btn-install-pwa").style.display = "none";
+      });
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      /* ---------- Init ---------- */
+      applyTheme(document.documentElement.dataset.initTheme !== "light");
+      renderGrid();
+      renderResume();
+      updateProfileStat();
+    })();
+  </script>
+</body>
+</html>
