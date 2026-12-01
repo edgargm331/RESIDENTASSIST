@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Psiq Assist">
+  <defs>
+    <linearGradient id="psiqBg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#221e17"/>
+      <stop offset="55%" stop-color="#141314"/>
+      <stop offset="100%" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <radialGradient id="psiqGlow" cx="0.5" cy="0.38" r="0.58">
+      <stop offset="0%" stop-color="#d6a540" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d6a540" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="psiqGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#edd084"/>
+      <stop offset="50%" stop-color="#d6a540"/>
+      <stop offset="100%" stop-color="#a87c24"/>
+    </linearGradient>
+    <linearGradient id="psiqIvory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4ee"/>
+      <stop offset="100%" stop-color="#d9d1c2"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#psiqBg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#psiqGlow)"/>
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="url(#psiqGold)" stroke-opacity="0.28" stroke-width="2.5"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#psiqGold)" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="10 10"/>
+  <path d="M236 140 C192 140 162 166 156 202 C134 214 126 244 136 272 C130 302 148 336 180 346 C196 364 222 368 236 356 Z" fill="none" stroke="url(#psiqIvory)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276 140 C320 140 350 166 356 202 C378 214 386 244 376 272 C382 302 364 336 332 346 C316 364 290 368 276 356 Z" fill="none" stroke="url(#psiqIvory)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M174 212 C192 212 204 224 204 240 C204 256 190 268 172 268" fill="none" stroke="url(#psiqIvory)" stroke-opacity="0.58" stroke-width="8" stroke-linecap="round"/>
+  <path d="M188 308 C202 298 216 300 224 312" fill="none" stroke="url(#psiqIvory)" stroke-opacity="0.58" stroke-width="8" stroke-linecap="round"/>
+  <path d="M338 212 C320 212 308 224 308 240 C308 256 322 268 340 268" fill="none" stroke="url(#psiqIvory)" stroke-opacity="0.58" stroke-width="8" stroke-linecap="round"/>
+  <path d="M324 308 C310 298 296 300 288 312" fill="none" stroke="url(#psiqIvory)" stroke-opacity="0.58" stroke-width="8" stroke-linecap="round"/>
+  <line x1="256" y1="108" x2="256" y2="404" stroke="url(#psiqGold)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M176 170 C176 238 212 276 256 276 C300 276 336 238 336 170" fill="none" stroke="url(#psiqGold)" stroke-width="14" stroke-linecap="round"/>
+  <line x1="216" y1="404" x2="296" y2="404" stroke="url(#psiqGold)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="256" cy="108" r="14" fill="url(#psiqGold)"/>
+  <circle cx="176" cy="170" r="11" fill="url(#psiqGold)"/>
+  <circle cx="336" cy="170" r="11" fill="url(#psiqGold)"/>
+  <circle cx="256" cy="276" r="13" fill="#0b0b0c" stroke="url(#psiqGold)" stroke-width="7"/>
+</svg>

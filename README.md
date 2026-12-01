@@ -1,50 +1,61 @@
-# Resident Assist (`residentassist.app`) — Versión Preliminar v0.1
+# Resident Assist (`residentassist.app`) — v0.2
 
-Plataforma clínica progresiva (PWA) offline-first para residentes y médicos en México. Esta versión preliminar integra las **4 especialidades ya desarrolladas** bajo un mismo dominio (`residentassist.app`) compartiendo almacenamiento local (`ra_v1_*`), perfil médico, configuración del Puente IA y estética Base44.
+Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
-## Estructura del repositorio
+## Qué hay en este repo
+
 ```text
-├── CNAME              # Dominio personalizado: residentassist.app
-├── .nojekyll          # Permite servir archivos estáticos sin procesamiento Jekyll
-├── index.html         # Hub principal de Resident Assist (selector, búsqueda global y ajustes compartidos)
-├── manifest.json      # Manifiesto PWA instalable
-├── sw.js              # Service Worker Offline-First del Hub
-├── icon.svg           # Ícono oficial de Resident Assist
-├── 404.html           # Redirección limpia a la raíz
-├── worker.js          # Puente único de Cloudflare Workers (multipack IA)
+├── CNAME              residentassist.app
+├── .nojekyll          GitHub Pages sirve los archivos tal cual
+├── index.html         Hub: selector, buscador, perfil del médico, puente IA y respaldo global
+├── manifest.json · sw.js · icon.svg · img/tyo.svg
+├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── tyo/           # Traumatología y Ortopedia (TyO Assist v62)
-    ├── mg/            # Medicina General (MG Assist v1.0)
-    ├── cx/            # Cirugía General (Cx Assist v1.0)
-    └── gyo/           # Ginecología y Obstetricia (GyO Assist v1.0)
+    ├── mg/    MG Assist v1.1    (34 pruebas)
+    ├── cx/    Cx Assist v1.1    (38 pruebas)
+    ├── gyo/   GyO Assist v1.1   (40 pruebas)
+    ├── mi/    MI Assist v1.1    (42 pruebas)
+    ├── pedi/  Pedi Assist v1.1  (44 pruebas)
+    └── psiq/  Psiq Assist v1.1  (41 pruebas)
 ```
 
-## Cómo publicarlo en GitHub Pages con `residentassist.app`
+TyO Assist (v65), Urg Assist y Anest Assist siguen en su propia dirección (`*.workers.dev`); el Hub las abre ahí con la etiqueta «dirección propia» hasta mudarlas a `apps/<id>/`.
 
-### Paso 1 — Subir a GitHub
-1. Crea un repositorio nuevo en GitHub (por ejemplo `resident-assist`).
-2. Descomprime este ZIP y sube todo el contenido a la rama `main` (asegúrate de que `index.html`, `CNAME` y la carpeta `apps/` queden en la raíz del repositorio).
+**El puente de IA no vive aquí.** Es el Worker del repo `tyoassist-v29` (puente v32 multipack). Este repo nunca lleva `worker.js`, `wrangler.toml`, `index.js` del puente ni `package.json`.
 
-### Paso 2 — Activar GitHub Pages
-1. En tu repositorio ve a **Settings → Pages**.
-2. En **Build and deployment → Source**, elige **Deploy from a branch** → rama `main` → carpeta `/ (root)` → **Save**.
-3. GitHub leerá automáticamente el archivo `CNAME` con `residentassist.app`.
+## Datos en el teléfono (`localStorage`)
 
-### Paso 3 — Configurar DNS donde compraste `residentassist.app`
-Agrega estos registros DNS en tu registrador (Namecheap, Cloudflare, GoDaddy, Porkbun, etc.):
+Todas las apps de `apps/` comparten origen, así que comparten lo que es del médico y separan lo clínico:
 
-| Tipo | Host / Nombre | Valor |
-|---|---|---|
-| `A` | `@` | `185.199.108.153` |
-| `A` | `@` | `185.199.109.153` |
-| `A` | `@` | `185.199.110.153` |
-| `A` | `@` | `185.199.111.153` |
-| `CNAME` | `www` | `edgargm331.github.io` *(tu usuario de GitHub)* |
+| Compartido (`ra_v1_…`) | Propio de cada app (`ra_v1_<app>_…`) |
+|---|---|
+| `theme`, `med_*` (datos del médico, RIS art. 29), `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`, `rol`, `hist_ttl` | `fichas`, `active_ficha`, `history`, `modules` (p. ej. `ra_v1_gyo_fichas`) |
 
-Cuando el DNS propague (5–30 min), regresa a **Settings → Pages** y marca **Enforce HTTPS**.
+- Los pacientes no se comparten entre apps porque cada una guarda campos distintos (GyO: SDG, FUM, G-P-C-A; Pedi: edad en meses o años).
+- El rol se comparte entre todas, aunque Psiq lo guarde con otros nombres de campo (`cada`/`inicio` ⇄ `pattern`/`anchor`).
+- Fuera de `apps/` (por ejemplo en `*.workers.dev`), cada app v1.1 copia una sola vez sus datos v1.0 (`ra_v1_fichas`…) a sus claves propias.
+- TyO conserva sus claves `tyo_` para siempre. El Hub ya escribe el perfil y el puente también en `tyo_*`, para cuando TyO se mude aquí.
 
-> **Alternativa Cloudflare Pages:** Si prefieres Cloudflare Pages, conecta el mismo repositorio de GitHub sin comando de build (directorio raíz `.`) y vincula `residentassist.app` desde **Custom domains**.
+## Respaldo cifrado
 
-## Cómo agregar la siguiente especialidad (MI, Pediatría, Urgencias, Anestesia...)
-1. Coloca su carpeta en `apps/<slug>/` (por ejemplo `apps/mi/`).
-2. En el `index.html` raíz, cambia `status: "soon"` a `status: "active"` y agrega `href: "./apps/mi/"` dentro del arreglo `SPECIALTIES`.
+- AES-GCM 256 con PBKDF2-SHA256 de **600,000 iteraciones** (antes 120,000). Los respaldos viejos se siguen pudiendo recuperar.
+- El respaldo de cada app incluye lo compartido y lo suyo, y al recuperarlo no toca a las demás.
+- El respaldo del Hub incluye todo (`ra_v1_*` y `tyo_*`). Ninguno lleva tokens ni claves de API.
+- Psiq usa su propio formato de respaldo: se crea y se recupera dentro de Psiq.
+
+## Publicar
+
+GitHub Pages ya está activo con `residentassist.app`. Para actualizar:
+
+1. **Borra del repo** `worker.js` y `download`.
+2. **Sube** el contenido de este paquete a la raíz de `main`, con la carpeta `apps/` completa (*Add file → Upload files* acepta carpetas desde la computadora).
+3. Espera 1–2 minutos y abre `https://residentassist.app/apps/mg/` para confirmar.
+4. Sube el puente v32 al repo `tyoassist-v29`. Su `wrangler.toml` ya autoriza `https://residentassist.app`. En el Hub → Ajustes, pon la URL y el token del puente una sola vez: las 6 apps los toman de ahí.
+
+## Agregar o mudar una especialidad
+
+1. Copia su carpeta a `apps/<id>/` (`index.html`, `sw.js`, `manifest.json`, `icon.svg`).
+2. Sus datos clínicos van con prefijo propio (`ra_v1_<id>_…`); lo compartido, con los nombres de la tabla de arriba.
+3. Su `sw.js` solo borra cachés que empiecen con su propio nombre (`<id>-assist-`).
+4. En `index.html` del Hub, en `SPECIALTIES`, pon `status: "live"` y `href: "./apps/<id>/"`.
+5. Cambiar de dirección no lleva los datos: primero un respaldo cifrado en la dirección vieja y luego se recupera en la nueva.

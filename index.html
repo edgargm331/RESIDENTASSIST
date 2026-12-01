@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Resident Assist v0.1 · Tema Base44 (residentassist.app)
+       Resident Assist v0.2 · Tema Base44 (residentassist.app)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -313,7 +313,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Plataforma Clínica</span>
-          <h1>Resident Assist <span class="ver-pill">v0.1 Beta</span></h1>
+          <h1>Resident Assist <span class="ver-pill">v0.2 Beta</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -348,7 +348,7 @@
       </div>
 
       <div class="stats-row">
-        <div class="stat"><b id="stat-live">4</b><span>Especialidades activas</span></div>
+        <div class="stat"><b id="stat-live">9</b><span>Especialidades activas</span></div>
         <div class="stat"><b>60+</b><span>Escalas determinísticas</span></div>
         <div class="stat"><b id="stat-med-ok">Local</b><span>Datos 100 % privados</span></div>
       </div>
@@ -359,7 +359,7 @@
         <h3>Especialidades y servicios</h3>
         <div class="pills" id="filter-pills" role="tablist">
           <button type="button" class="pill active" data-filter="all">Todas</button>
-          <button type="button" class="pill" data-filter="live">Activas (4)</button>
+          <button type="button" class="pill" data-filter="live" id="pill-live">Activas (9)</button>
           <button type="button" class="pill" data-filter="troncal">Troncales Próximas</button>
           <button type="button" class="pill" data-filter="spec">Otras Especialidades</button>
         </div>
@@ -389,7 +389,7 @@
 
   <footer>
     <div class="foot-card">
-      <strong>Resident Assist · residentassist.app</strong> (Versión Preliminar v0.1)<br/>
+      <strong>Resident Assist · residentassist.app</strong> (Versión Preliminar v0.2)<br/>
       Herramienta de apoyo clínico para residentes y médicos. No sustituye el juicio clínico ni los protocolos institucionales.<br/>
       Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en tu dispositivo.
     </div>
@@ -475,83 +475,90 @@
           id: "tyo",
           name: "Traumatología y Ortopedia",
           appName: "TyO Assist",
-          version: "v62",
+          version: "v65",
           status: "live",
           group: "live",
-          href: "./apps/tyo/",
-          icon: "./apps/tyo/icon.svg",
+          href: "https://tyoassistx.edgargm331.workers.dev/",
+          icon: "./img/tyo.svg",
+          external: true,
           desc: "Guardia ortopédica completa: compartimental, cadera adulto mayor, infección ósea, Ottawa, cervical, supracondílea, luxaciones, TAD, MESS, Caprini, Gustilo y recetas PDF.",
-          tags: ["Fractura expuesta", "Compartimental", "TAD · MESS", "77 pruebas"],
+          tags: ["Fractura expuesta", "Compartimental", "TAD · MESS", "80 pruebas"],
           keywords: ["traumatologia", "ortopedia", "gustilo", "tad", "mess", "ottawa", "compartimental", "cadera", "supracondilea", "luxacion", "cervical", "caprini", "fractura"]
         },
         {
           id: "mg",
           name: "Medicina General",
           appName: "MG Assist",
-          version: "v1.0",
+          version: "v1.1",
           status: "live",
           group: "live",
           href: "./apps/mg/",
           icon: "./apps/mg/icon.svg",
           desc: "Primer contacto y consulta externa: 16 escalas (NEWS2, qSOFA, CURB-65, HEART, CHA₂DS₂-VASc, HAS-BLED, Centor, FINDRISC, Wells, Glasgow, EVC, Crisis HTA, OMS/Holliday-Segar) y dosis pediátricas.",
-          tags: ["16 escalas", "Schwartz ped.", "Art. 29-30 RIS", "32 pruebas"],
+          tags: ["16 escalas", "Schwartz ped.", "Art. 29-30 RIS", "34 pruebas"],
           keywords: ["medicina general", "news2", "curb65", "qsofa", "heart", "centor", "findrisc", "wells", "glasgow", "evc", "cincinnati", "crisis hta", "ivu", "faringoamigdalitis", "schwartz"]
         },
         {
           id: "cx",
           name: "Cirugía General",
           appName: "Cx Assist",
-          version: "v1.0",
+          version: "v1.1",
           status: "live",
           group: "live",
           href: "./apps/cx/",
           icon: "./apps/cx/icon.svg",
           desc: "Piso y urgencias quirúrgicas: Alvarado, Tokio TG18 (colecistitis/colangitis), BISAP, Hinchey, Child-Pugh/MELD-Na, Blatchford, Bologna, ATLS, Parkland, Clavien-Dindo y notas Preop/Postqx 8.8.",
-          tags: ["16 escalas", "Preop 8.5 / Postqx 8.8", "ERAS · ATLS", "36 pruebas"],
+          tags: ["16 escalas", "Preop 8.5 / Postqx 8.8", "ERAS · ATLS", "38 pruebas"],
           keywords: ["cirugia general", "alvarado", "apendicitis", "tokio", "tg18", "colecistitis", "colangitis", "bisap", "pancreatitis", "hinchey", "diverticulitis", "meld", "child", "blatchford", "parkland", "clavien", "atls", "bologna"]
         },
         {
           id: "gyo",
           name: "Ginecología y Obstetricia",
           appName: "GyO Assist",
-          version: "v1.0",
+          version: "v1.1",
           status: "live",
           group: "live",
           href: "./apps/gyo/",
           icon: "./apps/gyo/icon.svg",
           desc: "Tococirugía, prenatal y ginecología: SDG/FPP (Naegele/USG), Bishop, Preeclampsia/HELLP/Zuspan, Código Mater (HPP), Parto Pretérmino, RPM, RCTG, CTOG 75 g, Apgar/Silverman y candados por trimestre.",
-          tags: ["16 escalas", "Código Mater", "Candado 3T", "38 pruebas"],
+          tags: ["16 escalas", "Código Mater", "Candado 3T", "40 pruebas"],
           keywords: ["ginecologia", "obstetricia", "tococirugia", "sdg", "fpp", "naegele", "bishop", "preeclampsia", "hellp", "eclampsia", "codigo mater", "hpp", "parto pretermino", "rpm", "rctg", "apgar", "silverman", "ctog", "ectopico", "rmi"]
         },
         {
           id: "mi",
           name: "Medicina Interna",
           appName: "MI Assist",
-          version: "Próximo",
-          status: "soon",
+          version: "v1.1",
+          status: "live",
           group: "troncal",
+          href: "./apps/mi/",
+          icon: "./apps/mi/icon.svg",
           desc: "Motor metabólico y piso hospitalario: gasometría completa (Anion Gap, Winter, Δ/Δ), reposición de Na⁺/K⁺/Ca²⁺, CAD/EHH, esquemas de insulina basal-bolo y SOFA.",
-          tags: ["Gasometría", "Electrolitos", "CAD / Insulina", "Nivel 1"],
+          tags: ["Gasometría", "Electrolitos", "CAD / Insulina", "42 pruebas"],
           keywords: ["medicina interna", "gasometria", "anion gap", "winter", "sodio", "potasio", "insulina", "cetoacidosis", "sofa"]
         },
         {
           id: "pedi",
           name: "Pediatría",
           appName: "Pedi Assist",
-          version: "Próximo",
-          status: "soon",
+          version: "v1.1",
+          status: "live",
           group: "troncal",
+          href: "./apps/pedi/",
+          icon: "./apps/pedi/icon.svg",
           desc: "Conversor exacto mg/kg/dosis → mL por presentación comercial con tope adulto, líquidos y déficit, signos vitales por edad, Westley, Wood-Downes y vacunación.",
-          tags: ["mg/kg → mL", "Signos por edad", "Crup / Asma", "Nivel 1"],
+          tags: ["mg/kg → mL", "Signos por edad", "Crup / Asma", "44 pruebas"],
           keywords: ["pediatria", "dosis", "jarabe", "suspension", "westley", "wood downes", "neonatologia"]
         },
         {
           id: "urg",
           name: "Urgencias Médico-Quirúrgicas",
           appName: "Urg Assist",
-          version: "Próximo",
-          status: "soon",
+          version: "v1.0",
+          status: "live",
           group: "troncal",
+          href: "https://urg-assist.edgargm331.workers.dev/",
+          external: true,
           desc: "Bombas de infusión y vasoactivos (mcg/kg/min ↔ mL/h), secuencia rápida de intubación (SRI), ACLS/PALS, toxicología/antídotos y triage.",
           tags: ["Infusiones mL/h", "SRI / Vía aérea", "ACLS · Tox", "Nivel 1"],
           keywords: ["urgencias", "sri", "intubacion", "vasopresores", "infusiones", "acls", "toxicologia"]
@@ -560,9 +567,11 @@
           id: "anest",
           name: "Anestesiología",
           appName: "Anest Assist",
-          version: "Próximo",
-          status: "soon",
+          version: "v1.0",
+          status: "live",
           group: "troncal",
+          href: "https://anest-assist.edgargm331.workers.dev/",
+          external: true,
           desc: "Valoración preanestésica NOM-006 (Mallampati, Apfel, STOP-BANG), dosis por peso real/ideal/ajustado y dosis tóxicas máximas de anestésicos locales.",
           tags: ["NOM-006", "3 Pesos", "Anestésicos locales", "Nivel 1"],
           keywords: ["anestesiologia", "mallampati", "apfel", "stop bang", "anestesicos locales", "nom 006"]
@@ -571,11 +580,13 @@
           id: "psiq",
           name: "Psiquiatría",
           appName: "Psiq Assist",
-          version: "Roadmap",
-          status: "soon",
+          version: "v1.1",
+          status: "live",
           group: "spec",
+          href: "./apps/psiq/",
+          icon: "./apps/psiq/icon.svg",
           desc: "PHQ-9, GAD-7, SAD PERSONS, CIWA-Ar, COWS, YMRS, Mini-Mental, interacciones psicofarmacológicas y recetas controladas Grupo II/III.",
-          tags: ["PHQ-9 · GAD-7", "CIWA-Ar · COWS", "Nivel 2"],
+          tags: ["PHQ-9 · GAD-7", "CIWA-Ar · COWS", "41 pruebas"],
           keywords: ["psiquiatria", "phq9", "gad7", "ciwa", "depresion", "ansiedad"]
         },
         {
@@ -688,7 +699,7 @@
             '<p class="sc-desc">' + escapeHtml(s.desc) + '</p>' +
             '<div class="sc-tags">' + s.tags.map((t) => '<span class="mini-tag">' + escapeHtml(t) + '</span>').join("") + '</div>' +
             '<div class="sc-foot">' +
-              (live ? '<span class="badge ok">Activa · Offline</span>' : '<span class="badge warn">En roadmap</span>') +
+              (live ? (s.external ? '<span class="badge warn" title="Todavía en su propia dirección: aún no comparte perfil, puente ni rol con las demás">Activa · dirección propia</span>' : '<span class="badge ok">Activa · Offline</span>') : '<span class="badge warn">En roadmap</span>') +
               actionHtml +
             '</div>' +
           '</article>';
@@ -811,16 +822,27 @@
           const r = await fetch(url, { method: "GET", headers: tok ? { "X-TyO-Token": tok } : {} });
           const d = await r.json().catch(() => ({}));
           if (!r.ok || !d.ok) throw new Error(d.error || "HTTP " + r.status);
-          $("g-proxy-status").innerHTML = '<div class="alert ok"><strong>✅ Puente activo:</strong> ' + escapeHtml(d.provider || "IA") + " · especialidades: " + escapeHtml((d.specialties || []).join(", ")) + "</div>";
+          $("g-proxy-status").innerHTML = '<div class="alert ok"><strong>✅ Puente activo:</strong> ' + escapeHtml(d.provider || "IA") + " · especialidades: " + escapeHtml((d.specialties || d.supportedSpecialties || []).join(", ")) + "</div>";
         } catch (e) {
           $("g-proxy-status").innerHTML = '<div class="alert danger">Error: ' + escapeHtml(e.message) + "</div>";
         }
       });
 
       /* ---------- Respaldo cifrado global AES-GCM 256 ---------- */
-      async function deriveKey(pass, salt) {
+      const BK_ITER = 600000;        // v0.2: respaldos nuevos (OWASP 2023; igual que TyO)
+      const BK_ITER_LEGACY = 120000; // respaldos v0.1 y de las apps v1.0
+      const BK_APP_KEYS = { "mg-assist": "mg", "cx-assist": "cx", "gyo-assist": "gyo", "mi-assist": "mi", "pedi-assist": "pedi" };
+      const BK_LEGACY_OWN = ["fichas", "active_ficha", "history", "modules"];
+      // Pura: clave destino de un dato del respaldo (las claves v1.0 sin app pasan a ra_v1_<app>_…).
+      function bkTarget(k, app) {
+        if (typeof k !== "string" || !(k.startsWith(PREFIX) || k.startsWith("tyo_"))) return null;
+        const n = k.startsWith(PREFIX) ? k.slice(PREFIX.length) : "";
+        if (BK_LEGACY_OWN.indexOf(n) !== -1) return BK_APP_KEYS[app] ? PREFIX + BK_APP_KEYS[app] + "_" + n : null;
+        return k;
+      }
+      async function deriveKey(pass, salt, iter) {
         const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 120000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter || BK_ITER_LEGACY, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
       }
       $("btn-bk-export").addEventListener("click", async () => {
         const p1 = $("bk-pass").value, p2 = $("bk-pass2").value;
@@ -833,10 +855,10 @@
           }
         }
         const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-        const key = await deriveKey(p1, salt);
+        const key = await deriveKey(p1, salt, BK_ITER);
         const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify({ app: "resident-assist", schemaVersion: 1, exportedAt: new Date().toISOString(), data })));
         const b64 = (a) => btoa(String.fromCharCode(...new Uint8Array(a)));
-        const out = JSON.stringify({ app: "resident-assist-backup", v: 1, salt: b64(salt), iv: b64(iv), ct: b64(ct) }, null, 2);
+        const out = JSON.stringify({ app: "resident-assist-backup", v: 2, iter: BK_ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) }, null, 2);
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([out], { type: "application/json" }));
         const d = new Date();
@@ -852,11 +874,13 @@
         try {
           const parsed = JSON.parse(await file.text());
           const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-          const key = await deriveKey(pass, unb64(parsed.salt));
+          if (!parsed || !parsed.ct) throw new Error("formato");  // Psiq tiene su propio formato: se recupera dentro de Psiq
+          const key = await deriveKey(pass, unb64(parsed.salt), Number(parsed.iter) || BK_ITER_LEGACY);
           const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(parsed.iv) }, key, unb64(parsed.ct));
           const payload = JSON.parse(new TextDecoder().decode(pt));
           Object.entries(payload.data || {}).forEach(([k, v]) => {
-            if (k.startsWith(PREFIX) || k.startsWith("tyo_")) localStorage.setItem(k, v);
+            const t = bkTarget(k, payload.app);
+            if (t) localStorage.setItem(t, v);
           });
           renderGrid(); renderResume(); updateProfileStat();
           showToast("Respaldo global restaurado.");
@@ -879,6 +903,11 @@
       }
 
       /* ---------- Init ---------- */
+      (function () {
+        const n = SPECIALTIES.filter((s) => s.status === "live").length;
+        if ($("stat-live")) $("stat-live").textContent = String(n);
+        if ($("pill-live")) $("pill-live").textContent = "Activas (" + n + ")";
+      })();
       applyTheme(document.documentElement.dataset.initTheme !== "light");
       renderGrid();
       renderResume();
