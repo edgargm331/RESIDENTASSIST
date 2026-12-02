@@ -12,7 +12,7 @@
 | Anest | `apps/anest/` | v1.1 (46 pruebas), paleta Base44 |
 | Geri | `apps/geri/` | v1.1 (41 pruebas) |
 | TyO | `apps/tyo/` (copia de la v65, lista para la mudanza) · el Hub sigue abriendo `tyoassistx.edgargm331.workers.dev` | v65 |
-| Puente | repo `tyoassist-v29` | v32 publicado · **v33 entregado sin publicar** |
+| Puente | repo `tyoassist-v29` | **v33 en `main`** (commit ae09d06); falta confirmar «Success» en Cloudflare → Deployments |
 
 Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST` y `tyoassist`. Siguen en v1.0 y en su `*.workers.dev`; lo vigente vive en `residentassist/apps/`.
 
@@ -68,4 +68,5 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
   - Ninguna clave clínica sin prefijo.
   - Pacientes que no se mezclan.
   - Cachés separados.
+- **2 dic, con el puente v33:** puente 93/93 y punta a punta 28/28.
 - **Puente v33:** 93/93. Para TyO, las respuestas son idénticas a las del v31.

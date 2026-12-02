@@ -26,7 +26,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
-- **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v32 está publicado y el v33 entregado.
+- **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v33 está en `main` de `tyoassist-v29`; falta confirmar su despliegue en Cloudflare. Traspaso de la última sesión: `docs/TRASPASO.md`.
 - **TyO original:** `tyoassistx.edgargm331.workers.dev`.
 - **Repos v1.0 de cada especialidad** (`mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST`): son históricos. La fuente vigente es `apps/`.
 
