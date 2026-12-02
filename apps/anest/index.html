@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Anest Assist" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <title>Anest Assist v1.1 — Guardia de Anestesiología (México)</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ra_v1_theme") || localStorage.getItem("anest_theme");
+        var dark = t !== "light";
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        document.documentElement.dataset.initTheme = dark ? "dark" : "light";
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    /* Anest Assist v1.1 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    body {
+      --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
+      --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
+      --line: rgba(40, 30, 15, 0.10); --line-2: rgba(40, 30, 15, 0.16);
+      --tint-1: rgba(40, 30, 15, 0.03); --tint-2: rgba(40, 30, 15, 0.06);
+      --accent: #7f5c12; --accent-2: #b7862c; --accent-soft: rgba(183, 134, 44, 0.12); --accent-line: rgba(183, 134, 44, 0.45);
+      --gold: #b7862c; --gold-2: #d4a74e; --gold-ink: #1a1408; --gold-soft: rgba(183, 134, 44, 0.12); --gold-line: rgba(183, 134, 44, 0.45);
+      --glow: rgba(214, 165, 64, 0.14); --header-bg: rgba(246, 243, 238, 0.88); --nav-bg: rgba(255, 255, 255, 0.95);
+      --modal-bg: #ffffff; --solid-bg: #1b1814; --solid-ink: #ffffff;
+      --ok-bg: rgba(34, 139, 94, 0.09); --ok-line: rgba(34, 139, 94, 0.28); --ok-ink: #1f6b47;
+      --warn-bg: rgba(183, 134, 44, 0.10); --warn-line: rgba(183, 134, 44, 0.34); --warn-ink: #7a540d;
+      --danger-bg: rgba(200, 50, 50, 0.08); --danger-line: rgba(200, 50, 50, 0.32); --danger-ink: #a12a22;
+      --shadow: 0 12px 30px rgba(60, 45, 20, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --gutter: max(14px, calc((100% - 620px) / 2));
+    }
+    body.dark {
+      --bg: #0b0b0c; --bg-alt: #100f10; --card: #141314; --card-2: #1b1a1a; --inset: #0b0a0c;
+      --text: #f3f1ee; --text-2: #d9d4cc; --muted: #9a948c; --muted-2: #938d85;
+      --line: rgba(255, 255, 255, 0.07); --line-2: rgba(255, 255, 255, 0.12);
+      --tint-1: rgba(255, 255, 255, 0.03); --tint-2: rgba(255, 255, 255, 0.06);
+      --accent: #d6a540; --accent-2: #e3b862; --accent-soft: rgba(214, 165, 64, 0.13); --accent-line: rgba(214, 165, 64, 0.45);
+      --gold: #d6a540; --gold-2: #e3b862; --gold-ink: #1a1408; --gold-soft: rgba(214, 165, 64, 0.13); --gold-line: rgba(214, 165, 64, 0.45);
+      --glow: rgba(214, 165, 64, 0.10); --header-bg: rgba(11, 11, 12, 0.86); --nav-bg: rgba(12, 11, 13, 0.96);
+      --modal-bg: #121112; --solid-bg: #f3f1ee; --solid-ink: #111111;
+      --ok-bg: rgba(63, 191, 143, 0.08); --ok-line: rgba(63, 191, 143, 0.26); --ok-ink: #9fe3c4;
+      --warn-bg: rgba(214, 165, 64, 0.09); --warn-line: rgba(214, 165, 64, 0.30); --warn-ink: #ecc672;
+      --danger-bg: rgba(229, 72, 77, 0.11); --danger-line: rgba(229, 72, 77, 0.34); --danger-ink: #f2a199;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; background: #0b0b0c; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 15px/1.45 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(60% 35% at 15% 18%, var(--glow), transparent 70%),
+                  radial-gradient(50% 30% at 88% 82%, var(--gold-soft), transparent 72%);
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(10px + env(safe-area-inset-top, 0px)) var(--gutter) 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(145deg, #172830, #0d1418);
+      border: 1px solid var(--accent-line); display: grid; place-items: center;
+      color: var(--accent); font-weight: 800; font-size: 13px;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      min-width: 38px; height: 38px; padding: 0 10px; border-radius: 10px;
+      border: 1px solid var(--line-2); background: var(--card); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      font-size: 13px; font-weight: 600;
+    }
+    .icon-btn.sos { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .px-strip { position: relative; z-index: 10; padding: 8px var(--gutter) 0; display: flex; align-items: center; gap: 8px; }
+    .px-pill {
+      flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line-2);
+      font-size: 13px; text-align: left;
+    }
+    .px-pill .meta { color: var(--muted); font-size: 12px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; border: 1px solid var(--line-2); background: var(--tint-2);
+    }
+    .badge.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .badge.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+    .badge.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .badge.accent { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+    .badge.gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
+    main { position: relative; z-index: 5; padding: 12px var(--gutter) 20px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.16s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    .hero {
+      background: linear-gradient(135deg, var(--card), var(--card-2));
+      border: 1px solid var(--line-2); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .subnav { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .subnav::-webkit-scrollbar { display: none; }
+    .chip-btn {
+      flex-shrink: 0; padding: 8px 12px; min-height: 38px; border-radius: 10px;
+      border: 1px solid var(--line-2); background: var(--card); color: var(--text-2);
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .chip-btn.active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+    .chip-btn.danger-chip.active { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .card {
+      background: var(--card); border: 1px solid var(--line-2); border-radius: 16px;
+      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .card-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .card-title { font-size: 16px; font-weight: 800; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 420px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 42px; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid var(--line-2); background: var(--inset); color: var(--text); font-size: 16px;
+    }
+    .field textarea { min-height: 110px; resize: vertical; font-size: 15px; line-height: 1.45; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 10px;
+      background: var(--tint-1); border: 1px solid var(--line); margin-bottom: 6px; font-size: 13.5px; cursor: pointer;
+    }
+    .check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); flex-shrink: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 42px; padding: 9px 14px; border-radius: 11px; border: 1px solid var(--line-2);
+      background: var(--card-2); color: var(--text); font-size: 14px; font-weight: 700;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #061317; }
+    .btn.gold { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+    .btn.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .btn.sm { min-height: 34px; padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .res-box { background: var(--inset); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .res-box.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .res-box.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+    .res-box.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .kpi { background: var(--card-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px; }
+    .kpi .k { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi .v { font-size: 18px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .tbl-wrap { overflow-x: auto; margin-top: 8px; border-radius: 10px; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 9px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--card-2); color: var(--muted); font-size: 11.5px; font-weight: 700; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .source-line { font-size: 11.5px; color: var(--muted); margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
+    .step-list { list-style: none; padding: 0; margin: 8px 0 0; counter-reset: st; }
+    .step-list li {
+      position: relative; padding: 9px 10px 9px 36px; border-radius: 10px;
+      background: var(--tint-1); border: 1px solid var(--line); margin-bottom: 6px; font-size: 13.5px;
+    }
+    .step-list li::before {
+      counter-increment: st; content: counter(st);
+      position: absolute; left: 9px; top: 9px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--accent-soft); color: var(--accent); font-size: 11.5px; font-weight: 800;
+      display: grid; place-items: center;
+    }
+    .timer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--danger-bg); border: 1px solid var(--danger-line); margin-bottom: 10px;
+    }
+    .timer-val { font-family: var(--mono); font-size: 22px; font-weight: 800; color: var(--danger-ink); }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: var(--nav-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line-2);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted); padding: 6px 2px; border-radius: 11px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-size: 11px; font-weight: 700; min-height: 50px;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
+    .modal-bg {
+      display: none; position: fixed; inset: 0; z-index: 80;
+      background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(6px);
+      align-items: flex-end; justify-content: center; padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    @media (min-width: 640px) { .modal-bg { align-items: center; } }
+    .modal {
+      width: 100%; max-width: 580px; max-height: 88vh; overflow-y: auto;
+      background: var(--modal-bg); border: 1px solid var(--line-2); border-radius: 18px;
+      padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .modal-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none; z-index: 99;
+      background: var(--solid-bg); color: var(--solid-ink); padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; transition: all 0.2s ease; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+    .cal-cell {
+      min-height: 48px; padding: 4px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--inset); font-size: 11px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+    }
+    .cal-cell.g-day { background: var(--accent-soft); border-color: var(--accent-line); }
+    .cal-cell.p-day { background: var(--gold-soft); border-color: var(--gold-line); }
+    .cal-cell.q-day { background: var(--ok-bg); border-color: var(--ok-line); }
+    .cal-cell.today { outline: 2px solid var(--accent); }
+    .foot-note { text-align: center; font-size: 11.5px; color: var(--muted); padding: 14px 8px 6px; }
+    .pre-box {
+      white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 12.5px;
+      background: var(--inset); border: 1px solid var(--line-2); border-radius: 10px; padding: 11px;
+      max-height: 320px; overflow-y: auto; line-height: 1.45;
+    }
+    .pii-pill { display: inline-block; padding: 2px 7px; border-radius: 6px; background: var(--danger-bg); color: var(--danger-ink); font-size: 11.5px; font-weight: 700; margin: 2px; }
+    .hidden { display: none !important; }
+
+  </style>
+</head>
+<body class="dark">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">An</div>
+      <div style="min-width:0">
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.1</span></div>
+        <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn sos" id="btn-sos" title="Ir a Crisis en Quirófano" aria-label="Crisis en Quirófano">SOS</button>
+      <button class="icon-btn" id="btn-theme" title="Cambiar tema claro/oscuro" aria-label="Tema">◐</button>
+      <button class="icon-btn" id="btn-settings" title="Ajustes, Puente IA y Respaldo" aria-label="Ajustes">⚙</button>
+    </div>
+  </header>
+
+  <div class="px-strip">
+    <button class="px-pill" id="btn-open-ficha" type="button">
+      <div>
+        <div style="font-weight:700" id="px-pill-name">Sin paciente activo · Toca para cargar ficha</div>
+        <div class="meta" id="px-pill-meta">Peso 75 kg · 170 cm · H · ASA II (valores demo)</div>
+      </div>
+      <span class="badge gold" id="px-pill-count">0 fichas</span>
+    </button>
+  </div>
+
+  <main>
+    <section id="tab-motor" class="tab-panel active" aria-label="Motor Anestésico">
+      <div class="hero">
+        <h1>Motor Anestésico Determinístico</h1>
+        <p>8 calculadoras clínicas 100% offline sincronizadas con la ficha activa · NOM-006-SSA3-2011 / ASA / ASRA.</p>
+      </div>
+      <div class="subnav" id="motor-subnav" role="tablist">
+        <button class="chip-btn active" data-calc="c-pesos">1. Pesos e Inducción</button>
+        <button class="chip-btn" data-calc="c-tiva">2. Bombas TIVA/Vaso</button>
+        <button class="chip-btn" data-calc="c-al">3. Anest. Locales/LAST</button>
+        <button class="chip-btn" data-calc="c-va">4. Vía Aérea Difícil</button>
+        <button class="chip-btn" data-calc="c-riesgo">5. Riesgo ASA/Lee/Apfel</button>
+        <button class="chip-btn" data-calc="c-vent">6. Ventilación Protectora</button>
+        <button class="chip-btn" data-calc="c-fluid">7. Líquidos / EBV / ABL</button>
+        <button class="chip-btn" data-calc="c-bnm">8. Reversión BNM / ASRA</button>
+      </div>
+      <div id="motor-stage"></div>
+    </section>
+
+    <section id="tab-crisis" class="tab-panel" aria-label="Crisis en Quirófano y UCPA">
+      <div class="timer-bar">
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--danger-ink)">Cronómetro de Crisis / RCP</div>
+          <div class="timer-val" id="crisis-timer">00:00</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn sm danger" id="btn-timer-toggle">Iniciar</button>
+          <button class="btn sm" id="btn-timer-reset">Reiniciar</button>
+        </div>
+      </div>
+      <div class="subnav" id="crisis-subnav" role="tablist">
+        <button class="chip-btn danger-chip active" data-crisis="cr-va">1. VAD / CICO</button>
+        <button class="chip-btn danger-chip" data-crisis="cr-hm">2. Hipertermia Maligna</button>
+        <button class="chip-btn danger-chip" data-crisis="cr-last">3. LAST (Intralipid)</button>
+        <button class="chip-btn danger-chip" data-crisis="cr-anaf">4. Anafilaxia/Laringo/Bronco</button>
+        <button class="chip-btn danger-chip" data-crisis="cr-hemo">5. Hipotensión/Bradi/Paro</button>
+        <button class="chip-btn" data-crisis="cr-neuro">6. Neuroaxial / Raquia Alta</button>
+        <button class="chip-btn" data-crisis="cr-dolor">7. Analgesia / Equianalgesia</button>
+        <button class="chip-btn" data-crisis="cr-ucpa">8. UCPA Aldrete / Bromage</button>
+      </div>
+      <div id="crisis-stage"></div>
+    </section>
+
+    <section id="tab-rx" class="tab-panel" aria-label="Protocolos y Receta RIS">
+      <div class="hero">
+        <h1>Protocolos Anestésicos y Receta Art. 29–30 RIS</h1>
+        <p>8 protocolos NOM-006 / ASA + Receta con candados de alergia, TFG, anticoagulación neuroaxial, embarazo y controlados Grupo II/III (cantidad en letra).</p>
+      </div>
+      <div class="subnav" id="rx-subnav">
+        <button class="chip-btn active" data-rxview="prot">8 Protocolos Clínicos</button>
+        <button class="chip-btn" data-rxview="receta">Receta RIS + PDF</button>
+      </div>
+      <div id="rx-stage"></div>
+    </section>
+
+    <section id="tab-notas" class="tab-panel" aria-label="Notas NOM-004 y NOM-006">
+      <div class="hero">
+        <h1>Notas NOM-004-SSA3-2012 y NOM-006-SSA3-2011</h1>
+        <p>8 formatos de anestesiología con dictado es-MX, glosario mexicano, detector local PII (LFPDPPP) y Pulir con IA.</p>
+      </div>
+      <div class="card">
+        <div class="grid-2">
+          <div class="field">
+            <label for="nota-tipo">Tipo de nota (8 formatos)</label>
+            <select id="nota-tipo">
+              <option value="preanest">1. Valoración preanestésica (NOM-006 9.1)</option>
+              <option value="pre_inmed">2. Nota preanestésica inmediata</option>
+              <option value="trans">3. Registro transanestésico resumido</option>
+              <option value="postanest">4. Nota postanestésica (NOM-006 11)</option>
+              <option value="evo_ucpa">5. Evolución en UCPA</option>
+              <option value="proc_bloq">6. Procedimiento: Bloqueo / Acceso vascular</option>
+              <option value="alta_ucpa">7. Alta de UCPA</option>
+              <option value="ic_dolor">8. Interconsulta Dolor Agudo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Plantilla y Dictado es-MX</label>
+            <div style="display:flex;gap:6px">
+              <button class="btn sm primary" id="btn-nota-tpl" type="button" style="flex:1">Cargar plantilla</button>
+              <button class="btn sm" id="btn-nota-mic" type="button">🎙 Dictar</button>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row" id="nota-quick-phrases" style="margin-top:0;margin-bottom:10px"></div>
+        <div class="field">
+          <label for="nota-editor">Contenido de la nota</label>
+          <textarea id="nota-editor" rows="12" placeholder="Selecciona un formato y presiona 'Cargar plantilla' o dicta en español de México..."></textarea>
+        </div>
+        <div id="nota-pii-box" class="res-box hidden"></div>
+        <div class="btn-row">
+          <button class="btn sm" id="btn-nota-glosario" type="button">Normalizar jerga</button>
+          <button class="btn sm" id="btn-nota-pii" type="button">Auditar PII</button>
+          <button class="btn sm gold" id="btn-nota-ai" type="button">✨ Pulir con IA</button>
+          <button class="btn sm primary" id="btn-nota-pdf" type="button">PDF Nota</button>
+          <button class="btn sm" id="btn-nota-copy" type="button">Copiar</button>
+          <button class="btn sm" id="btn-nota-save" type="button">Guardar historial</button>
+          <button class="btn sm" id="btn-open-glossary" type="button">📖 Glosario</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
+      <div class="hero">
+        <h1>Guardia Quirúrgica y Diagnóstico</h1>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (46 pruebas).</p>
+      </div>
+      <div class="subnav" id="guardia-subnav">
+        <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
+        <button class="chip-btn" data-gview="vision">Vision IA</button>
+        <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
+        <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
+        <button class="chip-btn" data-gview="rol">Rol de guardias</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (45)</button>
+      </div>
+      <div id="guardia-stage"></div>
+    </section>
+
+    <div class="foot-note">
+      Anest Assist v1.1 · Anestesiología (México) · Caché <code>anest-assist-v1.1</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-tab="tab-motor"><span class="ico">🧮</span><span>Motor</span></button>
+    <button class="nav-btn" data-tab="tab-crisis"><span class="ico">🚨</span><span>Crisis</span></button>
+    <button class="nav-btn" data-tab="tab-rx"><span class="ico">💊</span><span>Rx/Prot</span></button>
+    <button class="nav-btn" data-tab="tab-notas"><span class="ico">📝</span><span>Notas</span></button>
+    <button class="nav-btn" data-tab="tab-guardia"><span class="ico">🏥</span><span>Guardia</span></button>
+  </nav>
+
+  <!-- MODAL FICHA MULTI-PACIENTE -->
+  <div class="modal-bg" id="modal-ficha" role="dialog" aria-modal="true" aria-labelledby="mf-title">
+    <div class="modal">
+      <div class="modal-hd">
+        <h2 id="mf-title" style="font-size:17px">Ficha Multi-Paciente (LFPDPPP local)</h2>
+        <button class="btn sm" data-close="modal-ficha">Cerrar</button>
+      </div>
+      <div id="ficha-list-box" style="margin-bottom:10px"></div>
+      <div class="res-box" style="margin-top:0;margin-bottom:10px;font-size:12px">
+        Se guarda únicamente en este dispositivo (<code>anest_fichas_v1</code>). Ningún nombre o expediente viaja a la IA; las entregas SBAR utilizan solo <strong>iniciales</strong>.
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Iniciales / Alias (ej. J.G.M.)</label><input id="f-ini" placeholder="J.G.M." maxlength="12" /></div>
+        <div class="field"><label>Cama / Sala Qx</label><input id="f-sala" placeholder="Qx 2 / UCPA 4" /></div>
+        <div class="field"><label>Edad (años)</label><input id="f-edad" type="number" min="0" max="120" value="45" /></div>
+        <div class="field"><label>Sexo</label><select id="f-sexo"><option value="M">Hombre</option><option value="F">Mujer</option></select></div>
+        <div class="field"><label>Peso real (kg)</label><input id="f-peso" type="number" step="0.1" min="2" max="300" value="75" /></div>
+        <div class="field"><label>Talla (cm)</label><input id="f-talla" type="number" step="1" min="40" max="230" value="170" /></div>
+        <div class="field"><label>Creatinina (mg/dL)</label><input id="f-cr" type="number" step="0.01" min="0.1" max="25" value="0.9" /></div>
+        <div class="field"><label>ASA</label><select id="f-asa"><option>I</option><option selected>II</option><option>III</option><option>IV</option><option>V</option><option>II E</option><option>III E</option><option>IV E</option></select></div>
+      </div>
+      <div class="field"><label>Cirugía / Diagnóstico</label><input id="f-cx" placeholder="Colecistectomía laparoscópica" /></div>
+      <div class="field"><label>Alergias conocidas (separadas por coma)</label><input id="f-alergias" placeholder="Ninguna / Penicilina, AINEs, Látex..." /></div>
+      <div class="grid-2">
+        <label class="check-row"><input type="checkbox" id="f-emb" /> Embarazo / Lactancia</label>
+        <label class="check-row"><input type="checkbox" id="f-anticoag" /> Anticoagulación activa</label>
+      </div>
+      <div class="btn-row">
+        <button class="btn primary" id="btn-ficha-save" type="button">Guardar y activar</button>
+        <button class="btn" id="btn-ficha-new" type="button">Nueva ficha</button>
+        <button class="btn danger" id="btn-ficha-del" type="button">Borrar activa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AJUSTES / PUENTE IA / RESPALDO CIFRADO -->
+  <div class="modal-bg" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="ms-title">
+    <div class="modal">
+      <div class="modal-hd">
+        <h2 id="ms-title" style="font-size:17px">Ajustes · Médico · Puente IA · Respaldo</h2>
+        <button class="btn sm" data-close="modal-settings">Cerrar</button>
+      </div>
+      <h3 style="font-size:14px;margin-bottom:8px;color:var(--accent)">1. Datos del médico (Receta Art. 29–30 RIS y PDF)</h3>
+      <div class="grid-2">
+        <div class="field"><label>Nombre completo</label><input id="s-medico" placeholder="Dr. Nombre Apellido" /></div>
+        <div class="field"><label>Cédula profesional</label><input id="s-ced" placeholder="12345678" /></div>
+        <div class="field"><label>Cédula especialidad</label><input id="s-cedesp" placeholder="Opcional" /></div>
+        <div class="field"><label>Institución título</label><input id="s-inst" placeholder="UNAM / UG / IPN..." /></div>
+        <div class="field"><label>Hospital / Unidad</label><input id="s-unidad" placeholder="Hospital General / Quirófano" /></div>
+        <div class="field"><label>Domicilio / Teléfono</label><input id="s-dom" placeholder="Dirección y teléfono" /></div>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:12px 0" />
+      <h3 style="font-size:14px;margin-bottom:8px;color:var(--accent)">2. Conexión al Puente IA (worker specialty: "anest")</h3>
+      <div class="field"><label>URL del Puente Cloudflare (HTTPS)</label><input id="s-proxy-url" placeholder="https://tu-puente.workers.dev" /></div>
+      <div class="field"><label>Token de acceso (X-TyO-Token)</label><input id="s-proxy-token" type="password" placeholder="Solo se guarda local; nunca en respaldo" /></div>
+      <div class="btn-row" style="margin-bottom:12px">
+        <button class="btn sm primary" id="btn-save-settings" type="button">Guardar ajustes</button>
+        <button class="btn sm" id="btn-test-proxy" type="button">Probar conexión</button>
+      </div>
+      <div id="proxy-status-box" class="res-box hidden"></div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:12px 0" />
+      <h3 style="font-size:14px;margin-bottom:8px;color:var(--gold)">3. Respaldo cifrado (AES-GCM · PBKDF2 600,000 iter.)</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Exporta todas las claves <code>anest_*</code> excepto tokens/claves. Solo se restaura en <code>anest-assist</code>.</p>
+      <div class="field"><label>Contraseña del respaldo (mín. 8 caracteres)</label><input id="s-bk-pass" type="password" placeholder="Contraseña para cifrar o descifrar" /></div>
+      <div class="btn-row">
+        <button class="btn sm gold" id="btn-bk-export" type="button">Descargar respaldo .json</button>
+        <label class="btn sm" style="cursor:pointer">Restaurar respaldo<input id="s-bk-file" type="file" accept=".json" class="hidden" /></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL IA ANTES / DESPUÉS -->
+  <div class="modal-bg" id="modal-ai-diff" role="dialog" aria-modal="true" aria-labelledby="mad-title">
+    <div class="modal">
+      <div class="modal-hd">
+        <h2 id="mad-title" style="font-size:17px">Revisión IA — Antes / Después</h2>
+        <button class="btn sm" data-close="modal-ai-diff">Cancelar</button>
+      </div>
+      <div id="ai-diff-warn" class="res-box warn" style="margin-top:0;margin-bottom:10px;font-size:12.5px"></div>
+      <div class="field"><label>Original (anonimizado)</label><div id="ai-diff-before" class="pre-box"></div></div>
+      <div class="field"><label>Propuesta pulida</label><div id="ai-diff-after" class="pre-box"></div></div>
+      <div class="btn-row">
+        <button class="btn primary" id="btn-ai-accept" type="button">Aplicar versión pulida</button>
+        <button class="btn" data-close="modal-ai-diff" type="button">Conservar original</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GLOSARIO -->
+  <div class="modal-bg" id="modal-glossary" role="dialog" aria-modal="true" aria-labelledby="mg-title">
+    <div class="modal">
+      <div class="modal-hd">
+        <h2 id="mg-title" style="font-size:17px">Glosario Anestesiológico (México)</h2>
+        <button class="btn sm" data-close="modal-glossary">Cerrar</button>
+      </div>
+      <div id="glossary-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./jspdf.umd.min.js"></script>
+  <script>
+(function () {
+  "use strict";
+
+  const ANEST_CFG = {
+    appId: "anest-assist",
+    version: "1.1",
+    specialty: "anest",
+    specialtyName: "Anestesiología (México)",
+    cacheName: "anest-assist-v1.1",
+    prefix: "anest_",
+    route: "apps/anest/"
+  };
+  window.ANEST_CONFIG = ANEST_CFG;
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  const rnd = (n, d = 1) => Number.isFinite(n) ? Number(n.toFixed(d)) : 0;
+  const clamp = (n, lo, hi) => Math.min(Math.max(n, lo), hi);
+
+  // v1.1 · Lo que es del médico se comparte con las demás apps de residentassist.app (mismas claves que MG, Cx, GyO,
+  // MI, Pedi, Psiq, Urg, Geri y el Hub). Anest guarda además su copia anest_ para no perder nada.
+  const RA_SHARED_MAP = {
+    medico: "ra_v1_med_nombre", cedula: "ra_v1_med_cedula", titulo_inst: "ra_v1_med_titulo",
+    unidad: "ra_v1_med_unidad", domicilio: "ra_v1_med_domicilio",
+    proxy_url: "ra_v1_proxy_url", proxy_token: "ra_v1_proxy_token", theme: "ra_v1_theme"
+  };
+  // Pura: valor compartido si trae algo; si no, el propio; si no, el predeterminado.
+  function raPick(shared, own, def) {
+    if (typeof shared === "string" && shared !== "") return shared;
+    return own === null || own === undefined ? def : own;
+  }
+  function lsGet(k, def = "") {
+    try {
+      const s = RA_SHARED_MAP[k] ? localStorage.getItem(RA_SHARED_MAP[k]) : null;
+      return raPick(s, localStorage.getItem(ANEST_CFG.prefix + k), def);
+    } catch (_) { return def; }
+  }
+  function lsSet(k, v) {
+    try {
+      localStorage.setItem(ANEST_CFG.prefix + k, String(v));
+      if (RA_SHARED_MAP[k]) localStorage.setItem(RA_SHARED_MAP[k], String(v));
+      if (k === "proxy_url") localStorage.setItem("ra_v1_conn_mode", "proxy");
+      return true;
+    } catch (_) { return false; }
+  }
+  function lsDel(k) {
+    try { localStorage.removeItem(ANEST_CFG.prefix + k); } catch (_) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function numeroALetras(n) {
+    n = Math.floor(Math.abs(Number(n) || 0));
+    if (n === 0) return "CERO";
+    const u = ["", "UN", "DOS", "TRES", "CUATRO", "CINCO", "SEIS", "SIETE", "OCHO", "NUEVE",
+               "DIEZ", "ONCE", "DOCE", "TRECE", "CATORCE", "QUINCE", "DIECISÉIS", "DIECISIETE", "DIECIOCHO", "DIECINUEVE",
+               "VEINTE", "VEINTIÚN", "VEINTIDÓS", "VEINTITRÉS", "VEINTICUATRO", "VEINTICINCO", "VEINTISÉIS", "VEINTISIETE", "VEINTIOCHO", "VEINTINUEVE"];
+    const d = ["", "", "", "TREINTA", "CUARENTA", "CINCUENTA", "SESENTA", "SETENTA", "OCHENTA", "NOVENTA"];
+    const c = ["", "CIENTO", "DOSCIENTOS", "TRESCIENTOS", "CUATROCIENTOS", "QUINIENTOS", "SEISCIENTOS", "SETECIENTOS", "OCHOCIENTOS", "NOVECIENTOS"];
+    if (n === 100) return "CIEN";
+    const out = [];
+    if (n >= 100) { out.push(c[Math.floor(n / 100)]); n %= 100; }
+    if (n > 0) {
+      if (n < 30) out.push(u[n]);
+      else {
+        const dec = Math.floor(n / 10), uni = n % 10;
+        out.push(uni ? `${d[dec]} Y ${u[uni]}` : d[dec]);
+      }
+    }
+    return out.join(" ").trim();
+  }
+
+  function calcCKDEPI2021(cr, edad, sexo) {
+    cr = Number(cr); edad = Number(edad);
+    if (!(cr > 0) || !(edad > 0)) return null;
+    const isF = sexo === "F";
+    const k = isF ? 0.7 : 0.9;
+    const a = isF ? -0.241 : -0.302;
+    const ratio = cr / k;
+    const gfr = 142 * Math.pow(Math.min(ratio, 1), a) * Math.pow(Math.max(ratio, 1), -1.2) * Math.pow(0.9938, edad) * (isF ? 1.012 : 1);
+    return rnd(gfr, 1);
+  }
+
+  function getActivePatient() {
+    let list = [];
+    try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
+    const activeId = lsGet("ficha_active_id", "");
+    const found = list.find((p) => p.id === activeId) || list[0] || null;
+    if (found) return found;
+    return {
+      id: "", ini: "DEMO", sala: "Qx 1", edad: 45, sexo: "M", peso: 75, talla: 170,
+      cr: 0.9, asa: "II", cx: "Cirugía electiva", alergias: "", emb: false, anticoag: false, isDemo: true
+    };
+  }
+
+  // 1. Pesos clínicos e inducción + relajantes
+  function calcPesosInduccion({ sexo = "M", peso = 75, talla = 170, edad = 45 }) {
+    peso = Number(peso); talla = Number(talla); edad = Number(edad);
+    const hm = talla / 100;
+    const imc = hm > 0 ? peso / (hm * hm) : 0;
+    const ibw = Math.max((sexo === "F" ? 45.5 : 50) + 0.91 * (talla - 152.4), 10);
+    const abw = peso > ibw ? ibw + 0.4 * (peso - ibw) : peso;
+    const lbwDen = sexo === "F" ? (8780 + 244 * imc) : (6680 + 216 * imc);
+    const lbw = lbwDen > 0 ? (9270 * peso) / lbwDen : peso;
+    const anciano = edad >= 65;
+
+    const drugs = [
+      { nombre: "Propofol (inducción)", base: "LBW", w: lbw, rango: anciano ? [1.0, 1.5] : [1.5, 2.5], unidad: "mg", nota: anciano ? "Reducido por edad ≥65 años" : "Titular lento en ASA III-IV" },
+      { nombre: "Etomidato", base: "LBW", w: lbw, rango: [0.2, 0.3], unidad: "mg", nota: "Estabilidad hemodinámica; supresión suprarrenal transitoria" },
+      { nombre: "Ketamina (IV)", base: "LBW", w: lbw, rango: [1.0, 2.0], unidad: "mg", nota: "Analgesia + simpaticomimético (broncodilatador)" },
+      { nombre: "Midazolam (co-inducción)", base: "LBW", w: lbw, rango: [0.02, 0.05], unidad: "mg", max: 5, nota: "Máx. bolo inicial 2–5 mg; evitar en anciano frágil" },
+      { nombre: "Fentanilo (inducción)", base: "LBW", w: lbw, rango: [1.0, 3.0], unidad: "mcg", nota: "3–5 min previos a laringoscopia" },
+      { nombre: "Rocuronio (estándar)", base: "IBW", w: ibw, rango: [0.6, 0.6], unidad: "mg", nota: "Intubación 60–90 s; duración 30–40 min" },
+      { nombre: "Rocuronio (ISR)", base: "IBW", w: ibw, rango: [1.2, 1.2], unidad: "mg", nota: "Secuencia rápida 45–60 s; rescate Sugammadex 16 mg/kg" },
+      { nombre: "Cisatracurio", base: "IBW", w: ibw, rango: [0.15, 0.2], unidad: "mg", nota: "Eliminación de Hofmann (ideal en falla renal/hepática)" },
+      { nombre: "Succinilcolina (ISR)", base: "TBW (Real)", w: peso, rango: [1.0, 1.5], unidad: "mg", max: 150, nota: "Peso real por pseudocolinesterasa; máx. 150 mg. Descartar K+ alto/HM." }
+    ].map((d) => {
+      let lo = d.w * d.rango[0], hi = d.w * d.rango[1];
+      if (d.max) { lo = Math.min(lo, d.max); hi = Math.min(hi, d.max); }
+      return { ...d, lo: rnd(lo, 1), hi: rnd(hi, 1) };
+    });
+
+    return { tbw: rnd(peso, 1), ibw: rnd(ibw, 1), abw: rnd(abw, 1), lbw: rnd(lbw, 1), imc: rnd(imc, 1), obeso: imc >= 30, drugs };
+  }
+
+  // 2. Bombas TIVA y Vasoactivos
+  const TIVA_DRUGS = {
+    propofol: { nombre: "Propofol", concDefault: 10000, concLabel: "10 mg/mL (10,000 mcg/mL)", unit: "mcg/kg/min", rango: "50–200 mcg/kg/min (3–12 mg/kg/h)", nota: "Usar ABW en obesidad." },
+    remifentanilo: { nombre: "Remifentanilo", concDefault: 50, concLabel: "50 mcg/mL (2 mg en 40 mL)", unit: "mcg/kg/min", rango: "0.05–0.5 mcg/kg/min", nota: "Usar LBW/IBW; riesgo bradicardia e hiperalgesia." },
+    dexmedetomidina: { nombre: "Dexmedetomidina", concDefault: 4, concLabel: "4 mcg/mL (200 mcg en 50 mL)", unit: "mcg/kg/h", rango: "0.2–0.7 mcg/kg/h", nota: "Vigilar bradicardia e hipotensión." },
+    lidocaina: { nombre: "Lidocaína IV (perfusión)", concDefault: 20000, concLabel: "20 mg/mL (1,000 mg en 50 mL)", unit: "mcg/kg/min", rango: "16–33 mcg/kg/min (1–2 mg/kg/h)", nota: "Usar IBW; máx. 2 mg/kg/h; suspender si bloqueo con AL." },
+    norepinefrina: { nombre: "Norepinefrina", concDefault: 80, concLabel: "80 mcg/mL (4 mg en 50 mL)", unit: "mcg/kg/min", rango: "0.02–0.5 mcg/kg/min", nota: "Preferir CVC; periférica solo temporal." },
+    fenilefrina: { nombre: "Fenilefrina", concDefault: 100, concLabel: "100 mcg/mL (10 mg en 100 mL)", unit: "mcg/kg/min", rango: "0.25–2.0 mcg/kg/min (bolo 50–100 mcg)", nota: "Alfa-1 puro; posible bradicardia refleja." },
+    efedrina: { nombre: "Efedrina", concDefault: 5000, concLabel: "5 mg/mL (50 mg en 10 mL)", unit: "mcg/kg/min", rango: "Bolos 5–10 mg IV c/3–5 min (máx. 50 mg); infusión ref. 1–5 mcg/kg/min", nota: "Taquifilaxia; útil si hipotensión + bradicardia." }
+  };
+
+  function calcBombaTIVA({ drugKey = "propofol", mode = "dose_to_ml", peso = 70, concMcgMl = 10000, value = 100 }) {
+    const d = TIVA_DRUGS[drugKey] || TIVA_DRUGS.propofol;
+    peso = Number(peso); concMcgMl = Number(concMcgMl); value = Number(value);
+    if (!(peso > 0) || !(concMcgMl > 0) || !(value >= 0)) return { error: "Verifica peso, concentración y valor." };
+    const factorTiempo = d.unit === "mcg/kg/min" ? 60 : 1;
+    let mlh = 0, dose = 0;
+    if (mode === "dose_to_ml") { dose = value; mlh = (dose * peso * factorTiempo) / concMcgMl; }
+    else { mlh = value; dose = (mlh * concMcgMl) / (peso * factorTiempo); }
+    const mgPorHora = (mlh * concMcgMl) / 1000;
+    return { drug: d, mode, peso, concMcgMl, dose: rnd(dose, 3), mlh: rnd(mlh, 2), mgPorHora: rnd(mgPorHora, 2), mgKgH: rnd(mgPorHora / peso, 2) };
+  }
+
+  // 3. Anestésicos Locales + Intralipid 20%
+  const AL_LIMITS = {
+    lido_sin: { nombre: "Lidocaína simple", mgKg: 4.5, capMg: 300, concDef: 2.0 },
+    lido_epi: { nombre: "Lidocaína c/ epinefrina", mgKg: 7.0, capMg: 500, concDef: 2.0 },
+    bupi_sin: { nombre: "Bupivacaína simple", mgKg: 2.0, capMg: 175, concDef: 0.5 },
+    bupi_epi: { nombre: "Bupivacaína c/ epinefrina", mgKg: 3.0, capMg: 225, concDef: 0.5 },
+    ropi_sin: { nombre: "Ropivacaína simple", mgKg: 3.0, capMg: 200, concDef: 0.75 },
+    ropi_epi: { nombre: "Ropivacaína c/ epinefrina", mgKg: 3.5, capMg: 250, concDef: 0.75 }
+  };
+
+  function calcAnestLocal({ peso = 70, drug1 = "bupi_sin", conc1Pct = 0.5, mgUsed1 = 0, drug2 = "", mgUsed2 = 0 }) {
+    peso = Number(peso); conc1Pct = Number(conc1Pct);
+    const l1 = AL_LIMITS[drug1] || AL_LIMITS.bupi_sin;
+    const maxMg1 = Math.min(peso * l1.mgKg, l1.capMg);
+    const mgPorMl1 = conc1Pct * 10;
+    const maxMl1 = mgPorMl1 > 0 ? maxMg1 / mgPorMl1 : 0;
+    let pctTox = maxMg1 > 0 ? (Number(mgUsed1 || 0) / maxMg1) * 100 : 0;
+    if (drug2 && AL_LIMITS[drug2] && Number(mgUsed2) > 0) {
+      const l2 = AL_LIMITS[drug2];
+      const maxMg2 = Math.min(peso * l2.mgKg, l2.capMg);
+      pctTox += (Number(mgUsed2) / maxMg2) * 100;
+    }
+    const ge70 = peso >= 70;
+    const lipidBoloMl = ge70 ? 100 : rnd(1.5 * peso, 1);
+    const lipidInfDesc = ge70 ? "200–250 mL en 15–20 min (≈ 15 mL/min)" : `${rnd(0.25 * peso, 1)} mL/min (${rnd(15 * peso, 0)} mL/h)`;
+    return {
+      drug: l1, peso, conc1Pct, maxMg: rnd(maxMg1, 1), maxMl: rnd(maxMl1, 1),
+      pctTox: rnd(pctTox, 1), alertaTox: pctTox >= 100,
+      intralipid: { ge70, boloMl: lipidBoloMl, infDesc: lipidInfDesc, maxMl: rnd(12 * peso, 0) }
+    };
+  }
+
+  // 4. Vía Aérea Difícil + STOP-BANG
+  function calcViaAerea({ mallampati = 1, patil = 1, bellhouse = 1, apertura = 1, cormack = 1, stopBangItems = 0, stopItems = 0, isMale = false, imcGt35 = false, neckGt40 = false }) {
+    let flags = 0;
+    if (Number(mallampati) >= 3) flags++;
+    if (Number(patil) >= 2) flags++;
+    if (Number(bellhouse) >= 2) flags++;
+    if (Number(apertura) >= 2) flags++;
+    if (Number(cormack) >= 3) flags++;
+    const sb = Number(stopBangItems);
+    const sbHigh = sb >= 5 || (Number(stopItems) >= 2 && (isMale || imcGt35 || neckGt40));
+    const sbLevel = sbHigh ? "Alto riesgo SAOS" : (sb >= 3 ? "Riesgo intermedio SAOS" : "Bajo riesgo SAOS");
+    let nivel = "Bajo", cls = "ok", conducta = "Laringoscopia convencional o videolaringoscopia disponible; preoxigenación estándar.";
+    if (flags >= 2 || Number(cormack) >= 3 || Number(apertura) >= 3) {
+      nivel = "Alto (Vía Aérea Difícil Prevista)"; cls = "danger";
+      conducta = "Videolaringoscopio 1ª elección, carro VAD en sala, valorar intubación despierto con fibro, preoxigenación con CPAP/alto flujo y plan CICO preparado (ASA 2022).";
+    } else if (flags === 1 || sbHigh) {
+      nivel = "Intermedio (Precaución)"; cls = "warn";
+      conducta = "Posición en rampa, videolaringoscopio inmediato y dispositivo supraglótico de respaldo a mano.";
+    }
+    return { flags, sb, sbLevel, sbHigh, nivel, cls, conducta };
+  }
+
+  // 5. Riesgo ASA, Lee RCRI, Apfel, Caprini
+  function calcRiesgoQx({ asa = "II", leePts = 0, apfelPts = 0, capriniPts = 0 }) {
+    leePts = clamp(Number(leePts), 0, 6);
+    apfelPts = clamp(Number(apfelPts), 0, 4);
+    capriniPts = Math.max(0, Number(capriniPts));
+    const leeRisk = leePts === 0 ? "3.9% MACE (Bajo)" : leePts === 1 ? "6.0% MACE (Moderado)" : leePts === 2 ? "10.1% MACE (Elevado)" : "≥15% MACE (Alto — valorar troponinas/ECG postop)";
+    const apfelPct = [10, 21, 39, 61, 79][apfelPts];
+    const apfelPlan = apfelPts === 0 ? "Sin profilaxis rutinaria (o 1 fármaco si cirugía emetógena)"
+      : apfelPts === 1 ? "1–2 antieméticos (ej. dexametasona 4 mg)"
+      : apfelPts === 2 ? "2 antieméticos (dexametasona 4 mg + ondansetrón 4 mg)"
+      : "3–4 antieméticos + considerar TIVA con propofol (evitar halogenados/N2O)";
+    let capCat = "Muy bajo / Bajo (0–2)", capPlan = "Deambulación temprana / compresión mecánica.";
+    if (capriniPts >= 9) { capCat = "Muy alto (≥9)"; capPlan = "HBPM/HNF + CNI; valorar profilaxis extendida 28 días."; }
+    else if (capriniPts >= 5) { capCat = "Alto (5–8)"; capPlan = "HBPM/HNF profiláctica + medias/CNI (respetar ventanas ASRA si neuroaxial)."; }
+    else if (capriniPts >= 3) { capCat = "Moderado (3–4)"; capPlan = "HBPM/HNF o compresión neumática intermitente según riesgo hemorrágico."; }
+    return { asa, leePts, leeRisk, apfelPts, apfelPct, apfelPlan, capriniPts, capCat, capPlan };
+  }
+
+  // 6. Ventilación Protectora
+  function calcVentilacion({ sexo = "M", talla = 170, vtMlKg = 7, peep = 5, pplat = 18, fr = 12, fgf = 1.0 }) {
+    talla = Number(talla); vtMlKg = Number(vtMlKg); peep = Number(peep); pplat = Number(pplat); fr = Number(fr); fgf = Number(fgf);
+    const pbw = Math.max((sexo === "F" ? 45.5 : 50) + 0.91 * (talla - 152.4), 10);
+    const vtMl = pbw * vtMlKg;
+    const vmLmin = (vtMl * fr) / 1000;
+    const drivingP = pplat - peep;
+    const compliance = drivingP > 0 ? vtMl / drivingP : 0;
+    let alertaDP = "Protectora (ΔP < 15 cmH2O)", cls = "ok";
+    if (drivingP >= 15 || pplat > 30) {
+      alertaDP = "ALERTA: ΔP ≥ 15 o Pplat > 30 cmH2O — reducir Vt / ajustar PEEP / descartar obstrucción o neumoperitoneo excesivo.";
+      cls = "danger";
+    } else if (drivingP >= 13) { alertaDP = "Límite superior (ΔP 13–14 cmH2O) — vigilar distensibilidad."; cls = "warn"; }
+    const fgfNota = fgf <= 1.0
+      ? "Flujo bajo (≤1 L/min): ahorra halogenado y conserva calor/humedad; vigilar FiO2 inspirada y absorbente CO2."
+      : "Flujo moderado-alto (>1 L/min): mayor consumo volátil; útil en lavado rápido / inducción / emersión.";
+    return { pbw: rnd(pbw, 1), vtMl: rnd(vtMl, 0), vmLmin: rnd(vmLmin, 2), drivingP: rnd(drivingP, 1), compliance: rnd(compliance, 1), alertaDP, cls, fgf, fgfNota };
+  }
+
+  // 7. Reposición Hídrica + EBV y ABL
+  function calcLiquidosABL({ peso = 70, horasAyuno = 6, tipoCx = "moderada", perfilEBV = "hombre", hbIni = 13.5, hbMin = 8.0 }) {
+    peso = Number(peso); horasAyuno = Number(horasAyuno); hbIni = Number(hbIni); hbMin = Number(hbMin);
+    let mantH = peso <= 10 ? 4 * peso : (peso <= 20 ? 40 + 2 * (peso - 10) : 60 + 1 * (peso - 20));
+    const deficitTotal = mantH * Math.max(0, horasAyuno);
+    const perdCxH = peso * ({ minima: 2, moderada: 4, mayor: 6 }[tipoCx] || 4);
+    const primeraHora = mantH + (deficitTotal * 0.5) + perdCxH;
+    const ebv = peso * ({ prematuro: 95, rn: 85, lactante: 80, nino: 75, hombre: 70, mujer: 65, obeso: 60 }[perfilEBV] || 70);
+    const ablSimple = hbIni > hbMin && hbIni > 0 ? ebv * ((hbIni - hbMin) / hbIni) : 0;
+    const ablMedia = hbIni > hbMin && (hbIni + hbMin) > 0 ? ebv * ((hbIni - hbMin) / ((hbIni + hbMin) / 2)) : 0;
+    return { mantH: rnd(mantH, 0), deficitTotal: rnd(deficitTotal, 0), perdCxH: rnd(perdCxH, 0), primeraHora: rnd(primeraHora, 0), ebv: rnd(ebv, 0), ablSimple: rnd(ablSimple, 0), ablMedia: rnd(ablMedia, 0) };
+  }
+
+  // 8. Reversión BNM + Ventanas ASRA
+  function calcReversionBNM({ peso = 70, estadoTOF = "moderado", bnm = "rocuronio" }) {
+    peso = Number(peso);
+    const isEsteroideo = (bnm === "rocuronio" || bnm === "vecuronio");
+    let sugMgKg = 0, sugDesc = "", neoMg = 0, atroMg = 0, alerta = "";
+    if (estadoTOF === "rescate16") {
+      sugMgKg = 16;
+      sugDesc = isEsteroideo ? `Sugammadex 16 mg/kg = ${rnd(16 * peso, 0)} mg IV bolo inmediato (rescate tras rocuronio 1.2 mg/kg).` : "Sugammadex NO revierte bencilisoquinolinas (cisatracurio).";
+      alerta = "Neostigmina contraindicada/ineficaz en bloqueo profundo inmediato.";
+    } else if (estadoTOF === "profundo") {
+      sugMgKg = 4;
+      sugDesc = isEsteroideo ? `Sugammadex 4 mg/kg = ${rnd(4 * peso, 0)} mg IV (TOF 0, PTC ≥ 1–2).` : "Sugammadex NO revierte cisatracurio; esperar recuperación espontánea a TOF ≥ 2.";
+      alerta = "NO administrar neostigmina con TOF = 0 (riesgo de debilidad residual severa).";
+    } else if (estadoTOF === "moderado") {
+      sugMgKg = 2; neoMg = Math.min(rnd(0.05 * peso, 2), 5.0); atroMg = rnd(Math.min(neoMg * 0.5, 2.0), 2);
+      sugDesc = isEsteroideo ? `Sugammadex 2 mg/kg = ${rnd(2 * peso, 0)} mg IV.` : "Usar Neostigmina + Atropina (cisatracurio no responde a sugammadex).";
+      alerta = "Confirmar TOFR ≥ 0.90 con monitor cuantitativo antes de extubar (ASA 2023).";
+    } else {
+      sugMgKg = 2; neoMg = Math.min(rnd(0.025 * peso, 2), 2.5); atroMg = rnd(neoMg * 0.5, 2);
+      sugDesc = isEsteroideo ? `Sugammadex 2 mg/kg = ${rnd(2 * peso, 0)} mg IV (si TOFR < 0.9).` : "Neostigmina dosis baja si TOFR 0.4–0.89.";
+      alerta = "Si TOFR cuantitativo ya es ≥ 0.90, no requiere reversión farmacológica.";
+    }
+    return { peso, estadoTOF, bnm, isEsteroideo, sugMg: isEsteroideo ? rnd(sugMgKg * peso, 0) : 0, sugMgKg, sugDesc, neoMg, atroMg, alerta };
+  }
+
+  const ASRA_DRUGS = {
+    hnf_prof: { nombre: "Heparina NF profiláctica (5,000 U SC c/8–12h)", pre: "4–6 h (o TTPa normal)", postCat: "1 h tras punción/retiro", cat: "Permitido con vigilancia", nota: "Revisar plaquetas si >4 días (TIH)." },
+    hnf_iv: { nombre: "Heparina NF IV terapéutica", pre: "4–6 h y TTPa normal", postCat: "1 h tras punción; retirar catéter 4–6 h tras suspender", cat: "Retirar antes de reiniciar IV", nota: "Confirmar TTPa normal." },
+    enoxa_prof: { nombre: "Enoxaparina profiláctica (40 mg SC c/24h)", pre: "12 h desde última dosis", postCat: "4 h tras retiro (≥12 h post-punción)", cat: "Compatible dosis única diaria", nota: "Extender a 24 h si TFG < 30 mL/min." },
+    enoxa_ter: { nombre: "Enoxaparina terapéutica (1 mg/kg c/12h)", pre: "24 h desde última dosis", postCat: "4 h tras retiro (≥24 h post-punción traumática)", cat: "NO mantener catéter epidural", nota: "Precaución extrema si TFG < 30 mL/min." },
+    rivaroxaban: { nombre: "Rivaroxabán (DOAC anti-Xa)", pre: "72 h (3 días)", postCat: "6 h tras retiro de catéter", cat: "NO mantener catéter", nota: "Verificar TFG; riesgo aumentado si <30 mL/min." },
+    apixaban: { nombre: "Apixabán (DOAC anti-Xa)", pre: "72 h (3 días)", postCat: "6 h tras retiro de catéter", cat: "NO mantener catéter", nota: "En ERC avanzada considerar anti-Xa." },
+    dabigatran: { nombre: "Dabigatrán (inhibidor trombina)", pre: "72 h (TFG ≥80) · 96 h (TFG 50–79) · 120 h (TFG 30–49) · Contraindicado <30", postCat: "6 h tras retiro", cat: "NO mantener catéter", nota: "Eliminación 80% renal: TFG obligatoria." },
+    warfarina: { nombre: "Warfarina / Acenocumarol", pre: "4–5 días + INR normal (<1.4–1.5)", postCat: "Retirar catéter solo con INR < 1.5", cat: "Si INR > 1.5 diferir retiro", nota: "Confirmar INR reciente siempre." },
+    clopidogrel: { nombre: "Clopidogrel (P2Y12)", pre: "5–7 días", postCat: "Inmediato sin carga (6 h si carga)", cat: "NO mantener catéter con carga", nota: "Coordinar con cardiología si stent reciente." },
+    ticagrelor: { nombre: "Ticagrelor (P2Y12)", pre: "5–7 días", postCat: "6 h tras retiro (24 h si carga)", cat: "NO mantener catéter", nota: "Inhibición reversible pero potente." },
+    prasugrel: { nombre: "Prasugrel (P2Y12)", pre: "7–10 días", postCat: "6 h tras retiro", cat: "NO mantener catéter", nota: "Inhibición plaquetaria prolongada." },
+    aas_aine: { nombre: "AAS / AINEs aislados", pre: "Sin suspensión obligatoria (0 h)", postCat: "Sin restricción", cat: "Permitido", nota: "Riesgo aditivo si se combinan con heparinas." }
+  };
+
+  let activeCalc = "c-pesos";
+  function renderMotor(calcId) {
+    activeCalc = calcId || activeCalc;
+    document.querySelectorAll("#motor-subnav .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.calc === activeCalc));
+    const px = getActivePatient();
+    const st = $("motor-stage");
+    if (!st) return;
+
+    if (activeCalc === "c-pesos") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">1. Pesos Clínicos y Dosis de Inducción / BNM</div><div class="card-sub">Devine (IBW) · ABW 40% · Janmahasatian (LBW) · SOBA / Miller's</div></div><span class="badge accent">Offline</span></div>
+        <div class="grid-2">
+          <div class="field"><label>Sexo</label><select id="cp-sexo"><option value="M" ${px.sexo==="M"?"selected":""}>Hombre</option><option value="F" ${px.sexo==="F"?"selected":""}>Mujer</option></select></div>
+          <div class="field"><label>Edad (años)</label><input id="cp-edad" type="number" value="${px.edad}" min="1" max="120"/></div>
+          <div class="field"><label>Peso real (kg)</label><input id="cp-peso" type="number" step="0.1" value="${px.peso}" min="5" max="300"/></div>
+          <div class="field"><label>Talla (cm)</label><input id="cp-talla" type="number" value="${px.talla}" min="80" max="230"/></div>
+        </div><div id="cp-out"></div><div class="source-line">Fuentes: Devine 1974; Janmahasatian 2005; SOBA UK 2015; Miller's Anesthesia 9ª ed.</div></div>`;
+      const upd = () => {
+        const r = calcPesosInduccion({ sexo: $("cp-sexo").value, edad: $("cp-edad").value, peso: $("cp-peso").value, talla: $("cp-talla").value });
+        $("cp-out").innerHTML = `<div class="kpi-grid">
+          <div class="kpi"><div class="k">Peso Real (TBW)</div><div class="v">${r.tbw} kg</div><div class="s">IMC ${r.imc} kg/m² ${r.obeso?'<span class="badge warn">Obesidad</span>':''}</div></div>
+          <div class="kpi"><div class="k">Peso Ideal (IBW)</div><div class="v">${r.ibw} kg</div><div class="s">Rocuronio · Cisatracurio</div></div>
+          <div class="kpi"><div class="k">Peso Corregido (ABW)</div><div class="v">${r.abw} kg</div><div class="s">Mantenimiento Propofol</div></div>
+          <div class="kpi"><div class="k">Peso Magro (LBW)</div><div class="v">${r.lbw} kg</div><div class="s">Inducción · Fentanilo</div></div>
+        </div><div class="tbl-wrap"><table><thead><tr><th>Fármaco</th><th>Base</th><th>Dosis</th><th>Nota</th></tr></thead><tbody>
+          ${r.drugs.map((d) => `<tr><td><strong>${esc(d.nombre)}</strong></td><td>${esc(d.base)}</td><td class="mono"><strong>${d.lo===d.hi?d.lo:d.lo+"–"+d.hi} ${d.unidad}</strong></td><td style="font-size:12px;color:var(--muted)">${esc(d.nota)}</td></tr>`).join("")}
+        </tbody></table></div>`;
+      };
+      ["cp-sexo","cp-edad","cp-peso","cp-talla"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+    } else if (activeCalc === "c-tiva") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">2. Bombas TIVA y Vasoactivos (Bidireccional)</div><div class="card-sub">Conversión exacta mcg/kg/min o mcg/kg/h ↔ mL/h</div></div><span class="badge accent">7 fármacos</span></div>
+        <div class="grid-2">
+          <div class="field"><label>Fármaco</label><select id="ct-drug">${Object.entries(TIVA_DRUGS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label>Dirección</label><select id="ct-mode"><option value="dose_to_ml">Dosis → mL/h</option><option value="ml_to_dose">mL/h → Dosis</option></select></div>
+          <div class="field"><label>Peso de cálculo (kg)</label><input id="ct-peso" type="number" step="0.1" value="${px.peso}"/></div>
+          <div class="field"><label>Concentración (mcg/mL)</label><input id="ct-conc" type="number" step="1" value="10000"/></div>
+        </div>
+        <div class="field"><label id="ct-val-lbl">Dosis objetivo (mcg/kg/min)</label><input id="ct-val" type="number" step="0.01" value="100"/></div>
+        <div id="ct-out"></div><div class="source-line">Fuentes: Guías TIVA SIVA/AAGBI 2019; NOM-006-SSA3-2011.</div></div>`;
+      const syncDrug = () => {
+        const d = TIVA_DRUGS[$("ct-drug").value];
+        $("ct-conc").value = d.concDefault;
+        const defs = { propofol: 100, remifentanilo: 0.15, dexmedetomidina: 0.4, lidocaina: 25, norepinefrina: 0.08, fenilefrina: 0.5, efedrina: 2 };
+        if ($("ct-mode").value === "dose_to_ml") $("ct-val").value = defs[$("ct-drug").value] || 1;
+        upd();
+      };
+      const upd = () => {
+        const d = TIVA_DRUGS[$("ct-drug").value], mode = $("ct-mode").value;
+        $("ct-val-lbl").textContent = mode === "dose_to_ml" ? `Dosis objetivo (${d.unit})` : "Velocidad de bomba (mL/h)";
+        const r = calcBombaTIVA({ drugKey: $("ct-drug").value, mode, peso: $("ct-peso").value, concMcgMl: $("ct-conc").value, value: $("ct-val").value });
+        if (r.error) { $("ct-out").innerHTML = `<div class="res-box danger">${esc(r.error)}</div>`; return; }
+        $("ct-out").innerHTML = `<div class="kpi-grid">
+          <div class="kpi"><div class="k">Velocidad Bomba</div><div class="v">${r.mlh} mL/h</div><div class="s">${esc(d.concLabel)}</div></div>
+          <div class="kpi"><div class="k">Dosis Efectiva</div><div class="v">${r.dose} <span style="font-size:12px">${d.unit}</span></div><div class="s">${r.mgPorHora} mg/h (${r.mgKgH} mg/kg/h)</div></div>
+        </div><div class="res-box" style="font-size:13px"><strong>Rango habitual:</strong> ${esc(d.rango)}<br><strong>Nota:</strong> ${esc(d.nota)}</div>`;
+      };
+      $("ct-drug").addEventListener("change", syncDrug);
+      ["ct-mode","ct-peso","ct-conc","ct-val"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+    } else if (activeCalc === "c-al") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">3. Dosis Máxima Anestésicos Locales + Intralipid 20%</div><div class="card-sub">Seguridad en bloqueos y rescate LAST (ASRA 2020)</div></div><span class="badge warn">LAST</span></div>
+        <div class="grid-2">
+          <div class="field"><label>Peso clínico seguro (kg)</label><input id="cal-peso" type="number" step="0.1" value="${px.peso}"/></div>
+          <div class="field"><label>Anestésico local 1</label><select id="cal-d1">${Object.entries(AL_LIMITS).map(([k,v])=>`<option value="${k}" ${k==="bupi_sin"?"selected":""}>${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label>Concentración (%)</label><select id="cal-c1"><option value="0.25">0.25% (2.5 mg/mL)</option><option value="0.5" selected>0.5% (5 mg/mL)</option><option value="0.75">0.75% (7.5 mg/mL)</option><option value="1">1% (10 mg/mL)</option><option value="2">2% (20 mg/mL)</option></select></div>
+          <div class="field"><label>Dosis planeada AL 1 (mg, opc.)</label><input id="cal-m1" type="number" value="0" min="0"/></div>
+          <div class="field"><label>Mezcla AL 2 (opcional)</label><select id="cal-d2"><option value="">Ninguno</option>${Object.entries(AL_LIMITS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label>Dosis planeada AL 2 (mg, opc.)</label><input id="cal-m2" type="number" value="0" min="0"/></div>
+        </div><div id="cal-out"></div><div class="source-line">Fuentes: ASRA Practice Advisory on LAST (Neal et al. 2020).</div></div>`;
+      const upd = () => {
+        const r = calcAnestLocal({ peso: $("cal-peso").value, drug1: $("cal-d1").value, conc1Pct: $("cal-c1").value, mgUsed1: $("cal-m1").value, drug2: $("cal-d2").value, mgUsed2: $("cal-m2").value });
+        $("cal-out").innerHTML = `<div class="kpi-grid">
+          <div class="kpi"><div class="k">Dosis Máx. (${esc(r.drug.nombre)})</div><div class="v">${r.maxMg} mg</div><div class="s">${r.drug.mgKg} mg/kg · Tope ${r.drug.capMg} mg</div></div>
+          <div class="kpi"><div class="k">Volumen Máx. al ${r.conc1Pct}%</div><div class="v">${r.maxMl} mL</div><div class="s">(${r.conc1Pct*10} mg/mL)</div></div>
+        </div>
+        ${r.pctTox > 0 ? `<div class="res-box ${r.alertaTox?'danger':(r.pctTox>=80?'warn':'ok')}"><strong>Carga tóxica combinada: ${r.pctTox}% del límite.</strong> ${r.alertaTox ? '¡EXCEDE DOSIS TÓXICA! Reducir dosis.' : 'Dentro de margen; aspirar c/3–5 mL.'}</div>` : ''}
+        <div class="res-box warn"><strong>Rescate Intralipid 20% (${r.peso} kg):</strong><br>• Bolo IV (2–3 min): <strong>${r.intralipid.boloMl} mL</strong><br>• Infusión: ${esc(r.intralipid.infDesc)}<br>• Tope acumulado (12 mL/kg): <strong>${r.intralipid.maxMl} mL</strong></div>`;
+      };
+      ["cal-peso","cal-d1","cal-c1","cal-m1","cal-d2","cal-m2"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+    } else if (activeCalc === "c-va") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">4. Predictores de Vía Aérea Difícil y STOP-BANG</div><div class="card-sub">Mallampati · Patil-Aldreti · Bellhouse-Dore · Apertura oral · Cormack-Lehane</div></div></div>
+        <div class="grid-2">
+          <div class="field"><label>Mallampati modificado</label><select id="va-mal"><option value="1">I — Paladar, úvula, pilares</option><option value="2">II — Paladar y úvula</option><option value="3">III — Solo base de úvula</option><option value="4">IV — Solo paladar duro</option></select></div>
+          <div class="field"><label>Patil-Aldreti</label><select id="va-pat"><option value="1">I — &gt; 6.5 cm</option><option value="2">II — 6.0–6.5 cm</option><option value="3">III — &lt; 6.0 cm</option></select></div>
+          <div class="field"><label>Bellhouse-Dore</label><select id="va-bel"><option value="1">I — Normal (35°)</option><option value="2">II — Reducción 1/3</option><option value="3">III — Reducción 2/3</option><option value="4">IV — Nula</option></select></div>
+          <div class="field"><label>Apertura oral</label><select id="va-ape"><option value="1">I — ≥ 3.0 cm</option><option value="2">II — 2.6–2.9 cm</option><option value="3">III — 2.0–2.5 cm</option><option value="4">IV — &lt; 2.0 cm</option></select></div>
+          <div class="field"><label>Cormack-Lehane</label><select id="va-cor"><option value="1">I — Glotis completa</option><option value="2">II — Comisura posterior</option><option value="3">III — Solo epiglotis</option><option value="4">IV — No se ve epiglotis</option></select></div>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--accent);margin:6px 0">STOP-BANG (SAOS)</div>
+        <div class="grid-2">
+          <label class="check-row"><input type="checkbox" class="sb-chk sb-stop" id="sb-s"/> <strong>S</strong> Ronquido fuerte</label>
+          <label class="check-row"><input type="checkbox" class="sb-chk sb-stop" id="sb-t"/> <strong>T</strong> Cansancio diurno</label>
+          <label class="check-row"><input type="checkbox" class="sb-chk sb-stop" id="sb-o"/> <strong>O</strong> Apnea observada</label>
+          <label class="check-row"><input type="checkbox" class="sb-chk sb-stop" id="sb-p"/> <strong>P</strong> Hipertensión arterial</label>
+          <label class="check-row"><input type="checkbox" class="sb-chk" id="sb-b"/> <strong>B</strong> IMC &gt; 35</label>
+          <label class="check-row"><input type="checkbox" class="sb-chk" id="sb-a"/> <strong>A</strong> Edad &gt; 50</label>
+          <label class="check-row"><input type="checkbox" class="sb-chk" id="sb-n"/> <strong>N</strong> Cuello &gt; 40 cm</label>
+          <label class="check-row"><input type="checkbox" class="sb-chk" id="sb-g" ${px.sexo==="M"?"checked":""}/> <strong>G</strong> Masculino</label>
+        </div><div id="va-out"></div><div class="source-line">Fuentes: ASA Difficult Airway 2022; Chung F et al. Chest 2016.</div></div>`;
+      const upd = () => {
+        const r = calcViaAerea({
+          mallampati: $("va-mal").value, patil: $("va-pat").value, bellhouse: $("va-bel").value,
+          apertura: $("va-ape").value, cormack: $("va-cor").value,
+          stopBangItems: document.querySelectorAll(".sb-chk:checked").length,
+          stopItems: document.querySelectorAll(".sb-stop:checked").length,
+          isMale: $("sb-g").checked, imcGt35: $("sb-b").checked, neckGt40: $("sb-n").checked
+        });
+        $("va-out").innerHTML = `<div class="res-box ${r.cls}"><strong>Vía Aérea: ${esc(r.nivel)}</strong> (${r.flags} predictores)<br><strong>STOP-BANG:</strong> ${r.sb}/8 — ${esc(r.sbLevel)}<div style="margin-top:6px;font-size:13px">${esc(r.conducta)}</div></div>`;
+      };
+      ["va-mal","va-pat","va-bel","va-ape","va-cor"].forEach((id) => $(id).addEventListener("change", upd));
+      document.querySelectorAll(".sb-chk").forEach((el) => el.addEventListener("change", upd)); upd();
+    } else if (activeCalc === "c-riesgo") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">5. Riesgo Anestésico-Quirúrgico</div><div class="card-sub">ASA · Lee RCRI · Apfel NVPO · Caprini ETV</div></div></div>
+        <div class="field"><label>Estado Físico ASA</label><select id="rq-asa">
+          <option value="I" ${px.asa==="I"?"selected":""}>ASA I — Paciente sano</option>
+          <option value="II" ${px.asa.startsWith("II")?"selected":""}>ASA II — Enfermedad sistémica leve controlada</option>
+          <option value="III" ${px.asa.startsWith("III")?"selected":""}>ASA III — Enfermedad sistémica grave con limitación</option>
+          <option value="IV" ${px.asa.startsWith("IV")?"selected":""}>ASA IV — Amenaza constante para la vida</option>
+          <option value="V">ASA V — Moribundo</option><option value="VI">ASA VI — Muerte encefálica</option>
+        </select></div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--accent);margin:6px 0 4px">Lee RCRI (1 pt c/u)</div>
+        <div class="grid-2">
+          <label class="check-row"><input type="checkbox" class="lee-c"/> Cirugía alto riesgo</label>
+          <label class="check-row"><input type="checkbox" class="lee-c"/> Cardiopatía isquémica</label>
+          <label class="check-row"><input type="checkbox" class="lee-c"/> Insuficiencia cardiaca</label>
+          <label class="check-row"><input type="checkbox" class="lee-c"/> EVC / AIT previo</label>
+          <label class="check-row"><input type="checkbox" class="lee-c"/> DM con insulina</label>
+          <label class="check-row"><input type="checkbox" class="lee-c"/> Creatinina &gt; 2.0 mg/dL</label>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--accent);margin:6px 0 4px">Apfel NVPO (1 pt c/u)</div>
+        <div class="grid-2">
+          <label class="check-row"><input type="checkbox" class="apf-c" ${px.sexo==="F"?"checked":""}/> Sexo femenino</label>
+          <label class="check-row"><input type="checkbox" class="apf-c" checked/> No fumador</label>
+          <label class="check-row"><input type="checkbox" class="apf-c"/> Historia NVPO/cinetosis</label>
+          <label class="check-row"><input type="checkbox" class="apf-c" checked/> Opioides postop</label>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--accent);margin:6px 0 4px">Caprini ETV</div>
+        <div class="grid-2">
+          <label class="check-row"><input type="checkbox" class="cap-c" data-pts="1"/> Edad 41–60 (+1)</label>
+          <label class="check-row"><input type="checkbox" class="cap-c" data-pts="2"/> Edad 61–74 (+2)</label>
+          <label class="check-row"><input type="checkbox" class="cap-c" data-pts="3"/> Edad ≥ 75 (+3)</label>
+          <label class="check-row"><input type="checkbox" class="cap-c" data-pts="1"/> IMC &gt; 25 (+1)</label>
+          <label class="check-row"><input type="checkbox" class="cap-c" data-pts="2"/> Cirugía mayor &gt;45 min (+2)</label>
+          <label class="check-row"><input type="checkbox" class="cap-c" data-pts="2"/> Cáncer activo (+2)</label>
+          <label class="check-row"><input type="checkbox" class="cap-c" data-pts="3"/> Historia TVP/TEP (+3)</label>
+          <label class="check-row"><input type="checkbox" class="cap-c" data-pts="5"/> Artroplastia/Fx cadera (+5)</label>
+        </div><div id="rq-out"></div><div class="source-line">Fuentes: ASA 2020; Lee 1999 / Duceppe 2017; Apfel 1999 / Gan 2020; Caprini 2013.</div></div>`;
+      const upd = () => {
+        let cap = 0; document.querySelectorAll(".cap-c:checked").forEach((c) => cap += Number(c.dataset.pts || 0));
+        const r = calcRiesgoQx({ asa: $("rq-asa").value, leePts: document.querySelectorAll(".lee-c:checked").length, apfelPts: document.querySelectorAll(".apf-c:checked").length, capriniPts: cap });
+        $("rq-out").innerHTML = `<div class="kpi-grid">
+          <div class="kpi"><div class="k">ASA / Lee RCRI</div><div class="v">ASA ${esc(r.asa)} · ${r.leePts}/6</div><div class="s">${esc(r.leeRisk)}</div></div>
+          <div class="kpi"><div class="k">Apfel NVPO</div><div class="v">${r.apfelPts}/4 (${r.apfelPct}%)</div><div class="s">${esc(r.apfelPlan)}</div></div>
+        </div><div class="res-box ${r.capriniPts>=5?'warn':'ok'}" style="font-size:13px"><strong>Caprini: ${r.capriniPts} pts — ${esc(r.capCat)}</strong><br>${esc(r.capPlan)}</div>`;
+      };
+      $("rq-asa").addEventListener("change", upd);
+      document.querySelectorAll(".lee-c,.apf-c,.cap-c").forEach((el) => el.addEventListener("change", upd)); upd();
+    } else if (activeCalc === "c-vent") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">6. Ventilación Mecánica Protectora Intraoperatoria</div><div class="card-sub">PBW · Vt 6–8 mL/kg · PEEP · Driving Pressure (ΔP) · FGF</div></div></div>
+        <div class="grid-2">
+          <div class="field"><label>Sexo</label><select id="vt-sexo"><option value="M" ${px.sexo==="M"?"selected":""}>Hombre</option><option value="F" ${px.sexo==="F"?"selected":""}>Mujer</option></select></div>
+          <div class="field"><label>Talla (cm)</label><input id="vt-talla" type="number" value="${px.talla}"/></div>
+          <div class="field"><label>Vt (mL/kg PBW)</label><select id="vt-mlkg"><option value="6">6 mL/kg</option><option value="7" selected>7 mL/kg</option><option value="8">8 mL/kg</option></select></div>
+          <div class="field"><label>FR (rpm)</label><input id="vt-fr" type="number" value="12"/></div>
+          <div class="field"><label>PEEP (cmH2O)</label><input id="vt-peep" type="number" value="5"/></div>
+          <div class="field"><label>Pplat (cmH2O)</label><input id="vt-pplat" type="number" value="18"/></div>
+        </div>
+        <div class="field"><label>Flujo de Gas Fresco — FGF (L/min)</label><input id="vt-fgf" type="number" step="0.1" value="1.0"/></div>
+        <div id="vt-out"></div><div class="source-line">Fuentes: Young CC et al. Br J Anaesth 2019; Neto AS et al. Lancet Respir Med 2016.</div></div>`;
+      const upd = () => {
+        const r = calcVentilacion({ sexo: $("vt-sexo").value, talla: $("vt-talla").value, vtMlKg: $("vt-mlkg").value, fr: $("vt-fr").value, peep: $("vt-peep").value, pplat: $("vt-pplat").value, fgf: $("vt-fgf").value });
+        $("vt-out").innerHTML = `<div class="kpi-grid">
+          <div class="kpi"><div class="k">PBW / Vt Protector</div><div class="v">${r.vtMl} mL</div><div class="s">PBW ${r.pbw} kg · VM ${r.vmLmin} L/min</div></div>
+          <div class="kpi"><div class="k">Driving Pressure (ΔP)</div><div class="v">${r.drivingP} cmH2O</div><div class="s">Compliance: ${r.compliance} mL/cmH2O</div></div>
+        </div><div class="res-box ${r.cls}" style="font-size:13px"><strong>Evaluación:</strong> ${esc(r.alertaDP)}</div><div class="res-box" style="font-size:12.5px"><strong>FGF (${r.fgf} L/min):</strong> ${esc(r.fgfNota)}</div>`;
+      };
+      ["vt-sexo","vt-talla","vt-mlkg","vt-fr","vt-peep","vt-pplat","vt-fgf"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+    } else if (activeCalc === "c-fluid") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">7. Reposición Hídrica Perioperatoria · EBV y ABL</div><div class="card-sub">Regla 4-2-1 · Pérdidas Qx · Pérdida Sanguínea Permisible</div></div></div>
+        <div class="grid-2">
+          <div class="field"><label>Peso (kg)</label><input id="fl-peso" type="number" step="0.1" value="${px.peso}"/></div>
+          <div class="field"><label>Horas de ayuno</label><input id="fl-ayuno" type="number" value="6"/></div>
+          <div class="field"><label>Trauma quirúrgico</label><select id="fl-cx"><option value="minima">Mínimo (2 mL/kg/h)</option><option value="moderada" selected>Moderado (4 mL/kg/h)</option><option value="mayor">Mayor (6 mL/kg/h)</option></select></div>
+          <div class="field"><label>Perfil EBV</label><select id="fl-ebv"><option value="hombre" ${px.sexo==="M"?"selected":""}>Hombre (70 mL/kg)</option><option value="mujer" ${px.sexo==="F"?"selected":""}>Mujer (65 mL/kg)</option><option value="obeso">Obeso (60 mL/kg)</option><option value="nino">Niño (75 mL/kg)</option><option value="lactante">Lactante (80 mL/kg)</option><option value="rn">RN (85 mL/kg)</option><option value="prematuro">Prematuro (95 mL/kg)</option></select></div>
+          <div class="field"><label>Hb inicial (g/dL)</label><input id="fl-hbi" type="number" step="0.1" value="13.5"/></div>
+          <div class="field"><label>Hb mínima permisible</label><input id="fl-hbf" type="number" step="0.1" value="8.0"/></div>
+        </div><div id="fl-out"></div><div class="source-line">Fuentes: Holliday-Segar 1957; Gross JB Anesthesiology 1983; ERAS / ASA Fasting 2023.</div></div>`;
+      const upd = () => {
+        const r = calcLiquidosABL({ peso: $("fl-peso").value, horasAyuno: $("fl-ayuno").value, tipoCx: $("fl-cx").value, perfilEBV: $("fl-ebv").value, hbIni: $("fl-hbi").value, hbMin: $("fl-hbf").value });
+        $("fl-out").innerHTML = `<div class="kpi-grid">
+          <div class="kpi"><div class="k">Mantenimiento 4-2-1</div><div class="v">${r.mantH} mL/h</div><div class="s">Déficit ayuno: ${r.deficitTotal} mL</div></div>
+          <div class="kpi"><div class="k">1ª Hora (Guía clásica)</div><div class="v">${r.primeraHora} mL</div><div class="s">Pérdida Qx: ${r.perdCxH} mL/h</div></div>
+          <div class="kpi"><div class="k">Volumen Sanguíneo (EBV)</div><div class="v">${r.ebv} mL</div><div class="s">Estimado por perfil</div></div>
+          <div class="kpi"><div class="k">Pérdida Permisible (ABL)</div><div class="v">${r.ablSimple} mL</div><div class="s">Fórmula Gross: ${r.ablMedia} mL</div></div>
+        </div><div class="res-box" style="font-size:12.5px"><strong>ERAS:</strong> Preferir Hartmann/Ringer Lactato; guiar bolos por VPP &lt;13% y lactato para evitar sobrecarga.</div>`;
+      };
+      ["fl-peso","fl-ayuno","fl-cx","fl-ebv","fl-hbi","fl-hbf"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+    } else if (activeCalc === "c-bnm") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">8. Reversión de BNM (TOF) + Ventanas ASRA Neuroaxial</div><div class="card-sub">Sugammadex 2/4/16 mg/kg · Neostigmina + Atropina · Anticoagulantes ASRA</div></div></div>
+        <div class="grid-2">
+          <div class="field"><label>Peso (kg)</label><input id="bn-peso" type="number" step="0.1" value="${px.peso}"/></div>
+          <div class="field"><label>Relajante</label><select id="bn-drug"><option value="rocuronio">Rocuronio</option><option value="vecuronio">Vecuronio</option><option value="cisatracurio">Cisatracurio</option></select></div>
+        </div>
+        <div class="field"><label>Profundidad TOF / PTC</label><select id="bn-tof">
+          <option value="moderado">Moderado (TOF ≥ 2 respuestas)</option>
+          <option value="profundo">Profundo (TOF = 0, PTC ≥ 1–2)</option>
+          <option value="rescate16">Rescate inmediato (3 min post rocuronio 1.2 mg/kg / CICO)</option>
+          <option value="superficial">Superficial (TOF 4, TOFR 0.4–0.89)</option>
+        </select></div><div id="bn-out"></div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:14px 0"/>
+        <div style="font-size:14px;font-weight:800;margin-bottom:6px;color:var(--gold)">Ventanas ASRA para Bloqueo Neuroaxial</div>
+        <div class="field"><label>Anticoagulante / Antiagregante</label><select id="asra-drug">${Object.entries(ASRA_DRUGS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
+        <div id="asra-out"></div><div class="source-line">Fuentes: ASA Neuromuscular Blockade 2023; ASRA Antithrombotic Guidelines 2018/2025.</div></div>`;
+      const upd = () => {
+        const r = calcReversionBNM({ peso: $("bn-peso").value, bnm: $("bn-drug").value, estadoTOF: $("bn-tof").value });
+        $("bn-out").innerHTML = `<div class="res-box ${r.estadoTOF==='rescate16'?'danger':'ok'}" style="font-size:13px"><strong>Sugammadex:</strong> ${esc(r.sugDesc)}<br>${r.neoMg>0?`<strong>Alternativa Neostigmina + Atropina:</strong> Neostigmina <strong>${r.neoMg} mg</strong> IV + Atropina <strong>${r.atroMg} mg</strong> IV.<br>`:''}<div style="margin-top:4px;color:var(--warn-ink)"><strong>Meta ASA 2023:</strong> ${esc(r.alerta)}</div></div>`;
+        const a = ASRA_DRUGS[$("asra-drug").value];
+        const gfr = calcCKDEPI2021(px.cr, px.edad, px.sexo);
+        $("asra-out").innerHTML = `<div class="res-box ${$("asra-drug").value==='aas_aine'?'ok':'warn'}" style="font-size:13px"><strong>Antes de punción:</strong> ${esc(a.pre)}<br><strong>Post punción/retiro:</strong> ${esc(a.postCat)}<br><strong>Catéter:</strong> ${esc(a.cat)}<br><strong>Nota:</strong> ${esc(a.nota)}${gfr!==null&&gfr<50?`<br><span class="badge danger">TFG paciente activo: ${gfr} mL/min — verificar ajuste renal</span>`:''}</div>`;
+      };
+      ["bn-peso","bn-drug","bn-tof","asra-drug"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+    }
+  }
+
+
+  let crisisSec = 0, crisisInt = null, activeCrisis = "cr-va";
+  function updateTimerUI() {
+    const el = $("crisis-timer");
+    if (el) el.textContent = `${String(Math.floor(crisisSec/60)).padStart(2,"0")}:${String(crisisSec%60).padStart(2,"0")}`;
+  }
+  function toggleCrisisTimer() {
+    if (crisisInt) { clearInterval(crisisInt); crisisInt = null; $("btn-timer-toggle").textContent = "Reanudar"; }
+    else { crisisInt = setInterval(() => { crisisSec++; updateTimerUI(); }, 1000); $("btn-timer-toggle").textContent = "Pausar"; }
+  }
+  function resetCrisisTimer() { clearInterval(crisisInt); crisisInt = null; crisisSec = 0; $("btn-timer-toggle").textContent = "Iniciar"; updateTimerUI(); }
+
+  function calcDantrolenoHM(peso) {
+    peso = Math.max(Number(peso) || 70, 5);
+    const inicialMg = rnd(2.5 * peso, 1);
+    const frascosIni = Math.ceil(inicialMg / 20);
+    const maxMg = rnd(10 * peso, 0);
+    return { peso, inicialMg, frascosIni, aguaIniMl: frascosIni * 60, maxMg, frascosMax: Math.ceil(maxMg / 20) };
+  }
+
+  const OPIOID_TABLE = {
+    morfina_iv:   { nombre: "Morfina IV", factorToOralMME: 3.0, unidad: "mg" },
+    morfina_vo:   { nombre: "Morfina VO", factorToOralMME: 1.0, unidad: "mg" },
+    fentanilo_iv: { nombre: "Fentanilo IV (mcg)", factorToOralMME: 0.3, unidad: "mcg" },
+    hidromorf_iv: { nombre: "Hidromorfona IV", factorToOralMME: 20.0, unidad: "mg" },
+    oxicodona_vo: { nombre: "Oxicodona VO", factorToOralMME: 1.5, unidad: "mg" },
+    tramadol_iv:  { nombre: "Tramadol IV", factorToOralMME: 0.3, unidad: "mg" },
+    tramadol_vo:  { nombre: "Tramadol VO", factorToOralMME: 0.2, unidad: "mg" },
+    bupre_sl:     { nombre: "Buprenorfina SL", factorToOralMME: 30.0, unidad: "mg" },
+    nalbufina_iv: { nombre: "Nalbufina IV", factorToOralMME: 3.0, unidad: "mg" }
+  };
+
+  function calcEquianalgesia({ fromKey = "morfina_iv", dose24h = 10, toKey = "oxicodona_vo", reductionPct = 30 }) {
+    const f = OPIOID_TABLE[fromKey] || OPIOID_TABLE.morfina_iv;
+    const t = OPIOID_TABLE[toKey] || OPIOID_TABLE.oxicodona_vo;
+    dose24h = Math.max(Number(dose24h) || 0, 0);
+    reductionPct = clamp(Number(reductionPct) || 0, 0, 75);
+    const mmeOral = dose24h * f.factorToOralMME;
+    const rawTarget = mmeOral / t.factorToOralMME;
+    return { from: f, to: t, dose24h, mmeOral: rnd(mmeOral, 1), rawTarget: rnd(rawTarget, 2), safeTarget: rnd(rawTarget * (1 - reductionPct / 100), 2), reductionPct };
+  }
+
+  function calcUCPA({ act = 2, resp = 2, circ = 2, conc = 2, spo2 = 2, bromage = 0 }) {
+    const aldrete = Number(act) + Number(resp) + Number(circ) + Number(conc) + Number(spo2);
+    const br = Number(bromage);
+    const apto = aldrete >= 9 && br <= 1;
+    return {
+      aldrete, bromage: br, aptoAldrete: aldrete >= 9, aptoBromage: br <= 1, apto,
+      veredicto: apto ? "Apto para egreso de UCPA (confirmar EVA ≤3, sin NVPO, sin sangrado, T ≥36 °C)"
+        : (aldrete < 9 ? "Continuar vigilancia en UCPA (Aldrete < 9/10)" : "Continuar en UCPA hasta regresión de bloqueo motor (Bromage ≤ 1)")
+    };
+  }
+
+  function renderCrisis(crId) {
+    activeCrisis = crId || activeCrisis;
+    document.querySelectorAll("#crisis-subnav .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.crisis === activeCrisis));
+    const px = getActivePatient(), w = Number(px.peso) || 70, st = $("crisis-stage");
+    if (!st) return;
+
+    if (activeCrisis === "cr-va") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">1. Algoritmo Vía Aérea Difícil (ASA 2022 / DAS) y Rescate CICO</div><div class="card-sub">Oxigenación prioritaria · Límite de intentos · Capnografía obligatoria</div></div><span class="badge danger">CICO</span></div>
+        <ol class="step-list">
+          <li><strong>PLAN A — Intubación (Máx. 3 + 1 intentos):</strong> Posición en rampa, FiO2 100% + oxigenación apneica, videolaringoscopio + bougie.</li>
+          <li><strong>PLAN B — Dispositivo Supraglótico 2ª gen. (Máx. 3 intentos):</strong> i-gel / ProSeal. Si oxigena → despertar, intubar por fibro a través de DSG o continuar si es seguro.</li>
+          <li><strong>PLAN C — Mascarilla Facial:</strong> Dos manos, cánula oro/nasofaríngea, optimizar relajación (o revertir con <strong>Sugammadex 16 mg/kg = ${rnd(16*w,0)} mg</strong> tras rocuronio).</li>
+          <li><strong>PLAN D — ¡CICO! (No Intubable, No Oxigenable):</strong> Pedir ayuda urgente + cirujano. <strong>Cricotiroidotomía bisturí-bougie-tubo:</strong> hoja #10 en membrana cricotiroidea (incisión vertical 8–10 cm si impalpable), girar 90°, pasar bougie, avanzar TET 6.0 mm con globo y confirmar <strong>capnografía</strong>.</li>
+        </ol><div class="source-line">Fuentes: ASA Difficult Airway 2022; DAS Guidelines Br J Anaesth 2015.</div></div>`;
+    } else if (activeCrisis === "cr-hm") {
+      const hm = calcDantrolenoHM(w);
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">2. Crisis de Hipertermia Maligna (HM)</div><div class="card-sub">Dosis para ${w} kg · MHAUS 2024 / EMHG</div></div><span class="badge danger">Dantroleno</span></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k">Dantroleno Inicial (2.5 mg/kg)</div><div class="v">${hm.inicialMg} mg</div><div class="s">${hm.frascosIni} frascos (20 mg) + ${hm.aguaIniMl} mL agua estéril</div></div>
+          <div class="kpi"><div class="k">Tope Acumulado (10 mg/kg)</div><div class="v">${hm.maxMg} mg</div><div class="s">Hasta ${hm.frascosMax} frascos según respuesta</div></div>
+        </div>
+        <ol class="step-list">
+          <li><strong>Reconocer y pedir carro HM:</strong> ↑EtCO2 inexplicado, taquicardia, rigidez maseterina/generalizada, acidosis mixta, hiperkalemia, fiebre (tardía).</li>
+          <li><strong>Suspender disparadores:</strong> Cerrar halogenados, evitar succinilcolina, pasar a TIVA.</li>
+          <li><strong>Hiperventilar FiO2 100% ≥ 10 L/min:</strong> Filtros de carbón activado si disponibles (no retrasar dantroleno).</li>
+          <li><strong>Dantroleno ${hm.inicialMg} mg IV bolo rápido:</strong> Repetir 2.5 mg/kg c/5–10 min hasta ceder crisis; mantenimiento 1 mg/kg c/4–6 h en UCI.</li>
+          <li><strong>Enfriamiento activo (si T &gt; 39 °C):</strong> Salina IV fría (4 °C), hielo en ingles/axilas; <strong>detener al llegar a 38 °C</strong>.</li>
+          <li><strong>Hiperkalemia y diuresis:</strong> Calcio IV, insulina + dextrosa, bicarbonato; diuresis &gt; 1–2 mL/kg/h. <strong>NUNCA calcioantagonistas</strong>.</li>
+        </ol><div class="source-line">Fuentes: MHAUS 2024; EMHG Br J Anaesth 2020.</div></div>`;
+    } else if (activeCrisis === "cr-last") {
+      const al = calcAnestLocal({ peso: w });
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">3. Toxicidad Sistémica por Anestésicos Locales (LAST)</div><div class="card-sub">Emulsión Lipídica 20% para ${w} kg · ASRA 2020</div></div><span class="badge danger">Intralipid 20%</span></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k">Bolo Intralipid 20%</div><div class="v">${al.intralipid.boloMl} mL</div><div class="s">${al.intralipid.ge70?'Protocolo ≥70 kg':'1.5 mL/kg (<70 kg)'}</div></div>
+          <div class="kpi"><div class="k">Infusión / Tope (12 mL/kg)</div><div class="v">${al.intralipid.maxMl} mL máx</div><div class="s">${esc(al.intralipid.infDesc)}</div></div>
+        </div>
+        <ol class="step-list">
+          <li><strong>Detener inyección de AL</strong>, pedir ayuda, caja LAST y alertar ECMO/bypass.</li>
+          <li><strong>Oxigenación 100%:</strong> Evitar hipoxia, hipercapnia y acidosis.</li>
+          <li><strong>Emulsión Lipídica 20%:</strong> Bolo <strong>${al.intralipid.boloMl} mL</strong> IV + infusión <strong>${esc(al.intralipid.infDesc)}</strong>; repetir bolo y duplicar infusión si inestable.</li>
+          <li><strong>Convulsiones:</strong> Midazolam 2–5 mg IV (evitar propofol si choque CV).</li>
+          <li><strong>ACLS-LAST:</strong> <strong>Adrenalina ≤ 1 mcg/kg (≤ ${rnd(w,0)} mcg IV)</strong>. <strong>EVITAR:</strong> vasopresina, calcioantagonistas, betabloqueadores y lidocaína. Amiodarona para TV/FV.</li>
+        </ol><div class="source-line">Fuentes: ASRA LAST Checklist (Neal et al. 2020).</div></div>`;
+    } else if (activeCrisis === "cr-anaf") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">4. Anafilaxia Intraoperatoria · Laringoespasmo · Broncoespasmo</div><div class="card-sub">Dosis para ${w} kg · NAP6 / ASA</div></div></div>
+        <div class="res-box danger" style="margin-top:0"><strong>A) ANAFILAXIA:</strong> Suspender disparador/látex. <strong>Adrenalina IV titulada:</strong> GII 10–20 mcg · GIII 50–100 mcg c/1–2 min · GIV (paro) 1 mg. Cristaloides <strong>${rnd(20*w,0)}–${rnd(30*w,0)} mL</strong>. 2ª línea: Hidrocortisona 200 mg + Difenhidramina 25–50 mg. Tomar <strong>Triptasa</strong> (1–3 h y 24 h).</div>
+        <div class="res-box warn"><strong>B) LARINGOESPASMO:</strong> O2 100% CPAP 15–20 cmH2O, aspirar, retirar estímulo → <strong>Maniobra de Larson</strong> → Propofol <strong>${rnd(0.5*w,0)}–${rnd(1*w,0)} mg</strong> IV → Refractario: <strong>Succinilcolina ${rnd(0.2*w,0)}–${rnd(0.5*w,0)} mg IV</strong> (o ${rnd(3*w,0)} mg IM) + Atropina si bradicardia.</div>
+        <div class="res-box"><strong>C) BRONCOESPASMO SEVERO:</strong> FiO2 100%, descartar tubo acodado/neumotórax, profundizar con Sevoflurano o <strong>Ketamina ${rnd(0.5*w,0)}–${rnd(1*w,0)} mg IV</strong>, Salbutamol 4–8 disparos, <strong>MgSO4 2 g IV</strong> en 20 min, I:E 1:3–1:4.</div>
+        <div class="source-line">Fuentes: NAP6 Br J Anaesth 2018; Stanford Anesthesia Cognitive Aid 2023.</div></div>`;
+    } else if (activeCrisis === "cr-hemo") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">5. Hipotensión Refractaria · Bradicardia · Paro Perioperatorio</div><div class="card-sub">ACLS 2020/2025 adaptado a Quirófano</div></div></div>
+        <div class="res-box danger" style="margin-top:0"><strong>PARO PERIOPERATORIO:</strong> RCP 100–120/min, cerrar halogenados, FiO2 100%, EtCO2 &gt;10–20 mmHg. FV/TVsp: descarga 120–200 J + Adrenalina 1 mg c/3–5 min + Amiodarona 300/150 mg. AESP/Asistolia: Adrenalina 1 mg + 6H/5T + <strong>causas anestésicas</strong> (Raquia alta, LAST, Anafilaxia, HM, Auto-PEEP, Embolia gaseosa/cemento).</div>
+        <div class="res-box warn"><strong>BRADICARDIA / REFLEJO VAGAL:</strong> Detener estímulo quirúrgico, FiO2 100%, <strong>Atropina 0.5–1 mg IV</strong> (máx. 3 mg); refractaria: Epinefrina 2–10 mcg/min o marcapasos.</div>
+        <div class="res-box"><strong>HIPOTENSIÓN REFRACTARIA:</strong> Aligerar anestesia, reto hídrico si precarga-dependiente. Fenilefrina 50–100 mcg / Efedrina 5–10 mg / Epinefrina 10–20 mcg. Infusión <strong>Norepinefrina 0.05–0.5 mcg/kg/min</strong> + <strong>Vasopresina 1–2 U / 0.03 U/min</strong> (IECA/ARA-II) + Hidrocortisona 100 mg / Gluconato Ca 1–2 g.</div>
+        <div class="source-line">Fuentes: AHA ACLS 2020/2025; Moitra VK Perioperative ACLS Anesth Analg 2018.</div></div>`;
+    } else if (activeCrisis === "cr-neuro") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">6. Bloqueo Neuroaxial · Dermatomas · Raquia Alta · CPPD</div><div class="card-sub">Raquídeo / Epidural y rescate de complicaciones</div></div></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Cirugía</th><th>Nivel</th><th>Bupivacaína Hiperb. 0.5%</th></tr></thead><tbody>
+          <tr><td>Perineal</td><td><strong>S2–S5</strong></td><td>5–7.5 mg</td></tr>
+          <tr><td>Extremidad inferior</td><td><strong>L1–T12</strong></td><td>10–12.5 mg</td></tr>
+          <tr><td>Cadera / Inguinal / RTU</td><td><strong>T10</strong></td><td>10–15 mg (+ fentanilo 15–20 mcg)</td></tr>
+          <tr><td>Abdomen inferior</td><td><strong>T6</strong></td><td>12.5–15 mg</td></tr>
+          <tr><td>Cesárea / Abdomen sup.</td><td><strong>T4</strong></td><td>9–12 mg (+ fentanilo 15–20 mcg ± morfina 100 mcg IT)</td></tr>
+        </tbody></table></div>
+        <div class="res-box"><strong>Dosis prueba epidural:</strong> Lidocaína 2% 3 mL (60 mg) + epinefrina 15 mcg (1:200,000) → vigilar 3 min (↑FC ≥10–20 lpm = intravascular; bloqueo motor rápido = intratecal).</div>
+        <div class="res-box danger"><strong>RAQUIA ALTA / TOTAL:</strong> Vía aérea inmediata + O2 100% + intubación con sedación suave; soporte con Epinefrina 10–50 mcg, Atropina 0.5–1 mg (bloqueo T1–T4), cristaloides rápidos; desplazamiento uterino izq. si gestante.</div>
+        <div class="res-box warn"><strong>CPPD (Cefalea postpunción):</strong> Multimodal + cafeína 300 mg + hidratación 24–48 h; si refractaria/incapacitante → <strong>Parche Hemático Epidural 15–20 mL</strong> sangre autóloga estéril.</div>
+        <div class="source-line">Fuentes: NYSORA 2023; Uppal V et al. JAMA Netw Open 2023 (PDPH Guidelines).</div></div>`;
+    } else if (activeCrisis === "cr-dolor") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">7. Analgesia Multimodal y Equianalgesia Opioide (MME)</div><div class="card-sub">Reducción obligatoria 25–50% por tolerancia cruzada</div></div></div>
+        <div class="res-box" style="margin-top:0;font-size:12.5px"><strong>Multimodal:</strong> Paracetamol 1 g c/6–8 h (máx. 4 g/d) + AINE/COX-2 (si TFG ≥50) + Dexametasona 4–8 mg + Bloqueo regional + Rescate opioide titulado.</div>
+        <div class="grid-2" style="margin-top:10px">
+          <div class="field"><label>Opioide actual</label><select id="eq-from">${Object.entries(OPIOID_TABLE).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label>Dosis total 24 h</label><input id="eq-dose" type="number" step="0.5" value="10"/></div>
+          <div class="field"><label>Opioide destino</label><select id="eq-to">${Object.entries(OPIOID_TABLE).map(([k,v])=>`<option value="${k}" ${k==="oxicodona_vo"?"selected":""}>${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label>Reducción tolerancia cruzada (%)</label><input id="eq-red" type="number" value="30" min="0" max="75"/></div>
+        </div><div id="eq-out"></div><div class="source-line">Fuentes: APS/ASA Postoperative Pain 2016; CDC MME 2022. Metadona excluida de conversión lineal.</div></div>`;
+      const upd = () => {
+        const r = calcEquianalgesia({ fromKey: $("eq-from").value, dose24h: $("eq-dose").value, toKey: $("eq-to").value, reductionPct: $("eq-red").value });
+        $("eq-out").innerHTML = `<div class="kpi-grid">
+          <div class="kpi"><div class="k">Morfina VO Equiv. (MME)</div><div class="v">${r.mmeOral} mg/24h</div><div class="s">Pura: ${r.rawTarget} ${r.to.unidad}</div></div>
+          <div class="kpi"><div class="k">Dosis Segura (−${r.reductionPct}%)</div><div class="v">${r.safeTarget} ${r.to.unidad}/24h</div><div class="s">${esc(r.to.nombre)}</div></div>
+        </div>`;
+      };
+      ["eq-from","eq-dose","eq-to","eq-red"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+    } else if (activeCrisis === "cr-ucpa") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">8. Recuperación UCPA (Aldrete Modificado + Bromage)</div><div class="card-sub">Criterios de egreso NOM-006-SSA3-2011 Numeral 11</div></div></div>
+        <div class="grid-2">
+          <div class="field"><label>Actividad</label><select id="uc-act"><option value="2">2 — 4 extremidades</option><option value="1">1 — 2 extremidades</option><option value="0">0 — Sin movimiento</option></select></div>
+          <div class="field"><label>Respiración</label><select id="uc-resp"><option value="2">2 — Respira profundo/tose</option><option value="1">1 — Disnea/limitada</option><option value="0">0 — Apnea</option></select></div>
+          <div class="field"><label>Circulación</label><select id="uc-circ"><option value="2">2 — TA ±20% basal</option><option value="1">1 — TA ±20–49%</option><option value="0">0 — TA ±50%</option></select></div>
+          <div class="field"><label>Conciencia</label><select id="uc-conc"><option value="2">2 — Despierto</option><option value="1">1 — Despierta al llamado</option><option value="0">0 — No responde</option></select></div>
+          <div class="field"><label>SpO2</label><select id="uc-spo2"><option value="2">2 — &gt;92% aire ambiente</option><option value="1">1 — Requiere O2 &gt;90%</option><option value="0">0 — &lt;90% con O2</option></select></div>
+          <div class="field"><label>Bromage (neuroaxial)</label><select id="uc-bro"><option value="0">0 — Sin bloqueo</option><option value="1">1 — Parcial (flexiona rodillas)</option><option value="2">2 — Solo mueve pies</option><option value="3">3 — Completo</option></select></div>
+        </div><div id="uc-out"></div>
+        <label class="check-row"><input type="checkbox" checked/> EVA ≤ 3/10 · Sin NVPO · Sin sangrado · T ≥ 36.0 °C</label>
+        <div class="source-line">Fuentes: Aldrete JA 1995; Bromage PR 1965; NOM-006-SSA3-2011.</div></div>`;
+      const upd = () => {
+        const r = calcUCPA({ act: $("uc-act").value, resp: $("uc-resp").value, circ: $("uc-circ").value, conc: $("uc-conc").value, spo2: $("uc-spo2").value, bromage: $("uc-bro").value });
+        $("uc-out").innerHTML = `<div class="res-box ${r.apto?'ok':'warn'}"><strong>Aldrete: ${r.aldrete}/10 · Bromage: ${r.bromage}/3</strong><br>${esc(r.veredicto)}</div>`;
+      };
+      ["uc-act","uc-resp","uc-circ","uc-conc","uc-spo2","uc-bro"].forEach((id) => $(id).addEventListener("change", upd)); upd();
+    }
+  }
+
+  // ---------------- PESTAÑA 3: 8 PROTOCOLOS + RECETA RIS ----------------
+  const ANEST_PROTOCOLS = [
+    { id: "p-agb", titulo: "1. Anestesia General Balanceada (AGB) — Electiva", guia: "NOM-006-SSA3-2011 · ASA 2020",
+      resumen: (w, ibw, lbw) => [
+        `Preoxigenación FiO2 100% 3–5 min (EtO2 > 80%). Monitoreo estándar ASA (ECG, PANI, SpO2, EtCO2, T°, TOF).`,
+        `Inducción: Fentanilo ${rnd(2*lbw,0)} mcg IV + Lidocaína ${rnd(ibw,0)} mg + Propofol ${rnd(2*lbw,0)} mg (titular) + Rocuronio ${rnd(0.6*ibw,0)} mg IV (IBW).`,
+        `Mantenimiento: Sevoflurano 0.8–1.0 CAM (FGF 0.8–1 L/min) + Paracetamol 1 g + Dexametasona 4–8 mg + profilaxis NVPO.`,
+        `Emersión: TOFR ≥ 0.90 (Sugammadex ${rnd(2*w,0)} mg si TOF ≥2 o Neostigmina + Atropina), extubar despierto.`
+      ] },
+    { id: "p-tiva", titulo: "2. Anestesia Total Intravenosa (TIVA) Propofol + Remifentanilo", guia: "SIVA / AAGBI 2019 · NOM-006",
+      resumen: () => [
+        `Indicaciones: Apfel ≥3, neurocirugía, cirugía vía aérea, sospecha/antecedente de Hipertermia Maligna.`,
+        `Bombas dedicadas con válvula antirreflujo: Propofol 100–150 mcg/kg/min (ABW) + Remifentanilo 0.1–0.25 mcg/kg/min (LBW/IBW).`,
+        `Monitoreo BIS/Entropía (40–60) obligatorio si se utiliza relajante neuromuscular.`,
+        `Analgesia de transición 20–30 min antes del cierre (morfina 0.05–0.1 mg/kg o fentanilo + paracetamol/AINE).`
+      ] },
+    { id: "p-isr", titulo: "3. Inducción de Secuencia Rápida (ISR) — Estómago Lleno", guia: "ASA Difficult Airway 2022 · NAP4",
+      resumen: (w, ibw, lbw) => [
+        `Aspiración rígida lista, videolaringoscopio, tubo con guía, posición semi-Fowler 20–30°.`,
+        `Preoxigenación 3–5 min + oxigenación apneica nasal 10–15 L/min.`,
+        `Inducción secuencial: Propofol ${rnd(1.5*lbw,0)}–${rnd(2*lbw,0)} mg (o Etomidato ${rnd(0.3*lbw,0)} mg / Ketamina ${rnd(1.5*lbw,0)} mg si choque) + Rocuronio ISR ${rnd(1.2*ibw,0)} mg (1.2 mg/kg IBW) o Succinilcolina ${Math.min(rnd(1.2*w,0),150)} mg (TBW).`,
+        `Intubar a 45–60 s, inflar globo inmediatamente y confirmar capnografía.`
+      ] },
+    { id: "p-cesarea", titulo: "4. Anestesia Neuroaxial en Cesárea / Obstetricia", guia: "SOAP / ASA Obstetric 2016 · GPC CENETEC",
+      resumen: () => [
+        `Profilaxis aspiración (metoclopramida 10 mg IV + IBP/citrato), desplazamiento uterino izquierdo 15°, co-carga 10–15 mL/kg.`,
+        `Subaracnoideo L3–L4 (Whitacre 25–27G): Bupivacaína hiperbárica 0.5% 9–11 mg + Fentanilo 15–20 mcg ± Morfina libre conservadores 100 mcg IT. Nivel T4.`,
+        `Prevención hipotensión: Fenilefrina infusión 25–50 mcg/min (o bolos 50–100 mcg); Efedrina 5–10 mg si bradicardia.`,
+        `Uterotónico tras pinzamiento: Oxitocina 1–3 UI lento + infusión 5–10 UI/h (regla de los 3) o Carbetocina 100 mcg IV lento.`
+      ] },
+    { id: "p-perif", titulo: "5. Bloqueo Regional Periférico Guiado por USG + Sedación", guia: "ASRA / ESRA 2020–2023",
+      resumen: (w) => [
+        `Tiempo fuera (lateralidad), consentimiento, vía IV, monitoreo ASA y caja LAST (Intralipid 20%) accesible.`,
+        `Ropivacaína 0.5% o Bupivacaína 0.25–0.5% respetando tope tóxico para ${w} kg (máx. Ropi ${Math.min(rnd(3*w,0),200)} mg / Bupi ${Math.min(rnd(2*w,0),175)} mg).`,
+        `Visualización continua de punta de aguja en plano, aspiración c/3–5 mL y presión baja (< 15 psi).`,
+        `Sedación ligera opcional: Midazolam 1–2 mg + Fentanilo 25–50 mcg o Dexmedetomidina 0.3–0.5 mcg/kg/h.`
+      ] },
+    { id: "p-mac", titulo: "6. Sedación Consciente / MAC (Fuera de Quirófano)", guia: "ASA Procedural Sedation 2018 · NOM-006",
+      resumen: () => [
+        `Monitoreo obligatorio: SpO2, PANI c/5 min, ECG continuo y <strong>capnografía nasal</strong>.`,
+        `O2 suplementario 2–4 L/min; valoración de vía aérea y ayuno idénticos a anestesia general.`,
+        `Titulación: Fentanilo 25–50 mcg IV + Propofol bolos 20–30 mg c/30–60 s (meta Ramsay 3 / MOAA/S 3–4).`,
+        `Antagonistas en sala: Flumazenil 0.2 mg IV (máx. 1 mg) y Naloxona 0.04–0.4 mg IV.`
+      ] },
+    { id: "p-nvpo", titulo: "7. Profilaxis y Rescate de NVPO (Escalera por Apfel)", guia: "Fourth Consensus PONV Guidelines (Gan 2020)",
+      resumen: () => [
+        `1–2 factores: Dexametasona 4 mg IV (inducción) + Ondansetrón 4 mg IV (30 min pre-cierre).`,
+        `≥3 factores: Sumar 3ª/4ª clase (Haloperidol 1 mg o Droperidol 0.625 mg o Aprepitant 40 mg VO) + preferir TIVA.`,
+        `Rescate UCPA: Usar SIEMPRE una clase farmacológica distinta a la usada en profilaxis.`
+      ] },
+    { id: "p-analgesia", titulo: "8. Analgesia Postoperatoria Multimodal (UCPA y Piso)", guia: "PROSPECT / ASA 2016–2023",
+      resumen: () => [
+        `EVA 1–3: Paracetamol 1 g IV/VO c/6–8 h (máx. 4 g/d) + AINE (si TFG ≥50 y sin sangrado/úlcera).`,
+        `EVA 4–6: Base multimodal + Tramadol 50–100 mg IV lento c/8 h (máx. 400 mg/d) o Buprenorfina 0.15–0.3 mg.`,
+        `EVA 7–10: Rescate IV titulado Morfina 2–3 mg c/10 min (o Fentanilo 25–50 mcg) + valorar PCA/bloqueo regional.`
+      ] }
+  ];
+
+  const RX_CATALOG = [
+    { id: "paracetamol", nombre: "Paracetamol tabletas 500 mg", grupo: "IV", dosis: "1–2 tabletas (500 mg–1 g) VO c/6–8 h (máx. 4 g/día; 2 g/día si hepatopatía)", envase: "caja con 20 tabletas", clase: "analgesico", renalMin: 0, embBlock: false, anticoagWarn: false },
+    { id: "ketorolaco", nombre: "Ketorolaco tabletas 10 mg", grupo: "IV", dosis: "1 tableta (10 mg) VO c/6–8 h con alimentos por máx. 4 días (máx. 40 mg/día)", envase: "caja con 10 tabletas", clase: "aine", renalMin: 50, embBlock: true, anticoagWarn: true },
+    { id: "celecoxib", nombre: "Celecoxib cápsulas 200 mg", grupo: "IV", dosis: "1 cápsula (200 mg) VO c/12–24 h con alimentos por 5 días (máx. 400 mg/día)", envase: "caja con 10 cápsulas", clase: "aine", renalMin: 50, embBlock: true, anticoagWarn: false },
+    { id: "metamizol", nombre: "Metamizol sódico tabletas 500 mg", grupo: "IV", dosis: "1 tableta (500 mg) VO c/8 h por 3–5 días (máx. 2–3 g/día)", envase: "caja con 10 tabletas", clase: "pirazolona", renalMin: 30, embBlock: true, anticoagWarn: false },
+    { id: "ondansetron", nombre: "Ondansetrón tabletas 8 mg", grupo: "IV", dosis: "1 tableta (8 mg) VO c/12 h si náusea/vómito por 2 días (máx. 24 mg/día)", envase: "caja con 10 tabletas", clase: "antiemetico", renalMin: 0, embBlock: false, anticoagWarn: false },
+    { id: "tramadol", nombre: "Tramadol cápsulas 50 mg (Psicotrópico Grupo II)", grupo: "II", dosis: "1 cápsula (50 mg) VO c/8 h si dolor moderado por 5 días (máx. 400 mg/día)", envase: "caja con 10 cápsulas", clase: "opioide", renalMin: 30, embBlock: true, anticoagWarn: false },
+    { id: "buprenorfina", nombre: "Buprenorfina tabletas SL 0.2 mg (Grupo II)", grupo: "II", dosis: "1 tableta (0.2 mg) SL c/8–12 h en dolor moderado-severo por 5 días (máx. 1.2 mg/día)", envase: "caja con 10 tabletas sublinguales", clase: "opioide", renalMin: 0, embBlock: true, anticoagWarn: false },
+    { id: "clonazepam", nombre: "Clonazepam tabletas 0.5 mg (Psicotrópico Grupo III)", grupo: "III", dosis: "1/2 a 1 tableta (0.25–0.5 mg) VO dosis nocturna preoperatoria (máx. 2 mg/día)", envase: "caja con 30 tabletas", clase: "benzo", renalMin: 0, embBlock: true, anticoagWarn: false },
+    { id: "diazepam", nombre: "Diazepam tabletas 5 mg (Psicotrópico Grupo II)", grupo: "II", dosis: "1 tableta (5 mg) VO dosis nocturna en espasmo/ansiedad (máx. 10 mg/día)", envase: "caja con 20 tabletas", clase: "benzo", renalMin: 0, embBlock: true, anticoagWarn: false },
+    { id: "morfina_vo", nombre: "Morfina sulfato tabletas 10 mg (Estupefaciente Grupo I — COFEPRIS)", grupo: "I", dosis: "1 tableta (10 mg) VO c/4–6 h solo bajo protocolo de Clínica del Dolor", envase: "caja con 20 tabletas", clase: "opioide", renalMin: 30, embBlock: true, anticoagWarn: false }
+  ];
+
+  function validateRxSelection({ selectedItems = [], alergias = "", gfr = 90, emb = false, anticoag = false }) {
+    const alLow = String(alergias || "").toLowerCase();
+    const alerts = [], ordinarios = [], controlados = [];
+    selectedItems.forEach((item) => {
+      const med = RX_CATALOG.find((m) => m.id === item.id);
+      if (!med) return;
+      const qty = Math.max(1, Math.floor(Number(item.qty) || 1));
+      let blocked = false;
+      if ((med.clase === "aine" && /(aine|ketorolaco|ibuprofeno|naproxeno|diclofenaco|celecoxib|aspirina|aas)/.test(alLow)) ||
+          (med.clase === "pirazolona" && /(metamizol|dipirona|pirazolona)/.test(alLow)) ||
+          (med.clase === "opioide" && /(opioide|morfina|tramadol|fentanilo|buprenorfina|codeina)/.test(alLow)) ||
+          (med.id === "paracetamol" && /(paracetamol|acetaminofen)/.test(alLow))) {
+        alerts.push({ sev: "danger", msg: `CANDADO ALERGIA: ${med.nombre} coincide con alergia ("${alergias}"). BLOQUEADO.` });
+        blocked = true;
+      }
+      if (gfr !== null && Number.isFinite(gfr) && med.renalMin > 0 && gfr < med.renalMin) {
+        alerts.push({ sev: "danger", msg: `CANDADO RENAL (TFG ${gfr} < ${med.renalMin} mL/min): ${med.nombre} contraindicado o requiere sustitución.` });
+        if (med.clase === "aine" || gfr < 30) blocked = true;
+      }
+      if (emb && med.embBlock) {
+        alerts.push({ sev: "danger", msg: `CANDADO EMBARAZO/LACTANCIA: ${med.nombre} contraindicado/evitar en gestación. BLOQUEADO.` });
+        blocked = true;
+      }
+      if (anticoag && med.anticoagWarn) {
+        alerts.push({ sev: "warn", msg: `CANDADO ANTICOAGULACIÓN/NEUROAXIAL: ${med.nombre} incrementa riesgo hemorrágico GI/epidural.` });
+      }
+      const entry = { ...med, qty, qtyLetra: `${qty} (${numeroALetras(qty)})`, blocked };
+      if (med.grupo === "I") {
+        alerts.push({ sev: "danger", msg: `CONTROLADO GRUPO I (ESTUPEFACIENTE): ${med.nombre} exige Recetario Especial con código de barras COFEPRIS (LGS Art. 240–242).` });
+        controlados.push(entry);
+      } else if (med.grupo === "II" || med.grupo === "III") {
+        alerts.push({ sev: "warn", msg: `CONTROLADO GRUPO ${med.grupo}: ${med.nombre} separado en receta aparte con cantidad en letra: ${entry.qtyLetra} ${med.envase}.` });
+        controlados.push(entry);
+      } else { ordinarios.push(entry); }
+    });
+    return { alerts, ordinarios, controlados, hasBlocks: alerts.some((a) => a.sev === "danger") };
+  }
+
+  let activeRxView = "prot";
+  let rxSelectedState = { paracetamol: { checked: true, qty: 1 }, ondansetron: { checked: true, qty: 1 } };
+
+  function renderRxTab(view) {
+    activeRxView = view || activeRxView;
+    document.querySelectorAll("#rx-subnav .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.rxview === activeRxView));
+    const st = $("rx-stage"); if (!st) return;
+    const px = getActivePatient();
+    const pCalc = calcPesosInduccion({ sexo: px.sexo, peso: px.peso, talla: px.talla, edad: px.edad });
+    const gfr = calcCKDEPI2021(px.cr, px.edad, px.sexo);
+
+    if (activeRxView === "prot") {
+      st.innerHTML = ANEST_PROTOCOLS.map((p) => `<div class="card"><div class="card-hd">
+        <div><div class="card-title">${esc(p.titulo)}</div><div class="card-sub">${esc(p.guia)} · ${pCalc.tbw} kg (IBW ${pCalc.ibw} / LBW ${pCalc.lbw})</div></div>
+        <button class="btn sm" data-copy-prot="${p.id}">Copiar</button></div>
+        <ol class="step-list">${p.resumen(pCalc.tbw, pCalc.ibw, pCalc.lbw).map((s) => `<li>${s}</li>`).join("")}</ol></div>`).join("");
+      st.querySelectorAll("[data-copy-prot]").forEach((btn) => btn.addEventListener("click", () => {
+        const pr = ANEST_PROTOCOLS.find((x) => x.id === btn.dataset.copyProt);
+        if (!pr) return;
+        const txt = `${pr.titulo}\n${pr.guia}\n` + pr.resumen(pCalc.tbw, pCalc.ibw, pCalc.lbw).map((s, i) => `${i+1}. ${s.replace(/<[^>]+>/g, "")}`).join("\n");
+        navigator.clipboard && navigator.clipboard.writeText(txt).then(() => showToast("Protocolo copiado")).catch(() => showToast("Copia manual requerida"));
+      }));
+    } else {
+      st.innerHTML = `<div class="card"><div class="card-hd">
+        <div><div class="card-title">Receta Médica Art. 29–30 RIS (México)</div><div class="card-sub">Paciente: ${esc(px.ini)} · ${px.edad}a · ${px.peso} kg · TFG ${gfr ?? "N/D"} mL/min · Alergias: ${esc(px.alergias || "Negadas")}</div></div>
+        <span class="badge gold">RIS 29–30</span></div>
+        <div class="grid-2">
+          <div class="field"><label>Nombre paciente (solo PDF local)</label><input id="rx-px-name" placeholder="Nombre completo (NO viaja a IA)"/></div>
+          <div class="field"><label>Diagnóstico</label><input id="rx-dx" value="${esc(px.cx || 'Dolor agudo postoperatorio')}"/></div>
+        </div>
+        <div id="rx-meds-list">${RX_CATALOG.map((m) => {
+          const sel = rxSelectedState[m.id] || { checked: false, qty: 1 };
+          const grpBadge = m.grupo === "IV" ? `<span class="badge">Gpo IV</span>` : `<span class="badge ${m.grupo==='I'?'danger':'warn'}">Gpo ${m.grupo}</span>`;
+          return `<div class="check-row" style="justify-content:space-between;align-items:center">
+            <label style="display:flex;gap:8px;align-items:flex-start;flex:1;cursor:pointer">
+              <input type="checkbox" class="rx-m-chk" data-mid="${m.id}" ${sel.checked?"checked":""}/>
+              <span><strong>${esc(m.nombre)}</strong> ${grpBadge}<br><span style="font-size:11.5px;color:var(--muted)">${esc(m.dosis)}</span></span>
+            </label>
+            <input type="number" class="rx-m-qty" data-mid="${m.id}" value="${sel.qty}" min="1" max="10" style="width:56px;min-height:34px;padding:4px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--inset);text-align:center"/>
+          </div>`;
+        }).join("")}</div>
+        <div id="rx-alerts"></div><div id="rx-preview" class="pre-box" style="margin-top:10px"></div>
+        <div class="btn-row">
+          <button class="btn primary" id="btn-rx-pdf" type="button">Generar Receta PDF (Offline)</button>
+          <button class="btn" id="btn-rx-copy" type="button">Copiar texto</button>
+          <button class="btn" id="btn-rx-save" type="button">Guardar historial</button>
+        </div>
+        <div class="source-line">Marco legal: RIS Art. 29 y 30; LGS Art. 226 (Grupos I–IV); NOM-004-SSA3-2012.</div></div>`;
+      const updRx = () => {
+        const items = [];
+        st.querySelectorAll(".rx-m-chk").forEach((chk) => {
+          const mid = chk.dataset.mid, qty = Math.max(1, parseInt(st.querySelector(`.rx-m-qty[data-mid="${mid}"]`).value, 10) || 1);
+          rxSelectedState[mid] = { checked: chk.checked, qty };
+          if (chk.checked) items.push({ id: mid, qty });
+        });
+        const v = validateRxSelection({ selectedItems: items, alergias: px.alergias, gfr, emb: px.emb, anticoag: px.anticoag });
+        $("rx-alerts").innerHTML = v.alerts.map((a) => `<div class="res-box ${a.sev}" style="margin-top:6px;font-size:12.5px">${esc(a.msg)}</div>`).join("");
+        $("rx-preview").textContent = buildRecetaText(v, $("rx-px-name").value || px.ini, $("rx-dx").value, px);
+      };
+      st.querySelectorAll(".rx-m-chk,.rx-m-qty").forEach((el) => el.addEventListener("input", updRx));
+      ["rx-px-name","rx-dx"].forEach((id) => $(id).addEventListener("input", updRx));
+      $("btn-rx-copy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText($("rx-preview").textContent).then(() => showToast("Receta copiada")));
+      $("btn-rx-save").addEventListener("click", () => { addHistory("Receta RIS", `${px.ini} · ${$("rx-dx").value}`, $("rx-preview").textContent); showToast("Receta guardada en historial"); });
+      $("btn-rx-pdf").addEventListener("click", () => exportTextPDF("ANEST ASSIST · RECETA MÉDICA (ART. 29–30 RIS)", $("rx-preview").textContent, `Receta_Anest_${($("rx-px-name").value||px.ini).replace(/[^a-zA-Z0-9]/g,"_")}.pdf`));
+      updRx();
+    }
+  }
+
+  function buildRecetaText(val, pxName, dx, px) {
+    const medNombre = lsGet("medico", "Dr. [Configurar en Ajustes]");
+    const ced = lsGet("cedula", "[Cédula Prof.]"), cedEsp = lsGet("cedula_esp", "");
+    const inst = lsGet("titulo_inst", "[Institución]"), unidad = lsGet("unidad", "[Hospital / Unidad]"), dom = lsGet("domicilio", "[Domicilio y tel.]");
+    const hoy = new Date().toLocaleDateString("es-MX");
+    const mkH = (t) => [`=== ${t} ===`, `${medNombre} · Céd. Prof.: ${ced}${cedEsp?" · Céd. Esp.: "+cedEsp:""} · ${inst}`, `Unidad: ${unidad} · ${dom}`, `Fecha: ${hoy} | Paciente: ${pxName} | Edad: ${px.edad}a | Peso: ${px.peso} kg | Dx: ${dx}`, `Alergias: ${px.alergias || "Negadas"}`, `------------------------------------------------------------`].join("\n");
+    const parts = [];
+    const okOrd = val.ordinarios.filter((m) => !m.blocked);
+    if (okOrd.length) {
+      parts.push(mkH("RECETA MÉDICA ORDINARIA (Art. 29–30 RIS)") + "\n" +
+        okOrd.map((m, i) => `${i+1}. ${m.nombre}\n   Surtir: ${m.qty} ${m.envase}.\n   Indicaciones: ${m.dosis}.`).join("\n\n") +
+        `\n\nDatos de alarma: dificultad respiratoria, somnolencia marcada, sangrado o fiebre ≥38 °C → acudir a urgencias.`);
+    }
+    const okCtrl = val.controlados.filter((m) => !m.blocked);
+    if (okCtrl.length) {
+      parts.push(mkH("RECETA SEPARADA — CONTROLADOS GRUPO II / III (LGS Art. 226 · Vigencia 30 días)") + "\n" +
+        okCtrl.map((m, i) => `${i+1}. ${m.nombre}\n   CANTIDAD A SURTIR (NÚMERO Y LETRA): ${m.qtyLetra} ${m.envase}.\n   Indicaciones: ${m.dosis}.${m.grupo==="I"?"\n   [AVISO LEGAL: GRUPO I EXIGE RECETARIO ESPECIAL COFEPRIS CON CÓDIGO DE BARRAS]":""}`).join("\n\n") +
+        `\n\nFirma autógrafa del médico: ___________________________`);
+    }
+    return parts.length ? parts.join("\n\n\n") : "Selecciona al menos un medicamento sin bloqueo de seguridad.";
+  }
+
+  function exportTextPDF(headerTitle, texto, filename) {
+    if (!window.jspdf || !window.jspdf.jsPDF) { showToast("jsPDF no disponible"); return; }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "mm", format: "letter" });
+    texto.split("\n\n\n").forEach((sec, idx) => {
+      if (idx > 0) doc.addPage();
+      doc.setFont("helvetica", "bold"); doc.setFontSize(11);
+      doc.text(headerTitle, 14, 16);
+      doc.setDrawColor(183, 134, 44); doc.line(14, 19, 200, 19);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+      const lines = doc.splitTextToSize(sec, 184);
+      let y = 26;
+      lines.forEach((ln) => {
+        if (y > 266) { doc.addPage(); y = 18; }
+        doc.text(ln, 14, y);
+        y += 4.6;
+      });
+    });
+    doc.save(filename);
+    showToast("PDF generado offline");
+  }
+
+
+  /* =====================================================================
+     PESTAÑA 4: 8 NOTAS NOM-004 / NOM-006 + DICTADO + GLOSARIO + PII + IA
+  ===================================================================== */
+  const ANEST_GLOSSARY = [
+    { jerga: /\braquia\b/gi, std: "bloqueo subaracnoideo", desc: "Anestesia intratecal / espinal" },
+    { jerga: /\bperidural\b/gi, std: "bloqueo epidural", desc: "Anestesia en espacio epidural" },
+    { jerga: /\bbloqueo mixto\b/gi, std: "bloqueo combinado espinal-epidural", desc: "Técnica CSE (aguja a través de aguja)" },
+    { jerga: /\blaringo\b/gi, std: "laringoscopia directa", desc: "Visualización glótica" },
+    { jerga: /\bvideo\s?laringo\b/gi, std: "videolaringoscopia", desc: "Laringoscopia indirecta con cámara" },
+    { jerga: /\bsonda\s?ot\b/gi, std: "tubo endotraqueal (TET)", desc: "Tubo orotraqueal con globo" },
+    { jerga: /\bmascarilla\s?lar[ií]ngea\b/gi, std: "dispositivo supraglótico (DSG)", desc: "Dispositivo supraglótico de 2ª generación" },
+    { jerga: /\bsevo\b/gi, std: "sevoflurano", desc: "Anestésico inhalado halogenado" },
+    { jerga: /\brocu\b/gi, std: "rocuronio", desc: "Bloqueador neuromuscular no despolarizante" },
+    { jerga: /\bsucci\b/gi, std: "succinilcolina", desc: "Bloqueador neuromuscular despolarizante" },
+    { jerga: /\bfenta\b/gi, std: "fentanilo", desc: "Opioide sintético potente" },
+    { jerga: /\bremi\b/gi, std: "remifentanilo", desc: "Opioide de acción ultracorta" },
+    { jerga: /\bpropo\b/gi, std: "propofol", desc: "Hipnótico intravenoso" },
+    { jerga: /\bdexme\b/gi, std: "dexmedetomidina", desc: "Agonista alfa-2 adrenérgico" },
+    { jerga: /\bsuga\b/gi, std: "sugammadex", desc: "Reversor selectivo de rocuronio/vecuronio" },
+    { jerga: /\bcpdp\b|\bcppd\b/gi, std: "cefalea postpunción dural (CPPD)", desc: "Complicación ortostática post-neuroaxial" },
+    { jerga: /\bnvpo\b/gi, std: "náusea y vómito postoperatorios (NVPO)", desc: "Complicación frecuente en UCPA" },
+    { jerga: /\bucpa\b/gi, std: "Unidad de Cuidados Postanestésicos (UCPA)", desc: "Área de recuperación postanestésica" }
+  ];
+
+  function normalizeAnestJargon(txt) {
+    let out = String(txt || "");
+    ANEST_GLOSSARY.forEach((g) => { out = out.replace(g.jerga, g.std); });
+    return out;
+  }
+
+  // Detector y anonimizador local de PII (LFPDPPP) con lista blanca anestesiológica
+  const CLINICAL_WHITELIST = new Set([
+    "Aldrete","Bromage","Mallampati","Patil","Aldreti","Bellhouse","Dore","Cormack","Lehane",
+    "Apfel","Caprini","Devine","Janmahasatian","Hartmann","Ringer","Intralipid","Sugammadex",
+    "Rocuronio","Cisatracurio","Succinilcolina","Propofol","Remifentanilo","Fentanilo","Sevoflurano",
+    "Desflurano","Bupivacaina","Bupivacaína","Ropivacaina","Ropivacaína","Lidocaina","Lidocaína",
+    "Dantroleno","Etomidato","Ketamina","Midazolam","Dexmedetomidina","Norepinefrina","Fenilefrina",
+    "Efedrina","Atropina","Neostigmina","Ondansetron","Ondansetrón","Dexametasona","Paracetamol",
+    "Ketorolaco","Tramadol","Morfina","Whitacre","Tuohy","Larson","Kirby","Winter","Gross","Lee",
+    "Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo","México","Quirófano","Anestesia"
+  ]);
+
+  function detectAndRedactPII(text) {
+    const raw = String(text || "");
+    const findings = [];
+    let sanitized = raw;
+
+    const rules = [
+      { tipo: "CURP", re: /\b[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d\b/g, rep: "[CURP_OCULTA]" },
+      { tipo: "NSS/IMSS", re: /\b\d{2}[- ]?\d{2}[- ]?\d{2}[- ]?\d{4}[- ]?\d\b/g, rep: "[NSS_OCULTO]" },
+      { tipo: "Teléfono", re: /(?:\+?52[\s-]?)?\b\d{2,3}[\s-]?\d{3,4}[\s-]?\d{4}\b/g, rep: "[TEL_OCULTO]" },
+      { tipo: "Correo", re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, rep: "[CORREO_OCULTO]" },
+      { tipo: "Expediente", re: /\b(?:exp(?:ediente)?|reg(?:istro)?|folio|cama\s*exp)[:#\s]*[A-Z0-9-]{5,}\b/gi, rep: "[EXP_OCULTO]" },
+      { tipo: "Fecha nacimiento", re: /\b(?:f\.?\s*nac(?:imiento)?|nacido(?:\s+el)?)[:\s]*\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b/gi, rep: "[FNAC_OCULTA]" },
+      { tipo: "Nombre etiquetado", re: /\b(?:paciente|nombre|sr\.?|sra\.?|c\.)\s*[:]\s*([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,3})/g, rep: "Paciente: [NOMBRE_OCULTO]" }
+    ];
+
+    rules.forEach((r) => {
+      sanitized = sanitized.replace(r.re, (m) => {
+        findings.push({ tipo: r.tipo, valor: m });
+        return r.rep;
+      });
+    });
+
+    // Nombres propios de 2-3 palabras capitalizadas que no estén en lista blanca
+    sanitized = sanitized.replace(/\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,})\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,})(?:\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{2,}))?\b/g, (m, w1, w2, w3) => {
+      const words = [w1, w2, w3].filter(Boolean);
+      const isClinical = words.some((w) => CLINICAL_WHITELIST.has(w)) ||
+        /^(Valoración|Nota|Registro|Evolución|Procedimiento|Alta|Interconsulta|Anestesia|Bloqueo|Unidad|Hospital|Servicio|Plan|Vía|Riesgo|Signos|Estado|Escala|Índice|Tiempo|Monitorización|Inducción|Mantenimiento|Emersión|Balance|Diagnóstico|Cirugía|Alergias|Ayuno|Técnica|Dosis|Dolor|Cuidados|Fármacos|Laboratorio|Gasometría|Electrocardiograma|Paciente)$/i.test(w1);
+      if (isClinical) return m;
+      findings.push({ tipo: "Posible nombre propio", valor: m });
+      return "[NOMBRE_OCULTO]";
+    });
+
+    return { hasPII: findings.length > 0, findings, sanitized };
+  }
+
+  function extractNumbers(s) {
+    return (String(s || "").match(/\b\d+(?:\.\d+)?\b/g) || []);
+  }
+
+  function buildNotaTemplate(tipo) {
+    const px = getActivePatient();
+    const hoy = new Date().toLocaleString("es-MX");
+    const pC = calcPesosInduccion({ sexo: px.sexo, peso: px.peso, talla: px.talla, edad: px.edad });
+    const gfr = calcCKDEPI2021(px.cr, px.edad, px.sexo);
+    const hdr = `Fecha y hora: ${hoy}\nPaciente (iniciales): ${px.ini} | Sala/Cama: ${px.sala} | Edad: ${px.edad} años | Sexo: ${px.sexo==="M"?"Masculino":"Femenino"}\nPeso real: ${px.peso} kg (IBW ${pC.ibw} kg · LBW ${pC.lbw} kg) | Talla: ${px.talla} cm | IMC: ${pC.imc} kg/m² | TFG: ${gfr ?? "N/D"} mL/min\nAlergias: ${px.alergias || "Negadas"} | Cirugía/Dx: ${px.cx} | ASA: ${px.asa}\n`;
+
+    const tpls = {
+      preanest: `VALORACIÓN PREANESTÉSICA (NOM-006-SSA3-2011 Numeral 9.1 / NOM-004-SSA3-2012)\n${hdr}\n1. Antecedentes relevantes y medicación habitual: [Registrar comorbilidades, anticoagulantes/ventanas ASRA, alergias y cirugías/anestesias previas]\n2. Exploración física y signos vitales basales: TA ___/___ mmHg, FC ___ lpm, FR ___ rpm, SpO2 ___%, Temp ___ °C. Cardiopulmonar: [Sin alteraciones agregadas].\n3. Valoración de vía aérea: Mallampati ___, Patil-Aldreti ___, Bellhouse-Dore ___, apertura oral ___ cm, dentición ___, STOP-BANG ___/8.\n4. Laboratorios y gabinete: Hb ___ g/dL, Plaq ___ /uL, INR ___, Cr ${px.cr} mg/dL, K+ ___ mEq/L, Gluc ___ mg/dL, ECG/Rx: [Sin hallazgos críticos].\n5. Estratificación de riesgo: ASA ${px.asa} · Lee RCRI ___/6 · Apfel NVPO ___/4 · Caprini ___ pts.\n6. Plan anestésico e indicaciones: [AGB / TIVA / Bloqueo neuroaxial / Periférico], ayuno conforme guías ASA, profilaxis NVPO, consentimiento informado explicado y firmado.`,
+      pre_inmed: `NOTA PREANESTÉSICA INMEDIATA (NOM-006-SSA3-2011)\n${hdr}\n• Verificación de identidad, sitio quirúrgico y consentimiento informado anestésico firmado.\n• Ayuno verificado: sólidos ___ h, líquidos claros ___ h.\n• Revisión de máquina de anestesia (prueba de fugas, O2, succión, monitor ASA, capnografía, fármacos y carro de vía aérea difícil).\n• Acceso venoso permeable calibre ___G; signos vitales de ingreso a sala: TA ___/___, FC ___, SpO2 ___%.\n• Apto para iniciar procedimiento anestésico planeado.`,
+      trans: `REGISTRO TRANSANESTÉSICO RESUMIDO (NOM-006-SSA3-2011)\n${hdr}\n• Técnica anestésica: [AGB / TIVA / Neuroaxial / Combinada]. Monitoreo: ECG DII-V5, PANI/PAI, SpO2, EtCO2, Temp, TOF/BIS.\n• Inducción y vía aérea: [Fentanilo / Propofol / Rocuronio], laringoscopia/videolaringoscopia Cormack-Lehane ___, TET #___ fijado a ___ cm, capnografía positiva, ventilación protectora Vt ${rnd(7*pC.ibw,0)} mL, PEEP 5 cmH2O, ΔP <15 cmH2O.\n• Mantenimiento y fármacos totales: [Sevoflurano / Propofol-Remifentanilo / Adyuvantes / Analgesia multimodal / Profilaxis NVPO].\n• Balance hídrico: Ingresos ___ mL (Hartmann/Salina), sangrado estimado ___ mL, diuresis ___ mL.\n• Emersión y reversión BNM: TOFR ≥ 0.90 (Sugammadex / Neostigmina + Atropina), extubación sin incidentes. Incidentes: [Ninguno].`,
+      postanest: `NOTA POSTANESTÉSICA (NOM-006-SSA3-2011 Numeral 11 / NOM-004 Numeral 8.6)\n${hdr}\n• Técnica empleada: [Registrar técnica y duración anestésica ___ min].\n• Evolución transanestésica e incidentes: [Estable hemodinámicamente / Sin complicaciones].\n• Balance total: Ingresos ___ mL, Egresos ___ mL (sangrado ___ mL, uresis ___ mL).\n• Estado al egreso de quirófano / ingreso a UCPA: Despierto/reactivo, vía aérea permeable, SpO2 ___% con O2 ___ L/min, TA ___/___, FC ___, EVA ___/10, Aldrete ___/10, Bromage ___/3.\n• Indicaciones postanestésicas: Monitoreo continuo en UCPA, analgesia multimodal, profilaxis/rescate NVPO, vigilancia de sangrado y signos de alarma.`,
+      evo_ucpa: `NOTA DE EVOLUCIÓN EN UCPA (NOM-004-SSA3-2012)\n${hdr}\n• Signos vitales actuales: TA ___/___ mmHg, FC ___ lpm, FR ___ rpm, SpO2 ___% (FiO2 ___%), Temp ___ °C.\n• Escalas: Aldrete modificado ___/10 · Bromage ___/3 · Dolor EVA ___/10 · NVPO: [Ausente/Presente].\n• Exploración dirigida: Herida quirúrgica limpia sin sangrado activo, drenajes permeables, diuresis adecuada.\n• Conducta: [Continuar vigilancia / Ajuste analgésico / Preparar alta a hospitalización].`,
+      proc_bloq: `NOTA DE PROCEDIMIENTO: BLOQUEO / ACCESO VASCULAR\n${hdr}\n• Procedimiento: [Bloqueo subaracnoideo / Epidural / Periférico USG / CVC / Línea arterial]. Consentimiento y tiempo fuera verificados (lateralidad).\n• Posición y asepsia: Clorhexidina alcohólica 2%, campos estériles, monitoreo ASA continuo y caja LAST disponible.\n• Técnica: [Aguja Whitacre/Tuohy/ecogénica calibre ___G, nivel/abordaje ___, ultrasonido en plano, aspiración negativa, presión <15 psi].\n• Fármacos administrados: [Nombre, concentración, dosis total mg/mcg — dentro de tope tóxico].\n• Resultado y complicaciones: [Bloqueo sensitivo/motor adecuado, sin parestesias ni punción vascular].`,
+      alta_ucpa: `NOTA DE ALTA DE UCPA (NOM-006-SSA3-2011)\n${hdr}\n• Criterios de egreso cumplidos: Aldrete modificado ___/10 (≥9) · Bromage ___/3 (≤1) · Dolor EVA ___/10 (≤3) · Sin NVPO · Normotérmico (T ≥36.0 °C) · Herida y drenajes sin sangrado activo.\n• Signos vitales de egreso: TA ___/___, FC ___, FR ___, SpO2 ___% aire ambiente.\n• Destino: [Hospitalización piso / Cirugía ambulatoria con acompañante adulto responsable].\n• Entrega SBAR realizada a enfermería/médico receptor; indicaciones analgésicas y datos de alarma por escrito.`,
+      ic_dolor: `INTERCONSULTA — SERVICIO DE DOLOR AGUDO POSTOPERATORIO\n${hdr}\n• Motivo de valoración: [Dolor agudo postoperatorio EVA ___/10 / Ajuste de PCA / Seguimiento catéter epidural o periférico].\n• Consumo opioide previo 24 h: [Fármaco y MME equivalente]. Función renal TFG: ${gfr ?? "N/D"} mL/min.\n• Plan analgésico multimodal: Base no opioide + rescate opioide titulado + vigilancia de sedación (RASS), FR y náusea.\n• Revaloración programada en ___ horas.`
+    };
+    return tpls[tipo] || tpls.preanest;
+  }
+
+  const QUICK_PHRASES = [
+    "Monitoreo ASA completo (ECG, PANI, SpO2, EtCO2, T°).",
+    "Preoxigenación FiO2 100% 3 min; intubación atraumática al 1er intento.",
+    "Ventilación protectora 7 mL/kg PBW, PEEP 5 cmH2O, ΔP < 15 cmH2O.",
+    "Reversión confirmada con TOFR ≥ 0.90 previo a extubación.",
+    "Bloqueo atraumático, aspiración negativa, sin datos de LAST.",
+    "Egreso de UCPA con Aldrete 10/10, Bromage 0, EVA ≤ 2, sin NVPO."
+  ];
+
+  // Dictado es-MX
+  let speechRec = null, isListening = false;
+  function toggleDictation() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { showToast("Dictado no soportado en este navegador"); return; }
+    if (isListening && speechRec) { speechRec.stop(); isListening = false; $("btn-nota-mic").textContent = "🎙 Dictar"; return; }
+    speechRec = new SR();
+    speechRec.lang = "es-MX"; speechRec.continuous = true; speechRec.interimResults = false;
+    speechRec.onresult = (e) => {
+      let chunk = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) chunk += e.results[i][0].transcript + " ";
+      if (chunk.trim()) { const ed = $("nota-editor"); ed.value = (ed.value ? ed.value + "\n" : "") + chunk.trim(); }
+    };
+    speechRec.onerror = () => { isListening = false; $("btn-nota-mic").textContent = "🎙 Dictar"; showToast("Dictado detenido"); };
+    speechRec.onend = () => { isListening = false; $("btn-nota-mic").textContent = "🎙 Dictar"; };
+    speechRec.start(); isListening = true; $("btn-nota-mic").textContent = "⏹ Detener";
+    showToast("Dictado es-MX activo");
+  }
+
+  // Llamada unificada al Puente Cloudflare (worker specialty: "anest")
+  async function callBridgeAI({ systemText, userParts, maxTokens = 2048 }) {
+    const url = lsGet("proxy_url", "").trim().replace(/\/+$/, "");
+    const token = lsGet("proxy_token", "").trim();
+    if (!url || !token) throw new Error("Configura URL HTTPS y Token del puente en ⚙ Ajustes.");
+    if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)/i.test(url)) throw new Error("La URL del puente debe ser HTTPS.");
+
+    const payload = {
+      specialty: ANEST_CFG.specialty,
+      systemInstruction: { parts: [{ text: systemText }] },
+      contents: [{ role: "user", parts: userParts }],
+      generationConfig: { maxOutputTokens: maxTokens, temperature: 0.2 }
+    };
+    const ctrl = new AbortController();
+    const tOut = setTimeout(() => ctrl.abort(), 45000);
+    try {
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-TyO-Token": token },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.error || `Error puente HTTP ${resp.status}`);
+      const text = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
+                   data.candidates[0].content.parts && data.candidates[0].content.parts[0] &&
+                   data.candidates[0].content.parts[0].text;
+      if (!text) throw new Error("Respuesta vacía del puente IA.");
+      return text;
+    } finally { clearTimeout(tOut); }
+  }
+
+  let pendingAiText = "";
+  async function polishNoteWithAI() {
+    const raw = $("nota-editor").value.trim();
+    if (!raw) { showToast("Escribe o carga una nota primero"); return; }
+    const pii = detectAndRedactPII(raw);
+    const cleaned = normalizeAnestJargon(pii.sanitized);
+    showToast("Enviando versión anonimizada al puente IA (specialty: anest)...");
+    try {
+      const out = await callBridgeAI({
+        systemText: "Eres médico especialista en Anestesiología en México (NOM-004-SSA3-2012 y NOM-006-SSA3-2011). Mejora redacción clínica, claridad y estructura sin inventar dosis, cifras, signos vitales ni hallazgos. Conserva exactamente todos los números del texto original.",
+        userParts: [{ text: cleaned }]
+      });
+      const numsBefore = extractNumbers(cleaned).join(",");
+      const numsAfter = extractNumbers(out).join(",");
+      pendingAiText = out;
+      $("ai-diff-before").textContent = cleaned;
+      $("ai-diff-after").textContent = out;
+      $("ai-diff-warn").innerHTML = (pii.hasPII ? `Se anonimizaron ${pii.findings.length} posibles PII antes de enviar. ` : `Sin PII detectada. `) +
+        (numsBefore !== numsAfter ? `<strong>ATENCIÓN AUDITOR DE CIFRAS:</strong> Cambió alguna cifra numérica; revisa dosis y signos vitales antes de aceptar.` : `Auditor de cifras: todos los valores numéricos coinciden.`);
+      openModal("modal-ai-diff");
+    } catch (e) {
+      showToast(e.message || "Error al conectar con IA");
+    }
+  }
+
+  /* =====================================================================
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 45 PRUEBAS
+  ===================================================================== */
+
+  // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
+  function analyzeLabsGaso({ hb = 13, plaq = 220000, inr = 1.0, k = 4.1, na = 140, cl = 104, gluc = 98, cr = 0.9, alb = 4.0, ph = 7.40, pco2 = 40, hco3 = 24, po2 = 95, fio2 = 0.21, lact = 1.1 }) {
+    const alerts = [];
+    if (Number(hb) < 7) alerts.push({ sev: "danger", msg: `Hb crítica (${hb} g/dL): valorar transfusión preoperatoria / reserva de hemoderivados.` });
+    else if (Number(hb) < 8) alerts.push({ sev: "warn", msg: `Hb límite (${hb} g/dL): evaluar reserva sanguínea según cirugía y cardiopatía.` });
+
+    if (Number(plaq) < 50000) alerts.push({ sev: "danger", msg: `Plaquetas críticas (${plaq}/uL): contraindicación neuroaxial y alto riesgo hemorrágico.` });
+    else if (Number(plaq) < 75000) alerts.push({ sev: "danger", msg: `Plaquetas ${plaq}/uL (<75,000): bloqueo neuroaxial generalmente contraindicado (ASRA / SOAP).` });
+    else if (Number(plaq) < 100000) alerts.push({ sev: "warn", msg: `Plaquetas ${plaq}/uL (75–100k): valorar relación riesgo/beneficio neuroaxial y tendencia.` });
+
+    if (Number(inr) > 1.4) alerts.push({ sev: "danger", msg: `INR elevado (${inr} > 1.4): CONTRAINDICADO bloqueo neuroaxial hasta normalizar coagulación (ASRA).` });
+
+    if (Number(k) > 5.5) alerts.push({ sev: "danger", msg: `Hiperkalemia crítica (K+ ${k} mEq/L): CONTRAINDICADA succinilcolina; diferir cirugía electiva y tomar ECG.` });
+    else if (Number(k) < 3.0) alerts.push({ sev: "danger", msg: `Hipokalemia severa (K+ ${k} mEq/L): riesgo de arritmias perioperatorias; reponer antes de inducción.` });
+
+    if (Number(gluc) < 70) alerts.push({ sev: "danger", msg: `Hipoglucemia (${gluc} mg/dL): corregir de inmediato antes de inducción.` });
+    else if (Number(gluc) > 250) alerts.push({ sev: "warn", msg: `Hiperglucemia severa (${gluc} mg/dL): descartar CAD/EHH e iniciar insulina regular (meta perioperatoria 140–180 mg/dL).` });
+
+    if (Number(lact) >= 4) alerts.push({ sev: "danger", msg: `Hiperlactatemia severa (${lact} mmol/L): hipoperfusión / choque / sepsis.` });
+    else if (Number(lact) > 2) alerts.push({ sev: "warn", msg: `Lactato elevado (${lact} mmol/L): reevaluar perfusión, volemia y gasto cardiaco.` });
+
+    // Gasometría + Anion Gap + Winter + Kirby
+    const ag = rnd(Number(na) - (Number(cl) + Number(hco3)), 1);
+    const agCorr = rnd(ag + 2.5 * (4.0 - Number(alb)), 1);
+    const kirby = Number(fio2) > 0 ? rnd(Number(po2) / Number(fio2), 0) : 0;
+    const winterLo = rnd(1.5 * Number(hco3) + 8 - 2, 1);
+    const winterHi = rnd(1.5 * Number(hco3) + 8 + 2, 1);
+
+    let dxAB = "Equilibrio ácido-base normal";
+    if (Number(ph) < 7.35) {
+      if (Number(hco3) < 22 && Number(pco2) > 45) dxAB = "Acidosis mixta (metabólica + respiratoria)";
+      else if (Number(hco3) < 22) {
+        const comp = (Number(pco2) >= winterLo && Number(pco2) <= winterHi) ? "compensada (Winter)" : (Number(pco2) > winterHi ? "+ acidosis respiratoria agregada" : "+ alcalosis respiratoria agregada");
+        dxAB = `Acidosis metabólica (${agCorr > 12 ? "Anion Gap elevado" : "Anion Gap normal"}) — ${comp}`;
+      } else if (Number(pco2) > 45) dxAB = "Acidosis respiratoria (hipoventilación / retención CO2)";
+    } else if (Number(ph) > 7.45) {
+      if (Number(hco3) > 26 && Number(pco2) < 35) dxAB = "Alcalosis mixta";
+      else if (Number(hco3) > 26) dxAB = "Alcalosis metabólica";
+      else if (Number(pco2) < 35) dxAB = "Alcalosis respiratoria (hiperventilación)";
+    }
+
+    if (kirby > 0 && kirby < 200) alerts.push({ sev: "danger", msg: `Índice de Kirby crítico (${kirby} mmHg): hipoxemia moderada-severa (SDRA <200).` });
+    else if (kirby > 0 && kirby < 300) alerts.push({ sev: "warn", msg: `Índice de Kirby disminuido (${kirby} mmHg): hipoxemia leve.` });
+
+    return { alerts, ag, agCorr, kirby, winterLo, winterHi, dxAB };
+  }
+
+  // SBAR Quirófano - UCPA (ESTRICTAMENTE INICIALES, nunca nombre completo)
+  function buildSBARText({ ini, sala, edad, sexo, asa, cx, tecnica, va, alergias, balance, analgesico, pendientes }) {
+    const safeIni = String(ini || "PX").replace(/[^A-Za-zÁÉÍÓÚÑ.]/g, "").slice(0, 10) || "PX";
+    return [
+      `ENTREGA SBAR QUIRÓFANO → UCPA (SOLO INICIALES · LFPDPPP)`,
+      `Fecha/Hora: ${new Date().toLocaleString("es-MX")}`,
+      `S — SITUACIÓN: Paciente ${safeIni} (${edad}a, ${sexo==="M"?"H":"M"}, ASA ${asa}) en ${sala}. Cirugía: ${cx}. Técnica: ${tecnica}.`,
+      `B — ANTECEDENTES (BACKGROUND): Alergias: ${alergias || "Negadas"}. Vía aérea: ${va}.`,
+      `A — EVALUACIÓN (ASSESSMENT): Balance/Sangrado: ${balance}. Analgesia y antieméticos dados: ${analgesico}.`,
+      `R — RECOMENDACIONES / PENDIENTES: ${pendientes}.`,
+      `Nota: Identidad completa resguardada únicamente en el expediente clínico institucional.`
+    ].join("\n");
+  }
+
+  // Historial local + Fin de guardia
+  function getHistory() {
+    try { return JSON.parse(lsGet("history", "[]")); } catch (_) { return []; }
+  }
+  function addHistory(tipo, titulo, contenido) {
+    const list = getHistory();
+    list.unshift({ id: "h_" + Date.now(), ts: Date.now(), tipo, titulo, contenido });
+    lsSet("history", JSON.stringify(list.slice(0, 80)));
+  }
+  function finDeGuardiaPurge() {
+    lsSet("fichas_v1", "[]");
+    lsDel("ficha_active_id");
+    lsSet("history", "[]");
+    updatePatientStrip();
+    renderMotor();
+    renderGuardia("hist");
+    showToast("Fin de guardia ejecutado: fichas e historial local purgados");
+  }
+
+  // Rol de Guardias + Exportador .ics offline
+  function getRolData() {
+    try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
+  }
+  function exportRolICS(rolObj, year, month) {
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.1//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    Object.entries(rolObj).forEach(([dateKey, tipo]) => {
+      if (!tipo) return;
+      const dClean = dateKey.replace(/-/g, "");
+      const labels = { G: "Guardia Anestesiología", P: "Postguardia", Q: "Quirófano / Turno" };
+      lines.push("BEGIN:VEVENT", `UID:anest-${dClean}@anestassist.local`, `DTSTART;VALUE=DATE:${dClean}`, `SUMMARY:${labels[tipo] || tipo}`, "END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+
+  // Compresión local de imagen para Vision IA (máx. 1600 px)
+  function compressImageToDataURL(file, maxDim = 1600) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Imagen inválida."));
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            const sc = maxDim / Math.max(w, h);
+            w = Math.round(w * sc); h = Math.round(h * sc);
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL("image/jpeg", 0.82));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* =====================================================================
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (45 PRUEBAS)
+  ===================================================================== */
+  function runDeterministicTests() {
+    const res = [];
+    const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
+
+    // A. Configuración, Aislamiento y Caché (5)
+    t("01. CACHE_NAME === 'anest-assist-v1.1'", ANEST_CFG.cacheName === "anest-assist-v1.1");
+    t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
+    t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
+    t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
+    t("05. Conversor numeroALetras(1, 2, 15, 24, 100)", numeroALetras(1)==="UN" && numeroALetras(2)==="DOS" && numeroALetras(15)==="QUINCE" && numeroALetras(24)==="VEINTICUATRO" && numeroALetras(100)==="CIEN");
+
+    // B. Motor Anestésico — 8 Calculadoras (15)
+    const p1 = calcPesosInduccion({ sexo: "M", peso: 110, talla: 175, edad: 40 });
+    t("06. IBW Devine hombre 175 cm ≈ 70.6 kg", Math.abs(p1.ibw - 70.6) < 0.2, `IBW=${p1.ibw}`);
+    t("07. ABW 40% en obesidad 110 kg ≈ 86.3 kg", Math.abs(p1.abw - 86.3) < 0.3, `ABW=${p1.abw}`);
+    t("08. LBW Janmahasatian < TBW en obesidad", p1.lbw > 60 && p1.lbw < 80, `LBW=${p1.lbw}`);
+    const pEld = calcPesosInduccion({ sexo: "F", peso: 60, talla: 160, edad: 72 });
+    const propEld = pEld.drugs.find((d) => d.nombre.includes("Propofol"));
+    t("09. Reducción dosis Propofol en anciano ≥65 años", propEld && propEld.rango[1] === 1.5);
+    const succi = p1.drugs.find((d) => d.nombre.includes("Succinilcolina"));
+    t("10. Succinilcolina TBW respeta tope máx. 150 mg", succi && succi.hi === 150);
+
+    const tv1 = calcBombaTIVA({ drugKey: "propofol", mode: "dose_to_ml", peso: 70, concMcgMl: 10000, value: 100 });
+    t("11. TIVA Propofol 100 mcg/kg/min 70kg @10mg/mL = 42 mL/h", Math.abs(tv1.mlh - 42) < 0.1, `mL/h=${tv1.mlh}`);
+    const tv2 = calcBombaTIVA({ drugKey: "propofol", mode: "ml_to_dose", peso: 70, concMcgMl: 10000, value: 42 });
+    t("12. TIVA inverso 42 mL/h → 100 mcg/kg/min", Math.abs(tv2.dose - 100) < 0.2, `dose=${tv2.dose}`);
+    const tv3 = calcBombaTIVA({ drugKey: "dexmedetomidina", mode: "dose_to_ml", peso: 80, concMcgMl: 4, value: 0.5 });
+    t("13. Dexmedetomidina 0.5 mcg/kg/h 80kg @4mcg/mL = 10 mL/h", Math.abs(tv3.mlh - 10) < 0.1, `mL/h=${tv3.mlh}`);
+    const tv4 = calcBombaTIVA({ drugKey: "norepinefrina", mode: "dose_to_ml", peso: 70, concMcgMl: 80, value: 0.1 });
+    t("14. Norepinefrina 0.1 mcg/kg/min 70kg @80mcg/mL = 5.25 mL/h", Math.abs(tv4.mlh - 5.25) < 0.05, `mL/h=${tv4.mlh}`);
+
+    const al1 = calcAnestLocal({ peso: 70, drug1: "bupi_sin", conc1Pct: 0.5, mgUsed1: 100, drug2: "lido_sin", mgUsed2: 150 });
+    t("15. Bupivacaína simple 70kg máx 140 mg (28 mL 0.5%)", al1.maxMg === 140 && al1.maxMl === 28);
+    t("16. Toxicidad aditiva mezcla AL >100% dispara alerta", al1.pctTox > 100 && al1.alertaTox === true, `pct=${al1.pctTox}%`);
+    const alLow = calcAnestLocal({ peso: 50, drug1: "ropi_sin", conc1Pct: 0.75 });
+    t("17. Intralipid 20% <70kg (50kg) bolo 75 mL y ≥70kg bolo 100 mL", alLow.intralipid.boloMl === 75 && al1.intralipid.boloMl === 100);
+
+    const vaHigh = calcViaAerea({ mallampati: 3, patil: 2, bellhouse: 1, apertura: 2, cormack: 3, stopBangItems: 5 });
+    t("18. Predictores VAD (Mallampati III + Cormack III + STOP-BANG 5) = Alto", vaHigh.cls === "danger" && vaHigh.sbHigh === true);
+    const rq = calcRiesgoQx({ asa: "III", leePts: 3, apfelPts: 4, capriniPts: 6 });
+    t("19. Riesgo Qx: Apfel 4 = 79% NVPO, Caprini 6 = Alto", rq.apfelPct === 79 && rq.capCat.includes("Alto"));
+    const vt = calcVentilacion({ sexo: "M", talla: 170, vtMlKg: 7, peep: 5, pplat: 22, fr: 12, fgf: 0.8 });
+    t("20. Ventilación: ΔP = 17 cmH2O dispara alerta roja", vt.drivingP === 17 && vt.cls === "danger");
+
+    const fl = calcLiquidosABL({ peso: 70, horasAyuno: 6, tipoCx: "moderada", perfilEBV: "hombre", hbIni: 14, hbMin: 7 });
+    t("21. Reposición 4-2-1 (70kg=110 mL/h), EBV=4900 mL, ABL simple=2450 mL", fl.mantH === 110 && fl.ebv === 4900 && fl.ablSimple === 2450);
+    const bnm16 = calcReversionBNM({ peso: 70, bnm: "rocuronio", estadoTOF: "rescate16" });
+    const bnmCis = calcReversionBNM({ peso: 70, bnm: "cisatracurio", estadoTOF: "profundo" });
+    t("22. Sugammadex rescate 16 mg/kg = 1120 mg; cisatracurio sin sugammadex", bnm16.sugMg === 1120 && bnmCis.sugMg === 0);
+    t("23. Ventanas ASRA contienen ≥10 anticoagulantes incluyendo DOACs y warfarina", Object.keys(ASRA_DRUGS).length >= 10 && ASRA_DRUGS.rivaroxaban.pre.includes("72 h"));
+
+    // C. Crisis en Quirófano y UCPA (7)
+    const hm = calcDantrolenoHM(80);
+    t("24. Dantroleno HM 80kg: 200 mg inicial = 10 frascos (600 mL agua)", hm.inicialMg === 200 && hm.frascosIni === 10 && hm.aguaIniMl === 600);
+    const eq = calcEquianalgesia({ fromKey: "morfina_iv", dose24h: 10, toKey: "oxicodona_vo", reductionPct: 30 });
+    t("25. Equianalgesia 10 mg Morfina IV = 30 MME → Oxicodona VO 20 mg −30% = 14 mg", eq.mmeOral === 30 && eq.rawTarget === 20 && eq.safeTarget === 14);
+    const ucOk = calcUCPA({ act: 2, resp: 2, circ: 2, conc: 2, spo2: 1, bromage: 1 });
+    const ucNo = calcUCPA({ act: 2, resp: 2, circ: 2, conc: 2, spo2: 2, bromage: 2 });
+    t("26. UCPA: Aldrete 9 + Bromage 1 = Apto; Aldrete 10 + Bromage 2 = No apto", ucOk.apto === true && ucNo.apto === false);
+    t("27. CKD-EPI 2021 mujer 65a Cr 1.8 → TFG < 35 mL/min", calcCKDEPI2021(1.8, 65, "F") < 35);
+
+    // D. Protocolos y Receta Art. 29–30 RIS (8)
+    t("28. 8 protocolos anestésicos NOM-006/ASA presentes", ANEST_PROTOCOLS.length === 8);
+    const rxAl = validateRxSelection({ selectedItems: [{ id: "ketorolaco", qty: 1 }], alergias: "AINEs" });
+    t("29. Candado alergia AINE bloquea Ketorolaco", rxAl.hasBlocks && rxAl.ordinarios[0].blocked === true);
+    const rxRen = validateRxSelection({ selectedItems: [{ id: "ketorolaco", qty: 1 }], gfr: 38 });
+    t("30. Candado renal TFG 38 bloquea Ketorolaco", rxRen.hasBlocks && rxRen.ordinarios[0].blocked === true);
+    const rxEmb = validateRxSelection({ selectedItems: [{ id: "tramadol", qty: 1 }, { id: "paracetamol", qty: 1 }], emb: true });
+    t("31. Candado embarazo bloquea Tramadol y permite Paracetamol", rxEmb.controlados[0].blocked === true && rxEmb.ordinarios[0].blocked === false);
+    const rxAnt = validateRxSelection({ selectedItems: [{ id: "ketorolaco", qty: 1 }], anticoag: true });
+    t("32. Candado anticoagulación neuroaxial alerta sobre Ketorolaco", rxAnt.alerts.some((a) => a.msg.includes("ANTICOAGULACIÓN")));
+    const rxG2 = validateRxSelection({ selectedItems: [{ id: "paracetamol", qty: 1 }, { id: "tramadol", qty: 2 }, { id: "clonazepam", qty: 1 }] });
+    t("33. Controlados Grupo II/III separados con cantidad en letra", rxG2.ordinarios.length === 1 && rxG2.controlados.length === 2 && rxG2.controlados[0].qtyLetra === "2 (DOS)");
+    const rxG1 = validateRxSelection({ selectedItems: [{ id: "morfina_vo", qty: 1 }] });
+    t("34. Estupefaciente Grupo I emite alerta COFEPRIS Recetario Especial", rxG1.alerts.some((a) => a.msg.includes("COFEPRIS")));
+    const recTxt = buildRecetaText(rxG2, "J.G.M.", "Postop", { edad: 40, peso: 70, alergias: "" });
+    t("35. Texto de receta incluye bloque separado Grupo II/III con DOS", recTxt.includes("RECETA SEPARADA") && recTxt.includes("2 (DOS)"));
+
+    // E. Notas NOM-004/006, Glosario y Detector PII (5)
+    t("36. 8 formatos de notas NOM-004 / NOM-006 disponibles", $("nota-tipo").options.length === 8);
+    t("37. Glosario normaliza jerga mexicana (raquia, sonda OT, suga)", normalizeAnestJargon("Se hizo raquia sin sonda OT ni suga").includes("bloqueo subaracnoideo") && normalizeAnestJargon("suga").includes("sugammadex"));
+    const pii1 = detectAndRedactPII("Paciente: Juan Carlos Pérez, CURP GARM850101HGTLRL09, tel 4451234567");
+    t("38. Detector PII oculta nombre, CURP y teléfono", pii1.hasPII && pii1.sanitized.includes("[CURP_OCULTA]") && pii1.sanitized.includes("[TEL_OCULTO]") && !pii1.sanitized.includes("Juan Carlos"));
+    const pii2 = detectAndRedactPII("Mallampati II, Cormack Lehane I, Aldrete 10, Bromage 0, Sugammadex 140 mg");
+    t("39. Lista blanca PII preserva epónimos clínicos anestesiológicos", pii2.hasPII === false && pii2.sanitized.includes("Mallampati") && pii2.sanitized.includes("Sugammadex"));
+    t("40. Plantilla Valoración preanestésica incluye NOM-006 Numeral 9.1", buildNotaTemplate("preanest").includes("NOM-006-SSA3-2011"));
+
+    // F. Guardia, Labs/Gasometría, SBAR y Rol (5)
+    const lg1 = analyzeLabsGaso({ hb: 6.8, plaq: 60000, inr: 1.7, k: 6.0, na: 140, cl: 100, hco3: 14, alb: 4.0, ph: 7.26, pco2: 29, po2: 80, fio2: 0.5, lact: 4.5 });
+    t("41. Labs críticos detectan Hb<7, Plaq<75k, INR>1.4, K+>5.5 y Lactato≥4", lg1.alerts.length >= 5);
+    t("42. Gasometría detecta Acidosis Metabólica AG elevado compensada (Winter) y Kirby <200", lg1.dxAB.includes("Acidosis metabólica") && lg1.dxAB.includes("Anion Gap elevado") && lg1.dxAB.includes("Winter") && lg1.kirby === 160);
+    const sbar = buildSBARText({ ini: "M.A.R.", sala: "UCPA 2", edad: 50, sexo: "F", asa: "II", cx: "Colecistectomía", tecnica: "AGB", va: "Cormack I", alergias: "Negadas", balance: "+300 mL", analgesico: "Paracetamol + Ketorolaco", pendientes: "Vigilar EVA" });
+    t("43. Entrega SBAR incluye secciones S/B/A/R y solo iniciales", sbar.includes("S — SITUACIÓN") && sbar.includes("M.A.R.") && sbar.includes("SOLO INICIALES"));
+    const ics = exportRolICS({ "2026-12-01": "G", "2026-12-02": "P" }, 2026, 11);
+    t("44. Exportador Rol .ics genera VCALENDAR válido", ics.includes("BEGIN:VCALENDAR") && ics.includes("DTSTART;VALUE=DATE:20261201") && ics.includes("END:VCALENDAR"));
+    t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
+      RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
+      RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.1");
+    t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
+
+    return res;
+  }
+
+  let activeGView = "labs";
+  let rolCursor = new Date();
+
+  function renderGuardia(view) {
+    activeGView = view || activeGView;
+    document.querySelectorAll("#guardia-subnav .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.gview === activeGView));
+    const st = $("guardia-stage"); if (!st) return;
+    const px = getActivePatient();
+
+    if (activeGView === "labs") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">Laboratorios Preoperatorios y Gasometría Crítica</div><div class="card-sub">Alertas neuroaxiales ASRA · K+/Succinilcolina · Ácido-Base (Winter, AG, Kirby)</div></div><span class="badge accent">Offline</span></div>
+        <div class="grid-3">
+          <div class="field"><label>Hb (g/dL)</label><input id="lg-hb" type="number" step="0.1" value="13.2"/></div>
+          <div class="field"><label>Plaquetas (/uL)</label><input id="lg-plq" type="number" step="1000" value="220000"/></div>
+          <div class="field"><label>INR</label><input id="lg-inr" type="number" step="0.05" value="1.05"/></div>
+          <div class="field"><label>K+ (mEq/L)</label><input id="lg-k" type="number" step="0.1" value="4.2"/></div>
+          <div class="field"><label>Na+ (mEq/L)</label><input id="lg-na" type="number" value="140"/></div>
+          <div class="field"><label>Cl- (mEq/L)</label><input id="lg-cl" type="number" value="104"/></div>
+          <div class="field"><label>Glucosa (mg/dL)</label><input id="lg-glu" type="number" value="98"/></div>
+          <div class="field"><label>Albúmina (g/dL)</label><input id="lg-alb" type="number" step="0.1" value="4.0"/></div>
+          <div class="field"><label>Lactato (mmol/L)</label><input id="lg-lac" type="number" step="0.1" value="1.2"/></div>
+          <div class="field"><label>pH</label><input id="lg-ph" type="number" step="0.01" value="7.40"/></div>
+          <div class="field"><label>PaCO2 (mmHg)</label><input id="lg-pco2" type="number" step="0.5" value="40"/></div>
+          <div class="field"><label>HCO3- (mEq/L)</label><input id="lg-hco3" type="number" step="0.5" value="24"/></div>
+          <div class="field"><label>PaO2 (mmHg)</label><input id="lg-po2" type="number" value="95"/></div>
+          <div class="field"><label>FiO2 (0.21–1.0)</label><input id="lg-fio2" type="number" step="0.05" value="0.21"/></div>
+        </div><div id="lg-out"></div></div>`;
+      const upd = () => {
+        const r = analyzeLabsGaso({
+          hb: $("lg-hb").value, plaq: $("lg-plq").value, inr: $("lg-inr").value, k: $("lg-k").value,
+          na: $("lg-na").value, cl: $("lg-cl").value, gluc: $("lg-glu").value, alb: $("lg-alb").value,
+          lact: $("lg-lac").value, ph: $("lg-ph").value, pco2: $("lg-pco2").value, hco3: $("lg-hco3").value,
+          po2: $("lg-po2").value, fio2: $("lg-fio2").value
+        });
+        $("lg-out").innerHTML = `<div class="kpi-grid">
+          <div class="kpi"><div class="k">Diagnóstico Ácido-Base</div><div class="v" style="font-size:14px">${esc(r.dxAB)}</div><div class="s">Winter PaCO2 esp.: ${r.winterLo}–${r.winterHi} mmHg</div></div>
+          <div class="kpi"><div class="k">AG / Kirby (PaO2/FiO2)</div><div class="v">AG ${r.agCorr} · K ${r.kirby}</div><div class="s">AG sin corregir: ${r.ag} mEq/L</div></div>
+        </div>` + (r.alerts.length ? r.alerts.map((a) => `<div class="res-box ${a.sev}" style="margin-top:6px;font-size:13px">${esc(a.msg)}</div>`).join("") : `<div class="res-box ok" style="font-size:13px">Sin alertas críticas preoperatorias ni neuroaxiales en los valores capturados.</div>`);
+      };
+      ["lg-hb","lg-plq","lg-inr","lg-k","lg-na","lg-cl","lg-glu","lg-alb","lg-lac","lg-ph","lg-pco2","lg-hco3","lg-po2","lg-fio2"].forEach((id) => $(id).addEventListener("input", upd));
+      upd();
+    } else if (activeGView === "vision") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">Vision IA Anestesiológica (worker specialty: "anest")</div><div class="card-sub">ECG · Gasometría impresa · Curvas de monitor / Capnografía · Rx de tórax</div></div><span class="badge gold">IA Puente</span></div>
+        <div class="res-box warn" style="margin-top:0;font-size:12px"><strong>Candado LFPDPPP:</strong> Recorta o cubre el nombre, expediente y fecha de nacimiento antes de tomar la foto. La imagen se comprime localmente a máx. 1600 px.</div>
+        <div class="field" style="margin-top:10px"><label>Modalidad de estudio</label><select id="vis-mode">
+          <option value="ecg">ECG 12 derivaciones (ritmo, intervalos PR/QRS/QTc, isquemia)</option>
+          <option value="gaso">Ticket de Gasometría (extracción y análisis ácido-base/lactato)</option>
+          <option value="monitor">Curvas de Monitor / Capnografía / Espirometría</option>
+          <option value="rx">Radiografía de Tórax (posición TET/CVC, neumotórax, congestión)</option>
+        </select></div>
+        <div class="field"><label>Foto del estudio</label><input id="vis-file" type="file" accept="image/*" capture="environment"/></div>
+        <div class="field"><label>Contexto clínico anonimizado (opcional)</label><input id="vis-ctx" placeholder="Ej. Preoperatorio ASA III, o post-intubación TET #7.5"/></div>
+        <div class="btn-row"><button class="btn primary" id="btn-vis-run" type="button">Analizar con Vision IA</button></div>
+        <div id="vis-out" class="res-box hidden" style="white-space:pre-wrap;font-size:13px"></div></div>`;
+      $("btn-vis-run").addEventListener("click", async () => {
+        const f = $("vis-file").files && $("vis-file").files[0];
+        if (!f) { showToast("Selecciona o toma una foto primero"); return; }
+        const outEl = $("vis-out"); outEl.classList.remove("hidden"); outEl.textContent = "Comprimiendo imagen y enviando al puente IA (specialty: anest)...";
+        try {
+          const dataUrl = await compressImageToDataURL(f, 1600);
+          const b64 = dataUrl.split(",")[1];
+          const modePrompts = {
+            ecg: "Analiza este ECG en contexto perioperatorio de anestesiología: frecuencia, ritmo, eje, PR, QRS, QTc, datos de isquemia/arritmia y relevancia para riesgo anestésico.",
+            gaso: "Extrae los valores de esta gasometría e interpreta equilibrio ácido-base (fórmula de Winter, anion gap si hay electrolitos), oxigenación y lactato. No inventes cifras ilegibles.",
+            monitor: "Analiza las curvas del monitor de anestesia (capnografía, pletismografía, curva presión-volumen/flujo o signos vitales visibles) y sugiere diagnósticos diferenciales intraoperatorios.",
+            rx: "Analiza esta radiografía de tórax en contexto anestésico: posición de tubo endotraqueal o CVC si existen, campos pulmonares, neumotórax, derrame o cardiomegalia. Aclara limitaciones de lectura."
+          };
+          const ctxClean = detectAndRedactPII($("vis-ctx").value).sanitized;
+          const txt = await callBridgeAI({
+            systemText: "Eres médico anestesiólogo en México apoyando interpretación de estudios sin sustituir el criterio clínico. Responde estructurado, en español de México, y declara explícitamente lo que no sea legible.",
+            userParts: [{ text: modePrompts[$("vis-mode").value] + (ctxClean ? `\nContexto: ${ctxClean}` : "") }, { inlineData: { mimeType: "image/jpeg", data: b64 } }]
+          });
+          outEl.textContent = txt;
+          addHistory("Vision IA", `${$("vis-mode").value.toUpperCase()} · ${px.ini}`, txt);
+        } catch (e) { outEl.textContent = "Error: " + (e.message || e); }
+      });
+    } else if (activeGView === "sbar") {
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">Entrega SBAR Quirófano → UCPA (Solo Iniciales)</div><div class="card-sub">Cumplimiento LFPDPPP · Sin nombre completo ni expediente</div></div><span class="badge ok">Iniciales</span></div>
+        <div class="grid-2">
+          <div class="field"><label>Iniciales</label><input id="sb-ini" value="${esc(px.ini)}"/></div>
+          <div class="field"><label>Sala / Cama UCPA</label><input id="sb-sala" value="${esc(px.sala)}"/></div>
+          <div class="field"><label>Técnica anestésica</label><input id="sb-tec" value="AGB balanceada (Sevoflurano / Fentanilo)"/></div>
+          <div class="field"><label>Vía aérea / Cormack</label><input id="sb-va" value="TET #7.5, Cormack I, extubado TOFR ≥0.9"/></div>
+          <div class="field"><label>Balance / Sangrado</label><input id="sb-bal" value="Hartmann 1000 mL, sangrado 150 mL, uresis 120 mL"/></div>
+          <div class="field"><label>Analgesia / Antieméticos</label><input id="sb-ana" value="Paracetamol 1 g, Dexametasona 4 mg, Ondansetrón 4 mg"/></div>
+        </div>
+        <div class="field"><label>Pendientes / Alertas UCPA</label><input id="sb-pen" value="Vigilar EVA, NVPO y sangrado de herida; alta con Aldrete ≥9"/></div>
+        <div id="sb-out" class="pre-box"></div>
+        <div class="btn-row">
+          <button class="btn primary sm" id="btn-sb-copy" type="button">Copiar SBAR</button>
+          <button class="btn sm" id="btn-sb-pdf" type="button">PDF SBAR</button>
+          <button class="btn sm" id="btn-sb-save" type="button">Guardar historial</button>
+        </div></div>`;
+      const upd = () => {
+        $("sb-out").textContent = buildSBARText({
+          ini: $("sb-ini").value, sala: $("sb-sala").value, edad: px.edad, sexo: px.sexo, asa: px.asa,
+          cx: px.cx, tecnica: $("sb-tec").value, va: $("sb-va").value, alergias: px.alergias,
+          balance: $("sb-bal").value, analgesico: $("sb-ana").value, pendientes: $("sb-pen").value
+        });
+      };
+      ["sb-ini","sb-sala","sb-tec","sb-va","sb-bal","sb-ana","sb-pen"].forEach((id) => $(id).addEventListener("input", upd));
+      $("btn-sb-copy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText($("sb-out").textContent).then(() => showToast("SBAR copiado")));
+      $("btn-sb-pdf").addEventListener("click", () => exportTextPDF("ANEST ASSIST · ENTREGA SBAR (SOLO INICIALES)", $("sb-out").textContent, `SBAR_${px.ini.replace(/[^A-Za-z0-9]/g,"_")}.pdf`));
+      $("btn-sb-save").addEventListener("click", () => { addHistory("Entrega SBAR", `${px.ini} · ${$("sb-sala").value}`, $("sb-out").textContent); showToast("SBAR guardado"); });
+      upd();
+    } else if (activeGView === "hist") {
+      const list = getHistory();
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">Historial Local y Fin de Guardia</div><div class="card-sub">${list.length} registros guardados localmente en este dispositivo</div></div>
+        <button class="btn sm danger" id="btn-fin-guardia" type="button">🧹 Fin de guardia</button></div>
+        <div class="res-box warn" style="margin-top:0;margin-bottom:10px;font-size:12px"><strong>Fin de guardia (LFPDPPP):</strong> Purga todas las fichas de pacientes y el historial temporal del turno. Conserva tus datos de médico y tu rol de guardias.</div>
+        ${list.length ? list.map((it) => `<div class="res-box" style="margin-top:8px"><div style="display:flex;justify-content:space-between;gap:6px"><strong>${esc(it.tipo)} · ${esc(it.titulo)}</strong><span style="font-size:11px;color:var(--muted)">${new Date(it.ts).toLocaleString("es-MX")}</span></div><div style="font-size:12px;color:var(--muted);margin-top:4px;white-space:pre-wrap;max-height:90px;overflow:hidden">${esc(it.contenido.slice(0,260))}</div></div>`).join("") : '<div class="res-box">Sin registros aún. Guarda recetas, notas o entregas SBAR para verlas aquí.</div>'}
+      </div>`;
+      $("btn-fin-guardia").addEventListener("click", () => { if (confirm("¿Ejecutar Fin de guardia y purgar fichas e historial del turno?")) finDeGuardiaPurge(); });
+    } else if (activeGView === "rol") {
+      const y = rolCursor.getFullYear(), m = rolCursor.getMonth();
+      const monthName = rolCursor.toLocaleDateString("es-MX", { month: "long", year: "numeric" });
+      const firstDay = new Date(y, m, 1).getDay(), daysInMonth = new Date(y, m + 1, 0).getDate();
+      const rol = getRolData();
+      let gCount = 0, pCount = 0, qCount = 0;
+      const cells = [];
+      for (let i = 0; i < firstDay; i++) cells.push(`<div class="cal-cell" style="opacity:0.25"></div>`);
+      const todayKey = new Date().toISOString().slice(0, 10);
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+        const val = rol[key] || "";
+        if (val === "G") gCount++; else if (val === "P") pCount++; else if (val === "Q") qCount++;
+        const cls = val === "G" ? "g-day" : (val === "P" ? "p-day" : (val === "Q" ? "q-day" : ""));
+        cells.push(`<button type="button" class="cal-cell ${cls} ${key===todayKey?'today':''}" data-rday="${key}"><span>${d}</span><strong>${val}</strong></button>`);
+      }
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title" style="text-transform:capitalize">Rol de Guardias · ${esc(monthName)}</div><div class="card-sub">Toca un día para alternar: Vacío → G (Guardia) → P (Postguardia) → Q (Quirófano)</div></div>
+        <div style="display:flex;gap:4px"><button class="btn sm" id="rol-prev">◀</button><button class="btn sm" id="rol-next">▶</button></div></div>
+        <div class="kpi-grid"><div class="kpi"><div class="k">Guardias (G)</div><div class="v">${gCount}</div></div><div class="kpi"><div class="k">Post (P) / Qx (Q)</div><div class="v">${pCount} / ${qCount}</div></div></div>
+        <div class="cal-grid" style="margin-bottom:4px;text-align:center;font-weight:700;font-size:11px;color:var(--muted)"><div>Do</div><div>Lu</div><div>Ma</div><div>Mi</div><div>Ju</div><div>Vi</div><div>Sa</div></div>
+        <div class="cal-grid">${cells.join("")}</div>
+        <div class="btn-row"><button class="btn primary sm" id="btn-rol-ics" type="button">Exportar Calendario (.ics)</button></div></div>`;
+      $("rol-prev").addEventListener("click", () => { rolCursor = new Date(y, m - 1, 1); renderGuardia("rol"); });
+      $("rol-next").addEventListener("click", () => { rolCursor = new Date(y, m + 1, 1); renderGuardia("rol"); });
+      st.querySelectorAll("[data-rday]").forEach((btn) => btn.addEventListener("click", () => {
+        const order = ["", "G", "P", "Q"];
+        const k = btn.dataset.rday;
+        const cur = rol[k] || "";
+        const nxt = order[(order.indexOf(cur) + 1) % order.length];
+        if (nxt) rol[k] = nxt; else delete rol[k];
+        lsSet("rol_v1", JSON.stringify(rol));
+        renderGuardia("rol");
+      }));
+      $("btn-rol-ics").addEventListener("click", () => {
+        const blob = new Blob([exportRolICS(rol, y, m)], { type: "text/calendar;charset=utf-8" });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `Rol_Anest_${y}_${m+1}.ics`; a.click();
+        showToast("Archivo .ics descargado");
+      });
+    } else if (activeGView === "tests") {
+      const results = runDeterministicTests();
+      const passed = results.filter((r) => r.pass).length;
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">Autodiagnóstico Determinístico (${passed}/${results.length})</div><div class="card-sub">Pruebas matemáticas, clínicas, RIS, PII, LFPDPPP y aislamiento de caché</div></div>
+        <span class="badge ${passed===results.length?'ok':'danger'}">${passed===results.length?'100% OK':'REVISAR'}</span></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Estado</th><th>Prueba</th></tr></thead><tbody>
+          ${results.map((r) => `<tr><td><span class="badge ${r.pass?'ok':'danger'}">${r.pass?'PASS':'FAIL'}</span></td><td>${esc(r.name)}${r.detail?` <span style="color:var(--muted);font-size:11.5px">(${esc(r.detail)})</span>`:''}</td></tr>`).join("")}
+        </tbody></table></div></div>`;
+    }
+  }
+
+  /* =====================================================================
+     MODALES: FICHA MULTI-PACIENTE, AJUSTES, RESPALDO CIFRADO AES-GCM
+  ===================================================================== */
+  function openModal(id) { const m = $(id); if (m) m.classList.add("open"); }
+  function closeModal(id) { const m = $(id); if (m) m.classList.remove("open"); }
+
+  function updatePatientStrip() {
+    let list = [];
+    try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
+    const px = getActivePatient();
+    $("px-pill-name").textContent = px.isDemo ? "Sin paciente activo · Toca para cargar ficha" : `${px.ini} · ${px.sala} · ${px.cx}`;
+    $("px-pill-meta").textContent = `Peso ${px.peso} kg · ${px.talla} cm · ${px.sexo==="M"?"H":"M"} · ${px.edad}a · ASA ${px.asa}${px.alergias?" · Alerg: "+px.alergias:""}`;
+    $("px-pill-count").textContent = `${list.length} ficha${list.length===1?"":"s"}`;
+  }
+
+  function renderFichaModal() {
+    let list = [];
+    try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
+    const activeId = lsGet("ficha_active_id", "");
+    $("ficha-list-box").innerHTML = list.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${list.map((p) => `<button type="button" class="chip-btn ${p.id===activeId?'active':''}" data-sel-px="${p.id}">${esc(p.ini)} (${esc(p.sala)})</button>`).join("")}</div>` : `<div style="font-size:12px;color:var(--muted)">No hay fichas guardadas todavía.</div>`;
+    $("ficha-list-box").querySelectorAll("[data-sel-px]").forEach((b) => b.addEventListener("click", () => {
+      lsSet("ficha_active_id", b.dataset.selPx);
+      loadActiveFichaToForm();
+      renderFichaModal();
+      updatePatientStrip();
+      renderMotor(); renderCrisis(); renderRxTab();
+    }));
+  }
+
+  function loadActiveFichaToForm() {
+    const px = getActivePatient();
+    $("f-ini").value = px.isDemo ? "" : px.ini;
+    $("f-sala").value = px.sala || "";
+    $("f-edad").value = px.edad || 45;
+    $("f-sexo").value = px.sexo || "M";
+    $("f-peso").value = px.peso || 75;
+    $("f-talla").value = px.talla || 170;
+    $("f-cr").value = px.cr || 0.9;
+    $("f-asa").value = px.asa || "II";
+    $("f-cx").value = px.isDemo ? "" : (px.cx || "");
+    $("f-alergias").value = px.alergias || "";
+    $("f-emb").checked = Boolean(px.emb);
+    $("f-anticoag").checked = Boolean(px.anticoag);
+  }
+
+  // Respaldo cifrado AES-GCM (PBKDF2 600,000 iter) — appId exclusivo "anest-assist"
+  function validateBackupEnvelope(obj) {
+    return Boolean(obj && obj.app === ANEST_CFG.appId && typeof obj.iv === "string" && typeof obj.salt === "string" && typeof obj.ct === "string");
+  }
+  async function deriveAesKey(pass, saltBytes) {
+    const enc = new TextEncoder();
+    const keyMat = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: saltBytes, iterations: 600000, hash: "SHA-256" }, keyMat, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  const toB64 = (u8) => btoa(String.fromCharCode(...u8));
+  const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+  async function exportEncryptedBackup() {
+    const pass = $("s-bk-pass").value;
+    if (!pass || pass.length < 8) { showToast("Contraseña mínima de 8 caracteres"); return; }
+    const data = {};
+    const skip = new Set(["anest_proxy_token", "anest_apikey"]);
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(ANEST_CFG.prefix) && !skip.has(k)) data[k] = localStorage.getItem(k);
+    }
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveAesKey(pass, salt);
+    const plain = new TextEncoder().encode(JSON.stringify(data));
+    const aad = new TextEncoder().encode(ANEST_CFG.appId);
+    const ctBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad }, key, plain);
+    const env = { app: ANEST_CFG.appId, version: ANEST_CFG.version, ts: new Date().toISOString(), salt: toB64(salt), iv: toB64(iv), ct: toB64(new Uint8Array(ctBuf)) };
+    const blob = new Blob([JSON.stringify(env, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `respaldo-anest-assist-${new Date().toISOString().slice(0,10)}.json`; a.click();
+    showToast("Respaldo cifrado descargado");
+  }
+
+  async function importEncryptedBackup(file) {
+    const pass = $("s-bk-pass").value;
+    if (!pass || pass.length < 8) { showToast("Escribe tu contraseña (mín. 8 caracteres) antes de restaurar"); return; }
+    try {
+      const obj = JSON.parse(await file.text());
+      if (!validateBackupEnvelope(obj)) throw new Error("Archivo incompatible: no pertenece a anest-assist.");
+      const key = await deriveAesKey(pass, fromB64(obj.salt));
+      const aad = new TextEncoder().encode(ANEST_CFG.appId);
+      const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(obj.iv), additionalData: aad }, key, fromB64(obj.ct));
+      const kv = JSON.parse(new TextDecoder().decode(plainBuf));
+      Object.entries(kv).forEach(([k, v]) => { if (k.startsWith(ANEST_CFG.prefix)) localStorage.setItem(k, String(v)); });
+      updatePatientStrip(); renderMotor(); renderCrisis(); renderRxTab();
+      showToast("Respaldo restaurado correctamente");
+    } catch (e) { showToast("Error al restaurar: " + (e.message || "contraseña incorrecta")); }
+  }
+
+  /* =====================================================================
+     INICIALIZACIÓN Y EVENTOS GLOBALES
+  ===================================================================== */
+  function switchTab(tabId) {
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
+    document.querySelectorAll(".bottom-nav .nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+    if (tabId === "tab-motor") renderMotor();
+    else if (tabId === "tab-crisis") renderCrisis();
+    else if (tabId === "tab-rx") renderRxTab();
+    else if (tabId === "tab-guardia") renderGuardia();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function initApp() {
+    // Tema oscuro/claro
+    const savedTheme = lsGet("theme", "dark");
+    document.body.classList.toggle("dark", savedTheme === "dark");
+    $("meta-theme-color").content = savedTheme === "dark" ? "#0b0b0c" : "#f6f3ee";
+
+    $("btn-theme").addEventListener("click", () => {
+      const dark = !document.body.classList.contains("dark");
+      document.body.classList.toggle("dark", dark);
+      lsSet("theme", dark ? "dark" : "light");
+      $("meta-theme-color").content = dark ? "#0b0b0c" : "#f6f3ee";
+    });
+    $("btn-sos").addEventListener("click", () => switchTab("tab-crisis"));
+
+    // Navegación
+    document.querySelectorAll(".bottom-nav .nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll("#motor-subnav .chip-btn").forEach((b) => b.addEventListener("click", () => renderMotor(b.dataset.calc)));
+    document.querySelectorAll("#crisis-subnav .chip-btn").forEach((b) => b.addEventListener("click", () => renderCrisis(b.dataset.crisis)));
+    document.querySelectorAll("#rx-subnav .chip-btn").forEach((b) => b.addEventListener("click", () => renderRxTab(b.dataset.rxview)));
+    document.querySelectorAll("#guardia-subnav .chip-btn").forEach((b) => b.addEventListener("click", () => renderGuardia(b.dataset.gview)));
+
+    // Cronómetro crisis
+    $("btn-timer-toggle").addEventListener("click", toggleCrisisTimer);
+    $("btn-timer-reset").addEventListener("click", resetCrisisTimer);
+
+    // Modales cierre
+    document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+    document.querySelectorAll(".modal-bg").forEach((bg) => bg.addEventListener("click", (e) => { if (e.target === bg) closeModal(bg.id); }));
+
+    // Ficha multi-paciente
+    $("btn-open-ficha").addEventListener("click", () => { renderFichaModal(); loadActiveFichaToForm(); openModal("modal-ficha"); });
+    $("btn-ficha-new").addEventListener("click", () => { lsDel("ficha_active_id"); $("f-ini").value = ""; $("f-sala").value = ""; $("f-cx").value = ""; $("f-alergias").value = ""; $("f-emb").checked = false; $("f-anticoag").checked = false; });
+    $("btn-ficha-save").addEventListener("click", () => {
+      let list = []; try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
+      let activeId = lsGet("ficha_active_id", "");
+      const rec = {
+        id: activeId && list.some((p) => p.id === activeId) ? activeId : ("px_" + Date.now()),
+        ini: ($("f-ini").value.trim() || "PX").slice(0, 12),
+        sala: $("f-sala").value.trim() || "Qx",
+        edad: Number($("f-edad").value) || 45,
+        sexo: $("f-sexo").value,
+        peso: Number($("f-peso").value) || 75,
+        talla: Number($("f-talla").value) || 170,
+        cr: Number($("f-cr").value) || 0.9,
+        asa: $("f-asa").value,
+        cx: $("f-cx").value.trim() || "Procedimiento quirúrgico",
+        alergias: $("f-alergias").value.trim(),
+        emb: $("f-emb").checked,
+        anticoag: $("f-anticoag").checked
+      };
+      const idx = list.findIndex((p) => p.id === rec.id);
+      if (idx >= 0) list[idx] = rec; else list.unshift(rec);
+      lsSet("fichas_v1", JSON.stringify(list.slice(0, 30)));
+      lsSet("ficha_active_id", rec.id);
+      updatePatientStrip(); renderMotor(); renderCrisis(); renderRxTab();
+      closeModal("modal-ficha");
+      showToast(`Ficha ${rec.ini} activada`);
+    });
+    $("btn-ficha-del").addEventListener("click", () => {
+      let list = []; try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
+      const activeId = lsGet("ficha_active_id", "");
+      list = list.filter((p) => p.id !== activeId);
+      lsSet("fichas_v1", JSON.stringify(list));
+      lsSet("ficha_active_id", list[0] ? list[0].id : "");
+      updatePatientStrip(); renderFichaModal(); loadActiveFichaToForm(); renderMotor();
+      showToast("Ficha eliminada");
+    });
+
+    // Ajustes y Puente IA
+    $("btn-settings").addEventListener("click", () => {
+      $("s-medico").value = lsGet("medico", "");
+      $("s-ced").value = lsGet("cedula", "");
+      $("s-cedesp").value = lsGet("cedula_esp", "");
+      $("s-inst").value = lsGet("titulo_inst", "");
+      $("s-unidad").value = lsGet("unidad", "");
+      $("s-dom").value = lsGet("domicilio", "");
+      $("s-proxy-url").value = lsGet("proxy_url", "");
+      $("s-proxy-token").value = lsGet("proxy_token", "");
+      openModal("modal-settings");
+    });
+    $("btn-save-settings").addEventListener("click", () => {
+      lsSet("medico", $("s-medico").value.trim());
+      lsSet("cedula", $("s-ced").value.trim());
+      lsSet("cedula_esp", $("s-cedesp").value.trim());
+      lsSet("titulo_inst", $("s-inst").value.trim());
+      lsSet("unidad", $("s-unidad").value.trim());
+      lsSet("domicilio", $("s-dom").value.trim());
+      lsSet("proxy_url", $("s-proxy-url").value.trim());
+      lsSet("proxy_token", $("s-proxy-token").value.trim());
+      showToast("Ajustes guardados localmente");
+    });
+    $("btn-test-proxy").addEventListener("click", async () => {
+      const box = $("proxy-status-box"); box.classList.remove("hidden"); box.className = "res-box"; box.textContent = "Probando puente...";
+      const url = $("s-proxy-url").value.trim().replace(/\/+$/, ""), tok = $("s-proxy-token").value.trim();
+      try {
+        const resp = await fetch(url, { method: "GET", headers: { "X-TyO-Token": tok } });
+        const d = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(d.error || `HTTP ${resp.status}`);
+        box.className = "res-box ok";
+        box.textContent = `Conexión OK · Servicio: ${d.service || "puente"} v${d.version || "?"} · Especialidad cliente: ${ANEST_CFG.specialty}`;
+      } catch (e) { box.className = "res-box danger"; box.textContent = "Sin conexión: " + (e.message || e); }
+    });
+    $("btn-bk-export").addEventListener("click", exportEncryptedBackup);
+    $("s-bk-file").addEventListener("change", (e) => { if (e.target.files[0]) importEncryptedBackup(e.target.files[0]); e.target.value = ""; });
+
+    // Pestaña 4: Notas NOM-004/006
+    $("nota-quick-phrases").innerHTML = QUICK_PHRASES.map((ph, i) => `<button type="button" class="btn sm" data-qph="${i}">+ ${esc(ph.slice(0,30))}…</button>`).join("");
+    $("nota-quick-phrases").querySelectorAll("[data-qph]").forEach((b) => b.addEventListener("click", () => {
+      const ed = $("nota-editor"); ed.value = (ed.value ? ed.value + "\n" : "") + QUICK_PHRASES[Number(b.dataset.qph)];
+    }));
+    $("btn-nota-tpl").addEventListener("click", () => { $("nota-editor").value = buildNotaTemplate($("nota-tipo").value); showToast("Plantilla NOM cargada"); });
+    $("btn-nota-mic").addEventListener("click", toggleDictation);
+    $("btn-nota-glosario").addEventListener("click", () => { $("nota-editor").value = normalizeAnestJargon($("nota-editor").value); showToast("Jerga normalizada"); });
+    $("btn-nota-pii").addEventListener("click", () => {
+      const r = detectAndRedactPII($("nota-editor").value);
+      const box = $("nota-pii-box"); box.classList.remove("hidden");
+      if (r.hasPII) {
+        box.className = "res-box danger";
+        box.innerHTML = `<strong>PII detectada (${r.findings.length}):</strong> ${r.findings.map((f) => `<span class="pii-pill">${esc(f.tipo)}: ${esc(f.valor)}</span>`).join(" ")}<div style="margin-top:6px"><button class="btn sm danger" id="btn-apply-pii">Anonimizar ahora</button></div>`;
+        $("btn-apply-pii").addEventListener("click", () => { $("nota-editor").value = r.sanitized; box.className = "res-box ok"; box.textContent = "Texto anonimizado conforme LFPDPPP."; });
+      } else { box.className = "res-box ok"; box.textContent = "Auditoría PII limpia: sin nombres completos, CURP, NSS ni teléfonos detectados."; }
+    });
+    $("btn-nota-ai").addEventListener("click", polishNoteWithAI);
+    $("btn-ai-accept").addEventListener("click", () => { if (pendingAiText) { $("nota-editor").value = pendingAiText; closeModal("modal-ai-diff"); showToast("Nota actualizada"); } });
+    $("btn-nota-pdf").addEventListener("click", () => exportTextPDF("ANEST ASSIST · NOTA CLÍNICA NOM-004 / NOM-006", $("nota-editor").value || buildNotaTemplate($("nota-tipo").value), `Nota_Anest_${$("nota-tipo").value}.pdf`));
+    $("btn-nota-copy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText($("nota-editor").value).then(() => showToast("Nota copiada")));
+    $("btn-nota-save").addEventListener("click", () => { addHistory("Nota NOM", $("nota-tipo").options[$("nota-tipo").selectedIndex].text, $("nota-editor").value); showToast("Nota guardada en historial"); });
+    $("btn-open-glossary").addEventListener("click", () => {
+      $("glossary-list").innerHTML = `<div class="tbl-wrap"><table><thead><tr><th>Término estándar</th><th>Descripción</th></tr></thead><tbody>${ANEST_GLOSSARY.map((g) => `<tr><td><strong>${esc(g.std)}</strong></td><td style="font-size:12.5px;color:var(--muted)">${esc(g.desc)}</td></tr>`).join("")}</tbody></table></div>`;
+      openModal("modal-glossary");
+    });
+
+    // Render inicial
+    updatePatientStrip();
+    renderMotor("c-pesos");
+
+    // Registro Service Worker Offline-First
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  }
+
+  // Exponer API de pruebas para auditoría externa
+  window.ANEST_SELF_TEST = runDeterministicTests;
+  document.addEventListener("DOMContentLoaded", initApp);
+
+})();
+  </script>
+</body>
+</html>

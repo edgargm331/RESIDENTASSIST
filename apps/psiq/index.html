@@ -1390,7 +1390,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.1 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.2 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1494,7 +1494,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip">PSIQ · v1.1</span></h1>
+          <h1>Psiq Assist <span class="ver-chip">PSIQ · v1.2</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2303,7 +2303,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.1 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.2 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2477,7 +2477,7 @@
     /* v1.1 · Lo compartido con las demás apps de residentassist.app (MG, Cx, GyO, MI, Pedi y el Hub):
        médico en ra_v1_med_*, puente en ra_v1_proxy_url / ra_v1_proxy_token y rol con cada/inicio.
        Psiq sigue guardando su propia copia (ra_v1_doctor_profile, ra_v1_ai_bridge) para no perder nada. */
-    const RA_MED_MAP = [["name", "med_nombre"], ["ced", "med_cedula"], ["inst", "med_unidad"], ["tel", "med_tel"], ["dir", "med_domicilio"]];
+    const RA_MED_MAP = [["name", "med_nombre"], ["ced", "med_cedula"], ["inst", "med_titulo"], ["tel", "med_tel"], ["dir", "med_domicilio"]];
     const RA_BK_ITER = 600000;        // respaldos nuevos (OWASP 2023; igual que TyO)
     const RA_BK_ITER_LEGACY = 120000; // respaldos de la v1.0
     // Pura: une el perfil propio de Psiq con los datos compartidos (lo compartido gana si trae valor).
@@ -4969,7 +4969,7 @@
         // NUNCA exportar tokens ni API keys (candado de seguridad Resident Assist)
         const plainPayload = {
           app: "psiq-assist",
-          version: "1.1",
+          version: "1.2",
           exportedAt: new Date().toISOString(),
           doctor: raDoctorGet(),
           rol: LS.get(STORAGE_KEYS.rol, null),
@@ -5125,7 +5125,7 @@
           return lr.maxLevel === "danger" && lr.alerts.length === 2 && pii.includes("CURP");
         }],
         ["41. v1.1: médico, puente y rol compartidos con las demás apps; respaldo 600,000", () => {
-          const d = raDoctorMerge({ name: "Viejo", esp: "Psiquiatría" }, { med_nombre: "Dra. Nueva", med_cedula: "1234567", med_unidad: "" });
+          const d = raDoctorMerge({ name: "Viejo", esp: "Psiquiatría" }, { med_nombre: "Dra. Nueva", med_cedula: "1234567", med_titulo: "" });
           const r1 = raRolPsiq({ cada: 4, inicio: "2026-12-01", nombre: "A-D" });
           const r2 = raRolMergePsiq({ nombre: "A-D", horario: "07-07" }, { pattern: 3, anchor: "2026-12-05", turno: "N" });
           return d.name === "Dra. Nueva" && d.ced === "1234567" && d.esp === "Psiquiatría" && !("inst" in d) &&

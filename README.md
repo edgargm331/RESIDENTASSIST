@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.2
+# Resident Assist (`residentassist.app`) — v0.3
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -16,10 +16,14 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── gyo/   GyO Assist v1.1   (40 pruebas)
     ├── mi/    MI Assist v1.1    (42 pruebas)
     ├── pedi/  Pedi Assist v1.1  (44 pruebas)
-    └── psiq/  Psiq Assist v1.1  (41 pruebas)
+    ├── psiq/  Psiq Assist v1.2  (41 pruebas)
+    ├── urg/   Urg Assist v1.1   (47 pruebas)
+    ├── anest/ Anest Assist v1.1 (46 pruebas, tema Base44)
+    ├── geri/  Geri Assist v1.1  (41 pruebas)
+    └── tyo/   TyO Assist v65    (80 pruebas; lista para la mudanza)
 ```
 
-TyO Assist (v65), Urg Assist y Anest Assist siguen en su propia dirección (`*.workers.dev`); el Hub las abre ahí con la etiqueta «dirección propia» hasta mudarlas a `apps/<id>/`.
+TyO ya está copiada en `apps/tyo/`, pero el Hub la sigue abriendo en `tyoassistx.edgargm331.workers.dev` (etiqueta «dirección propia») hasta que pases tus datos con el respaldo cifrado. Después se cambia la tarjeta a `./apps/tyo/`.
 
 **El puente de IA no vive aquí.** Es el Worker del repo `tyoassist-v29` (puente v32 multipack). Este repo nunca lleva `worker.js`, `wrangler.toml`, `index.js` del puente ni `package.json`.
 
@@ -27,13 +31,13 @@ TyO Assist (v65), Urg Assist y Anest Assist siguen en su propia dirección (`*.w
 
 Todas las apps de `apps/` comparten origen, así que comparten lo que es del médico y separan lo clínico:
 
-| Compartido (`ra_v1_…`) | Propio de cada app (`ra_v1_<app>_…`) |
+| Compartido (`ra_v1_…`) | Propio de cada app |
 |---|---|
-| `theme`, `med_*` (datos del médico, RIS art. 29), `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`, `rol`, `hist_ttl` | `fichas`, `active_ficha`, `history`, `modules` (p. ej. `ra_v1_gyo_fichas`) |
+| `theme`, `med_*` (datos del médico, RIS art. 29), `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`, `rol`, `hist_ttl` | MG, Cx, GyO, MI, Pedi: `ra_v1_<app>_fichas`, `_active_ficha`, `_history`, `_modules` · Psiq: `ra_v1_psiq_*` · Urg: `ra_v1_urg_*` · Geri: `ra_v1_geri_*` · Anest: `anest_*` · TyO: `tyo_*` |
 
 - Los pacientes no se comparten entre apps porque cada una guarda campos distintos (GyO: SDG, FUM, G-P-C-A; Pedi: edad en meses o años).
-- El rol se comparte entre todas, aunque Psiq lo guarde con otros nombres de campo (`cada`/`inicio` ⇄ `pattern`/`anchor`).
-- Fuera de `apps/` (por ejemplo en `*.workers.dev`), cada app v1.1 copia una sola vez sus datos v1.0 (`ra_v1_fichas`…) a sus claves propias.
+- El rol cíclico (cada N días desde una fecha) se comparte entre todas: cada app escribe `cada`/`inicio` y además sus propios nombres (`pattern`/`anchor`, `freq`/`start`). Anest marca su rol día por día (G/P/Q) y lo guarda aparte; TyO usa su propio rol (`tyo_rol_v60`).
+- Fuera de `apps/` (por ejemplo en `*.workers.dev`), cada app v1.1 copia una sola vez sus datos v1.0 a sus claves propias.
 - TyO conserva sus claves `tyo_` para siempre. El Hub ya escribe el perfil y el puente también en `tyo_*`, para cuando TyO se mude aquí.
 
 ## Respaldo cifrado
@@ -59,3 +63,9 @@ GitHub Pages ya está activo con `residentassist.app`. Para actualizar:
 3. Su `sw.js` solo borra cachés que empiecen con su propio nombre (`<id>-assist-`).
 4. En `index.html` del Hub, en `SPECIALTIES`, pon `status: "live"` y `href: "./apps/<id>/"`.
 5. Cambiar de dirección no lleva los datos: primero un respaldo cifrado en la dirección vieja y luego se recupera en la nueva.
+
+## Mudar TyO (cuando quieras)
+
+1. En `tyoassistx.edgargm331.workers.dev` → Ajustes → Respaldo cifrado → crea el respaldo.
+2. Abre `residentassist.app/apps/tyo/` → Ajustes → Respaldo cifrado → recupéralo con la misma contraseña.
+3. Revisa que estén tu perfil, la receta, el rol y los pacientes. Avísale a Claude para cambiar la tarjeta del Hub; la dirección vieja sigue funcionando.
