@@ -1,0 +1,22 @@
+{
+  "model": "opus",
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m http.server *)",
+      "Bash(node pruebas/*)",
+      "Bash(python3 herramientas/parches/*)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ],
+    "ask": [],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.dev.vars)"
+    ]
+  }
+}

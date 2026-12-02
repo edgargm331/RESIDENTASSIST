@@ -1,0 +1,71 @@
+# Resident Assist — estado y decisiones (2 dic 2026, v0.3 + Cx v1.2)
+
+## Publicado
+
+| Pieza | Dónde | Versión |
+|---|---|---|
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.3, 10 especialidades activas |
+| MG, GyO, MI, Pedi | `residentassist.app/apps/<id>/` | v1.1 (34, 40, 42 y 44 pruebas) |
+| Cx | `apps/cx/` | v1.2 (39 pruebas) |
+| Psiq | `apps/psiq/` | v1.2 (41 pruebas) |
+| Urg | `apps/urg/` | v1.1 (47 pruebas) |
+| Anest | `apps/anest/` | v1.1 (46 pruebas), paleta Base44 |
+| Geri | `apps/geri/` | v1.1 (41 pruebas) |
+| TyO | `apps/tyo/` (copia de la v65, lista para la mudanza) · el Hub sigue abriendo `tyoassistx.edgargm331.workers.dev` | v65 |
+| Puente | repo `tyoassist-v29` | v32 publicado · **v33 entregado sin publicar** |
+
+Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST` y `tyoassist`. Siguen en v1.0 y en su `*.workers.dev`; lo vigente vive en `residentassist/apps/`.
+
+## Decisiones
+
+- **Un solo origen, datos separados.**
+  - **Compartido (`ra_v1_`):** `theme`, `med_*` (nombre, título profesional, cédula, institución del título → `med_titulo`, unidad, domicilio, teléfono), `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`, `rol` y `hist_ttl`.
+  - **Clínico de cada app:**
+    - MG, Cx, GyO, MI y Pedi: `ra_v1_<app>_fichas`, `_active_ficha`, `_history` y `_modules`.
+    - Psiq: `ra_v1_psiq_*` (más su copia en `ra_v1_doctor_profile` y `ra_v1_ai_bridge`).
+    - Urg: `ra_v1_urg_*` (patients, active_patient, purge_hours, backup_meta, doctor, ai, history, labs, draft).
+    - Geri: `ra_v1_geri_*` (px_list, px_active, hist, doc, ai).
+    - Anest: `anest_*`. Ahora también lee y escribe `ra_v1_med_*`, `ra_v1_proxy_*` y `ra_v1_theme`.
+    - TyO: `tyo_*`, para siempre. El Hub le escribe el perfil, el tema y el puente en `tyo_*`.
+- **Rol compartido (cada N días desde una fecha):**
+  - Todas escriben `cada` e `inicio`, y además sus propios nombres: `pattern`/`anchor` (Psiq, Urg) y `freq`/`start` (Geri).
+  - Al leer, todas toman primero `cada` e `inicio`.
+  - Anest marca el rol día por día (G/P/Q) en `anest_rol_v1`, y TyO usa `tyo_rol_v60`: los dos quedan aparte.
+- **Migración v1.0 → v1.1:** solo fuera de `/apps/` (en `*.workers.dev`), una vez, copiando y borrando la clave vieja después de verificar.
+- **Respaldo:** 600,000 iteraciones en todas. Cada una lee los suyos de 120,000; Urg y Anest ya usaban 600,000.
+- **Puente v33** (sin publicar):
+  - Agrega Geriatría.
+  - Acepta el texto que manda Urg en `note`/`context`. Con el v32 la IA de Urg falla: llega sin contenido.
+  - Acepta `imageMimeType` (Geri) y agrega una indicación corta por `action`/`task`.
+  - Para TyO sigue idéntico al v31.
+- **Correcciones clínicas y de privacidad:**
+  - Cx v1.1: con alergia a betalactámicos ya no indica redosificar cefazolina; ahora indica clindamicina cada 6 h.
+  - Urg v1.1: el nombre tras «Paciente:» con mayúscula no se anonimizaba antes de ir a la IA; ya se convierte en iniciales.
+  - Cx v1.2 (2 dic 2026, decisión del médico): la clase ATLS sale de la tabla de signos (FC 128, PAS 85, FR 32, confuso = clase III). El índice de choque ≥ 1.4 ya no sube a clase IV: se muestra como aviso de transfusión masiva (Mutschler, Crit Care 2013).
+  - Psiq v1.2: «Institución / Universidad» se comparte como `med_titulo`; en la v1.1 iba a `med_unidad`.
+
+## Pendientes
+
+1. **Publicar el puente v33** en `tyoassist-v29`, para que la IA de Urg funcione y Geri tenga su prompt.
+2. **Mudar TyO:**
+   1. Respaldo cifrado en `tyoassistx`.
+   2. Recuperarlo en `residentassist.app/apps/tyo/`.
+   3. Revisar que estén perfil, receta, rol y pacientes.
+   4. Cambiar la tarjeta del Hub a `./apps/tyo/`.
+3. **Cx, resto del índice de choque:** un IC ≥ 1.0 todavía sube a clase III y uno ≥ 0.9 a clase II. Solo se aprobó quitarlo de la clase IV; si la tabla de signos debe mandar en todas las clases, es decisión del médico.
+4. **Anest, segunda parte de la homologación:** la paleta ya es Base44. Siguen distintos el encabezado (logo «An» + SOS) y la barra inferior (emojis en lugar de íconos de línea).
+5. **Ya venían así:**
+   - Con 390 px, la etiqueta de versión del Hub se encima con el botón de tema.
+   - El chip de paciente de las apps v1.x no se actualiza al abrirlas.
+   - El Hub tiene contrastes bajos según axe.
+
+## Pruebas (1 dic, v0.3)
+
+- **Autodiagnóstico, en tema oscuro y claro:** MG 34/34, Cx 39/39 (v1.2, 2 dic), GyO 40/40, MI 42/42, Pedi 44/44, Psiq 41/41, Urg 47/47, Geri 41/41, Anest 46/46 y TyO 80/80 (dentro de `apps/tyo/`).
+- **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
+  - Perfil, puente y rol compartidos.
+  - IA por especialidad.
+  - Ninguna clave clínica sin prefijo.
+  - Pacientes que no se mezclan.
+  - Cachés separados.
+- **Puente v33:** 93/93. Para TyO, las respuestas son idénticas a las del v31.

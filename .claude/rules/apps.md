@@ -1,0 +1,17 @@
+---
+paths:
+  - "apps/**"
+---
+
+# Al tocar una app de apps/
+
+- Cada `index.html` es autocontenido y grande: busca con Grep (con número de línea) y lee por fragmentos.
+- Dónde vive cada cosa según la plantilla:
+  - **A (mg, cx, gyo, mi, pedi):** `APP_META` (id, version, prefix), `K()` = compartido, `KA()` = propio (`ra_v1_<id>_…`), helpers `raIsShared`, `raBackupTarget`, `raBridgeText`, `raRolRead`/`raRolMerge`, `raMigrateLegacy`; pruebas en el arreglo `tests` antes de `let ok = 0; const fails = [];`.
+  - **B (psiq):** `STORAGE_KEYS`, objeto `LS`, `raDoctorGet/Set`, `raBridgeGet/Set`, `raRolPsiq`; pruebas en `runDeterministicTests()` (arreglo `[nombre, fn]`).
+  - **C (urg):** `KEYS`, `lsGet/lsSet`, `raDoctorGet/Set`, `getAiConfig`, `raRolUrg`; pruebas con `check("NN. …")` en `runDeterministicTests()`.
+  - **D (geri):** `KEYS`, `getDocProfile`, `raAiGet`, `raRolGeri`; pruebas en `runSelfTests()`.
+  - **E (anest):** `ANEST_CFG`, `lsGet/lsSet` con `RA_SHARED_MAP`; pruebas `t("NN. …")`, expuestas en `window.ANEST_SELF_TEST`.
+  - **tyo:** copia exacta de la TyO publicada en `edgargm331/tyoassist`; no se edita aquí.
+- Al subir versión: textos visibles, configuración de la app, `CACHE_NAME` en `sw.js`, contador de pruebas (título, botón y comentarios) y la tarjeta de `SPECIALTIES` en el `index.html` de la raíz.
+- La paleta Base44 se toma de `apps/mg/index.html` (variables de `body` claro y `body.dark`).

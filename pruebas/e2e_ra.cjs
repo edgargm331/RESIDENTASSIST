@@ -1,0 +1,87 @@
+// Resident Assist v0.3: Hub + 10 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
+const { launch } = require('./_pw.cjs');
+const BASE = process.env.BASE || 'http://localhost:8111', PUENTE = process.env.PUENTE || 'http://localhost:8788', TOKEN = 'token-ra-prueba-0123456789';
+let pass = 0, fail = 0;
+const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : '❌ ') + n + (d ? '  — ' + d : '')); };
+(async () => {
+  const b = await launch();
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const errs = [];
+  const page = async (path) => { const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(path + ': ' + e.message)); await p.goto(BASE + path); await p.waitForTimeout(800); return p; };
+  const ls = async (p) => p.evaluate(() => Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)])));
+
+  const hub = await page('/');
+  const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), propia: [...document.querySelectorAll('.badge')].filter((x) => /dirección propia/.test(x.textContent)).length, ver: document.querySelector('.ver-pill').textContent }));
+  ok('Hub v0.3 con 10 activas', info.live === '10' && /v0\.3/.test(info.ver), info.live + ' ' + info.ver);
+  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
+  ok('TyO sigue en su dirección (única con «dirección propia»)', info.links.includes('https://tyoassistx.edgargm331.workers.dev/') && info.propia === 1, 'avisos: ' + info.propia);
+  await hub.click('#btn-settings'); await hub.waitForTimeout(300);
+  await hub.fill('#g-med-nombre', 'Dr. Prueba Hub'); await hub.fill('#g-med-cedula', '7654321'); await hub.click('#btn-save-med');
+  await hub.fill('#g-proxy-url', PUENTE); await hub.fill('#g-proxy-token', TOKEN); await hub.click('#btn-save-proxy');
+  await hub.click('#btn-test-proxy'); await hub.waitForTimeout(800);
+  ok('Puente v33 responde con geriatría', /geriatria/.test(await hub.locator('#g-proxy-status').textContent()));
+
+  // Rol desde MG
+  const mg = await page('/apps/mg/');
+  await mg.evaluate(() => { document.getElementById('rol-cada').value = '3'; document.getElementById('rol-inicio').value = '2026-12-03'; document.getElementById('rol-nombre').value = 'A-C'; document.getElementById('btn-rol-save').click(); });
+  await mg.click('#btn-new-patient'); await mg.waitForTimeout(250);
+  await mg.fill('#ficha-nombre', 'Juana Mg Uno'); await mg.click('#btn-ficha-guardar'); await mg.waitForTimeout(250);
+
+  // Urg
+  const urg = await page('/apps/urg/');
+  const u = await urg.evaluate(() => ({ name: document.getElementById('doc-name').value, ced: document.getElementById('doc-ced').value, url: document.getElementById('ai-url').value, pat: document.getElementById('rol-pattern').value, anc: document.getElementById('rol-anchor').value }));
+  ok('Urg ve el perfil del Hub', u.name === 'Dr. Prueba Hub' && u.ced === '7654321', JSON.stringify(u));
+  ok('Urg ve el puente del Hub', u.url === PUENTE);
+  ok('Urg ve el rol guardado en MG', u.pat === '3' && u.anc === '2026-12-03');
+  await urg.evaluate(() => { document.getElementById('note-final-text').value = 'Paciente: Juan Perez Gomez, masculino con dolor torácico.'; document.getElementById('btn-note-ai').click(); });
+  await urg.waitForTimeout(1500);
+  const after = await urg.evaluate(() => document.getElementById('ai-diff-after').value);
+  ok('Urg pule la nota con el puente v33 (antes fallaba: mandaba «note»)', /Nota pulida por IA \(Urgencias/.test(after), after);
+
+  // Geri
+  const geri = await page('/apps/geri/');
+  const g = await geri.evaluate(() => ({ name: document.getElementById('cfg-doc-nombre').value, url: document.getElementById('cfg-ai-url').value, freq: document.getElementById('rol-freq').value, start: document.getElementById('rol-start').value }));
+  ok('Geri ve perfil, puente y rol compartidos', g.name === 'Dr. Prueba Hub' && g.url === PUENTE && g.freq === '3' && g.start === '2026-12-03', JSON.stringify(g));
+  await geri.evaluate(() => { document.getElementById('rol-sede').value = 'Piso 3'; document.getElementById('btn-rol-save').click(); });
+  await geri.waitForTimeout(200);
+  const rol = JSON.parse((await ls(geri)).ra_v1_rol);
+  ok('El rol guardado en Geri conserva lo de MG y lo lee MG', rol.nombre === 'A-C' && rol.cada === 3 && rol.inicio === '2026-12-03' && rol.sede === 'Piso 3', JSON.stringify(rol));
+  await geri.evaluate(() => { document.getElementById('nota-output').value = 'Barthel 60/100, CAM negativo.'; document.getElementById('btn-nota-ai').click(); });
+  await geri.waitForTimeout(1500);
+  ok('Geri pule la nota con el prompt de Geriatría', /Nota pulida por IA \(Geriatría/.test(await geri.inputValue('#nota-output')), await geri.inputValue('#nota-output'));
+
+  // Anest
+  const anest = await page('/apps/anest/');
+  await anest.click('#btn-settings'); await anest.waitForTimeout(300);
+  const a = await anest.evaluate(() => ({ med: document.getElementById('s-medico').value, url: document.getElementById('s-proxy-url').value, bg: getComputedStyle(document.body).backgroundColor }));
+  ok('Anest ve perfil y puente del Hub', a.med === 'Dr. Prueba Hub' && a.url === PUENTE, JSON.stringify(a));
+  ok('Anest con fondo Base44 (#0b0b0c)', a.bg === 'rgb(11, 11, 12)', a.bg);
+  await anest.evaluate(() => document.querySelectorAll('.modal.open, .modal-backdrop.open, .sheet.open').forEach((m) => m.classList.remove('open')));
+  await anest.evaluate(() => { document.getElementById('s-ced').value = '1112223'; });
+  await anest.evaluate(() => { const b = document.getElementById('btn-save-settings') || [...document.querySelectorAll('#modal-settings button')].find((x) => /Guardar/.test(x.textContent)); b && b.click(); });
+  await anest.waitForTimeout(200);
+  await anest.evaluate(() => { document.getElementById('nota-editor').value = 'ASA II, Mallampati II, inducción sin incidentes.'; document.getElementById('btn-nota-ai').click(); });
+  await anest.waitForTimeout(1500);
+
+  // TyO dentro del origen: sus claves tyo_ y el puente que le deja el Hub
+  const tyo = await page('/apps/tyo/');
+  const t = await tyo.evaluate(() => ({ title: document.title, proxy: localStorage.getItem('tyo_proxy_url'), med: localStorage.getItem('tyo_medico') }));
+  ok('TyO v65 abre en apps/tyo/ y ve el perfil y puente que dejó el Hub (tyo_*)', /TyO Assist/.test(t.title) && t.proxy === PUENTE && t.med === 'Dr. Prueba Hub', JSON.stringify(t));
+
+  const calls = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).map((c) => c.esp.trim());
+  ok('Urg, Geri y Anest llegan al puente con su especialidad', ['Urgencias', 'Geriatría', 'Anestesiología'].every((e) => calls.some((c) => c.startsWith(e.split(' ')[0]))), JSON.stringify(calls));
+
+  // Nadie escribe las claves viejas sin app
+  const s = await ls(hub);
+  const viejas = ['ra_v1_fichas', 'ra_v1_history', 'ra_v1_modules', 'ra_v1_patients', 'ra_v1_active_patient', 'ra_v1_px_list', 'ra_v1_px_active', 'ra_v1_hist', 'ra_v1_rol_guardias', 'ra_v1_ai_cfg', 'ra_v1_doc_profile'].filter((k) => k in s);
+  ok('Ninguna app usa claves clínicas sin su prefijo', viejas.length === 0, viejas.join(', '));
+  ok('Pacientes de MG intactos', /Juana Mg Uno/.test(s.ra_v1_mg_fichas || ''));
+  ok('La cédula guardada en Anest llega a todas (ra_v1_med_cedula)', s.ra_v1_med_cedula === '1112223', s.ra_v1_med_cedula);
+
+  await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await hub.waitForTimeout(3000);
+  const keys = await hub.evaluate(() => caches.keys());
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO)', ['resident-assist-hub-v0.3', 'mg-assist-v1.1', 'urg-assist-v1.1', 'geri-assist-v1.1', 'anest-assist-v1.1', 'tyo-assist-v65'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
+  console.log(`\nResumen: ${pass} bien · ${fail} con falla`);
+  await b.close();
+})();

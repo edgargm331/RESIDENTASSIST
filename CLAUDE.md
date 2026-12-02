@@ -1,0 +1,102 @@
+# Resident Assist — instrucciones para Claude Code
+
+## Qué es
+Plataforma de apps de guardia **offline-first** para residentes y médicos en México: una PWA por especialidad, todas con la interfaz **Base44**.
+- **Oscuro:** fondo `#0b0b0c`, tarjetas `#141314`, texto `#f3f1ee`, dorado `#d6a540`.
+- **Claro:** papel `#f6f3ee`.
+- Script anti-destello en `<head>`, encabezado fijo con desenfoque, 5 pestañas abajo y hojas modales.
+- **Cero** `alert`/`confirm` nativos.
+
+**Autor y responsable clínico:** Dr. Edgar Leonardo Garduño Martínez (Hospital Biomédica, Uriangato, Gto.). Él decide; tú construyes, pruebas y entregas.
+
+**Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
+
+## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
+- **Hub v0.3 (raíz):** `index.html`, `sw.js`, `manifest.json`, `404.html`, `CNAME`, `.nojekyll` e `img/`.
+- **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
+
+| id | App | Versión | Pruebas | Plantilla |
+|---|---|---|---|---|
+| mg · gyo · mi · pedi | MG, GyO, MI, Pedi Assist | v1.1 | 34 · 40 · 42 · 44 | A (`APP_META`, `K()` / `KA()`) |
+| cx | Cx Assist | v1.2 | 39 | A |
+| psiq | Psiq Assist | v1.2 | 41 | B (`STORAGE_KEYS`, `LS`) |
+| urg | Urg Assist | v1.1 | 47 | C (`KEYS`, ES5) |
+| geri | Geri Assist | v1.1 | 41 | D (`KEYS`, `GERI.*`) |
+| anest | Anest Assist | v1.1 | 46 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
+
+**Fuera de este repo:**
+- **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v32 está publicado y el v33 entregado.
+- **TyO original:** `tyoassistx.edgargm331.workers.dev`.
+- **Repos v1.0 de cada especialidad** (`mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST`): son históricos. La fuente vigente es `apps/`.
+
+**Historia y decisiones:** `docs/Resident-Assist-plan.md`. Léelo antes de proponer.
+
+## Datos en el teléfono (un solo origen → `localStorage` compartido)
+- **Compartido (`ra_v1_`):**
+  - `theme`
+  - `med_nombre`, `med_titulo_prof`, `med_cedula`, `med_titulo` (institución del título), `med_unidad`, `med_domicilio`, `med_tel`
+  - `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`
+  - `hist_ttl`
+  - `rol`, el rol cíclico. Los campos canónicos son `cada` e `inicio`: todos los escriben y todos los leen primero. Los alias (`pattern`/`anchor`, `freq`/`start`) se escriben además.
+- **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre.
+- **Nunca borres ni renombres una clave existente**; lo nuevo va en claves nuevas.
+- **Migraciones:** solo fuera de `/apps/`. Copiar, verificar y después retirar la copia vieja.
+- **Respaldo cifrado:** AES-GCM 256 con PBKDF2-SHA256 de 600,000 iteraciones. Lee los viejos de 120,000. Nunca lleva tokens ni `apikey`. El de cada app no pisa a las demás.
+
+## Contrato con el puente (no se cambia)
+- **TyO, sin especialidad:** manda `{contents, generationConfig, systemInstruction}`. El puente debe comportarse idéntico al v31.
+- **Apps de Resident Assist:** agregan `specialty` (o `X-RA-Specialty`).
+- **Token:** `X-TyO-Token`, `X-RA-Token` o `Authorization: Bearer`.
+- **Respuesta:** `candidates[0].content.parts[0].text`. Con especialidad, además `ok`, `text` y `specialty`.
+- **Ningún dato que identifique al paciente** (nombre, expediente, CURP, NSS, RFC, fecha de nacimiento, teléfono, correo) viaja a la IA.
+
+## Reglas que no se rompen
+1. Archivos del puente (`wrangler.toml`, el `index.js` del Worker, `package.json`, `worker.js`) **nunca** van en este repo.
+2. Tokens y claves van solo como secretos de Cloudflare: nunca en código, mensajes ni commits. No leas `.env` ni `.dev.vars`. La firma del médico nunca va en un repo.
+3. **Contenido clínico:**
+   - Guía vigente citada (nombre y año). Dosis con máximo y ajuste renal o pediátrico.
+   - Lo no verificado se marca «POR PRECISAR».
+   - No cambies dosis ni criterios sin aprobación escrita del médico.
+   - Marco: NOM-004-SSA3-2012, NOM-007, NOM-006, NOM-025, LFPDPPP y RIS art. 29–30.
+4. **Una versión = un cambio.** Sin frameworks, sin CDN y sin dependencias al abrir la app. No cambies la estética Base44 ni abrevies código si no te lo pide.
+5. **Trabaja con lo real:** antes de usar una función, id o clave, confírmala con Grep.
+6. **Commit y `git push` a `main` siempre** (instrucción del médico, 2 dic 2026), después de pruebas en verde y revisión del diff. `main` es lo publicado en residentassist.app.
+
+## Cómo se cambia una app (método probado)
+- **Cambios por script:** escribe un script por app (`herramientas/parches/patch_<id>_vX.Y.py`). Cada reemplazo es `rep(viejo, nuevo, veces)` y falla si el conteo no coincide. Nada de reescribir bloques grandes a mano.
+- **Cada versión:**
+  - Sube la versión visible.
+  - Sube `CACHE_NAME` en `sw.js` (`<id>-assist-vX.Y`); su limpieza solo borra cachés de su propio prefijo.
+  - Actualiza el contador de pruebas en todos sus textos.
+  - Agrega al menos una prueba al autodiagnóstico.
+  - Actualiza la tarjeta en `SPECIALTIES` del Hub.
+- **Antes del commit:**
+  - Autodiagnóstico al 100 % en tema oscuro y claro.
+  - `pruebas/e2e_ra.cjs` en verde: un solo origen, sin claves clínicas sin prefijo y sin errores de JS.
+  - Pantalla de 390 px.
+
+## Orquestación de modelos (eficiencia)
+Tú coordinas: entiendes el pedido, decides, delegas y revisas resúmenes. No metas archivos de 300 KB al contexto principal: pídele al **explorador** solo las líneas que importan. Las tareas triviales (un texto, un número) hazlas directo.
+
+| Subagente | Modelo | Para qué |
+|---|---|---|
+| `explorador` | haiku | Buscar e inventariar (claves, versiones, ids, conteos, dónde vive algo). Solo lectura; devuelve líneas exactas. |
+| `probador` | haiku | Levantar servidores, correr pruebas y reportar N/M con las fallas exactas. No edita. |
+| `programador` | sonnet | Escribir y aplicar el parche de **una** app según el plan, y correr su autodiagnóstico. |
+| `arquitecto` | opus | Planear lo que toca más de una app, datos compartidos, puente o migraciones, y revisar el diff antes del commit. |
+| `auditor-clinico` | opus | Revisar contenido clínico, dosis y privacidad (LFPDPPP). Solo lectura: señala, no cambia. |
+
+**Flujo:**
+1. `explorador` hace el inventario.
+2. `arquitecto` hace el plan si el cambio toca más de una app, datos, el puente o dosis.
+3. `programador` aplica el parche, una app por llamada. Si las apps son independientes, en paralelo.
+4. `probador` corre las pruebas.
+5. `arquitecto` revisa el diff. Si cambió contenido clínico, también `auditor-clinico`.
+6. Commit, push a `main` y resumen al médico.
+
+## Forma de trabajo con el médico
+- **«¿Qué sigue?»:** revisa lo publicado y `docs/Resident-Assist-plan.md`, y propone la siguiente versión con decisiones por defecto. Una pregunta como máximo.
+- **«Adelante» / «siguiente paso»:** construye, prueba y haz commit. Push a `main` siempre.
+- **Trabaja desde el iPhone** con la web de GitHub: dale instrucciones de 1-2-3, sin terminal.
+- **Cierre:** qué hace la versión, qué probar en guardia y qué sigue. Actualiza `docs/Resident-Assist-plan.md`.
