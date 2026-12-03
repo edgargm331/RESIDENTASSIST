@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.2 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.3 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -393,7 +393,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill">PEDI · v1.2</span></h1>
+        <h1>Pedi Assist <span class="spec-pill">PEDI · v1.3</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1246,7 +1246,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.2</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.3</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1306,7 +1306,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.2</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.3</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1342,8 +1342,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (45 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (45)</button>
+        <h4>Autodiagnóstico determinístico (46 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (46)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1420,7 +1420,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.2", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.3", prefix: "ra_v1_" };
       const K = (name) => APP_META.prefix + name;
 
       /* v1.1 · Resident Assist en un solo origen (residentassist.app/apps/<id>/):
@@ -2781,6 +2781,7 @@
           fichas = Array.isArray(raw) ? raw.filter((f) => !f.expiresAt || f.expiresAt > now) : [];
           activeFichaId = localStorage.getItem(KA("active_ficha")) || (fichas[0]?.id || null);
         } catch { fichas = []; activeFichaId = null; }
+        updatePxIndicators(); /* chip y KPI del paciente al abrir la app y al restaurar un respaldo */
       }
       function saveFichas() {
         try {
@@ -3020,7 +3021,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 45 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 46 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3132,7 +3133,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 45 Pruebas Determinísticas Pediátricas
+      // 46 Pruebas Determinísticas Pediátricas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Paracetamol gotas 10 kg = 150 mg = 1.5 mL (30 gotas)", () => { const r = computePediDose(10, "paracetamol_gotas", 12, {}); return Math.round(r.doseMg) === 150 && round1(r.ml) === 1.5 && r.gotas === 30; }],
@@ -3183,6 +3184,25 @@
             const a = capLongSide(3200, 2400, 1600), b = capLongSide(640, 480, 1600), c = document.createElement("canvas"); c.width = 40; c.height = 30;
             const url = reencodeCropToJpeg(c, { x: 0, y: 0, w: 40, h: 30 }), inl = buildVisionInline("data:image/png;base64,QUJD").inlineData;
             return a.w === 1600 && a.h === 1200 && b.w === 640 && b.h === 480 && /^data:image\/jpeg;base64,/.test(url) && inl.mimeType === "image/jpeg" && inl.data === "QUJD" && buildVisionInline("QUJD").inlineData.data === "QUJD";
+          }],
+          ["v1.3: al cargar las fichas, el chip de paciente muestra las iniciales de la ficha activa", () => {
+            const kf = KA("fichas"), ka = KA("active_ficha");
+            const oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
+            const sF = fichas, sA = activeFichaId;
+            const chip = $("btn-new-patient"), had = chip.classList.contains("has-ficha");
+            const ids = ["px-chip-label", "kpi-px-status", "kpi-px-sub", "urg-entrega-sub"], prev = ids.map((i) => $(i).textContent);
+            try {
+              localStorage.setItem(kf, JSON.stringify([{ id: "ra-test-chip", nombre: "Juan Pérez López" }]));
+              localStorage.setItem(ka, "ra-test-chip");
+              loadFichas();
+              return $("px-chip-label").textContent.indexOf("JPL") === 0 && $("kpi-px-status").textContent.indexOf("JPL") === 0 && chip.classList.contains("has-ficha");
+            } finally {
+              if (oldF === null) localStorage.removeItem(kf); else localStorage.setItem(kf, oldF);
+              if (oldA === null) localStorage.removeItem(ka); else localStorage.setItem(ka, oldA);
+              fichas = sF; activeFichaId = sA;
+              ids.forEach((i, n) => { $(i).textContent = prev[n]; });
+              chip.classList.toggle("has-ficha", had);
+            }
           }]
         ];
         let ok = 0; const fails = [];
