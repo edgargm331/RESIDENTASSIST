@@ -111,7 +111,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.5', 'mg-assist-v1.3', 'urg-assist-v1.2', 'geri-assist-v1.2', 'anest-assist-v1.3', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.5', 'mg-assist-v1.4', 'urg-assist-v1.2', 'geri-assist-v1.2', 'anest-assist-v1.3', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
   console.log(`\nResumen: ${pass} bien · ${fail} con falla`);
   await b.close();
