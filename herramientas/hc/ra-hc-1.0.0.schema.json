@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://residentassist.app/schemas/ra-hc-1.0.0.schema.json",
+  "title": "ra-hc 1.0.0 · Historia clínica NOM-004 (Resident Assist)",
+  "description": "Formato único de captura de historia clínica. Es captura y formato: no define dosis, criterios ni escalas clínicas. Los lectores deben conservar los campos desconocidos (additionalProperties permitido).",
+  "type": "object",
+  "required": ["formato", "version", "id", "creada", "actualizada", "origen", "estado", "identificacion", "ahf", "apnp", "app", "ago", "padecimientoActual", "sistemas", "exploracion", "resultadosPrevios", "diagnosticos", "plan", "pronostico", "firma"],
+  "properties": {
+    "formato": { "const": "ra-hc" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "id": { "type": "string", "minLength": 1 },
+    "creada": { "type": "string", "format": "date-time" },
+    "actualizada": { "type": "string", "format": "date-time" },
+    "caduca": { "type": ["string", "null"], "format": "date-time" },
+    "origen": {
+      "type": "object",
+      "required": ["app"],
+      "properties": {
+        "app": { "type": "string", "minLength": 1 },
+        "appVersion": { "type": "string" },
+        "fichaId": { "type": "string" }
+      }
+    },
+    "estado": { "type": "string", "minLength": 1, "description": "Estado del documento (p. ej. borrador)." },
+    "identificacion": {
+      "type": "object",
+      "properties": {
+        "nombre": { "type": "string" },
+        "iniciales": { "type": "string" },
+        "fnac": { "type": "string" },
+        "edad": {
+          "type": "object",
+          "properties": { "valor": { "type": ["number", "null"] }, "unidad": { "type": "string" } }
+        },
+        "sexo": { "type": "string" },
+        "folio": { "type": "string" },
+        "fecha": { "type": "string" },
+        "interrogatorio": { "type": "string" },
+        "informante": { "type": "string" },
+        "ocupacion": { "type": "string" },
+        "escolaridad": { "type": "string" },
+        "estadoCivil": { "type": "string" },
+        "grupoEtnico": { "type": "string" },
+        "lengua": { "type": "string" },
+        "extendida": { "type": "null", "description": "Siempre null en Resident Assist; solo se llena en el expediente." }
+      }
+    },
+    "ahf": {
+      "type": "object",
+      "properties": {
+        "estado": { "$ref": "#/$defs/estado" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "parentesco": { "type": "string" }, "padecimiento": { "type": "string" }, "vivo": { "type": ["boolean", "null"] } }
+          }
+        },
+        "texto": { "type": "string" }
+      }
+    },
+    "apnp": {
+      "type": "object",
+      "properties": {
+        "estado": { "$ref": "#/$defs/estado" },
+        "tabaquismo": {
+          "type": "object",
+          "properties": {
+            "estado": { "type": "string" },
+            "cigDia": { "type": ["number", "null"] },
+            "anios": { "type": ["number", "null"] },
+            "it": { "type": ["number", "null"] }
+          }
+        },
+        "alcohol": { "type": "object", "properties": { "estado": { "type": "string" }, "texto": { "type": "string" } } },
+        "sustancias": { "type": "object", "properties": { "estado": { "type": "string" }, "texto": { "type": "string" } } },
+        "vivienda": { "type": "string" },
+        "alimentacion": { "type": "string" },
+        "actividadFisica": { "type": "string" },
+        "inmunizaciones": { "type": "string" },
+        "zoonosis": { "type": "string" },
+        "texto": { "type": "string" }
+      }
+    },
+    "app": {
+      "type": "object",
+      "properties": {
+        "estado": { "$ref": "#/$defs/estado" },
+        "cronicos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "texto": { "type": "string" },
+              "cie10": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/codigo" }] },
+              "desde": { "type": "string" },
+              "tratamiento": { "type": "string" }
+            }
+          }
+        },
+        "quirurgicos": { "$ref": "#/$defs/listaTexto" },
+        "traumaticos": { "$ref": "#/$defs/listaTexto" },
+        "transfusionales": { "$ref": "#/$defs/listaTexto" },
+        "hospitalizaciones": { "$ref": "#/$defs/listaTexto" },
+        "alergias": {
+          "type": "object",
+          "properties": {
+            "estado": { "oneOf": [{ "$ref": "#/$defs/estado" }, { "const": "negadas" }] },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": { "agente": { "type": "string" }, "reaccion": { "type": "string" }, "gravedad": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "medicamentos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "nombre": { "type": "string" }, "dosis": { "type": "string" }, "via": { "type": "string" }, "frecuencia": { "type": "string" } }
+          }
+        },
+        "texto": { "type": "string" }
+      }
+    },
+    "ago": {
+      "type": "object",
+      "properties": {
+        "estado": { "$ref": "#/$defs/estado" },
+        "menarca": { "type": ["number", "null"] },
+        "ritmo": { "type": "string" },
+        "fum": { "type": "string" },
+        "ivsa": { "type": ["number", "null"] },
+        "g": { "type": ["number", "null"] },
+        "p": { "type": ["number", "null"] },
+        "c": { "type": ["number", "null"] },
+        "a": { "type": ["number", "null"] },
+        "e": { "type": ["number", "null"] },
+        "mpf": { "type": "string" },
+        "citologia": { "type": "string" },
+        "mastografia": { "type": "string" },
+        "menopausia": { "type": ["number", "null"] },
+        "texto": { "type": "string" }
+      }
+    },
+    "padecimientoActual": {
+      "type": "object",
+      "properties": { "inicio": { "type": "string" }, "texto": { "type": "string" } }
+    },
+    "sistemas": {
+      "type": "object",
+      "properties": {
+        "cardiovascular": { "$ref": "#/$defs/sistema" },
+        "respiratorio": { "$ref": "#/$defs/sistema" },
+        "digestivo": { "$ref": "#/$defs/sistema" },
+        "genitourinario": { "$ref": "#/$defs/sistema" },
+        "endocrino": { "$ref": "#/$defs/sistema" },
+        "hematologico": { "$ref": "#/$defs/sistema" },
+        "musculoesqueletico": { "$ref": "#/$defs/sistema" },
+        "nervioso": { "$ref": "#/$defs/sistema" },
+        "piel": { "$ref": "#/$defs/sistema" },
+        "psiquico": { "$ref": "#/$defs/sistema" },
+        "sentidos": { "$ref": "#/$defs/sistema" }
+      }
+    },
+    "exploracion": {
+      "type": "object",
+      "properties": {
+        "signos": {
+          "type": "object",
+          "properties": {
+            "taS": { "type": ["number", "null"] },
+            "taD": { "type": ["number", "null"] },
+            "fc": { "type": ["number", "null"] },
+            "fr": { "type": ["number", "null"] },
+            "temp_c": { "type": ["number", "null"] },
+            "spo2": { "type": ["number", "null"] },
+            "glucosa_mgdl": { "type": ["number", "null"] },
+            "peso_kg": { "type": ["number", "null"] },
+            "talla_cm": { "type": ["number", "null"] },
+            "imc": { "type": ["number", "null"] }
+          }
+        },
+        "habitus": { "type": "string" },
+        "cabeza": { "type": "string" },
+        "cuello": { "type": "string" },
+        "torax": { "type": "string" },
+        "abdomen": { "type": "string" },
+        "genitales": { "type": "string" },
+        "extremidades": { "type": "string" },
+        "neurologico": { "type": "string" },
+        "piel": { "type": "string" }
+      }
+    },
+    "resultadosPrevios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "fecha": { "type": "string" }, "estudio": { "type": "string" }, "resultado": { "type": "string" } }
+      }
+    },
+    "diagnosticos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "texto": { "type": "string" },
+          "cie10": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/codigo" }] },
+          "tipo": { "type": "string" },
+          "certeza": { "type": "string" }
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "properties": { "texto": { "type": "string" }, "estudios": { "type": "string" }, "interconsultas": { "type": "string" }, "tratamiento": { "type": "string" } }
+    },
+    "pronostico": {
+      "type": "object",
+      "properties": { "vida": { "type": "string" }, "funcion": { "type": "string" }, "texto": { "type": "string" } }
+    },
+    "firma": {
+      "type": "object",
+      "properties": {
+        "nombre": { "type": "string" },
+        "cedula": { "type": "string" },
+        "tituloProf": { "type": "string" },
+        "institucion": { "type": "string" },
+        "fecha": { "type": "string" },
+        "metodo": { "const": "ninguna", "description": "Nunca se guarda imagen de firma; la firma es autógrafa al imprimir." }
+      }
+    },
+    "estadoSecciones": {
+      "type": "object",
+      "description": "Opcional (aditivo, compatible). Estado de las secciones que no lo llevan dentro de su objeto.",
+      "properties": {
+        "padecimientoActual": { "$ref": "#/$defs/estado" },
+        "exploracion": { "$ref": "#/$defs/estado" },
+        "resultadosPrevios": { "$ref": "#/$defs/estado" },
+        "diagnosticos": { "$ref": "#/$defs/estado" },
+        "plan": { "$ref": "#/$defs/estado" },
+        "pronostico": { "$ref": "#/$defs/estado" }
+      }
+    },
+    "extensiones": { "type": "object", "description": "Extensiones por especialidad, cada una con su propia versión («v»)." },
+    "extra": { "type": "object", "description": "Campos desconocidos conservados sin pérdida." }
+  },
+  "$defs": {
+    "estado": { "enum": ["positivo", "negado", "no interrogado", "no aplica"] },
+    "codigo": {
+      "type": "object",
+      "properties": { "sistema": { "type": "string" }, "codigo": { "type": "string" }, "texto": { "type": "string" } }
+    },
+    "sistema": {
+      "type": "object",
+      "properties": { "estado": { "$ref": "#/$defs/estado" }, "texto": { "type": "string" } }
+    },
+    "listaTexto": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "texto": { "type": "string" }, "fecha": { "type": "string" }, "detalle": { "type": "string" } }
+      }
+    }
+  }
+}
