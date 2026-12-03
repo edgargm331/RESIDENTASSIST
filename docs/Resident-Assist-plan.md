@@ -65,6 +65,33 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
    - **Oftalmo:** tope de acetazolamida en el día 2; dosis inicial de manitol; tope de prednisona en arteritis de células gigantes (60 u 80 mg); antibiótico del Cuadro Básico para conjuntivitis.
    - **Radio:** premedicación IV pediátrica.
    - **ORL, Oftalmo y Radio:** citar la GPC CENETEC que corresponda en cada protocolo.
+10. **Hoja de ruta de MG «al más alto nivel» (3 dic 2026).** Se hace una versión por bloque; cada bloque clínico pasa por el auditor clínico y por la aprobación escrita del médico.
+    - **v1.5 · Historia clínica completa NOM-004:** esquema común para las 14 apps, compatible con el futuro expediente. Se guarda solo en el teléfono, no va a la IA y se puede imprimir o exportar a PDF.
+    - **v1.6 · Crónicos:**
+      - DM2: metas, metformina según TFG, inicio y titulación de insulina basal.
+      - Dislipidemia: riesgo cardiovascular; la escala la elige el médico.
+      - Seguimiento de HTA.
+    - **v1.7 · Salud mental y adicciones:** PHQ-9, GAD-7, tamizaje de riesgo suicida, AUDIT-C y tabaquismo (Fagerström y cesación).
+    - **v1.8 · Prevención:**
+      - Tamizajes por edad y sexo: mama (NOM-041), cervicouterino (NOM-014), colon y próstata.
+      - Vacunación del adulto.
+      - Planificación familiar con los criterios de elegibilidad de la OMS.
+    - **v1.9 · Materno-infantil de primer nivel:** control prenatal (NOM-007) y niño sano (crecimiento OMS, hitos del desarrollo y cartilla de vacunación).
+    - **v1.10 · Documentos:** certificado médico, constancia, incapacidad, y referencia y contrarreferencia con criterios.
+    - **v1.11 · Más protocolos:**
+      - IRA e influenza, y exacerbación de asma o EPOC ambulatoria.
+      - Obesidad.
+      - Adulto mayor: caídas y polifarmacia (Beers / STOPP-START).
+      - Interacciones clave.
+11. **Llevar la historia clínica a las demás apps**, cada una con su sección propia:
+    - GyO: gineco-obstétricos.
+    - Pedi: perinatales, desarrollo y vacunas.
+    - Psiq: examen mental.
+    - Geri: valoración geriátrica integral.
+    - Anest: valoración preanestésica.
+    - ORL y Oftalmo: exploración dirigida.
+    - Radio: solicitud e indicación del estudio.
+    - Urg: triaje.
 9. **Idea en refinamiento: tipografía clásica (diseño del médico en Google Stitch, 3 dic 2026).** El proyecto «Resident Assist Base44» en Stitch del médico propone:
    - Crimson Pro (serifa editorial) en títulos y encabezados, y Commissioner en texto y controles, sobre la paleta negra y dorada Base44.
    - Pantallas ya diseñadas: Hub v0.6 y Perfil del Médico, cada una en móvil y en escritorio.
