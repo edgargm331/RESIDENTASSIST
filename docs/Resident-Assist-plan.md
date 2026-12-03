@@ -5,11 +5,11 @@
 | Pieza | Dónde | Versión |
 |---|---|---|
 | Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.5, 11 especialidades activas |
-| MG | `residentassist.app/apps/mg/` | v1.2 (35 pruebas, Vision IA con recorte) |
-| GyO | `residentassist.app/apps/gyo/` | v1.2 (41 pruebas, Vision IA con recorte) |
-| MI | `residentassist.app/apps/mi/` | v1.2 (43 pruebas, Vision IA con recorte) |
-| Pedi | `residentassist.app/apps/pedi/` | v1.2 (45 pruebas, Vision IA con recorte) |
-| Cx | `apps/cx/` | v1.3 (40 pruebas, Vision IA con recorte) |
+| MG | `residentassist.app/apps/mg/` | v1.3 (36 pruebas, chip de paciente al abrir) |
+| GyO | `residentassist.app/apps/gyo/` | v1.3 (42 pruebas, chip de paciente al abrir) |
+| MI | `residentassist.app/apps/mi/` | v1.3 (44 pruebas, chip de paciente al abrir) |
+| Pedi | `residentassist.app/apps/pedi/` | v1.3 (46 pruebas, chip de paciente al abrir) |
+| Cx | `apps/cx/` | v1.4 (41 pruebas, chip de paciente al abrir) |
 | Psiq | `apps/psiq/` | v1.3 (42 pruebas, Vision IA con recorte) |
 | Urg | `apps/urg/` | v1.2 (49 pruebas), Vision IA con recorte y candado de privacidad antes de enviar foto |
 | Anest | `apps/anest/` | v1.3 (48 pruebas), Vision IA con recorte y candado de privacidad; Base44 completo, SOS conservado |
@@ -55,11 +55,11 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 3. **Cx, resto del índice de choque:** un IC ≥ 1.0 todavía sube a clase III y uno ≥ 0.9 a clase II. Solo se aprobó quitarlo de la clase IV; si la tabla de signos debe mandar en todas las clases, es decisión del médico.
 4. ~~**Anest, segunda parte de la homologación**~~ hecha en v1.2 (2 dic): íconos de línea, marca con `icon.svg`; el SOS se conserva como píldora roja con sirena (decisión del médico).
 5. ~~**390 px del Hub**~~ y ~~**contrastes bajos del Hub (axe)**~~ hechas en Hub v0.5 (2 dic 2026).
-6. **Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas (vive en cada app, no en el Hub).
+6. ~~**Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas~~ corregido en la plantilla A (MG v1.3, Cx v1.4, GyO, MI y Pedi v1.3): `loadFichas()` llama a `updatePxIndicators()`. Falta revisar el mismo caso en Psiq, Urg, Geri y Anest.
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 35/35 (v1.2, Vision IA con recorte), Cx 40/40 (v1.3, Vision IA con recorte), GyO 41/41 (v1.2, Vision IA con recorte), MI 43/43 (v1.2, Vision IA con recorte), Pedi 45/45 (v1.2, Vision IA con recorte), Psiq 42/42 (v1.3, Vision IA con recorte), Urg 49/49 (v1.2, Vision IA con foto), Geri 42/42 (v1.2, Vision IA con recorte), Anest 48/48 (v1.3, Vision IA con recorte), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 36/36 (v1.3, chip de paciente al abrir), Cx 41/41 (v1.4, chip de paciente al abrir), GyO 42/42 (v1.3, chip de paciente al abrir), MI 44/44 (v1.3, chip de paciente al abrir), Pedi 46/46 (v1.3, chip de paciente al abrir), Psiq 42/42 (v1.3, Vision IA con recorte), Urg 49/49 (v1.2, Vision IA con foto), Geri 42/42 (v1.2, Vision IA con recorte), Anest 48/48 (v1.3, Vision IA con recorte), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
