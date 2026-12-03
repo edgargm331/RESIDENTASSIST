@@ -9,7 +9,7 @@
 | Cx | `apps/cx/` | v1.2 (39 pruebas) |
 | Psiq | `apps/psiq/` | v1.2 (41 pruebas) |
 | Urg | `apps/urg/` | v1.1 (47 pruebas) |
-| Anest | `apps/anest/` | v1.1 (46 pruebas), paleta Base44 |
+| Anest | `apps/anest/` | v1.2 (47 pruebas), Base44 completo: encabezado y barra iguales a Cx; SOS conservado |
 | Geri | `apps/geri/` | v1.1 (41 pruebas) |
 | TyO | `apps/tyo/` (copia de la v65, lista para la mudanza) · el Hub sigue abriendo `tyoassistx.edgargm331.workers.dev` | v65 |
 | Puente | repo `tyoassist-v29` | **v33 en `main`** (commit ae09d06); falta confirmar «Success» en Cloudflare → Deployments |
@@ -53,7 +53,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
    3. Revisar que estén perfil, receta, rol y pacientes.
    4. Cambiar la tarjeta del Hub a `./apps/tyo/`.
 3. **Cx, resto del índice de choque:** un IC ≥ 1.0 todavía sube a clase III y uno ≥ 0.9 a clase II. Solo se aprobó quitarlo de la clase IV; si la tabla de signos debe mandar en todas las clases, es decisión del médico.
-4. **Anest, segunda parte de la homologación:** la paleta ya es Base44. Siguen distintos el encabezado (logo «An» + SOS) y la barra inferior (emojis en lugar de íconos de línea).
+4. ~~**Anest, segunda parte de la homologación**~~ hecha en v1.2 (2 dic): íconos de línea, marca con `icon.svg`; el SOS se conserva como píldora roja con sirena (decisión del médico).
 5. **Ya venían así:**
    - Con 390 px, la etiqueta de versión del Hub se encima con el botón de tema.
    - El chip de paciente de las apps v1.x no se actualiza al abrirlas.
@@ -61,7 +61,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 34/34, Cx 39/39 (v1.2, 2 dic), GyO 40/40, MI 42/42, Pedi 44/44, Psiq 41/41, Urg 47/47, Geri 41/41, Anest 46/46 y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 34/34, Cx 39/39 (v1.2, 2 dic), GyO 40/40, MI 42/42, Pedi 44/44, Psiq 41/41, Urg 47/47, Geri 41/41, Anest 47/47 (v1.2, 2 dic) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

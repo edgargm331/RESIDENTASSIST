@@ -1,8 +1,8 @@
-// sw.js — Service Worker Offline-First para Anest Assist v1.1
+// sw.js — Service Worker Offline-First para Anest Assist v1.2
 // Candado LFPDPPP: solo cachea archivos estáticos del mismo origen; CERO caché de API o POST.
 // Candado anti-puente (v64): solo guarda la raíz si es text/html real; no guarda redirecciones ni JSON ajenos.
 
-const CACHE_NAME = "anest-assist-v1.1";
+const CACHE_NAME = "anest-assist-v1.2";
 const CORE_ASSETS = ["./"];
 const OPTIONAL_ASSETS = [
   "./index.html", "./manifest.json", "./icon.svg",

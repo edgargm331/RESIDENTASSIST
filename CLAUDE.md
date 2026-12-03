@@ -22,7 +22,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | psiq | Psiq Assist | v1.2 | 41 | B (`STORAGE_KEYS`, `LS`) |
 | urg | Urg Assist | v1.1 | 47 | C (`KEYS`, ES5) |
 | geri | Geri Assist | v1.1 | 41 | D (`KEYS`, `GERI.*`) |
-| anest | Anest Assist | v1.1 | 46 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| anest | Anest Assist | v1.2 | 47 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
