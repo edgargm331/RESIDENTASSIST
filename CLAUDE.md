@@ -20,7 +20,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | mg · gyo · mi · pedi | MG, GyO, MI, Pedi Assist | v1.1 | 34 · 40 · 42 · 44 | A (`APP_META`, `K()` / `KA()`) |
 | cx | Cx Assist | v1.2 | 39 | A |
 | psiq | Psiq Assist | v1.2 | 41 | B (`STORAGE_KEYS`, `LS`) |
-| urg | Urg Assist | v1.1 | 47 | C (`KEYS`, ES5) |
+| urg | Urg Assist | v1.2 | 49 | C (`KEYS`, ES5) |
 | geri | Geri Assist | v1.1 | 41 | D (`KEYS`, `GERI.*`) |
 | anest | Anest Assist | v1.2 | 47 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |

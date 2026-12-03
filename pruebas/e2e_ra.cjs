@@ -38,6 +38,28 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const after = await urg.evaluate(() => document.getElementById('ai-diff-after').value);
   ok('Urg pule la nota con el puente v33 (antes fallaba: mandaba «note»)', /Nota pulida por IA \(Urgencias/.test(after), after);
 
+  // Urg Vision IA: foto generada en el propio navegador (1200x900), recorte + candado de privacidad + envío
+  const jpegBase64 = await urg.evaluate(() => {
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 900;
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#336699'; ctx.fillRect(0, 0, 1200, 900);
+    ctx.fillStyle = '#fff'; ctx.fillRect(100, 100, 300, 200);
+    return c.toDataURL('image/jpeg', 0.9).split(',')[1];
+  });
+  const jpegBuffer = Buffer.from(jpegBase64, 'base64');
+  await urg.setInputFiles('#vision-file', { name: 'ecg-prueba.jpg', mimeType: 'image/jpeg', buffer: jpegBuffer });
+  await urg.waitForTimeout(400);
+  ok('Urg abre la hoja de privacidad de Vision IA con el recorte', await urg.evaluate(() => document.getElementById('modal-vision-privacy').classList.contains('open')));
+  ok('Urg: enviar queda deshabilitado hasta marcar la casilla', await urg.evaluate(() => document.getElementById('btn-vision-privacy-send').disabled));
+  await urg.fill('#vision-privacy-ctx', 'Paciente: Juan Perez Gomez, masc 58a dolor torácico');
+  await urg.check('#vision-privacy-ok');
+  ok('Urg: enviar se habilita tras marcar la casilla', !(await urg.evaluate(() => document.getElementById('btn-vision-privacy-send').disabled)));
+  await urg.click('#btn-vision-privacy-send');
+  await urg.waitForTimeout(1500);
+  ok('Urg: la hoja de privacidad se cierra tras enviar', !(await urg.evaluate(() => document.getElementById('modal-vision-privacy').classList.contains('open'))));
+  const visionLsAfterSend = await ls(urg);
+  const dataImgLeak = Object.values(visionLsAfterSend).filter((v) => typeof v === 'string' && v.indexOf('data:image') !== -1);
+  ok('Urg: ninguna clave de localStorage contiene "data:image" tras enviar', dataImgLeak.length === 0, dataImgLeak.join(' | '));
+
   // Geri
   const geri = await page('/apps/geri/');
   const g = await geri.evaluate(() => ({ name: document.getElementById('cfg-doc-nombre').value, url: document.getElementById('cfg-ai-url').value, freq: document.getElementById('rol-freq').value, start: document.getElementById('rol-start').value }));
@@ -73,8 +95,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const r = await ritmo.evaluate(() => ({ title: document.title, cacheName: window.RITMO_CFG && window.RITMO_CFG.cacheName }));
   ok('Ritmo v1.0 abre en apps/ritmo/ con su propio CACHE_NAME', /Ritmo/.test(r.title) && r.cacheName === 'ritmo-v1.0', JSON.stringify(r));
 
-  const calls = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).map((c) => c.esp.trim());
+  const allCalls = JSON.parse(await (await fetch(PUENTE + '/__calls')).text());
+  const calls = allCalls.map((c) => c.esp.trim());
   ok('Urg, Geri y Anest llegan al puente con su especialidad', ['Urgencias', 'Geriatría', 'Anestesiología'].every((e) => calls.some((c) => c.startsWith(e.split(' ')[0]))), JSON.stringify(calls));
+  ok('Urg manda una foto al puente (Vision IA) con su especialidad', allCalls.some((c) => c.img === true && c.esp.trim().startsWith('Urgencias')), JSON.stringify(allCalls));
 
   // Nadie escribe las claves viejas sin app
   const s = await ls(hub);
@@ -87,7 +111,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.5', 'mg-assist-v1.1', 'urg-assist-v1.1', 'geri-assist-v1.1', 'anest-assist-v1.2', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.5', 'mg-assist-v1.1', 'urg-assist-v1.2', 'geri-assist-v1.1', 'anest-assist-v1.2', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
   console.log(`\nResumen: ${pass} bien · ${fail} con falla`);
   await b.close();

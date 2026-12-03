@@ -2,7 +2,7 @@
  * Candado LFPDPPP: solo cachea archivos estáticos GET del mismo origen; CERO caché de API o POST.
  * Valida Content-Type HTML en navegaciones para evitar sobrescribir la app por errores del servidor.
  */
-const CACHE_NAME = "urg-assist-v1.1";
+const CACHE_NAME = "urg-assist-v1.2";
 const CACHE_PREFIX = "urg-assist-";
 const CORE_ASSETS = ["./", "./index.html"];
 const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg"];

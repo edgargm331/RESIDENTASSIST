@@ -15,7 +15,8 @@ Apps de guardia offline-first (PWA, CSS/JS vanilla, sin CDN) para residentes en 
 | MG · GyO · MI · Pedi | v1.1 | 34 · 40 · 42 · 44 |
 | **Cx** | **v1.2** (hoy) | **39** |
 | Psiq | v1.2 | 41 |
-| Urg · Geri · Anest | v1.1 | 47 · 41 · 46 |
+| Urg | v1.2 | 49 |
+| Geri · Anest | v1.1 | 41 · 46 |
 | TyO (copia en apps/tyo) | v65 | 80 |
 Autodiagnóstico 2 dic: **las 10 apps al 100 %** en oscuro y claro, sin errores JS.
 
@@ -33,7 +34,7 @@ Autodiagnóstico 2 dic: **las 10 apps al 100 %** en oscuro y claro, sin errores 
 4. ~~**Mudar TyO**~~ hecha (2 dic 2026): respaldo recuperado en `residentassist.app/apps/tyo/`, perfil/receta/rol/pacientes revisados por el médico, tarjeta del Hub en `./apps/tyo/`.
 5. ~~**390 px del Hub**~~ y ~~**contrastes bajos del Hub (axe)**~~ hechas en Hub v0.5 (2 dic 2026).
 6. **Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas (vive en cada app, no en el Hub).
-6. Detalles menores: comentarios con contadores viejos («40 pruebas» en Urg, «45 pruebas» en Anest); corregir cuando suban de versión.
+6. Detalles menores: comentario con contador viejo («45 pruebas» en Anest); corregir cuando suba de versión. (El de Urg, «40 pruebas», ya se corrigió en v1.2.)
 7. Opcional: puente v34 con Claude como proveedor, **solo con una clave propia creada en platform.claude.com** y guardada como secreto `ANTHROPIC_API_KEY` en Cloudflare.
 
 ## Reglas clave (detalle en CLAUDE.md)
