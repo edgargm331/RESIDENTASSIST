@@ -24,8 +24,8 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | cx | Cx Assist | v1.3 | 40 | A |
 | psiq | Psiq Assist | v1.3 | 42 | B (`STORAGE_KEYS`, `LS`) |
 | urg | Urg Assist | v1.2 | 49 | C (`KEYS`, ES5) |
-| geri | Geri Assist | v1.1 | 41 | D (`KEYS`, `GERI.*`) |
-| anest | Anest Assist | v1.2 | 47 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| geri | Geri Assist | v1.2 | 42 | D (`KEYS`, `GERI.*`) |
+| anest | Anest Assist | v1.3 | 48 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 

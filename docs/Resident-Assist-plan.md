@@ -12,8 +12,8 @@
 | Cx | `apps/cx/` | v1.3 (40 pruebas, Vision IA con recorte) |
 | Psiq | `apps/psiq/` | v1.3 (42 pruebas, Vision IA con recorte) |
 | Urg | `apps/urg/` | v1.2 (49 pruebas), Vision IA con recorte y candado de privacidad antes de enviar foto |
-| Anest | `apps/anest/` | v1.2 (47 pruebas), Base44 completo: encabezado y barra iguales a Cx; SOS conservado |
-| Geri | `apps/geri/` | v1.1 (41 pruebas) |
+| Anest | `apps/anest/` | v1.3 (48 pruebas), Vision IA con recorte y candado de privacidad; Base44 completo, SOS conservado |
+| Geri | `apps/geri/` | v1.2 (42 pruebas, Vision IA con recorte) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
 | Puente | repo `tyoassist-v29` | **v33 en `main`** (commit ae09d06); falta confirmar «Success» en Cloudflare → Deployments |
@@ -59,7 +59,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 35/35 (v1.2, Vision IA con recorte), Cx 40/40 (v1.3, Vision IA con recorte), GyO 41/41 (v1.2, Vision IA con recorte), MI 43/43 (v1.2, Vision IA con recorte), Pedi 45/45 (v1.2, Vision IA con recorte), Psiq 42/42 (v1.3, Vision IA con recorte), Urg 49/49 (v1.2, Vision IA con foto), Geri 41/41, Anest 47/47 (v1.2, 2 dic), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 35/35 (v1.2, Vision IA con recorte), Cx 40/40 (v1.3, Vision IA con recorte), GyO 41/41 (v1.2, Vision IA con recorte), MI 43/43 (v1.2, Vision IA con recorte), Pedi 45/45 (v1.2, Vision IA con recorte), Psiq 42/42 (v1.3, Vision IA con recorte), Urg 49/49 (v1.2, Vision IA con foto), Geri 42/42 (v1.2, Vision IA con recorte), Anest 48/48 (v1.3, Vision IA con recorte), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
