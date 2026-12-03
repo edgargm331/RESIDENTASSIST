@@ -4,13 +4,14 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.3, 10 especialidades activas |
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.4, 11 especialidades activas |
 | MG, GyO, MI, Pedi | `residentassist.app/apps/<id>/` | v1.1 (34, 40, 42 y 44 pruebas) |
 | Cx | `apps/cx/` | v1.2 (39 pruebas) |
 | Psiq | `apps/psiq/` | v1.2 (41 pruebas) |
 | Urg | `apps/urg/` | v1.1 (47 pruebas) |
 | Anest | `apps/anest/` | v1.2 (47 pruebas), Base44 completo: encabezado y barra iguales a Cx; SOS conservado |
 | Geri | `apps/geri/` | v1.1 (41 pruebas) |
+| Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | TyO | `apps/tyo/` (copia de la v65, lista para la mudanza) · el Hub sigue abriendo `tyoassistx.edgargm331.workers.dev` | v65 |
 | Puente | repo `tyoassist-v29` | **v33 en `main`** (commit ae09d06); falta confirmar «Success» en Cloudflare → Deployments |
 
@@ -61,7 +62,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 34/34, Cx 39/39 (v1.2, 2 dic), GyO 40/40, MI 42/42, Pedi 44/44, Psiq 41/41, Urg 47/47, Geri 41/41, Anest 47/47 (v1.2, 2 dic) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 34/34, Cx 39/39 (v1.2, 2 dic), GyO 40/40, MI 42/42, Pedi 44/44, Psiq 41/41, Urg 47/47, Geri 41/41, Anest 47/47 (v1.2, 2 dic), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

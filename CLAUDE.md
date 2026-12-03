@@ -23,6 +23,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | urg | Urg Assist | v1.1 | 47 | C (`KEYS`, ES5) |
 | geri | Geri Assist | v1.1 | 41 | D (`KEYS`, `GERI.*`) |
 | anest | Anest Assist | v1.2 | 47 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
@@ -39,7 +40,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
   - `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`
   - `hist_ttl`
   - `rol`, el rol cíclico. Los campos canónicos son `cada` e `inicio`: todos los escriben y todos los leen primero. Los alias (`pattern`/`anchor`, `freq`/`start`) se escriben además.
-- **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre.
+- **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri, ritmo con `ra_v1_ritmo_*`), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
 - **Nunca borres ni renombres una clave existente**; lo nuevo va en claves nuevas.
 - **Migraciones:** solo fuera de `/apps/`. Copiar, verificar y después retirar la copia vieja.
 - **Respaldo cifrado:** AES-GCM 256 con PBKDF2-SHA256 de 600,000 iteraciones. Lee los viejos de 120,000. Nunca lleva tokens ni `apikey`. El de cada app no pisa a las demás.

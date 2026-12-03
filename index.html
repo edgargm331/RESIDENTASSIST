@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Resident Assist v0.3 · Tema Base44 (residentassist.app)
+       Resident Assist v0.4 · Tema Base44 (residentassist.app)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -313,7 +313,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Plataforma Clínica</span>
-          <h1>Resident Assist <span class="ver-pill">v0.3 Beta</span></h1>
+          <h1>Resident Assist <span class="ver-pill">v0.4 Beta</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -348,7 +348,7 @@
       </div>
 
       <div class="stats-row">
-        <div class="stat"><b id="stat-live">10</b><span>Especialidades activas</span></div>
+        <div class="stat"><b id="stat-live">11</b><span>Especialidades activas</span></div>
         <div class="stat"><b>60+</b><span>Escalas determinísticas</span></div>
         <div class="stat"><b id="stat-med-ok">Local</b><span>Datos 100 % privados</span></div>
       </div>
@@ -359,7 +359,7 @@
         <h3>Especialidades y servicios</h3>
         <div class="pills" id="filter-pills" role="tablist">
           <button type="button" class="pill active" data-filter="all">Todas</button>
-          <button type="button" class="pill" data-filter="live" id="pill-live">Activas (10)</button>
+          <button type="button" class="pill" data-filter="live" id="pill-live">Activas (11)</button>
           <button type="button" class="pill" data-filter="troncal">Troncales Próximas</button>
           <button type="button" class="pill" data-filter="spec">Otras Especialidades</button>
         </div>
@@ -389,7 +389,7 @@
 
   <footer>
     <div class="foot-card">
-      <strong>Resident Assist · residentassist.app</strong> (Versión Preliminar v0.3)<br/>
+      <strong>Resident Assist · residentassist.app</strong> (Versión Preliminar v0.4)<br/>
       Herramienta de apoyo clínico para residentes y médicos. No sustituye el juicio clínico ni los protocolos institucionales.<br/>
       Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en tu dispositivo.
     </div>
@@ -601,6 +601,19 @@
           desc: "Valoración geriátrica integral: Barthel, Lawton-Brody, Katz, 4AT/CAM, Frail, MNA y criterios de Beers / STOPP-START para deprescripción.",
           tags: ["Barthel · Katz", "Beers / STOPP", "41 pruebas"],
           keywords: ["geriatria", "barthel", "katz", "beers", "fragilidad", "delirium"]
+        },
+        {
+          id: "ritmo",
+          name: "Ritmo",
+          appName: "Ritmo",
+          version: "v1.0",
+          status: "live",
+          group: "spec",
+          href: "./apps/ritmo/",
+          icon: "./apps/ritmo/icon.svg",
+          desc: "Planificador visual del día y escenas de casa inteligente por webhook (Home Assistant); sin datos clínicos, diseño propio.",
+          tags: ["Mi día · Rutinas", "Casa · Webhooks", "12 pruebas"],
+          keywords: ["ritmo", "planificador", "rutina", "escenas", "casa inteligente", "home assistant", "webhook", "checklist"]
         },
         {
           id: "uci",

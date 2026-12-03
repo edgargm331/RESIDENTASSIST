@@ -1,4 +1,4 @@
-// Resident Assist v0.3: Hub + 10 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
+// Resident Assist v0.4: Hub + 11 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
 const { launch } = require('./_pw.cjs');
 const BASE = process.env.BASE || 'http://localhost:8111', PUENTE = process.env.PUENTE || 'http://localhost:8788', TOKEN = 'token-ra-prueba-0123456789';
 let pass = 0, fail = 0;
@@ -12,8 +12,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), propia: [...document.querySelectorAll('.badge')].filter((x) => /dirección propia/.test(x.textContent)).length, ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.3 con 10 activas', info.live === '10' && /v0\.3/.test(info.ver), info.live + ' ' + info.ver);
-  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
+  ok('Hub v0.4 con 11 activas', info.live === '11' && /v0\.4/.test(info.ver), info.live + ' ' + info.ver);
+  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('TyO sigue en su dirección (única con «dirección propia»)', info.links.includes('https://tyoassistx.edgargm331.workers.dev/') && info.propia === 1, 'avisos: ' + info.propia);
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
   await hub.fill('#g-med-nombre', 'Dr. Prueba Hub'); await hub.fill('#g-med-cedula', '7654321'); await hub.click('#btn-save-med');
@@ -68,19 +68,26 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const t = await tyo.evaluate(() => ({ title: document.title, proxy: localStorage.getItem('tyo_proxy_url'), med: localStorage.getItem('tyo_medico') }));
   ok('TyO v65 abre en apps/tyo/ y ve el perfil y puente que dejó el Hub (tyo_*)', /TyO Assist/.test(t.title) && t.proxy === PUENTE && t.med === 'Dr. Prueba Hub', JSON.stringify(t));
 
+  // Ritmo: sin datos clínicos, claves con su propio prefijo, sin errores de JS
+  const ritmo = await page('/apps/ritmo/');
+  const r = await ritmo.evaluate(() => ({ title: document.title, cacheName: window.RITMO_CFG && window.RITMO_CFG.cacheName }));
+  ok('Ritmo v1.0 abre en apps/ritmo/ con su propio CACHE_NAME', /Ritmo/.test(r.title) && r.cacheName === 'ritmo-v1.0', JSON.stringify(r));
+
   const calls = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).map((c) => c.esp.trim());
   ok('Urg, Geri y Anest llegan al puente con su especialidad', ['Urgencias', 'Geriatría', 'Anestesiología'].every((e) => calls.some((c) => c.startsWith(e.split(' ')[0]))), JSON.stringify(calls));
 
   // Nadie escribe las claves viejas sin app
   const s = await ls(hub);
   const viejas = ['ra_v1_fichas', 'ra_v1_history', 'ra_v1_modules', 'ra_v1_patients', 'ra_v1_active_patient', 'ra_v1_px_list', 'ra_v1_px_active', 'ra_v1_hist', 'ra_v1_rol_guardias', 'ra_v1_ai_cfg', 'ra_v1_doc_profile'].filter((k) => k in s);
+  const ritmoLegacy = Object.keys(await ls(ritmo)).filter((k) => k.startsWith('ritmo.') || k === 'ritmo-theme');
+  ok('Ritmo no escribe sus claves viejas (ritmo.* / ritmo-theme) en este origen', ritmoLegacy.length === 0, ritmoLegacy.join(', '));
   ok('Ninguna app usa claves clínicas sin su prefijo', viejas.length === 0, viejas.join(', '));
   ok('Pacientes de MG intactos', /Juana Mg Uno/.test(s.ra_v1_mg_fichas || ''));
   ok('La cédula guardada en Anest llega a todas (ra_v1_med_cedula)', s.ra_v1_med_cedula === '1112223', s.ra_v1_med_cedula);
 
-  await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await hub.waitForTimeout(3000);
+  await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO)', ['resident-assist-hub-v0.3', 'mg-assist-v1.1', 'urg-assist-v1.1', 'geri-assist-v1.1', 'anest-assist-v1.2', 'tyo-assist-v65'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.4', 'mg-assist-v1.1', 'urg-assist-v1.1', 'geri-assist-v1.1', 'anest-assist-v1.2', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
   console.log(`\nResumen: ${pass} bien · ${fail} con falla`);
   await b.close();

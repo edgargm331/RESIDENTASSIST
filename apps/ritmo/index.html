@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F9F8FD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100F18" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Ritmo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Header sticky estilo Base44 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-row">
+        <div class="header-copy">
+          <div id="headerEyebrow" class="eyebrow">Ritmo</div>
+          <div class="heading-row">
+            <h1 id="headerTitle">Hoy</h1>
+            <button id="todayBtn" class="today-pill hidden" type="button">Volver a hoy</button>
+          </div>
+          <p id="headerSubtitle" class="header-subtitle hidden"></p>
+        </div>
+
+        <div class="header-actions">
+          <div id="progressWrap" class="progress-ring-wrap" title="Progreso del día">
+            <svg width="44" height="44" viewBox="0 0 44 44" class="progress-ring-svg" aria-hidden="true">
+              <circle class="pr-bg" cx="22" cy="22" r="19.5"></circle>
+              <circle id="dayProgressRing" class="pr-fg" cx="22" cy="22" r="19.5"></circle>
+            </svg>
+            <span id="dayProgressText" class="pr-label">0/0</span>
+          </div>
+          <button id="themeBtn" class="icon-circle" type="button" aria-label="Cambiar tema" title="Cambiar tema"></button>
+        </div>
+      </div>
+
+      <!-- Tira semanal (visible en Mi día) -->
+      <div id="weekBar" class="week-bar">
+        <button id="prevWeek" class="week-chevron" type="button" aria-label="Semana anterior">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div id="weekStrip" class="week-strip" role="tablist" aria-label="Días de la semana"></div>
+        <button id="nextWeek" class="week-chevron" type="button" aria-label="Semana siguiente">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: MI DÍA -->
+    <section id="viewDay" class="view active">
+      <div id="nowCard" class="now-card hidden"></div>
+      <div id="daySections" class="day-sections"></div>
+      <div id="dayEmpty" class="empty-card hidden">
+        <div class="empty-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="ic empty-ic">
+            <path d="M7 20h10"/>
+            <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+            <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+            <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+          </svg>
+        </div>
+        <h2>Tu día está en blanco</h2>
+        <p>Toca <b>+</b> para crear una actividad o aplica una rutina desde la pestaña <b>Rutinas</b>.</p>
+        <div class="empty-actions">
+          <button id="emptyAddBtn" class="btn-primary sm" type="button">Nueva actividad</button>
+          <button id="emptyTplBtn" class="btn-soft sm" type="button">Ver rutinas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RUTINAS -->
+    <section id="viewRutinas" class="view">
+      <div class="surface target-card">
+        <div class="eyebrow">Aplicar al día</div>
+        <div class="target-row">
+          <div class="target-copy">
+            <div id="rutinaTargetTitle" class="target-title">Hoy</div>
+            <div id="rutinaTargetDate" class="target-sub"></div>
+          </div>
+          <input id="rutinaTargetInput" class="date-pill-input" type="date" aria-label="Elegir fecha destino">
+        </div>
+      </div>
+
+      <button id="saveDayRoutineBtn" class="dashed-btn" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Guardar día actual como rutina</span>
+      </button>
+
+      <div id="routinesList" class="routines-list"></div>
+    </section>
+
+    <!-- TAB 3: HISTORIAL -->
+    <section id="viewHistorial" class="view">
+      <div id="statsGrid" class="stats-grid"></div>
+
+      <div class="surface chart-card">
+        <div class="chart-head">
+          <div class="eyebrow">Últimos 14 días</div>
+          <div id="chartLegend" class="chart-legend">
+            <span><i class="dot-perfect"></i>Día completo</span>
+            <span><i class="dot-partial"></i>Parcial</span>
+          </div>
+        </div>
+        <div id="chartTooltip" class="chart-tooltip">Toca una barra para ver el detalle</div>
+        <div id="historyChart" class="history-chart" role="img" aria-label="Gráfica de constancia de los últimos 14 días"></div>
+      </div>
+
+      <div class="surface recent-card">
+        <div class="eyebrow" style="margin-bottom:8px;">Última semana</div>
+        <div id="recentList" class="recent-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CASA -->
+    <section id="viewCasa" class="view">
+      <div id="scenesList" class="scenes-list"></div>
+      <p id="scenesHint" class="scenes-hint hidden">Toca una escena para activarla o enlázala al crear una actividad.</p>
+
+      <div class="casa-block">
+        <div class="eyebrow">Avisos y respaldo</div>
+        <div id="selftest-output" class="selftest-output"></div>
+        <div class="surface settings-list">
+          <div class="settings-row">
+            <div class="settings-copy">
+              <b>Ritmo v1.0</b>
+              <small id="selftestCount">Autodiagnóstico (12 pruebas)</small>
+            </div>
+            <button id="btn-run-selftest" class="btn-soft sm" type="button">Ejecutar</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <b>Notificaciones del navegador</b>
+              <small id="notifStatusText">Te avisa cuando comienza un bloque</small>
+            </div>
+            <button id="notifBtn" class="btn-soft sm" type="button">Activar</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-copy">
+              <b>Respaldo local (JSON)</b>
+              <small>Exporta tus actividades, rutinas y escenas o restaura un archivo. No incluye las URLs de los webhooks: reconéctalas en Casa.</small>
+            </div>
+            <div class="backup-btns">
+              <button id="exportBtn" class="btn-soft sm" type="button">
+                <svg viewBox="0 0 24 24" class="ic"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Exportar
+              </button>
+              <label class="btn-soft sm file-btn">
+                <svg viewBox="0 0 24 24" class="ic"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Importar
+                <input id="importFile" type="file" accept="application/json" hidden>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FAB Squircle estilo Base44 -->
+  <button id="fab" class="fab" type="button" aria-label="Agregar actividad">
+    <svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <!-- Floating Pill Bottom Navigation (4 tabs exactas de Base44) -->
+  <nav class="dock-nav" aria-label="Navegación principal">
+    <div class="dock-pill">
+      <button data-view="viewDay" class="dock-tab active" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        <span>Mi día</span>
+      </button>
+      <button data-view="viewRutinas" class="dock-tab" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+        <span>Rutinas</span>
+      </button>
+      <button data-view="viewHistorial" class="dock-tab" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span>Historial</span>
+      </button>
+      <button data-view="viewCasa" class="dock-tab" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Casa</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- Dialog: Actividad -->
+<dialog id="actDialog" class="modal">
+  <form id="actForm" method="dialog" class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="actDialogTitle">Nueva actividad</h3>
+      <button type="button" id="cancelAct" class="icon-circle sm" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="title-row">
+      <input id="fEmoji" class="emoji-box" maxlength="4" value="✨" aria-label="Emoji">
+      <input id="fTitle" class="input-field" placeholder="¿Qué vas a hacer?" required autocomplete="off">
+    </div>
+    <div id="emojiQuick" class="emoji-quick" aria-label="Emojis rápidos"></div>
+
+    <div class="switch-row">
+      <div>
+        <div class="switch-title">En cualquier momento</div>
+        <div class="switch-sub">Sin hora exacta, aparece en su propia sección</div>
+      </div>
+      <label class="switch">
+        <input id="fAnytime" type="checkbox">
+        <span class="switch-track"></span>
+      </label>
+    </div>
+
+    <div class="field-row">
+      <label id="startWrap" class="field">
+        <span>Inicio</span>
+        <input id="fStart" class="input-field" type="time" required>
+      </label>
+      <label class="field">
+        <span>Duración (min)</span>
+        <input id="fDur" class="input-field" type="number" min="5" step="5" value="30" required>
+      </label>
+    </div>
+
+    <div id="durChips" class="chips-row">
+      <button type="button" class="chip-btn" data-dur="15">15m</button>
+      <button type="button" class="chip-btn" data-dur="30">30m</button>
+      <button type="button" class="chip-btn" data-dur="45">45m</button>
+      <button type="button" class="chip-btn" data-dur="60">1h</button>
+      <button type="button" class="chip-btn" data-dur="90">1.5h</button>
+      <button type="button" class="chip-btn" data-dur="120">2h</button>
+    </div>
+
+    <div class="field">
+      <span>Color</span>
+      <div id="fColors" class="palette-row"></div>
+    </div>
+
+    <div class="field-row">
+      <label class="field">
+        <span>Repetir</span>
+        <select id="fRepeat" class="input-field">
+          <option value="none">Solo este día</option>
+          <option value="daily">Todos los días</option>
+          <option value="weekdays">Lunes a viernes</option>
+          <option value="weekly">Cada semana</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Escena al empezar</span>
+        <select id="fScene" class="input-field"><option value="">Ninguna</option></select>
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Pasos (uno por línea)</span>
+      <textarea id="fSteps" class="input-field" rows="3" placeholder="Agua&#10;Ducha&#10;Desayunar"></textarea>
+    </label>
+
+    <div id="editQuickBar" class="quick-actions hidden">
+      <button type="button" id="postponeAct" class="chip-btn hidden">Mover a mañana →</button>
+      <button type="button" id="skipToday" class="chip-btn hidden">Omitir solo hoy</button>
+      <button type="button" id="dupAct" class="chip-btn">Duplicar</button>
+    </div>
+
+    <div class="modal-foot">
+      <button type="button" id="delAct" class="btn-danger-ghost hidden">Borrar</button>
+      <span class="spacer"></span>
+      <button type="button" id="cancelAct2" class="btn-ghost">Cancelar</button>
+      <button type="submit" class="btn-primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Dialog: Guardar rutina -->
+<dialog id="routineDialog" class="modal">
+  <form id="routineForm" method="dialog" class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3>Guardar día como rutina</h3>
+      <button type="button" id="cancelRoutine" class="icon-circle sm" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p id="routineDialogDesc" class="modal-desc"></p>
+    <div class="title-row">
+      <input id="rEmoji" class="emoji-box" maxlength="4" value="📌" aria-label="Emoji">
+      <input id="rName" class="input-field" placeholder="Ej. Día de guardia, Fin de semana..." required>
+    </div>
+    <div class="modal-foot">
+      <span class="spacer"></span>
+      <button type="button" id="cancelRoutine2" class="btn-ghost">Cancelar</button>
+      <button type="submit" class="btn-primary">Guardar rutina</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Dialog: Escena -->
+<dialog id="sceneDialog" class="modal">
+  <form id="sceneForm" method="dialog" class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="sceneDialogTitle">Nueva escena</h3>
+      <button type="button" id="cancelScene" class="icon-circle sm" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="title-row">
+      <input id="sEmoji" class="emoji-box" maxlength="4" value="💡" aria-label="Emoji">
+      <input id="sName" class="input-field" placeholder="Nombre (ej. Modo estudio)" required>
+    </div>
+    <label class="field">
+      <span>URL del webhook (HTTPS)</span>
+      <input id="sUrl" class="input-field" type="url" placeholder="https://tu-casa.ui.nabu.casa/api/webhook/modo_estudio">
+    </label>
+    <label class="field">
+      <span>Payload JSON (opcional)</span>
+      <textarea id="sBody" class="input-field mono" rows="2" placeholder='{"brillo": 80}'></textarea>
+    </label>
+    <div class="modal-foot">
+      <button type="button" id="delScene" class="btn-danger-ghost hidden">Borrar</button>
+      <span class="spacer"></span>
+      <button type="button" id="cancelScene2" class="btn-ghost">Cancelar</button>
+      <button type="submit" class="btn-primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- FocusOverlay (Modo Enfoque estilo Base44) -->
+<div id="focusOverlay" class="focus-overlay hidden" role="dialog" aria-modal="true" aria-label="Modo enfoque">
+  <div class="focus-card">
+    <div class="focus-top">
+      <button id="focusSoundBtn" class="icon-circle sm" type="button" aria-label="Sonido"></button>
+      <span class="eyebrow">Modo enfoque</span>
+      <button id="focusClose" class="icon-circle sm" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="focus-head">
+      <div id="focusEmoji" class="focus-emoji">✨</div>
+      <h2 id="focusTitle">Actividad</h2>
+      <p id="focusDuration"></p>
+      <button id="focusSceneBtn" class="focus-scene-pill hidden" type="button"></button>
+    </div>
+
+    <div class="focus-dial">
+      <div id="focusPie" class="focus-pie" aria-hidden="true"></div>
+      <svg width="260" height="260" viewBox="0 0 260 260" class="focus-svg" aria-hidden="true">
+        <circle class="fr-bg" cx="130" cy="130" r="112"></circle>
+        <circle id="focusRing" class="fr-fg" cx="130" cy="130" r="112"></circle>
+      </svg>
+      <div class="focus-readout">
+        <div id="focusClock" class="focus-clock">25:00</div>
+        <div id="focusState" class="focus-state">En curso</div>
+      </div>
+    </div>
+
+    <div id="focusSteps" class="focus-steps"></div>
+
+    <div class="focus-controls">
+      <button id="focusAdd5" class="btn-outline-pill" type="button">
+        <svg viewBox="0 0 24 24" class="ic sm"><path d="M12 5v14M5 12h14"/></svg>
+        5 min
+      </button>
+      <button id="focusToggle" class="btn-focus-main" type="button"></button>
+      <button id="focusDone" class="btn-focus-done" type="button">
+        <svg viewBox="0 0 24 24" class="ic sm"><polyline points="20 6 9 17 4 12"/></svg>
+        Listo
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Dialog: Confirmacion (reemplaza el dialogo nativo del navegador; CLAUDE.md pide cero nativos) -->
+<dialog id="confirmDialog" class="modal">
+  <div class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="confirmTitle">Confirmar</h3>
+    </div>
+    <p id="confirmMessage" class="modal-desc"></p>
+    <div class="modal-foot">
+      <span class="spacer"></span>
+      <button type="button" id="confirmCancelBtn" class="btn-ghost">Cancelar</button>
+      <button type="button" id="confirmOkBtn" class="btn-danger-ghost">Confirmar</button>
+    </div>
+  </div>
+</dialog>
+
+<canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

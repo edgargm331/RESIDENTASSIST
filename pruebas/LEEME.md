@@ -4,9 +4,9 @@ Requisitos: Node 20+, Python 3 y Playwright (`npm i -D playwright && npx playwri
 
 ```bash
 python3 -m http.server 8111 &                                    # servir el repo (un solo origen, como residentassist.app)
-node pruebas/st_apps.cjs "http://localhost:8111/apps/{id}/" mg cx gyo mi pedi psiq urg geri anest tyo
+node pruebas/st_apps.cjs "http://localhost:8111/apps/{id}/" mg cx gyo mi pedi psiq urg geri anest tyo ritmo
 PUENTE_JS=../tyoassist-v29/index.js node pruebas/puente_local.mjs &   # puente real con IA simulada en :8788
-node pruebas/e2e_ra.cjs                                          # Hub + 10 apps + puente
+node pruebas/e2e_ra.cjs                                          # Hub + 11 apps + puente
 ```
 
 Resultados esperados (2 dic 2026, Cx v1.2): todas al 100 % (Cx 39/39); `e2e_ra.cjs` 28/28.
