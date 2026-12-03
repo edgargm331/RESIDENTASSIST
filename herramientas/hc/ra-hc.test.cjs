@@ -165,3 +165,18 @@ test('aHtmlImpresion: escapa HTML (<script>) y trae encabezado, estados, pie y f
   const h2 = RAHC.aHtmlImpresion(d, {}, (x) => '«' + String(x) + '»');
   assert.match(h2, /«/);
 });
+
+// La copia del núcleo dentro de cada app debe ser idéntica a ra-hc-core.js (fuente única).
+const APPS_CON_HC = ['mg'];
+for (const id of APPS_CON_HC) {
+  test('apps/' + id + ': el núcleo entre los marcadores es idéntico a ra-hc-core.js', () => {
+    const norm = (x) => x.replace(/\r\n/g, '\n').trim();
+    const html = norm(fs.readFileSync(path.join(__dirname, '..', '..', 'apps', id, 'index.html'), 'utf8'));
+    const ini = '/* RA-HC-CORE 1.0.0 INICIO */', fin = '/* RA-HC-CORE 1.0.0 FIN */';
+    assert.strictEqual(html.split(ini).length, 2, 'un solo marcador de inicio');
+    assert.strictEqual(html.split(fin).length, 2, 'un solo marcador de fin');
+    const a = html.indexOf(ini) + ini.length, b = html.indexOf(fin);
+    assert.ok(b > a, 'el fin va después del inicio');
+    assert.strictEqual(norm(html.slice(a, b)), norm(fs.readFileSync(ruta, 'utf8')));
+  });
+}

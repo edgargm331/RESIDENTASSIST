@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.5 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.5.1 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -539,7 +539,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.5</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.5.1</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1372,7 +1372,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.5</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.5.1</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1441,7 +1441,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.5</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.5.1</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1481,8 +1481,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (43 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (43)</button>
+        <h4>Autodiagnóstico determinístico (47 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (47)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1600,7 +1600,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.5", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.5.1", prefix: "ra_v1_" };
       const K = (name) => APP_META.prefix + name;
 
       /* v1.1 · Resident Assist en un solo origen (residentassist.app/apps/<id>/):
@@ -3069,13 +3069,17 @@
          FICHA MULTI-PACIENTE (Px) + ENTREGA DE GUARDIA
       ======================================================= */
       let fichas = [], activeFichaId = null;
+      /* v1.5.1: true solo si la lista de fichas se leyó bien (JSON válido y todos los elementos con id).
+         Si es false, hcPurgar no borra historias "huérfanas": la ficha pudo existir y no leerse. */
+      let fichasLecturaOk = false;
       function loadFichas() {
         try {
           const raw = JSON.parse(localStorage.getItem(KA("fichas")) || "[]");
           const now = Date.now();
-          fichas = Array.isArray(raw) ? raw.filter((f) => !f.expiresAt || f.expiresAt > now) : [];
+          fichasLecturaOk = Array.isArray(raw) && raw.every((f) => f && typeof f === "object" && typeof f.id === "string");
+          fichas = Array.isArray(raw) ? raw.filter((f) => f && typeof f === "object" && (!f.expiresAt || f.expiresAt > now)) : [];
           activeFichaId = localStorage.getItem(KA("active_ficha")) || (fichas[0]?.id || null);
-        } catch { fichas = []; activeFichaId = null; }
+        } catch { fichas = []; activeFichaId = null; fichasLecturaOk = false; }
         updatePxIndicators(); /* chip y KPI del paciente al abrir la app y al restaurar un respaldo */
       }
       function saveFichas() {
@@ -3083,6 +3087,7 @@
           localStorage.setItem(KA("fichas"), JSON.stringify(fichas));
           if (activeFichaId) localStorage.setItem(KA("active_ficha"), activeFichaId);
           else localStorage.removeItem(KA("active_ficha"));
+          fichasLecturaOk = true; /* la lista en memoria ya es la que quedó guardada */
         } catch {}
         updatePxIndicators();
       }
@@ -3189,8 +3194,12 @@
       });
       $("btn-ficha-borrar-todos").addEventListener("click", async () => {
         if (!await appConfirm("Borrar pacientes", "¿Eliminar todas las fichas locales de este turno?")) return;
-        fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
+        borrarTodasFichasLocales(); showToast("Fichas eliminadas.");
       });
+      /* v1.5.1: las historias clínicas se borran junto con las fichas, no al siguiente arranque */
+      function borrarTodasFichasLocales() {
+        fichas = []; activeFichaId = null; saveFichas(); hcPurgar(); renderFichaModal();
+      }
 
       // Entrega de guardia
       $("btn-open-entrega").addEventListener("click", () => {
@@ -3728,7 +3737,8 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       function hcPurgar() {
         try {
           if (localStorage.getItem(HC_KEY) === null) return 0;
-          const r = RAHC.purgarVencidas(hcLeerMapa(), Date.now(), fichas.map((f) => f.id));
+          /* sin lectura confiable de fichas solo se quitan las vencidas por fecha (null = sin revisar huérfanas) */
+          const r = RAHC.purgarVencidas(hcLeerMapa(), Date.now(), fichasLecturaOk ? fichas.map((f) => f.id) : null);
           if (r.purgadas.length) hcEscribirMapa(r.mapa);
           return r.purgadas.length;
         } catch { return 0; }
@@ -3917,7 +3927,8 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         $("modal-hc").classList.add("open");
       }
       function hcCerrar() {
-        if (hcSucio) hcGuardar(true);
+        /* v1.5.1: si no se pudo guardar (cuota), la hoja sigue abierta con el aviso para poder exportar */
+        if (hcSucio && hcDoc && hcFichaId && !hcGuardar(true)) return;
         clearTimeout(hcTimer);
         $("modal-hc").classList.remove("open");
         hcDoc = null; hcFichaId = null; hcSucio = false;
@@ -4016,10 +4027,12 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(doc)));
         return JSON.stringify({ formato: "ra-hc-cifrado", v: 1, iter: RA_BK_ITER, salt: hcB64(salt), iv: hcB64(iv), data: hcB64(ct) });
       }
+      function hcIterValida(n) { return n === RA_BK_ITER || n === RA_BK_ITER_LEGACY; }
       async function hcDescifrar(texto, pass) {
         const env = JSON.parse(texto);
-        if (!env || env.formato !== "ra-hc-cifrado") throw new Error("formato");
-        const key = await deriveAesKey(pass, hcUnB64(env.salt), Number(env.iter) || RA_BK_ITER_LEGACY);
+        if (!env || env.formato !== "ra-hc-cifrado") throw new Error("Archivo no válido");
+        if (!hcIterValida(env.iter)) throw new Error("Archivo no válido"); /* antes de derivar la clave */
+        const key = await deriveAesKey(pass, hcUnB64(env.salt), env.iter);
         const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: hcUnB64(env.iv) }, key, hcUnB64(env.data));
         return JSON.parse(new TextDecoder().decode(pt));
       }
@@ -4030,10 +4043,9 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         if (!pass) return;
         try {
           const out = await hcCifrar(hcDoc, pass);
-          const ini = String(hcDoc.identificacion.iniciales || initialsOf(hcDoc.identificacion.nombre) || "Px").replace(/[^A-Za-z0-9]/g, "") || "Px";
           const a = document.createElement("a");
           a.href = URL.createObjectURL(new Blob([out], { type: "application/octet-stream" }));
-          a.download = "HC-" + ini + "-" + todayISO() + ".ra-hc";
+          a.download = "HC-" + todayISO() + ".ra-hc";
           a.click();
           showToast("Archivo .ra-hc cifrado descargado.");
         } catch { showToast("No se pudo cifrar el archivo."); }
@@ -4055,10 +4067,15 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           const f = fichas.find((x) => x.id === hcFichaId);
           if (f && f.expiresAt) nd.caduca = RAHC.isoLocal(f.expiresAt);
           hcDoc = nd;
-          hcGuardar(true);
+          const guardada = hcGuardar(true);
           hcRender();
-          showToast("Historia clínica importada.");
-        } catch { showToast("Frase incorrecta o archivo dañado."); }
+          if (guardada) showToast("Historia clínica importada.");
+          else {
+            hcSucio = true;
+            hcMensaje("La historia importada está en pantalla, pero no se pudo guardar. Exporta el archivo cifrado (.ra-hc) y libera espacio.", "danger");
+            showToast("No se pudo guardar la historia importada.");
+          }
+        } catch (err) { showToast(err && err.message === "Archivo no válido" ? "Archivo no válido." : "Frase incorrecta o archivo dañado."); }
       });
 
       /* =======================================================
@@ -4103,7 +4120,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       $("btn-end-shift").addEventListener("click", async () => {
         if (!await appConfirm("Fin de guardia (LFPDPPP)", "¿Borrar todo el historial y las fichas de pacientes de este dispositivo?")) return;
         historyItems = []; fichas = []; activeFichaId = null;
-        saveHistoryStore(); saveFichas(); renderHistory();
+        saveHistoryStore(); saveFichas(); hcPurgar(); renderHistory();
         showToast("Fin de guardia: datos locales purgados.");
       });
 
@@ -4209,7 +4226,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 43 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 47 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -4330,7 +4347,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 43 Pruebas Determinísticas Reales
+      // 47 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -4493,6 +4510,79 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
               fichas = sF; activeFichaId = sA;
               if (rawHc === null) localStorage.removeItem(HC_KEY); else localStorage.setItem(HC_KEY, rawHc);
             }
+          }],
+          ["v1.5.1: un guardado fallido (cuota) no cierra la historia ni la descarta; con espacio sí cierra", () => {
+            const rawHc = localStorage.getItem(HC_KEY), sF = fichas, sA = activeFichaId, hadOpen = $("modal-hc").classList.contains("open");
+            const orig = Storage.prototype.setItem;
+            try {
+              fichas = [{ id: "ra-test-q", nombre: "Ana López", expiresAt: Date.now() + 3600000 }];
+              hcAbrir("ra-test-q");
+              hcSucio = true;
+              Storage.prototype.setItem = function () { throw new DOMException("cuota", "QuotaExceededError"); };
+              hcCerrar();
+              const sigue = $("modal-hc").classList.contains("open") && hcDoc !== null && hcFichaId === "ra-test-q" && hcSucio === true;
+              Storage.prototype.setItem = orig;
+              hcCerrar();
+              const cerro = !$("modal-hc").classList.contains("open") && hcDoc === null && !!hcLeerMapa()["ra-test-q"];
+              return sigue && cerro;
+            } finally {
+              Storage.prototype.setItem = orig;
+              clearTimeout(hcTimer);
+              $("modal-hc").classList.toggle("open", hadOpen);
+              hcDoc = null; hcFichaId = null; hcSucio = false; $("hc-form").innerHTML = ""; hcMensaje("", "");
+              fichas = sF; activeFichaId = sA;
+              if (rawHc === null) localStorage.removeItem(HC_KEY); else localStorage.setItem(HC_KEY, rawHc);
+            }
+          }],
+          ["v1.5.1: «Borrar todos» purga las historias clínicas al momento", () => {
+            const rawHc = localStorage.getItem(HC_KEY), rawF = localStorage.getItem(KA("fichas")), rawA = localStorage.getItem(KA("active_ficha"));
+            const sF = fichas, sA = activeFichaId, sOk = fichasLecturaOk, ahora = Date.now();
+            try {
+              fichas = [{ id: "ra-test-d1", nombre: "Prueba", expiresAt: ahora + 3600000 }]; activeFichaId = "ra-test-d1"; fichasLecturaOk = true;
+              localStorage.setItem(HC_KEY, JSON.stringify({ "ra-test-d1": RAHC.nuevo({ app: "mg", fichaId: "ra-test-d1", caducaMs: ahora + 3600000 }) }));
+              const antes = Object.keys(hcLeerMapa()).length;
+              borrarTodasFichasLocales();
+              return antes === 1 && Object.keys(hcLeerMapa()).length === 0 && fichas.length === 0 && activeFichaId === null;
+            } finally {
+              fichas = sF; activeFichaId = sA; fichasLecturaOk = sOk;
+              if (rawHc === null) localStorage.removeItem(HC_KEY); else localStorage.setItem(HC_KEY, rawHc);
+              if (rawF === null) localStorage.removeItem(KA("fichas")); else localStorage.setItem(KA("fichas"), rawF);
+              if (rawA === null) localStorage.removeItem(KA("active_ficha")); else localStorage.setItem(KA("active_ficha"), rawA);
+              renderFichaModal(); updatePxIndicators();
+            }
+          }],
+          ["v1.5.1: con las fichas dañadas no se borran las historias huérfanas (solo las vencidas por fecha)", () => {
+            const rawHc = localStorage.getItem(HC_KEY), rawF = localStorage.getItem(KA("fichas")), rawA = localStorage.getItem(KA("active_ficha"));
+            const sF = fichas, sA = activeFichaId, sOk = fichasLecturaOk, ahora = Date.now();
+            try {
+              const mk = (id, cad) => RAHC.nuevo({ app: "mg", fichaId: id, caducaMs: cad });
+              const poner = () => localStorage.setItem(HC_KEY, JSON.stringify({ "ra-test-h1": mk("ra-test-h1", ahora + 3600000), "ra-test-h2": mk("ra-test-h2", ahora - 5000) }));
+              poner();
+              localStorage.setItem(KA("fichas"), "{dañado");
+              loadFichas();
+              const a = fichasLecturaOk === false, n1 = hcPurgar(), q1 = Object.keys(hcLeerMapa()).join();
+              poner();
+              localStorage.setItem(KA("fichas"), JSON.stringify([null, { id: "x" }]));
+              loadFichas();
+              const b = fichasLecturaOk === false, n2 = hcPurgar(), q2 = Object.keys(hcLeerMapa()).join();
+              poner();
+              localStorage.setItem(KA("fichas"), "[]");
+              loadFichas();
+              const c = fichasLecturaOk === true, n3 = hcPurgar(), q3 = Object.keys(hcLeerMapa()).join();
+              return a && n1 === 1 && q1 === "ra-test-h1" && b && n2 === 1 && q2 === "ra-test-h1" && c && n3 === 2 && q3 === "";
+            } finally {
+              fichas = sF; activeFichaId = sA; fichasLecturaOk = sOk;
+              if (rawHc === null) localStorage.removeItem(HC_KEY); else localStorage.setItem(HC_KEY, rawHc);
+              if (rawF === null) localStorage.removeItem(KA("fichas")); else localStorage.setItem(KA("fichas"), rawF);
+              if (rawA === null) localStorage.removeItem(KA("active_ficha")); else localStorage.setItem(KA("active_ficha"), rawA);
+              updatePxIndicators();
+            }
+          }],
+          ["v1.5.1: el archivo .ra-hc solo acepta iter 600000 o 120000 y lo valida antes de derivar la clave", () => {
+            const src = String(hcDescifrar);
+            return hcIterValida(600000) && hcIterValida(120000) && !hcIterValida(1) && !hcIterValida(0) && !hcIterValida(undefined) &&
+              !hcIterValida(null) && !hcIterValida("600000") && !hcIterValida(100000000) && !hcIterValida(NaN) &&
+              src.indexOf("hcIterValida") > -1 && src.indexOf("hcIterValida") < src.indexOf("deriveAesKey") && src.indexOf("env.iter) ||") === -1;
           }]
         ];
         let ok = 0; const fails = [];

@@ -5,7 +5,7 @@
 | Pieza | Dónde | Versión |
 |---|---|---|
 | Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.6, 14 especialidades activas |
-| MG | `residentassist.app/apps/mg/` | v1.5 (43 pruebas, historia clínica completa NOM-004) |
+| MG | `residentassist.app/apps/mg/` | v1.5.1 (47 pruebas, historia clínica completa NOM-004; guardado, purga y archivo cifrado corregidos) |
 | GyO | `residentassist.app/apps/gyo/` | v1.4 (43 pruebas, sin folio ni «Elabora» hacia la IA) |
 | MI | `residentassist.app/apps/mi/` | v1.4 (45 pruebas, sin folio ni «Elabora» hacia la IA) |
 | Pedi | `residentassist.app/apps/pedi/` | v1.4 (47 pruebas, sin folio ni «Elabora» hacia la IA) |
@@ -104,7 +104,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 43/43 (v1.5, historia clínica NOM-004), Cx 42/42 (v1.5, privacidad hacia la IA), GyO 43/43 (v1.4, privacidad hacia la IA), MI 45/45 (v1.4, privacidad hacia la IA), Pedi 47/47 (v1.4, privacidad hacia la IA), Psiq 42/42 (v1.3, Vision IA con recorte), Urg 49/49 (v1.2, Vision IA con foto), Geri 42/42 (v1.2, Vision IA con recorte), Anest 48/48 (v1.3, Vision IA con recorte), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 47/47 (v1.5.1, historia clínica NOM-004), Cx 42/42 (v1.5, privacidad hacia la IA), GyO 43/43 (v1.4, privacidad hacia la IA), MI 45/45 (v1.4, privacidad hacia la IA), Pedi 47/47 (v1.4, privacidad hacia la IA), Psiq 42/42 (v1.3, Vision IA con recorte), Urg 49/49 (v1.2, Vision IA con foto), Geri 42/42 (v1.2, Vision IA con recorte), Anest 48/48 (v1.3, Vision IA con recorte), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
