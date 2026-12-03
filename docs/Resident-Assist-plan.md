@@ -65,6 +65,14 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
    - **Oftalmo:** tope de acetazolamida en el día 2; dosis inicial de manitol; tope de prednisona en arteritis de células gigantes (60 u 80 mg); antibiótico del Cuadro Básico para conjuntivitis.
    - **Radio:** premedicación IV pediátrica.
    - **ORL, Oftalmo y Radio:** citar la GPC CENETEC que corresponda en cada protocolo.
+9. **Idea en refinamiento: tipografía clásica (diseño del médico en Google Stitch, 3 dic 2026).** El proyecto «Resident Assist Base44» en Stitch del médico propone:
+   - Crimson Pro (serifa editorial) en títulos y encabezados, y Commissioner en texto y controles, sobre la paleta negra y dorada Base44.
+   - Pantallas ya diseñadas: Hub v0.6 y Perfil del Médico, cada una en móvil y en escritorio.
+   - Al implementarla:
+     - Las fuentes se guardan dentro del repo (licencia OFL) y no se cargan de Google Fonts, porque la regla es sin CDN.
+     - El cambio se hace una app por versión.
+     - El código de Stitch sirve solo como referencia visual y se reescribe en HTML y CSS sin dependencias.
+   - Estado: **el médico la sigue refinando; no implementar hasta que lo pida.**
 
 ## Pruebas (1 dic, v0.3)
 
