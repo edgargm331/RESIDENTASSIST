@@ -4,7 +4,7 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.5, 11 especialidades activas |
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.6, 14 especialidades activas |
 | MG | `residentassist.app/apps/mg/` | v1.4 (37 pruebas, sin folio ni «Elabora» hacia la IA) |
 | GyO | `residentassist.app/apps/gyo/` | v1.4 (43 pruebas, sin folio ni «Elabora» hacia la IA) |
 | MI | `residentassist.app/apps/mi/` | v1.4 (45 pruebas, sin folio ni «Elabora» hacia la IA) |
@@ -14,9 +14,12 @@
 | Urg | `apps/urg/` | v1.2 (49 pruebas), Vision IA con recorte y candado de privacidad antes de enviar foto |
 | Anest | `apps/anest/` | v1.3 (48 pruebas), Vision IA con recorte y candado de privacidad; Base44 completo, SOS conservado |
 | Geri | `apps/geri/` | v1.2 (42 pruebas, Vision IA con recorte) |
+| ORL | `apps/orl/` | v1.0 (61 pruebas), derivada de MG; aprobada por escrito por el médico para publicar (3 dic 2026) |
+| Oftalmo | `apps/oftalmo/` | v1.0 (59 pruebas), derivada de MG; aprobada por escrito para publicar (3 dic 2026) |
+| Radio | `apps/radio/` | v1.0 (47 pruebas), derivada de MG; aprobada por escrito para publicar (3 dic 2026) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
-| Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026) |
+| Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare** |
 
 Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST` y `tyoassist`. Siguen en v1.0 y en su `*.workers.dev`; lo vigente vive en `residentassist/apps/`.
 
@@ -56,6 +59,12 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 4. ~~**Anest, segunda parte de la homologación**~~ hecha en v1.2 (2 dic): íconos de línea, marca con `icon.svg`; el SOS se conserva como píldora roja con sirena (decisión del médico).
 5. ~~**390 px del Hub**~~ y ~~**contrastes bajos del Hub (axe)**~~ hechas en Hub v0.5 (2 dic 2026).
 6. ~~**Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas~~ corregido en la plantilla A (MG v1.3, Cx v1.4, GyO, MI y Pedi v1.3): `loadFichas()` llama a `updatePxIndicators()`. Falta revisar el mismo caso en Psiq, Urg, Geri y Anest.
+7. **Confirmar el despliegue del puente v34** en Cloudflare (ORL, Oftalmología y Radiología; hasta entonces la IA de esas 3 apps no tiene su prompt por especialidad).
+8. **Pendientes clínicos del médico (POR PRECISAR):**
+   - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.
+   - **Oftalmo:** tope de acetazolamida en el día 2; dosis inicial de manitol; tope de prednisona en arteritis de células gigantes (60 u 80 mg); antibiótico del Cuadro Básico para conjuntivitis.
+   - **Radio:** premedicación IV pediátrica.
+   - **ORL, Oftalmo y Radio:** citar la GPC CENETEC que corresponda en cada protocolo.
 
 ## Pruebas (1 dic, v0.3)
 

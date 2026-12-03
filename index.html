@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Resident Assist v0.5 · Tema Base44 (residentassist.app)
+       Resident Assist v0.6 · Tema Base44 (residentassist.app)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -320,7 +320,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Plataforma Clínica</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.5 Beta</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.6 Beta</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -355,7 +355,7 @@
       </div>
 
       <div class="stats-row">
-        <div class="stat"><b id="stat-live">11</b><span>Especialidades activas</span></div>
+        <div class="stat"><b id="stat-live">14</b><span>Especialidades activas</span></div>
         <div class="stat"><b>60+</b><span>Escalas determinísticas</span></div>
         <div class="stat"><b id="stat-med-ok">Local</b><span>Datos 100 % privados</span></div>
       </div>
@@ -366,7 +366,7 @@
         <h3>Especialidades y servicios</h3>
         <div class="pills" id="filter-pills" role="tablist">
           <button type="button" class="pill active" data-filter="all">Todas</button>
-          <button type="button" class="pill" data-filter="live" id="pill-live">Activas (11)</button>
+          <button type="button" class="pill" data-filter="live" id="pill-live">Activas (14)</button>
           <button type="button" class="pill" data-filter="troncal">Troncales Próximas</button>
           <button type="button" class="pill" data-filter="spec">Otras Especialidades</button>
         </div>
@@ -396,7 +396,7 @@
 
   <footer>
     <div class="foot-card">
-      <strong>Resident Assist · residentassist.app</strong> (Versión Preliminar v0.5)<br/>
+      <strong>Resident Assist · residentassist.app</strong> (Versión Preliminar v0.6)<br/>
       Herramienta de apoyo clínico para residentes y médicos. No sustituye el juicio clínico ni los protocolos institucionales.<br/>
       Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en tu dispositivo.
     </div>
@@ -622,6 +622,45 @@
           keywords: ["ritmo", "planificador", "rutina", "escenas", "casa inteligente", "home assistant", "webhook", "checklist"]
         },
         {
+          id: "orl",
+          name: "Otorrinolaringología",
+          appName: "ORL Assist",
+          version: "v1.0",
+          status: "live",
+          group: "spec",
+          href: "./apps/orl/",
+          icon: "./apps/orl/icon.svg",
+          desc: "Guardia de ORL: HINTS en vértigo agudo, hipoacusia súbita, epistaxis, parálisis de Bell (House-Brackmann), Centor/McIsaac, absceso periamigdalino y audiometría rápida.",
+          tags: ["HINTS · Vértigo", "Epistaxis", "Bell · House-Brackmann", "61 pruebas"],
+          keywords: ["orl", "otorrinolaringologia", "otorrino", "hints", "vertigo", "epistaxis", "hipoacusia", "bell", "house-brackmann", "centor", "absceso periamigdalino", "audiometria", "oido", "nariz", "garganta"]
+        },
+        {
+          id: "oftalmo",
+          name: "Oftalmología",
+          appName: "Oftalmo Assist",
+          version: "v1.0",
+          status: "live",
+          group: "spec",
+          href: "./apps/oftalmo/",
+          icon: "./apps/oftalmo/icon.svg",
+          desc: "Urgencias oculares: agudeza visual, ojo rojo con banderas rojas, glaucoma agudo, Ocular Trauma Score, quemadura química, conjuntivitis, pérdida visual súbita y arteritis de células gigantes.",
+          tags: ["Glaucoma agudo", "OTS · Trauma", "Ojo rojo", "59 pruebas"],
+          keywords: ["oftalmologia", "oftalmo", "ojo", "glaucoma", "conjuntivitis", "trauma ocular", "ots", "quemadura quimica", "ojo rojo", "arteritis", "agudeza visual", "perdida visual"]
+        },
+        {
+          id: "radio",
+          name: "Radiología e Imagen",
+          appName: "Radio Assist",
+          version: "v1.0",
+          status: "live",
+          group: "spec",
+          href: "./apps/radio/",
+          icon: "./apps/radio/icon.svg",
+          desc: "Imagen e informes: BI-RADS, TI-RADS, Lung-RADS, PI-RADS, LI-RADS, O-RADS, Bosniak, Fleischner, contraste yodado y gadolinio, premedicación, embarazo y radiación, y lectura orientativa con Vision IA.",
+          tags: ["BI-RADS · TI-RADS", "Lung-RADS · PI-RADS", "Contraste · Premedicación", "47 pruebas"],
+          keywords: ["radiologia", "radio", "imagen", "imagenologia", "birads", "tirads", "lung-rads", "pirads", "lirads", "orads", "bosniak", "fleischner", "contraste", "gadolinio", "premedicacion", "rx"]
+        },
+        {
           id: "uci",
           name: "Medicina Crítica (UCI)",
           appName: "UCI Assist",
@@ -633,15 +672,15 @@
           keywords: ["uci", "terapia intensiva", "ventilacion", "apache", "rass"]
         },
         {
-          id: "oftalmo",
-          name: "Oftalmología & ORL & Derma",
-          appName: "Especialidades de Consulta",
+          id: "derma",
+          name: "Dermatología",
+          appName: "Derma Assist",
           version: "Roadmap",
           status: "soon",
           group: "spec",
-          desc: "Módulos futuros enchufables para Oftalmología (OTS/glaucoma), ORL (HINTS/epistaxis), Dermatología (FTU/PASI/SCORTEN) e Imagenología (RADS).",
-          tags: ["Oftalmo · ORL", "Derma · Radio", "Fase 2"],
-          keywords: ["oftalmologia", "orl", "dermatologia", "imagenologia", "radiologia", "birads"]
+          desc: "Módulo futuro de Dermatología: regla de la palma y unidades de la punta del dedo (FTU), PASI y SCORTEN.",
+          tags: ["FTU", "PASI", "SCORTEN", "Fase 2"],
+          keywords: ["dermatologia", "derma", "piel", "ftu", "pasi", "scorten", "psoriasis"]
         }
       ];
 
