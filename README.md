@@ -11,7 +11,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.4    (37 pruebas)
+    ├── mg/    MG Assist v1.5    (43 pruebas)
     ├── cx/    Cx Assist v1.5    (42 pruebas)
     ├── gyo/   GyO Assist v1.4   (43 pruebas)
     ├── mi/    MI Assist v1.4    (45 pruebas)
