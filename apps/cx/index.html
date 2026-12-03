@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Cx Assist v1.2 · Tema "Base44" (Núcleo Resident Assist)
+       Cx Assist v1.3 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -394,6 +394,12 @@
     .rol-d { min-height: 44px; padding: 5px 2px; border-radius: 10px; border: 1px solid transparent; background: var(--inset); text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
     .rol-d.con { background: color-mix(in srgb, var(--inset) 80%, var(--gold) 20%); border-color: var(--gold-line); font-weight: 700; }
     .rol-d.hoy { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); color: var(--gold-text); }
+    /* Vision IA: hoja de recorte y privacidad */
+    #modal-vision-crop .modal { max-width: 480px; }
+    .crop-wrap { position: relative; width: 100%; max-width: 420px; margin: 10px auto 0; border-radius: 14px; overflow: hidden; background: #000; touch-action: none; }
+    .crop-wrap canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+    .vision-warn { font-size: 13px; line-height: 1.5; color: var(--text); background: var(--danger-bg); border: 1px solid var(--danger-line); border-radius: 14px; padding: 12px 14px; margin-top: 12px; }
+    .crop-reset-row { display: flex; justify-content: center; margin-top: 8px; }
     .file-drop { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 14px; border-radius: 16px; border: 1.5px dashed var(--gold-line); background: var(--gold-soft); cursor: pointer; }
     .file-drop input[type="file"] { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
 
@@ -505,7 +511,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Guardia Cirugía General</span>
-        <h1>Cx Assist <span class="spec-pill">CX · v1.2</span></h1>
+        <h1>Cx Assist <span class="spec-pill">CX · v1.3</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1372,7 +1378,7 @@
 
           <div class="card" data-mod="ia-vision">
             <div class="card-head"><h3><svg class="ic gold"><use href="#i-camera"/></svg>Vision IA (Labs / Rx Abdomen / TC)</h3><span class="tag tag-gold">CANDADOS JS</span></div>
-            <p class="cfg-help">Recorta nombre, expediente o CURP <strong>antes</strong> de subir la foto. Distingue aire libre subdiafragmático/neumatosis de gas intraluminal fisiológico.</p>
+            <p class="cfg-help">La foto no debe incluir nombre, expediente, CURP, NSS, fecha de nacimiento, teléfono, código de barras o QR. Al elegirla podrás recortarla; se envía solo el recorte, sin EXIF/GPS. Distingue aire libre subdiafragmático/neumatosis de gas intraluminal fisiológico.</p>
             <label class="field">Tipo de estudio
               <span class="select-wrap"><select id="vision-mode"><option value="lab">Hoja de laboratorios (OCR → alertas)</option><option value="rx_abd">Rx de abdomen / tórax en pie (niveles, aire libre)</option><option value="tc_abd">Corte de TC abdominal (descripción orientativa)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span>
             </label>
@@ -1386,7 +1392,7 @@
               <label class="check-pill danger-pill"><input type="checkbox" id="vision-pii-confirm" /> Confirmo foto sin datos personales</label>
             </div>
             <div class="btn-duo">
-              <button type="button" class="btn btn-primary" id="btn-vision-run">Analizar con IA</button>
+              <button type="button" class="btn btn-primary" id="btn-vision-run" disabled="disabled">Analizar con IA</button>
               <button type="button" class="btn btn-secondary" id="btn-vision-note">Copiar resumen limpio</button>
             </div>
             <div id="vision-alerts"></div>
@@ -1440,7 +1446,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Cx Assist v1.2</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Cx Assist v1.3</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico quirúrgico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1505,7 +1511,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.2</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.3</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1545,8 +1551,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (39 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (39)</button>
+        <h4>Autodiagnóstico determinístico (40 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (40)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1590,6 +1596,21 @@
     </div>
   </div>
 
+  <!-- MODAL VISION IA: RECORTE Y PRIVACIDAD ANTES DE ANALIZAR (cero alert/confirm nativo) -->
+  <div class="modal-backdrop" id="modal-vision-crop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="vision-crop-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head"><h3 id="vision-crop-title"><svg class="ic gold"><use href="#i-shield"/></svg> Recorta la foto</h3><button type="button" class="icon-round" id="btn-vision-crop-x" aria-label="Cancelar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="vision-warn"><strong>Antes de enviar:</strong> la foto no debe mostrar nombre, expediente, CURP, NSS, fecha de nacimiento, teléfono ni código de barras o QR. Recorta solo la zona que necesitas.</div>
+      <div class="crop-wrap"><canvas id="vision-crop-canvas" aria-label="Recuadro de recorte"></canvas></div>
+      <div class="crop-reset-row"><button type="button" class="btn btn-secondary btn-sm" id="btn-vision-crop-reset"><svg class="ic"><use href="#i-refresh"/></svg>Reiniciar recorte</button></div>
+      <div class="btn-duo" style="margin-top:14px">
+        <button type="button" class="btn btn-secondary" id="btn-vision-crop-cancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-vision-crop-ok">Usar recorte</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL CONFIRMACIÓN PROPIO -->
   <div class="modal-backdrop" id="modal-confirm">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
@@ -1611,7 +1632,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → CX ASSIST)
       ======================================================= */
-      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.2", prefix: "ra_v1_" };
+      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.3", prefix: "ra_v1_" };
       const K = (name) => APP_META.prefix + name;
 
       /* v1.1 · Resident Assist en un solo origen (residentassist.app/apps/<id>/):
@@ -2853,7 +2874,116 @@
       $("btn-lab-note").addEventListener("click", () => { if (lastLabsText) appendToNota(lastLabsText); else showToast("Captura laboratorios primero."); });
 
       // Vision IA quirúrgica con banderas booleanas estrictas
-      let visionImgBase64 = "", visionImgMime = "image/jpeg", visionCleanNote = "";
+      let visionCleanNote = "";
+      /* la foto vive solo en memoria (imagen + recuadro); nunca en localStorage/historial */
+      let visionCropImg = null, visionCropRect = null, visionPending = null, visionDraw = null, visionDrag = null;
+      const VISION_MAX_SIDE = 1600, VISION_MAX_B64 = 7 * 1024 * 1024;
+      /* Pura: acota el lado mayor sin deformar */
+      function capLongSide(w, h, maxSide) {
+        w = Math.max(1, Math.round(Number(w) || 1)); h = Math.max(1, Math.round(Number(h) || 1));
+        maxSide = Math.max(1, Number(maxSide) || VISION_MAX_SIDE);
+        if (w <= maxSide && h <= maxSide) return { w, h };
+        return w >= h ? { w: maxSide, h: Math.max(1, Math.round(h * (maxSide / w))) } : { w: Math.max(1, Math.round(w * (maxSide / h))), h: maxSide };
+      }
+      /* Pura: contrato inlineData hacia el puente; mimeType siempre image/jpeg, solo base64 sin prefijo */
+      function buildVisionInline(dataUrlOrB64) {
+        const s = String(dataUrlOrB64 || "");
+        const m = s.match(/^data:[^;]+;base64,(.*)$/i);
+        return { inlineData: { mimeType: "image/jpeg", data: m ? m[1] : s } };
+      }
+      function cropToJpegUrl(img, rect, maxSide, q) {
+        const sw = Math.max(1, Math.round(rect.w)), sh = Math.max(1, Math.round(rect.h));
+        const d = capLongSide(sw, sh, maxSide);
+        const c = document.createElement("canvas"); c.width = d.w; c.height = d.h;
+        c.getContext("2d").drawImage(img, Math.max(0, Math.round(rect.x)), Math.max(0, Math.round(rect.y)), sw, sh, 0, 0, d.w, d.h);
+        const url = c.toDataURL("image/jpeg", q);
+        c.width = 0; c.height = 0;
+        return url;
+      }
+      /* Recorta, reduce a <= 1600 px y exporta JPEG (quita EXIF/GPS); baja calidad/tamaño si excede el tope */
+      function reencodeCropToJpeg(img, rect) {
+        const steps = [[VISION_MAX_SIDE, 0.85], [1280, 0.8], [1024, 0.72], [800, 0.6]];
+        let url = "";
+        for (let i = 0; i < steps.length; i++) {
+          url = cropToJpegUrl(img, rect, steps[i][0], steps[i][1]);
+          if (url.length <= VISION_MAX_B64) break;
+        }
+        return url;
+      }
+      function updateVisionRunGate() {
+        $("btn-vision-run").disabled = !(visionCropImg && visionCropRect && $("vision-pii-confirm").checked);
+      }
+      /* Limpia imagen, recuadro, lienzos, vista previa y desmarca el candado */
+      function clearVisionImage() {
+        visionCropImg = null; visionCropRect = null; visionPending = null; visionDraw = null; visionDrag = null;
+        $("vision-pii-confirm").checked = false;
+        $("vision-preview").removeAttribute("src");
+        $("vision-preview-wrap").classList.add("hidden");
+        const cv = $("vision-crop-canvas"); cv.width = 0; cv.height = 0;
+        $("vision-file").value = "";
+        updateVisionRunGate();
+      }
+      function closeVisionCropSheet() { $("modal-vision-crop").classList.remove("open"); }
+      function cancelVisionCrop() { closeVisionCropSheet(); clearVisionImage(); }
+      function drawVisionCrop() {
+        const cv = $("vision-crop-canvas"), r = visionDraw;
+        if (!visionPending || !r || !cv.width) return;
+        const ctx = cv.getContext("2d");
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(visionPending, 0, 0, cv.width, cv.height);
+        ctx.fillStyle = "rgba(0,0,0,0.55)";
+        ctx.fillRect(0, 0, cv.width, r.y);
+        ctx.fillRect(0, r.y + r.h, cv.width, cv.height - r.y - r.h);
+        ctx.fillRect(0, r.y, r.x, r.h);
+        ctx.fillRect(r.x + r.w, r.y, cv.width - r.x - r.w, r.h);
+        const gold = getComputedStyle(document.body).getPropertyValue("--gold").trim() || "#d6a540";
+        ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.strokeRect(r.x, r.y, r.w, r.h);
+        ctx.fillStyle = gold;
+        [[r.x, r.y], [r.x + r.w, r.y], [r.x, r.y + r.h], [r.x + r.w, r.y + r.h]].forEach((c) => ctx.fillRect(c[0] - 6, c[1] - 6, 12, 12));
+      }
+      function resetCropRect() {
+        const cv = $("vision-crop-canvas"); if (!cv.width) return;
+        const m = Math.round(Math.min(cv.width, cv.height) * 0.08);
+        visionDraw = { x: m, y: m, w: cv.width - 2 * m, h: cv.height - 2 * m };
+        drawVisionCrop();
+      }
+      function clampCropRect(r, W, H) {
+        const min = Math.max(24, Math.min(W, H) * 0.12);
+        r.w = Math.max(min, Math.min(r.w, W)); r.h = Math.max(min, Math.min(r.h, H));
+        r.x = Math.max(0, Math.min(r.x, W - r.w)); r.y = Math.max(0, Math.min(r.y, H - r.h));
+        return r;
+      }
+      function cropPointerPos(e, cv) {
+        const b = cv.getBoundingClientRect();
+        return { x: (e.clientX - b.left) * (cv.width / b.width), y: (e.clientY - b.top) * (cv.height / b.height) };
+      }
+      function cropHit(p, r) {
+        const tol = Math.max(18, r.w * 0.08);
+        const cs = { nw: [r.x, r.y], ne: [r.x + r.w, r.y], sw: [r.x, r.y + r.h], se: [r.x + r.w, r.y + r.h] };
+        for (const k of Object.keys(cs)) if (Math.abs(p.x - cs[k][0]) <= tol && Math.abs(p.y - cs[k][1]) <= tol) return k;
+        return (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) ? "move" : null;
+      }
+      function cropPointerDown(e) {
+        const cv = $("vision-crop-canvas"); if (!visionDraw) return;
+        e.preventDefault();
+        const p = cropPointerPos(e, cv), hd = cropHit(p, visionDraw);
+        if (!hd) return;
+        visionDrag = { hd, p0: p, r0: { ...visionDraw } };
+        try { cv.setPointerCapture(e.pointerId); } catch {}
+      }
+      function cropPointerMove(e) {
+        if (!visionDrag) return;
+        e.preventDefault();
+        const cv = $("vision-crop-canvas"), p = cropPointerPos(e, cv), dx = p.x - visionDrag.p0.x, dy = p.y - visionDrag.p0.y, r0 = visionDrag.r0, r = { ...r0 };
+        if (visionDrag.hd === "move") { r.x = r0.x + dx; r.y = r0.y + dy; }
+        else if (visionDrag.hd === "nw") { r.x = r0.x + dx; r.y = r0.y + dy; r.w = r0.w - dx; r.h = r0.h - dy; }
+        else if (visionDrag.hd === "ne") { r.y = r0.y + dy; r.w = r0.w + dx; r.h = r0.h - dy; }
+        else if (visionDrag.hd === "sw") { r.x = r0.x + dx; r.w = r0.w - dx; r.h = r0.h + dy; }
+        else if (visionDrag.hd === "se") { r.w = r0.w + dx; r.h = r0.h + dy; }
+        visionDraw = clampCropRect(r, cv.width, cv.height);
+        drawVisionCrop();
+      }
+      function cropPointerUp() { visionDrag = null; }
       function detectSurgicalFreeAir(parsed) {
         if (typeof parsed?.banderas?.neumoperitoneo_o_neumatosis === "boolean") return parsed.banderas.neumoperitoneo_o_neumatosis;
         const txt = String(parsed?.hallazgos || "");
@@ -2863,17 +2993,47 @@
       }
       $("vision-file").addEventListener("change", (e) => {
         const file = e.target.files?.[0]; if (!file) return;
-        visionImgMime = file.type || "image/jpeg";
-        const r = new FileReader();
-        r.onload = () => {
-          const dataUrl = String(r.result || "");
-          visionImgBase64 = dataUrl.split(",")[1] || "";
-          $("vision-preview").src = dataUrl; $("vision-preview-wrap").classList.remove("hidden");
+        clearVisionImage(); /* foto nueva: se descarta la anterior y se desmarca el candado */
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          visionPending = img;
+          const cv = $("vision-crop-canvas");
+          const d = capLongSide(img.naturalWidth || img.width, img.naturalHeight || img.height, 640);
+          cv.width = d.w; cv.height = d.h;
+          resetCropRect();
+          $("modal-vision-crop").classList.add("open");
         };
-        r.readAsDataURL(file);
+        img.onerror = () => { URL.revokeObjectURL(url); clearVisionImage(); showToast("No se pudo leer la imagen."); };
+        img.src = url;
       });
+      (() => {
+        const cv = $("vision-crop-canvas");
+        cv.addEventListener("pointerdown", cropPointerDown);
+        cv.addEventListener("pointermove", cropPointerMove);
+        cv.addEventListener("pointerup", cropPointerUp);
+        cv.addEventListener("pointercancel", cropPointerUp);
+      })();
+      $("btn-vision-crop-reset").addEventListener("click", resetCropRect);
+      $("btn-vision-crop-x").addEventListener("click", cancelVisionCrop);
+      $("btn-vision-crop-cancel").addEventListener("click", cancelVisionCrop);
+      $("btn-vision-crop-ok").addEventListener("click", () => {
+        if (!visionPending || !visionDraw) return;
+        const cv = $("vision-crop-canvas"), sx = (visionPending.naturalWidth || visionPending.width) / cv.width, sy = (visionPending.naturalHeight || visionPending.height) / cv.height;
+        visionCropImg = visionPending;
+        visionCropRect = { x: visionDraw.x * sx, y: visionDraw.y * sy, w: visionDraw.w * sx, h: visionDraw.h * sy };
+        visionPending = null; visionDraw = null; visionDrag = null;
+        cv.width = 0; cv.height = 0;
+        $("vision-preview").src = cropToJpegUrl(visionCropImg, visionCropRect, 320, 0.7); /* vista previa del recorte, solo en memoria */
+        $("vision-preview-wrap").classList.remove("hidden");
+        $("vision-pii-confirm").checked = false;
+        closeVisionCropSheet();
+        updateVisionRunGate();
+      });
+      $("vision-pii-confirm").addEventListener("change", updateVisionRunGate);
       $("btn-vision-run").addEventListener("click", async () => {
-        if (!visionImgBase64) { showToast("Selecciona una imagen primero."); return; }
+        if (!visionCropImg || !visionCropRect) { showToast("Selecciona una imagen primero."); return; }
         if (!$("vision-pii-confirm").checked) { showToast("Confirma foto sin datos personales (LFPDPPP)."); return; }
         const mode = $("vision-mode").value;
         const prompt = mode === "lab"
@@ -2883,7 +3043,7 @@
         try {
           const raw = await callAiBridge({
             task: mode === "lab" ? "imagen" : "radiografia",
-            contents: [{ role: "user", parts: [{ text: prompt }, { inlineData: { mimeType: visionImgMime, data: visionImgBase64 } }] }]
+            contents: [{ role: "user", parts: [{ text: prompt }, buildVisionInline(reencodeCropToJpeg(visionCropImg, visionCropRect))] }]
           });
           const cleaned = raw.replace(/```json|```/g, "").trim();
           let parsed = null; try { parsed = JSON.parse(cleaned); } catch {}
@@ -2895,7 +3055,7 @@
             $("vision-output").textContent = visionCleanNote + "\n\n(Orientativo; requiere validación directa del cirujano tratante.)";
           } else { visionCleanNote = raw; $("vision-output").textContent = raw; }
         } catch (e) { showToast("Error Vision IA: " + e.message); }
-        finally { $("btn-vision-run").disabled = false; }
+        finally { clearVisionImage(); } /* la foto no se conserva: se limpia y se desmarca el candado tras cada envío */
       });
       $("btn-vision-note").addEventListener("click", () => { if (visionCleanNote) appendToNota(visionCleanNote); else showToast("Analiza una imagen primero."); });
 
@@ -3160,7 +3320,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 39 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 40 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3272,7 +3432,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 39 Pruebas Determinísticas Quirúrgicas
+      // 40 Pruebas Determinísticas Quirúrgicas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal CG adulto 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -3313,7 +3473,12 @@
           ["Vision SÍ alerta neumoperitoneo libre", () => detectSurgicalFreeAir({ hallazgos: "Aire libre subdiafragmático", banderas: { neumoperitoneo_o_neumatosis: true } }) === true],
           ["Iniciales LFPDPPP seguras", () => initialsOf("Carlos Ramírez Soto") === "CRS"],
           ["v1.1: datos clínicos con prefijo propio y respaldo sin pisar otras apps", () => KA("fichas") === "ra_v1_cx_fichas" && raIsShared("ra_v1_med_cedula") && raIsShared("ra_v1_rol") && raIsShared("ra_v1_proxy_url") && !raIsShared("ra_v1_fichas") && !raIsShared("ra_v1_zz_fichas") && raBackupTarget("ra_v1_fichas", APP_META.id) === KA("fichas") && raBackupTarget("ra_v1_fichas", "otra-assist") === null && raBackupTarget("ra_v1_zz_history", APP_META.id) === null && raBackupTarget("ra_v1_med_nombre", "otra-assist") === "ra_v1_med_nombre" && RA_BK_ITER === 600000],
-          ["v1.1: puente v31/v32 (candidates) y rol compartido con Psiq", () => raBridgeText({ candidates: [{ content: { parts: [{ text: "ok" }] } }] }) === "ok" && raBridgeText({ ok: true, text: "t" }) === "t" && raBridgeText({}) === "" && raRolRead({ pattern: 5, anchor: "2026-12-01" }).cada === 5 && raRolRead({ pattern: 5, anchor: "2026-12-01" }).inicio === "2026-12-01" && raRolMerge({ turno: "N" }, { cada: 3, inicio: "2026-12-02" }).anchor === "2026-12-02" && raRolMerge({ turno: "N" }, { cada: 3, inicio: "2026-12-02" }).pattern === 3 && raRolMerge({ turno: "N" }, { cada: 3, inicio: "2026-12-02" }).turno === "N"]
+          ["v1.1: puente v31/v32 (candidates) y rol compartido con Psiq", () => raBridgeText({ candidates: [{ content: { parts: [{ text: "ok" }] } }] }) === "ok" && raBridgeText({ ok: true, text: "t" }) === "t" && raBridgeText({}) === "" && raRolRead({ pattern: 5, anchor: "2026-12-01" }).cada === 5 && raRolRead({ pattern: 5, anchor: "2026-12-01" }).inicio === "2026-12-01" && raRolMerge({ turno: "N" }, { cada: 3, inicio: "2026-12-02" }).anchor === "2026-12-02" && raRolMerge({ turno: "N" }, { cada: 3, inicio: "2026-12-02" }).pattern === 3 && raRolMerge({ turno: "N" }, { cada: 3, inicio: "2026-12-02" }).turno === "N"],
+          ["v1.3: Vision IA re-codifica a JPEG (lado <= 1600 px) y mimeType siempre image/jpeg", () => {
+            const a = capLongSide(3200, 2400, 1600), b = capLongSide(640, 480, 1600), c = document.createElement("canvas"); c.width = 40; c.height = 30;
+            const url = reencodeCropToJpeg(c, { x: 0, y: 0, w: 40, h: 30 }), inl = buildVisionInline("data:image/png;base64,QUJD").inlineData;
+            return a.w === 1600 && a.h === 1200 && b.w === 640 && b.h === 480 && /^data:image\/jpeg;base64,/.test(url) && inl.mimeType === "image/jpeg" && inl.data === "QUJD" && buildVisionInline("QUJD").inlineData.data === "QUJD";
+          }]
         ];
         let ok = 0; const fails = [];
         tests.forEach(([name, fn]) => { try { if (fn()) ok++; else fails.push(name); } catch (e) { fails.push(name + " (" + e.message + ")"); } });
