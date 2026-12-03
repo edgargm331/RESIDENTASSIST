@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Resident Assist v0.4 · Tema Base44 (residentassist.app)
+       Resident Assist v0.5 · Tema Base44 (residentassist.app)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -129,9 +129,15 @@
     .brand-mark { width: 40px; height: 40px; border-radius: 11px; flex: none; box-shadow: 0 0 0 1px rgba(214,165,64,0.25), 0 6px 16px rgba(0,0,0,0.3); }
     .brand-copy { min-width: 0; }
     .domain-lbl { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .app-header h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .ver-pill { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); }
+    .app-header h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .ver-pill { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); flex: none; white-space: nowrap; }
     .header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+    @media (max-width: 420px) {
+      .ver-pill { font-size: 9px; padding: 2px 6px; }
+      .hbtn#btn-settings span { display: none; }
+      .hbtn#btn-settings { padding: 0; width: 40px; }
+    }
     .hbtn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2);
@@ -207,7 +213,8 @@
     }
     .spec-card.is-live { border-color: var(--line-2); }
     .spec-card.is-live:hover { border-color: var(--gold-line); box-shadow: var(--shadow); transform: translateY(-1px); }
-    .spec-card.is-soon { opacity: 0.78; background: var(--bg-alt); }
+    .spec-card.is-soon { opacity: 0.78; background: var(--bg-alt); --muted: #a8a29a; }
+    body:not(.dark) .spec-card.is-soon { --muted: #453e34; --warn-ink: #603a00; }
     .sc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .sc-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .sc-ico {
@@ -313,7 +320,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Plataforma Clínica</span>
-          <h1>Resident Assist <span class="ver-pill">v0.4 Beta</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.5 Beta</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -389,7 +396,7 @@
 
   <footer>
     <div class="foot-card">
-      <strong>Resident Assist · residentassist.app</strong> (Versión Preliminar v0.4)<br/>
+      <strong>Resident Assist · residentassist.app</strong> (Versión Preliminar v0.5)<br/>
       Herramienta de apoyo clínico para residentes y médicos. No sustituye el juicio clínico ni los protocolos institucionales.<br/>
       Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en tu dispositivo.
     </div>
@@ -478,9 +485,8 @@
           version: "v65",
           status: "live",
           group: "live",
-          href: "https://tyoassistx.edgargm331.workers.dev/",
+          href: "./apps/tyo/",
           icon: "./img/tyo.svg",
-          external: true,
           desc: "Guardia ortopédica completa: compartimental, cadera adulto mayor, infección ósea, Ottawa, cervical, supracondílea, luxaciones, TAD, MESS, Caprini, Gustilo y recetas PDF.",
           tags: ["Fractura expuesta", "Compartimental", "TAD · MESS", "80 pruebas"],
           keywords: ["traumatologia", "ortopedia", "gustilo", "tad", "mess", "ottawa", "compartimental", "cadera", "supracondilea", "luxacion", "cervical", "caprini", "fractura"]
@@ -714,7 +720,7 @@
             '<p class="sc-desc">' + escapeHtml(s.desc) + '</p>' +
             '<div class="sc-tags">' + s.tags.map((t) => '<span class="mini-tag">' + escapeHtml(t) + '</span>').join("") + '</div>' +
             '<div class="sc-foot">' +
-              (live ? (s.external ? '<span class="badge warn" title="Todavía en su propia dirección: aún no comparte perfil, puente ni rol con las demás">Activa · dirección propia</span>' : '<span class="badge ok">Activa · Offline</span>') : '<span class="badge warn">En roadmap</span>') +
+              (live ? '<span class="badge ok">Activa · Offline</span>' : '<span class="badge warn">En roadmap</span>') +
               actionHtml +
             '</div>' +
           '</article>';

@@ -4,7 +4,7 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.4, 11 especialidades activas |
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.5, 11 especialidades activas |
 | MG, GyO, MI, Pedi | `residentassist.app/apps/<id>/` | v1.1 (34, 40, 42 y 44 pruebas) |
 | Cx | `apps/cx/` | v1.2 (39 pruebas) |
 | Psiq | `apps/psiq/` | v1.2 (41 pruebas) |
@@ -12,7 +12,7 @@
 | Anest | `apps/anest/` | v1.2 (47 pruebas), Base44 completo: encabezado y barra iguales a Cx; SOS conservado |
 | Geri | `apps/geri/` | v1.1 (41 pruebas) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
-| TyO | `apps/tyo/` (copia de la v65, lista para la mudanza) · el Hub sigue abriendo `tyoassistx.edgargm331.workers.dev` | v65 |
+| TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
 | Puente | repo `tyoassist-v29` | **v33 en `main`** (commit ae09d06); falta confirmar «Success» en Cloudflare → Deployments |
 
 Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST` y `tyoassist`. Siguen en v1.0 y en su `*.workers.dev`; lo vigente vive en `residentassist/apps/`.
@@ -48,17 +48,11 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 ## Pendientes
 
 1. **Publicar el puente v33** en `tyoassist-v29`, para que la IA de Urg funcione y Geri tenga su prompt.
-2. **Mudar TyO:**
-   1. Respaldo cifrado en `tyoassistx`.
-   2. Recuperarlo en `residentassist.app/apps/tyo/`.
-   3. Revisar que estén perfil, receta, rol y pacientes.
-   4. Cambiar la tarjeta del Hub a `./apps/tyo/`.
+2. ~~**Mudar TyO**~~ hecha (2 dic 2026): respaldo recuperado en `residentassist.app/apps/tyo/`, perfil/receta/rol/pacientes revisados por el médico, tarjeta del Hub en `./apps/tyo/`.
 3. **Cx, resto del índice de choque:** un IC ≥ 1.0 todavía sube a clase III y uno ≥ 0.9 a clase II. Solo se aprobó quitarlo de la clase IV; si la tabla de signos debe mandar en todas las clases, es decisión del médico.
 4. ~~**Anest, segunda parte de la homologación**~~ hecha en v1.2 (2 dic): íconos de línea, marca con `icon.svg`; el SOS se conserva como píldora roja con sirena (decisión del médico).
-5. **Ya venían así:**
-   - Con 390 px, la etiqueta de versión del Hub se encima con el botón de tema.
-   - El chip de paciente de las apps v1.x no se actualiza al abrirlas.
-   - El Hub tiene contrastes bajos según axe.
+5. ~~**390 px del Hub**~~ y ~~**contrastes bajos del Hub (axe)**~~ hechas en Hub v0.5 (2 dic 2026).
+6. **Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas (vive en cada app, no en el Hub).
 
 ## Pruebas (1 dic, v0.3)
 

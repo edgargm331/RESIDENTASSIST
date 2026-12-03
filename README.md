@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.3
+# Resident Assist (`residentassist.app`) — v0.5
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -21,10 +21,10 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── anest/ Anest Assist v1.2 (47 pruebas, tema Base44)
     ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
     ├── geri/  Geri Assist v1.1  (41 pruebas)
-    └── tyo/   TyO Assist v65    (80 pruebas; lista para la mudanza)
+    └── tyo/   TyO Assist v65    (80 pruebas)
 ```
 
-TyO ya está copiada en `apps/tyo/`, pero el Hub la sigue abriendo en `tyoassistx.edgargm331.workers.dev` (etiqueta «dirección propia») hasta que pases tus datos con el respaldo cifrado. Después se cambia la tarjeta a `./apps/tyo/`.
+TyO ya vive en `apps/tyo/` y el Hub abre su tarjeta ahí (`./apps/tyo/`); sus datos se migraron el 2 dic 2026. `tyoassistx.edgargm331.workers.dev` se conserva solo como respaldo propio del médico.
 
 **El puente de IA no vive aquí.** Es el Worker del repo `tyoassist-v29` (puente v32 multipack). Este repo nunca lleva `worker.js`, `wrangler.toml`, `index.js` del puente ni `package.json`.
 
@@ -39,7 +39,7 @@ Todas las apps de `apps/` comparten origen, así que comparten lo que es del mé
 - Los pacientes no se comparten entre apps porque cada una guarda campos distintos (GyO: SDG, FUM, G-P-C-A; Pedi: edad en meses o años).
 - El rol cíclico (cada N días desde una fecha) se comparte entre todas: cada app escribe `cada`/`inicio` y además sus propios nombres (`pattern`/`anchor`, `freq`/`start`). Anest marca su rol día por día (G/P/Q) y lo guarda aparte; TyO usa su propio rol (`tyo_rol_v60`).
 - Fuera de `apps/` (por ejemplo en `*.workers.dev`), cada app v1.1 copia una sola vez sus datos v1.0 a sus claves propias.
-- TyO conserva sus claves `tyo_` para siempre. El Hub ya escribe el perfil y el puente también en `tyo_*`, para cuando TyO se mude aquí.
+- TyO conserva sus claves `tyo_` para siempre. El Hub escribe el perfil y el puente también en `tyo_*`.
 
 ## Respaldo cifrado
 
@@ -65,8 +65,6 @@ GitHub Pages ya está activo con `residentassist.app`. Para actualizar:
 4. En `index.html` del Hub, en `SPECIALTIES`, pon `status: "live"` y `href: "./apps/<id>/"`.
 5. Cambiar de dirección no lleva los datos: primero un respaldo cifrado en la dirección vieja y luego se recupera en la nueva.
 
-## Mudar TyO (cuando quieras)
+## TyO ya migrada
 
-1. En `tyoassistx.edgargm331.workers.dev` → Ajustes → Respaldo cifrado → crea el respaldo.
-2. Abre `residentassist.app/apps/tyo/` → Ajustes → Respaldo cifrado → recupéralo con la misma contraseña.
-3. Revisa que estén tu perfil, la receta, el rol y los pacientes. Avísale a Claude para cambiar la tarjeta del Hub; la dirección vieja sigue funcionando.
+Sus datos se recuperaron en `residentassist.app/apps/tyo/` (respaldo cifrado hecho el 2 dic 2026); perfil, receta, rol y pacientes revisados por el médico. `tyoassistx.edgargm331.workers.dev` sigue respondiendo, pero solo como copia de respaldo: ya no es la dirección que usa el Hub.

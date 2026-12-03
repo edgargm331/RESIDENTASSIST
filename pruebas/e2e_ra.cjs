@@ -1,4 +1,4 @@
-// Resident Assist v0.4: Hub + 11 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
+// Resident Assist v0.5: Hub + 11 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
 const { launch } = require('./_pw.cjs');
 const BASE = process.env.BASE || 'http://localhost:8111', PUENTE = process.env.PUENTE || 'http://localhost:8788', TOKEN = 'token-ra-prueba-0123456789';
 let pass = 0, fail = 0;
@@ -11,10 +11,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const ls = async (p) => p.evaluate(() => Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)])));
 
   const hub = await page('/');
-  const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), propia: [...document.querySelectorAll('.badge')].filter((x) => /dirección propia/.test(x.textContent)).length, ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.4 con 11 activas', info.live === '11' && /v0\.4/.test(info.ver), info.live + ' ' + info.ver);
-  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
-  ok('TyO sigue en su dirección (única con «dirección propia»)', info.links.includes('https://tyoassistx.edgargm331.workers.dev/') && info.propia === 1, 'avisos: ' + info.propia);
+  const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
+  ok('Hub v0.5 con 11 activas', info.live === '11' && /v0\.5/.test(info.ver), info.live + ' ' + info.ver);
+  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'tyo']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
+  ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
   await hub.fill('#g-med-nombre', 'Dr. Prueba Hub'); await hub.fill('#g-med-cedula', '7654321'); await hub.click('#btn-save-med');
   await hub.fill('#g-proxy-url', PUENTE); await hub.fill('#g-proxy-token', TOKEN); await hub.click('#btn-save-proxy');
@@ -87,7 +87,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.4', 'mg-assist-v1.1', 'urg-assist-v1.1', 'geri-assist-v1.1', 'anest-assist-v1.2', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.5', 'mg-assist-v1.1', 'urg-assist-v1.1', 'geri-assist-v1.1', 'anest-assist-v1.2', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
   console.log(`\nResumen: ${pass} bien · ${fail} con falla`);
   await b.close();

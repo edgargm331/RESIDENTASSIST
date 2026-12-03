@@ -1,5 +1,5 @@
 // sw.js — Service Worker Offline-First para Resident Assist (residentassist.app)
-const CACHE_NAME = "resident-assist-hub-v0.4";
+const CACHE_NAME = "resident-assist-hub-v0.5";
 const CORE_ASSETS = ["./", "./index.html"];
 const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg", "./img/tyo.svg"];
 

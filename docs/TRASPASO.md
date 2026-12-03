@@ -30,8 +30,9 @@ Autodiagnóstico 2 dic: **las 10 apps al 100 %** en oscuro y claro, sin errores 
 1. **Confirmar el despliegue del puente v33** en Cloudflare y probar la IA de Urg en guardia.
 2. **Anest v1.2:** encabezado y barra inferior iguales a las demás apps (íconos de línea en lugar de emojis, sin logo «An» + SOS distinto). Sin tocar datos ni contenido clínico.
 3. **Decisión clínica de Cx:** el índice de choque ≥ 1.0 todavía sube a clase III y ≥ 0.9 a clase II. Solo se aprobó quitarlo de la clase IV.
-4. **Mudar TyO:** respaldo cifrado en tyoassistx.edgargm331.workers.dev → recuperarlo en residentassist.app/apps/tyo/ → revisar perfil, receta, rol y pacientes → cambiar la tarjeta del Hub a `./apps/tyo/`.
-5. **Hub v0.5:** a 390 px la etiqueta de versión se encima con el botón de tema; contrastes bajos según axe; el chip de paciente de las apps v1.x no se actualiza al abrirlas. (Ritmo v1.0 ya se agregó en Hub v0.4.)
+4. ~~**Mudar TyO**~~ hecha (2 dic 2026): respaldo recuperado en `residentassist.app/apps/tyo/`, perfil/receta/rol/pacientes revisados por el médico, tarjeta del Hub en `./apps/tyo/`.
+5. ~~**390 px del Hub**~~ y ~~**contrastes bajos del Hub (axe)**~~ hechas en Hub v0.5 (2 dic 2026).
+6. **Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas (vive en cada app, no en el Hub).
 6. Detalles menores: comentarios con contadores viejos («40 pruebas» en Urg, «45 pruebas» en Anest); corregir cuando suban de versión.
 7. Opcional: puente v34 con Claude como proveedor, **solo con una clave propia creada en platform.claude.com** y guardada como secreto `ANTHROPIC_API_KEY` en Cloudflare.
 
