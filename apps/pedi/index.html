@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.3 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.4 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -393,7 +393,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill">PEDI · v1.3</span></h1>
+        <h1>Pedi Assist <span class="spec-pill">PEDI · v1.4</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1246,7 +1246,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.3</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.4</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1306,7 +1306,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.3</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.4</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1342,8 +1342,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (46 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (46)</button>
+        <h4>Autodiagnóstico determinístico (47 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (47)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1420,7 +1420,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.3", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.4", prefix: "ra_v1_" };
       const K = (name) => APP_META.prefix + name;
 
       /* v1.1 · Resident Assist en un solo origen (residentassist.app/apps/<id>/):
@@ -2395,6 +2395,31 @@
         return out;
       }
 
+      /* Pura: lo que viaja a la IA no lleva el folio ni la linea "Elabora:" (nombre y cedula del medico) */
+      let aiElaboraLine = "";
+      function stripForAi(text, folio) {
+        const folios = (Array.isArray(folio) ? folio : [folio]).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+        const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const AN = "A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ";
+        return String(text == null ? "" : text).split("\n").filter((l) => !/^\s*Elabora:/i.test(l)).map((l) => {
+          if (!folios.length) return l;
+          if (/^\s*Identificación:/i.test(l)) {
+            /* línea Identificación: se quita solo el segmento « | <folio> » (no se toca el resto de la línea) */
+            const partes = l.split(" | ");
+            return partes.filter((seg, i) => i === 0 || folios.indexOf(seg.trim()) === -1).join(" | ");
+          }
+          let had = false;
+          folios.forEach((fo) => {
+            if (fo.length < 4) return; /* folios cortos no se borran fuera de Identificación: corromperían cifras (FC 83) */
+            const re = new RegExp("(^|[^" + AN + "])" + esc(fo) + "(?![" + AN + "])", "g");
+            if (re.test(l)) { had = true; l = l.replace(re, "$1"); }
+          });
+          if (!had) return l;
+          l = l.replace(/\s*\|(?:\s*\|)+/g, " |");
+          l = l.replace(/\s+\|\s*$/, "").replace(/^(\s*[^|\n]*:)\s*\|\s*/, "$1 ");
+          return l.replace(/(\S)[ \t]{2,}/g, "$1 ").replace(/[ \t]+$/, "");
+        }).join("\n");
+      }
       function detectPii(text) {
         const hits = [];
         if (/\b[A-Z]{4}\d{6}[HM][A-Z]{5}[0-9A-Z]\d\b/i.test(text)) hits.push("CURP");
@@ -2402,6 +2427,7 @@
         if (/\b[A-Z&Ñ]{3,4}\d{6}[A-Z0-9]{3}\b/i.test(text)) hits.push("RFC");
         if (/\b\d{10}\b/.test(text)) hits.push("teléfono 10 dígitos");
         if (/\S+@\S+\.\S+/.test(text)) hits.push("correo");
+        if (/\b(exp(ediente)?\.?|no\.?\s*exp\.?)\s*[:#]?\s*\d{3,}/i.test(text)) hits.push("número de expediente");
         return hits;
       }
 
@@ -2542,21 +2568,27 @@
 
       $("btn-format-ai").addEventListener("click", async () => {
         const base = $("nota-output").value.trim() || buildNom004Note();
-        const pii = detectPii(base);
+        const baseAi = stripForAi(base, [$("nota-folio").value, getActiveFicha()?.folio]); /* sin folio ni línea Elabora */
+        aiElaboraLine = (base.match(/^[ \t]*Elabora:.*$/im) || [""])[0].trim();
+        const pii = detectPii(baseAi);
         if (pii.length && !await appConfirm("Posibles datos personales (LFPDPPP)", "Se detectó " + pii.join(", ") + ". ¿Continuar?")) return;
         $("btn-format-ai").disabled = true; showToast("Puliendo nota pediátrica con IA...");
         try {
           const proposed = await callAiBridge({
             task: "texto",
             systemInstruction: "Mejora únicamente la redacción médica pediátrica bajo NOM-004. PROHIBIDO modificar pesos, edades, dosis mg/kg o mL, Apgar, Silverman o signos vitales; conserva intacto todo [NO REFERIDO].",
-            prompt: base
+            prompt: baseAi
           });
           $("ai-diff-proposed").value = proposed.trim();
           $("modal-ai-diff").classList.add("open");
         } catch (e) { showToast("Error IA: " + e.message); }
         finally { $("btn-format-ai").disabled = false; }
       });
-      $("btn-ai-diff-apply").addEventListener("click", () => { $("nota-output").value = $("ai-diff-proposed").value; auditNoteOutput(); $("modal-ai-diff").classList.remove("open"); showToast("Propuesta IA aplicada."); });
+      $("btn-ai-diff-apply").addEventListener("click", () => { {
+          let prop = $("ai-diff-proposed").value.trim();
+          if (aiElaboraLine && !/^\s*Elabora:/im.test(prop)) prop += "\n" + aiElaboraLine; /* la línea Elabora vuelve al final */
+          $("nota-output").value = prop;
+        } auditNoteOutput(); $("modal-ai-diff").classList.remove("open"); showToast("Propuesta IA aplicada. El folio no se reinserta: agrégalo en la nota local si lo necesitas."); });
       ["btn-ai-diff-discard", "btn-close-ai-diff"].forEach((id) => $(id).addEventListener("click", () => $("modal-ai-diff").classList.remove("open")));
 
       /* =======================================================
@@ -2877,7 +2909,7 @@
       $("btn-open-entrega").addEventListener("click", () => {
         const lines = ["ENTREGA DE GUARDIA — PEDIATRÍA · " + formatFechaMx()];
         if (!fichas.length) lines.push("Sin pacientes registrados en ficha.");
-        else fichas.forEach((f, i) => lines.push((i + 1) + ". " + initialsOf(f.nombre) + " (" + formatAgeLabel(f.edad, f.euni) + " · " + (f.peso || "--") + " kg) " + (f.folio ? "[" + f.folio + "] " : "") + "— " + (f.dx || "Por definir")));
+        else fichas.forEach((f, i) => lines.push((i + 1) + ". " + initialsOf(f.nombre) + " (" + formatAgeLabel(f.edad, f.euni) + " · " + (f.peso || "--") + " kg) " + "— " + (f.dx || "Por definir")));
         $("entrega-output").textContent = lines.join("\n");
         $("modal-entrega").classList.add("open");
       });
@@ -3021,7 +3053,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 46 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 47 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3133,7 +3165,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 46 Pruebas Determinísticas Pediátricas
+      // 47 Pruebas Determinísticas Pediátricas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Paracetamol gotas 10 kg = 150 mg = 1.5 mL (30 gotas)", () => { const r = computePediDose(10, "paracetamol_gotas", 12, {}); return Math.round(r.doseMg) === 150 && round1(r.ml) === 1.5 && r.gotas === 30; }],
@@ -3203,6 +3235,24 @@
               ids.forEach((i, n) => { $(i).textContent = prev[n]; });
               chip.classList.toggle("has-ficha", had);
             }
+          }],
+          ["v1.4: privacidad hacia la IA — stripForAi quita folio y «Elabora», detectPii marca «Exp.», la entrega no lleva folio", () => {
+            const nota = "Identificación: 40a M | Exp. 001234 | Alergias: ninguna\nPLAN: reposo\n------\nElabora: Dr. X · Céd. Prof. 123";
+            const s = stripForAi(nota, "Exp. 001234");
+            const fOld = fichas, hadModal = $("modal-entrega").classList.contains("open"), prevOut = $("entrega-output").textContent;
+            let entrega = "";
+            try {
+              fichas = [{ id: "ra-test-priv", nombre: "Juan Pérez", edad: "40", sexo: "M", folio: "EXP987654", dx: "HTA" }];
+              $("btn-open-entrega").click();
+              entrega = $("entrega-output").textContent;
+            } finally {
+              fichas = fOld; $("entrega-output").textContent = prevOut; $("modal-entrega").classList.toggle("open", hadModal);
+            }
+            const s3 = stripForAi("Identificación: 40a M | 3 | Alergias: ninguna\nFC 83 lpm, TA 120/80", "3");
+            const s4 = stripForAi("cama EXP9876 y EXP98765", "EXP9876");
+            return s3.split("\n")[0] === "Identificación: 40a M | Alergias: ninguna" && s3.indexOf("FC 83 lpm") !== -1 && s4 === "cama y EXP98765" && s.indexOf("001234") === -1 && !/Elabora/i.test(s) && s.indexOf("| |") === -1 && /40a M \| Alergias: ninguna/.test(s) && /PLAN: reposo/.test(s) &&
+              stripForAi("a | b", "") === "a | b" && detectPii("Exp. 001234").indexOf("número de expediente") !== -1 && detectPii("Dolor torácico").length === 0 &&
+              entrega.indexOf("EXP987654") === -1 && entrega.indexOf("JP") !== -1;
           }]
         ];
         let ok = 0; const fails = [];
