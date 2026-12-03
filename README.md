@@ -11,12 +11,12 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.1    (34 pruebas)
-    ├── cx/    Cx Assist v1.2    (39 pruebas)
-    ├── gyo/   GyO Assist v1.1   (40 pruebas)
-    ├── mi/    MI Assist v1.1    (42 pruebas)
-    ├── pedi/  Pedi Assist v1.1  (44 pruebas)
-    ├── psiq/  Psiq Assist v1.2  (41 pruebas)
+    ├── mg/    MG Assist v1.2    (35 pruebas)
+    ├── cx/    Cx Assist v1.3    (40 pruebas)
+    ├── gyo/   GyO Assist v1.2   (41 pruebas)
+    ├── mi/    MI Assist v1.2    (43 pruebas)
+    ├── pedi/  Pedi Assist v1.2  (45 pruebas)
+    ├── psiq/  Psiq Assist v1.3  (42 pruebas)
     ├── urg/   Urg Assist v1.2   (49 pruebas)
     ├── anest/ Anest Assist v1.2 (47 pruebas, tema Base44)
     ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
