@@ -1,7 +1,7 @@
-// sw.js — Service Worker Offline-First para MI Assist v1.3 (Núcleo Resident Assist)
+// sw.js — Service Worker Offline-First para MI Assist v1.4 (Núcleo Resident Assist)
 // Candado LFPDPPP: solo cachea archivos estáticos del mismo origen; CERO caché de API o POST.
 
-const CACHE_NAME = "mi-assist-v1.3";
+const CACHE_NAME = "mi-assist-v1.4";
 const CORE_ASSETS = ["./", "./index.html"];
 const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg"];
 
