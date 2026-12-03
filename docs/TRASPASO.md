@@ -28,7 +28,7 @@ Autodiagnóstico 2 dic: **las 10 apps al 100 %** en oscuro y claro, sin errores 
 5. Quedó en GitHub la rama `cx-v1.2-atls` (ya está en main; se puede borrar).
 
 ## Pendientes (en orden)
-1. **Confirmar el despliegue del puente v33** en Cloudflare y probar la IA de Urg en guardia.
+1. ~~**Confirmar el despliegue del puente v33**~~ confirmado (3 dic 2026). Falta probar la IA en guardia.
 2. **Anest v1.2:** encabezado y barra inferior iguales a las demás apps (íconos de línea en lugar de emojis, sin logo «An» + SOS distinto). Sin tocar datos ni contenido clínico.
 3. **Decisión clínica de Cx:** el índice de choque ≥ 1.0 todavía sube a clase III y ≥ 0.9 a clase II. Solo se aprobó quitarlo de la clase IV.
 4. ~~**Mudar TyO**~~ hecha (2 dic 2026): respaldo recuperado en `residentassist.app/apps/tyo/`, perfil/receta/rol/pacientes revisados por el médico, tarjeta del Hub en `./apps/tyo/`.
