@@ -84,7 +84,7 @@ Está inspirado en una app comercial de recetas que usa el médico.
 - **v1.0:** ~~hecha~~ (`apps/receta/`: bóveda cifrada por frase + código de recuperación 24 chars, firma cifrada <= 40 KB, 402 genéricos, alertas RIS/COFEPRIS/alergias/TFG/embarazo/lactancia, PDF `jsPDF`, respaldo `a-v2`, 34 pruebas, Hub v0.7 y `e2e_ra.cjs`).
 - **v1.1:** ~~hecha~~ (4 dic 2026: logo, sello y marca de agua cifrados en `ra_v1_receta_imgs` <= 60 KB c/u, renderizados en PDF `jsPDF` y copia impresa, `receta-assist-v1.1`, 39 pruebas).
 - **v1.2:** ~~hecha~~ (4 dic 2026: corrección regulatoria de controlados conforme a la LGS: Grupo I art. 234 (metilfenidato, buprenorfina), Grupo II art. 245 fr. III/251 (tramadol, benzodiacepinas), Grupo III art. 245 fr. IV/252 (fenobarbital); `receta-assist-v1.2`, 41 pruebas).
-- **v1.3:** estudios y referencia.
+- **v1.3:** ~~hecha~~ (4 dic 2026: solicitud de estudios `E-000001` y hoja de referencia `REF-000001` (NOM-004-SSA3-2012, 7.3) dentro de la bóveda, claves cifradas `ra_v1_receta_estudios` y `ra_v1_receta_referencias`, catálogo de 28 estudios (solo nombres), PDF con membrete/firma/sello, Historial por tipo; `receta-assist-v1.3`, 48 pruebas).
 - **v1.4:** agenda.
 - **Después:** recetar desde las especialidades.
 
