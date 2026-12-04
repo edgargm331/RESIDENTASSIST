@@ -18,16 +18,16 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
 | mg | MG Assist | v1.5.3 | 53 | A (`APP_META`, `K()` / `KA()`) |
-| gyo | GyO Assist | v1.4 | 43 | A |
-| mi | MI Assist | v1.4 | 45 | A |
-| pedi | Pedi Assist | v1.4 | 47 | A |
-| cx | Cx Assist | v1.5 | 42 | A |
+| gyo | GyO Assist | v1.5 | 45 | A |
+| mi | MI Assist | v1.5 | 47 | A |
+| pedi | Pedi Assist | v1.5 | 49 | A |
+| cx | Cx Assist | v1.6 | 44 | A |
 | psiq | Psiq Assist | v1.3 | 42 | B (`STORAGE_KEYS`, `LS`) |
 | urg | Urg Assist | v1.2 | 49 | C (`KEYS`, ES5) |
 | geri | Geri Assist | v1.2 | 42 | D (`KEYS`, `GERI.*`) |
-| orl | ORL Assist | v1.0 | 61 | A (derivada de MG) |
-| oftalmo | Oftalmo Assist | v1.0 | 59 | A (derivada de MG) |
-| radio | Radio Assist | v1.0 | 47 | A (derivada de MG) |
+| orl | ORL Assist | v1.1 | 63 | A (derivada de MG) |
+| oftalmo | Oftalmo Assist | v1.1 | 61 | A (derivada de MG) |
+| radio | Radio Assist | v1.1 | 49 | A (derivada de MG) |
 | anest | Anest Assist | v1.3 | 48 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |

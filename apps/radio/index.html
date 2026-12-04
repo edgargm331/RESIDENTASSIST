@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Radio Assist v1.0 · Tema "Base44" (Núcleo Resident Assist)
+       Radio Assist v1.1 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -489,7 +489,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Radiología e Imagen</span>
-        <h1>Radio Assist <span class="spec-pill">RAD · v1.0</span></h1>
+        <h1>Radio Assist <span class="spec-pill">RAD · v1.1</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -916,7 +916,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Radio Assist v1.0</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Radio Assist v1.1</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico ni la interpretación del radiólogo.
       </div>
     </footer>
@@ -979,7 +979,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.0</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.1</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1019,8 +1019,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (47 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (47)</button>
+        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (49 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (49)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1055,6 +1055,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../../core/ra-core-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1062,7 +1063,10 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → RADIO ASSIST)
       ======================================================= */
-      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.0", prefix: "ra_v1_" };
+      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.1", prefix: "ra_v1_" };
+      let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
+      const RA_CORE_MSG = "Recarga con internet para usar esta función.";
+      function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
       const K = (name) => APP_META.prefix + name;
 
       /* v1.1 · Resident Assist en un solo origen (residentassist.app/apps/<id>/):
@@ -1073,46 +1077,31 @@
       const RA_LEGACY_OWN = []; // Radio nace en v1.0 dentro de /apps/: no hay claves viejas que migrar
       const RA_BK_ITER = 600000;        // respaldos nuevos (OWASP 2023; igual que TyO)
       const RA_BK_ITER_LEGACY = 120000; // respaldos de la v1.0
-      function raIsShared(k) {
-        if (typeof k !== "string" || k.indexOf(APP_META.prefix) !== 0) return false;
-        const n = k.slice(APP_META.prefix.length);
-        return RA_SHARED.indexOf(n) !== -1 || n.indexOf("med_") === 0;
-      }
-      function raIsOwn(k) { return typeof k === "string" && k.indexOf(APP_META.prefix + APP_KEY + "_") === 0; }
+      function raIsShared(k) { return RAC ? RAC.keys.isShared(k) : false; }
+      function raIsOwn(k) { return RAC ? RAC.keys.isOwn(k, APP_KEY) : false; }
       // Pura: ¿a qué clave va cada dato de un respaldo? null = no se toca (es de otra app).
       function raBackupTarget(k, app) {
-        if (raIsShared(k) || raIsOwn(k)) return k;
-        const n = typeof k === "string" && k.indexOf(APP_META.prefix) === 0 ? k.slice(APP_META.prefix.length) : "";
-        if (RA_LEGACY_OWN.indexOf(n) !== -1 && app === APP_META.id) return KA(n);
-        return null;
+        return RAC ? RAC.keys.backupTarget(k, app, { appKey: APP_KEY, appId: APP_META.id, legacyOwn: RA_LEGACY_OWN }) : null;
       }
       // Pura: texto de la respuesta del puente («text» del multipack v1 o «candidates» del puente v31/v32).
-      function raBridgeText(data) {
-        if (data && typeof data.text === "string" && data.text) return data.text;
-        const c = data && Array.isArray(data.candidates) ? data.candidates[0] : null;
-        const parts = c && c.content && Array.isArray(c.content.parts) ? c.content.parts : [];
-        return parts.map((p) => (p && typeof p.text === "string" ? p.text : "")).join("");
-      }
+      function raBridgeText(data) { return RAC ? RAC.bridge.text(data) : ""; }
       // Puras: rol compartido con las demás apps (esta usa cada/inicio; Psiq usa pattern/anchor).
       function raRolRead(r) {
+        if (!RAC) return { nombre: "", cada: 4, inicio: "", horario: "" };
         r = r && typeof r === "object" ? r : {};
-        return { nombre: r.nombre || "", cada: Number(r.cada || r.pattern) || 4, inicio: r.inicio || r.anchor || "", horario: r.horario || "" };
+        const c = RAC.rol.read(r, { def: 4 });
+        return { nombre: r.nombre || "", cada: c.cada, inicio: c.inicio, horario: r.horario || "" };
       }
       function raRolMerge(prev, cur) {
-        const base = prev && typeof prev === "object" ? prev : {};
-        return Object.assign({}, base, cur, { pattern: cur.cada, anchor: cur.inicio });
+        if (!RAC) raNeedCore();
+        return RAC.rol.merge(prev, cur);
       }
       // Solo fuera de /apps/ (p. ej. *.workers.dev, donde la app vive sola): copia una vez los datos v1.0
       // (ra_v1_fichas…) a las claves propias y retira la copia vieja cuando la nueva quedó verificada.
       function raMigrateLegacy() {
         try {
-          if (location.pathname.indexOf("/apps/") !== -1) return;
-          RA_LEGACY_OWN.forEach((n) => {
-            const oldK = APP_META.prefix + n, v = localStorage.getItem(oldK);
-            if (v === null || localStorage.getItem(KA(n)) !== null) return;
-            localStorage.setItem(KA(n), v);
-            if (localStorage.getItem(KA(n)) === v) localStorage.removeItem(oldK);
-          });
+          if (!RAC) return;
+          RAC.keys.migrateLegacy(RA_LEGACY_OWN.map((n) => [K(n), KA(n)]), location.pathname, localStorage);
         } catch (_) {}
       }
       const $ = (id) => document.getElementById(id);
@@ -1757,10 +1746,11 @@
       // Pura: cuerpo hacia el puente. La especialidad es "radiologia"; ningún dato del paciente entra aquí.
       function bridgeBody(o) {
         o = o || {};
-        return { specialty: APP_META.specialty, task: o.task || "texto", prompt: o.prompt, contents: o.contents, systemInstruction: o.systemInstruction };
+        return RAC ? RAC.bridge.body(APP_META.specialty, o) : { specialty: APP_META.specialty, task: o.task || "texto", prompt: o.prompt, contents: o.contents, systemInstruction: o.systemInstruction };
       }
 
       async function callAiBridge({ task = "texto", prompt, contents, systemInstruction }) {
+        if (!RAC) raNeedCore();
         const mode = localStorage.getItem(K("conn_mode")) || "proxy";
         if (mode === "proxy") {
           const url = normalizeUrl(localStorage.getItem(K("proxy_url")));
@@ -1962,6 +1952,7 @@
       }
       const VISION_AVISO = "(Lectura orientativa de la IA; no sustituye la interpretación del radiólogo.)";
       $("btn-vision-run").addEventListener("click", async () => {
+        if (!RAC) { showToast(RA_CORE_MSG); return; }
         if (!visionCropImg || !visionCropRect) { showToast("Selecciona una imagen primero."); return; }
         if (!$("vision-pii-confirm").checked) { showToast("Confirma que recortaste datos personales (LFPDPPP)."); return; }
         const mode = $("vision-mode").value;
@@ -2190,6 +2181,7 @@
         $("rol-next-badge").textContent = nextGuardia ? "Próx: " + nextGuardia : (startStr ? "Rol activo" : "Sin rol");
       }
       $("btn-rol-save").addEventListener("click", () => {
+        if (!RAC) { showToast(RA_CORE_MSG); return; }
         try { localStorage.setItem(K("rol"), JSON.stringify(raRolMerge((() => { try { return JSON.parse(localStorage.getItem(K("rol")) || "null"); } catch { return null; } })(), { nombre: $("rol-nombre").value, cada: Number($("rol-cada").value), inicio: $("rol-inicio").value, horario: $("rol-horario").value }))); } catch {}
         renderRolCal(); showToast("Rol de guardias guardado.");
       });
@@ -2242,7 +2234,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 47 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 49 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner RADS"],
@@ -2322,11 +2314,11 @@
 
       // Respaldo cifrado real AES-GCM 256 (Web Crypto API)
       async function deriveAesKey(pass, salt, iter) {
-        const enc = new TextEncoder();
-        const baseKey = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter || RA_BK_ITER_LEGACY, hash: "SHA-256" }, baseKey, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+        if (!RAC) raNeedCore();
+        return RAC.crypto.deriveKey(pass, salt, iter || RA_BK_ITER_LEGACY);
       }
       $("btn-bk-crear").addEventListener("click", async () => {
+        if (!RAC) { showToast(RA_CORE_MSG); return; }
         const p1 = $("bk-pass").value, p2 = $("bk-pass2").value;
         if (p1.length < 8 || p1 !== p2) { showToast("Usa una contraseña de al menos 8 caracteres que coincida."); return; }
         const payload = { app: APP_META.id, schemaVersion: 1, specialty: APP_META.specialty, exportedAt: new Date().toISOString(), data: {} };
@@ -2337,16 +2329,19 @@
         const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
         const key = await deriveAesKey(p1, salt, RA_BK_ITER);
         const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(payload)));
-        const b64 = (arr) => btoa(String.fromCharCode(...new Uint8Array(arr)));
+        const b64 = (arr) => RAC.crypto.b64(arr);
         const out = JSON.stringify({ app: "resident-assist-backup", v: 2, iter: RA_BK_ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) }, null, 2);
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([out], { type: "application/json" }));
+        const url = URL.createObjectURL(new Blob([out], { type: "application/json" }));
+        a.href = url;
         a.download = "radio-assist-respaldo-" + todayISO() + ".json";
         a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast("Respaldo cifrado descargado.");
       });
       $("bk-file").addEventListener("change", async (e) => {
         const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
+        if (!RAC) { showToast(RA_CORE_MSG); return; }
         const pass = $("bk-pass").value;
         if (pass.length < 8) { showToast("Escribe la contraseña del respaldo en el campo Contraseña."); return; }
         try {
@@ -2361,7 +2356,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 47 Pruebas Determinísticas Reales
+      // 49 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["TFG CKD-EPI 2021: hombre 40 a, Cr 0.9 = 110.7", () => Math.abs(egfrCkdEpi2021(40, "M", 0.9) - 110.7) < 0.3],
@@ -2442,7 +2437,41 @@
             const x = new XMLHttpRequest(); x.open("GET", "./sw.js", false); x.send();
             return x.status === 200 && x.responseText.indexOf('const CACHE_NAME = "radio-assist-v' + APP_META.version + '";') !== -1 && x.responseText.indexOf('k.startsWith("radio-assist-")') !== -1 && x.responseText.indexOf('"mg-assist-') === -1;
           })()],
-          ["El contador de pruebas coincide en el título, el botón y la versión visible", () => $("btn-run-selftest").textContent.indexOf("(" + tests.length + ")") !== -1 && $("cfg-selftest-title").textContent.indexOf("(" + tests.length + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v" + APP_META.version) !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v" + APP_META.version) !== -1]
+          ["El contador de pruebas coincide en el título, el botón y la versión visible", () => $("btn-run-selftest").textContent.indexOf("(" + tests.length + ")") !== -1 && $("cfg-selftest-title").textContent.indexOf("(" + tests.length + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v" + APP_META.version) !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v" + APP_META.version) !== -1],
+          ["v1.1: Usa el núcleo RACore 1.0 (las envolturas delegan y dan lo mismo que el núcleo)", () => {
+            if (!RAC || window.RACore !== RAC || !/^1\./.test(RACore.version)) return false;
+            const entradas = [{ candidates: [{ content: { parts: [{ text: "a" }, { text: "b" }] } }] }, { ok: true, text: "t" }, {}, null];
+            const claves = ["ra_v1_rol", "ra_v1_med_cedula", "ra_v1_proxy_token", "ra_v1_fichas", "ra_v1_radio_fichas", "ra_v1_mg_fichas", "ra_v1_zz_history", "otra"];
+            const dd = deriveAesKey("prueba-ra", new Uint8Array(16), 1000); dd.catch(() => {});
+            return entradas.every((x) => raBridgeText(x) === RACore.bridge.text(x)) &&
+              claves.every((k) => raIsShared(k) === RACore.keys.isShared(k) && raIsOwn(k) === RACore.keys.isOwn(k, "radio") &&
+                raBackupTarget(k, APP_META.id) === RACore.keys.backupTarget(k, APP_META.id, { appKey: "radio", appId: APP_META.id, legacyOwn: RA_LEGACY_OWN }) &&
+                raBackupTarget(k, "otra-assist") === RACore.keys.backupTarget(k, "otra-assist", { appKey: "radio", appId: APP_META.id, legacyOwn: RA_LEGACY_OWN })) &&
+              raBackupTarget("ra_v1_fichas", APP_META.id) === null &&
+              raBackupTarget("ra_v1_radio_fichas", "otra-assist") === "ra_v1_radio_fichas" &&
+              raRolRead({ pattern: 5, anchor: "2026-12-01" }).cada === RACore.rol.read({ pattern: 5, anchor: "2026-12-01" }).cada &&
+              bridgeBody({ prompt: "x" }).specialty === "radiologia" &&
+              dd instanceof Promise && String(deriveAesKey).indexOf("RAC.crypto.deriveKey") !== -1 && String(raBridgeText).indexOf("RAC.bridge.text") !== -1;
+          }],
+          ["v1.1: modo seguro sin núcleo — calculadoras siguen; IA, rol y respaldo fallan cerrado y no mandan nada", () => {
+            const sv = RAC, realFetch = window.fetch, llamadas = [];
+            const kk = ["conn_mode", "proxy_url", "proxy_token"].map((n) => K(n)), oldK = kk.map((k) => localStorage.getItem(k));
+            try {
+              window.fetch = (u) => { llamadas.push(String(u)); return Promise.reject(new Error("prueba")); };
+              localStorage.setItem(K("conn_mode"), "proxy"); localStorage.setItem(K("proxy_url"), "https://puente.invalid/x"); localStorage.removeItem(K("proxy_token"));
+              RAC = null;
+              raMigrateLegacy();
+              let lanzaRol = false; try { raRolMerge(null, { cada: 3, inicio: "2026-12-02" }); } catch (_) { lanzaRol = true; }
+              callAiBridge({ prompt: "x" }).catch(() => {});
+              deriveAesKey("p", new Uint8Array(16), 1000).catch(() => {});
+              return lanzaRol && llamadas.length === 0 && raIsShared("ra_v1_rol") === false && raIsOwn("ra_v1_radio_fichas") === false &&
+                raBackupTarget("ra_v1_rol", APP_META.id) === null && raBridgeText({ text: "x" }) === "" && raRolRead({ cada: 5 }).cada === 4 &&
+                Math.abs(egfrCkdEpi2021(40, "M", 0.9) - 110.7) < 0.3 && contrastoYodado({ egfr: 25 }).nivel === "danger";
+            } finally {
+              RAC = sv; window.fetch = realFetch;
+              kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
+            }
+          }]
         ];
         let ok = 0; const fails = [];
         tests.forEach(([name, fn]) => { try { if (fn()) ok++; else fails.push(name); } catch (e) { fails.push(name + " (" + e.message + ")"); } });

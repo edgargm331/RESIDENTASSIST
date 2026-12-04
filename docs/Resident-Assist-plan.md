@@ -6,17 +6,17 @@
 |---|---|---|
 | Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.6, 14 especialidades activas |
 | MG | `residentassist.app/apps/mg/` | v1.5.3 (53 pruebas, historia clínica NOM-004: firma importada preservada, talla/IMC validados, etiquetas claras y liberación de URL) |
-| GyO | `residentassist.app/apps/gyo/` | v1.4 (43 pruebas, sin folio ni «Elabora» hacia la IA) |
-| MI | `residentassist.app/apps/mi/` | v1.4 (45 pruebas, sin folio ni «Elabora» hacia la IA) |
-| Pedi | `residentassist.app/apps/pedi/` | v1.4 (47 pruebas, sin folio ni «Elabora» hacia la IA) |
-| Cx | `apps/cx/` | v1.5 (42 pruebas, sin folio ni «Elabora» hacia la IA) |
+| GyO | `residentassist.app/apps/gyo/` | v1.5 (45 pruebas, núcleo RACore 1.0 y modo seguro offline) |
+| MI | `residentassist.app/apps/mi/` | v1.5 (47 pruebas, núcleo RACore 1.0 y modo seguro offline) |
+| Pedi | `residentassist.app/apps/pedi/` | v1.5 (49 pruebas, núcleo RACore 1.0 y modo seguro offline) |
+| Cx | `apps/cx/` | v1.6 (44 pruebas, núcleo RACore 1.0 y modo seguro offline) |
 | Psiq | `apps/psiq/` | v1.3 (42 pruebas, Vision IA con recorte) |
 | Urg | `apps/urg/` | v1.2 (49 pruebas), Vision IA con recorte y candado de privacidad antes de enviar foto |
 | Anest | `apps/anest/` | v1.3 (48 pruebas), Vision IA con recorte y candado de privacidad; Base44 completo, SOS conservado |
 | Geri | `apps/geri/` | v1.2 (42 pruebas, Vision IA con recorte) |
-| ORL | `apps/orl/` | v1.0 (61 pruebas), derivada de MG; aprobada por escrito por el médico para publicar (3 dic 2026) |
-| Oftalmo | `apps/oftalmo/` | v1.0 (59 pruebas), derivada de MG; aprobada por escrito para publicar (3 dic 2026) |
-| Radio | `apps/radio/` | v1.0 (47 pruebas), derivada de MG; aprobada por escrito para publicar (3 dic 2026) |
+| ORL | `apps/orl/` | v1.1 (63 pruebas, núcleo RACore 1.0 y modo seguro offline), derivada de MG |
+| Oftalmo | `apps/oftalmo/` | v1.1 (61 pruebas, núcleo RACore 1.0 y modo seguro offline), derivada de MG |
+| Radio | `apps/radio/` | v1.1 (49 pruebas, núcleo RACore 1.0 y modo seguro offline), derivada de MG |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
 | Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare** |
@@ -104,7 +104,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 53/53 (v1.5.3, núcleo RACore 1.0, historia clínica NOM-004), Cx 42/42 (v1.5, privacidad hacia la IA), GyO 43/43 (v1.4, privacidad hacia la IA), MI 45/45 (v1.4, privacidad hacia la IA), Pedi 47/47 (v1.4, privacidad hacia la IA), Psiq 42/42 (v1.3, Vision IA con recorte), Urg 49/49 (v1.2, Vision IA con foto), Geri 42/42 (v1.2, Vision IA con recorte), Anest 48/48 (v1.3, Vision IA con recorte), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 53/53 (v1.5.3, núcleo RACore 1.0, historia clínica NOM-004), Cx 44/44 (v1.6, RACore 1.0), GyO 45/45 (v1.5, RACore 1.0), MI 47/47 (v1.5, RACore 1.0), Pedi 49/49 (v1.5, RACore 1.0), ORL 63/63 (v1.1, RACore 1.0), Oftalmo 61/61 (v1.1, RACore 1.0), Radio 49/49 (v1.1, RACore 1.0), Psiq 42/42 (v1.3, Vision IA con recorte), Urg 49/49 (v1.2, Vision IA con foto), Geri 42/42 (v1.2, Vision IA con recorte), Anest 48/48 (v1.3, Vision IA con recorte), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

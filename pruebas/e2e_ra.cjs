@@ -115,7 +115,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.0', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.0', /Oftalmo Assist/], ['radio', 'radio-assist-v1.0', /Radio Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.1', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.1', /Oftalmo Assist/], ['radio', 'radio-assist-v1.1', /Radio Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -154,6 +154,45 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   ok('MG sin núcleo: el respaldo avisa «Recarga con internet»', /Recarga con internet/.test(await pb.evaluate(() => document.getElementById('toast').textContent)));
   ok('MG sin núcleo: ningún POST salió al puente', postsB.filter((u) => u.startsWith(PUENTE)).length === 0, postsB.join(','));
   await ctxB.close();
+  // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
+  const extraA = [
+    ['cx', 'cx-assist-v1.6', /Cx Assist/],
+    ['gyo', 'gyo-assist-v1.5', /GyO Assist/],
+    ['mi', 'mi-assist-v1.5', /MI Assist/],
+    ['pedi', 'pedi-assist-v1.5', /Pedi Assist/],
+    ['orl', 'orl-assist-v1.1', /ORL Assist/],
+    ['oftalmo', 'oftalmo-assist-v1.1', /Oftalmo Assist/],
+    ['radio', 'radio-assist-v1.1', /Radio Assist/]
+  ];
+  const pagesA = {};
+  for (const [id, cache, tit] of extraA) {
+    pagesA[id] = await page('/apps/' + id + '/');
+    await pagesA[id].waitForTimeout(400);
+    await pagesA[id].reload();
+    await pagesA[id].waitForTimeout(500);
+    const hasCoreCache = await hub.evaluate(async (cn) => {
+      try { return (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname).includes('/core/ra-core-1.0.js'); } catch (_) { return false; }
+    }, cache);
+    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.0.js', hasCoreCache);
+  }
+  await ctx.setOffline(true);
+  for (const [id, , tit] of extraA) {
+    let st = 'sin datos';
+    try { await pagesA[id].reload(); await pagesA[id].waitForTimeout(600); st = await pagesA[id].evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { st = 'error: ' + x.message; }
+    ok(id + ' sin red: recarga con window.RACore definido', /^object 1\./.test(st) && tit.test(st), st);
+  }
+  await ctx.setOffline(false);
+  const ctxB4b = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  for (const [id, , tit] of extraA) {
+    const p4 = await ctxB4b.newPage();
+    p4.on('pageerror', (x) => errs.push(id + '-sin-nucleo: ' + x.message));
+    await p4.route('**/core/**', (q) => q.abort());
+    await p4.goto(BASE + '/apps/' + id + '/'); await p4.waitForTimeout(600);
+    const sinRac = await p4.evaluate((reSrc) => typeof window.RACore === 'undefined' && new RegExp(reSrc).test(document.title), tit.source);
+    ok(id + ' con /core/** bloqueado: abre sin RACore ni errores de JS', sinRac);
+    await p4.close();
+  }
+  await ctxB4b.close();
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
   console.log(`\nResumen: ${pass} bien · ${fail} con falla`);
   await b.close();

@@ -114,7 +114,7 @@ Archivo `core/ra-core-1.0.js`. Es un IIFE con sintaxis ES5 y `Promise`. No toca 
 ## Fases
 - **Fase 3:** núcleo v1.0 y sus pruebas. Ninguna app cambia.
 - **Fase 4a:** piloto MG (v1.5.2). Se prueba sin red, con el núcleo bloqueado, a 390 px y restaurando un respaldo de la v1.5.1.
-- **Fase 4b:** cx, gyo, mi, pedi, orl, oftalmo y radio en paralelo. Las tarjetas del Hub se actualizan en un solo script al final.
+- ~~**Fase 4b:**~~ hecha (3 dic 2026): cx v1.6, gyo v1.5, mi v1.5, pedi v1.5, orl v1.1, oftalmo v1.1 y radio v1.1 usan `RACore 1.0` con modo seguro sin núcleo; tarjetas del Hub actualizadas.
 - **Fase 5:** psiq, urg, geri y anest, una por versión, con el alcance reducido.
 - **Después:** anonimizado estricto común, en una versión aparte con auditor clínico. `herramientas/hc/ra-hc-core.js` pasa a `core/ra-hc-1.0.0.js` cuando lo use una segunda app.
 

@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       GyO Assist v1.4 · Tema "Base44" (Núcleo Resident Assist)
+       GyO Assist v1.5 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -511,7 +511,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Tococirugía y GyO</span>
-        <h1>GyO Assist <span class="spec-pill">GyO · v1.4</span></h1>
+        <h1>GyO Assist <span class="spec-pill">GyO · v1.5</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha obstétrica / ginecológica"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1394,7 +1394,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>GyO Assist v1.4</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
+        <strong>GyO Assist v1.5</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
         Herramienta de apoyo clínico obstétrico/ginecológico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1468,7 +1468,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.4</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.5</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1508,8 +1508,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (43 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (43)</button>
+        <h4>Autodiagnóstico determinístico (45 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (45)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1582,6 +1582,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../../core/ra-core-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1589,7 +1590,10 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → GyO ASSIST)
       ======================================================= */
-      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.4", prefix: "ra_v1_" };
+      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.5", prefix: "ra_v1_" };
+      let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
+      const RA_CORE_MSG = "Recarga con internet para usar esta función.";
+      function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
       const K = (name) => APP_META.prefix + name;
 
       /* v1.1 · Resident Assist en un solo origen (residentassist.app/apps/<id>/):
@@ -1600,46 +1604,31 @@
       const RA_LEGACY_OWN = ["fichas", "active_ficha", "history", "modules"];
       const RA_BK_ITER = 600000;        // respaldos nuevos (OWASP 2023; igual que TyO)
       const RA_BK_ITER_LEGACY = 120000; // respaldos de la v1.0
-      function raIsShared(k) {
-        if (typeof k !== "string" || k.indexOf(APP_META.prefix) !== 0) return false;
-        const n = k.slice(APP_META.prefix.length);
-        return RA_SHARED.indexOf(n) !== -1 || n.indexOf("med_") === 0;
-      }
-      function raIsOwn(k) { return typeof k === "string" && k.indexOf(APP_META.prefix + APP_KEY + "_") === 0; }
+      function raIsShared(k) { return RAC ? RAC.keys.isShared(k) : false; }
+      function raIsOwn(k) { return RAC ? RAC.keys.isOwn(k, APP_KEY) : false; }
       // Pura: ¿a qué clave va cada dato de un respaldo? null = no se toca (es de otra app).
       function raBackupTarget(k, app) {
-        if (raIsShared(k) || raIsOwn(k)) return k;
-        const n = typeof k === "string" && k.indexOf(APP_META.prefix) === 0 ? k.slice(APP_META.prefix.length) : "";
-        if (RA_LEGACY_OWN.indexOf(n) !== -1 && app === APP_META.id) return KA(n);
-        return null;
+        return RAC ? RAC.keys.backupTarget(k, app, { appKey: APP_KEY, appId: APP_META.id, legacyOwn: RA_LEGACY_OWN }) : null;
       }
       // Pura: texto de la respuesta del puente («text» del multipack v1 o «candidates» del puente v31/v32).
-      function raBridgeText(data) {
-        if (data && typeof data.text === "string" && data.text) return data.text;
-        const c = data && Array.isArray(data.candidates) ? data.candidates[0] : null;
-        const parts = c && c.content && Array.isArray(c.content.parts) ? c.content.parts : [];
-        return parts.map((p) => (p && typeof p.text === "string" ? p.text : "")).join("");
-      }
+      function raBridgeText(data) { return RAC ? RAC.bridge.text(data) : ""; }
       // Puras: rol compartido con las demás apps (esta usa cada/inicio; Psiq usa pattern/anchor).
       function raRolRead(r) {
+        if (!RAC) return { nombre: "", cada: 4, inicio: "", horario: "" };
         r = r && typeof r === "object" ? r : {};
-        return { nombre: r.nombre || "", cada: Number(r.cada || r.pattern) || 4, inicio: r.inicio || r.anchor || "", horario: r.horario || "" };
+        const c = RAC.rol.read(r, { def: 4 });
+        return { nombre: r.nombre || "", cada: c.cada, inicio: c.inicio, horario: r.horario || "" };
       }
       function raRolMerge(prev, cur) {
-        const base = prev && typeof prev === "object" ? prev : {};
-        return Object.assign({}, base, cur, { pattern: cur.cada, anchor: cur.inicio });
+        if (!RAC) raNeedCore();
+        return RAC.rol.merge(prev, cur);
       }
       // Solo fuera de /apps/ (p. ej. *.workers.dev, donde la app vive sola): copia una vez los datos v1.0
       // (ra_v1_fichas…) a las claves propias y retira la copia vieja cuando la nueva quedó verificada.
       function raMigrateLegacy() {
         try {
-          if (location.pathname.indexOf("/apps/") !== -1) return;
-          RA_LEGACY_OWN.forEach((n) => {
-            const oldK = APP_META.prefix + n, v = localStorage.getItem(oldK);
-            if (v === null || localStorage.getItem(KA(n)) !== null) return;
-            localStorage.setItem(KA(n), v);
-            if (localStorage.getItem(KA(n)) === v) localStorage.removeItem(oldK);
-          });
+          if (!RAC) return;
+          RAC.keys.migrateLegacy(RA_LEGACY_OWN.map((n) => [K(n), KA(n)]), location.pathname, localStorage);
         } catch (_) {}
       }
       const $ = (id) => document.getElementById(id);
@@ -2605,37 +2594,13 @@
       /* Pura: lo que viaja a la IA no lleva el folio ni la linea "Elabora:" (nombre y cedula del medico) */
       let aiElaboraLine = "";
       function stripForAi(text, folio) {
-        const folios = (Array.isArray(folio) ? folio : [folio]).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
-        const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const AN = "A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ";
-        return String(text == null ? "" : text).split("\n").filter((l) => !/^\s*Elabora:/i.test(l)).map((l) => {
-          if (!folios.length) return l;
-          if (/^\s*Identificación:/i.test(l)) {
-            /* línea Identificación: se quita solo el segmento « | <folio> » (no se toca el resto de la línea) */
-            const partes = l.split(" | ");
-            return partes.filter((seg, i) => i === 0 || folios.indexOf(seg.trim()) === -1).join(" | ");
-          }
-          let had = false;
-          folios.forEach((fo) => {
-            if (fo.length < 4) return; /* folios cortos no se borran fuera de Identificación: corromperían cifras (FC 83) */
-            const re = new RegExp("(^|[^" + AN + "])" + esc(fo) + "(?![" + AN + "])", "g");
-            if (re.test(l)) { had = true; l = l.replace(re, "$1"); }
-          });
-          if (!had) return l;
-          l = l.replace(/\s*\|(?:\s*\|)+/g, " |");
-          l = l.replace(/\s+\|\s*$/, "").replace(/^(\s*[^|\n]*:)\s*\|\s*/, "$1 ");
-          return l.replace(/(\S)[ \t]{2,}/g, "$1 ").replace(/[ \t]+$/, "");
-        }).join("\n");
+        if (!RAC) raNeedCore();
+        try { return RAC.pii.stripForAi(text, folio, { profile: "mg" }); } catch (_) { raNeedCore(); }
       }
       function detectPii(text) {
-        const hits = [];
-        if (/\b[A-Z]{4}\d{6}[HM][A-Z]{5}[0-9A-Z]\d\b/i.test(text)) hits.push("CURP");
-        if (/\b\d{11}\b/.test(text)) hits.push("NSS");
-        if (/\b[A-Z&Ñ]{3,4}\d{6}[A-Z0-9]{3}\b/i.test(text)) hits.push("RFC");
-        if (/\b\d{10}\b/.test(text)) hits.push("teléfono 10 dígitos");
-        if (/\S+@\S+\.\S+/.test(text)) hits.push("correo");
-        if (/\b(exp(ediente)?\.?|no\.?\s*exp\.?)\s*[:#]?\s*\d{3,}/i.test(text)) hits.push("número de expediente");
-        return hits;
+        const noVerificado = () => { const h = ["no se pudo verificar"]; h.noVerificado = true; return h; };
+        if (!RAC) return noVerificado();
+        try { return RAC.pii.detect(text, "a4"); } catch (_) { return noVerificado(); }
       }
 
       $("nota-input").addEventListener("input", () => {
@@ -2644,7 +2609,7 @@
         $("nota-word-count").textContent = words + (words === 1 ? " palabra" : " palabras");
         const pii = detectPii(txt);
         const st = $("nota-pii-status");
-        st.textContent = pii.length ? "⚠️ Posible dato personal: " + pii.join(", ") : "Sin datos personales detectados";
+        st.textContent = pii.noVerificado ? "⚠️ No se pudo verificar datos personales: recarga con internet" : pii.length ? "⚠️ Posible dato personal: " + pii.join(", ") : "Sin datos personales detectados";
         st.style.color = pii.length ? "var(--danger-ink)" : "var(--muted)";
       });
 
@@ -2746,6 +2711,7 @@
       function normalizeUrl(u) { return String(u || "").trim().replace(/\/+$/, ""); }
 
       async function callAiBridge({ task = "texto", prompt, contents, systemInstruction }) {
+        if (!RAC) raNeedCore();
         const mode = localStorage.getItem(K("conn_mode")) || "proxy";
         if (mode === "proxy") {
           const url = normalizeUrl(localStorage.getItem(K("proxy_url")));
@@ -2780,10 +2746,12 @@
       }
 
       $("btn-format-ai").addEventListener("click", async () => {
+        if (!RAC) { showToast(RA_CORE_MSG); return; }
         const base = $("nota-output").value.trim() || buildNom004Note();
         const baseAi = stripForAi(base, [$("nota-folio").value, getActiveFicha()?.folio]); /* sin folio ni línea Elabora */
         aiElaboraLine = (base.match(/^[ \t]*Elabora:.*$/im) || [""])[0].trim();
         const pii = detectPii(baseAi);
+        if (pii.noVerificado) { showToast(RA_CORE_MSG); return; }
         if (pii.length && !await appConfirm("Posibles datos personales (LFPDPPP)", "Se detectó " + pii.join(", ") + ". ¿Continuar?")) return;
         $("btn-format-ai").disabled = true; showToast("Puliendo nota obstétrica con IA...");
         try {
@@ -3227,6 +3195,7 @@
         $("rol-next-badge").textContent = nextGuardia ? "Próx: " + nextGuardia : (startStr ? "Rol activo" : "Sin rol");
       }
       $("btn-rol-save").addEventListener("click", () => {
+        if (!RAC) { showToast(RA_CORE_MSG); return; }
         try { localStorage.setItem(K("rol"), JSON.stringify(raRolMerge((() => { try { return JSON.parse(localStorage.getItem(K("rol")) || "null"); } catch { return null; } })(), { nombre: $("rol-nombre").value, cada: Number($("rol-cada").value), inicio: $("rol-inicio").value, horario: $("rol-horario").value }))); } catch {}
         renderRolCal(); showToast("Rol de guardias guardado.");
       });
@@ -3288,7 +3257,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 43 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 45 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3363,10 +3332,11 @@
 
       // Respaldo cifrado AES-GCM 256
       async function deriveAesKey(pass, salt, iter) {
-        const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter || RA_BK_ITER_LEGACY, hash: "SHA-256" }, baseKey, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+        if (!RAC) raNeedCore();
+        return RAC.crypto.deriveKey(pass, salt, iter || RA_BK_ITER_LEGACY);
       }
       $("btn-bk-crear").addEventListener("click", async () => {
+        if (!RAC) { showToast(RA_CORE_MSG); return; }
         const p1 = $("bk-pass").value, p2 = $("bk-pass2").value;
         if (p1.length < 8 || p1 !== p2) { showToast("Usa una contraseña de al menos 8 caracteres que coincida."); return; }
         const payload = { app: "gyo-assist", schemaVersion: 1, specialty: "gine", exportedAt: new Date().toISOString(), data: {} };
@@ -3377,15 +3347,17 @@
         const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
         const key = await deriveAesKey(p1, salt, RA_BK_ITER);
         const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(payload)));
-        const b64 = (arr) => btoa(String.fromCharCode(...new Uint8Array(arr)));
+        const b64 = (arr) => RAC.crypto.b64(arr);
         const out = JSON.stringify({ app: "resident-assist-backup", v: 2, iter: RA_BK_ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) }, null, 2);
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([out], { type: "application/json" }));
+        const url = URL.createObjectURL(new Blob([out], { type: "application/json" }));
+        a.href = url;
         a.download = "gyo-assist-respaldo-" + todayISO() + ".json";
-        a.click(); showToast("Respaldo cifrado descargado.");
+        a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); showToast("Respaldo cifrado descargado.");
       });
       $("bk-file").addEventListener("change", async (e) => {
         const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
+        if (!RAC) { showToast(RA_CORE_MSG); return; }
         const pass = $("bk-pass").value;
         if (pass.length < 8) { showToast("Escribe la contraseña del respaldo en el campo Contraseña."); return; }
         try {
@@ -3400,7 +3372,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 43 Pruebas Determinísticas Obstétricas / Ginecológicas
+      // 45 Pruebas Determinísticas Obstétricas / Ginecológicas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["SDG por FUM exacta (70 días = 10.0 SDG)", () => { const r = computeSdgFromFum("2026-01-01", new Date(2026, 2, 12)); return r && r.weeks === 10 && r.remDays === 0; }],
@@ -3484,6 +3456,50 @@
             return s3.split("\n")[0] === "Identificación: 40a M | Alergias: ninguna" && s3.indexOf("FC 83 lpm") !== -1 && s4 === "cama y EXP98765" && s.indexOf("001234") === -1 && !/Elabora/i.test(s) && s.indexOf("| |") === -1 && /40a M \| Alergias: ninguna/.test(s) && /PLAN: reposo/.test(s) &&
               stripForAi("a | b", "") === "a | b" && detectPii("Exp. 001234").indexOf("número de expediente") !== -1 && detectPii("Dolor torácico").length === 0 &&
               entrega.indexOf("EXP987654") === -1 && entrega.indexOf("JP") !== -1;
+          }],
+          ["v1.5: Usa el núcleo RACore 1.0 (las envolturas delegan y dan lo mismo que el núcleo)", () => {
+            if (!RAC || window.RACore !== RAC || !/^1\./.test(RACore.version)) return false;
+            const entradas = [{ candidates: [{ content: { parts: [{ text: "a" }, { text: "b" }] } }] }, { ok: true, text: "t" }, {}, null];
+            const claves = ["ra_v1_rol", "ra_v1_med_cedula", "ra_v1_proxy_token", "ra_v1_fichas", "ra_v1_gyo_fichas", "ra_v1_mg_fichas", "ra_v1_zz_history", "otra"];
+            const dd = deriveAesKey("prueba-ra", new Uint8Array(16), 1000); dd.catch(() => {});
+            const folio = "EXP-998877", nota = "Elabora: Dr. X\nIdentificación: 28a F | " + folio + " | cama 3\nFC 83 lpm";
+            return entradas.every((x) => raBridgeText(x) === RACore.bridge.text(x)) &&
+              claves.every((k) => raIsShared(k) === RACore.keys.isShared(k) && raIsOwn(k) === RACore.keys.isOwn(k, "gyo") &&
+                raBackupTarget(k, APP_META.id) === RACore.keys.backupTarget(k, APP_META.id, { appKey: "gyo", appId: APP_META.id, legacyOwn: RA_LEGACY_OWN }) &&
+                raBackupTarget(k, "otra-assist") === RACore.keys.backupTarget(k, "otra-assist", { appKey: "gyo", appId: APP_META.id, legacyOwn: RA_LEGACY_OWN })) &&
+              raBackupTarget("ra_v1_fichas", APP_META.id) === "ra_v1_gyo_fichas" &&
+              raRolRead({ pattern: 5, anchor: "2026-12-01" }).cada === RACore.rol.read({ pattern: 5, anchor: "2026-12-01" }).cada &&
+              stripForAi(nota, [folio]) === RACore.pii.stripForAi(nota, [folio], { profile: "mg" }) && stripForAi(nota, [folio]).indexOf(folio) === -1 &&
+              detectPii("CURP GAML010426HGTXYZ01 Tel 4431234567").join() === RACore.pii.detect("CURP GAML010426HGTXYZ01 Tel 4431234567", "a4").join() &&
+              dd instanceof Promise && String(deriveAesKey).indexOf("RAC.crypto.deriveKey") !== -1 && String(raBridgeText).indexOf("RAC.bridge.text") !== -1;
+          }],
+          ["v1.5: modo seguro sin núcleo — calculadoras siguen; IA, rol y respaldo fallan cerrado y no mandan nada", () => {
+            const sv = RAC, realFetch = window.fetch, llamadas = [];
+            const kk = ["conn_mode", "proxy_url", "proxy_token"].map((n) => K(n)), oldK = kk.map((k) => localStorage.getItem(k));
+            try {
+              window.fetch = (u) => { llamadas.push(String(u)); return Promise.reject(new Error("prueba")); };
+              localStorage.setItem(K("conn_mode"), "proxy"); localStorage.setItem(K("proxy_url"), "https://puente.invalid/x"); localStorage.removeItem(K("proxy_token"));
+              const verificar = () => {
+                const a = detectPii("Tel 4431234567"), b = detectPii("Trabajo de parto");
+                let lanza = false; try { stripForAi("texto", ["EXP-998877"]); } catch (_) { lanza = true; }
+                let lanzaRol = false; try { raRolMerge(null, { cada: 3, inicio: "2026-12-02" }); } catch (_) { lanzaRol = true; }
+                callAiBridge({ prompt: "x" }).catch(() => {});
+                deriveAesKey("p", new Uint8Array(16), 1000).catch(() => {});
+                return a.noVerificado === true && b.noVerificado === true && b.length > 0 && lanza && lanzaRol && llamadas.length === 0;
+              };
+              RAC = null;
+              raMigrateLegacy();
+              const sinNucleo = verificar() && raIsShared("ra_v1_rol") === false && raIsOwn("ra_v1_gyo_fichas") === false && raBackupTarget("ra_v1_rol", APP_META.id) === null &&
+                raBridgeText({ text: "x" }) === "" && raRolRead({ cada: 5 }).cada === 4 &&
+                computeSdgFromFum("2026-01-01", new Date(2026, 2, 12)).weeks === 10 && computeIom(58, 160, 66, false).cat === "Peso normal";
+              RAC = { keys: sv.keys, rol: sv.rol, crypto: sv.crypto, bridge: sv.bridge, pii: { detect() { throw new Error("falla"); }, stripForAi() { throw new Error("falla"); } } };
+              const ra = detectPii("Tel 4431234567"), rb = detectPii("Trabajo de parto");
+              let rl = false; try { stripForAi("texto", ["EXP-998877"]); } catch (_) { rl = true; }
+              return sinNucleo && ra.noVerificado === true && rb.noVerificado === true && rb.length > 0 && rl;
+            } finally {
+              RAC = sv; window.fetch = realFetch;
+              kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
+            }
           }]
         ];
         let ok = 0; const fails = [];
