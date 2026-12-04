@@ -45,7 +45,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.4 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.5 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1579,7 +1579,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip">GERI · v1.4</span></h1>
+          <h1>Geri Assist <span class="ver-chip">GERI · v1.5</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2378,7 +2378,7 @@
       <div class="band-hero">
         <span class="tag tag-gold">Art. 29–30 RIS · Beers 2023</span>
         <h2 class="page-title">Receta Geriátrica Segura</h2>
-        <p class="page-sub">8 protocolos geriátricos, candados automáticos Beers/ACB, bloqueo Parkinson/Lewy, ajuste renal y receta individual para controlados Grupo II/III.</p>
+        <p class="page-sub">8 protocolos geriátricos, candados automáticos Beers/ACB, bloqueo Parkinson/Lewy, ajuste renal y receta individual para controlados Grupo II.</p>
       </div>
 
       <div class="pad">
@@ -2487,7 +2487,7 @@
           <div class="output-box" id="rx-preview-normal"></div>
 
           <div id="rx-ctrl-wrap" class="hidden" style="margin-top:14px;">
-            <p class="mini-label danger-text">Receta Individual Aparte — Controlados Grupo II/III (Cantidad en número y letra)</p>
+            <p class="mini-label danger-text">Receta Individual Aparte — Controlados Grupo II (Cantidad en número y letra)</p>
             <div class="output-box" id="rx-preview-ctrl"></div>
           </div>
 
@@ -2776,7 +2776,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP-START</span>
       </div>
-      <p class="foot-name">Geri Assist v1.4 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.5 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -2931,9 +2931,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (48 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (49 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 48 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 49 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -3607,8 +3607,8 @@
       omeprazol: { name: "Omeprazol", pres: "Cápsulas 20 mg", dosis: "1 cápsula VO 30 min antes del desayuno por tiempo limitado", dias: 14, cant: 1, acb: 0, ctrl: null, beers: "IBP >8 semanas sin indicación sólida (Beers): riesgo C. difficile, fracturas e hipomagnesemia." },
       lactulosa: { name: "Lactulosa", pres: "Jarabe 10 g / 15 mL", dosis: "15 mL VO cada 12–24 h titulando a 1 evacuación blanda diaria", dias: 15, cant: 1, acb: 0, ctrl: null, beers: null },
       gabapentina: { name: "Gabapentina", pres: "Cápsulas 300 mg", dosis: "Iniciar 100–300 mg VO por la noche; ajustar a TFG (evitar con opioides)", dias: 30, cant: 1, acb: 0, ctrl: null, tfgCaution: 60, beers: "Riesgo de sedación, mareo y caídas; evitar combinación con opioides (Beers 2023)." },
-      tramadol: { name: "Tramadol", pres: "Cápsulas 50 mg (Fracción III)", dosis: "25–50 mg VO cada 8–12 h solo si dolor moderado refractario (vigilar delirium/estreñimiento)", dias: 7, cant: 1, acb: 2, ctrl: "Grupo III", tfgCaution: 30, beers: "Opioide débil con riesgo de delirium, hipoglucemia, hiponatremia y caídas." },
-      clonazepam: { name: "Clonazepam", pres: "Tabletas 0.5 mg (Fracción II/III)", dosis: "EVITAR inicio; solo pauta de descenso gradual supervisado", dias: 14, cant: 1, acb: 0, ctrl: "Grupo II/III", beers: "BENZODIACEPINA (Beers 2023 — EVITAR): alto riesgo de caídas, fractura de cadera, delirium y dependencia." },
+      tramadol: { name: "Tramadol", pres: "Cápsulas 50 mg (Fracción III)", dosis: "25–50 mg VO cada 8–12 h solo si dolor moderado refractario (vigilar delirium/estreñimiento)", dias: 7, cant: 1, acb: 2, ctrl: "Grupo II", tfgCaution: 30, beers: "Opioide débil con riesgo de delirium, hipoglucemia, hiponatremia y caídas." },
+      clonazepam: { name: "Clonazepam", pres: "Tabletas 0.5 mg (Fracción III)", dosis: "EVITAR inicio; solo pauta de descenso gradual supervisado", dias: 14, cant: 1, acb: 0, ctrl: "Grupo II", beers: "BENZODIACEPINA (Beers 2023 — EVITAR): alto riesgo de caídas, fractura de cadera, delirium y dependencia." },
       difenhidramina: { name: "Difenhidramina", pres: "Cápsulas 25 mg", dosis: "EVITAR en adulto mayor", dias: 3, cant: 1, acb: 3, ctrl: null, beers: "ANTIHISTAMÍNICO 1ª GEN (ACB 3 · Beers — EVITAR): alta toxicidad anticolinérgica y delirium." },
       ibuprofeno: { name: "Ibuprofeno", pres: "Tabletas 400 mg", dosis: "EVITAR uso crónico en adulto mayor", dias: 3, cant: 1, acb: 0, ctrl: null, tfgBlock: 60, beers: "AINE ORAL (Beers 2023 — EVITAR): sangrado digestivo, LRA e insuficiencia cardiaca." },
       glibenclamida: { name: "Glibenclamida", pres: "Tabletas 5 mg", dosis: "EVITAR en adulto mayor (sustituir por alternativa segura)", dias: 30, cant: 1, acb: 0, ctrl: null, tfgBlock: 60, beers: "SULFONILUREA VIDA MEDIA LARGA (Beers 2023 — EVITAR): alto riesgo de hipoglucemia grave prolongada." }
@@ -5161,7 +5161,7 @@
       // Excluye estrictamente tokens, API keys y fichas PII
       const payload = {
         app: "geri-assist",
-        version: "1.4",
+        version: "1.5",
         exportedAt: new Date().toISOString(),
         theme: localStorage.getItem(KEYS.THEME) || "dark",
         doc: lsGet(KEYS.DOC, null),
@@ -5202,7 +5202,7 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 48 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 49 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runSelfTests() {
       const tests = [
@@ -5390,6 +5390,11 @@
             if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
             if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
           }
+        }],
+        ["49. v1.5: clasificación LGS art. 226 — tramadol y clonazepam Grupo II (ya no II/III ni III)", () => {
+          const tr = DRUG_CATALOG.tramadol, cl = DRUG_CATALOG.clonazepam;
+          return tr.ctrl === "Grupo II" && cl.ctrl === "Grupo II" && !/II\/III/.test(cl.pres) && !/II\/III/.test(cl.ctrl) &&
+            Object.keys(DRUG_CATALOG).every((k) => !DRUG_CATALOG[k].ctrl || DRUG_CATALOG[k].ctrl === "Grupo II");
         }]
       ];
 
