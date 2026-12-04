@@ -21,9 +21,9 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── anest/ Anest Assist v1.6 (55 pruebas, tema Base44)
     ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
     ├── geri/  Geri Assist v1.5  (49 pruebas)
-    ├── orl/   ORL Assist v1.2   (67 pruebas)
-    ├── oftalmo/ Oftalmo Assist v1.2 (65 pruebas)
-    ├── radio/ Radio Assist v1.2 (52 pruebas)
+    ├── orl/   ORL Assist v1.3   (68 pruebas)
+    ├── oftalmo/ Oftalmo Assist v1.3 (66 pruebas)
+    ├── radio/ Radio Assist v1.3 (53 pruebas)
     ├── receta/ Recetario v1.3.1   (49 pruebas, bóveda cifrada, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```

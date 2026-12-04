@@ -65,7 +65,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
    - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.
    - **Oftalmo:** tope de acetazolamida en el día 2; dosis inicial de manitol; tope de prednisona en arteritis de células gigantes (60 u 80 mg); antibiótico del Cuadro Básico para conjuntivitis.
    - **Radio:** premedicación IV pediátrica.
-   - **ORL, Oftalmo y Radio:** citar la GPC CENETEC que corresponda en cada protocolo.
+   - ~~**ORL, Oftalmo y Radio:** citar la GPC que corresponda~~ hecho (4 dic 2026, v1.3 de las tres; detalle en `docs/AUDITORIA-GPC-ORL-OFT-RADIO.md`). Las diferencias de dosis GPC frente a guía internacional (Bell, rinosinusitis, otitis externa, faringoamigdalitis) las decide el médico. No enlazar `cenetec-difusion.com` (ya no es del CENETEC; lo vigila `pruebas/dominios-prohibidos.test.cjs`).
 10. **Hoja de ruta de MG «al más alto nivel» (3 dic 2026).** Se hace una versión por bloque; cada bloque clínico pasa por el auditor clínico y por la aprobación escrita del médico.
     - ~~**v1.5 · Historia clínica completa NOM-004:**~~ hecha (3 dic 2026, MG v1.5, clave `ra_v1_mg_hc`).
       Esquema común para las 14 apps, compatible con el futuro expediente. Se guarda solo en el teléfono, no va a la IA y se puede imprimir o exportar a PDF.
@@ -108,7 +108,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 58/58 (v1.5.5, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 49/49 (v1.8, RACore 1.1), GyO 50/50 (v1.7, RACore 1.1), MI 52/52 (v1.7, RACore 1.1), Pedi 54/54 (v1.7, RACore 1.1), ORL 67/67 (v1.2, RACore 1.1), Oftalmo 65/65 (v1.2, RACore 1.1), Radio 52/52 (v1.2, RACore 1.1), Psiq 49/49 (v1.6, RACore 1.1), Urg 55/55 (v1.4, RACore 1.1), Geri 49/49 (v1.5, RACore 1.1), Anest 55/55 (v1.6, RACore 1.1), Recetario 49/49 (v1.3.1), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 58/58 (v1.5.5, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 49/49 (v1.8, RACore 1.1), GyO 50/50 (v1.7, RACore 1.1), MI 52/52 (v1.7, RACore 1.1), Pedi 54/54 (v1.7, RACore 1.1), ORL 68/68 (v1.3, RACore 1.1), Oftalmo 66/66 (v1.3, RACore 1.1), Radio 53/53 (v1.3, RACore 1.1), Psiq 49/49 (v1.6, RACore 1.1), Urg 55/55 (v1.4, RACore 1.1), Geri 49/49 (v1.5, RACore 1.1), Anest 55/55 (v1.6, RACore 1.1), Recetario 49/49 (v1.3.1), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

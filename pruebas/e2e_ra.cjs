@@ -137,7 +137,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.2', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.2', /Oftalmo Assist/], ['radio', 'radio-assist-v1.2', /Radio Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.3', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.3', /Oftalmo Assist/], ['radio', 'radio-assist-v1.3', /Radio Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -182,9 +182,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['gyo', 'gyo-assist-v1.7', /GyO Assist/],
     ['mi', 'mi-assist-v1.7', /MI Assist/],
     ['pedi', 'pedi-assist-v1.7', /Pedi Assist/],
-    ['orl', 'orl-assist-v1.2', /ORL Assist/],
-    ['oftalmo', 'oftalmo-assist-v1.2', /Oftalmo Assist/],
-    ['radio', 'radio-assist-v1.2', /Radio Assist/]
+    ['orl', 'orl-assist-v1.3', /ORL Assist/],
+    ['oftalmo', 'oftalmo-assist-v1.3', /Oftalmo Assist/],
+    ['radio', 'radio-assist-v1.3', /Radio Assist/]
   ];
   const pagesA = {};
   for (const [id, cache, tit] of extraA) {
