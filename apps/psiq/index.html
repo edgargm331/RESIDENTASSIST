@@ -1399,7 +1399,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.5 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.6 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1503,7 +1503,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip">PSIQ · v1.5</span></h1>
+          <h1>Psiq Assist <span class="ver-chip">PSIQ · v1.6</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2049,7 +2049,7 @@
     <!-- PESTAÑA 3: 8 PROTOCOLOS PSIQUIÁTRICOS Y RECETA ART. 29–30 RIS + CONTROLADOS -->
     <section id="tab-rx" class="tab-panel" aria-label="Recetas y Protocolos">
       <div class="band-hero">
-        <span class="tag tag-gold">Art. 29–30 RIS · Grupo II y III</span>
+        <span class="tag tag-gold">Art. 29–30 RIS · Grupos I y II</span>
         <h2 class="page-title">Protocolos y Receta Psiquiátrica</h2>
         <p class="page-sub">Candados automáticos de embarazo/Valproato, QTc, riesgo serotoninérgico y separación automática de controlados con cantidad en número y letra.</p>
       </div>
@@ -2101,7 +2101,7 @@
           <div class="mini-label" style="margin-top:16px;">Vista previa · Receta Estándar</div>
           <div class="output-box" id="rx-preview-std"></div>
 
-          <div class="mini-label" style="margin-top:14px;">Vista previa · Recetas Individuales Controlados (Grupo II / III)</div>
+          <div class="mini-label" style="margin-top:14px;">Vista previa · Recetas Individuales Controlados (Grupo I / II)</div>
           <div class="output-box" id="rx-preview-ctrl"></div>
 
           <div class="btn-grid">
@@ -2312,7 +2312,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.5 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.6 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2404,9 +2404,9 @@
         <div class="alert" id="cfg-bk-status"></div>
       </div>
       <div class="modal-section">
-        <h4>4. Suite de 48 Pruebas Determinísticas</h4>
+        <h4>4. Suite de 49 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 48 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 49 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -2668,7 +2668,7 @@
     }
 
     // =========================================================================
-    // 2. NÚMERO A LETRA EN ESPAÑOL (CONTROLADOS GRUPO II / III RIS)
+    // 2. NÚMERO A LETRA EN ESPAÑOL (CONTROLADOS GRUPO I / II RIS)
     // =========================================================================
     function numberToSpanishWords(n) {
       const num = Math.floor(Number(n));
@@ -2834,11 +2834,11 @@
       { id: "lamotrigina", name: "Lamotrigina", pres: "Tabletas 25 mg", defDose: "25 mg", defFreq: "VO cada 24 h por 14 días (titulación lenta por riesgo SSJ)", defDays: 14, defQty: 14, unit: "tabletas", group: "IV", tags: ["estabilizador"] },
       { id: "biperideno", name: "Biperideno", pres: "Tabletas 2 mg", defDose: "2 mg", defFreq: "VO cada 12 h en caso de EPS", defDays: 14, defQty: 28, unit: "tabletas", group: "IV", tags: ["anticolinergico"] },
       { id: "propranolol", name: "Propranolol", pres: "Tabletas 40 mg", defDose: "20 mg", defFreq: "VO cada 12 h (vigilar FC y TA)", defDays: 30, defQty: 30, unit: "tabletas", group: "IV", tags: ["beta"] },
-      { id: "clonazepam", name: "Clonazepam", pres: "Tabletas 2 mg (o gotas 2.5 mg/mL)", defDose: "0.5 mg", defFreq: "VO cada 24 h por la noche (uso corto)", defDays: 14, defQty: 14, unit: "tabletas", group: "II/III", controlled: true, tags: ["bzd", "cns", "preg_warn"] },
-      { id: "lorazepam", name: "Lorazepam", pres: "Tabletas 1 mg", defDose: "1 mg", defFreq: "VO cada 12 h por 7–14 días", defDays: 14, defQty: 28, unit: "tabletas", group: "II/III", controlled: true, tags: ["bzd", "cns", "preg_warn"] },
-      { id: "alprazolam", name: "Alprazolam", pres: "Tabletas 0.5 mg", defDose: "0.25 mg", defFreq: "VO cada 12 h en crisis (uso breve)", defDays: 14, defQty: 20, unit: "tabletas", group: "II/III", controlled: true, tags: ["bzd", "cns", "preg_warn"] },
-      { id: "zolpidem", name: "Zolpidem", pres: "Tabletas 10 mg", defDose: "5–10 mg", defFreq: "VO al acostarse (máx. 2 semanas)", defDays: 14, defQty: 14, unit: "tabletas", group: "III", controlled: true, tags: ["hipnotico", "cns", "preg_warn"] },
-      { id: "metilfenidato", name: "Metilfenidato", pres: "Tabletas 10 mg", defDose: "10 mg", defFreq: "VO cada 12 h (mañana y mediodía)", defDays: 30, defQty: 60, unit: "tabletas", group: "II", controlled: true, tags: ["estimulante"] }
+      { id: "clonazepam", name: "Clonazepam", pres: "Tabletas 2 mg (o gotas 2.5 mg/mL)", defDose: "0.5 mg", defFreq: "VO cada 24 h por la noche (uso corto)", defDays: 14, defQty: 14, unit: "tabletas", group: "II", controlled: true, tags: ["bzd", "cns", "preg_warn"] },
+      { id: "lorazepam", name: "Lorazepam", pres: "Tabletas 1 mg", defDose: "1 mg", defFreq: "VO cada 12 h por 7–14 días", defDays: 14, defQty: 28, unit: "tabletas", group: "II", controlled: true, tags: ["bzd", "cns", "preg_warn"] },
+      { id: "alprazolam", name: "Alprazolam", pres: "Tabletas 0.5 mg", defDose: "0.25 mg", defFreq: "VO cada 12 h en crisis (uso breve)", defDays: 14, defQty: 20, unit: "tabletas", group: "II", controlled: true, tags: ["bzd", "cns", "preg_warn"] },
+      { id: "zolpidem", name: "Zolpidem", pres: "Tabletas 10 mg", defDose: "5–10 mg", defFreq: "VO al acostarse (máx. 2 semanas)", defDays: 14, defQty: 14, unit: "tabletas", group: "II", controlled: true, legalNote: "POR PRECISAR: zolpidem no figura en las listas del art. 245 LGS consultadas; se maneja como Grupo II.", tags: ["hipnotico", "cns", "preg_warn"] },
+      { id: "metilfenidato", name: "Metilfenidato", pres: "Tabletas 10 mg", defDose: "10 mg", defFreq: "VO cada 12 h (mañana y mediodía)", defDays: 30, defQty: 60, unit: "tabletas", group: "I", controlled: true, tags: ["estimulante"] }
     ];
 
     const RX_PROTOCOLS = [
@@ -4227,11 +4227,18 @@
         notes: (custom && custom.notes) || "",
         group: cat.group,
         controlled: Boolean(cat.controlled),
+        legalNote: cat.legalNote || "",
         tags: cat.tags || []
       });
       renderRx();
     }
 
+    /* v1.6: texto regulatorio por grupo (LGS art. 226). I = recetario especial COFEPRIS; II = receta retenida. */
+    function rxCtrlLabel(group) { return group === "I" ? "RECETARIO ESPECIAL COFEPRIS" : "RECETA INDIVIDUAL"; }
+    function rxLegalLine(group) {
+      if (group === "I") return "Grupo I (estupefaciente, LGS art. 234): requiere Recetario Especial COFEPRIS con código de barras.";
+      return "Vigencia legal: 30 días naturales; máx. 2 presentaciones (LGS arts. 226, 245-III y 251). Receta retenida en farmacia.";
+    }
     function formatRxHeader(doc, isControlled, ctrlGroup) {
       const ptName = $("rx-pt-name").value.trim() || "[NOMBRE / INICIALES DEL PACIENTE]";
       const ptAge = $("rx-pt-age").value.trim();
@@ -4274,7 +4281,7 @@
           .map((it, idx) => {
             const isBlocked = flags.preg && (it.tags || []).includes("preg_block");
             const cls = "rx-item" + (it.controlled ? " rxi-controlado" : "") + (isBlocked ? " rxi-blocked" : "");
-            const ctrlTag = it.controlled ? '<span class="rxi-ctrl">CONTROLADO GRUPO ' + escapeHtml(it.group) + " · RECETA INDIVIDUAL</span>" : "";
+            const ctrlTag = it.controlled ? '<span class="rxi-ctrl">CONTROLADO GRUPO ' + escapeHtml(it.group) + " · " + rxCtrlLabel(it.group) + "</span>" : "";
             const blockTag = isBlocked ? '<span class="rxi-ctrl">BLOQUEADO POR EMBARAZO</span>' : "";
             return (
               '<details class="' + cls + '">' +
@@ -4343,7 +4350,7 @@
               "   Dosis: " + it.dose + " | " + it.freq + " | Por " + it.days + " días\n" +
               "   " + formatControlledQuantity(it.qty, it.unit) +
               (it.notes ? "\n   Indicación: " + it.notes : "") + "\n\n" +
-              "Vigencia legal: 30 días naturales (Art. 226 LGS / RIS). Receta retenida en farmacia.\n\n" +
+              rxLegalLine(it.group) + (it.legalNote ? "\n" + it.legalNote : "") + "\n\n" +
               "Firma autógrafa del médico: ___________________________"
             );
           })
@@ -5206,7 +5213,7 @@
         // NUNCA exportar tokens ni API keys (candado de seguridad Resident Assist)
         const plainPayload = {
           app: "psiq-assist",
-          version: "1.5",
+          version: "1.6",
           exportedAt: new Date().toISOString(),
           doctor: raDoctorGet(),
           rol: LS.get(STORAGE_KEYS.rol, null),
@@ -5257,7 +5264,7 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 48 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 49 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runDeterministicTests() {
       const tests = [
@@ -5331,7 +5338,7 @@
           const r = evaluateRxLocks([{ ...s1, dose: "50 mg" }, { ...s2, dose: "20 mg" }], {});
           return r.alerts.some((a) => a.text.includes("SEROTONINÉRGICO"));
         }],
-        ["39. Controlado Grupo II/III formatea cantidad en número y letra", () => formatControlledQuantity(30, "tabletas") === "Surtir: 30 (treinta) tabletas" && formatControlledQuantity(14, "tabletas") === "Surtir: 14 (catorce) tabletas"],
+        ["39. Controlado Grupo I/II formatea cantidad en número y letra", () => formatControlledQuantity(30, "tabletas") === "Surtir: 30 (treinta) tabletas" && formatControlledQuantity(14, "tabletas") === "Surtir: 14 (catorce) tabletas"],
         // Labs & PII (40)
         ["40. Labs Clozapina ANC 850 + CPK 1500 + detector PII CURP", () => {
           const lr = evaluateLabs({ anc: 850, cpk: 1500 });
@@ -5471,6 +5478,13 @@
             if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
             if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
           }
+        }],
+        ["49. v1.6: clasificación LGS art. 226 — benzodiacepinas y zolpidem Grupo II (zolpidem POR PRECISAR), metilfenidato Grupo I con recetario especial", () => {
+          const g = (id) => RX_CATALOG.find((x) => x.id === id);
+          return ["clonazepam", "lorazepam", "alprazolam", "zolpidem"].every((id) => g(id).group === "II") &&
+            g("metilfenidato").group === "I" && /POR PRECISAR/.test(g("zolpidem").legalNote) &&
+            /Recetario Especial COFEPRIS/.test(rxLegalLine("I")) && /máx\. 2 presentaciones/.test(rxLegalLine("II")) &&
+            rxCtrlLabel("I") === "RECETARIO ESPECIAL COFEPRIS" && rxCtrlLabel("II") === "RECETA INDIVIDUAL";
         }]
       ];
 
