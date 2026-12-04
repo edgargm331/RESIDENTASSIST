@@ -22,7 +22,7 @@ Plataforma de apps de guardia **offline-first** para residentes y m√©dicos en M√
 | mi | MI Assist | v1.5 | 47 | A |
 | pedi | Pedi Assist | v1.5 | 49 | A |
 | cx | Cx Assist | v1.6 | 44 | A |
-| psiq | Psiq Assist | v1.3 | 42 | B (`STORAGE_KEYS`, `LS`) |
+| psiq | Psiq Assist | v1.4 | 44 | B (`STORAGE_KEYS`, `LS`) |
 | urg | Urg Assist | v1.2 | 49 | C (`KEYS`, ES5) |
 | geri | Geri Assist | v1.2 | 42 | D (`KEYS`, `GERI.*`) |
 | orl | ORL Assist | v1.1 | 63 | A (derivada de MG) |

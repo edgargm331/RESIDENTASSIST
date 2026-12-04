@@ -16,7 +16,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── gyo/   GyO Assist v1.5   (45 pruebas)
     ├── mi/    MI Assist v1.5    (47 pruebas)
     ├── pedi/  Pedi Assist v1.5  (49 pruebas)
-    ├── psiq/  Psiq Assist v1.3  (42 pruebas)
+    ├── psiq/  Psiq Assist v1.4  (44 pruebas)
     ├── urg/   Urg Assist v1.2   (49 pruebas)
     ├── anest/ Anest Assist v1.3 (48 pruebas, tema Base44)
     ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
