@@ -58,12 +58,12 @@ Está inspirado en una app comercial de recetas que usa el médico.
 - **LFPDPPP:** aviso de privacidad simplificado para el paciente.
 
 ## Contenido clínico mínimo (auditor clínico y aprobación escrita del médico)
-- **Catálogo:** unos 35 genéricos de MG, TyO y Anest, sin dosis sugeridas. Se puede escribir un medicamento libre, que queda «sin verificación de alertas».
+- **Catálogo:** 402 genéricos (pedido del médico, 3 dic 2026), en 5 capítulos en `docs/recetario-catalogo/` (`README.md` + `01`–`05`), con base en el Compendio Nacional de Insumos para la Salud y lo que ya tienen MG, TyO y Anest. Sin dosis sugeridas; el máximo diario solo sirve de tope para la alerta. Se puede escribir un medicamento libre, que queda «sin verificación de alertas».
 - **Alergias:**
   - Coincidencia por clase: alerta roja; para continuar hay que escribir el motivo.
   - Coincidencia en texto libre: aviso amarillo.
 - **Embarazo y lactancia:** cada medicamento queda en «evitar», «precaución» o «compatible». Si no hay dato, se muestra «Sin dato verificado: POR PRECISAR».
-- **Discrepancia:** tramadol es grupo III en MG y TyO, pero II en Anest; diazepam es II en Anest. La resuelve el auditor.
+- **Discrepancia:** resuelta en `docs/recetario-catalogo/README.md` (`tramadol` y `tramadol_paracetamol` en III conforme Art. 245 fr. III LGS / COFEPRIS 14 jul 2026; benzodiacepinas como `diazepam` y `clonazepam` en II; `buprenorfina` en II con `POR PRECISAR` sobre presentaciones hospitalarias). Sujeto a aprobación escrita del médico.
 
 ## Pantallas
 - **Pestañas:** Inicio, Pacientes, Receta, Historial y Perfil.
@@ -80,7 +80,7 @@ Está inspirado en una app comercial de recetas que usa el médico.
 - **Autodiagnóstico:** 30 pruebas o más.
 
 ## Fases
-- **Fase 0:** catálogo auditado, en `docs/RECETARIO-catalogo.md`, y aprobación del médico.
+- **Fase 0:** **redactada y verificada** (402 genéricos en 5 capítulos en `docs/recetario-catalogo/` + `pruebas/recetario-catalogo.test.cjs`, pendiente de aprobación escrita del médico de los puntos `POR PRECISAR`). Al aprobarse, se genera `apps/receta/catalogo.js`, precacheado.
 - **v1.0:** la app, más el Hub v0.7 y e2e.
 - **v1.1:** logo, sello y marca de agua.
 - **v1.2:** estudios y referencia.
@@ -93,7 +93,7 @@ Está inspirado en una app comercial de recetas que usa el médico.
 3. **Cuota de almacenamiento.**
 4. **Firma estampada frente a la firma autógrafa que pide el RIS:** se resuelve con la decisión 1.
 
-## Decisiones del médico (pendientes)
+## Decisiones del médico (aprobadas el 3 dic 2026: «Aprobadas, adelante»)
 1. **Firma:** estampada solo en recetas ordinarias. Controlados II y III y antibióticos llevan línea para firmar a mano.
-2. **Catálogo inicial:** unos 35 genéricos, sin dosis sugeridas. Se aprueba después de la auditoría.
+2. **Catálogo inicial:** sin dosis sugeridas; se aprueba después de la auditoría. El médico pidió ampliarlo de 35 a unos 400 genéricos (3 dic 2026).
 3. **Código de recuperación:** 24 caracteres, para imprimir o anotar al crear la bóveda.

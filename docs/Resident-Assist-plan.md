@@ -93,6 +93,9 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
     - ORL y Oftalmo: exploración dirigida.
     - Radio: solicitud e indicación del estudio.
     - Urg: triaje.
+12. **Recetario independiente (`apps/receta/`, plan en `docs/PLAN-RECETARIO.md`):**
+    - Decisiones de arquitectura y operación aprobadas el 3 dic 2026 (bóveda cifrada con frase, firma dibujada cifrada solo en ordinarias, código de recuperación de 24 caracteres, sin IA).
+    - **Fase 0 (catálogo):** redactada en `docs/recetario-catalogo/` (402 genéricos en 5 capítulos sin dosis sugeridas, con base en CNIS + MG/TyO/Anest y pruebas en `pruebas/recetario-catalogo.test.cjs`). **Pendiente aprobación escrita del médico** (y puntos `POR PRECISAR`) para construir `apps/receta/catalogo.js` y `v1.0`.
 9. **Idea en refinamiento: tipografía clásica (diseño del médico en Google Stitch, 3 dic 2026).** El proyecto «Resident Assist Base44» en Stitch del médico propone:
    - Crimson Pro (serifa editorial) en títulos y encabezados, y Commissioner en texto y controles, sobre la paleta negra y dorada Base44.
    - Pantallas ya diseñadas: Hub v0.6 y Perfil del Médico, cada una en móvil y en escritorio.
