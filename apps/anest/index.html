@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>Anest Assist v1.5 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.6 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.5 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.6 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -279,7 +279,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.5</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.6</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -346,7 +346,7 @@
     <section id="tab-rx" class="tab-panel" aria-label="Protocolos y Receta RIS">
       <div class="hero">
         <h1>Protocolos Anestésicos y Receta Art. 29–30 RIS</h1>
-        <p>8 protocolos NOM-006 / ASA + Receta con candados de alergia, TFG, anticoagulación neuroaxial, embarazo y controlados Grupo II/III (cantidad en letra).</p>
+        <p>8 protocolos NOM-006 / ASA + Receta con candados de alergia, TFG, anticoagulación neuroaxial, embarazo y controlados Grupo I y II (cantidad en letra).</p>
       </div>
       <div class="subnav" id="rx-subnav">
         <button class="chip-btn active" data-rxview="prot">8 Protocolos Clínicos</button>
@@ -404,7 +404,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (54 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (55 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -412,13 +412,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (54)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (55)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.5 · Anestesiología (México) · Caché <code>anest-assist-v1.5</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.6 · Anestesiología (México) · Caché <code>anest-assist-v1.6</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -571,10 +571,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.5",
+    version: "1.6",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.5",
+    cacheName: "anest-assist-v1.6",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1314,8 +1314,8 @@
     { id: "metamizol", nombre: "Metamizol sódico tabletas 500 mg", grupo: "IV", dosis: "1 tableta (500 mg) VO c/8 h por 3–5 días (máx. 2–3 g/día)", envase: "caja con 10 tabletas", clase: "pirazolona", renalMin: 30, embBlock: true, anticoagWarn: false },
     { id: "ondansetron", nombre: "Ondansetrón tabletas 8 mg", grupo: "IV", dosis: "1 tableta (8 mg) VO c/12 h si náusea/vómito por 2 días (máx. 24 mg/día)", envase: "caja con 10 tabletas", clase: "antiemetico", renalMin: 0, embBlock: false, anticoagWarn: false },
     { id: "tramadol", nombre: "Tramadol cápsulas 50 mg (Psicotrópico Grupo II)", grupo: "II", dosis: "1 cápsula (50 mg) VO c/8 h si dolor moderado por 5 días (máx. 400 mg/día)", envase: "caja con 10 cápsulas", clase: "opioide", renalMin: 30, embBlock: true, anticoagWarn: false },
-    { id: "buprenorfina", nombre: "Buprenorfina tabletas SL 0.2 mg (Grupo II)", grupo: "II", dosis: "1 tableta (0.2 mg) SL c/8–12 h en dolor moderado-severo por 5 días (máx. 1.2 mg/día)", envase: "caja con 10 tabletas sublinguales", clase: "opioide", renalMin: 0, embBlock: true, anticoagWarn: false },
-    { id: "clonazepam", nombre: "Clonazepam tabletas 0.5 mg (Psicotrópico Grupo III)", grupo: "III", dosis: "1/2 a 1 tableta (0.25–0.5 mg) VO dosis nocturna preoperatoria (máx. 2 mg/día)", envase: "caja con 30 tabletas", clase: "benzo", renalMin: 0, embBlock: true, anticoagWarn: false },
+    { id: "buprenorfina", nombre: "Buprenorfina tabletas SL 0.2 mg (Estupefaciente Grupo I — COFEPRIS)", grupo: "I", dosis: "1 tableta (0.2 mg) SL c/8–12 h en dolor moderado-severo por 5 días (máx. 1.2 mg/día)", envase: "caja con 10 tabletas sublinguales", clase: "opioide", renalMin: 0, embBlock: true, anticoagWarn: false },
+    { id: "clonazepam", nombre: "Clonazepam tabletas 0.5 mg (Psicotrópico Grupo II)", grupo: "II", dosis: "1/2 a 1 tableta (0.25–0.5 mg) VO dosis nocturna preoperatoria (máx. 2 mg/día)", envase: "caja con 30 tabletas", clase: "benzo", renalMin: 0, embBlock: true, anticoagWarn: false },
     { id: "diazepam", nombre: "Diazepam tabletas 5 mg (Psicotrópico Grupo II)", grupo: "II", dosis: "1 tableta (5 mg) VO dosis nocturna en espasmo/ansiedad (máx. 10 mg/día)", envase: "caja con 20 tabletas", clase: "benzo", renalMin: 0, embBlock: true, anticoagWarn: false },
     { id: "morfina_vo", nombre: "Morfina sulfato tabletas 10 mg (Estupefaciente Grupo I — COFEPRIS)", grupo: "I", dosis: "1 tableta (10 mg) VO c/4–6 h solo bajo protocolo de Clínica del Dolor", envase: "caja con 20 tabletas", clase: "opioide", renalMin: 30, embBlock: true, anticoagWarn: false }
   ];
@@ -1441,7 +1441,7 @@
     }
     const okCtrl = val.controlados.filter((m) => !m.blocked);
     if (okCtrl.length) {
-      parts.push(mkH("RECETA SEPARADA — CONTROLADOS GRUPO II / III (LGS Art. 226 · Vigencia 30 días)") + "\n" +
+      parts.push(mkH("RECETA SEPARADA — CONTROLADOS (LGS Art. 226 · Grupo II: receta retenida, máx. 2 presentaciones, vigencia 30 días)") + "\n" +
         okCtrl.map((m, i) => `${i+1}. ${m.nombre}\n   CANTIDAD A SURTIR (NÚMERO Y LETRA): ${m.qtyLetra} ${m.envase}.\n   Indicaciones: ${m.dosis}.${m.grupo==="I"?"\n   [AVISO LEGAL: GRUPO I EXIGE RECETARIO ESPECIAL COFEPRIS CON CÓDIGO DE BARRAS]":""}`).join("\n\n") +
         `\n\nFirma autógrafa del médico: ___________________________`);
     }
@@ -1713,7 +1713,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 54 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 55 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -1801,7 +1801,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.5//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.6//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -1965,14 +1965,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (54 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (55 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.5'", ANEST_CFG.cacheName === "anest-assist-v1.5");
+    t("01. CACHE_NAME === 'anest-assist-v1.6'", ANEST_CFG.cacheName === "anest-assist-v1.6");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2039,11 +2039,11 @@
     const rxAnt = validateRxSelection({ selectedItems: [{ id: "ketorolaco", qty: 1 }], anticoag: true });
     t("32. Candado anticoagulación neuroaxial alerta sobre Ketorolaco", rxAnt.alerts.some((a) => a.msg.includes("ANTICOAGULACIÓN")));
     const rxG2 = validateRxSelection({ selectedItems: [{ id: "paracetamol", qty: 1 }, { id: "tramadol", qty: 2 }, { id: "clonazepam", qty: 1 }] });
-    t("33. Controlados Grupo II/III separados con cantidad en letra", rxG2.ordinarios.length === 1 && rxG2.controlados.length === 2 && rxG2.controlados[0].qtyLetra === "2 (DOS)");
+    t("33. Controlados Grupo II separados con cantidad en letra", rxG2.ordinarios.length === 1 && rxG2.controlados.length === 2 && rxG2.controlados[0].qtyLetra === "2 (DOS)");
     const rxG1 = validateRxSelection({ selectedItems: [{ id: "morfina_vo", qty: 1 }] });
     t("34. Estupefaciente Grupo I emite alerta COFEPRIS Recetario Especial", rxG1.alerts.some((a) => a.msg.includes("COFEPRIS")));
     const recTxt = buildRecetaText(rxG2, "J.G.M.", "Postop", { edad: 40, peso: 70, alergias: "" });
-    t("35. Texto de receta incluye bloque separado Grupo II/III con DOS", recTxt.includes("RECETA SEPARADA") && recTxt.includes("2 (DOS)"));
+    t("35. Texto de receta incluye bloque separado de controlados con DOS", recTxt.includes("RECETA SEPARADA") && recTxt.includes("2 (DOS)"));
 
     // E. Notas NOM-004/006, Glosario y Detector PII (5)
     t("36. 8 formatos de notas NOM-004 / NOM-006 disponibles", $("nota-tipo").options.length === 8);
@@ -2065,7 +2065,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.5");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.6");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2209,6 +2209,14 @@
         if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
         if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
       }
+    })());
+
+    t("55. v1.6: clasificación LGS art. 226 — clonazepam y tramadol Grupo II; buprenorfina y morfina Grupo I (recetario especial COFEPRIS)", (() => {
+      const g = (id) => RX_CATALOG.find((m) => m.id === id);
+      const rxB = validateRxSelection({ selectedItems: [{ id: "buprenorfina", qty: 1 }] });
+      return g("clonazepam").grupo === "II" && g("tramadol").grupo === "II" && g("diazepam").grupo === "II" &&
+        g("buprenorfina").grupo === "I" && g("morfina_vo").grupo === "I" &&
+        rxB.alerts.some((a) => a.msg.includes("COFEPRIS")) && rxB.controlados.length === 1;
     })());
 
     return res;
