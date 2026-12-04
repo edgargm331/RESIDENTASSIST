@@ -9,6 +9,7 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 Pedido del médico: «se ve bien pero lo siento clunky; quiero que sea fluido, con maquetas de recetas ya hechas por padecimiento».
 - **v1.6 (ef599ee):** tarjeta «Plantillas por padecimiento» (búsqueda + Todas/Integradas/Mis plantillas). 16 plantillas de adulto copiadas de MG/ORL/GyO, sin dosis nuevas, con población, CIE-10 y guía; auditadas (`auditor-clinico`). «Guardar como plantilla» → `ra_v1_receta_plantillas` cifrada (misma DEK, AAD por sección, respaldo a-v2).
 - **v1.7 (ee725db):** captura en pocos toques: usados recientemente con el último esquema, píldoras de presentación/dosis/intervalo/días, cantidad a surtir calculada (solo formas contables), Enter abre el resultado, barra fija «Emitir PDF».
+- **v1.9:** «Repetir su última receta» del paciente activo. **v1.10:** búsqueda única (el buscador también sugiere plantillas).
 - **v1.7.1:** alergias legibles en la lista de Pacientes. **v1.8:** importa por nombre aunque traiga dosis y forma (resuelve el pendiente de Urg; el antiguo v1.5.3 nunca se publicó).
 - **Decisiones clínicas para el médico** (detalle en `docs/PLAN-RECETARIO.md`, v1.6): criterio de antibiótico en faringo (Centor ≥ 4 de MG vs prueba positiva de IDSA/ORL), OMA del adulto (MG vs ORL), valaciclovir en Bell, paracetamol/omeprazol en lumbalgia, y la cita «ACC/AHA 2024» de MG (no existe) en `apps/mg/index.html:892`.
 - `herramientas/parches/bump_docs.py` ya acepta versiones con «v» (Hub v0.9, CLAUDE.md, e2e).

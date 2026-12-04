@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.9 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.10 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -321,7 +321,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.9</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.10</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -552,7 +552,7 @@
             <span class="badge" id="rx-cat-count">402</span>
           </div>
           <div class="grid-2">
-            <input type="text" id="rx-cat-q" placeholder="Buscar genérico (ej. amoxicilina, losartán)..." />
+            <input type="text" id="rx-cat-q" placeholder="Buscar fármaco o padecimiento (ej. amoxicilina, faringitis)..." />
             <select id="rx-cat-cap">
               <option value="">Todos los capítulos</option>
               <option value="Dolor, inflamación e infecciones">01 · Dolor e infecciones</option>
@@ -745,8 +745,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (79 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (79)</button>
+          <h3>Autodiagnóstico determinístico (80 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (80)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1027,7 +1027,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.9";
+      const VERSION = "1.10";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -2499,7 +2499,16 @@
         const hits = CATALOG.filter((m) => (!cap || m.cap === cap) && (!q || m.gen.toLowerCase().includes(q) || m.id.includes(q) || m.pres.toLowerCase().includes(q))).slice(0, 40);
         $("rx-cat-count").textContent = `${hits.length} / ${CATALOG.length}`;
         const host = $("rx-cat-results");
-        host.innerHTML = hits.length ? "" : '<p class="muted">Sin coincidencias en el catálogo.</p>';
+        const tpls = q.length >= 3 ? catSearchTemplates(q) : []; // v1.10 · búsqueda única (solo con 3+ letras)
+        host.innerHTML = hits.length || tpls.length ? "" : '<p class="muted">Sin coincidencias en el catálogo.</p>';
+        tpls.forEach(({ t, propia }) => {
+          const bt = document.createElement("button");
+          bt.type = "button"; bt.className = "cat-row";
+          bt.innerHTML = `<div class="cat-top"><span class="cat-name">${esc(t.nombre)}</span><span class="badge gold">${propia ? "Mi plantilla" : "Plantilla"}</span></div>
+            <div class="muted">${esc((t.items || []).map(tplGen).join(" · "))}</div>`;
+          bt.onclick = () => openTplSheet(t, propia);
+          host.appendChild(bt);
+        });
         hits.forEach((m) => {
           const btn = document.createElement("button");
           btn.type = "button"; btn.className = "cat-row";
@@ -2683,6 +2692,14 @@
       async function bumpPlantillaUso(id) {
         const next = { items: statePlantillas.items.map((x) => (x.id === id ? Object.assign({}, x, { usos: (Number(x.usos) || 0) + 1 }) : x)) };
         try { await persistSection("plantillas", next); statePlantillas = next; } catch (_) {}
+      }
+      function catSearchTemplates(q, n) {
+        const nq = tplNorm(String(q || "").trim());
+        if (nq.length < 3) return [];
+        const out = [];
+        (vaultDek ? statePlantillas.items : []).forEach((t) => { if (tplMatches(t, nq)) out.push({ t, propia: true }); });
+        RX_PLANTILLAS.forEach((t) => { if (tplMatches(t, nq)) out.push({ t, propia: false }); });
+        return out.slice(0, n || 3);
       }
       function tplMatches(t, q) {
         if (!q) return true;
@@ -4504,7 +4521,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 79 Pruebas determinísticas */
+      /* --------------------------------------------------- 80 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -5294,6 +5311,20 @@
               $("rx-diag").value === "DX2" && $("rx-cie10").value === "B2" && $("rx-indic").value === "I2" && JSON.stringify(r2) === antes &&
               rxDraftItems[0] !== r2.items[0] && ultimaRecetaDe("pxZ") === null && ultimaRecetaDe(null) === null && ultimaRecetaDe("pxB") === r4;
           } finally { stateRecetas = prev; rxDraftItems = draft; dom.forEach(([id, v]) => { $(id).value = v; }); }
+        });
+
+        t("80. Búsqueda única: con 3+ letras el buscador también sugiere plantillas (propias primero, máx. 3); con menos no (v1.10)", () => {
+          const prev = statePlantillas;
+          try {
+            const far = catSearchTemplates("faringitis").map((x) => x.t.id);
+            const amox = catSearchTemplates("amoxicilina");
+            const ivu = catSearchTemplates("IVU").map((x) => x.t.id);
+            statePlantillas = { items: [{ id: "p_x", nombre: "Lumbalgia mía", items: [{ catId: "naproxeno" }] }] };
+            const mia = catSearchTemplates("lumbalgia");
+            return far.indexOf("faringo") >= 0 && far.length >= 2 && amox.length === 3 && ivu.indexOf("ivu") >= 0 && ivu.indexOf("ivu_fosfo") >= 0 &&
+              catSearchTemplates("am").length === 0 && catSearchTemplates("").length === 0 && catSearchTemplates("zzzzz").length === 0 &&
+              (!vaultDek || (mia[0].propia === true && mia[0].t.id === "p_x")) && mia.some((x) => x.t.id === "lumbalgia");
+          } finally { statePlantillas = prev; }
         });
 
         const passCount = res.filter((x) => x.pass).length;

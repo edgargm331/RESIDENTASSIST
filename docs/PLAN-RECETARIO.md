@@ -94,6 +94,8 @@ Está inspirado en una app comercial de recetas que usa el médico.
 - **v1.7.1:** ~~hecha~~ (4 dic 2026, solo presentación: la lista de Pacientes muestra las alergias con su nombre legible, sin códigos internos ni duplicados; `receta-assist-v1.7.1`, 77 pruebas).
 - **v1.8:** ~~hecha~~ (4 dic 2026: al importar de una especialidad reconoce el genérico aunque el nombre traiga dosis y forma («Ciprofloxacino 500 mg tabletas», «Amoxicilina / Ácido clavulánico 875/125 mg», «(Vida Suero Oral) sobres»); solo coincidencia única, desempate por la forma escrita (clindamicina en cápsulas → sistémica); si no, queda libre como antes. Resuelve el pendiente de Urg; `receta-assist-v1.8`, 78 pruebas).
 - **v1.9:** ~~hecha~~ (4 dic 2026: «Repetir su última receta» con el paciente activo: un toque carga su última receta emitida (no anulada) como borrador editable con medicamentos, diagnóstico, CIE-10 e indicaciones; la emitida no se toca; Grupo I nunca se carga; e2e lo prueba tras emitir; `receta-assist-v1.9`, 79 pruebas).
+- **v1.10:** ~~hecha~~ (4 dic 2026: búsqueda única: con 3+ letras el buscador del catálogo también sugiere hasta 3 plantillas (propias primero) por padecimiento o fármaco; un toque abre su vista previa; `receta-assist-v1.10`, 80 pruebas).
+- **Siguiente sugerido:** plantillas pediátricas por peso (requiere plan del arquitecto y aprobación del médico; el Recetario hoy no valida mg/kg) y decisiones clínicas pendientes de v1.6.
 - **Siguiente (histórico):** emisores en las especialidades (MG v1.5.6 primero; ver `docs/PLAN-RECETAR-DESDE-APPS.md`).
 
 ## Riesgos
