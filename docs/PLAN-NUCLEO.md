@@ -116,7 +116,7 @@ Archivo `core/ra-core-1.0.js`. Es un IIFE con sintaxis ES5 y `Promise`. No toca 
 - **Fase 4a:** piloto MG (v1.5.2). Se prueba sin red, con el núcleo bloqueado, a 390 px y restaurando un respaldo de la v1.5.1.
 - ~~**Fase 4b:**~~ hecha (3 dic 2026): cx v1.6, gyo v1.5, mi v1.5, pedi v1.5, orl v1.1, oftalmo v1.1 y radio v1.1 usan `RACore 1.0` con modo seguro sin núcleo; tarjetas del Hub actualizadas.
 - ~~**Fase 5:**~~ hecha (3 dic 2026): Psiq v1.4 (44), Urg v1.3 (51), Geri v1.3 (44) y Anest v1.4 (50) usan `RACore 1.0` (alcance reducido: crypto, backup.formats, bridge, rol y migrateLegacy), modo seguro sin núcleo e instalación atómica de `/core/ra-core-1.0.js` en cada `sw.js`.
-- **Después:** anonimizado estricto común, en una versión aparte con auditor clínico. `herramientas/hc/ra-hc-core.js` pasa a `core/ra-hc-1.0.0.js` cuando lo use una segunda app.
+- ~~**Fase 6a (Plantilla A):**~~ hecha (4 dic 2026): MG v1.5.4, Cx v1.7, GyO v1.6, MI v1.6, Pedi v1.6, ORL v1.2, Oftalmo v1.2 y Radio v1.2 usan `RACore 1.1.0` (`ra-estricto`, vista previa «Esto es lo que va a la IA» y falla cerrada). Siguiente: **Fase 6b** en Psiq, Urg, Geri y Anest. `herramientas/hc/ra-hc-core.js` pasa a `core/ra-hc-1.0.0.js` cuando lo use una segunda app.
 
 ## Auditoría del anonimizado (3 dic 2026): insumo para la versión «ra-estricto»
 - **Equivalencia:** `RACore.pii` 1.0 conserva exactamente la protección de cada app; ningún perfil quedó más débil.

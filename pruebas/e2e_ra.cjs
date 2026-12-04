@@ -125,7 +125,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.1', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.1', /Oftalmo Assist/], ['radio', 'radio-assist-v1.1', /Radio Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.2', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.2', /Oftalmo Assist/], ['radio', 'radio-assist-v1.2', /Radio Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -166,13 +166,13 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.6', /Cx Assist/],
-    ['gyo', 'gyo-assist-v1.5', /GyO Assist/],
-    ['mi', 'mi-assist-v1.5', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.5', /Pedi Assist/],
-    ['orl', 'orl-assist-v1.1', /ORL Assist/],
-    ['oftalmo', 'oftalmo-assist-v1.1', /Oftalmo Assist/],
-    ['radio', 'radio-assist-v1.1', /Radio Assist/]
+    ['cx', 'cx-assist-v1.7', /Cx Assist/],
+    ['gyo', 'gyo-assist-v1.6', /GyO Assist/],
+    ['mi', 'mi-assist-v1.6', /MI Assist/],
+    ['pedi', 'pedi-assist-v1.6', /Pedi Assist/],
+    ['orl', 'orl-assist-v1.2', /ORL Assist/],
+    ['oftalmo', 'oftalmo-assist-v1.2', /Oftalmo Assist/],
+    ['radio', 'radio-assist-v1.2', /Radio Assist/]
   ];
   const pagesA = {};
   for (const [id, cache, tit] of extraA) {
@@ -181,9 +181,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await pagesA[id].reload();
     await pagesA[id].waitForTimeout(500);
     const hasCoreCache = await hub.evaluate(async (cn) => {
-      try { return (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname).includes('/core/ra-core-1.0.js'); } catch (_) { return false; }
+      try { return (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname).includes('/core/ra-core-1.1.js'); } catch (_) { return false; }
     }, cache);
-    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.0.js', hasCoreCache);
+    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.1.js', hasCoreCache);
   }
   await ctx.setOffline(true);
   for (const [id, , tit] of extraA) {

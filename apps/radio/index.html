@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Radio Assist v1.1 · Tema "Base44" (Núcleo Resident Assist)
+       Radio Assist v1.2 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -489,7 +489,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Radiología e Imagen</span>
-        <h1>Radio Assist <span class="spec-pill">RAD · v1.1</span></h1>
+        <h1>Radio Assist <span class="spec-pill">RAD · v1.2</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -916,7 +916,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Radio Assist v1.1</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Radio Assist v1.2</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico ni la interpretación del radiólogo.
       </div>
     </footer>
@@ -979,7 +979,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.1</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.2</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1019,8 +1019,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (49 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (49)</button>
+        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (52 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (52)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1055,7 +1055,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../../core/ra-core-1.0.js"></script>
+  <script src="../../core/ra-core-1.1.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1063,7 +1063,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → RADIO ASSIST)
       ======================================================= */
-      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.1", prefix: "ra_v1_" };
+      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.2", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1749,8 +1749,38 @@
         return RAC ? RAC.bridge.body(APP_META.specialty, o) : { specialty: APP_META.specialty, task: o.task || "texto", prompt: o.prompt, contents: o.contents, systemInstruction: o.systemInstruction };
       }
 
+      function aiKnown() {
+        const k = { nombre: [], apellidos: [], folio: [], fnac: [], telefono: [], curp: [], extra: [] };
+        const add = (a, v) => { v = String(v == null ? "" : v).trim(); if (v) a.push(v); };
+        const f = getActiveFicha();
+        if (f) { add(k.nombre, f.nombre); add(k.folio, f.folio); add(k.fnac, f.fnac); }
+        return k;
+      }
+      function aiPrepare(partes) {
+        if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") return null;
+        try { return RAC.pii.prepareForAi(partes, { profile: "ra-estricto", known: aiKnown() }); }
+        catch (_) { return { ok: false, blocked: true, text: [], redactions: [], blockReasons: ["error"], warnings: [] }; }
+      }
+      const AI_BLOQUEO_MSG = "Quedó un dato que identifica al paciente: corrige el texto.";
+      function aiGuard(args) {
+        const out = { prompt: args.prompt, systemInstruction: args.systemInstruction, contents: args.contents };
+        const strs = [], sets = [];
+        const take = (v, set) => { if (typeof v === "string") { strs.push(v); sets.push(set); } };
+        take(args.prompt, (v) => { out.prompt = v; });
+        take(args.systemInstruction, (v) => { out.systemInstruction = v; });
+        if (Array.isArray(args.contents)) {
+          out.contents = args.contents.map((c) => Object.assign({}, c, { parts: Array.isArray(c && c.parts) ? c.parts.map((p) => Object.assign({}, p)) : c && c.parts }));
+          out.contents.forEach((c) => { if (Array.isArray(c.parts)) c.parts.forEach((p) => take(p.text, (v) => { p.text = v; })); });
+        }
+        const r = aiPrepare(strs);
+        if (!r) raNeedCore();
+        if (!r.ok || r.blocked) { showToast(AI_BLOQUEO_MSG); throw new Error(AI_BLOQUEO_MSG); }
+        sets.forEach((s, i) => s(r.text[i]));
+        return out;
+      }
       async function callAiBridge({ task = "texto", prompt, contents, systemInstruction }) {
         if (!RAC) raNeedCore();
+        ({ prompt, contents, systemInstruction } = aiGuard({ prompt, contents, systemInstruction }));
         const mode = localStorage.getItem(K("conn_mode")) || "proxy";
         if (mode === "proxy") {
           const url = normalizeUrl(localStorage.getItem(K("proxy_url")));
@@ -2234,7 +2264,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 49 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 52 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner RADS"],
@@ -2356,7 +2386,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 49 Pruebas Determinísticas Reales
+      // 52 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["TFG CKD-EPI 2021: hombre 40 a, Cr 0.9 = 110.7", () => Math.abs(egfrCkdEpi2021(40, "M", 0.9) - 110.7) < 0.3],
@@ -2467,6 +2497,57 @@
               return lanzaRol && llamadas.length === 0 && raIsShared("ra_v1_rol") === false && raIsOwn("ra_v1_radio_fichas") === false &&
                 raBackupTarget("ra_v1_rol", APP_META.id) === null && raBridgeText({ text: "x" }) === "" && raRolRead({ cada: 5 }).cada === 4 &&
                 Math.abs(egfrCkdEpi2021(40, "M", 0.9) - 110.7) < 0.3 && contrastoYodado({ egfr: 25 }).nivel === "danger";
+            } finally {
+              RAC = sv; window.fetch = realFetch;
+              kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
+            }
+          }],
+          ["v1.2: centinela — si entra nombre, folio, CURP o teléfono en prompt/contents/systemInstruction, aiGuard lo redacta antes del fetch y visionPrompt pasa limpio", () => {
+            const sF = fichas, sA = activeFichaId, realFetch = window.fetch, bodies = [];
+            const kk = ["conn_mode", "proxy_url", "proxy_token"].map((n) => K(n)), oldK = kk.map((k) => localStorage.getItem(k));
+            try {
+              fichas = [{ id: "ra-test-sent", nombre: "Zzhc Centinela Prueba", folio: "EXP-99887", edad: "40", sexo: "M" }]; activeFichaId = "ra-test-sent";
+              localStorage.setItem(K("conn_mode"), "proxy"); localStorage.setItem(K("proxy_url"), "https://puente.invalid/x"); localStorage.removeItem(K("proxy_token"));
+              window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+              const t = "Paciente Zzhc Centinela Prueba, Exp. EXP-99887, CURP XEXX010101HNEXXXA4, tel 449 000 00 00. TC tórax";
+              callAiBridge({ task: "radiografia", contents: [{ role: "user", parts: [{ text: t }] }], systemInstruction: visionPrompt("torax") }).catch(() => {});
+              const vp = aiPrepare([visionPrompt("torax")]);
+              const todo = bodies.join("|").toLowerCase();
+              return bodies.length === 1 && !!vp && vp.ok && !vp.blocked && ["zzhc", "centinela", "99887", "xexx010101", "449 000", "4490000000"].every((s) => todo.indexOf(s) === -1) && bodies[0].indexOf("[CURP]") !== -1 && bodies[0].indexOf("[TEL]") !== -1 && bodies[0].indexOf("Z.C.P.") !== -1;
+            } finally {
+              fichas = sF; activeFichaId = sA; window.fetch = realFetch;
+              kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
+            }
+          }],
+          ["v1.2: bloqueo — un residuo fuerte (teléfono sin etiqueta o número largo) impide el fetch", () => {
+            const realFetch = window.fetch, bodies = [], bloq = [];
+            const kk = ["conn_mode", "proxy_url", "proxy_token"].map((n) => K(n)), oldK = kk.map((k) => localStorage.getItem(k));
+            try {
+              localStorage.setItem(K("conn_mode"), "proxy"); localStorage.setItem(K("proxy_url"), "https://puente.invalid/x"); localStorage.removeItem(K("proxy_token"));
+              window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+              ["Familiar al 55 00 00 00 00, Rx tórax", "12345678901234"].forEach((t) => {
+                const r = aiPrepare([t]); bloq.push(!!r && r.blocked === true && r.ok === false && r.text[0] === "");
+                callAiBridge({ prompt: t }).catch(() => {});
+              });
+              return bodies.length === 0 && bloq.every(Boolean);
+            } finally {
+              window.fetch = realFetch;
+              kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
+            }
+          }],
+          ["v1.2: falla cerrada — sin núcleo, o núcleo sin prepareForAi, no hay fetch y avisa «Recarga con internet»", () => {
+            const sv = RAC, realFetch = window.fetch, bodies = [];
+            const kk = ["conn_mode", "proxy_url", "proxy_token"].map((n) => K(n)), oldK = kk.map((k) => localStorage.getItem(k));
+            try {
+              localStorage.setItem(K("conn_mode"), "proxy"); localStorage.setItem(K("proxy_url"), "https://puente.invalid/x"); localStorage.removeItem(K("proxy_token"));
+              window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+              RAC = null;
+              const a = aiPrepare(["TC tórax"]); callAiBridge({ prompt: "TC tórax" }).catch(() => {});
+              RAC = { keys: sv.keys, rol: sv.rol, crypto: sv.crypto, bridge: sv.bridge, pii: { detect: sv.pii.detect, stripForAi: sv.pii.stripForAi } };
+              const b = aiPrepare(["TC tórax"]); callAiBridge({ prompt: "TC tórax" }).catch(() => {});
+              const toastB = $("toast").textContent;
+              return a === null && b === null && toastB === RA_CORE_MSG && bodies.length === 0 &&
+                Array.from(document.scripts).some((s) => /core\/ra-core-1\.1\.js$/.test(s.getAttribute("src") || ""));
             } finally {
               RAC = sv; window.fetch = realFetch;
               kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });

@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Cx Assist v1.6 · Tema "Base44" (Núcleo Resident Assist)
+       Cx Assist v1.7 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -406,6 +406,9 @@
     /* ---------- Modales & Toast ---------- */
     .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,0.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .modal-backdrop.open { display: flex; }
+    .ai-prev-text { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; background: var(--tint-1); border: 1px solid var(--line-2); border-radius: 14px; padding: 12px; max-height: 38vh; overflow-y: auto; margin: 0; color: var(--text); }
+    .ai-mark { background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); border-radius: 6px; padding: 0 3px; font-weight: 700; }
+    .ai-prev-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
     .modal { width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; background: var(--modal-bg); border: 1px solid var(--line-2); border-bottom: none; border-radius: 24px 24px 0 0; padding: 8px 18px calc(24px + env(safe-area-inset-bottom)); }
     .modal-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--tint-3); margin: 4px auto 10px; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -511,7 +514,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Guardia Cirugía General</span>
-        <h1>Cx Assist <span class="spec-pill">CX · v1.6</span></h1>
+        <h1>Cx Assist <span class="spec-pill">CX · v1.7</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1446,7 +1449,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Cx Assist v1.6</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Cx Assist v1.7</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico quirúrgico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1511,7 +1514,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.6</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.7</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1551,8 +1554,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (44 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (44)</button>
+        <h4>Autodiagnóstico determinístico (48 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (48)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1596,6 +1599,19 @@
     </div>
   </div>
 
+  <!-- MODAL VISTA PREVIA ANTES DE ENVIAR A LA IA (anonimizado estricto RACore 1.1; cero alert/confirm nativo) -->
+  <div class="modal-backdrop" id="modal-ai-preview">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-preview-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head"><h3 id="ai-preview-title"><svg class="ic gold"><use href="#i-shield"/></svg> Esto es lo que va a la IA</h3><button type="button" class="icon-round" id="btn-close-ai-preview" aria-label="Cancelar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="ai-preview-body"></div>
+      <div class="btn-duo" style="margin-top:14px">
+        <button type="button" class="btn btn-secondary" id="btn-ai-preview-cancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-ai-preview-send">Enviar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL VISION IA: RECORTE Y PRIVACIDAD ANTES DE ANALIZAR (cero alert/confirm nativo) -->
   <div class="modal-backdrop" id="modal-vision-crop">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="vision-crop-title">
@@ -1625,7 +1641,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../../core/ra-core-1.0.js"></script>
+  <script src="../../core/ra-core-1.1.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1633,7 +1649,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → CX ASSIST)
       ======================================================= */
-      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.6", prefix: "ra_v1_" };
+      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.7", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2654,6 +2670,66 @@
         try { return RAC.pii.detect(text, "a4"); } catch (_) { return noVerificado(); }
       }
 
+      /* Anonimizado estricto (RACore 1.1, perfil ra-estricto). TODO texto que sale a la IA pasa por aiGuard (desde callAiBridge). */
+      function aiKnown() {
+        const k = { nombre: [], apellidos: [], folio: [], fnac: [], telefono: [], curp: [], extra: [] };
+        const add = (a, v) => { v = String(v == null ? "" : v).trim(); if (v) a.push(v); };
+        const f = getActiveFicha();
+        if (f) { add(k.nombre, f.nombre); add(k.folio, f.folio); add(k.fnac, f.fnac); }
+        const nf = $("nota-folio"); if (nf) add(k.folio, nf.value);
+        return k;
+      }
+      function aiPrepare(partes) {
+        if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") return null;
+        try { return RAC.pii.prepareForAi(partes, { profile: "ra-estricto", known: aiKnown() }); }
+        catch (_) { return { ok: false, blocked: true, text: [], redactions: [], blockReasons: ["error"], warnings: [] }; }
+      }
+      const AI_BLOQUEO_MSG = "Quedó un dato que identifica al paciente: corrige el texto.";
+      function aiGuard(args) {
+        const out = { prompt: args.prompt, systemInstruction: args.systemInstruction, contents: args.contents };
+        const strs = [], sets = [];
+        const take = (v, set) => { if (typeof v === "string") { strs.push(v); sets.push(set); } };
+        take(args.prompt, (v) => { out.prompt = v; });
+        take(args.systemInstruction, (v) => { out.systemInstruction = v; });
+        if (Array.isArray(args.contents)) {
+          out.contents = args.contents.map((c) => Object.assign({}, c, { parts: Array.isArray(c && c.parts) ? c.parts.map((p) => Object.assign({}, p)) : c && c.parts }));
+          out.contents.forEach((c) => { if (Array.isArray(c.parts)) c.parts.forEach((p) => take(p.text, (v) => { p.text = v; })); });
+        }
+        const r = aiPrepare(strs);
+        if (!r) raNeedCore();
+        if (!r.ok || r.blocked) { showToast(AI_BLOQUEO_MSG); throw new Error(AI_BLOQUEO_MSG); }
+        sets.forEach((s, i) => s(r.text[i]));
+        return out;
+      }
+      function aiMarcar(txt) {
+        return escapeHtml(txt).replace(/\[[A-Z]+\]/g, '<mark class="ai-mark">$&</mark>').replace(/(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])((?:[A-ZÁÉÍÓÚÜÑ]\.){2,})/g, '$1<mark class="ai-mark">$2</mark>');
+      }
+      function aiPreview(r) {
+        return new Promise((resolve) => {
+          const m = $("modal-ai-preview"), body = $("ai-preview-body"), send = $("btn-ai-preview-send"), cancel = $("btn-ai-preview-cancel"), x = $("btn-close-ai-preview");
+          const bloq = !r || r.blocked || !r.ok;
+          let h = "";
+          if (bloq) {
+            const why = ((r && r.blockReasons) || []).map((s) => escapeHtml(s)).join(", ");
+            h += '<div class="alert danger"><strong>' + escapeHtml(AI_BLOQUEO_MSG) + "</strong>" + (why ? "<br>Motivo: " + why + "." : "") + " No se envió nada.</div>";
+          } else {
+            h += '<p class="cfg-help">Revisa el texto exacto, ya redactado. Los datos marcados se cambiaron antes de salir; el nombre, el folio y la línea «Elabora» no viajan.</p>';
+            h += '<div class="mini-label">Texto que se enviará</div><pre class="ai-prev-text" id="ai-preview-text">' + aiMarcar((r.text || []).join("\n\n")) + "</pre>";
+            const reds = (r.redactions || []).filter((z) => z && z.count > 0);
+            h += '<div class="mini-label">Redacciones (' + reds.length + ")</div>";
+            h += reds.length ? '<ul class="ai-prev-list">' + reds.map((z) => "<li>" + escapeHtml(z.tipo) + " → " + escapeHtml(z.marca) + " × " + escapeHtml(z.count) + "</li>").join("") + "</ul>" : '<p class="cfg-help">Ninguna: el texto no tenía datos que identifiquen al paciente.</p>';
+            const ws = r.warnings || [];
+            if (ws.length) h += '<div class="mini-label">Avisos</div><div class="alert warn">Revisa por si es un dato personal que no se pudo confirmar:<ul class="ai-prev-list">' + ws.map((w) => "<li>" + escapeHtml(w.tipo) + (w.muestra ? ": «" + escapeHtml(w.muestra) + "»" : "") + "</li>").join("") + "</ul></div>";
+          }
+          body.innerHTML = h;
+          send.style.display = bloq ? "none" : "";
+          cancel.textContent = bloq ? "Entendido" : "Cancelar";
+          m.classList.add("open");
+          const done = (v) => { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; resolve(v); };
+          send.onclick = () => done(true); cancel.onclick = () => done(false); x.onclick = () => done(false);
+        });
+      }
+
       $("nota-input").addEventListener("input", () => {
         const txt = $("nota-input").value;
         const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
@@ -2777,6 +2853,7 @@
 
       async function callAiBridge({ task = "texto", prompt, contents, systemInstruction }) {
         if (!RAC) raNeedCore();
+        ({ prompt, contents, systemInstruction } = aiGuard({ prompt, contents, systemInstruction })); /* v1.7: único punto de salida (ra-estricto); si bloquea, lanza y no hay fetch */
         const mode = localStorage.getItem(K("conn_mode")) || "proxy";
         if (mode === "proxy") {
           const url = normalizeUrl(localStorage.getItem(K("proxy_url")));
@@ -2811,13 +2888,13 @@
       }
 
       $("btn-format-ai").addEventListener("click", async () => {
-        if (!RAC) { showToast(RA_CORE_MSG); return; }
+        if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") { showToast(RA_CORE_MSG); return; }
         const base = $("nota-output").value.trim() || buildNom004Note();
-        const baseAi = stripForAi(base, [$("nota-folio").value, getActiveFicha()?.folio]); /* sin folio ni línea Elabora */
         aiElaboraLine = (base.match(/^[ \t]*Elabora:.*$/im) || [""])[0].trim();
-        const pii = detectPii(baseAi);
-        if (pii.noVerificado) { showToast(RA_CORE_MSG); return; }
-        if (pii.length && !await appConfirm("Posibles datos personales (LFPDPPP)", "Se detectó " + pii.join(", ") + ". ¿Continuar?")) return;
+        const prep = aiPrepare([base]); /* v1.7: ra-estricto; sin falso positivo en identificadores fuertes */
+        if (!prep) { showToast(RA_CORE_MSG); return; }
+        if (!(await aiPreview(prep))) return; /* vista previa obligatoria: «Esto es lo que va a la IA» */
+        const baseAi = prep.text[0];
         $("btn-format-ai").disabled = true; showToast("Puliendo redacción quirúrgica con IA...");
         try {
           const proposed = await callAiBridge({
@@ -3322,7 +3399,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 44 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 48 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3437,7 +3514,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 44 Pruebas Determinísticas Quirúrgicas
+      // 48 Pruebas Determinísticas Quirúrgicas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal CG adulto 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -3559,6 +3636,82 @@
               const ra = detectPii("Tel 4431234567"), rb = detectPii("Dolor abdominal");
               let rl = false; try { stripForAi("texto", ["EXP-998877"]); } catch (_) { rl = true; }
               return sinNucleo && ra.noVerificado === true && rb.noVerificado === true && rb.length > 0 && rl;
+            } finally {
+              RAC = sv; window.fetch = realFetch;
+              kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
+            }
+          }],
+          ["v1.7: centinela — nombre, folio, CURP y teléfono no salen en el cuerpo real del fetch (prompt, contents y systemInstruction)", () => {
+            const sF = fichas, sA = activeFichaId, realFetch = window.fetch, bodies = [];
+            const kk = ["conn_mode", "proxy_url", "proxy_token"].map((n) => K(n)), oldK = kk.map((k) => localStorage.getItem(k));
+            try {
+              fichas = [{ id: "ra-test-sent", nombre: "Zzhc Centinela Prueba", folio: "EXP-99887", edad: "40", sexo: "M" }]; activeFichaId = "ra-test-sent";
+              localStorage.setItem(K("conn_mode"), "proxy"); localStorage.setItem(K("proxy_url"), "https://puente.invalid/x"); localStorage.removeItem(K("proxy_token"));
+              window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+              const t = "Paciente Zzhc Centinela Prueba, Exp. EXP-99887, CURP XEXX010101HNEXXXA4, tel 449 000 00 00. TA 120/80";
+              callAiBridge({ prompt: t }).catch(() => {});
+              callAiBridge({ contents: [{ role: "user", parts: [{ text: t }] }], systemInstruction: "Nota de " + t }).catch(() => {});
+              const todo = bodies.join("|").toLowerCase();
+              return bodies.length === 2 && ["zzhc", "centinela", "99887", "xexx010101", "449 000", "4490000000"].every((s) => todo.indexOf(s) === -1) && bodies[0].indexOf("TA 120/80") !== -1 && bodies[0].indexOf("[CURP]") !== -1 && bodies[0].indexOf("[TEL]") !== -1 && bodies[0].indexOf("Z.C.P.") !== -1;
+            } finally {
+              fichas = sF; activeFichaId = sA; window.fetch = realFetch;
+              kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
+            }
+          }],
+          ["v1.7: bloqueo — un residuo fuerte (teléfono sin etiqueta o número largo) no envía nada y la vista previa no tiene botón Enviar", () => {
+            const realFetch = window.fetch, bodies = [], bloq = [];
+            const kk = ["conn_mode", "proxy_url", "proxy_token"].map((n) => K(n)), oldK = kk.map((k) => localStorage.getItem(k));
+            try {
+              localStorage.setItem(K("conn_mode"), "proxy"); localStorage.setItem(K("proxy_url"), "https://puente.invalid/x"); localStorage.removeItem(K("proxy_token"));
+              window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+              ["Familiar al 55 00 00 00 00, TA 120/80", "12345678901234"].forEach((t) => {
+                const r = aiPrepare([t]); bloq.push(!!r && r.blocked === true && r.ok === false && r.text[0] === "");
+                callAiBridge({ prompt: t }).catch(() => {});
+              });
+              const modal = $("modal-ai-preview"), hadOpen = modal.classList.contains("open");
+              aiPreview(aiPrepare(["Familiar al 55 00 00 00 00"]));
+              const sinEnviar = $("btn-ai-preview-send").style.display === "none" && /Quedó un dato que identifica al paciente/.test($("ai-preview-body").textContent);
+              $("btn-ai-preview-cancel").click(); modal.classList.toggle("open", hadOpen); $("btn-ai-preview-send").style.display = "";
+              return bodies.length === 0 && bloq.every(Boolean) && sinEnviar;
+            } finally {
+              window.fetch = realFetch;
+              kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
+            }
+          }],
+          ["v1.7: negativo clínico — «TA 120/80, FC 83, J18.9, Madre: DM2, HAS, Rx col. lumbar» llega intacto y la vista previa escapa el HTML", () => {
+            const realFetch = window.fetch, bodies = [];
+            const kk = ["conn_mode", "proxy_url", "proxy_token"].map((n) => K(n)), oldK = kk.map((k) => localStorage.getItem(k));
+            try {
+              localStorage.setItem(K("conn_mode"), "proxy"); localStorage.setItem(K("proxy_url"), "https://puente.invalid/x"); localStorage.removeItem(K("proxy_token"));
+              window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+              const t = "TA 120/80, FC 83, J18.9, Madre: DM2, HAS, Rx col. lumbar";
+              const r = aiPrepare([t]);
+              callAiBridge({ prompt: t }).catch(() => {});
+              const modal = $("modal-ai-preview"), hadOpen = modal.classList.contains("open");
+              aiPreview(aiPrepare(["<img src=x onerror=1> CURP XEXX010101HNEXXXA4"]));
+              const html = $("ai-preview-body").innerHTML, esc = html.indexOf("<img") === -1 && html.indexOf("&lt;img") !== -1 && html.indexOf('<mark class="ai-mark">[CURP]</mark>') !== -1;
+              $("btn-ai-preview-cancel").click(); modal.classList.toggle("open", hadOpen);
+              return !!r && r.ok && r.text[0] === t && r.redactions.length === 0 && bodies.length === 1 && bodies[0].indexOf(t) !== -1 && esc;
+            } finally {
+              window.fetch = realFetch;
+              kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
+            }
+          }],
+          ["v1.7: falla cerrada — sin núcleo, o núcleo sin prepareForAi, no hay fetch y avisa «Recarga con internet»", () => {
+            const sv = RAC, realFetch = window.fetch, bodies = [];
+            const kk = ["conn_mode", "proxy_url", "proxy_token"].map((n) => K(n)), oldK = kk.map((k) => localStorage.getItem(k));
+            try {
+              localStorage.setItem(K("conn_mode"), "proxy"); localStorage.setItem(K("proxy_url"), "https://puente.invalid/x"); localStorage.removeItem(K("proxy_token"));
+              window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+              RAC = null;
+              const a = aiPrepare(["TA 120/80"]); callAiBridge({ prompt: "TA 120/80" }).catch(() => {});
+              RAC = { keys: sv.keys, rol: sv.rol, crypto: sv.crypto, bridge: sv.bridge, pii: { detect: sv.pii.detect, stripForAi: sv.pii.stripForAi } };
+              const b = aiPrepare(["TA 120/80"]); callAiBridge({ prompt: "TA 120/80" }).catch(() => {});
+              const toastB = $("toast").textContent;
+              RAC = { keys: sv.keys, rol: sv.rol, crypto: sv.crypto, bridge: sv.bridge, pii: { prepareForAi() { throw new Error("falla"); } } };
+              const c = aiPrepare(["TA 120/80"]); callAiBridge({ prompt: "TA 120/80" }).catch(() => {});
+              return a === null && b === null && toastB === RA_CORE_MSG && !!c && c.blocked === true && c.ok === false && bodies.length === 0 &&
+                Array.from(document.scripts).some((s) => /core\/ra-core-1\.1\.js$/.test(s.getAttribute("src") || ""));
             } finally {
               RAC = sv; window.fetch = realFetch;
               kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
