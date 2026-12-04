@@ -178,9 +178,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.8', /Cx Assist/],
-    ['gyo', 'gyo-assist-v1.7', /GyO Assist/],
-    ['mi', 'mi-assist-v1.7', /MI Assist/],
+    ['cx', 'cx-assist-v1.9', /Cx Assist/],
+    ['gyo', 'gyo-assist-v1.8', /GyO Assist/],
+    ['mi', 'mi-assist-v1.8', /MI Assist/],
     ['pedi', 'pedi-assist-v1.7', /Pedi Assist/],
     ['orl', 'orl-assist-v1.3', /ORL Assist/],
     ['oftalmo', 'oftalmo-assist-v1.3', /Oftalmo Assist/],
