@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.7.1 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.8 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -321,7 +321,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.7.1</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.8</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -744,8 +744,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (77 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (77)</button>
+          <h3>Autodiagnóstico determinístico (78 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (78)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1026,7 +1026,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.7.1";
+      const VERSION = "1.8";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -3971,15 +3971,17 @@
       let catNameIdx = null;
       function catNameIndex() {
         if (catNameIdx) return catNameIdx;
-        const exact = new Map(), loose = new Map();
+        const exact = new Map(), loose = new Map(), flex = new Map();
         const add = (m, k, id) => { if (!k) return; if (!m.has(k)) m.set(k, new Set()); m.get(k).add(id); };
         CATALOG.forEach((c) => {
           add(exact, foldGen(c.gen), c.id);
           add(loose, foldGen(String(c.gen).replace(/\([^)]*\)/g, " ")), c.id);
           const par = String(c.gen).match(/\(([^)]*)\)/);
           if (par) add(loose, foldGen(par[1]), c.id);
+          add(flex, nomFlex(String(c.gen).replace(/\([^)]*\)/g, " ")), c.id);
+          if (par) add(flex, nomFlex(par[1]), c.id);
         });
-        catNameIdx = { exact, loose };
+        catNameIdx = { exact, loose, flex };
         return catNameIdx;
       }
       function catPorNombre(gen) {
@@ -3989,7 +3991,33 @@
         const e = ix.exact.get(f);
         if (e) return e.size === 1 ? CAT_MAP.get(Array.from(e)[0]) || null : null;
         const l = ix.loose.get(f);
-        return l && l.size === 1 ? CAT_MAP.get(Array.from(l)[0]) || null : null;
+        if (l && l.size === 1) return CAT_MAP.get(Array.from(l)[0]) || null;
+        return catPorNombreFlex(gen);
+      }
+      /* v1.8 · nombre sin dosis ni forma: «ciprofloxacino 500 mg tabletas» → «ciprofloxacino»; «con»/«y» no cuentan. */
+      const NOM_FORMAS = ["tabletas", "tableta", "capsulas", "capsula", "grageas", "gragea", "comprimidos", "comprimido", "sobres", "sobre", "ovulos", "ovulo",
+        "aerosol", "inhalador", "suspension", "jarabe", "crema", "gel", "gotas", "solucion", "ampolletas", "ampolleta", "supositorios", "parches", "liberacion", "prolongada"];
+      function nomFlex(s) {
+        const w = foldGen(s).replace(/(^|\s)\d.*$/, "").split(" ").filter((x) => x && x !== "con" && x !== "y");
+        while (w.length > 1 && NOM_FORMAS.indexOf(w[w.length - 1]) >= 0) w.pop();
+        return w.join(" ");
+      }
+      function catPorNombreFlex(gen) {
+        const raw = String(gen == null ? "" : gen);
+        const par = raw.match(/\(([^)]*)\)/);
+        const cands = [nomFlex(raw.replace(/\([^)]*\)/g, " ")), nomFlex(raw)].concat(par ? [nomFlex(par[1])] : []);
+        const formas = foldGen(raw).split(" ").filter((x) => NOM_FORMAS.indexOf(x) >= 0 && x !== "liberacion" && x !== "prolongada");
+        const ix = catNameIndex();
+        for (const c of cands) {
+          if (!c) continue;
+          const s = ix.flex.get(c);
+          if (!s) continue;
+          let ids = Array.from(s);
+          if (ids.length > 1 && formas.length) ids = ids.filter((id) => { const p = foldGen((CAT_MAP.get(id) || {}).pres); return formas.some((fm) => p.indexOf(fm.replace(/s$/, "")) >= 0); });
+          if (ids.length === 1) return CAT_MAP.get(ids[0]) || null;
+          return null;
+        }
+        return null;
       }
       function viaKey(s) {
         const f = foldGen(s);
@@ -4447,7 +4475,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 77 Pruebas determinísticas */
+      /* --------------------------------------------------- 78 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -5209,6 +5237,15 @@
         t("77. Lista de Pacientes: alergias con nombre legible, sin códigos internos ni duplicados (v1.7.1)", () => {
           const a = pxAlergiasTxt({ alergiasClases: ["betalactamico_penicilina", "sulfonamida"], alergiasTexto: "sulfas, látex" });
           return a.indexOf("_") < 0 && /Penicilina/i.test(a) && /látex/.test(a) && a.split(",").length === 3 && pxAlergiasTxt({}) === "Ninguna" && pxAlergiasTxt(null) === "Ninguna";
+        });
+
+        t("78. Importar por nombre con dosis y forma: ciprofloxacino, amoxicilina/clavulánico, VSO, clindamicina en cápsulas; ambiguo o inexistente queda libre (v1.8)", () => {
+          const id = (g) => { const c = catPorNombre(g); return c ? c.id : null; };
+          return id("Ciprofloxacino 500 mg tabletas") === "ciprofloxacino" && id("Amoxicilina / Ácido Clavulánico 875/125 mg tabletas") === "amoxiclav" &&
+            id("Amoxicilina/Ácido clavulánico 875/125 mg") === "amoxiclav" && id("Sales de Rehidratación Oral (Vida Suero Oral) sobres") === "vso" &&
+            id("Clindamicina 300 mg cápsulas (alternativa MRSA/alergia)") === "clindamicina" && id("Paracetamol 500 mg tabletas") === "paracetamol" &&
+            id("Tramadol 50 mg cápsulas") === "tramadol" && id("Budesonida / Formoterol 160/4.5 mcg inhalador") === "budesonida_formoterol" &&
+            id("Clindamicina") === null && id("Fármaco inventado 10 mg") === null && id("") === null && id("Amoxicilina") === "amoxicilina";
         });
 
         const passCount = res.filter((x) => x.pass).length;
