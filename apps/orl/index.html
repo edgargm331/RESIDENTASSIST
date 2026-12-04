@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       ORL Assist v1.2 · Tema "Base44" (Núcleo Resident Assist)
+       ORL Assist v1.3 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -517,7 +517,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · ORL</span>
-        <h1>ORL Assist <span class="spec-pill">ORL · v1.2</span></h1>
+        <h1>ORL Assist <span class="spec-pill">ORL · v1.3</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1173,7 +1173,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>ORL Assist v1.2</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>ORL Assist v1.3</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1240,7 +1240,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.2</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.3</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1280,8 +1280,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (67 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (67)</button>
+        <h4>Autodiagnóstico determinístico (68 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (68)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1375,7 +1375,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → ORL ASSIST)
       ======================================================= */
-      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.2", prefix: "ra_v1_" };
+      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.3", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1547,16 +1547,16 @@
 
       /* Fuente visible de cada tema (una sola verdad: se pinta en todos los .fuente-orl). El texto clínico lo aprueba el médico. */
       const ORL_TOPICS = {
-        hints: { titulo: "Vértigo agudo y HINTS", fuente: "Kattah et al., Stroke 2009 (HINTS); GRACE-3: mareo y vértigo en urgencias, Acad Emerg Med 2023; AAO-HNSF VPPB, actualización 2017. GPC CENETEC: POR PRECISAR." },
-        epistaxis: { titulo: "Epistaxis", fuente: "AAO-HNSF Guía de práctica clínica: epistaxis, Tunkel et al., Otolaryngol Head Neck Surg 2020. GPC CENETEC: POR PRECISAR." },
-        oma: { titulo: "Otitis media aguda", fuente: "AAP Diagnóstico y manejo de la otitis media aguda, Lieberthal et al., Pediatrics 2013 (niños de 6 meses a 12 años; el resto y la dosis de adulto: POR PRECISAR). GPC CENETEC Otitis media aguda: clave y año POR PRECISAR." },
-        oea: { titulo: "Otitis externa aguda", fuente: "AAO-HNSF Otitis externa aguda, Rosenfeld et al., 2014 (actualización 2022: POR PRECISAR confirmar). GPC CENETEC: POR PRECISAR." },
-        faringo: { titulo: "Faringoamigdalitis aguda", fuente: "IDSA Faringitis por estreptococo del grupo A, Shulman et al., Clin Infect Dis 2012; McIsaac et al., CMAJ 1998 (puntaje). GPC CENETEC Faringoamigdalitis aguda: clave y año POR PRECISAR." },
-        apa: { titulo: "Absceso periamigdalino", fuente: "Sin guía de práctica específica: Galioto, Am Fam Physician 2017; Powell y Wilson, Clin Otolaryngol 2012 (revisiones). GPC CENETEC: POR PRECISAR." },
-        rsa: { titulo: "Rinosinusitis aguda bacteriana", fuente: "AAO-HNSF Rinosinusitis del adulto (actualización), Rosenfeld et al., 2015; IDSA Rinosinusitis bacteriana aguda, Chow et al., Clin Infect Dis 2012; AAP Sinusitis pediátrica, Wald et al., Pediatrics 2013. GPC CENETEC: POR PRECISAR." },
-        bell: { titulo: "Parálisis facial periférica (Bell)", fuente: "AAO-HNSF Parálisis de Bell, Baugh et al., Otolaryngol Head Neck Surg 2013 (verificar actualización vigente: POR PRECISAR); House y Brackmann, Otolaryngol Head Neck Surg 1985." },
-        hsn: { titulo: "Hipoacusia súbita neurosensorial", fuente: "AAO-HNSF Hipoacusia súbita (actualización), Chandrasekhar et al., Otolaryngol Head Neck Surg 2019." },
-        audio: { titulo: "Audiometría tonal", fuente: "OMS Informe mundial sobre la audición 2021 (grados de pérdida por el promedio de 500, 1000, 2000 y 4000 Hz del mejor oído)." }
+        hints: { titulo: "Vértigo agudo y HINTS", fuente: "Kattah et al., Stroke 2009 (HINTS); GRACE-3: mareo y vértigo en urgencias, Acad Emerg Med 2023; AAO-HNSF VPPB, actualización 2017. Marco nacional: GPC IMSS-410-10 VPPB en el adulto (2010); solo cubre VPPB, para HINTS no hay GPC mexicana." },
+        epistaxis: { titulo: "Epistaxis", fuente: "AAO-HNSF Guía de práctica clínica: epistaxis, Tunkel et al., Otolaryngol Head Neck Surg 2020. Marco nacional: GPC IMSS-180-09 Epistaxis (2009)." },
+        oma: { titulo: "Otitis media aguda", fuente: "AAP Diagnóstico y manejo de la otitis media aguda, Lieberthal et al., Pediatrics 2013 (niños de 6 meses a 12 años; el resto y la dosis de adulto: POR PRECISAR). Marco nacional: GPC IMSS-496-11 Otitis media aguda en la edad pediátrica (2011); URL oficial: POR PRECISAR." },
+        oea: { titulo: "Otitis externa aguda", fuente: "AAO-HNSF Otitis externa aguda, Rosenfeld et al., 2014 (actualización 2022: POR PRECISAR confirmar). Marco nacional: GPC IMSS-438-11 Otitis externa aguda en adultos (2011). Dosis según AAO-HNSF 2014; la GPC IMSS-438-11 usa otro esquema." },
+        faringo: { titulo: "Faringoamigdalitis aguda", fuente: "IDSA Faringitis por estreptococo del grupo A, Shulman et al., Clin Infect Dis 2012; McIsaac et al., CMAJ 1998 (puntaje). Marco nacional: GPC IMSS-073-08 Faringoamigdalitis aguda (2009; revisión 2014: POR PRECISAR). Dosis según IDSA 2012; la GPC IMSS-073-08 usa otro esquema." },
+        apa: { titulo: "Absceso periamigdalino", fuente: "Sin guía de práctica específica: Galioto, Am Fam Physician 2017; Powell y Wilson, Clin Otolaryngol 2012 (revisiones). Marco nacional: GPC IMSS-326-10 Absceso profundo de cuello (2009); que cubra el absceso periamigdalino a detalle: POR PRECISAR." },
+        rsa: { titulo: "Rinosinusitis aguda bacteriana", fuente: "AAO-HNSF Rinosinusitis del adulto (actualización), Rosenfeld et al., 2015; IDSA Rinosinusitis bacteriana aguda, Chow et al., Clin Infect Dis 2012; AAP Sinusitis pediátrica, Wald et al., Pediatrics 2013. Marco nacional: GPC IMSS-080-08 Sinusitis aguda en el adulto (año POR PRECISAR) e IMSS-261-10 en niños (2010). Dosis según AAO-HNSF 2015; la GPC IMSS-080-08 usa otro esquema." },
+        bell: { titulo: "Parálisis facial periférica (Bell)", fuente: "AAO-HNSF Parálisis de Bell, Baugh et al., Otolaryngol Head Neck Surg 2013 (verificar actualización vigente: POR PRECISAR); House y Brackmann, Otolaryngol Head Neck Surg 1985. Marco nacional: GPC IMSS-066-08 Parálisis de Bell (2008; actualización 2010: POR PRECISAR). Dosis según AAO-HNSF 2013; la GPC IMSS-066-08 usa otro esquema." },
+        hsn: { titulo: "Hipoacusia súbita neurosensorial", fuente: "AAO-HNSF Hipoacusia súbita (actualización), Chandrasekhar et al., Otolaryngol Head Neck Surg 2019. Marco nacional: GPC IMSS-416-10 Hipoacusia sensorineural súbita idiopática (2010)." },
+        audio: { titulo: "Audiometría tonal", fuente: "OMS Informe mundial sobre la audición 2021 (grados de pérdida por el promedio de 500, 1000, 2000 y 4000 Hz del mejor oído). Sin GPC mexicana. Grados según OMS 2021 (IMSS-416-10 usa otros cortes)." }
       };
       function renderFuentes() {
         document.querySelectorAll(".fuente-orl").forEach((el) => {
@@ -3051,7 +3051,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 67 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 68 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3175,7 +3175,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 67 Pruebas Determinísticas Reales
+      // 68 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -3245,6 +3245,13 @@
             const w1 = validateReceta([{ key: "amoxicilina", cant: 1, freq: 8, dias: 7 }], { alergiaBL: true }), w2 = validateReceta([{ key: "doxiciclina", cant: 1, freq: 12, dias: 7 }], { embarazo: true, edad: 6 });
             const w3 = validateReceta([{ key: "ibuprofeno", cant: 1, freq: 8, dias: 3 }], { tfg: 45 });
             return w1.some((x) => x.indexOf("ALERGIA") !== -1) && w2.some((x) => x.indexOf("EMBARAZO") !== -1) && w2.some((x) => x.indexOf("EDAD") !== -1) && w3.some((x) => x.indexOf("TFG") !== -1);
+          }],
+          ["v1.3: cada protocolo con GPC mexicana la cita como Marco nacional con clave IMSS-xxx y año; ninguna fuente menciona el sitio de CENETEC", () => {
+            const con = ["hints", "epistaxis", "oma", "oea", "faringo", "apa", "rsa", "bell", "hsn"];
+            const okGpc = con.every((k) => /Marco nacional: GPC IMSS-\d{3}-\d{2}[^.]*\(\d{4}/.test(ORL_TOPICS[k].fuente));
+            const okDom = Object.keys(ORL_TOPICS).every((k) => ORL_TOPICS[k].fuente.toLowerCase().indexOf("cenetec") === -1);
+            const okDif = ["oea", "faringo", "rsa", "bell"].every((k) => /Dosis según [^;]+; la GPC IMSS-\d{3}-\d{2} usa otro esquema/.test(ORL_TOPICS[k].fuente)) && ORL_TOPICS.audio.fuente.indexOf("Grados según OMS 2021 (IMSS-416-10 usa otros cortes)") !== -1;
+            return okGpc && okDom && okDif;
           }],
           ["Cada tema muestra su fuente visible con guía y año (o POR PRECISAR)", () => {
             const topics = Object.keys(ORL_TOPICS);
