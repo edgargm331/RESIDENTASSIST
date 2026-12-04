@@ -8,8 +8,9 @@ def rep(s, a, b, n):
     c = s.count(a); assert c == n, (a, c, n); return s.replace(a, b)
 i, vo, vn, po, pn = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
 h = L("index.html"); m = re.search(r'id: "%s",(.*?)(?=\n\s*id: "|\n\s*\];)' % re.escape(i), h, re.S); b = m.group(0)
-S("index.html", h.replace(b, rep(rep(b, 'version: "%s"' % vo, 'version: "%s"' % vn, 1), '"%d pruebas"' % po, '"%d pruebas"' % pn, 1), 1))
-c = L("CLAUDE.md"); m = re.search(r"^\| %s \| [^|]+ \| %s \| %d \|" % (re.escape(i), re.escape(vo), po), c, re.M); assert m, "CLAUDE.md"
+pv = "v" if ('version: "v%s"' % vo) in b else ""  # Hub v0.9 escribe la versión con «v»
+S("index.html", h.replace(b, rep(rep(b, 'version: "%s%s"' % (pv, vo), 'version: "%s%s"' % (pv, vn), 1), '"%d pruebas"' % po, '"%d pruebas"' % pn, 1), 1))
+c = L("CLAUDE.md"); m = re.search(r"^\| %s \| [^|]+ \| v?%s \| %d \|" % (re.escape(i), re.escape(vo), po), c, re.M); assert m, "CLAUDE.md"
 S("CLAUDE.md", c.replace(m.group(0), m.group(0).replace("| %s | %d |" % (vo, po), "| %s | %d |" % (vn, pn)), 1))
 r = L("README.md"); m = re.search(r"^.*%s/ .*%s .*\(%d pruebas" % (re.escape(i), re.escape(vo), po), r, re.M); assert m, "README"
 S("README.md", r.replace(m.group(0), m.group(0).replace(vo, vn).replace("(%d pruebas" % po, "(%d pruebas" % pn), 1))
