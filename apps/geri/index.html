@@ -45,7 +45,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.3 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.4 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1388,6 +1388,9 @@
       backdrop-filter: blur(6px);
     }
     .modal-backdrop.open { display: flex; }
+    .ai-prev-text { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; background: var(--tint-1); border: 1px solid var(--line-2); border-radius: 14px; padding: 12px; max-height: 38vh; overflow-y: auto; margin: 0; color: var(--text); }
+    .ai-mark { background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); border-radius: 6px; padding: 0 3px; font-weight: 700; }
+    .ai-prev-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
     .modal {
       width: 100%;
       max-width: 580px;
@@ -1576,7 +1579,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip">GERI · v1.3</span></h1>
+          <h1>Geri Assist <span class="ver-chip">GERI · v1.4</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2773,7 +2776,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP-START</span>
       </div>
-      <p class="foot-name">Geri Assist v1.3 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.4 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -2928,9 +2931,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (44 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (48 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 44 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 48 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -2948,6 +2951,19 @@
       </div>
       <p class="cfg-help">Abreviaturas estandarizadas permitidas en expediente geriátrico (evitar abreviaturas ambiguas en dosis o vías).</p>
       <div class="glossary-grid" id="glossary-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL VISTA PREVIA ANTES DE ENVIAR A LA IA (anonimizado estricto RACore 1.1; cero alert/confirm nativo) -->
+  <div class="modal-backdrop" id="modal-ai-preview">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-preview-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head"><h3 id="ai-preview-title"><svg class="ic gold"><use href="#i-shield"/></svg> Esto es lo que va a la IA</h3><button type="button" class="icon-round" id="btn-close-ai-preview" aria-label="Cancelar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="ai-preview-body"></div>
+      <div class="btn-duo" style="margin-top:14px">
+        <button type="button" class="btn btn-secondary" id="btn-ai-preview-cancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-ai-preview-send">Enviar</button>
+      </div>
     </div>
   </div>
 
@@ -2985,7 +3001,7 @@
 
   <!-- Aviso flotante (Toast) -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="../../core/ra-core-1.0.js"></script>
+  <script src="../../core/ra-core-1.1.js"></script>
   <script>
   (function () {
     "use strict";
@@ -4571,8 +4587,79 @@
       $("rec-sub").textContent = "Toca el micrófono para dictar hallazgos clínicos sin datos personales";
     }
 
+    /* Anonimizado estricto (RACore 1.1, perfil ra-estricto). TODO texto que sale a la IA pasa por aiGuard. */
+    function aiKnown() {
+      return { nombre: [], apellidos: [], folio: [], fnac: [], telefono: [], curp: [], extra: [] };
+    }
+    function aiPrepare(partes) {
+      if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") return null;
+      try { return RAC.pii.prepareForAi(partes, { profile: "ra-estricto", known: aiKnown() }); }
+      catch (_) { return { ok: false, blocked: true, text: [], redactions: [], blockReasons: ["error"], warnings: [] }; }
+    }
+    const AI_BLOQUEO_MSG = "Quedó un dato que identifica al paciente: corrige el texto.";
+    function aiGuard(args) {
+      const out = Object.assign({}, args || {});
+      const strs = [], sets = [];
+      function take(v, set) { if (typeof v === "string") { strs.push(v); sets.push(set); } }
+      take(out.prompt, function (v) { out.prompt = v; });
+      take(out.note, function (v) { out.note = v; });
+      take(out.context, function (v) { out.context = v; });
+      if (typeof out.systemInstruction === "string") {
+        take(out.systemInstruction, function (v) { out.systemInstruction = v; });
+      } else if (out.systemInstruction && Array.isArray(out.systemInstruction.parts)) {
+        out.systemInstruction = Object.assign({}, out.systemInstruction, {
+          parts: out.systemInstruction.parts.map(function (p) { return Object.assign({}, p); })
+        });
+        out.systemInstruction.parts.forEach(function (p) { take(p.text, function (v) { p.text = v; }); });
+      }
+      if (Array.isArray(out.contents)) {
+        out.contents = out.contents.map(function (c) {
+          return Object.assign({}, c, { parts: Array.isArray(c && c.parts) ? c.parts.map(function (p) { return Object.assign({}, p); }) : (c && c.parts) });
+        });
+        out.contents.forEach(function (c) {
+          if (Array.isArray(c.parts)) c.parts.forEach(function (p) { take(p.text, function (v) { p.text = v; }); });
+        });
+      }
+      const r = aiPrepare(strs);
+      if (!r) raNeedCore();
+      if (!r.ok || r.blocked) { showToast(AI_BLOQUEO_MSG); throw new Error(AI_BLOQUEO_MSG); }
+      sets.forEach(function (s, i) { s(r.text[i]); });
+      return out;
+    }
+    function aiMarcar(txt) {
+      return escHtml(txt).replace(/\[[A-ZÁÉÍÓÚÜÑ_]+\]/g, '<mark class="ai-mark">$&</mark>').replace(/(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])((?:[A-ZÁÉÍÓÚÜÑ]\.){2,})/g, '$1<mark class="ai-mark">$2</mark>');
+    }
+    function aiPreview(r) {
+      return new Promise(function (resolve) {
+        const m = $("modal-ai-preview"), body = $("ai-preview-body"), send = $("btn-ai-preview-send"), cancel = $("btn-ai-preview-cancel"), x = $("btn-close-ai-preview");
+        const bloq = !r || r.blocked || !r.ok;
+        var h = "";
+        if (bloq) {
+          const why = ((r && r.blockReasons) || []).map(function (s) { return escHtml(s); }).join(", ");
+          h += '<div class="alert danger"><strong>' + escHtml(AI_BLOQUEO_MSG) + "</strong>" + (why ? "<br>Motivo: " + why + "." : "") + " No se envió nada.</div>";
+        } else {
+          h += '<p class="cfg-help">Revisa el texto exacto, ya redactado. Los datos marcados se cambiaron antes de salir.</p>';
+          h += '<div class="mini-label">Texto que se enviará</div><pre class="ai-prev-text" id="ai-preview-text">' + aiMarcar((r.text || []).join("\n\n")) + "</pre>";
+          const reds = (r.redactions || []).filter(function (z) { return z && z.count > 0; });
+          h += '<div class="mini-label">Redacciones (' + reds.length + ")</div>";
+          h += reds.length ? '<ul class="ai-prev-list">' + reds.map(function (z) { return "<li>" + escHtml(z.tipo) + " → " + escHtml(z.marca) + " × " + escHtml(z.count) + "</li>"; }).join("") + "</ul>" : '<p class="cfg-help">Ninguna: el texto no tenía datos que identifiquen al paciente.</p>';
+          const ws = r.warnings || [];
+          if (ws.length) h += '<div class="mini-label">Avisos</div><div class="alert warn">Revisa por si es un dato personal que no se pudo confirmar:<ul class="ai-prev-list">' + ws.map(function (w) { return "<li>" + escHtml(w.tipo) + (w.muestra ? ": «" + escHtml(w.muestra) + "»" : "") + "</li>"; }).join("") + "</ul></div>";
+        }
+        body.innerHTML = h;
+        send.style.display = bloq ? "none" : "";
+        cancel.textContent = bloq ? "Entendido" : "Cancelar";
+        m.classList.add("open");
+        function done(v) { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; resolve(v); }
+        send.onclick = function () { done(true); };
+        cancel.onclick = function () { done(false); };
+        x.onclick = function () { done(false); };
+      });
+    }
+
     async function callWorkerAI(payload) {
       if (!RAC) raNeedCore();
+      payload = aiGuard(payload); /* v1.4: único punto de salida (ra-estricto); no toca imageBase64 */
       const cfg = raAiGet();
       const url = RAC.bridge.normalizeUrl(cfg.url);
       const token = String(cfg.token || "").trim();
@@ -4599,19 +4686,18 @@
         showToast("Primero genera o redacta la nota antes de pulir con IA.");
         return;
       }
-      const pii = GERI.detectPII(current);
-      if (pii.length) {
-        showToast("Elimina PII detectada (" + pii.join(", ") + ") antes de enviar a IA.");
-        return;
-      }
-      if (!RAC) { showToast(RA_CORE_MSG); return; }
+      if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") { showToast(RA_CORE_MSG); return; }
+      const prep = aiPrepare([current]); /* v1.4: ra-estricto + vista previa obligatoria */
+      if (!prep) { showToast(RA_CORE_MSG); return; }
+      if (!(await aiPreview(prep))) return;
+      const safeNota = prep.text[0];
       const btn = $("btn-nota-ai");
       btn.disabled = true;
       showToast("Puliendo nota con IA geriátrica...");
       try {
         const res = await callWorkerAI({
           task: "polish_note",
-          prompt: "Pule esta nota de Geriatría conforme a NOM-004-SSA3-2012 manteniendo exactamente las cifras y etiquetas [NO REFERIDO]:\n\n" + current
+          prompt: "Pule esta nota de Geriatría conforme a NOM-004-SSA3-2012 manteniendo exactamente las cifras y etiquetas [NO REFERIDO]:\n\n" + safeNota
         });
         $("nota-output").value = res;
         updateNoReferidoCount();
@@ -5075,7 +5161,7 @@
       // Excluye estrictamente tokens, API keys y fichas PII
       const payload = {
         app: "geri-assist",
-        version: "1.3",
+        version: "1.4",
         exportedAt: new Date().toISOString(),
         theme: localStorage.getItem(KEYS.THEME) || "dark",
         doc: lsGet(KEYS.DOC, null),
@@ -5116,7 +5202,7 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 44 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 48 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runSelfTests() {
       const tests = [
@@ -5214,6 +5300,91 @@
             const cg = GERI.calcCockcroftGault(80, "M", 1.0, 70);
             return lanzaRol && lanzaB64 && llamadas.length === 0 && raRolGeri({ cada: 3, inicio: "2026-12-01" }) === null &&
               bart.cat === "Independiente" && Math.abs(cg - 58.3) < 0.2;
+          } finally {
+            RAC = sv; window.fetch = realFetch;
+            if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+            if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+          }
+        }],
+        ["45. v1.4: centinela — nombre, folio, CURP y teléfono no salen en el cuerpo real del fetch (y imageBase64 queda intacto)", () => {
+          const realFetch = window.fetch, bodies = [];
+          const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+            localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+            window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+            const t = "Paciente Zzhc Centinela Prueba, Exp. EXP-99887, CURP XEXX010101HNEXXXA4, tel 449 000 00 00. Barthel 60/100";
+            callWorkerAI({ task: "polish_note", prompt: t }).catch(() => {});
+            callWorkerAI({ task: "vision", prompt: t, imageBase64: "QUJDREVGRw==", imageMimeType: "image/jpeg" }).catch(() => {});
+            const todo = bodies.join("|").toLowerCase();
+            return bodies.length === 2 && ["zzhc", "centinela", "99887", "xexx010101", "449 000", "4490000000"].every((s) => todo.indexOf(s) === -1) &&
+              bodies[0].indexOf("Barthel 60/100") !== -1 && bodies[0].indexOf("[CURP]") !== -1 && bodies[0].indexOf("[TEL]") !== -1 && bodies[0].indexOf("Z.C.P.") !== -1 &&
+              bodies[1].indexOf("QUJDREVGRw==") !== -1;
+          } finally {
+            window.fetch = realFetch;
+            if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+            if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+          }
+        }],
+        ["46. v1.4: bloqueo — residuo fuerte no envía nada y la vista previa no tiene botón Enviar", () => {
+          const realFetch = window.fetch, bodies = [], bloq = [];
+          const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+            localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+            window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+            ["Familiar al 55 00 00 00 00, Barthel 60/100", "12345678901234"].forEach((t) => {
+              const r = aiPrepare([t]); bloq.push(!!r && r.blocked === true && r.ok === false && r.text[0] === "");
+              callWorkerAI({ task: "polish_note", prompt: t }).catch(() => {});
+            });
+            const modal = $("modal-ai-preview"), hadOpen = modal.classList.contains("open");
+            aiPreview(aiPrepare(["Familiar al 55 00 00 00 00"]));
+            const sinEnviar = $("btn-ai-preview-send").style.display === "none" && /Quedó un dato que identifica al paciente/.test($("ai-preview-body").textContent);
+            $("btn-ai-preview-cancel").click(); modal.classList.toggle("open", hadOpen); $("btn-ai-preview-send").style.display = "";
+            return bodies.length === 0 && bloq.every(Boolean) && sinEnviar;
+          } finally {
+            window.fetch = realFetch;
+            if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+            if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+          }
+        }],
+        ["47. v1.4: negativo clínico — «Barthel 60/100, TFG 42 mL/min, CAM negativo, Madre: DM2» llega intacto y la vista previa escapa el HTML", () => {
+          const realFetch = window.fetch, bodies = [];
+          const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+            localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+            window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+            const t = "Barthel 60/100, TFG 42 mL/min, CAM negativo, Madre: DM2";
+            const r = aiPrepare([t]);
+            callWorkerAI({ task: "polish_note", prompt: t }).catch(() => {});
+            const modal = $("modal-ai-preview"), hadOpen = modal.classList.contains("open");
+            aiPreview(aiPrepare(["<img src=x onerror=1> CURP XEXX010101HNEXXXA4"]));
+            const html = $("ai-preview-body").innerHTML, escOk = html.indexOf("<img") === -1 && html.indexOf("&lt;img") !== -1 && html.indexOf('<mark class="ai-mark">[CURP]</mark>') !== -1;
+            $("btn-ai-preview-cancel").click(); modal.classList.toggle("open", hadOpen);
+            return !!r && r.ok && r.text[0] === t && r.redactions.length === 0 && bodies.length === 1 && bodies[0].indexOf(t) !== -1 && escOk;
+          } finally {
+            window.fetch = realFetch;
+            if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+            if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+          }
+        }],
+        ["48. v1.4: falla cerrada — sin núcleo, o núcleo sin prepareForAi, no hay fetch y avisa «Recarga con internet»", () => {
+          const sv = RAC, realFetch = window.fetch, bodies = [];
+          const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+            localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+            window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+            RAC = null;
+            const a = aiPrepare(["Barthel 60/100"]); callWorkerAI({ prompt: "Barthel 60/100" }).catch(() => {});
+            RAC = { keys: sv.keys, rol: sv.rol, crypto: sv.crypto, bridge: sv.bridge, pii: { detect: sv.pii.detect } };
+            const b = aiPrepare(["Barthel 60/100"]); callWorkerAI({ prompt: "Barthel 60/100" }).catch(() => {});
+            const toastB = $("toast").textContent;
+            RAC = { keys: sv.keys, rol: sv.rol, crypto: sv.crypto, bridge: sv.bridge, pii: { prepareForAi() { throw new Error("falla"); } } };
+            const c = aiPrepare(["Barthel 60/100"]); callWorkerAI({ prompt: "Barthel 60/100" }).catch(() => {});
+            return a === null && b === null && toastB === RA_CORE_MSG && !!c && c.blocked === true && c.ok === false && bodies.length === 0 &&
+              Array.from(document.scripts).some((s) => /core\/ra-core-1\.1\.js$/.test(s.getAttribute("src") || ""));
           } finally {
             RAC = sv; window.fetch = realFetch;
             if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);

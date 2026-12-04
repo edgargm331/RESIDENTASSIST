@@ -770,6 +770,9 @@
       background: rgba(0, 0, 0, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     }
     .modal-backdrop.open { display: flex; }
+    .ai-prev-text { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; background: var(--tint-1); border: 1px solid var(--line-2); border-radius: 14px; padding: 12px; max-height: 38vh; overflow-y: auto; margin: 0; color: var(--text); }
+    .ai-mark { background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); border-radius: 6px; padding: 0 3px; font-weight: 700; }
+    .ai-prev-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
     .modal {
       width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
       background: var(--modal-bg); border: 1px solid var(--line-2); border-bottom: none;
@@ -1396,7 +1399,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.4 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.5 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1500,7 +1503,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip">PSIQ · v1.4</span></h1>
+          <h1>Psiq Assist <span class="ver-chip">PSIQ · v1.5</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2309,7 +2312,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.4 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.5 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2401,9 +2404,9 @@
         <div class="alert" id="cfg-bk-status"></div>
       </div>
       <div class="modal-section">
-        <h4>4. Suite de 44 Pruebas Determinísticas</h4>
+        <h4>4. Suite de 48 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 44 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 48 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -2415,6 +2418,19 @@
       <div class="modal-head"><h3 id="m-glo-title">Glosario Psiquiátrico (NOM-004 5.11)</h3><button type="button" class="icon-round" data-close-modal="modal-glossary" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <p class="modal-intro">Abreviaturas clínicas estandarizadas que conviene desarrollar en su primera mención dentro del expediente clínico.</p>
       <div class="glossary-grid" id="glossary-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL VISTA PREVIA ANTES DE ENVIAR A LA IA (anonimizado estricto RACore 1.1; cero alert/confirm nativo) -->
+  <div class="modal-backdrop" id="modal-ai-preview">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-preview-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head"><h3 id="ai-preview-title"><svg class="ic gold"><use href="#i-shield"/></svg> Esto es lo que va a la IA</h3><button type="button" class="icon-round" id="btn-close-ai-preview" aria-label="Cancelar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="ai-preview-body"></div>
+      <div class="btn-duo" style="margin-top:14px">
+        <button type="button" class="btn btn-secondary" id="btn-ai-preview-cancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-ai-preview-send">Enviar</button>
+      </div>
     </div>
   </div>
 
@@ -2444,7 +2460,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../../core/ra-core-1.0.js"></script>
+  <script src="../../core/ra-core-1.1.js"></script>
   <script>
   (function () {
     "use strict";
@@ -4570,9 +4586,80 @@
       }
     }
 
+    /* Anonimizado estricto (RACore 1.1, perfil ra-estricto). TODO texto que sale a la IA pasa por aiGuard. */
+    function aiKnown() {
+      return { nombre: [], apellidos: [], folio: [], fnac: [], telefono: [], curp: [], extra: [] };
+    }
+    function aiPrepare(partes) {
+      if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") return null;
+      try { return RAC.pii.prepareForAi(partes, { profile: "ra-estricto", known: aiKnown() }); }
+      catch (_) { return { ok: false, blocked: true, text: [], redactions: [], blockReasons: ["error"], warnings: [] }; }
+    }
+    const AI_BLOQUEO_MSG = "Quedó un dato que identifica al paciente: corrige el texto.";
+    function aiGuard(args) {
+      const out = Object.assign({}, args || {});
+      const strs = [], sets = [];
+      function take(v, set) { if (typeof v === "string") { strs.push(v); sets.push(set); } }
+      take(out.prompt, function (v) { out.prompt = v; });
+      take(out.note, function (v) { out.note = v; });
+      take(out.context, function (v) { out.context = v; });
+      if (typeof out.systemInstruction === "string") {
+        take(out.systemInstruction, function (v) { out.systemInstruction = v; });
+      } else if (out.systemInstruction && Array.isArray(out.systemInstruction.parts)) {
+        out.systemInstruction = Object.assign({}, out.systemInstruction, {
+          parts: out.systemInstruction.parts.map(function (p) { return Object.assign({}, p); })
+        });
+        out.systemInstruction.parts.forEach(function (p) { take(p.text, function (v) { p.text = v; }); });
+      }
+      if (Array.isArray(out.contents)) {
+        out.contents = out.contents.map(function (c) {
+          return Object.assign({}, c, { parts: Array.isArray(c && c.parts) ? c.parts.map(function (p) { return Object.assign({}, p); }) : (c && c.parts) });
+        });
+        out.contents.forEach(function (c) {
+          if (Array.isArray(c.parts)) c.parts.forEach(function (p) { take(p.text, function (v) { p.text = v; }); });
+        });
+      }
+      const r = aiPrepare(strs);
+      if (!r) raNeedCore();
+      if (!r.ok || r.blocked) { showToast(AI_BLOQUEO_MSG); throw new Error(AI_BLOQUEO_MSG); }
+      sets.forEach(function (s, i) { s(r.text[i]); });
+      return out;
+    }
+    function aiMarcar(txt) {
+      return escapeHtml(txt).replace(/\[[A-ZÁÉÍÓÚÜÑ_]+\]/g, '<mark class="ai-mark">$&</mark>').replace(/(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])((?:[A-ZÁÉÍÓÚÜÑ]\.){2,})/g, '$1<mark class="ai-mark">$2</mark>');
+    }
+    function aiPreview(r) {
+      return new Promise(function (resolve) {
+        const m = $("modal-ai-preview"), body = $("ai-preview-body"), send = $("btn-ai-preview-send"), cancel = $("btn-ai-preview-cancel"), x = $("btn-close-ai-preview");
+        const bloq = !r || r.blocked || !r.ok;
+        var h = "";
+        if (bloq) {
+          const why = ((r && r.blockReasons) || []).map(function (s) { return escapeHtml(s); }).join(", ");
+          h += '<div class="alert danger"><strong>' + escapeHtml(AI_BLOQUEO_MSG) + "</strong>" + (why ? "<br>Motivo: " + why + "." : "") + " No se envió nada.</div>";
+        } else {
+          h += '<p class="cfg-help">Revisa el texto exacto, ya redactado. Los datos marcados se cambiaron antes de salir.</p>';
+          h += '<div class="mini-label">Texto que se enviará</div><pre class="ai-prev-text" id="ai-preview-text">' + aiMarcar((r.text || []).join("\n\n")) + "</pre>";
+          const reds = (r.redactions || []).filter(function (z) { return z && z.count > 0; });
+          h += '<div class="mini-label">Redacciones (' + reds.length + ")</div>";
+          h += reds.length ? '<ul class="ai-prev-list">' + reds.map(function (z) { return "<li>" + escapeHtml(z.tipo) + " → " + escapeHtml(z.marca) + " × " + escapeHtml(z.count) + "</li>"; }).join("") + "</ul>" : '<p class="cfg-help">Ninguna: el texto no tenía datos que identifiquen al paciente.</p>';
+          const ws = r.warnings || [];
+          if (ws.length) h += '<div class="mini-label">Avisos</div><div class="alert warn">Revisa por si es un dato personal que no se pudo confirmar:<ul class="ai-prev-list">' + ws.map(function (w) { return "<li>" + escapeHtml(w.tipo) + (w.muestra ? ": «" + escapeHtml(w.muestra) + "»" : "") + "</li>"; }).join("") + "</ul></div>";
+        }
+        body.innerHTML = h;
+        send.style.display = bloq ? "none" : "";
+        cancel.textContent = bloq ? "Entendido" : "Cancelar";
+        m.classList.add("open");
+        function done(v) { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; resolve(v); }
+        send.onclick = function () { done(true); };
+        cancel.onclick = function () { done(false); };
+        x.onclick = function () { done(false); };
+      });
+    }
+
     // Puente IA Cloudflare Worker (Pulir Nota + Vision IA)
     async function callAiBridge(payload) {
       if (!RAC) raNeedCore();
+      payload = aiGuard(payload); /* v1.5: único punto de salida (ra-estricto); si bloquea, lanza y no hay fetch */
       const bridge = raBridgeGet();
       const url = String(bridge.url || "").trim();
       const token = String(bridge.token || "").trim();
@@ -4599,12 +4686,11 @@
         showToast("Primero redacta o arma la nota antes de pulir con IA.");
         return;
       }
-      const pii = detectPII(draft);
-      if (pii.length) {
-        showToast("Retira PII (" + pii.join(", ") + ") antes de enviar a IA.");
-        return;
-      }
-      if (!RAC) { showToast(RA_CORE_MSG); return; }
+      if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") { showToast(RA_CORE_MSG); return; }
+      const prep = aiPrepare([draft]); /* v1.5: ra-estricto + vista previa obligatoria */
+      if (!prep) { showToast(RA_CORE_MSG); return; }
+      if (!(await aiPreview(prep))) return;
+      const safeDraft = prep.text[0];
       const btn = $("btn-nota-ai");
       btn.disabled = true;
       showToast("Puliendo redacción clínica con IA...");
@@ -4615,7 +4701,7 @@
           systemInstruction: {
             parts: [{ text: "Pule la siguiente nota psiquiátrica NOM-004-SSA3-2012 en español de México. PROHIBIDO inventar hallazgos del Examen Mental, modificar dosis o eliminar marcadores [NO REFERIDO]." }]
           },
-          contents: [{ role: "user", parts: [{ text: draft }] }],
+          contents: [{ role: "user", parts: [{ text: safeDraft }] }],
           generationConfig: { temperature: 0.15, maxOutputTokens: 2048 }
         });
         $("nota-output").value = polished;
@@ -5120,7 +5206,7 @@
         // NUNCA exportar tokens ni API keys (candado de seguridad Resident Assist)
         const plainPayload = {
           app: "psiq-assist",
-          version: "1.4",
+          version: "1.5",
           exportedAt: new Date().toISOString(),
           doctor: raDoctorGet(),
           rol: LS.get(STORAGE_KEYS.rol, null),
@@ -5171,7 +5257,7 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 44 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 48 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runDeterministicTests() {
       const tests = [
@@ -5296,6 +5382,90 @@
             const phq = calcPHQ9([3, 3, 2, 2, 1, 1, 0, 0, 0]);
             const rr = raRolPsiq({ cada: 5, inicio: "2026-12-01" });
             return lanzaRol && lanzaB64 && llamadas.length === 0 && rr.pattern === 3 && phq.total === 12 && phq.badge === "Moderada";
+          } finally {
+            RAC = sv; window.fetch = realFetch;
+            if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+            if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+          }
+        }],
+        ["45. v1.5: centinela — nombre, folio, CURP y teléfono no salen en el cuerpo real del fetch (prompt y contents)", () => {
+          const realFetch = window.fetch, bodies = [];
+          const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+            localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+            window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+            const t = "Paciente Zzhc Centinela Prueba, Exp. EXP-99887, CURP XEXX010101HNEXXXA4, tel 449 000 00 00. PHQ-9 12/27";
+            callAiBridge({ task: "polish_note", prompt: t }).catch(() => {});
+            callAiBridge({ task: "polish_note", contents: [{ role: "user", parts: [{ text: t }] }], systemInstruction: { parts: [{ text: "Nota de " + t }] } }).catch(() => {});
+            const todo = bodies.join("|").toLowerCase();
+            return bodies.length === 2 && ["zzhc", "centinela", "99887", "xexx010101", "449 000", "4490000000"].every((s) => todo.indexOf(s) === -1) &&
+              bodies[0].indexOf("PHQ-9 12/27") !== -1 && bodies[0].indexOf("[CURP]") !== -1 && bodies[0].indexOf("[TEL]") !== -1 && bodies[0].indexOf("Z.C.P.") !== -1;
+          } finally {
+            window.fetch = realFetch;
+            if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+            if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+          }
+        }],
+        ["46. v1.5: bloqueo — residuo fuerte (teléfono sin etiqueta o número largo) no envía nada y la vista previa no tiene botón Enviar", () => {
+          const realFetch = window.fetch, bodies = [], bloq = [];
+          const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+            localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+            window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+            ["Familiar al 55 00 00 00 00, QTc 440 ms", "12345678901234"].forEach((t) => {
+              const r = aiPrepare([t]); bloq.push(!!r && r.blocked === true && r.ok === false && r.text[0] === "");
+              callAiBridge({ prompt: t }).catch(() => {});
+            });
+            const modal = $("modal-ai-preview"), hadOpen = modal.classList.contains("open");
+            aiPreview(aiPrepare(["Familiar al 55 00 00 00 00"]));
+            const sinEnviar = $("btn-ai-preview-send").style.display === "none" && /Quedó un dato que identifica al paciente/.test($("ai-preview-body").textContent);
+            $("btn-ai-preview-cancel").click(); modal.classList.toggle("open", hadOpen); $("btn-ai-preview-send").style.display = "";
+            return bodies.length === 0 && bloq.every(Boolean) && sinEnviar;
+          } finally {
+            window.fetch = realFetch;
+            if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+            if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+          }
+        }],
+        ["47. v1.5: negativo clínico — «PHQ-9 12/27, QTc 430 ms, Litio 0.8 mEq/L, Madre: DM2» llega intacto y la vista previa escapa el HTML", () => {
+          const realFetch = window.fetch, bodies = [];
+          const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+            localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+            window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+            const t = "PHQ-9 12/27, QTc 430 ms, Litio 0.8 mEq/L, Madre: DM2";
+            const r = aiPrepare([t]);
+            callAiBridge({ prompt: t }).catch(() => {});
+            const modal = $("modal-ai-preview"), hadOpen = modal.classList.contains("open");
+            aiPreview(aiPrepare(["<img src=x onerror=1> CURP XEXX010101HNEXXXA4"]));
+            const html = $("ai-preview-body").innerHTML, escOk = html.indexOf("<img") === -1 && html.indexOf("&lt;img") !== -1 && html.indexOf('<mark class="ai-mark">[CURP]</mark>') !== -1;
+            $("btn-ai-preview-cancel").click(); modal.classList.toggle("open", hadOpen);
+            return !!r && r.ok && r.text[0] === t && r.redactions.length === 0 && bodies.length === 1 && bodies[0].indexOf(t) !== -1 && escOk;
+          } finally {
+            window.fetch = realFetch;
+            if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+            if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+          }
+        }],
+        ["48. v1.5: falla cerrada — sin núcleo, o núcleo sin prepareForAi, no hay fetch y avisa «Recarga con internet»", () => {
+          const sv = RAC, realFetch = window.fetch, bodies = [];
+          const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+            localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+            window.fetch = (u, o) => { bodies.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+            RAC = null;
+            const a = aiPrepare(["PHQ-9 10/27"]); callAiBridge({ prompt: "PHQ-9 10/27" }).catch(() => {});
+            RAC = { keys: sv.keys, rol: sv.rol, crypto: sv.crypto, bridge: sv.bridge, pii: { detect: sv.pii.detect } };
+            const b = aiPrepare(["PHQ-9 10/27"]); callAiBridge({ prompt: "PHQ-9 10/27" }).catch(() => {});
+            const toastB = $("toast").textContent;
+            RAC = { keys: sv.keys, rol: sv.rol, crypto: sv.crypto, bridge: sv.bridge, pii: { prepareForAi() { throw new Error("falla"); } } };
+            const c = aiPrepare(["PHQ-9 10/27"]); callAiBridge({ prompt: "PHQ-9 10/27" }).catch(() => {});
+            return a === null && b === null && toastB === RA_CORE_MSG && !!c && c.blocked === true && c.ok === false && bodies.length === 0 &&
+              Array.from(document.scripts).some((s) => /core\/ra-core-1\.1\.js$/.test(s.getAttribute("src") || ""));
           } finally {
             RAC = sv; window.fetch = realFetch;
             if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);

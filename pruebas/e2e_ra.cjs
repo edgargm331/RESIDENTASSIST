@@ -44,6 +44,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   ok('Urg ve el puente del Hub', u.url === PUENTE);
   ok('Urg ve el rol guardado en MG', u.pat === '3' && u.anc === '2026-12-03');
   await urg.evaluate(() => { document.getElementById('note-final-text').value = 'Paciente: Juan Perez Gomez, masculino con dolor torácico.'; document.getElementById('btn-note-ai').click(); });
+  await urg.waitForSelector('#modal-ai-preview.open', { timeout: 4000 }).catch(() => {});
+  const urgPrev = await urg.evaluate(() => ({ open: document.getElementById('modal-ai-preview').classList.contains('open'), txt: (document.getElementById('ai-preview-text') || {}).textContent || '' }));
+  ok('Urg v1.4: abre vista previa «Esto es lo que va a la IA» con iniciales (J.P.G.) antes de enviar', urgPrev.open && /J\.P\.G\./.test(urgPrev.txt) && !/Juan Perez/i.test(urgPrev.txt), urgPrev.txt);
+  await urg.evaluate(() => document.getElementById('btn-ai-preview-send').click());
   await urg.waitForTimeout(1500);
   const after = await urg.evaluate(() => document.getElementById('ai-diff-after').value);
   ok('Urg pule la nota con el puente v33 (antes fallaba: mandaba «note»)', /Nota pulida por IA \(Urgencias/.test(after), after);
@@ -79,6 +83,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const rol = JSON.parse((await ls(geri)).ra_v1_rol);
   ok('El rol guardado en Geri conserva lo de MG y lo lee MG', rol.nombre === 'A-C' && rol.cada === 3 && rol.inicio === '2026-12-03' && rol.sede === 'Piso 3', JSON.stringify(rol));
   await geri.evaluate(() => { document.getElementById('nota-output').value = 'Barthel 60/100, CAM negativo.'; document.getElementById('btn-nota-ai').click(); });
+  await geri.waitForSelector('#modal-ai-preview.open', { timeout: 4000 }).catch(() => {});
+  const geriPrev = await geri.evaluate(() => ({ open: document.getElementById('modal-ai-preview').classList.contains('open'), txt: (document.getElementById('ai-preview-text') || {}).textContent || '' }));
+  ok('Geri v1.4: abre vista previa «Esto es lo que va a la IA» antes de enviar', geriPrev.open && /Barthel 60\/100/.test(geriPrev.txt), geriPrev.txt);
+  await geri.evaluate(() => document.getElementById('btn-ai-preview-send').click());
   await geri.waitForTimeout(1500);
   ok('Geri pule la nota con el prompt de Geriatría', /Nota pulida por IA \(Geriatría/.test(await geri.inputValue('#nota-output')), await geri.inputValue('#nota-output'));
 
@@ -93,6 +101,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await anest.evaluate(() => { const b = document.getElementById('btn-save-settings') || [...document.querySelectorAll('#modal-settings button')].find((x) => /Guardar/.test(x.textContent)); b && b.click(); });
   await anest.waitForTimeout(200);
   await anest.evaluate(() => { document.getElementById('nota-editor').value = 'ASA II, Mallampati II, inducción sin incidentes.'; document.getElementById('btn-nota-ai').click(); });
+  await anest.waitForSelector('#modal-ai-preview.open', { timeout: 4000 }).catch(() => {});
+  const anPrev = await anest.evaluate(() => ({ open: document.getElementById('modal-ai-preview').classList.contains('open'), txt: (document.getElementById('ai-preview-text') || {}).textContent || '' }));
+  ok('Anest v1.5: abre vista previa «Esto es lo que va a la IA» antes de enviar', anPrev.open && /ASA II/.test(anPrev.txt), anPrev.txt);
+  await anest.evaluate(() => document.getElementById('btn-ai-preview-send').click());
   await anest.waitForTimeout(1500);
 
   // TyO dentro del origen: sus claves tyo_ y el puente que le deja el Hub
@@ -121,7 +133,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.7', 'mg-assist-v1.5.4', 'urg-assist-v1.3', 'geri-assist-v1.3', 'anest-assist-v1.4', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.7', 'mg-assist-v1.5.4', 'urg-assist-v1.4', 'geri-assist-v1.4', 'anest-assist-v1.5', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
@@ -203,12 +215,12 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await p4.close();
   }
   await ctxB4b.close();
-  // Fase 5: Psiq, Urg, Geri y Anest (caché de ra-core-1.0.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
+  // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.1.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.4', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.3', /Urg Assist/],
-    ['geri', 'geri-assist-v1.3', /Geri Assist/],
-    ['anest', 'anest-assist-v1.4', /Anest Assist/]
+    ['psiq', 'psiq-assist-v1.5', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.4', /Urg Assist/],
+    ['geri', 'geri-assist-v1.4', /Geri Assist/],
+    ['anest', 'anest-assist-v1.5', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
@@ -217,9 +229,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const pages5 = { psiq: psiqPage, urg, geri, anest };
   for (const [id, cache] of fase5) {
     const hasCore5 = await hub.evaluate(async (cn) => {
-      try { return (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname).includes('/core/ra-core-1.0.js'); } catch (_) { return false; }
+      try { return (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname).includes('/core/ra-core-1.1.js'); } catch (_) { return false; }
     }, cache);
-    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.0.js', hasCore5);
+    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.1.js', hasCore5);
   }
   await ctx.setOffline(true);
   for (const [id, , tit] of fase5) {
@@ -251,11 +263,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
         const reg = await navigator.serviceWorker.getRegistration();
         const hasCache = (await caches.keys()).includes(cn);
         const cacheKeys = hasCache ? (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname) : [];
-        const badInstalled = Boolean(reg && (reg.active || reg.waiting)) && !cacheKeys.includes('/core/ra-core-1.0.js');
+        const badInstalled = Boolean(reg && (reg.active || reg.waiting)) && !cacheKeys.includes('/core/ra-core-1.1.js');
         return !badInstalled && !hasCache;
       } catch (_) { return false; }
     }, cache);
-    ok(id + ': sw.js falla atómicamente en install si falta /core/ra-core-1.0.js', swAtomicOk);
+    ok(id + ': sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', swAtomicOk);
     await pSw.close();
   }
   await ctxSwFail.close();

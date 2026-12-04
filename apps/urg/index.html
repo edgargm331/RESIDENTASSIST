@@ -766,6 +766,9 @@
       background: rgba(0, 0, 0, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     }
     .modal-backdrop.open { display: flex; }
+    .ai-prev-text { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; background: var(--tint-1); border: 1px solid var(--line-2); border-radius: 14px; padding: 12px; max-height: 38vh; overflow-y: auto; margin: 0; color: var(--text); }
+    .ai-mark { background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); border-radius: 6px; padding: 0 3px; font-weight: 700; }
+    .ai-prev-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
     .modal {
       width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
       background: var(--modal-bg); border: 1px solid var(--line-2); border-bottom: none;
@@ -1393,7 +1396,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
 
-    /* ---------- Urg Assist v1.3 — Extensiones Base44 ---------- */
+    /* ---------- Urg Assist v1.4 — Extensiones Base44 ---------- */
     .metrics-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
     .metrics-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 420px) { .metrics-row.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1599,7 +1602,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.3 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.4 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2725,7 +2728,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.3</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.4</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2801,7 +2804,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.3</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.4</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2880,9 +2883,9 @@
         <div id="bk-alert" class="alert"></div>
       </div>
 
-      <!-- Suite de 51 pruebas determinísticas -->
+      <!-- Suite de 55 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (51 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (55 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -2923,6 +2926,19 @@
       </div>
       <p class="modal-intro">Toca cualquier frase para insertarla en tu nota clínica.</p>
       <div class="glossary-grid" id="glossary-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL VISTA PREVIA ANTES DE ENVIAR A LA IA (anonimizado estricto RACore 1.1; cero alert/confirm nativo) -->
+  <div class="modal-backdrop" id="modal-ai-preview">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ai-preview-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head"><h3 id="ai-preview-title"><svg class="ic gold"><use href="#i-shield"/></svg> Esto es lo que va a la IA</h3><button type="button" class="icon-round" id="btn-close-ai-preview" aria-label="Cancelar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="ai-preview-body"></div>
+      <div class="btn-duo" style="margin-top:14px">
+        <button type="button" class="btn btn-secondary" id="btn-ai-preview-cancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-ai-preview-send">Enviar</button>
+      </div>
     </div>
   </div>
 
@@ -2971,7 +2987,7 @@
   <!-- TOAST PROPIO (CERO window.alert NATIVO) -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="../../core/ra-core-1.0.js"></script>
+  <script src="../../core/ra-core-1.1.js"></script>
   <script>
 (function () {
   "use strict";
@@ -2979,7 +2995,7 @@
   /* =========================================================================
    * 1. CONFIGURACIÓN, CLAVES COMPARTIDAS ra_v1_ Y UTILIDADES BASE
    * ========================================================================= */
-  var APP_VERSION = "1.3.0";
+  var APP_VERSION = "1.4.0";
   var RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
   var RA_CORE_MSG = "Recarga con internet para usar esta función.";
   function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -4903,6 +4919,76 @@
     return { url: url || own.url || "", token: tok || own.token || "", model: own.model || "gemini-2.5-flash" };
   }
 
+    /* Anonimizado estricto (RACore 1.1, perfil ra-estricto). TODO texto que sale a la IA pasa por aiGuard. */
+    function aiKnown() {
+      return { nombre: [], apellidos: [], folio: [], fnac: [], telefono: [], curp: [], extra: [] };
+    }
+    function aiPrepare(partes) {
+      if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") return null;
+      try { return RAC.pii.prepareForAi(partes, { profile: "ra-estricto", known: aiKnown() }); }
+      catch (_) { return { ok: false, blocked: true, text: [], redactions: [], blockReasons: ["error"], warnings: [] }; }
+    }
+    var AI_BLOQUEO_MSG = "Quedó un dato que identifica al paciente: corrige el texto.";
+    function aiGuard(args) {
+      var out = Object.assign({}, args || {});
+      var strs = [], sets = [];
+      function take(v, set) { if (typeof v === "string") { strs.push(v); sets.push(set); } }
+      take(out.prompt, function (v) { out.prompt = v; });
+      take(out.note, function (v) { out.note = v; });
+      take(out.context, function (v) { out.context = v; });
+      if (typeof out.systemInstruction === "string") {
+        take(out.systemInstruction, function (v) { out.systemInstruction = v; });
+      } else if (out.systemInstruction && Array.isArray(out.systemInstruction.parts)) {
+        out.systemInstruction = Object.assign({}, out.systemInstruction, {
+          parts: out.systemInstruction.parts.map(function (p) { return Object.assign({}, p); })
+        });
+        out.systemInstruction.parts.forEach(function (p) { take(p.text, function (v) { p.text = v; }); });
+      }
+      if (Array.isArray(out.contents)) {
+        out.contents = out.contents.map(function (c) {
+          return Object.assign({}, c, { parts: Array.isArray(c && c.parts) ? c.parts.map(function (p) { return Object.assign({}, p); }) : (c && c.parts) });
+        });
+        out.contents.forEach(function (c) {
+          if (Array.isArray(c.parts)) c.parts.forEach(function (p) { take(p.text, function (v) { p.text = v; }); });
+        });
+      }
+      var r = aiPrepare(strs);
+      if (!r) raNeedCore();
+      if (!r.ok || r.blocked) { showToast(AI_BLOQUEO_MSG); throw new Error(AI_BLOQUEO_MSG); }
+      sets.forEach(function (s, i) { s(r.text[i]); });
+      return out;
+    }
+    function aiMarcar(txt) {
+      return esc(txt).replace(/\[[A-ZÁÉÍÓÚÜÑ_]+\]/g, '<mark class="ai-mark">$&</mark>').replace(/(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])((?:[A-ZÁÉÍÓÚÜÑ]\.){2,})/g, '$1<mark class="ai-mark">$2</mark>');
+    }
+    function aiPreview(r) {
+      return new Promise(function (resolve) {
+        var m = $("modal-ai-preview"), body = $("ai-preview-body"), send = $("btn-ai-preview-send"), cancel = $("btn-ai-preview-cancel"), x = $("btn-close-ai-preview");
+        var bloq = !r || r.blocked || !r.ok;
+        var h = "";
+        if (bloq) {
+          var why = ((r && r.blockReasons) || []).map(function (s) { return esc(s); }).join(", ");
+          h += '<div class="alert danger"><strong>' + esc(AI_BLOQUEO_MSG) + "</strong>" + (why ? "<br>Motivo: " + why + "." : "") + " No se envió nada.</div>";
+        } else {
+          h += '<p class="cfg-help">Revisa el texto exacto, ya redactado. Los datos marcados se cambiaron antes de salir.</p>';
+          h += '<div class="mini-label">Texto que se enviará</div><pre class="ai-prev-text" id="ai-preview-text">' + aiMarcar((r.text || []).join("\n\n")) + "</pre>";
+          var reds = (r.redactions || []).filter(function (z) { return z && z.count > 0; });
+          h += '<div class="mini-label">Redacciones (' + reds.length + ")</div>";
+          h += reds.length ? '<ul class="ai-prev-list">' + reds.map(function (z) { return "<li>" + esc(z.tipo) + " → " + esc(z.marca) + " × " + esc(z.count) + "</li>"; }).join("") + "</ul>" : '<p class="cfg-help">Ninguna: el texto no tenía datos que identifiquen al paciente.</p>';
+          var ws = r.warnings || [];
+          if (ws.length) h += '<div class="mini-label">Avisos</div><div class="alert warn">Revisa por si es un dato personal que no se pudo confirmar:<ul class="ai-prev-list">' + ws.map(function (w) { return "<li>" + esc(w.tipo) + (w.muestra ? ": «" + esc(w.muestra) + "»" : "") + "</li>"; }).join("") + "</ul></div>";
+        }
+        body.innerHTML = h;
+        send.style.display = bloq ? "none" : "";
+        cancel.textContent = bloq ? "Entendido" : "Cancelar";
+        m.classList.add("open");
+        function done(v) { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; resolve(v); }
+        send.onclick = function () { done(true); };
+        cancel.onclick = function () { done(false); };
+        x.onclick = function () { done(false); };
+      });
+    }
+
   async function callAiBridge(payload) {
     if (!RAC) raNeedCore();
     var cfg = getAiConfig();
@@ -4912,6 +4998,7 @@
     }
     var headers = RAC.bridge.headers(cfg.token, { tokenHeaders: ["X-RA-Token"], bearer: true, specialty: "urgencias", specialtyHeader: "X-RA-Specialty" });
     var reqBody = Object.assign({ specialty: "urgencias", model: cfg.model || "gemini-2.5-flash" }, payload);
+    reqBody = aiGuard(reqBody); /* v1.4: único punto de salida (ra-estricto); no toca imageBase64 */
     var resp = await fetch(url, { method: "POST", headers: headers, body: JSON.stringify(reqBody) });
     var data = await resp.json().catch(function () { return {}; });
     if (!resp.ok || data.ok === false) {
@@ -5204,7 +5291,7 @@
   }
 
   /* =========================================================================
-   * 11. SUITE DE 51 PRUEBAS DETERMINÍSTICAS (AJUSTES → AUTODIAGNÓSTICO)
+   * 11. SUITE DE 55 PRUEBAS DETERMINÍSTICAS (AJUSTES → AUTODIAGNÓSTICO)
    * ========================================================================= */
   async function runDeterministicTests() {
     var results = [];
@@ -5417,6 +5504,95 @@
     }
     check("51. v1.3: modo seguro sin núcleo — bombas e infusiones siguen; IA, rol y respaldo fallan cerrado y no mandan nada",
       ok51, ok51 ? "modo seguro cerrado OK" : "falló guardia sin núcleo");
+
+    /* 52: v1.4 · centinela */
+    var rf52 = window.fetch, b52 = [], ok52 = false;
+    var bu52 = localStorage.getItem("ra_v1_proxy_url"), bt52 = localStorage.getItem("ra_v1_proxy_token");
+    try {
+      localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+      localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+      window.fetch = function (u, o) { b52.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+      var t52 = "Paciente Zzhc Centinela Prueba, Exp. EXP-99887, CURP XEXX010101HNEXXXA4, tel 449 000 00 00. TA 120/80";
+      callAiBridge({ action: "polish", note: t52 }).catch(function () {});
+      callAiBridge({ action: "vision", context: t52, imageBase64: "QUJDREVGRw==", mimeType: "image/jpeg" }).catch(function () {});
+      var todo52 = b52.join("|").toLowerCase();
+      ok52 = b52.length === 2 && ["zzhc", "centinela", "99887", "xexx010101", "449 000", "4490000000"].every(function (s) { return todo52.indexOf(s) === -1; }) &&
+        b52[0].indexOf("TA 120/80") !== -1 && b52[0].indexOf("[CURP]") !== -1 && b52[0].indexOf("[TEL]") !== -1 && b52[0].indexOf("Z.C.P.") !== -1 &&
+        b52[1].indexOf("QUJDREVGRw==") !== -1;
+    } finally {
+      window.fetch = rf52;
+      if (bu52 === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bu52);
+      if (bt52 === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bt52);
+    }
+    check("52. v1.4: centinela — nombre, folio, CURP y teléfono no salen en el cuerpo real del fetch (y imageBase64 queda intacto)", ok52, ok52 ? "centinela OK" : "fuga en fetch");
+
+    /* 53: v1.4 · bloqueo */
+    var rf53 = window.fetch, b53 = [], bl53 = [], sinEnv53 = false;
+    var bu53 = localStorage.getItem("ra_v1_proxy_url"), bt53 = localStorage.getItem("ra_v1_proxy_token");
+    try {
+      localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+      localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+      window.fetch = function (u, o) { b53.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+      ["Familiar al 55 00 00 00 00, TA 120/80", "12345678901234"].forEach(function (t) {
+        var r = aiPrepare([t]); bl53.push(!!r && r.blocked === true && r.ok === false && r.text[0] === "");
+        callAiBridge({ action: "polish", note: t }).catch(function () {});
+      });
+      var m53 = $("modal-ai-preview"), had53 = m53.classList.contains("open");
+      aiPreview(aiPrepare(["Familiar al 55 00 00 00 00"]));
+      sinEnv53 = $("btn-ai-preview-send").style.display === "none" && /Quedó un dato que identifica al paciente/.test($("ai-preview-body").textContent);
+      $("btn-ai-preview-cancel").click(); m53.classList.toggle("open", had53); $("btn-ai-preview-send").style.display = "";
+    } finally {
+      window.fetch = rf53;
+      if (bu53 === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bu53);
+      if (bt53 === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bt53);
+    }
+    check("53. v1.4: bloqueo — residuo fuerte no envía nada y la vista previa no tiene botón Enviar", b53.length === 0 && bl53.every(Boolean) && sinEnv53, sinEnv53 ? "bloqueo OK" : "falló bloqueo");
+
+    /* 54: v1.4 · negativo clínico + escape HTML */
+    var rf54 = window.fetch, b54 = [], ok54 = false;
+    var bu54 = localStorage.getItem("ra_v1_proxy_url"), bt54 = localStorage.getItem("ra_v1_proxy_token");
+    try {
+      localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+      localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+      window.fetch = function (u, o) { b54.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+      var t54 = "TA 120/80, FC 83, J18.9, Madre: DM2, HAS, Rx col. lumbar";
+      var r54 = aiPrepare([t54]);
+      callAiBridge({ action: "polish", note: t54 }).catch(function () {});
+      var m54 = $("modal-ai-preview"), had54 = m54.classList.contains("open");
+      aiPreview(aiPrepare(["<img src=x onerror=1> CURP XEXX010101HNEXXXA4"]));
+      var h54 = $("ai-preview-body").innerHTML;
+      var esc54 = h54.indexOf("<img") === -1 && h54.indexOf("&lt;img") !== -1 && h54.indexOf('<mark class="ai-mark">[CURP]</mark>') !== -1;
+      $("btn-ai-preview-cancel").click(); m54.classList.toggle("open", had54);
+      ok54 = !!r54 && r54.ok && r54.text[0] === t54 && r54.redactions.length === 0 && b54.length === 1 && b54[0].indexOf(t54) !== -1 && esc54;
+    } finally {
+      window.fetch = rf54;
+      if (bu54 === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bu54);
+      if (bt54 === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bt54);
+    }
+    check("54. v1.4: negativo clínico — «TA 120/80, FC 83, J18.9, Madre: DM2» llega intacto y la vista previa escapa el HTML", ok54, ok54 ? "negativo + escape OK" : "falló negativo/escape");
+
+    /* 55: v1.4 · falla cerrada sin prepareForAi */
+    var sv55 = RAC, rf55 = window.fetch, b55 = [], ok55 = false;
+    var bu55 = localStorage.getItem("ra_v1_proxy_url"), bt55 = localStorage.getItem("ra_v1_proxy_token");
+    try {
+      localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+      localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+      window.fetch = function (u, o) { b55.push(String((o && o.body) || "")); return Promise.reject(new Error("prueba")); };
+      RAC = null;
+      var a55 = aiPrepare(["TA 120/80"]); callAiBridge({ action: "polish", note: "TA 120/80" }).catch(function () {});
+      RAC = { keys: sv55.keys, rol: sv55.rol, crypto: sv55.crypto, bridge: sv55.bridge, pii: { detect: sv55.pii.detect, scrub: sv55.pii.scrub } };
+      var p55 = aiPrepare(["TA 120/80"]); callAiBridge({ action: "polish", note: "TA 120/80" }).catch(function () {});
+      var toast55 = $("toast").textContent;
+      RAC = { keys: sv55.keys, rol: sv55.rol, crypto: sv55.crypto, bridge: sv55.bridge, pii: { prepareForAi: function () { throw new Error("falla"); } } };
+      var c55 = aiPrepare(["TA 120/80"]); callAiBridge({ action: "polish", note: "TA 120/80" }).catch(function () {});
+      ok55 = a55 === null && p55 === null && toast55 === RA_CORE_MSG && !!c55 && c55.blocked === true && c55.ok === false && b55.length === 0 &&
+        Array.from(document.scripts).some(function (s) { return /core\/ra-core-1\.1\.js$/.test(s.getAttribute("src") || ""); });
+    } finally {
+      RAC = sv55; window.fetch = rf55;
+      if (bu55 === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bu55);
+      if (bt55 === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bt55);
+    }
+    check("55. v1.4: falla cerrada — sin núcleo, o núcleo sin prepareForAi, no hay fetch y avisa «Recarga con internet»", ok55, ok55 ? "falla cerrada OK" : "falló cierre sin prepareForAi");
 
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
@@ -5906,7 +6082,11 @@
     });
     $("btn-note-ai").addEventListener("click", async function () {
       var current = $("note-final-text").value.trim() || buildNom004Note();
-      var clean = scrubPiiPure(current);
+      if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") { showToast(RA_CORE_MSG); return; }
+      var prep = aiPrepare([current]); /* v1.4: ra-estricto + vista previa obligatoria */
+      if (!prep) { showToast(RA_CORE_MSG); return; }
+      if (!(await aiPreview(prep))) return;
+      var clean = prep.text[0];
       if (clean !== current) {
         $("note-final-text").value = clean;
         updatePiiIndicator();
@@ -6146,7 +6326,12 @@
     $("btn-sbar-build").addEventListener("click", function () { $("sbar-output").value = buildSbarText(); showToast("Entrega SBAR actualizada."); });
     $("btn-sbar-copy").addEventListener("click", function () { copyText($("sbar-output").value, "Entrega SBAR"); });
     $("btn-sbar-ai").addEventListener("click", async function () {
-      var raw = scrubPiiPure($("sbar-output").value || buildSbarText());
+      var sbarSrc = $("sbar-output").value || buildSbarText();
+      if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") { showToast(RA_CORE_MSG); return; }
+      var prep = aiPrepare([sbarSrc]); /* v1.4: ra-estricto + vista previa obligatoria */
+      if (!prep) { showToast(RA_CORE_MSG); return; }
+      if (!(await aiPreview(prep))) return;
+      var raw = prep.text[0];
       var btn = $("btn-sbar-ai");
       btn.disabled = true;
       try {

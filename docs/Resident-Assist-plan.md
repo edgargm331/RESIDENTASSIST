@@ -10,10 +10,10 @@
 | MI | `residentassist.app/apps/mi/` | v1.6 (51 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | Pedi | `residentassist.app/apps/pedi/` | v1.6 (53 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | Cx | `apps/cx/` | v1.7 (48 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
-| Psiq | `apps/psiq/` | v1.4 (44 pruebas, núcleo RACore 1.0: crypto/backup/bridge/rol y modo seguro) |
-| Urg | `apps/urg/` | v1.3 (51 pruebas, núcleo RACore 1.0: crypto/backup/bridge/rol y modo seguro), Vision IA con recorte |
-| Anest | `apps/anest/` | v1.4 (50 pruebas, núcleo RACore 1.0: crypto/backup/bridge y modo seguro), Vision IA con recorte; Base44 completo, SOS conservado |
-| Geri | `apps/geri/` | v1.3 (44 pruebas, núcleo RACore 1.0: crypto/backup/bridge/rol y modo seguro) |
+| Psiq | `apps/psiq/` | v1.5 (48 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
+| Urg | `apps/urg/` | v1.4 (55 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), Vision IA con recorte |
+| Anest | `apps/anest/` | v1.5 (54 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), Vision IA con recorte; Base44 completo, SOS conservado |
+| Geri | `apps/geri/` | v1.4 (48 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | ORL | `apps/orl/` | v1.2 (67 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
 | Oftalmo | `apps/oftalmo/` | v1.2 (65 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
 | Radio | `apps/radio/` | v1.2 (52 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1), derivada de MG |
@@ -107,7 +107,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 57/57 (v1.5.4, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 48/48 (v1.7, RACore 1.1), GyO 49/49 (v1.6, RACore 1.1), MI 51/51 (v1.6, RACore 1.1), Pedi 53/53 (v1.6, RACore 1.1), ORL 67/67 (v1.2, RACore 1.1), Oftalmo 65/65 (v1.2, RACore 1.1), Radio 52/52 (v1.2, RACore 1.1), Psiq 44/44 (v1.4, RACore 1.0), Urg 51/51 (v1.3, RACore 1.0), Geri 44/44 (v1.3, RACore 1.0), Anest 50/50 (v1.4, RACore 1.0), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 57/57 (v1.5.4, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 48/48 (v1.7, RACore 1.1), GyO 49/49 (v1.6, RACore 1.1), MI 51/51 (v1.6, RACore 1.1), Pedi 53/53 (v1.6, RACore 1.1), ORL 67/67 (v1.2, RACore 1.1), Oftalmo 65/65 (v1.2, RACore 1.1), Radio 52/52 (v1.2, RACore 1.1), Psiq 48/48 (v1.5, RACore 1.1), Urg 55/55 (v1.4, RACore 1.1), Geri 48/48 (v1.4, RACore 1.1), Anest 54/54 (v1.5, RACore 1.1), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

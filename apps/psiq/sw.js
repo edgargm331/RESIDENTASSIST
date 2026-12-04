@@ -1,10 +1,10 @@
-// sw.js — Service Worker Offline-First para Psiq Assist v1.4 (residentassist.app/apps/psiq/)
+// sw.js — Service Worker Offline-First para Psiq Assist v1.5 (residentassist.app/apps/psiq/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen por GET;
 // NUNCA cachea /api/ ni solicitudes POST.
 
-const CACHE_NAME = "psiq-assist-v1.4";
+const CACHE_NAME = "psiq-assist-v1.5";
 const CACHE_PREFIX = "psiq-assist-";
-const CORE_ASSETS = ["./", "../../core/ra-core-1.0.js"];
+const CORE_ASSETS = ["./", "../../core/ra-core-1.1.js"];
 const OPTIONAL_ASSETS = ["./index.html", "./manifest.json", "./icon.svg"];
 
 function shouldCacheRequest(request) {
