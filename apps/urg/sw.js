@@ -1,10 +1,10 @@
-/* Urg Assist v1.0 — Service Worker 100% Offline (residentassist.app/apps/urg/)
+/* Urg Assist v1.3 — Service Worker 100% Offline (residentassist.app/apps/urg/)
  * Candado LFPDPPP: solo cachea archivos estáticos GET del mismo origen; CERO caché de API o POST.
  * Valida Content-Type HTML en navegaciones para evitar sobrescribir la app por errores del servidor.
  */
-const CACHE_NAME = "urg-assist-v1.2";
+const CACHE_NAME = "urg-assist-v1.3";
 const CACHE_PREFIX = "urg-assist-";
-const CORE_ASSETS = ["./", "./index.html"];
+const CORE_ASSETS = ["./", "./index.html", "../../core/ra-core-1.0.js"];
 const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg"];
 
 function shouldCacheRequest(request) {
@@ -52,15 +52,29 @@ function isCacheable(urlLike, resp, isPage) {
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
+      let anyPageOk = false;
       for (const asset of CORE_ASSETS) {
-        try {
-          const resp = await fetch(asset, { cache: "no-cache" });
-          if (isCacheable(asset, resp, true)) {
-            await cache.put(asset, resp);
+        const isHtml = asset.endsWith("/") || asset.endsWith(".html");
+        if (isHtml) {
+          try {
+            const resp = await fetch(asset, { cache: "no-cache" });
+            if (isCacheable(asset, resp, true)) {
+              await cache.put(asset, resp);
+              anyPageOk = true;
+            }
+          } catch (err) {
+            /* En despliegue donde ./ redirige a ./index.html o viceversa, continúa con el otro */
           }
-        } catch (err) {
-          /* En despliegue donde ./ redirige a ./index.html o viceversa, continúa con el otro */
+        } else {
+          const resp = await fetch(asset, { cache: "no-cache" });
+          if (!isCacheable(asset, resp, false)) {
+            throw new Error("Falta activo esencial del núcleo: se conserva la versión guardada.");
+          }
+          await cache.put(asset, resp);
         }
+      }
+      if (!anyPageOk) {
+        throw new Error("La página principal no es HTML válido.");
       }
       await Promise.allSettled(
         OPTIONAL_ASSETS.map(async (asset) => {
