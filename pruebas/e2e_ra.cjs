@@ -111,7 +111,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.6', 'mg-assist-v1.5.1', 'urg-assist-v1.2', 'geri-assist-v1.2', 'anest-assist-v1.3', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.6', 'mg-assist-v1.5.2', 'urg-assist-v1.2', 'geri-assist-v1.2', 'anest-assist-v1.3', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
@@ -124,6 +124,36 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const sucias = Object.keys(await ls(n)).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k));
     ok(id + ' no escribe claves clínicas sin su prefijo', sucias.length === 0, sucias.join(', '));
   }
+  // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.5.2')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('MG: la caché mg-assist-v1.5.2 contiene /core/ra-core-1.0.js', mgCore.includes('/core/ra-core-1.0.js'), mgCore.join(', '));
+  await ctx.setOffline(true);
+  let mgOff = 'sin datos';
+  try { await mg.reload(); await mg.waitForTimeout(800); mgOff = await mg.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { mgOff = 'error: ' + x.message; }
+  await ctx.setOffline(false);
+  ok('MG sin red: recarga y abre con window.RACore definido', /^object 1\./.test(mgOff) && /MG Assist/.test(mgOff), mgOff);
+  const ctxB = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const pb = await ctxB.newPage(); const postsB = [];
+  pb.on('pageerror', (x) => errs.push('mg-sin-nucleo: ' + x.message));
+  pb.on('request', (q) => { if (q.method() === 'POST') postsB.push(q.url()); });
+  await pb.route('**/core/**', (q) => q.abort());
+  await pb.addInitScript(([u, t]) => { localStorage.setItem('ra_v1_conn_mode', 'proxy'); localStorage.setItem('ra_v1_proxy_url', u); localStorage.setItem('ra_v1_proxy_token', t); }, [PUENTE, TOKEN]);
+  await pb.goto(BASE + '/apps/mg/'); await pb.waitForTimeout(800);
+  ok('MG con /core/** bloqueado: abre sin RACore', (await pb.evaluate(() => typeof window.RACore)) === 'undefined');
+  await pb.fill('#ren-edad', '40'); await pb.selectOption('#ren-sexo', 'M'); await pb.fill('#ren-peso', '70'); await pb.fill('#ren-talla', '170'); await pb.fill('#ren-cr', '0.9');
+  await pb.waitForTimeout(300);
+  const cg = await pb.evaluate(() => document.getElementById('ren-cg-val').textContent);
+  ok('MG sin núcleo: la calculadora renal funciona (Cockcroft-Gault ~108)', /10[78]/.test(cg), cg);
+  await pb.evaluate(() => { const t = document.getElementById('nota-input'); t.value = 'Paciente masculino con dolor torácico 4431234567'; t.dispatchEvent(new Event('input', { bubbles: true })); });
+  const piiTxt = await pb.evaluate(() => document.getElementById('nota-pii-status').textContent);
+  ok('MG sin núcleo: el indicador de datos personales dice «No se pudo verificar» (no «Sin datos personales»)', /No se pudo verificar/.test(piiTxt) && !/Sin datos personales/.test(piiTxt), piiTxt);
+  await pb.evaluate(() => document.getElementById('btn-format-ai').click()); await pb.waitForTimeout(700);
+  const toastB = await pb.evaluate(() => document.getElementById('toast').textContent);
+  ok('MG sin núcleo: la IA avisa «Recarga con internet» y no envía nada al puente', /Recarga con internet/.test(toastB) && postsB.filter((u) => u.startsWith(PUENTE)).length === 0, toastB + ' | POST: ' + postsB.join(','));
+  await pb.evaluate(() => { document.getElementById('bk-pass').value = 'clave-prueba-123'; document.getElementById('bk-pass2').value = 'clave-prueba-123'; document.getElementById('btn-bk-crear').click(); }); await pb.waitForTimeout(500);
+  ok('MG sin núcleo: el respaldo avisa «Recarga con internet»', /Recarga con internet/.test(await pb.evaluate(() => document.getElementById('toast').textContent)));
+  ok('MG sin núcleo: ningún POST salió al puente', postsB.filter((u) => u.startsWith(PUENTE)).length === 0, postsB.join(','));
+  await ctxB.close();
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
   console.log(`\nResumen: ${pass} bien · ${fail} con falla`);
   await b.close();

@@ -117,3 +117,23 @@ Archivo `core/ra-core-1.0.js`. Es un IIFE con sintaxis ES5 y `Promise`. No toca 
 - **Fase 4b:** cx, gyo, mi, pedi, orl, oftalmo y radio en paralelo. Las tarjetas del Hub se actualizan en un solo script al final.
 - **Fase 5:** psiq, urg, geri y anest, una por versión, con el alcance reducido.
 - **Después:** anonimizado estricto común, en una versión aparte con auditor clínico. `herramientas/hc/ra-hc-core.js` pasa a `core/ra-hc-1.0.0.js` cuando lo use una segunda app.
+
+## Auditoría del anonimizado (3 dic 2026): insumo para la versión «ra-estricto»
+- **Equivalencia:** `RACore.pii` 1.0 conserva exactamente la protección de cada app; ningún perfil quedó más débil.
+- **Reglas para la integración:**
+  - Las envolturas **fallan cerradas**: sin núcleo, o si el núcleo da error, no hay envío y el indicador dice «No se pudo verificar».
+  - Siempre se pasa el perfil explícito: oftalmo `{profile:"oftalmo"}`; orl `{profile:"orl-legacy"}`.
+- **Lo que hoy se escapa:**
+  - **Plantilla A:** solo avisa y deja enviar si el médico confirma «falso positivo». No detecta nombre ni fecha de nacimiento (Oftalmo sí la detecta, pero solo con algunas etiquetas), ni teléfono con separadores, NSS con guiones o domicilio.
+  - **Psiq y Geri:** bloquean, pero no detectan nombre, expediente ni fecha de nacimiento. A Psiq además se le escapa el RFC.
+  - **Urg:** no detecta fecha de nacimiento ni domicilio, y los nombres con partículas o con ü se escapan.
+  - **Anest:** no detecta RFC; la CURP solo en mayúsculas; «Exp. 12345» y casi todas las formas de fecha de nacimiento se escapan.
+- **Propuesta del perfil `ra-estricto`** (requiere aprobación del médico):
+  - Un solo paso, `pii.prepareForAi(payload, {known})`, que cubre todo el texto que va al puente y falla cerrado.
+  - Busca los valores conocidos de la ficha y la HC sin distinguir mayúsculas ni acentos, y muestra una vista previa antes de enviar.
+  - **Redacta:** CURP, RFC, NSS, teléfono MX, correo, expediente, folio y afiliación, fecha de nacimiento, nombre (pasa a iniciales), domicilio e INE.
+  - **Bloquea** si después de redactar sigue habiendo algo fuerte.
+  - **Avisa** (y se puede confirmar) con nombre propio sin etiqueta y con edad de 90 o más.
+  - **Nunca envía** las líneas `Elabora:`, `Céd.` ni `Unidad…:`.
+  - **Pruebas:** corpus positivo y negativo (`TA 120/80`, `FC 83`, `J18.9`, fechas de atención) y centinela en el cuerpo real del `fetch` de cada app.
+- **Pendiente menor:** en los datos de prueba, usar correos `@ejemplo.invalid`, teléfonos evidentemente falsos y CURP con `XXX`.
