@@ -18,7 +18,9 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 4. **Hub v0.8:** hoja «Revisar antes de restaurar» antes de escribir cualquier respaldo, aviso si es de otra bóveda del Recetario, reversa atómica y botón Deshacer.
 5. **ORL, Oftalmo y Radio v1.3:** citan la GPC mexicana o la NOM como «marco nacional» (`docs/AUDITORIA-GPC-ORL-OFT-RADIO.md`).
    - **No enlazar `cenetec-difusion.com`:** ya no es del CENETEC. Lo vigila `pruebas/dominios-prohibidos.test.cjs`.
-6. **Driver de pruebas:** espera hasta 15 s el autodiagnóstico, porque el del Recetario tarda por PBKDF2.
+7. **Recetario v1.4:** agenda de citas cifrada (`ra_v1_receta_agenda`), 57 pruebas. Siguiente del plan: recetar desde las especialidades (requiere plan del arquitecto).
+8. **Psiq v1.7:** chip del paciente homologado (`px-chip-lbl`, aria-label).
+9. **Driver de pruebas:** espera hasta 15 s el autodiagnóstico, porque el del Recetario tarda por PBKDF2.
 
 ## Decisiones que esperan al médico
 - **MG v1.6 Crónicos** (`docs/PROPUESTA-MG-v1.6-CRONICOS.md`): escala de riesgo cardiovascular, metas de LDL y TA, topes de metformina e insulina. Falta escribir «Aprobado MG v1.6».

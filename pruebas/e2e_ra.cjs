@@ -217,7 +217,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.1.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.6', /Psiq Assist/],
+    ['psiq', 'psiq-assist-v1.7', /Psiq Assist/],
     ['urg', 'urg-assist-v1.4', /Urg Assist/],
     ['geri', 'geri-assist-v1.5', /Geri Assist/],
     ['anest', 'anest-assist-v1.6', /Anest Assist/]

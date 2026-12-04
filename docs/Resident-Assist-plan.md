@@ -59,7 +59,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 3. **Cx, resto del índice de choque:** un IC ≥ 1.0 todavía sube a clase III y uno ≥ 0.9 a clase II. Solo se aprobó quitarlo de la clase IV; si la tabla de signos debe mandar en todas las clases, es decisión del médico.
 4. ~~**Anest, segunda parte de la homologación**~~ hecha en v1.2 (2 dic): íconos de línea, marca con `icon.svg`; el SOS se conserva como píldora roja con sirena (decisión del médico).
 5. ~~**390 px del Hub**~~ y ~~**contrastes bajos del Hub (axe)**~~ hechas en Hub v0.5 (2 dic 2026).
-6. ~~**Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas~~ corregido en la plantilla A (MG v1.3, Cx v1.4, GyO, MI y Pedi v1.3): `loadFichas()` llama a `updatePxIndicators()`. Falta revisar el mismo caso en Psiq, Urg, Geri y Anest.
+6. ~~**Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas~~ corregido en la plantilla A (MG v1.3, Cx v1.4, GyO, MI y Pedi v1.3): `loadFichas()` llama a `updatePxIndicators()`. Revisado (4 dic 2026): Urg, Geri, Anest y Psiq ya actualizan el chip al abrir; Psiq v1.7 homologa el id `px-chip-lbl` y agrega aria-label.
 7. **Confirmar el despliegue del puente v34** en Cloudflare (ORL, Oftalmología y Radiología; hasta entonces la IA de esas 3 apps no tiene su prompt por especialidad).
 8. **Pendientes clínicos del médico (POR PRECISAR):**
    - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.
@@ -108,7 +108,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 58/58 (v1.5.5, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 49/49 (v1.8, RACore 1.1), GyO 50/50 (v1.7, RACore 1.1), MI 52/52 (v1.7, RACore 1.1), Pedi 54/54 (v1.7, RACore 1.1), ORL 68/68 (v1.3, RACore 1.1), Oftalmo 66/66 (v1.3, RACore 1.1), Radio 53/53 (v1.3, RACore 1.1), Psiq 49/49 (v1.6, RACore 1.1), Urg 55/55 (v1.4, RACore 1.1), Geri 49/49 (v1.5, RACore 1.1), Anest 55/55 (v1.6, RACore 1.1), Recetario 57/57 (v1.4), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 58/58 (v1.5.5, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 49/49 (v1.8, RACore 1.1), GyO 50/50 (v1.7, RACore 1.1), MI 52/52 (v1.7, RACore 1.1), Pedi 54/54 (v1.7, RACore 1.1), ORL 68/68 (v1.3, RACore 1.1), Oftalmo 66/66 (v1.3, RACore 1.1), Radio 53/53 (v1.3, RACore 1.1), Psiq 50/50 (v1.7, RACore 1.1), Urg 55/55 (v1.4, RACore 1.1), Geri 49/49 (v1.5, RACore 1.1), Anest 55/55 (v1.6, RACore 1.1), Recetario 57/57 (v1.4), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
