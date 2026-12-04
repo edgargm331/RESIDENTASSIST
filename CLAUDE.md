@@ -22,14 +22,14 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | mi | MI Assist | v1.8 | 54 | A |
 | pedi | Pedi Assist | v1.8 | 56 | A |
 | cx | Cx Assist | v1.9 | 51 | A |
-| psiq | Psiq Assist | v1.7 | 50 | B (`STORAGE_KEYS`, `LS`) |
-| urg | Urg Assist | v1.4 | 55 | C (`KEYS`, ES5) |
-| geri | Geri Assist | v1.5 | 49 | D (`KEYS`, `GERI.*`) |
+| psiq | Psiq Assist | v1.8 | 52 | B (`STORAGE_KEYS`, `LS`) |
+| urg | Urg Assist | v1.5 | 57 | C (`KEYS`, ES5) |
+| geri | Geri Assist | v1.6 | 51 | D (`KEYS`, `GERI.*`) |
 | orl | ORL Assist | v1.4 | 70 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.4 | 68 | A (derivada de MG) |
 | radio | Radio Assist | v1.3 | 53 | A (derivada de MG) |
 | receta | Recetario | v1.5.2 | 69 | Propia offline (`ra_v1_receta_*` cifrada, firma/logo/sello/marca, estudios, referencia, agenda de citas y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, jsPDF; sin IA) |
-| anest | Anest Assist | v1.6 | 55 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| anest | Anest Assist | v1.7 | 57 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 

@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>Anest Assist v1.6 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.7 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.6 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.7 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -279,7 +279,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.6</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.7</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -404,7 +404,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (55 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (57 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -412,13 +412,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (55)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (57)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.6 · Anestesiología (México) · Caché <code>anest-assist-v1.6</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.7 · Anestesiología (México) · Caché <code>anest-assist-v1.7</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -529,6 +529,21 @@
     </div>
   </div>
 
+  <!-- MODAL v1.7: LO QUE VA AL RECETARIO (sessionStorage, 10 min; no usa IA) -->
+  <div class="modal-bg" id="modal-receta-envio" role="dialog" aria-modal="true" aria-labelledby="receta-envio-title">
+    <div class="modal">
+      <div class="modal-hd">
+        <h2 id="receta-envio-title" style="font-size:17px">Esto es lo que va al Recetario</h2>
+        <button class="btn sm" id="btn-close-receta-envio" type="button">Cancelar</button>
+      </div>
+      <div id="receta-envio-body"></div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn" id="btn-receta-envio-cancel" type="button">Cancelar</button>
+        <button class="btn primary" id="btn-receta-envio-send" type="button">Enviar y abrir</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL VISTA PREVIA ANTES DE ENVIAR A LA IA (anonimizado estricto RACore 1.1; cero alert/confirm nativo) -->
   <div class="modal-bg" id="modal-ai-preview" role="dialog" aria-modal="true" aria-labelledby="ai-preview-title">
     <div class="modal">
@@ -571,10 +586,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.6",
+    version: "1.7",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.6",
+    cacheName: "anest-assist-v1.7",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1404,8 +1419,10 @@
           <button class="btn primary" id="btn-rx-pdf" type="button">Generar Receta PDF (Offline)</button>
           <button class="btn" id="btn-rx-copy" type="button">Copiar texto</button>
           <button class="btn" id="btn-rx-save" type="button">Guardar historial</button>
+          <button class="btn" id="btn-rx-recetario" type="button">Emitir en Recetario</button>
         </div>
         <div class="source-line">Marco legal: RIS Art. 29 y 30; LGS Art. 226 (Grupos I–IV); NOM-004-SSA3-2012.</div></div>`;
+      let rxLastItems = [];
       const updRx = () => {
         const items = [];
         st.querySelectorAll(".rx-m-chk").forEach((chk) => {
@@ -1416,14 +1433,117 @@
         const v = validateRxSelection({ selectedItems: items, alergias: px.alergias, gfr, emb: px.emb, anticoag: px.anticoag });
         $("rx-alerts").innerHTML = v.alerts.map((a) => `<div class="res-box ${a.sev}" style="margin-top:6px;font-size:12.5px">${esc(a.msg)}</div>`).join("");
         $("rx-preview").textContent = buildRecetaText(v, $("rx-px-name").value || px.ini, $("rx-dx").value, px);
+        rxLastItems = items;
+        $("btn-rx-recetario").disabled = !raRecetarioEnabled(v);
       };
       st.querySelectorAll(".rx-m-chk,.rx-m-qty").forEach((el) => el.addEventListener("input", updRx));
       ["rx-px-name","rx-dx"].forEach((id) => $(id).addEventListener("input", updRx));
       $("btn-rx-copy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText($("rx-preview").textContent).then(() => showToast("Receta copiada")));
+      $("btn-rx-recetario").addEventListener("click", () => raSendToRecetario({ px: px, items: rxLastItems, dx: $("rx-dx").value, nombre: $("rx-px-name").value }));
       $("btn-rx-save").addEventListener("click", () => { addHistory("Receta RIS", `${px.ini} · ${$("rx-dx").value}`, $("rx-preview").textContent); showToast("Receta guardada en historial"); });
       $("btn-rx-pdf").addEventListener("click", () => exportTextPDF("ANEST ASSIST · RECETA MÉDICA (ART. 29–30 RIS)", $("rx-preview").textContent, `Receta_Anest_${($("rx-px-name").value||px.ini).replace(/[^a-zA-Z0-9]/g,"_")}.pdf`));
       updRx();
     }
+  }
+
+  /* =======================================================
+     v1.7 · EMITIR EN RECETARIO (ra-receta-borrador 1.0.0)
+     El borrador viaja solo por sessionStorage (10 min). No toca localStorage ni la IA.
+     Lista blanca: nunca ficha completa (sala, cirugía, ASA, creatinina, anticoagulación) ni datos de la valoración preanestésica.
+  ======================================================= */
+  const RA_INBOX_KEY = "ra_v1_receta_inbox";
+  const RA_INBOX_TTL = 10 * 60 * 1000;
+  const RX_ALARMA_TXT = "Datos de alarma: dificultad respiratoria, somnolencia marcada, sangrado o fiebre ≥38 °C → acudir a urgencias.";
+  // Genérico y vía por clave de RX_CATALOG; catId solo si la clave existe en apps/receta/catalogo.js (morfina_vo no: queda vacío).
+  const RX_GEN = { paracetamol: "Paracetamol", ketorolaco: "Ketorolaco", celecoxib: "Celecoxib", metamizol: "Metamizol sódico", ondansetron: "Ondansetrón", tramadol: "Tramadol", buprenorfina: "Buprenorfina", clonazepam: "Clonazepam", diazepam: "Diazepam", morfina_vo: "Morfina" };
+  const RX_VIA = { buprenorfina: "sublingual" };
+  const RX_EN_CATALOGO_RECETA = ["paracetamol", "ketorolaco", "celecoxib", "metamizol", "ondansetron", "tramadol", "buprenorfina", "clonazepam", "diazepam"];
+  function raRecetarioEnabled(v) {
+    if (!v || !Array.isArray(v.ordinarios) || !Array.isArray(v.controlados)) return false;
+    const all = v.ordinarios.concat(v.controlados);
+    return all.length > 0 && all.every((m) => !m.blocked && !!RX_GEN[m.id]);
+  }
+  function raAlergiaClases(txt) {
+    const out = [];
+    const add = (c) => { if (out.indexOf(c) < 0) out.push(c); };
+    const t = String(txt || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    if (/penicilin|amoxicilin|ampicilin/.test(t)) add("betalactamico_penicilina");
+    if (/cefalospor|cefalexin|ceftriax|cefuroxim/.test(t)) add("betalactamico_cefalosporina");
+    if (/sulfa|sulfonamid|trimetoprim/.test(t)) add("sulfonamida");
+    if (/\baines?\b|antiinflamatorio|ibuprofen|naproxen|diclofen|ketorolac|celecoxib/.test(t)) add("aine");
+    if (/salicil|aspirin/.test(t)) add("salicilato");
+    if (/metamizol|dipirona|pirazolon/.test(t)) add("pirazolona");
+    if (/opioid|morfin|tramadol|codein|fentanil|buprenorfin/.test(t)) add("opioide");
+    if (/macrolid|azitromicin|claritromicin|eritromicin/.test(t)) add("macrolido");
+    if (/quinolon|ciprofloxacin|levofloxacin|moxifloxacin/.test(t)) add("fluoroquinolona");
+    if (/tetraciclin|doxiciclin/.test(t)) add("tetraciclina");
+    return out;
+  }
+  /* src: { px, items:[{id,qty}], dx, nombre }. Valida igual que la receta impresa; devuelve null si bloquea o no hay nada que enviar. */
+  function raBuildBorrador(src) {
+    const s = src || {};
+    const px = s.px || getActivePatient();
+    const gfr = calcCKDEPI2021(px.cr, px.edad, px.sexo);
+    const v = validateRxSelection({ selectedItems: s.items || [], alergias: px.alergias, gfr, emb: px.emb, anticoag: px.anticoag });
+    if (!raRecetarioEnabled(v)) return null;
+    const pos = (x) => { const n = Number(x); return Number.isFinite(n) && n > 0 ? n : null; };
+    const items = v.ordinarios.concat(v.controlados).map((m) => {
+      const ctrl = m.grupo === "I" || m.grupo === "II" || m.grupo === "III";
+      return {
+        origenKey: m.id, catId: RX_EN_CATALOGO_RECETA.indexOf(m.id) >= 0 ? m.id : "", gen: RX_GEN[m.id], pres: m.nombre, via: RX_VIA[m.id] || "oral",
+        dosis: m.dosis, mgToma: 0, freqH: 0, dias: 0, cant: m.qty, unidad: m.envase,
+        ind: "Surtir: " + (ctrl ? m.qtyLetra : m.qty) + " " + m.envase, sig: m.dosis, grupoOrigen: ctrl ? m.grupo : ""
+      };
+    });
+    let rid = "";
+    try { const a = new Uint8Array(8); crypto.getRandomValues(a); rid = Array.from(a, (x) => (x % 36).toString(36)).join(""); } catch (_) { rid = Date.now().toString(36); }
+    const now = Date.now();
+    const typed = String(s.nombre || "").trim();
+    return {
+      formato: "ra-receta-borrador", version: "1.0.0", id: "b_" + rid,
+      creado: new Date(now).toISOString(), expira: new Date(now + RA_INBOX_TTL).toISOString(),
+      origen: { app: "anest", nombre: "Anest Assist", version: ANEST_CFG.version, protocolo: "" },
+      paciente: {
+        nombre: typed || (px.isDemo ? "" : String(px.ini || "")),
+        edad: pos(px.edad), edadMeses: null, sexo: px.sexo === "F" || px.sexo === "M" ? px.sexo : "",
+        pesoKg: pos(px.peso), tallaCm: pos(px.talla), tfg: pos(gfr),
+        embarazo: px.emb === true, lactancia: false, hepatopatia: false,
+        alergias: { clases: raAlergiaClases(px.alergias), texto: String(px.alergias || "") }
+      },
+      diagnostico: { texto: String(s.dx || ""), cie10: "" },
+      signos: { ta: "", fc: "", temp: "" },
+      items: items, indicaciones: v.ordinarios.length ? RX_ALARMA_TXT : "",
+      alertasOrigen: v.alerts.map((a) => a.msg)
+    };
+  }
+  function raSendToRecetario(src) {
+    const b = raBuildBorrador(src);
+    if (!b) { showToast("No hay una receta lista para enviar al Recetario."); return; }
+    const P = b.paciente, li = (k, val) => "<li><strong>" + esc(k) + ":</strong> " + esc(val) + "</li>";
+    const sino = (x) => (x ? "Sí" : "No");
+    let h = '<p style="font-size:13px;color:var(--muted);margin:0 0 8px">Se envía solo a tu Recetario, en este mismo teléfono, y caduca en 10 minutos. No usa IA. No viaja la ficha completa, la creatinina, el ASA ni datos de la valoración preanestésica.</p>';
+    h += '<div class="ai-prev-lbl">Paciente</div><ul class="ai-prev-list">' +
+      li("Nombre", P.nombre || "(sin nombre: lo eliges en el Recetario)") + li("Edad", P.edad ? P.edad + " años" : "--") + li("Sexo", P.sexo || "--") +
+      li("Peso", P.pesoKg ? P.pesoKg + " kg" : "--") + li("Talla", P.tallaCm ? P.tallaCm + " cm" : "--") + li("TFG", P.tfg ? P.tfg + " mL/min" : "--") +
+      li("Embarazo", sino(P.embarazo)) +
+      li("Alergias", (P.alergias.texto || "Sin referir") + (P.alergias.clases.length ? " [" + P.alergias.clases.join(", ") + "]" : "")) + "</ul>";
+    h += '<div class="ai-prev-lbl">Diagnóstico</div><p style="font-size:13px;margin:4px 0 0">' + esc(b.diagnostico.texto || "--") + "</p>";
+    h += '<div class="ai-prev-lbl">Medicamentos (' + b.items.length + ')</div><ul class="ai-prev-list">' +
+      b.items.map((i) => "<li><strong>" + esc(i.gen) + "</strong> — " + esc(i.pres) + "<br>" + esc(i.sig) + "<br>" + esc(i.ind) + (i.grupoOrigen ? "<br>Controlado: Grupo " + esc(i.grupoOrigen) : "") + "</li>").join("") + "</ul>";
+    if (b.alertasOrigen.length) h += '<div class="ai-prev-lbl">Alertas de Anest</div>' + b.alertasOrigen.map((w) => '<div class="res-box warn" style="margin-top:6px;font-size:12.5px">' + esc(w) + "</div>").join("");
+    $("receta-envio-body").innerHTML = h;
+    const m = $("modal-receta-envio"), send = $("btn-receta-envio-send"), cancel = $("btn-receta-envio-cancel"), x = $("btn-close-receta-envio");
+    const done = () => { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; };
+    send.onclick = () => {
+      let habia = false;
+      try { habia = sessionStorage.getItem(RA_INBOX_KEY) !== null; sessionStorage.setItem(RA_INBOX_KEY, JSON.stringify(b)); }
+      catch (_) { done(); showToast("Este navegador no permite preparar el envío al Recetario."); return; }
+      done();
+      if (habia) showToast("Se reemplazó el borrador pendiente.");
+      location.href = "../receta/#importar";
+    };
+    cancel.onclick = done; x.onclick = done;
+    m.classList.add("open");
   }
 
   function buildRecetaText(val, pxName, dx, px) {
@@ -1437,7 +1557,7 @@
     if (okOrd.length) {
       parts.push(mkH("RECETA MÉDICA ORDINARIA (Art. 29–30 RIS)") + "\n" +
         okOrd.map((m, i) => `${i+1}. ${m.nombre}\n   Surtir: ${m.qty} ${m.envase}.\n   Indicaciones: ${m.dosis}.`).join("\n\n") +
-        `\n\nDatos de alarma: dificultad respiratoria, somnolencia marcada, sangrado o fiebre ≥38 °C → acudir a urgencias.`);
+        `\n\n${RX_ALARMA_TXT}`);
     }
     const okCtrl = val.controlados.filter((m) => !m.blocked);
     if (okCtrl.length) {
@@ -1713,7 +1833,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 55 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 57 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -1801,7 +1921,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.6//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.7//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -1965,14 +2085,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (55 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (57 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.6'", ANEST_CFG.cacheName === "anest-assist-v1.6");
+    t("01. CACHE_NAME === 'anest-assist-v1.7'", ANEST_CFG.cacheName === "anest-assist-v1.7");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2065,7 +2185,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.6");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.7");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2217,6 +2337,40 @@
       return g("clonazepam").grupo === "II" && g("tramadol").grupo === "II" && g("diazepam").grupo === "II" &&
         g("buprenorfina").grupo === "I" && g("morfina_vo").grupo === "I" &&
         rxB.alerts.some((a) => a.msg.includes("COFEPRIS")) && rxB.controlados.length === 1;
+    })());
+
+    t("56. v1.7: borrador al Recetario solo con lista blanca (sin sala, cirugía, ASA, creatinina, CURP, folio ni nota), alergia a clases y origen anest", (() => {
+      const px = { id: "px_t", ini: "J.G.M.", sala: "Qx 7", edad: 40, sexo: "F", peso: 70, talla: 165, cr: 1.1, asa: "III", cx: "Colecistectomía", alergias: "sulfas y penicilina", emb: false, anticoag: true, folio: "EXP-88123", fnac: "1990-03-04", curp: "XXXX900304MGTRRR00", telefono: "5512345678", correo: "a@b.mx", nota: "texto de nota" };
+      const b = raBuildBorrador({ px, items: [{ id: "ketorolaco", qty: 1 }], dx: "Dolor agudo", nombre: "" });
+      if (!b) return false;
+      const s = JSON.stringify(b), c = b.paciente.alergias.clases;
+      return Object.keys(b.paciente).sort().join(",") === "alergias,edad,edadMeses,embarazo,hepatopatia,lactancia,nombre,pesoKg,sexo,tallaCm,tfg" &&
+        !/EXP-88123|1990-03-04|XXXX900304|5512345678|a@b\.mx|texto de nota|Qx 7|Colecistectom|"asa"|"cr"|"folio"|"fnac"|"curp"|"nota"|"sala"|"cx"/.test(s) &&
+        c.indexOf("sulfonamida") >= 0 && c.indexOf("betalactamico_penicilina") >= 0 && b.paciente.nombre === "J.G.M." && b.paciente.tfg === calcCKDEPI2021(1.1, 40, "F") &&
+        b.alertasOrigen.length === 1 && /ANTICOAGULACI/.test(b.alertasOrigen[0]) &&
+        b.formato === "ra-receta-borrador" && b.version === "1.0.0" && b.origen.app === "anest" && b.origen.version === ANEST_CFG.version &&
+        Date.parse(b.expira) - Date.parse(b.creado) === 600000 && /^b_[a-z0-9]{8}$/.test(b.id) &&
+        raBuildBorrador({ px: Object.assign({}, px, { isDemo: true }), items: [{ id: "paracetamol", qty: 1 }], nombre: "" }).paciente.nombre === "";
+    })());
+
+    t("57. v1.7: items del borrador iguales a lo impreso (dosis, surtir, grupo), catId solo si existe en el Recetario y botón deshabilitado si bloquea o está vacío", (() => {
+      const px = { ini: "X.Y.Z.", edad: 50, sexo: "M", peso: 80, talla: 170, cr: 0.9, alergias: "", emb: false, anticoag: false };
+      const sel = [{ id: "paracetamol", qty: 2 }, { id: "tramadol", qty: 2 }, { id: "morfina_vo", qty: 1 }];
+      const b = raBuildBorrador({ px, items: sel, dx: "Postop", nombre: "Paciente Ficticio" });
+      if (!b || b.items.length !== 3) return false;
+      const v = validateRxSelection({ selectedItems: sel, alergias: "", gfr: calcCKDEPI2021(0.9, 50, "M"), emb: false, anticoag: false });
+      const imp = buildRecetaText(v, "Paciente Ficticio", "Postop", px);
+      const [p, t2, mo] = b.items;
+      const igualesAlTexto = b.items.every((i) => imp.indexOf(i.sig) >= 0 && imp.indexOf(i.pres) >= 0);
+      const bloq = validateRxSelection({ selectedItems: [{ id: "ketorolaco", qty: 1 }], alergias: "AINEs" });
+      const vacio = validateRxSelection({ selectedItems: [] });
+      return igualesAlTexto && p.catId === "paracetamol" && p.grupoOrigen === "" && p.cant === 2 && p.ind === "Surtir: 2 caja con 20 tabletas" && p.via === "oral" &&
+        t2.catId === "tramadol" && t2.grupoOrigen === "II" && t2.ind === "Surtir: 2 (DOS) caja con 10 cápsulas" &&
+        mo.origenKey === "morfina_vo" && mo.catId === "" && mo.grupoOrigen === "I" && mo.mgToma === 0 && mo.freqH === 0 && mo.dias === 0 &&
+        b.items.every((i) => i.catId === "" || RX_EN_CATALOGO_RECETA.indexOf(i.catId) >= 0) && b.indicaciones === RX_ALARMA_TXT && imp.indexOf(RX_ALARMA_TXT) >= 0 &&
+        b.paciente.nombre === "Paciente Ficticio" && b.diagnostico.texto === "Postop" &&
+        raRecetarioEnabled(v) === true && raRecetarioEnabled(bloq) === false && raRecetarioEnabled(vacio) === false &&
+        raBuildBorrador({ px: Object.assign({}, px, { alergias: "AINEs" }), items: [{ id: "ketorolaco", qty: 1 }] }) === null && raBuildBorrador({ px, items: [] }) === null;
     })());
 
     return res;

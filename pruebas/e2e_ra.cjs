@@ -133,7 +133,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.8', 'mg-assist-v1.5.6', 'urg-assist-v1.4', 'geri-assist-v1.5', 'anest-assist-v1.6', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.8', 'mg-assist-v1.5.6', 'urg-assist-v1.5', 'geri-assist-v1.6', 'anest-assist-v1.7', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
@@ -217,10 +217,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.1.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.7', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.4', /Urg Assist/],
-    ['geri', 'geri-assist-v1.5', /Geri Assist/],
-    ['anest', 'anest-assist-v1.6', /Anest Assist/]
+    ['psiq', 'psiq-assist-v1.8', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.5', /Urg Assist/],
+    ['geri', 'geri-assist-v1.6', /Geri Assist/],
+    ['anest', 'anest-assist-v1.7', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
