@@ -108,7 +108,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 58/58 (v1.5.5, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 49/49 (v1.8, RACore 1.1), GyO 50/50 (v1.7, RACore 1.1), MI 52/52 (v1.7, RACore 1.1), Pedi 54/54 (v1.7, RACore 1.1), ORL 68/68 (v1.3, RACore 1.1), Oftalmo 66/66 (v1.3, RACore 1.1), Radio 53/53 (v1.3, RACore 1.1), Psiq 50/50 (v1.7, RACore 1.1), Urg 55/55 (v1.4, RACore 1.1), Geri 49/49 (v1.5, RACore 1.1), Anest 55/55 (v1.6, RACore 1.1), Recetario 68/68 (v1.5), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 60/60 (v1.5.6, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 49/49 (v1.8, RACore 1.1), GyO 50/50 (v1.7, RACore 1.1), MI 52/52 (v1.7, RACore 1.1), Pedi 54/54 (v1.7, RACore 1.1), ORL 68/68 (v1.3, RACore 1.1), Oftalmo 66/66 (v1.3, RACore 1.1), Radio 53/53 (v1.3, RACore 1.1), Psiq 50/50 (v1.7, RACore 1.1), Urg 55/55 (v1.4, RACore 1.1), Geri 49/49 (v1.5, RACore 1.1), Anest 55/55 (v1.6, RACore 1.1), Recetario 68/68 (v1.5), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
