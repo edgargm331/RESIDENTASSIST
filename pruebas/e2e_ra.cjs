@@ -272,12 +272,12 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await ctxSwFail.close();
 
-  // Recetario v1.4: abre, lee perfil compartido, bóveda cifrada + firma + logo sin claro, 0 llamadas al puente, caché y offline
+  // Recetario v1.5: abre, lee perfil compartido, bóveda cifrada + firma + logo sin claro, 0 llamadas al puente, caché y offline
   const callsBeforeReceta = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).length;
   const recPage = await page('/apps/receta/');
   await recPage.waitForTimeout(500);
   const recMeta = await recPage.evaluate(() => ({ title: document.title, catLen: window.RECETA_CATALOGO && window.RECETA_CATALOGO.length, nom: document.getElementById('m-nombre').value, ced: document.getElementById('m-cedula').value }));
-  ok('Recetario v1.4 abre con 402 genéricos y lee perfil del Hub', /Recetario/.test(recMeta.title) && recMeta.catLen === 402 && recMeta.nom === 'Dr. Prueba Hub' && recMeta.ced === '1112223', JSON.stringify(recMeta));
+  ok('Recetario v1.5 abre con 402 genéricos y lee perfil del Hub', /Recetario/.test(recMeta.title) && recMeta.catLen === 402 && recMeta.nom === 'Dr. Prueba Hub' && recMeta.ced === '1112223', JSON.stringify(recMeta));
   await recPage.fill('#v-create-pass', 'frase-e2e-segura-10');
   await recPage.fill('#v-create-pass2', 'frase-e2e-segura-10');
   await recPage.click('#btn-vault-create');
@@ -303,16 +303,55 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await recPage.setInputFiles('#img-logo-file', { name: 'logo-prueba.png', mimeType: 'image/png', buffer: Buffer.from(logoB64, 'base64') });
   await recPage.waitForTimeout(600);
   const logoPrevShown = await recPage.evaluate(() => !document.getElementById('img-logo-prev').classList.contains('hidden') && /^data:image\//.test(document.getElementById('img-logo-prev').src || ''));
-  ok('Recetario v1.4 guarda y muestra vista previa del logo cifrado', logoPrevShown);
+  ok('Recetario v1.5 guarda y muestra vista previa del logo cifrado', logoPrevShown);
   const recLs = await ls(recPage);
   const recKeysOk = Object.keys(recLs).filter((k) => k.startsWith('ra_v1_receta_')).length >= 5 && 'ra_v1_receta_imgs' in recLs;
   const recNoClear = !Object.entries(recLs).some(([k, v]) => typeof v === 'string' && (/Juanita|SecretaPrueba/i.test(v) || (k.startsWith('ra_v1_receta_') && v.includes('data:image')) || (k.startsWith('ra_v1_med_') && v.includes('data:image'))));
   ok('Recetario no guarda nombres ni data:image en claro en localStorage', recKeysOk && recNoClear);
   const callsAfterReceta = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).length;
   ok('Recetario no llama al puente IA', callsAfterReceta === callsBeforeReceta);
+  // Recetario v1.5: borrador ficticio de una especialidad -> #importar -> bóveda -> importar -> emitir (todo cifrado, nada en claro, sin errores)
+  {
+    const errsAntes = errs.length;
+    const NOMBRE_F = 'Margarita FicticiaE2E';
+    await recPage.evaluate((n) => {
+      const ahora = Date.now();
+      sessionStorage.setItem('ra_v1_receta_inbox', JSON.stringify({ formato: 'ra-receta-borrador', version: '1.0.0', id: 'b_E2ETEST01', creado: new Date(ahora).toISOString(), expira: new Date(ahora + 600000).toISOString(), origen: { app: 'mg', nombre: 'MG Assist', version: '1.5.6', protocolo: 'faringo' }, paciente: { nombre: n + ' Prueba', edad: 34, edadMeses: null, sexo: 'F', pesoKg: 70, tallaCm: 165, tfg: 90, embarazo: false, lactancia: false, hepatopatia: false, alergias: { clases: [], texto: '' } }, diagnostico: { texto: 'Faringitis ficticia', cie10: 'J02.9' }, signos: { ta: '', fc: '', temp: '' }, items: [{ origenKey: 'amoxicilina', catId: 'amoxicilina', gen: 'Amoxicilina', pres: 'cápsulas de 500 mg', via: 'oral', dosis: '1 cápsula (500 mg)', mgToma: 500, freqH: 12, dias: 10, cant: 20, unidad: 'cápsulas', ind: '', sig: '1 cápsula cada 12 h por 10 días', grupoOrigen: '' }], indicaciones: 'Reposo ficticio', alertasOrigen: ['Aviso ficticio de la app'] }));
+      localStorage.setItem('ra_v1_med_domicilio', 'Calle E2E 1, Centro');
+    }, NOMBRE_F);
+    await recPage.goto(BASE + '/apps/receta/index.html#importar');
+    await recPage.waitForTimeout(900);
+    const bloq = await recPage.evaluate(() => ({ inbox: !!sessionStorage.getItem('ra_v1_receta_inbox'), aviso: /Abre tu bóveda para revisarla/.test(document.getElementById('inbox-aviso-unlock').textContent), hash: location.hash }));
+    ok('Recetario v1.5: con la bóveda bloqueada avisa «Abre tu bóveda para revisarla», conserva el borrador y limpia el hash', bloq.inbox && bloq.aviso && bloq.hash === '', JSON.stringify(bloq));
+    await recPage.fill('#v-unlock-pass', 'frase-e2e-segura-10');
+    await recPage.click('#btn-vault-unlock');
+    await recPage.waitForSelector('#modal-importar.open', { timeout: 8000 });
+    const hoja = await recPage.evaluate(() => ({ txt: document.getElementById('modal-importar').innerText, sel: document.getElementById('imp-px').value }));
+    ok('Recetario v1.5: al abrir la bóveda aparece la hoja de importar con el paciente, el medicamento y el aviso ámbar', /Margarita FicticiaE2E/.test(hoja.txt) && /Amoxicilina/.test(hoja.txt) && /Aviso ficticio de la app/.test(hoja.txt) && hoja.sel === '__nuevo__', hoja.sel);
+    await recPage.click('#btn-imp-ok');
+    await recPage.waitForTimeout(500);
+    const trasImp = await recPage.evaluate(() => ({ inbox: sessionStorage.getItem('ra_v1_receta_inbox'), nom: document.getElementById('px-nombres').value, ape: document.getElementById('px-apellidos').value, tab: (document.querySelector('.tab-pane.active') || {}).id }));
+    ok('Recetario v1.5: importar borra el borrador y abre el formulario del paciente precargado (no lo guarda solo)', trasImp.inbox === null && trasImp.nom === 'Margarita' && /FicticiaE2E/.test(trasImp.ape) && trasImp.tab === 'tab-pacientes', JSON.stringify(trasImp));
+    await recPage.click('#btn-px-save');
+    await recPage.waitForTimeout(500);
+    await recPage.click('[data-tab="receta"]');
+    await recPage.waitForTimeout(300);
+    const antesEmitir = await recPage.evaluate(() => ({ items: document.getElementById('rx-items-count').textContent, diag: document.getElementById('rx-diag').value, banner: document.getElementById('rx-px-banner').textContent }));
+    const [dlRx] = await Promise.all([recPage.waitForEvent('download', { timeout: 15000 }).catch(() => null), recPage.click('#btn-rx-emit-pdf')]);
+    await recPage.waitForTimeout(900);
+    const emitido = await recPage.evaluate(() => ({ kpi: document.getElementById('kpi-rx').textContent, volver: (document.getElementById('btn-origen-volver') || {}).textContent || '', inbox: sessionStorage.getItem('ra_v1_receta_inbox') }));
+    const lsRx = await ls(recPage);
+    const ssRx = await recPage.evaluate(() => Object.fromEntries(Object.keys(sessionStorage).map((k) => [k, sessionStorage.getItem(k)])));
+    const enClaro = Object.entries(lsRx).concat(Object.entries(ssRx)).some(([k, v]) => typeof v === 'string' && /FicticiaE2E|Margarita/i.test(v));
+    ok('Recetario v1.5: tras importar quedan 1 medicamento y el diagnóstico del borrador', antesEmitir.items === '1' && /Faringitis ficticia/.test(antesEmitir.diag) && /Margarita/.test(antesEmitir.banner), JSON.stringify(antesEmitir));
+    ok('Recetario v1.5: emite la receta cifrada, el borrador sigue borrado y aparece «Volver a MG Assist»', !!dlRx && emitido.kpi === '1' && /Volver a MG Assist/.test(emitido.volver) && emitido.inbox === null && !!lsRx['ra_v1_receta_recetas'], JSON.stringify(emitido) + ' descarga=' + !!dlRx);
+    ok('Recetario v1.5: ninguna clave ra_v1_* ni sessionStorage contiene el nombre ficticio en claro y no hay clave del borrador en localStorage', !enClaro && !('ra_v1_receta_inbox' in lsRx));
+    await recPage.evaluate(() => { localStorage.removeItem('ra_v1_med_domicilio'); sessionStorage.removeItem('ra_v1_receta_inbox'); });
+    ok('Recetario v1.5: sin errores de JavaScript durante el flujo de importar', errs.length === errsAntes, errs.slice(errsAntes).join(' ; '));
+  }
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.4')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Recetario: caché receta-assist-v1.4 contiene ra-core-1.1, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.5')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Recetario: caché receta-assist-v1.5 contiene ra-core-1.1, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
   try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
@@ -322,7 +361,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.4'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.5'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 
