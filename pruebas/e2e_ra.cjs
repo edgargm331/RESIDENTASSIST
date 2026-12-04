@@ -25,7 +25,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const mg = await page('/apps/mg/');
   await mg.evaluate(() => { document.getElementById('rol-cada').value = '3'; document.getElementById('rol-inicio').value = '2026-12-03'; document.getElementById('rol-nombre').value = 'A-C'; document.getElementById('btn-rol-save').click(); });
   await mg.click('#btn-new-patient'); await mg.waitForTimeout(250);
-  await mg.fill('#ficha-nombre', 'Juana Mg Uno'); await mg.click('#btn-ficha-guardar'); await mg.waitForTimeout(250);
+  await mg.fill('#ficha-nombre', 'Juana Mg Uno'); await mg.fill('#ficha-folio', 'EXP-77123'); await mg.click('#btn-ficha-guardar'); await mg.waitForTimeout(250);
+  // MG v1.5.4 (anonimizado estricto): con el puente local, el POST real no lleva nombre, CURP, teléfono ni folio; hay vista previa
+  const mgPosts = []; mg.on('request', (q) => { if (q.method() === 'POST' && q.url().startsWith(PUENTE)) mgPosts.push(q.postData() || ''); });
+  await mg.evaluate(() => { const t = document.getElementById('nota-input'); t.value = 'Paciente Juana Mg Uno, Exp. EXP-77123, CURP XEXX010101MNEXXXA4, tel 449 000 00 00. Dolor lumbar, TA 120/80'; t.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('btn-format-local').click(); });
+  await mg.evaluate(() => document.getElementById('btn-format-ai').click());
+  await mg.waitForSelector('#modal-ai-preview.open', { timeout: 4000 }).catch(() => {});
+  const mgPrev = await mg.evaluate(() => ({ open: document.getElementById('modal-ai-preview').classList.contains('open'), txt: (document.getElementById('ai-preview-text') || {}).textContent || '' }));
+  ok('MG v1.5.4: la vista previa «Esto es lo que va a la IA» se abre antes de enviar y no hay POST aún', mgPrev.open && /\[CURP\]/.test(mgPrev.txt) && mgPosts.length === 0, mgPrev.txt.slice(0, 160));
+  await mg.evaluate(() => document.getElementById('btn-ai-preview-send').click()); await mg.waitForTimeout(1500);
+  ok('MG v1.5.4: el POST al puente no lleva nombre, CURP, teléfono ni folio', mgPosts.length >= 1 && !mgPosts.some((p) => /juana|mg uno|xexx0101|449 ?000|4490000000|77123/i.test(p)), mgPosts.map((p) => p.slice(0, 200)).join(' || '));
+  await mg.evaluate(() => { document.getElementById('modal-ai-diff').classList.remove('open'); });
 
   // Urg
   const urg = await page('/apps/urg/');
@@ -111,7 +121,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.6', 'mg-assist-v1.5.3', 'urg-assist-v1.3', 'geri-assist-v1.3', 'anest-assist-v1.4', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.6', 'mg-assist-v1.5.4', 'urg-assist-v1.3', 'geri-assist-v1.3', 'anest-assist-v1.4', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
@@ -125,8 +135,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok(id + ' no escribe claves clínicas sin su prefijo', sucias.length === 0, sucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.5.3')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('MG: la caché mg-assist-v1.5.3 contiene /core/ra-core-1.0.js', mgCore.includes('/core/ra-core-1.0.js'), mgCore.join(', '));
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.5.4')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('MG: la caché mg-assist-v1.5.4 contiene /core/ra-core-1.1.js', mgCore.includes('/core/ra-core-1.1.js'), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
   try { await mg.reload(); await mg.waitForTimeout(800); mgOff = await mg.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { mgOff = 'error: ' + x.message; }

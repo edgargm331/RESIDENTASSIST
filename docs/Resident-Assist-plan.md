@@ -5,7 +5,7 @@
 | Pieza | Dónde | Versión |
 |---|---|---|
 | Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.6, 14 especialidades activas |
-| MG | `residentassist.app/apps/mg/` | v1.5.3 (53 pruebas, historia clínica NOM-004: firma importada preservada, talla/IMC validados, etiquetas claras y liberación de URL) |
+| MG | `residentassist.app/apps/mg/` | v1.5.4 (57 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.5 (45 pruebas, núcleo RACore 1.0 y modo seguro offline) |
 | MI | `residentassist.app/apps/mi/` | v1.5 (47 pruebas, núcleo RACore 1.0 y modo seguro offline) |
 | Pedi | `residentassist.app/apps/pedi/` | v1.5 (49 pruebas, núcleo RACore 1.0 y modo seguro offline) |
@@ -104,7 +104,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 53/53 (v1.5.3, núcleo RACore 1.0, historia clínica NOM-004), Cx 44/44 (v1.6, RACore 1.0), GyO 45/45 (v1.5, RACore 1.0), MI 47/47 (v1.5, RACore 1.0), Pedi 49/49 (v1.5, RACore 1.0), ORL 63/63 (v1.1, RACore 1.0), Oftalmo 61/61 (v1.1, RACore 1.0), Radio 49/49 (v1.1, RACore 1.0), Psiq 44/44 (v1.4, RACore 1.0), Urg 51/51 (v1.3, RACore 1.0), Geri 44/44 (v1.3, RACore 1.0), Anest 50/50 (v1.4, RACore 1.0), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 57/57 (v1.5.4, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 44/44 (v1.6, RACore 1.0), GyO 45/45 (v1.5, RACore 1.0), MI 47/47 (v1.5, RACore 1.0), Pedi 49/49 (v1.5, RACore 1.0), ORL 63/63 (v1.1, RACore 1.0), Oftalmo 61/61 (v1.1, RACore 1.0), Radio 49/49 (v1.1, RACore 1.0), Psiq 44/44 (v1.4, RACore 1.0), Urg 51/51 (v1.3, RACore 1.0), Geri 44/44 (v1.3, RACore 1.0), Anest 50/50 (v1.4, RACore 1.0), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
