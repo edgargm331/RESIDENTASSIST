@@ -13,7 +13,7 @@
 | Psiq | `apps/psiq/` | v1.4 (44 pruebas, núcleo RACore 1.0: crypto/backup/bridge/rol y modo seguro) |
 | Urg | `apps/urg/` | v1.3 (51 pruebas, núcleo RACore 1.0: crypto/backup/bridge/rol y modo seguro), Vision IA con recorte |
 | Anest | `apps/anest/` | v1.3 (48 pruebas), Vision IA con recorte y candado de privacidad; Base44 completo, SOS conservado |
-| Geri | `apps/geri/` | v1.2 (42 pruebas, Vision IA con recorte) |
+| Geri | `apps/geri/` | v1.3 (44 pruebas, núcleo RACore 1.0: crypto/backup/bridge/rol y modo seguro) |
 | ORL | `apps/orl/` | v1.1 (63 pruebas, núcleo RACore 1.0 y modo seguro offline), derivada de MG |
 | Oftalmo | `apps/oftalmo/` | v1.1 (61 pruebas, núcleo RACore 1.0 y modo seguro offline), derivada de MG |
 | Radio | `apps/radio/` | v1.1 (49 pruebas, núcleo RACore 1.0 y modo seguro offline), derivada de MG |
@@ -104,7 +104,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 53/53 (v1.5.3, núcleo RACore 1.0, historia clínica NOM-004), Cx 44/44 (v1.6, RACore 1.0), GyO 45/45 (v1.5, RACore 1.0), MI 47/47 (v1.5, RACore 1.0), Pedi 49/49 (v1.5, RACore 1.0), ORL 63/63 (v1.1, RACore 1.0), Oftalmo 61/61 (v1.1, RACore 1.0), Radio 49/49 (v1.1, RACore 1.0), Psiq 44/44 (v1.4, RACore 1.0), Urg 51/51 (v1.3, RACore 1.0), Geri 42/42 (v1.2, Vision IA con recorte), Anest 48/48 (v1.3, Vision IA con recorte), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 53/53 (v1.5.3, núcleo RACore 1.0, historia clínica NOM-004), Cx 44/44 (v1.6, RACore 1.0), GyO 45/45 (v1.5, RACore 1.0), MI 47/47 (v1.5, RACore 1.0), Pedi 49/49 (v1.5, RACore 1.0), ORL 63/63 (v1.1, RACore 1.0), Oftalmo 61/61 (v1.1, RACore 1.0), Radio 49/49 (v1.1, RACore 1.0), Psiq 44/44 (v1.4, RACore 1.0), Urg 51/51 (v1.3, RACore 1.0), Geri 44/44 (v1.3, RACore 1.0), Anest 48/48 (v1.3, Vision IA con recorte), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

@@ -45,7 +45,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.2 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.3 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1576,7 +1576,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip">GERI · v1.2</span></h1>
+          <h1>Geri Assist <span class="ver-chip">GERI · v1.3</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2773,7 +2773,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP-START</span>
       </div>
-      <p class="foot-name">Geri Assist v1.2 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.3 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -2928,9 +2928,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (42 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (44 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 42 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 44 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -2985,6 +2985,7 @@
 
   <!-- Aviso flotante (Toast) -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="../../core/ra-core-1.0.js"></script>
   <script>
   (function () {
     "use strict";
@@ -3010,6 +3011,9 @@
     const RA_MED_MAP = [["nombre", "ra_v1_med_nombre"], ["cedula", "ra_v1_med_cedula"], ["uni", "ra_v1_med_titulo"], ["dom", "ra_v1_med_domicilio"]];
     const RA_BK_ITER = 600000;        // respaldos nuevos (OWASP 2023; igual que TyO)
     const RA_BK_ITER_LEGACY = 120000; // respaldos de la v1.0
+    let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
+    const RA_CORE_MSG = "Recarga con internet para usar esta función.";
+    function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
     const TTL_24H_MS = 24 * 60 * 60 * 1000;
 
     function lsGet(key, fallback) {
@@ -3029,14 +3033,14 @@
       return out;
     }
     function raRolGeri(r) {
-      if (!r || typeof r !== "object") return null;
-      const start = r.inicio || r.anchor || r.start || "";
-      if (!start) return null;
-      return { start, freq: Number(r.cada || r.pattern || r.freq) || 4, sede: r.sede || "", hora: r.hora || "07:00" };
+      if (!RAC) return null;
+      const c = RAC.rol.read(r, { order: "geri", requireInicio: true });
+      if (!c) return null;
+      return { start: c.inicio, freq: c.cada, sede: r.sede || "", hora: r.hora || "07:00" };
     }
     function raRolMergeGeri(prev, cur) {
-      const base = prev && typeof prev === "object" ? prev : {};
-      return Object.assign({}, base, cur, { cada: cur.freq, inicio: cur.start, pattern: cur.freq, anchor: cur.start });
+      if (!RAC) raNeedCore();
+      return RAC.rol.merge(prev, cur, { aliases: [["cada", "freq"], ["inicio", "start"], ["pattern", "freq"], ["anchor", "start"]] });
     }
     function raSharedGet(k) { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } }
     function raSharedSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
@@ -3051,13 +3055,8 @@
     // Solo fuera de /apps/ (geri-assist.*.workers.dev, donde Geri vive sola): pasa una vez los datos v1.0 a las claves nuevas.
     function raMigrateLegacy() {
       try {
-        if (location.pathname.indexOf("/apps/") !== -1) return;
-        RA_LEGACY.forEach(([oldK, newK]) => {
-          const v = localStorage.getItem(oldK);
-          if (v === null || localStorage.getItem(newK) !== null) return;
-          localStorage.setItem(newK, v);
-          if (localStorage.getItem(newK) === v) localStorage.removeItem(oldK);
-        });
+        if (!RAC) return;
+        RAC.keys.migrateLegacy(RA_LEGACY, location.pathname, localStorage);
       } catch (_) {}
     }
 
@@ -4573,27 +4572,23 @@
     }
 
     async function callWorkerAI(payload) {
+      if (!RAC) raNeedCore();
       const cfg = raAiGet();
-      const url = String(cfg.url || "").trim().replace(/\/+$/, "");
+      const url = RAC.bridge.normalizeUrl(cfg.url);
       const token = String(cfg.token || "").trim();
       if (!url || !token) {
         throw new Error("Configura primero la URL del Worker y el Token en Ajustes.");
       }
       const resp = await fetch(url + "/api/ai", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-RA-Token": token,
-          "X-TyO-Token": token,
-          "X-RA-Specialty": "geriatria"
-        },
+        headers: RAC.bridge.headers(token, { tokenHeaders: ["X-RA-Token", "X-TyO-Token"], specialty: "geriatria", specialtyHeader: "X-RA-Specialty" }),
         body: JSON.stringify(Object.assign({ specialty: "geriatria" }, payload))
       });
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) {
         throw new Error(data.error || ("Error HTTP " + resp.status));
       }
-      const text = data.text || (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || "";
+      const text = RAC.bridge.text(data, { order: "text", parts: "first" });
       if (!text) throw new Error("Respuesta vacía del puente IA.");
       return text;
     }
@@ -4609,6 +4604,7 @@
         showToast("Elimina PII detectada (" + pii.join(", ") + ") antes de enviar a IA.");
         return;
       }
+      if (!RAC) { showToast(RA_CORE_MSG); return; }
       const btn = $("btn-nota-ai");
       btn.disabled = true;
       showToast("Puliendo nota con IA geriátrica...");
@@ -5051,31 +5047,22 @@
     // 13. RESPALDO CIFRADO AES-GCM 256 (PBKDF2 600,000 ITERACIONES)
     // =========================================================================
     function bytesToB64(bytes) {
-      let bin = "";
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
+      if (!RAC) raNeedCore();
+      return RAC.crypto.b64(bytes);
     }
 
     function b64ToBytes(b64) {
-      const bin = atob(b64);
-      const out = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-      return out;
+      if (!RAC) raNeedCore();
+      return RAC.crypto.unb64(b64);
     }
 
     async function deriveAesKey(password, salt, iter) {
-      const enc = new TextEncoder();
-      const keyMat = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
-      return crypto.subtle.deriveKey(
-        { name: "PBKDF2", salt, iterations: iter || RA_BK_ITER_LEGACY, hash: "SHA-256" },
-        keyMat,
-        { name: "AES-GCM", length: 256 },
-        false,
-        ["encrypt", "decrypt"]
-      );
+      if (!RAC) raNeedCore();
+      return RAC.crypto.deriveKey(password, salt, iter || RA_BK_ITER_LEGACY);
     }
 
     async function exportEncryptedBackup() {
+      if (!RAC) { showToast(RA_CORE_MSG); return; }
       const pass = ($("cfg-bk-pass").value || "").trim();
       if (pass.length < 8) {
         showToast("Usa una contraseña de al menos 8 caracteres.");
@@ -5088,33 +5075,25 @@
       // Excluye estrictamente tokens, API keys y fichas PII
       const payload = {
         app: "geri-assist",
-        version: "1.2",
+        version: "1.3",
         exportedAt: new Date().toISOString(),
         theme: localStorage.getItem(KEYS.THEME) || "dark",
         doc: lsGet(KEYS.DOC, null),
         rol: lsGet(KEYS.ROL, null)
       };
-      const salt = crypto.getRandomValues(new Uint8Array(16));
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const key = await deriveAesKey(pass, salt, RA_BK_ITER);
-      const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(payload)));
-      const bundle = {
-        format: "ra_v1_aes_gcm_256",
-        iterations: RA_BK_ITER,
-        salt: bytesToB64(salt),
-        iv: bytesToB64(iv),
-        data: bytesToB64(new Uint8Array(cipher))
-      };
+      const bundle = await RAC.backup.seal("geri-v1", payload, pass, {}, { iter: RA_BK_ITER });
       const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(blob);
+      a.href = url;
       a.download = "geri-assist-respaldo-cifrado.json";
       a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
       showToast("Respaldo AES-GCM 256 exportado (sin tokens ni API keys).");
     }
 
     async function importEncryptedBackup(file) {
+      if (!RAC) { showToast(RA_CORE_MSG); return; }
       const pass = ($("cfg-bk-pass").value || "").trim();
       if (!file || pass.length < 8) {
         showToast("Escribe primero la contraseña del respaldo (>=8 caracteres).");
@@ -5123,10 +5102,7 @@
       try {
         const text = await file.text();
         const bundle = JSON.parse(text);
-        if (bundle.format !== "ra_v1_aes_gcm_256") throw new Error("Formato de respaldo no reconocido.");
-        const key = await deriveAesKey(pass, b64ToBytes(bundle.salt), Number(bundle.iterations) || RA_BK_ITER_LEGACY);
-        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(bundle.iv) }, key, b64ToBytes(bundle.data));
-        const payload = JSON.parse(new TextDecoder().decode(plainBuf));
+        const payload = await RAC.backup.open("geri-v1", bundle, pass);
         if (payload.doc) raDocSet(payload.doc);
         if (payload.rol && raRolGeri(payload.rol)) lsSet(KEYS.ROL, raRolMergeGeri(lsGet(KEYS.ROL, null), raRolGeri(payload.rol)));
         if (payload.theme) applyTheme(payload.theme);
@@ -5140,7 +5116,7 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 42 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 44 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runSelfTests() {
       const tests = [
@@ -5202,6 +5178,47 @@
           const a = capLongSide(3200, 2400, 1600), b = capLongSide(640, 480, 1600), c = document.createElement("canvas"); c.width = 40; c.height = 30;
           const url = reencodeCropToJpeg(c, { x: 0, y: 0, w: 40, h: 30 }), inl = buildVisionInline("data:image/png;base64,QUJD").inlineData;
           return a.w === 1600 && a.h === 1200 && b.w === 640 && b.h === 480 && /^data:image\/jpeg;base64,/.test(url) && inl.mimeType === "image/jpeg" && inl.data === "QUJD" && buildVisionInline("QUJD").inlineData.data === "QUJD";
+        }],
+        ["43. v1.3: Usa el núcleo RACore 1.0 (rol, bridge.text/headers, crypto y formato geri-v1)", () => {
+          if (!RAC || window.RACore !== RAC || !/^1\./.test(RACore.version)) return false;
+          const r1 = raRolGeri({ cada: 5, inicio: "2026-12-01", sede: "Piso 3", hora: "07:00" });
+          const r2 = raRolMergeGeri({ nombre: "A-C" }, { start: "2026-12-05", freq: 6, sede: "U", hora: "08:00" });
+          const d = { text: "t", candidates: [{ content: { parts: [{ text: "c0" }] } }] };
+          const d2 = { candidates: [{ content: { parts: [{ text: "c0" }, { text: "c1" }] } }] };
+          const h = RACore.bridge.headers("tok-1234567890abcdef", { tokenHeaders: ["X-RA-Token", "X-TyO-Token"], specialty: "geriatria", specialtyHeader: "X-RA-Specialty" });
+          const env = RACore.backup.formats["geri-v1"].pack({ iter: 600000, salt: "s", iv: "i", ct: "c" });
+          const un = RACore.backup.formats["geri-v1"].unpack(env);
+          const dk = deriveAesKey("prueba-ra", new Uint8Array(16), 1000); dk.catch(() => {});
+          return r1.freq === 5 && r1.start === "2026-12-01" && raRolGeri({}) === null &&
+            r2.cada === 6 && r2.inicio === "2026-12-05" && r2.pattern === 6 && r2.anchor === "2026-12-05" &&
+            RACore.bridge.text(d, { order: "text", parts: "first" }) === "t" &&
+            RACore.bridge.text(d2, { order: "text", parts: "first" }) === "c0" &&
+            h["X-RA-Token"] === "tok-1234567890abcdef" && h["X-RA-Specialty"] === "geriatria" &&
+            env.format === "ra_v1_aes_gcm_256" && un.iter === 600000 && un.ct === "c" &&
+            bytesToB64(b64ToBytes("QUJD")) === "QUJD" && dk instanceof Promise;
+        }],
+        ["44. v1.3: modo seguro sin núcleo — escalas VGI (Barthel, Cockcroft-Gault) siguen; IA, rol y respaldo fallan cerrado y no mandan nada", () => {
+          const sv = RAC, realFetch = window.fetch, llamadas = [];
+          const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            window.fetch = (u) => { llamadas.push(String(u)); return Promise.reject(new Error("prueba")); };
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+            localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+            RAC = null;
+            raMigrateLegacy();
+            let lanzaRol = false; try { raRolMergeGeri(null, { start: "2026-12-02", freq: 4 }); } catch (_) { lanzaRol = true; }
+            let lanzaB64 = false; try { bytesToB64(new Uint8Array([1])); } catch (_) { lanzaB64 = true; }
+            callWorkerAI({ prompt: "x" }).catch(() => {});
+            deriveAesKey("p", new Uint8Array(16), 1000).catch(() => {});
+            const bart = GERI.calcBarthel([10, 5, 10, 5, 10, 10, 10, 15, 15, 10]);
+            const cg = GERI.calcCockcroftGault(80, "M", 1.0, 70);
+            return lanzaRol && lanzaB64 && llamadas.length === 0 && raRolGeri({ cada: 3, inicio: "2026-12-01" }) === null &&
+              bart.cat === "Independiente" && Math.abs(cg - 58.3) < 0.2;
+          } finally {
+            RAC = sv; window.fetch = realFetch;
+            if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+            if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+          }
         }]
       ];
 
@@ -5522,6 +5539,7 @@
       });
 
       $("btn-rol-save").addEventListener("click", () => {
+        if (!RAC) { showToast(RA_CORE_MSG); return; }
         const start = $("rol-start").value;
         if (!start) { showToast("Elige la fecha de tu primera guardia."); return; }
         state.rol = {
