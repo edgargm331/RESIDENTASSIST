@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.5.1 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.5.2 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -306,7 +306,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.5.1</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.5.2</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -698,8 +698,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (68 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (68)</button>
+          <h3>Autodiagnóstico determinístico (69 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (69)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -959,7 +959,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.5.1";
+      const VERSION = "1.5.2";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -3737,6 +3737,39 @@
         if (bT !== null && (pT === null || bT < pT)) diffs.push("TFG " + bT);
         return { clases, texto, embarazo: !!(p.embarazo || (bp && bp.embarazo)), lactancia: !!(p.lactancia || (bp && bp.lactancia)), hepatopatia: !!(p.hepatopatia || (bp && bp.hepatopatia)), tfg, diffs };
       }
+      /* v1.5.2 · solo presentación: no repite en texto libre lo que ya sale como clase (Sulfas / sulfas, AINEs / aines…). No toca alertas ni datos guardados. */
+      const ALLERGY_SYN = {
+        betalactamico_penicilina: ["penicilina", "betalactamico", "betalactamicos"],
+        betalactamico_cefalosporina: ["cefalosporina"],
+        sulfonamida: ["sulfa", "sulfonamida"],
+        aine: ["aine", "antiinflamatorio", "antiinflamatorio no esteroideo", "antiinflamatorios no esteroideos"],
+        salicilato: ["salicilato", "aspirina", "acido acetilsalicilico"],
+        pirazolona: ["pirazolona", "metamizol", "dipirona"],
+        opioide: ["opioide"], macrolido: ["macrolido"], fluoroquinolona: ["fluoroquinolona", "quinolona"],
+        tetraciclina: ["tetraciclina"], aminoglucosido: ["aminoglucosido", "aminoglicosido"],
+        lincosamida: ["clindamicina", "lincosamida"], paracetamol: ["paracetamol", "acetaminofen"], benzodiacepina: ["benzodiacepina"]
+      };
+      function allergyNorm(s) {
+        return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+      }
+      function allergyForms(s) {
+        const n = allergyNorm(s), f = [n];
+        if (/es$/.test(n)) f.push(n.slice(0, -2));
+        if (/s$/.test(n)) f.push(n.slice(0, -1));
+        return f;
+      }
+      function allergyDisplay(clases, texto) {
+        const lbl = (c) => (ALLERGY_CLASSES.find((x) => x[0] === c) || [c, c])[1];
+        const known = [];
+        (clases || []).forEach((c) => {
+          known.push(lbl(c).replace(/\s*\(.*\)\s*/g, ""));
+          const m = /\(([^)]*)\)/.exec(lbl(c)); if (m) known.push(m[1]);
+          (ALLERGY_SYN[c] || []).forEach((x) => known.push(x));
+        });
+        const kf = known.reduce((a, k) => a.concat(allergyForms(k)), []);
+        const resto = String(texto || "").split(/[,;]/).map((x) => x.trim()).filter((x) => x && !allergyForms(x).some((f) => kf.indexOf(f) >= 0));
+        return (clases || []).map(lbl).concat(resto);
+      }
       function effectivePx(px) {
         if (!rxImportCtx || !rxImportCtx.paciente) return px;
         const bp = rxImportCtx.paciente, u = pxUnion(px, bp);
@@ -3797,7 +3830,7 @@
         if (bp.lactancia) flags.push("Lactancia");
         if (bp.hepatopatia) flags.push("Hepatopatía");
         if (bp.tfg) flags.push("TFG " + bp.tfg);
-        const alg = bp.alergias.clases.map(lbl).concat(bp.alergias.texto ? [bp.alergias.texto] : []).join(", ");
+        const alg = allergyDisplay(bp.alergias.clases, bp.alergias.texto).join(", ");
         $("imp-px-resumen").innerHTML = `<div><strong>${esc(bp.nombre || "Sin nombre")}</strong> · ${esc(edadTxt)}${bp.sexo ? " · " + esc(bp.sexo) : ""}${bp.pesoKg ? " · " + esc(bp.pesoKg) + " kg" : ""}${bp.tallaCm ? " · " + esc(bp.tallaCm) + " cm" : ""}</div>` +
           `<div class="muted">Alergias: ${esc(alg || "ninguna indicada")}${flags.length ? " · " + esc(flags.join(", ")) : ""}</div>`;
         const mt = matchPacienteBorrador(b, statePacientes);
@@ -3950,7 +3983,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 68 Pruebas determinísticas */
+      /* --------------------------------------------------- 69 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -4611,6 +4644,14 @@
           return sinDato === false && sobre({ peso: "" }) === sinDato && sobre({ peso: "   " }) === sinDato && sobre({}) === sinDato && sobre(null) === sinDato &&
             sobre({ peso: "40" }) === true && sobre({ peso: 40 }) === true && sobre({ peso: "70" }) === false && topeVacio &&
             tram({ edad: "" }) === false && tram({ edad: null }) === false && tram({ edad: 80 }) === true;
+        });
+
+        t("69. Presentación: clase sulfonamida + texto «sulfas» se muestran una sola vez; texto distinto («látex») sí se muestra (v1.5.2)", () => {
+          const a = allergyDisplay(["sulfonamida"], "sulfas");
+          const b = allergyDisplay(["sulfonamida"], "látex");
+          const c = allergyDisplay(["aine", "betalactamico_penicilina"], "AINEs, Penicilina, Látex");
+          return a.length === 1 && a[0] === "Sulfas" && b.length === 2 && b[1] === "látex" &&
+            c.length === 3 && c[2] === "Látex" && allergyDisplay([], "sulfas").join("|") === "sulfas" && allergyDisplay(["sulfonamida"], "").length === 1;
         });
 
         const passCount = res.filter((x) => x.pass).length;
