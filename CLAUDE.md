@@ -12,7 +12,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.6 (raíz):** `index.html`, `sw.js`, `manifest.json`, `404.html`, `CNAME`, `.nojekyll` e `img/`.
+- **Hub v0.7 (raíz):** `index.html`, `sw.js`, `manifest.json`, `404.html`, `CNAME`, `.nojekyll` e `img/`.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
@@ -28,6 +28,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | orl | ORL Assist | v1.1 | 63 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.1 | 61 | A (derivada de MG) |
 | radio | Radio Assist | v1.1 | 49 | A (derivada de MG) |
+| receta | Recetario | v1.0 | 34 | Propia offline (`ra_v1_receta_*` cifrada, RACore 1.1, jsPDF; sin IA) |
 | anest | Anest Assist | v1.4 | 50 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
@@ -42,7 +43,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 ## Datos en el teléfono (un solo origen → `localStorage` compartido)
 - **Compartido (`ra_v1_`):**
   - `theme`
-  - `med_nombre`, `med_titulo_prof`, `med_cedula`, `med_titulo` (institución del título), `med_unidad`, `med_domicilio`, `med_tel`
+  - `med_nombre`, `med_titulo_prof`, `med_cedula`, `med_titulo` (institución del título), `med_especialidad`, `med_cedula_esp`, `med_unidad`, `med_domicilio`, `med_tel`
   - `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`
   - `hist_ttl`
   - `rol`, el rol cíclico. Los campos canónicos son `cada` e `inicio`: todos los escriben y todos los leen primero. Los alias (`pattern`/`anchor`, `freq`/`start`) se escriben además.

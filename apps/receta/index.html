@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Recetario" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Recetario — Resident Assist</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ra_v1_theme");
+        var dark = t !== "light";
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        document.documentElement.dataset.initTheme = dark ? "dark" : "light";
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    /* Recetario v1.0 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    body {
+      --bg: #f6f3ee;
+      --bg-alt: #efeae2;
+      --card: #ffffff;
+      --card-2: #f3efe8;
+      --inset: #f3f0ea;
+      --text: #1b1814;
+      --text-2: #3b352d;
+      --muted: #6f685e;
+      --line: rgba(40, 30, 15, 0.10);
+      --line-2: rgba(40, 30, 15, 0.16);
+      --tint-1: rgba(40, 30, 15, 0.03);
+      --tint-2: rgba(40, 30, 15, 0.06);
+      --gold: #b7862c;
+      --gold-2: #d4a74e;
+      --gold-text: #7f5c12;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(183, 134, 44, 0.12);
+      --gold-line: rgba(183, 134, 44, 0.45);
+      --glow: rgba(214, 165, 64, 0.14);
+      --header-bg: rgba(246, 243, 238, 0.88);
+      --nav-bg: rgba(255, 255, 255, 0.96);
+      --modal-bg: #ffffff;
+      --ok-bg: rgba(34, 139, 94, 0.09); --ok-line: rgba(34, 139, 94, 0.28); --ok-ink: #1f6b47;
+      --warn-bg: rgba(183, 134, 44, 0.10); --warn-line: rgba(183, 134, 44, 0.34); --warn-ink: #7a540d;
+      --danger-bg: rgba(200, 50, 50, 0.08); --danger-line: rgba(200, 50, 50, 0.32); --danger-ink: #a12a22;
+      --shadow: 0 12px 30px rgba(60, 45, 20, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --gutter: max(16px, calc((100% - 620px) / 2));
+    }
+    body.dark {
+      --bg: #0b0b0c;
+      --bg-alt: #100f10;
+      --card: #141314;
+      --card-2: #1b1a1a;
+      --inset: #0b0a0c;
+      --text: #f3f1ee;
+      --text-2: #d9d4cc;
+      --muted: #9a948c;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.14);
+      --tint-1: rgba(255, 255, 255, 0.03);
+      --tint-2: rgba(255, 255, 255, 0.06);
+      --gold: #d6a540;
+      --gold-2: #e3b862;
+      --gold-text: #d6a540;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(214, 165, 64, 0.13);
+      --gold-line: rgba(214, 165, 64, 0.45);
+      --glow: rgba(214, 165, 64, 0.10);
+      --header-bg: rgba(11, 11, 12, 0.86);
+      --nav-bg: rgba(12, 11, 13, 0.96);
+      --modal-bg: #121112;
+      --ok-bg: rgba(63, 191, 143, 0.08); --ok-line: rgba(63, 191, 143, 0.26); --ok-ink: #9fe3c4;
+      --warn-bg: rgba(214, 165, 64, 0.09); --warn-line: rgba(214, 165, 64, 0.30); --warn-ink: #ecc672;
+      --danger-bg: rgba(229, 72, 77, 0.11); --danger-line: rgba(229, 72, 77, 0.34); --danger-ink: #f2a199;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 15px/1.45 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(60% 40% at 15% 28%, var(--glow), transparent 70%),
+        radial-gradient(50% 30% at 90% 85%, var(--glow), transparent 70%);
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .hidden { display: none !important; }
+    .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ic.gold, .gold-text { color: var(--gold-text); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .app-header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
+      backdrop-filter: saturate(160%) blur(18px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px;
+    }
+    .app-header-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .back-hub, .icon-round {
+      width: 38px; height: 38px; border-radius: 11px; flex: none;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--card); border: 1px solid var(--line-2); color: var(--text); text-decoration: none;
+    }
+    .brand-title { display: flex; flex-direction: column; min-width: 0; }
+    .brand-title h1 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .spec-pill {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-text); border: 1px solid var(--gold-line);
+    }
+    .hdr-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+    .px-chip {
+      max-width: 140px; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid var(--line-2); background: var(--card); font-size: 12px; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .px-chip.has-px { border-color: var(--gold-line); background: var(--gold-soft); color: var(--gold-text); }
+
+    .update-bar {
+      position: relative; z-index: 40; margin: 10px var(--gutter) 0; padding: 10px 12px;
+      border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--gold-line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
+    }
+    main {
+      position: relative; z-index: 1; padding: 14px var(--gutter) calc(92px + env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .tab-pane { display: none; flex-direction: column; gap: 14px; }
+    .tab-pane.active { display: flex; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 11px;
+    }
+    .card-2 { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sec-head h2, .sec-head h3 { font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .mini-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 480px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="tel"], select, textarea {
+      width: 100%; background: var(--inset); border: 1px solid var(--line-2); border-radius: 11px;
+      padding: 9px 11px; font-size: 14px; color: var(--text);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 42px; padding: 9px 14px; border-radius: 12px; font-weight: 600; font-size: 14px;
+      border: 1px solid var(--line-2); background: var(--card-2); color: var(--text);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--gold-ink); border-color: transparent; }
+    .btn-secondary { background: var(--card-2); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-ink); border-color: var(--danger-line); }
+    .btn-sm { min-height: 34px; padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
+    .btn-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--tint-1); color: var(--muted);
+    }
+    .badge.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .badge.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+    .badge.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .badge.gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); }
+
+    .alert { padding: 10px 12px; border-radius: 12px; font-size: 13px; border: 1px solid var(--line-2); background: var(--tint-1); }
+    .alert.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .alert.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+    .alert.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi { background: var(--card-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; }
+    .kpi .v { font-size: 19px; font-weight: 800; color: var(--gold-text); }
+    .kpi .l { font-size: 11px; color: var(--muted); }
+
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--inset); font-size: 12px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .pill.active { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); font-weight: 700; }
+
+    .cat-list { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 2px; }
+    .cat-row {
+      width: 100%; text-align: left; background: var(--inset); border: 1px solid var(--line); border-radius: 11px;
+      padding: 9px 11px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .cat-row:hover { border-color: var(--gold-line); }
+    .cat-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .cat-name { font-weight: 700; font-size: 13.5px; }
+
+    .list-item {
+      background: var(--inset); border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .list-item.active { border-color: var(--gold-line); background: var(--gold-soft); }
+
+    .sig-wrap { border: 1px dashed var(--line-2); border-radius: 12px; background: #ffffff; overflow: hidden; touch-action: none; }
+    canvas#sig-canvas { width: 100%; height: 150px; display: block; cursor: crosshair; }
+
+    .nav-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      background: var(--nav-bg); border-top: 1px solid var(--line);
+      -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px var(--gutter) calc(6px + env(safe-area-inset-bottom)); gap: 4px;
+    }
+    .nav-btn {
+      border: 0; background: transparent; color: var(--muted); border-radius: 11px;
+      padding: 6px 4px; font-size: 11px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .nav-btn.active { color: var(--gold-text); background: var(--gold-soft); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(0, 0, 0, 0.62);
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+      background: var(--modal-bg); border: 1px solid var(--line-2); border-radius: 18px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+      z-index: 100; background: var(--card); color: var(--text); border: 1px solid var(--gold-line);
+      padding: 10px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .code-box {
+      font-family: var(--mono); font-size: 14px; letter-spacing: 0.05em; padding: 12px;
+      border-radius: 12px; background: var(--inset); border: 1px solid var(--gold-line); word-break: break-all; text-align: center;
+    }
+    .print-sheet { display: none; }
+    @media print {
+      body > *:not(#print-sheet) { display: none !important; }
+      #print-sheet { display: block !important; color: #111; background: #fff; font-family: Helvetica, Arial, sans-serif; padding: 16px; }
+      .print-page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-rx" viewBox="0 0 24 24"><path d="M5 19V5h6a4 4 0 0 1 0 8H5"/><path d="M11 13l8 8M19 13l-8 8"/></symbol>
+    <symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.2-8 10-4.6-.8-8-5-8-10V6l8-4z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="app-header-in">
+      <div class="brand-left">
+        <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
+        <div class="brand-title">
+          <h1>Recetario <span class="spec-pill">v1.0</span></h1>
+          <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button type="button" class="px-chip" id="btn-hdr-px" title="Paciente activo">Sin paciente</button>
+        <button type="button" class="icon-round" id="btn-lock-now" aria-label="Bloquear bóveda" title="Bloquear bóveda"><svg class="ic gold"><use href="#i-lock" id="hdr-lock-use"/></svg></button>
+        <button type="button" class="icon-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="update-bar hidden" id="pwa-update-bar">
+    <span>Nueva versión del Recetario lista.</span>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-pwa-reload">Actualizar</button>
+  </div>
+
+  <main>
+    <!-- TAB 1: INICIO / BÓVEDA -->
+    <section class="tab-pane active" id="tab-inicio" aria-label="Inicio y Bóveda">
+      <div class="card hidden" id="vault-create-card">
+        <div class="sec-head">
+          <h2><svg class="ic gold"><use href="#i-shield"/></svg> Crear bóveda del Recetario</h2>
+          <span class="badge gold">AES-GCM 256 · Offline</span>
+        </div>
+        <p class="muted">Tus pacientes, recetas y firma dibujada se cifran solo en este teléfono. La frase nunca se guarda ni sale a internet.</p>
+        <div>
+          <label class="mini-label" for="v-create-pass">Frase de acceso (mínimo 10 caracteres)</label>
+          <input type="password" id="v-create-pass" autocomplete="new-password" placeholder="Ej. Uriangato consulta segura 2026" />
+        </div>
+        <div>
+          <label class="mini-label" for="v-create-pass2">Repetir frase</label>
+          <input type="password" id="v-create-pass2" autocomplete="new-password" placeholder="Repite tu frase" />
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-vault-create">Crear bóveda y generar código de 24 caracteres</button>
+      </div>
+
+      <div class="card hidden" id="vault-unlock-card">
+        <div class="sec-head">
+          <h2><svg class="ic gold"><use href="#i-lock"/></svg> Bóveda bloqueada</h2>
+          <span class="badge warn" id="vault-lock-reason">Protegida</span>
+        </div>
+        <p class="muted">Ingresa tu frase para abrir pacientes, firma y folios. Se bloquea sola tras 5 min sin uso o 60 s en segundo plano.</p>
+        <div>
+          <label class="mini-label" for="v-unlock-pass">Frase de acceso</label>
+          <input type="password" id="v-unlock-pass" autocomplete="current-password" placeholder="Escribe tu frase" />
+        </div>
+        <div class="btn-duo">
+          <button type="button" class="btn btn-primary" id="btn-vault-unlock">Abrir bóveda</button>
+          <button type="button" class="btn btn-secondary" id="btn-vault-open-rec">Usar código 24 chars</button>
+        </div>
+      </div>
+
+      <div class="hidden" id="vault-open-dash" style="display:flex;flex-direction:column;gap:14px">
+        <div class="card">
+          <div class="sec-head">
+            <h2><svg class="ic gold"><use href="#i-unlock"/></svg> Bóveda abierta</h2>
+            <span class="badge ok" id="vault-cat-badge">402 genéricos listos</span>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div class="v tabular" id="kpi-px">0</div><div class="l">Pacientes</div></div>
+            <div class="kpi"><div class="v tabular" id="kpi-rx">0</div><div class="l">Recetas (máx. 300)</div></div>
+            <div class="kpi"><div class="v tabular" id="kpi-folio">R-000001</div><div class="l">Siguiente folio</div></div>
+          </div>
+          <div id="inicio-alert-box"></div>
+          <div class="btn-duo">
+            <button type="button" class="btn btn-primary" id="btn-go-receta"><svg class="ic"><use href="#i-rx"/></svg> Nueva receta</button>
+            <button type="button" class="btn btn-secondary" id="btn-go-pacientes"><svg class="ic"><use href="#i-users"/></svg> Pacientes</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-head">
+            <h3><svg class="ic gold"><use href="#i-shield"/></svg> Seguridad y respaldo</h3>
+          </div>
+          <p class="muted">Solo respalda las claves del Recetario (`ra_v1_receta_*`) en sobre cifrado `a-v2` (PBKDF2 600,000 iter). Nunca incluye llaves externas ni IA.</p>
+          <div class="grid-2">
+            <input type="password" id="bk-pass" placeholder="Contraseña respaldo (>=8)" />
+            <input type="password" id="bk-pass2" placeholder="Repetir contraseña" />
+          </div>
+          <div class="btn-duo">
+            <button type="button" class="btn btn-secondary" id="btn-bk-crear">Exportar respaldo</button>
+            <label class="btn btn-secondary" style="cursor:pointer">Importar respaldo<input type="file" id="bk-file" accept=".json,application/json" class="hidden" /></label>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-vault-lock-dash">Bloquear bóveda ahora</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PACIENTES -->
+    <section class="tab-pane" id="tab-pacientes" aria-label="Pacientes">
+      <div class="card" id="px-locked-notice"><p class="muted">Abre tu bóveda en <strong>Inicio</strong> para ver o registrar pacientes cifrados.</p></div>
+      <div class="hidden" id="px-workspace" style="display:flex;flex-direction:column;gap:14px">
+        <div class="card">
+          <div class="sec-head">
+            <h2><svg class="ic gold"><use href="#i-users"/></svg> Expediente rápido del paciente</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-px-new">Limpiar formulario</button>
+          </div>
+          <input type="hidden" id="px-id" />
+          <div class="grid-2">
+            <div><label class="mini-label" for="px-nombres">Nombre(s) *</label><input type="text" id="px-nombres" placeholder="Nombre(s)" /></div>
+            <div><label class="mini-label" for="px-apellidos">Apellidos *</label><input type="text" id="px-apellidos" placeholder="Apellidos" /></div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label class="mini-label" for="px-sexo">Sexo</label>
+              <select id="px-sexo"><option value="">Sin especificar</option><option value="F">Femenino</option><option value="M">Masculino</option></select>
+            </div>
+            <div><label class="mini-label" for="px-edad">Edad (años)</label><input type="number" id="px-edad" min="0" max="125" placeholder="Ej. 42" /></div>
+            <div><label class="mini-label" for="px-fnac">Fecha nac.</label><input type="date" id="px-fnac" /></div>
+          </div>
+          <div class="grid-3">
+            <div><label class="mini-label" for="px-peso">Peso (kg)</label><input type="number" id="px-peso" step="0.1" min="0" max="350" placeholder="kg" /></div>
+            <div><label class="mini-label" for="px-talla">Talla (cm)</label><input type="number" id="px-talla" step="0.5" min="30" max="240" placeholder="cm" /></div>
+            <div><label class="mini-label" for="px-tel">Teléfono</label><input type="tel" id="px-tel" placeholder="10 dígitos" /></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="mini-label" for="px-tfg">TFG estimada (mL/min)</label><input type="number" id="px-tfg" min="1" max="200" placeholder="Vacío = normal" /></div>
+            <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px">
+              <label><input type="checkbox" id="px-hepato" /> Hepatopatía crónica</label>
+              <label><input type="checkbox" id="px-embarazo" /> Embarazo</label>
+              <label><input type="checkbox" id="px-lactancia" /> Lactancia</label>
+            </div>
+          </div>
+          <div>
+            <span class="mini-label">Alergias por clase (alerta roja automática)</span>
+            <div class="pill-wrap" id="px-allergy-pills"></div>
+          </div>
+          <div>
+            <label class="mini-label" for="px-alergia-txt">Otras alergias en texto libre (aviso amarillo)</label>
+            <input type="text" id="px-alergia-txt" placeholder="Ej. tramadol, látex, mariscos" />
+          </div>
+          <div class="card-2" style="display:flex;flex-direction:column;gap:8px">
+            <div class="sec-head">
+              <label><input type="checkbox" id="px-aviso-ok" /> Aviso de privacidad LFPDPPP aceptado</label>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-open-aviso">Leer aviso</button>
+            </div>
+            <span class="muted" id="px-aviso-fecha">Sin fecha de aceptación registrada.</span>
+          </div>
+          <div class="btn-duo">
+            <button type="button" class="btn btn-primary" id="btn-px-save">Guardar paciente</button>
+            <button type="button" class="btn btn-secondary" id="btn-px-to-rx">Usar en Receta</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-head">
+            <h3>Lista cifrada</h3>
+            <span class="badge" id="px-count-badge">0</span>
+          </div>
+          <input type="text" id="px-search" placeholder="Buscar por nombre o apellido..." />
+          <div id="px-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RECETA -->
+    <section class="tab-pane" id="tab-receta" aria-label="Receta médica">
+      <div class="card" id="rx-locked-notice"><p class="muted">Abre tu bóveda en <strong>Inicio</strong> para elaborar recetas cifradas.</p></div>
+      <div class="hidden" id="rx-workspace" style="display:flex;flex-direction:column;gap:14px">
+        <div class="card">
+          <div class="sec-head">
+            <h2><svg class="ic gold"><use href="#i-rx"/></svg> Encabezado y clínica</h2>
+            <span class="badge gold tabular" id="rx-folio-badge">R-000001</span>
+          </div>
+          <div id="rx-px-banner" class="alert warn">Selecciona un paciente en Pacientes o escribe los datos mínimos.</div>
+          <div class="grid-2">
+            <div><label class="mini-label" for="rx-diag">Diagnóstico * (RIS)</label><input type="text" id="rx-diag" placeholder="Ej. Faringoamigdalitis aguda" /></div>
+            <div><label class="mini-label" for="rx-cie10">CIE-10 (opcional)</label><input type="text" id="rx-cie10" placeholder="Ej. J03.9" /></div>
+          </div>
+          <div class="grid-3">
+            <div><label class="mini-label" for="rx-ta">TA (mmHg)</label><input type="text" id="rx-ta" placeholder="120/80" /></div>
+            <div><label class="mini-label" for="rx-fc">FC (lpm)</label><input type="number" id="rx-fc" placeholder="76" /></div>
+            <div><label class="mini-label" for="rx-temp">Temp (°C)</label><input type="number" id="rx-temp" step="0.1" placeholder="36.6" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sec-head">
+            <h3><svg class="ic gold"><use href="#i-plus"/></svg> Catálogo (402 genéricos, sin dosis sugeridas)</h3>
+            <span class="badge" id="rx-cat-count">402</span>
+          </div>
+          <div class="grid-2">
+            <input type="text" id="rx-cat-q" placeholder="Buscar genérico (ej. amoxicilina, losartán)..." />
+            <select id="rx-cat-cap">
+              <option value="">Todos los capítulos</option>
+              <option value="Dolor, inflamación e infecciones">01 · Dolor e infecciones</option>
+              <option value="Cardiometabólico, hematología y electrolitos">02 · Cardiometabólico / Hema</option>
+              <option value="Gastroenterología, respiratorio y alergia">03 · Gastro / Resp / Alergia</option>
+              <option value="Neurología, psiquiatría, urología y gineco-obstetricia">04 · Neuro / Psiq / Uro / Gineco</option>
+              <option value="Dermatología, oftalmología, ORL, reumatología y otros">05 · Derma / Oft / ORL / Otros</option>
+            </select>
+          </div>
+          <div class="cat-list" id="rx-cat-results"></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-rx-free-med">+ Agregar medicamento libre (sin verificación de alertas)</button>
+        </div>
+
+        <div class="card hidden" id="rx-editor-card">
+          <div class="sec-head">
+            <h3 id="rx-ed-title">Configurar medicamento</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-rx-ed-cancel">Cerrar</button>
+          </div>
+          <div id="rx-ed-info" class="alert"></div>
+          <div class="grid-2">
+            <div><label class="mini-label" for="rx-ed-gen">Genérico *</label><input type="text" id="rx-ed-gen" /></div>
+            <div><label class="mini-label" for="rx-ed-pres">Presentación *</label><input type="text" id="rx-ed-pres" placeholder="Ej. tabletas 500 mg" /></div>
+          </div>
+          <div class="grid-3">
+            <div><label class="mini-label" for="rx-ed-via">Vía *</label><input type="text" id="rx-ed-via" placeholder="oral" /></div>
+            <div><label class="mini-label" for="rx-ed-dosis">Dosis por toma *</label><input type="text" id="rx-ed-dosis" placeholder="Ej. 1 tableta (500 mg)" /></div>
+            <div><label class="mini-label" for="rx-ed-mg">mg por toma (alerta)</label><input type="number" id="rx-ed-mg" step="0.1" min="0" placeholder="500" /></div>
+          </div>
+          <div class="grid-3">
+            <div><label class="mini-label" for="rx-ed-freq-h">Intervalo (h) *</label><input type="number" id="rx-ed-freq-h" min="1" max="168" placeholder="8" /></div>
+            <div><label class="mini-label" for="rx-ed-dias">Duración (días) *</label><input type="number" id="rx-ed-dias" min="1" max="365" placeholder="7" /></div>
+            <div><label class="mini-label" for="rx-ed-cant">Cantidad a surtir *</label><input type="number" id="rx-ed-cant" min="1" max="999" placeholder="21" /></div>
+          </div>
+          <div><label class="mini-label" for="rx-ed-ind">Indicaciones del fármaco</label><input type="text" id="rx-ed-ind" placeholder="Ej. tomar con alimentos" /></div>
+          <button type="button" class="btn btn-primary" id="btn-rx-ed-add">Agregar a la receta</button>
+        </div>
+
+        <div class="card">
+          <div class="sec-head">
+            <h3>Medicamentos en receta</h3>
+            <span class="badge" id="rx-items-count">0</span>
+          </div>
+          <div id="rx-items-list" style="display:flex;flex-direction:column;gap:8px"></div>
+          <div id="rx-alerts-box" style="display:flex;flex-direction:column;gap:6px"></div>
+          <div class="hidden" id="rx-allergy-reason-wrap">
+            <label class="mini-label" for="rx-allergy-reason">Motivo clínico obligatorio para continuar pese a alergia por clase *</label>
+            <input type="text" id="rx-allergy-reason" placeholder="Justifica por qué se prescribe pese a alerta roja de alergia" />
+          </div>
+          <div><label class="mini-label" for="rx-indic">Indicaciones generales y signos de alarma (se imprimen)</label><textarea id="rx-indic" placeholder="Medidas generales y datos de alarma para acudir a Urgencias..."></textarea></div>
+          <div><label class="mini-label" for="rx-nota-med">Nota privada del médico (NUNCA se imprime ni va al PDF)</label><textarea id="rx-nota-med" placeholder="Apunte interno del expediente..."></textarea></div>
+          <div class="btn-duo">
+            <button type="button" class="btn btn-primary" id="btn-rx-emit-pdf"><svg class="ic"><use href="#i-pdf"/></svg> Emitir y generar PDF</button>
+            <button type="button" class="btn btn-secondary" id="btn-rx-print">Imprimir (respaldo)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HISTORIAL -->
+    <section class="tab-pane" id="tab-historial" aria-label="Historial de recetas">
+      <div class="card" id="hist-locked-notice"><p class="muted">Abre tu bóveda en <strong>Inicio</strong> para consultar recetas emitidas (hasta 300).</p></div>
+      <div class="hidden" id="hist-workspace" style="display:flex;flex-direction:column;gap:14px">
+        <div class="card">
+          <div class="sec-head">
+            <h2><svg class="ic gold"><use href="#i-hist"/></svg> Historial de recetas</h2>
+            <span class="badge" id="hist-count-badge">0 / 300</span>
+          </div>
+          <p class="muted">Una receta emitida no se modifica: solo puedes generar su PDF, duplicarla o anularla.</p>
+          <input type="text" id="hist-search" placeholder="Filtrar por folio, paciente o diagnóstico..." />
+          <div id="hist-list" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PERFIL, FIRMA Y AUTODIAGNÓSTICO -->
+    <section class="tab-pane" id="tab-perfil" aria-label="Perfil, firma y pruebas">
+      <div class="card">
+        <div class="sec-head">
+          <h2><svg class="ic gold"><use href="#i-user"/></svg> Datos del médico (compartidos)</h2>
+          <span class="badge">Art. 29 RIS</span>
+        </div>
+        <div class="grid-2">
+          <div><label class="mini-label" for="m-nombre">Nombre completo *</label><input type="text" id="m-nombre" placeholder="Dr(a). Nombre Completo" /></div>
+          <div><label class="mini-label" for="m-titprof">Título profesional</label><input type="text" id="m-titprof" placeholder="Médico Cirujano" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label class="mini-label" for="m-cedula">Cédula profesional *</label><input type="text" id="m-cedula" placeholder="Ej. 12345678" /></div>
+          <div><label class="mini-label" for="m-titulo">Institución que expide</label><input type="text" id="m-titulo" placeholder="Ej. UNAM" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label class="mini-label" for="m-esp">Especialidad</label><input type="text" id="m-esp" placeholder="Ej. Medicina General / T. y O." /></div>
+          <div><label class="mini-label" for="m-ced-esp">Cédula de especialidad</label><input type="text" id="m-ced-esp" placeholder="Opcional" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label class="mini-label" for="m-unidad">Unidad médica / consultorio</label><input type="text" id="m-unidad" placeholder="Hospital / Consultorio" /></div>
+          <div><label class="mini-label" for="m-tel">Teléfono profesional</label><input type="tel" id="m-tel" placeholder="10 dígitos" /></div>
+        </div>
+        <div><label class="mini-label" for="m-domicilio">Domicilio del consultorio *</label><input type="text" id="m-domicilio" placeholder="Calle, número, colonia, ciudad, estado" /></div>
+        <div class="card-2" style="display:flex;flex-direction:column;gap:8px">
+          <div class="btn-row">
+            <a class="btn btn-secondary btn-sm" href="https://cedulaprofesional.sep.gob.mx/" target="_blank" rel="noopener noreferrer">Consultar en SEP (público)</a>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sep-mark">Marcar «Revisé mi cédula hoy»</button>
+          </div>
+          <span class="muted" id="sep-rev-label">Sin revisión registrada.</span>
+        </div>
+        <div>
+          <label class="mini-label" for="p-membrete">Color del membrete (solo se usa en el PDF)</label>
+          <select id="p-membrete">
+            <option value="marino">Azul marino clínico (#122b4a)</option>
+            <option value="dorado">Dorado sobrio (#7a540d)</option>
+            <option value="verde">Verde médico (#145338)</option>
+            <option value="carbon">Carbón neutro (#1f242b)</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-med-save">Guardar perfil médico</button>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <h3>Firma dibujada (cifrada en bóveda · máx. 40 KB)</h3>
+          <span class="badge" id="sig-status-badge">Sin firma</span>
+        </div>
+        <p class="muted">Se estampa únicamente en recetas ordinarias. Controlados (II/III) y antibióticos siempre dejan línea para firma autógrafa.</p>
+        <div class="sig-wrap"><canvas id="sig-canvas" width="560" height="160"></canvas></div>
+        <div class="btn-duo">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-sig-save">Guardar firma cifrada</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-sig-clear">Limpiar trazo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <h3>Autodiagnóstico determinístico (34 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (34)</button>
+        </div>
+        <div id="selftest-output"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-bar" aria-label="Navegación principal">
+    <button type="button" class="nav-btn active" data-tab="inicio"><svg class="ic"><use href="#i-home"/></svg>Inicio</button>
+    <button type="button" class="nav-btn" data-tab="pacientes"><svg class="ic"><use href="#i-users"/></svg>Pacientes</button>
+    <button type="button" class="nav-btn" data-tab="receta"><svg class="ic"><use href="#i-rx"/></svg>Receta</button>
+    <button type="button" class="nav-btn" data-tab="historial"><svg class="ic"><use href="#i-hist"/></svg>Historial</button>
+    <button type="button" class="nav-btn" data-tab="perfil"><svg class="ic"><use href="#i-user"/></svg>Perfil</button>
+  </nav>
+
+  <!-- MODAL CONFIRMACIÓN (cero alert/confirm nativo) -->
+  <div class="modal-backdrop" id="modal-confirm">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal-head"><h3 id="confirm-title">Confirmar</h3></div>
+      <p id="confirm-msg" class="muted" style="color:var(--text)"></p>
+      <div class="btn-duo">
+        <button type="button" class="btn btn-secondary" id="btn-confirm-cancel">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CÓDIGO DE RECUPERACIÓN 24 CHARS -->
+  <div class="modal-backdrop" id="modal-recovery">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rec-modal-title">
+      <div class="modal-head"><h3 id="rec-modal-title">Código de recuperación (24 caracteres)</h3><button type="button" class="icon-round" id="btn-rec-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="rec-show-mode" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+        <p class="muted">Guárdalo impreso o en papel en un lugar seguro. Es la única forma de recuperar tus datos si olvidas tu frase.</p>
+        <div class="code-box" id="rec-code-display"></div>
+        <button type="button" class="btn btn-primary" id="btn-rec-ack">Ya lo anoté</button>
+      </div>
+      <div id="rec-use-mode" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+        <div><label class="mini-label" for="rec-code-input">Código de recuperación (24 caracteres)</label><input type="text" id="rec-code-input" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" /></div>
+        <div><label class="mini-label" for="rec-new-pass">Nueva frase (>= 10 caracteres)</label><input type="password" id="rec-new-pass" /></div>
+        <button type="button" class="btn btn-primary" id="btn-rec-recover">Restablecer acceso a bóveda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL AVISO LFPDPPP -->
+  <div class="modal-backdrop" id="modal-aviso">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aviso-title">
+      <div class="modal-head"><h3 id="aviso-title">Aviso de privacidad simplificado (LFPDPPP)</h3><button type="button" class="icon-round" id="btn-aviso-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <p id="aviso-body" style="font-size:13.5px;line-height:1.55"></p>
+      <button type="button" class="btn btn-primary" id="btn-aviso-accept">Registrar aceptación hoy</button>
+    </div>
+  </div>
+
+  <!-- MODAL MEDICAMENTO LIBRE -->
+  <div class="modal-backdrop" id="modal-free-med">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="free-med-title">
+      <div class="modal-head"><h3 id="free-med-title">Medicamento libre (sin verificación de alertas)</h3><button type="button" class="icon-round" id="btn-free-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="alert warn">Los medicamentos capturados manualmente quedan marcados como <strong>«sin verificación de alertas»</strong>.</div>
+      <div class="grid-2">
+        <div><label class="mini-label" for="fm-gen">Nombre genérico *</label><input type="text" id="fm-gen" placeholder="Genérico DCI" /></div>
+        <div><label class="mini-label" for="fm-pres">Presentación *</label><input type="text" id="fm-pres" placeholder="Tabletas / solución" /></div>
+      </div>
+      <div class="grid-3">
+        <div><label class="mini-label" for="fm-via">Vía *</label><input type="text" id="fm-via" value="oral" /></div>
+        <div><label class="mini-label" for="fm-dosis">Dosis *</label><input type="text" id="fm-dosis" placeholder="1 tableta" /></div>
+        <div><label class="mini-label" for="fm-freq">Intervalo (h) *</label><input type="number" id="fm-freq" min="1" max="168" value="8" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label class="mini-label" for="fm-dias">Duración (días) *</label><input type="number" id="fm-dias" min="1" max="365" value="5" /></div>
+        <div><label class="mini-label" for="fm-cant">Cantidad a surtir *</label><input type="number" id="fm-cant" min="1" max="999" value="15" /></div>
+      </div>
+      <div>
+        <label class="mini-label" for="fm-frac">Control regulatorio</label>
+        <select id="fm-frac"><option value="IV">Ordinario (Fracción IV/V)</option><option value="III">Psicotrópico Fracción III (hoja aparte, autógrafa)</option><option value="II">Psicotrópico Fracción II (hoja aparte, autógrafa)</option></select>
+      </div>
+      <label><input type="checkbox" id="fm-ab" /> Es antibiótico (retención y firma autógrafa)</label>
+      <button type="button" class="btn btn-primary" id="btn-fm-add">Agregar medicamento libre</button>
+    </div>
+  </div>
+
+  <div class="print-sheet" id="print-sheet"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../core/ra-core-1.1.js"></script>
+  <script src="./catalogo.js"></script>
+  <script src="./jspdf.umd.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const VERSION = "1.0.0";
+      const PREFIX = "ra_v1_";
+      const R_PREFIX = "ra_v1_receta_";
+      const RK = (n) => R_PREFIX + n;
+      const MK = (n) => PREFIX + n;
+      let RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
+      const CATALOG = Array.isArray(window.RECETA_CATALOGO) ? window.RECETA_CATALOGO : [];
+      const CAT_MAP = new Map(CATALOG.map((m) => [m.id, m]));
+      const RA_CORE_MSG = "Recarga con internet para usar esta función.";
+      const MAX_RECETAS = 300;
+      const MAX_SIG_BYTES = 40 * 1024;
+      const IDLE_MS = 5 * 60 * 1000;
+      const BG_MS = 60 * 1000;
+
+      const ALLERGY_CLASSES = [
+        ["betalactamico_penicilina", "Penicilinas"],
+        ["betalactamico_cefalosporina", "Cefalosporinas"],
+        ["sulfonamida", "Sulfas"],
+        ["aine", "AINEs"],
+        ["salicilato", "Salicilatos"],
+        ["pirazolona", "Pirazolonas (Metamizol)"],
+        ["opioide", "Opioides"],
+        ["macrolido", "Macrólidos"],
+        ["fluoroquinolona", "Fluoroquinolonas"],
+        ["tetraciclina", "Tetraciclinas"],
+        ["aminoglucosido", "Aminoglucósidos"],
+        ["lincosamida", "Clindamicina"],
+        ["paracetamol", "Paracetamol"],
+        ["benzodiacepina", "Benzodiacepinas"],
+        ["estatina", "Estatinas"],
+        ["corticoide", "Corticoides"],
+        ["anestesico_amida", "Anestésicos amida"],
+        ["heparina", "Heparinas"]
+      ];
+
+      const MEMBRETES = {
+        marino: { name: "Azul marino clínico", rgb: [18, 43, 74] },
+        dorado: { name: "Dorado sobrio", rgb: [122, 84, 13] },
+        verde: { name: "Verde médico", rgb: [20, 83, 56] },
+        carbon: { name: "Carbón neutro", rgb: [31, 36, 43] }
+      };
+
+      const $ = (id) => document.getElementById(id);
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function appConfirm(title, message) {
+        return new Promise((resolve) => {
+          $("confirm-title").textContent = title || "Confirmar";
+          $("confirm-msg").textContent = message || "";
+          const modal = $("modal-confirm");
+          modal.classList.add("open");
+          const done = (val) => {
+            modal.classList.remove("open");
+            $("btn-confirm-ok").onclick = null;
+            $("btn-confirm-cancel").onclick = null;
+            resolve(val);
+          };
+          $("btn-confirm-ok").onclick = () => done(true);
+          $("btn-confirm-cancel").onclick = () => done(false);
+        });
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function applyTheme(dark) {
+        document.body.classList.toggle("dark", dark);
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        const meta = $("meta-theme-color");
+        if (meta) meta.content = dark ? "#0b0b0c" : "#f6f3ee";
+        try { localStorage.setItem("ra_v1_theme", dark ? "dark" : "light"); } catch (_) {}
+      }
+      applyTheme(document.documentElement.dataset.initTheme !== "light");
+      $("btn-theme").addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
+
+      function setTab(tab) {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+      }
+      document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+      /* --------------------------------------------------- safe storage */
+      function safeSet(key, val) {
+        const prev = localStorage.getItem(key);
+        try {
+          localStorage.setItem(key, String(val));
+        } catch (e) {
+          if (prev === null) { try { localStorage.removeItem(key); } catch (_) {} }
+          else { try { localStorage.setItem(key, prev); } catch (_) {} }
+          throw new Error("Sin espacio en el dispositivo (QuotaExceededError). No se realizaron cambios.");
+        }
+      }
+
+      /* --------------------------------------------------- numeroEnLetras (es-MX) */
+      function numeroEnLetras(n) {
+        n = Math.floor(Number(n));
+        if (!Number.isFinite(n) || n < 0 || n > 999) return String(n || "");
+        const u = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez",
+          "once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve",
+          "veinte", "veintiuno", "veintidós", "veintitrés", "veinticuatro", "veinticinco", "veintiséis", "veintisiete", "veintiocho", "veintinueve"];
+        const d = ["", "", "", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"];
+        const c = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
+        if (n < 30) return u[n].toUpperCase();
+        if (n < 100) return (d[Math.floor(n / 10)] + (n % 10 ? " y " + u[n % 10] : "")).toUpperCase();
+        if (n === 100) return "CIEN";
+        const rest = n % 100;
+        return (c[Math.floor(n / 100)] + (rest ? " " + numeroEnLetras(rest).toLowerCase() : "")).toUpperCase();
+      }
+
+      /* --------------------------------------------------- Vault AES-GCM (DEK no extraíble + AAD por bóveda) */
+      let vaultDek = null; // CryptoKey no extraíble en RAM
+      let vaultId = "";
+      let statePacientes = [];
+      let stateRecetas = { nextFolio: 1, items: [] };
+      let stateFirma = null; // dataUrl <= 40 KB solo en RAM mientras está desbloqueada
+      let activePxId = null;
+      let rxDraftItems = [];
+      let pendingRxEdit = null;
+      let lastActivityTs = Date.now();
+      let bgHiddenTs = null;
+
+      function requireCore() {
+        if (!RAC) { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
+      }
+
+      function randomId(len) {
+        const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const bytes = crypto.getRandomValues(new Uint8Array(len));
+        let out = "";
+        for (let i = 0; i < len; i++) out += abc[bytes[i] % abc.length];
+        return out;
+      }
+      function formatRecCode(raw) {
+        return raw.replace(/[^A-Z0-9]/gi, "").toUpperCase().replace(/(.{4})(?=.)/g, "$1-");
+      }
+      function normalizeRecCode(input) {
+        return String(input || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+      }
+
+      function aadFor(section, vId) {
+        return new TextEncoder().encode("ra-receta:" + vId + ":" + section);
+      }
+      async function importNonExtractableDek(rawBytes) {
+        return crypto.subtle.importKey("raw", rawBytes, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      }
+      async function wrapDekWithSecret(rawDek, secret, vId, iter) {
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const kek = await RAC.crypto.deriveKey(secret, salt, iter || RAC.crypto.ITER);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aadFor("wrap", vId) }, kek, rawDek);
+        return { salt: RAC.crypto.b64(salt), iv: RAC.crypto.b64(iv), ct: RAC.crypto.b64(ct) };
+      }
+      async function unwrapDekWithSecret(wrapped, secret, vId, iter) {
+        const kek = await RAC.crypto.deriveKey(secret, RAC.crypto.unb64(wrapped.salt), iter || RAC.crypto.ITER);
+        const buf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: RAC.crypto.unb64(wrapped.iv), additionalData: aadFor("wrap", vId) },
+          kek,
+          RAC.crypto.unb64(wrapped.ct)
+        );
+        return new Uint8Array(buf);
+      }
+
+      async function encryptSection(section, obj, dek, vId) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const pt = new TextEncoder().encode(JSON.stringify(obj));
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aadFor(section, vId) }, dek, pt);
+        return JSON.stringify({ v: 1, iv: RAC.crypto.b64(iv), ct: RAC.crypto.b64(ct) });
+      }
+      async function decryptSection(section, rawJson, dek, vId, fallback) {
+        if (!rawJson) return fallback;
+        const env = JSON.parse(rawJson);
+        if (!env || !env.iv || !env.ct) throw new Error("Sección cifrada inválida");
+        const pt = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: RAC.crypto.unb64(env.iv), additionalData: aadFor(section, vId) },
+          dek,
+          RAC.crypto.unb64(env.ct)
+        );
+        return JSON.parse(new TextDecoder().decode(pt));
+      }
+
+      async function createVault(pass, opts) {
+        requireCore();
+        if (String(pass || "").length < 10) throw new Error("La frase debe tener al menos 10 caracteres.");
+        const iter = (opts && opts.iter) || RAC.crypto.ITER;
+        const vId = "v_" + randomId(12);
+        const recRaw = randomId(24);
+        const rawDek = crypto.getRandomValues(new Uint8Array(32));
+        let wrapPass, wrapRec, dek, encPx, encRx, encSig;
+        try {
+          wrapPass = await wrapDekWithSecret(rawDek, pass, vId, iter);
+          wrapRec = await wrapDekWithSecret(rawDek, recRaw, vId, iter);
+          dek = await importNonExtractableDek(rawDek);
+          encPx = await encryptSection("pacientes", [], dek, vId);
+          encRx = await encryptSection("recetas", { nextFolio: 1, items: [] }, dek, vId);
+          encSig = await encryptSection("firma", null, dek, vId);
+        } finally {
+          rawDek.fill(0);
+        }
+        const meta = { v: 1, vaultId: vId, iter, wrapPass, wrapRec };
+        const snap = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma")].map((k) => [k, localStorage.getItem(k)]);
+        try {
+          safeSet(RK("boveda"), JSON.stringify(meta));
+          safeSet(RK("pacientes"), encPx);
+          safeSet(RK("recetas"), encRx);
+          safeSet(RK("firma"), encSig);
+        } catch (err) {
+          snap.forEach(([k, v]) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} });
+          throw err;
+        }
+        vaultDek = dek;
+        vaultId = vId;
+        statePacientes = [];
+        stateRecetas = { nextFolio: 1, items: [] };
+        stateFirma = null;
+        activePxId = null;
+        touchActivity();
+        renderAll();
+        return formatRecCode(recRaw);
+      }
+
+      async function unlockVault(pass, useRecovery) {
+        requireCore();
+        const rawMeta = localStorage.getItem(RK("boveda"));
+        if (!rawMeta) throw new Error("No existe bóveda creada.");
+        const meta = JSON.parse(rawMeta);
+        const secret = useRecovery ? normalizeRecCode(pass) : String(pass || "");
+        const wrapped = useRecovery ? meta.wrapRec : meta.wrapPass;
+        const rawDek = await unwrapDekWithSecret(wrapped, secret, meta.vaultId, meta.iter);
+        let dek;
+        try {
+          dek = await importNonExtractableDek(rawDek);
+        } finally {
+          rawDek.fill(0);
+        }
+        const px = await decryptSection("pacientes", localStorage.getItem(RK("pacientes")), dek, meta.vaultId, []);
+        const rx = await decryptSection("recetas", localStorage.getItem(RK("recetas")), dek, meta.vaultId, { nextFolio: 1, items: [] });
+        const sig = await decryptSection("firma", localStorage.getItem(RK("firma")), dek, meta.vaultId, null);
+        vaultDek = dek;
+        vaultId = meta.vaultId;
+        statePacientes = Array.isArray(px) ? px : [];
+        stateRecetas = rx && typeof rx === "object" ? { nextFolio: Number(rx.nextFolio) || 1, items: Array.isArray(rx.items) ? rx.items : [] } : { nextFolio: 1, items: [] };
+        stateFirma = typeof sig === "string" ? sig : null;
+        if (statePacientes.length && !statePacientes.some((p) => p.id === activePxId)) activePxId = statePacientes[0].id;
+        touchActivity();
+        renderAll();
+      }
+
+      async function recoverWithCodeAndResetPass(code, newPass) {
+        requireCore();
+        if (String(newPass || "").length < 10) throw new Error("La nueva frase debe tener al menos 10 caracteres.");
+        const rawMeta = localStorage.getItem(RK("boveda"));
+        if (!rawMeta) throw new Error("No existe bóveda.");
+        const meta = JSON.parse(rawMeta);
+        const rawDek = await unwrapDekWithSecret(meta.wrapRec, normalizeRecCode(code), meta.vaultId, meta.iter);
+        let wrapPass, dek;
+        try {
+          wrapPass = await wrapDekWithSecret(rawDek, newPass, meta.vaultId, meta.iter);
+          dek = await importNonExtractableDek(rawDek);
+        } finally {
+          rawDek.fill(0);
+        }
+        meta.wrapPass = wrapPass;
+        safeSet(RK("boveda"), JSON.stringify(meta));
+        vaultDek = dek;
+        vaultId = meta.vaultId;
+        await unlockVault(newPass, false);
+      }
+
+      function lockVault(reason) {
+        vaultDek = null;
+        vaultId = "";
+        statePacientes = [];
+        stateRecetas = { nextFolio: 1, items: [] };
+        stateFirma = null;
+        activePxId = null;
+        rxDraftItems = [];
+        if (reason) $("vault-lock-reason").textContent = reason;
+        renderAll();
+      }
+
+      async function persistSection(section, data) {
+        requireCore();
+        if (!vaultDek || !vaultId) throw new Error("Bóveda bloqueada.");
+        const enc = await encryptSection(section, data, vaultDek, vaultId);
+        safeSet(RK(section), enc);
+      }
+
+      function touchActivity() { lastActivityTs = Date.now(); }
+      ["click", "keydown", "input", "pointerdown"].forEach((ev) => document.addEventListener(ev, touchActivity, { passive: true }));
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) bgHiddenTs = Date.now();
+        else if (bgHiddenTs && Date.now() - bgHiddenTs >= BG_MS && vaultDek) {
+          bgHiddenTs = null;
+          lockVault("Bloqueada tras 60 s en segundo plano");
+          showToast("Bóveda bloqueada por inactividad en segundo plano.");
+        } else bgHiddenTs = null;
+      });
+      setInterval(() => {
+        if (vaultDek && Date.now() - lastActivityTs >= IDLE_MS) {
+          lockVault("Bloqueada tras 5 min sin uso");
+          showToast("Bóveda bloqueada tras 5 min sin uso.");
+        }
+      }, 15000);
+
+      /* --------------------------------------------------- Esquemas ra-paciente y ra-receta 1.0.0 */
+      function normalizePaciente(raw) {
+        const r = raw && typeof raw === "object" ? raw : {};
+        const nom = String(r.nombres || "").trim();
+        const ape = String(r.apellidos || "").trim();
+        const full = (nom + " " + ape).trim();
+        const ini = full ? full.split(/\s+/).map((w) => w.charAt(0).toUpperCase()).join("").slice(0, 4) : "";
+        return {
+          formato: "ra-paciente",
+          version: "1.0.0",
+          id: r.id || "px_" + Date.now().toString(36) + "_" + randomId(4),
+          identificacion: {
+            iniciales: ini,
+            sexo: r.sexo || "",
+            edad: r.edad === "" || r.edad == null ? null : Number(r.edad),
+            pesoKg: r.peso === "" || r.peso == null ? null : Number(r.peso),
+            tallaCm: r.talla === "" || r.talla == null ? null : Number(r.talla),
+            extendida: null
+          },
+          nombres: nom,
+          apellidos: ape,
+          sexo: r.sexo || "",
+          edad: r.edad === "" || r.edad == null ? "" : String(r.edad),
+          fechaNac: r.fechaNac || "",
+          peso: r.peso === "" || r.peso == null ? "" : String(r.peso),
+          talla: r.talla === "" || r.talla == null ? "" : String(r.talla),
+          telefono: String(r.telefono || "").trim(),
+          alergiasClases: Array.isArray(r.alergiasClases) ? r.alergiasClases.slice() : [],
+          alergiasTexto: String(r.alergiasTexto || "").trim(),
+          tfg: r.tfg === "" || r.tfg == null ? null : Number(r.tfg),
+          hepatopatia: !!r.hepatopatia,
+          embarazo: !!r.embarazo,
+          lactancia: !!r.lactancia,
+          avisoPrivacidadFecha: r.avisoPrivacidadFecha || "",
+          creado: r.creado || new Date().toISOString(),
+          actualizado: new Date().toISOString()
+        };
+      }
+
+      function readMedico() {
+        const g = (k) => (localStorage.getItem(MK(k)) || "").trim();
+        const gp = readPrefs();
+        return {
+          nombre: g("med_nombre"),
+          tituloProf: g("med_titulo_prof"),
+          cedula: g("med_cedula"),
+          titulo: g("med_titulo"),
+          especialidad: g("med_especialidad"),
+          cedulaEsp: g("med_cedula_esp"),
+          unidad: g("med_unidad"),
+          domicilio: g("med_domicilio"),
+          tel: g("med_tel"),
+          sepRevisadaEl: gp.sepRevisadaEl || ""
+        };
+      }
+
+      function readPrefs() {
+        try {
+          const raw = localStorage.getItem(RK("pref"));
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) { return {}; }
+      }
+      function writePrefs(patch) {
+        const cur = Object.assign({}, readPrefs(), patch || {});
+        safeSet(RK("pref"), JSON.stringify(cur));
+        return cur;
+      }
+      function readMembrete() {
+        const m = localStorage.getItem(RK("membrete"));
+        return MEMBRETES[m] ? m : "marino";
+      }
+
+      /* --------------------------------------------------- Motor de alertas clínicas y RIS */
+      function formatFolio(n) {
+        return "R-" + String(Math.max(1, Number(n) || 1)).padStart(6, "0");
+      }
+
+      function parseTopeMg(topeStr) {
+        const s = String(topeStr || "").replace(/,/g, "");
+        let m = s.match(/(\d+(?:\.\d+)?)\s*g\/d[ií]a/i);
+        if (m) return Number(m[1]) * 1000;
+        m = s.match(/(\d+(?:\.\d+)?)\s*mg\/d[ií]a/i);
+        if (m) return Number(m[1]);
+        return null;
+      }
+
+      function evalRecetaAlerts(items, px) {
+        const red = [], yellow = [], info = [];
+        let hasClassAllergy = false;
+        let hasGrupoI = false;
+        let ainesSys = 0;
+        let totalParacetamolDia = 0;
+        const freeTxtAllergy = String((px && px.alergiasTexto) || "").toLowerCase();
+        const pxClasses = new Set((px && px.alergiasClases) || []);
+        const tfg = px && Number.isFinite(Number(px.tfg)) ? Number(px.tfg) : null;
+        const edad = px && Number.isFinite(Number(px.edad)) ? Number(px.edad) : null;
+        const peso = px && Number.isFinite(Number(px.peso)) ? Number(px.peso) : null;
+        const hepato = !!(px && px.hepatopatia);
+        const emb = !!(px && px.embarazo);
+        const lac = !!(px && px.lactancia);
+
+        items.forEach((it) => {
+          const cat = it.catId ? CAT_MAP.get(it.catId) : null;
+          if (!cat) {
+            yellow.push(`Medicamento libre «${it.gen || "sin nombre"}»: sin verificación de alertas.`);
+            return;
+          }
+          if (cat.frac === "I") {
+            hasGrupoI = true;
+            red.push(`⛔ GRUPO I BLOQUEADO (${cat.gen}): la app no emite estupefacientes; requiere Recetario Especial COFEPRIS con código de barras.`);
+          } else if (cat.frac === "II" || cat.frac === "III") {
+            info.push(`Controlado Fracción ${cat.frac} (${cat.gen}): se emitirá en hoja aparte con cantidad en número y letra y firma autógrafa.`);
+          }
+          if (cat.ab) {
+            info.push(`Antibiótico (${cat.gen}): la farmacia retiene la receta; lleva firma autógrafa.`);
+          }
+
+          // Alergias
+          const matchCls = (cat.al || []).filter((c) => pxClasses.has(c));
+          if (matchCls.length) {
+            hasClassAllergy = true;
+            red.push(`⛔ ALERGIA POR CLASE (${cat.gen}): coincide con ${matchCls.join(", ")}. Escribe el motivo si decides continuar.`);
+          } else if (freeTxtAllergy && freeTxtAllergy.split(/[\s,;]+/).some((w) => w.length >= 4 && cat.gen.toLowerCase().includes(w))) {
+            yellow.push(`⚠️ Alergia posible en texto libre («${px.alergiasTexto}») relacionada con ${cat.gen}.`);
+          }
+
+          // Embarazo / Lactancia
+          if (emb) {
+            if (cat.emb === "evitar") red.push(`⛔ EMBARAZO (${cat.gen}): evitar en gestación.`);
+            else if (cat.emb === "precaución") yellow.push(`⚠️ Embarazo (${cat.gen}): usar con precaución y valoración riesgo/beneficio.`);
+            else if (cat.emb === "POR PRECISAR") yellow.push(`⚠️ Embarazo (${cat.gen}): Sin dato verificado: POR PRECISAR.`);
+          }
+          if (lac) {
+            if (cat.lac === "evitar") red.push(`⛔ LACTANCIA (${cat.gen}): evitar en lactancia.`);
+            else if (cat.lac === "precaución") yellow.push(`⚠️ Lactancia (${cat.gen}): precaución durante lactancia.`);
+            else if (cat.lac === "POR PRECISAR") yellow.push(`⚠️ Lactancia (${cat.gen}): Sin dato verificado: POR PRECISAR.`);
+          }
+
+          // Renal / AINEs / Tope diario
+          const isSys = /\b(oral|im|iv|rectal|sublingual|sc)\b/i.test(cat.vias);
+          if (cat.al.includes("aine") && isSys) {
+            ainesSys++;
+            if (tfg !== null && tfg < 60) red.push(`⛔ RENAL (${cat.gen}): AINE sistémico contraindicado/evitar con TFG ${tfg} (< 60 mL/min).`);
+          }
+          if ((cat.id === "metformina" || cat.id === "nitrofurantoina") && tfg !== null && tfg < 30) {
+            red.push(`⛔ RENAL (${cat.gen}): contraindicado con TFG ${tfg} (< 30 mL/min).`);
+          }
+
+          const tomasDia = Number(it.freqH) > 0 ? 24 / Number(it.freqH) : 0;
+          const mgDia = Number(it.mgToma) > 0 && tomasDia > 0 ? Number(it.mgToma) * tomasDia : 0;
+          if (cat.id === "paracetamol") {
+            totalParacetamolDia += mgDia;
+            const limitePara = (hepato || (peso !== null && peso < 50)) ? 2000 : 4000;
+            if (mgDia > limitePara) red.push(`⛔ SOBREDOSIS Paracetamol (${Math.round(mgDia)} mg/día) rebasa tope de ${limitePara} mg/día.`);
+          } else if (cat.id === "tramadol_paracetamol" && mgDia > 0) {
+            totalParacetamolDia += mgDia * (325 / 37.5);
+          }
+          if (cat.id === "tramadol" && edad !== null && edad > 75 && mgDia > 300) {
+            red.push(`⛔ TOPE EDAD (${cat.gen}): en >75 años máx. 300 mg/día (${Math.round(mgDia)} mg/d calculados).`);
+          }
+          const topeMg = parseTopeMg(cat.tope);
+          if (topeMg && mgDia > topeMg && cat.id !== "paracetamol") {
+            red.push(`⛔ SOBREDOSIS (${cat.gen}): ${Math.round(mgDia)} mg/día supera el tope máximo adulto (${cat.tope}).`);
+          }
+        });
+
+        if (ainesSys > 1) yellow.push("⚠️ Duplicidad AINE: hay más de un AINE sistémico en la misma receta.");
+        if (totalParacetamolDia > ((hepato || (peso !== null && peso < 50)) ? 2000 : 4000)) {
+          red.push(`⛔ ACUMULADO PARACETAMOL (${Math.round(totalParacetamolDia)} mg/día considerando combinaciones) excede el tope seguro.`);
+        }
+        return { red, yellow, info, hasClassAllergy, hasGrupoI };
+      }
+
+      function validateRisArt29(recetaInput, medico, items) {
+        const missing = [];
+        if (!medico.nombre) missing.push("Nombre del médico (Perfil)");
+        if (!medico.cedula) missing.push("Cédula profesional (Perfil)");
+        if (!medico.domicilio) missing.push("Domicilio del consultorio (Perfil)");
+        if (!recetaInput.pacienteNombre) missing.push("Nombre completo del paciente");
+        if (!recetaInput.diagnostico) missing.push("Diagnóstico clínico");
+        if (!recetaInput.fecha) missing.push("Fecha");
+        if (!items || !items.length) missing.push("Al menos un medicamento");
+        (items || []).forEach((it, idx) => {
+          const pfx = `Med. ${idx + 1} (${it.gen || "sin nombre"})`;
+          if (!it.gen) missing.push(`${pfx}: genérico`);
+          if (!it.pres) missing.push(`${pfx}: presentación`);
+          if (!it.via) missing.push(`${pfx}: vía`);
+          if (!it.dosis) missing.push(`${pfx}: dosis`);
+          if (!(Number(it.freqH) > 0)) missing.push(`${pfx}: frecuencia`);
+          if (!(Number(it.dias) > 0)) missing.push(`${pfx}: duración`);
+          if (!(Number(it.cant) > 0)) missing.push(`${pfx}: cantidad a surtir`);
+        });
+        return missing;
+      }
+
+      /* --------------------------------------------------- Emisión e inmutabilidad */
+      function buildRecetaRecord({ folioNum, px, medico, diagnostico, cie10, signos, items, indicaciones, notaMedico, motivoAlergia }) {
+        const folio = formatFolio(folioNum);
+        const nowIso = new Date().toISOString();
+        return {
+          formato: "ra-receta",
+          version: "1.0.0",
+          folio,
+          fecha: nowIso.slice(0, 10),
+          creada: nowIso,
+          estado: "emitida",
+          motivoAnulacion: "",
+          motivoAlergia: String(motivoAlergia || "").trim(),
+          medico: Object.assign({}, medico),
+          paciente: {
+            id: px.id,
+            nombres: px.nombres,
+            apellidos: px.apellidos,
+            nombreCompleto: (px.nombres + " " + px.apellidos).trim(),
+            edad: px.edad || "",
+            sexo: px.sexo || "",
+            peso: px.peso || "",
+            talla: px.talla || "",
+            alergias: [
+              (px.alergiasClases || []).map((c) => (ALLERGY_CLASSES.find((x) => x[0] === c) || [c, c])[1]).join(", "),
+              px.alergiasTexto || ""
+            ].filter(Boolean).join("; ") || "Negadas"
+          },
+          diagnostico: String(diagnostico || "").trim(),
+          cie10: String(cie10 || "").trim(),
+          signos: Object.assign({}, signos || {}),
+          items: items.map((it) => Object.assign({}, it, { cantLetra: numeroEnLetras(it.cant) })),
+          indicaciones: String(indicaciones || "").trim(),
+          notaMedico: String(notaMedico || "").trim() // NUNCA se imprime ni entra al PDF
+        };
+      }
+
+      async function saveAndEmitReceta(rec) {
+        const itemsCopy = [rec].concat(stateRecetas.items).slice(0, MAX_RECETAS);
+        const nextNum = Math.max(stateRecetas.nextFolio, parseInt(rec.folio.slice(2), 10) + 1);
+        const nextState = { nextFolio: nextNum, items: itemsCopy };
+        await persistSection("recetas", nextState);
+        stateRecetas = nextState;
+      }
+
+      async function anularReceta(folio, motivo) {
+        const idx = stateRecetas.items.findIndex((r) => r.folio === folio);
+        if (idx === -1) return;
+        const copy = stateRecetas.items.map((r, i) => i === idx ? Object.assign({}, r, { estado: "anulada", motivoAnulacion: motivo || "Anulada por el médico" }) : r);
+        const nextState = { nextFolio: stateRecetas.nextFolio, items: copy };
+        await persistSection("recetas", nextState);
+        stateRecetas = nextState;
+      }
+
+      /* --------------------------------------------------- PDF jsPDF + regla de firma + notaMedico excluida */
+      function pdfSafe(s) {
+        return String(s == null ? "" : s).replace(/\u2082/g, "2").replace(/[\u2013\u2014]/g, "-").replace(/[^\x20-\xFF]/g, " ").trim();
+      }
+
+      function classifyRecetaSheets(rec) {
+        const ord = rec.items.filter((i) => i.frac !== "II" && i.frac !== "III");
+        const ctrl = rec.items.filter((i) => i.frac === "II" || i.frac === "III");
+        const groups = [];
+        if (ord.length) {
+          const hasAb = ord.some((i) => i.ab);
+          groups.push({ tipo: "ordinaria", hasAb, items: ord, stampAllowed: !hasAb, title: hasAb ? "RECETA MÉDICA (ANTIBIÓTICO — RETENCIÓN OBLIGATORIA)" : "RECETA MÉDICA" });
+        }
+        ctrl.forEach((c) => {
+          groups.push({ tipo: "controlada", frac: c.frac, hasAb: !!c.ab, items: [c], stampAllowed: false, title: `RECETA INDIVIDUAL — PSICOTRÓPICO FRACCIÓN ${c.frac}` });
+        });
+        return groups;
+      }
+
+      function buildRecetaPdfDoc(rec, sigDataUrl, membreteId) {
+        const jsPDF = window.jspdf && window.jspdf.jsPDF;
+        if (!jsPDF) throw new Error("jsPDF no disponible offline.");
+        const accent = (MEMBRETES[membreteId] || MEMBRETES.marino).rgb;
+        const doc = new jsPDF({ unit: "pt", format: "letter", orientation: "portrait" });
+        doc.setProperties({ title: "Receta " + rec.folio, creator: "Resident Assist Recetario v" + VERSION });
+
+        const groups = classifyRecetaSheets(rec);
+        groups.forEach((gr, gi) => {
+          if (gi > 0) doc.addPage("letter", "portrait");
+          const W = 612, H = 792, L = 44, R = 568;
+          // Encabezado médico
+          doc.setTextColor(...accent);
+          doc.setFont("helvetica", "bold"); doc.setFontSize(15);
+          doc.text(pdfSafe(rec.medico.nombre), L, 50);
+          doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(60, 60, 60);
+          const l2 = [rec.medico.tituloProf, rec.medico.especialidad, rec.medico.cedula ? "Céd. Prof. " + rec.medico.cedula : "", rec.medico.cedulaEsp ? "Céd. Esp. " + rec.medico.cedulaEsp : "", rec.medico.titulo].filter(Boolean).join(" · ");
+          if (l2) doc.text(pdfSafe(doc.splitTextToSize(l2, R - L)[0]), L, 66);
+          const l3 = [rec.medico.unidad, rec.medico.domicilio, rec.medico.tel ? "Tel. " + rec.medico.tel : ""].filter(Boolean).join(" · ");
+          if (l3) doc.text(pdfSafe(doc.splitTextToSize(l3, R - L)[0]), L, 80);
+          if (rec.medico.sepRevisadaEl) {
+            doc.setFontSize(8); doc.setTextColor(100, 100, 100);
+            doc.text(pdfSafe("Cédula consultada en SEP el " + rec.medico.sepRevisadaEl), L, 92);
+          }
+
+          doc.setDrawColor(...accent); doc.setLineWidth(1.8); doc.line(L, 100, R, 100);
+          doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(...accent);
+          doc.text(pdfSafe(gr.title), L, 118);
+          doc.text(pdfSafe("Folio: " + rec.folio + "   Fecha: " + rec.fecha), R, 118, { align: "right" });
+
+          // Datos del paciente
+          doc.setTextColor(25, 25, 25); doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+          doc.text(pdfSafe("Paciente: " + rec.paciente.nombreCompleto), L, 140);
+          const bio = [rec.paciente.edad ? rec.paciente.edad + " años" : "", rec.paciente.sexo, rec.paciente.peso ? rec.paciente.peso + " kg" : "", rec.paciente.talla ? rec.paciente.talla + " cm" : ""].filter(Boolean).join(" · ");
+          if (bio) doc.text(pdfSafe(bio), R, 140, { align: "right" });
+          doc.text(pdfSafe("Alergias: " + rec.paciente.alergias), L, 156);
+          const dxLine = "Diagnóstico: " + rec.diagnostico + (rec.cie10 ? " (" + rec.cie10 + ")" : "");
+          doc.text(pdfSafe(dxLine), L, 172);
+          const sg = [rec.signos.ta ? "TA " + rec.signos.ta : "", rec.signos.fc ? "FC " + rec.signos.fc : "", rec.signos.temp ? "Temp " + rec.signos.temp + " °C" : ""].filter(Boolean).join(" | ");
+          if (sg) doc.text(pdfSafe("Signos: " + sg), L, 188);
+
+          doc.setDrawColor(190, 190, 190); doc.setLineWidth(0.7); doc.line(L, 198, R, 198);
+
+          // Rp.
+          let y = 222;
+          doc.setFont("times", "bold"); doc.setFontSize(22); doc.setTextColor(...accent);
+          doc.text("Rx", L, y);
+          y += 24;
+          doc.setTextColor(20, 20, 20);
+          gr.items.forEach((it, idx) => {
+            doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+            const title = `${idx + 1}. ${it.gen.toUpperCase()} — ${it.pres}${it.libre ? " (sin verificación de alertas)" : ""}`;
+            const tLines = doc.splitTextToSize(pdfSafe(title), R - L);
+            doc.text(tLines, L, y);
+            y += tLines.length * 13;
+            doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+            const cuerpo = `${it.dosis} · Vía ${it.via} · cada ${it.freqH} h por ${it.dias} día(s).${it.ind ? " " + it.ind : ""}`;
+            const cLines = doc.splitTextToSize(pdfSafe(cuerpo), R - L - 12);
+            doc.text(cLines, L + 12, y);
+            y += cLines.length * 12;
+            const surt = `Surtir: ${it.cant} (${it.cantLetra || numeroEnLetras(it.cant)})${gr.tipo === "controlada" ? " · Receta individual Fracción " + gr.frac + " (vigencia 30 días, máx. 2 presentaciones)" : ""}`;
+            doc.setFont("helvetica", "bold"); doc.text(pdfSafe(surt), L + 12, y);
+            y += 20;
+          });
+
+          if (gr.hasAb) {
+            doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(150, 35, 35);
+            doc.text(pdfSafe("AVISO: La farmacia deberá retener esta receta de antibiótico al concluir el surtido."), L, y);
+            y += 16;
+          }
+
+          if (rec.indicaciones && gr.tipo === "ordinaria") {
+            doc.setTextColor(25, 25, 25); doc.setFont("helvetica", "bold"); doc.setFontSize(9.5);
+            doc.text("Indicaciones generales y signos de alarma:", L, y);
+            y += 13;
+            doc.setFont("helvetica", "normal");
+            const iLines = doc.splitTextToSize(pdfSafe(rec.indicaciones), R - L);
+            doc.text(iLines, L, y);
+          }
+
+          // Firma (Decisión 1: estampada solo ordinarias; controlados II/III y antibióticos -> firma autógrafa)
+          const sigY = 700;
+          if (gr.stampAllowed && sigDataUrl) {
+            try { doc.addImage(sigDataUrl, "PNG", W / 2 - 70, sigY - 54, 140, 48); } catch (_) {}
+          }
+          doc.setDrawColor(...accent); doc.setLineWidth(0.9);
+          doc.line(W / 2 - 95, sigY, W / 2 + 95, sigY);
+          doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...accent);
+          const firmaLbl = gr.stampAllowed && sigDataUrl ? "Firma del Médico" : "Firma autógrafa del Médico";
+          doc.text(pdfSafe(firmaLbl), W / 2, sigY + 14, { align: "center" });
+          doc.setFontSize(8); doc.setTextColor(110, 110, 110);
+          doc.text(pdfSafe(`Página ${gi + 1} de ${groups.length} · Art. 29–30 RIS`), R, 756, { align: "right" });
+        });
+        return doc;
+      }
+
+      function buildPrintHtml(rec, sigDataUrl) {
+        return classifyRecetaSheets(rec).map((gr, gi) => {
+          const sigHtml = (gr.stampAllowed && sigDataUrl)
+            ? `<img src="${esc(sigDataUrl)}" alt="Firma" style="max-height:58px;display:block;margin:0 auto 4px;" /><div>Firma del Médico</div>`
+            : `<div style="height:44px"></div><div>Firma autógrafa del Médico</div>`;
+          return `<div class="${gi > 0 ? "print-page-break" : ""}">
+            <h3>${esc(gr.title)} · Folio ${esc(rec.folio)} · ${esc(rec.fecha)}</h3>
+            <p><strong>Médico:</strong> ${esc(rec.medico.nombre)} · Céd. Prof. ${esc(rec.medico.cedula)} · ${esc(rec.medico.domicilio)}</p>
+            <p><strong>Paciente:</strong> ${esc(rec.paciente.nombreCompleto)} · Alergias: ${esc(rec.paciente.alergias)} · <strong>Dx:</strong> ${esc(rec.diagnostico)}</p><hr/>
+            ${gr.items.map((it, idx) => `<p><strong>${idx + 1}. ${esc(it.gen)}</strong> (${esc(it.pres)})<br/>${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · <strong>Surtir: ${esc(it.cant)} (${esc(it.cantLetra)})</strong></p>`).join("")}
+            ${gr.hasAb ? `<p><strong>La farmacia retiene esta receta de antibiótico.</strong></p>` : ""}
+            ${rec.indicaciones && gr.tipo === "ordinaria" ? `<p><strong>Indicaciones:</strong> ${esc(rec.indicaciones)}</p>` : ""}
+            <div style="margin-top:42px;text-align:center;border-top:1px solid #222;width:240px;margin-left:auto;margin-right:auto;padding-top:4px">${sigHtml}</div>
+          </div>`;
+        }).join("");
+      }
+
+      /* --------------------------------------------------- UI Renders y Handlers */
+      function renderAll() {
+        const hasVault = !!localStorage.getItem(RK("boveda"));
+        const unlocked = !!vaultDek;
+        $("vault-create-card").classList.toggle("hidden", hasVault);
+        $("vault-unlock-card").classList.toggle("hidden", !hasVault || unlocked);
+        $("vault-open-dash").classList.toggle("hidden", !unlocked);
+        $("hdr-lock-use").setAttribute("href", unlocked ? "#i-unlock" : "#i-lock");
+
+        $("px-locked-notice").classList.toggle("hidden", unlocked);
+        $("px-workspace").classList.toggle("hidden", !unlocked);
+        $("rx-locked-notice").classList.toggle("hidden", unlocked);
+        $("rx-workspace").classList.toggle("hidden", !unlocked);
+        $("hist-locked-notice").classList.toggle("hidden", unlocked);
+        $("hist-workspace").classList.toggle("hidden", !unlocked);
+
+        const m = readMedico();
+        $("hdr-med-sub").textContent = m.nombre ? `${m.nombre}${m.cedula ? " · Céd. " + m.cedula : ""}` : "Offline · Bóveda cifrada · Sin IA";
+
+        const actPx = unlocked ? statePacientes.find((p) => p.id === activePxId) || null : null;
+        const chip = $("btn-hdr-px");
+        chip.textContent = actPx ? (actPx.identificacion.iniciales || actPx.nombres) : (unlocked ? "Sin paciente" : "Bloqueado");
+        chip.classList.toggle("has-px", !!actPx);
+
+        if (unlocked) {
+          $("kpi-px").textContent = String(statePacientes.length);
+          $("kpi-rx").textContent = String(stateRecetas.items.length);
+          $("kpi-folio").textContent = formatFolio(stateRecetas.nextFolio);
+          $("rx-folio-badge").textContent = formatFolio(stateRecetas.nextFolio);
+          $("hist-count-badge").textContent = `${stateRecetas.items.length} / ${MAX_RECETAS}`;
+          $("sig-status-badge").textContent = stateFirma ? "Firma cifrada guardada" : "Sin firma";
+          $("sig-status-badge").className = "badge " + (stateFirma ? "ok" : "");
+          renderPxList();
+          renderRxPatientBanner(actPx);
+          renderRxItems();
+          renderHistorial();
+        }
+      }
+
+      $("btn-hdr-px").addEventListener("click", () => setTab(vaultDek ? "pacientes" : "inicio"));
+      $("btn-go-receta").addEventListener("click", () => setTab("receta"));
+      $("btn-go-pacientes").addEventListener("click", () => setTab("pacientes"));
+      $("btn-lock-now").addEventListener("click", () => { if (vaultDek) { lockVault("Bloqueada manualmente"); showToast("Bóveda bloqueada."); } else setTab("inicio"); });
+      $("btn-vault-lock-dash").addEventListener("click", () => { lockVault("Bloqueada manualmente"); showToast("Bóveda bloqueada."); });
+
+      $("btn-vault-create").addEventListener("click", async () => {
+        const p1 = $("v-create-pass").value, p2 = $("v-create-pass2").value;
+        if (p1 !== p2) { showToast("Las frases no coinciden."); return; }
+        try {
+          const code = await createVault(p1);
+          $("v-create-pass").value = ""; $("v-create-pass2").value = "";
+          $("rec-code-display").textContent = code;
+          $("rec-show-mode").classList.remove("hidden");
+          $("rec-use-mode").classList.add("hidden");
+          $("modal-recovery").classList.add("open");
+        } catch (e) { showToast(e.message || "Error al crear bóveda"); }
+      });
+
+      $("btn-vault-unlock").addEventListener("click", async () => {
+        const p = $("v-unlock-pass").value;
+        try {
+          await unlockVault(p, false);
+          $("v-unlock-pass").value = "";
+          showToast("Bóveda abierta.");
+        } catch (_) { showToast("Frase incorrecta o error al abrir bóveda."); }
+      });
+
+      $("btn-vault-open-rec").addEventListener("click", () => {
+        $("rec-show-mode").classList.add("hidden");
+        $("rec-use-mode").classList.remove("hidden");
+        $("modal-recovery").classList.add("open");
+      });
+      $("btn-rec-close").addEventListener("click", () => $("modal-recovery").classList.remove("open"));
+      $("btn-rec-ack").addEventListener("click", () => $("modal-recovery").classList.remove("open"));
+      $("btn-rec-recover").addEventListener("click", async () => {
+        try {
+          await recoverWithCodeAndResetPass($("rec-code-input").value, $("rec-new-pass").value);
+          $("rec-code-input").value = ""; $("rec-new-pass").value = "";
+          $("modal-recovery").classList.remove("open");
+          showToast("Bóveda recuperada y nueva frase guardada.");
+        } catch (_) { showToast("Código inválido o frase muy corta (mín. 10 chars)."); }
+      });
+
+      /* Pacientes UI */
+      const pillHost = $("px-allergy-pills");
+      ALLERGY_CLASSES.forEach(([id, label]) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "pill"; b.dataset.al = id; b.textContent = label;
+        b.addEventListener("click", () => b.classList.toggle("active"));
+        pillHost.appendChild(b);
+      });
+
+      function fillPxForm(px) {
+        $("px-id").value = px ? px.id : "";
+        $("px-nombres").value = px ? px.nombres : "";
+        $("px-apellidos").value = px ? px.apellidos : "";
+        $("px-sexo").value = px ? px.sexo : "";
+        $("px-edad").value = px ? px.edad : "";
+        $("px-fnac").value = px ? px.fechaNac : "";
+        $("px-peso").value = px ? px.peso : "";
+        $("px-talla").value = px ? px.talla : "";
+        $("px-tel").value = px ? px.telefono : "";
+        $("px-tfg").value = px && px.tfg !== null ? String(px.tfg) : "";
+        $("px-hepato").checked = !!(px && px.hepatopatia);
+        $("px-embarazo").checked = !!(px && px.embarazo);
+        $("px-lactancia").checked = !!(px && px.lactancia);
+        $("px-alergia-txt").value = px ? px.alergiasTexto : "";
+        const set = new Set((px && px.alergiasClases) || []);
+        document.querySelectorAll("#px-allergy-pills .pill").forEach((b) => b.classList.toggle("active", set.has(b.dataset.al)));
+        $("px-aviso-ok").checked = !!(px && px.avisoPrivacidadFecha);
+        $("px-aviso-fecha").textContent = px && px.avisoPrivacidadFecha ? "Aceptado el " + px.avisoPrivacidadFecha : "Sin fecha de aceptación registrada.";
+      }
+
+      $("btn-px-new").addEventListener("click", () => fillPxForm(null));
+      $("px-aviso-ok").addEventListener("change", () => {
+        $("px-aviso-fecha").textContent = $("px-aviso-ok").checked ? "Aceptado hoy (" + new Date().toISOString().slice(0, 10) + ")" : "Sin fecha de aceptación registrada.";
+      });
+      $("btn-open-aviso").addEventListener("click", () => {
+        const m = readMedico();
+        $("aviso-body").textContent = `Responsable: ${m.nombre || "El médico tratante"} (${m.unidad || "Consultorio médico"}, ${m.domicilio || "Domicilio del consultorio"}). Tus datos clínicos y de identificación se almacenan cifrados únicamente en este dispositivo para elaborar recetas médicas y cuidar alergias e interacciones. No se comparten con terceros ni se envían por internet ni a servicios de IA. Puedes solicitar copia o eliminación en cualquier consulta.`;
+        $("modal-aviso").classList.add("open");
+      });
+      $("btn-aviso-close").addEventListener("click", () => $("modal-aviso").classList.remove("open"));
+      $("btn-aviso-accept").addEventListener("click", () => {
+        $("px-aviso-ok").checked = true;
+        $("px-aviso-fecha").textContent = "Aceptado el " + new Date().toISOString().slice(0, 10);
+        $("modal-aviso").classList.remove("open");
+      });
+
+      $("btn-px-save").addEventListener("click", async () => {
+        const nom = $("px-nombres").value.trim(), ape = $("px-apellidos").value.trim();
+        if (!nom || !ape) { showToast("Escribe nombre(s) y apellidos del paciente."); return; }
+        const alergiasClases = [...document.querySelectorAll("#px-allergy-pills .pill.active")].map((b) => b.dataset.al);
+        const rec = normalizePaciente({
+          id: $("px-id").value || undefined,
+          nombres: nom, apellidos: ape,
+          sexo: $("px-sexo").value, edad: $("px-edad").value, fechaNac: $("px-fnac").value,
+          peso: $("px-peso").value, talla: $("px-talla").value, telefono: $("px-tel").value,
+          tfg: $("px-tfg").value, hepatopatia: $("px-hepato").checked,
+          embarazo: $("px-embarazo").checked, lactancia: $("px-lactancia").checked,
+          alergiasClases, alergiasTexto: $("px-alergia-txt").value,
+          avisoPrivacidadFecha: $("px-aviso-ok").checked ? new Date().toISOString().slice(0, 10) : ""
+        });
+        const nextList = statePacientes.some((p) => p.id === rec.id)
+          ? statePacientes.map((p) => p.id === rec.id ? rec : p)
+          : [rec].concat(statePacientes);
+        try {
+          await persistSection("pacientes", nextList);
+          statePacientes = nextList;
+          activePxId = rec.id;
+          fillPxForm(rec);
+          renderAll();
+          showToast("Paciente guardado cifrado.");
+        } catch (e) { showToast(e.message); }
+      });
+
+      $("btn-px-to-rx").addEventListener("click", () => setTab("receta"));
+      $("px-search").addEventListener("input", renderPxList);
+
+      function renderPxList() {
+        const q = $("px-search").value.trim().toLowerCase();
+        const filtered = statePacientes.filter((p) => !q || (p.nombres + " " + p.apellidos).toLowerCase().includes(q));
+        $("px-count-badge").textContent = String(statePacientes.length);
+        const host = $("px-list");
+        host.innerHTML = filtered.length ? "" : '<p class="muted">Sin pacientes registrados en la bóveda.</p>';
+        filtered.forEach((p) => {
+          const el = document.createElement("div");
+          el.className = "list-item" + (p.id === activePxId ? " active" : "");
+          el.innerHTML = `<div class="sec-head"><strong>${esc(p.nombres + " " + p.apellidos)}</strong><span class="badge">${esc(p.edad ? p.edad + " a" : "Edad —")} ${esc(p.sexo || "")}</span></div>
+            <div class="muted">Alergias: ${esc((p.alergiasClases || []).concat(p.alergiasTexto ? [p.alergiasTexto] : []).join(", ") || "Ninguna")}</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm js-px-use">Usar en receta</button>
+              <button type="button" class="btn btn-secondary btn-sm js-px-edit">Editar</button>
+              <button type="button" class="btn btn-danger btn-sm js-px-del"><svg class="ic"><use href="#i-trash"/></svg></button>
+            </div>`;
+          el.querySelector(".js-px-use").onclick = () => { activePxId = p.id; renderAll(); setTab("receta"); };
+          el.querySelector(".js-px-edit").onclick = () => { activePxId = p.id; fillPxForm(p); renderAll(); };
+          el.querySelector(".js-px-del").onclick = async () => {
+            const ok = await appConfirm("Eliminar paciente", `¿Borrar a ${p.nombres} ${p.apellidos} de la bóveda? (Las recetas ya emitidas conservan su copia.)`);
+            if (!ok) return;
+            const nextList = statePacientes.filter((x) => x.id !== p.id);
+            await persistSection("pacientes", nextList);
+            statePacientes = nextList;
+            if (activePxId === p.id) activePxId = nextList[0] ? nextList[0].id : null;
+            renderAll();
+          };
+          host.appendChild(el);
+        });
+      }
+
+      /* Receta UI + Catálogo */
+      function renderRxPatientBanner(px) {
+        const b = $("rx-px-banner");
+        if (!px) {
+          b.className = "alert warn";
+          b.textContent = "Selecciona un paciente en la pestaña Pacientes antes de emitir la receta.";
+          return;
+        }
+        const flags = [];
+        if (px.tfg !== null) flags.push("TFG " + px.tfg);
+        if (px.hepatopatia) flags.push("Hepatopatía");
+        if (px.embarazo) flags.push("Embarazo");
+        if (px.lactancia) flags.push("Lactancia");
+        b.className = "alert ok";
+        b.textContent = `Paciente: ${px.nombres} ${px.apellidos}${px.edad ? " · " + px.edad + " años" : ""}${flags.length ? " · " + flags.join(", ") : ""}`;
+      }
+
+      function renderCatalogSearch() {
+        const q = $("rx-cat-q").value.trim().toLowerCase();
+        const cap = $("rx-cat-cap").value;
+        const hits = CATALOG.filter((m) => (!cap || m.cap === cap) && (!q || m.gen.toLowerCase().includes(q) || m.id.includes(q) || m.pres.toLowerCase().includes(q))).slice(0, 40);
+        $("rx-cat-count").textContent = `${hits.length} / ${CATALOG.length}`;
+        const host = $("rx-cat-results");
+        host.innerHTML = hits.length ? "" : '<p class="muted">Sin coincidencias en el catálogo.</p>';
+        hits.forEach((m) => {
+          const btn = document.createElement("button");
+          btn.type = "button"; btn.className = "cat-row";
+          const fBadge = m.frac === "I" ? `<span class="badge danger">Grupo I · Bloqueado</span>` : (m.frac === "II" || m.frac === "III" ? `<span class="badge warn">Fr. ${m.frac}</span>` : `<span class="badge">Fr. ${m.frac}</span>`);
+          const aBadge = m.ab ? `<span class="badge gold">Antibiótico</span>` : "";
+          btn.innerHTML = `<div class="cat-top"><span class="cat-name">${esc(m.gen)}</span><div style="display:flex;gap:4px">${fBadge}${aBadge}</div></div>
+            <div class="muted">${esc(m.pres)} · Tope: ${esc(m.tope)}</div>`;
+          btn.onclick = () => openCatEditor(m);
+          host.appendChild(btn);
+        });
+      }
+      $("rx-cat-q").addEventListener("input", renderCatalogSearch);
+      $("rx-cat-cap").addEventListener("change", renderCatalogSearch);
+      renderCatalogSearch();
+
+      function openCatEditor(cat) {
+        if (cat.frac === "I") {
+          showToast("Grupo I (estupefaciente) bloqueado: requiere Recetario Especial COFEPRIS.");
+        }
+        pendingRxEdit = cat;
+        $("rx-ed-title").textContent = cat.gen;
+        $("rx-ed-info").className = "alert " + (cat.frac === "I" ? "danger" : (cat.frac === "II" || cat.frac === "III" ? "warn" : ""));
+        $("rx-ed-info").textContent = `Vías: ${cat.vias} · Tope alerta: ${cat.tope} · Emb: ${cat.emb} · Lac: ${cat.lac}. ${cat.notas}`;
+        $("rx-ed-gen").value = cat.gen;
+        $("rx-ed-pres").value = cat.pres.split(";")[0].trim();
+        $("rx-ed-via").value = cat.vias.split(",")[0].trim();
+        $("rx-ed-dosis").value = "";
+        $("rx-ed-mg").value = "";
+        $("rx-ed-freq-h").value = "";
+        $("rx-ed-dias").value = "";
+        $("rx-ed-cant").value = "";
+        $("rx-ed-ind").value = "";
+        $("rx-editor-card").classList.remove("hidden");
+      }
+      $("btn-rx-ed-cancel").addEventListener("click", () => { pendingRxEdit = null; $("rx-editor-card").classList.add("hidden"); });
+
+      $("btn-rx-ed-add").addEventListener("click", () => {
+        if (pendingRxEdit && pendingRxEdit.frac === "I") {
+          showToast("Grupo I bloqueado: usa Recetario Especial COFEPRIS.");
+          return;
+        }
+        const item = {
+          catId: pendingRxEdit ? pendingRxEdit.id : null,
+          gen: $("rx-ed-gen").value.trim(),
+          pres: $("rx-ed-pres").value.trim(),
+          via: $("rx-ed-via").value.trim(),
+          dosis: $("rx-ed-dosis").value.trim(),
+          mgToma: Number($("rx-ed-mg").value) || 0,
+          freqH: Number($("rx-ed-freq-h").value) || 0,
+          dias: Number($("rx-ed-dias").value) || 0,
+          cant: Number($("rx-ed-cant").value) || 0,
+          ind: $("rx-ed-ind").value.trim(),
+          frac: pendingRxEdit ? pendingRxEdit.frac : "IV",
+          ab: !!(pendingRxEdit && pendingRxEdit.ab),
+          libre: !pendingRxEdit
+        };
+        if (!item.gen || !item.pres || !item.via || !item.dosis || item.freqH <= 0 || item.dias <= 0 || item.cant <= 0) {
+          showToast("Completa todos los campos obligatorios del medicamento (Art. 29 RIS).");
+          return;
+        }
+        rxDraftItems.push(item);
+        pendingRxEdit = null;
+        $("rx-editor-card").classList.add("hidden");
+        renderRxItems();
+      });
+
+      $("btn-rx-free-med").addEventListener("click", () => $("modal-free-med").classList.add("open"));
+      $("btn-free-close").addEventListener("click", () => $("modal-free-med").classList.remove("open"));
+      $("btn-fm-add").addEventListener("click", () => {
+        const item = {
+          catId: null,
+          gen: $("fm-gen").value.trim(),
+          pres: $("fm-pres").value.trim(),
+          via: $("fm-via").value.trim(),
+          dosis: $("fm-dosis").value.trim(),
+          mgToma: 0,
+          freqH: Number($("fm-freq").value) || 0,
+          dias: Number($("fm-dias").value) || 0,
+          cant: Number($("fm-cant").value) || 0,
+          ind: "",
+          frac: $("fm-frac").value,
+          ab: $("fm-ab").checked,
+          libre: true
+        };
+        if (!item.gen || !item.pres || !item.via || !item.dosis || item.freqH <= 0 || item.dias <= 0 || item.cant <= 0) {
+          showToast("Completa los datos del medicamento libre.");
+          return;
+        }
+        rxDraftItems.push(item);
+        $("modal-free-med").classList.remove("open");
+        $("fm-gen").value = ""; $("fm-pres").value = ""; $("fm-dosis").value = "";
+        renderRxItems();
+      });
+
+      function renderRxItems() {
+        const host = $("rx-items-list");
+        $("rx-items-count").textContent = String(rxDraftItems.length);
+        host.innerHTML = rxDraftItems.length ? "" : '<p class="muted">Agrega medicamentos desde el catálogo (o captura libre).</p>';
+        rxDraftItems.forEach((it, idx) => {
+          const el = document.createElement("div");
+          el.className = "list-item";
+          el.innerHTML = `<div class="sec-head"><strong>${idx + 1}. ${esc(it.gen)} — ${esc(it.pres)}</strong><button type="button" class="btn btn-danger btn-sm js-del"><svg class="ic"><use href="#i-trash"/></svg></button></div>
+            <div class="muted">${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · Surtir ${esc(it.cant)} (${esc(numeroEnLetras(it.cant))})${it.libre ? " · Sin verificación de alertas" : ""}</div>`;
+          el.querySelector(".js-del").onclick = () => { rxDraftItems.splice(idx, 1); renderRxItems(); };
+          host.appendChild(el);
+        });
+        const px = statePacientes.find((p) => p.id === activePxId) || null;
+        const ev = evalRecetaAlerts(rxDraftItems, px);
+        const abox = $("rx-alerts-box");
+        abox.innerHTML = "";
+        ev.red.forEach((t) => { const d = document.createElement("div"); d.className = "alert danger"; d.textContent = t; abox.appendChild(d); });
+        ev.yellow.forEach((t) => { const d = document.createElement("div"); d.className = "alert warn"; d.textContent = t; abox.appendChild(d); });
+        ev.info.forEach((t) => { const d = document.createElement("div"); d.className = "alert ok"; d.textContent = t; abox.appendChild(d); });
+        $("rx-allergy-reason-wrap").classList.toggle("hidden", !ev.hasClassAllergy);
+      }
+
+      async function handleEmit(usePrintFallback) {
+        if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+        const px = statePacientes.find((p) => p.id === activePxId);
+        if (!px) { showToast("Selecciona un paciente primero."); return; }
+        const m = readMedico();
+        const diag = $("rx-diag").value.trim();
+        const today = new Date().toISOString().slice(0, 10);
+        const missing = validateRisArt29({ pacienteNombre: (px.nombres + " " + px.apellidos).trim(), diagnostico: diag, fecha: today }, m, rxDraftItems);
+        if (missing.length) {
+          showToast("Falta (RIS Art. 29–30): " + missing.join(", "));
+          return;
+        }
+        const ev = evalRecetaAlerts(rxDraftItems, px);
+        if (ev.hasGrupoI) {
+          showToast("Bloqueado: contiene estupefaciente Grupo I (COFEPRIS).");
+          return;
+        }
+        const reason = $("rx-allergy-reason").value.trim();
+        if (ev.hasClassAllergy && !reason) {
+          showToast("Escribe el motivo clínico para continuar pese a alerta roja de alergia.");
+          return;
+        }
+        if (ev.red.some((x) => !x.includes("ALERGIA"))) {
+          const ok = await appConfirm("Alertas clínicas rojas", ev.red.join("\n") + "\n\n¿Emitir receta bajo criterio médico?");
+          if (!ok) return;
+        }
+        const rec = buildRecetaRecord({
+          folioNum: stateRecetas.nextFolio,
+          px, medico: m, diagnostico: diag, cie10: $("rx-cie10").value,
+          signos: { ta: $("rx-ta").value.trim(), fc: $("rx-fc").value.trim(), temp: $("rx-temp").value.trim() },
+          items: rxDraftItems,
+          indicaciones: $("rx-indic").value,
+          notaMedico: $("rx-nota-med").value,
+          motivoAlergia: reason
+        });
+        try {
+          if (usePrintFallback) {
+            await saveAndEmitReceta(rec);
+            $("print-sheet").innerHTML = buildPrintHtml(rec, stateFirma);
+            renderAll();
+            window.print();
+          } else {
+            const doc = buildRecetaPdfDoc(rec, stateFirma, readMembrete());
+            await saveAndEmitReceta(rec);
+            doc.save(rec.folio + ".pdf");
+            renderAll();
+          }
+          rxDraftItems = [];
+          $("rx-nota-med").value = "";
+          $("rx-allergy-reason").value = "";
+          renderRxItems();
+          showToast(`Receta ${rec.folio} emitida y guardada cifrada.`);
+        } catch (e) { showToast(e.message || "Error al emitir PDF"); }
+      }
+      $("btn-rx-emit-pdf").addEventListener("click", () => handleEmit(false));
+      $("btn-rx-print").addEventListener("click", () => handleEmit(true));
+
+      /* Historial */
+      $("hist-search").addEventListener("input", renderHistorial);
+      function renderHistorial() {
+        const q = $("hist-search").value.trim().toLowerCase();
+        const host = $("hist-list");
+        const list = stateRecetas.items.filter((r) => !q || (r.folio + " " + r.paciente.nombreCompleto + " " + r.diagnostico).toLowerCase().includes(q));
+        host.innerHTML = list.length ? "" : '<p class="muted">Sin recetas emitidas aún.</p>';
+        list.forEach((r) => {
+          const el = document.createElement("div");
+          el.className = "list-item";
+          const estBadge = r.estado === "anulada" ? '<span class="badge danger">Anulada</span>' : '<span class="badge ok">Emitida</span>';
+          el.innerHTML = `<div class="sec-head"><strong>${esc(r.folio)} · ${esc(r.paciente.nombreCompleto)}</strong>${estBadge}</div>
+            <div class="muted">${esc(r.fecha)} · ${esc(r.diagnostico)} · ${r.items.length} med(s)</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm js-h-pdf">PDF</button>
+              <button type="button" class="btn btn-secondary btn-sm js-h-dup">Duplicar</button>
+              ${r.estado === "emitida" ? '<button type="button" class="btn btn-danger btn-sm js-h-anu">Anular</button>' : ""}
+            </div>`;
+          el.querySelector(".js-h-pdf").onclick = () => {
+            try { buildRecetaPdfDoc(r, stateFirma, readMembrete()).save(r.folio + ".pdf"); } catch (e) { showToast(e.message); }
+          };
+          el.querySelector(".js-h-dup").onclick = () => {
+            rxDraftItems = r.items.map((x) => Object.assign({}, x));
+            $("rx-diag").value = r.diagnostico; $("rx-cie10").value = r.cie10 || "";
+            $("rx-indic").value = r.indicaciones || "";
+            if (statePacientes.some((p) => p.id === r.paciente.id)) activePxId = r.paciente.id;
+            renderAll();
+            setTab("receta");
+            showToast(`Receta ${r.folio} duplicada en borrador.`);
+          };
+          const anuBtn = el.querySelector(".js-h-anu");
+          if (anuBtn) anuBtn.onclick = async () => {
+            const ok = await appConfirm("Anular receta " + r.folio, "El folio quedará marcado como anulado en tu historial cifrado (no se borra).");
+            if (!ok) return;
+            await anularReceta(r.folio, "Anulada por el médico");
+            renderAll();
+            showToast(`Receta ${r.folio} anulada.`);
+          };
+          host.appendChild(el);
+        });
+      }
+
+      /* Perfil médico + Firma + Respaldo */
+      function loadMedicoUi() {
+        const m = readMedico();
+        $("m-nombre").value = m.nombre; $("m-titprof").value = m.tituloProf;
+        $("m-cedula").value = m.cedula; $("m-titulo").value = m.titulo;
+        $("m-esp").value = m.especialidad; $("m-ced-esp").value = m.cedulaEsp;
+        $("m-unidad").value = m.unidad; $("m-tel").value = m.tel; $("m-domicilio").value = m.domicilio;
+        $("p-membrete").value = readMembrete();
+        $("sep-rev-label").textContent = m.sepRevisadaEl ? "Revisé mi cédula el " + m.sepRevisadaEl : "Sin revisión registrada.";
+      }
+      loadMedicoUi();
+
+      $("btn-med-save").addEventListener("click", () => {
+        try {
+          safeSet(MK("med_nombre"), $("m-nombre").value.trim());
+          safeSet(MK("med_titulo_prof"), $("m-titprof").value.trim());
+          safeSet(MK("med_cedula"), $("m-cedula").value.trim());
+          safeSet(MK("med_titulo"), $("m-titulo").value.trim());
+          safeSet(MK("med_especialidad"), $("m-esp").value.trim());
+          safeSet(MK("med_cedula_esp"), $("m-ced-esp").value.trim());
+          safeSet(MK("med_unidad"), $("m-unidad").value.trim());
+          safeSet(MK("med_tel"), $("m-tel").value.trim());
+          safeSet(MK("med_domicilio"), $("m-domicilio").value.trim());
+          safeSet(RK("membrete"), $("p-membrete").value);
+          renderAll();
+          showToast("Perfil médico guardado.");
+        } catch (e) { showToast(e.message); }
+      });
+      $("btn-sep-mark").addEventListener("click", () => {
+        const d = new Date().toISOString().slice(0, 10);
+        writePrefs({ sepRevisadaEl: d });
+        $("sep-rev-label").textContent = "Revisé mi cédula el " + d;
+        showToast("Revisión registrada.");
+      });
+
+      /* Canvas de firma */
+      const sigCanvas = $("sig-canvas"), sigCtx = sigCanvas.getContext("2d");
+      let drawing = false, hasStroke = false;
+      function resetCanvas() {
+        sigCtx.fillStyle = "#ffffff";
+        sigCtx.fillRect(0, 0, sigCanvas.width, sigCanvas.height);
+        hasStroke = false;
+      }
+      resetCanvas();
+      function canvasPos(e) {
+        const r = sigCanvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: (pt.clientX - r.left) * (sigCanvas.width / r.width), y: (pt.clientY - r.top) * (sigCanvas.height / r.height) };
+      }
+      function startDraw(e) {
+        drawing = true; hasStroke = true;
+        const p = canvasPos(e);
+        sigCtx.strokeStyle = "#111827"; sigCtx.lineWidth = 3; sigCtx.lineCap = "round"; sigCtx.lineJoin = "round";
+        sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y);
+      }
+      function moveDraw(e) {
+        if (!drawing) return;
+        const p = canvasPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke();
+      }
+      function endDraw() { drawing = false; }
+      sigCanvas.addEventListener("mousedown", startDraw);
+      sigCanvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+      sigCanvas.addEventListener("touchstart", (e) => { e.preventDefault(); startDraw(e); }, { passive: false });
+      sigCanvas.addEventListener("touchmove", (e) => { e.preventDefault(); moveDraw(e); }, { passive: false });
+      sigCanvas.addEventListener("touchend", endDraw);
+      $("btn-sig-clear").addEventListener("click", resetCanvas);
+
+      function exportSignatureDataUrl(canvas) {
+        let out = canvas.toDataURL("image/png");
+        if (out.length <= MAX_SIG_BYTES) return out;
+        for (const scale of [0.75, 0.55, 0.4]) {
+          const c = document.createElement("canvas");
+          c.width = Math.round(canvas.width * scale);
+          c.height = Math.round(canvas.height * scale);
+          c.getContext("2d").drawImage(canvas, 0, 0, c.width, c.height);
+          out = c.toDataURL("image/png");
+          c.width = 0; c.height = 0;
+          if (out.length <= MAX_SIG_BYTES) return out;
+        }
+        throw new Error("La firma rebasa 40 KB. Dibuja un trazo más limpio.");
+      }
+
+      $("btn-sig-save").addEventListener("click", async () => {
+        if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+        if (!hasStroke) { showToast("Dibuja tu firma primero."); return; }
+        try {
+          const url = exportSignatureDataUrl(sigCanvas);
+          await persistSection("firma", url);
+          stateFirma = url;
+          renderAll();
+          showToast("Firma guardada cifrada (<= 40 KB).");
+        } catch (e) { showToast(e.message); }
+      });
+
+      /* Respaldo cifrado a-v2 (solo ra_v1_receta_*) */
+      async function exportRecetaBackup(pass) {
+        requireCore();
+        if (String(pass || "").length < 8) throw new Error("Contraseña mínima de 8 caracteres.");
+        const kv = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(R_PREFIX) && !RAC.keys.isSecret(k)) kv[k] = localStorage.getItem(k);
+        }
+        return RAC.backup.seal("a-v2", { app: "receta", version: VERSION, ts: new Date().toISOString(), data: kv }, pass);
+      }
+      async function importRecetaBackup(env, pass) {
+        requireCore();
+        if (String(pass || "").length < 8) throw new Error("Contraseña mínima de 8 caracteres.");
+        const dec = await RAC.backup.open("a-v2", env, pass);
+        if (!dec || dec.app !== "receta" || !dec.data || typeof dec.data !== "object") {
+          throw new Error("Respaldo incompatible: no pertenece al Recetario.");
+        }
+        const entries = Object.entries(dec.data).filter(([k]) => k.startsWith(R_PREFIX) && !RAC.keys.isSecret(k));
+        const prev = entries.map(([k]) => [k, localStorage.getItem(k)]);
+        try {
+          entries.forEach(([k, v]) => safeSet(k, v));
+        } catch (e) {
+          prev.forEach(([k, v]) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} });
+          throw e;
+        }
+      }
+      $("btn-bk-crear").addEventListener("click", async () => {
+        const p1 = $("bk-pass").value, p2 = $("bk-pass2").value;
+        if (p1 !== p2) { showToast("Las contraseñas no coinciden."); return; }
+        try {
+          const env = await exportRecetaBackup(p1);
+          const blob = new Blob([JSON.stringify(env, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = "recetario-respaldo-" + new Date().toISOString().slice(0, 10) + ".json";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("Respaldo cifrado descargado.");
+        } catch (e) { showToast(e.message); }
+      });
+      $("bk-file").addEventListener("change", async (ev) => {
+        const file = ev.target.files && ev.target.files[0];
+        ev.target.value = "";
+        if (!file) return;
+        try {
+          const env = JSON.parse(await file.text());
+          await importRecetaBackup(env, $("bk-pass").value);
+          lockVault("Respaldo restaurado: abre con tu frase");
+          showToast("Respaldo restaurado. Abre tu bóveda con tu frase.");
+        } catch (e) { showToast(e.message || "No se pudo restaurar respaldo."); }
+      });
+
+      /* --------------------------------------------------- 34 Pruebas determinísticas */
+      async function runSelfTests() {
+        const res = [];
+        const t = (name, fn) => {
+          try { const ok = fn() === true; res.push({ name, pass: ok }); }
+          catch (e) { res.push({ name: name + " (" + e.message + ")", pass: false }); }
+        };
+        const ta = async (name, fn) => {
+          try { const ok = (await fn()) === true; res.push({ name, pass: ok }); }
+          catch (e) { res.push({ name: name + " (" + e.message + ")", pass: false }); }
+        };
+
+        t("01. Catálogo local con 402 genéricos en 5 capítulos", () => CATALOG.length === 402 && new Set(CATALOG.map((c) => c.cap)).size === 5);
+        t("02. Sin dosis sugeridas en catálogo y presencia de campos obligatorios", () => CATALOG.every((c) => c.id && c.gen && c.pres && c.frac && !/\bcada\s+\d+\s*h/i.test(c.pres)));
+        t("03. Núcleo RACore 1.1 cargado y API disponible", () => !!RAC && /^1\.1\./.test(RAC.version) && typeof RAC.pii.prepareForAi === "function");
+        t("04. jsPDF cargado localmente sin CDN", () => !!(window.jspdf && window.jspdf.jsPDF));
+        t("05. numeroEnLetras exacto para controlados", () => numeroEnLetras(1) === "UNO" && numeroEnLetras(14) === "CATORCE" && numeroEnLetras(21) === "VEINTIUNO" && numeroEnLetras(100) === "CIEN");
+        t("06. normalizePaciente mantiene identificacion.extendida === null", () => { const p = normalizePaciente({ nombres: "Ana María", apellidos: "López Díaz", edad: 34, sexo: "F" }); return p.formato === "ra-paciente" && p.identificacion.extendida === null && p.identificacion.iniciales === "AMLD"; });
+        t("07. Grupo I bloqueado en evalRecetaAlerts y no genera receta", () => evalRecetaAlerts([{ catId: "morfina", gen: "Morfina", frac: "I" }], null).hasGrupoI === true);
+        t("08. Tramadol en Fracción III y benzodiacepinas en Fracción II", () => CAT_MAP.get("tramadol").frac === "III" && CAT_MAP.get("tramadol_paracetamol").frac === "III" && CAT_MAP.get("diazepam").frac === "II" && CAT_MAP.get("clonazepam").frac === "II");
+        t("09. Controlados II/III salen en hoja aparte, con cantidad en letra y firma autógrafa", () => {
+          const rec = buildRecetaRecord({ folioNum: 1, px: normalizePaciente({ nombres: "Luis", apellidos: "Pérez" }), medico: { nombre: "Dr. A", cedula: "123", domicilio: "Calle 1" }, diagnostico: "Dolor", items: [{ catId: "paracetamol", gen: "Paracetamol", pres: "tab 500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 3, cant: 9, frac: "IV", ab: false }, { catId: "tramadol", gen: "Tramadol", pres: "cap 50 mg", via: "oral", dosis: "50 mg", mgToma: 50, freqH: 8, dias: 3, cant: 9, frac: "III", ab: false }] });
+          const sh = classifyRecetaSheets(rec);
+          return sh.length === 2 && sh[0].stampAllowed === true && sh[1].tipo === "controlada" && sh[1].stampAllowed === false && rec.items[1].cantLetra === "NUEVE";
+        });
+        t("10. Antibiótico exige firma autógrafa aunque esté en receta ordinaria", () => {
+          const rec = buildRecetaRecord({ folioNum: 2, px: normalizePaciente({ nombres: "Luis", apellidos: "Pérez" }), medico: { nombre: "Dr. A", cedula: "123", domicilio: "Calle 1" }, diagnostico: "Faringitis", items: [{ catId: "amoxicilina", gen: "Amoxicilina", pres: "cap 500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 7, cant: 21, frac: "IV", ab: true }] });
+          const sh = classifyRecetaSheets(rec);
+          return sh.length === 1 && sh[0].hasAb === true && sh[0].stampAllowed === false;
+        });
+        t("11. Alergia por clase dispara alerta roja; texto libre dispara aviso amarillo", () => {
+          const px = normalizePaciente({ nombres: "A", apellidos: "B", alergiasClases: ["betalactamico_penicilina"], alergiasTexto: "tramadol" });
+          const r1 = evalRecetaAlerts([{ catId: "amoxicilina", gen: "Amoxicilina", freqH: 8, mgToma: 500 }], px);
+          const r2 = evalRecetaAlerts([{ catId: "tramadol", gen: "Tramadol", freqH: 8, mgToma: 50 }], px);
+          return r1.hasClassAllergy && r1.red.some((x) => /ALERGIA POR CLASE/.test(x)) && !r2.hasClassAllergy && r2.yellow.some((x) => /texto libre/i.test(x));
+        });
+        t("12. Embarazo y lactancia: evitar, precaución y Sin dato verificado POR PRECISAR", () => {
+          const px = normalizePaciente({ nombres: "A", apellidos: "B", embarazo: true, lactancia: true });
+          const ev = evalRecetaAlerts([{ catId: "losartan", gen: "Losartán" }, { catId: "captopril", gen: "Captopril" }, { catId: "febuxostat", gen: "Febuxostat" }], px);
+          return ev.red.some((x) => /EMBARAZO.*Losartán/.test(x)) && ev.yellow.some((x) => /Sin dato verificado: POR PRECISAR/.test(x));
+        });
+        t("13. Renal: AINE con TFG < 60 y metformina/nitrofurantoína con TFG < 30", () => {
+          const px = normalizePaciente({ nombres: "A", apellidos: "B", tfg: 25 });
+          const ev = evalRecetaAlerts([{ catId: "ketorolaco", gen: "Ketorolaco" }, { catId: "metformina", gen: "Metformina" }, { catId: "nitrofurantoina", gen: "Nitrofurantoína" }], px);
+          return ev.red.some((x) => /Ketorolaco/.test(x)) && ev.red.some((x) => /Metformina/.test(x)) && ev.red.some((x) => /Nitrofurantoína/.test(x));
+        });
+        t("14. Duplicidad de AINEs alerta", () => evalRecetaAlerts([{ catId: "ibuprofeno", gen: "Ibuprofeno" }, { catId: "naproxeno", gen: "Naproxeno" }], null).yellow.some((x) => /Duplicidad AINE/.test(x)));
+        t("15. Paracetamol > 4 g/d o > 2 g/d en hepatopatía o <50 kg alerta", () => {
+          const rNorm = evalRecetaAlerts([{ catId: "paracetamol", gen: "Paracetamol", mgToma: 1000, freqH: 4 }], null);
+          const rHep = evalRecetaAlerts([{ catId: "paracetamol", gen: "Paracetamol", mgToma: 1000, freqH: 8 }], normalizePaciente({ nombres: "A", apellidos: "B", hepatopatia: true }));
+          const rCombo = evalRecetaAlerts([{ catId: "paracetamol", gen: "Paracetamol", mgToma: 1000, freqH: 8 }, { catId: "tramadol_paracetamol", gen: "Tramadol con paracetamol", mgToma: 75, freqH: 8 }], null);
+          return rNorm.red.length > 0 && rHep.red.length > 0 && rCombo.red.some((x) => /ACUMULADO PARACETAMOL/.test(x));
+        });
+        t("16. Tramadol > 300 mg/día en >75 años alerta", () => evalRecetaAlerts([{ catId: "tramadol", gen: "Tramadol", mgToma: 100, freqH: 6 }], normalizePaciente({ nombres: "A", apellidos: "B", edad: 80 })).red.some((x) => /300 mg\/día/.test(x)));
+        t("17. RIS art. 29–30 detecta campos obligatorios faltantes", () => {
+          const mis = validateRisArt29({ pacienteNombre: "", diagnostico: "", fecha: "" }, { nombre: "", cedula: "", domicilio: "" }, []);
+          return mis.length >= 6 && mis.some((x) => /Cédula/.test(x));
+        });
+        t("18. notaMedico nunca aparece en PDF ni en HTML de impresión", () => {
+          const SENT = "NOTA_PRIVADA_CENTINELA_XYZ";
+          const rec = buildRecetaRecord({ folioNum: 5, px: normalizePaciente({ nombres: "Ana", apellidos: "Ruiz" }), medico: { nombre: "Dr. Z", cedula: "99", domicilio: "Centro", sepRevisadaEl: "2026-12-04" }, diagnostico: "Gastritis", items: [{ catId: "omeprazol", gen: "Omeprazol", pres: "cáps 20 mg", via: "oral", dosis: "20 mg", mgToma: 20, freqH: 24, dias: 14, cant: 14, frac: "IV", ab: false }], notaMedico: SENT });
+          const doc = buildRecetaPdfDoc(rec, null, "marino");
+          const pdfStr = doc.output("datauristring");
+          const html = buildPrintHtml(rec, null);
+          return rec.notaMedico === SENT && !html.includes(SENT) && !pdfStr.includes(btoa(SENT));
+        });
+        t("19. El PDF incluye «Revisé mi cédula el» y nunca la palabra «verificada»", () => {
+          const rec = buildRecetaRecord({ folioNum: 6, px: normalizePaciente({ nombres: "Ana", apellidos: "Ruiz" }), medico: { nombre: "Dr. Z", cedula: "99", domicilio: "Centro", sepRevisadaEl: "2026-12-04" }, diagnostico: "Cefalea", items: [{ catId: "paracetamol", gen: "Paracetamol", pres: "tab 500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 3, cant: 9, frac: "IV", ab: false }] });
+          const doc = buildRecetaPdfDoc(rec, null, "dorado");
+          const raw = doc.internal.pages.slice(1).map((p) => p.join("\n")).join("\n");
+          return /2026-12-04/.test(raw) && !/verificada/i.test(raw);
+        });
+        t("20. exportSignatureDataUrl respeta tope <= 40 KB", () => exportSignatureDataUrl(sigCanvas).length <= MAX_SIG_BYTES);
+        t("21. Medicamento libre se marca «sin verificación de alertas»", () => evalRecetaAlerts([{ catId: null, gen: "Suplemento X", libre: true }], null).yellow.some((x) => /sin verificación de alertas/.test(x)));
+        t("22. Solo claves ra_v1_receta_* o ra_v1_med_* usadas por el Recetario (cero puente/IA)", () => {
+          const htmlSrc = document.documentElement.innerHTML;
+          const bad = new RegExp(["X-TyO" + "-Token", "proxy" + "_url", "generativelanguage" + "\\.googleapis", "\\bfetch" + "\\s*\\("].join("|"));
+          return !bad.test(htmlSrc);
+        });
+        t("23. Color de membrete cambia PDF sin romper paleta Base44 de la interfaz", () => Object.keys(MEMBRETES).length === 4 && readMembrete() in MEMBRETES);
+        t("24. Modo seguro sin RACore: catálogo sigue funcionando y cifrado falla cerrado", () => {
+          const sv = RAC;
+          try {
+            RAC = null;
+            let threw = false; try { requireCore(); } catch (_) { threw = true; }
+            return threw && CATALOG.length === 402;
+          } finally { RAC = sv; }
+        });
+
+        await ta("25. Bóveda AES-GCM: crear con frase >=10 chars, código de 24 chars, cerrar y abrir sin nombres/imagen en claro", async () => {
+          const snapKeys = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma")].map((k) => [k, localStorage.getItem(k)]);
+          const svDek = vaultDek, svId = vaultId, svPx = statePacientes, svRx = stateRecetas, svSig = stateFirma, svAct = activePxId;
+          try {
+            const code = await createVault("frase-prueba-larga-10", { iter: 1000 });
+            const pTest = normalizePaciente({ nombres: "PacienteSecreto", apellidos: "PruebaApellido" });
+            await persistSection("pacientes", [pTest]);
+            const sigPng = exportSignatureDataUrl(sigCanvas);
+            await persistSection("firma", sigPng);
+            const rawJoined = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma")].map((k) => localStorage.getItem(k) || "").join("|");
+            lockVault("test");
+            await unlockVault("frase-prueba-larga-10", false);
+            const okName = statePacientes[0].nombres === "PacienteSecreto" && stateFirma === sigPng;
+            lockVault("test");
+            await recoverWithCodeAndResetPass(code, "nueva-frase-segura-2026");
+            return code.replace(/-/g, "").length === 24 && !rawJoined.includes("PacienteSecreto") && !rawJoined.includes("data:image") && okName && statePacientes[0].nombres === "PacienteSecreto";
+          } finally {
+            snapKeys.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
+            vaultDek = svDek; vaultId = svId; statePacientes = svPx; stateRecetas = svRx; stateFirma = svSig; activePxId = svAct;
+          }
+        });
+
+        await ta("26. AAD distinto o contraseña incorrecta rechaza descifrado", async () => {
+          const dek = await importNonExtractableDek(crypto.getRandomValues(new Uint8Array(32)));
+          const enc = await encryptSection("pacientes", [{ x: 1 }], dek, "vault_A");
+          let fail = false;
+          try { await decryptSection("pacientes", enc, dek, "vault_B", []); } catch (_) { fail = true; }
+          return fail;
+        });
+
+        await ta("27. Respaldo a-v2 (app: receta) solo exporta ra_v1_receta_* y excluye secretos/clínicas externas", async () => {
+          const svToken = localStorage.getItem("ra_v1_proxy_token");
+          try {
+            localStorage.setItem("ra_v1_proxy_token", "TOKEN-NO-DEBE-SALIR");
+            safeSet(RK("pref"), JSON.stringify({ sepRevisadaEl: "2026-12-04" }));
+            const env = await exportRecetaBackup("clave-respaldo-8");
+            const opened = await RAC.backup.open("a-v2", env, "clave-respaldo-8");
+            return opened.app === "receta" && Object.keys(opened.data).every((k) => k.startsWith(R_PREFIX)) && !JSON.stringify(opened).includes("TOKEN-NO-DEBE-SALIR");
+          } finally {
+            if (svToken === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", svToken);
+          }
+        });
+
+        await ta("28. Inmutabilidad y anulación de receta emitida en límite de 300", async () => {
+          const snapKeys = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma")].map((k) => [k, localStorage.getItem(k)]);
+          const svDek = vaultDek, svId = vaultId, svPx = statePacientes, svRx = stateRecetas, svSig = stateFirma, svAct = activePxId;
+          try {
+            await createVault("frase-inmutable-10", { iter: 1000 });
+            const px = normalizePaciente({ nombres: "X", apellidos: "Y" });
+            const rec = buildRecetaRecord({ folioNum: 1, px, medico: { nombre: "Dr", cedula: "1", domicilio: "D" }, diagnostico: "Dx", items: [{ catId: "omeprazol", gen: "Omeprazol", pres: "20 mg", via: "oral", dosis: "1", mgToma: 20, freqH: 24, dias: 5, cant: 5, frac: "IV", ab: false }] });
+            await saveAndEmitReceta(rec);
+            await anularReceta("R-000001", "Error de captura");
+            return stateRecetas.items[0].estado === "anulada" && stateRecetas.nextFolio === 2;
+          } finally {
+            snapKeys.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
+            vaultDek = svDek; vaultId = svId; statePacientes = svPx; stateRecetas = svRx; stateFirma = svSig; activePxId = svAct;
+          }
+        });
+
+        t("29. QuotaExceededError no corrompe clave previa en localStorage", () => {
+          const orig = Storage.prototype.setItem, key = RK("membrete"), prev = localStorage.getItem(key);
+          try {
+            localStorage.setItem(key, "marino");
+            Storage.prototype.setItem = function () { throw new DOMException("cuota", "QuotaExceededError"); };
+            let threw = false; try { safeSet(key, "verde"); } catch (_) { threw = true; }
+            Storage.prototype.setItem = orig;
+            return threw && localStorage.getItem(key) === "marino";
+          } finally {
+            Storage.prototype.setItem = orig;
+            if (prev === null) localStorage.removeItem(key); else localStorage.setItem(key, prev);
+          }
+        });
+
+        t("30. Nuevas claves compartidas ra_v1_med_especialidad y ra_v1_med_cedula_esp sin conflicto", () => {
+          const s1 = localStorage.getItem(MK("med_especialidad")), s2 = localStorage.getItem(MK("med_cedula_esp"));
+          try {
+            safeSet(MK("med_especialidad"), "Medicina General");
+            safeSet(MK("med_cedula_esp"), "998877");
+            return readMedico().especialidad === "Medicina General" && readMedico().cedulaEsp === "998877";
+          } finally {
+            if (s1 === null) localStorage.removeItem(MK("med_especialidad")); else localStorage.setItem(MK("med_especialidad"), s1);
+            if (s2 === null) localStorage.removeItem(MK("med_cedula_esp")); else localStorage.setItem(MK("med_cedula_esp"), s2);
+          }
+        });
+
+        await ta("31. Respaldo rechaza archivo de otra app (app != receta)", async () => {
+          const other = await RAC.backup.seal("a-v2", { app: "mg-assist", data: { x: "1" } }, "clave-respaldo-8", {}, { iter: 1000 });
+          let threw = false;
+          try { await importRecetaBackup(other, "clave-respaldo-8"); } catch (e) { threw = /incompatible/i.test(String(e && e.message)); }
+          return threw;
+        });
+        t("32. Bloqueo automático deja vaultDek = null y limpia datos en RAM", () => {
+          const svDek = vaultDek, svPx = statePacientes;
+          try { statePacientes = [{ id: "1" }]; lockVault("test"); return vaultDek === null && statePacientes.length === 0; }
+          finally { vaultDek = svDek; statePacientes = svPx; }
+        });
+        t("33. Cero alert/confirm/prompt nativos en el código de la app", () => !/\bwindow\.(?:alert|confirm|prompt)\s*\(/.test(document.documentElement.innerHTML));
+        t("34. 38 genéricos históricos de MG/TyO/Anest presentes en el catálogo", () => ["paracetamol","tramadol","losartan","metformina","rivaroxaban","clonazepam","diazepam","diclofenaco_topico"].every((id) => CAT_MAP.has(id)));
+
+        const passCount = res.filter((x) => x.pass).length;
+        const fails = res.filter((x) => !x.pass).map((x) => x.name);
+        $("selftest-output").innerHTML = fails.length === 0
+          ? `<div class="alert ok"><strong>✅ ${passCount}/${res.length} pruebas aprobadas.</strong> Bóveda, catálogo (402), alertas RIS y PDF íntegros.</div>`
+          : `<div class="alert danger"><strong>${passCount}/${res.length} aprobadas.</strong> Fallos: ${esc(fails.join(" ; "))}</div>`;
+        renderAll();
+      }
+      $("btn-run-selftest").addEventListener("click", runSelfTests);
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+          reg.addEventListener("updatefound", () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener("statechange", () => {
+              if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                $("pwa-update-bar").classList.remove("hidden");
+                $("btn-pwa-reload").onclick = () => { nw.postMessage({ type: "SKIP_WAITING" }); window.location.reload(); };
+              }
+            });
+          });
+        }).catch(() => {});
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

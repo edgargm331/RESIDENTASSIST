@@ -1,4 +1,4 @@
-// Resident Assist v0.6: Hub + 14 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
+// Resident Assist v0.7: Hub + 15 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
 const { launch } = require('./_pw.cjs');
 const BASE = process.env.BASE || 'http://localhost:8111', PUENTE = process.env.PUENTE || 'http://localhost:8788', TOKEN = 'token-ra-prueba-0123456789';
 let pass = 0, fail = 0;
@@ -12,8 +12,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.6 con 14 activas', info.live === '14' && /v0\.6/.test(info.ver), info.live + ' ' + info.ver);
-  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'tyo']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
+  ok('Hub v0.7 con 15 activas', info.live === '15' && /v0\.7/.test(info.ver), info.live + ' ' + info.ver);
+  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'receta', 'tyo']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
   await hub.fill('#g-med-nombre', 'Dr. Prueba Hub'); await hub.fill('#g-med-cedula', '7654321'); await hub.click('#btn-save-med');
@@ -121,7 +121,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.6', 'mg-assist-v1.5.4', 'urg-assist-v1.3', 'geri-assist-v1.3', 'anest-assist-v1.4', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.7', 'mg-assist-v1.5.4', 'urg-assist-v1.3', 'geri-assist-v1.3', 'anest-assist-v1.4', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
@@ -259,6 +259,52 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await pSw.close();
   }
   await ctxSwFail.close();
+
+  // Recetario v1.0: abre, lee perfil compartido, bóveda cifrada sin claro, 0 llamadas al puente, caché y offline
+  const callsBeforeReceta = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).length;
+  const recPage = await page('/apps/receta/');
+  await recPage.waitForTimeout(500);
+  const recMeta = await recPage.evaluate(() => ({ title: document.title, catLen: window.RECETA_CATALOGO && window.RECETA_CATALOGO.length, nom: document.getElementById('m-nombre').value, ced: document.getElementById('m-cedula').value }));
+  ok('Recetario v1.0 abre con 402 genéricos y lee perfil del Hub', /Recetario/.test(recMeta.title) && recMeta.catLen === 402 && recMeta.nom === 'Dr. Prueba Hub' && recMeta.ced === '1112223', JSON.stringify(recMeta));
+  await recPage.fill('#v-create-pass', 'frase-e2e-segura-10');
+  await recPage.fill('#v-create-pass2', 'frase-e2e-segura-10');
+  await recPage.click('#btn-vault-create');
+  await recPage.waitForSelector('#modal-recovery.open', { timeout: 8000 });
+  const recCode = await recPage.textContent('#rec-code-display');
+  await recPage.click('#btn-rec-ack');
+  ok('Recetario crea bóveda cifrada y muestra código de recuperación de 24 chars', (recCode || '').replace(/-/g, '').trim().length === 24, recCode);
+  await recPage.click('#btn-go-pacientes');
+  await recPage.fill('#px-nombres', 'Juanita');
+  await recPage.fill('#px-apellidos', 'SecretaPrueba');
+  await recPage.click('#btn-px-save');
+  await recPage.waitForTimeout(500);
+  await recPage.click('[data-tab="perfil"]');
+  await recPage.evaluate(() => { const c = document.getElementById('sig-canvas'); const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(20, 20, 120, 40); });
+  await recPage.evaluate(() => { const c = document.getElementById('sig-canvas'); c.dispatchEvent(new MouseEvent('mousedown', { clientX: 30, clientY: 30, bubbles: true })); c.dispatchEvent(new MouseEvent('mouseup', { bubbles: true })); });
+  await recPage.click('#btn-sig-save');
+  await recPage.waitForTimeout(500);
+  const recLs = await ls(recPage);
+  const recKeysOk = Object.keys(recLs).filter((k) => k.startsWith('ra_v1_receta_')).length >= 4;
+  const recNoClear = !Object.entries(recLs).some(([k, v]) => typeof v === 'string' && (/Juanita|SecretaPrueba/i.test(v) || (k.startsWith('ra_v1_receta_') && v.includes('data:image'))));
+  ok('Recetario no guarda nombres ni data:image en claro en localStorage', recKeysOk && recNoClear);
+  const callsAfterReceta = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).length;
+  ok('Recetario no llama al puente IA', callsAfterReceta === callsBeforeReceta);
+  await recPage.reload(); await recPage.waitForTimeout(800);
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.0')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Recetario: caché receta-assist-v1.0 contiene ra-core-1.1, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
+  await ctx.setOffline(true);
+  let recOff = 'sin datos';
+  try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
+  await ctx.setOffline(false);
+  ok('Recetario sin red: recarga con RACore 1.1, 402 genéricos y jsPDF', /^object 1\.1\..* 402 true$/.test(recOff), recOff);
+  const ctxRecSw = await b.newContext({ viewport: { width: 390, height: 844 } });
+  await ctxRecSw.route('**/core/**', (q) => q.abort());
+  const pRecSw = await ctxRecSw.newPage();
+  await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.0'); } catch (_) { return false; } });
+  ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
+  await ctxRecSw.close();
+
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
   console.log(`\nResumen: ${pass} bien · ${fail} con falla`);
   await b.close();

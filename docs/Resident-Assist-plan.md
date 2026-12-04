@@ -4,7 +4,7 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.6, 14 especialidades activas |
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.7, 15 especialidades activas |
 | MG | `residentassist.app/apps/mg/` | v1.5.4 (57 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.5 (45 pruebas, núcleo RACore 1.0 y modo seguro offline) |
 | MI | `residentassist.app/apps/mi/` | v1.5 (47 pruebas, núcleo RACore 1.0 y modo seguro offline) |
@@ -17,6 +17,7 @@
 | ORL | `apps/orl/` | v1.1 (63 pruebas, núcleo RACore 1.0 y modo seguro offline), derivada de MG |
 | Oftalmo | `apps/oftalmo/` | v1.1 (61 pruebas, núcleo RACore 1.0 y modo seguro offline), derivada de MG |
 | Radio | `apps/radio/` | v1.1 (49 pruebas, núcleo RACore 1.0 y modo seguro offline), derivada de MG |
+| Recetario | `apps/receta/` | v1.0 (34 pruebas, núcleo RACore 1.1, bóveda cifrada por frase, firma cifrada, 402 genéricos y PDF local; sin IA) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
 | Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare** |
@@ -94,8 +95,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
     - Radio: solicitud e indicación del estudio.
     - Urg: triaje.
 12. **Recetario independiente (`apps/receta/`, plan en `docs/PLAN-RECETARIO.md`):**
-    - Decisiones de arquitectura y operación aprobadas el 3 dic 2026 (bóveda cifrada con frase, firma dibujada cifrada solo en ordinarias, código de recuperación de 24 caracteres, sin IA).
-    - **Fase 0 (catálogo):** redactada en `docs/recetario-catalogo/` (402 genéricos en 5 capítulos sin dosis sugeridas, con base en CNIS + MG/TyO/Anest y pruebas en `pruebas/recetario-catalogo.test.cjs`). **Pendiente aprobación escrita del médico** (y puntos `POR PRECISAR`) para construir `apps/receta/catalogo.js` y `v1.0`.
+    - ~~**Fase 0 y v1.0**~~ hechas (4 dic 2026): `apps/receta/` v1.0 con bóveda cifrada AES-GCM por frase + código de recuperación de 24 caracteres, firma dibujada cifrada (solo ordinarias; controlados II/III y antibióticos con firma autógrafa), 402 genéricos en `catalogo.js`, alertas RIS art. 29–30/COFEPRIS, PDF `jsPDF`, 34 pruebas y Hub v0.7. Pendiente v1.1 (logo, sello y marca de agua) y afinar los puntos `POR PRECISAR` del catálogo en consulta.
 9. **Idea en refinamiento: tipografía clásica (diseño del médico en Google Stitch, 3 dic 2026).** El proyecto «Resident Assist Base44» en Stitch del médico propone:
    - Crimson Pro (serifa editorial) en títulos y encabezados, y Commissioner en texto y controles, sobre la paleta negra y dorada Base44.
    - Pantallas ya diseñadas: Hub v0.6 y Perfil del Médico, cada una en móvil y en escritorio.

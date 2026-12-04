@@ -80,8 +80,8 @@ Está inspirado en una app comercial de recetas que usa el médico.
 - **Autodiagnóstico:** 30 pruebas o más.
 
 ## Fases
-- **Fase 0:** **redactada y verificada** (402 genéricos en 5 capítulos en `docs/recetario-catalogo/` + `pruebas/recetario-catalogo.test.cjs`, pendiente de aprobación escrita del médico de los puntos `POR PRECISAR`). Al aprobarse, se genera `apps/receta/catalogo.js`, precacheado.
-- **v1.0:** la app, más el Hub v0.7 y e2e.
+- **Fase 0:** ~~hecha~~ (402 genéricos en 5 capítulos en `docs/recetario-catalogo/` + `pruebas/recetario-catalogo.test.cjs` + `apps/receta/catalogo.js`, aprobado el 4 dic 2026).
+- **v1.0:** ~~hecha~~ (`apps/receta/`: bóveda cifrada por frase + código de recuperación 24 chars, firma cifrada <= 40 KB, 402 genéricos, alertas RIS/COFEPRIS/alergias/TFG/embarazo/lactancia, PDF `jsPDF`, respaldo `a-v2`, 34 pruebas, Hub v0.7 y `e2e_ra.cjs`).
 - **v1.1:** logo, sello y marca de agua.
 - **v1.2:** estudios y referencia.
 - **v1.3:** agenda.

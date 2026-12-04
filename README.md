@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.6
+# Resident Assist (`residentassist.app`) — v0.7
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -24,6 +24,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── orl/   ORL Assist v1.1   (63 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.1 (61 pruebas)
     ├── radio/ Radio Assist v1.1 (49 pruebas)
+    ├── receta/ Recetario v1.0   (34 pruebas, bóveda cifrada, 402 genéricos, PDF offline, sin IA)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```
 
