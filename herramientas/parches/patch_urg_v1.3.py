@@ -316,7 +316,8 @@ s.rep("/* Urg Assist v1.0 — Service Worker 100% Offline (residentassist.app/ap
       "/* Urg Assist v1.3 — Service Worker 100% Offline (residentassist.app/apps/urg/)")
 s.rep('const CACHE_NAME = "urg-assist-v1.2";', 'const CACHE_NAME = "urg-assist-v1.3";')
 s.rep('const CORE_ASSETS = ["./", "./index.html"];', 'const CORE_ASSETS = ["./", "./index.html", "../../core/ra-core-1.0.js"];')
-s.rep("""      for (const asset of CORE_ASSETS) {
+s.rep("""    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const asset of CORE_ASSETS) {
         try {
           const resp = await fetch(asset, { cache: "no-cache" });
           if (isCacheable(asset, resp, true)) {
@@ -325,14 +326,26 @@ s.rep("""      for (const asset of CORE_ASSETS) {
         } catch (err) {
           /* En despliegue donde ./ redirige a ./index.html o viceversa, continúa con el otro */
         }
-      }""", """      let anyPageOk = false;
+      }
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map(async (asset) => {
+          const resp = await fetch(asset, { cache: "no-cache" });
+          if (isCacheable(asset, resp, false)) {
+            await cache.put(asset, resp);
+          }
+        })
+      );
+      await self.skipWaiting();
+    })""", """    (async () => {
+      const coreEntries = [];
+      let anyPageOk = false;
       for (const asset of CORE_ASSETS) {
         const isHtml = asset.endsWith("/") || asset.endsWith(".html");
         if (isHtml) {
           try {
             const resp = await fetch(asset, { cache: "no-cache" });
             if (isCacheable(asset, resp, true)) {
-              await cache.put(asset, resp);
+              coreEntries.push([asset, resp]);
               anyPageOk = true;
             }
           } catch (err) {
@@ -343,12 +356,26 @@ s.rep("""      for (const asset of CORE_ASSETS) {
           if (!isCacheable(asset, resp, false)) {
             throw new Error("Falta activo esencial del núcleo: se conserva la versión guardada.");
           }
-          await cache.put(asset, resp);
+          coreEntries.push([asset, resp]);
         }
       }
       if (!anyPageOk) {
         throw new Error("La página principal no es HTML válido.");
-      }""")
+      }
+      const cache = await caches.open(CACHE_NAME);
+      for (const [asset, resp] of coreEntries) {
+        await cache.put(asset, resp);
+      }
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map(async (asset) => {
+          const resp = await fetch(asset, { cache: "no-cache" });
+          if (isCacheable(asset, resp, false)) {
+            await cache.put(asset, resp);
+          }
+        })
+      );
+      await self.skipWaiting();
+    })()""")
 s.save()
 
 # ---------------------------------------------------------------- Hub, Docs y e2e_ra.cjs

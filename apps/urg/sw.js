@@ -51,7 +51,8 @@ function isCacheable(urlLike, resp, isPage) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
+    (async () => {
+      const coreEntries = [];
       let anyPageOk = false;
       for (const asset of CORE_ASSETS) {
         const isHtml = asset.endsWith("/") || asset.endsWith(".html");
@@ -59,7 +60,7 @@ self.addEventListener("install", (event) => {
           try {
             const resp = await fetch(asset, { cache: "no-cache" });
             if (isCacheable(asset, resp, true)) {
-              await cache.put(asset, resp);
+              coreEntries.push([asset, resp]);
               anyPageOk = true;
             }
           } catch (err) {
@@ -70,11 +71,15 @@ self.addEventListener("install", (event) => {
           if (!isCacheable(asset, resp, false)) {
             throw new Error("Falta activo esencial del núcleo: se conserva la versión guardada.");
           }
-          await cache.put(asset, resp);
+          coreEntries.push([asset, resp]);
         }
       }
       if (!anyPageOk) {
         throw new Error("La página principal no es HTML válido.");
+      }
+      const cache = await caches.open(CACHE_NAME);
+      for (const [asset, resp] of coreEntries) {
+        await cache.put(asset, resp);
       }
       await Promise.allSettled(
         OPTIONAL_ASSETS.map(async (asset) => {
@@ -85,7 +90,7 @@ self.addEventListener("install", (event) => {
         })
       );
       await self.skipWaiting();
-    })
+    })()
   );
 });
 

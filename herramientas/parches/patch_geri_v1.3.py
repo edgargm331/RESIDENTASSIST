@@ -342,14 +342,47 @@ s = Doc("apps/geri/sw.js")
 s.rep("Geri Assist v1.2 (apps/geri/)", "Geri Assist v1.3 (apps/geri/)")
 s.rep('const CACHE_NAME = "geri-assist-v1.2";', 'const CACHE_NAME = "geri-assist-v1.3";')
 s.rep('const CORE_ASSETS = ["./"];', 'const CORE_ASSETS = ["./", "../../core/ra-core-1.0.js"];')
-s.rep("""        const resp = await fetch(asset, { cache: "no-cache" });
+s.rep("""    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const asset of CORE_ASSETS) {
+        const resp = await fetch(asset, { cache: "no-cache" });
         if (!isCacheableResponse(asset, resp, true)) {
           throw new Error("La respuesta principal no es HTML válido; se conserva el caché previo.");
-        }""", """        const resp = await fetch(asset, { cache: "no-cache" });
+        }
+        await cache.put(asset, resp);
+      }
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map(async (asset) => {
+          const resp = await fetch(asset, { cache: "no-cache" });
+          const isHtml = asset.endsWith(".html");
+          if (isCacheableResponse(asset, resp, isHtml)) {
+            await cache.put(asset, resp);
+          }
+        })
+      );
+    })""", """    (async () => {
+      const coreEntries = [];
+      for (const asset of CORE_ASSETS) {
+        const resp = await fetch(asset, { cache: "no-cache" });
         const isHtml = asset.endsWith("/") || asset.endsWith(".html");
         if (!isCacheableResponse(asset, resp, isHtml)) {
           throw new Error("Falta activo esencial (" + asset + "); se conserva el caché previo.");
-        }""")
+        }
+        coreEntries.push([asset, resp]);
+      }
+      const cache = await caches.open(CACHE_NAME);
+      for (const [asset, resp] of coreEntries) {
+        await cache.put(asset, resp);
+      }
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map(async (asset) => {
+          const resp = await fetch(asset, { cache: "no-cache" });
+          const isHtml = asset.endsWith(".html");
+          if (isCacheableResponse(asset, resp, isHtml)) {
+            await cache.put(asset, resp);
+          }
+        })
+      );
+    })()""")
 s.save()
 
 # ---------------------------------------------------------------- Hub, Docs y e2e_ra.cjs

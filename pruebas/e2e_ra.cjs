@@ -111,7 +111,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.6', 'mg-assist-v1.5.3', 'urg-assist-v1.3', 'geri-assist-v1.3', 'anest-assist-v1.3', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.6', 'mg-assist-v1.5.3', 'urg-assist-v1.3', 'geri-assist-v1.3', 'anest-assist-v1.4', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
@@ -193,6 +193,62 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await p4.close();
   }
   await ctxB4b.close();
+  // Fase 5: Psiq, Urg, Geri y Anest (caché de ra-core-1.0.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
+  const fase5 = [
+    ['psiq', 'psiq-assist-v1.4', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.3', /Urg Assist/],
+    ['geri', 'geri-assist-v1.3', /Geri Assist/],
+    ['anest', 'anest-assist-v1.4', /Anest Assist/]
+  ];
+  const psiqPage = await page('/apps/psiq/');
+  await psiqPage.waitForTimeout(400);
+  await psiqPage.reload();
+  await psiqPage.waitForTimeout(500);
+  const pages5 = { psiq: psiqPage, urg, geri, anest };
+  for (const [id, cache] of fase5) {
+    const hasCore5 = await hub.evaluate(async (cn) => {
+      try { return (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname).includes('/core/ra-core-1.0.js'); } catch (_) { return false; }
+    }, cache);
+    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.0.js', hasCore5);
+  }
+  await ctx.setOffline(true);
+  for (const [id, , tit] of fase5) {
+    let st = 'sin datos';
+    try { await pages5[id].reload(); await pages5[id].waitForTimeout(600); st = await pages5[id].evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { st = 'error: ' + x.message; }
+    ok(id + ' sin red: recarga con window.RACore definido', /^object 1\./.test(st) && tit.test(st), st);
+  }
+  await ctx.setOffline(false);
+  const ctxB5 = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  for (const [id, , tit] of fase5) {
+    const p5 = await ctxB5.newPage();
+    p5.on('pageerror', (x) => errs.push(id + '-sin-nucleo: ' + x.message));
+    await p5.route('**/core/**', (q) => q.abort());
+    await p5.goto(BASE + '/apps/' + id + '/'); await p5.waitForTimeout(600);
+    const sinRac = await p5.evaluate((reSrc) => typeof window.RACore === 'undefined' && new RegExp(reSrc).test(document.title), tit.source);
+    ok(id + ' con /core/** bloqueado: abre sin RACore ni errores de JS', sinRac);
+    await p5.close();
+  }
+  await ctxB5.close();
+  // Atomicidad de install en los 4 sw.js: si /core/** falla al instalar, la caché no queda instalada sin el núcleo
+  const ctxSwFail = await b.newContext({ viewport: { width: 390, height: 844 } });
+  await ctxSwFail.route('**/core/**', (q) => q.abort());
+  for (const [id, cache] of fase5) {
+    const pSw = await ctxSwFail.newPage();
+    await pSw.goto(BASE + '/apps/' + id + '/');
+    await pSw.waitForTimeout(1200);
+    const swAtomicOk = await pSw.evaluate(async (cn) => {
+      try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        const hasCache = (await caches.keys()).includes(cn);
+        const cacheKeys = hasCache ? (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname) : [];
+        const badInstalled = Boolean(reg && (reg.active || reg.waiting)) && !cacheKeys.includes('/core/ra-core-1.0.js');
+        return !badInstalled && !hasCache;
+      } catch (_) { return false; }
+    }, cache);
+    ok(id + ': sw.js falla atómicamente en install si falta /core/ra-core-1.0.js', swAtomicOk);
+    await pSw.close();
+  }
+  await ctxSwFail.close();
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
   console.log(`\nResumen: ${pass} bien · ${fail} con falla`);
   await b.close();

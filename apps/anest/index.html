@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>Anest Assist v1.3 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.4 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.3 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.4 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -275,7 +275,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.3</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.4</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -400,7 +400,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (48 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (50 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -408,13 +408,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (48)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (50)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.3 · Anestesiología (México) · Caché <code>anest-assist-v1.3</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.4 · Anestesiología (México) · Caché <code>anest-assist-v1.4</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -545,20 +545,24 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./jspdf.umd.min.js"></script>
+  <script src="../../core/ra-core-1.0.js"></script>
   <script>
 (function () {
   "use strict";
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.3",
+    version: "1.4",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.3",
+    cacheName: "anest-assist-v1.4",
     prefix: "anest_",
     route: "apps/anest/"
   };
   window.ANEST_CONFIG = ANEST_CFG;
+  let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
+  const RA_CORE_MSG = "Recarga con internet para usar esta función.";
+  function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -1579,7 +1583,8 @@
 
   // Llamada unificada al Puente Cloudflare (worker specialty: "anest")
   async function callBridgeAI({ systemText, userParts, maxTokens = 2048 }) {
-    const url = lsGet("proxy_url", "").trim().replace(/\/+$/, "");
+    if (!RAC) raNeedCore();
+    const url = RAC.bridge.normalizeUrl(lsGet("proxy_url", ""));
     const token = lsGet("proxy_token", "").trim();
     if (!url || !token) throw new Error("Configura URL HTTPS y Token del puente en ⚙ Ajustes.");
     if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)/i.test(url)) throw new Error("La URL del puente debe ser HTTPS.");
@@ -1595,15 +1600,13 @@
     try {
       const resp = await fetch(url, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-TyO-Token": token },
+        headers: RAC.bridge.headers(token, { tokenHeaders: ["X-TyO-Token"] }),
         body: JSON.stringify(payload),
         signal: ctrl.signal
       });
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) throw new Error(data.error || `Error puente HTTP ${resp.status}`);
-      const text = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
-                   data.candidates[0].content.parts && data.candidates[0].content.parts[0] &&
-                   data.candidates[0].content.parts[0].text;
+      const text = RAC.bridge.text(data, { order: "candidates", parts: "first", textFallback: false });
       if (!text) throw new Error("Respuesta vacía del puente IA.");
       return text;
     } finally { clearTimeout(tOut); }
@@ -1615,6 +1618,7 @@
     if (!raw) { showToast("Escribe o carga una nota primero"); return; }
     const pii = detectAndRedactPII(raw);
     const cleaned = normalizeAnestJargon(pii.sanitized);
+    if (!RAC) { showToast(RA_CORE_MSG); return; }
     showToast("Enviando versión anonimizada al puente IA (specialty: anest)...");
     try {
       const out = await callBridgeAI({
@@ -1635,7 +1639,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 48 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 50 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -1723,7 +1727,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.3//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.4//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -1887,14 +1891,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (48 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (50 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.3'", ANEST_CFG.cacheName === "anest-assist-v1.3");
+    t("01. CACHE_NAME === 'anest-assist-v1.4'", ANEST_CFG.cacheName === "anest-assist-v1.4");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -1987,7 +1991,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.3");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.4");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2007,6 +2011,42 @@
       const a = capLongSide(3200, 2400, 1600), b = capLongSide(640, 480, 1600), c = document.createElement("canvas"); c.width = 40; c.height = 30;
       const url = reencodeCropToJpeg(c, { x: 0, y: 0, w: 40, h: 30 }), inl = buildVisionInline("data:image/png;base64,QUJD").inlineData;
       return a.w === 1600 && a.h === 1200 && b.w === 640 && b.h === 480 && /^data:image\/jpeg;base64,/.test(url) && inl.mimeType === "image/jpeg" && inl.data === "QUJD" && buildVisionInline("QUJD").inlineData.data === "QUJD";
+    })());
+
+    t("49. v1.4: Usa el núcleo RACore 1.0 (bridge.text/headers, crypto y formato anest-v1 con AAD)", (() => {
+      if (!RAC || window.RACore !== RAC || !/^1\./.test(RACore.version)) return false;
+      const d1 = { candidates: [{ content: { parts: [{ text: "p0" }, { text: "p1" }] } }], text: "fb" };
+      const d2 = { text: "solo" };
+      const h = RACore.bridge.headers("tok-123", { tokenHeaders: ["X-TyO-Token"] });
+      const env = RACore.backup.formats["anest-v1"].pack({ salt: "s", iv: "i", ct: "c" }, { version: "1.4", ts: "2026-12-03T00:00:00Z" });
+      const un = RACore.backup.formats["anest-v1"].unpack(env);
+      const dk = deriveAesKey("prueba-ra", new Uint8Array(16)); dk.catch(() => {});
+      return RACore.bridge.text(d1, { order: "candidates", parts: "first", textFallback: false }) === "p0" &&
+        RACore.bridge.text(d2, { order: "candidates", parts: "first", textFallback: false }) === "" &&
+        h["X-TyO-Token"] === "tok-123" && !("X-RA-Token" in h) &&
+        env.app === "anest-assist" && un.iter === 600000 && un.aad === "anest-assist" &&
+        toB64(fromB64("QUJD")) === "QUJD" && dk instanceof Promise;
+    })());
+
+    t("50. v1.4: modo seguro sin núcleo — calculadoras anestésicas (Devine/ABW/LBW) siguen; IA y respaldo fallan cerrado y no mandan nada", (() => {
+      const sv = RAC, realFetch = window.fetch, llamadas = [];
+      const bkU = localStorage.getItem("ra_v1_proxy_url"), bkT = localStorage.getItem("ra_v1_proxy_token");
+      try {
+        window.fetch = (u) => { llamadas.push(String(u)); return Promise.reject(new Error("prueba")); };
+        localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/x");
+        localStorage.setItem("ra_v1_proxy_token", "token-prueba-12345678");
+        RAC = null;
+        let lanzaB64 = false; try { toB64(new Uint8Array([1])); } catch (_) { lanzaB64 = true; }
+        callBridgeAI({ systemText: "s", userParts: [{ text: "x" }] }).catch(() => {});
+        deriveAesKey("p", new Uint8Array(16)).catch(() => {});
+        const p = calcPesosInduccion({ sexo: "M", peso: 110, talla: 175, edad: 40 });
+        return lanzaB64 && llamadas.length === 0 && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === false &&
+          Math.abs(p.ibw - 70.6) < 0.2 && Math.abs(p.abw - 86.3) < 0.3 && p.lbw > 60;
+      } finally {
+        RAC = sv; window.fetch = realFetch;
+        if (bkU === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bkU);
+        if (bkT === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", bkT);
+      }
     })());
 
     return res;
@@ -2228,17 +2268,18 @@
 
   // Respaldo cifrado AES-GCM (PBKDF2 600,000 iter) — appId exclusivo "anest-assist"
   function validateBackupEnvelope(obj) {
-    return Boolean(obj && obj.app === ANEST_CFG.appId && typeof obj.iv === "string" && typeof obj.salt === "string" && typeof obj.ct === "string");
+    if (!RAC) return false;
+    try { RAC.backup.formats["anest-v1"].unpack(obj); return true; } catch (_) { return false; }
   }
   async function deriveAesKey(pass, saltBytes) {
-    const enc = new TextEncoder();
-    const keyMat = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
-    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: saltBytes, iterations: 600000, hash: "SHA-256" }, keyMat, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    if (!RAC) raNeedCore();
+    return RAC.crypto.deriveKey(pass, saltBytes, 600000);
   }
-  const toB64 = (u8) => btoa(String.fromCharCode(...u8));
-  const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const toB64 = (u8) => { if (!RAC) raNeedCore(); return RAC.crypto.b64(u8); };
+  const fromB64 = (s) => { if (!RAC) raNeedCore(); return RAC.crypto.unb64(s); };
 
   async function exportEncryptedBackup() {
+    if (!RAC) { showToast(RA_CORE_MSG); return; }
     const pass = $("s-bk-pass").value;
     if (!pass || pass.length < 8) { showToast("Contraseña mínima de 8 caracteres"); return; }
     const data = {};
@@ -2247,28 +2288,24 @@
       const k = localStorage.key(i);
       if (k && k.startsWith(ANEST_CFG.prefix) && !skip.has(k)) data[k] = localStorage.getItem(k);
     }
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const key = await deriveAesKey(pass, salt);
-    const plain = new TextEncoder().encode(JSON.stringify(data));
-    const aad = new TextEncoder().encode(ANEST_CFG.appId);
-    const ctBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad }, key, plain);
-    const env = { app: ANEST_CFG.appId, version: ANEST_CFG.version, ts: new Date().toISOString(), salt: toB64(salt), iv: toB64(iv), ct: toB64(new Uint8Array(ctBuf)) };
+    const env = await RAC.backup.seal("anest-v1", data, pass, { version: ANEST_CFG.version, ts: new Date().toISOString() });
     const blob = new Blob([JSON.stringify(env, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `respaldo-anest-assist-${new Date().toISOString().slice(0,10)}.json`; a.click();
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = `respaldo-anest-assist-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast("Respaldo cifrado descargado");
   }
 
   async function importEncryptedBackup(file) {
+    if (!RAC) { showToast(RA_CORE_MSG); return; }
     const pass = $("s-bk-pass").value;
     if (!pass || pass.length < 8) { showToast("Escribe tu contraseña (mín. 8 caracteres) antes de restaurar"); return; }
     try {
       const obj = JSON.parse(await file.text());
-      if (!validateBackupEnvelope(obj)) throw new Error("Archivo incompatible: no pertenece a anest-assist.");
-      const key = await deriveAesKey(pass, fromB64(obj.salt));
-      const aad = new TextEncoder().encode(ANEST_CFG.appId);
-      const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(obj.iv), additionalData: aad }, key, fromB64(obj.ct));
-      const kv = JSON.parse(new TextDecoder().decode(plainBuf));
+      const kv = await RAC.backup.open("anest-v1", obj, pass);
       Object.entries(kv).forEach(([k, v]) => { if (k.startsWith(ANEST_CFG.prefix)) localStorage.setItem(k, String(v)); });
       updatePatientStrip(); renderMotor(); renderCrisis(); renderRxTab();
       showToast("Respaldo restaurado correctamente");

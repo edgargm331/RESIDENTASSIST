@@ -1,9 +1,9 @@
-// sw.js — Service Worker Offline-First para Anest Assist v1.3
+// sw.js — Service Worker Offline-First para Anest Assist v1.4
 // Candado LFPDPPP: solo cachea archivos estáticos del mismo origen; CERO caché de API o POST.
 // Candado anti-puente (v64): solo guarda la raíz si es text/html real; no guarda redirecciones ni JSON ajenos.
 
-const CACHE_NAME = "anest-assist-v1.3";
-const CORE_ASSETS = ["./"];
+const CACHE_NAME = "anest-assist-v1.4";
+const CORE_ASSETS = ["./", "../../core/ra-core-1.0.js"];
 const OPTIONAL_ASSETS = [
   "./index.html", "./manifest.json", "./icon.svg",
   "./icon-180.png", "./icon-192.png", "./icon-512.png",
@@ -33,12 +33,18 @@ function isCacheable(urlLike, resp, isPage) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
+    (async () => {
+      const coreEntries = [];
       for (const asset of CORE_ASSETS) {
         const resp = await fetch(asset, { cache: "no-cache" });
-        if (!isCacheable(asset, resp, true)) {
-          throw new Error("La página principal no es Anest Assist: se conserva la versión guardada.");
+        const isHtml = asset.endsWith("/") || asset.endsWith(".html");
+        if (!isCacheable(asset, resp, isHtml)) {
+          throw new Error("Falta activo esencial (" + asset + "): se conserva la versión guardada.");
         }
+        coreEntries.push([asset, resp]);
+      }
+      const cache = await caches.open(CACHE_NAME);
+      for (const [asset, resp] of coreEntries) {
         await cache.put(asset, resp);
       }
       await Promise.allSettled(
@@ -47,7 +53,7 @@ self.addEventListener("install", (event) => {
           if (isCacheable(asset, resp, false)) await cache.put(asset, resp);
         })
       );
-    })
+    })()
   );
 });
 

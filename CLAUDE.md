@@ -28,7 +28,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | orl | ORL Assist | v1.1 | 63 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.1 | 61 | A (derivada de MG) |
 | radio | Radio Assist | v1.1 | 49 | A (derivada de MG) |
-| anest | Anest Assist | v1.3 | 48 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| anest | Anest Assist | v1.4 | 50 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 

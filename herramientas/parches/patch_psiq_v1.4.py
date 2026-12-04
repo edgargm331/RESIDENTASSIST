@@ -349,14 +349,47 @@ s = Doc("apps/psiq/sw.js")
 s.rep("Psiq Assist v1.3 (residentassist.app/apps/psiq/)", "Psiq Assist v1.4 (residentassist.app/apps/psiq/)")
 s.rep('const CACHE_NAME = "psiq-assist-v1.3";', 'const CACHE_NAME = "psiq-assist-v1.4";')
 s.rep('const CORE_ASSETS = ["./"];', 'const CORE_ASSETS = ["./", "../../core/ra-core-1.0.js"];')
-s.rep("""        const resp = await fetch(asset, { cache: "no-cache" });
+s.rep("""    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const asset of CORE_ASSETS) {
+        const resp = await fetch(asset, { cache: "no-cache" });
         if (!isCacheable(asset, resp, true)) {
           throw new Error("La página principal no es la app: se conserva la versión guardada.");
-        }""", """        const resp = await fetch(asset, { cache: "no-cache" });
+        }
+        await cache.put(asset, resp);
+      }
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map(async (asset) => {
+          const resp = await fetch(asset, { cache: "no-cache" });
+          const isHtml = asset.endsWith("/") || asset.endsWith(".html");
+          if (isCacheable(asset, resp, isHtml)) {
+            await cache.put(asset, resp);
+          }
+        })
+      );
+    })""", """    (async () => {
+      const coreEntries = [];
+      for (const asset of CORE_ASSETS) {
+        const resp = await fetch(asset, { cache: "no-cache" });
         const isHtml = asset.endsWith("/") || asset.endsWith(".html");
         if (!isCacheable(asset, resp, isHtml)) {
           throw new Error("Falta activo esencial (" + asset + "): se conserva la versión guardada.");
-        }""")
+        }
+        coreEntries.push([asset, resp]);
+      }
+      const cache = await caches.open(CACHE_NAME);
+      for (const [asset, resp] of coreEntries) {
+        await cache.put(asset, resp);
+      }
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map(async (asset) => {
+          const resp = await fetch(asset, { cache: "no-cache" });
+          const isHtml = asset.endsWith("/") || asset.endsWith(".html");
+          if (isCacheable(asset, resp, isHtml)) {
+            await cache.put(asset, resp);
+          }
+        })
+      );
+    })()""")
 s.save()
 
 # ---------------------------------------------------------------- Hub & Docs

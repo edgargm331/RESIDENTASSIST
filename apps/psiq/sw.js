@@ -37,13 +37,18 @@ function isCacheable(urlLike, resp, isPage) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
+    (async () => {
+      const coreEntries = [];
       for (const asset of CORE_ASSETS) {
         const resp = await fetch(asset, { cache: "no-cache" });
         const isHtml = asset.endsWith("/") || asset.endsWith(".html");
         if (!isCacheable(asset, resp, isHtml)) {
           throw new Error("Falta activo esencial (" + asset + "): se conserva la versión guardada.");
         }
+        coreEntries.push([asset, resp]);
+      }
+      const cache = await caches.open(CACHE_NAME);
+      for (const [asset, resp] of coreEntries) {
         await cache.put(asset, resp);
       }
       await Promise.allSettled(
@@ -55,7 +60,7 @@ self.addEventListener("install", (event) => {
           }
         })
       );
-    })
+    })()
   );
 });
 
