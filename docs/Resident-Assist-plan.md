@@ -17,7 +17,7 @@
 | ORL | `apps/orl/` | v1.2 (67 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
 | Oftalmo | `apps/oftalmo/` | v1.2 (65 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
 | Radio | `apps/radio/` | v1.2 (52 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1), derivada de MG |
-| Recetario | `apps/receta/` | v1.1 (39 pruebas, núcleo RACore 1.1, bóveda cifrada por frase, firma, logo, sello y marca de agua cifrados, 402 genéricos y PDF local; sin IA) |
+| Recetario | `apps/receta/` | v1.2 (41 pruebas, clasificación regulatoria de controlados corregida (LGS art. 226), núcleo RACore 1.1, bóveda cifrada por frase, firma, logo, sello y marca de agua cifrados, 402 genéricos y PDF local; sin IA) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
 | Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare** |
@@ -95,7 +95,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
     - Radio: solicitud e indicación del estudio.
     - Urg: triaje.
 12. **Recetario independiente (`apps/receta/`, plan en `docs/PLAN-RECETARIO.md`):**
-    - ~~**Fase 0 y v1.0**~~ hechas (4 dic 2026): `apps/receta/` v1.0 con bóveda cifrada AES-GCM por frase + código de recuperación de 24 caracteres, firma dibujada cifrada (solo ordinarias; controlados II/III y antibióticos con firma autógrafa), 402 genéricos en `catalogo.js`, alertas RIS art. 29–30/COFEPRIS, PDF `jsPDF`, 34 pruebas y Hub v0.7. ~~**v1.1**~~ hecha (4 dic 2026: logo, sello y marca de agua cifrados en `ra_v1_receta_imgs` <= 60 KB c/u en PDF y copia impresa, 39 pruebas). Pendiente v1.2 (estudios y referencia) y afinar los puntos `POR PRECISAR` del catálogo en consulta.
+    - ~~**Fase 0 y v1.0**~~ hechas (4 dic 2026): `apps/receta/` v1.0 con bóveda cifrada AES-GCM por frase + código de recuperación de 24 caracteres, firma dibujada cifrada (solo ordinarias; controlados II/III y antibióticos con firma autógrafa), 402 genéricos en `catalogo.js`, alertas RIS art. 29–30/COFEPRIS, PDF `jsPDF`, 34 pruebas y Hub v0.7. ~~**v1.1**~~ hecha (4 dic 2026: logo, sello y marca de agua cifrados en `ra_v1_receta_imgs` <= 60 KB c/u en PDF y copia impresa, 39 pruebas). ~~**v1.2**~~ hecha (4 dic 2026: corrección regulatoria de controlados según la LGS: tramadol y benzodiacepinas Grupo II, fenobarbital Grupo III, metilfenidato y buprenorfina Grupo I bloqueados; 41 pruebas). Pendiente v1.3 (estudios y referencia), v1.4 (agenda) y afinar los puntos `POR PRECISAR` del catálogo en consulta.
 9. **Idea en refinamiento: tipografía clásica (diseño del médico en Google Stitch, 3 dic 2026).** El proyecto «Resident Assist Base44» en Stitch del médico propone:
    - Crimson Pro (serifa editorial) en títulos y encabezados, y Commissioner en texto y controles, sobre la paleta negra y dorada Base44.
    - Pantallas ya diseñadas: Hub v0.6 y Perfil del Médico, cada una en móvil y en escritorio.
@@ -107,7 +107,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 57/57 (v1.5.4, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 48/48 (v1.7, RACore 1.1), GyO 49/49 (v1.6, RACore 1.1), MI 51/51 (v1.6, RACore 1.1), Pedi 53/53 (v1.6, RACore 1.1), ORL 67/67 (v1.2, RACore 1.1), Oftalmo 65/65 (v1.2, RACore 1.1), Radio 52/52 (v1.2, RACore 1.1), Psiq 48/48 (v1.5, RACore 1.1), Urg 55/55 (v1.4, RACore 1.1), Geri 48/48 (v1.4, RACore 1.1), Anest 54/54 (v1.5, RACore 1.1), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 57/57 (v1.5.4, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 48/48 (v1.7, RACore 1.1), GyO 49/49 (v1.6, RACore 1.1), MI 51/51 (v1.6, RACore 1.1), Pedi 53/53 (v1.6, RACore 1.1), ORL 67/67 (v1.2, RACore 1.1), Oftalmo 65/65 (v1.2, RACore 1.1), Radio 52/52 (v1.2, RACore 1.1), Psiq 48/48 (v1.5, RACore 1.1), Urg 55/55 (v1.4, RACore 1.1), Geri 48/48 (v1.4, RACore 1.1), Anest 54/54 (v1.5, RACore 1.1), Recetario 41/41 (v1.2), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

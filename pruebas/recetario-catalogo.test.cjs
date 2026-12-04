@@ -119,13 +119,21 @@ test("catalogo: invariantes clinicas y regulatorias mexicanas", () => {
     assert.match(r.notas, /Bloqueado en app|Recetario Especial COFEPRIS/i, `${id} debe marcar bloqueo COFEPRIS`);
   }
 
-  // Controlados Fraccion II y III
-  for (const id of ["diazepam", "clonazepam", "alprazolam", "lorazepam", "bromazepam", "clobazam", "midazolam", "triazolam", "zolpidem", "fenobarbital", "metilfenidato", "buprenorfina"]) {
-    assert.equal(byId.get(id).frac, "II", `${id} debe ser fraccion II`);
+  // Estupefacientes del art. 234 LGS (Grupo I): metilfenidato y buprenorfina
+  for (const id of ["metilfenidato", "buprenorfina"]) {
+    assert.equal(byId.get(id).frac, "I", `${id} debe ser Grupo I (art. 234)`);
+    assert.match(byId.get(id).notas, /Art\. 234/i, `${id} debe citar art. 234`);
   }
-  assert.equal(byId.get("tramadol").frac, "III");
+
+  // Controlados Grupo II (art. 245 fr. III + art. 251) y Grupo III (art. 245 fr. IV + art. 252)
+  for (const id of ["diazepam", "clonazepam", "alprazolam", "lorazepam", "bromazepam", "clobazam", "midazolam", "triazolam", "zolpidem", "tramadol", "tramadol_paracetamol"]) {
+    assert.equal(byId.get(id).frac, "II", `${id} debe ser Grupo II`);
+  }
+  assert.equal(byId.get("fenobarbital").frac, "III");
+  assert.match(byId.get("fenobarbital").notas, /art\. 252/i);
+  assert.match(byId.get("zolpidem").notas, /POR PRECISAR/);
+  assert.match(byId.get("tapentadol").notas, /POR PRECISAR/);
   assert.match(byId.get("tramadol").notas, /300 mg\/d/i);
-  assert.equal(byId.get("tramadol_paracetamol").frac, "III");
   assert.match(byId.get("tramadol_paracetamol").notas, /contiene paracetamol/i);
 
   // Paracetamol

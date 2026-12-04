@@ -83,8 +83,9 @@ Está inspirado en una app comercial de recetas que usa el médico.
 - **Fase 0:** ~~hecha~~ (402 genéricos en 5 capítulos en `docs/recetario-catalogo/` + `pruebas/recetario-catalogo.test.cjs` + `apps/receta/catalogo.js`, aprobado el 4 dic 2026).
 - **v1.0:** ~~hecha~~ (`apps/receta/`: bóveda cifrada por frase + código de recuperación 24 chars, firma cifrada <= 40 KB, 402 genéricos, alertas RIS/COFEPRIS/alergias/TFG/embarazo/lactancia, PDF `jsPDF`, respaldo `a-v2`, 34 pruebas, Hub v0.7 y `e2e_ra.cjs`).
 - **v1.1:** ~~hecha~~ (4 dic 2026: logo, sello y marca de agua cifrados en `ra_v1_receta_imgs` <= 60 KB c/u, renderizados en PDF `jsPDF` y copia impresa, `receta-assist-v1.1`, 39 pruebas).
-- **v1.2:** estudios y referencia.
-- **v1.3:** agenda.
+- **v1.2:** ~~hecha~~ (4 dic 2026: corrección regulatoria de controlados conforme a la LGS: Grupo I art. 234 (metilfenidato, buprenorfina), Grupo II art. 245 fr. III/251 (tramadol, benzodiacepinas), Grupo III art. 245 fr. IV/252 (fenobarbital); `receta-assist-v1.2`, 41 pruebas).
+- **v1.3:** estudios y referencia.
+- **v1.4:** agenda.
 - **Después:** recetar desde las especialidades.
 
 ## Riesgos

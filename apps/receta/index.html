@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.1 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.2 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -304,7 +304,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.1</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.2</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -658,8 +658,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (39 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (39)</button>
+          <h3>Autodiagnóstico determinístico (41 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (41)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -732,7 +732,7 @@
       </div>
       <div>
         <label class="mini-label" for="fm-frac">Control regulatorio</label>
-        <select id="fm-frac"><option value="IV">Ordinario (Fracción IV/V)</option><option value="III">Psicotrópico Fracción III (hoja aparte, autógrafa)</option><option value="II">Psicotrópico Fracción II (hoja aparte, autógrafa)</option></select>
+        <select id="fm-frac"><option value="IV">Ordinario (Grupo IV/V)</option><option value="II">Controlado Grupo II (receta retenida, hoja aparte, autógrafa)</option><option value="III">Controlado Grupo III (surtir hasta 3 veces, hoja aparte, autógrafa)</option></select>
       </div>
       <label><input type="checkbox" id="fm-ab" /> Es antibiótico (retención y firma autógrafa)</label>
       <button type="button" class="btn btn-primary" id="btn-fm-add">Agregar medicamento libre</button>
@@ -749,7 +749,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.1.0";
+      const VERSION = "1.2.0";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -1183,9 +1183,9 @@
           }
           if (cat.frac === "I") {
             hasGrupoI = true;
-            red.push(`⛔ GRUPO I BLOQUEADO (${cat.gen}): la app no emite estupefacientes; requiere Recetario Especial COFEPRIS con código de barras.`);
+            red.push(`⛔ GRUPO I BLOQUEADO (${cat.gen}): estupefaciente (art. 234 LGS): recetario especial COFEPRIS con código de barras; la app no lo emite.`);
           } else if (cat.frac === "II" || cat.frac === "III") {
-            info.push(`Controlado Fracción ${cat.frac} (${cat.gen}): se emitirá en hoja aparte con cantidad en número y letra y firma autógrafa.`);
+            info.push(`Controlado Grupo ${cat.frac} art. 226 LGS (${cat.gen}): se emitirá en hoja aparte con cantidad en número y letra y firma autógrafa.`);
           }
           if (cat.ab) {
             info.push(`Antibiótico (${cat.gen}): la farmacia retiene la receta; lleva firma autógrafa.`);
@@ -1328,6 +1328,11 @@
         return String(s == null ? "" : s).replace(/\u2082/g, "2").replace(/[\u2013\u2014]/g, "-").replace(/[^\x20-\xFF]/g, " ").trim();
       }
 
+      function surtidoControladoTxt(frac) {
+        if (frac === "III") return "Grupo III art. 226: surtir hasta 3 veces, sellar y registrar cada surtido";
+        return "Grupo II art. 226: receta retenida · vigencia 30 días · máx. 2 presentaciones";
+      }
+
       function classifyRecetaSheets(rec) {
         const ord = rec.items.filter((i) => i.frac !== "II" && i.frac !== "III");
         const ctrl = rec.items.filter((i) => i.frac === "II" || i.frac === "III");
@@ -1337,7 +1342,7 @@
           groups.push({ tipo: "ordinaria", hasAb, items: ord, stampAllowed: !hasAb, title: hasAb ? "RECETA MÉDICA (ANTIBIÓTICO — RETENCIÓN OBLIGATORIA)" : "RECETA MÉDICA" });
         }
         ctrl.forEach((c) => {
-          groups.push({ tipo: "controlada", frac: c.frac, hasAb: !!c.ab, items: [c], stampAllowed: false, title: `RECETA INDIVIDUAL — PSICOTRÓPICO FRACCIÓN ${c.frac}` });
+          groups.push({ tipo: "controlada", frac: c.frac, hasAb: !!c.ab, items: [c], stampAllowed: false, title: `RECETA INDIVIDUAL — CONTROLADO GRUPO ${c.frac} (ART. 226 LGS)` });
         });
         return groups;
       }
@@ -1458,7 +1463,7 @@
             const cLines = doc.splitTextToSize(pdfSafe(cuerpo), R - L - 12);
             doc.text(cLines, L + 12, y);
             y += cLines.length * 12;
-            const surt = `Surtir: ${it.cant} (${it.cantLetra || numeroEnLetras(it.cant)})${gr.tipo === "controlada" ? " · Receta individual Fracción " + gr.frac + " (vigencia 30 días, máx. 2 presentaciones)" : ""}`;
+            const surt = `Surtir: ${it.cant} (${it.cantLetra || numeroEnLetras(it.cant)})${gr.tipo === "controlada" ? " · " + surtidoControladoTxt(gr.frac) : ""}`;
             doc.setFont("helvetica", "bold"); doc.text(pdfSafe(surt), L + 12, y);
             y += 20;
           });
@@ -1752,7 +1757,7 @@
         hits.forEach((m) => {
           const btn = document.createElement("button");
           btn.type = "button"; btn.className = "cat-row";
-          const fBadge = m.frac === "I" ? `<span class="badge danger">Grupo I · Bloqueado</span>` : (m.frac === "II" || m.frac === "III" ? `<span class="badge warn">Fr. ${m.frac}</span>` : `<span class="badge">Fr. ${m.frac}</span>`);
+          const fBadge = m.frac === "I" ? `<span class="badge danger">Grupo I · Bloqueado</span>` : (m.frac === "II" || m.frac === "III" ? `<span class="badge warn">Grupo ${m.frac}</span>` : `<span class="badge">Grupo ${m.frac}</span>`);
           const aBadge = m.ab ? `<span class="badge gold">Antibiótico</span>` : "";
           btn.innerHTML = `<div class="cat-top"><span class="cat-name">${esc(m.gen)}</span><div style="display:flex;gap:4px">${fBadge}${aBadge}</div></div>
             <div class="muted">${esc(m.pres)} · Tope: ${esc(m.tope)}</div>`;
@@ -1766,7 +1771,7 @@
 
       function openCatEditor(cat) {
         if (cat.frac === "I") {
-          showToast("Grupo I (estupefaciente) bloqueado: requiere Recetario Especial COFEPRIS.");
+          showToast("Grupo I: estupefaciente (art. 234 LGS), recetario especial COFEPRIS con código de barras; bloqueado en la app.");
         }
         pendingRxEdit = cat;
         $("rx-ed-title").textContent = cat.gen;
@@ -2238,9 +2243,9 @@
         t("05. numeroEnLetras exacto para controlados", () => numeroEnLetras(1) === "UNO" && numeroEnLetras(14) === "CATORCE" && numeroEnLetras(21) === "VEINTIUNO" && numeroEnLetras(100) === "CIEN");
         t("06. normalizePaciente mantiene identificacion.extendida === null", () => { const p = normalizePaciente({ nombres: "Ana María", apellidos: "López Díaz", edad: 34, sexo: "F" }); return p.formato === "ra-paciente" && p.identificacion.extendida === null && p.identificacion.iniciales === "AMLD"; });
         t("07. Grupo I bloqueado en evalRecetaAlerts y no genera receta", () => evalRecetaAlerts([{ catId: "morfina", gen: "Morfina", frac: "I" }], null).hasGrupoI === true);
-        t("08. Tramadol en Fracción III y benzodiacepinas en Fracción II", () => CAT_MAP.get("tramadol").frac === "III" && CAT_MAP.get("tramadol_paracetamol").frac === "III" && CAT_MAP.get("diazepam").frac === "II" && CAT_MAP.get("clonazepam").frac === "II");
+        t("08. Tramadol y benzodiacepinas en Grupo II; fenobarbital en Grupo III; metilfenidato y buprenorfina en Grupo I (bloqueados)", () => CAT_MAP.get("tramadol").frac === "II" && CAT_MAP.get("tramadol_paracetamol").frac === "II" && CAT_MAP.get("diazepam").frac === "II" && CAT_MAP.get("clonazepam").frac === "II" && CAT_MAP.get("fenobarbital").frac === "III" && CAT_MAP.get("metilfenidato").frac === "I" && CAT_MAP.get("buprenorfina").frac === "I");
         t("09. Controlados II/III salen en hoja aparte, con cantidad en letra y firma autógrafa", () => {
-          const rec = buildRecetaRecord({ folioNum: 1, px: normalizePaciente({ nombres: "Luis", apellidos: "Pérez" }), medico: { nombre: "Dr. A", cedula: "123", domicilio: "Calle 1" }, diagnostico: "Dolor", items: [{ catId: "paracetamol", gen: "Paracetamol", pres: "tab 500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 3, cant: 9, frac: "IV", ab: false }, { catId: "tramadol", gen: "Tramadol", pres: "cap 50 mg", via: "oral", dosis: "50 mg", mgToma: 50, freqH: 8, dias: 3, cant: 9, frac: "III", ab: false }] });
+          const rec = buildRecetaRecord({ folioNum: 1, px: normalizePaciente({ nombres: "Luis", apellidos: "Pérez" }), medico: { nombre: "Dr. A", cedula: "123", domicilio: "Calle 1" }, diagnostico: "Dolor", items: [{ catId: "paracetamol", gen: "Paracetamol", pres: "tab 500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 3, cant: 9, frac: "IV", ab: false }, { catId: "tramadol", gen: "Tramadol", pres: "cap 50 mg", via: "oral", dosis: "50 mg", mgToma: 50, freqH: 8, dias: 3, cant: 9, frac: "II", ab: false }] });
           const sh = classifyRecetaSheets(rec);
           return sh.length === 2 && sh[0].stampAllowed === true && sh[1].tipo === "controlada" && sh[1].stampAllowed === false && rec.items[1].cantLetra === "NUEVE";
         });
@@ -2459,7 +2464,7 @@
             diagnostico: "Dolor agudo",
             items: [
               { catId: "paracetamol", gen: "Paracetamol", pres: "500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 3, cant: 9, frac: "VI", ab: false },
-              { catId: "tramadol", gen: "Tramadol", pres: "50 mg", via: "oral", dosis: "50 mg", mgToma: 50, freqH: 8, dias: 3, cant: 9, frac: "III", ab: false }
+              { catId: "tramadol", gen: "Tramadol", pres: "50 mg", via: "oral", dosis: "50 mg", mgToma: 50, freqH: 8, dias: 3, cant: 9, frac: "II", ab: false }
             ]
           });
           const doc = buildRecetaPdfDoc(rec, exportSignatureDataUrl(sigCanvas), "marino", imgs);
@@ -2487,6 +2492,11 @@
             vaultDek = svDek; vaultId = svId; statePacientes = svPx; stateRecetas = svRx; stateFirma = svSig; stateImgs = svImgs; activePxId = svAct;
           }
         });
+
+        t("40. Metilfenidato y buprenorfina (art. 234) quedan bloqueados como Grupo I en evalRecetaAlerts", () =>
+          ["metilfenidato", "buprenorfina"].every((id) => { const c = CAT_MAP.get(id); const r = evalRecetaAlerts([{ catId: id, gen: c.gen, frac: c.frac }], null); return r.hasGrupoI === true && r.red.join(" ").includes("art. 234"); }));
+        t("41. Surtido: Grupo II dice retenida y Grupo III dice hasta 3 veces", () =>
+          /retenida/.test(surtidoControladoTxt("II")) && /30 días/.test(surtidoControladoTxt("II")) && /hasta 3 veces/.test(surtidoControladoTxt("III")) && !/retenida/.test(surtidoControladoTxt("III")));
 
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
