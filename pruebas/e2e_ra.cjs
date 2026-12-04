@@ -111,7 +111,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.6', 'mg-assist-v1.5.2', 'urg-assist-v1.2', 'geri-assist-v1.2', 'anest-assist-v1.3', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.6', 'mg-assist-v1.5.3', 'urg-assist-v1.2', 'geri-assist-v1.2', 'anest-assist-v1.3', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
@@ -125,8 +125,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok(id + ' no escribe claves clínicas sin su prefijo', sucias.length === 0, sucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.5.2')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('MG: la caché mg-assist-v1.5.2 contiene /core/ra-core-1.0.js', mgCore.includes('/core/ra-core-1.0.js'), mgCore.join(', '));
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.5.3')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('MG: la caché mg-assist-v1.5.3 contiene /core/ra-core-1.0.js', mgCore.includes('/core/ra-core-1.0.js'), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
   try { await mg.reload(); await mg.waitForTimeout(800); mgOff = await mg.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { mgOff = 'error: ' + x.message; }

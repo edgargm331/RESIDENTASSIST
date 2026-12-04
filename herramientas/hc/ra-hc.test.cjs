@@ -103,6 +103,11 @@ test('validar: detecta formato, estado, listas y firma incorrectos', () => {
 test('calcIMC', () => {
   assert.strictEqual(RAHC.calcIMC(70, 170), 24.2);
   assert.strictEqual(RAHC.calcIMC('80', '180'), 24.7);
+  assert.strictEqual(RAHC.calcIMC(3.5, 50), 14);
+  assert.strictEqual(RAHC.calcIMC(70, 1.70), null);
+  assert.strictEqual(RAHC.calcIMC(70, 39), null);
+  assert.strictEqual(RAHC.calcIMC(70, 251), null);
+  assert.strictEqual(RAHC.calcIMC(501, 170), null);
   assert.strictEqual(RAHC.calcIMC(0, 170), null);
   assert.strictEqual(RAHC.calcIMC(70, null), null);
   assert.strictEqual(RAHC.calcIMC('', ''), null);
@@ -139,11 +144,42 @@ test('aTexto: incluye estados y datos del médico', () => {
   assert.match(t, /\[No interrogado\]/);
   assert.match(t, /\[Positivo\]/);
   assert.match(t, /\[No aplica\]/);
+  assert.match(t, /\[Pendiente\]/);
   assert.match(t, /Digestivo: Negado/);
   assert.match(t, /IMC 24.2/);
   assert.match(t, /M54.5 Lumbago/);
   assert.match(t, /Céd. Prof. 123/);
   assert.match(t, /Borrador de apoyo \(Resident Assist\)\. El expediente oficial es el de la unidad\./);
+});
+
+test('etiquetas de secciones clínicas: Pendiente, Sin hallazgos y omisión cuando ya hay datos', () => {
+  const d = RAHC.nuevo({ app: 'mg', nombre: 'Paciente', sexo: 'F' });
+  d.ahf.estado = 'negado';
+  d.estadoSecciones.exploracion = 'negado';
+  d.estadoSecciones.plan = 'positivo';
+  d.padecimientoActual.texto = 'Cefalea de 3 días';
+  const t = RAHC.aTexto(d, { nombre: 'Dr. Test' });
+  const h = RAHC.aHtmlImpresion(d, { nombre: 'Dr. Test' });
+  assert.match(t, /ANTECEDENTES HEREDOFAMILIARES\s+\[Negados\]/);
+  assert.match(t, /ANTECEDENTES PERSONALES NO PATOLÓGICOS\s+\[No interrogado\]/);
+  assert.match(t, /EXPLORACIÓN FÍSICA\s+\[Sin hallazgos\]/);
+  assert.match(t, /PLAN DE ESTUDIO Y TRATAMIENTO\s+\[Registrado\]/);
+  assert.match(t, /PRONÓSTICO\s+\[Pendiente\]/);
+  assert.match(t, /PADECIMIENTO ACTUAL\n/);
+  assert.doesNotMatch(t, /PADECIMIENTO ACTUAL\s+\[(?:Pendiente|No interrogado)\]/);
+  assert.match(h, /Sin hallazgos/);
+  assert.match(h, /Pendiente/);
+  assert.doesNotMatch(h, /Exploración física.*Negados/);
+});
+
+test('aTexto y aHtmlImpresion usan doc.firma como respaldo si medico viene vacío', () => {
+  const d = RAHC.nuevo({ app: 'mg', nombre: 'Paciente', sexo: 'F', medico: { nombre: 'Dra. Origen', cedula: '998877', tituloProf: 'Médico Cirujano', titulo: 'UNAM' } });
+  const t = RAHC.aTexto(d, {});
+  const h = RAHC.aHtmlImpresion(d, null);
+  assert.match(t, /Dra\. Origen/);
+  assert.match(t, /Céd\. Prof\. 998877/);
+  assert.match(h, /<h2>Dra\. Origen<\/h2>/);
+  assert.match(h, /Céd\. Prof\. 998877/);
 });
 
 test('aHtmlImpresion: escapa HTML (<script>) y trae encabezado, estados, pie y firma', () => {
@@ -158,7 +194,7 @@ test('aHtmlImpresion: escapa HTML (<script>) y trae encabezado, estados, pie y f
   assert.ok(h.indexOf('<i>Dr') === -1);
   assert.match(h, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.match(h, /Negados/);
-  assert.match(h, /No interrogado/);
+  assert.match(h, /Pendiente/);
   assert.match(h, /Borrador de apoyo \(Resident Assist\)\. El expediente oficial es el de la unidad\./);
   assert.match(h, /Firma autógrafa/);
   // con escapeFn propia

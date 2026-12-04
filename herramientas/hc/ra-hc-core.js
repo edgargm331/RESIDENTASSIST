@@ -8,6 +8,7 @@ var RAHC = (function () {
   var ESTADOS = ["positivo", "negado", "no interrogado", "no aplica"];
   var ETIQUETA_ESTADO = { "positivo": "Positivo", "negado": "Negados", "no interrogado": "No interrogado", "no aplica": "No aplica" };
   var ETIQUETA_ESTADO_SG = { "positivo": "Positivo", "negado": "Negado", "no interrogado": "No interrogado", "no aplica": "No aplica" };
+  var ETIQUETA_ESTADO_SEC = { "positivo": "Registrado", "negado": "Sin hallazgos", "no interrogado": "Pendiente", "no aplica": "No aplica" };
   var SECCIONES = [
     { id: "identificacion", etiqueta: "Ficha de identificación" },
     { id: "ahf", etiqueta: "Antecedentes heredofamiliares" },
@@ -229,7 +230,7 @@ var RAHC = (function () {
   function calcIMC(peso_kg, talla_cm) {
     var p = Number(peso_kg), t = Number(talla_cm), m;
     if (peso_kg === null || peso_kg === undefined || peso_kg === "" || talla_cm === null || talla_cm === undefined || talla_cm === "") { return null; }
-    if (!isFinite(p) || !isFinite(t) || p <= 0 || t <= 0) { return null; }
+    if (!isFinite(p) || !isFinite(t) || p <= 0 || t < 40 || t > 250 || p > 500) { return null; }
     m = t / 100;
     return Math.round((p / (m * m)) * 10) / 10;
   }
@@ -249,7 +250,12 @@ var RAHC = (function () {
   }
 
   /* ---------- Modelo común para texto y HTML ---------- */
-  function etq(e, singular) { return e ? (singular ? ETIQUETA_ESTADO_SG[e] : ETIQUETA_ESTADO[e]) || String(e) : ""; }
+  function esEstadoAparte(secId) { return !!secId && CON_ESTADO_APARTE.indexOf(secId) !== -1; }
+  function etq(e, singular, secId) {
+    if (!e) { return ""; }
+    if (esEstadoAparte(secId)) { return ETIQUETA_ESTADO_SEC[e] || String(e); }
+    return (singular ? ETIQUETA_ESTADO_SG[e] : ETIQUETA_ESTADO[e]) || String(e);
+  }
   function unidadEdad(u) { return u === "m" ? "meses" : u === "d" ? "días" : u === "a" || !u ? "años" : String(u); }
   function cieTxt(c) { return esObj(c) ? [s(c.codigo), s(c.texto)].filter(function (x) { return x; }).join(" ") : ""; }
   function vivoTxt(v) { return v === true ? "vivo" : v === false ? "finado" : ""; }
@@ -267,7 +273,9 @@ var RAHC = (function () {
   function modelo(doc) {
     var d = normalizar(doc), r = [], id = d.identificacion, f, i, it, filas, sg, parts, x;
     function sec(idc, estado, filasIn) {
-      for (var j = 0; j < SECCIONES.length; j++) { if (SECCIONES[j].id === idc) { r.push({ id: idc, etiqueta: SECCIONES[j].etiqueta, estado: estado || "", estadoEtiqueta: etq(estado), filas: filasIn }); return; } }
+      var estEtq = etq(estado, false, idc), j;
+      if (esEstadoAparte(idc) && estado === "no interrogado" && filasIn.length > 0) { estEtq = ""; }
+      for (j = 0; j < SECCIONES.length; j++) { if (SECCIONES[j].id === idc) { r.push({ id: idc, etiqueta: SECCIONES[j].etiqueta, estado: estado || "", estadoEtiqueta: estEtq, filas: filasIn }); return; } }
     }
     function fila(arr, et, v) { if (s(v) !== "") { arr.push([et, s(v)]); } }
     function numFila(arr, et, v, suf) { if (v !== null && v !== undefined && v !== "") { arr.push([et, String(v) + (suf || "")]); } }
@@ -352,7 +360,8 @@ var RAHC = (function () {
     if (x.glucosa_mgdl !== null && x.glucosa_mgdl !== "") { parts.push("Glucosa " + x.glucosa_mgdl + " mg/dL"); }
     if (x.peso_kg !== null && x.peso_kg !== "") { parts.push("Peso " + x.peso_kg + " kg"); }
     if (x.talla_cm !== null && x.talla_cm !== "") { parts.push("Talla " + x.talla_cm + " cm"); }
-    i = x.imc !== null && x.imc !== "" && x.imc !== undefined ? x.imc : calcIMC(x.peso_kg, x.talla_cm);
+    if (x.peso_kg !== null && x.peso_kg !== "" && x.talla_cm !== null && x.talla_cm !== "") { i = calcIMC(x.peso_kg, x.talla_cm); }
+    else { i = x.imc !== null && x.imc !== "" && x.imc !== undefined && isFinite(Number(x.imc)) && Number(x.imc) > 0 && Number(x.imc) < 150 ? Number(x.imc) : null; }
     if (i !== null) { parts.push("IMC " + i); }
     fila(f, "Signos vitales", parts.join(" | "));
     x = d.exploracion;
@@ -396,6 +405,15 @@ var RAHC = (function () {
   var TITULO = "HISTORIA CLÍNICA (NOM-004-SSA3-2012)";
   var PIE = "Borrador de apoyo (Resident Assist). El expediente oficial es el de la unidad.";
 
+  function medicoEfectivo(m, firma) {
+    var med = esObj(m) ? m : {};
+    if (s(med.nombre) || s(med.cedula)) { return med; }
+    if (esObj(firma) && (s(firma.nombre) || s(firma.cedula))) {
+      return { nombre: s(firma.nombre), tituloProf: s(firma.tituloProf), cedula: s(firma.cedula), titulo: s(firma.institucion), unidad: "", domicilio: "", tel: "" };
+    }
+    return med;
+  }
+
   function lineasMedico(m) {
     var med = m || {};
     return {
@@ -405,7 +423,7 @@ var RAHC = (function () {
   }
 
   function aTexto(doc, medico) {
-    var mo = modelo(doc), out = [], lm = lineasMedico(medico), i, j, sc, fl, n = 0;
+    var mo = modelo(doc), out = [], med = medicoEfectivo(medico, mo.doc.firma), lm = lineasMedico(med), i, j, sc, fl, n = 0;
     out.push(TITULO);
     if (lm.linea1) { out.push(lm.linea1); }
     if (lm.linea2) { out.push(lm.linea2); }
@@ -429,8 +447,8 @@ var RAHC = (function () {
 
   function aHtmlImpresion(doc, medico, escapeFn) {
     var esc = typeof escapeFn === "function" ? escapeFn : escapeBasico;
-    var mo = modelo(doc), lm = lineasMedico(medico), h = [], i, j, sc, fl, d = mo.doc, n = 0;
-    h.push('<div class="ps-head"><h2>' + esc(medico && medico.nombre ? medico.nombre : "Historia clínica") + "</h2>");
+    var mo = modelo(doc), med = medicoEfectivo(medico, mo.doc.firma), lm = lineasMedico(med), h = [], i, j, sc, fl, d = mo.doc, n = 0;
+    h.push('<div class="ps-head"><h2>' + esc(med && med.nombre ? med.nombre : "Historia clínica") + "</h2>");
     h.push('<div class="ps-meta">' + esc(lm.linea1) + (lm.linea2 ? "<br>" + esc(lm.linea2) : "") + "</div></div>");
     h.push('<div class="hc-titulo">' + esc(TITULO) + "</div>");
     for (i = 0; i < mo.secciones.length; i++) {

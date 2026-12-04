@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.5.2 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.5.3 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -539,7 +539,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.5.2</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.5.3</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1372,7 +1372,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.5.2</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.5.3</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1441,7 +1441,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.5.2</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.5.3</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1481,8 +1481,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (49 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (49)</button>
+        <h4>Autodiagnóstico determinístico (53 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (53)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1601,7 +1601,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.5.2", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.5.3", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -3203,6 +3203,7 @@ var RAHC = (function () {
   var ESTADOS = ["positivo", "negado", "no interrogado", "no aplica"];
   var ETIQUETA_ESTADO = { "positivo": "Positivo", "negado": "Negados", "no interrogado": "No interrogado", "no aplica": "No aplica" };
   var ETIQUETA_ESTADO_SG = { "positivo": "Positivo", "negado": "Negado", "no interrogado": "No interrogado", "no aplica": "No aplica" };
+  var ETIQUETA_ESTADO_SEC = { "positivo": "Registrado", "negado": "Sin hallazgos", "no interrogado": "Pendiente", "no aplica": "No aplica" };
   var SECCIONES = [
     { id: "identificacion", etiqueta: "Ficha de identificación" },
     { id: "ahf", etiqueta: "Antecedentes heredofamiliares" },
@@ -3424,7 +3425,7 @@ var RAHC = (function () {
   function calcIMC(peso_kg, talla_cm) {
     var p = Number(peso_kg), t = Number(talla_cm), m;
     if (peso_kg === null || peso_kg === undefined || peso_kg === "" || talla_cm === null || talla_cm === undefined || talla_cm === "") { return null; }
-    if (!isFinite(p) || !isFinite(t) || p <= 0 || t <= 0) { return null; }
+    if (!isFinite(p) || !isFinite(t) || p <= 0 || t < 40 || t > 250 || p > 500) { return null; }
     m = t / 100;
     return Math.round((p / (m * m)) * 10) / 10;
   }
@@ -3444,7 +3445,12 @@ var RAHC = (function () {
   }
 
   /* ---------- Modelo común para texto y HTML ---------- */
-  function etq(e, singular) { return e ? (singular ? ETIQUETA_ESTADO_SG[e] : ETIQUETA_ESTADO[e]) || String(e) : ""; }
+  function esEstadoAparte(secId) { return !!secId && CON_ESTADO_APARTE.indexOf(secId) !== -1; }
+  function etq(e, singular, secId) {
+    if (!e) { return ""; }
+    if (esEstadoAparte(secId)) { return ETIQUETA_ESTADO_SEC[e] || String(e); }
+    return (singular ? ETIQUETA_ESTADO_SG[e] : ETIQUETA_ESTADO[e]) || String(e);
+  }
   function unidadEdad(u) { return u === "m" ? "meses" : u === "d" ? "días" : u === "a" || !u ? "años" : String(u); }
   function cieTxt(c) { return esObj(c) ? [s(c.codigo), s(c.texto)].filter(function (x) { return x; }).join(" ") : ""; }
   function vivoTxt(v) { return v === true ? "vivo" : v === false ? "finado" : ""; }
@@ -3462,7 +3468,9 @@ var RAHC = (function () {
   function modelo(doc) {
     var d = normalizar(doc), r = [], id = d.identificacion, f, i, it, filas, sg, parts, x;
     function sec(idc, estado, filasIn) {
-      for (var j = 0; j < SECCIONES.length; j++) { if (SECCIONES[j].id === idc) { r.push({ id: idc, etiqueta: SECCIONES[j].etiqueta, estado: estado || "", estadoEtiqueta: etq(estado), filas: filasIn }); return; } }
+      var estEtq = etq(estado, false, idc), j;
+      if (esEstadoAparte(idc) && estado === "no interrogado" && filasIn.length > 0) { estEtq = ""; }
+      for (j = 0; j < SECCIONES.length; j++) { if (SECCIONES[j].id === idc) { r.push({ id: idc, etiqueta: SECCIONES[j].etiqueta, estado: estado || "", estadoEtiqueta: estEtq, filas: filasIn }); return; } }
     }
     function fila(arr, et, v) { if (s(v) !== "") { arr.push([et, s(v)]); } }
     function numFila(arr, et, v, suf) { if (v !== null && v !== undefined && v !== "") { arr.push([et, String(v) + (suf || "")]); } }
@@ -3547,7 +3555,8 @@ var RAHC = (function () {
     if (x.glucosa_mgdl !== null && x.glucosa_mgdl !== "") { parts.push("Glucosa " + x.glucosa_mgdl + " mg/dL"); }
     if (x.peso_kg !== null && x.peso_kg !== "") { parts.push("Peso " + x.peso_kg + " kg"); }
     if (x.talla_cm !== null && x.talla_cm !== "") { parts.push("Talla " + x.talla_cm + " cm"); }
-    i = x.imc !== null && x.imc !== "" && x.imc !== undefined ? x.imc : calcIMC(x.peso_kg, x.talla_cm);
+    if (x.peso_kg !== null && x.peso_kg !== "" && x.talla_cm !== null && x.talla_cm !== "") { i = calcIMC(x.peso_kg, x.talla_cm); }
+    else { i = x.imc !== null && x.imc !== "" && x.imc !== undefined && isFinite(Number(x.imc)) && Number(x.imc) > 0 && Number(x.imc) < 150 ? Number(x.imc) : null; }
     if (i !== null) { parts.push("IMC " + i); }
     fila(f, "Signos vitales", parts.join(" | "));
     x = d.exploracion;
@@ -3591,6 +3600,15 @@ var RAHC = (function () {
   var TITULO = "HISTORIA CLÍNICA (NOM-004-SSA3-2012)";
   var PIE = "Borrador de apoyo (Resident Assist). El expediente oficial es el de la unidad.";
 
+  function medicoEfectivo(m, firma) {
+    var med = esObj(m) ? m : {};
+    if (s(med.nombre) || s(med.cedula)) { return med; }
+    if (esObj(firma) && (s(firma.nombre) || s(firma.cedula))) {
+      return { nombre: s(firma.nombre), tituloProf: s(firma.tituloProf), cedula: s(firma.cedula), titulo: s(firma.institucion), unidad: "", domicilio: "", tel: "" };
+    }
+    return med;
+  }
+
   function lineasMedico(m) {
     var med = m || {};
     return {
@@ -3600,7 +3618,7 @@ var RAHC = (function () {
   }
 
   function aTexto(doc, medico) {
-    var mo = modelo(doc), out = [], lm = lineasMedico(medico), i, j, sc, fl, n = 0;
+    var mo = modelo(doc), out = [], med = medicoEfectivo(medico, mo.doc.firma), lm = lineasMedico(med), i, j, sc, fl, n = 0;
     out.push(TITULO);
     if (lm.linea1) { out.push(lm.linea1); }
     if (lm.linea2) { out.push(lm.linea2); }
@@ -3624,8 +3642,8 @@ var RAHC = (function () {
 
   function aHtmlImpresion(doc, medico, escapeFn) {
     var esc = typeof escapeFn === "function" ? escapeFn : escapeBasico;
-    var mo = modelo(doc), lm = lineasMedico(medico), h = [], i, j, sc, fl, d = mo.doc, n = 0;
-    h.push('<div class="ps-head"><h2>' + esc(medico && medico.nombre ? medico.nombre : "Historia clínica") + "</h2>");
+    var mo = modelo(doc), med = medicoEfectivo(medico, mo.doc.firma), lm = lineasMedico(med), h = [], i, j, sc, fl, d = mo.doc, n = 0;
+    h.push('<div class="ps-head"><h2>' + esc(med && med.nombre ? med.nombre : "Historia clínica") + "</h2>");
     h.push('<div class="ps-meta">' + esc(lm.linea1) + (lm.linea2 ? "<br>" + esc(lm.linea2) : "") + "</div></div>");
     h.push('<div class="hc-titulo">' + esc(TITULO) + "</div>");
     for (i = 0; i < mo.secciones.length; i++) {
@@ -3723,6 +3741,20 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           hcEscribirMapa(m);
         } catch {}
       }
+      function hcTieneFirma(fi) { return !!(fi && (String(fi.nombre || "").trim() || String(fi.cedula || "").trim())); }
+      function hcEsFirmaImportada(doc) { return !!(doc && doc.extra && doc.extra.importadoDe && hcTieneFirma(doc.firma)); }
+      function hcMedicoEfectivo(doc) {
+        if (hcEsFirmaImportada(doc)) {
+          const fi = doc.firma;
+          return { nombre: fi.nombre || "", tituloProf: fi.tituloProf || "", cedula: fi.cedula || "", titulo: fi.institucion || "", unidad: "", domicilio: "", tel: "" };
+        }
+        return readMedico();
+      }
+      function hcAvisoTalla(talla) {
+        if (talla === null || talla === undefined || talla === "") return "";
+        const n = Number(talla);
+        return !Number.isFinite(n) || (n >= 40 && n <= 250) ? "" : " · Captura la talla en cm (40–250), no en metros";
+      }
       function hcCrear(f) {
         const d = RAHC.nuevo({
           app: "mg", appVersion: APP_META.version, fichaId: f.id, nombre: f.nombre || "", iniciales: f.nombre ? initialsOf(f.nombre) : "",
@@ -3749,7 +3781,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         if (!hcDoc || !hcFichaId) return false;
         clearTimeout(hcTimer);
         hcDoc.actualizada = RAHC.isoLocal(Date.now());
-        hcDoc.firma = RAHC.firmaDesde(readMedico());
+        if (!hcEsFirmaImportada(hcDoc)) hcDoc.firma = RAHC.firmaDesde(readMedico());
         const f = fichas.find((x) => x.id === hcFichaId);
         if (f && f.expiresAt) hcDoc.caduca = RAHC.isoLocal(f.expiresAt);
         const m = hcLeerMapa();
@@ -3787,7 +3819,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         }
         return '<label class="field">' + escapeHtml(label) + inner + "</label>";
       }
-      const hcEstSel = (p) => hcCampo(p, "Estado de esta sección", "sel", { opts: RAHC.estados.map((e) => [e, HC_ESTADO_ET[e]]) });
+      const hcEstSel = (p, secId) => hcCampo(p, "Estado de esta sección", "sel", { opts: RAHC.estados.map((e) => [e, RAHC.etiquetaEstado(e, true, secId)]) });
       const hcGrid = (arr) => '<div class="grid-2">' + arr.join("") + "</div>";
       function hcLista(p, titulo, campos) {
         const arr = hcGet(p) || [];
@@ -3836,39 +3868,42 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             hcCampo("ago.menopausia", "Menopausia (años)", "num")
           ]) + hcCampo("ago.mpf", "Método de planificación", "txt") + hcCampo("ago.citologia", "Citología cervical", "txt") + hcCampo("ago.mastografia", "Mastografía", "txt") + hcCampo("ago.texto", "Notas", "area");
         },
-        padecimientoActual: () => hcEstSel("estadoSecciones.padecimientoActual") + hcCampo("padecimientoActual.inicio", "Inicio", "txt") + hcCampo("padecimientoActual.texto", "Descripción", "area", { rows: 5 }),
+        padecimientoActual: () => hcEstSel("estadoSecciones.padecimientoActual", "padecimientoActual") + hcCampo("padecimientoActual.inicio", "Inicio", "txt") + hcCampo("padecimientoActual.texto", "Descripción", "area", { rows: 5 }),
         sistemas: () => RAHC.sistemas.map((s) => '<div class="hc-sis"><strong>' + escapeHtml(s[1]) + "</strong>" +
           hcCampo("sistemas." + s[0] + ".estado", "Estado", "sel", { opts: RAHC.estados.map((e) => [e, HC_ESTADO_ET[e]]) }) + hcCampo("sistemas." + s[0] + ".texto", "Detalle", "txt") + "</div>").join(""),
         exploracion: () => {
-          const im = hcGet("exploracion.signos.imc");
-          return hcEstSel("estadoSecciones.exploracion") + '<div class="mini-label">Signos vitales</div>' + hcGrid([
+          const im = hcGet("exploracion.signos.imc"), avT = hcAvisoTalla(hcGet("exploracion.signos.talla_cm"));
+          return hcEstSel("estadoSecciones.exploracion", "exploracion") + '<div class="mini-label">Signos vitales</div>' + hcGrid([
             hcCampo("exploracion.signos.taS", "TA sistólica", "num"), hcCampo("exploracion.signos.taD", "TA diastólica", "num"),
             hcCampo("exploracion.signos.fc", "FC (lpm)", "num"), hcCampo("exploracion.signos.fr", "FR (rpm)", "num"),
             hcCampo("exploracion.signos.temp_c", "Temp (°C)", "num"), hcCampo("exploracion.signos.spo2", "SpO₂ (%)", "num"),
             hcCampo("exploracion.signos.glucosa_mgdl", "Glucosa (mg/dL)", "num"), hcCampo("exploracion.signos.peso_kg", "Peso (kg)", "num"),
             hcCampo("exploracion.signos.talla_cm", "Talla (cm)", "num")
-          ]) + '<div class="hc-imc">IMC: <strong id="hc-imc">' + (im == null ? "—" : escapeHtml(im)) + "</strong> kg/m² (se calcula con peso y talla)</div>" +
+          ]) + '<div class="hc-imc">IMC: <strong id="hc-imc">' + (im == null ? "—" : escapeHtml(im)) + '</strong> kg/m² (se calcula con peso y talla)<span id="hc-imc-aviso" style="color:var(--danger-ink);font-weight:600">' + escapeHtml(avT) + "</span></div>" +
             hcCampo("exploracion.habitus", "Habitus exterior", "txt") + hcCampo("exploracion.cabeza", "Cabeza", "txt") + hcCampo("exploracion.cuello", "Cuello", "txt") +
             hcCampo("exploracion.torax", "Tórax", "txt") + hcCampo("exploracion.abdomen", "Abdomen", "txt") + hcCampo("exploracion.genitales", "Genitales", "txt") +
             hcCampo("exploracion.extremidades", "Extremidades", "txt") + hcCampo("exploracion.neurologico", "Neurológico", "txt") + hcCampo("exploracion.piel", "Piel y tegumentos", "txt");
         },
-        resultadosPrevios: () => hcEstSel("estadoSecciones.resultadosPrevios") + hcLista("resultadosPrevios", "Estudios y resultados", [{ k: "fecha", l: "Fecha" }, { k: "estudio", l: "Estudio" }, { k: "resultado", l: "Resultado", t: "area", rows: 2 }]),
-        diagnosticos: () => hcEstSel("estadoSecciones.diagnosticos") + hcLista("diagnosticos", "Diagnósticos", [
+        resultadosPrevios: () => hcEstSel("estadoSecciones.resultadosPrevios", "resultadosPrevios") + hcLista("resultadosPrevios", "Estudios y resultados", [{ k: "fecha", l: "Fecha" }, { k: "estudio", l: "Estudio" }, { k: "resultado", l: "Resultado", t: "area", rows: 2 }]),
+        diagnosticos: () => hcEstSel("estadoSecciones.diagnosticos", "diagnosticos") + hcLista("diagnosticos", "Diagnósticos", [
           { k: "texto", l: "Diagnóstico" }, { k: "cie10.codigo", l: "CIE-10 código (manual)" }, { k: "cie10.texto", l: "CIE-10 texto (manual)" },
           { k: "tipo", l: "Tipo", t: "sel", opts: [["principal", "Principal"], ["secundario", "Secundario"]] },
           { k: "certeza", l: "Certeza", t: "sel", opts: [["presuntivo", "Presuntivo"], ["confirmado", "Confirmado"]] }
         ]),
-        plan: () => hcEstSel("estadoSecciones.plan") + hcCampo("plan.texto", "Plan", "area") + hcCampo("plan.estudios", "Estudios solicitados", "area", { rows: 2 }) + hcCampo("plan.interconsultas", "Interconsultas", "area", { rows: 2 }) + hcCampo("plan.tratamiento", "Tratamiento", "area"),
-        pronostico: () => hcEstSel("estadoSecciones.pronostico") + hcCampo("pronostico.vida", "Para la vida", "txt") + hcCampo("pronostico.funcion", "Para la función", "txt") + hcCampo("pronostico.texto", "Notas", "area", { rows: 2 }),
+        plan: () => hcEstSel("estadoSecciones.plan", "plan") + hcCampo("plan.texto", "Plan", "area") + hcCampo("plan.estudios", "Estudios solicitados", "area", { rows: 2 }) + hcCampo("plan.interconsultas", "Interconsultas", "area", { rows: 2 }) + hcCampo("plan.tratamiento", "Tratamiento", "area"),
+        pronostico: () => hcEstSel("estadoSecciones.pronostico", "pronostico") + hcCampo("pronostico.vida", "Para la vida", "txt") + hcCampo("pronostico.funcion", "Para la función", "txt") + hcCampo("pronostico.texto", "Notas", "area", { rows: 2 }),
         firma: () => {
-          const m = readMedico();
-          return '<p class="cfg-help">Se copian de «Datos del médico» (Receta). La firma es autógrafa al imprimir: la app nunca guarda imagen de firma.</p>' +
+          const m = hcMedicoEfectivo(hcDoc), imp = hcEsFirmaImportada(hcDoc);
+          const ayuda = imp
+            ? "Historia importada: se conserva el médico autor del archivo. La firma es autógrafa al imprimir: la app nunca guarda imagen de firma."
+            : "Se copian de «Datos del médico» (Receta). La firma es autógrafa al imprimir: la app nunca guarda imagen de firma.";
+          return '<p class="cfg-help">' + ayuda + "</p>" +
             [["Médico", m.nombre], ["Título", m.tituloProf], ["Cédula profesional", m.cedula], ["Institución del título", m.titulo]].map((r) => '<div class="hc-ro"><span>' + r[0] + "</span><strong>" + (escapeHtml(r[1]) || "—") + "</strong></div>").join("");
         }
       };
       function hcBadge(id) {
         const e = HC_EST_PATH[id] ? hcGet(HC_EST_PATH[id]) : "";
-        return e ? '<span class="badge ' + (e === "positivo" ? "ok" : e === "no interrogado" ? "warn" : "") + '">' + escapeHtml(HC_ESTADO_ET[e] || e) + "</span>" : "";
+        return e ? '<span class="badge ' + (e === "positivo" ? "ok" : e === "no interrogado" ? "warn" : "") + '">' + escapeHtml(RAHC.etiquetaEstado(e, true, id)) + "</span>" : "";
       }
       function hcSeccionHtml(s, i) {
         return '<details class="hc-sec" data-sec="' + s.id + '"' + (hcAbiertos[s.id] ? " open" : "") + '><summary><span class="hc-sec-t">' + (i + 1) + ". " + escapeHtml(s.etiqueta) +
@@ -3892,7 +3927,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         hcDoc = guardada ? RAHC.normalizar(guardada) : hcCrear(f);
         hcFichaId = fichaId; hcSucio = false;
         if (f.expiresAt) hcDoc.caduca = RAHC.isoLocal(f.expiresAt);
-        hcDoc.firma = RAHC.firmaDesde(readMedico());
+        if (!hcEsFirmaImportada(hcDoc)) hcDoc.firma = RAHC.firmaDesde(readMedico());
         hcMensaje(guardada ? "" : "Historia nueva: se guarda en cuanto captures algo.", "");
         hcRender();
         $("modal-hc").classList.add("open");
@@ -3918,6 +3953,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           const imc = RAHC.calcIMC(hcGet("exploracion.signos.peso_kg"), hcGet("exploracion.signos.talla_cm"));
           hcSet("exploracion.signos.imc", imc);
           if ($("hc-imc")) $("hc-imc").textContent = imc == null ? "—" : String(imc);
+          if ($("hc-imc-aviso")) $("hc-imc-aviso").textContent = hcAvisoTalla(hcGet("exploracion.signos.talla_cm"));
         }
         const det = el.closest("details"), sec = det ? det.dataset.sec : "";
         if (p === "identificacion.sexo") {
@@ -3951,11 +3987,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       $("hc-form").addEventListener("toggle", (e) => { const d = e.target; if (d && d.dataset && d.dataset.sec) hcAbiertos[d.dataset.sec] = d.open; }, true);
       $("btn-close-hc").addEventListener("click", hcCerrar);
       $("btn-hc-guardar").addEventListener("click", () => hcGuardar(false));
-      $("btn-hc-copiar").addEventListener("click", () => { if (hcDoc) copyText(RAHC.aTexto(hcDoc, readMedico())); });
+      $("btn-hc-copiar").addEventListener("click", () => { if (hcDoc) copyText(RAHC.aTexto(hcDoc, hcMedicoEfectivo(hcDoc))); });
       $("btn-hc-imprimir").addEventListener("click", () => {
         if (!hcDoc) return;
         hcGuardar(true);
-        $("print-sheet").innerHTML = RAHC.aHtmlImpresion(hcDoc, readMedico(), escapeHtml);
+        $("print-sheet").innerHTML = RAHC.aHtmlImpresion(hcDoc, hcMedicoEfectivo(hcDoc), escapeHtml);
         document.body.classList.add("print-sheet-active");
         window.print();
         setTimeout(() => document.body.classList.remove("print-sheet-active"), 500);
@@ -4015,9 +4051,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         try {
           const out = await hcCifrar(hcDoc, pass);
           const a = document.createElement("a");
-          a.href = URL.createObjectURL(new Blob([out], { type: "application/octet-stream" }));
+          const url = URL.createObjectURL(new Blob([out], { type: "application/octet-stream" }));
+          a.href = url;
           a.download = "HC-" + todayISO() + ".ra-hc";
           a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
           showToast("Archivo .ra-hc cifrado descargado.");
         } catch { showToast("No se pudo cifrar el archivo."); }
       });
@@ -4034,7 +4072,8 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           const v = RAHC.validar(nd);
           if (!v.ok) { showToast("El archivo no es una historia clínica válida."); return; }
           if (!await appConfirm("Importar historia clínica", "Se reemplazará la historia clínica de este paciente con la del archivo. ¿Continuar?")) return;
-          if (nd.origen.fichaId !== hcFichaId) { nd.extra.importadoDe = { fichaId: nd.origen.fichaId, app: nd.origen.app }; nd.origen.fichaId = hcFichaId; }
+          nd.extra.importadoDe = { fichaId: nd.origen.fichaId, app: nd.origen.app, firmaOriginal: JSON.parse(JSON.stringify(nd.firma)) };
+          nd.origen.fichaId = hcFichaId;
           const f = fichas.find((x) => x.id === hcFichaId);
           if (f && f.expiresAt) nd.caduca = RAHC.isoLocal(f.expiresAt);
           hcDoc = nd;
@@ -4198,7 +4237,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 49 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 53 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -4298,9 +4337,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         const b64 = (arr) => RAC.crypto.b64(arr);
         const out = JSON.stringify({ app: "resident-assist-backup", v: 2, iter: RA_BK_ITER, salt: b64(salt), iv: b64(iv), ct: b64(ct) }, null, 2);
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([out], { type: "application/json" }));
+        const url = URL.createObjectURL(new Blob([out], { type: "application/json" }));
+        a.href = url;
         a.download = "mg-assist-respaldo-" + todayISO() + ".json";
         a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         showToast("Respaldo cifrado descargado.");
       });
       $("bk-file").addEventListener("change", async (e) => {
@@ -4320,7 +4361,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 49 Pruebas Determinísticas Reales
+      // 53 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -4601,6 +4642,79 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
               RAC = sv; window.fetch = realFetch;
               kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
             }
+          }],
+          ["v1.5.3: historia importada conserva el médico autor original al abrir, guardar, copiar e imprimir", () => {
+            const rawHc = localStorage.getItem(HC_KEY), sF = fichas, sA = activeFichaId, hadOpen = $("modal-hc").classList.contains("open");
+            const sMed = [K("med_nombre"), K("med_cedula")].map((k) => localStorage.getItem(k));
+            try {
+              localStorage.setItem(K("med_nombre"), "Dr. Local Teléfono"); localStorage.setItem(K("med_cedula"), "111111");
+              fichas = [{ id: "ra-test-imp", nombre: "Paciente Imp", sexo: "F", expiresAt: Date.now() + 3600000 }];
+              const docImp = RAHC.nuevo({ app: "mg", fichaId: "ra-otra", nombre: "Paciente Imp", sexo: "F", medico: { nombre: "Dra. Autora Original", cedula: "7654321", tituloProf: "Médico Cirujano", titulo: "UNAM" } });
+              docImp.origen.fichaId = "ra-test-imp";
+              docImp.extra.importadoDe = { fichaId: "ra-otra", app: "mg", firmaOriginal: JSON.parse(JSON.stringify(docImp.firma)) };
+              localStorage.setItem(HC_KEY, JSON.stringify({ "ra-test-imp": docImp }));
+              hcAbrir("ra-test-imp");
+              const okAbrir = hcDoc.firma.nombre === "Dra. Autora Original" && hcDoc.firma.cedula === "7654321";
+              hcDoc.padecimientoActual.texto = "Control";
+              hcGuardar(true);
+              const guardada = hcLeerMapa()["ra-test-imp"];
+              const txt = RAHC.aTexto(hcDoc, hcMedicoEfectivo(hcDoc));
+              const html = RAHC.aHtmlImpresion(hcDoc, hcMedicoEfectivo(hcDoc), escapeHtml);
+              return okAbrir && guardada.firma.nombre === "Dra. Autora Original" && guardada.firma.cedula === "7654321" &&
+                /Dra\. Autora Original/.test(txt) && !/Dr\. Local Teléfono/.test(txt) &&
+                /Dra\. Autora Original/.test(html) && !/Dr\. Local Teléfono/.test(html);
+            } finally {
+              clearTimeout(hcTimer);
+              $("modal-hc").classList.toggle("open", hadOpen);
+              hcDoc = null; hcFichaId = null; hcSucio = false; $("hc-form").innerHTML = ""; hcMensaje("", "");
+              fichas = sF; activeFichaId = sA;
+              if (rawHc === null) localStorage.removeItem(HC_KEY); else localStorage.setItem(HC_KEY, rawHc);
+              [K("med_nombre"), K("med_cedula")].forEach((k, i) => { if (sMed[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, sMed[i]); });
+            }
+          }],
+          ["v1.5.3: IMC valida talla en cm (40–250) y avisa si se captura en metros (1.70)", () => {
+            const rawHc = localStorage.getItem(HC_KEY), sF = fichas, sA = activeFichaId, hadOpen = $("modal-hc").classList.contains("open");
+            try {
+              fichas = [{ id: "ra-test-imc", nombre: "Ana", peso: 70, talla: 1.70, expiresAt: Date.now() + 3600000 }];
+              hcAbrir("ra-test-imc");
+              const m1 = $("hc-imc").textContent, a1 = $("hc-imc-aviso").textContent;
+              const inp = document.querySelector('#hc-form [data-hc="exploracion.signos.talla_cm"]');
+              inp.value = "170"; inp.dispatchEvent(new Event("input", { bubbles: true }));
+              const m2 = $("hc-imc").textContent, a2 = $("hc-imc-aviso").textContent;
+              return RAHC.calcIMC(70, 1.70) === null && RAHC.calcIMC(70, 170) === 24.2 &&
+                m1 === "—" && /40–250/.test(a1) && m2 === "24.2" && a2 === "";
+            } finally {
+              clearTimeout(hcTimer);
+              $("modal-hc").classList.toggle("open", hadOpen);
+              hcDoc = null; hcFichaId = null; hcSucio = false; $("hc-form").innerHTML = ""; hcMensaje("", "");
+              fichas = sF; activeFichaId = sA;
+              if (rawHc === null) localStorage.removeItem(HC_KEY); else localStorage.setItem(HC_KEY, rawHc);
+            }
+          }],
+          ["v1.5.3: secciones clínicas muestran Pendiente / Sin hallazgos / Registrado y omiten Pendiente si ya hay datos", () => {
+            const d = RAHC.nuevo({ app: "mg", nombre: "Px", sexo: "F" });
+            d.ahf.estado = "negado";
+            d.estadoSecciones.exploracion = "negado";
+            d.estadoSecciones.plan = "positivo";
+            d.padecimientoActual.texto = "Tos de 2 días";
+            const txt = RAHC.aTexto(d, { nombre: "Dr. X" });
+            const html = RAHC.aHtmlImpresion(d, { nombre: "Dr. X" }, escapeHtml);
+            return hcBadge && RAHC.etiquetaEstado("no interrogado", true, "plan") === "Pendiente" &&
+              RAHC.etiquetaEstado("negado", true, "exploracion") === "Sin hallazgos" &&
+              RAHC.etiquetaEstado("positivo", true, "plan") === "Registrado" &&
+              /ANTECEDENTES HEREDOFAMILIARES\s+\[Negados\]/.test(txt) &&
+              /EXPLORACIÓN FÍSICA\s+\[Sin hallazgos\]/.test(txt) &&
+              /PRONÓSTICO\s+\[Pendiente\]/.test(txt) &&
+              !/PADECIMIENTO ACTUAL\s+\[(?:Pendiente|No interrogado)\]/.test(txt) &&
+              /Sin hallazgos/.test(html) && !/Exploración física.*Negados/.test(html);
+          }],
+          ["v1.5.3: exportar .ra-hc y respaldo cifrado liberan URL temporal con revokeObjectURL", () => {
+            const expSrc = String(hcCifrar) + String($("btn-hc-exportar").onclick || "") + document.documentElement.innerHTML;
+            const b1 = expSrc.indexOf('a.download = "HC-" + todayISO() + ".ra-hc";');
+            const b2 = expSrc.indexOf('a.download = "mg-assist-respaldo-" + todayISO() + ".json";');
+            return b1 !== -1 && b2 !== -1 &&
+              expSrc.slice(b1, b1 + 260).indexOf("URL.revokeObjectURL") !== -1 &&
+              expSrc.slice(b2, b2 + 260).indexOf("URL.revokeObjectURL") !== -1;
           }]
         ];
         let ok = 0; const fails = [];
