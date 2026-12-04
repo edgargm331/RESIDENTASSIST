@@ -11,11 +11,14 @@ h = L("index.html"); m = re.search(r'id: "%s",(.*?)(?=\n\s*id: "|\n\s*\];)' % re
 pv = "v" if ('version: "v%s"' % vo) in b else ""  # Hub v0.9 escribe la versión con «v»
 S("index.html", h.replace(b, rep(rep(b, 'version: "%s%s"' % (pv, vo), 'version: "%s%s"' % (pv, vn), 1), '"%d pruebas"' % po, '"%d pruebas"' % pn, 1), 1))
 c = L("CLAUDE.md"); m = re.search(r"^\| %s \| [^|]+ \| v?%s \| %d \|" % (re.escape(i), re.escape(vo), po), c, re.M); assert m, "CLAUDE.md"
-S("CLAUDE.md", c.replace(m.group(0), m.group(0).replace("| %s | %d |" % (vo, po), "| %s | %d |" % (vn, pn)), 1))
+S("CLAUDE.md", c.replace(m.group(0), re.sub(r"\| (v?)%s \| %d \|" % (re.escape(vo), po), lambda k: "| %s%s | %d |" % (k.group(1), vn, pn), m.group(0)), 1))
 r = L("README.md"); m = re.search(r"^.*%s/ .*%s .*\(%d pruebas" % (re.escape(i), re.escape(vo), po), r, re.M); assert m, "README"
 S("README.md", r.replace(m.group(0), m.group(0).replace(vo, vn).replace("(%d pruebas" % po, "(%d pruebas" % pn), 1))
-e = L("pruebas/e2e_ra.cjs"); a = "'%s-assist-%s'" % (i, vo); n = e.count(a)
-if n: S("pruebas/e2e_ra.cjs", e.replace(a, "'%s-assist-%s'" % (i, vn)))
-p = "docs/Resident-Assist-plan.md"; s = L(p); m = re.search(r"\b\w+ %d/%d \(%s\b" % (po, po, re.escape(vo)), s)
+e = L("pruebas/e2e_ra.cjs"); n = 0
+for pv in ("", "v"):
+    a = "'%s-assist-%s%s'" % (i, pv, vo); k = e.count(a)
+    if k: e = e.replace(a, "'%s-assist-%s%s'" % (i, pv, vn)); n += k
+if n: S("pruebas/e2e_ra.cjs", e)
+p = "docs/Resident-Assist-plan.md"; s = L(p); m = re.search(r"\b\w+ %d/%d \(v?%s\b" % (po, po, re.escape(vo)), s)
 if m: S(p, s.replace(m.group(0), m.group(0).replace("%d/%d" % (po, po), "%d/%d" % (pn, pn)).replace(vo, vn), 1))
 print("ok", i, vn, "e2e:", n, "plan:", bool(m))

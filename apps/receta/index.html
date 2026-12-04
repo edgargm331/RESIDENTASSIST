@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.6 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.7 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -206,6 +206,21 @@
       background: var(--inset); font-size: 12px; display: inline-flex; align-items: center; gap: 5px;
     }
     .pill.active { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); font-weight: 700; }
+    /* v1.7 · captura fluida */
+    .quick-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 4px; }
+    .quick-pills::-webkit-scrollbar { display: none; }
+    .quick-pills .pill { flex: none; min-height: 34px; padding: 0 12px; cursor: pointer; color: var(--text); }
+    .quick-pills .pill:active { transform: scale(0.96); }
+    .qp-lbl { font-size: 11px; color: var(--muted-2); margin: 2px 0 0; }
+    .rx-dock {
+      position: fixed; left: var(--gutter); right: var(--gutter); bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 44;
+      display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 18px;
+      background: var(--nav-bg); border: 1px solid var(--gold-line);
+      -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
+    }
+    .rx-dock .btn { margin-left: auto; min-height: 40px; padding: 0 16px; }
+    .rx-dock-spacer { height: 64px; }
+    body.has-rx-dock .toast { bottom: calc(142px + env(safe-area-inset-bottom)); }
 
     .cat-list { max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 2px; }
     .cat-row {
@@ -306,7 +321,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.6</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.7</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -546,6 +561,8 @@
               <option value="Dermatología, oftalmología, ORL, reumatología y otros">05 · Derma / Oft / ORL / Otros</option>
             </select>
           </div>
+          <p class="qp-lbl hidden" id="rx-recent-lbl">Usados recientemente (1 toque, con tu último esquema)</p>
+          <div class="quick-pills hidden" id="rx-recent"></div>
           <div class="cat-list" id="rx-cat-results"></div>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-rx-free-med">+ Agregar medicamento libre (sin verificación de alertas)</button>
         </div>
@@ -560,6 +577,7 @@
             <div><label class="mini-label" for="rx-ed-gen">Genérico *</label><input type="text" id="rx-ed-gen" /></div>
             <div><label class="mini-label" for="rx-ed-pres">Presentación *</label><input type="text" id="rx-ed-pres" placeholder="Ej. tabletas 500 mg" /></div>
           </div>
+          <div class="quick-pills" id="rx-qp-pres" aria-label="Presentaciones del catálogo"></div>
           <div class="grid-3">
             <div><label class="mini-label" for="rx-ed-via">Vía *</label><input type="text" id="rx-ed-via" placeholder="oral" /></div>
             <div><label class="mini-label" for="rx-ed-dosis">Dosis por toma *</label><input type="text" id="rx-ed-dosis" placeholder="Ej. 1 tableta (500 mg)" /></div>
@@ -570,6 +588,13 @@
             <div><label class="mini-label" for="rx-ed-dias">Duración (días) *</label><input type="number" id="rx-ed-dias" min="1" max="365" placeholder="7" /></div>
             <div><label class="mini-label" for="rx-ed-cant">Cantidad a surtir *</label><input type="number" id="rx-ed-cant" min="1" max="999" placeholder="21" /></div>
           </div>
+          <p class="qp-lbl">Dosis</p>
+          <div class="quick-pills" id="rx-qp-dosis"></div>
+          <p class="qp-lbl">Cada</p>
+          <div class="quick-pills" id="rx-qp-freq"></div>
+          <p class="qp-lbl">Días</p>
+          <div class="quick-pills" id="rx-qp-dias"></div>
+          <p class="muted hidden" id="rx-cant-hint" style="font-size:12px;margin:0"></p>
           <div><label class="mini-label" for="rx-ed-ind">Indicaciones del fármaco</label><input type="text" id="rx-ed-ind" placeholder="Ej. tomar con alimentos" /></div>
           <button type="button" class="btn btn-primary" id="btn-rx-ed-add">Agregar a la receta</button>
         </div>
@@ -592,6 +617,12 @@
             <button type="button" class="btn btn-primary" id="btn-rx-emit-pdf"><svg class="ic"><use href="#i-pdf"/></svg> Emitir y generar PDF</button>
             <button type="button" class="btn btn-secondary" id="btn-rx-print">Imprimir (respaldo)</button>
           </div>
+        </div>
+        <div class="rx-dock-spacer hidden" id="rx-dock-spacer"></div>
+        <div class="rx-dock hidden" id="rx-dock" role="region" aria-label="Emitir receta">
+          <span><strong id="rx-dock-n">0</strong> <span class="muted" id="rx-dock-lbl">medicamentos</span></span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-rx-dock-ver">Revisar</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-rx-dock-emit">Emitir PDF</button>
         </div>
       </div>
     </section>
@@ -713,8 +744,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (73 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (73)</button>
+          <h3>Autodiagnóstico determinístico (76 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (76)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -995,7 +1026,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.6";
+      const VERSION = "1.7";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -2252,6 +2283,7 @@
           $("kpi-folio").textContent = formatFolio(stateRecetas.nextFolio);
           $("rx-folio-badge").textContent = formatFolio(stateRecetas.nextFolio);
           renderTplList();
+          renderRecientes();
           updateHistBadge();
           $("kpi-folio-e").textContent = formatFolioE(stateEstudios.nextFolio);
           $("kpi-folio-ref").textContent = formatFolioRef(stateRefs.nextFolio);
@@ -2732,6 +2764,120 @@
       });
       renderTplList();
 
+      /* --------------------------------------------------- v1.7 · Captura fluida */
+      /* Cantidad a surtir: solo se calcula para formas que se cuentan (tableta, cápsula…); gotas, mL o aplicaciones se dejan al médico. */
+      const RX_CONTABLES = ["tableta", "tabletas", "capsula", "capsulas", "comprimido", "comprimidos", "gragea", "grageas", "sobre", "sobres", "ovulo", "ovulos", "supositorio", "supositorios", "parche", "parches"];
+      function rxAutoCant(dosis, freqH, dias) {
+        const m = tplNorm(dosis).trim().match(/^(\d+(?:[.,]\d+)?|½)\s+([a-z]+)/);
+        if (!m) return 0;
+        const n = m[1] === "½" ? 0.5 : Number(m[1].replace(",", "."));
+        const f = Number(freqH), d = Number(dias);
+        if (!(n > 0) || !(f > 0) || !(d > 0) || RX_CONTABLES.indexOf(m[2]) < 0) return 0;
+        const c = Math.ceil(n * (24 / f) * d - 1e-9);
+        return c >= 1 && c <= 999 ? c : 0;
+      }
+      /* Presentaciones del catálogo como píldoras (sin las inyectables) y la forma de una toma («1 tableta»). */
+      function rxPresOptions(cat) {
+        return String((cat && cat.pres) || "").split(";").map((s) => s.trim()).filter((s) => s && !/inyectable|\bIV\b|\bIM\b/i.test(s)).slice(0, 6);
+      }
+      function rxDosisOptions(pres) {
+        const p = tplNorm(pres);
+        const formas = [["tableta", "tableta", "tabletas"], ["capsula", "cápsula", "cápsulas"], ["comprimido", "comprimido", "comprimidos"], ["gragea", "gragea", "grageas"], ["sobre", "sobre", "sobres"], ["ovulo", "óvulo", "óvulos"], ["supositorio", "supositorio", "supositorios"]];
+        const hay = formas.filter((x) => p.indexOf(x[0]) >= 0).sort((a, b) => p.indexOf(a[0]) - p.indexOf(b[0]));
+        const f = hay[0];
+        if (!f) return [];
+        return ["1 " + f[1], "2 " + f[2], "½ " + f[1]];
+      }
+      /* Últimos fármacos del catálogo recetados (más reciente primero), con el esquema que usaste la última vez. Nunca Grupo I ni libres. */
+      function rxRecientes(recetas, n) {
+        const out = [], vistos = new Set();
+        const lista = (recetas || []).slice().sort((a, b) => String(b.creada || b.creado || b.fecha || "").localeCompare(String(a.creada || a.creado || a.fecha || "")));
+        for (const r of lista) {
+          if (r.estado === "anulada") continue;
+          for (const it of r.items || []) {
+            if (!it || !it.catId || vistos.has(it.catId)) continue;
+            const cat = CATALOG.find((m) => m.id === it.catId);
+            if (!cat || cat.frac === "I") continue;
+            vistos.add(it.catId);
+            out.push({ cat, pre: { pres: it.pres, via: it.via, dosis: it.dosis, mgToma: it.mgToma, freqH: it.freqH, dias: it.dias, cant: it.cant, ind: it.ind } });
+            if (out.length >= (n || 8)) return out;
+          }
+        }
+        return out;
+      }
+      let rxCantManual = false;
+      function qpRender(hostId, values, current, onPick, fmt) {
+        const host = $(hostId);
+        if (!host) return;
+        host.innerHTML = "";
+        values.forEach((v) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "pill" + (String(v) === String(current) ? " active" : "");
+          b.textContent = fmt ? fmt(v) : String(v);
+          b.onclick = () => onPick(v);
+          host.appendChild(b);
+        });
+        host.classList.toggle("hidden", !values.length);
+      }
+      function rxEdRefreshPills() {
+        const cat = pendingRxEdit;
+        qpRender("rx-qp-pres", rxPresOptions(cat), $("rx-ed-pres").value.trim(), (v) => { $("rx-ed-pres").value = v; rxEdRefreshPills(); });
+        qpRender("rx-qp-dosis", rxDosisOptions($("rx-ed-pres").value), $("rx-ed-dosis").value.trim(), (v) => { $("rx-ed-dosis").value = v; rxEdAutoCant(); rxEdRefreshPills(); });
+        qpRender("rx-qp-freq", [4, 6, 8, 12, 24], $("rx-ed-freq-h").value, (v) => { $("rx-ed-freq-h").value = String(v); rxEdAutoCant(); rxEdRefreshPills(); }, (v) => "c/" + v + " h");
+        qpRender("rx-qp-dias", [1, 3, 5, 7, 10, 14, 30], $("rx-ed-dias").value, (v) => { $("rx-ed-dias").value = String(v); rxEdAutoCant(); rxEdRefreshPills(); }, (v) => v + (v === 1 ? " día" : " días"));
+      }
+      function rxEdAutoCant() {
+        const c = rxAutoCant($("rx-ed-dosis").value, $("rx-ed-freq-h").value, $("rx-ed-dias").value);
+        const hint = $("rx-cant-hint");
+        if (c && !rxCantManual) {
+          $("rx-ed-cant").value = String(c);
+          hint.textContent = "Cantidad calculada: " + c + " (" + numeroEnLetras(c).toLowerCase() + "). Cámbiala si lo necesitas.";
+          hint.classList.remove("hidden");
+        } else hint.classList.add("hidden");
+      }
+      ["rx-ed-dosis", "rx-ed-freq-h", "rx-ed-dias"].forEach((id) => $(id).addEventListener("input", () => { rxEdAutoCant(); rxEdRefreshPills(); }));
+      $("rx-ed-pres").addEventListener("input", rxEdRefreshPills);
+      $("rx-ed-cant").addEventListener("input", () => { rxCantManual = $("rx-ed-cant").value.trim() !== ""; $("rx-cant-hint").classList.add("hidden"); });
+      function renderRecientes() {
+        const host = $("rx-recent");
+        if (!host) return;
+        const q = $("rx-cat-q").value.trim();
+        const rec = vaultDek && !q ? rxRecientes(stateRecetas.items, 8) : [];
+        host.innerHTML = "";
+        rec.forEach(({ cat, pre }) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "pill";
+          b.textContent = cat.gen.replace(/\s*\(.*\)$/, "");
+          b.title = [pre.dosis, pre.freqH ? "c/" + pre.freqH + " h" : "", pre.dias ? pre.dias + " días" : ""].filter(Boolean).join(" · ");
+          b.onclick = () => openCatEditor(cat, pre);
+          host.appendChild(b);
+        });
+        host.classList.toggle("hidden", !rec.length);
+        $("rx-recent-lbl").classList.toggle("hidden", !rec.length);
+      }
+      $("rx-cat-q").addEventListener("input", renderRecientes);
+      $("rx-cat-q").addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        const rows = document.querySelectorAll("#rx-cat-results .cat-row");
+        if (rows.length >= 1) { e.preventDefault(); rows[0].click(); }
+      });
+      /* Barra fija: aparece cuando hay medicamentos y los botones de emitir no están a la vista. */
+      let rxEmitVisible = false;
+      function renderRxDock() {
+        const n = rxDraftItems.length;
+        $("rx-dock-n").textContent = String(n);
+        $("rx-dock-lbl").textContent = n === 1 ? "medicamento" : "medicamentos";
+        const show = !!vaultDek && n > 0 && !rxEmitVisible;
+        $("rx-dock").classList.toggle("hidden", !show);
+        document.body.classList.toggle("has-rx-dock", show);
+        $("rx-dock-spacer").classList.toggle("hidden", !(vaultDek && n > 0));
+      }
+      try {
+        new IntersectionObserver((ents) => { ents.forEach((en) => { rxEmitVisible = en.isIntersecting; }); renderRxDock(); }).observe($("btn-rx-emit-pdf"));
+      } catch (_) {}
+      $("btn-rx-dock-emit").addEventListener("click", () => handleEmit(false));
+      $("btn-rx-dock-ver").addEventListener("click", () => { try { $("rx-items-list").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) {} });
+
       function openCatEditor(cat, pre, idx) {
         if (cat.frac === "I") {
           showToast("Grupo I: estupefaciente (art. 234 LGS), recetario especial COFEPRIS con código de barras; bloqueado en la app.");
@@ -2762,6 +2908,9 @@
           if (pre.ind) $("rx-ed-ind").value = pre.ind;
           if (pre.sigOrigen) $("rx-ed-info").textContent += " · Texto de la app de origen: «" + pre.sigOrigen + "»";
         }
+        rxCantManual = !!(pre && Number(pre.cant) > 0);
+        $("rx-cant-hint").classList.add("hidden");
+        rxEdRefreshPills();
         $("rx-editor-card").classList.remove("hidden");
         try { $("rx-editor-card").scrollIntoView({ block: "center" }); } catch (_) {}
       }
@@ -2797,6 +2946,8 @@
         pendingRxEdit = null; pendingRxPre = null; rxEditIdx = null;
         $("rx-editor-card").classList.add("hidden");
         renderRxItems();
+        if ($("rx-cat-q").value) { $("rx-cat-q").value = ""; renderCatalogSearch(); renderRecientes(); }
+        showToast("Agregado: " + item.gen + ". Busca el siguiente o emite.");
       });
 
       function fmReset() {
@@ -2873,6 +3024,7 @@
         ev.info.forEach((t) => { const d = document.createElement("div"); d.className = "alert ok"; d.textContent = t; abox.appendChild(d); });
         if (rxImportCtx && rxDraftItems.length) rxImportCtx.alertasOrigen.forEach((t) => { const d = document.createElement("div"); d.className = "alert warn"; d.textContent = "Desde " + rxImportCtx.appNombre + ": " + t; abox.appendChild(d); });
         $("rx-allergy-reason-wrap").classList.toggle("hidden", !ev.hasClassAllergy);
+        renderRxDock();
       }
 
       async function handleEmit(usePrintFallback) {
@@ -4293,7 +4445,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 73 Pruebas determinísticas */
+      /* --------------------------------------------------- 76 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -5025,6 +5177,32 @@
           await unlockVault("frase-bk-tpl-10", false);
           return tiene && vieja && statePlantillas.items.length === 1 && statePlantillas.items[0].nombre === "TPL_BK";
         }));
+
+        t("74. Cantidad a surtir calculada solo en formas contables: 1 tableta c/8 h x 7 d = 21; 2 cápsulas c/8 h x 5 d = 30; ½ tableta c/12 h x 3 d = 3; gotas y mL no se calculan (v1.7)", () =>
+          rxAutoCant("1 tableta (500 mg)", 8, 7) === 21 && rxAutoCant("2 cápsulas (1,000 mg)", 8, 5) === 30 && rxAutoCant("½ tableta", 12, 3) === 3 &&
+          rxAutoCant("1 sobre (3 g) en dosis única", 24, 1) === 1 && rxAutoCant("4 gotas en el oído", 12, 7) === 0 && rxAutoCant("5 mL", 8, 5) === 0 &&
+          rxAutoCant("1 tableta", 0, 5) === 0 && rxAutoCant("tomar 1", 8, 5) === 0 && rxAutoCant("1 tableta", 1, 365) === 0);
+        t("75. Píldoras: presentaciones del catálogo sin inyectables y forma de una toma según la presentación (v1.7)", () => {
+          const amox = CATALOG.find((m) => m.id === "amoxicilina");
+          const para = CATALOG.find((m) => m.id === "paracetamol");
+          const pp = rxPresOptions(para);
+          return rxPresOptions(amox).length >= 2 && pp.length >= 3 && pp.every((s) => !/IV|inyectable/i.test(s)) &&
+            rxDosisOptions("Tabletas 500 mg")[0] === "1 tableta" && rxDosisOptions("cápsulas de 100 mg")[1] === "2 cápsulas" &&
+            rxDosisOptions("Suspensión 250 mg/5 mL").length === 0 && rxDosisOptions("Cápsulas/tabletas 500 mg")[0] === "1 cápsula" && rxPresOptions(null).length === 0;
+        });
+        t("76. Usados recientemente: más reciente primero, sin repetir, sin anuladas, sin libres ni Grupo I, con el último esquema (v1.7)", () => {
+          const recs = [
+            { creado: "2026-12-01T10:00:00Z", items: [{ catId: "amoxicilina", dosis: "VIEJA", freqH: 8, dias: 7 }, { catId: null, gen: "Libre" }] },
+            { creado: "2026-12-03T10:00:00Z", items: [{ catId: "amoxicilina", dosis: "NUEVA", freqH: 12, dias: 10, cant: 20 }, { catId: "paracetamol", dosis: "1 tableta" }] },
+            { creado: "2026-12-04T10:00:00Z", estado: "anulada", items: [{ catId: "losartan", dosis: "x" }] },
+            { creado: "2026-12-02T10:00:00Z", items: [{ catId: "morfina", dosis: "x" }, { catId: "naproxeno", dosis: "1 tableta" }] }
+          ];
+          const r = rxRecientes(recs, 8);
+          const ids = r.map((x) => x.cat.id);
+          const morfI = CATALOG.some((m) => m.id === "morfina" && m.frac === "I");
+          return ids[0] === "amoxicilina" && ids[1] === "paracetamol" && r[0].pre.dosis === "NUEVA" && r[0].pre.cant === 20 &&
+            ids.indexOf("losartan") < 0 && ids.indexOf("naproxeno") >= 0 && (!morfI || ids.indexOf("morfina") < 0) && rxRecientes(recs, 1).length === 1 && rxRecientes([], 8).length === 0;
+        });
 
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
