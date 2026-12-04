@@ -17,7 +17,7 @@
 | ORL | `apps/orl/` | v1.2 (67 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
 | Oftalmo | `apps/oftalmo/` | v1.2 (65 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
 | Radio | `apps/radio/` | v1.2 (52 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1), derivada de MG |
-| Recetario | `apps/receta/` | v1.0 (34 pruebas, núcleo RACore 1.1, bóveda cifrada por frase, firma cifrada, 402 genéricos y PDF local; sin IA) |
+| Recetario | `apps/receta/` | v1.1 (39 pruebas, núcleo RACore 1.1, bóveda cifrada por frase, firma, logo, sello y marca de agua cifrados, 402 genéricos y PDF local; sin IA) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
 | Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare** |
@@ -95,7 +95,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
     - Radio: solicitud e indicación del estudio.
     - Urg: triaje.
 12. **Recetario independiente (`apps/receta/`, plan en `docs/PLAN-RECETARIO.md`):**
-    - ~~**Fase 0 y v1.0**~~ hechas (4 dic 2026): `apps/receta/` v1.0 con bóveda cifrada AES-GCM por frase + código de recuperación de 24 caracteres, firma dibujada cifrada (solo ordinarias; controlados II/III y antibióticos con firma autógrafa), 402 genéricos en `catalogo.js`, alertas RIS art. 29–30/COFEPRIS, PDF `jsPDF`, 34 pruebas y Hub v0.7. Pendiente v1.1 (logo, sello y marca de agua) y afinar los puntos `POR PRECISAR` del catálogo en consulta.
+    - ~~**Fase 0 y v1.0**~~ hechas (4 dic 2026): `apps/receta/` v1.0 con bóveda cifrada AES-GCM por frase + código de recuperación de 24 caracteres, firma dibujada cifrada (solo ordinarias; controlados II/III y antibióticos con firma autógrafa), 402 genéricos en `catalogo.js`, alertas RIS art. 29–30/COFEPRIS, PDF `jsPDF`, 34 pruebas y Hub v0.7. ~~**v1.1**~~ hecha (4 dic 2026: logo, sello y marca de agua cifrados en `ra_v1_receta_imgs` <= 60 KB c/u en PDF y copia impresa, 39 pruebas). Pendiente v1.2 (estudios y referencia) y afinar los puntos `POR PRECISAR` del catálogo en consulta.
 9. **Idea en refinamiento: tipografía clásica (diseño del médico en Google Stitch, 3 dic 2026).** El proyecto «Resident Assist Base44» en Stitch del médico propone:
    - Crimson Pro (serifa editorial) en títulos y encabezados, y Commissioner en texto y controles, sobre la paleta negra y dorada Base44.
    - Pantallas ya diseñadas: Hub v0.6 y Perfil del Médico, cada una en móvil y en escritorio.

@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.0 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.1 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -261,6 +261,17 @@
       font-family: var(--mono); font-size: 14px; letter-spacing: 0.05em; padding: 12px;
       border-radius: 12px; background: var(--inset); border: 1px solid var(--gold-line); word-break: break-all; text-align: center;
     }
+    .img-slot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 14px; background: var(--inset); border: 1px solid var(--line);
+    }
+    .img-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .img-thumb {
+      width: 52px; height: 42px; border-radius: 9px; object-fit: contain;
+      background: #ffffff; border: 1px solid var(--line-2); flex: none; padding: 2px;
+    }
+    .img-file-lbl { position: relative; overflow: hidden; cursor: pointer; }
+    .img-file-lbl input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
     .print-sheet { display: none; }
     @media print {
       body > *:not(#print-sheet) { display: none !important; }
@@ -293,7 +304,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.0</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.1</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -609,8 +620,46 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (34 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (34)</button>
+          <h3>Identidad visual del PDF (cifrada en bóveda · máx. 60 KB c/u)</h3>
+          <span class="badge">Logo · Sello · Marca</span>
+        </div>
+        <p class="muted">Se guardan cifrados en tu dispositivo (nunca en claro ni bajo <code>med_</code>). La marca de agua va al fondo; el sello va junto a la firma.</p>
+        <div class="img-slot">
+          <div class="img-row">
+            <img id="img-logo-prev" class="img-thumb hidden" alt="Logo del consultorio" />
+            <div><strong>Logo del encabezado</strong><br /><span class="badge" id="img-logo-badge">Sin imagen</span></div>
+          </div>
+          <div class="btn-row">
+            <label class="btn btn-secondary btn-sm img-file-lbl">Subir logo<input type="file" id="img-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" /></label>
+            <button type="button" class="btn btn-danger btn-sm hidden" id="btn-img-logo-del">Quitar</button>
+          </div>
+        </div>
+        <div class="img-slot">
+          <div class="img-row">
+            <img id="img-sello-prev" class="img-thumb hidden" alt="Sello médico" />
+            <div><strong>Sello profesional</strong><br /><span class="badge" id="img-sello-badge">Sin imagen</span></div>
+          </div>
+          <div class="btn-row">
+            <label class="btn btn-secondary btn-sm img-file-lbl">Subir sello<input type="file" id="img-sello-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" /></label>
+            <button type="button" class="btn btn-danger btn-sm hidden" id="btn-img-sello-del">Quitar</button>
+          </div>
+        </div>
+        <div class="img-slot">
+          <div class="img-row">
+            <img id="img-marca-prev" class="img-thumb hidden" alt="Marca de agua" />
+            <div><strong>Marca de agua (fondo tenue)</strong><br /><span class="badge" id="img-marca-badge">Sin imagen</span></div>
+          </div>
+          <div class="btn-row">
+            <label class="btn btn-secondary btn-sm img-file-lbl">Subir marca<input type="file" id="img-marca-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" /></label>
+            <button type="button" class="btn btn-danger btn-sm hidden" id="btn-img-marca-del">Quitar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <h3>Autodiagnóstico determinístico (39 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (39)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -700,7 +749,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.0.0";
+      const VERSION = "1.1.0";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -711,6 +760,7 @@
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       const MAX_RECETAS = 300;
       const MAX_SIG_BYTES = 40 * 1024;
+      const MAX_IMG_BYTES = 60 * 1024;
       const IDLE_MS = 5 * 60 * 1000;
       const BG_MS = 60 * 1000;
 
@@ -824,6 +874,7 @@
       let statePacientes = [];
       let stateRecetas = { nextFolio: 1, items: [] };
       let stateFirma = null; // dataUrl <= 40 KB solo en RAM mientras está desbloqueada
+      let stateImgs = { logo: null, sello: null, marca: null }; // <= 60 KB c/u solo en RAM
       let activePxId = null;
       let rxDraftItems = [];
       let pendingRxEdit = null;
@@ -896,7 +947,7 @@
         const vId = "v_" + randomId(12);
         const recRaw = randomId(24);
         const rawDek = crypto.getRandomValues(new Uint8Array(32));
-        let wrapPass, wrapRec, dek, encPx, encRx, encSig;
+        let wrapPass, wrapRec, dek, encPx, encRx, encSig, encImgs;
         try {
           wrapPass = await wrapDekWithSecret(rawDek, pass, vId, iter);
           wrapRec = await wrapDekWithSecret(rawDek, recRaw, vId, iter);
@@ -904,16 +955,18 @@
           encPx = await encryptSection("pacientes", [], dek, vId);
           encRx = await encryptSection("recetas", { nextFolio: 1, items: [] }, dek, vId);
           encSig = await encryptSection("firma", null, dek, vId);
+          encImgs = await encryptSection("imgs", { logo: null, sello: null, marca: null }, dek, vId);
         } finally {
           rawDek.fill(0);
         }
         const meta = { v: 1, vaultId: vId, iter, wrapPass, wrapRec };
-        const snap = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma")].map((k) => [k, localStorage.getItem(k)]);
+        const snap = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs")].map((k) => [k, localStorage.getItem(k)]);
         try {
           safeSet(RK("boveda"), JSON.stringify(meta));
           safeSet(RK("pacientes"), encPx);
           safeSet(RK("recetas"), encRx);
           safeSet(RK("firma"), encSig);
+          safeSet(RK("imgs"), encImgs);
         } catch (err) {
           snap.forEach(([k, v]) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} });
           throw err;
@@ -923,6 +976,7 @@
         statePacientes = [];
         stateRecetas = { nextFolio: 1, items: [] };
         stateFirma = null;
+        stateImgs = { logo: null, sello: null, marca: null };
         activePxId = null;
         touchActivity();
         renderAll();
@@ -946,11 +1000,17 @@
         const px = await decryptSection("pacientes", localStorage.getItem(RK("pacientes")), dek, meta.vaultId, []);
         const rx = await decryptSection("recetas", localStorage.getItem(RK("recetas")), dek, meta.vaultId, { nextFolio: 1, items: [] });
         const sig = await decryptSection("firma", localStorage.getItem(RK("firma")), dek, meta.vaultId, null);
+        const imgs = await decryptSection("imgs", localStorage.getItem(RK("imgs")), dek, meta.vaultId, { logo: null, sello: null, marca: null });
         vaultDek = dek;
         vaultId = meta.vaultId;
         statePacientes = Array.isArray(px) ? px : [];
         stateRecetas = rx && typeof rx === "object" ? { nextFolio: Number(rx.nextFolio) || 1, items: Array.isArray(rx.items) ? rx.items : [] } : { nextFolio: 1, items: [] };
         stateFirma = typeof sig === "string" ? sig : null;
+        stateImgs = {
+          logo: imgs && typeof imgs.logo === "string" ? imgs.logo : null,
+          sello: imgs && typeof imgs.sello === "string" ? imgs.sello : null,
+          marca: imgs && typeof imgs.marca === "string" ? imgs.marca : null
+        };
         if (statePacientes.length && !statePacientes.some((p) => p.id === activePxId)) activePxId = statePacientes[0].id;
         touchActivity();
         renderAll();
@@ -983,6 +1043,7 @@
         statePacientes = [];
         stateRecetas = { nextFolio: 1, items: [] };
         stateFirma = null;
+        stateImgs = { logo: null, sello: null, marca: null };
         activePxId = null;
         rxDraftItems = [];
         if (reason) $("vault-lock-reason").textContent = reason;
@@ -1281,10 +1342,50 @@
         return groups;
       }
 
-      function buildRecetaPdfDoc(rec, sigDataUrl, membreteId) {
+      function pdfImgFmt(dataUrl) {
+        return /^data:image\/png/i.test(String(dataUrl || "")) ? "PNG" : "JPEG";
+      }
+      function dataUrlAspect(dataUrl) {
+        try {
+          const m = /^data:image\/(png|jpe?g);base64,([A-Za-z0-9+/=]+)$/i.exec(String(dataUrl || ""));
+          if (!m) return 1;
+          const bin = atob(m[2].slice(0, 8192));
+          if (m[1].toLowerCase() === "png" && bin.length >= 24) {
+            const w = ((bin.charCodeAt(16) << 24) | (bin.charCodeAt(17) << 16) | (bin.charCodeAt(18) << 8) | bin.charCodeAt(19)) >>> 0;
+            const h = ((bin.charCodeAt(20) << 24) | (bin.charCodeAt(21) << 16) | (bin.charCodeAt(22) << 8) | bin.charCodeAt(23)) >>> 0;
+            if (w > 0 && h > 0) return w / h;
+          } else {
+            let i = 2;
+            while (i + 9 < bin.length) {
+              if (bin.charCodeAt(i) !== 0xff) { i++; continue; }
+              const mk = bin.charCodeAt(i + 1);
+              if (mk >= 0xc0 && mk <= 0xc3) {
+                const h = (bin.charCodeAt(i + 5) << 8) | bin.charCodeAt(i + 6);
+                const w = (bin.charCodeAt(i + 7) << 8) | bin.charCodeAt(i + 8);
+                if (w > 0 && h > 0) return w / h;
+                break;
+              }
+              if (mk === 0xd8 || mk === 0xd9 || (mk >= 0xd0 && mk <= 0xd7)) { i += 2; continue; }
+              const segLen = (bin.charCodeAt(i + 2) << 8) | bin.charCodeAt(i + 3);
+              if (segLen < 2) break;
+              i += 2 + segLen;
+            }
+          }
+        } catch (_) {}
+        return 1;
+      }
+      function fitBox(aspect, maxW, maxH) {
+        const a = aspect > 0 ? aspect : 1;
+        let w = maxW, h = maxW / a;
+        if (h > maxH) { h = maxH; w = maxH * a; }
+        return { w, h };
+      }
+
+      function buildRecetaPdfDoc(rec, sigDataUrl, membreteId, imgs) {
         const jsPDF = window.jspdf && window.jspdf.jsPDF;
         if (!jsPDF) throw new Error("jsPDF no disponible offline.");
         const accent = (MEMBRETES[membreteId] || MEMBRETES.marino).rgb;
+        const vis = imgs && typeof imgs === "object" ? imgs : {};
         const doc = new jsPDF({ unit: "pt", format: "letter", orientation: "portrait" });
         doc.setProperties({ title: "Receta " + rec.folio, creator: "Resident Assist Recetario v" + VERSION });
 
@@ -1292,18 +1393,34 @@
         groups.forEach((gr, gi) => {
           if (gi > 0) doc.addPage("letter", "portrait");
           const W = 612, H = 792, L = 44, R = 568;
+          // Marca de agua al fondo (pre-atenuada al 14 % al optimizar)
+          if (vis.marca) {
+            try {
+              const mb = fitBox(dataUrlAspect(vis.marca), 280, 280);
+              doc.addImage(vis.marca, pdfImgFmt(vis.marca), (W - mb.w) / 2, (H - mb.h) / 2 + 20, mb.w, mb.h);
+            } catch (_) {}
+          }
+          // Logo en encabezado
+          let textX = L;
+          if (vis.logo) {
+            try {
+              const lb = fitBox(dataUrlAspect(vis.logo), 52, 52);
+              doc.addImage(vis.logo, pdfImgFmt(vis.logo), L, 36 + (52 - lb.h) / 2, lb.w, lb.h);
+              textX = L + Math.ceil(lb.w) + 12;
+            } catch (_) {}
+          }
           // Encabezado médico
           doc.setTextColor(...accent);
           doc.setFont("helvetica", "bold"); doc.setFontSize(15);
-          doc.text(pdfSafe(rec.medico.nombre), L, 50);
+          doc.text(pdfSafe(doc.splitTextToSize(rec.medico.nombre, R - textX)[0]), textX, 50);
           doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(60, 60, 60);
           const l2 = [rec.medico.tituloProf, rec.medico.especialidad, rec.medico.cedula ? "Céd. Prof. " + rec.medico.cedula : "", rec.medico.cedulaEsp ? "Céd. Esp. " + rec.medico.cedulaEsp : "", rec.medico.titulo].filter(Boolean).join(" · ");
-          if (l2) doc.text(pdfSafe(doc.splitTextToSize(l2, R - L)[0]), L, 66);
+          if (l2) doc.text(pdfSafe(doc.splitTextToSize(l2, R - textX)[0]), textX, 66);
           const l3 = [rec.medico.unidad, rec.medico.domicilio, rec.medico.tel ? "Tel. " + rec.medico.tel : ""].filter(Boolean).join(" · ");
-          if (l3) doc.text(pdfSafe(doc.splitTextToSize(l3, R - L)[0]), L, 80);
+          if (l3) doc.text(pdfSafe(doc.splitTextToSize(l3, R - textX)[0]), textX, 80);
           if (rec.medico.sepRevisadaEl) {
             doc.setFontSize(8); doc.setTextColor(100, 100, 100);
-            doc.text(pdfSafe("Cédula consultada en SEP el " + rec.medico.sepRevisadaEl), L, 92);
+            doc.text(pdfSafe("Cédula consultada en SEP el " + rec.medico.sepRevisadaEl), textX, 92);
           }
 
           doc.setDrawColor(...accent); doc.setLineWidth(1.8); doc.line(L, 100, R, 100);
@@ -1366,6 +1483,12 @@
           if (gr.stampAllowed && sigDataUrl) {
             try { doc.addImage(sigDataUrl, "PNG", W / 2 - 70, sigY - 54, 140, 48); } catch (_) {}
           }
+          if (vis.sello) {
+            try {
+              const sb = fitBox(dataUrlAspect(vis.sello), 84, 58);
+              doc.addImage(vis.sello, pdfImgFmt(vis.sello), R - sb.w, sigY - sb.h + 4, sb.w, sb.h);
+            } catch (_) {}
+          }
           doc.setDrawColor(...accent); doc.setLineWidth(0.9);
           doc.line(W / 2 - 95, sigY, W / 2 + 95, sigY);
           doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...accent);
@@ -1377,19 +1500,34 @@
         return doc;
       }
 
-      function buildPrintHtml(rec, sigDataUrl) {
+      function buildPrintHtml(rec, sigDataUrl, imgs) {
+        const vis = imgs && typeof imgs === "object" ? imgs : {};
         return classifyRecetaSheets(rec).map((gr, gi) => {
+          const marcaHtml = vis.marca ? `<img src="${esc(vis.marca)}" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:280px;max-width:60%;z-index:0;pointer-events:none;" />` : "";
+          const logoHtml = vis.logo ? `<img src="${esc(vis.logo)}" alt="Logo" style="max-height:56px;max-width:72px;object-fit:contain;" />` : "";
+          const selloHtml = vis.sello ? `<img src="${esc(vis.sello)}" alt="Sello" style="max-height:64px;max-width:92px;object-fit:contain;margin-left:20px;" />` : "";
           const sigHtml = (gr.stampAllowed && sigDataUrl)
             ? `<img src="${esc(sigDataUrl)}" alt="Firma" style="max-height:58px;display:block;margin:0 auto 4px;" /><div>Firma del Médico</div>`
             : `<div style="height:44px"></div><div>Firma autógrafa del Médico</div>`;
-          return `<div class="${gi > 0 ? "print-page-break" : ""}">
-            <h3>${esc(gr.title)} · Folio ${esc(rec.folio)} · ${esc(rec.fecha)}</h3>
-            <p><strong>Médico:</strong> ${esc(rec.medico.nombre)} · Céd. Prof. ${esc(rec.medico.cedula)} · ${esc(rec.medico.domicilio)}</p>
-            <p><strong>Paciente:</strong> ${esc(rec.paciente.nombreCompleto)} · Alergias: ${esc(rec.paciente.alergias)} · <strong>Dx:</strong> ${esc(rec.diagnostico)}</p><hr/>
-            ${gr.items.map((it, idx) => `<p><strong>${idx + 1}. ${esc(it.gen)}</strong> (${esc(it.pres)})<br/>${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · <strong>Surtir: ${esc(it.cant)} (${esc(it.cantLetra)})</strong></p>`).join("")}
-            ${gr.hasAb ? `<p><strong>La farmacia retiene esta receta de antibiótico.</strong></p>` : ""}
-            ${rec.indicaciones && gr.tipo === "ordinaria" ? `<p><strong>Indicaciones:</strong> ${esc(rec.indicaciones)}</p>` : ""}
-            <div style="margin-top:42px;text-align:center;border-top:1px solid #222;width:240px;margin-left:auto;margin-right:auto;padding-top:4px">${sigHtml}</div>
+          return `<div class="${gi > 0 ? "print-page-break" : ""}" style="position:relative;">
+            ${marcaHtml}
+            <div style="position:relative;z-index:1;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                ${logoHtml}
+                <div>
+                  <h3 style="margin:0 0 4px;">${esc(gr.title)} · Folio ${esc(rec.folio)} · ${esc(rec.fecha)}</h3>
+                  <p style="margin:0;"><strong>Médico:</strong> ${esc(rec.medico.nombre)} · Céd. Prof. ${esc(rec.medico.cedula)} · ${esc(rec.medico.domicilio)}</p>
+                </div>
+              </div>
+              <p><strong>Paciente:</strong> ${esc(rec.paciente.nombreCompleto)} · Alergias: ${esc(rec.paciente.alergias)} · <strong>Dx:</strong> ${esc(rec.diagnostico)}</p><hr/>
+              ${gr.items.map((it, idx) => `<p><strong>${idx + 1}. ${esc(it.gen)}</strong> (${esc(it.pres)})<br/>${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · <strong>Surtir: ${esc(it.cant)} (${esc(it.cantLetra)})</strong></p>`).join("")}
+              ${gr.hasAb ? `<p><strong>La farmacia retiene esta receta de antibiótico.</strong></p>` : ""}
+              ${rec.indicaciones && gr.tipo === "ordinaria" ? `<p><strong>Indicaciones:</strong> ${esc(rec.indicaciones)}</p>` : ""}
+              <div style="margin-top:42px;display:flex;align-items:flex-end;justify-content:center;">
+                <div style="text-align:center;border-top:1px solid #222;width:240px;padding-top:4px">${sigHtml}</div>
+                ${selloHtml}
+              </div>
+            </div>
           </div>`;
         }).join("");
       }
@@ -1426,7 +1564,10 @@
           $("hist-count-badge").textContent = `${stateRecetas.items.length} / ${MAX_RECETAS}`;
           $("sig-status-badge").textContent = stateFirma ? "Firma cifrada guardada" : "Sin firma";
           $("sig-status-badge").className = "badge " + (stateFirma ? "ok" : "");
+          renderImgsUi();
           renderPxList();
+        } else {
+          renderImgsUi();
           renderRxPatientBanner(actPx);
           renderRxItems();
           renderHistorial();
@@ -1762,11 +1903,11 @@
         try {
           if (usePrintFallback) {
             await saveAndEmitReceta(rec);
-            $("print-sheet").innerHTML = buildPrintHtml(rec, stateFirma);
+            $("print-sheet").innerHTML = buildPrintHtml(rec, stateFirma, stateImgs);
             renderAll();
             window.print();
           } else {
-            const doc = buildRecetaPdfDoc(rec, stateFirma, readMembrete());
+            const doc = buildRecetaPdfDoc(rec, stateFirma, readMembrete(), stateImgs);
             await saveAndEmitReceta(rec);
             doc.save(rec.folio + ".pdf");
             renderAll();
@@ -1800,7 +1941,7 @@
               ${r.estado === "emitida" ? '<button type="button" class="btn btn-danger btn-sm js-h-anu">Anular</button>' : ""}
             </div>`;
           el.querySelector(".js-h-pdf").onclick = () => {
-            try { buildRecetaPdfDoc(r, stateFirma, readMembrete()).save(r.folio + ".pdf"); } catch (e) { showToast(e.message); }
+            try { buildRecetaPdfDoc(r, stateFirma, readMembrete(), stateImgs).save(r.folio + ".pdf"); } catch (e) { showToast(e.message); }
           };
           el.querySelector(".js-h-dup").onclick = () => {
             rxDraftItems = r.items.map((x) => Object.assign({}, x));
@@ -1916,6 +2057,113 @@
           renderAll();
           showToast("Firma guardada cifrada (<= 40 KB).");
         } catch (e) { showToast(e.message); }
+      });
+
+      /* Identidad visual del PDF: logo, sello y marca de agua (<= 60 KB c/u, sin EXIF, cifrados en bóveda) */
+      function renderImgsUi() {
+        const unlocked = !!vaultDek;
+        ["logo", "sello", "marca"].forEach((k) => {
+          const dataUrl = unlocked && stateImgs[k] ? stateImgs[k] : "";
+          const badge = $("img-" + k + "-badge"), prev = $("img-" + k + "-prev"), del = $("btn-img-" + k + "-del");
+          if (badge) {
+            badge.textContent = dataUrl ? "Cifrada (" + Math.round(dataUrl.length / 1024) + " KB)" : "Sin imagen";
+            badge.className = "badge " + (dataUrl ? "ok" : "");
+          }
+          if (prev) {
+            if (dataUrl) { prev.src = dataUrl; prev.classList.remove("hidden"); }
+            else { prev.removeAttribute("src"); prev.classList.add("hidden"); }
+          }
+          if (del) del.classList.toggle("hidden", !dataUrl);
+        });
+      }
+
+      function optimizeRecetaCanvas(srcCanvas, kind) {
+        const sw = Math.max(1, Number(srcCanvas && srcCanvas.width) || 1);
+        const sh = Math.max(1, Number(srcCanvas && srcCanvas.height) || 1);
+        const maxSide = kind === "marca" ? 560 : 420;
+        const c = document.createElement("canvas");
+        const ctx = c.getContext("2d");
+        try {
+          for (const scale of [1, 0.75, 0.55, 0.4]) {
+            const fit = Math.min(1, maxSide / Math.max(sw, sh)) * scale;
+            c.width = Math.max(1, Math.round(sw * fit));
+            c.height = Math.max(1, Math.round(sh * fit));
+            if (kind === "marca") {
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, c.width, c.height);
+              ctx.save();
+              ctx.globalAlpha = 0.14;
+              ctx.drawImage(srcCanvas, 0, 0, c.width, c.height);
+              ctx.restore();
+              for (const q of [0.75, 0.6, 0.45]) {
+                const out = c.toDataURL("image/jpeg", q);
+                if (out.length <= MAX_IMG_BYTES) return out;
+              }
+            } else {
+              ctx.clearRect(0, 0, c.width, c.height);
+              ctx.drawImage(srcCanvas, 0, 0, c.width, c.height);
+              const png = c.toDataURL("image/png");
+              if (png.length <= MAX_IMG_BYTES) return png;
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, c.width, c.height);
+              ctx.drawImage(srcCanvas, 0, 0, c.width, c.height);
+              for (const q of [0.82, 0.68, 0.52]) {
+                const jpg = c.toDataURL("image/jpeg", q);
+                if (jpg.length <= MAX_IMG_BYTES) return jpg;
+              }
+            }
+          }
+          throw new Error("La imagen rebasa 60 KB incluso optimizada.");
+        } finally {
+          c.width = 0; c.height = 0;
+        }
+      }
+
+      function loadImageFileToCanvas(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Formato de imagen inválido."));
+            img.onload = () => {
+              const c = document.createElement("canvas");
+              c.width = Math.max(1, img.naturalWidth || img.width || 1);
+              c.height = Math.max(1, img.naturalHeight || img.height || 1);
+              c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+              resolve(c);
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      ["logo", "sello", "marca"].forEach((kind) => {
+        $("img-" + kind + "-file").addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = "";
+          if (!file) return;
+          if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+          try {
+            const c = await loadImageFileToCanvas(file);
+            let url;
+            try { url = optimizeRecetaCanvas(c, kind); } finally { c.width = 0; c.height = 0; }
+            const next = Object.assign({}, stateImgs, { [kind]: url });
+            await persistSection("imgs", next);
+            stateImgs = next;
+            renderAll();
+            showToast((kind === "marca" ? "Marca de agua" : kind === "logo" ? "Logo" : "Sello") + " guardado cifrado (<= 60 KB).");
+          } catch (err) { showToast(err.message || "No se pudo procesar la imagen."); }
+        });
+        $("btn-img-" + kind + "-del").addEventListener("click", async () => {
+          if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+          const next = Object.assign({}, stateImgs, { [kind]: null });
+          await persistSection("imgs", next);
+          stateImgs = next;
+          renderAll();
+          showToast("Imagen retirada de la bóveda.");
+        });
       });
 
       /* Respaldo cifrado a-v2 (solo ra_v1_receta_*) */
@@ -2061,15 +2309,15 @@
         });
 
         await ta("25. Bóveda AES-GCM: crear con frase >=10 chars, código de 24 chars, cerrar y abrir sin nombres/imagen en claro", async () => {
-          const snapKeys = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma")].map((k) => [k, localStorage.getItem(k)]);
-          const svDek = vaultDek, svId = vaultId, svPx = statePacientes, svRx = stateRecetas, svSig = stateFirma, svAct = activePxId;
+          const snapKeys = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs")].map((k) => [k, localStorage.getItem(k)]);
+          const svDek = vaultDek, svId = vaultId, svPx = statePacientes, svRx = stateRecetas, svSig = stateFirma, svImgs = stateImgs, svAct = activePxId;
           try {
             const code = await createVault("frase-prueba-larga-10", { iter: 1000 });
             const pTest = normalizePaciente({ nombres: "PacienteSecreto", apellidos: "PruebaApellido" });
             await persistSection("pacientes", [pTest]);
             const sigPng = exportSignatureDataUrl(sigCanvas);
             await persistSection("firma", sigPng);
-            const rawJoined = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma")].map((k) => localStorage.getItem(k) || "").join("|");
+            const rawJoined = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs")].map((k) => localStorage.getItem(k) || "").join("|");
             lockVault("test");
             await unlockVault("frase-prueba-larga-10", false);
             const okName = statePacientes[0].nombres === "PacienteSecreto" && stateFirma === sigPng;
@@ -2078,7 +2326,7 @@
             return code.replace(/-/g, "").length === 24 && !rawJoined.includes("PacienteSecreto") && !rawJoined.includes("data:image") && okName && statePacientes[0].nombres === "PacienteSecreto";
           } finally {
             snapKeys.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
-            vaultDek = svDek; vaultId = svId; statePacientes = svPx; stateRecetas = svRx; stateFirma = svSig; activePxId = svAct;
+            vaultDek = svDek; vaultId = svId; statePacientes = svPx; stateRecetas = svRx; stateFirma = svSig; stateImgs = svImgs; activePxId = svAct;
           }
         });
 
@@ -2104,8 +2352,8 @@
         });
 
         await ta("28. Inmutabilidad y anulación de receta emitida en límite de 300", async () => {
-          const snapKeys = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma")].map((k) => [k, localStorage.getItem(k)]);
-          const svDek = vaultDek, svId = vaultId, svPx = statePacientes, svRx = stateRecetas, svSig = stateFirma, svAct = activePxId;
+          const snapKeys = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs")].map((k) => [k, localStorage.getItem(k)]);
+          const svDek = vaultDek, svId = vaultId, svPx = statePacientes, svRx = stateRecetas, svSig = stateFirma, svImgs = stateImgs, svAct = activePxId;
           try {
             await createVault("frase-inmutable-10", { iter: 1000 });
             const px = normalizePaciente({ nombres: "X", apellidos: "Y" });
@@ -2115,7 +2363,7 @@
             return stateRecetas.items[0].estado === "anulada" && stateRecetas.nextFolio === 2;
           } finally {
             snapKeys.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
-            vaultDek = svDek; vaultId = svId; statePacientes = svPx; stateRecetas = svRx; stateFirma = svSig; activePxId = svAct;
+            vaultDek = svDek; vaultId = svId; statePacientes = svPx; stateRecetas = svRx; stateFirma = svSig; stateImgs = svImgs; activePxId = svAct;
           }
         });
 
@@ -2158,6 +2406,87 @@
         });
         t("33. Cero alert/confirm/prompt nativos en el código de la app", () => !/\bwindow\.(?:alert|confirm|prompt)\s*\(/.test(document.documentElement.innerHTML));
         t("34. 38 genéricos históricos de MG/TyO/Anest presentes en el catálogo", () => ["paracetamol","tramadol","losartan","metformina","rivaroxaban","clonazepam","diazepam","diclofenaco_topico"].every((id) => CAT_MAP.has(id)));
+
+        t("35. Optimizador de imagen (logo, sello y marca de agua) entrega data URL <= 60 KB", () => {
+          const c = document.createElement("canvas"); c.width = 640; c.height = 360;
+          const x = c.getContext("2d"); x.fillStyle = "#122b4a"; x.fillRect(0, 0, 640, 360);
+          x.fillStyle = "#d6a540"; x.fillRect(40, 40, 120, 120);
+          const lg = optimizeRecetaCanvas(c, "logo"), sl = optimizeRecetaCanvas(c, "sello"), mc = optimizeRecetaCanvas(c, "marca");
+          return /^data:image\/(png|jpeg);base64,/.test(lg) && lg.length <= MAX_IMG_BYTES &&
+            /^data:image\/(png|jpeg);base64,/.test(sl) && sl.length <= MAX_IMG_BYTES &&
+            /^data:image\/jpeg;base64,/.test(mc) && mc.length <= MAX_IMG_BYTES;
+        });
+
+        await ta("36. Imágenes (logo/sello/marca) se guardan cifradas en ra_v1_receta_imgs y nunca en claro en localStorage", async () => {
+          const snapKeys = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs")].map((k) => [k, localStorage.getItem(k)]);
+          const svDek = vaultDek, svId = vaultId, svPx = statePacientes, svRx = stateRecetas, svSig = stateFirma, svImgs = stateImgs, svAct = activePxId;
+          try {
+            await createVault("frase-imgs-segura-10", { iter: 1000 });
+            const c = document.createElement("canvas"); c.width = 160; c.height = 100;
+            const x = c.getContext("2d"); x.fillStyle = "#145338"; x.fillRect(0, 0, 160, 100);
+            const lg = optimizeRecetaCanvas(c, "logo"), sl = optimizeRecetaCanvas(c, "sello"), mc = optimizeRecetaCanvas(c, "marca");
+            await persistSection("imgs", { logo: lg, sello: sl, marca: mc });
+            stateImgs = { logo: lg, sello: sl, marca: mc };
+            const rawAll = Object.keys(localStorage).map((k) => k + "=" + (localStorage.getItem(k) || "")).join("\n");
+            lockVault("test-imgs");
+            await unlockVault("frase-imgs-segura-10", false);
+            return stateImgs.logo === lg && stateImgs.sello === sl && stateImgs.marca === mc &&
+              !rawAll.includes("data:image") && !Object.keys(localStorage).some((k) => k.startsWith("ra_v1_med_") && (localStorage.getItem(k) || "").includes("base64"));
+          } finally {
+            snapKeys.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
+            vaultDek = svDek; vaultId = svId; statePacientes = svPx; stateRecetas = svRx; stateFirma = svSig; stateImgs = svImgs; activePxId = svAct;
+          }
+        });
+
+        t("37. Bloqueo limpia stateImgs en RAM y oculta miniaturas", () => {
+          const svDek = vaultDek, svImgs = stateImgs;
+          try {
+            stateImgs = { logo: "data:image/png;base64,AA==", sello: "data:image/png;base64,AA==", marca: "data:image/jpeg;base64,AA==" };
+            lockVault("test-imgs-lock");
+            return stateImgs.logo === null && stateImgs.sello === null && stateImgs.marca === null &&
+              $("img-logo-prev").classList.contains("hidden") && !$("img-logo-prev").hasAttribute("src");
+          } finally { vaultDek = svDek; stateImgs = svImgs; }
+        });
+
+        t("38. PDF con logo, sello y marca de agua genera páginas válidas y conserva Decisión 1 en controlados/antibióticos", () => {
+          const c = document.createElement("canvas"); c.width = 180; c.height = 90;
+          c.getContext("2d").fillRect(0, 0, 180, 90);
+          const imgs = { logo: optimizeRecetaCanvas(c, "logo"), sello: optimizeRecetaCanvas(c, "sello"), marca: optimizeRecetaCanvas(c, "marca") };
+          const px = normalizePaciente({ nombres: "Ana", apellidos: "Prueba" });
+          const rec = buildRecetaRecord({
+            folioNum: 7, px,
+            medico: { nombre: "Dr. Uno", cedula: "123456", domicilio: "Calle 1" },
+            diagnostico: "Dolor agudo",
+            items: [
+              { catId: "paracetamol", gen: "Paracetamol", pres: "500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 3, cant: 9, frac: "VI", ab: false },
+              { catId: "tramadol", gen: "Tramadol", pres: "50 mg", via: "oral", dosis: "50 mg", mgToma: 50, freqH: 8, dias: 3, cant: 9, frac: "III", ab: false }
+            ]
+          });
+          const doc = buildRecetaPdfDoc(rec, exportSignatureDataUrl(sigCanvas), "marino", imgs);
+          const out = doc.output();
+          const pr = buildPrintHtml(rec, exportSignatureDataUrl(sigCanvas), imgs);
+          return doc.getNumberOfPages() === 2 && out.includes("Firma del M") && out.includes("Firma aut") &&
+            pr.includes('alt="Logo"') && pr.includes('alt="Sello"') && /position:absolute/.test(pr);
+        });
+
+        await ta("39. Respaldo a-v2 incluye ra_v1_receta_imgs y lo restaura sin pérdida", async () => {
+          const snapKeys = [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs")].map((k) => [k, localStorage.getItem(k)]);
+          const svDek = vaultDek, svId = vaultId, svPx = statePacientes, svRx = stateRecetas, svSig = stateFirma, svImgs = stateImgs, svAct = activePxId;
+          try {
+            await createVault("frase-bk-imgs-10", { iter: 1000 });
+            const c = document.createElement("canvas"); c.width = 120; c.height = 80;
+            const lg = optimizeRecetaCanvas(c, "logo");
+            await persistSection("imgs", { logo: lg, sello: null, marca: null });
+            const env = await exportRecetaBackup("clave-bk-8");
+            localStorage.removeItem(RK("imgs"));
+            await importRecetaBackup(env, "clave-bk-8");
+            await unlockVault("frase-bk-imgs-10", false);
+            return !!localStorage.getItem(RK("imgs")) && stateImgs.logo === lg;
+          } finally {
+            snapKeys.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
+            vaultDek = svDek; vaultId = svId; statePacientes = svPx; stateRecetas = svRx; stateFirma = svSig; stateImgs = svImgs; activePxId = svAct;
+          }
+        });
 
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);

@@ -82,7 +82,7 @@ Está inspirado en una app comercial de recetas que usa el médico.
 ## Fases
 - **Fase 0:** ~~hecha~~ (402 genéricos en 5 capítulos en `docs/recetario-catalogo/` + `pruebas/recetario-catalogo.test.cjs` + `apps/receta/catalogo.js`, aprobado el 4 dic 2026).
 - **v1.0:** ~~hecha~~ (`apps/receta/`: bóveda cifrada por frase + código de recuperación 24 chars, firma cifrada <= 40 KB, 402 genéricos, alertas RIS/COFEPRIS/alergias/TFG/embarazo/lactancia, PDF `jsPDF`, respaldo `a-v2`, 34 pruebas, Hub v0.7 y `e2e_ra.cjs`).
-- **v1.1:** logo, sello y marca de agua.
+- **v1.1:** ~~hecha~~ (4 dic 2026: logo, sello y marca de agua cifrados en `ra_v1_receta_imgs` <= 60 KB c/u, renderizados en PDF `jsPDF` y copia impresa, `receta-assist-v1.1`, 39 pruebas).
 - **v1.2:** estudios y referencia.
 - **v1.3:** agenda.
 - **Después:** recetar desde las especialidades.
