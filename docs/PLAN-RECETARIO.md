@@ -90,7 +90,7 @@ Está inspirado en una app comercial de recetas que usa el médico.
 - **Después:** recetar desde las especialidades.
 
 ## Riesgos
-1. **Restaurar desde el Hub sobreescribe sin preguntar.** El AAD por bóveda detecta la mezcla; la protección en el Hub va en una versión aparte.
+1. ~~**Restaurar desde el Hub sobreescribe sin preguntar.**~~ Resuelto en Hub v0.8: hoja «Revisar antes de restaurar», aviso rojo si el respaldo trae otra bóveda, reversa si falla el guardado y «Deshacer» en memoria. El AAD por bóveda sigue detectando la mezcla.
 2. **Pérdida de la frase:** se cubre con el código de recuperación.
 3. **Cuota de almacenamiento.**
 4. **Firma estampada frente a la firma autógrafa que pide el RIS:** se resuelve con la decisión 1.

@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.7
+# Resident Assist (`residentassist.app`) — v0.8
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -49,7 +49,7 @@ Todas las apps de `apps/` comparten origen, así que comparten lo que es del mé
 
 - AES-GCM 256 con PBKDF2-SHA256 de **600,000 iteraciones** (antes 120,000). Los respaldos viejos se siguen pudiendo recuperar.
 - El respaldo de cada app incluye lo compartido y lo suyo, y al recuperarlo no toca a las demás.
-- El respaldo del Hub incluye todo (`ra_v1_*` y `tyo_*`). Ninguno lleva tokens ni claves de API.
+- El respaldo del Hub incluye todo (`ra_v1_*` y `tyo_*`). Ninguno lleva tokens ni claves de API. Desde el Hub v0.8, restaurar abre una hoja «Revisar antes de restaurar» (qué se reemplaza o agrega, sin mostrar valores), avisa si el respaldo es de otra bóveda del Recetario y permite «Deshacer» mientras la página siga abierta.
 - Psiq usa su propio formato de respaldo: se crea y se recupera dentro de Psiq.
 
 ## Publicar
