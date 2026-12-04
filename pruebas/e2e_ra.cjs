@@ -346,11 +346,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('Recetario v1.5: tras importar quedan 1 medicamento y el diagnóstico del borrador', antesEmitir.items === '1' && /Faringitis ficticia/.test(antesEmitir.diag) && /Margarita/.test(antesEmitir.banner), JSON.stringify(antesEmitir));
     ok('Recetario v1.5: emite la receta cifrada, el borrador sigue borrado y aparece «Volver a MG Assist»', !!dlRx && emitido.kpi === '1' && /Volver a MG Assist/.test(emitido.volver) && emitido.inbox === null && !!lsRx['ra_v1_receta_recetas'], JSON.stringify(emitido) + ' descarga=' + !!dlRx);
     ok('Recetario v1.5: ninguna clave ra_v1_* ni sessionStorage contiene el nombre ficticio en claro y no hay clave del borrador en localStorage', !enClaro && !('ra_v1_receta_inbox' in lsRx));
+    const fluido = await recPage.evaluate(() => { const b = document.getElementById('btn-rx-repeat'); const r = document.getElementById('rx-recent');
+      return { rep: b && !b.classList.contains('hidden') ? b.textContent : '', recientes: r && !r.classList.contains('hidden') ? r.querySelectorAll('.pill').length : 0 }; });
+    ok('Recetario v1.9: tras emitir aparecen «Repetir su última receta» con el folio y «Usados recientemente»', /R-000001/.test(fluido.rep) && fluido.recientes >= 1, JSON.stringify(fluido));
+    await recPage.click('#btn-rx-repeat'); await recPage.waitForTimeout(300);
+    const repetida = await recPage.evaluate(() => ({ items: document.getElementById('rx-items-count').textContent, diag: document.getElementById('rx-diag').value }));
+    ok('Recetario v1.9: «Repetir» carga la receta anterior como borrador', repetida.items === '1' && /Faringitis ficticia/.test(repetida.diag), JSON.stringify(repetida));
     await recPage.evaluate(() => { localStorage.removeItem('ra_v1_med_domicilio'); sessionStorage.removeItem('ra_v1_receta_inbox'); });
     ok('Recetario v1.5: sin errores de JavaScript durante el flujo de importar', errs.length === errsAntes, errs.slice(errsAntes).join(' ; '));
   }
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.8')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.9')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: caché receta-assist-v1.5 contiene ra-core-1.1, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
@@ -361,7 +367,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.8'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.9'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 

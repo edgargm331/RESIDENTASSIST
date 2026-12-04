@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.8 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.9 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -321,7 +321,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.8</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.9</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -534,6 +534,7 @@
             <span class="badge gold tabular" id="rx-folio-badge">R-000001</span>
           </div>
           <div id="rx-px-banner" class="alert warn">Selecciona un paciente en Pacientes o escribe los datos mínimos.</div>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-rx-repeat">Repetir su última receta</button>
           <div class="grid-2">
             <div><label class="mini-label" for="rx-diag">Diagnóstico * (RIS)</label><input type="text" id="rx-diag" placeholder="Ej. Faringoamigdalitis aguda" /></div>
             <div><label class="mini-label" for="rx-cie10">CIE-10 (opcional)</label><input type="text" id="rx-cie10" placeholder="Ej. J03.9" /></div>
@@ -744,8 +745,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (78 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (78)</button>
+          <h3>Autodiagnóstico determinístico (79 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (79)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1026,7 +1027,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.8";
+      const VERSION = "1.9";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -2459,9 +2460,25 @@
         });
       }
 
+      /* v1.9 · última receta emitida (no anulada) del paciente; nunca se modifica, solo se copia al borrador. */
+      function ultimaRecetaDe(pxId) {
+        if (!pxId) return null;
+        let best = null;
+        (stateRecetas.items || []).forEach((r) => {
+          if (!r || r.estado === "anulada" || !r.paciente || r.paciente.id !== pxId || !Array.isArray(r.items) || !r.items.length) return;
+          if (!best || String(r.creada || r.fecha || "") > String(best.creada || best.fecha || "")) best = r;
+        });
+        return best;
+      }
+      function recetaComoPlantilla(r) {
+        return { diag: r.diagnostico || "", cie10: r.cie10 || "", indic: r.indicaciones || "", items: (r.items || []).map((it) => Object.assign({}, it)) };
+      }
       /* Receta UI + Catálogo */
       function renderRxPatientBanner(px) {
         const b = $("rx-px-banner");
+        const ult = px ? ultimaRecetaDe(px.id) : null;
+        $("btn-rx-repeat").classList.toggle("hidden", !ult);
+        if (ult) $("btn-rx-repeat").textContent = "Repetir su última receta (" + ult.folio + " · " + ult.fecha + ")";
         if (!px) {
           b.className = "alert warn";
           b.textContent = "Selecciona un paciente en la pestaña Pacientes antes de emitir la receta.";
@@ -2728,6 +2745,18 @@
         try { $("rx-items-list").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) {}
       }
       $("rx-tpl-q").addEventListener("input", renderTplList);
+      $("btn-rx-repeat").addEventListener("click", async () => {
+        const ult = ultimaRecetaDe(activePxId);
+        if (!ult) return;
+        if (rxDraftItems.length) {
+          const ok = await appConfirm("Repetir receta", "Se reemplazan los " + rxDraftItems.length + " medicamentos del borrador por los de " + ult.folio + ". ¿Continuar?");
+          if (!ok) return;
+        }
+        const r = applyPlantilla(recetaComoPlantilla(ult), "reemplazar");
+        renderRxItems();
+        showToast("Cargada " + ult.folio + ": " + r.items.length + " medicamento" + (r.items.length === 1 ? "" : "s") + ". Revisa y emite." + (r.omitidos.length ? " No se cargó (Grupo I): " + r.omitidos.join(", ") + "." : ""));
+        try { $("rx-items-list").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) {}
+      });
       document.querySelectorAll("#rx-tpl-kind .pill").forEach((b) => b.addEventListener("click", () => { tplKind = b.dataset.kind; renderTplList(); }));
       $("btn-tpl-close").addEventListener("click", () => { tplSel = null; $("modal-tpl").classList.remove("open"); });
       $("btn-tpl-use").addEventListener("click", () => tplUse(rxDraftItems.length ? "reemplazar" : "agregar"));
@@ -4475,7 +4504,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 78 Pruebas determinísticas */
+      /* --------------------------------------------------- 79 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -5246,6 +5275,25 @@
             id("Clindamicina 300 mg cápsulas (alternativa MRSA/alergia)") === "clindamicina" && id("Paracetamol 500 mg tabletas") === "paracetamol" &&
             id("Tramadol 50 mg cápsulas") === "tramadol" && id("Budesonida / Formoterol 160/4.5 mcg inhalador") === "budesonida_formoterol" &&
             id("Clindamicina") === null && id("Fármaco inventado 10 mg") === null && id("") === null && id("Amoxicilina") === "amoxicilina";
+        });
+
+        t("79. Repetir última receta: elige la más reciente no anulada del paciente, copia medicamentos/diagnóstico/indicaciones y no altera la emitida (v1.9)", () => {
+          const prev = stateRecetas, dom = ["rx-diag", "rx-cie10", "rx-indic"].map((id) => [id, $(id).value]), draft = rxDraftItems;
+          try {
+            const it = (catId, dosis) => ({ catId, gen: catId, pres: "x", via: "oral", dosis, mgToma: 0, freqH: 8, dias: 5, cant: 15, ind: "", frac: "IV", ab: false });
+            const r1 = { folio: "R-000001", fecha: "2026-12-01", creada: "2026-12-01T09:00:00Z", estado: "emitida", paciente: { id: "pxA" }, diagnostico: "DX1", cie10: "A1", indicaciones: "I1", items: [it("paracetamol", "VIEJA")] };
+            const r2 = { folio: "R-000002", fecha: "2026-12-03", creada: "2026-12-03T09:00:00Z", estado: "emitida", paciente: { id: "pxA" }, diagnostico: "DX2", cie10: "B2", indicaciones: "I2", items: [it("naproxeno", "NUEVA"), it("omeprazol", "1 cápsula")] };
+            const r3 = { folio: "R-000003", fecha: "2026-12-04", creada: "2026-12-04T09:00:00Z", estado: "anulada", paciente: { id: "pxA" }, diagnostico: "DX3", items: [it("losartan", "x")] };
+            const r4 = { folio: "R-000004", fecha: "2026-12-05", creada: "2026-12-05T09:00:00Z", estado: "emitida", paciente: { id: "pxB" }, diagnostico: "DX4", items: [it("losartan", "x")] };
+            stateRecetas = { nextFolio: 5, items: [r1, r2, r3, r4] };
+            const u = ultimaRecetaDe("pxA");
+            const antes = JSON.stringify(r2);
+            rxDraftItems = [];
+            applyPlantilla(recetaComoPlantilla(u), "reemplazar");
+            return u === r2 && rxDraftItems.length === 2 && rxDraftItems[0].dosis === "NUEVA" && rxDraftItems[0].catId === "naproxeno" &&
+              $("rx-diag").value === "DX2" && $("rx-cie10").value === "B2" && $("rx-indic").value === "I2" && JSON.stringify(r2) === antes &&
+              rxDraftItems[0] !== r2.items[0] && ultimaRecetaDe("pxZ") === null && ultimaRecetaDe(null) === null && ultimaRecetaDe("pxB") === r4;
+          } finally { stateRecetas = prev; rxDraftItems = draft; dom.forEach(([id, v]) => { $(id).value = v; }); }
         });
 
         const passCount = res.filter((x) => x.pass).length;
