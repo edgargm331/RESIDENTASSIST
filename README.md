@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.8
+# Resident Assist (`residentassist.app`) — v0.9
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 

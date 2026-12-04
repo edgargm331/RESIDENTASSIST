@@ -4,7 +4,7 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.7, 15 especialidades activas |
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.9, 15 especialidades activas (lanzador fluido + tipografía local Crimson Pro y Commissioner) |
 | MG | `residentassist.app/apps/mg/` | v1.5.4 (57 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.6 (49 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | MI | `residentassist.app/apps/mi/` | v1.6 (51 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
