@@ -85,10 +85,16 @@ async function selftest(page) {
     if (typeof window.ANEST_SELF_TEST === "function") { const x = window.ANEST_SELF_TEST(); return x.filter((t) => t.pass).length + "/" + x.length; }
     const btn = document.getElementById("btn-run-selftest") || document.getElementById("btn-run-tests") || document.querySelector('[id*="selftest"][id^="btn"]');
     if (!btn) return "sin botón de pruebas";
-    btn.click(); await new Promise((r) => setTimeout(r, 2000));
-    const s = document.getElementById("selftest-summary");
-    const o = s && s.textContent.trim() ? s : document.getElementById("selftest-output") || document.querySelector('[id*="selftest"][id*="out"], [id*="selftest-result"]');
-    const t = o ? o.textContent.replace(/\s+/g, " ") : "";
+    btn.click();
+    // Las apps con cifrado (Recetario, PBKDF2 600k) tardan más: espera hasta 15 s a que aparezca N/M.
+    let t = "";
+    for (let i = 0; i < 30; i++) {
+      await new Promise((r) => setTimeout(r, 500));
+      const s = document.getElementById("selftest-summary");
+      const o = s && s.textContent.trim() ? s : document.getElementById("selftest-output") || document.querySelector('[id*="selftest"][id*="out"], [id*="selftest-result"]');
+      t = o ? o.textContent.replace(/\s+/g, " ") : "";
+      if (i >= 3 && /\d+\s*\/\s*\d+/.test(t)) break;
+    }
     return (t.match(/\d+\s*\/\s*\d+/) || [t.slice(0, 80) || "sin salida"])[0].replace(/\s/g, "");
   });
 }

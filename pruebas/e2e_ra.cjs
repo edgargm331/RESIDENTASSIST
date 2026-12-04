@@ -133,7 +133,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.7', 'mg-assist-v1.5.4', 'urg-assist-v1.4', 'geri-assist-v1.4', 'anest-assist-v1.5', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.7', 'mg-assist-v1.5.5', 'urg-assist-v1.4', 'geri-assist-v1.5', 'anest-assist-v1.6', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
@@ -147,8 +147,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok(id + ' no escribe claves clínicas sin su prefijo', sucias.length === 0, sucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.5.4')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('MG: la caché mg-assist-v1.5.4 contiene /core/ra-core-1.1.js', mgCore.includes('/core/ra-core-1.1.js'), mgCore.join(', '));
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.5.5')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('MG: la caché mg-assist-v1.5.5 contiene /core/ra-core-1.1.js', mgCore.includes('/core/ra-core-1.1.js'), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
   try { await mg.reload(); await mg.waitForTimeout(800); mgOff = await mg.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { mgOff = 'error: ' + x.message; }
@@ -178,10 +178,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.7', /Cx Assist/],
-    ['gyo', 'gyo-assist-v1.6', /GyO Assist/],
-    ['mi', 'mi-assist-v1.6', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.6', /Pedi Assist/],
+    ['cx', 'cx-assist-v1.8', /Cx Assist/],
+    ['gyo', 'gyo-assist-v1.7', /GyO Assist/],
+    ['mi', 'mi-assist-v1.7', /MI Assist/],
+    ['pedi', 'pedi-assist-v1.7', /Pedi Assist/],
     ['orl', 'orl-assist-v1.2', /ORL Assist/],
     ['oftalmo', 'oftalmo-assist-v1.2', /Oftalmo Assist/],
     ['radio', 'radio-assist-v1.2', /Radio Assist/]
@@ -217,10 +217,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.1.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.5', /Psiq Assist/],
+    ['psiq', 'psiq-assist-v1.6', /Psiq Assist/],
     ['urg', 'urg-assist-v1.4', /Urg Assist/],
-    ['geri', 'geri-assist-v1.4', /Geri Assist/],
-    ['anest', 'anest-assist-v1.5', /Anest Assist/]
+    ['geri', 'geri-assist-v1.5', /Geri Assist/],
+    ['anest', 'anest-assist-v1.6', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
