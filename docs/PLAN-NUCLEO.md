@@ -137,3 +137,42 @@ Archivo `core/ra-core-1.0.js`. Es un IIFE con sintaxis ES5 y `Promise`. No toca 
   - **Nunca envía** las líneas `Elabora:`, `Céd.` ni `Unidad…:`.
   - **Pruebas:** corpus positivo y negativo (`TA 120/80`, `FC 83`, `J18.9`, fechas de atención) y centinela en el cuerpo real del `fetch` de cada app.
 - **Pendiente menor:** en los datos de prueba, usar correos `@ejemplo.invalid`, teléfonos evidentemente falsos y CURP con `XXX`.
+
+## Anonimizado estricto: aprobado por el médico (3 dic 2026)
+El médico aprobó por escrito («Aprobada, adelante») la propuesta `ra-estricto` de la sección anterior, sin cambios:
+- Redacta solo los identificadores fuertes, y el nombre lo pasa a iniciales.
+- Hay vista previa del texto exacto antes de enviar.
+- Se elimina el «falso positivo» para identificadores fuertes.
+- Bloquea si queda algo fuerte después de redactar.
+- Solo avisa en los casos dudosos.
+- Nunca envía `Elabora`, `Céd.` ni `Unidad`.
+- Falla cerrado.
+
+**Implementación:**
+- `core/ra-core-1.1.js` es un archivo nuevo. El 1.0 queda inmutable.
+- Después: piloto MG, el resto de la plantilla A, y luego psiq, urg, geri y anest, una por versión.
+- El auditor clínico revisa cada fase.
+
+## Correcciones antes de publicar la 1.1 (auditoría, 3 dic 2026)
+**El médico aprobó por escrito** («Aprobadas, adelante») dos reglas:
+1. **Valores conocidos:** el nombre completo y las combinaciones nombre + apellido siempre se cambian por iniciales. Una palabra sola de la ficha solo se cambia si en el original va con mayúscula y no es una palabra común: meses, días, anatomía, escalas (EVA, ANA…), colores, «campos», «cortes», «dolores», «delgado», «blanco». Si es común, solo genera un aviso.
+2. **Folio conocido:** si tiene menos de 5 caracteres o es solo numérico, se quita únicamente cuando va después de una etiqueta (exp, folio o expediente).
+
+**Se corrigen además, sin cambiar reglas:**
+- **Fugas (A3–A11, M2, M3):**
+  - CURP y RFC con guiones o espacios.
+  - Teléfonos en agrupación mexicana y con palabras antes del número.
+  - Espacios y guiones Unicode.
+  - «Elaboró:».
+  - «Ma.», «Fco.» y «Gpe.».
+  - Expediente, folio y NSS con palabras intermedias o separadores.
+  - Fechas con «MZO» o «dic.».
+  - «Dirección:».
+  - «Céd:».
+  - Más etiquetas de paciente.
+- **Falsos positivos clínicos (A1, A3):**
+  - Siglas (DM2, HAS…) y notas en MAYÚSCULAS ya no se toman como nombre.
+  - «col.» y «av.» solo cuentan como domicilio en un contexto de domicilio.
+- **Datos de prueba (B1):** todos evidentemente ficticios.
+
+**Para la 1.2:** M4, M5, M6 y B2–B9 de la auditoría.

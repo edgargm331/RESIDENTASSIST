@@ -1,12 +1,20 @@
 # core/ — núcleo compartido de Resident Assist
 
+## Versiones
+- **`ra-core-1.0.js` (1.0.0):** la base. Inmutable; las apps de las fases 4 y 5 la usan hoy.
+- **`ra-core-1.1.js` (1.1.0):** = 1.0 idéntica + `RACore.pii.prepareForAi(input, opts)` (anonimizado estricto, perfil `ra-estricto`, aprobado por el médico el 3 dic 2026). Ninguna app la usa todavía: el piloto va en MG. Pruebas: `node --test pruebas/ra-core-1.1.test.cjs`; en navegador, `pruebas/ra-core-1.1-selftest.html`.
+  - `input`: cadena o arreglo de cadenas (todo el texto que va al puente). `opts = {known:{nombre, apellidos[], folio[], fnac, telefono[], curp, extra[]}, profile:"ra-estricto"}`.
+  - Devuelve `{ok, text, redactions:[{tipo, marca, count}], blocked, blockReasons[], warnings[{tipo, muestra}]}`. **Falla cerrado:** cualquier error → `{ok:false, blocked:true, blockReasons:["error"], text vacío}`. Si tras redactar queda algo fuerte, también bloquea y devuelve el texto vacío (misma forma que la entrada).
+  - Redacta CURP, RFC, NSS, teléfono MX, correo, expediente/folio/afiliación, fecha de nacimiento (solo con etiqueta), INE y domicilio; el nombre etiquetado y los valores conocidos pasan a iniciales. Quita las líneas `Elabora`, `Céd.`/`Cédula` y `Unidad`. Avisa (sin bloquear) de nombre propio sin etiqueta y de edad ≥ 90.
+  - La vista previa del texto exacto la hace cada app.
+
 `ra-core-1.0.js` define `window.RACore` (versión `1.0.0`) y `window.RA_CORE_VERSION`. Reúne lo que hoy está repetido en las apps: claves de `localStorage` compartidas y propias, cifrado de respaldos (PBKDF2 + AES-GCM), formatos de respaldo, respuesta y cabeceras del puente de IA, lectura y mezcla del rol y filtros de datos personales. La v1.0 es equivalente bit a bit al código que ya existe. Plan: `docs/PLAN-NUCLEO.md`.
 
 - **ES5 + Promise**, sin dependencias. No toca el DOM ni `localStorage` al cargar: las funciones reciben `storage` como parámetro.
-- **Regla de inmutabilidad:** cada versión nueva es un archivo nuevo (`ra-core-1.1.js`, `ra-core-2.0.js`…). Un archivo publicado nunca se edita ni se borra. Una prueba (`pruebas/ra-core.test.cjs`) fija su sha256.
+- **Regla de inmutabilidad:** cada versión nueva es un archivo nuevo (`ra-core-1.1.js`, `ra-core-2.0.js`…). Un archivo publicado nunca se edita ni se borra. Una prueba fija el sha256 de cada versión (`pruebas/ra-core.test.cjs` la 1.0; `pruebas/ra-core-1.1.test.cjs` la 1.1).
 - **Cómo se incluye** (síncrono, antes del script principal):
-  `<script src="../../core/ra-core-1.0.js"></script>`.
+  `<script src="../../core/ra-core-1.0.js"></script>` (o `ra-core-1.1.js` cuando la app use el anonimizado estricto).
   La versión va en la ruta, nunca en `?v=`.
 - **Precaché:** `"../../core/ra-core-1.0.js"` va en `CORE_ASSETS` del `sw.js` de cada app (instalación atómica).
 - **Detección en la app:** `const RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;`. Si no carga, las calculadoras siguen y la IA y el respaldo avisan «Recarga con internet».
-- **Pruebas:** `node --test pruebas/ra-core.test.cjs`; en navegador, `pruebas/ra-core-selftest.html`.
+- **Pruebas:** `node --test pruebas/ra-core.test.cjs` (1.0) y `node --test pruebas/ra-core-1.1.test.cjs` (1.1); en navegador, `pruebas/ra-core-selftest.html` y `pruebas/ra-core-1.1-selftest.html`.
