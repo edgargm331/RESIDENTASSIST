@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.3 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.3.1 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -304,7 +304,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.3</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.3.1</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -679,8 +679,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (48 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (48)</button>
+          <h3>Autodiagnóstico determinístico (49 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (49)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -841,7 +841,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.3.0";
+      const VERSION = "1.3.1";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -2904,8 +2904,43 @@
         } catch (e) { showToast(e.message || "No se pudo restaurar respaldo."); }
       });
 
-      /* --------------------------------------------------- 48 Pruebas determinísticas */
-      async function runSelfTests() {
+      /* --------------------------------------------------- Guarda del autodiagnóstico (v1.3.1) */
+      /* Las pruebas bloquean y recrean bóvedas; esta guarda devuelve EXACTO el estado real del médico. */
+      function memSnapshot() {
+        return {
+          dek: vaultDek, id: vaultId, px: statePacientes, rx: stateRecetas, est: stateEstudios, ref: stateRefs,
+          estDraft: estDraft, histKind: histKind, sig: stateFirma, imgs: stateImgs, act: activePxId,
+          rxDraft: rxDraftItems, pendingEdit: pendingRxEdit, lastAct: lastActivityTs, bgTs: bgHiddenTs,
+          reason: $("vault-lock-reason") ? $("vault-lock-reason").textContent : ""
+        };
+      }
+      function memRestore(s) {
+        vaultDek = s.dek; vaultId = s.id; statePacientes = s.px; stateRecetas = s.rx; stateEstudios = s.est; stateRefs = s.ref;
+        estDraft = s.estDraft; histKind = s.histKind; stateFirma = s.sig; stateImgs = s.imgs; activePxId = s.act;
+        rxDraftItems = s.rxDraft; pendingRxEdit = s.pendingEdit; lastActivityTs = s.lastAct; bgHiddenTs = s.bgTs;
+        if ($("vault-lock-reason")) $("vault-lock-reason").textContent = s.reason;
+      }
+      function lsSnapshotRa() {
+        const out = [];
+        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("ra_v1_")) out.push([k, localStorage.getItem(k)]); }
+        return out;
+      }
+      function lsRestoreRa(snap) {
+        const before = new Map(snap);
+        const now = [];
+        for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("ra_v1_")) now.push(k); }
+        now.forEach((k) => { if (!before.has(k)) localStorage.removeItem(k); });
+        before.forEach((v, k) => { if (localStorage.getItem(k) !== v) localStorage.setItem(k, v); });
+      }
+      async function selfTestGuard(fn) {
+        const mem = memSnapshot(), ls = lsSnapshotRa();
+        try { return await fn(); }
+        finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
+      }
+
+      /* --------------------------------------------------- 49 Pruebas determinísticas */
+      async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
+      async function runSelfTestsCore() {
         const res = [];
         const t = (name, fn) => {
           try { const ok = fn() === true; res.push({ name, pass: ok }); }
@@ -3085,9 +3120,9 @@
           return threw;
         });
         t("32. Bloqueo automático deja vaultDek = null y limpia datos en RAM", () => {
-          const svDek = vaultDek, svPx = statePacientes;
+          const mem = memSnapshot();
           try { statePacientes = [{ id: "1" }]; lockVault("test"); return vaultDek === null && statePacientes.length === 0; }
-          finally { vaultDek = svDek; statePacientes = svPx; }
+          finally { memRestore(mem); renderAll(); }
         });
         t("33. Cero alert/confirm/prompt nativos en el código de la app", () => !/\bwindow\.(?:alert|confirm|prompt)\s*\(/.test(document.documentElement.innerHTML));
         t("34. 38 genéricos históricos de MG/TyO/Anest presentes en el catálogo", () => ["paracetamol","tramadol","losartan","metformina","rivaroxaban","clonazepam","diazepam","diclofenaco_topico"].every((id) => CAT_MAP.has(id)));
@@ -3124,13 +3159,13 @@
         });
 
         t("37. Bloqueo limpia stateImgs en RAM y oculta miniaturas", () => {
-          const svDek = vaultDek, svImgs = stateImgs;
+          const mem = memSnapshot();
           try {
             stateImgs = { logo: "data:image/png;base64,AA==", sello: "data:image/png;base64,AA==", marca: "data:image/jpeg;base64,AA==" };
             lockVault("test-imgs-lock");
             return stateImgs.logo === null && stateImgs.sello === null && stateImgs.marca === null &&
               $("img-logo-prev").classList.contains("hidden") && !$("img-logo-prev").hasAttribute("src");
-          } finally { vaultDek = svDek; stateImgs = svImgs; }
+          } finally { memRestore(mem); renderAll(); }
         });
 
         t("38. PDF con logo, sello y marca de agua genera páginas válidas y conserva Decisión 1 en controlados/antibióticos", () => {
@@ -3283,12 +3318,28 @@
           return t1 && t2 && stateEstudios === antes && stateRefs === antesRef && localStorage.getItem(RK("estudios")) === rawE && localStorage.getItem(RK("referencias")) === rawR;
         }));
 
+        await ta("49. El autodiagnóstico no altera datos reales: tras bloquear, la guarda restaura memoria y ra_v1_receta_recetas byte a byte", () => scratch("frase-guarda-real-10", async () => {
+          const px = normalizePaciente({ nombres: "X", apellidos: "Y" });
+          const rec = buildRecetaRecord({ folioNum: stateRecetas.nextFolio, px, medico: { nombre: "Dr", cedula: "1", domicilio: "D" }, diagnostico: "Dx", items: [{ catId: "omeprazol", gen: "Omeprazol", pres: "20 mg", via: "oral", dosis: "1", mgToma: 20, freqH: 24, dias: 5, cant: 5, frac: "IV", ab: false }] });
+          await saveAndEmitReceta(rec);
+          const raw = localStorage.getItem(RK("recetas")), folios = stateRecetas.items.length, nf = stateRecetas.nextFolio;
+          const dek = vaultDek, vid = vaultId;
+          let dentroVacio = false;
+          await selfTestGuard(async () => {
+            lockVault("prueba-49");
+            dentroVacio = stateRecetas.items.length === 0 && vaultDek === null;
+            localStorage.removeItem(RK("recetas"));
+            localStorage.setItem(RK("zz_temporal_49"), "x");
+          });
+          return dentroVacio && !!raw && localStorage.getItem(RK("recetas")) === raw && localStorage.getItem(RK("zz_temporal_49")) === null &&
+            stateRecetas.items.length === folios && stateRecetas.nextFolio === nf && vaultDek === dek && vaultId === vid;
+        }));
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
           ? `<div class="alert ok"><strong>✅ ${passCount}/${res.length} pruebas aprobadas.</strong> Bóveda, catálogo (402), alertas RIS y PDF íntegros.</div>`
           : `<div class="alert danger"><strong>${passCount}/${res.length} aprobadas.</strong> Fallos: ${esc(fails.join(" ; "))}</div>`;
-        renderAll();
       }
       $("btn-run-selftest").addEventListener("click", runSelfTests);
 

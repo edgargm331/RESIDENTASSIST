@@ -272,12 +272,12 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await ctxSwFail.close();
 
-  // Recetario v1.3: abre, lee perfil compartido, bóveda cifrada + firma + logo sin claro, 0 llamadas al puente, caché y offline
+  // Recetario v1.3.1: abre, lee perfil compartido, bóveda cifrada + firma + logo sin claro, 0 llamadas al puente, caché y offline
   const callsBeforeReceta = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).length;
   const recPage = await page('/apps/receta/');
   await recPage.waitForTimeout(500);
   const recMeta = await recPage.evaluate(() => ({ title: document.title, catLen: window.RECETA_CATALOGO && window.RECETA_CATALOGO.length, nom: document.getElementById('m-nombre').value, ced: document.getElementById('m-cedula').value }));
-  ok('Recetario v1.3 abre con 402 genéricos y lee perfil del Hub', /Recetario/.test(recMeta.title) && recMeta.catLen === 402 && recMeta.nom === 'Dr. Prueba Hub' && recMeta.ced === '1112223', JSON.stringify(recMeta));
+  ok('Recetario v1.3.1 abre con 402 genéricos y lee perfil del Hub', /Recetario/.test(recMeta.title) && recMeta.catLen === 402 && recMeta.nom === 'Dr. Prueba Hub' && recMeta.ced === '1112223', JSON.stringify(recMeta));
   await recPage.fill('#v-create-pass', 'frase-e2e-segura-10');
   await recPage.fill('#v-create-pass2', 'frase-e2e-segura-10');
   await recPage.click('#btn-vault-create');
@@ -303,7 +303,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await recPage.setInputFiles('#img-logo-file', { name: 'logo-prueba.png', mimeType: 'image/png', buffer: Buffer.from(logoB64, 'base64') });
   await recPage.waitForTimeout(600);
   const logoPrevShown = await recPage.evaluate(() => !document.getElementById('img-logo-prev').classList.contains('hidden') && /^data:image\//.test(document.getElementById('img-logo-prev').src || ''));
-  ok('Recetario v1.3 guarda y muestra vista previa del logo cifrado', logoPrevShown);
+  ok('Recetario v1.3.1 guarda y muestra vista previa del logo cifrado', logoPrevShown);
   const recLs = await ls(recPage);
   const recKeysOk = Object.keys(recLs).filter((k) => k.startsWith('ra_v1_receta_')).length >= 5 && 'ra_v1_receta_imgs' in recLs;
   const recNoClear = !Object.entries(recLs).some(([k, v]) => typeof v === 'string' && (/Juanita|SecretaPrueba/i.test(v) || (k.startsWith('ra_v1_receta_') && v.includes('data:image')) || (k.startsWith('ra_v1_med_') && v.includes('data:image'))));
@@ -311,8 +311,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const callsAfterReceta = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).length;
   ok('Recetario no llama al puente IA', callsAfterReceta === callsBeforeReceta);
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.3')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Recetario: caché receta-assist-v1.3 contiene ra-core-1.1, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.3.1')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Recetario: caché receta-assist-v1.3.1 contiene ra-core-1.1, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
   try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
@@ -322,7 +322,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.3'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.3.1'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 
