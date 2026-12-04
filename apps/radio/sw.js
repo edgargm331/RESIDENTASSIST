@@ -1,7 +1,7 @@
-// sw.js — Service Worker Offline-First para Radio Assist v1.2 (Núcleo Resident Assist)
+// sw.js — Service Worker Offline-First para Radio Assist v1.3 (Núcleo Resident Assist)
 // Candado LFPDPPP: solo cachea archivos estáticos del mismo origen; CERO caché de API o POST.
 
-const CACHE_NAME = "radio-assist-v1.2";
+const CACHE_NAME = "radio-assist-v1.3";
 const CORE_ASSETS = ["./", "./index.html", "../../core/ra-core-1.1.js"]; // el núcleo va en la instalación atómica
 const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg"];
 
