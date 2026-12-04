@@ -1,3 +1,46 @@
+# TRASPASO ACTUAL — Resident Assist (4 dic 2026, Claude Code)
+
+> Lee esta sección primero. Lo de abajo («2 dic 2026») es historia.
+
+## Regla con Antigravity
+Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al terminar. Nunca dejes trabajo sin commit al cambiar de herramienta.
+
+## Publicado hoy (en orden)
+1. **Grupos de controlados conforme a la LGS** (art. 226, 234, 245, 251 y 252; reforma DOF 15 ene 2026 del tramadol, vigente 14 jul 2026):
+   - Grupo I: metilfenidato y buprenorfina (estupefacientes del art. 234). El Recetario los bloquea.
+   - Grupo II: tramadol y benzodiacepinas.
+   - Grupo III: fenobarbital.
+   - POR PRECISAR: zolpidem (se maneja como II) y el fundamento del tapentadol (bloqueado como I).
+   - Versiones: Recetario v1.2, MG v1.5.5, Cx v1.8, GyO/MI/Pedi v1.7, Psiq v1.6, Geri v1.5 y Anest v1.6.
+   - **Falta TyO** (repo `edgargm331/tyoassist`): el tramadol sigue en Grupo III.
+2. **Recetario v1.3:** solicitud de estudios (E-000001) y hoja de referencia NOM-004 7.3 (REF-000001), cifradas y en PDF.
+3. **Recetario v1.3.1:** el autodiagnóstico ya no altera los datos reales (`selfTestGuard`). Las demás apps se auditaron y son seguras.
+4. **Hub v0.8:** hoja «Revisar antes de restaurar» antes de escribir cualquier respaldo, aviso si es de otra bóveda del Recetario, reversa atómica y botón Deshacer.
+5. **ORL, Oftalmo y Radio v1.3:** citan la GPC mexicana o la NOM como «marco nacional» (`docs/AUDITORIA-GPC-ORL-OFT-RADIO.md`).
+   - **No enlazar `cenetec-difusion.com`:** ya no es del CENETEC. Lo vigila `pruebas/dominios-prohibidos.test.cjs`.
+6. **Driver de pruebas:** espera hasta 15 s el autodiagnóstico, porque el del Recetario tarda por PBKDF2.
+
+## Decisiones que esperan al médico
+- **MG v1.6 Crónicos** (`docs/PROPUESTA-MG-v1.6-CRONICOS.md`): escala de riesgo cardiovascular, metas de LDL y TA, topes de metformina e insulina. Falta escribir «Aprobado MG v1.6».
+- **Diferencias GPC frente a guía internacional en ORL:** Bell, rinosinusitis, otitis externa y faringoamigdalitis.
+- **Alertas del Recetario** propuestas por la auditoría (aún no aplicadas):
+  - Alergia a penicilina: alerta roja solo con cefalosporina de cadena lateral R1 similar o antecedente de anafilaxia.
+  - Topes: amoxicilina 4 g, azitromicina 2 g, metronidazol 4 g, TMP 640 mg.
+  - Interacciones graves: nitrato con inhibidor de PDE5, y dos anticoagulantes juntos.
+- **Topes discrepantes en otras apps:** MG amoxicilina 3 g; azitromicina 500 mg; GyO/Cx enoxaparina 80 mg; MI apixabán 10 mg.
+- Confirmar el puente v34 en Cloudflare.
+
+## Cómo probar
+```
+export PATH="/c/Program Files/nodejs:$PATH" NODE_PATH=/c/Users/52445/ra-tools/node_modules
+node .claude/skills/run-residentassist/driver.cjs selftest mg cx gyo mi pedi orl oftalmo radio psiq urg geri anest receta ritmo tyo [--theme light]
+python -m http.server 8111 &  ;  PUENTE_JS=file:///C:/Users/52445/tyoassist-v29/index.js node pruebas/puente_local.mjs &
+node pruebas/e2e_ra.cjs        # 118 bien · 0 con falla (4 dic 2026)
+node --test pruebas/           # 97/97
+```
+
+---
+
 # RESUMEN DE TRASPASO — Resident Assist (2 dic 2026)
 
 ## Cómo arrancar la sesión nueva
