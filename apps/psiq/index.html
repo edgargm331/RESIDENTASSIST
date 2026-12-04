@@ -1399,7 +1399,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.6 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.7 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1503,13 +1503,13 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip">PSIQ · v1.6</span></h1>
+          <h1>Psiq Assist <span class="ver-chip">PSIQ · v1.7</span></h1>
         </div>
       </div>
       <div class="header-actions">
         <button type="button" class="hbtn hbtn-px" id="btn-px" aria-label="Ficha del paciente">
           <svg class="ic"><use href="#i-user"/></svg>
-          <span id="px-label">Px</span>
+          <span id="px-chip-lbl">Px</span>
         </button>
         <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema claro u oscuro">
           <svg class="ic"><use id="ico-theme-use" href="#i-sun"/></svg>
@@ -2312,7 +2312,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.6 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.7 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2404,9 +2404,9 @@
         <div class="alert" id="cfg-bk-status"></div>
       </div>
       <div class="modal-section">
-        <h4>4. Suite de 49 Pruebas Determinísticas</h4>
+        <h4>4. Suite de 50 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 49 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 50 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -5073,19 +5073,24 @@
       return fichas.find((f) => f.id === id) || fichas[0] || null;
     }
 
+    /* v1.7: texto del chip del encabezado (solo iniciales; «Px» si no hay paciente activo). Nunca el nombre completo. */
+    function pxChipText(active) {
+      return active && active.ini ? String(active.ini) : "Px";
+    }
+
     function renderFichasUI() {
       const fichas = getFichas();
       const active = getActiveFicha();
       $("kpi-fichas-num").textContent = String(fichas.length);
       const btnPx = $("btn-px");
-      const lbl = $("px-label");
+      const lbl = $("px-chip-lbl");
+      lbl.textContent = pxChipText(active);
+      btnPx.setAttribute("aria-label", active ? "Paciente activo: " + pxChipText(active) + ". Abrir fichas" : "Sin paciente activo. Abrir fichas");
       if (active) {
         btnPx.classList.add("has-ficha");
-        lbl.textContent = active.ini;
         $("urg-sum-pt").textContent = active.ini + (active.cama ? " · " + active.cama : "");
       } else {
         btnPx.classList.remove("has-ficha");
-        lbl.textContent = "Px";
         $("urg-sum-pt").textContent = "Sin paciente activo";
       }
 
@@ -5213,7 +5218,7 @@
         // NUNCA exportar tokens ni API keys (candado de seguridad Resident Assist)
         const plainPayload = {
           app: "psiq-assist",
-          version: "1.6",
+          version: "1.7",
           exportedAt: new Date().toISOString(),
           doctor: raDoctorGet(),
           rol: LS.get(STORAGE_KEYS.rol, null),
@@ -5264,7 +5269,7 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 49 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 50 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runDeterministicTests() {
       const tests = [
@@ -5485,6 +5490,25 @@
             g("metilfenidato").group === "I" && /POR PRECISAR/.test(g("zolpidem").legalNote) &&
             /Recetario Especial COFEPRIS/.test(rxLegalLine("I")) && /máx\. 2 presentaciones/.test(rxLegalLine("II")) &&
             rxCtrlLabel("I") === "RECETARIO ESPECIAL COFEPRIS" && rxCtrlLabel("II") === "RECETA INDIVIDUAL";
+        }],
+        ["50. v1.7: chip del paciente activo muestra solo iniciales y vuelve a «Px» al quitar la ficha", () => {
+          const fk = STORAGE_KEYS.fichas, ak = STORAGE_KEYS.activeFicha;
+          const prevF = LS.get(fk, []), prevA = LS.getRaw(ak, "");
+          try {
+            if (pxChipText(null) !== "Px" || pxChipText({ ini: "AB" }) !== "AB") return false;
+            LS.set(fk, [{ id: "t-chip", ini: "ZQ", edad: "30", sexo: "M", cama: "9", alergias: "", dx: "", pend: "", ts: Date.now() }]);
+            LS.setRaw(ak, "t-chip");
+            renderFichasUI();
+            const conFicha = $("px-chip-lbl").textContent === "ZQ" && $("btn-px").classList.contains("has-ficha");
+            LS.set(fk, []);
+            LS.setRaw(ak, "");
+            renderFichasUI();
+            return conFicha && $("px-chip-lbl").textContent === "Px" && !$("btn-px").classList.contains("has-ficha");
+          } finally {
+            LS.set(fk, prevF);
+            LS.setRaw(ak, prevA);
+            renderFichasUI();
+          }
         }]
       ];
 
