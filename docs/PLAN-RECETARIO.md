@@ -1,0 +1,99 @@
+# Recetario de Resident Assist: plan v1.0 (arquitecto, 3 dic 2026)
+
+**Decisiones ya tomadas por el médico:**
+- Es una app nueva, `apps/receta/`.
+- Los pacientes se guardan cifrados solo en el teléfono y se abren con una frase.
+- La firma se dibuja una vez y se guarda cifrada en el teléfono.
+- La v1 incluye solo la receta y los pacientes.
+- No usa IA.
+
+Está inspirado en una app comercial de recetas que usa el médico.
+
+## Qué se reutiliza
+- **MG:**
+  - `validateReceta` (dosis máxima, AINE con TFG, alergia y embarazo).
+  - `buildRecetaText` (texto RIS; los controlados van aparte).
+  - `numeroEnLetras`.
+  - La paleta Base44.
+- **TyO, solo como lógica copiada (no se edita):**
+  - El PDF: `buildRecetaPdfDoc`, `drawRecetaFrame`, `paginateRecetaBlocks`, `buildRecetaMedBlocks`, `shareRecetaPdf` y `procesarLogoReceta`.
+  - Su catálogo `rxCatalog`.
+- **Anest:** `RX_CATALOG` (grupos COFEPRIS) y `validateRxSelection`.
+- **PDF con jsPDF local** (4.2.1, MIT), copiado de `apps/anest/jspdf.umd.min.js` con su licencia y precacheado. `window.print` queda solo como respaldo.
+- **Perfil:** usa el `ra_v1_med_*` existente.
+  - Agrega 2 claves compartidas nuevas: `ra_v1_med_especialidad` y `ra_v1_med_cedula_esp`.
+  - Las imágenes nunca van con prefijo `med_`.
+- **Núcleo 1.1:** `crypto.deriveKey`, `b64` y `unb64`, `encryptJson`, `keys.isSecret` y `backup.formats["a-v2"]`.
+
+## Datos (claves nuevas `ra_v1_receta_*`)
+- **Claves:**
+  - `boveda`: sal, DEK envuelta con la frase (PBKDF2 600k) y con el código de recuperación.
+  - `pacientes`, `recetas`, `firma` e `imgs`: cifradas con AES-GCM. El AAD lleva el id de la bóveda.
+  - `membrete` (color) y `pref`: sin cifrar y sin datos personales.
+- **Bloqueo:**
+  - A los 5 minutos sin uso, o a los 60 s en segundo plano.
+  - La DEK vive solo en memoria y no es extraíble.
+  - La frase debe tener 10 caracteres o más.
+- **Paciente `ra-paciente` 1.0.0:**
+  - Lleva el subconjunto `identificacion` del esquema ra-hc.
+  - Además: nombres, apellidos, teléfono, alergias por clase y la fecha del aviso de privacidad.
+- **Receta `ra-receta` 1.0.0:**
+  - Folio consecutivo `R-000001`, y copias del paciente y del médico tal como estaban al emitirla.
+  - Diagnóstico con CIE-10, embarazo, lactancia y signos.
+  - Cada medicamento: genérico, presentación, dosis, vía, frecuencia, duración, cantidad en número y letra, indicaciones y grupo.
+  - `notaMedico` nunca se imprime.
+  - Una receta emitida no se edita: se duplica o se anula.
+- **Respaldo:** formato `a-v2` con `app:"receta"`. Solo incluye `ra_v1_receta_*`.
+- **Espacio:**
+  - Firma de 40 KB como máximo; logo y sello de 60 KB.
+  - Se guardan las 300 recetas más recientes.
+  - Si no hay espacio (`QuotaExceededError`), no se cambia nada.
+
+## Cumplimiento (lo no confirmado va como POR PRECISAR)
+- **RIS art. 29–30:** si falta un dato obligatorio, la app bloquea el PDF y dice cuál.
+- **Grupo I:** la app no lo emite. Remite al recetario especial COFEPRIS con código de barras.
+- **Grupos II y III:** hoja aparte, con la cantidad en número y letra.
+- **Antibióticos:** aviso de que la farmacia retiene la receta.
+- **Cédula:** botón a la consulta pública de la SEP y la nota «Revisé mi cédula el …». El PDF nunca dice «verificada».
+- **LFPDPPP:** aviso de privacidad simplificado para el paciente.
+
+## Contenido clínico mínimo (auditor clínico y aprobación escrita del médico)
+- **Catálogo:** unos 35 genéricos de MG, TyO y Anest, sin dosis sugeridas. Se puede escribir un medicamento libre, que queda «sin verificación de alertas».
+- **Alergias:**
+  - Coincidencia por clase: alerta roja; para continuar hay que escribir el motivo.
+  - Coincidencia en texto libre: aviso amarillo.
+- **Embarazo y lactancia:** cada medicamento queda en «evitar», «precaución» o «compatible». Si no hay dato, se muestra «Sin dato verificado: POR PRECISAR».
+- **Discrepancia:** tramadol es grupo III en MG y TyO, pero II en Anest; diazepam es II en Anest. La resuelve el auditor.
+
+## Pantallas
+- **Pestañas:** Inicio, Pacientes, Receta, Historial y Perfil.
+- **Base44:** el color del membrete solo se usa en el PDF.
+
+## Integración
+- **sw.js:** `receta-assist-v1.0`, con el núcleo 1.1 y jsPDF en `CORE_ASSETS`.
+- **Hub v0.7:** agrega la tarjeta del Recetario; las apps activas pasan de 14 a 15.
+- **e2e:**
+  - No hay nombre de paciente ni `data:image` en claro.
+  - Las claves solo son `ra_v1_receta_*` o `ra_v1_med_*`.
+  - Lee el perfil que guardó el Hub.
+  - No llama al puente.
+- **Autodiagnóstico:** 30 pruebas o más.
+
+## Fases
+- **Fase 0:** catálogo auditado, en `docs/RECETARIO-catalogo.md`, y aprobación del médico.
+- **v1.0:** la app, más el Hub v0.7 y e2e.
+- **v1.1:** logo, sello y marca de agua.
+- **v1.2:** estudios y referencia.
+- **v1.3:** agenda.
+- **Después:** recetar desde las especialidades.
+
+## Riesgos
+1. **Restaurar desde el Hub sobreescribe sin preguntar.** El AAD por bóveda detecta la mezcla; la protección en el Hub va en una versión aparte.
+2. **Pérdida de la frase:** se cubre con el código de recuperación.
+3. **Cuota de almacenamiento.**
+4. **Firma estampada frente a la firma autógrafa que pide el RIS:** se resuelve con la decisión 1.
+
+## Decisiones del médico (pendientes)
+1. **Firma:** estampada solo en recetas ordinarias. Controlados II y III y antibióticos llevan línea para firmar a mano.
+2. **Catálogo inicial:** unos 35 genéricos, sin dosis sugeridas. Se aprueba después de la auditoría.
+3. **Código de recuperación:** 24 caracteres, para imprimir o anotar al crear la bóveda.
