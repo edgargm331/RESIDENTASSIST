@@ -1,0 +1,131 @@
+{
+  "password": "clave-de-prueba-123",
+  "payloads": {
+    "a": {
+      "app": "mg-assist",
+      "schemaVersion": 1,
+      "specialty": "mg",
+      "exportedAt": "2026-12-03T00:00:00.000Z",
+      "data": {
+        "ra_v1_theme": "dark",
+        "ra_v1_med_nombre": "Dra. Prueba Sintetica",
+        "ra_v1_mg_fichas": "[{\"id\":\"f1\",\"nota\":\"ficha de prueba\"}]",
+        "ra_v1_rol": "{\"cada\":4,\"inicio\":\"2026-01-01\"}"
+      }
+    },
+    "psiq": {
+      "app": "psiq-assist",
+      "version": "1.3",
+      "exportedAt": "2026-12-03T00:00:00.000Z",
+      "doctor": {
+        "name": "Dr. Prueba"
+      },
+      "rol": {
+        "pattern": 3,
+        "anchor": "2026-01-01"
+      },
+      "history": [
+        {
+          "id": "h1",
+          "txt": "nota sintética áéíóú"
+        }
+      ],
+      "ttl": 24
+    },
+    "urg": {
+      "theme": "dark",
+      "doctor": {
+        "name": "Dr. Prueba"
+      },
+      "ai": {
+        "url": "https://ejemplo.invalid",
+        "model": "gemini-2.5-flash"
+      },
+      "patients": [
+        {
+          "id": "p1",
+          "ini": "A.B."
+        }
+      ],
+      "activePx": "p1",
+      "history": [],
+      "rol": {
+        "cada": 4,
+        "inicio": "2026-01-01"
+      },
+      "purgeHours": 24
+    },
+    "geri": {
+      "app": "geri-assist",
+      "version": "1.2",
+      "exportedAt": "2026-12-03T00:00:00.000Z",
+      "theme": "light",
+      "doc": {
+        "nombre": "Dra. Prueba"
+      },
+      "rol": {
+        "cada": 4,
+        "inicio": "2026-01-01"
+      }
+    },
+    "anest": {
+      "anest_medico": "Dr. Prueba",
+      "anest_pt_1": "{\"ini\":\"X.Y.\"}",
+      "anest_nota": "texto ñandú áéíóú"
+    }
+  },
+  "files": {
+    "a-v2-120k": {
+      "format": "a",
+      "iter": 120000
+    },
+    "a-v2-600k": {
+      "format": "a",
+      "iter": 600000
+    },
+    "a-v2-sin-iter": {
+      "format": "a",
+      "iter": "omitida (120000)"
+    },
+    "psiq-v1-120k": {
+      "format": "psiq",
+      "iter": 120000
+    },
+    "psiq-v1-600k": {
+      "format": "psiq",
+      "iter": 600000
+    },
+    "psiq-v1-sin-iter": {
+      "format": "psiq",
+      "iter": "omitida (120000)"
+    },
+    "urg-v1-120k": {
+      "format": "urg",
+      "iter": 120000
+    },
+    "urg-v1-600k": {
+      "format": "urg",
+      "iter": 600000
+    },
+    "geri-v1-120k": {
+      "format": "geri",
+      "iter": 120000
+    },
+    "geri-v1-600k": {
+      "format": "geri",
+      "iter": 600000
+    },
+    "geri-v1-sin-iter": {
+      "format": "geri",
+      "iter": "omitida (120000)"
+    },
+    "anest-v1-600k": {
+      "format": "anest",
+      "iter": 600000
+    },
+    "urg-v1-sin-iter": {
+      "format": "urg",
+      "iter": "omitida (600000)"
+    }
+  }
+}

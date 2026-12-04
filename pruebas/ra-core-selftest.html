@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>RACore autodiagnóstico</title></head>
+<body>
+<pre id="out">cargando…</pre>
+<script src="../core/ra-core-1.0.js"></script>
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var s = RACore.selfTest();
+  RACore.selfTestAsync().then(function (a) {
+    var all = s.concat(a), ok = all.filter(function (x) { return x.pass; }).length;
+    out.textContent = "RACore " + RACore.version + " - " + ok + "/" + all.length + "\n" + all.map(function (x) { return (x.pass ? "OK   " : "FALLA ") + x.name; }).join("\n");
+    document.title = ok === all.length ? "PASS " + ok + "/" + all.length : "FAIL " + ok + "/" + all.length;
+    window.RA_SELFTEST_RESULT = { ok: ok, total: all.length };
+  });
+})();
+</script>
+</body></html>
