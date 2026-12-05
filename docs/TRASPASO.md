@@ -7,30 +7,22 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 
 ## Al empezar cualquier sesión (desde el 5 dic 2026)
 1. `git pull` y `git status`. Si hay cambios sin commit de otra sesión, **no se tocan**: se pregunta al médico.
-2. Leer esta sección, `docs/DECISIONES-MEDICO.md` y `docs/PLAN-MAESTRO.md` (fases, definición de terminado y plantillas de agentes).
+2. Leer «Estado actual», `docs/DECISIONES-MEDICO.md` y `docs/PLAN-MAESTRO.md` (fases, definición de terminado y plantillas de agentes).
 3. Al cerrar: commit + push y reescribir esta sección «Estado actual».
 
-## Estado actual (5 dic 2026, después de la Fase 0 del plan maestro)
-- **En vivo:** Hub v0.16 con 19 módulos. E2E 164/164. Versiones y pruebas en la tabla de `CLAUDE.md`.
-- **Publicado desde Hub v0.11 (en orden):**
-  - Urg v1.7, Recetario v1.18, Derma v1.1, UCI v1.1 y MG v1.6.2 (decisiones del 5 dic).
-  - Design System `ra-ds-1.0.css` (f34731a).
-  - Recetario v1.19 (escritorio).
-  - Hub v0.12–v0.14.
-  - CIE-10 offline `core/ra-cie10-1.0.js` con Recetario v1.20 y MG v1.6.3 (f5d51db).
-  - Resident Study v0.1–v0.4 (104 temas en borrador) y Hub v0.15.
-  - MG v1.6.4: seguimiento de HTA (548425f).
-  - ENARM v1.0 (f3649bf) y Hub v0.16 (16382fb).
-  - Plan maestro (66504b8).
-- **Fase 0 (este cierre):**
-  - bitácora `docs/DECISIONES-MEDICO.md` con 24 decisiones;
-  - plan, CLAUDE.md y este traspaso al día;
-  - `.gitattributes` (LF).
+## Estado actual (5 dic 2026, después de la Fase 1 del plan maestro)
+- **En vivo:** Hub v0.16 con 19 módulos. E2E 164/164; `node --test` 107/107 + 1 pendiente declarado.
+- **Fase 0 (hecha):** bitácora `docs/DECISIONES-MEDICO.md`, documentos al día y `.gitattributes` (ccc5f8f, 38e941e).
+- **Fase 1 (hecha):** dosis canónicas en `docs/DOSIS-CANONICAS.md` y `pruebas/dosis-cruzadas.test.cjs`.
+  - Versiones: Pedi v1.10 (36ea471), ORL v1.6 (2249f4d), Recetario v1.21 (10e26c2), MG v1.6.5 (f5da639), TyO v66 (f2f0ae8; también en `tyoassist` d3f7158).
+  - Hub y docs: 4439af7.
+  - Decisiones: filas 25–30.
 - **A medias:** `herramientas/parches/patch_study_v0.2.py` sigue sin commit. Lo publica la sesión que lo creó.
 - **Espera al médico:**
   - confirmar el puente v34 y v35 en Cloudflare;
-  - las decisiones de la Fase 1 (unificar dosis), con sus opciones por defecto en `PLAN-MAESTRO.md`.
-- **Siguiente:** Fase 1. Crear `docs/DOSIS-CANONICAS.md` y `pruebas/dosis-cruzadas.test.cjs`; después, una versión por app.
+  - Urg, tramadol a Grupo II (hoy Grupo III, con «180 días, hasta 3 surtidos»);
+  - los pendientes nuevos de `DOSIS-CANONICAS.md` (rosuvastatina con TFG < 30, paracetamol entre 44.5 y 50 kg, amoxicilina-clavulanato pediátrica, etc.).
+- **Siguiente:** Fase 2 del plan maestro. Primero Urg v1.8 (tramadol, con su visto bueno) y Pedi v1.11 (adrenalina IM).
 
 ## Tanda: Derma y UCI + Hub v0.11 (5 dic 2026)
 - **Derma Assist v1.0** (`apps/derma/`, 75 pruebas) y **UCI Assist v1.0** (`apps/uci/`, 75 pruebas), plantilla A derivadas de ORL (UCI sin receta). Propuestas: `docs/PROPUESTA-DERMA-v1.0.md`, `docs/PROPUESTA-CRITICA-v1.0.md`.
