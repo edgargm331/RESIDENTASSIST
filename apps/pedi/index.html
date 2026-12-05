@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.9 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.10 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -465,7 +465,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill">PEDI · v1.9</span></h1>
+        <h1>Pedi Assist <span class="spec-pill">PEDI · v1.10</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1321,7 +1321,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.9</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.10</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1381,7 +1381,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.9</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.10</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1417,8 +1417,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (57 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (57)</button>
+        <h4>Autodiagnóstico determinístico (58 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (58)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1522,7 +1522,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.9", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.10", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1704,7 +1704,7 @@
         paracetamol_jar: { name: "Paracetamol jarabe (160 mg/5 mL · 3.2 g/100 mL)", gen: "Paracetamol", pres: "jarabe 160 mg/5 mL (3.2 g/100 mL)", mgKgDose: 15, freq: 6, concMg: 160, concMl: 5, maxDoseMg: 1000, maxDayMg: 4000, note: "si fiebre o dolor" },
         ibuprofeno: { name: "Ibuprofeno suspensión (100 mg/5 mL)", gen: "Ibuprofeno", pres: "suspensión 100 mg/5 mL", mgKgDose: 10, freq: 8, concMg: 100, concMl: 5, maxDoseMg: 400, maxDayMg: 1600, minAgeMonths: 6, note: "con alimentos" },
         amoxi_250: { name: "Amoxicilina susp. 250 mg/5 mL (50 mg/kg/día)", gen: "Amoxicilina", pres: "suspensión 250 mg/5 mL", mgKgDay: 50, freq: 12, concMg: 250, concMl: 5, maxDoseMg: 500, maxDayMg: 1500, bl: true, note: "faringoamigdalitis / estándar" },
-        amoxi_500_oma: { name: "Amoxicilina dosis alta 500 mg/5 mL (85 mg/kg/día · OMA/NAC)", gen: "Amoxicilina", pres: "suspensión 500 mg/5 mL", mgKgDay: 85, freq: 12, concMg: 500, concMl: 5, maxDoseMg: 1000, maxDayMg: 3000, bl: true, note: "dosis alta OMA / NAC" },
+        amoxi_500_oma: { name: "Amoxicilina dosis alta 500 mg/5 mL (85 mg/kg/día · OMA/NAC)", gen: "Amoxicilina", pres: "suspensión 500 mg/5 mL", mgKgDay: 85, freq: 12, concMg: 500, concMl: 5, maxDoseMg: 2000, maxDayMg: 4000, bl: true, note: "dosis alta OMA / NAC" },
         amoxiclav_400: { name: "Amoxicilina/Clavulanato 400/57 mg/5 mL (45 mg/kg/día)", gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 400 mg/57 mg en 5 mL", mgKgDay: 45, freq: 12, concMg: 400, concMl: 5, maxDoseMg: 875, maxDayMg: 1750, bl: true, note: "con alimentos" },
         amoxiclav_oma: { name: "Amoxi/Clav dosis alta 600/42.9 mg/5 mL (90 mg/kg/día · OMA)", gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 600 mg/42.9 mg en 5 mL", mgKgDay: 90, freq: 12, concMg: 600, concMl: 5, maxDoseMg: 1000, maxDayMg: 2000, bl: true, note: "OMA resistente / con alimentos" },
         azitromicina: { name: "Azitromicina susp. 200 mg/5 mL (10 mg/kg/día)", gen: "Azitromicina", pres: "suspensión 200 mg/5 mL", mgKgDay: 10, freq: 24, concMg: 200, concMl: 5, maxDoseMg: 500, maxDayMg: 500, note: "1 vez al día por 3–5 días" },
@@ -3295,7 +3295,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 57 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 58 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3410,7 +3410,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 57 Pruebas Determinísticas Pediátricas
+      // 58 Pruebas Determinísticas Pediátricas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Paracetamol gotas 10 kg = 150 mg = 1.5 mL (30 gotas)", () => { const r = computePediDose(10, "paracetamol_gotas", 12, {}); return Math.round(r.doseMg) === 150 && round1(r.ml) === 1.5 && r.gotas === 30; }],
@@ -3420,6 +3420,7 @@
           ["Ibuprofeno respeta tope adulto 400 mg en 55 kg", () => { const r = computePediDose(55, "ibuprofeno", 168, {}); return r.doseMg === 400 && r.capped === true; }],
           ["Amoxicilina 250/5 (50 mg/kg/d c/12h) en 10 kg = 250 mg = 5.0 mL", () => { const r = computePediDose(10, "amoxi_250", 12, {}); return Math.round(r.doseMg) === 250 && round1(r.ml) === 5.0; }],
           ["Amoxicilina 500/5 dosis alta OMA (85 mg/kg/d) en 12 kg = 510 mg = 5.1 mL", () => { const r = computePediDose(12, "amoxi_500_oma", 24, {}); return Math.round(r.doseMg) === 510 && round1(r.ml) === 5.1; }],
+          ["Amoxicilina dosis alta OMA: tope 2000 mg/toma (50 kg) y 1275 mg sin tope (30 kg), AAP 2013", () => { const a = computePediDose(50, "amoxi_500_oma", 120, {}); const b = computePediDose(30, "amoxi_500_oma", 84, {}); return a.doseMg === 2000 && a.capped === true && Math.round(b.doseMg) === 1275 && !b.capped; }],
           ["Amoxi/Clav 400/5 en 16 kg = 360 mg = 4.5 mL", () => { const r = computePediDose(16, "amoxiclav_400", 48, {}); return Math.round(r.doseMg) === 360 && round1(r.ml) === 4.5; }],
           ["Azitromicina 200/5 en 20 kg = 200 mg = 5.0 mL", () => { const r = computePediDose(20, "azitromicina", 60, {}); return Math.round(r.doseMg) === 200 && round1(r.ml) === 5.0; }],
           ["Cefalexina 250/5 en 15 kg = 250 mg = 5.0 mL c/8h", () => { const r = computePediDose(15, "cefalexina", 36, {}); return Math.round(r.doseMg) === 250 && round1(r.ml) === 5.0; }],
