@@ -169,7 +169,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const sucias = Object.keys(await ls(n)).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k));
     ok(id + ' no escribe claves clínicas sin su prefijo', sucias.length === 0, sucias.join(', '));
   }
-  // Resident Study v0.1: tarjeta en Hub, 10 temas piloto TyO, caché study-v0.1, offline y fallo cerrado con /core/** bloqueado
+  // Resident Study v0.1.1: tarjeta en Hub, 10 temas piloto TyO, caché study-v0.1.1, offline y fallo cerrado con /core/** bloqueado
   ok('Hub muestra la tarjeta de Resident Study', /Resident Study/i.test(nuevas) && /Estudio y Certificaci/.test(nuevas));
   {
     const stPage = await page('/apps/study/');
@@ -185,10 +185,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       topics: document.querySelectorAll('#temario-list .topic').length,
       sucias: Object.keys(localStorage).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k))
     }));
-    ok('Study v0.1 abre en apps/study/ con 10 temas de TyO y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 10 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
+    ok('Study v0.1.1 abre en apps/study/ con 10 temas de TyO y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 10 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
     await stPage.reload(); await stPage.waitForTimeout(800);
-    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.1')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('Study: caché study-v0.1 contiene ra-core-1.1.js y temario TyO', ['/core/ra-core-1.1.js', '/apps/study/contenido/tyo/temario.json'].every((p) => stCache.includes(p)), stCache.join(', '));
+    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.1.1')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('Study: caché study-v0.1.1 contiene ra-core-1.1.js y temario TyO', ['/core/ra-core-1.1.js', '/apps/study/contenido/tyo/temario.json'].every((p) => stCache.includes(p)), stCache.join(', '));
     await ctx.setOffline(true);
     let stOff = 'sin datos';
     try { await stPage.reload(); await stPage.waitForTimeout(700); stOff = await stPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { stOff = 'error: ' + x.message; }

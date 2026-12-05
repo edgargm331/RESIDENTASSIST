@@ -33,7 +33,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | receta | Recetario | v1.20 | 98 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |
 | anest | Anest Assist | v1.8 | 58 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
-| study | Resident Study | v0.1 | 38 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + piloto TyO 10 temas en borrador, `RACore` 1.1; sin IA) |
+| study | Resident Study | v0.1.1 | 39 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + piloto TyO 10 temas en borrador, `RACore` 1.1; sin IA) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
