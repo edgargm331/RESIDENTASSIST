@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.20 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.21 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -471,7 +471,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.20</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.21</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -940,8 +940,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (98 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (98)</button>
+          <h3>Autodiagnóstico determinístico (99 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (99)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1241,7 +1241,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.20";
+      const VERSION = "1.21";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -2140,7 +2140,14 @@
           if (cat.id === "tramadol" && edad !== null && edad > 75 && mgDia > 300) {
             red.push(`⛔ TOPE EDAD (${cat.gen}): en >75 años máx. 300 mg/día (${Math.round(mgDia)} mg/d calculados).`);
           }
-          const topeMg = parseTopeMg(cat.tope);
+          // v1.21: amoxicilina en < 18 años usa el tope pediátrico de 4 g/día (OMA, AAP 2013; DECISIONES-MEDICO fila 25); el adulto conserva el del catálogo.
+          const topeMg = (cat.id === "amoxicilina" && edad !== null && edad < 18) ? 4000 : parseTopeMg(cat.tope);
+          if (cat.id === "atorvastatina" && tfg !== null && tfg < 30 && mgDia > 20) {
+            red.push(`⛔ RENAL (Atorvastatina): con TFG ${tfg} (< 30 mL/min) máx. 20 mg/día (KDIGO 2013; umbral por criterio del médico).`);
+          }
+          if (cat.id === "rosuvastatina" && tfg !== null && tfg < 60 && mgDia > 10) {
+            red.push(`⛔ RENAL (Rosuvastatina): con TFG ${tfg} (< 60 mL/min) máx. 10 mg/día (KDIGO 2013).`);
+          }
           if (topeMg && mgDia > topeMg && cat.id !== "paracetamol") {
             red.push(`⛔ SOBREDOSIS (${cat.gen}): ${Math.round(mgDia)} mg/día supera el tope máximo adulto (${cat.tope}).`);
           }
@@ -5433,7 +5440,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 98 Pruebas determinísticas */
+      /* --------------------------------------------------- 99 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -6483,6 +6490,17 @@
             $("rx-diag").dataset.cie10Attached === "1" &&
             $("est-diag").dataset.cie10Attached === "1" &&
             $("ref-diag").dataset.cie10Attached === "1";
+        });
+
+        t("99. Catálogo alineado a dosis canónicas (v1.21): amoxicilina 4 g/día solo en < 18 años y renal de estatinas (KDIGO 2013)", () => {
+          const sob = (r) => r.red.some((x) => /SOBREDOSIS/.test(x));
+          const ren = (r, g) => r.red.some((x) => x.indexOf("RENAL (" + g + ")") >= 0);
+          const pxT = (n) => normalizePaciente({ nombres: "A", apellidos: "B", tfg: n });
+          const am = (f, e) => evalRecetaAlerts([{ catId: "amoxicilina", gen: "Amoxicilina", mgToma: 2000, freqH: f }], normalizePaciente({ nombres: "A", apellidos: "B", edad: e }));
+          const at = (n) => evalRecetaAlerts([{ catId: "atorvastatina", gen: "Atorvastatina", mgToma: 40, freqH: 24 }], pxT(n));
+          const ro = (n) => evalRecetaAlerts([{ catId: "rosuvastatina", gen: "Rosuvastatina", mgToma: 20, freqH: 24 }], pxT(n));
+          return parseTopeMg(CAT_MAP.get("amoxicilina").tope) === 3000 && !sob(am(12, 8)) && sob(am(8, 8)) && sob(am(12, 40)) &&
+            ren(at(25), "Atorvastatina") && !ren(at(45), "Atorvastatina") && ren(ro(45), "Rosuvastatina") && !ren(ro(75), "Rosuvastatina");
         });
 
         const passCount = res.filter((x) => x.pass).length;
