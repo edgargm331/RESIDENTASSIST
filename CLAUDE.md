@@ -12,7 +12,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.11 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll` e `img/`.
+- **Hub v0.12 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll` e `img/`.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
