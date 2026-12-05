@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       UCI Assist v1.0 · Tema "Base44" (Núcleo Resident Assist)
+       UCI Assist v1.1 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -591,7 +591,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · UCI</span>
-        <h1>UCI Assist <span class="spec-pill">UCI · v1.0</span></h1>
+        <h1>UCI Assist <span class="spec-pill">UCI · v1.1</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1105,7 +1105,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>UCI Assist v1.0</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>UCI Assist v1.1</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1164,7 +1164,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.0</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.1</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1204,8 +1204,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (75 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (75)</button>
+        <h4>Autodiagnóstico determinístico (76 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (76)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1284,7 +1284,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → UCI ASSIST)
       ======================================================= */
-      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.0", prefix: "ra_v1_" };
+      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.1", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1466,7 +1466,7 @@
         sepsis: { titulo: "Sepsis, primera hora", fuente: "Surviving Sepsis Campaign 2021 (Evans et al., Crit Care Med 2021); paquete de la hora 1 (Levy et al., Crit Care Med 2018). Sin esquemas de antibiótico: dependen del antibiograma local. Marco nacional: GPC IMSS-084-08 Sepsis grave y choque séptico en el adulto (2009; anterior a SSC 2021). Actualización de SSC posterior a 2021: POR PRECISAR." },
         sdra: { titulo: "SDRA", fuente: "Definición global 2023: Matthay et al., Am J Respir Crit Care Med 2024; Berlín: ARDS Definition Task Force, JAMA 2012 (referencia). Corrección por altitud: P/F × (Pb/760) si la altitud supera 1,000 m (aprox. Pb menor de 674 mmHg). S/F sin corrección: POR PRECISAR." },
         vent: { titulo: "Ventilación protectora", fuente: "ARDSNet, N Engl J Med 2000 (VT 6 mL/kg de peso predicho, Pplat ≤ 30); PROSEVA, Guérin et al., N Engl J Med 2013 (prono ≥ 16 h); ESICM 2023 (Grasselli et al., Intensive Care Med 2023); ATS 2024 (Qadir et al., Am J Respir Crit Care Med 2024). Sin tabla PEEP/FiO₂. Marco nacional: GPC IMSS de SDRA o ventilación mecánica (clave y año: POR PRECISAR)." },
-        inf: { titulo: "Infusiones", fuente: "Surviving Sepsis Campaign 2021; Barr et al. (PAD), Crit Care Med 2013; PADIS 2018 (Devlin et al., Crit Care Med 2018). Diluciones y rangos de Urg Assist v1.6 (2026) y, para dexmedetomidina, de Anest Assist v1.8 (2026); rango de midazolam y fentanilo en UCI: POR PRECISAR. Marco nacional: GPC IMSS de sedación y analgesia en UCI (clave y año: POR PRECISAR)." },
+        inf: { titulo: "Infusiones", fuente: "Surviving Sepsis Campaign 2021; Barr et al. (PAD), Crit Care Med 2013; PADIS 2018 (Devlin et al., Crit Care Med 2018). Diluciones y rangos de Urg Assist v1.6 (2026) y, para dexmedetomidina, de Anest Assist v1.8 (2026); rangos de midazolam (0.02–0.15 mg/kg/h) y fentanilo (0.5–3 mcg/kg/h): rangos de Urg Assist; criterio del médico, 5 dic 2026 (PAD 2013 usa 0.02–0.1 y 0.7–10). Marco nacional: GPC IMSS de sedación y analgesia en UCI (clave y año: POR PRECISAR)." },
         gaso: { titulo: "Gasometría", fuente: "Berend et al., N Engl J Med 2014; Kraut y Madias, Clin J Am Soc Nephrol 2007. Mismas fórmulas que MI Assist v1.9 (2026)." },
         sodio: { titulo: "Sodio", fuente: "Adrogué y Madias, N Engl J Med 2000; Spasovski et al., Eur J Endocrinol 2014. Mismas fórmulas que MI Assist v1.9 (2026)." },
         potasio: { titulo: "Potasio", fuente: "Reposición y tratamiento de la hiperkalemia como en MI Assist v1.9 (2026); guía primaria: POR PRECISAR. La reposición por vía central en UCI sigue el protocolo institucional (POR PRECISAR)." },
@@ -1812,8 +1812,8 @@
         vaso: { name: "Vasopresina", unit: "U/min", amtUnit: "U", f: 1, perMin: true, weight: false, min: 0.01, max: 0.04, presets: [[20, 100]], urg: "vaso", nota: "Dosis fija 0.03 U/min (máx. 0.04) como segundo vasopresor." },
         dobu: { name: "Dobutamina", unit: "mcg/kg/min", amtUnit: "mg", f: 1000, perMin: true, weight: true, min: 2.5, max: 20, presets: [[250, 250]], urg: "dobuta", nota: "Inotrópico en bajo gasto o disfunción miocárdica." },
         propo: { name: "Propofol", unit: "mcg/kg/min", amtUnit: "mg", f: 1000, perMin: true, weight: true, min: 5, max: 50, presets: [[1000, 100]], urg: "propofol", nota: "10 mg/mL sin diluir. Aporta 1.1 kcal/mL (se descuenta en Nutrición). Vigila triglicéridos y no pases de 48 h con dosis altas." },
-        midaz: { name: "Midazolam", unit: "mg/kg/h", amtUnit: "mg", f: 1, perMin: false, weight: true, min: 0.02, max: 0.15, presets: [[50, 50]], urg: "midaz", nota: "PADIS 2018 prefiere propofol o dexmedetomidina sobre las benzodiacepinas. Rango en UCI: POR PRECISAR." },
-        fenta: { name: "Fentanilo", unit: "mcg/kg/h", amtUnit: "mcg", f: 1, perMin: false, weight: true, min: 0.5, max: 3.0, presets: [[500, 50]], urg: "fenta", nota: "Analgesia primero (analgosedación); titula por CPOT. Rango en UCI: POR PRECISAR." },
+        midaz: { name: "Midazolam", unit: "mg/kg/h", amtUnit: "mg", f: 1, perMin: false, weight: true, min: 0.02, max: 0.15, presets: [[50, 50]], urg: "midaz", nota: "PADIS 2018 prefiere propofol o dexmedetomidina sobre las benzodiacepinas. Rango de Urg Assist (criterio del médico, 5 dic 2026)." },
+        fenta: { name: "Fentanilo", unit: "mcg/kg/h", amtUnit: "mcg", f: 1, perMin: false, weight: true, min: 0.5, max: 3.0, presets: [[500, 50]], urg: "fenta", nota: "Analgesia primero (analgosedación); titula por CPOT. Rango de Urg Assist (criterio del médico, 5 dic 2026)." },
         dexme: { name: "Dexmedetomidina", unit: "mcg/kg/h", amtUnit: "mcg", f: 1, perMin: false, weight: true, min: 0.2, max: 0.7, presets: [[200, 50]], urg: null, nota: "Sin bolo en UCI. Vigila bradicardia e hipotensión." }
       };
       function calcInfusion(key, mode, peso, val, amt, vol) {
@@ -2685,7 +2685,7 @@
       document.querySelectorAll("#quick-strip .quick-chip").forEach((c) => c.addEventListener("click", () => { const f = QACT[c.dataset.qact]; if (f) f(); }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 75 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 76 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -2809,7 +2809,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 75 pruebas determinísticas reales
+      // 76 pruebas determinísticas reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -3108,7 +3108,11 @@
             return okTxt && okDom && okPanel && ks.length === 15 && UCI_TOPICS.sofa.fuente.indexOf("1996") !== -1 && UCI_TOPICS.sdra.fuente.indexOf("2024") !== -1 && UCI_TOPICS.apache.fuente.indexOf("1985") !== -1 && UCI_TOPICS.sepsis.fuente.indexOf("Sin esquemas") !== -1;
           }],
           ["Navegación: 5 pestañas (Inicio, Urgencias, Infusiones, Notas, Más) y sin pestaña de recetas", () => Array.from(document.querySelectorAll(".nav-btn")).map((b) => b.dataset.tab).join() === "tab-calc,tab-urg,tab-inf,tab-notas,tab-more" && !!document.querySelector('.nav-btn[data-tab="tab-inf"] use[href="#i-droplets"]' ) && !!document.getElementById("i-droplets") && document.querySelectorAll("#quick-strip .quick-chip").length === 9],
-          ["Respaldo cifrado: la dilución propia ra_v1_uci_diluciones entra al respaldo de esta app y no pisa a otras", () => raIsOwn("ra_v1_uci_diluciones") && raBackupTarget("ra_v1_uci_diluciones", APP_META.id) === "ra_v1_uci_diluciones" && raBackupTarget("ra_v1_mg_fichas", APP_META.id) === null]
+          ["Respaldo cifrado: la dilución propia ra_v1_uci_diluciones entra al respaldo de esta app y no pisa a otras", () => raIsOwn("ra_v1_uci_diluciones") && raBackupTarget("ra_v1_uci_diluciones", APP_META.id) === "ra_v1_uci_diluciones" && raBackupTarget("ra_v1_mg_fichas", APP_META.id) === null],
+          ["Midazolam y fentanilo: rangos de Urg (0.02–0.15 mg/kg/h; 0.5–3 mcg/kg/h) y sin POR PRECISAR", () => {
+            const m = UCI_INFUSIONES.midaz, f = UCI_INFUSIONES.fenta, fu = UCI_TOPICS.inf.fuente;
+            return m.min === 0.02 && m.max === 0.15 && f.min === 0.5 && f.max === 3.0 && m.nota.indexOf("POR PRECISAR") === -1 && f.nota.indexOf("POR PRECISAR") === -1 && fu.indexOf("midazolam y fentanilo en UCI: POR PRECISAR") === -1 && fu.indexOf("5 dic 2026") !== -1 && fu.indexOf("0.02–0.1 y 0.7–10") !== -1;
+          }],
         ];
         let ok = 0; const fails = [];
         tests.forEach(([name, fn]) => { try { if (fn()) ok++; else fails.push(name); } catch (e) { fails.push(name + " (" + e.message + ")"); } });
