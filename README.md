@@ -24,7 +24,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── orl/   ORL Assist v1.4   (70 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.4 (68 pruebas)
     ├── radio/ Radio Assist v1.3 (53 pruebas)
-    ├── receta/ Recetario v1.15     (93 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
+    ├── receta/ Recetario v1.16     (94 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```
 

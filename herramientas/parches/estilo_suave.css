@@ -1,0 +1,61 @@
+    /* ---------- Estilo «Suave» (Base44: misma paleta y fuentes; tarjetas suaves, píldoras y cápsula flotante) ---------- */
+    body {
+      --r-card: 26px; --r-inner: 18px; --r-ctl: 14px;
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --soft-sh: 0 1px 2px rgba(60, 45, 20, 0.06), 0 10px 28px rgba(60, 45, 20, 0.07);
+      --soft-in: 0 1px 2px rgba(60, 45, 20, 0.05);
+      --capsule-bg: #1b1814; --capsule-ink: rgba(246, 243, 238, 0.62); --capsule-on: rgba(246, 243, 238, 0.12);
+    }
+    body.dark {
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --soft-sh: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.38);
+      --soft-in: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --capsule-bg: #1b1a1a; --capsule-ink: rgba(243, 241, 238, 0.55); --capsule-on: rgba(255, 255, 255, 0.08);
+    }
+    .card {
+      border-radius: var(--r-card); padding: 18px; gap: 13px;
+      background: linear-gradient(180deg, var(--card), var(--card) 60%, var(--card-2));
+      box-shadow: var(--soft-hi), var(--soft-sh);
+    }
+    .card-2, .list-item, .cat-row, .img-slot, .kpi {
+      border-radius: var(--r-inner); box-shadow: var(--soft-hi), var(--soft-in);
+    }
+    .list-item, .cat-row { padding: 12px 14px; }
+    .list-item.active { box-shadow: var(--soft-hi), var(--soft-sh); }
+    .sec-head h2, .sec-head h3 { font-size: 17px; letter-spacing: -0.01em; }
+    .mini-label { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 12.5px; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], input[type="tel"], select, textarea {
+      border-radius: var(--r-ctl); min-height: 46px; padding: 11px 14px; border-color: var(--line);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    textarea { min-height: 84px; }
+    .btn { border-radius: 999px; min-height: 46px; padding: 10px 18px; box-shadow: var(--soft-hi), var(--soft-in); }
+    .btn-sm { border-radius: 999px; min-height: 36px; padding: 6px 14px; }
+    .btn-primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(183, 134, 44, 0.28); }
+    .btn:active, .pill:active, .nav-btn:active { transform: scale(0.97); }
+    .badge { padding: 3px 10px; }
+    .alert { border-radius: var(--r-inner); padding: 12px 14px; }
+    .pill { min-height: 34px; padding: 0 14px; background: var(--tint-1); border-color: var(--line); color: var(--text-2); }
+    .pill.active { background: var(--card); color: var(--gold-text); border-color: var(--gold-line); box-shadow: var(--soft-hi), var(--soft-sh); }
+    .kpi { text-align: left; padding: 12px 14px; }
+    .kpi .v { font-size: clamp(18px, 5.6vw, 30px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .kpi .l { font-size: 11.5px; margin-top: 2px; }
+    .back-hub, .icon-round { border-radius: 999px; box-shadow: var(--soft-hi), var(--soft-in); border-color: var(--line); }
+    .px-chip { box-shadow: var(--soft-hi), var(--soft-in); }
+    .app-header { border-bottom-color: transparent; }
+    .brand-title h1 { font-size: 18px; letter-spacing: -0.01em; }
+    /* Barra inferior: cápsula oscura flotante */
+    .nav-bar {
+      left: var(--gutter); right: var(--gutter); bottom: calc(10px + env(safe-area-inset-bottom));
+      padding: 7px; border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--capsule-bg); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+    .nav-btn { color: var(--capsule-ink); border-radius: 18px; padding: 8px 4px 7px; }
+    .nav-btn.active { color: var(--gold-2); background: var(--capsule-on); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+    main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+    .toast { bottom: calc(94px + env(safe-area-inset-bottom)); }
+    .modal { border-radius: 28px; padding: 18px; box-shadow: var(--soft-hi), var(--soft-sh); }
+    .modal-backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .rx-dock { bottom: calc(88px + env(safe-area-inset-bottom)); border-radius: 999px; box-shadow: var(--soft-hi), var(--soft-sh); }
+    body.has-rx-dock .toast { bottom: calc(156px + env(safe-area-inset-bottom)); }
