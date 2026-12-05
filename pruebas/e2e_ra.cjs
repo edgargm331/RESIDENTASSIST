@@ -131,7 +131,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // TyO dentro del origen: sus claves tyo_ y el puente que le deja el Hub
   const tyo = await page('/apps/tyo/');
   const t = await tyo.evaluate(() => ({ title: document.title, proxy: localStorage.getItem('tyo_proxy_url'), med: localStorage.getItem('tyo_medico') }));
-  ok('TyO v65 abre en apps/tyo/ y ve el perfil y puente que dejó el Hub (tyo_*)', /TyO Assist/.test(t.title) && t.proxy === PUENTE && t.med === 'Dr. Prueba Hub', JSON.stringify(t));
+  ok('TyO v66 abre en apps/tyo/ y ve el perfil y puente que dejó el Hub (tyo_*)', /TyO Assist/.test(t.title) && t.proxy === PUENTE && t.med === 'Dr. Prueba Hub', JSON.stringify(t));
 
   // Ritmo: sin datos clínicos, claves con su propio prefijo, sin errores de JS
   const ritmo = await page('/apps/ritmo/');
@@ -154,13 +154,13 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.16', 'mg-assist-v1.6.4', 'urg-assist-v1.7', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.16', 'mg-assist-v1.6.5', 'urg-assist-v1.7', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v66', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.16')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.16 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.5', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/], ['radio', 'radio-assist-v1.4', /Radio Assist/], ['derma', 'derma-assist-v1.1', /Derma Assist/], ['uci', 'uci-assist-v1.1', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.6', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/], ['radio', 'radio-assist-v1.4', /Radio Assist/], ['derma', 'derma-assist-v1.1', /Derma Assist/], ['uci', 'uci-assist-v1.1', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -262,7 +262,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('ENARM no escribe claves fuera de ra_v1_enarm_*', enSucias.length === 0, enSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.4')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.5')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.1.js', mgCore.includes('/core/ra-core-1.1.js'), mgCore.join(', '));
   ok('MG: la caché de MG contiene /core/ra-cie10-1.0.js', mgCore.includes('/core/ra-cie10-1.0.js'), mgCore.join(', '));
   await ctx.setOffline(true);
@@ -297,8 +297,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['cx', 'cx-assist-v1.10', /Cx Assist/],
     ['gyo', 'gyo-assist-v1.9', /GyO Assist/],
     ['mi', 'mi-assist-v1.9', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.9', /Pedi Assist/],
-    ['orl', 'orl-assist-v1.5', /ORL Assist/],
+    ['pedi', 'pedi-assist-v1.10', /Pedi Assist/],
+    ['orl', 'orl-assist-v1.6', /ORL Assist/],
     ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/],
     ['radio', 'radio-assist-v1.4', /Radio Assist/],
     ['derma', 'derma-assist-v1.1', /Derma Assist/],
@@ -487,8 +487,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('Recetario v1.5: sin errores de JavaScript durante el flujo de importar', errs.length === errsAntes, errs.slice(errsAntes).join(' ; '));
   }
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.20')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Recetario: caché receta-assist-v1.20 contiene ra-core-1.1, ra-cie10-1.0, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.21')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Recetario: caché receta-assist-v1.21 contiene ra-core-1.1, ra-cie10-1.0, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
   try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
@@ -498,7 +498,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.20'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.21'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 

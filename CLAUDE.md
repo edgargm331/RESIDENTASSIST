@@ -17,25 +17,25 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
-| mg | MG Assist | v1.6.4 | 99 | A (`APP_META`, `K()` / `KA()`) |
+| mg | MG Assist | v1.6.5 | 100 | A (`APP_META`, `K()` / `KA()`) |
 | gyo | GyO Assist | v1.9 | 53 | A |
 | mi | MI Assist | v1.9 | 55 | A |
-| pedi | Pedi Assist | v1.9 | 57 | A |
+| pedi | Pedi Assist | v1.10 | 58 | A |
 | cx | Cx Assist | v1.10 | 52 | A |
 | psiq | Psiq Assist | v1.9 | 53 | B (`STORAGE_KEYS`, `LS`) |
 | urg | Urg Assist | v1.7 | 59 | C (`KEYS`, ES5) |
 | geri | Geri Assist | v1.7 | 52 | D (`KEYS`, `GERI.*`) |
-| orl | ORL Assist | v1.5 | 71 | A (derivada de MG) |
+| orl | ORL Assist | v1.6 | 72 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.5 | 69 | A (derivada de MG) |
 | radio | Radio Assist | v1.4 | 54 | A (derivada de MG) |
 | derma | Derma Assist | v1.1 | 77 | A (derivada de ORL) |
 | uci | UCI Assist | v1.1 | 76 | A (derivada de ORL, sin receta) |
-| receta | Recetario | v1.20 | 98 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |
+| receta | Recetario | v1.21 | 99 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |
 | anest | Anest Assist | v1.8 | 58 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | study | Resident Study | v0.4 | 44 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + esquema v1.1 + 15 especialidades activas —8 troncales con ≥ 2 unidades y 7 Nivel 2— con 104 temas en borrador, `RACore` 1.1; sin IA) |
 | enarm | ENARM Assist | v1.0 | 49 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js` + validador `scripts/validate-enarm.mjs`; banco en borrador; sin IA) |
-| tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
+| tyo | TyO Assist | v66 | 81 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
 - **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v33 está desplegado en Cloudflare (el médico lo confirmó el 3 dic 2026). **v34 en `main` de `tyoassist-v29` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare.** **v35 en `main` de `tyoassist-v29` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar.** Traspaso de la última sesión: `docs/TRASPASO.md`.

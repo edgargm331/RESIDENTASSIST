@@ -40,7 +40,7 @@
 | Paracetamol pediátrico, tope por toma | Pedi 1,000 mg; ORL 500 mg | Medio |
 | Metocarbamol | MG y Recetario 1,500 mg c/6 h (aprobado); TyO 500–750 mg c/8 h; MG sin aviso de Beers en el adulto mayor | Medio |
 | Estatinas en ERC | MG v1.6.2 (KDIGO, aprobado) frente al catálogo del Recetario, que dice «atorvastatina sin ajuste» y solo limita la rosuvastatina con TFG < 30 | Medio |
-| Tramadol | TyO en Grupo III; las demás apps en Grupo II | Medio (legal) |
+| Tramadol | TyO en Grupo III (corregido en TyO v66); **Urg también en Grupo III** (pendiente); las demás apps en Grupo II | Medio (legal) |
 | Adrenalina IM | Sin contradicción: Urg, Derma, Study y ENARM dan 0.3 mg en niños y 0.5 mg en adultos | — |
 
 ### Documentos desactualizados
@@ -140,19 +140,19 @@
   - `git ls-files --eol` no muestra `w/mixed`.
 - **Decisión del médico:** ¿ya están v34 y v35 en «Success»?
 
-### Fase 1 · Una sola dosis en todas las apps
+### Fase 1 · Una sola dosis en todas las apps — ✅ hecha el 5 dic 2026
+> Se publicó una versión por app, cada una con un solo cambio («alinear con la dosis canónica»): Pedi v1.10, ORL v1.6, Recetario v1.21, MG v1.6.5 y TyO v66. La adrenalina de Pedi pasó a la Fase 2. Pruebas: `dosis-cruzadas.test.cjs` 5/5.
+
 - **Archivos nuevos:**
   - `docs/DOSIS-CANONICAS.md`: fármaco, indicación, mg/kg, tope por toma y por día, renal, embarazo, fuente y decisión.
   - `pruebas/dosis-cruzadas.test.cjs`: extrae los topes de cada app y del catálogo, y falla si difieren.
 - **Versiones** (una por app):
-  - Pedi v1.10: tope de amoxicilina en OMA.
-  - ORL v1.6: tope de amoxicilina en OMA.
-  - ORL v1.7: paracetamol pediátrico por toma.
-  - Recetario v1.21: catálogo de amoxicilina y metocarbamol.
-  - Recetario v1.22: catálogo de estatinas con la regla renal de MG.
-  - MG v1.6.5: aviso de Beers para metocarbamol en mayores de 65 años.
-  - Pedi v1.11: adrenalina IM en anafilaxia (copiada de Urg).
-  - TyO (en el repo `tyoassist`): tramadol en Grupo II.
+  - ✅ Pedi v1.10: tope de amoxicilina en OMA.
+  - ✅ ORL v1.6: tope de amoxicilina en OMA y paracetamol pediátrico por toma.
+  - ✅ Recetario v1.21: catálogo de amoxicilina, metocarbamol y estatinas (alerta renal de MG).
+  - ✅ MG v1.6.5: aviso de Beers para metocarbamol en mayores de 65 años.
+  - ✅ TyO v66 (también en el repo `tyoassist`): tramadol en Grupo II.
+  - Pedi v1.11: adrenalina IM en anafilaxia (copiada de Urg) → **pasa a la Fase 2**.
 - **Agentes:** auditor clínico (tabla canónica); programadores en paralelo (las apps son independientes); probador; arquitecto.
 - **Aceptación:** `dosis-cruzadas.test.cjs` en verde y cada app al 100 % con al menos una prueba nueva.
 - **Decisiones del médico** (con su opción por defecto):
@@ -165,6 +165,7 @@
 
 ### Fase 2 · «POR PRECISAR» de mayor riesgo (dosis y criterios urgentes primero)
 - **Versiones:**
+  - Pedi v1.11: adrenalina IM en anafilaxia (copiada de Urg; dosis ya aprobada en la fila 14).
   - MG v1.6.6: «Grado» → «Etapa» (AHA/ACC 2025).
   - MG v1.6.7: embarazo con labetalol o nifedipino LP en lugar de amlodipino.
   - Oftalmo v1.6–v1.8: acetazolamida, manitol y prednisona en arteritis de células gigantes.

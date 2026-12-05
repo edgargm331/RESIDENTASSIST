@@ -11,25 +11,25 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.6.4  (99 pruebas)
+    ├── mg/    MG Assist v1.6.5  (100 pruebas)
     ├── cx/    Cx Assist v1.10    (52 pruebas)
     ├── gyo/   GyO Assist v1.9   (53 pruebas)
     ├── mi/    MI Assist v1.9    (55 pruebas)
-    ├── pedi/  Pedi Assist v1.9  (57 pruebas)
+    ├── pedi/  Pedi Assist v1.10  (58 pruebas)
     ├── psiq/  Psiq Assist v1.9  (53 pruebas)
     ├── urg/   Urg Assist v1.7   (59 pruebas)
     ├── anest/ Anest Assist v1.8 (58 pruebas, tema Base44)
     ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
     ├── geri/  Geri Assist v1.7  (52 pruebas)
-    ├── orl/   ORL Assist v1.5   (71 pruebas)
+    ├── orl/   ORL Assist v1.6   (72 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.5 (69 pruebas)
     ├── radio/ Radio Assist v1.4 (54 pruebas)
     ├── derma/ Derma Assist v1.1 (77 pruebas)
     ├── uci/   UCI Assist v1.1   (76 pruebas, medicina crítica)
-    ├── receta/ Recetario v1.20     (98 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
+    ├── receta/ Recetario v1.21     (99 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 403 genéricos, sin IA)
     ├── study/ Resident Study v0.4 (44 pruebas, motor de estudio offline SM-2, 15 especialidades activas con 104 temas en borrador)
     ├── enarm/ ENARM Assist v1.0 (49 pruebas, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
-    └── tyo/   TyO Assist v65    (80 pruebas)
+    └── tyo/   TyO Assist v66    (81 pruebas)
 ```
 
 TyO ya vive en `apps/tyo/` y el Hub abre su tarjeta ahí (`./apps/tyo/`); sus datos se migraron el 2 dic 2026. `tyoassistx.edgargm331.workers.dev` se conserva solo como respaldo propio del médico.

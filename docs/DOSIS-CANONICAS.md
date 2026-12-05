@@ -1,0 +1,42 @@
+# Dosis canónicas de Resident Assist
+
+> **Regla (PLAN-MAESTRO b.3):** si un fármaco ya existe en otra app, su dosis se copia de esta tabla; no se reescribe.
+> Cada fila cita su aprobación en `docs/DECISIONES-MEDICO.md`. Sin aprobación, la casilla dice «POR PRECISAR».
+> La prueba `pruebas/dosis-cruzadas.test.cjs` lee el código de las apps y falla si alguna se aparta de esta tabla.
+> Para cambiar un valor:
+> 1. Nueva fila en la bitácora.
+> 2. Se edita esta tabla.
+> 3. Se edita la prueba.
+> 4. Se cambian las apps, una versión por app.
+
+| Fármaco | Indicación / población | Dosis | Tope por toma | Tope por día | Renal | Embarazo | Adulto mayor | Fuente | Decisión | Apps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Amoxicilina (dosis alta) | OMA pediátrica | 80–90 mg/kg/día c/12 h (Pedi usa 85, ORL 90) | 2,000 mg | 4,000 mg | Ajustar intervalo con TFG < 30 mL/min | Compatible | — | AAP 2013 (Lieberthal, Pediatrics 2013;131:e964). El origen del tope de 4 g/día está POR PRECISAR (¿IDSA/PIDS 2011?) | Filas 9b y 25 | Pedi (`amoxi_500_oma`), ORL (protocolo OMA), Recetario (plantilla OMA; tope de alerta de 4 g/día solo en < 18 años, adulto 3 g/día) |
+| Paracetamol | Pediatría (fiebre o dolor) | 15 mg/kg por toma c/6–8 h | 1,000 mg | 75 mg/kg/día, nunca > 4,000 mg (el Recetario alerta con > 2,000 mg si < 50 kg) | — | Compatible | — | AAP «Fever and Antipyretic Use in Children» 2011; Recetario v1.12 | Filas 9 y 26 | Pedi (gotas y jarabe, c/6 h), ORL (`paraPedMl`, c/8 h), Recetario (plantillas pediátricas) |
+| Metocarbamol | Lumbalgia aguda del adulto con espasmo (MG, Recetario) | 1,500 mg c/6 h × 3 días | 1,500 mg | 6,000 mg en el esquema de 3 días; tope general del catálogo «4,000–6,000 mg/día» POR PRECISAR | Evitar la forma parenteral (vehículo PEG) | POR PRECISAR | ⚠️ Aviso Beers 2023 en ≥ 65 años, sin bloqueo, **solo en MG** | ACP 2017 (indicación); ficha técnica (dosis); AGS Beers 2023 | Filas 9b y 28 | MG, Recetario |
+| Metocarbamol | Lumbalgia y cervicalgia (TyO) | 1 tableta c/8 h PRN × 3 días (500–750 mg) | 750 mg | — | — | — | Sin aviso de Beers | Ficha técnica | Fila 27 (se conserva) | TyO |
+| Atorvastatina | Dislipidemia | Según intensidad (ACC/AHA 2026) | — | 80 mg | ⛔ Máx. 20 mg/día con TFG < 30 mL/min. KDIGO 2013 da 20 mg en G3a–G5; el umbral de < 30 es criterio del médico | Evitar | — | KDIGO 2013 (lípidos en ERC) | Filas 17 y 29 | MG (`tfgTope`), Recetario (alerta renal y catálogo) |
+| Rosuvastatina | Dislipidemia | Según intensidad (ACC/AHA 2026) | — | 40 mg | ⛔ Máx. 10 mg/día con TFG < 60 mL/min | Evitar | — | KDIGO 2013 | Filas 17 y 29 | MG (`tfgTope`), Recetario (alerta renal y catálogo) |
+| Tramadol (y tramadol con paracetamol) | Dolor | Según app | — | 400 mg (300 mg en > 75 años) | Espaciar con TFG < 30 mL/min (máx. 200 mg/día) | Evitar | Tope de 300 mg/día en > 75 años | LGS art. 226 y 245; reforma DOF 15 ene 2026 | Filas 6 y 30 | **Grupo II:** MG, Cx, GyO, MI, Pedi, Geri, Anest, Recetario y TyO. **Urg sigue en Grupo III (pendiente)** |
+| Adrenalina IM | Anafilaxia | 0.01 mg/kg (1 mg/mL) | 0.3 mg en < 12 años; 0.5 mg en adulto | — | — | Indicada | — | WAO 2020 | Fila 14 | Urg, Derma, Study, ENARM. **Falta en Pedi** (Fase 2) |
+
+## Pendientes de unificar (no se tocan sin decisión del médico)
+1. **Urg, tramadol en Grupo III:**
+   - Dónde: `apps/urg/index.html`, protocolo «Controlado Grupo III», `group: "III"`.
+   - Qué imprime: «Vigencia 180 días (surtible hasta 3 veces)».
+   - Qué falta: una fila nueva en la bitácora y Urg v1.8. Está marcado como `test.todo` en la prueba cruzada.
+2. **Rosuvastatina con TFG < 30:**
+   - MG cita «ficha técnica UE» para «máx. 10 mg».
+   - La ficha UE la contraindica con depuración < 30; el «máx. 10 mg» es de la etiqueta FDA.
+   - POR PRECISAR: citar la FDA o bloquear.
+3. **Paracetamol entre 44.5 y 50 kg:** Pedi (fila 26, hasta 4 g/día) y el Recetario (fila 9, alerta con > 2,000 mg/día si < 50 kg) no coinciden. Una receta de Pedi para 45 kg (2,700 mg/día) marca ⛔ en el Recetario.
+4. **Amoxicilina-clavulanato en OMA pediátrica:**
+   - Pedi `amoxiclav_oma` tiene tope de 1,000 mg por toma y 2,000 mg/día; con ≥ 22 kg queda por debajo de 90 mg/kg/día.
+   - ORL `amoxiclav_susp` tiene tope de 1,750 mg/día.
+   - El catálogo del Recetario dice «1,750–3,000 mg/día»: `parseTopeMg` no lo reconoce, así que no hay alerta de sobredosis.
+5. **Amoxicilina en el Recetario:** no hay alerta renal (TFG < 30) ni alerta por mg/kg/día cuando hay peso.
+6. **ORL, volumen de amoxicilina:** con la suspensión de 250 mg/5 mL, el tope de 2,000 mg son 40 mL por toma. Pregunta para el médico: ¿suspensión de 500 mg/5 mL o tabletas en ≥ 40 kg?
+7. **Pravastatina y simvastatina en ERC:** el catálogo conserva su texto anterior. KDIGO 2013 da topes propios: POR PRECISAR.
+8. **Amoxicilina en el adulto:** ORL usa 500 mg c/8 h (máx. 3,000 mg/día) en la OMA del adulto (POR PRECISAR). El Recetario v1.11 usa amoxicilina-clavulanato.
+9. **Tramadol, requisitos de surtido:** la app pide «receta retenida, vigencia 30 días, máx. 2 presentaciones». Algunos avisos de COFEPRIS hablan de receta sellada y registrada. POR PRECISAR: confirmar con el texto del DOF.
+10. **Metocarbamol, aviso de Beers en el Recetario:** hoy solo está en la nota del catálogo. Agregarlo como alerta requiere una fila nueva.

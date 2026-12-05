@@ -1,0 +1,80 @@
+// Dosis cruzadas: todas las apps dicen lo mismo que docs/DOSIS-CANONICAS.md (plan maestro, Fase 1).
+// Lee el código publicado como texto (sin ejecutarlo) y falla si una app se aparta del valor canónico.
+// Correr: node --test pruebas/dosis-cruzadas.test.cjs
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.resolve(__dirname, "..");
+const leer = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+const linea = (src, re, nombre) => { const m = src.match(re); assert.ok(m, "no se encontró: " + nombre); return m; };
+
+const PEDI = leer("apps/pedi/index.html");
+const ORL = leer("apps/orl/index.html");
+const MG = leer("apps/mg/index.html");
+const TYO = leer("apps/tyo/index.html");
+const RECETA = leer("apps/receta/index.html");
+const CAT = (() => { const s = leer("apps/receta/catalogo.js"); return JSON.parse(s.slice(s.indexOf("["), s.indexOf("];") + 1)); })();
+const cat = (id) => { const c = CAT.find((x) => x.id === id); assert.ok(c, "catálogo sin " + id); return c; };
+// Igual que parseTopeMg() del Recetario: el primer «N g/día» o «N mg/día».
+const topeMg = (t) => { const s = String(t).replace(/,/g, ""); let m = s.match(/(\d+(?:\.\d+)?)\s*g\/d[ií]a/i); if (m) return Number(m[1]) * 1000; m = s.match(/(\d+(?:\.\d+)?)\s*mg\/d[ií]a/i); return m ? Number(m[1]) : null; };
+
+test("Amoxicilina en OMA pediátrica: 2,000 mg por toma y 4,000 mg/día (fila 25)", () => {
+  const p = linea(PEDI, /amoxi_500_oma:\s*\{[^}]*maxDoseMg:\s*(\d+),\s*maxDayMg:\s*(\d+)/, "Pedi amoxi_500_oma");
+  assert.deepStrictEqual([+p[1], +p[2]], [2000, 4000], "Pedi");
+  const o = linea(ORL, /const dose = pediDose\(c\.peso, 45, (\d+)\);\s*\n[^\n]*Amoxicilina 80–90 mg\/kg\/día/, "ORL OMA");
+  assert.strictEqual(+o[1], 2000, "ORL tope por toma");
+  assert.match(linea(ORL, /amoxicilina_susp:\s*\{[^}]*maxTxt:\s*"([^"]*)"/, "ORL amoxicilina_susp")[1], /2,000 mg por toma y 4,000 mg\/día/, "ORL texto");
+  // Recetario: el adulto conserva 3 g/día; en < 18 años el tope de alerta sube a 4 g/día (la fila 25 es pediátrica).
+  assert.strictEqual(topeMg(cat("amoxicilina").tope), 3000, "Recetario tope adulto");
+  assert.match(cat("amoxicilina").tope, /2 g por toma y 4 g\/día/, "Recetario texto OMA");
+  assert.match(RECETA, /cat\.id === "amoxicilina" && edad !== null && edad < 18\) \? 4000 :/, "Recetario tope pediátrico");
+});
+
+test("Paracetamol pediátrico: 15 mg/kg por toma, máx. 1,000 mg por toma (fila 26)", () => {
+  for (const k of ["paracetamol_gotas", "paracetamol_jar"]) {
+    const m = linea(PEDI, new RegExp(k + ":\\s*\\{[^}]*mgKgDose:\\s*(\\d+)[^}]*maxDoseMg:\\s*(\\d+),\\s*maxDayMg:\\s*(\\d+)"), "Pedi " + k);
+    assert.deepStrictEqual([+m[1], +m[2], +m[3]], [15, 1000, 4000], "Pedi " + k);
+  }
+  const o = linea(ORL, /function paraPedMl\(peso\) \{ const mg = pediDose\(peso, (\d+), (\d+)\)/, "ORL paraPedMl");
+  assert.deepStrictEqual([+o[1], +o[2]], [15, 1000], "ORL paraPedMl");
+  assert.match(linea(ORL, /paracetamol_ped:\s*\{[^}]*maxTxt:\s*"([^"]*)"/, "ORL paracetamol_ped")[1], /máx\. 1,000 mg\); máx\. 75 mg\/kg\/día/, "ORL texto");
+});
+
+test("Metocarbamol: tope 6,000 mg/día y aviso de Beers en ≥ 65 años (filas 9b y 28)", () => {
+  const m = linea(MG, /metocarbamol:\s*\{[^}]*max:\s*(\d+)[^}]*\}/, "MG metocarbamol");
+  assert.strictEqual(+m[1], 6000, "MG max");
+  assert.match(m[0], /beers:\s*"/, "MG campo beers");
+  assert.match(MG, /d\.beers && Number\.isFinite\(ctx\.edad\) && ctx\.edad >= 65\) warns\.push\("⚠️ BEERS/, "MG aviso (⚠️, no ⛔)");
+  assert.strictEqual(topeMg(cat("metocarbamol").tope), 6000, "Recetario tope de alerta (texto «4,000–6,000 mg/día», POR PRECISAR)");
+  // TyO conserva su esquema propio (fila 27): 1 tableta c/8 h PRN × 3 días en lumbalgia y cervicalgia.
+  assert.strictEqual((TYO.match(/rxItem\("metocarbamol", 0, 1, 8, 3, true/g) || []).length, 2, "TyO fila 27");
+});
+
+test("Estatinas en ERC: atorvastatina 20 mg con TFG < 30; rosuvastatina 10 mg con TFG < 60 (filas 17 y 29)", () => {
+  const a = linea(MG, /atorvastatina:\s*\{[^\n]*tfgTope:\s*\{\s*tfg:\s*(\d+),\s*max:\s*(\d+)/, "MG atorvastatina");
+  assert.deepStrictEqual([+a[1], +a[2]], [30, 20], "MG atorvastatina");
+  const r = linea(MG, /rosuvastatina:\s*\{[^\n]*\{\s*tfg:\s*60,\s*max:\s*(\d+)/, "MG rosuvastatina");
+  assert.strictEqual(+r[1], 10, "MG rosuvastatina");
+  assert.match(cat("atorvastatina").ren, /20 mg\/día con TFG < 30 mL\/min/, "catálogo atorvastatina");
+  assert.match(cat("rosuvastatina").ren, /10 mg\/día con TFG < 60 mL\/min/, "catálogo rosuvastatina");
+  assert.match(RECETA, /⛔ RENAL \(Atorvastatina\)/, "Recetario alerta atorvastatina");
+  assert.match(RECETA, /⛔ RENAL \(Rosuvastatina\)/, "Recetario alerta rosuvastatina");
+});
+
+test("Tramadol: Grupo II en las apps que lo recetan (filas 6 y 30)", () => {
+  const tyo = TYO.match(/tramadol\w*:\s*\{[^}]*controlado:\s*"([^"]+)"/g) || [];
+  assert.strictEqual(tyo.length, 2, "TyO tramadol y tramadol con paracetamol");
+  tyo.forEach((t) => assert.match(t, /controlado:\s*"Grupo II"/, "TyO: " + t.slice(0, 40)));
+  for (const id of ["mg", "cx", "gyo", "mi", "pedi", "geri"]) {
+    const m = leer("apps/" + id + "/index.html").match(/tramadol:\s*\{[^}]*(?:controlado|ctrl):\s*"([^"]+)"/);
+    assert.ok(m, id + ": sin entrada de tramadol");
+    assert.strictEqual(m[1], "Grupo II", id);
+  }
+  assert.match(leer("apps/anest/index.html"), /id: "tramadol",[^}]*grupo: "II"/, "anest");
+  assert.strictEqual(cat("tramadol").frac, "II", "catálogo del Recetario");
+});
+
+// Pendiente de decisión del médico: Urg aún receta tramadol como Grupo III («Vigencia 180 días, surtible hasta 3 veces»).
+test.todo("Urg: tramadol en Grupo II (hoy group: \"III\" en apps/urg/index.html; requiere fila nueva y Urg v1.8)");

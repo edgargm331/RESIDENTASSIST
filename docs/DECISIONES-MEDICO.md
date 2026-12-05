@@ -34,16 +34,22 @@
 | 22 | 5 dic 2026 | MG | HTA resistente | Espironolactona solo con TFG ≥ 45 y K ≤ 4.5; 25 mg, máx. 50 mg | MG v1.6.4 | PROPUESTA-MG-v1.6.3-HTA.md |
 | 23 | 5 dic 2026 | Study | Síndrome compartimental y rescate en casos | «Corazón y no cuenta»: extremidad a la altura del corazón; corregir tras un error no cuenta como acierto | Study v0.1.1 | Resident-Assist-plan.md |
 | 24 | 5 dic 2026 | Todas | Plan maestro | «Sí, arranca Fase 0» | Fase 0 (docs) | Esta sesión |
+| 25 | 5 dic 2026 | Pedi, ORL, Recetario | Tope de amoxicilina en OMA pediátrica | «Apruebo las 6» → 2,000 mg por toma y 4,000 mg/día (AAP 2013), igual que el Recetario v1.13 | Fase 1 | PLAN-MAESTRO d) F1-1 |
+| 26 | 5 dic 2026 | Pedi, ORL | Paracetamol pediátrico | «Apruebo las 6» → 15 mg/kg por toma, máx. 1,000 mg por toma, 75 mg/kg/día, nunca > 4 g/día | Fase 1 | PLAN-MAESTRO d) F1-2 |
+| 27 | 5 dic 2026 | TyO | Metocarbamol | «Apruebo las 6» → TyO conserva 500–750 mg c/8 h (otra indicación) y se documenta | Fase 1 (solo documentación) | PLAN-MAESTRO d) F1-3 |
+| 28 | 5 dic 2026 | MG | Metocarbamol en mayores de 65 años | «Apruebo las 6» → aviso de Beers 2023, sin bloqueo | Fase 1 | PLAN-MAESTRO d) F1-4 |
+| 29 | 5 dic 2026 | Recetario | Estatinas en ERC en el catálogo | «Apruebo las 6» → el catálogo adopta la regla renal de MG (fila 17) | Fase 1 | PLAN-MAESTRO d) F1-5 |
+| 30 | 5 dic 2026 | TyO | Grupo del tramadol | «Apruebo las 6» → Grupo II (LGS, reforma DOF 15 ene 2026), igual que las demás apps | Fase 1 | PLAN-MAESTRO d) F1-6 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 
 - **Fase 0:** ¿v34 y v35 del puente en «Success» en Cloudflare?
-- **Fase 1** (propuesta por defecto en `PLAN-MAESTRO.md` d):
-  - tope de amoxicilina en OMA pediátrica para Pedi y ORL;
-  - paracetamol pediátrico por toma;
-  - metocarbamol en TyO y aviso de Beers;
-  - estatinas en el catálogo;
-  - tramadol en TyO.
+- **Nuevos de la revisión de la Fase 1:**
+  - Urg: tramadol a Grupo II.
+  - Rosuvastatina con TFG < 30: citar FDA o bloquear según la ficha UE.
+  - Paracetamol entre 44.5 y 50 kg: Pedi frente al Recetario.
+  - Amoxicilina-clavulanato en OMA pediátrica: topes de Pedi y ORL.
+  - Más pendientes en `docs/DOSIS-CANONICAS.md` → «Pendientes de unificar».
 - **Arrastrados:**
   - Cx: resto del índice de choque.
   - ORL: prednisona en hipoacusia súbita; Bell en menores de 16 años.
