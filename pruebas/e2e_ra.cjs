@@ -133,11 +133,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.11', 'mg-assist-v1.6.1', 'urg-assist-v1.6', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.11', 'mg-assist-v1.6.2', 'urg-assist-v1.7', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.5', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/], ['radio', 'radio-assist-v1.4', /Radio Assist/], ['derma', 'derma-assist-v1.0', /Derma Assist/], ['uci', 'uci-assist-v1.0', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.5', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/], ['radio', 'radio-assist-v1.4', /Radio Assist/], ['derma', 'derma-assist-v1.1', /Derma Assist/], ['uci', 'uci-assist-v1.1', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -147,7 +147,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok(id + ' no escribe claves clínicas sin su prefijo', sucias.length === 0, sucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.1')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.2')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.1.js', mgCore.includes('/core/ra-core-1.1.js'), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
@@ -185,8 +185,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['orl', 'orl-assist-v1.5', /ORL Assist/],
     ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/],
     ['radio', 'radio-assist-v1.4', /Radio Assist/],
-    ['derma', 'derma-assist-v1.0', /Derma Assist/],
-    ['uci', 'uci-assist-v1.0', /UCI Assist/]
+    ['derma', 'derma-assist-v1.1', /Derma Assist/],
+    ['uci', 'uci-assist-v1.1', /UCI Assist/]
   ];
   const pagesA = {};
   for (const [id, cache, tit] of extraA) {
@@ -220,7 +220,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.1.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
     ['psiq', 'psiq-assist-v1.9', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.6', /Urg Assist/],
+    ['urg', 'urg-assist-v1.7', /Urg Assist/],
     ['geri', 'geri-assist-v1.7', /Geri Assist/],
     ['anest', 'anest-assist-v1.8', /Anest Assist/]
   ];
@@ -279,7 +279,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const recPage = await page('/apps/receta/');
   await recPage.waitForTimeout(500);
   const recMeta = await recPage.evaluate(() => ({ title: document.title, catLen: window.RECETA_CATALOGO && window.RECETA_CATALOGO.length, nom: document.getElementById('m-nombre').value, ced: document.getElementById('m-cedula').value }));
-  ok('Recetario v1.5 abre con 402 genéricos y lee perfil del Hub', /Recetario/.test(recMeta.title) && recMeta.catLen === 402 && recMeta.nom === 'Dr. Prueba Hub' && recMeta.ced === '1112223', JSON.stringify(recMeta));
+  ok('Recetario v1.5 abre con 403 genéricos y lee perfil del Hub', /Recetario/.test(recMeta.title) && recMeta.catLen === 403 && recMeta.nom === 'Dr. Prueba Hub' && recMeta.ced === '1112223', JSON.stringify(recMeta));
   await recPage.fill('#v-create-pin', '482913');
   await recPage.fill('#v-create-pin2', '482913');
   await recPage.click('#btn-vault-create');
@@ -363,18 +363,18 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('Recetario v1.5: sin errores de JavaScript durante el flujo de importar', errs.length === errsAntes, errs.slice(errsAntes).join(' ; '));
   }
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.17')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.18')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: caché receta-assist-v1.5 contiene ra-core-1.1, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
   try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
   await ctx.setOffline(false);
-  ok('Recetario sin red: recarga con RACore 1.1, 402 genéricos y jsPDF', /^object 1\.1\..* 402 true$/.test(recOff), recOff);
+  ok('Recetario sin red: recarga con RACore 1.1, 403 genéricos y jsPDF', /^object 1\.1\..* 403 true$/.test(recOff), recOff);
   const ctxRecSw = await b.newContext({ viewport: { width: 390, height: 844 } });
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.17'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.18'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 

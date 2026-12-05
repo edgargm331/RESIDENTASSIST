@@ -11,22 +11,22 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.6.1  (88 pruebas)
+    ├── mg/    MG Assist v1.6.2  (90 pruebas)
     ├── cx/    Cx Assist v1.10    (52 pruebas)
     ├── gyo/   GyO Assist v1.9   (53 pruebas)
     ├── mi/    MI Assist v1.9    (55 pruebas)
     ├── pedi/  Pedi Assist v1.9  (57 pruebas)
     ├── psiq/  Psiq Assist v1.9  (53 pruebas)
-    ├── urg/   Urg Assist v1.6   (58 pruebas)
+    ├── urg/   Urg Assist v1.7   (59 pruebas)
     ├── anest/ Anest Assist v1.8 (58 pruebas, tema Base44)
     ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
     ├── geri/  Geri Assist v1.7  (52 pruebas)
     ├── orl/   ORL Assist v1.5   (71 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.5 (69 pruebas)
     ├── radio/ Radio Assist v1.4 (54 pruebas)
-    ├── derma/ Derma Assist v1.0 (75 pruebas)
-    ├── uci/   UCI Assist v1.0   (75 pruebas, medicina crítica)
-    ├── receta/ Recetario v1.17     (95 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
+    ├── derma/ Derma Assist v1.1 (77 pruebas)
+    ├── uci/   UCI Assist v1.1   (76 pruebas, medicina crítica)
+    ├── receta/ Recetario v1.18     (96 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```
 
