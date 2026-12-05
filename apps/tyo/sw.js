@@ -11,7 +11,7 @@
 
 const CACHE_NAME = "tyo-assist-v65";
 const CORE_ASSETS = ["./"];
-const OPTIONAL_ASSETS = ["./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-192.png", "./icon-maskable-512.png", "./jspdf.umd.min.js", "./receta-escudo.jpg", "./receta-marca.jpg", "./receta-esquina.jpg"];
+const OPTIONAL_ASSETS = ["./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-192.png", "./icon-maskable-512.png", "./jspdf.umd.min.js", "./receta-escudo.jpg", "./receta-marca.jpg", "./receta-esquina.jpg", "../../core/ra-ds-1.0.css", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;

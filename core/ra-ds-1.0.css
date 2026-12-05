@@ -1,0 +1,204 @@
+/* =====================================================================
+   Resident Assist Design System v1.0 · Tema Base44 Editorial
+   Fuente: Figma ("Resident Assist — Design System") + Hub v0.11 / MG v1.6.2
+   100 % offline · Fuentes locales OFL · Cero CDN · Sin reglas clínicas
+   ===================================================================== */
+
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("../fonts/crimson-pro.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Commissioner";
+  src: url("../fonts/commissioner.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  --font: "Commissioner", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Crimson Pro", Georgia, "Times New Roman", serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ra-sp-2xs: 4px;
+  --ra-sp-xs: 6px;
+  --ra-sp-sm: 8px;
+  --ra-sp-md: 10px;
+  --ra-sp-base: 12px;
+  --ra-sp-lg: 16px;
+  --ra-sp-xl: 20px;
+  --ra-sp-2xl: 24px;
+  --ra-rad-sm: 10px;
+  --ra-rad-md: 13px;
+  --ra-rad-btn: 14px;
+  --ra-rad-lg: 16px;
+  --ra-rad-card: 22px;
+  --ra-rad-modal: 24px;
+}
+
+/* Jerarquía editorial: Crimson Pro en títulos + Commissioner tabular en controles */
+.page-title,
+.app-header h1,
+.brand-title,
+.hero h1,
+.card-head h3,
+.card-title,
+.modal-head h3,
+.hc-top-row h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+.app-header h1 {
+  font-size: clamp(17.5px, 4.4vw, 20.5px);
+  line-height: 1.15;
+  overflow: hidden;
+  gap: 6px;
+}
+
+@media (max-width: 420px) {
+  .app-header .spec-pill {
+    font-size: 9.5px;
+    padding: 2px 6px;
+    letter-spacing: 0.04em;
+    flex: none;
+  }
+  .app-header .hbtn-px {
+    padding: 0 10px;
+  }
+}
+
+.brand-title {
+  font-size: 18px;
+  line-height: 1.12;
+}
+
+.card-head h3 {
+  font-size: 20.5px;
+  line-height: 1.18;
+}
+
+.modal-head h3,
+.hc-top-row h3 {
+  font-size: 19.5px;
+  line-height: 1.2;
+}
+
+.badge,
+.spec-pill,
+.tag,
+.hc-prog-pill,
+.kpi-val,
+.kpi .v,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Superficies y acordeones Base44 con micro-transiciones suaves */
+.card,
+.acc-card,
+.hc-sec,
+.tile,
+.ficha-row,
+.px-pill,
+.rx-item,
+.history-item {
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.16s var(--ease), background-color 0.2s var(--ease);
+}
+
+.acc-card[open],
+.hc-sec[open] {
+  border-color: var(--gold-line, rgba(214, 165, 64, 0.42));
+}
+
+.tile:active,
+.ficha-row:active,
+.px-pill:active,
+.quick-chip:active {
+  transform: scale(0.985);
+}
+
+/* Botones táctiles (Base44 Primary Glow + respuesta inmediata) */
+.btn,
+.hbtn,
+.icon-round,
+.icon-btn,
+.quick-chip,
+.chip-btn,
+.hc-pill,
+.hc-seg-btn {
+  transition: transform 0.14s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease), opacity 0.18s var(--ease);
+}
+
+.btn-primary,
+.btn.gold {
+  box-shadow: 0 8px 20px rgba(214, 165, 64, 0.20);
+}
+
+.btn:active:not(:disabled),
+.hbtn:active:not(:disabled),
+.icon-round:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.hc-seg-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Campos y foco dorado uniforme */
+input,
+select,
+textarea {
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+
+/* Hojas modales fluidas */
+.modal {
+  overscroll-behavior: contain;
+}
+
+.modal-backdrop.open .modal {
+  animation: ra-ds-sheet-in 0.22s var(--ease);
+}
+
+@keyframes ra-ds-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (hover: hover) {
+  .tile:hover,
+  .ficha-row:hover,
+  .px-pill:hover,
+  .quick-chip:hover,
+  .btn-secondary:hover:not(:disabled),
+  .chip-btn:hover {
+    border-color: var(--gold-line, rgba(214, 165, 64, 0.42));
+  }
+  .btn-primary:hover:not(:disabled),
+  .btn.gold:hover:not(:disabled) {
+    box-shadow: 0 10px 24px rgba(214, 165, 64, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .modal-backdrop.open .modal {
+    animation: none !important;
+  }
+}

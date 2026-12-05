@@ -5,7 +5,7 @@
 const CACHE_NAME = "geri-assist-v1.7";
 const CACHE_PREFIX = "geri-assist-";
 const CORE_ASSETS = ["./", "../../core/ra-core-1.1.js"];
-const OPTIONAL_ASSETS = ["./index.html", "./manifest.json", "./icon.svg"];
+const OPTIONAL_ASSETS = ["./index.html", "./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;

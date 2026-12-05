@@ -1,48 +1,48 @@
 :root {
-  --bg: hsl(250, 45%, 98.5%);
-  --card: hsl(0, 0%, 100%);
-  --fg: hsl(244, 30%, 14%);
-  --muted: hsl(248, 28%, 94%);
-  --muted-fg: hsl(245, 14%, 48%);
-  --border: hsl(248, 22%, 90%);
-  --primary-h: 246;
-  --primary-s: 81%;
-  --primary-l: 69%;
-  --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
-  --primary-dark: hsl(246, 72%, 58%);
-  --primary-fg: #FFFFFF;
-  --accent: hsl(248, 65%, 95%);
-  --accent-fg: hsl(246, 68%, 54%);
-  --success: #3FBFA0;
-  --destructive: hsl(6, 76%, 56%);
-  --destructive-soft: hsla(6, 76%, 56%, 0.12);
-  --shadow-surface: 0 1px 2px rgba(23, 20, 48, 0.03), 0 8px 24px -14px rgba(23, 20, 48, 0.09);
-  --shadow-dock: 0 12px 36px -14px rgba(23, 20, 48, 0.30);
-  --shadow-fab: 0 18px 34px -12px hsla(246, 81%, 62%, 0.72);
-  --shadow-now: 0 22px 48px -22px hsla(246, 81%, 58%, 0.58);
-  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --fg: #1b1814;
+  --muted: #efeae2;
+  --muted-fg: #6f685e;
+  --border: rgba(40, 30, 15, 0.11);
+  --primary-h: 39;
+  --primary-s: 61%;
+  --primary-l: 45%;
+  --primary: #b7862c;
+  --primary-dark: #9c7021;
+  --primary-fg: #1a1408;
+  --accent: rgba(183, 134, 44, 0.12);
+  --accent-fg: #7f5c12;
+  --success: #23946a;
+  --destructive: #c83232;
+  --destructive-soft: rgba(200, 50, 50, 0.10);
+  --shadow-surface: 0 1px 2px rgba(60, 45, 20, 0.04), 0 10px 26px -14px rgba(60, 45, 20, 0.10);
+  --shadow-dock: 0 12px 36px -14px rgba(40, 30, 15, 0.22);
+  --shadow-fab: 0 16px 32px -10px rgba(183, 134, 44, 0.45);
+  --shadow-now: 0 20px 44px -18px rgba(183, 134, 44, 0.34);
+  --font-display: "Crimson Pro", Georgia, "Times New Roman", serif;
+  --font-sans: "Commissioner", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root.dark {
-  --bg: hsl(250, 26%, 7.5%);
-  --card: hsl(250, 22%, 11.5%);
-  --fg: hsl(248, 30%, 96%);
-  --muted: hsl(250, 18%, 17.5%);
-  --muted-fg: hsl(248, 12%, 62%);
-  --border: hsl(250, 18%, 20%);
-  --primary-l: 72%;
-  --primary: hsl(var(--primary-h), 84%, var(--primary-l));
-  --primary-dark: hsl(246, 76%, 62%);
-  --accent: hsl(248, 28%, 19%);
-  --accent-fg: hsl(246, 85%, 78%);
-  --destructive: hsl(6, 80%, 64%);
-  --destructive-soft: hsla(6, 80%, 64%, 0.16);
-  --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 26px -14px rgba(0, 0, 0, 0.45);
-  --shadow-dock: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
-  --shadow-fab: 0 18px 34px -12px hsla(246, 84%, 64%, 0.55);
-  --shadow-now: 0 24px 48px -22px hsla(246, 84%, 56%, 0.48);
+  --bg: #0b0b0c;
+  --card: #141314;
+  --fg: #f3f1ee;
+  --muted: #1b1a1a;
+  --muted-fg: #9a948c;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary-l: 55%;
+  --primary: #d6a540;
+  --primary-dark: #e3b862;
+  --accent: rgba(214, 165, 64, 0.13);
+  --accent-fg: #d6a540;
+  --destructive: #e5484d;
+  --destructive-soft: rgba(229, 72, 77, 0.14);
+  --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.28), 0 14px 32px -14px rgba(0, 0, 0, 0.48);
+  --shadow-dock: 0 16px 40px -12px rgba(0, 0, 0, 0.72);
+  --shadow-fab: 0 16px 32px -10px rgba(214, 165, 64, 0.42);
+  --shadow-now: 0 22px 44px -18px rgba(214, 165, 64, 0.32);
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -53,8 +53,8 @@ body {
   font-family: var(--font-sans);
   background-color: var(--bg);
   background-image:
-    radial-gradient(640px 360px at 88% -8%, hsla(246, 85%, 70%, 0.11), transparent 65%),
-    radial-gradient(520px 320px at 8% 4%, hsla(166, 55%, 52%, 0.06), transparent 60%);
+    radial-gradient(640px 360px at 88% -8%, rgba(214, 165, 64, 0.11), transparent 65%),
+    radial-gradient(520px 320px at 8% 4%, rgba(214, 165, 64, 0.06), transparent 60%);
   background-attachment: fixed;
   color: var(--fg);
   min-height: 100dvh;
@@ -318,7 +318,7 @@ body {
   padding: 20px;
   margin-bottom: 24px;
   color: #fff;
-  background: linear-gradient(135deg, var(--nc, var(--primary)) 0%, color-mix(in srgb, var(--nc, var(--primary)) 78%, #261B5E) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--nc, #9e7120) 76%, #1f1709) 0%, color-mix(in srgb, var(--nc, #755114) 64%, #110d06) 100%);
   box-shadow: 0 22px 48px -22px color-mix(in srgb, var(--nc, var(--primary)) 65%, transparent);
 }
 
