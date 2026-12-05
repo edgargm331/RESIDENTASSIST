@@ -12,6 +12,7 @@ Pedido del médico: «se ve bien pero lo siento clunky; quiero que sea fluido, c
 - **v1.9:** «Repetir su última receta» del paciente activo. **v1.10:** búsqueda única (el buscador también sugiere plantillas).
 - **v1.7.1:** alergias legibles en la lista de Pacientes. **v1.8:** importa por nombre aunque traiga dosis y forma (resuelve el pendiente de Urg; el antiguo v1.5.3 nunca se publicó).
 - **Decisiones clínicas resueltas por el médico (4 dic 2026):** Recetario v1.11 (faringo con Centor ≥ 4 o prueba positiva; OMA adulto con amoxicilina-clavulanato; valaciclovir opcional en Bell; lumbalgia ACP 2017 sin paracetamol y omeprazol opcional) y MG v1.5.8 (cita de HTA corregida: AHA/ACC 2025, que sustituye a ACC/AHA 2017; ESC 2024). Queda POR PRECISAR la dosis de metocarbamol.
+- **v1.12:** plantillas pediátricas por peso (9, copiadas de Pedi; peso y edad obligatorios; bloqueos por edad). Pendientes del médico en `docs/PLAN-RECETARIO.md` (v1.12).
 - `herramientas/parches/bump_docs.py` ya acepta versiones con «v» (Hub v0.9, CLAUDE.md, e2e).
 
 ## Publicado hoy (en orden)
