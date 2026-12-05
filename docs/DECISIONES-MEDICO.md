@@ -40,12 +40,12 @@
 | 28 | 5 dic 2026 | MG | Metocarbamol en mayores de 65 años | «Apruebo las 6» → aviso de Beers 2023, sin bloqueo | Fase 1 | PLAN-MAESTRO d) F1-4 |
 | 29 | 5 dic 2026 | Recetario | Estatinas en ERC en el catálogo | «Apruebo las 6» → el catálogo adopta la regla renal de MG (fila 17) | Fase 1 | PLAN-MAESTRO d) F1-5 |
 | 30 | 5 dic 2026 | TyO | Grupo del tramadol | «Apruebo las 6» → Grupo II (LGS, reforma DOF 15 ene 2026), igual que las demás apps | Fase 1 | PLAN-MAESTRO d) F1-6 |
+| 31 | 5 dic 2026 | Urg | ¿Tramadol de Urg a Grupo II? | «Sí, Urg a Grupo II» → Grupo II con los requisitos del art. 226 fr. II (receta retenida, vigencia 30 días, máx. 2 presentaciones), igual que el Recetario | Urg v1.8 | Revisión de la Fase 1 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 
 - **Fase 0:** ¿v34 y v35 del puente en «Success» en Cloudflare?
 - **Nuevos de la revisión de la Fase 1:**
-  - Urg: tramadol a Grupo II.
   - Rosuvastatina con TFG < 30: citar FDA o bloquear según la ficha UE.
   - Paracetamol entre 44.5 y 50 kg: Pedi frente al Recetario.
   - Amoxicilina-clavulanato en OMA pediátrica: topes de Pedi y ORL.

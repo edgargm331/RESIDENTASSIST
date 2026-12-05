@@ -154,7 +154,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.16', 'mg-assist-v1.6.5', 'urg-assist-v1.7', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v66', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.16', 'mg-assist-v1.6.5', 'urg-assist-v1.8', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v66', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.16')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.16 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
@@ -336,7 +336,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.1.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
     ['psiq', 'psiq-assist-v1.9', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.7', /Urg Assist/],
+    ['urg', 'urg-assist-v1.8', /Urg Assist/],
     ['geri', 'geri-assist-v1.7', /Geri Assist/],
     ['anest', 'anest-assist-v1.8', /Anest Assist/]
   ];

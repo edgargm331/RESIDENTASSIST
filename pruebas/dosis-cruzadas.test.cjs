@@ -76,5 +76,9 @@ test("Tramadol: Grupo II en las apps que lo recetan (filas 6 y 30)", () => {
   assert.strictEqual(cat("tramadol").frac, "II", "catálogo del Recetario");
 });
 
-// Pendiente de decisión del médico: Urg aún receta tramadol como Grupo III («Vigencia 180 días, surtible hasta 3 veces»).
-test.todo("Urg: tramadol en Grupo II (hoy group: \"III\" en apps/urg/index.html; requiere fila nueva y Urg v1.8)");
+test("Urg: tramadol en Grupo II (fila 31, Urg v1.8)", () => {
+  const u = leer("apps/urg/index.html");
+  assert.match(u, /\{ name: "Tramadol 50 mg cápsulas", group: "II",/, "Urg tramadol");
+  assert.doesNotMatch(u, /name: "Tramadol[^"]*",\s*group:\s*"III"/, "Urg sin tramadol en III");
+  assert.match(u, /Dolor Agudo Severo \(Controlado Grupo II\)/, "Urg título del protocolo");
+});

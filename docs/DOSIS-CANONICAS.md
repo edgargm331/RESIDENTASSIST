@@ -17,14 +17,11 @@
 | Metocarbamol | Lumbalgia y cervicalgia (TyO) | 1 tableta c/8 h PRN × 3 días (500–750 mg) | 750 mg | — | — | — | Sin aviso de Beers | Ficha técnica | Fila 27 (se conserva) | TyO |
 | Atorvastatina | Dislipidemia | Según intensidad (ACC/AHA 2026) | — | 80 mg | ⛔ Máx. 20 mg/día con TFG < 30 mL/min. KDIGO 2013 da 20 mg en G3a–G5; el umbral de < 30 es criterio del médico | Evitar | — | KDIGO 2013 (lípidos en ERC) | Filas 17 y 29 | MG (`tfgTope`), Recetario (alerta renal y catálogo) |
 | Rosuvastatina | Dislipidemia | Según intensidad (ACC/AHA 2026) | — | 40 mg | ⛔ Máx. 10 mg/día con TFG < 60 mL/min | Evitar | — | KDIGO 2013 | Filas 17 y 29 | MG (`tfgTope`), Recetario (alerta renal y catálogo) |
-| Tramadol (y tramadol con paracetamol) | Dolor | Según app | — | 400 mg (300 mg en > 75 años) | Espaciar con TFG < 30 mL/min (máx. 200 mg/día) | Evitar | Tope de 300 mg/día en > 75 años | LGS art. 226 y 245; reforma DOF 15 ene 2026 | Filas 6 y 30 | **Grupo II:** MG, Cx, GyO, MI, Pedi, Geri, Anest, Recetario y TyO. **Urg sigue en Grupo III (pendiente)** |
+| Tramadol (y tramadol con paracetamol) | Dolor | Según app | — | 400 mg (300 mg en > 75 años) | Espaciar con TFG < 30 mL/min (máx. 200 mg/día) | Evitar | Tope de 300 mg/día en > 75 años | LGS art. 226 y 245; reforma DOF 15 ene 2026 | Filas 6, 30 y 31 | **Grupo II:** MG, Cx, GyO, MI, Pedi, Geri, Anest, Urg (v1.8), Recetario y TyO |
 | Adrenalina IM | Anafilaxia | 0.01 mg/kg (1 mg/mL) | 0.3 mg en < 12 años; 0.5 mg en adulto | — | — | Indicada | — | WAO 2020 | Fila 14 | Urg, Derma, Study, ENARM. **Falta en Pedi** (Fase 2) |
 
 ## Pendientes de unificar (no se tocan sin decisión del médico)
-1. **Urg, tramadol en Grupo III:**
-   - Dónde: `apps/urg/index.html`, protocolo «Controlado Grupo III», `group: "III"`.
-   - Qué imprime: «Vigencia 180 días (surtible hasta 3 veces)».
-   - Qué falta: una fila nueva en la bitácora y Urg v1.8. Está marcado como `test.todo` en la prueba cruzada.
+1. ~~**Urg, tramadol en Grupo III**~~ resuelto en Urg v1.8 (fila 31).
 2. **Rosuvastatina con TFG < 30:**
    - MG cita «ficha técnica UE» para «máx. 10 mg».
    - La ficha UE la contraindica con depuración < 30; el «máx. 10 mg» es de la etiqueta FDA.

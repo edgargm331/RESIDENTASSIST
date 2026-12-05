@@ -20,9 +20,9 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 - **A medias:** `herramientas/parches/patch_study_v0.2.py` sigue sin commit. Lo publica la sesión que lo creó.
 - **Espera al médico:**
   - confirmar el puente v34 y v35 en Cloudflare;
-  - Urg, tramadol a Grupo II (hoy Grupo III, con «180 días, hasta 3 surtidos»);
   - los pendientes nuevos de `DOSIS-CANONICAS.md` (rosuvastatina con TFG < 30, paracetamol entre 44.5 y 50 kg, amoxicilina-clavulanato pediátrica, etc.).
-- **Siguiente:** Fase 2 del plan maestro. Primero Urg v1.8 (tramadol, con su visto bueno) y Pedi v1.11 (adrenalina IM).
+- **Urg v1.8 (hecha):** tramadol en Grupo II (fila 31).
+- **Siguiente:** Fase 2 del plan maestro, empezando por Pedi v1.11 (adrenalina IM).
 
 ## Tanda: Derma y UCI + Hub v0.11 (5 dic 2026)
 - **Derma Assist v1.0** (`apps/derma/`, 75 pruebas) y **UCI Assist v1.0** (`apps/uci/`, 75 pruebas), plantilla A derivadas de ORL (UCI sin receta). Propuestas: `docs/PROPUESTA-DERMA-v1.0.md`, `docs/PROPUESTA-CRITICA-v1.0.md`.
