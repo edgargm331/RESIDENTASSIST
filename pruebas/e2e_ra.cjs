@@ -173,6 +173,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   ok('Hub muestra la tarjeta de Resident Study', /Resident Study/i.test(nuevas) && /Estudio y Certificaci/.test(nuevas));
   {
     const stPage = await page('/apps/study/');
+    // El aviso «Nueva versión disponible» puede abrirse en cualquier momento (al terminar de actualizar el SW): se cierra con «Más tarde».
+    await stPage.addLocatorHandler(stPage.locator('#sheet.open #sheet-actions button', { hasText: 'Más tarde' }), async (b) => { await b.click(); await stPage.waitForTimeout(250); });
     await stPage.waitForSelector('.hero-card, .topic, #sheet.open', { timeout: 6000 });
     if (await stPage.locator('#sheet.open').count()) {
       await stPage.locator('#sheet-actions button, #sheet-x').first().click();
