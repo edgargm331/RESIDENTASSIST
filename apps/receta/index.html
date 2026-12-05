@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.18 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.19 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -355,6 +355,94 @@
     .modal-backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     .rx-dock { bottom: calc(88px + env(safe-area-inset-bottom)); border-radius: 999px; box-shadow: var(--soft-hi), var(--soft-sh); }
     body.has-rx-dock .toast { bottom: calc(156px + env(safe-area-inset-bottom)); }
+    .rx-col, .pf-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+    /* ---------- Versión Computadora / Escritorio (v1.19) ---------- */
+    @media (min-width: 960px) {
+      body {
+        --gutter: max(28px, calc((100% - 1220px) / 2));
+        padding-left: 248px;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .app-header { padding: 14px var(--gutter); }
+      .app-header .brand-title h1 { font-size: 24px; gap: 8px; }
+      .brand-sub { font-size: 13px; }
+      .spec-pill { font-size: 11.5px; padding: 3px 9px; }
+      .back-hub, .icon-round { width: 42px; height: 42px; }
+      .px-chip { max-width: 300px; font-size: 13.5px; padding: 8px 15px; min-height: 40px; }
+      main { padding: 24px var(--gutter) 110px; gap: 20px; }
+      .tab-pane { gap: 20px; }
+      .card { padding: 24px 26px; gap: 16px; }
+      .sec-head h2, .sec-head h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; }
+      .mini-label { font-size: 13px; margin-bottom: 6px; }
+      .muted { font-size: 14.5px; line-height: 1.5; }
+      input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], input[type="tel"], select, textarea {
+        font-size: 15.5px; min-height: 48px; padding: 11px 15px;
+      }
+      textarea { min-height: 100px; }
+      .btn { font-size: 15px; min-height: 48px; padding: 11px 20px; }
+      .btn-sm { font-size: 13.5px; min-height: 38px; padding: 7px 14px; }
+      .badge { font-size: 12.5px; padding: 4px 11px; }
+      .pill, .quick-pills .pill { font-size: 13.5px; min-height: 38px; padding: 0 15px; }
+      .quick-pills { flex-wrap: wrap; overflow: visible; }
+      .kpi { padding: 16px 18px; }
+      .kpi .v { font-size: clamp(22px, 2vw, 30px); }
+      .kpi .l { font-size: 13px; }
+      .cat-list { max-height: 380px; gap: 8px; }
+      .cat-row { padding: 13px 15px; }
+      .cat-name { font-size: 15px; }
+      canvas#sig-canvas { height: 190px; }
+      #vault-create-card, #vault-unlock-card { max-width: 560px; width: 100%; margin: 28px auto; }
+      .modal-backdrop { align-items: center; padding: 28px; }
+      .modal { max-width: 680px; padding: 24px 26px; }
+      .nav-bar {
+        top: 16px; left: 16px; bottom: 16px; right: auto;
+        width: 224px; border-radius: 26px; padding: 18px 12px;
+        display: flex; flex-direction: column; justify-content: flex-start; gap: 6px;
+      }
+      .nav-bar::before {
+        content: "RESIDENT ASSIST\ARECETARIO";
+        white-space: pre;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.5;
+        color: var(--gold-2);
+        padding: 4px 12px 14px; margin-bottom: 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      .nav-btn {
+        flex-direction: row; justify-content: flex-start; gap: 12px;
+        padding: 12px 14px; font-size: 15px; border-radius: 16px; min-height: 46px;
+      }
+      .nav-btn .ic { width: 20px; height: 20px; }
+      .rx-dock {
+        left: calc(248px + var(--gutter)); right: var(--gutter);
+        bottom: 20px; max-width: 760px; margin: 0 auto; padding: 10px 12px 10px 20px;
+      }
+      .toast { left: calc(50% + 124px); bottom: 26px; font-size: 14.5px; padding: 12px 20px; }
+      body.has-rx-dock .toast { bottom: 88px; }
+    }
+
+    @media (min-width: 1120px) {
+      .rx-col, .pf-col { gap: 20px; }
+      #vault-open-dash:not(.hidden) {
+        display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start;
+      }
+      #inbox-aviso-open, #pin-promo-card { grid-column: 1 / -1; }
+      #px-workspace:not(.hidden) {
+        display: grid !important; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr); gap: 20px; align-items: start;
+      }
+      #px-workspace > .card:last-child { position: sticky; top: 88px; }
+      #px-list { max-height: calc(100vh - 250px); overflow-y: auto; padding-right: 4px; }
+      #rx-workspace:not(.hidden) {
+        display: grid !important; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 20px; align-items: start;
+      }
+      #rx-origen-card, .rx-dock-spacer { grid-column: 1 / -1; }
+      .rx-col-side { position: sticky; top: 88px; }
+      #hist-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      #tab-perfil.active {
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; align-items: start;
+      }
+    }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -383,7 +471,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.18</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.19</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -615,6 +703,7 @@
       <div class="card" id="rx-locked-notice"><p class="muted">Inicia sesión en <strong>Inicio</strong> para elaborar recetas cifradas.</p><div id="inbox-aviso-rx"></div></div>
       <div class="hidden" id="rx-workspace" style="display:flex;flex-direction:column;gap:14px">
         <div class="hidden" id="rx-origen-card"></div>
+        <div class="rx-col rx-col-main">
         <div class="card" id="rx-tpl-card">
           <div class="sec-head">
             <h3><svg class="ic gold"><use href="#i-rx"/></svg> Plantillas por padecimiento</h3>
@@ -669,7 +758,8 @@
           <div class="cat-list" id="rx-cat-results"></div>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-rx-free-med">+ Agregar medicamento libre (sin verificación de alertas)</button>
         </div>
-
+        </div>
+        <div class="rx-col rx-col-side">
         <div class="card hidden" id="rx-editor-card">
           <div class="sec-head">
             <h3 id="rx-ed-title">Configurar medicamento</h3>
@@ -721,6 +811,7 @@
             <button type="button" class="btn btn-secondary" id="btn-rx-print">Imprimir (respaldo)</button>
           </div>
         </div>
+        </div>
         <div class="rx-dock-spacer hidden" id="rx-dock-spacer"></div>
         <div class="rx-dock hidden" id="rx-dock" role="region" aria-label="Emitir receta">
           <span><strong id="rx-dock-n">0</strong> <span class="muted" id="rx-dock-lbl">medicamentos</span></span>
@@ -753,6 +844,7 @@
 
     <!-- TAB 5: PERFIL, FIRMA Y AUTODIAGNÓSTICO -->
     <section class="tab-pane" id="tab-perfil" aria-label="Perfil, firma y pruebas">
+      <div class="pf-col">
       <div class="card">
         <div class="sec-head">
           <h2><svg class="ic gold"><use href="#i-user"/></svg> Datos del médico (compartidos)</h2>
@@ -793,7 +885,8 @@
         </div>
         <button type="button" class="btn btn-primary" id="btn-med-save">Guardar perfil médico</button>
       </div>
-
+      </div>
+      <div class="pf-col">
       <div class="card">
         <div class="sec-head">
           <h3>Firma dibujada (cifrada en tu cuenta · máx. 40 KB)</h3>
@@ -847,10 +940,11 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (96 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (96)</button>
+          <h3>Autodiagnóstico determinístico (97 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (97)</button>
         </div>
         <div id="selftest-output"></div>
+      </div>
       </div>
     </section>
   </main>
@@ -1146,7 +1240,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.18";
+      const VERSION = "1.19";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -5338,7 +5432,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 96 Pruebas determinísticas */
+      /* --------------------------------------------------- 97 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -6361,6 +6455,23 @@
           return !!c && c.vias === "tópica" && c.frac === "IV" && c.ab === false && /desde los 2 años/.test(c.notas) && /0\.1 %/.test(c.pres) &&
             CATALOG.filter((m) => m.id === "mometasona").length === 1 && !!CATALOG.find((m) => m.id === "mometasona_topica") &&
             !!prep && prep.listos.length >= 1 && prep.listos[0].via === "catalogo";
+        });
+
+        t("97. Escritorio responsivo (v1.19): columnas #rx-workspace / #tab-perfil intactas y barra lateral amplia >=960px", () => {
+          const cssTxt = Array.from(document.querySelectorAll("style")).map((s) => s.textContent).join("\n");
+          const hasMq = /@media \(min-width:\s*960px\)/.test(cssTxt) && /@media \(min-width:\s*1120px\)/.test(cssTxt);
+          const rxMain = document.querySelector("#rx-workspace .rx-col-main");
+          const rxSide = document.querySelector("#rx-workspace .rx-col-side");
+          const pfCols = document.querySelectorAll("#tab-perfil .pf-col");
+          const okDom = !!rxMain && !!rxSide && pfCols.length === 2 &&
+            !!rxMain.querySelector("#rx-diag") && !!rxMain.querySelector("#rx-cat-q") &&
+            !!rxSide.querySelector("#rx-editor-card") && !!rxSide.querySelector("#btn-rx-emit-pdf") &&
+            !!pfCols[0].querySelector("#m-nombre") && !!pfCols[1].querySelector("#sig-canvas");
+          const isDesk = window.innerWidth >= 960;
+          if (!isDesk) return hasMq && okDom;
+          const navCs = getComputedStyle(document.querySelector(".nav-bar"));
+          const bodyCs = getComputedStyle(document.body);
+          return hasMq && okDom && parseFloat(navCs.width) <= 260 && parseFloat(bodyCs.paddingLeft) >= 220;
         });
 
         const passCount = res.filter((x) => x.pass).length;
