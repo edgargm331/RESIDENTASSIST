@@ -4,7 +4,7 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.15, 18 módulos activos (lanzador editorial Base44, logo Vara de Esculapio, biblioteca CIE-10 OMS offline con 14,259 códigos y barra lateral de escritorio compartida en `ra-ds-1.0.css`) |
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.16, 19 módulos activos (lanzador editorial Base44, logo Vara de Esculapio, biblioteca CIE-10 OMS offline con 14,259 códigos y barra lateral de escritorio compartida en `ra-ds-1.0.css`) |
 | MG | `residentassist.app/apps/mg/` | v1.6.3 (91 pruebas, DM2 y Lípidos ACC/AHA 2026 con PREVENT en «Crónicos», autocompletado CIE-10 OMS, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.6 (49 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | MI | `residentassist.app/apps/mi/` | v1.6 (51 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
@@ -22,6 +22,7 @@
 | Recetario | `apps/receta/` | v1.20 (98 pruebas, inicio de sesión con PIN/Face ID, vista de escritorio 2 columnas, autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas cifrada con aviso de empalme y comprobante PDF, solicitud de estudios y hoja de referencia NOM-004, controlados LGS art. 226, núcleo RACore 1.1, firma/logo/sello/marca cifrados, 402 genéricos y PDF local; sin IA) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | Resident Study | `apps/study/` | v0.4 (44 pruebas, tarjeta en Hub v0.15 y E2E, caché `study-v0.4` con 128 recursos; decisión del médico: corregir tras un error no cuenta como acierto): motor de estudio offline para residentes y especialistas, contenido por especialidad en `apps/study/contenido/<id>/` (esquema v1.1 retrocompatible en `ESQUEMA.md`). **15/15 especialidades activas** en `modulos.json`: 8 troncales Nivel 1 con ≥ 2 unidades (`tyo` 20 temas en 3 unidades; `mi`, `cx`, `gyo`, `pedi`, `urg`, `anest`, `mg` 8 temas en 2 unidades c/u) + 7 Nivel 2 (`psiq`, `geri`, `uci`, `oftalmo`, `orl`, `derma`, `radio` 4 temas c/u) = **104 temas en borrador**; resumen con `tabla_rapida`, `banderas_rojas` y `enlaces_assist`, tarjetas SM-2, preguntas de caso, casos interactivos con `error_critico`, selector rápido de especialidad agrupado por nivel, modo residente R1–R4 y especialista («Qué cambió», simulacro), respaldo cifrado propio `ra_v1_study_*`. Propuesta: `docs/PROPUESTA-Resident-Study-v0.1.md` |
+| ENARM Assist | `apps/enarm/` | v1.0 (49 pruebas, tarjeta en Hub v0.16 y caso en la E2E, caché `enarm-v1.0`): simulacros 280/140/50 y especiales (inglés, GPC/NOM, urgencias) con pausa persistida, casos seriados con descarte de distractores, 66 perlas SM-2 en 6 mazos, diagnóstico de brecha por troncal; 24 casos / 80 reactivos en borrador. Notas: `docs/ENARM-Assist-v1.0.md` |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
 | Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare**. **v35 en `main` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar** |
 
@@ -72,6 +73,10 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
    - ~~Tarjeta de Study en el Hub y su caso en `pruebas/e2e_ra.cjs`~~ hecha (5 dic 2026, Hub v0.15).
    - v0.5: audio del resumen (`speechSynthesis`), algoritmos/diagramas, «Explícalo tú» con IA (requiere `specialty` de estudio en el puente) y botón «Estudiar este tema» desde cada app Assist (`apps/study/#tema=<slug>`).
    - ~~Decisiones del médico que dejó la auditoría clínica~~ resueltas (5 dic 2026, «Corazón y no cuenta»: extremidad a la altura del corazón; corregir tras un error no cuenta como acierto, v0.1.1). Texto original: posición de la extremidad en síndrome compartimental (la app enseña «a la altura del corazón»; el texto de BOAST 2025 dice «limb elevated»), y si las opciones de «rescate» de los casos interactivos (corregir tras un error) cuentan como acierto. La auditoría ya corrigió FLOW, WRIST, tiempos BOAST 2017, EAC a 36 h, enoxaparina tras neuroaxial (ASRA 2018) y los años de AAOS DDH 2022, BOAST compartimental 2025, ATLS 11.ª 2025, NICE CG124 2023 y AAOS/METRC 2022.
+7d. **ENARM Assist v1.0** publicada (5 dic 2026) y enlazada en el Hub v0.16. Banco en borrador (24 casos, 80 reactivos, 66 perlas).
+   - Decisiones del médico (POR PRECISAR): potasio 3.3 vs 3.5 en CAD, AAS 81 vs 150 mg, volumen del Plan B, edades CENSIA, códigos y años de GPC.
+   - Correr `pruebas/e2e_ra.cjs` en la computadora del médico (ya incluye ENARM); en la sesión de Claude el permiso de levantar el puente local quedó bloqueado.
+   - v1.1: ampliar el banco (meta ≥ 280 reactivos para un simulacro completo real) y aprobar casos.
 8. **Pendientes clínicos del médico (POR PRECISAR):**
    - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.
    - **Oftalmo:** tope de acetazolamida en el día 2; dosis inicial de manitol; tope de prednisona en arteritis de células gigantes (60 u 80 mg); antibiótico del Cuadro Básico para conjuntivitis.
@@ -123,7 +128,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 99/99 (v1.6.4, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 52/52 (v1.10), GyO 53/53 (v1.9), MI 55/55 (v1.9), Pedi 57/57 (v1.9), ORL 71/71 (v1.5), Oftalmo 69/69 (v1.5), Radio 54/54 (v1.4), Derma 77/77 (v1.1), UCI 76/76 (v1.1), Psiq 53/53 (v1.9), Urg 59/59 (v1.7), Geri 52/52 (v1.7), Anest 58/58 (v1.8), Recetario 98/98 (v1.20), Ritmo 12/12 (v1.0), Resident Study 44/44 (v0.4) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 99/99 (v1.6.4, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 52/52 (v1.10), GyO 53/53 (v1.9), MI 55/55 (v1.9), Pedi 57/57 (v1.9), ORL 71/71 (v1.5), Oftalmo 69/69 (v1.5), Radio 54/54 (v1.4), Derma 77/77 (v1.1), UCI 76/76 (v1.1), Psiq 53/53 (v1.9), Urg 59/59 (v1.7), Geri 52/52 (v1.7), Anest 58/58 (v1.8), Recetario 98/98 (v1.20), Ritmo 12/12 (v1.0), Resident Study 44/44 (v0.4), ENARM 49/49 (v1.0) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

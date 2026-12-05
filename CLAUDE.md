@@ -12,7 +12,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.15 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/` y biblioteca CIE-10 compartida (`core/ra-cie10-1.0.js`). 18 módulos activos.
+- **Hub v0.16 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/` y biblioteca CIE-10 compartida (`core/ra-cie10-1.0.js`). 19 módulos activos.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
@@ -34,6 +34,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | anest | Anest Assist | v1.8 | 58 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | study | Resident Study | v0.4 | 44 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + esquema v1.1 + 15 especialidades activas —8 troncales con ≥ 2 unidades y 7 Nivel 2— con 104 temas en borrador, `RACore` 1.1; sin IA) |
+| enarm | ENARM Assist | v1.0 | 49 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js` + validador `scripts/validate-enarm.mjs`; banco en borrador; sin IA) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
@@ -50,7 +51,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
   - `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`
   - `hist_ttl`
   - `rol`, el rol cíclico. Los campos canónicos son `cada` e `inicio`: todos los escriben y todos los leen primero. Los alias (`pattern`/`anchor`, `freq`/`start`) se escriben además.
-- **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri, orl, oftalmo, radio, derma, uci, ritmo con `ra_v1_ritmo_*`), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
+- **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri, orl, oftalmo, radio, derma, uci, enarm, ritmo con `ra_v1_ritmo_*`), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
 - **Nunca borres ni renombres una clave existente**; lo nuevo va en claves nuevas.
 - **Migraciones:** solo fuera de `/apps/`. Copiar, verificar y después retirar la copia vieja.
 - **Respaldo cifrado:** AES-GCM 256 con PBKDF2-SHA256 de 600,000 iteraciones. Lee los viejos de 120,000. Nunca lleva tokens ni `apikey`. El de cada app no pisa a las demás.

@@ -1,6 +1,6 @@
 # ENARM Assist v1.0 — notas técnicas
 
-App nueva en `apps/enarm/` (5 dic 2026). Sin frameworks, sin CDN, offline desde la primera visita. **Aún no enlazada en el Hub.**
+App nueva en `apps/enarm/` (5 dic 2026). Sin frameworks, sin CDN, offline desde la primera visita. Enlazada en el Hub v0.16 (5 dic 2026).
 
 ## Archivos
 | Archivo | Qué es |
@@ -34,10 +34,10 @@ Reactivo: `id <caso>_rN`, `enfoque`, `pregunta`, `opciones` (4 únicas), `correc
 - Autodiagnóstico 49/49 en oscuro y claro (`node .claude/skills/run-residentassist/driver.cjs selftest enarm [--theme light]`).
 - Flujo a 390 px (meta, bloque rápido, mini-simulacro con recarga/pausa/mapa/calificación/revisión, SRS, diagnóstico): verde en ambos temas.
 - `validate-enarm.mjs --check-sw`: esquema válido.
-- **Pendiente:** `pruebas/e2e_ra.cjs` no se corrió en esta sesión; agregar ENARM a la E2E al enlazarla en el Hub.
+- `pruebas/e2e_ra.cjs` ya incluye ENARM (tarjeta en el Hub, autodiagnóstico 49/49 + integridad, caché `enarm-v1.0`, sin red y solo `ra_v1_enarm_*`). **Pendiente:** correrla con el puente local; en la sesión de Claude no se permitió levantarlo.
 
 ## Auditoría clínica
 Se aplicaron las correcciones del auditor con `herramientas/parches/patch_enarm_v1.0_auditoria.py` (CAD moderada con HCO3 12, zona discriminatoria de hCG, ATLS 11.ª, AAS en Kawasaki, ácido tranexámico, etc.). Decisiones pendientes del médico, marcadas «POR PRECISAR»: corte de potasio 3.3 (GPC/ADA 2009) vs 3.5 (consenso 2024), AAS 81 vs 150 mg, volumen del Plan B, edades CENSIA, códigos y años de GPC.
 
-## Para activarla en el Hub
-Agregar a `SPECIALTIES` de `index.html` (raíz): `{ id: "enarm", name: "Preparación ENARM", appName: "ENARM Assist", version: "v1.0", status: "live", group: "spec", href: "./apps/enarm/", icon: "./apps/enarm/icon.svg", tags: ["Simulacros · Casos · SRS", "49 pruebas"], … }`, subir versión del Hub y su `sw.js`, y agregar `enarm` a la lista de la E2E.
+## En el Hub (v0.16)
+Tarjeta en `SPECIALTIES` de `index.html` (raíz), aplicada con `herramientas/parches/patch_hub_v0.16_enarm.py`: `{ id: "enarm", name: "Preparación ENARM", appName: "ENARM Assist", version: "v1.0", status: "live", group: "spec", href: "./apps/enarm/", icon: "./apps/enarm/icon.svg", tags: ["Simulacros · Casos · SRS", "49 pruebas"], … }`; Hub v0.16 y `resident-assist-hub-v0.16` en su `sw.js`.

@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.15
+# Resident Assist (`residentassist.app`) — v0.16
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -28,6 +28,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── uci/   UCI Assist v1.1   (76 pruebas, medicina crítica)
     ├── receta/ Recetario v1.20     (98 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
     ├── study/ Resident Study v0.4 (44 pruebas, motor de estudio offline SM-2, 15 especialidades activas con 104 temas en borrador)
+    ├── enarm/ ENARM Assist v1.0 (49 pruebas, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```
 
