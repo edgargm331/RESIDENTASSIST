@@ -14,6 +14,7 @@ Pedido del médico: «se ve bien pero lo siento clunky; quiero que sea fluido, c
 - **Decisiones clínicas resueltas por el médico (4 dic 2026):** Recetario v1.11 (faringo con Centor ≥ 4 o prueba positiva; OMA adulto con amoxicilina-clavulanato; valaciclovir opcional en Bell; lumbalgia ACP 2017 sin paracetamol y omeprazol opcional) y MG v1.5.8 (cita de HTA corregida: AHA/ACC 2025, que sustituye a ACC/AHA 2017; ESC 2024). Queda POR PRECISAR la dosis de metocarbamol.
 - **v1.12:** plantillas pediátricas por peso (9, copiadas de Pedi; peso y edad obligatorios; bloqueos por edad). Pendientes del médico en `docs/PLAN-RECETARIO.md` (v1.12).
 - **v1.13:** pendientes clínicos resueltos (tope OMA 2 g, prednisolona GINA por edad, metocarbamol 1,500 mg c/6 h, citas IVU/piel).
+- **v1.14:** «Surtir» con unidad. **v1.15:** inicio de sesión con PIN y Face ID/huella (WebAuthn PRF) en lugar de la «bóveda»; claves nuevas `ra_v1_receta_unlock_*_token`; falta probar Face ID en iPhone real.
 - `herramientas/parches/bump_docs.py` ya acepta versiones con «v» (Hub v0.9, CLAUDE.md, e2e).
 
 ## Publicado hoy (en orden)

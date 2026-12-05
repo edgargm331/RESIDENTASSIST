@@ -278,13 +278,16 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await recPage.waitForTimeout(500);
   const recMeta = await recPage.evaluate(() => ({ title: document.title, catLen: window.RECETA_CATALOGO && window.RECETA_CATALOGO.length, nom: document.getElementById('m-nombre').value, ced: document.getElementById('m-cedula').value }));
   ok('Recetario v1.5 abre con 402 genéricos y lee perfil del Hub', /Recetario/.test(recMeta.title) && recMeta.catLen === 402 && recMeta.nom === 'Dr. Prueba Hub' && recMeta.ced === '1112223', JSON.stringify(recMeta));
-  await recPage.fill('#v-create-pass', 'frase-e2e-segura-10');
-  await recPage.fill('#v-create-pass2', 'frase-e2e-segura-10');
+  await recPage.fill('#v-create-pin', '482913');
+  await recPage.fill('#v-create-pin2', '482913');
   await recPage.click('#btn-vault-create');
   await recPage.waitForSelector('#modal-recovery.open', { timeout: 8000 });
   const recCode = await recPage.textContent('#rec-code-display');
   await recPage.click('#btn-rec-ack');
-  ok('Recetario crea bóveda cifrada y muestra código de recuperación de 24 chars', (recCode || '').replace(/-/g, '').trim().length === 24, recCode);
+  const sigueAbierto = await recPage.evaluate(() => document.getElementById('modal-recovery').classList.contains('open'));
+  await recPage.fill('#rec-confirm-4', (recCode || '').replace(/[^A-Z0-9]/gi, '').slice(-4));
+  await recPage.click('#btn-rec-ack');
+  ok('Recetario v1.15 crea la cuenta con PIN, muestra el código de 24 chars y solo se cierra al teclear sus 4 últimos', (recCode || '').replace(/-/g, '').trim().length === 24 && sigueAbierto, recCode);
   await recPage.click('#btn-go-pacientes');
   await recPage.fill('#px-nombres', 'Juanita');
   await recPage.fill('#px-apellidos', 'SecretaPrueba');
@@ -306,6 +309,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   ok('Recetario v1.5 guarda y muestra vista previa del logo cifrado', logoPrevShown);
   const recLs = await ls(recPage);
   const recKeysOk = Object.keys(recLs).filter((k) => k.startsWith('ra_v1_receta_')).length >= 5 && 'ra_v1_receta_imgs' in recLs;
+  const unlTok = await recPage.evaluate(() => localStorage.getItem('ra_v1_receta_unlock_pin_token') || '');
+  ok('Recetario v1.15: el registro del PIN existe, es cifrado y no contiene el PIN', unlTok.length > 50 && !unlTok.includes('482913'));
   const recNoClear = !Object.entries(recLs).some(([k, v]) => typeof v === 'string' && (/Juanita|SecretaPrueba/i.test(v) || (k.startsWith('ra_v1_receta_') && v.includes('data:image')) || (k.startsWith('ra_v1_med_') && v.includes('data:image'))));
   ok('Recetario no guarda nombres ni data:image en claro en localStorage', recKeysOk && recNoClear);
   const callsAfterReceta = JSON.parse(await (await fetch(PUENTE + '/__calls')).text()).length;
@@ -321,10 +326,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     }, NOMBRE_F);
     await recPage.goto(BASE + '/apps/receta/index.html#importar');
     await recPage.waitForTimeout(900);
-    const bloq = await recPage.evaluate(() => ({ inbox: !!sessionStorage.getItem('ra_v1_receta_inbox'), aviso: /Abre tu bóveda para revisarla/.test(document.getElementById('inbox-aviso-unlock').textContent), hash: location.hash }));
-    ok('Recetario v1.5: con la bóveda bloqueada avisa «Abre tu bóveda para revisarla», conserva el borrador y limpia el hash', bloq.inbox && bloq.aviso && bloq.hash === '', JSON.stringify(bloq));
-    await recPage.fill('#v-unlock-pass', 'frase-e2e-segura-10');
-    await recPage.click('#btn-vault-unlock');
+    const bloq = await recPage.evaluate(() => ({ inbox: !!sessionStorage.getItem('ra_v1_receta_inbox'), aviso: /Inicia sesión para revisarla/.test(document.getElementById('inbox-aviso-unlock').textContent), hash: location.hash }));
+    ok('Recetario v1.5: con la bóveda bloqueada avisa «Inicia sesión para revisarla», conserva el borrador y limpia el hash', bloq.inbox && bloq.aviso && bloq.hash === '', JSON.stringify(bloq));
+    await recPage.fill('#v-unlock-pin', '482913');
+    await recPage.click('#btn-unlock-pin');
     await recPage.waitForSelector('#modal-importar.open', { timeout: 8000 });
     const hoja = await recPage.evaluate(() => ({ txt: document.getElementById('modal-importar').innerText, sel: document.getElementById('imp-px').value }));
     ok('Recetario v1.5: al abrir la bóveda aparece la hoja de importar con el paciente, el medicamento y el aviso ámbar', /Margarita FicticiaE2E/.test(hoja.txt) && /Amoxicilina/.test(hoja.txt) && /Aviso ficticio de la app/.test(hoja.txt) && hoja.sel === '__nuevo__', hoja.sel);
@@ -356,7 +361,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('Recetario v1.5: sin errores de JavaScript durante el flujo de importar', errs.length === errsAntes, errs.slice(errsAntes).join(' ; '));
   }
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.14')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.15')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: caché receta-assist-v1.5 contiene ra-core-1.1, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
@@ -367,7 +372,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.14'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.15'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 

@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.14 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.15 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -321,13 +321,13 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.14</span></h1>
-          <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
+          <h1>Recetario <span class="spec-pill">v1.15</span></h1>
+          <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
       <div class="hdr-actions">
         <button type="button" class="px-chip" id="btn-hdr-px" title="Paciente activo">Sin paciente</button>
-        <button type="button" class="icon-round" id="btn-lock-now" aria-label="Bloquear bóveda" title="Bloquear bóveda"><svg class="ic gold"><use href="#i-lock" id="hdr-lock-use"/></svg></button>
+        <button type="button" class="icon-round" id="btn-lock-now" aria-label="Cerrar sesión" title="Cerrar sesión"><svg class="ic gold"><use href="#i-lock" id="hdr-lock-use"/></svg></button>
         <button type="button" class="icon-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
       </div>
     </div>
@@ -340,46 +340,81 @@
 
   <main>
     <!-- TAB 1: INICIO / BÓVEDA -->
-    <section class="tab-pane active" id="tab-inicio" aria-label="Inicio y Bóveda">
+    <section class="tab-pane active" id="tab-inicio" aria-label="Inicio y sesión">
       <div class="card hidden" id="vault-create-card">
         <div class="sec-head">
-          <h2><svg class="ic gold"><use href="#i-shield"/></svg> Crear bóveda del Recetario</h2>
+          <h2><svg class="ic gold"><use href="#i-shield"/></svg> Crear tu cuenta del Recetario</h2>
           <span class="badge gold">AES-GCM 256 · Offline</span>
         </div>
-        <p class="muted">Tus pacientes, recetas y firma dibujada se cifran solo en este teléfono. La frase nunca se guarda ni sale a internet.</p>
+        <p class="muted">Tus pacientes, recetas y firma dibujada se cifran solo en este teléfono. Entrarás con un PIN de 6 dígitos que nunca sale a internet. Al terminar recibirás un código de recuperación de 24 caracteres: anótalo.</p>
         <div>
-          <label class="mini-label" for="v-create-pass">Frase de acceso (mínimo 10 caracteres)</label>
-          <input type="password" id="v-create-pass" autocomplete="new-password" placeholder="Ej. Uriangato consulta segura 2026" />
+          <label class="mini-label" for="v-create-pin">PIN de 6 dígitos</label>
+          <input type="password" id="v-create-pin" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="off" placeholder="6 dígitos" />
         </div>
         <div>
-          <label class="mini-label" for="v-create-pass2">Repetir frase</label>
-          <input type="password" id="v-create-pass2" autocomplete="new-password" placeholder="Repite tu frase" />
+          <label class="mini-label" for="v-create-pin2">Repetir PIN</label>
+          <input type="password" id="v-create-pin2" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="off" placeholder="Repite tu PIN" />
         </div>
-        <button type="button" class="btn btn-primary" id="btn-vault-create">Crear bóveda y generar código de 24 caracteres</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-create-frase-toggle">Agregar frase de respaldo (opcional)</button>
+        <div class="hidden" id="create-frase-wrap" style="display:flex;flex-direction:column;gap:11px">
+          <div>
+            <label class="mini-label" for="v-create-pass">Frase de respaldo (mínimo 10 caracteres)</label>
+            <input type="password" id="v-create-pass" autocomplete="new-password" placeholder="Ej. Uriangato consulta segura 2026" />
+          </div>
+          <div>
+            <label class="mini-label" for="v-create-pass2">Repetir frase</label>
+            <input type="password" id="v-create-pass2" autocomplete="new-password" placeholder="Repite tu frase" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-vault-create">Crear mi cuenta y generar código de recuperación</button>
       </div>
 
       <div class="card hidden" id="vault-unlock-card">
         <div class="sec-head">
-          <h2><svg class="ic gold"><use href="#i-lock"/></svg> Bóveda bloqueada</h2>
+          <h2><svg class="ic gold"><use href="#i-lock"/></svg> Iniciar sesión</h2>
           <span class="badge warn" id="vault-lock-reason">Protegida</span>
         </div>
-        <p class="muted">Ingresa tu frase para abrir pacientes, firma y folios. Se bloquea sola tras 5 min sin uso o 60 s en segundo plano.</p>
+        <p class="muted" id="unlock-intro">Escribe tu PIN para abrir pacientes, firma y folios. La sesión se cierra sola tras 5 min sin uso o 60 s en segundo plano.</p>
         <div id="inbox-aviso-unlock"></div>
-        <div>
-          <label class="mini-label" for="v-unlock-pass">Frase de acceso</label>
-          <input type="password" id="v-unlock-pass" autocomplete="current-password" placeholder="Escribe tu frase" />
+        <div class="alert warn hidden" id="unlock-msg" role="status"></div>
+        <div id="unlock-pin-wrap" style="display:flex;flex-direction:column;gap:11px">
+          <div>
+            <label class="mini-label" for="v-unlock-pin">PIN de 6 dígitos</label>
+            <input type="password" id="v-unlock-pin" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="off" placeholder="••••••" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-unlock-pin">Entrar</button>
         </div>
-        <div class="btn-duo">
-          <button type="button" class="btn btn-primary" id="btn-vault-unlock">Abrir bóveda</button>
-          <button type="button" class="btn btn-secondary" id="btn-vault-open-rec">Usar código 24 chars</button>
+        <button type="button" class="btn btn-secondary hidden" id="btn-unlock-bio">Entrar con Face ID / huella</button>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-unlock-usar-frase">Usar frase o código de recuperación</button>
+        <div class="hidden" id="unlock-frase-wrap" style="display:flex;flex-direction:column;gap:11px">
+          <div id="unlock-pass-row">
+            <label class="mini-label" for="v-unlock-pass">Frase de acceso</label>
+            <input type="password" id="v-unlock-pass" autocomplete="current-password" placeholder="Escribe tu frase" />
+          </div>
+          <div class="btn-duo">
+            <button type="button" class="btn btn-primary" id="btn-vault-unlock">Iniciar sesión</button>
+            <button type="button" class="btn btn-secondary" id="btn-vault-open-rec">Usar código 24 chars</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-unlock-usar-pin">Volver al PIN</button>
         </div>
       </div>
 
       <div class="hidden" id="vault-open-dash" style="display:flex;flex-direction:column;gap:14px">
         <div class="hidden" id="inbox-aviso-open"></div>
+        <div class="card hidden" id="pin-promo-card">
+          <div class="sec-head">
+            <h3><svg class="ic gold"><use href="#i-shield"/></svg> Activa tu PIN</h3>
+            <span class="badge warn">Más rápido</span>
+          </div>
+          <p class="muted">Entra con un PIN de 6 dígitos en lugar de escribir tu frase. Tus datos siguen cifrados solo en este teléfono.</p>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button type="button" class="btn btn-primary" id="btn-promo-pin">Crear mi PIN</button>
+            <button type="button" class="btn btn-secondary hidden" id="btn-promo-bio">Activar Face ID / huella</button>
+          </div>
+        </div>
         <div class="card">
           <div class="sec-head">
-            <h2><svg class="ic gold"><use href="#i-unlock"/></svg> Bóveda abierta</h2>
+            <h2><svg class="ic gold"><use href="#i-unlock"/></svg> Sesión iniciada</h2>
             <span class="badge ok" id="vault-cat-badge">402 genéricos listos</span>
           </div>
           <div class="kpi-row">
@@ -428,7 +463,7 @@
           <div class="sec-head">
             <h3><svg class="ic gold"><use href="#i-shield"/></svg> Seguridad y respaldo</h3>
           </div>
-          <p class="muted">Solo respalda las claves del Recetario (`ra_v1_receta_*`) en sobre cifrado `a-v2` (PBKDF2 600,000 iter). Nunca incluye llaves externas ni IA.</p>
+          <p class="muted">Solo respalda las claves del Recetario (`ra_v1_receta_*`) en sobre cifrado `a-v2` (PBKDF2 600,000 iter). Nunca incluye llaves externas, IA, tu PIN ni Face ID.</p>
           <div class="grid-2">
             <input type="password" id="bk-pass" placeholder="Contraseña respaldo (>=8)" />
             <input type="password" id="bk-pass2" placeholder="Repetir contraseña" />
@@ -437,14 +472,18 @@
             <button type="button" class="btn btn-secondary" id="btn-bk-crear">Exportar respaldo</button>
             <label class="btn btn-secondary" style="cursor:pointer">Importar respaldo<input type="file" id="bk-file" accept=".json,application/json" class="hidden" /></label>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-vault-lock-dash">Bloquear bóveda ahora</button>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-pin-change">Cambiar PIN</button>
+            <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-bio-toggle">Activar Face ID / huella</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-vault-lock-dash">Cerrar sesión ahora</button>
         </div>
       </div>
     </section>
 
     <!-- TAB 2: PACIENTES -->
     <section class="tab-pane" id="tab-pacientes" aria-label="Pacientes">
-      <div class="card" id="px-locked-notice"><p class="muted">Abre tu bóveda en <strong>Inicio</strong> para ver o registrar pacientes cifrados.</p></div>
+      <div class="card" id="px-locked-notice"><p class="muted">Inicia sesión en <strong>Inicio</strong> para ver o registrar pacientes cifrados.</p></div>
       <div class="hidden" id="px-workspace" style="display:flex;flex-direction:column;gap:14px">
         <div class="card">
           <div class="sec-head">
@@ -511,7 +550,7 @@
 
     <!-- TAB 3: RECETA -->
     <section class="tab-pane" id="tab-receta" aria-label="Receta médica">
-      <div class="card" id="rx-locked-notice"><p class="muted">Abre tu bóveda en <strong>Inicio</strong> para elaborar recetas cifradas.</p><div id="inbox-aviso-rx"></div></div>
+      <div class="card" id="rx-locked-notice"><p class="muted">Inicia sesión en <strong>Inicio</strong> para elaborar recetas cifradas.</p><div id="inbox-aviso-rx"></div></div>
       <div class="hidden" id="rx-workspace" style="display:flex;flex-direction:column;gap:14px">
         <div class="hidden" id="rx-origen-card"></div>
         <div class="card" id="rx-tpl-card">
@@ -631,7 +670,7 @@
 
     <!-- TAB 4: HISTORIAL -->
     <section class="tab-pane" id="tab-historial" aria-label="Historial de recetas">
-      <div class="card" id="hist-locked-notice"><p class="muted">Abre tu bóveda en <strong>Inicio</strong> para consultar recetas emitidas (hasta 300).</p></div>
+      <div class="card" id="hist-locked-notice"><p class="muted">Inicia sesión en <strong>Inicio</strong> para consultar recetas emitidas (hasta 300).</p></div>
       <div class="hidden" id="hist-workspace" style="display:flex;flex-direction:column;gap:14px">
         <div class="card">
           <div class="sec-head">
@@ -695,7 +734,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Firma dibujada (cifrada en bóveda · máx. 40 KB)</h3>
+          <h3>Firma dibujada (cifrada en tu cuenta · máx. 40 KB)</h3>
           <span class="badge" id="sig-status-badge">Sin firma</span>
         </div>
         <p class="muted">Se estampa únicamente en recetas ordinarias. Controlados (II/III) y antibióticos siempre dejan línea para firma autógrafa.</p>
@@ -708,7 +747,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Identidad visual del PDF (cifrada en bóveda · máx. 60 KB c/u)</h3>
+          <h3>Identidad visual del PDF (cifrada en tu cuenta · máx. 60 KB c/u)</h3>
           <span class="badge">Logo · Sello · Marca</span>
         </div>
         <p class="muted">Se guardan cifrados en tu dispositivo (nunca en claro ni bajo <code>med_</code>). La marca de agua va al fondo; el sello va junto a la firma.</p>
@@ -746,8 +785,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (87 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (87)</button>
+          <h3>Autodiagnóstico determinístico (93 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (93)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -818,7 +857,7 @@
         <button type="button" class="icon-round" id="btn-ct-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <div><label class="mini-label" for="ct-px">Paciente *</label><select id="ct-px"></select></div>
-      <div class="hidden" id="ct-free-wrap"><label class="mini-label" for="ct-free">Nombre del paciente (no está en la bóveda) *</label><input type="text" id="ct-free" maxlength="80" placeholder="Nombre y apellidos" /></div>
+      <div class="hidden" id="ct-free-wrap"><label class="mini-label" for="ct-free">Nombre del paciente (no está en tu cuenta) *</label><input type="text" id="ct-free" maxlength="80" placeholder="Nombre y apellidos" /></div>
       <div class="grid-2">
         <div><label class="mini-label" for="ct-fecha">Fecha *</label><input type="date" id="ct-fecha" /></div>
         <div><label class="mini-label" for="ct-hora">Hora *</label><input type="time" id="ct-hora" step="300" /></div>
@@ -850,7 +889,7 @@
       <span class="mini-label">Paciente que manda la app</span>
       <div class="card-2" id="imp-px-resumen" style="display:flex;flex-direction:column;gap:4px"></div>
       <div id="imp-match"></div>
-      <div><label class="mini-label" for="imp-px">Paciente de la bóveda *</label><select id="imp-px"></select></div>
+      <div><label class="mini-label" for="imp-px">Paciente de tu cuenta *</label><select id="imp-px"></select></div>
       <span class="mini-label">Medicamentos</span>
       <div id="imp-items" style="display:flex;flex-direction:column;gap:8px"></div>
       <div id="imp-alertas" style="display:flex;flex-direction:column;gap:6px"></div>
@@ -873,19 +912,36 @@
     </div>
   </div>
 
+  <!-- MODAL PIN / FACE ID (v1.15) -->
+  <div class="modal-backdrop" id="modal-pin">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+      <div class="modal-head"><h3 id="pin-modal-title">Activa tu PIN</h3><button type="button" class="icon-round" id="btn-pin-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <p class="muted" id="pin-modal-txt"></p>
+      <div class="hidden" id="pin-auth-wrap"><label class="mini-label" for="pin-auth">Confirma con tu PIN actual, tu frase o tu código de recuperación</label><input type="password" id="pin-auth" autocomplete="off" /></div>
+      <div id="pin-new-wrap" style="display:flex;flex-direction:column;gap:10px">
+        <div><label class="mini-label" for="pin-new">PIN nuevo (6 dígitos)</label><input type="password" id="pin-new" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="off" /></div>
+        <div><label class="mini-label" for="pin-new2">Repetir PIN</label><input type="password" id="pin-new2" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="off" /></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-pin-ok">Guardar PIN</button>
+      <button type="button" class="btn btn-primary hidden" id="btn-bio-confirm">Confirmar Face ID / huella</button>
+    </div>
+  </div>
+
   <!-- MODAL CÓDIGO DE RECUPERACIÓN 24 CHARS -->
   <div class="modal-backdrop" id="modal-recovery">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rec-modal-title">
       <div class="modal-head"><h3 id="rec-modal-title">Código de recuperación (24 caracteres)</h3><button type="button" class="icon-round" id="btn-rec-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div id="rec-show-mode" class="hidden" style="display:flex;flex-direction:column;gap:10px">
-        <p class="muted">Guárdalo impreso o en papel en un lugar seguro. Es la única forma de recuperar tus datos si olvidas tu frase.</p>
+        <p class="muted">Guárdalo impreso o en papel en un lugar seguro. Es la única forma de recuperar tus datos si olvidas tu PIN y no tienes frase.</p>
         <div class="code-box" id="rec-code-display"></div>
+        <div><label class="mini-label" for="rec-confirm-4">Para confirmar que lo anotaste, escribe los últimos 4 caracteres</label><input type="text" id="rec-confirm-4" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="XXXX" /></div>
         <button type="button" class="btn btn-primary" id="btn-rec-ack">Ya lo anoté</button>
       </div>
       <div id="rec-use-mode" class="hidden" style="display:flex;flex-direction:column;gap:10px">
         <div><label class="mini-label" for="rec-code-input">Código de recuperación (24 caracteres)</label><input type="text" id="rec-code-input" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" /></div>
-        <div><label class="mini-label" for="rec-new-pass">Nueva frase (>= 10 caracteres)</label><input type="password" id="rec-new-pass" /></div>
-        <button type="button" class="btn btn-primary" id="btn-rec-recover">Restablecer acceso a bóveda</button>
+        <div><label class="mini-label" for="rec-new-pin">PIN nuevo (6 dígitos)</label><input type="password" id="rec-new-pin" inputmode="numeric" maxlength="6" pattern="[0-9]*" autocomplete="off" /></div>
+        <div><label class="mini-label" for="rec-new-pass">Nueva frase de respaldo (opcional, mínimo 10 caracteres)</label><input type="password" id="rec-new-pass" autocomplete="new-password" /></div>
+        <button type="button" class="btn btn-primary" id="btn-rec-recover">Restablecer acceso a mi cuenta</button>
       </div>
     </div>
   </div>
@@ -914,7 +970,7 @@
   <div class="modal-backdrop" id="modal-tpl-save">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tpl-save-title">
       <div class="modal-head"><h3 id="tpl-save-title">Guardar como plantilla</h3><button type="button" class="icon-round" id="btn-tpl-save-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
-      <p class="muted">Se guarda cifrada en tu bóveda (solo medicamentos, diagnóstico e indicaciones; nunca datos del paciente).</p>
+      <p class="muted">Se guarda cifrada en tu cuenta (solo medicamentos, diagnóstico e indicaciones; nunca datos del paciente).</p>
       <div class="alert warn">No escribas el nombre ni datos del paciente en el diagnóstico o las indicaciones de una plantilla.</div>
       <div><label class="mini-label" for="tpl-save-name">Nombre de la plantilla *</label><input type="text" id="tpl-save-name" maxlength="80" placeholder="Ej. Faringitis · mi esquema" /></div>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="tpl-save-diag" checked /> Incluir diagnóstico, CIE-10 e indicaciones generales</label>
@@ -1028,7 +1084,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.14";
+      const VERSION = "1.15";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -1276,17 +1332,17 @@
       async function importNonExtractableDek(rawBytes) {
         return crypto.subtle.importKey("raw", rawBytes, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
       }
-      async function wrapDekWithSecret(rawDek, secret, vId, iter) {
+      async function wrapDekWithSecret(rawDek, secret, vId, iter, section) {
         const salt = crypto.getRandomValues(new Uint8Array(16));
         const kek = await RAC.crypto.deriveKey(secret, salt, iter || RAC.crypto.ITER);
         const iv = crypto.getRandomValues(new Uint8Array(12));
-        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aadFor("wrap", vId) }, kek, rawDek);
+        const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aadFor(section || "wrap", vId) }, kek, rawDek);
         return { salt: RAC.crypto.b64(salt), iv: RAC.crypto.b64(iv), ct: RAC.crypto.b64(ct) };
       }
-      async function unwrapDekWithSecret(wrapped, secret, vId, iter) {
+      async function unwrapDekWithSecret(wrapped, secret, vId, iter, section) {
         const kek = await RAC.crypto.deriveKey(secret, RAC.crypto.unb64(wrapped.salt), iter || RAC.crypto.ITER);
         const buf = await crypto.subtle.decrypt(
-          { name: "AES-GCM", iv: RAC.crypto.unb64(wrapped.iv), additionalData: aadFor("wrap", vId) },
+          { name: "AES-GCM", iv: RAC.crypto.unb64(wrapped.iv), additionalData: aadFor(section || "wrap", vId) },
           kek,
           RAC.crypto.unb64(wrapped.ct)
         );
@@ -1311,17 +1367,291 @@
         return JSON.parse(new TextDecoder().decode(pt));
       }
 
+      /* --------------------------------------------------- v1.15 · Inicio de sesión con PIN y Face ID / huella */
+      /* La DEK sigue cifrando todo igual. El PIN y la biometría solo envuelven una copia de la DEK (AAD "wrap-pin" / "wrap-bio"). */
+      const UNLOCK_PIN_KEY = "unlock_pin_token", UNLOCK_BIO_KEY = "unlock_bio_token";
+      const RECETA_UNLOCK_KEYS = [RK(UNLOCK_PIN_KEY), RK(UNLOCK_BIO_KEY)];
+      const esUnlockKey = (k) => RECETA_UNLOCK_KEYS.indexOf(k) !== -1 || String(k).indexOf("_unlock_") !== -1;
+      const DEV_DB = "ra_v1_receta_dispositivo", DEV_STORE = "llaves";
+      const PIN_MAX_FALLOS = 10;
+      let credCtx = null, credCtxTimer = null; // secreto que el médico acaba de usar (solo RAM, 60 s; nunca el código de recuperación) para crear el primer PIN o activar Face ID sin pedirlo otra vez
+      let unlockFrase = false;
+      let pinVerificando = false; // v1.15 fix1 · mientras se verifica un PIN se ignoran toques y envíos
+      let bioPendiente = null, pinSheetUseCtx = false, pinSheetBusy = false;
+      /* Almacenamiento persistente: pide al navegador que no borre IndexedDB/localStorage por falta de espacio. No bloquea ni falla. */
+      function pedirPersistencia() { try { if (navigator.storage && navigator.storage.persist) { const p = navigator.storage.persist(); if (p && p.catch) p.catch(() => {}); } } catch (_) {} }
+      function credCtxClear() { credCtx = null; if (credCtxTimer) { clearTimeout(credCtxTimer); credCtxTimer = null; } }
+      function credCtxSet(kind, secret) {
+        credCtxClear();
+        if (kind === "rec") return; // el código de recuperación no se reutiliza
+        credCtx = { kind, secret: String(secret) };
+        credCtxTimer = setTimeout(credCtxClear, 60000);
+      }
+      document.addEventListener("visibilitychange", () => { if (document.hidden) credCtxClear(); });
+
+      function readVaultMeta() {
+        const raw = localStorage.getItem(RK("boveda"));
+        if (!raw) throw new Error("No existe una cuenta creada.");
+        return JSON.parse(raw);
+      }
+      function readUnlockToken(name) {
+        try { const r = localStorage.getItem(RK(name)); return r ? JSON.parse(r) : null; } catch (_) { return null; }
+      }
+      function unlockErr(code, msg) { const e = new Error(msg); e.code = code; return e; }
+
+      /* Funciones puras */
+      function pinFormatoError(pin) { return /^\d{6}$/.test(String(pin == null ? "" : pin)) ? "" : "El PIN debe tener exactamente 6 dígitos."; }
+      function pinEsperaMs(fallos) {
+        const n = Number(fallos) || 0;
+        if (n < 5) return 0;
+        if (n === 5) return 30000;
+        if (n === 6) return 60000;
+        if (n === 7) return 300000;
+        return 900000;
+      }
+      function pinTrasFallo(tok, ahora) {
+        const fallos = (Number(tok && tok.fallos) || 0) + 1;
+        if (fallos >= PIN_MAX_FALLOS) return { v: 1, vaultId: tok.vaultId, desactivado: true };
+        return Object.assign({}, tok, { fallos, esperaHasta: ahora + pinEsperaMs(fallos) });
+      }
+      function pinEstado(tok, vId) {
+        if (!tok || typeof tok !== "object" || !tok.vaultId) return "ninguno";
+        if (tok.vaultId !== vId) return "otra";
+        if (tok.desactivado === true) return "desactivado";
+        return tok.ct && tok.salt && tok.iv ? "activo" : "ninguno";
+      }
+      function bioTokenValido(tok, vId) { return !!(tok && tok.vaultId === vId && tok.credId && tok.prfSalt && tok.salt && tok.iv && tok.ct); }
+      function recLast4Ok(code, typed) {
+        const c = normalizeRecCode(code), t = normalizeRecCode(typed);
+        return c.length >= 4 && t.length === 4 && c.slice(-4) === t;
+      }
+      function etiquetaEspera(seg) { return seg < 60 ? seg + " s" : Math.ceil(seg / 60) + " min"; }
+
+      /* Llave del dispositivo (HMAC no extraíble) en IndexedDB, una por cuenta */
+      function idbOpen() {
+        return new Promise((res, rej) => {
+          if (typeof indexedDB === "undefined") { rej(new Error("Este navegador no puede guardar la llave del PIN.")); return; }
+          const rq = indexedDB.open(DEV_DB, 1);
+          rq.onupgradeneeded = () => { if (!rq.result.objectStoreNames.contains(DEV_STORE)) rq.result.createObjectStore(DEV_STORE); };
+          rq.onsuccess = () => res(rq.result);
+          rq.onerror = () => rej(rq.error || new Error("IndexedDB no disponible"));
+        });
+      }
+      async function idbOp(mode, fn) {
+        const db = await idbOpen();
+        try {
+          return await new Promise((res, rej) => {
+            const tx = db.transaction(DEV_STORE, mode);
+            const rq = fn(tx.objectStore(DEV_STORE));
+            tx.oncomplete = () => res(rq ? rq.result : undefined);
+            tx.onerror = () => rej(tx.error || new Error("IndexedDB"));
+            tx.onabort = () => rej(tx.error || new Error("IndexedDB"));
+          });
+        } finally { db.close(); }
+      }
+      const idbGet = (k) => idbOp("readonly", (s) => s.get(k));
+      const idbPut = (k, v) => idbOp("readwrite", (s) => s.put(v, k));
+      const idbDel = (k) => idbOp("readwrite", (s) => s.delete(k));
+
+      async function pinSecretWith(key, pin) {
+        const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("pin:" + pin));
+        return RAC.crypto.b64(sig);
+      }
+      /* Crea la llave del dispositivo y envuelve una copia de la DEK con el PIN; devuelve el registro (aún sin guardar) */
+      async function pinBuild(vId, rawDek, pin, iter) {
+        const bad = pinFormatoError(pin);
+        if (bad) throw new Error(bad);
+        const it = iter || RAC.crypto.ITER;
+        const key = await crypto.subtle.generateKey({ name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+        const w = await wrapDekWithSecret(rawDek, await pinSecretWith(key, pin), vId, it, "wrap-pin");
+        const keyId = "k_" + randomId(16);
+        await idbPut(keyId, key); // primero la llave nueva; el registro la apunta con keyId
+        return { v: 1, vaultId: vId, keyId, iter: it, salt: w.salt, iv: w.iv, ct: w.ct, fallos: 0, esperaHasta: 0 };
+      }
+      /* Registros viejos de v1.15 sin keyId usan el vaultId como clave de la llave */
+      function pinKeyIdOf(tok) { return tok ? (tok.keyId || tok.vaultId) : ""; }
+      /* Escribe el registro y solo después borra la llave anterior de la misma cuenta */
+      async function pinCommit(tok) {
+        const prev = readUnlockToken(UNLOCK_PIN_KEY);
+        safeSet(RK(UNLOCK_PIN_KEY), JSON.stringify(tok));
+        if (prev && prev.vaultId === tok.vaultId && pinKeyIdOf(prev) && pinKeyIdOf(prev) !== tok.keyId) { try { await idbDel(pinKeyIdOf(prev)); } catch (_) {} }
+      }
+      async function enablePin(meta, rawDek, pin, iter) {
+        const tok = await pinBuild(meta.vaultId, rawDek, pin, iter);
+        await pinCommit(tok);
+      }
+      async function pinUnwrapRaw(meta, tok, pin) {
+        let key = null;
+        try { key = await idbGet(pinKeyIdOf(tok) || meta.vaultId); } catch (_) { key = null; }
+        if (!key) throw unlockErr("sinllave", "Este dispositivo ya no reconoce tu PIN. Entra con tu frase o tu código de recuperación.");
+        return unwrapDekWithSecret(tok, await pinSecretWith(key, pin), meta.vaultId, tok.iter, "wrap-pin");
+      }
+      /* PIN con control de intentos: 1-4 sin espera; 5 -> 30 s; 6 -> 60 s; 7 -> 5 min; 8-9 -> 15 min; al 10.º se desactiva.
+         El intento se cuenta ANTES de derivar la llave (cerrar la pestaña a medias no lo regala) y una sola verificación a la vez.
+         Límites conocidos: el reloj del teléfono puede adelantarse para saltar una espera, y quien ejecute JavaScript en este origen
+         puede reescribir el contador; el PIN protege contra quien tiene el teléfono, no contra código malicioso en la página. */
+      async function rawDekWithPin(meta, pin) {
+        if (pinVerificando) throw unlockErr("ocupado", "Verificando tu PIN; espera un momento.");
+        const tok = readUnlockToken(UNLOCK_PIN_KEY);
+        const est = pinEstado(tok, meta.vaultId);
+        if (est === "otra") throw unlockErr("otra", "Tu PIN era de otra cuenta; entra con tu frase o código.");
+        if (est === "desactivado") throw unlockErr("desactivado", "El PIN se desactivó tras 10 intentos fallidos. Entra con tu frase o tu código de recuperación.");
+        if (est !== "activo") throw unlockErr("ninguno", "Esta cuenta aún no tiene PIN. Entra con tu frase o tu código.");
+        const ahora = Date.now();
+        if (Number(tok.esperaHasta) > ahora) throw unlockErr("espera", "Espera " + etiquetaEspera(Math.ceil((tok.esperaHasta - ahora) / 1000)) + " antes de volver a intentar.");
+        const bad = pinFormatoError(pin);
+        if (bad) throw unlockErr("formato", bad);
+        const n = (Number(tok.fallos) || 0) + 1;
+        pinVerificando = true;
+        try {
+          try { safeSet(RK(UNLOCK_PIN_KEY), JSON.stringify(Object.assign({}, tok, { fallos: n, esperaHasta: ahora + pinEsperaMs(n) }))); } catch (_) {}
+          let raw;
+          try {
+            raw = await pinUnwrapRaw(meta, tok, pin);
+          } catch (e) {
+            if (e && e.code === "sinllave") { try { safeSet(RK(UNLOCK_PIN_KEY), JSON.stringify(tok)); } catch (_) {} throw e; }
+            const nuevo = pinTrasFallo(tok, ahora);
+            try { safeSet(RK(UNLOCK_PIN_KEY), JSON.stringify(nuevo)); } catch (_) {}
+            if (nuevo.desactivado) {
+              try { await idbDel(pinKeyIdOf(tok)); } catch (_) {}
+              throw unlockErr("desactivado", "El PIN se desactivó tras 10 intentos fallidos. Entra con tu frase o tu código de recuperación.");
+            }
+            throw unlockErr("incorrecto", "PIN incorrecto. " + (nuevo.esperaHasta > ahora ? "Espera " + etiquetaEspera(Math.ceil((nuevo.esperaHasta - ahora) / 1000)) + " para intentar de nuevo." : "Te quedan " + (PIN_MAX_FALLOS - nuevo.fallos) + " intentos antes de desactivar el PIN."));
+          }
+          try { safeSet(RK(UNLOCK_PIN_KEY), JSON.stringify(Object.assign({}, tok, { fallos: 0, esperaHasta: 0 }))); } catch (_) {}
+          return raw;
+        } finally {
+          pinVerificando = false;
+        }
+      }
+      async function unlockWithPin(pin) {
+        requireCore();
+        const meta = readVaultMeta();
+        const raw = await rawDekWithPin(meta, pin);
+        await openWithRawDek(meta, raw);
+        credCtxSet("pin", pin);
+      }
+
+      /* DEK cruda a partir del secreto que el médico acaba de usar o de lo que escribe para confirmar (siempre se pone en ceros al terminar) */
+      async function rawDekFromSecret(meta, kind, secret) {
+        if (kind === "pass") return unwrapDekWithSecret(meta.wrapPass, secret, meta.vaultId, meta.iter);
+        if (kind === "rec") return unwrapDekWithSecret(meta.wrapRec, secret, meta.vaultId, meta.iter);
+        if (kind === "pin") return pinUnwrapRaw(meta, readUnlockToken(UNLOCK_PIN_KEY) || {}, secret);
+        if (kind === "bio") return unwrapDekWithSecret(readUnlockToken(UNLOCK_BIO_KEY) || {}, secret, meta.vaultId, 1, "wrap-bio");
+        throw new Error("Confirma tu identidad con tu PIN, tu frase o tu código.");
+      }
+      async function currentRawDek(meta, cred) {
+        const c = String(cred == null ? "" : cred).trim();
+        if (!c) {
+          if (!credCtx) throw new Error("Confirma tu identidad con tu PIN, tu frase o tu código.");
+          try { return await rawDekFromSecret(meta, credCtx.kind, credCtx.secret); }
+          catch (_) { credCtxClear(); throw new Error("Confirma tu identidad con tu PIN, tu frase o tu código."); }
+        }
+        if (/^\d{6}$/.test(c) && pinEstado(readUnlockToken(UNLOCK_PIN_KEY), meta.vaultId) === "activo") return rawDekWithPin(meta, c);
+        const code = normalizeRecCode(c);
+        if (/^[A-Z0-9]{24}$/.test(code)) { try { return await rawDekFromSecret(meta, "rec", code); } catch (_) {} }
+        if (meta.wrapPass) { try { return await rawDekFromSecret(meta, "pass", c); } catch (_) {} }
+        throw new Error("No coincide con tu PIN, tu frase ni tu código de recuperación.");
+      }
+
+      /* Face ID / huella con WebAuthn + extensión PRF. El proveedor es inyectable para las pruebas. */
+      let bioProvider = { create: (o) => navigator.credentials.create(o), get: (o) => navigator.credentials.get(o) };
+      let bioSoporteCache = null;
+      async function bioSupport() {
+        try {
+          if (!window.PublicKeyCredential || !window.isSecureContext || !navigator.credentials || !navigator.credentials.create) return false;
+          if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable !== "function") return false;
+          if (!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())) return false;
+          if (typeof PublicKeyCredential.getClientCapabilities === "function") {
+            const caps = await PublicKeyCredential.getClientCapabilities();
+            if (caps && Object.prototype.hasOwnProperty.call(caps, "extension:prf") && !caps["extension:prf"]) return false;
+          }
+          return true;
+        } catch (_) { return false; }
+      }
+      function bioSupportCached() { if (bioSoporteCache === null) bioSoporteCache = bioSupport(); return bioSoporteCache; }
+      function prfFirst(cred) {
+        try {
+          const r = cred && cred.getClientExtensionResults ? cred.getClientExtensionResults() : null;
+          const f = r && r.prf && r.prf.results && r.prf.results.first;
+          return f ? new Uint8Array(f) : null;
+        } catch (_) { return null; }
+      }
+      /* Sin «pendiente»: crea la credencial. Si el dispositivo ya devuelve PRF, termina; si no, regresa {pendiente} y un SEGUNDO toque del
+         usuario (botón «Confirmar Face ID / huella») llama otra vez con ese pendiente para hacer el get(). Nunca se llama get() solo. */
+      async function enableBio(meta, rawDek, pendiente) {
+        let credId, prfSalt, first = null;
+        if (pendiente) {
+          credId = RAC.crypto.unb64(pendiente.credId); prfSalt = RAC.crypto.unb64(pendiente.prfSalt);
+        } else {
+          prfSalt = crypto.getRandomValues(new Uint8Array(32));
+          const cred = await bioProvider.create({ publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            rp: { name: "Recetario", id: location.hostname },
+            user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "recetario", displayName: "Recetario" },
+            pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
+            timeout: 60000,
+            extensions: { prf: { eval: { first: prfSalt } } }
+          } });
+          if (!cred || !cred.rawId) throw new Error("No se pudo crear la credencial de Face ID / huella.");
+          credId = new Uint8Array(cred.rawId);
+          first = prfFirst(cred);
+          if (!first) return { pendiente: { credId: RAC.crypto.b64(credId), prfSalt: RAC.crypto.b64(prfSalt) } };
+        }
+        if (!first) {
+          const a = await bioProvider.get({ publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            allowCredentials: [{ type: "public-key", id: credId }],
+            userVerification: "required", timeout: 60000,
+            extensions: { prf: { eval: { first: prfSalt } } }
+          } });
+          first = prfFirst(a);
+        }
+        if (!first) throw new Error("Este dispositivo no permite usar Face ID / huella para iniciar sesión. Sigue con tu PIN.");
+        const w = await wrapDekWithSecret(rawDek, RAC.crypto.b64(first), meta.vaultId, 1, "wrap-bio");
+        safeSet(RK(UNLOCK_BIO_KEY), JSON.stringify({ v: 1, vaultId: meta.vaultId, credId: RAC.crypto.b64(credId), prfSalt: RAC.crypto.b64(prfSalt), salt: w.salt, iv: w.iv, ct: w.ct }));
+        return null;
+      }
+      async function unlockWithBio() {
+        requireCore();
+        const meta = readVaultMeta();
+        const tok = readUnlockToken(UNLOCK_BIO_KEY);
+        if (!bioTokenValido(tok, meta.vaultId)) throw unlockErr("otra", tok ? "Tu Face ID / huella era de otra cuenta; entra con tu PIN, frase o código." : "Face ID / huella no está activado.");
+        const a = await bioProvider.get({ publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          allowCredentials: [{ type: "public-key", id: RAC.crypto.unb64(tok.credId) }],
+          userVerification: "required", timeout: 60000,
+          extensions: { prf: { eval: { first: RAC.crypto.unb64(tok.prfSalt) } } }
+        } });
+        const first = prfFirst(a);
+        if (!first) throw new Error("Este dispositivo no devolvió la llave de Face ID / huella. Entra con tu PIN.");
+        const secret = RAC.crypto.b64(first);
+        const raw = await unwrapDekWithSecret(tok, secret, meta.vaultId, 1, "wrap-bio");
+        await openWithRawDek(meta, raw);
+        credCtxSet("bio", secret);
+      }
+      function bioErrMsg(e) {
+        if (e && e.name === "NotAllowedError") return "Se canceló Face ID / huella. Sigue con tu PIN.";
+        if (e && e.message && !(typeof DOMException !== "undefined" && e instanceof DOMException)) return e.message;
+        return "No se pudo usar Face ID / huella. Sigue con tu PIN.";
+      }
+
       async function createVault(pass, opts) {
         requireCore();
-        if (String(pass || "").length < 10) throw new Error("La frase debe tener al menos 10 caracteres.");
+        const hasPass = String(pass || "").length > 0;
+        if (hasPass && String(pass).length < 10) throw new Error("La frase debe tener al menos 10 caracteres.");
+        if (!hasPass && !(opts && opts.pin)) throw new Error("La frase debe tener al menos 10 caracteres.");
+        if (opts && opts.pin) { const bad = pinFormatoError(opts.pin); if (bad) throw new Error(bad); }
         const iter = (opts && opts.iter) || RAC.crypto.ITER;
         const vId = "v_" + randomId(12);
         const recRaw = randomId(24);
         const rawDek = crypto.getRandomValues(new Uint8Array(32));
-        let wrapPass, wrapRec, dek, encPx, encRx, encSig, encImgs, encEst, encRef, encAg, encTpl;
+        let wrapPass, wrapRec, dek, encPx, encRx, encSig, encImgs, encEst, encRef, encAg, encTpl, pinTok = null;
         try {
-          wrapPass = await wrapDekWithSecret(rawDek, pass, vId, iter);
+          wrapPass = hasPass ? await wrapDekWithSecret(rawDek, pass, vId, iter) : undefined;
           wrapRec = await wrapDekWithSecret(rawDek, recRaw, vId, iter);
+          if (opts && opts.pin) pinTok = await pinBuild(vId, rawDek, opts.pin, iter);
           dek = await importNonExtractableDek(rawDek);
           encPx = await encryptSection("pacientes", [], dek, vId);
           encRx = await encryptSection("recetas", { nextFolio: 1, items: [] }, dek, vId);
@@ -1346,6 +1676,7 @@
           safeSet(RK("referencias"), encRef);
           safeSet(RK("agenda"), encAg);
           safeSet(RK("plantillas"), encTpl);
+          if (pinTok) safeSet(RK(UNLOCK_PIN_KEY), JSON.stringify(pinTok));
         } catch (err) {
           snap.forEach(([k, v]) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} });
           throw err;
@@ -1361,6 +1692,7 @@
         stateAgenda = { items: [] };
         statePlantillas = { items: [] };
         activePxId = null;
+        if (opts && opts.pin) credCtxSet("pin", opts.pin); else credCtxSet("pass", pass);
         touchActivity();
         renderAll();
         return formatRecCode(recRaw);
@@ -1368,12 +1700,16 @@
 
       async function unlockVault(pass, useRecovery) {
         requireCore();
-        const rawMeta = localStorage.getItem(RK("boveda"));
-        if (!rawMeta) throw new Error("No existe bóveda creada.");
-        const meta = JSON.parse(rawMeta);
+        const meta = readVaultMeta();
         const secret = useRecovery ? normalizeRecCode(pass) : String(pass || "");
-        const wrapped = useRecovery ? meta.wrapRec : meta.wrapPass;
-        const rawDek = await unwrapDekWithSecret(wrapped, secret, meta.vaultId, meta.iter);
+        if (!useRecovery && !meta.wrapPass) throw new Error("Esta cuenta no tiene frase; entra con tu PIN o tu código.");
+        const rawDek = await unwrapDekWithSecret(useRecovery ? meta.wrapRec : meta.wrapPass, secret, meta.vaultId, meta.iter);
+        await openWithRawDek(meta, rawDek);
+        credCtxSet(useRecovery ? "rec" : "pass", secret);
+      }
+
+      /* v1.15 · abre la sesión con la DEK cruda (la importa no extraíble y la deja en ceros) */
+      async function openWithRawDek(meta, rawDek) {
         let dek;
         try {
           dek = await importNonExtractableDek(rawDek);
@@ -1407,28 +1743,31 @@
         renderAll();
       }
 
-      async function recoverWithCodeAndResetPass(code, newPass) {
+      /* v1.15 · con opts.pin pide PIN nuevo y la frase es opcional; sin opts.pin se conserva la regla anterior (frase de 10+). */
+      async function recoverWithCodeAndResetPass(code, newPass, opts) {
         requireCore();
-        if (String(newPass || "").length < 10) throw new Error("La nueva frase debe tener al menos 10 caracteres.");
-        const rawMeta = localStorage.getItem(RK("boveda"));
-        if (!rawMeta) throw new Error("No existe bóveda.");
-        const meta = JSON.parse(rawMeta);
+        const pin = opts && opts.pin ? String(opts.pin) : "";
+        const np = String(newPass || "");
+        if (pin) { const bad = pinFormatoError(pin); if (bad) throw new Error(bad); }
+        if ((np && np.length < 10) || (!np && !pin)) throw new Error("La nueva frase debe tener al menos 10 caracteres.");
+        const meta = readVaultMeta();
         const rawDek = await unwrapDekWithSecret(meta.wrapRec, normalizeRecCode(code), meta.vaultId, meta.iter);
-        let wrapPass, dek;
         try {
-          wrapPass = await wrapDekWithSecret(rawDek, newPass, meta.vaultId, meta.iter);
-          dek = await importNonExtractableDek(rawDek);
+          if (np) meta.wrapPass = await wrapDekWithSecret(rawDek, np, meta.vaultId, meta.iter);
+          const tok = pin ? await pinBuild(meta.vaultId, rawDek, pin, opts.iter) : null;
+          safeSet(RK("boveda"), JSON.stringify(meta));
+          if (tok) await pinCommit(tok);
+          await openWithRawDek(meta, rawDek);
         } finally {
           rawDek.fill(0);
         }
-        meta.wrapPass = wrapPass;
-        safeSet(RK("boveda"), JSON.stringify(meta));
-        vaultDek = dek;
-        vaultId = meta.vaultId;
-        await unlockVault(newPass, false);
+        credCtxSet("rec", normalizeRecCode(code));
       }
 
       function lockVault(reason) {
+        credCtxClear();
+        closePinSheet(true);
+        unlockFrase = false;
         vaultDek = null;
         vaultId = "";
         statePacientes = [];
@@ -1453,7 +1792,7 @@
 
       async function persistSection(section, data) {
         requireCore();
-        if (!vaultDek || !vaultId) throw new Error("Bóveda bloqueada.");
+        if (!vaultDek || !vaultId) throw new Error("Sesión cerrada.");
         const enc = await encryptSection(section, data, vaultDek, vaultId);
         safeSet(RK(section), enc);
       }
@@ -1464,15 +1803,15 @@
         if (document.hidden) bgHiddenTs = Date.now();
         else if (bgHiddenTs && Date.now() - bgHiddenTs >= BG_MS && vaultDek) {
           bgHiddenTs = null;
-          lockVault("Bloqueada tras 60 s en segundo plano");
-          showToast("Bóveda bloqueada por inactividad en segundo plano.");
+          lockVault("Sesión cerrada tras 60 s en segundo plano");
+          showToast("Sesión cerrada por inactividad en segundo plano.");
         } else bgHiddenTs = null;
       });
       setInterval(() => {
         inboxSweep();
         if (vaultDek && Date.now() - lastActivityTs >= IDLE_MS) {
-          lockVault("Bloqueada tras 5 min sin uso");
-          showToast("Bóveda bloqueada tras 5 min sin uso.");
+          lockVault("Sesión cerrada tras 5 min sin uso");
+          showToast("Sesión cerrada tras 5 min sin uso.");
         }
       }, 15000);
 
@@ -2275,6 +2614,8 @@
         $("vault-unlock-card").classList.toggle("hidden", !hasVault || unlocked);
         $("vault-open-dash").classList.toggle("hidden", !unlocked);
         $("hdr-lock-use").setAttribute("href", unlocked ? "#i-unlock" : "#i-lock");
+        renderUnlockMode();
+        renderPinUi();
 
         $("px-locked-notice").classList.toggle("hidden", unlocked);
         $("px-workspace").classList.toggle("hidden", !unlocked);
@@ -2284,11 +2625,11 @@
         $("hist-workspace").classList.toggle("hidden", !unlocked);
 
         const m = readMedico();
-        $("hdr-med-sub").textContent = m.nombre ? `${m.nombre}${m.cedula ? " · Céd. " + m.cedula : ""}` : "Offline · Bóveda cifrada · Sin IA";
+        $("hdr-med-sub").textContent = m.nombre ? `${m.nombre}${m.cedula ? " · Céd. " + m.cedula : ""}` : "Offline · Sesión cifrada · Sin IA";
 
         const actPx = unlocked ? statePacientes.find((p) => p.id === activePxId) || null : null;
         const chip = $("btn-hdr-px");
-        chip.textContent = actPx ? (actPx.identificacion.iniciales || actPx.nombres) : (unlocked ? "Sin paciente" : "Bloqueado");
+        chip.textContent = actPx ? (actPx.identificacion.iniciales || actPx.nombres) : (unlocked ? "Sin paciente" : "Sin sesión");
         chip.classList.toggle("has-px", !!actPx);
 
         if (unlocked) {
@@ -2316,32 +2657,125 @@
         renderInboxUi();
       }
 
+      /* v1.15 · Tarjeta «Iniciar sesión»: PIN primero; frase o código solo si se pide o si no hay PIN */
+      function renderUnlockMode() {
+        if (!$("unlock-pin-wrap")) return;
+        let meta = null;
+        try { const r = localStorage.getItem(RK("boveda")); meta = r ? JSON.parse(r) : null; } catch (_) { meta = null; }
+        if (!meta) return;
+        const tok = readUnlockToken(UNLOCK_PIN_KEY), est = pinEstado(tok, meta.vaultId), tienePass = !!meta.wrapPass;
+        const usarPin = est === "activo" && !unlockFrase;
+        $("unlock-pin-wrap").classList.toggle("hidden", !usarPin);
+        $("btn-unlock-usar-frase").classList.toggle("hidden", !usarPin);
+        $("unlock-frase-wrap").classList.toggle("hidden", usarPin);
+        $("btn-unlock-usar-pin").classList.toggle("hidden", est !== "activo");
+        $("unlock-pass-row").classList.toggle("hidden", !tienePass);
+        $("btn-vault-unlock").classList.toggle("hidden", !tienePass);
+        let msg = "";
+        if (est === "otra") msg = "Tu PIN era de otra cuenta; entra con tu frase o código.";
+        else if (est === "desactivado") msg = "Por seguridad, el PIN se desactivó tras 10 intentos fallidos. Entra con tu frase o tu código de recuperación.";
+        else if (est === "ninguno") msg = tienePass ? "Todavía no tienes PIN. Entra con tu frase y actívalo en un momento." : "Esta cuenta no tiene frase: entra con tu código de recuperación.";
+        else if (Number(tok.esperaHasta) > Date.now()) msg = "Espera " + etiquetaEspera(Math.ceil((tok.esperaHasta - Date.now()) / 1000)) + " antes de volver a intentar.";
+        const el = $("unlock-msg");
+        el.textContent = msg;
+        el.classList.toggle("hidden", !msg);
+        $("unlock-intro").textContent = usarPin
+          ? "Escribe tu PIN para abrir pacientes, firma y folios. La sesión se cierra sola tras 5 min sin uso o 60 s en segundo plano."
+          : "Entra con tu frase o tu código de recuperación. La sesión se cierra sola tras 5 min sin uso o 60 s en segundo plano.";
+        refreshBioUnlock(meta);
+      }
+      async function refreshBioUnlock(meta) {
+        const btn = $("btn-unlock-bio");
+        if (!btn) return;
+        const valido = bioTokenValido(readUnlockToken(UNLOCK_BIO_KEY), meta.vaultId);
+        const ok = valido && (await bioSupportCached());
+        btn.classList.toggle("hidden", !(ok && !vaultDek));
+      }
+      function renderPinUi() {
+        if (!$("pin-promo-card")) return;
+        let meta = null;
+        try { const r = localStorage.getItem(RK("boveda")); meta = r ? JSON.parse(r) : null; } catch (_) { meta = null; }
+        const unlocked = !!vaultDek && !!meta;
+        const est = meta ? pinEstado(readUnlockToken(UNLOCK_PIN_KEY), meta.vaultId) : "ninguno";
+        $("pin-promo-card").classList.toggle("hidden", !(unlocked && est !== "activo"));
+        $("btn-pin-change").textContent = est === "activo" ? "Cambiar PIN" : "Crear PIN";
+        if (unlocked) refreshBioSettings(meta);
+      }
+      async function refreshBioSettings(meta) {
+        const valido = bioTokenValido(readUnlockToken(UNLOCK_BIO_KEY), meta.vaultId);
+        const soporte = await bioSupportCached();
+        $("btn-bio-toggle").classList.toggle("hidden", !(soporte || valido));
+        $("btn-bio-toggle").textContent = valido ? "Desactivar Face ID / huella" : "Activar Face ID / huella";
+        $("btn-promo-bio").classList.toggle("hidden", !(soporte && !valido));
+      }
+      ["v-unlock-pin", "v-create-pin", "v-create-pin2", "pin-new", "pin-new2", "rec-new-pin"].forEach((id) => {
+        $(id).addEventListener("input", () => { const v = $(id).value.replace(/\D/g, "").slice(0, 6); if (v !== $(id).value) $(id).value = v; });
+      });
+
       $("btn-hdr-px").addEventListener("click", () => setTab(vaultDek ? "pacientes" : "inicio"));
       $("btn-go-receta").addEventListener("click", () => setTab("receta"));
       $("btn-go-pacientes").addEventListener("click", () => setTab("pacientes"));
-      $("btn-lock-now").addEventListener("click", () => { if (vaultDek) { lockVault("Bloqueada manualmente"); showToast("Bóveda bloqueada."); } else setTab("inicio"); });
-      $("btn-vault-lock-dash").addEventListener("click", () => { lockVault("Bloqueada manualmente"); showToast("Bóveda bloqueada."); });
+      $("btn-lock-now").addEventListener("click", () => { if (vaultDek) { lockVault("Sesión cerrada manualmente"); showToast("Sesión cerrada."); } else setTab("inicio"); });
+      $("btn-vault-lock-dash").addEventListener("click", () => { lockVault("Sesión cerrada manualmente"); showToast("Sesión cerrada."); });
 
+      $("btn-create-frase-toggle").addEventListener("click", () => $("create-frase-wrap").classList.toggle("hidden"));
       $("btn-vault-create").addEventListener("click", async () => {
+        const pin = $("v-create-pin").value, pin2 = $("v-create-pin2").value;
         const p1 = $("v-create-pass").value, p2 = $("v-create-pass2").value;
+        const bad = pinFormatoError(pin);
+        if (bad) { showToast(bad); return; }
+        if (pin !== pin2) { showToast("Los PIN no coinciden."); return; }
         if (p1 !== p2) { showToast("Las frases no coinciden."); return; }
         try {
-          const code = await createVault(p1);
-          $("v-create-pass").value = ""; $("v-create-pass2").value = "";
+          const code = await createVault(p1, { pin });
+          pedirPersistencia();
+          ["v-create-pin", "v-create-pin2", "v-create-pass", "v-create-pass2"].forEach((id) => { $(id).value = ""; });
           $("rec-code-display").textContent = code;
+          $("rec-confirm-4").value = "";
           $("rec-show-mode").classList.remove("hidden");
           $("rec-use-mode").classList.add("hidden");
           $("modal-recovery").classList.add("open");
-        } catch (e) { showToast(e.message || "Error al crear bóveda"); }
+        } catch (e) { showToast(e.message || "Error al crear la cuenta"); }
       });
+
+      $("btn-unlock-pin").addEventListener("click", async () => {
+        if (pinVerificando || $("btn-unlock-pin").disabled) return;
+        const pin = $("v-unlock-pin").value;
+        $("btn-unlock-pin").disabled = true;
+        try {
+          await unlockWithPin(pin);
+          $("v-unlock-pin").value = "";
+          unlockFrase = false;
+          showToast("Sesión iniciada.");
+        } catch (e) {
+          $("v-unlock-pin").value = "";
+          renderUnlockMode();
+          const msg = (e && e.message && !(typeof DOMException !== "undefined" && e instanceof DOMException)) ? e.message : "No se pudo iniciar sesión con el PIN.";
+          const el = $("unlock-msg"); el.textContent = msg; el.classList.remove("hidden");
+          showToast(msg);
+        } finally {
+          $("btn-unlock-pin").disabled = false;
+        }
+      });
+      $("v-unlock-pin").addEventListener("keydown", (ev) => { if (ev.key === "Enter") $("btn-unlock-pin").click(); });
+      $("btn-unlock-bio").addEventListener("click", async () => {
+        try {
+          await unlockWithBio();
+          unlockFrase = false;
+          showToast("Sesión iniciada.");
+        } catch (e) { showToast(bioErrMsg(e)); }
+      });
+      $("btn-unlock-usar-frase").addEventListener("click", () => { unlockFrase = true; renderUnlockMode(); });
+      $("btn-unlock-usar-pin").addEventListener("click", () => { unlockFrase = false; renderUnlockMode(); });
 
       $("btn-vault-unlock").addEventListener("click", async () => {
         const p = $("v-unlock-pass").value;
         try {
           await unlockVault(p, false);
           $("v-unlock-pass").value = "";
-          showToast("Bóveda abierta.");
-        } catch (_) { showToast("Frase incorrecta o error al abrir bóveda."); }
+          unlockFrase = false;
+          showToast("Sesión iniciada.");
+        } catch (e) { showToast(e && /no tiene frase/.test(e.message || "") ? e.message : "Frase incorrecta o error al iniciar sesión."); }
       });
 
       $("btn-vault-open-rec").addEventListener("click", () => {
@@ -2349,15 +2783,124 @@
         $("rec-use-mode").classList.remove("hidden");
         $("modal-recovery").classList.add("open");
       });
-      $("btn-rec-close").addEventListener("click", () => $("modal-recovery").classList.remove("open"));
-      $("btn-rec-ack").addEventListener("click", () => $("modal-recovery").classList.remove("open"));
+      function recTryClose() {
+        const showing = !$("rec-show-mode").classList.contains("hidden");
+        if (showing) {
+          if (!recLast4Ok($("rec-code-display").textContent, $("rec-confirm-4").value)) { showToast("Escribe los últimos 4 caracteres del código para confirmar que lo anotaste."); return; }
+          $("rec-code-display").textContent = "";
+          $("rec-confirm-4").value = "";
+        }
+        $("modal-recovery").classList.remove("open");
+      }
+      $("btn-rec-close").addEventListener("click", recTryClose);
+      $("btn-rec-ack").addEventListener("click", recTryClose);
       $("btn-rec-recover").addEventListener("click", async () => {
+        const pin = $("rec-new-pin").value;
+        const bad = pinFormatoError(pin);
+        if (bad) { showToast(bad); return; }
         try {
-          await recoverWithCodeAndResetPass($("rec-code-input").value, $("rec-new-pass").value);
-          $("rec-code-input").value = ""; $("rec-new-pass").value = "";
+          await recoverWithCodeAndResetPass($("rec-code-input").value, $("rec-new-pass").value, { pin });
+          pedirPersistencia();
+          $("rec-code-input").value = ""; $("rec-new-pass").value = ""; $("rec-new-pin").value = "";
           $("modal-recovery").classList.remove("open");
-          showToast("Bóveda recuperada y nueva frase guardada.");
-        } catch (_) { showToast("Código inválido o frase muy corta (mín. 10 chars)."); }
+          unlockFrase = false;
+          showToast("Cuenta recuperada y PIN nuevo guardado.");
+        } catch (e) { showToast(e && /frase/.test(e.message || "") ? e.message : "Código de recuperación inválido."); }
+      });
+
+      /* v1.15 · Hoja de PIN / Face ID: crear o cambiar PIN y activar o quitar Face ID / huella */
+      let pinSheetMode = "pin";
+      function openPinSheet(mode) {
+        pinSheetMode = mode;
+        let est = "ninguno";
+        try { est = pinEstado(readUnlockToken(UNLOCK_PIN_KEY), readVaultMeta().vaultId); } catch (_) {}
+        $("pin-modal-title").textContent = mode === "bio" ? "Activar Face ID / huella" : (est === "activo" ? "Cambiar PIN" : "Activa tu PIN");
+        $("pin-modal-txt").textContent = mode === "bio"
+          ? "Se usa el Face ID o la huella de este teléfono para iniciar sesión. Tu PIN seguirá funcionando."
+          : "Elige un PIN de 6 dígitos. Solo funciona en este teléfono; con tu código de recuperación siempre podrás volver a entrar.";
+        $("btn-pin-ok").textContent = mode === "bio" ? "Activar" : "Guardar PIN";
+        // Con PIN activo, «Cambiar PIN» siempre pide el PIN actual; para el primer PIN o Face ID se puede reutilizar la credencial reciente.
+        pinSheetUseCtx = !!credCtx && !(mode === "pin" && est === "activo");
+        bioPendiente = null;
+        $("btn-pin-ok").classList.remove("hidden"); $("btn-bio-confirm").classList.add("hidden");
+        $("pin-auth-wrap").classList.toggle("hidden", pinSheetUseCtx);
+        $("pin-new-wrap").classList.toggle("hidden", mode === "bio");
+        ["pin-auth", "pin-new", "pin-new2"].forEach((id) => { $(id).value = ""; });
+        $("modal-pin").classList.add("open");
+      }
+      function closePinSheet(limpiarCtx) {
+        $("modal-pin").classList.remove("open");
+        ["pin-auth", "pin-new", "pin-new2"].forEach((id) => { $(id).value = ""; });
+        bioPendiente = null;
+        $("btn-pin-ok").classList.remove("hidden"); $("btn-bio-confirm").classList.add("hidden");
+        if (limpiarCtx) credCtxClear();
+      }
+      $("btn-promo-pin").addEventListener("click", () => openPinSheet("pin"));
+      $("btn-pin-change").addEventListener("click", () => openPinSheet("pin"));
+      $("btn-promo-bio").addEventListener("click", () => openPinSheet("bio"));
+      $("btn-bio-toggle").addEventListener("click", () => {
+        let valido = false;
+        try { valido = bioTokenValido(readUnlockToken(UNLOCK_BIO_KEY), readVaultMeta().vaultId); } catch (_) {}
+        if (valido) { localStorage.removeItem(RK(UNLOCK_BIO_KEY)); showToast("Face ID / huella desactivado."); renderAll(); }
+        else openPinSheet("bio");
+      });
+      $("btn-pin-close").addEventListener("click", () => closePinSheet(true));
+      $("btn-pin-ok").addEventListener("click", async () => {
+        if (pinSheetBusy || pinVerificando) return;
+        pinSheetBusy = true; $("btn-pin-ok").disabled = true;
+        let raw = null;
+        try {
+          const meta = readVaultMeta();
+          let p1 = "";
+          if (pinSheetMode === "pin") {
+            p1 = $("pin-new").value;
+            const bad = pinFormatoError(p1);
+            if (bad) { showToast(bad); return; }
+            if (p1 !== $("pin-new2").value) { showToast("Los PIN no coinciden."); return; }
+          }
+          raw = await currentRawDek(meta, pinSheetUseCtx && credCtx ? "" : $("pin-auth").value);
+          if (pinSheetMode === "pin") {
+            const ctxPin = !!credCtx && credCtx.kind === "pin";
+            await enablePin(meta, raw, p1);
+            if (ctxPin) credCtxSet("pin", p1);
+            pedirPersistencia();
+            showToast("PIN guardado.");
+          } else {
+            const r = await enableBio(meta, raw);
+            if (r && r.pendiente) {
+              bioPendiente = r.pendiente;
+              $("btn-pin-ok").classList.add("hidden"); $("btn-bio-confirm").classList.remove("hidden");
+              $("pin-modal-txt").textContent = "Listo. Toca «Confirmar Face ID / huella» para terminar.";
+              return;
+            }
+            showToast("Face ID / huella activado.");
+          }
+          closePinSheet(false);
+          renderAll();
+        } catch (e) {
+          showToast(pinSheetMode === "bio" ? bioErrMsg(e) : ((e && e.message && !(typeof DOMException !== "undefined" && e instanceof DOMException)) ? e.message : "No se pudo guardar el PIN."));
+        } finally {
+          if (raw) raw.fill(0);
+          pinSheetBusy = false; $("btn-pin-ok").disabled = false;
+        }
+      });
+      $("btn-bio-confirm").addEventListener("click", async () => {
+        if (pinSheetBusy || !bioPendiente) return;
+        pinSheetBusy = true; $("btn-bio-confirm").disabled = true;
+        let raw = null;
+        try {
+          const meta = readVaultMeta();
+          raw = await currentRawDek(meta, pinSheetUseCtx && credCtx ? "" : $("pin-auth").value);
+          await enableBio(meta, raw, bioPendiente);
+          showToast("Face ID / huella activado.");
+          closePinSheet(false);
+          renderAll();
+        } catch (e) {
+          showToast(bioErrMsg(e));
+        } finally {
+          if (raw) raw.fill(0);
+          pinSheetBusy = false; $("btn-bio-confirm").disabled = false;
+        }
       });
 
       /* Pacientes UI */
@@ -2441,7 +2984,7 @@
         const filtered = statePacientes.filter((p) => !q || (p.nombres + " " + p.apellidos).toLowerCase().includes(q));
         $("px-count-badge").textContent = String(statePacientes.length);
         const host = $("px-list");
-        host.innerHTML = filtered.length ? "" : '<p class="muted">Sin pacientes registrados en la bóveda.</p>';
+        host.innerHTML = filtered.length ? "" : '<p class="muted">Sin pacientes registrados en tu cuenta.</p>';
         filtered.forEach((p) => {
           const el = document.createElement("div");
           el.className = "list-item" + (p.id === activePxId ? " active" : "");
@@ -2461,7 +3004,7 @@
           el.querySelector(".js-px-ref").onclick = () => { activePxId = p.id; openReferencia(null); };
           el.querySelector(".js-px-cita").onclick = () => { activePxId = p.id; openCitaForm(null, p.id); };
           el.querySelector(".js-px-del").onclick = async () => {
-            const ok = await appConfirm("Eliminar paciente", `¿Borrar a ${p.nombres} ${p.apellidos} de la bóveda? (Las recetas ya emitidas conservan su copia.)`);
+            const ok = await appConfirm("Eliminar paciente", `¿Borrar a ${p.nombres} ${p.apellidos} de tu cuenta? (Las recetas ya emitidas conservan su copia.)`);
             if (!ok) return;
             const nextList = statePacientes.filter((x) => x.id !== p.id);
             await persistSection("pacientes", nextList);
@@ -2815,7 +3358,7 @@
         return { items };
       }
       async function savePlantilla(nombre, items, extra) {
-        if (!vaultDek) throw new Error("Abre tu bóveda primero.");
+        if (!vaultDek) throw new Error("Inicia sesión primero.");
         const nom = tplClip(nombre, 80).trim();
         if (!nom) throw new Error("Escribe un nombre para la plantilla.");
         const its = (items || []).filter((it) => it && it.frac !== "I").slice(0, 20).map((it) => ({
@@ -2946,7 +3489,7 @@
         ev.red.forEach((x) => { h += `<div class="alert danger">${esc(x)}</div>`; });
         ev.yellow.forEach((x) => { h += `<div class="alert warn">${esc(x)}</div>`; });
         if (t.indic) h += `<div><span class="mini-label">Indicaciones</span><div class="muted" style="white-space:pre-line">${esc(t.indic)}</div></div>`;
-        h += `<p class="muted" style="font-size:12px;margin:0">${propia ? "Plantilla propia cifrada en tu bóveda." : "Fuente: " + esc(t.fuente) + "."} Se carga editable; tú decides la dosis final.</p>`;
+        h += `<p class="muted" style="font-size:12px;margin:0">${propia ? "Plantilla propia cifrada en tu cuenta." : "Fuente: " + esc(t.fuente) + "."} Se carga editable; tú decides la dosis final.</p>`;
         $("tpl-body").innerHTML = h;
         const hay = rxDraftItems.length > 0;
         $("btn-tpl-use").textContent = hay ? "Reemplazar receta actual" : "Usar plantilla";
@@ -3286,7 +3829,7 @@
       }
 
       async function handleEmit(usePrintFallback) {
-        if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+        if (!vaultDek) { showToast("Inicia sesión primero."); return; }
         const px = statePacientes.find((p) => p.id === activePxId);
         if (!px) { showToast("Selecciona un paciente primero."); return; }
         const m = readMedico();
@@ -3439,7 +3982,7 @@
         sel.value = statePacientes.some((p) => p.id === preferId) ? preferId : (statePacientes[0] ? statePacientes[0].id : "");
       }
       function docUiReady() {
-        if (!vaultDek) { showToast("Abre tu bóveda primero."); setTab("inicio"); return false; }
+        if (!vaultDek) { showToast("Inicia sesión primero."); setTab("inicio"); return false; }
         if (!statePacientes.length) { showToast("Registra un paciente en la pestaña Pacientes primero."); setTab("pacientes"); return false; }
         return true;
       }
@@ -3508,7 +4051,7 @@
         renderEstSelected();
       });
       $("btn-est-emit").addEventListener("click", async () => {
-        if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+        if (!vaultDek) { showToast("Inicia sesión primero."); return; }
         const px = statePacientes.find((p) => p.id === $("est-px").value);
         const m = readMedico();
         const missing = validateEstudio({ pacienteNombre: px ? (px.nombres + " " + px.apellidos).trim() : "", diagnostico: $("est-diag").value.trim(), estudios: estDraft }, m);
@@ -3560,7 +4103,7 @@
         showToast(`Medicamentos de ${r.folio} copiados.`);
       });
       $("btn-ref-emit").addEventListener("click", async () => {
-        if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+        if (!vaultDek) { showToast("Inicia sesión primero."); return; }
         const px = statePacientes.find((p) => p.id === $("ref-px").value);
         const m = readMedico();
         const v = (id) => $(id).value.trim();
@@ -3671,7 +4214,7 @@
       }
 
       $("btn-sig-save").addEventListener("click", async () => {
-        if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+        if (!vaultDek) { showToast("Inicia sesión primero."); return; }
         if (!hasStroke) { showToast("Dibuja tu firma primero."); return; }
         try {
           const url = exportSignatureDataUrl(sigCanvas);
@@ -3767,7 +4310,7 @@
           const file = e.target.files && e.target.files[0];
           e.target.value = "";
           if (!file) return;
-          if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+          if (!vaultDek) { showToast("Inicia sesión primero."); return; }
           try {
             const c = await loadImageFileToCanvas(file);
             let url;
@@ -3780,12 +4323,12 @@
           } catch (err) { showToast(err.message || "No se pudo procesar la imagen."); }
         });
         $("btn-img-" + kind + "-del").addEventListener("click", async () => {
-          if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+          if (!vaultDek) { showToast("Inicia sesión primero."); return; }
           const next = Object.assign({}, stateImgs, { [kind]: null });
           await persistSection("imgs", next);
           stateImgs = next;
           renderAll();
-          showToast("Imagen retirada de la bóveda.");
+          showToast("Imagen retirada de tu cuenta.");
         });
       });
 
@@ -3796,7 +4339,7 @@
         const kv = {};
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && k.startsWith(R_PREFIX) && !RAC.keys.isSecret(k)) kv[k] = localStorage.getItem(k);
+          if (k && k.startsWith(R_PREFIX) && !RAC.keys.isSecret(k) && !esUnlockKey(k)) kv[k] = localStorage.getItem(k);
         }
         return RAC.backup.seal("a-v2", { app: "receta", version: VERSION, ts: new Date().toISOString(), data: kv }, pass);
       }
@@ -3807,7 +4350,7 @@
         if (!dec || dec.app !== "receta" || !dec.data || typeof dec.data !== "object") {
           throw new Error("Respaldo incompatible: no pertenece al Recetario.");
         }
-        const entries = Object.entries(dec.data).filter(([k]) => k.startsWith(R_PREFIX) && !RAC.keys.isSecret(k));
+        const entries = Object.entries(dec.data).filter(([k]) => k.startsWith(R_PREFIX) && !RAC.keys.isSecret(k) && !esUnlockKey(k));
         const prev = entries.map(([k]) => [k, localStorage.getItem(k)]);
         try {
           entries.forEach(([k, v]) => safeSet(k, v));
@@ -3837,8 +4380,8 @@
         try {
           const env = JSON.parse(await file.text());
           await importRecetaBackup(env, $("bk-pass").value);
-          lockVault("Respaldo restaurado: abre con tu frase");
-          showToast("Respaldo restaurado. Abre tu bóveda con tu frase.");
+          lockVault("Respaldo restaurado: inicia sesión");
+          showToast("Respaldo restaurado. Inicia sesión con tu PIN, frase o código.");
         } catch (e) { showToast(e.message || "No se pudo restaurar respaldo."); }
       });
 
@@ -3906,7 +4449,7 @@
       }
       function validateCita(c) {
         const falta = [];
-        if (!c.pacienteId && !c.pacienteNombre) falta.push("paciente (de la bóveda o nombre libre)");
+        if (!c.pacienteId && !c.pacienteNombre) falta.push("paciente (de tu cuenta o nombre libre)");
         if (!isFechaOk(c.fecha)) falta.push("fecha válida");
         if (!isHoraOk(c.hora)) falta.push("hora válida");
         return falta;
@@ -4056,7 +4599,7 @@
       }
 
       function openAgenda() {
-        if (!vaultDek) { showToast("Abre tu bóveda primero."); setTab("inicio"); return; }
+        if (!vaultDek) { showToast("Inicia sesión primero."); setTab("inicio"); return; }
         agDate = fechaLocalStr();
         renderAgendaModal();
         $("modal-agenda").classList.add("open");
@@ -4084,7 +4627,7 @@
           <div class="tabular">${esc(c.hora)} – ${esc(horaFinTxt(c))} (${c.duracion} min) · ${esc(tipoLabel(c.tipo))}</div>
           ${c.motivo ? `<div>${esc(c.motivo)}</div>` : ""}
           ${c.nota ? `<div class="muted">Nota privada: ${esc(c.nota)}</div>` : ""}
-          ${c.pacienteId && statePacientes.some((p) => p.id === c.pacienteId) ? "" : '<div class="muted">Paciente fuera de la bóveda (nombre libre).</div>'}`;
+          ${c.pacienteId && statePacientes.some((p) => p.id === c.pacienteId) ? "" : '<div class="muted">Paciente fuera de tu cuenta (nombre libre).</div>'}`;
         const host = $("ca-states");
         host.innerHTML = "";
         CITA_ESTADOS.filter((x) => x[0] !== c.estado).forEach(([v]) => {
@@ -4110,7 +4653,7 @@
         const c = citaSel();
         if (!c) return;
         const px = c.pacienteId ? statePacientes.find((p) => p.id === c.pacienteId) : null;
-        if (!px) { showToast("Esta cita no está ligada a un paciente de la bóveda. Regístralo en Pacientes."); return; }
+        if (!px) { showToast("Esta cita no está ligada a un paciente de tu cuenta. Regístralo en Pacientes."); return; }
         activePxId = px.id;
         $("modal-cita-acc").classList.remove("open");
         $("modal-agenda").classList.remove("open");
@@ -4157,7 +4700,7 @@
         return minToHora(m);
       }
       function openCitaForm(c, pxId) {
-        if (!vaultDek) { showToast("Abre tu bóveda primero."); setTab("inicio"); return; }
+        if (!vaultDek) { showToast("Inicia sesión primero."); setTab("inicio"); return; }
         ctEditId = c ? c.id : null;
         const sel = $("ct-px");
         fillPxSelect(sel, c && c.pacienteId ? c.pacienteId : (pxId || activePxId));
@@ -4207,7 +4750,7 @@
       $("btn-ct-close").addEventListener("click", () => $("modal-cita").classList.remove("open"));
       $("btn-ct-cancel").addEventListener("click", () => $("modal-cita").classList.remove("open"));
       $("btn-ct-save").addEventListener("click", async () => {
-        if (!vaultDek) { showToast("Abre tu bóveda primero."); return; }
+        if (!vaultDek) { showToast("Inicia sesión primero."); return; }
         try {
           const c = normalizeCita(ctReadForm());
           const falta = validateCita(c);
@@ -4533,7 +5076,7 @@
       }
 
       function importBorrador(b, sel) {
-        if (!vaultDek) { showToast("Abre tu bóveda para revisarla."); return false; }
+        if (!vaultDek) { showToast("Inicia sesión para revisarla."); return false; }
         const nuevo = sel === "__nuevo__";
         if (!nuevo && !statePacientes.some((p) => p.id === sel)) { showToast("Elige o crea al paciente antes de importar."); return false; }
         const plan = prepararImportacion(b);
@@ -4587,14 +5130,14 @@
         const sel = $("imp-px");
         sel.innerHTML = "";
         const opt = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); };
-        opt("", "Elegir paciente de la bóveda…");
+        opt("", "Elegir paciente de tu cuenta…");
         statePacientes.forEach((p) => opt(p.id, (p.nombres + " " + p.apellidos).trim()));
         opt("__nuevo__", "Crear paciente nuevo con estos datos");
         sel.value = mt.tipo === "unico" ? mt.lista[0].id : (mt.tipo === "ninguno" ? "__nuevo__" : "");
         $("imp-match").innerHTML = mt.tipo === "unico"
           ? `<div class="alert ok">Coincide por nombre con <strong>${esc((mt.lista[0].nombres + " " + mt.lista[0].apellidos).trim())}</strong>. Confirma que es la misma persona o elige otro paciente.</div>`
           : mt.tipo === "varios"
-            ? `<div class="alert warn">Hay ${mt.lista.length} pacientes con ese nombre en la bóveda: elige el correcto.</div>`
+            ? `<div class="alert warn">Hay ${mt.lista.length} pacientes con ese nombre en tu cuenta: elige el correcto.</div>`
             : `<div class="alert warn">No hay un paciente con ese nombre. Puedes elegir uno o crear uno nuevo: se abre el formulario y tú lo guardas.</div>`;
         const host = $("imp-items");
         host.innerHTML = "";
@@ -4622,7 +5165,7 @@
       }
 
       function openImportSheet() {
-        if (!vaultDek) { showToast("Abre tu bóveda para revisarla."); return; }
+        if (!vaultDek) { showToast("Inicia sesión para revisarla."); return; }
         const rd = readInbox();
         if (!rd.ok) { showToast(rd.vacio ? "No hay receta pendiente." : "El borrador no es válido y se borró: " + rd.motivo); renderInboxUi(); return; }
         impBorrador = rd.b;
@@ -4654,7 +5197,7 @@
           } else if (!rd.vacio) showToast("El borrador de receta no es válido y se borró: " + rd.motivo);
         }
         const nombre = rd.ok ? BORR_APPS[rd.b.origen.app] : "";
-        const aviso = rd.ok && !unlocked ? `<div class="alert warn"><strong>Hay una receta de ${esc(nombre)} esperando.</strong> Abre tu bóveda para revisarla.</div>` : "";
+        const aviso = rd.ok && !unlocked ? `<div class="alert warn"><strong>Hay una receta de ${esc(nombre)} esperando.</strong> Inicia sesión para revisarla.</div>` : "";
         $("inbox-aviso-unlock").innerHTML = aviso;
         $("inbox-aviso-rx").innerHTML = aviso;
         const open = $("inbox-aviso-open");
@@ -4733,7 +5276,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 87 Pruebas determinísticas */
+      /* --------------------------------------------------- 93 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -4823,7 +5366,7 @@
           } finally { RAC = sv; }
         });
 
-        await ta("25. Bóveda AES-GCM: crear con frase >=10 chars, código de 24 chars, cerrar y abrir sin nombres/imagen en claro", async () => {
+        await ta("25. Cuenta AES-GCM: crear con frase >=10 chars, código de 24 chars, cerrar y abrir sin nombres/imagen en claro", async () => {
           const snapKeys = vaultKeyList().map((k) => [k, localStorage.getItem(k)]);
           const svDek = vaultDek, svId = vaultId, svPx = statePacientes, svRx = stateRecetas, svEst = stateEstudios, svRef = stateRefs, svSig = stateFirma, svImgs = stateImgs, svAct = activePxId;
           try {
@@ -5293,7 +5836,7 @@
             plan.listos.length === 1 && plan.noImportados.length === 1 && plan.listos[0].item.catId === "amoxicilina";
         });
 
-        t("63. Alertas con la unión de datos bóveda + borrador: alergias, embarazo, lactancia, hepatopatía y TFG menor; aviso de diferencias", () => {
+        t("63. Alertas con la unión de datos de la cuenta + borrador: alergias, embarazo, lactancia, hepatopatía y TFG menor; aviso de diferencias", () => {
           const sv = rxImportCtx;
           try {
             const px = normalizePaciente({ nombres: "A", apellidos: "B", tfg: 90 });
@@ -5452,7 +5995,7 @@
           await deletePlantilla(p.id);
           return sinPx && vacia && !claro && limpia && ok1 && ok2 && statePlantillas.items.length === 0 && vaultKeyList().includes(RK("plantillas")) && !RAC.keys.isSecret(RK("plantillas"));
         }));
-        await ta("73. Respaldo a-v2 incluye ra_v1_receta_plantillas y la restaura; una bóveda anterior a v1.6 (sin la clave) abre con lista vacía (v1.6)", () => scratch("frase-bk-tpl-10", async () => {
+        await ta("73. Respaldo a-v2 incluye ra_v1_receta_plantillas y la restaura; una cuenta anterior a v1.6 (sin la clave) abre con lista vacía (v1.6)", () => scratch("frase-bk-tpl-10", async () => {
           await savePlantilla("TPL_BK", [{ catId: "losartan", gen: "Losartán", pres: "tabletas 50 mg", via: "oral", dosis: "1 tableta", freqH: 24, dias: 30, cant: 30 }], {});
           const env = await exportRecetaBackup("clave-bk-tpl-8");
           const opened = await RAC.backup.open("a-v2", env, "clave-bk-tpl-8");
@@ -5597,10 +6140,145 @@
             ped.unidad === "mL" && rec.items[0].cantUnidad === "mL" && rec.items[1].cantUnidad === "tabletas";
         });
 
+        /* v1.15 · cuenta temporal con PIN (iter bajo, vaultId aleatorio): restaura claves, memoria y borra solo su llave de prueba en IndexedDB */
+        const scratchPin = async (fn) => {
+          const keys = vaultKeyList().concat(RECETA_UNLOCK_KEYS);
+          const snapKeys = keys.map((k) => [k, localStorage.getItem(k)]);
+          const sv = { dek: vaultDek, id: vaultId, px: statePacientes, rx: stateRecetas, est: stateEstudios, ref: stateRefs, ag: stateAgenda, tp: statePlantillas, sig: stateFirma, imgs: stateImgs, act: activePxId };
+          const svBio = bioProvider;
+          let tmpId = "", k0 = "";
+          try {
+            const code = await createVault("", { iter: 1000, pin: "482913" });
+            tmpId = vaultId; k0 = (readUnlockToken(UNLOCK_PIN_KEY) || {}).keyId || "";
+            return await fn(code);
+          } finally {
+            bioProvider = svBio;
+            credCtxClear();
+            const kAct = (readUnlockToken(UNLOCK_PIN_KEY) || {}).keyId;
+            for (const id of [tmpId, k0, kAct]) { if (id) { try { await idbDel(id); } catch (_) {} } }
+            snapKeys.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
+            vaultDek = sv.dek; vaultId = sv.id; statePacientes = sv.px; stateRecetas = sv.rx; stateEstudios = sv.est; stateRefs = sv.ref; stateAgenda = sv.ag; statePlantillas = sv.tp; stateFirma = sv.sig; stateImgs = sv.imgs; activePxId = sv.act;
+          }
+        };
+        const tokPin = () => readUnlockToken(UNLOCK_PIN_KEY);
+
+        await ta("88. PIN: el correcto abre la sesión, el incorrecto se rechaza y suma fallos, el mal formado no cuenta y el éxito reinicia los fallos (v1.15)", () => scratchPin(async () => {
+          const meta = readVaultMeta(), t0 = tokPin();
+          const activo = pinEstado(t0, meta.vaultId) === "activo" && !meta.wrapPass && !JSON.stringify(t0).includes("482913");
+          openPinSheet("pin"); const pideAuth = !$("pin-auth-wrap").classList.contains("hidden"); closePinSheet(false);
+          openPinSheet("bio"); const bioReusa = $("pin-auth-wrap").classList.contains("hidden"); closePinSheet(false);
+          lockVault("t88");
+          let malo = false; try { await unlockWithPin("111111"); } catch (_) { malo = true; }
+          const f1 = tokPin().fallos;
+          let fmt = false; try { await unlockWithPin("12ab"); } catch (e) { fmt = e.code === "formato"; }
+          const f2 = tokPin().fallos, cerrado = vaultDek === null;
+          const par = await Promise.allSettled([unlockWithPin("111111"), unlockWithPin("222222")]);
+          const codes = par.map((r) => (r.status === "rejected" ? r.reason.code : "ok")).sort().join();
+          const paralelo = codes === "incorrecto,ocupado" && tokPin().fallos === f2 + 1 && !pinVerificando;
+          await unlockWithPin("482913");
+          return activo && pideAuth && bioReusa && malo && f1 === 1 && fmt && f2 === 1 && cerrado && paralelo && vaultDek !== null && tokPin().fallos === 0;
+        }));
+
+        await ta("89. PIN: espera creciente (5 -> 30 s, 6 -> 60 s, 7 -> 5 min, 8-9 -> 15 min) y desactivación al 10.º fallo; después solo frase o código (v1.15)", () => scratchPin(async () => {
+          const pureEsp = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(pinEsperaMs).join() === "0,0,0,0,30000,60000,300000,900000,900000";
+          let tk = { v: 1, vaultId: "v_x", fallos: 0, esperaHasta: 0, ct: "a", salt: "b", iv: "c" };
+          for (let i = 0; i < 4; i++) tk = pinTrasFallo(tk, 1000);
+          const p4 = tk.fallos === 4 && tk.esperaHasta === 1000;
+          tk = pinTrasFallo(tk, 1000);
+          const p5 = tk.fallos === 5 && tk.esperaHasta === 31000;
+          const d = pinTrasFallo(Object.assign({}, tk, { fallos: 9 }), 1000);
+          const pDes = d.desactivado === true && !d.ct && pinEstado(d, "v_x") === "desactivado";
+          lockVault("t89");
+          for (let i = 0; i < 5; i++) { try { await unlockWithPin("111111"); } catch (_) {} }
+          const t5 = tokPin(), espera = t5.fallos === 5 && t5.esperaHasta > Date.now();
+          let bloqueado = false; try { await unlockWithPin("482913"); } catch (e) { bloqueado = e.code === "espera"; }
+          for (let i = 0; i < 5; i++) {
+            const x = tokPin(); x.esperaHasta = 0; localStorage.setItem(RK(UNLOCK_PIN_KEY), JSON.stringify(x));
+            try { await unlockWithPin("111111"); } catch (_) {}
+          }
+          const fin = tokPin(), apagado = fin.desactivado === true && !fin.ct;
+          let rechazo = false; try { await unlockWithPin("482913"); } catch (e) { rechazo = e.code === "desactivado"; }
+          return pureEsp && p4 && p5 && pDes && espera && bloqueado && apagado && rechazo && vaultDek === null;
+        }));
+
+        await ta("90. Face ID / huella: con un proveedor PRF falso abre la sesión; con otro PRF falla; la credencial no lleva el nombre del médico (v1.15)", () => scratchPin(async () => {
+          let optsCreate = null;
+          const mk = (label) => ({
+            create: async (o) => { optsCreate = o; return { rawId: new Uint8Array([9, 8, 7, 6]).buffer, getClientExtensionResults: () => ({ prf: { enabled: true } }) }; },
+            get: async (o) => {
+              const salt = new Uint8Array(o.publicKey.extensions.prf.eval.first), lab = new TextEncoder().encode(label);
+              const buf = new Uint8Array(lab.length + salt.length); buf.set(lab, 0); buf.set(salt, lab.length);
+              const first = await crypto.subtle.digest("SHA-256", buf);
+              return { getClientExtensionResults: () => ({ prf: { results: { first } } }) };
+            }
+          });
+          const meta = readVaultMeta();
+          bioProvider = mk("A");
+          let gets = 0; const g0 = bioProvider.get; bioProvider.get = async (o) => { gets++; return g0(o); };
+          const raw = await currentRawDek(meta, "");
+          const r1 = await enableBio(meta, raw);
+          const sinGet = !!(r1 && r1.pendiente) && gets === 0 && !readUnlockToken(UNLOCK_BIO_KEY);
+          await enableBio(meta, raw, r1.pendiente); raw.fill(0);
+          const o = optsCreate.publicKey, tok = readUnlockToken(UNLOCK_BIO_KEY);
+          const cred = sinGet && gets === 1 && bioTokenValido(tok, meta.vaultId) && o.rp.name === "Recetario" && o.user.name === "recetario" && o.user.displayName === "Recetario" &&
+            o.authenticatorSelection.userVerification === "required" && o.authenticatorSelection.authenticatorAttachment === "platform" && o.pubKeyCredParams.some((p) => p.alg === -7);
+          lockVault("t90");
+          await unlockWithBio();
+          const abre = vaultDek !== null;
+          lockVault("t90b");
+          bioProvider = mk("B");
+          let rechaza = false; try { await unlockWithBio(); } catch (_) { rechaza = true; }
+          return cred && abre && rechaza && vaultDek === null;
+        }));
+
+        await ta("91. Un registro de PIN o de Face ID de otra cuenta (otro vaultId) se ignora con aviso y el código sigue abriendo (v1.15)", () => scratchPin(async (code) => {
+          const meta = readVaultMeta(), otra = Object.assign({}, tokPin(), { vaultId: "v_OTRA" });
+          localStorage.setItem(RK(UNLOCK_PIN_KEY), JSON.stringify(otra));
+          openPinSheet("pin"); $("pin-new").value = "123456";
+          lockVault("t91");
+          const hojaCerrada = !$("modal-pin").classList.contains("open") && $("pin-new").value === "" && credCtx === null;
+          let cod = "", msg = "";
+          try { await unlockWithPin("482913"); } catch (e) { cod = e.code; msg = e.message; }
+          const ign = pinEstado(otra, meta.vaultId) === "otra" && cod === "otra" && /otra cuenta/.test(msg) && vaultDek === null;
+          const bio = { v: 1, vaultId: "v_OTRA", credId: "a", prfSalt: "b", salt: "c", iv: "d", ct: "e" };
+          const bioIgn = !bioTokenValido(bio, meta.vaultId) && bioTokenValido(Object.assign({}, bio, { vaultId: meta.vaultId }), meta.vaultId);
+          await unlockVault(code, true);
+          return ign && bioIgn && hojaCerrada && vaultDek !== null && credCtx === null;
+        }));
+
+        await ta("92. El respaldo a-v2 no exporta ni importa las claves *_unlock_* (PIN y Face ID), aunque existan en el teléfono (v1.15)", () => scratchPin(async () => {
+          const meta = readVaultMeta();
+          localStorage.setItem(RK(UNLOCK_BIO_KEY), JSON.stringify({ v: 1, vaultId: meta.vaultId, credId: "x", prfSalt: "y", salt: "z", iv: "w", ct: "BIOCT" }));
+          const pinAntes = localStorage.getItem(RK(UNLOCK_PIN_KEY));
+          const env = await exportRecetaBackup("clave-bk-unl-8");
+          const opened = await RAC.backup.open("a-v2", env, "clave-bk-unl-8");
+          const ks = Object.keys(opened.data);
+          const sinTok = ks.length > 0 && ks.every((k) => k.indexOf("_unlock_") === -1) && JSON.stringify(opened.data).indexOf("BIOCT") === -1 && JSON.stringify(opened.data).indexOf(JSON.parse(pinAntes).ct) === -1;
+          const mal = await RAC.backup.seal("a-v2", { app: "receta", version: VERSION, ts: "x", data: { [RK(UNLOCK_PIN_KEY)]: "{\"x\":1}", [RK(UNLOCK_BIO_KEY)]: "{\"x\":2}" } }, "clave-bk-unl-8", {}, { iter: 1000 });
+          await importRecetaBackup(mal, "clave-bk-unl-8");
+          return sinTok && localStorage.getItem(RK(UNLOCK_PIN_KEY)) === pinAntes && localStorage.getItem(RK(UNLOCK_BIO_KEY)).indexOf("BIOCT") !== -1 && RECETA_UNLOCK_KEYS.every((k) => RAC.keys.isSecret(k) && esUnlockKey(k));
+        }));
+
+        await ta("93. Alta solo con PIN (sin frase): la frase da error claro, el código con PIN nuevo recupera, el PIN viejo deja de servir y se piden los 4 últimos del código (v1.15)", () => scratchPin(async (code) => {
+          const meta = readVaultMeta();
+          const sinFrase = !meta.wrapPass && !!meta.wrapRec && normalizeRecCode(code).length === 24;
+          lockVault("t93");
+          let msg = ""; try { await unlockVault("cualquier-frase-larga", false); } catch (e) { msg = e.message; }
+          const errFrase = /no tiene frase/.test(msg) && vaultDek === null;
+          await recoverWithCodeAndResetPass(code, "", { pin: "735192", iter: 1000 });
+          const abre = vaultDek !== null && !readVaultMeta().wrapPass && credCtx === null;
+          lockVault("t93b");
+          let viejo = false; try { await unlockWithPin("482913"); } catch (_) { viejo = true; }
+          await unlockWithPin("735192");
+          const C = "ABCD-EFGH-JKLM-NPQR-STUV-WXYZ";
+          const l4 = recLast4Ok(C, "wxyz") && !recLast4Ok(C, "WXY1") && !recLast4Ok(C, "") && !recLast4Ok(C, "XYZ");
+          return sinFrase && errFrase && abre && viejo && vaultDek !== null && l4;
+        }));
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
-          ? `<div class="alert ok"><strong>✅ ${passCount}/${res.length} pruebas aprobadas.</strong> Bóveda, catálogo (402), alertas RIS y PDF íntegros.</div>`
+          ? `<div class="alert ok"><strong>✅ ${passCount}/${res.length} pruebas aprobadas.</strong> Sesión cifrada, catálogo (402), alertas RIS y PDF íntegros.</div>`
           : `<div class="alert danger"><strong>${passCount}/${res.length} aprobadas.</strong> Fallos: ${esc(fails.join(" ; "))}</div>`;
       }
       $("btn-run-selftest").addEventListener("click", runSelfTests);
