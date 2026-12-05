@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "modulo": "cx",
+  "titulo": "Cirugía General — Alto Rendimiento ENARM",
+  "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos_seriados": [
+    {
+      "id": "enarm_cx_c001",
+      "troncal": "cx",
+      "subtema": "Abdomen agudo · Apendicitis aguda",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Diagnóstico de apendicitis aguda (año POR PRECISAR) · WSES Jerusalem Guidelines 2020",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": ["urgencias"],
+      "vineta": "Hombre de 19 años con dolor abdominal de 18 horas que inició en región periumbilical y migró a fosa iliaca derecha, con anorexia y náusea. Temperatura 38.1 °C, FC 98 lpm. Dolor a la palpación en el punto de McBurney, signo de Rovsing positivo y rebote presente en fosa iliaca derecha. Leucocitos 14,500 con 82 % de neutrófilos.",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c001_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico más probable?",
+          "opciones": ["Gastroenteritis aguda", "Linfadenitis mesentérica", "Apendicitis aguda", "Diverticulitis de Meckel"],
+          "correcta": 2,
+          "explicacion": "Dolor migratorio a fosa iliaca derecha, anorexia, fiebre, irritación peritoneal localizada y leucocitosis con neutrofilia suman una escala de Alvarado de 10: apendicitis aguda muy probable.",
+          "descarte_distractores": [
+            "La gastroenteritis cursa con diarrea y dolor difuso, sin irritación peritoneal localizada.",
+            "La linfadenitis mesentérica es más común en niños con cuadro viral y dolor menos localizado.",
+            "El divertículo de Meckel inflamado es raro y no explica mejor el cuadro clásico."
+          ]
+        },
+        {
+          "id": "enarm_cx_c001_r2",
+          "enfoque": "estandar_oro",
+          "pregunta": "Si hubiera duda diagnóstica en un adulto no embarazado, ¿qué estudio de imagen tiene mayor sensibilidad y especificidad?",
+          "opciones": ["Radiografía simple de abdomen", "Tomografía de abdomen y pelvis con contraste", "Serie esofagogastroduodenal", "Ultrasonido Doppler testicular"],
+          "correcta": 1,
+          "explicacion": "La tomografía contrastada es el estudio más sensible y específico en adultos. El ultrasonido es de primera elección en niños y embarazadas (sin radiación); en embarazadas la resonancia es la alternativa si el ultrasonido no es concluyente.",
+          "descarte_distractores": [
+            "La radiografía simple tiene baja utilidad (solo apendicolito ocasional).",
+            "La serie esofagogastroduodenal no evalúa el apéndice en el abdomen agudo.",
+            "El Doppler testicular se usa para torsión testicular, no para apendicitis."
+          ]
+        },
+        {
+          "id": "enarm_cx_c001_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es el tratamiento indicado?",
+          "opciones": ["Antibiótico oral ambulatorio y revaloración en 72 horas", "Analgésico y observación domiciliaria", "Colonoscopia urgente", "Apendicectomía (laparoscópica preferente) con antibiótico profiláctico preoperatorio"],
+          "correcta": 3,
+          "explicacion": "La apendicectomía es el tratamiento estándar; la vía laparoscópica reduce infección de herida y estancia. Se administra profilaxis antibiótica preoperatoria (p. ej., cefalosporina + metronidazol). El tratamiento solo con antibióticos es una opción selectiva en apendicitis no complicada, decidida por el cirujano.",
+          "descarte_distractores": [
+            "El manejo ambulatorio con antibiótico oral no es el estándar en un cuadro con irritación peritoneal.",
+            "Observar en casa arriesga perforación y peritonitis.",
+            "La colonoscopia está contraindicada en sospecha de abdomen agudo inflamatorio."
+          ]
+        },
+        {
+          "id": "enarm_cx_c001_r4",
+          "enfoque": "complicacion",
+          "pregunta": "Al quinto día del posoperatorio presenta fiebre y dolor pélvico; la tomografía muestra una colección de 6 cm. ¿Cuál es el manejo?",
+          "opciones": ["Drenaje percutáneo guiado por imagen y antibiótico", "Solo antipiréticos", "Reintervención abierta como primera opción en todos los casos", "Esperar resolución espontánea sin antibiótico"],
+          "correcta": 0,
+          "explicacion": "El absceso residual accesible se trata con drenaje percutáneo guiado por imagen más antibióticos; la reintervención se reserva si no es accesible, falla el drenaje o hay peritonitis generalizada.",
+          "descarte_distractores": [
+            "Los antipiréticos solo ocultan la fiebre.",
+            "La reintervención abierta tiene más morbilidad y no es la primera opción si el drenaje percutáneo es factible.",
+            "Una colección de 6 cm infectada no se resuelve sin drenaje."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_cx_c002",
+      "troncal": "cx",
+      "subtema": "Vías biliares · Colecistitis y colangitis",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Tokyo Guidelines 2018 (TG18) · GPC IMSS: Diagnóstico y tratamiento de colecistitis y coledocolitiasis (año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": ["urgencias"],
+      "vineta": "Mujer de 42 años con obesidad y tres embarazos. Presenta dolor en hipocondrio derecho de 10 horas, continuo, que inició tras una comida abundante en grasa, irradiado a la escápula derecha, con náusea. Temperatura 38.3 °C. Signo de Murphy positivo. Leucocitos 13,000; bilirrubinas, fosfatasa alcalina y lipasa normales.",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c002_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Cuál es el estudio de imagen inicial de elección?",
+          "opciones": ["Ultrasonido de hígado y vías biliares", "Colangiorresonancia", "Tomografía de abdomen", "Gammagrama con HIDA como primer estudio"],
+          "correcta": 0,
+          "explicacion": "El ultrasonido es el estudio inicial: litiasis, engrosamiento de pared > 4 mm, líquido pericolecístico y Murphy ultrasonográfico. El gammagrama (HIDA) es el más sensible y específico, pero se reserva si el ultrasonido no es concluyente.",
+          "descarte_distractores": [
+            "La colangiorresonancia se usa para sospecha de coledocolitiasis, no como estudio inicial.",
+            "La tomografía es menos sensible para litos y se reserva para complicaciones o duda diagnóstica.",
+            "El HIDA es más costoso y lento; se usa cuando el ultrasonido no es concluyente."
+          ]
+        },
+        {
+          "id": "enarm_cx_c002_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "El ultrasonido confirma colecistitis aguda litiásica leve (grado I de Tokio). ¿Cuál es el tratamiento?",
+          "opciones": ["Antibiótico y colecistectomía electiva en 6 meses", "Ácido ursodesoxicólico", "Colecistostomía percutánea", "Colecistectomía laparoscópica temprana (idealmente en las primeras 72 horas) con antibiótico"],
+          "correcta": 3,
+          "explicacion": "En colecistitis grado I y II, la colecistectomía laparoscópica temprana reduce estancia, recurrencia y costo frente a la diferida. La colecistostomía se reserva para pacientes graves con alto riesgo quirúrgico.",
+          "descarte_distractores": [
+            "Diferir la cirugía 6 meses aumenta recurrencias y complicaciones.",
+            "El ácido ursodesoxicólico no trata la colecistitis aguda.",
+            "La colecistostomía es puente en pacientes de alto riesgo (grado III o comorbilidad grave), no en una paciente joven con grado I."
+          ]
+        },
+        {
+          "id": "enarm_cx_c002_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Si desarrollara fiebre con escalofríos, ictericia y dolor en hipocondrio derecho, ¿qué se sospecha y cuál es el manejo?",
+          "opciones": ["Hepatitis viral; reposo", "Colangitis aguda; antibiótico y drenaje biliar (CPRE)", "Pancreatitis biliar; solo ayuno", "Síndrome de Mirizzi; observación"],
+          "correcta": 1,
+          "explicacion": "La tríada de Charcot (fiebre, ictericia, dolor en hipocondrio derecho) indica colangitis aguda por obstrucción biliar. Si se agregan hipotensión y alteración del estado mental (pentada de Reynolds) es grave. El manejo es antibiótico y drenaje biliar, de preferencia por CPRE.",
+          "descarte_distractores": [
+            "La hepatitis viral no explica la fiebre con escalofríos y el contexto de litiasis.",
+            "La pancreatitis se diagnostica con lipasa elevada; el ayuno solo no resuelve una obstrucción biliar infectada.",
+            "El Mirizzi es compresión del hepático común por un lito; no se observa si hay colangitis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_cx_c003",
+      "troncal": "cx",
+      "subtema": "Páncreas · Pancreatitis aguda",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Clasificación de Atlanta revisada 2012 · ACG Guideline Acute Pancreatitis 2024 · GPC IMSS: Diagnóstico y tratamiento de pancreatitis aguda (año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": ["urgencias"],
+      "vineta": "Hombre de 38 años con consumo intenso de alcohol el fin de semana. Presenta dolor epigástrico intenso, continuo, irradiado «en cinturón» a la espalda, con vómito. TA 118/76 mmHg, FC 104 lpm, temperatura 37.6 °C. Lipasa 5 veces el límite superior normal. Ultrasonido sin litiasis vesicular.",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c003_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Con qué criterios se establece el diagnóstico de pancreatitis aguda?",
+          "opciones": ["Solo con elevación de amilasa", "Se requiere siempre tomografía", "Dos de tres: dolor abdominal característico, lipasa o amilasa ≥ 3 veces el límite superior, o hallazgos de imagen", "Solo con biopsia pancreática"],
+          "correcta": 2,
+          "explicacion": "Según Atlanta revisada, el diagnóstico requiere 2 de 3 criterios. Este paciente cumple dolor típico y lipasa ≥ 3 veces: no necesita imagen para el diagnóstico.",
+          "descarte_distractores": [
+            "La amilasa aislada es menos específica y debe ser ≥ 3 veces junto con otro criterio.",
+            "La tomografía solo se necesita si los otros dos criterios no se cumplen o hay duda.",
+            "La biopsia no tiene papel en el diagnóstico."
+          ]
+        },
+        {
+          "id": "enarm_cx_c003_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Cuándo está indicada la tomografía contrastada?",
+          "opciones": ["En todos los pacientes al ingreso", "Ante duda diagnóstica o falta de mejoría/deterioro después de 48–72 horas", "Nunca", "Solo antes del alta"],
+          "correcta": 1,
+          "explicacion": "La tomografía temprana no cambia el manejo y subestima la necrosis; se indica si hay duda diagnóstica o si el paciente no mejora en 48–72 h, para buscar necrosis o colecciones.",
+          "descarte_distractores": [
+            "La tomografía de rutina al ingreso no mejora el pronóstico y expone a contraste.",
+            "Sí tiene indicaciones precisas en la evolución.",
+            "Hacerla solo antes del alta no responde a la pregunta clínica."
+          ]
+        },
+        {
+          "id": "enarm_cx_c003_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es el manejo inicial más adecuado?",
+          "opciones": ["Ringer lactato a ritmo moderado guiado por metas, analgesia adecuada y alimentación oral temprana según tolerancia", "Ayuno prolongado con nutrición parenteral total", "Antibiótico profiláctico (carbapenémico) en todos", "Reanimación agresiva: bolo de 20 mL/kg y luego 3 mL/kg/h"],
+          "correcta": 0,
+          "explicacion": "Las guías actuales recomiendan reanimación moderada y dirigida por metas con Ringer lactato (la reanimación agresiva aumentó la sobrecarga de líquidos sin beneficio en el estudio WATERFALL), analgesia y vía oral temprana si se tolera; la nutrición enteral es preferible a la parenteral.",
+          "descarte_distractores": [
+            "El ayuno prolongado y la parenteral aumentan infecciones; se prefiere la vía enteral.",
+            "No se recomiendan antibióticos profilácticos, ni siquiera en necrosis estéril.",
+            "La reanimación agresiva aumentó la sobrecarga de volumen sin mejorar desenlaces."
+          ]
+        },
+        {
+          "id": "enarm_cx_c003_r4",
+          "enfoque": "complicacion",
+          "pregunta": "Cinco semanas después presenta saciedad temprana; la tomografía muestra una colección peripancreática encapsulada, homogénea, sin necrosis. ¿Qué es?",
+          "opciones": ["Necrosis encapsulada (walled-off necrosis)", "Colección aguda de líquido peripancreático", "Absceso hepático", "Pseudoquiste pancreático"],
+          "correcta": 3,
+          "explicacion": "Una colección de líquido con pared definida, sin componente necrótico, después de 4 semanas es un pseudoquiste. Solo se drena si es sintomático o complicado (infección, hemorragia, obstrucción), de preferencia por vía endoscópica.",
+          "descarte_distractores": [
+            "La necrosis encapsulada contiene material sólido necrótico; esta colección es homogénea.",
+            "La colección aguda de líquido es la de las primeras 4 semanas y no tiene pared bien definida.",
+            "La colección es peripancreática, no hepática."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_cx_c004",
+      "troncal": "cx",
+      "subtema": "Trauma · Trauma de tórax",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ATLS 11.ª edición (American College of Surgeons, 2025; cotejar sitio de punción con el compendio oficial: POR PRECISAR) · GPC de atención inicial del trauma torácico (POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": ["urgencias"],
+      "vineta": "Hombre de 27 años que llega tras choque en motocicleta. Presenta disnea intensa y angustia. TA 80/50 mmHg, FC 132 lpm, SpO2 84 %. Ingurgitación yugular, tráquea desviada a la derecha, hemitórax izquierdo hiperresonante con ruidos respiratorios abolidos. Ruidos cardiacos audibles.",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c004_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico?",
+          "opciones": ["Hemotórax masivo izquierdo", "Taponamiento cardiaco", "Neumotórax a tensión izquierdo", "Contusión pulmonar"],
+          "correcta": 2,
+          "explicacion": "Insuficiencia respiratoria con hipotensión, ingurgitación yugular, desviación traqueal contralateral, hiperresonancia y ausencia de ruidos respiratorios es neumotórax a tensión; el diagnóstico es clínico.",
+          "descarte_distractores": [
+            "El hemotórax masivo da matidez, no hiperresonancia, y suele cursar con yugulares planas.",
+            "El taponamiento (tríada de Beck) da ruidos cardiacos velados con ruidos respiratorios presentes.",
+            "La contusión pulmonar no causa desviación traqueal ni choque obstructivo."
+          ]
+        },
+        {
+          "id": "enarm_cx_c004_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la acción inmediata?",
+          "opciones": ["Radiografía de tórax para confirmar", "Descompresión inmediata con aguja (adulto: 4.º–5.º espacio intercostal, por delante de la línea axilar media) o toracostomía digital", "Tomografía de tórax", "Pericardiocentesis"],
+          "correcta": 1,
+          "explicacion": "El neumotórax a tensión se trata sin esperar imagen. El ATLS (10.ª y 11.ª ed.) recomienda en adultos el 4.º–5.º espacio intercostal por delante de la línea axilar media (en niños, 2.º espacio en la línea medioclavicular).",
+          "descarte_distractores": [
+            "Esperar la radiografía en un paciente en choque obstructivo puede ser fatal.",
+            "La tomografía está contraindicada en un paciente inestable.",
+            "La pericardiocentesis trata taponamiento, no neumotórax."
+          ]
+        },
+        {
+          "id": "enarm_cx_c004_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Tras la descompresión mejora la TA. ¿Cuál es el tratamiento definitivo?",
+          "opciones": ["Sonda endopleural (toracostomía) en el 4.º–5.º espacio intercostal, entre las líneas axilares anterior y media", "Observación con oxígeno", "Toracotomía de urgencia en todos los casos", "Segunda punción con aguja cada hora"],
+          "correcta": 0,
+          "explicacion": "La descompresión con aguja es temporal; el tratamiento definitivo es la sonda endopleural en el «triángulo de seguridad», conectada a sello de agua.",
+          "descarte_distractores": [
+            "La observación no resuelve un neumotórax que ya fue a tensión.",
+            "La toracotomía se reserva para hemotórax masivo o salida de sangre persistente por la sonda.",
+            "Las punciones repetidas no sustituyen a la sonda."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_cx_c005",
+      "troncal": "cx",
+      "subtema": "Trauma · Quemaduras",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ATLS 11.ª edición (2025; esquema de líquidos POR PRECISAR) · ABA · GPC IMSS: Manejo del paciente gran quemado (año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": ["urgencias"],
+      "vineta": "Hombre de 35 años, 70 kg, rescatado de un incendio en su taller hace 1 hora. Tiene quemaduras de espesor parcial profundo en toda la cara anterior del tronco y en ambas extremidades superiores completas. Vía aérea sin datos de lesión por inhalación. TA 112/70 mmHg, FC 110 lpm.",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c005_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Según la regla de los nueves, ¿qué porcentaje de superficie corporal está quemada?",
+          "opciones": ["18 %", "27 %", "45 %", "36 %"],
+          "correcta": 3,
+          "explicacion": "En el adulto: tronco anterior 18 % y cada extremidad superior 9 %. Total: 18 + 9 + 9 = 36 % (solo se suman quemaduras de segundo y tercer grado).",
+          "descarte_distractores": [
+            "18 % corresponde solo al tronco anterior.",
+            "27 % omite una extremidad superior.",
+            "45 % sobreestima: sumaría otra región de 9 %."
+          ]
+        },
+        {
+          "id": "enarm_cx_c005_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Con la fórmula de Parkland, ¿cuánto Ringer lactato requiere en las primeras 8 horas desde la quemadura?",
+          "opciones": ["2,520 mL", "5,040 mL", "10,080 mL", "1,260 mL"],
+          "correcta": 1,
+          "explicacion": "Parkland: 4 mL × kg × % SCQ = 4 × 70 × 36 = 10,080 mL en 24 h; la mitad (5,040 mL) en las primeras 8 h contadas desde la quemadura, y el resto en 16 h. El ATLS sugiere iniciar con 2 mL/kg/% SCQ en adultos con quemadura térmica (3 mL en niños, 4 mL en eléctrica) y titular por diuresis; ambos esquemas se ajustan según la respuesta.",
+          "descarte_distractores": [
+            "2,520 mL es la cuarta parte del total, no la mitad.",
+            "10,080 mL es el total de 24 horas, no el de las primeras 8.",
+            "1,260 mL subestima gravemente el requerimiento."
+          ]
+        },
+        {
+          "id": "enarm_cx_c005_r3",
+          "enfoque": "complicacion",
+          "pregunta": "¿Qué parámetro guía la titulación de líquidos en este adulto?",
+          "opciones": ["Diuresis de 0.5 mL/kg/h (≈ 30–50 mL/h)", "Presión venosa central de 20 cmH2O", "Hemoglobina mayor de 15 g/dL", "Desaparición del edema"],
+          "correcta": 0,
+          "explicacion": "La meta en adultos es una diuresis de 0.5 mL/kg/h (en niños < 30 kg, 1 mL/kg/h; en quemadura eléctrica con mioglobinuria, ~1 mL/kg/h hasta aclarar la orina). Exceso de líquidos causa síndrome compartimental abdominal y edema pulmonar.",
+          "descarte_distractores": [
+            "Una PVC de 20 cmH2O indicaría sobrecarga; no es la meta.",
+            "La hemoglobina alta refleja hemoconcentración, no una meta de reanimación.",
+            "El edema es esperado en el gran quemado y no desaparece con la reanimación."
+          ]
+        }
+      ]
+    }
+  ]
+}

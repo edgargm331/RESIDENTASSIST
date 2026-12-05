@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "modulo": "gyo",
+  "titulo": "Ginecología y Obstetricia — Alto Rendimiento ENARM",
+  "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos_seriados": [
+    {
+      "id": "enarm_gyo_c001",
+      "troncal": "gyo",
+      "subtema": "Obstetricia · Estados hipertensivos del embarazo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Prevención, diagnóstico y tratamiento de la preeclampsia en segundo y tercer nivel de atención (año POR PRECISAR) · ACOG Practice Bulletin 222 (2020)",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": ["urgencias", "gpc_nom"],
+      "vineta": "Primigesta de 22 años con embarazo de 34 semanas, sin antecedentes. Acude por cefalea intensa y fosfenos. TA 166/112 mmHg, confirmada 15 minutos después. Reflejos osteotendinosos aumentados, edema de miembros inferiores. Tira reactiva con proteinuria 2+, plaquetas 140,000, AST 48 U/L, creatinina 0.8 mg/dL. Frecuencia cardiaca fetal 140 lpm.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c001_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico?",
+          "opciones": ["Hipertensión gestacional", "Hipertensión arterial crónica", "Eclampsia", "Preeclampsia con datos de severidad"],
+          "correcta": 3,
+          "explicacion": "Hipertensión después de las 20 semanas con proteinuria y TA ≥ 160/110 o síntomas neurológicos (cefalea, fosfenos) define preeclampsia con datos de severidad.",
+          "descarte_distractores": [
+            "La hipertensión gestacional no tiene proteinuria ni datos de daño a órgano.",
+            "La hipertensión crónica existe antes del embarazo o antes de la semana 20.",
+            "La eclampsia requiere convulsiones, que no ha presentado."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c001_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Qué medida previene la eclampsia en esta paciente?",
+          "opciones": ["Sulfato de magnesio: impregnación de 4 g IV en 15–20 minutos y mantenimiento de 1 g/h", "Diazepam IV en bolo", "Fenitoína IV", "Furosemida IV"],
+          "correcta": 0,
+          "explicacion": "El sulfato de magnesio (esquema de Zuspan) es el fármaco de elección para prevenir y tratar la eclampsia; se mantiene 24 h después del nacimiento. Vigilar reflejos patelares, FR ≥ 12 rpm y diuresis ≥ 30 mL/h; con oliguria o creatinina > 1.1 mg/dL se reduce o suspende el mantenimiento y se mide magnesio sérico. La TA ≥ 160/110 se trata además con labetalol, hidralazina o nifedipino de acción rápida, y se planea la interrupción del embarazo tras estabilizar.",
+          "descarte_distractores": [
+            "Las benzodiacepinas son inferiores al magnesio para prevenir convulsiones eclámpticas.",
+            "La fenitoína es inferior al sulfato de magnesio en eclampsia.",
+            "La furosemida no previene convulsiones y agrava la hipovolemia de la preeclampsia."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c001_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Horas después: reflejos patelares abolidos y FR 10 rpm. ¿Cuál es la conducta?",
+          "opciones": ["Aumentar la infusión de magnesio", "Suspender el sulfato de magnesio y administrar gluconato de calcio 1 g IV (10 mL al 10 %) en 3–10 minutos", "Administrar naloxona", "Iniciar diazepam"],
+          "correcta": 1,
+          "explicacion": "La abolición de reflejos y la depresión respiratoria indican toxicidad por magnesio: se suspende la infusión y se administra gluconato de calcio como antídoto; se apoya la vía aérea y se miden niveles y diuresis (el magnesio se elimina por riñón).",
+          "descarte_distractores": [
+            "Aumentar la dosis agrava la toxicidad.",
+            "La naloxona revierte opioides, no magnesio.",
+            "Las benzodiacepinas aumentan la depresión respiratoria."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c001_r4",
+          "enfoque": "prevencion",
+          "pregunta": "En un embarazo futuro, ¿qué medida reduce el riesgo de recurrencia?",
+          "opciones": ["Restricción de sal desde el primer trimestre", "Reposo absoluto desde la semana 20", "Ácido acetilsalicílico a dosis baja (100–150 mg por la noche) iniciado entre las 12 y 16 semanas, hasta las 36 semanas", "Diurético tiazídico profiláctico"],
+          "correcta": 2,
+          "explicacion": "En mujeres con alto riesgo (preeclampsia previa, hipertensión crónica, diabetes, enfermedad renal, autoinmune, embarazo múltiple) el AAS a dosis baja iniciado antes de la semana 16 reduce la preeclampsia pretérmino (ACOG: 81 mg; FIGO/ISSHP: 150 mg; esquema a enseñar POR PRECISAR). El calcio se suma si la ingesta es baja.",
+          "descarte_distractores": [
+            "La restricción de sal no previene la preeclampsia.",
+            "El reposo absoluto no ha demostrado beneficio y aumenta el riesgo de trombosis.",
+            "Los diuréticos no previenen la preeclampsia y reducen el volumen plasmático."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_gyo_c002",
+      "troncal": "gyo",
+      "subtema": "Ginecología · Hemorragia de la primera mitad del embarazo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Diagnóstico y tratamiento del embarazo tubario (año POR PRECISAR) · ACOG Practice Bulletin 193 Tubal Ectopic Pregnancy (2018)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": ["urgencias"],
+      "vineta": "Mujer de 28 años con retraso menstrual de 7 semanas y antecedente de enfermedad pélvica inflamatoria. Refiere dolor en fosa iliaca izquierda y sangrado transvaginal escaso. TA 118/74 mmHg, FC 82 lpm, abdomen blando con dolor leve a la palpación profunda izquierda. hCG-β cuantitativa 1,800 mUI/mL. Ultrasonido transvaginal: útero sin saco gestacional y masa anexial izquierda extraovárica, heterogénea, de 2.5 cm (signo del anillo tubario) sin actividad cardiaca, sin líquido libre.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c002_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico más probable?",
+          "opciones": ["Embarazo ectópico tubario no roto", "Aborto completo", "Quiste de cuerpo lúteo hemorrágico", "Embarazo intrauterino temprano normal"],
+          "correcta": 0,
+          "explicacion": "hCG positiva con útero vacío por ultrasonido transvaginal y masa anexial extraovárica (anillo tubario) en una paciente con factor de riesgo (EPI) sugiere embarazo ectópico tubario. Sin líquido libre ni inestabilidad, se considera no roto.",
+          "descarte_distractores": [
+            "En el aborto completo la hCG desciende y no hay masa anexial.",
+            "El quiste lúteo puede coexistir, pero no explica el útero vacío con hCG en esa cifra.",
+            "Con hCG de 1,800 la ausencia de saco no excluye por sí sola un embarazo intrauterino temprano (el saco puede no verse hasta ~3,500 mUI/mL, ACOG 2018); lo que orienta a ectópico es la masa anexial extraovárica."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c002_r2",
+          "enfoque": "estandar_oro",
+          "pregunta": "¿Qué combinación de estudios es la base del diagnóstico no invasivo?",
+          "opciones": ["Progesterona sérica aislada", "Ultrasonido transvaginal junto con hCG-β cuantitativa seriada", "Tomografía de pelvis", "Culdocentesis"],
+          "correcta": 1,
+          "explicacion": "El diagnóstico se hace con ultrasonido transvaginal correlacionado con hCG-β cuantitativa (y su curva a las 48 h cuando hay duda). La laparoscopia es diagnóstica y terapéutica cuando persiste la duda o hay inestabilidad.",
+          "descarte_distractores": [
+            "La progesterona no localiza el embarazo.",
+            "La tomografía expone a radiación y no es el estudio de elección.",
+            "La culdocentesis es un método antiguo, invasivo y desplazado por el ultrasonido."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c002_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Está estable, desea seguimiento y no tiene contraindicaciones. ¿Cuál es una opción de tratamiento adecuada?",
+          "opciones": ["Legrado uterino instrumentado", "Histerectomía", "Metotrexato 50 mg/m² IM dosis única con seguimiento de hCG-β los días 4 y 7", "Misoprostol vaginal"],
+          "correcta": 2,
+          "explicacion": "El metotrexato es opción en ectópico no roto, paciente estable, hCG baja (habitualmente < 5,000), masa pequeña sin actividad cardiaca y seguimiento confiable. Debe descender ≥ 15 % entre el día 4 y el 7; si no, se repite la dosis o se opera. Requiere función hepática, renal y biometría normales.",
+          "descarte_distractores": [
+            "El legrado no trata un embarazo tubario.",
+            "La histerectomía es desproporcionada y no trata la trompa.",
+            "El misoprostol se usa en aborto intrauterino, no en ectópico."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c002_r4",
+          "enfoque": "complicacion",
+          "pregunta": "A las 48 horas presenta dolor intenso, TA 80/50 mmHg, FC 128 lpm y líquido libre abundante. ¿Cuál es la conducta?",
+          "opciones": ["Segunda dosis de metotrexato", "Observación con hCG-β en 48 horas", "Transfusión y alta al estabilizarse", "Reanimación y cirugía de urgencia (salpingectomía por laparoscopia o laparotomía)"],
+          "correcta": 3,
+          "explicacion": "El ectópico roto con inestabilidad hemodinámica es una urgencia quirúrgica: reanimación con cristaloides y hemoderivados (activar código rojo) y cirugía inmediata.",
+          "descarte_distractores": [
+            "El metotrexato está contraindicado si hay rotura o inestabilidad.",
+            "Observar a una paciente en choque hemorrágico es potencialmente mortal.",
+            "La transfusión sola no controla la fuente del sangrado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_gyo_c003",
+      "troncal": "gyo",
+      "subtema": "Obstetricia · Hemorragia obstétrica",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Prevención y manejo de la hemorragia posparto en el primer, segundo y tercer nivel de atención (año POR PRECISAR) · OMS 2017 ácido tranexámico en HPP",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": ["urgencias", "gpc_nom"],
+      "vineta": "Mujer de 31 años, tercer embarazo, con parto vaginal de un recién nacido de 4,200 g tras trabajo de parto prolongado. A los 15 minutos del alumbramiento (placenta completa) presenta sangrado transvaginal estimado en 1,000 mL. Útero blando, por arriba de la cicatriz umbilical. FC 118 lpm, TA 90/60 mmHg. Sin desgarros visibles.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c003_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es la causa más probable de la hemorragia?",
+          "opciones": ["Retención de restos placentarios", "Atonía uterina", "Desgarro del canal de parto", "Coagulopatía de consumo"],
+          "correcta": 1,
+          "explicacion": "La atonía (la «T» de Tono) es la causa más frecuente de hemorragia posparto. Factores de riesgo: macrosomía, trabajo de parto prolongado y multiparidad. El útero blando y alto lo confirma.",
+          "descarte_distractores": [
+            "La placenta se reporta completa (Tejido poco probable).",
+            "No hay desgarros visibles y el útero blando orienta a atonía (Trauma).",
+            "No hay datos previos de coagulopatía (Trombina), aunque puede aparecer si el sangrado continúa."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c003_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es el manejo inicial?",
+          "opciones": ["Histerectomía obstétrica inmediata", "Ergonovina IV en bolo como primera medida", "Activar código rojo, masaje uterino bimanual, oxitocina IV en infusión y ácido tranexámico 1 g IV en las primeras 3 horas", "Taponamiento vaginal con gasas y observación"],
+          "correcta": 2,
+          "explicacion": "El manejo es simultáneo: pedir ayuda (código rojo), dos accesos venosos, cristaloides, masaje uterino y uterotónicos (oxitocina primera línea; luego ergonovina si no hay hipertensión, carbetocina o misoprostol). El ácido tranexámico 1 g IV en 10 minutos dentro de las 3 h reduce la mortalidad por sangrado; segunda dosis de 1 g si persiste a los 30 min o reaparece en 24 h. Dosis y máximo de oxitocina en infusión según la GPC vigente (POR PRECISAR).",
+          "descarte_distractores": [
+            "La histerectomía es el último escalón tras fallar medidas médicas y conservadoras.",
+            "La ergonovina es de segunda línea y está contraindicada en hipertensión; no se administra en bolo IV rápido.",
+            "El taponamiento con gasas no controla la atonía; existe el balón intrauterino como medida temporal."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c003_r3",
+          "enfoque": "prevencion",
+          "pregunta": "¿Qué intervención, aplicada en todo parto, reduce la hemorragia posparto?",
+          "opciones": ["Manejo activo del tercer periodo: oxitocina 10 UI IM al nacimiento, tracción controlada del cordón y vigilancia del tono uterino", "Pinzamiento inmediato del cordón como medida aislada", "Episiotomía sistemática", "Reposo en cama 24 horas"],
+          "correcta": 0,
+          "explicacion": "El manejo activo del alumbramiento, con oxitocina como uterotónico de elección, es la principal medida preventiva de hemorragia posparto. Tras la oxitocina, la OMS recomienda vigilar el tono y dar masaje si hay atonía (no masaje sostenido rutinario; comparar con la GPC: POR PRECISAR).",
+          "descarte_distractores": [
+            "El pinzamiento inmediato no previene la hemorragia; se prefiere el pinzamiento tardío por beneficio neonatal.",
+            "La episiotomía sistemática aumenta el sangrado y los desgarros.",
+            "El reposo no previene la atonía."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_gyo_c004",
+      "troncal": "gyo",
+      "subtema": "Obstetricia · Diabetes y embarazo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Diagnóstico y tratamiento de la diabetes en el embarazo (año POR PRECISAR) · ADA Standards of Care 2025, sección 15",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": ["gpc_nom"],
+      "vineta": "Mujer de 30 años, segundo embarazo de 26 semanas, IMC pregestacional 31 kg/m², madre con diabetes tipo 2. Glucosa en ayuno del primer trimestre: 88 mg/dL. Curva de tolerancia oral con 75 g: ayuno 95 mg/dL, 1 hora 170 mg/dL, 2 horas 140 mg/dL.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c004_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico?",
+          "opciones": ["Curva normal", "Diabetes pregestacional", "Intolerancia a la glucosa sin repercusión", "Diabetes gestacional"],
+          "correcta": 3,
+          "explicacion": "Con la estrategia de un paso (75 g, criterios IADPSG) basta un valor alterado: ayuno ≥ 92, 1 h ≥ 180 o 2 h ≥ 153 mg/dL. El ayuno de 95 mg/dL establece diabetes gestacional.",
+          "descarte_distractores": [
+            "El ayuno de 95 mg/dL ya es anormal (≥ 92).",
+            "La diabetes pregestacional (manifiesta) requiere ayuno ≥ 126, HbA1c ≥ 6.5 % o glucosa al azar ≥ 200 con síntomas.",
+            "En el embarazo un solo valor alterado con 75 g es diagnóstico de diabetes gestacional, no un hallazgo menor."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c004_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es el tratamiento inicial?",
+          "opciones": ["Terapia médica nutricional, actividad física y automonitoreo de glucosa; insulina si no se alcanzan metas en 1–2 semanas", "Glibenclamida desde el diagnóstico", "Insulina de inmediato en todas las pacientes", "Interrupción del embarazo a las 34 semanas"],
+          "correcta": 0,
+          "explicacion": "La mayoría se controla con nutrición y ejercicio. Metas: ayuno < 95 mg/dL y 1 h posprandial < 140 o 2 h < 120 mg/dL. Si no se alcanzan, la insulina es el fármaco de elección (la metformina es alternativa según guía).",
+          "descarte_distractores": [
+            "La glibenclamida cruza la placenta y se asocia a hipoglucemia y macrosomía neonatal; no es primera línea.",
+            "La insulina no es necesaria de inicio si se logran metas con medidas no farmacológicas.",
+            "La diabetes gestacional bien controlada no indica interrupción pretérmino."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c004_r3",
+          "enfoque": "prevencion",
+          "pregunta": "¿Qué seguimiento corresponde después del parto?",
+          "opciones": ["Ninguno si la glucosa se normaliza al egreso", "HbA1c a los 2 años", "Curva de tolerancia oral con 75 g entre las 4 y 12 semanas posparto, y tamizaje cada 1–3 años de por vida", "Glucosa capilar diaria durante un año"],
+          "correcta": 2,
+          "explicacion": "La diabetes gestacional aumenta mucho el riesgo de DM2. Se reclasifica con curva de 75 g a las 4–12 semanas posparto y después se tamiza periódicamente; la lactancia y el control de peso reducen el riesgo.",
+          "descarte_distractores": [
+            "La normalización al egreso no elimina el riesgo futuro de DM2.",
+            "Esperar 2 años retrasa la detección; además la HbA1c es menos sensible en el posparto temprano.",
+            "El automonitoreo diario no es el método de reclasificación."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_gyo_c005",
+      "troncal": "gyo",
+      "subtema": "Ginecología oncológica · Cáncer cervicouterino",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC: Prevención y detección oportuna del cáncer cervicouterino en el primer nivel de atención (año POR PRECISAR)",
+      "nom_ref": "NOM-014-SSA2-1994 (modificación 2007)",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": ["gpc_nom", "salud_publica"],
+      "vineta": "Mujer de 34 años, inicio de vida sexual a los 15 años, cuatro parejas sexuales y tabaquismo. Acude por resultado de citología cervical de tamizaje: lesión escamosa intraepitelial de alto grado (LEIAG). Asintomática; cérvix sin lesiones macroscópicas a la especuloscopia.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c005_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Cuál es la conducta ante este resultado?",
+          "opciones": ["Repetir la citología en 6 meses", "Histerectomía total", "Colposcopia con biopsia dirigida", "Prueba de VPH y, solo si es positiva, colposcopia"],
+          "correcta": 2,
+          "explicacion": "Toda citología con LEIAG se envía a colposcopia con biopsia dirigida en la clínica de displasias, sin importar el resultado de VPH.",
+          "descarte_distractores": [
+            "Repetir citología retrasa el diagnóstico de una lesión de alto grado.",
+            "La histerectomía no es tratamiento de primera intención y aún no hay diagnóstico histológico.",
+            "En LEIAG la colposcopia está indicada aunque la prueba de VPH sea negativa."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c005_r2",
+          "enfoque": "salud_publica",
+          "pregunta": "Según la NOM-014, ¿cómo se organiza el tamizaje poblacional?",
+          "opciones": ["Citología anual desde la menarca", "Citología en mujeres de 25 a 64 años y prueba de VPH en mujeres de 35 a 64 años", "Solo colposcopia a mujeres sintomáticas", "Prueba de VPH desde los 18 años en todas"],
+          "correcta": 1,
+          "explicacion": "La NOM-014 (modificada) establece citología cervical de 25 a 64 años y la detección biomolecular de VPH en mujeres de 35 a 64 años, con intervalos según resultados. (Verificar con el médico si el programa estatal vigente cambió edades o intervalos: POR PRECISAR.)",
+          "descarte_distractores": [
+            "El tamizaje no inicia en la menarca; en adolescentes las lesiones regresan con frecuencia.",
+            "El tamizaje es en asintomáticas; la colposcopia es diagnóstica, no de tamizaje.",
+            "En jóvenes el VPH transitorio es muy frecuente; la prueba de VPH primaria se usa a partir de los 30–35 años."
+          ]
+        },
+        {
+          "id": "enarm_gyo_c005_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "La biopsia informa NIC 3 con zona de transformación completamente visible. ¿Cuál es el tratamiento?",
+          "opciones": ["Procedimiento escisional (cono con asa diatérmica, LEEP)", "Vigilancia con citología anual", "Radioterapia pélvica", "Quimioterapia neoadyuvante"],
+          "correcta": 0,
+          "explicacion": "La NIC 2–3 se trata con escisión de la zona de transformación (LEEP/cono), que además da pieza para histología y márgenes. Después se vigila con citología y prueba de VPH.",
+          "descarte_distractores": [
+            "La NIC 3 tiene riesgo alto de progresión; la vigilancia sola no es adecuada en adultas no embarazadas.",
+            "La radioterapia es para cáncer invasor, no para lesión precursora.",
+            "La quimioterapia no tiene papel en lesiones preinvasoras."
+          ]
+        }
+      ]
+    }
+  ]
+}

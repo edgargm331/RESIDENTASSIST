@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "modulo": "mi",
+  "titulo": "Medicina Interna — Alto Rendimiento ENARM",
+  "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos_seriados": [
+    {
+      "id": "enarm_mi_c001",
+      "troncal": "mi",
+      "subtema": "Cardiología · Síndromes coronarios agudos",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Diagnóstico y tratamiento del infarto agudo de miocardio con elevación del segmento ST (año POR PRECISAR) · ESC 2023 Síndromes coronarios agudos",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": ["urgencias"],
+      "vineta": "Hombre de 58 años con diabetes tipo 2, hipertensión y tabaquismo activo. Acude a un hospital general sin sala de hemodinamia por dolor torácico opresivo de 2 horas de evolución, con diaforesis y náusea. TA 92/60 mmHg, FC 54 lpm, SpO2 95 %, campos pulmonares limpios e ingurgitación yugular. ECG: elevación del ST de 2 mm en DII, DIII y aVF, con elevación del ST en V4R. El traslado a un centro con angioplastia tardaría más de 120 minutos.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c001_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico más probable?",
+          "opciones": ["Angina inestable", "Pericarditis aguda", "Infarto con elevación del ST inferior con extensión a ventrículo derecho", "Disección aórtica tipo A"],
+          "correcta": 2,
+          "explicacion": "Dolor isquémico con elevación del ST en derivaciones inferiores (DII, DIII, aVF) define un IAMCEST inferior; la elevación en V4R, la hipotensión con pulmones limpios e ingurgitación yugular sugieren infarto del ventrículo derecho (oclusión proximal de la coronaria derecha).",
+          "descarte_distractores": [
+            "La angina inestable no produce elevación persistente del ST.",
+            "La pericarditis da elevación difusa y cóncava del ST con descenso del PR, no un patrón territorial inferior con imagen especular.",
+            "La disección tipo A da dolor desgarrante irradiado a espalda y asimetría de pulsos; puede afectar la coronaria derecha, pero el cuadro descrito es típico de IAMCEST."
+          ]
+        },
+        {
+          "id": "enarm_mi_c001_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Sin contraindicaciones, ¿cuál es la estrategia de reperfusión indicada en este hospital?",
+          "opciones": ["Fibrinólisis inmediata (meta: dentro de los 10 minutos del diagnóstico) y traslado posterior a un centro con angioplastia", "Esperar el traslado para angioplastia primaria aunque tarde más de 120 minutos", "Heparina sola y repetir troponinas en 6 horas", "Nitroglicerina y morfina intravenosas como tratamiento definitivo"],
+          "correcta": 0,
+          "explicacion": "Cuando la angioplastia primaria no puede realizarse en menos de 120 minutos desde el diagnóstico, se indica fibrinólisis (p. ej., tenecteplasa) si no hay contraindicaciones y el dolor tiene menos de 12 h, seguida de traslado para coronariografía (estrategia farmacoinvasiva).",
+          "descarte_distractores": [
+            "Esperar más de 120 minutos para angioplastia pierde miocardio; en ese escenario la fibrinólisis es superior.",
+            "En IAMCEST no se esperan troponinas: el diagnóstico es por clínica y ECG, y la heparina sola no reperfunde.",
+            "Nitroglicerina y morfina son sintomáticos, no reperfunden; además los nitratos están contraindicados en infarto de VD."
+          ]
+        },
+        {
+          "id": "enarm_mi_c001_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Respecto a la hipotensión de este paciente, ¿cuál es la medida más adecuada?",
+          "opciones": ["Nitroglicerina sublingual para aliviar el dolor", "Furosemida intravenosa por la ingurgitación yugular", "Morfina a dosis altas", "Carga cuidadosa de cristaloide (p. ej., 250–500 mL de solución salina) evitando nitratos y diuréticos"],
+          "correcta": 3,
+          "explicacion": "El infarto del VD es dependiente de precarga: se trata con volumen cauteloso y se evitan nitratos, diuréticos y opioides a dosis altas, que reducen la precarga y empeoran la hipotensión. La bradicardia puede requerir atropina o marcapaso si hay bloqueo AV.",
+          "descarte_distractores": [
+            "Los nitratos reducen la precarga y pueden causar hipotensión grave en infarto del VD.",
+            "La ingurgitación yugular aquí refleja falla del VD, no sobrecarga de volumen; el diurético agrava la hipotensión.",
+            "La morfina produce venodilatación e hipotensión; no corrige el problema de precarga."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c002",
+      "troncal": "mi",
+      "subtema": "Endocrinología · Crisis hiperglucémicas",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Diagnóstico y tratamiento de la cetoacidosis diabética (año POR PRECISAR) · ADA 2009 Hyperglycemic Crises · Consenso ADA/EASD/JBDS 2024",
+      "nom_ref": "NOM-015-SSA2-2010",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": ["urgencias"],
+      "vineta": "Mujer de 24 años con diabetes tipo 1 que suspendió su insulina hace 3 días por vómito. Refiere poliuria, polidipsia y dolor abdominal difuso. Está somnolienta, con respiración profunda y rápida y aliento afrutado. TA 100/62 mmHg, FC 118 lpm. Glucosa 486 mg/dL, pH 7.12, HCO3 12 mEq/L, brecha aniónica 24, cetonas séricas positivas, Na 131 mEq/L, K 4.1 mEq/L, creatinina 1.3 mg/dL.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c002_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico?",
+          "opciones": ["Estado hiperglucémico hiperosmolar", "Cetoacidosis diabética moderada", "Acidosis láctica por metformina", "Cetoacidosis alcohólica"],
+          "correcta": 1,
+          "explicacion": "Hiperglucemia, acidosis metabólica con brecha aniónica elevada y cetonemia definen cetoacidosis diabética. Con pH 7.00–7.24 y bicarbonato 10–15 se clasifica como moderada (grave: pH < 7.00, HCO3 < 10 o estupor/coma).",
+          "descarte_distractores": [
+            "El estado hiperosmolar cursa con glucosa habitualmente ≥ 600 mg/dL, osmolalidad efectiva > 300 mOsm/kg (total > 320) y sin acidosis ni cetosis importantes.",
+            "No toma metformina (es DM1) y la cetonemia positiva orienta a cetoacidosis.",
+            "La cetoacidosis alcohólica ocurre con glucosa normal o baja en contexto de consumo de alcohol."
+          ]
+        },
+        {
+          "id": "enarm_mi_c002_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la primera intervención terapéutica?",
+          "opciones": ["Bolo de insulina rápida antes de iniciar líquidos", "Bicarbonato de sodio intravenoso", "Solución salina 0.9 % a 15–20 mL/kg en la primera hora", "Solución glucosada al 5 % a 100 mL/h"],
+          "correcta": 2,
+          "explicacion": "La prioridad es restituir el volumen con cristaloide isotónico: 15–20 mL/kg (≈ 1–1.5 L en el adulto) en la primera hora, con solución salina 0.9 % o cristaloide balanceado, ajustado al estado cardiovascular. La insulina en infusión se inicia después de confirmar potasio ≥ 3.3 mEq/L.",
+          "descarte_distractores": [
+            "Iniciar insulina antes de líquidos puede causar hipotensión e hipopotasemia por desplazamiento intracelular de glucosa, agua y potasio.",
+            "El bicarbonato solo se considera con pH < 7.0 (según guía) y no es la primera medida.",
+            "La glucosa al 5 % se agrega cuando la glucemia baja a ~200–250 mg/dL, no al inicio."
+          ]
+        },
+        {
+          "id": "enarm_mi_c002_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Antes de iniciar la infusión de insulina, ¿qué valor es indispensable confirmar?",
+          "opciones": ["Potasio sérico ≥ 3.3 mEq/L", "pH arterial mayor de 7.20", "Glucosa menor de 250 mg/dL", "Sodio sérico normal"],
+          "correcta": 0,
+          "explicacion": "La insulina mete potasio a la célula; si el K es < 3.3 mEq/L se repone primero y se difiere la insulina para evitar arritmias graves; con K entre 3.3 y 5.2 se agrega potasio a las soluciones (cortes de ADA 2009 y GPC). El consenso 2024 usa K > 3.5 para iniciar insulina: corte a enseñar POR PRECISAR.",
+          "descarte_distractores": [
+            "La insulina se inicia precisamente para corregir la acidosis; no se espera a que mejore el pH.",
+            "La insulina se necesita con glucosa alta; esperar a que baje no tiene sentido.",
+            "La hiponatremia aquí es dilucional por hiperglucemia (se corrige el sodio); no condiciona el inicio de insulina."
+          ]
+        },
+        {
+          "id": "enarm_mi_c002_r4",
+          "enfoque": "complicacion",
+          "pregunta": "A las 6 horas: glucosa 230 mg/dL, pH 7.24, HCO3 14 mEq/L, brecha aniónica 16. ¿Cuál es el siguiente paso?",
+          "opciones": ["Suspender la infusión de insulina", "Cambiar de inmediato a insulina subcutánea y dar de alta de urgencias", "Administrar bicarbonato", "Agregar dextrosa al 5 % y continuar la infusión de insulina hasta resolver la cetoacidosis"],
+          "correcta": 3,
+          "explicacion": "Cuando la glucosa baja a ~250 mg/dL se agrega dextrosa para evitar hipoglucemia y se mantiene la insulina hasta cerrar la brecha aniónica (resolución según el consenso 2024: cetonemia < 0.6 mmol/L y pH venoso ≥ 7.3 o HCO3 ≥ 18). La transición a subcutánea se hace con traslape de 1–2 h.",
+          "descarte_distractores": [
+            "Suspender la insulina con acidosis persistente reactiva la cetogénesis.",
+            "Aún no hay criterios de resolución; cambiar sin traslape provoca recaída.",
+            "Con pH 7.24 el bicarbonato no está indicado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c003",
+      "troncal": "mi",
+      "subtema": "Infectología · Tuberculosis pulmonar",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Diagnóstico y tratamiento de casos nuevos de tuberculosis pulmonar (año POR PRECISAR) · OMS Consolidated guidelines on tuberculosis",
+      "nom_ref": "NOM-006-SSA2-2013 · NOM-017-SSA2-2012",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": ["gpc_nom", "salud_publica"],
+      "vineta": "Hombre de 45 años, jornalero, con diabetes tipo 2 mal controlada. Refiere tos productiva de 5 semanas, expectoración con estrías de sangre, fiebre vespertina, sudoración nocturna y pérdida de 6 kg. Vive con su esposa y tres hijos, el menor de 3 años. Radiografía de tórax: infiltrado con cavitación en el lóbulo superior derecho.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c003_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Cuál es el estudio inicial indicado para confirmar el diagnóstico?",
+          "opciones": ["Prueba cutánea de tuberculina (PPD)", "Baciloscopia seriada de expectoración (tres muestras), con cultivo y prueba molecular cuando esté disponible", "Tomografía de tórax de alta resolución", "Broncoscopia con biopsia transbronquial"],
+          "correcta": 1,
+          "explicacion": "En todo sintomático respiratorio (tos con flema ≥ 2 semanas) la NOM-006 indica baciloscopia en serie de tres muestras; el cultivo y las pruebas moleculares (p. ej., Xpert MTB/RIF) aumentan la sensibilidad y detectan resistencia a rifampicina, prioritarias en personas con diabetes.",
+          "descarte_distractores": [
+            "El PPD indica infección (incluida la latente), no enfermedad activa, y puede ser falso negativo en diabetes descompensada.",
+            "La tomografía no confirma el diagnóstico microbiológico.",
+            "La broncoscopia es invasiva y se reserva cuando las muestras de expectoración son negativas o no se obtienen."
+          ]
+        },
+        {
+          "id": "enarm_mi_c003_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "La baciloscopia es positiva (sensible a rifampicina). ¿Cuál es el tratamiento indicado?",
+          "opciones": ["Isoniazida sola por 9 meses", "Isoniazida y rifampicina por 2 meses", "Tratamiento estrictamente supervisado: fase intensiva con isoniazida, rifampicina, pirazinamida y etambutol, seguida de fase de sostén con isoniazida y rifampicina (6 meses en total)", "Levofloxacino por 14 días"],
+          "correcta": 2,
+          "explicacion": "El caso nuevo de TB pulmonar sensible se trata con el esquema primario acortado supervisado (TAES): 2 meses HRZE + 4 meses HR. El número exacto de dosis y la periodicidad de la fase de sostén siguen la NOM-006 vigente (POR PRECISAR la versión que use el médico).",
+          "descarte_distractores": [
+            "La monoterapia con isoniazida es para infección latente; en enfermedad activa genera resistencia.",
+            "Dos fármacos por 2 meses es insuficiente en número de fármacos y en duración.",
+            "Las fluoroquinolonas solas no tratan TB y favorecen resistencia; se reservan para esquemas de TB farmacorresistente."
+          ]
+        },
+        {
+          "id": "enarm_mi_c003_r3",
+          "enfoque": "complicacion",
+          "pregunta": "En la semana 5 presenta náusea, ictericia y ALT 6 veces el límite superior normal. ¿Cuál es la conducta?",
+          "opciones": ["Suspender los fármacos hepatotóxicos (isoniazida, rifampicina, pirazinamida) y planear su reintroducción escalonada cuando normalicen las pruebas", "Continuar el esquema y agregar silimarina", "Duplicar la dosis de rifampicina", "Pasar de inmediato a la fase de sostén"],
+          "correcta": 0,
+          "explicacion": "La hepatotoxicidad por antifímicos (ALT > 3 veces con síntomas o > 5 veces sin síntomas, o ictericia) obliga a suspender H, R y Z; al normalizarse se reintroducen uno por uno con vigilancia. Mientras tanto puede usarse un esquema no hepatotóxico si el paciente está grave (decisión del especialista).",
+          "descarte_distractores": [
+            "Continuar con hepatitis tóxica sintomática arriesga insuficiencia hepática; la silimarina no está respaldada.",
+            "Aumentar rifampicina incrementa la toxicidad.",
+            "Saltarse la fase intensiva compromete la curación y no resuelve la toxicidad (H y R siguen en la fase de sostén)."
+          ]
+        },
+        {
+          "id": "enarm_mi_c003_r4",
+          "enfoque": "salud_publica",
+          "pregunta": "¿Qué acción de salud pública corresponde con su familia?",
+          "opciones": ["Aislamiento domiciliario de toda la familia por 6 meses sin estudiarlos", "Aplicar BCG a los contactos adultos", "Dar isoniazida a todos los contactos sin evaluarlos", "Notificar el caso y estudiar a los contactos; descartar TB activa y dar terapia preventiva al menor de 5 años"],
+          "correcta": 3,
+          "explicacion": "La NOM-006 y la NOM-017 obligan a notificar el caso y a estudiar a los contactos. A los contactos menores de 5 años, de 5 a 14 años sin BCG y a personas con VIH se les da terapia preventiva con isoniazida tras descartar enfermedad activa.",
+          "descarte_distractores": [
+            "El aislamiento prolongado no sustituye al estudio de contactos; el contagio disminuye rápido con tratamiento efectivo.",
+            "La BCG protege contra formas graves en niños; no está indicada en contactos adultos.",
+            "Dar isoniazida sin descartar TB activa equivale a monoterapia y genera resistencia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c004",
+      "troncal": "mi",
+      "subtema": "Gastroenterología · Cirrosis y sus complicaciones",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Diagnóstico y tratamiento de la peritonitis bacteriana espontánea (año POR PRECISAR) · AASLD 2021 Ascites, SBP and HRS · EASL 2018 Decompensated cirrhosis",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": ["urgencias"],
+      "vineta": "Hombre de 52 años con cirrosis por alcohol, Child-Pugh C, con ascitis. Acude por fiebre de 38.2 °C, dolor abdominal difuso y confusión leve desde hace 2 días. TA 104/66 mmHg, FC 102 lpm. Abdomen con ascitis a tensión moderada, sin rebote franco. Creatinina 1.4 mg/dL, bilirrubina total 3.8 mg/dL.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c004_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Cuál es el estudio que debe realizarse de inmediato?",
+          "opciones": ["Ultrasonido abdominal", "Tomografía de abdomen contrastada", "Paracentesis diagnóstica con cuenta de neutrófilos (PMN) y cultivo en frascos de hemocultivo", "Solo hemocultivos y esperar respuesta"],
+          "correcta": 2,
+          "explicacion": "Todo paciente cirrótico con ascitis que se hospitaliza o presenta fiebre, dolor, encefalopatía o falla renal requiere paracentesis diagnóstica inmediata. El diagnóstico se basa en PMN ≥ 250/mm³ en líquido de ascitis.",
+          "descarte_distractores": [
+            "El ultrasonido confirma ascitis pero no diagnostica infección.",
+            "La tomografía no diagnostica PBE y el contraste es riesgoso con creatinina elevada.",
+            "Los hemocultivos son complementarios; retrasar la paracentesis retrasa el tratamiento."
+          ]
+        },
+        {
+          "id": "enarm_mi_c004_r2",
+          "enfoque": "diagnostico",
+          "pregunta": "El líquido de ascitis muestra 420 PMN/mm³, proteínas 0.9 g/dL y glucosa normal. ¿Cuál es el diagnóstico?",
+          "opciones": ["Peritonitis bacteriana secundaria por perforación", "Peritonitis bacteriana espontánea", "Síndrome hepatorrenal", "Ascitis de origen cardiaco"],
+          "correcta": 1,
+          "explicacion": "PMN ≥ 250/mm³ sin fuente intraabdominal quirúrgica corresponde a PBE. La secundaria se sospecha con PMN muy altos, glucosa < 50 mg/dL, proteínas > 1 g/dL, DHL alta o flora polimicrobiana.",
+          "descarte_distractores": [
+            "La peritonitis secundaria tiene criterios de Runyon (glucosa baja, proteínas > 1 g/dL, DHL alta) que no se cumplen.",
+            "El síndrome hepatorrenal es una falla renal funcional; no explica neutrófilos altos en ascitis y puede ser consecuencia de la PBE.",
+            "La ascitis cardiaca tiene proteínas altas (> 2.5 g/dL) y no neutrofilia."
+          ]
+        },
+        {
+          "id": "enarm_mi_c004_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es el tratamiento de elección?",
+          "opciones": ["Paracentesis evacuadora de gran volumen sin albúmina", "Neomicina oral", "Metronidazol intravenoso solo", "Cefalosporina de tercera generación IV (cefotaxima o ceftriaxona) más albúmina 1.5 g/kg el día 1 y 1 g/kg el día 3"],
+          "correcta": 3,
+          "explicacion": "La cefalosporina de tercera generación cubre enterobacterias (causa habitual). La albúmina reduce el riesgo de síndrome hepatorrenal y la mortalidad, en especial si creatinina > 1 mg/dL o bilirrubina > 4 mg/dL (algunos protocolos limitan a 150 g el día 1 y 100 g el día 3: POR PRECISAR). En infección nosocomial o con resistencia local se amplía la cobertura.",
+          "descarte_distractores": [
+            "La paracentesis de gran volumen sin albúmina favorece disfunción circulatoria y falla renal; no trata la infección.",
+            "La neomicina es para encefalopatía y no trata la PBE.",
+            "El metronidazol no cubre enterobacterias gramnegativas aerobias, causa principal de PBE."
+          ]
+        },
+        {
+          "id": "enarm_mi_c004_r4",
+          "enfoque": "prevencion",
+          "pregunta": "Tras resolverse el episodio, ¿qué medida reduce la recurrencia?",
+          "opciones": ["Profilaxis antibiótica secundaria a largo plazo (p. ej., norfloxacino, o ciprofloxacino o TMP-SMX según disponibilidad)", "Inhibidor de bomba de protones a largo plazo", "Restricción estricta de proteínas", "Lactulosa como única medida"],
+          "correcta": 0,
+          "explicacion": "Después de un episodio de PBE la recurrencia anual es alta; se indica profilaxis secundaria continua y valorar trasplante hepático. Los IBP se usan solo con indicación precisa porque aumentan el riesgo de PBE.",
+          "descarte_distractores": [
+            "Los IBP crónicos se asocian a mayor riesgo de PBE.",
+            "La restricción proteica estricta empeora la desnutrición y no previene infección.",
+            "La lactulosa previene encefalopatía, no PBE."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c005",
+      "troncal": "mi",
+      "subtema": "Endocrinología · Diabetes tipo 2",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Diagnóstico y tratamiento farmacológico de la diabetes mellitus tipo 2 en el primer nivel de atención (año POR PRECISAR) · ADA Standards of Care in Diabetes 2025",
+      "nom_ref": "NOM-015-SSA2-2010",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": ["gpc_nom"],
+      "vineta": "Mujer de 46 años con obesidad (IMC 33 kg/m²) y madre con diabetes. Asintomática; acude a revisión laboral. Exploración: acantosis nigricans en cuello, TA 128/82 mmHg. Glucosa en ayuno 134 mg/dL; se repite otro día: 138 mg/dL. HbA1c 7.4 %. Creatinina normal, TFGe 85 mL/min/1.73 m².",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c005_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico?",
+          "opciones": ["Diabetes mellitus tipo 2", "Prediabetes (glucosa anormal en ayuno)", "Diabetes autoinmune latente del adulto confirmada", "Intolerancia a la glucosa"],
+          "correcta": 0,
+          "explicacion": "Dos glucemias en ayuno ≥ 126 mg/dL en días distintos (o HbA1c ≥ 6.5 %) confirman diabetes; el fenotipo (obesidad, acantosis, antecedente familiar) orienta a tipo 2.",
+          "descarte_distractores": [
+            "La glucosa anormal en ayuno es 100–125 mg/dL; aquí ambas cifras son ≥ 126.",
+            "LADA requiere anticuerpos (anti-GAD) y suele presentarse en personas sin obesidad; no hay datos que la apoyen.",
+            "La intolerancia a la glucosa se define con la curva de tolerancia (140–199 mg/dL a las 2 h), no con glucosa en ayuno."
+          ]
+        },
+        {
+          "id": "enarm_mi_c005_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es el tratamiento farmacológico inicial de elección, junto con cambios en el estilo de vida?",
+          "opciones": ["Insulina basal", "Glibenclamida", "Metformina, con titulación gradual de la dosis", "Pioglitazona"],
+          "correcta": 2,
+          "explicacion": "La metformina es el fármaco inicial en DM2 sin contraindicación (TFGe ≥ 30; ajustar si 30–44). Se inicia a dosis baja con alimentos y se titula para mejorar la tolerancia. Con enfermedad cardiovascular, renal o insuficiencia cardiaca se agregan iSGLT2 o arGLP-1 por su beneficio cardiorrenal, independientemente de la HbA1c.",
+          "descarte_distractores": [
+            "La insulina de inicio se reserva para HbA1c muy alta (> 10 %), síntomas catabólicos o descompensación.",
+            "Las sulfonilureas causan hipoglucemia y aumento de peso; no son primera elección.",
+            "La pioglitazona causa retención de líquidos y aumento de peso; no es de primera línea."
+          ]
+        },
+        {
+          "id": "enarm_mi_c005_r3",
+          "enfoque": "prevencion",
+          "pregunta": "¿Qué estudios de detección de complicaciones deben solicitarse desde el diagnóstico?",
+          "opciones": ["Ninguno: la retinopatía se busca hasta 5 años después del diagnóstico", "Revisión de fondo de ojo y relación albúmina/creatinina en orina, con exploración de pies", "Ecocardiograma anual", "Electromiografía anual de miembros inferiores"],
+          "correcta": 1,
+          "explicacion": "En DM2 las complicaciones pueden existir al diagnóstico: se pide fondo de ojo, albuminuria (relación albúmina/creatinina) con TFGe y exploración de pies (monofilamento, pulsos) desde el inicio y luego al menos cada año.",
+          "descarte_distractores": [
+            "El margen de 5 años aplica a DM1; en DM2 la búsqueda es al diagnóstico.",
+            "El ecocardiograma no es tamizaje rutinario en diabetes asintomática.",
+            "La neuropatía se tamiza clínicamente (monofilamento, vibración); la electromiografía no es rutina."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "modulo": "ingles",
+  "titulo": "Inglés Médico — Casos seriados ENARM",
+  "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos_seriados": [
+    {
+      "id": "enarm_ingles_c001",
+      "troncal": "mi",
+      "subtema": "Hematología · Anemia ferropénica",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Prevención, diagnóstico y tratamiento de la anemia por deficiencia de hierro en adultos (año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "vineta": "A 32-year-old woman presents with fatigue, shortness of breath on exertion and brittle nails for 3 months. She reports heavy menstrual bleeding. On examination she has conjunctival pallor; vital signs are normal. Labs: hemoglobin 9.1 g/dL, mean corpuscular volume (MCV) 68 fL, red cell distribution width (RDW) increased, serum ferritin 6 ng/mL.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c001_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "What is the most likely diagnosis?",
+          "opciones": ["Anemia of chronic disease", "Iron deficiency anemia", "Beta-thalassemia trait", "Vitamin B12 deficiency"],
+          "correcta": 1,
+          "explicacion": "Anemia microcítica (VCM bajo) con ADE (RDW) alta y ferritina muy baja = anemia ferropénica; la ferritina < 15–30 ng/mL es el dato más específico. Causa probable: sangrado menstrual abundante (heavy menstrual bleeding).",
+          "descarte_distractores": [
+            "En la anemia de enfermedad crónica la ferritina es normal o alta.",
+            "El rasgo talasémico tiene microcitosis marcada con ADE normal y ferritina normal.",
+            "La deficiencia de B12 produce anemia macrocítica (VCM alto)."
+          ]
+        },
+        {
+          "id": "enarm_ingles_c001_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "What is the most appropriate first-line treatment?",
+          "opciones": ["Red blood cell transfusion", "Intravenous iron for all patients", "Oral iron (e.g., ferrous sulfate) and evaluation of the source of bleeding", "Folic acid alone"],
+          "correcta": 2,
+          "explicacion": "«First-line» = primera línea: hierro oral (p. ej., sulfato ferroso con 60–120 mg de hierro elemental al día o en días alternos) y estudio de la causa. El hierro IV se reserva para intolerancia, malabsorción o necesidad de reposición rápida.",
+          "descarte_distractores": [
+            "La transfusión se reserva para inestabilidad o anemia sintomática grave.",
+            "El hierro IV no es primera línea en una paciente estable que tolera la vía oral.",
+            "El ácido fólico no corrige la deficiencia de hierro."
+          ]
+        },
+        {
+          "id": "enarm_ingles_c001_r3",
+          "enfoque": "pronostico",
+          "pregunta": "What is the earliest laboratory sign of response to therapy?",
+          "opciones": ["Increase in reticulocyte count within 7–10 days", "Normalization of ferritin within 1 week", "Normal hemoglobin within 3 days", "Decrease in RDW within 24 hours"],
+          "correcta": 0,
+          "explicacion": "La reticulocitosis aparece a los 7–10 días; la hemoglobina sube ~1–2 g/dL cada 2–3 semanas y el tratamiento se mantiene ~3 meses después de normalizarla para rellenar depósitos (ferritina).",
+          "descarte_distractores": [
+            "La ferritina es lo último en normalizarse (meses), no en una semana.",
+            "La hemoglobina no se normaliza en 3 días.",
+            "La ADE puede incluso aumentar al inicio por la mezcla de poblaciones celulares."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_ingles_c002",
+      "troncal": "pedi",
+      "subtema": "Otorrinolaringología pediátrica · Otitis media aguda",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAP Clinical Practice Guideline: Diagnosis and Management of Acute Otitis Media (2013) · GPC IMSS otitis media aguda en pediatría (POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "vineta": "A 3-year-old boy is brought to the clinic with fever of 39 °C, irritability and right ear pain for 2 days, preceded by a runny nose. He has had no antibiotics in the past month and has no drug allergies. Otoscopy shows a red, bulging right tympanic membrane with decreased mobility.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c002_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "What is the most likely diagnosis?",
+          "opciones": ["Otitis externa", "Otitis media with effusion", "Acute mastoiditis", "Acute otitis media"],
+          "correcta": 3,
+          "explicacion": "Membrana timpánica abombada (bulging) con otalgia y fiebre de inicio agudo = otitis media aguda. «Bulging» es el hallazgo más específico.",
+          "descarte_distractores": [
+            "La otitis externa da dolor a la tracción del pabellón y conducto inflamado; la membrana suele ser normal.",
+            "La otitis media con derrame no tiene signos de inflamación aguda (sin fiebre ni abombamiento).",
+            "La mastoiditis requiere edema y dolor retroauricular con desplazamiento del pabellón."
+          ]
+        },
+        {
+          "id": "enarm_ingles_c002_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Which is the first-line antibiotic regimen?",
+          "opciones": ["Ciprofloxacin ear drops", "High-dose amoxicillin, 80–90 mg/kg/day divided twice daily", "Azithromycin for 3 days", "Intramuscular ceftriaxone as first choice"],
+          "correcta": 1,
+          "explicacion": "Amoxicilina a dosis alta (80–90 mg/kg/día en 2 dosis; máximo habitual 4 g/día) es la primera línea. Duración: 10 días en < 2 años, 7 días de 2 a 5 años (este caso), 5–7 días en ≥ 6 años. Si recibió amoxicilina en los últimos 30 días o hay conjuntivitis purulenta, se usa amoxicilina-clavulanato.",
+          "descarte_distractores": [
+            "Las gotas óticas se usan en otitis externa o con tubos de ventilación, no en OMA con membrana íntegra.",
+            "Los macrólidos tienen alta resistencia del neumococo; se reservan para alergia grave a penicilina.",
+            "La ceftriaxona IM es alternativa si no tolera la vía oral o falla el tratamiento."
+          ]
+        },
+        {
+          "id": "enarm_ingles_c002_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Five days later he has persistent fever, postauricular swelling and tenderness, and the auricle is pushed forward. What complication is most likely?",
+          "opciones": ["Acute mastoiditis", "Cholesteatoma", "Bell palsy", "Furunculosis of the ear canal"],
+          "correcta": 0,
+          "explicacion": "Edema y dolor retroauricular con pabellón desplazado hacia adelante («auricle pushed forward») sugieren mastoiditis aguda: requiere tomografía, antibiótico IV y valoración por ORL.",
+          "descarte_distractores": [
+            "El colesteatoma es crónico, con otorrea fétida, no un cuadro agudo de 5 días.",
+            "La parálisis de Bell es facial periférica idiopática, sin edema retroauricular.",
+            "La forunculosis del conducto no desplaza el pabellón ni afecta la mastoides."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_ingles_c003",
+      "troncal": "gyo",
+      "subtema": "Obstetricia · Infección urinaria en el embarazo",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS: Diagnóstico y tratamiento de la infección del tracto urinario en el embarazo (año POR PRECISAR) · USPSTF 2019 Asymptomatic Bacteriuria",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": ["gpc_nom"],
+      "vineta": "A 24-year-old woman, gravida 1, at 14 weeks of gestation attends her first prenatal visit. She has no urinary symptoms and no fever. A routine urine culture grows more than 100,000 colony-forming units per mL of Escherichia coli, sensitive to cephalexin and nitrofurantoin.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c003_r1",
+          "enfoque": "tratamiento",
+          "pregunta": "What is the next best step in management?",
+          "opciones": ["No treatment because she is asymptomatic", "Repeat the culture after delivery", "Treat with an antibiotic that is safe in pregnancy (e.g., cephalexin) for 5–7 days, then repeat the culture", "Admit for intravenous antibiotics"],
+          "correcta": 2,
+          "explicacion": "«Next best step» = siguiente paso. La bacteriuria asintomática en el embarazo sí se trata (a diferencia de la no embarazada) porque reduce pielonefritis y parto pretérmino; se toma urocultivo de control.",
+          "descarte_distractores": [
+            "En el embarazo la bacteriuria asintomática siempre se trata.",
+            "Esperar al parto expone a pielonefritis durante la gestación.",
+            "No hay datos de pielonefritis ni de gravedad que justifiquen hospitalización."
+          ]
+        },
+        {
+          "id": "enarm_ingles_c003_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Which of the following antibiotics should be avoided during pregnancy?",
+          "opciones": ["Cephalexin", "Amoxicillin-clavulanate", "Fosfomycin", "Ciprofloxacin"],
+          "correcta": 3,
+          "explicacion": "Las fluoroquinolonas (ciprofloxacino) se evitan en el embarazo por efecto en cartílago en estudios animales. También se evitan tetraciclinas; TMP-SMX en el primer trimestre y cerca del término; nitrofurantoína en el 1.er trimestre si hay alternativa y cerca del término.",
+          "descarte_distractores": [
+            "La cefalexina es segura en el embarazo.",
+            "La amoxicilina-clavulanato es segura (según sensibilidad).",
+            "La fosfomicina en dosis única es una opción segura."
+          ]
+        },
+        {
+          "id": "enarm_ingles_c003_r3",
+          "enfoque": "complicacion",
+          "pregunta": "If left untreated, which complication is she at increased risk of?",
+          "opciones": ["Acute pyelonephritis and preterm birth", "Placenta previa", "Gestational diabetes", "Ectopic pregnancy"],
+          "correcta": 0,
+          "explicacion": "Los cambios del embarazo (dilatación ureteral por progesterona y compresión) hacen que hasta 20–30 % de las bacteriurias no tratadas evolucionen a pielonefritis, asociada a parto pretérmino y bajo peso.",
+          "descarte_distractores": [
+            "La placenta previa no se relaciona con infección urinaria.",
+            "La diabetes gestacional no es consecuencia de la bacteriuria.",
+            "Ya tiene embarazo intrauterino de 14 semanas; el ectópico no aplica."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_ingles_c004",
+      "troncal": "cx",
+      "subtema": "Abdomen agudo · Úlcera péptica perforada",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Guidelines on perforated and bleeding peptic ulcer (2020) · GPC IMSS úlcera péptica complicada (POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": ["urgencias"],
+      "vineta": "A 55-year-old man with chronic knee pain who takes over-the-counter NSAIDs daily presents with sudden, severe epigastric pain that started 4 hours ago and is now generalized. He lies still on the stretcher. Blood pressure 104/68 mmHg, heart rate 112 bpm. The abdomen is rigid (board-like) with rebound tenderness and absent bowel sounds.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c004_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "What is the most likely diagnosis?",
+          "opciones": ["Acute pancreatitis", "Perforated peptic ulcer", "Acute myocardial infarction", "Biliary colic"],
+          "correcta": 1,
+          "explicacion": "Dolor epigástrico súbito e intenso que se generaliza, abdomen en tabla (board-like) y uso de AINE sugieren úlcera péptica perforada con peritonitis química.",
+          "descarte_distractores": [
+            "La pancreatitis da dolor en cinturón con vómito, pero no abdomen en tabla de inicio súbito.",
+            "El infarto inferior puede dar dolor epigástrico, pero no rigidez abdominal con rebote.",
+            "El cólico biliar es en hipocondrio derecho, intermitente y sin peritonitis."
+          ]
+        },
+        {
+          "id": "enarm_ingles_c004_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Which initial imaging study is most useful?",
+          "opciones": ["Upright chest X-ray to look for free air under the diaphragm", "Abdominal ultrasound for gallstones", "Upper endoscopy", "Barium swallow"],
+          "correcta": 0,
+          "explicacion": "La radiografía de tórax de pie (upright chest X-ray) muestra neumoperitoneo (aire libre subdiafragmático) en ~75 %; la tomografía es más sensible (WSES 2020: estudio de elección si está disponible).",
+          "descarte_distractores": [
+            "El ultrasonido busca litos; no es el estudio clave para perforación.",
+            "La endoscopia está contraindicada en sospecha de perforación (insufla aire).",
+            "El bario está contraindicado si se sospecha perforación (peritonitis por bario)."
+          ]
+        },
+        {
+          "id": "enarm_ingles_c004_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Free air is confirmed. What is the definitive management?",
+          "opciones": ["Oral proton pump inhibitor and discharge", "Nasogastric tube only for 2 weeks", "Emergency surgery (omental patch repair), IV fluids, IV PPI and antibiotics, with H. pylori testing and eradication", "Elective surgery in 6 weeks"],
+          "correcta": 2,
+          "explicacion": "La perforación con peritonitis requiere cirugía urgente (parche de epiplón tipo Graham, laparoscópico o abierto), reanimación, IBP IV y antibióticos; después se busca y erradica H. pylori y se suspenden los AINE.",
+          "descarte_distractores": [
+            "El alta con IBP oral ignora una peritonitis quirúrgica.",
+            "El manejo no quirúrgico (sonda) solo se considera en casos seleccionados y estables con perforación sellada.",
+            "Diferir la cirugía 6 semanas aumenta la mortalidad por sepsis."
+          ]
+        }
+      ]
+    }
+  ]
+}
