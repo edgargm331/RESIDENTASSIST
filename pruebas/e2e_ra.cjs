@@ -356,7 +356,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('Recetario v1.5: sin errores de JavaScript durante el flujo de importar', errs.length === errsAntes, errs.slice(errsAntes).join(' ; '));
   }
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.13')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.14')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: caché receta-assist-v1.5 contiene ra-core-1.1, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
@@ -367,7 +367,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.13'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.14'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 

@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.13 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.14 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -321,7 +321,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.13</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.14</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -746,8 +746,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (86 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (86)</button>
+          <h3>Autodiagnóstico determinístico (87 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (87)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1028,7 +1028,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.13";
+      const VERSION = "1.14";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -1196,6 +1196,18 @@
       }
 
       /* --------------------------------------------------- numeroEnLetras (es-MX) */
+      /* v1.14 · Unidad de la cantidad a surtir: formas contables por la presentación; líquidos solo si traen «mL». */
+      const RX_UNIDADES = { tableta: ["tableta", "tabletas"], capsula: ["cápsula", "cápsulas"], comprimido: ["comprimido", "comprimidos"], gragea: ["gragea", "grageas"],
+        sobre: ["sobre", "sobres"], ovulo: ["óvulo", "óvulos"], supositorio: ["supositorio", "supositorios"], parche: ["parche", "parches"] };
+      function rxUnidad(it) {
+        const p = String((it && it.pres) || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const n = Number(it && it.cant) || 0;
+        const m = p.match(/^\s*(tableta|capsula|comprimido|gragea|sobre|ovulo|supositorio|parche)s?\b/);
+        if (m) return RX_UNIDADES[m[1]][n === 1 ? 0 : 1];
+        const u = String((it && it.unidad) || "").trim();
+        if (/^ml$/i.test(u) && /(ml|suspension|solucion|jarabe|gotas)/.test(p)) return "mL";
+        return "";
+      }
       function numeroEnLetras(n) {
         n = Math.floor(Number(n));
         if (!Number.isFinite(n) || n < 0 || n > 999) return String(n || "");
@@ -1698,7 +1710,7 @@
           diagnostico: String(diagnostico || "").trim(),
           cie10: String(cie10 || "").trim(),
           signos: Object.assign({}, signos || {}),
-          items: items.map((it) => Object.assign({}, it, { cantLetra: numeroEnLetras(it.cant) })),
+          items: items.map((it) => Object.assign({}, it, { cantLetra: numeroEnLetras(it.cant), cantUnidad: rxUnidad(it) })),
           indicaciones: String(indicaciones || "").trim(),
           notaMedico: String(notaMedico || "").trim() // NUNCA se imprime ni entra al PDF
         };
@@ -1866,7 +1878,7 @@
             const cLines = doc.splitTextToSize(pdfSafe(cuerpo), R - L - 12);
             doc.text(cLines, L + 12, y);
             y += cLines.length * 12;
-            const surt = `Surtir: ${it.cant} (${it.cantLetra || numeroEnLetras(it.cant)})${gr.tipo === "controlada" ? " · " + surtidoControladoTxt(gr.frac) : ""}`;
+            const surt = `Surtir: ${it.cant}${it.cantUnidad ? " " + it.cantUnidad : ""} (${it.cantLetra || numeroEnLetras(it.cant)})${gr.tipo === "controlada" ? " · " + surtidoControladoTxt(gr.frac) : ""}`;
             doc.setFont("helvetica", "bold"); doc.text(pdfSafe(surt), L + 12, y);
             y += 20;
           });
@@ -1928,7 +1940,7 @@
                 </div>
               </div>
               <p><strong>Paciente:</strong> ${esc(rec.paciente.nombreCompleto)} · Alergias: ${esc(rec.paciente.alergias)} · <strong>Dx:</strong> ${esc(rec.diagnostico)}</p><hr/>
-              ${gr.items.map((it, idx) => `<p><strong>${idx + 1}. ${esc(it.gen)}</strong> (${esc(it.pres)})<br/>${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · <strong>Surtir: ${esc(it.cant)} (${esc(it.cantLetra)})</strong></p>`).join("")}
+              ${gr.items.map((it, idx) => `<p><strong>${idx + 1}. ${esc(it.gen)}</strong> (${esc(it.pres)})<br/>${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · <strong>Surtir: ${esc(it.cant)}${it.cantUnidad ? " " + esc(it.cantUnidad) : ""} (${esc(it.cantLetra)})</strong></p>`).join("")}
               ${gr.hasAb ? `<p><strong>La farmacia retiene esta receta de antibiótico.</strong></p>` : ""}
               ${rec.indicaciones && gr.tipo === "ordinaria" ? `<p><strong>Indicaciones:</strong> ${esc(rec.indicaciones)}</p>` : ""}
               <div style="margin-top:42px;display:flex;align-items:flex-end;justify-content:center;">
@@ -2775,7 +2787,7 @@
           items.push({
             catId: cat ? cat.id : null, gen: String(x.gen || (cat ? cat.gen : "")), pres: String(x.pres || ""), via: String(x.via || ""),
             dosis: String(x.dosis || ""), mgToma: Number(x.mgToma) || 0, freqH: Number(x.freqH) || 0, dias: Number(x.dias) || 0,
-            cant: tplCant(x), ind: String(x.ind || ""), frac, ab: cat ? !!cat.ab : !!x.ab, libre: !cat
+            cant: tplCant(x), ind: String(x.ind || ""), frac, ab: cat ? !!cat.ab : !!x.ab, libre: !cat, unidad: String(x.unidad || "").slice(0, 20)
           });
         });
         return { items, omitidos };
@@ -2809,7 +2821,7 @@
         const its = (items || []).filter((it) => it && it.frac !== "I").slice(0, 20).map((it) => ({
           catId: it.catId || null, gen: tplClip(it.gen), pres: tplClip(it.pres), via: tplClip(it.via, 60), dosis: tplClip(it.dosis),
           mgToma: Number(it.mgToma) || 0, freqH: Number(it.freqH) || 0, dias: Number(it.dias) || 0, cant: Number(it.cant) || 0,
-          ind: tplClip(it.ind), frac: TPL_FRAC_RANK[it.frac] ? it.frac : "IV", ab: !!it.ab
+          ind: tplClip(it.ind), frac: TPL_FRAC_RANK[it.frac] ? it.frac : "IV", ab: !!it.ab, unidad: tplClip(it.unidad, 20)
         }));
         if (!its.length) throw new Error("Agrega al menos un medicamento a la receta.");
         const ex = extra || {};
@@ -3255,7 +3267,7 @@
           const falta = itemIncompleto(it);
           const nz = (v) => (Number(v) > 0 ? v : "—");
           el.innerHTML = `<div class="sec-head"><strong>${idx + 1}. ${esc(it.gen || "Medicamento")} — ${esc(it.pres || "sin presentación")}</strong><button type="button" class="btn btn-danger btn-sm js-del"><svg class="ic"><use href="#i-trash"/></svg></button></div>
-            <div class="muted">${esc(it.dosis || "—")} · Vía ${esc(it.via || "—")} · c/${esc(nz(it.freqH))} h x ${esc(nz(it.dias))} días · Surtir ${esc(nz(it.cant))}${Number(it.cant) > 0 ? " (" + esc(numeroEnLetras(it.cant)) + ")" : ""}${it.libre ? " · Sin verificación de alertas" : ""}</div>${falta ? '<div class="btn-row"><span class="badge warn">Por completar</span><button type="button" class="btn btn-secondary btn-sm js-comp">Completar</button></div>' : ""}${falta && it.sigOrigen ? `<div class="muted">Texto de la app de origen: «${esc(it.sigOrigen)}»</div>` : ""}`;
+            <div class="muted">${esc(it.dosis || "—")} · Vía ${esc(it.via || "—")} · c/${esc(nz(it.freqH))} h x ${esc(nz(it.dias))} días · Surtir ${esc(nz(it.cant))}${Number(it.cant) > 0 && rxUnidad(it) ? " " + esc(rxUnidad(it)) : ""}${Number(it.cant) > 0 ? " (" + esc(numeroEnLetras(it.cant)) + ")" : ""}${it.libre ? " · Sin verificación de alertas" : ""}</div>${falta ? '<div class="btn-row"><span class="badge warn">Por completar</span><button type="button" class="btn btn-secondary btn-sm js-comp">Completar</button></div>' : ""}${falta && it.sigOrigen ? `<div class="muted">Texto de la app de origen: «${esc(it.sigOrigen)}»</div>` : ""}`;
           el.querySelector(".js-del").onclick = () => { rxDraftItems.splice(idx, 1); renderRxItems(); };
           const bComp = el.querySelector(".js-comp");
           if (bComp) bComp.onclick = () => completarItem(idx);
@@ -4406,7 +4418,7 @@
         const item = {
           catId: cat ? cat.id : null, gen: cat ? cat.gen : it.gen, pres: it.pres, via: it.via, dosis: it.dosis,
           mgToma: it.mgToma, freqH: it.freqH, dias: it.dias, cant: it.cant, ind: it.ind,
-          frac, ab: !!(cat && cat.ab), libre: !cat
+          frac, ab: !!(cat && cat.ab), libre: !cat, unidad: it.unidad || ""
         };
         if (it.origenKey) item.origenKey = it.origenKey;
         if (it.sig) item.sigOrigen = it.sig;
@@ -4721,7 +4733,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 86 Pruebas determinísticas */
+      /* --------------------------------------------------- 87 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -5573,6 +5585,16 @@
           return pred(35, 23) <= 20 && pred(35, 23) > 19 && pred(35, 24) <= 30 && pred(35, 24) > 29 && pred(35, 71) <= 30 && pred(35, 72) > 30 && pred(50, 96) <= 40 && pred(50, 96) > 30 && Math.abs(pred(10, 18) - 10) < 0.5 &&
             met.mgToma === 1500 && met.freqH === 6 && met.dias === 3 && tplCant(met) === 36 &&
             /AAP 2011/.test(P("ped_ivu").fuente) && /IDSA 2014/.test(P("ped_piel").fuente) && !/POR PRECISAR/.test(RX_PLANTILLAS.find((x) => x.id === "lumbalgia").fuente);
+        });
+
+        t("87. Surtir con unidad: tabletas/cápsulas/sobre por presentación, mL en líquidos pediátricos y en el registro emitido (v1.14)", () => {
+          const P = RX_PLANTILLAS_PED.find((x) => x.id === "ped_faringo");
+          const ped = tplItems(tplPedMaterializar(P, 15, 48)).items[0];
+          const rec = buildRecetaRecord({ folioNum: 1, px: { id: "x", nombres: "A", apellidos: "B" }, medico: {}, items: [ped, { pres: "tabletas de 500 mg", cant: 36 }] });
+          return rxUnidad({ pres: "tabletas de 500 mg", cant: 36 }) === "tabletas" && rxUnidad({ pres: "cápsulas de 500 mg", cant: 1 }) === "cápsula" &&
+            rxUnidad({ pres: "sobre de 3 g", cant: 1 }) === "sobre" && rxUnidad({ pres: "suspensión 250 mg/5 mL", cant: 150, unidad: "mL" }) === "mL" &&
+            rxUnidad({ pres: "suspensión 250 mg/5 mL", cant: 2 }) === "" && rxUnidad({ pres: "tabletas de 50 mg", cant: 30, unidad: "mL" }) === "tabletas" &&
+            ped.unidad === "mL" && rec.items[0].cantUnidad === "mL" && rec.items[1].cantUnidad === "tabletas";
         });
 
         const passCount = res.filter((x) => x.pass).length;
