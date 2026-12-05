@@ -1656,7 +1656,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.7 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.8 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2786,7 +2786,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.7</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.8</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2878,7 +2878,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.7</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.8</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2957,9 +2957,9 @@
         <div id="bk-alert" class="alert"></div>
       </div>
 
-      <!-- Suite de 59 pruebas determinísticas -->
+      <!-- Suite de 60 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (59 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (60 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3069,7 +3069,7 @@
   /* =========================================================================
    * 1. CONFIGURACIÓN, CLAVES COMPARTIDAS ra_v1_ Y UTILIDADES BASE
    * ========================================================================= */
-  var APP_VERSION = "1.7.0";
+  var APP_VERSION = "1.8.0";
   var RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
   var RA_CORE_MSG = "Recarga con internet para usar esta función.";
   function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -4429,12 +4429,12 @@
     },
     {
       id: "proto-dolor-ctrl",
-      title: "7. Dolor Agudo Severo (Controlado Grupo III)",
+      title: "7. Dolor Agudo Severo (Controlado Grupo II)",
       sub: "Tramadol + receta individual con cantidad en letra",
       dx: "Dolor agudo moderado a severo post-trauma / radicular",
       indications: "No conducir vehículos ni operar maquinaria durante el tratamiento. No mezclar con alcohol ni benzodiacepinas. Acudir a Urgencias si somnolencia excesiva o bradipnea.",
       items: [
-        { name: "Tramadol 50 mg cápsulas", group: "III", sig: "1 cápsula VO c/8 h PRN dolor severo por 5 días (máx 400 mg/día)", qty: 1, tags: ["opioide", "renal_30", "preg_all"] },
+        { name: "Tramadol 50 mg cápsulas", group: "II", sig: "1 cápsula VO c/8 h PRN dolor severo por 5 días (máx 400 mg/día)", qty: 1, tags: ["opioide", "renal_30", "preg_all"] },
         { name: "Paracetamol 500 mg tabletas", group: "IV", sig: "1 tableta VO c/8 h horario como base multimodal por 5 días", qty: 1, tags: [] }
       ]
     },
@@ -5876,6 +5876,18 @@
       d59 = "55 kg/10 a texto " + (okT55 ? "0.3 mL" : "incorrecto") + ", 40 kg/10 a " + a40a + ", 40 kg/14 a " + a40b + ", 60 kg adulto " + a60 + ", 20 kg sin edad " + a20;
     } catch (e59) { d59 = String(e59 && e59.message || e59); }
     check("59. v1.7: adrenalina IM anafilaxia con tope 0.3 mg en < 12 años (40 kg/10 a = 0.3; 40 kg/14 a = 0.4; 60 kg adulto = 0.5; 20 kg sin edad = 0.2; 55 kg/10 a dice 0.3 mL y no 0.5)", ok59, d59);
+
+    /* 60: v1.8 · tramadol en Grupo II (LGS art. 226; DECISIONES-MEDICO fila 31) (ES5) */
+    var ok60 = false, d60 = "";
+    try {
+      var p60 = null, i60;
+      for (i60 = 0; i60 < URG_PROTOCOLS.length; i60++) { if (URG_PROTOCOLS[i60].id === "proto-dolor-ctrl") p60 = URG_PROTOCOLS[i60]; }
+      var t60 = null;
+      if (p60) { for (i60 = 0; i60 < p60.items.length; i60++) { if (/^Tramadol/.test(p60.items[i60].name)) t60 = p60.items[i60]; } }
+      ok60 = !!p60 && !!t60 && t60.group === "II" && p60.title.indexOf("Grupo II)") !== -1 && p60.title.indexOf("Grupo III") === -1;
+      d60 = p60 ? (p60.title + " · tramadol grupo " + (t60 ? t60.group : "sin tramadol")) : "sin protocolo de dolor controlado";
+    } catch (e60) { d60 = String(e60 && e60.message || e60); }
+    check("60. v1.8: tramadol en Grupo II (receta retenida, vigencia 30 días; LGS art. 226, DOF 15 ene 2026)", ok60, d60);
 
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
