@@ -34,7 +34,7 @@ Reactivo: `id <caso>_rN`, `enfoque`, `pregunta`, `opciones` (4 únicas), `correc
 - Autodiagnóstico 49/49 en oscuro y claro (`node .claude/skills/run-residentassist/driver.cjs selftest enarm [--theme light]`).
 - Flujo a 390 px (meta, bloque rápido, mini-simulacro con recarga/pausa/mapa/calificación/revisión, SRS, diagnóstico): verde en ambos temas.
 - `validate-enarm.mjs --check-sw`: esquema válido.
-- `pruebas/e2e_ra.cjs` ya incluye ENARM (tarjeta en el Hub, autodiagnóstico 49/49 + integridad, caché `enarm-v1.0`, sin red y solo `ra_v1_enarm_*`). **Pendiente:** correrla con el puente local; en la sesión de Claude no se permitió levantarlo.
+- `pruebas/e2e_ra.cjs` ya incluye ENARM (tarjeta en el Hub, autodiagnóstico 49/49 + integridad, caché `enarm-v1.0`, sin red y solo `ra_v1_enarm_*`). Corrida el 5 dic 2026 con el puente local: 164/164.
 
 ## Auditoría clínica
 Se aplicaron las correcciones del auditor con `herramientas/parches/patch_enarm_v1.0_auditoria.py` (CAD moderada con HCO3 12, zona discriminatoria de hCG, ATLS 11.ª, AAS en Kawasaki, ácido tranexámico, etc.). Decisiones pendientes del médico, marcadas «POR PRECISAR»: corte de potasio 3.3 (GPC/ADA 2009) vs 3.5 (consenso 2024), AAS 81 vs 150 mg, volumen del Plan B, edades CENSIA, códigos y años de GPC.

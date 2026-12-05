@@ -75,7 +75,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
    - ~~Decisiones del médico que dejó la auditoría clínica~~ resueltas (5 dic 2026, «Corazón y no cuenta»: extremidad a la altura del corazón; corregir tras un error no cuenta como acierto, v0.1.1). Texto original: posición de la extremidad en síndrome compartimental (la app enseña «a la altura del corazón»; el texto de BOAST 2025 dice «limb elevated»), y si las opciones de «rescate» de los casos interactivos (corregir tras un error) cuentan como acierto. La auditoría ya corrigió FLOW, WRIST, tiempos BOAST 2017, EAC a 36 h, enoxaparina tras neuroaxial (ASRA 2018) y los años de AAOS DDH 2022, BOAST compartimental 2025, ATLS 11.ª 2025, NICE CG124 2023 y AAOS/METRC 2022.
 7d. **ENARM Assist v1.0** publicada (5 dic 2026) y enlazada en el Hub v0.16. Banco en borrador (24 casos, 80 reactivos, 66 perlas).
    - Decisiones del médico (POR PRECISAR): potasio 3.3 vs 3.5 en CAD, AAS 81 vs 150 mg, volumen del Plan B, edades CENSIA, códigos y años de GPC.
-   - Correr `pruebas/e2e_ra.cjs` en la computadora del médico (ya incluye ENARM); en la sesión de Claude el permiso de levantar el puente local quedó bloqueado.
+   - `pruebas/e2e_ra.cjs` con ENARM: 164/164 (5 dic 2026, puente local).
    - v1.1: ampliar el banco (meta ≥ 280 reactivos para un simulacro completo real) y aprobar casos.
 8. **Pendientes clínicos del médico (POR PRECISAR):**
    - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.

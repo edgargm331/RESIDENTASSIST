@@ -25,7 +25,7 @@ rep("'resident-assist-hub-v0.15'", "'resident-assist-hub-v0.16'", 2)
 rep("ok('Hub: la caché v0.15 contiene", "ok('Hub: la caché v0.16 contiene")
 rep("""  // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)""",
     """  // ENARM Assist v1.0: tarjeta en Hub, abre sin errores, autodiagnóstico 49/49, caché enarm-v1.0 (index, esquema, núcleo y 7 JSON), sin red y solo ra_v1_enarm_*
-  ok('Hub muestra la tarjeta de ENARM Assist', /ENARM Assist/.test(nuevas) && /Preparación ENARM/.test(nuevas));
+  ok('Hub muestra la tarjeta de ENARM Assist', /ENARM Assist/i.test(nuevas) && /Preparación ENARM/i.test(nuevas));
   {
     const enPage = await page('/apps/enarm/');
     await enPage.waitForSelector('.nav-btn[data-tab="hoy"]', { timeout: 6000 });

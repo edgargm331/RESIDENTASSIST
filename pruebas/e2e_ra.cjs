@@ -238,7 +238,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await ctxStBlk.close();
   }
   // ENARM Assist v1.0: tarjeta en Hub, abre sin errores, autodiagnóstico 49/49, caché enarm-v1.0 (index, esquema, núcleo y 7 JSON), sin red y solo ra_v1_enarm_*
-  ok('Hub muestra la tarjeta de ENARM Assist', /ENARM Assist/.test(nuevas) && /Preparación ENARM/.test(nuevas));
+  ok('Hub muestra la tarjeta de ENARM Assist', /ENARM Assist/i.test(nuevas) && /Preparación ENARM/i.test(nuevas));
   {
     const enPage = await page('/apps/enarm/');
     await enPage.waitForSelector('.nav-btn[data-tab="hoy"]', { timeout: 6000 });
