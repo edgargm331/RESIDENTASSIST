@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.6.2 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.6.3 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -658,7 +658,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.6.2</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.6.3</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1603,7 +1603,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.6.2</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.6.3</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1672,7 +1672,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.2</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.3</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1712,8 +1712,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (90 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (90)</button>
+        <h4>Autodiagnóstico determinístico (91 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (91)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1864,6 +1864,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../../core/ra-core-1.1.js"></script>
+  <script src="../../core/ra-cie10-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1871,7 +1872,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.2", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.3", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -3365,7 +3366,11 @@
             embarazo: emb === "embarazo", lactancia: emb === "lactancia", hepatopatia: !!((px && px.hepato) || ctx.hepato),
             alergias: { clases: raAlergiaClases(px ? px.alergias : "", bl), texto: px ? String(px.alergias || "") : "" }
           },
-          diagnostico: { texto: String(s.diag !== undefined ? s.diag : rxState.diag || ""), cie10: "" },
+          diagnostico: (function () {
+            const rawDx = String(s.diag !== undefined ? s.diag : rxState.diag || "").trim();
+            const mCie = rawDx.match(/\s*\(([A-Z]\d{2}(?:\.[0-9A-Z])?)\)$/);
+            return mCie ? { texto: rawDx.slice(0, mCie.index).trim(), cie10: mCie[1] } : { texto: rawDx, cie10: "" };
+          })(),
           signos: { ta: "", fc: "", temp: "" },
           items: items, indicaciones: String(s.indic !== undefined ? s.indic : rxState.indic || ""),
           alertasOrigen: validateReceta(st.items, ctx)
@@ -4815,7 +4820,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         },
         resultadosPrevios: () => hcEstSel("estadoSecciones.resultadosPrevios", "resultadosPrevios") + hcLista("resultadosPrevios", "Estudios y resultados", [{ k: "fecha", l: "Fecha" }, { k: "estudio", l: "Estudio" }, { k: "resultado", l: "Resultado", t: "area", rows: 2 }]),
         diagnosticos: () => hcEstSel("estadoSecciones.diagnosticos", "diagnosticos") + hcLista("diagnosticos", "Diagnósticos", [
-          { k: "texto", l: "Diagnóstico" }, { k: "cie10.codigo", l: "CIE-10 código (manual)" }, { k: "cie10.texto", l: "CIE-10 texto (manual)" },
+          { k: "texto", l: "Diagnóstico", ph: "Buscar diagnóstico o código CIE-10..." }, { k: "cie10.codigo", l: "CIE-10 código", ph: "Ej. I10 o E11.9" }, { k: "cie10.texto", l: "CIE-10 descripción", ph: "Se llena al seleccionar" },
           { k: "tipo", l: "Tipo", t: "sel", opts: [["principal", "Principal"], ["secundario", "Secundario"]] },
           { k: "certeza", l: "Certeza", t: "sel", opts: [["presuntivo", "Presuntivo"], ["confirmado", "Confirmado"]] }
         ]),
@@ -4898,6 +4903,24 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         }
         hcActualizarProgreso();
       }
+      let hcCieCtrls = [];
+      function hcAttachCie10() {
+        while (hcCieCtrls.length) {
+          const c = hcCieCtrls.pop();
+          if (c && typeof c.destroy === "function") c.destroy();
+        }
+        if (!(window.RACIE10 && typeof window.RACIE10.attach === "function")) return;
+        const sec = $("hc-form").querySelector('details[data-sec="diagnosticos"]');
+        if (!sec) return;
+        sec.querySelectorAll(".hc-item").forEach((item) => {
+          const diagInput = item.querySelector('input[data-hc^="diagnosticos."][data-hc$=".texto"]:not([data-hc$=".cie10.texto"])');
+          const codeInput = item.querySelector('input[data-hc$=".cie10.codigo"]');
+          const textInput = item.querySelector('input[data-hc$=".cie10.texto"]');
+          if (!diagInput || !codeInput) return;
+          const ctrl = window.RACIE10.attach({ diagInput, codeInput, textInput });
+          if (ctrl) hcCieCtrls.push(ctrl);
+        });
+      }
       function hcRender() {
         if (!hcDoc) return;
         const modal = $("modal-hc").querySelector(".modal"), st = modal.scrollTop;
@@ -4909,6 +4932,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         $("hc-resumen").textContent = [id.iniciales || initialsOf(id.nombre), ed, id.sexo].filter(Boolean).join(" · ") +
           (cad && !isNaN(cad.getTime()) ? " · caduca con la ficha: " + formatFechaMx(cad) + " " + cad.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" }) : "");
         hcActualizarProgreso();
+        hcAttachCie10();
       }
 
       function hcAbrir(fichaId) {
@@ -5276,7 +5300,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 90 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 91 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -5400,7 +5424,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 90 Pruebas Determinísticas Reales
+      // 91 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -6138,6 +6162,15 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             const e = Array.from(document.querySelectorAll("#cron-subnav .tile[data-calc]")).map((x) => x.dataset.calc);
             return e.indexOf("lipidos") >= 0 && !!$("calc-lipidos") && !!document.querySelector('#rx-proto-grid .tile[data-proto="lipidos"]') && !!$("rx-extra-lipidos") &&
               JUMP_ITEMS.some((x) => /Lípidos/.test(x.lbl)) && JUMP_ITEMS.some((x) => /Estatinas/.test(x.lbl));
+          }],
+          ["v1.6.3 Biblioteca CIE-10: catálogo >=13,000, siglas (HTA/DM2/apendicitis) y autocompletado conectado", () => {
+            return !!window.RACIE10 && window.RACIE10.count() >= 13000 &&
+              window.RACIE10.search("HTA", { limit: 3 })[0].c === "I10" &&
+              window.RACIE10.search("DM2", { limit: 5 }).some((x) => x.c === "E11.9") &&
+              window.RACIE10.search("apendicitis", { limit: 5 }).some((x) => x.c === "K35.8") &&
+              $("ficha-dx").dataset.cie10Attached === "1" &&
+              $("nota-dx").dataset.cie10Attached === "1" &&
+              $("rx-receta-diag").dataset.cie10Attached === "1";
           }]
         ];
         let ok = 0; const fails = [];
@@ -6177,6 +6210,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       renderProtocol();
       const fInit = getActiveFicha();
       if (fInit) syncFichaToApp(fInit);
+      if (window.RACIE10 && typeof window.RACIE10.attach === "function") {
+        window.RACIE10.attach({ diagInput: $("ficha-dx"), mode: "single" });
+        window.RACIE10.attach({ diagInput: $("nota-dx"), mode: "single" });
+        window.RACIE10.attach({ diagInput: $("rx-receta-diag"), mode: "single" });
+      }
     })();
   </script>
 </body>

@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.19 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.20 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -471,7 +471,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.19</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.20</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -727,7 +727,7 @@
           <div id="rx-px-banner" class="alert warn">Selecciona un paciente en Pacientes o escribe los datos mínimos.</div>
           <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-rx-repeat">Repetir su última receta</button>
           <div class="grid-2">
-            <div><label class="mini-label" for="rx-diag">Diagnóstico * (RIS)</label><input type="text" id="rx-diag" placeholder="Ej. Faringoamigdalitis aguda" /></div>
+            <div><label class="mini-label" for="rx-diag">Diagnóstico * (RIS)</label><input type="text" id="rx-diag" placeholder="Ej. Faringoamigdalitis aguda (busca CIE-10)" /></div>
             <div><label class="mini-label" for="rx-cie10">CIE-10 (opcional)</label><input type="text" id="rx-cie10" placeholder="Ej. J03.9" /></div>
           </div>
           <div class="grid-3">
@@ -940,8 +940,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (97 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (97)</button>
+          <h3>Autodiagnóstico determinístico (98 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (98)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1168,7 +1168,7 @@
       </div>
       <div><label class="mini-label" for="est-px">Paciente *</label><select id="est-px"></select></div>
       <div class="grid-2" style="align-items:end">
-        <div><label class="mini-label" for="est-diag">Diagnóstico / impresión *</label><input type="text" id="est-diag" placeholder="Ej. Diabetes mellitus tipo 2" /></div>
+        <div><label class="mini-label" for="est-diag">Diagnóstico / impresión *</label><input type="text" id="est-diag" placeholder="Ej. Diabetes mellitus tipo 2 (busca CIE-10)" /></div>
         <div><label class="mini-label" for="est-cie10">CIE-10 (opcional)</label><input type="text" id="est-cie10" placeholder="Ej. E11.9" /></div>
       </div>
       <div><label class="mini-label" for="est-datos">Datos clínicos relevantes</label><textarea id="est-datos" placeholder="Texto libre"></textarea></div>
@@ -1209,7 +1209,7 @@
       </div>
       <div><label class="mini-label" for="ref-resumen">Resumen clínico *</label><textarea id="ref-resumen" placeholder="Padecimiento actual, hallazgos y evolución"></textarea></div>
       <div class="grid-2" style="align-items:end">
-        <div><label class="mini-label" for="ref-diag">Impresión diagnóstica *</label><input type="text" id="ref-diag" placeholder="Diagnóstico" /></div>
+        <div><label class="mini-label" for="ref-diag">Impresión diagnóstica *</label><input type="text" id="ref-diag" placeholder="Diagnóstico (busca CIE-10)" /></div>
         <div><label class="mini-label" for="ref-cie10">CIE-10 (opcional)</label><input type="text" id="ref-cie10" placeholder="Ej. K35.8" /></div>
       </div>
       <div><label class="mini-label" for="ref-terap">Terapéutica empleada *</label><textarea id="ref-terap" placeholder="Tratamiento dado. Escribe «Ninguna» si no hubo."></textarea></div>
@@ -1234,13 +1234,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="../../core/ra-core-1.1.js"></script>
+  <script src="../../core/ra-cie10-1.0.js"></script>
   <script src="./catalogo.js"></script>
   <script src="./jspdf.umd.min.js"></script>
   <script>
     (function () {
       "use strict";
 
-      const VERSION = "1.19";
+      const VERSION = "1.20";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -5432,7 +5433,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 97 Pruebas determinísticas */
+      /* --------------------------------------------------- 98 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -6474,6 +6475,16 @@
           return hasMq && okDom && parseFloat(navCs.width) <= 260 && parseFloat(bodyCs.paddingLeft) >= 220;
         });
 
+        t("98. Biblioteca CIE-10 (v1.20): catálogo >=13,000, siglas (HTA/DM2/faringoamigdalitis) y autocompletado conectado", () => {
+          return !!window.RACIE10 && window.RACIE10.count() >= 13000 &&
+            window.RACIE10.search("HTA", { limit: 3 })[0].c === "I10" &&
+            window.RACIE10.search("DM2", { limit: 5 }).some((x) => x.c === "E11.9") &&
+            window.RACIE10.search("faringoamigdalitis", { limit: 5 }).some((x) => /^J03/.test(x.c)) &&
+            $("rx-diag").dataset.cie10Attached === "1" &&
+            $("est-diag").dataset.cie10Attached === "1" &&
+            $("ref-diag").dataset.cie10Attached === "1";
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
@@ -6505,6 +6516,11 @@
         try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
         renderAll();
       });
+      if (window.RACIE10 && typeof window.RACIE10.attach === "function") {
+        window.RACIE10.attach({ diagInput: $("rx-diag"), codeInput: $("rx-cie10") });
+        window.RACIE10.attach({ diagInput: $("est-diag"), codeInput: $("est-cie10") });
+        window.RACIE10.attach({ diagInput: $("ref-diag"), codeInput: $("ref-cie10") });
+      }
       renderAll();
     })();
   </script>

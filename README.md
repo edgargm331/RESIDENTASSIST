@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.12
+# Resident Assist (`residentassist.app`) — v0.13
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -11,7 +11,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.6.2  (90 pruebas)
+    ├── mg/    MG Assist v1.6.3  (91 pruebas)
     ├── cx/    Cx Assist v1.10    (52 pruebas)
     ├── gyo/   GyO Assist v1.9   (53 pruebas)
     ├── mi/    MI Assist v1.9    (55 pruebas)
@@ -26,7 +26,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── radio/ Radio Assist v1.4 (54 pruebas)
     ├── derma/ Derma Assist v1.1 (77 pruebas)
     ├── uci/   UCI Assist v1.1   (76 pruebas, medicina crítica)
-    ├── receta/ Recetario v1.19     (97 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
+    ├── receta/ Recetario v1.20     (98 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```
 

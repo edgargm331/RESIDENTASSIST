@@ -18,3 +18,8 @@
 - **Precaché:** `"../../core/ra-core-1.0.js"` va en `CORE_ASSETS` del `sw.js` de cada app (instalación atómica).
 - **Detección en la app:** `const RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;`. Si no carga, las calculadoras siguen y la IA y el respaldo avisan «Recarga con internet».
 - **Pruebas:** `node --test pruebas/ra-core.test.cjs` (1.0) y `node --test pruebas/ra-core-1.1.test.cjs` (1.1); en navegador, `pruebas/ra-core-selftest.html` y `pruebas/ra-core-1.1-selftest.html`.
+
+## Biblioteca CIE-10 (`ra-cie10-1.0.js`)
+- **Catálogo offline CIE-10 OMS en español (14,259 códigos, 22 capítulos I–XXII, Cap. XXII COVID-19/RAM y K35 actualizado):** define `window.RACIE10` (ES5 puro, cero DOM/red al cargar; regenerable con `herramientas/cie10/build_cie10.py`).
+- **API:** `count()`, `chapters`, `chapterOf(code)`, `get(code)`, `search(query, { limit, chapter })` (insensible a acentos/mayúsculas, códigos con o sin punto, ~65 abreviaturas clínicas frecuentes como HTA/DM2/IVU/EPOC, y expansión `fx`→`fractura`), y `attach({ diagInput, codeInput, textInput, mode, limit, onSelect })` para autocompletado flotante Base44.
+- **Pruebas:** `node --test pruebas/ra-cie10.test.cjs`.
