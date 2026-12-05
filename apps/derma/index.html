@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Derma Assist v1.0 · Tema "Base44" (Núcleo Resident Assist)
+       Derma Assist v1.1 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -585,7 +585,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Derma</span>
-        <h1>Derma Assist <span class="spec-pill">v1.0</span></h1>
+        <h1>Derma Assist <span class="spec-pill">v1.1</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -741,7 +741,7 @@
         <div id="calc-ctop" class="calc-panel">
           <div class="card">
             <div class="card-head"><h3><svg class="ic gold"><use href="#i-droplets"/></svg>Corticoide tópico por zona y FTU</h3><span class="badge" id="ct-badge">--</span></div>
-            <p class="cfg-help">4 potencias: baja, media (POR PRECISAR), alta y muy alta. Sin muy alta potencia en menores de 12 años. 1 FTU = 0.5 g.</p>
+            <p class="cfg-help">4 potencias: baja, media (mometasona 0.1 %, desde los 2 años), alta y muy alta. Sin muy alta potencia en menores de 12 años. 1 FTU = 0.5 g.</p>
             <div class="inset"><div class="grid-2"><label class="field">Edad (años)<input type="number" id="ct-edad" class="ct-in" inputmode="decimal" step="0.5" min="0" max="110" placeholder="30" /></label><label class="field">Gravedad<span class="select-wrap"><select id="ct-sev" class="ct-in"><option value="leve">Leve</option><option value="moderada">Moderada</option><option value="grave">Grave</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label></div><label class="field">Zona<span class="select-wrap"><select id="ct-zona" class="ct-in"><option value="tronco_ext">Tronco y extremidades</option><option value="cara_pliegues">Cara, párpados, pliegues, genitales o pañal</option><option value="palmas_plantas">Palmas y plantas</option><option value="cuero">Cuero cabelludo</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label><div class="mini-label">Regiones afectadas (unidades de punta de dedo, FTU)</div><div class="checks"><label class="check-pill"><input type="checkbox" class="ct-in ct-reg" data-reg="cabeza_cuello" value="cabeza_cuello" /> Cabeza y cuello</label><label class="check-pill"><input type="checkbox" class="ct-in ct-reg" data-reg="brazo" value="brazo_der" /> Brazo y mano der.</label><label class="check-pill"><input type="checkbox" class="ct-in ct-reg" data-reg="brazo" value="brazo_izq" /> Brazo y mano izq.</label><label class="check-pill"><input type="checkbox" class="ct-in ct-reg" data-reg="pierna" value="pierna_der" /> Pierna y pie der.</label><label class="check-pill"><input type="checkbox" class="ct-in ct-reg" data-reg="pierna" value="pierna_izq" /> Pierna y pie izq.</label><label class="check-pill"><input type="checkbox" class="ct-in ct-reg" data-reg="tronco_ant" value="tronco_ant" /> Tronco anterior</label><label class="check-pill"><input type="checkbox" class="ct-in ct-reg" data-reg="tronco_post" value="tronco_post" /> Tronco posterior (con glúteos)</label></div></div>
             <div id="ct-res" class="alert"></div>
             <div class="btn-duo"><button type="button" class="btn btn-primary btn-lg" id="btn-ct-rx"><svg class="ic"><use href="#i-pill"/></svg>Abrir protocolo</button><button type="button" class="btn btn-secondary btn-lg" id="btn-ct-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button></div>
@@ -1154,7 +1154,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Derma Assist v1.0</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Derma Assist v1.1</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1221,7 +1221,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Derma Assist v1.0</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Derma Assist v1.1</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1261,8 +1261,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (75 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (75)</button>
+        <h4>Autodiagnóstico determinístico (77 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (77)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1369,7 +1369,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → DERMA ASSIST)
       ======================================================= */
-      const APP_META = { id: "derma-assist", name: "Derma Assist", specialty: "dermatologia", version: "1.0", prefix: "ra_v1_" };
+      const APP_META = { id: "derma-assist", name: "Derma Assist", specialty: "dermatologia", version: "1.1", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1549,10 +1549,10 @@
         scorad: { titulo: "SCORAD / oSCORAD (dermatitis atópica)", fuente: "European Task Force on Atopic Dermatitis, Dermatology 1993 (SCORAD = A/5 + 7B/2 + C); Kunz et al., Dermatology 1997 (oSCORAD sin C: < 15 leve, 15–40 moderada, > 40 grave)." },
         easi: { titulo: "EASI (dermatitis atópica)", fuente: "Hanifin et al., Exp Dermatol 2001 (EASI); Leshem et al., Br J Dermatol 2015 (bandas de gravedad). Pesos de adulto (≥ 8 años) y de niño (0–7 años)." },
         abcde: { titulo: "ABCDE y «patito feo» (lesión pigmentada)", fuente: "Friedman, Rigel y Kopf, CA Cancer J Clin 1985 (ABCD, con E de evolución); E: Abbasi, JAMA 2004; Grob y Bonerandi, Arch Dermatol 1998 (signo del patito feo). Lista de cotejo: no diagnostica melanoma. Marco nacional: GPC IMSS-099-08 (melanoma cutáneo)." },
-        ctop: { titulo: "Corticoide tópico por zona y FTU", fuente: "Long y Finlay, Clin Exp Dermatol 1991 (unidad de punta de dedo, 1 FTU = 0.5 g en el adulto); Long et al., Br J Dermatol 1998 (FTU pediátrica por edad; valores según la tabla del BNF 2025, POR PRECISAR verificar contra el original); potencia por gravedad según GPC IMSS-706-14 (2014) y NICE CG57 (leve baja, moderada media, grave alta; < 12 años: moderada baja; < 1 año: tope en baja; muy alta solo ≥ 12 años en palmas, plantas o cuero cabelludo con enfermedad grave); potencias en 4 grupos (la potencia media no tiene fármaco puro en el catálogo del Recetario: POR PRECISAR). Clobetasol: máx. 50 g/semana y 2 semanas continuas (tope del catálogo del Recetario)." },
+        ctop: { titulo: "Corticoide tópico por zona y FTU", fuente: "Long y Finlay, Clin Exp Dermatol 1991 (unidad de punta de dedo, 1 FTU = 0.5 g en el adulto); Long et al., Br J Dermatol 1998 (FTU pediátrica por edad; valores según la tabla del BNF 2025, POR PRECISAR verificar contra el original); potencia por gravedad según GPC IMSS-706-14 (2014) y NICE CG57 (leve baja, moderada media = mometasona furoato 0.1 % c/24 h solo desde los 2 años, criterio del médico, 5 dic 2026, grave alta; < 2 años: moderada baja; < 1 año: tope en baja; muy alta solo ≥ 12 años en palmas, plantas o cuero cabelludo con enfermedad grave); potencias en 4 grupos (media: mometasona furoato 0.1 %, catálogo del Recetario). Clobetasol: máx. 50 g/semana y 2 semanas continuas (tope del catálogo del Recetario)." },
         sjs: { titulo: "SJS/NET: urgencia", fuente: "Creamer et al., UK guidelines for SJS/TEN, Br J Dermatol 2016; Bastuji-Garin et al., J Invest Dermatol 2000. Sin dosis de inmunomoduladores (ciclosporina, IgIV, esteroide) en la v1.0: POR PRECISAR. Marco nacional: GPC IMSS-398-10 (SJS/NET)." },
         dress: { titulo: "DRESS: urgencia", fuente: "Kardaun et al., Br J Dermatol 2013; Kardaun et al., Br J Dermatol 2007. Dosis de esteroide sistémico: POR PRECISAR (en la v1.0 solo valoración por dermatología o medicina interna)." },
-        urt: { titulo: "Urticaria, angioedema y anafilaxia", fuente: "Urticaria: EAACI/GA²LEN/EuroGuiDerm/APAAACI 2021, Zuberbier et al., Allergy 2022 (antihistamínico H1 de 2.ª generación a dosis estándar; niños: cetirizina 0.25 mg/kg/día desde los 6 meses, copiada de Pedi Assist). Anafilaxia: WAO Anaphylaxis Guidance 2020, Cardona et al., World Allergy Organ J 2020 (adrenalina IM 0.01 mg/kg de 1 mg/mL; máx. 0.3 mg en < 12 años y 0.5 mg en ≥ 12 años o adultos; tope pediátrico 0.3 mg pendiente de confirmar por el médico; Urg usa 0.5; en betabloqueo, glucagón: adulto 1–5 mg IV, niño 20–30 mcg/kg IV, máx. 1 mg). Marco nacional: GPC ISSSTE-661-13 (urticaria) y Guía Mexicana de Urticaria, Rev Alerg Mex 2014." },
+        urt: { titulo: "Urticaria, angioedema y anafilaxia", fuente: "Urticaria: EAACI/GA²LEN/EuroGuiDerm/APAAACI 2021, Zuberbier et al., Allergy 2022 (antihistamínico H1 de 2.ª generación a dosis estándar; niños: cetirizina 0.25 mg/kg/día desde los 6 meses, copiada de Pedi Assist). Anafilaxia: WAO Anaphylaxis Guidance 2020, Cardona et al., World Allergy Organ J 2020 (adrenalina IM 0.01 mg/kg de 1 mg/mL; máx. 0.3 mg en < 12 años y 0.5 mg en ≥ 12 años o adultos; tope pediátrico 0.3 mg (WAO 2020; criterio del médico, 5 dic 2026); en betabloqueo, glucagón: adulto 1–5 mg IV, niño 20–30 mcg/kg IV, máx. 1 mg). Marco nacional: GPC ISSSTE-661-13 (urticaria) y Guía Mexicana de Urticaria, Rev Alerg Mex 2014." },
         fasc: { titulo: "Infección grave de piel (fascitis necrosante)", fuente: "IDSA 2014, Stevens et al., Clin Infect Dis 2014 (infecciones de piel y tejidos blandos). Sin LRINEC: su sensibilidad es baja y no descarta." },
         zos: { titulo: "Herpes zóster de riesgo", fuente: "Dworkin et al., Clin Infect Dis 2007 (zóster y neuralgia posherpética). Aciclovir IV: dosis POR PRECISAR, sin receta automática. Marco nacional: GPC-SS-217-21 (herpes zóster)." },
         erit: { titulo: "Eritrodermia", fuente: "Sin guía de práctica verificada (2026): POR PRECISAR; manejo según criterio de dermatología. Definición: eritema en más del 90 % de la SCT." },
@@ -1803,10 +1803,10 @@
       }
 
       // 8. CORTICOIDE TÓPICO por zona + FTU (puros + pantalla)
-      // Potencia: 1 baja, 2 media (POR PRECISAR: sin fármaco puro en el catálogo), 3 alta, 4 muy alta
+      // Potencia: 1 baja, 2 media (mometasona furoato 0.1 %, solo ≥ 2 años), 3 alta, 4 muy alta
       const CT_POT_NOMBRE = { 1: "baja", 2: "media", 3: "alta", 4: "muy alta" };
-      const CT_FARMACO = { 1: "hidrocortisona_topica", 3: "betametasona_topica", 4: "clobetasol" };
-      const CT_POT_DE = { hidrocortisona_topica: 1, betametasona_topica: 3, mometasona_topica: 3, clobetasol: 4 };
+      const CT_FARMACO = { 1: "hidrocortisona_topica", 2: "mometasona", 3: "betametasona_topica", 4: "clobetasol" };
+      const CT_POT_DE = { hidrocortisona_topica: 1, betametasona_topica: 3, mometasona: 2, clobetasol: 4 };
       // Zona: cara_pliegues (cara, párpados, pliegues, genitales, área del pañal) | tronco_ext | palmas_plantas | cuero
       function ctMaxPot(zona, edad) {
         let max = zona === "cara_pliegues" ? 1 : 4;
@@ -1815,15 +1815,17 @@
         return max;
       }
       // Gravedad → potencia (GPC IMSS-706-14, 2014; NICE CG57): leve = baja, moderada = media, grave = alta.
-      // < 12 años: moderada = baja (media: POR PRECISAR). < 1 año: tope en baja. Muy alta: solo ≥ 12 años, palmas/plantas/cuero y grave.
-      // La potencia media no tiene fármaco puro en el catálogo del Recetario: se propone el grupo bajo y decide el médico.
+      // Moderada = mometasona (media) desde los 2 años; < 2 años: baja (criterio del médico, 5 dic 2026). < 1 año: tope en baja. Muy alta: solo ≥ 12 años, palmas/plantas/cuero y grave.
+      // Mometasona (catId «mometasona») c/24 h; 2–11 años: cara y pliegues máx. 5–7 días.
       function ctDecide(zona, sev, edad) {
         const max = ctMaxPot(zona, edad);
         const ped = Number.isFinite(edad) && edad < 12;
         const want = sev === "leve" ? 1 : sev === "grave" ? ((zona === "palmas_plantas" || zona === "cuero") && !ped ? 4 : 3) : 2;
         let pot = Math.min(want, max);
         const notas = [];
-        if (pot === 2) { pot = 1; notas.push("Gravedad moderada = potencia media, que no tiene fármaco puro en el catálogo del Recetario; se propone baja (potencia media: POR PRECISAR (decisión del médico))."); }
+        if (pot === 2 && !Number.isFinite(edad)) { pot = 1; notas.push("Gravedad moderada sin edad capturada: se propone potencia baja; capture la edad para considerar mometasona (GPC IMSS-706-14 (2014); criterio del médico, 5 dic 2026)."); }
+        else if (pot === 2 && Number.isFinite(edad) && edad < 2) { pot = 1; notas.push("Gravedad moderada en menor de 2 años: no se usa mometasona; se queda en potencia baja (GPC IMSS-706-14 (2014); criterio del médico, 5 dic 2026)."); }
+        else if (pot === 2) notas.push("Gravedad moderada = potencia media: mometasona furoato 0.1 % crema c/24 h, solo desde los 2 años (GPC IMSS-706-14 (2014); criterio del médico, 5 dic 2026)." + (ped ? " De 2 a 11 años, cara y pliegues: máx. 5–7 días." : ""));
         if (Number.isFinite(edad) && edad < 1 && want > 1) notas.push("Menor de 1 año: tope en baja potencia; más potente solo con dermatólogo (NICE CG57).");
         return { pot, max, want, notas };
       }
@@ -1915,7 +1917,7 @@
 
       // U3. URTICARIA / ANGIOEDEMA / ANAFILAXIA (puros + pantalla)
       // Adrenalina IM (WAO 2020): 0.01 mg/kg de 1 mg/mL; máx. 0.3 mg en < 12 años y 0.5 mg en ≥ 12 años o adultos. Sin edad: < 30 kg = tope 0.3 mg.
-      const URT_ADR_NOTA = "Tope pediátrico 0.3 mg pendiente de confirmar por el médico; Urg usa 0.5.";
+      const URT_ADR_NOTA = "Tope pediátrico 0.3 mg (WAO 2020; criterio del médico, 5 dic 2026).";
       const urtPed12 = (peso, edad) => (Number.isFinite(edad) ? edad < 12 : (Number.isFinite(peso) ? peso < 30 : false));
       function epinefrinaDosis(peso, edad) {
         const w = Math.max(3, Number.isFinite(peso) ? peso : 70);
@@ -2070,13 +2072,13 @@
          Las claves de DERMA_DRUGS son ids del catálogo del Recetario (apps/receta/catalogo.js);
          las presentaciones pediátricas llevan sufijo _ped y apuntan al id con «cat».
       ======================================================= */
-      const DERMA_CAT_IDS = ["hidrocortisona_topica", "betametasona_topica", "mometasona_topica", "clobetasol", "tacrolimus_topico", "mupirocina", "acido_fusidico", "ketoconazol_topico", "clotrimazol_topico", "terbinafina_topica", "terbinafina", "permetrina", "ivermectina", "tretinoina_topica", "peroxido_benzoilo", "doxiciclina", "aciclovir", "valaciclovir", "cefalexina", "dicloxacilina", "tmpsmx", "clindamicina", "cetirizina", "loratadina", "bilastina", "fexofenadina", "levocetirizina", "prednisona", "epinefrina", "calamina"];
+      const DERMA_CAT_IDS = ["hidrocortisona_topica", "betametasona_topica", "mometasona", "clobetasol", "tacrolimus_topico", "mupirocina", "acido_fusidico", "ketoconazol_topico", "clotrimazol_topico", "terbinafina_topica", "terbinafina", "permetrina", "ivermectina", "tretinoina_topica", "peroxido_benzoilo", "doxiciclina", "aciclovir", "valaciclovir", "cefalexina", "dicloxacilina", "tmpsmx", "clindamicina", "cetirizina", "loratadina", "bilastina", "fexofenadina", "levocetirizina", "prednisona", "epinefrina", "calamina"];
       /* Fuera del catálogo (se recetarían como medicamento libre; en la v1.0 solo aparecen en texto) */
       const DERMA_LIBRES = ["adapaleno", "pimecrolimus", "griseofulvina", "famciclovir", "emoliente"];
       const DERMA_DRUGS = {
         hidrocortisona_topica: { gen: "Hidrocortisona (tópica)", pres: "crema 1 %", uni: "aplicación", via: "tópica", tipo: "top", pot: 1, maxTxt: "capa fina; sin pasar la cantidad calculada por FTU", surtirUni: "tubo" },
         betametasona_topica: { gen: "Betametasona (tópica)", pres: "crema 0.05 % (dipropionato)", uni: "aplicación", via: "tópica", tipo: "top", pot: 3, maxGSem: 50, maxTxt: "máx. 50 g/semana (catálogo del Recetario)", surtirUni: "tubo" },
-        mometasona_topica: { gen: "Furoato de mometasona (tópico)", pres: "crema 0.1 %", uni: "aplicación", via: "tópica", tipo: "top", pot: 3, maxTxt: "capa fina; duración limitada (POR PRECISAR)", surtirUni: "tubo" },
+        mometasona: { gen: "Furoato de mometasona (tópico)", pres: "crema 0.1 %", uni: "aplicación", via: "tópica", tipo: "top", pot: 2, minEdad: 2, maxTxt: "capa fina c/24 h; solo en ≥ 2 años; 2–11 años en cara y pliegues máx. 5–7 días", surtirUni: "tubo" },
         clobetasol: { gen: "Propionato de clobetasol", pres: "crema 0.05 %", uni: "aplicación", via: "tópica", tipo: "top", pot: 4, maxGSem: 50, maxDias: 14, maxTxt: "máx. 50 g/semana y 2 semanas continuas", surtirUni: "tubo" },
         tacrolimus_topico: { gen: "Tacrolimus (tópico)", pres: "ungüento 0.03 %", uni: "aplicación", via: "tópica", tipo: "top", minEdad: 2, maxTxt: "capa fina en las áreas afectadas, sin oclusión; fotoprotección", surtirUni: "tubo" },
         tacrolimus_topico_01: { cat: "tacrolimus_topico", gen: "Tacrolimus (tópico)", pres: "ungüento 0.1 %", uni: "aplicación", via: "tópica", tipo: "top", minEdad: 16, maxTxt: "capa fina en las áreas afectadas, sin oclusión; fotoprotección", surtirUni: "tubo" },
@@ -2204,7 +2206,7 @@
         };
         // Corticoide tópico por zona y FTU
         const ctop = (zona, sev, regs, titulo) => {
-          const dec = ctDecide(zona, sev, edadA), farm = CT_FARMACO[dec.pot];
+          const dec = ctDecide(zona, sev, edad), farm = CT_FARMACO[dec.pot];
           const ft = ftuTotal(edadA, regs), g = ftuGramos(ft);
           let t = "";
           if (ft === null) return { g: "• Menor de 3 meses: sin cálculo de FTU ni corticoide automático (POR PRECISAR); valoración por pediatría o dermatología.\n", items: [], blocked: true };
@@ -3464,7 +3466,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 75 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 77 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3588,7 +3590,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 75 Pruebas Determinísticas Reales
+      // 77 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -3895,7 +3897,7 @@
           }],
           ["Urticaria/anafilaxia: adrenalina 0.01 mg/kg (máx. 0.3 mg < 12 años, 0.5 mg ≥ 12 años; WAO 2020); bradicinina solo con angioedema sin ronchas", () =>
             epinefrinaDosis(20).mg === 0.2 && epinefrinaDosis(70).mg === 0.5 && epinefrinaDosis(49).mg === 0.49 && epinefrinaDosis(70).minMg === 0.3 &&
-            epinefrinaDosis(40, 8).mg === 0.3 && epinefrinaDosis(70, 8).mg === 0.3 && epinefrinaDosis(40, 14).mg === 0.4 && epinefrinaDosis(70, 30).mg === 0.5 && epinefrinaDosis(29).tope === 0.3 && epinefrinaDosis(35).tope === 0.5 && /pendiente de confirmar por el médico; Urg usa 0\.5/.test(URT_ADR_NOTA) &&
+            epinefrinaDosis(40, 8).mg === 0.3 && epinefrinaDosis(70, 8).mg === 0.3 && epinefrinaDosis(40, 14).mg === 0.4 && epinefrinaDosis(70, 30).mg === 0.5 && epinefrinaDosis(29).tope === 0.3 && epinefrinaDosis(35).tope === 0.5 && /WAO 2020; criterio del médico, 5 dic 2026/.test(URT_ADR_NOTA) &&
             computeUrt({ ronchas: true, resp: true }).tipo === "anafilaxia" && computeUrt({ angio: true, hipot: true }).tipo === "anafilaxia" && computeUrt({ angio: true }).tipo === "bradicinina" && computeUrt({ angio: true, ieca: true }).tipo === "bradicinina" &&
             computeUrt({ ronchas: true, ieca: true }).tipo === "urticaria" && computeUrt({ ronchas: true, angio: true, ieca: true }).tipo === "urticaria" && computeUrt({ ieca: true }).tipo === "nada" && computeUrt({ ronchas: true }).tipo === "urticaria"],
           ["Glucagón en betabloqueo: adulto 1–5 mg IV; niño 20–30 mcg/kg IV, máx. 1 mg (WAO 2020)", () => {
@@ -3908,12 +3910,25 @@
               cetirizinaAdulto(30).freq === 24 && cetirizinaAdulto(29).freq === 48 && cetirizinaAdulto(9).bloquea === true && buildProtocolData("urt", { edad: 6, peso: 20, tfg: 40 }).blocked === true &&
               validateReceta([{ key: "cetirizina", cant: 1, freq: 24, dias: 7 }], { tfg: 8 }).some((x) => x.indexOf("RENAL") !== -1);
           }],
-          ["Corticoide por gravedad (IMSS-706-14, NICE CG57): leve baja, moderada media (sin fármaco puro: se propone baja), grave alta; < 12 años moderada baja; < 1 año tope baja", () => {
+          ["Corticoide por gravedad (IMSS-706-14, NICE CG57): leve baja, moderada media (mometasona), grave alta; < 2 años moderada baja; < 1 año tope baja", () => {
             const l = ctDecide("tronco_ext", "leve", 30), m = ctDecide("tronco_ext", "moderada", 30), g = ctDecide("tronco_ext", "grave", 30), mp = ctDecide("tronco_ext", "moderada", 8), b = ctDecide("tronco_ext", "grave", 0.5);
-            return l.pot === 1 && g.pot === 3 && m.want === 2 && m.pot === 1 && m.notas.some((x) => x.indexOf("potencia media: POR PRECISAR (decisión del médico)") !== -1) && mp.pot === 1 && mp.notas.length >= 1 &&
+            return l.pot === 1 && g.pot === 3 && m.want === 2 && m.pot === 2 && m.notas.some((x) => x.indexOf("criterio del médico, 5 dic 2026") !== -1) && mp.pot === 2 && mp.notas.length >= 1 &&
               b.pot === 1 && b.notas.some((x) => x.indexOf("NICE CG57") !== -1) && ctDecide("palmas_plantas", "grave", 30).pot === 4 && ctDecide("palmas_plantas", "grave", 8).pot === 3 && ctMaxPot("tronco_ext", 0.5) === 1 &&
-              ftuTotal(0.5, ["cabeza_cuello"]) === 1 && ftuTotal(0.9, ["tronco_ant"]) === 1 && ftuNota(11.5) !== "" && ftuNota(8) === "" && ftuNota(30) === "";
+              ftuTotal(0.5, ["cabeza_cuello"]) === 1 && ftuTotal(0.9, ["tronco_ant"]) === 1 && ftuNota(11.5) !== "" && ftuNota(8) === "" && ftuNota(30) === "" &&
+              ctDecide("tronco_ext", "moderada", NaN).pot === 1 && ctDecide("tronco_ext", "moderada", NaN).notas.some((x) => x.indexOf("capture la edad para considerar mometasona") !== -1) &&
+              buildProtocolData("ctop", { edad: NaN, peso: 20, tfg: 90, ct: { zona: "tronco_ext", sev: "moderada", regs: ["tronco_ant"] } }).items[0].key === "hidrocortisona_topica";
           }],
+          ["Dermatitis moderada: adulto mometasona c/24 h; 1 año baja; 5 años mometasona con aviso de cara y pliegues (GPC IMSS-706-14; criterio del médico)", () => {
+            const cx = (edad) => ({ edad, peso: 20, tfg: 90, ct: { zona: "tronco_ext", sev: "moderada", regs: ["tronco_ant"] } });
+            const a = buildProtocolData("ctop", cx(35)), n1 = buildProtocolData("ctop", cx(1)), n5 = buildProtocolData("ctop", cx(5));
+            const dA = ctDecide("tronco_ext", "moderada", 35), d5 = ctDecide("tronco_ext", "moderada", 5);
+            return dA.pot === 2 && CT_FARMACO[2] === "mometasona" && a.items[0].key === "mometasona" && a.items[0].freq === 24 && !dA.notas.some((x) => x.indexOf("5–7 días") !== -1) &&
+              ctDecide("tronco_ext", "moderada", 1).pot === 1 && n1.items[0].key === "hidrocortisona_topica" && d5.pot === 2 && n5.items[0].key === "mometasona" && n5.items[0].freq === 24 &&
+              d5.notas.some((x) => x.indexOf("cara y pliegues: máx. 5–7 días") !== -1) && ctDecide("tronco_ext", "moderada", 14).pot === 2 && ctDecide("cara_pliegues", "moderada", 35).pot === 1 &&
+              DERMA_CAT_IDS.indexOf("mometasona") !== -1 && validateReceta([{ key: "mometasona", cant: 1, freq: 24, dias: 7 }], { edad: 1 }).some((x) => x.indexOf("EDAD") !== -1);
+          }],
+          ["Adrenalina IM: tope 0.3 mg en < 12 años confirmado, sin textos «pendiente» ni «Urg usa»", () =>
+            !/pendiente|Urg usa/i.test(URT_ADR_NOTA) && /WAO 2020; criterio del médico, 5 dic 2026/.test(URT_ADR_NOTA) && !/pendiente|Urg usa/i.test(DERMA_TOPICS.urt.fuente) && /criterio del médico, 5 dic 2026/.test(DERMA_TOPICS.urt.fuente) && epinefrinaDosis(40, 8).tope === 0.3],
           ["Corticoide a surtir: tubos = ceil(g totales / g del tubo); sin gramos en el catálogo, 1 tubo y POR PRECISAR", () => {
             const it = { key: "betametasona_topica", cant: 1, freq: 24, dias: 7, g: 6 }, d = DERMA_DRUGS.betametasona_topica;
             const sin = formatRxItem(it);
