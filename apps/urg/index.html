@@ -1655,7 +1655,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.6 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.7 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2253,6 +2253,9 @@
               <label class="field">Grupo etario
                 <span class="select-wrap"><select id="ana-group"><option value="adulto">Adulto / &ge; 50 kg</option><option value="ped">Pediátrico (&lt; 50 kg · 0.01 mg/kg)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span>
               </label>
+              <label class="field">Edad (años, opcional)
+                <input type="number" id="ana-age" value="" min="0" max="120" step="1" placeholder="Sin edad: se usa el peso" />
+              </label>
             </div>
             <div class="check-stack">
               <label class="check-row"><input type="checkbox" id="ana-bb" /> Paciente en tratamiento con Betabloqueadores (considerar Glucagón 1–5 mg IV si refractaria)</label>
@@ -2260,7 +2263,7 @@
             </div>
             <div id="ana-output"></div>
             <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" id="btn-ana-to-note">Enviar manejo anafilaxia a Nota</button></div>
-            <p class="ref-text">Ref.: WAO Anaphylaxis Guidance 2020 / EAACI · Nunca retrasar adrenalina IM por antihistamínicos o esteroides.</p>
+            <p class="ref-text">Ref.: WAO Anaphylaxis Guidance 2020 / EAACI · Adrenalina IM 0.01 mg/kg, tope pediátrico 0.3 mg (WAO 2020; criterio del médico, 5 dic 2026), 0.5 mg en ≥ 12 años o adultos · Nunca retrasar adrenalina IM por antihistamínicos o esteroides.</p>
           </div>
 
           <!-- 2.5 STATUS EPILÉPTICO -->
@@ -2782,7 +2785,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.6</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.7</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2874,7 +2877,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.6</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.7</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2953,9 +2956,9 @@
         <div id="bk-alert" class="alert"></div>
       </div>
 
-      <!-- Suite de 58 pruebas determinísticas -->
+      <!-- Suite de 59 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (58 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (59 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3065,7 +3068,7 @@
   /* =========================================================================
    * 1. CONFIGURACIÓN, CLAVES COMPARTIDAS ra_v1_ Y UTILIDADES BASE
    * ========================================================================= */
-  var APP_VERSION = "1.6.0";
+  var APP_VERSION = "1.7.0";
   var RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
   var RA_CORE_MSG = "Recarga con internet para usar esta función.";
   function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -4139,14 +4142,17 @@
   }
 
   /* 6.4 Anafilaxia */
-  function calcAnaPure(weight, group, onBb, refractory) {
+  function calcAnaPure(weight, group, onBb, refractory, age) {
     var w = Math.max(3, num(weight, 70));
     var isPed = group === "ped" || w < 50;
-    var epiMg = isPed ? Math.min(0.5, round(w * 0.01, 2)) : 0.5;
+    var hasAge = age !== undefined && age !== null && String(age).trim() !== "" && isFinite(Number(age)) && Number(age) >= 0;
+    /* Tope: 0.3 mg en < 12 años (sin edad: < 30 kg); 0.5 mg en >= 12 años o adultos (WAO 2020; criterio del médico, 5 dic 2026) */
+    var capMg = hasAge ? (Number(age) < 12 ? 0.3 : 0.5) : (w < 30 ? 0.3 : 0.5);
+    var epiMg = isPed ? Math.min(capMg, round(w * 0.01, 2)) : capMg;
     var epiMinMg = isPed ? epiMg : 0.3;
     var fluidBolus = Math.min(2000, Math.round(w * 20));
     var steps = [
-      "1ª LÍNEA INMEDIATA: Adrenalina 1:1000 (1 mg/mL) " + (isPed ? (epiMg + " mg (" + epiMg + " mL)") : (epiMinMg + "–" + epiMg + " mg (0.3–0.5 mL)")) + " IM en cara anterolateral del muslo. Repetir c/5–15 min si no mejora.",
+      "1ª LÍNEA INMEDIATA: Adrenalina 1:1000 (1 mg/mL) " + (isPed ? (epiMg + " mg (" + epiMg + " mL)") : ((epiMinMg === epiMg ? epiMg : epiMinMg + "–" + epiMg) + " mg (" + (epiMinMg === epiMg ? epiMg : epiMinMg + "–" + epiMg) + " mL)")) + " IM en cara anterolateral del muslo. Repetir c/5–15 min si no mejora.",
       "Retirar desencadenante, decúbito supino con piernas elevadas, O2 alto flujo y preparar vía aérea si estridor/edema laríngeo.",
       "Cristaloides balanceados IV: bolo 20 mL/kg = " + fluidBolus + " mL rápidos.",
       "Adyuvantes (NUNCA sustituyen adrenalina): Salbutamol nebulizado si broncoespasmo, Difenhidramina 25–50 mg IV / Clorfenamina, Hidrocortisona 100–200 mg IV (o Metilprednisolona 1–2 mg/kg)."
@@ -4161,7 +4167,7 @@
   }
 
   function renderAna() {
-    var r = calcAnaPure($("ana-weight").value, $("ana-group").value, $("ana-bb").checked, $("ana-refr").checked);
+    var r = calcAnaPure($("ana-weight").value, $("ana-group").value, $("ana-bb").checked, $("ana-refr").checked, $("ana-age").value);
     $("cv-ana").textContent = r.epiMg + " mg IM";
     $("ana-output").innerHTML =
       '<div class="metrics-row">' +
@@ -5499,7 +5505,7 @@
   }
 
   /* =========================================================================
-   * 11. SUITE DE 58 PRUEBAS DETERMINÍSTICAS (AJUSTES → AUTODIAGNÓSTICO)
+   * 11. SUITE DE 59 PRUEBAS DETERMINÍSTICAS (AJUSTES → AUTODIAGNÓSTICO)
    * ========================================================================= */
   async function runDeterministicTests() {
     var results = [];
@@ -5855,6 +5861,20 @@
       d58 = card58 ? ("tarjeta " + card58.borderTopLeftRadius + ", barra " + (nav58 ? nav58.borderTopLeftRadius + "/" + nav58.bottom : "n/d") + ", dorado " + gold58) : "sin tarjeta";
     } catch (e58) { d58 = String(e58 && e58.message || e58); }
     check("58. v1.6: estilo «Suave» — tarjeta con radio >= 24 px, barra inferior flotante (radio >= 24 px, a >= 10 px del borde) y dorado sin cambios", ok58, d58);
+
+    /* 59: v1.7 · adrenalina IM con tope pediátrico 0.3 mg (ES5) */
+    var ok59 = false, d59 = "";
+    try {
+      var a40a = calcAnaPure(40, "adulto", false, false, 10).epiMg;
+      var a40b = calcAnaPure(40, "adulto", false, false, 14).epiMg;
+      var a60 = calcAnaPure(60, "adulto", false, false, 35).epiMg;
+      var a20 = calcAnaPure(20, "ped", false, false, "").epiMg;
+      var t55 = calcAnaPure(55, "adulto", false, false, 10).steps[0];
+      var okT55 = t55.indexOf("0.3 mg (0.3 mL)") !== -1 && t55.indexOf("0.5") === -1;
+      ok59 = a40a === 0.3 && a40b === 0.4 && a60 === 0.5 && a20 === 0.2 && okT55;
+      d59 = "55 kg/10 a texto " + (okT55 ? "0.3 mL" : "incorrecto") + ", 40 kg/10 a " + a40a + ", 40 kg/14 a " + a40b + ", 60 kg adulto " + a60 + ", 20 kg sin edad " + a20;
+    } catch (e59) { d59 = String(e59 && e59.message || e59); }
+    check("59. v1.7: adrenalina IM anafilaxia con tope 0.3 mg en < 12 años (40 kg/10 a = 0.3; 40 kg/14 a = 0.4; 60 kg adulto = 0.5; 20 kg sin edad = 0.2; 55 kg/10 a dice 0.3 mL y no 0.5)", ok59, d59);
 
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
@@ -6232,7 +6252,7 @@
       appendToNoteResults("TOXICOLOGÍA — " + r.antidote + ":\n" + r.lines.join("\n"));
     });
 
-    ["ana-weight", "ana-group", "ana-bb", "ana-refr"].forEach(function (id) { $(id).addEventListener("input", renderAna); $(id).addEventListener("change", renderAna); });
+    ["ana-weight", "ana-group", "ana-age", "ana-bb", "ana-refr"].forEach(function (id) { $(id).addEventListener("input", renderAna); $(id).addEventListener("change", renderAna); });
     $("btn-ana-to-note").addEventListener("click", function () {
       var r = renderAna();
       appendToNoteResults("ANAFILAXIA: Adrenalina IM 1:1000 " + r.epiMg + " mg + bolo cristaloides " + r.fluidBolus + " mL. " + r.steps[0]);
