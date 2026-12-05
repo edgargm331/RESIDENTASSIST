@@ -28,7 +28,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | orl | ORL Assist | v1.5 | 71 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.5 | 69 | A (derivada de MG) |
 | radio | Radio Assist | v1.4 | 54 | A (derivada de MG) |
-| receta | Recetario | v1.16 | 94 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, jsPDF; sin IA) |
+| receta | Recetario | v1.17 | 95 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, jsPDF; sin IA) |
 | anest | Anest Assist | v1.8 | 58 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |

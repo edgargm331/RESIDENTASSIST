@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.16 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.17 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -382,7 +382,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.16</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.17</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -846,8 +846,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (94 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (94)</button>
+          <h3>Autodiagnóstico determinístico (95 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (95)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1145,7 +1145,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.16";
+      const VERSION = "1.17";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -1164,7 +1164,7 @@
       const INBOX_KEY = "ra_v1_receta_inbox";
       const INBOX_TTL_MS = 10 * 60 * 1000;
       const INBOX_MAX_BYTES = 32 * 1024;
-      const BORR_APPS = { mg: "MG Assist", cx: "Cx Assist", gyo: "GyO Assist", mi: "MI Assist", pedi: "Pedi Assist", orl: "ORL Assist", oftalmo: "Oftalmo Assist", radio: "Radio Assist", psiq: "Psiq Assist", urg: "Urg Assist", geri: "Geri Assist", anest: "Anest Assist" };
+      const BORR_APPS = { mg: "MG Assist", cx: "Cx Assist", gyo: "GyO Assist", mi: "MI Assist", pedi: "Pedi Assist", orl: "ORL Assist", oftalmo: "Oftalmo Assist", radio: "Radio Assist", psiq: "Psiq Assist", urg: "Urg Assist", geri: "Geri Assist", anest: "Anest Assist", derma: "Derma Assist" };
       const GRUPOS_ORD = ["I", "II", "III", "IV", "V", "VI"];
       /* "<app>:<clave de la app>" -> id del catálogo (verificados contra catalogo.js). Lo que no está aquí se busca por nombre o queda libre. */
       const RX_ALIAS = {
@@ -5337,7 +5337,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 94 Pruebas determinísticas */
+      /* --------------------------------------------------- 95 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -5976,7 +5976,7 @@
             m("Persona Nueva").tipo === "ninguno" && m("").tipo === "ninguno" &&
             pre.nombres === "María Fernanda" && pre.apellidos === "Pérez Gómez" && pre.edad === "2" && pre.peso === "12" && pre.id === "" && pre.alergiasClases.join() === "sulfonamida" && pre.tfg === null &&
             volverUrl("mg") === "../mg/" && volverUrl("anest") === "../anest/" && volverUrl("receta") === null && volverUrl("mg/../x") === null && volverUrl("__proto__") === null && volverUrl("constructor") === null && volverUrl(5) === null &&
-            Object.keys(BORR_APPS).join() === "mg,cx,gyo,mi,pedi,orl,oftalmo,radio,psiq,urg,geri,anest" && Object.keys(BORR_APPS).every((k) => volverUrl(k) === "../" + k + "/") &&
+            Object.keys(BORR_APPS).join() === "mg,cx,gyo,mi,pedi,orl,oftalmo,radio,psiq,urg,geri,anest,derma" && Object.keys(BORR_APPS).every((k) => volverUrl(k) === "../" + k + "/") &&
             recetaVersionOk({ version: "1.0.0" }) && recetaVersionOk({ version: "1.1.0" }) && !recetaVersionOk({ version: "2.0.0" }) && !recetaVersionOk(null);
         });
 
@@ -6342,6 +6342,14 @@
           const gold = getComputedStyle(document.body).getPropertyValue("--gold").trim();
           return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10 &&
             !!btn && parseFloat(btn.borderTopLeftRadius) >= 20 && (gold === "#d6a540" || gold === "#b7862c");
+        });
+
+        t("95. Borrador de Derma Assist: origen.app «derma» con catId real se acepta con la etiqueta «Derma Assist»; origen desconocido (uci) se rechaza (v1.17)", () => {
+          const it = Object.assign({}, mkBorr().items[0], { origenKey: "cetirizina", catId: "cetirizina", gen: "Cetirizina", pres: "tabletas de 10 mg", dosis: "1 tableta (10 mg)", mgToma: 10, freqH: 24, dias: 5, cant: 5, unidad: "tabletas" });
+          const v = validateBorrador(mkBorr({ origen: { app: "derma", nombre: "Derma Assist", version: "1.0", protocolo: "urt" }, items: [it] }));
+          const prep = v.ok ? prepararImportacion(v.b) : null;
+          return v.ok === true && BORR_APPS.derma === "Derma Assist" && volverUrl("derma") === "../derma/" && !!prep && prep.ctx.appNombre === "Derma Assist" &&
+            prep.listos.length === 1 && prep.listos[0].via === "catalogo" && !validateBorrador(mkBorr({ origen: { app: "uci" } })).ok && !validateBorrador(mkBorr({ origen: { app: "dermaX" } })).ok;
         });
 
         const passCount = res.filter((x) => x.pass).length;
