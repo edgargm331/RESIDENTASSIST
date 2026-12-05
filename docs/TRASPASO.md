@@ -1,11 +1,17 @@
-# TRASPASO ACTUAL — Resident Assist (4 dic 2026, Claude Code)
+# TRASPASO ACTUAL — Resident Assist (5 dic 2026, Claude Code)
 
 > Lee esta sección primero. Lo de abajo («2 dic 2026») es historia.
 
 ## Regla con Antigravity
 Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al terminar. Nunca dejes trabajo sin commit al cambiar de herramienta.
 
-## Última tanda: Recetario «fluido» estilo Huli+ (4 dic 2026, tarde, Claude Code)
+## Última tanda: Derma y UCI + Hub v0.11 (5 dic 2026)
+- **Derma Assist v1.0** (`apps/derma/`, 75 pruebas) y **UCI Assist v1.0** (`apps/uci/`, 75 pruebas), plantilla A derivadas de ORL (UCI sin receta). Propuestas: `docs/PROPUESTA-DERMA-v1.0.md`, `docs/PROPUESTA-CRITICA-v1.0.md`.
+- **Hub v0.11:** tarjetas en vivo, buscador, respaldo (`BK_APP_IDS`/`BK_LABELS`), 17 especialidades activas. Parche: `herramientas/parches/patch_hub_v0.11.py`. e2e ampliado a las dos apps (143 bien); `ra-core.test.cjs` no se amplía porque compara contra 4f497a8, donde derma y uci no existen; su equivalencia con RACore la cubre su autodiagnóstico.
+- Publicado en tres commits: Derma v1.0, UCI v1.0 y Hub v0.11. Antes ya se publicaron MG v1.6 (DM2), MG v1.6.1 (lípidos ACC/AHA 2026 + PREVENT) y Recetario v1.17.
+- **Pendientes del médico:** tope pediátrico de adrenalina 0.3 mg (Urg usa 0.5); potencia media del corticoide en dermatitis moderada (hoy baja); rangos de midazolam y fentanilo en UCI; regla renal de estatinas en MG; metas de glucosa del adulto mayor; **desplegar el puente v34 (ORL, Oftalmo, Radio) y v35 (Derma, UCI, commit c02eabc)** en Cloudflare.
+
+## Tanda anterior: Recetario «fluido» estilo Huli+ (4 dic 2026, tarde, Claude Code)
 Pedido del médico: «se ve bien pero lo siento clunky; quiero que sea fluido, con maquetas de recetas ya hechas por padecimiento».
 - **v1.6 (ef599ee):** tarjeta «Plantillas por padecimiento» (búsqueda + Todas/Integradas/Mis plantillas). 16 plantillas de adulto copiadas de MG/ORL/GyO, sin dosis nuevas, con población, CIE-10 y guía; auditadas (`auditor-clinico`). «Guardar como plantilla» → `ra_v1_receta_plantillas` cifrada (misma DEK, AAD por sección, respaldo a-v2).
 - **v1.7 (ee725db):** captura en pocos toques: usados recientemente con el último esquema, píldoras de presentación/dosis/intervalo/días, cantidad a surtir calculada (solo formas contables), Enter abre el resultado, barra fija «Emitir PDF».
@@ -42,12 +48,12 @@ Pedido del médico: «se ve bien pero lo siento clunky; quiero que sea fluido, c
   - Topes: amoxicilina 4 g, azitromicina 2 g, metronidazol 4 g, TMP 640 mg.
   - Interacciones graves: nitrato con inhibidor de PDE5, y dos anticoagulantes juntos.
 - **Topes discrepantes en otras apps:** MG amoxicilina 3 g; azitromicina 500 mg; GyO/Cx enoxaparina 80 mg; MI apixabán 10 mg.
-- Confirmar el puente v34 en Cloudflare.
+- Confirmar el puente v34 y v35 en Cloudflare.
 
 ## Cómo probar
 ```
 export PATH="/c/Program Files/nodejs:$PATH" NODE_PATH=/c/Users/52445/ra-tools/node_modules
-node .claude/skills/run-residentassist/driver.cjs selftest mg cx gyo mi pedi orl oftalmo radio psiq urg geri anest receta ritmo tyo [--theme light]
+node .claude/skills/run-residentassist/driver.cjs selftest mg cx gyo mi pedi orl oftalmo radio derma uci psiq urg geri anest receta ritmo tyo [--theme light]
 python -m http.server 8111 &  ;  PUENTE_JS=file:///C:/Users/52445/tyoassist-v29/index.js node pruebas/puente_local.mjs &
 node pruebas/e2e_ra.cjs        # 118 bien · 0 con falla (4 dic 2026)
 node --test pruebas/           # 97/97

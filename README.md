@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.10
+# Resident Assist (`residentassist.app`) — v0.11
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -24,6 +24,8 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── orl/   ORL Assist v1.5   (71 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.5 (69 pruebas)
     ├── radio/ Radio Assist v1.4 (54 pruebas)
+    ├── derma/ Derma Assist v1.0 (75 pruebas)
+    ├── uci/   UCI Assist v1.0   (75 pruebas, medicina crítica)
     ├── receta/ Recetario v1.17     (95 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```
@@ -38,7 +40,7 @@ Todas las apps de `apps/` comparten origen, así que comparten lo que es del mé
 
 | Compartido (`ra_v1_…`) | Propio de cada app |
 |---|---|
-| `theme`, `med_*` (datos del médico, RIS art. 29), `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`, `rol`, `hist_ttl` | MG, Cx, GyO, MI, Pedi: `ra_v1_<app>_fichas`, `_active_ficha`, `_history`, `_modules` · Psiq: `ra_v1_psiq_*` · Urg: `ra_v1_urg_*` · Geri: `ra_v1_geri_*` · Anest: `anest_*` · TyO: `tyo_*` |
+| `theme`, `med_*` (datos del médico, RIS art. 29), `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`, `rol`, `hist_ttl` | MG, Cx, GyO, MI, Pedi: `ra_v1_<app>_fichas`, `_active_ficha`, `_history`, `_modules` · Psiq: `ra_v1_psiq_*` · Urg: `ra_v1_urg_*` · Geri: `ra_v1_geri_*` · ORL, Oftalmo, Radio, Derma y UCI: `ra_v1_<app>_*` · Anest: `anest_*` · TyO: `tyo_*` |
 
 - Los pacientes no se comparten entre apps porque cada una guarda campos distintos (GyO: SDG, FUM, G-P-C-A; Pedi: edad en meses o años).
 - El rol cíclico (cada N días desde una fecha) se comparte entre todas: cada app escribe `cada`/`inicio` y además sus propios nombres (`pattern`/`anchor`, `freq`/`start`). Anest marca su rol día por día (G/P/Q) y lo guarda aparte; TyO usa su propio rol (`tyo_rol_v60`).

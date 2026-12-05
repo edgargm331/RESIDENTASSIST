@@ -41,7 +41,7 @@
     }
 
     /* =======================================================
-       Resident Assist v0.10 · Base44 Editorial Fluido (residentassist.app)
+       Resident Assist v0.11 · Base44 Editorial Fluido (residentassist.app)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -442,7 +442,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Plataforma Clínica</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.10</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.11</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -461,7 +461,7 @@
       <h2>Tu copiloto clínico para cada <span class="gold-text">guardia y servicio</span></h2>
       <p>Escalas determinísticas, protocolos auditados, recetas Art. 29–30 RIS y notas NOM-004 sincronizadas en todo <strong>residentassist.app</strong>.</p>
       <div class="meta-strip">
-        <span class="meta-item"><b id="stat-live">15</b> especialidades activas</span>
+        <span class="meta-item"><b id="stat-live">17</b> especialidades activas</span>
         <span class="meta-dot" aria-hidden="true"></span>
         <span class="meta-item"><b>60+</b> escalas determinísticas</span>
         <span class="meta-dot" aria-hidden="true"></span>
@@ -497,7 +497,7 @@
         <h3>Especialidades y servicios</h3>
         <div class="pills" id="filter-pills" role="tablist">
           <button type="button" class="pill active" data-filter="all">Todas</button>
-          <button type="button" class="pill" data-filter="live" id="pill-live">Activas (15)</button>
+          <button type="button" class="pill" data-filter="live" id="pill-live">Activas (17)</button>
           <button type="button" class="pill" data-filter="troncal">Troncales Próximas</button>
           <button type="button" class="pill" data-filter="spec">Otras Especialidades</button>
         </div>
@@ -527,7 +527,7 @@
 
   <footer>
     <div class="foot-card">
-      <strong>Resident Assist · residentassist.app</strong> (v0.10)<br/>
+      <strong>Resident Assist · residentassist.app</strong> (v0.11)<br/>
       Herramienta de apoyo clínico para residentes y médicos. No sustituye el juicio clínico ni los protocolos institucionales.<br/>
       Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en tu dispositivo.
     </div>
@@ -835,25 +835,29 @@
         },
         {
           id: "uci",
-          name: "Medicina Crítica (UCI)",
+          name: "UCI Assist · Medicina Crítica",
           appName: "UCI Assist",
-          version: "Roadmap",
-          status: "soon",
+          version: "v1.0",
+          status: "live",
           group: "spec",
-          desc: "Ventilación mecánica protectora (PBW, driving pressure, PaO₂/FiO₂), APACHE II, SOFA diario, RASS/CPOT y perfusiones críticas.",
-          tags: ["Ventilación PBW", "APACHE II · SOFA", "Nivel 2"],
-          keywords: ["uci", "terapia intensiva", "ventilacion", "apache", "rass"]
+          href: "./apps/uci/",
+          icon: "./apps/uci/icon.svg",
+          desc: "Medicina crítica: ventilación mecánica protectora (PBW, driving pressure, PaO₂/FiO₂), APACHE II, SOFA diario, RASS/CPOT, sepsis y perfusiones críticas con diluciones editables.",
+          tags: ["Ventilación PBW", "APACHE II · SOFA", "Infusiones", "75 pruebas"],
+          keywords: ["uci", "terapia intensiva", "medicina critica", "ventilacion", "apache", "rass", "cpot", "sofa", "sdra", "sepsis", "noradrenalina", "infusiones", "perfusiones"]
         },
         {
           id: "derma",
           name: "Dermatología",
           appName: "Derma Assist",
-          version: "Roadmap",
-          status: "soon",
+          version: "v1.0",
+          status: "live",
           group: "spec",
-          desc: "Módulo futuro de Dermatología: regla de la palma y unidades de la punta del dedo (FTU), PASI y SCORTEN.",
-          tags: ["FTU", "PASI", "SCORTEN", "Fase 2"],
-          keywords: ["dermatologia", "derma", "piel", "ftu", "pasi", "scorten", "psoriasis"]
+          href: "./apps/derma/",
+          icon: "./apps/derma/icon.svg",
+          desc: "Guardia de Dermatología: SCORTEN en SJS/NET, DRESS, urticaria, escabiosis, acné, regla de la palma y unidades de la punta del dedo (FTU), PASI y potencia de corticoides.",
+          tags: ["SCORTEN · SJS/NET", "FTU · PASI", "Escabiosis · Urticaria", "75 pruebas"],
+          keywords: ["dermatologia", "derma", "piel", "scorten", "urticaria", "escabiosis", "acne", "corticoide", "ftu", "pasi", "psoriasis", "sjs", "dress"]
         }
       ];
 
@@ -1109,8 +1113,8 @@
         if (BK_LEGACY_OWN.indexOf(n) !== -1) return BK_APP_KEYS[app] ? PREFIX + BK_APP_KEYS[app] + "_" + n : null;
         return k;
       }
-      const BK_APP_IDS = ["mg", "cx", "gyo", "mi", "pedi", "psiq", "urg", "geri", "orl", "oftalmo", "radio", "receta", "ritmo"];
-      const BK_LABELS = { mg: "MG Assist", cx: "Cx Assist", gyo: "GyO Assist", mi: "MI Assist", pedi: "Pedi Assist", psiq: "Psiq Assist", urg: "Urg Assist", geri: "Geri Assist", orl: "ORL Assist", oftalmo: "Oftalmo Assist", radio: "Radio Assist", receta: "Recetario", ritmo: "Ritmo", tyo: "TyO Assist", shared: "Perfil y ajustes compartidos" };
+      const BK_APP_IDS = ["mg", "cx", "gyo", "mi", "pedi", "psiq", "urg", "geri", "orl", "oftalmo", "radio", "derma", "uci", "receta", "ritmo"];
+      const BK_LABELS = { mg: "MG Assist", cx: "Cx Assist", gyo: "GyO Assist", mi: "MI Assist", pedi: "Pedi Assist", psiq: "Psiq Assist", urg: "Urg Assist", geri: "Geri Assist", orl: "ORL Assist", oftalmo: "Oftalmo Assist", radio: "Radio Assist", derma: "Derma Assist", uci: "UCI Assist", receta: "Recetario", ritmo: "Ritmo", tyo: "TyO Assist", shared: "Perfil y ajustes compartidos" };
       // Puras: grupo (app) de una clave destino, y plan de restauración sin escribir nada.
       function bkGroup(t) {
         if (t.startsWith("tyo_")) return "tyo";

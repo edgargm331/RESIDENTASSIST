@@ -4,7 +4,7 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.10 (estilo «Suave»), 15 especialidades activas (lanzador fluido + tipografía local Crimson Pro y Commissioner) |
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.11 (estilo «Suave»), 17 especialidades activas (lanzador fluido + tipografía local Crimson Pro y Commissioner) |
 | MG | `residentassist.app/apps/mg/` | v1.6.1 (88 pruebas, DM2 y Lípidos ACC/AHA 2026 con PREVENT en «Crónicos», anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.6 (49 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | MI | `residentassist.app/apps/mi/` | v1.6 (51 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
@@ -17,10 +17,12 @@
 | ORL | `apps/orl/` | v1.2 (67 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
 | Oftalmo | `apps/oftalmo/` | v1.2 (65 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
 | Radio | `apps/radio/` | v1.2 (52 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1), derivada de MG |
+| Derma | `apps/derma/` | v1.0 (75 pruebas, derivada de ORL; SCORTEN, DRESS, urticaria, escabiosis, acné, FTU, PASI, potencia de corticoides) |
+| UCI | `apps/uci/` | v1.0 (75 pruebas, derivada de ORL, sin receta; ventilación PBW, APACHE II, SOFA, RASS/CPOT, sepsis, perfusiones con diluciones editables en `ra_v1_uci_diluciones`) |
 | Recetario | `apps/receta/` | v1.5 (66 pruebas, recibe recetas de las especialidades (borrador en sessionStorage 10 min: importar, revisar y emitir), agenda de citas cifrada con aviso de empalme y comprobante PDF, el autodiagnóstico ya no toca los datos reales, solicitud de estudios y hoja de referencia NOM-004, clasificación regulatoria de controlados corregida (LGS art. 226), núcleo RACore 1.1, bóveda cifrada por frase, firma, logo, sello y marca de agua cifrados, 402 genéricos y PDF local; sin IA) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
-| Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare** |
+| Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare**. **v35 en `main` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar** |
 
 Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST` y `tyoassist`. Siguen en v1.0 y en su `*.workers.dev`; lo vigente vive en `residentassist/apps/`.
 
@@ -62,11 +64,15 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 4. ~~**Anest, segunda parte de la homologación**~~ hecha en v1.2 (2 dic): íconos de línea, marca con `icon.svg`; el SOS se conserva como píldora roja con sirena (decisión del médico).
 5. ~~**390 px del Hub**~~ y ~~**contrastes bajos del Hub (axe)**~~ hechas en Hub v0.5 (2 dic 2026).
 6. ~~**Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas~~ corregido en la plantilla A (MG v1.3, Cx v1.4, GyO, MI y Pedi v1.3): `loadFichas()` llama a `updatePxIndicators()`. Revisado (4 dic 2026): Urg, Geri, Anest y Psiq ya actualizan el chip al abrir; Psiq v1.7 homologa el id `px-chip-lbl` y agrega aria-label.
-7. **Confirmar el despliegue del puente v34** en Cloudflare (ORL, Oftalmología y Radiología; hasta entonces la IA de esas 3 apps no tiene su prompt por especialidad).
+7. **Confirmar el despliegue del puente v34 y v35** en Cloudflare (v34: ORL, Oftalmología y Radiología; v35: Dermatología y Medicina Crítica; hasta entonces la IA de esas 5 apps no tiene su prompt por especialidad).
+7b. ~~**Derma Assist v1.0 y UCI Assist v1.0**~~ hechas (5 dic 2026, 75 pruebas cada una; Hub v0.11, 17 activas; propuestas en `docs/PROPUESTA-DERMA-v1.0.md` y `docs/PROPUESTA-CRITICA-v1.0.md`).
 8. **Pendientes clínicos del médico (POR PRECISAR):**
    - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.
    - **Oftalmo:** tope de acetazolamida en el día 2; dosis inicial de manitol; tope de prednisona en arteritis de células gigantes (60 u 80 mg); antibiótico del Cuadro Básico para conjuntivitis.
    - **Radio:** premedicación IV pediátrica.
+   - **Derma:** tope pediátrico de adrenalina 0.3 mg (Urg usa 0.5); potencia media del corticoide tópico en dermatitis moderada (hoy propone baja).
+   - **UCI:** rangos de midazolam y fentanilo en perfusión.
+   - **MG:** regla renal de estatinas; metas de glucosa del adulto mayor por estrato (ver v1.6).
    - ~~**ORL, Oftalmo y Radio:** citar la GPC que corresponda~~ hecho (4 dic 2026, v1.3 de las tres; detalle en `docs/AUDITORIA-GPC-ORL-OFT-RADIO.md`). Las diferencias de dosis GPC frente a guía internacional (Bell, rinosinusitis, otitis externa, faringoamigdalitis) las decide el médico. No enlazar `cenetec-difusion.com` (ya no es del CENETEC; lo vigila `pruebas/dominios-prohibidos.test.cjs`).
 10. **Hoja de ruta de MG «al más alto nivel» (3 dic 2026).** Se hace una versión por bloque; cada bloque clínico pasa por el auditor clínico y por la aprobación escrita del médico.
     - ~~**v1.5 · Historia clínica completa NOM-004:**~~ hecha (3 dic 2026, MG v1.5, clave `ra_v1_mg_hc`).

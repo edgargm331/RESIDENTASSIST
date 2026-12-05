@@ -1,4 +1,4 @@
-// Resident Assist v0.10: Hub + 15 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
+// Resident Assist v0.11: Hub + 17 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
 const { launch } = require('./_pw.cjs');
 const BASE = process.env.BASE || 'http://localhost:8111', PUENTE = process.env.PUENTE || 'http://localhost:8788', TOKEN = 'token-ra-prueba-0123456789';
 let pass = 0, fail = 0;
@@ -12,8 +12,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.10 con 15 activas', info.live === '15' && /v0.10/.test(info.ver), info.live + ' ' + info.ver);
-  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'receta', 'tyo']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
+  ok('Hub v0.11 con 17 activas', info.live === '17' && /v0.11/.test(info.ver), info.live + ' ' + info.ver);
+  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
   await hub.fill('#g-med-nombre', 'Dr. Prueba Hub'); await hub.fill('#g-med-cedula', '7654321'); await hub.click('#btn-save-med');
@@ -133,11 +133,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.10', 'mg-assist-v1.6.1', 'urg-assist-v1.6', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.11', 'mg-assist-v1.6.1', 'urg-assist-v1.6', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
-  ok('Hub muestra las tarjetas de ORL, Oftalmo y Radio (y Derma como próxima)', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.5', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/], ['radio', 'radio-assist-v1.4', /Radio Assist/]]) {
+  ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.5', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/], ['radio', 'radio-assist-v1.4', /Radio Assist/], ['derma', 'derma-assist-v1.0', /Derma Assist/], ['uci', 'uci-assist-v1.0', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -184,7 +184,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['pedi', 'pedi-assist-v1.9', /Pedi Assist/],
     ['orl', 'orl-assist-v1.5', /ORL Assist/],
     ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/],
-    ['radio', 'radio-assist-v1.4', /Radio Assist/]
+    ['radio', 'radio-assist-v1.4', /Radio Assist/],
+    ['derma', 'derma-assist-v1.0', /Derma Assist/],
+    ['uci', 'uci-assist-v1.0', /UCI Assist/]
   ];
   const pagesA = {};
   for (const [id, cache, tit] of extraA) {
@@ -382,12 +384,12 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const rp = await ctx.newPage(); rp.on('pageerror', (e) => errs.push('restaurar: ' + e.message));
     await rp.goto(BASE + '/'); await rp.waitForTimeout(600);
     const bovOrig = await rp.evaluate(() => localStorage.getItem('ra_v1_receta_boveda'));
-    await rp.evaluate(() => { localStorage.setItem('ra_v1_orl_prueba_rest', 'ORIGINAL'); localStorage.setItem('ra_v1_proxy_token', 'tok-no-restaurar'); });
+    await rp.evaluate(() => { localStorage.setItem('ra_v1_orl_prueba_rest', 'ORIGINAL'); localStorage.setItem('ra_v1_uci_fichas', 'ORIGINAL'); localStorage.setItem('ra_v1_derma_fichas', 'ORIGINAL'); localStorage.setItem('ra_v1_proxy_token', 'tok-no-restaurar'); });
     await rp.click('#btn-settings'); await rp.waitForTimeout(300);
     await rp.fill('#bk-pass', 'frase-respaldo-e2e'); await rp.fill('#bk-pass2', 'frase-respaldo-e2e');
     const [dl] = await Promise.all([rp.waitForEvent('download'), rp.click('#btn-bk-export')]);
     const bkPath = require('path').join(require('os').tmpdir(), 'ra-e2e-respaldo.json'); await dl.saveAs(bkPath);
-    await rp.evaluate(() => { localStorage.setItem('ra_v1_orl_prueba_rest', 'CAMBIADO'); localStorage.removeItem('ra_v1_proxy_token'); localStorage.setItem('ra_v1_receta_boveda', JSON.stringify({ v: 1, vaultId: 'v_actual_distinta' })); });
+    await rp.evaluate(() => { localStorage.setItem('ra_v1_orl_prueba_rest', 'CAMBIADO'); localStorage.setItem('ra_v1_uci_fichas', 'CAMBIADO'); localStorage.setItem('ra_v1_derma_fichas', 'CAMBIADO'); localStorage.removeItem('ra_v1_proxy_token'); localStorage.setItem('ra_v1_receta_boveda', JSON.stringify({ v: 1, vaultId: 'v_actual_distinta' })); });
     const antes = await ls(rp);
     await rp.setInputFiles('#bk-file', bkPath); await rp.waitForSelector('#modal-restore.open', { timeout: 8000 });
     const rv = await rp.evaluate(() => ({ t: document.getElementById('modal-restore').innerText }));
@@ -400,12 +402,13 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await rp.click('#btn-rv-go'); await rp.waitForTimeout(300);
     const des = await ls(rp);
     ok('Restaurar escribe los valores del respaldo', des.ra_v1_orl_prueba_rest === 'ORIGINAL');
+    ok('Restaurar devuelve las fichas propias de UCI y Derma', des.ra_v1_uci_fichas === 'ORIGINAL' && des.ra_v1_derma_fichas === 'ORIGINAL');
     ok('Nunca se restauran tokens ni apikey', !('ra_v1_proxy_token' in des));
     ok('El toast ofrece «Deshacer»', await rp.evaluate(() => !!document.querySelector('#toast .toast-act')));
     await rp.click('#toast .toast-act'); await rp.waitForTimeout(200);
     const und = await ls(rp);
-    ok('Deshacer devuelve exactamente los valores previos', und.ra_v1_orl_prueba_rest === 'CAMBIADO' && JSON.stringify(und) === JSON.stringify(antes));
-    await rp.evaluate(() => { localStorage.removeItem('ra_v1_orl_prueba_rest'); });
+    ok('Deshacer devuelve exactamente los valores previos', und.ra_v1_orl_prueba_rest === 'CAMBIADO' && und.ra_v1_uci_fichas === 'CAMBIADO' && und.ra_v1_derma_fichas === 'CAMBIADO' && JSON.stringify(und) === JSON.stringify(antes));
+    await rp.evaluate(() => { localStorage.removeItem('ra_v1_orl_prueba_rest'); localStorage.removeItem('ra_v1_uci_fichas'); localStorage.removeItem('ra_v1_derma_fichas'); });
     await rp.evaluate((b) => { if (b === null) localStorage.removeItem('ra_v1_receta_boveda'); else localStorage.setItem('ra_v1_receta_boveda', b); }, bovOrig);
     await rp.close();
   }
