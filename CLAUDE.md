@@ -12,24 +12,24 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.9 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll` e `img/`.
+- **Hub v0.10 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll` e `img/`.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
-| mg | MG Assist | v1.5.9 | 64 | A (`APP_META`, `K()` / `KA()`) |
-| gyo | GyO Assist | v1.8 | 52 | A |
-| mi | MI Assist | v1.8 | 54 | A |
-| pedi | Pedi Assist | v1.8 | 56 | A |
-| cx | Cx Assist | v1.9 | 51 | A |
-| psiq | Psiq Assist | v1.8 | 52 | B (`STORAGE_KEYS`, `LS`) |
-| urg | Urg Assist | v1.5 | 57 | C (`KEYS`, ES5) |
-| geri | Geri Assist | v1.6 | 51 | D (`KEYS`, `GERI.*`) |
-| orl | ORL Assist | v1.4 | 70 | A (derivada de MG) |
-| oftalmo | Oftalmo Assist | v1.4 | 68 | A (derivada de MG) |
-| radio | Radio Assist | v1.3 | 53 | A (derivada de MG) |
+| mg | MG Assist | v1.5.10 | 65 | A (`APP_META`, `K()` / `KA()`) |
+| gyo | GyO Assist | v1.9 | 53 | A |
+| mi | MI Assist | v1.9 | 55 | A |
+| pedi | Pedi Assist | v1.9 | 57 | A |
+| cx | Cx Assist | v1.10 | 52 | A |
+| psiq | Psiq Assist | v1.9 | 53 | B (`STORAGE_KEYS`, `LS`) |
+| urg | Urg Assist | v1.6 | 58 | C (`KEYS`, ES5) |
+| geri | Geri Assist | v1.7 | 52 | D (`KEYS`, `GERI.*`) |
+| orl | ORL Assist | v1.5 | 71 | A (derivada de MG) |
+| oftalmo | Oftalmo Assist | v1.5 | 69 | A (derivada de MG) |
+| radio | Radio Assist | v1.4 | 54 | A (derivada de MG) |
 | receta | Recetario | v1.16 | 94 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, jsPDF; sin IA) |
-| anest | Anest Assist | v1.7 | 57 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| anest | Anest Assist | v1.8 | 58 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 

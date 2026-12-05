@@ -45,7 +45,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.6 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.7 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1518,6 +1518,59 @@
       }
       .card, .band { border: none; box-shadow: none; background: #ffffff; color: #000000; }
     }
+    /* ---------- Estilo «Suave» (Base44: misma paleta y fuentes; tarjetas suaves, píldoras y cápsula flotante) ---------- */
+    body {
+      --r-card: 26px; --r-inner: 18px; --r-ctl: 14px;
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --soft-sh: 0 1px 2px rgba(60, 45, 20, 0.06), 0 10px 28px rgba(60, 45, 20, 0.07);
+      --soft-in: 0 1px 2px rgba(60, 45, 20, 0.05);
+      --capsule-bg: #1b1814; --capsule-ink: rgba(246, 243, 238, 0.62); --capsule-on: rgba(246, 243, 238, 0.12);
+    }
+    body.dark {
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --soft-sh: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.38);
+      --soft-in: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --capsule-bg: #1b1a1a; --capsule-ink: rgba(243, 241, 238, 0.55); --capsule-on: rgba(255, 255, 255, 0.08);
+    }
+    .card {
+      border-radius: var(--r-card); padding: 18px; border-color: var(--line);
+      background: linear-gradient(180deg, var(--card), var(--card) 60%, var(--card-2));
+      box-shadow: var(--soft-hi), var(--soft-sh);
+    }
+    .kpi-card { border-radius: var(--r-inner); box-shadow: var(--soft-hi), var(--soft-in); }
+    .mini-label { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 12.5px; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
+      border-radius: var(--r-ctl); min-height: 46px; padding-left: 14px; padding-right: 14px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    textarea { min-height: 84px; }
+    .btn { border-radius: 999px; min-height: 46px; padding: 10px 18px; box-shadow: var(--soft-hi), var(--soft-in); }
+    .btn-sm { border-radius: 999px; min-height: 36px; padding: 6px 14px; }
+    .btn-lg, .btn-xl { border-radius: 999px; }
+    .btn-primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(183, 134, 44, 0.28); }
+    .btn:active, .pill:active, .nav-btn:active { transform: scale(0.97); }
+    .alert { border-radius: var(--r-inner); padding: 12px 14px; }
+    .pill { background: var(--tint-1); border-color: var(--line); color: var(--text-2); }
+    .pill.active { background: var(--card); color: var(--gold-text); border-color: var(--gold-line); box-shadow: var(--soft-hi), var(--soft-sh); }
+    .icon-round { box-shadow: var(--soft-hi), var(--soft-in); border-color: var(--line); }
+    .app-header { border-bottom-color: transparent; }
+    .modal { border-radius: 28px 28px 0 0; box-shadow: var(--soft-hi), var(--soft-sh); }
+    .modal-backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    /* Barra inferior: cápsula oscura flotante (en pantallas anchas se conserva la barra lateral) */
+    @media (max-width: 1079px) {
+      .bottom-nav {
+        left: var(--gutter); right: var(--gutter); bottom: calc(10px + env(safe-area-inset-bottom));
+        padding: 7px; border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.06);
+        background: var(--capsule-bg); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+      }
+      .nav-btn { color: var(--capsule-ink); border-radius: 18px; padding: 6px 2px 5px; }
+      .nav-btn.active { color: var(--gold-2); background: var(--capsule-on); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+      .nav-btn.active .ico { background: transparent; }
+      main { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+      .toast { bottom: calc(98px + env(safe-area-inset-bottom)); }
+    }
+    @media (min-width: 1080px) { .modal { border-radius: 28px; } }
   </style>
 </head>
 <body class="dark">
@@ -1579,7 +1632,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip">GERI · v1.6</span></h1>
+          <h1>Geri Assist <span class="ver-chip">GERI · v1.7</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2779,7 +2832,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP-START</span>
       </div>
-      <p class="foot-name">Geri Assist v1.6 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.7 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -2934,9 +2987,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (51 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (52 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 51 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 52 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -4431,7 +4484,7 @@
     // v1.6 · EMITIR EN RECETARIO (ra-receta-borrador 1.0.0)
     // El borrador viaja solo por sessionStorage (10 min). No toca localStorage ni la IA.
     // =========================================================================
-    const RA_APP_VERSION = "1.6";
+    const RA_APP_VERSION = "1.7";
     const RA_INBOX_KEY = "ra_v1_receta_inbox";
     const RA_INBOX_TTL = 10 * 60 * 1000;
 
@@ -5290,7 +5343,7 @@
       // Excluye estrictamente tokens, API keys y fichas PII
       const payload = {
         app: "geri-assist",
-        version: "1.6",
+        version: "1.7",
         exportedAt: new Date().toISOString(),
         theme: localStorage.getItem(KEYS.THEME) || "dark",
         doc: lsGet(KEYS.DOC, null),
@@ -5331,7 +5384,7 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 51 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 52 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runSelfTests() {
       const tests = [
@@ -5556,6 +5609,14 @@
             raBuildBorrador({ px: Object.assign({}, px, { tfg: 25 }), ficha: null, items: [{ key: "ibuprofeno", dosis: "x", dias: 3, cant: 1 }] }) === null &&
             raBuildBorrador({ px: px, ficha: null, items: [] }) === null &&
             raRecetarioEnabled([{ key: "peg" }]) === true && raRecetarioEnabled([{ key: "peg", _blocked: true }]) === false && raRecetarioEnabled([]) === false;
+        }],
+        ["52. v1.7: estilo «Suave» — tarjeta con radio >= 24 px, barra inferior flotante (radio >= 24 px, a >= 10 px del borde) y dorado sin cambios", () => {
+          const cs = (sel) => { const el = document.querySelector(sel); return el ? getComputedStyle(el) : null; };
+          const card = cs(".card"), nav = cs(".bottom-nav");
+          const gold = getComputedStyle(document.body).getPropertyValue("--gold").trim();
+          const ancho = window.matchMedia("(min-width: 1080px)").matches;
+          return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!nav &&
+            (ancho || (parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10)) && (gold === "#d6a540" || gold === "#b7862c");
         }]
       ];
 

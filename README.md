@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.9
+# Resident Assist (`residentassist.app`) — v0.10
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -11,19 +11,19 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.5.9  (64 pruebas)
-    ├── cx/    Cx Assist v1.9    (51 pruebas)
-    ├── gyo/   GyO Assist v1.8   (52 pruebas)
-    ├── mi/    MI Assist v1.8    (54 pruebas)
-    ├── pedi/  Pedi Assist v1.8  (56 pruebas)
-    ├── psiq/  Psiq Assist v1.8  (52 pruebas)
-    ├── urg/   Urg Assist v1.5   (57 pruebas)
-    ├── anest/ Anest Assist v1.7 (57 pruebas, tema Base44)
+    ├── mg/    MG Assist v1.5.10  (65 pruebas)
+    ├── cx/    Cx Assist v1.10    (52 pruebas)
+    ├── gyo/   GyO Assist v1.9   (53 pruebas)
+    ├── mi/    MI Assist v1.9    (55 pruebas)
+    ├── pedi/  Pedi Assist v1.9  (57 pruebas)
+    ├── psiq/  Psiq Assist v1.9  (53 pruebas)
+    ├── urg/   Urg Assist v1.6   (58 pruebas)
+    ├── anest/ Anest Assist v1.8 (58 pruebas, tema Base44)
     ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
-    ├── geri/  Geri Assist v1.6  (51 pruebas)
-    ├── orl/   ORL Assist v1.4   (70 pruebas)
-    ├── oftalmo/ Oftalmo Assist v1.4 (68 pruebas)
-    ├── radio/ Radio Assist v1.3 (53 pruebas)
+    ├── geri/  Geri Assist v1.7  (52 pruebas)
+    ├── orl/   ORL Assist v1.5   (71 pruebas)
+    ├── oftalmo/ Oftalmo Assist v1.5 (69 pruebas)
+    ├── radio/ Radio Assist v1.4 (54 pruebas)
     ├── receta/ Recetario v1.16     (94 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```

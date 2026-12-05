@@ -41,7 +41,7 @@
     }
 
     /* =======================================================
-       Resident Assist v0.9 · Base44 Editorial Fluido (residentassist.app)
+       Resident Assist v0.10 · Base44 Editorial Fluido (residentassist.app)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -376,6 +376,46 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
+    /* ---------- Estilo «Suave» v0.10 (misma paleta y fuentes; tarjetas suaves, píldoras, hojas de 28 px) ---------- */
+    body {
+      --r-card: 26px; --r-inner: 18px; --r-ctl: 14px;
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --soft-sh: 0 1px 2px rgba(60, 45, 20, 0.06), 0 10px 28px rgba(60, 45, 20, 0.07);
+      --soft-in: 0 1px 2px rgba(60, 45, 20, 0.05);
+    }
+    body.dark {
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --soft-sh: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.38);
+      --soft-in: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    .spec-card { border-radius: var(--r-card); padding: 18px; gap: 11px; background: linear-gradient(180deg, var(--card), var(--card) 60%, var(--card-2)); box-shadow: var(--soft-hi), var(--soft-sh); }
+    .spec-card.is-live:hover { box-shadow: var(--soft-hi), var(--soft-sh); }
+    .spec-card.is-soon { box-shadow: var(--soft-hi), var(--soft-in); }
+    .sc-ico { border-radius: 16px; }
+    .sc-title { font-size: 19px; }
+    .sc-sub { font-size: 12.5px; }
+    .mini-tag { text-transform: none; letter-spacing: 0; padding: 3px 10px; }
+    .resume-bar, .foot-card, .rv-group { border-radius: var(--r-inner); box-shadow: var(--soft-hi), var(--soft-in); }
+    .search-box { height: 50px; border-radius: 999px; padding: 0 14px 0 18px; box-shadow: var(--soft-hi), var(--soft-sh); }
+    .search-box:focus-within { box-shadow: 0 0 0 3px var(--gold-soft), var(--soft-sh); }
+    .search-menu { border-radius: var(--r-inner); }
+    .quick-chip { box-shadow: var(--soft-hi), var(--soft-in); }
+    .pill { min-height: 36px; padding: 0 15px; background: var(--tint-1); border-color: var(--line); color: var(--text-2); box-shadow: none; }
+    .pill.active { box-shadow: var(--soft-hi), var(--soft-sh); transform: translateY(-1px); }
+    .hbtn { box-shadow: var(--soft-hi), var(--soft-in); border-color: var(--line); }
+    .app-header { border-bottom-color: transparent; }
+    .btn { border-radius: 999px; min-height: 46px; padding: 10px 18px; box-shadow: var(--soft-hi), var(--soft-in); }
+    .btn-sm { border-radius: 999px; min-height: 38px; padding: 6px 14px; }
+    .btn-primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(183, 134, 44, 0.28); }
+    .btn:active, .pill:active, .hbtn:active { transform: scale(0.97); }
+    .modal { border-radius: 28px 28px 0 0; padding: 8px 20px calc(26px + env(safe-area-inset-bottom)); box-shadow: var(--soft-hi), var(--soft-sh); }
+    .modal-backdrop { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .modal-head h3 { letter-spacing: -0.01em; }
+    .modal-section h4 { font-size: 15px; }
+    .field { font-size: 12.5px; }
+    .modal input, .modal select { border-radius: var(--r-ctl); min-height: 46px; padding: 0 14px; border-color: var(--line); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04); }
+    .toast { border-radius: 999px; padding: 12px 20px; }
+    footer { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body class="dark">
@@ -402,7 +442,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Plataforma Clínica</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.9</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.10</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -487,7 +527,7 @@
 
   <footer>
     <div class="foot-card">
-      <strong>Resident Assist · residentassist.app</strong> (v0.9)<br/>
+      <strong>Resident Assist · residentassist.app</strong> (v0.10)<br/>
       Herramienta de apoyo clínico para residentes y médicos. No sustituye el juicio clínico ni los protocolos institucionales.<br/>
       Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en tu dispositivo.
     </div>
@@ -615,117 +655,117 @@
           id: "mg",
           name: "Medicina General",
           appName: "MG Assist",
-          version: "v1.5.9",
+          version: "v1.5.10",
           status: "live",
           group: "live",
           href: "./apps/mg/",
           icon: "./apps/mg/icon.svg",
           desc: "Primer contacto y consulta externa: 16 escalas (NEWS2, qSOFA, CURB-65, HEART, CHA₂DS₂-VASc, HAS-BLED, Centor, FINDRISC, Wells, Glasgow, EVC, Crisis HTA, OMS/Holliday-Segar) y dosis pediátricas. Historia clínica NOM-004.",
-          tags: ["16 escalas", "Schwartz ped.", "Art. 29-30 RIS", "Historia clínica NOM-004", "Anonimizado estricto IA", "64 pruebas"],
+          tags: ["16 escalas", "Schwartz ped.", "Art. 29-30 RIS", "Historia clínica NOM-004", "Anonimizado estricto IA", "65 pruebas"],
           keywords: ["medicina general", "news2", "curb65", "qsofa", "heart", "centor", "findrisc", "wells", "glasgow", "evc", "cincinnati", "crisis hta", "ivu", "faringoamigdalitis", "schwartz"]
         },
         {
           id: "cx",
           name: "Cirugía General",
           appName: "Cx Assist",
-          version: "v1.9",
+          version: "v1.10",
           status: "live",
           group: "live",
           href: "./apps/cx/",
           icon: "./apps/cx/icon.svg",
           desc: "Piso y urgencias quirúrgicas: Alvarado, Tokio TG18 (colecistitis/colangitis), BISAP, Hinchey, Child-Pugh/MELD-Na, Blatchford, Bologna, ATLS, Parkland, Clavien-Dindo y notas Preop/Postqx 8.8.",
-          tags: ["16 escalas", "Preop 8.5 / Postqx 8.8", "ERAS · ATLS", "51 pruebas"],
+          tags: ["16 escalas", "Preop 8.5 / Postqx 8.8", "ERAS · ATLS", "52 pruebas"],
           keywords: ["cirugia general", "alvarado", "apendicitis", "tokio", "tg18", "colecistitis", "colangitis", "bisap", "pancreatitis", "hinchey", "diverticulitis", "meld", "child", "blatchford", "parkland", "clavien", "atls", "bologna"]
         },
         {
           id: "gyo",
           name: "Ginecología y Obstetricia",
           appName: "GyO Assist",
-          version: "v1.8",
+          version: "v1.9",
           status: "live",
           group: "live",
           href: "./apps/gyo/",
           icon: "./apps/gyo/icon.svg",
           desc: "Tococirugía, prenatal y ginecología: SDG/FPP (Naegele/USG), Bishop, Preeclampsia/HELLP/Zuspan, Código Mater (HPP), Parto Pretérmino, RPM, RCTG, CTOG 75 g, Apgar/Silverman y candados por trimestre.",
-          tags: ["16 escalas", "Código Mater", "Candado 3T", "52 pruebas"],
+          tags: ["16 escalas", "Código Mater", "Candado 3T", "53 pruebas"],
           keywords: ["ginecologia", "obstetricia", "tococirugia", "sdg", "fpp", "naegele", "bishop", "preeclampsia", "hellp", "eclampsia", "codigo mater", "hpp", "parto pretermino", "rpm", "rctg", "apgar", "silverman", "ctog", "ectopico", "rmi"]
         },
         {
           id: "mi",
           name: "Medicina Interna",
           appName: "MI Assist",
-          version: "v1.8",
+          version: "v1.9",
           status: "live",
           group: "troncal",
           href: "./apps/mi/",
           icon: "./apps/mi/icon.svg",
           desc: "Motor metabólico y piso hospitalario: gasometría completa (Anion Gap, Winter, Δ/Δ), reposición de Na⁺/K⁺/Ca²⁺, CAD/EHH, esquemas de insulina basal-bolo y SOFA.",
-          tags: ["Gasometría", "Electrolitos", "CAD / Insulina", "54 pruebas"],
+          tags: ["Gasometría", "Electrolitos", "CAD / Insulina", "55 pruebas"],
           keywords: ["medicina interna", "gasometria", "anion gap", "winter", "sodio", "potasio", "insulina", "cetoacidosis", "sofa"]
         },
         {
           id: "pedi",
           name: "Pediatría",
           appName: "Pedi Assist",
-          version: "v1.8",
+          version: "v1.9",
           status: "live",
           group: "troncal",
           href: "./apps/pedi/",
           icon: "./apps/pedi/icon.svg",
           desc: "Conversor exacto mg/kg/dosis → mL por presentación comercial con tope adulto, líquidos y déficit, signos vitales por edad, Westley, Wood-Downes y vacunación.",
-          tags: ["mg/kg → mL", "Signos por edad", "Crup / Asma", "56 pruebas"],
+          tags: ["mg/kg → mL", "Signos por edad", "Crup / Asma", "57 pruebas"],
           keywords: ["pediatria", "dosis", "jarabe", "suspension", "westley", "wood downes", "neonatologia"]
         },
         {
           id: "urg",
           name: "Urgencias Médico-Quirúrgicas",
           appName: "Urg Assist",
-          version: "v1.5",
+          version: "v1.6",
           status: "live",
           group: "troncal",
           href: "./apps/urg/",
           icon: "./apps/urg/icon.svg",
           desc: "Bombas de infusión y vasoactivos (mcg/kg/min ↔ mL/h), secuencia rápida de intubación (SRI), ACLS/PALS, toxicología/antídotos y triage.",
-          tags: ["Infusiones mL/h", "SRI / Vía aérea", "ACLS · Tox", "57 pruebas"],
+          tags: ["Infusiones mL/h", "SRI / Vía aérea", "ACLS · Tox", "58 pruebas"],
           keywords: ["urgencias", "sri", "intubacion", "vasopresores", "infusiones", "acls", "toxicologia"]
         },
         {
           id: "anest",
           name: "Anestesiología",
           appName: "Anest Assist",
-          version: "v1.7",
+          version: "v1.8",
           status: "live",
           group: "troncal",
           href: "./apps/anest/",
           icon: "./apps/anest/icon.svg",
           desc: "Valoración preanestésica NOM-006 (Mallampati, Apfel, STOP-BANG), dosis por peso real/ideal/ajustado y dosis tóxicas máximas de anestésicos locales.",
-          tags: ["NOM-006", "3 Pesos", "Anestésicos locales", "57 pruebas"],
+          tags: ["NOM-006", "3 Pesos", "Anestésicos locales", "58 pruebas"],
           keywords: ["anestesiologia", "mallampati", "apfel", "stop bang", "anestesicos locales", "nom 006"]
         },
         {
           id: "psiq",
           name: "Psiquiatría",
           appName: "Psiq Assist",
-          version: "v1.8",
+          version: "v1.9",
           status: "live",
           group: "spec",
           href: "./apps/psiq/",
           icon: "./apps/psiq/icon.svg",
           desc: "PHQ-9, GAD-7, SAD PERSONS, CIWA-Ar, COWS, YMRS, Mini-Mental, interacciones psicofarmacológicas y recetas controladas Grupo II/III.",
-          tags: ["PHQ-9 · GAD-7", "CIWA-Ar · COWS", "52 pruebas"],
+          tags: ["PHQ-9 · GAD-7", "CIWA-Ar · COWS", "53 pruebas"],
           keywords: ["psiquiatria", "phq9", "gad7", "ciwa", "depresion", "ansiedad"]
         },
         {
           id: "geri",
           name: "Geriatría",
           appName: "Geri Assist",
-          version: "v1.6",
+          version: "v1.7",
           status: "live",
           group: "spec",
           href: "./apps/geri/",
           icon: "./apps/geri/icon.svg",
           desc: "Valoración geriátrica integral: Barthel, Lawton-Brody, Katz, 4AT/CAM, Frail, MNA y criterios de Beers / STOPP-START para deprescripción.",
-          tags: ["Barthel · Katz", "Beers / STOPP", "51 pruebas"],
+          tags: ["Barthel · Katz", "Beers / STOPP", "52 pruebas"],
           keywords: ["geriatria", "barthel", "katz", "beers", "fragilidad", "delirium"]
         },
         {
@@ -745,39 +785,39 @@
           id: "orl",
           name: "Otorrinolaringología",
           appName: "ORL Assist",
-          version: "v1.4",
+          version: "v1.5",
           status: "live",
           group: "spec",
           href: "./apps/orl/",
           icon: "./apps/orl/icon.svg",
           desc: "Guardia de ORL: HINTS en vértigo agudo, hipoacusia súbita, epistaxis, parálisis de Bell (House-Brackmann), Centor/McIsaac, absceso periamigdalino y audiometría rápida.",
-          tags: ["HINTS · Vértigo", "Epistaxis", "Bell · House-Brackmann", "70 pruebas"],
+          tags: ["HINTS · Vértigo", "Epistaxis", "Bell · House-Brackmann", "71 pruebas"],
           keywords: ["orl", "otorrinolaringologia", "otorrino", "hints", "vertigo", "epistaxis", "hipoacusia", "bell", "house-brackmann", "centor", "absceso periamigdalino", "audiometria", "oido", "nariz", "garganta"]
         },
         {
           id: "oftalmo",
           name: "Oftalmología",
           appName: "Oftalmo Assist",
-          version: "v1.4",
+          version: "v1.5",
           status: "live",
           group: "spec",
           href: "./apps/oftalmo/",
           icon: "./apps/oftalmo/icon.svg",
           desc: "Urgencias oculares: agudeza visual, ojo rojo con banderas rojas, glaucoma agudo, Ocular Trauma Score, quemadura química, conjuntivitis, pérdida visual súbita y arteritis de células gigantes.",
-          tags: ["Glaucoma agudo", "OTS · Trauma", "Ojo rojo", "68 pruebas"],
+          tags: ["Glaucoma agudo", "OTS · Trauma", "Ojo rojo", "69 pruebas"],
           keywords: ["oftalmologia", "oftalmo", "ojo", "glaucoma", "conjuntivitis", "trauma ocular", "ots", "quemadura quimica", "ojo rojo", "arteritis", "agudeza visual", "perdida visual"]
         },
         {
           id: "radio",
           name: "Radiología e Imagen",
           appName: "Radio Assist",
-          version: "v1.3",
+          version: "v1.4",
           status: "live",
           group: "spec",
           href: "./apps/radio/",
           icon: "./apps/radio/icon.svg",
           desc: "Imagen e informes: BI-RADS, TI-RADS, Lung-RADS, PI-RADS, LI-RADS, O-RADS, Bosniak, Fleischner, contraste yodado y gadolinio, premedicación, embarazo y radiación, y lectura orientativa con Vision IA.",
-          tags: ["BI-RADS · TI-RADS", "Lung-RADS · PI-RADS", "Contraste · Premedicación", "53 pruebas"],
+          tags: ["BI-RADS · TI-RADS", "Lung-RADS · PI-RADS", "Contraste · Premedicación", "54 pruebas"],
           keywords: ["radiologia", "radio", "imagen", "imagenologia", "birads", "tirads", "lung-rads", "pirads", "lirads", "orads", "bosniak", "fleischner", "contraste", "gadolinio", "premedicacion", "rx"]
         },
         {

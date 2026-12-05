@@ -1396,7 +1396,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
 
-    /* ---------- Urg Assist v1.5 — Extensiones Base44 ---------- */
+    /* ---------- Urg Assist v1.6 — Extensiones Base44 ---------- */
     .metrics-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
     .metrics-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 420px) { .metrics-row.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1484,6 +1484,59 @@
     }
     #print-sheet { display: none; }
 
+    /* ---------- Estilo «Suave» (Base44: misma paleta y fuentes; tarjetas suaves, píldoras y cápsula flotante) ---------- */
+    body {
+      --r-card: 26px; --r-inner: 18px; --r-ctl: 14px;
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --soft-sh: 0 1px 2px rgba(60, 45, 20, 0.06), 0 10px 28px rgba(60, 45, 20, 0.07);
+      --soft-in: 0 1px 2px rgba(60, 45, 20, 0.05);
+      --capsule-bg: #1b1814; --capsule-ink: rgba(246, 243, 238, 0.62); --capsule-on: rgba(246, 243, 238, 0.12);
+    }
+    body.dark {
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --soft-sh: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.38);
+      --soft-in: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --capsule-bg: #1b1a1a; --capsule-ink: rgba(243, 241, 238, 0.55); --capsule-on: rgba(255, 255, 255, 0.08);
+    }
+    .card {
+      border-radius: var(--r-card); padding: 18px; border-color: var(--line);
+      background: linear-gradient(180deg, var(--card), var(--card) 60%, var(--card-2));
+      box-shadow: var(--soft-hi), var(--soft-sh);
+    }
+    .kpi-card { border-radius: var(--r-inner); box-shadow: var(--soft-hi), var(--soft-in); }
+    .mini-label { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 12.5px; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
+      border-radius: var(--r-ctl); min-height: 46px; padding-left: 14px; padding-right: 14px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    textarea { min-height: 84px; }
+    .btn { border-radius: 999px; min-height: 46px; padding: 10px 18px; box-shadow: var(--soft-hi), var(--soft-in); }
+    .btn-sm { border-radius: 999px; min-height: 36px; padding: 6px 14px; }
+    .btn-lg, .btn-xl { border-radius: 999px; }
+    .btn-primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(183, 134, 44, 0.28); }
+    .btn:active, .pill:active, .nav-btn:active { transform: scale(0.97); }
+    .alert { border-radius: var(--r-inner); padding: 12px 14px; }
+    .pill { background: var(--tint-1); border-color: var(--line); color: var(--text-2); }
+    .pill.active { background: var(--card); color: var(--gold-text); border-color: var(--gold-line); box-shadow: var(--soft-hi), var(--soft-sh); }
+    .icon-round { box-shadow: var(--soft-hi), var(--soft-in); border-color: var(--line); }
+    .app-header { border-bottom-color: transparent; }
+    .modal { border-radius: 28px 28px 0 0; box-shadow: var(--soft-hi), var(--soft-sh); }
+    .modal-backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    /* Barra inferior: cápsula oscura flotante (en pantallas anchas se conserva la barra lateral) */
+    @media (max-width: 1079px) {
+      .bottom-nav {
+        left: var(--gutter); right: var(--gutter); bottom: calc(10px + env(safe-area-inset-bottom));
+        padding: 7px; border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.06);
+        background: var(--capsule-bg); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+        -webkit-backdrop-filter: none; backdrop-filter: none;
+      }
+      .nav-btn { color: var(--capsule-ink); border-radius: 18px; padding: 6px 2px 5px; }
+      .nav-btn.active { color: var(--gold-2); background: var(--capsule-on); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+      .nav-btn.active .ico { background: transparent; }
+      main { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+      .toast { bottom: calc(98px + env(safe-area-inset-bottom)); }
+    }
+    @media (min-width: 1080px) { .modal { border-radius: 28px; } }
   </style>
 </head>
 <body class="dark mod-quick-strip">
@@ -1602,7 +1655,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.5 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.6 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2729,7 +2782,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.5</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.6</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2821,7 +2874,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.5</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.6</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2900,9 +2953,9 @@
         <div id="bk-alert" class="alert"></div>
       </div>
 
-      <!-- Suite de 57 pruebas determinísticas -->
+      <!-- Suite de 58 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (57 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (58 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3012,7 +3065,7 @@
   /* =========================================================================
    * 1. CONFIGURACIÓN, CLAVES COMPARTIDAS ra_v1_ Y UTILIDADES BASE
    * ========================================================================= */
-  var APP_VERSION = "1.5.0";
+  var APP_VERSION = "1.6.0";
   var RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
   var RA_CORE_MSG = "Recarga con internet para usar esta función.";
   function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -5446,7 +5499,7 @@
   }
 
   /* =========================================================================
-   * 11. SUITE DE 57 PRUEBAS DETERMINÍSTICAS (AJUSTES → AUTODIAGNÓSTICO)
+   * 11. SUITE DE 58 PRUEBAS DETERMINÍSTICAS (AJUSTES → AUTODIAGNÓSTICO)
    * ========================================================================= */
   async function runDeterministicTests() {
     var results = [];
@@ -5789,6 +5842,19 @@
       d57 = ok57 ? "envío vacío bloqueado + hoja OK" : "falló envío vacío/hoja";
     } catch (e57) { d57 = String(e57 && e57.message || e57); }
     check("57. v1.5: Emitir en Recetario — sin medicamentos no hay borrador, sin alergias queda vacío y existen el botón y la hoja de confirmación", ok57, d57);
+
+    /* 58: v1.6 · estilo «Suave» (ES5) */
+    var ok58 = false, d58 = "";
+    try {
+      var cs58 = function (sel) { var el = document.querySelector(sel); return el ? getComputedStyle(el) : null; };
+      var card58 = cs58(".card"), nav58 = cs58(".bottom-nav");
+      var gold58 = getComputedStyle(document.body).getPropertyValue("--gold").replace(/\s+/g, "");
+      var ancho58 = window.matchMedia("(min-width: 1080px)").matches;
+      ok58 = !!card58 && parseFloat(card58.borderTopLeftRadius) >= 24 && !!nav58 &&
+        (ancho58 || (parseFloat(nav58.borderTopLeftRadius) >= 24 && parseFloat(nav58.bottom) >= 10)) && (gold58 === "#d6a540" || gold58 === "#b7862c");
+      d58 = card58 ? ("tarjeta " + card58.borderTopLeftRadius + ", barra " + (nav58 ? nav58.borderTopLeftRadius + "/" + nav58.bottom : "n/d") + ", dorado " + gold58) : "sin tarjeta";
+    } catch (e58) { d58 = String(e58 && e58.message || e58); }
+    check("58. v1.6: estilo «Suave» — tarjeta con radio >= 24 px, barra inferior flotante (radio >= 24 px, a >= 10 px del borde) y dorado sin cambios", ok58, d58);
 
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");

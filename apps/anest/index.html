@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>Anest Assist v1.7 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.8 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.7 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.8 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -261,6 +261,59 @@
     .pii-pill { display: inline-block; padding: 2px 7px; border-radius: 6px; background: var(--danger-bg); color: var(--danger-ink); font-size: 11.5px; font-weight: 700; margin: 2px; }
     .hidden { display: none !important; }
 
+    /* ---------- Estilo «Suave» (Base44: misma paleta y fuentes; tarjetas suaves, píldoras y cápsula flotante) ---------- */
+    body {
+      --r-card: 26px; --r-inner: 18px; --r-ctl: 14px;
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --soft-sh: 0 1px 2px rgba(60, 45, 20, 0.06), 0 10px 28px rgba(60, 45, 20, 0.07);
+      --soft-in: 0 1px 2px rgba(60, 45, 20, 0.05);
+      --capsule-bg: #1b1814; --capsule-ink: rgba(246, 243, 238, 0.62); --capsule-on: rgba(246, 243, 238, 0.12);
+    }
+    body.dark {
+      --soft-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --soft-sh: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px rgba(0, 0, 0, 0.38);
+      --soft-in: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --capsule-bg: #1b1a1a; --capsule-ink: rgba(243, 241, 238, 0.55); --capsule-on: rgba(255, 255, 255, 0.08);
+    }
+    .card, .hero { border-radius: var(--r-card); border-color: var(--line); }
+    .card {
+      padding: 18px;
+      background: linear-gradient(180deg, var(--card), var(--card) 60%, var(--card-2));
+      box-shadow: var(--soft-hi), var(--soft-sh);
+    }
+    .hero { padding: 16px 18px; box-shadow: var(--soft-hi), var(--soft-sh); }
+    .kpi, .px-pill, .check-row, .timer-bar { border-radius: var(--r-inner); }
+    .kpi { padding: 12px 14px; box-shadow: var(--soft-hi), var(--soft-in); }
+    .kpi .k { text-transform: none; font-size: 12px; }
+    .kpi .v { font-size: clamp(18px, 5.6vw, 28px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+    .ai-prev-lbl { text-transform: none; letter-spacing: 0; }
+    .field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
+      border-radius: var(--r-ctl); min-height: 46px; padding-left: 14px; padding-right: 14px;
+      box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.04);
+    }
+    .btn { border-radius: 999px; min-height: 46px; padding: 10px 18px; box-shadow: var(--soft-hi), var(--soft-in); }
+    .btn.sm { border-radius: 999px; min-height: 36px; padding: 6px 14px; }
+    .btn.primary, .btn.gold { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px rgba(183, 134, 44, 0.28); }
+    .btn:active, .chip-btn:active, .nav-btn:active { transform: scale(0.97); }
+    .chip-btn { border-radius: 999px; min-height: 36px; padding: 6px 15px; background: var(--tint-1); border-color: var(--line); color: var(--text-2); }
+    .chip-btn.active { background: var(--card); color: var(--gold); border-color: var(--gold-line); box-shadow: var(--soft-hi), var(--soft-sh); }
+    .chip-btn.danger-chip.active { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .topbar { border-bottom-color: transparent; }
+    .modal { border-radius: 28px 28px 0 0; box-shadow: var(--soft-hi), var(--soft-sh); }
+    .modal-bg { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    @media (min-width: 640px) { .modal { border-radius: 28px; } }
+    /* Barra inferior: cápsula oscura flotante (el SOS del encabezado sigue siendo píldora roja) */
+    .bottom-nav {
+      left: var(--gutter); right: var(--gutter); bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      padding: 7px; border-radius: 26px; border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--capsule-bg); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+    .nav-btn { color: var(--capsule-ink); border-radius: 18px; padding: 6px 2px 5px; }
+    .nav-btn.active { color: var(--gold-2); background: var(--capsule-on); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+    .nav-btn.active .ico { background: transparent; }
+    body { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
+    .toast { bottom: calc(98px + env(safe-area-inset-bottom, 0px)); }
   </style>
 </head>
 <body class="dark">
@@ -279,7 +332,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.7</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.8</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -404,7 +457,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (57 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (58 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -412,13 +465,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (57)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (58)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.7 · Anestesiología (México) · Caché <code>anest-assist-v1.7</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.8 · Anestesiología (México) · Caché <code>anest-assist-v1.8</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -586,10 +639,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.7",
+    version: "1.8",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.7",
+    cacheName: "anest-assist-v1.8",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1833,7 +1886,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 57 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 58 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -1921,7 +1974,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.7//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.8//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2085,14 +2138,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (57 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (58 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.7'", ANEST_CFG.cacheName === "anest-assist-v1.7");
+    t("01. CACHE_NAME === 'anest-assist-v1.8'", ANEST_CFG.cacheName === "anest-assist-v1.8");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2185,7 +2238,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.7");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.8");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2371,6 +2424,14 @@
         b.paciente.nombre === "Paciente Ficticio" && b.diagnostico.texto === "Postop" &&
         raRecetarioEnabled(v) === true && raRecetarioEnabled(bloq) === false && raRecetarioEnabled(vacio) === false &&
         raBuildBorrador({ px: Object.assign({}, px, { alergias: "AINEs" }), items: [{ id: "ketorolaco", qty: 1 }] }) === null && raBuildBorrador({ px, items: [] }) === null;
+    })());
+
+    t("58. v1.8: estilo «Suave» — tarjeta con radio >= 24 px, barra inferior flotante (radio >= 24 px, a >= 10 px del borde) y dorado sin cambios", (() => {
+      const cs = (sel) => { const el = document.querySelector(sel); return el ? getComputedStyle(el) : null; };
+      const card = cs(".card"), nav = cs(".bottom-nav");
+      const gold = getComputedStyle(document.body).getPropertyValue("--gold").trim();
+      return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10 &&
+        (gold === "#d6a540" || gold === "#b7862c");
     })());
 
     return res;

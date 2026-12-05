@@ -4,7 +4,7 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.9, 15 especialidades activas (lanzador fluido + tipografía local Crimson Pro y Commissioner) |
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.10 (estilo «Suave»), 15 especialidades activas (lanzador fluido + tipografía local Crimson Pro y Commissioner) |
 | MG | `residentassist.app/apps/mg/` | v1.5.4 (57 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.6 (49 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | MI | `residentassist.app/apps/mi/` | v1.6 (51 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
@@ -53,6 +53,8 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
   - Psiq v1.2: «Institución / Universidad» se comparte como `med_titulo`; en la v1.1 iba a `med_unidad`.
 
 ## Pendientes
+
+0. ~~**Estilo «Suave» en todas las apps**~~ hecho (4 dic 2026, pedido del médico con referencias visuales, misma paleta y fuentes): Recetario v1.16, Hub v0.10, MG v1.5.10, GyO/MI/Pedi/Psiq v1.9, Cx v1.10, ORL/Oftalmo v1.5, Radio v1.4, Urg v1.6, Geri v1.7, Anest v1.8. CSS en `herramientas/parches/estilo_suave.css` (Recetario) y `estilo_suave_A.css` (plantilla A). Ritmo (diseño propio) y TyO (otro repo) no cambian.
 
 1. ~~**Publicar el puente v33**~~ hecho (3 dic 2026). En `tyoassist-v29`, para que la IA de Urg funcione y Geri tenga su prompt.
 2. ~~**Mudar TyO**~~ hecha (2 dic 2026): respaldo recuperado en `residentassist.app/apps/tyo/`, perfil/receta/rol/pacientes revisados por el médico, tarjeta del Hub en `./apps/tyo/`.
@@ -108,7 +110,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 64/64 (v1.5.9, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 51/51 (v1.9, RACore 1.1), GyO 52/52 (v1.8, RACore 1.1), MI 54/54 (v1.8, RACore 1.1), Pedi 56/56 (v1.8, RACore 1.1), ORL 70/70 (v1.4, RACore 1.1), Oftalmo 68/68 (v1.4, RACore 1.1), Radio 53/53 (v1.3, RACore 1.1), Psiq 52/52 (v1.8, RACore 1.1), Urg 57/57 (v1.5, RACore 1.1), Geri 51/51 (v1.6, RACore 1.1), Anest 57/57 (v1.7, RACore 1.1), Recetario 94/94 (v1.16), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 65/65 (v1.5.10, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 52/52 (v1.10, RACore 1.1), GyO 53/53 (v1.9, RACore 1.1), MI 55/55 (v1.9, RACore 1.1), Pedi 57/57 (v1.9, RACore 1.1), ORL 71/71 (v1.5, RACore 1.1), Oftalmo 69/69 (v1.5, RACore 1.1), Radio 54/54 (v1.4, RACore 1.1), Psiq 53/53 (v1.9, RACore 1.1), Urg 58/58 (v1.6, RACore 1.1), Geri 52/52 (v1.7, RACore 1.1), Anest 58/58 (v1.8, RACore 1.1), Recetario 94/94 (v1.16), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
