@@ -1,4 +1,4 @@
-// Resident Assist v0.14: Hub + 17 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
+// Resident Assist v0.15: Hub + 18 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
 const { launch } = require('./_pw.cjs');
 const BASE = process.env.BASE || 'http://localhost:8111', PUENTE = process.env.PUENTE || 'http://localhost:8788', TOKEN = 'token-ra-prueba-0123456789';
 let pass = 0, fail = 0;
@@ -12,8 +12,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.14 con 17 activas', info.live === '17' && /v0.14/.test(info.ver), info.live + ' ' + info.ver);
-  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
+  ok('Hub v0.15 con 18 activas', info.live === '18' && /v0.15/.test(info.ver), info.live + ' ' + info.ver);
+  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
   await hub.fill('#g-med-nombre', 'Dr. Prueba Hub'); await hub.fill('#g-med-cedula', '7654321'); await hub.click('#btn-save-med');
@@ -154,9 +154,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.14', 'mg-assist-v1.6.3', 'urg-assist-v1.7', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.14')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.13 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.15', 'mg-assist-v1.6.3', 'urg-assist-v1.7', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.15')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.15 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
@@ -168,6 +168,40 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok(id + ' declara su propio CACHE_NAME ' + cache, sw.includes('"' + cache + '"'));
     const sucias = Object.keys(await ls(n)).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k));
     ok(id + ' no escribe claves clínicas sin su prefijo', sucias.length === 0, sucias.join(', '));
+  }
+  // Resident Study v0.1: tarjeta en Hub, 10 temas piloto TyO, caché study-v0.1, offline y fallo cerrado con /core/** bloqueado
+  ok('Hub muestra la tarjeta de Resident Study', /Resident Study/i.test(nuevas) && /Estudio y Certificaci/.test(nuevas));
+  {
+    const stPage = await page('/apps/study/');
+    await stPage.waitForSelector('.hero-card, .topic, #sheet.open', { timeout: 6000 });
+    if (await stPage.locator('#sheet.open').count()) {
+      await stPage.locator('#sheet-actions button, #sheet-x').first().click();
+      await stPage.waitForTimeout(250);
+    }
+    await stPage.click('[data-tab="temario"]');
+    await stPage.waitForSelector('#temario-list .topic', { timeout: 6000 });
+    const stInfo = await stPage.evaluate(() => ({
+      title: document.title,
+      topics: document.querySelectorAll('#temario-list .topic').length,
+      sucias: Object.keys(localStorage).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k))
+    }));
+    ok('Study v0.1 abre en apps/study/ con 10 temas de TyO y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 10 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
+    await stPage.reload(); await stPage.waitForTimeout(800);
+    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.1')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('Study: caché study-v0.1 contiene ra-core-1.1.js y temario TyO', ['/core/ra-core-1.1.js', '/apps/study/contenido/tyo/temario.json'].every((p) => stCache.includes(p)), stCache.join(', '));
+    await ctx.setOffline(true);
+    let stOff = 'sin datos';
+    try { await stPage.reload(); await stPage.waitForTimeout(700); stOff = await stPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { stOff = 'error: ' + x.message; }
+    await ctx.setOffline(false);
+    ok('Study sin red: recarga con window.RACore definido', /^object 1\./.test(stOff) && /Resident Study/.test(stOff), stOff);
+    const ctxStBlk = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const pStBlk = await ctxStBlk.newPage();
+    pStBlk.on('pageerror', (x) => errs.push('study-sin-nucleo: ' + x.message));
+    await pStBlk.route('**/core/**', (q) => q.abort());
+    await pStBlk.goto(BASE + '/apps/study/'); await pStBlk.waitForTimeout(600);
+    const stNoCore = await pStBlk.evaluate(() => typeof window.RACore === 'undefined' && /Resident Study/.test(document.title));
+    ok('Study con /core/** bloqueado: abre sin RACore ni errores de JS', stNoCore);
+    await ctxStBlk.close();
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
   const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.3')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });

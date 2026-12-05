@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.14
+# Resident Assist (`residentassist.app`) — v0.15
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -27,6 +27,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── derma/ Derma Assist v1.1 (77 pruebas)
     ├── uci/   UCI Assist v1.1   (76 pruebas, medicina crítica)
     ├── receta/ Recetario v1.20     (98 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
+    ├── study/ Resident Study v0.1 (38 pruebas, motor de estudio offline SM-2, piloto TyO con 10 temas en borrador)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```
 
