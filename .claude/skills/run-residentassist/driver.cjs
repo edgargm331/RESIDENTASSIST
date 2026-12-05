@@ -130,6 +130,25 @@ async function selftest(page) {
       console.log(JSON.stringify(v, null, 2));
       if (errs.length) console.log("errores JS: " + errs.join(" ; "));
       await ctx.close();
+    } else if (cmd === "flow-study") {
+      // Study: Inicio → Temario → tema (resumen, tarjeta con respuesta, pregunta respondida, caso) → Repaso → Práctica
+      const { ctx, page, errs } = await openPage(browser, "study");
+      await page.waitForTimeout(600);
+      const s = async (n) => snap(page, "study-" + THEME + "-" + n);
+      await s("1-inicio");
+      await page.click('[data-tab="temario"]'); await page.waitForTimeout(300); await s("2-temario");
+      await page.click('#temario-list .topic[data-slug="fracturas-expuestas"]'); await page.waitForTimeout(300); await s("3-resumen");
+      await page.click('#tema-seg [data-modo="tarjetas"]'); await page.click('[data-card="ver"]'); await page.waitForTimeout(200); await s("4-tarjeta");
+      await page.click('[data-q="4"]');
+      await page.click('#tema-seg [data-modo="preguntas"]'); await page.click('[data-op="0"]'); await page.waitForTimeout(200); await s("5-pregunta");
+      await page.click('#tema-seg [data-modo="caso"]'); await page.click('[data-cop="0"]'); await page.waitForTimeout(200); await s("6-caso");
+      await page.click('[data-tab="repaso"]'); await page.waitForTimeout(300); await s("7-repaso");
+      await page.click('[data-tab="practica"]'); await page.waitForTimeout(300); await s("8-practica");
+      await page.click('[data-tab="inicio"]'); await page.waitForTimeout(300); await s("9-inicio-con-avance");
+      const keys = await page.evaluate(() => Object.keys(localStorage).sort());
+      console.log("claves: " + keys.join(", ") + " · errores JS: " + (errs.join(" ; ") || "ninguno"));
+      if (errs.length) code = 1;
+      await ctx.close();
     } else if (cmd === "flow-hc") {
       const { ctx, page, errs } = await openPage(browser, "mg");
       await page.click("#btn-new-patient");

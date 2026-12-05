@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Resident Study" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Resident Study — Estudio por especialidad</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ra_v1_theme");
+        var dark = t !== "light";
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        document.documentElement.dataset.initTheme = dark ? "dark" : "light";
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    /* =======================================================
+       Resident Study v0.1 · Tema "Base44" (Núcleo Resident Assist)
+    ======================================================= */
+    body {
+      --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
+      --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
+      --line: rgba(40, 30, 15, 0.10); --line-2: rgba(40, 30, 15, 0.16);
+      --tint-1: rgba(40, 30, 15, 0.03); --tint-2: rgba(40, 30, 15, 0.06); --tint-3: rgba(40, 30, 15, 0.12);
+      --gold: #b7862c; --gold-2: #d4a74e; --gold-text: #7f5c12; --gold-ink: #1a1408;
+      --gold-soft: rgba(183, 134, 44, 0.12); --gold-line: rgba(183, 134, 44, 0.45); --glow: rgba(214, 165, 64, 0.14);
+      --header-bg: rgba(246, 243, 238, 0.88); --nav-bg: rgba(255, 255, 255, 0.95); --modal-bg: #ffffff;
+      --ok-bg: rgba(34, 139, 94, 0.09);  --ok-line: rgba(34, 139, 94, 0.28);  --ok-ink: #1f6b47;
+      --warn-bg: rgba(183, 134, 44, 0.10); --warn-line: rgba(183, 134, 44, 0.34); --warn-ink: #7a540d;
+      --danger-bg: rgba(200, 50, 50, 0.08); --danger-line: rgba(200, 50, 50, 0.32); --danger-ink: #a12a22;
+      --blue: #3d6fd8; --rose: #cf4b67; --green: #23946a;
+      --shadow: 0 12px 30px rgba(60, 45, 20, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --gutter: max(16px, calc((100% - 580px) / 2));
+    }
+    body.dark {
+      --bg: #0b0b0c; --bg-alt: #100f10; --card: #141314; --card-2: #1b1a1a; --inset: #0b0a0c;
+      --text: #f3f1ee; --text-2: #d9d4cc; --muted: #9a948c; --muted-2: #938d85;
+      --line: rgba(255, 255, 255, 0.07); --line-2: rgba(255, 255, 255, 0.12);
+      --tint-1: rgba(255, 255, 255, 0.03); --tint-2: rgba(255, 255, 255, 0.06); --tint-3: rgba(255, 255, 255, 0.14);
+      --gold: #d6a540; --gold-2: #e3b862; --gold-text: #d6a540; --gold-ink: #1a1408;
+      --gold-soft: rgba(214, 165, 64, 0.13); --gold-line: rgba(214, 165, 64, 0.45); --glow: rgba(214, 165, 64, 0.10);
+      --header-bg: rgba(11, 11, 12, 0.86); --nav-bg: rgba(12, 11, 13, 0.96); --modal-bg: #121112;
+      --ok-bg: rgba(63, 191, 143, 0.08);  --ok-line: rgba(63, 191, 143, 0.26);  --ok-ink: #9fe3c4;
+      --warn-bg: rgba(214, 165, 64, 0.09); --warn-line: rgba(214, 165, 64, 0.30); --warn-ink: #ecc672;
+      --danger-bg: rgba(229, 72, 77, 0.11); --danger-line: rgba(229, 72, 77, 0.34); --danger-ink: #f2a199;
+      --blue: #6b97f2; --rose: #e8677f; --green: #45c493;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 15px/1.45 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(60% 40% at 15% 28%, var(--glow), transparent 70%), radial-gradient(50% 30% at 90% 85%, var(--glow), transparent 70%); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    button, a, label, input, select { touch-action: manipulation; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .hidden { display: none !important; }
+    .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ic.gold, .gold-text { color: var(--gold-text); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ---------- Encabezado ---------- */
+    .app-header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--line); padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px; }
+    .app-header-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-mark { flex: none; display: block; width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(214,165,64,0.22), 0 6px 16px rgba(0,0,0,0.28); }
+    .brand-copy { min-width: 0; flex: 1 1 auto; }
+    .greet { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-header h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; margin-top: 1px; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+    .spec-pill { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+    .hbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--tint-1); color: var(--text); }
+    .hbtn-px { padding: 0 12px; font-size: 13px; font-weight: 600; }
+    .hbtn-round { width: 40px; }
+    .hbtn:active { transform: scale(0.95); }
+
+    /* ---------- Estructura ---------- */
+    main { position: relative; z-index: 1; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    .pad { padding: 16px var(--gutter); }
+    .band-hero { padding: 22px var(--gutter) 18px; background: radial-gradient(90% 90% at 12% 0%, var(--gold-soft), transparent 62%); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: tab-in 0.2s ease; }
+    @keyframes tab-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .page-title { font-size: 28px; font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin: 10px 0 8px; text-wrap: balance; }
+    .page-sub { font-size: 14.5px; color: var(--muted); max-width: 52ch; }
+
+    /* ---------- Navegación inferior ---------- */
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--nav-bg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+    .bottom-nav-in { max-width: 580px; margin: 0 auto; display: flex; }
+    .nav-btn { flex: 1 1 0; min-width: 0; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: none; border: none; padding: 2px 0; color: var(--muted); font-size: 11.5px; font-weight: 500; }
+    .nav-btn .ico { position: relative; width: 46px; height: 32px; border-radius: 11px; display: flex; align-items: center; justify-content: center; transition: background 0.18s; }
+    .nav-btn .ico .ic { width: 21px; height: 21px; stroke-width: 1.85; }
+    .nav-btn.active { color: var(--gold-text); font-weight: 650; }
+    .nav-btn.active .ico { background: var(--gold-soft); }
+    .nav-count { position: absolute; top: 0; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--gold); color: var(--gold-ink); font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--nav-bg); }
+
+    /* ---------- Etiquetas, tarjetas, botones ---------- */
+    .tag { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--tint-1); border: 1px solid var(--line-2); color: var(--text-2); white-space: nowrap; }
+    .tag-gold { color: var(--gold-text); border-color: var(--gold-line); background: var(--gold-soft); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: var(--tint-2); color: var(--text-2); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger-ink); border-color: var(--danger-line); }
+    .badge.gold { background: var(--gold-soft); color: var(--gold-text); border-color: var(--gold-line); }
+    .alert { margin-top: 12px; padding: 12px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.48; border: 1px solid var(--line); background: var(--tint-1); color: var(--text-2); }
+    .alert.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .alert.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+    .alert.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .alert.info { background: var(--gold-soft); border-color: var(--gold-line); color: var(--text); }
+    .alert ul { margin: 6px 0 0; padding-left: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 16px; }
+    .card + .card { margin-top: 14px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card-head h3 { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
+    .mini-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-2); margin: 16px 0 8px; }
+    .ref-text { font-size: 12px; color: var(--muted-2); margin-top: 12px; line-height: 1.45; }
+    .cfg-help { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 4px 0 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 14px; border-radius: 14px; border: 1px solid transparent; background: var(--card-2); color: var(--text); font-size: 14.5px; font-weight: 700; line-height: 1.2; text-align: center; transition: transform 0.12s ease, opacity 0.18s; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 13px; border-radius: 11px; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); box-shadow: 0 8px 20px rgba(214,165,64,0.18); }
+    .btn-secondary { background: var(--tint-1); border-color: var(--line-2); color: var(--text); }
+    .btn-ghost-gold { background: transparent; border-color: var(--gold-line); color: var(--gold-text); }
+    .btn-danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .btn-duo { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; margin-top: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .link-gold { display: inline-flex; align-items: center; gap: 5px; background: none; border: none; color: var(--gold-text); font-size: 13.5px; font-weight: 650; min-height: 38px; padding: 4px 0; text-decoration: none; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+    .field + .field { margin-top: 12px; }
+    input[type="text"], input[type="password"], input[type="search"], select { width: 100%; min-height: 46px; padding: 0 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--inset); color: var(--text); font-size: 15.5px; font-weight: 500; -webkit-appearance: none; appearance: none; outline: none; }
+    input:focus, select:focus { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 13px; border-radius: 999px; background: var(--tint-1); border: 1px solid var(--line-2); font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .chip.on { border-color: var(--gold-line); background: var(--gold-soft); color: var(--gold-text); }
+    .seg { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4px; padding: 4px; border-radius: 15px; background: var(--tint-2); border: 1px solid var(--line); margin-top: 14px; position: sticky; top: calc(env(safe-area-inset-top) + 62px); z-index: 20; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .seg button { min-height: 40px; border: none; border-radius: 11px; background: none; color: var(--muted); font-size: 13px; font-weight: 650; padding: 0 2px; }
+    .seg button.on { background: var(--card); color: var(--gold-text); box-shadow: 0 1px 0 var(--line-2); }
+
+    /* ---------- Inicio ---------- */
+    .kpi-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; margin-top: 14px; }
+    .kpi-card { display: flex; flex-direction: column; align-items: flex-start; padding: 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+    .kpi-num { margin-top: 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .kpi-lbl { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+    .hero-card { position: relative; display: block; width: 100%; margin-top: 12px; text-align: left; padding: 18px; border-radius: 22px; color: var(--text); border: 1px solid var(--gold-line); background: radial-gradient(90% 80% at 90% 100%, var(--gold-soft), transparent 62%), var(--card); box-shadow: var(--shadow); }
+    .hero-title { display: block; margin: 10px 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .hero-desc { display: block; font-size: 14px; color: var(--muted); }
+    .bar { height: 8px; border-radius: 6px; background: var(--tint-2); overflow: hidden; margin-top: 10px; }
+    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-2), var(--gold)); border-radius: 6px; }
+
+    /* ---------- Temario ---------- */
+    .unit-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 20px 0 8px; }
+    .unit-h h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .unit-h span { font-size: 12px; color: var(--muted); font-weight: 650; white-space: nowrap; }
+    .topic { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); color: var(--text); }
+    .topic + .topic { margin-top: 8px; }
+    .topic-main { flex: 1 1 auto; min-width: 0; }
+    .topic-title { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.25; }
+    .topic-sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .topic .ic { color: var(--muted); }
+    .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 2px solid var(--tint-3); }
+    .dot.visto { border-color: var(--blue); background: var(--blue); }
+    .dot.repasar { border-color: var(--gold); background: var(--gold); }
+    .dot.dominado { border-color: var(--green); background: var(--green); }
+
+    /* ---------- Tema: resumen ---------- */
+    .back { display: inline-flex; align-items: center; gap: 4px; background: none; border: none; color: var(--gold-text); font-weight: 650; font-size: 14px; min-height: 40px; padding: 0; }
+    .sum-sec + .sum-sec { margin-top: 12px; }
+    .sum-sec h4 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .sum-sec ul { margin: 0; padding-left: 19px; }
+    .sum-sec li { margin: 5px 0; line-height: 1.5; }
+    .intro { font-size: 15.5px; line-height: 1.55; color: var(--text-2); }
+    mark.pp { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-radius: 6px; padding: 0 4px; font-weight: 700; font-size: 0.86em; white-space: nowrap; }
+    .guides { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
+
+    /* ---------- Tarjetas ---------- */
+    .flash { min-height: 230px; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 24px 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--gold-line); box-shadow: var(--shadow); }
+    .flash-f { font-size: 19px; font-weight: 750; line-height: 1.35; letter-spacing: -0.01em; }
+    .flash-r { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line-2); font-size: 16px; line-height: 1.5; color: var(--text-2); }
+    .flash-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .grades { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+    .grades .btn { flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 13px; }
+    .grades .btn small { font-size: 11px; font-weight: 600; opacity: 0.75; }
+
+    /* ---------- Preguntas y caso ---------- */
+    .q-case { font-size: 15px; line-height: 1.55; color: var(--text-2); }
+    .q-ask { font-size: 16.5px; font-weight: 750; margin-top: 10px; line-height: 1.35; }
+    .opt { display: flex; gap: 10px; width: 100%; text-align: left; padding: 12px 13px; border-radius: 15px; background: var(--tint-1); border: 1px solid var(--line-2); color: var(--text); font-size: 14.5px; line-height: 1.4; margin-top: 8px; }
+    .opt b { flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--tint-2); display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; }
+    .opt.ok { border-color: var(--ok-line); background: var(--ok-bg); }
+    .opt.bad { border-color: var(--danger-line); background: var(--danger-bg); }
+    .opt:disabled { cursor: default; }
+    .opt-e { display: block; font-size: 13px; color: var(--text-2); margin-top: 6px; line-height: 1.45; }
+    .score { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .node-text { font-size: 15.5px; line-height: 1.55; }
+
+    /* ---------- Hoja modal y aviso ---------- */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,0.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; background: var(--modal-bg); border: 1px solid var(--line-2); border-bottom: none; border-radius: 24px 24px 0 0; padding: 8px 18px calc(24px + env(safe-area-inset-bottom)); }
+    .modal-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--tint-3); margin: 4px auto 10px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-head h3 { font-size: 19px; font-weight: 800; }
+    .modal-section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+    .modal-section h4 { font-size: 15px; font-weight: 750; margin-bottom: 8px; }
+    .icon-round { width: 40px; height: 40px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--tint-1); border: 1px solid var(--line); color: var(--text); }
+    .toast { position: fixed; left: 50%; bottom: calc(94px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(12px); z-index: 120; max-width: min(92vw, 480px); padding: 11px 16px; border-radius: 14px; background: var(--text); color: var(--bg); font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; box-shadow: var(--shadow); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .test-row { font-size: 12.5px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+    .test-row.fail { color: var(--danger-ink); font-weight: 700; }
+    .app-foot { text-align: center; font-size: 12px; color: var(--muted-2); padding: 18px var(--gutter) 8px; }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; }
+      .modal { border-radius: 24px; border-bottom: 1px solid var(--line-2); max-height: 86vh; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
+</head>
+<body class="dark">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="stBg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#27231c"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+      <linearGradient id="stAu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf80"/><stop offset="1" stop-color="#b98a2e"/></linearGradient>
+    </defs>
+    <symbol id="i-brand" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#stBg)"/><g fill="none" stroke="#f6f1e6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M96 160h96a64 64 0 0 1 64 64v168a48 48 0 0 0-48-48H96z"/><path d="M416 160h-96a64 64 0 0 0-64 64v168a48 48 0 0 1 48-48h112z"/></g><circle cx="256" cy="112" r="28" fill="url(#stAu)"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.9 15.5A2 2 0 0 0 8.5 14l-6.1-1.6a.5.5 0 0 1 0-.9L8.5 9.9A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 .9 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 .9L15.5 14a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-.9 0z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="app-header-in">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
+      <div class="brand-copy">
+        <span class="greet" id="header-greeting">Buenos días</span>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.1</span></h1>
+      </div>
+      <div class="header-actions">
+        <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad"><span id="mod-chip">TyO</span></button>
+        <button class="hbtn hbtn-round" id="btn-theme" type="button" aria-label="Alternar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Inicio -->
+    <section class="tab-panel active" id="tab-inicio">
+      <div class="band-hero">
+        <span class="tag tag-gold" id="home-mod-tag">Traumatología y Ortopedia</span>
+        <h2 class="page-title" id="home-title">Tu estudio de hoy</h2>
+        <p class="page-sub" id="home-sub">Resúmenes, tarjetas con repaso espaciado, preguntas de caso clínico y casos interactivos. Funciona sin internet.</p>
+      </div>
+      <div class="pad" id="home-body"><div class="alert">Cargando contenido…</div></div>
+    </section>
+
+    <!-- Temario -->
+    <section class="tab-panel" id="tab-temario">
+      <div class="pad">
+        <h2 class="page-title">Temario</h2>
+        <p class="page-sub" id="temario-sub">Organizado por unidad y año de residencia.</p>
+        <div class="field" style="margin-top:14px"><input type="search" id="temario-q" placeholder="Buscar tema…" autocomplete="off" aria-label="Buscar tema" /></div>
+        <div class="chips" id="temario-anios"></div>
+        <div id="temario-list"></div>
+      </div>
+    </section>
+
+    <!-- Tema -->
+    <section class="tab-panel" id="tab-tema">
+      <div class="pad">
+        <button type="button" class="back" id="tema-back"><svg class="ic"><use href="#i-left"/></svg>Temario</button>
+        <h2 class="page-title" id="tema-title">Tema</h2>
+        <div class="tags" id="tema-tags"></div>
+        <div class="seg" id="tema-seg" role="tablist">
+          <button type="button" data-modo="resumen" class="on">Resumen</button>
+          <button type="button" data-modo="tarjetas">Tarjetas</button>
+          <button type="button" data-modo="preguntas">Preguntas</button>
+          <button type="button" data-modo="caso">Caso</button>
+        </div>
+        <div id="tema-body" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- Repaso -->
+    <section class="tab-panel" id="tab-repaso">
+      <div class="pad">
+        <h2 class="page-title">Repaso</h2>
+        <p class="page-sub">Tarjetas con repaso espaciado: la app te las muestra justo antes de que se te olviden.</p>
+        <div id="repaso-body" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- Práctica -->
+    <section class="tab-panel" id="tab-practica">
+      <div class="pad">
+        <h2 class="page-title">Práctica</h2>
+        <p class="page-sub">Preguntas mezcladas de varios temas: mezclar temas ayuda a recordar mejor que estudiarlos por separado.</p>
+        <div id="practica-body" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- Ajustes -->
+    <section class="tab-panel" id="tab-ajustes">
+      <div class="pad">
+        <h2 class="page-title">Ajustes</h2>
+        <div class="card" style="margin-top:12px">
+          <div class="card-head"><h3>Mi perfil de estudio</h3></div>
+          <div class="chips" id="perfil-modo">
+            <button type="button" class="chip" data-modo="residente">Residente</button>
+            <button type="button" class="chip" data-modo="especialista">Especialista</button>
+          </div>
+          <label class="field" id="perfil-anio-wrap">Año de residencia
+            <select id="perfil-anio"><option value="R1">R1</option><option value="R2">R2</option><option value="R3">R3</option><option value="R4">R4</option></select>
+          </label>
+          <p class="cfg-help" id="perfil-help"></p>
+          <label class="field">Especialidad
+            <select id="perfil-modulo"></select>
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Respaldo cifrado</h3></div>
+          <p class="cfg-help">Guarda solo tu avance de Resident Study (tarjetas, resultados y perfil de estudio). No incluye datos de las apps de guardia ni tokens. Cifrado AES-GCM 256 con 600,000 iteraciones.</p>
+          <label class="field">Contraseña del respaldo (mínimo 8 caracteres)
+            <input type="password" id="bk-pass" autocomplete="new-password" />
+          </label>
+          <div class="btn-duo">
+            <button type="button" class="btn btn-secondary" id="btn-bk-export">Exportar</button>
+            <button type="button" class="btn btn-secondary" id="btn-bk-import">Importar</button>
+          </div>
+          <input type="file" id="bk-file" accept="application/json,.json" class="hidden" />
+          <div class="btn-stack"><button type="button" class="btn btn-danger" id="btn-reset">Borrar mi avance</button></div>
+        </div>
+
+        <div class="card">
+          <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
+            <h4>Autodiagnóstico (38 pruebas)</h4>
+            <p class="cfg-help">Revisa el motor, el repaso espaciado, el respaldo y que cada tema cumpla el esquema. No toca tu avance real.</p>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (38)</button>
+            <div id="selftest-summary" class="alert hidden"></div>
+            <div id="selftest-output"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Acerca de</h3></div>
+          <p class="cfg-help">Resident Study <span id="about-ver">v0.1</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
+          <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
+          <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <div class="app-foot">Resident Study v0.1 · Offline · Contenido en borrador</div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación">
+    <div class="bottom-nav-in">
+      <button type="button" class="nav-btn active" data-tab="inicio"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span>Inicio</button>
+      <button type="button" class="nav-btn" data-tab="temario"><span class="ico"><svg class="ic"><use href="#i-book"/></svg></span>Temario</button>
+      <button type="button" class="nav-btn" data-tab="repaso"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg><span class="nav-count hidden" id="nav-due"></span></span>Repaso</button>
+      <button type="button" class="nav-btn" data-tab="practica"><span class="ico"><svg class="ic"><use href="#i-target"/></svg></span>Práctica</button>
+      <button type="button" class="nav-btn" data-tab="ajustes"><span class="ico"><svg class="ic"><use href="#i-settings"/></svg></span>Ajustes</button>
+    </div>
+  </nav>
+
+  <div class="modal-backdrop" id="sheet" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head"><h3 id="sheet-title">Aviso</h3><button type="button" class="icon-round" id="sheet-x" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="sheet-body" style="margin-top:10px"></div>
+      <div class="btn-stack" id="sheet-actions"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../core/ra-core-1.1.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    /* ================= Configuración ================= */
+    const STUDY_CFG = { id: "study", version: "0.1", cacheName: "study-v0.1", prefix: "ra_v1_study_", tests: 38, esquema: 1, nuevasPorDia: 10 };
+    window.STUDY_CFG = STUDY_CFG;
+    const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
+    const K = (k) => "ra_v1_" + k;            // compartido
+    const KS = (k) => STUDY_CFG.prefix + k;   // propio de Study
+    const $ = (id) => document.getElementById(id);
+    let store = window.localStorage;           // el autodiagnóstico lo sustituye por una memoria temporal
+
+    function lsGet(key, def) { try { const v = store.getItem(key); return v == null ? def : JSON.parse(v); } catch (_) { return def; } }
+    function lsSet(key, val) { try { store.setItem(key, JSON.stringify(val)); return true; } catch (_) { toast("No se pudo guardar: memoria del navegador llena."); return false; } }
+    function rawGet(key) { try { return store.getItem(key); } catch (_) { return null; } }
+
+    /* ================= Utilidades ================= */
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function rich(s) { return esc(s).replace(/POR PRECISAR/g, '<mark class="pp">POR PRECISAR</mark>'); }
+    function hoy(d) { d = d || new Date(); const p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+    function addDays(iso, n) { const [y, m, d] = iso.split("-").map(Number); return hoy(new Date(y, m - 1, d + n)); }
+    function barajar(arr, rnd) { const a = arr.slice(); rnd = rnd || Math.random; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+    function plural(n, uno, varios) { return n + " " + (n === 1 ? uno : varios); }
+
+    /* ================= Repaso espaciado (SM-2) ================= */
+    function sm2(st, q, dia) {
+      st = st ? Object.assign({}, st) : { ef: 2.5, int: 0, rep: 0, lap: 0 };
+      if (q < 3) { st.rep = 0; st.int = 0; st.lap = (st.lap || 0) + 1; }
+      else { st.rep += 1; st.int = st.rep === 1 ? 1 : st.rep === 2 ? 6 : Math.max(1, Math.round(st.int * st.ef)); }
+      st.ef = Math.max(1.3, Math.round((st.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))) * 100) / 100);
+      st.due = addDays(dia, st.int);
+      if (!st.ini) st.ini = dia;
+      return st;
+    }
+    function intervaloTxt(st, q, dia) { const n = sm2(st, q, dia).int; return n === 0 ? "hoy" : n === 1 ? "1 d" : n < 31 ? n + " d" : Math.round(n / 30) + " m"; }
+
+    /* ================= Esquema del contenido ================= */
+    function anioGuiaOk(a) { return (typeof a === "number" && /^\d{4}$/.test(String(a))) || a === "POR PRECISAR"; }
+    function validarTema(t) {
+      const e = [];
+      if (!t || typeof t !== "object") return ["no es objeto"];
+      if (t.esquema !== STUDY_CFG.esquema) e.push("esquema");
+      ["slug", "titulo", "anio", "estado"].forEach((k) => { if (!t[k] || typeof t[k] !== "string") e.push("falta " + k); });
+      if (!/^R[1-4]$/.test(t.anio || "")) e.push("anio inválido");
+      if (["borrador", "aprobado"].indexOf(t.estado) < 0) e.push("estado inválido");
+      if (!Array.isArray(t.guias) || !t.guias.length || t.guias.some((g) => !g || !g.nombre || !anioGuiaOk(g.anio))) e.push("guías sin nombre o año");
+      const r = t.resumen || {};
+      if (!r.intro || !Array.isArray(r.secciones) || !r.secciones.length || r.secciones.some((s) => !s.titulo || !Array.isArray(s.puntos) || !s.puntos.length)) e.push("resumen incompleto");
+      const ids = new Set();
+      const dup = (id) => { if (!id || ids.has(id)) { e.push("id repetido o vacío: " + id); } ids.add(id); };
+      if (!Array.isArray(t.tarjetas) || t.tarjetas.length < 12) e.push("menos de 12 tarjetas");
+      (t.tarjetas || []).forEach((c) => { dup(c.id); if (!c.f || !c.r) e.push("tarjeta incompleta " + c.id); });
+      if (!Array.isArray(t.preguntas) || t.preguntas.length < 8) e.push("menos de 8 preguntas");
+      (t.preguntas || []).forEach((p) => {
+        dup(p.id);
+        if (!p.pregunta || !Array.isArray(p.opciones) || p.opciones.length !== 4) { e.push("pregunta mal formada " + p.id); return; }
+        if (p.opciones.filter((o) => o.ok === true).length !== 1) e.push("pregunta sin una sola correcta " + p.id);
+        if (p.opciones.some((o) => !o.t || !o.e)) e.push("opción sin texto o explicación " + p.id);
+      });
+      const c = t.caso;
+      if (!c || !c.nodos || !c.inicio || !c.nodos[c.inicio]) e.push("caso sin inicio");
+      else {
+        const nodos = c.nodos; let fines = 0;
+        Object.keys(nodos).forEach((k) => {
+          const n = nodos[k];
+          if (!n.texto) e.push("nodo sin texto " + k);
+          if (n.fin) { fines++; return; }
+          if (!Array.isArray(n.opciones) || n.opciones.length < 2 || n.opciones.length > 3) e.push("nodo con 2–3 opciones requerido " + k);
+          (n.opciones || []).forEach((o) => { if (!nodos[o.ir]) e.push("ir roto " + k + "→" + o.ir); if (!o.t || !o.fb) e.push("opción de caso incompleta " + k); });
+        });
+        if (!fines) e.push("caso sin final");
+      }
+      return e;
+    }
+    function validarTemario(tm) {
+      const e = [];
+      if (!tm || tm.esquema !== STUDY_CFG.esquema || !tm.id || !Array.isArray(tm.unidades) || !tm.unidades.length) return ["temario mal formado"];
+      const vistos = new Set();
+      tm.unidades.forEach((u) => { if (!u.id || !u.titulo || !Array.isArray(u.temas)) e.push("unidad mal formada"); (u.temas || []).forEach((s) => { if (vistos.has(s)) e.push("tema repetido " + s); vistos.add(s); }); });
+      return e;
+    }
+
+    /* ================= Estado ================= */
+    const S = { mods: null, mod: null, temario: null, orden: [], temas: Object.create(null), errores: [], tab: "inicio", tema: null, modo: "resumen", anioFiltro: "todos", run: null };
+    const pk = (slug) => S.mod.id + ":" + slug;
+    const ck = (slug, cid) => S.mod.id + ":" + slug + ":" + cid;
+    function perfil() { const p = lsGet(KS("perfil"), null) || {}; return { modo: p.modo === "especialista" ? "especialista" : "residente", anio: /^R[1-4]$/.test(p.anio) ? p.anio : "R1" }; }
+    function objeto(v) { return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+    function tieneTema(slug) { return typeof slug === "string" && Object.prototype.hasOwnProperty.call(S.temas, slug); }
+    function progreso() { return objeto(lsGet(KS("progreso"), {})); }
+    function prog(slug) { return progreso()[pk(slug)] || {}; }
+    function setProg(slug, fn) { const all = progreso(); const cur = all[pk(slug)] || {}; all[pk(slug)] = fn(Object.assign({}, cur)); lsSet(KS("progreso"), all); }
+    function srs() { return objeto(lsGet(KS("srs"), {})); }
+    function temasCargados() { return S.orden.filter((s) => S.temas[s]); }
+
+    async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url + " · " + r.status); return r.json(); }
+    async function cargar() {
+      S.mods = await getJSON("./contenido/modulos.json");
+      const vivos = S.mods.modulos.filter((m) => m.estado === "live");
+      const pedido = lsGet(KS("modulo"), "tyo");
+      S.mod = vivos.find((m) => m.id === pedido) || vivos[0];
+      S.temario = await getJSON("./contenido/" + S.mod.id + "/temario.json");
+      S.errores = validarTemario(S.temario).map((x) => "temario: " + x);
+      S.orden = S.temario.unidades.reduce((a, u) => a.concat(u.temas), []);
+      S.temas = Object.create(null);
+      const res = await Promise.all(S.orden.map((slug) => getJSON("./contenido/" + S.mod.id + "/" + slug + ".json").then((t) => [slug, t, null]).catch((err) => [slug, null, err])));
+      res.forEach(([slug, t, err]) => {
+        if (err) { S.errores.push(slug + ": no se pudo cargar"); return; }
+        const v = validarTema(t);
+        if (v.length) { S.errores.push(slug + ": " + v.slice(0, 3).join("; ")); return; }
+        S.temas[slug] = t;
+      });
+    }
+
+    /* ================= Aviso y hoja modal (sin alert/confirm nativos) ================= */
+    function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 3200); }
+    function openSheet(title, html, actions) {
+      $("sheet-title").textContent = title; $("sheet-body").innerHTML = html;
+      const box = $("sheet-actions"); box.innerHTML = "";
+      (actions || [{ label: "Entendido", cls: "btn-secondary" }]).forEach((a) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-block " + (a.cls || "btn-secondary"); b.textContent = a.label;
+        b.addEventListener("click", () => { closeSheet(); if (a.fn) a.fn(); }); box.appendChild(b);
+      });
+      $("sheet").classList.add("open"); $("sheet").setAttribute("aria-hidden", "false");
+    }
+    function closeSheet() { $("sheet").classList.remove("open"); $("sheet").setAttribute("aria-hidden", "true"); }
+
+    /* ================= Tema visual ================= */
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark", dark);
+      document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+      $("meta-theme-color").setAttribute("content", dark ? "#0b0b0c" : "#f6f3ee");
+      $("btn-theme").innerHTML = '<svg class="ic"><use href="#i-' + (dark ? "sun" : "moon") + '"/></svg>';
+    }
+    function toggleTheme() { const dark = !document.body.classList.contains("dark"); try { localStorage.setItem(K("theme"), dark ? "dark" : "light"); } catch (_) {} applyTheme(dark); }
+
+    /* ================= Navegación ================= */
+    function go(tab) {
+      S.tab = tab;
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+      const navTab = tab === "tema" ? "temario" : tab;
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === navTab));
+      if (tab !== "tema" && S.run && S.run.ctx === "tema") S.run = null;
+      if (tab === "inicio") renderInicio();
+      if (tab === "temario") renderTemario();
+      if (tab === "repaso") renderRepaso();
+      if (tab === "practica") renderPractica();
+      if (tab === "ajustes") renderAjustes();
+      window.scrollTo(0, 0);
+    }
+
+    /* ================= Estadísticas ================= */
+    function stats() {
+      const all = progreso(), s = srs(), dia = hoy();
+      let dominados = 0, ok = 0, n = 0;
+      temasCargados().forEach((slug) => { const p = all[pk(slug)] || {}; if (p.estado === "dominado") dominados++; if (p.q) { ok += p.q.ok || 0; n += p.q.n || 0; } });
+      const pref = S.mod.id + ":";
+      const keys = Object.keys(s).filter((k) => k.indexOf(pref) === 0);
+      return { dominados, total: temasCargados().length, precision: pct(ok, n), respondidas: n, consolidadas: keys.filter((k) => s[k].rep >= 2).length, pendientes: colaRepaso(dia).length };
+    }
+    function debiles() {
+      return temasCargados().map((slug) => ({ slug, q: prog(slug).q })).filter((x) => x.q && x.q.n >= 3 && pct(x.q.ok, x.q.n) < 70).sort((a, b) => pct(a.q.ok, a.q.n) - pct(b.q.ok, b.q.n));
+    }
+    function colaRepaso(dia) {
+      const s = srs(), all = progreso(), out = [], nuevas = [];
+      let introHoy = 0;
+      Object.keys(s).forEach((k) => { if (k.indexOf(S.mod.id + ":") === 0 && s[k].ini === dia) introHoy++; });
+      temasCargados().forEach((slug) => {
+        const abierto = !!all[pk(slug)];
+        S.temas[slug].tarjetas.forEach((c) => {
+          const st = s[ck(slug, c.id)];
+          if (st) { if (st.due <= dia) out.push({ slug, c }); }
+          else if (abierto) nuevas.push({ slug, c });
+        });
+      });
+      return out.concat(nuevas.slice(0, Math.max(0, STUDY_CFG.nuevasPorDia - introHoy)));
+    }
+    function updateDue() { const n = S.mod ? colaRepaso(hoy()).length : 0; const el = $("nav-due"); el.textContent = n > 99 ? "99+" : String(n); el.classList.toggle("hidden", !n); }
+
+    /* ================= Inicio ================= */
+    function saludo() {
+      const h = new Date().getHours(); const base = h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches";
+      let nom = (rawGet(K("med_nombre")) || "").trim();
+      if (/^".*"$/.test(nom)) { try { nom = JSON.parse(nom); } catch (_) {} }
+      return base + (nom ? ", " + nom : "") + (S.mod ? " · " + S.mod.corto : "");
+    }
+    function topicRow(slug) {
+      const t = S.temas[slug]; if (!t) return "";
+      const p = prog(slug); const est = p.estado || "";
+      const lbl = { visto: "Visto", repasar: "Por repasar", dominado: "Dominado" }[est] || "Nuevo";
+      const q = p.q && p.q.n ? " · " + pct(p.q.ok, p.q.n) + " % aciertos" : "";
+      return '<button type="button" class="topic" data-slug="' + esc(slug) + '"><span class="dot ' + esc(est) + '" aria-hidden="true"></span><span class="topic-main"><span class="topic-title">' + esc(t.titulo) + '</span><span class="topic-sub">' + esc(t.anio) + " · " + esc(lbl) + " · " + t.tarjetas.length + " tarjetas · " + t.preguntas.length + " preguntas" + q + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
+    }
+    function renderInicio() {
+      $("header-greeting").textContent = saludo();
+      if (!S.mod) return;
+      const pf = perfil(), st = stats(), body = [];
+      $("home-mod-tag").textContent = S.mod.nombre;
+      $("home-title").textContent = pf.modo === "especialista" ? "Actualización y recertificación" : "Tu estudio de " + pf.anio;
+      if (S.errores.length) body.push('<div class="alert danger"><b>Contenido con problemas:</b><ul>' + S.errores.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>");
+      body.push('<button type="button" class="hero-card" id="home-repaso"><span class="tag tag-gold"><svg class="ic" style="width:14px;height:14px"><use href="#i-layers"/></svg>Repaso de hoy</span><span class="hero-title">' + (st.pendientes ? plural(st.pendientes, "tarjeta pendiente", "tarjetas pendientes") : "Nada pendiente por hoy") + '</span><span class="hero-desc">' + (st.pendientes ? "Unos minutos al día bastan para no olvidar." : "Abre un tema para sumar tarjetas nuevas a tu repaso.") + "</span></button>");
+      const ult = lsGet(KS("ultimo"), null);
+      if (ult && ult.mod === S.mod.id && tieneTema(ult.slug)) body.push('<div class="mini-label">Continuar</div>' + topicRow(ult.slug));
+      body.push('<div class="kpi-grid">' +
+        '<div class="kpi-card"><span class="kpi-num">' + st.dominados + "/" + st.total + '</span><span class="kpi-lbl">Temas dominados</span><div class="bar" style="width:100%"><i style="width:' + pct(st.dominados, st.total) + '%"></i></div></div>' +
+        '<div class="kpi-card"><span class="kpi-num">' + (st.respondidas ? st.precision + " %" : "—") + '</span><span class="kpi-lbl">Aciertos en ' + plural(st.respondidas, "pregunta", "preguntas") + "</span></div>" +
+        '<div class="kpi-card"><span class="kpi-num">' + st.consolidadas + '</span><span class="kpi-lbl">Tarjetas consolidadas</span></div>' +
+        '<div class="kpi-card"><span class="kpi-num">' + temasCargados().filter((s) => prog(s).estado).length + '</span><span class="kpi-lbl">Temas estudiados</span></div></div>');
+      const deb = debiles();
+      if (deb.length) body.push('<div class="mini-label">Temas por reforzar</div>' + deb.slice(0, 3).map((d) => topicRow(d.slug)).join(""));
+      if (pf.modo === "especialista") {
+        const nov = [];
+        temasCargados().forEach((slug) => (S.temas[slug].novedades || []).forEach((n) => nov.push({ slug, n })));
+        nov.sort((a, b) => (b.n.anio || 0) - (a.n.anio || 0));
+        body.push('<div class="mini-label">Qué cambió</div>' + (nov.length ? '<div class="card">' + nov.slice(0, 8).map((x) => '<div class="sum-sec"><span class="badge gold">' + esc(x.n.anio) + "</span> <b>" + esc(S.temas[x.slug].titulo) + '</b><p class="cfg-help" style="margin-top:4px">' + rich(x.n.texto) + "</p></div>").join("") + "</div>" : '<div class="alert">Todavía no hay novedades registradas en este temario.</div>'));
+      } else {
+        const mios = temasCargados().filter((s) => S.temas[s].anio === pf.anio);
+        body.push('<div class="mini-label">Temas de ' + esc(pf.anio) + "</div>" + (mios.length ? mios.map(topicRow).join("") : '<div class="alert">No hay temas de ' + esc(pf.anio) + " en esta versión. Puedes estudiar cualquiera desde Temario.</div>"));
+      }
+      body.push('<div class="alert warn"><b>Contenido en borrador.</b> Los temas están pendientes de aprobación del autor y los puntos sin verificar dicen <mark class="pp">POR PRECISAR</mark>. Material educativo: no sustituye el juicio clínico.</div>');
+      $("home-body").innerHTML = body.join("");
+      updateDue();
+    }
+
+    /* ================= Temario ================= */
+    function renderTemario() {
+      if (!S.temario) return;
+      $("temario-sub").textContent = S.mod.nombre + " · " + plural(temasCargados().length, "tema", "temas") + " · versión " + S.temario.version;
+      const anios = ["todos", "R1", "R2", "R3", "R4"];
+      $("temario-anios").innerHTML = anios.map((a) => '<button type="button" class="chip' + (S.anioFiltro === a ? " on" : "") + '" data-anio="' + a + '">' + (a === "todos" ? "Todos" : a) + "</button>").join("");
+      const q = ($("temario-q").value || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      const html = S.temario.unidades.map((u) => {
+        const items = u.temas.filter((slug) => {
+          const t = S.temas[slug]; if (!t) return false;
+          if (S.anioFiltro !== "todos" && t.anio !== S.anioFiltro) return false;
+          if (!q) return true;
+          return (t.titulo + " " + (t.resumen.intro || "")).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").indexOf(q) >= 0;
+        });
+        if (!items.length) return "";
+        return '<div class="unit-h"><h3>' + esc(u.titulo) + "</h3><span>" + esc(u.anios || "") + "</span></div>" + items.map(topicRow).join("");
+      }).join("");
+      $("temario-list").innerHTML = html || '<div class="alert">Sin resultados.</div>';
+    }
+
+    /* ================= Tema ================= */
+    function abrirTema(slug, modo) {
+      if (!tieneTema(slug)) { toast("Ese tema no está disponible."); return; }
+      const t = S.temas[slug];
+      S.tema = slug; S.modo = modo || "resumen"; S.run = null;
+      lsSet(KS("ultimo"), { mod: S.mod.id, slug });
+      setProg(slug, (p) => { if (!p.estado) p.estado = "visto"; p.ultimo = hoy(); return p; });
+      $("tema-title").textContent = t.titulo;
+      $("tema-tags").innerHTML = '<span class="tag">' + esc(t.anio) + "</span>" + (t.minutos ? '<span class="tag"><svg class="ic" style="width:13px;height:13px"><use href="#i-clock"/></svg>' + esc(t.minutos) + " min</span>" : "") + (t.estado === "borrador" ? '<span class="tag tag-gold">Borrador</span>' : '<span class="tag">Aprobado ' + esc(t.aprobado || "") + "</span>");
+      go("tema"); renderModo();
+    }
+    function renderModo() {
+      document.querySelectorAll("#tema-seg button").forEach((b) => b.classList.toggle("on", b.dataset.modo === S.modo));
+      const t = S.temas[S.tema]; const box = $("tema-body");
+      if (S.modo === "resumen") return renderResumen(t, box);
+      if (S.modo === "tarjetas") return startTarjetas(t, box);
+      if (S.modo === "preguntas") return startQuiz(t.preguntas.map((p) => ({ slug: S.tema, p })), box, "tema");
+      if (S.modo === "caso") return startCaso(S.tema, box);
+    }
+    function renderResumen(t, box) {
+      const r = t.resumen, p = prog(S.tema);
+      let h = '<div class="card"><p class="intro">' + rich(r.intro) + "</p></div>";
+      h += r.secciones.map((s) => '<div class="card sum-sec"><h4>' + esc(s.titulo) + "</h4><ul>" + s.puntos.map((x) => "<li>" + rich(x) + "</li>").join("") + "</ul></div>").join("");
+      if (r.perlas && r.perlas.length) h += '<div class="alert info"><b>Perlas</b><ul>' + r.perlas.map((x) => "<li>" + rich(x) + "</li>").join("") + "</ul></div>";
+      if (t.novedades && t.novedades.length) h += '<div class="alert"><b>Qué cambió</b><ul>' + t.novedades.map((n) => "<li><b>" + esc(n.anio) + ":</b> " + rich(n.texto) + "</li>").join("") + "</ul></div>";
+      h += '<div class="mini-label">Guías de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + rich(g.nombre) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
+      h += '<div class="mini-label">¿Cómo vas con este tema?</div><div class="chips" id="estado-chips">' + [["visto", "Visto"], ["repasar", "Por repasar"], ["dominado", "Dominado"]].map(([k, l]) => '<button type="button" class="chip' + (p.estado === k ? " on" : "") + '" data-estado="' + k + '">' + l + "</button>").join("") + "</div>";
+      h += '<div class="btn-duo"><button type="button" class="btn btn-primary" data-ir="tarjetas">Tarjetas</button><button type="button" class="btn btn-secondary" data-ir="preguntas">Preguntas</button></div>';
+      box.innerHTML = h;
+    }
+
+    /* ---------- Tarjetas (sesión compartida por Tema y Repaso) ---------- */
+    function startTarjetas(t, box) {
+      const s = srs(), dia = hoy();
+      const items = t.tarjetas.map((c) => ({ slug: S.tema, c })).filter((x) => { const st = s[ck(x.slug, x.c.id)]; return !st || st.due <= dia; });
+      if (!items.length) {
+        box.innerHTML = '<div class="alert ok"><b>Al día.</b> Ya repasaste todas las tarjetas de este tema; la app te las volverá a mostrar cuando toque.</div><div class="btn-stack"><button type="button" class="btn btn-secondary" id="btn-repasar-libre">Repasar todas de nuevo (sin cambiar el calendario)</button></div>';
+        $("btn-repasar-libre").addEventListener("click", () => runCards(t.tarjetas.map((c) => ({ slug: S.tema, c })), box, "tema", true));
+        return;
+      }
+      runCards(items, box, "tema", false);
+    }
+    function runCards(items, box, ctx, libre) {
+      S.run = { ctx, kind: "cards", items: items.slice(), i: 0, shown: false, libre, box, hechas: 0, otra: new Set() };
+      drawCard();
+    }
+    function drawCard() {
+      const R = S.run, box = R.box;
+      if (R.i >= R.items.length) {
+        box.innerHTML = '<div class="card" style="text-align:center"><div class="score">' + R.hechas + '</div><p class="cfg-help">' + (R.libre ? "tarjetas repasadas (práctica libre)" : "tarjetas repasadas. Tu calendario de repaso se actualizó.") + '</p><div class="btn-stack"><button type="button" class="btn btn-primary" data-fin="1">Listo</button></div></div>';
+        updateDue(); return;
+      }
+      const it = R.items[R.i], st = srs()[ck(it.slug, it.c.id)], dia = hoy();
+      const tema = S.temas[it.slug];
+      let h = '<div class="flash-meta"><span>' + (R.i + 1) + " de " + R.items.length + "</span><span>" + esc(R.ctx === "tema" ? (st ? "Repaso" : "Nueva") : tema.titulo) + '</span></div><div class="flash"><div class="flash-f">' + rich(it.c.f) + "</div>" + (R.shown ? '<div class="flash-r">' + rich(it.c.r) + "</div>" : "") + "</div>";
+      if (!R.shown) h += '<div class="btn-stack"><button type="button" class="btn btn-primary" data-card="ver">Mostrar respuesta</button></div>';
+      else if (R.libre) h += '<div class="btn-stack"><button type="button" class="btn btn-primary" data-card="sig">Siguiente</button></div>';
+      else h += '<div class="grades">' + [[1, "Otra vez"], [3, "Difícil"], [4, "Bien"], [5, "Fácil"]].map(([q, l]) => '<button type="button" class="btn ' + (q === 1 ? "btn-danger" : q === 4 ? "btn-primary" : "btn-secondary") + '" data-q="' + q + '">' + l + "<small>" + intervaloTxt(st, q, dia) + "</small></button>").join("") + "</div>";
+      box.innerHTML = h;
+    }
+    function gradeCard(q) {
+      const R = S.run, it = R.items[R.i], key = ck(it.slug, it.c.id);
+      const all = srs(); all[key] = sm2(all[key], q, hoy()); lsSet(KS("srs"), all);
+      R.hechas++;
+      if (q < 3 && !R.otra.has(key)) { R.otra.add(key); R.items.push(it); }
+      R.i++; R.shown = false; drawCard();
+    }
+
+    /* ---------- Preguntas ---------- */
+    const LETRAS = ["A", "B", "C", "D"];
+    function startQuiz(items, box, ctx) {
+      if (!items.length) { box.innerHTML = '<div class="alert">No hay preguntas con ese filtro.</div>'; return; }
+      S.run = { ctx, kind: "quiz", items: items.map((x) => ({ slug: x.slug, p: x.p, ops: barajar(x.p.opciones) })), i: 0, sel: null, ok: 0, box };
+      drawQuiz();
+    }
+    function drawQuiz() {
+      const R = S.run, box = R.box;
+      if (R.i >= R.items.length) {
+        const n = R.items.length, p = pct(R.ok, n);
+        if (R.ctx === "tema") setProg(S.tema, (x) => { x.mejor = Math.max(x.mejor || 0, p); return x; });
+        box.innerHTML = '<div class="card" style="text-align:center"><div class="score">' + R.ok + "/" + n + '</div><p class="cfg-help">' + p + " % de aciertos. " + (p >= 85 ? "Excelente: considera marcar el tema como dominado." : p >= 60 ? "Vas bien; repasa las explicaciones de las que fallaste." : "Vuelve al resumen y a las tarjetas antes de reintentar.") + '</p><div class="btn-stack"><button type="button" class="btn btn-primary" data-quiz="otra">Intentar de nuevo</button>' + (R.ctx === "tema" ? '<button type="button" class="btn btn-secondary" data-ir="resumen">Volver al resumen</button>' : "") + "</div></div>";
+        return;
+      }
+      const it = R.items[R.i], t = S.temas[it.slug];
+      let h = '<div class="flash-meta"><span>Pregunta ' + (R.i + 1) + " de " + R.items.length + "</span><span>" + (R.ctx === "tema" ? R.ok + " correctas" : esc(t.titulo)) + '</span></div><div class="card">' + (it.p.caso ? '<p class="q-case">' + rich(it.p.caso) + "</p>" : "") + '<p class="q-ask">' + rich(it.p.pregunta) + "</p>";
+      h += it.ops.map((o, j) => {
+        let cls = ""; if (R.sel != null) { if (o.ok) cls = " ok"; else if (j === R.sel) cls = " bad"; }
+        return '<button type="button" class="opt' + cls + '" data-op="' + j + '"' + (R.sel != null ? " disabled" : "") + "><b>" + LETRAS[j] + "</b><span>" + rich(o.t) + (R.sel != null ? '<span class="opt-e">' + rich(o.e) + "</span>" : "") + "</span></button>";
+      }).join("") + "</div>";
+      if (R.sel != null) h += '<div class="btn-stack"><button type="button" class="btn btn-primary" data-quiz="sig">' + (R.i + 1 < R.items.length ? "Siguiente" : "Ver resultado") + "</button></div>";
+      box.innerHTML = h;
+    }
+    function answer(j) {
+      const R = S.run; if (R.sel != null) return;
+      const it = R.items[R.i]; R.sel = j; const ok = !!it.ops[j].ok; if (ok) R.ok++;
+      setProg(it.slug, (x) => { x.q = x.q || { ok: 0, n: 0 }; x.q.n++; if (ok) x.q.ok++; return x; });
+      drawQuiz();
+    }
+
+    /* ---------- Caso interactivo ---------- */
+    function startCaso(slug, box) {
+      const c = S.temas[slug].caso;
+      S.run = { ctx: "tema", kind: "caso", slug, nodo: c.inicio, fb: null, aciertos: 0, pasos: 0, box };
+      drawCaso();
+    }
+    function drawCaso() {
+      const R = S.run, c = S.temas[R.slug].caso, n = c.nodos[R.nodo];
+      let h = '<div class="card"><div class="card-head"><h3 style="font-size:17px">' + esc(c.titulo) + '</h3><span class="badge">' + (n.fin ? "Desenlace" : "Paso " + (R.pasos + (R.fb ? 0 : 1))) + '</span></div><p class="node-text">' + rich(n.texto) + "</p></div>";
+      if (n.fin) {
+        setProg(R.slug, (x) => { x.caso = { hecho: hoy(), aciertos: R.aciertos, pasos: R.pasos }; return x; });
+        h += '<div class="alert ' + (R.aciertos === R.pasos ? "ok" : "warn") + '">Decisiones acertadas: <b>' + R.aciertos + " de " + R.pasos + '</b>.</div><div class="btn-stack"><button type="button" class="btn btn-secondary" data-caso="reiniciar">Repetir el caso</button></div>';
+      } else if (R.fb) {
+        h += '<div class="alert ' + (R.fb.ok ? "ok" : "danger") + '"><b>' + (R.fb.ok ? "Bien." : "Cuidado.") + "</b> " + rich(R.fb.fb) + '</div><div class="btn-stack"><button type="button" class="btn btn-primary" data-caso="seguir">Continuar</button></div>';
+      } else {
+        h += n.opciones.map((o, j) => '<button type="button" class="opt" data-cop="' + j + '"><b>' + LETRAS[j] + "</b><span>" + rich(o.t) + "</span></button>").join("");
+      }
+      R.box.innerHTML = h;
+    }
+    function casoElegir(j) { const R = S.run, n = S.temas[R.slug].caso.nodos[R.nodo]; const o = n.opciones[j]; R.fb = o; R.pasos++; if (o.ok) R.aciertos++; drawCaso(); }
+    function casoSeguir() { const R = S.run; R.nodo = R.fb.ir; R.fb = null; drawCaso(); window.scrollTo(0, 0); }
+
+    /* ================= Repaso ================= */
+    function renderRepaso() {
+      if (!S.mod) return;
+      if (S.run && S.run.ctx === "repaso") return drawCard();
+      const cola = colaRepaso(hoy()), box = $("repaso-body");
+      const abiertos = temasCargados().filter((s) => progreso()[pk(s)]).length;
+      if (!cola.length) { box.innerHTML = '<div class="alert ok"><b>Nada pendiente.</b> ' + (abiertos ? "Vuelve mañana: la app calcula cuándo repasar cada tarjeta." : "Abre un tema en Temario y sus tarjetas se sumarán a tu repaso (hasta " + STUDY_CFG.nuevasPorDia + " nuevas al día).") + "</div>"; updateDue(); return; }
+      const nuevas = cola.filter((x) => !srs()[ck(x.slug, x.c.id)]).length;
+      box.innerHTML = '<div class="card"><div class="kpi-num">' + cola.length + '</div><p class="cfg-help">' + plural(cola.length - nuevas, "tarjeta por repasar", "tarjetas por repasar") + " y " + plural(nuevas, "nueva", "nuevas") + ' de los temas que has abierto.</p><div class="btn-stack"><button type="button" class="btn btn-primary" id="btn-repaso-start">Empezar repaso</button></div></div><p class="ref-text">Califica con honestidad: «Otra vez» la repite hoy; «Fácil» la aleja más días. Algoritmo SM-2, calculado en tu teléfono.</p>';
+      $("btn-repaso-start").addEventListener("click", () => runCards(barajar(cola), box, "repaso", false));
+    }
+
+    /* ================= Práctica ================= */
+    const PR = { fuente: "todo", n: 10 };
+    function renderPractica() {
+      if (!S.mod) return;
+      if (S.run && S.run.ctx === "practica") return drawQuiz();
+      const pf = perfil();
+      const fuentes = [["todo", "Todo el temario"], ["anio", pf.modo === "residente" ? "Mi año (" + pf.anio + ")" : null], ["debiles", "Temas por reforzar"], ["estudiados", "Temas que ya abrí"]].filter((x) => x[1]);
+      if (!fuentes.some((f) => f[0] === PR.fuente)) PR.fuente = "todo";
+      const pool = poolPractica();
+      $("practica-body").innerHTML = '<div class="card"><div class="mini-label" style="margin-top:0">De dónde</div><div class="chips">' + fuentes.map(([k, l]) => '<button type="button" class="chip' + (PR.fuente === k ? " on" : "") + '" data-fuente="' + k + '">' + esc(l) + "</button>").join("") + '</div><div class="mini-label">Cuántas</div><div class="chips">' + [10, 20, 40].map((n) => '<button type="button" class="chip' + (PR.n === n ? " on" : "") + '" data-n="' + n + '">' + n + "</button>").join("") + '</div><p class="cfg-help">' + plural(pool.length, "pregunta disponible", "preguntas disponibles") + '.</p><div class="btn-stack"><button type="button" class="btn btn-primary" id="btn-practica-start"' + (pool.length ? "" : " disabled") + ">" + (pf.modo === "especialista" && PR.n >= 20 ? "Iniciar simulacro" : "Iniciar práctica") + "</button></div></div>";
+      $("btn-practica-start").addEventListener("click", () => startQuiz(barajar(poolPractica()).slice(0, PR.n), $("practica-body"), "practica"));
+    }
+    function poolPractica() {
+      const pf = perfil(), deb = debiles().map((d) => d.slug), all = progreso();
+      const temas = temasCargados().filter((s) => PR.fuente === "todo" || (PR.fuente === "anio" && S.temas[s].anio === pf.anio) || (PR.fuente === "debiles" && deb.indexOf(s) >= 0) || (PR.fuente === "estudiados" && all[pk(s)]));
+      return temas.reduce((a, s) => a.concat(S.temas[s].preguntas.map((p) => ({ slug: s, p }))), []);
+    }
+
+    /* ================= Ajustes ================= */
+    function renderAjustes() {
+      const pf = perfil();
+      document.querySelectorAll("#perfil-modo .chip").forEach((b) => b.classList.toggle("on", b.dataset.modo === pf.modo));
+      $("perfil-anio").value = pf.anio;
+      $("perfil-anio-wrap").classList.toggle("hidden", pf.modo !== "residente");
+      $("perfil-help").textContent = pf.modo === "residente" ? "Inicio te muestra los temas de tu año y Práctica puede filtrar por él." : "Inicio te muestra «Qué cambió» en las guías y Práctica ofrece simulacros de 20 o 40 preguntas.";
+      if (S.mods) $("perfil-modulo").innerHTML = S.mods.modulos.map((m) => '<option value="' + esc(m.id) + '"' + (m.estado !== "live" ? " disabled" : "") + (S.mod && m.id === S.mod.id ? " selected" : "") + ">" + esc(m.nombre) + (m.estado !== "live" ? " (próximamente)" : "") + "</option>").join("");
+    }
+    function setPerfil(cambios) { lsSet(KS("perfil"), Object.assign(perfil(), cambios)); renderAjustes(); }
+
+    /* ---------- Respaldo cifrado (solo ra_v1_study_*) ---------- */
+    const BK_AAD = "resident-study-v1";
+    function bkCollect(st) {
+      const out = {}; st = st || store;
+      for (let i = 0; i < st.length; i++) { const k = st.key(i); if (k && k.indexOf(STUDY_CFG.prefix) === 0) out[k] = st.getItem(k); }
+      return out;
+    }
+    async function bkSeal(data, pass, iter) {
+      if (!RAC) throw new Error("Recarga con internet: no cargó el núcleo de cifrado.");
+      const r = await RAC.crypto.encryptJson(data, pass, { iter: iter || 600000, aad: BK_AAD });
+      return { format: "ra-study-backup-v1", app: "study", version: STUDY_CFG.version, createdAt: new Date().toISOString(), iterations: r.iter, salt: r.salt, iv: r.iv, ct: r.ct };
+    }
+    async function bkOpen(env, pass) {
+      if (!RAC) throw new Error("Recarga con internet: no cargó el núcleo de cifrado.");
+      if (!env || env.format !== "ra-study-backup-v1" || !env.salt || !env.iv || !env.ct) throw new Error("Este archivo no es un respaldo de Resident Study.");
+      const data = await RAC.crypto.decryptJson({ salt: env.salt, iv: env.iv, ct: env.ct }, pass, { iter: Math.min(Number(env.iterations) || 600000, 2000000), aad: BK_AAD });
+      const limpio = {};
+      Object.keys(data || {}).forEach((k) => { if (k.indexOf(STUDY_CFG.prefix) === 0 && typeof data[k] === "string") limpio[k] = data[k]; });
+      return limpio;
+    }
+    async function exportar() {
+      const pass = $("bk-pass").value;
+      if (pass.length < 8) { toast("La contraseña debe tener al menos 8 caracteres."); return; }
+      try {
+        const env = await bkSeal(bkCollect(), pass);
+        const blob = new Blob([JSON.stringify(env)], { type: "application/json" });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "resident-study-respaldo-" + hoy() + ".json";
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        toast("Respaldo exportado.");
+      } catch (e) { toast(e.message || "No se pudo exportar."); }
+    }
+    async function importar(file) {
+      const pass = $("bk-pass").value;
+      if (pass.length < 8) { toast("Escribe la contraseña del respaldo antes de importar."); return; }
+      try {
+        const env = JSON.parse(await file.text());
+        const data = await bkOpen(env, pass);
+        const n = Object.keys(data).length;
+        openSheet("Restaurar avance", "<p class=\"cfg-help\">El respaldo trae " + plural(n, "registro", "registros") + " de Resident Study. Reemplazará tu avance actual de Study; las apps de guardia no se tocan.</p>", [
+          { label: "Restaurar", cls: "btn-primary", fn: () => {
+            const prev = bkCollect();
+            try { Object.keys(prev).forEach((k) => store.removeItem(k)); Object.keys(data).forEach((k) => store.setItem(k, data[k])); toast("Avance restaurado."); }
+            catch (_) { Object.keys(data).forEach((k) => { if (!(k in prev)) { try { store.removeItem(k); } catch (__) {} } }); Object.keys(prev).forEach((k) => { try { store.setItem(k, prev[k]); } catch (__) {} }); toast("No se pudo restaurar; tu avance quedó como estaba."); }
+            boot(true);
+          } },
+          { label: "Cancelar", cls: "btn-secondary" }
+        ]);
+      } catch (e) { toast(/decrypt|operation|OperationError/i.test(String(e && (e.name + e.message))) ? "Contraseña incorrecta o archivo dañado." : (e.message || "No se pudo leer el respaldo.")); }
+    }
+    function borrarAvance() {
+      openSheet("Borrar mi avance", '<p class="cfg-help">Se borrarán tus tarjetas, resultados y perfil de Resident Study en este teléfono. Las apps de guardia no se tocan. Si no tienes respaldo, no se puede recuperar.</p>', [
+        { label: "Borrar avance de Study", cls: "btn-danger", fn: () => { Object.keys(bkCollect()).forEach((k) => store.removeItem(k)); S.run = null; toast("Avance borrado."); boot(true); } },
+        { label: "Cancelar", cls: "btn-secondary" }
+      ]);
+    }
+
+    /* ================= Eventos ================= */
+    function bind() {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { S.run = null; go(b.dataset.tab); }));
+      $("btn-theme").addEventListener("click", toggleTheme);
+      $("btn-modulo").addEventListener("click", () => go("ajustes"));
+      $("sheet-x").addEventListener("click", closeSheet);
+      $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
+      $("tema-back").addEventListener("click", () => { S.run = null; go("temario"); });
+      $("tema-seg").addEventListener("click", (e) => { const b = e.target.closest("button[data-modo]"); if (!b) return; S.modo = b.dataset.modo; S.run = null; renderModo(); });
+      $("temario-q").addEventListener("input", renderTemario);
+      $("temario-anios").addEventListener("click", (e) => { const b = e.target.closest("[data-anio]"); if (b) { S.anioFiltro = b.dataset.anio; renderTemario(); } });
+      document.addEventListener("click", (e) => {
+        const tp = e.target.closest(".topic[data-slug]"); if (tp) { abrirTema(tp.dataset.slug); return; }
+        if (e.target.closest("#home-repaso")) { go("repaso"); return; }
+        const ir = e.target.closest("[data-ir]"); if (ir && S.tab === "tema") { S.modo = ir.dataset.ir; S.run = null; renderModo(); window.scrollTo(0, 0); return; }
+        const es = e.target.closest("[data-estado]"); if (es) { setProg(S.tema, (p) => { p.estado = es.dataset.estado; return p; }); renderModo(); toast("Guardado."); return; }
+        const cd = e.target.closest("[data-card]"); if (cd && S.run) { if (cd.dataset.card === "ver") { S.run.shown = true; drawCard(); } else { S.run.i++; S.run.hechas++; S.run.shown = false; drawCard(); } return; }
+        const gq = e.target.closest("[data-q]"); if (gq && S.run && S.run.kind === "cards") { gradeCard(Number(gq.dataset.q)); return; }
+        const fin = e.target.closest("[data-fin]"); if (fin) { const ctx = S.run && S.run.ctx; S.run = null; if (ctx === "tema") renderModo(); else go(ctx === "repaso" ? "repaso" : "inicio"); return; }
+        const op = e.target.closest("[data-op]"); if (op && S.run && S.run.kind === "quiz") { answer(Number(op.dataset.op)); return; }
+        const qz = e.target.closest("[data-quiz]"); if (qz && S.run) { if (qz.dataset.quiz === "sig") { S.run.i++; S.run.sel = null; drawQuiz(); window.scrollTo(0, 0); } else { const ctx = S.run.ctx; S.run = null; if (ctx === "tema") renderModo(); else renderPractica(); } return; }
+        const cop = e.target.closest("[data-cop]"); if (cop && S.run && S.run.kind === "caso") { casoElegir(Number(cop.dataset.cop)); return; }
+        const cs = e.target.closest("[data-caso]"); if (cs && S.run) { if (cs.dataset.caso === "seguir") casoSeguir(); else startCaso(S.run.slug, S.run.box); return; }
+        const fu = e.target.closest("[data-fuente]"); if (fu) { PR.fuente = fu.dataset.fuente; renderPractica(); return; }
+        const nn = e.target.closest("[data-n]"); if (nn) { PR.n = Number(nn.dataset.n); renderPractica(); return; }
+      });
+      $("perfil-modo").addEventListener("click", (e) => { const b = e.target.closest("[data-modo]"); if (b) setPerfil({ modo: b.dataset.modo }); });
+      $("perfil-anio").addEventListener("change", (e) => setPerfil({ anio: e.target.value }));
+      $("perfil-modulo").addEventListener("change", (e) => { lsSet(KS("modulo"), e.target.value); S.run = null; boot(true); });
+      $("btn-bk-export").addEventListener("click", exportar);
+      $("btn-bk-import").addEventListener("click", () => $("bk-file").click());
+      $("bk-file").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) importar(f); });
+      $("btn-reset").addEventListener("click", borrarAvance);
+      $("btn-run-selftest").addEventListener("click", runSelfTest);
+      window.addEventListener("hashchange", deepLink);
+    }
+    function slugDeHash(h) { const m = /#tema=([a-z0-9-]+)/.exec(h || ""); return m && tieneTema(m[1]) ? m[1] : null; }
+    function deepLink() { const slug = slugDeHash(location.hash); if (slug) abrirTema(slug); }
+
+    /* ================= Autodiagnóstico ================= */
+    function memStore(init) {
+      const m = new Map(Object.entries(init || {}));
+      return { get length() { return m.size; }, key: (i) => Array.from(m.keys())[i] || null, getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear() };
+    }
+    async function runSelfTest() {
+      if (runSelfTest.busy) return null;
+      runSelfTest.busy = true; $("btn-run-selftest").disabled = true;
+      const out = [], realStore = window.localStorage, realRun = S.run;
+      const antes = JSON.stringify(bkCollect(window.localStorage));
+      const t = async (name, fn) => { let pass = false, det = ""; try { pass = !!(await fn()); } catch (e) { det = e.message; } out.push({ name, pass, det }); };
+      store = memStore({});
+      try {
+        const D = "2026-12-05";
+        await t("01. Configuración: prefijo ra_v1_study_ y caché study-", () => STUDY_CFG.prefix === "ra_v1_study_" && /^study-v/.test(STUDY_CFG.cacheName));
+        await t("02. KS() escribe solo claves con prefijo propio", () => { lsSet(KS("x"), 1); return store.length === 1 && store.key(0) === "ra_v1_study_x"; });
+        await t("03. K() de tema compartido es ra_v1_theme", () => K("theme") === "ra_v1_theme");
+        await t("04. addDays cruza mes y año", () => addDays("2026-12-30", 3) === "2027-01-02" && addDays("2026-02-28", 1) === "2026-03-01");
+        await t("05. SM-2: primera respuesta «Bien» → 1 día", () => { const s = sm2(null, 4, D); return s.int === 1 && s.rep === 1 && s.due === "2026-12-06"; });
+        await t("06. SM-2: segunda «Bien» → 6 días", () => sm2(sm2(null, 4, D), 4, D).int === 6);
+        await t("07. SM-2: tercera «Bien» → int × facilidad", () => { const s2 = sm2(sm2(null, 4, D), 4, D); return sm2(s2, 4, D).int === Math.round(6 * s2.ef); });
+        await t("08. SM-2: «Otra vez» reinicia y cuenta el olvido", () => { const s = sm2(sm2(sm2(null, 5, D), 5, D), 1, D); return s.rep === 0 && s.int === 0 && s.lap === 1 && s.due === D; });
+        await t("09. SM-2: la facilidad nunca baja de 1.3", () => { let s = null; for (let i = 0; i < 12; i++) s = sm2(s, 1, D); return s.ef === 1.3; });
+        await t("10. SM-2: «Fácil» sube la facilidad", () => sm2(null, 5, D).ef > 2.5 && sm2(null, 3, D).ef < 2.5);
+        await t("11. esc() neutraliza HTML", () => esc('<img src=x onerror="a">') === "&lt;img src=x onerror=&quot;a&quot;&gt;");
+        await t("12. rich() resalta POR PRECISAR y escapa lo demás", () => rich("<b>dosis POR PRECISAR") === '&lt;b&gt;dosis <mark class="pp">POR PRECISAR</mark>');
+        await t("13. barajar conserva los elementos", () => { const a = [1, 2, 3, 4, 5, 6]; return barajar(a).sort().join() === a.join() && a.join() === "1,2,3,4,5,6"; });
+        await t("14. Esquema: un tema válido pasa", () => validarTema(temaPrueba()).length === 0);
+        await t("15. Esquema: detecta pregunta con dos correctas", () => { const x = temaPrueba(); x.preguntas[0].opciones[1].ok = true; return validarTema(x).some((e) => /una sola correcta/.test(e)); });
+        await t("16. Esquema: detecta enlace roto del caso", () => { const x = temaPrueba(); x.caso.nodos.n1.opciones[0].ir = "nada"; return validarTema(x).some((e) => /ir roto/.test(e)); });
+        await t("17. Esquema: exige guía con nombre y año", () => { const x = temaPrueba(); x.guias = [{ nombre: "X" }]; return validarTema(x).some((e) => /guías/.test(e)); });
+        await t("18. Esquema: detecta ids repetidos", () => { const x = temaPrueba(); x.tarjetas[1].id = x.tarjetas[0].id; return validarTema(x).some((e) => /repetido/.test(e)); });
+        await t("19. Temario publicado cargó y es válido", () => S.temario && validarTemario(S.temario).length === 0 && S.orden.length >= 10);
+        await t("20. Los 10 temas cargaron y cumplen el esquema", () => S.errores.length === 0 && temasCargados().length === S.orden.length);
+        await t("21. Cada pregunta publicada tiene exactamente una correcta", () => temasCargados().every((s) => S.temas[s].preguntas.every((p) => p.opciones.filter((o) => o.ok === true).length === 1)));
+        await t("22. Cada caso publicado tiene final y enlaces válidos", () => temasCargados().every((s) => { const c = S.temas[s].caso; return Object.values(c.nodos).some((n) => n.fin) && Object.values(c.nodos).every((n) => n.fin || n.opciones.every((o) => c.nodos[o.ir])); }));
+        await t("23. Cada guía publicada tiene año de 4 dígitos o «POR PRECISAR»", () => temasCargados().every((s) => S.temas[s].guias.every((g) => g.nombre && anioGuiaOk(g.anio))) && !anioGuiaOk(null) && !anioGuiaOk("2021"));
+        await t("24. Ningún tema se marca aprobado sin fecha", () => temasCargados().every((s) => S.temas[s].estado === "borrador" || /^\d{4}-\d{2}-\d{2}$/.test(S.temas[s].aprobado || "")));
+        await t("25. Progreso: registrar aciertos por tema", () => { setProg(S.orden[0], (p) => { p.q = { ok: 2, n: 4 }; return p; }); return prog(S.orden[0]).q.n === 4 && pct(2, 4) === 50; });
+        await t("26. Temas débiles: < 70 % con 3 o más respuestas", () => debiles().some((d) => d.slug === S.orden[0]));
+        await t("27. Repaso: tema abierto aporta máximo " + STUDY_CFG.nuevasPorDia + " nuevas al día", () => { const c = colaRepaso(D); return c.length === Math.min(STUDY_CFG.nuevasPorDia, S.temas[S.orden[0]].tarjetas.length); });
+        await t("28. Repaso: tarjeta calificada sale de la cola hasta su fecha", () => { const c0 = S.temas[S.orden[0]].tarjetas[0]; const all = {}; all[ck(S.orden[0], c0.id)] = sm2(null, 5, D); lsSet(KS("srs"), all); return !colaRepaso(D).some((x) => x.c.id === c0.id && x.slug === S.orden[0]); });
+        await t("29. Repaso: tarjeta vencida vuelve a la cola", () => { const c0 = S.temas[S.orden[0]].tarjetas[0]; return colaRepaso(addDays(D, 400)).some((x) => x.c.id === c0.id); });
+        await t("30. Perfil por defecto: residente R1", () => { store.removeItem(KS("perfil")); const p = perfil(); return p.modo === "residente" && p.anio === "R1"; });
+        await t("31. Perfil: valores inválidos se corrigen", () => { lsSet(KS("perfil"), { modo: "x", anio: "R9" }); const p = perfil(); return p.modo === "residente" && p.anio === "R1"; });
+        await t("32. Respaldo: solo junta claves ra_v1_study_*", () => { const m = memStore({ ra_v1_study_a: "1", ra_v1_apikey: "s", ra_v1_proxy_token: "t", ra_v1_mg_x: "2", tyo_x: "3" }); const c = bkCollect(m); return Object.keys(c).join() === "ra_v1_study_a"; });
+        await t("33. Respaldo: cifrar y descifrar ida y vuelta", async () => { const env = await bkSeal({ ra_v1_study_a: "1" }, "clave-prueba-1", 1000); const r = await bkOpen(env, "clave-prueba-1"); return env.format === "ra-study-backup-v1" && !("ra_v1_study_a" in env) && r.ra_v1_study_a === "1"; });
+        await t("34. Respaldo: contraseña incorrecta falla", async () => { const env = await bkSeal({ ra_v1_study_a: "1" }, "clave-prueba-1", 1000); try { await bkOpen(env, "otra-clave-22"); return false; } catch (_) { return true; } });
+        await t("35. Respaldo: al importar descarta claves ajenas", async () => { const env = await bkSeal({ ra_v1_study_a: "1", ra_v1_apikey: "s", ra_v1_mg_x: "2" }, "clave-prueba-1", 1000); const r = await bkOpen(env, "clave-prueba-1"); return Object.keys(r).join() === "ra_v1_study_a"; });
+        await t("36. Sin alert/confirm/prompt nativos en el código", () => { const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"); const re = new RegExp("\\b(?:window\\.)?(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\("); return !re.test(src); });
+        await t("37. Enlace #tema= con nombres internos (constructor, __proto__) no abre nada", () => slugDeHash("#tema=constructor") === null && slugDeHash("#tema=__proto__") === null && slugDeHash("#tema=" + S.orden[0]) === S.orden[0] && objeto("5").constructor === Object);
+        await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
+      } finally {
+        store = realStore; S.run = realRun;
+        runSelfTest.busy = false; $("btn-run-selftest").disabled = false;
+      }
+      const despues = JSON.stringify(bkCollect(window.localStorage));
+      out.push({ name: "Integridad: el avance real no cambió", pass: antes === despues, det: "" });
+      const okN = out.filter((x) => x.pass).length, total = out.length - 1, okReal = okN - (out[out.length - 1].pass ? 1 : 0);
+      const integro = out[out.length - 1].pass;
+      const sum = $("selftest-summary");
+      sum.classList.remove("hidden", "ok", "danger");
+      sum.classList.add(okReal === total && integro ? "ok" : "danger");
+      sum.textContent = (okReal === total && integro ? "✅ " : "❌ ") + okReal + "/" + total + " pruebas" + (integro ? "" : " · el avance real cambió");
+      $("selftest-output").innerHTML = out.map((x) => '<div class="test-row' + (x.pass ? "" : " fail") + '">' + (x.pass ? "✓ " : "✗ ") + esc(x.name) + (x.det ? " · " + esc(x.det) : "") + "</div>").join("");
+      return out;
+    }
+    window.STUDY_SELF_TEST_RUN = runSelfTest;
+    function temaPrueba() {
+      const op = (ok) => ({ t: "o", ok, e: "e" });
+      return {
+        esquema: 1, slug: "prueba", titulo: "Prueba", anio: "R1", minutos: 5, estado: "borrador", aprobado: null,
+        guias: [{ nombre: "Guía", anio: 2024 }],
+        resumen: { intro: "i", secciones: [{ titulo: "s", puntos: ["p"] }], perlas: [] }, novedades: [],
+        tarjetas: Array.from({ length: 12 }, (_, i) => ({ id: "t" + i, f: "f", r: "r" })),
+        preguntas: Array.from({ length: 8 }, (_, i) => ({ id: "p" + i, caso: "c", pregunta: "q", opciones: [op(true), op(false), op(false), op(false)] })),
+        caso: { titulo: "c", inicio: "n1", nodos: { n1: { texto: "x", opciones: [{ t: "a", ir: "fin", ok: true, fb: "b" }, { t: "b", ir: "n1", ok: false, fb: "c" }] }, fin: { texto: "f", fin: true } } }
+      };
+    }
+
+    /* ================= Arranque ================= */
+    async function boot(recarga) {
+      try {
+        await cargar();
+        $("mod-chip").textContent = S.mod.corto;
+        renderInicio(); updateDue();
+        if (recarga) go("inicio"); else deepLink();
+      } catch (e) {
+        $("home-body").innerHTML = '<div class="alert danger"><b>No se pudo cargar el contenido.</b> Abre la app una vez con internet para guardarla en el teléfono. <span class="ref-text">' + esc(e.message) + "</span></div>";
+      }
+    }
+    applyTheme(document.documentElement.dataset.initTheme !== "light");
+    $("header-greeting").textContent = saludo();
+    bind();
+    boot(false);
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("./sw.js").then((reg) => {
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing; if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              openSheet("Nueva versión disponible", '<p class="cfg-help">Hay contenido o mejoras nuevas de Resident Study. Tu avance se conserva.</p>', [
+                { label: "Actualizar ahora", cls: "btn-primary", fn: () => { nw.postMessage("SKIP_WAITING"); setTimeout(() => location.reload(), 300); } },
+                { label: "Más tarde", cls: "btn-secondary" }
+              ]);
+            }
+          });
+        });
+      }).catch(() => {});
+    }
+  })();
+  </script>
+</body>
+</html>
