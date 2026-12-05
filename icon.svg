@@ -5,12 +5,13 @@
       <stop offset="0.55" stop-color="#141311"/>
       <stop offset="1" stop-color="#0b0b0c"/>
     </linearGradient>
-    <radialGradient id="ragl" cx="0.5" cy="0.34" r="0.65">
-      <stop offset="0" stop-color="#d6a540" stop-opacity="0.26"/>
+    <radialGradient id="ragl" cx="0.5" cy="0.36" r="0.62">
+      <stop offset="0" stop-color="#d6a540" stop-opacity="0.28"/>
       <stop offset="1" stop-color="#d6a540" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="raau" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f3d58c"/>
+      <stop offset="0.55" stop-color="#d6a540"/>
       <stop offset="1" stop-color="#b98a2e"/>
     </linearGradient>
     <linearGradient id="racr" x1="0" y1="0" x2="0" y2="1">
@@ -20,12 +21,29 @@
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#rabg)"/>
   <rect width="512" height="512" rx="112" fill="url(#ragl)"/>
-  <!-- Shield outline -->
-  <path d="M256 76 L392 126 V248 C392 336 334 404 256 438 C178 404 120 336 120 248 V126 Z"
-        fill="none" stroke="url(#raau)" stroke-width="20" stroke-linejoin="round"/>
-  <!-- Medical cross + integrated pulse -->
-  <rect x="232" y="154" width="48" height="176" rx="14" fill="url(#racr)"/>
-  <rect x="168" y="218" width="176" height="48" rx="14" fill="url(#racr)"/>
-  <path d="M168 242 H214 L232 204 L256 282 L278 224 L292 242 H344"
-        fill="none" stroke="#141311" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Editorial double ring -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#raau)" stroke-width="10" opacity="0.92"/>
+  <circle cx="256" cy="256" r="181" fill="none" stroke="url(#raau)" stroke-width="2" opacity="0.28"/>
+
+  <!-- Serpent back weaves (behind the staff) -->
+  <path d="M214 394 C244 390, 316 368, 316 336" fill="none" stroke="url(#raau)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M194 274 C194 244, 316 250, 316 218" fill="none" stroke="url(#raau)" stroke-width="17" stroke-linecap="round"/>
+  <path d="M202 162 C202 136, 250 130, 286 128" fill="none" stroke="url(#raau)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Staff / Vara de Esculapio (ivory with gold collar) -->
+  <circle cx="256" cy="108" r="17" fill="url(#racr)"/>
+  <rect x="238" y="125" width="36" height="8" rx="4" fill="url(#raau)"/>
+  <path d="M245 133 L267 133 L262 410 C262 416, 250 416, 250 410 Z" fill="url(#racr)"/>
+  <rect x="245" y="394" width="22" height="6" rx="3" fill="url(#raau)" opacity="0.9"/>
+
+  <!-- Serpent front weaves (with dark halo for sharp over/under separation) -->
+  <path d="M316 336 C316 304, 194 306, 194 274" fill="none" stroke="#141311" stroke-width="27" stroke-linecap="round"/>
+  <path d="M316 336 C316 304, 194 306, 194 274" fill="none" stroke="url(#raau)" stroke-width="15.5" stroke-linecap="round"/>
+
+  <path d="M316 218 C316 186, 202 192, 202 162" fill="none" stroke="#141311" stroke-width="28" stroke-linecap="round"/>
+  <path d="M316 218 C316 186, 202 192, 202 162" fill="none" stroke="url(#raau)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Sculpted serpent head (single snake facing right) -->
+  <path d="M276 122 C288 113, 306 113, 326 123 C332 126, 331 133, 322 135 C307 138, 290 140, 276 135 Z" fill="url(#raau)"/>
+  <circle cx="305" cy="124" r="3.2" fill="#141311"/>
 </svg>

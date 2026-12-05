@@ -1,6 +1,6 @@
 /* =====================================================================
    Resident Assist Design System v1.0 · Tema Base44 Editorial
-   Fuente: Figma ("Resident Assist — Design System") + Hub v0.11 / MG v1.6.2
+   Fuente: Figma ("Resident Assist — Design System") + Hub v0.14 / Apps v1.0
    100 % offline · Fuentes locales OFL · Cero CDN · Sin reglas clínicas
    ===================================================================== */
 
@@ -43,15 +43,25 @@ body {
 /* Jerarquía editorial: Crimson Pro en títulos + Commissioner tabular en controles */
 .page-title,
 .app-header h1,
+.topbar .brand-title,
+.topbar h1,
 .brand-title,
 .hero h1,
 .card-head h3,
 .card-title,
 .modal-head h3,
+.modal-hd h2,
+.sec-head h2,
+.sec-head h3,
 .hc-top-row h3 {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.018em;
+}
+
+.topbar .brand-title {
+  font-size: 18px;
+  line-height: 1.15;
 }
 
 .app-header h1 {
@@ -200,5 +210,184 @@ textarea {
 @media print {
   .modal-backdrop.open .modal {
     animation: none !important;
+  }
+  body:has(.bottom-nav) {
+    padding-left: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  body:has(.bottom-nav) .bottom-nav {
+    display: none !important;
+  }
+}
+
+/* =====================================================================
+   Versión Computadora / Escritorio (>= 1080px) para todas las apps con .bottom-nav
+   (misma paleta Base44, sidebar cápsula de 216 px y lienzo legible hasta 1040 px)
+   ===================================================================== */
+@media (min-width: 1080px) {
+  body:has(.bottom-nav) {
+    --gutter: max(28px, calc((100% - 1040px) / 2));
+    padding-left: 248px;
+    padding-bottom: 32px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  body:has(.bottom-nav) :is(.app-header, .app-foot, .topbar, .px-strip, main > .band, .tab-panel > .band, .tab-panel > .pad, .guide-banner, .update-bar, #quick-strip) {
+    --gutter: max(28px, calc((100% - 1040px) / 2));
+  }
+  body:has(.bottom-nav) .app-header,
+  body:has(.bottom-nav) .topbar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  body:has(.bottom-nav) .app-header h1,
+  body:has(.bottom-nav) .topbar .brand-title {
+    font-size: 22px;
+    gap: 8px;
+  }
+  body:has(.bottom-nav) .bottom-nav {
+    top: 16px;
+    left: 16px;
+    bottom: 16px;
+    right: auto;
+    width: 216px;
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    background: var(--capsule-bg, #141314);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 6px;
+  }
+  body:has(.bottom-nav) .bottom-nav:has(.nav-brand) {
+    padding-top: 84px;
+  }
+  body:has(.bottom-nav) .bottom-nav:has(.nav-brand)::before {
+    content: "RESIDENT ASSIST";
+    position: absolute;
+    top: 32px;
+    left: 72px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--gold-2, #e6be6a);
+    white-space: nowrap;
+  }
+  body:has(.bottom-nav) .bottom-nav:not(:has(.nav-brand))::before {
+    content: "RESIDENT ASSIST";
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--gold-2, #e6be6a);
+    padding: 4px 12px 12px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  body:has(.bottom-nav) .nav-brand {
+    display: block;
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    margin-left: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  body:has(.bottom-nav) .bottom-nav-in {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  body:has(.bottom-nav) .bottom-nav .nav-btn {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 14px;
+    min-height: 46px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--capsule-ink, rgba(243, 241, 238, 0.72));
+    text-align: left;
+  }
+  body:has(.bottom-nav) .bottom-nav .nav-btn:hover {
+    color: #f3f1ee;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  body:has(.bottom-nav) .bottom-nav .nav-btn.active {
+    color: var(--gold-2, #e6be6a);
+    background: var(--capsule-on, rgba(214, 165, 64, 0.16));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  body:has(.bottom-nav) .bottom-nav .nav-btn .ico {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    background: transparent;
+    margin: 0;
+  }
+  body:has(.bottom-nav) .bottom-nav .nav-btn .ico .ic {
+    width: 20px;
+    height: 20px;
+  }
+  body:has(.bottom-nav) main {
+    padding-bottom: 36px;
+  }
+  body:has(.bottom-nav) .card {
+    padding: 22px 24px;
+  }
+  body:has(.bottom-nav) .card-head h3,
+  body:has(.bottom-nav) .card-title {
+    font-size: 21px;
+  }
+  body:has(.bottom-nav) input[type="text"],
+  body:has(.bottom-nav) input[type="number"],
+  body:has(.bottom-nav) input[type="date"],
+  body:has(.bottom-nav) input[type="time"],
+  body:has(.bottom-nav) input[type="password"],
+  body:has(.bottom-nav) select,
+  body:has(.bottom-nav) textarea {
+    font-size: 15px;
+    min-height: 44px;
+  }
+  body:has(.bottom-nav) .btn {
+    font-size: 14.5px;
+    min-height: 44px;
+  }
+  body:has(.bottom-nav) .btn-sm,
+  body:has(.bottom-nav) .btn.sm {
+    font-size: 13.5px;
+    min-height: 38px;
+  }
+  body:has(.bottom-nav) .tile-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  body:has(.bottom-nav) .modal-backdrop,
+  body:has(.bottom-nav) .modal-bg {
+    align-items: center;
+  }
+  body:has(.bottom-nav) .modal {
+    max-width: 680px;
+    border-radius: 26px;
+    border-bottom: 1px solid var(--line-2);
+    max-height: 86vh;
+  }
+  body:has(.bottom-nav) .toast {
+    left: calc(50% + 124px);
+    bottom: 26px;
   }
 }
