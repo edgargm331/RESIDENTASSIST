@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.6.4 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.6.5 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -658,7 +658,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.6.4</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.6.5</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1677,7 +1677,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.6.4</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.6.5</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1746,7 +1746,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.4</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.5</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1786,8 +1786,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (99 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (99)</button>
+        <h4>Autodiagnóstico determinístico (100 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (100)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1946,7 +1946,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.4", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.5", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -3282,7 +3282,7 @@
         ezetimiba: { gen: "Ezetimiba", pres: "tabletas de 10 mg", mg: 10, uni: "tableta", via: "oral", max: 10, pregAvoid: true, crono: true },
         insulina_glargina: { gen: "Insulina glargina", pres: "solución inyectable 100 UI/mL (U-100), pluma de 3 mL = 300 UI", mg: null, uni: "pluma", via: "subcutánea", ui: true, uiTam: 300, envMed: "de 3 mL (300 UI)" },
         insulina_nph: { gen: "Insulina NPH", pres: "suspensión inyectable 100 UI/mL (U-100), frasco de 10 mL = 1,000 UI", mg: null, uni: "frasco", via: "subcutánea", ui: true, uiTam: 1000, envMed: "de 10 mL (1,000 UI)" },
-        metocarbamol: { gen: "Metocarbamol", pres: "tabletas de 500 mg", mg: 500, uni: "tableta", via: "oral", max: 6000 },
+        metocarbamol: { gen: "Metocarbamol", pres: "tabletas de 500 mg", mg: 500, uni: "tableta", via: "oral", max: 6000, beers: "relajante muscular con efecto anticolinérgico y sedante, riesgo de caídas y fracturas; evitar si es posible (AGS Beers 2023)" },
         salbutamol: { gen: "Salbutamol", pres: "aerosol 100 mcg/dosis", mg: null, uni: "disparo", via: "inhalada" },
         tramadol: { gen: "Tramadol", pres: "cápsulas de 50 mg", mg: 50, uni: "cápsula", via: "oral", max: 400, controlado: "Grupo II", pregAvoid: true }
       };
@@ -3529,6 +3529,7 @@
             if (tt) { tope = true; warns.push("⛔ " + (tt.txt || d.gen + " con TFG < " + tt.tfg + ": máximo " + tt.max.toLocaleString("en-US") + " mg/día" + (tt.src ? " (" + tt.src + ")" : ""))); }
           }
           if (d.tfgAviso && !tope && Number.isFinite(ctx.tfg) && ctx.tfg < d.tfgAviso.tfg && fx.dailyMg > d.tfgAviso.max) warns.push("⚠️ " + d.gen + ": " + d.tfgAviso.txt + ".");
+          if (d.beers && Number.isFinite(ctx.edad) && ctx.edad >= 65) warns.push("⚠️ BEERS 2023 (≥ 65 años): " + d.gen + ": " + d.beers + ".");
         });
         if (aines > 1) warns.push("⚠️ Duplicidad terapéutica: hay más de un AINE en la receta.");
         const hk = items.map((i) => MG_DRUGS[i.key]).filter(Boolean);
@@ -5714,7 +5715,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 99 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 100 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -5838,7 +5839,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 99 Pruebas Determinísticas Reales
+      // 100 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -5862,6 +5863,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           ["Receta bloquea nitrofurantoína TFG < 30", () => validateReceta([{ key: "nitrofurantoina", cant: 1, freq: 12, dias: 5 }], { tfg: 25 }).some((w) => w.includes("RENAL"))],
           ["Receta detecta exceso paracetamol hepático", () => validateReceta([{ key: "paracetamol", cant: 2, freq: 8, dias: 3 }], { hepato: true }).some((w) => w.includes("excede"))],
           ["Receta detecta duplicidad de AINEs", () => validateReceta([{ key: "ibuprofeno", cant: 1, freq: 8, dias: 3 }, { key: "naproxeno", cant: 1, freq: 12, dias: 3 }], { tfg: 90 }).some((w) => w.includes("Duplicidad"))],
+          ["v1.6.5 Beers 2023: metocarbamol a ≥ 65 años avisa («⚠️ BEERS», sin «⛔») y a 40 años no", () => { const it = [{ key: "metocarbamol", cant: 3, freq: 6, dias: 3 }]; const a = validateReceta(it, { edad: 70 }), b = validateReceta(it, { edad: 40 }); return a.some((w) => w.includes("BEERS")) && !a.some((w) => w.startsWith("⛔")) && !b.some((w) => w.includes("BEERS")); }],
           ["Controlado (tramadol) usa cantidad en letra", () => formatRxItem({ key: "tramadol", cant: 1, freq: 8, dias: 3 }).total.includes("(nueve)")],
           ["Tramadol es Grupo II (LGS art. 245-III/251)", () => MG_DRUGS.tramadol.controlado === "Grupo II" && formatRxItem({ key: "tramadol", cant: 1, freq: 8, dias: 3 }).controlado === "Grupo II"],
           ["Lumbalgia con bandera roja bloquea alta", () => buildProtocolData("lumbalgia", { redflags: 1, tfg: 90 }).blocked === true],
