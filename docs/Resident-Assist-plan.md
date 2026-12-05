@@ -5,7 +5,7 @@
 | Pieza | Dónde | Versión |
 |---|---|---|
 | Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.10 (estilo «Suave»), 15 especialidades activas (lanzador fluido + tipografía local Crimson Pro y Commissioner) |
-| MG | `residentassist.app/apps/mg/` | v1.5.4 (57 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
+| MG | `residentassist.app/apps/mg/` | v1.6 (74 pruebas, DM2 en «Crónicos», anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.6 (49 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | MI | `residentassist.app/apps/mi/` | v1.6 (51 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | Pedi | `residentassist.app/apps/pedi/` | v1.6 (53 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
@@ -72,9 +72,10 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
     - ~~**v1.5 · Historia clínica completa NOM-004:**~~ hecha (3 dic 2026, MG v1.5, clave `ra_v1_mg_hc`).
       Esquema común para las 14 apps, compatible con el futuro expediente. Se guarda solo en el teléfono, no va a la IA y se puede imprimir o exportar a PDF.
     - **v1.6 · Crónicos:**
-      - DM2: metas, metformina según TFG, inicio y titulación de insulina basal.
-      - Dislipidemia: riesgo cardiovascular; la escala la elige el médico.
-      - Seguimiento de HTA.
+      - ~~DM2: metas, metformina según TFG, inicio y titulación de insulina basal.~~ hecha (4 dic 2026, MG v1.6, 74 pruebas).
+      - Siguiente, v1.6.1: dislipidemia (riesgo cardiovascular; la escala la elige el médico).
+      - Siguiente, v1.6.2: seguimiento de HTA.
+      - Pendiente para el médico: metas de glucosa del adulto mayor por estrato (ADA 2026 Tabla 13.1: 80–130 / 90–150 / 100–180), POR PRECISAR hasta su aprobación.
     - **v1.7 · Salud mental y adicciones:** PHQ-9, GAD-7, tamizaje de riesgo suicida, AUDIT-C y tabaquismo (Fagerström y cesación).
     - **v1.8 · Prevención:**
       - Tamizajes por edad y sexo: mama (NOM-041), cervicouterino (NOM-014), colon y próstata.
@@ -110,7 +111,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 65/65 (v1.5.10, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 52/52 (v1.10, RACore 1.1), GyO 53/53 (v1.9, RACore 1.1), MI 55/55 (v1.9, RACore 1.1), Pedi 57/57 (v1.9, RACore 1.1), ORL 71/71 (v1.5, RACore 1.1), Oftalmo 69/69 (v1.5, RACore 1.1), Radio 54/54 (v1.4, RACore 1.1), Psiq 53/53 (v1.9, RACore 1.1), Urg 58/58 (v1.6, RACore 1.1), Geri 52/52 (v1.7, RACore 1.1), Anest 58/58 (v1.8, RACore 1.1), Recetario 94/94 (v1.16), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 74/74 (v1.6, núcleo RACore 1.1, anonimizado estricto, historia clínica NOM-004), Cx 52/52 (v1.10, RACore 1.1), GyO 53/53 (v1.9, RACore 1.1), MI 55/55 (v1.9, RACore 1.1), Pedi 57/57 (v1.9, RACore 1.1), ORL 71/71 (v1.5, RACore 1.1), Oftalmo 69/69 (v1.5, RACore 1.1), Radio 54/54 (v1.4, RACore 1.1), Psiq 53/53 (v1.9, RACore 1.1), Urg 58/58 (v1.6, RACore 1.1), Geri 52/52 (v1.7, RACore 1.1), Anest 58/58 (v1.8, RACore 1.1), Recetario 94/94 (v1.16), Ritmo 12/12 (v1.0, nuevo) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

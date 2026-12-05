@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.5.10 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.6 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -657,7 +657,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.5.10</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.6</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -762,6 +762,16 @@
           <button type="button" class="tile" data-calc="hta" data-mod="calc-hta">
             <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-heart"/></svg></span><span class="tile-val" id="tile-hta-val">--</span></div>
             <span class="tile-title">PA · PAM · RCV</span><span class="tile-sub">Estadio HTA y metas</span>
+          </button>
+        </div>
+
+        <div class="section-hdr no-print" style="margin-top:20px">
+          <h2>Crónicos (1)</h2>
+        </div>
+        <div class="tile-grid no-print" id="cron-subnav">
+          <button type="button" class="tile" data-calc="dm2" data-mod="calc-dm2">
+            <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-droplets"/></svg></span><span class="tile-val" id="tile-dm2-val">--</span></div>
+            <span class="tile-title">Diabetes tipo 2</span><span class="tile-sub">Metas · metformina · insulina basal</span>
           </button>
         </div>
 
@@ -958,6 +968,46 @@
               <button type="button" class="btn btn-secondary btn-lg" id="btn-hta-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
             </div>
             <div class="ref-text" id="hta-ref">AHA/ACC 2025 (sustituye a ACC/AHA 2017); ESC 2024; GPC IMSS-076-08 Hipertensión Arterial Sistémica.</div>
+          </div>
+        </div>
+
+        <!-- 9. CRÓNICOS · DIABETES TIPO 2 (v1.6) -->
+        <div id="calc-dm2" class="calc-panel">
+          <div class="card">
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-droplets"/></svg>Diabetes tipo 2</h3><span class="badge" id="dm2-badge">--</span></div>
+            <div class="inset">
+              <div class="grid-2">
+                <label class="field">Edad (años)<input type="number" id="dm2-edad" inputmode="numeric" min="18" max="110" placeholder="58" /></label>
+                <label class="field">Peso (kg)<input type="number" id="dm2-peso" inputmode="decimal" min="30" max="250" step="0.5" placeholder="80" /></label>
+                <label class="field">TFG (mL/min/1.73 m²)<input type="number" id="dm2-tfg" inputmode="decimal" min="1" max="200" placeholder="70" /></label>
+                <label class="field">HbA1c (%)<input type="number" id="dm2-a1c" inputmode="decimal" min="3" max="20" step="0.1" placeholder="8.5" /></label>
+                <label class="field">Glucosa de ayuno (mg/dL)<input type="number" id="dm2-ayuno" inputmode="numeric" min="20" max="900" placeholder="160" /></label>
+                <label class="field">Glucosa al azar (mg/dL)<input type="number" id="dm2-azar" inputmode="numeric" min="20" max="900" placeholder="opcional" /></label>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dm2-tfg" style="margin-top:10px"><svg class="ic"><use href="#i-refresh"/></svg>Usar TFG de Función Renal</button>
+              <label class="field hidden" id="dm2-estrato-wrap" style="margin-top:10px">Estrato del adulto mayor (ADA 2026)<span class="select-wrap"><select id="dm2-estrato"><option value="">Elegir...</option><option value="sano">Sano</option><option value="complejo">Complejo / intermedio</option><option value="muy_complejo">Muy complejo / mala salud</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+              <div class="mini-label" style="margin-top:12px">Comorbilidad (elige segundo fármaco)</div>
+              <div class="checks">
+                <label class="check-pill"><input type="checkbox" class="dm2-in" id="dm2-ecv" /> ECV aterosclerótica o riesgo alto</label>
+                <label class="check-pill"><input type="checkbox" class="dm2-in" id="dm2-ic" /> Insuficiencia cardiaca</label>
+                <label class="check-pill"><input type="checkbox" class="dm2-in" id="dm2-icobes" /> IC con FEp y obesidad sintomática</label>
+                <label class="check-pill"><input type="checkbox" class="dm2-in" id="dm2-erc" /> ERC (albuminuria o TFG 20–60)</label>
+                <label class="check-pill danger-pill"><input type="checkbox" class="dm2-in" id="dm2-cata" /> Catabolismo (pérdida de peso o síntomas)</label>
+              </div>
+              <div class="mini-label" style="margin-top:12px">Insulina basal en uso (opcional)</div>
+              <div class="grid-3">
+                <label class="field">Dosis (U/día)<input type="number" id="dm2-basal" inputmode="numeric" min="1" max="400" placeholder="20" /></label>
+                <label class="field">Glucosa al acostarse<input type="number" id="dm2-gac" inputmode="numeric" min="20" max="900" placeholder="190" /></label>
+                <label class="field">Glucosa en la mañana<input type="number" id="dm2-gman" inputmode="numeric" min="20" max="900" placeholder="120" /></label>
+              </div>
+              <div class="checks"><label class="check-pill danger-pill"><input type="checkbox" class="dm2-in" id="dm2-hipo" /> Hipoglucemia sin causa clara</label></div>
+            </div>
+            <div id="dm2-res"></div>
+            <div class="btn-duo">
+              <button type="button" class="btn btn-primary btn-lg" id="btn-dm2-rx"><svg class="ic"><use href="#i-pill"/></svg>Llevar a Recetas</button>
+              <button type="button" class="btn btn-secondary btn-lg" id="btn-dm2-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
+            </div>
+            <div class="ref-text">ADA Standards of Care in Diabetes 2026 (revisar al publicarse la 2027: POR PRECISAR); KDIGO 2022 Diabetes en ERC; GPC IMSS-718-18; NOM-015-SSA2-2010. Sin IA: todo se calcula en el teléfono.</div>
           </div>
         </div>
       </div>
@@ -1220,6 +1270,7 @@
           <button type="button" class="tile" data-proto="piel"><span class="tile-title">Celulitis / Piel</span><span class="tile-sub">No purulenta vs purulenta</span></button>
           <button type="button" class="tile" data-proto="hta"><span class="tile-title">HTA Ambulatoria</span><span class="tile-sub">Esquema inicial y metas</span></button>
           <button type="button" class="tile" data-proto="lumbalgia"><span class="tile-title">Lumbalgia Aguda</span><span class="tile-sub">Alta + Banderas Rojas</span></button>
+          <button type="button" class="tile" data-proto="dm2"><span class="tile-title">DM2 · Crónico</span><span class="tile-sub">Metformina por TFG · basal opcional</span></button>
         </div>
 
         <div class="card" style="margin-top:14px">
@@ -1238,6 +1289,13 @@
           </div>
           <div id="rx-extra-piel" class="hidden">
             <div class="checks"><label class="check-pill"><input type="checkbox" id="rx-piel-pur" /> Lesión purulenta / sospecha SARM</label></div>
+          </div>
+          <div id="rx-extra-dm2" class="hidden">
+            <div class="checks"><label class="check-pill"><input type="checkbox" id="rx-dm2-yatoma" /> Ya toma metformina</label><label class="check-pill"><input type="checkbox" id="rx-dm2-ins" /> Incluir insulina basal (la indico yo)</label></div>
+            <div class="grid-2">
+              <label class="field">Dosis basal (UI/día)<input type="number" id="rx-dm2-ui" inputmode="numeric" min="1" max="400" placeholder="10" /></label>
+              <label class="field">Insulina<span class="select-wrap"><select id="rx-dm2-tipo"><option value="glargina">Glargina (pluma)</option><option value="nph">NPH (frasco)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+            </div>
           </div>
           <div id="rx-alerts"></div>
           <div class="output-box" id="rx-output"></div>
@@ -1493,7 +1551,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.5.10</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.6</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1562,7 +1620,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.5.10</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1602,8 +1660,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (65 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (65)</button>
+        <h4>Autodiagnóstico determinístico (74 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1761,7 +1819,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.5.10", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -1916,7 +1974,7 @@
       }
 
       document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-      document.querySelectorAll("#calc-subnav button, #urg-subnav button").forEach((b) => b.addEventListener("click", () => switchCalcPanel(b.dataset.calc)));
+      document.querySelectorAll("#calc-subnav button, #cron-subnav button, #urg-subnav button").forEach((b) => b.addEventListener("click", () => switchCalcPanel(b.dataset.calc)));
       $("more-subnav").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => switchMorePanel(b.dataset.more)));
       $("btn-theme").addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
 
@@ -2382,6 +2440,158 @@
       });
 
       /* =======================================================
+         v1.6 · CRÓNICOS · DIABETES TIPO 2
+         Contenido aprobado por escrito por el médico (4 dic 2026): ADA Standards of Care 2026, KDIGO 2022 Diabetes en ERC,
+         GPC IMSS-718-18 y NOM-015-SSA2-2010. Funciones puras; no se manda nada a la IA.
+      ======================================================= */
+      const dm2State = { ui: 0 };
+      // Metformina por TFG (CKD-EPI 2021), tableta de 850 mg
+      function computeMetforminaTfg(tfg) {
+        if (!Number.isFinite(tfg) || tfg <= 0) return { estado: "sin_tfg", maxTabs: null, maxMg: null, txt: "Captura la TFG para decidir la metformina." };
+        if (tfg >= 45) return { estado: "habitual", maxTabs: 3, maxMg: 2550, txt: "TFG ≥ 45: dosis habitual." };
+        if (tfg >= 30) return { estado: "reducida", maxTabs: 1, maxMg: 1000, txt: "TFG 30–44: no iniciar; si ya la toma, máximo 1,000 mg/día (KDIGO 2022). Con tabletas de 850 mg queda 1 tableta al día." };
+        return { estado: "suspender", maxTabs: 0, maxMg: 0, txt: "TFG < 30: suspender la metformina." };
+      }
+      // Metas ADA 2026 (la NOM-015-SSA2-2010 fija metas distintas; se muestran aparte)
+      function dm2Meta(edad, estrato) {
+        if (Number.isFinite(edad) && edad >= 65) {
+          const base = { ayuno: null, pp: null, pendiente: false, nota: "Glucosas de ayuno y posprandial: individualizar (POR PRECISAR)." };
+          if (estrato === "sano") return Object.assign(base, { grupo: "adulto mayor sano", a1cTxt: "&lt; 7.0–7.5 %", a1cMax: 7.5 });
+          if (estrato === "complejo") return Object.assign(base, { grupo: "adulto mayor complejo / intermedio", a1cTxt: "&lt; 8.0 %", a1cMax: 8.0 });
+          if (estrato === "muy_complejo") return Object.assign(base, { grupo: "adulto mayor muy complejo / mala salud", a1cTxt: "sin meta de HbA1c (evitar hipoglucemia e hiperglucemia sintomática)", a1cMax: null });
+          return Object.assign(base, { grupo: "adulto mayor", a1cTxt: "elige el estrato del adulto mayor", a1cMax: null, pendiente: true });
+        }
+        return { grupo: "adulto", a1cTxt: "&lt; 7 %", a1cMax: 7, ayuno: "80–130 mg/dL", pp: "&lt; 180 mg/dL (1–2 h después de comer)", pendiente: false, nota: "" };
+      }
+      // Segundo fármaco: independiente de la HbA1c (solo texto, sin dosis)
+      function dm2SegundoFarmaco(f, tfg) {
+        const out = [];
+        const ercAuto = Number.isFinite(tfg) && tfg >= 20 && tfg < 60;
+        const erc = !!f.erc || ercAuto;
+        if (f.ecv) out.push("ECV aterosclerótica o riesgo alto: arGLP-1 o iSGLT2 con beneficio demostrado (ADA 2026).");
+        if (f.ic) out.push("Insuficiencia cardiaca (FEr y FEp): iSGLT2 (ADA 2026).");
+        if (f.icFepObes) out.push("IC con FEp y obesidad sintomática: arGLP-1 o GIP/GLP-1 (ADA 2026).");
+        if (erc) out.push("ERC (TFG 20–60 y/o albuminuria): iSGLT2 o arGLP-1 (ADA 2026); secuencia iSGLT2 y luego arGLP-1 según KDIGO 2022." + (!f.erc && ercAuto ? " TFG 20–59: si es sostenida ≥ 3 meses (KDIGO)." : ""));
+        if (Number.isFinite(tfg) && tfg > 0 && tfg < 20) out.push("TFG < 20: no iniciar iSGLT2 con TFG < 20; valorar arGLP-1 (KDIGO 2022, POR PRECISAR).");
+        if (!out.length) out.push("Sin ECV, IC ni ERC marcadas: el segundo fármaco se individualiza (POR PRECISAR).");
+        out.push("La GPC IMSS-718-18 tiene un orden más antiguo (permite sulfonilurea).");
+        return out;
+      }
+      // Insulina basal: indicación, inicio, titulación y sobrebasalización
+      function insulinaBasalIndicada(a1c, gluc, cata) {
+        const razones = [];
+        if (Number.isFinite(a1c) && a1c > 10) razones.push("HbA1c > 10 %");
+        if (Number.isFinite(gluc) && gluc >= 300) razones.push("glucosa ≥ 300 mg/dL");
+        if (cata) razones.push("síntomas catabólicos");
+        return { indicada: razones.length > 0, razones };
+      }
+      function computeBasalInicio(peso) {
+        const ok = Number.isFinite(peso) && peso > 0;
+        return { fija: 10, uKgMin: ok ? Math.floor(0.1 * peso) : null, uKgMax: ok ? Math.floor(0.2 * peso) : null };
+      }
+      function titularBasal(dosis, ayuno, hipo) {
+        if (!(dosis > 0)) return null;
+        if (hipo) {
+          const lo = Math.round(dosis * 0.8), hi = Math.round(dosis * 0.9);
+          return { accion: "bajar", delta: null, nuevaMin: lo, nuevaMax: hi, txt: "Hipoglucemia sin causa clara: bajar 10–20 % la basal, de " + dosis + " a " + lo + "–" + hi + " U/día (POR PRECISAR)." };
+        }
+        if (!Number.isFinite(ayuno)) return null;
+        if (ayuno > 130) return { accion: "subir", delta: 2, nuevaMin: dosis + 2, nuevaMax: dosis + 2, txt: "Ayuno " + ayuno + " mg/dL (> 130): subir +2 U (a " + (dosis + 2) + " U/día); repetir cada 3 días hasta ayuno 80–130 (POR PRECISAR: cotejo con figura ADA)." };
+        if (ayuno >= 80) return { accion: "mantener", delta: 0, nuevaMin: dosis, nuevaMax: dosis, txt: "Ayuno " + ayuno + " mg/dL dentro de 80–130: mantener " + dosis + " U/día." };
+        if (ayuno >= 70) return { accion: "mantener", delta: 0, nuevaMin: dosis, nuevaMax: dosis, txt: "Ayuno " + ayuno + " mg/dL (70–79): no subir; vigilar (POR PRECISAR)." };
+        const lo2 = Math.round(dosis * 0.8), hi2 = Math.round(dosis * 0.9);
+        return { accion: "bajar", delta: null, nuevaMin: lo2, nuevaMax: hi2, txt: "Ayuno " + ayuno + " mg/dL (< 70): ayuno < 70 = hipoglucemia nivel 1, ADA 2026; bajar 10–20 % la basal, de " + dosis + " a " + lo2 + "–" + hi2 + " U/día (POR PRECISAR)." };
+      }
+      function sobrebasal(dosis, peso, gAcostarse, gManana) {
+        const razones = [];
+        const dif = Number.isFinite(gAcostarse) && Number.isFinite(gManana) ? gAcostarse - gManana : null;
+        const ukg = dosis > 0 && peso > 0 ? dosis / peso : null;
+        if (dif !== null && dif >= 50) razones.push("diferencia acostarse–mañana " + dif + " mg/dL (≥ 50, ADA 2026)");
+        if (ukg !== null && ukg > 0.5) razones.push("dosis " + ukg.toFixed(2) + " U/kg/día (> 0.5)");
+        return { alerta: razones.length > 0, razones, dif, ukg };
+      }
+
+      function calcDm2() {
+        const g = (id) => parseFloat($(id).value);
+        const edad = g("dm2-edad"), peso = g("dm2-peso"), tfg = g("dm2-tfg"), a1c = g("dm2-a1c"), ayuno = g("dm2-ayuno"), azar = g("dm2-azar"), basal = g("dm2-basal"), gac = g("dm2-gac"), gman = g("dm2-gman");
+        const elder = Number.isFinite(edad) && edad >= 65;
+        $("dm2-estrato-wrap").classList.toggle("hidden", !elder);
+        const hipo = $("dm2-hipo").checked, cata = $("dm2-cata").checked;
+        const any = [edad, peso, tfg, a1c, ayuno, azar, basal, gac, gman].some(Number.isFinite) || document.querySelectorAll(".dm2-in:checked").length > 0;
+        if (!any) {
+          $("dm2-res").innerHTML = ""; $("dm2-badge").textContent = "--"; $("dm2-badge").className = "badge"; $("tile-dm2-val").textContent = "--"; delete calcSummaries.dm2; return;
+        }
+        const parts = [];
+        const add = (cls, tit, body, sum) => parts.push({ cls, tit, body, sum: sum === undefined ? tit + ": " + body.replace(/&lt;/g, "<") : sum });
+
+        const m = dm2Meta(edad, $("dm2-estrato").value);
+        const sobreMeta = Number.isFinite(a1c) && m.a1cMax !== null && a1c > m.a1cMax;
+        add(m.pendiente || sobreMeta ? "warn" : "ok", "Meta (ADA 2026, " + m.grupo + ")",
+          "HbA1c " + m.a1cTxt + (m.ayuno ? " · ayuno " + m.ayuno + " · posprandial " + m.pp : "") + (m.nota ? ". " + m.nota : "") + (sobreMeta ? " HbA1c actual " + a1c + " % por arriba de la meta." : "") + " NOM-015-SSA2-2010 (DOF 23/11/2010), Apéndice: ayuno 70–130, posprandial 2 h &lt; 140, HbA1c &lt; 7 % (ADA 2026 usa ayuno 80–130 y posprandial &lt; 180).");
+
+        const mt = computeMetforminaTfg(tfg);
+        let mbody = mt.txt;
+        if (mt.estado === "habitual" || mt.estado === "sin_tfg") mbody += " Titulación con tableta de 850 mg: 850 mg con la cena 1–2 semanas, luego c/12 h, máximo 850 mg c/8 h (2,550 mg/día; tope de ficha técnica, cotejo con GPC POR PRECISAR).";
+        if (mt.estado !== "suspender") mbody += " TFG cada 3–6 meses si es < 60 (KDIGO 2022). Suspender ante contraste yodado, sepsis, hipoxia o deshidratación. Evitar en insuficiencia hepática y alcoholismo. Vitamina B12 periódica en uso prolongado.";
+        add(mt.estado === "habitual" ? "ok" : mt.estado === "suspender" ? "danger" : "warn", "Metformina por TFG", mbody);
+
+        const seg = dm2SegundoFarmaco({ ecv: $("dm2-ecv").checked, ic: $("dm2-ic").checked, icFepObes: $("dm2-icobes").checked, erc: $("dm2-erc").checked }, tfg);
+        add("ok", "Segundo fármaco (independiente de la HbA1c)", seg.join(" "));
+
+        const gl = [ayuno, azar].filter(Number.isFinite);
+        const ind = insulinaBasalIndicada(a1c, gl.length ? Math.max.apply(null, gl) : NaN, cata);
+        const ini = computeBasalInicio(peso);
+        if (ind.indicada) {
+          add(cata ? "danger" : "warn", "Insulina basal indicada",
+            "Por: " + ind.razones.join(", ") + ". Descartar CAD/EHH y DM1/LADA antes. " +
+            (cata ? "Con pérdida de peso o síntomas: insulina sin demora." : "Sin catabolismo, un arGLP-1 puede ir antes que la insulina.") +
+            " Inicio: 10 U/día o 0.1–0.2 U/kg/día" + (ini.uKgMin !== null ? " (con " + peso + " kg: " + ini.uKgMin + "–" + ini.uKgMax + " U/día)" : "") +
+            "; NPH al acostarse o glargina a la misma hora todos los días.");
+        } else if (Number.isFinite(a1c) || gl.length) {
+          add("ok", "Insulina basal", "Sin criterio de inicio (HbA1c > 10 %, glucosa ≥ 300 mg/dL o síntomas catabólicos).");
+        }
+        if (basal > 0) {
+          const t = titularBasal(basal, ayuno, hipo);
+          if (t) add(t.accion === "bajar" ? "danger" : t.accion === "subir" ? "warn" : "ok", "Titulación de la basal", t.txt);
+          else add("warn", "Titulación de la basal", "Captura la glucosa de ayuno para titular.");
+        } else if (ind.indicada) {
+          add("warn", "Titulación de la basal", "+2 U cada 3 días hasta ayuno 80–130 mg/dL (POR PRECISAR: cotejo con figura ADA). Con hipoglucemia sin causa clara, bajar 10–20 % (POR PRECISAR).");
+        }
+        const sb = sobrebasal(basal, peso, gac, gman);
+        if (sb.alerta) add("danger", "Sobrebasalización (señal de alerta, POR PRECISAR)", sb.razones.join("; ") + ". Intensificar el tratamiento; no seguir subiendo la basal.");
+
+        $("dm2-res").innerHTML = parts.map((p) => '<div class="alert ' + p.cls + '"><strong>' + p.tit + ":</strong> " + p.body + "</div>").join("");
+        const worst = parts.some((p) => p.cls === "danger") ? "danger" : parts.some((p) => p.cls === "warn") ? "warn" : "ok";
+        $("dm2-badge").textContent = Number.isFinite(a1c) ? "HbA1c " + a1c : "DM2"; $("dm2-badge").className = "badge " + worst;
+        $("tile-dm2-val").textContent = Number.isFinite(a1c) ? "A1c " + a1c : "DM2";
+        $("tile-dm2-val").className = "tile-val" + (worst === "danger" ? " lvl-danger" : worst === "warn" ? " lvl-warn" : "");
+        const datos = [Number.isFinite(edad) ? "edad " + edad + " a" : "", Number.isFinite(peso) ? peso + " kg" : "", Number.isFinite(tfg) ? "TFG " + tfg : "", Number.isFinite(a1c) ? "HbA1c " + a1c + " %" : "", Number.isFinite(ayuno) ? "glucosa de ayuno " + ayuno + " mg/dL" : ""].filter(Boolean).join(", ");
+        calcSummaries.dm2 = "Diabetes tipo 2 (ADA 2026; KDIGO 2022): " + (datos ? datos + ". " : "") + parts.map((p) => p.sum).join(" ");
+      }
+      document.querySelectorAll("#calc-dm2 input, #calc-dm2 select").forEach((e) => { e.addEventListener("input", calcDm2); e.addEventListener("change", calcDm2); });
+      $("btn-dm2-tfg").addEventListener("click", () => {
+        if (!renalState.valid || renalState.pediatric || !Number.isFinite(renalState.egfr)) { showToast("Captura primero la Función Renal de un adulto."); return; }
+        $("dm2-tfg").value = Math.round(renalState.egfr);
+        if (!$("dm2-edad").value) $("dm2-edad").value = Math.round(renalState.age);
+        if (!$("dm2-peso").value && renalState.weight) $("dm2-peso").value = renalState.weight;
+        calcDm2(); showToast("TFG (CKD-EPI 2021) traída de Función Renal.");
+      });
+      $("btn-dm2-note").addEventListener("click", () => {
+        if (!calcSummaries.dm2) { showToast("Captura datos en la calculadora de diabetes."); return; }
+        appendToNota(calcSummaries.dm2);
+      });
+      $("btn-dm2-rx").addEventListener("click", () => {
+        const edad = parseFloat($("dm2-edad").value), peso = parseFloat($("dm2-peso").value), tfg = parseFloat($("dm2-tfg").value), basal = parseFloat($("dm2-basal").value);
+        if (Number.isFinite(edad)) $("rx-edad").value = Math.round(edad);
+        if (Number.isFinite(peso)) $("rx-peso").value = peso;
+        if (Number.isFinite(tfg)) $("rx-tfg").value = Math.round(tfg);
+        $("rx-dm2-ins").checked = false; $("rx-dm2-yatoma").checked = false;
+        $("rx-dm2-ui").value = basal > 0 ? Math.round(basal) : 10;
+        selectProtocol("dm2"); switchTab("tab-rx");
+        showToast("Metformina según TFG. Marca la insulina basal solo si la indicas.");
+      });
+
+      /* =======================================================
          RECETAS, PROTOCOLOS MG & ART. 29-30 RIS
       ======================================================= */
       const MG_DRUGS = {
@@ -2402,7 +2612,9 @@
         omeprazol: { gen: "Omeprazol", pres: "cápsulas de 20 mg", mg: 20, uni: "cápsula", via: "oral", max: 80 },
         losartan: { gen: "Losartán", pres: "tabletas de 50 mg", mg: 50, uni: "tableta", via: "oral", max: 100, pregAvoid: true },
         amlodipino: { gen: "Amlodipino", pres: "tabletas de 5 mg", mg: 5, uni: "tableta", via: "oral", max: 10 },
-        metformina: { gen: "Metformina", pres: "tabletas de 850 mg", mg: 850, uni: "tableta", via: "oral", max: 2550, minTfg: 30 },
+        metformina: { gen: "Metformina", pres: "tabletas de 850 mg", mg: 850, uni: "tableta", via: "oral", max: 2550, minTfg: 30, tfgTope: { tfg: 45, max: 1000 } },
+        insulina_glargina: { gen: "Insulina glargina", pres: "solución inyectable 100 UI/mL (U-100), pluma de 3 mL = 300 UI", mg: null, uni: "pluma", via: "subcutánea", ui: true, uiTam: 300, envMed: "de 3 mL (300 UI)" },
+        insulina_nph: { gen: "Insulina NPH", pres: "suspensión inyectable 100 UI/mL (U-100), frasco de 10 mL = 1,000 UI", mg: null, uni: "frasco", via: "subcutánea", ui: true, uiTam: 1000, envMed: "de 10 mL (1,000 UI)" },
         metocarbamol: { gen: "Metocarbamol", pres: "tabletas de 500 mg", mg: 500, uni: "tableta", via: "oral", max: 6000 },
         salbutamol: { gen: "Salbutamol", pres: "aerosol 100 mcg/dosis", mg: null, uni: "disparo", via: "inhalada" },
         tramadol: { gen: "Tramadol", pres: "cápsulas de 50 mg", mg: 50, uni: "cápsula", via: "oral", max: 400, controlado: "Grupo II", pregAvoid: true }
@@ -2426,7 +2638,11 @@
           hepato: $("rx-hepato").checked,
           redflags: document.querySelectorAll(".rx-redflag:checked").length,
           nacComorb: $("rx-nac-comorb").checked,
-          pielPur: $("rx-piel-pur").checked
+          pielPur: $("rx-piel-pur").checked,
+          dm2YaToma: $("rx-dm2-yatoma").checked,
+          dm2Ins: $("rx-dm2-ins").checked,
+          dm2Ui: parseFloat($("rx-dm2-ui").value),
+          dm2Tipo: $("rx-dm2-tipo").value
         };
       }
 
@@ -2523,6 +2739,26 @@
           const guide = "PROTOCOLO: HIPERTENSIÓN ARTERIAL AMBULATORIA\n• Meta general: < 130/80 mmHg (individualizar en adulto mayor frágil).\n• Primera línea: ARA-II/IECA (NO en embarazo), calcioantagonista dihidropiridínico (Amlodipino) o tiazida.\n• Registrar bitácora AMPA (mañana y noche por 7 días).";
           return { title: "Hipertensión Arterial", diag: "Hipertensión arterial sistémica", guide, items, indic: "Dieta baja en sodio (<2 g/día), ejercicio aeróbico 150 min/sem, bitácora de presión arterial y cita de control en 2–4 semanas.\nAcudir a Urgencias si: PA ≥180/120 mmHg acompañada de dolor de pecho, falta de aire, dolor de cabeza intenso o debilidad súbita." };
         }
+        if (proto === "dm2") {
+          const items = [];
+          const mt = computeMetforminaTfg(c.tfg);
+          let guide = "PROTOCOLO: DIABETES MELLITUS TIPO 2 (ADA 2026 · KDIGO 2022 · GPC IMSS-718-18)\n";
+          guide += "• Metformina por TFG: " + mt.txt + "\n";
+          const conMet = mt.estado === "habitual" || (mt.estado === "reducida" && !!c.dm2YaToma);
+          if (conMet) {
+            items.push(it("metformina", 1, 24, 30, mt.estado === "reducida" ? "con la cena; solo si ya la tomaba (no iniciar con TFG 30–44); máximo 1 tableta al día" : "con la cena; tras 1–2 semanas, si tolera, c/12 h (máximo 850 mg c/8 h)"));
+            guide += "• Titulación (tableta de 850 mg): 850 mg con la cena 1–2 semanas, luego c/12 h, máximo 850 mg c/8 h (2,550 mg/día). Con TFG 30–44 queda 1 tableta al día.\n";
+          } else if (mt.estado === "reducida") guide += "• Metformina NO incluida: con TFG 30–44 no se inicia. Marca «Ya toma metformina» solo si ya la tomaba.\n";
+          const ui = Number(c.dm2Ui);
+          const conIns = !!c.dm2Ins && Number.isFinite(ui) && ui > 0;
+          if (conIns) {
+            const nph = c.dm2Tipo === "nph";
+            items.push(it(nph ? "insulina_nph" : "insulina_glargina", ui, 24, 30, nph ? "al acostarse" : "a la misma hora todos los días"));
+            guide += "• Insulina basal " + (nph ? "NPH al acostarse" : "glargina a la misma hora diario") + ": " + ui + " UI/día SC. Titular con la glucosa de ayuno (+2 U cada 3 días hasta 80–130 mg/dL; POR PRECISAR). Hipoglucemia sin causa clara: bajar 10–20 % (POR PRECISAR).\n";
+          } else guide += "• Insulina basal: no incluida (solo si está indicada y el médico la marca).\n";
+          if (!Number.isFinite(c.tfg)) guide += "• ⚠️ Capture la TFG para indicar metformina.\n";
+          return { title: "DM2 · Metformina e insulina basal", diag: "Diabetes mellitus tipo 2", guide, items, indic: "Medir la glucosa capilar en ayuno y llevar la bitácora a cada cita." + (items.some((x) => x.key === "metformina") ? "\nTomar la metformina con alimentos. Suspenderla y avisar si hay vómito, diarrea intensa, deshidratación o estudio con contraste yodado." : "") + (conIns ? "\nSurtir jeringas de insulina U-100 (frasco) o agujas para pluma, y tiras reactivas para glucosa. Desechar la insulina a los 28 días de abierta.\nSi la glucosa es < 70 mg/dL o hay síntomas de hipoglucemia: tomar 15 g de azúcar (p. ej., 3 cucharaditas o 150 mL de jugo), volver a medir a los 15 min y repetir si sigue < 70; después comer (ADA 2026, Secc. 6)." : "") + "\nAcudir a Urgencias si: sed intensa con vómito, confusión, respiración rápida, o síntomas de hipoglucemia que no ceden (sudor frío, temblor)." };
+        }
         // lumbalgia
         if (c.redflags > 0) {
           return { title: "Lumbalgia Mecánica Aguda", diag: "Lumbalgia con banderas rojas", blocked: true, guide: "⛔ ALTA BLOQUEADA: existen banderas rojas. Referir a Urgencias para valoración neurológica/imagen urgente.", items: [], indic: "" };
@@ -2539,6 +2775,13 @@
         const tpd = 24 / Number(item.freq || 8);
         const cant = Number(item.cant || 1), dias = Number(item.dias || 1);
         const tot = Math.ceil(cant * tpd * dias);
+        if (d.ui) {
+          const pluma = d.uni === "pluma";
+          const totUI = Math.ceil((cant + (pluma ? 2 : 0)) * tpd * dias), env = Math.max(1, Math.ceil(totUI / d.uiTam), Math.ceil(dias / 28));
+          const lineUI = "Aplicar " + cant + " UI por vía " + d.via + " cada " + item.freq + " horas" + (Number(item.freq) === 24 ? " (una vez al día)" : "") + " durante " + dias + (dias === 1 ? " día" : " días") + (item.nota ? ", " + item.nota : "") + ". Insulina U-100; desechar a los 28 días de abierta o según el instructivo; sin abrir, en refrigerador 2–8 °C, no congelar (vida útil abierta por ficha técnica: POR PRECISAR).";
+          const totalUI = "Surtir: " + env + " " + (env === 1 ? d.uni : d.uni + "s") + " " + d.envMed + (env > 1 ? " c/u" : "") + " (" + totUI + " UI para " + dias + " días" + (pluma ? ", con 2 UI de cebado por aplicación" : "") + ").";
+          return { title: d.gen.toUpperCase() + " — " + d.pres, line: lineUI, total: totalUI, controlado: "", gen: d.gen, dailyMg: 0, envases: env, totUI };
+        }
         const uni = cant === 1 ? d.uni : d.uni + "s";
         const uniTot = tot === 1 ? d.uni : d.uni + "s";
         const dosisMg = d.mg ? " (" + (d.mg * cant) + " mg)" : "";
@@ -2559,6 +2802,8 @@
           if (d.bl && ctx.alergiaBL) warns.push("⛔ ALERGIA: " + d.gen + " es betalactámico y el paciente tiene alergia registrada.");
           if (d.pregAvoid && ctx.embarazo) warns.push("⛔ EMBARAZO: evitar " + d.gen + " en embarazo/lactancia.");
           if (d.minTfg && Number.isFinite(ctx.tfg) && ctx.tfg < d.minTfg) warns.push("⛔ RENAL: " + d.gen + " contraindicado con TFG < " + d.minTfg + " mL/min.");
+          if (d.ui && ((it.key === "insulina_glargina" && Number(it.freq) !== 24) || (it.key === "insulina_nph" && Number(it.freq) < 12))) warns.push("⚠️ " + d.gen + ": frecuencia atípica para insulina basal (glargina c/24 h; NPH no más frecuente que c/12 h).");
+          if (d.tfgTope && Number.isFinite(ctx.tfg) && ctx.tfg < d.tfgTope.tfg && fx.dailyMg > d.tfgTope.max) warns.push("⛔ " + d.gen + " con TFG < " + d.tfgTope.tfg + ": máximo " + d.tfgTope.max.toLocaleString("en-US") + " mg/día");
         });
         if (aines > 1) warns.push("⚠️ Duplicidad terapéutica: hay más de un AINE en la receta.");
         return warns;
@@ -2641,6 +2886,7 @@
         $("rx-extra-lumbalgia").classList.toggle("hidden", activeProto !== "lumbalgia");
         $("rx-extra-nac").classList.toggle("hidden", activeProto !== "nac");
         $("rx-extra-piel").classList.toggle("hidden", activeProto !== "piel");
+        $("rx-extra-dm2").classList.toggle("hidden", activeProto !== "dm2");
         $("rx-output").textContent = data.guide;
         $("rx-alerts").innerHTML = data.blocked ? '<div class="alert danger">' + escapeHtml(data.guide) + "</div>" : "";
         const sumParts = [];
@@ -2668,7 +2914,7 @@
       }
 
       document.querySelectorAll("#rx-proto-grid .tile").forEach((t) => t.addEventListener("click", () => selectProtocol(t.dataset.proto)));
-      ["rx-peso", "rx-edad", "rx-tfg", "rx-alergia", "rx-embarazo", "rx-gastritis", "rx-hepato", "rx-nac-comorb", "rx-piel-pur"].forEach((id) => {
+      ["rx-peso", "rx-edad", "rx-tfg", "rx-alergia", "rx-embarazo", "rx-gastritis", "rx-hepato", "rx-nac-comorb", "rx-piel-pur", "rx-dm2-yatoma", "rx-dm2-ins", "rx-dm2-ui", "rx-dm2-tipo"].forEach((id) => {
         $(id).addEventListener("input", renderProtocol); $(id).addEventListener("change", renderProtocol);
       });
       document.querySelectorAll(".rx-redflag").forEach((e) => e.addEventListener("change", renderProtocol));
@@ -2683,7 +2929,7 @@
       $("rx-receta-add").innerHTML = '<option value="">Agregar medicamento...</option>' + Object.entries(MG_DRUGS).map(([k, d]) => '<option value="' + k + '">' + escapeHtml(d.gen + " — " + d.pres + (d.controlado ? " [Controlado]" : "")) + "</option>").join("");
       $("rx-receta-add").addEventListener("change", () => {
         const k = $("rx-receta-add").value; if (!k) return;
-        rxState.items.push({ key: k, cant: 1, freq: 8, dias: 5, nota: "" });
+        rxState.items.push(MG_DRUGS[k].ui ? { key: k, cant: 10, freq: 24, dias: 30, nota: "" } : { key: k, cant: 1, freq: 8, dias: 5, nota: "" });
         rxState.edited = true; $("rx-receta-add").value = ""; renderReceta();
       });
       $("rx-receta-items").addEventListener("input", (e) => {
@@ -2778,11 +3024,11 @@
           const fx = formatRxItem(it);
           const cant = Number(it.cant || 1);
           const tpd = 24 / Number(it.freq || 8);
-          const tot = Math.ceil(cant * tpd * Number(it.dias || 1));
+          const tot = d.ui ? fx.envases : Math.ceil(cant * tpd * Number(it.dias || 1));
           const uni = cant === 1 ? d.uni : d.uni + "s";
           return {
             origenKey: it.key, catId: it.key === "paracetamol_ped" ? "" : it.key, gen: d.gen, pres: d.pres, via: d.via,
-            dosis: cant + " " + uni + (d.mg ? " (" + (d.mg * cant) + " mg)" : ""),
+            dosis: d.ui ? cant + " UI" : cant + " " + uni + (d.mg ? " (" + (d.mg * cant) + " mg)" : ""),
             mgToma: d.mg ? fin0(d.mg * cant) : 0, freqH: fin0(it.freq), dias: fin0(it.dias), cant: fin0(tot),
             unidad: tot === 1 ? d.uni : d.uni + "s", ind: String(it.nota || ""), sig: fx.line + " " + fx.total,
             grupoOrigen: d.controlado ? String(d.controlado).replace(/^Grupo\s+/, "") : ""
@@ -4667,6 +4913,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         { lbl: "FINDRISC (Riesgo DM2)", tag: "Consulta", fn: () => { switchTab("tab-calc"); switchCalcPanel("findrisc"); } },
         { lbl: "Wells TVP / TEP", tag: "Consulta", fn: () => { switchTab("tab-calc"); switchCalcPanel("wells"); } },
         { lbl: "Presión Arterial y PAM", tag: "Consulta", fn: () => { switchTab("tab-calc"); switchCalcPanel("hta"); } },
+        { lbl: "DM2 · Diabetes tipo 2 (metas, metformina, insulina basal)", tag: "Crónicos", fn: () => { switchTab("tab-calc"); switchCalcPanel("dm2"); } },
         { lbl: "NEWS2 (Deterioro Clínico)", tag: "Urgencias", fn: () => { switchTab("tab-urg"); switchCalcPanel("news2"); } },
         { lbl: "qSOFA / SIRS (Sepsis)", tag: "Urgencias", fn: () => { switchTab("tab-urg"); switchCalcPanel("sepsis"); } },
         { lbl: "CURB-65 (Neumonía NAC)", tag: "Urgencias", fn: () => { switchTab("tab-urg"); switchCalcPanel("curb"); } },
@@ -4711,7 +4958,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 65 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 74 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -4835,7 +5082,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 65 Pruebas Determinísticas Reales
+      // 74 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -5373,6 +5620,74 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!btn && parseFloat(btn.borderTopLeftRadius) >= 20 &&
               (wide || (!!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10)) &&
               gold === (document.body.classList.contains("dark") ? "#d6a540" : "#b7862c");
+          }],
+          ["v1.6 DM2: metformina por TFG 45 habitual, 44 reducida (1 tableta), 30 reducida y 29 suspender", () => {
+            const a = computeMetforminaTfg(45), b = computeMetforminaTfg(44), c = computeMetforminaTfg(30), d = computeMetforminaTfg(29), e = computeMetforminaTfg(NaN);
+            return a.estado === "habitual" && a.maxMg === 2550 && b.estado === "reducida" && b.maxTabs === 1 && b.maxMg === 1000 &&
+              c.estado === "reducida" && d.estado === "suspender" && d.maxTabs === 0 && e.estado === "sin_tfg" && /no iniciar/.test(b.txt);
+          }],
+          ["v1.6 DM2: tope 2,550 mg/día y regla tfgTope (TFG 40: ⛔ solo si rebasa 1,000 mg/día)", () => {
+            const w = (cant, freq, tfg) => validateReceta([{ key: "metformina", cant, freq, dias: 30, nota: "" }], { tfg });
+            const has = (arr, re) => arr.some((x) => re.test(x));
+            return MG_DRUGS.metformina.tfgTope.tfg === 45 && MG_DRUGS.metformina.tfgTope.max === 1000 &&
+              has(w(2, 24, 40), /⛔ Metformina con TFG < 45: máximo 1,000 mg\/día/) && !has(w(1, 24, 40), /máximo 1,000/) &&
+              !has(w(2, 24, 50), /máximo 1,000/) && w(1, 8, 90).length === 0 && has(w(1, 6, 90), /excede el máximo \(2550/) &&
+              has(w(1, 24, 29), /RENAL/) && validateReceta([{ key: "paracetamol", cant: 2, freq: 8, dias: 5, nota: "" }], { tfg: 40 }).length === 0;
+          }],
+          ["v1.6 DM2: insulina basal de inicio con 80 kg = 10 U o 8–16 U (0.1–0.2 U/kg) y sin peso no calcula", () => {
+            const a = computeBasalInicio(80), b = computeBasalInicio(NaN);
+            return a.fija === 10 && a.uKgMin === 8 && a.uKgMax === 16 && b.uKgMin === null && computeBasalInicio(75).uKgMin === 7 && computeBasalInicio(75).uKgMax === 15 && b.fija === 10 &&
+              insulinaBasalIndicada(10.5, NaN, false).indicada && insulinaBasalIndicada(8, 300, false).indicada && insulinaBasalIndicada(8, 250, true).indicada &&
+              !insulinaBasalIndicada(10, 299, false).indicada;
+          }],
+          ["v1.6 DM2: titulación de la basal (ayuno 160 → +2 U; 100 → 0; hipoglucemia → −10–20 %)", () => {
+            const a = titularBasal(20, 160, false), b = titularBasal(20, 100, false), c = titularBasal(20, 100, true), d = titularBasal(20, 70, false);
+            return a.delta === 2 && a.nuevaMin === 22 && b.delta === 0 && c.accion === "bajar" && c.nuevaMin === 16 && c.nuevaMax === 18 && /10–20 %/.test(c.txt) &&
+              d.delta === 0 && titularBasal(0, 160, false) === null && titularBasal(20, NaN, false) === null;
+          }],
+          ["v1.6 DM2: sobrebasalización por 0.6 U/kg/día o diferencia acostarse–mañana ≥ 50 mg/dL", () => {
+            const a = sobrebasal(48, 80, NaN, NaN), b = sobrebasal(20, 80, 200, 140), c = sobrebasal(20, 80, 190, 141), d = sobrebasal(40, 80, 150, 140);
+            return a.alerta && a.razones.length === 1 && b.alerta && b.dif === 60 && !c.alerta && !d.alerta && sobrebasal(0, 0, NaN, NaN).alerta === false;
+          }],
+          ["v1.6 DM2: receta de insulina glargina/NPH en UI con frascos o plumas para 30 días y borrador al Recetario válido", () => {
+            const g = formatRxItem({ key: "insulina_glargina", cant: 10, freq: 24, dias: 30, nota: "" });
+            const g2 = formatRxItem({ key: "insulina_glargina", cant: 40, freq: 24, dias: 30, nota: "" });
+            const n = formatRxItem({ key: "insulina_nph", cant: 40, freq: 24, dias: 30, nota: "al acostarse" });
+            const b = raBuildBorrador({ ficha: null, items: [{ key: "insulina_nph", cant: 20, freq: 24, dias: 30, nota: "" }, { key: "insulina_glargina", cant: 10, freq: 24, dias: 30, nota: "" }], ctx: { tfg: 90, edad: 50, peso: 80, alergiaBL: false, embarazo: false, hepato: false }, proto: "dm2", blocked: false });
+            return /^Aplicar 10 UI por vía subcutánea cada 24 horas/.test(g.line) && /U-100/.test(g.line) && /28 días de abierta/.test(g.line) && /Surtir: 2 plumas de 3 mL \(300 UI\) c\/u \(360 UI/.test(g.total) &&
+              g.dailyMg === 0 && g2.envases === 5 && n.envases === 2 && /2 frascos/.test(n.total) && n.controlado === "" && !MG_DRUGS.insulina_nph.controlado &&
+              !!b && b.items[0].catId === "insulina_nph" && b.items[1].catId === "insulina_glargina" && b.items.every((i) => i.cant >= 1 && i.cant <= 999 && i.mgToma === 0 && /UI/.test(i.dosis)) &&
+              b.items[0].cant === 2 && b.items[0].unidad === "frascos" && b.items[1].unidad === "plumas" && validateReceta(b.items.map((i) => ({ key: i.origenKey, cant: 10, freq: 24, dias: 30, nota: "" })), { tfg: 90 }).length === 0;
+          }],
+          ["v1.6 DM2: metas por estratos del adulto mayor y segundo fármaco según ECV, IC y ERC", () => {
+            const a = dm2Meta(50, ""), s = dm2Meta(70, "sano"), c = dm2Meta(70, "complejo"), m = dm2Meta(80, "muy_complejo"), p = dm2Meta(70, "");
+            const t = dm2SegundoFarmaco({ ecv: true, ic: false, icFepObes: false, erc: false }, 90).join(" ");
+            const t2 = dm2SegundoFarmaco({ ecv: false, ic: true, icFepObes: true, erc: false }, 50).join(" ");
+            return a.a1cTxt === "&lt; 7 %" && a.ayuno === "80–130 mg/dL" && /&lt; 180/.test(a.pp) && s.a1cTxt === "&lt; 7.0–7.5 %" && c.a1cTxt === "&lt; 8.0 %" && c.a1cMax === 8 &&
+              m.a1cMax === null && /sin meta de HbA1c/.test(m.a1cTxt) && p.pendiente === true && /arGLP-1 o iSGLT2/.test(t) && /IMSS-718-18/.test(t) && !/KDIGO/.test(t) &&
+              /iSGLT2 \(ADA/.test(t2) && /GIP\/GLP-1/.test(t2) && /KDIGO 2022/.test(t2);
+          }],
+          ["v1.6 DM2: protocolo de Recetas «dm2» con metformina según TFG e insulina basal solo si el médico la marca", () => {
+            const base = { edad: 55, peso: 80, tfg: 70, redflags: 0 };
+            const a = buildProtocolData("dm2", base), b = buildProtocolData("dm2", Object.assign({}, base, { dm2Ins: true, dm2Ui: 10, dm2Tipo: "glargina" }));
+            const c = buildProtocolData("dm2", Object.assign({}, base, { tfg: 40, dm2YaToma: true })), d = buildProtocolData("dm2", Object.assign({}, base, { tfg: 25, dm2Ins: true, dm2Ui: 12, dm2Tipo: "nph" }));
+            const e = Array.from(document.querySelectorAll("#cron-subnav .tile[data-calc]")).map((x) => x.dataset.calc);
+            return a.items.length === 1 && a.items[0].key === "metformina" && a.items[0].cant === 1 && b.items.length === 2 && b.items[1].key === "insulina_glargina" && b.items[1].cant === 10 &&
+              c.items[0].key === "metformina" && /1 tableta al día/.test(c.guide) && d.items.length === 1 && d.items[0].key === "insulina_nph" && /suspender/.test(d.guide) &&
+              e.length === 1 && e[0] === "dm2" && !!$("calc-dm2") && JUMP_ITEMS.some((x) => /DM2/.test(x.lbl));
+          }],
+          ["v1.6 DM2 (fix1): metformina TFG 30–44 solo con «Ya toma», sin TFG no hay metformina, ayuno < 70 baja, basal en pluma con cebado, 75 kg → 7–15 U y aviso de frecuencia de insulina", () => {
+            const base = { edad: 55, peso: 75, tfg: 40, redflags: 0 };
+            const sin = buildProtocolData("dm2", base), con = buildProtocolData("dm2", Object.assign({}, base, { dm2YaToma: true }));
+            const nt = buildProtocolData("dm2", Object.assign({}, base, { tfg: NaN, dm2YaToma: true }));
+            const t = titularBasal(20, 65, false), t2 = titularBasal(20, 75, false);
+            const p = formatRxItem({ key: "insulina_glargina", cant: 10, freq: 24, dias: 30, nota: "" });
+            const i = computeBasalInicio(75);
+            const w = validateReceta([{ key: "insulina_glargina", cant: 10, freq: 12, dias: 30, nota: "" }], { tfg: 90 });
+            return sin.items.every((x) => x.key !== "metformina") && con.items.length === 1 && con.items[0].key === "metformina" && /no iniciar/.test(con.items[0].nota) &&
+              nt.items.every((x) => x.key !== "metformina") && /Capture la TFG para indicar metformina/.test(nt.guide) &&
+              t.accion === "bajar" && t.nuevaMin === 16 && /hipoglucemia nivel 1/.test(t.txt) && t2.delta === 0 && /vigilar/.test(t2.txt) &&
+              p.envases === 2 && p.totUI === 360 && i.uKgMin === 7 && i.uKgMax === 15 && w.length === 1 && w[0].startsWith("⚠️");
           }]
         ];
         let ok = 0; const fails = [];
@@ -5407,7 +5722,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       hcPurgar();
       loadHistory();
       loadRol();
-      calcRenal(); calcAntro(); calcChad(); calcHasbled(); calcCentor(); calcFindrisc(); calcWells(); calcHta();
+      calcRenal(); calcAntro(); calcChad(); calcHasbled(); calcCentor(); calcFindrisc(); calcWells(); calcHta(); calcDm2();
       calcNews2(); calcSepsis(); calcCurb(); calcHeart(); calcGcs(); calcEvc(); calcCrisis(); calcHidra();
       renderProtocol();
       const fInit = getActiveFicha();

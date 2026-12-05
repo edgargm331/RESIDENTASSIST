@@ -35,7 +35,7 @@ Pedido del médico: «se ve bien pero lo siento clunky; quiero que sea fluido, c
 9. **Driver de pruebas:** espera hasta 15 s el autodiagnóstico, porque el del Recetario tarda por PBKDF2.
 
 ## Decisiones que esperan al médico
-- **MG v1.6 Crónicos** (`docs/PROPUESTA-MG-v1.6-CRONICOS.md`): escala de riesgo cardiovascular, metas de LDL y TA, topes de metformina e insulina. Falta escribir «Aprobado MG v1.6».
+- **MG v1.6 Crónicos** (`docs/PROPUESTA-MG-v1.6-CRONICOS.md`): escala de riesgo cardiovascular, metas de LDL y TA, topes de metformina e insulina. Aprobada por el médico el 4 dic 2026 en el chat de Claude Code (respuestas a las preguntas de decisión: metas ADA 2026, estratos ADA del adulto mayor, metformina máx. 1,000 mg/día con TFG 30–44 y no iniciar, insulina basal 10 U o 0.1–0.2 U/kg con titulación +2 U c/3 días). Ajustes de la auditoría clínica del mismo día: ver PLAN/TRASPASO.
 - **Diferencias GPC frente a guía internacional en ORL:** Bell, rinosinusitis, otitis externa y faringoamigdalitis.
 - **Alertas del Recetario** propuestas por la auditoría (aún no aplicadas):
   - Alergia a penicilina: alerta roja solo con cefalosporina de cadena lateral R1 similar o antecedente de anafilaxia.
