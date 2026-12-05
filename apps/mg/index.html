@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.6 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.6.1 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -657,7 +657,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.6</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.6.1</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -766,12 +766,16 @@
         </div>
 
         <div class="section-hdr no-print" style="margin-top:20px">
-          <h2>Crónicos (1)</h2>
+          <h2>Crónicos (2)</h2>
         </div>
         <div class="tile-grid no-print" id="cron-subnav">
           <button type="button" class="tile" data-calc="dm2" data-mod="calc-dm2">
             <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-droplets"/></svg></span><span class="tile-val" id="tile-dm2-val">--</span></div>
             <span class="tile-title">Diabetes tipo 2</span><span class="tile-sub">Metas · metformina · insulina basal</span>
+          </button>
+          <button type="button" class="tile" data-calc="lipidos" data-mod="calc-lipidos">
+            <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-heart"/></svg></span><span class="tile-val" id="tile-lipidos-val">--</span></div>
+            <span class="tile-title">Lípidos</span><span class="tile-sub">Riesgo ASCVD · estatina · meta de LDL</span>
           </button>
         </div>
 
@@ -1008,6 +1012,45 @@
               <button type="button" class="btn btn-secondary btn-lg" id="btn-dm2-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
             </div>
             <div class="ref-text">ADA Standards of Care in Diabetes 2026 (revisar al publicarse la 2027: POR PRECISAR); KDIGO 2022 Diabetes en ERC; GPC IMSS-718-18; NOM-015-SSA2-2010. Sin IA: todo se calcula en el teléfono.</div>
+          </div>
+        </div>
+
+        <!-- 10. CRÓNICOS · DISLIPIDEMIA (v1.6.1) -->
+        <div id="calc-lipidos" class="calc-panel">
+          <div class="card">
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-heart"/></svg>Lípidos y riesgo cardiovascular</h3><span class="badge" id="lip-badge">--</span></div>
+            <div class="inset">
+              <div class="grid-2">
+                <label class="field">Sexo<span class="select-wrap"><select id="lip-sexo"><option value="">Elegir...</option><option value="M">Hombre</option><option value="F">Mujer</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+                <label class="field">Edad (años)<input type="number" id="lip-edad" inputmode="numeric" min="18" max="110" placeholder="55" /></label>
+                <label class="field">TAS (mmHg)<input type="number" id="lip-tas" inputmode="numeric" min="60" max="260" placeholder="120" /></label>
+                <label class="field">Colesterol total (mg/dL)<input type="number" id="lip-ct" inputmode="numeric" min="50" max="600" placeholder="213" /></label>
+                <label class="field">HDL (mg/dL)<input type="number" id="lip-hdl" inputmode="numeric" min="10" max="150" placeholder="50" /></label>
+                <label class="field">LDL actual (mg/dL)<input type="number" id="lip-ldl" inputmode="numeric" min="10" max="600" placeholder="130" /></label>
+                <label class="field">TFG (mL/min/1.73 m²)<input type="number" id="lip-tfg" inputmode="decimal" min="1" max="200" placeholder="CKD-EPI 2021" /></label>
+                <label class="field">Calcio coronario (CAC), si se hizo<span class="select-wrap"><select id="lip-cac"><option value="">Sin CAC</option><option value="0">0</option><option value="1-99">1–99 y &lt; p75</option><option value="1-99-p75">1–99 y ≥ p75</option><option value="100-999">100–999</option><option value="1000">≥ 1000</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-lip-tfg" style="margin-top:10px"><svg class="ic"><use href="#i-refresh"/></svg>Usar TFG de Función Renal</button>
+              <div class="mini-label" style="margin-top:12px">Factores de riesgo</div>
+              <div class="checks">
+                <label class="check-pill"><input type="checkbox" class="lip-in" id="lip-trat" /> Tratamiento antihipertensivo</label>
+                <label class="check-pill"><input type="checkbox" class="lip-in" id="lip-dm" /> Diabetes</label>
+                <label class="check-pill"><input type="checkbox" class="lip-in" id="lip-fuma" /> Fuma actualmente</label>
+                <label class="check-pill"><input type="checkbox" class="lip-in" id="lip-est" /> Toma estatina</label>
+                <label class="check-pill"><input type="checkbox" class="lip-in" id="lip-dial" /> En diálisis</label>
+                <label class="check-pill danger-pill"><input type="checkbox" class="lip-in" id="lip-ecv" /> ECV aterosclerótica clínica</label>
+                <label class="check-pill danger-pill"><input type="checkbox" class="lip-in" id="lip-muy" /> ECV de muy alto riesgo</label>
+                <label class="check-pill"><input type="checkbox" class="lip-in" id="lip-dmpot" /> DM con potenciadores: DM ≥ 10 años, albuminuria ≥ 30 mg/g, TFG &lt; 60, retinopatía, neuropatía, ITB &lt; 0.9 (Tabla 17: POR PRECISAR)</label>
+              </div>
+              <label class="field" style="margin-top:10px">Referencia secundaria: categoría ESC/EAS 2019 (meta de LDL)<span class="select-wrap"><select id="lip-esc"><option value="">Elegir...</option><option value="muy_alto">Muy alto (LDL &lt; 55 mg/dL)</option><option value="alto">Alto (LDL &lt; 70 mg/dL)</option><option value="moderado">Moderado (LDL &lt; 100 mg/dL)</option><option value="bajo">Bajo (LDL &lt; 116 mg/dL)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+              <div class="ref-text" style="margin-top:6px">Muy alto = ECV clínica, DM con daño a órgano o ERC con TFG &lt; 30. Alto = LDL ≥ 190, DM sin daño a órgano o ERC con TFG 30–59. ESC/EAS 2025 mantiene metas; SCORE2. Muy alto riesgo ACC/AHA 2026 = ≥ 2 eventos mayores, o 1 evento mayor y múltiples condiciones de alto riesgo.</div>
+            </div>
+            <div id="lip-res"></div>
+            <div class="btn-duo">
+              <button type="button" class="btn btn-primary btn-lg" id="btn-lip-rx"><svg class="ic"><use href="#i-pill"/></svg>Llevar a Recetas</button>
+              <button type="button" class="btn btn-secondary btn-lg" id="btn-lip-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
+            </div>
+            <div class="ref-text">ACC/AHA 2026 Dislipidemia (Circulation, DOI 10.1161/CIR.0000000000001423); PREVENT (Khan SS, Circulation 2024;149:430); ESC/EAS 2019 y actualización 2025; KDIGO 2013 Lípidos en ERC; GPC IMSS-233-22 (metas POR PRECISAR); NOM-037-SSA2-2012. Sin IA: todo se calcula en el teléfono.</div>
           </div>
         </div>
       </div>
@@ -1271,6 +1314,7 @@
           <button type="button" class="tile" data-proto="hta"><span class="tile-title">HTA Ambulatoria</span><span class="tile-sub">Esquema inicial y metas</span></button>
           <button type="button" class="tile" data-proto="lumbalgia"><span class="tile-title">Lumbalgia Aguda</span><span class="tile-sub">Alta + Banderas Rojas</span></button>
           <button type="button" class="tile" data-proto="dm2"><span class="tile-title">DM2 · Crónico</span><span class="tile-sub">Metformina por TFG · basal opcional</span></button>
+          <button type="button" class="tile" data-proto="lipidos"><span class="tile-title">Dislipidemia · Estatina</span><span class="tile-sub">Atorvastatina / rosuvastatina · ezetimiba opcional</span></button>
         </div>
 
         <div class="card" style="margin-top:14px">
@@ -1296,6 +1340,13 @@
               <label class="field">Dosis basal (UI/día)<input type="number" id="rx-dm2-ui" inputmode="numeric" min="1" max="400" placeholder="10" /></label>
               <label class="field">Insulina<span class="select-wrap"><select id="rx-dm2-tipo"><option value="glargina">Glargina (pluma)</option><option value="nph">NPH (frasco)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
             </div>
+          </div>
+          <div id="rx-extra-lipidos" class="hidden">
+            <div class="grid-2">
+              <label class="field">Intensidad<span class="select-wrap"><select id="rx-lip-int"><option value="">Sin estatina</option><option value="moderada">Moderada</option><option value="alta">Alta</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+              <label class="field">Estatina<span class="select-wrap"><select id="rx-lip-est"><option value="atorvastatina">Atorvastatina</option><option value="rosuvastatina">Rosuvastatina</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+            </div>
+            <div class="checks"><label class="check-pill"><input type="checkbox" id="rx-lip-eze" /> Incluir ezetimiba 10 mg (la indico yo)</label><label class="check-pill"><input type="checkbox" id="rx-lip-dial" /> En diálisis</label></div>
           </div>
           <div id="rx-alerts"></div>
           <div class="output-box" id="rx-output"></div>
@@ -1551,7 +1602,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.6</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.6.1</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1620,7 +1671,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.1</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1660,8 +1711,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (74 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
+        <h4>Autodiagnóstico determinístico (88 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (88)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1819,7 +1870,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.1", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -2592,6 +2643,230 @@
       });
 
       /* =======================================================
+         v1.6.1 · CRÓNICOS · DISLIPIDEMIA (ACC/AHA 2026 con PREVENT)
+         Migrada el 5 dic 2026 por decisión escrita del médico (4 dic 2026: «Migrar a ACC/AHA 2026»). Fuente única: docs/PROPUESTA-MG-v1.6.1-ACC2026.md.
+         Blumenthal RS et al., 2026 ACC/AHA Guideline on the Management of Dyslipidemia (Circulation 2026;153; DOI 10.1161/CIR.0000000000001423);
+         Khan SS et al., AHA PREVENT (Circulation 2024;149:430); ESC/EAS 2019 y actualización 2025; KDIGO 2013 Lípidos en ERC; NOM-037-SSA2-2012.
+         Funciones puras; no se manda nada a la IA.
+      ======================================================= */
+      let lipState = null;
+      // PREVENT-ASCVD a 10 años, modelo base (Khan 2024; la fe de erratas del 14 oct 2026 no cambia el modelo base).
+      // Términos: A = (edad-55)/10; NH = (CT-HDL)*0.02586-3.5; H = (HDL*0.02586-1.3)/0.3; SL = (min(TAS,110)-110)/20; SH = (max(TAS,110)-130)/20;
+      // EL = (min(TFG,60)-60)/-15; EH = (max(TFG,60)-90)/-15; AH = antihipertensivo; EST = estatina; TAB = fumador actual.
+      const PREVENT_COEF = {
+        F: { k: -3.819975, A: 0.719883, NH: 0.1176967, H: -0.151185, SL: -0.0835358, SH: 0.3592852, DM: 0.8348585, TAB: 0.4831078, EL: 0.4864619, EH: 0.0397779, AH: 0.2265309, EST: -0.0592374,
+          AHxSH: -0.0395762, ESTxNH: 0.0844423, AxNH: -0.0567839, AxH: 0.0325692, AxSH: -0.1035985, AxDM: -0.2417542, AxTAB: -0.0791142, AxEL: -0.1671492 },
+        M: { k: -3.500655, A: 0.7099847, NH: 0.1658663, H: -0.1144285, SL: -0.2837212, SH: 0.3239977, DM: 0.7189597, TAB: 0.3956973, EL: 0.3690075, EH: 0.0203619, AH: 0.2036522, EST: -0.0865581,
+          AHxSH: -0.0322916, ESTxNH: 0.114563, AxNH: -0.0300005, AxH: 0.0232747, AxSH: -0.0927024, AxDM: -0.2018525, AxTAB: -0.0970527, AxEL: -0.1217081 }
+      };
+      const PREVENT_AVISO = "PREVENT se derivó en población de EUA; validación en población mexicana POR PRECISAR.";
+      // Rangos validados de PREVENT (CT 130–320, HDL 20–100, TAS 90–180, TFG 15–140): fuera de ellos no se calcula
+      const PREVENT_RANGO_MOTIVO = "fuera del rango validado de PREVENT";
+      function preventFueraDeRango(ct, hdl, tas, tfg) {
+        return (ct < 130 || ct > 320 || hdl < 20 || hdl > 100 || tas < 90 || tas > 180 || tfg < 15 || tfg > 140) ? PREVENT_RANGO_MOTIVO : "";
+      }
+      // Riesgo a 10 años en % (sin redondear); null fuera de 30–79 años, con datos faltantes o fuera de los rangos validados
+      function computePrevent(sexo, edad, ct, hdl, tas, tfg, trat, dm, fuma, est) {
+        const c = PREVENT_COEF[sexo]; if (!c) return null;
+        if (![edad, ct, hdl, tas, tfg].every((v) => Number.isFinite(v) && v > 0)) return null;
+        if (edad < 30 || edad > 79) return null;
+        if (preventFueraDeRango(ct, hdl, tas, tfg)) return null;
+        const A = (edad - 55) / 10, NH = (ct - hdl) * 0.02586 - 3.5, Hd = (hdl * 0.02586 - 1.3) / 0.3;
+        const SL = (Math.min(tas, 110) - 110) / 20, SH = (Math.max(tas, 110) - 130) / 20;
+        const EL = (Math.min(tfg, 60) - 60) / -15, EH = (Math.max(tfg, 60) - 90) / -15;
+        const ah = trat ? 1 : 0, d = dm ? 1 : 0, tb = fuma ? 1 : 0, es = est ? 1 : 0;
+        const x = c.k + c.A * A + c.NH * NH + c.H * Hd + c.SL * SL + c.SH * SH + c.DM * d + c.TAB * tb + c.EL * EL + c.EH * EH + c.AH * ah + c.EST * es +
+          c.AHxSH * ah * SH + c.ESTxNH * es * NH + c.AxNH * A * NH + c.AxH * A * Hd + c.AxSH * A * SH + c.AxDM * A * d + c.AxTAB * A * tb + c.AxEL * A * EL;
+        return 100 * Math.exp(x) / (1 + Math.exp(x));
+      }
+      // Cortes ACC/AHA 2026 (Tabla 12): < 3 bajo, 3–< 5 limítrofe, 5–< 10 intermedio, ≥ 10 alto
+      function preventCategoria(p) {
+        const r = Math.round(p * 10) / 10;
+        return r < 3 ? "bajo" : r < 5 ? "limítrofe" : r < 10 ? "intermedio" : "alto";
+      }
+      // Avisos de rango (no recortan el valor): rangos validados de PREVENT
+      function lipAvisosRango(o) {
+        const out = [], f = Number.isFinite;
+        if (f(o.ct) && (o.ct < 130 || o.ct > 320)) out.push("Colesterol total " + o.ct + " mg/dL fuera de 130–320: fuera del rango validado de PREVENT, no se calcula el riesgo.");
+        if (f(o.hdl) && (o.hdl < 20 || o.hdl > 100)) out.push("HDL " + o.hdl + " mg/dL fuera de 20–100: fuera del rango validado de PREVENT, no se calcula el riesgo.");
+        if (f(o.tas) && (o.tas < 90 || o.tas > 180)) out.push("TAS " + o.tas + " mmHg fuera de 90–180: fuera del rango validado de PREVENT, no se calcula el riesgo.");
+        if (f(o.tfg) && (o.tfg < 15 || o.tfg > 140)) out.push("TFG " + o.tfg + " mL/min/1.73 m² fuera de 15–140: fuera del rango validado de PREVENT, no se calcula el riesgo.");
+        return out;
+      }
+      const LIP_DIALISIS = "No iniciar estatina en diálisis (KDIGO 2013); si ya la toma, continuar y agregarla a mano.";
+      const LIP_HFHE = "Hipercolesterolemia familiar heterocigota (HFHe): sospecharla con LDL ≥ 190 y antecedente familiar; su conducta específica es POR PRECISAR.";
+      const LIP_KDIGO30 = "ACC/AHA 2026 pide alta intensidad en ERC G3+ con ECV; KDIGO 2013 sugiere atorvastatina 20 mg: decisión del médico (POR PRECISAR).";
+      const LIP_POT = "Potenciadores de riesgo (considerarlos en el riesgo limítrofe, 2a): antecedente familiar de ASCVD prematura; ascendencia de mayor riesgo (sudasiática, filipina); Lp(a) ≥ 125 nmol/L (50 mg/dL); enfermedades inflamatorias crónicas; menopausia antes de los 45 años o complicaciones del embarazo; con PCRas ≥ 2 mg/L en 2 ocasiones, la alta intensidad es útil (2a). Lista completa de la Tabla 13: POR PRECISAR.";
+      const LIP_CAC = "CAC = 0 puede diferir la estatina y repetir el CAC en 3–7 años, excepto con LDL ≥ 190, DM y edad &gt; 40, tabaquismo actual o antecedente familiar fuerte (2a). CAC &gt; 0: iniciar, sobre todo con CAC ≥ 100.";
+      // Indicación de estatina (ACC/AHA 2026). o = { ecv, ldl, dm, dmPot, tfg, edad, riesgo (%) }
+      function lipIndicacion(o) {
+        const edad = Number(o.edad), ldl = Number(o.ldl), tfg = o.tfg === undefined || o.tfg === null ? NaN : Number(o.tfg);
+        const riesgo = o.riesgo === null || o.riesgo === undefined ? NaN : Number(o.riesgo);
+        const r4075 = Number.isFinite(edad) && edad >= 40 && edad <= 75;
+        const erc = Number.isFinite(tfg) && tfg < 60;
+        const R = (nivel, txt) => ({ nivel, txt });
+        if (o.ecv) {
+          if (Number.isFinite(edad) && edad > 75) return R("individualizar", "ECV aterosclerótica clínica en mayor de 75 años: estatina de intensidad moderada o alta, individualizar (POR PRECISAR en la guía 2026).");
+          return R("alta", "ECV aterosclerótica clínica: estatina de alta intensidad (reducción del LDL ≥ 50 %).");
+        }
+        if (Number.isFinite(ldl) && ldl >= 190) return R("alta", "LDL ≥ 190 mg/dL: estatina a la dosis máxima tolerada, sin calcular el riesgo (descartar causas secundarias).");
+        if (!Number.isFinite(edad)) return R("falta", "Captura la edad para valorar la indicación.");
+        if ((o.dm || erc) && r4075) {
+          if (o.dm && o.dmPot) return R("alta", "Diabetes de 40–75 años con potenciadores: estatina de alta intensidad (2a), sin calcular el riesgo.");
+          if (o.dm) return R("moderada", "Diabetes de 40–75 años: al menos intensidad moderada, sin calcular el riesgo (alta si hay potenciadores de la diabetes).");
+          if (o.dial) return R("dialisis", LIP_DIALISIS);
+          return R("moderada", "ERC G3 o mayor (TFG &lt; 60) de 40–75 años: estatina de intensidad moderada, o moderada + ezetimiba, sin calcular el riesgo.");
+        }
+        if (edad > 75) return R("individualizar", "Mayor de 75 años en prevención primaria: moderada puede ser razonable si la esperanza de vida es ≥ 2.5 años (2b); decidir según funcionalidad y fragilidad.");
+        if (edad < 30) return R("individualizar", "Menor de 30 años: PREVENT no aplica; individualizar (POR PRECISAR).");
+        if (Number.isFinite(ldl) && ldl < 70) return R("individualizar", "LDL &lt; 70 mg/dL: fuera del rango 70–189 de la recomendación; individualizar (POR PRECISAR).");
+        if (!Number.isFinite(riesgo)) return R("falta", "Captura sexo, CT, HDL, TAS y TFG para calcular el riesgo a 10 años (PREVENT), o marca ECV o diabetes.");
+        const nota = Number.isFinite(ldl) ? "" : " (confirma que el LDL esté entre 70 y 189 mg/dL)";
+        if (riesgo >= 10) return R("alta", "Prevención primaria con riesgo alto (≥ 10 %): estatina de alta intensidad (reducción del LDL ≥ 50 %)" + nota + ".");
+        if (riesgo >= 5) return R("moderada", "Prevención primaria con riesgo intermedio (5–&lt; 10 %): al menos intensidad moderada; en la parte alta del rango, alta intensidad" + nota + ".");
+        if (riesgo >= 3) return R("considerar", "Riesgo limítrofe (3–&lt; 5 %): si se decide tratar (decisión compartida), intensidad moderada; por defecto, sin estatina" + nota + ".");
+        if (Number.isFinite(ldl) && ldl >= 160) return R("considerar", "Riesgo bajo (&lt; 3 %) con LDL 160–189 mg/dL: la estatina de intensidad moderada es razonable (2a); decisión compartida.");
+        return R("estilo", "Riesgo bajo (&lt; 3 %): estilo de vida.");
+      }
+      const LIP_DOSIS = {
+        alta: "Alta intensidad: atorvastatina 40–80 mg o rosuvastatina 20–40 mg c/24 h.",
+        moderada: "Intensidad moderada: atorvastatina 10–20 mg o rosuvastatina 5–10 mg c/24 h."
+      };
+      // Metas ACC/AHA 2026 calculadas por categoría; no-HDL = LDL + 30. o = { ecv, muyAlto, ldl, dm, dmPot, edad, cat, cac, tfg, fuma }
+      function lipMeta2026(o) {
+        const ldl = Number(o.ldl), ok = Number.isFinite(ldl) && ldl > 0, edad = Number(o.edad);
+        const dm4075 = !!o.dm && Number.isFinite(edad) && edad >= 40 && edad <= 75;
+        let meta = null, grupo = "";
+        const set = (m, g) => { if (meta === null || m < meta) { meta = m; grupo = g; } };
+        if (o.ecv) {
+          if (o.muyAlto) set(55, "ECV de muy alto riesgo");
+          else if (ok && ldl >= 190) set(55, "ECV con LDL ≥ 190");
+          else if (Number.isFinite(Number(o.tfg)) && o.tfg !== null && o.tfg !== "" && Number(o.tfg) < 60) set(55, "ECV con ERC G3 o mayor (TFG &lt; 60)");
+          else set(70, "ECV sin muy alto riesgo");
+        } else {
+          if (o.cat === "alto") set(70, "riesgo alto");
+          else if (o.cat === "limítrofe" || o.cat === "intermedio") set(100, "riesgo " + o.cat);
+          if (dm4075) set(o.dmPot ? 70 : 100, o.dmPot ? "DM de 40–75 años con potenciadores" : "DM de 40–75 años");
+          if (ok && ldl >= 190) {
+            if (o.dm || o.fuma || (o.cac && o.cac !== "0")) set(70, "LDL ≥ 190 con DM, tabaquismo o CAC &gt; 0");
+            else set(100, "LDL ≥ 190");
+          }
+        }
+        if (o.cac === "1000") set(55, "CAC ≥ 1000");
+        else if (o.cac === "100-999") set(70, "CAC 100–999");
+        else if (o.cac === "1-99-p75") set(70, "CAC 1–99 y ≥ p75");
+        else if (o.cac === "1-99") set(100, "CAC 1–99 y &lt; p75");
+        if (meta === null) return null;
+        return { meta, noHdl: meta + 30, grupo, ldl: ok ? ldl : null, redMinPct: meta <= 70 ? 50 : null,
+          enMeta: ok ? ldl < meta : null, redPct: ok ? (ldl < meta ? 0 : Math.round((ldl - meta) / ldl * 1000) / 10) : null,
+          ezetimiba: ok ? ldl >= meta : false };
+      }
+      // Metas ESC/EAS 2019 (referencia secundaria; la actualización 2025 las mantiene) por categoría de riesgo que elige el médico
+      const ESC_LDL = { muy_alto: { meta: 55, lbl: "muy alto riesgo" }, alto: { meta: 70, lbl: "alto riesgo" }, moderado: { meta: 100, lbl: "riesgo moderado" }, bajo: { meta: 116, lbl: "riesgo bajo" } };
+      function lipMetaEsc(cat, ldl) {
+        const c = ESC_LDL[cat]; if (!c) return null;
+        const ok = Number.isFinite(ldl) && ldl > 0;
+        return { cat, lbl: c.lbl, meta: c.meta, redMinPct: cat === "muy_alto" ? 50 : null, ldl: ok ? ldl : null,
+          enMeta: ok ? ldl < c.meta : null, redPct: ok ? (ldl < c.meta ? 0 : Math.round((ldl - c.meta) / ldl * 1000) / 10) : null };
+      }
+      // Texto para la nota: solo números, sin identificadores
+      function lipResumen(o) {
+        const f = (v) => Number.isFinite(v);
+        const datos = [f(o.edad) ? "edad " + o.edad + " a" : "", f(o.ct) ? "CT " + o.ct : "", f(o.hdl) ? "HDL " + o.hdl : "", f(o.ldl) ? "LDL " + o.ldl : "", f(o.tas) ? "TAS " + o.tas : "",
+          f(o.riesgo) ? "riesgo ASCVD a 10 años " + o.riesgo + " %" : "", f(o.meta) ? "meta de LDL &lt; " + o.meta : ""].filter(Boolean).join(", ");
+        return "Lípidos (ACC/AHA 2026; PREVENT): " + (datos || "sin datos") + ".";
+      }
+
+      function calcLip() {
+        const g = (id) => parseFloat($(id).value);
+        const sexo = $("lip-sexo").value, edad = g("lip-edad"), tas = g("lip-tas"), ct = g("lip-ct"), hdl = g("lip-hdl"), ldl = g("lip-ldl"), tfg = g("lip-tfg");
+        const trat = $("lip-trat").checked, dm = $("lip-dm").checked, fuma = $("lip-fuma").checked, estat = $("lip-est").checked, dial = $("lip-dial").checked;
+        const muy = $("lip-muy").checked, ecv = $("lip-ecv").checked || muy, dmPot = $("lip-dmpot").checked, esc = $("lip-esc").value, cac = $("lip-cac").value;
+        const any = [edad, tas, ct, hdl, ldl, tfg].some(Number.isFinite) || !!sexo || !!esc || !!cac || document.querySelectorAll(".lip-in:checked").length > 0;
+        if (!any) {
+          $("lip-res").innerHTML = ""; $("lip-badge").textContent = "--"; $("lip-badge").className = "badge"; $("tile-lipidos-val").textContent = "--"; $("tile-lipidos-val").className = "tile-val";
+          lipState = null; delete calcSummaries.lipidos; return;
+        }
+        const parts = [];
+        const add = (cls, tit, body) => parts.push({ cls, tit, body });
+
+        let riesgo = null, cat = null;
+        const T = "Riesgo ASCVD a 10 años (PREVENT)";
+        if (ecv) add("warn", T, "No aplica con ECV aterosclerótica clínica: se trata sin calcular el riesgo.");
+        else if (Number.isFinite(ldl) && ldl >= 190) add("warn", T, "No aplica con LDL ≥ 190 mg/dL: se trata sin calcular el riesgo. " + LIP_HFHE);
+        else if (Number.isFinite(edad) && (edad < 30 || edad > 79)) add("warn", T, "Fuera del rango validado (30–79 años): no se calcula.");
+        else {
+          const pv = computePrevent(sexo, edad, ct, hdl, tas, tfg, trat, dm, fuma, estat);
+          riesgo = pv === null ? null : Math.round(pv * 10) / 10;
+          if (riesgo === null) add("warn", T, lipAvisosRango({ ct, hdl, tas, tfg }).length ? "Datos " + PREVENT_RANGO_MOTIVO + ": no se calcula el riesgo." : "Captura sexo, edad, CT, HDL, TAS y TFG para calcular el riesgo (PREVENT-ASCVD, AHA 2024).");
+          else {
+            cat = preventCategoria(riesgo);
+            add(cat === "alto" ? "danger" : cat === "bajo" ? "ok" : "warn", T,
+              "<strong>" + riesgo.toFixed(1) + " %</strong> (" + cat + ": &lt; 3 % bajo, 3–&lt; 5 % limítrofe, 5–&lt; 10 % intermedio, ≥ 10 % alto). Modelo base, ASCVD a 10 años. " + PREVENT_AVISO);
+          }
+          lipAvisosRango({ ct, hdl, tas, tfg }).forEach((t) => add("warn", "Aviso de rango", t));
+        }
+
+        const ind = lipIndicacion({ ecv, ldl, dm, dmPot, tfg, edad, riesgo, dial });
+        let ibody = ind.txt;
+        if (ind.nivel === "alta" || ind.nivel === "moderada" || ind.nivel === "considerar") {
+          ibody += " " + LIP_DOSIS[ind.nivel === "alta" ? "alta" : "moderada"];
+          if (Number.isFinite(tfg) && tfg < 60) ibody += " Rosuvastatina con TFG &lt; 60: máximo 20 mg/día (ficha técnica UE); KDIGO 2013 sugiere máximo 10 mg; con TFG &lt; 30, iniciar 5 mg y máximo 10 mg/día (ficha técnica UE; POR PRECISAR cotejo)." + (ind.nivel === "alta" ? " Con intensidad alta, sugiere atorvastatina." : "");
+          ibody += " Ezetimiba 10 mg c/24 h si no se alcanza la meta con la estatina a la dosis máxima tolerada. Contraindicaciones: embarazo/lactancia y hepatopatía activa. Vigilancia: perfil lipídico a las 4–12 semanas del inicio o del ajuste (ACC/AHA 2018; POR PRECISAR en la guía 2026); CK solo si hay síntomas musculares.";
+        }
+        if (cat === "intermedio" || cat === "limítrofe") ibody += " " + LIP_CAC;
+        if (cat === "limítrofe") ibody += " " + LIP_POT;
+        add(ind.nivel === "estilo" ? "ok" : "warn", "Indicación de estatina (ACC/AHA 2026)", ibody);
+        if (Number.isFinite(tfg) && tfg < 30 && (ind.nivel === "alta" || ind.nivel === "moderada")) add("warn", "TFG &lt; 30", LIP_KDIGO30);
+        if (dial) add("warn", "Diálisis", LIP_DIALISIS);
+
+        const m26 = lipMeta2026({ ecv, muyAlto: muy, ldl, dm, dmPot, edad, cat, cac, tfg, fuma });
+        let meta = null;
+        if (m26) {
+          meta = m26.meta;
+          const rtxt = m26.ldl === null ? "Captura el LDL actual para comparar." : m26.enMeta ? "LDL actual " + m26.ldl + " mg/dL: en meta." :
+            "LDL actual " + m26.ldl + " mg/dL: falta bajar " + m26.redPct + " % para llegar a &lt; " + m26.meta + " mg/dL. Si no se alcanza con la estatina a la dosis máxima tolerada, considerar ezetimiba 10 mg.";
+          add(m26.enMeta === false ? "warn" : "ok", "Meta de LDL (ACC/AHA 2026, " + m26.grupo + ")", "LDL &lt; " + m26.meta + " mg/dL y no-HDL &lt; " + m26.noHdl + " mg/dL; " + (m26.redMinPct ? "reducción ≥ 50 % del basal" : "reducción 30–49 %") + ". " + rtxt);
+        } else add("ok", "Meta de LDL (ACC/AHA 2026)", "Se calcula con la categoría de riesgo (limítrofe o mayor), DM de 40–75 años, ECV o CAC.");
+
+        const me = lipMetaEsc(esc, ldl);
+        if (me) {
+          if (meta === null) meta = me.meta;
+          const rtxt = me.ldl === null ? "Captura el LDL actual para comparar." : me.enMeta ? "LDL actual " + me.ldl + " mg/dL: en meta." :
+            "LDL actual " + me.ldl + " mg/dL: falta bajar " + me.redPct + " % para llegar a &lt; " + me.meta + " mg/dL.";
+          add("ok", "Referencia secundaria: meta ESC/EAS 2019 (" + me.lbl + ")", "&lt; " + me.meta + " mg/dL" + (me.redMinPct ? " y reducción ≥ " + me.redMinPct + " % del basal" : "") + ". " + rtxt + " ESC/EAS 2025 mantiene metas; SCORE2.");
+        }
+
+        $("lip-res").innerHTML = parts.map((p) => '<div class="alert ' + p.cls + '"><strong>' + p.tit + ":</strong> " + p.body + "</div>").join("");
+        const worst = parts.some((p) => p.cls === "danger") ? "danger" : parts.some((p) => p.cls === "warn") ? "warn" : "ok";
+        $("lip-badge").textContent = riesgo !== null ? riesgo.toFixed(1) + " %" : "Lípidos"; $("lip-badge").className = "badge " + worst;
+        $("tile-lipidos-val").textContent = riesgo !== null ? riesgo.toFixed(1) + " %" : Number.isFinite(ldl) ? "LDL " + ldl : "Lípidos";
+        $("tile-lipidos-val").className = "tile-val" + (worst === "danger" ? " lvl-danger" : worst === "warn" ? " lvl-warn" : "");
+        lipState = { nivel: ind.nivel, riesgo, ldl, tfg, edad, dial };
+        calcSummaries.lipidos = lipResumen({ edad, ct, hdl, ldl, tas, riesgo, meta }).replace(/&lt;/g, "<");
+      }
+      document.querySelectorAll("#calc-lipidos input, #calc-lipidos select").forEach((e) => { e.addEventListener("input", calcLip); e.addEventListener("change", calcLip); });
+      $("btn-lip-tfg").addEventListener("click", () => {
+        if (!renalState.valid || renalState.pediatric || !Number.isFinite(renalState.egfr)) { showToast("Captura primero la Función Renal de un adulto."); return; }
+        $("lip-tfg").value = Math.round(renalState.egfr);
+        if (!$("lip-edad").value) $("lip-edad").value = Math.round(renalState.age);
+        calcLip(); showToast("TFG (CKD-EPI 2021) traída de Función Renal.");
+      });
+      $("btn-lip-note").addEventListener("click", () => {
+        if (!calcSummaries.lipidos) { showToast("Captura datos en la calculadora de lípidos."); return; }
+        appendToNota(calcSummaries.lipidos);
+      });
+      $("btn-lip-rx").addEventListener("click", () => {
+        const edad = parseFloat($("lip-edad").value), tfg = parseFloat($("lip-tfg").value);
+        if (Number.isFinite(edad)) $("rx-edad").value = Math.round(edad);
+        if (Number.isFinite(tfg)) $("rx-tfg").value = Math.round(tfg);
+        const niv = lipState && (lipState.nivel === "alta" || lipState.nivel === "moderada") ? lipState.nivel : "";
+        $("rx-lip-int").value = niv; $("rx-lip-est").value = "atorvastatina"; $("rx-lip-eze").checked = false; $("rx-lip-dial").checked = $("lip-dial").checked;
+        selectProtocol("lipidos"); switchTab("tab-rx");
+        showToast(niv ? "Estatina de intensidad " + niv + " (atorvastatina por defecto). Marca la ezetimiba solo si la indicas." : "El cálculo no indica intensidad alta o moderada: revisa antes de recetar.");
+      });
+
+      /* =======================================================
          RECETAS, PROTOCOLOS MG & ART. 29-30 RIS
       ======================================================= */
       const MG_DRUGS = {
@@ -2613,6 +2888,9 @@
         losartan: { gen: "Losartán", pres: "tabletas de 50 mg", mg: 50, uni: "tableta", via: "oral", max: 100, pregAvoid: true },
         amlodipino: { gen: "Amlodipino", pres: "tabletas de 5 mg", mg: 5, uni: "tableta", via: "oral", max: 10 },
         metformina: { gen: "Metformina", pres: "tabletas de 850 mg", mg: 850, uni: "tableta", via: "oral", max: 2550, minTfg: 30, tfgTope: { tfg: 45, max: 1000 } },
+        atorvastatina: { gen: "Atorvastatina", pres: "tabletas de 20 mg", mg: 20, pm: [20, 40], uni: "tableta", via: "oral", max: 80, tfgAviso: { tfg: 30, max: 20, txt: "KDIGO 2013 sugiere 20 mg en ERC G3a–G5; ACC/AHA 2026 pide alta intensidad con ECV: decisión del médico" }, pregAvoid: true, crono: true },
+        rosuvastatina: { gen: "Rosuvastatina", pres: "tabletas de 10 mg", mg: 10, pm: [5, 10, 20], uni: "tableta", via: "oral", max: 40, tfgTope: [{ tfg: 30, max: 10, src: "ficha técnica UE" }, { tfg: 60, max: 20, src: "ficha técnica UE" }], tfgAviso: { tfg: 60, max: 10, txt: "KDIGO 2013 sugiere máximo 10 mg con TFG < 60" }, pregAvoid: true, crono: true },
+        ezetimiba: { gen: "Ezetimiba", pres: "tabletas de 10 mg", mg: 10, uni: "tableta", via: "oral", max: 10, pregAvoid: true, crono: true },
         insulina_glargina: { gen: "Insulina glargina", pres: "solución inyectable 100 UI/mL (U-100), pluma de 3 mL = 300 UI", mg: null, uni: "pluma", via: "subcutánea", ui: true, uiTam: 300, envMed: "de 3 mL (300 UI)" },
         insulina_nph: { gen: "Insulina NPH", pres: "suspensión inyectable 100 UI/mL (U-100), frasco de 10 mL = 1,000 UI", mg: null, uni: "frasco", via: "subcutánea", ui: true, uiTam: 1000, envMed: "de 10 mL (1,000 UI)" },
         metocarbamol: { gen: "Metocarbamol", pres: "tabletas de 500 mg", mg: 500, uni: "tableta", via: "oral", max: 6000 },
@@ -2642,7 +2920,11 @@
           dm2YaToma: $("rx-dm2-yatoma").checked,
           dm2Ins: $("rx-dm2-ins").checked,
           dm2Ui: parseFloat($("rx-dm2-ui").value),
-          dm2Tipo: $("rx-dm2-tipo").value
+          dm2Tipo: $("rx-dm2-tipo").value,
+          lipInt: $("rx-lip-int").value,
+          lipEst: $("rx-lip-est").value,
+          lipEze: $("rx-lip-eze").checked,
+          lipDial: $("rx-lip-dial").checked
         };
       }
 
@@ -2759,6 +3041,29 @@
           if (!Number.isFinite(c.tfg)) guide += "• ⚠️ Capture la TFG para indicar metformina.\n";
           return { title: "DM2 · Metformina e insulina basal", diag: "Diabetes mellitus tipo 2", guide, items, indic: "Medir la glucosa capilar en ayuno y llevar la bitácora a cada cita." + (items.some((x) => x.key === "metformina") ? "\nTomar la metformina con alimentos. Suspenderla y avisar si hay vómito, diarrea intensa, deshidratación o estudio con contraste yodado." : "") + (conIns ? "\nSurtir jeringas de insulina U-100 (frasco) o agujas para pluma, y tiras reactivas para glucosa. Desechar la insulina a los 28 días de abierta.\nSi la glucosa es < 70 mg/dL o hay síntomas de hipoglucemia: tomar 15 g de azúcar (p. ej., 3 cucharaditas o 150 mL de jugo), volver a medir a los 15 min y repetir si sigue < 70; después comer (ADA 2026, Secc. 6)." : "") + "\nAcudir a Urgencias si: sed intensa con vómito, confusión, respiración rápida, o síntomas de hipoglucemia que no ceden (sudor frío, temblor)." };
         }
+        if (proto === "lipidos") {
+          const items = [];
+          let niv = c.lipInt === "alta" || c.lipInt === "moderada" ? c.lipInt : null;
+          let est = c.lipEst === "rosuvastatina" ? "rosuvastatina" : "atorvastatina";
+          const t30 = Number.isFinite(c.tfg) && c.tfg < 30, t60 = Number.isFinite(c.tfg) && c.tfg < 60;
+          let guide = "PROTOCOLO: DISLIPIDEMIA (ACC/AHA 2026 · PREVENT · ESC/EAS 2019 · KDIGO 2013 · NOM-037-SSA2-2012)\n";
+          if (c.lipDial) guide += "• " + LIP_DIALISIS + "\n";
+          else if (niv) {
+            const kdigo = t30 && niv === "alta";
+            if (kdigo) { est = "atorvastatina"; guide += "• TFG < 30: " + LIP_KDIGO30 + "\n"; }
+            const rosuRenal = est === "rosuvastatina" && t30;
+            const mg = est === "atorvastatina" ? (kdigo ? 20 : niv === "alta" ? 40 : 20) : rosuRenal ? 5 : (niv === "alta" ? 20 : 10);
+            items.push({ key: est, cant: 1, freq: 24, dias: 30, nota: "a la misma hora todos los días", mgTab: mg });
+            guide += "• Estatina de intensidad " + niv + ": " + MG_DRUGS[est].gen.toLowerCase() + " " + mg + " mg c/24 h por 30 días (" + (kdigo ? "TFG < 30: tope de KDIGO 2013" : niv === "alta" ? "alta: atorvastatina 40–80 mg o rosuvastatina 20–40 mg" : "moderada: atorvastatina 10–20 mg o rosuvastatina 5–10 mg") + ").\n";
+            if (est === "rosuvastatina" && t60) guide += "• TFG < 60: rosuvastatina máximo 20 mg/día (ficha técnica UE); KDIGO 2013 sugiere máximo 10 mg; con TFG < 30, iniciar 5 mg y máximo 10 mg/día (ficha técnica UE; POR PRECISAR cotejo).\n";
+          } else guide += "• Sin estatina en este protocolo: elige la intensidad o calcula la indicación en Crónicos · Lípidos.\n";
+          if (c.lipEze) {
+            items.push({ key: "ezetimiba", cant: 1, freq: 24, dias: 30, nota: "", mgTab: 10 });
+            guide += "• Ezetimiba 10 mg c/24 h: si no se alcanza la meta con la estatina a la dosis máxima tolerada (ACC/AHA 2026).\n";
+          } else guide += "• Ezetimiba: no incluida (solo si el médico la marca).\n";
+          guide += "• Contraindicaciones: embarazo/lactancia y hepatopatía activa.\n• Vigilancia: perfil lipídico a las 4–12 semanas del inicio o del ajuste (ACC/AHA 2018; POR PRECISAR en la guía 2026); CK solo si hay síntomas musculares.\n";
+          return { title: "Dislipidemia · Estatina", diag: "Dislipidemia", guide, items, indic: "Tomar la estatina todos los días a la misma hora.\nCuidar la alimentación, hacer ejercicio y no fumar.\nNo tomarla en embarazo o lactancia.\nSi puede embarazarse, usar método anticonceptivo.\nAvisar si hay dolor o debilidad muscular sin causa.\nPerfil de lípidos de control a las 4–12 semanas.\nAcudir a Urgencias si hay dolor de pecho, falta de aire o debilidad súbita de un lado del cuerpo." };
+        }
         // lumbalgia
         if (c.redflags > 0) {
           return { title: "Lumbalgia Mecánica Aguda", diag: "Lumbalgia con banderas rojas", blocked: true, guide: "⛔ ALTA BLOQUEADA: existen banderas rojas. Referir a Urgencias para valoración neurológica/imagen urgente.", items: [], indic: "" };
@@ -2769,6 +3074,9 @@
         return { title: "Lumbalgia Mecánica Aguda", diag: "Lumbalgia mecánica aguda", guide: "PROTOCOLO: LUMBALGIA MECÁNICA AGUDA (SIN BANDERAS ROJAS)\n• Mantener actividad ligera; evitar reposo absoluto en cama >48 h.\n• Analgesia multimodal por ciclo corto (5 días).", items, indic: "Calor local 15–20 min c/8h, higiene de columna.\nAcudir a Urgencias si: pérdida de fuerza en piernas, adormecimiento genital, incontinencia o retención urinaria, o fiebre." };
       }
 
+      // v1.6.1: fármacos con varias presentaciones por tableta (d.pm); item.mgTab elige una de ellas
+      function rxMgTab(item, d) { return d.pm && d.pm.indexOf(Number(item.mgTab)) >= 0 ? Number(item.mgTab) : d.mg; }
+      function rxPresTxt(item, d) { const m = rxMgTab(item, d); return m !== d.mg ? "tabletas de " + m + " mg" : d.pres; }
       function formatRxItem(item) {
         const d = MG_DRUGS[item.key];
         if (!d) return { title: "", line: "", total: "", controlado: "" };
@@ -2784,10 +3092,11 @@
         }
         const uni = cant === 1 ? d.uni : d.uni + "s";
         const uniTot = tot === 1 ? d.uni : d.uni + "s";
-        const dosisMg = d.mg ? " (" + (d.mg * cant) + " mg)" : "";
+        const mgT = rxMgTab(item, d);
+        const dosisMg = mgT ? " (" + (mgT * cant) + " mg)" : "";
         const line = "Tomar " + cant + " " + uni + dosisMg + " por vía " + d.via + " cada " + item.freq + " horas durante " + dias + (dias === 1 ? " día" : " días") + (item.nota ? ", " + item.nota : "") + ".";
         const total = "Surtir: " + tot + (d.controlado ? " (" + numeroEnLetras(tot) + ")" : "") + " " + uniTot + ".";
-        return { title: d.gen.toUpperCase() + " — " + d.pres, line, total, controlado: d.controlado || "", gen: d.gen, dailyMg: d.mg ? d.mg * cant * tpd : 0 };
+        return { title: d.gen.toUpperCase() + " — " + rxPresTxt(item, d), line, total, controlado: d.controlado || "", gen: d.gen, dailyMg: mgT ? mgT * cant * tpd : 0 };
       }
 
       function validateReceta(items, ctx) {
@@ -2803,7 +3112,12 @@
           if (d.pregAvoid && ctx.embarazo) warns.push("⛔ EMBARAZO: evitar " + d.gen + " en embarazo/lactancia.");
           if (d.minTfg && Number.isFinite(ctx.tfg) && ctx.tfg < d.minTfg) warns.push("⛔ RENAL: " + d.gen + " contraindicado con TFG < " + d.minTfg + " mL/min.");
           if (d.ui && ((it.key === "insulina_glargina" && Number(it.freq) !== 24) || (it.key === "insulina_nph" && Number(it.freq) < 12))) warns.push("⚠️ " + d.gen + ": frecuencia atípica para insulina basal (glargina c/24 h; NPH no más frecuente que c/12 h).");
-          if (d.tfgTope && Number.isFinite(ctx.tfg) && ctx.tfg < d.tfgTope.tfg && fx.dailyMg > d.tfgTope.max) warns.push("⛔ " + d.gen + " con TFG < " + d.tfgTope.tfg + ": máximo " + d.tfgTope.max.toLocaleString("en-US") + " mg/día");
+          let tope = false;
+          if (d.tfgTope && Number.isFinite(ctx.tfg)) {
+            const tt = [].concat(d.tfgTope).sort((a, b) => a.tfg - b.tfg).find((x) => ctx.tfg < x.tfg && fx.dailyMg > x.max);
+            if (tt) { tope = true; warns.push("⛔ " + d.gen + " con TFG < " + tt.tfg + ": máximo " + tt.max.toLocaleString("en-US") + " mg/día" + (tt.src ? " (" + tt.src + ")" : "")); }
+          }
+          if (d.tfgAviso && !tope && Number.isFinite(ctx.tfg) && ctx.tfg < d.tfgAviso.tfg && fx.dailyMg > d.tfgAviso.max) warns.push("⚠️ " + d.gen + ": " + d.tfgAviso.txt + ".");
         });
         if (aines > 1) warns.push("⚠️ Duplicidad terapéutica: hay más de un AINE en la receta.");
         return warns;
@@ -2887,6 +3201,7 @@
         $("rx-extra-nac").classList.toggle("hidden", activeProto !== "nac");
         $("rx-extra-piel").classList.toggle("hidden", activeProto !== "piel");
         $("rx-extra-dm2").classList.toggle("hidden", activeProto !== "dm2");
+        $("rx-extra-lipidos").classList.toggle("hidden", activeProto !== "lipidos");
         $("rx-output").textContent = data.guide;
         $("rx-alerts").innerHTML = data.blocked ? '<div class="alert danger">' + escapeHtml(data.guide) + "</div>" : "";
         const sumParts = [];
@@ -2914,7 +3229,7 @@
       }
 
       document.querySelectorAll("#rx-proto-grid .tile").forEach((t) => t.addEventListener("click", () => selectProtocol(t.dataset.proto)));
-      ["rx-peso", "rx-edad", "rx-tfg", "rx-alergia", "rx-embarazo", "rx-gastritis", "rx-hepato", "rx-nac-comorb", "rx-piel-pur", "rx-dm2-yatoma", "rx-dm2-ins", "rx-dm2-ui", "rx-dm2-tipo"].forEach((id) => {
+      ["rx-peso", "rx-edad", "rx-tfg", "rx-alergia", "rx-embarazo", "rx-gastritis", "rx-hepato", "rx-nac-comorb", "rx-piel-pur", "rx-dm2-yatoma", "rx-dm2-ins", "rx-dm2-ui", "rx-dm2-tipo", "rx-lip-int", "rx-lip-est", "rx-lip-eze"].forEach((id) => {
         $(id).addEventListener("input", renderProtocol); $(id).addEventListener("change", renderProtocol);
       });
       document.querySelectorAll(".rx-redflag").forEach((e) => e.addEventListener("change", renderProtocol));
@@ -2929,7 +3244,7 @@
       $("rx-receta-add").innerHTML = '<option value="">Agregar medicamento...</option>' + Object.entries(MG_DRUGS).map(([k, d]) => '<option value="' + k + '">' + escapeHtml(d.gen + " — " + d.pres + (d.controlado ? " [Controlado]" : "")) + "</option>").join("");
       $("rx-receta-add").addEventListener("change", () => {
         const k = $("rx-receta-add").value; if (!k) return;
-        rxState.items.push(MG_DRUGS[k].ui ? { key: k, cant: 10, freq: 24, dias: 30, nota: "" } : { key: k, cant: 1, freq: 8, dias: 5, nota: "" });
+        rxState.items.push(MG_DRUGS[k].ui ? { key: k, cant: 10, freq: 24, dias: 30, nota: "" } : MG_DRUGS[k].crono ? { key: k, cant: 1, freq: 24, dias: 30, nota: "" } : { key: k, cant: 1, freq: 8, dias: 5, nota: "" });
         rxState.edited = true; $("rx-receta-add").value = ""; renderReceta();
       });
       $("rx-receta-items").addEventListener("input", (e) => {
@@ -3027,9 +3342,9 @@
           const tot = d.ui ? fx.envases : Math.ceil(cant * tpd * Number(it.dias || 1));
           const uni = cant === 1 ? d.uni : d.uni + "s";
           return {
-            origenKey: it.key, catId: it.key === "paracetamol_ped" ? "" : it.key, gen: d.gen, pres: d.pres, via: d.via,
-            dosis: d.ui ? cant + " UI" : cant + " " + uni + (d.mg ? " (" + (d.mg * cant) + " mg)" : ""),
-            mgToma: d.mg ? fin0(d.mg * cant) : 0, freqH: fin0(it.freq), dias: fin0(it.dias), cant: fin0(tot),
+            origenKey: it.key, catId: it.key === "paracetamol_ped" ? "" : it.key, gen: d.gen, pres: rxPresTxt(it, d), via: d.via,
+            dosis: d.ui ? cant + " UI" : cant + " " + uni + (rxMgTab(it, d) ? " (" + (rxMgTab(it, d) * cant) + " mg)" : ""),
+            mgToma: rxMgTab(it, d) ? fin0(rxMgTab(it, d) * cant) : 0, freqH: fin0(it.freq), dias: fin0(it.dias), cant: fin0(tot),
             unidad: tot === 1 ? d.uni : d.uni + "s", ind: String(it.nota || ""), sig: fx.line + " " + fx.total,
             grupoOrigen: d.controlado ? String(d.controlado).replace(/^Grupo\s+/, "") : ""
           };
@@ -4914,6 +5229,8 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         { lbl: "Wells TVP / TEP", tag: "Consulta", fn: () => { switchTab("tab-calc"); switchCalcPanel("wells"); } },
         { lbl: "Presión Arterial y PAM", tag: "Consulta", fn: () => { switchTab("tab-calc"); switchCalcPanel("hta"); } },
         { lbl: "DM2 · Diabetes tipo 2 (metas, metformina, insulina basal)", tag: "Crónicos", fn: () => { switchTab("tab-calc"); switchCalcPanel("dm2"); } },
+        { lbl: "Lípidos · riesgo ASCVD (PREVENT) y metas de LDL (ACC/AHA 2026)", tag: "Crónicos", fn: () => { switchTab("tab-calc"); switchCalcPanel("lipidos"); } },
+        { lbl: "Estatinas · indicación e intensidad (ACC/AHA 2026)", tag: "Crónicos", fn: () => { switchTab("tab-calc"); switchCalcPanel("lipidos"); } },
         { lbl: "NEWS2 (Deterioro Clínico)", tag: "Urgencias", fn: () => { switchTab("tab-urg"); switchCalcPanel("news2"); } },
         { lbl: "qSOFA / SIRS (Sepsis)", tag: "Urgencias", fn: () => { switchTab("tab-urg"); switchCalcPanel("sepsis"); } },
         { lbl: "CURB-65 (Neumonía NAC)", tag: "Urgencias", fn: () => { switchTab("tab-urg"); switchCalcPanel("curb"); } },
@@ -4958,7 +5275,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 74 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 88 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -5082,7 +5399,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 74 Pruebas Determinísticas Reales
+      // 88 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -5674,7 +5991,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             const e = Array.from(document.querySelectorAll("#cron-subnav .tile[data-calc]")).map((x) => x.dataset.calc);
             return a.items.length === 1 && a.items[0].key === "metformina" && a.items[0].cant === 1 && b.items.length === 2 && b.items[1].key === "insulina_glargina" && b.items[1].cant === 10 &&
               c.items[0].key === "metformina" && /1 tableta al día/.test(c.guide) && d.items.length === 1 && d.items[0].key === "insulina_nph" && /suspender/.test(d.guide) &&
-              e.length === 1 && e[0] === "dm2" && !!$("calc-dm2") && JUMP_ITEMS.some((x) => /DM2/.test(x.lbl));
+              e.length === 2 && e[0] === "dm2" && e[1] === "lipidos" && !!$("calc-dm2") && JUMP_ITEMS.some((x) => /DM2/.test(x.lbl));
           }],
           ["v1.6 DM2 (fix1): metformina TFG 30–44 solo con «Ya toma», sin TFG no hay metformina, ayuno < 70 baja, basal en pluma con cebado, 75 kg → 7–15 U y aviso de frecuencia de insulina", () => {
             const base = { edad: 55, peso: 75, tfg: 40, redflags: 0 };
@@ -5688,6 +6005,126 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
               nt.items.every((x) => x.key !== "metformina") && /Capture la TFG para indicar metformina/.test(nt.guide) &&
               t.accion === "bajar" && t.nuevaMin === 16 && /hipoglucemia nivel 1/.test(t.txt) && t2.delta === 0 && /vigilar/.test(t2.txt) &&
               p.envases === 2 && p.totUI === 360 && i.uKgMin === 7 && i.uKgMax === 15 && w.length === 1 && w[0].startsWith("⚠️");
+          }],
+          ["v1.6.1 Lípidos: PREVENT-ASCVD 10 años (casos del documento ±0.1: 9.195 / 10.194 / 2.102 / 10.594 con estatina; extras 14.205 / 5.568 / 16.273), fuera de 30–79 años no calcula y la PCE ya no existe", () => {
+            const P = computePrevent, near = (v, x) => v !== null && Math.abs(v - x) <= 0.1;
+            return near(P("F", 50, 200, 45, 160, 90, true, true, false, false), 9.195) && near(P("M", 50, 200, 45, 160, 90, true, true, false, false), 10.194) &&
+              near(P("F", 45, 200, 60, 120, 95, false, true, false, false), 2.102) && near(P("M", 75, 240, 90, 130, 105, true, false, false, true), 10.594) &&
+              near(P("M", 66, 188, 52, 148, 67, false, true, true, true), 14.205) && near(P("M", 60, 210, 45, 140, 80, false, false, false, false), 5.568) &&
+              near(P("F", 70, 220, 50, 150, 45, true, false, true, false), 16.273) &&
+              P("F", 29, 200, 45, 120, 90, false, false, false, false) === null && P("F", 80, 200, 45, 120, 90, false, false, false, false) === null &&
+              P("", 50, 200, 45, 120, 90, false, false, false, false) === null && P("F", 50, 200, 45, 120, NaN, false, false, false, false) === null &&
+              typeof computePCE === "undefined" && !$("lip-raza") && !!$("lip-tfg") && !!$("btn-lip-tfg") && !!$("lip-est") && /población de EUA/.test(PREVENT_AVISO) && /POR PRECISAR/.test(PREVENT_AVISO);
+          }],
+          ["v1.6.1 Lípidos: cortes PREVENT 2026 (< 3 bajo, 3–< 5 limítrofe, 5–< 10 intermedio, ≥ 10 alto)", () => {
+            const c = preventCategoria;
+            return c(2.9) === "bajo" && c(3) === "limítrofe" && c(4.9) === "limítrofe" && c(5) === "intermedio" && c(9.9) === "intermedio" && c(10) === "alto" && c(25) === "alto";
+          }],
+          ["v1.6.1 Lípidos: indicación ACC/AHA 2026 (ECV alta y > 75 a individualizar; LDL 190 máxima tolerada; DM/ERC 40–75 ≥ moderada; PREVENT 10 % alta, 7 % moderada, 4 % limítrofe sin estatina por defecto, 2 % estilo; > 75 a 2.5 años)", () => {
+            const n = (o) => lipIndicacion(o).nivel, t = (o) => lipIndicacion(o).txt;
+            return n({ ecv: true, ldl: 100, edad: 60 }) === "alta" && n({ ecv: true, ldl: 100, edad: 80 }) === "individualizar" && /moderada o alta, individualizar/.test(t({ ecv: true, edad: 80 })) &&
+              n({ ldl: 190, edad: 50 }) === "alta" && /máxima tolerada/.test(t({ ldl: 190, edad: 50 })) &&
+              n({ dm: true, edad: 50, ldl: 120 }) === "moderada" && n({ dm: true, dmPot: true, edad: 50, ldl: 120 }) === "alta" && n({ edad: 60, ldl: 120, tfg: 50 }) === "moderada" &&
+              n({ edad: 55, ldl: 130, riesgo: 12 }) === "alta" && n({ edad: 55, ldl: 130, riesgo: 7 }) === "moderada" && n({ edad: 55, ldl: 130, riesgo: 4 }) === "considerar" && /por defecto, sin estatina/.test(t({ edad: 55, ldl: 130, riesgo: 4 })) &&
+              n({ edad: 55, ldl: 130, riesgo: 2 }) === "estilo" && n({ edad: 55, ldl: 130 }) === "falta" && n({ edad: 55, ldl: 60, riesgo: 10 }) === "individualizar" &&
+              n({ edad: 80, ldl: 130 }) === "individualizar" && /esperanza de vida es ≥ 2\.5 años \(2b\)/.test(t({ edad: 80, ldl: 130 })) && n({ dm: true, edad: 35, ldl: 130, riesgo: 4 }) === "considerar";
+          }],
+          ["v1.6.1 Lípidos: metas ACC/AHA 2026 por categoría (limítrofe/intermedio/DM 40–75 < 100; alto/CAC 100–999/ECV < 70; muy alto/CAC ≥ 1000 < 55), no-HDL = LDL + 30 y ezetimiba si no llega", () => {
+            const m = lipMeta2026;
+            const a = m({ cat: "limítrofe", ldl: 120 }), b = m({ cat: "intermedio", ldl: 90 }), c = m({ cat: "alto", ldl: 100 }), d = m({ dm: true, edad: 60, ldl: 110 });
+            return a.meta === 100 && a.noHdl === 130 && a.enMeta === false && a.redPct === 16.7 && a.ezetimiba === true && a.redMinPct === null && b.meta === 100 && b.enMeta === true && b.ezetimiba === false &&
+              c.meta === 70 && c.noHdl === 100 && c.redMinPct === 50 && d.meta === 100 && m({ dm: true, dmPot: true, edad: 60 }).meta === 70 &&
+              m({ ecv: true, ldl: 90 }).meta === 70 && m({ ecv: true, muyAlto: true, ldl: 90 }).meta === 55 && m({ ecv: true, muyAlto: true }).noHdl === 85 &&
+              m({ cat: "intermedio", cac: "1000" }).meta === 55 && m({ cat: "intermedio", cac: "100-999" }).meta === 70 && m({ cat: "bajo" }) === null && m({}) === null;
+          }],
+          ["v1.6.1 Lípidos: referencia ESC/EAS 2019 (55 / 70 / 100 / 116) con % de reducción y texto de la nota solo con números", () => {
+            const a = lipMetaEsc("muy_alto", 110), b = lipMetaEsc("alto", 140), c = lipMetaEsc("moderado", 130), d = lipMetaEsc("bajo", 100), e = lipMetaEsc("muy_alto", 50);
+            const t = lipResumen({ edad: 55, ct: 213, hdl: 50, ldl: 130, tas: 120, riesgo: 5.3, meta: 70 });
+            return a.meta === 55 && a.redPct === 50 && a.redMinPct === 50 && a.enMeta === false && b.meta === 70 && b.redPct === 50 && c.meta === 100 && c.redPct === 23.1 &&
+              d.meta === 116 && d.enMeta === true && d.redPct === 0 && e.enMeta === true && lipMetaEsc("", 100) === null && lipMetaEsc("alto", NaN).redPct === null &&
+              /edad 55 a, CT 213, HDL 50, LDL 130, TAS 120, riesgo ASCVD a 10 años 5.3 %, meta de LDL &lt; 70/.test(t) && !/paciente|nombre|CURP|NSS|expediente/i.test(t);
+          }],
+          ["v1.6.1 Lípidos: rosuvastatina 40 mg con TFG 50 da ⛔ (tope 20) y 20 mg no; con TFG 25 el tope es 10; atorvastatina 80 mg sin ⛔ y 120 mg con ⛔; ezetimiba máximo 10 mg", () => {
+            const w = (key, cant, tfg, mgTab) => validateReceta([{ key, cant, freq: 24, dias: 30, nota: "", mgTab }], { tfg });
+            const r40 = w("rosuvastatina", 2, 50, 20), r20 = w("rosuvastatina", 1, 50, 20), s20 = w("rosuvastatina", 1, 25, 20), s10 = w("rosuvastatina", 1, 25, 10), a80 = w("atorvastatina", 2, 90, 40), a120 = w("atorvastatina", 3, 90, 40);
+            const tt = MG_DRUGS.rosuvastatina.tfgTope;
+            return Array.isArray(tt) && tt.length === 2 && tt[0].tfg === 30 && tt[0].max === 10 && tt[1].tfg === 60 && tt[1].max === 20 && MG_DRUGS.metformina.tfgTope.tfg === 45 &&
+              MG_DRUGS.atorvastatina.max === 80 && MG_DRUGS.rosuvastatina.max === 40 && MG_DRUGS.ezetimiba.max === 10 &&
+              r40.some((x) => x.startsWith("⛔") && /TFG < 60: máximo 20 mg\/día/.test(x)) && !r20.some((x) => x.startsWith("⛔")) &&
+              s20.some((x) => x.startsWith("⛔") && /TFG < 30: máximo 10 mg\/día/.test(x)) && !s10.some((x) => x.startsWith("⛔")) && w("rosuvastatina", 2, 90, 20).length === 0 &&
+              a80.length === 0 && a120.some((x) => x.startsWith("⛔") && /excede el máximo/.test(x)) && w("ezetimiba", 2, 90, 10).some((x) => x.startsWith("⛔")) && w("ezetimiba", 1, 90, 10).length === 0 &&
+              validateReceta([{ key: "atorvastatina", cant: 1, freq: 24, dias: 30, nota: "" }], { tfg: 90, embarazo: true }).some((x) => /EMBARAZO/.test(x)) &&
+              formatRxItem({ key: "atorvastatina", cant: 1, freq: 24, dias: 30, nota: "", mgTab: 40 }).line.indexOf("(40 mg)") > 0 && /tabletas de 40 mg/.test(formatRxItem({ key: "atorvastatina", cant: 1, freq: 24, dias: 30, nota: "", mgTab: 40 }).title);
+          }],
+          ["v1.6.1 Lípidos: protocolo de Recetas «lipidos» (riesgo alto = atorvastatina 40 mg c/24 h por 30 días; rosuvastatina; ezetimiba solo si se marca; TFG < 30) y borrador al Recetario (catId = clave MG; en el Recetario entra como medicamento libre)", () => {
+            const base = { edad: 55, peso: 80, tfg: 90, redflags: 0 };
+            const a = buildProtocolData("lipidos", Object.assign({}, base, { lipInt: "alta", lipEst: "atorvastatina", lipEze: false }));
+            const b = buildProtocolData("lipidos", Object.assign({}, base, { lipInt: "moderada", lipEst: "rosuvastatina", lipEze: true }));
+            const r = buildProtocolData("lipidos", Object.assign({}, base, { tfg: 25, lipInt: "alta", lipEst: "rosuvastatina" }));
+            const m = buildProtocolData("lipidos", Object.assign({}, base, { tfg: 25, lipInt: "moderada", lipEst: "rosuvastatina" }));
+            const z = buildProtocolData("lipidos", base);
+            const bor = raBuildBorrador({ ficha: null, items: b.items, ctx: { tfg: 90, edad: 55, peso: 80, alergiaBL: false, embarazo: false, hepato: false }, proto: "lipidos", blocked: false });
+            return a.items.length === 1 && a.items[0].key === "atorvastatina" && a.items[0].mgTab === 40 && a.items[0].freq === 24 && a.items[0].dias === 30 && /40 mg c\/24 h/.test(a.guide) && validateReceta(a.items, { tfg: 90 }).length === 0 &&
+              b.items.length === 2 && b.items[0].key === "rosuvastatina" && b.items[0].mgTab === 10 && b.items[1].key === "ezetimiba" && a.items.every((x) => x.key !== "ezetimiba") &&
+              r.items.length === 1 && r.items[0].key === "atorvastatina" && m.items[0].key === "rosuvastatina" && m.items[0].mgTab === 5 && /POR PRECISAR cotejo/.test(m.guide) &&
+              z.items.length === 0 && /embarazo\/lactancia y hepatopatía activa/.test(a.guide) && /4–12 semanas/.test(a.guide) &&
+              !!bor && bor.items[0].catId === "rosuvastatina" && bor.items[1].catId === "ezetimiba" && bor.items[0].mgToma === 10 && bor.items[0].pres === "tabletas de 10 mg" && bor.items[0].cant === 30;
+          }],
+          ["v1.6.1 Lípidos: TFG 25 con intensidad alta cambia a atorvastatina 20 mg con el aviso de KDIGO 2013; TFG 45 deja rosuvastatina 20 mg sin ⛔; TFG 90 sigue en 40 mg; indicaciones con anticoncepción", () => {
+            const base = { edad: 55, peso: 80, tfg: 90, redflags: 0 };
+            const a = buildProtocolData("lipidos", Object.assign({}, base, { tfg: 25, lipInt: "alta", lipEst: "atorvastatina" }));
+            const b = buildProtocolData("lipidos", Object.assign({}, base, { tfg: 25, lipInt: "alta", lipEst: "rosuvastatina" }));
+            const c = buildProtocolData("lipidos", Object.assign({}, base, { tfg: 45, lipInt: "alta", lipEst: "rosuvastatina" }));
+            const d = buildProtocolData("lipidos", Object.assign({}, base, { lipInt: "alta", lipEst: "atorvastatina" }));
+            return a.items[0].key === "atorvastatina" && a.items[0].mgTab === 20 && b.items[0].key === "atorvastatina" && b.items[0].mgTab === 20 && /KDIGO 2013 sugiere atorvastatina 20 mg: decisión del médico \(POR PRECISAR\)/.test(a.guide) &&
+              validateReceta(a.items, { tfg: 25 }).length === 0 && c.items[0].key === "rosuvastatina" && c.items[0].mgTab === 20 && !validateReceta(c.items, { tfg: 45 }).some((x) => x.startsWith("⛔")) &&
+              d.items[0].mgTab === 40 && !/KDIGO 2013 sugiere/.test(d.guide) && /Si puede embarazarse, usar método anticonceptivo\./.test(d.indic);
+          }],
+          ["v1.6.1 Lípidos: casilla «En diálisis» (calculadora y Recetas) con el aviso «No iniciar estatina en diálisis (KDIGO 2013); si ya la toma, continuar»", () => {
+            const base = { edad: 60, peso: 80, tfg: 10, redflags: 0, lipInt: "moderada", lipEst: "atorvastatina" };
+            const a = buildProtocolData("lipidos", Object.assign({}, base, { lipDial: true })), b = buildProtocolData("lipidos", base);
+            return /No iniciar estatina en diálisis \(KDIGO 2013\); si ya la toma, continuar/.test(a.guide) && !/en diálisis/.test(b.guide) && LIP_DIALISIS.indexOf("No iniciar estatina en diálisis (KDIGO 2013)") === 0 &&
+              !!$("lip-dial") && !!$("rx-lip-dial") && getRxCtx().lipDial === false;
+          }],
+          ["v1.6.1 Lípidos: avisos de rango sin recortar el valor (CT fuera de 130–320, HDL de 20–100, TAS de 90–180, TFG de 15–140)", () => {
+            const r = lipAvisosRango;
+            return r({ ct: 129, hdl: 50, tas: 120, tfg: 90 }).length === 1 && r({ ct: 321, hdl: 50, tas: 120, tfg: 90 }).length === 1 && r({ ct: 200, hdl: 19, tas: 120, tfg: 90 }).length === 1 && r({ ct: 200, hdl: 101, tas: 120, tfg: 90 }).length === 1 &&
+              r({ ct: 200, hdl: 50, tas: 89, tfg: 90 }).length === 1 && r({ ct: 200, hdl: 50, tas: 181, tfg: 90 }).length === 1 && r({ ct: 200, hdl: 50, tas: 120, tfg: 14 }).length === 1 && r({ ct: 200, hdl: 50, tas: 120, tfg: 141 }).length === 1 &&
+              r({ ct: 130, hdl: 20, tas: 90, tfg: 15 }).length === 0 && r({ ct: 320, hdl: 100, tas: 180, tfg: 140 }).length === 0 && r({ ct: NaN, hdl: NaN, tas: NaN, tfg: NaN }).length === 0 &&
+              /TAS 181 mmHg fuera de 90–180/.test(r({ tas: 181 })[0]) && computePrevent("M", 60, 340, 45, 120, 80, false, false, false, false) === null;
+          }],
+          ["v1.6.1 Lípidos: PREVENT no calcula con CT, HDL, TAS o TFG fuera de 130–320, 20–100, 90–180 y 15–140 (sí en los límites); nota POR PRECISAR de HFHe y de ECV > 75 años", () => {
+            const f = (ct, hdl, tas, tfg) => computePrevent("M", 60, ct, hdl, tas, tfg, false, false, false, false);
+            return f(129, 45, 120, 80) === null && f(321, 45, 120, 80) === null && f(200, 19, 120, 80) === null && f(200, 101, 120, 80) === null && f(200, 45, 89, 80) === null &&
+              f(200, 45, 181, 80) === null && f(200, 45, 120, 14) === null && f(200, 45, 120, 141) === null && f(130, 45, 120, 80) !== null && f(320, 45, 180, 140) !== null && f(200, 100, 90, 15) !== null && f(200, 20, 120, 80) !== null &&
+              preventFueraDeRango(340, 45, 120, 80) === "fuera del rango validado de PREVENT" && preventFueraDeRango(200, 45, 120, 80) === "" &&
+              /HFHe/.test(LIP_HFHE) && /POR PRECISAR/.test(LIP_HFHE) && /individualizar \(POR PRECISAR en la guía 2026\)/.test(lipIndicacion({ ecv: true, edad: 80 }).txt);
+          }],
+          ["v1.6.1 Lípidos: metas con ECV y TFG < 60 (< 55), LDL ≥ 190 con DM, tabaquismo o CAC > 0 (< 70) y sin ellos (< 100), CAC 1–99 y < p75 (< 100) o ≥ p75 (< 70)", () => {
+            const m = lipMeta2026, o = (v) => { const e = document.querySelector('#lip-cac option[value="' + v + '"]'); return e ? e.textContent : ""; };
+            return m({ ecv: true, ldl: 100, tfg: 59 }).meta === 55 && m({ ecv: true, ldl: 100, tfg: 60 }).meta === 70 && m({ ecv: true, ldl: 100 }).meta === 70 && m({ ecv: true, ldl: 100, tfg: NaN }).meta === 70 &&
+              m({ ldl: 190, dm: true, edad: 30 }).meta === 70 && m({ ldl: 200, fuma: true }).meta === 70 && m({ ldl: 200, cac: "1-99" }).meta === 70 && m({ ldl: 200, cac: "100-999" }).meta === 70 &&
+              m({ ldl: 200 }).meta === 100 && m({ ldl: 200, cac: "0" }).meta === 100 && m({ ldl: 189 }) === null &&
+              m({ cat: "intermedio", cac: "1-99" }).meta === 100 && m({ cat: "intermedio", cac: "1-99-p75" }).meta === 70 && m({ cat: "intermedio", cac: "1-99-p75" }).noHdl === 100 &&
+              o("1-99") === "1–99 y < p75" && o("1-99-p75") === "1–99 y ≥ p75";
+          }],
+          ["v1.6.1 Lípidos: renal conservador (rosuvastatina > 20 mg y TFG < 60 ⛔ ficha técnica UE; > 10 mg ⚠️ KDIGO; atorvastatina > 20 mg y TFG < 30 ⚠️) y diálisis sin estatina automática", () => {
+            const w = (key, cant, tfg, mgTab) => validateReceta([{ key, cant, freq: 24, dias: 30, nota: "", mgTab }], { tfg });
+            const r40 = w("rosuvastatina", 2, 50, 20), r20 = w("rosuvastatina", 1, 50, 20), r10 = w("rosuvastatina", 1, 50, 10), r20s = w("rosuvastatina", 1, 25, 20), a40 = w("atorvastatina", 1, 25, 40), a20 = w("atorvastatina", 1, 25, 20), a40n = w("atorvastatina", 1, 60, 40);
+            const base = { edad: 60, peso: 80, tfg: 10, redflags: 0, lipInt: "moderada", lipEst: "atorvastatina" };
+            const d = buildProtocolData("lipidos", Object.assign({}, base, { lipDial: true })), e = buildProtocolData("lipidos", Object.assign({}, base, { lipDial: true, lipEze: true }));
+            const i1 = lipIndicacion({ edad: 60, ldl: 120, tfg: 20, dial: true }), i2 = lipIndicacion({ edad: 60, ldl: 120, tfg: 20 });
+            return r40.some((x) => x.startsWith("⛔") && /\(ficha técnica UE\)/.test(x)) && !r40.some((x) => x.startsWith("⚠️")) &&
+              !r20.some((x) => x.startsWith("⛔")) && r20.some((x) => x.startsWith("⚠️") && /KDIGO 2013 sugiere máximo 10 mg con TFG < 60/.test(x)) && r10.length === 0 &&
+              r20s.some((x) => x.startsWith("⛔")) &&
+              a40.some((x) => x.startsWith("⚠️") && /KDIGO 2013 sugiere 20 mg en ERC G3a–G5; ACC\/AHA 2026 pide alta intensidad con ECV: decisión del médico/.test(x)) && !a40.some((x) => x.startsWith("⛔")) && a20.length === 0 && a40n.length === 0 &&
+              d.items.length === 0 && /No iniciar estatina en diálisis \(KDIGO 2013\); si ya la toma, continuar y agregarla a mano/.test(d.guide) && !/Estatina de intensidad/.test(d.guide) &&
+              e.items.length === 1 && e.items[0].key === "ezetimiba" && i2.nivel === "moderada" && i1.nivel !== "moderada" && i1.txt === LIP_DIALISIS;
+          }],
+          ["v1.6.1 Lípidos: tile en Crónicos, panel #calc-lipidos, tile de Recetas y accesos «Lípidos» y «Estatinas» en el buscador", () => {
+            const e = Array.from(document.querySelectorAll("#cron-subnav .tile[data-calc]")).map((x) => x.dataset.calc);
+            return e.indexOf("lipidos") >= 0 && !!$("calc-lipidos") && !!document.querySelector('#rx-proto-grid .tile[data-proto="lipidos"]') && !!$("rx-extra-lipidos") &&
+              JUMP_ITEMS.some((x) => /Lípidos/.test(x.lbl)) && JUMP_ITEMS.some((x) => /Estatinas/.test(x.lbl));
           }]
         ];
         let ok = 0; const fails = [];
@@ -5722,7 +6159,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       hcPurgar();
       loadHistory();
       loadRol();
-      calcRenal(); calcAntro(); calcChad(); calcHasbled(); calcCentor(); calcFindrisc(); calcWells(); calcHta(); calcDm2();
+      calcRenal(); calcAntro(); calcChad(); calcHasbled(); calcCentor(); calcFindrisc(); calcWells(); calcHta(); calcDm2(); calcLip();
       calcNews2(); calcSepsis(); calcCurb(); calcHeart(); calcGcs(); calcEvc(); calcCrisis(); calcHidra();
       renderProtocol();
       const fInit = getActiveFicha();
