@@ -1,4 +1,4 @@
-# Catálogo del Recetario · Fase 0 (402 genéricos, pendiente de aprobación médica)
+# Catálogo del Recetario · Fase 0 (403 genéricos, pendiente de aprobación médica)
 
 Catálogo de medicamentos genéricos (DCI / CNIS México) en 5 capítulos para consulta de **alertas clínicas y cumplimiento regulatorio** en `apps/receta/` (v1.2: clasificación regulatoria corregida conforme a la LGS).
 
@@ -21,8 +21,8 @@ Catálogo de medicamentos genéricos (DCI / CNIS México) en 5 capítulos para c
 | 02 | `02-cardio-metabolico-hema.md` | 85 | Antihipertensivos (IECA, ARA-II, BCC, BB, diuréticos, alfa-agonistas), antiarrítmicos, antianginosos, hipolipemiantes, antidiabéticos orales e insulinas, tiroides, anticoagulantes, antiagregantes y hematínicos |
 | 03 | `03-gastro-respiratorio-alergia.md` | 75 | IBP, anti-H2, antiácidos, antieméticos, procinéticos, antiespasmódicos, antidiarreicos/VSO, laxantes, broncodilatadores, corticoides inhalados y sistémicos, mucolíticos/antitusígenos y antihistamínicos |
 | 04 | `04-neuro-psiq-uro-gineco.md` | 80 | Anticonvulsivantes, antiparkinsonianos, antimigrañosos, antivertiginosos, antidepresivos, benzodiacepinas, antipsicóticos, litio, urología/HPB, anticonceptivos y gineco-obstetricia |
-| 05 | `05-derma-oftalmo-orl-otros.md` | 76 | Dermatología tópica, oftalmología, ORL ótico/nasal, anestésicos locales, reumatología/inmunomoduladores, vitaminas, electrolitos, metabolismo óseo y antídotos |
-| **Total** | **5 capítulos** | **402** | Incluye los 38 genéricos base presentes en MG, TyO y Anest |
+| 05 | `05-derma-oftalmo-orl-otros.md` | 77 | Dermatología tópica, oftalmología, ORL ótico/nasal, anestésicos locales, reumatología/inmunomoduladores, vitaminas, electrolitos, metabolismo óseo y antídotos |
+| **Total** | **5 capítulos** | **403** | Incluye los 38 genéricos base presentes en MG, TyO y Anest |
 
 ---
 

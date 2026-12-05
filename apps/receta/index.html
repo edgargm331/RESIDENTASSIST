@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.17 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.18 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -382,7 +382,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.17</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.18</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -476,7 +476,7 @@
         <div class="card">
           <div class="sec-head">
             <h2><svg class="ic gold"><use href="#i-unlock"/></svg> Sesión iniciada</h2>
-            <span class="badge ok" id="vault-cat-badge">402 genéricos listos</span>
+            <span class="badge ok" id="vault-cat-badge">403 genéricos listos</span>
           </div>
           <div class="kpi-row">
             <div class="kpi"><div class="v tabular" id="kpi-px">0</div><div class="l">Pacientes</div></div>
@@ -649,8 +649,8 @@
 
         <div class="card">
           <div class="sec-head">
-            <h3><svg class="ic gold"><use href="#i-plus"/></svg> Catálogo (402 genéricos, sin dosis sugeridas)</h3>
-            <span class="badge" id="rx-cat-count">402</span>
+            <h3><svg class="ic gold"><use href="#i-plus"/></svg> Catálogo (403 genéricos, sin dosis sugeridas)</h3>
+            <span class="badge" id="rx-cat-count">403</span>
           </div>
           <div class="grid-2">
             <input type="text" id="rx-cat-q" placeholder="Buscar fármaco o padecimiento (ej. amoxicilina, faringitis)..." />
@@ -846,8 +846,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (95 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (95)</button>
+          <h3>Autodiagnóstico determinístico (96 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (96)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1145,7 +1145,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.17";
+      const VERSION = "1.18";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -5337,7 +5337,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 95 Pruebas determinísticas */
+      /* --------------------------------------------------- 96 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -5350,7 +5350,7 @@
           catch (e) { res.push({ name: name + " (" + e.message + ")", pass: false }); }
         };
 
-        t("01. Catálogo local con 402 genéricos en 5 capítulos", () => CATALOG.length === 402 && new Set(CATALOG.map((c) => c.cap)).size === 5);
+        t("01. Catálogo local con 403 genéricos en 5 capítulos", () => CATALOG.length === 403 && new Set(CATALOG.map((c) => c.cap)).size === 5);
         t("02. Sin dosis sugeridas en catálogo y presencia de campos obligatorios", () => CATALOG.every((c) => c.id && c.gen && c.pres && c.frac && !/\bcada\s+\d+\s*h/i.test(c.pres)));
         t("03. Núcleo RACore 1.1 cargado y API disponible", () => !!RAC && /^1\.1\./.test(RAC.version) && typeof RAC.pii.prepareForAi === "function");
         t("04. jsPDF cargado localmente sin CDN", () => !!(window.jspdf && window.jspdf.jsPDF));
@@ -5423,7 +5423,7 @@
           try {
             RAC = null;
             let threw = false; try { requireCore(); } catch (_) { threw = true; }
-            return threw && CATALOG.length === 402;
+            return threw && CATALOG.length === 403;
           } finally { RAC = sv; }
         });
 
@@ -6352,10 +6352,20 @@
             prep.listos.length === 1 && prep.listos[0].via === "catalogo" && !validateBorrador(mkBorr({ origen: { app: "uci" } })).ok && !validateBorrador(mkBorr({ origen: { app: "dermaX" } })).ok;
         });
 
+        t("96. Mometasona 0.1 % crema (v1.18): existe en el catálogo con id «mometasona», es tópica, fracción IV, con uso desde los 2 años anotado, y un borrador de Derma con catId «mometasona» se mapea por catálogo", () => {
+          const c = CATALOG.find((m) => m.id === "mometasona");
+          const it = Object.assign({}, mkBorr().items[0], { origenKey: "mometasona", catId: "mometasona", gen: "Furoato de mometasona", pres: "crema 0.1 %", via: "tópica", dosis: "capa fina c/24 h", mgToma: 0, freqH: 24, dias: 7, cant: 1, unidad: "tubo" });
+          const v = validateBorrador(mkBorr({ origen: { app: "derma", nombre: "Derma Assist", version: "1.0", protocolo: "" }, items: [it] }));
+          const prep = v.ok ? prepararImportacion(v.b) : null;
+          return !!c && c.vias === "tópica" && c.frac === "IV" && c.ab === false && /desde los 2 años/.test(c.notas) && /0\.1 %/.test(c.pres) &&
+            CATALOG.filter((m) => m.id === "mometasona").length === 1 && !!CATALOG.find((m) => m.id === "mometasona_topica") &&
+            !!prep && prep.listos.length >= 1 && prep.listos[0].via === "catalogo";
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
-          ? `<div class="alert ok"><strong>✅ ${passCount}/${res.length} pruebas aprobadas.</strong> Sesión cifrada, catálogo (402), alertas RIS y PDF íntegros.</div>`
+          ? `<div class="alert ok"><strong>✅ ${passCount}/${res.length} pruebas aprobadas.</strong> Sesión cifrada, catálogo (403), alertas RIS y PDF íntegros.</div>`
           : `<div class="alert danger"><strong>${passCount}/${res.length} aprobadas.</strong> Fallos: ${esc(fails.join(" ; "))}</div>`;
       }
       $("btn-run-selftest").addEventListener("click", runSelfTests);
