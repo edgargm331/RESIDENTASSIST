@@ -17,7 +17,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
-| mg | MG Assist | v1.6.3 | 91 | A (`APP_META`, `K()` / `KA()`) |
+| mg | MG Assist | v1.6.4 | 99 | A (`APP_META`, `K()` / `KA()`) |
 | gyo | GyO Assist | v1.9 | 53 | A |
 | mi | MI Assist | v1.9 | 55 | A |
 | pedi | Pedi Assist | v1.9 | 57 | A |
@@ -33,7 +33,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | receta | Recetario | v1.20 | 98 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |
 | anest | Anest Assist | v1.8 | 58 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
-| study | Resident Study | v0.1.1 | 39 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + piloto TyO 10 temas en borrador, `RACore` 1.1; sin IA) |
+| study | Resident Study | v0.2 | 42 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + esquema v1.1 + 8 especialidades troncales con 48 temas en borrador, `RACore` 1.1; sin IA) |
 | tyo | TyO Assist | v65 | 80 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**

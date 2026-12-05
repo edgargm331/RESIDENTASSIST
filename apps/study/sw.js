@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v0.1.1";
+const CACHE_NAME = "study-v0.2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -18,11 +18,56 @@ const CORE_ASSETS = [
   "./contenido/tyo/fracturas-expuestas.json",
   "./contenido/tyo/sindrome-compartimental.json",
   "./contenido/tyo/politrauma-control-danos.json",
+  "./contenido/tyo/luxacion-glenohumeral.json",
+  "./contenido/tyo/fracturas-pelvis.json",
+  "./contenido/tyo/fractura-diafisaria-femur.json",
+  "./contenido/tyo/fractura-meseta-tibial.json",
+  "./contenido/tyo/fractura-tobillo.json",
   "./contenido/tyo/lesion-lca.json",
   "./contenido/tyo/lumbalgia-hernia-discal.json",
+  "./contenido/tyo/trauma-raquimedular-cervical.json",
+  "./contenido/tyo/osteoartrosis-rodilla.json",
   "./contenido/tyo/artritis-septica-osteomielitis.json",
   "./contenido/tyo/displasia-cadera.json",
-  "./contenido/tyo/tumor-oseo.json"
+  "./contenido/tyo/tumor-oseo.json",
+  "./contenido/tyo/fractura-supracondilea.json",
+  "./contenido/tyo/epifisiolisis-femoral.json",
+  "./contenido/tyo/pie-equino-varo.json",
+  "./contenido/mi/temario.json",
+  "./contenido/mi/cetoacidosis-diabetica.json",
+  "./contenido/mi/sindrome-coronario-agudo.json",
+  "./contenido/mi/sepsis-choque-septico.json",
+  "./contenido/mi/lesion-renal-aguda.json",
+  "./contenido/cx/temario.json",
+  "./contenido/cx/apendicitis-aguda.json",
+  "./contenido/cx/colecistitis-aguda-litiasica.json",
+  "./contenido/cx/oclusion-intestinal.json",
+  "./contenido/cx/pancreatitis-aguda.json",
+  "./contenido/gyo/temario.json",
+  "./contenido/gyo/preeclampsia-eclampsia.json",
+  "./contenido/gyo/hemorragia-obstetrica-posparto.json",
+  "./contenido/gyo/embarazo-ectopico.json",
+  "./contenido/gyo/trabajo-parto-normal-partograma.json",
+  "./contenido/pedi/temario.json",
+  "./contenido/pedi/deshidratacion-plan-abc.json",
+  "./contenido/pedi/bronquiolitis-aguda.json",
+  "./contenido/pedi/crisis-convulsiva-febril-estatus.json",
+  "./contenido/pedi/fiebre-sin-foco-lactante.json",
+  "./contenido/urg/temario.json",
+  "./contenido/urg/manejo-via-aerea-urgencias.json",
+  "./contenido/urg/choque-hemorragico-atls.json",
+  "./contenido/urg/evento-vascular-cerebral-isquemico.json",
+  "./contenido/urg/anafilaxia-urgencias.json",
+  "./contenido/anest/temario.json",
+  "./contenido/anest/valoracion-preanestesica-asa-ayuno.json",
+  "./contenido/anest/via-aerea-dificil-anestesia.json",
+  "./contenido/anest/bloqueo-neuroaxial-espinal-epidural.json",
+  "./contenido/anest/toxicidad-anestesicos-locales-last.json",
+  "./contenido/mg/temario.json",
+  "./contenido/mg/hipertension-arterial-primer-contacto.json",
+  "./contenido/mg/diabetes-mellitus-tipo-2-control.json",
+  "./contenido/mg/infeccion-vias-urinarias-adulto.json",
+  "./contenido/mg/neumonia-adquirida-comunidad.json"
 ];
 
 self.addEventListener("install", (e) => {

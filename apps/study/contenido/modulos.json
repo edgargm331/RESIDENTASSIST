@@ -1,12 +1,20 @@
 {
   "esquema": 1,
   "modulos": [
-    { "id": "tyo", "nombre": "Traumatología y Ortopedia", "corto": "TyO", "estado": "live" },
-    { "id": "mi", "nombre": "Medicina Interna", "corto": "MI", "estado": "pronto" },
-    { "id": "pedi", "nombre": "Pediatría", "corto": "Pedi", "estado": "pronto" },
-    { "id": "gyo", "nombre": "Ginecología y Obstetricia", "corto": "GyO", "estado": "pronto" },
-    { "id": "cx", "nombre": "Cirugía General", "corto": "Cx", "estado": "pronto" },
-    { "id": "anest", "nombre": "Anestesiología", "corto": "Anest", "estado": "pronto" },
-    { "id": "urg", "nombre": "Urgencias Médico-Quirúrgicas", "corto": "Urg", "estado": "pronto" }
+    { "id": "tyo", "nombre": "Traumatología y Ortopedia", "corto": "TyO", "estado": "live", "nivel": 1, "app": "../tyo/" },
+    { "id": "mi", "nombre": "Medicina Interna", "corto": "MI", "estado": "live", "nivel": 1, "app": "../mi/" },
+    { "id": "cx", "nombre": "Cirugía General", "corto": "Cx", "estado": "live", "nivel": 1, "app": "../cx/" },
+    { "id": "gyo", "nombre": "Ginecología y Obstetricia", "corto": "GyO", "estado": "live", "nivel": 1, "app": "../gyo/" },
+    { "id": "pedi", "nombre": "Pediatría", "corto": "Pedi", "estado": "live", "nivel": 1, "app": "../pedi/" },
+    { "id": "urg", "nombre": "Urgencias Médico-Quirúrgicas", "corto": "Urg", "estado": "live", "nivel": 1, "app": "../urg/" },
+    { "id": "anest", "nombre": "Anestesiología", "corto": "Anest", "estado": "live", "nivel": 1, "app": "../anest/" },
+    { "id": "mg", "nombre": "Medicina General y Primer Contacto", "corto": "MG", "estado": "live", "nivel": 1, "app": "../mg/" },
+    { "id": "psiq", "nombre": "Psiquiatría", "corto": "Psiq", "estado": "pronto", "nivel": 2, "app": "../psiq/" },
+    { "id": "geri", "nombre": "Geriatría", "corto": "Geri", "estado": "pronto", "nivel": 2, "app": "../geri/" },
+    { "id": "uci", "nombre": "Medicina Crítica / UCI", "corto": "UCI", "estado": "pronto", "nivel": 2, "app": "../uci/" },
+    { "id": "oftalmo", "nombre": "Oftalmología", "corto": "Oftalmo", "estado": "pronto", "nivel": 2, "app": "../oftalmo/" },
+    { "id": "orl", "nombre": "Otorrinolaringología", "corto": "ORL", "estado": "pronto", "nivel": 2, "app": "../orl/" },
+    { "id": "derma", "nombre": "Dermatología", "corto": "Derma", "estado": "pronto", "nivel": 2, "app": "../derma/" },
+    { "id": "radio", "nombre": "Imagenología y Radiología", "corto": "Radio", "estado": "pronto", "nivel": 2, "app": "../radio/" }
   ]
 }

@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Resident Study v0.1.1 · Tema "Base44" (Núcleo Resident Assist)
+       Resident Study v0.2 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -210,6 +210,21 @@
     .opt-e { display: block; font-size: 13px; color: var(--text-2); margin-top: 6px; line-height: 1.45; }
     .score { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
     .node-text { font-size: 15.5px; line-height: 1.55; }
+    .tabla-wrap { overflow-x: auto; margin-top: 8px; -webkit-overflow-scrolling: touch; }
+    .tabla-rapida { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .tabla-rapida th, .tabla-rapida td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .tabla-rapida th { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--line-2); }
+    .tabla-rapida tr:last-child td { border-bottom: none; }
+    .assist-links { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .assist-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; }
+    .assist-link:hover { border-color: var(--gold); }
+    .mod-list { display: flex; flex-direction: column; gap: 8px; }
+    .mod-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 15px; background: var(--tint-1); border: 1px solid var(--line-2); color: var(--text); }
+    .mod-opt.on { border-color: var(--gold-line); background: var(--gold-soft); }
+    .mod-opt:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mod-opt-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .mod-opt-name { font-size: 14.5px; font-weight: 700; }
+    .mod-opt-sub { font-size: 12px; color: var(--muted); }
 
     /* ---------- Hoja modal y aviso ---------- */
     .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,0.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -266,7 +281,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.1.1</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.2</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad"><span id="mod-chip">TyO</span></button>
@@ -366,9 +381,9 @@
 
         <div class="card">
           <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-            <h4>Autodiagnóstico (39 pruebas)</h4>
+            <h4>Autodiagnóstico (42 pruebas)</h4>
             <p class="cfg-help">Revisa el motor, el repaso espaciado, el respaldo y que cada tema cumpla el esquema. No toca tu avance real.</p>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (39)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (42)</button>
             <div id="selftest-summary" class="alert hidden"></div>
             <div id="selftest-output"></div>
           </div>
@@ -376,13 +391,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v0.1.1</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v0.2</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v0.1.1 · Offline · Contenido en borrador</div>
+    <div class="app-foot">Resident Study v0.2 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -410,7 +425,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "0.1.1", cacheName: "study-v0.1.1", prefix: "ra_v1_study_", tests: 39, esquema: 1, nuevasPorDia: 10 };
+    const STUDY_CFG = { id: "study", version: "0.2", cacheName: "study-v0.2", prefix: "ra_v1_study_", tests: 42, esquema: 1, nuevasPorDia: 10 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -444,6 +459,8 @@
     function intervaloTxt(st, q, dia) { const n = sm2(st, q, dia).int; return n === 0 ? "hoy" : n === 1 ? "1 d" : n < 31 ? n + " d" : Math.round(n / 30) + " m"; }
 
     /* ================= Esquema del contenido ================= */
+    const SAFE_HREF_RE = /^(?:\.\.\/|\.\/)[a-z0-9_/?=&-]+$/i;
+    function hrefSeguro(h) { return typeof h === "string" && SAFE_HREF_RE.test(h); }
     function anioGuiaOk(a) { return (typeof a === "number" && /^\d{4}$/.test(String(a))) || a === "POR PRECISAR"; }
     function validarTema(t) {
       const e = [];
@@ -455,6 +472,18 @@
       if (!Array.isArray(t.guias) || !t.guias.length || t.guias.some((g) => !g || !g.nombre || !anioGuiaOk(g.anio))) e.push("guías sin nombre o año");
       const r = t.resumen || {};
       if (!r.intro || !Array.isArray(r.secciones) || !r.secciones.length || r.secciones.some((s) => !s.titulo || !Array.isArray(s.puntos) || !s.puntos.length)) e.push("resumen incompleto");
+      if (r.tabla_rapida != null) {
+        const tr = r.tabla_rapida;
+        if (!tr || typeof tr !== "object" || Array.isArray(tr) || !Array.isArray(tr.columnas) || tr.columnas.length < 2 || tr.columnas.some((col) => typeof col !== "string" || !col.trim()) || !Array.isArray(tr.filas) || !tr.filas.length || tr.filas.some((f) => !Array.isArray(f) || f.length !== tr.columnas.length || f.some((c) => typeof c !== "string"))) {
+          e.push("tabla_rapida inválida");
+        }
+      }
+      if (r.banderas_rojas != null) {
+        if (!Array.isArray(r.banderas_rojas) || !r.banderas_rojas.length || r.banderas_rojas.some((b) => typeof b !== "string" || !b.trim())) e.push("banderas_rojas inválidas");
+      }
+      if (t.enlaces_assist != null) {
+        if (!Array.isArray(t.enlaces_assist) || t.enlaces_assist.some((el) => !el || typeof el.etiqueta !== "string" || !el.etiqueta.trim() || !hrefSeguro(el.href))) e.push("enlaces_assist inválido o inseguro");
+      }
       const ids = new Set();
       const dup = (id) => { if (!id || ids.has(id)) { e.push("id repetido o vacío: " + id); } ids.add(id); };
       if (!Array.isArray(t.tarjetas) || t.tarjetas.length < 12) e.push("menos de 12 tarjetas");
@@ -475,7 +504,11 @@
           if (!n.texto) e.push("nodo sin texto " + k);
           if (n.fin) { fines++; return; }
           if (!Array.isArray(n.opciones) || n.opciones.length < 2 || n.opciones.length > 3) e.push("nodo con 2–3 opciones requerido " + k);
-          (n.opciones || []).forEach((o) => { if (!nodos[o.ir]) e.push("ir roto " + k + "→" + o.ir); if (!o.t || !o.fb) e.push("opción de caso incompleta " + k); });
+          (n.opciones || []).forEach((o) => {
+            if (!nodos[o.ir]) e.push("ir roto " + k + "→" + o.ir);
+            if (!o.t || !o.fb) e.push("opción de caso incompleta " + k);
+            if ("error_critico" in o && o.error_critico !== undefined && typeof o.error_critico !== "boolean") e.push("error_critico inválido " + k);
+          });
         });
         if (!fines) e.push("caso sin final");
       }
@@ -681,8 +714,14 @@
       const r = t.resumen, p = prog(S.tema);
       let h = '<div class="card"><p class="intro">' + rich(r.intro) + "</p></div>";
       h += r.secciones.map((s) => '<div class="card sum-sec"><h4>' + esc(s.titulo) + "</h4><ul>" + s.puntos.map((x) => "<li>" + rich(x) + "</li>").join("") + "</ul></div>").join("");
+      if (r.tabla_rapida && Array.isArray(r.tabla_rapida.columnas) && Array.isArray(r.tabla_rapida.filas)) {
+        h += '<div class="card sum-sec"><h4>' + esc(r.tabla_rapida.titulo || "Tabla rápida") + '</h4><div class="tabla-wrap"><table class="tabla-rapida"><thead><tr>' + r.tabla_rapida.columnas.map((col) => "<th>" + esc(col) + "</th>").join("") + "</tr></thead><tbody>" + r.tabla_rapida.filas.map((fila) => "<tr>" + fila.map((cel) => "<td>" + rich(cel) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div></div>";
+      }
+      if (r.banderas_rojas && r.banderas_rojas.length) h += '<div class="alert danger"><b>Banderas rojas</b><ul>' + r.banderas_rojas.map((x) => "<li>" + rich(x) + "</li>").join("") + "</ul></div>";
       if (r.perlas && r.perlas.length) h += '<div class="alert info"><b>Perlas</b><ul>' + r.perlas.map((x) => "<li>" + rich(x) + "</li>").join("") + "</ul></div>";
       if (t.novedades && t.novedades.length) h += '<div class="alert"><b>Qué cambió</b><ul>' + t.novedades.map((n) => "<li><b>" + esc(n.anio) + ":</b> " + rich(n.texto) + "</li>").join("") + "</ul></div>";
+      const enlaces = (Array.isArray(t.enlaces_assist) ? t.enlaces_assist : []).filter((el) => el && el.etiqueta && hrefSeguro(el.href));
+      if (enlaces.length) h += '<div class="mini-label">En Resident Assist</div><div class="assist-links">' + enlaces.map((el) => '<a class="assist-link" href="' + esc(el.href) + '"><span>' + esc(el.etiqueta) + '</span><svg class="ic gold"><use href="#i-arrow"/></svg></a>').join("") + "</div>";
       h += '<div class="mini-label">Guías de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + rich(g.nombre) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
       h += '<div class="mini-label">¿Cómo vas con este tema?</div><div class="chips" id="estado-chips">' + [["visto", "Visto"], ["repasar", "Por repasar"], ["dominado", "Dominado"]].map(([k, l]) => '<button type="button" class="chip' + (p.estado === k ? " on" : "") + '" data-estado="' + k + '">' + l + "</button>").join("") + "</div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-primary" data-ir="tarjetas">Tarjetas</button><button type="button" class="btn btn-secondary" data-ir="preguntas">Preguntas</button></div>';
@@ -770,7 +809,9 @@
         setProg(R.slug, (x) => { x.caso = { hecho: hoy(), aciertos: R.aciertos, pasos: R.pasos }; return x; });
         h += '<div class="alert ' + (R.aciertos === R.pasos ? "ok" : "warn") + '">Decisiones acertadas: <b>' + R.aciertos + " de " + R.pasos + '</b>.</div><div class="btn-stack"><button type="button" class="btn btn-secondary" data-caso="reiniciar">Repetir el caso</button></div>';
       } else if (R.fb) {
-        h += '<div class="alert ' + (R.fb.ok ? "ok" : "danger") + '"><b>' + (R.fb.ok ? "Bien." : "Cuidado.") + "</b> " + rich(R.fb.fb) + '</div><div class="btn-stack"><button type="button" class="btn btn-primary" data-caso="seguir">Continuar</button></div>';
+        const crit = R.fb.error_critico === true;
+        const okFb = R.fb.ok && !crit;
+        h += '<div class="alert ' + (okFb ? "ok" : "danger") + '">' + (crit ? '<span class="badge danger" style="margin-right:6px">Error crítico</span>' : "") + "<b>" + (okFb ? "Bien." : "Cuidado.") + "</b> " + rich(R.fb.fb) + '</div><div class="btn-stack"><button type="button" class="btn btn-primary" data-caso="seguir">Continuar</button></div>';
       } else {
         h += n.opciones.map((o, j) => '<button type="button" class="opt" data-cop="' + j + '"><b>' + LETRAS[j] + "</b><span>" + rich(o.t) + "</span></button>").join("");
       }
@@ -876,11 +917,28 @@
       ]);
     }
 
+    function abrirSelectorModulo() {
+      if (!S.mods || !Array.isArray(S.mods.modulos)) { go("ajustes"); return; }
+      const vivos = S.mods.modulos.filter((m) => m.estado === "live");
+      const pronto = S.mods.modulos.filter((m) => m.estado !== "live");
+      const row = (m, dis) => '<button type="button" class="mod-opt' + (S.mod && m.id === S.mod.id ? " on" : "") + '"' + (dis ? " disabled" : ' data-pick-mod="' + esc(m.id) + '"') + '><span class="mod-opt-main"><span class="mod-opt-name">' + esc(m.nombre) + '</span><span class="mod-opt-sub">' + esc(m.corto) + (m.nivel ? " · Nivel " + esc(m.nivel) : "") + '</span></span>' + (S.mod && m.id === S.mod.id ? '<span class="badge gold">Activa</span>' : dis ? '<span class="badge">Próximamente</span>' : '<svg class="ic"><use href="#i-right"/></svg>') + "</button>";
+      const html = '<div class="mini-label" style="margin-top:0">Especialidades disponibles (' + vivos.length + ')</div><div class="mod-list">' + vivos.map((m) => row(m, false)).join("") + "</div>" + (pronto.length ? '<div class="mini-label">Próximamente (' + pronto.length + ')</div><div class="mod-list">' + pronto.map((m) => row(m, true)).join("") + "</div>" : "");
+      openSheet("Cambiar especialidad", html, [{ label: "Cerrar", cls: "btn-secondary" }]);
+      $("sheet-body").querySelectorAll("[data-pick-mod]").forEach((b) => {
+        b.addEventListener("click", () => {
+          lsSet(KS("modulo"), b.dataset.pickMod);
+          S.run = null;
+          closeSheet();
+          boot(true);
+        });
+      });
+    }
+
     /* ================= Eventos ================= */
     function bind() {
       document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { S.run = null; go(b.dataset.tab); }));
       $("btn-theme").addEventListener("click", toggleTheme);
-      $("btn-modulo").addEventListener("click", () => go("ajustes"));
+      $("btn-modulo").addEventListener("click", abrirSelectorModulo);
       $("sheet-x").addEventListener("click", closeSheet);
       $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
       $("tema-back").addEventListener("click", () => { S.run = null; go("temario"); });
@@ -948,7 +1006,7 @@
         await t("17. Esquema: exige guía con nombre y año", () => { const x = temaPrueba(); x.guias = [{ nombre: "X" }]; return validarTema(x).some((e) => /guías/.test(e)); });
         await t("18. Esquema: detecta ids repetidos", () => { const x = temaPrueba(); x.tarjetas[1].id = x.tarjetas[0].id; return validarTema(x).some((e) => /repetido/.test(e)); });
         await t("19. Temario publicado cargó y es válido", () => S.temario && validarTemario(S.temario).length === 0 && S.orden.length >= 10);
-        await t("20. Los 10 temas cargaron y cumplen el esquema", () => S.errores.length === 0 && temasCargados().length === S.orden.length);
+        await t("20. Todos los temas cargaron y cumplen el esquema", () => S.errores.length === 0 && temasCargados().length === S.orden.length);
         await t("21. Cada pregunta publicada tiene exactamente una correcta", () => temasCargados().every((s) => S.temas[s].preguntas.every((p) => p.opciones.filter((o) => o.ok === true).length === 1)));
         await t("22. Cada caso publicado tiene final y enlaces válidos", () => temasCargados().every((s) => { const c = S.temas[s].caso; return Object.values(c.nodos).some((n) => n.fin) && Object.values(c.nodos).every((n) => n.fin || n.opciones.every((o) => c.nodos[o.ir])); }));
         await t("23. Cada guía publicada tiene año de 4 dígitos o «POR PRECISAR»", () => temasCargados().every((s) => S.temas[s].guias.every((g) => g.nombre && anioGuiaOk(g.anio))) && !anioGuiaOk(null) && !anioGuiaOk("2021"));
@@ -967,6 +1025,52 @@
         await t("36. Sin alert/confirm/prompt nativos en el código", () => { const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"); const re = new RegExp("\\b(?:window\\.)?(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\("); return !re.test(src); });
         await t("37. Enlace #tema= con nombres internos (constructor, __proto__) no abre nada", () => slugDeHash("#tema=constructor") === null && slugDeHash("#tema=__proto__") === null && slugDeHash("#tema=" + S.orden[0]) === S.orden[0] && objeto("5").constructor === Object);
         await t("39. Casos: corregir después de un error no cuenta como acierto", () => { const x = temaPrueba(); x.caso.nodos.n1.opciones[1].ir = "e1"; x.caso.nodos.e1 = { texto: "e", opciones: [{ t: "corrige", ir: "fin", ok: true, fb: "f" }, { t: "sigue", ir: "fin", ok: false, fb: "f" }] }; return rescatesConAcierto(x.caso).join() === "e1" && temasCargados().every((s) => rescatesConAcierto(S.temas[s].caso).length === 0); });
+        await t("40. Cada tema de todos los módulos live está en CORE_ASSETS de sw.js", async () => {
+          const sw = await (await fetch("./sw.js", { cache: "no-cache" })).text();
+          if (sw.indexOf('"' + STUDY_CFG.cacheName + '"') < 0 || sw.indexOf('"./contenido/modulos.json"') < 0) return false;
+          const mods = await getJSON("./contenido/modulos.json");
+          const vivos = (mods.modulos || []).filter((m) => m.estado === "live");
+          if (!vivos.length) return false;
+          for (const m of vivos) {
+            if (sw.indexOf('"./contenido/' + m.id + '/temario.json"') < 0) return false;
+            const tm = await getJSON("./contenido/" + m.id + "/temario.json");
+            const slugs = (tm.unidades || []).reduce((a, u) => a.concat(u.temas || []), []);
+            if (!slugs.length || !slugs.every((s) => sw.indexOf('"./contenido/' + m.id + '/' + s + '.json"') > 0)) return false;
+          }
+          return true;
+        });
+        await t("41. modulos.json lista 15 especialidades (8 live) y cada módulo live carga válido", async () => {
+          const mods = await getJSON("./contenido/modulos.json");
+          const list = mods && Array.isArray(mods.modulos) ? mods.modulos : [];
+          const vivos = list.filter((m) => m.estado === "live");
+          const pronto = list.filter((m) => m.estado === "pronto");
+          if (list.length !== 15 || vivos.length !== 8 || pronto.length !== 7) return false;
+          for (const m of vivos) {
+            const tm = await getJSON("./contenido/" + m.id + "/temario.json");
+            if (validarTemario(tm).length) return false;
+            const slugs = tm.unidades.reduce((a, u) => a.concat(u.temas || []), []);
+            for (const s of slugs) {
+              const tema = await getJSON("./contenido/" + m.id + "/" + s + ".json");
+              if (validarTema(tema).length || rescatesConAcierto(tema.caso).length) return false;
+            }
+          }
+          return true;
+        });
+        await t("42. validarTema() acepta campos v1.1 y rechaza enlaces_assist inseguros", () => {
+          const ok11 = temaPrueba();
+          ok11.resumen.tabla_rapida = { titulo: "Meta", columnas: ["Parámetro", "Valor"], filas: [["pH", "< 7.3"]] };
+          ok11.resumen.banderas_rojas = ["Choque", "Deterioro neurológico"];
+          ok11.enlaces_assist = [{ etiqueta: "Ir a TyO", href: "../tyo/" }];
+          ok11.caso.nodos.n1.opciones[1].error_critico = true;
+          const badJs = temaPrueba();
+          badJs.enlaces_assist = [{ etiqueta: "XSS", href: "javascript:al" + "ert(1)" }];
+          const badHttps = temaPrueba();
+          badHttps.enlaces_assist = [{ etiqueta: "Ext", href: "https://ejemplo.com/" }];
+          return validarTema(ok11).length === 0 &&
+            validarTema(badJs).some((e) => /enlaces_assist/.test(e)) &&
+            validarTema(badHttps).some((e) => /enlaces_assist/.test(e)) &&
+            hrefSeguro("../mi/") && hrefSeguro("./tema") && !hrefSeguro("//evil.com");
+        });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {
         store = realStore; S.run = realRun;

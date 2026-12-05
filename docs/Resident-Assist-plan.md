@@ -21,7 +21,7 @@
 | UCI | `apps/uci/` | v1.0 (75 pruebas, derivada de ORL, sin receta; ventilación PBW, APACHE II, SOFA, RASS/CPOT, sepsis, perfusiones con diluciones editables en `ra_v1_uci_diluciones`) |
 | Recetario | `apps/receta/` | v1.20 (98 pruebas, inicio de sesión con PIN/Face ID, vista de escritorio 2 columnas, autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas cifrada con aviso de empalme y comprobante PDF, solicitud de estudios y hoja de referencia NOM-004, controlados LGS art. 226, núcleo RACore 1.1, firma/logo/sello/marca cifrados, 402 genéricos y PDF local; sin IA) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
-| Resident Study | `apps/study/` | v0.1.1 (39 pruebas, tarjeta en Hub v0.15 y E2E, caché `study-v0.1.1`; decisión del médico: corregir tras un error no cuenta como acierto): motor de estudio offline para residentes y especialistas, contenido por especialidad en `apps/study/contenido/<id>/` (esquema en `ESQUEMA.md`). Piloto TyO con 10 temas en **borrador** (resumen, tarjetas con repaso espaciado SM-2, preguntas de caso clínico, caso interactivo), modo residente R1–R4 y especialista («Qué cambió», simulacro), respaldo cifrado propio `ra_v1_study_*`. Propuesta: `docs/PROPUESTA-Resident-Study-v0.1.md` |
+| Resident Study | `apps/study/` | v0.2 (42 pruebas, tarjeta en Hub v0.15 y E2E, caché `study-v0.2`; decisión del médico: corregir tras un error no cuenta como acierto): motor de estudio offline para residentes y especialistas, contenido por especialidad en `apps/study/contenido/<id>/` (esquema v1.1 retrocompatible en `ESQUEMA.md`). 15 especialidades en `modulos.json`: 8 troncales activas (`tyo` 20 temas; `mi`, `cx`, `gyo`, `pedi`, `urg`, `anest`, `mg` 4 temas c/u = 48 temas en **borrador**) y 7 Nivel 2 próximamente; resumen con `tabla_rapida`, `banderas_rojas` y `enlaces_assist`, tarjetas SM-2, preguntas de caso, casos interactivos con `error_critico`, selector rápido de especialidad, modo residente R1–R4 y especialista («Qué cambió», simulacro), respaldo cifrado propio `ra_v1_study_*`. Propuesta: `docs/PROPUESTA-Resident-Study-v0.1.md` |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v65 |
 | Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare**. **v35 en `main` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar** |
 
@@ -67,11 +67,10 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 6. ~~**Ya venía así:** el chip de paciente de las apps v1.x no se actualiza al abrirlas~~ corregido en la plantilla A (MG v1.3, Cx v1.4, GyO, MI y Pedi v1.3): `loadFichas()` llama a `updatePxIndicators()`. Revisado (4 dic 2026): Urg, Geri, Anest y Psiq ya actualizan el chip al abrir; Psiq v1.7 homologa el id `px-chip-lbl` y agrega aria-label.
 7. **Confirmar el despliegue del puente v34 y v35** en Cloudflare (v34: ORL, Oftalmología y Radiología; v35: Dermatología y Medicina Crítica; hasta entonces la IA de esas 5 apps no tiene su prompt por especialidad).
 7b. ~~**Derma Assist v1.0 y UCI Assist v1.0**~~ hechas (5 dic 2026, 75 pruebas cada una; Hub v0.11, 17 activas; propuestas en `docs/PROPUESTA-DERMA-v1.0.md` y `docs/PROPUESTA-CRITICA-v1.0.md`).
-7c. **Resident Study v0.1** publicada (5 dic 2026) en `apps/study/`. Pendientes:
-   - Hoja de revisión: `docs/revision-study-tyo/LEEME.md` (se regenera con `node herramientas/study/revision.cjs tyo`). El médico revisa y aprueba los 10 temas TyO (cada uno queda `"estado": "aprobado"` con fecha); los puntos «POR PRECISAR» de cada tema son la lista de revisión.
+7c. **Resident Study v0.2** publicada (5 dic 2026) en `apps/study/` con 8 especialidades troncales y 48 temas en borrador (esquema v1.1 retrocompatible). Pendientes:
+   - Hoja de revisión: `docs/revision-study-tyo/LEEME.md` (se regenera con `node herramientas/study/revision.cjs tyo`). El médico revisa y aprueba los 48 temas (cada uno queda `"estado": "aprobado"` con fecha); los puntos «POR PRECISAR» de cada tema son la lista de revisión.
    - ~~Tarjeta de Study en el Hub y su caso en `pruebas/e2e_ra.cjs`~~ hecha (5 dic 2026, Hub v0.15).
-   - v0.2: audio del resumen (`speechSynthesis`) y algoritmos/diagramas; v0.3: «Explícalo tú» con IA (requiere `specialty` de estudio en el puente) y botón «Estudiar este tema» desde TyO Assist (`apps/study/#tema=<slug>`).
-   - Segunda especialidad: MI.
+   - v0.3: audio del resumen (`speechSynthesis`), algoritmos/diagramas, «Explícalo tú» con IA (requiere `specialty` de estudio en el puente) y botón «Estudiar este tema» desde cada app Assist (`apps/study/#tema=<slug>`).
    - ~~Decisiones del médico que dejó la auditoría clínica~~ resueltas (5 dic 2026, «Corazón y no cuenta»: extremidad a la altura del corazón; corregir tras un error no cuenta como acierto, v0.1.1). Texto original: posición de la extremidad en síndrome compartimental (la app enseña «a la altura del corazón»; el texto de BOAST 2025 dice «limb elevated»), y si las opciones de «rescate» de los casos interactivos (corregir tras un error) cuentan como acierto. La auditoría ya corrigió FLOW, WRIST, tiempos BOAST 2017, EAC a 36 h, enoxaparina tras neuroaxial (ASRA 2018) y los años de AAOS DDH 2022, BOAST compartimental 2025, ATLS 11.ª 2025, NICE CG124 2023 y AAOS/METRC 2022.
 8. **Pendientes clínicos del médico (POR PRECISAR):**
    - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.
@@ -87,7 +86,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
     - **v1.6 · Crónicos:**
       - ~~DM2: metas, metformina según TFG, inicio y titulación de insulina basal.~~ hecha (4 dic 2026, MG v1.6, 74 pruebas).
       - ~~Dislipidemia: riesgo ASCVD (PCE 2013), indicación de estatina (ACC/AHA 2018), metas de LDL (ESC/EAS 2019) y receta de estatina.~~ hecha (4 dic 2026, MG v1.6.1, 80 pruebas); migrada a ACC/AHA 2026 con PREVENT el 5 dic 2026 (misma versión, 85 pruebas).
-      - **Siguiente, v1.6.2: seguimiento de HTA.**
+      - ~~Seguimiento de HTA: etapa AHA/ACC 2025, tomas en casa, meta, escalones, K/TFG y recetas.~~ hecho (5 dic 2026, MG v1.6.4; la v1.6.3 fue la biblioteca CIE-10). Pendientes: «Grado» → «etapa» en `calcHta()` y amlodipino en embarazo (ver `docs/PROPUESTA-MG-v1.6.3-HTA.md`).
       - Pendiente para el médico: metas de glucosa del adulto mayor por estrato (ADA 2026 Tabla 13.1: 80–130 / 90–150 / 100–180), POR PRECISAR hasta su aprobación.
     - **v1.7 · Salud mental y adicciones:** PHQ-9, GAD-7, tamizaje de riesgo suicida, AUDIT-C y tabaquismo (Fagerström y cesación).
     - **v1.8 · Prevención:**
@@ -124,7 +123,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (1 dic, v0.3)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 91/91 (v1.6.3, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 52/52 (v1.10), GyO 53/53 (v1.9), MI 55/55 (v1.9), Pedi 57/57 (v1.9), ORL 71/71 (v1.5), Oftalmo 69/69 (v1.5), Radio 54/54 (v1.4), Derma 77/77 (v1.1), UCI 76/76 (v1.1), Psiq 53/53 (v1.9), Urg 59/59 (v1.7), Geri 52/52 (v1.7), Anest 58/58 (v1.8), Recetario 98/98 (v1.20), Ritmo 12/12 (v1.0), Resident Study 39/39 (v0.1.1) y TyO 80/80 (dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 99/99 (v1.6.4, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 52/52 (v1.10), GyO 53/53 (v1.9), MI 55/55 (v1.9), Pedi 57/57 (v1.9), ORL 71/71 (v1.5), Oftalmo 69/69 (v1.5), Radio 54/54 (v1.4), Derma 77/77 (v1.1), UCI 76/76 (v1.1), Psiq 53/53 (v1.9), Urg 59/59 (v1.7), Geri 52/52 (v1.7), Anest 58/58 (v1.8), Recetario 98/98 (v1.20), Ritmo 12/12 (v1.0), Resident Study 42/42 (v0.2) y TyO 80/80 (dentro de `apps/tyo/`).
 - **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

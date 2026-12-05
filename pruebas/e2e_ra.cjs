@@ -154,7 +154,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.15', 'mg-assist-v1.6.3', 'urg-assist-v1.7', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.15', 'mg-assist-v1.6.4', 'urg-assist-v1.7', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v65', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.15')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.15 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
@@ -169,7 +169,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const sucias = Object.keys(await ls(n)).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k));
     ok(id + ' no escribe claves clínicas sin su prefijo', sucias.length === 0, sucias.join(', '));
   }
-  // Resident Study v0.1.1: tarjeta en Hub, 10 temas piloto TyO, caché study-v0.1.1, offline y fallo cerrado con /core/** bloqueado
+  // Resident Study v0.2: tarjeta en Hub, 8 troncales (48 temas, 20 en TyO), selector #btn-modulo/#sheet, caché study-v0.2, offline y fallo cerrado con /core/** bloqueado
   ok('Hub muestra la tarjeta de Resident Study', /Resident Study/i.test(nuevas) && /Estudio y Certificaci/.test(nuevas));
   {
     const stPage = await page('/apps/study/');
@@ -185,10 +185,30 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       topics: document.querySelectorAll('#temario-list .topic').length,
       sucias: Object.keys(localStorage).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k))
     }));
-    ok('Study v0.1.1 abre en apps/study/ con 10 temas de TyO y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 10 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
+    ok('Study v0.2 abre en apps/study/ con 20 temas de TyO y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 20 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
+    await stPage.click('#btn-modulo');
+    await stPage.waitForSelector('#sheet.open', { timeout: 4000 });
+    const modSheet = await stPage.evaluate(() => ({
+      vivos: document.querySelectorAll('#sheet-body [data-pick-mod]').length,
+      pronto: document.querySelectorAll('#sheet-body .mod-opt:disabled').length
+    }));
+    ok('Study v0.2: selector de especialidad muestra 8 live y 7 próximamente', modSheet.vivos === 8 && modSheet.pronto === 7, JSON.stringify(modSheet));
+    await stPage.click('#sheet-body [data-pick-mod="mi"]');
+    await stPage.waitForTimeout(400);
+    await stPage.click('[data-tab="temario"]');
+    await stPage.waitForSelector('#temario-list .topic', { timeout: 6000 });
+    const miInfo = await stPage.evaluate(() => ({
+      chip: (document.getElementById('mod-chip') || {}).textContent || '',
+      topics: document.querySelectorAll('#temario-list .topic').length
+    }));
+    ok('Study v0.2: cambia a MI (4 temas) desde el selector modal', miInfo.chip === 'MI' && miInfo.topics === 4, JSON.stringify(miInfo));
+    await stPage.click('#btn-modulo');
+    await stPage.waitForSelector('#sheet.open', { timeout: 4000 });
+    await stPage.click('#sheet-body [data-pick-mod="tyo"]');
+    await stPage.waitForTimeout(400);
     await stPage.reload(); await stPage.waitForTimeout(800);
-    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.1.1')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('Study: caché study-v0.1.1 contiene ra-core-1.1.js y temario TyO', ['/core/ra-core-1.1.js', '/apps/study/contenido/tyo/temario.json'].every((p) => stCache.includes(p)), stCache.join(', '));
+    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.2')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('Study: caché study-v0.2 contiene ra-core-1.1.js, modulos.json y temarios TyO/MI', ['/core/ra-core-1.1.js', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json'].every((p) => stCache.includes(p)), stCache.join(', '));
     await ctx.setOffline(true);
     let stOff = 'sin datos';
     try { await stPage.reload(); await stPage.waitForTimeout(700); stOff = await stPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { stOff = 'error: ' + x.message; }
@@ -204,7 +224,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await ctxStBlk.close();
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.3')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.4')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.1.js', mgCore.includes('/core/ra-core-1.1.js'), mgCore.join(', '));
   ok('MG: la caché de MG contiene /core/ra-cie10-1.0.js', mgCore.includes('/core/ra-cie10-1.0.js'), mgCore.join(', '));
   await ctx.setOffline(true);
