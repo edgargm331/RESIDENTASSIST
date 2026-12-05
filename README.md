@@ -11,7 +11,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.5.7  (62 pruebas)
+    ├── mg/    MG Assist v1.5.8  (63 pruebas)
     ├── cx/    Cx Assist v1.9    (51 pruebas)
     ├── gyo/   GyO Assist v1.8   (52 pruebas)
     ├── mi/    MI Assist v1.8    (54 pruebas)
@@ -24,7 +24,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── orl/   ORL Assist v1.4   (70 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.4 (68 pruebas)
     ├── radio/ Radio Assist v1.3 (53 pruebas)
-    ├── receta/ Recetario v1.10     (80 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
+    ├── receta/ Recetario v1.11     (81 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 402 genéricos, sin IA)
     └── tyo/   TyO Assist v65    (80 pruebas)
 ```
 

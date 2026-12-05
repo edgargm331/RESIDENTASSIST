@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.10 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.11 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -321,7 +321,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.10</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.11</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Bóveda cifrada · Sin IA</span>
         </div>
       </div>
@@ -745,8 +745,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (80 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (80)</button>
+          <h3>Autodiagnóstico determinístico (81 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (81)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1027,7 +1027,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.10";
+      const VERSION = "1.11";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -2531,13 +2531,13 @@
       const TPL_IBU = { catId: "ibuprofeno", pres: "tabletas de 400 mg", via: "oral", dosis: "1 tableta (400 mg)", uni: 1, mgToma: 400, freqH: 8, dias: 3, ind: "con alimentos" };
       const RX_PLANTILLAS = [
         { id: "faringo", nombre: "Faringoamigdalitis estreptocócica", grupo: "Infección", tags: "faringitis amigdalitis anginas garganta estreptococo centor",
-          diag: "Faringoamigdalitis aguda estreptocócica", cie10: "J03.0", pob: "Adulto con prueba rápida o cultivo positivo (IDSA 2012; MG usa Centor/McIsaac ≥ 4: decide el médico); sin alergia a betalactámicos. Ibuprofeno/naproxeno solo si TFG ≥ 60, sin embarazo ni gastritis (si no, quítalo).",
-          fuente: "MG y ORL Assist · Faringoamigdalitis (IDSA 2012; marco nacional GPC IMSS-073-08)",
+          diag: "Faringoamigdalitis aguda estreptocócica", cie10: "J03.0", pob: "Adulto con Centor/McIsaac ≥ 4 o prueba rápida/cultivo positivo (criterio del médico, 4 dic 2026; IDSA 2012 pide prueba positiva); sin alergia a betalactámicos. Ibuprofeno/naproxeno solo si TFG ≥ 60, sin embarazo ni gastritis (si no, quítalo).",
+          fuente: "MG y ORL Assist · Faringoamigdalitis (criterio Centor/McIsaac ≥ 4 del médico, 4 dic 2026; IDSA 2012; marco nacional GPC IMSS-073-08)",
           items: [{ catId: "amoxicilina", pres: "cápsulas de 500 mg", via: "oral", dosis: "1 cápsula (500 mg)", uni: 1, mgToma: 500, freqH: 12, dias: 10, ind: "completar los 10 días" }, TPL_PARA, TPL_IBU],
           indic: "Hidratación abundante, gárgaras tibias, completar esquema antibiótico.\nAcudir a Urgencias si: dificultad para respirar o tragar saliva, babeo, trismo o fiebre persistente >72 h." },
         { id: "faringo_alergia", nombre: "Faringoamigdalitis · alergia a betalactámicos", grupo: "Infección", tags: "faringitis amigdalitis alergia penicilina clindamicina",
-          diag: "Faringoamigdalitis aguda estreptocócica", cie10: "J03.0", pob: "Adulto con prueba positiva y alergia a betalactámicos.",
-          fuente: "ORL Assist · Faringoamigdalitis (IDSA 2012)",
+          diag: "Faringoamigdalitis aguda estreptocócica", cie10: "J03.0", pob: "Adulto con Centor/McIsaac ≥ 4 o prueba positiva, y alergia a betalactámicos.",
+          fuente: "ORL Assist · Faringoamigdalitis (criterio Centor/McIsaac ≥ 4 del médico, 4 dic 2026; IDSA 2012)",
           items: [{ catId: "clindamicina", pres: "cápsulas de 300 mg", via: "oral", dosis: "1 cápsula (300 mg)", uni: 1, mgToma: 300, freqH: 8, dias: 10, ind: "" }, TPL_PARA],
           indic: "Hidratación abundante, gárgaras tibias; completar el esquema antibiótico.\nAcudir a Urgencias si: dificultad para respirar o tragar saliva, babeo, trismo, voz «de papa caliente», dolor unilateral intenso o fiebre persistente más de 72 h." },
         { id: "rsa", nombre: "Rinosinusitis aguda bacteriana", grupo: "Infección", tags: "sinusitis rinosinusitis senos paranasales amoxiclav",
@@ -2547,7 +2547,7 @@
           indic: "Lavados nasales con solución salina; hidratación.\nAcudir a Urgencias si: hinchazón o enrojecimiento alrededor del ojo, visión doble o pérdida de visión, ojo saltado, cefalea intensa, rigidez de cuello, confusión o hinchazón de la frente." },
         { id: "oma", nombre: "Otitis media aguda (adulto)", grupo: "Infección", tags: "otitis media oido otalgia",
           diag: "Otitis media aguda", cie10: "H66.9", pob: "Adulto; sin alergia a betalactámicos.",
-          fuente: "MG Assist · OMA (esquema del adulto extrapolado de guía pediátrica AAP 2013: POR PRECISAR)",
+          fuente: "MG Assist · OMA (amoxicilina-clavulanato en el adulto: criterio del médico, 4 dic 2026; referencia pediátrica AAP 2013)",
           items: [{ catId: "amoxiclav", pres: "tabletas de 875 mg/125 mg", via: "oral", dosis: "1 tableta (875/125 mg)", uni: 1, mgToma: 875, freqH: 12, dias: 7, ind: "con alimentos" }, TPL_PARA],
           indic: "No introducir cotonetes ni gotas no indicadas en el oído; lavados nasales con solución salina.\nAcudir a Urgencias si: dolor o inflamación detrás de la oreja, vértigo intenso, visión doble o cefalea intensa." },
         { id: "oea", nombre: "Otitis externa aguda", grupo: "Infección", tags: "otitis externa oido nadador gotas oticas ciprofloxacino",
@@ -2596,23 +2596,22 @@
           items: [{ catId: "fluconazol", pres: "cápsulas de 150 mg", via: "oral", dosis: "1 cápsula (150 mg) en dosis única", uni: 1, mgToma: 150, freqH: 24, dias: 1, ind: "" }],
           indic: "Evitar duchas vaginales y ropa ajustada; abstinencia sexual durante el tratamiento.\nAcudir a Urgencias si: fiebre, dolor pélvico intenso o sangrado." },
         { id: "lumbalgia", nombre: "Lumbalgia mecánica aguda", grupo: "Dolor", tags: "lumbalgia lumbago espalda dolor naproxeno metocarbamol",
-          diag: "Lumbalgia mecánica aguda", cie10: "M54.5", pob: "Adulto SIN banderas rojas. Ibuprofeno/naproxeno solo si TFG ≥ 60, sin embarazo ni gastritis (si no, quítalo).",
-          fuente: "MG Assist · Lumbalgia (ACP 2017; paracetamol, omeprazol profiláctico y dosis de metocarbamol: POR PRECISAR)",
-          items: [TPL_PARA,
-            { catId: "naproxeno", pres: "tabletas de 500 mg", via: "oral", dosis: "1 tableta (500 mg)", uni: 1, mgToma: 500, freqH: 12, dias: 5, ind: "con alimentos" },
-            { catId: "omeprazol", pres: "cápsulas de 20 mg", via: "oral", dosis: "1 cápsula (20 mg)", uni: 1, mgToma: 20, freqH: 24, dias: 5, ind: "en ayunas" },
+          diag: "Lumbalgia mecánica aguda", cie10: "M54.5", pob: "Adulto SIN banderas rojas. Naproxeno solo si TFG ≥ 60, sin embarazo ni gastritis (si no, quítalo). Omeprazol opcional: márcalo solo si hay riesgo gastrointestinal (≥ 65 años, úlcera o sangrado previo, anticoagulante, antiagregante o esteroide).",
+          fuente: "MG Assist · Lumbalgia (ACP 2017: AINE y/o relajante muscular, sin paracetamol; criterio del médico, 4 dic 2026; dosis de metocarbamol POR PRECISAR)",
+          items: [{ catId: "naproxeno", pres: "tabletas de 500 mg", via: "oral", dosis: "1 tableta (500 mg)", uni: 1, mgToma: 500, freqH: 12, dias: 5, ind: "con alimentos" },
             { catId: "metocarbamol", pres: "tabletas de 500 mg", via: "oral", dosis: "1 tableta (500 mg)", uni: 1, mgToma: 500, freqH: 8, dias: 3, ind: "solo si espasmo muscular; puede causar somnolencia" }],
+          opc: [{ catId: "omeprazol", pres: "cápsulas de 20 mg", via: "oral", dosis: "1 cápsula (20 mg)", uni: 1, mgToma: 20, freqH: 24, dias: 5, ind: "en ayunas; solo si hay riesgo gastrointestinal" }],
           indic: "Calor local 15–20 min c/8h, higiene de columna.\nAcudir a Urgencias si: pérdida de fuerza en piernas, adormecimiento genital, incontinencia o retención urinaria, o fiebre." },
         { id: "hta", nombre: "Hipertensión arterial · inicio", grupo: "Crónico", tags: "hta hipertension presion losartan",
           diag: "Hipertensión arterial sistémica", cie10: "I10", pob: "Adulto NO embarazada (ARA-II contraindicado en embarazo); control de creatinina y potasio.",
-          fuente: "MG Assist · HTA (ACC/AHA 2017, actualización AHA/ACC 2025 POR PRECISAR; ESC 2024; marco nacional GPC IMSS-076-08, año POR PRECISAR)",
+          fuente: "MG Assist · HTA (AHA/ACC 2025, sustituye a ACC/AHA 2017; ESC 2024; marco nacional GPC IMSS-076-08, año POR PRECISAR)",
           items: [{ catId: "losartan", pres: "tabletas de 50 mg", via: "oral", dosis: "1 tableta (50 mg)", uni: 1, mgToma: 50, freqH: 24, dias: 30, ind: "" }],
           indic: "Dieta baja en sodio (<2 g/día), ejercicio aeróbico 150 min/sem, bitácora de presión arterial y cita de control en 2–4 semanas.\nAcudir a Urgencias si: PA ≥180/120 mmHg acompañada de dolor de pecho, falta de aire, dolor de cabeza intenso o debilidad súbita." },
         { id: "bell", nombre: "Parálisis de Bell (< 72 h)", grupo: "Neuro / ORL", tags: "bell paralisis facial prednisona valaciclovir",
-          diag: "Parálisis facial periférica (Bell)", cie10: "G51.0", pob: "Adulto ≥ 16 años, dentro de las primeras 72 h, sin datos de alarma. Valaciclovir es opcional (nunca solo; quítalo si no lo indicas); ajustar si TFG < 50. Embarazo: individualizar con obstetricia (POR PRECISAR).",
+          diag: "Parálisis facial periférica (Bell)", cie10: "G51.0", pob: "Adulto ≥ 16 años, dentro de las primeras 72 h, sin datos de alarma. Valaciclovir es opcional y no se carga: márcalo abajo si lo indicas (nunca solo; ajustar si TFG < 50). Embarazo: individualizar con obstetricia (POR PRECISAR).",
           fuente: "ORL Assist · Bell (AAO-HNSF, Baugh 2013; marco nacional GPC IMSS-066-08)",
-          items: [{ catId: "prednisona", pres: "tabletas de 50 mg", via: "oral", dosis: "1 tableta (50 mg)", uni: 1, mgToma: 50, freqH: 24, dias: 10, ind: "por la mañana con alimentos; sin reducción gradual" },
-            { catId: "valaciclovir", pres: "tabletas de 500 mg", via: "oral", dosis: "2 tabletas (1,000 mg)", uni: 2, mgToma: 1000, freqH: 8, dias: 7, ind: "opcional, junto con el esteroide" }],
+          items: [{ catId: "prednisona", pres: "tabletas de 50 mg", via: "oral", dosis: "1 tableta (50 mg)", uni: 1, mgToma: 50, freqH: 24, dias: 10, ind: "por la mañana con alimentos; sin reducción gradual" }],
+          opc: [{ catId: "valaciclovir", pres: "tabletas de 500 mg", via: "oral", dosis: "2 tabletas (1,000 mg)", uni: 2, mgToma: 1000, freqH: 8, dias: 7, ind: "junto con el esteroide; nunca solo" }],
           indic: "Cuidado del ojo: gotas lubricantes durante el día, ungüento y oclusión nocturna; lentes protectores.\nAcudir a Urgencias si: debilidad en brazo o pierna, dificultad para hablar, dolor de cabeza intenso, vesículas en el oído, ojo que no cierra con dolor o visión borrosa." }
       ];
       const TPL_MAX = 100;
@@ -2646,6 +2645,11 @@
           });
         });
         return { items, omitidos };
+      }
+      function tplConOpc(t, idxs) { // v1.11 · suma los opcionales marcados
+        const opc = Array.isArray(t.opc) ? t.opc : [];
+        const sel = (idxs || []).map(Number).filter((i) => i >= 0 && i < opc.length).map((i) => opc[i]);
+        return sel.length ? Object.assign({}, t, { items: (t.items || []).concat(sel) }) : t;
       }
       function applyPlantilla(tpl, modo) {
         const r = tplItems(tpl);
@@ -2737,6 +2741,7 @@
         if (t.pob) h += `<div class="alert">${esc(t.pob)}</div>`;
         if (t.diag) h += `<div><span class="mini-label">Diagnóstico</span><div>${esc(t.diag)}${t.cie10 ? " · CIE-10 " + esc(t.cie10) : ""}</div></div>`;
         h += r.items.map(fila).join("");
+        (Array.isArray(t.opc) ? t.opc : []).forEach((x, i) => { const it = tplItems({ items: [x] }).items[0]; if (!it) return; h += `<label class="list-item" style="display:flex;flex-direction:row;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="tpl-opc" data-i="${i}" style="margin-top:4px;width:20px;height:20px;flex:0 0 20px"><div><strong>Opcional: ${esc(it.gen)} — ${esc(it.pres)}</strong><div class="muted">${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · Surtir ${esc(it.cant)}${it.ind ? " · " + esc(it.ind) : ""}</div></div></label>`; });
         if (r.omitidos.length) h += `<div class="alert danger">No se carga (Grupo I, recetario especial COFEPRIS): ${esc(r.omitidos.join(", "))}</div>`;
         ev.red.forEach((x) => { h += `<div class="alert danger">${esc(x)}</div>`; });
         ev.yellow.forEach((x) => { h += `<div class="alert warn">${esc(x)}</div>`; });
@@ -2753,7 +2758,8 @@
       function tplUse(modo) {
         if (!tplSel) return;
         const { t, propia } = tplSel;
-        const r = applyPlantilla(t, modo);
+        const marcados = Array.from(document.querySelectorAll("#tpl-body .tpl-opc:checked")).map((c) => c.dataset.i);
+        const r = applyPlantilla(tplConOpc(t, marcados), modo);
         $("modal-tpl").classList.remove("open");
         tplSel = null;
         renderRxItems();
@@ -4521,7 +4527,7 @@
         finally { lsRestoreRa(ls); memRestore(mem); renderAll(); }
       }
 
-      /* --------------------------------------------------- 80 Pruebas determinísticas */
+      /* --------------------------------------------------- 81 Pruebas determinísticas */
       async function runSelfTests() { return selfTestGuard(runSelfTestsCore); }
       async function runSelfTestsCore() {
         const res = [];
@@ -5325,6 +5331,17 @@
               catSearchTemplates("am").length === 0 && catSearchTemplates("").length === 0 && catSearchTemplates("zzzzz").length === 0 &&
               (!vaultDek || (mia[0].propia === true && mia[0].t.id === "p_x")) && mia.some((x) => x.t.id === "lumbalgia");
           } finally { statePlantillas = prev; }
+        });
+
+        t("81. Decisiones del médico en plantillas: Centor ≥ 4, OMA sin POR PRECISAR, valaciclovir y omeprazol opcionales, lumbalgia sin paracetamol (v1.11)", () => {
+          const P = (id) => RX_PLANTILLAS.find((x) => x.id === id);
+          const ids = (t) => tplItems(t).items.map((i) => i.catId);
+          const bell = P("bell"), lum = P("lumbalgia");
+          const bell2 = ids(tplConOpc(bell, ["0"])), lum2 = ids(tplConOpc(lum, [0, 5, -1]));
+          return /Centor/.test(P("faringo").pob) && /Centor/.test(P("faringo_alergia").pob) && !/POR PRECISAR/.test(P("oma").fuente) &&
+            ids(bell).join() === "prednisona" && bell2.join() === "prednisona,valaciclovir" && tplConOpc(bell, []) === bell &&
+            ids(lum).join() === "naproxeno,metocarbamol" && lum2.join() === "naproxeno,metocarbamol,omeprazol" &&
+            RX_PLANTILLAS.every((t) => ids(t).length >= 1) && bell.items.length === 1;
         });
 
         const passCount = res.filter((x) => x.pass).length;
