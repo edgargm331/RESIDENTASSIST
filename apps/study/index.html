@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Resident Study v0.1 · Tema "Base44" (Núcleo Resident Assist)
+       Resident Study v0.1.1 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -266,7 +266,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.1</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.1.1</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad"><span id="mod-chip">TyO</span></button>
@@ -366,9 +366,9 @@
 
         <div class="card">
           <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-            <h4>Autodiagnóstico (38 pruebas)</h4>
+            <h4>Autodiagnóstico (39 pruebas)</h4>
             <p class="cfg-help">Revisa el motor, el repaso espaciado, el respaldo y que cada tema cumpla el esquema. No toca tu avance real.</p>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (38)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (39)</button>
             <div id="selftest-summary" class="alert hidden"></div>
             <div id="selftest-output"></div>
           </div>
@@ -376,13 +376,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v0.1</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v0.1.1</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v0.1 · Offline · Contenido en borrador</div>
+    <div class="app-foot">Resident Study v0.1.1 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -410,7 +410,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "0.1", cacheName: "study-v0.1", prefix: "ra_v1_study_", tests: 38, esquema: 1, nuevasPorDia: 10 };
+    const STUDY_CFG = { id: "study", version: "0.1.1", cacheName: "study-v0.1.1", prefix: "ra_v1_study_", tests: 39, esquema: 1, nuevasPorDia: 10 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -480,6 +480,13 @@
         if (!fines) e.push("caso sin final");
       }
       return e;
+    }
+    /* Decisión del autor (5 dic 2026): en un nodo al que solo se llega por un error, ninguna opción cuenta como acierto. */
+    function rescatesConAcierto(caso) {
+      const porOk = {}, porMal = {}, malos = [];
+      Object.keys(caso.nodos).forEach((k) => (caso.nodos[k].opciones || []).forEach((o) => { if (o.ir !== k) (o.ok ? porOk : porMal)[o.ir] = 1; }));
+      Object.keys(caso.nodos).forEach((k) => { const n = caso.nodos[k]; if (!n.fin && porMal[k] && !porOk[k] && k !== caso.inicio && (n.opciones || []).some((o) => o.ok)) malos.push(k); });
+      return malos;
     }
     function validarTemario(tm) {
       const e = [];
@@ -959,6 +966,7 @@
         await t("35. Respaldo: al importar descarta claves ajenas", async () => { const env = await bkSeal({ ra_v1_study_a: "1", ra_v1_apikey: "s", ra_v1_mg_x: "2" }, "clave-prueba-1", 1000); const r = await bkOpen(env, "clave-prueba-1"); return Object.keys(r).join() === "ra_v1_study_a"; });
         await t("36. Sin alert/confirm/prompt nativos en el código", () => { const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"); const re = new RegExp("\\b(?:window\\.)?(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\("); return !re.test(src); });
         await t("37. Enlace #tema= con nombres internos (constructor, __proto__) no abre nada", () => slugDeHash("#tema=constructor") === null && slugDeHash("#tema=__proto__") === null && slugDeHash("#tema=" + S.orden[0]) === S.orden[0] && objeto("5").constructor === Object);
+        await t("39. Casos: corregir después de un error no cuenta como acierto", () => { const x = temaPrueba(); x.caso.nodos.n1.opciones[1].ir = "e1"; x.caso.nodos.e1 = { texto: "e", opciones: [{ t: "corrige", ir: "fin", ok: true, fb: "f" }, { t: "sigue", ir: "fin", ok: false, fb: "f" }] }; return rescatesConAcierto(x.caso).join() === "e1" && temasCargados().every((s) => rescatesConAcierto(S.temas[s].caso).length === 0); });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {
         store = realStore; S.run = realRun;

@@ -22,9 +22,9 @@ Hoja generada desde el contenido publicado con `node herramientas/study/revision
 | 9 | [Displasia del desarrollo de la cadera](displasia-cadera.md) | R3 | Borrador | 6 |
 | 10 | [Abordaje del tumor óseo](tumor-oseo.md) | R4 | Borrador | 1 |
 
-## Decisiones que la auditoría clínica dejó al autor
-1. **Síndrome compartimental:** la app enseña a dejar la extremidad a la altura del corazón; el texto de BOAST 2025 dice «limb elevated». ¿Cuál se enseña?
-2. **Casos interactivos:** cuando el residente se equivoca y después elige la opción que corrige el error, hoy cuenta como **no** acertada. ¿Se queda así?
+## Decisiones del autor (resueltas el 5 dic 2026)
+1. **Síndrome compartimental:** se enseña la extremidad **a la altura del corazón** (el texto de BOAST 2025 dice «limb elevated»; el autor eligió la enseñanza clásica).
+2. **Casos interactivos:** si el residente se equivoca y después corrige, la corrección **no cuenta como acierto** (Resident Study v0.1.1).
 
 ## Todo lo marcado «POR PRECISAR» (54)
 

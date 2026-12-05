@@ -251,8 +251,8 @@ A las 72 horas está afebril, camina con molestia y la PCR baja. El cultivo desa
 
 ### Nodo `n_err`
 Al día siguiente el niño empeora, con más dolor y fiebre. Se retrasó el drenaje y hay riesgo de necrosis avascular y daño del cartílago. Regresa al paso de decisión.
-- ✅ Volver a evaluar con Kocher y derrame → `n2`
-  - _Se corrige: el drenaje no debe retrasarse._
+- ❌ Volver a evaluar con Kocher y derrame → `n2`
+  - _Es lo indicado ahora, pero no cuenta como acierto: el drenaje ya se retrasó y eso empeora el pronóstico._
 - ❌ Mantener la conducta previa → `n_err`
   - _Persistir en el error empeora el pronóstico._
 

@@ -244,8 +244,8 @@ Se logra reducción concéntrica en quirófano y se coloca espica en posición s
 
 ### Nodo `n_err`
 Se retrasó el tratamiento o se eligió una opción inadecuada y la cadera sigue sin reducirse. El riesgo de cirugía mayor aumenta. Regresa a la decisión inicial.
-- ✅ Revalorar con ultrasonido y referir a ortopedia pediátrica → `n2`
-  - _Se corrige: el diagnóstico oportuno define el tratamiento._
+- ❌ Revalorar con ultrasonido y referir a ortopedia pediátrica → `n2`
+  - _Es lo indicado ahora, pero no cuenta como acierto: el retraso ya aumentó el riesgo de cirugía mayor._
 - ❌ Seguir con la conducta previa → `n_err`
   - _Persistir en el error empeora el pronóstico._
 

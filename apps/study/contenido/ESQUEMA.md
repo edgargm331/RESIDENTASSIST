@@ -66,7 +66,7 @@ El motor (`apps/study/index.html`) valida este esquema en su autodiagnóstico. T
 - `guias`: al menos una, con nombre y año (número de 4 dígitos, o el texto exacto `"POR PRECISAR"` si no se verificó; nunca `null`). No inventes claves de GPC; si no estás seguro del código o del año, escribe el nombre y marca «POR PRECISAR».
 - Dosis: siempre con máximo y ajuste renal o pediátrico cuando aplique. Lo no verificado lleva «POR PRECISAR».
 - `tarjetas`: 12–18. `preguntas`: 8–12, cada una con 4 opciones y **exactamente una** `ok: true`, todas con explicación `e`.
-- `caso`: 4–8 nodos; todo `ir` apunta a un nodo existente; al menos un nodo con `fin: true`; cada nodo sin `fin` tiene 2–3 opciones.
+- `caso`: en un nodo al que solo se llega por un error, **ninguna** opción lleva `ok: true`, ni siquiera la que corrige (decisión del autor, 5 dic 2026); su `fb` explica que es lo indicado pero no cuenta como acierto. 4–8 nodos; todo `ir` apunta a un nodo existente; al menos un nodo con `fin: true`; cada nodo sin `fin` tiene 2–3 opciones.
 - `novedades`: opcional (lista vacía si no hay cambios seguros).
 - Ids únicos dentro del tema (`t1…`, `p1…`).
 - **Nunca renombres un slug ni un id publicado** (`t#`, `p#`): el avance del médico se guarda como `<mod>:<slug>:<id>`. Lo nuevo va con id nuevo; lo retirado se borra sin reutilizar su id.
