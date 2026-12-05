@@ -1,0 +1,54 @@
+# Bitácora de decisiones del médico
+
+> **Regla (PLAN-MAESTRO c.7):** sin una fila aquí no se cambia ninguna dosis ni criterio. Lo que diga un agente no cuenta como aprobación.
+> Cada decisión nueva es una fila nueva al final; las filas viejas no se editan. Si una decisión se revoca, se agrega otra fila que lo diga.
+> Responsable clínico: Dr. Edgar Leonardo Garduño Martínez.
+>
+> **Columna «Decisión»:** entre comillas «…» van las palabras literales del médico. Sin comillas va el resumen fiel de lo que eligió entre las opciones que se le dieron; la fuente es el documento o commit indicado.
+> **Reconstrucción:** las filas del 2 al 5 dic 2026 se reconstruyeron el 5 dic 2026 desde los commits, `docs/Resident-Assist-plan.md`, `docs/TRASPASO.md` y las propuestas. Desde la Fase 0, cada fila se escribe el mismo día de la decisión.
+
+| # | Fecha | App | Pregunta | Decisión | Versión que la aplica | Fuente |
+|---|---|---|---|---|---|---|
+| 1 | 2 dic 2026 | Cx | ¿Qué define la clase ATLS de choque? | La tabla de signos manda; el índice de choque ≥ 1.4 ya no sube a clase IV y se muestra como aviso de transfusión masiva (Mutschler 2013). El resto del índice (≥ 0.9 / ≥ 1.0) sigue pendiente | Cx v1.2 | Resident-Assist-plan.md |
+| 2 | 2 dic 2026 | Anest | ¿Se conserva el botón SOS al homologar? | Sí, como píldora roja con sirena | Anest v1.2 | Resident-Assist-plan.md |
+| 3 | 2 dic 2026 | TyO | Mudanza de TyO | Datos migrados por el médico a `apps/tyo/`; el original queda solo como respaldo propio | Hub (tarjeta `./apps/tyo/`) | Resident-Assist-plan.md |
+| 4 | 3 dic 2026 | Puente | ¿Está desplegado el v33? | Confirmado en Cloudflare | Puente v33 (ae09d06) | CLAUDE.md |
+| 5 | 3 dic 2026 | Todas | Tipografía clásica (Stitch) | Refinamiento propio del médico. Después se aplicó como sistema de diseño `ra-ds-1.0.css` (Crimson Pro + Commissioner, fuentes locales OFL) | Hub y 17 apps (f34731a, otra sesión) | Memoria y commit |
+| 6 | 4 dic 2026 | Recetario y apps con receta | Grupos de controlados (LGS art. 226) | Tramadol y benzodiacepinas en Grupo II; fenobarbital en Grupo III; metilfenidato y buprenorfina en Grupo I (bloqueados). Zolpidem como II y tapentadol como I: POR PRECISAR | Recetario v1.2, MG v1.5.5, Cx v1.8, GyO/MI/Pedi v1.7, Psiq v1.6, Geri v1.5, Anest v1.6. **Falta TyO** | TRASPASO.md |
+| 7 | 4 dic 2026 | Recetario | Plantillas por padecimiento | Faringoamigdalitis con Centor ≥ 4 o prueba positiva; OMA del adulto con amoxicilina-clavulanato; valaciclovir opcional en Bell; lumbalgia según ACP 2017, sin paracetamol y con omeprazol opcional | Recetario v1.11 | TRASPASO.md |
+| 8 | 4 dic 2026 | MG | Cita de la guía de HTA | AHA/ACC 2025 (sustituye a ACC/AHA 2017); ESC 2024 | MG v1.5.8 | TRASPASO.md |
+| 9 | 4 dic 2026 | Recetario | Plantillas pediátricas por peso | Paracetamol 15 mg/kg c/6 h (tope 1,000 mg por toma; 2,000 mg/día si < 50 kg); amoxicilina faringo 50 mg/kg/día c/12 h; OMA 85 mg/kg/día; azitromicina 12 mg/kg/día × 5 (tope 500 mg) | Recetario v1.12 | PLAN-RECETARIO.md |
+| 9b | 4 dic 2026 | Recetario | Pendientes clínicos de v1.12 | Amoxicilina en OMA pediátrica: tope de 2,000 mg por toma y 4,000 mg/día (AAP 2013); prednisolona en asma con tope GINA por edad (20 / 30 / 40 mg/día); faringo en niños solo con prueba positiva; metocarbamol en lumbalgia del adulto 1,500 mg c/6 h × 3 días; citas de IVU (AAP 2011) y piel (IDSA 2014) | Recetario v1.13 | PLAN-RECETARIO.md |
+| 10 | 4 dic 2026 | Todas | Estilo visual | «Suave», con la misma paleta y las mismas fuentes | Recetario v1.16, Hub v0.10 y las demás | Resident-Assist-plan.md |
+| 11 | 5 dic 2026 | MG | Lípidos | «Sí, apruebo lípidos». Después eligió migrar de ACC/AHA 2018 a ACC/AHA 2026 con PREVENT | MG v1.6.1 | 5d7ff6c, PROPUESTA-MG-v1.6.1-ACC2026.md |
+| 12 | 5 dic 2026 | Derma | Alcance de la app | Con Recetario y foto con IA; «Apruebo esquemas Derma» | Derma v1.0 | PROPUESTA-DERMA-v1.0.md |
+| 13 | 5 dic 2026 | UCI | Alcance de la app | Sin Recetario; «Apruebo criterios UCI» | UCI v1.0 | PROPUESTA-CRITICA-v1.0.md |
+| 14 | 5 dic 2026 | Urg, Derma | Tope pediátrico de adrenalina IM en anafilaxia | 0.3 mg en menores de 12 años (WAO 2020) | Urg v1.7, Derma v1.1 | 34b6fdb, 9ded9c8 |
+| 15 | 5 dic 2026 | Recetario, Derma | Corticoide de potencia media para la dermatitis moderada | Agregar mometasona 0.1 % crema; sin edad capturada, la app propone potencia baja | Recetario v1.18, Derma v1.1 | f5bb22f, 9ded9c8 |
+| 16 | 5 dic 2026 | UCI | Rangos de midazolam y fentanilo en perfusión | Mantener los rangos de Urg, como criterio del médico | UCI v1.1 | 19f97c6 |
+| 17 | 5 dic 2026 | MG | Estatinas en ERC | Tope renal según KDIGO 2013 (bloqueo ⛔ por TFG) | MG v1.6.2 | caa49de |
+| 18 | 5 dic 2026 | MG | Metas de glucosa del adulto mayor | ADA 2026 Tabla 13.1, en ayuno: 80–130 / 90–150 / 100–180 mg/dL según estrato | MG v1.6.2 | caa49de |
+| 19 | 5 dic 2026 | MG | Meta de PA en seguimiento de HTA | < 130/80, alentando PAS < 120; casilla «frágil o ≥ 85 años» para meta individualizada | MG v1.6.4 | PROPUESTA-MG-v1.6.3-HTA.md |
+| 20 | 5 dic 2026 | MG | Etapa 1 sin ECV, DM ni ERC | Fármaco si PREVENT de ECV total ≥ 7.5 % (captura manual) | MG v1.6.4 | PROPUESTA-MG-v1.6.3-HTA.md |
+| 21 | 5 dic 2026 | MG | Etapa 2 | Combinación inicial IECA/ARA2 + amlodipino; clortalidona como tercer fármaco | MG v1.6.4 | PROPUESTA-MG-v1.6.3-HTA.md |
+| 22 | 5 dic 2026 | MG | HTA resistente | Espironolactona solo con TFG ≥ 45 y K ≤ 4.5; 25 mg, máx. 50 mg | MG v1.6.4 | PROPUESTA-MG-v1.6.3-HTA.md |
+| 23 | 5 dic 2026 | Study | Síndrome compartimental y rescate en casos | «Corazón y no cuenta»: extremidad a la altura del corazón; corregir tras un error no cuenta como acierto | Study v0.1.1 | Resident-Assist-plan.md |
+| 24 | 5 dic 2026 | Todas | Plan maestro | «Sí, arranca Fase 0» | Fase 0 (docs) | Esta sesión |
+
+## Pendientes de decisión (no aplicar hasta que haya fila arriba)
+
+- **Fase 0:** ¿v34 y v35 del puente en «Success» en Cloudflare?
+- **Fase 1** (propuesta por defecto en `PLAN-MAESTRO.md` d):
+  - tope de amoxicilina en OMA pediátrica para Pedi y ORL;
+  - paracetamol pediátrico por toma;
+  - metocarbamol en TyO y aviso de Beers;
+  - estatinas en el catálogo;
+  - tramadol en TyO.
+- **Arrastrados:**
+  - Cx: resto del índice de choque.
+  - ORL: prednisona en hipoacusia súbita; Bell en menores de 16 años.
+  - Oftalmo: acetazolamida, manitol, prednisona en ACG y antibiótico del Cuadro Básico.
+  - Radio: premedicación IV pediátrica.
+  - MG: «Grado» → «Etapa»; amlodipino en embarazo.
+  - ENARM: potasio 3.3 o 3.5 en CAD; AAS 81 o 150 mg; volumen del Plan B; edades CENSIA.
+  - Zolpidem y tapentadol.

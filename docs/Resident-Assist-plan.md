@@ -1,25 +1,27 @@
-# Resident Assist — estado y decisiones (2 dic 2026, v0.3 + Cx v1.2)
+# Resident Assist — estado y decisiones (5 dic 2026, Hub v0.16)
+
+> Plan vigente por fases: `docs/PLAN-MAESTRO.md`. Decisiones clínicas aprobadas: `docs/DECISIONES-MEDICO.md`.
 
 ## Publicado
 
 | Pieza | Dónde | Versión |
 |---|---|---|
 | Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.16, 19 módulos activos (lanzador editorial Base44, logo Vara de Esculapio, biblioteca CIE-10 OMS offline con 14,259 códigos y barra lateral de escritorio compartida en `ra-ds-1.0.css`) |
-| MG | `residentassist.app/apps/mg/` | v1.6.3 (91 pruebas, DM2 y Lípidos ACC/AHA 2026 con PREVENT en «Crónicos», autocompletado CIE-10 OMS, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
-| GyO | `residentassist.app/apps/gyo/` | v1.6 (49 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
-| MI | `residentassist.app/apps/mi/` | v1.6 (51 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
-| Pedi | `residentassist.app/apps/pedi/` | v1.6 (53 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
-| Cx | `apps/cx/` | v1.7 (48 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
-| Psiq | `apps/psiq/` | v1.5 (48 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
-| Urg | `apps/urg/` | v1.4 (55 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), Vision IA con recorte |
-| Anest | `apps/anest/` | v1.5 (54 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), Vision IA con recorte; Base44 completo, SOS conservado |
-| Geri | `apps/geri/` | v1.4 (48 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
-| ORL | `apps/orl/` | v1.2 (67 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
-| Oftalmo | `apps/oftalmo/` | v1.2 (65 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
-| Radio | `apps/radio/` | v1.2 (52 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1), derivada de MG |
-| Derma | `apps/derma/` | v1.0 (75 pruebas, derivada de ORL; SCORTEN, DRESS, urticaria, escabiosis, acné, FTU, PASI, potencia de corticoides) |
-| UCI | `apps/uci/` | v1.0 (75 pruebas, derivada de ORL, sin receta; ventilación PBW, APACHE II, SOFA, RASS/CPOT, sepsis, perfusiones con diluciones editables en `ra_v1_uci_diluciones`) |
-| Recetario | `apps/receta/` | v1.20 (98 pruebas, inicio de sesión con PIN/Face ID, vista de escritorio 2 columnas, autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas cifrada con aviso de empalme y comprobante PDF, solicitud de estudios y hoja de referencia NOM-004, controlados LGS art. 226, núcleo RACore 1.1, firma/logo/sello/marca cifrados, 402 genéricos y PDF local; sin IA) |
+| MG | `residentassist.app/apps/mg/` | v1.6.4 (99 pruebas, DM2, Lípidos ACC/AHA 2026 con PREVENT y seguimiento de HTA AHA/ACC 2025 en «Crónicos», autocompletado CIE-10 OMS, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
+| GyO | `residentassist.app/apps/gyo/` | v1.9 (53 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
+| MI | `residentassist.app/apps/mi/` | v1.9 (55 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
+| Pedi | `residentassist.app/apps/pedi/` | v1.9 (57 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
+| Cx | `apps/cx/` | v1.10 (52 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
+| Psiq | `apps/psiq/` | v1.9 (53 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
+| Urg | `apps/urg/` | v1.7 (59 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), Vision IA con recorte |
+| Anest | `apps/anest/` | v1.8 (58 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), Vision IA con recorte; Base44 completo, SOS conservado |
+| Geri | `apps/geri/` | v1.7 (52 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
+| ORL | `apps/orl/` | v1.5 (71 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
+| Oftalmo | `apps/oftalmo/` | v1.5 (69 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), derivada de MG |
+| Radio | `apps/radio/` | v1.4 (54 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1), derivada de MG |
+| Derma | `apps/derma/` | v1.1 (77 pruebas, derivada de ORL; SCORTEN, DRESS, urticaria, escabiosis, acné, FTU, PASI, potencia de corticoides) |
+| UCI | `apps/uci/` | v1.1 (76 pruebas, derivada de ORL, sin receta; ventilación PBW, APACHE II, SOFA, RASS/CPOT, sepsis, perfusiones con diluciones editables en `ra_v1_uci_diluciones`) |
+| Recetario | `apps/receta/` | v1.20 (98 pruebas, inicio de sesión con PIN/Face ID, vista de escritorio 2 columnas, autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas cifrada con aviso de empalme y comprobante PDF, solicitud de estudios y hoja de referencia NOM-004, controlados LGS art. 226, núcleo RACore 1.1, firma/logo/sello/marca cifrados, 403 genéricos y PDF local; sin IA) |
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | Resident Study | `apps/study/` | v0.4 (44 pruebas, tarjeta en Hub v0.15 y E2E, caché `study-v0.4` con 128 recursos; decisión del médico: corregir tras un error no cuenta como acierto): motor de estudio offline para residentes y especialistas, contenido por especialidad en `apps/study/contenido/<id>/` (esquema v1.1 retrocompatible en `ESQUEMA.md`). **15/15 especialidades activas** en `modulos.json`: 8 troncales Nivel 1 con ≥ 2 unidades (`tyo` 20 temas en 3 unidades; `mi`, `cx`, `gyo`, `pedi`, `urg`, `anest`, `mg` 8 temas en 2 unidades c/u) + 7 Nivel 2 (`psiq`, `geri`, `uci`, `oftalmo`, `orl`, `derma`, `radio` 4 temas c/u) = **104 temas en borrador**; resumen con `tabla_rapida`, `banderas_rojas` y `enlaces_assist`, tarjetas SM-2, preguntas de caso, casos interactivos con `error_critico`, selector rápido de especialidad agrupado por nivel, modo residente R1–R4 y especialista («Qué cambió», simulacro), respaldo cifrado propio `ra_v1_study_*`. Propuesta: `docs/PROPUESTA-Resident-Study-v0.1.md` |
 | ENARM Assist | `apps/enarm/` | v1.0 (49 pruebas, tarjeta en Hub v0.16 y caso en la E2E, caché `enarm-v1.0`): simulacros 280/140/50 y especiales (inglés, GPC/NOM, urgencias) con pausa persistida, casos seriados con descarte de distractores, 66 perlas SM-2 en 6 mazos, diagnóstico de brecha por troncal; 24 casos / 80 reactivos en borrador. Notas: `docs/ENARM-Assist-v1.0.md` |
@@ -81,9 +83,11 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
    - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.
    - **Oftalmo:** tope de acetazolamida en el día 2; dosis inicial de manitol; tope de prednisona en arteritis de células gigantes (60 u 80 mg); antibiótico del Cuadro Básico para conjuntivitis.
    - **Radio:** premedicación IV pediátrica.
-   - **Derma:** tope pediátrico de adrenalina 0.3 mg (Urg usa 0.5); potencia media del corticoide tópico en dermatitis moderada (hoy propone baja).
-   - **UCI:** rangos de midazolam y fentanilo en perfusión.
-   - **MG:** regla renal de estatinas; metas de glucosa del adulto mayor por estrato (ver v1.6).
+   - ~~**Derma:** tope pediátrico de adrenalina; potencia media del corticoide~~ resueltos (5 dic 2026: 0.3 mg < 12 años en Urg v1.7 y Derma v1.1; mometasona 0.1 % en Recetario v1.18).
+   - ~~**UCI:** rangos de midazolam y fentanilo~~ resueltos (UCI v1.1: iguales a Urg).
+   - ~~**MG:** regla renal de estatinas; metas de glucosa del adulto mayor~~ resueltas (MG v1.6.2: KDIGO 2013 y ADA 2026).
+   - **MG:** «Grado» → «Etapa» en `calcHta()`; amlodipino en embarazo.
+   - Lista completa y vigente: `docs/DECISIONES-MEDICO.md` → «Pendientes de decisión».
    - ~~**ORL, Oftalmo y Radio:** citar la GPC que corresponda~~ hecho (4 dic 2026, v1.3 de las tres; detalle en `docs/AUDITORIA-GPC-ORL-OFT-RADIO.md`). Las diferencias de dosis GPC frente a guía internacional (Bell, rinosinusitis, otitis externa, faringoamigdalitis) las decide el médico. No enlazar `cenetec-difusion.com` (ya no es del CENETEC; lo vigila `pruebas/dominios-prohibidos.test.cjs`).
 10. **Hoja de ruta de MG «al más alto nivel» (3 dic 2026).** Se hace una versión por bloque; cada bloque clínico pasa por el auditor clínico y por la aprobación escrita del médico.
     - ~~**v1.5 · Historia clínica completa NOM-004:**~~ hecha (3 dic 2026, MG v1.5, clave `ra_v1_mg_hc`).
@@ -92,7 +96,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
       - ~~DM2: metas, metformina según TFG, inicio y titulación de insulina basal.~~ hecha (4 dic 2026, MG v1.6, 74 pruebas).
       - ~~Dislipidemia: riesgo ASCVD (PCE 2013), indicación de estatina (ACC/AHA 2018), metas de LDL (ESC/EAS 2019) y receta de estatina.~~ hecha (4 dic 2026, MG v1.6.1, 80 pruebas); migrada a ACC/AHA 2026 con PREVENT el 5 dic 2026 (misma versión, 85 pruebas).
       - ~~Seguimiento de HTA: etapa AHA/ACC 2025, tomas en casa, meta, escalones, K/TFG y recetas.~~ hecho (5 dic 2026, MG v1.6.4; la v1.6.3 fue la biblioteca CIE-10). Pendientes: «Grado» → «etapa» en `calcHta()` y amlodipino en embarazo (ver `docs/PROPUESTA-MG-v1.6.3-HTA.md`).
-      - Pendiente para el médico: metas de glucosa del adulto mayor por estrato (ADA 2026 Tabla 13.1: 80–130 / 90–150 / 100–180), POR PRECISAR hasta su aprobación.
+      - ~~Metas de glucosa del adulto mayor por estrato~~ aprobadas (MG v1.6.2, ADA 2026 Tabla 13.1: 80–130 / 90–150 / 100–180).
     - **v1.7 · Salud mental y adicciones:** PHQ-9, GAD-7, tamizaje de riesgo suicida, AUDIT-C y tabaquismo (Fagerström y cesación).
     - **v1.8 · Prevención:**
       - Tamizajes por edad y sexo: mama (NOM-041), cervicouterino (NOM-014), colon y próstata.
@@ -126,10 +130,10 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
      - El código de Stitch sirve solo como referencia visual y se reescribe en HTML y CSS sin dependencias.
    - Estado: **el médico la sigue refinando; no implementar hasta que lo pida.**
 
-## Pruebas (1 dic, v0.3)
+## Pruebas (5 dic 2026)
 
 - **Autodiagnóstico, en tema oscuro y claro:** MG 99/99 (v1.6.4, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 52/52 (v1.10), GyO 53/53 (v1.9), MI 55/55 (v1.9), Pedi 57/57 (v1.9), ORL 71/71 (v1.5), Oftalmo 69/69 (v1.5), Radio 54/54 (v1.4), Derma 77/77 (v1.1), UCI 76/76 (v1.1), Psiq 53/53 (v1.9), Urg 59/59 (v1.7), Geri 52/52 (v1.7), Anest 58/58 (v1.8), Recetario 98/98 (v1.20), Ritmo 12/12 (v1.0), Resident Study 44/44 (v0.4), ENARM 49/49 (v1.0) y TyO 80/80 (dentro de `apps/tyo/`).
-- **Punta a punta, Hub y 10 apps en un solo origen con el puente v33:** 28/28. Cubre:
+- **Punta a punta (`pruebas/e2e_ra.cjs`), Hub y 19 módulos en un solo origen con el puente local:** 164/164 (5 dic 2026). Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
   - Ninguna clave clínica sin prefijo.

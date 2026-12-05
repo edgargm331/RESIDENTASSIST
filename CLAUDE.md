@@ -43,6 +43,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 - **Repos v1.0 de cada especialidad** (`mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST`): son históricos. La fuente vigente es `apps/`.
 
 **Historia y decisiones:** `docs/Resident-Assist-plan.md`. Léelo antes de proponer.
+**Plan vigente y reglas de calidad:** `docs/PLAN-MAESTRO.md`. **Decisiones clínicas aprobadas:** `docs/DECISIONES-MEDICO.md` (sin fila ahí no se cambia ninguna dosis ni criterio).
 
 ## Datos en el teléfono (un solo origen → `localStorage` compartido)
 - **Compartido (`ra_v1_`):**
@@ -51,7 +52,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
   - `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`
   - `hist_ttl`
   - `rol`, el rol cíclico. Los campos canónicos son `cada` e `inicio`: todos los escriben y todos los leen primero. Los alias (`pattern`/`anchor`, `freq`/`start`) se escriben además.
-- **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri, orl, oftalmo, radio, derma, uci, enarm, ritmo con `ra_v1_ritmo_*`), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
+- **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri, orl, oftalmo, radio, derma, uci, study, enarm, ritmo con `ra_v1_ritmo_*`), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
 - **Nunca borres ni renombres una clave existente**; lo nuevo va en claves nuevas.
 - **Migraciones:** solo fuera de `/apps/`. Copiar, verificar y después retirar la copia vieja.
 - **Respaldo cifrado:** AES-GCM 256 con PBKDF2-SHA256 de 600,000 iteraciones. Lee los viejos de 120,000. Nunca lleva tokens ni `apikey`. El de cada app no pisa a las demás.

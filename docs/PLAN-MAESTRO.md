@@ -10,7 +10,7 @@
 
 | Módulo | Versión | Pruebas | Caché | En el Hub | «POR PRECISAR» | Nota |
 |---|---|---|---|---|---|---|
-| Hub | v0.16 | e2e 154+ | resident-assist-hub-v0.16 | — | — | 19 módulos activos |
+| Hub | v0.16 | e2e 164 | resident-assist-hub-v0.16 | — | — | 19 módulos activos |
 | MG | v1.6.4 | 99 | mg-assist-v1.6.4 | sí | 38 | Pendiente: «Grado» → «Etapa» y amlodipino en embarazo |
 | Cx | v1.10 | 52 | cx-assist-v1.10 | sí | 0 | Contenido anterior a la regla; **falta auditarlo** |
 | GyO | v1.9 | 53 | gyo-assist-v1.9 | sí | 0 | Falta auditarlo |

@@ -1,11 +1,38 @@
 # TRASPASO ACTUAL — Resident Assist (5 dic 2026, Claude Code)
 
-> Lee esta sección primero. Lo de abajo («2 dic 2026») es historia.
+> Lee «Estado actual» primero. Las tandas de abajo son historia.
 
 ## Regla con Antigravity
 Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al terminar. Nunca dejes trabajo sin commit al cambiar de herramienta.
 
-## Última tanda: Derma y UCI + Hub v0.11 (5 dic 2026)
+## Al empezar cualquier sesión (desde el 5 dic 2026)
+1. `git pull` y `git status`. Si hay cambios sin commit de otra sesión, **no se tocan**: se pregunta al médico.
+2. Leer esta sección, `docs/DECISIONES-MEDICO.md` y `docs/PLAN-MAESTRO.md` (fases, definición de terminado y plantillas de agentes).
+3. Al cerrar: commit + push y reescribir esta sección «Estado actual».
+
+## Estado actual (5 dic 2026, después de la Fase 0 del plan maestro)
+- **En vivo:** Hub v0.16 con 19 módulos. E2E 164/164. Versiones y pruebas en la tabla de `CLAUDE.md`.
+- **Publicado desde Hub v0.11 (en orden):**
+  - Urg v1.7, Recetario v1.18, Derma v1.1, UCI v1.1 y MG v1.6.2 (decisiones del 5 dic).
+  - Design System `ra-ds-1.0.css` (f34731a).
+  - Recetario v1.19 (escritorio).
+  - Hub v0.12–v0.14.
+  - CIE-10 offline `core/ra-cie10-1.0.js` con Recetario v1.20 y MG v1.6.3 (f5d51db).
+  - Resident Study v0.1–v0.4 (104 temas en borrador) y Hub v0.15.
+  - MG v1.6.4: seguimiento de HTA (548425f).
+  - ENARM v1.0 (f3649bf) y Hub v0.16 (16382fb).
+  - Plan maestro (66504b8).
+- **Fase 0 (este cierre):**
+  - bitácora `docs/DECISIONES-MEDICO.md` con 24 decisiones;
+  - plan, CLAUDE.md y este traspaso al día;
+  - `.gitattributes` (LF).
+- **A medias:** `herramientas/parches/patch_study_v0.2.py` sigue sin commit. Lo publica la sesión que lo creó.
+- **Espera al médico:**
+  - confirmar el puente v34 y v35 en Cloudflare;
+  - las decisiones de la Fase 1 (unificar dosis), con sus opciones por defecto en `PLAN-MAESTRO.md`.
+- **Siguiente:** Fase 1. Crear `docs/DOSIS-CANONICAS.md` y `pruebas/dosis-cruzadas.test.cjs`; después, una versión por app.
+
+## Tanda: Derma y UCI + Hub v0.11 (5 dic 2026)
 - **Derma Assist v1.0** (`apps/derma/`, 75 pruebas) y **UCI Assist v1.0** (`apps/uci/`, 75 pruebas), plantilla A derivadas de ORL (UCI sin receta). Propuestas: `docs/PROPUESTA-DERMA-v1.0.md`, `docs/PROPUESTA-CRITICA-v1.0.md`.
 - **Hub v0.11:** tarjetas en vivo, buscador, respaldo (`BK_APP_IDS`/`BK_LABELS`), 17 especialidades activas. Parche: `herramientas/parches/patch_hub_v0.11.py`. e2e ampliado a las dos apps (143 bien); `ra-core.test.cjs` no se amplía porque compara contra 4f497a8, donde derma y uci no existen; su equivalencia con RACore la cubre su autodiagnóstico.
 - Publicado en tres commits: Derma v1.0, UCI v1.0 y Hub v0.11. Antes ya se publicaron MG v1.6 (DM2), MG v1.6.1 (lípidos ACC/AHA 2026 + PREVENT) y Recetario v1.17.
