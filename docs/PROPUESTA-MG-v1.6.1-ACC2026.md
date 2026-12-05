@@ -1,6 +1,6 @@
 # Propuesta MG v1.6.1: dislipidemia con ACC/AHA 2026 + PREVENT
 
-**Aprobada (migración) por el médico el 4 dic 2026; dosis por intensidad aprobadas; decisión renal conservadora por defecto pendiente de confirmar.**
+**Aprobada (migración) por el médico el 4 dic 2026; dosis por intensidad aprobadas; regla renal (KDIGO 2013) confirmada por el médico el 5 dic 2026: rosuvastatina máximo 10 mg con TFG < 60 y atorvastatina máximo 20 mg con TFG < 30, ambas como ⛔ (MG v1.6.2). Metas de ayuno del adulto mayor (ADA 2026, Tabla 13.1) también confirmadas.**
 
 Fecha de la investigación: 5 dic 2026. Es solo investigación: no cambia dosis ni criterios. Todo lo clínico necesita la aprobación escrita del Dr. Garduño antes de programarse.
 
@@ -345,7 +345,7 @@ Mensaje 4: las metas regresan. El no-HDL siempre va 30 mg/dL por encima del LDL.
 3. **Pruebas del autodiagnóstico:** los casos 1–4 de 1.6 (±0.1) y un caso fuera de rango (edad 29 → no calcula).
 4. **PCE:** se retira o se rotula como histórica (sección 2.6).
 5. **Ajuste renal:** según la sección 3, con la decisión del médico sobre ERC con ASCVD.
-   - **Pendiente del médico (5 dic 2026):** la regla renal quedó en su versión conservadora, por confirmar: avisos ⚠️ (KDIGO 2013) y ⛔ solo por ficha técnica UE; en diálisis no se agrega la estatina de forma automática.
+   - **Confirmado por el médico (5 dic 2026):** regla renal KDIGO 2013 como bloqueo ⛔ (rosuvastatina > 10 mg con TFG < 60; atorvastatina > 20 mg con TFG < 30); en diálisis no se inicia estatina. Implementado en MG v1.6.2.
 6. **Citas en pantalla:**
    - ACC/AHA 2026 (Circulation 2026;153; DOI 10.1161/CIR.0000000000001423);
    - Khan 2024;

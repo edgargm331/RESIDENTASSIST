@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.6.1 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.6.2 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -657,7 +657,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.6.1</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.6.2</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1602,7 +1602,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.6.1</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.6.2</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1671,7 +1671,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.1</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.2</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1711,8 +1711,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (88 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (88)</button>
+        <h4>Autodiagnóstico determinístico (90 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (90)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1870,7 +1870,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.1", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.2", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -2506,10 +2506,10 @@
       // Metas ADA 2026 (la NOM-015-SSA2-2010 fija metas distintas; se muestran aparte)
       function dm2Meta(edad, estrato) {
         if (Number.isFinite(edad) && edad >= 65) {
-          const base = { ayuno: null, pp: null, pendiente: false, nota: "Glucosas de ayuno y posprandial: individualizar (POR PRECISAR)." };
-          if (estrato === "sano") return Object.assign(base, { grupo: "adulto mayor sano", a1cTxt: "&lt; 7.0–7.5 %", a1cMax: 7.5 });
-          if (estrato === "complejo") return Object.assign(base, { grupo: "adulto mayor complejo / intermedio", a1cTxt: "&lt; 8.0 %", a1cMax: 8.0 });
-          if (estrato === "muy_complejo") return Object.assign(base, { grupo: "adulto mayor muy complejo / mala salud", a1cTxt: "sin meta de HbA1c (evitar hipoglucemia e hiperglucemia sintomática)", a1cMax: null });
+          const base = { ayuno: null, pp: null, pendiente: false, nota: "Glucosa posprandial: individualizar (POR PRECISAR)." };
+          if (estrato === "sano") return Object.assign(base, { grupo: "adulto mayor sano", ayuno: "80–130 mg/dL", a1cTxt: "&lt; 7.0–7.5 %", a1cMax: 7.5 });
+          if (estrato === "complejo") return Object.assign(base, { grupo: "adulto mayor complejo / intermedio", ayuno: "90–150 mg/dL", a1cTxt: "&lt; 8.0 %", a1cMax: 8.0 });
+          if (estrato === "muy_complejo") return Object.assign(base, { grupo: "adulto mayor muy complejo / mala salud", ayuno: "100–180 mg/dL", a1cTxt: "sin meta de HbA1c (evitar hipoglucemia e hiperglucemia sintomática)", a1cMax: null });
           return Object.assign(base, { grupo: "adulto mayor", a1cTxt: "elige el estrato del adulto mayor", a1cMax: null, pendiente: true });
         }
         return { grupo: "adulto", a1cTxt: "&lt; 7 %", a1cMax: 7, ayuno: "80–130 mg/dL", pp: "&lt; 180 mg/dL (1–2 h después de comer)", pendiente: false, nota: "" };
@@ -2578,7 +2578,7 @@
         const m = dm2Meta(edad, $("dm2-estrato").value);
         const sobreMeta = Number.isFinite(a1c) && m.a1cMax !== null && a1c > m.a1cMax;
         add(m.pendiente || sobreMeta ? "warn" : "ok", "Meta (ADA 2026, " + m.grupo + ")",
-          "HbA1c " + m.a1cTxt + (m.ayuno ? " · ayuno " + m.ayuno + " · posprandial " + m.pp : "") + (m.nota ? ". " + m.nota : "") + (sobreMeta ? " HbA1c actual " + a1c + " % por arriba de la meta." : "") + " NOM-015-SSA2-2010 (DOF 23/11/2010), Apéndice: ayuno 70–130, posprandial 2 h &lt; 140, HbA1c &lt; 7 % (ADA 2026 usa ayuno 80–130 y posprandial &lt; 180).");
+          "HbA1c " + m.a1cTxt + (m.ayuno ? " · ayuno " + m.ayuno : "") + (m.pp ? " · posprandial " + m.pp : "") + (m.nota ? ". " + m.nota : "") + (sobreMeta ? " HbA1c actual " + a1c + " % por arriba de la meta." : "") + " NOM-015-SSA2-2010 (DOF 23/11/2010), Apéndice: ayuno 70–130, posprandial 2 h &lt; 140, HbA1c &lt; 7 % (ADA 2026 usa ayuno 80–130 y posprandial &lt; 180).");
 
         const mt = computeMetforminaTfg(tfg);
         let mbody = mt.txt;
@@ -2695,7 +2695,7 @@
       }
       const LIP_DIALISIS = "No iniciar estatina en diálisis (KDIGO 2013); si ya la toma, continuar y agregarla a mano.";
       const LIP_HFHE = "Hipercolesterolemia familiar heterocigota (HFHe): sospecharla con LDL ≥ 190 y antecedente familiar; su conducta específica es POR PRECISAR.";
-      const LIP_KDIGO30 = "ACC/AHA 2026 pide alta intensidad en ERC G3+ con ECV; KDIGO 2013 sugiere atorvastatina 20 mg: decisión del médico (POR PRECISAR).";
+      const LIP_KDIGO30 = "ACC/AHA 2026 pide alta intensidad en ERC G3+ con ECV; KDIGO 2013 sugiere atorvastatina 20 mg (criterio del médico).";
       const LIP_POT = "Potenciadores de riesgo (considerarlos en el riesgo limítrofe, 2a): antecedente familiar de ASCVD prematura; ascendencia de mayor riesgo (sudasiática, filipina); Lp(a) ≥ 125 nmol/L (50 mg/dL); enfermedades inflamatorias crónicas; menopausia antes de los 45 años o complicaciones del embarazo; con PCRas ≥ 2 mg/L en 2 ocasiones, la alta intensidad es útil (2a). Lista completa de la Tabla 13: POR PRECISAR.";
       const LIP_CAC = "CAC = 0 puede diferir la estatina y repetir el CAC en 3–7 años, excepto con LDL ≥ 190, DM y edad &gt; 40, tabaquismo actual o antecedente familiar fuerte (2a). CAC &gt; 0: iniciar, sobre todo con CAC ≥ 100.";
       // Indicación de estatina (ACC/AHA 2026). o = { ecv, ldl, dm, dmPot, tfg, edad, riesgo (%) }
@@ -2811,7 +2811,7 @@
         let ibody = ind.txt;
         if (ind.nivel === "alta" || ind.nivel === "moderada" || ind.nivel === "considerar") {
           ibody += " " + LIP_DOSIS[ind.nivel === "alta" ? "alta" : "moderada"];
-          if (Number.isFinite(tfg) && tfg < 60) ibody += " Rosuvastatina con TFG &lt; 60: máximo 20 mg/día (ficha técnica UE); KDIGO 2013 sugiere máximo 10 mg; con TFG &lt; 30, iniciar 5 mg y máximo 10 mg/día (ficha técnica UE; POR PRECISAR cotejo)." + (ind.nivel === "alta" ? " Con intensidad alta, sugiere atorvastatina." : "");
+          if (Number.isFinite(tfg) && tfg < 60) ibody += " Rosuvastatina con TFG &lt; 60: máximo 10 mg/día (KDIGO 2013); con TFG &lt; 30, iniciar 5 mg (ficha técnica UE)." + (ind.nivel === "alta" ? " Con intensidad alta, sugiere atorvastatina." : "");
           ibody += " Ezetimiba 10 mg c/24 h si no se alcanza la meta con la estatina a la dosis máxima tolerada. Contraindicaciones: embarazo/lactancia y hepatopatía activa. Vigilancia: perfil lipídico a las 4–12 semanas del inicio o del ajuste (ACC/AHA 2018; POR PRECISAR en la guía 2026); CK solo si hay síntomas musculares.";
         }
         if (cat === "intermedio" || cat === "limítrofe") ibody += " " + LIP_CAC;
@@ -2888,8 +2888,8 @@
         losartan: { gen: "Losartán", pres: "tabletas de 50 mg", mg: 50, uni: "tableta", via: "oral", max: 100, pregAvoid: true },
         amlodipino: { gen: "Amlodipino", pres: "tabletas de 5 mg", mg: 5, uni: "tableta", via: "oral", max: 10 },
         metformina: { gen: "Metformina", pres: "tabletas de 850 mg", mg: 850, uni: "tableta", via: "oral", max: 2550, minTfg: 30, tfgTope: { tfg: 45, max: 1000 } },
-        atorvastatina: { gen: "Atorvastatina", pres: "tabletas de 20 mg", mg: 20, pm: [20, 40], uni: "tableta", via: "oral", max: 80, tfgAviso: { tfg: 30, max: 20, txt: "KDIGO 2013 sugiere 20 mg en ERC G3a–G5; ACC/AHA 2026 pide alta intensidad con ECV: decisión del médico" }, pregAvoid: true, crono: true },
-        rosuvastatina: { gen: "Rosuvastatina", pres: "tabletas de 10 mg", mg: 10, pm: [5, 10, 20], uni: "tableta", via: "oral", max: 40, tfgTope: [{ tfg: 30, max: 10, src: "ficha técnica UE" }, { tfg: 60, max: 20, src: "ficha técnica UE" }], tfgAviso: { tfg: 60, max: 10, txt: "KDIGO 2013 sugiere máximo 10 mg con TFG < 60" }, pregAvoid: true, crono: true },
+        atorvastatina: { gen: "Atorvastatina", pres: "tabletas de 20 mg", mg: 20, pm: [20, 40], uni: "tableta", via: "oral", max: 80, tfgTope: { tfg: 30, max: 20, txt: "KDIGO 2013: 20 mg en ERC con TFG < 30 (criterio del médico)" }, pregAvoid: true, crono: true },
+        rosuvastatina: { gen: "Rosuvastatina", pres: "tabletas de 10 mg", mg: 10, pm: [5, 10, 20], uni: "tableta", via: "oral", max: 40, tfgTope: [{ tfg: 30, max: 10, src: "ficha técnica UE" }, { tfg: 60, max: 10, txt: "KDIGO 2013: máximo 10 mg con TFG < 60" }], pregAvoid: true, crono: true },
         ezetimiba: { gen: "Ezetimiba", pres: "tabletas de 10 mg", mg: 10, uni: "tableta", via: "oral", max: 10, pregAvoid: true, crono: true },
         insulina_glargina: { gen: "Insulina glargina", pres: "solución inyectable 100 UI/mL (U-100), pluma de 3 mL = 300 UI", mg: null, uni: "pluma", via: "subcutánea", ui: true, uiTam: 300, envMed: "de 3 mL (300 UI)" },
         insulina_nph: { gen: "Insulina NPH", pres: "suspensión inyectable 100 UI/mL (U-100), frasco de 10 mL = 1,000 UI", mg: null, uni: "frasco", via: "subcutánea", ui: true, uiTam: 1000, envMed: "de 10 mL (1,000 UI)" },
@@ -3052,10 +3052,10 @@
             const kdigo = t30 && niv === "alta";
             if (kdigo) { est = "atorvastatina"; guide += "• TFG < 30: " + LIP_KDIGO30 + "\n"; }
             const rosuRenal = est === "rosuvastatina" && t30;
-            const mg = est === "atorvastatina" ? (kdigo ? 20 : niv === "alta" ? 40 : 20) : rosuRenal ? 5 : (niv === "alta" ? 20 : 10);
+            const mg = est === "atorvastatina" ? (kdigo ? 20 : niv === "alta" ? 40 : 20) : rosuRenal ? 5 : t60 ? 10 : (niv === "alta" ? 20 : 10);
             items.push({ key: est, cant: 1, freq: 24, dias: 30, nota: "a la misma hora todos los días", mgTab: mg });
-            guide += "• Estatina de intensidad " + niv + ": " + MG_DRUGS[est].gen.toLowerCase() + " " + mg + " mg c/24 h por 30 días (" + (kdigo ? "TFG < 30: tope de KDIGO 2013" : niv === "alta" ? "alta: atorvastatina 40–80 mg o rosuvastatina 20–40 mg" : "moderada: atorvastatina 10–20 mg o rosuvastatina 5–10 mg") + ").\n";
-            if (est === "rosuvastatina" && t60) guide += "• TFG < 60: rosuvastatina máximo 20 mg/día (ficha técnica UE); KDIGO 2013 sugiere máximo 10 mg; con TFG < 30, iniciar 5 mg y máximo 10 mg/día (ficha técnica UE; POR PRECISAR cotejo).\n";
+            guide += "• Estatina de intensidad " + niv + ": " + MG_DRUGS[est].gen.toLowerCase() + " " + mg + " mg c/24 h por 30 días (" + (kdigo ? "TFG < 30: tope de KDIGO 2013" : niv === "alta" ? (est === "rosuvastatina" && t60 && !t30 ? "intensidad alta (rosuvastatina 20–40 mg); con TFG < 60 el tope renal KDIGO 2013 la limita a 10 mg" : "alta: atorvastatina 40–80 mg o rosuvastatina 20–40 mg") : "moderada: atorvastatina 10–20 mg o rosuvastatina 5–10 mg") + ").\n";
+            if (est === "rosuvastatina" && t60) guide += "• TFG < 60: rosuvastatina máximo 10 mg/día (KDIGO 2013); con TFG < 30, iniciar 5 mg (ficha técnica UE).\n";
           } else guide += "• Sin estatina en este protocolo: elige la intensidad o calcula la indicación en Crónicos · Lípidos.\n";
           if (c.lipEze) {
             items.push({ key: "ezetimiba", cant: 1, freq: 24, dias: 30, nota: "", mgTab: 10 });
@@ -3115,7 +3115,7 @@
           let tope = false;
           if (d.tfgTope && Number.isFinite(ctx.tfg)) {
             const tt = [].concat(d.tfgTope).sort((a, b) => a.tfg - b.tfg).find((x) => ctx.tfg < x.tfg && fx.dailyMg > x.max);
-            if (tt) { tope = true; warns.push("⛔ " + d.gen + " con TFG < " + tt.tfg + ": máximo " + tt.max.toLocaleString("en-US") + " mg/día" + (tt.src ? " (" + tt.src + ")" : "")); }
+            if (tt) { tope = true; warns.push("⛔ " + (tt.txt || d.gen + " con TFG < " + tt.tfg + ": máximo " + tt.max.toLocaleString("en-US") + " mg/día" + (tt.src ? " (" + tt.src + ")" : ""))); }
           }
           if (d.tfgAviso && !tope && Number.isFinite(ctx.tfg) && ctx.tfg < d.tfgAviso.tfg && fx.dailyMg > d.tfgAviso.max) warns.push("⚠️ " + d.gen + ": " + d.tfgAviso.txt + ".");
         });
@@ -5275,7 +5275,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 88 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 90 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -5399,7 +5399,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 88 Pruebas Determinísticas Reales
+      // 90 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -6044,13 +6044,13 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
               d.meta === 116 && d.enMeta === true && d.redPct === 0 && e.enMeta === true && lipMetaEsc("", 100) === null && lipMetaEsc("alto", NaN).redPct === null &&
               /edad 55 a, CT 213, HDL 50, LDL 130, TAS 120, riesgo ASCVD a 10 años 5.3 %, meta de LDL &lt; 70/.test(t) && !/paciente|nombre|CURP|NSS|expediente/i.test(t);
           }],
-          ["v1.6.1 Lípidos: rosuvastatina 40 mg con TFG 50 da ⛔ (tope 20) y 20 mg no; con TFG 25 el tope es 10; atorvastatina 80 mg sin ⛔ y 120 mg con ⛔; ezetimiba máximo 10 mg", () => {
+          ["v1.6.2 Lípidos: rosuvastatina 20 mg con TFG 50 da ⛔ (tope 10) y 10 mg no; con TFG 25 el tope es 10; atorvastatina 80 mg sin ⛔ y 120 mg con ⛔; ezetimiba máximo 10 mg", () => {
             const w = (key, cant, tfg, mgTab) => validateReceta([{ key, cant, freq: 24, dias: 30, nota: "", mgTab }], { tfg });
             const r40 = w("rosuvastatina", 2, 50, 20), r20 = w("rosuvastatina", 1, 50, 20), s20 = w("rosuvastatina", 1, 25, 20), s10 = w("rosuvastatina", 1, 25, 10), a80 = w("atorvastatina", 2, 90, 40), a120 = w("atorvastatina", 3, 90, 40);
             const tt = MG_DRUGS.rosuvastatina.tfgTope;
-            return Array.isArray(tt) && tt.length === 2 && tt[0].tfg === 30 && tt[0].max === 10 && tt[1].tfg === 60 && tt[1].max === 20 && MG_DRUGS.metformina.tfgTope.tfg === 45 &&
+            return Array.isArray(tt) && tt.length === 2 && tt[0].tfg === 30 && tt[0].max === 10 && tt[1].tfg === 60 && tt[1].max === 10 && MG_DRUGS.metformina.tfgTope.tfg === 45 &&
               MG_DRUGS.atorvastatina.max === 80 && MG_DRUGS.rosuvastatina.max === 40 && MG_DRUGS.ezetimiba.max === 10 &&
-              r40.some((x) => x.startsWith("⛔") && /TFG < 60: máximo 20 mg\/día/.test(x)) && !r20.some((x) => x.startsWith("⛔")) &&
+              r40.some((x) => x.startsWith("⛔") && /KDIGO 2013: máximo 10 mg con TFG < 60/.test(x)) && !w("rosuvastatina", 1, 50, 10).some((x) => x.startsWith("⛔")) &&
               s20.some((x) => x.startsWith("⛔") && /TFG < 30: máximo 10 mg\/día/.test(x)) && !s10.some((x) => x.startsWith("⛔")) && w("rosuvastatina", 2, 90, 20).length === 0 &&
               a80.length === 0 && a120.some((x) => x.startsWith("⛔") && /excede el máximo/.test(x)) && w("ezetimiba", 2, 90, 10).some((x) => x.startsWith("⛔")) && w("ezetimiba", 1, 90, 10).length === 0 &&
               validateReceta([{ key: "atorvastatina", cant: 1, freq: 24, dias: 30, nota: "" }], { tfg: 90, embarazo: true }).some((x) => /EMBARAZO/.test(x)) &&
@@ -6066,18 +6066,18 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             const bor = raBuildBorrador({ ficha: null, items: b.items, ctx: { tfg: 90, edad: 55, peso: 80, alergiaBL: false, embarazo: false, hepato: false }, proto: "lipidos", blocked: false });
             return a.items.length === 1 && a.items[0].key === "atorvastatina" && a.items[0].mgTab === 40 && a.items[0].freq === 24 && a.items[0].dias === 30 && /40 mg c\/24 h/.test(a.guide) && validateReceta(a.items, { tfg: 90 }).length === 0 &&
               b.items.length === 2 && b.items[0].key === "rosuvastatina" && b.items[0].mgTab === 10 && b.items[1].key === "ezetimiba" && a.items.every((x) => x.key !== "ezetimiba") &&
-              r.items.length === 1 && r.items[0].key === "atorvastatina" && m.items[0].key === "rosuvastatina" && m.items[0].mgTab === 5 && /POR PRECISAR cotejo/.test(m.guide) &&
+              r.items.length === 1 && r.items[0].key === "atorvastatina" && m.items[0].key === "rosuvastatina" && m.items[0].mgTab === 5 && !/POR PRECISAR cotejo/.test(m.guide) && /rosuvastatina máximo 10 mg\/día \(KDIGO 2013\)/.test(m.guide) &&
               z.items.length === 0 && /embarazo\/lactancia y hepatopatía activa/.test(a.guide) && /4–12 semanas/.test(a.guide) &&
               !!bor && bor.items[0].catId === "rosuvastatina" && bor.items[1].catId === "ezetimiba" && bor.items[0].mgToma === 10 && bor.items[0].pres === "tabletas de 10 mg" && bor.items[0].cant === 30;
           }],
-          ["v1.6.1 Lípidos: TFG 25 con intensidad alta cambia a atorvastatina 20 mg con el aviso de KDIGO 2013; TFG 45 deja rosuvastatina 20 mg sin ⛔; TFG 90 sigue en 40 mg; indicaciones con anticoncepción", () => {
+          ["v1.6.1 Lípidos: TFG 25 con intensidad alta cambia a atorvastatina 20 mg con el aviso de KDIGO 2013; TFG 45 con rosuvastatina baja a 10 mg sin ⛔; TFG 90 sigue en 40 mg; indicaciones con anticoncepción", () => {
             const base = { edad: 55, peso: 80, tfg: 90, redflags: 0 };
             const a = buildProtocolData("lipidos", Object.assign({}, base, { tfg: 25, lipInt: "alta", lipEst: "atorvastatina" }));
             const b = buildProtocolData("lipidos", Object.assign({}, base, { tfg: 25, lipInt: "alta", lipEst: "rosuvastatina" }));
             const c = buildProtocolData("lipidos", Object.assign({}, base, { tfg: 45, lipInt: "alta", lipEst: "rosuvastatina" }));
             const d = buildProtocolData("lipidos", Object.assign({}, base, { lipInt: "alta", lipEst: "atorvastatina" }));
-            return a.items[0].key === "atorvastatina" && a.items[0].mgTab === 20 && b.items[0].key === "atorvastatina" && b.items[0].mgTab === 20 && /KDIGO 2013 sugiere atorvastatina 20 mg: decisión del médico \(POR PRECISAR\)/.test(a.guide) &&
-              validateReceta(a.items, { tfg: 25 }).length === 0 && c.items[0].key === "rosuvastatina" && c.items[0].mgTab === 20 && !validateReceta(c.items, { tfg: 45 }).some((x) => x.startsWith("⛔")) &&
+            return a.items[0].key === "atorvastatina" && a.items[0].mgTab === 20 && b.items[0].key === "atorvastatina" && b.items[0].mgTab === 20 && /KDIGO 2013 sugiere atorvastatina 20 mg \(criterio del médico\)/.test(a.guide) &&
+              validateReceta(a.items, { tfg: 25 }).length === 0 && c.items[0].key === "rosuvastatina" && c.items[0].mgTab === 10 && !validateReceta(c.items, { tfg: 45 }).some((x) => x.startsWith("⛔")) &&
               d.items[0].mgTab === 40 && !/KDIGO 2013 sugiere/.test(d.guide) && /Si puede embarazarse, usar método anticonceptivo\./.test(d.indic);
           }],
           ["v1.6.1 Lípidos: casilla «En diálisis» (calculadora y Recetas) con el aviso «No iniciar estatina en diálisis (KDIGO 2013); si ya la toma, continuar»", () => {
@@ -6108,18 +6108,30 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
               m({ cat: "intermedio", cac: "1-99" }).meta === 100 && m({ cat: "intermedio", cac: "1-99-p75" }).meta === 70 && m({ cat: "intermedio", cac: "1-99-p75" }).noHdl === 100 &&
               o("1-99") === "1–99 y < p75" && o("1-99-p75") === "1–99 y ≥ p75";
           }],
-          ["v1.6.1 Lípidos: renal conservador (rosuvastatina > 20 mg y TFG < 60 ⛔ ficha técnica UE; > 10 mg ⚠️ KDIGO; atorvastatina > 20 mg y TFG < 30 ⚠️) y diálisis sin estatina automática", () => {
+          ["v1.6.2 Lípidos: renal KDIGO 2013 (rosuvastatina > 10 mg y TFG < 60 ⛔; atorvastatina > 20 mg y TFG < 30 ⛔) y diálisis sin estatina automática", () => {
             const w = (key, cant, tfg, mgTab) => validateReceta([{ key, cant, freq: 24, dias: 30, nota: "", mgTab }], { tfg });
             const r40 = w("rosuvastatina", 2, 50, 20), r20 = w("rosuvastatina", 1, 50, 20), r10 = w("rosuvastatina", 1, 50, 10), r20s = w("rosuvastatina", 1, 25, 20), a40 = w("atorvastatina", 1, 25, 40), a20 = w("atorvastatina", 1, 25, 20), a40n = w("atorvastatina", 1, 60, 40);
             const base = { edad: 60, peso: 80, tfg: 10, redflags: 0, lipInt: "moderada", lipEst: "atorvastatina" };
             const d = buildProtocolData("lipidos", Object.assign({}, base, { lipDial: true })), e = buildProtocolData("lipidos", Object.assign({}, base, { lipDial: true, lipEze: true }));
             const i1 = lipIndicacion({ edad: 60, ldl: 120, tfg: 20, dial: true }), i2 = lipIndicacion({ edad: 60, ldl: 120, tfg: 20 });
-            return r40.some((x) => x.startsWith("⛔") && /\(ficha técnica UE\)/.test(x)) && !r40.some((x) => x.startsWith("⚠️")) &&
-              !r20.some((x) => x.startsWith("⛔")) && r20.some((x) => x.startsWith("⚠️") && /KDIGO 2013 sugiere máximo 10 mg con TFG < 60/.test(x)) && r10.length === 0 &&
+            return r40.some((x) => x.startsWith("⛔") && /KDIGO 2013: máximo 10 mg con TFG < 60/.test(x)) && !r40.some((x) => x.startsWith("⚠️")) &&
+              r20.some((x) => x.startsWith("⛔") && /KDIGO 2013: máximo 10 mg con TFG < 60/.test(x)) && r10.length === 0 &&
               r20s.some((x) => x.startsWith("⛔")) &&
-              a40.some((x) => x.startsWith("⚠️") && /KDIGO 2013 sugiere 20 mg en ERC G3a–G5; ACC\/AHA 2026 pide alta intensidad con ECV: decisión del médico/.test(x)) && !a40.some((x) => x.startsWith("⛔")) && a20.length === 0 && a40n.length === 0 &&
+              a40.some((x) => x.startsWith("⛔") && /KDIGO 2013: 20 mg en ERC con TFG < 30 \(criterio del médico\)/.test(x)) && !a40.some((x) => x.startsWith("⚠️")) && a20.length === 0 && a40n.length === 0 &&
               d.items.length === 0 && /No iniciar estatina en diálisis \(KDIGO 2013\); si ya la toma, continuar y agregarla a mano/.test(d.guide) && !/Estatina de intensidad/.test(d.guide) &&
               e.items.length === 1 && e.items[0].key === "ezetimiba" && i2.nivel === "moderada" && i1.nivel !== "moderada" && i1.txt === LIP_DIALISIS;
+          }],
+          ["v1.6.2 Renal estatinas: rosuvastatina 20 mg con TFG 50 ⛔ y 10 mg sin ⛔; atorvastatina 40 mg con TFG 25 ⛔ y 20 mg sin ⛔; protocolo con rosuvastatina y TFG 45 nunca pasa de 10 mg", () => {
+            const w = (key, cant, tfg, mgTab) => validateReceta([{ key, cant, freq: 24, dias: 30, nota: "", mgTab }], { tfg });
+            const r20 = w("rosuvastatina", 1, 50, 20), r10 = w("rosuvastatina", 1, 50, 10), a40 = w("atorvastatina", 1, 25, 40), a20 = w("atorvastatina", 1, 25, 20);
+            const p = buildProtocolData("lipidos", { edad: 55, peso: 80, tfg: 45, redflags: 0, lipInt: "alta", lipEst: "rosuvastatina" });
+            return r20.some((x) => x.startsWith("⛔") && /KDIGO 2013: máximo 10 mg con TFG < 60/.test(x)) && !r10.some((x) => x.startsWith("⛔")) &&
+              a40.some((x) => x.startsWith("⛔") && /KDIGO 2013: 20 mg en ERC con TFG < 30 \(criterio del médico\)/.test(x)) && !a20.some((x) => x.startsWith("⛔")) &&
+              p.items[0].key === "rosuvastatina" && p.items[0].mgTab === 10 && validateReceta(p.items, { tfg: 45 }).length === 0;
+          }],
+          ["v1.6.2 DM2 adulto mayor: metas de ayuno ADA 2026 Tabla 13.1 (sano 80–130, complejo 90–150, muy complejo 100–180) sin POR PRECISAR en la glucosa de ayuno", () => {
+            const s = dm2Meta(70, "sano"), c = dm2Meta(70, "complejo"), m = dm2Meta(80, "muy_complejo");
+            return s.ayuno === "80–130 mg/dL" && c.ayuno === "90–150 mg/dL" && m.ayuno === "100–180 mg/dL" && [s, c, m].every((x) => !/ayuno/i.test(x.nota)) && dm2Meta(70, "").ayuno === null;
           }],
           ["v1.6.1 Lípidos: tile en Crónicos, panel #calc-lipidos, tile de Recetas y accesos «Lípidos» y «Estatinas» en el buscador", () => {
             const e = Array.from(document.querySelectorAll("#cron-subnav .tile[data-calc]")).map((x) => x.dataset.calc);
