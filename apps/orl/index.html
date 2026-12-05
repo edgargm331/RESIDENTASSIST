@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       ORL Assist v1.5 · Tema "Base44" (Núcleo Resident Assist)
+       ORL Assist v1.6 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -586,7 +586,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · ORL</span>
-        <h1>ORL Assist <span class="spec-pill">ORL · v1.5</span></h1>
+        <h1>ORL Assist <span class="spec-pill">ORL · v1.6</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1245,7 +1245,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>ORL Assist v1.5</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>ORL Assist v1.6</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1312,7 +1312,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.5</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.6</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1352,8 +1352,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (71 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (71)</button>
+        <h4>Autodiagnóstico determinístico (72 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (72)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1460,7 +1460,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → ORL ASSIST)
       ======================================================= */
-      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.5", prefix: "ra_v1_" };
+      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.6", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1925,10 +1925,10 @@
       ======================================================= */
       const ORL_DRUGS = {
         paracetamol: { gen: "Paracetamol", pres: "tabletas de 500 mg", mg: 500, uni: "tableta", via: "oral", max: 4000 },
-        paracetamol_ped: { gen: "Paracetamol", pres: "suspensión oral 32 mg/mL", mg: null, uni: "mL", uniPl: "mL", via: "oral", ped: true, maxTxt: "15 mg/kg por toma (máx. 500 mg); máx. 75 mg/kg/día, sin pasar de 4,000 mg/día" },
+        paracetamol_ped: { gen: "Paracetamol", pres: "suspensión oral 32 mg/mL", mg: null, uni: "mL", uniPl: "mL", via: "oral", ped: true, maxTxt: "15 mg/kg por toma (máx. 1,000 mg); máx. 75 mg/kg/día, sin pasar de 4,000 mg/día" },
         ibuprofeno: { gen: "Ibuprofeno", pres: "tabletas de 400 mg", mg: 400, uni: "tableta", via: "oral", max: 2400, aine: true, pregAvoid: true },
         amoxicilina: { gen: "Amoxicilina", pres: "cápsulas de 500 mg", mg: 500, uni: "cápsula", via: "oral", max: 3000, bl: true },
-        amoxicilina_susp: { gen: "Amoxicilina", pres: "suspensión 250 mg/5 mL", mg: null, uni: "mL", uniPl: "mL", via: "oral", bl: true, maxTxt: "hasta 90 mg/kg/día; tope 3,000 mg/día" },
+        amoxicilina_susp: { gen: "Amoxicilina", pres: "suspensión 250 mg/5 mL", mg: null, uni: "mL", uniPl: "mL", via: "oral", bl: true, maxTxt: "hasta 90 mg/kg/día; tope 2,000 mg por toma y 4,000 mg/día" },
         amoxiclav: { gen: "Amoxicilina con ácido clavulánico", pres: "tabletas de 875 mg/125 mg", mg: 875, uni: "tableta", via: "oral", max: 1750, bl: true },
         amoxiclav_susp: { gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 400 mg/57 mg por 5 mL", mg: null, uni: "mL", uniPl: "mL", via: "oral", bl: true, maxTxt: "45 mg/kg/día de amoxicilina (hasta 90 mg/kg/día con factores de riesgo); tope 1,750 mg/día de amoxicilina" },
         cefuroxima: { gen: "Cefuroxima axetilo", pres: "tabletas de 500 mg", mg: 500, uni: "tableta", via: "oral", max: 1000, bl: true, ajusteTfg: 30, ajusteTxt: "cefuroxima con TFG < 30 mL/min: espaciar la dosis (10–29 mL/min c/24 h; < 10 mL/min c/48 h; ficha técnica, POR PRECISAR confirmar)." },
@@ -1951,8 +1951,8 @@
         return Math.min(Math.round(peso * mgKg), maxAdulto);
       }
       const roundHalf = (x) => Math.round(x * 2) / 2;
-      /* Pura: paracetamol pediátrico 15 mg/kg por toma (máx. 500 mg) en suspensión de 32 mg/mL */
-      function paraPedMl(peso) { const mg = pediDose(peso, 15, 500); return { mg, ml: Math.round(mg / 32 * 10) / 10 }; }
+      /* Pura: paracetamol pediátrico 15 mg/kg por toma (máx. 1,000 mg) en suspensión de 32 mg/mL */
+      function paraPedMl(peso) { const mg = pediDose(peso, 15, 1000); return { mg, ml: Math.round(mg / 32 * 10) / 10 }; }
 
       /* Puras: decisiones de la guía */
       // AAP 2013: ¿antibiótico inmediato o se puede observar?
@@ -2028,8 +2028,8 @@
             if (c.alergiaBL) {
               g += "• ALERGIA a betalactámicos: no se prescribe antibiótico automáticamente. Sin reacción tipo I: cefuroxima 30 mg/kg/día VO c/12 h (máx. 1,000 mg/día; adulto 500 mg c/12 h). Reacción tipo I: POR PRECISAR (clindamicina u otra alternativa); considerar referencia. Agrega el fármaco elegido desde el catálogo.\n";
             } else if (isPed) {
-              const dose = pediDose(c.peso, 45, 1500);
-              g += "• Amoxicilina 80–90 mg/kg/día VO c/12 h por " + dias + " días: " + dose + " mg por toma (90 mg/kg/día; tope 3,000 mg/día) = " + roundHalf(dose / 50) + " mL de suspensión 250 mg/5 mL.\n";
+              const dose = pediDose(c.peso, 45, 2000);
+              g += "• Amoxicilina 80–90 mg/kg/día VO c/12 h por " + dias + " días: " + dose + " mg por toma (90 mg/kg/día; tope 2,000 mg por toma y 4,000 mg/día) = " + roundHalf(dose / 50) + " mL de suspensión 250 mg/5 mL.\n";
               d.items.push(it("amoxicilina_susp", roundHalf(dose / 50), 12, dias, "= " + dose + " mg por toma (90 mg/kg/día)"));
             } else {
               g += "• Adulto: amoxicilina 500 mg VO c/8 h por " + dias + " días (máx. 3,000 mg/día). Dosis de adulto extrapolada de la guía pediátrica: POR PRECISAR.\n";
@@ -3241,7 +3241,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 71 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 72 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3365,7 +3365,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 71 Pruebas Determinísticas Reales
+      // 72 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -3469,7 +3469,7 @@
           ["Paracetamol pediátrico: suspensión 32 mg/mL y mL = mg ÷ 32 impreso en la receta", () => {
             const p = paraPedMl(16), it = buildProtocolData("oma", { edad: 5, peso: 16, tfg: 90 }).items.find((x) => x.key === "paracetamol_ped");
             const fx = it ? formatRxItem(it) : { line: "" };
-            return p.mg === 240 && p.ml === 7.5 && ORL_DRUGS.paracetamol_ped.pres.indexOf("32 mg/mL") !== -1 && !!it && it.cant === 7.5 && fx.line.indexOf("7.5 mL") !== -1 && fx.line.indexOf("1 toma") === -1 && paraPedMl(40).ml === 15.6;
+            return p.mg === 240 && p.ml === 7.5 && ORL_DRUGS.paracetamol_ped.pres.indexOf("32 mg/mL") !== -1 && !!it && it.cant === 7.5 && fx.line.indexOf("7.5 mL") !== -1 && fx.line.indexOf("1 toma") === -1 && paraPedMl(40).ml === 18.8;
           }],
           ["House-Brackmann: el electrodiagnóstico es opción solo con grado VI", () => hbElectro(6) === true && hbElectro(5) === false && hbElectro(4) === false],
           ["Hipoacusia súbita: sin peso se bloquea la receta; con peso 1 mg/kg (máx. 60) y reducción gradual POR PRECISAR", () => {
@@ -3700,6 +3700,12 @@
             return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!btn && parseFloat(btn.borderTopLeftRadius) >= 20 &&
               (wide || (!!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10)) &&
               gold === (document.body.classList.contains("dark") ? "#d6a540" : "#b7862c");
+          }],
+          ["Dosis pediátricas canónicas: amoxicilina OMA tope 2,000 mg por toma y paracetamol tope 1,000 mg por toma (v1.6)", () => {
+            return pediDose(30, 45, 2000) === 1350 && pediDose(50, 45, 2000) === 2000 &&
+              paraPedMl(80).mg === 1000 && paraPedMl(16).mg === 240 &&
+              ORL_DRUGS.amoxicilina_susp.maxTxt.indexOf("2,000 mg por toma y 4,000 mg/día") !== -1 &&
+              ORL_DRUGS.paracetamol_ped.maxTxt.indexOf("máx. 1,000 mg") !== -1;
           }]
         ];
         let ok = 0; const fails = [];
