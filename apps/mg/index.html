@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.5.8 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.5.9 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -589,7 +589,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.5.8</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.5.9</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1425,7 +1425,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.5.8</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.5.9</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1494,7 +1494,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.5.8</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.5.9</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1534,8 +1534,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (63 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (63)</button>
+        <h4>Autodiagnóstico determinístico (64 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (64)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1693,7 +1693,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.5.8", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.5.9", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -2335,7 +2335,7 @@
         losartan: { gen: "Losartán", pres: "tabletas de 50 mg", mg: 50, uni: "tableta", via: "oral", max: 100, pregAvoid: true },
         amlodipino: { gen: "Amlodipino", pres: "tabletas de 5 mg", mg: 5, uni: "tableta", via: "oral", max: 10 },
         metformina: { gen: "Metformina", pres: "tabletas de 850 mg", mg: 850, uni: "tableta", via: "oral", max: 2550, minTfg: 30 },
-        metocarbamol: { gen: "Metocarbamol", pres: "tabletas de 500 mg", mg: 500, uni: "tableta", via: "oral", max: 4000 },
+        metocarbamol: { gen: "Metocarbamol", pres: "tabletas de 500 mg", mg: 500, uni: "tableta", via: "oral", max: 6000 },
         salbutamol: { gen: "Salbutamol", pres: "aerosol 100 mcg/dosis", mg: null, uni: "disparo", via: "inhalada" },
         tramadol: { gen: "Tramadol", pres: "cápsulas de 50 mg", mg: 50, uni: "cápsula", via: "oral", max: 400, controlado: "Grupo II", pregAvoid: true }
       };
@@ -2461,7 +2461,7 @@
         }
         const items = [it("paracetamol", paraMax, 8, 5)];
         if (!noAine) { items.push(it("naproxeno", 1, 12, 5, "con alimentos")); items.push(it("omeprazol", 1, 24, 5, "en ayunas")); }
-        items.push(it("metocarbamol", 1, 8, 3, "solo si espasmo muscular; puede causar somnolencia"));
+        items.push(it("metocarbamol", 3, 6, 3, "solo si espasmo muscular; puede causar somnolencia")); // v1.5.9 · 1,500 mg c/6 h x 3 días (criterio del médico, 4 dic 2026)
         return { title: "Lumbalgia Mecánica Aguda", diag: "Lumbalgia mecánica aguda", guide: "PROTOCOLO: LUMBALGIA MECÁNICA AGUDA (SIN BANDERAS ROJAS)\n• Mantener actividad ligera; evitar reposo absoluto en cama >48 h.\n• Analgesia multimodal por ciclo corto (5 días).", items, indic: "Calor local 15–20 min c/8h, higiene de columna.\nAcudir a Urgencias si: pérdida de fuerza en piernas, adormecimiento genital, incontinencia o retención urinaria, o fiebre." };
       }
 
@@ -4767,7 +4767,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 63 Pruebas Determinísticas Reales
+      // 64 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -5286,6 +5286,16 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           ["v1.5.8: cita de HTA corregida (ACC/AHA 2017 y ESC 2024 por separado; sin «ACC/AHA & ESC 2024»)", () => {
             const r = $("hta-ref");
             return !!r && /AHA\/ACC 2025/.test(r.textContent) && /ESC 2024/.test(r.textContent) && !/&\s*ESC/.test(r.textContent);
+          }],
+          ["v1.5.9: lumbalgia con metocarbamol 1,500 mg c/6 h x 3 días (36 tabletas) sin bloqueo de dosis máxima", () => {
+            const ctx = { edad: 40, peso: 70, tfg: 90, redflags: 0 };
+            const d = buildProtocolData("lumbalgia", ctx);
+            const m = d.items.find((i) => i.key === "metocarbamol");
+            const fx = formatRxItem(m);
+            const w = validateReceta(d.items, ctx);
+            const warns = Array.isArray(w) ? w : (w && w.warns) || [];
+            return !!m && m.cant === 3 && m.freq === 6 && m.dias === 3 && fx.dailyMg === 6000 && MG_DRUGS.metocarbamol.max === 6000 &&
+              !warns.some((x) => /Metocarbamol/.test(x) && /⛔/.test(x));
           }]
         ];
         let ok = 0; const fails = [];
