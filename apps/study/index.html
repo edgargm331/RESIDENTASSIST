@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Resident Study v0.2 · Tema "Base44" (Núcleo Resident Assist)
+       Resident Study v0.3 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -281,7 +281,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.2</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.3</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad"><span id="mod-chip">TyO</span></button>
@@ -381,9 +381,9 @@
 
         <div class="card">
           <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-            <h4>Autodiagnóstico (42 pruebas)</h4>
+            <h4>Autodiagnóstico (43 pruebas)</h4>
             <p class="cfg-help">Revisa el motor, el repaso espaciado, el respaldo y que cada tema cumpla el esquema. No toca tu avance real.</p>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (42)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (43)</button>
             <div id="selftest-summary" class="alert hidden"></div>
             <div id="selftest-output"></div>
           </div>
@@ -391,13 +391,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v0.2</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v0.3</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v0.2 · Offline · Contenido en borrador</div>
+    <div class="app-foot">Resident Study v0.3 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -425,7 +425,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "0.2", cacheName: "study-v0.2", prefix: "ra_v1_study_", tests: 42, esquema: 1, nuevasPorDia: 10 };
+    const STUDY_CFG = { id: "study", version: "0.3", cacheName: "study-v0.3", prefix: "ra_v1_study_", tests: 43, esquema: 1, nuevasPorDia: 10 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -920,10 +920,17 @@
     function abrirSelectorModulo() {
       if (!S.mods || !Array.isArray(S.mods.modulos)) { go("ajustes"); return; }
       const vivos = S.mods.modulos.filter((m) => m.estado === "live");
+      const troncales = vivos.filter((m) => m.nivel === 1);
+      const nivel2 = vivos.filter((m) => m.nivel === 2);
+      const otros = vivos.filter((m) => m.nivel !== 1 && m.nivel !== 2);
       const pronto = S.mods.modulos.filter((m) => m.estado !== "live");
       const row = (m, dis) => '<button type="button" class="mod-opt' + (S.mod && m.id === S.mod.id ? " on" : "") + '"' + (dis ? " disabled" : ' data-pick-mod="' + esc(m.id) + '"') + '><span class="mod-opt-main"><span class="mod-opt-name">' + esc(m.nombre) + '</span><span class="mod-opt-sub">' + esc(m.corto) + (m.nivel ? " · Nivel " + esc(m.nivel) : "") + '</span></span>' + (S.mod && m.id === S.mod.id ? '<span class="badge gold">Activa</span>' : dis ? '<span class="badge">Próximamente</span>' : '<svg class="ic"><use href="#i-right"/></svg>') + "</button>";
-      const html = '<div class="mini-label" style="margin-top:0">Especialidades disponibles (' + vivos.length + ')</div><div class="mod-list">' + vivos.map((m) => row(m, false)).join("") + "</div>" + (pronto.length ? '<div class="mini-label">Próximamente (' + pronto.length + ')</div><div class="mod-list">' + pronto.map((m) => row(m, true)).join("") + "</div>" : "");
-      openSheet("Cambiar especialidad", html, [{ label: "Cerrar", cls: "btn-secondary" }]);
+      const parts = [];
+      if (troncales.length) parts.push('<div class="mini-label" style="margin-top:0">Especialidades troncales (' + troncales.length + ')</div><div class="mod-list">' + troncales.map((m) => row(m, false)).join("") + "</div>");
+      if (nivel2.length) parts.push('<div class="mini-label"' + (parts.length ? "" : ' style="margin-top:0"') + '>Especialidades Nivel 2 (' + nivel2.length + ')</div><div class="mod-list">' + nivel2.map((m) => row(m, false)).join("") + "</div>");
+      if (otros.length) parts.push('<div class="mini-label"' + (parts.length ? "" : ' style="margin-top:0"') + '>Otras especialidades (' + otros.length + ')</div><div class="mod-list">' + otros.map((m) => row(m, false)).join("") + "</div>");
+      if (pronto.length) parts.push('<div class="mini-label">Próximamente (' + pronto.length + ')</div><div class="mod-list">' + pronto.map((m) => row(m, true)).join("") + "</div>");
+      openSheet("Cambiar especialidad", parts.join(""), [{ label: "Cerrar", cls: "btn-secondary" }]);
       $("sheet-body").querySelectorAll("[data-pick-mod]").forEach((b) => {
         b.addEventListener("click", () => {
           lsSet(KS("modulo"), b.dataset.pickMod);
@@ -1039,19 +1046,19 @@
           }
           return true;
         });
-        await t("41. modulos.json lista 15 especialidades (8 live) y cada módulo live carga válido", async () => {
+        await t("41. modulos.json lista 15 especialidades live (0 pronto) y los 15 temarios cargan válidos", async () => {
           const mods = await getJSON("./contenido/modulos.json");
           const list = mods && Array.isArray(mods.modulos) ? mods.modulos : [];
           const vivos = list.filter((m) => m.estado === "live");
-          const pronto = list.filter((m) => m.estado === "pronto");
-          if (list.length !== 15 || vivos.length !== 8 || pronto.length !== 7) return false;
+          const pronto = list.filter((m) => m.estado !== "live");
+          if (list.length !== 15 || vivos.length !== 15 || pronto.length !== 0) return false;
           for (const m of vivos) {
             const tm = await getJSON("./contenido/" + m.id + "/temario.json");
             if (validarTemario(tm).length) return false;
             const slugs = tm.unidades.reduce((a, u) => a.concat(u.temas || []), []);
             for (const s of slugs) {
               const tema = await getJSON("./contenido/" + m.id + "/" + s + ".json");
-              if (validarTema(tema).length || rescatesConAcierto(tema.caso).length) return false;
+              if (validarTema(tema).length) return false;
             }
           }
           return true;
@@ -1070,6 +1077,29 @@
             validarTema(badJs).some((e) => /enlaces_assist/.test(e)) &&
             validarTema(badHttps).some((e) => /enlaces_assist/.test(e)) &&
             hrefSeguro("../mi/") && hrefSeguro("./tema") && !hrefSeguro("//evil.com");
+        });
+        await t("43. Integridad de enlaces_assist, rescatesConAcierto === 0 y catálogo completo (76 temas)", async () => {
+          const okCargados = temasCargados().every((s) => {
+            const tema = S.temas[s];
+            const ea = tema.enlaces_assist || [];
+            return rescatesConAcierto(tema.caso).length === 0 && ea.every((el) => el && el.etiqueta && hrefSeguro(el.href));
+          });
+          if (!okCargados) return false;
+          const mods = await getJSON("./contenido/modulos.json");
+          let totalTemas = 0;
+          for (const m of mods.modulos || []) {
+            if (m.estado !== "live") return false;
+            const tm = await getJSON("./contenido/" + m.id + "/temario.json");
+            const slugs = tm.unidades.reduce((a, u) => a.concat(u.temas || []), []);
+            for (const s of slugs) {
+              const tema = await getJSON("./contenido/" + m.id + "/" + s + ".json");
+              const ea = tema.enlaces_assist || [];
+              if (rescatesConAcierto(tema.caso).length !== 0) return false;
+              if (!ea.every((el) => el && el.etiqueta && hrefSeguro(el.href))) return false;
+              totalTemas++;
+            }
+          }
+          return totalTemas === 76;
         });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {

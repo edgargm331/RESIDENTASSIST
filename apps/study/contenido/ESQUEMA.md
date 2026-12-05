@@ -26,9 +26,9 @@ El motor (`apps/study/index.html`) y los validadores (`apps/study/scripts/valida
 }
 ```
 
-Contiene **15 especialidades**:
-- **8 troncales (`"nivel": 1`, `"estado": "live"`):** `tyo` (TyO), `mi` (MI), `cx` (Cx), `gyo` (GyO), `pedi` (Pedi), `urg` (Urg), `anest` (Anest), `mg` (MG).
-- **7 de segundo nivel (`"nivel": 2`, `"estado": "pronto"`):** `psiq` (Psiq), `geri` (Geri), `uci` (UCI), `oftalmo` (Oftalmo), `orl` (ORL), `derma` (Derma), `radio` (Radio).
+Contiene **15 especialidades activas (`"estado": "live"`):**
+- **8 troncales (`"nivel": 1`):** `tyo` (TyO), `mi` (MI), `cx` (Cx), `gyo` (GyO), `pedi` (Pedi), `urg` (Urg), `anest` (Anest), `mg` (MG).
+- **7 de segundo nivel (`"nivel": 2`):** `psiq` (Psiq), `geri` (Geri), `uci` (UCI), `oftalmo` (Oftalmo), `orl` (ORL), `derma` (Derma), `radio` (Radio).
 - Cada módulo enlaza a su app hermana mediante `"app": "../<id>/"`.
 
 ## temario.json

@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v0.2";
+const CACHE_NAME = "study-v0.3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -67,7 +67,42 @@ const CORE_ASSETS = [
   "./contenido/mg/hipertension-arterial-primer-contacto.json",
   "./contenido/mg/diabetes-mellitus-tipo-2-control.json",
   "./contenido/mg/infeccion-vias-urinarias-adulto.json",
-  "./contenido/mg/neumonia-adquirida-comunidad.json"
+  "./contenido/mg/neumonia-adquirida-comunidad.json",
+  "./contenido/psiq/temario.json",
+  "./contenido/psiq/riesgo-suicida-urgencias.json",
+  "./contenido/psiq/agitacion-psicomotriz-psicosis.json",
+  "./contenido/psiq/delirium-urgencias-psiquiatria.json",
+  "./contenido/psiq/sindrome-abstinencia-alcohol.json",
+  "./contenido/geri/temario.json",
+  "./contenido/geri/valoracion-geriatrica-integral.json",
+  "./contenido/geri/fragilidad-sarcopenia-adulto-mayor.json",
+  "./contenido/geri/caidas-fractura-prevencion-geriatria.json",
+  "./contenido/geri/polifarmacia-criterios-beers-stopp.json",
+  "./contenido/uci/temario.json",
+  "./contenido/uci/ventilacion-mecanica-protectora-sdra.json",
+  "./contenido/uci/vasopresores-inotropicos-choque.json",
+  "./contenido/uci/sedoanalgesia-delirium-uci.json",
+  "./contenido/uci/trastornos-acido-base-gasometria.json",
+  "./contenido/oftalmo/temario.json",
+  "./contenido/oftalmo/ojo-rojo-diagnostico-diferencial.json",
+  "./contenido/oftalmo/glaucoma-agudo-angulo-cerrado.json",
+  "./contenido/oftalmo/trauma-ocular-quemadura-quimica.json",
+  "./contenido/oftalmo/perdida-subita-agudeza-visual.json",
+  "./contenido/orl/temario.json",
+  "./contenido/orl/epistaxis-anterior-posterior.json",
+  "./contenido/orl/vertigo-periferico-central-hints.json",
+  "./contenido/orl/otitis-media-externa-complicaciones.json",
+  "./contenido/orl/absceso-periamigdalino-infecciones-cuello.json",
+  "./contenido/derma/temario.json",
+  "./contenido/derma/reacciones-adversas-cutaneas-graves-ssj-net.json",
+  "./contenido/derma/infecciones-piel-tejidos-blandos-celulitis-fascitis.json",
+  "./contenido/derma/urticaria-angioedema-dermatologia.json",
+  "./contenido/derma/dermatitis-atopica-contacto-esteroides.json",
+  "./contenido/radio/temario.json",
+  "./contenido/radio/radiografia-torax-lectura-sistematica.json",
+  "./contenido/radio/tomografia-craneo-trauma-evc.json",
+  "./contenido/radio/ultrasonido-fast-efast-urgencias.json",
+  "./contenido/radio/medios-contraste-seguridad-nefroproteccion.json"
 ];
 
 self.addEventListener("install", (e) => {

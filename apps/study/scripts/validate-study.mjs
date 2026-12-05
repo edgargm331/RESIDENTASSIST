@@ -126,11 +126,11 @@ function validateModulos(data, ctx, errors, warnings, strict) {
     if (data.modulos.length !== 15) {
       addErr(errors, ctx, `Se esperaban 15 especialidades en modulos.json (tiene ${data.modulos.length}).`);
     }
-    if (liveCount !== 8) {
-      addErr(errors, ctx, `Se esperaban 8 especialidades live (tiene ${liveCount}).`);
+    if (liveCount !== 15) {
+      addErr(errors, ctx, `Se esperaban 15 especialidades live (tiene ${liveCount}).`);
     }
-    if (prontoCount !== 7) {
-      addErr(errors, ctx, `Se esperaban 7 especialidades pronto (tiene ${prontoCount}).`);
+    if (prontoCount !== 0) {
+      addErr(errors, ctx, `Se esperaban 0 especialidades pronto (tiene ${prontoCount}).`);
     }
   }
 }
