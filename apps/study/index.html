@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Resident Study v0.3 · Tema "Base44" (Núcleo Resident Assist)
+       Resident Study v0.4 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -281,7 +281,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.3</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.4</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad"><span id="mod-chip">TyO</span></button>
@@ -381,9 +381,9 @@
 
         <div class="card">
           <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-            <h4>Autodiagnóstico (43 pruebas)</h4>
+            <h4>Autodiagnóstico (44 pruebas)</h4>
             <p class="cfg-help">Revisa el motor, el repaso espaciado, el respaldo y que cada tema cumpla el esquema. No toca tu avance real.</p>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (43)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (44)</button>
             <div id="selftest-summary" class="alert hidden"></div>
             <div id="selftest-output"></div>
           </div>
@@ -391,13 +391,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v0.3</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v0.4</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v0.3 · Offline · Contenido en borrador</div>
+    <div class="app-foot">Resident Study v0.4 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -425,7 +425,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "0.3", cacheName: "study-v0.3", prefix: "ra_v1_study_", tests: 43, esquema: 1, nuevasPorDia: 10 };
+    const STUDY_CFG = { id: "study", version: "0.4", cacheName: "study-v0.4", prefix: "ra_v1_study_", tests: 44, esquema: 1, nuevasPorDia: 10 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -1078,7 +1078,7 @@
             validarTema(badHttps).some((e) => /enlaces_assist/.test(e)) &&
             hrefSeguro("../mi/") && hrefSeguro("./tema") && !hrefSeguro("//evil.com");
         });
-        await t("43. Integridad de enlaces_assist, rescatesConAcierto === 0 y catálogo completo (76 temas)", async () => {
+        await t("43. Integridad de enlaces_assist, rescatesConAcierto === 0 y catálogo completo (>= 104 temas)", async () => {
           const okCargados = temasCargados().every((s) => {
             const tema = S.temas[s];
             const ea = tema.enlaces_assist || [];
@@ -1099,7 +1099,20 @@
               totalTemas++;
             }
           }
-          return totalTemas === 76;
+          return totalTemas >= 104;
+        });
+        await t("44. Especialidades troncales (8) tienen >= 2 unidades y >= 8 temas, y catálogo >= 104 temas", async () => {
+          const mods = await getJSON("./contenido/modulos.json");
+          const troncales = (mods.modulos || []).filter((m) => m.nivel === 1);
+          if (troncales.length !== 8) return false;
+          let total = 0;
+          for (const m of mods.modulos || []) {
+            const tm = await getJSON("./contenido/" + m.id + "/temario.json");
+            const slugs = (tm.unidades || []).reduce((a, u) => a.concat(u.temas || []), []);
+            if (m.nivel === 1 && (tm.unidades.length < 2 || slugs.length < 8)) return false;
+            total += slugs.length;
+          }
+          return total >= 104;
         });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {
