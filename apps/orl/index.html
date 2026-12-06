@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       ORL Assist v1.7 · Tema "Base44" (Núcleo Resident Assist)
+       ORL Assist v1.8 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -616,7 +616,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · ORL</span>
-        <h1>ORL Assist <span class="spec-pill">ORL · v1.7</span></h1>
+        <h1>ORL Assist <span class="spec-pill">ORL · v1.8</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -922,7 +922,7 @@
                 <li><strong>1. Excluir pérdida conductiva:</strong> otoscopia (cerumen, líquido, perforación) y diapasones (Weber y Rinne).</li>
                 <li><strong>2. Audiometría</strong> lo antes posible (idealmente en las primeras 2 semanas).</li>
                 <li><strong>3. Datos centrales:</strong> vértigo o déficit focal obligan a descartar EVC (AICA): HINTS y neuroimagen.</li>
-                <li><strong>4. Esteroide sistémico:</strong> prednisona 1 mg/kg/día VO en una toma; máx. 60 mg/día; 7–14 días (se usa 10 días en el protocolo), más reducción gradual en un periodo similar (AAO-HNSF 2019); el esquema exacto de reducción queda POR PRECISAR para el médico. Mientras antes, mejor; iniciar en las primeras 2 semanas. Sin ajuste renal. Precaución en diabetes, HTA no controlada, úlcera y trastornos psiquiátricos (vigilar glucosa).</li>
+                <li><strong>4. Esteroide sistémico:</strong> prednisona 1 mg/kg/día VO en una toma; máx. 60 mg/día; 10 días a dosis plena y después bajar 10 mg cada 2 días hasta suspender (con 60 mg: 50, 40, 30, 20 y 10; unos 20 días en total; AAO-HNSF 2019, esquema de ejemplo; IMSS-416-10 usa 10–20 días). Mientras antes, mejor; iniciar en las primeras 2 semanas. Sin ajuste renal. Precaución en diabetes, HTA no controlada, úlcera y trastornos psiquiátricos (vigilar glucosa).</li>
                 <li><strong>5. Esteroide intratimpánico</strong> (dexametasona): terapia de rescate (2–6 semanas) o inicial combinada/alternativa a cargo de ORL. Dosis: POR PRECISAR.</li>
                 <li><strong>6. RM con gadolinio o ABR</strong> para descartar lesión retrococlear (schwannoma vestibular).</li>
                 <li><strong>No indicar:</strong> TC de rutina, antivirales, trombolíticos, vasodilatadores, vasoactivos ni antioxidantes como tratamiento (recomendación en contra de la guía). Oxígeno hiperbárico: dentro de 2 semanas; de rescate hasta 1 mes, a cargo de ORL.</li>
@@ -1275,7 +1275,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>ORL Assist v1.7</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>ORL Assist v1.8</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1342,7 +1342,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.7</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.8</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1382,8 +1382,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (73 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (73)</button>
+        <h4>Autodiagnóstico determinístico (74 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1490,7 +1490,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → ORL ASSIST)
       ======================================================= */
-      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.7", prefix: "ra_v1_" };
+      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.8", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1998,6 +1998,8 @@
       // IDSA/AAO-HNSF: probable bacteriana si persiste ≥ 10 días, inicio grave o doble empeoramiento
       function rsaBacteriana(c1, c2, c3) { return !!(c1 || c2 || c3); }
       // AAO-HNSF 2019: prednisona 1 mg/kg/día, máx. 60 mg/día (en tabletas de 5 mg)
+      // v1.8 · Reducción tras 10 días a dosis plena: bajar 10 mg cada 2 días hasta suspender (DECISIONES-MEDICO fila 40; AAO-HNSF 2019).
+      function hsnReduccion(dosis) { const out = []; if (!Number.isFinite(dosis)) return out; for (let m = dosis - 10; m > 0; m -= 10) out.push(m); return out; }
       function hsnDosis(peso) {
         if (!Number.isFinite(peso) || peso <= 0) return null;
         return Math.min(60, Math.max(5, Math.round(peso / 5) * 5));
@@ -2187,13 +2189,15 @@
         if (!c.hsnNs) return stop("⛔ Confirma que la pérdida es neurosensorial (otoscopia, diapasones o audiometría) antes de indicar esteroide.");
         const dosis = hsnDosis(c.peso);
         if (dosis === null) return stop("⛔ Captura el peso (kg): la prednisona es 1 mg/kg/día (máx. 60 mg) y no se receta sin peso.");
+        const red = hsnReduccion(dosis);
         let g = "PROTOCOLO: HIPOACUSIA SÚBITA NEUROSENSORIAL\n";
         g += "• Pérdida neurosensorial ≥ 30 dB en al menos 3 frecuencias contiguas, instalada en 72 h o menos. Es una urgencia otológica.\n";
-        g += "• Esteroide sistémico lo antes posible (primeras 2 semanas): prednisona 1 mg/kg/día VO en una toma, máx. 60 mg/día, por 7–14 días (se usa 10) = " + dosis + " mg/día, más reducción gradual en un periodo similar (AAO-HNSF 2019); el esquema exacto de reducción queda POR PRECISAR para el médico. Sin ajuste renal. Precaución en diabetes (vigilar glucosa), HTA no controlada, úlcera y trastornos psiquiátricos.\n";
+        g += "• Esteroide sistémico lo antes posible (primeras 2 semanas): prednisona 1 mg/kg/día VO en una toma, máx. 60 mg/día, por 10 días = " + dosis + " mg/día; después bajar 10 mg cada 2 días hasta suspender (" + red.join(", ") + " mg), " + (10 + red.length * 2) + " días en total (AAO-HNSF 2019, esquema de ejemplo; IMSS-416-10 usa 10–20 días; DECISIONES-MEDICO fila 40). Sin ajuste renal. Precaución en diabetes (vigilar glucosa), HTA no controlada, úlcera y trastornos psiquiátricos.\n";
         g += "• Esteroide intratimpánico (dexametasona): rescate a las 2–6 semanas o inicial combinado; a cargo de ORL (dosis POR PRECISAR).\n";
         g += "• RM con gadolinio o ABR para descartar lesión retrococlear; audiometría de control. No se recomiendan TC de rutina, antivirales, trombolíticos, vasodilatadores, vasoactivos ni antioxidantes.\n";
         d.guide = g;
-        d.items = [it("prednisona", dosis / 5, 24, 10, "dosis de " + dosis + " mg una vez al día por la mañana, con alimentos; 7–14 días y luego reducción gradual (esquema POR PRECISAR del médico)")];
+        d.items = [it("prednisona", dosis / 5, 24, 10, "días 1–10: " + dosis + " mg una vez al día por la mañana, con alimentos")]
+          .concat(red.map((m, i) => it("prednisona", m / 5, 24, 2, "reducción, días " + (11 + i * 2) + "–" + (12 + i * 2) + ": " + m + " mg al día por la mañana")));
         d.indic = "Tomar la prednisona por la mañana con alimentos; controlar la glucosa si eres diabético.\nAcudir a Urgencias si: vértigo intenso, debilidad o adormecimiento de la cara o extremidades, dificultad para hablar, visión doble o dolor de cabeza súbito intenso.";
         return d;
       }
@@ -3395,7 +3399,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 73 Pruebas Determinísticas Reales
+      // 74 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["v1.7 Guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, ⛔ en rojo, POR PRECISAR resaltado, Máx./Pediátrico/Renal separados; el texto original para Copiar y Nota no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-output")],
@@ -3503,9 +3507,13 @@
             return p.mg === 240 && p.ml === 7.5 && ORL_DRUGS.paracetamol_ped.pres.indexOf("32 mg/mL") !== -1 && !!it && it.cant === 7.5 && fx.line.indexOf("7.5 mL") !== -1 && fx.line.indexOf("1 toma") === -1 && paraPedMl(40).ml === 18.8;
           }],
           ["House-Brackmann: el electrodiagnóstico es opción solo con grado VI", () => hbElectro(6) === true && hbElectro(5) === false && hbElectro(4) === false],
-          ["Hipoacusia súbita: sin peso se bloquea la receta; con peso 1 mg/kg (máx. 60) y reducción gradual POR PRECISAR", () => {
+          ["Hipoacusia súbita: sin peso se bloquea la receta; con peso 1 mg/kg (máx. 60) 10 días y reducción de 10 mg cada 2 días", () => {
             const a = buildProtocolData("hsn", { edad: 50, hsnNs: true }), b = buildProtocolData("hsn", { edad: 50, peso: 50, hsnNs: true });
-            return a.blocked === true && a.items.length === 0 && hsnDosis(NaN) === null && !b.blocked && b.items[0].cant * 5 === 50 && b.guide.indexOf("reducción gradual") !== -1 && b.guide.indexOf("POR PRECISAR") !== -1;
+            return a.blocked === true && a.items.length === 0 && hsnDosis(NaN) === null && !b.blocked && b.items[0].cant * 5 === 50 && b.items[0].dias === 10 && b.guide.indexOf("bajar 10 mg cada 2 días") !== -1 && b.guide.indexOf("esquema exacto de reducción queda POR PRECISAR") === -1;
+          }],
+          ["v1.8 Reducción (fila 40): 60 mg → 50, 40, 30, 20, 10 (2 días c/u, 20 días); 45 mg → 35, 25, 15, 5; tope 60 con 90 kg", () => {
+            const r = buildProtocolData("hsn", { edad: 50, peso: 90, hsnNs: true }), mg = r.items.map((x) => x.cant * 5), dias = r.items.map((x) => x.dias);
+            return mg.join() === "60,50,40,30,20,10" && dias.join() === "10,2,2,2,2,2" && /20 días en total/.test(r.guide) && hsnReduccion(45).join() === "35,25,15,5" && hsnReduccion(10).length === 0 && r.items[5].nota.indexOf("días 19–20") !== -1;
           }],
           ["McIsaac: < 3 años sin prueba de rutina; en niños confirmar con cultivo si la rápida es negativa", () => computeCentor("u3", 4).nivel === "menor3" && computeCentor("1", 3).confirmarCultivo === true && computeCentor("0", 3).confirmarCultivo === false && computeCentor("1", 0).confirmarCultivo === false && $("cen-edad").innerHTML.indexOf("u3") !== -1 && buildProtocolData("faringo", { edad: 8, peso: 30, tfg: 90 }).guide.indexOf("cultivo") !== -1],
           ["Claves con prefijo: propias ra_v1_orl_ y compartidas con los nombres de CLAUDE.md", () => KA("fichas") === "ra_v1_orl_fichas" && KA("history") === "ra_v1_orl_history" && K("theme") === "ra_v1_theme" && K("hist_ttl") === "ra_v1_hist_ttl" && K("rol") === "ra_v1_rol" && K("med_cedula") === "ra_v1_med_cedula" && raIsOwn(KA("modules")) && !raIsShared(KA("fichas"))],
