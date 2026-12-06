@@ -79,6 +79,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
    - Decisiones del médico (POR PRECISAR): potasio 3.3 vs 3.5 en CAD, AAS 81 vs 150 mg, volumen del Plan B, edades CENSIA, códigos y años de GPC.
    - `pruebas/e2e_ra.cjs` con ENARM: 164/164 (5 dic 2026, puente local).
    - v1.1: ampliar el banco (meta ≥ 280 reactivos para un simulacro completo real) y aprobar casos.
+7e. **MIR Assist y USMLE Assist:** propuesta v0.1 en `docs/PROPUESTA-MIR-USMLE-v0.1.md` (5 dic 2026), sin construir hasta que el médico la apruebe. Por defecto: dos apps derivadas de ENARM (`apps/mir/`, `apps/usmle/`, claves `ra_v1_mir_*` y `ra_v1_usmle_*`), MIR primero.
 8. **Pendientes clínicos del médico (POR PRECISAR):**
    - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.
    - **Oftalmo:** tope de acetazolamida en el día 2; dosis inicial de manitol; tope de prednisona en arteritis de células gigantes (60 u 80 mg); antibiótico del Cuadro Básico para conjuntivitis.
