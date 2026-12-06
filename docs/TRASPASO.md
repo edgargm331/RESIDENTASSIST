@@ -10,6 +10,16 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 2. Leer «Estado actual», `docs/DECISIONES-MEDICO.md` y `docs/PLAN-MAESTRO.md` (fases, definición de terminado y plantillas de agentes).
 3. Al cerrar: commit + push y reescribir esta sección «Estado actual».
 
+## Revisión del 6 dic 2026 (Claude Code, después de Antigravity)
+- **Publicado por Antigravity y otras sesiones:** Study v0.6 (063cf79: 10 temas de TyO U1 en revisión, fila 48), Study v0.7 (ba19dd8: MI, Cx, GyO y Pedi a 12 temas; 120 temas), TyO v68 y v69 (esquemas SVG) e integración Ritmo (3e73cd1): Ritmo v1.1, núcleo `core/ra-ritmo-1.0.js`, Plan de estudio en Study v0.8, ENARM v1.3 y USMLE v1.1, botón de Ritmo en el encabezado de las 16 apps clínicas y Hub v0.18.
+- **Verificado:** autodiagnóstico de las 20 apps al 100 % en oscuro y claro; E2E 174/174; `node --test` 122/122; validadores de Study y ENARM sin errores. `ra-ritmo-1.0.js` solo escribe `ra_v1_ritmo_*`, escapa el texto, no usa red ni `alert`/`confirm`.
+- **Pendientes de esa integración:**
+  - **TyO:** la línea del script de Ritmo se agregó solo en `apps/tyo/` de este repo; `tyoassist` no la tiene. Al sincronizar TyO, volver a correr `herramientas/parches/patch_assist_ritmo.py` (es idempotente) o llevar la línea a `tyoassist`.
+  - **Encabezado a 390 px:** el botón nuevo recorta la píldora de versión en MG, GyO y el Recetario (sin desbordar la pantalla).
+  - Las 16 apps clínicas cambiaron sin subir su versión visible ni `CACHE_NAME` (solo `OPTIONAL_ASSETS`); se corrige en la siguiente versión de cada una.
+- **Espera al médico:** aprobar los 10 temas de TyO U1 (con atención a: enoxaparina 40 mg en pelvis, «y antes si hay síntomas» en la transfusión de cadera, título de la NOM-036, citas Vallier 2013, Luo 2010 y NICE NG89).
+- **Siguiente:** Study (aprobación de TyO U1) y ENARM v1.4 con dificultad etiquetada (esquema 1.1).
+
 ## Estado actual (5 dic 2026, después de la Fase 1 del plan maestro)
 - **En vivo:** Hub v0.16 con 19 módulos. E2E 164/164; `node --test` 107/107 + 1 pendiente declarado.
 - **Fase 0 (hecha):** bitácora `docs/DECISIONES-MEDICO.md`, documentos al día y `.gitattributes` (ccc5f8f, 38e941e).
