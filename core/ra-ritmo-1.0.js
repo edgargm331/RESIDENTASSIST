@@ -643,7 +643,8 @@
       ".ra-r-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}",
       ".ra-r-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:var(--inset,#1b1a1b);border:1px solid var(--line,rgba(255,255,255,.08));font-size:13px}",
       ".ra-r-note{font-size:11.5px;color:var(--muted,#9a948c);margin-top:6px;line-height:1.4}",
-      ".ra-r-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}"
+      ".ra-r-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}",
+      "@media(max-width:430px){.ra-r-hdr{gap:6px!important}.ra-r-hrow{gap:4px!important}.ra-r-hrow>.ra-r-sq{width:32px!important;height:32px!important;min-width:32px!important;padding:0!important}.ra-r-hrow>.ra-r-sq svg{width:18px;height:18px}.ra-r-hrow>button:not(.ra-r-sq){padding-left:8px!important;padding-right:8px!important}}"
     ].join("\n");
     var st = root.document.createElement("style");
     st.id = "ra-ritmo-style";
@@ -865,6 +866,11 @@
         openQuickModal(opts);
       });
       themeBtn.parentNode.insertBefore(b, themeBtn);
+      // Encabezado compacto en teléfono (<= 430 px): la fila y su encabezado reciben clases; el CSS vive en injectStyles.
+      var row = themeBtn.parentNode, kids = row.children, cls = themeBtn.className;
+      row.className += " ra-r-hrow";
+      if (row.parentNode && row.parentNode.classList) row.parentNode.classList.add("ra-r-hdr");
+      for (var i = 0; i < kids.length; i++) { if (kids[i].tagName === "BUTTON" && kids[i].className === cls) kids[i].className += " ra-r-sq"; }
     }
 
     // Botones no intrusivos en el panel de Rol de guardias si existe en la app
