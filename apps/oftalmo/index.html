@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Oftalmo Assist v1.5 · Tema "Base44" (Núcleo Resident Assist)
+       Oftalmo Assist v1.6 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -588,7 +588,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Oftalmología</span>
-        <h1>Oftalmo Assist <span class="spec-pill">v1.5</span></h1>
+        <h1>Oftalmo Assist <span class="spec-pill">v1.6</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1250,7 +1250,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Oftalmo Assist v1.5</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Oftalmo Assist v1.6</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1321,7 +1321,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.5</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.6</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1361,8 +1361,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="selftest-title">Autodiagnóstico determinístico (69 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (69)</button>
+        <h4 id="selftest-title">Autodiagnóstico determinístico (70 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (70)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1469,7 +1469,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → OFTALMO ASSIST)
       ======================================================= */
-      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.5", prefix: "ra_v1_" };
+      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.6", prefix: "ra_v1_" };
       const BRIDGE_SPECIALTY = "oftalmologia";
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
@@ -1973,7 +1973,7 @@
         brimonidina: { gen: "Brimonidina 0.2 %", pres: "solución oftálmica", dosis: "1 gota en el ojo afectado c/8 h", max: "3 gotas/día", maxMg: null, ped: "Contraindicada en menores de 2 años; desde 2 años POR PRECISAR", renal: "Precaución en insuficiencia renal (ficha del producto)", rx: false, minEdad: 2 },
         pilocarpina: { gen: "Pilocarpina 1–2 %", pres: "solución oftálmica", dosis: "1 gota c/15 min × 2 cuando la PIO sea < 40 mmHg. No usar si el mecanismo no es bloqueo pupilar (StatPearls, EyeWiki)", max: "2 gotas en la fase inicial; no usar concentraciones > 4 %", maxMg: null, ped: "POR PRECISAR", renal: "Sin ajuste (uso tópico)", rx: false },
         manitol: { gen: "Manitol 20 %", pres: "solución IV", dosis: "1–2 g/kg IV en 30–45 min (manitol 20 %: 5 mL por g); la dosis inicial de 1 g/kg es POR PRECISAR para el médico", max: "2 g/kg por dosis (10 mL/kg)", maxMg: null, ped: "POR PRECISAR", renal: "Contraindicado con insuficiencia cardiaca, edema pulmonar, anuria, deshidratación o TFG < 30 mL/min", rx: false },
-        prednisona: { gen: "Prednisona", pres: "tabletas de 5 mg o 50 mg", dosis: "1 mg/kg/día VO en dosis única matutina; duración inicial POR PRECISAR; reducción gradual según reumatología (POR PRECISAR)", max: "60 mg/día (ACR permite hasta 80; POR PRECISAR)", maxMg: 60, ped: "No aplica (la arteritis de células gigantes es de personas ≥ 50 años)", renal: "Sin ajuste; vigilar glucosa y presión arterial", rx: true },
+        prednisona: { gen: "Prednisona", pres: "tabletas de 5 mg o 50 mg", dosis: "1 mg/kg/día VO en dosis única matutina, dentro del rango de 40–60 mg/día de EULAR 2018; duración inicial POR PRECISAR; reducción gradual según reumatología (POR PRECISAR)", max: "60 mg/día (EULAR 2018: 40–60 mg/día; criterio del médico, no se usa el tope de 80 mg de ACR/VF 2021)", maxMg: 60, ped: "No aplica (la arteritis de células gigantes es de personas ≥ 50 años)", renal: "Sin ajuste; vigilar glucosa y presión arterial", rx: true },
         metilpred: { gen: "Metilprednisolona", pres: "frasco ámpula de 500 mg o 1 g", dosis: "500–1000 mg IV c/24 h × 3 días (ACR 2021 contempla 3–5; POR PRECISAR) y después prednisona", max: "1000 mg/día", maxMg: 1000, ped: "No aplica", renal: "Sin ajuste; vigilar glucosa, presión arterial y electrólitos", rx: false },
         moxi_sis: { gen: "Moxifloxacino", pres: "tabletas de 400 mg", dosis: "400 mg VO c/24 h (esquema POR PRECISAR según protocolo institucional)", max: "400 mg/día", maxMg: 400, ped: "Evitar en menores de 18 años; alternativa POR PRECISAR", renal: "Sin ajuste renal; puede prolongar el QT", rx: false },
         ondansetron: { gen: "Ondansetrón", pres: "ampolleta de 8 mg/4 mL", dosis: "4 mg IV lento c/8 h si hay náusea o vómito", max: "12 mg/día en este esquema; 8 mg/día con hepatopatía grave", maxMg: 12, ped: "0.1 mg/kg/dosis IV (tope 4 mg)", renal: "Sin ajuste renal", rx: false },
@@ -2060,7 +2060,7 @@
           pasos: ["Sospecha en personas de 50 años o más con cefalea nueva, claudicación mandibular, hipersensibilidad del cuero cabelludo, polimialgia, fiebre, pérdida visual o diplopía.",
             "Pide VSG, PCR y biometría hemática (plaquetas) de inmediato. VSG y PCR normales no excluyen la enfermedad si la sospecha clínica es alta.",
             "Con pérdida visual o sospecha alta: inicia esteroide SIN esperar resultados ni biopsia.",
-            "Pérdida visual establecida o inminente: metilprednisolona 500–1000 mg IV c/24 h × 3 días (ACR 2021 contempla 3–5; POR PRECISAR) y después prednisona 1 mg/kg/día. Sin pérdida visual: prednisona oral.",
+            "Pérdida visual establecida o inminente: metilprednisolona 500–1000 mg IV c/24 h × 3 días (ACR 2021 contempla 3–5; POR PRECISAR) y después prednisona 1 mg/kg/día (máx. 60 mg; EULAR 2018: 40–60 mg/día). Sin pérdida visual: prednisona oral 1 mg/kg/día (máx. 60 mg).",
             "Biopsia de arteria temporal y referencia a reumatología y oftalmología; la biopsia no debe retrasar el esteroide.",
             "Antes de iniciar: glucosa y presión arterial; protección gástrica y ósea (esquema POR PRECISAR).",
             "El otro ojo está en riesgo en días: trátalo como urgencia."],
@@ -2147,7 +2147,7 @@
           const m1 = manitolMl(c.peso, 1), m2 = manitolMl(c.peso, 2);
           lines.push("• Manitol 20 % para " + c.peso + " kg: 1 g/kg = " + m1.g + " g (" + m1.ml + " mL); 2 g/kg = " + m2.g + " g (" + m2.ml + " mL), en 30–45 min (dosis inicial POR PRECISAR).");
         }
-        if (pesoOk && p.items.indexOf("prednisona") !== -1) lines.push("• Prednisona para " + c.peso + " kg: 1 mg/kg/día = " + prednisonaMg(c.peso) + " mg en dosis única (tope 60 mg; ACR permite hasta 80, POR PRECISAR).");
+        if (pesoOk && p.items.indexOf("prednisona") !== -1) lines.push("• Prednisona para " + c.peso + " kg: 1 mg/kg/día = " + prednisonaMg(c.peso) + " mg en dosis única (tope 60 mg; EULAR 2018: 40–60 mg/día).");
         return { title: p.title, diag: p.diag, fuente: p.fuente, guide: lines.join("\n"), items: p.items.slice(), rxItems: (p.rxItems || p.items).slice(), indic: p.indic };
       }
 
@@ -3300,7 +3300,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // Autodiagnóstico determinístico (69 pruebas reales)
+      // Autodiagnóstico determinístico (70 pruebas reales)
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["OTS: sin percepción de luz + rotura de globo + DR = 26 puntos, categoría 1", () => { const r = otsScore({ va: "npl", rotura: true, dr: true }); return r.raw === 26 && r.cat === 1 && r.prob[0] === 73; }],
@@ -3358,7 +3358,7 @@
             const x = new XMLHttpRequest(); x.open("GET", "./sw.js", false); x.send();
             return x.status === 200 && x.responseText.indexOf('const CACHE_NAME = "oftalmo-assist-v' + APP_META.version + '";') !== -1 && x.responseText.indexOf('k.startsWith("oftalmo-assist-")') !== -1 && x.responseText.indexOf('startsWith("mg-assist-")') === -1;
           }],
-          ["Versión 1.5 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.5" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.5") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.5") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
+          ["Versión 1.6 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.6" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.6") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.6") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
           ["Ficha: al cargar, el chip de paciente muestra las iniciales de la ficha activa", () => {
             const kf = KA("fichas"), ka = KA("active_ficha");
             const oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
@@ -3403,7 +3403,8 @@
           ["Manitol 20 %: 5 mL por g con el peso (70 kg: 70 g = 350 mL; 140 g = 700 mL), 30–45 min, ⛔ con IC, deshidratación o TFG < 30", () => manitolMl(70, 1).ml === 350 && manitolMl(70, 2).g === 140 && manitolMl(70, 2).ml === 700 && manitolMl(0, 1) === null && buildProtocolData("glaucoma", { peso: 70 }).guide.indexOf("350 mL") !== -1 && OFT_DRUGS.manitol.dosis.indexOf("30–45 min") !== -1 && OFT_DRUGS.manitol.dosis.indexOf("POR PRECISAR") !== -1 && validateDoses(["manitol"], { ic: true }).some((w) => w.indexOf("⛔") === 0) && validateDoses(["manitol"], { deshid: true }).some((w) => w.indexOf("⛔") === 0) && validateDoses(["manitol"], { tfg: 20 }).some((w) => w.indexOf("⛔") === 0) && validateDoses(["manitol"], { tfg: 90 }).length === 0],
           ["Acetazolamida: día 1 hasta 1,250 mg y tope 1,000 mg/24 h; ⛔ con hepatopatía grave, hipopotasemia o acidosis; pediatría 20–40 mg/kg/día", () => OFT_DRUGS.acetazolamida.dosis.indexOf("1,250 mg") !== -1 && OFT_DRUGS.acetazolamida.dosis.indexOf("1,000 mg/24 h") !== -1 && OFT_DRUGS.acetazolamida.ped.indexOf("20–40 mg/kg/día") !== -1 && ["hepato", "hipok", "acidosis"].every((k) => { const c = {}; c[k] = true; return validateDoses(["acetazolamida"], c).some((w) => w.indexOf("⛔") === 0); })],
           ["Timolol en crisis: PIO a los 30–60 min, una repetición en 1 h, mantenimiento c/12 h; ⛔ con bradicardia o bloqueo AV", () => OFT_DRUGS.timolol.dosis.indexOf("30–60 min") !== -1 && OFT_DRUGS.timolol.dosis.indexOf("una vez en 1 h") !== -1 && OFT_DRUGS.timolol.dosis.indexOf("c/12 h") !== -1 && validateDoses(["timolol"], { brady: true }).some((w) => w.indexOf("⛔") === 0) && validateDoses(["timolol"], {}).length === 0],
-          ["Pilocarpina 1 gota c/15 min × 2 con PIO < 40 mmHg y máx. 4 %; ACG: prednisona 1 mg/kg (tope 60, ACR hasta 80) y metilprednisolona × 3 días", () => OFT_DRUGS.pilocarpina.dosis.indexOf("c/15 min × 2") !== -1 && OFT_DRUGS.pilocarpina.dosis.indexOf("40 mmHg") !== -1 && OFT_DRUGS.pilocarpina.max.indexOf("4 %") !== -1 && prednisonaMg(70) === 60 && prednisonaMg(50) === 50 && OFT_DRUGS.prednisona.max.indexOf("80") !== -1 && OFT_DRUGS.prednisona.dosis.indexOf("reducción gradual según reumatología") !== -1 && OFT_DRUGS.metilpred.dosis.indexOf("× 3 días") !== -1],
+          ["v1.6 Arteritis (EULAR 2018, fila 35): prednisona 1 mg/kg/día con tope 60 mg (45 kg = 45; 60 kg = 60; 90 kg = 60); sin «POR PRECISAR» en el tope; duración y reducción siguen POR PRECISAR", () => prednisonaMg(45) === 45 && prednisonaMg(60) === 60 && prednisonaMg(90) === 60 && Number.isNaN(prednisonaMg(0)) && OFT_DRUGS.prednisona.maxMg === 60 && OFT_DRUGS.prednisona.max.indexOf("POR PRECISAR") === -1 && OFT_DRUGS.prednisona.dosis.indexOf("EULAR 2018") !== -1 && OFT_DRUGS.prednisona.dosis.indexOf("duración inicial POR PRECISAR") !== -1],
+          ["Pilocarpina 1 gota c/15 min × 2 con PIO < 40 mmHg y máx. 4 %; ACG: prednisona 1 mg/kg (tope 60, EULAR 2018) y metilprednisolona × 3 días", () => OFT_DRUGS.pilocarpina.dosis.indexOf("c/15 min × 2") !== -1 && OFT_DRUGS.pilocarpina.dosis.indexOf("40 mmHg") !== -1 && OFT_DRUGS.pilocarpina.max.indexOf("4 %") !== -1 && prednisonaMg(70) === 60 && prednisonaMg(50) === 50 && OFT_DRUGS.prednisona.max.indexOf("EULAR 2018") !== -1 && OFT_DRUGS.prednisona.dosis.indexOf("reducción gradual según reumatología") !== -1 && OFT_DRUGS.metilpred.dosis.indexOf("× 3 días") !== -1],
           ["OACR: sin acetazolamida ni masaje (no recomendados) y referencia a centro de EVC (trombólisis ≤ 4.5 h)", () => { const g = buildProtocolData("oacr_dr", {}).guide; return OFT_PROTOS.oacr_dr.items.length === 0 && g.indexOf("no recomendados") !== -1 && g.indexOf("4.5 h") !== -1 && g.indexOf("Sin fármaco recomendado") !== -1; }],
           ["Conjuntivitis: cita «AAO Conjunctivitis PPP 2023»; la bacteriana no receta fluoroquinolona por defecto y moxifloxacino exige ≥ 4 meses", () => ["conj_viral", "conj_bact", "conj_alerg"].every((k) => OFT_PROTOS[k].fuente.indexOf("AAO Conjunctivitis PPP 2023") !== -1) && buildProtocolData("conj_bact", {}).rxItems.indexOf("moxi_oft") === -1 && buildProtocolData("conj_bact", {}).rxItems.indexOf("abx_topico") !== -1 && OFT_DRUGS.moxi_oft.dosis.indexOf("lentes de contacto") !== -1 && validateDoses(["moxi_oft"], { edad: 0.2 }).length === 1 && validateDoses(["moxi_oft"], { edad: 1 }).length === 0],
           ["Ficha → Tratamiento: Cockcroft-Gault (40 a, 70 kg, Cr 0.9) ≈ 108 mL/min para la dosis renal", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2 && !computeRenal(5, 18, NaN, 0.5, "M").valid],
