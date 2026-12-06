@@ -20,14 +20,14 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | mg | MG Assist | v1.6.10 | 105 | A (`APP_META`, `K()` / `KA()`) |
 | gyo | GyO Assist | v1.11 | 55 | A |
 | mi | MI Assist | v1.11 | 57 | A |
-| pedi | Pedi Assist | v1.12 | 60 | A |
+| pedi | Pedi Assist | v1.13 | 61 | A |
 | cx | Cx Assist | v1.11 | 53 | A |
-| psiq | Psiq Assist | v1.10 | 54 | B (`STORAGE_KEYS`, `LS`) |
+| psiq | Psiq Assist | v1.11 | 55 | B (`STORAGE_KEYS`, `LS`) |
 | urg | Urg Assist | v1.10 | 62 | C (`KEYS`, ES5) |
-| geri | Geri Assist | v1.8 | 53 | D (`KEYS`, `GERI.*`) |
+| geri | Geri Assist | v1.9 | 54 | D (`KEYS`, `GERI.*`) |
 | orl | ORL Assist | v1.9 | 75 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.9 | 73 | A (derivada de MG) |
-| radio | Radio Assist | v1.5 | 55 | A (derivada de MG) |
+| radio | Radio Assist | v1.6 | 56 | A (derivada de MG) |
 | derma | Derma Assist | v1.2 | 78 | A (derivada de ORL) |
 | uci | UCI Assist | v1.2 | 77 | A (derivada de ORL, sin receta) |
 | receta | Recetario | v1.22 | 100 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |
