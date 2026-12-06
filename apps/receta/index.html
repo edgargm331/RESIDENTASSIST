@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.22 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.23 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -461,6 +461,8 @@
     .tpl-ind-row.is-danger { color: var(--danger-ink); }
     .tpl-ind-row.is-danger::before { background: var(--danger-ink); }
     .tpl-src { font-size: 12px; line-height: 1.45; color: var(--muted); padding: 8px 12px; border-radius: 12px; background: var(--inset, rgba(127,127,127,0.06)); border: 1px solid var(--line); margin: 0; }
+    .tpl-esp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px 4px; margin-top: 4px; border-top: 1px solid var(--line); font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); }
+    .tpl-esp-head:first-child { border-top: none; padding-top: 2px; margin-top: 0; }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -489,7 +491,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.22</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.23</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -727,7 +729,10 @@
             <h3><svg class="ic gold"><use href="#i-rx"/></svg> Plantillas por padecimiento</h3>
             <span class="badge" id="rx-tpl-count">0</span>
           </div>
-          <input type="text" id="rx-tpl-q" placeholder="Buscar padecimiento o fármaco (ej. faringitis, IVU, lumbalgia)..." autocomplete="off" />
+          <div class="grid-2">
+            <input type="text" id="rx-tpl-q" placeholder="Buscar padecimiento, especialidad o fármaco..." autocomplete="off" />
+            <select id="rx-tpl-esp" aria-label="Filtrar por especialidad"><option value="todas">Todas las especialidades</option></select>
+          </div>
           <div class="pill-wrap" id="rx-tpl-kind">
             <button type="button" class="pill active" data-kind="todas">Todas</button>
             <button type="button" class="pill" data-kind="base">Integradas</button>
@@ -735,7 +740,7 @@
             <button type="button" class="pill" data-kind="ped">Pediatría</button>
           </div>
           <div class="cat-list" id="rx-tpl-list"></div>
-          <p class="muted" style="font-size:12px;margin:0">Esquemas de adulto copiados de los protocolos de MG, ORL y GyO (guía citada en cada una). Se cargan editables: revisa alergias, embarazo y función renal; las alertas se recalculan. Pediatría: dosis calculadas por peso con los esquemas de Pedi Assist.</p>
+          <p class="muted" style="font-size:12px;margin:0">Esquemas separados por especialidad y copiados de las apps de Resident Assist (MG, Pedi, ORL, Derma, Oftalmo, GyO, TyO, MI, Cx, Psiq y Geri; guía citada en cada una). Se cargan editables: revisa alergias, embarazo y TFG; las alertas se recalculan.</p>
         </div>
         <div class="card">
           <div class="sec-head">
@@ -958,8 +963,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (100 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (100)</button>
+          <h3>Autodiagnóstico determinístico (104 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (104)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1254,12 +1259,13 @@
   <script src="../../core/ra-core-1.1.js"></script>
   <script src="../../core/ra-cie10-1.0.js"></script>
   <script src="./catalogo.js"></script>
+  <script src="./plantillas.js"></script>
   <script src="./jspdf.umd.min.js"></script>
   <script>
     (function () {
       "use strict";
 
-      const VERSION = "1.22";
+      const VERSION = "1.23";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -3265,149 +3271,10 @@
       /* --------------------------------------------------- v1.6 · Plantillas por padecimiento */
       /* Integradas: copia de los esquemas de adulto (misma dosis por toma; presentación o población pueden ser más conservadoras) que ya usan los protocolos de MG, ORL y GyO (no son dosis nuevas).
          Se cargan como borrador editable; las alertas del Recetario (alergia, embarazo, TFG, topes, grupos) se recalculan igual. */
-      const TPL_PARA = { catId: "paracetamol", pres: "tabletas de 500 mg", via: "oral", dosis: "2 tabletas (1,000 mg)", uni: 2, mgToma: 1000, freqH: 8, dias: 5, ind: "si hay dolor o fiebre (1 tableta si pesa menos de 50 kg o hay hepatopatía)" };
-      const TPL_IBU = { catId: "ibuprofeno", pres: "tabletas de 400 mg", via: "oral", dosis: "1 tableta (400 mg)", uni: 1, mgToma: 400, freqH: 8, dias: 3, ind: "con alimentos" };
-      const RX_PLANTILLAS = [
-        { id: "faringo", nombre: "Faringoamigdalitis estreptocócica", grupo: "Infección", tags: "faringitis amigdalitis anginas garganta estreptococo centor",
-          diag: "Faringoamigdalitis aguda estreptocócica", cie10: "J03.0", pob: "Adulto con Centor/McIsaac ≥ 4 o prueba rápida/cultivo positivo (criterio del médico, 4 dic 2026; IDSA 2012 pide prueba positiva); sin alergia a betalactámicos. Ibuprofeno/naproxeno solo si TFG ≥ 60, sin embarazo ni gastritis (si no, quítalo).",
-          fuente: "MG y ORL Assist · Faringoamigdalitis (criterio Centor/McIsaac ≥ 4 del médico, 4 dic 2026; IDSA 2012; marco nacional GPC IMSS-073-08)",
-          items: [{ catId: "amoxicilina", pres: "cápsulas de 500 mg", via: "oral", dosis: "1 cápsula (500 mg)", uni: 1, mgToma: 500, freqH: 12, dias: 10, ind: "completar los 10 días" }, TPL_PARA, TPL_IBU],
-          indic: "Hidratación abundante, gárgaras tibias, completar esquema antibiótico.\nAcudir a Urgencias si: dificultad para respirar o tragar saliva, babeo, trismo o fiebre persistente >72 h." },
-        { id: "faringo_alergia", nombre: "Faringoamigdalitis · alergia a betalactámicos", grupo: "Infección", tags: "faringitis amigdalitis alergia penicilina clindamicina",
-          diag: "Faringoamigdalitis aguda estreptocócica", cie10: "J03.0", pob: "Adulto con Centor/McIsaac ≥ 4 o prueba positiva, y alergia a betalactámicos.",
-          fuente: "ORL Assist · Faringoamigdalitis (criterio Centor/McIsaac ≥ 4 del médico, 4 dic 2026; IDSA 2012)",
-          items: [{ catId: "clindamicina", pres: "cápsulas de 300 mg", via: "oral", dosis: "1 cápsula (300 mg)", uni: 1, mgToma: 300, freqH: 8, dias: 10, ind: "" }, TPL_PARA],
-          indic: "Hidratación abundante, gárgaras tibias; completar el esquema antibiótico.\nAcudir a Urgencias si: dificultad para respirar o tragar saliva, babeo, trismo, voz «de papa caliente», dolor unilateral intenso o fiebre persistente más de 72 h." },
-        { id: "rsa", nombre: "Rinosinusitis aguda bacteriana", grupo: "Infección", tags: "sinusitis rinosinusitis senos paranasales amoxiclav",
-          diag: "Rinosinusitis aguda bacteriana", cie10: "J01.9", pob: "Adulto con criterios bacterianos (≥ 10 días, inicio grave o doble empeoramiento); sin alergia a betalactámicos. Ibuprofeno/naproxeno solo si TFG ≥ 60, sin embarazo ni gastritis (si no, quítalo).",
-          fuente: "ORL Assist · Rinosinusitis (AAO-HNSF 2015; marco nacional GPC IMSS-080-08)",
-          items: [{ catId: "amoxiclav", pres: "tabletas de 875 mg/125 mg", via: "oral", dosis: "1 tableta (875/125 mg)", uni: 1, mgToma: 875, freqH: 12, dias: 7, ind: "con alimentos" }, TPL_PARA, TPL_IBU],
-          indic: "Lavados nasales con solución salina; hidratación.\nAcudir a Urgencias si: hinchazón o enrojecimiento alrededor del ojo, visión doble o pérdida de visión, ojo saltado, cefalea intensa, rigidez de cuello, confusión o hinchazón de la frente." },
-        { id: "oma", nombre: "Otitis media aguda (adulto)", grupo: "Infección", tags: "otitis media oido otalgia",
-          diag: "Otitis media aguda", cie10: "H66.9", pob: "Adulto; sin alergia a betalactámicos.",
-          fuente: "MG Assist · OMA (amoxicilina-clavulanato en el adulto: criterio del médico, 4 dic 2026; referencia pediátrica AAP 2013)",
-          items: [{ catId: "amoxiclav", pres: "tabletas de 875 mg/125 mg", via: "oral", dosis: "1 tableta (875/125 mg)", uni: 1, mgToma: 875, freqH: 12, dias: 7, ind: "con alimentos" }, TPL_PARA],
-          indic: "No introducir cotonetes ni gotas no indicadas en el oído; lavados nasales con solución salina.\nAcudir a Urgencias si: dolor o inflamación detrás de la oreja, vértigo intenso, visión doble o cefalea intensa." },
-        { id: "oea", nombre: "Otitis externa aguda", grupo: "Infección", tags: "otitis externa oido nadador gotas oticas ciprofloxacino",
-          diag: "Otitis externa aguda", cie10: "H60.9", pob: "Adulto; gota no ototóxica (útil si la membrana no se ve). En niños ≥ 6 meses la gota es igual, pero el analgésico va por peso: no uses esta plantilla. Ibuprofeno/naproxeno solo si TFG ≥ 60, sin embarazo ni gastritis (si no, quítalo).",
-          fuente: "ORL Assist · Otitis externa (AAO-HNSF, Rosenfeld 2014; marco nacional GPC IMSS-438-11)",
-          items: [{ catId: "ciprofloxacino_otico", pres: "solución ótica ciprofloxacino 0.3 % con dexametasona 0.1 %, frasco gotero", via: "ótica", dosis: "4 gotas en el oído afectado", uni: 1, mgToma: 0, freqH: 12, dias: 7, cant: 1, ind: "1 frasco; permanecer de lado 3–5 min; mantener el oído seco" }, TPL_PARA, TPL_IBU],
-          indic: "Mantener el oído seco (no nadar; protegerlo al bañarse). No usar cotonetes.\nAcudir a Urgencias si: dolor intenso que empeora, fiebre, hinchazón alrededor de la oreja, parálisis facial o sin mejoría en 48–72 h." },
-        { id: "nac", nombre: "Neumonía adquirida en la comunidad (ambulatoria)", grupo: "Infección", tags: "neumonia nac curb-65 tos fiebre",
-          diag: "Neumonía adquirida en la comunidad (CURB-65 0–1)", cie10: "J18.9", pob: "Adulto sano sin comorbilidades, CURB-65 0–1; sin alergia a betalactámicos.",
-          fuente: "MG Assist · NAC (ATS/IDSA 2019; CURB-65, Lim et al. Thorax 2003)",
-          items: [{ catId: "amoxicilina", pres: "cápsulas de 500 mg", via: "oral", dosis: "2 cápsulas (1,000 mg)", uni: 2, mgToma: 1000, freqH: 8, dias: 5, ind: "" }, Object.assign({}, TPL_PARA, { ind: "si fiebre o malestar (1 tableta si pesa menos de 50 kg o hay hepatopatía)" })],
-          indic: "Reposo, hidratación, control clínico obligatorio en 48–72 h.\nAcudir a Urgencias si: falta de aire, saturación <92 %, confusión, labios morados o fiebre persistente." },
-        { id: "ivu", nombre: "Cistitis no complicada · nitrofurantoína", grupo: "Infección", tags: "ivu cistitis infeccion urinaria disuria nitrofurantoina",
-          diag: "Infección de vías urinarias bajas no complicada", cie10: "N30.0", pob: "Mujer adulta no embarazada, TFG ≥ 30 mL/min.",
-          fuente: "MG Assist · IVU (IDSA/ESCMID 2011, cistitis no complicada)",
-          items: [{ catId: "nitrofurantoina", pres: "cápsulas de 100 mg", via: "oral", dosis: "1 cápsula (100 mg)", uni: 1, mgToma: 100, freqH: 12, dias: 5, ind: "con alimentos" }],
-          indic: "Ingesta hídrica adecuada, no retener orina.\nAcudir a Urgencias si: fiebre >38 °C, escalofríos, dolor lumbar intenso, náusea o vómito." },
-        { id: "ivu_fosfo", nombre: "Cistitis no complicada · fosfomicina dosis única", grupo: "Infección", tags: "ivu cistitis infeccion urinaria fosfomicina dosis unica tfg",
-          diag: "Infección de vías urinarias bajas no complicada", cie10: "N30.0", pob: "Mujer adulta no embarazada; opción si TFG < 30 mL/min (evitar nitrofurantoína).",
-          fuente: "MG Assist · IVU (IDSA/ESCMID 2011, cistitis no complicada)",
-          items: [{ catId: "fosfomicina", pres: "sobre de 3 g", via: "oral", dosis: "1 sobre (3 g) en dosis única", uni: 1, mgToma: 3000, freqH: 24, dias: 1, ind: "disolver en medio vaso de agua, dosis única antes de dormir" }],
-          indic: "Ingesta hídrica adecuada, no retener orina.\nAcudir a Urgencias si: fiebre >38 °C, escalofríos, dolor lumbar intenso, náusea o vómito." },
-        { id: "gepi", nombre: "Gastroenteritis aguda (diarrea)", grupo: "Infección", tags: "gepi diarrea gastroenteritis suero oral deshidratacion",
-          diag: "Gastroenteritis aguda probablemente infecciosa", cie10: "A09", pob: "Adulto sin deshidratación grave; sin antibiótico de rutina.",
-          fuente: "MG Assist · GEPI (OMS, Tratamiento de la diarrea 2005, Plan A/B: año POR PRECISAR)",
-          items: [{ catId: "vso", pres: "sobres para disolver en 1 L de agua", via: "oral", dosis: "1 sobre disuelto en 1 litro de agua", uni: 1, mgToma: 0, freqH: 24, dias: 3, ind: "tomar a sorbos tras cada evacuación" }],
-          indic: "Dieta blanda astringente sin lácteos ni irritantes; lavado frecuente de manos.\nAcudir a Urgencias si: boca muy seca, ojos hundidos, no orina en >6 h, vómito incoercible, sangre en evacuaciones o fiebre alta." },
-        { id: "celulitis", nombre: "Celulitis no purulenta", grupo: "Infección", tags: "celulitis piel erisipela cefalexina",
-          diag: "Celulitis no complicada", cie10: "L03.9", pob: "Adulto sin datos sistémicos; sin alergia a betalactámicos.",
-          fuente: "MG Assist · Piel y tejidos blandos (IDSA 2014)",
-          items: [{ catId: "cefalexina", pres: "cápsulas de 500 mg", via: "oral", dosis: "1 cápsula (500 mg)", uni: 1, mgToma: 500, freqH: 6, dias: 5, ind: "" }, TPL_PARA],
-          indic: "Delimitación con marcador del borde eritematoso, elevación de extremidad y higiene suave.\nAcudir a Urgencias si: el enrojecimiento avanza rápido, ampollas, dolor desproporcionado, fiebre o escalofríos." },
-        { id: "piel_purulenta", nombre: "Infección purulenta de piel (absceso drenado)", grupo: "Infección", tags: "absceso forunculo piel purulenta sarm trimetoprima",
-          diag: "Absceso cutáneo / infección purulenta de piel", cie10: "L02.9", pob: "Adulto no embarazada, tras drenaje; sin alergia a sulfas; TFG ≥ 30 mL/min (15–30: mitad de dosis; < 15: evitar; POR PRECISAR).",
-          fuente: "MG Assist · Piel y tejidos blandos (IDSA 2014)",
-          items: [{ catId: "tmpsmx", pres: "tabletas de 160 mg/800 mg", via: "oral", dosis: "1 tableta (160/800 mg)", uni: 1, mgToma: 160, freqH: 12, dias: 7, ind: "" }, TPL_PARA],
-          indic: "Delimitación con marcador del borde eritematoso, elevación de extremidad y higiene suave.\nAcudir a Urgencias si: el enrojecimiento avanza rápido, ampollas, dolor desproporcionado, fiebre o escalofríos." },
-        { id: "vaginosis", nombre: "Vaginosis bacteriana", grupo: "Gineco", tags: "vaginosis flujo vaginitis metronidazol tricomona",
-          diag: "Vaginosis bacteriana", cie10: "N76.0", pob: "Mujer adulta. Embarazo: precaución; evitar en el 1.er trimestre si es posible.",
-          fuente: "GyO Assist · Vulvovaginitis (CDC STI 2021)",
-          items: [{ catId: "metronidazol", pres: "tabletas de 500 mg", via: "oral", dosis: "1 tableta (500 mg)", uni: 1, mgToma: 500, freqH: 12, dias: 7, ind: "evitar alcohol" }],
-          indic: "Evitar duchas vaginales y ropa ajustada; abstinencia sexual durante el tratamiento.\nAcudir a Urgencias si: fiebre, dolor pélvico intenso o sangrado." },
-        { id: "candida", nombre: "Candidosis vulvovaginal", grupo: "Gineco", tags: "candidiasis candida vaginitis hongos fluconazol",
-          diag: "Candidiasis vulvovaginal", cie10: "B37.3", pob: "Mujer adulta NO embarazada (en embarazo usar clotrimazol vaginal).",
-          fuente: "GyO Assist · Vulvovaginitis (CDC STI 2021)",
-          items: [{ catId: "fluconazol", pres: "cápsulas de 150 mg", via: "oral", dosis: "1 cápsula (150 mg) en dosis única", uni: 1, mgToma: 150, freqH: 24, dias: 1, ind: "" }],
-          indic: "Evitar duchas vaginales y ropa ajustada; abstinencia sexual durante el tratamiento.\nAcudir a Urgencias si: fiebre, dolor pélvico intenso o sangrado." },
-        { id: "lumbalgia", nombre: "Lumbalgia mecánica aguda", grupo: "Dolor", tags: "lumbalgia lumbago espalda dolor naproxeno metocarbamol",
-          diag: "Lumbalgia mecánica aguda", cie10: "M54.5", pob: "Adulto SIN banderas rojas. Naproxeno solo si TFG ≥ 60, sin embarazo ni gastritis (si no, quítalo). Omeprazol opcional: márcalo solo si hay riesgo gastrointestinal (≥ 65 años, úlcera o sangrado previo, anticoagulante, antiagregante o esteroide).",
-          fuente: "MG Assist · Lumbalgia (ACP 2017: AINE y/o relajante muscular, sin paracetamol; criterio del médico, 4 dic 2026; metocarbamol 1,500 mg c/6 h los primeros 3 días: criterio del médico, 4 dic 2026)",
-          items: [{ catId: "naproxeno", pres: "tabletas de 500 mg", via: "oral", dosis: "1 tableta (500 mg)", uni: 1, mgToma: 500, freqH: 12, dias: 5, ind: "con alimentos" },
-            { catId: "metocarbamol", pres: "tabletas de 500 mg", via: "oral", dosis: "3 tabletas (1,500 mg)", uni: 3, mgToma: 1500, freqH: 6, dias: 3, ind: "solo si espasmo muscular; puede causar somnolencia" }],
-          opc: [{ catId: "omeprazol", pres: "cápsulas de 20 mg", via: "oral", dosis: "1 cápsula (20 mg)", uni: 1, mgToma: 20, freqH: 24, dias: 5, ind: "en ayunas; solo si hay riesgo gastrointestinal" }],
-          indic: "Calor local 15–20 min c/8h, higiene de columna.\nAcudir a Urgencias si: pérdida de fuerza en piernas, adormecimiento genital, incontinencia o retención urinaria, o fiebre." },
-        { id: "hta", nombre: "Hipertensión arterial · inicio", grupo: "Crónico", tags: "hta hipertension presion losartan",
-          diag: "Hipertensión arterial sistémica", cie10: "I10", pob: "Adulto NO embarazada (ARA-II contraindicado en embarazo); control de creatinina y potasio.",
-          fuente: "MG Assist · HTA (AHA/ACC 2025, sustituye a ACC/AHA 2017; ESC 2024; marco nacional GPC IMSS-076-08, año POR PRECISAR)",
-          items: [{ catId: "losartan", pres: "tabletas de 50 mg", via: "oral", dosis: "1 tableta (50 mg)", uni: 1, mgToma: 50, freqH: 24, dias: 30, ind: "" }],
-          indic: "Dieta baja en sodio (<2 g/día), ejercicio aeróbico 150 min/sem, bitácora de presión arterial y cita de control en 2–4 semanas.\nAcudir a Urgencias si: PA ≥180/120 mmHg acompañada de dolor de pecho, falta de aire, dolor de cabeza intenso o debilidad súbita." },
-        { id: "bell", nombre: "Parálisis de Bell (< 72 h)", grupo: "Neuro / ORL", tags: "bell paralisis facial prednisona valaciclovir",
-          diag: "Parálisis facial periférica (Bell)", cie10: "G51.0", pob: "Adulto ≥ 16 años, dentro de las primeras 72 h, sin datos de alarma. Valaciclovir es opcional y no se carga: márcalo abajo si lo indicas (nunca solo; ajustar si TFG < 50). Embarazo: individualizar con obstetricia (POR PRECISAR).",
-          fuente: "ORL Assist · Bell (AAO-HNSF, Baugh 2013; marco nacional GPC IMSS-066-08)",
-          items: [{ catId: "prednisona", pres: "tabletas de 50 mg", via: "oral", dosis: "1 tableta (50 mg)", uni: 1, mgToma: 50, freqH: 24, dias: 10, ind: "por la mañana con alimentos; sin reducción gradual" }],
-          opc: [{ catId: "valaciclovir", pres: "tabletas de 500 mg", via: "oral", dosis: "2 tabletas (1,000 mg)", uni: 2, mgToma: 1000, freqH: 8, dias: 7, ind: "junto con el esteroide; nunca solo" }],
-          indic: "Cuidado del ojo: gotas lubricantes durante el día, ungüento y oclusión nocturna; lentes protectores.\nAcudir a Urgencias si: debilidad en brazo o pierna, dificultad para hablar, dolor de cabeza intenso, vesículas en el oído, ojo que no cierra con dolor o visión borrosa." }
-      ];
-      /* v1.12 · Plantillas pediátricas por peso. Esquemas copiados de PEDI_MEDS / computePediDose de Pedi Assist (aprobados por el médico, 4 dic 2026).
-         Se materializan con peso y edad capturados en la hoja (no se guardan en el paciente). */
-      const PED_PARA = { catId: "paracetamol", pres: "jarabe 160 mg/5 mL", via: "oral", freqH: 6, dias: 3, ind: "si fiebre ≥ 38 °C o dolor",
-          ped: { mgKgDose: 15, maxDoseMg: 1000, maxDayMg: 4000, maxDayMgLt50: 2000, paraAuto: true } };
-      const PED_IBU = { catId: "ibuprofeno", pres: "suspensión 100 mg/5 mL", via: "oral", freqH: 8, dias: 3, ind: "con alimentos; si fiebre o dolor",
-          ped: { mgKgDose: 10, concMg: 100, concMl: 5, maxDoseMg: 400, maxDayMg: 1600, minAgeMonths: 6 } };
-      const PED_AMOXI = { catId: "amoxicilina", pres: "suspensión 250 mg/5 mL", via: "oral", freqH: 12, dias: 10, ind: "completar los 10 días",
-          ped: { mgKgDay: 50, concMg: 250, concMl: 5, maxDoseMg: 500, maxDayMg: 1500 } };
-      const RX_PLANTILLAS_PED = [
-        { id: "ped_faringo", ped: true, nombre: "Faringoamigdalitis estreptocócica (niño)", grupo: "Pediatría", tags: "pediatria faringitis amigdalitis anginas garganta estreptococo niño por peso",
-          diag: "Faringoamigdalitis aguda estreptocócica", cie10: "J03.0", pob: "Niño con prueba rápida o cultivo positivo; sin alergia a betalactámicos. Menores de 28 días: no usar plantillas.",
-          fuente: "Pedi Assist · Faringoamigdalitis (dosis por peso de Pedi Assist; IDSA 2012)",
-          items: [PED_AMOXI, Object.assign({}, PED_PARA, { dias: 5 }), PED_IBU],
-          indic: "Hidratación abundante, alimentos blandos; completar el antibiótico.\nParacetamol o ibuprofeno: usar uno u otro según la fiebre o el dolor, sin alternarlos.\nAcudir a Urgencias si: dificultad para respirar o tragar saliva, babeo, rechazo de líquidos, rigidez de cuello o fiebre más de 72 h con tratamiento." },
-        { id: "ped_faringo_alergia", ped: true, nombre: "Faringoamigdalitis · alergia a penicilina (niño)", grupo: "Pediatría", tags: "pediatria faringitis amigdalitis alergia penicilina azitromicina niño por peso",
-          diag: "Faringoamigdalitis aguda estreptocócica", cie10: "J03.0", pob: "Niño con prueba positiva y alergia a penicilina. Esquema de azitromicina por decisión del médico (IDSA 2012). Menores de 28 días: no usar plantillas.",
-          fuente: "Pedi Assist · Faringoamigdalitis con alergia (IDSA 2012; esquema aprobado por el médico, 4 dic 2026)",
-          items: [{ catId: "azitromicina", pres: "suspensión 200 mg/5 mL", via: "oral", freqH: 24, dias: 5, ind: "1 vez al día por 5 días", ped: { mgKgDay: 12, concMg: 200, concMl: 5, maxDoseMg: 500, maxDayMg: 500 } }, Object.assign({}, PED_PARA, { dias: 5 })],
-          indic: "Hidratación abundante, alimentos blandos; completar el antibiótico.\nAcudir a Urgencias si: dificultad para respirar o tragar saliva, babeo, rechazo de líquidos, rigidez de cuello o fiebre más de 72 h con tratamiento." },
-        { id: "ped_oma", ped: true, minAgeMonths: 6, nombre: "Otitis media aguda (niño)", grupo: "Pediatría", tags: "pediatria otitis media oido otalgia niño por peso",
-          diag: "Otitis media aguda", cie10: "H66.9", pob: "Niño de 6 meses o más, sin alergia a betalactámicos. Menores de 6 meses: no usar esta plantilla (se quita la amoxicilina). Menores de 28 días: no usar plantillas.",
-          fuente: "Pedi Assist · OMA (AAP 2013; dosis alta de amoxicilina de Pedi Assist; tope 2 g por toma, criterio del médico, 4 dic 2026)",
-          items: [{ catId: "amoxicilina", pres: "suspensión 500 mg/5 mL", via: "oral", freqH: 12, dias: 7, ind: "completar el esquema", ped: { mgKgDay: 85, concMg: 500, concMl: 5, maxDoseMg: 2000, maxDayMg: 4000, minAgeMonths: 6, diasPorEdad: [24, 10, 7] } }, Object.assign({}, PED_PARA, { dias: 4 }), Object.assign({}, PED_IBU, { dias: 4 })],
-          indic: "No introducir cotonetes ni gotas no indicadas en el oído.\nParacetamol o ibuprofeno: usar uno u otro según la fiebre o el dolor, sin alternarlos.\nAcudir a Urgencias si: dolor o hinchazón detrás de la oreja, rigidez de cuello, somnolencia excesiva, vómito persistente o sin mejoría en 48–72 h." },
-        { id: "ped_rsa", ped: true, minAgeMonths: 12, nombre: "Rinosinusitis aguda bacteriana (niño)", grupo: "Pediatría", tags: "pediatria sinusitis rinosinusitis senos amoxiclav niño por peso",
-          diag: "Rinosinusitis aguda bacteriana", cie10: "J01.9", pob: "Niño con criterios bacterianos (≥ 10 días, inicio grave o doble empeoramiento); sin alergia a betalactámicos. Menores de 28 días: no usar plantillas.",
-          fuente: "Pedi Assist · Rinosinusitis (AAP 2013; dosis de Pedi Assist)",
-          items: [{ catId: "amoxiclav", pres: "suspensión 400 mg/57 mg en 5 mL", via: "oral", freqH: 12, dias: 10, ind: "con alimentos", ped: { mgKgDay: 45, concMg: 400, concMl: 5, maxDoseMg: 875, maxDayMg: 1750 } }, PED_PARA],
-          indic: "Lavados nasales con solución salina; hidratación.\nAcudir a Urgencias si: hinchazón o enrojecimiento alrededor del ojo, visión doble, dolor de cabeza intenso, rigidez de cuello o somnolencia." },
-        { id: "ped_fiebre", ped: true, minAgeMonths: 3, nombre: "Fiebre sin foco (niño)", grupo: "Pediatría", tags: "pediatria fiebre calentura paracetamol ibuprofeno niño por peso",
-          diag: "Fiebre, no especificada", cie10: "R50.9", pob: "Niño con fiebre y buen estado general. Menores de 28 días: no usar plantillas; menores de 3 meses con fiebre: valoración en hospital.",
-          fuente: "Pedi Assist · Fiebre (Harriet Lane: año POR PRECISAR)",
-          items: [PED_PARA, PED_IBU],
-          indic: "Medios físicos suaves, hidratación; el antipirético es por malestar, no por la cifra.\nParacetamol o ibuprofeno: usar uno u otro según la fiebre o el dolor, sin alternarlos.\nAcudir a Urgencias si: fiebre en menor de 3 meses, convulsión, rigidez de cuello, manchas en la piel que no desaparecen al presionar, dificultad para respirar, somnolencia, rechazo de líquidos o fiebre más de 3 días." },
-        { id: "ped_gepi", ped: true, nombre: "Gastroenteritis aguda (niño)", grupo: "Pediatría", tags: "pediatria gepi diarrea gastroenteritis suero oral deshidratacion niño por peso",
-          diag: "Gastroenteritis aguda probablemente infecciosa", cie10: "A09", pob: "Niño sin deshidratación grave; sin antibiótico de rutina. Menores de 28 días: no usar plantillas.",
-          fuente: "Pedi Assist · GEPI (Plan A, NOM-031-SSA2-1999 y GPC IMSS-156-08)",
-          items: [{ catId: "vso", pres: "sobres para disolver en 1 L de agua", via: "oral", freqH: 24, dias: 3, cant: 3, ind: "ofrecer a sorbos; desechar el sobrante a las 24 h", ped: { texto: true, edadCorte: 12, dosisMenor: "75 mL tras cada evacuación líquida", dosisMayor: "150 mL tras cada evacuación líquida" } }],
-          indic: "Continuar alimentación habitual y lactancia; lavado frecuente de manos.\nAcudir a Urgencias si: boca muy seca, ojos hundidos, no orina en más de 6 h, vómito que no cede, sangre en evacuaciones, fiebre alta o decaimiento." },
-        { id: "ped_ivu", ped: true, minAgeMonths: 6, nombre: "Infección de vías urinarias (niño)", grupo: "Pediatría", tags: "pediatria ivu infeccion urinaria pielonefritis cefixima niño por peso",
-          diag: "Infección de vías urinarias", cie10: "N39.0", pob: "Niño de 6 meses o más, buen aspecto. Tomar urocultivo ANTES del antibiótico. Menores de 3 meses o aspecto grave: enviar a hospital. Menores de 28 días: no usar plantillas.",
-          fuente: "Pedi Assist · IVU (AAP 2011; GPC SS-027-08, actualización 2021 POR PRECISAR)",
-          items: [{ catId: "cefixima", pres: "suspensión 100 mg/5 mL", via: "oral", freqH: 24, dias: 7, ind: "1 vez al día", ped: { mgKgDay: 8, concMg: 100, concMl: 5, maxDoseMg: 400, maxDayMg: 400, minAgeMonths: 6 } }, PED_PARA],
-          indic: "Ingesta abundante de líquidos; no retener la orina. Ajustar el antibiótico con el urocultivo.\nAcudir a Urgencias si: fiebre alta persistente, vómito que no permite tomar el medicamento, dolor de espalda, decaimiento o menos orina." },
-        { id: "ped_piel", ped: true, nombre: "Infección de piel no purulenta (niño)", grupo: "Pediatría", tags: "pediatria celulitis impetigo erisipela piel cefalexina niño por peso",
-          diag: "Celulitis no complicada", cie10: "L03.9", pob: "Niño sin datos sistémicos; sin alergia a betalactámicos. Menores de 28 días: no usar plantillas.",
-          fuente: "Pedi Assist · Piel y tejidos blandos (IDSA 2014)",
-          items: [{ catId: "cefalexina", pres: "suspensión 250 mg/5 mL", via: "oral", freqH: 8, dias: 7, ind: "completar los 7 días", ped: { mgKgDay: 50, concMg: 250, concMl: 5, maxDoseMg: 500, maxDayMg: 2000 } }, PED_PARA],
-          indic: "Higiene suave, marcar el borde del enrojecimiento y vigilar su avance.\nAcudir a Urgencias si: el enrojecimiento avanza rápido, ampollas, dolor desproporcionado, fiebre o decaimiento." },
-        { id: "ped_asma", ped: true, nombre: "Crisis de asma leve a moderada (niño)", grupo: "Pediatría", tags: "pediatria asma sibilancias broncoespasmo salbutamol prednisolona niño por peso",
-          diag: "Asma, no especificada", cie10: "J45.9", pob: "Niño con crisis leve a moderada que respondió al tratamiento inicial. Menores de 28 días: no usar plantillas.",
-          fuente: "Pedi Assist · Asma (GINA 2024; prednisolona máx. 20 mg/día < 2 años, 30 mg/día de 2 a 5 años, 40 mg/día desde 6 años)",
-          items: [{ catId: "salbutamol", pres: "aerosol 100 mcg/disparo con aerocámara", via: "inhalada", dosis: "2 a 4 disparos con espaciador/aerocámara", freqH: 4, dias: 5, cant: 1, ind: "cada 4–6 horas según sibilancias; uso obligatorio con aerocámara", ped: { texto: true } },
-            { catId: "prednisolona", pres: "solución oral 15 mg/5 mL (3 mg/mL)", via: "oral", freqH: 24, dias: 3, ind: "por la mañana", ped: { mgKgDay: 1, concMg: 15, concMl: 5, maxDoseMg: 40, maxDayMg: 60, maxPorEdad: [[24, 20], [72, 30]] } }],
-          indic: "Evitar humo y alérgenos; usar siempre aerocámara.\nAcudir a Urgencias si: respira muy rápido o con esfuerzo, se le hunden las costillas, no puede hablar o comer, labios morados o el salbutamol no le alivia cada 4 h." }
-      ];
+      const RX_ESPECIALIDADES = Array.isArray(window.RECETA_ESPECIALIDADES) ? window.RECETA_ESPECIALIDADES : [];
+      const RX_ESP_MAP = new Map(RX_ESPECIALIDADES.map((e) => [e.id, e]));
+      const RX_PLANTILLAS = Array.isArray(window.RECETA_PLANTILLAS) ? window.RECETA_PLANTILLAS : [];
+      const RX_PLANTILLAS_PED = Array.isArray(window.RECETA_PLANTILLAS_PED) ? window.RECETA_PLANTILLAS_PED : [];
       /* Cálculo mg/kg -> mL (mismo de Pedi Assist). spec: mgKgDay | mgKgDose, freqH, concMg, concMl, maxDoseMg, maxDayMg, maxDayMgLt50, gotasPerMl */
       function pedDose(peso, spec) {
         if (!Number.isFinite(peso) || peso <= 0 || peso > 150 || !spec) return null;
@@ -3488,6 +3355,7 @@
       const TPL_MAX = 100;
       const TPL_FRAC_RANK = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
       let tplKind = "todas";
+      let tplEsp = "todas";
       let tplSel = null; // { t, propia }
       function tplNorm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
       function tplClip(s, n, multi) {
@@ -3576,32 +3444,84 @@
         RX_PLANTILLAS.concat(RX_PLANTILLAS_PED).forEach((t) => { if (tplMatches(t, nq)) out.push({ t, propia: false }); });
         return out.slice(0, n || 3);
       }
+      function populateTplEspSelect() {
+        const sel = $("rx-tpl-esp");
+        if (!sel) return;
+        const todas = RX_PLANTILLAS.concat(RX_PLANTILLAS_PED);
+        let h = `<option value="todas">Todas las especialidades (${todas.length})</option>`;
+        RX_ESPECIALIDADES.forEach((e) => {
+          const n = todas.filter((t) => t.esp === e.id).length;
+          if (n) h += `<option value="${esc(e.id)}">${esc(e.nombre)} (${n})</option>`;
+        });
+        sel.innerHTML = h;
+        sel.value = tplEsp;
+      }
       function tplMatches(t, q) {
         if (!q) return true;
-        const h = tplNorm([t.nombre, t.tags, t.diag, t.cie10, t.grupo].join(" ") + " " + (t.items || []).map(tplGen).join(" "));
+        const eObj = t.esp ? RX_ESP_MAP.get(t.esp) : null;
+        const h = tplNorm([t.nombre, t.tags, t.diag, t.cie10, t.grupo, t.esp, eObj ? eObj.nombre : ""].join(" ") + " " + (t.items || []).map(tplGen).join(" "));
         return q.split(/\s+/).every((w) => h.indexOf(w) >= 0);
+      }
+      function renderTplRow(host, t, propia) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "cat-row";
+        const eObj = t.esp ? RX_ESP_MAP.get(t.esp) : null;
+        const tag = propia ? '<span class="badge gold">Mía</span>' : (t.ped ? '<span class="badge gold">Por peso</span>' : `<span class="badge">${esc(eObj ? eObj.corto : (t.grupo || ""))}</span>`);
+        b.innerHTML = `<div class="cat-top"><span class="cat-name">${esc(t.nombre)}</span><div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">${tag}${!propia && t.grupo && (!eObj || t.grupo !== eObj.corto) ? `<span class="badge">${esc(t.grupo)}</span>` : ""}${t.cie10 ? `<span class="badge">${esc(t.cie10)}</span>` : ""}</div></div>
+          <div class="muted">${esc((t.items || []).map(tplGen).join(" · "))}</div>`;
+        b.onclick = () => openTplSheet(t, propia);
+        host.appendChild(b);
       }
       function renderTplList() {
         const host = $("rx-tpl-list");
         if (!host) return;
+        const sel = $("rx-tpl-esp");
+        if (sel && sel.options.length <= 1) populateTplEspSelect();
+        if (sel && sel.value !== tplEsp) sel.value = tplEsp;
         const q = tplNorm($("rx-tpl-q").value.trim());
         document.querySelectorAll("#rx-tpl-kind .pill").forEach((b) => b.classList.toggle("active", b.dataset.kind === tplKind));
         const propias = vaultDek ? statePlantillas.items.slice().sort((a, b) => (Number(b.usos) || 0) - (Number(a.usos) || 0)) : [];
-        const list = [];
-        if (tplKind !== "base" && tplKind !== "ped") propias.filter((t) => tplMatches(t, q)).forEach((t) => list.push({ t, propia: true }));
-        if (tplKind !== "mias" && tplKind !== "ped") RX_PLANTILLAS.filter((t) => tplMatches(t, q)).forEach((t) => list.push({ t, propia: false }));
-        if (tplKind === "todas" || tplKind === "ped") RX_PLANTILLAS_PED.filter((t) => tplMatches(t, q)).forEach((t) => list.push({ t, propia: false }));
-        $("rx-tpl-count").textContent = String(list.length);
-        host.innerHTML = list.length ? "" : '<p class="muted">' + (tplKind === "mias" && !propias.length ? "Aún no tienes plantillas propias: arma una receta y toca «Guardar como plantilla»." : "Sin coincidencias.") + "</p>";
-        list.forEach(({ t, propia }) => {
-          const b = document.createElement("button");
-          b.type = "button"; b.className = "cat-row";
-          b.innerHTML = `<div class="cat-top"><span class="cat-name">${esc(t.nombre)}</span><div style="display:flex;gap:4px">${t.ped ? '<span class="badge gold">Por peso</span>' : ""}${propia ? '<span class="badge gold">Mía</span>' : `<span class="badge">${esc(t.grupo)}</span>`}${t.cie10 ? `<span class="badge">${esc(t.cie10)}</span>` : ""}</div></div>
-            <div class="muted">${esc((t.items || []).map(tplGen).join(" · "))}</div>`;
-          b.onclick = () => openTplSheet(t, propia);
-          host.appendChild(b);
+        const matchEsp = (t) => tplEsp === "todas" || t.esp === tplEsp;
+        const miasFilt = (tplKind !== "base" && tplKind !== "ped" && tplEsp === "todas") ? propias.filter((t) => tplMatches(t, q)) : [];
+        const adFilt = (tplKind !== "mias" && tplKind !== "ped") ? RX_PLANTILLAS.filter((t) => matchEsp(t) && tplMatches(t, q)) : [];
+        const pedFilt = (tplKind === "todas" || tplKind === "ped" || tplEsp === "pedi") && tplKind !== "mias" && (tplKind === "ped" || matchEsp({ esp: "pedi" })) ? RX_PLANTILLAS_PED.filter((t) => matchEsp(t) && tplMatches(t, q)) : [];
+        const total = miasFilt.length + adFilt.length + pedFilt.length;
+        $("rx-tpl-count").textContent = String(total);
+        host.innerHTML = total ? "" : '<p class="muted">' + (tplKind === "mias" && !propias.length ? "Aún no tienes plantillas propias: arma una receta y toca «Guardar como plantilla»." : "Sin coincidencias.") + "</p>";
+        if (!total) return;
+
+        if (miasFilt.length) {
+          if (adFilt.length + pedFilt.length > 0) {
+            const hd = document.createElement("div"); hd.className = "tpl-esp-head";
+            hd.innerHTML = `<span>Mis plantillas</span><span class="badge gold">${miasFilt.length}</span>`;
+            host.appendChild(hd);
+          }
+          miasFilt.forEach((t) => renderTplRow(host, t, true));
+        }
+
+        const integradas = adFilt.concat(pedFilt);
+        if (!integradas.length) return;
+        const gruposEsp = new Map();
+        integradas.forEach((t) => {
+          const eid = t.esp || "otras";
+          if (!gruposEsp.has(eid)) gruposEsp.set(eid, []);
+          gruposEsp.get(eid).push(t);
         });
+        const usarEncabezados = tplEsp === "todas" && gruposEsp.size > 1;
+        RX_ESPECIALIDADES.forEach((e) => {
+          const arr = gruposEsp.get(e.id);
+          if (!arr || !arr.length) return;
+          if (usarEncabezados) {
+            const hd = document.createElement("div"); hd.className = "tpl-esp-head";
+            hd.innerHTML = `<span>${esc(e.nombre)}</span><span class="badge">${arr.length}</span>`;
+            host.appendChild(hd);
+          }
+          arr.forEach((t) => renderTplRow(host, t, false));
+          gruposEsp.delete(e.id);
+        });
+        gruposEsp.forEach((arr) => arr.forEach((t) => renderTplRow(host, t, false)));
       }
+      populateTplEspSelect();
       function tplPedLeer() {
         const peso = parseFloat(String($("tpl-ped-peso").value || "").replace(",", "."));
         const eRaw = String($("tpl-ped-edad").value || "").trim().replace(",", ".");
@@ -3730,7 +3650,18 @@
         showToast("Cargada " + ult.folio + ": " + r.items.length + " medicamento" + (r.items.length === 1 ? "" : "s") + ". Revisa y emite." + (r.omitidos.length ? " No se cargó (Grupo I): " + r.omitidos.join(", ") + "." : ""));
         try { $("rx-items-list").scrollIntoView({ block: "start", behavior: "smooth" }); } catch (_) {}
       });
-      document.querySelectorAll("#rx-tpl-kind .pill").forEach((b) => b.addEventListener("click", () => { tplKind = b.dataset.kind; renderTplList(); }));
+      document.querySelectorAll("#rx-tpl-kind .pill").forEach((b) => b.addEventListener("click", () => {
+        tplKind = b.dataset.kind;
+        if (tplKind === "ped") tplEsp = "pedi";
+        else if (tplEsp === "pedi" || tplKind === "mias") tplEsp = "todas";
+        renderTplList();
+      }));
+      if ($("rx-tpl-esp")) $("rx-tpl-esp").addEventListener("change", () => {
+        tplEsp = $("rx-tpl-esp").value || "todas";
+        if (tplEsp === "pedi") tplKind = "ped";
+        else if (tplKind === "ped" || tplKind === "mias") tplKind = "todas";
+        renderTplList();
+      });
       $("btn-tpl-close").addEventListener("click", () => { tplSel = null; $("modal-tpl").classList.remove("open"); });
       $("btn-tpl-use").addEventListener("click", () => tplUse(rxDraftItems.length ? "reemplazar" : "agregar"));
       $("btn-tpl-add").addEventListener("click", () => tplUse("agregar"));
@@ -6319,8 +6250,8 @@
             return !!m && r.omitidos.length === 0 && m.items.length >= 1 && m.items.every((i) => i.dosis && (i.mgToma > 0 || i.texto)) && r.items.every((i) => i.frac !== "I");
           });
         });
-        t("85. Pediatría: buscar «otitis» encuentra ped_oma y las plantillas de adulto siguen siendo 16 (v1.12)", () =>
-          catSearchTemplates("otitis", 20).some((x) => x.t.id === "ped_oma") && RX_PLANTILLAS.length === 16 && RX_PLANTILLAS_PED.every((x) => /^ped_/.test(x.id) && x.ped === true));
+        t("85. Pediatría: buscar «otitis» encuentra ped_oma y coexisten con las plantillas integradas de adulto (v1.23)", () =>
+          catSearchTemplates("otitis", 20).some((x) => x.t.id === "ped_oma") && RX_PLANTILLAS.length >= 50 && RX_PLANTILLAS_PED.every((x) => /^ped_/.test(x.id) && x.ped === true));
 
         t("86. Pendientes del médico: prednisolona con tope GINA por edad, OMA tope 2 g, metocarbamol 1,500 mg c/6 h y citas de IVU/piel (v1.13)", () => {
           const A = RX_PLANTILLAS_PED.find((x) => x.id === "ped_asma"), P = (id) => RX_PLANTILLAS_PED.find((x) => x.id === id);
@@ -6549,6 +6480,48 @@
             d.querySelectorAll(".tpl-ind-row").length === 2 && d.querySelectorAll(".tpl-ind-row.is-danger").length === 1 &&
             d.querySelector(".tpl-dx .badge").textContent === "CIE-10 J03.0" &&
             d2.querySelectorAll(".tpl-chip").length === 4 && d2.querySelector(".tpl-med-gen").textContent.indexOf("Opcional: ") === 0;
+        });
+
+        t("101. v1.23: plantillas.js carga 11 especialidades y 65 plantillas totales (56 adulto + 9 ped) con campo esp válido", () => {
+          const todas = RX_PLANTILLAS.concat(RX_PLANTILLAS_PED);
+          const ids = new Set(todas.map((x) => x.id));
+          return RX_ESPECIALIDADES.length === 11 && RX_PLANTILLAS.length === 56 && RX_PLANTILLAS_PED.length === 9 &&
+            ids.size === 65 && todas.every((x) => RX_ESP_MAP.has(x.esp));
+        });
+
+        t("102. v1.23: selector de especialidad (#rx-tpl-esp) filtra Dermatología, GyO, TyO y Pediatría sin mezclar", () => {
+          const prevK = tplKind, prevE = tplEsp, prevQ = $("rx-tpl-q").value;
+          try {
+            $("rx-tpl-q").value = ""; tplKind = "todas";
+            tplEsp = "derma"; renderTplList();
+            const nDerma = $("rx-tpl-list").querySelectorAll(".cat-row").length;
+            const hayHead = $("rx-tpl-list").querySelectorAll(".tpl-esp-head").length;
+            tplEsp = "tyo"; renderTplList();
+            const nTyo = $("rx-tpl-list").querySelectorAll(".cat-row").length;
+            tplEsp = "pedi"; tplKind = "ped"; renderTplList();
+            const nPed = $("rx-tpl-list").querySelectorAll(".cat-row").length;
+            tplEsp = "todas"; tplKind = "todas"; renderTplList();
+            const nAllHead = $("rx-tpl-list").querySelectorAll(".tpl-esp-head").length;
+            return nDerma === 7 && hayHead === 0 && nTyo === 7 && nPed === 9 && nAllHead === 11 && $("rx-tpl-esp").options.length === 12;
+          } finally { $("rx-tpl-q").value = prevQ; tplKind = prevK; tplEsp = prevE; renderTplList(); }
+        });
+
+        t("103. v1.23: todos los opcionales (opc) existen en catalogo.js, ninguno es Grupo I y clonazepam en TAG va solo como opcional", () => {
+          const tag = RX_PLANTILLAS.find((x) => x.id === "psiq_tag");
+          const opcOk = RX_PLANTILLAS.every((tp) => (tp.opc || []).every((x) => {
+            const cat = CAT_MAP.get(x.catId);
+            const r = tplItems({ items: [x] });
+            return !!cat && cat.frac !== "I" && r.omitidos.length === 0 && r.items.length === 1 && r.items[0].cant > 0 && r.items[0].cant <= 999;
+          }));
+          return opcOk && !!tag && !tag.items.some((x) => x.catId === "clonazepam") && tag.opc.some((x) => x.catId === "clonazepam");
+        });
+
+        t("104. v1.23: dosis canónicas en plantillas nuevas (AAS 150 mg preeclampsia, labetalol HTA emb, metocarbamol cervicalgia TyO, mometasona DA)", () => {
+          const find = (id) => RX_PLANTILLAS.find((x) => x.id === id);
+          return find("gyo_pree_aas").items[0].mgToma === 150 &&
+            find("mg_hta_emb").items[0].catId === "labetalol" && find("mg_hta_emb").items[0].mgToma === 100 &&
+            find("tyo_cervicalgia").items.find((i) => i.catId === "metocarbamol").mgToma === 500 &&
+            find("derma_atopia").items[0].catId === "mometasona";
         });
 
         const passCount = res.filter((x) => x.pass).length;

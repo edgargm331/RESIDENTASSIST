@@ -605,19 +605,30 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await recPage.evaluate(() => { localStorage.removeItem('ra_v1_med_domicilio'); sessionStorage.removeItem('ra_v1_receta_inbox'); });
     ok('Recetario v1.5: sin errores de JavaScript durante el flujo de importar', errs.length === errsAntes, errs.slice(errsAntes).join(' ; '));
   }
+  await recPage.selectOption('#rx-tpl-esp', 'derma');
+  await recPage.waitForTimeout(150);
+  const tplDermaN = await recPage.evaluate(() => ({ esp: document.getElementById('rx-tpl-esp').value, n: document.querySelectorAll('#rx-tpl-list .cat-row').length }));
+  await recPage.selectOption('#rx-tpl-esp', 'tyo');
+  await recPage.waitForTimeout(150);
+  const tplTyoN = await recPage.evaluate(() => ({ esp: document.getElementById('rx-tpl-esp').value, n: document.querySelectorAll('#rx-tpl-list .cat-row').length }));
+  await recPage.selectOption('#rx-tpl-esp', 'todas');
+  const recSelf = await recPage.evaluate(() => { document.querySelector('[data-tab="perfil"]').click(); document.getElementById('btn-run-selftest').click(); });
+  await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), { timeout: 15000 }).catch(() => {});
+  const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
+  ok('Recetario v1.23: 65 plantillas en 11 especialidades, filtro #rx-tpl-esp (Derma 7, TyO 7) y 104/104 pruebas', tplDermaN.n === 7 && tplTyoN.n === 7 && /104\/104 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.22')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Recetario: caché receta-assist-v1.21 contiene ra-core-1.1, ra-cie10-1.0, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.23')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Recetario: caché receta-assist-v1.23 contiene ra-core-1.1, ra-cie10-1.0, catalogo.js, plantillas.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
-  try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
+  try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + (window.RECETA_PLANTILLAS && window.RECETA_PLANTILLAS.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
   await ctx.setOffline(false);
-  ok('Recetario sin red: recarga con RACore 1.1, 403 genéricos y jsPDF', /^object 1\.1\..* 403 true$/.test(recOff), recOff);
+  ok('Recetario sin red: recarga con RACore 1.1, 403 genéricos, 56 plantillas adulto y jsPDF', /^object 1\.1\..* 403 56 true$/.test(recOff), recOff);
   const ctxRecSw = await b.newContext({ viewport: { width: 390, height: 844 } });
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.22'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.23'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 
