@@ -15,13 +15,16 @@ def rep(s, a, b, n=1):
 
 
 PV_CSS = """
-    /* RA_PV 1.0 · Guía de protocolo legible (solo presentación; el texto original queda intacto para Copiar y Nota) */
+    /* RA_PV 1.1 · Guía de protocolo legible (solo presentación; el texto original queda intacto para Copiar y Nota) */
     .pv-src { display: none !important; }
     .pv { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .pv:empty { display: none; }
     .pv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .pv-title { font-family: var(--font-display, Georgia, serif); font-weight: 600; font-size: 18px; line-height: 1.2; color: var(--text); letter-spacing: -0.01em; width: 100%; }
     .pv-title.pv-caps { font-family: var(--font, system-ui, sans-serif); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-text); }
+    .pv-chip.is-danger, .pv-title.is-danger { color: var(--danger-ink); border-color: var(--danger-line); background: var(--danger-bg); }
+    .pv-title.is-danger { background: transparent; }
+    .pv.is-collapsed { max-height: 230px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
     .pv-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--gold-line); background: var(--gold-soft); color: var(--gold-text); font-size: 11.5px; font-weight: 600; line-height: 1.3; }
     .pv-src-line { font-size: 12.5px; line-height: 1.45; color: var(--muted); padding: 8px 12px; border-radius: 12px; background: var(--inset); border: 1px solid var(--line); }
     .pv-src-line b { color: var(--text); font-weight: 600; }
@@ -47,7 +50,7 @@ PV_CSS = """
 """
 
 PV_JS = r"""<script>
-/* RA_PV 1.0 · Vista legible de la guía de protocolo (Resident Assist, 5 dic 2026).
+/* RA_PV 1.1 · Vista legible de la guía de protocolo (Resident Assist, 5 dic 2026).
    Solo presentación: lee el texto del contenedor original, que se queda en el DOM (oculto)
    para Copiar guía y Enviar a Nota. Todo se escribe con textContent (sin innerHTML). */
 (function () {
@@ -93,8 +96,18 @@ PV_JS = r"""<script>
     if (!txt.trim()) return;
     var first = true;
     txt.split("\n").forEach(function (raw) {
-      var s = raw.trim(), m;
+      var s = raw.trim(), m, ind = /^\s/.test(raw);
       if (!s) { first = false; return; }
+      if (/^[—\-=_]{6,}$/.test(s)) return; /* 1.1: líneas separadoras */
+      if (first && (m = /^((?:⛔\s*)?[A-ZÁÉÍÓÚÑÜ][A-ZÁÉÍÓÚÑÜ ]{2,40}?)\s+—\s+(.+)$/.exec(s))) {
+        /* 1.1: encabezado «INDICACIONES — …», «RECETA DE ALTA — …» o «⛔ BLOQUEO … — …» (TyO) */
+        first = false;
+        var h2 = el("div", "pv-head"), dz = /⛔/.test(m[1]);
+        h2.appendChild(el("span", "pv-chip" + (dz ? " is-danger" : ""), m[1]));
+        if (opt.title || dz) h2.appendChild(el("div", "pv-title pv-caps" + (dz ? " is-danger" : ""), m[2]));
+        view.appendChild(h2);
+        return;
+      }
       if (first && (m = /^(?:PROTOCOLO:\s*|Protocolo\s+\d+\s*·\s*)(.+)$/.exec(s))) {
         first = false;
         var head = el("div", "pv-head");
@@ -106,11 +119,11 @@ PV_JS = r"""<script>
         return;
       }
       first = false;
-      if ((m = /^(Fuente|Marco nacional|Guía|Referencia)s?:\s*(.+)$/i.exec(s))) { var d = el("div", "pv-src-line"); d.appendChild(el("b", null, m[1] + ": ")); rich(d, m[2]); view.appendChild(d); return; }
+      if ((m = /^(Fuente|Marco nacional|Guía|Referencia|Parámetros)s?:\s*(.+)$/i.exec(s))) { var d = el("div", "pv-src-line"); d.appendChild(el("b", null, m[1] + ": ")); rich(d, m[2]); view.appendChild(d); return; }
       if (/^Contenido pendiente/i.test(s)) { var n = el("div", "pv-note"); rich(n, s); view.appendChild(n); return; }
       if (s.length < 90 && /:$/.test(s) && /^[A-ZÁÉÍÓÚÑÜ]{3,}/.test(s)) { view.appendChild(el("div", "pv-sec", s.replace(/:$/, ""))); return; }
       if ((m = /^(\d{1,2})[.)]\s+(.+)$/.exec(s))) return row(view, "", m[2], m[1]);
-      if ((m = /^[•·]\s*(.+)$/.exec(s))) return row(view, "", m[1]);
+      if ((m = /^[•·]\s*(.+)$/.exec(s))) return row(view, ind ? " pv-sub" : "", m[1]);
       if ((m = /^[-–]\s+(.+)$/.exec(s))) return row(view, " pv-sub", m[1]);
       var p = el("div", "pv-p" + tone(s)); body(p, s); view.appendChild(p);
     });
@@ -127,14 +140,20 @@ PV_JS = r"""<script>
     go();
     return view;
   }
-  RA_PV.version = "1.0";
+  RA_PV.version = "1.1";
   RA_PV.render = render;
   /* Prueba determinística: muestra fija + vista real montada y texto original intacto. */
   RA_PV.selfTest = function (srcId) {
     var raw = "PROTOCOLO: PRUEBA (ADA 2024 · GPC IMSS-000-00)\nFuente: Guía 2020.\nContenido pendiente de aprobación del médico.\n1. Líquidos: NaCl 0.9 %\n• ⛔ BLOQUEADO <b>x</b>\n• Fármaco (oral): 1 g c/8 h. Máx.: 3 g/día. Pediátrico: POR PRECISAR. Renal: Sin ajuste.\nDOSIS (con máximo):\n   - sub";
     var s = el("div", null, raw), v = el("div");
     render(s, v, { title: true });
-    var ok = s.textContent === raw &&
+    var raw2 = "RECETA DE ALTA — ESGUINCE DE TOBILLO\n——————————————\nParámetros: Peso 70 kg\n1. Paracetamol 1 g VO c/8 h\n3. Medidas físicas:\n   • Elevación de extremidad.\n   • Carga progresiva.";
+    var s2 = el("div", null, raw2), v2 = el("div");
+    render(s2, v2, {});
+    var ok2 = s2.textContent === raw2 && v2.querySelector(".pv-chip").textContent === "RECETA DE ALTA" && !v2.querySelector(".pv-title") &&
+      v2.querySelectorAll(".pv-sub").length === 2 && v2.querySelectorAll(".pv-num").length === 2 && v2.querySelectorAll(".pv-src-line").length === 1 &&
+      v2.textContent.indexOf("————") === -1;
+    var ok = ok2 && s.textContent === raw &&
       v.querySelectorAll(".pv-step").length === 4 && v.querySelectorAll(".pv-num").length === 1 &&
       v.querySelectorAll(".pv-chip").length === 2 && v.querySelector(".pv-chip").textContent === "ADA 2024" &&
       v.querySelector(".pv-title").textContent === "PRUEBA" && v.querySelectorAll(".is-danger").length === 1 &&
