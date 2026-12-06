@@ -160,7 +160,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.6', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/], ['radio', 'radio-assist-v1.4', /Radio Assist/], ['derma', 'derma-assist-v1.1', /Derma Assist/], ['uci', 'uci-assist-v1.1', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.6', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.6', /Oftalmo Assist/], ['radio', 'radio-assist-v1.4', /Radio Assist/], ['derma', 'derma-assist-v1.1', /Derma Assist/], ['uci', 'uci-assist-v1.1', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -299,7 +299,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['mi', 'mi-assist-v1.9', /MI Assist/],
     ['pedi', 'pedi-assist-v1.11', /Pedi Assist/],
     ['orl', 'orl-assist-v1.6', /ORL Assist/],
-    ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/],
+    ['oftalmo', 'oftalmo-assist-v1.6', /Oftalmo Assist/],
     ['radio', 'radio-assist-v1.4', /Radio Assist/],
     ['derma', 'derma-assist-v1.1', /Derma Assist/],
     ['uci', 'uci-assist-v1.1', /UCI Assist/]

@@ -132,7 +132,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (5 dic 2026)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 103/103 (v1.6.8, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 52/52 (v1.10), GyO 53/53 (v1.9), MI 55/55 (v1.9), Pedi 59/59 (v1.11), ORL 72/72 (v1.6), Oftalmo 69/69 (v1.5), Radio 54/54 (v1.4), Derma 77/77 (v1.1), UCI 76/76 (v1.1), Psiq 53/53 (v1.9), Urg 60/60 (v1.8), Geri 52/52 (v1.7), Anest 58/58 (v1.8), Recetario 99/99 (v1.21), Ritmo 12/12 (v1.0), Resident Study 44/44 (v0.4), ENARM 49/49 (v1.0) y TyO 81/81 (v66, dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 103/103 (v1.6.8, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 52/52 (v1.10), GyO 53/53 (v1.9), MI 55/55 (v1.9), Pedi 59/59 (v1.11), ORL 72/72 (v1.6), Oftalmo 70/70 (v1.6), Radio 54/54 (v1.4), Derma 77/77 (v1.1), UCI 76/76 (v1.1), Psiq 53/53 (v1.9), Urg 60/60 (v1.8), Geri 52/52 (v1.7), Anest 58/58 (v1.8), Recetario 99/99 (v1.21), Ritmo 12/12 (v1.0), Resident Study 44/44 (v0.4), ENARM 49/49 (v1.0) y TyO 81/81 (v66, dentro de `apps/tyo/`).
 - **Punta a punta (`pruebas/e2e_ra.cjs`), Hub y 19 módulos en un solo origen con el puente local:** 164/164 (5 dic 2026). Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.

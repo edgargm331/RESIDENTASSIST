@@ -24,7 +24,8 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 - **Urg v1.8 (hecha):** tramadol en Grupo II (fila 31).
 - **Pedi v1.11 (hecha):** adrenalina IM en anafilaxia en la hoja PALS (fila 14, igual que Urg).
 - **MG v1.6.6 y v1.6.7 (hechas):** «Etapa 1/2 (AHA/ACC 2025)» (fila 32) y HTA en embarazo sin amlodipino, labetalol primero y nifedipino LP como alternativa (fila 33). **MG v1.6.8 (hecha):** dosis de labetalol y nifedipino LP (fila 34, ACOG PB 203) y precarga de labetalol 100 mg c/12 h en embarazo.
-- **Siguiente:** Fase 2: Oftalmo v1.6 (prednisona en arteritis de células gigantes, decisión 3) y ENARM v1.1 (potasio en CAD, decisión 4), que esperan la decisión del médico.
+- **Oftalmo v1.6 (hecha):** prednisona en arteritis de células gigantes 1 mg/kg/día, máx. 60 mg (fila 35; EULAR 2018 da 40–60 mg/día).
+- **Siguiente:** Fase 2: ENARM v1.1 (potasio mínimo de 3.5 mEq/L para iniciar insulina en CAD, decisión 4), que espera la decisión del médico.
 
 ## Tanda: Derma y UCI + Hub v0.11 (5 dic 2026)
 - **Derma Assist v1.0** (`apps/derma/`, 75 pruebas) y **UCI Assist v1.0** (`apps/uci/`, 75 pruebas), plantilla A derivadas de ORL (UCI sin receta). Propuestas: `docs/PROPUESTA-DERMA-v1.0.md`, `docs/PROPUESTA-CRITICA-v1.0.md`.

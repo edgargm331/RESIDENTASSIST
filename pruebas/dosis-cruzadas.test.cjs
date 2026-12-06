@@ -101,3 +101,12 @@ test("HTA en el embarazo: labetalol máx. 2,400 mg/día y nifedipino LP máx. 12
   assert.match(MG, /c\.embarazo \? \[it\("labetalol", 1, 12, 30,/, "MG precarga labetalol c/12 h");
   assert.doesNotMatch(MG, /it\("amlodipino"[^)]*obst/, "MG sin amlodipino en embarazo");
 });
+
+test("Prednisona en arteritis de células gigantes: 1 mg/kg/día, máx. 60 mg/día (fila 35)", () => {
+  const o = leer("apps/oftalmo/index.html");
+  assert.match(o, /function prednisonaMg\(peso\) \{ peso = Number\(peso\); return peso > 0 \? Math\.min\(Math\.round\(peso\), 60\) : NaN; \}/, "Oftalmo 1 mg/kg con tope 60");
+  const p = linea(o, /prednisona:\s*\{[^}]*max:\s*"([^"]*)",\s*maxMg:\s*(\d+)/, "Oftalmo prednisona");
+  assert.strictEqual(+p[2], 60, "maxMg");
+  assert.doesNotMatch(p[1], /POR PRECISAR/, "tope aprobado");
+});
+

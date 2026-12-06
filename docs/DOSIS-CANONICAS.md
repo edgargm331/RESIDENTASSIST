@@ -20,6 +20,7 @@
 | Tramadol (y tramadol con paracetamol) | Dolor | Según app | — | 400 mg (300 mg en > 75 años) | Espaciar con TFG < 30 mL/min (máx. 200 mg/día) | Evitar | Tope de 300 mg/día en > 75 años | LGS art. 226 y 245; reforma DOF 15 ene 2026 | Filas 6, 30 y 31 | **Grupo II:** MG, Cx, GyO, MI, Pedi, Geri, Anest, Urg (v1.8), Recetario y TyO |
 | Labetalol | HTA en el embarazo (primera línea) | 100–200 mg c/12 h (MG precarga 100 mg c/12 h) | — | 2,400 mg | — | Indicado | — | ACOG Practice Bulletin 203, 2019 | Filas 33 y 34 | MG v1.6.8 |
 | Nifedipino de liberación prolongada | HTA en el embarazo (alternativa) | 30–60 mg c/24 h, sin partir ni masticar | — | 120 mg | — | Indicado | — | ACOG Practice Bulletin 203, 2019 | Filas 33 y 34 | MG v1.6.8 (catálogo; no se precarga) |
+| Prednisona | Arteritis de células gigantes | 1 mg/kg/día VO en dosis única matutina | — | 60 mg (no 80 de ACR/VF 2021) | Sin ajuste | — | Vigilar glucosa y PA | EULAR 2018 (40–60 mg/día) | Fila 35 | Oftalmo v1.6 (`prednisonaMg`); duración y reducción POR PRECISAR |
 | Adrenalina IM | Anafilaxia | 0.01 mg/kg (1 mg/mL) | 0.3 mg en < 12 años; 0.5 mg en adulto | — | — | Indicada | — | WAO 2020 | Fila 14 | Urg (`calcAnaPure`), Pedi v1.11 (`computeAnaIm`, hoja PALS), Derma, Study, ENARM |
 
 ## Pendientes de unificar (no se tocan sin decisión del médico)
