@@ -1399,7 +1399,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.10 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.11 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1540,6 +1540,8 @@
     .pv-p.is-danger { color: var(--danger-ink); }
     .pv-pp { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink); font-size: 0.86em; font-weight: 600; white-space: nowrap; }
     @media print { .pv { display: none !important; } .pv-src { display: block !important; } }
+    /* v-pill-pre: en teléfono la etiqueta del título muestra solo la versión (el nombre ya está al lado) */
+    @media (max-width: 430px) { h1 .pill-pre { display: none; } }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -1587,7 +1589,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip">PSIQ · v1.10</span></h1>
+          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.11</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2399,7 +2401,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.10 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.11 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2491,9 +2493,9 @@
         <div class="alert" id="cfg-bk-status"></div>
       </div>
       <div class="modal-section">
-        <h4>4. Suite de 54 Pruebas Determinísticas</h4>
+        <h4>4. Suite de 55 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 54 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 55 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -4365,7 +4367,7 @@
     ======================================================= */
     const RA_INBOX_KEY = "ra_v1_receta_inbox";
     const RA_INBOX_TTL = 10 * 60 * 1000;
-    const RA_PSIQ_VERSION = "1.10";
+    const RA_PSIQ_VERSION = "1.11";
     /* Claves de RX_CATALOG que NO existen en apps/receta/catalogo.js: catId vacío (el Recetario las resuelve por RX_ALIAS). */
     const RA_CATID_AUSENTE = ["valproato"];
     function raRecetarioEnabled(items, lockRes) {
@@ -5435,7 +5437,7 @@
         // NUNCA exportar tokens ni API keys (candado de seguridad Resident Assist)
         const plainPayload = {
           app: "psiq-assist",
-          version: "1.10",
+          version: "1.11",
           exportedAt: new Date().toISOString(),
           doctor: raDoctorGet(),
           rol: LS.get(STORAGE_KEYS.rol, null),
@@ -5486,10 +5488,11 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 54 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 55 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runDeterministicTests() {
       const tests = [
+        ["55. v1.11: en teléfono la etiqueta del título muestra solo la versión y no se corta", () => { const h = document.querySelector("h1"), pre = h && h.querySelector(".pill-pre"); if (!pre) return false; const chica = matchMedia("(max-width: 430px)").matches, oculto = getComputedStyle(pre).display === "none"; return chica ? oculto && h.scrollWidth <= h.clientWidth + 1 : !oculto; }],
         ["54. v1.10: guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, ⛔ en rojo, POR PRECISAR resaltado; el texto original para Copiar no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-proto-out")],
         // PHQ-9 (1–5)
         ["01. PHQ-9 mínimo (0/27)", () => { const r = calcPHQ9([0,0,0,0,0,0,0,0,0]); return r.total === 0 && r.level === "ok" && !r.suicideRedAlert; }],
