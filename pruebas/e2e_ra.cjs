@@ -1,4 +1,4 @@
-// Resident Assist v0.16: Hub + 19 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
+// Resident Assist v0.17: Hub + 20 apps en un solo origen + puente local (pruebas/puente_local.mjs). Uso: node pruebas/e2e_ra.cjs
 const { launch } = require('./_pw.cjs');
 const BASE = process.env.BASE || 'http://localhost:8111', PUENTE = process.env.PUENTE || 'http://localhost:8788', TOKEN = 'token-ra-prueba-0123456789';
 let pass = 0, fail = 0;
@@ -12,8 +12,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.16 con 19 activas', info.live === '19' && /v0.16/.test(info.ver), info.live + ' ' + info.ver);
-  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
+  ok('Hub v0.17 con 20 activas', info.live === '20' && /v0.17/.test(info.ver), info.live + ' ' + info.ver);
+  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
   await hub.fill('#g-med-nombre', 'Dr. Prueba Hub'); await hub.fill('#g-med-cedula', '7654321'); await hub.click('#btn-save-med');
@@ -154,9 +154,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.16', 'mg-assist-v1.6.10', 'urg-assist-v1.10', 'geri-assist-v1.8', 'anest-assist-v1.9', 'tyo-assist-v67', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.16')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.16 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.17', 'mg-assist-v1.6.10', 'urg-assist-v1.10', 'geri-assist-v1.8', 'anest-assist-v1.9', 'tyo-assist-v67', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.17')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.17 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
@@ -260,6 +260,28 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('ENARM sin red: recarga desde la caché', /ENARM Assist/.test(enOff), enOff);
     const enSucias = await enPage.evaluate(() => Object.keys(localStorage).filter((k) => /enarm/.test(k) && !k.startsWith('ra_v1_enarm_')));
     ok('ENARM no escribe claves fuera de ra_v1_enarm_*', enSucias.length === 0, enSucias.join(', '));
+  }
+  // USMLE Assist v1.0: tarjeta en Hub, autodiagnóstico 54/54, caché usmle-v1.0 (index, esquema, núcleo y 7 JSON), sin red y solo ra_v1_usmle_*
+  ok('Hub muestra la tarjeta de USMLE Assist', /USMLE Assist/i.test(nuevas) && /Preparación USMLE/i.test(nuevas));
+  {
+    const usPage = await page('/apps/usmle/');
+    await usPage.waitForSelector('.nav-btn[data-tab="hoy"]', { timeout: 6000 });
+    const usInfo = await usPage.evaluate(() => ({ title: document.title }));
+    ok('USMLE v1.0 abre en apps/usmle/', /USMLE Assist/.test(usInfo.title), JSON.stringify(usInfo));
+    const usSelf = await usPage.evaluate(async () => { try { const r = await window.USMLE_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
+    ok('USMLE: autodiagnóstico 54/54 + integridad', usSelf === '55/55', String(usSelf));
+    await usPage.reload(); await usPage.waitForTimeout(800);
+    await usPage.evaluate(() => navigator.serviceWorker.ready);
+    await usPage.waitForTimeout(600);
+    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.0')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('USMLE: caché usmle-v1.0 con index, esquema, núcleo y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
+    await ctx.setOffline(true);
+    let usOff = 'sin datos';
+    try { await usPage.reload(); await usPage.waitForTimeout(800); usOff = await usPage.evaluate(() => document.title); } catch (x) { usOff = 'error: ' + x.message; }
+    await ctx.setOffline(false);
+    ok('USMLE sin red: recarga desde la caché', /USMLE Assist/.test(usOff), usOff);
+    const usSucias = await usPage.evaluate(() => Object.keys(localStorage).filter((k) => /usmle/.test(k) && !k.startsWith('ra_v1_usmle_')));
+    ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
   const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.10')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });

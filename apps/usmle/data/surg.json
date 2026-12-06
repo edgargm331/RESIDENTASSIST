@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "modulo": "surg",
+  "titulo": "Step 2 CK · Surgery",
+  "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos": [
+    {
+      "id": "usmle_surg_c001",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "multisystem",
+      "subtema": "Blunt abdominal trauma with positive FAST",
+      "alto_rendimiento": true,
+      "guia_ref": "ACS Advanced Trauma Life Support (ATLS) Student Course Manual, 11th ed. (2025)",
+      "etiquetas": ["emergency"],
+      "vineta": "A 34-year-old man is brought to the emergency department after a high-speed motor vehicle collision. Airway is patent and breath sounds are equal bilaterally. Pulse is 132/min and blood pressure 78/50 mm Hg despite 1 L of crystalloid and 2 units of packed red blood cells. The abdomen is distended and tender. Pelvic radiograph is normal. FAST examination shows free fluid in the hepatorenal space.",
+      "reactivos": [
+        {
+          "id": "usmle_surg_c001_r1",
+          "enfoque": "management",
+          "pregunta": "Which of the following is the most appropriate next step?",
+          "opciones": ["Exploratory laparotomy", "CT of the abdomen and pelvis with contrast", "Diagnostic peritoneal lavage", "Continued crystalloid infusion and observation", "Angiographic embolization"],
+          "correcta": 0,
+          "explicacion": "A hemodynamically unstable trauma patient with a positive FAST has intra-abdominal hemorrhage and needs immediate laparotomy for surgical control of bleeding, with balanced blood product resuscitation.",
+          "descarte_distractores": [
+            "CT is for hemodynamically stable patients; an unstable patient should not leave the resuscitation area for the scanner.",
+            "DPL adds nothing when FAST is already positive.",
+            "Excess crystalloid worsens coagulopathy and does not stop the bleeding.",
+            "Angioembolization is mainly for stable or pelvic arterial bleeding."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_surg_c002",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "gastrointestinal",
+      "subtema": "Acute calculous cholecystitis",
+      "alto_rendimiento": true,
+      "guia_ref": "Tokyo Guidelines 2018 (TG18): Flowchart for the Management of Acute Cholecystitis",
+      "vineta": "A 44-year-old woman has had constant right upper quadrant pain for 18 hours after a fatty meal, with nausea and vomiting. Temperature is 38.4°C. Murphy sign is positive. Leukocyte count is 14,200/mm3; bilirubin, alkaline phosphatase and lipase are normal. Ultrasonography shows gallstones, a gallbladder wall thickness of 5 mm and pericholecystic fluid. She has no significant comorbidities.",
+      "reactivos": [
+        {
+          "id": "usmle_surg_c002_r1",
+          "enfoque": "management",
+          "pregunta": "In addition to intravenous fluids, analgesia and antibiotics, which of the following is the most appropriate management?",
+          "opciones": ["Discharge with oral antibiotics and elective surgery in 6–8 weeks", "Endoscopic retrograde cholangiopancreatography", "Early laparoscopic cholecystectomy during this admission", "Percutaneous cholecystostomy", "Oral ursodeoxycholic acid"],
+          "correcta": 2,
+          "explicacion": "Mild-to-moderate acute calculous cholecystitis in a patient fit for surgery is best treated with early laparoscopic cholecystectomy (ideally within 72 hours of onset), which shortens hospital stay and prevents recurrence.",
+          "descarte_distractores": [
+            "Delayed surgery is associated with recurrent attacks and readmissions.",
+            "ERCP is for choledocholithiasis or cholangitis; bilirubin and ALP are normal.",
+            "Cholecystostomy is for patients too ill for surgery.",
+            "Ursodeoxycholic acid has no role in acute cholecystitis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_surg_c003",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "musculoskeletal",
+      "subtema": "Acute compartment syndrome",
+      "alto_rendimiento": true,
+      "guia_ref": "ACS Advanced Trauma Life Support (ATLS) Student Course Manual, 11th ed. (2025): musculoskeletal trauma",
+      "etiquetas": ["emergency"],
+      "vineta": "A 23-year-old man underwent closed reduction and casting of a tibial shaft fracture 8 hours ago. He now has severe leg pain that is not relieved by intravenous morphine and worsens with passive dorsiflexion of the toes. He reports tingling in the first web space of the foot. Dorsalis pedis pulse is palpable. The cast has been bivalved without improvement.",
+      "reactivos": [
+        {
+          "id": "usmle_surg_c003_r1",
+          "enfoque": "management",
+          "pregunta": "Which of the following is the most appropriate next step?",
+          "opciones": ["Elevate the leg above heart level and reassess in 4 hours", "Increase the opioid dose", "Doppler ultrasonography of the leg", "Arteriography", "Emergency fasciotomy"],
+          "correcta": 4,
+          "explicacion": "Pain out of proportion that worsens with passive stretch, plus paresthesias, indicates acute compartment syndrome. Pulses are often preserved until late. Once dressings are released without relief, emergency fasciotomy prevents muscle necrosis and nerve damage.",
+          "descarte_distractores": [
+            "Elevating above the heart reduces perfusion pressure and delays treatment.",
+            "More analgesia masks progression of ischemia.",
+            "Doppler does not evaluate compartment pressure; a palpable pulse does not exclude the diagnosis.",
+            "Arteriography is for suspected arterial injury, not compartment syndrome."
+          ]
+        }
+      ]
+    }
+  ]
+}

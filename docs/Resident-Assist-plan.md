@@ -1,4 +1,4 @@
-# Resident Assist — estado y decisiones (5 dic 2026, Hub v0.16)
+# Resident Assist — estado y decisiones (6 dic 2026, Hub v0.17)
 
 > Plan vigente por fases: `docs/PLAN-MAESTRO.md`. Decisiones clínicas aprobadas: `docs/DECISIONES-MEDICO.md`.
 
@@ -6,7 +6,7 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.16, 19 módulos activos (lanzador editorial Base44, logo Vara de Esculapio, biblioteca CIE-10 OMS offline con 14,259 códigos y barra lateral de escritorio compartida en `ra-ds-1.0.css`) |
+| Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.17, 20 módulos activos (lanzador editorial Base44, logo Vara de Esculapio, biblioteca CIE-10 OMS offline con 14,259 códigos y barra lateral de escritorio compartida en `ra-ds-1.0.css`) |
 | MG | `residentassist.app/apps/mg/` | v1.6.10 (105 pruebas, guía de protocolo legible en Recetas; alta de paciente nuevo en pocos toques: esenciales a la vista, «Más datos» plegable, «Guardar e ir a la nota» y la historia clínica abre en la sección que toca; aviso Beers 2023 de metocarbamol en ≥ 65 años, DM2, Lípidos ACC/AHA 2026 con PREVENT y seguimiento de HTA AHA/ACC 2025 en «Crónicos», autocompletado CIE-10 OMS, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.10 (54 pruebas, guía de protocolo legible en Recetas; anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | MI | `residentassist.app/apps/mi/` | v1.11 (57 pruebas, guía de protocolo legible en Recetas; anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
@@ -25,6 +25,7 @@
 | Ritmo | `apps/ritmo/` | v1.0 (12 pruebas), diseño propio (no Base44); planificador del día + escenas de casa por webhook, sin datos clínicos |
 | Resident Study | `apps/study/` | v0.4 (44 pruebas, tarjeta en Hub v0.15 y E2E, caché `study-v0.4` con 128 recursos; decisión del médico: corregir tras un error no cuenta como acierto): motor de estudio offline para residentes y especialistas, contenido por especialidad en `apps/study/contenido/<id>/` (esquema v1.1 retrocompatible en `ESQUEMA.md`). **15/15 especialidades activas** en `modulos.json`: 8 troncales Nivel 1 con ≥ 2 unidades (`tyo` 20 temas en 3 unidades; `mi`, `cx`, `gyo`, `pedi`, `urg`, `anest`, `mg` 8 temas en 2 unidades c/u) + 7 Nivel 2 (`psiq`, `geri`, `uci`, `oftalmo`, `orl`, `derma`, `radio` 4 temas c/u) = **104 temas en borrador**; resumen con `tabla_rapida`, `banderas_rojas` y `enlaces_assist`, tarjetas SM-2, preguntas de caso, casos interactivos con `error_critico`, selector rápido de especialidad agrupado por nivel, modo residente R1–R4 y especialista («Qué cambió», simulacro), respaldo cifrado propio `ra_v1_study_*`. Propuesta: `docs/PROPUESTA-Resident-Study-v0.1.md` |
 | ENARM Assist | `apps/enarm/` | v1.0 (49 pruebas, tarjeta en Hub v0.16 y caso en la E2E, caché `enarm-v1.0`): simulacros 280/140/50 y especiales (inglés, GPC/NOM, urgencias) con pausa persistida, casos seriados con descarte de distractores, 66 perlas SM-2 en 6 mazos, diagnóstico de brecha por troncal; 24 casos / 80 reactivos en borrador. Notas: `docs/ENARM-Assist-v1.0.md` |
+| USMLE Assist | `apps/usmle/` | v1.0 (54 pruebas, tarjeta en Hub v0.17 y caso en la E2E, caché `usmle-v1.0`; deriva de ENARM): Step 2 CK con formato 2026 (bloques de 30 min con candado, bolsa de descanso, 4–9 opciones), simulacros de 1, 8 y 16 bloques, ética y urgencias, perlas SM-2 en 6 mazos, diagnóstico por disciplina y sistema; 37 casos / 40 preguntas / 30 perlas en inglés, en borrador. Notas: `docs/USMLE-Assist-v1.0.md` |
 | TyO | `apps/tyo/`, el Hub abre `./apps/tyo/`; datos migrados el 2 dic 2026 por el médico desde `tyoassistx.edgargm331.workers.dev` (se conserva solo como respaldo propio) | v66 (81 pruebas, tramadol en Grupo II) |
 | Puente | repo `tyoassist-v29` | **v33 desplegado** (commit ae09d06; confirmado en Cloudflare el 3 dic 2026). **v34 en `main` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare**. **v35 en `main` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar** |
 
@@ -79,7 +80,10 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
    - Decisiones del médico (POR PRECISAR): potasio 3.3 vs 3.5 en CAD, AAS 81 vs 150 mg, volumen del Plan B, edades CENSIA, códigos y años de GPC.
    - `pruebas/e2e_ra.cjs` con ENARM: 164/164 (5 dic 2026, puente local).
    - v1.1: ampliar el banco (meta ≥ 280 reactivos para un simulacro completo real) y aprobar casos.
-7e. **MIR Assist y USMLE Assist:** propuesta v0.1 en `docs/PROPUESTA-MIR-USMLE-v0.1.md` (5 dic 2026), sin construir hasta que el médico la apruebe. Por defecto: dos apps derivadas de ENARM (`apps/mir/`, `apps/usmle/`, claves `ra_v1_mir_*` y `ra_v1_usmle_*`), MIR primero.
+7e. **MIR Assist y USMLE Assist:** propuesta v0.1 en `docs/PROPUESTA-MIR-USMLE-v0.1.md` (5 dic 2026), aprobada con «USMLE primero» (6 dic 2026).
+   - **USMLE Assist v1.0** publicada (6 dic 2026) en `apps/usmle/`, enlazada en el Hub v0.17: formato Step 2 CK 2026 (bloques de 30 min con candado, bolsa de descanso de 55 min, 4–9 opciones), reparto por disciplina, banco en inglés en borrador (37 casos, 40 preguntas, 30 perlas) auditado por `auditor-clinico`. Notas: `docs/USMLE-Assist-v1.0.md`.
+   - v1.1: interruptor «Interface in English» y ampliar el banco a 140 preguntas (7 bloques) por lotes aprobados. Después: Step 1 y Step 3 Día 1.
+   - MIR Assist: pendiente (app derivada de ENARM; claves `ra_v1_mir_*`).
 8. **Pendientes clínicos del médico (POR PRECISAR):**
    - **ORL:** reducción de prednisona en hipoacusia súbita; esteroide en parálisis de Bell en menores de 16 años.
    - **Oftalmo:** tope de acetazolamida en el día 2; dosis inicial de manitol; tope de prednisona en arteritis de células gigantes (60 u 80 mg); antibiótico del Cuadro Básico para conjuntivitis.
@@ -133,8 +137,8 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (5 dic 2026)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 105/105 (v1.6.10, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 53/53 (v1.11), GyO 54/54 (v1.10), MI 57/57 (v1.11), Pedi 60/60 (v1.12), ORL 75/75 (v1.9), Oftalmo 73/73 (v1.9), Radio 55/55 (v1.5), Derma 78/78 (v1.2), UCI 77/77 (v1.2), Psiq 54/54 (v1.10), Urg 62/62 (v1.10), Geri 53/53 (v1.8), Anest 59/59 (v1.9), Recetario 100/100 (v1.22), Ritmo 12/12 (v1.0), Resident Study 44/44 (v0.4), ENARM 50/50 (v1.1) y TyO 82/82 (v67, dentro de `apps/tyo/`).
-- **Punta a punta (`pruebas/e2e_ra.cjs`), Hub y 19 módulos en un solo origen con el puente local:** 164/164 (5 dic 2026). Cubre:
+- **Autodiagnóstico, en tema oscuro y claro:** MG 105/105 (v1.6.10, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 53/53 (v1.11), GyO 54/54 (v1.10), MI 57/57 (v1.11), Pedi 60/60 (v1.12), ORL 75/75 (v1.9), Oftalmo 73/73 (v1.9), Radio 55/55 (v1.5), Derma 78/78 (v1.2), UCI 77/77 (v1.2), Psiq 54/54 (v1.10), Urg 62/62 (v1.10), Geri 53/53 (v1.8), Anest 59/59 (v1.9), Recetario 100/100 (v1.22), Ritmo 12/12 (v1.0), Resident Study 44/44 (v0.4), ENARM 50/50 (v1.1), USMLE 54/54 (v1.0) y TyO 82/82 (v67, dentro de `apps/tyo/`).
+- **Punta a punta (`pruebas/e2e_ra.cjs`), Hub y 20 módulos en un solo origen con el puente local:** 171/171 (6 dic 2026, Hub v0.17 con USMLE). Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
   - Ninguna clave clínica sin prefijo.

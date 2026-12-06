@@ -1,6 +1,12 @@
 # Propuesta — MIR Assist y USMLE Assist v0.1 (5 dic 2026)
 
-Estado: **propuesta, sin construir.** No se escribe código ni banco hasta que el médico la apruebe.
+Estado: **aprobada con «USMLE primero»** (médico, 6 dic 2026). **USMLE Assist v1.0 construida** (ver `docs/USMLE-Assist-v1.0.md`). MIR Assist sigue pendiente.
+
+Ajustes al construir la v1.0:
+1. El descanso mínimo del Step 2 CK es **55 min** (usmle.org).
+2. El reparto se hace por las **5 disciplinas oficiales** del Step 2 CK y el sistema queda como etiqueta, porque los pesos por sistema no se pudieron leer de forma confiable.
+3. Los campos del banco conservan los nombres de ENARM (`reactivos`, `vineta`, `opciones`…) para poder portar arreglos entre apps.
+4. El interruptor «Interface in English» pasa a la v1.1 (una versión = un cambio).
 
 Origen: el 5 dic 2026 el médico preguntó si se puede hacer algo como ENARM Assist (v1.1, 50 pruebas) para el **MIR** (España) y el **USMLE** (Estados Unidos). Sí se puede: el motor de ENARM se reusa casi completo. El trabajo pesado es **redactar los bancos**, siempre en borrador y aprobados por el médico.
 
@@ -70,7 +76,7 @@ Fuente: usmle.org. **Cambio importante:** desde 2026 todos los Steps usan **bloq
 | Step | Bloques | Preguntas | Sesión | Descansos | Aprobatorio |
 |---|---|---|---|---|---|
 | Step 1 | **14 × 30 min**, ≤ 20 por bloque | hasta **280** | 8 h | ≥ 55 min + tutorial 5 min | Solo aprobado/no aprobado |
-| Step 2 CK | **16 × 30 min**, 18–20 por bloque | ~**316** (usmle.org también dice «hasta 318») | 9 h | ≥ 45 min (POR PRECISAR) | **218** (desde 1 jul 2025) |
+| Step 2 CK | **16 × 30 min**, 18–20 por bloque | ~**316** (usmle.org también dice «hasta 318») | 9 h | ≥ 55 min + tutorial 5 min | **218** (desde 1 jul 2025) |
 | Step 3 Día 1 (FIP) | **12 × 30 min**, 18–20 por bloque | **232** | ~7 h | 55 min + tutorial 5 min | **200** (ratificado nov 2026) |
 | Step 3 Día 2 (ACM) | **9 × 30 min**, 20 por bloque | **180** + **13–14 casos simulados (CCS)** de 10 o 20 min | ~9 h | ≥ 45 min | (mismo) |
 
@@ -161,7 +167,7 @@ Mitigación del riesgo de copias: una **prueba cruzada** en `pruebas/e2e_ra.cjs`
 ## 11. Pendientes (POR PRECISAR)
 - MIR: reparto exacto 90/10 de la nota y número de preguntas con imagen por año (leer el BOE de la convocatoria).
 - MIR: pesos por asignatura (análisis de las convocatorias recientes).
-- USMLE: descanso mínimo del Step 2 CK y pesos del *Content Outline* vigente.
+- USMLE: pesos por sistema del *Content Outline* vigente (el descanso mínimo del Step 2 CK ya se verificó: 55 min).
 - Permiso del Ministerio de Sanidad, solo si se quisieran preguntas MIR textuales.
 
 ## Fuentes consultadas (5 dic 2026)
