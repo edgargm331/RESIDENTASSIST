@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const VALID_YEARS = new Set(["R1", "R2", "R3", "R4"]);
-const VALID_STATES = new Set(["borrador", "aprobado"]);
+const VALID_STATES = new Set(["borrador", "en_revision", "aprobado"]);
 const SAFE_ASSIST_HREF = /^(?:\.\.\/|\.\/)[a-z0-9_/?=&-]+$/i;
 const FORBIDDEN_DOMAINS = [
   { name: "cenetec-difusion.com", regex: /cenetec-difusion\.com/i }
@@ -222,9 +222,9 @@ function validateTopic(t, filePath, errors, warnings, strict) {
   }
 
   if (!VALID_STATES.has(t.estado)) {
-    addErr(errors, ctx, `estado inválido: '${t.estado}' (esperado borrador|aprobado).`);
-  } else if (t.estado === "borrador") {
-    if (t.aprobado !== null) addErr(errors, ctx, "Tema en borrador debe tener aprobado: null.");
+    addErr(errors, ctx, `estado inválido: '${t.estado}' (esperado borrador|en_revision|aprobado).`);
+  } else if (t.estado === "borrador" || t.estado === "en_revision") {
+    if (t.aprobado !== null) addErr(errors, ctx, `Tema en ${t.estado} debe tener aprobado: null.`);
   } else if (!isNonEmptyStr(t.aprobado) || !/^\d{4}-\d{2}-\d{2}$/.test(t.aprobado)) {
     addErr(errors, ctx, "Tema aprobado debe tener fecha AAAA-MM-DD.");
   }

@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Resident Study v0.4 · Tema "Base44" (Núcleo Resident Assist)
+       Resident Study v0.5 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -281,7 +281,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.4</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v0.5</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad"><span id="mod-chip">TyO</span></button>
@@ -381,9 +381,9 @@
 
         <div class="card">
           <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-            <h4>Autodiagnóstico (44 pruebas)</h4>
+            <h4>Autodiagnóstico (45 pruebas)</h4>
             <p class="cfg-help">Revisa el motor, el repaso espaciado, el respaldo y que cada tema cumpla el esquema. No toca tu avance real.</p>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (44)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (45)</button>
             <div id="selftest-summary" class="alert hidden"></div>
             <div id="selftest-output"></div>
           </div>
@@ -391,13 +391,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v0.4</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v0.5</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v0.4 · Offline · Contenido en borrador</div>
+    <div class="app-foot">Resident Study v0.5 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -425,7 +425,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "0.4", cacheName: "study-v0.4", prefix: "ra_v1_study_", tests: 44, esquema: 1, nuevasPorDia: 10 };
+    const STUDY_CFG = { id: "study", version: "0.5", cacheName: "study-v0.5", prefix: "ra_v1_study_", tests: 45, esquema: 1, nuevasPorDia: 10 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -462,13 +462,16 @@
     const SAFE_HREF_RE = /^(?:\.\.\/|\.\/)[a-z0-9_/?=&-]+$/i;
     function hrefSeguro(h) { return typeof h === "string" && SAFE_HREF_RE.test(h); }
     function anioGuiaOk(a) { return (typeof a === "number" && /^\d{4}$/.test(String(a))) || a === "POR PRECISAR"; }
+    // v0.5 · Estados del tema: borrador → en revisión (pasó el auditor, espera al médico) → aprobado (fecha; solo el médico).
+    function etiquetaEstado(t) { return t.estado === "aprobado" ? '<span class="tag">Aprobado ' + esc(t.aprobado || "") + "</span>" : '<span class="tag tag-gold">' + (t.estado === "en_revision" ? "En revisión" : "Borrador") + "</span>"; }
     function validarTema(t) {
       const e = [];
       if (!t || typeof t !== "object") return ["no es objeto"];
       if (t.esquema !== STUDY_CFG.esquema) e.push("esquema");
       ["slug", "titulo", "anio", "estado"].forEach((k) => { if (!t[k] || typeof t[k] !== "string") e.push("falta " + k); });
       if (!/^R[1-4]$/.test(t.anio || "")) e.push("anio inválido");
-      if (["borrador", "aprobado"].indexOf(t.estado) < 0) e.push("estado inválido");
+      if (["borrador", "en_revision", "aprobado"].indexOf(t.estado) < 0) e.push("estado inválido");
+      else if (t.estado === "aprobado" ? !/^\d{4}-\d{2}-\d{2}$/.test(t.aprobado || "") : t.aprobado != null) e.push(t.estado === "aprobado" ? "aprobado sin fecha" : "solo un tema aprobado lleva fecha");
       if (!Array.isArray(t.guias) || !t.guias.length || t.guias.some((g) => !g || !g.nombre || !anioGuiaOk(g.anio))) e.push("guías sin nombre o año");
       const r = t.resumen || {};
       if (!r.intro || !Array.isArray(r.secciones) || !r.secciones.length || r.secciones.some((s) => !s.titulo || !Array.isArray(s.puntos) || !s.puntos.length)) e.push("resumen incompleto");
@@ -699,7 +702,7 @@
       lsSet(KS("ultimo"), { mod: S.mod.id, slug });
       setProg(slug, (p) => { if (!p.estado) p.estado = "visto"; p.ultimo = hoy(); return p; });
       $("tema-title").textContent = t.titulo;
-      $("tema-tags").innerHTML = '<span class="tag">' + esc(t.anio) + "</span>" + (t.minutos ? '<span class="tag"><svg class="ic" style="width:13px;height:13px"><use href="#i-clock"/></svg>' + esc(t.minutos) + " min</span>" : "") + (t.estado === "borrador" ? '<span class="tag tag-gold">Borrador</span>' : '<span class="tag">Aprobado ' + esc(t.aprobado || "") + "</span>");
+      $("tema-tags").innerHTML = '<span class="tag">' + esc(t.anio) + "</span>" + (t.minutos ? '<span class="tag"><svg class="ic" style="width:13px;height:13px"><use href="#i-clock"/></svg>' + esc(t.minutos) + " min</span>" : "") + etiquetaEstado(t);
       go("tema"); renderModo();
     }
     function renderModo() {
@@ -1017,7 +1020,7 @@
         await t("21. Cada pregunta publicada tiene exactamente una correcta", () => temasCargados().every((s) => S.temas[s].preguntas.every((p) => p.opciones.filter((o) => o.ok === true).length === 1)));
         await t("22. Cada caso publicado tiene final y enlaces válidos", () => temasCargados().every((s) => { const c = S.temas[s].caso; return Object.values(c.nodos).some((n) => n.fin) && Object.values(c.nodos).every((n) => n.fin || n.opciones.every((o) => c.nodos[o.ir])); }));
         await t("23. Cada guía publicada tiene año de 4 dígitos o «POR PRECISAR»", () => temasCargados().every((s) => S.temas[s].guias.every((g) => g.nombre && anioGuiaOk(g.anio))) && !anioGuiaOk(null) && !anioGuiaOk("2021"));
-        await t("24. Ningún tema se marca aprobado sin fecha", () => temasCargados().every((s) => S.temas[s].estado === "borrador" || /^\d{4}-\d{2}-\d{2}$/.test(S.temas[s].aprobado || "")));
+        await t("24. Ningún tema se marca aprobado sin fecha", () => temasCargados().every((s) => S.temas[s].estado !== "aprobado" || /^\d{4}-\d{2}-\d{2}$/.test(S.temas[s].aprobado || "")));
         await t("25. Progreso: registrar aciertos por tema", () => { setProg(S.orden[0], (p) => { p.q = { ok: 2, n: 4 }; return p; }); return prog(S.orden[0]).q.n === 4 && pct(2, 4) === 50; });
         await t("26. Temas débiles: < 70 % con 3 o más respuestas", () => debiles().some((d) => d.slug === S.orden[0]));
         await t("27. Repaso: tema abierto aporta máximo " + STUDY_CFG.nuevasPorDia + " nuevas al día", () => { const c = colaRepaso(D); return c.length === Math.min(STUDY_CFG.nuevasPorDia, S.temas[S.orden[0]].tarjetas.length); });
@@ -1113,6 +1116,12 @@
             total += slugs.length;
           }
           return total >= 104;
+        });
+        await t("45. Estado «en revisión» (v0.5): válido sin fecha, rechazado con fecha; aprobado exige fecha; etiquetas Borrador / En revisión / Aprobado", () => {
+          const b = temaPrueba(), r = Object.assign(temaPrueba(), { estado: "en_revision" }), rf = Object.assign(temaPrueba(), { estado: "en_revision", aprobado: "2026-12-06" });
+          const a = Object.assign(temaPrueba(), { estado: "aprobado", aprobado: "2026-12-06" }), an = Object.assign(temaPrueba(), { estado: "aprobado" }), x = Object.assign(temaPrueba(), { estado: "revisado" });
+          return validarTema(b).length === 0 && validarTema(r).length === 0 && validarTema(rf).length > 0 && validarTema(a).length === 0 && validarTema(an).length > 0 && validarTema(x).length > 0 &&
+            /tag-gold">Borrador</.test(etiquetaEstado(b)) && /tag-gold">En revisión</.test(etiquetaEstado(r)) && />Aprobado 2026-12-06</.test(etiquetaEstado(a));
         });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {

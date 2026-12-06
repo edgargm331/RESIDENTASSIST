@@ -118,7 +118,7 @@ Contiene **15 especialidades activas (`"estado": "live"`):**
 4. `caso.nodos.<id>.opciones[].error_critico`: booleano opcional (`true`) que marca errores críticos de seguridad clínica para resaltarlos en la retroalimentación del caso.
 
 ## Reglas clínicas, de seguridad e integridad
-- `estado`: `"borrador"` hasta que el médico apruebe por escrito; entonces `"aprobado"` y `aprobado: "AAAA-MM-DD"`. Si es `"borrador"`, `aprobado` debe ser `null`.
+- `estado`: `"borrador"` al escribirse; `"en_revision"` cuando el auditor clínico ya lo revisó y espera al médico; `"aprobado"` y `aprobado: "AAAA-MM-DD"` solo cuando el médico lo aprueba por escrito (fila en `docs/DECISIONES-MEDICO.md`). En `"borrador"` y `"en_revision"`, `aprobado` debe ser `null`. (Estado «en revisión» desde Study v0.5.)
 - `slug`: coincide exactamente con el nombre del archivo `<slug>.json`.
 - `anio`: `"R1"`, `"R2"`, `"R3"` o `"R4"`.
 - `guias`: al menos una (recomendado `>= 2` en temas nuevos), con `nombre` y `anio` entero de 4 dígitos (`1900–2100`) o el texto exacto `"POR PRECISAR"` (nunca `null` ni cadena numérica). No inventes claves de GPC.
