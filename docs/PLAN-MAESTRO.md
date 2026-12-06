@@ -171,7 +171,7 @@
   - ✅ MG v1.6.7: embarazo sin amlodipino; labetalol primero y nifedipino LP como alternativa, con dosis POR PRECISAR en MG (fila 33).
   - ✅ MG v1.6.8: dosis de labetalol (100–200 mg c/12 h, máx. 2,400) y nifedipino LP (30–60 mg c/24 h, máx. 120); precarga labetalol 100 mg c/12 h en embarazo (fila 34).
   - ✅ Oftalmo v1.6: prednisona en arteritis de células gigantes 1 mg/kg/día, máx. 60 mg (fila 35).
-  - Oftalmo v1.7–v1.8: acetazolamida y manitol.
+  - ✅ Oftalmo v1.8: acetazolamida (fila 42). ✅ Oftalmo v1.9: manitol 20 % (fila 43). (v1.7 fue el rediseño de Recetas.)
   - ✅ ORL v1.8: reducción de prednisona en hipoacusia súbita (fila 40). ✅ ORL v1.9: Bell en menores de 16 años (fila 41).
   - ✅ Radio v1.5: premedicación IV pediátrica según el ACR 2024 (fila 38).
   - ✅ UCI v1.2: SOFA-2 (JAMA 2025) junto al SOFA original; GPC IMSS-084-08 e IMSS-818-17 (fila 39).

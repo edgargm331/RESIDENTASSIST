@@ -38,7 +38,8 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
   - MG v1.6.10 con la misma guía y **TyO v67** (6 dic 2026, «en todas las que tengan recetas»; `tyoassist` c29fb97, RA_PV 1.1 con encabezados «INDICACIONES — …», subviñetas y «Ver indicación completa» sobre la vista nueva). Son las 14 apps con receta; Radio y UCI no tienen recetas.
 - **Idea del médico (5 dic 2026):** apps tipo ENARM para el MIR y el USMLE, reusando el motor de ENARM; falta planearlas.
 - **ORL v1.8 y v1.9 (hechas):** reducción de prednisona en hipoacusia súbita (10 días a dosis plena y bajar 10 mg cada 2 días; fila 40) y Bell en menores de 16 años con casilla de decisión con los padres (1 mg/kg, máx. 50 mg × 10 días; fila 41).
-- **Siguiente:** quedan de la Fase 2 Oftalmo v1.7–v1.8 (acetazolamida y manitol) y ENARM (aspirina en Kawasaki y Plan B); cada una con auditoría y decisión del médico.
+- **Oftalmo v1.8 y v1.9 (hechas, 6 dic 2026):** acetazolamida sin «POR PRECISAR» (niños máx. 750 mg/día, embarazo: evitar en el 1.er trimestre; fila 42) y manitol 20 % a 1.5 g/kg en adulto, 1–2 g/kg en niños, ⛔ con sangrado intracraneal activo (fila 43). Autodiagnóstico 73/73.
+- **Siguiente:** queda de la Fase 2 ENARM (aspirina en Kawasaki y Plan B), con auditoría y decisión del médico. Pendiente en Oftalmo: confirmar en el BNFc original la dosis pediátrica de acetazolamida y si el frasco ámpula IV sigue en el Compendio.
 
 ## Tanda: Derma y UCI + Hub v0.11 (5 dic 2026)
 - **Derma Assist v1.0** (`apps/derma/`, 75 pruebas) y **UCI Assist v1.0** (`apps/uci/`, 75 pruebas), plantilla A derivadas de ORL (UCI sin receta). Propuestas: `docs/PROPUESTA-DERMA-v1.0.md`, `docs/PROPUESTA-CRITICA-v1.0.md`.

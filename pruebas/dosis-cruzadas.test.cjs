@@ -110,6 +110,21 @@ test("Prednisona en arteritis de células gigantes: 1 mg/kg/día, máx. 60 mg/d�
   assert.doesNotMatch(p[1], /POR PRECISAR/, "tope aprobado");
 });
 
+test("Oftalmo: acetazolamida (fila 42) y manitol 20 % (fila 43)", () => {
+  const o = leer("apps/oftalmo/index.html");
+  const a = linea(o, /acetazolamida: \{ gen: "Acetazolamida",[^\n]*/, "acetazolamida")[0];
+  assert.match(a, /500 mg VO \(o IV\) una vez; después 250 mg VO c\/6 h/, "carga y mantenimiento");
+  assert.match(a, /maxMg: 1000/, "tope 1,000 mg/24 h");
+  assert.match(a, /máx\. 750 mg\/día/, "pediatría máx. 750 mg/día");
+  assert.match(a, /TFG 10–50 mL\/min: c\/12 h; TFG < 10: evitar/, "ajuste renal");
+  const m = linea(o, /manitol: \{ gen: "Manitol 20 %",[^\n]*/, "manitol")[0];
+  assert.match(m, /1\.5 g\/kg IV en 30 min o más/, "adulto 1.5 g/kg");
+  assert.match(m, /max: "2 g\/kg por dosis/, "tope 2 g/kg");
+  assert.match(m, /ped: "1–2 g\/kg IV en 30–60 min/, "pediatría 1–2 g/kg");
+  assert.doesNotMatch(m, /POR PRECISAR/, "sin POR PRECISAR");
+  assert.match(o, /if \(ctx\.hic\) w\.push\("⛔ NEURO/, "bloqueo con sangrado intracraneal");
+});
+
 test("CAD: la insulina se bloquea con K < 3.5 mEq/L en MI, Urg y ENARM (filas 36 y 37)", () => {
   assert.match(leer("apps/mi/index.html"), /const blockIns = Number\.isFinite\(k\) && k < 3\.5;/, "MI");
   assert.match(leer("apps/urg/index.html"), /var kLock = k < 3\.5;/, "Urg");

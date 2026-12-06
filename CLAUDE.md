@@ -26,7 +26,7 @@ Plataforma de apps de guardia **offline-first** para residentes y m√©dicos en M√
 | urg | Urg Assist | v1.10 | 62 | C (`KEYS`, ES5) |
 | geri | Geri Assist | v1.8 | 53 | D (`KEYS`, `GERI.*`) |
 | orl | ORL Assist | v1.9 | 75 | A (derivada de MG) |
-| oftalmo | Oftalmo Assist | v1.7 | 71 | A (derivada de MG) |
+| oftalmo | Oftalmo Assist | v1.9 | 73 | A (derivada de MG) |
 | radio | Radio Assist | v1.5 | 55 | A (derivada de MG) |
 | derma | Derma Assist | v1.2 | 78 | A (derivada de ORL) |
 | uci | UCI Assist | v1.2 | 77 | A (derivada de ORL, sin receta) |

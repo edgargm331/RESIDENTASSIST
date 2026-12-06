@@ -22,7 +22,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
     ├── geri/  Geri Assist v1.8  (53 pruebas)
     ├── orl/   ORL Assist v1.9   (75 pruebas)
-    ├── oftalmo/ Oftalmo Assist v1.7 (71 pruebas)
+    ├── oftalmo/ Oftalmo Assist v1.9 (73 pruebas)
     ├── radio/ Radio Assist v1.5 (55 pruebas)
     ├── derma/ Derma Assist v1.2 (78 pruebas)
     ├── uci/   UCI Assist v1.2   (77 pruebas, medicina crítica)
