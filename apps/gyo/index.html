@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       GyO Assist v1.10 · Tema "Base44" (Núcleo Resident Assist)
+       GyO Assist v1.11 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -613,7 +613,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Tococirugía y GyO</span>
-        <h1>GyO Assist <span class="spec-pill">GyO · v1.10</span></h1>
+        <h1>GyO Assist <span class="spec-pill">GyO · v1.11</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha obstétrica / ginecológica"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -835,7 +835,7 @@
             </div>
             <div id="aas-res" class="alert ok"></div>
             <div class="btn-stack"><button type="button" class="btn btn-secondary btn-lg" id="btn-aas-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota Prenatal</button></div>
-            <div class="ref-text">ACOG / USPSTF / FIGO (ASPRE): Ácido acetilsalicílico 100–150 mg VO por la noche desde 12–16 SDG hasta la semana 36.</div>
+            <div class="ref-text">GPC-IMSS-028-22 (2022), igual que FIGO e ISSHP: ácido acetilsalicílico 150 mg VO por la noche desde la semana 12 (antes de la 16) hasta la 36. La GPC IMSS-020-08 (2017) indica 100 mg/día; ACOG y USPSTF usan 81 mg.</div>
           </div>
         </div>
 
@@ -1499,7 +1499,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>GyO Assist v1.10</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
+        <strong>GyO Assist v1.11</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
         Herramienta de apoyo clínico obstétrico/ginecológico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1573,7 +1573,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.10</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.11</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1613,8 +1613,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (54 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (54)</button>
+        <h4>Autodiagnóstico determinístico (55 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (55)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1721,7 +1721,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → GyO ASSIST)
       ======================================================= */
-      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.10", prefix: "ra_v1_" };
+      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.11", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2022,9 +2022,9 @@
         $("tile-aas-val").textContent = indica ? "AAS" : "Bajo";
         $("aas-res").className = "alert " + cls;
         $("aas-res").innerHTML = indica
-          ? "<strong>RIESGO ELEVADO DE PREECLAMPSIA:</strong> indicar <strong>Ácido acetilsalicílico (AAS) 100–150 mg VO por la noche</strong> desde la semana 12–16 hasta la semana 36 (+ Calcio 1–1.5 g/día si baja ingesta)."
+          ? "<strong>RIESGO ELEVADO DE PREECLAMPSIA:</strong> indicar <strong>Ácido acetilsalicílico (AAS) 150 mg VO por la noche</strong> desde la semana 12 (antes de la 16) hasta la semana 36 (GPC-IMSS-028-22) (+ Calcio 1–1.5 g/día si baja ingesta)."
           : "Sin indicación estricta de AAS profiláctica por factores clínicos aislados; mantener control prenatal habitual.";
-        calcSummaries.aas = "Tamizaje riesgo de preeclampsia: " + (indica ? "ALTO RIESGO (indicar AAS 100–150 mg/noche desde 12–16 SDG)" : "Bajo riesgo") + (hi.concat(mod).length ? " — Factores: " + hi.concat(mod).join(", ") : "") + ".";
+        calcSummaries.aas = "Tamizaje riesgo de preeclampsia: " + (indica ? "ALTO RIESGO (indicar AAS 150 mg por la noche de la semana 12 a la 36; GPC-IMSS-028-22)" : "Bajo riesgo") + (hi.concat(mod).length ? " — Factores: " + hi.concat(mod).join(", ") : "") + ".";
       }
 
       // 6. TROMBOPROFILAXIS OBSTÉTRICA (RCOG)
@@ -3555,7 +3555,7 @@
       $("btn-receta-recetario").addEventListener("click", raSendToRecetario);
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 54 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 55 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3670,9 +3670,14 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 54 Pruebas Determinísticas Obstétricas / Ginecológicas
+      // 55 Pruebas Determinísticas Obstétricas / Ginecológicas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.11 AAS en preeclampsia (fila 47): 150 mg por la noche de la semana 12 a la 36 (GPC-IMSS-028-22); ya no 100–150 mg", () => {
+            const cb = document.querySelector(".aas-hi"); if (!cb) return false; const prev = cb.checked; cb.checked = true; calcAas();
+            const t = $("aas-res").textContent, sm = calcSummaries.aas; cb.checked = prev; calcAas();
+            return /AAS\) 150 mg VO por la noche/.test(t) && /semana 12 \(antes de la 16\) hasta la semana 36/.test(t) && /150 mg por la noche de la semana 12 a la 36/.test(sm) && !/100–150/.test(t + sm + document.querySelector("#calc-aas .ref-text").textContent);
+          }],
           ["v1.10 Guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, ⛔ en rojo, POR PRECISAR resaltado, Máx./Pediátrico/Renal separados; el texto original para Copiar y Nota no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-output")],
           ["SDG por FUM exacta (70 días = 10.0 SDG)", () => { const r = computeSdgFromFum("2026-01-01", new Date(2026, 2, 12)); return r && r.weeks === 10 && r.remDays === 0; }],
           ["FPP Naegele = FUM + 280 días", () => { const r = computeSdgFromFum("2026-01-01", new Date(2026, 2, 12)); return r && formatFechaMx(r.fpp) === "08/10/2026"; }],
