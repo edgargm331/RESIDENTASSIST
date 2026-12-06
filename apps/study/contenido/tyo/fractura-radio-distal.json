@@ -4,12 +4,16 @@
   "titulo": "Fractura distal de radio",
   "anio": "R1",
   "minutos": 22,
-  "estado": "borrador",
+  "estado": "en_revision",
   "aprobado": null,
   "guias": [
     {
-      "nombre": "AAOS Clinical Practice Guideline: Management of Distal Radius Fractures",
+      "nombre": "AAOS/ASSH Management of Distal Radius Fractures",
       "anio": 2020
+    },
+    {
+      "nombre": "BOAST Distal radial fractures",
+      "anio": "POR PRECISAR"
     }
   ],
   "resumen": {
@@ -18,7 +22,7 @@
       {
         "titulo": "Parámetros radiográficos",
         "puntos": [
-          "Valores normales aproximados: inclinación radial 22–23°, altura radial 11–12 mm, inclinación volar 11°. Varianza ulnar cercana a neutra.",
+          "Valores normales aproximados: inclinación radial 22–23°, altura radial 11–12 mm, inclinación volar 11°. Varianza cubital cercana a neutra.",
           "Aceptable tras la reducción en menores de 65 años (AAOS/ASSH 2020): acortamiento radial menor de 3 mm, inclinación dorsal menor de 10° y escalón articular menor de 2 mm. En 65 años o más la guía indica que la cirugía no mejora el resultado a largo plazo frente al tratamiento conservador; se individualiza.",
           "Comparar con la muñeca contralateral cuando sea posible.",
           "Proyecciones: PA, lateral verdadera y oblicuas; TC si hay compromiso articular complejo."
@@ -27,7 +31,7 @@
       {
         "titulo": "Inestabilidad (Lafontaine)",
         "puntos": [
-          "Criterios: angulación dorsal mayor de 20°, conminución dorsal, compromiso articular radiocarpiano, fractura ulnar asociada y edad mayor de 60 años.",
+          "Criterios: angulación dorsal mayor de 20°, conminución dorsal, compromiso articular radiocarpiano, fractura cubital asociada y edad mayor de 60 años.",
           "Con tres o más criterios, el riesgo de pérdida de reducción es alto.",
           "Vigilar con radiografías a los 7 y 14 días tras el tratamiento conservador."
         ]
@@ -61,7 +65,7 @@
       {
         "titulo": "Lesiones asociadas y complicaciones",
         "puntos": [
-          "Buscar lesión de la articulación radiocubital distal (DRUJ): fractura de la base de la estiloides ulnar o inestabilidad al examen.",
+          "Buscar lesión de la articulación radiocubital distal (DRUJ): fractura de la base de la estiloides cubital o inestabilidad al examen.",
           "Descartar fractura de escafoides (sensibilidad en tabaquera) y lesión escafolunar.",
           "Síndrome de túnel del carpo agudo: parestesias progresivas en territorio del mediano tras la fractura o la reducción; requiere descompresión urgente si no mejora.",
           "Rotura del extensor largo del pulgar (EPL): puede aparecer semanas después, incluso en fracturas poco desplazadas; se trata con transferencia del extensor propio del índice.",
@@ -102,7 +106,7 @@
     {
       "id": "t5",
       "f": "Criterios de inestabilidad de Lafontaine",
-      "r": "Angulación dorsal mayor de 20°, conminución dorsal, compromiso articular radiocarpiano, fractura ulnar asociada y edad mayor de 60 años."
+      "r": "Angulación dorsal mayor de 20°, conminución dorsal, compromiso articular radiocarpiano, fractura cubital asociada y edad mayor de 60 años."
     },
     {
       "id": "t6",
@@ -157,7 +161,7 @@
     {
       "id": "t16",
       "f": "Lesiones asociadas a buscar siempre",
-      "r": "DRUJ (estiloides ulnar), fractura de escafoides, lesión escafolunar y compresión aguda del mediano."
+      "r": "DRUJ (estiloides cubital), fractura de escafoides, lesión escafolunar y compresión aguda del mediano."
     }
   ],
   "preguntas": [
@@ -325,7 +329,7 @@
     },
     {
       "id": "p7",
-      "caso": "Mujer de 63 años, fractura distal de radio con fractura de la base de la estiloides ulnar. Tras fijar el radio, la articulación radiocubital distal se luxa al rotar el antebrazo.",
+      "caso": "Mujer de 63 años, fractura distal de radio con fractura de la base de la estiloides cubital. Tras fijar el radio, la articulación radiocubital distal se luxa al rotar el antebrazo.",
       "pregunta": "¿Qué implica este hallazgo?",
       "opciones": [
         {
@@ -336,7 +340,7 @@
         {
           "t": "Inestabilidad de la articulación radiocubital distal que debe estabilizarse o inmovilizarse",
           "ok": true,
-          "e": "La fractura de la base de la estiloides ulnar y la luxación al rotar sugieren lesión del complejo fibrocartilaginoso; se estabiliza."
+          "e": "La fractura de la base de la estiloides cubital y la luxación al rotar sugieren lesión del complejo fibrocartilaginoso; se estabiliza."
         },
         {
           "t": "Que se debe retirar la placa del radio",
@@ -344,9 +348,9 @@
           "e": "El problema no es la placa del radio."
         },
         {
-          "t": "Que el paciente tiene una artritis reumatoide",
+          "t": "Que hay una lesión del ligamento escafolunar que explica la inestabilidad",
           "ok": false,
-          "e": "No hay datos para inferirlo."
+          "e": "La lesión escafolunar es una lesión asociada que se busca por separado; no explica la luxación de la articulación radiocubital distal al rotar el antebrazo."
         }
       ]
     },

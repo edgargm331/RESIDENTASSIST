@@ -4,7 +4,7 @@
   "titulo": "Fracturas del anillo pélvico",
   "anio": "R2",
   "minutos": 25,
-  "estado": "borrador",
+  "estado": "en_revision",
   "aprobado": null,
   "guias": [
     {
@@ -47,7 +47,7 @@
       {
         "titulo": "Evaluación inicial (ATLS 11.ª ed.: xABCDE)",
         "puntos": [
-          "Primero la «x»: controla la hemorragia externa exanguinante; luego vía aérea, ventilación y circulación. La pelvis es una de las cinco fuentes de sangrado oculto (tórax, abdomen, pelvis, huesos largos y suelo).",
+          "Primero la «x»: controla la hemorragia externa exanguinante; luego vía aérea, ventilación y circulación. La pelvis es uno de los cinco sitios de hemorragia (suelo, tórax, abdomen, pelvis y huesos largos); el suelo es hemorragia externa, no oculta.",
           "Sospecha fractura pélvica ante mecanismo de alta energía (atropellamiento, motocicleta, caída de altura, aplastamiento), dolor, discrepancia o rotación de miembros inferiores, equimosis perineal o escrotal.",
           "Una sola maniobra suave de compresión basta; nunca repitas compresión ni balanceo de la pelvis, porque desprendes coágulos.",
           "Radiografía AP de pelvis en sala de choque y eFAST en el paciente inestable; la tomografía con contraste se reserva para el paciente que responde a la reanimación.",
@@ -70,7 +70,7 @@
           "Reanimación de control de daños: hemoderivados tempranos en proporción balanceada, cristaloides limitados, hipotensión permisiva (PAS de 80–90 mmHg sin TCE grave), calcio, temperatura y fibrinógeno.",
           "Ácido tranexámico dentro de las primeras 3 horas: 1 g IV en 10 minutos y después 1 g en 8 horas (CRASH-2; guía europea 2023). Dosis máxima del esquema: 2 g. Ajuste renal: POR PRECISAR en insuficiencia renal grave; no retrases la primera dosis. Dosis pediátrica: POR PRECISAR según protocolo local.",
           "Inestable con eFAST positivo: laparotomía. Inestable con eFAST negativo: empaquetamiento preperitoneal y/o angioembolización, con fijación externa o pinza pélvica temporal (WSES 2017; EAST 2011).",
-          "Paciente estable con fuga de contraste («blush») arterial en la tomografía: angioembolización aunque la presión esté normal (EAST 2011). El tiempo objetivo hasta la embolización es POR PRECISAR según centro.",
+          "Paciente estable con fuga de contraste («blush») arterial en la tomografía: considerar angiografía y embolizar si se confirma sangrado arterial, sin importar el estado hemodinámico (EAST 2011); no es obligatoria. El tiempo objetivo hasta la embolización es POR PRECISAR según centro.",
           "REBOA (zona III) como puente en centros con experiencia; su lugar exacto en el algoritmo, POR PRECISAR."
         ]
       },
@@ -90,7 +90,7 @@
           "Se hace cuando la fisiología lo permite (lactato y coagulación corregidos, sin requerir transfusión); en el paciente inestable primero se controla la hemorragia.",
           "APC con diástasis: placa de sínfisis; lesión posterior: tornillos iliosacros percutáneos o placa; VS: fijación posterior obligatoria. LC I suele tratarse sin cirugía con carga protegida.",
           "Lesión de Morel-Lavallée (despegamiento cutáneo cerrado sobre el trocánter): vigila infección y planea la incisión.",
-          "Tromboprofilaxis en cuanto el sangrado esté controlado; el riesgo de trombosis en la fractura pélvica es alto."
+          "Tromboprofilaxis en cuanto el sangrado esté controlado, con el esquema de enoxaparina 40 mg SC cada 24 h del tema de fractura diafisaria de fémur (momento de inicio y ajuste renal POR PRECISAR); el riesgo de trombosis en la fractura pélvica es alto."
         ]
       }
     ],
@@ -156,7 +156,7 @@
     {
       "id": "t9",
       "f": "Paciente estable con «blush» arterial pélvico en la tomografía",
-      "r": "Angioembolización, aunque la presión sea normal (EAST 2011)."
+      "r": "Considerar angiografía y embolizar si se confirma sangrado arterial, sin importar el estado hemodinámico (EAST 2011)."
     },
     {
       "id": "t10",
@@ -265,9 +265,9 @@
           "e": "No hay indicación abdominal y no controla el sangrado arterial pélvico."
         },
         {
-          "t": "Angioembolización",
+          "t": "Considerar angiografía y embolizar si se confirma sangrado arterial",
           "ok": true,
-          "e": "La EAST la recomienda ante fuga arterial en la tomografía, sin importar el estado hemodinámico."
+          "e": "La EAST (2011) propone considerar angiografía y embolizar si se confirma sangrado arterial, sin importar el estado hemodinámico; no es obligatoria en todos los casos."
         },
         {
           "t": "Retirar el cinturón para mejorar la visualización",
@@ -432,7 +432,7 @@
           "e": "Esa es un despegamiento cutáneo cerrado, no una comunicación con mucosa."
         },
         {
-          "t": "Fractura pélvica abierta; antibiótico, lavado y desbridamiento, y valorar derivación fecal",
+          "t": "Fractura pélvica abierta; antibiótico como en fracturas expuestas (ver ese tema), lavado y desbridamiento, y valorar derivación fecal",
           "ok": true,
           "e": "La fractura pélvica abierta tiene mortalidad alta y requiere manejo quirúrgico temprano y multidisciplinario."
         }

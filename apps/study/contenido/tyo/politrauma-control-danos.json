@@ -4,15 +4,11 @@
   "titulo": "Paciente politraumatizado: control de daños ortopédico",
   "anio": "R2",
   "minutos": 30,
-  "estado": "borrador",
+  "estado": "en_revision",
   "aprobado": null,
   "guias": [
     {
-      "nombre": "ATLS (Advanced Trauma Life Support), American College of Surgeons, 10.ª edición",
-      "anio": 2018
-    },
-    {
-      "nombre": "ATLS Advanced Trauma Life Support, 11.ª ed., American College of Surgeons",
+      "nombre": "ATLS (Advanced Trauma Life Support), American College of Surgeons, 11.ª ed. (xABCDE)",
       "anio": 2025
     },
     {
@@ -55,9 +51,9 @@
       {
         "titulo": "Estrategias de fijación",
         "puntos": [
-          "Early total care (ETC): fijación definitiva temprana (en 24 horas) de fémur y pelvis en pacientes estables.",
-          "Damage control orthopaedics (DCO): en pacientes inestables o en riesgo, fijación externa temporal, reanimación en UCI y conversión definitiva diferida (la llamada ventana, entre los días 5 y 10 aproximadamente; POR PRECISAR el momento exacto).",
-          "Early appropriate care (EAC): se opta por fijación definitiva dentro de las 36 horas si el paciente está bien reanimado (Vallier, J Orthop Trauma 2013). Umbrales: lactato < 4.0 mmol/L, pH ≥ 7.25 y exceso de base ≥ −5.5 mmol/L.",
+          "Atención total temprana (ETC): fijación definitiva temprana (en 24 horas) de fémur y pelvis en pacientes estables.",
+          "Control de daños ortopédico (DCO): en pacientes inestables o en riesgo, fijación externa temporal, reanimación en UCI y conversión definitiva diferida (la llamada ventana, entre los días 5 y 10 aproximadamente; POR PRECISAR el momento exacto).",
+          "Atención temprana apropiada (EAC): se opta por fijación definitiva dentro de las 36 horas si el paciente está bien reanimado (Vallier, J Orthop Trauma 2013). Umbrales: lactato < 4.0 mmol/L, pH ≥ 7.25 y exceso de base ≥ −5.5 mmol/L.",
           "Prioriza el fémur: la fractura diafisaria de fémur sangra y compromete la ventilación si no se estabiliza."
         ]
       },
@@ -128,17 +124,17 @@
     },
     {
       "id": "t10",
-      "f": "Early total care (ETC)",
+      "f": "Atención total temprana (ETC)",
       "r": "Fijación definitiva temprana, en las primeras 24 horas, en pacientes bien reanimados."
     },
     {
       "id": "t11",
-      "f": "Damage control orthopaedics (DCO)",
+      "f": "Control de daños ortopédico (DCO)",
       "r": "Fijación externa temporal y reanimación en UCI, con conversión definitiva diferida en un paciente inestable."
     },
     {
       "id": "t12",
-      "f": "Early appropriate care (EAC): umbrales orientadores",
+      "f": "Atención temprana apropiada (EAC): umbrales orientadores",
       "r": "Lactato < 4.0 mmol/L, pH ≥ 7.25 y exceso de base ≥ −5.5 mmol/L permiten fijación definitiva dentro de las 36 horas (Vallier, J Orthop Trauma 2013)."
     },
     {
@@ -230,7 +226,7 @@
         {
           "t": "2 g en bolo, sin segunda dosis",
           "ok": false,
-          "e": "No es el esquema validado."
+          "e": "En este caso, sin TCE, corresponde 1 g en 10 min y 1 g en 8 h; el bolo de 2 g se acepta solo en traumatismo craneoencefálico (ATLS 11.ª, 2025)."
         },
         {
           "t": "1 g en 10 minutos solo después de 6 horas del trauma",

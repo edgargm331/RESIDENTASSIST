@@ -4,7 +4,7 @@
   "titulo": "Fracturas expuestas",
   "anio": "R1",
   "minutos": 30,
-  "estado": "borrador",
+  "estado": "en_revision",
   "aprobado": null,
   "guias": [
     {
@@ -22,6 +22,10 @@
     {
       "nombre": "AAOS/METRC Prevention of Surgical Site Infection after Major Extremity Trauma",
       "anio": 2022
+    },
+    {
+      "nombre": "BOA/BAPRAS Standards for the Management of Open Fractures",
+      "anio": 2020
     }
   ],
   "resumen": {
@@ -50,10 +54,10 @@
         "titulo": "Antibiótico temprano",
         "puntos": [
           "Meta: primera dosis intravenosa lo antes posible y de preferencia en la primera hora desde la lesión o la llegada (BOAST 2017; TQIP 2015).",
-          "Tipos I y II: cefazolina. Adulto: 2 g IV cada 8 h (máximo diario según guía institucional; POR PRECISAR si el peso es mayor de 120 kg). Niño: dosis por peso sin pasar la dosis del adulto (rango habitual 25–50 mg/kg por dosis; POR PRECISAR). Ajustar intervalo en insuficiencia renal según depuración de creatinina (POR PRECISAR el umbral y el nuevo intervalo con guía institucional o farmacia).",
-          "Tipo III: agregar cobertura gramnegativa a la cefazolina (por ejemplo un aminoglucósido o una cefalosporina de tercera generación; la elección depende de la guía local y de la función renal; POR PRECISAR). Evitar aminoglucósidos en insuficiencia renal o ajustar y vigilar niveles.",
-          "Contaminación agrícola, con tierra o fecal: agregar cobertura anaerobia, clásicamente penicilina cristalina (dosis y máximo POR PRECISAR por guía institucional) o alternativa con cobertura para Clostridium.",
-          "Alergia a betalactámicos: elegir alternativa según guía local (vancomicina, clindamicina u otra; POR PRECISAR).",
+          "Tipos I y II: cefazolina 2 g IV como dosis inicial y luego cada 8 h; 3 g si pesa 120 kg o más. Niño: dosis por peso sin pasar la dosis del adulto (POR PRECISAR la dosis pediátrica). Ajuste renal de cefazolina: POR PRECISAR el umbral y el nuevo intervalo con guía institucional o farmacia.",
+          "Tipo III: agregar a la cefazolina gentamicina 5 mg/kg IV cada 24 h. Con TFG menor de 50 mL/min la gentamicina se bloquea por nefrotoxicidad y se sustituye por ceftriaxona 1–2 g IV cada 24 h.",
+          "Contaminación telúrica o agrícola (tierra o fecal): agregar penicilina G sódica cristalina 4 millones de UI IV cada 4 h (o metronidazol 500 mg IV cada 8 h).",
+          "Alergia a betalactámicos: clindamicina 900 mg IV cada 8 h.",
           "Duración: suspender a las 24 h tras el cierre de la herida en tipos I y II; en tipo III, a las 24 h tras la cobertura definitiva y sin pasar de 72 h cuando sea posible (EAST 2011; POR PRECISAR el límite exacto en la guía vigente de la institución)."
         ]
       },
@@ -63,7 +67,7 @@
           "Revisar el esquema de vacunación en toda fractura expuesta; la herida contaminada se considera de alto riesgo.",
           "Esquema incompleto, desconocido o última dosis hace más de 5 años: aplicar toxoide tetánico (Td o Tdpa según disponibilidad).",
           "Esquema incompleto o desconocido con herida de alto riesgo: agregar inmunoglobulina antitetánica humana en sitio distinto al toxoide (dosis habitual 250 UI IM; POR PRECISAR si corresponde una dosis mayor en contaminación extrema).",
-          "Seguir la normativa mexicana vigente de prevención de tétanos; POR PRECISAR la norma y su año exacto."
+          "Seguir la NOM-036-SSA2-2012, Prevención y control de enfermedades: aplicación de vacunas, toxoides, faboterápicos (sueros) e inmunoglobulinas en el humano."
         ]
       },
       {
@@ -134,17 +138,17 @@
     {
       "id": "t7",
       "f": "Antibiótico base en fractura expuesta tipos I y II",
-      "r": "Cefazolina IV (adulto 2 g cada 8 h; ajustar por peso, función renal y guía local; en niños por peso sin pasar la dosis del adulto; POR PRECISAR rangos exactos)."
+      "r": "Cefazolina IV: adulto 2 g como dosis inicial y luego cada 8 h (3 g si pesa 120 kg o más). Niño: dosis por peso sin pasar la del adulto (POR PRECISAR). Ajuste renal: POR PRECISAR."
     },
     {
       "id": "t8",
       "f": "¿Qué se agrega en el tipo III?",
-      "r": "Cobertura gramnegativa (aminoglucósido o cefalosporina de tercera generación según guía local; cuidar la función renal con aminoglucósidos)."
+      "r": "Gentamicina 5 mg/kg IV cada 24 h; con TFG menor de 50 mL/min se sustituye por ceftriaxona 1–2 g IV cada 24 h."
     },
     {
       "id": "t9",
-      "f": "Contaminación agrícola, con tierra o fecal: ¿qué se añade?",
-      "r": "Cobertura anaerobia, clásicamente penicilina (dosis POR PRECISAR por guía institucional)."
+      "f": "Contaminación telúrica o agrícola (tierra o fecal): ¿qué se añade?",
+      "r": "Penicilina G sódica cristalina 4 millones de UI IV cada 4 h (o metronidazol 500 mg IV cada 8 h)."
     },
     {
       "id": "t10",
@@ -282,7 +286,7 @@
         {
           "t": "Agregar cobertura gramnegativa y cobertura anaerobia (por ejemplo penicilina) a la cefazolina.",
           "ok": true,
-          "e": "El tipo III suma gramnegativos y la contaminación agrícola o con tierra suma cobertura anaerobia (EAST 2011); dosis exactas según guía institucional (POR PRECISAR)."
+          "e": "El tipo III suma gramnegativos (gentamicina, o ceftriaxona si la TFG es menor de 50 mL/min) y la contaminación telúrica o agrícola suma cobertura anaerobia (penicilina G sódica cristalina o metronidazol; EAST 2011)."
         },
         {
           "t": "Esperar los cultivos de la herida para elegir el antibiótico.",
@@ -493,13 +497,13 @@
         ]
       },
       "n2": {
-        "texto": "El pie tiene pulsos y buena perfusión. El paciente se queja de dolor intenso en la pierna. No hay datos de hemorragia activa. Se plantea el siguiente paso.",
+        "texto": "El pie tiene pulsos y buena perfusión. El paciente se queja de dolor intenso en la pierna. No hay datos de hemorragia activa y la herida no tiene contaminación agrícola, acuática ni de drenaje. Se plantea el siguiente paso.",
         "opciones": [
           {
             "t": "Preparar quirófano para desbridamiento, irrigación con solución salina a baja presión, fijación y cobertura planificada con cirugía plástica.",
             "ir": "n3",
             "ok": true,
-            "fb": "Correcto: desbridamiento formal inmediato por la contaminación grave (BOAST 2017; antes de 12 h si fuera alta energía sin contaminación grave), con plan de cobertura desde el inicio."
+            "fb": "Correcto: desbridamiento formal antes de 12 h por ser una lesión de alta energía (BOAST 2017); el desbridamiento inmediato se reserva para contaminación agrícola, acuática o de drenaje, o compromiso vascular. El plan de cobertura se hace desde el inicio."
           },
           {
             "t": "Colocar yeso circular cerrado, dar alta y revalorar en una semana.",

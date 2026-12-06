@@ -178,7 +178,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const sucias = Object.keys(await ls(n)).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k));
     ok(id + ' no escribe claves clínicas sin su prefijo', sucias.length === 0, sucias.join(', '));
   }
-  // Resident Study v0.5: tarjeta en Hub, 15 especialidades activas (104 temas: 20 en TyO, 8 en troncales u1+u2), selector #btn-modulo/#sheet, caché study-v0.5 (128 recursos), offline y /core/** bloqueado
+  // Resident Study v0.6: tarjeta en Hub, 15 especialidades activas (104 temas: 20 en TyO con 10 en revisión, 8 en troncales u1+u2), selector #btn-modulo/#sheet, caché study-v0.6 (128 recursos), offline y /core/** bloqueado
   ok('Hub muestra la tarjeta de Resident Study', /Resident Study/i.test(nuevas) && /Estudio y Certificaci/.test(nuevas));
   {
     const stPage = await page('/apps/study/');
@@ -196,14 +196,14 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       topics: document.querySelectorAll('#temario-list .topic').length,
       sucias: Object.keys(localStorage).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k))
     }));
-    ok('Study v0.5 abre en apps/study/ con 20 temas de TyO y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 20 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
+    ok('Study v0.6 abre en apps/study/ con 20 temas de TyO y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 20 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
     await stPage.click('#btn-modulo');
     await stPage.waitForSelector('#sheet.open', { timeout: 4000 });
     const modSheet = await stPage.evaluate(() => ({
       vivos: document.querySelectorAll('#sheet-body [data-pick-mod]').length,
       pronto: document.querySelectorAll('#sheet-body .mod-opt:disabled').length
     }));
-    ok('Study v0.5: selector de especialidad muestra 15 live y 0 próximamente', modSheet.vivos === 15 && modSheet.pronto === 0, JSON.stringify(modSheet));
+    ok('Study v0.6: selector de especialidad muestra 15 live y 0 próximamente', modSheet.vivos === 15 && modSheet.pronto === 0, JSON.stringify(modSheet));
     await stPage.click('#sheet-body [data-pick-mod="mi"]');
     await stPage.waitForTimeout(400);
     await stPage.click('[data-tab="temario"]');
@@ -213,7 +213,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       units: document.querySelectorAll('#temario-list .unit-h').length,
       topics: document.querySelectorAll('#temario-list .topic').length
     }));
-    ok('Study v0.5: cambia a MI (8 temas en 2 unidades) desde el selector modal', miInfo.chip === 'MI' && miInfo.units === 2 && miInfo.topics === 8, JSON.stringify(miInfo));
+    ok('Study v0.6: cambia a MI (8 temas en 2 unidades) desde el selector modal', miInfo.chip === 'MI' && miInfo.units === 2 && miInfo.topics === 8, JSON.stringify(miInfo));
     await stPage.click('#btn-modulo');
     await stPage.waitForSelector('#sheet.open', { timeout: 4000 });
     await stPage.click('#sheet-body [data-pick-mod="psiq"]');
@@ -224,7 +224,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       chip: (document.getElementById('mod-chip') || {}).textContent || '',
       topics: document.querySelectorAll('#temario-list .topic').length
     }));
-    ok('Study v0.5: cambia a Psiq (4 temas Nivel 2) desde el selector modal', psiqInfo.chip === 'Psiq' && psiqInfo.topics === 4, JSON.stringify(psiqInfo));
+    ok('Study v0.6: cambia a Psiq (4 temas Nivel 2) desde el selector modal', psiqInfo.chip === 'Psiq' && psiqInfo.topics === 4, JSON.stringify(psiqInfo));
     await stPage.click('#btn-modulo');
     await stPage.waitForSelector('#sheet.open', { timeout: 4000 });
     await stPage.click('#sheet-body [data-pick-mod="tyo"]');
@@ -232,8 +232,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await stPage.reload(); await stPage.waitForTimeout(800);
     await stPage.evaluate(() => navigator.serviceWorker.ready);
     await stPage.waitForTimeout(400);
-    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.5')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('Study: caché study-v0.5 contiene 128 recursos (ra-core-1.1.js, modulos.json, TyO/MI/Psiq/Radio)', stCache.length === 128 && ['/core/ra-core-1.1.js', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
+    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.6')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('Study: caché study-v0.6 contiene 128 recursos (ra-core-1.1.js, modulos.json, TyO/MI/Psiq/Radio)', stCache.length === 128 && ['/core/ra-core-1.1.js', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
     await ctx.setOffline(true);
     let stOff = 'sin datos';
     try { await stPage.reload(); await stPage.waitForTimeout(700); stOff = await stPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { stOff = 'error: ' + x.message; }
