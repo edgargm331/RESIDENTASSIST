@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.21 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.22 · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -443,6 +443,24 @@
         display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; align-items: start;
       }
     }
+  
+    /* v1.22 · Hoja de plantilla legible (solo presentación) */
+    .tpl-med { display: flex; flex-direction: column; gap: 8px; }
+    .tpl-med-hd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+    .tpl-med-gen { font-family: var(--font-display, Georgia, serif); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+    .tpl-med-pres { font-size: 12.5px; color: var(--muted); }
+    .tpl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tpl-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: var(--inset, rgba(127,127,127,0.08)); border: 1px solid var(--line); color: var(--text); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .tpl-chip.is-gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); }
+    .tpl-med-ind { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .tpl-med-ind.is-warn { color: var(--warn-ink); }
+    .tpl-dx { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; color: var(--text); }
+    .tpl-ind { display: flex; flex-direction: column; gap: 6px; }
+    .tpl-ind-row { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 1.45; color: var(--text); }
+    .tpl-ind-row::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin: 8px 0 0 4px; }
+    .tpl-ind-row.is-danger { color: var(--danger-ink); }
+    .tpl-ind-row.is-danger::before { background: var(--danger-ink); }
+    .tpl-src { font-size: 12px; line-height: 1.45; color: var(--muted); padding: 8px 12px; border-radius: 12px; background: var(--inset, rgba(127,127,127,0.06)); border: 1px solid var(--line); margin: 0; }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -471,7 +489,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.21</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.22</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -940,8 +958,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (99 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (99)</button>
+          <h3>Autodiagnóstico determinístico (100 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (100)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1241,7 +1259,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.21";
+      const VERSION = "1.22";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -3602,7 +3620,7 @@
         const r = tplItems(m);
         const px = statePacientes.find((p) => p.id === activePxId) || null;
         const ev = evalRecetaAlerts(r.items, effectivePx(px));
-        let h = m.items.map((x) => { const it = tplItems({ items: [x] }).items[0]; return it ? `<div class="list-item"><strong>${esc(it.gen)} — ${esc(it.pres)}</strong><div class="muted">${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días${x.unidad ? "" : " · Surtir " + esc(it.cant)}${it.ind ? " · " + esc(it.ind) : ""}</div></div>` : ""; }).join("");
+        let h = m.items.map((x) => { const it = tplItems({ items: [x] }).items[0]; return it ? `<div class="list-item tpl-med">${tplMedHtml(it, { sinSurtir: !!x.unidad })}</div>` : ""; }).join("");
         if (m.quitados.length) h += `<div class="alert warn">No se carga por edad: ${esc(m.quitados.join(", "))}.</div>`;
         if (r.omitidos.length) h += `<div class="alert danger">No se carga (Grupo I, recetario especial COFEPRIS): ${esc(r.omitidos.join(", "))}</div>`;
         ev.red.forEach((x) => { h += `<div class="alert danger">${esc(x)}</div>`; });
@@ -3621,9 +3639,9 @@
         h += `<div class="alert warn">El Recetario no valida mg/kg si editas la dosis a mano.</div>`;
         h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="mini-label" for="tpl-ped-peso">Peso (kg)</label><input type="number" id="tpl-ped-peso" min="0.1" max="150" step="0.1" inputmode="decimal" placeholder="Ej. 12" value="${Number.isFinite(pesoN) && pesoN > 0 ? esc(String(pesoN)) : ""}" /></div><div><label class="mini-label" for="tpl-ped-edad">Edad (meses)</label><input type="number" id="tpl-ped-edad" min="0" max="216" step="1" inputmode="numeric" placeholder="Ej. 36" value="${em !== null ? esc(String(em)) : ""}" /></div></div>`;
         h += `<div id="tpl-ped-out" style="display:flex;flex-direction:column;gap:10px"></div>`;
-        h += `<div><span class="mini-label">Diagnóstico</span><div>${esc(t.diag)}${t.cie10 ? " · CIE-10 " + esc(t.cie10) : ""}</div></div>`;
-        if (t.indic) h += `<div><span class="mini-label">Indicaciones</span><div class="muted" style="white-space:pre-line">${esc(t.indic)}</div></div>`;
-        h += `<p class="muted" style="font-size:12px;margin:0">Fuente: ${esc(t.fuente)}. Peso y edad solo calculan la dosis: no se guardan en el paciente. Se carga editable; tú decides la dosis final.</p>`;
+        h += tplDxHtml(t);
+        if (t.indic) h += tplIndHtml(t.indic);
+        h += `<p class="tpl-src"><strong>Fuente:</strong> ${esc(t.fuente)}. Peso y edad solo calculan la dosis: no se guardan en el paciente. Se carga editable; tú decides la dosis final.</p>`;
         $("tpl-body").innerHTML = h;
         $("tpl-ped-peso").addEventListener("input", tplPedRender);
         $("tpl-ped-edad").addEventListener("input", tplPedRender);
@@ -3635,6 +3653,25 @@
         tplPedRender();
         $("modal-tpl").classList.add("open");
       }
+      /* v1.22 · Presentación de la hoja de plantilla (mismos datos; solo cambia cómo se ven) */
+      function tplMedHtml(it, opt) {
+        opt = opt || {};
+        const chips = [`<span class="tpl-chip is-gold">${esc(it.dosis)}</span>`, `<span class="tpl-chip">Vía ${esc(it.via)}</span>`,
+          `<span class="tpl-chip">c/${esc(it.freqH)} h</span>`, `<span class="tpl-chip">${esc(it.dias)} días</span>`];
+        if (!opt.sinSurtir) chips.push(`<span class="tpl-chip">Surtir ${esc(it.cant)}</span>`);
+        return `<div class="tpl-med-hd"><strong class="tpl-med-gen">${opt.opcional ? "Opcional: " : ""}${esc(it.gen)}</strong><span class="tpl-med-pres">${esc(it.pres)}</span></div>` +
+          `<div class="tpl-chips">${chips.join("")}</div>` +
+          (it.ind ? `<div class="tpl-med-ind">${esc(it.ind)}</div>` : "") +
+          (it.libre && !opt.opcional ? `<div class="tpl-med-ind is-warn">Sin verificación de alertas</div>` : "");
+      }
+      function tplDxHtml(t) {
+        return `<div><span class="mini-label">Diagnóstico</span><div class="tpl-dx"><span>${esc(t.diag)}</span>${t.cie10 ? `<span class="badge gold">CIE-10 ${esc(t.cie10)}</span>` : ""}</div></div>`;
+      }
+      function tplIndHtml(indic) {
+        const filas = String(indic || "").split(/\n+/).map((x) => x.trim()).filter(Boolean);
+        return `<div><span class="mini-label">Indicaciones</span><div class="tpl-ind">` +
+          filas.map((x) => `<div class="tpl-ind-row${/^Acudir a Urgencias/i.test(x) ? " is-danger" : ""}">${esc(x)}</div>`).join("") + `</div></div>`;
+      }
       function openTplSheet(t, propia) {
         tplSel = { t, propia };
         $("btn-tpl-use").disabled = false; $("btn-tpl-add").disabled = false;
@@ -3643,17 +3680,17 @@
         $("tpl-title").textContent = t.nombre;
         const px = statePacientes.find((p) => p.id === activePxId) || null;
         const ev = evalRecetaAlerts(r.items, effectivePx(px));
-        const fila = (it) => `<div class="list-item"><strong>${esc(it.gen)} — ${esc(it.pres)}</strong><div class="muted">${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · Surtir ${esc(it.cant)}${it.ind ? " · " + esc(it.ind) : ""}${it.libre ? " · Sin verificación de alertas" : ""}</div></div>`;
+        const fila = (it) => `<div class="list-item tpl-med">${tplMedHtml(it)}</div>`;
         let h = "";
         if (t.pob) h += `<div class="alert">${esc(t.pob)}</div>`;
-        if (t.diag) h += `<div><span class="mini-label">Diagnóstico</span><div>${esc(t.diag)}${t.cie10 ? " · CIE-10 " + esc(t.cie10) : ""}</div></div>`;
+        if (t.diag) h += tplDxHtml(t);
         h += r.items.map(fila).join("");
-        (Array.isArray(t.opc) ? t.opc : []).forEach((x, i) => { const it = tplItems({ items: [x] }).items[0]; if (!it) return; h += `<label class="list-item" style="display:flex;flex-direction:row;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="tpl-opc" data-i="${i}" style="margin-top:4px;width:20px;height:20px;flex:0 0 20px"><div><strong>Opcional: ${esc(it.gen)} — ${esc(it.pres)}</strong><div class="muted">${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · Surtir ${esc(it.cant)}${it.ind ? " · " + esc(it.ind) : ""}</div></div></label>`; });
+        (Array.isArray(t.opc) ? t.opc : []).forEach((x, i) => { const it = tplItems({ items: [x] }).items[0]; if (!it) return; h += `<label class="list-item" style="display:flex;flex-direction:row;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" class="tpl-opc" data-i="${i}" style="margin-top:4px;width:20px;height:20px;flex:0 0 20px"><div class="tpl-med" style="flex:1;min-width:0">${tplMedHtml(it, { opcional: true })}</div></label>`; });
         if (r.omitidos.length) h += `<div class="alert danger">No se carga (Grupo I, recetario especial COFEPRIS): ${esc(r.omitidos.join(", "))}</div>`;
         ev.red.forEach((x) => { h += `<div class="alert danger">${esc(x)}</div>`; });
         ev.yellow.forEach((x) => { h += `<div class="alert warn">${esc(x)}</div>`; });
-        if (t.indic) h += `<div><span class="mini-label">Indicaciones</span><div class="muted" style="white-space:pre-line">${esc(t.indic)}</div></div>`;
-        h += `<p class="muted" style="font-size:12px;margin:0">${propia ? "Plantilla propia cifrada en tu cuenta." : "Fuente: " + esc(t.fuente) + "."} Se carga editable; tú decides la dosis final.</p>`;
+        if (t.indic) h += tplIndHtml(t.indic);
+        h += `<p class="tpl-src">${propia ? "Plantilla propia cifrada en tu cuenta." : "<strong>Fuente:</strong> " + esc(t.fuente) + "."} Se carga editable; tú decides la dosis final.</p>`;
         $("tpl-body").innerHTML = h;
         const hay = rxDraftItems.length > 0;
         $("btn-tpl-use").textContent = hay ? "Reemplazar receta actual" : "Usar plantilla";
@@ -6501,6 +6538,17 @@
           const ro = (n) => evalRecetaAlerts([{ catId: "rosuvastatina", gen: "Rosuvastatina", mgToma: 20, freqH: 24 }], pxT(n));
           return parseTopeMg(CAT_MAP.get("amoxicilina").tope) === 3000 && !sob(am(12, 8)) && sob(am(8, 8)) && sob(am(12, 40)) &&
             ren(at(25), "Atorvastatina") && !ren(at(45), "Atorvastatina") && ren(ro(45), "Rosuvastatina") && !ren(ro(75), "Rosuvastatina");
+        });
+        t("100. v1.22: hoja de plantilla legible (fármaco en tarjeta, datos en píldoras, indicaciones por línea, Urgencias en rojo) con texto escapado", () => {
+          const it = { gen: "Amoxicilina <b>", pres: "cápsulas de 500 mg", dosis: "1 cápsula (500 mg)", via: "oral", freqH: 12, dias: 10, cant: 20, ind: "completar los 10 días" };
+          const d = document.createElement("div");
+          d.innerHTML = tplMedHtml(it) + tplIndHtml("Hidratación abundante.\nAcudir a Urgencias si: dificultad para respirar.") + tplDxHtml({ diag: "Faringoamigdalitis", cie10: "J03.0" });
+          const d2 = document.createElement("div"); d2.innerHTML = tplMedHtml(it, { sinSurtir: true, opcional: true });
+          return d.querySelectorAll(".tpl-chip").length === 5 && d.querySelector(".tpl-chip.is-gold").textContent === "1 cápsula (500 mg)" &&
+            d.querySelector(".tpl-med-gen").textContent === "Amoxicilina <b>" && !d.querySelector(".tpl-med-gen b") &&
+            d.querySelectorAll(".tpl-ind-row").length === 2 && d.querySelectorAll(".tpl-ind-row.is-danger").length === 1 &&
+            d.querySelector(".tpl-dx .badge").textContent === "CIE-10 J03.0" &&
+            d2.querySelectorAll(".tpl-chip").length === 4 && d2.querySelector(".tpl-med-gen").textContent.indexOf("Opcional: ") === 0;
         });
 
         const passCount = res.filter((x) => x.pass).length;
