@@ -131,16 +131,19 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // TyO dentro del origen: sus claves tyo_ y el puente que le deja el Hub
   const tyo = await page('/apps/tyo/');
   const t = await tyo.evaluate(() => ({ title: document.title, proxy: localStorage.getItem('tyo_proxy_url'), med: localStorage.getItem('tyo_medico') }));
-  ok('TyO v68 abre en apps/tyo/ y ve el perfil y puente que dejó el Hub (tyo_*)', /TyO Assist/.test(t.title) && t.proxy === PUENTE && t.med === 'Dr. Prueba Hub', JSON.stringify(t));
-  // TyO v68: clasificación de fracturas con esquema SVG y envío a nota
+  ok('TyO v69 abre en apps/tyo/ y ve el perfil y puente que dejó el Hub (tyo_*)', /TyO Assist/.test(t.title) && t.proxy === PUENTE && t.med === 'Dr. Prueba Hub', JSON.stringify(t));
+  // TyO v69: clasificación de fracturas con esquema anatómico SVG, zoom modal y envío a nota
   await tyo.click('[data-qact="calc-clasif"]');
-  await tyo.waitForSelector('#calc-clasif.active #clf-svg-wrap svg', { timeout: 6000 });
+  await tyo.waitForSelector('#calc-clasif.active #clf-svg-wrap svg[viewBox="0 0 360 220"]', { timeout: 6000 });
   await tyo.fill('#clf-search', 'schatzker');
   await tyo.waitForSelector('#clf-list button[data-clfid="schatzker"]', { timeout: 4000 });
   await tyo.click('#clf-list button[data-clfid="schatzker"]');
   await tyo.click('#clf-subtypes button[data-subidx="1"]');
+  await tyo.click('#btn-clf-zoom');
+  await tyo.waitForSelector('#modal-clf-zoom.open #clf-zoom-svg-wrap svg', { timeout: 4000 });
+  await tyo.click('#btn-close-clf-zoom');
   const clfNotaLen = await tyo.evaluate(() => { document.getElementById('btn-clf-note').click(); return document.getElementById('nota-input').value; });
-  ok('TyO v68: Clasificación de fracturas abre, filtra, dibuja SVG y envía a nota', /CLASIFICACIÓN DE FRACTURA/.test(clfNotaLen) && /Schatzker/.test(clfNotaLen));
+  ok('TyO v69: Clasificación de fracturas abre, filtra, dibuja SVG 360x220, amplía modal y envía a nota', /CLASIFICACIÓN DE FRACTURA/.test(clfNotaLen) && /Schatzker/.test(clfNotaLen));
 
   // Ritmo: sin datos clínicos, claves con su propio prefijo, sin errores de JS
   const ritmo = await page('/apps/ritmo/');
@@ -163,7 +166,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.17', 'mg-assist-v1.6.10', 'urg-assist-v1.10', 'geri-assist-v1.8', 'anest-assist-v1.9', 'tyo-assist-v68', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.17', 'mg-assist-v1.6.10', 'urg-assist-v1.10', 'geri-assist-v1.8', 'anest-assist-v1.9', 'tyo-assist-v69', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.17')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.17 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo

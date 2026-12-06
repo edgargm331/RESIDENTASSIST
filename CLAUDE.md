@@ -36,7 +36,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | study | Resident Study | v0.7 | 47 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + esquema v1.1 + 15 especialidades activas —MI/Cx/GyO/Pedi con 12 temas en 3 unidades, TyO con 20, Urg/Anest/MG con 8 y 7 Nivel 2 con 4— con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1; sin IA) |
 | enarm | ENARM Assist | v1.2 | 51 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js` + validador `scripts/validate-enarm.mjs`; banco en borrador; sin IA) |
 | usmle | USMLE Assist | v1.0 | 54 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; Step 2 CK formato 2026: bloques de 30 min con candado, bolsa de descanso, 4–9 opciones; perlas SM-2; esquema `usmle-schema-1.0.js` + validador `scripts/validate-usmle.mjs`; banco en inglés en borrador; sin IA) |
-| tyo | TyO Assist | v68 | 86 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
+| tyo | TyO Assist | v69 | 87 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
 - **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v33 está desplegado en Cloudflare (el médico lo confirmó el 3 dic 2026). **v34 en `main` de `tyoassist-v29` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare.** **v35 en `main` de `tyoassist-v29` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar.** Traspaso de la última sesión: `docs/TRASPASO.md`.
