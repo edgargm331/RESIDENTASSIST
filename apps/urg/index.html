@@ -864,6 +864,14 @@
     #rx-proto-grid .tile { grid-template-columns: 1fr; gap: 10px; padding: 14px; border-radius: 18px; }
     #rx-proto-grid .tile-title { font-size: 15px; }
     #rx-proto-grid .tile-sub { font-size: 12.5px; margin-top: 3px; line-height: 1.3; }
+    /* v1.10 · Recetas: los 8 protocolos en 2 columnas compactas (icono y número de fármacos arriba) */
+    #proto-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #proto-list .tile { grid-template-columns: 34px minmax(0, 1fr); grid-template-areas: "ico val" "body body"; gap: 10px; padding: 14px; border-radius: 18px; }
+    #proto-list .tile-ico { grid-area: ico; }
+    #proto-list .tile-val { grid-area: val; justify-self: end; margin-top: 4px; }
+    #proto-list .tile-body { grid-area: body; }
+    #proto-list .tile-title { font-size: 15px; line-height: 1.25; }
+    #proto-list .tile-sub { font-size: 12.5px; margin-top: 4px; line-height: 1.3; }
     .step-hdr { scroll-margin-top: 84px; }
     /* Indicación plegable */
     .output-box.is-collapsed { max-height: 230px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
@@ -1656,7 +1664,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.9 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.10 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2786,7 +2794,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.9</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.10</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2878,7 +2886,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.9</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.10</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2957,9 +2965,9 @@
         <div id="bk-alert" class="alert"></div>
       </div>
 
-      <!-- Suite de 61 pruebas determinísticas -->
+      <!-- Suite de 62 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (61 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (62 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -4590,6 +4598,7 @@
         var pid = btn.getAttribute("data-proto");
         var proto = URG_PROTOCOLS.filter(function (x) { return x.id === pid; })[0];
         if (!proto) return;
+        markActiveProto(pid);
         state.rxItems = proto.items.map(function (m) { return Object.assign({}, m); });
         $("rx-dx").value = proto.dx;
         $("rx-indications").value = proto.indications;
@@ -4597,6 +4606,11 @@
         showToast("Protocolo cargado: " + proto.title);
       });
     });
+  }
+
+  /* v1.10 · Marca en dorado el protocolo cargado (solo presentación) */
+  function markActiveProto(pid) {
+    qAll("#proto-list .tile").forEach(function (t) { t.classList.toggle("active", t.getAttribute("data-proto") === pid); });
   }
 
   function buildRxText(items, safety) {
@@ -5892,6 +5906,19 @@
     /* 61: v1.9 · candado de K+ en 3.5 mEq/L (ADA/EASD/JBDS 2024; DECISIONES-MEDICO filas 36 y 37) (ES5) */
     var c61a = calcCadEhhPure(70, 500, 130, 3.4, 7.15, 10), c61b = calcCadEhhPure(70, 500, 130, 3.5, 7.15, 10);
     check("61. v1.9: CAD con K+ 3.4 bloquea insulina y con K+ 3.5 la libera (candado ADA/EASD/JBDS 2024)", c61a.kLock === true && c61b.kLock === false && c61b.kPlan.indexOf("3.5–5.2") !== -1, "3.4: " + c61a.kLock + " · 3.5: " + c61b.kLock);
+
+    /* 62: v1.10 · protocolos en 2 columnas y marca del protocolo cargado (solo presentación) (ES5) */
+    var pl62 = $("proto-list"), t62 = qAll("#proto-list .tile"), prev62 = [], ok62 = false, d62 = "";
+    try {
+      t62.forEach(function (t) { prev62.push(t.classList.contains("active")); });
+      var id62 = t62.length ? t62[1].getAttribute("data-proto") : "";
+      markActiveProto(id62);
+      var act62 = qAll("#proto-list .tile.active");
+      ok62 = !!pl62 && getComputedStyle(pl62).display === "grid" && t62.length === URG_PROTOCOLS.length && act62.length === 1 && act62[0].getAttribute("data-proto") === id62;
+      d62 = "display " + (pl62 ? getComputedStyle(pl62).display : "sin lista") + " · tarjetas " + t62.length + " · activas " + act62.length;
+    } catch (e62) { d62 = String(e62 && e62.message || e62); }
+    t62.forEach(function (t, i) { t.classList.toggle("active", !!prev62[i]); });
+    check("62. v1.10: protocolos de Recetas en 2 columnas y protocolo cargado marcado en dorado (solo presentación)", ok62, d62);
 
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
