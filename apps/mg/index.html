@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.6.7 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.6.8 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -658,7 +658,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.6.7</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.6.8</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1677,7 +1677,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.6.7</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.6.8</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1746,7 +1746,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.7</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.8</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1786,8 +1786,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (102 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (102)</button>
+        <h4>Autodiagnóstico determinístico (103 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (103)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1946,7 +1946,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.7", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.8", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -3070,7 +3070,7 @@
         const cc = htaCat(ctx), cl = cc.cl, dr = htaDrugs(ctx), clases = htaClases(ctx), nCl = Object.keys(clases).length;
         const frag = htaFragil(ctx), tfg = htaNum(ctx.tfg), k = htaNum(ctx.k), caida = htaCaida(ctx);
         if (!cl) return R("sin_datos", [], "Capture la TA de consultorio, las tomas de casa o el MAPA.");
-        if (ctx.embarazo) return R("embarazo", [], "Embarazo: no se inician IECA, ARA2 ni espironolactona. Referir a ginecoobstetricia: labetalol de primera línea; nifedipino de liberación prolongada como alternativa; amlodipino no (AHA/ACC 2025; criterio del médico). Dosis y esquema por ginecoobstetricia: POR PRECISAR en MG.");
+        if (ctx.embarazo) return R("embarazo", [], "Embarazo: no se inician IECA, ARA2 ni espironolactona. Referir a ginecoobstetricia: labetalol de primera línea; nifedipino de liberación prolongada como alternativa; amlodipino no (AHA/ACC 2025). Dosis (ACOG Practice Bulletin 203, 2019): labetalol 100–200 mg c/12 h, máx. 2,400 mg/día; nifedipino LP 30–60 mg c/24 h, máx. 120 mg/día, sin partir ni masticar la tableta. Labetalol: no usar en asma, bradicardia, bloqueo AV de 2.º o 3.er grado ni insuficiencia cardiaca descompensada. Control conjunto con ginecoobstetricia (GPC mexicana de preeclampsia: año y versión POR PRECISAR).");
         if (dr.enalapril !== undefined && dr.losartan !== undefined) return R("quitar_duplicado", [], "IECA + ARA2 juntos no se combinan (AHA/ACC 2025 §5.2.8): suspender uno.");
         if ((k !== null && k > 5.5 && (clases.ra || clases.arm)) || (caida !== null && caida > 30 && clases.ra)) return R("bloqueo", [], "No intensificar IECA, ARA2 ni espironolactona: resolver primero el K > 5.5 o la caída de TFG > 30 % (ver alertas).");
         const fuera = cl.cat !== "normal" && cl.cat !== "elevada", prefijo = frag ? "Individualizar con el paciente (frágil o ≥ 85 años). " : "";
@@ -3126,7 +3126,7 @@
         const dr = htaDrugs(ctx), has = (k) => dr[k] !== undefined, ra = has("enalapril") || has("losartan"), arm = has("espironolactona"), tz = has("clortalidona") || has("hidroclorotiazida");
         const k = htaNum(ctx.k), tfg = htaNum(ctx.tfg), caida = htaCaida(ctx), cc = htaCat(ctx), cl = cc.cl;
         if (ctx.embarazo && (ra || arm)) add("danger", "⛔ Embarazo con IECA, ARA2 o espironolactona: contraindicados. Suspender y referir a ginecoobstetricia.");
-        else if (ctx.embarazo) add("warn", "⚠️ Embarazo con HTA: no iniciar IECA, ARA2 ni espironolactona; referir a ginecoobstetricia: labetalol de primera línea; nifedipino de liberación prolongada como alternativa; amlodipino no (AHA/ACC 2025; criterio del médico). Dosis y esquema por ginecoobstetricia: POR PRECISAR en MG.");
+        else if (ctx.embarazo) add("warn", "⚠️ Embarazo con HTA: no iniciar IECA, ARA2 ni espironolactona; referir a ginecoobstetricia: labetalol de primera línea; nifedipino de liberación prolongada como alternativa; amlodipino no (AHA/ACC 2025). Dosis (ACOG Practice Bulletin 203, 2019): labetalol 100–200 mg c/12 h, máx. 2,400 mg/día; nifedipino LP 30–60 mg c/24 h, máx. 120 mg/día, sin partir ni masticar la tableta. Labetalol: no usar en asma, bradicardia, bloqueo AV de 2.º o 3.er grado ni insuficiencia cardiaca descompensada. Control conjunto con ginecoobstetricia (GPC mexicana de preeclampsia: año y versión POR PRECISAR).");
         if (has("enalapril") && has("losartan")) add("danger", "⛔ IECA + ARA2 juntos: no se combinan (AHA/ACC 2025 §5.2.8). Suspender uno.");
         if (k !== null && k > 5.5 && (ra || arm)) add("danger", "⛔ K " + k + " mEq/L con IECA, ARA2 o espironolactona: reducir o suspender y repetir K. El corte de 5.5 está POR PRECISAR (AHA/ACC 2025 solo dice «hiperkalemia»).");
         else if (k !== null && k > 5.0 && k <= 5.5 && (ra || arm)) add("warn", "⚠️ K " + k + " mEq/L con IECA, ARA2 o espironolactona: vigilar y repetir K; no subir la dosis.");
@@ -3272,6 +3272,8 @@
         omeprazol: { gen: "Omeprazol", pres: "cápsulas de 20 mg", mg: 20, uni: "cápsula", via: "oral", max: 80 },
         losartan: { gen: "Losartán", pres: "tabletas de 50 mg", mg: 50, pm: [50, 100], uni: "tableta", via: "oral", max: 100, pregAvoid: true, ara: true, kUp: true },
         amlodipino: { gen: "Amlodipino", pres: "tabletas de 5 mg", mg: 5, pm: [5, 10], uni: "tableta", via: "oral", max: 10, media: true },
+        labetalol: { gen: "Labetalol", pres: "tabletas de 100 mg", mg: 100, pm: [100, 200], uni: "tableta", via: "oral", max: 2400 },
+        nifedipino_lp: { gen: "Nifedipino de liberación prolongada", pres: "tabletas de liberación prolongada de 30 mg", mg: 30, pm: [30, 60], uni: "tableta", via: "oral", max: 120 },
         enalapril: { gen: "Enalapril", pres: "tabletas de 10 mg", mg: 10, pm: [5, 10, 20], uni: "tableta", via: "oral", max: 40, pregAvoid: true, ieca: true, kUp: true, media: true },
         clortalidona: { gen: "Clortalidona", pres: "tabletas de 25 mg", mg: 25, uni: "tableta", via: "oral", max: 25, pregAvoid: true, tiaz: true, media: true, tfgAviso: { tfg: 30, max: 0, txt: "TFG < 30: menor eficacia de la tiazida; valorar diurético de asa (GPC IMSS-076-21)" } },
         hidroclorotiazida: { gen: "Hidroclorotiazida", pres: "tabletas de 25 mg", mg: 25, pm: [12.5, 25], uni: "tableta", via: "oral", max: 50, pregAvoid: true, tiaz: true, media: true, tfgAviso: { tfg: 30, max: 0, txt: "TFG < 30: pierde eficacia; valorar diurético de asa (GPC IMSS-076-21)" } },
@@ -3408,8 +3410,8 @@
           return { title: "Celulitis / Piel", diag: "Celulitis no complicada", guide, items, indic: "Delimitación con marcador del borde eritematoso, elevación de extremidad y higiene suave.\nAcudir a Urgencias si: el enrojecimiento avanza rápido, ampollas, dolor desproporcionado, fiebre o escalofríos." };
         }
         if (proto === "hta") {
-          const items = c.embarazo ? [] : [it("losartan", 1, 24, 30)];
-          const guide = "PROTOCOLO: HIPERTENSIÓN ARTERIAL AMBULATORIA\n• Meta general: < 130/80 mmHg (individualizar en adulto mayor frágil).\n• Primera línea: ARA-II/IECA (NO en embarazo), calcioantagonista dihidropiridínico (Amlodipino) o tiazida.\n• Registrar bitácora AMPA (mañana y noche por 7 días)." + (c.embarazo ? "\n• ⛔ Embarazo: no se precarga fármaco. Referir a ginecoobstetricia: labetalol de primera línea; nifedipino de liberación prolongada como alternativa; amlodipino no (AHA/ACC 2025; criterio del médico). Dosis y esquema por ginecoobstetricia: POR PRECISAR en MG." : "");
+          const items = c.embarazo ? [it("labetalol", 1, 12, 30, "primera línea en embarazo; verificar que no haya asma, bradicardia ni bloqueo AV; ajustar con ginecoobstetricia hasta 200 mg c/12 h")] : [it("losartan", 1, 24, 30)];
+          const guide = "PROTOCOLO: HIPERTENSIÓN ARTERIAL AMBULATORIA\n• Meta general: < 130/80 mmHg (individualizar en adulto mayor frágil).\n• Primera línea: ARA-II/IECA (NO en embarazo), calcioantagonista dihidropiridínico (Amlodipino) o tiazida.\n• Registrar bitácora AMPA (mañana y noche por 7 días)." + (c.embarazo ? "\n• ⛔ Embarazo: se precarga labetalol 100 mg c/12 h. Referir a ginecoobstetricia: labetalol de primera línea; nifedipino de liberación prolongada como alternativa; amlodipino no (AHA/ACC 2025). Dosis (ACOG Practice Bulletin 203, 2019): labetalol 100–200 mg c/12 h, máx. 2,400 mg/día; nifedipino LP 30–60 mg c/24 h, máx. 120 mg/día, sin partir ni masticar la tableta. Labetalol: no usar en asma, bradicardia, bloqueo AV de 2.º o 3.er grado ni insuficiencia cardiaca descompensada. Control conjunto con ginecoobstetricia (GPC mexicana de preeclampsia: año y versión POR PRECISAR)." : "");
           return { title: "Hipertensión Arterial", diag: "Hipertensión arterial sistémica", guide, items, indic: "Dieta baja en sodio (<2 g/día), ejercicio aeróbico 150 min/sem, bitácora de presión arterial y cita de control en 2–4 semanas.\nAcudir a Urgencias si: PA ≥180/120 mmHg acompañada de dolor de pecho, falta de aire, dolor de cabeza intenso o debilidad súbita." };
         }
         if (proto === "htaseg") {
@@ -3419,9 +3421,10 @@
           if (c.embarazo) {
             const quita = plan.filter((p) => MG_DRUGS[p.key] && (MG_DRUGS[p.key].ieca || MG_DRUGS[p.key].ara || p.key === "espironolactona" || p.key === "amlodipino"));
             plan = plan.filter((p) => quita.indexOf(p) < 0);
-            guide += "• ⛔ Embarazo: IECA, ARA2 y espironolactona están contraindicados y el amlodipino no se usa" + (quita.length ? "; se quitaron del esquema" : "") + ". Referir a ginecoobstetricia: labetalol de primera línea; nifedipino de liberación prolongada como alternativa; amlodipino no (AHA/ACC 2025; criterio del médico). Dosis y esquema por ginecoobstetricia: POR PRECISAR en MG.\n";
+            guide += "• ⛔ Embarazo: IECA, ARA2 y espironolactona están contraindicados y el amlodipino no se usa" + (quita.length ? "; se quitaron del esquema" : "") + ". Referir a ginecoobstetricia: labetalol de primera línea; nifedipino de liberación prolongada como alternativa; amlodipino no (AHA/ACC 2025). Dosis (ACOG Practice Bulletin 203, 2019): labetalol 100–200 mg c/12 h, máx. 2,400 mg/día; nifedipino LP 30–60 mg c/24 h, máx. 120 mg/día, sin partir ni masticar la tableta. Labetalol: no usar en asma, bradicardia, bloqueo AV de 2.º o 3.er grado ni insuficiencia cardiaca descompensada. Control conjunto con ginecoobstetricia (GPC mexicana de preeclampsia: año y versión POR PRECISAR).\n";
           }
           const items = plan.map((p) => htaRxItem(p.key, p.mgDia));
+          if (c.embarazo && !items.length) items.push({ key: "labetalol", cant: 1, freq: 12, dias: 30, nota: "primera línea en embarazo; verificar que no haya asma, bradicardia ni bloqueo AV; ajustar con ginecoobstetricia hasta 200 mg c/12 h" });
           if (!items.length) guide += "• Sin esquema: elija uno en «Esquema» o use «Llevar a Recetas» desde el panel de Hipertensión.\n";
           items.forEach((x) => { const dd = MG_DRUGS[x.key]; guide += "• " + dd.gen + ": " + htaMgDia(x) + " mg/día (máximo " + dd.max + " mg/día).\n"; });
           if (items.some((x) => x.key === "enalapril")) guide += "• Enalapril: 2.5 mg/día si TFG ≤ 30, con diurético o frágil; no combinar con ARA2; avisar si hay tos persistente o hinchazón de labios o cara.\n";
@@ -5839,7 +5842,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 102 Pruebas Determinísticas Reales
+      // 103 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -5863,11 +5866,18 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           ["Receta bloquea nitrofurantoína TFG < 30", () => validateReceta([{ key: "nitrofurantoina", cant: 1, freq: 12, dias: 5 }], { tfg: 25 }).some((w) => w.includes("RENAL"))],
           ["Receta detecta exceso paracetamol hepático", () => validateReceta([{ key: "paracetamol", cant: 2, freq: 8, dias: 3 }], { hepato: true }).some((w) => w.includes("excede"))],
           ["Receta detecta duplicidad de AINEs", () => validateReceta([{ key: "ibuprofeno", cant: 1, freq: 8, dias: 3 }, { key: "naproxeno", cant: 1, freq: 12, dias: 3 }], { tfg: 90 }).some((w) => w.includes("Duplicidad"))],
+          ["v1.6.8 Embarazo (ACOG PB 203): labetalol 100 mg c/12 h = 200 mg/día sin alerta; tope 2,400 mg/día; nifedipino LP tope 120 mg/día sin partir; guía con dosis", () => {
+            const h = buildProtocolData("hta", { edad: 30, peso: 70, tfg: 100, redflags: 0, embarazo: true }), x = h.items[0];
+            const ok = validateReceta([x], { embarazo: true, edad: 30 }), alto = validateReceta([{ key: "labetalol", cant: 5, freq: 8, dias: 30, mgTab: 200 }], { edad: 30 }), nif = validateReceta([{ key: "nifedipino_lp", cant: 1, freq: 8, dias: 30, mgTab: 60 }], { edad: 30 });
+            return x.key === "labetalol" && x.cant === 1 && x.freq === 12 && formatRxItem(x).dailyMg === 200 && ok.length === 0 &&
+              alto.some((w) => w.includes("Labetalol") && w.includes("2400")) && nif.some((w) => w.includes("120")) && !MG_DRUGS.nifedipino_lp.media &&
+              /100–200 mg c\/12 h, máx\. 2,400 mg\/día/.test(h.guide) && /30–60 mg c\/24 h, máx\. 120 mg\/día/.test(h.guide);
+          }],
           ["v1.6.7 HTA en embarazo: sin amlodipino ni IECA/ARA2 en «Hipertensión» y «Seguimiento»; guía con labetalol primero y nifedipino LP; sin embarazo sigue losartán", () => {
             const base = { edad: 30, peso: 70, tfg: 100, redflags: 0 }, h = buildProtocolData("hta", Object.assign({ embarazo: true }, base)), n = buildProtocolData("hta", base);
             const z = buildProtocolData("htaseg", Object.assign({ embarazo: true, htaEsq: "losa_amlo" }, base));
-            return h.items.length === 0 && /labetalol de primera línea; nifedipino de liberación prolongada/.test(h.guide) && !h.items.some((x) => x.key === "amlodipino") &&
-              z.items.length === 0 && /amlodipino no/.test(z.guide) && n.items.length === 1 && n.items[0].key === "losartan";
+            return h.items.length === 1 && h.items[0].key === "labetalol" && /labetalol de primera línea; nifedipino de liberación prolongada/.test(h.guide) && !h.items.some((x) => x.key === "amlodipino") &&
+              z.items.length === 1 && z.items[0].key === "labetalol" && /amlodipino no/.test(z.guide) && n.items.length === 1 && n.items[0].key === "losartan";
           }],
           ["v1.6.6 PA: 135/85 = «HTA Etapa 1 (AHA/ACC 2025)», 150/95 = «Etapa 2» y ninguna dice «Grado»", () => {
             const pas = $("hta-pas"), pad = $("hta-pad"), v0 = [pas.value, pad.value], leer = (a, b) => { pas.value = a; pad.value = b; calcHta(); return $("hta-badge").textContent; };
@@ -6666,7 +6676,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             const ctx = { pas: 148, pad: 92, tomas: htaParseTomas("141/88\n140/88"), fuente: "ampa", tfg: 72, k: 4.6, farm: { losa: 50 } }, nota = htaNota(htaEvaluar(ctx), ctx);
             return e.length === 3 && e[2] === "htaseg" && !!$("calc-htaseg") && !!$("rx-extra-htaseg") && !!document.querySelector('#rx-proto-grid .tile[data-proto="htaseg"]') && /IMSS-076-21/.test($("htaseg-ref").textContent) &&
               /AHA\/ACC 2025 \(Jones DW, Hypertension 2025;82:e212\)/.test(r) && /ESC 2024/.test(r) && /GPC IMSS-076-21/.test(r) && /NOM-030-SSA2-2009/.test(r) && JUMP_ITEMS.some((x) => /Hipertensión \(seguimiento\)/.test(x.lbl)) &&
-              a.items.length === 2 && a.items[0].key === "losartan" && a.items[1].key === "amlodipino" && /Nunca|K, Na y creatinina/.test(a.guide) && z.items.length === 0 && /Embarazo/.test(z.guide) &&
+              a.items.length === 2 && a.items[0].key === "losartan" && a.items[1].key === "amlodipino" && /Nunca|K, Na y creatinina/.test(a.guide) && z.items.length === 1 && z.items[0].key === "labetalol" && /Embarazo/.test(z.guide) &&
               h.items.length === 1 && h.items[0].key === "losartan" && h.items[0].cant === 1 && h.items[0].freq === 24 && h.items[0].dias === 30 &&
               /Meta < 130\/80/.test(nota) && /AMPA 140\.5\/88/.test(nota) && /K 4\.6/.test(nota) && !/curp|nacimiento|nombre|paciente/i.test(nota);
           }]
