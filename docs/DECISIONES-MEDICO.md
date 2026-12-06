@@ -41,6 +41,8 @@
 | 29 | 5 dic 2026 | Recetario | Estatinas en ERC en el catálogo | «Apruebo las 6» → el catálogo adopta la regla renal de MG (fila 17) | Fase 1 | PLAN-MAESTRO d) F1-5 |
 | 30 | 5 dic 2026 | TyO | Grupo del tramadol | «Apruebo las 6» → Grupo II (LGS, reforma DOF 15 ene 2026), igual que las demás apps | Fase 1 | PLAN-MAESTRO d) F1-6 |
 | 31 | 5 dic 2026 | Urg | ¿Tramadol de Urg a Grupo II? | «Sí, Urg a Grupo II» → Grupo II con los requisitos del art. 226 fr. II (receta retenida, vigencia 30 días, máx. 2 presentaciones), igual que el Recetario | Urg v1.8 | Revisión de la Fase 1 |
+| 32 | 5 dic 2026 | MG | ¿«Grado» → «Etapa» en la calculadora de PA? | «Apruebo ambas» → «Etapa 1/2» (AHA/ACC 2025) | MG v1.6.6 | PLAN-MAESTRO d) F2-1 |
+| 33 | 5 dic 2026 | MG | HTA en el embarazo | «Apruebo ambas» → labetalol primero; nifedipino de liberación prolongada como alternativa; no amlodipino | MG v1.6.7 | PLAN-MAESTRO d) F2-2 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 
@@ -55,6 +57,5 @@
   - ORL: prednisona en hipoacusia súbita; Bell en menores de 16 años.
   - Oftalmo: acetazolamida, manitol, prednisona en ACG y antibiótico del Cuadro Básico.
   - Radio: premedicación IV pediátrica.
-  - MG: «Grado» → «Etapa»; amlodipino en embarazo.
   - ENARM: potasio 3.3 o 3.5 en CAD; AAS 81 o 150 mg; volumen del Plan B; edades CENSIA.
   - Zolpidem y tapentadol.
