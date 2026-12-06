@@ -56,6 +56,7 @@
 | 44 | 6 dic 2026 | ENARM | Volumen del Plan B de hidratación | «Sí, apruebo» → se enseña Vida Suero Oral 50–100 mL/kg en 4 horas, en tomas cada 30 minutos (NOM-031-SSA2-1999, numeral 7.2.6.2.1, modificado DOF 26 sep 2006); la OMS calcula 75 mL/kg. Ya no 100 mL/kg fijo. GPC de diarrea: SSA-156-08 (actualización GPC-SS-156-24, texto POR PRECISAR) | ENARM v1.2 | Auditoría 6 dic 2026 |
 | 45 | 6 dic 2026 | ENARM | Aspirina en enfermedad de Kawasaki | «Sí, apruebo» → AAS 80–100 mg/kg/día en 4 dosis hasta 48 h sin fiebre (GPC IMSS-395-10; la AHA 2024 acepta 30–50 mg/kg/día); después 3–5 mg/kg/día en una dosis por 6–8 semanas si no hay daño coronario. Tope en mg de la dosis baja: ninguna guía lo fija (en la práctica 81–100 mg/día), queda POR PRECISAR | ENARM v1.2 | Auditoría 6 dic 2026 |
 | 46 | 6 dic 2026 | ENARM | AAS para prevenir preeclampsia | «Sí, apruebo» → se enseña 150 mg/día por la noche desde la semana 12 (antes de la 16) hasta la 36, con ≥ 1 factor alto o ≥ 2 moderados (GPC-IMSS-028-22, 2022; igual que FIGO e ISSHP). Se mencionan IMSS-020-08 (2017: 100 mg/día antes de la semana 16) y ACOG/USPSTF (81 mg) | ENARM v1.2 | Auditoría 6 dic 2026 |
+| 47 | 6 dic 2026 | GyO | AAS para prevenir preeclampsia en la calculadora de riesgo | «Sí, alinea GyO» → igual que la fila 46: 150 mg/día por la noche desde la semana 12 (antes de la 16) hasta la 36 (GPC-IMSS-028-22). Ya no 100–150 mg. El catálogo de receta (tope 150 mg) no cambia | GyO v1.11 | Fila 46 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 

@@ -18,7 +18,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
 | mg | MG Assist | v1.6.10 | 105 | A (`APP_META`, `K()` / `KA()`) |
-| gyo | GyO Assist | v1.10 | 54 | A |
+| gyo | GyO Assist | v1.11 | 55 | A |
 | mi | MI Assist | v1.11 | 57 | A |
 | pedi | Pedi Assist | v1.12 | 60 | A |
 | cx | Cx Assist | v1.11 | 53 | A |

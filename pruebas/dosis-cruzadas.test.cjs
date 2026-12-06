@@ -125,6 +125,13 @@ test("Oftalmo: acetazolamida (fila 42) y manitol 20 % (fila 43)", () => {
   assert.match(o, /if \(ctx\.hic\) w\.push\("⛔ NEURO/, "bloqueo con sangrado intracraneal");
 });
 
+test("AAS en preeclampsia: 150 mg por la noche, semana 12 a 36, igual en GyO y ENARM (filas 46 y 47)", () => {
+  const g = leer("apps/gyo/index.html"), e = leer("apps/enarm/data/gyo-alto-rendimiento.json");
+  assert.match(g, /Ácido acetilsalicílico \(AAS\) 150 mg VO por la noche<\/strong> desde la semana 12 \(antes de la 16\) hasta la semana 36/, "GyO");
+  assert.doesNotMatch(g, /AAS\) 100–150 mg/, "GyO sin 100–150");
+  assert.match(e, /"Ácido acetilsalicílico 150 mg por la noche, desde la semana 12 \(antes de la 16\) hasta la 36"/, "ENARM");
+});
+
 test("CAD: la insulina se bloquea con K < 3.5 mEq/L en MI, Urg y ENARM (filas 36 y 37)", () => {
   assert.match(leer("apps/mi/index.html"), /const blockIns = Number\.isFinite\(k\) && k < 3\.5;/, "MI");
   assert.match(leer("apps/urg/index.html"), /var kLock = k < 3\.5;/, "Urg");
