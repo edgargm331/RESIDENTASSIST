@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       ORL Assist v1.8 · Tema "Base44" (Núcleo Resident Assist)
+       ORL Assist v1.9 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -616,7 +616,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · ORL</span>
-        <h1>ORL Assist <span class="spec-pill">ORL · v1.8</span></h1>
+        <h1>ORL Assist <span class="spec-pill">ORL · v1.9</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1006,6 +1006,7 @@
             <div class="checks">
               <label class="check-pill"><input type="checkbox" id="rx-bell-72" checked /> Inicio &le; 72 h</label>
               <label class="check-pill"><input type="checkbox" id="rx-bell-antiv" /> Agregar antiviral (con esteroide, inicio &le; 72 h)</label>
+              <label class="check-pill"><input type="checkbox" id="rx-bell-ped" /> Menor de 16 años: se decidió con los padres dar esteroide</label>
               <label class="check-pill danger-pill"><input type="checkbox" id="rx-bell-roja" /> Frente respetada, déficit neurológico, vesículas, otorrea o trauma (no es Bell típica)</label>
             </div>
           </div>
@@ -1275,7 +1276,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>ORL Assist v1.8</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>ORL Assist v1.9</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1342,7 +1343,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.8</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.9</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1382,8 +1383,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (74 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
+        <h4>Autodiagnóstico determinístico (75 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (75)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1490,7 +1491,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → ORL ASSIST)
       ======================================================= */
-      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.8", prefix: "ra_v1_" };
+      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.9", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2000,6 +2001,8 @@
       // AAO-HNSF 2019: prednisona 1 mg/kg/día, máx. 60 mg/día (en tabletas de 5 mg)
       // v1.8 · Reducción tras 10 días a dosis plena: bajar 10 mg cada 2 días hasta suspender (DECISIONES-MEDICO fila 40; AAO-HNSF 2019).
       function hsnReduccion(dosis) { const out = []; if (!Number.isFinite(dosis)) return out; for (let m = dosis - 10; m > 0; m -= 10) out.push(m); return out; }
+      // v1.9 · Bell < 16 años si se decide tratar: prednisona 1 mg/kg/día, máx. 50 mg (BellPIC, Neurology 2022; DECISIONES-MEDICO fila 41). Múltiplos de 5 mg.
+      function bellPedDosis(peso) { if (!Number.isFinite(peso) || peso <= 0) return null; return Math.min(50, Math.max(5, Math.round(peso / 5) * 5)); }
       function hsnDosis(peso) {
         if (!Number.isFinite(peso) || peso <= 0) return null;
         return Math.min(60, Math.max(5, Math.round(peso / 5) * 5));
@@ -2018,7 +2021,7 @@
           oeaExt: $("rx-oea-ext").checked,
           farPos: $("rx-far-pos").checked,
           rsa1: $("rx-rsa-c1").checked, rsa2: $("rx-rsa-c2").checked, rsa3: $("rx-rsa-c3").checked,
-          bell72: $("rx-bell-72").checked, bellAntiv: $("rx-bell-antiv").checked, bellRoja: $("rx-bell-roja").checked,
+          bell72: $("rx-bell-72").checked, bellAntiv: $("rx-bell-antiv").checked, bellPed: $("rx-bell-ped").checked, bellRoja: $("rx-bell-roja").checked,
           hsnNs: $("rx-hsn-ns").checked, hsnRoja: $("rx-hsn-roja").checked
         };
       }
@@ -2162,7 +2165,13 @@
           let g = "PROTOCOLO: PARÁLISIS DE BELL\n";
           g += "• Diagnóstico de exclusión: debilidad facial unilateral aguda que afecta también la frente. Califica con House-Brackmann.\n";
           if (isPed && c.edad < 16) {
-            g += "• Menor de 16 años: la evidencia del esteroide es insuficiente en la guía; decisión individual con pediatría u ORL (dosis POR PRECISAR). Protección ocular y seguimiento.\n";
+            g += "• Menor de 16 años: decisión individual con los padres (AAO-HNSF 2013); el único ensayo pediátrico grande (BellPIC, Neurology 2022) no fue concluyente. Protección ocular y seguimiento.\n";
+            if (c.bellPed && c.bell72) {
+              const pd = bellPedDosis(c.peso);
+              if (pd === null) return stop("⛔ Captura el peso (kg): en menores de 16 años la prednisona es 1 mg/kg/día (máx. 50 mg).");
+              g += "• Se decidió tratar (primeras 72 h): prednisona 1 mg/kg/día VO en una toma = " + pd + " mg/día por 10 días (máx. 50 mg/día), sin reducción gradual, por la mañana con alimentos (dosis del ensayo BellPIC). Prednisolona en solución: disponibilidad en México POR PRECISAR.\n";
+              d.items.push(it("prednisona", pd / 5, 24, 10, pd + " mg en una toma por la mañana, con alimentos"));
+            } else if (c.bellPed) g += "• Pasadas las 72 h no se indica esteroide en el menor.\n";
           } else if (c.bell72) {
             g += "• Esteroide oral dentro de las primeras 72 h: prednisona 50 mg VO c/24 h por 10 días (máx. 60 mg/día), sin reducción gradual, por la mañana con alimentos. Sin ajuste renal. Vigilar glucosa en diabetes y valorar riesgo GI.\n";
             d.items.push(it("prednisona", 10, 24, 10, "50 mg en una toma por la mañana, con alimentos"));
@@ -2347,7 +2356,7 @@
       document.querySelectorAll("#rx-proto-grid .tile").forEach((t) => t.addEventListener("click", () => selectProtocol(t.dataset.proto)));
       ["rx-peso", "rx-edad", "rx-tfg", "rx-alergia", "rx-embarazo", "rx-gastritis", "rx-hepato",
         "rx-oma-grave", "rx-oma-otorrea", "rx-oma-bilat", "rx-oma-abx", "rx-oea-ext", "rx-far-pos", "rx-rsa-c1", "rx-rsa-c2", "rx-rsa-c3",
-        "rx-bell-72", "rx-bell-antiv", "rx-bell-roja", "rx-hsn-ns", "rx-hsn-roja"].forEach((id) => {
+        "rx-bell-72", "rx-bell-antiv", "rx-bell-ped", "rx-bell-roja", "rx-hsn-ns", "rx-hsn-roja"].forEach((id) => {
         $(id).addEventListener("input", renderProtocol); $(id).addEventListener("change", renderProtocol);
       });
       $("btn-rx-pull-renal").addEventListener("click", () => {
@@ -3399,7 +3408,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 74 Pruebas Determinísticas Reales
+      // 75 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["v1.7 Guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, ⛔ en rojo, POR PRECISAR resaltado, Máx./Pediátrico/Renal separados; el texto original para Copiar y Nota no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-output")],
@@ -3445,6 +3454,11 @@
             const pr = d.items.find((i) => i.key === "prednisona"), va = d.items.find((i) => i.key === "valaciclovir");
             const w = validateReceta(d.items, { tfg: 40, peso: 80 });
             return !!pr && !!va && pr.cant * 5 === 50 && pr.dias === 10 && va.cant * 500 === 1000 && va.freq === 8 && w.some((x) => x.indexOf("AJUSTE RENAL") !== -1) && !w.some((x) => x.indexOf("⛔") === 0);
+          }],
+          ["v1.9 Bell < 16 años (fila 41): sin casilla no se receta; con casilla y ≤ 72 h 1 mg/kg máx. 50 × 10 d; sin peso bloquea; fuera de 72 h no se receta", () => {
+            const n = buildProtocolData("bell", { edad: 10, peso: 30, bell72: true }), t = buildProtocolData("bell", { edad: 10, peso: 32, bell72: true, bellPed: true }), g = buildProtocolData("bell", { edad: 15, peso: 70, bell72: true, bellPed: true });
+            const sp = buildProtocolData("bell", { edad: 10, bell72: true, bellPed: true }), late = buildProtocolData("bell", { edad: 10, peso: 30, bellPed: true });
+            return !n.items.some((x) => x.key === "prednisona") && t.items[0].key === "prednisona" && t.items[0].cant * 5 === 30 && t.items[0].dias === 10 && g.items[0].cant * 5 === 50 && sp.blocked === true && !late.items.some((x) => x.key === "prednisona") && bellPedDosis(8) === 10 && /BellPIC/.test(t.guide);
           }],
           ["Bell: datos de no ser Bell típica bloquean el esteroide", () => { const d = buildProtocolData("bell", { edad: 40, peso: 70, bell72: true, bellRoja: true }); return d.blocked === true && d.items.length === 0; }],
           ["Hipoacusia súbita: sin tipo confirmado o con datos centrales se bloquea; confirmada = prednisona ≤ 60 mg", () => {
