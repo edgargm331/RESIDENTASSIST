@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Oftalmo Assist v1.7 · Tema "Base44" (Núcleo Resident Assist)
+       Oftalmo Assist v1.8 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -618,7 +618,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Oftalmología</span>
-        <h1>Oftalmo Assist <span class="spec-pill">v1.7</span></h1>
+        <h1>Oftalmo Assist <span class="spec-pill">v1.8</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1280,7 +1280,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Oftalmo Assist v1.7</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Oftalmo Assist v1.8</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1351,7 +1351,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.7</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.8</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1391,8 +1391,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="selftest-title">Autodiagnóstico determinístico (71 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (71)</button>
+        <h4 id="selftest-title">Autodiagnóstico determinístico (72 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (72)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1499,7 +1499,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → OFTALMO ASSIST)
       ======================================================= */
-      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.7", prefix: "ra_v1_" };
+      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.8", prefix: "ra_v1_" };
       const BRIDGE_SPECIALTY = "oftalmologia";
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
@@ -1998,7 +1998,7 @@
         paracetamol: { gen: "Paracetamol", pres: "tabletas de 500 mg", dosis: "500–1000 mg VO c/6–8 h si hay dolor", max: "4000 mg/día (2000 mg/día si hepatopatía o peso < 50 kg)", maxMg: 4000, ped: "10–15 mg/kg/dosis VO c/6–8 h (tope 500 mg/dosis en esta app); máx. 75 mg/kg/día", renal: "Sin ajuste relevante; con TFG < 10 espaciar a c/8 h (POR PRECISAR)", rx: true },
         proparacaina: { gen: "Proparacaína 0.5 %", pres: "solución oftálmica", dosis: "1 gota antes de irrigar; repetir si hay blefaroespasmo", max: "Solo en consulta; no se entrega para uso en casa (riesgo de daño corneal)", maxMg: null, ped: "Misma pauta en consulta (POR PRECISAR)", renal: "Sin ajuste (uso tópico)", rx: false },
         irrigacion: { gen: "Solución salina 0.9 % o Ringer lactato", pres: "bolsa de 1 L con equipo de venoclisis", dosis: "Irrigación continua hasta pH 7.0–7.4; volumen mínimo POR PRECISAR", max: "Sin tope: hasta alcanzar pH neutro", maxMg: null, ped: "Misma técnica; volumen POR PRECISAR", renal: "Sin ajuste", rx: false },
-        acetazolamida: { gen: "Acetazolamida", pres: "tabletas de 250 mg / ampolleta de 500 mg", dosis: "500 mg VO o IV una vez; después 250 mg VO c/6 h. El día 1 suma hasta 1,250 mg; tope 1,000 mg/24 h desde el día 2 (POR PRECISAR, decide el médico)", max: "1,250 mg el día 1; 1,000 mg/24 h desde el día 2 (POR PRECISAR)", maxMg: 1000, ped: "20–40 mg/kg/día c/6–8 h, tope 1 g/día (POR PRECISAR)", renal: "TFG 10–50 mL/min: c/12 h; TFG < 10: evitar (POR PRECISAR). Contraindicada con alergia a sulfonamidas, hepatopatía grave, hipopotasemia o acidosis hiperclorémica", rx: false },
+        acetazolamida: { gen: "Acetazolamida", pres: "tabletas de 250 mg (VO, vía principal) / frasco ámpula de 500 mg IV (disponibilidad en México por confirmar)", dosis: "500 mg VO (o IV) una vez; después 250 mg VO c/6 h. El día 1 suma hasta 1,250 mg; desde el día 2, tope 1,000 mg/24 h (ficha FDA 2026: más de 1 g/24 h no da mayor efecto)", max: "1,250 mg el día 1; 1,000 mg/24 h desde el día 2", maxMg: 1000, ped: "2.5 mg/kg 2–3 veces al día al inicio; luego 5–7 mg/kg 2–3 veces al día; máx. 750 mg/día. De 12 a 17 años: 250 mg 2–4 veces al día (BNFc 2024-25; texto original POR PRECISAR)", renal: "TFG 10–50 mL/min: c/12 h; TFG < 10: evitar (PDR; Aronoff). Contraindicada con alergia a sulfonamidas, hepatopatía grave, hipopotasemia o acidosis hiperclorémica", rx: false },
         timolol: { gen: "Timolol 0.5 %", pres: "solución oftálmica", dosis: "En crisis: 1 gota en el ojo afectado; medir PIO a los 30–60 min; puede repetirse una vez en 1 h; mantenimiento c/12 h", max: "2 gotas en la primera hora; en mantenimiento 2 gotas/día", maxMg: null, ped: "POR PRECISAR (en niños se usa 0.25 %)", renal: "Sin ajuste (uso tópico). Contraindicado con asma, EPOC grave, bradicardia o bloqueo AV", rx: false },
         brimonidina: { gen: "Brimonidina 0.2 %", pres: "solución oftálmica", dosis: "1 gota en el ojo afectado c/8 h", max: "3 gotas/día", maxMg: null, ped: "Contraindicada en menores de 2 años; desde 2 años POR PRECISAR", renal: "Precaución en insuficiencia renal (ficha del producto)", rx: false, minEdad: 2 },
         pilocarpina: { gen: "Pilocarpina 1–2 %", pres: "solución oftálmica", dosis: "1 gota c/15 min × 2 cuando la PIO sea < 40 mmHg. No usar si el mecanismo no es bloqueo pupilar (StatPearls, EyeWiki)", max: "2 gotas en la fase inicial; no usar concentraciones > 4 %", maxMg: null, ped: "POR PRECISAR", renal: "Sin ajuste (uso tópico)", rx: false },
@@ -2138,8 +2138,8 @@
           if (ctx.hipok) w.push("⛔ ELECTROLITOS: acetazolamida contraindicada con hipopotasemia.");
           if (ctx.acidosis) w.push("⛔ ÁCIDO-BASE: acetazolamida contraindicada con acidosis hiperclorémica.");
           if (tfg < 10) w.push("⛔ RENAL: acetazolamida no recomendada con TFG < 10 mL/min.");
-          else if (tfg <= 50) w.push("⚠️ RENAL: con TFG de 10 a 50 mL/min espaciar la acetazolamida a c/12 h (POR PRECISAR).");
-          if (ctx.embarazo) w.push("⚠️ EMBARAZO: acetazolamida con cautela; valorar riesgo-beneficio (POR PRECISAR).");
+          else if (tfg <= 50) w.push("⚠️ RENAL: con TFG de 10 a 50 mL/min espaciar la acetazolamida a c/12 h (PDR; Aronoff).");
+          if (ctx.embarazo) w.push("⚠️ EMBARAZO: evitar la acetazolamida en el 1.er trimestre salvo beneficio claro (teratógena en animales; ficha FDA).");
         }
         if (has("timolol") && (ctx.asma || ctx.brady)) w.push("⛔ TIMOLOL contraindicado con asma, EPOC grave, bradicardia o bloqueo AV.");
         if (has("brimonidina") && edad < 2) w.push("⛔ EDAD: brimonidina contraindicada en menores de 2 años.");
@@ -3206,7 +3206,7 @@
       document.querySelectorAll("#quick-strip .quick-chip").forEach((c) => c.addEventListener("click", () => { const fn = QUICK_ACTIONS[c.dataset.qact]; if (fn) fn(); }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 71 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 72 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3330,7 +3330,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // Autodiagnóstico determinístico (71 pruebas reales)
+      // Autodiagnóstico determinístico (72 pruebas reales)
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["v1.7 Guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, ⛔ en rojo, POR PRECISAR resaltado, Máx./Pediátrico/Renal separados; el texto original para Copiar y Nota no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-output")],
@@ -3389,7 +3389,7 @@
             const x = new XMLHttpRequest(); x.open("GET", "./sw.js", false); x.send();
             return x.status === 200 && x.responseText.indexOf('const CACHE_NAME = "oftalmo-assist-v' + APP_META.version + '";') !== -1 && x.responseText.indexOf('k.startsWith("oftalmo-assist-")') !== -1 && x.responseText.indexOf('startsWith("mg-assist-")') === -1;
           }],
-          ["Versión 1.7 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.7" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.7") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.7") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
+          ["Versión 1.8 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.8" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.8") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.8") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
           ["Ficha: al cargar, el chip de paciente muestra las iniciales de la ficha activa", () => {
             const kf = KA("fichas"), ka = KA("active_ficha");
             const oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
@@ -3432,7 +3432,9 @@
           }],
           ["Vision IA: el aviso biométrico del segmento anterior se ve solo en ese modo", () => { const m = $("vision-mode"), w = $("vision-bio-warn"), v0 = m.value; m.value = "ant"; m.dispatchEvent(new Event("change")); const a = !w.classList.contains("hidden"); m.value = "fo"; m.dispatchEvent(new Event("change")); const b = w.classList.contains("hidden"); m.value = v0; m.dispatchEvent(new Event("change")); return a && b && w.textContent.indexOf("biométricos") !== -1; }],
           ["Manitol 20 %: 5 mL por g con el peso (70 kg: 70 g = 350 mL; 140 g = 700 mL), 30–45 min, ⛔ con IC, deshidratación o TFG < 30", () => manitolMl(70, 1).ml === 350 && manitolMl(70, 2).g === 140 && manitolMl(70, 2).ml === 700 && manitolMl(0, 1) === null && buildProtocolData("glaucoma", { peso: 70 }).guide.indexOf("350 mL") !== -1 && OFT_DRUGS.manitol.dosis.indexOf("30–45 min") !== -1 && OFT_DRUGS.manitol.dosis.indexOf("POR PRECISAR") !== -1 && validateDoses(["manitol"], { ic: true }).some((w) => w.indexOf("⛔") === 0) && validateDoses(["manitol"], { deshid: true }).some((w) => w.indexOf("⛔") === 0) && validateDoses(["manitol"], { tfg: 20 }).some((w) => w.indexOf("⛔") === 0) && validateDoses(["manitol"], { tfg: 90 }).length === 0],
-          ["Acetazolamida: día 1 hasta 1,250 mg y tope 1,000 mg/24 h; ⛔ con hepatopatía grave, hipopotasemia o acidosis; pediatría 20–40 mg/kg/día", () => OFT_DRUGS.acetazolamida.dosis.indexOf("1,250 mg") !== -1 && OFT_DRUGS.acetazolamida.dosis.indexOf("1,000 mg/24 h") !== -1 && OFT_DRUGS.acetazolamida.ped.indexOf("20–40 mg/kg/día") !== -1 && ["hepato", "hipok", "acidosis"].every((k) => { const c = {}; c[k] = true; return validateDoses(["acetazolamida"], c).some((w) => w.indexOf("⛔") === 0); })],
+          ["Acetazolamida: día 1 hasta 1,250 mg y tope 1,000 mg/24 h; ⛔ con hepatopatía grave, hipopotasemia o acidosis; pediatría máx. 750 mg/día", () => OFT_DRUGS.acetazolamida.dosis.indexOf("1,250 mg") !== -1 && OFT_DRUGS.acetazolamida.dosis.indexOf("1,000 mg/24 h") !== -1 && OFT_DRUGS.acetazolamida.ped.indexOf("máx. 750 mg/día") !== -1 && ["hepato", "hipok", "acidosis"].every((k) => { const c = {}; c[k] = true; return validateDoses(["acetazolamida"], c).some((w) => w.indexOf("⛔") === 0); })],
+          ["v1.8 Acetazolamida (fila 42): adulto y renal sin «POR PRECISAR» con cita; niños 2.5 → 5–7 mg/kg 2–3 veces al día (máx. 750; ya no 20–40 mg/kg); embarazo: evitar en el 1.er trimestre", () => { const d = OFT_DRUGS.acetazolamida, r = validateDoses(["acetazolamida"], { tfg: 30 }).join(" "), e = validateDoses(["acetazolamida"], { embarazo: true }).join(" ");
+            return d.dosis.indexOf("POR PRECISAR") === -1 && d.max.indexOf("POR PRECISAR") === -1 && /ficha FDA 2026/.test(d.dosis) && d.renal.indexOf("POR PRECISAR") === -1 && /Aronoff/.test(d.renal) && d.ped.indexOf("20–40") === -1 && d.ped.indexOf("2.5 mg/kg") !== -1 && d.ped.indexOf("5–7 mg/kg") !== -1 && d.maxMg === 1000 && /Aronoff/.test(r) && r.indexOf("POR PRECISAR") === -1 && /1\.er trimestre/.test(e) && e.indexOf("POR PRECISAR") === -1 && /vía principal/.test(d.pres); }],
           ["Timolol en crisis: PIO a los 30–60 min, una repetición en 1 h, mantenimiento c/12 h; ⛔ con bradicardia o bloqueo AV", () => OFT_DRUGS.timolol.dosis.indexOf("30–60 min") !== -1 && OFT_DRUGS.timolol.dosis.indexOf("una vez en 1 h") !== -1 && OFT_DRUGS.timolol.dosis.indexOf("c/12 h") !== -1 && validateDoses(["timolol"], { brady: true }).some((w) => w.indexOf("⛔") === 0) && validateDoses(["timolol"], {}).length === 0],
           ["v1.6 Arteritis (EULAR 2018, fila 35): prednisona 1 mg/kg/día con tope 60 mg (45 kg = 45; 60 kg = 60; 90 kg = 60); sin «POR PRECISAR» en el tope; duración y reducción siguen POR PRECISAR", () => prednisonaMg(45) === 45 && prednisonaMg(60) === 60 && prednisonaMg(90) === 60 && Number.isNaN(prednisonaMg(0)) && OFT_DRUGS.prednisona.maxMg === 60 && OFT_DRUGS.prednisona.max.indexOf("POR PRECISAR") === -1 && OFT_DRUGS.prednisona.dosis.indexOf("EULAR 2018") !== -1 && OFT_DRUGS.prednisona.dosis.indexOf("duración inicial POR PRECISAR") !== -1],
           ["Pilocarpina 1 gota c/15 min × 2 con PIO < 40 mmHg y máx. 4 %; ACG: prednisona 1 mg/kg (tope 60, EULAR 2018) y metilprednisolona × 3 días", () => OFT_DRUGS.pilocarpina.dosis.indexOf("c/15 min × 2") !== -1 && OFT_DRUGS.pilocarpina.dosis.indexOf("40 mmHg") !== -1 && OFT_DRUGS.pilocarpina.max.indexOf("4 %") !== -1 && prednisonaMg(70) === 60 && prednisonaMg(50) === 50 && OFT_DRUGS.prednisona.max.indexOf("EULAR 2018") !== -1 && OFT_DRUGS.prednisona.dosis.indexOf("reducción gradual según reumatología") !== -1 && OFT_DRUGS.metilpred.dosis.indexOf("× 3 días") !== -1],
