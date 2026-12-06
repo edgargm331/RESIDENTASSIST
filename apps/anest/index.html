@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>Anest Assist v1.8 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.9 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.8 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.9 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -314,6 +314,16 @@
     .nav-btn.active .ico { background: transparent; }
     body { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
     .toast { bottom: calc(98px + env(safe-area-inset-bottom, 0px)); }
+  
+    /* v1.9 · Protocolos en acordeón (solo presentación) */
+    .pv-hint { font-size: 12.5px; color: var(--muted); margin: 0 4px 10px; }
+    .pv-acc > summary { list-style: none; cursor: pointer; margin-bottom: 0; align-items: center; }
+    .pv-acc > summary::-webkit-details-marker { display: none; }
+    .pv-acc > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 4px 2px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform 0.2s; }
+    .pv-acc[open] > summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+    .pv-acc[open] { border-color: var(--gold-line); }
+    .pv-acc[open] > summary { margin-bottom: 12px; }
+    .pv-acc > summary > div { flex: 1; min-width: 0; }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -333,7 +343,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.8</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.9</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -458,7 +468,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (58 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (59 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -466,13 +476,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (58)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (59)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.8 · Anestesiología (México) · Caché <code>anest-assist-v1.8</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.9 · Anestesiología (México) · Caché <code>anest-assist-v1.9</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -640,10 +650,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.8",
+    version: "1.9",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.8",
+    cacheName: "anest-assist-v1.9",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1439,11 +1449,12 @@
     const gfr = calcCKDEPI2021(px.cr, px.edad, px.sexo);
 
     if (activeRxView === "prot") {
-      st.innerHTML = ANEST_PROTOCOLS.map((p) => `<div class="card"><div class="card-hd">
+      st.innerHTML = `<p class="pv-hint">Toca un protocolo para abrirlo o plegarlo.</p>` + ANEST_PROTOCOLS.map((p, i) => `<details class="card pv-acc"${i === 0 ? " open" : ""}><summary class="card-hd">
         <div><div class="card-title">${esc(p.titulo)}</div><div class="card-sub">${esc(p.guia)} · ${pCalc.tbw} kg (IBW ${pCalc.ibw} / LBW ${pCalc.lbw})</div></div>
-        <button class="btn sm" data-copy-prot="${p.id}">Copiar</button></div>
-        <ol class="step-list">${p.resumen(pCalc.tbw, pCalc.ibw, pCalc.lbw).map((s) => `<li>${s}</li>`).join("")}</ol></div>`).join("");
-      st.querySelectorAll("[data-copy-prot]").forEach((btn) => btn.addEventListener("click", () => {
+        <button class="btn sm" data-copy-prot="${p.id}">Copiar</button></summary>
+        <ol class="step-list">${p.resumen(pCalc.tbw, pCalc.ibw, pCalc.lbw).map((s) => `<li>${s}</li>`).join("")}</ol></details>`).join("");
+      st.querySelectorAll("[data-copy-prot]").forEach((btn) => btn.addEventListener("click", (ev) => {
+        ev.preventDefault(); ev.stopPropagation(); // Copiar no abre ni pliega el protocolo
         const pr = ANEST_PROTOCOLS.find((x) => x.id === btn.dataset.copyProt);
         if (!pr) return;
         const txt = `${pr.titulo}\n${pr.guia}\n` + pr.resumen(pCalc.tbw, pCalc.ibw, pCalc.lbw).map((s, i) => `${i+1}. ${s.replace(/<[^>]+>/g, "")}`).join("\n");
@@ -1887,7 +1898,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 58 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 59 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -1975,7 +1986,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.8//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.9//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2139,14 +2150,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (58 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (59 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.8'", ANEST_CFG.cacheName === "anest-assist-v1.8");
+    t("01. CACHE_NAME === 'anest-assist-v1.9'", ANEST_CFG.cacheName === "anest-assist-v1.9");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2239,7 +2250,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.8");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.9");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2433,6 +2444,18 @@
       const gold = getComputedStyle(document.body).getPropertyValue("--gold").trim();
       return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10 &&
         (gold === "#d6a540" || gold === "#b7862c");
+    })());
+
+    t("59. v1.9: protocolos de Rx/Prot en acordeón (8, solo el primero abierto; Copiar dentro del encabezado) sin cambiar pasos", (() => {
+      const prev = activeRxView, st = $("rx-stage");
+      if (!st) return false;
+      renderRxTab("prot");
+      const acc = st.querySelectorAll("details.pv-acc"), open = st.querySelectorAll("details.pv-acc[open]");
+      const ok = acc.length === ANEST_PROTOCOLS.length && open.length === 1 && open[0] === acc[0] &&
+        st.querySelectorAll("details.pv-acc > summary [data-copy-prot]").length === ANEST_PROTOCOLS.length &&
+        acc[0].querySelectorAll(".step-list li").length === ANEST_PROTOCOLS[0].resumen(70, 60, 50).length;
+      renderRxTab(prev);
+      return ok;
     })());
 
     return res;
