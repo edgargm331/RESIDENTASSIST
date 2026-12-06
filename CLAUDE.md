@@ -25,7 +25,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | psiq | Psiq Assist | v1.10 | 54 | B (`STORAGE_KEYS`, `LS`) |
 | urg | Urg Assist | v1.10 | 62 | C (`KEYS`, ES5) |
 | geri | Geri Assist | v1.8 | 53 | D (`KEYS`, `GERI.*`) |
-| orl | ORL Assist | v1.7 | 73 | A (derivada de MG) |
+| orl | ORL Assist | v1.9 | 75 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.7 | 71 | A (derivada de MG) |
 | radio | Radio Assist | v1.5 | 55 | A (derivada de MG) |
 | derma | Derma Assist | v1.2 | 78 | A (derivada de ORL) |
@@ -35,7 +35,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | study | Resident Study | v0.4 | 44 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + esquema v1.1 + 15 especialidades activas —8 troncales con ≥ 2 unidades y 7 Nivel 2— con 104 temas en borrador, `RACore` 1.1; sin IA) |
 | enarm | ENARM Assist | v1.1 | 50 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js` + validador `scripts/validate-enarm.mjs`; banco en borrador; sin IA) |
-| tyo | TyO Assist | v66 | 81 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
+| tyo | TyO Assist | v67 | 82 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
 - **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v33 está desplegado en Cloudflare (el médico lo confirmó el 3 dic 2026). **v34 en `main` de `tyoassist-v29` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare.** **v35 en `main` de `tyoassist-v29` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar.** Traspaso de la última sesión: `docs/TRASPASO.md`.

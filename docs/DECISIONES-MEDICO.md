@@ -49,6 +49,8 @@
 | 37 | 5 dic 2026 | MI, Urg | Candado de potasio para insulina en CAD | «Sí, MI y Urg» → el corte de la fila 36 (K < 3.5 mEq/L bloquea la insulina) también en MI y Urg; el tramo para agregar K a las soluciones pasa a 3.5–5.2 (límite superior de 5.2 sin cambio) | MI v1.10, Urg v1.9 | DOSIS-CANONICAS pendiente 14 |
 | 38 | 5 dic 2026 | Radio | Premedicación IV acelerada pediátrica (< 18 años) | «APROBADO TODO» → propuesta del auditor según la tabla pediátrica urgente del ACR Manual on Contrast Media 2024: hidrocortisona 2 mg/kg IV (máx. 200 mg) 5 h y 1 h antes + difenhidramina 1 mg/kg IV (máx. 50 mg) 1 h antes; sin metilprednisolona IV en < 18 años. Página exacta del ACR: POR PRECISAR | Radio v1.5 | PLAN-MAESTRO d) F2 |
 | 39 | 5 dic 2026 | UCI | SOFA-2 y claves de GPC | «Sí, apruebo» → calculadora SOFA-2 (Ranzani et al., JAMA 2025, tabla 2 y notas) junto al SOFA original de 1996, que sigue definiendo sepsis (Sepsis-3); GPC IMSS-084-08 (sepsis, 2009) e IMSS-818-17 (nutrición del paciente crítico, 2017). SDRA y sedación sin GPC IMSS encontrada (POR PRECISAR) | UCI v1.2 | PLAN-MAESTRO d) F2 |
+| 40 | 6 dic 2026 | ORL | Reducción de prednisona en hipoacusia súbita | «Sí, apruebo» → 1 mg/kg/día (máx. 60 mg) días 1–10; después bajar 10 mg cada 2 días hasta suspender (con 60 mg: 50, 40, 30, 20, 10; unos 20 días). AAO-HNSF 2019 (esquema de ejemplo); IMSS-416-10 usa 10–20 días (texto exacto POR PRECISAR) | ORL v1.8 | Auditoría 5 dic 2026 |
+| 41 | 6 dic 2026 | ORL | Parálisis de Bell en menores de 16 años | «Sí, apruebo» → decisión individual con los padres (AAO-HNSF 2013); si se decide tratar en las primeras 72 h: prednisona 1 mg/kg/día, máx. 50 mg, × 10 días, sin reducción (dosis del ensayo BellPIC, Neurology 2022, no concluyente). Prednisolona en solución en México: POR PRECISAR | ORL v1.9 | Auditoría 5 dic 2026 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 
@@ -60,7 +62,6 @@
   - Más pendientes en `docs/DOSIS-CANONICAS.md` → «Pendientes de unificar».
 - **Arrastrados:**
   - Cx: resto del índice de choque.
-  - ORL: prednisona en hipoacusia súbita; Bell en menores de 16 años.
   - Oftalmo: acetazolamida, manitol y antibiótico del Cuadro Básico (prednisona en ACG: fila 35).
   - ENARM: AAS 81 o 150 mg (potasio en CAD: filas 36 y 37); volumen del Plan B; edades CENSIA.
   - Zolpidem y tapentadol.

@@ -154,13 +154,13 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.16', 'mg-assist-v1.6.10', 'urg-assist-v1.10', 'geri-assist-v1.8', 'anest-assist-v1.9', 'tyo-assist-v66', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.16', 'mg-assist-v1.6.10', 'urg-assist-v1.10', 'geri-assist-v1.8', 'anest-assist-v1.9', 'tyo-assist-v67', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.16')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.16 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.7', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.7', /Oftalmo Assist/], ['radio', 'radio-assist-v1.5', /Radio Assist/], ['derma', 'derma-assist-v1.2', /Derma Assist/], ['uci', 'uci-assist-v1.2', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.9', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.7', /Oftalmo Assist/], ['radio', 'radio-assist-v1.5', /Radio Assist/], ['derma', 'derma-assist-v1.2', /Derma Assist/], ['uci', 'uci-assist-v1.2', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -298,7 +298,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['gyo', 'gyo-assist-v1.10', /GyO Assist/],
     ['mi', 'mi-assist-v1.11', /MI Assist/],
     ['pedi', 'pedi-assist-v1.12', /Pedi Assist/],
-    ['orl', 'orl-assist-v1.7', /ORL Assist/],
+    ['orl', 'orl-assist-v1.9', /ORL Assist/],
     ['oftalmo', 'oftalmo-assist-v1.7', /Oftalmo Assist/],
     ['radio', 'radio-assist-v1.5', /Radio Assist/],
     ['derma', 'derma-assist-v1.2', /Derma Assist/],

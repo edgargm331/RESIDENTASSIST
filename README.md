@@ -21,7 +21,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── anest/ Anest Assist v1.9 (59 pruebas, tema Base44)
     ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
     ├── geri/  Geri Assist v1.8  (53 pruebas)
-    ├── orl/   ORL Assist v1.7   (73 pruebas)
+    ├── orl/   ORL Assist v1.9   (75 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.7 (71 pruebas)
     ├── radio/ Radio Assist v1.5 (55 pruebas)
     ├── derma/ Derma Assist v1.2 (78 pruebas)
@@ -29,7 +29,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── receta/ Recetario v1.22     (100 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 403 genéricos, sin IA)
     ├── study/ Resident Study v0.4 (44 pruebas, motor de estudio offline SM-2, 15 especialidades activas con 104 temas en borrador)
     ├── enarm/ ENARM Assist v1.1 (50 pruebas, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
-    └── tyo/   TyO Assist v66    (81 pruebas)
+    └── tyo/   TyO Assist v67    (82 pruebas)
 ```
 
 TyO ya vive en `apps/tyo/` y el Hub abre su tarjeta ahí (`./apps/tyo/`); sus datos se migraron el 2 dic 2026. `tyoassistx.edgargm331.workers.dev` se conserva solo como respaldo propio del médico.

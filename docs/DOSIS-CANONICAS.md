@@ -23,6 +23,8 @@
 | Prednisona | Arteritis de células gigantes | 1 mg/kg/día VO en dosis única matutina | — | 60 mg (no 80 de ACR/VF 2021) | Sin ajuste | — | Vigilar glucosa y PA | EULAR 2018 (40–60 mg/día) | Fila 35 | Oftalmo v1.6 (`prednisonaMg`); duración y reducción POR PRECISAR |
 | Hidrocortisona IV | Premedicación acelerada por reacción previa a contraste, < 18 años | 2 mg/kg 5 h y 1 h antes | 200 mg | — | — | — | — | ACR Manual on Contrast Media 2024 (tabla pediátrica urgente) | Fila 38 | Radio v1.5 |
 | Difenhidramina IV | Premedicación acelerada, < 18 años | 1 mg/kg 1 h antes (la VO electiva usa 1.25 mg/kg) | 50 mg | — | — | — | — | ACR Manual on Contrast Media 2024 | Fila 38 | Radio v1.5 |
+| Prednisona | Hipoacusia súbita neurosensorial (adulto) | 1 mg/kg/día días 1–10; luego bajar 10 mg cada 2 días hasta suspender | 60 mg | 60 mg | Sin ajuste | — | — | AAO-HNSF 2019 (esquema de ejemplo); IMSS-416-10 | Fila 40 | ORL v1.8 (`hsnDosis`, `hsnReduccion`) |
+| Prednisona | Parálisis de Bell < 16 años (solo si se decide con los padres, ≤ 72 h) | 1 mg/kg/día × 10 días, sin reducción | 50 mg | 50 mg | Sin ajuste | — | — | BellPIC, Neurology 2022; AAO-HNSF 2013 | Fila 41 | ORL v1.9 (`bellPedDosis`) |
 | Adrenalina IM | Anafilaxia | 0.01 mg/kg (1 mg/mL) | 0.3 mg en < 12 años; 0.5 mg en adulto | — | — | Indicada | — | WAO 2020 | Fila 14 | Urg (`calcAnaPure`), Pedi v1.11 (`computeAnaIm`, hoja PALS), Derma, Study, ENARM |
 
 ## Pendientes de unificar (no se tocan sin decisión del médico)
