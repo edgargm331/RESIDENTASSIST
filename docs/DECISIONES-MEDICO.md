@@ -48,6 +48,7 @@
 | 36 | 5 dic 2026 | ENARM | Potasio mínimo para iniciar insulina en CAD | «Sí, apruebo» → K ≥ 3.5 mEq/L; con K < 3.5 se repone primero y se difiere la insulina (consenso ADA/EASD/JBDS 2024; ADA 2009 usaba 3.3). Límite superior para agregar K a las soluciones: POR PRECISAR | ENARM v1.1 | PLAN-MAESTRO d) F2-4 |
 | 37 | 5 dic 2026 | MI, Urg | Candado de potasio para insulina en CAD | «Sí, MI y Urg» → el corte de la fila 36 (K < 3.5 mEq/L bloquea la insulina) también en MI y Urg; el tramo para agregar K a las soluciones pasa a 3.5–5.2 (límite superior de 5.2 sin cambio) | MI v1.10, Urg v1.9 | DOSIS-CANONICAS pendiente 14 |
 | 38 | 5 dic 2026 | Radio | Premedicación IV acelerada pediátrica (< 18 años) | «APROBADO TODO» → propuesta del auditor según la tabla pediátrica urgente del ACR Manual on Contrast Media 2024: hidrocortisona 2 mg/kg IV (máx. 200 mg) 5 h y 1 h antes + difenhidramina 1 mg/kg IV (máx. 50 mg) 1 h antes; sin metilprednisolona IV en < 18 años. Página exacta del ACR: POR PRECISAR | Radio v1.5 | PLAN-MAESTRO d) F2 |
+| 39 | 5 dic 2026 | UCI | SOFA-2 y claves de GPC | «Sí, apruebo» → calculadora SOFA-2 (Ranzani et al., JAMA 2025, tabla 2 y notas) junto al SOFA original de 1996, que sigue definiendo sepsis (Sepsis-3); GPC IMSS-084-08 (sepsis, 2009) e IMSS-818-17 (nutrición del paciente crítico, 2017). SDRA y sedación sin GPC IMSS encontrada (POR PRECISAR) | UCI v1.2 | PLAN-MAESTRO d) F2 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 

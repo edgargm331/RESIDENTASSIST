@@ -174,7 +174,7 @@
   - Oftalmo v1.7–v1.8: acetazolamida y manitol.
   - ORL v1.8–v1.9: reducción de prednisona en hipoacusia súbita; Bell en menores de 16 años.
   - ✅ Radio v1.5: premedicación IV pediátrica según el ACR 2024 (fila 38).
-  - UCI v1.2: SOFA-2 y claves de GPC.
+  - ✅ UCI v1.2: SOFA-2 (JAMA 2025) junto al SOFA original; GPC IMSS-084-08 e IMSS-818-17 (fila 39).
   - ✅ ENARM v1.1: potasio ≥ 3.5 mEq/L para iniciar insulina en CAD (fila 36).
   - ENARM (siguiente versión): aspirina en Kawasaki y Plan B.
   - ✅ MI v1.10 y Urg v1.9: candado de potasio de 3.3 → 3.5 mEq/L (fila 37).
