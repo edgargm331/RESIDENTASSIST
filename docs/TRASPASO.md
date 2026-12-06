@@ -35,7 +35,7 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 - **Rediseño de Recetas (5 dic 2026, pedido del médico: «se ve muy tosca»; diseño aprobado el mismo día):** solo presentación, sin cambios de dosis, textos clínicos ni claves.
   - La guía de protocolo ya no es texto de máquina de escribir: pasos en tarjetas con número o viñeta dorada, etiqueta en negritas, ⛔/BLOQUEADO/DETENER en rojo, «POR PRECISAR» como píldora ámbar, fuente y guía en chips, y en las dosis «Máx. / Pediátrico / Renal» en renglones aparte. Ayudante común `herramientas/parches/_rx_pv.py` (RA_PV 1.0): lee el texto original, que se queda oculto en el DOM, así que «Copiar guía» y «Enviar a Nota» copian lo mismo que antes. Al imprimir sale el texto original.
   - Versiones: Cx v1.11, GyO v1.10, MI v1.11, Pedi v1.12, ORL v1.7, Oftalmo v1.7, Derma v1.2, Psiq v1.10 y Geri v1.8 (RA_PV); Urg v1.10 (8 protocolos en 2 columnas y el cargado en dorado); Anest v1.9 (8 protocolos en acordeón, el primero abierto); Recetario v1.22 (hoja de plantilla: fármaco en tarjeta, dosis/vía/frecuencia/días/surtir en píldoras, indicaciones por renglón y «Acudir a Urgencias» en rojo).
-  - Falta MG (sigue en la misma sesión). Radio y UCI no tienen recetas; TyO se cambia en su repo.
+  - MG v1.6.10 con la misma guía (13 apps en total). Radio y UCI no tienen recetas; TyO se cambia en su repo (pendiente si el médico lo pide).
 - **Idea del médico (5 dic 2026):** apps tipo ENARM para el MIR y el USMLE, reusando el motor de ENARM; falta planearlas.
 - **Siguiente:** Fase 2: ORL v1.8–v1.9 (prednisona en hipoacusia súbita; Bell en menores de 16 años), con decisión del médico.
 
