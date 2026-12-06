@@ -189,11 +189,11 @@
 
 ### Fase 3 · Study y ENARM con el estándar b)
 - **Versiones:**
-  - Study v0.5: estado «en revisión», con su prueba.
+  - ✅ Study v0.5: estado «en revisión» (borrador → en_revision → aprobado), en la app y en el validador, con su prueba.
   - Study v0.6: primer lote de 10 temas de TyO aprobados.
   - Lotes siguientes: 8 temas por troncal.
-  - ENARM v1.2: esquema 1.1 con dificultad (y 5 opciones si así lo dice la guía CIFRHS); el esquema nuevo va en un archivo nuevo.
-  - ENARM v1.3 en adelante: banco hasta 280 reactivos.
+  - ENARM v1.3: esquema 1.1 con dificultad (y 5 opciones si así lo dice la guía CIFRHS); el esquema nuevo va en un archivo nuevo.
+  - ENARM v1.4 en adelante: banco hasta 280 reactivos. (La v1.2 fue Plan B, Kawasaki y preeclampsia de la Fase 2.)
 - **Agentes:** redactor de contenido; auditor clínico; médico (aprueba tema por tema); programador (validador); probador.
 - **Aceptación:**
   - cada tema aprobado tiene su fecha y su fila en Notion;
