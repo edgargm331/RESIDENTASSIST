@@ -1656,7 +1656,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.8 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.9 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2424,7 +2424,7 @@
             </div>
 
             <div class="btn-row"><button type="button" class="btn btn-primary btn-sm" id="btn-kgluc-to-note">Enviar manejo a Nota</button></div>
-            <p class="ref-text">Ref.: ADA Hyperglycemic Crises Consensus 2024 / KDIGO Hyperkalemia · Candado estricto: NO insulina si K+ &lt; 3.3 mEq/L.</p>
+            <p class="ref-text">Ref.: ADA Hyperglycemic Crises Consensus 2024 / KDIGO Hyperkalemia · Candado estricto: NO insulina si K+ &lt; 3.5 mEq/L.</p>
           </div>
         </div>
       </div>
@@ -2786,7 +2786,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.8</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.9</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2878,7 +2878,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.8</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.9</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2957,9 +2957,9 @@
         <div id="bk-alert" class="alert"></div>
       </div>
 
-      <!-- Suite de 60 pruebas determinísticas -->
+      <!-- Suite de 61 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (60 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (61 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3069,7 +3069,7 @@
   /* =========================================================================
    * 1. CONFIGURACIÓN, CLAVES COMPARTIDAS ra_v1_ Y UTILIDADES BASE
    * ========================================================================= */
-  var APP_VERSION = "1.8.0";
+  var APP_VERSION = "1.9.0";
   var RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
   var RA_CORE_MSG = "Recarga con internet para usar esta función.";
   function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -4299,11 +4299,11 @@
     var isCad = ph < 7.30 || hco3 < 18;
     var dx = isCad && osmEff >= 320 ? "Estado Mixto (CAD + EHH)" : (isCad ? "Cetoacidosis Diabética (CAD)" : (isEhh ? "Estado Hiperosmolar Hiperglucémico (EHH)" : "Hiperglucemia severa sin criterios completos de CAD/EHH"));
     var insulinRate = round(w * 0.1, 1);
-    var kLock = k < 3.3;
+    var kLock = k < 3.5;
     var kPlan = kLock
-      ? "CANDADO CRÍTICO (K+ < 3.3 mEq/L): DETENER / NO INICIAR INSULINA. Reponer KCl 20–40 mEq/h hasta K+ ≥ 3.3 mEq/L."
+      ? "CANDADO CRÍTICO (K+ < 3.5 mEq/L): DETENER / NO INICIAR INSULINA. Reponer KCl 20–40 mEq/h hasta K+ ≥ 3.5 mEq/L."
       : (k <= 5.2
-        ? "K+ 3.3–5.2 mEq/L: Agregar 20–30 mEq de KCl por cada litro de solución IV (meta K+ 4.0–5.0 mEq/L) e iniciar insulina."
+        ? "K+ 3.5–5.2 mEq/L: Agregar 20–30 mEq de KCl por cada litro de solución IV (meta K+ 4.0–5.0 mEq/L) e iniciar insulina."
         : "K+ > 5.2 mEq/L: Iniciar insulina SIN potasio en solución; controlar K+ sérico cada 2 h.");
     var fluidPlan = "SSN 0.9% o balanceada 1000–1500 mL (15–20 mL/kg = " + Math.round(w * 15) + " mL) en 1ª hora; luego 250–500 mL/h según Na+ corregido (" + (naCorr >= 135 ? "cambiar a NaCl 0.45%" : "mantener NaCl 0.9%") + "). Agregar Dextrosa 5% cuando glucosa < 250 mg/dL.";
     return {
@@ -5889,6 +5889,10 @@
     } catch (e60) { d60 = String(e60 && e60.message || e60); }
     check("60. v1.8: tramadol en Grupo II (receta retenida, vigencia 30 días; LGS art. 226, DOF 15 ene 2026)", ok60, d60);
 
+    /* 61: v1.9 · candado de K+ en 3.5 mEq/L (ADA/EASD/JBDS 2024; DECISIONES-MEDICO filas 36 y 37) (ES5) */
+    var c61a = calcCadEhhPure(70, 500, 130, 3.4, 7.15, 10), c61b = calcCadEhhPure(70, 500, 130, 3.5, 7.15, 10);
+    check("61. v1.9: CAD con K+ 3.4 bloquea insulina y con K+ 3.5 la libera (candado ADA/EASD/JBDS 2024)", c61a.kLock === true && c61b.kLock === false && c61b.kPlan.indexOf("3.5–5.2") !== -1, "3.4: " + c61a.kLock + " · 3.5: " + c61b.kLock);
+
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");
@@ -6316,7 +6320,7 @@
       if (state.kgSub === "k") {
         appendToNoteResults("HIPERKALEMIA (K+ " + r.hk.k + " mEq/L): " + r.hk.steps.join(" "));
       } else {
-        appendToNoteResults(r.cad.dx.toUpperCase() + ": Na+ corr " + r.cad.naCorr + ", Osm " + r.cad.osmEff + ", Insulina IV " + (r.cad.kLock ? "BLOQUEADA por K+ < 3.3" : (r.cad.insulinRate + " UI/h")) + ". " + r.cad.kPlan);
+        appendToNoteResults(r.cad.dx.toUpperCase() + ": Na+ corr " + r.cad.naCorr + ", Osm " + r.cad.osmEff + ", Insulina IV " + (r.cad.kLock ? "BLOQUEADA por K+ < 3.5" : (r.cad.insulinRate + " UI/h")) + ". " + r.cad.kPlan);
       }
     });
 
