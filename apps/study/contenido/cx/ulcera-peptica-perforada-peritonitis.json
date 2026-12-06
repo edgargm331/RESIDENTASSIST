@@ -1,0 +1,460 @@
+{
+  "esquema": 1,
+  "slug": "ulcera-peptica-perforada-peritonitis",
+  "titulo": "Úlcera péptica perforada y peritonitis secundaria",
+  "anio": "R2",
+  "minutos": 20,
+  "estado": "borrador",
+  "aprobado": null,
+  "guias": [
+    {
+      "nombre": "WSES Guidelines for Perforated and Bleeding Peptic Ulcer",
+      "anio": 2020
+    },
+    {
+      "nombre": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock",
+      "anio": 2021
+    }
+  ],
+  "resumen": {
+    "intro": "La perforación de úlcera péptica genera peritonitis química inmediata que evoluciona en horas hacia peritonitis bacteriana secundaria y choque séptico. Su diagnóstico clásico integra dolor epigástrico súbito en puñalada, abdomen en madera y neumoperitoneo, y exige reanimación, supresión ácida, antibióticos tempranos y cierre quirúrgico oportuno.",
+    "secciones": [
+      {
+        "titulo": "Presentación clínica e imagen (neumoperitoneo)",
+        "puntos": [
+          "Factores de riesgo principales: uso crónico o reciente de AINEs/esteroides, infección por Helicobacter pylori, tabaquismo, alcoholismo y estrés fisiológico en UCI.",
+          "Inicio súbito y cronometrable de dolor epigástrico intenso que irradia a hombros (irritación frénica) o desciende por la corredera parietocólica derecha hacia fosa ilíaca derecha (simulando apendicitis: signo de Valentino).",
+          "La radiografía de tórax en bipedestación muestra neumoperitoneo subdiafragmático en ~70–80 % de los casos; ante duda clínica con radiografía normal, la tomografía computada abdominal tiene sensibilidad cercana al 98 %."
+        ]
+      },
+      {
+        "titulo": "Estabilización preoperatoria y antibióticos",
+        "puntos": [
+          "Reanimación inmediata con cristaloides, corrección de electrolitos, descompresión gástrica con sonda nasogástrica y analgesia IV una vez tomada la decisión clínica.",
+          "Inhibidor de bomba de protones IV (omeprazol o pantoprazol 80 mg IV en bolo seguido de 40 mg IV c/12 h o infusión según protocolo) y antibióticos IV de amplio espectro contra flora aerobia/anaerobia (p. ej. ceftriaxona + metronidazol o piperacilina-tazobactam; antifúngico selectivo en choque séptico o nosocomial/perforación > 24 h según WSES 2020).",
+          "La puntuación de Boey (choque al ingreso, comorbilidad ASA III–IV y perforación > 24 horas) predice mortalidad postoperatoria."
+        ]
+      },
+      {
+        "titulo": "Manejo quirúrgico: cierre simple vs resección y erradicación",
+        "puntos": [
+          "La reparación mediante sutura simple más parche de epiplón vascularizado (parche de Graham / Cellan-Jones), por laparoscopia en pacientes estables o abierta en choque, es el estándar para > 90 % de perforaciones duodenales o gástricas benignas pequeñas (< 2 cm).",
+          "Toda úlcera GÁSTRICA perforada debe biopsiarse en los bordes (o resecarse si sospecha malignidad/gran tamaño) para descartar cáncer gástrico antes de colocar el parche.",
+          "En el seguimiento, es indispensable erradicar Helicobacter pylori (si positivo) y suspender AINEs para evitar reperforación; solo rara vez se realiza cirugía reductora de ácido definitiva en urgencias por disponibilidad médica eficaz de IBP."
+        ]
+      }
+    ],
+    "tabla_rapida": {
+      "titulo": "Puntaje de Boey (factores pronósticos en úlcera perforada) y conducta",
+      "columnas": [
+        "Factor de riesgo (1 pt c/u)",
+        "Interpretación",
+        "Implicación quirúrgica"
+      ],
+      "filas": [
+        [
+          "0 puntos (ninguno)",
+          "Mortalidad baja (~1–5 %)",
+          "Candidato ideal a cierre laparoscópico + parche de epiplón"
+        ],
+        [
+          "1–2 puntos (choque, ASA alto o > 24 h)",
+          "Mortalidad intermedia (~10–40 %)",
+          "Reanimación rápida + antibiótico/antifúngico selectivo + cierre seguro"
+        ],
+        [
+          "3 puntos (los 3 presentes)",
+          "Mortalidad muy elevada (> 50 %)",
+          "Control de sepsis prioritario, cirugía abierta rápida y manejo en UCI"
+        ]
+      ]
+    },
+    "perlas": [
+      "Siempre toma biopsia de los bordes en una úlcera GÁSTRICA perforada (no en las duodenales benignas típicas) porque hasta 10–15 % ocultan adenocarcinoma.",
+      "La ausencia de neumoperitoneo en la radiografía simple ocurre en 20–30 % de perforaciones contenidas: si la clínica sugiere perforación, pide TC.",
+      "En perforación duodenal con irritación química inicial, el líquido baja por la corredera derecha simulando apendicitis aguda («síndrome de Valentino»)."
+    ],
+    "banderas_rojas": [
+      "Retraso > 24 horas desde el inicio del dolor hasta la cirugía (eleva exponencialmente el puntaje de Boey y la mortalidad).",
+      "Úlcera gástrica gigante (> 2–3 cm) o bordes indurados sin biopsia ni sospecha oncológica.",
+      "Fuga persistente de líquido bilioso/gástrico por drenajes posoperatorios con sepsis."
+    ]
+  },
+  "novedades": [
+    {
+      "anio": 2020,
+      "texto": "Las guías WSES 2020 refuerzan el cierre laparoscópico con parche de epiplón en perforaciones < 2 cm en pacientes estables y añaden recomendación selectiva de antifúngico (equinocandina o fluconazol según choque) cuando hay perforación prolongada o inmunosupresión."
+    }
+  ],
+  "enlaces_assist": [
+    {
+      "etiqueta": "Abrir Cx Assist",
+      "href": "../cx/"
+    }
+  ],
+  "tarjetas": [
+    {
+      "id": "t1",
+      "f": "Triada pronóstica de Boey en úlcera péptica perforada",
+      "r": "1) Choque preoperatorio (PAS < 90–100 mmHg), 2) Enfermedad médica severa asociada y 3) Perforación con > 24 horas de evolución."
+    },
+    {
+      "id": "t2",
+      "f": "Técnica quirúrgica estándar para perforación duodenal pequeña (< 2 cm)",
+      "r": "Rafia primaria y parche de epiplón pediculado (Cellan-Jones / Graham) más lavado peritoneal exhaustivo."
+    },
+    {
+      "id": "t3",
+      "f": "Requisito diagnóstico obligatorio en quirófano ante una úlcera GÁSTRICA perforada",
+      "r": "Tomar biopsias de los bordes ulcerosos (o resección en cuña) para descartar carcinoma gástrico subyacente."
+    },
+    {
+      "id": "t4",
+      "f": "Sensibilidad aproximada de la radiografía de tórax de pie para detectar neumoperitoneo",
+      "r": "70 a 80 % (cuando es negativa y hay sospecha alta, la TC abdominal alcanza ~98 %)."
+    },
+    {
+      "id": "t5",
+      "f": "¿Qué es el parche de Graham clásico vs Cellan-Jones?",
+      "r": "Graham sutura epiplón libre/pediculado sobre una perforación sin necesariamente cerrar el defecto con tensión; Cellan-Jones pasa suturas cerrando el borde y fija epiplón encima."
+    },
+    {
+      "id": "t6",
+      "f": "Causas farmacológicas principales de úlcera perforada en el adulto",
+      "r": "Antiinflamatorios no esteroideos (AINEs como ketorolaco, diclofenaco, ibuprofeno) y corticoesteroides sistémicos."
+    },
+    {
+      "id": "t7",
+      "f": "¿En qué caso podría considerarse manejo conservador no operatorio (Taylor) muy seleccionado?",
+      "r": "Solo excepcionalmente en perforación sellada demostrada por estudio hidrosoluble sin extravasación, paciente estable sin peritonitis difusa (< 70 años) y vigilancia extrema; la cirugía sigue siendo el estándar."
+    },
+    {
+      "id": "t8",
+      "f": "Justificación de indicar antifúngico empírico en perforación de > 24 h con choque séptico",
+      "r": "Candida spp. coloniza frecuentemente el tracto digestivo alto y su infección peritoneal aumenta mortalidad en pacientes críticos."
+    },
+    {
+      "id": "t9",
+      "f": "Signo de Valentino en exploración física",
+      "r": "Dolor intenso en fosa ilíaca derecha secundario a descenso de líquido gástrico o duodenal perforado por la corredera parietocólica derecha."
+    },
+    {
+      "id": "t10",
+      "f": "Cuidado obligatorio tras egreso de úlcera duodenal perforada reparada con parche",
+      "r": "Prueba y erradicación de Helicobacter pylori, IBP por 4–8 semanas y suspensión estricta de AINEs y tabaco."
+    },
+    {
+      "id": "t11",
+      "f": "Indicación de gastroscopia de control a las 6–8 semanas",
+      "r": "Obligatoria en úlceras GÁSTRICAS perforadas para confirmar cicatrización y excluir neoplasia."
+    },
+    {
+      "id": "t12",
+      "f": "Proyección alternativa para detectar aire libre si el paciente no puede ponerse de pie",
+      "r": "Radiografía abdominal en decúbito lateral izquierdo con rayo horizontal (aire entre borde hepático y pared lateral)."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "p1",
+      "caso": "Varón de 46 años consumidor crónico de ketorolaco por lumbalgia presenta dolor epigástrico súbito a las 14:00 horas que lo obliga a doblarse; llega a urgencias a las 16:00 con abdomen en madera y aire subdiafragmático bilateral en placa de tórax.",
+      "pregunta": "¿Cuál es la conducta quirúrgica indicada tras estabilización rápida?",
+      "opciones": [
+        {
+          "t": "Cierre primario con parche de epiplón (laparoscópico o abierto) más lavado peritoneal, SNG, IBP y antibióticos.",
+          "ok": true,
+          "e": "Correcto: paciente estable temprano (Boey 0) con perforación aguda clásica se beneficia ampliamente de reparación con parche de epiplón."
+        },
+        {
+          "t": "Gastrectomía subtotal en Y de Roux de rutina sin intentar cierre simple.",
+          "ok": false,
+          "e": "Solo se justifica ante úlcera gigante o sospecha neoplásica irreconstructible."
+        },
+        {
+          "t": "Observación por 48 horas con sonda nasogástrica y antibióticos antes de decidir cirugía.",
+          "ok": false,
+          "e": "El retraso > 24 h dispara el riesgo de sepsis y mortalidad."
+        },
+        {
+          "t": "Endoscopia urgente para inyectar adrenalina y colocar clips térmicos.",
+          "ok": false,
+          "e": "La insuflación endoscópica empeora el neumoperitoneo a tensión."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "caso": "Durante la laparoscopia por abdomen agudo perforado se identifica una perforación de 1.2 cm en la curvatura menor del antro GÁSTRICO (no duodenal).",
+      "pregunta": "¿Qué paso transoperatorio nunca debe omitirse antes de sellar el defecto?",
+      "opciones": [
+        {
+          "t": "Tomar biopsias múltiples de los bordes de la úlcera gástrica para descartar carcinoma.",
+          "ok": true,
+          "e": "Correcto: hasta 10–15 % de las úlceras gástricas perforadas son neoplásicas."
+        },
+        {
+          "t": "Aplicar vagotomía troncular y piloroplastia automática en todos los casos.",
+          "ok": false,
+          "e": "En la era de IBP y erradicación de H. pylori ya no se hace de rutina en urgencias."
+        },
+        {
+          "t": "Colocar malla de polipropileno sobre la pared gástrica.",
+          "ok": false,
+          "e": "Prohibido en campo contaminado y sobre víscera hueca."
+        },
+        {
+          "t": "Dejar la sonda de Foley directamente dentro del orificio ulceroso como único método en un paciente estable.",
+          "ok": false,
+          "e": "La sonda en T/duodenostomía controlada se reserva para defectos duodenales gigantes irreconstructibles."
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "caso": "Mujer de 71 años ingresa con peritonitis difusa de 36 horas de evolución tras dolor epigástrico intenso, PA 80/48 mmHg y antecedente de EPOC avanzado.",
+      "pregunta": "¿Cuál es su puntaje de Boey y su implicación?",
+      "opciones": [
+        {
+          "t": "Boey 3 (choque + comorbilidad + > 24 h); riesgo de mortalidad muy alto que exige reanimación intensiva, antibióticos/antifúngico selectivo y cirugía rápida.",
+          "ok": true,
+          "e": "Correcto: suma los 3 factores de mal pronóstico."
+        },
+        {
+          "t": "Boey 1; evolución excelente sin necesidad de terapia intensiva.",
+          "ok": false,
+          "e": "Presenta los tres criterios."
+        },
+        {
+          "t": "Boey 0; puede egresarse en 24 horas.",
+          "ok": false,
+          "e": "Inconsistente con choque y evolución prolongada."
+        },
+        {
+          "t": "El puntaje de Boey solo mide hemorragia digestiva alta (no perforación).",
+          "ok": false,
+          "e": "Para hemorragia es Blatchford/Rockall; Boey es específico de úlcera perforada."
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "caso": "Paciente en silla de ruedas que no logra mantenerse erguido acude con dolor epigástrico súbito y rigidez abdominal; no hay acceso inmediato a tomógrafo en ese turno nocturno.",
+      "pregunta": "¿Qué radiografía simple sustituye eficazmente a la placa de tórax en bipedestación para buscar aire libre?",
+      "opciones": [
+        {
+          "t": "Radiografía de abdomen en decúbito lateral izquierdo con rayo horizontal (buscando aire entre el hígado y pared abdominal).",
+          "ok": true,
+          "e": "Correcto: permite que el gas ascienda sobre la cúpula lateral del hígado sin confundirse con cámara gástrica."
+        },
+        {
+          "t": "Radiografía en decúbito lateral derecho.",
+          "ok": false,
+          "e": "El aire sube hacia el estómago y bazo, confundiéndose fácilmente con aire intraluminal."
+        },
+        {
+          "t": "Radiografía AP en decúbito supino únicamente.",
+          "ok": false,
+          "e": "Su sensibilidad para cantidades pequeñas de neumoperitoneo es baja."
+        },
+        {
+          "t": "Serie esofagogastroduodenal con sulfato de bario.",
+          "ok": false,
+          "e": "El bario libre en peritoneo causa peritonitis química devastadora."
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "caso": "¿En qué contexto de úlcera péptica perforada las guías WSES 2020 consideran agregar un antifúngico empírico (equinocandina o fluconazol según estabilidad)?",
+      "pregunta": "Seleccione la opción correcta:",
+      "opciones": [
+        {
+          "t": "Paciente crítico en choque séptico, perforación prolongada (> 24 h) o inmunocompromiso donde la peritonitis por Candida agrava la mortalidad.",
+          "ok": true,
+          "e": "Correcto: no es necesario en el joven sano operado a las 3 horas, pero sí en casos prolongados o graves."
+        },
+        {
+          "t": "En todos los pacientes aunque sea cirugía temprana de 2 horas.",
+          "ok": false,
+          "e": "No está recomendado de forma universal en bajo riesgo."
+        },
+        {
+          "t": "Exclusivamente cuando el hemocultivo crece E. coli.",
+          "ok": false,
+          "e": "E. coli es bacteria, no hongo."
+        },
+        {
+          "t": "Solo en niños menores de 5 años.",
+          "ok": false,
+          "e": "Aplica en adultos graves/inmunocomprometidos."
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "caso": "Joven de 27 años operado exitosamente de úlcera duodenal perforada por parche de Graham, quien niega ingesta de AINEs.",
+      "pregunta": "¿Cuál es la medida clave antes o después del egreso para prevenir una nueva perforación?",
+      "opciones": [
+        {
+          "t": "Confirmar presencia y dar esquema de erradicación completo de Helicobacter pylori junto con prueba de curación.",
+          "ok": true,
+          "e": "Correcto: H. pylori explica la mayoría de úlceras duodenales sin exposición a AINEs."
+        },
+        {
+          "t": "Indicar paracetamol + ketorolaco por 30 días.",
+          "ok": false,
+          "e": "Los AINEs precipitan recurrencia o hemorragia."
+        },
+        {
+          "t": "Suspender IBP en el día 2 posoperatorio para siempre.",
+          "ok": false,
+          "e": "Debe recibir IBP 4–8 semanas para cicatrización mucosa."
+        },
+        {
+          "t": "Colocar sonda nasogástrica permanente por 3 meses.",
+          "ok": false,
+          "e": "No tiene justificación."
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "caso": "Paciente acude con dolor agudo que comenzó en epigastrio y migró a fosa ilíaca derecha (con defensa en CID), simulando apendicitis.",
+      "pregunta": "¿Cómo suele diferenciar la anamnesis temprana una úlcera duodenal perforada frente a una apendicitis clásica?",
+      "opciones": [
+        {
+          "t": "Inicio brusco y exacto («como puñalada») seguido rápidamente de irritación peritoneal severa por el ácido derramado por la corredera derecha.",
+          "ok": true,
+          "e": "Correcto: la apendicitis suele progresar gradualmente en 12–24 h con anorexia previa."
+        },
+        {
+          "t": "La apendicitis siempre causa neumoperitoneo masivo subdiafragmático.",
+          "ok": false,
+          "e": "La apendicitis perforada rara vez (< 2–5 %) produce aire libre franco en placa de tórax."
+        },
+        {
+          "t": "La úlcera perforada cursa sin dolor epigástrico.",
+          "ok": false,
+          "e": "Suele iniciar intensamente en epigastrio."
+        },
+        {
+          "t": "En úlcera perforada la amilasa siempre es 10 veces mayor.",
+          "ok": false,
+          "e": "Puede elevarse levemente (< 3×), no es exclusivo ni diagnóstico."
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "caso": "¿Qué contraindicación obliga a descartar contraste baritado cuando se evalúa fuga del tracto digestivo alto en sospecha de perforación?",
+      "pregunta": "Seleccione la respuesta correcta:",
+      "opciones": [
+        {
+          "t": "El bario extravasado a cavidad peritoneal provoca peritonitis granulomatosa grave; si se usa estudio contrastado oral debe ser hidrosoluble.",
+          "ok": true,
+          "e": "Correcto: el medio hidrosoluble se reabsorbe y no daña el peritoneo si fuga."
+        },
+        {
+          "t": "El bario no es radiopaco.",
+          "ok": false,
+          "e": "Sí es muy radiopaco."
+        },
+        {
+          "t": "El bario causa parálisis inmediata del nervio frénico.",
+          "ok": false,
+          "e": "No es su mecanismo de daño."
+        },
+        {
+          "t": "El bario cuesta más que el contraste intravenoso.",
+          "ok": false,
+          "e": "No es la razón clínica."
+        }
+      ]
+    }
+  ],
+  "caso": {
+    "titulo": "Abdomen en madera de inicio súbito",
+    "inicio": "n1",
+    "nodos": {
+      "n1": {
+        "texto": "Hombre de 54 años con antecedente de gonalgia tratado con diclofenaco e ibuprofeno diarios las últimas 3 semanas llega a urgencias por dolor epigástrico en puñalada iniciado hace 5 horas, ahora generalizado. PA 102/64 mmHg, FC 112 lpm, T 37.9 °C, abdomen rígido («en madera») con ausencia de ruidos peristálticos. La radiografía de tórax muestra clara media luna de aire bajo el hemidiafragma derecho.",
+        "opciones": [
+          {
+            "t": "Ayuno, sonda nasogástrica, hidratación IV isotónica, omeprazol IV, ceftriaxona + metronidazol IV (ajustados si disfunción renal) y pasar a quirófano de urgencia para cierre quirúrgico.",
+            "ir": "n2",
+            "ok": true,
+            "fb": "Correcto: diagnóstico confirmado (Boey 0–1 temprano) con reanimación, supresión ácida, antibióticos y control quirúrgico sin demora."
+          },
+          {
+            "t": "Administrar contraste oral baritado para confirmar por fluoroscopia antes de llamar al cirujano.",
+            "ir": "e1",
+            "ok": false,
+            "error_critico": true,
+            "fb": "Error crítico: con neumoperitoneo franco en placa y abdomen en madera, dar bario causa peritonitis química grave y retrasa cirugía."
+          }
+        ]
+      },
+      "e1": {
+        "texto": "Antes de administrar el bario, el equipo nota el neumoperitoneo y suspende el trago; sin embargo pasaron 2 horas y el paciente desarrolla taquicardia de 128 lpm e hipotensión de 88/54 mmHg.",
+        "opciones": [
+          {
+            "t": "Corregir de inmediato: pasar líquidos IV, SNG, IBP IV, antibióticos amplios y subir de inmediato a quirófano sin más estudios de imagen.",
+            "ir": "n2",
+            "ok": false,
+            "fb": "Lleva finalmente a cirugía, aunque la demora generó mayor respuesta inflamatoria."
+          },
+          {
+            "t": "Dar trago de contraste baritado de todos modos para saber si es gástrica o duodenal.",
+            "ir": "fin_mal",
+            "ok": false,
+            "error_critico": true,
+            "fb": "Provoca peritonitis química severa sobre la bacteriana."
+          }
+        ]
+      },
+      "n2": {
+        "texto": "En la laparoscopia exploradora se aspira abundante líquido bilioso turbio y se identifica una perforación de 8 mm en la pared anterior del antro GÁSTRICO con bordes edematosos.",
+        "opciones": [
+          {
+            "t": "Tomar biopsias de los bordes de la úlcera gástrica, realizar rafia primaria más parche pediculado de epiplón (Cellan-Jones / Graham) y lavar abundantemente la cavidad peritoneal.",
+            "ir": "n3",
+            "ok": true,
+            "fb": "Correcto: nunca olvidar biopsia en úlcera gástrica antes de sellar con epiplón."
+          },
+          {
+            "t": "Cerrar rápidamente sin biopsias ni lavado porque ya hay epiplón encima.",
+            "ir": "fin_mal",
+            "ok": false,
+            "error_critico": true,
+            "fb": "Puede dejar sin diagnóstico un cáncer gástrico perforado o abscesos residuales por lavado insuficiente."
+          }
+        ]
+      },
+      "n3": {
+        "texto": "La biopsia reporta úlcera benigna con H. pylori positivo. Al día 5 posoperatorio tolera líquidos sin fiebre ni fugas.",
+        "opciones": [
+          {
+            "t": "Egresar con inhibidor de bomba de protones, esquema de erradicación de Helicobacter pylori, suspensión definitiva de AINEs y endoscopia de control a las 6–8 semanas.",
+            "ir": "fin_ok",
+            "ok": true,
+            "fb": "Correcto: completa el tratamiento etiológico y vigila cicatrización gástrica."
+          },
+          {
+            "t": "Reanudar ibuprofeno oral para controlar dolor de la herida quirúrgica.",
+            "ir": "fin_mal",
+            "ok": false,
+            "fb": "Alto riesgo de sangrado o reperforación temprana."
+          }
+        ]
+      },
+      "fin_ok": {
+        "texto": "Recuperación completa sin fístula ni secuelas infecciosas. Enseñanza: ante abdomen en madera y neumoperitoneo actuar temprano con SNG, IBP, antibióticos, cierre con parche de epiplón, biopsia si es gástrica y erradicación de H. pylori.",
+        "fin": true
+      },
+      "fin_mal": {
+        "texto": "Peritonitis química o séptica grave o neoplasia no diagnosticada. Enseñanza: nunca usar bario ante sospecha de perforación ni omitir biopsias en úlcera gástrica.",
+        "fin": true
+      }
+    }
+  }
+}

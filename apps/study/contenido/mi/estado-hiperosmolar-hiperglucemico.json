@@ -1,0 +1,460 @@
+{
+  "esquema": 1,
+  "slug": "estado-hiperosmolar-hiperglucemico",
+  "titulo": "Estado hiperosmolar hiperglucémico",
+  "anio": "R2",
+  "minutos": 20,
+  "estado": "borrador",
+  "aprobado": null,
+  "guias": [
+    {
+      "nombre": "ADA/EASD/JBDS Consensus Report: Hyperglycemic Crises in Adults With Diabetes",
+      "anio": 2024
+    },
+    {
+      "nombre": "Joint British Diabetes Societies (JBDS): Management of Hyperosmolar Hyperglycaemic State (HHS) in Adults",
+      "anio": 2022
+    }
+  ],
+  "resumen": {
+    "intro": "El estado hiperosmolar hiperglucémico cursa con hiperglucemia extrema, deshidratación grave e hiperosmolaridad plasmática con cetosis mínima o ausente. Aunque comparte pilares con la cetoacidosis, el déficit de agua libre es mucho mayor (8–10 litros) y la reposición hídrica precede deliberadamente a la insulina para prevenir colapso circulatorio y descenso brusco de osmolaridad.",
+    "secciones": [
+      {
+        "titulo": "Diagnóstico y cálculo de osmolaridad efectiva",
+        "puntos": [
+          "Criterios ADA 2024: glucemia >= 600 mg/dL, osmolaridad sérica efectiva > 300 mOsm/kg (o osmolaridad total > 320 mOsm/kg), ausencia de cetosis significativa (beta-hidroxibutirato < 3.0 mmol/L o cetonuria < 2+), pH arterial/venoso >= 7.30 y bicarbonato >= 15–18 mmol/L.",
+          "Osmolaridad efectiva = 2 × [Na medido (mmol/L)] + [Glucosa (mg/dL) / 18]. Recordar corregir el sodio por hiperglucemia (+1.6 mEq/L por cada 100 mg/dL arriba de 100 mg/dL; +2.4 si glucosa > 400 mg/dL) para decidir tipo de solución tras la primera hora.",
+          "El deterioro neurológico (obnubilación, estupor o convulsiones focales) correlaciona estrechamente con osmolaridad efectiva > 320–330 mOsm/kg más que con el nivel aislado de glucemia."
+        ]
+      },
+      {
+        "titulo": "Hidratación cuidadosa antes de insulina",
+        "puntos": [
+          "Déficit típico de agua libre de 100 a 200 mL/kg. Iniciar con solución salina al 0.9 % (500–1,000 mL/h en las primeras horas, ajustado a estado cardiopulmonar y renal en el adulto mayor).",
+          "Según JBDS 2022 y consenso ADA 2024: en el estado hiperosmolar puro (sin cetoacidosis significativa) la rehidratación sola baja la glucosa 75–100 mg/dL/h; retrasar la insulina IV hasta que la glucosa deje de descender con líquidos o al menos 1–2 horas tras restaurar perfusión.",
+          "Meta segura de descenso: glucosa 50–75 mg/dL/h y osmolaridad 3–8 mOsm/kg/h; cambios más rápidos aumentan el riesgo de edema cerebral o desmielinización osmótica."
+        ]
+      },
+      {
+        "titulo": "Insulina, electrolitos y prevención de trombosis",
+        "puntos": [
+          "Verificar SIEMPRE potasio >= 3.5 mmol/L antes de iniciar insulina (regla de oro compartida con cetoacidosis; con < 3.5 reponer primero a 20–40 mEq/h con monitorización).",
+          "Cuando se inicie insulina regular IV, hacerlo a velocidad menor que en cetoacidosis (0.05 UI/kg/h, ajustando según protocolo; máximo POR PRECISAR) y mantener glucosa objetivo entre 200 y 250–300 mg/dL añadiendo dextrosa al llegar a 250–300 mg/dL.",
+          "La hiperosmolaridad grave confiere un riesgo elevado de trombosis venosa y arterial: iniciar tromboprofilaxis farmacológica con heparina de bajo peso molecular o HNF salvo contraindicación hemorrágica activa."
+        ]
+      }
+    ],
+    "tabla_rapida": {
+      "titulo": "Diferencias prácticas entre Cetoacidosis y Estado Hiperosmolar",
+      "columnas": [
+        "Parámetro",
+        "Cetoacidosis diabética",
+        "Estado hiperosmolar hiperglucémico"
+      ],
+      "filas": [
+        [
+          "Glucosa y osmolaridad efectiva",
+          ">= 200 mg/dL; osmolaridad variable",
+          ">= 600 mg/dL; osmolaridad efectiva > 300 mOsm/kg"
+        ],
+        [
+          "pH y beta-hidroxibutirato",
+          "pH < 7.30, HCO3 < 18, cetonas >= 3.0 mmol/L",
+          "pH >= 7.30, HCO3 >= 15–18, cetonas < 3.0 mmol/L"
+        ],
+        [
+          "Inicio de insulina IV",
+          "Inmediato tras K >= 3.5 (0.1 UI/kg/h)",
+          "Tras reanimación hídrica inicial y K >= 3.5 (0.05 UI/kg/h)"
+        ]
+      ]
+    },
+    "perlas": [
+      "En un adulto mayor con hiperglucemia de 950 mg/dL, la hidratación isotónica inicial suele descender la glucemia significativamente sin necesidad de bolo de insulina.",
+      "Al bajar la glucosa con insulina, el agua se mueve del espacio intravascular al intracelular: si no hidrataste primero, precipitas choque hipovolémico.",
+      "Revisa cuidadosamente pies y puntos de presión: la deshidratación severa y el estado protrombótico del HHS precipitan isquemia arterial aguda y eventos trombóticos."
+    ],
+    "banderas_rojas": [
+      "Inicio prematuro de bolo de insulina antes de restaurar volumen intravascular o con potasio < 3.5 mmol/L.",
+      "Descenso de osmolaridad > 8 mOsm/kg/h o descenso rápido de glucosa > 100 mg/dL/h con deterioro neurológico.",
+      "Adulto mayor frágil con cardiopatía en quien cargas hídricas sin vigilancia causan edema pulmonar."
+    ]
+  },
+  "novedades": [
+    {
+      "anio": 2024,
+      "texto": "El consenso ADA/EASD/JBDS 2024 fijó el punto de corte práctico de osmolaridad efectiva en > 300 mOsm/kg (o total > 320 mOsm/kg) e insistió en tasas de insulina reducidas (0.05 UI/kg/h) una vez estabilizado el volumen."
+    }
+  ],
+  "enlaces_assist": [
+    {
+      "etiqueta": "Abrir MI Assist",
+      "href": "../mi/"
+    }
+  ],
+  "tarjetas": [
+    {
+      "id": "t1",
+      "f": "Fórmula de osmolaridad sérica efectiva",
+      "r": "2 × [Na medido (mmol/L)] + [Glucosa (mg/dL) / 18]. (Valor diagnóstico > 300 mOsm/kg en consenso ADA 2024)."
+    },
+    {
+      "id": "t2",
+      "f": "Por qué NO se recomienda bolo inicial de insulina en estado hiperosmolar puro",
+      "r": "El desplazamiento súbito de glucosa y agua hacia las células sin volumen previo puede colapsar la volemia y causar caída brusca de osmolaridad."
+    },
+    {
+      "id": "t3",
+      "f": "Velocidad recomendada de infusión de insulina regular IV en HHS (JBDS / ADA 2024)",
+      "r": "0.05 UI/kg/h (mitad que en CAD), tras hidratación inicial y confirmación de potasio >= 3.5 mmol/L."
+    },
+    {
+      "id": "t4",
+      "f": "Umbral de glucemia en el cual se agrega solución glucosada al 5 % en HHS",
+      "r": "Al llegar a 250–300 mg/dL (mantener entre 200 y 250 mg/dL mientras se normaliza la osmolaridad)."
+    },
+    {
+      "id": "t5",
+      "f": "Ritmo seguro de descenso de osmolaridad plasmática",
+      "r": "Entre 3 y 8 mOsm/kg por hora."
+    },
+    {
+      "id": "t6",
+      "f": "Déficit aproximado de agua en estado hiperosmolar frente a cetoacidosis",
+      "r": "Aproximadamente 100–200 mL/kg (~8–10 litros en adultos), mayor que en cetoacidosis (~6 litros)."
+    },
+    {
+      "id": "t7",
+      "f": "Complicación hematológica frecuente en HHS que exige prevención en hospitalización",
+      "r": "Tromboembolia venosa o trombosis arterial: indicar tromboprofilaxis con HBPM o HNF si no hay sangrado."
+    },
+    {
+      "id": "t8",
+      "f": "Sodio corregido cuando glucosa es 900 mg/dL y sodio medido 142 mmol/L",
+      "r": "142 + [2.4 × ((900 - 100)/100)] = 142 + 19.2 = 161.2 mmol/L (hipernatremia hiperosmolar grave)."
+    },
+    {
+      "id": "t9",
+      "f": "Precipitante infeccioso más común de estado hiperosmolar en adultos mayores",
+      "r": "Neumonía e infección de vías urinarias (junto con omisión de tratamiento o evento vascular agudo)."
+    },
+    {
+      "id": "t10",
+      "f": "Signo clínico que explica por qué el sodio medido suele parecer normal o bajo inicialmente",
+      "r": "Hiponatremia dilucional por salida osmótica de agua intracelular hacia el compartimiento vascular."
+    },
+    {
+      "id": "t11",
+      "f": "Criterio metabólico de resolución del HHS según JBDS / ADA 2024",
+      "r": "Osmolaridad efectiva < 300 mOsm/kg, recuperación del estado de alerta basal y retorno de tolerancia oral."
+    },
+    {
+      "id": "t12",
+      "f": "¿Qué pacientes pueden presentar síndrome mixto CAD-HHS?",
+      "r": "Hasta un tercio de las crisis hiperglucémicas cursan con pH < 7.30 + cetonemia >= 3.0 + osmolaridad > 300 mOsm/kg; se tratan con hidratación prioritaria e insulina 0.1 UI/kg/h."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "p1",
+      "caso": "Mujer de 74 años con diabetes tipo 2 llega letárgica tras 5 días de infección urinaria. Glucosa 880 mg/dL, Na medido 144 mmol/L, K 4.1 mmol/L, pH venoso 7.34, bicarbonato 21 mmol/L, cetonas séricas 0.6 mmol/L.",
+      "pregunta": "¿Cuál es su osmolaridad efectiva aproximada y diagnóstico?",
+      "opciones": [
+        {
+          "t": "295 mOsm/kg; cetoacidosis euglucémica.",
+          "ok": false,
+          "e": "Glucosa de 880 y pH 7.34 descartan cetoacidosis euglucémica."
+        },
+        {
+          "t": "~337 mOsm/kg; estado hiperosmolar hiperglucémico.",
+          "ok": true,
+          "e": "Correcto: 2(144) + 880/18 = 288 + 48.9 = 336.9 mOsm/kg; cumple todos los criterios de HHS."
+        },
+        {
+          "t": "312 mOsm/kg; cetoacidosis grave.",
+          "ok": false,
+          "e": "No hay acidosis metabólica ni cetosis significativa."
+        },
+        {
+          "t": "270 mOsm/kg; hiponatremia sintomática.",
+          "ok": false,
+          "e": "El sodio corregido supera 162 mmol/L."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "caso": "En el paciente anterior (HHS puro con K 4.1 y PA 92/58 mmHg), el residente de primer año propone aplicar un bolo de 10 UI de insulina regular en el minuto 1.",
+      "pregunta": "¿Por qué debe evitarse esa conducta?",
+      "opciones": [
+        {
+          "t": "Porque la insulina en HHS está prohibida durante toda la hospitalización.",
+          "ok": false,
+          "e": "Sí se usa insulina en infusión lenta después de hidratar si el descenso se estabiliza."
+        },
+        {
+          "t": "Porque iniciar insulina rápida antes de reponer volumen desplaza agua hacia el espacio intracelular, agravando el choque hipovolémico y el descenso brusco de osmolaridad.",
+          "ok": true,
+          "e": "Correcto: la prioridad en la primera hora es restaurar el volumen con solución salina al 0.9 %."
+        },
+        {
+          "t": "Porque provoca alcalosis respiratoria aguda.",
+          "ok": false,
+          "e": "No es un efecto de la insulina."
+        },
+        {
+          "t": "Porque debe darse primero bicarbonato de sodio.",
+          "ok": false,
+          "e": "El bicarbonato no tiene indicación con pH >= 7.30."
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "caso": "Tras 3 horas de rehidratación con solución salina al 0.9 % (2 litros totales), el paciente mejora PA a 118/72 mmHg, diuresis 55 mL/h, K 3.9 mmol/L y glucosa 640 mg/dL (ya descendió más lento en la última hora).",
+      "pregunta": "¿A qué dosis se recomienda iniciar la infusión continua de insulina regular IV en HHS puro?",
+      "opciones": [
+        {
+          "t": "0.3 UI/kg/h con bolo previo de 0.2 UI/kg.",
+          "ok": false,
+          "e": "Dosis excesiva con alto riesgo de hipoglucemia y edema cerebral."
+        },
+        {
+          "t": "0.05 UI/kg/h (sin bolo inicial) asegurando potasio >= 3.5 mmol/L.",
+          "ok": true,
+          "e": "Correcto: la infusión a baja velocidad (0.05 UI/kg/h) evita descensos bruscos osmóticos."
+        },
+        {
+          "t": "Insulina glargina 40 UI subcutánea única sin infusión IV.",
+          "ok": false,
+          "e": "Su absorción en deshidratación es errática e impide titular hora a hora."
+        },
+        {
+          "t": "Metformina 850 mg por sonda nasogástrica.",
+          "ok": false,
+          "e": "Contraindicada en crisis hiperglucémica aguda."
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "caso": "Un hombre de 69 años ingresado por HHS tiene osmolaridad efectiva inicial de 346 mOsm/kg. A las 3 horas de manejo su osmolaridad bajó a 310 mOsm/kg (-12 mOsm/kg/h) y presenta cefalea y confusión nueva.",
+      "pregunta": "¿Qué riesgo clínico explica ese descenso demasiado rápido?",
+      "opciones": [
+        {
+          "t": "Edema cerebral osmótico o lesión por cambio rápido de tonicidad.",
+          "ok": true,
+          "e": "Correcto: el cambio debe mantenerse idealmente en 3–8 mOsm/kg/h; velocidades mayores crean gradiente osmótico cerebral."
+        },
+        {
+          "t": "Cetoacidosis de rebote inmediato.",
+          "ok": false,
+          "e": "La osmolaridad bajó, no hay falta de volumen ni acidosis súbita esperada."
+        },
+        {
+          "t": "Crisis hipertensiva maligna por potasio.",
+          "ok": false,
+          "e": "No guarda relación."
+        },
+        {
+          "t": "Es la evolución esperada normal sin necesidad de vigilar líquidos.",
+          "ok": false,
+          "e": "Un descenso de 12 mOsm/kg/h excede el margen seguro y exige desacelerar."
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "caso": "Paciente con HHS cuya glucosa desciende a 270 mg/dL mientras la osmolaridad efectiva sigue en 308 mOsm/kg y el paciente persiste somnoliento.",
+      "pregunta": "¿Cuál es la conducta recomendada respecto a glucosa y soluciones?",
+      "opciones": [
+        {
+          "t": "Agregar solución glucosada al 5 % manteniendo meta de glucosa entre 200 y 250–300 mg/dL mientras baja gradualmente el sodio/osmolaridad.",
+          "ok": true,
+          "e": "Correcto: protege contra hipoglucemia e hipoosmolaridad brusca mientras continúa la reposición de agua libre."
+        },
+        {
+          "t": "Bajar la glucosa rápidamente por debajo de 90 mg/dL en las próximas 2 horas.",
+          "ok": false,
+          "e": "Aumenta riesgo de deterioro neurológico osmótico."
+        },
+        {
+          "t": "Suspender toda hidratación IV inmediatamente.",
+          "ok": false,
+          "e": "Sigue con hiperosmolaridad > 300 mOsm/kg."
+        },
+        {
+          "t": "Aplicar glucagón 1 mg IM de rutina.",
+          "ok": false,
+          "e": "Sin hipoglucemia no procede glucagón."
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "caso": "¿Qué medida de soporte profiláctico es particularmente importante en el adulto mayor hospitalizado por HHS sin contraindicación hemorrágica?",
+      "pregunta": "Seleccione la conducta correcta:",
+      "opciones": [
+        {
+          "t": "Anticoagulación profiláctica (enoxaparina o heparina no fraccionada según TFG) por el alto estado protrombótico.",
+          "ok": true,
+          "e": "Correcto: la deshidratación extrema y viscosidad incrementan notoriamente trombosis venosa y arterial."
+        },
+        {
+          "t": "Ácido acetilsalicílico 500 mg cada 8 horas.",
+          "ok": false,
+          "e": "Aumenta riesgo gastrolesivo sin ofrecer profilaxis óptima de TVP."
+        },
+        {
+          "t": "Transfusión de plasma fresco congelado.",
+          "ok": false,
+          "e": "No está indicada."
+        },
+        {
+          "t": "Furosemida diaria para forzar diuresis.",
+          "ok": false,
+          "e": "Empeora severamente el déficit hídrico."
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "caso": "Paciente en estudio por HHS con sodio medido de 148 mmol/L tras corregir glucemia (sodio corregido 166 mmol/L) y PA estabilizada después de la primera hora.",
+      "pregunta": "¿Qué solución intravenosa suele elegirse tras la reposición inicial isotónica si el sodio corregido permanece muy alto?",
+      "opciones": [
+        {
+          "t": "Solución salina hipotónica al 0.45 % (250–500 mL/h) vigilando que la osmolaridad no caiga > 8 mOsm/kg/h.",
+          "ok": true,
+          "e": "Correcto: repone gradualmente el déficit de agua libre cuando el sodio corregido está elevado y el estado hemodinámico ya está estable."
+        },
+        {
+          "t": "Solución salina hipertónica al 3 %.",
+          "ok": false,
+          "e": "Agravaría letalmente la hiperosmolaridad."
+        },
+        {
+          "t": "Albúmina al 25 % en bolos repetidos.",
+          "ok": false,
+          "e": "No repone agua libre ni corrige hipernatremia."
+        },
+        {
+          "t": "Bicarbonato molar 1 M en infusión rápida.",
+          "ok": false,
+          "e": "Aporta sodio adicional y empeora la hipernatremia."
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "caso": "Paciente llega con glucosa 720 mg/dL, osmolaridad efectiva 318 mOsm/kg, pH venoso 7.16, bicarbonato 11 mmol/L y beta-hidroxibutirato 4.5 mmol/L.",
+      "pregunta": "¿Cómo se clasifica y maneja este cuadro?",
+      "opciones": [
+        {
+          "t": "Crisis mixta (cetoacidosis + hiperosmolaridad): rehidratación vigorosa prioritaria + potasio >= 3.5 + infusión de insulina a 0.1 UI/kg/h para cerrar brecha aniónica.",
+          "ok": true,
+          "e": "Correcto: hasta un tercio de pacientes tiene componente mixto; requiere controlar tanto el déficit severo de volumen como la cetogénesis activa."
+        },
+        {
+          "t": "HHS puro; prohibido usar insulina las primeras 12 horas.",
+          "ok": false,
+          "e": "Con cetonemia de 4.5 y pH 7.16 hay cetoacidosis activa que exige insulina tras hidratar y checar potasio."
+        },
+        {
+          "t": "Hipoglucemia reactiva tardía.",
+          "ok": false,
+          "e": "Glucosa de 720 mg/dL."
+        },
+        {
+          "t": "Acidosis láctica aislada por metformina sin relación con cetonas.",
+          "ok": false,
+          "e": "El beta-hidroxibutirato de 4.5 mmol/L confirma cetoacidosis significativa."
+        }
+      ]
+    }
+  ],
+  "caso": {
+    "titulo": "Adulto mayor somnoliento con glucemia extrema",
+    "inicio": "n1",
+    "nodos": {
+      "n1": {
+        "texto": "Varón de 76 años con diabetes tipo 2 vive solo y es traído por disminución de alerta tras 4 días de polidipsia, diarrea y fiebre. PA 88/54 mmHg, FC 116 lpm, mucosa oral muy seca. Glucometría capilar 'HI' (> 600 mg/dL), gasometría venosa con pH 7.35, HCO3 22 mmol/L, K 3.8 mmol/L, Na 143 mmol/L, glucosa venosa 920 mg/dL (osmolaridad efectiva 337 mOsm/kg).",
+        "opciones": [
+          {
+            "t": "Iniciar rehidratación intravenosa con solución salina al 0.9 % (500–1,000 mL en la primera hora según tolerancia cardiopulmonar), solicitar cultivo/orina para foco infeccioso y diferir insulina hasta evaluar respuesta hídrica inicial.",
+            "ir": "n2",
+            "ok": true,
+            "fb": "Correcto: la prioridad absoluta en el HHS puro hipotenso es restaurar la volemia lentamente."
+          },
+          {
+            "t": "Aplicar bolo de 15 UI de insulina regular IV directo y pasar solo 250 mL de solución salina para no encharcarlo.",
+            "ir": "e1",
+            "ok": false,
+            "error_critico": true,
+            "fb": "Error crítico: la insulina súbita sin volumen colapsa la presión arterial y desploma la osmolaridad."
+          }
+        ]
+      },
+      "e1": {
+        "texto": "Quince minutos después del bolo de insulina sin suficiente hidratación, la PA cae a 74/42 mmHg y el paciente queda en estupor profundo.",
+        "opciones": [
+          {
+            "t": "Corregir de inmediato: detener la insulina, pasar carga controlada de solución salina al 0.9 % (500–1,000 mL vigilando estertores) hasta recuperar PA > 90–100 mmHg.",
+            "ir": "n2",
+            "ok": false,
+            "fb": "Suspender insulina y reponer volumen recupera la perfusión, aunque el episodio de hipotensión fue evitable."
+          },
+          {
+            "t": "Administrar otro bolo de 10 UI de insulina IV porque la glucosa sigue arriba de 700 mg/dL.",
+            "ir": "fin_mal",
+            "ok": false,
+            "error_critico": true,
+            "fb": "Agravaría irreversiblemente el choque hipovolémico y el edema celular."
+          }
+        ]
+      },
+      "n2": {
+        "texto": "Con 1.5 L de solución salina al 0.9 % en las primeras 2 horas y tratamiento antibiótico de pielonefritis, la PA sube a 112/66 mmHg, hay diuresis de 45 mL/h, K de control 3.7 mmol/L y glucosa 760 mg/dL (baja más lento). Osmolaridad 326 mOsm/kg.",
+        "opciones": [
+          {
+            "t": "Iniciar infusión lenta de insulina regular IV a 0.05 UI/kg/h con KCl 20–30 mEq/L en soluciones y tromboprofilaxis farmacológica (ajustada a función renal).",
+            "ir": "n3",
+            "ok": true,
+            "fb": "Correcto: perfusión estabilizada, K >= 3.5 mmol/L, insulina baja (0.05 UI/kg/h) y protección contra trombosis."
+          },
+          {
+            "t": "Administrar dosis máxima de 0.2 UI/kg/h de insulina sin añadir potasio ni profilaxis antitrombótica.",
+            "ir": "fin_mal",
+            "ok": false,
+            "error_critico": true,
+            "fb": "Induce hipokalemia grave y caída osmótica peligrosa."
+          }
+        ]
+      },
+      "n3": {
+        "texto": "Diez horas más tarde la glucosa llega a 265 mg/dL, osmolaridad efectiva 304 mOsm/kg (descenso aproximado 4 mOsm/kg/h) y el paciente ya obedece órdenes sencillas.",
+        "opciones": [
+          {
+            "t": "Añadir solución glucosada al 5 % para sostener glucosa entre 200 y 250 mg/dL hasta alcanzar osmolaridad < 300 mOsm/kg y recuperación clínica completa, antes de traslapar a insulina SC.",
+            "ir": "fin_ok",
+            "ok": true,
+            "fb": "Correcto: mantiene descenso osmótico controlado hasta consolidar la hidratación cerebral segura."
+          },
+          {
+            "t": "Suspender de golpe hidratación e insulina en ese instante sin traslape.",
+            "ir": "fin_mal",
+            "ok": false,
+            "fb": "Aún persiste osmolaridad > 300 mOsm/kg y riesgo de recaída hiperglucémica."
+          }
+        ]
+      },
+      "fin_ok": {
+        "texto": "Recuperación progresiva del estado mental sin edema pulmonar ni trombosis. Enseñanza: en HHS la rehidratación precede a la insulina, el potasio >= 3.5 es obligatorio y la osmolaridad debe bajar de forma gradual (3–8 mOsm/kg/h).",
+        "fin": true
+      },
+      "fin_mal": {
+        "texto": "Colapso circulatorio, arritmia o edema cerebral osmótico. Enseñanza: hidratar antes de insulina, usar 0.05 UI/kg/h sin bolos y añadir tromboprofilaxis protege al adulto mayor.",
+        "fin": true
+      }
+    }
+  }
+}

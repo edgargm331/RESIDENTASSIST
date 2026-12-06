@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v0.6";
+const CACHE_NAME = "study-v0.7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -130,7 +130,23 @@ const CORE_ASSETS = [
   "./contenido/radio/radiografia-torax-lectura-sistematica.json",
   "./contenido/radio/tomografia-craneo-trauma-evc.json",
   "./contenido/radio/ultrasonido-fast-efast-urgencias.json",
-  "./contenido/radio/medios-contraste-seguridad-nefroproteccion.json"
+  "./contenido/radio/medios-contraste-seguridad-nefroproteccion.json",
+  "./contenido/mi/tromboembolia-pulmonar-aguda.json",
+  "./contenido/mi/meningitis-bacteriana-encefalitis.json",
+  "./contenido/mi/estado-hiperosmolar-hiperglucemico.json",
+  "./contenido/mi/crisis-tiroidea-coma-mixedematoso.json",
+  "./contenido/cx/diverticulitis-aguda-complicada.json",
+  "./contenido/cx/colangitis-aguda-coledocolitiasis.json",
+  "./contenido/cx/isquemia-mesenterica-aguda.json",
+  "./contenido/cx/ulcera-peptica-perforada-peritonitis.json",
+  "./contenido/gyo/placenta-previa-desprendimiento-placenta.json",
+  "./contenido/gyo/diabetes-gestacional-control-obstetrico.json",
+  "./contenido/gyo/aborto-espontaneo-enfermedad-trofoblastica.json",
+  "./contenido/gyo/distocia-hombros-parto-instrumentado.json",
+  "./contenido/pedi/enfermedad-kawasaki-pediatrica.json",
+  "./contenido/pedi/meningitis-bacteriana-pediatrica.json",
+  "./contenido/pedi/invaginacion-intestinal-estenosis-pilorica.json",
+  "./contenido/pedi/neumonia-adquirida-comunidad-pediatrica.json"
 ];
 
 self.addEventListener("install", (e) => {

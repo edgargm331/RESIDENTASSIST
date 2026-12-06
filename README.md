@@ -27,7 +27,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── derma/ Derma Assist v1.2 (78 pruebas)
     ├── uci/   UCI Assist v1.2   (77 pruebas, medicina crítica)
     ├── receta/ Recetario v1.22     (100 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 403 genéricos, sin IA)
-    ├── study/ Resident Study v0.6 (46 pruebas, motor de estudio offline SM-2, 15 especialidades activas con 104 temas: 10 en revisión, 94 en borrador)
+    ├── study/ Resident Study v0.7 (47 pruebas, motor de estudio offline SM-2, 15 especialidades activas con 120 temas: 10 en revisión, 110 en borrador)
     ├── enarm/ ENARM Assist v1.2 (51 pruebas, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
     └── tyo/   TyO Assist v68    (86 pruebas)
 ```

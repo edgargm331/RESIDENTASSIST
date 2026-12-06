@@ -1,0 +1,464 @@
+{
+  "esquema": 1,
+  "slug": "tromboembolia-pulmonar-aguda",
+  "titulo": "Tromboembolia pulmonar aguda",
+  "anio": "R2",
+  "minutos": 25,
+  "estado": "borrador",
+  "aprobado": null,
+  "guias": [
+    {
+      "nombre": "ESC/ERS Guidelines for the Diagnosis and Management of Acute Pulmonary Embolism",
+      "anio": 2019
+    },
+    {
+      "nombre": "CHEST Guideline: Antithrombotic Therapy for VTE Disease (2nd Update)",
+      "anio": 2021
+    },
+    {
+      "nombre": "Guía de Práctica Clínica IMSS sobre enfermedad tromboembólica venosa",
+      "anio": "POR PRECISAR"
+    }
+  ],
+  "resumen": {
+    "intro": "La tromboembolia pulmonar aguda es la tercera urgencia cardiovascular más frecuente y una causa prevenible mayor de mortalidad hospitalaria. Su abordaje inmediato exige evaluar estabilidad hemodinámica antes de elegir imagen, confirmar la sospecha según probabilidad pretest y estratificar disfunción del ventrículo derecho para decidir entre anticoagulación sola o reperfusión urgente.",
+    "secciones": [
+      {
+        "titulo": "Probabilidad clínica, dímero D y confirmación diagnóstica",
+        "puntos": [
+          "Si el paciente está hemodinámicamente estable, estimar probabilidad clínica con escalas validadas (Wells o Ginebra revisada). Con probabilidad baja o intermedia, el dímero D ajustado por edad (> 50 años: edad × 10 ng/mL, según ESC 2019 y años de cohorte) descarta embolia con alto valor predictivo negativo.",
+          "Con probabilidad clínica alta o dímero D positivo, la angiotomografía pulmonar multicorte es el estudio de elección; omitir el dímero D cuando la probabilidad pretest es alta.",
+          "En paciente inestable (choque o hipotensión), no retrasar la reanimación para llevarlo a tomografía: un ecocardiograma transtorácico al pie de la cama que muestre sobrecarga aguda del ventrículo derecho y signo de McConnell respalda trombólisis de rescate si no es posible confirmar de inmediato por angiotomografía."
+        ]
+      },
+      {
+        "titulo": "Estratificación de riesgo (ESC 2019)",
+        "puntos": [
+          "Riesgo alto (antes masiva): hipotensión sistólica < 90 mmHg o caída >= 40 mmHg por > 15 min, necesidad de vasopresores o paro cardiorrespiratorio.",
+          "Riesgo intermedio-alto: paciente normotenso con PESI clase III–V (o sPESI >= 1) MÁS disfunción del ventrículo derecho por ecocardiograma o tomografía (relación VD/VI > 1.0) MÁS troponina elevada.",
+          "Riesgo intermedio-bajo: normotenso con sPESI >= 1 y solo uno (o ninguno) de los marcadores VD o troponina positivos. Riesgo bajo: sPESI = 0 y sin disfunción del ventrículo derecho."
+        ]
+      },
+      {
+        "titulo": "Anticoagulación, trombólisis y contraindicaciones",
+        "puntos": [
+          "Si la sospecha es intermedia o alta y no hay sangrado activo, iniciar anticoagulación parenteral empírica mientras llega el estudio diagnóstico (enoxaparina 1 mg/kg SC c/12 h o 1.5 mg/kg/día con TFG >= 30 mL/min; ajustar en obesidad extrema y con TFG < 30 mL/min preferir heparina no fraccionada IV ajustada por TTPa; dosis exacta institucional POR PRECISAR).",
+          "En riesgo alto sin contraindicación absoluta de sangrado, administrar trombólisis sistémica urgente (ej. alteplasa 100 mg IV en 2 h o régimen acelerado en paro; valorar contraindicaciones intracraneales).",
+          "En riesgo intermedio-alto NO se recomienda trombólisis sistémica de rutina por riesgo de hemorragia intracraneal; vigilar en terapia y reservar reperfusión (trombólisis o embolectomía/catéter) ante descompensación hemodinámica."
+        ]
+      }
+    ],
+    "tabla_rapida": {
+      "titulo": "Estratificación ESC 2019 y conducta inicial",
+      "columnas": [
+        "Categoría",
+        "Criterios clave",
+        "Conducta inicial"
+      ],
+      "filas": [
+        [
+          "Riesgo alto",
+          "PAS < 90 mmHg, choque o vasopresores",
+          "HNF IV + trombólisis sistémica urgente (o embolectomía si contraindicada)"
+        ],
+        [
+          "Intermedio-alto",
+          "Normotenso, sPESI >= 1, disfunción VD + troponina (+)",
+          "Anticoagulación parenteral (HBPM/HNF) + vigilancia estrecha en unidad monitorizada"
+        ],
+        [
+          "Bajo",
+          "Normotenso, sPESI = 0, sin disfunción VD ni troponina",
+          "Anticoagulación oral directa (apixabán o rivaroxabán) o HBPM y valorar egreso temprano"
+        ]
+      ]
+    },
+    "perlas": [
+      "Con probabilidad clínica alta por Wells (> 6 puntos) NO pidas dímero D: pasa directo a angiotomografía pulmonar.",
+      "La taquicardia sinusal inexplicable y el patrón S1Q3T3 son útiles en el electrocardiograma, pero su ausencia nunca descarta embolia pulmonar.",
+      "Evita sobrecargas agresivas de líquidos (> 500 mL) en embolia pulmonar con disfunción del ventrículo derecho: distienden más el VD y desplazan el tabique hacia el VI reduciendo el gasto cardíaco."
+    ],
+    "banderas_rojas": [
+      "Hipotensión sostenida (< 90 mmHg), síncope con hipoxemia o lactato elevado por bajo gasto ventricular derecho.",
+      "Elevación combinada de troponina + disfunción ecocardiográfica del ventrículo derecho en paciente normotenso (riesgo de deterioro súbito en las primeras 48 horas).",
+      "Sangrado intracraneal o cirugía mayor reciente en paciente con riesgo alto: requiere valoración inmediata para trombectomía mecánica o filtro de vena cava según protocolo."
+    ]
+  },
+  "novedades": [
+    {
+      "anio": 2021,
+      "texto": "Las guías CHEST 2021 consolidaron los anticoagulantes orales directos (apixabán, rivaroxabán) sobre antagonistas de vitamina K para la mayoría de casos sin síndrome antifosfolípido triple positivo."
+    }
+  ],
+  "enlaces_assist": [
+    {
+      "etiqueta": "Abrir MI Assist",
+      "href": "../mi/"
+    }
+  ],
+  "tarjetas": [
+    {
+      "id": "t1",
+      "f": "Umbral de dímero D ajustado por edad en mayores de 50 años (ESC 2019)",
+      "r": "Edad × 10 ng/mL (en unidades equivalentes de fibrinógeno) cuando la probabilidad clínica es baja o intermedia."
+    },
+    {
+      "id": "t2",
+      "f": "¿Cuándo NO se solicita dímero D ante sospecha de embolia pulmonar?",
+      "r": "Cuando la probabilidad clínica es alta (> 6 puntos en Wells o alta en Ginebra revisada) o cuando el paciente está inestable."
+    },
+    {
+      "id": "t3",
+      "f": "Definición hemodinámica de tromboembolia pulmonar de riesgo alto",
+      "r": "Paro cardiorrespiratorio, choque obstructivo o hipotensión persistente (PAS < 90 mmHg o descenso >= 40 mmHg > 15 min sin otra causa)."
+    },
+    {
+      "id": "t4",
+      "f": "Criterios completos de riesgo intermedio-alto (ESC 2019)",
+      "r": "Normotensión + sPESI >= 1 + disfunción del ventrículo derecho (eco o angio-TC) + elevación de troponina."
+    },
+    {
+      "id": "t5",
+      "f": "Hallazgo ecocardiográfico clásico de sobrecarga aguda del ventrículo derecho",
+      "r": "Signo de McConnell: acinesia de la pared libre media del ventrículo derecho con contractilidad apical preservada."
+    },
+    {
+      "id": "t6",
+      "f": "Conducta ante paciente inestable sin posibilidad de traslado seguro a angiotomografía",
+      "r": "Ecocardiograma transtorácico al pie de cama para buscar disfunción aguda del VD; si es positivo y no hay otra causa, considerar reperfusión de urgencia."
+    },
+    {
+      "id": "t7",
+      "f": "Anticoagulación preferida inicialmente en inestabilidad grave o TFG < 30 mL/min",
+      "r": "Heparina no fraccionada intravenosa por vida media corta y reversibilidad rápida con protamina."
+    },
+    {
+      "id": "t8",
+      "f": "Efecto de administrar bolos grandes de solución salina (> 1 L) en el VD dilatado",
+      "r": "Sobredistiende el ventrículo derecho, desplaza el tabique interventricular hacia la izquierda y empeora el gasto cardíaco."
+    },
+    {
+      "id": "t9",
+      "f": "Indicación de trombólisis sistémica en riesgo intermedio-alto normotenso",
+      "r": "No se recomienda de rutina por el riesgo de hemorragia intracraneal; se reserva como rescate ante deterioro hemodinámico."
+    },
+    {
+      "id": "t10",
+      "f": "Contraindicación clásica de DOACs en tromboembolia venosa según ESC/CHEST",
+      "r": "Síndrome antifosfolípido confirmado (especialmente triple positivo), embarazo/lactancia o aclaramiento renal severamente reducido."
+    },
+    {
+      "id": "t11",
+      "f": "Relación VD/VI considerada anormal en angiotomografía pulmonar",
+      "r": "Cociente diámetro VD/VI > 1.0 en corte axial de cuatro cámaras."
+    },
+    {
+      "id": "t12",
+      "f": "Indicación principal de filtro de vena cava inferior en embolia pulmonar aguda",
+      "r": "Contraindicación absoluta para anticoagulación terapéutica o recurrencia documentada pese a anticoagulación óptima."
+    }
+  ],
+  "preguntas": [
+    {
+      "id": "p1",
+      "caso": "Mujer de 62 años con inmovilización reciente por fractura de tibia presenta disnea súbita, FC 118 lpm, saturación 86 %, edema asimétrico de pierna derecha y PA 116/74 mmHg. Puntaje de Wells 7.5.",
+      "pregunta": "¿Cuál es la conducta diagnóstica y terapéutica inicial más adecuada?",
+      "opciones": [
+        {
+          "t": "Solicitar dímero D y esperar resultado antes de decidir anticoagulación o tomografía.",
+          "ok": false,
+          "e": "Con probabilidad clínica alta (Wells > 6), un dímero D negativo no excluye embolia y solo retrasa el diagnóstico."
+        },
+        {
+          "t": "Iniciar anticoagulación parenteral empírica (tras descartar sangrado activo) y solicitar angiotomografía pulmonar directa.",
+          "ok": true,
+          "e": "Correcto: la probabilidad clínica alta obliga a ir directo a angiotomografía pulmonar e iniciar anticoagulación sin demora si no hay contraindicación."
+        },
+        {
+          "t": "Administrar alteplasa 100 mg IV de inmediato antes de cualquier estudio de imagen.",
+          "ok": false,
+          "e": "La paciente está normotensa; la trombólisis sistémica de entrada se reserva para riesgo alto (hipotensión/choque)."
+        },
+        {
+          "t": "Indicar únicamente radiografía de tórax y citar a consulta externa de neumología.",
+          "ok": false,
+          "e": "Una radiografía normal no descarta embolia pulmonar y requiere abordaje urgente."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "caso": "Varón de 58 años ingresado con tromboembolia pulmonar confirmada. PA 108/68 mmHg, sPESI 2, troponina I elevada y relación VD/VI 1.25 en angiotomografía.",
+      "pregunta": "¿Cómo se clasifica su riesgo temprano y qué conducta procede?",
+      "opciones": [
+        {
+          "t": "Riesgo bajo; alta inmediata con seguimiento ambulatorio.",
+          "ok": false,
+          "e": "Tiene sPESI >= 1, disfunción ventricular derecha y troponina positiva."
+        },
+        {
+          "t": "Riesgo intermedio-alto; anticoagulación terapéutica y monitorización estrecha por riesgo de descompensación.",
+          "ok": true,
+          "e": "Correcto: normotenso con sPESI >= 1 + disfunción VD + troponina positiva define riesgo intermedio-alto; requiere monitoreo continuo para trombólisis de rescate solo si se inestabiliza."
+        },
+        {
+          "t": "Riesgo alto; fibrinólisis sistémica obligatoria inmediata pese a normotensión.",
+          "ok": false,
+          "e": "La evidencia (PEITHO) mostró mayor sangrado intracraneal sin beneficio neto en mortalidad usando trombólisis rutinaria en normotensos."
+        },
+        {
+          "t": "Riesgo intermedio-bajo; suspender anticoagulación y vigilar con troponina seriada.",
+          "ok": false,
+          "e": "Ambos marcadores (imagen y laboratorio) están positivos y suspender anticoagulación es peligroso."
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "caso": "Paciente de 66 años acude con disnea leve, sin antecedentes de trombosis, frecuencia cardíaca 84 lpm, sin hemoptisis ni edema asimétrico (Wells 1.5, probabilidad baja).",
+      "pregunta": "¿Qué valor de dímero D ajustado por edad permite descartar embolia pulmonar?",
+      "opciones": [
+        {
+          "t": "Menor de 500 ng/mL estrictamente en cualquier edad.",
+          "ok": false,
+          "e": "En > 50 años el umbral tradicional de 500 aumenta falsos positivos; las guías validan ajustar por edad."
+        },
+        {
+          "t": "Menor de 660 ng/mL (edad × 10 ng/mL).",
+          "ok": true,
+          "e": "Correcto: en mayores de 50 años con probabilidad baja o intermedia, el límite ajustado es edad × 10 ng/mL (66 × 10 = 660)."
+        },
+        {
+          "t": "Menor de 1,320 ng/mL.",
+          "ok": false,
+          "e": "Equivaldría a edad × 20, lo cual reduce sensibilidad diagnóstica."
+        },
+        {
+          "t": "El dímero D nunca puede descartar embolia pulmonar aunque sea negativo.",
+          "ok": false,
+          "e": "Con probabilidad baja/intermedia, su valor predictivo negativo supera el 99 %."
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "caso": "Mujer de 70 años en posoperatorio de artroplastia de rodilla hace 10 días presenta síncope súbito, PA 76/48 mmHg, SatO2 80 % y dilatación aguda del ventrículo derecho en ecocardiograma al pie de cama.",
+      "pregunta": "¿Qué parámetro hemodinámico requiere cuidado inmediato durante la reanimación?",
+      "opciones": [
+        {
+          "t": "Administrar cargas repetidas de 2,000 mL de solución salina para subir la precarga.",
+          "ok": false,
+          "e": "El volumen excesivo empeora la dilatación del VD y reduce el llenado del VI por interdependencia ventricular."
+        },
+        {
+          "t": "Evitar sobrecarga excesiva de líquidos (limitar bolo inicial a <= 500 mL si hay hipovolemia), iniciar vasopresor (norepinefrina) y valorar reperfusión urgente.",
+          "ok": true,
+          "e": "Correcto: en choque obstructivo por embolia pulmonar de alto riesgo, la norepinefrina mantiene perfusión coronaria derecha y se evalúa trombólisis o intervención."
+        },
+        {
+          "t": "Administrar furosemida IV en bolo de 80 mg para descongestionar el ventrículo derecho.",
+          "ok": false,
+          "e": "Los diuréticos de asa empeoran el choque obstructivo en un VD dependiente de precarga moderada."
+        },
+        {
+          "t": "Esperar 24 horas con enoxaparina subcutánea antes de valorar reperfusión.",
+          "ok": false,
+          "e": "El choque obstructivo conlleva mortalidad inmediata y requiere estrategia de reperfusión pronta."
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "caso": "Varón de 54 años con enfermedad renal crónica etapa 4 (TFG estimada 22 mL/min) tiene confirmación de tromboembolia pulmonar segmentaria y está normotenso.",
+      "pregunta": "¿Qué anticoagulante parenteral inicial es más seguro administrar?",
+      "opciones": [
+        {
+          "t": "Enoxaparina 1 mg/kg SC c/12 h a dosis plena sin vigilancia.",
+          "ok": false,
+          "e": "La enoxaparina se acumula significativamente con TFG < 30 mL/min aumentando riesgo de sangrado grave."
+        },
+        {
+          "t": "Heparina no fraccionada IV en infusión continua monitorizada con TTPa.",
+          "ok": true,
+          "e": "Correcto: no depende de depuración renal significativa y su efecto es fácilmente ajustable y reversible."
+        },
+        {
+          "t": "Dabigatrán 150 mg VO cada 12 h desde la primera hora.",
+          "ok": false,
+          "e": "El dabigatrán tiene alta eliminación renal y está contraindicado con depuración < 30 mL/min; además requiere 5–10 días de terapia parenteral previa."
+        },
+        {
+          "t": "Ácido acetilsalicílico 300 mg VO diarios como monoterapia.",
+          "ok": false,
+          "e": "La antiagregación plaquetaria es insuficiente para tratar embolia pulmonar aguda."
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "caso": "Paciente con diagnóstico confirmado de tromboembolia pulmonar aguda y antecedente reciente de hemorragia digestiva alta activa con descenso de hemoglobina de 3 g/dL.",
+      "pregunta": "¿Cuál es la medida indicada ante contraindicación absoluta de anticoagulación?",
+      "opciones": [
+        {
+          "t": "Trombólisis sistémica a media dosis.",
+          "ok": false,
+          "e": "El sangrado activo grave es contraindicación absoluta para trombólisis y anticoagulación."
+        },
+        {
+          "t": "Colocación temporal de filtro de vena cava inferior y tratar el foco hemorrágico para iniciar anticoagulación en cuanto sea seguro.",
+          "ok": true,
+          "e": "Correcto: el filtro temporal previene nueva embolización mientras se controla la hemorragia."
+        },
+        {
+          "t": "Alta a domicilio solo con medias de compresión graduada.",
+          "ok": false,
+          "e": "Sin protección mecánica o anticoagulación el riesgo de nueva embolia fatal es alto."
+        },
+        {
+          "t": "Iniciar warfarina sin heparina desde el primer día.",
+          "ok": false,
+          "e": "Cualquier anticoagulante está contraindicado durante sangrado activo grave."
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "caso": "Varón de 42 años sin comorbilidades sufre fractura costal tras caída y acude con taquicardia e hipoxemia; se sospecha embolia pulmonar masiva pero desarrolla síndrome antifosfolípido triple positivo en su estudio de trombofilia.",
+      "pregunta": "¿Qué anticoagulante oral a largo plazo se prefiere tras estabilización?",
+      "opciones": [
+        {
+          "t": "Rivaroxabán 20 mg cada 24 h.",
+          "ok": false,
+          "e": "Los estudios TRAPS y EINSTEIN mostraron más eventos trombóticos con DOACs frente a warfarina en SAF triple positivo."
+        },
+        {
+          "t": "Antagonista de vitamina K (warfarina/acenocumarol) con meta de INR 2.0–3.0.",
+          "ok": true,
+          "e": "Correcto: en síndrome antifosfolípido confirmado (sobre todo triple positivo) la warfarina sigue siendo el estándar frente a DOACs."
+        },
+        {
+          "t": "Clopidogrel 75 mg diarios de forma indefinida.",
+          "ok": false,
+          "e": "No sustituye la anticoagulación oral en tromboembolia venosa."
+        },
+        {
+          "t": "Suspender anticoagulación al mes.",
+          "ok": false,
+          "e": "El SAF requiere anticoagulación prolongada/indefinida mientras persista el riesgo."
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "caso": "En el electrocardiograma de un paciente con dolor torácico pleurítico e hipoxemia súbita se observa taquicardia sinusal de 124 lpm e inversión de ondas T en V1–V4.",
+      "pregunta": "¿Qué refleja con mayor probabilidad la inversión de T precordial derecha en este contexto?",
+      "opciones": [
+        {
+          "t": "Sobrecarga aguda del ventrículo derecho asociada a embolia pulmonar.",
+          "ok": true,
+          "e": "Correcto: la inversión de T en V1–V4 indica distensión/isquemia ventricular derecha aguda y suele correlacionar con gravedad."
+        },
+        {
+          "t": "Descarta por completo tromboembolia pulmonar porque sugiere pericarditis.",
+          "ok": false,
+          "e": "La pericarditis da elevación difusa cóncava del ST y descenso del PR, no sobrecarga aislada de V1–V4."
+        },
+        {
+          "t": "Es un hallazgo exclusivo de tromboembolia de riesgo bajo.",
+          "ok": false,
+          "e": "Se asocia frecuentemente a disfunción del VD y mayor riesgo de complicaciones."
+        },
+        {
+          "t": "Indica hiperkalemia grave > 7.5 mmol/L.",
+          "ok": false,
+          "e": "La hiperkalemia produce ondas T picudas y simétricas, no inversión aislada por sobrecarga del VD."
+        }
+      ]
+    }
+  ],
+  "caso": {
+    "titulo": "Disnea súbita e inestabilidad tras cirugía ortopédica",
+    "inicio": "n1",
+    "nodos": {
+      "n1": {
+        "texto": "Mujer de 64 años en el día 6 tras fijación de cadera presenta síncope al intentar deambular. Llega a reanimación con PA 82/50 mmHg, FC 128 lpm, FR 30 rpm y SatO2 83 % al aire ambiente. Sin sangrado visible en la herida quirúrgica.",
+        "opciones": [
+          {
+            "t": "Administrar oxígeno suplementario, norepinefrina para sostener presión arterial, heparina no fraccionada IV (si no hay sangrado activo) y realizar ecocardiograma transtorácico urgente al pie de cama.",
+            "ir": "n2",
+            "ok": true,
+            "fb": "Correcto: paciente en choque obstructivo; la ecocardiografía portátil orienta de inmediato sin arriesgar un traslado inestable."
+          },
+          {
+            "t": "Administrar 2,000 mL de solución salina rápida y trasladar sola al tomógrafo sin monitorización ni vasopresor.",
+            "ir": "e1",
+            "ok": false,
+            "error_critico": true,
+            "fb": "Error crítico: el volumen excesivo colapsa más el VI por desplazamiento septal y trasladar a un paciente en choque sin soporte es peligroso."
+          }
+        ]
+      },
+      "e1": {
+        "texto": "Durante la carga rápida de volumen la presión cae a 68/40 mmHg y aumenta la distensión yugular. La paciente sigue inestable antes de entrar al tomógrafo.",
+        "opciones": [
+          {
+            "t": "Corregir de inmediato: suspender líquidos rápidos, iniciar norepinefrina IV, realizar ecocardiograma en sala de choque y preparar infusión de heparina no fraccionada.",
+            "ir": "n2",
+            "ok": false,
+            "fb": "Estabilizar en sala de choque corrige el error inicial, aunque no suma acierto por el deterioro evitable."
+          },
+          {
+            "t": "Indicar otros 1,500 mL de cristaloide antes de llamar a terapia intensiva.",
+            "ir": "fin_mal",
+            "ok": false,
+            "error_critico": true,
+            "fb": "Persistir en sobrecarga hídrica precipita paro por falla ventricular derecha."
+          }
+        ]
+      },
+      "n2": {
+        "texto": "El ecocardiograma junto a la cama revela dilatación marcada del ventrículo derecho, movimiento septal paradójico y signo de McConnell, con trombo en tránsito en aurícula derecha. Persiste con PA 80/48 mmHg bajo norepinefrina y sin antecedente neuroquirúrgico ni sangrado intracraneal.",
+        "opciones": [
+          {
+            "t": "Confirmar tromboembolia pulmonar de riesgo alto y administrar trombólisis sistémica urgente (revisando contraindicaciones absolutas) manteniendo anticoagulación.",
+            "ir": "n3",
+            "ok": true,
+            "fb": "Correcto: la trombólisis reduce rápidamente la poscarga pulmonar derecha en riesgo alto."
+          },
+          {
+            "t": "Posponer toda reperfusión 24 horas esperando el dímero D del laboratorio.",
+            "ir": "fin_mal",
+            "ok": false,
+            "error_critico": true,
+            "fb": "El dímero D no tiene utilidad aquí y la demora conlleva altísima mortalidad."
+          }
+        ]
+      },
+      "n3": {
+        "texto": "Tras la trombólisis y vigilancia en terapia intensiva, la PA mejora a 114/70 mmHg, se retira progresivamente la norepinefrina y la SatO2 sube a 94 %. A las 48 horas se encuentra estable, sin sangrados y con función renal conservada (TFG 68 mL/min).",
+        "opciones": [
+          {
+            "t": "Transicionar de heparina no fraccionada a anticoagulación terapéutica de mantenimiento (p. ej. DOAC o HBPM según protocolo), buscar trombosis venosa residual y planear duración mínima de 3 meses.",
+            "ir": "fin_ok",
+            "ok": true,
+            "fb": "Correcto: consolidar la anticoagulación evita recurrencia temprana mientras se evalúan factores reversibles."
+          },
+          {
+            "t": "Suspender toda anticoagulación al terminar la trombólisis para evitar hematomas en la cadera.",
+            "ir": "fin_mal",
+            "ok": false,
+            "fb": "Sin anticoagulación posterior la retrombosis temprana es muy frecuente."
+          }
+        ]
+      },
+      "fin_ok": {
+        "texto": "Recuperación hemodinámica favorable sin secuelas hemorrágicas. Enseñanza: en embolia pulmonar de alto riesgo, la ecocardiografía portátil permite confirmar sobrecarga del VD sin traslados riesgosos, se evita sobrecargar volumen y se reperfusiona oportunamente.",
+        "fin": true
+      },
+      "fin_mal": {
+        "texto": "Paro cardiorrespiratorio por falla ventricular derecha o recurrencia trombótica. Enseñanza: respetar límites de líquidos en VD sobrecargado, evitar demoras innecesarias en alto riesgo y continuar anticoagulación posreperfusión.",
+        "fin": true
+      }
+    }
+  }
+}
