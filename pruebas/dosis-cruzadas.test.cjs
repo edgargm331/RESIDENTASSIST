@@ -82,3 +82,12 @@ test("Urg: tramadol en Grupo II (fila 31, Urg v1.8)", () => {
   assert.doesNotMatch(u, /name: "Tramadol[^"]*",\s*group:\s*"III"/, "Urg sin tramadol en III");
   assert.match(u, /Dolor Agudo Severo \(Controlado Grupo II\)/, "Urg título del protocolo");
 });
+
+test("Adrenalina IM en anafilaxia: 0.01 mg/kg, tope 0.3 mg < 12 años y 0.5 mg ≥ 12 años (fila 14)", () => {
+  const urg = leer("apps/urg/index.html");
+  assert.match(urg, /capMg = hasAge \? \(Number\(age\) < 12 \? 0\.3 : 0\.5\) : \(w < 30 \? 0\.3 : 0\.5\)/, "Urg");
+  assert.match(PEDI, /const tope = Number\.isFinite\(edadAnios\) && edadAnios >= 0 \? \(edadAnios < 12 \? 0\.3 : 0\.5\) : \(peso < 30 \? 0\.3 : 0\.5\);/, "Pedi");
+  assert.match(PEDI, /Math\.min\(tope, Math\.round\(\(peso \* 0\.01 \+ Number\.EPSILON\) \* 100\) \/ 100\)/, "Pedi 0.01 mg/kg con el redondeo de Urg");
+  assert.match(urg, /function round\(v, d\) \{[^}]*Number\.EPSILON/, "Urg redondea con EPSILON");
+  assert.match(PEDI, /Anafilaxia · Adrenalina IM 1:1,000 \(1 mg\/mL\) — NO IV/, "Pedi rótulo distinto de RCP 1:10,000");
+});

@@ -165,7 +165,8 @@
 
 ### Fase 2 · «POR PRECISAR» de mayor riesgo (dosis y criterios urgentes primero)
 - **Versiones:**
-  - Pedi v1.11: adrenalina IM en anafilaxia (copiada de Urg; dosis ya aprobada en la fila 14).
+  - ✅ Pedi v1.11: adrenalina IM en anafilaxia (copiada de Urg; dosis ya aprobada en la fila 14).
+  - ✅ Urg v1.8: tramadol en Grupo II (fila 31).
   - MG v1.6.6: «Grado» → «Etapa» (AHA/ACC 2025).
   - MG v1.6.7: embarazo con labetalol o nifedipino LP en lugar de amlodipino.
   - Oftalmo v1.6–v1.8: acetazolamida, manitol y prednisona en arteritis de células gigantes.

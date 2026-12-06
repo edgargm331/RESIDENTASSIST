@@ -22,7 +22,8 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
   - confirmar el puente v34 y v35 en Cloudflare;
   - los pendientes nuevos de `DOSIS-CANONICAS.md` (rosuvastatina con TFG < 30, paracetamol entre 44.5 y 50 kg, amoxicilina-clavulanato pediátrica, etc.).
 - **Urg v1.8 (hecha):** tramadol en Grupo II (fila 31).
-- **Siguiente:** Fase 2 del plan maestro, empezando por Pedi v1.11 (adrenalina IM).
+- **Pedi v1.11 (hecha):** adrenalina IM en anafilaxia en la hoja PALS (fila 14, igual que Urg).
+- **Siguiente:** Fase 2: MG v1.6.6 («Grado» → «Etapa») y v1.6.7 (embarazo), que esperan la decisión del médico.
 
 ## Tanda: Derma y UCI + Hub v0.11 (5 dic 2026)
 - **Derma Assist v1.0** (`apps/derma/`, 75 pruebas) y **UCI Assist v1.0** (`apps/uci/`, 75 pruebas), plantilla A derivadas de ORL (UCI sin receta). Propuestas: `docs/PROPUESTA-DERMA-v1.0.md`, `docs/PROPUESTA-CRITICA-v1.0.md`.

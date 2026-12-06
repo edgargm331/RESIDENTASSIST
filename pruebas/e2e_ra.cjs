@@ -297,7 +297,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['cx', 'cx-assist-v1.10', /Cx Assist/],
     ['gyo', 'gyo-assist-v1.9', /GyO Assist/],
     ['mi', 'mi-assist-v1.9', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.10', /Pedi Assist/],
+    ['pedi', 'pedi-assist-v1.11', /Pedi Assist/],
     ['orl', 'orl-assist-v1.6', /ORL Assist/],
     ['oftalmo', 'oftalmo-assist-v1.5', /Oftalmo Assist/],
     ['radio', 'radio-assist-v1.4', /Radio Assist/],

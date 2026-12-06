@@ -15,7 +15,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── cx/    Cx Assist v1.10    (52 pruebas)
     ├── gyo/   GyO Assist v1.9   (53 pruebas)
     ├── mi/    MI Assist v1.9    (55 pruebas)
-    ├── pedi/  Pedi Assist v1.10  (58 pruebas)
+    ├── pedi/  Pedi Assist v1.11  (59 pruebas)
     ├── psiq/  Psiq Assist v1.9  (53 pruebas)
     ├── urg/   Urg Assist v1.8   (60 pruebas)
     ├── anest/ Anest Assist v1.8 (58 pruebas, tema Base44)

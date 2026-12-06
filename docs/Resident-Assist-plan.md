@@ -10,7 +10,7 @@
 | MG | `residentassist.app/apps/mg/` | v1.6.5 (100 pruebas, aviso Beers 2023 de metocarbamol en ≥ 65 años, DM2, Lípidos ACC/AHA 2026 con PREVENT y seguimiento de HTA AHA/ACC 2025 en «Crónicos», autocompletado CIE-10 OMS, anonimizado estricto `ra-estricto` con RACore 1.1: vista previa «Esto es lo que va a la IA», sin «falso positivo» y falla cerrada; historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.9 (53 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | MI | `residentassist.app/apps/mi/` | v1.9 (55 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
-| Pedi | `residentassist.app/apps/pedi/` | v1.10 (58 pruebas, tope de amoxicilina en OMA 2,000 mg por toma y 4,000 mg/día, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
+| Pedi | `residentassist.app/apps/pedi/` | v1.11 (59 pruebas, adrenalina IM en anafilaxia en la hoja PALS, tope de amoxicilina en OMA 2,000 mg por toma y 4,000 mg/día, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | Cx | `apps/cx/` | v1.10 (52 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | Psiq | `apps/psiq/` | v1.9 (53 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA) |
 | Urg | `apps/urg/` | v1.7 (59 pruebas, anonimizado estricto `ra-estricto` con RACore 1.1 y vista previa IA), Vision IA con recorte |
@@ -132,7 +132,7 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (5 dic 2026)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 100/100 (v1.6.5, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 52/52 (v1.10), GyO 53/53 (v1.9), MI 55/55 (v1.9), Pedi 58/58 (v1.10), ORL 72/72 (v1.6), Oftalmo 69/69 (v1.5), Radio 54/54 (v1.4), Derma 77/77 (v1.1), UCI 76/76 (v1.1), Psiq 53/53 (v1.9), Urg 60/60 (v1.8), Geri 52/52 (v1.7), Anest 58/58 (v1.8), Recetario 99/99 (v1.21), Ritmo 12/12 (v1.0), Resident Study 44/44 (v0.4), ENARM 49/49 (v1.0) y TyO 81/81 (v66, dentro de `apps/tyo/`).
+- **Autodiagnóstico, en tema oscuro y claro:** MG 100/100 (v1.6.5, núcleo RACore 1.1, CIE-10 offline, historia clínica NOM-004), Cx 52/52 (v1.10), GyO 53/53 (v1.9), MI 55/55 (v1.9), Pedi 59/59 (v1.11), ORL 72/72 (v1.6), Oftalmo 69/69 (v1.5), Radio 54/54 (v1.4), Derma 77/77 (v1.1), UCI 76/76 (v1.1), Psiq 53/53 (v1.9), Urg 60/60 (v1.8), Geri 52/52 (v1.7), Anest 58/58 (v1.8), Recetario 99/99 (v1.21), Ritmo 12/12 (v1.0), Resident Study 44/44 (v0.4), ENARM 49/49 (v1.0) y TyO 81/81 (v66, dentro de `apps/tyo/`).
 - **Punta a punta (`pruebas/e2e_ra.cjs`), Hub y 19 módulos en un solo origen con el puente local:** 164/164 (5 dic 2026). Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
