@@ -209,7 +209,7 @@
   3. Meta del banco de ENARM: **280 reactivos** antes de anunciar el simulacro completo.
 
 ### Fase 4 · Núcleo y deuda técnica
-- ✅ **RACore 1.2** (`core/ra-core-1.2.js`, 6 dic 2026, fila 49) y MG v1.6.11 la usa. Falta migrar las demás apps (una versión cada una) y el punto de «−» (va en su propia versión):
+- ✅ **RACore 1.2** (`core/ra-core-1.2.js`, 6 dic 2026, fila 49) en las 14 apps que mandan notas a la IA (MG v1.6.11; Cx, GyO y MI v1.12, Pedi v1.14, ORL y Oftalmo v1.10, Radio v1.7, Derma y UCI v1.3, Psiq v1.12, Geri v1.10, Urg v1.11, Anest v1.10). Queda el punto de «−» (va en su propia versión):
   - oculta «cama N» antes de enviar a la IA;
   - normaliza «−» solo para detectar, sin alterar el texto enviado;
   - se migra app por app, una versión cada una.
