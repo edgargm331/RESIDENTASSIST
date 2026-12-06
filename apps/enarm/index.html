@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       ENARM Assist v1.0 · Tema "Base44" (Núcleo Resident Assist)
+       ENARM Assist v1.1 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -307,7 +307,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.0</span></h1>
+        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.1</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el ENARM">—</button>
@@ -418,9 +418,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (49 pruebas)</h4>
+              <h4>Autodiagnóstico (50 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la calificación y la curva de fatiga, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (49)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (50)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -428,7 +428,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.0</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.1</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original alineado a Guías de Práctica Clínica (CENETEC) y Normas Oficiales Mexicanas vigentes, citadas en cada caso. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -442,7 +442,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.0 · Offline · Contenido en borrador</div>
+    <div class="app-foot">ENARM Assist v1.1 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -471,7 +471,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.0", cacheName: "enarm-v1.0", prefix: "ra_v1_enarm_", tests: 49, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.1", cacheName: "enarm-v1.1", prefix: "ra_v1_enarm_", tests: 50, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -1284,7 +1284,11 @@
         await t("46. Respaldo: solo junta claves ra_v1_enarm_* y 600,000 iteraciones por defecto", () => { const m = memStore({ ra_v1_enarm_a: "1", ra_v1_apikey: "s", ra_v1_proxy_token: "t", ra_v1_study_x: "2", tyo_x: "3" }); return Object.keys(bkCollect(m)).join() === "ra_v1_enarm_a" && BK_ITER === 600000 && (!RAC || RAC.crypto.ITER === 600000); });
         await t("47. Respaldo: cifrar y descifrar ida y vuelta (AES-GCM 256)", async () => { const env = await bkSeal({ ra_v1_enarm_a: "1" }, "clave-prueba-1", 1000); const r = await bkOpen(env, "clave-prueba-1"); return env.format === BK_FORMAT && !JSON.stringify(env).includes("ra_v1_enarm_a") && r.ra_v1_enarm_a === "1"; });
         await t("48. Respaldo: contraseña incorrecta falla y se descartan claves ajenas", async () => { const env = await bkSeal({ ra_v1_enarm_a: "1", ra_v1_apikey: "s", ra_v1_mg_x: "2" }, "clave-prueba-1", 1000); let fallo = false; try { await bkOpen(env, "otra-clave-22"); } catch (_) { fallo = true; } const r = await bkOpen(env, "clave-prueba-1"); return fallo && Object.keys(r).join() === "ra_v1_enarm_a"; });
-        await t("49. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("49. CAD (fila 36): el caso enseña K ≥ 3.5 mEq/L para iniciar insulina y ya no 3.3", () => {
+          const r2 = S.D && S.D.rx.enarm_mi_c002_r2, r3 = S.D && S.D.rx.enarm_mi_c002_r3;
+          return !!r2 && !!r3 && r3.r.opciones[r3.r.correcta] === "Potasio sérico ≥ 3.5 mEq/L" && /K es < 3\.5 mEq\/L/.test(r3.r.explicacion) && /≥ 3\.5 mEq\/L/.test(r2.r.explicacion) && !/≥ 3\.3/.test(r2.r.explicacion + r3.r.opciones.join(" "));
+        });
+        await t("50. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;
