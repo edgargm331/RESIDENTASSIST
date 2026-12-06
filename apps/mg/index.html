@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.6.5 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.6.6 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -658,7 +658,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.6.5</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.6.6</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1677,7 +1677,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.6.5</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.6.6</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1746,7 +1746,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.5</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.6</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1786,8 +1786,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (100 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (100)</button>
+        <h4>Autodiagnóstico determinístico (101 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (101)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1946,7 +1946,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.5", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.6", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -2293,8 +2293,8 @@
         const pam = (pas + 2 * pad) / 3, pp = pas - pad;
         let est = "Normal", cls = "ok", rec = "Mantener estilo de vida saludable.";
         if (pas >= 180 || pad >= 120) { est = "Crisis hipertensiva"; cls = "danger"; rec = "Descartar de inmediato daño agudo a órgano blanco (Emergencia vs Urgencia HTA)."; }
-        else if (pas >= 140 || pad >= 90) { est = "HTA Grado 2 (AHA) / HTA"; cls = "danger"; rec = "Confirmar diagnóstico (AMPA/MAPA), evaluar riesgo CV y tratamiento farmacológico combinado."; }
-        else if (pas >= 130 || pad >= 80) { est = "HTA Grado 1 (AHA) / Normal-alta"; cls = "warn"; rec = "Cambios en estilo de vida; valorar fármaco si RCV elevado, DM2 o ERC."; }
+        else if (pas >= 140 || pad >= 90) { est = "HTA Etapa 2 (AHA/ACC 2025)"; cls = "danger"; rec = "Confirmar diagnóstico (AMPA/MAPA), evaluar riesgo CV y tratamiento farmacológico combinado."; }
+        else if (pas >= 130 || pad >= 80) { est = "HTA Etapa 1 (AHA/ACC 2025)"; cls = "warn"; rec = "Cambios en estilo de vida; valorar fármaco si RCV elevado, DM2 o ERC."; }
         else if (pas >= 120) { est = "Elevada"; cls = "warn"; rec = "Dieta DASH, reducción de sodio y actividad física aeróbica."; }
         else if (pam < 65) { est = "Hipotensión (PAM <65)"; cls = "danger"; rec = "Evaluar estado de perfusión, volumen y causa de choque."; }
         $("hta-pam").textContent = pam.toFixed(0) + " mmHg"; $("hta-pp").textContent = pp.toFixed(0) + " mmHg";
@@ -5839,7 +5839,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 100 Pruebas Determinísticas Reales
+      // 101 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
@@ -5863,6 +5863,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           ["Receta bloquea nitrofurantoína TFG < 30", () => validateReceta([{ key: "nitrofurantoina", cant: 1, freq: 12, dias: 5 }], { tfg: 25 }).some((w) => w.includes("RENAL"))],
           ["Receta detecta exceso paracetamol hepático", () => validateReceta([{ key: "paracetamol", cant: 2, freq: 8, dias: 3 }], { hepato: true }).some((w) => w.includes("excede"))],
           ["Receta detecta duplicidad de AINEs", () => validateReceta([{ key: "ibuprofeno", cant: 1, freq: 8, dias: 3 }, { key: "naproxeno", cant: 1, freq: 12, dias: 3 }], { tfg: 90 }).some((w) => w.includes("Duplicidad"))],
+          ["v1.6.6 PA: 135/85 = «HTA Etapa 1 (AHA/ACC 2025)», 150/95 = «Etapa 2» y ninguna dice «Grado»", () => {
+            const pas = $("hta-pas"), pad = $("hta-pad"), v0 = [pas.value, pad.value], leer = (a, b) => { pas.value = a; pad.value = b; calcHta(); return $("hta-badge").textContent; };
+            const e1 = leer(135, 85), e2 = leer(150, 95); pas.value = v0[0]; pad.value = v0[1]; calcHta();
+            return e1 === "HTA Etapa 1 (AHA/ACC 2025)" && e2 === "HTA Etapa 2 (AHA/ACC 2025)" && !/Grado/.test(e1 + e2);
+          }],
           ["v1.6.5 Beers 2023: metocarbamol a ≥ 65 años avisa («⚠️ BEERS», sin «⛔») y a 40 años no", () => { const it = [{ key: "metocarbamol", cant: 3, freq: 6, dias: 3 }]; const a = validateReceta(it, { edad: 70 }), b = validateReceta(it, { edad: 40 }); return a.some((w) => w.includes("BEERS")) && !a.some((w) => w.startsWith("⛔")) && !b.some((w) => w.includes("BEERS")); }],
           ["Controlado (tramadol) usa cantidad en letra", () => formatRxItem({ key: "tramadol", cant: 1, freq: 8, dias: 3 }).total.includes("(nueve)")],
           ["Tramadol es Grupo II (LGS art. 245-III/251)", () => MG_DRUGS.tramadol.controlado === "Grupo II" && formatRxItem({ key: "tramadol", cant: 1, freq: 8, dias: 3 }).controlado === "Grupo II"],
