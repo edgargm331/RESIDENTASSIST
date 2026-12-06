@@ -45,7 +45,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.8 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.9 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1601,6 +1601,8 @@
     .pv-p.is-danger { color: var(--danger-ink); }
     .pv-pp { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink); font-size: 0.86em; font-weight: 600; white-space: nowrap; }
     @media print { .pv { display: none !important; } .pv-src { display: block !important; } }
+    /* v-pill-pre: en teléfono la etiqueta del título muestra solo la versión (el nombre ya está al lado) */
+    @media (max-width: 430px) { h1 .pill-pre { display: none; } }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -1663,7 +1665,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip">GERI · v1.8</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.9</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2863,7 +2865,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP-START</span>
       </div>
-      <p class="foot-name">Geri Assist v1.8 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.9 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -3018,9 +3020,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (53 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (54 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 53 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 54 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -4515,7 +4517,7 @@
     // v1.6 · EMITIR EN RECETARIO (ra-receta-borrador 1.0.0)
     // El borrador viaja solo por sessionStorage (10 min). No toca localStorage ni la IA.
     // =========================================================================
-    const RA_APP_VERSION = "1.8";
+    const RA_APP_VERSION = "1.9";
     const RA_INBOX_KEY = "ra_v1_receta_inbox";
     const RA_INBOX_TTL = 10 * 60 * 1000;
 
@@ -5374,7 +5376,7 @@
       // Excluye estrictamente tokens, API keys y fichas PII
       const payload = {
         app: "geri-assist",
-        version: "1.8",
+        version: "1.9",
         exportedAt: new Date().toISOString(),
         theme: localStorage.getItem(KEYS.THEME) || "dark",
         doc: lsGet(KEYS.DOC, null),
@@ -5415,10 +5417,11 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 53 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 54 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runSelfTests() {
       const tests = [
+        ["54. v1.9: en teléfono la etiqueta del título muestra solo la versión y no se corta", () => { const h = document.querySelector("h1"), pre = h && h.querySelector(".pill-pre"); if (!pre) return false; const chica = matchMedia("(max-width: 430px)").matches, oculto = getComputedStyle(pre).display === "none"; return chica ? oculto && h.scrollWidth <= h.clientWidth + 1 : !oculto; }],
         ["53. v1.8: guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, BLOQUEADO en rojo, POR PRECISAR resaltado; el texto original no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-proto-box")],
         ["01. Barthel 100 = Independiente", () => GERI.calcBarthel([10,5,10,5,10,10,10,15,15,10]).cat === "Independiente"],
         ["02. Barthel 75 = Dependencia leve", () => GERI.calcBarthel([10,5,5,5,10,10,5,10,10,5]).cat === "Dependencia leve"],
