@@ -39,3 +39,4 @@
 10. **Metocarbamol, aviso de Beers en el Recetario:** hoy solo está en la nota del catálogo. Agregarlo como alerta requiere una fila nueva.
 11. **Anafilaxia pediátrica, líquidos y adyuvantes:** Pedi v1.11 solo da la dosis de adrenalina IM. El bolo de cristaloide, los antihistamínicos y los esteroides quedan POR PRECISAR. Urg usa dosis de adulto, como la difenhidramina de 25–50 mg.
 12. **AHA PALS 2025:** la hoja PALS de Pedi sigue citando AHA PALS 2020. POR PRECISAR: confirmar que las dosis de RCP no cambiaron.
+13. **Labetalol y nifedipino LP en HTA del embarazo (MG v1.6.7, fila 33):** MG los nombra pero no los receta. Dosis POR PRECISAR (propuesta ACOG para aprobar: labetalol 100–200 mg c/12 h, máx. 2,400 mg/día; nifedipino LP 30–60 mg c/24 h, máx. 120 mg/día).

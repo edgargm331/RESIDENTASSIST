@@ -167,8 +167,8 @@
 - **Versiones:**
   - ✅ Pedi v1.11: adrenalina IM en anafilaxia (copiada de Urg; dosis ya aprobada en la fila 14).
   - ✅ Urg v1.8: tramadol en Grupo II (fila 31).
-  - MG v1.6.6: «Grado» → «Etapa» (AHA/ACC 2025).
-  - MG v1.6.7: embarazo con labetalol o nifedipino LP en lugar de amlodipino.
+  - ✅ MG v1.6.6: «Grado» → «Etapa» (AHA/ACC 2025; fila 32).
+  - ✅ MG v1.6.7: embarazo sin amlodipino; labetalol primero y nifedipino LP como alternativa, con dosis POR PRECISAR en MG (fila 33).
   - Oftalmo v1.6–v1.8: acetazolamida, manitol y prednisona en arteritis de células gigantes.
   - ORL v1.8–v1.9: reducción de prednisona en hipoacusia súbita; Bell en menores de 16 años.
   - Radio v1.5: premedicación IV pediátrica.
