@@ -154,13 +154,13 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.16', 'mg-assist-v1.6.9', 'urg-assist-v1.9', 'geri-assist-v1.7', 'anest-assist-v1.8', 'tyo-assist-v66', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.16', 'mg-assist-v1.6.9', 'urg-assist-v1.10', 'geri-assist-v1.8', 'anest-assist-v1.9', 'tyo-assist-v66', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.16')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.16 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.6', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.6', /Oftalmo Assist/], ['radio', 'radio-assist-v1.5', /Radio Assist/], ['derma', 'derma-assist-v1.1', /Derma Assist/], ['uci', 'uci-assist-v1.2', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.7', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.7', /Oftalmo Assist/], ['radio', 'radio-assist-v1.5', /Radio Assist/], ['derma', 'derma-assist-v1.2', /Derma Assist/], ['uci', 'uci-assist-v1.2', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -294,14 +294,14 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.10', /Cx Assist/],
-    ['gyo', 'gyo-assist-v1.9', /GyO Assist/],
-    ['mi', 'mi-assist-v1.10', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.11', /Pedi Assist/],
-    ['orl', 'orl-assist-v1.6', /ORL Assist/],
-    ['oftalmo', 'oftalmo-assist-v1.6', /Oftalmo Assist/],
+    ['cx', 'cx-assist-v1.11', /Cx Assist/],
+    ['gyo', 'gyo-assist-v1.10', /GyO Assist/],
+    ['mi', 'mi-assist-v1.11', /MI Assist/],
+    ['pedi', 'pedi-assist-v1.12', /Pedi Assist/],
+    ['orl', 'orl-assist-v1.7', /ORL Assist/],
+    ['oftalmo', 'oftalmo-assist-v1.7', /Oftalmo Assist/],
     ['radio', 'radio-assist-v1.5', /Radio Assist/],
-    ['derma', 'derma-assist-v1.1', /Derma Assist/],
+    ['derma', 'derma-assist-v1.2', /Derma Assist/],
     ['uci', 'uci-assist-v1.2', /UCI Assist/]
   ];
   const pagesA = {};
@@ -335,10 +335,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.1.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.9', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.9', /Urg Assist/],
-    ['geri', 'geri-assist-v1.7', /Geri Assist/],
-    ['anest', 'anest-assist-v1.8', /Anest Assist/]
+    ['psiq', 'psiq-assist-v1.10', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.10', /Urg Assist/],
+    ['geri', 'geri-assist-v1.8', /Geri Assist/],
+    ['anest', 'anest-assist-v1.9', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
@@ -487,7 +487,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('Recetario v1.5: sin errores de JavaScript durante el flujo de importar', errs.length === errsAntes, errs.slice(errsAntes).join(' ; '));
   }
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.21')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.22')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: caché receta-assist-v1.21 contiene ra-core-1.1, ra-cie10-1.0, catalogo.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
@@ -498,7 +498,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.21'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.22'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 
