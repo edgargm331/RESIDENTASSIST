@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Radio Assist v1.4 · Tema "Base44" (Núcleo Resident Assist)
+       Radio Assist v1.5 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -558,7 +558,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Radiología e Imagen</span>
-        <h1>Radio Assist <span class="spec-pill">RAD · v1.4</span></h1>
+        <h1>Radio Assist <span class="spec-pill">RAD · v1.5</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -985,7 +985,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Radio Assist v1.4</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Radio Assist v1.5</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico ni la interpretación del radiólogo.
       </div>
     </footer>
@@ -1048,7 +1048,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.4</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.5</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1088,8 +1088,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (54 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (54)</button>
+        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (55 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (55)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1132,7 +1132,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → RADIO ASSIST)
       ======================================================= */
-      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.4", prefix: "ra_v1_" };
+      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.5", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1380,14 +1380,14 @@
           dif("VO / IV / IM (opcional en este esquema)");
         } else {
           if (ped) {
-            L("Metilprednisolona succinato", "IV", "POR PRECISAR (mg/kg)", "POR PRECISAR", "inmediatamente y cada 4 h hasta el estudio");
-            L("o Hidrocortisona succinato (alternativa)", "IV", (okPeso ? dosisPed(peso, 2, 2, 200) + " (2 mg/kg)" : "2 mg/kg") + " · POR PRECISAR: fuente secundaria (MD Anderson 2025), pendiente de verificar en la tabla del ACR", "200 mg por toma (POR PRECISAR)", "inmediatamente y cada 4 h hasta el estudio");
-            avisos.push("Dosis pediátricas IV de corticoides: POR PRECISAR (verificar en el ACR Manual vigente antes de usar).");
+            L("Hidrocortisona succinato", "IV", kg(2, 2, 200, "2 mg/kg"), "200 mg por toma", "5 h y 1 h antes", [5, 1]);
+            avisos.push("Esquema pediátrico urgente del ACR (Manual on Contrast Media 2024, «Contrast Media in Children»): hidrocortisona y difenhidramina IV. La metilprednisolona IV no está en esa tabla de premedicación: no se usa en menores de 18 años.");
           } else {
             L("Metilprednisolona succinato", "IV", "40 mg", "40 mg por toma", "inmediatamente y cada 4 h hasta el estudio");
             L("o Hidrocortisona succinato (alternativa)", "IV", "200 mg", "200 mg por toma", "inmediatamente y cada 4 h hasta el estudio");
           }
-          dif("IV");
+          if (ped) L("Difenhidramina", "IV", kg(1, 1, 50, "1 mg/kg"), "50 mg por toma", "1 h antes", [1]);
+          else dif("IV");
         }
         return { nombre: PREMED_ESQ[esq], ped, lines, avisos };
       }
@@ -2455,7 +2455,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 54 Pruebas Determinísticas Reales
+      // 55 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["TFG CKD-EPI 2021: hombre 40 a, Cr 0.9 = 110.7", () => Math.abs(egfrCkdEpi2021(40, "M", 0.9) - 110.7) < 0.3],
@@ -2470,7 +2470,12 @@
           ["Premedicación adulto: prednisona 50 mg y difenhidramina 50 mg", () => premedPlan("pred", 40, 70).lines[0].dosis === "50 mg" && premedPlan("pred", 40, 70).lines[1].dosis === "50 mg" && premedPlan("mp", 40, 70).lines[0].dosis === "32 mg"],
           ["Premedicación pediátrica 20 kg: prednisona 10–14 mg y difenhidramina 25 mg", () => premedPlan("pred", 8, 20).lines[0].dosis.indexOf("10–14 mg") === 0 && premedPlan("pred", 8, 20).lines[1].dosis.indexOf("25 mg") === 0 && /POR PRECISAR/.test(premedPlan("mp", 8, 20).lines[0].dosis) && !/[0-9] mg[/]kg [(]/.test(premedPlan("mp", 8, 20).lines[0].dosis) && premedPlan("mp", 8, 20).lines[0].max === "POR PRECISAR"],
           ["Premedicación pediátrica respeta los topes (90 kg, 17 años)", () => premedPlan("pred", 17, 90).lines[0].dosis.indexOf("45–50 mg") === 0 && premedPlan("pred", 17, 90).lines[1].dosis.indexOf("50 mg") === 0 && /POR PRECISAR/.test(premedPlan("mp", 17, 90).lines[0].dosis) && premedPlan("mp", 18, 90).lines[0].dosis === "32 mg"],
-          ["Premedicación IV pediátrica no inventa dosis del corticoide", () => /POR PRECISAR/.test(premedPlan("iv", 10, 30).lines[0].dosis) && /2 mg[/]kg/.test(premedPlan("iv", 10, 30).lines[1].dosis) && /POR PRECISAR/.test(premedPlan("iv", 10, 30).lines[1].dosis) && /200 mg/.test(premedPlan("iv", 10, 30).lines[1].max) && premedPlan("iv", 10, 30).lines[1].dosis.indexOf("60 mg") === 0 && premedPlan("iv", 40, 70).lines[0].dosis === "40 mg" && premedPlan("iv", 40, 70).lines[1].dosis === "200 mg"],
+          ["Premedicación IV pediátrica (ACR 2024): hidrocortisona 2 mg/kg máx. 200 mg a las 5 y 1 h; difenhidramina 1 mg/kg máx. 50 mg; sin metilprednisolona; adulto sin cambio", () => {
+            const p = premedPlan("iv", 10, 30), q = premedPlan("iv", 15, 120), ad = premedPlan("iv", 40, 70);
+            return p.lines.length === 2 && p.lines[0].f === "Hidrocortisona succinato" && p.lines[0].dosis.indexOf("60 mg") === 0 && p.lines[0].offs.join() === "5,1" && p.lines[1].dosis.indexOf("30 mg") === 0 &&
+              q.lines[0].dosis.indexOf("200 mg") === 0 && q.lines[1].dosis.indexOf("50 mg") === 0 && !p.lines.some((l) => /Metilpred/.test(l.f)) && ad.lines[0].dosis === "40 mg" && ad.lines[1].dosis === "200 mg" && ad.lines[2].dosis === "50 mg";
+          }],
+          ["v1.5 Esquema IV pediátrico sin «POR PRECISAR» y difenhidramina IV 1 mg/kg distinta de la VO electiva 1.25 mg/kg (fila 38)", () => !/POR PRECISAR/.test(JSON.stringify(premedPlan("iv", 10, 30).lines)) && premedPlan("iv", 10, 30).lines[1].dosis.indexOf("30 mg") === 0 && premedPlan("pred", 10, 30).lines[1].dosis.indexOf("37.5 mg") === 0],
           ["Premedicación: cada dosis de cada esquema trae máximo (adulto y pediátrico)", () => ["pred", "mp", "iv"].every((e) => [40, 8].every((ed) => premedPlan(e, ed, 25).lines.every((l) => l.max && l.dosis && l.cuando))) && premedPlan("zz", 40, 70) === null],
           ["Gadolinio: grupo I con TFG 20 se evita; grupo II no", () => gadolinio({ grupo: 1, egfr: 20 }).nivel === "danger" && gadolinio({ grupo: 2, egfr: 20 }).nivel !== "danger" && gadolinio({ grupo: 1, egfr: 80 }).nivel === "ok"],
           ["Gadolinio: agentes en grupo I o II (Eovist en II, gadopiclenol II* provisional) y grupo I contraindicado con TFG < 30", () => GD_AGENTES.length === 9 && GD_AGENTES.every((a) => [1, 2].includes(a[1])) && GD_AGENTES.filter((a) => /Eovist/.test(a[0]))[0][1] === 2 && GD_AGENTES.filter((a) => a[2] === "prov").length === 1 && /Contraindicado [(]ACR[)]/.test(gadolinio({ grupo: 1, egfr: 20 }).texto) && gadolinio({ grupo: 9 }) === null],
