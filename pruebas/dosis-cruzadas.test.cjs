@@ -110,3 +110,11 @@ test("Prednisona en arteritis de células gigantes: 1 mg/kg/día, máx. 60 mg/d�
   assert.doesNotMatch(p[1], /POR PRECISAR/, "tope aprobado");
 });
 
+test("CAD: la insulina se bloquea con K < 3.5 mEq/L en MI, Urg y ENARM (filas 36 y 37)", () => {
+  assert.match(leer("apps/mi/index.html"), /const blockIns = Number\.isFinite\(k\) && k < 3\.5;/, "MI");
+  assert.match(leer("apps/urg/index.html"), /var kLock = k < 3\.5;/, "Urg");
+  const e = JSON.parse(leer("apps/enarm/data/mi-alto-rendimiento.json")), r3 = e.casos_seriados.flatMap((c) => c.reactivos).find((r) => r.id === "enarm_mi_c002_r3");
+  assert.strictEqual(r3.opciones[r3.correcta], "Potasio sérico ≥ 3.5 mEq/L", "ENARM");
+  for (const id of ["mi", "urg"]) assert.doesNotMatch(leer("apps/" + id + "/index.html"), /K\S* *(?:<|&lt;) *3\.3/, id + " sin candado de 3.3");
+});
+

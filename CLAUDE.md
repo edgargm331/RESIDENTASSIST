@@ -19,11 +19,11 @@ Plataforma de apps de guardia **offline-first** para residentes y m√©dicos en M√
 |---|---|---|---|---|
 | mg | MG Assist | v1.6.8 | 103 | A (`APP_META`, `K()` / `KA()`) |
 | gyo | GyO Assist | v1.9 | 53 | A |
-| mi | MI Assist | v1.9 | 55 | A |
+| mi | MI Assist | v1.10 | 56 | A |
 | pedi | Pedi Assist | v1.11 | 59 | A |
 | cx | Cx Assist | v1.10 | 52 | A |
 | psiq | Psiq Assist | v1.9 | 53 | B (`STORAGE_KEYS`, `LS`) |
-| urg | Urg Assist | v1.8 | 60 | C (`KEYS`, ES5) |
+| urg | Urg Assist | v1.9 | 61 | C (`KEYS`, ES5) |
 | geri | Geri Assist | v1.7 | 52 | D (`KEYS`, `GERI.*`) |
 | orl | ORL Assist | v1.6 | 72 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.6 | 70 | A (derivada de MG) |
