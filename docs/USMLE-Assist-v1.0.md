@@ -42,6 +42,6 @@ Con el banco actual (40 preguntas) los simulacros se arman con lo que hay; `limi
 - Año de la ficha del litio.
 - Boletines ACOG que pudieron ser reemplazados.
 
-## Siguiente
-- v1.1: interruptor «Interface in English» y banco a 140 preguntas (7 bloques) por lotes aprobados.
-- Después: Step 1 y Step 3 Día 1; MIR Assist como app aparte.
+## Siguiente / Historial reciente
+- **v1.4 (6 dic 2026):** Soporte completo para **USMLE Step 1** (selector `Step 1 · Pass/Fail` | `Step 2 CK` en Hoy, Simulacros, Practicar, Plan de estudio y Progreso; formato oficial may 2026: 14 bloques × 30 min, 280 preguntas, descanso 55 min; nuevo banco `data/step1.json` con 36 casos / 40 preguntas + 20 perlas nuevas en `data/perlas-us.json`, total 73 casos / 80 preguntas / 50 perlas; `usmle-v1.4`; **73 pruebas** + integridad).
+- Pendiente: Step 3 Día 1 y ampliar bancos por lotes aprobados por el médico; MIR Assist como app aparte.

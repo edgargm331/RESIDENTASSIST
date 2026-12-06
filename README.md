@@ -29,7 +29,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── receta/ Recetario v1.22     (100 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 403 genéricos, sin IA)
     ├── study/ Resident Study v0.9 (59 pruebas, motor de estudio offline SM-2, pestaña Plan de estudio sincronizable con Ritmo, 15 especialidades activas con 120 temas)
     ├── enarm/ ENARM Assist v1.5 (64 pruebas, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
-    ├── usmle/ USMLE Assist v1.3 (67 pruebas, pestaña Plan de estudio + Ritmo, Step 2 CK bloques de 30 min y perlas SM-2; banco en borrador)
+    ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)
     └── tyo/   TyO Assist v69    (87 pruebas)
 ```
 
