@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.6.10 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.6.11 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -711,7 +711,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.6.10</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.6.11</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1730,7 +1730,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.6.10</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.6.11</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1806,7 +1806,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.10</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.6.11</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1846,8 +1846,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (105 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (105)</button>
+        <h4>Autodiagnóstico determinístico (106 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (106)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1998,7 +1998,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="../../core/ra-core-1.1.js"></script>
+  <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-cie10-1.0.js"></script>
   <script>
     (function () {
@@ -2007,7 +2007,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.10", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.6.11", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -3993,7 +3993,7 @@
             const why = ((r && r.blockReasons) || []).map((s) => escapeHtml(s)).join(", ");
             h += '<div class="alert danger"><strong>' + escapeHtml(AI_BLOQUEO_MSG) + "</strong>" + (why ? "<br>Motivo: " + why + "." : "") + " No se envió nada.</div>";
           } else {
-            h += '<p class="cfg-help">Revisa el texto exacto, ya redactado. Los datos marcados se cambiaron antes de salir; el nombre, el folio y la línea «Elabora» no viajan.</p>';
+            h += '<p class="cfg-help">Revisa el texto exacto, ya redactado. Los datos marcados se cambiaron antes de salir; el nombre, el folio, el número de cama y la línea «Elabora» no viajan.</p>';
             h += '<div class="mini-label">Texto que se enviará</div><pre class="ai-prev-text" id="ai-preview-text">' + aiMarcar((r.text || []).join("\n\n")) + "</pre>";
             const reds = (r.redactions || []).filter((z) => z && z.count > 0);
             h += '<div class="mini-label">Redacciones (' + reds.length + ")</div>";
@@ -5840,7 +5840,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 100 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 106 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -5964,9 +5964,15 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 105 Pruebas Determinísticas Reales
+      // 106 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.6.11 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", () => {
+            if (!RAC || RAC.version !== "1.2.0") return false;
+            const r = aiPrepare(["Paciente en cama 12, TA 120/80. Reposo en cama 24 horas. Identificación: Hombre 40 a | Cama 3-B"]);
+            return !!r && r.ok && r.text[0] === "Paciente en cama [CAMA], TA 120/80. Reposo en cama 24 horas. Identificación: Hombre 40 a | Cama [CAMA]" &&
+              r.redactions.some((z) => z.tipo === "cama" && z.count === 2);
+          }],
           ["v1.6.10 Guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, ⛔ en rojo, POR PRECISAR resaltado, Máx./Pediátrico/Renal separados; el texto original para Copiar y Nota no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-output")],
           ["Renal adulto CG 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
           ["Renal adulto mujer factor 0.85", () => Math.abs(computeRenal(78, 55, 160, 2.1, "F").crcl - 19.16) < 0.3],
@@ -6410,7 +6416,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
               RAC = { keys: sv.keys, rol: sv.rol, crypto: sv.crypto, bridge: sv.bridge, pii: { prepareForAi() { throw new Error("falla"); } } };
               const c = aiPrepare(["TA 120/80"]); callAiBridge({ prompt: "TA 120/80" }).catch(() => {});
               return a === null && b === null && toastB === RA_CORE_MSG && !!c && c.blocked === true && c.ok === false && bodies.length === 0 &&
-                Array.from(document.scripts).some((s) => /core\/ra-core-1\.1\.js$/.test(s.getAttribute("src") || ""));
+                Array.from(document.scripts).some((s) => /core\/ra-core-1\.2\.js$/.test(s.getAttribute("src") || ""));
             } finally {
               RAC = sv; window.fetch = realFetch;
               kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
