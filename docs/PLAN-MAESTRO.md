@@ -176,7 +176,7 @@
   - ✅ Radio v1.5: premedicación IV pediátrica según el ACR 2024 (fila 38).
   - ✅ UCI v1.2: SOFA-2 (JAMA 2025) junto al SOFA original; GPC IMSS-084-08 e IMSS-818-17 (fila 39).
   - ✅ ENARM v1.1: potasio ≥ 3.5 mEq/L para iniciar insulina en CAD (fila 36).
-  - ENARM (siguiente versión): aspirina en Kawasaki y Plan B.
+  - ✅ ENARM v1.2: Plan B 50–100 mL/kg (fila 44), AAS en Kawasaki (fila 45) y AAS 150 mg en preeclampsia (fila 46).
   - ✅ MI v1.10 y Urg v1.9: candado de potasio de 3.3 → 3.5 mEq/L (fila 37).
 - **Agentes:** auditor clínico antes y después; programador; probador.
 - **Aceptación:** el conteo de «POR PRECISAR» baja en cada app, y cada cierre tiene su fila en `DECISIONES-MEDICO.md`.
@@ -185,7 +185,7 @@
   2. Embarazo: **labetalol primero; nifedipino LP como alternativa**.
   3. Arteritis de células gigantes: **prednisona 1 mg/kg, máx. 60 mg** (EULAR 2018).
   4. Potasio mínimo para iniciar insulina en CAD: **3.5 mEq/L** (consenso ADA 2024).
-  5. Aspirina en Kawasaki: se decide después de la auditoría.
+  5. Aspirina en Kawasaki: ✅ GPC IMSS-395-10 (fila 45).
 
 ### Fase 3 · Study y ENARM con el estándar b)
 - **Versiones:**

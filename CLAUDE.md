@@ -34,7 +34,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | anest | Anest Assist | v1.9 | 59 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
 | study | Resident Study | v0.4 | 44 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + esquema v1.1 + 15 especialidades activas —8 troncales con ≥ 2 unidades y 7 Nivel 2— con 104 temas en borrador, `RACore` 1.1; sin IA) |
-| enarm | ENARM Assist | v1.1 | 50 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js` + validador `scripts/validate-enarm.mjs`; banco en borrador; sin IA) |
+| enarm | ENARM Assist | v1.2 | 51 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js` + validador `scripts/validate-enarm.mjs`; banco en borrador; sin IA) |
 | usmle | USMLE Assist | v1.0 | 54 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; Step 2 CK formato 2026: bloques de 30 min con candado, bolsa de descanso, 4–9 opciones; perlas SM-2; esquema `usmle-schema-1.0.js` + validador `scripts/validate-usmle.mjs`; banco en inglés en borrador; sin IA) |
 | tyo | TyO Assist | v67 | 82 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 

@@ -53,6 +53,9 @@
 | 41 | 6 dic 2026 | ORL | Parálisis de Bell en menores de 16 años | «Sí, apruebo» → decisión individual con los padres (AAO-HNSF 2013); si se decide tratar en las primeras 72 h: prednisona 1 mg/kg/día, máx. 50 mg, × 10 días, sin reducción (dosis del ensayo BellPIC, Neurology 2022, no concluyente). Prednisolona en solución en México: POR PRECISAR | ORL v1.9 | Auditoría 5 dic 2026 |
 | 42 | 6 dic 2026 | Oftalmo | Acetazolamida (cierre angular agudo) | «Sí, apruebo» → adulto sin cambio: 500 mg VO/IV y luego 250 mg c/6 h, hasta 1,250 mg el día 1 y 1,000 mg/24 h después (ficha FDA 2026: más de 1 g/24 h no da mayor efecto; permite c/4 h). Renal: TFG 10–50 c/12 h; < 10 evitar (PDR/Aronoff). Pediatría: 2.5 mg/kg 2–3 veces al día al inicio, luego 5–7 mg/kg 2–3 veces al día, máx. 750 mg/día; 12–17 años 250 mg 2–4 veces al día (BNFc 2024-25, leído en copia secundaria: verificar en el original). Embarazo: evitar en el 1.er trimestre salvo beneficio claro (teratógena en animales, ficha FDA). Vía VO principal; frasco ámpula IV 500 mg (CNIS 010.000.2303.00) con disponibilidad por confirmar (proyecto de exclusión, sep 2025) | Oftalmo v1.8 | Auditoría 6 dic 2026 |
 | 43 | 6 dic 2026 | Oftalmo | Manitol 20 % (cierre angular agudo) | «Sí, apruebo» → adulto 1.5 g/kg IV en ≥ 30 min como dosis inicial (ficha FDA: 1.5–2 g/kg), tope 2 g/kg por dosis; niños 1–2 g/kg en 30–60 min, tope 2 g/kg, más riesgo de líquidos y electrolitos en < 2 años. Se conserva como regla propia el bloqueo con TFG < 30 (la ficha no da corte de TFG) y con insuficiencia cardiaca (la ficha la pone como advertencia); se agrega bloqueo con sangrado intracraneal activo (ficha FDA) | Oftalmo v1.9 | Auditoría 6 dic 2026 |
+| 44 | 6 dic 2026 | ENARM | Volumen del Plan B de hidratación | «Sí, apruebo» → se enseña Vida Suero Oral 50–100 mL/kg en 4 horas, en tomas cada 30 minutos (NOM-031-SSA2-1999, numeral 7.2.6.2.1, modificado DOF 26 sep 2006); la OMS calcula 75 mL/kg. Ya no 100 mL/kg fijo. GPC de diarrea: SSA-156-08 (actualización GPC-SS-156-24, texto POR PRECISAR) | ENARM v1.2 | Auditoría 6 dic 2026 |
+| 45 | 6 dic 2026 | ENARM | Aspirina en enfermedad de Kawasaki | «Sí, apruebo» → AAS 80–100 mg/kg/día en 4 dosis hasta 48 h sin fiebre (GPC IMSS-395-10; la AHA 2024 acepta 30–50 mg/kg/día); después 3–5 mg/kg/día en una dosis por 6–8 semanas si no hay daño coronario. Tope en mg de la dosis baja: ninguna guía lo fija (en la práctica 81–100 mg/día), queda POR PRECISAR | ENARM v1.2 | Auditoría 6 dic 2026 |
+| 46 | 6 dic 2026 | ENARM | AAS para prevenir preeclampsia | «Sí, apruebo» → se enseña 150 mg/día por la noche desde la semana 12 (antes de la 16) hasta la 36, con ≥ 1 factor alto o ≥ 2 moderados (GPC-IMSS-028-22, 2022; igual que FIGO e ISSHP). Se mencionan IMSS-020-08 (2017: 100 mg/día antes de la semana 16) y ACOG/USPSTF (81 mg) | ENARM v1.2 | Auditoría 6 dic 2026 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 
@@ -65,5 +68,5 @@
 - **Arrastrados:**
   - Cx: resto del índice de choque.
   - Oftalmo: antibiótico del Cuadro Básico (prednisona en ACG: fila 35; acetazolamida y manitol: filas 42 y 43).
-  - ENARM: AAS 81 o 150 mg (potasio en CAD: filas 36 y 37); volumen del Plan B; edades CENSIA.
+  - ENARM: edades CENSIA (potasio en CAD: filas 36 y 37; Plan B, Kawasaki y AAS en preeclampsia: filas 44–46).
   - Zolpidem y tapentadol.
