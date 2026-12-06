@@ -195,8 +195,9 @@
   - Lotes siguientes: 8 temas por troncal.
   - ✅ ENARM v1.3: Plan de estudio de 14 días con Ritmo (3e73cd1).
   - ✅ ENARM v1.4 y USMLE v1.2: la misma interacción fluida que Study v0.9 (pedido del médico, 6 dic 2026). El simulacro no cambia.
-  - ENARM v1.5: esquema 1.1 con dificultad (y 5 opciones si así lo dice la guía CIFRHS); el esquema nuevo va en un archivo nuevo.
-  - ENARM v1.6 en adelante: banco hasta 280 reactivos. (La v1.2 fue Plan B, Kawasaki y preeclampsia de la Fase 2.)
+  - ✅ ENARM v1.5 y USMLE v1.3: versión de escritorio (barra lateral de `core/ra-ds-1.0.css` desde 1080 px, como Study y las apps clínicas; pantalla enfocada centrada).
+  - ENARM v1.6: esquema 1.1 con dificultad (y 5 opciones si así lo dice la guía CIFRHS); el esquema nuevo va en un archivo nuevo.
+  - ENARM v1.7 en adelante: banco hasta 280 reactivos. (La v1.2 fue Plan B, Kawasaki y preeclampsia de la Fase 2.)
 - **Agentes:** redactor de contenido; auditor clínico; médico (aprueba tema por tema); programador (validador); probador.
 - **Aceptación:**
   - cada tema aprobado tiene su fecha y su fila en Notion;
