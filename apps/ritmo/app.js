@@ -1,7 +1,8 @@
-// Ritmo v1.0 — integrado a Resident Assist (residentassist.app/apps/ritmo/), diseño propio
+// Ritmo v1.1 — integrado a Resident Assist (residentassist.app/apps/ritmo/), diseño propio
 const $ = s => document.querySelector(s);
 
-const RITMO_CFG = { version: '1.0', cacheName: 'ritmo-v1.0' };
+const RITMO_CFG = { version: '1.1', cacheName: 'ritmo-v1.1' };
+const RAR = (window.RARitmo && /^1\./.test(window.RARitmo.version)) ? window.RARitmo : null;
 window.RITMO_CFG = RITMO_CFG;
 
 const PALETTE = [
@@ -273,6 +274,27 @@ function renderHeader(doneCount, totalCount) {
   }
 }
 
+function getGuardiaStatus(ds) {
+  return RAR ? RAR.guardiaState(ds) : { status: 'libre', rol: null, nextDate: '', daysUntil: null };
+}
+
+function renderGuardiaBanner() {
+  const el = $('#guardiaBanner');
+  if (!el) return;
+  const gs = getGuardiaStatus(currentDay);
+  if (!gs.rol) { el.classList.add('hidden'); return; }
+  el.classList.remove('hidden', 'is-guardia', 'is-posguardia');
+  if (gs.status === 'guardia') {
+    el.classList.add('is-guardia');
+    el.innerHTML = `<div class="guardia-banner-copy"><b>🏥 Hoy guardia · ${esc(gs.rol.nombre)} (${esc(gs.rol.horario)})</b><small>Rol compartido cada ${gs.rol.cada} días · aplica tu plantilla rápida si aún no cargas bloques.</small></div><button type="button" class="btn-soft sm" data-apply-guardia="tpl-guardia">Aplicar rutina</button>`;
+  } else if (gs.status === 'posguardia') {
+    el.classList.add('is-posguardia');
+    el.innerHTML = `<div class="guardia-banner-copy"><b>😴 Día de posguardia · recuperación</b><small>Próxima guardia: ${esc(longDate(gs.nextDate))} (en ${gs.daysUntil} d).</small></div><button type="button" class="btn-soft sm" data-apply-guardia="tpl-posguardia">Rutina posguardia</button>`;
+  } else {
+    el.innerHTML = `<div class="guardia-banner-copy"><b>Rol: ${esc(gs.rol.nombre)}</b><small>Próxima guardia el ${esc(longDate(gs.nextDate))} (${gs.daysUntil === 1 ? 'mañana' : 'en ' + gs.daysUntil + ' d'}).</small></div><button type="button" class="btn-soft sm" id="quickSyncRolBtn">Sincronizar 30 d</button>`;
+  }
+}
+
 function renderWeekStrip() {
   const start = startOfWeek(currentDay);
   let html = '';
@@ -281,10 +303,13 @@ function renderWeekStrip() {
     const active = ds === currentDay;
     const today = isToday(ds);
     const items = dayActs(ds);
+    const gs = getGuardiaStatus(ds);
+    const rolTag = gs.status === 'guardia' ? '<span class="wd-rol g">G</span>' : gs.status === 'posguardia' ? '<span class="wd-rol p">P</span>' : '';
     const dots = items.slice(0, 3).map(a => `<i style="background:${a.color || DEFAULT_COLOR}"></i>`).join('');
     html += `<button type="button" class="wday ${active ? 'active' : ''} ${today ? 'today' : ''}" data-day="${ds}" aria-current="${active ? 'date' : 'false'}">
       <span class="wd-dow">${dowLetter(ds)}</span>
       <span class="wd-num">${parseYmd(ds).getDate()}</span>
+      ${rolTag}
       <span class="wd-dots">${dots}</span>
     </button>`;
   }
@@ -364,8 +389,10 @@ function activityRowHTML(a) {
             <span class="meta-dot"></span>
             <span class="act-meta-item">${formatDuration(a.dur)}</span>
             ${steps.length ? `<span class="meta-dot"></span><span class="act-meta-item">${doneSteps}/${steps.length} pasos</span>` : ''}
+            ${Number(a.remindMin) > 0 ? `<span class="meta-dot"></span><span class="act-rem-pill">🔔 -${Number(a.remindMin)}m</span>` : ''}
             ${sc ? `<span class="meta-dot"></span><span class="act-meta-item">${esc(sc.emoji)} ${esc(sc.name)}</span>` : ''}
           </span>
+          ${a.sourceHref ? `<a class="act-app-link" href="${esc(a.sourceHref)}" data-app-href="${esc(a.sourceHref)}">Abrir en ${esc(a.sourceLabel || a.sourceApp || 'App')} →</a>` : ''}
         </span>
       </button>
       <div class="act-right">
@@ -413,6 +440,7 @@ function renderDay() {
 
   renderHeader(doneRows.length, rows.length);
   renderWeekStrip();
+  renderGuardiaBanner();
   renderNowCard(head, nm);
 
   $('#dayEmpty').classList.toggle('hidden', rows.length > 0);
@@ -571,6 +599,14 @@ function renderCasa() {
     $('#scenesHint').classList.remove('hidden');
   }
   updateNotifUI();
+  const metaEl = $('#raBridgeMeta');
+  if (metaEl && RAR) {
+    const gs = getGuardiaStatus(todayYmd());
+    const sm = RAR.getStudyMeta();
+    const apps = Object.keys(sm).map(k => sm[k].label + ' (' + sm[k].count + ')');
+    metaEl.textContent = (gs.rol ? 'Rol activo: ' + gs.rol.nombre + ' c/' + gs.rol.cada + 'd' : 'Sin rol guardado') +
+      (apps.length ? ' · Planes: ' + apps.join(', ') : ' · Sin planes sincronizados aún');
+  }
 }
 
 function updateNotifUI() {
@@ -681,10 +717,11 @@ function playChime() {
   } catch {}
 }
 
-async function notify(title, body) {
+async function notify(title, body, url) {
   if (!('Notification' in window) || Notification.permission !== 'granted') { toast(title); return; }
   const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
-  if (reg) reg.showNotification(title, { body, icon: 'icon-192.png', badge: 'icon-192.png' });
+  const opts = { body, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: url || './' } };
+  if (reg) reg.showNotification(title, opts);
   else new Notification(title, { body });
 }
 
@@ -877,6 +914,8 @@ function openActDialog(a) {
   $('#fStart').value = (a && a.start) ? a.start : nextSlot();
   $('#fDur').value = a ? (a.dur || 30) : 30;
   $('#fRepeat').value = a ? (a.repeat || 'none') : 'none';
+  if ($('#fRemind')) $('#fRemind').value = String(a && a.remindMin != null ? a.remindMin : 15);
+  if ($('#fAppLink')) $('#fAppLink').value = (a && a.sourceApp) ? a.sourceApp : '';
   $('#fSteps').value = a ? (a.steps || []).join('\n') : '';
   pickedColor = a ? (a.color || DEFAULT_COLOR) : DEFAULT_COLOR;
   paintPalette();
@@ -904,9 +943,21 @@ $('#actForm').addEventListener('submit', () => {
     dur: Math.max(5, Number($('#fDur').value) || 30),
     color: pickedColor,
     repeat: $('#fRepeat').value,
+    remindMin: $('#fRemind') ? Number($('#fRemind').value) || 0 : 0,
     steps: $('#fSteps').value.split('\n').map(s => s.trim()).filter(Boolean),
     scene: $('#fScene').value
   };
+  const appId = $('#fAppLink') ? $('#fAppLink').value : '';
+  const appInfo = (RAR && RAR.APP_CATALOG.find(x => x.id === appId)) || null;
+  if (appInfo) {
+    data.sourceApp = appInfo.id;
+    data.sourceLabel = appInfo.label;
+    data.sourceHref = appInfo.href;
+  } else {
+    data.sourceApp = '';
+    data.sourceLabel = '';
+    data.sourceHref = '';
+  }
   if (editingActId) {
     Object.assign(acts.find(x => x.id === editingActId), data);
     toast('Actividad actualizada');
@@ -1153,6 +1204,7 @@ $('#nowCard').addEventListener('click', e => {
 });
 
 $('#daySections').addEventListener('click', e => {
+  if (e.target.closest('.act-app-link')) return;
   const f = e.target.closest('[data-focus]');
   if (f) { openFocus(f.dataset.focus); return; }
   const t = e.target.closest('[data-toggle]');
@@ -1244,19 +1296,148 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' && activeView === 'viewDay') { currentDay = addDays(currentDay, 1); renderDay(); }
 });
 
-// ---------- Reloj: notificaciones + escenas automáticas ----------
-function tick() {
+// ---------- Calendario mensual interactivo + Guardia actions (v1.1) ----------
+let monthCursor = todayYmd().slice(0, 7); // YYYY-MM
+
+function renderMonthCalendar(ym) {
+  ym = ym || monthCursor;
+  monthCursor = ym;
+  const [yr, mo] = ym.split('-').map(Number);
+  const first = new Date(yr, mo - 1, 1);
+  const lastDay = new Date(yr, mo, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  if ($('#monthTitle')) $('#monthTitle').textContent = first.toLocaleDateString('es', { month: 'long', year: 'numeric' });
   const t = todayYmd();
-  const nm = minutesNow();
+  let cells = '';
+  for (let b = 0; b < lead; b++) cells += '<div class="m-cell blank"></div>';
+  for (let d = 1; d <= lastDay; d++) {
+    const ds = `${yr}-${pad(mo)}-${pad(d)}`;
+    const list = dayActs(ds);
+    const gs = getGuardiaStatus(ds);
+    const gMark = gs.status === 'guardia' ? '<span class="m-g">G</span>' : gs.status === 'posguardia' ? '<span class="m-g">P</span>' : '';
+    const dot = list.length ? `<span class="m-dot" title="${list.length} bloques"></span>` : '';
+    cells += `<button type="button" class="m-cell ${ds === t ? 'is-today' : ''} ${ds === currentDay ? 'is-sel' : ''} ${gs.status === 'guardia' ? 'is-guardia' : ''}" data-pick-day="${ds}"><span>${d}</span><span class="m-tags">${gMark}${dot}</span></button>`;
+  }
+  if ($('#monthGrid')) $('#monthGrid').innerHTML = cells;
+}
+
+if ($('#monthCalBtn')) {
+  $('#monthCalBtn').onclick = () => {
+    monthCursor = currentDay.slice(0, 7);
+    renderMonthCalendar(monthCursor);
+    $('#monthDialog').showModal();
+  };
+}
+if ($('#closeMonth')) $('#closeMonth').onclick = () => $('#monthDialog').close();
+if ($('#prevMonthBtn')) $('#prevMonthBtn').onclick = () => {
+  const [yr, mo] = monthCursor.split('-').map(Number);
+  const d = new Date(yr, mo - 2, 1);
+  renderMonthCalendar(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
+};
+if ($('#nextMonthBtn')) $('#nextMonthBtn').onclick = () => {
+  const [yr, mo] = monthCursor.split('-').map(Number);
+  const d = new Date(yr, mo, 1);
+  renderMonthCalendar(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
+};
+if ($('#monthGrid')) $('#monthGrid').addEventListener('click', e => {
+  const btn = e.target.closest('[data-pick-day]');
+  if (!btn) return;
+  currentDay = btn.dataset.pickDay;
+  $('#monthDialog').close();
+  renderDay();
+});
+if ($('#monthSyncRolBtn')) $('#monthSyncRolBtn').onclick = () => {
+  if (!RAR) return;
+  const r = RAR.syncRolToRitmo(30);
+  if (!r.ok) { toast('Configura tu Rol de guardias en un Assist primero'); return; }
+  acts = store.get('acts', acts);
+  renderMonthCalendar(monthCursor);
+  renderDay();
+  toast(`Rol sincronizado (${r.count} bloques en 30 d)`);
+};
+if ($('#monthIcsBtn')) $('#monthIcsBtn').onclick = () => {
+  if (!RAR) return;
+  const monthPrefix = monthCursor + '-';
+  const [yr, mo] = monthCursor.split('-').map(Number);
+  const lastDay = new Date(yr, mo, 0).getDate();
+  const evs = [];
+  for (let d = 1; d <= lastDay; d++) {
+    const ds = `${monthPrefix}${pad(d)}`;
+    dayActs(ds).forEach(a => evs.push({ ...a, date: ds }));
+  }
+  if (!evs.length) { toast('No hay actividades en este mes'); return; }
+  RAR.downloadICS(evs, `ritmo-${monthCursor}.ics`, `Ritmo ${monthCursor}`);
+  toast(`Calendario ${monthCursor}.ics descargado`);
+};
+
+if ($('#guardiaBanner')) $('#guardiaBanner').addEventListener('click', e => {
+  const tplBtn = e.target.closest('[data-apply-guardia]');
+  if (tplBtn) {
+    const tpl = templates.find(x => x.id === tplBtn.dataset.applyGuardia);
+    if (!tpl) return;
+    tpl.items.forEach(it => acts.push({ id: uid(), date: currentDay, repeat: 'none', remindMin: 15, ...it, steps: [...(it.steps || [])] }));
+    save();
+    renderDay();
+    toast(`Rutina "${tpl.name}" aplicada a ${longDate(currentDay)}`);
+    return;
+  }
+  if (e.target.closest('#quickSyncRolBtn') && RAR) {
+    const r = RAR.syncRolToRitmo(30);
+    if (r.ok) { acts = store.get('acts', acts); renderDay(); toast(`Rol sincronizado (${r.count} bloques)`); }
+  }
+});
+
+if ($('#syncRolBtn')) $('#syncRolBtn').onclick = () => {
+  if (!RAR) return;
+  const r = RAR.syncRolToRitmo(30);
+  if (!r.ok) { toast('Guarda tu Rol de guardias en un Assist primero'); return; }
+  acts = store.get('acts', acts);
+  renderCasa();
+  toast(`Rol sincronizado a Ritmo (${r.count} bloques)`);
+};
+if ($('#exportIcsBtn')) $('#exportIcsBtn').onclick = () => {
+  if (!RAR) return;
+  const t = todayYmd();
+  const evs = acts.filter(a => a && (a.date >= t || (a.repeat && a.repeat !== 'none')));
+  if (!evs.length) { toast('No hay bloques para exportar'); return; }
+  RAR.downloadICS(evs, `ritmo-${t}.ics`, 'Ritmo · Resident Assist');
+  toast(`Exportado .ics (${evs.length} bloques)`);
+};
+if ($('#notifTestBtn')) $('#notifTestBtn').onclick = () => {
+  notify('🔔 Prueba de aviso · Ritmo', 'Así se verán tus recordatorios anticipados.', './');
+};
+
+// ---------- Reloj: recordatorios anticipados, notificaciones y escenas (v1.1) ----------
+function checkRemindersFor(nowDate) {
+  const now = nowDate instanceof Date ? nowDate : new Date();
+  const t = toYmd(now);
+  const nm = now.getHours() * 60 + now.getMinutes();
+  const out = [];
   dayActs(t).forEach(a => {
-    if (a.anytime || !a.start) return;
+    if (a.anytime || !a.start || marks[markKey(a, t)]) return;
     const s = minutesFromTime(a.start);
+    if (s === null) return;
+    const rm = Number(a.remindMin) || 0;
+    const preK = `pre|${a.id}|${t}`;
+    if (rm > 0 && nm >= s - rm && nm < s && !fired[preK]) {
+      fired[preK] = 1;
+      out.push({ kind: 'pre', title: `${a.emoji} ${a.title}`, body: `En ${Math.max(1, s - nm)} min (${a.start})`, act: a });
+    }
     const k = markKey(a, t);
-    if (s !== null && nm >= s && nm - s <= 2 && !fired[k]) {
+    if (nm >= s && nm - s <= 2 && !fired[k]) {
       fired[k] = 1;
-      save();
-      notify(`${a.emoji} ${a.title}`, `Comienza ahora · ${formatDuration(a.dur)}`);
-      const sc = scenes.find(x => x.id === a.scene);
+      out.push({ kind: 'start', title: `${a.emoji} ${a.title}`, body: `Comienza ahora · ${formatDuration(a.dur)}`, act: a });
+    }
+  });
+  if (out.length) save();
+  return out;
+}
+
+function tick() {
+  checkRemindersFor(new Date()).forEach(ev => {
+    notify(ev.title, ev.body, ev.act.sourceHref || './');
+    if (ev.kind === 'start') {
+      const sc = scenes.find(x => x.id === ev.act.scene);
       if (sc && sc.url) triggerScene(sc);
     }
   });
@@ -1265,12 +1446,12 @@ function tick() {
   }
 }
 
-// ---------- Autodiagnóstico determinístico (12 pruebas) ----------
+// ---------- Autodiagnóstico determinístico (18 pruebas) ----------
 async function runSelfTests() {
   const tests = [];
   const t = (name, fn) => tests.push([name, fn]);
 
-  t('01. RITMO_CFG.cacheName === "ritmo-v1.0"', () => RITMO_CFG.cacheName === 'ritmo-v1.0' && RITMO_CFG.version === '1.0');
+  t('01. RITMO_CFG.cacheName === "ritmo-v1.1"', () => RITMO_CFG.cacheName === 'ritmo-v1.1' && RITMO_CFG.version === '1.1');
 
   t('02. store usa el prefijo compartido ra_v1_ritmo_', () => {
     const probe = '__selftest_' + Date.now();
@@ -1362,6 +1543,48 @@ async function runSelfTests() {
     localMarks[markKey(a, ds, 2)] = 1;
     const doneSteps = a.steps.filter((_, i) => localMarks[markKey(a, ds, i)]).length;
     return doneSteps === 2 && a.steps.length === 3;
+  });
+
+  t('13. Núcleo compartido RARitmo disponible (v1.x)', () => !!RAR && /^1\./.test(RAR.version));
+
+  t('14. Detecta guardia y posguardia desde ra_v1_rol', () => {
+    const prev = localStorage.getItem('ra_v1_rol');
+    localStorage.setItem('ra_v1_rol', JSON.stringify({ cada: 4, inicio: '2026-12-02', nombre: 'Test' }));
+    const g = getGuardiaStatus('2026-12-06').status;
+    const p = getGuardiaStatus('2026-12-07').status;
+    const l = getGuardiaStatus('2026-12-08').status;
+    if (prev === null) localStorage.removeItem('ra_v1_rol'); else localStorage.setItem('ra_v1_rol', prev);
+    return g === 'guardia' && p === 'posguardia' && l === 'libre';
+  });
+
+  t('15. Recordatorio anticipado (remindMin) dispara una sola vez sin duplicar', () => {
+    const snapshot = { acts, fired };
+    acts = [{ id: '__pre_test', date: '2026-12-06', emoji: '📚', title: 'Prueba', start: '20:00', dur: 30, repeat: 'none', remindMin: 15 }];
+    fired = {};
+    const r1 = checkRemindersFor(new Date(2026, 11, 6, 19, 46, 0));
+    const r2 = checkRemindersFor(new Date(2026, 11, 6, 19, 50, 0));
+    acts = snapshot.acts; fired = snapshot.fired; save();
+    return r1.length === 1 && r1[0].kind === 'pre' && r2.length === 0;
+  });
+
+  t('16. Calendario mensual renderiza celdas en #monthGrid y marca guardia', () => {
+    const prev = localStorage.getItem('ra_v1_rol');
+    localStorage.setItem('ra_v1_rol', JSON.stringify({ cada: 4, inicio: '2026-12-06', nombre: 'Mes' }));
+    renderMonthCalendar('2026-12');
+    const html = $('#monthGrid') ? $('#monthGrid').innerHTML : '';
+    if (prev === null) localStorage.removeItem('ra_v1_rol'); else localStorage.setItem('ra_v1_rol', prev);
+    return /data-pick-day="2026-12-06"/.test(html) && /is-guardia/.test(html);
+  });
+
+  t('17. Exportación .ics válida con VALARM para recordatorios', () => {
+    const ics = RAR ? RAR.buildICS([{ date: '2026-12-06', start: '20:00', dur: 45, title: 'Repaso', remindMin: 15 }], 'Test') : '';
+    return /BEGIN:VCALENDAR/.test(ics) && /TRIGGER:-PT15M/.test(ics) && /END:VCALENDAR/.test(ics);
+  });
+
+  t('18. Enlace cruzado sourceHref se renderiza seguro y sin claves legacy', () => {
+    const cardHtml = activityRowHTML({ id: '__lnk', date: currentDay, emoji: '📚', title: 'Tema', start: '20:00', dur: 30, repeat: 'none', remindMin: 15, sourceLabel: 'Resident Study', sourceHref: '../study/' });
+    const badKeys = Object.keys(localStorage).filter(k => k.startsWith('ritmo.') || k === 'ritmo-theme');
+    return /href="\.\.\/study\/"/.test(cardHtml) && /🔔 -15m/.test(cardHtml) && badKeys.length === 0;
   });
 
   const results = [];

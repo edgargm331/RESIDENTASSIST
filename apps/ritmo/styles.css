@@ -1522,3 +1522,121 @@ dialog.modal::backdrop { background: rgba(14, 12, 24, 0.52); backdrop-filter: bl
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+
+/* ---------- v1.1 Integración Resident Assist (Guardia, Mes, Recordatorios) ---------- */
+.month-cal-btn {
+  flex: none;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.month-cal-btn .ic { width: 14px; height: 14px; }
+.wd-rol {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 5px;
+}
+.wd-rol.g { background: var(--destructive-soft); color: var(--destructive); }
+.wd-rol.p { background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary); }
+.guardia-banner {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.guardia-banner.is-guardia {
+  border-color: color-mix(in srgb, var(--destructive) 42%, transparent);
+  background: color-mix(in srgb, var(--destructive-soft) 55%, var(--card));
+}
+.guardia-banner.is-posguardia {
+  border-color: color-mix(in srgb, var(--primary) 42%, transparent);
+  background: color-mix(in srgb, var(--primary) 8%, var(--card));
+}
+.guardia-banner-copy b { display: block; font-size: 13.5px; font-weight: 700; }
+.guardia-banner-copy small { display: block; font-size: 11.5px; color: var(--muted-fg); margin-top: 2px; }
+.act-app-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.act-rem-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.month-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+.month-grid-head, .month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.month-grid-head span {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted-fg);
+  padding: 4px 0;
+}
+.m-cell {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--fg);
+  padding: 4px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.m-cell.blank { opacity: 0.35; cursor: default; background: transparent; border-color: transparent; }
+.m-cell.is-today { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.m-cell.is-sel { background: color-mix(in srgb, var(--primary) 18%, var(--card)); }
+.m-cell.is-guardia { border-color: var(--destructive); }
+.m-tags { display: flex; gap: 2px; align-items: center; min-height: 10px; }
+.m-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); display: inline-block; }
+.m-g { font-size: 9px; font-weight: 800; color: var(--destructive); }

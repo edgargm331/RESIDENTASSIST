@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.16
+# Resident Assist (`residentassist.app`) — v0.18
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -19,7 +19,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── psiq/  Psiq Assist v1.10  (54 pruebas)
     ├── urg/   Urg Assist v1.10   (62 pruebas)
     ├── anest/ Anest Assist v1.9 (59 pruebas, tema Base44)
-    ├── ritmo/ Ritmo v1.0 (12 pruebas, diseño propio; planificador + escenas de casa, sin datos clínicos)
+    ├── ritmo/ Ritmo v1.1 (18 pruebas, diseño propio; calendario mensual, Rol de guardias, recordatorios, .ics, enlace a apps + escenas de casa vía `core/ra-ritmo-1.0.js`)
     ├── geri/  Geri Assist v1.8  (53 pruebas)
     ├── orl/   ORL Assist v1.9   (75 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.9 (73 pruebas)
@@ -27,8 +27,9 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── derma/ Derma Assist v1.2 (78 pruebas)
     ├── uci/   UCI Assist v1.2   (77 pruebas, medicina crítica)
     ├── receta/ Recetario v1.22     (100 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 403 genéricos, sin IA)
-    ├── study/ Resident Study v0.7 (47 pruebas, motor de estudio offline SM-2, 15 especialidades activas con 120 temas: 10 en revisión, 110 en borrador)
-    ├── enarm/ ENARM Assist v1.2 (51 pruebas, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
+    ├── study/ Resident Study v0.8 (53 pruebas, motor de estudio offline SM-2, pestaña Plan de estudio sincronizable con Ritmo, 15 especialidades activas con 120 temas)
+    ├── enarm/ ENARM Assist v1.3 (57 pruebas, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
+    ├── usmle/ USMLE Assist v1.1 (60 pruebas, pestaña Plan de estudio + Ritmo, Step 2 CK bloques de 30 min y perlas SM-2; banco en borrador)
     └── tyo/   TyO Assist v69    (87 pruebas)
 ```
 

@@ -5,7 +5,7 @@
 const CACHE_NAME = "urg-assist-v1.10";
 const CACHE_PREFIX = "urg-assist-";
 const CORE_ASSETS = ["./", "./index.html", "../../core/ra-core-1.1.js"];
-const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
+const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-ritmo-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;

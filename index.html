@@ -560,7 +560,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Guardias México</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.17</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.18</span></h1>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
@@ -633,6 +633,20 @@
       </div>
     </section>
 
+    <section class="sec" id="sec-ritmo-hoy">
+      <div class="resume-bar" id="hub-ritmo-bar" style="gap:10px">
+        <div style="min-width:0;flex:1 1 220px">
+          <strong id="hub-ritmo-title">Tu Ritmo y agenda hoy</strong>
+          <span id="hub-ritmo-sub">Guardia, recordatorios y bloques de estudio sincronizados offline.</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-hub-ritmo-add">+ Recordatorio</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-hub-ritmo-notif">Notif.</button>
+          <a href="./apps/ritmo/" class="btn btn-primary btn-sm">Abrir Ritmo <svg class="ic" style="width:15px;height:15px"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="sec-especialidades">
       <div class="sec-head">
         <div>
@@ -693,7 +707,7 @@
     <div class="foot-watermark" aria-hidden="true">Resident Assist</div>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.17</span></div>
+        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.18</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -813,6 +827,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./core/ra-cie10-1.0.js"></script>
+  <script src="./core/ra-ritmo-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -981,14 +996,14 @@
           id: "ritmo",
           name: "Ritmo",
           appName: "Ritmo",
-          version: "v1.0",
+          version: "v1.1",
           status: "live",
           group: "spec",
           href: "./apps/ritmo/",
           icon: "./apps/ritmo/icon.svg",
-          desc: "Planificador visual del día y escenas de casa inteligente por webhook (Home Assistant); sin datos clínicos, diseño propio.",
-          tags: ["Mi día · Rutinas", "Casa · Webhooks", "12 pruebas"],
-          keywords: ["ritmo", "planificador", "rutina", "escenas", "casa inteligente", "home assistant", "webhook", "checklist"]
+          desc: "Planificador visual del día, calendario mensual, rol de guardias, recordatorios con enlace a apps, exportación .ics y escenas de casa inteligente; sin datos clínicos.",
+          tags: ["Calendario · .ics", "Guardias · Recordatorios", "18 pruebas"],
+          keywords: ["ritmo", "planificador", "rutina", "calendario", "ics", "recordatorio", "notificacion", "guardia", "escenas", "casa inteligente", "home assistant", "webhook", "checklist"]
         },
         {
           id: "orl",
@@ -1072,39 +1087,39 @@
           id: "study",
           name: "Estudio y Certificación",
           appName: "Resident Study",
-          version: "v0.7",
+          version: "v0.8",
           status: "live",
           group: "spec",
           href: "./apps/study/",
           icon: "./apps/study/icon.svg",
-          desc: "Motor de estudio offline para residentes (R1–R4) y especialistas: resúmenes con guías citadas, tablas rápidas, banderas rojas, tarjetas SM-2 con repaso espaciado, cuestionarios y casos interactivos. 15 especialidades activas · 120 temas (MI, Cx, GyO y Pedi ampliadas a 12; 10 de TyO en revisión).",
-          tags: ["15 especialidades · 120 temas", "SM-2 · Casos", "47 pruebas"],
+          desc: "Motor de estudio offline para residentes (R1–R4) y especialistas: plan de estudio de 14 días sincronizado con Ritmo, resúmenes con guías citadas, tarjetas SM-2, cuestionarios y casos interactivos. 15 especialidades · 120 temas.",
+          tags: ["15 especialidades · 120 temas", "Plan de estudio · Ritmo", "53 pruebas"],
           keywords: ["study", "estudio", "puem", "certificacion", "recertificacion", "tarjetas", "sm2", "repaso", "simulacro", "casos", "tyo", "residente"]
         },
         {
           id: "enarm",
           name: "Preparación ENARM",
           appName: "ENARM Assist",
-          version: "v1.2",
+          version: "v1.3",
           status: "live",
           group: "spec",
           href: "./apps/enarm/",
           icon: "./apps/enarm/icon.svg",
-          desc: "Preparación offline para el ENARM: simulacros de 280/140/50 reactivos con pausa, casos seriados con descarte de distractores y cita de GPC/NOM, perlas con repaso espaciado SM-2 y diagnóstico de brecha por troncal. No pertenece a la CIFRHS · banco en borrador.",
-          tags: ["Simulacros · Casos · SRS", "Brecha por troncal", "51 pruebas"],
+          desc: "Preparación offline para el ENARM: plan de estudio de 14 días sincronizado con Ritmo, simulacros de 280/140/50 reactivos con pausa, casos seriados con cita de GPC/NOM, perlas SM-2 y diagnóstico de brecha. No pertenece a la CIFRHS · banco en borrador.",
+          tags: ["Plan · Simulacros · SRS", "Brecha por troncal", "57 pruebas"],
           keywords: ["enarm", "examen", "nacional", "aspirantes", "residencias", "simulacro", "casos", "seriados", "perlas", "srs", "gpc", "nom", "cifrhs"]
         },
         {
           id: "usmle",
           name: "Preparación USMLE (EE. UU.)",
           appName: "USMLE Assist",
-          version: "v1.0",
+          version: "v1.1",
           status: "live",
           group: "spec",
           href: "./apps/usmle/",
           icon: "./apps/usmle/icon.svg",
-          desc: "Preparación offline para el USMLE Step 2 CK con el formato oficial 2026: bloques de 30 minutos con candado, bolsa de descanso, preguntas en inglés con guías de EE. UU. citadas, perlas con repaso espaciado SM-2 y diagnóstico por disciplina y sistema. No afiliado a la FSMB ni al NBME · banco en borrador.",
-          tags: ["Step 2 CK · bloques de 30 min", "Simulacros · SRS", "54 pruebas"],
+          desc: "Preparación offline para el USMLE Step 2 CK: plan de estudio de 14 días sincronizado con Ritmo, bloques de 30 minutos con candado, bolsa de descanso, perlas SM-2 y diagnóstico por disciplina y sistema. No afiliado a la FSMB ni al NBME · banco en borrador.",
+          tags: ["Plan · Step 2 CK · 30 min", "Simulacros · SRS", "60 pruebas"],
           keywords: ["usmle", "step", "step 2", "ck", "nbme", "fsmb", "ecfmg", "eeuu", "estados unidos", "ingles", "simulacro", "bloques", "perlas", "srs", "match"]
         }
       ];
@@ -1645,6 +1660,49 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
 
+      /* ---------- Integración Hub <-> Ritmo (v0.18) ---------- */
+      function renderHubRitmo() {
+        const RAR = window.RARitmo && /^1\./.test(window.RARitmo.version) ? window.RARitmo : null;
+        if (!RAR) return;
+        const today = RAR.todayYmd();
+        const gs = RAR.guardiaState(today);
+        const list = RAR.dayActs(today);
+        const done = list.filter((a) => RAR.isDone(a, today)).length;
+        const pending = list.filter((a) => !RAR.isDone(a, today));
+        const gTxt = gs.rol ? (gs.status === "guardia" ? "Hoy guardia (" + gs.rol.nombre + ")" : gs.status === "posguardia" ? "Hoy posguardia" : "Próx. guardia: " + gs.nextDate) : "Sin rol de guardias";
+        if ($("hub-ritmo-title")) {
+          $("hub-ritmo-title").textContent = "Tu Ritmo hoy · " + done + "/" + list.length + " bloques · " + gTxt;
+        }
+        if ($("hub-ritmo-sub")) {
+          $("hub-ritmo-sub").textContent = pending.length
+            ? "Siguiente: " + (pending[0].emoji || "✨") + " " + pending[0].title + (pending[0].start ? " (" + pending[0].start + ")" : "")
+            : (list.length ? "Completaste todos tus bloques de hoy." : "Sincroniza tu Rol de guardias o un Plan de estudio desde Study, ENARM o USMLE.");
+        }
+        const nBtn = $("btn-hub-ritmo-notif");
+        if (nBtn) nBtn.textContent = RAR.notifPermission() === "granted" ? "Notif. activas" : "Notif.";
+      }
+      if ($("btn-hub-ritmo-add")) {
+        $("btn-hub-ritmo-add").addEventListener("click", () => {
+          if (!window.RARitmo) return;
+          window.RARitmo.openQuickModal({
+            appId: "hub",
+            label: "Resident Assist",
+            appHref: "./",
+            ritmoHref: "./apps/ritmo/",
+            defaultTitle: "Pendiente clínico / estudio"
+          });
+        });
+      }
+      if ($("btn-hub-ritmo-notif")) {
+        $("btn-hub-ritmo-notif").addEventListener("click", () => {
+          if (!window.RARitmo) return;
+          window.RARitmo.requestNotifPermission((p) => {
+            renderHubRitmo();
+            showToast(p === "granted" ? "Notificaciones activadas." : "Permiso: " + p);
+          });
+        });
+      }
+
       /* ---------- Init ---------- */
       (function () {
         const n = SPECIALTIES.filter((s) => s.status === "live").length;
@@ -1654,7 +1712,9 @@
       applyTheme(document.documentElement.dataset.initTheme !== "light");
       renderGrid();
       renderResume();
+      renderHubRitmo();
       updateProfileStat();
+      if (window.RARitmo) window.RARitmo.startReminderLoop({ baseHref: "./apps/ritmo/" });
     })();
   </script>
 </body>

@@ -12,7 +12,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.17 con 20 activas', info.live === '20' && /v0.17/.test(info.ver), info.live + ' ' + info.ver);
+  ok('Hub v0.18 con 20 activas', info.live === '20' && /v0.18/.test(info.ver), info.live + ' ' + info.ver);
   for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
@@ -145,10 +145,34 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const clfNotaLen = await tyo.evaluate(() => { document.getElementById('btn-clf-note').click(); return document.getElementById('nota-input').value; });
   ok('TyO v69: Clasificación de fracturas abre, filtra, dibuja SVG 360x220, amplía modal y envía a nota', /CLASIFICACIÓN DE FRACTURA/.test(clfNotaLen) && /Schatzker/.test(clfNotaLen));
 
-  // Ritmo: sin datos clínicos, claves con su propio prefijo, sin errores de JS
+  // Hub v0.18 + Ritmo v1.1: barra #hub-ritmo-bar, widget #btn-ra-ritmo en MG y flujo completo con Ritmo
+  const hubRitmoOk = await hub.evaluate(() => !!document.getElementById('hub-ritmo-bar') && !!document.getElementById('btn-hub-ritmo-add') && typeof window.RARitmo === 'object');
+  ok('Hub v0.18 carga RARitmo 1.0 y muestra barra #hub-ritmo-bar', hubRitmoOk);
+
+  // MG Assist: botón #btn-ra-ritmo abre #ra-ritmo-sheet y guarda recordatorio sin PII hacia Ritmo
+  await mg.waitForSelector('#btn-ra-ritmo', { timeout: 6000 });
+  await mg.click('#btn-ra-ritmo');
+  await mg.waitForSelector('#ra-ritmo-sheet.open #ra-r-f-title', { timeout: 4000 });
+  await mg.fill('#ra-r-f-title', 'Repasar guía E2E MG');
+  await mg.click('#ra-r-save-btn');
+  await mg.waitForTimeout(250);
+  await mg.click('#ra-r-sheet-x');
+
+  // Ritmo v1.1: calendario mensual, badge guardia desde ra_v1_rol, enlace a MG y 18/18 pruebas
   const ritmo = await page('/apps/ritmo/');
-  const r = await ritmo.evaluate(() => ({ title: document.title, cacheName: window.RITMO_CFG && window.RITMO_CFG.cacheName }));
-  ok('Ritmo v1.0 abre en apps/ritmo/ con su propio CACHE_NAME', /Ritmo/.test(r.title) && r.cacheName === 'ritmo-v1.0', JSON.stringify(r));
+  const r = await ritmo.evaluate(async () => {
+    const t = document.title;
+    const cn = window.RITMO_CFG && window.RITMO_CFG.cacheName;
+    const gTxt = (document.getElementById('guardiaBanner') || {}).textContent || '';
+    const actsTxt = (document.getElementById('daySections') || {}).textContent || '' + ((document.getElementById('nowCard') || {}).textContent || '');
+    const st = window.RITMO_SELF_TEST ? await window.RITMO_SELF_TEST() : [];
+    const okCount = st.filter((x) => x.pass).length;
+    return { title: t, cacheName: cn, gTxt, actsTxt, self: okCount + '/' + st.length };
+  });
+  await ritmo.click('#monthCalBtn');
+  await ritmo.waitForSelector('#monthDialog[open] [data-pick-day]', { timeout: 4000 });
+  await ritmo.click('#closeMonth');
+  ok('Ritmo v1.1 abre con caches ritmo-v1.1, lee MG/Rol y pasa 18/18 pruebas', /Ritmo/.test(r.title) && r.cacheName === 'ritmo-v1.1' && r.self === '18/18' && /Repasar/.test(r.actsTxt), JSON.stringify(r));
 
   const allCalls = JSON.parse(await (await fetch(PUENTE + '/__calls')).text());
   const calls = allCalls.map((c) => c.esp.trim());
@@ -166,9 +190,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.17', 'mg-assist-v1.6.10', 'urg-assist-v1.10', 'geri-assist-v1.8', 'anest-assist-v1.9', 'tyo-assist-v69', 'ritmo-v1.0'].every((k) => keys.includes(k)), keys.join(', '));
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.17')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.17 contiene /core/ra-cie10-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js'), hubCieCache.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.18', 'mg-assist-v1.6.10', 'urg-assist-v1.10', 'geri-assist-v1.8', 'anest-assist-v1.9', 'tyo-assist-v69', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.18')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.18 contiene /core/ra-cie10-1.0.js y /core/ra-ritmo-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
@@ -232,11 +256,18 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await stPage.waitForSelector('#sheet.open', { timeout: 4000 });
     await stPage.click('#sheet-body [data-pick-mod="tyo"]');
     await stPage.waitForTimeout(400);
+    await stPage.click('.nav-btn[data-tab="plan"]');
+    await stPage.waitForSelector('#tab-plan.active #btn-plan-sync', { timeout: 4000 });
+    await stPage.click('#btn-plan-sync');
+    await stPage.waitForTimeout(300);
+    const stSynced = await stPage.evaluate(() => (JSON.parse(localStorage.getItem('ra_v1_ritmo_acts') || '[]')).some((a) => a.sourceApp === 'study' && /^\.\.\/study\//.test(a.sourceHref || '')));
+    ok('Study v0.8: pestaña Plan sincroniza 14 días con Ritmo y enlace directo', stSynced);
+    await stPage.click('.nav-btn[data-tab="inicio"]');
     await stPage.reload(); await stPage.waitForTimeout(800);
     await stPage.evaluate(() => navigator.serviceWorker.ready);
     await stPage.waitForTimeout(400);
-    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.7')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('Study: caché study-v0.7 contiene 144 recursos (ra-core-1.1.js, modulos.json, TyO/MI/Cx/GyO/Pedi/Psiq/Radio)', stCache.length === 144 && ['/core/ra-core-1.1.js', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
+    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.8')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('Study: caché study-v0.8 contiene 145 recursos (ra-core-1.1.js, ra-ritmo-1.0.js, modulos.json, TyO/MI/Cx/GyO/Pedi/Psiq/Radio)', stCache.length === 145 && ['/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
     await ctx.setOffline(true);
     let stOff = 'sin datos';
     try { await stPage.reload(); await stPage.waitForTimeout(700); stOff = await stPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { stOff = 'error: ' + x.message; }
@@ -259,12 +290,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enInfo = await enPage.evaluate(() => ({ title: document.title }));
     ok('ENARM v1.2 abre en apps/enarm/', /ENARM Assist/.test(enInfo.title), JSON.stringify(enInfo));
     const enSelf = await enPage.evaluate(async () => { try { const r = await window.ENARM_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('ENARM: autodiagnóstico 51/51 + integridad', enSelf === '52/52', String(enSelf));
+    ok('ENARM: autodiagnóstico 57/57 + integridad', enSelf === '58/58', String(enSelf));
+    await enPage.evaluate(() => { const sx = document.getElementById('sheet-x'); const s = document.getElementById('sheet'); if (s && s.classList.contains('open') && sx) sx.click(); });
+    await enPage.click('.nav-btn[data-tab="plan"]');
+    await enPage.waitForSelector('#tab-plan.active #btn-en-sync', { timeout: 4000 });
+    await enPage.click('#btn-en-sync');
+    await enPage.waitForTimeout(250);
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.2')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM: caché enarm-v1.2 con index, esquema, núcleo y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.0.js', '/core/ra-core-1.1.js', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.3')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('ENARM: caché enarm-v1.3 con index, esquema, núcleo, ra-ritmo y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }
@@ -281,12 +317,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const usInfo = await usPage.evaluate(() => ({ title: document.title }));
     ok('USMLE v1.0 abre en apps/usmle/', /USMLE Assist/.test(usInfo.title), JSON.stringify(usInfo));
     const usSelf = await usPage.evaluate(async () => { try { const r = await window.USMLE_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('USMLE: autodiagnóstico 54/54 + integridad', usSelf === '55/55', String(usSelf));
+    ok('USMLE: autodiagnóstico 60/60 + integridad', usSelf === '61/61', String(usSelf));
+    await usPage.evaluate(() => { const sx = document.getElementById('sheet-x'); const s = document.getElementById('sheet'); if (s && s.classList.contains('open') && sx) sx.click(); });
+    await usPage.click('.nav-btn[data-tab="plan"]');
+    await usPage.waitForSelector('#tab-plan.active #btn-us-sync', { timeout: 4000 });
+    await usPage.click('#btn-us-sync');
+    await usPage.waitForTimeout(250);
     await usPage.reload(); await usPage.waitForTimeout(800);
     await usPage.evaluate(() => navigator.serviceWorker.ready);
     await usPage.waitForTimeout(600);
-    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.0')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('USMLE: caché usmle-v1.0 con index, esquema, núcleo y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
+    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.1')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('USMLE: caché usmle-v1.1 con index, esquema, núcleo, ra-ritmo y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
     await ctx.setOffline(true);
     let usOff = 'sin datos';
     try { await usPage.reload(); await usPage.waitForTimeout(800); usOff = await usPage.evaluate(() => document.title); } catch (x) { usOff = 'error: ' + x.message; }

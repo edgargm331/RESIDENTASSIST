@@ -1,5 +1,5 @@
-const CACHE = 'ritmo-v1.0';
-const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', '../../core/ra-ds-1.0.css', '../../fonts/crimson-pro.woff2', '../../fonts/commissioner.woff2'];
+const CACHE = 'ritmo-v1.1';
+const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', '../../core/ra-ds-1.0.css', '../../fonts/crimson-pro.woff2', '../../fonts/commissioner.woff2', '../../core/ra-ritmo-1.0.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
@@ -36,5 +36,6 @@ self.addEventListener('fetch', e => {
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  e.waitUntil(clients.matchAll({ type: 'window' }).then(cs => cs[0] ? cs[0].focus() : clients.openWindow('./')));
+  var target = (e.notification && e.notification.data && e.notification.data.url) || './';
+  e.waitUntil(clients.matchAll({ type: 'window' }).then(cs => (cs[0] && cs[0].navigate ? cs[0].navigate(target).then(c => c.focus()) : clients.openWindow(target))));
 });

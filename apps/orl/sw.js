@@ -3,7 +3,7 @@
 
 const CACHE_NAME = "orl-assist-v1.9";
 const CORE_ASSETS = ["./", "./index.html", "../../core/ra-core-1.1.js"]; // el núcleo va en la instalación atómica
-const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
+const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-ritmo-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;

@@ -12,7 +12,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.17 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/` y biblioteca CIE-10 compartida (`core/ra-cie10-1.0.js`). 20 módulos activos.
+- **Hub v0.18 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`) y núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`). 20 módulos activos.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
@@ -32,10 +32,10 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | uci | UCI Assist | v1.2 | 77 | A (derivada de ORL, sin receta) |
 | receta | Recetario | v1.22 | 100 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |
 | anest | Anest Assist | v1.9 | 59 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
-| ritmo | Ritmo | v1.0 | 12 | F (propia, diseño morado; no clínica) |
-| study | Resident Study | v0.7 | 47 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + esquema v1.1 + 15 especialidades activas —MI/Cx/GyO/Pedi con 12 temas en 3 unidades, TyO con 20, Urg/Anest/MG con 8 y 7 Nivel 2 con 4— con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1; sin IA) |
-| enarm | ENARM Assist | v1.2 | 51 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js` + validador `scripts/validate-enarm.mjs`; banco en borrador; sin IA) |
-| usmle | USMLE Assist | v1.0 | 54 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; Step 2 CK formato 2026: bloques de 30 min con candado, bolsa de descanso, 4–9 opciones; perlas SM-2; esquema `usmle-schema-1.0.js` + validador `scripts/validate-usmle.mjs`; banco en inglés en borrador; sin IA) |
+| ritmo | Ritmo | v1.1 | 18 | F (propia, diseño morado; calendario mensual, Rol de guardias `ra_v1_rol`, `.ics`, recordatorios y enlace a apps vía `core/ra-ritmo-1.0.js`; no clínica) |
+| study | Resident Study | v0.8 | 53 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
+| enarm | ENARM Assist | v1.3 | 57 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js`; banco en borrador; sin IA) |
+| usmle | USMLE Assist | v1.1 | 60 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; pestaña Plan de estudio 14 d + Ritmo, Step 2 CK formato 2026: bloques de 30 min con candado, bolsa de descanso, 4–9 opciones; perlas SM-2; banco en inglés en borrador; sin IA) |
 | tyo | TyO Assist | v69 | 87 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
