@@ -47,6 +47,7 @@
 | 35 | 5 dic 2026 | Oftalmo | Prednisona en arteritis de células gigantes | «Sí, apruebo» → 1 mg/kg/día VO, máx. 60 mg/día (dentro del rango de 40–60 mg/día de EULAR 2018); no se usa el tope de 80 mg de ACR/VF 2021. Duración y reducción siguen POR PRECISAR | Oftalmo v1.6 | PLAN-MAESTRO d) F2-3 |
 | 36 | 5 dic 2026 | ENARM | Potasio mínimo para iniciar insulina en CAD | «Sí, apruebo» → K ≥ 3.5 mEq/L; con K < 3.5 se repone primero y se difiere la insulina (consenso ADA/EASD/JBDS 2024; ADA 2009 usaba 3.3). Límite superior para agregar K a las soluciones: POR PRECISAR | ENARM v1.1 | PLAN-MAESTRO d) F2-4 |
 | 37 | 5 dic 2026 | MI, Urg | Candado de potasio para insulina en CAD | «Sí, MI y Urg» → el corte de la fila 36 (K < 3.5 mEq/L bloquea la insulina) también en MI y Urg; el tramo para agregar K a las soluciones pasa a 3.5–5.2 (límite superior de 5.2 sin cambio) | MI v1.10, Urg v1.9 | DOSIS-CANONICAS pendiente 14 |
+| 38 | 5 dic 2026 | Radio | Premedicación IV acelerada pediátrica (< 18 años) | «APROBADO TODO» → propuesta del auditor según la tabla pediátrica urgente del ACR Manual on Contrast Media 2024: hidrocortisona 2 mg/kg IV (máx. 200 mg) 5 h y 1 h antes + difenhidramina 1 mg/kg IV (máx. 50 mg) 1 h antes; sin metilprednisolona IV en < 18 años. Página exacta del ACR: POR PRECISAR | Radio v1.5 | PLAN-MAESTRO d) F2 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 
@@ -59,7 +60,6 @@
 - **Arrastrados:**
   - Cx: resto del índice de choque.
   - ORL: prednisona en hipoacusia súbita; Bell en menores de 16 años.
-  - Oftalmo: acetazolamida, manitol, prednisona en ACG y antibiótico del Cuadro Básico.
-  - Radio: premedicación IV pediátrica.
-  - ENARM: potasio 3.3 o 3.5 en CAD; AAS 81 o 150 mg; volumen del Plan B; edades CENSIA.
+  - Oftalmo: acetazolamida, manitol y antibiótico del Cuadro Básico (prednisona en ACG: fila 35).
+  - ENARM: AAS 81 o 150 mg (potasio en CAD: filas 36 y 37); volumen del Plan B; edades CENSIA.
   - Zolpidem y tapentadol.

@@ -27,7 +27,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | geri | Geri Assist | v1.7 | 52 | D (`KEYS`, `GERI.*`) |
 | orl | ORL Assist | v1.6 | 72 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.6 | 70 | A (derivada de MG) |
-| radio | Radio Assist | v1.4 | 54 | A (derivada de MG) |
+| radio | Radio Assist | v1.5 | 55 | A (derivada de MG) |
 | derma | Derma Assist | v1.1 | 77 | A (derivada de ORL) |
 | uci | UCI Assist | v1.1 | 76 | A (derivada de ORL, sin receta) |
 | receta | Recetario | v1.21 | 99 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |

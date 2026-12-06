@@ -23,7 +23,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── geri/  Geri Assist v1.7  (52 pruebas)
     ├── orl/   ORL Assist v1.6   (72 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.6 (70 pruebas)
-    ├── radio/ Radio Assist v1.4 (54 pruebas)
+    ├── radio/ Radio Assist v1.5 (55 pruebas)
     ├── derma/ Derma Assist v1.1 (77 pruebas)
     ├── uci/   UCI Assist v1.1   (76 pruebas, medicina crítica)
     ├── receta/ Recetario v1.21     (99 pruebas, bóveda cifrada, 16 plantillas por padecimiento + «Mis plantillas», autocompletado CIE-10 OMS, recibe recetas de las especialidades, agenda de citas, estudios y referencia, logo/sello/marca en PDF, 403 genéricos, sin IA)

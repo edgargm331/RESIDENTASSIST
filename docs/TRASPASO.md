@@ -27,7 +27,9 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 - **Oftalmo v1.6 (hecha):** prednisona en arteritis de células gigantes 1 mg/kg/día, máx. 60 mg (fila 35; EULAR 2018 da 40–60 mg/día).
 - **ENARM v1.1 (hecha):** el caso de CAD enseña K ≥ 3.5 mEq/L para iniciar insulina (fila 36).
 - **MI v1.10 y Urg v1.9 (hechas):** candado de potasio para insulina en CAD en 3.5 mEq/L (fila 37).
-- **Siguiente:** Fase 2: Radio v1.5 (premedicación IV pediátrica), UCI v1.2 (SOFA-2) y ORL v1.8–v1.9; cada una con decisión del médico.
+- **Radio v1.5 (hecha):** premedicación IV acelerada pediátrica: hidrocortisona 2 mg/kg (máx. 200) 5 h y 1 h antes y difenhidramina 1 mg/kg IV (máx. 50); sin metilprednisolona en < 18 años (fila 38).
+- **Sesiones paralelas (5 dic 2026):** «Rediseño de Recetas» e «Historia clínica más ágil» trabajan en otras sesiones; hacer `git pull` antes de cada commit.
+- **Siguiente:** Fase 2: UCI v1.2 (SOFA-2) y ORL v1.8–v1.9; cada una con decisión del médico.
 
 ## Tanda: Derma y UCI + Hub v0.11 (5 dic 2026)
 - **Derma Assist v1.0** (`apps/derma/`, 75 pruebas) y **UCI Assist v1.0** (`apps/uci/`, 75 pruebas), plantilla A derivadas de ORL (UCI sin receta). Propuestas: `docs/PROPUESTA-DERMA-v1.0.md`, `docs/PROPUESTA-CRITICA-v1.0.md`.

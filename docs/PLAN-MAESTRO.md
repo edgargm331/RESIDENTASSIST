@@ -173,7 +173,7 @@
   - ✅ Oftalmo v1.6: prednisona en arteritis de células gigantes 1 mg/kg/día, máx. 60 mg (fila 35).
   - Oftalmo v1.7–v1.8: acetazolamida y manitol.
   - ORL v1.8–v1.9: reducción de prednisona en hipoacusia súbita; Bell en menores de 16 años.
-  - Radio v1.5: premedicación IV pediátrica.
+  - ✅ Radio v1.5: premedicación IV pediátrica según el ACR 2024 (fila 38).
   - UCI v1.2: SOFA-2 y claves de GPC.
   - ✅ ENARM v1.1: potasio ≥ 3.5 mEq/L para iniciar insulina en CAD (fila 36).
   - ENARM (siguiente versión): aspirina en Kawasaki y Plan B.
