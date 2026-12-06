@@ -1664,7 +1664,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.10 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.11 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2794,7 +2794,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.10</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.11</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2886,7 +2886,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.10</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.11</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2965,9 +2965,9 @@
         <div id="bk-alert" class="alert"></div>
       </div>
 
-      <!-- Suite de 62 pruebas determinísticas -->
+      <!-- Suite de 63 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (62 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (63 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3069,7 +3069,7 @@
   <!-- TOAST PROPIO (CERO window.alert NATIVO) -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="../../core/ra-core-1.1.js"></script>
+  <script src="../../core/ra-core-1.2.js"></script>
   <script>
 (function () {
   "use strict";
@@ -5815,7 +5815,7 @@
       RAC = { keys: sv55.keys, rol: sv55.rol, crypto: sv55.crypto, bridge: sv55.bridge, pii: { prepareForAi: function () { throw new Error("falla"); } } };
       var c55 = aiPrepare(["TA 120/80"]); callAiBridge({ action: "polish", note: "TA 120/80" }).catch(function () {});
       ok55 = a55 === null && p55 === null && toast55 === RA_CORE_MSG && !!c55 && c55.blocked === true && c55.ok === false && b55.length === 0 &&
-        Array.from(document.scripts).some(function (s) { return /core\/ra-core-1\.1\.js$/.test(s.getAttribute("src") || ""); });
+        Array.from(document.scripts).some(function (s) { return /core\/ra-core-1\.2\.js$/.test(s.getAttribute("src") || ""); });
     } finally {
       RAC = sv55; window.fetch = rf55;
       if (bu55 === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", bu55);
@@ -5919,6 +5919,8 @@
     } catch (e62) { d62 = String(e62 && e62.message || e62); }
     t62.forEach(function (t, i) { t.classList.toggle("active", !!prev62[i]); });
     check("62. v1.10: protocolos de Recetas en 2 columnas y protocolo cargado marcado en dorado (solo presentación)", ok62, d62);
+
+    check("63. v1.11 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", (function () { try { return !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })(); } catch (e) { return false; } })(), "");
 
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
