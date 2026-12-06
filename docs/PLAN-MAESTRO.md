@@ -191,11 +191,12 @@
 - **Versiones:**
   - ✅ Study v0.5: estado «en revisión» (borrador → en_revision → aprobado), en la app y en el validador, con su prueba.
   - ✅ Study v0.6: 10 temas de TyO U1 en revisión tras la auditoría (063cf79, fila 48). Falta la aprobación del médico tema por tema.
-  - ✅ Study v0.7: MI, Cx, GyO y Pedi a 12 temas (120 temas). ✅ Study v0.8: Plan de estudio sincronizable con Ritmo (3e73cd1).
+  - ✅ Study v0.7: MI, Cx, GyO y Pedi a 12 temas (120 temas). ✅ Study v0.8: Plan de estudio sincronizable con Ritmo (3e73cd1). ✅ Study v0.9: interacción fluida (RA_FLOW 1.0: «Estudiar ahora», pantalla enfocada, tarjetas grandes con deslizar, continuar donde me quedé, meta del día, 5 pestañas).
   - Lotes siguientes: 8 temas por troncal.
   - ✅ ENARM v1.3: Plan de estudio de 14 días con Ritmo (3e73cd1).
-  - ENARM v1.4: esquema 1.1 con dificultad (y 5 opciones si así lo dice la guía CIFRHS); el esquema nuevo va en un archivo nuevo.
-  - ENARM v1.5 en adelante: banco hasta 280 reactivos. (La v1.2 fue Plan B, Kawasaki y preeclampsia de la Fase 2.)
+  - ✅ ENARM v1.4 y USMLE v1.2: la misma interacción fluida que Study v0.9 (pedido del médico, 6 dic 2026). El simulacro no cambia.
+  - ENARM v1.5: esquema 1.1 con dificultad (y 5 opciones si así lo dice la guía CIFRHS); el esquema nuevo va en un archivo nuevo.
+  - ENARM v1.6 en adelante: banco hasta 280 reactivos. (La v1.2 fue Plan B, Kawasaki y preeclampsia de la Fase 2.)
 - **Agentes:** redactor de contenido; auditor clínico; médico (aprueba tema por tema); programador (validador); probador.
 - **Aceptación:**
   - cada tema aprobado tiene su fecha y su fila en Notion;

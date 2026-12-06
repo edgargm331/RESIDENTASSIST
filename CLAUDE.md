@@ -33,9 +33,9 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | receta | Recetario | v1.22 | 100 | Propia offline (`ra_v1_receta_*` cifrada, plantillas por padecimiento y «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |
 | anest | Anest Assist | v1.9 | 59 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.1 | 18 | F (propia, diseño morado; calendario mensual, Rol de guardias `ra_v1_rol`, `.ics`, recordatorios y enlace a apps vía `core/ra-ritmo-1.0.js`; no clínica) |
-| study | Resident Study | v0.8 | 53 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
-| enarm | ENARM Assist | v1.3 | 57 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js`; banco en borrador; sin IA) |
-| usmle | USMLE Assist | v1.1 | 60 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; pestaña Plan de estudio 14 d + Ritmo, Step 2 CK formato 2026: bloques de 30 min con candado, bolsa de descanso, 4–9 opciones; perlas SM-2; banco en inglés en borrador; sin IA) |
+| study | Resident Study | v0.9 | 59 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
+| enarm | ENARM Assist | v1.4 | 63 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js`; banco en borrador; sin IA) |
+| usmle | USMLE Assist | v1.2 | 66 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; pestaña Plan de estudio 14 d + Ritmo, Step 2 CK formato 2026: bloques de 30 min con candado, bolsa de descanso, 4–9 opciones; perlas SM-2; banco en inglés en borrador; sin IA) |
 | tyo | TyO Assist | v69 | 87 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**

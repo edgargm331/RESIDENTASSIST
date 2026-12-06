@@ -262,12 +262,22 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await stPage.waitForTimeout(300);
     const stSynced = await stPage.evaluate(() => (JSON.parse(localStorage.getItem('ra_v1_ritmo_acts') || '[]')).some((a) => a.sourceApp === 'study' && /^\.\.\/study\//.test(a.sourceHref || '')));
     ok('Study v0.8: pestaña Plan sincroniza 14 días con Ritmo y enlace directo', stSynced);
+    const stFoco = await stPage.evaluate(async () => {
+      document.querySelector('.nav-btn[data-tab="inicio"]').click(); await new Promise((r) => setTimeout(r, 300));
+      document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
+      const r = { foco: document.body.classList.contains('ra-foco'), nav: getComputedStyle(document.querySelector('.bottom-nav')).display, sesion: !!localStorage.getItem('ra_v1_study_sesion'), x: !!document.querySelector('.tab-panel.active [data-ra-x]') };
+      document.querySelector('.tab-panel.active [data-ra-x]').click(); await new Promise((r) => setTimeout(r, 300));
+      document.querySelector('.nav-btn[data-tab="inicio"]').click(); await new Promise((r) => setTimeout(r, 300));
+      r.vuelve = !document.body.classList.contains('ra-foco') && !!document.querySelector('[data-reanudar]');
+      return r;
+    });
+    ok('Study v0.9: «Estudiar ahora» abre la pantalla enfocada (sin pestañas), guarda ra_v1_study_sesion y ofrece «Continuar»', stFoco.foco && stFoco.nav === 'none' && stFoco.sesion && stFoco.x && stFoco.vuelve, JSON.stringify(stFoco));
     await stPage.click('.nav-btn[data-tab="inicio"]');
     await stPage.reload(); await stPage.waitForTimeout(800);
     await stPage.evaluate(() => navigator.serviceWorker.ready);
     await stPage.waitForTimeout(400);
-    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.8')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('Study: caché study-v0.8 contiene 145 recursos (ra-core-1.1.js, ra-ritmo-1.0.js, modulos.json, TyO/MI/Cx/GyO/Pedi/Psiq/Radio)', stCache.length === 145 && ['/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
+    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.9')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('Study: caché study-v0.9 contiene 145 recursos (ra-core-1.1.js, ra-ritmo-1.0.js, modulos.json, TyO/MI/Cx/GyO/Pedi/Psiq/Radio)', stCache.length === 145 && ['/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
     await ctx.setOffline(true);
     let stOff = 'sin datos';
     try { await stPage.reload(); await stPage.waitForTimeout(700); stOff = await stPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { stOff = 'error: ' + x.message; }
@@ -290,7 +300,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enInfo = await enPage.evaluate(() => ({ title: document.title }));
     ok('ENARM v1.2 abre en apps/enarm/', /ENARM Assist/.test(enInfo.title), JSON.stringify(enInfo));
     const enSelf = await enPage.evaluate(async () => { try { const r = await window.ENARM_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('ENARM: autodiagnóstico 57/57 + integridad', enSelf === '58/58', String(enSelf));
+    ok('ENARM: autodiagnóstico 63/63 + integridad', enSelf === '64/64', String(enSelf));
+    const enFoco = await enPage.evaluate(async () => {
+      document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
+      document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
+      const r = { foco: document.body.classList.contains('ra-foco'), nav: getComputedStyle(document.querySelector('.bottom-nav')).display, sesion: !!localStorage.getItem('ra_v1_enarm_sesion'), x: !!document.querySelector('.tab-panel.active [data-ra-x]') };
+      document.querySelector('.tab-panel.active [data-ra-x]').click(); await new Promise((r) => setTimeout(r, 300));
+      document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
+      r.vuelve = !document.body.classList.contains('ra-foco') && !!document.querySelector('[data-continuar]');
+      return r;
+    });
+    ok('ENARM v1.4: «Estudiar ahora» abre la pantalla enfocada (sin pestañas), guarda ra_v1_enarm_sesion y ofrece «Continuar»', enFoco.foco && enFoco.nav === 'none' && enFoco.sesion && enFoco.x && enFoco.vuelve, JSON.stringify(enFoco));
     await enPage.evaluate(() => { const sx = document.getElementById('sheet-x'); const s = document.getElementById('sheet'); if (s && s.classList.contains('open') && sx) sx.click(); });
     await enPage.click('.nav-btn[data-tab="plan"]');
     await enPage.waitForSelector('#tab-plan.active #btn-en-sync', { timeout: 4000 });
@@ -299,8 +319,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.3')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM: caché enarm-v1.3 con index, esquema, núcleo, ra-ritmo y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.4')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('ENARM: caché enarm-v1.4 con index, esquema, núcleo, ra-ritmo y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }
@@ -317,7 +337,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const usInfo = await usPage.evaluate(() => ({ title: document.title }));
     ok('USMLE v1.0 abre en apps/usmle/', /USMLE Assist/.test(usInfo.title), JSON.stringify(usInfo));
     const usSelf = await usPage.evaluate(async () => { try { const r = await window.USMLE_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('USMLE: autodiagnóstico 60/60 + integridad', usSelf === '61/61', String(usSelf));
+    ok('USMLE: autodiagnóstico 66/66 + integridad', usSelf === '67/67', String(usSelf));
+    const usFoco = await usPage.evaluate(async () => {
+      document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
+      document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
+      const r = { foco: document.body.classList.contains('ra-foco'), nav: getComputedStyle(document.querySelector('.bottom-nav')).display, sesion: !!localStorage.getItem('ra_v1_usmle_sesion'), x: !!document.querySelector('.tab-panel.active [data-ra-x]') };
+      document.querySelector('.tab-panel.active [data-ra-x]').click(); await new Promise((r) => setTimeout(r, 300));
+      document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
+      r.vuelve = !document.body.classList.contains('ra-foco') && !!document.querySelector('[data-continuar]');
+      return r;
+    });
+    ok('USMLE v1.2: «Estudiar ahora» abre la pantalla enfocada (sin pestañas), guarda ra_v1_usmle_sesion y ofrece «Continuar»', usFoco.foco && usFoco.nav === 'none' && usFoco.sesion && usFoco.x && usFoco.vuelve, JSON.stringify(usFoco));
     await usPage.evaluate(() => { const sx = document.getElementById('sheet-x'); const s = document.getElementById('sheet'); if (s && s.classList.contains('open') && sx) sx.click(); });
     await usPage.click('.nav-btn[data-tab="plan"]');
     await usPage.waitForSelector('#tab-plan.active #btn-us-sync', { timeout: 4000 });
@@ -326,8 +356,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await usPage.reload(); await usPage.waitForTimeout(800);
     await usPage.evaluate(() => navigator.serviceWorker.ready);
     await usPage.waitForTimeout(600);
-    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.1')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('USMLE: caché usmle-v1.1 con index, esquema, núcleo, ra-ritmo y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
+    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.2')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('USMLE: caché usmle-v1.2 con index, esquema, núcleo, ra-ritmo y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
     await ctx.setOffline(true);
     let usOff = 'sin datos';
     try { await usPage.reload(); await usPage.waitForTimeout(800); usOff = await usPage.evaluate(() => document.title); } catch (x) { usOff = 'error: ' + x.message; }

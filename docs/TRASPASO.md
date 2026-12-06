@@ -10,6 +10,15 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 2. Leer «Estado actual», `docs/DECISIONES-MEDICO.md` y `docs/PLAN-MAESTRO.md` (fases, definición de terminado y plantillas de agentes).
 3. Al cerrar: commit + push y reescribir esta sección «Estado actual».
 
+## Apps de estudio más fáciles (6 dic 2026, Claude Code)
+- **Pedido del médico:** «las 3 apps de estudio están un poco complicadas de manejar». Publicado: Study v0.9 (59 pruebas), ENARM v1.4 (63) y USMLE v1.2 (66). Sin cambios de contenido clínico ni de dosis.
+- **Capa común RA_FLOW 1.0** (`herramientas/parches/_ra_flow.py`, copiada dentro de cada app; `window.RAFlow`): pantalla enfocada al estudiar (sin pestañas, barra de avance y botón ×), botón principal fijo abajo, aviso de correcta/incorrecta con scroll y vibración, lector de pantalla (`#ra-sr`), teclado (1–5/A–E, Enter, flechas, Esc), tarjeta: tocar voltea y deslizar ±70 px califica; mínimos de 44 px y 13 px; `prefers-reduced-motion`.
+- **Study v0.9:** pestañas Inicio · Temario · Practicar · Plan · Más; «Estudiar ahora», meta del día (20) y racha; «Continuar donde me quedé» (`ra_v1_study_sesion`, caduca en 3 días; `ra_v1_study_diario`); «Repasar mis errores» al final del quiz. Script: `patch_study_v0.9.py`.
+- **ENARM v1.4 y USMLE v1.2:** pestañas Hoy · Practicar · Simulacro · Plan · Progreso; «Estudiar ahora» (perlas vencidas o bloque de 10), «Continuar donde me quedé» (`ra_v1_enarm_sesion` / `ra_v1_usmle_sesion`), «Mis errores». El simulacro no cambia. Scripts: `_estudio_en.py`, `patch_enarm_v1.4.py`, `patch_usmle_v1.2.py`.
+- **ENARM v1.4 ya no es la dificultad:** pasa a v1.5 (PLAN-MAESTRO).
+- **Verificado:** autodiagnóstico Study 59/59, ENARM 63/63, USMLE 66/66 en oscuro y claro; E2E 177/177; `node --test` 122/122; validadores sin errores; recorridos a 390 px.
+- **Sin commit, de otra sesión:** MG v1.6.11 con `core/ra-core-1.2.js` (archivos de MG, `core/`, y sus líneas en Hub/CLAUDE/README/plan/e2e). No se tocó.
+
 ## Revisión del 6 dic 2026 (Claude Code, después de Antigravity)
 - **Publicado por Antigravity y otras sesiones:** Study v0.6 (063cf79: 10 temas de TyO U1 en revisión, fila 48), Study v0.7 (ba19dd8: MI, Cx, GyO y Pedi a 12 temas; 120 temas), TyO v68 y v69 (esquemas SVG) e integración Ritmo (3e73cd1): Ritmo v1.1, núcleo `core/ra-ritmo-1.0.js`, Plan de estudio en Study v0.8, ENARM v1.3 y USMLE v1.1, botón de Ritmo en el encabezado de las 16 apps clínicas y Hub v0.18.
 - **Verificado:** autodiagnóstico de las 20 apps al 100 % en oscuro y claro; E2E 174/174; `node --test` 122/122; validadores de Study y ENARM sin errores. `ra-ritmo-1.0.js` solo escribe `ra_v1_ritmo_*`, escapa el texto, no usa red ni `alert`/`confirm`.
