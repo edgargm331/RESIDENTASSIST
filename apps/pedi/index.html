@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.10 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.11 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -465,7 +465,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill">PEDI · v1.10</span></h1>
+        <h1>Pedi Assist <span class="spec-pill">PEDI · v1.11</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -800,7 +800,7 @@
         <div class="tile-grid no-print" id="urg-subnav">
           <button type="button" class="tile active" data-calc="pals" data-mod="urg-pals">
             <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-siren"/></svg></span><span class="tile-val" id="tile-pal-val">TET --</span></div>
-            <span class="tile-title">PALS / RCP</span><span class="tile-sub">Fármacos · Joules · TET</span>
+            <span class="tile-title">PALS / RCP</span><span class="tile-sub">Fármacos · Joules · TET · Anafilaxia</span>
           </button>
           <button type="button" class="tile" data-calc="westley" data-mod="urg-westley">
             <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-activity"/></svg></span><span class="tile-val" id="tile-wes-val">0/17</span></div>
@@ -844,7 +844,7 @@
             </div>
             <div class="pals-grid" id="pal-grid"></div>
             <div class="btn-stack"><button type="button" class="btn btn-primary btn-lg" id="btn-pal-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar hoja PALS a Nota</button></div>
-            <div class="ref-text">AHA PALS 2020: TET con globo = (Edad/4) + 3.5; sin globo = (Edad/4) + 4.0; profundidad = 3 × DI TET; Adrenalina RCP = 0.01 mg/kg (0.1 mL/kg 1:10,000, máx 1 mg).</div>
+            <div class="ref-text">AHA PALS 2020: TET con globo = (Edad/4) + 3.5; sin globo = (Edad/4) + 4.0; profundidad = 3 × DI TET; Adrenalina RCP = 0.01 mg/kg (0.1 mL/kg 1:10,000, máx 1 mg). Anafilaxia: adrenalina IM 1:1,000 (1 mg/mL) 0.01 mg/kg en cara anterolateral del muslo, máx. 0.3 mg en &lt; 12 años y 0.5 mg desde 12 años (WAO 2020, tope del niño 0.3 mg; corte de 12 años por criterio del médico); repetir c/5–15 min si no mejora. Líquidos y adyuvantes en anafilaxia: dosis POR PRECISAR en Pedi (el bolo de 20 mL/kg de esta hoja es el de PALS general; antihistamínicos y esteroides nunca sustituyen a la adrenalina).</div>
           </div>
         </div>
 
@@ -1321,7 +1321,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.10</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.11</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1381,7 +1381,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.10</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.11</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1417,8 +1417,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (58 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (58)</button>
+        <h4>Autodiagnóstico determinístico (59 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (59)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1522,7 +1522,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.10", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.11", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1994,15 +1994,24 @@
         const prof = round1(tetGlobo * 3);
         return { peso, y, epiMg, epiMl, amioMg, adeno1, adeno2, desf1, desf2, boloIso, dext10, midaz, tetGlobo, tetSin, prof };
       }
+      // v1.11 · Anafilaxia: adrenalina IM 1 mg/mL (1:1,000) 0.01 mg/kg; tope 0.3 mg en niño (WAO 2020); corte de 12 años y regla sin edad (< 30 kg): DECISIONES-MEDICO fila 14, igual que Urg calcAnaPure (mismo redondeo).
+      function computeAnaIm(peso, edadAnios) {
+        if (!Number.isFinite(peso) || peso <= 0) return null;
+        const tope = Number.isFinite(edadAnios) && edadAnios >= 0 ? (edadAnios < 12 ? 0.3 : 0.5) : (peso < 30 ? 0.3 : 0.5);
+        const mg = Math.min(tope, Math.round((peso * 0.01 + Number.EPSILON) * 100) / 100);
+        return { mg, ml: mg, tope, topado: mg === tope && peso * 0.01 > tope };
+      }
       function calcPals() {
         const r = computePals(parseFloat($("pal-peso").value), parseFloat($("pal-edad").value));
         if (!r) return;
+        const ana = computeAnaIm(r.peso, parseFloat($("pal-edad").value));
         $("pal-badge").textContent = r.peso + " kg · TET " + r.tetGlobo;
         $("tile-pal-val").textContent = "TET " + r.tetGlobo;
         $("pal-grid").innerHTML = [
           ["Tubo TET con globo / sin globo", r.tetGlobo + " mm / " + r.tetSin + " mm"],
           ["Fijación TET (arcada/labio)", r.prof + " cm"],
           ["Adrenalina RCP (1:10,000)", r.epiMg.toFixed(2) + " mg (" + r.epiMl + " mL IV/IO)"],
+          ["Anafilaxia · Adrenalina IM 1:1,000 (1 mg/mL) — NO IV", ana.mg.toFixed(2) + " mg = " + ana.ml.toFixed(2) + " mL IM" + (ana.topado ? " (tope)" : "") + " · muslo anterolateral · repetir c/5–15 min"],
           ["Desfibrilación (2 → 4 J/kg)", r.desf1 + " J → " + r.desf2 + " J"],
           ["Amiodarona FV/TVSP (5 mg/kg)", r.amioMg + " mg IV/IO"],
           ["Adenosina TSV (0.1 → 0.2)", r.adeno1 + " mg → " + r.adeno2 + " mg"],
@@ -2010,7 +2019,7 @@
           ["Hipoglucemia Dextrosa 10 %", r.dext10 + " mL IV (2–5 mL/kg)"],
           ["Midazolam crisis convulsiva", r.midaz + " mg IV/IM (0.15 mg/kg)"]
         ].map(([k, v]) => '<div class="pals-row"><span>' + k + '</span><strong>' + v + "</strong></div>").join("");
-        calcSummaries.pals = "Hoja PALS (" + r.peso + " kg, " + r.y + "a): TET con globo " + r.tetGlobo + " mm (fijación " + r.prof + " cm) | Adrenalina RCP " + r.epiMg.toFixed(2) + " mg (" + r.epiMl + " mL 1:10,000) | Desfib " + r.desf1 + "–" + r.desf2 + " J | Bolo isotónico " + r.boloIso + " mL.";
+        calcSummaries.pals = "Hoja PALS (" + r.peso + " kg, " + r.y + "a): TET con globo " + r.tetGlobo + " mm (fijación " + r.prof + " cm) | Adrenalina RCP " + r.epiMg.toFixed(2) + " mg (" + r.epiMl + " mL 1:10,000) | Anafilaxia: adrenalina IM 1:1,000 (1 mg/mL) " + ana.mg.toFixed(2) + " mg = " + ana.ml.toFixed(2) + " mL, muslo anterolateral | Desfib " + r.desf1 + "–" + r.desf2 + " J | Bolo isotónico " + r.boloIso + " mL.";
       }
 
       // 10. WESTLEY (CRUP)
@@ -3256,6 +3265,7 @@
         { lbl: "Recién Nacido: Capurro, Apgar y Silverman", tag: "RN", fn: () => { switchTab("tab-calc"); switchCalcPanel("neo"); } },
         { lbl: "Esquema Nacional de Vacunación (Cartilla MX)", tag: "Vacunas", fn: () => { switchTab("tab-calc"); switchCalcPanel("vac"); } },
         { lbl: "PALS / RCP Pediátrica y Tubo TET", tag: "PALS", fn: () => { switchTab("tab-urg"); switchCalcPanel("pals"); } },
+        { lbl: "Anafilaxia · Adrenalina IM (1 mg/mL)", tag: "Urg", fn: () => { switchTab("tab-urg"); switchCalcPanel("pals"); } },
         { lbl: "Escala de Westley (Crup / Laringotraqueítis)", tag: "Urg", fn: () => { switchTab("tab-urg"); switchCalcPanel("westley"); } },
         { lbl: "Asma Pediátrica (Pulmonary Score)", tag: "Urg", fn: () => { switchTab("tab-urg"); switchCalcPanel("asma"); } },
         { lbl: "Bronquiolitis (Wood-Downes-Ferrés)", tag: "Urg", fn: () => { switchTab("tab-urg"); switchCalcPanel("bronq"); } },
@@ -3410,7 +3420,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 58 Pruebas Determinísticas Pediátricas
+      // 59 Pruebas Determinísticas Pediátricas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Paracetamol gotas 10 kg = 150 mg = 1.5 mL (30 gotas)", () => { const r = computePediDose(10, "paracetamol_gotas", 12, {}); return Math.round(r.doseMg) === 150 && round1(r.ml) === 1.5 && r.gotas === 30; }],
@@ -3447,6 +3457,7 @@
           ["Capurro somático 41 pts = 35.0 SDG (pretérmino)", () => Math.abs(computeCapurro(41) - 35.0) < 0.05],
           ["PALS Adrenalina 20 kg = 0.20 mg (2.0 mL 1:10,000)", () => { const r = computePals(20, 6); return Math.abs(r.epiMg - 0.2) < 0.01 && r.epiMl === 2.0; }],
           ["PALS Adrenalina respeta tope 1.0 mg en 120 kg", () => computePals(120, 16).epiMg === 1.0],
+          ["v1.11 Anafilaxia adrenalina IM 1 mg/mL: 14 kg/3 a = 0.14 mg; 14.5 kg = 0.15 (redondeo de Urg); 40 kg/10 a = 0.3 (tope); 40 kg/14 a = 0.4; 60 kg/15 a = 0.5; 20 kg sin edad = 0.2 (WAO 2020, igual que Urg)", () => computeAnaIm(14, 3).mg === 0.14 && computeAnaIm(40, 10).mg === 0.3 && computeAnaIm(40, 10).topado && computeAnaIm(40, 14).mg === 0.4 && computeAnaIm(60, 15).mg === 0.5 && computeAnaIm(20, NaN).mg === 0.2 && computeAnaIm(35, NaN).mg === 0.35 && computeAnaIm(14.5, 3).mg === 0.15 && computeAnaIm(0, 5) === null],
           ["PALS TET con globo 4 años = 4.5 mm (fijación 13.5 cm)", () => { const r = computePals(16, 4); return r.tetGlobo === 4.5 && r.prof === 13.5; }],
           ["PALS Desfibrilación 15 kg = 30 J → 60 J", () => { const r = computePals(15, 3); return r.desf1 === 30 && r.desf2 === 60; }],
           ["PALS Bolo isotónico 12 kg = 240 mL", () => computePals(12, 2).boloIso === 240],
