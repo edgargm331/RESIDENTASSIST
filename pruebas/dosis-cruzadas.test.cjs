@@ -91,3 +91,13 @@ test("Adrenalina IM en anafilaxia: 0.01 mg/kg, tope 0.3 mg < 12 años y 0.5 mg �
   assert.match(urg, /function round\(v, d\) \{[^}]*Number\.EPSILON/, "Urg redondea con EPSILON");
   assert.match(PEDI, /Anafilaxia · Adrenalina IM 1:1,000 \(1 mg\/mL\) — NO IV/, "Pedi rótulo distinto de RCP 1:10,000");
 });
+
+test("HTA en el embarazo: labetalol máx. 2,400 mg/día y nifedipino LP máx. 120 mg/día; MG precarga labetalol 100 mg c/12 h (filas 33 y 34)", () => {
+  const l = linea(MG, /labetalol:\s*\{[^}]*mg:\s*(\d+)[^}]*max:\s*(\d+)/, "MG labetalol");
+  assert.deepStrictEqual([+l[1], +l[2]], [100, 2400], "MG labetalol");
+  const n = linea(MG, /nifedipino_lp:\s*\{[^}]*mg:\s*(\d+)[^}]*max:\s*(\d+)[^}]*\}/, "MG nifedipino_lp");
+  assert.deepStrictEqual([+n[1], +n[2]], [30, 120], "MG nifedipino LP");
+  assert.doesNotMatch(n[0], /media:\s*true/, "nifedipino LP no se parte");
+  assert.match(MG, /c\.embarazo \? \[it\("labetalol", 1, 12, 30,/, "MG precarga labetalol c/12 h");
+  assert.doesNotMatch(MG, /it\("amlodipino"[^)]*obst/, "MG sin amlodipino en embarazo");
+});

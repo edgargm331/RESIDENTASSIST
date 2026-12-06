@@ -43,6 +43,7 @@
 | 31 | 5 dic 2026 | Urg | ¿Tramadol de Urg a Grupo II? | «Sí, Urg a Grupo II» → Grupo II con los requisitos del art. 226 fr. II (receta retenida, vigencia 30 días, máx. 2 presentaciones), igual que el Recetario | Urg v1.8 | Revisión de la Fase 1 |
 | 32 | 5 dic 2026 | MG | ¿«Grado» → «Etapa» en la calculadora de PA? | «Apruebo ambas» → «Etapa 1/2» (AHA/ACC 2025) | MG v1.6.6 | PLAN-MAESTRO d) F2-1 |
 | 33 | 5 dic 2026 | MG | HTA en el embarazo | «Apruebo ambas» → labetalol primero; nifedipino de liberación prolongada como alternativa; no amlodipino | MG v1.6.7 | PLAN-MAESTRO d) F2-2 |
+| 34 | 5 dic 2026 | MG | Dosis de labetalol y nifedipino LP en HTA del embarazo | «Sí, apruebo» → labetalol 100–200 mg c/12 h, máx. 2,400 mg/día; nifedipino LP 30–60 mg c/24 h, máx. 120 mg/día (ACOG Practice Bulletin 203, 2019). MG precarga labetalol 100 mg c/12 h | MG v1.6.8 | DOSIS-CANONICAS pendiente 13 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 

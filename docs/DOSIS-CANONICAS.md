@@ -18,6 +18,8 @@
 | Atorvastatina | Dislipidemia | Según intensidad (ACC/AHA 2026) | — | 80 mg | ⛔ Máx. 20 mg/día con TFG < 30 mL/min. KDIGO 2013 da 20 mg en G3a–G5; el umbral de < 30 es criterio del médico | Evitar | — | KDIGO 2013 (lípidos en ERC) | Filas 17 y 29 | MG (`tfgTope`), Recetario (alerta renal y catálogo) |
 | Rosuvastatina | Dislipidemia | Según intensidad (ACC/AHA 2026) | — | 40 mg | ⛔ Máx. 10 mg/día con TFG < 60 mL/min | Evitar | — | KDIGO 2013 | Filas 17 y 29 | MG (`tfgTope`), Recetario (alerta renal y catálogo) |
 | Tramadol (y tramadol con paracetamol) | Dolor | Según app | — | 400 mg (300 mg en > 75 años) | Espaciar con TFG < 30 mL/min (máx. 200 mg/día) | Evitar | Tope de 300 mg/día en > 75 años | LGS art. 226 y 245; reforma DOF 15 ene 2026 | Filas 6, 30 y 31 | **Grupo II:** MG, Cx, GyO, MI, Pedi, Geri, Anest, Urg (v1.8), Recetario y TyO |
+| Labetalol | HTA en el embarazo (primera línea) | 100–200 mg c/12 h (MG precarga 100 mg c/12 h) | — | 2,400 mg | — | Indicado | — | ACOG Practice Bulletin 203, 2019 | Filas 33 y 34 | MG v1.6.8 |
+| Nifedipino de liberación prolongada | HTA en el embarazo (alternativa) | 30–60 mg c/24 h, sin partir ni masticar | — | 120 mg | — | Indicado | — | ACOG Practice Bulletin 203, 2019 | Filas 33 y 34 | MG v1.6.8 (catálogo; no se precarga) |
 | Adrenalina IM | Anafilaxia | 0.01 mg/kg (1 mg/mL) | 0.3 mg en < 12 años; 0.5 mg en adulto | — | — | Indicada | — | WAO 2020 | Fila 14 | Urg (`calcAnaPure`), Pedi v1.11 (`computeAnaIm`, hoja PALS), Derma, Study, ENARM |
 
 ## Pendientes de unificar (no se tocan sin decisión del médico)
@@ -39,4 +41,4 @@
 10. **Metocarbamol, aviso de Beers en el Recetario:** hoy solo está en la nota del catálogo. Agregarlo como alerta requiere una fila nueva.
 11. **Anafilaxia pediátrica, líquidos y adyuvantes:** Pedi v1.11 solo da la dosis de adrenalina IM. El bolo de cristaloide, los antihistamínicos y los esteroides quedan POR PRECISAR. Urg usa dosis de adulto, como la difenhidramina de 25–50 mg.
 12. **AHA PALS 2025:** la hoja PALS de Pedi sigue citando AHA PALS 2020. POR PRECISAR: confirmar que las dosis de RCP no cambiaron.
-13. **Labetalol y nifedipino LP en HTA del embarazo (MG v1.6.7, fila 33):** MG los nombra pero no los receta. Dosis POR PRECISAR (propuesta ACOG para aprobar: labetalol 100–200 mg c/12 h, máx. 2,400 mg/día; nifedipino LP 30–60 mg c/24 h, máx. 120 mg/día).
+13. ~~**Dosis de labetalol y nifedipino LP**~~ resueltas en MG v1.6.8 (fila 34). Quedan POR PRECISAR: la GPC mexicana de preeclampsia (clave y año) como cita principal, si hay labetalol oral de 100 mg en México y si ACOG ya sustituyó el Practice Bulletin 203.
