@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MI Assist v1.9 · Tema "Base44" (Núcleo Resident Assist)
+       MI Assist v1.10 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -462,7 +462,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina Interna</span>
-        <h1>MI Assist <span class="spec-pill">MI · v1.9</span></h1>
+        <h1>MI Assist <span class="spec-pill">MI · v1.10</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente en piso"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -893,7 +893,7 @@
               <button type="button" class="btn btn-primary btn-lg" id="btn-cad-rx"><svg class="ic"><use href="#i-pill"/></svg>Protocolo CAD/EHH</button>
               <button type="button" class="btn btn-secondary btn-lg" id="btn-cad-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
             </div>
-            <div class="ref-text">ADA/EASD/JBDS Consensus 2024: K⁺ &lt;3.3 mEq/L BLOQUEA inicio de insulina hasta reponer K⁺; insulina regular IV 0.1 U/kg/h; añadir dextrosa al llegar a &lt;250 mg/dL; resolución CAD: pH &ge;7.3, HCO₃ &ge;18, cetonas &lt;0.6.</div>
+            <div class="ref-text">ADA/EASD/JBDS Consensus 2024: K⁺ &lt;3.5 mEq/L BLOQUEA inicio de insulina hasta reponer K⁺; insulina regular IV 0.1 U/kg/h; añadir dextrosa al llegar a &lt;250 mg/dL; resolución CAD: pH &ge;7.3, HCO₃ &ge;18, cetonas &lt;0.6.</div>
           </div>
         </div>
 
@@ -1367,7 +1367,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MI Assist v1.9</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>MI Assist v1.10</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico para Medicina Interna. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1428,7 +1428,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.9</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.10</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1464,8 +1464,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (55 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (55)</button>
+        <h4>Autodiagnóstico determinístico (56 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (56)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1569,7 +1569,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MI ASSIST)
       ======================================================= */
-      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.9", prefix: "ra_v1_" };
+      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.10", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2038,7 +2038,7 @@
           else if (ph < 7.25 || hco3 < 15) dx = "CAD MODERADA";
           else dx = "CAD LEVE";
         } else if (glu >= 250) { cls = "warn"; dx = "Hiperglucemia severa (descartar cetosis/osmolaridad)"; }
-        const blockIns = Number.isFinite(k) && k < 3.3;
+        const blockIns = Number.isFinite(k) && k < 3.5;
         const insRate = Number.isFinite(peso) && peso > 20 ? (peso * 0.1).toFixed(1) : null;
         return { dx, cls, osmEf, blockIns, insRate, k };
       }
@@ -2046,17 +2046,17 @@
         const r = computeCad(parseFloat($("cad-glu").value), parseFloat($("cad-ph").value), parseFloat($("cad-hco3").value), parseFloat($("cad-k").value), parseFloat($("cad-na").value), parseFloat($("cad-peso").value), $("cad-cet").checked, $("cad-estup").checked);
         if (!r) { $("cad-badge").textContent = "Evaluar"; $("tile-cad-val").textContent = "Evaluar"; $("cad-res").innerHTML = ""; return; }
         $("cad-badge").textContent = r.dx.slice(0, 14); $("cad-badge").className = "badge " + r.cls;
-        $("tile-cad-val").textContent = r.blockIns ? "K<3.3!" : (r.dx.includes("CAD") ? "CAD" : r.dx.includes("EHH") ? "EHH" : "Glu");
+        $("tile-cad-val").textContent = r.blockIns ? "K<3.5!" : (r.dx.includes("CAD") ? "CAD" : r.dx.includes("EHH") ? "EHH" : "Glu");
         $("tile-cad-val").className = "tile-val" + (r.cls !== "ok" ? " lvl-" + r.cls : "");
         const lines = ["<strong>" + escapeHtml(r.dx) + "</strong>" + (r.osmEf ? " · Osm efectiva: " + Math.round(r.osmEf) + " mOsm/kg" : "")];
-        if (r.blockIns) lines.push("<strong>⛔ CANDADO K⁺ &lt;3.3 mEq/L (" + r.k + "): NO INICIAR INSULINA AÚN.</strong> Reponer KCl 20–40 mEq/h hasta K⁺ &ge;3.3 mEq/L para evitar arritmia mortal.");
+        if (r.blockIns) lines.push("<strong>⛔ CANDADO K⁺ &lt;3.5 mEq/L (" + r.k + "): NO INICIAR INSULINA AÚN.</strong> Reponer KCl 20–40 mEq/h hasta K⁺ &ge;3.5 mEq/L para evitar arritmia mortal.");
         else if (r.cls === "danger") {
           lines.push("• <strong>Líquidos:</strong> NaCl 0.9 % 1,000 mL en 1ª hora (15–20 mL/kg), luego 250–500 mL/h según Na⁺ corregido.");
           lines.push("• <strong>Insulina regular IV:</strong> " + (r.insRate ? "<strong>" + r.insRate + " UI/h</strong> (0.1 UI/kg/h)" : "0.1 UI/kg/h") + " (en EHH 0.05 UI/kg/h tras reposición hídrica inicial).");
           lines.push("• <strong>Potasio:</strong> " + (Number.isFinite(r.k) && r.k > 5.2 ? "NO añadir K⁺ por ahora (vigilar c/2 h)." : "añadir 20–30 mEq KCl por cada litro IV (meta K⁺ 4–5)."));
         }
         $("cad-res").className = "alert " + r.cls; $("cad-res").innerHTML = lines.join("<br>");
-        calcSummaries.cad = "Crisis hiperglucémica: " + r.dx + (r.osmEf ? " (Osm ef " + Math.round(r.osmEf) + ")" : "") + (r.blockIns ? " — INSULINA DETENIDA por K⁺ <3.3." : r.insRate ? " — Insulina IV " + r.insRate + " UI/h." : ".");
+        calcSummaries.cad = "Crisis hiperglucémica: " + r.dx + (r.osmEf ? " (Osm ef " + Math.round(r.osmEf) + ")" : "") + (r.blockIns ? " — INSULINA DETENIDA por K⁺ <3.5." : r.insRate ? " — Insulina IV " + r.insRate + " UI/h." : ".");
         updateUrgDot();
       }
 
@@ -2300,7 +2300,7 @@
         const it = (key, cant, freq, dias, nota = "") => ({ key, cant, freq, dias, nota });
 
         if (proto === "cad") {
-          const g = "PROTOCOLO: CETOACIDOSIS DIABÉTICA (CAD) / EHH (ADA 2024)\n1. Líquidos: NaCl 0.9 % 1,000 mL en 1ª h; luego NaCl 0.45 % o 0.9 % a 250–500 mL/h según Na⁺ corregido.\n2. Potasio ANTES de insulina: si K⁺ <3.3 mEq/L DETENER insulina y reponer KCl 20–40 mEq/h. Si K⁺ 3.3–5.2 añadir 20–30 mEq/L.\n3. Insulina regular IV: " + (peso * 0.1).toFixed(1) + " UI/h (0.1 UI/kg/h). Al bajar glucosa <250 mg/dL añadir Dextrosa 5 % y reducir a 0.05 UI/kg/h.\n4. Transición a SC: tras resolución (pH ≥7.3, HCO₃ ≥18, AG ≤12), aplicar basal SC y traslapar infusión IV 2 horas.";
+          const g = "PROTOCOLO: CETOACIDOSIS DIABÉTICA (CAD) / EHH (ADA 2024)\n1. Líquidos: NaCl 0.9 % 1,000 mL en 1ª h; luego NaCl 0.45 % o 0.9 % a 250–500 mL/h según Na⁺ corregido.\n2. Potasio ANTES de insulina: si K⁺ <3.5 mEq/L DETENER insulina y reponer KCl 20–40 mEq/h. Si K⁺ 3.5–5.2 añadir 20–30 mEq/L.\n3. Insulina regular IV: " + (peso * 0.1).toFixed(1) + " UI/h (0.1 UI/kg/h). Al bajar glucosa <250 mg/dL añadir Dextrosa 5 % y reducir a 0.05 UI/kg/h.\n4. Transición a SC: tras resolución (pH ≥7.3, HCO₃ ≥18, AG ≤12), aplicar basal SC y traslapar infusión IV 2 horas.";
           return { title: "Cetoacidosis Diabética (CAD) / EHH", diag: "Cetoacidosis diabética / EHH", guide: g, items: [], indic: "" };
         }
         if (proto === "hiperk") {
@@ -3377,7 +3377,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 55 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 56 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3492,7 +3492,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 55 Pruebas Determinísticas de Medicina Interna
+      // 56 Pruebas Determinísticas de Medicina Interna
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["Gaso normal (7.40 / 40 / 24)", () => computeGaso(7.40, 40, 24, 140, 104, 4.0, 1.0, "agudo").cls === "ok"],
@@ -3523,7 +3523,8 @@
           ["Maddrey DF ≥32 detecta hepatitis alcohólica grave", () => computeHepatoMi(8.0, 2.0, 1.0, 134, 2.8, NaN, 2, 1, 19, 12, false).maddrey >= 32],
           ["GASA ≥1.1 detecta hipertensión portal", () => computeHepatoMi(2.0, 1.4, 1.0, 134, 3.0, 1.2, 3, 1, NaN, NaN, false).gasa >= 1.1],
           ["CAD grave pH <7.0", () => computeCad(420, 6.95, 8, 4.5, 132, 70, true, false).dx.includes("GRAVE")],
-          ["CAD BLOQUEA insulina si K⁺ <3.3", () => computeCad(420, 7.15, 10, 3.0, 132, 70, true, false).blockIns === true],
+          ["CAD BLOQUEA insulina si K⁺ <3.5", () => computeCad(420, 7.15, 10, 3.0, 132, 70, true, false).blockIns === true],
+          ["v1.10 Candado de K⁺ en 3.5 mEq/L (ADA/EASD/JBDS 2024; filas 36 y 37): K 3.4 bloquea, K 3.5 y 4.2 liberan; K vacío no bloquea", () => computeCad(420, 7.15, 10, 3.4, 132, 70, true, false).blockIns === true && computeCad(420, 7.15, 10, 3.5, 132, 70, true, false).blockIns === false && computeCad(420, 7.15, 10, 4.2, 132, 70, true, false).blockIns === false && computeCad(420, 7.15, 10, NaN, 132, 70, true, false).blockIns === false],
           ["EHH con Glu 720, Osm >320 y pH 7.36", () => computeCad(720, 7.36, 20, 4.2, 150, 70, false, true).dx.includes("EHH")],
           ["CAD dosis insulina IV 70 kg = 7.0 UI/h", () => computeCad(400, 7.20, 12, 4.5, 134, 70, true, false).insRate === "7.0"],
           ["Alteplasa 80 kg = 72 mg (7.2 bolo + 64.8 infusión)", () => { const r = computeRtpa(80); return Math.abs(r.total - 72) < 0.05 && Math.abs(r.bolo - 7.2) < 0.05; }],
