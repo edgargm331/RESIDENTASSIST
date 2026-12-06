@@ -43,3 +43,4 @@
 11. **Anafilaxia pediátrica, líquidos y adyuvantes:** Pedi v1.11 solo da la dosis de adrenalina IM. El bolo de cristaloide, los antihistamínicos y los esteroides quedan POR PRECISAR. Urg usa dosis de adulto, como la difenhidramina de 25–50 mg.
 12. **AHA PALS 2025:** la hoja PALS de Pedi sigue citando AHA PALS 2020. POR PRECISAR: confirmar que las dosis de RCP no cambiaron.
 13. ~~**Dosis de labetalol y nifedipino LP**~~ resueltas en MG v1.6.8 (fila 34). Quedan POR PRECISAR: la GPC mexicana de preeclampsia (clave y año) como cita principal, si hay labetalol oral de 100 mg en México y si ACOG ya sustituyó el Practice Bulletin 203.
+14. **Potasio para iniciar insulina en CAD:** la fila 36 fija K ≥ 3.5 mEq/L (ENARM v1.1). MI (candado «K⁺ < 3.3», citado como consenso 2024) y Urg (`kLock`, «K+ < 3.3») siguen con el corte de ADA 2009. Aplicarlo en MI y Urg requiere una versión por app y que el médico confirme que la fila 36 también vale para ellas.

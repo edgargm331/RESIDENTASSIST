@@ -45,6 +45,7 @@
 | 33 | 5 dic 2026 | MG | HTA en el embarazo | «Apruebo ambas» → labetalol primero; nifedipino de liberación prolongada como alternativa; no amlodipino | MG v1.6.7 | PLAN-MAESTRO d) F2-2 |
 | 34 | 5 dic 2026 | MG | Dosis de labetalol y nifedipino LP en HTA del embarazo | «Sí, apruebo» → labetalol 100–200 mg c/12 h, máx. 2,400 mg/día; nifedipino LP 30–60 mg c/24 h, máx. 120 mg/día (ACOG Practice Bulletin 203, 2019). MG precarga labetalol 100 mg c/12 h | MG v1.6.8 | DOSIS-CANONICAS pendiente 13 |
 | 35 | 5 dic 2026 | Oftalmo | Prednisona en arteritis de células gigantes | «Sí, apruebo» → 1 mg/kg/día VO, máx. 60 mg/día (dentro del rango de 40–60 mg/día de EULAR 2018); no se usa el tope de 80 mg de ACR/VF 2021. Duración y reducción siguen POR PRECISAR | Oftalmo v1.6 | PLAN-MAESTRO d) F2-3 |
+| 36 | 5 dic 2026 | ENARM | Potasio mínimo para iniciar insulina en CAD | «Sí, apruebo» → K ≥ 3.5 mEq/L; con K < 3.5 se repone primero y se difiere la insulina (consenso ADA/EASD/JBDS 2024; ADA 2009 usaba 3.3). Límite superior para agregar K a las soluciones: POR PRECISAR | ENARM v1.1 | PLAN-MAESTRO d) F2-4 |
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 

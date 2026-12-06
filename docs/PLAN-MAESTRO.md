@@ -175,7 +175,9 @@
   - ORL v1.8–v1.9: reducción de prednisona en hipoacusia súbita; Bell en menores de 16 años.
   - Radio v1.5: premedicación IV pediátrica.
   - UCI v1.2: SOFA-2 y claves de GPC.
-  - ENARM v1.1: potasio en CAD, aspirina en Kawasaki y Plan B.
+  - ✅ ENARM v1.1: potasio ≥ 3.5 mEq/L para iniciar insulina en CAD (fila 36).
+  - ENARM (siguiente versión): aspirina en Kawasaki y Plan B.
+  - MI y Urg: candado de potasio de 3.3 → 3.5 (pendiente 14 de DOSIS-CANONICAS; requiere confirmación).
 - **Agentes:** auditor clínico antes y después; programador; probador.
 - **Aceptación:** el conteo de «POR PRECISAR» baja en cada app, y cada cierre tiene su fila en `DECISIONES-MEDICO.md`.
 - **Decisiones del médico** (con su opción por defecto):
