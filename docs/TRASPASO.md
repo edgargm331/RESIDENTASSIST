@@ -30,6 +30,8 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 - **Radio v1.5 (hecha):** premedicación IV acelerada pediátrica: hidrocortisona 2 mg/kg (máx. 200) 5 h y 1 h antes y difenhidramina 1 mg/kg IV (máx. 50); sin metilprednisolona en < 18 años (fila 38).
 - **Sesiones paralelas (5 dic 2026):** «Rediseño de Recetas» e «Historia clínica más ágil» trabajan en otras sesiones; hacer `git pull` antes de cada commit.
 - **UCI v1.2 (hecha):** calculadora SOFA-2 (JAMA 2025) junto al SOFA original, y claves GPC IMSS-084-08 e IMSS-818-17 (fila 39). SDRA y sedación sin GPC IMSS (POR PRECISAR).
+- **MG v1.6.9 (hecha, 0ed0b97):** alta de paciente nuevo en pocos toques (pedido del médico: «clunky»). Ficha con lo esencial a la vista (nombre, edad, sexo M/F, peso, cama, embarazo con sexo F, dx, alergias con «Niega» y betalactámicos); lo demás en «Más datos»; teclado numérico y Enter que avanza; botón fijo «Guardar e ir a la nota» (decisión del médico, 5 dic 2026). La historia clínica abre en la sección que toca y trae «Ir a la nota». Antes 11 toques + desplazar; ahora 4 toques + teclado. Sin cambios clínicos ni de claves. Inventario y recorrido en las notas de la sesión «Historia clínica más ágil».
+  - **Sigue:** la misma ficha en Cx, GyO, MI, Pedi, ORL, Oftalmo, Derma, UCI y Radio (mismos ids `ficha-*`), una versión por app, cuando la sesión «Rediseño de Recetas» publique sus cambios en esas apps. Psiq, Urg, Geri y Anest tienen fichas propias: propuesta aparte.
 - **Idea del médico (5 dic 2026):** apps tipo ENARM para el MIR y el USMLE, reusando el motor de ENARM; falta planearlas.
 - **Siguiente:** Fase 2: ORL v1.8–v1.9 (prednisona en hipoacusia súbita; Bell en menores de 16 años), con decisión del médico.
 
