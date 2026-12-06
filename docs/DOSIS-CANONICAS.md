@@ -36,6 +36,6 @@
 7. **Pravastatina y simvastatina en ERC:** el catálogo conserva su texto anterior. KDIGO 2013 da topes propios: POR PRECISAR.
 8. **Amoxicilina en el adulto:** ORL usa 500 mg c/8 h (máx. 3,000 mg/día) en la OMA del adulto (POR PRECISAR). El Recetario v1.11 usa amoxicilina-clavulanato.
 9. **Tramadol, requisitos de surtido:** la app pide «receta retenida, vigencia 30 días, máx. 2 presentaciones». Algunos avisos de COFEPRIS hablan de receta sellada y registrada. POR PRECISAR: confirmar con el texto del DOF.
+10. **Metocarbamol, aviso de Beers en el Recetario:** hoy solo está en la nota del catálogo. Agregarlo como alerta requiere una fila nueva.
 11. **Anafilaxia pediátrica, líquidos y adyuvantes:** Pedi v1.11 solo da la dosis de adrenalina IM. El bolo de cristaloide, los antihistamínicos y los esteroides quedan POR PRECISAR. Urg usa dosis de adulto, como la difenhidramina de 25–50 mg.
 12. **AHA PALS 2025:** la hoja PALS de Pedi sigue citando AHA PALS 2020. POR PRECISAR: confirmar que las dosis de RCP no cambiaron.
-10. **Metocarbamol, aviso de Beers en el Recetario:** hoy solo está en la nota del catálogo. Agregarlo como alerta requiere una fila nueva.
