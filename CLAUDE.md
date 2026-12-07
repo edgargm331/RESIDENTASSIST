@@ -12,7 +12,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.18 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`) y núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`). 20 módulos activos.
+- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`) y núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`). 21 módulos activos.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
@@ -36,6 +36,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | study | Resident Study | v0.9 | 59 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
 | enarm | ENARM Assist | v1.5 | 64 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js`; banco en borrador; sin IA) |
 | usmle | USMLE Assist | v1.4 | 73 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; selector Step 1 Pass/Fail [14 bloques × 30 min, 280 q] y Step 2 CK [16 bloques × 30 min], bolsa de descanso, 4–9 opciones, pestaña Plan de estudio 14 d + Ritmo, 73 casos / 80 preguntas + 50 perlas SM-2 en borrador; sin IA) |
+| mir | MIR Assist | v1.0 | 70 | Deriva de ENARM v1.4 (`MIR_CFG`, `ra_v1_mir_*`; convocatoria 2026: 210 preguntas [200 + 10 de reserva], 4 opciones, 270 min, +3/−1 con netas, «Dejar en blanco» y «¿Te convino arriesgar?»; Plan de estudio 14 d + Ritmo; esquema `mir-schema-1.0.js` + validador `scripts/validate-mir.mjs`; 30 casos / 31 preguntas + 24 perlas en español de España, en borrador; sin IA) |
 | tyo | TyO Assist | v69 | 87 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
 
 **Fuera de este repo:**
@@ -53,7 +54,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
   - `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`
   - `hist_ttl`
   - `rol`, el rol cíclico. Los campos canónicos son `cada` e `inicio`: todos los escriben y todos los leen primero. Los alias (`pattern`/`anchor`, `freq`/`start`) se escriben además.
-- **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri, orl, oftalmo, radio, derma, uci, study, enarm, usmle, ritmo con `ra_v1_ritmo_*`), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
+- **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri, orl, oftalmo, radio, derma, uci, study, enarm, usmle, mir, ritmo con `ra_v1_ritmo_*`), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
 - **Nunca borres ni renombres una clave existente**; lo nuevo va en claves nuevas.
 - **Migraciones:** solo fuera de `/apps/`. Copiar, verificar y después retirar la copia vieja.
 - **Respaldo cifrado:** AES-GCM 256 con PBKDF2-SHA256 de 600,000 iteraciones. Lee los viejos de 120,000. Nunca lleva tokens ni `apikey`. El de cada app no pisa a las demás.

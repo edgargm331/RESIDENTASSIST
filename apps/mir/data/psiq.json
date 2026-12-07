@@ -1,0 +1,71 @@
+{
+ "schema_version": "1.0",
+ "modulo": "psiq",
+ "titulo": "MIR · Psiquiatría",
+ "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
+ "estado": "borrador",
+ "aprobado": null,
+ "casos": [
+  {
+   "id": "mir_psiq_c001",
+   "area": "psiq",
+   "asignatura": "psiquiatria",
+   "subtema": "Síndrome neuroléptico maligno",
+   "alto_rendimiento": true,
+   "guia_ref": "Ficha técnica de haloperidol (AEMPS/CIMA); NICE CKS: neuroleptic malignant syndrome — POR PRECISAR guía de referencia española",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Varón de 35 años con esquizofrenia al que se aumentó la dosis de haloperidol hace 4 días. Presenta fiebre de 40 °C, rigidez muscular generalizada «en tubo de plomo», sudoración, PA lábil y disminución del nivel de conciencia. CK 9500 U/L.",
+   "reactivos": [
+    {
+     "id": "mir_psiq_c001_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Cuál es el diagnóstico más probable?",
+     "opciones": [
+      "Síndrome serotoninérgico",
+      "Síndrome neuroléptico maligno",
+      "Hipertermia maligna",
+      "Catatonía sin causa farmacológica"
+     ],
+     "correcta": 1,
+     "explicacion": "El síndrome neuroléptico maligno (fiebre, rigidez, alteración de conciencia, disautonomía y CK elevada) se trata suspendiendo el antipsicótico, con soporte y, en casos graves, dantroleno o bromocriptina.",
+     "descarte_distractores": [
+      "Cursa con clonus, hiperreflexia y midriasis, se instaura en horas y se asocia a serotoninérgicos, no a haloperidol.",
+      "Aparece en anestesia con halogenados o succinilcolina, no con antipsicóticos.",
+      "La fiebre, la disautonomía y la CK muy elevada tras aumentar el antipsicótico orientan a síndrome neuroléptico maligno."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_psiq_c002",
+   "area": "psiq",
+   "asignatura": "psiquiatria",
+   "subtema": "Intoxicación por litio por interacción",
+   "alto_rendimiento": true,
+   "guia_ref": "Ficha técnica de carbonato de litio (Plenur®, AEMPS/CIMA)",
+   "vineta": "Mujer de 48 años con trastorno bipolar estable con litio desde hace años (litemia previa 0,7 mmol/L). Hace 2 semanas su médico inició un fármaco para la hipertensión. Acude con temblor grosero, diarrea, ataxia y confusión. Litemia 2,1 mmol/L.",
+   "reactivos": [
+    {
+     "id": "mir_psiq_c002_r1",
+     "enfoque": "mecanismo",
+     "pregunta": "¿Cuál de los siguientes fármacos es el responsable más probable?",
+     "opciones": [
+      "Amlodipino",
+      "Doxazosina",
+      "Hidroclorotiazida",
+      "Bisoprolol"
+     ],
+     "correcta": 2,
+     "explicacion": "Las tiazidas reducen la eliminación renal del litio y pueden causar intoxicación; también lo hacen los IECA, los ARA-II y los AINE. Hay que vigilar la litemia al iniciarlos.",
+     "descarte_distractores": [
+      "Los antagonistas del calcio dihidropiridínicos no elevan de forma relevante la litemia.",
+      "Los alfabloqueantes no reducen la eliminación renal del litio.",
+      "Los betabloqueantes no modifican la eliminación renal del litio; el propranolol incluso se usa para el temblor por litio."
+     ]
+    }
+   ]
+  }
+ ]
+}

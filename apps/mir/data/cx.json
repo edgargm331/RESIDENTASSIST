@@ -1,0 +1,129 @@
+{
+ "schema_version": "1.0",
+ "modulo": "cx",
+ "titulo": "MIR · Cirugía general, traumatología, urología y urgencias quirúrgicas",
+ "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
+ "estado": "borrador",
+ "aprobado": null,
+ "casos": [
+  {
+   "id": "mir_cx_c001",
+   "area": "cx",
+   "asignatura": "cirugia_general",
+   "subtema": "Colecistitis aguda litiásica",
+   "alto_rendimiento": true,
+   "guia_ref": "Tokyo Guidelines 2018 (TG18)",
+   "vineta": "Mujer de 52 años con dolor en hipocondrio derecho de 30 horas, fiebre de 38,2 °C y signo de Murphy positivo. Leucocitos 14 500/µL, bilirrubina normal. La ecografía muestra colelitiasis, pared vesicular engrosada y líquido perivesicular. No tiene disfunción orgánica y su riesgo quirúrgico es bajo.",
+   "reactivos": [
+    {
+     "id": "mir_cx_c001_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es el tratamiento más adecuado?",
+     "opciones": [
+      "Antibiótico y colecistectomía diferida a las 8 semanas como norma",
+      "Colecistectomía laparoscópica precoz durante el mismo ingreso",
+      "Colecistostomía percutánea",
+      "CPRE urgente"
+     ],
+     "correcta": 1,
+     "explicacion": "En la colecistitis aguda grado I–II con buen estado general, las TG18 recomiendan colecistectomía laparoscópica precoz (idealmente en ≤ 72 h, aceptable hasta 7 días).",
+     "descarte_distractores": [
+      "En el paciente de bajo riesgo la colecistectomía precoz reduce estancia y reingresos.",
+      "Se reserva para colecistitis grave o pacientes de alto riesgo quirúrgico.",
+      "Sin colangitis ni coledocolitiasis no está indicada."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cx_c002",
+   "area": "cx",
+   "asignatura": "traumatologia",
+   "subtema": "Fractura de cadera en el anciano",
+   "alto_rendimiento": true,
+   "guia_ref": "NICE CG124 Hip fracture: management (actualización 2023); Registro Nacional de Fracturas de Cadera (RNFC)",
+   "vineta": "Mujer de 84 años, independiente para las actividades básicas, que tras una caída en casa presenta dolor inguinal derecho y el miembro inferior acortado y en rotación externa. La radiografía muestra una fractura subcapital de cuello femoral desplazada (Garden IV).",
+   "reactivos": [
+    {
+     "id": "mir_cx_c002_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es el tratamiento más adecuado?",
+     "opciones": [
+      "Tratamiento conservador con reposo en cama durante 6 semanas",
+      "Osteosíntesis con tornillos canulados",
+      "Artroplastia (hemiartroplastia o prótesis total) en las primeras 48 horas",
+      "Diferir la cirugía hasta completar un estudio de osteoporosis"
+     ],
+     "correcta": 2,
+     "explicacion": "En la fractura intracapsular desplazada del anciano se indica artroplastia, y la cirugía debe hacerse el día del ingreso o el siguiente (≤ 36–48 h).",
+     "descarte_distractores": [
+      "La inmovilización prolongada aumenta neumonía, úlceras y trombosis; la cirugía precoz reduce la mortalidad.",
+      "En la fractura subcapital desplazada del anciano la osteosíntesis tiene alto riesgo de necrosis avascular y fracaso.",
+      "El estudio de osteoporosis no debe retrasar la cirugía."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cx_c003",
+   "area": "cx",
+   "asignatura": "urologia",
+   "subtema": "Cólico renal: tratamiento expulsivo",
+   "alto_rendimiento": true,
+   "guia_ref": "EAU Guidelines on Urolithiasis (2026)",
+   "vineta": "Varón de 38 años con dolor lumbar izquierdo cólico irradiado a la ingle. Tras analgesia con AINE está asintomático. La TC sin contraste muestra una litiasis de 7 mm en el uréter distal izquierdo, sin hidronefrosis significativa. Afebril, función renal normal.",
+   "reactivos": [
+    {
+     "id": "mir_cx_c003_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es la actitud más adecuada?",
+     "opciones": [
+      "Ureteroscopia urgente",
+      "Nefrostomía percutánea",
+      "Litotricia extracorpórea en las primeras 24 horas",
+      "Tratamiento expulsivo con tamsulosina y analgesia con AINE"
+     ],
+     "correcta": 3,
+     "explicacion": "En la litiasis ureteral distal de 5–10 mm con buen control del dolor, la EAU 2026 recomienda tratamiento médico expulsivo con alfabloqueante (tamsulosina, uso fuera de ficha técnica); los AINE son la analgesia de primera línea.",
+     "descarte_distractores": [
+      "Sin infección, dolor refractario ni fracaso renal, una litiasis distal de 7 mm tiene buena probabilidad de expulsión con tratamiento médico.",
+      "Se indica en la obstrucción con infección (pielonefritis obstructiva), no en este caso.",
+      "No está indicada en una litiasis distal pequeña con buena evolución."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cx_c004",
+   "area": "cx",
+   "asignatura": "urgencias",
+   "subtema": "Neumotórax a tensión",
+   "alto_rendimiento": true,
+   "guia_ref": "ATLS 11.ª ed. (American College of Surgeons, 2025) — POR PRECISAR texto literal del manual",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Motorista de 25 años traído tras un accidente de tráfico. Presenta disnea intensa, PA 75/40 mmHg, FC 135 lpm, ingurgitación yugular, desviación traqueal a la izquierda y abolición del murmullo vesicular en el hemitórax derecho. SatO2 84 % con mascarilla reservorio.",
+   "reactivos": [
+    {
+     "id": "mir_cx_c004_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Cuál es la actuación inmediata?",
+     "opciones": [
+      "Descompresión con aguja o toracostomía digital en el hemitórax derecho",
+      "Radiografía de tórax urgente para confirmar el diagnóstico",
+      "Pericardiocentesis",
+      "Intubación orotraqueal y ventilación con presión positiva antes de descomprimir"
+     ],
+     "correcta": 0,
+     "explicacion": "Ante shock obstructivo con desviación traqueal y abolición del murmullo se descomprime de inmediato, mediante toracostomía digital o punción con aguja en el 4.º–5.º espacio intercostal justo por delante de la línea axilar media en adultos, y después se coloca tubo de tórax (ATLS 11.ª ed.).",
+     "descarte_distractores": [
+      "El neumotórax a tensión es un diagnóstico clínico; esperar la radiografía puede ser mortal.",
+      "La desviación traqueal y la abolición del murmullo orientan a neumotórax, no a taponamiento.",
+      "La presión positiva empeora el neumotórax a tensión si no se descomprime antes."
+     ]
+    }
+   ]
+  }
+ ]
+}

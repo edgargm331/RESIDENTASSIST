@@ -12,8 +12,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.18 con 20 activas', info.live === '20' && /v0.18/.test(info.ver), info.live + ' ' + info.ver);
-  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
+  ok('Hub v0.19 con 21 activas', info.live === '21' && /v0.19/.test(info.ver), info.live + ' ' + info.ver);
+  for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle', 'mir']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
   await hub.fill('#g-med-nombre', 'Dr. Prueba Hub'); await hub.fill('#g-med-cedula', '7654321'); await hub.click('#btn-save-med');
@@ -202,9 +202,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.18', 'mg-assist-v1.6.12', 'urg-assist-v1.11', 'geri-assist-v1.10', 'anest-assist-v1.10', 'tyo-assist-v69', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.18')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.18 contiene /core/ra-cie10-1.0.js y /core/ra-ritmo-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js'), hubCieCache.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.12', 'urg-assist-v1.11', 'geri-assist-v1.10', 'anest-assist-v1.10', 'tyo-assist-v69', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.19')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.19 contiene /core/ra-cie10-1.0.js y /core/ra-ritmo-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
@@ -340,6 +340,28 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('ENARM sin red: recarga desde la caché', /ENARM Assist/.test(enOff), enOff);
     const enSucias = await enPage.evaluate(() => Object.keys(localStorage).filter((k) => /enarm/.test(k) && !k.startsWith('ra_v1_enarm_')));
     ok('ENARM no escribe claves fuera de ra_v1_enarm_*', enSucias.length === 0, enSucias.join(', '));
+  }
+  // MIR Assist v1.0: tarjeta en Hub, autodiagnóstico 70/70, caché mir-v1.0 (index, esquema, núcleo y bancos), sin red y solo ra_v1_mir_*
+  ok('Hub muestra la tarjeta de MIR Assist', /MIR Assist/i.test(nuevas) && /Preparación MIR/i.test(nuevas));
+  {
+    const mirPage = await page('/apps/mir/');
+    await mirPage.waitForSelector('.nav-btn[data-tab="hoy"]', { timeout: 6000 });
+    const mirInfo = await mirPage.evaluate(() => ({ title: document.title }));
+    ok('MIR v1.0 abre en apps/mir/', /MIR Assist/.test(mirInfo.title), JSON.stringify(mirInfo));
+    const mirSelf = await mirPage.evaluate(async () => { try { const r = await window.MIR_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
+    ok('MIR: autodiagnóstico 70/70 + integridad', mirSelf === '71/71', String(mirSelf));
+    await mirPage.reload(); await mirPage.waitForTimeout(800);
+    await mirPage.evaluate(() => navigator.serviceWorker.ready);
+    await mirPage.waitForTimeout(600);
+    const mirCache = await mirPage.evaluate(async () => { try { return (await (await caches.open('mir-v1.0')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('MIR: caché mir-v1.0 con index, esquema, núcleo y bancos', ['/apps/mir/', '/apps/mir/mir-schema-1.0.js', '/core/ra-core-1.1.js', '/apps/mir/data/manifest-index.json', '/apps/mir/data/med.json', '/apps/mir/data/perlas-es.json'].every((x) => mirCache.includes(x) || mirCache.includes(x + 'index.html')), mirCache.join(', '));
+    await ctx.setOffline(true);
+    let mirOff = 'sin datos';
+    try { await mirPage.reload(); await mirPage.waitForTimeout(800); mirOff = await mirPage.evaluate(() => document.title); } catch (x) { mirOff = 'error: ' + x.message; }
+    await ctx.setOffline(false);
+    ok('MIR sin red: recarga desde la caché', /MIR Assist/.test(mirOff), mirOff);
+    const mirSucias = await mirPage.evaluate(() => Object.keys(localStorage).filter((k) => /(^|_)mir_/.test(k) && !k.startsWith('ra_v1_mir_')));
+    ok('MIR no escribe claves fuera de ra_v1_mir_*', mirSucias.length === 0, mirSucias.join(', '));
   }
   // USMLE Assist v1.0: tarjeta en Hub, autodiagnóstico 54/54, caché usmle-v1.0 (index, esquema, núcleo y 7 JSON), sin red y solo ra_v1_usmle_*
   ok('Hub muestra la tarjeta de USMLE Assist', /USMLE Assist/i.test(nuevas) && /Preparación USMLE/i.test(nuevas));

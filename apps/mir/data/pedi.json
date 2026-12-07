@@ -1,0 +1,126 @@
+{
+ "schema_version": "1.0",
+ "modulo": "pedi",
+ "titulo": "MIR · Pediatría",
+ "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
+ "estado": "borrador",
+ "aprobado": null,
+ "casos": [
+  {
+   "id": "mir_pedi_c001",
+   "area": "pedi",
+   "asignatura": "pediatria",
+   "subtema": "Bronquiolitis aguda",
+   "alto_rendimiento": true,
+   "guia_ref": "NICE NG9 Bronchiolitis in children (actualización 2021); Protocolos AEP de Neumología",
+   "vineta": "Lactante de 4 meses, nacido a término, con 2 días de rinorrea y tos y desde hoy dificultad respiratoria. Frecuencia respiratoria 52 rpm, tiraje subcostal leve, crepitantes y sibilancias dispersas. Satura al 95 % en aire ambiente y mantiene buena ingesta. Es diciembre.",
+   "reactivos": [
+    {
+     "id": "mir_pedi_c001_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es el manejo más adecuado?",
+     "opciones": [
+      "Salbutamol inhalado cada 4 horas",
+      "Medidas de soporte: lavados nasales, fraccionar tomas y vigilar signos de alarma",
+      "Corticoide oral durante 3 días",
+      "Amoxicilina oral por los crepitantes"
+     ],
+     "correcta": 1,
+     "explicacion": "La bronquiolitis es autolimitada y su tratamiento es de soporte; no se recomiendan broncodilatadores, corticoides ni antibióticos. Se deriva al hospital con SatO2 persistente < 92 % y se ingresa con SatO2 < 90 % a partir de las 6 semanas (< 92 % en menores de 6 semanas o con comorbilidad), apneas, ingesta < 50–75 % o dificultad respiratoria grave (NICE NG9, 2021).",
+     "descarte_distractores": [
+      "Los broncodilatadores no mejoran la evolución de la bronquiolitis y no se recomiendan de rutina.",
+      "Los corticoides no son eficaces en la bronquiolitis.",
+      "La bronquiolitis es viral; los crepitantes no indican sobreinfección bacteriana."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_pedi_c002",
+   "area": "pedi",
+   "asignatura": "pediatria",
+   "subtema": "Enfermedad de Kawasaki",
+   "alto_rendimiento": true,
+   "guia_ref": "AHA Scientific Statement: Update on diagnosis and management of Kawasaki disease (2024); Consenso nacional SECPCC sobre enfermedad de Kawasaki (2018)",
+   "vineta": "Niño de 3 años con fiebre de 6 días, conjuntivitis bilateral no exudativa, labios fisurados, lengua aframbuesada, exantema polimorfo y adenopatía cervical de 2 cm. Tiene edema indurado de manos. PCR 120 mg/L, plaquetas normales.",
+   "reactivos": [
+    {
+     "id": "mir_pedi_c002_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es el tratamiento de elección?",
+     "opciones": [
+      "Amoxicilina-clavulánico y reevaluar en 48 horas",
+      "Esperar al ecocardiograma para decidir el tratamiento",
+      "Inmunoglobulina intravenosa 2 g/kg en dosis única junto con AAS",
+      "Corticoide oral en monoterapia"
+     ],
+     "correcta": 2,
+     "explicacion": "Con Kawasaki completo se administra IGIV 2 g/kg en dosis única (en 8–12 h) más AAS a dosis moderadas (30–50 mg/kg/día) en la fase aguda, pasando después a dosis bajas (3–5 mg/kg/día) (AHA 2024; tope en adultos POR PRECISAR). Debe darse en los primeros 10 días de fiebre.",
+     "descarte_distractores": [
+      "No es una infección bacteriana; retrasar el tratamiento aumenta el riesgo de aneurismas coronarios.",
+      "El tratamiento no debe retrasarse por el ecocardiograma; idealmente antes del día 10 de fiebre.",
+      "Los corticoides se reservan como adyuvantes en pacientes de alto riesgo o resistentes a la IGIV."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_pedi_c003",
+   "area": "pedi",
+   "asignatura": "pediatria",
+   "subtema": "Deshidratación por gastroenteritis",
+   "alto_rendimiento": true,
+   "guia_ref": "ESPGHAN/ESPID Guidelines for acute gastroenteritis in children in Europe (2014)",
+   "vineta": "Niña de 18 meses con 2 días de diarrea acuosa y vómitos ocasionales. Pérdida estimada de peso del 5 %. Mucosas algo secas, llanto con lágrimas, relleno capilar < 2 segundos y alerta. Tolera pequeñas cantidades de líquido.",
+   "reactivos": [
+    {
+     "id": "mir_pedi_c003_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es el tratamiento de elección?",
+     "opciones": [
+      "Rehidratación intravenosa con suero salino",
+      "Loperamida",
+      "Dieta absoluta durante 24 horas",
+      "Rehidratación oral con solución de osmolaridad reducida"
+     ],
+     "correcta": 3,
+     "explicacion": "En la deshidratación leve-moderada la rehidratación oral con SRO de osmolaridad reducida es el tratamiento de elección; si vomita, en tomas pequeñas y frecuentes o por sonda nasogástrica (ESPGHAN 2014).",
+     "descarte_distractores": [
+      "La vía IV se reserva para deshidratación grave, shock o fracaso de la vía oral.",
+      "Los antidiarreicos tipo loperamida no se recomiendan en niños pequeños.",
+      "La alimentación debe reiniciarse precozmente tras la rehidratación (4–6 h)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_pedi_c004",
+   "area": "pedi",
+   "asignatura": "pediatria",
+   "subtema": "Crisis febril simple",
+   "alto_rendimiento": true,
+   "guia_ref": "AAP Clinical Practice Guideline: Febrile seizures (2011); Protocolos AEP de Neurología",
+   "vineta": "Niño de 20 meses, sano, que en el contexto de fiebre de 39 °C por una infección respiratoria presenta una crisis tónico-clónica generalizada de 2 minutos con recuperación completa en 20 minutos. La exploración neurológica posterior es normal y no tiene signos meníngeos. Está correctamente vacunado.",
+   "reactivos": [
+    {
+     "id": "mir_pedi_c004_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué es lo más adecuado?",
+     "opciones": [
+      "Tranquilizar a la familia, tratar la fiebre y explicar qué hacer si se repite",
+      "Realizar EEG y TC craneal",
+      "Iniciar ácido valproico como profilaxis",
+      "Punción lumbar obligatoria"
+     ],
+     "correcta": 0,
+     "explicacion": "La crisis febril simple (generalizada, < 15 min, no recurre en 24 h, 6–60 meses) tiene buen pronóstico y no requiere estudios ni tratamiento antiepiléptico. Los antitérmicos no previenen las recurrencias.",
+     "descarte_distractores": [
+      "En la crisis febril simple no están indicados el EEG ni la neuroimagen.",
+      "La profilaxis antiepiléptica no está indicada: sus riesgos superan el beneficio.",
+      "Solo se considera con signos meníngeos, mal estado, vacunación incompleta frente a Hib o neumococo en menores de 12 meses o tratamiento antibiótico previo."
+     ]
+    }
+   ]
+  }
+ ]
+}

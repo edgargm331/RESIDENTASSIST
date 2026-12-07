@@ -1,6 +1,6 @@
 # Propuesta — MIR Assist y USMLE Assist v0.1 (5 dic 2026)
 
-Estado: **aprobada con «USMLE primero»** (médico, 6 dic 2026). **USMLE Assist v1.0 construida** (ver `docs/USMLE-Assist-v1.0.md`). MIR Assist sigue pendiente.
+Estado: **aprobada con «USMLE primero»** (médico, 6 dic 2026). **USMLE Assist v1.0 construida** (ver `docs/USMLE-Assist-v1.0.md`). **MIR Assist v1.0 construida** el mismo día a pedido del médico (ver `docs/MIR-Assist-v1.0.md`).
 
 Ajustes al construir la v1.0:
 1. El descanso mínimo del Step 2 CK es **55 min** (usmle.org).

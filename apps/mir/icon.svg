@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="mirBg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#27231c"/>
+      <stop offset="0.55" stop-color="#141311"/>
+      <stop offset="1" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <radialGradient id="mirGl" cx="0.5" cy="0.4" r="0.62">
+      <stop offset="0" stop-color="#d6a540" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#d6a540" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mirAu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0cf80"/>
+      <stop offset="1" stop-color="#b98a2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#mirBg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#mirGl)"/>
+  <g fill="none" stroke="#f6f1e6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="112" y="96" width="288" height="320" rx="40"/>
+    <rect x="152" y="144" width="40" height="40" rx="10" stroke-width="16"/>
+    <rect x="152" y="208" width="40" height="40" rx="10" stroke-width="16"/>
+    <rect x="152" y="336" width="40" height="40" rx="10" stroke-width="16"/>
+    <path d="M228 164h124M228 228h124M228 356h124" stroke-width="16"/>
+  </g>
+  <g fill="none" stroke="url(#mirAu)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="152" y="272" width="40" height="40" rx="10" fill="url(#mirAu)"/>
+    <path d="M228 292h124"/>
+  </g>
+</svg>

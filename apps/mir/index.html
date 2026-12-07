@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MIR Assist" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>MIR Assist — Preparación para el MIR</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ra_v1_theme");
+        var dark = t !== "light";
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        document.documentElement.dataset.initTheme = dark ? "dark" : "light";
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    /* =======================================================
+       MIR Assist v1.0 · Tema "Base44" (Núcleo Resident Assist) · derivada de ENARM Assist v1.4
+    ======================================================= */
+    body {
+      --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
+      --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
+      --line: rgba(40, 30, 15, 0.10); --line-2: rgba(40, 30, 15, 0.16);
+      --tint-1: rgba(40, 30, 15, 0.03); --tint-2: rgba(40, 30, 15, 0.06); --tint-3: rgba(40, 30, 15, 0.12);
+      --gold: #b7862c; --gold-2: #d4a74e; --gold-text: #7f5c12; --gold-ink: #1a1408;
+      --gold-soft: rgba(183, 134, 44, 0.12); --gold-line: rgba(183, 134, 44, 0.45); --glow: rgba(214, 165, 64, 0.14);
+      --header-bg: rgba(246, 243, 238, 0.88); --nav-bg: rgba(255, 255, 255, 0.95); --modal-bg: #ffffff;
+      --ok-bg: rgba(34, 139, 94, 0.09);  --ok-line: rgba(34, 139, 94, 0.28);  --ok-ink: #1f6b47;
+      --warn-bg: rgba(183, 134, 44, 0.10); --warn-line: rgba(183, 134, 44, 0.34); --warn-ink: #7a540d;
+      --danger-bg: rgba(200, 50, 50, 0.08); --danger-line: rgba(200, 50, 50, 0.32); --danger-ink: #a12a22;
+      --blue: #3d6fd8; --rose: #cf4b67; --green: #23946a; --amber: #c98a12; --red: #c8413a;
+      --shadow: 0 12px 30px rgba(60, 45, 20, 0.08);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --gutter: max(16px, calc((100% - 580px) / 2));
+    }
+    body.dark {
+      --bg: #0b0b0c; --bg-alt: #100f10; --card: #141417; --card-2: #1b1b20; --inset: #0b0a0c;
+      --text: #f3f1ee; --text-2: #d9d4cc; --muted: #9a948c; --muted-2: #938d85;
+      --line: rgba(255, 255, 255, 0.07); --line-2: rgba(255, 255, 255, 0.12);
+      --tint-1: rgba(255, 255, 255, 0.03); --tint-2: rgba(255, 255, 255, 0.06); --tint-3: rgba(255, 255, 255, 0.14);
+      --gold: #d6a540; --gold-2: #e3b862; --gold-text: #d6a540; --gold-ink: #1a1408;
+      --gold-soft: rgba(214, 165, 64, 0.13); --gold-line: rgba(214, 165, 64, 0.45); --glow: rgba(214, 165, 64, 0.10);
+      --header-bg: rgba(11, 11, 12, 0.86); --nav-bg: rgba(12, 11, 13, 0.96); --modal-bg: #121214;
+      --ok-bg: rgba(63, 191, 143, 0.08);  --ok-line: rgba(63, 191, 143, 0.26);  --ok-ink: #9fe3c4;
+      --warn-bg: rgba(214, 165, 64, 0.09); --warn-line: rgba(214, 165, 64, 0.30); --warn-ink: #ecc672;
+      --danger-bg: rgba(229, 72, 77, 0.11); --danger-line: rgba(229, 72, 77, 0.34); --danger-ink: #f2a199;
+      --blue: #6b97f2; --rose: #e8677f; --green: #45c493; --amber: #e0a63a; --red: #e5484d;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 15px/1.45 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(60% 40% at 15% 28%, var(--glow), transparent 70%), radial-gradient(50% 30% at 90% 85%, var(--glow), transparent 70%); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    button, a, label, input, select { touch-action: manipulation; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .hidden { display: none !important; }
+    .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ic.gold, .gold-text { color: var(--gold-text); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ---------- Encabezado ---------- */
+    .app-header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--line); padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px; }
+    .app-header-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-mark { flex: none; display: block; width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(214,165,64,0.22), 0 6px 16px rgba(0,0,0,0.28); }
+    .brand-copy { min-width: 0; flex: 1 1 auto; }
+    .greet { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-header h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; margin-top: 1px; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+    .spec-pill { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+    .hbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--tint-1); color: var(--text); }
+    .hbtn-px { padding: 0 12px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .hbtn-round { width: 44px; }
+    .hbtn:active { transform: scale(0.95); }
+
+    /* ---------- Estructura ---------- */
+    main { position: relative; z-index: 1; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    .pad { padding: 16px var(--gutter); }
+    .band-hero { padding: 22px var(--gutter) 18px; background: radial-gradient(90% 90% at 12% 0%, var(--gold-soft), transparent 62%); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: tab-in 0.2s ease; }
+    @keyframes tab-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .page-title { font-size: 28px; font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin: 10px 0 8px; text-wrap: balance; }
+    .page-sub { font-size: 14.5px; color: var(--muted); max-width: 52ch; }
+
+    /* ---------- Navegación inferior ---------- */
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--nav-bg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+    .bottom-nav-in { max-width: 580px; margin: 0 auto; display: flex; }
+    .nav-btn { flex: 1 1 0; min-width: 0; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: none; border: none; padding: 2px 0; color: var(--muted); font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+    .nav-btn .ico { position: relative; width: 46px; height: 32px; border-radius: 11px; display: flex; align-items: center; justify-content: center; transition: background 0.18s; }
+    .nav-btn .ico .ic { width: 21px; height: 21px; stroke-width: 1.85; }
+    .nav-btn.active { color: var(--gold-text); font-weight: 650; }
+    .nav-btn.active .ico { background: var(--gold-soft); }
+    .nav-count { position: absolute; top: 0; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--gold); color: var(--gold-ink); font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--nav-bg); }
+
+    /* ---------- Etiquetas, tarjetas, botones ---------- */
+    .tag { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--tint-1); border: 1px solid var(--line-2); color: var(--text-2); white-space: nowrap; }
+    .tag-gold { color: var(--gold-text); border-color: var(--gold-line); background: var(--gold-soft); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: var(--tint-2); color: var(--text-2); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger-ink); border-color: var(--danger-line); }
+    .badge.gold { background: var(--gold-soft); color: var(--gold-text); border-color: var(--gold-line); }
+    .alert { margin-top: 12px; padding: 12px 14px; border-radius: 16px; font-size: 13.5px; line-height: 1.48; border: 1px solid var(--line); background: var(--tint-1); color: var(--text-2); }
+    .alert.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .alert.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+    .alert.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .alert.info { background: var(--gold-soft); border-color: var(--gold-line); color: var(--text); }
+    .alert ul { margin: 6px 0 0; padding-left: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px 16px; }
+    .card + .card { margin-top: 14px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card-head h3 { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
+    .mini-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-2); margin: 16px 0 8px; }
+    .ref-text { font-size: 12px; color: var(--muted-2); margin-top: 12px; line-height: 1.45; }
+    .cfg-help { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 4px 0 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 14px; border-radius: 14px; border: 1px solid transparent; background: var(--card-2); color: var(--text); font-size: 14.5px; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; transition: transform 0.12s ease, opacity 0.18s; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { min-height: 44px; padding: 6px 12px; font-size: 13px; border-radius: 11px; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); box-shadow: 0 8px 20px rgba(214,165,64,0.18); }
+    .btn-secondary { background: var(--tint-1); border-color: var(--line-2); color: var(--text); }
+    .btn-ghost-gold { background: transparent; border-color: var(--gold-line); color: var(--gold-text); }
+    .btn-danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .btn-duo { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; margin-top: 12px; }
+    .btn-trio { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+    .link-gold { display: inline-flex; align-items: center; gap: 5px; background: none; border: none; color: var(--gold-text); font-size: 13.5px; font-weight: 650; min-height: 44px; padding: 4px 0; text-decoration: none; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+    .field + .field { margin-top: 12px; }
+    .field-duo { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; margin-top: 12px; }
+    .field-duo .field + .field { margin-top: 0; }
+    input[type="text"], input[type="password"], input[type="search"], input[type="number"], input[type="date"], select { width: 100%; min-height: 46px; padding: 0 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--inset); color: var(--text); font-size: 16px; font-weight: 500; -webkit-appearance: none; appearance: none; outline: none; }
+    input[type="date"] { line-height: 46px; }
+    input:focus, select:focus { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 13px; border-radius: 999px; background: var(--tint-1); border: 1px solid var(--line-2); font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .chip.on { border-color: var(--gold-line); background: var(--gold-soft); color: var(--gold-text); }
+    .chip small { font-size: 11px; opacity: 0.75; font-variant-numeric: tabular-nums; }
+    .seg { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; padding: 4px; border-radius: 15px; background: var(--tint-2); border: 1px solid var(--line); margin-top: 14px; }
+    .seg button { min-height: 44px; border: none; border-radius: 11px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 650; padding: 0 2px; }
+    .seg button.on { background: var(--card); color: var(--gold-text); box-shadow: 0 1px 0 var(--line-2); }
+
+    /* ---------- Hoy ---------- */
+    .kpi-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; margin-top: 14px; }
+    .kpi-card { display: flex; flex-direction: column; align-items: flex-start; padding: 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+    .kpi-num { margin-top: 6px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .kpi-lbl { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+    .hero-card { position: relative; display: block; width: 100%; margin-top: 12px; text-align: left; padding: 18px; border-radius: 22px; color: var(--text); border: 1px solid var(--gold-line); background: radial-gradient(90% 80% at 90% 100%, var(--gold-soft), transparent 62%), var(--card); box-shadow: var(--shadow); }
+    .hero-title { display: block; margin: 10px 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .hero-desc { display: block; font-size: 14px; color: var(--muted); }
+    .countdown { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+    .countdown b { font-size: 46px; font-weight: 850; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--gold-text); line-height: 1; }
+    .countdown span { font-size: 14px; color: var(--muted); }
+    .bar { height: 8px; border-radius: 6px; background: var(--tint-2); overflow: hidden; margin-top: 10px; }
+    .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-2), var(--gold)); border-radius: 6px; }
+    .action { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); color: var(--text); min-height: 64px; }
+    .action + .action { margin-top: 8px; }
+    .action .a-ico { width: 42px; height: 42px; flex: none; border-radius: 13px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); display: inline-flex; align-items: center; justify-content: center; }
+    .action .a-main { flex: 1 1 auto; min-width: 0; }
+    .action .a-title { display: block; font-size: 15.5px; font-weight: 750; line-height: 1.25; }
+    .action .a-sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .action:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* ---------- Listas de casos ---------- */
+    .topic { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); color: var(--text); }
+    .topic + .topic { margin-top: 8px; }
+    .topic-main { flex: 1 1 auto; min-width: 0; }
+    .topic-title { display: block; font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .topic-sub { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; border: 2px solid var(--tint-3); }
+    .dot.ok { border-color: var(--green); background: var(--green); }
+    .dot.mal { border-color: var(--red); background: var(--red); }
+    .dot.parcial { border-color: var(--amber); background: var(--amber); }
+    .back { display: inline-flex; align-items: center; gap: 4px; background: none; border: none; color: var(--gold-text); font-weight: 650; font-size: 14px; min-height: 44px; padding: 0; }
+    mark.pp { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line); border-radius: 6px; padding: 0 4px; font-weight: 700; font-size: 0.86em; white-space: nowrap; }
+
+    /* ---------- Reactivos ---------- */
+    .vineta { position: sticky; top: calc(env(safe-area-inset-top) + 66px); z-index: 15; max-height: 34vh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 15px; border-radius: 18px; background: var(--card); border: 1px solid var(--gold-line); box-shadow: var(--shadow); font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+    .vineta .tags { margin-bottom: 8px; }
+    .q-ask { font-size: 16.5px; font-weight: 750; margin-top: 4px; line-height: 1.35; }
+    .q-meta { font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: 0.04em; }
+    .opt { display: flex; gap: 10px; width: 100%; text-align: left; padding: 12px 13px; border-radius: 15px; background: var(--tint-1); border: 1px solid var(--line-2); color: var(--text); font-size: 14.5px; line-height: 1.4; margin-top: 8px; min-height: 48px; }
+    .opt b { flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--tint-2); display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; }
+    .opt.sel { border-color: var(--gold-line); background: var(--gold-soft); }
+    .opt.sel b { background: var(--gold); color: var(--gold-ink); }
+    .opt.ok { border-color: var(--ok-line); background: var(--ok-bg); }
+    .opt.bad { border-color: var(--danger-line); background: var(--danger-bg); }
+    .opt:disabled { cursor: default; }
+    .fb h4 { font-size: 14px; font-weight: 800; margin: 14px 0 6px; }
+    .fb p, .fb li { font-size: 14px; line-height: 1.5; color: var(--text-2); }
+    .fb ul { margin: 0; padding-left: 18px; }
+    .fb li + li { margin-top: 5px; }
+    .score { font-size: 48px; font-weight: 850; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .exam-bar { position: sticky; top: calc(env(safe-area-inset-top) + 66px); z-index: 16; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 14px; background: var(--header-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line-2); margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+    .exam-bar .clock { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--gold-text); }
+    .exam-bar .clock.low { color: var(--danger-ink); }
+    .exam-run .vineta { top: calc(env(safe-area-inset-top) + 66px + 54px); }
+    .flag-on { color: var(--danger-ink); border-color: var(--danger-line); background: var(--danger-bg); }
+    .qmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; }
+    .qmap button { min-height: 44px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--tint-1); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .qmap button.resp { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); }
+    .qmap button.flag { box-shadow: inset 0 -3px 0 var(--red); }
+    .qmap button.cur { outline: 2px solid var(--gold); }
+
+    /* ---------- Tarjetas SRS ---------- */
+    .flash { min-height: 220px; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 24px 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--gold-line); box-shadow: var(--shadow); }
+    .flash-f { font-size: 19px; font-weight: 750; line-height: 1.35; letter-spacing: -0.01em; }
+    .flash-r { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line-2); font-size: 16px; line-height: 1.5; color: var(--text-2); }
+    .flash-ref { margin-top: 10px; font-size: 12px; color: var(--muted-2); }
+    .flash-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .grades { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
+    .grades .btn { flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 13px; }
+    .grades .btn small { font-size: 11px; font-weight: 600; opacity: 0.75; }
+
+    /* ---------- Diagnóstico ---------- */
+    .heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .heat-cell { padding: 12px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--tint-1); }
+    .heat-cell b { display: block; font-size: 24px; font-weight: 850; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .heat-cell span { display: block; font-size: 12.5px; color: var(--muted); }
+    .heat-cell .h-name { font-size: 13px; font-weight: 750; color: var(--text); }
+    .heat-cell.rojo { background: var(--danger-bg); border-color: var(--danger-line); }
+    .heat-cell.rojo b { color: var(--danger-ink); }
+    .heat-cell.ambar { background: var(--warn-bg); border-color: var(--warn-line); }
+    .heat-cell.ambar b { color: var(--warn-ink); }
+    .heat-cell.verde { background: var(--ok-bg); border-color: var(--ok-line); }
+    .heat-cell.verde b { color: var(--ok-ink); }
+    .tabla-wrap { overflow-x: auto; margin-top: 8px; -webkit-overflow-scrolling: touch; }
+    .tabla { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .tabla th, .tabla td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .tabla th { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--line-2); }
+    .tabla td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tabla tr:last-child td { border-bottom: none; }
+    .chart { width: 100%; height: auto; display: block; margin-top: 8px; }
+    .chart text { fill: var(--muted); font-size: 10px; font-family: var(--font); }
+    .assist-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; min-height: 44px; }
+
+    /* ---------- Hoja modal y aviso ---------- */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: flex-end; justify-content: center; background: rgba(0,0,0,0.58); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--modal-bg); border: 1px solid var(--line-2); border-bottom: none; border-radius: 24px 24px 0 0; padding: 8px 18px calc(24px + env(safe-area-inset-bottom)); }
+    .modal-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--tint-3); margin: 4px auto 10px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-head h3 { font-size: 19px; font-weight: 800; }
+    .modal-section { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+    .modal-section h4 { font-size: 15px; font-weight: 750; margin-bottom: 8px; }
+    .icon-round { width: 44px; height: 44px; border-radius: 50%; flex: none; display: inline-flex; align-items: center; justify-content: center; background: var(--tint-1); border: 1px solid var(--line); color: var(--text); }
+    .toast { position: fixed; left: 50%; bottom: calc(94px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(12px); z-index: 120; max-width: min(92vw, 480px); padding: 11px 16px; border-radius: 14px; background: var(--text); color: var(--bg); font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; box-shadow: var(--shadow); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .test-row { font-size: 12.5px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+    .test-row.fail { color: var(--danger-ink); font-weight: 700; }
+    .app-foot { text-align: center; font-size: 12px; color: var(--muted-2); padding: 18px var(--gutter) 8px; }
+    details.vin-det summary { cursor: pointer; color: var(--gold-text); font-size: 13px; font-weight: 650; min-height: 32px; }
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; }
+      .modal { border-radius: 24px; border-bottom: 1px solid var(--line-2); max-height: 86vh; }
+    }
+    @media (max-width: 440px) {
+      .nav-btn { font-size: 10px; }
+      .nav-btn .ico { width: 38px; height: 28px; }
+      .nav-btn .ico .ic { width: 19px; height: 19px; }
+    }
+    .plan-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin-top: 10px; }
+    .plan-grid .field + .field { margin-top: 0; }
+    .plan-grid input[type="time"] { width: 100%; min-height: 46px; padding: 0 13px; border-radius: 13px; border: 1px solid var(--line); background: var(--inset); color: var(--text); font-size: 15.5px; font-weight: 500; outline: none; }
+    body.dark .plan-grid input[type="time"] { color-scheme: dark; }
+    .plan-day { padding: 11px 13px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .plan-day.guardia { border-color: var(--danger-line); background: var(--danger-bg); }
+    .plan-day.posguardia { border-color: var(--gold-line); background: var(--gold-soft); }
+    .plan-day-info { min-width: 0; flex: 1; }
+    .plan-day-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .plan-day-title { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 3px; }
+    .plan-day-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+      /* RA_FLOW 1.0 · Interacción de estudio (pantalla enfocada, gestos, teclado y accesibilidad) */
+    .ra-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .ra-top { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+    .ra-x { flex: none; width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--tint-1); color: var(--text); font-size: 26px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; padding: 0 0 2px; }
+    .ra-top-mid { flex: 1 1 auto; min-width: 0; }
+    .ra-top-txt { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .ra-top-txt span:first-child { flex: none; white-space: nowrap; }
+    .ra-top-txt span:last-child { min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ra-bar { height: 6px; border-radius: 999px; background: var(--tint-2); overflow: hidden; }
+    .ra-bar i { display: block; height: 100%; border-radius: 999px; background: var(--gold); transition: width 0.25s ease; }
+    body.ra-foco .bottom-nav, body.ra-foco .app-foot { display: none !important; }
+    body.ra-foco main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+    .ra-dock { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 20; margin-top: 14px; padding: 8px; border-radius: 20px; background: var(--nav-bg); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid var(--line-2); box-shadow: 0 10px 28px rgba(0,0,0,0.22); display: flex; flex-direction: column; gap: 8px; }
+    .ra-dock .btn { width: 100%; min-height: 52px; font-size: 16px; }
+    .ra-g2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+    .ra-g2 .btn { flex-direction: column; gap: 2px; min-height: 60px; }
+    .ra-g2 .btn small, .ra-g-mini .btn small { font-size: 13px; font-weight: 600; opacity: 0.85; }
+    .ra-g-mini { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+    .ra-g-mini .btn { min-height: 44px; font-size: 14px; padding: 6px 8px; }
+    .ra-hint { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+    .flash { cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; will-change: transform; }
+    .flash.ra-arrastre { transition: none; }
+    .flash.ra-suelta { transition: transform 0.2s ease; }
+    .opt.ok, .opt.bad { font-weight: 600; }
+    .opt.ok::after, .opt.bad::after { flex: none; align-self: flex-start; margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .opt.ok::after { content: "✓ Correcta"; color: var(--ok-ink); background: var(--ok-bg); border: 1px solid var(--ok-line); }
+    .opt.bad::after { content: "✗ Tu respuesta"; color: var(--danger-ink); background: var(--danger-bg); border: 1px solid var(--danger-line); }
+    .ra-fb { scroll-margin-top: 90px; outline: none; }
+    .ra-start { display: block; width: 100%; margin-top: 14px; padding: 18px; border-radius: 22px; border: 1px solid var(--gold-line); background: var(--gold); color: var(--gold-ink); text-align: left; font-family: inherit; }
+    .ra-start b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    .ra-start span { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; opacity: 0.9; }
+    .ra-cont { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 14px; border-radius: 18px; border: 1px solid var(--gold-line); background: var(--card); color: var(--text); text-align: left; font-family: inherit; }
+    .ra-cont .ra-cont-main { flex: 1 1 auto; min-width: 0; }
+    .ra-cont .ra-cont-k { display: block; font-size: 13px; font-weight: 700; color: var(--gold-text); }
+    .ra-cont .ra-cont-t { display: block; font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .ra-cont .ra-cont-s { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .ra-meta { margin-top: 14px; }
+    .ra-meta .ra-top-txt { margin-bottom: 6px; }
+    .ra-seg2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 4px; padding: 4px; border-radius: 15px; background: var(--tint-2); border: 1px solid var(--line); margin: 0 0 14px; }
+    .ra-seg2 button { min-height: 44px; border: none; border-radius: 11px; background: none; color: var(--muted); font-size: 14.5px; font-weight: 700; font-family: inherit; }
+    .ra-seg2 button.on { background: var(--card); color: var(--gold-text); box-shadow: 0 1px 0 var(--line-2); }
+    /* Piso de accesibilidad: blancos de 44 px y letra de al menos 13 px */
+    .hbtn { min-height: 44px; min-width: 44px; }
+    .chip, .seg button, .back, .link-gold, .btn-sm { min-height: 44px !important; }
+    .mini-label, .kpi-lbl, .topic-sub, .flash-meta, .q-meta, .a-sub, .plan-day-top, .plan-day-sub, .cfg-help, .ref-text, .flash-ref { font-size: 13px !important; }
+    .tag { font-size: 12.5px; letter-spacing: 0.05em; }
+    .nav-btn { font-size: 12px !important; }
+    .opt { min-height: 48px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
+</head>
+<body class="dark">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="mirBg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#27231c"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+      <linearGradient id="mirAu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf80"/><stop offset="1" stop-color="#b98a2e"/></linearGradient>
+    </defs>
+    <symbol id="i-brand" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="url(#mirBg)"/><g fill="none" stroke="#f6f1e6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><rect x="112" y="96" width="288" height="320" rx="40"/><rect x="152" y="144" width="40" height="40" rx="10" stroke-width="16"/><rect x="152" y="208" width="40" height="40" rx="10" stroke-width="16"/><rect x="152" y="336" width="40" height="40" rx="10" stroke-width="16"/><path d="M228 164h124M228 228h124M228 356h124" stroke-width="16"/></g><g fill="none" stroke="url(#mirAu)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><rect x="152" y="272" width="40" height="40" rx="10" fill="url(#mirAu)"/><path d="M228 292h124"/></g></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 2v8M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  </svg>
+
+  <header class="app-header">
+    <div class="app-header-in">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
+      <div class="brand-copy">
+        <span class="greet" id="header-greeting">Buenos días</span>
+        <h1>MIR Assist <span class="spec-pill" id="ver-pill">v1.0</span></h1>
+      </div>
+      <div class="header-actions">
+        <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el MIR">—</button>
+        <button class="hbtn hbtn-round" id="btn-theme" type="button" aria-label="Alternar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hoy -->
+    <section class="tab-panel active" id="tab-hoy">
+      <div class="band-hero">
+        <span class="tag tag-gold" id="hoy-tag">Centro de comando</span>
+        <div id="hoy-hero"></div>
+      </div>
+      <div class="pad" id="hoy-body"><div class="alert">Cargando bancos…</div></div>
+    </section>
+
+    <!-- Simulacros -->
+    <section class="tab-panel" id="tab-sim">
+      <div class="pad">
+        <h2 class="page-title">Simulacros</h2>
+        <p class="page-sub">Formato y puntuación del MIR: acierto +3, error −1, en blanco 0. Tu avance y el reloj se guardan si cierras la app.</p>
+        <div id="sim-body" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- Casos -->
+    <section class="tab-panel" id="tab-casos">
+      <div class="pad">
+        <div class="ra-seg2" role="tablist" aria-label="Qué practicar"><button type="button" role="tab" aria-selected="true" class="on" data-pseg="casos">Casos</button><button type="button" role="tab" aria-selected="false" data-pseg="perlas">Perlas</button></div>
+        <h2 class="page-title">Casos clínicos</h2>
+        <p class="page-sub">Una viñeta y una o varias preguntas, con la explicación de cada opción y la guía española o europea citada. Retroalimentación inmediata.</p>
+        <div class="mini-label">Área</div>
+        <div class="chips" id="f-area"></div>
+        <div class="mini-label" style="margin-top:6px">Filtros</div>
+        <div class="chips" id="f-etq"></div>
+        <div id="casos-body"></div>
+      </div>
+    </section>
+
+    <!-- Perlas y SRS -->
+    <section class="tab-panel" id="tab-perlas">
+      <div class="pad">
+        <div class="ra-seg2" role="tablist" aria-label="Qué practicar"><button type="button" role="tab" aria-selected="false" data-pseg="casos">Casos</button><button type="button" role="tab" aria-selected="true" class="on" data-pseg="perlas">Perlas</button></div>
+        <h2 class="page-title">Perlas y repaso</h2>
+        <p class="page-sub">Repaso espaciado: cada tarjeta vuelve justo antes de que se te olvide.</p>
+        <div class="chips" id="f-mazo"></div>
+        <div id="perlas-body" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <!-- Plan de estudio (v1.3) -->
+    <section class="tab-panel" id="tab-plan">
+      <div class="pad">
+        <h2 class="page-title">Plan de estudio MIR</h2>
+        <p class="page-sub">Ruta de 14 días según tu fecha de examen, área más débil y Rol de guardias. Sincroniza con Ritmo o descarga .ics.</p>
+        <div id="plan-body"></div>
+      </div>
+    </section>
+
+    <!-- Diagnóstico -->
+    <section class="tab-panel" id="tab-diag">
+      <div class="pad">
+        <h2 class="page-title">Progreso</h2>
+        <div class="seg" id="diag-seg" role="tablist">
+          <button type="button" data-dseg="brecha" class="on">Mi avance</button>
+          <button type="button" data-dseg="ajustes">Ajustes</button>
+        </div>
+        <div id="diag-brecha" style="margin-top:14px"></div>
+        <div id="diag-ajustes" class="hidden" style="margin-top:14px">
+          <div class="card">
+            <div class="card-head"><h3>Mi meta</h3></div>
+            <div class="field-duo">
+              <label class="field">Fecha del MIR
+                <input type="date" id="p-fecha" />
+              </label>
+              <label class="field">Preguntas + tarjetas al día
+                <input type="number" id="p-meta" min="5" max="500" step="5" inputmode="numeric" />
+              </label>
+            </div>
+            <label class="field" style="margin-top:12px">Especialidad meta
+              <select id="p-esp"></select>
+            </label>
+            <label class="field" style="margin-top:12px">El objetivo se mide en
+              <select id="p-tipo"><option value="netas">Netas (sobre 200)</option><option value="pct">% de aciertos</option></select>
+            </label>
+            <div class="field-duo">
+              <label class="field">Objetivo mínimo
+                <input type="number" id="p-min" min="0" max="200" step="1" inputmode="decimal" />
+              </label>
+              <label class="field">Objetivo máximo
+                <input type="number" id="p-max" min="0" max="200" step="1" inputmode="decimal" />
+              </label>
+            </div>
+            <p class="cfg-help" style="margin-top:10px">Rango referencial que tú defines: no es un número de orden ni un corte oficial. Las netas son aciertos − errores/3 (el examen completo puntúa sobre 200 netas, 600 puntos). La nota de corte de cada especialidad cambia cada año y no se conoce de antemano.</p>
+            <div class="btn-stack"><button type="button" class="btn btn-primary" id="btn-perfil">Guardar meta</button></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Apariencia</h3></div>
+            <p class="cfg-help">El tema se comparte con todas las apps de Resident Assist.</p>
+            <div class="btn-duo">
+              <button type="button" class="btn btn-secondary" data-tema="dark">Oscuro</button>
+              <button type="button" class="btn btn-secondary" data-tema="light">Claro</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Respaldo cifrado</h3></div>
+            <p class="cfg-help">Guarda solo tu avance de MIR Assist (respuestas, simulacros, tarjetas, perlas y meta). No incluye datos de las apps de guardia ni tokens. Cifrado AES-GCM 256 con PBKDF2 de 600,000 iteraciones.</p>
+            <label class="field">Contraseña del respaldo (mínimo 8 caracteres)
+              <input type="password" id="bk-pass" autocomplete="new-password" />
+            </label>
+            <div class="btn-duo">
+              <button type="button" class="btn btn-secondary" id="btn-bk-export">Exportar</button>
+              <button type="button" class="btn btn-secondary" id="btn-bk-import">Importar</button>
+            </div>
+            <input type="file" id="bk-file" accept=".ramir,.json,application/json" class="hidden" />
+            <div class="btn-stack"><button type="button" class="btn btn-danger" id="btn-reset">Borrar mi avance</button></div>
+          </div>
+
+          <div class="card">
+            <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
+              <h4>Autodiagnóstico (70 pruebas)</h4>
+              <p class="cfg-help">Revisa el repaso espaciado, la puntuación del MIR (+3, −1, 0), las netas, la reserva, el análisis de riesgo, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (70)</button>
+              <div id="selftest-summary" class="alert hidden"></div>
+              <div id="selftest-output"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Acerca de</h3></div>
+            <p class="cfg-help"><b>MIR Assist <span id="about-ver">v1.0</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
+            <p class="cfg-help">Contenido educativo original basado en guías españolas y europeas (SEC/ESC, semFYC, SEMI, SEEN, SEGO, AEP, SEPAR, ERC, KDIGO y otras) y en fichas técnicas de la AEMPS (CIMA), citadas en cada pregunta. No sustituye el juicio clínico. No pertenece ni está avalado por el Ministerio de Sanidad. Las preguntas son originales «estilo MIR»: no son del examen real ni de academias. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
+            <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
+            <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sesión (estudio o simulacro) -->
+    <section class="tab-panel" id="tab-run">
+      <div class="pad" id="run-body"></div>
+    </section>
+    <div class="app-foot">MIR Assist v1.0 · Offline · Contenido en borrador</div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación">
+    <div class="bottom-nav-in">
+      <button type="button" class="nav-btn active" data-tab="hoy"><span class="ico"><svg class="ic"><use href="#i-sunrise"/></svg></span>Hoy</button>
+      <button type="button" class="nav-btn" data-tab="casos"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg><span class="nav-count hidden" id="nav-due"></span></span>Practicar</button>
+      <button type="button" class="nav-btn" data-tab="sim"><span class="ico"><svg class="ic"><use href="#i-clock"/></svg></span>Simulacro</button>
+      <button type="button" class="nav-btn" data-tab="plan"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span>Plan</button>
+      <button type="button" class="nav-btn" data-tab="diag"><span class="ico"><svg class="ic"><use href="#i-chart"/></svg></span>Progreso</button>
+    </div>
+  </nav>
+
+  <div class="modal-backdrop" id="sheet" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head"><h3 id="sheet-title">Aviso</h3><button type="button" class="icon-round" id="sheet-x" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="sheet-body" style="margin-top:10px"></div>
+      <div class="btn-stack" id="sheet-actions"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../core/ra-core-1.1.js"></script>
+  <script src="../../core/ra-ritmo-1.0.js"></script>
+  <script src="./mir-schema-1.0.js"></script>
+  <script>
+  /* RA_FLOW 1.0 · capa común de interacción de las apps de estudio (sin red, sin diálogos nativos) */
+  (function () {
+    "use strict";
+    var RF = window.RAFlow = { version: "1.0" };
+    function reduce() { try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (_) { return false; } }
+    RF.reduce = reduce;
+    function liveEl() {
+      var el = document.getElementById("ra-sr");
+      if (!el) { el = document.createElement("div"); el.id = "ra-sr"; el.className = "ra-sr"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "assertive"); document.body.appendChild(el); }
+      return el;
+    }
+    RF.say = function (txt) { var el = liveEl(); el.textContent = ""; setTimeout(function () { el.textContent = String(txt || ""); }, 40); RF.last = String(txt || ""); };
+    RF.top = function (o) {
+      var i = Math.max(0, o.i || 0), n = Math.max(1, o.n || 1), w = Math.round(Math.min(100, (i / n) * 100));
+      return '<div class="ra-top" data-ra-run="1"><button type="button" class="ra-x" data-ra-x="1" ' + (o.exitAttr || "") + ' aria-label="Salir. Tu avance queda guardado">×</button>' +
+        '<div class="ra-top-mid"><div class="ra-top-txt"><span>' + (o.left || "") + "</span><span>" + (o.right || "") + "</span></div>" +
+        '<div class="ra-bar" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + i + '"><i style="width:' + w + '%"></i></div></div></div>';
+    };
+    RF.feedback = function (ok, txt, box) {
+      RF.say(txt);
+      try { if (navigator.vibrate && !reduce()) navigator.vibrate(ok ? 18 : [40, 50, 40]); } catch (_) {}
+      var fb = box && box.querySelector(".ra-fb");
+      if (!fb) return;
+      fb.setAttribute("tabindex", "-1");
+      try { fb.scrollIntoView({ block: "center", behavior: reduce() ? "auto" : "smooth" }); } catch (_) { fb.scrollIntoView(); }
+      try { fb.focus({ preventScroll: true }); } catch (_) {}
+    };
+    RF.sync = function () {
+      var on = !!document.querySelector(".tab-panel.active [data-ra-run]");
+      if (document.body.classList.contains("ra-foco") !== on) document.body.classList.toggle("ra-foco", on);
+      return on;
+    };
+    function scope() { var r = document.querySelector(".tab-panel.active [data-ra-run]"); return r ? r.closest(".tab-panel") : null; }
+    function hit(sc, sel) { var el = sc && sc.querySelector(sel); if (el && !el.disabled) { el.click(); return true; } return false; }
+    RF.key = function (e) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return false;
+      var tg = e.target;
+      if (tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable)) return false;
+      var sh = document.getElementById("sheet"); if (sh && sh.classList.contains("open")) return false;
+      var sc = scope(); if (!sc) return false;
+      var k = e.key || "", idx = -1;
+      if (k.length === 1) { idx = "12345".indexOf(k); if (idx < 0) idx = "abcde".indexOf(k.toLowerCase()); }
+      if (idx >= 0) {
+        var ops = sc.querySelectorAll("button.opt");
+        if (ops[idx] && !ops[idx].disabled) { ops[idx].click(); e.preventDefault(); return true; }
+        return false;
+      }
+      if (k === "Enter" || k === " ") {
+        if (tg && tg.tagName === "BUTTON" && tg !== document.body) return false;
+        if (hit(sc, ".ra-main")) { e.preventDefault(); return true; }
+        return false;
+      }
+      if (k === "ArrowRight") { if (hit(sc, "[data-ra-right]")) { e.preventDefault(); return true; } return false; }
+      if (k === "ArrowLeft") { if (hit(sc, "[data-ra-left]")) { e.preventDefault(); return true; } return false; }
+      if (k === "Escape") { if (hit(sc, "[data-ra-x]")) { e.preventDefault(); return true; } }
+      return false;
+    };
+    document.addEventListener("keydown", RF.key);
+    /* Tarjetas: tocar voltea; deslizar a la derecha = «La sabía», a la izquierda = «No la sabía» */
+    var drag = null;
+    document.addEventListener("pointerdown", function (e) {
+      var card = e.target.closest && e.target.closest(".tab-panel.active .flash");
+      if (!card || e.button > 0) return;
+      drag = { card: card, x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+    });
+    document.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
+      if (Math.abs(drag.dx) > 12 && Math.abs(drag.dx) > Math.abs(drag.dy) && !reduce()) {
+        drag.card.classList.add("ra-arrastre");
+        drag.card.style.transform = "translateX(" + drag.dx + "px) rotate(" + (drag.dx / 28) + "deg)";
+      }
+    });
+    function soltar(e) {
+      if (!drag) return;
+      var d = drag; drag = null;
+      d.card.classList.remove("ra-arrastre"); d.card.classList.add("ra-suelta"); d.card.style.transform = "";
+      setTimeout(function () { d.card.classList.remove("ra-suelta"); }, 220);
+      if (e.type === "pointercancel") return;
+      RF.gesto(d.dx, d.dy);
+    }
+    RF.gesto = function (dx, dy) {
+      var sc = scope(); if (!sc) return "";
+      if (Math.abs(dx) >= 70 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (hit(sc, dx > 0 ? "[data-ra-right]" : "[data-ra-left]")) return dx > 0 ? "derecha" : "izquierda";
+        if (hit(sc, "[data-ra-flip]")) return "voltear";
+        return "";
+      }
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && hit(sc, "[data-ra-flip]")) return "voltear";
+      return "";
+    };
+    document.addEventListener("pointerup", soltar);
+    document.addEventListener("pointercancel", soltar);
+    function arrancar() {
+      var main = document.querySelector("main");
+      if (main && window.MutationObserver) new MutationObserver(function () { RF.sync(); }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      liveEl(); RF.sync();
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arrancar); else arrancar();
+  })();
+  </script>
+  <script>
+  (function () {
+    "use strict";
+    /* ================= Configuración ================= */
+    const MIR_CFG = { id: "mir", version: "1.0", cacheName: "mir-v1.0", prefix: "ra_v1_mir_", tests: 70, nuevasPorDia: 15, segPorReactivo: 270 * 60 / 210 };
+    window.MIR_CFG = MIR_CFG;
+    const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
+    const SCH = window.MIRSchema || null;
+    const K = (k) => "ra_v1_" + k;               // compartido (solo tema)
+    const KE = (k) => MIR_CFG.prefix + k;        // propio de MIR Assist
+    const $ = (id) => document.getElementById(id);
+    let store = window.localStorage;              // el autodiagnóstico lo sustituye por una memoria temporal
+
+    function lsGet(key, def) { try { const v = store.getItem(key); return v == null ? def : JSON.parse(v); } catch (_) { return def; } }
+    function lsSet(key, val) { try { store.setItem(key, JSON.stringify(val)); return true; } catch (_) { toast("No se pudo guardar: memoria del navegador llena."); return false; } }
+    function objeto(v) { return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+
+    /* ================= Utilidades ================= */
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function rich(s) { return esc(s).replace(/POR PRECISAR/g, '<mark class="pp">POR PRECISAR</mark>'); }
+    function hoy(d) { d = d || new Date(); const p = (n) => String(n).padStart(2, "0"); return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+    function addDays(iso, n) { const [y, m, d] = iso.split("-").map(Number); return hoy(new Date(y, m - 1, d + n)); }
+    function diasEntre(a, b) { const [y1, m1, d1] = a.split("-").map(Number), [y2, m2, d2] = b.split("-").map(Number); return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000); }
+    function mulberry32(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+    function barajar(arr, rnd) { const a = arr.slice(); rnd = rnd || Math.random; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
+    function plural(n, uno, varios) { return n + " " + (n === 1 ? uno : varios); }
+    function reloj(ms) { const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60, p = (n) => String(n).padStart(2, "0"); return (h ? h + ":" + p(m) : String(m)) + ":" + p(x); }
+    const LETRAS = ["A", "B", "C", "D"];
+    /* Orden SND/854/2026: examen el 23 de enero de 2027 · 270 min · 200 preguntas + 10 de reserva · 4 opciones · acierto +3, error −1, en blanco 0 */
+    const FECHA_MIR = "2027-01-23";
+    const RESERVA_DESDE = 200;   // las preguntas 201–210 del simulacro completo son de reserva y no cuentan
+    const BUCKETS = ["med", "cx", "pedi", "gyo", "psiq", "prev"];
+    const BNOM = Object.assign({ med: "Medicina", cx: "Cirugía y especialidades quirúrgicas", pedi: "Pediatría", gyo: "Ginecología y Obstetricia", psiq: "Psiquiatría", prev: "Preventiva, bioestadística y gestión" }, SCH && SCH.AREA_NOMBRE);
+    const BCORTO = { med: "Med", cx: "Cx", pedi: "Pedi", gyo: "GyO", psiq: "Psiq", prev: "Prev" };
+    const ASIG_NOM = { cardiologia: "Cardiología", neumologia: "Neumología", digestivo: "Aparato digestivo", nefrologia: "Nefrología", endocrinologia: "Endocrinología y nutrición", infecciosas: "Enfermedades infecciosas", hematologia: "Hematología", reumatologia: "Reumatología", neurologia: "Neurología", oncologia: "Oncología", dermatologia: "Dermatología", geriatria: "Geriatría", urgencias: "Urgencias", farmacologia: "Farmacología", inmunologia: "Inmunología", genetica: "Genética", cirugia_general: "Cirugía general", traumatologia: "Traumatología", urologia: "Urología", vascular: "Cirugía vascular", oftalmologia: "Oftalmología", otorrinolaringologia: "Otorrinolaringología", pediatria: "Pediatría", obstetricia: "Obstetricia", ginecologia: "Ginecología", psiquiatria: "Psiquiatría", preventiva: "Medicina preventiva", bioestadistica: "Bioestadística", etica_legislacion: "Ética y legislación", gestion: "Gestión sanitaria" };
+    const asigNom = (a) => ASIG_NOM[a] || a;
+    const ESPECIALIDADES = [["im", "Medicina Interna"], ["card", "Cardiología"], ["mfyc", "Medicina Familiar y Comunitaria"], ["ped", "Pediatría"], ["anest", "Anestesiología y Reanimación"], ["cgd", "Cirugía General y del Aparato Digestivo"], ["ogin", "Obstetricia y Ginecología"], ["psiq", "Psiquiatría"], ["derma", "Dermatología Médico-Quirúrgica y Venereología"], ["oftalmo", "Oftalmología"], ["orl", "Otorrinolaringología"], ["radio", "Radiodiagnóstico"], ["cot", "Traumatología y Cirugía Ortopédica"], ["mic", "Medicina Intensiva"], ["neuro", "Neurología"], ["digest", "Aparato Digestivo"], ["endo", "Endocrinología y Nutrición"], ["neumo", "Neumología"], ["nefro", "Nefrología"], ["hemato", "Hematología y Hemoterapia"], ["onco", "Oncología Médica"], ["uro", "Urología"], ["mps", "Medicina Preventiva y Salud Pública"], ["otra", "Otra"]];
+
+    /* ================= Repaso espaciado (SM-2 adaptado, igual que Resident Study) ================= */
+    function sm2(st, q, dia) {
+      st = st ? Object.assign({}, st) : { ef: 2.5, int: 0, rep: 0, lap: 0 };
+      if (q < 3) { st.rep = 0; st.int = 0; st.lap = (st.lap || 0) + 1; }
+      else { st.rep += 1; st.int = st.rep === 1 ? 1 : st.rep === 2 ? 6 : Math.max(1, Math.round(st.int * st.ef)); }
+      st.ef = Math.max(1.3, Math.round((st.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))) * 100) / 100);
+      st.due = addDays(dia, st.int);
+      if (!st.ini) st.ini = dia;
+      return st;
+    }
+    function intervaloTxt(st, q, dia) { const n = sm2(st, q, dia).int; return n === 0 ? "hoy" : n === 1 ? "1 d" : n < 31 ? n + " d" : Math.round(n / 30) + " m"; }
+
+    /* ================= Datos ================= */
+    const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fT: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
+    function indexar(bancos, perlasFile) {
+      const D = { bancos: bancos, casos: [], caso: {}, rx: {}, perlas: [], mazos: [], errores: [] };
+      bancos.forEach((b) => (b.casos || []).forEach((c) => {
+        D.casos.push(c); D.caso[c.id] = c;
+        c.reactivos.forEach((r, i) => { D.rx[r.id] = { c: c, r: r, n: i }; });
+      }));
+      if (perlasFile) { D.perlas = perlasFile.perlas.slice(); D.mazos = perlasFile.mazos.slice(); }
+      return D;
+    }
+    async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url + " · " + r.status); return r.json(); }
+    async function cargar() {
+      if (!SCH) throw new Error("No cargó el esquema (mir-schema-1.0.js).");
+      const ix = await getJSON("./data/manifest-index.json");
+      const eIx = SCH.validarIndice(ix); if (eIx.length) throw new Error("Índice inválido: " + eIx[0]);
+      const bancos = [], errores = []; let perlas = null;
+      for (const b of ix.bancos) {
+        try {
+          const j = await getJSON("./data/" + b.archivo);
+          const e = b.tipo === "perlas" ? SCH.validarPerlas(j) : SCH.validarBanco(j);
+          if (e.length) { errores.push(b.archivo + ": " + e[0] + (e.length > 1 ? " (+" + (e.length - 1) + ")" : "")); continue; }
+          if (b.tipo === "perlas") perlas = j; else bancos.push(j);
+        } catch (err) { errores.push(b.archivo + ": " + err.message); }
+      }
+      SCH.validarConjunto(bancos).forEach((e) => errores.push(e));
+      const D = indexar(bancos, perlas); D.errores = errores;
+      return D;
+    }
+
+    /* ================= Perfil y registro diario ================= */
+    function perfil() {
+      const p = objeto(lsGet(KE("perfil"), {}));
+      const tipo = p.objTipo === "pct" ? "pct" : "netas", tope = tipo === "netas" ? 200 : 100;
+      const num = (v, d, lo, hi) => { const n = Number(v); return Number.isFinite(n) && n >= lo && n <= hi ? n : d; };
+      let min = num(p.objMin, tipo === "netas" ? 100 : 65, 0, tope), max = num(p.objMax, tipo === "netas" ? 130 : 75, 0, tope);
+      if (min > max) { const t = min; min = max; max = t; }
+      return { fecha: /^\d{4}-\d{2}-\d{2}$/.test(p.fecha || "") ? p.fecha : FECHA_MIR, esp: ESPECIALIDADES.some((e) => e[0] === p.esp) ? p.esp : "im", objTipo: tipo, objMin: min, objMax: max, meta: Math.round(num(p.meta, 40, 5, 500)) };
+    }
+    function objTxt(p) { return p.objTipo === "netas" ? p.objMin + "–" + p.objMax + " netas (sobre 200)" : p.objMin + "–" + p.objMax + " % de aciertos"; }
+    /* Las netas de un simulacro corto se proyectan a un examen de 200 preguntas para compararlas con el objetivo. */
+    function proyectarNetas(netas, total) { return total ? Math.round((netas * 200 / total) * 10) / 10 : 0; }
+    function valorMeta(r, p) { return p.objTipo === "netas" ? proyectarNetas(r.netas, r.total) : r.score; }
+    function espNombre(id) { const e = ESPECIALIDADES.find((x) => x[0] === id); return e ? e[1] : id; }
+    function resp() { return objeto(lsGet(KE("resp"), {})); }
+    function diario() { return objeto(lsGet(KE("diario"), {})); }
+    function sumarDiario(campo, n, dia) {
+      const d = diario(); const x = objeto(d[dia]); x[campo] = (x[campo] || 0) + n; d[dia] = x;
+      const lim = addDays(dia, -120); Object.keys(d).forEach((k) => { if (k < lim) delete d[k]; });
+      lsSet(KE("diario"), d);
+    }
+    function registrar(rid, correcto, dia) {
+      const all = resp(); const x = objeto(all[rid]);
+      x.n = (x.n || 0) + 1; x.ok = (x.ok || 0) + (correcto ? 1 : 0); x.u = dia; x.uok = !!correcto;
+      all[rid] = x; lsSet(KE("resp"), all); sumarDiario("r", 1, dia);
+    }
+    function racha(d, dia) {
+      const act = (k) => { const x = d[k]; return !!x && ((x.r || 0) + (x.t || 0)) > 0; };
+      let k = act(dia) ? dia : addDays(dia, -1), n = 0;
+      while (act(k)) { n++; k = addDays(k, -1); }
+      return n;
+    }
+    function hechosHoy(dia) { const x = objeto(diario()[dia]); return (x.r || 0) + (x.t || 0); }
+
+    /* ================= Analítica de brecha ================= */
+    function bucketDe(c) { return c.area; }
+    function agregar(D, R) {
+      const tr = {}; BUCKETS.forEach((b) => { tr[b] = { n: 0, ok: 0, u: 0 }; });
+      const sub = {}, asg = {};
+      Object.keys(R).forEach((rid) => {
+        const e = D.rx[rid]; if (!e) return;
+        const x = R[rid], b = bucketDe(e.c), key = b + "|" + e.c.subtema, ak = e.c.asignatura;
+        tr[b].n += x.n || 0; tr[b].ok += x.ok || 0; tr[b].u++;
+        if (!sub[key]) sub[key] = { key, bucket: b, subtema: e.c.subtema, n: 0, ok: 0, u: 0 };
+        sub[key].n += x.n || 0; sub[key].ok += x.ok || 0; sub[key].u++;
+        if (!asg[ak]) asg[ak] = { asignatura: ak, bucket: b, n: 0, ok: 0, u: 0 };
+        asg[ak].n += x.n || 0; asg[ak].ok += x.ok || 0; asg[ak].u++;
+      });
+      const ord = (a, b) => pct(a.ok, a.n) - pct(b.ok, b.n) || b.n - a.n;
+      return { areas: tr, subtemas: Object.values(sub).sort(ord), asignaturas: Object.values(asg).sort(ord) };
+    }
+    function semaforo(ok, n) { if (!n) return null; const p = (ok / n) * 100; return p < 60 ? "rojo" : p < 75 ? "ambar" : "verde"; }
+    function puntoDebil(agg) {
+      const s = agg.subtemas.filter((x) => x.n >= 3).sort((a, b) => a.ok / a.n - b.ok / b.n)[0];
+      if (s) return { tipo: "subtema", bucket: s.bucket, subtema: s.subtema, p: pct(s.ok, s.n) };
+      const t = BUCKETS.map((b) => Object.assign({ b }, agg.areas[b])).filter((x) => x.n >= 3).sort((a, b) => a.ok / a.n - b.ok / b.n)[0];
+      return t ? { tipo: "area", bucket: t.b, subtema: null, p: pct(t.ok, t.n) } : null;
+    }
+
+    /* ================= Filtros y armado ================= */
+    function filtrarCasos(D, f, R) {
+      return D.casos.filter((c) => {
+        if (f.area && f.area !== "todas" && c.area !== f.area) return false;
+        if (f.alto && !c.alto_rendimiento) return false;
+        if (f.urg && (c.etiquetas || []).indexOf("urgencias") < 0) return false;
+        if (f.errores && !c.reactivos.some((r) => R[r.id] && R[r.id].uok === false)) return false;
+        if (f.noResueltos && !c.reactivos.some((r) => !R[r.id])) return false;
+        return true;
+      });
+    }
+    function tomar(pool, t, rnd) {
+      const out = []; let n = 0;
+      for (const c of barajar(pool, rnd)) {
+        if (n >= t) break;
+        const k = Math.min(c.reactivos.length, t - n);
+        out.push(c.reactivos.slice(0, k).map((r) => ({ c: c.id, rid: r.id })));
+        n += k;
+      }
+      return out;   // lista de grupos (uno por caso)
+    }
+    /* Solo las preguntas que fallaste (última respuesta incorrecta), agrupadas por caso. */
+    function tomarErrores(pool, t, rnd, R) {
+      const out = []; let n = 0;
+      for (const c of barajar(pool, rnd)) {
+        if (n >= t) break;
+        const rs = c.reactivos.filter((r) => R[r.id] && R[r.id].uok === false).slice(0, t - n);
+        if (rs.length) { out.push(rs.map((r) => ({ c: c.id, rid: r.id }))); n += rs.length; }
+      }
+      return out;
+    }
+    /* POR PRECISAR: pesos tomados de forma aproximada; ajustar con el análisis de convocatorias. */
+    const DIST = { med: 0.45, cx: 0.15, pedi: 0.10, gyo: 0.10, psiq: 0.05, prev: 0.15 };
+    /* Examen MIR (Orden SND/854/2026): 210 preguntas (200 + 10 de reserva) en 270 min. Las que pasan de 200 son de reserva. */
+    const MODOS = {
+      completo: { titulo: "Simulacro completo MIR", n: 210, min: 270, bloques: 1 },
+      medio: { titulo: "Medio simulacro MIR", n: 105, min: 135, bloques: 1 },
+      mini: { titulo: "Mini-simulacro", n: 50, min: 64, bloques: 1 },
+      errores: { titulo: "Especial: solo mis errores", n: 50, min: 64, bloques: 1, f: { errores: true } },
+      prev: { titulo: "Especial: preventiva y bioestadística", n: 50, min: 64, bloques: 1, f: { area: "prev" } }
+    };
+    function armarSimulacro(D, modo, n, rnd) {
+      const M = MODOS[modo]; rnd = rnd || Math.random; n = n || M.n;
+      let grupos = [];
+      if (modo === "errores") { const R = resp(); grupos = tomarErrores(filtrarCasos(D, M.f, R), n, rnd, R); }
+      else if (M.f) grupos = tomar(filtrarCasos(D, M.f, {}), n, rnd);
+      else {
+        const metas = cuotas(n, DIST);
+        Object.keys(DIST).forEach((a) => { grupos = grupos.concat(tomar(D.casos.filter((c) => c.area === a), metas[a], rnd)); });
+        // Si alguna área no alcanzó su cuota (banco chico), se completa con casos no usados de cualquier área.
+        const usados = new Set(grupos.map((g) => g[0].c)), falta = n - grupos.reduce((a, g) => a + g.length, 0);
+        if (falta > 0) grupos = grupos.concat(tomar(D.casos.filter((c) => !usados.has(c.id)), falta, rnd));
+      }
+      return barajar(grupos, rnd).reduce((a, g) => a.concat(g), []).slice(0, n);
+    }
+    /* Reparto entero por residuo mayor: la suma siempre es exactamente n. */
+    function cuotas(n, pesos) {
+      const ks = Object.keys(pesos), base = {}, frac = [];
+      let usado = 0;
+      ks.forEach((k) => { const x = n * pesos[k]; base[k] = Math.floor(x); usado += base[k]; frac.push([k, x - base[k]]); });
+      frac.sort((a, b) => b[1] - a[1]).slice(0, n - usado).forEach(([k]) => { base[k]++; });
+      return base;
+    }
+    function disponibles(D, modo) {
+      const M = MODOS[modo];
+      if (modo === "errores") { const R = resp(); return D.casos.reduce((a, c) => a + c.reactivos.filter((r) => R[r.id] && R[r.id].uok === false).length, 0); }
+      return (M.f ? filtrarCasos(D, M.f, {}) : D.casos).reduce((a, c) => a + c.reactivos.length, 0);
+    }
+
+    /* ================= Calificación de simulacro ================= */
+    /* Puntuación MIR: acierto +3, error −1, en blanco 0 (SCH.puntuar). Una pregunta sin respuesta es «en blanco», no un error. */
+    function limiteContado(sim) { return sim.modo === "completo" ? Math.min(sim.items.length, RESERVA_DESDE) : sim.items.length; }
+    function dejarEnBlanco(sim, i) { if (!sim || !sim.resp || sim.resp[i] == null) return false; delete sim.resp[i]; return true; }
+    /* ¿Te convino arriesgar?: entre las preguntas marcadas como «Duda» y respondidas, lo que ganaste o perdiste. */
+    function analisisRiesgo(sim, D) {
+      const lim = limiteContado(sim); let ac = 0, er = 0;
+      sim.items.forEach((it, k) => {
+        if (k >= lim || !sim.flags[k] || sim.resp[k] == null) return;
+        const e = D.rx[it.rid]; if (!e) return;
+        if (sim.resp[k] === e.r.correcta) ac++; else er++;
+      });
+      const p = SCH.puntuar(ac, er, 0);
+      return { n: ac + er, aciertos: ac, errores: er, puntos: p.puntos, netas: p.netas };
+    }
+    function riesgoTxt(a) {
+      if (!a.n) return "Sin dudas respondidas: marca «Duda» durante el examen y responde para ver si te convino arriesgar.";
+      const s = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
+      const base = " en las " + a.n + (a.n === 1 ? " pregunta con duda que respondiste" : " preguntas con duda que respondiste") + " (" + a.aciertos + " aciertos, " + a.errores + " errores): " + s(a.puntos) + " puntos (" + s(a.netas) + " netas).";
+      return (a.puntos > 0 ? "Arriesgar te convino" : a.puntos < 0 ? "Arriesgar no te convino" : "Arriesgar quedó en tablas") + base;
+    }
+    function calificar(sim, D) {
+      const total = limiteContado(sim), nRes = sim.items.length - total, por = {}, asg = {};
+      BUCKETS.forEach((b) => { por[b] = { n: 0, ok: 0, err: 0, blanco: 0 }; });
+      const q = [{ n: 0, ok: 0 }, { n: 0, ok: 0 }, { n: 0, ok: 0 }, { n: 0, ok: 0 }];
+      let ac = 0, er = 0, bl = 0, marcadas = 0, tSum = 0, tN = 0, rAc = 0, rEr = 0, rBl = 0;
+      sim.items.forEach((it, k) => {
+        const e = D.rx[it.rid], r = sim.resp[k];
+        if (!e) { if (k < total) bl++; return; }
+        const resp = r != null, bien = resp && r === e.r.correcta;
+        if (k >= total) { if (!resp) rBl++; else if (bien) rAc++; else rEr++; return; }
+        const b = bucketDe(e.c), qi = Math.min(3, Math.floor((k * 4) / total)), a = e.c.asignatura;
+        if (!asg[a]) asg[a] = { n: 0, ok: 0, err: 0, blanco: 0 };
+        if (!resp) { bl++; por[b].blanco++; asg[a].blanco++; } else if (bien) { ac++; por[b].ok++; asg[a].ok++; } else { er++; por[b].err++; asg[a].err++; }
+        por[b].n++; asg[a].n++;
+        q[qi].n++; if (bien) q[qi].ok++;
+        if (sim.flags[k]) marcadas++;
+        if (sim.tpo[k]) { tSum += sim.tpo[k]; tN++; }
+      });
+      const pu = SCH.puntuar(ac, er, bl), pr = SCH.puntuar(rAc, rEr, rBl);
+      return {
+        total, correctas: ac, errores: er, blanco: bl, sinResp: bl, score: total ? Math.round((ac / total) * 1000) / 10 : 0,
+        netas: pu.netas, puntos: pu.puntos, max: pu.max, por, asig: asg,
+        fatiga: q.map((x) => (x.n ? pct(x.ok, x.n) : null)), tPromSeg: tN ? Math.round(tSum / tN / 1000) : 0, marcadas,
+        reserva: { n: nRes, aciertos: rAc, errores: rEr, blanco: rBl, netas: pr.netas, puntos: pr.puntos },
+        riesgo: analisisRiesgo(sim, D)
+      };
+    }
+    function avanzarTiempo(sim, d) { d = Math.min(Math.max(d, 0), 2000); sim.usadoMs += d; sim.tpo[sim.i] = (sim.tpo[sim.i] || 0) + d; return sim.usadoMs >= sim.durMs; }
+    function nuevoSim(modo, items, minutos) {
+      const M = MODOS[modo];
+      return { v: 1, modo, titulo: M.titulo, items, resp: {}, flags: {}, tpo: {}, i: 0, durMs: Math.round(minutos * 60000), usadoMs: 0, pausa: false, inicio: new Date().toISOString() };
+    }
+    function guardarSim() { if (S.sim) lsSet(KE("sim_activo"), S.sim); }
+    function simGuardado() { const s = lsGet(KE("sim_activo"), null); return s && Array.isArray(s.items) && s.items.length && typeof s.durMs === "number" ? s : null; }
+
+    /* ================= SRS: perlas ================= */
+    function srs() { return objeto(lsGet(KE("srs"), {})); }
+    function misPerlas() { const a = lsGet(KE("misperlas"), []); return Array.isArray(a) ? a : []; }
+    function todasPerlas(D) { return D.perlas.concat(misPerlas()); }
+    function colaSRS(perlas, st, mazo, dia, limiteNuevas) {
+      const del = perlas.filter((p) => mazo === "todos" || p.mazo === mazo);
+      const venc = del.filter((p) => st[p.id] && st[p.id].due <= dia).sort((a, b) => (st[a.id].due < st[b.id].due ? -1 : 1));
+      const nuevasHoy = Object.keys(st).filter((k) => st[k].ini === dia).length;
+      const cupo = Math.max(0, limiteNuevas - nuevasHoy);
+      const nuevas = del.filter((p) => !st[p.id]).slice(0, cupo);
+      return venc.concat(nuevas);
+    }
+    function vencidas(D, dia) { const st = srs(); return todasPerlas(D).filter((p) => st[p.id] && st[p.id].due <= dia).length; }
+    function agregarPerla(D, rid) {
+      const e = D.rx[rid]; if (!e) return false;
+      const id = "mp_" + rid, a = misPerlas(); if (a.some((p) => p.id === id)) return false;
+      a.push({ id, mazo: "mias", f: e.c.subtema + ": " + e.r.pregunta, r: LETRAS[e.r.correcta] + ") " + e.r.opciones[e.r.correcta] + " — " + e.r.explicacion, ref: e.c.guia_ref });
+      lsSet(KE("misperlas"), a); return true;
+    }
+
+
+    /* ================= Plan de estudio MIR + Ritmo ================= */
+    function getRAR() { return (window.RARitmo && /^1\./.test(window.RARitmo.version)) ? window.RARitmo : null; }
+    function planCfg() {
+      const p = lsGet(KE("plan"), {});
+      const min = Number(p.minutos), rm = Number(p.remindMin), simDia = Number(p.simDia);
+      return {
+        minutos: [30, 45, 60, 90].indexOf(min) >= 0 ? min : 60,
+        hora: /^\d{2}:\d{2}$/.test(String(p.hora || "")) ? p.hora : "20:00",
+        remindMin: [0, 5, 15, 30, 60].indexOf(rm) >= 0 ? rm : 15,
+        simDia: (simDia >= 0 && simDia <= 6) ? simDia : 6,
+        respetarRol: p.respetarRol !== false
+      };
+    }
+    function setPlanCfg(patch) {
+      const next = Object.assign(planCfg(), patch || {});
+      lsSet(KE("plan"), next);
+      return next;
+    }
+    function guardiaEn(ymd) {
+      const rar = getRAR();
+      if (rar) return rar.guardiaState(ymd, store);
+      try {
+        const raw = JSON.parse(store.getItem(K("rol")) || "null");
+        if (!raw || !raw.inicio) return { status: "libre", rol: null };
+        const cada = Number(raw.cada || raw.pattern) || 4;
+        const delta = diasEntre(raw.inicio, ymd);
+        if (delta < 0) return { status: "libre", rol: raw };
+        const m = ((delta % cada) + cada) % cada;
+        return { status: m === 0 ? "guardia" : (m === 1 && cada >= 2 ? "posguardia" : "libre"), rol: raw };
+      } catch (_) { return { status: "libre", rol: null }; }
+    }
+    function generarPlanMir(D, cfg, inicioIso) {
+      cfg = cfg || planCfg();
+      const base = inicioIso || hoy();
+      const pf = perfil();
+      const deb = D ? puntoDebil(agregar(D, resp())) : null;
+      const focoBucket = (deb && deb.bucket) || "med";
+      const faltan = pf.fecha ? diasEntre(base, pf.fecha) : null;
+      const simMode = (faltan !== null && faltan <= 35) ? "completo" : "medio";
+      const bucketsRot = [focoBucket].concat(BUCKETS.filter((b) => b !== focoBucket));
+      const out = [];
+      let rot = 0;
+
+      for (let i = 0; i < 14; i++) {
+        const ds = addDays(base, i);
+        const gs = cfg.respetarRol ? guardiaEn(ds) : { status: "libre" };
+        const parts = ds.split("-").map(Number);
+        const dow = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
+        if (gs.status === "guardia" || gs.status === "posguardia") {
+          out.push({
+            date: ds, start: cfg.hora, dur: 15, remindMin: cfg.remindMin, anytime: false,
+            emoji: gs.status === "guardia" ? "🏥" : "😴",
+            color: gs.status === "guardia" ? "#EC6A8C" : "#F2A93B",
+            guardia: gs.status, accion: "srs", bucket: focoBucket,
+            title: gs.status === "guardia" ? "Perlas SM-2 rápidas de guardia" : "Posguardia · repaso ligero de Perlas",
+            steps: ["15 perlas clave de guías y fármacos", "Descanso prioritario"]
+          });
+          continue;
+        }
+        if (dow === cfg.simDia) {
+          out.push({
+            date: ds, start: "09:00", dur: simMode === "completo" ? 270 : 135, remindMin: cfg.remindMin, anytime: false,
+            emoji: "⏱️", color: "#F2A93B", guardia: "libre", accion: "sim", bucket: "todos",
+            title: simMode === "completo" ? "Simulacro MIR completo (210 preguntas)" : "Simulacro medio (105 preguntas)",
+            steps: ["Condiciones de examen", "Revisar fallos al terminar"]
+          });
+          continue;
+        }
+        const b = bucketsRot[rot % bucketsRot.length];
+        rot++;
+        const esDebil = b === focoBucket && deb;
+        out.push({
+          date: ds, start: cfg.hora, dur: cfg.minutos, remindMin: cfg.remindMin, anytime: false,
+          emoji: esDebil ? "🎯" : "📋", color: esDebil ? "#EC6A8C" : "#7C6FF0",
+          guardia: "libre", accion: esDebil ? "debil" : "casos", bucket: b,
+          title: (esDebil ? "Refuerzo: " : "Casos + Perlas: ") + (BNOM[b] || b),
+          steps: ["10–15 preguntas cronometradas", "Perlas SM-2 vencidas"]
+        });
+      }
+      return out;
+    }
+    function syncMirARitmo(planItems) {
+      const rar = getRAR();
+      if (!rar) return { ok: false, count: 0 };
+      const items = (planItems || generarPlanMir(S.D, planCfg(), hoy())).map((b) => ({
+        date: b.date, start: b.start, dur: b.dur, emoji: b.emoji, color: b.color,
+        anytime: !!b.anytime, remindMin: b.remindMin, title: b.title, steps: b.steps,
+        sourceHref: "../mir/"
+      }));
+      return rar.syncStudyPlanToRitmo("mir", items, { label: "MIR Assist", href: "../mir/" }, store);
+    }
+    function renderPlan() {
+      const box = $("plan-body");
+      if (!box) return;
+      const cfg = planCfg(), rar = getRAR(), pf = perfil(), gsHoy = guardiaEn(hoy());
+      const faltan = pf.fecha ? diasEntre(hoy(), pf.fecha) : null;
+      const fase = faltan === null ? "Base flexible (sin fecha)" : (faltan <= 30 ? "Cierre intensivo (sim. completo)" : faltan <= 90 ? "Consolidación" : "Base estructurada");
+      const plan = generarPlanMir(S.D, cfg, hoy());
+      const sm = rar ? rar.getStudyMeta(store).mir : null;
+      const perm = rar ? rar.notifPermission() : "unsupported";
+
+      let h = '<div class="card">' +
+        '<div class="card-head"><h3>' + esc(fase) + '</h3><span class="badge gold">' + (faltan != null && faltan >= 0 ? "D-" + faltan : "14 días") + '</span></div>' +
+        '<div class="plan-grid">' +
+          '<label class="field">Bloque diario<select id="mir-plan-min"><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option><option value="90">90 min</option></select></label>' +
+          '<label class="field">Hora estudio<input type="time" id="mir-plan-hora" value="' + esc(cfg.hora) + '"></label>' +
+          '<label class="field">Día simulacro<select id="mir-plan-sim"><option value="6">Sábado</option><option value="0">Domingo</option><option value="3">Miércoles</option></select></label>' +
+          '<label class="field">Recordatorio<select id="mir-plan-rem"><option value="0">Al iniciar</option><option value="5">5 min antes</option><option value="15">15 min antes</option><option value="30">30 min antes</option><option value="60">60 min antes</option></select></label>' +
+        '</div>' +
+        '<div class="chips" style="margin-top:10px">' +
+          '<button type="button" class="chip' + (cfg.respetarRol ? " on" : "") + '" id="mir-plan-rol">' + (cfg.respetarRol ? "✓ Adapta días de guardia" : "Ignorar rol de guardia") + '</button>' +
+          '<span class="tag">' + (gsHoy.rol ? "Rol activo · hoy " + esc(gsHoy.status) : "Sin rol configurado") + '</span>' +
+        '</div>' +
+        '<div class="btn-trio">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btn-mir-sync">Sincronizar con Ritmo</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" id="btn-mir-ics">Exportar .ics</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" id="btn-mir-notif">' + (perm === "granted" ? "Notif. activas" : "Notificaciones") + '</button>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap">' +
+          '<span class="cfg-help" style="margin:0">' + (sm ? 'Sincronizado el ' + esc(sm.syncedAt) + ' (' + sm.count + ' bloques).' : 'Sincroniza este plan con Ritmo para recibir avisos.') + '</span>' +
+          '<a class="link-gold" href="../ritmo/" style="min-height:0;padding:0">Abrir en Ritmo <svg class="ic"><use href="#i-arrow"/></svg></a>' +
+        '</div>' +
+      '</div>';
+
+      h += '<div class="mini-label">Agenda de 14 días</div>';
+      h += plan.map((b) => {
+        const gCls = b.guardia === "guardia" ? " guardia" : b.guardia === "posguardia" ? " posguardia" : "";
+        const tg = b.guardia === "guardia" ? '<span class="badge danger">Guardia</span>' : b.guardia === "posguardia" ? '<span class="badge warn">Posguardia</span>' : '<span class="badge">' + esc(b.start) + '</span>';
+        return '<div class="plan-day' + gCls + '"><div class="plan-day-info"><div class="plan-day-top"><span>' + esc(b.date) + '</span>' + tg + '<span>' + b.dur + ' min</span></div><div class="plan-day-title">' + esc(b.emoji + ' ' + b.title) + '</div><div class="plan-day-sub">' + esc(b.steps.join(" · ")) + '</div></div><button type="button" class="btn btn-secondary btn-sm" data-mir-go="' + esc(b.accion) + '">Iniciar</button></div>';
+      }).join("");
+      box.innerHTML = h;
+
+      $("mir-plan-min").value = String(cfg.minutos);
+      $("mir-plan-sim").value = String(cfg.simDia);
+      $("mir-plan-rem").value = String(cfg.remindMin);
+      $("mir-plan-min").onchange = (e) => { setPlanCfg({ minutos: Number(e.target.value) }); renderPlan(); };
+      $("mir-plan-hora").onchange = (e) => { setPlanCfg({ hora: e.target.value || "20:00" }); renderPlan(); };
+      $("mir-plan-sim").onchange = (e) => { setPlanCfg({ simDia: Number(e.target.value) }); renderPlan(); };
+      $("mir-plan-rem").onchange = (e) => { setPlanCfg({ remindMin: Number(e.target.value) }); renderPlan(); };
+      $("mir-plan-rol").onclick = () => { setPlanCfg({ respetarRol: !cfg.respetarRol }); renderPlan(); };
+      $("btn-mir-sync").onclick = () => {
+        const res = syncMirARitmo(plan);
+        toast(res.ok ? "Plan MIR sincronizado con Ritmo (" + res.count + " días)." : "Módulo Ritmo no disponible.");
+        renderPlan();
+      };
+      $("btn-mir-ics").onclick = () => {
+        if (!rar) { toast("Exportación .ics requiere core/ra-ritmo-1.0.js."); return; }
+        rar.downloadICS(plan, "mir-plan-estudio.ics", "MIR Assist · Plan");
+        toast("Calendario .ics descargado (" + plan.length + " eventos).");
+      };
+      $("btn-mir-notif").onclick = () => {
+        if (!rar) return;
+        rar.requestNotifPermission((p) => { toast(p === "granted" ? "Notificaciones activadas." : "Permiso: " + p); renderPlan(); });
+      };
+    }
+
+    /* ================= Aviso y hoja modal (sin diálogos nativos) ================= */
+    function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 3200); }
+    function openSheet(title, html, actions) {
+      $("sheet-title").textContent = title; $("sheet-body").innerHTML = html;
+      const box = $("sheet-actions"); box.innerHTML = "";
+      (actions || [{ label: "Entendido", cls: "btn-secondary" }]).forEach((a) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-block " + (a.cls || "btn-secondary"); b.textContent = a.label;
+        b.addEventListener("click", () => { if (a.keep) { a.fn(); return; } closeSheet(); if (a.fn) a.fn(); }); box.appendChild(b);
+      });
+      $("sheet").classList.add("open"); $("sheet").setAttribute("aria-hidden", "false");
+    }
+    function closeSheet() { $("sheet").classList.remove("open"); $("sheet").setAttribute("aria-hidden", "true"); }
+
+    /* ================= Tema visual ================= */
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark", dark);
+      document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+      $("meta-theme-color").setAttribute("content", dark ? "#0b0b0c" : "#f6f3ee");
+      $("btn-theme").innerHTML = '<svg class="ic"><use href="#i-' + (dark ? "sun" : "moon") + '"/></svg>';
+    }
+    function setTheme(dark) { try { localStorage.setItem(K("theme"), dark ? "dark" : "light"); } catch (_) {} applyTheme(dark); }
+    function toggleTheme() { setTheme(!document.body.classList.contains("dark")); }
+    function saludo() { const h = new Date().getHours(); return h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches"; }
+
+    /* ================= Navegación ================= */
+    function go(tab) {
+      if (S.tab === "run" && tab !== "run") salirRun();
+      S.tab = tab;
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tab));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === navDe(tab)));
+      if (tab === "hoy") renderHoy();
+      if (tab === "plan") renderPlan();
+      if (tab === "sim") renderSim();
+      if (tab === "casos") renderCasos();
+      if (tab === "perlas") renderPerlas();
+      if (tab === "diag") renderDiag();
+      window.scrollTo(0, 0);
+    }
+    function navDe(tab) { return tab === "perlas" ? "casos" : tab; }
+    function salirRun() {
+      if (S.sim) { S.sim.pausa = true; guardarSim(); }
+      pararReloj(); S.run = null; S.sim = null;
+    }
+    function updateHeader() {
+      const p = perfil(), el = $("btn-cuenta");
+      if (p.fecha) { const d = diasEntre(hoy(), p.fecha); el.textContent = d >= 0 ? "D-" + d : "MIR"; el.title = d >= 0 ? d + (d === 1 ? " día" : " días") + " para el MIR" : "Fecha pasada"; }
+      else { el.textContent = "Meta"; el.title = "Configura tu fecha de examen"; }
+      const n = S.D ? vencidas(S.D, hoy()) : 0, nd = $("nav-due"); nd.textContent = n > 99 ? "99+" : String(n); nd.classList.toggle("hidden", !n);
+    }
+
+    /* ================= Pestaña Hoy ================= */
+    function renderHoy() {
+      const D = S.D; if (!D) return;
+      const p = perfil(), dia = hoy(), d = diario(), hech = hechosHoy(dia), rch = racha(d, dia);
+      const faltan = p.fecha ? diasEntre(dia, p.fecha) : null;
+      $("hoy-hero").innerHTML = (faltan != null && faltan >= 0
+        ? '<div class="countdown"><b>' + faltan + '</b><span>' + (faltan === 1 ? "día" : "días") + ' para el MIR</span></div>'
+        : '<h2 class="page-title">Tu MIR, día por día</h2>') +
+        '<p class="page-sub">Meta: <b>' + esc(espNombre(p.esp)) + '</b> · objetivo referencial ' + esc(objTxt(p)) + ' · <button type="button" class="link-gold" data-go-ajustes="1" style="min-height:0;padding:0">cambiar</button></p>';
+      const agg = agregar(D, resp()), debil = puntoDebil(agg), venc = vencidas(D, dia), activo = simGuardado();
+      let h = "";
+      if (D.errores.length) h += '<div class="alert danger"><b>Algunos bancos no cargaron.</b><ul>' + D.errores.map((e) => "<li>" + esc(e) + "</li>").join("") + "</ul></div>";
+      if (activo) h += '<button type="button" class="hero-card" data-reanudar="1"><span class="tag tag-gold">Simulacro en pausa</span><span class="hero-title">' + esc(activo.titulo) + '</span><span class="hero-desc">' + Object.keys(activo.resp).length + " de " + activo.items.length + " respondidas · quedan " + reloj(activo.durMs - activo.usadoMs) + '</span></button>';
+      const ses = leerSesion();
+      h += '<button type="button" class="ra-start" id="btn-estudiar"><b>Estudiar ahora</b><span>' + (venc ? plural(venc, "perla vencida", "perlas vencidas") + " por repasar" : "10 preguntas mezcladas con explicación") + "</span></button>";
+      if (ses) { const sx = sesionTxt(ses); h += '<button type="button" class="ra-cont" data-continuar="1"><span class="ra-cont-main"><span class="ra-cont-k">Continuar donde me quedé</span><span class="ra-cont-t">' + esc(sx.t) + '</span><span class="ra-cont-s">' + esc(sx.s) + '</span></span><svg class="ic gold"><use href="#i-right"/></svg></button>'; }
+      h += '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">RACHA</span><span class="kpi-num">' + rch + '</span><span class="kpi-lbl">' + (rch === 1 ? "día seguido" : "días seguidos") + '</span></div>' +
+        '<div class="kpi-card" style="width:100%"><span class="q-meta">HOY</span><span class="kpi-num">' + hech + '<small style="font-size:14px;color:var(--muted)"> / ' + p.meta + '</small></span><span class="kpi-lbl">preguntas + tarjetas</span></div></div>' +
+        '<div class="bar" aria-label="Avance de la meta diaria"><i style="width:' + Math.min(100, pct(hech, p.meta)) + '%"></i></div>';
+      h += '<div class="mini-label">Acciones rápidas</div>';
+      h += '<button type="button" class="action" data-accion="bloque"><span class="a-ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="a-main"><span class="a-title">Bloque rápido · 10 preguntas</span><span class="a-sub">Casos clínicos mezclados, con retroalimentación. Ideal en traslados.</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
+      h += '<button type="button" class="action" data-accion="srs"><span class="a-ico"><svg class="ic"><use href="#i-layers"/></svg></span><span class="a-main"><span class="a-title">Repaso pendiente hoy · ' + plural(venc, "tarjeta vencida", "tarjetas vencidas") + '</span><span class="a-sub">' + (venc ? "Repásalas antes de que se te olviden." : "Al día. Puedes aprender perlas nuevas.") + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
+      h += '<button type="button" class="action" data-accion="debil"' + (debil ? "" : " disabled") + '><span class="a-ico"><svg class="ic"><use href="#i-target"/></svg></span><span class="a-main"><span class="a-title">Atacar tu punto débil</span><span class="a-sub">' + (debil ? esc((debil.subtema || BNOM[debil.bucket]) + " · " + debil.p + " % de aciertos") : "Responde al menos 3 preguntas de un tema para detectarlo.") + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
+      const sims = lsGet(KE("sims"), []);
+      if (Array.isArray(sims) && sims.length) {
+        const u = sims[sims.length - 1];
+        h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>Último simulacro</h3><span class="badge ' + (valorMeta(u, p) >= p.objMin ? "ok" : "warn") + '">' + u.netas + ' netas</span></div><p class="cfg-help">' + esc(u.titulo) + " · " + u.fecha + " · " + plural(u.total, "pregunta", "preguntas") + " · " + u.score + " % de aciertos</p></div>";
+      }
+      h += '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " preguntas y " + D.perlas.length + " perlas pendientes de aprobación del autor.</div>";
+      $("hoy-body").innerHTML = h;
+    }
+
+    /* ================= Sesión de estudio (retroalimentación inmediata) ================= */
+    function startEstudio(items, titulo, volver) {
+      if (!items.length) { toast("No hay preguntas con esos filtros."); return; }
+      S.sim = null; S.run = { kind: "estudio", items, i: 0, sel: null, ok: 0, titulo, volver };
+      S.tab = "run";
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-run"));
+      drawEstudio(); window.scrollTo(0, 0);
+    }
+    function itemsDeCasos(casos) { return casos.reduce((a, c) => a.concat(c.reactivos.map((r) => ({ c: c.id, rid: r.id }))), []); }
+    function vinetaHtml(c, extra) {
+      return '<div class="vineta"><div class="tags"><span class="tag tag-gold">' + esc(BCORTO[bucketDe(c)]) + '</span><span class="tag">' + esc(asigNom(c.asignatura)) + '</span><span class="tag">' + esc(c.subtema) + "</span>" + (extra || "") + "</div>" + esc(c.vineta) + "</div>";
+    }
+    function drawEstudio() {
+      const R = S.run, box = $("run-body");
+      if (R.i >= R.items.length) {
+        borrarSesion(); RAFlow.say(R.ok + " de " + R.items.length + " correctas.");
+        const ne = (R.err || []).length;
+        box.innerHTML = '<button type="button" class="back" data-fin="1"><svg class="ic"><use href="#i-left"/></svg>Salir</button><div class="card" style="text-align:center;margin-top:8px"><div class="score">' + pct(R.ok, R.items.length) + ' %</div><p class="cfg-help">' + R.ok + " de " + R.items.length + " correctas · " + esc(R.titulo) + '</p><div class="btn-stack">' + (ne ? '<button type="button" class="btn btn-primary ra-main" data-errores="1">Repasar mis errores (' + ne + ")</button>" : "") + '<button type="button" class="btn ' + (ne ? "btn-secondary" : "btn-primary ra-main") + '" data-fin="1">Listo</button></div></div>';
+        updateHeader(); return;
+      }
+      const it = R.items[R.i], e = S.D.rx[it.rid], c = e.c, r = e.r, resp = R.sel != null;
+      let h = RAFlow.top({ i: R.i + (resp ? 1 : 0), n: R.items.length, left: "Pregunta " + (R.i + 1) + " de " + R.items.length, right: esc(R.titulo), exitAttr: 'data-salir="1"' });
+      h += '<div class="q-meta" style="margin:6px 0 8px">PREGUNTA ' + (e.n + 1) + " DE " + c.reactivos.length + " DEL CASO</div>";
+      h += vinetaHtml(c);
+      h += '<div class="card" style="margin-top:12px"><div class="q-ask">' + esc(r.pregunta) + "</div>";
+      r.opciones.forEach((o, j) => {
+        const cls = resp ? (j === r.correcta ? " ok" : j === R.sel ? " bad" : "") : "";
+        h += '<button type="button" class="opt' + cls + '" data-eop="' + j + '"' + (resp ? " disabled" : "") + "><b>" + LETRAS[j] + "</b><span>" + esc(o) + "</span></button>";
+      });
+      if (resp) h += feedbackHtml(c, r, R.sel) + '<div class="ra-dock"><button type="button" class="btn btn-primary ra-main" data-esig="1">' + (R.i + 1 < R.items.length ? "Siguiente" : "Ver resultado") + "</button></div>";
+      h += "</div>";
+      box.innerHTML = h;
+      guardarSesion();
+    }
+    function feedbackHtml(c, r, sel) {
+      const bien = sel === r.correcta;
+      let h = '<div class="fb"><div class="alert ' + (bien ? "ok" : "danger") + ' ra-fb"><b>' + (bien ? "Correcto." : sel == null ? "En blanco." : "Incorrecto.") + "</b> La respuesta es " + LETRAS[r.correcta] + ".</div>";
+      h += "<h4>Por qué es correcta</h4><p>" + rich(r.explicacion) + "</p>";
+      h += "<h4>Descarte de distractores</h4><ul>";
+      let k = 0; r.opciones.forEach((o, j) => { if (j === r.correcta) return; h += "<li><b>" + LETRAS[j] + ")</b> " + rich(r.descarte_distractores[k++]) + "</li>"; });
+      h += "</ul><h4>Referencia</h4><p>" + rich(c.guia_ref) + "</p>";
+      h += '<div class="btn-stack"><button type="button" class="btn btn-ghost-gold" data-perla="' + esc(r.id) + '"><svg class="ic"><use href="#i-plus"/></svg>Agregar perla a mi mazo</button>';
+      return h + "</div></div>";
+    }
+    function estudioResponder(j) {
+      const R = S.run; if (!R || R.kind !== "estudio" || R.sel != null) return;
+      const it = R.items[R.i], e = S.D.rx[it.rid];
+      R.sel = j; if (j === e.r.correcta) R.ok++;
+      const bien = j === e.r.correcta; if (!bien) { R.err = R.err || []; R.err.push(R.i); }
+      registrar(it.rid, bien, hoy());
+      drawEstudio();
+      RAFlow.feedback(bien, bien ? "Correcto." : "Incorrecto. La respuesta correcta es " + LETRAS[e.r.correcta] + ".", $("run-body"));
+    }
+
+    /* ================= Sesión a medias y «Estudiar ahora» (RA_FLOW) ================= */
+    function guardarSesion() {
+      const R = S.run; if (!R || (R.kind !== "estudio" && R.kind !== "cards")) return;
+      const i = R.i + (R.kind === "estudio" && R.sel != null ? 1 : 0);
+      if (i >= R.items.length) { borrarSesion(); return; }
+      lsSet(KE("sesion"), { v: 1, kind: R.kind, i, ok: R.ok || 0, hechas: R.hechas || 0, titulo: R.titulo || "", volver: R.volver || "hoy", t: Date.now(),
+        items: R.kind === "cards" ? R.items.map((p) => p.id) : R.items.map((x) => [x.c, x.rid]), otra: R.otra ? Array.from(R.otra) : [], err: (R.err || []).filter((k) => k < i) });
+    }
+    function borrarSesion() { try { store.removeItem(KE("sesion")); } catch (_) {} }
+    function leerSesion() {
+      const s = lsGet(KE("sesion"), null), D = S.D;
+      if (!D || !s || s.v !== 1 || !Array.isArray(s.items) || !(Date.now() - (s.t || 0) < 3 * 864e5)) return null;
+      let items;
+      if (s.kind === "cards") { const m = {}; todasPerlas(D).forEach((p) => { m[p.id] = p; }); items = s.items.map((id) => m[id]); }
+      else if (s.kind === "estudio") items = s.items.map((x) => (Array.isArray(x) && D.rx[x[1]] ? { c: x[0], rid: x[1] } : null));
+      else return null;
+      if (!items.length || items.some((x) => !x) || !(s.i >= 0 && s.i < items.length)) return null;
+      return Object.assign({}, s, { items });
+    }
+    function sesionTxt(s) { return s.kind === "cards" ? { t: "Repaso de perlas", s: "Tarjeta " + (s.i + 1) + " de " + s.items.length } : { t: s.titulo || "Práctica", s: "Reactivo " + (s.i + 1) + " de " + s.items.length }; }
+    function reanudarSesion() {
+      const s = leerSesion();
+      if (!s) { borrarSesion(); toast("Esa sesión ya no está disponible."); renderHoy(); return; }
+      S.sim = null;
+      S.run = s.kind === "cards" ? { kind: "cards", items: s.items, i: s.i, shown: false, hechas: s.hechas || 0, otra: new Set(s.otra || []) }
+        : { kind: "estudio", items: s.items, i: s.i, sel: null, ok: s.ok || 0, titulo: s.titulo, volver: s.volver || "hoy", err: s.err || [] };
+      S.tab = "run";
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-run"));
+      if (s.kind === "cards") drawCard(); else drawEstudio();
+      window.scrollTo(0, 0);
+    }
+    function salirSesion() {
+      const R = S.run; if (!R) return;
+      const guardada = !!leerSesion(), v = R.kind === "cards" ? "perlas" : (R.volver || "hoy");
+      S.run = null; go(v);
+      toast(guardada ? "Tu avance quedó guardado. Lo retomas desde Hoy." : "Listo.");
+    }
+    function estudiarAhora() {
+      const D = S.D; if (!D) return;
+      if (vencidas(D, hoy())) { S.mazo = "todos"; startTarjetas(); return; }
+      startEstudio(itemsDeCasos(barajar(D.casos)).slice(0, 10), "Bloque rápido", "hoy");
+    }
+
+    /* ================= Simulacro (modo examen) ================= */
+    function renderSim() {
+      const D = S.D; if (!D) return;
+      const activo = simGuardado();
+      let h = "";
+      if (activo) h += '<button type="button" class="hero-card" data-reanudar="1" style="margin-top:0"><span class="tag tag-gold">En pausa</span><span class="hero-title">Reanudar: ' + esc(activo.titulo) + '</span><span class="hero-desc">' + Object.keys(activo.resp).length + " de " + activo.items.length + " respondidas · quedan " + reloj(activo.durMs - activo.usadoMs) + "</span></button>";
+      const card = (modo, desc) => { const M = MODOS[modo], disp = disponibles(D, modo); return '<button type="button" class="action" data-modo="' + modo + '"' + (disp ? "" : " disabled") + '><span class="a-ico"><svg class="ic"><use href="#i-' + (M.f ? "target" : "clock") + '"/></svg></span><span class="a-main"><span class="a-title">' + esc(M.titulo) + '</span><span class="a-sub">' + esc(desc) + " · banco: " + Math.min(disp, M.n) + " de " + M.n + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>'; };
+      h += '<div class="mini-label">Modos de examen</div>' + card("completo", "210 preguntas (200 + 10 de reserva) · 4 h 30 min · ~45 % Med, 15 % Cx, 15 % Prev, 10 % Pedi, 10 % GyO, 5 % Psiq") + card("medio", "105 preguntas · 2 h 15 min") + card("mini", "50 preguntas · 64 min");
+      h += '<div class="mini-label">Especiales</div>' + card("errores", "Solo las preguntas que fallaste") + card("prev", "Solo el área de preventiva y bioestadística");
+      h += '<div class="alert info">Puntuación del MIR: acierto +3, error −1, en blanco 0. Netas = aciertos − errores/3. Con 4 opciones, contestar al azar vale 0 en promedio; si logras descartar una opción, ya conviene arriesgar.</div>';
+      const sims = lsGet(KE("sims"), []);
+      if (Array.isArray(sims) && sims.length) {
+        h += '<div class="mini-label">Historial</div><div class="card"><div class="tabla-wrap"><table class="tabla"><thead><tr><th>Fecha</th><th>Modo</th><th class="num">Preguntas</th><th class="num">Netas</th></tr></thead><tbody>' +
+          sims.slice(-8).reverse().map((s) => "<tr><td>" + esc(s.fecha) + "</td><td>" + esc(s.titulo) + '</td><td class="num">' + s.total + '</td><td class="num"><b>' + s.netas + "</b></td></tr>").join("") + "</tbody></table></div>";
+        if (lsGet(KE("sim_ultimo"), null)) h += '<div class="btn-stack"><button type="button" class="btn btn-secondary" data-revisar="1">Revisar el último simulacro</button></div>';
+        h += "</div>";
+      }
+      $("sim-body").innerHTML = h;
+    }
+    function configurarSim(modo) {
+      const D = S.D, M = MODOS[modo];
+      if (simGuardado()) { openSheet("Ya tienes un simulacro en pausa", '<p class="cfg-help">Termínalo o descártalo antes de iniciar otro.</p>', [{ label: "Reanudar el simulacro", cls: "btn-primary", fn: reanudar }, { label: "Descartar el simulacro en pausa", cls: "btn-danger", fn: () => { store.removeItem(KE("sim_activo")); renderSim(); toast("Simulacro descartado."); } }, { label: "Cancelar", cls: "btn-secondary" }]); return; }
+      const disp = Math.min(disponibles(D, modo), M.n), minDef = Math.max(5, Math.round((disp * MIR_CFG.segPorReactivo) / 60));
+      openSheet(M.titulo, (disp < M.n ? '<div class="alert warn" style="margin-top:0">El banco actual tiene ' + disp + " preguntas para este modo (de " + M.n + "). El simulacro usará las " + disp + " disponibles con el mismo ritmo de ~77 s por pregunta.</div>" : "") +
+        '<label class="field" style="margin-top:12px">Tiempo total (minutos)<input type="number" id="sim-min" min="5" max="600" step="5" value="' + minDef + '" inputmode="numeric" /></label>' +
+        '<p class="cfg-help" style="margin-top:8px">Sin retroalimentación hasta terminar. Acierto +3, error −1, en blanco 0: puedes «Dejar en blanco» una pregunta y marcar «Duda» para ver al final si te convino arriesgar. Puedes pausar y volver después: el reloj solo corre con la app abierta.' + (modo === "completo" && disp > RESERVA_DESDE ? " Las preguntas 201–210 son de reserva y no cuentan." : "") + "</p>",
+        [{ label: "Iniciar simulacro", cls: "btn-primary", fn: () => {
+          const v = Number(($("sim-min") || {}).value); const minutos = Number.isFinite(v) && v >= 5 && v <= 600 ? v : minDef;
+          const items = armarSimulacro(D, modo, disp);
+          if (!items.length) { toast("No hay preguntas para este modo."); return; }
+          S.sim = nuevoSim(modo, items, minutos); guardarSim(); abrirSim();
+        } }, { label: "Cancelar", cls: "btn-secondary" }]);
+    }
+    function reanudar() { const s = simGuardado(); if (!s) { toast("No hay simulacro en pausa."); return; } s.pausa = false; S.sim = s; abrirSim(); }
+    function abrirSim() {
+      S.run = { kind: "sim" }; S.tab = "run";
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-run"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === "sim"));
+      drawSim(); iniciarReloj(); window.scrollTo(0, 0);
+    }
+    function iniciarReloj() { pararReloj(); S.last = Date.now(); S.timer = setInterval(tick, 1000); }
+    function pararReloj() { if (S.timer) clearInterval(S.timer); S.timer = null; }
+    function tick() {
+      const sim = S.sim, now = Date.now();
+      if (!sim || sim.pausa || document.hidden) { S.last = now; return; }
+      const fin = avanzarTiempo(sim, now - S.last); S.last = now;
+      if (fin) { finalizarSim(true); return; }
+      const el = $("sim-clock"); if (el) { const rest = sim.durMs - sim.usadoMs; el.textContent = reloj(rest); el.classList.toggle("low", rest < 5 * 60000); }
+      tick.n = (tick.n || 0) + 1; if (tick.n % 5 === 0) guardarSim();
+    }
+    function drawSim() {
+      const sim = S.sim, box = $("run-body"); if (!sim) return;
+      const rest = sim.durMs - sim.usadoMs, total = sim.items.length, enReserva = sim.modo === "completo" && sim.i >= RESERVA_DESDE;
+      let h = '<div class="exam-run"><div class="exam-bar"><span>' + (sim.i + 1) + " / " + total + (enReserva ? " · Reserva" : "") + '</span><span class="clock' + (rest < 5 * 60000 ? " low" : "") + '" id="sim-clock">' + reloj(rest) + '</span><button type="button" class="hbtn hbtn-round" data-sx="pausa" aria-label="Pausar"><svg class="ic"><use href="#i-pause"/></svg></button></div>';
+      if (sim.pausa) {
+        box.innerHTML = h + '<div class="card" style="text-align:center"><h3 style="font-size:20px;font-weight:800">Simulacro en pausa</h3><p class="cfg-help">El reloj está detenido y el contenido oculto. Respondidas: ' + Object.keys(sim.resp).length + " de " + sim.items.length + '.</p><div class="btn-stack"><button type="button" class="btn btn-primary" data-sx="reanudar"><svg class="ic"><use href="#i-play"/></svg>Reanudar</button><button type="button" class="btn btn-secondary" data-sx="salir">Salir (se guarda)</button></div></div></div>';
+        return;
+      }
+      const it = sim.items[sim.i], e = S.D.rx[it.rid];
+      if (!e) { box.innerHTML = h + '<div class="alert danger">Esta pregunta ya no existe en el banco. Avanza a la siguiente.</div><div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="prev">Anterior</button><button type="button" class="btn btn-primary" data-sx="next">Siguiente</button></div></div>'; return; }
+      const sel = sim.resp[sim.i], duda = !!sim.flags[sim.i];
+      h += vinetaHtml(e.c) + '<div class="card" style="margin-top:12px"><div class="q-meta">PREGUNTA ' + (e.n + 1) + " DE " + e.c.reactivos.length + ' DEL CASO' + (enReserva ? " · RESERVA (NO CUENTA)" : "") + '</div><div class="q-ask">' + esc(e.r.pregunta) + "</div>";
+      e.r.opciones.forEach((o, j) => { h += '<button type="button" class="opt' + (sel === j ? " sel" : "") + '" data-sop="' + j + '"><b>' + LETRAS[j] + "</b><span>" + esc(o) + "</span></button>"; });
+      h += '</div><div class="btn-trio"><button type="button" class="btn btn-secondary" data-sx="prev"' + (sim.i <= 0 ? " disabled" : "") + ' aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="btn btn-secondary' + (duda ? " flag-on" : "") + '" data-sx="flag" aria-pressed="' + duda + '"><svg class="ic"><use href="#i-flag"/></svg>' + "Duda" + '</button><button type="button" class="btn btn-primary" data-sx="next"' + (sim.i + 1 >= total ? "" : ' aria-label="Siguiente"') + '>' + (sim.i + 1 >= total ? "Terminar" : '<svg class="ic"><use href="#i-right"/></svg>') + "</button></div>";
+      h += '<div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="blanco"' + (sel == null ? " disabled" : "") + '>Dejar en blanco</button><button type="button" class="btn btn-secondary" data-sx="mapa"><svg class="ic"><use href="#i-grid"/></svg>Mapa</button></div>';
+      h += '<div class="btn-stack" style="margin-top:10px"><button type="button" class="btn btn-danger" data-sx="terminar">Terminar</button></div>';
+      h += '<div class="bar"><i style="width:' + pct(Object.keys(sim.resp).length, sim.items.length) + '%"></i></div></div>';
+      box.innerHTML = h;
+    }
+    function simAccion(a) {
+      const sim = S.sim; if (!sim) return;
+      const fin = sim.items.length;
+      if (a === "pausa") { sim.pausa = true; guardarSim(); drawSim(); return; }
+      if (a === "reanudar") { sim.pausa = false; S.last = Date.now(); drawSim(); return; }
+      if (a === "salir") { go("sim"); toast("Simulacro guardado en pausa."); return; }
+      if (a === "flag") { if (sim.flags[sim.i]) delete sim.flags[sim.i]; else sim.flags[sim.i] = true; guardarSim(); drawSim(); return; }
+      if (a === "blanco") { if (dejarEnBlanco(sim, sim.i)) { guardarSim(); drawSim(); toast("Pregunta en blanco: 0 puntos."); } return; }
+      if (a === "prev") { if (sim.i > 0) sim.i--; guardarSim(); drawSim(); window.scrollTo(0, 0); return; }
+      if (a === "next") {
+        if (sim.i + 1 < fin) { sim.i++; guardarSim(); drawSim(); window.scrollTo(0, 0); return; }
+        confirmarTerminar(); return;
+      }
+      if (a === "terminar") { confirmarTerminar(); return; }
+      if (a === "mapa") {
+        let g = '<div class="qmap">';
+        for (let k = 0; k < fin; k++) g += '<button type="button" class="' + (sim.resp[k] != null ? "resp " : "") + (sim.flags[k] ? "flag " : "") + (k === sim.i ? "cur" : "") + '" data-ir="' + k + '">' + (k + 1) + "</button>";
+        openSheet("Mapa del simulacro", '<p class="cfg-help" style="margin-top:0">Dorado: respondida · línea roja: con duda.' + (sim.modo === "completo" && fin > RESERVA_DESDE ? " Desde la 201 son de reserva." : "") + "</p>" + g + "</div>", [{ label: "Cerrar", cls: "btn-secondary" }]);
+        $("sheet-body").querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => { sim.i = Number(b.dataset.ir); guardarSim(); closeSheet(); drawSim(); window.scrollTo(0, 0); }));
+      }
+    }
+    function confirmarTerminar() {
+      const sim = S.sim, lim = limiteContado(sim), sinR = Array.from({ length: lim }, (_, k) => k).filter((k) => sim.resp[k] == null).length, fl = Object.keys(sim.flags).length;
+      openSheet("¿Terminar el simulacro?", '<p class="cfg-help">' + (sinR ? "Te faltan " + plural(sinR, "pregunta", "preguntas") + " sin responder (cuentan en blanco: 0 puntos, no restan). " : "Respondiste todas las preguntas. ") + (fl ? "Tienes " + plural(fl, "pregunta marcada", "preguntas marcadas") + " con duda." : "") + "</p>", [
+        { label: "Terminar y calificar", cls: "btn-primary", fn: () => finalizarSim(false) },
+        { label: "Seguir respondiendo", cls: "btn-secondary" }
+      ]);
+    }
+    function finalizarSim(porTiempo) {
+      const sim = S.sim; if (!sim) return;
+      pararReloj();
+      const res = calificar(sim, S.D), dia = hoy();
+      sim.items.forEach((it, k) => { const e = S.D.rx[it.rid]; if (e && sim.resp[k] != null) registrar(it.rid, sim.resp[k] === e.r.correcta, dia); });
+      const sims = lsGet(KE("sims"), []); const lista = Array.isArray(sims) ? sims : [];
+      const porPct = {}; BUCKETS.forEach((b) => { porPct[b] = res.por[b].n ? pct(res.por[b].ok, res.por[b].n) : null; });
+      lista.push({ fecha: dia, modo: sim.modo, titulo: sim.titulo, total: res.total, score: res.score, netas: res.netas, puntos: res.puntos, max: res.max, por: porPct, fatiga: res.fatiga, tProm: res.tPromSeg });
+      lsSet(KE("sims"), lista.slice(-30));
+      lsSet(KE("sim_ultimo"), { titulo: sim.titulo, fecha: dia, items: sim.items, resp: sim.resp, flags: sim.flags, res });
+      store.removeItem(KE("sim_activo"));
+      S.sim = null; S.review = "incorrectas";
+      if (porTiempo) toast("Se acabó el tiempo: simulacro calificado.");
+      mostrarResultado();
+    }
+    function mostrarResultado() {
+      const u = lsGet(KE("sim_ultimo"), null); if (!u || !u.res) { go("sim"); return; }
+      S.run = { kind: "resultado" }; S.tab = "run";
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-run"));
+      const res = u.res, p = perfil(), val = valorMeta({ netas: res.netas, total: res.total, score: res.score }, p);
+      const celda = (n, v, s) => '<div class="heat-cell"><span class="h-name">' + n + "</span><b>" + v + "</b><span>" + s + "</span></div>";
+      let h = '<button type="button" class="back" data-volver-sim="1"><svg class="ic"><use href="#i-left"/></svg>Simulacros</button>';
+      h += '<div class="card" style="text-align:center;margin-top:6px"><span class="tag tag-gold">' + esc(u.titulo) + '</span><div class="score" style="margin-top:12px">' + res.netas + '</div><p class="cfg-help">netas (aciertos − errores/3) · objetivo ' + esc(objTxt(p)) + (p.objTipo === "netas" && res.total !== 200 ? " · proyectadas a 200: " + proyectarNetas(res.netas, res.total) : "") + '</p><div class="tags" style="justify-content:center">' +
+        '<span class="badge ' + (val >= p.objMin ? "ok" : "warn") + '">' + (val >= p.objMax ? "Arriba de tu meta" : val >= p.objMin ? "Dentro de tu meta" : "Debajo de tu meta") + '</span><span class="badge">' + res.tPromSeg + ' s por pregunta</span><span class="badge">' + plural(res.marcadas, "duda", "dudas") + "</span></div></div>";
+      h += '<div class="card"><div class="card-head"><h3>Resultado</h3></div><div class="heat">' + celda("Aciertos", res.correctas, "+3 cada uno") + celda("Errores", res.errores, "−1 cada uno") + celda("En blanco", res.blanco, "0 puntos") + celda("Puntos", res.puntos, "de " + res.max + " posibles") + celda("% de aciertos", res.score + " %", res.correctas + " de " + res.total) + "</div></div>";
+      if (res.reserva && res.reserva.n) h += '<div class="card"><div class="card-head"><h3>Reserva (no cuentan)</h3><span class="badge">' + res.reserva.n + ' preguntas</span></div><p class="cfg-help">Las preguntas 201–210 solo sustituyen a las que se anulen y no suman a tu nota. Aquí: ' + res.reserva.aciertos + " aciertos, " + res.reserva.errores + " errores y " + res.reserva.blanco + " en blanco.</p></div>";
+      h += '<div class="card"><div class="card-head"><h3>¿Te convino arriesgar?</h3></div><p class="cfg-help">' + esc(riesgoTxt(res.riesgo || { n: 0 })) + "</p></div>";
+      h += '<div class="card"><div class="card-head"><h3>Por área</h3></div><div class="heat">' + BUCKETS.filter((b) => res.por[b].n).map((b) => { const s = semaforo(res.por[b].ok, res.por[b].n); return '<div class="heat-cell ' + s + '"><span class="h-name">' + esc(BNOM[b]) + "</span><b>" + pct(res.por[b].ok, res.por[b].n) + " %</b><span>" + res.por[b].ok + " aciertos · " + res.por[b].err + " errores · " + res.por[b].blanco + " en blanco</span></div>"; }).join("") + "</div></div>";
+      const asigs = Object.keys(res.asig || {}).map((k) => Object.assign({ k }, res.asig[k])).sort((a, b) => pct(a.ok, a.n) - pct(b.ok, b.n) || b.n - a.n);
+      h += '<div class="card"><div class="card-head"><h3>Por asignatura</h3></div><div class="tabla-wrap"><table class="tabla"><thead><tr><th></th><th>Asignatura</th><th class="num">Aciertos</th><th class="num">Preguntas</th></tr></thead><tbody>' + asigs.map((a) => { const c = semaforo(a.ok, a.n); return '<tr><td><span class="dot ' + (c === "rojo" ? "mal" : c === "ambar" ? "parcial" : "ok") + '"></span></td><td>' + esc(asigNom(a.k)) + '</td><td class="num"><b>' + pct(a.ok, a.n) + ' %</b></td><td class="num">' + a.n + "</td></tr>"; }).join("") + "</tbody></table></div></div>";
+      h += '<div class="card"><div class="card-head"><h3>Curva de fatiga</h3></div><p class="cfg-help">Aciertos por cuartil del examen (en orden de aparición). Si cae al final, entrena resistencia con simulacros más largos.</p>' + svgFatiga(res.fatiga) + "</div>";
+      h += '<div class="card"><div class="card-head"><h3>Revisión</h3></div><div class="chips">' + [["incorrectas", "Errores y en blanco"], ["marcadas", "Con duda"], ["todas", "Todas"]].map(([k, l]) => '<button type="button" class="chip' + (S.review === k ? " on" : "") + '" data-review="' + k + '">' + l + "</button>").join("") + '</div><div id="review-list"></div></div>';
+      $("run-body").innerHTML = h; drawReview(u); window.scrollTo(0, 0); updateHeader();
+    }
+    function drawReview(u) {
+      const box = $("review-list"); if (!box) return;
+      const lista = u.items.map((it, k) => ({ it, k, e: S.D.rx[it.rid] })).filter((x) => x.e).filter((x) => S.review === "todas" || (S.review === "marcadas" ? u.flags[x.k] : u.resp[x.k] !== x.e.r.correcta));
+      if (!lista.length) { box.innerHTML = '<p class="cfg-help">Nada que mostrar con este filtro.</p>'; return; }
+      box.innerHTML = lista.slice(0, 60).map((x) => {
+        const r = x.e.r, s = u.resp[x.k], reserva = u.res && x.k >= u.res.total;
+        return '<div class="card" style="background:var(--tint-1);margin-top:10px"><div class="q-meta">PREGUNTA ' + (x.k + 1) + (reserva ? " · RESERVA (NO CUENTA)" : "") + (u.flags[x.k] ? " · CON DUDA" : "") + (s == null ? " · EN BLANCO" : "") + '</div><details class="vin-det"><summary>Ver viñeta · ' + esc(x.e.c.subtema) + '</summary><p class="cfg-help">' + esc(x.e.c.vineta) + '</p></details><div class="q-ask">' + esc(r.pregunta) + "</div>" +
+          r.opciones.map((o, j) => '<div class="opt' + (j === r.correcta ? " ok" : j === s ? " bad" : "") + '"><b>' + LETRAS[j] + "</b><span>" + esc(o) + "</span></div>").join("") + feedbackHtml(x.e.c, r, s) + "</div>";
+      }).join("") + (lista.length > 60 ? '<p class="cfg-help">Se muestran las primeras 60.</p>' : "");
+    }
+    function svgFatiga(f) {
+      const W = 320, H = 130, bw = 54, gap = (W - 30 - 4 * bw) / 3;
+      let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Curva de fatiga por cuartil">';
+      [0, 50, 100].forEach((y) => { const yy = 10 + (100 - y) * 0.9; s += '<line x1="28" x2="' + W + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--line-2)" stroke-width="1"/><text x="0" y="' + (yy + 3) + '">' + y + "</text>"; });
+      f.forEach((v, i) => { const x = 30 + i * (bw + gap), hgt = v == null ? 0 : v * 0.9; s += '<rect x="' + x + '" y="' + (100 - hgt + 10) + '" width="' + bw + '" height="' + hgt + '" rx="6" fill="var(--gold)" opacity="' + (v == null ? 0.2 : 0.85) + '"/><text x="' + (x + bw / 2 - 8) + '" y="' + (H - 6) + '">Q' + (i + 1) + "</text>" + (v != null ? '<text x="' + (x + bw / 2 - 10) + '" y="' + (100 - hgt + 6) + '">' + v + "%</text>" : ""); });
+      return s + "</svg>";
+    }
+
+    /* ================= Pestaña Casos ================= */
+    const ETQ = [["alto", "Alto rendimiento"], ["urg", "Urgencias"], ["errores", "Solo mis errores"], ["noResueltos", "No resueltos"]];
+    function renderCasos() {
+      const D = S.D; if (!D) return;
+      const R = resp();
+      $("f-area").innerHTML = [["todas", "Todas"]].concat(BUCKETS.map((b) => [b, BCORTO[b]])).map(([k, l]) => '<button type="button" class="chip' + (S.fT === k ? " on" : "") + '" data-ft="' + k + '">' + l + "</button>").join("");
+      $("f-etq").innerHTML = ETQ.map(([k, l]) => '<button type="button" class="chip' + (S.fE[k] ? " on" : "") + '" data-fe="' + k + '" aria-pressed="' + !!S.fE[k] + '">' + l + "</button>").join("");
+      const casos = filtrarCasos(D, Object.assign({ area: S.fT }, S.fE), R);
+      const nR = casos.reduce((a, c) => a + c.reactivos.length, 0);
+      let h = '<div class="btn-stack" style="margin-top:4px"><button type="button" class="btn btn-primary" data-practicar="1"' + (casos.length ? "" : " disabled") + ">Practicar " + plural(casos.length, "caso", "casos") + " · " + plural(nR, "pregunta", "preguntas") + "</button></div>";
+      if (!casos.length) h += '<div class="alert">Ningún caso coincide con estos filtros.</div>';
+      h += '<div style="margin-top:12px">' + casos.map((c) => {
+        const hechos = c.reactivos.filter((r) => R[r.id]).length, malos = c.reactivos.filter((r) => R[r.id] && R[r.id].uok === false).length;
+        const dot = !hechos ? "" : malos ? (malos === hechos ? " mal" : " parcial") : hechos === c.reactivos.length ? " ok" : " parcial";
+        return '<button type="button" class="topic" data-caso="' + esc(c.id) + '"><span class="dot' + dot + '"></span><span class="topic-main"><span class="topic-title">' + esc(c.subtema) + '</span><span class="topic-sub">' + esc(BCORTO[bucketDe(c)]) + " · " + esc(asigNom(c.asignatura)) + " · " + plural(c.reactivos.length, "pregunta", "preguntas") + (hechos ? " · " + hechos + " resueltas" : "") + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
+      }).join("") + "</div>";
+      $("casos-body").innerHTML = h;
+    }
+
+    /* ================= Pestaña Perlas ================= */
+    function renderPerlas() {
+      const D = S.D; if (!D) return;
+      const dia = hoy(), st = srs(), todas = todasPerlas(D), mias = misPerlas();
+      const mazos = [["todos", "Todos"]].concat(D.mazos.map((m) => [m.id, m.nombre])).concat([["mias", "Mis perlas"]]);
+      $("f-mazo").innerHTML = mazos.map(([k, l]) => { const n = todas.filter((p) => (k === "todos" || p.mazo === k) && st[p.id] && st[p.id].due <= dia).length; return '<button type="button" class="chip' + (S.mazo === k ? " on" : "") + '" data-mazo="' + esc(k) + '">' + esc(l) + (n ? " <small>" + n + "</small>" : "") + "</button>"; }).join("");
+      const cola = colaSRS(todas, st, S.mazo, dia, MIR_CFG.nuevasPorDia);
+      const venc = cola.filter((p) => st[p.id]).length, nuevas = cola.length - venc;
+      const total = todas.filter((p) => S.mazo === "todos" || p.mazo === S.mazo).length, vistas = todas.filter((p) => (S.mazo === "todos" || p.mazo === S.mazo) && st[p.id]).length;
+      let h = '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">VENCIDAS</span><span class="kpi-num">' + venc + '</span><span class="kpi-lbl">para repasar hoy</span></div><div class="kpi-card"><span class="q-meta">NUEVAS</span><span class="kpi-num">' + nuevas + '</span><span class="kpi-lbl">máximo ' + MIR_CFG.nuevasPorDia + " al día</span></div></div>";
+      h += '<div class="bar"><i style="width:' + pct(vistas, total) + '%"></i></div><p class="cfg-help" style="margin-top:6px">' + vistas + " de " + total + " perlas ya en tu calendario.</p>";
+      h += '<div class="btn-stack"><button type="button" class="btn btn-primary" data-srs="1"' + (cola.length ? "" : " disabled") + ">" + (cola.length ? "Empezar repaso (" + cola.length + ")" : "Al día en este mazo") + "</button></div>";
+      if (S.mazo === "mias") {
+        h += '<div class="mini-label">Mis perlas (' + mias.length + ")</div>" + (mias.length ? mias.map((p) => '<div class="topic"><span class="topic-main"><span class="topic-title">' + esc(p.f) + '</span><span class="topic-sub">' + esc(p.r).slice(0, 140) + '</span></span><button type="button" class="icon-round" data-borrar-perla="' + esc(p.id) + '" aria-label="Quitar perla"><svg class="ic"><use href="#i-x"/></svg></button></div>').join("") : '<p class="cfg-help">Agrega perlas desde la retroalimentación de cualquier caso.</p>');
+      } else if (S.mazo !== "todos") {
+        const m = D.mazos.find((x) => x.id === S.mazo); if (m) h += '<p class="cfg-help" style="margin-top:12px">' + esc(m.descripcion || "") + "</p>";
+      }
+      $("perlas-body").innerHTML = h;
+    }
+    function startTarjetas() {
+      const D = S.D, cola = colaSRS(todasPerlas(D), srs(), S.mazo, hoy(), MIR_CFG.nuevasPorDia);
+      if (!cola.length) { toast("Nada pendiente en este mazo."); return; }
+      S.sim = null; S.run = { kind: "cards", items: cola, i: 0, shown: false, hechas: 0, otra: new Set() }; S.tab = "run";
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-run"));
+      drawCard(); window.scrollTo(0, 0);
+    }
+    function drawCard() {
+      const R = S.run, box = $("run-body");
+      if (R.i >= R.items.length) {
+        borrarSesion(); RAFlow.say(plural(R.hechas, "tarjeta repasada", "tarjetas repasadas") + ".");
+        box.innerHTML = '<div class="card" style="text-align:center"><div class="score">' + R.hechas + '</div><p class="cfg-help">tarjetas repasadas. Tu calendario se actualizó.</p><div class="btn-stack"><button type="button" class="btn btn-primary ra-main" data-fin-cards="1">Listo</button><button type="button" class="btn btn-secondary" data-accion="bloque">Seguir con 10 preguntas</button></div></div>';
+        updateHeader(); return;
+      }
+      const p = R.items[R.i], st = srs()[p.id], dia = hoy();
+      const mz = (S.D.mazos.find((m) => m.id === p.mazo) || { nombre: "Mis perlas" }).nombre;
+      let h = RAFlow.top({ i: R.i, n: R.items.length, left: "Tarjeta " + (R.i + 1) + " de " + R.items.length, right: esc(mz) + (st ? "" : " · nueva"), exitAttr: 'data-salir="1"' }) + '<div class="flash" aria-label="Tarjeta. Toca para voltear"><div class="flash-f">' + rich(p.f) + "</div>" + (R.shown ? '<div class="flash-r">' + rich(p.r) + '</div><div class="flash-ref">' + rich(p.ref || "") + "</div>" : "") + "</div>";
+      if (!R.shown) h += '<p class="ra-hint">Toca la tarjeta para voltearla</p><div class="ra-dock"><button type="button" class="btn btn-primary ra-main" data-ver="1" data-ra-flip="1">Mostrar respuesta</button></div>';
+      else h += '<p class="ra-hint">Desliza: ← No la sabía · La sabía →</p><div class="ra-dock"><div class="ra-g2"><button type="button" class="btn btn-danger" data-q="1" data-ra-left="1">No la sabía<small>' + intervaloTxt(st, 1, dia) + '</small></button><button type="button" class="btn btn-primary" data-q="4" data-ra-right="1">La sabía<small>' + intervaloTxt(st, 4, dia) + '</small></button></div><div class="ra-g-mini"><button type="button" class="btn btn-secondary" data-q="3">Me costó · ' + intervaloTxt(st, 3, dia) + '</button><button type="button" class="btn btn-secondary" data-q="5">Muy fácil · ' + intervaloTxt(st, 5, dia) + "</button></div></div>";
+      box.innerHTML = h;
+      if (R.shown && R.anunciar) { R.anunciar = false; const fr = box.querySelector(".flash-r"); RAFlow.say("Respuesta: " + (fr ? fr.textContent : "")); }
+      guardarSesion();
+    }
+    function gradeCard(q) {
+      const R = S.run, p = R.items[R.i], dia = hoy();
+      const all = srs(); all[p.id] = sm2(all[p.id], q, dia); lsSet(KE("srs"), all);
+      sumarDiario("t", 1, dia); R.hechas++;
+      if (q < 3 && !R.otra.has(p.id)) { R.otra.add(p.id); R.items.push(p); }
+      R.i++; R.shown = false; drawCard();
+    }
+
+    /* ================= Pestaña Diagnóstico ================= */
+    function renderDiag() {
+      $("diag-seg").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.dseg === S.dseg));
+      $("diag-brecha").classList.toggle("hidden", S.dseg !== "brecha");
+      $("diag-ajustes").classList.toggle("hidden", S.dseg !== "ajustes");
+      if (S.dseg === "ajustes") { renderAjustes(); return; }
+      const D = S.D; if (!D) return;
+      const agg = agregar(D, resp()), p = perfil();
+      const filaDot = (c) => '<span class="dot ' + (c === "rojo" ? "mal" : c === "ambar" ? "parcial" : "ok") + '"></span>';
+      let h = '<div class="card"><div class="card-head"><h3>Por área</h3></div><div class="heat">' + BUCKETS.map((b) => { const t = agg.areas[b], s = semaforo(t.ok, t.n); return '<div class="heat-cell ' + (s || "") + '"><span class="h-name">' + esc(BNOM[b]) + "</span><b>" + (t.n ? pct(t.ok, t.n) + " %" : "—") + "</b><span>" + plural(t.u, "pregunta resuelta", "preguntas resueltas") + "</span></div>"; }).join("") + '</div><p class="ref-text">Semáforo: rojo &lt; 60 % · ámbar 60–74 % · verde ≥ 75 %. Se calcula con todos tus intentos (casos y simulacros).</p></div>';
+      h += '<div class="card"><div class="card-head"><h3>Por asignatura</h3></div>' + (agg.asignaturas.length ? '<div class="tabla-wrap"><table class="tabla"><thead><tr><th></th><th>Asignatura</th><th class="num">Aciertos</th><th class="num">Intentos</th></tr></thead><tbody>' + agg.asignaturas.map((a) => '<tr><td>' + filaDot(semaforo(a.ok, a.n)) + '</td><td>' + esc(asigNom(a.asignatura)) + '<br><small style="color:var(--muted)">' + esc(BCORTO[a.bucket]) + '</small></td><td class="num"><b>' + pct(a.ok, a.n) + ' %</b></td><td class="num">' + a.n + "</td></tr>").join("") + "</tbody></table></div>" : '<p class="cfg-help">Aún no hay respuestas. Empieza con un bloque rápido o un mini-simulacro.</p>') + "</div>";
+      h += '<div class="card"><div class="card-head"><h3>Por subtema</h3></div>' + (agg.subtemas.length ? '<div class="tabla-wrap"><table class="tabla"><thead><tr><th></th><th>Subtema</th><th class="num">Aciertos</th><th class="num">Intentos</th></tr></thead><tbody>' + agg.subtemas.map((s) => '<tr><td>' + filaDot(semaforo(s.ok, s.n)) + '</td><td>' + esc(s.subtema) + '<br><small style="color:var(--muted)">' + esc(BCORTO[s.bucket]) + '</small></td><td class="num"><b>' + pct(s.ok, s.n) + ' %</b></td><td class="num">' + s.n + "</td></tr>").join("") + "</tbody></table></div>" : '<p class="cfg-help">Aún no hay respuestas.</p>') + "</div>";
+      const sims = (lsGet(KE("sims"), []) || []).slice(-10);
+      h += '<div class="card"><div class="card-head"><h3>Simulacros vs. tu meta</h3><span class="badge gold">' + esc(espNombre(p.esp)) + '</span></div>' + (sims.length ? svgEvolucion(sims, p) : '<p class="cfg-help">Haz tu primer simulacro para ver la evolución frente a tu objetivo (' + esc(objTxt(p)) + ").</p>") + "</div>";
+      $("diag-brecha").innerHTML = h;
+    }
+    function svgEvolucion(sims, p) {
+      const TOP = p.objTipo === "netas" ? 200 : 100, val = (m) => Math.max(0, Math.min(TOP, valorMeta(m, p)));
+      const W = 330, H = 170, x0 = 34, x1 = W - 10, y = (v) => 10 + (TOP - v) * (130 / TOP), n = sims.length;
+      const xs = (i) => (n === 1 ? (x0 + x1) / 2 : x0 + (i * (x1 - x0)) / (n - 1));
+      let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Evolución de simulacros frente a la meta">';
+      s += '<rect x="' + x0 + '" y="' + y(p.objMax) + '" width="' + (x1 - x0) + '" height="' + Math.max(1, y(p.objMin) - y(p.objMax)) + '" fill="var(--gold)" opacity="0.14"/>';
+      [0, 0.25, 0.5, 0.75, 1].forEach((f) => { const v = TOP * f; s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--line-2)" stroke-width="1"/><text x="0" y="' + (y(v) + 3) + '">' + v + "</text>"; });
+      s += '<polyline fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round" points="' + sims.map((m, i) => xs(i) + "," + y(val(m))).join(" ") + '"/>';
+      sims.forEach((m, i) => { s += '<circle cx="' + xs(i) + '" cy="' + y(val(m)) + '" r="4" fill="var(--gold)"/>'; });
+      const u = sims[n - 1];
+      s += '<text x="' + Math.min(xs(n - 1) - 12, W - 40) + '" y="' + (y(val(u)) - 8) + '" style="font-weight:700">' + val(u) + "</text></svg>";
+      return s + '<p class="ref-text">' + (p.objTipo === "netas" ? "Netas proyectadas a 200 preguntas. " : "% de aciertos. ") + "Banda dorada: tu rango objetivo " + esc(objTxt(p)) + " (referencial). Últimos " + n + " simulacros.</p>";
+    }
+    function ajustarTope() { const t = $("p-tipo").value === "pct" ? 100 : 200; $("p-min").max = t; $("p-max").max = t; }
+    function renderAjustes() {
+      const p = perfil();
+      $("p-fecha").value = p.fecha; $("p-meta").value = p.meta; $("p-tipo").value = p.objTipo; $("p-min").value = p.objMin; $("p-max").value = p.objMax; ajustarTope();
+      $("p-esp").innerHTML = ESPECIALIDADES.map(([k, l]) => '<option value="' + k + '"' + (k === p.esp ? " selected" : "") + ">" + esc(l) + "</option>").join("");
+    }
+    function guardarPerfil() {
+      const tipo = $("p-tipo").value === "pct" ? "pct" : "netas", tope = tipo === "netas" ? 200 : 100, min = Number($("p-min").value), max = Number($("p-max").value);
+      if (!(min >= 0 && min <= tope && max >= 0 && max <= tope)) { toast("El objetivo va de 0 a " + tope + "."); return; }
+      lsSet(KE("perfil"), { fecha: $("p-fecha").value, esp: $("p-esp").value, objTipo: tipo, objMin: Math.min(min, max), objMax: Math.max(min, max), meta: Number($("p-meta").value) || 40 });
+      updateHeader(); renderAjustes(); toast("Meta guardada.");
+    }
+
+    /* ---------- Respaldo cifrado (solo ra_v1_mir_*) ---------- */
+    const BK_AAD = "mir-assist-v1", BK_FORMAT = "ra-mir-backup-v1", BK_ITER = 600000;
+    function bkCollect(st) {
+      const out = {}; st = st || store;
+      for (let i = 0; i < st.length; i++) { const k = st.key(i); if (k && k.indexOf(MIR_CFG.prefix) === 0) out[k] = st.getItem(k); }
+      return out;
+    }
+    async function bkSeal(data, pass, iter) {
+      if (!RAC) throw new Error("Recarga con internet: no cargó el núcleo de cifrado.");
+      const r = await RAC.crypto.encryptJson(data, pass, { iter: iter || BK_ITER, aad: BK_AAD });
+      return { format: BK_FORMAT, app: "mir", version: MIR_CFG.version, createdAt: new Date().toISOString(), kdf: "PBKDF2-SHA256", cipher: "AES-GCM-256", iterations: r.iter, salt: r.salt, iv: r.iv, ct: r.ct };
+    }
+    async function bkOpen(env, pass) {
+      if (!RAC) throw new Error("Recarga con internet: no cargó el núcleo de cifrado.");
+      if (!env || env.format !== BK_FORMAT || !env.salt || !env.iv || !env.ct) throw new Error("Este archivo no es un respaldo de MIR Assist.");
+      const data = await RAC.crypto.decryptJson({ salt: env.salt, iv: env.iv, ct: env.ct }, pass, { iter: Math.min(Number(env.iterations) || BK_ITER, 2000000), aad: BK_AAD });
+      const limpio = {};
+      Object.keys(data || {}).forEach((k) => { if (k.indexOf(MIR_CFG.prefix) === 0 && typeof data[k] === "string") limpio[k] = data[k]; });
+      return limpio;
+    }
+    async function exportar() {
+      const pass = $("bk-pass").value;
+      if (pass.length < 8) { toast("La contraseña debe tener al menos 8 caracteres."); return; }
+      try {
+        if (S.sim) guardarSim();
+        const env = await bkSeal(bkCollect(), pass);
+        const blob = new Blob([JSON.stringify(env)], { type: "application/json" });
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "mir-assist-respaldo-" + hoy() + ".ramir";
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        toast("Respaldo exportado.");
+      } catch (e) { toast(e.message || "No se pudo exportar."); }
+    }
+    async function importar(file) {
+      const pass = $("bk-pass").value;
+      if (pass.length < 8) { toast("Escribe la contraseña del respaldo antes de importar."); return; }
+      try {
+        const env = JSON.parse(await file.text());
+        const data = await bkOpen(env, pass);
+        const n = Object.keys(data).length;
+        openSheet("Restaurar avance", '<p class="cfg-help">El respaldo trae ' + plural(n, "registro", "registros") + " de MIR Assist. Reemplazará tu avance actual de MIR Assist; las demás apps no se tocan.</p>", [
+          { label: "Restaurar", cls: "btn-primary", fn: () => {
+            const prev = bkCollect();
+            try { Object.keys(prev).forEach((k) => store.removeItem(k)); Object.keys(data).forEach((k) => store.setItem(k, data[k])); toast("Avance restaurado."); }
+            catch (_) { Object.keys(data).forEach((k) => { if (!(k in prev)) { try { store.removeItem(k); } catch (__) {} } }); Object.keys(prev).forEach((k) => { try { store.setItem(k, prev[k]); } catch (__) {} }); toast("No se pudo restaurar; tu avance quedó como estaba."); }
+            S.sim = null; S.run = null; boot(true);
+          } },
+          { label: "Cancelar", cls: "btn-secondary" }
+        ]);
+      } catch (e) { toast(/decrypt|operation|OperationError/i.test(String(e && (e.name + e.message))) ? "Contraseña incorrecta o archivo dañado." : (e.message || "No se pudo leer el respaldo.")); }
+    }
+    function borrarAvance() {
+      openSheet("Borrar mi avance", '<p class="cfg-help">Se borrarán tus respuestas, simulacros, tarjetas, perlas propias y meta de MIR Assist en este móvil. Las demás apps no se tocan. Si no tienes respaldo, <b>no se puede recuperar</b>.</p>', [
+        { label: "Borrar avance de MIR Assist", cls: "btn-danger", fn: () => { pararReloj(); Object.keys(bkCollect()).forEach((k) => store.removeItem(k)); S.run = null; S.sim = null; toast("Avance borrado."); boot(true); } },
+        { label: "Cancelar", cls: "btn-secondary" }
+      ]);
+    }
+
+    /* ================= Eventos ================= */
+    function bind() {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => go(b.dataset.tab)));
+      $("btn-theme").addEventListener("click", toggleTheme);
+      $("btn-cuenta").addEventListener("click", () => { S.dseg = "ajustes"; go("diag"); });
+      $("sheet-x").addEventListener("click", closeSheet);
+      $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
+      $("diag-seg").addEventListener("click", (e) => { const b = e.target.closest("[data-dseg]"); if (b) { S.dseg = b.dataset.dseg; renderDiag(); } });
+      document.addEventListener("click", (e) => {
+        const t = (sel) => e.target.closest(sel);
+        let el;
+        if ((el = t("[data-salir]"))) { salirSesion(); return; }
+        if ((el = t("#btn-estudiar"))) { estudiarAhora(); return; }
+        if ((el = t("[data-continuar]"))) { reanudarSesion(); return; }
+        if ((el = t("[data-pseg]"))) { go(el.dataset.pseg); return; }
+        if ((el = t("[data-errores]"))) { const R0 = S.run; if (R0) startEstudio((R0.err || []).map((k) => R0.items[k]).filter(Boolean), "Mis errores", R0.volver || "hoy"); return; }
+        if ((el = t("[data-go-ajustes]"))) { S.dseg = "ajustes"; go("diag"); return; }
+        if ((el = t("[data-reanudar]"))) { reanudar(); return; }
+        if ((el = t("[data-accion]"))) {
+          const a = el.dataset.accion, D = S.D;
+          if (a === "bloque") startEstudio(itemsDeCasos(barajar(D.casos)).slice(0, 10), "Bloque rápido", "hoy");
+          else if (a === "srs") { S.mazo = "todos"; go("perlas"); }
+          else if (a === "debil") {
+            const d = puntoDebil(agregar(D, resp())); if (!d) return;
+            const casos = D.casos.filter((c) => bucketDe(c) === d.bucket && (!d.subtema || c.subtema === d.subtema));
+            startEstudio(itemsDeCasos(barajar(casos)), "Punto débil: " + (d.subtema || BNOM[d.bucket]), "hoy");
+          }
+          return;
+        }
+        if ((el = t("[data-modo]"))) { configurarSim(el.dataset.modo); return; }
+        if ((el = t("[data-revisar]"))) { S.review = "incorrectas"; mostrarResultado(); return; }
+        if ((el = t("[data-volver-sim]"))) { go("sim"); return; }
+        if ((el = t("[data-review]"))) { S.review = el.dataset.review; document.querySelectorAll("[data-review]").forEach((b) => b.classList.toggle("on", b.dataset.review === S.review)); drawReview(lsGet(KE("sim_ultimo"), null)); return; }
+        if ((el = t("[data-ft]"))) { S.fT = el.dataset.ft; renderCasos(); return; }
+        if ((el = t("[data-fe]"))) { const k = el.dataset.fe; S.fE[k] = !S.fE[k]; renderCasos(); return; }
+        if ((el = t("[data-practicar]"))) { startEstudio(itemsDeCasos(filtrarCasos(S.D, Object.assign({ area: S.fT }, S.fE), resp())), "Casos filtrados", "casos"); return; }
+        if ((el = t(".topic[data-caso]"))) { const c = S.D.caso[el.dataset.caso]; if (c) startEstudio(itemsDeCasos([c]), c.subtema, "casos"); return; }
+        if ((el = t("[data-eop]"))) { estudioResponder(Number(el.dataset.eop)); return; }
+        if ((el = t("[data-esig]"))) { if (S.run) { S.run.i++; S.run.sel = null; drawEstudio(); window.scrollTo(0, 0); } return; }
+        if ((el = t("[data-fin]"))) { const v = (S.run && S.run.volver) || "hoy"; S.run = null; go(v); return; }
+        if ((el = t("[data-perla]"))) { toast(agregarPerla(S.D, el.dataset.perla) ? "Perla agregada a «Mis perlas»." : "Esa perla ya está en tu mazo."); updateHeader(); return; }
+        if ((el = t("[data-sop]"))) { if (S.sim) { S.sim.resp[S.sim.i] = Number(el.dataset.sop); guardarSim(); drawSim(); } return; }
+        if ((el = t("[data-sx]"))) { simAccion(el.dataset.sx); return; }
+        if ((el = t("[data-mazo]"))) { S.mazo = el.dataset.mazo; renderPerlas(); return; }
+        if ((el = t("[data-srs]"))) { startTarjetas(); return; }
+        if ((el = t("[data-ver]"))) { if (S.run && S.run.kind === "cards") { S.run.shown = true; S.run.anunciar = true; drawCard(); } return; }
+        if ((el = t("[data-q]"))) { if (S.run && S.run.kind === "cards") gradeCard(Number(el.dataset.q)); return; }
+        if ((el = t("[data-fin-cards]"))) { S.run = null; go("perlas"); return; }
+        if ((el = t("[data-borrar-perla]"))) {
+          const id = el.dataset.borrarPerla;
+          openSheet("Quitar perla", '<p class="cfg-help">Se quitará de «Mis perlas» junto con su calendario de repaso.</p>', [{ label: "Quitar", cls: "btn-danger", fn: () => { lsSet(KE("misperlas"), misPerlas().filter((p) => p.id !== id)); const s = srs(); delete s[id]; lsSet(KE("srs"), s); renderPerlas(); updateHeader(); toast("Perla quitada."); } }, { label: "Cancelar", cls: "btn-secondary" }]);
+          return;
+        }
+        if ((el = t("[data-mir-go]"))) {
+          const acc = el.dataset.mirGo;
+          if (acc === "sim") { go("sim"); }
+          else if (acc === "srs") { S.mazo = "todos"; go("perlas"); }
+          else if (acc === "casos") { go("casos"); }
+          else if (acc === "debil" && S.D) {
+            const d = puntoDebil(agregar(S.D, resp()));
+            if (d) { S.fT = d.bucket; go("casos"); } else go("casos");
+          } else go("hoy");
+          return;
+        }
+        if ((el = t("[data-tema]"))) { setTheme(el.dataset.tema === "dark"); return; }
+      });
+      $("btn-perfil").addEventListener("click", guardarPerfil);
+      $("p-tipo").addEventListener("change", ajustarTope);
+      $("btn-bk-export").addEventListener("click", exportar);
+      $("btn-bk-import").addEventListener("click", () => $("bk-file").click());
+      $("bk-file").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) importar(f); });
+      $("btn-reset").addEventListener("click", borrarAvance);
+      $("btn-run-selftest").addEventListener("click", runSelfTest);
+      document.addEventListener("visibilitychange", () => { if (document.hidden && S.sim) guardarSim(); S.last = Date.now(); });
+      window.addEventListener("pagehide", () => { if (S.sim) guardarSim(); });
+    }
+
+    /* ================= Autodiagnóstico ================= */
+    function memStore(init) {
+      const m = new Map(Object.entries(init || {}));
+      return { get length() { return m.size; }, key: (i) => Array.from(m.keys())[i] || null, getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear() };
+    }
+    function bancoPrueba(modulo, area, nCasos, asignatura) {
+      const op = (i) => ["Opción uno " + i, "Opción dos " + i, "Opción tres " + i, "Opción cuatro " + i];
+      return {
+        schema_version: "1.0", modulo, titulo: "Prueba", autor_responsable: "Autor", estado: "borrador", aprobado: null,
+        casos: Array.from({ length: nCasos }, (_, k) => {
+          const id = "mir_" + modulo + "_c" + String(k + 1).padStart(3, "0");
+          return { id, area, asignatura: asignatura || "cardiologia", subtema: "Subtema " + (k % 3), alto_rendimiento: k % 2 === 0, guia_ref: "Guía de prueba SEC 2024", etiquetas: k % 4 === 0 ? ["urgencias"] : [],
+            vineta: "Paciente ficticio de prueba con un cuadro clínico descrito de forma suficientemente larga para el esquema de validación.",
+            reactivos: [1, 2, 3].map((n) => ({ id: id + "_r" + n, enfoque: "diagnostico", pregunta: "¿Pregunta de prueba " + n + "?", opciones: op(n), correcta: n % 4, explicacion: "Explicación de prueba suficientemente larga.", descarte_distractores: ["Descarte uno", "Descarte dos", "Descarte tres"] })) };
+        })
+      };
+    }
+    async function runSelfTest() {
+      if (runSelfTest.busy) return null;
+      runSelfTest.busy = true; $("btn-run-selftest").disabled = true;
+      const out = [], realStore = window.localStorage, realRun = S.run, realSim = S.sim;
+      const antes = JSON.stringify(bkCollect(window.localStorage));
+      const t = async (name, fn) => { let pass = false, det = ""; try { pass = !!(await fn()); } catch (e) { det = e.message; } out.push({ name, pass, det }); };
+      store = memStore({});
+      try {
+        const DIA = "2026-12-05";
+        const bMed = bancoPrueba("med", "med", 20, "cardiologia"), bCx = bancoPrueba("cx", "cx", 12, "cirugia_general"), bPedi = bancoPrueba("pedi", "pedi", 12, "pediatria"), bGyo = bancoPrueba("gyo", "gyo", 12, "obstetricia"), bPsiq = bancoPrueba("psiq", "psiq", 5, "psiquiatria"), bPrev = bancoPrueba("prev", "prev", 12, "bioestadistica");
+        const perlasP = { schema_version: "1.0", titulo: "P", autor_responsable: "A", estado: "borrador", mazos: [{ id: "guias_es", nombre: "Guías" }, { id: "farmacos_cima", nombre: "Fármacos" }], perlas: Array.from({ length: 30 }, (_, i) => ({ id: "mir_p_guias_es_" + String(i + 1).padStart(3, "0"), mazo: i % 2 ? "guias_es" : "farmacos_cima", f: "Frente de prueba", r: "Reverso", ref: "Ref." })) };
+        const DT = indexar([bMed, bCx, bPedi, bGyo, bPsiq, bPrev], perlasP);
+        const clonar = (o) => JSON.parse(JSON.stringify(o));
+        const conDT = (fn) => { const D0 = S.D; S.D = DT; try { return fn(); } finally { if (S.D === DT) S.D = D0; } };
+        await t("01. Configuración: prefijo ra_v1_mir_, caché mir- y examen del 23 ene 2027", () => MIR_CFG.prefix === "ra_v1_mir_" && /^mir-v/.test(MIR_CFG.cacheName) && FECHA_MIR === "2027-01-23" && MIR_CFG.nuevasPorDia === 15);
+        await t("02. KE() escribe solo claves con prefijo propio", () => { lsSet(KE("x"), 1); return store.length === 1 && store.key(0) === "ra_v1_mir_x"; });
+        await t("03. K() de tema compartido es ra_v1_theme", () => K("theme") === "ra_v1_theme");
+        await t("04. addDays cruza mes y año", () => addDays("2026-12-30", 3) === "2027-01-02" && addDays("2026-02-28", 1) === "2026-03-01");
+        await t("05. Cuenta regresiva: diasEntre exacto (año bisiesto y días para el MIR)", () => diasEntre("2027-01-01", "2027-09-01") === 243 && diasEntre("2028-02-28", "2028-03-01") === 2 && diasEntre(DIA, DIA) === 0 && diasEntre("2026-12-06", FECHA_MIR) === 48);
+        await t("06. SM-2: primera «Bien» → 1 día", () => { const s = sm2(null, 4, DIA); return s.int === 1 && s.rep === 1 && s.due === "2026-12-06"; });
+        await t("07. SM-2: segunda «Bien» → 6 días", () => { const s = sm2(sm2(null, 4, DIA), 4, DIA); return s.int === 6 && s.due === "2026-12-11"; });
+        await t("08. SM-2: «Otra vez» reinicia y cuenta lapso", () => { const s = sm2(sm2(sm2(null, 4, DIA), 4, DIA), 1, DIA); return s.rep === 0 && s.int === 0 && s.lap === 1 && s.due === DIA; });
+        await t("09. SM-2: facilidad nunca baja de 1.3", () => { let s = null; for (let i = 0; i < 12; i++) s = sm2(s, 1, DIA); return s.ef === 1.3; });
+        await t("10. SM-2: «Fácil» sube la facilidad y «Difícil» la baja", () => { const b = sm2(sm2(null, 4, DIA), 4, DIA); return sm2(b, 5, DIA).ef > b.ef && sm2(b, 3, DIA).ef < b.ef && sm2(sm2(b, 5, DIA), 4, DIA).int > sm2(sm2(b, 3, DIA), 4, DIA).int && intervaloTxt(null, 1, DIA) === "hoy"; });
+        await t("11. Azar con semilla determinista (mulberry32)", () => { const a = mulberry32(42), b = mulberry32(42); return [a(), a(), a()].join() === [b(), b(), b()].join(); });
+        await t("12. barajar conserva todos los elementos", () => { const x = barajar([1, 2, 3, 4, 5, 6], mulberry32(7)); return x.length === 6 && x.slice().sort().join() === "1,2,3,4,5,6"; });
+        await t("13. Esquema: banco de prueba válido", () => SCH.validarBanco(bMed).length === 0);
+        await t("14. Esquema: exactamente 4 opciones (rechaza 3 y 5)", () => { const b = clonar(bMed); b.casos[0].reactivos[0].opciones.pop(); const c = clonar(bMed); c.casos[0].reactivos[0].opciones.push("Opción cinco"); c.casos[0].reactivos[0].descarte_distractores.push("Descarte cuatro"); return SCH.validarBanco(b).length > 0 && SCH.validarBanco(c).length > 0; });
+        await t("15. Esquema: rechaza descarte de distractores incompleto", () => { const b = clonar(bMed); b.casos[0].reactivos[0].descarte_distractores.pop(); return SCH.validarBanco(b).length > 0; });
+        await t("16. Esquema: rechaza área, asignatura y enfoque inválidos", () => { const b = clonar(bMed); b.casos[0].area = "orl"; const c = clonar(bMed); c.casos[0].reactivos[0].enfoque = "otro"; const d = clonar(bMed); d.casos[0].asignatura = "magia"; return SCH.validarBanco(b).length > 0 && SCH.validarBanco(c).length > 0 && SCH.validarBanco(d).length > 0; });
+        await t("17. Esquema: detecta DNI y NIE en la viñeta", () => { const b = clonar(bMed); b.casos[0].vineta += " DNI 12345678Z"; const c = clonar(bMed); c.casos[0].vineta += " NIE X1234567L"; return SCH.validarBanco(b).some((e) => /identificable/.test(e)) && SCH.validarBanco(c).some((e) => /identificable/.test(e)); });
+        await t("18. Esquema: rechaza imagen fuera de img/", () => { const b = clonar(bMed); b.casos[0].imagen = "https://ejemplo.com/x.png"; return SCH.validarBanco(b).length > 0; });
+        await t("19. Esquema: perlas válidas y mazo no declarado", () => { const p = clonar(perlasP); p.perlas[0].mazo = "otro"; return SCH.validarPerlas(perlasP).length === 0 && SCH.validarPerlas(p).length > 0; });
+        await t("20. Esquema: índice y ids repetidos entre bancos", () => SCH.validarIndice({ schema_version: "1.0", bancos: [{ archivo: "a.json", tipo: "casos" }] }).length === 0 && SCH.validarConjunto([bMed, clonar(bMed)]).length > 0);
+        await t("21. Bancos cargados: sin errores, con casos y perlas", () => S.D && S.D.errores.length === 0 && S.D.casos.length >= 1 && S.D.perlas.length >= 1);
+        await t("22. Bancos cargados: todas las preguntas tienen 4 opciones, 3 descartes y respuesta A–D", () => { const v = Object.values(S.D.rx); return v.length > 0 && v.every((x) => x.r.opciones.length === 4 && x.r.descarte_distractores.length === 3 && x.r.correcta >= 0 && x.r.correcta < 4); });
+        await t("23. Todos los archivos del índice se descargan y cumplen el esquema", async () => {
+          const ix = await getJSON("./data/manifest-index.json"); if (SCH.validarIndice(ix).length) return false;
+          const bancos = [];
+          for (const b of ix.bancos) { const j = await getJSON("./data/" + b.archivo); const e = b.tipo === "perlas" ? SCH.validarPerlas(j) : SCH.validarBanco(j); if (e.length) throw new Error(b.archivo + ": " + e[0]); if (b.tipo === "casos") bancos.push(j); }
+          return SCH.validarConjunto(bancos).length === 0;
+        });
+        const simP = { modo: "mini", items: DT.casos.slice(0, 4).reduce((a, c) => a.concat(c.reactivos.map((r) => ({ c: c.id, rid: r.id }))), []), resp: {}, flags: { 0: true, 5: true }, tpo: {} };
+        simP.items.forEach((it, k) => { if (k < 6) simP.resp[k] = DT.rx[it.rid].r.correcta; else if (k < 10) simP.resp[k] = (DT.rx[it.rid].r.correcta + 1) % 4; simP.tpo[k] = 30000; });
+        const resP = calificar(simP, DT);
+        await t("24. Puntuación MIR: acierto +3, error −1, en blanco 0; netas = aciertos − errores/3", () => resP.total === 12 && resP.correctas === 6 && resP.errores === 4 && resP.blanco === 2 && resP.puntos === 14 && resP.max === 36 && resP.netas === 4.67 && resP.score === 50 && SCH.puntuar(3, 3, 0).netas === 2 && SCH.puntuar(3, 3, 0).puntos === 6);
+        await t("25. Sin respuesta cuenta como en blanco (0 puntos), no como error", () => { const v = calificar({ modo: "mini", items: simP.items.slice(0, 3), resp: {}, flags: {}, tpo: {} }, DT); return resP.sinResp === 2 && resP.errores === 4 && resP.marcadas === 2 && v.puntos === 0 && v.errores === 0 && v.blanco === 3 && v.netas === 0; });
+        await t("26. Calificación: tiempo promedio por pregunta", () => resP.tPromSeg === 30);
+        await t("27. Curva de fatiga: aciertos por cuartil", () => resP.fatiga.join() === "100,100,0,0");
+        await t("28. Reserva: en el completo las preguntas 201–210 se califican aparte y no cuentan", () => {
+          const rid = bMed.casos[0].reactivos[0].id, c = DT.rx[rid].r.correcta, items = Array.from({ length: 210 }, () => ({ c: bMed.casos[0].id, rid })), resp = {};
+          for (let k = 0; k < 210; k++) resp[k] = k < 200 ? c : (c + 1) % 4;
+          const r = calificar({ modo: "completo", items, resp, flags: {}, tpo: {} }, DT), m = calificar({ modo: "mini", items, resp, flags: {}, tpo: {} }, DT);
+          return r.total === 200 && r.correctas === 200 && r.errores === 0 && r.puntos === 600 && r.max === 600 && r.netas === 200 && r.score === 100 && r.reserva.n === 10 && r.reserva.errores === 10 && r.reserva.puntos === -10 && m.total === 210 && m.reserva.n === 0 && RESERVA_DESDE === 200;
+        });
+        await t("29. Desglose por área y por asignatura", () => { const it = [{ c: bPrev.casos[0].id, rid: bPrev.casos[0].reactivos[0].id }, { c: bMed.casos[0].id, rid: bMed.casos[0].reactivos[0].id }]; const r = calificar({ modo: "mini", items: it, resp: { 0: DT.rx[it[0].rid].r.correcta, 1: (DT.rx[it[1].rid].r.correcta + 1) % 4 }, flags: {}, tpo: {} }, DT); return r.por.prev.n === 1 && r.por.prev.ok === 1 && r.por.med.n === 1 && r.por.med.err === 1 && r.asig.bioestadistica.ok === 1 && r.asig.cardiologia.err === 1 && BUCKETS.length === 6; });
+        await t("30. Armado de simulacro determinista con semilla", () => JSON.stringify(armarSimulacro(DT, "mini", 50, mulberry32(9))) === JSON.stringify(armarSimulacro(DT, "mini", 50, mulberry32(9))));
+        await t("31. Simulacro: respeta N y no repite preguntas", () => { const s = armarSimulacro(DT, "mini", 50, mulberry32(3)); return s.length === 50 && new Set(s.map((x) => x.rid)).size === 50; });
+        await t("32. Simulacro: reparto por área (Med 45 %, Cx 15 %, Pedi 10 %, GyO 10 %, Psiq 5 %, Prev 15 %)", () => { const s = armarSimulacro(DT, "medio", 100, mulberry32(5)), n = (a) => s.filter((x) => DT.rx[x.rid].c.area === a).length; return s.length === 100 && n("med") === 45 && n("cx") === 15 && n("pedi") === 10 && n("gyo") === 10 && n("psiq") === 5 && n("prev") === 15 && Math.abs(Object.keys(DIST).reduce((a, k) => a + DIST[k], 0) - 1) < 1e-9; });
+        await t("33. Simulacro: los casos con varias preguntas quedan juntos y en orden", () => { const s = armarSimulacro(DT, "mini", 30, mulberry32(11)); for (let k = 1; k < s.length; k++) { if (s[k].c === s[k - 1].c && DT.rx[s[k].rid].n !== DT.rx[s[k - 1].rid].n + 1) return false; } return true; });
+        await t("34. Especial «Preventiva y bioestadística» solo usa el área prev", () => { const s = armarSimulacro(DT, "prev", 50, mulberry32(2)); return s.length === 36 && s.every((x) => DT.rx[x.rid].c.area === "prev") && disponibles(DT, "prev") === 36; });
+        await t("35. Filtros: alto rendimiento, urgencias y área", () => filtrarCasos(DT, { urg: true }, {}).every((c) => c.etiquetas.indexOf("urgencias") >= 0) && filtrarCasos(DT, { urg: true }, {}).length === 19 && filtrarCasos(DT, { alto: true, area: "pedi" }, {}).length === 6 && filtrarCasos(DT, { area: "psiq" }, {}).length === 5);
+        await t("36. Filtros: «Solo mis errores» y «No resueltos»", () => { const c0 = bMed.casos[0]; const R = { [c0.reactivos[0].id]: { n: 1, ok: 0, uok: false } }; c0.reactivos.forEach((r) => { if (!R[r.id]) R[r.id] = { n: 1, ok: 1, uok: true }; }); return filtrarCasos(DT, { errores: true }, R).length === 1 && filtrarCasos(DT, { noResueltos: true }, R).length === DT.casos.length - 1; });
+        await t("37. Modo «Solo mis errores»: arma el simulacro solo con lo que fallaste", () => { const c0 = bMed.casos[1]; lsSet(KE("resp"), { [c0.reactivos[0].id]: { n: 1, ok: 0, uok: false }, [c0.reactivos[1].id]: { n: 1, ok: 1, uok: true }, [c0.reactivos[2].id]: { n: 2, ok: 0, uok: false } }); const s = armarSimulacro(DT, "errores", 50, mulberry32(1)); const r = disponibles(DT, "errores") === 2 && s.length === 2 && s.every((x) => x.c === c0.id) && s.map((x) => x.rid).sort().join() === [c0.reactivos[0].id, c0.reactivos[2].id].sort().join(); store.removeItem(KE("resp")); return r; });
+        await t("38. Registrar respuesta actualiza intentos y meta diaria", () => { const rid = bMed.casos[0].reactivos[0].id; registrar(rid, true, DIA); registrar(rid, false, DIA); const x = resp()[rid]; return x.n === 2 && x.ok === 1 && x.uok === false && diario()[DIA].r === 2; });
+        await t("39. Racha de días seguidos con corte", () => { const d = { "2026-12-05": { r: 3 }, "2026-12-04": { t: 2 }, "2026-12-03": { r: 1 }, "2026-12-01": { r: 9 } }; return racha(d, DIA) === 3 && racha({ "2026-12-04": { r: 1 } }, DIA) === 1 && racha({}, DIA) === 0; });
+        await t("40. Semáforo: rojo < 60, ámbar 60–74, verde ≥ 75", () => semaforo(59, 100) === "rojo" && semaforo(60, 100) === "ambar" && semaforo(74, 100) === "ambar" && semaforo(75, 100) === "verde" && semaforo(0, 0) === null);
+        await t("41. Punto débil: elige el subtema con menor acierto (≥ 3 intentos)", () => { const c = bPedi.casos; const R = {}; c[0].reactivos.forEach((r) => { R[r.id] = { n: 1, ok: 0 }; }); c[1].reactivos.forEach((r) => { R[r.id] = { n: 1, ok: 1 }; }); const d = puntoDebil(agregar(DT, R)); return d && d.bucket === "pedi" && d.subtema === c[0].subtema && d.p === 0 && agregar(DT, R).asignaturas[0].asignatura === "pediatria"; });
+        await t("42. Cola SRS: vencidas primero y tope de nuevas por día", () => { const st = { mir_p_guias_es_002: { due: "2026-12-01", ini: "2026-11-01" }, mir_p_guias_es_004: { due: "2026-12-04", ini: "2026-11-01" }, mir_p_guias_es_006: { due: "2026-12-20", ini: "2026-11-01" } }; const q = colaSRS(DT.perlas, st, "guias_es", DIA, 5); return q.length === 7 && q[0].id === "mir_p_guias_es_002" && q[1].id === "mir_p_guias_es_004" && q.every((p) => p.mazo === "guias_es"); });
+        await t("43. Cola SRS: descuenta las nuevas ya vistas hoy", () => { const st = { mir_p_guias_es_001: { due: "2026-12-06", ini: DIA }, mir_p_guias_es_003: { due: "2026-12-06", ini: DIA } }; return colaSRS(DT.perlas, st, "todos", DIA, 5).length === 3; });
+        await t("44. Mis perlas: agregar desde una pregunta sin duplicar", () => { const rid = bMed.casos[1].reactivos[0].id; return agregarPerla(DT, rid) === true && agregarPerla(DT, rid) === false && misPerlas().length === 1 && misPerlas()[0].mazo === "mias" && misPerlas()[0].ref === "Guía de prueba SEC 2024"; });
+        await t("45. Simulacro en pausa sobrevive a recarga (persistencia, con duda y en blanco)", () => { const s = nuevoSim("mini", armarSimulacro(DT, "mini", 50, mulberry32(4)), 64); s.resp[3] = 2; s.resp[4] = 1; dejarEnBlanco(s, 4); s.flags[7] = true; s.i = 9; S.sim = s; guardarSim(); const g = simGuardado(); S.sim = null; return g && g.i === 9 && g.resp[3] === 2 && g.resp[4] === undefined && g.flags[7] === true && g.durMs === 64 * 60000; });
+        await t("46. Reloj: tope de 2 s por tick, tiempo por pregunta y fin automático", () => { const s = nuevoSim("mini", [{ c: "x", rid: "y" }], 0.05); const f1 = avanzarTiempo(s, 60000); const f2 = avanzarTiempo(s, 1000); return s.usadoMs === 3000 && s.tpo[0] === 3000 && f1 === false && f2 === true; });
+        await t("47. Formato MIR: completo 210 preguntas y 270 min en un solo bloque; ritmo de ~77 s por pregunta", () => { const a = nuevoSim("completo", new Array(40).fill({ c: "x", rid: "y" }), 270); return MODOS.completo.n === 210 && MODOS.completo.min === 270 && MODOS.medio.n === 105 && MODOS.medio.min === 135 && MODOS.mini.n === 50 && MODOS.mini.min === 64 && a.durMs === 270 * 60000 && Math.abs(MIR_CFG.segPorReactivo - 77.142857) < 0.001 && LETRAS.length === 4; });
+        await t("48. Perfil: normaliza valores inválidos y usa la fecha del MIR por defecto", () => { lsSet(KE("perfil"), { fecha: "mañana", esp: "zzz", objTipo: "x", objMin: 300, objMax: 50, meta: -3 }); const p = perfil(); lsSet(KE("perfil"), { objTipo: "pct", objMin: 90, objMax: 50 }); const q = perfil(); store.removeItem(KE("perfil")); return p.fecha === FECHA_MIR && p.esp === "im" && p.objTipo === "netas" && p.objMin === 50 && p.objMax === 100 && p.meta === 40 && q.objTipo === "pct" && q.objMin === 50 && q.objMax === 90 && ESPECIALIDADES.length === 24; });
+        await t("49. Meta en netas: proyección a 200 y comparación con el objetivo", () => proyectarNetas(25, 50) === 100 && proyectarNetas(0, 0) === 0 && valorMeta({ netas: 25, total: 50, score: 70 }, { objTipo: "netas" }) === 100 && valorMeta({ netas: 25, total: 50, score: 70 }, { objTipo: "pct" }) === 70);
+        await t("50. Respaldo: solo junta claves ra_v1_mir_* y 600,000 iteraciones por defecto", () => { const m = memStore({ ra_v1_mir_a: "1", ra_v1_enarm_b: "x", ra_v1_usmle_c: "y", ra_v1_apikey: "s", ra_v1_proxy_token: "t", ra_v1_study_x: "2", tyo_x: "3" }); return Object.keys(bkCollect(m)).join() === "ra_v1_mir_a" && BK_ITER === 600000 && (!RAC || RAC.crypto.ITER === 600000); });
+        await t("51. Respaldo: cifrar y descifrar ida y vuelta (AES-GCM 256, formato ra-mir-backup-v1)", async () => { const env = await bkSeal({ ra_v1_mir_a: "1" }, "clave-prueba-1", 1000); const r = await bkOpen(env, "clave-prueba-1"); return env.format === "ra-mir-backup-v1" && env.format === BK_FORMAT && BK_AAD === "mir-assist-v1" && !JSON.stringify(env).includes("ra_v1_mir_a") && r.ra_v1_mir_a === "1"; });
+        await t("52. Respaldo: contraseña incorrecta falla y se descartan claves ajenas", async () => { const env = await bkSeal({ ra_v1_mir_a: "1", ra_v1_apikey: "s", ra_v1_mg_x: "2" }, "clave-prueba-1", 1000); let fallo = false; try { await bkOpen(env, "otra-clave-22"); } catch (_) { fallo = true; } const r = await bkOpen(env, "clave-prueba-1"); return fallo && Object.keys(r).join() === "ra_v1_mir_a"; });
+        await t("53. Análisis «¿Te convino arriesgar?»: netas y puntos de las dudas respondidas", () => conDT(() => {
+          const c0 = bMed.casos[0], c1 = bMed.casos[1], items = c0.reactivos.concat(c1.reactivos).map((r) => ({ c: r.id.replace(/_r\d$/, ""), rid: r.id })), ok = (k) => DT.rx[items[k].rid].r.correcta;
+          const sim = { modo: "mini", items, resp: { 0: ok(0), 1: ok(1), 2: (ok(2) + 1) % 4, 4: ok(4) }, flags: { 0: true, 1: true, 2: true, 3: true }, tpo: {} };
+          const a = analisisRiesgo(sim, DT), neg = analisisRiesgo({ modo: "mini", items, resp: { 2: (ok(2) + 1) % 4 }, flags: { 2: true }, tpo: {} }, DT), vacio = analisisRiesgo({ modo: "mini", items, resp: {}, flags: { 0: true }, tpo: {} }, DT);
+          return a.n === 3 && a.aciertos === 2 && a.errores === 1 && a.puntos === 5 && a.netas === 1.67 && calificar(sim, DT).riesgo.puntos === 5 && /^Arriesgar te convino/.test(riesgoTxt(a)) && neg.puntos === -1 && /^Arriesgar no te convino/.test(riesgoTxt(neg)) && vacio.n === 0 && /Sin dudas/.test(riesgoTxt(vacio));
+        }));
+        await t("54. «Dejar en blanco» borra la respuesta marcada y esa pregunta cuenta en blanco", () => conDT(() => {
+          const c0 = bMed.casos[0], items = c0.reactivos.map((r) => ({ c: c0.id, rid: r.id })), sim = nuevoSim("mini", items, 10);
+          sim.resp[0] = 1; sim.resp[1] = DT.rx[items[1].rid].r.correcta;
+          const antes = dejarEnBlanco(sim, 0), otra = dejarEnBlanco(sim, 0), res = calificar(sim, DT);
+          sim.resp[0] = 2; sim.i = 0; S.sim = sim; drawSim();
+          const btn = $("run-body").querySelector('[data-sx="blanco"]'), habil = !!btn && !btn.disabled && !!$("run-body").querySelector('[data-sx="flag"]');
+          simAccion("blanco");
+          const b2 = $("run-body").querySelector('[data-sx="blanco"]'), ok2 = sim.resp[0] === undefined && !!b2 && b2.disabled;
+          S.sim = null; $("run-body").innerHTML = "";
+          return antes === true && otra === false && res.blanco === 2 && res.correctas === 1 && res.errores === 0 && habil && ok2;
+        }));
+        await t("55. ra-ds-1.0.css enlazado y sin dependencias externas", () => !!document.querySelector('link[rel="stylesheet"][href$="core/ra-ds-1.0.css"]') && Array.from(document.querySelectorAll("script[src], link[href]")).every((el) => !/^https?:/i.test(el.getAttribute("src") || el.getAttribute("href") || "")));
+        await t("56. Ninguna clave fuera de ra_v1_mir_*: ni en la memoria de prueba ni en el código", () => {
+          const claves = Array.from({ length: store.length }, (_, i) => store.key(i));
+          const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), re = new RegExp("ls" + "Set\\(", "g"); let m, malas = 0;
+          while ((m = re.exec(src))) { if (src.slice(m.index - 9, m.index) === "function ") continue; if (src.slice(m.index + 6, m.index + 9) !== "KE(") malas++; }
+          return claves.length >= 4 && claves.every((k) => k.indexOf("ra_v1_mir_") === 0) && malas === 0;
+        });
+        await t("57. Pestaña y panel Plan montados en MIR Assist", () => !!$("tab-plan") && !!document.querySelector('.nav-btn[data-tab="plan"]'));
+        await t("58. generarPlanMir arma 14 días, prioriza punto débil y respeta guardia", () => {
+          store.setItem(K("rol"), JSON.stringify({ cada: 4, inicio: DIA, nombre: "ABCD" }));
+          const c = bPedi.casos; const R = {}; c[0].reactivos.forEach((r) => { R[r.id] = { n: 1, ok: 0 }; }); lsSet(KE("resp"), R);
+          const p = generarPlanMir(DT, { minutos: 60, hora: "20:00", remindMin: 15, simDia: 6, respetarRol: true }, DIA);
+          return p.length === 14 && p[0].guardia === "guardia" && p[0].dur === 15 && p.some((x) => x.accion === "debil" && x.bucket === "pedi");
+        });
+        await t("59. syncMirARitmo escribe bloques en ra_v1_ritmo_acts sin duplicar", () => {
+          const r1 = syncMirARitmo(generarPlanMir(DT, planCfg(), DIA));
+          const r2 = syncMirARitmo(generarPlanMir(DT, planCfg(), DIA));
+          const acts = window.RARitmo ? window.RARitmo.getActs(store) : [];
+          return !window.RARitmo || (r1.ok && r2.ok && acts.length === 14 && acts.every((a) => String(a.sourceKey || "").indexOf("plan:mir:") === 0));
+        });
+        await t("60. Exportación .ics de MIR genera VCALENDAR y VALARM", () => {
+          if (!window.RARitmo) return true;
+          const ics = window.RARitmo.buildICS(generarPlanMir(DT, planCfg(), DIA).slice(0, 3), "MIR Plan");
+          return /BEGIN:VCALENDAR/.test(ics) && /VALARM/.test(ics) && /END:VCALENDAR/.test(ics);
+        });
+        await t("61. renderPlan dibuja 14 días en #plan-body", () => { renderPlan(); return document.querySelectorAll("#plan-body .plan-day").length === 14; });
+        await t("62. Resiste arranque sin window.RARitmo (/core/** bloqueado)", () => {
+          const prev = window.RARitmo; window.RARitmo = undefined;
+          let ok = false; try { ok = generarPlanMir(DT, planCfg(), DIA).length === 14; } finally { window.RARitmo = prev; }
+          return ok;
+        });
+        await t("63. Cinco pestañas; «Practicar» agrupa Casos y Perlas; «Progreso» reemplaza a Diagnóstico", () => {
+          const n = document.querySelectorAll(".bottom-nav .nav-btn").length, segs = document.querySelectorAll("#tab-casos [data-pseg], #tab-perlas [data-pseg]").length;
+          return n === 5 && segs === 4 && navDe("perlas") === "casos" && navDe("sim") === "sim" && /Progreso/.test($("tab-diag").textContent) && !!document.querySelector('.nav-btn[data-tab="casos"] #nav-due');
+        });
+        await t("64. Diagnóstico: mapa de calor por área y «Por asignatura»", () => conDT(() => {
+          const c = bCx.casos[0], R = {}; c.reactivos.forEach((r) => { R[r.id] = { n: 2, ok: 1 }; }); lsSet(KE("resp"), R);
+          const prevDseg = S.dseg; S.dseg = "brecha"; renderDiag(); S.dseg = prevDseg;
+          const tx = $("diag-brecha").textContent; store.removeItem(KE("resp"));
+          return /Por asignatura/.test(tx) && /Por área/.test(tx) && /Cirugía general/.test(tx);
+        }));
+        await t("65. RA_FLOW 1.0: aviso hablado, barra de avance accesible y movimiento reducido", () => {
+          RAFlow.say("prueba"); const sr = document.getElementById("ra-sr"), top = RAFlow.top({ i: 1, n: 4, left: "a", right: "b" });
+          const rm = Array.from(document.styleSheets).some((ss) => { try { return Array.from(ss.cssRules).some((r) => /reduced-motion/.test(r.conditionText || r.cssText || "")); } catch (_) { return false; } });
+          return RAFlow.version === "1.0" && sr && sr.getAttribute("aria-live") === "assertive" && /data-ra-run/.test(top) && /aria-valuenow="1"/.test(top) && /width:25%/.test(top) && rm;
+        });
+        await t("66. Sesión a medias: se guarda en ra_v1_mir_sesion y se retoma", () => conDT(() => {
+          const items = itemsDeCasos(S.D.casos.slice(0, 6)).slice(0, 3);
+          S.run = { kind: "estudio", items, i: 1, sel: 0, ok: 1, titulo: "Prueba", volver: "casos", err: [] };
+          guardarSesion(); const s = leerSesion();
+          const ok = !!store.getItem("ra_v1_mir_sesion") && s && s.i === 2 && s.items.length === 3 && s.items[2].rid === items[2].rid && s.volver === "casos" && / 3 de 3$/.test(sesionTxt(s).s);
+          S.run.i = 2; S.run.sel = 1; guardarSesion(); return ok && leerSesion() === null;
+        }));
+        await t("67. Perla: tocar voltea y deslizar a la derecha califica «La sabía» (SM-2 = 4)", () => conDT(() => {
+          const prevTab = S.tab, prevAct = (document.querySelector(".tab-panel.active") || {}).id, act = (id) => document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === id));
+          try {
+            lsSet(KE("srs"), {}); const cola = todasPerlas(S.D).slice(0, 2);
+            S.sim = null; S.run = { kind: "cards", items: cola.slice(), i: 0, shown: false, hechas: 0, otra: new Set() }; S.tab = "run"; act("tab-run"); drawCard();
+            const g1 = RAFlow.gesto(0, 0), volteada = S.run.shown === true && !!$("run-body").querySelector(".flash-r");
+            const g2 = RAFlow.gesto(130, 5), st = srs()[cola[0].id];
+            return g1 === "voltear" && volteada && g2 === "derecha" && st && st.rep === 1 && S.run.i === 1;
+          } finally { act(prevAct); S.tab = prevTab; $("run-body").innerHTML = ""; S.run = null; }
+        }));
+        await t("68. Teclado: «1» responde la opción A y Enter pasa a la siguiente", () => conDT(() => {
+          const prevTab = S.tab, prevAct = (document.querySelector(".tab-panel.active") || {}).id, act = (id) => document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === id));
+          const ev = (key) => ({ key, target: document.body, defaultPrevented: false, preventDefault() {} });
+          const sh = $("sheet"), shOpen = sh.classList.contains("open"); sh.classList.remove("open");
+          try {
+            startEstudio(itemsDeCasos(S.D.casos.slice(0, 4)).slice(0, 2), "Prueba", "hoy");
+            const k1 = RAFlow.key(ev("1")), resp1 = S.run.sel === 0 && !!$("run-body").querySelector(".ra-fb") && /Correcto|Incorrecto/.test(RAFlow.last);
+            const k2 = RAFlow.key(ev("Enter"));
+            return k1 && resp1 && k2 && S.run.i === 1 && S.run.sel === null;
+          } finally { if (shOpen) sh.classList.add("open"); act(prevAct); S.tab = prevTab; $("run-body").innerHTML = ""; S.run = null; }
+        }));
+        await t("69. «Estudiar ahora» en Hoy: un toque al bloque o a las perlas vencidas", () => conDT(() => {
+          renderHoy(); const b = $("btn-estudiar");
+          return !!b && /Estudiar ahora/.test(b.textContent) && /10 preguntas/.test(b.textContent) && typeof estudiarAhora === "function" && /días? para el MIR|día por día/.test($("hoy-hero").textContent);
+        }));
+        await t("70. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+          const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
+          const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
+          return !nat.test(src) && Number(b) === MIR_CFG.tests && Number(h) === MIR_CFG.tests && out.length + 1 === MIR_CFG.tests;
+        });
+      } finally {
+        store = realStore; S.run = realRun; S.sim = realSim;
+        runSelfTest.busy = false; $("btn-run-selftest").disabled = false;
+      }
+      const despues = JSON.stringify(bkCollect(window.localStorage));
+      out.push({ name: "Integridad: el avance real no cambió", pass: antes === despues, det: "" });
+      const total = out.length - 1, integro = out[out.length - 1].pass, okReal = out.slice(0, total).filter((x) => x.pass).length;
+      const sum = $("selftest-summary");
+      sum.classList.remove("hidden", "ok", "danger");
+      sum.classList.add(okReal === total && integro ? "ok" : "danger");
+      sum.textContent = (okReal === total && integro ? "✅ " : "❌ ") + okReal + "/" + total + " pruebas" + (integro ? "" : " · el avance real cambió");
+      $("selftest-output").innerHTML = out.map((x) => '<div class="test-row' + (x.pass ? "" : " fail") + '">' + (x.pass ? "✓ " : "✗ ") + esc(x.name) + (x.det ? " · " + esc(x.det) : "") + "</div>").join("");
+      return out;
+    }
+    window.MIR_SELF_TEST_RUN = runSelfTest;
+
+    /* ================= Arranque ================= */
+    async function boot(recarga) {
+      try {
+        S.D = await cargar();
+        updateHeader();
+        if (recarga) go("hoy"); else renderHoy();
+      } catch (e) {
+        $("hoy-body").innerHTML = '<div class="alert danger"><b>No se pudieron cargar los bancos.</b> Abre la app una vez con internet para guardarla en el móvil. <span class="ref-text">' + esc(e.message) + "</span></div>";
+      }
+    }
+    applyTheme(document.documentElement.dataset.initTheme !== "light");
+    $("header-greeting").textContent = saludo();
+    bind();
+    boot(false);
+    if (getRAR()) getRAR().startReminderLoop({ baseHref: "../ritmo/" });
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("./sw.js").then((reg) => {
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing; if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              openSheet("Nueva versión disponible", '<p class="cfg-help">Hay contenido o mejoras nuevas de MIR Assist. Tu avance se conserva.</p>', [
+                { label: "Actualizar ahora", cls: "btn-primary", fn: () => { if (S.sim) guardarSim(); nw.postMessage("SKIP_WAITING"); setTimeout(() => location.reload(), 300); } },
+                { label: "Más tarde", cls: "btn-secondary" }
+              ]);
+            }
+          });
+        });
+      }).catch(() => {});
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+{
+ "schema_version": "1.0",
+ "modulo": "med",
+ "titulo": "MIR · Medicina (cardiología, neumología, digestivo, nefrología, endocrino, infecciosas, hematología, neurología, reumatología)",
+ "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
+ "estado": "borrador",
+ "aprobado": null,
+ "casos": [
+  {
+   "id": "mir_med_c001",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "SCACEST: estrategia de reperfusión",
+   "alto_rendimiento": true,
+   "guia_ref": "ESC 2023 Guidelines for the management of acute coronary syndromes",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Varón de 58 años, fumador e hipertenso, que acude a urgencias de un hospital comarcal sin sala de hemodinámica por dolor torácico opresivo de 90 minutos de evolución. El ECG muestra elevación del ST de 3 mm en II, III y aVF. Está hemodinámicamente estable. El traslado al hospital de referencia con angioplastia disponible 24 horas se estima en 45 minutos.",
+   "reactivos": [
+    {
+     "id": "mir_med_c001_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Cuál es la estrategia de reperfusión más adecuada?",
+     "opciones": [
+      "Traslado inmediato para angioplastia primaria",
+      "Fibrinólisis en el hospital comarcal y alta si se resuelve el dolor",
+      "Esperar a la troponina para confirmar el infarto antes de decidir",
+      "Ingreso en planta con doble antiagregación y coronariografía programada en 72 horas"
+     ],
+     "correcta": 0,
+     "explicacion": "En el SCACEST de < 12 h la angioplastia primaria es la estrategia de elección si puede realizarse en ≤ 120 min desde el diagnóstico electrocardiográfico; si no, fibrinólisis en ≤ 10 min y traslado (ESC 2023).",
+     "descarte_distractores": [
+      "La fibrinólisis solo se prefiere si la angioplastia no puede hacerse en ≤ 120 min desde el diagnóstico; aquí sí es posible.",
+      "En el SCACEST el diagnóstico es electrocardiográfico; esperar a la troponina retrasa la reperfusión.",
+      "La coronariografía diferida no es reperfusión; el SCACEST de < 12 h requiere reperfusión inmediata."
+     ]
+    },
+    {
+     "id": "mir_med_c001_r2",
+     "enfoque": "tratamiento",
+     "pregunta": "Tras la angioplastia con implante de stent farmacoactivo, sin alto riesgo hemorrágico, ¿qué tratamiento antiagregante corresponde por defecto?",
+     "opciones": [
+      "AAS en monoterapia indefinida desde el alta",
+      "AAS más prasugrel o ticagrelor durante 12 meses",
+      "Clopidogrel más anticoagulante oral durante 1 mes",
+      "AAS más clopidogrel durante 1 mes y después suspender ambos"
+     ],
+     "correcta": 1,
+     "explicacion": "La ESC 2023 recomienda doble antiagregación con AAS y un inhibidor potente del P2Y12 (prasugrel o ticagrelor) durante 12 meses por defecto, salvo alto riesgo hemorrágico; el AAS se mantiene de forma indefinida.",
+     "descarte_distractores": [
+      "Tras un SCA con stent se indica doble antiagregación; la monoterapia desde el alta es insuficiente.",
+      "La anticoagulación solo se añade si hay otra indicación (p. ej., fibrilación auricular).",
+      "El AAS se mantiene de por vida y la doble antiagregación estándar dura 12 meses."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c002",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Fibrilación auricular: anticoagulación",
+   "alto_rendimiento": true,
+   "guia_ref": "ESC 2024 Guidelines for the management of atrial fibrillation (CHA2DS2-VA)",
+   "vineta": "Varón de 72 años con hipertensión arterial bien controlada que consulta en atención primaria por palpitaciones. El ECG confirma fibrilación auricular. No tiene antecedentes hemorrágicos y su filtrado glomerular estimado es de 68 mL/min/1,73 m². No tiene valvulopatía mitral reumática ni prótesis mecánica.",
+   "reactivos": [
+    {
+     "id": "mir_med_c002_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "Respecto a la prevención de ictus, ¿qué es lo más adecuado?",
+     "opciones": [
+      "Antiagregar con AAS 100 mg al día",
+      "No anticoagular hasta que tenga un segundo factor de riesgo",
+      "Anticoagular con un anticoagulante oral de acción directa",
+      "Anticoagular con acenocumarol como primera opción"
+     ],
+     "correcta": 2,
+     "explicacion": "La ESC 2024 usa la escala CHA2DS2-VA (sin el sexo). Edad 65–74 (1) + HTA (1) = 2: se recomienda anticoagulación oral, preferiblemente con ACOD frente a antivitamina K.",
+     "descarte_distractores": [
+      "El AAS no previene el ictus de forma eficaz en la FA y no sustituye a la anticoagulación.",
+      "Con CHA2DS2-VA ≥ 2 (edad ≥ 65 y HTA = 2) la anticoagulación está indicada.",
+      "Los ACOD se prefieren a los antagonistas de la vitamina K salvo prótesis mecánica o estenosis mitral moderada-grave."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c003",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "EPOC: escalada con eosinófilos",
+   "alto_rendimiento": true,
+   "guia_ref": "GOLD 2026 Report; GesEPOC 2025",
+   "vineta": "Mujer de 67 años con EPOC (FEV1 posbroncodilatador 45 %) en tratamiento con LAMA más LABA y buena técnica inhalatoria. En el último año ha tenido dos agudizaciones moderadas que precisaron corticoide oral. En la analítica, los eosinófilos en sangre son 350 células/µL.",
+   "reactivos": [
+    {
+     "id": "mir_med_c003_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es el siguiente paso terapéutico más adecuado?",
+     "opciones": [
+      "Retirar el LAMA y dejar LABA más corticoide inhalado",
+      "Añadir azitromicina como primera opción",
+      "Pautar corticoide oral de mantenimiento a dosis bajas",
+      "Añadir un corticoide inhalado (triple terapia)"
+     ],
+     "correcta": 3,
+     "explicacion": "En pacientes con agudizaciones a pesar de LAMA+LABA, GOLD 2026 recomienda escalar a LABA+LAMA+CI si los eosinófilos son ≥ 100/µL (beneficio mayor con ≥ 300/µL); GesEPOC 2025 la indica en el agudizador eosinofílico.",
+     "descarte_distractores": [
+      "Se pierde broncodilatación; con agudizaciones a pesar de doble broncodilatación se escala a triple terapia.",
+      "Con eosinófilos ≥ 300/µL la primera opción es el corticoide inhalado; la azitromicina se reserva para eosinófilos < 100 o si persisten las agudizaciones.",
+      "El corticoide sistémico de mantenimiento no está indicado en la EPOC por sus efectos adversos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c004",
+   "area": "med",
+   "asignatura": "digestivo",
+   "subtema": "Hemorragia por varices esofágicas",
+   "alto_rendimiento": true,
+   "guia_ref": "Baveno VII Consensus (2022)",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Varón de 61 años con cirrosis enólica conocida que acude a urgencias por hematemesis de sangre roja. PA 95/60 mmHg, FC 112 lpm. Se canalizan dos vías periféricas y se inicia reposición de volumen. La hemoglobina es de 7,4 g/dL.",
+   "reactivos": [
+    {
+     "id": "mir_med_c004_r1",
+     "enfoque": "manejo",
+     "pregunta": "Además de la reposición prudente, ¿qué medida debe iniciarse antes de la endoscopia?",
+     "opciones": [
+      "Fármaco vasoactivo (somatostatina o terlipresina) y profilaxis antibiótica con ceftriaxona",
+      "Omeprazol IV en bolo y endoscopia en 48 horas",
+      "Transfundir hasta alcanzar una hemoglobina de 12 g/dL",
+      "Propranolol IV para reducir la presión portal"
+     ],
+     "correcta": 0,
+     "explicacion": "Ante sospecha de hemorragia varicosa se inicia un fármaco vasoactivo lo antes posible, profilaxis antibiótica (ceftriaxona 1 g/24 h) y endoscopia con ligadura en ≤ 12 h; la transfusión es restrictiva (Baveno VII).",
+     "descarte_distractores": [
+      "El IBP no trata la hemorragia varicosa y la endoscopia debe hacerse en las primeras 12 horas.",
+      "La transfusión es restrictiva (umbral 7 g/dL, objetivo 7–8): la sobretransfusión aumenta la presión portal y el resangrado.",
+      "Los betabloqueantes no selectivos se usan en profilaxis, no en la hemorragia aguda con hipotensión."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c005",
+   "area": "med",
+   "asignatura": "nefrologia",
+   "subtema": "Hiperpotasemia grave",
+   "alto_rendimiento": true,
+   "guia_ref": "UK Kidney Association: Treatment of Acute Hyperkalaemia in Adults (actualización 2026); ERC Guidelines 2025 (circunstancias especiales)",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Mujer de 74 años con enfermedad renal crónica estadio 4 en tratamiento con enalapril y espironolactona que acude por debilidad. La analítica muestra K 7,2 mmol/L. En el ECG se observan ondas T picudas y ensanchamiento del QRS.",
+   "reactivos": [
+    {
+     "id": "mir_med_c005_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Cuál es la primera medida terapéutica?",
+     "opciones": [
+      "Resinas o quelantes de potasio (patirómero, ciclosilicato de sodio y zirconio) por vía oral",
+      "Gluconato cálcico intravenoso",
+      "Furosemida intravenosa",
+      "Bicarbonato sódico como único tratamiento"
+     ],
+     "correcta": 1,
+     "explicacion": "Con cambios electrocardiográficos, lo primero es estabilizar la membrana miocárdica con calcio IV (gluconato cálcico al 10 %, 30 mL en 10 min, o cloruro cálcico al 10 %, 10 mL; repetible según ECG); después, redistribuir (insulina con glucosa, salbutamol) y eliminar potasio.",
+     "descarte_distractores": [
+      "Eliminan potasio en horas; no protegen el miocardio ante cambios en el ECG.",
+      "La eliminación renal es lenta y poco fiable en ERC avanzada; no es la primera medida.",
+      "El bicarbonato solo tiene papel con acidosis metabólica y no estabiliza la membrana."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c006",
+   "area": "med",
+   "asignatura": "endocrinologia",
+   "subtema": "Cetoacidosis diabética con potasio bajo",
+   "alto_rendimiento": true,
+   "guia_ref": "Consenso ADA/EASD/JBDS/AACE/DTS: Hyperglycemic crises in adults with diabetes (2024)",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Mujer de 22 años con diabetes tipo 1 que acude por vómitos y dolor abdominal. Glucemia 480 mg/dL, pH 7,10, bicarbonato 9 mmol/L, cetonemia 5,2 mmol/L y potasio 3,0 mmol/L. Se ha iniciado suero salino fisiológico.",
+   "reactivos": [
+    {
+     "id": "mir_med_c006_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué debe hacerse a continuación?",
+     "opciones": [
+      "Iniciar insulina IV en perfusión de inmediato",
+      "Administrar bicarbonato para corregir el pH",
+      "Reponer potasio y no iniciar la insulina hasta que el potasio supere 3,5 mmol/L",
+      "Cambiar a suero glucosado al 5 %"
+     ],
+     "correcta": 2,
+     "explicacion": "En la CAD, con potasio < 3,5 mmol/L se repone potasio antes de iniciar la insulina (consenso 2024, que subió el umbral de 3,3 a 3,5).",
+     "descarte_distractores": [
+      "La insulina introduce potasio en la célula y puede causar hipopotasemia grave y arritmias.",
+      "El bicarbonato solo se considera con pH < 7,0 y empeora la hipopotasemia.",
+      "El suero glucosado se añade cuando la glucemia baja a ~250 mg/dL, no al inicio."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c007",
+   "area": "med",
+   "asignatura": "infecciosas",
+   "subtema": "Meningitis bacteriana en mayores de 50 años",
+   "alto_rendimiento": true,
+   "guia_ref": "ESCMID Guideline: diagnosis and treatment of acute bacterial meningitis (2016)",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Varón de 68 años, diabético, traído a urgencias por fiebre de 39,5 °C, cefalea intensa, rigidez de nuca y somnolencia de 12 horas de evolución. No tiene focalidad neurológica ni papiledema. Se extraen hemocultivos.",
+   "reactivos": [
+    {
+     "id": "mir_med_c007_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es el tratamiento empírico más adecuado?",
+     "opciones": [
+      "Ceftriaxona en monoterapia",
+      "Aciclovir en monoterapia",
+      "Esperar al resultado de la punción lumbar para iniciar antibióticos",
+      "Dexametasona más cefotaxima o ceftriaxona, vancomicina y ampicilina"
+     ],
+     "correcta": 3,
+     "explicacion": "En adultos > 50 años o inmunodeprimidos se añade ampicilina para cubrir Listeria. La dexametasona se administra antes o con la primera dosis del antibiótico (ESCMID 2016).",
+     "descarte_distractores": [
+      "A los 68 años debe cubrirse Listeria (ampicilina) y neumococo resistente (vancomicina, según resistencias locales).",
+      "Se añade si se sospecha encefalitis herpética, pero no cubre la meningitis bacteriana.",
+      "El tratamiento no debe retrasarse; si la punción se demora, se inicia antes tras los hemocultivos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c008",
+   "area": "med",
+   "asignatura": "hematologia",
+   "subtema": "Púrpura trombótica trombocitopénica",
+   "alto_rendimiento": true,
+   "guia_ref": "ISTH Guidelines for the treatment of thrombotic thrombocytopenic purpura (2020) y focused update 2025",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Mujer de 34 años con astenia, petequias y confusión fluctuante. Analítica: hemoglobina 8,1 g/dL con esquistocitos en el frotis, plaquetas 18 000/µL, LDH elevada, haptoglobina indetectable y creatinina 1,3 mg/dL. Coagulación normal.",
+   "reactivos": [
+    {
+     "id": "mir_med_c008_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es el tratamiento de elección inmediato?",
+     "opciones": [
+      "Recambio plasmático urgente con corticoides",
+      "Transfusión de plaquetas",
+      "Heparina de bajo peso molecular a dosis plenas",
+      "Esperar al resultado de ADAMTS13 antes de tratar"
+     ],
+     "correcta": 0,
+     "explicacion": "La PTT es una urgencia: se inicia recambio plasmático y corticoides ante la sospecha (anemia hemolítica microangiopática + trombopenia), sin esperar a ADAMTS13; la ISTH 2020 sugiere además caplacizumab en la PTT inmune.",
+     "descarte_distractores": [
+      "En la PTT la transfusión de plaquetas puede empeorar la trombosis; solo con sangrado grave.",
+      "No es una trombosis por coagulación y la heparina no trata la PTT.",
+      "Ante sospecha clínica se inicia el recambio plasmático sin esperar el resultado."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c009",
+   "area": "med",
+   "asignatura": "neurologia",
+   "subtema": "Ictus isquémico: presión arterial y trombólisis",
+   "alto_rendimiento": true,
+   "guia_ref": "ESO Guidelines on intravenous thrombolysis for acute ischaemic stroke (2021); AHA/ASA 2026",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Mujer de 70 años con hemiparesia derecha y afasia de inicio hace 2 horas (NIHSS 12). La TC craneal no muestra hemorragia. Su presión arterial es de 200/110 mmHg y la glucemia, 130 mg/dL.",
+   "reactivos": [
+    {
+     "id": "mir_med_c009_r1",
+     "enfoque": "manejo",
+     "pregunta": "Antes de la trombólisis intravenosa, ¿qué debe hacerse con la presión arterial?",
+     "opciones": [
+      "No tratarla: la hipertensión es protectora en el ictus",
+      "Reducirla por debajo de 185/110 mmHg y mantenerla < 180/105 mmHg durante 24 h",
+      "Bajarla a menos de 120/80 mmHg antes de trombolizar",
+      "Descartar la trombólisis por la cifra tensional"
+     ],
+     "correcta": 1,
+     "explicacion": "Para la trombólisis se requiere PA < 185/110 mmHg antes del bolo y < 180/105 mmHg en las 24 h siguientes (labetalol, urapidilo o nicardipino IV según disponibilidad).",
+     "descarte_distractores": [
+      "Sin trombólisis se toleran cifras altas, pero para trombolizar debe bajar a < 185/110.",
+      "Un descenso brusco puede reducir la perfusión de la penumbra isquémica.",
+      "La HTA controlable no contraindica la trombólisis; se trata y se tromboliza."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c010",
+   "area": "med",
+   "asignatura": "reumatologia",
+   "subtema": "Arteritis de células gigantes",
+   "alto_rendimiento": true,
+   "guia_ref": "2025 EULAR recommendations for the management of polymyalgia rheumatica and primary large vessel vasculitis",
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Mujer de 76 años con cefalea temporal de 3 semanas, claudicación mandibular y un episodio de visión borrosa transitoria en el ojo derecho hace 24 horas. VSG 92 mm/h y PCR elevada. La arteria temporal está engrosada y dolorosa.",
+   "reactivos": [
+    {
+     "id": "mir_med_c010_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Cuál es la actitud más adecuada?",
+     "opciones": [
+      "Esperar el resultado de la biopsia para iniciar el tratamiento",
+      "Pautar AINE y revisar en 2 semanas",
+      "Iniciar glucocorticoides a dosis altas de inmediato y solicitar biopsia o ecografía temporal",
+      "Iniciar metotrexato en monoterapia"
+     ],
+     "correcta": 2,
+     "explicacion": "Ante sospecha de ACG se inician glucocorticoides sin demora (con síntomas visuales se considera metilprednisolona IV en pulsos) y se confirma con ecografía o biopsia (EULAR 2025).",
+     "descarte_distractores": [
+      "La clínica visual obliga a tratar ya; la biopsia sigue siendo útil hasta 1–2 semanas después de iniciar el corticoide.",
+      "Los AINE no previenen la ceguera en la arteritis de células gigantes.",
+      "El metotrexato es ahorrador de corticoides, no tratamiento inicial en monoterapia."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c011",
+   "area": "med",
+   "asignatura": "endocrinologia",
+   "subtema": "Enfermedad de Graves",
+   "alto_rendimiento": true,
+   "guia_ref": "European Thyroid Association Guideline for the management of Graves' hyperthyroidism (2018)",
+   "vineta": "Mujer de 31 años con nerviosismo, pérdida de 5 kg, temblor y palpitaciones. Presenta bocio difuso y exoftalmos leve. TSH < 0,01 mU/L, T4 libre elevada y anticuerpos antirreceptor de TSH positivos. No está embarazada ni desea gestación próxima.",
+   "reactivos": [
+    {
+     "id": "mir_med_c011_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cuál es el tratamiento inicial de elección en Europa?",
+     "opciones": [
+      "Yodo radiactivo como primera opción",
+      "Tiroidectomía total urgente",
+      "Propiltiouracilo como fármaco de primera línea",
+      "Tiamazol (metimazol) con betabloqueante para los síntomas"
+     ],
+     "correcta": 3,
+     "explicacion": "La ETA 2018 recomienda como primera línea un curso de 12–18 meses de tiamazol; el betabloqueante controla los síntomas adrenérgicos.",
+     "descarte_distractores": [
+      "En Europa se prefieren los antitiroideos de inicio; el radioyodo puede empeorar la orbitopatía.",
+      "La cirugía se reserva para bocio grande, nódulo sospechoso, orbitopatía activa grave o fracaso del tratamiento.",
+      "El propiltiouracilo se reserva para el primer trimestre del embarazo y la tormenta tiroidea por su hepatotoxicidad."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_med_c012",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Insuficiencia cardiaca con FEVI reducida",
+   "alto_rendimiento": true,
+   "guia_ref": "2026 ESC Guidelines for the management of heart failure",
+   "vineta": "Varón de 64 años con insuficiencia cardiaca y FEVI del 30 % en tratamiento con sacubitrilo-valsartán, bisoprolol y eplerenona a dosis optimizadas. Sigue en clase funcional II de la NYHA. FGe 55 mL/min/1,73 m², K 4,6 mmol/L, PA 115/70 mmHg.",
+   "reactivos": [
+    {
+     "id": "mir_med_c012_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué fármaco debe añadirse para reducir la mortalidad y los ingresos?",
+     "opciones": [
+      "Dapagliflozina o empagliflozina",
+      "Digoxina",
+      "Diltiazem",
+      "Ivabradina como cuarto fármaco obligatorio"
+     ],
+     "correcta": 0,
+     "explicacion": "Los cuatro fármacos de la terapia médica fundamental en la IC-FEr son IECA/ARA-II o ARNI, betabloqueante, antagonista mineralocorticoide e iSGLT2 (dapagliflozina o empagliflozina), que reducen mortalidad y hospitalizaciones (ESC 2026).",
+     "descarte_distractores": [
+      "La digoxina reduce ingresos en algunos pacientes, pero no la mortalidad, y no es un pilar del tratamiento.",
+      "Los antagonistas del calcio no dihidropiridínicos están contraindicados con FEVI reducida.",
+      "Solo se considera en ritmo sinusal con FC ≥ 70 lpm a pesar del betabloqueante; no es uno de los cuatro pilares."
+     ]
+    }
+   ]
+  }
+ ]
+}
