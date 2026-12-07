@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.14 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.15 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -497,7 +497,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.14</span></h1>
+        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.15</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1353,7 +1353,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.14</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.15</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1413,7 +1413,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.14</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.15</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1449,8 +1449,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (62 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (62)</button>
+        <h4>Autodiagnóstico determinístico (64 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (63)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1554,7 +1554,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.14", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.15", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2287,7 +2287,7 @@
         const p = c.peso, ageM = c.ageMonths;
         const canIbu = !Number.isFinite(ageM) || ageM >= 6;
         const paraKey = p < 10 ? "paracetamol_gotas" : "paracetamol_jar";
-        const it = (key, dias, nota = "") => ({ key, dias, nota });
+        const it = (key, dias, nota = "", pauta5 = false) => (pauta5 ? { key, dias, nota, pauta5: true } : { key, dias, nota });
 
         if (proto === "faringo") {
           const abx = c.alergiaBL ? "azitromicina" : "amoxi_250";
@@ -2299,15 +2299,15 @@
         if (proto === "oma") {
           const abx = c.alergiaBL ? "azitromicina" : (c.penRec ? "amoxiclav_oma" : "amoxi_500_oma");
           const dias = Number.isFinite(ageM) && ageM < 24 ? 10 : 7;
-          const items = [it(abx, dias), it(paraKey, 5)];
+          const items = [c.alergiaBL ? it("azitromicina", 5, "", true) : it(abx, dias), it(paraKey, 5)];
           if (canIbu) items.push(it("ibuprofeno", 4, "con alimentos"));
-          const g = "PROTOCOLO: OTITIS MEDIA AGUDA (OMA · " + p + " kg)\n• Primera línea: Amoxicilina dosis alta 80–90 mg/kg/día c/12h (" + dias + " días). Si usó amoxicilina <30 d o conjuntivitis purulenta → Amoxicilina/Clavulanato 90 mg/kg/día.\n• Analgesia obligatoria desde la primera consulta.";
+          const g = "PROTOCOLO: OTITIS MEDIA AGUDA (OMA · " + p + " kg)\n• Primera línea: Amoxicilina dosis alta 80–90 mg/kg/día c/12h (" + dias + " días). Si usó amoxicilina <30 d o conjuntivitis purulenta → Amoxicilina/Clavulanato 90 mg/kg/día." + (c.alergiaBL ? "\n• Alergia a betalactámicos: Azitromicina 10 mg/kg el día 1 (máx. 500 mg) y 5 mg/kg/día los días 2–5 (máx. 250 mg), 5 días en total. AAP 2013 prefiere cefalosporina si la alergia no es grave." : "") + "\n• Analgesia obligatoria desde la primera consulta.";
           return { title: "Otitis Media Aguda (OMA)", diag: "Otitis media aguda", guide: g, items, indic: "No introducir gotas no indicadas ni cotonetes al oído; control en 48–72 h si no cede la fiebre/dolor.\nAcudir a Urgencias si: inflamación o enrojecimiento detrás de la oreja, rigidez de cuello o somnolencia excesiva." };
         }
         if (proto === "nac") {
           const abx = c.alergiaBL ? "azitromicina" : "amoxi_500_oma";
-          const items = [it(abx, 5), it(paraKey, 5)];
-          const g = "PROTOCOLO: NEUMONÍA ADQUIRIDA EN COMUNIDAD (AMBULATORIA · " + p + " kg)\n• Primera línea (S. pneumoniae): Amoxicilina dosis alta 80–90 mg/kg/día VO c/12h × 5–7 días (en escolares con sospecha atípica valorar Azitromicina).\n• Reevaluación obligatoria a las 48 horas.";
+          const items = [c.alergiaBL ? it("azitromicina", 5, "", true) : it(abx, 5), it(paraKey, 5)];
+          const g = "PROTOCOLO: NEUMONÍA ADQUIRIDA EN COMUNIDAD (AMBULATORIA · " + p + " kg)\n• Primera línea (S. pneumoniae): Amoxicilina dosis alta 80–90 mg/kg/día VO c/12h × 5–7 días (en escolares con sospecha atípica valorar Azitromicina)." + (c.alergiaBL ? "\n• Alergia a betalactámicos: Azitromicina 10 mg/kg el día 1 (máx. 500 mg) y 5 mg/kg/día los días 2–5 (máx. 250 mg), 5 días en total (IDSA/PIDS 2011)." : "") + "\n• Reevaluación obligatoria a las 48 horas.";
           return { title: "Neumonía Pediátrica Ambulatoria", diag: "Neumonía adquirida en la comunidad", guide: g, items, indic: "Vigilar respiración, ofrecer líquidos en tomas pequeñas frecuentes, cita de control en 48 horas.\nAcudir a Urgencias de inmediato si: se le hunden las costillas, respira muy rápido, aleteo nasal, labios morados o rechaza líquidos." };
         }
         if (proto === "gepi") {
@@ -2339,11 +2339,30 @@
         return { title: "Celulitis / Impétigo Pediátrico", diag: "Infección cutánea pediátrica", guide: g, items, indic: "Marcar con pluma el borde del enrojecimiento para vigilar avance, lavado suave diario con agua y jabón.\nAcudir a Urgencias si: el enrojecimiento crece rápido, aparecen ampollas, fiebre alta o dolor intenso." };
       }
 
+      // v1.15: pauta de dos fases de azitromicina (alergia BL en OMA/NAC): día 1 10 mg/kg (máx. 500), días 2–5 5 mg/kg (máx. 250)
+      function azitroFases(peso) {
+        const d1 = Math.min(peso * 10, 500), d2 = Math.min(peso * 5, 250);
+        const ml1 = (d1 * 5) / 200, ml2 = (d2 * 5) / 200;
+        return { d1, d2, ml1, ml2, totalMl: Math.ceil(ml1 + 4 * ml2) };
+      }
+      function azitroMl(n) { return round1(n).toFixed(1); }
+      function rxDiasField(it) {
+        return isPauta5(it)
+          ? '<label class="field">Días · pauta fija: 5 días<input type="number" data-rf="dias" value="5" disabled /></label>'
+          : '<label class="field">Días<input type="number" data-rf="dias" min="1" max="30" value="' + it.dias + '" /></label>';
+      }
+      function isPauta5(it) { return !!(it && it.pauta5 && it.key === "azitromicina"); }
+
       function formatRxItem(item, ctx) {
         const r = computePediDose(ctx.peso, item.key, ctx.ageMonths, {});
         if (!r) return { title: "", line: "", total: "", warns: [] };
         if (r.textOnly) {
           return { title: r.m.gen.toUpperCase() + " — " + r.m.pres, line: r.line + (item.nota ? " (" + item.nota + ")" : "") + ".", total: "Durante " + item.dias + (item.dias === 1 ? " día." : " días."), warns: [] };
+        }
+        if (isPauta5(item) && !r.textOnly) {
+          const f = azitroFases(ctx.peso);
+          const l5 = "Administrar " + azitroMl(f.ml1) + " mL [" + Math.round(f.d1) + " mg] por vía oral una vez al día el día 1; después " + azitroMl(f.ml2) + " mL [" + Math.round(f.d2) + " mg] una vez al día los días 2 a 5 (5 días en total)" + (item.nota ? ", " + item.nota : "") + ".";
+          return { title: r.m.gen.toUpperCase() + " — " + r.m.pres, line: l5, total: "Volumen total estimado: ~" + f.totalMl + " mL (verificar presentación del frasco).", warns: [...r.warns] };
         }
         const mlTxt = round1(r.ml).toFixed(1) + " mL";
         const totalMl = Math.ceil(r.ml * (24 / r.freq) * Number(item.dias || 1));
@@ -2396,7 +2415,7 @@
           return '<details class="rx-item" data-ridx="' + idx + '">' +
             '<summary><span class="rxi-text"><strong>' + (idx + 1) + '. ' + escapeHtml(fx.title) + '</strong><br>' + escapeHtml(fx.line) + '<br><small style="color:var(--muted)">' + escapeHtml(fx.total) + '</small></span><span style="color:var(--gold-text);font-size:12px;font-weight:700">Editar</span></summary>' +
             '<div class="rxi-body"><div class="grid-2">' +
-            '<label class="field">Días<input type="number" data-rf="dias" min="1" max="30" value="' + it.dias + '" /></label>' +
+            rxDiasField(it) +
             '<label class="field">Nota<input type="text" data-rf="nota" value="' + escapeHtml(it.nota) + '" /></label></div>' +
             '<button type="button" class="btn btn-danger btn-sm" style="margin-top:8px" data-ract="del">Quitar</button></div></details>';
         }).join("") || '<p class="cfg-help">Sin medicamentos en receta. Agrega uno del selector abajo.</p>';
@@ -2510,13 +2529,13 @@
         const items = st.items.map((it) => {
           const r = computePediDose(ctx.peso, it.key, ctx.ageMonths, {});
           const fx = formatRxItem(it, ctx);
-          const m = r.m, txt = !!r.textOnly;
+          const m = r.m, txt = !!r.textOnly, p5 = !txt && isPauta5(it), f5 = p5 ? azitroFases(ctx.peso) : null;
           const gotas = !txt && r.gotas ? " (" + r.gotas + " gotas)" : "";
           return {
             origenKey: it.key, catId: RA_CAT_DIRECTO.indexOf(it.key) >= 0 ? it.key : "", gen: m.gen, pres: m.pres, via: txt ? "" : "oral",
-            dosis: txt ? r.line : round1(r.ml).toFixed(1) + " mL" + gotas + " [" + Math.round(r.doseMg) + " mg]",
-            mgToma: txt ? 0 : fin0(Math.round(r.doseMg)), freqH: txt ? 0 : fin0(r.freq), dias: fin0(it.dias),
-            cant: txt ? 0 : fin0(Math.ceil(r.ml * (24 / r.freq) * Number(it.dias || 1))), unidad: txt ? "" : "mL",
+            dosis: txt ? r.line : p5 ? "Día 1: " + azitroMl(f5.ml1) + " mL [" + Math.round(f5.d1) + " mg]; días 2–5: " + azitroMl(f5.ml2) + " mL [" + Math.round(f5.d2) + " mg]" : round1(r.ml).toFixed(1) + " mL" + gotas + " [" + Math.round(r.doseMg) + " mg]",
+            mgToma: txt ? 0 : fin0(Math.round(p5 ? f5.d1 : r.doseMg)), freqH: txt ? 0 : fin0(r.freq), dias: p5 ? 5 : fin0(it.dias),
+            cant: txt ? 0 : p5 ? f5.totalMl : fin0(Math.ceil(r.ml * (24 / r.freq) * Number(it.dias || 1))), unidad: txt ? "" : "mL",
             ind: String(it.nota || ""), sig: fx.line + " " + fx.total,
             grupoOrigen: m.controlado ? String(m.controlado).replace(/^Grupo\s+/, "") : ""
           };
@@ -3337,7 +3356,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 62 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 63 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3452,9 +3471,27 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 62 Pruebas Determinísticas Pediátricas
+      // 63 Pruebas Determinísticas Pediátricas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.15 fix1: azitroMl con 1 decimal (2.25 → 2.3, 4.444 → 4.4, 9 → 9.0) y la pauta de 5 días muestra el campo Días deshabilitado («pauta fija: 5 días»); un ítem normal sigue editable", () => {
+            const a = buildProtocolData("oma", { peso: 12, ageMonths: 12, alergiaBL: true }).items[0];
+            const h5 = rxDiasField(a), hn = rxDiasField({ key: "amoxicilina", dias: 7, nota: "" });
+            return azitroMl(2.25) === "2.3" && azitroMl(4.444) === "4.4" && azitroMl(9) === "9.0" &&
+              h5.indexOf("disabled") >= 0 && h5.indexOf("pauta fija: 5 días") >= 0 && hn.indexOf("disabled") < 0 && hn.indexOf('value="7"') >= 0;
+          }],
+          ["v1.15 Azitromicina con alergia BL en OMA y NAC en dos fases: 12 kg/1 año OMA → día 1 120 mg, días 2–5 60 mg, 5 días; 60 kg NAC → topes 500 y 250 mg; faringitis y sin alergia no cambian", () => {
+            const o = buildProtocolData("oma", { peso: 12, ageMonths: 12, alergiaBL: true }), a = o.items[0];
+            const fo = formatRxItem(a, { peso: 12, ageMonths: 12, alergiaBL: true });
+            const n = buildProtocolData("nac", { peso: 60, ageMonths: 120, alergiaBL: true }), fn = formatRxItem(n.items[0], { peso: 60, ageMonths: 120, alergiaBL: true });
+            const f1 = azitroFases(12), f2 = azitroFases(60);
+            const fa = buildProtocolData("faringo", { peso: 15, ageMonths: 60, alergiaBL: true }).items[0];
+            const sa = buildProtocolData("oma", { peso: 12, ageMonths: 12, alergiaBL: false }).items[0];
+            return a.key === "azitromicina" && a.dias === 5 && a.pauta5 === true && f1.d1 === 120 && f1.d2 === 60 && f1.totalMl === 9 &&
+              fo.line.indexOf("[120 mg]") >= 0 && fo.line.indexOf("[60 mg]") >= 0 && fo.line.indexOf("días 2 a 5") >= 0 &&
+              f2.d1 === 500 && f2.d2 === 250 && n.items[0].dias === 5 && fn.line.indexOf("[500 mg]") >= 0 && fn.line.indexOf("[250 mg]") >= 0 &&
+              o.guide.indexOf("AAP 2013 prefiere cefalosporina") >= 0 && !fa.pauta5 && !sa.pauta5 && sa.key !== "azitromicina";
+          }],
           ["v1.14 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", () => !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })()],
           ["v1.13 En teléfono la etiqueta del título muestra solo la versión y no se corta", () => { const h = document.querySelector("h1"), pre = h && h.querySelector(".pill-pre"); if (!pre) return false; const chica = matchMedia("(max-width: 430px)").matches, oculto = getComputedStyle(pre).display === "none"; return chica ? oculto && h.scrollWidth <= h.clientWidth + 1 : !oculto; }],
           ["v1.12 Guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, ⛔ en rojo, POR PRECISAR resaltado, Máx./Pediátrico/Renal separados; el texto original para Copiar y Nota no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-output")],
