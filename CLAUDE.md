@@ -18,20 +18,20 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
 | mg | MG Assist | v1.6.12 | 110 | A (`APP_META`, `K()` / `KA()`) |
-| gyo | GyO Assist | v1.12 | 56 | A |
-| mi | MI Assist | v1.12 | 58 | A |
-| pedi | Pedi Assist | v1.14 | 62 | A |
-| cx | Cx Assist | v1.12 | 54 | A |
+| gyo | GyO Assist | v1.13 | 58 | A |
+| mi | MI Assist | v1.13 | 64 | A |
+| pedi | Pedi Assist | v1.15 | 64 | A |
+| cx | Cx Assist | v1.13 | 57 | A |
 | psiq | Psiq Assist | v1.12 | 56 | B (`STORAGE_KEYS`, `LS`) |
 | urg | Urg Assist | v1.11 | 63 | C (`KEYS`, ES5) |
-| geri | Geri Assist | v1.10 | 55 | D (`KEYS`, `GERI.*`) |
+| geri | Geri Assist | v1.11 | 57 | D (`KEYS`, `GERI.*`) |
 | orl | ORL Assist | v1.10 | 76 | A (derivada de MG) |
 | oftalmo | Oftalmo Assist | v1.10 | 74 | A (derivada de MG) |
 | radio | Radio Assist | v1.7 | 57 | A (derivada de MG) |
 | derma | Derma Assist | v1.3 | 79 | A (derivada de ORL) |
 | uci | UCI Assist | v1.3 | 78 | A (derivada de ORL, sin receta) |
 | receta | Recetario | v1.26 | 119 | Propia offline (`ra_v1_receta_*` cifrada, Expediente clínico Fase 1–3: vista por paciente, línea de tiempo, gráficas SVG de vitales TA/IMC/glucosa, notas SOAP NOM-004 con adenda, Historia clínica completa 13 secciones `RAHC 1.0` en `ra_v1_receta_hc`, Consentimiento informado NOM-004 §10.1 en `ra_v1_receta_consent` y Resumen clínico PDF; 65 plantillas en 11 especialidades vía `plantillas.js` + «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda, CIE-10 OMS y recepción desde especialidades por `sessionStorage["ra_v1_receta_inbox"]`, RACore 1.1, RACIE10 1.0, RAHC 1.0, jsPDF; sin IA) |
-| anest | Anest Assist | v1.10 | 60 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| anest | Anest Assist | v1.11 | 66 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.1 | 18 | F (propia, diseño morado; calendario mensual, Rol de guardias `ra_v1_rol`, `.ics`, recordatorios y enlace a apps vía `core/ra-ritmo-1.0.js`; no clínica) |
 | study | Resident Study | v0.9 | 59 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
 | enarm | ENARM Assist | v1.5 | 64 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js`; banco en borrador; sin IA) |
