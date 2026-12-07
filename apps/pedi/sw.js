@@ -1,7 +1,7 @@
-// sw.js — Service Worker Offline-First para Pedi Assist v1.19 (Núcleo Resident Assist)
+// sw.js — Service Worker Offline-First para Pedi Assist v1.20 (Núcleo Resident Assist)
 // Candado LFPDPPP: solo cachea archivos estáticos del mismo origen; CERO caché de API o POST.
 
-const CACHE_NAME = "pedi-assist-v1.19";
+const CACHE_NAME = "pedi-assist-v1.20";
 const CORE_ASSETS = ["./", "./index.html", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.0.js", "../../core/ra-scribe-1.0.css"]; // el núcleo va en la instalación atómica
 const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-ritmo-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
