@@ -12,15 +12,15 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
     ├── mg/    MG Assist v1.6.12  (110 pruebas · 65 plantillas)
-    ├── cx/    Cx Assist v1.13    (57 pruebas)
-    ├── gyo/   GyO Assist v1.13   (58 pruebas)
-    ├── mi/    MI Assist v1.13    (64 pruebas)
-    ├── pedi/  Pedi Assist v1.15  (64 pruebas)
+    ├── cx/    Cx Assist v1.15    (61 pruebas)
+    ├── gyo/   GyO Assist v1.15   (67 pruebas)
+    ├── mi/    MI Assist v1.15    (68 pruebas)
+    ├── pedi/  Pedi Assist v1.17  (68 pruebas)
     ├── psiq/  Psiq Assist v1.12  (56 pruebas)
     ├── urg/   Urg Assist v1.11   (63 pruebas)
-    ├── anest/ Anest Assist v1.12 (67 pruebas, tema Base44)
+    ├── anest/ Anest Assist v1.15 (72 pruebas, tema Base44)
     ├── ritmo/ Ritmo v1.1 (18 pruebas, diseño propio; calendario mensual, Rol de guardias, recordatorios, .ics, enlace a apps + escenas de casa vía `core/ra-ritmo-1.0.js`)
-    ├── geri/  Geri Assist v1.11  (57 pruebas)
+    ├── geri/  Geri Assist v1.14  (61 pruebas)
     ├── orl/   ORL Assist v1.10   (76 pruebas)
     ├── oftalmo/ Oftalmo Assist v1.10 (74 pruebas)
     ├── radio/ Radio Assist v1.7 (57 pruebas)
@@ -30,7 +30,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── study/ Resident Study v0.9 (59 pruebas, motor de estudio offline SM-2, pestaña Plan de estudio sincronizable con Ritmo, 15 especialidades activas con 120 temas)
     ├── enarm/ ENARM Assist v1.5 (64 pruebas, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
     ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)
-    └── tyo/   TyO Assist v69    (87 pruebas)
+    └── tyo/   TyO Assist v70    (88 pruebas)
 ```
 
 TyO ya vive en `apps/tyo/` y el Hub abre su tarjeta ahí (`./apps/tyo/`); sus datos se migraron el 2 dic 2026. `tyoassistx.edgargm331.workers.dev` se conserva solo como respaldo propio del médico.

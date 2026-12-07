@@ -19,6 +19,9 @@ for pv in ("", "v"):
     a = "'%s-assist-%s%s'" % (i, pv, vo); k = e.count(a)
     if k: e = e.replace(a, "'%s-assist-%s%s'" % (i, pv, vn)); n += k
 if n: S("pruebas/e2e_ra.cjs", e)
-p = "docs/Resident-Assist-plan.md"; s = L(p); m = re.search(r"\b\w+ %d/%d \(v?%s\b" % (po, po, re.escape(vo)), s)
+# Anclado al nombre de la app: antes la búsqueda podía cambiar otra app con el mismo conteo y versión.
+NOMBRES = {"mg": "MG", "cx": "Cx", "gyo": "GyO", "mi": "MI", "pedi": "Pedi", "psiq": "Psiq", "urg": "Urg", "geri": "Geri", "anest": "Anest",
+           "orl": "ORL", "oftalmo": "Oftalmo", "radio": "Radio", "derma": "Derma", "uci": "UCI", "receta": "Recetario", "tyo": "TyO"}
+p = "docs/Resident-Assist-plan.md"; s = L(p); m = re.search(r"\b%s %d/%d \(v?%s\b" % (re.escape(NOMBRES.get(i, i)), po, po, re.escape(vo)), s)
 if m: S(p, s.replace(m.group(0), m.group(0).replace("%d/%d" % (po, po), "%d/%d" % (pn, pn)).replace(vo, vn), 1))
 print("ok", i, vn, "e2e:", n, "plan:", bool(m))

@@ -202,7 +202,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.12', 'urg-assist-v1.11', 'geri-assist-v1.11', 'anest-assist-v1.12', 'tyo-assist-v69', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.12', 'urg-assist-v1.11', 'geri-assist-v1.14', 'anest-assist-v1.15', 'tyo-assist-v70', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.19')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.19 contiene /core/ra-cie10-1.0.js y /core/ra-ritmo-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
@@ -446,10 +446,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.13', /Cx Assist/],
-    ['gyo', 'gyo-assist-v1.13', /GyO Assist/],
-    ['mi', 'mi-assist-v1.13', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.15', /Pedi Assist/],
+    ['cx', 'cx-assist-v1.15', /Cx Assist/],
+    ['gyo', 'gyo-assist-v1.15', /GyO Assist/],
+    ['mi', 'mi-assist-v1.15', /MI Assist/],
+    ['pedi', 'pedi-assist-v1.17', /Pedi Assist/],
     ['orl', 'orl-assist-v1.10', /ORL Assist/],
     ['oftalmo', 'oftalmo-assist-v1.10', /Oftalmo Assist/],
     ['radio', 'radio-assist-v1.7', /Radio Assist/],
@@ -489,8 +489,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const fase5 = [
     ['psiq', 'psiq-assist-v1.12', /Psiq Assist/],
     ['urg', 'urg-assist-v1.11', /Urg Assist/],
-    ['geri', 'geri-assist-v1.11', /Geri Assist/],
-    ['anest', 'anest-assist-v1.12', /Anest Assist/]
+    ['geri', 'geri-assist-v1.14', /Geri Assist/],
+    ['anest', 'anest-assist-v1.15', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
