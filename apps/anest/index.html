@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>Anest Assist v1.11 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.12 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.11 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.12 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -343,7 +343,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.11</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.12</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -468,7 +468,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (66 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (67 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -476,13 +476,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (66)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (67)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.11 · Anestesiología (México) · Caché <code>anest-assist-v1.11</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.12 · Anestesiología (México) · Caché <code>anest-assist-v1.12</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -608,6 +608,21 @@
     </div>
   </div>
 
+  <!-- HOJA FIN DE GUARDIA (v1.12: reemplaza confirm() nativo) -->
+  <div class="modal-bg" id="modal-fin-guardia" role="dialog" aria-modal="true" aria-labelledby="fin-guardia-title">
+    <div class="modal">
+      <div class="modal-hd">
+        <h2 id="fin-guardia-title" style="font-size:17px">¿Ejecutar Fin de guardia?</h2>
+        <button class="btn sm" id="btn-close-fin-guardia" type="button">Cancelar</button>
+      </div>
+      <div class="res-box warn" style="margin-top:0;font-size:13px">Se purgan todas las fichas de pacientes y el historial del turno en este dispositivo. Tus datos de médico, el rol y los ajustes se conservan. No se puede deshacer.</div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn" id="btn-fin-guardia-cancel" type="button">Cancelar</button>
+        <button class="btn danger" id="btn-fin-guardia-ok" type="button">🧹 Purgar fichas e historial</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL VISTA PREVIA ANTES DE ENVIAR A LA IA (anonimizado estricto RACore 1.1; cero alert/confirm nativo) -->
   <div class="modal-bg" id="modal-ai-preview" role="dialog" aria-modal="true" aria-labelledby="ai-preview-title">
     <div class="modal">
@@ -650,10 +665,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.11",
+    version: "1.12",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.11",
+    cacheName: "anest-assist-v1.12",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1910,7 +1925,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 66 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 67 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -1983,6 +1998,13 @@
     list.unshift({ id: "h_" + Date.now(), ts: Date.now(), tipo, titulo, contenido });
     lsSet("history", JSON.stringify(list.slice(0, 80)));
   }
+  function openFinGuardiaSheet() {
+    const m = $("modal-fin-guardia"), ok = $("btn-fin-guardia-ok"), cancel = $("btn-fin-guardia-cancel"), x = $("btn-close-fin-guardia");
+    const done = () => { m.classList.remove("open"); ok.onclick = null; cancel.onclick = null; x.onclick = null; };
+    ok.onclick = () => { done(); finDeGuardiaPurge(); };
+    cancel.onclick = done; x.onclick = done;
+    m.classList.add("open");
+  }
   function finDeGuardiaPurge() {
     lsSet("fichas_v1", "[]");
     lsDel("ficha_active_id");
@@ -1998,7 +2020,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.11//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.12//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2162,14 +2184,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (66 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (67 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.11'", ANEST_CFG.cacheName === "anest-assist-v1.11");
+    t("01. CACHE_NAME === 'anest-assist-v1.12'", ANEST_CFG.cacheName === "anest-assist-v1.12");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2262,7 +2284,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.11");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.12");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2506,6 +2528,10 @@
         A.apixaban_baja.nota.indexOf("por FA") >= 0 && A.apixaban_baja.nota.indexOf("dosis alta") >= 0 && A.rivaroxaban.nombre.indexOf("15–20 mg/día") >= 0 &&
         A.rivaroxaban_baja.nombre.indexOf("DCr < 15: no aplica") >= 0 && A.edoxaban.nombre.indexOf("siempre dosis alta") >= 0;
     })());
+    t("67. v1.12: Fin de guardia usa hoja propia (modal-fin-guardia) y no confirm() nativo", (function () {
+      const src = Array.from(document.scripts).map((x) => x.textContent).join("\n");
+      return !!$("modal-fin-guardia") && !!$("btn-fin-guardia-ok") && typeof openFinGuardiaSheet === "function" && !/[(=!&|]\s*(window\.)?confirm\s*\(/.test(src);
+    })());
     return res;
   }
 
@@ -2628,7 +2654,7 @@
         <div class="res-box warn" style="margin-top:0;margin-bottom:10px;font-size:12px"><strong>Fin de guardia (LFPDPPP):</strong> Purga todas las fichas de pacientes y el historial temporal del turno. Conserva tus datos de médico y tu rol de guardias.</div>
         ${list.length ? list.map((it) => `<div class="res-box" style="margin-top:8px"><div style="display:flex;justify-content:space-between;gap:6px"><strong>${esc(it.tipo)} · ${esc(it.titulo)}</strong><span style="font-size:11px;color:var(--muted)">${new Date(it.ts).toLocaleString("es-MX")}</span></div><div style="font-size:12px;color:var(--muted);margin-top:4px;white-space:pre-wrap;max-height:90px;overflow:hidden">${esc(it.contenido.slice(0,260))}</div></div>`).join("") : '<div class="res-box">Sin registros aún. Guarda recetas, notas o entregas SBAR para verlas aquí.</div>'}
       </div>`;
-      $("btn-fin-guardia").addEventListener("click", () => { if (confirm("¿Ejecutar Fin de guardia y purgar fichas e historial del turno?")) finDeGuardiaPurge(); });
+      $("btn-fin-guardia").addEventListener("click", openFinGuardiaSheet);
     } else if (activeGView === "rol") {
       const y = rolCursor.getFullYear(), m = rolCursor.getMonth();
       const monthName = rolCursor.toLocaleDateString("es-MX", { month: "long", year: "numeric" });
