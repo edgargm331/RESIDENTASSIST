@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MI Assist v1.15 · Tema "Base44" (Núcleo Resident Assist)
+       MI Assist v1.16 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -492,7 +492,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina Interna</span>
-        <h1>MI Assist <span class="spec-pill">MI · v1.15</span></h1>
+        <h1>MI Assist <span class="spec-pill">MI · v1.16</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente en piso"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -994,7 +994,7 @@
             </div>
             <div id="tep-res" class="alert ok"></div>
             <div class="btn-stack"><button type="button" class="btn btn-primary btn-lg" id="btn-tep-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button></div>
-            <div class="ref-text">ESC 2019 Pulmonary Embolism Guidelines. Clases: bajo = sPESI 0 sin VD ni troponina; intermedio-bajo = sPESI &ge;1, o VD / troponina aislados; intermedio-alto = sPESI &ge;1 con VD y troponina (monitorización + HBPM/HNF); alto = inestabilidad hemodinámica (reperfusión/Alteplasa 100 mg en 2 h).</div>
+            <div class="ref-text">ESC 2019 Pulmonary Embolism Guidelines. Clases: bajo = sPESI 0 sin VD ni troponina; intermedio-bajo = sPESI &ge;1, o VD / troponina aislados; intermedio-alto = VD y troponina, también con sPESI 0 (ESC 2019, nota tabla 8; PEITHO; monitorización + HBPM/HNF); alto = inestabilidad hemodinámica (reperfusión/Alteplasa 100 mg en 2 h).</div>
           </div>
         </div>
 
@@ -1401,7 +1401,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MI Assist v1.15</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>MI Assist v1.16</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico para Medicina Interna. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1462,7 +1462,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.15</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.16</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1498,8 +1498,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (68 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (68)</button>
+        <h4>Autodiagnóstico determinístico (69 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (69)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1603,7 +1603,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MI ASSIST)
       ======================================================= */
-      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.15", prefix: "ra_v1_" };
+      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.16", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1902,6 +1902,12 @@
       }
       /* v1.15 (fila 69): umbral de Hb para transfundir; en infarto 10 g/dL (MINT 2023), si no 7 g/dL (pura). */
       function umbralTransfHb(ctx) { return ctx === "sca" ? 10 : ctx === "card" ? 8 : 7; }
+      /* v1.16 (fila 74): gluconato de calcio en hiperkalemia solo con cambios en el ECG; 10 % 30 mL IV en 10 min (UKKA 2023, act. jul 2026) (pura). */
+      function hiperKCalcio(ecg) {
+        return ecg
+          ? "1) <strong>Gluconato de calcio 10 % 30 mL IV en 10 minutos</strong>, solo con cambios en el ECG (UK Kidney Association 2023, act. jul 2026); con digoxina, más lento (velocidad POR PRECISAR); estabiliza membrana; "
+          : "1) Sin cambios en el ECG: no se indica calcio (se indican las demás medidas); ";
+      }
       function calcElec() {
         const k = parseFloat($("el-k").value), ca = parseFloat($("el-ca").value), alb = parseFloat($("el-alb").value), mg = parseFloat($("el-mg").value), ecg = $("el-ecg").checked;
         const caC = computeCaCorr(ca, alb);
@@ -1910,7 +1916,7 @@
         if (Number.isFinite(k)) {
           if (k >= 6.5 || (k >= 5.5 && ecg)) {
             cls = "danger"; kStat = "HiperK Grave";
-            lines.push("<strong>⛔ HIPERKALEMIA GRAVE / CAMBIOS ECG (K⁺ " + k + "):</strong> 1) <strong>Gluconato de calcio 10 % 30 mL IV</strong> (UK Kidney Association 2023; velocidad POR PRECISAR; estabiliza membrana); 2) Insulina regular 10 UI IV + 25–50 g Dextrosa IV; 3) Salbutamol nebulizado 10–20 mg; 4) Furosemida IV / resinas o hemodiálisis.");
+            lines.push("<strong>⛔ HIPERKALEMIA GRAVE / CAMBIOS ECG (K⁺ " + k + "):</strong> " + hiperKCalcio(ecg) + "2) Insulina regular 10 UI IV + 25–50 g Dextrosa IV; 3) Salbutamol nebulizado 10–20 mg; 4) Furosemida IV / resinas o hemodiálisis.");
           } else if (k > 5.0) {
             cls = "warn"; kStat = "Hiperkalemia";
             lines.push("<strong>Hiperkalemia (" + k + " mEq/L):</strong> tomar ECG 12 derivaciones, suspender IECA/ARA-II/espironolactona/AINEs y valorar diurético de asa o resinas.");
@@ -2156,9 +2162,13 @@
       const TEP_ETIQ = { "alto": "ALTO RIESGO", "intermedio-alto": "Intermedio-alto", "intermedio-bajo": "Intermedio-bajo", "bajo": "Bajo riesgo" };
       function tepClase(sp, choque, vd, trop) {
         if (choque) return "alto";
-        if (sp >= 1 && vd && trop) return "intermedio-alto";
+        if (vd && trop) return "intermedio-alto"; /* v1.16 (fila 73): también con sPESI 0 (ESC 2019, nota tabla 8; PEITHO) */
         if (sp >= 1 || vd || trop) return "intermedio-bajo";
         return "bajo";
+      }
+      /* v1.16 (fila 73): aclaración visible cuando sPESI 0 con VD + troponina (pura). */
+      function tepNota(sp, choque, vd, trop) {
+        return (!choque && sp === 0 && vd && trop) ? "sPESI 0 con VD + troponina: manejo como intermedio-alto (ESC 2019, nota tabla 8; PEITHO)." : "";
       }
       function calcTep() {
         const sp = document.querySelectorAll(".tep-sp:checked").length;
@@ -2170,7 +2180,7 @@
         $("tile-tep-val").textContent = ch ? "Alto!" : "sPESI " + sp;
         $("tile-tep-val").className = "tile-val" + (cls !== "ok" ? " lvl-" + cls : "");
         $("tep-res").className = "alert " + cls;
-        $("tep-res").innerHTML = "<strong>TEP — " + cat + " (sPESI " + sp + " · ESC 2019)</strong><br>" + (ch ? "<strong>⛔ Choque / hipotensión sostenida:</strong> HNF IV + valorar <strong>trombólisis sistémica</strong> (Alteplasa 100 mg en 2 h) o trombectomía de rescate." : cl === "intermedio-alto" ? "Monitorización estrecha + HBPM/HNF terapéutica (rescate trombolítico si deterioro hemodinámico)." : cl === "intermedio-bajo" ? "Hospitalización y anticoagulación terapéutica (HBPM o DOAC)." : "Bajo riesgo (mortalidad 30 d ~1 %): anticoagulación terapéutica (DOAC).");
+        $("tep-res").innerHTML = "<strong>TEP — " + cat + " (sPESI " + sp + " · ESC 2019)</strong><br>" + (tepNota(sp, ch, vd, trop) ? "<em>" + tepNota(sp, ch, vd, trop) + "</em><br>" : "") + (ch ? "<strong>⛔ Choque / hipotensión sostenida:</strong> HNF IV + valorar <strong>trombólisis sistémica</strong> (Alteplasa 100 mg en 2 h) o trombectomía de rescate." : cl === "intermedio-alto" ? "Monitorización estrecha + HBPM/HNF terapéutica (rescate trombolítico si deterioro hemodinámico)." : cl === "intermedio-bajo" ? "Hospitalización y anticoagulación terapéutica (HBPM o DOAC)." : "Bajo riesgo (mortalidad 30 d ~1 %): anticoagulación terapéutica (DOAC).");
         calcSummaries.tep = "TEP: " + cat + " (sPESI " + sp + ", ESC 2019).";
         updateUrgDot();
       }
@@ -2373,7 +2383,7 @@
           return { title: "Cetoacidosis Diabética (CAD) / EHH", diag: "Cetoacidosis diabética / EHH", guide: g, items: [], indic: "" };
         }
         if (proto === "hiperk") {
-          const g = "PROTOCOLO: HIPERKALEMIA AGUDA (K⁺ >5.5–6.0 O CAMBIOS ECG · UK Kidney Association 2023)\n1. Estabilización de membrana (si cambios ECG o K⁺ ≥6.5): Gluconato de calcio 10 % 30 mL IV (UK Kidney Association 2023; velocidad de infusión POR PRECISAR); repetir en 5 min si persisten los cambios en el ECG.\n2. Redistribución (Shift): Insulina regular 10 UI IV + 25–50 g Dextrosa IV (vigilar glucemia c/30–60 min) + Salbutamol nebulizado 10–20 mg.\n3. Eliminación: Furosemida 40–80 mg IV (si conserva uresis), Ciclosilicato de sodio-zirconio / Patiromero o Hemodiálisis de urgencia si refractaria/anuria.";
+          const g = "PROTOCOLO: HIPERKALEMIA AGUDA (K⁺ >5.5–6.0 O CAMBIOS ECG · UK Kidney Association 2023)\n1. Estabilización de membrana (solo con cambios en el ECG; con K⁺ ≥6.5 sin cambios en el ECG no se indica calcio): Gluconato de calcio 10 % 30 mL IV en 10 minutos (UK Kidney Association 2023, act. jul 2026); con digoxina, más lento (velocidad POR PRECISAR); repetir en 5 min si persisten los cambios en el ECG.\n2. Redistribución (Shift): Insulina regular 10 UI IV + 25–50 g Dextrosa IV (vigilar glucemia c/30–60 min) + Salbutamol nebulizado 10–20 mg.\n3. Eliminación: Furosemida 40–80 mg IV (si conserva uresis), Ciclosilicato de sodio-zirconio / Patiromero o Hemodiálisis de urgencia si refractaria/anuria.";
           return { title: "Hiperkalemia Aguda", diag: "Hiperkalemia", guide: g, items: [], indic: "" };
         }
         if (proto === "nac") {
@@ -3454,7 +3464,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 68 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 69 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3569,10 +3579,11 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 68 Pruebas Determinísticas de Medicina Interna
+      // 69 Pruebas Determinísticas de Medicina Interna
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
-          ["v1.15 Fila 69: TEP en 4 clases ESC 2019 (VD aislado con sPESI 0 = intermedio-bajo; sPESI ≥1 con VD y troponina = intermedio-alto; choque = alto); CHA₂DS₂-VA sin sexo (2 indica, 1 considera, 0 no) y ya no existe la casilla de sexo; infarto transfunde con Hb <10 (MINT 2023)", () => tepClase(0, false, false, false) === "bajo" && tepClase(0, false, true, false) === "intermedio-bajo" && tepClase(1, false, false, true) === "intermedio-bajo" && tepClase(0, false, true, true) === "intermedio-bajo" && tepClase(1, false, true, true) === "intermedio-alto" && tepClase(3, true, false, false) === "alto" && faIndicacion(2) === "indicada" && faIndicacion(1) === "considerar" && faIndicacion(0) === "ninguna" && !$("fa-fem") && umbralTransfHb("sca") === 10 && umbralTransfHb("est") === 7],
+          ["v1.16 Fila 74: gluconato de calcio 10 % 30 mL IV en 10 min solo con cambios en el ECG (con digoxina más lento, POR PRECISAR); K ≥ 6.5 sin cambios en el ECG no indica calcio y la guía del protocolo lo dice", () => { const a = hiperKCalcio(true), b = hiperKCalcio(false), g = buildProtocolData("hiperk", {}).guide; return a.indexOf("30 mL IV en 10 minutos") > -1 && a.indexOf("solo con cambios en el ECG") > -1 && a.indexOf("digoxina") > -1 && b.indexOf("Gluconato") === -1 && b.indexOf("no se indica calcio") > -1 && g.indexOf("en 10 minutos") > -1 && g.indexOf("sin cambios en el ECG no se indica calcio") > -1 && !!$("el-ecg"); }],
+          ["v1.15 Fila 69: TEP en 4 clases ESC 2019 (VD aislado con sPESI 0 = intermedio-bajo; sPESI ≥1 con VD y troponina = intermedio-alto; choque = alto); CHA₂DS₂-VA sin sexo (2 indica, 1 considera, 0 no) y ya no existe la casilla de sexo; infarto transfunde con Hb <10 (MINT 2023)", () => tepClase(0, false, false, false) === "bajo" && tepClase(0, false, true, false) === "intermedio-bajo" && tepClase(1, false, false, true) === "intermedio-bajo" && tepClase(0, false, true, true) === "intermedio-alto" && tepNota(0, false, true, true).indexOf("manejo como intermedio-alto") > -1 && tepNota(1, false, true, true) === "" && tepClase(0, false, true, false) === "intermedio-bajo" && tepClase(1, false, true, true) === "intermedio-alto" && tepClase(3, true, false, false) === "alto" && faIndicacion(2) === "indicada" && faIndicacion(1) === "considerar" && faIndicacion(0) === "ninguna" && !$("fa-fem") && umbralTransfHb("sca") === 10 && umbralTransfHb("est") === 7],
           ["v1.15 Fila 69 y 72: NaCl 3 % solo con síntomas (grave 150 mL en 20 min repetible, moderado 150 mL una vez, sin síntomas no); hiperkalemia con gluconato de calcio 10 % 30 mL (UKKA 2023); los 8 protocolos citan guía y año", () => { const g = naCl3Rec(120, 2), m = naCl3Rec(120, 1), n0 = naCl3Rec(120, 0); const hk = buildProtocolData("hiperk", {}).guide; return g.indexOf("150 mL") > -1 && g.indexOf("20 min") > -1 && g.indexOf("repetible") > -1 && m.indexOf("150 mL") > -1 && m.indexOf("una sola vez") > -1 && n0.indexOf("no está indicada") > -1 && naCl3Rec(130, 0) === "" && naCl3Rec(140, 2) === "" && hk.indexOf("30 mL") > -1 && hk.indexOf("(10 mL)") === -1 && hk.indexOf("UK Kidney Association 2023") > -1 && ["cad", "hiperk", "nac", "ivu", "ic", "epoc", "cirrosis", "alta"].every((p) => /^PROTOCOLO: [^\n]*\((?:[^()\n]|\([^()\n]*\))*\d{4}(?:[^()\n]|\([^()\n]*\))*\)/.test(buildProtocolData(p, {}).guide)); }],
           ["v1.15 fix1: umbral transfusional en 3 opciones (estable <7, cardiopatía/cirugía cardiaca <8, SCA <10) y la lista trae la opción cardiopatía", () => umbralTransfHb("est") === 7 && umbralTransfHb("card") === 8 && umbralTransfHb("sca") === 10 && !!document.querySelector("#ane-ctx option[value=card]")],
           ["v1.14 Fila 65 (KDIGO 2013): atorvastatina con TFG <60 tope 20 mg (40 mg bloquea, 20 mg solo avisa, TFG 75 sin aviso); MgSO₄ IV con TFG <30 avisa «no repetir sin Mg sérico»", () => { const v = (c, f) => validateReceta([{ key: "atorvastatina", cant: c, freq: 24, dias: 30 }], { tfg: f }); return v(1, 45).some((w) => w.indexOf("⛔") === 0 && w.indexOf("20 mg") > -1) && v(0.5, 45).length === 1 && v(0.5, 45)[0].indexOf("⚠️") === 0 && v(1, 75).length === 0 && mgIvAviso(25).indexOf("⚠️") === 0 && mgIvAviso(25).indexOf("no repetir sin Mg sérico") > -1 && mgIvAviso(60).indexOf("⚠️") === -1; }],
