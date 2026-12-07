@@ -202,7 +202,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.13', 'urg-assist-v1.12', 'geri-assist-v1.15', 'anest-assist-v1.16', 'tyo-assist-v71', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.14', 'urg-assist-v1.12', 'geri-assist-v1.15', 'anest-assist-v1.16', 'tyo-assist-v71', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v71')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v71: la caché tyo-assist-v71 contiene RACore y el Escriba (ra-scribe-1.0 .js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.19')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -210,7 +210,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.11', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.11', /Oftalmo Assist/], ['radio', 'radio-assist-v1.8', /Radio Assist/], ['derma', 'derma-assist-v1.4', /Derma Assist/], ['uci', 'uci-assist-v1.4', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.12', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.12', /Oftalmo Assist/], ['radio', 'radio-assist-v1.9', /Radio Assist/], ['derma', 'derma-assist-v1.5', /Derma Assist/], ['uci', 'uci-assist-v1.5', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -226,8 +226,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     // El aviso «Nueva versión disponible» puede abrirse en cualquier momento (al terminar de actualizar el SW): se cierra con «Más tarde».
     await stPage.addLocatorHandler(stPage.locator('#sheet.open #sheet-actions button', { hasText: 'Más tarde' }), async (b) => { await b.click(); await stPage.waitForTimeout(250); });
     await stPage.waitForSelector('.hero-card, .topic, #sheet.open', { timeout: 6000 });
+    await stPage.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready).catch(() => {});
+    await stPage.waitForTimeout(400);
     if (await stPage.locator('#sheet.open').count()) {
-      await stPage.locator('#sheet-actions button, #sheet-x').first().click();
+      await stPage.locator('#sheet-actions button, #sheet-x').first().click({ timeout: 2000 }).catch(() => {});
       await stPage.waitForTimeout(250);
     }
     await stPage.click('[data-tab="temario"]');
@@ -239,7 +241,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     }));
     ok('Study v0.7 abre en apps/study/ con 20 temas de TyO y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 20 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
     await stPage.click('#btn-modulo');
-    await stPage.waitForSelector('#sheet.open', { timeout: 4000 });
+    await stPage.waitForSelector('#sheet.open #sheet-body [data-pick-mod]', { timeout: 4000 }).catch(async () => {
+      await stPage.click('#btn-modulo');
+      await stPage.waitForSelector('#sheet.open #sheet-body [data-pick-mod]', { timeout: 4000 });
+    });
     const modSheet = await stPage.evaluate(() => ({
       vivos: document.querySelectorAll('#sheet-body [data-pick-mod]').length,
       pronto: document.querySelectorAll('#sheet-body .mod-opt:disabled').length
@@ -314,7 +319,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enInfo = await enPage.evaluate(() => ({ title: document.title }));
     ok('ENARM v1.2 abre en apps/enarm/', /ENARM Assist/.test(enInfo.title), JSON.stringify(enInfo));
     const enSelf = await enPage.evaluate(async () => { try { const r = await window.ENARM_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('ENARM: autodiagnóstico 64/64 + integridad', enSelf === '65/65', String(enSelf));
+    await enPage.evaluate(() => { const sx = document.getElementById('sheet-x'); const s = document.getElementById('sheet'); if (s && s.classList.contains('open') && sx) sx.click(); });
+    await enPage.click('.nav-btn[data-tab="casos"]');
+    await enPage.waitForSelector('#f-dif [data-fd]', { timeout: 4000 });
+    const enDifCount = await enPage.evaluate(() => document.querySelectorAll('#f-dif [data-fd]').length);
+    ok('ENARM v1.6: autodiagnóstico 67/67 + integridad y chips de dificultad #f-dif', enSelf === '68/68' && enDifCount === 4, JSON.stringify({ enSelf, enDifCount }));
     const enFoco = await enPage.evaluate(async () => {
       document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
       document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
@@ -333,8 +342,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.5')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM: caché enarm-v1.5 con index, esquema, núcleo, ra-ritmo, ra-ds (escritorio) y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.6')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('ENARM v1.6: caché enarm-v1.6 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds (escritorio) y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }
@@ -417,7 +426,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.13')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.14')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.0 .js y .css), plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
@@ -448,15 +457,15 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.16', /Cx Assist/],
-    ['gyo', 'gyo-assist-v1.17', /GyO Assist/],
-    ['mi', 'mi-assist-v1.17', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.19', /Pedi Assist/],
-    ['orl', 'orl-assist-v1.11', /ORL Assist/],
-    ['oftalmo', 'oftalmo-assist-v1.11', /Oftalmo Assist/],
-    ['radio', 'radio-assist-v1.8', /Radio Assist/],
-    ['derma', 'derma-assist-v1.4', /Derma Assist/],
-    ['uci', 'uci-assist-v1.4', /UCI Assist/]
+    ['cx', 'cx-assist-v1.17', /Cx Assist/],
+    ['gyo', 'gyo-assist-v1.18', /GyO Assist/],
+    ['mi', 'mi-assist-v1.18', /MI Assist/],
+    ['pedi', 'pedi-assist-v1.20', /Pedi Assist/],
+    ['orl', 'orl-assist-v1.12', /ORL Assist/],
+    ['oftalmo', 'oftalmo-assist-v1.12', /Oftalmo Assist/],
+    ['radio', 'radio-assist-v1.9', /Radio Assist/],
+    ['derma', 'derma-assist-v1.5', /Derma Assist/],
+    ['uci', 'uci-assist-v1.5', /UCI Assist/]
   ];
   const pagesA = {};
   for (const [id, cache, tit] of extraA) {
@@ -713,10 +722,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const recSelf = await recPage.evaluate(() => { document.querySelector('[data-tab="perfil"]').click(); document.getElementById('btn-run-selftest').click(); });
   await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), { timeout: 45000 }).catch(() => {});
   const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
-  ok('Recetario v1.26: 65 plantillas en 11 esp., Expediente Fase 1–3 y 119/119 pruebas', tplDermaN.n === 7 && tplTyoN.n === 7 && /119\/119 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
+  const recFase4Ui = await recPage.evaluate(() => !!document.getElementById('modal-resultado') && !!document.getElementById('btn-exp-res') && !!document.querySelector('#exp-filter [data-efilt="resultado"]'));
+  ok('Recetario v1.27: 65 plantillas en 11 esp., Expediente Fase 1–4 (#modal-resultado) y 124/124 pruebas', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /124\/124 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.26')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Recetario: caché receta-assist-v1.26 contiene ra-core-1.1, ra-hc-1.0, ra-cie10-1.0, catalogo.js, plantillas.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.27')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Recetario: caché receta-assist-v1.27 contiene ra-core-1.1, ra-hc-1.0, ra-cie10-1.0, catalogo.js, plantillas.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
   try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + typeof window.RAHC + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + (window.RECETA_PLANTILLAS && window.RECETA_PLANTILLAS.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
@@ -726,7 +736,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.26'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.27'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 
