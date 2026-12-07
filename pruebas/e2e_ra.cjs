@@ -659,16 +659,34 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     itTxt: (document.getElementById('hc-it-pill') || {}).textContent || '',
     imcTxt: (document.getElementById('hc-imc-pill') || {}).textContent || ''
   }));
+  // Recetario v1.26: Gráficas SVG de vitales, Consentimiento NOM-004 (CI-000001) y Resumen clínico PDF
+  await recPage.click('#btn-exp-consent');
+  await recPage.waitForSelector('#modal-consent.open', { timeout: 5000 });
+  await recPage.selectOption('#ci-tpl', 'proc_menor');
+  await recPage.fill('#ci-diag', 'Herida superficial de antebrazo');
+  await recPage.fill('#ci-cie10', 'S51.9');
+  await recPage.fill('#ci-obs', 'E2ECI99');
+  const [dlCi] = await Promise.all([recPage.waitForEvent('download', { timeout: 15000 }).catch(() => null), recPage.click('#btn-ci-emit')]);
+  await recPage.waitForTimeout(450);
+  const [dlRes] = await Promise.all([recPage.waitForEvent('download', { timeout: 15000 }).catch(() => null), recPage.click('#btn-exp-resumen')]);
+  await recPage.waitForTimeout(300);
+  const ciSt = await recPage.evaluate(() => ({
+    tl: (document.getElementById('exp-timeline') || {}).innerText || '',
+    lsCi: localStorage.getItem('ra_v1_receta_consent') || '',
+    svgN: document.querySelectorAll('#exp-chart-host svg').length,
+    vBadge: (document.getElementById('exp-vitals-badge') || {}).textContent || ''
+  }));
   await recPage.click('#btn-exp-close');
   ok('Recetario v1.24: abre Expediente, emite Nota N-000001 con IMC y PDF cifrado en ra_v1_receta_notas sin claro', !!dlNota && /N-000001/.test(expSt.tl) && /E2ENOTA99/.test(expSt.tl) && /IMC:\s*24\.2/.test(expSt.imcTxt) && expSt.lsNotas.length > 30 && !/E2ENOTA99|losart/i.test(expSt.lsNotas), JSON.stringify({ dl: !!dlNota, imc: expSt.imcTxt, hasN: /N-000001/.test(expSt.tl) }));
   ok('Recetario v1.25: Historia clínica HC-000001 con IT 10 pq-año, IMC 24.2 y PDF cifrada en ra_v1_receta_hc', !!dlHc && /HC-000001/.test(hcSt.tl) && /HC \d+\/11/.test(hcSt.sum) && /IT:\s*10/.test(hcSt.itTxt) && /IMC:\s*24\.2/.test(hcSt.imcTxt) && hcSt.lsHc.length > 40 && !/E2EHC99/i.test(hcSt.lsHc), JSON.stringify({ dl: !!dlHc, it: hcSt.itTxt, hasHc: /HC-000001/.test(hcSt.tl) }));
+  ok('Recetario v1.26: Gráfica SVG vitales, Consentimiento CI-000001 cifrado y Resumen clínico PDF', !!dlCi && !!dlRes && ciSt.svgN === 1 && /CI-000001/.test(ciSt.tl) && ciSt.lsCi.length > 40 && !/E2ECI99|S51\.9/i.test(ciSt.lsCi), JSON.stringify({ dlCi: !!dlCi, dlRes: !!dlRes, svgN: ciSt.svgN, vBadge: ciSt.vBadge }));
   const recSelf = await recPage.evaluate(() => { document.querySelector('[data-tab="perfil"]').click(); document.getElementById('btn-run-selftest').click(); });
   await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), { timeout: 45000 }).catch(() => {});
   const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
-  ok('Recetario v1.25: 65 plantillas en 11 esp., Expediente + HC NOM-004 y 114/114 pruebas', tplDermaN.n === 7 && tplTyoN.n === 7 && /114\/114 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
+  ok('Recetario v1.26: 65 plantillas en 11 esp., Expediente Fase 1–3 y 119/119 pruebas', tplDermaN.n === 7 && tplTyoN.n === 7 && /119\/119 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.25')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Recetario: caché receta-assist-v1.25 contiene ra-core-1.1, ra-hc-1.0, ra-cie10-1.0, catalogo.js, plantillas.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.26')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Recetario: caché receta-assist-v1.26 contiene ra-core-1.1, ra-hc-1.0, ra-cie10-1.0, catalogo.js, plantillas.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
   try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + typeof window.RAHC + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + (window.RECETA_PLANTILLAS && window.RECETA_PLANTILLAS.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
@@ -678,7 +696,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.25'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.26'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 
