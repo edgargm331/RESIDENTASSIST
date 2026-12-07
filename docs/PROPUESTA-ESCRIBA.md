@@ -1,6 +1,6 @@
 # Propuesta: Escriba clínico (Resident Scribe) — versión que respeta las reglas
 
-> Estado: **fase E1 construida** (núcleo `core/ra-scribe-1.0.js` + `.css`, 12 pruebas internas y 14 en `pruebas/ra-scribe.test.cjs`); el médico aprobó las 3 decisiones por defecto (filas 77–79). Siguiente: **E2, piloto en MG**. 7 dic 2026, Claude Code.
+> Estado: **fase E1 construida** (núcleo `core/ra-scribe-1.0.js` + `.css`, 12 pruebas internas y 14 en `pruebas/ra-scribe.test.cjs`); el médico aprobó las 3 decisiones por defecto (filas 77–79). **E2 publicada:** piloto en MG v1.6.13 (secciones se agregan a la nota con su etiqueta; vitales y pronóstico con confirmación; pendientes en la ficha activa y en la Entrega de guardia, se borran con Fin de guardia o a las 24 h). Siguiente: E3, una app por versión. 7 dic 2026, Claude Code.
 > Reemplaza al prompt externo `gemini-code-1796667211388.md`, que no debe ejecutarse tal cual (revisión del 7 dic 2026: mandaba el audio del paciente a la IA, ponía el Worker en este repo, recreaba ENARM v1.0 sobre la v1.5 publicada y estaba cortado).
 > Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.
 
