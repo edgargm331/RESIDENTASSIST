@@ -25,7 +25,7 @@ html = rep(
     html,
     '              <button type="button" class="btn btn-primary btn-sm" id="btn-dictate"><svg class="ic"><use href="#i-mic"/></svg> <span id="dictate-lbl">Dictar (es-MX)</span></button>\n',
     '              <button type="button" class="btn btn-primary btn-sm" id="btn-dictate"><svg class="ic"><use href="#i-mic"/></svg> <span id="dictate-lbl">Dictar (es-MX)</span></button>\n'
-    '              <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-scribe"><svg class="ic"><use href="#i-sparkles"/></svg> Escriba clínico</button>\n',
+    '              <span id="nota-scribe-host" class="no-print" style="display:contents"></span>\n',
 )
 
 # 4. Cargar ra-scribe-1.0.js despues de ra-core-1.2.js
@@ -161,7 +161,7 @@ SCRIBE_BLOCK = '''  /* =========================================================
     }
   }
   function initRaScribe() {
-    var btn = $("btn-nota-scribe");
+    var btn = $("nota-scribe-host");
     if (!btn || !window.RAScribe || typeof window.RAScribe.mount !== "function") return;
     try {
       raScribeCtrl = window.RAScribe.mount({
@@ -274,7 +274,7 @@ html = rep(
 TESTS_BLOCK = '''    /* 64-67: v1.12 · Escriba clinico (ES5 puro) */
     check("64. v1.12 Escriba clínico: RAScribe montado y botón visible en Notas NOM-004", (function () {
       try {
-        return !!window.RAScribe && !!raScribeCtrl && !!$("btn-nota-scribe") && URG_SCRIBE_ADAPTER.specialty === "urgencias";
+        return !!window.RAScribe && !!raScribeCtrl && !!document.querySelector("#nota-scribe-host .ras-launch") && URG_SCRIBE_ADAPTER.specialty === "urgencias";
       } catch (e) { return false; }
     })(), "");
 

@@ -30,7 +30,7 @@ html = rep(
     html,
     '          <button class="btn sm gold" id="btn-nota-ai" type="button">✨ Pulir con IA</button>\n',
     '          <button class="btn sm gold" id="btn-nota-ai" type="button">✨ Pulir con IA</button>\n'
-    '          <button class="btn sm gold" id="btn-nota-scribe" type="button">✨ Escriba clínico</button>\n',
+    '          <span id="nota-scribe-host" class="no-print" style="display:contents"></span>\n',
 )
 
 # 4. Cargar ra-scribe-1.0.js despues de ra-core-1.2.js
@@ -153,7 +153,7 @@ SCRIBE_BLOCK = '''  /* =========================================================
     }
   }
   function initRaScribe() {
-    const btn = $("btn-nota-scribe");
+    const btn = $("nota-scribe-host");
     if (!btn || !window.RAScribe || typeof window.RAScribe.mount !== "function") return;
     try {
       raScribeCtrl = window.RAScribe.mount({
@@ -238,7 +238,7 @@ html = rep(
 
 # 8. 4 pruebas deterministicas (#73-#76)
 TESTS_BLOCK = '''    t("73. v1.16 Escriba clínico: RAScribe montado, botón visible en Notas y adaptador Anestesiología con campos vía aérea/ASA/técnica", (function () {
-      return !!window.RAScribe && !!raScribeCtrl && !!$("btn-nota-scribe") && ANEST_SCRIBE_ADAPTER.specialty === "anest" && ANEST_SCRIBE_ADAPTER.campos.length === 3;
+      return !!window.RAScribe && !!raScribeCtrl && !!document.querySelector("#nota-scribe-host .ras-launch") && ANEST_SCRIBE_ADAPTER.specialty === "anest" && ANEST_SCRIBE_ADAPTER.campos.length === 3;
     })());
     t("74. v1.16 Escriba writeField: TA existente en #nota-editor no se pisa con agregar; secciones nuevas y FC se agregan", (function () {
       const prev = $("nota-editor").value;

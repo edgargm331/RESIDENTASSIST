@@ -27,7 +27,7 @@ html = rep(
     html,
     '            <button type="button" class="btn btn-ghost-gold" id="btn-nota-ai"><svg class="ic"><use href="#i-spark"/></svg>Pulir con IA</button>\n          </div>\n',
     '            <button type="button" class="btn btn-ghost-gold" id="btn-nota-ai"><svg class="ic"><use href="#i-spark"/></svg>Pulir con IA</button>\n'
-    '            <button type="button" class="btn btn-ghost-gold" id="btn-nota-scribe" style="grid-column:1/-1;"><svg class="ic"><use href="#i-spark"/></svg>Escriba clínico</button>\n          </div>\n',
+    '            <span id="nota-scribe-host" class="no-print" style="grid-column:1/-1;display:grid;"></span>\n          </div>\n',
 )
 
 # 4. Cargar ra-scribe-1.0.js despues de ra-core-1.2.js
@@ -156,7 +156,7 @@ SCRIBE_BLOCK = '''    // =======================================================
       }
     }
     function initRaScribe() {
-      const btn = $("btn-nota-scribe");
+      const btn = $("nota-scribe-host");
       if (!btn || !window.RAScribe || typeof window.RAScribe.mount !== "function") return;
       try {
         raScribeCtrl = window.RAScribe.mount({
@@ -244,7 +244,7 @@ html = rep(
 
 # 7. 4 pruebas deterministicas (#57-#60, incluye candado riesgo suicida)
 TESTS_BLOCK = '''        ["57. v1.13 Escriba clínico: RAScribe montado y botón visible en Notas Psiquiatría", () => {
-          return !!window.RAScribe && !!raScribeCtrl && !!$("btn-nota-scribe") && PSIQ_SCRIBE_ADAPTER.specialty === "psiquiatria" && PSIQ_SCRIBE_ADAPTER.campos.length === 9;
+          return !!window.RAScribe && !!raScribeCtrl && !!document.querySelector("#nota-scribe-host .ras-launch") && PSIQ_SCRIBE_ADAPTER.specialty === "psiquiatria" && PSIQ_SCRIBE_ADAPTER.campos.length === 9;
         }],
         ["58. v1.13 Escriba writeField: vitales en #n04-sv no se pisan con agregar; nota y afecto se agregan sin borrar lo previo", () => {
           const prevSv = $("n04-sv").value, prevRaw = $("nota-raw").value, prevAf = $("em-afecto").value;

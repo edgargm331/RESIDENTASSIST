@@ -2279,7 +2279,7 @@
           <div class="btn-duo">
             <button type="button" class="btn btn-primary" id="btn-nota-build">Armar Nota NOM-004</button>
             <button type="button" class="btn btn-ghost-gold" id="btn-nota-ai"><svg class="ic"><use href="#i-spark"/></svg>Pulir con IA</button>
-            <button type="button" class="btn btn-ghost-gold" id="btn-nota-scribe" style="grid-column:1/-1;"><svg class="ic"><use href="#i-spark"/></svg>Escriba clínico</button>
+            <span id="nota-scribe-host" class="no-print" style="grid-column:1/-1;display:grid;"></span>
           </div>
         </div>
 
@@ -5785,7 +5785,7 @@
             (ancho || (parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10)) && (gold === "#d6a540" || gold === "#b7862c");
         }],
         ["57. v1.13 Escriba clínico: RAScribe montado y botón visible en Notas Psiquiatría", () => {
-          return !!window.RAScribe && !!raScribeCtrl && !!$("btn-nota-scribe") && PSIQ_SCRIBE_ADAPTER.specialty === "psiquiatria" && PSIQ_SCRIBE_ADAPTER.campos.length === 9;
+          return !!window.RAScribe && !!raScribeCtrl && !!document.querySelector("#nota-scribe-host .ras-launch") && PSIQ_SCRIBE_ADAPTER.specialty === "psiquiatria" && PSIQ_SCRIBE_ADAPTER.campos.length === 9;
         }],
         ["58. v1.13 Escriba writeField: vitales en #n04-sv no se pisan con agregar; nota y afecto se agregan sin borrar lo previo", () => {
           const prevSv = $("n04-sv").value, prevRaw = $("nota-raw").value, prevAf = $("em-afecto").value;
@@ -5977,7 +5977,7 @@
       }
     }
     function initRaScribe() {
-      const btn = $("btn-nota-scribe");
+      const btn = $("nota-scribe-host");
       if (!btn || !window.RAScribe || typeof window.RAScribe.mount !== "function") return;
       try {
         raScribeCtrl = window.RAScribe.mount({

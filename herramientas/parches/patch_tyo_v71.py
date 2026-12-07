@@ -29,7 +29,7 @@ html = rep(
     html,
     '            <button type="button" class="btn btn-ghost-gold btn-xl" id="btn-format-ai" data-mod="ia-pulir"><svg class="ic"><use href="#i-sparkles"/></svg>Pulir con IA</button>\n          </div>\n',
     '            <button type="button" class="btn btn-ghost-gold btn-xl" id="btn-format-ai" data-mod="ia-pulir"><svg class="ic"><use href="#i-sparkles"/></svg>Pulir con IA</button>\n'
-    '            <button type="button" class="btn btn-ghost-gold btn-xl" id="btn-nota-scribe" style="grid-column:1/-1;"><svg class="ic"><use href="#i-sparkles"/></svg>Escriba clínico</button>\n          </div>\n',
+    '            <span id="nota-scribe-host" class="no-print" style="grid-column:1/-1;display:grid;"></span>\n          </div>\n',
 )
 
 # 4. Cargar ra-core-1.2.js y ra-scribe-1.0.js antes del script principal
@@ -141,7 +141,7 @@ SCRIBE_BLOCK = '''      /* =====================================================
       }
       function initRaScribeV71() {
         document.addEventListener("tyo-patient-change", raScribePurge);
-        const btn = $("btn-nota-scribe");
+        const btn = $("nota-scribe-host");
         if (!btn || !window.RAScribe || typeof window.RAScribe.mount !== "function") return;
         try {
           raScribeCtrl = window.RAScribe.mount({
@@ -210,7 +210,7 @@ html = rep(
 
 # 7. 4 pruebas deterministicas (#89-#92)
 TESTS_BLOCK = '''        // 89-92. v71: Escriba clinico (Fase E3)
-        addTest("89. v71 Escriba clínico: RAScribe montado y botón visible en Notas TyO", !!(window.RAScribe && raScribeCtrl && $("btn-nota-scribe") && TYO_SCRIBE_ADAPTER.specialty === "tyo"), "Botón y controlador listos");
+        addTest("89. v71 Escriba clínico: RAScribe montado y botón visible en Notas TyO", !!(window.RAScribe && raScribeCtrl && document.querySelector("#nota-scribe-host .ras-launch") && TYO_SCRIBE_ADAPTER.specialty === "tyo"), "Botón y controlador listos");
 
         let ok90 = false, det90 = "";
         const prevTa90 = $("nv-ta").value, prevFc90 = $("nv-fc").value, prevNota90 = $("nota-input").value;

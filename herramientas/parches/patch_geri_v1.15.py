@@ -26,7 +26,7 @@ html = rep(
     html,
     '            <button type="button" class="btn btn-ghost-gold" id="btn-nota-ai"><svg class="ic"><use href="#i-spark"/></svg> Pulir con IA</button>\n',
     '            <button type="button" class="btn btn-ghost-gold" id="btn-nota-ai"><svg class="ic"><use href="#i-spark"/></svg> Pulir con IA</button>\n'
-    '            <button type="button" class="btn btn-ghost-gold" id="btn-nota-scribe"><svg class="ic"><use href="#i-spark"/></svg> Escriba clínico</button>\n',
+    '            <span id="nota-scribe-host" class="no-print" style="grid-column:1/-1;display:grid;"></span>\n',
 )
 
 # 4. Cargar ra-scribe-1.0.js despues de ra-core-1.2.js
@@ -123,7 +123,7 @@ SCRIBE_BLOCK = '''    // =======================================================
       }
     }
     function initRaScribe() {
-      const btn = $("btn-nota-scribe");
+      const btn = $("nota-scribe-host");
       if (!btn || !window.RAScribe || typeof window.RAScribe.mount !== "function") return;
       try {
         raScribeCtrl = window.RAScribe.mount({
@@ -218,7 +218,7 @@ html = rep(
 
 # 8. 4 pruebas deterministicas (#62-#65)
 TESTS_BLOCK = '''        ["62. v1.15 Escriba clínico: RAScribe montado, botón visible en Notas y adaptador de Geriatría con 4 esferas VGI", () => {
-          return !!window.RAScribe && !!raScribeCtrl && !!$("btn-nota-scribe") && GERI_SCRIBE_ADAPTER.specialty === "geriatria" && GERI_SCRIBE_ADAPTER.campos.length === 4;
+          return !!window.RAScribe && !!raScribeCtrl && !!document.querySelector("#nota-scribe-host .ras-launch") && GERI_SCRIBE_ADAPTER.specialty === "geriatria" && GERI_SCRIBE_ADAPTER.campos.length === 4;
         }],
         ["63. v1.15 Escriba writeField: vitales existentes en #n-ta no se pisan con agregar; nota y esfera funcional se agregan sin borrar lo previo", () => {
           const prevTa = $("n-ta").value, prevFc = $("n-fc").value, prevNota = $("nota-input").value, prevFunc = $("vgi-esf-funcional").value;
