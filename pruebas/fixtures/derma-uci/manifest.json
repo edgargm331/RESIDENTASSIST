@@ -1,0 +1,44 @@
+{
+  "password": "clave-de-prueba-123",
+  "payloads": {
+    "derma": {
+      "app": "derma-assist",
+      "schemaVersion": 1,
+      "specialty": "dermatologia",
+      "exportedAt": "2026-12-06T00:00:00.000Z",
+      "data": {
+        "ra_v1_theme": "light",
+        "ra_v1_med_nombre": "Dra. Prueba Sintetica",
+        "ra_v1_derma_fichas": "[{\"id\":\"d1\",\"nota\":\"placa eritematosa de prueba\"}]",
+        "ra_v1_fichas": "[{\"id\":\"vieja\"}]",
+        "ra_v1_uci_fichas": "[{\"id\":\"ajena\"}]",
+        "ra_v1_rol": "{\"cada\":4,\"inicio\":\"2026-01-01\"}"
+      }
+    },
+    "uci": {
+      "app": "uci-assist",
+      "schemaVersion": 1,
+      "specialty": "medicina_critica",
+      "exportedAt": "2026-12-06T00:00:00.000Z",
+      "data": {
+        "ra_v1_theme": "dark",
+        "ra_v1_med_cedula": "0000000",
+        "ra_v1_uci_history": "[{\"id\":\"u1\",\"txt\":\"SOFA de prueba áéíóú\"}]",
+        "ra_v1_history": "[{\"id\":\"vieja\"}]",
+        "ra_v1_derma_fichas": "[{\"id\":\"ajena\"}]"
+      }
+    }
+  },
+  "files": {
+    "derma-a-v2-600k": {
+      "app": "derma",
+      "format": "a-v2",
+      "iter": 600000
+    },
+    "uci-a-v2-600k": {
+      "app": "uci",
+      "format": "a-v2",
+      "iter": 600000
+    }
+  }
+}
