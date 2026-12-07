@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>Anest Assist v1.12 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.15 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.12 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.15 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -343,7 +343,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.12</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.15</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -468,7 +468,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (67 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (72 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -476,13 +476,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (67)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (72)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.12 · Anestesiología (México) · Caché <code>anest-assist-v1.12</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.15 · Anestesiología (México) · Caché <code>anest-assist-v1.15</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -665,10 +665,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.12",
+    version: "1.15",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.12",
+    cacheName: "anest-assist-v1.15",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -807,13 +807,15 @@
     propofol: { nombre: "Propofol", concDefault: 10000, concLabel: "10 mg/mL (10,000 mcg/mL)", unit: "mcg/kg/min", rango: "50–200 mcg/kg/min (3–12 mg/kg/h)", nota: "Usar ABW en obesidad." },
     remifentanilo: { nombre: "Remifentanilo", concDefault: 50, concLabel: "50 mcg/mL (2 mg en 40 mL)", unit: "mcg/kg/min", rango: "0.05–0.5 mcg/kg/min", nota: "Usar LBW/IBW; riesgo bradicardia e hiperalgesia." },
     dexmedetomidina: { nombre: "Dexmedetomidina", concDefault: 4, concLabel: "4 mcg/mL (200 mcg en 50 mL)", unit: "mcg/kg/h", rango: "0.2–0.7 mcg/kg/h", nota: "Vigilar bradicardia e hipotensión." },
-    lidocaina: { nombre: "Lidocaína IV (perfusión)", concDefault: 20000, concLabel: "20 mg/mL (1,000 mg en 50 mL)", unit: "mcg/kg/min", rango: "16–33 mcg/kg/min (1–2 mg/kg/h)", nota: "Usar IBW; máx. 2 mg/kg/h; suspender si bloqueo con AL." },
+    lidocaina: { nombre: "Lidocaína IV (perfusión)", concDefault: 20000, concLabel: "20 mg/mL (1,000 mg en 50 mL)", unit: "mcg/kg/min", rango: "16–25 mcg/kg/min (1–1.5 mg/kg/h)", nota: "Usar peso ideal (IBW). Bolo ≤ 1.5 mg/kg y perfusión ≤ 1.5 mg/kg/h; máx. 24 h (Foo, Anaesthesia 2021). Suspender si bloqueo con AL." },
     norepinefrina: { nombre: "Norepinefrina", concDefault: 80, concLabel: "80 mcg/mL (4 mg en 50 mL)", unit: "mcg/kg/min", rango: "0.02–0.5 mcg/kg/min", nota: "Preferir CVC; periférica solo temporal." },
     fenilefrina: { nombre: "Fenilefrina", concDefault: 100, concLabel: "100 mcg/mL (10 mg en 100 mL)", unit: "mcg/kg/min", rango: "0.25–2.0 mcg/kg/min (bolo 50–100 mcg)", nota: "Alfa-1 puro; posible bradicardia refleja." },
     efedrina: { nombre: "Efedrina", concDefault: 5000, concLabel: "5 mg/mL (50 mg en 10 mL)", unit: "mcg/kg/min", rango: "Bolos 5–10 mg IV c/3–5 min (máx. 50 mg); infusión ref. 1–5 mcg/kg/min", nota: "Taquifilaxia; útil si hipotensión + bradicardia." }
   };
 
-  function calcBombaTIVA({ drugKey = "propofol", mode = "dose_to_ml", peso = 70, concMcgMl = 10000, value = 100 }) {
+  const LIDO_MAX_MG_KG_H = 1.5;
+  const LIDO_AVISO = "Lidocaína IV: la perfusión supera 1.5 mg/kg/h. Máx. 1.5 mg/kg/h por peso ideal y máx. 24 h (Foo, Anaesthesia 2021).";
+  function calcBombaTIVA({ drugKey = "propofol", mode = "dose_to_ml", peso = 70, concMcgMl = 10000, value = 100, pesoIdeal = null }) {
     const d = TIVA_DRUGS[drugKey] || TIVA_DRUGS.propofol;
     peso = Number(peso); concMcgMl = Number(concMcgMl); value = Number(value);
     if (!(peso > 0) || !(concMcgMl > 0) || !(value >= 0)) return { error: "Verifica peso, concentración y valor." };
@@ -822,7 +824,10 @@
     if (mode === "dose_to_ml") { dose = value; mlh = (dose * peso * factorTiempo) / concMcgMl; }
     else { mlh = value; dose = (mlh * concMcgMl) / (peso * factorTiempo); }
     const mgPorHora = (mlh * concMcgMl) / 1000;
-    return { drug: d, mode, peso, concMcgMl, dose: rnd(dose, 3), mlh: rnd(mlh, 2), mgPorHora: rnd(mgPorHora, 2), mgKgH: rnd(mgPorHora / peso, 2) };
+    // v1.15 (fix2): el tope de 1.5 mg/kg/h de lidocaína se evalúa por PESO IDEAL (Foo, Anaesthesia 2021)
+    const pesoLido = Number(pesoIdeal) > 0 ? Number(pesoIdeal) : peso;
+    const avisoLido = drugKey === "lidocaina" && rnd(mgPorHora / pesoLido, 3) > LIDO_MAX_MG_KG_H;
+    return { drug: d, mode, peso, concMcgMl, dose: rnd(dose, 3), mlh: rnd(mlh, 2), mgPorHora: rnd(mgPorHora, 2), mgKgH: rnd(mgPorHora / peso, 2), avisoLido };
   }
 
   // 3. Anestésicos Locales + Intralipid 20%
@@ -920,12 +925,13 @@
   }
 
   // 7. Reposición Hídrica + EBV y ABL
-  function calcLiquidosABL({ peso = 70, horasAyuno = 6, tipoCx = "moderada", perfilEBV = "hombre", hbIni = 13.5, hbMin = 8.0 }) {
+  const LIQ_OBJETIVO_MSG = "Objetivo: balance cercano a cero (euvolemia). Sin reposición de ayuno si hubo líquidos claros hasta 2 h antes y sin «tercer espacio»; guiar por respuesta a volumen (ERAS Society, consenso, año POR PRECISAR; ASA 2023).";
+  function calcLiquidosABL({ peso = 70, horasAyuno = 6, tipoCx = "moderada", perfilEBV = "hombre", hbIni = 13.5, hbMin = 8.0, clarosHasta2h = false }) {
     peso = Number(peso); horasAyuno = Number(horasAyuno); hbIni = Number(hbIni); hbMin = Number(hbMin);
     let mantH = peso <= 10 ? 4 * peso : (peso <= 20 ? 40 + 2 * (peso - 10) : 60 + 1 * (peso - 20));
-    const deficitTotal = mantH * Math.max(0, horasAyuno);
+    const deficitTotal = clarosHasta2h ? 0 : mantH * Math.max(0, horasAyuno);
     const perdCxH = peso * ({ minima: 2, moderada: 4, mayor: 6 }[tipoCx] || 4);
-    const primeraHora = mantH + (deficitTotal * 0.5) + perdCxH;
+    const primeraHora = mantH + (deficitTotal * 0.5); // v1.15: sin «tercer espacio»; perdCxH queda solo como referencia
     const ebv = peso * ({ prematuro: 95, rn: 85, lactante: 80, nino: 75, hombre: 70, mujer: 65, obeso: 60 }[perfilEBV] || 70);
     const ablSimple = hbIni > hbMin && hbIni > 0 ? ebv * ((hbIni - hbMin) / hbIni) : 0;
     const ablMedia = hbIni > hbMin && (hbIni + hbMin) > 0 ? ebv * ((hbIni - hbMin) / ((hbIni + hbMin) / 2)) : 0;
@@ -1008,14 +1014,17 @@
         <div class="grid-2">
           <div class="field"><label>Fármaco</label><select id="ct-drug">${Object.entries(TIVA_DRUGS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
           <div class="field"><label>Dirección</label><select id="ct-mode"><option value="dose_to_ml">Dosis → mL/h</option><option value="ml_to_dose">mL/h → Dosis</option></select></div>
-          <div class="field"><label>Peso de cálculo (kg)</label><input id="ct-peso" type="number" step="0.1" value="${px.peso}"/></div>
+          <div class="field"><label id="ct-peso-lbl">Peso de cálculo (kg)</label><input id="ct-peso" type="number" step="0.1" value="${px.peso}"/></div>
           <div class="field"><label>Concentración (mcg/mL)</label><input id="ct-conc" type="number" step="1" value="10000"/></div>
         </div>
         <div class="field"><label id="ct-val-lbl">Dosis objetivo (mcg/kg/min)</label><input id="ct-val" type="number" step="0.01" value="100"/></div>
         <div id="ct-out"></div><div class="source-line">Fuentes: Guías TIVA SIVA/AAGBI 2019; NOM-006-SSA3-2011.</div></div>`;
+      const ibwPx = () => { const r = calcPesosInduccion({ sexo: px.sexo, peso: px.peso, talla: px.talla, edad: px.edad }); return (Number(px.talla) > 0 && r.ibw > 0) ? r.ibw : null; };
       const syncDrug = () => {
         const d = TIVA_DRUGS[$("ct-drug").value];
         $("ct-conc").value = d.concDefault;
+        const esLido = $("ct-drug").value === "lidocaina", ib = esLido ? ibwPx() : null;
+        $("ct-peso").value = ib || px.peso;
         const defs = { propofol: 100, remifentanilo: 0.15, dexmedetomidina: 0.4, lidocaina: 25, norepinefrina: 0.08, fenilefrina: 0.5, efedrina: 2 };
         if ($("ct-mode").value === "dose_to_ml") $("ct-val").value = defs[$("ct-drug").value] || 1;
         upd();
@@ -1023,12 +1032,14 @@
       const upd = () => {
         const d = TIVA_DRUGS[$("ct-drug").value], mode = $("ct-mode").value;
         $("ct-val-lbl").textContent = mode === "dose_to_ml" ? `Dosis objetivo (${d.unit})` : "Velocidad de bomba (mL/h)";
-        const r = calcBombaTIVA({ drugKey: $("ct-drug").value, mode, peso: $("ct-peso").value, concMcgMl: $("ct-conc").value, value: $("ct-val").value });
+        const esLido = $("ct-drug").value === "lidocaina", ib = esLido ? ibwPx() : null;
+        $("ct-peso-lbl").textContent = esLido ? "Peso ideal (lidocaína, Foo 2021) (kg)" : "Peso de cálculo (kg)";
+        const r = calcBombaTIVA({ drugKey: $("ct-drug").value, mode, peso: $("ct-peso").value, concMcgMl: $("ct-conc").value, value: $("ct-val").value, pesoIdeal: ib });
         if (r.error) { $("ct-out").innerHTML = `<div class="res-box danger">${esc(r.error)}</div>`; return; }
         $("ct-out").innerHTML = `<div class="kpi-grid">
           <div class="kpi"><div class="k">Velocidad Bomba</div><div class="v">${r.mlh} mL/h</div><div class="s">${esc(d.concLabel)}</div></div>
           <div class="kpi"><div class="k">Dosis Efectiva</div><div class="v">${r.dose} <span style="font-size:12px">${d.unit}</span></div><div class="s">${r.mgPorHora} mg/h (${r.mgKgH} mg/kg/h)</div></div>
-        </div><div class="res-box" style="font-size:13px"><strong>Rango habitual:</strong> ${esc(d.rango)}<br><strong>Nota:</strong> ${esc(d.nota)}</div>`;
+        </div><div class="res-box" style="font-size:13px"><strong>Rango habitual:</strong> ${esc(d.rango)}<br><strong>Nota:</strong> ${esc(d.nota)}</div>${r.avisoLido ? `<div class="res-box danger" style="font-size:13px">${esc(LIDO_AVISO)}</div>` : ""}`;
       };
       $("ct-drug").addEventListener("change", syncDrug);
       ["ct-mode","ct-peso","ct-conc","ct-val"].forEach((id) => $(id).addEventListener("input", upd)); upd();
@@ -1155,21 +1166,22 @@
         <div class="grid-2">
           <div class="field"><label>Peso (kg)</label><input id="fl-peso" type="number" step="0.1" value="${px.peso}"/></div>
           <div class="field"><label>Horas de ayuno</label><input id="fl-ayuno" type="number" value="6"/></div>
+          <div class="field"><label>Líquidos claros hasta 2 h antes</label><select id="fl-claros"><option value="0" selected>No</option><option value="1">Sí (sin reposición de ayuno)</option></select></div>
           <div class="field"><label>Trauma quirúrgico</label><select id="fl-cx"><option value="minima">Mínimo (2 mL/kg/h)</option><option value="moderada" selected>Moderado (4 mL/kg/h)</option><option value="mayor">Mayor (6 mL/kg/h)</option></select></div>
           <div class="field"><label>Perfil EBV</label><select id="fl-ebv"><option value="hombre" ${px.sexo==="M"?"selected":""}>Hombre (70 mL/kg)</option><option value="mujer" ${px.sexo==="F"?"selected":""}>Mujer (65 mL/kg)</option><option value="obeso">Obeso (60 mL/kg)</option><option value="nino">Niño (75 mL/kg)</option><option value="lactante">Lactante (80 mL/kg)</option><option value="rn">RN (85 mL/kg)</option><option value="prematuro">Prematuro (95 mL/kg)</option></select></div>
           <div class="field"><label>Hb inicial (g/dL)</label><input id="fl-hbi" type="number" step="0.1" value="13.5"/></div>
           <div class="field"><label>Hb mínima permisible</label><input id="fl-hbf" type="number" step="0.1" value="8.0"/></div>
         </div><div id="fl-out"></div><div class="source-line">Fuentes: Holliday-Segar 1957; Gross JB Anesthesiology 1983; ERAS / ASA Fasting 2023.</div></div>`;
       const upd = () => {
-        const r = calcLiquidosABL({ peso: $("fl-peso").value, horasAyuno: $("fl-ayuno").value, tipoCx: $("fl-cx").value, perfilEBV: $("fl-ebv").value, hbIni: $("fl-hbi").value, hbMin: $("fl-hbf").value });
+        const r = calcLiquidosABL({ peso: $("fl-peso").value, horasAyuno: $("fl-ayuno").value, tipoCx: $("fl-cx").value, perfilEBV: $("fl-ebv").value, hbIni: $("fl-hbi").value, hbMin: $("fl-hbf").value, clarosHasta2h: $("fl-claros").value === "1" });
         $("fl-out").innerHTML = `<div class="kpi-grid">
           <div class="kpi"><div class="k">Mantenimiento 4-2-1</div><div class="v">${r.mantH} mL/h</div><div class="s">Déficit ayuno: ${r.deficitTotal} mL</div></div>
-          <div class="kpi"><div class="k">1ª Hora (Guía clásica)</div><div class="v">${r.primeraHora} mL</div><div class="s">Pérdida Qx: ${r.perdCxH} mL/h</div></div>
+          <div class="kpi"><div class="k">1ª Hora (mantenimiento + 50 % del déficit)</div><div class="v">${r.primeraHora} mL</div><div class="s">Pérdida Qx (referencia, no suma): ${r.perdCxH} mL/h</div></div>
           <div class="kpi"><div class="k">Volumen Sanguíneo (EBV)</div><div class="v">${r.ebv} mL</div><div class="s">Estimado por perfil</div></div>
           <div class="kpi"><div class="k">Pérdida Permisible (ABL)</div><div class="v">${r.ablSimple} mL</div><div class="s">Fórmula Gross: ${r.ablMedia} mL</div></div>
-        </div><div class="res-box" style="font-size:12.5px"><strong>ERAS:</strong> Preferir Hartmann/Ringer Lactato; guiar bolos por VPP &lt;13% y lactato para evitar sobrecarga.</div>`;
+        </div><div class="res-box" style="font-size:12.5px"><strong>ERAS:</strong> Preferir Hartmann/Ringer Lactato; guiar bolos por VPP &lt;13% y lactato para evitar sobrecarga.<br>${esc(LIQ_OBJETIVO_MSG)}</div>`;
       };
-      ["fl-peso","fl-ayuno","fl-cx","fl-ebv","fl-hbi","fl-hbf"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+      ["fl-peso","fl-ayuno","fl-claros","fl-cx","fl-ebv","fl-hbi","fl-hbf"].forEach((id) => $(id).addEventListener("input", upd)); upd();
     } else if (activeCalc === "c-bnm") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">8. Reversión de BNM (TOF) + Ventanas ASRA Neuroaxial</div><div class="card-sub">Sugammadex 2/4/16 mg/kg · Neostigmina + Atropina · Anticoagulantes ASRA</div></div></div>
         <div class="grid-2">
@@ -1224,10 +1236,9 @@
     hidromorf_iv: { nombre: "Hidromorfona IV", factorToOralMME: 20.0, unidad: "mg" },
     oxicodona_vo: { nombre: "Oxicodona VO", factorToOralMME: 1.5, unidad: "mg" },
     tramadol_iv:  { nombre: "Tramadol IV", factorToOralMME: 0.3, unidad: "mg" },
-    tramadol_vo:  { nombre: "Tramadol VO", factorToOralMME: 0.2, unidad: "mg" },
-    bupre_sl:     { nombre: "Buprenorfina SL", factorToOralMME: 30.0, unidad: "mg" },
-    nalbufina_iv: { nombre: "Nalbufina IV", factorToOralMME: 3.0, unidad: "mg" }
+    tramadol_vo:  { nombre: "Tramadol VO", factorToOralMME: 0.2, unidad: "mg" }
   };
+  const EQ_NOTA_EXCLUIDOS = "Buprenorfina y nalbufina no se convierten con factor lineal (CDC 2022); la nalbufina precipita abstinencia en quien usa opioides.";
 
   function calcEquianalgesia({ fromKey = "morfina_iv", dose24h = 10, toKey = "oxicodona_vo", reductionPct = 30 }) {
     const f = OPIOID_TABLE[fromKey] || OPIOID_TABLE.morfina_iv;
@@ -1257,13 +1268,13 @@
     if (!st) return;
 
     if (activeCrisis === "cr-va") {
-      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">1. Algoritmo Vía Aérea Difícil (ASA 2022 / DAS) y Rescate CICO</div><div class="card-sub">Oxigenación prioritaria · Límite de intentos · Capnografía obligatoria</div></div><span class="badge danger">CICO</span></div>
+      st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">1. Algoritmo Vía Aérea Difícil (ASA 2022 / DAS 2015) y Rescate CICO</div><div class="card-sub">Oxigenación prioritaria · Límite de intentos · Capnografía obligatoria</div></div><span class="badge danger">CICO</span></div>
         <ol class="step-list">
           <li><strong>PLAN A — Intubación (Máx. 3 + 1 intentos):</strong> Posición en rampa, FiO2 100% + oxigenación apneica, videolaringoscopio + bougie.</li>
           <li><strong>PLAN B — Dispositivo Supraglótico 2ª gen. (Máx. 3 intentos):</strong> i-gel / ProSeal. Si oxigena → despertar, intubar por fibro a través de DSG o continuar si es seguro.</li>
           <li><strong>PLAN C — Mascarilla Facial:</strong> Dos manos, cánula oro/nasofaríngea, optimizar relajación (o revertir con <strong>Sugammadex 16 mg/kg = ${rnd(16*w,0)} mg</strong> tras rocuronio).</li>
           <li><strong>PLAN D — ¡CICO! (No Intubable, No Oxigenable):</strong> Pedir ayuda urgente + cirujano. <strong>Cricotiroidotomía bisturí-bougie-tubo:</strong> hoja #10 en membrana cricotiroidea (incisión vertical 8–10 cm si impalpable), girar 90°, pasar bougie, avanzar TET 6.0 mm con globo y confirmar <strong>capnografía</strong>.</li>
-        </ol><div class="source-line">Fuentes: ASA Difficult Airway 2022; DAS Guidelines Br J Anaesth 2015.</div></div>`;
+        </ol><div class="source-line">Fuentes: ASA Difficult Airway 2022; Difficult Airway Society 2025 (Ahmad et al., Br J Anaesth 2025).</div></div>`;
     } else if (activeCrisis === "cr-hm") {
       const hm = calcDantrolenoHM(w);
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">2. Crisis de Hipertermia Maligna (HM)</div><div class="card-sub">Dosis para ${w} kg · MHAUS 2024 / EMHG</div></div><span class="badge danger">Dantroleno</span></div>
@@ -1326,7 +1337,7 @@
           <div class="field"><label>Dosis total 24 h</label><input id="eq-dose" type="number" step="0.5" value="10"/></div>
           <div class="field"><label>Opioide destino</label><select id="eq-to">${Object.entries(OPIOID_TABLE).map(([k,v])=>`<option value="${k}" ${k==="oxicodona_vo"?"selected":""}>${esc(v.nombre)}</option>`).join("")}</select></div>
           <div class="field"><label>Reducción tolerancia cruzada (%)</label><input id="eq-red" type="number" value="30" min="0" max="75"/></div>
-        </div><div id="eq-out"></div><div class="source-line">Fuentes: APS/ASA Postoperative Pain 2016; CDC MME 2022. Metadona excluida de conversión lineal.</div></div>`;
+        </div><div id="eq-out"></div><div class="source-line">Fuentes: APS/ASA Postoperative Pain 2016; CDC MME 2022. Metadona excluida de conversión lineal. ${esc(EQ_NOTA_EXCLUIDOS)}</div></div>`;
       const upd = () => {
         const r = calcEquianalgesia({ fromKey: $("eq-from").value, dose24h: $("eq-dose").value, toKey: $("eq-to").value, reductionPct: $("eq-red").value });
         $("eq-out").innerHTML = `<div class="kpi-grid">
@@ -1364,21 +1375,21 @@
         `Mantenimiento: Sevoflurano 0.8–1.0 CAM (FGF 0.8–1 L/min) + Paracetamol 1 g + Dexametasona 4–8 mg + profilaxis NVPO.`,
         `Emersión: TOFR ≥ 0.90 (Sugammadex ${rnd(2*w,0)} mg si TOF ≥2 o Neostigmina + Atropina), extubar despierto.`
       ] },
-    { id: "p-tiva", titulo: "2. Anestesia Total Intravenosa (TIVA) Propofol + Remifentanilo", guia: "SIVA / AAGBI 2019 · NOM-006",
+    { id: "p-tiva", titulo: "2. Anestesia Total Intravenosa (TIVA) Propofol + Remifentanilo", guia: "SIVA / AAGBI 2019 · NOM-006-SSA3-2011",
       resumen: () => [
         `Indicaciones: Apfel ≥3, neurocirugía, cirugía vía aérea, sospecha/antecedente de Hipertermia Maligna.`,
         `Bombas dedicadas con válvula antirreflujo: Propofol 100–150 mcg/kg/min (ABW) + Remifentanilo 0.1–0.25 mcg/kg/min (LBW/IBW).`,
         `Monitoreo BIS/Entropía (40–60) obligatorio si se utiliza relajante neuromuscular.`,
         `Analgesia de transición 20–30 min antes del cierre (morfina 0.05–0.1 mg/kg o fentanilo + paracetamol/AINE).`
       ] },
-    { id: "p-isr", titulo: "3. Inducción de Secuencia Rápida (ISR) — Estómago Lleno", guia: "ASA Difficult Airway 2022 · NAP4",
+    { id: "p-isr", titulo: "3. Inducción de Secuencia Rápida (ISR) — Estómago Lleno", guia: "ASA Difficult Airway 2022 · NAP4 (2011)",
       resumen: (w, ibw, lbw) => [
         `Aspiración rígida lista, videolaringoscopio, tubo con guía, posición semi-Fowler 20–30°.`,
         `Preoxigenación 3–5 min + oxigenación apneica nasal 10–15 L/min.`,
         `Inducción secuencial: Propofol ${rnd(1.5*lbw,0)}–${rnd(2*lbw,0)} mg (o Etomidato ${rnd(0.3*lbw,0)} mg / Ketamina ${rnd(1.5*lbw,0)} mg si choque) + Rocuronio ISR ${rnd(1.2*ibw,0)} mg (1.2 mg/kg IBW) o Succinilcolina ${Math.min(rnd(1.2*w,0),150)} mg (TBW).`,
         `Intubar a 45–60 s, inflar globo inmediatamente y confirmar capnografía.`
       ] },
-    { id: "p-cesarea", titulo: "4. Anestesia Neuroaxial en Cesárea / Obstetricia", guia: "SOAP / ASA Obstetric 2016 · GPC CENETEC",
+    { id: "p-cesarea", titulo: "4. Anestesia Neuroaxial en Cesárea / Obstetricia", guia: "SOAP / ASA Obstetric 2016 · GPC CENETEC (clave y año POR PRECISAR)",
       resumen: () => [
         `Profilaxis aspiración (metoclopramida 10 mg IV + IBP/citrato), desplazamiento uterino izquierdo 15°, co-carga 10–15 mL/kg.`,
         `Subaracnoideo L3–L4 (Whitacre 25–27G): Bupivacaína hiperbárica 0.5% 9–11 mg + Fentanilo 15–20 mcg ± Morfina libre conservadores 100 mcg IT. Nivel T4.`,
@@ -1392,7 +1403,7 @@
         `Visualización continua de punta de aguja en plano, aspiración c/3–5 mL y presión baja (< 15 psi).`,
         `Sedación ligera opcional: Midazolam 1–2 mg + Fentanilo 25–50 mcg o Dexmedetomidina 0.3–0.5 mcg/kg/h.`
       ] },
-    { id: "p-mac", titulo: "6. Sedación Consciente / MAC (Fuera de Quirófano)", guia: "ASA Procedural Sedation 2018 · NOM-006",
+    { id: "p-mac", titulo: "6. Sedación Consciente / MAC (Fuera de Quirófano)", guia: "ASA Procedural Sedation 2018 · NOM-006-SSA3-2011",
       resumen: () => [
         `Monitoreo obligatorio: SpO2, PANI c/5 min, ECG continuo y <strong>capnografía nasal</strong>.`,
         `O2 suplementario 2–4 L/min; valoración de vía aérea y ayuno idénticos a anestesia general.`,
@@ -1408,7 +1419,7 @@
     { id: "p-analgesia", titulo: "8. Analgesia Postoperatoria Multimodal (UCPA y Piso)", guia: "PROSPECT / ASA 2016–2023",
       resumen: () => [
         `EVA 1–3: Paracetamol 1 g IV/VO c/6–8 h (máx. 4 g/d) + AINE (si TFG ≥50 y sin sangrado/úlcera).`,
-        `EVA 4–6: Base multimodal + Tramadol 50–100 mg IV lento c/8 h (máx. 400 mg/d) o Buprenorfina 0.15–0.3 mg.`,
+        `EVA 4–6: Base multimodal + Tramadol 50–100 mg IV lento c/8 h (máx. 400 mg/d; > 75 años máx. 300 mg/día; TFG < 30: c/12 h, máx. 200 mg/día) o Buprenorfina 0.15–0.3 mg.`,
         `EVA 7–10: Rescate IV titulado Morfina 2–3 mg c/10 min (o Fentanilo 25–50 mcg) + valorar PCA/bloqueo regional.`
       ] }
   ];
@@ -1419,14 +1430,15 @@
     { id: "celecoxib", nombre: "Celecoxib cápsulas 200 mg", grupo: "IV", dosis: "1 cápsula (200 mg) VO c/12–24 h con alimentos por 5 días (máx. 400 mg/día)", envase: "caja con 10 cápsulas", clase: "aine", renalMin: 50, embBlock: true, anticoagWarn: false },
     { id: "metamizol", nombre: "Metamizol sódico tabletas 500 mg", grupo: "IV", dosis: "1 tableta (500 mg) VO c/8 h por 3–5 días (máx. 2–3 g/día)", envase: "caja con 10 tabletas", clase: "pirazolona", renalMin: 30, embBlock: true, anticoagWarn: false },
     { id: "ondansetron", nombre: "Ondansetrón tabletas 8 mg", grupo: "IV", dosis: "1 tableta (8 mg) VO c/12 h si náusea/vómito por 2 días (máx. 24 mg/día)", envase: "caja con 10 tabletas", clase: "antiemetico", renalMin: 0, embBlock: false, anticoagWarn: false },
-    { id: "tramadol", nombre: "Tramadol cápsulas 50 mg (Psicotrópico Grupo II)", grupo: "II", dosis: "1 cápsula (50 mg) VO c/8 h si dolor moderado por 5 días (máx. 400 mg/día)", envase: "caja con 10 cápsulas", clase: "opioide", renalMin: 30, embBlock: true, anticoagWarn: false },
+    { id: "tramadol", nombre: "Tramadol cápsulas 50 mg (Psicotrópico Grupo II)", grupo: "II", dosis: "1 cápsula (50 mg) VO c/8 h si dolor moderado por 5 días (máx. 400 mg/día; > 75 años máx. 300 mg/día; TFG < 30: c/12 h, máx. 200 mg/día)", envase: "caja con 10 cápsulas", clase: "opioide", renalMin: 0, embBlock: true, anticoagWarn: false },
     { id: "buprenorfina", nombre: "Buprenorfina tabletas SL 0.2 mg (Estupefaciente Grupo I — COFEPRIS)", grupo: "I", dosis: "1 tableta (0.2 mg) SL c/8–12 h en dolor moderado-severo por 5 días (máx. 1.2 mg/día)", envase: "caja con 10 tabletas sublinguales", clase: "opioide", renalMin: 0, embBlock: true, anticoagWarn: false },
     { id: "clonazepam", nombre: "Clonazepam tabletas 0.5 mg (Psicotrópico Grupo II)", grupo: "II", dosis: "1/2 a 1 tableta (0.25–0.5 mg) VO dosis nocturna preoperatoria (máx. 2 mg/día)", envase: "caja con 30 tabletas", clase: "benzo", renalMin: 0, embBlock: true, anticoagWarn: false },
     { id: "diazepam", nombre: "Diazepam tabletas 5 mg (Psicotrópico Grupo II)", grupo: "II", dosis: "1 tableta (5 mg) VO dosis nocturna en espasmo/ansiedad (máx. 10 mg/día)", envase: "caja con 20 tabletas", clase: "benzo", renalMin: 0, embBlock: true, anticoagWarn: false },
     { id: "morfina_vo", nombre: "Morfina sulfato tabletas 10 mg (Estupefaciente Grupo I — COFEPRIS)", grupo: "I", dosis: "1 tableta (10 mg) VO c/4–6 h solo bajo protocolo de Clínica del Dolor", envase: "caja con 20 tabletas", clase: "opioide", renalMin: 30, embBlock: true, anticoagWarn: false }
   ];
 
-  function validateRxSelection({ selectedItems = [], alergias = "", gfr = 90, emb = false, anticoag = false }) {
+  const TRAMADOL_FALTA_DATO = "Capture edad y TFG: > 75 años máx. 300 mg/día; TFG < 30 c/12 h máx. 200 mg/día.";
+  function validateRxSelection({ selectedItems = [], alergias = "", gfr = 90, emb = false, anticoag = false, edad = null }) {
     const alLow = String(alergias || "").toLowerCase();
     const alerts = [], ordinarios = [], controlados = [];
     selectedItems.forEach((item) => {
@@ -1453,6 +1465,25 @@
         alerts.push({ sev: "warn", msg: `CANDADO ANTICOAGULACIÓN/NEUROAXIAL: ${med.nombre} incrementa riesgo hemorrágico GI/epidural.` });
       }
       const entry = { ...med, qty, qtyLetra: `${qty} (${numeroALetras(qty)})`, blocked };
+      const edadN = (edad !== null && edad !== "" && Number.isFinite(Number(edad))) ? Number(edad) : null;
+      if (med.id === "tramadol") {
+        if (gfr !== null && Number.isFinite(gfr) && gfr < 30) {
+          entry.dosis = "1 cápsula (50 mg) VO c/12 h si dolor moderado por 5 días (TFG < 30: máx. 200 mg/día)";
+          alerts.push({ sev: "warn", msg: `AJUSTE RENAL (TFG ${gfr} < 30): Tramadol c/12 h, máx. 200 mg/día (ficha técnica; Beers 2023).` });
+        } else if (edadN !== null && edadN > 75) {
+          entry.dosis = "1 cápsula (50 mg) VO c/8 h si dolor moderado por 5 días (> 75 años: máx. 300 mg/día)";
+          alerts.push({ sev: "warn", msg: `EDAD > 75 AÑOS: Tramadol máx. 300 mg/día (ficha técnica; Beers 2023).` });
+        }
+        if (edadN === null || gfr === null || !Number.isFinite(Number(gfr))) {
+          alerts.push({ sev: "warn", msg: TRAMADOL_FALTA_DATO });
+        }
+      }
+      if (med.id === "ketorolaco" && edadN !== null && edadN >= 65) {
+        alerts.push({ sev: "warn", msg: `EDAD ≥ 65 AÑOS: Ketorolaco 15 mg por dosis, máx. 60 mg/día, máx. 5 días (ficha técnica).` });
+      }
+      if (med.clase === "benzo" && edadN !== null && edadN >= 65) {
+        alerts.push({ sev: "warn", msg: `AVISO BEERS 2023 (≥ 65 AÑOS): ${med.nombre} aumenta el riesgo de caídas y delirium; evitar si es posible.` });
+      }
       if (med.grupo === "I") {
         alerts.push({ sev: "danger", msg: `CONTROLADO GRUPO I (ESTUPEFACIENTE): ${med.nombre} exige Recetario Especial con código de barras COFEPRIS (LGS Art. 240–242).` });
         controlados.push(entry);
@@ -1464,6 +1495,9 @@
     return { alerts, ordinarios, controlados, hasBlocks: alerts.some((a) => a.sev === "danger") };
   }
 
+  /* v1.14 · La receta exige una ficha real activa; el paciente DEMO solo sirve para demostrar los cálculos. */
+  const RX_SIN_FICHA_MSG = "Active o cree una ficha para recetar";
+  function rxDisponible(px) { return !!px && !px.isDemo; }
   let activeRxView = "prot";
   let rxSelectedState = { paracetamol: { checked: true, qty: 1 }, ondansetron: { checked: true, qty: 1 } };
 
@@ -1487,6 +1521,11 @@
         const txt = `${pr.titulo}\n${pr.guia}\n` + pr.resumen(pCalc.tbw, pCalc.ibw, pCalc.lbw).map((s, i) => `${i+1}. ${s.replace(/<[^>]+>/g, "")}`).join("\n");
         navigator.clipboard && navigator.clipboard.writeText(txt).then(() => showToast("Protocolo copiado")).catch(() => showToast("Copia manual requerida"));
       }));
+    } else if (!rxDisponible(px)) {
+      st.innerHTML = `<div class="card"><div class="card-hd">
+        <div><div class="card-title">Receta Médica Art. 29–30 RIS (México)</div><div class="card-sub">Sin ficha activa</div></div>
+        <span class="badge gold">RIS 29–30</span></div>
+        <div class="res-box warn" id="rx-sin-ficha" style="font-size:13px"><strong>${esc(RX_SIN_FICHA_MSG)}</strong></div></div>`;
     } else {
       st.innerHTML = `<div class="card"><div class="card-hd">
         <div><div class="card-title">Receta Médica Art. 29–30 RIS (México)</div><div class="card-sub">Paciente: ${esc(px.ini)} · ${px.edad}a · ${px.peso} kg · TFG ${gfr ?? "N/D"} mL/min · Alergias: ${esc(px.alergias || "Negadas")}</div></div>
@@ -1522,7 +1561,7 @@
           rxSelectedState[mid] = { checked: chk.checked, qty };
           if (chk.checked) items.push({ id: mid, qty });
         });
-        const v = validateRxSelection({ selectedItems: items, alergias: px.alergias, gfr, emb: px.emb, anticoag: px.anticoag });
+        const v = validateRxSelection({ selectedItems: items, alergias: px.alergias, gfr, emb: px.emb, anticoag: px.anticoag, edad: px.edad });
         $("rx-alerts").innerHTML = v.alerts.map((a) => `<div class="res-box ${a.sev}" style="margin-top:6px;font-size:12.5px">${esc(a.msg)}</div>`).join("");
         $("rx-preview").textContent = buildRecetaText(v, $("rx-px-name").value || px.ini, $("rx-dx").value, px);
         rxLastItems = items;
@@ -1576,7 +1615,7 @@
     const s = src || {};
     const px = s.px || getActivePatient();
     const gfr = calcCKDEPI2021(px.cr, px.edad, px.sexo);
-    const v = validateRxSelection({ selectedItems: s.items || [], alergias: px.alergias, gfr, emb: px.emb, anticoag: px.anticoag });
+    const v = validateRxSelection({ selectedItems: s.items || [], alergias: px.alergias, gfr, emb: px.emb, anticoag: px.anticoag, edad: px.edad });
     if (!raRecetarioEnabled(v)) return null;
     const pos = (x) => { const n = Number(x); return Number.isFinite(n) && n > 0 ? n : null; };
     const items = v.ordinarios.concat(v.controlados).map((m) => {
@@ -1813,8 +1852,15 @@
   }
 
   /* v1.5 · Anonimizado estricto (RACore 1.1, perfil ra-estricto). TODO texto que sale a la IA pasa por aiGuard. */
+  function aiKnownFrom(nombreCapturado) {
+    const full = String(nombreCapturado || "").replace(/\s+/g, " ").trim();
+    const nombre = [];
+    if (full) { nombre.push(full); full.split(" ").forEach((w) => { if (w.length >= 2 && nombre.indexOf(w) < 0) nombre.push(w); }); }
+    return { nombre: nombre, apellidos: [], folio: [], fnac: [], telefono: [], curp: [], extra: [] };
+  }
   function aiKnown() {
-    return { nombre: [], apellidos: [], folio: [], fnac: [], telefono: [], curp: [], extra: [] };
+    const el = document.getElementById("rx-px-name");
+    return aiKnownFrom(el ? el.value : "");
   }
   function aiPrepare(partes) {
     if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") return null;
@@ -1925,7 +1971,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 67 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 72 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -2020,7 +2066,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.12//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.15//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2184,14 +2230,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (67 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (72 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.12'", ANEST_CFG.cacheName === "anest-assist-v1.12");
+    t("01. CACHE_NAME === 'anest-assist-v1.15'", ANEST_CFG.cacheName === "anest-assist-v1.15");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2284,7 +2330,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.12");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.15");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2531,6 +2577,57 @@
     t("67. v1.12: Fin de guardia usa hoja propia (modal-fin-guardia) y no confirm() nativo", (function () {
       const src = Array.from(document.scripts).map((x) => x.textContent).join("\n");
       return !!$("modal-fin-guardia") && !!$("btn-fin-guardia-ok") && typeof openFinGuardiaSheet === "function" && !/[(=!&|]\s*(window\.)?confirm\s*\(/.test(src);
+    })());
+    t("68. v1.13: el nombre capturado en la receta se pasa como known.nombre al filtro de RACore y se oculta antes de la IA", (function () {
+      const k = aiKnownFrom("María Fernanda Pérez");
+      if (!(k.nombre.indexOf("Fernanda") >= 0 && aiKnownFrom("").nombre.length === 0 && Array.isArray(k.apellidos))) return false;
+      const r = RAC.pii.prepareForAi("Paciente María Fernanda Pérez con dolor", { profile: "ra-estricto", known: k });
+      return !!r && !/Fernanda/.test(String(r.text));
+    })());
+    t("69. v1.14: tramadol con pauta por edad/TFG (sin bloqueo), ketorolaco ≥ 65 años, aviso Beers en benzodiacepinas y receta desactivada sin ficha real", (function () {
+      const v = (id, o) => validateRxSelection(Object.assign({ selectedItems: [{ id: id, qty: 1 }] }, o || {}));
+      const trRen = v("tramadol", { gfr: 25, edad: 50 });
+      const trAnc = v("tramadol", { gfr: 80, edad: 80 });
+      const trJov = v("tramadol", { gfr: 80, edad: 40 });
+      const ket = v("ketorolaco", { gfr: 80, edad: 70 });
+      const ketJov = v("ketorolaco", { gfr: 80, edad: 40 });
+      const dz = v("diazepam", { edad: 70 }), cl = v("clonazepam", { edad: 66 }), dzJov = v("diazepam", { edad: 40 });
+      const tieneW = (r, re) => r.alerts.some((x) => x.sev === "warn" && re.test(x.msg));
+      return trRen.controlados[0].blocked === false && /c\/12 h/.test(trRen.controlados[0].dosis) && tieneW(trRen, /máx\. 200 mg\/día/) &&
+        tieneW(trAnc, /máx\. 300 mg\/día/) && !tieneW(trJov, /máx\. (200|300) mg/) &&
+        tieneW(ket, /15 mg por dosis, máx\. 60 mg\/día, máx\. 5 días/) && !tieneW(ketJov, /15 mg por dosis/) &&
+        tieneW(dz, /BEERS 2023/) && tieneW(cl, /BEERS 2023/) && !tieneW(dzJov, /BEERS/) &&
+        rxDisponible({ id: "x", ini: "A.B." }) === true && rxDisponible({ isDemo: true }) === false && RX_SIN_FICHA_MSG === "Active o cree una ficha para recetar";
+    })());
+    t("70. v1.15: lidocaína IV ≤ 1.5 mg/kg/h con aviso, equianalgesia sin buprenorfina ni nalbufina, líquidos sin reposición de ayuno con claros ≤ 2 h y citas POR PRECISAR", (function () {
+      const ok25 = calcBombaTIVA({ drugKey: "lidocaina", mode: "dose_to_ml", peso: 70, concMcgMl: 20000, value: 25 });
+      const ok33 = calcBombaTIVA({ drugKey: "lidocaina", mode: "dose_to_ml", peso: 70, concMcgMl: 20000, value: 33 });
+      const prop = calcBombaTIVA({ drugKey: "propofol", mode: "dose_to_ml", peso: 70, concMcgMl: 10000, value: 200 });
+      const ayu = calcLiquidosABL({ peso: 70, horasAyuno: 6, clarosHasta2h: false });
+      const claros = calcLiquidosABL({ peso: 70, horasAyuno: 6, clarosHasta2h: true });
+      return ok25.avisoLido === false && ok33.avisoLido === true && prop.avisoLido === false &&
+        /1\.5 mg\/kg\/h/.test(TIVA_DRUGS.lidocaina.rango) && /Foo, Anaesthesia 2021/.test(TIVA_DRUGS.lidocaina.nota) &&
+        !OPIOID_TABLE.bupre_sl && !OPIOID_TABLE.nalbufina_iv && /CDC 2022/.test(EQ_NOTA_EXCLUIDOS) && /nalbufina precipita abstinencia/.test(EQ_NOTA_EXCLUIDOS) &&
+        ayu.deficitTotal === 660 && claros.deficitTotal === 0 && claros.mantH === ayu.mantH &&
+        /balance cercano a cero/.test(LIQ_OBJETIVO_MSG) && /tercer espacio/.test(LIQ_OBJETIVO_MSG) &&
+        ANEST_PROTOCOLS.every((p) => /\d{4}/.test(p.guia)) && ANEST_PROTOCOLS.some((p) => /GPC CENETEC \(clave y año POR PRECISAR\)/.test(p.guia));
+    })());
+    t("71. v1.15: la 1.ª hora de líquidos no suma pérdida quirúrgica («tercer espacio») y el protocolo de analgesia lleva los ajustes de tramadol", (function () {
+      const base = calcLiquidosABL({ peso: 70, horasAyuno: 6, tipoCx: "minima" }), mayor = calcLiquidosABL({ peso: 70, horasAyuno: 6, tipoCx: "mayor" });
+      const pAn = ANEST_PROTOCOLS.find((p) => p.id === "p-analgesia");
+      const txt = pAn.resumen(70, 66, 56).join(" ");
+      return base.primeraHora === 110 + 330 && mayor.primeraHora === base.primeraHora && mayor.perdCxH > base.perdCxH &&
+        /> 75 años máx\. 300 mg\/día/.test(txt) && /TFG < 30: c\/12 h, máx\. 200 mg\/día/.test(txt);
+    })());
+    t("72. v1.15 (ajuste): lidocaína IV evalúa 1.5 mg/kg/h por peso ideal, tramadol sin edad/TFG avisa y citas corregidas", (function () {
+      const ibw = calcPesosInduccion({ sexo: "M", peso: 120, talla: 170, edad: 40 }).ibw;
+      const real = calcBombaTIVA({ drugKey: "lidocaina", mode: "ml_to_dose", peso: 120, concMcgMl: 20000, value: 7.5 });
+      const ideal = calcBombaTIVA({ drugKey: "lidocaina", mode: "ml_to_dose", peso: 120, concMcgMl: 20000, value: 7.5, pesoIdeal: ibw });
+      const trSin = validateRxSelection({ selectedItems: [{ id: "tramadol", qty: 1 }], gfr: null, edad: null });
+      const trCon = validateRxSelection({ selectedItems: [{ id: "tramadol", qty: 1 }], gfr: 80, edad: 40 });
+      const falta = (r) => r.alerts.some((x) => x.sev === "warn" && /Capture edad y TFG: > 75 años máx\. 300 mg\/día; TFG < 30 c\/12 h máx\. 200 mg\/día/.test(x.msg));
+      return ibw > 65 && ibw < 67 && real.mgPorHora === 150 && real.avisoLido === false && ideal.avisoLido === true &&
+        falta(trSin) && !falta(trCon);
     })());
     return res;
   }
