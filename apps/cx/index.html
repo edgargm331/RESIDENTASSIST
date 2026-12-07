@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Cx Assist v1.12 · Tema "Base44" (Núcleo Resident Assist)
+       Cx Assist v1.13 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -613,7 +613,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Guardia Cirugía General</span>
-        <h1>Cx Assist <span class="spec-pill">CX · v1.12</span></h1>
+        <h1>Cx Assist <span class="spec-pill">CX · v1.13</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -842,15 +842,16 @@
                 <label class="field">Peso (kg)<input type="number" id="liq-peso" step="0.5" min="2" max="250" placeholder="70" /></label>
                 <label class="field">% SCQ quemada (si aplica)<input type="number" id="liq-scq" step="1" min="0" max="100" placeholder="0" /></label>
               </div>
-              <label class="field" style="margin-top:10px">Horas transcurridas desde quemadura (0–8 h)<input type="number" id="liq-hrs" step="0.5" min="0" max="24" value="0" /></label>
+              <label class="field" style="margin-top:10px">Horas transcurridas desde quemadura (0–24 h)<input type="number" id="liq-hrs" step="0.5" min="0" max="24" value="0" /></label>
+              <label class="field" style="margin-top:10px">Volumen ya administrado desde la quemadura, incluido el prehospitalario (mL)<input type="number" id="liq-ya" inputmode="decimal" step="50" min="0" placeholder="0" /></label>
             </div>
             <div class="metric-row">
               <div class="metric-box"><div class="metric-label">Holliday-Segar</div><div class="metric-val" id="liq-hs-val">--</div><div class="metric-sub" id="liq-hs-sub">mL/24h (mL/h)</div></div>
-              <div class="metric-box"><div class="metric-label">Parkland (24 h)</div><div class="metric-val" id="liq-pk-val">--</div><div class="metric-sub" id="liq-pk-sub">Hartmann 4 mL/kg/%</div></div>
+              <div class="metric-box"><div class="metric-label">Parkland (24 h)</div><div class="metric-val" id="liq-pk-val">--</div><div class="metric-sub" id="liq-pk-sub">Hartmann 2 mL/kg/%</div></div>
             </div>
             <div id="liq-res" class="alert"></div>
             <div class="btn-stack"><button type="button" class="btn btn-secondary btn-lg" id="btn-liq-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button></div>
-            <div class="ref-text">Fórmula de Parkland (Baxter 1968): 4 mL × kg × %SCQ (50 % en primeras 8 h desde el evento, 50 % siguientes 16 h; titular a diuresis 0.5–1 mL/kg/h). Holliday-Segar (1957).</div>
+            <div class="ref-text">Parkland (ATLS 10.ª ed., 2018): adultos 2 mL × kg × %SCQ; niños 3 mL/kg/%SCQ; quemadura eléctrica 4 mL/kg/%SCQ (la calculadora usa 2 mL/kg). 50 % en las primeras 8 h desde la quemadura menos lo ya administrado; el resto en las 16 h siguientes. Titular por diuresis: 0.5 mL/kg/h adulto, 1 mL/kg/h niño &lt; 30 kg. Holliday-Segar (1957).</div>
           </div>
         </div>
 
@@ -1551,7 +1552,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Cx Assist v1.12</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Cx Assist v1.13</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico quirúrgico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1616,7 +1617,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.12</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.13</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1656,8 +1657,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (54 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (54)</button>
+        <h4>Autodiagnóstico determinístico (57 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (57)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1764,7 +1765,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → CX ASSIST)
       ======================================================= */
-      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.12", prefix: "ra_v1_" };
+      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.13", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2083,29 +2084,55 @@
         if (peso <= 20) return 1000 + (peso - 10) * 50;
         return 1500 + (peso - 20) * 20;
       }
-      function computeParkland(peso, scq, hrsElapsed) {
+      function computeParkland(peso, scq, hrsElapsed, yaMl) {
         if (!Number.isFinite(peso) || peso <= 0 || !Number.isFinite(scq) || scq <= 0) return null;
-        const total24 = 4 * peso * scq;
+        const total24 = 2 * peso * scq;                 // adultos 2 mL/kg/%SCQ (ATLS 10.ª ed., 2018)
         const first8 = total24 / 2;
-        const remH = Math.max(1, 8 - (Number.isFinite(hrsElapsed) ? Math.min(7, Math.max(0, hrsElapsed)) : 0));
-        return { total24, first8, rateFirst8: first8 / remH, rateNext16: (total24 / 2) / 16, remH };
+        const yaVacio = !Number.isFinite(yaMl);
+        const ya = !yaVacio && yaMl > 0 ? yaMl : 0;
+        const h = Number.isFinite(hrsElapsed) ? Math.min(24, Math.max(0, hrsElapsed)) : 0;
+        const asume0 = yaVacio && h >= 2;
+        // Llegada tardía: no reponer de golpe lo atrasado; nunca todo en 1 h (DECISIONES-MEDICO fila 50).
+        const fuera = h >= 22;                         // quedan < 2 h para la hora 24: no se calcula tasa
+        const tardia = h >= 6 && h < 22;               // quedan < 2 h para la hora 8 (o ya pasó): sin fase de 8 h
+        const fase8 = h < 6;
+        const meta = fase8 ? first8 : total24;
+        const superada = !fuera && ya >= meta;
+        const pendiente = fuera ? null : Math.max(0, meta - ya);
+        const remH = fuera ? null : (fase8 ? 8 : 24) - h;
+        const rate = fuera || superada ? null : pendiente / remH;
+        const sig16 = fase8 ? (ya > first8 ? (total24 - ya) / 16 : first8 / 16) : null;
+        return { total24, first8, ya, h, yaVacio, asume0, pendiente, fase8, tardia, fuera, superada, exceso: superada ? ya - meta : 0, remH, rate, rateFirst8: rate, rateNext16: sig16 !== null && sig16 > 0 ? sig16 : null };
+      }
+      function parklandTexto(pk, html) {
+        const b = (t) => html ? "<strong>" + t + "</strong>" : t, r = (x) => Math.round(x), rh = (x) => Math.round(x * 10) / 10;
+        let t = "Total 24 h = " + b(r(pk.total24) + " mL") + " de Ringer Lactato (2 mL/kg/%SCQ, adulto). ";
+        if (pk.asume0) t += "Se asume 0 mL ya administrados. ";
+        if (pk.fuera) return t + "Fuera de la ventana útil de Parkland: titular por diuresis (0.5 mL/kg/h adulto; 1 mL/kg/h niño < 30 kg). Ya administrado: " + r(pk.ya) + " mL.";
+        if (pk.tardia) t += "Llegada tardía: no reponer de golpe lo atrasado; el pendiente se reparte hasta la hora 24 y se titula por diuresis. ";
+        t += (pk.fase8 ? "Primeras 8 h: " + r(pk.first8) + " mL; " : "Total 24 h: ") + "ya administrado: " + r(pk.ya) + " mL. ";
+        if (pk.superada) t += "Ya se superó la meta (+" + r(pk.exceso) + " mL): no suspender líquidos; bajar la tasa y titular por diuresis; vigilar sobrerreanimación.";
+        else t += "Pendiente " + r(pk.pendiente) + " mL a " + b(r(pk.rate) + " mL/h") + " en las " + rh(pk.remH) + " h que faltan hasta la hora " + (pk.fase8 ? "8" : "24") + ".";
+        if (pk.fase8 && pk.rateNext16 !== null) t += " Siguientes 16 h: " + b(r(pk.rateNext16) + " mL/h") + ".";
+        return t;
       }
       function calcLiq() {
-        const p = parseFloat($("liq-peso").value), scq = parseFloat($("liq-scq").value) || 0, hrs = parseFloat($("liq-hrs").value) || 0;
-        const hs = computeHollidaySegar(p), pk = computeParkland(p, scq, hrs);
+        const p = parseFloat($("liq-peso").value), scq = parseFloat($("liq-scq").value) || 0, hrs = parseFloat($("liq-hrs").value) || 0, ya = parseFloat($("liq-ya").value);
+        const hs = computeHollidaySegar(p), pk = computeParkland(p, scq, hrs, ya);
         $("liq-hs-val").textContent = hs ? Math.round(hs) : "--";
         $("liq-hs-sub").textContent = hs ? (hs / 24).toFixed(1) + " mL/h (base)" : "mL/24h (mL/h)";
         $("liq-pk-val").textContent = pk ? Math.round(pk.total24) : "--";
-        $("liq-pk-sub").textContent = pk ? Math.round(pk.rateFirst8) + " mL/h (próx. " + pk.remH + "h)" : "Hartmann 4 mL/kg/%";
+        $("liq-pk-sub").textContent = pk ? (pk.fuera ? "Titular por diuresis" : pk.superada ? "Meta superada: titular" : Math.round(pk.rate) + " mL/h (próx. " + (Math.round(pk.remH * 10) / 10) + "h)") : "Hartmann 2 mL/kg/%";
         if (!hs) { $("liq-badge").textContent = "--"; $("tile-liq-val").textContent = "--"; $("liq-res").innerHTML = ""; return; }
         $("liq-badge").textContent = pk ? "Parkland" : Math.round(hs / 24) + " mL/h";
         $("tile-liq-val").textContent = pk ? Math.round(pk.total24 / 1000 * 10) / 10 + " L" : Math.round(hs / 24) + " mL/h";
         $("liq-res").className = "alert " + (pk ? "warn" : "ok");
         $("liq-res").innerHTML = pk
-          ? "<strong>Parkland (" + p + " kg · " + scq + " % SCQ):</strong> Total 24 h = <strong>" + Math.round(pk.total24) + " mL</strong> de Ringer Lactato. Primeras 8 h: " + Math.round(pk.first8) + " mL (a <strong>" + Math.round(pk.rateFirst8) + " mL/h</strong> en las " + pk.remH + " h restantes); siguientes 16 h: <strong>" + Math.round(pk.rateNext16) + " mL/h</strong>. Titular a diuresis 0.5–1 mL/kg/h."
+          ? "<strong>Parkland (" + p + " kg · " + scq + " % SCQ):</strong> " + parklandTexto(pk, true) +
+          " <strong>Titular por diuresis:</strong> 0.5 mL/kg/h adulto; 1 mL/kg/h niño &lt; 30 kg. Niños: 3 mL/kg/%SCQ; quemadura eléctrica: 4 mL/kg/%SCQ (esta calculadora usa 2 mL/kg). ATLS 10.ª ed. (2018)."
           : "<strong>Mantenimiento basal (Holliday-Segar " + p + " kg):</strong> " + Math.round(hs) + " mL/24 h (" + (hs / 24).toFixed(1) + " mL/h). Recordar reponer pérdidas por SNG/drenajes 1:1 con cristaloide balanceado.";
         calcSummaries.liq = pk
-          ? "Reanimación Parkland (" + p + " kg, " + scq + "% SCQ): " + Math.round(pk.total24) + " mL Hartmann/24h (" + Math.round(pk.rateFirst8) + " mL/h primeras " + pk.remH + "h; " + Math.round(pk.rateNext16) + " mL/h siguientes 16h)."
+          ? "Reanimación Parkland (" + p + " kg, " + scq + "% SCQ): " + parklandTexto(pk, false) + " Titular por diuresis 0.5 mL/kg/h adulto (1 mL/kg/h niño < 30 kg); niños 3 mL/kg/%SCQ. ATLS 10.ª ed. (2018)."
           : "Líquidos basales (Holliday-Segar " + p + " kg): " + Math.round(hs) + " mL/24h (" + (hs / 24).toFixed(1) + " mL/h).";
       }
 
@@ -2371,7 +2398,7 @@
       ["asa-clase", "asa-urg"].forEach((id) => $(id).addEventListener("change", calcRcri));
       document.querySelectorAll(".rcri-in").forEach((e) => e.addEventListener("change", calcRcri));
       ["hep-bil", "hep-inr", "hep-cr", "hep-na", "hep-alb", "hep-asc", "hep-enc", "hep-dial"].forEach((id) => { $(id).addEventListener("input", calcHepato); $(id).addEventListener("change", calcHepato); });
-      ["liq-peso", "liq-scq", "liq-hrs"].forEach((id) => $(id).addEventListener("input", calcLiq));
+      ["liq-peso", "liq-scq", "liq-hrs", "liq-ya"].forEach((id) => $(id).addEventListener("input", calcLiq));
       ["nut-peso", "nut-talla", "nut-est", "nut-enf", "nut-70"].forEach((id) => { $(id).addEventListener("input", calcNutri); $(id).addEventListener("change", calcNutri); });
       ["cla-grado", "cla-d"].forEach((id) => $(id).addEventListener("change", calcClavien));
       $("her-tipo").addEventListener("change", calcHerida);
@@ -3618,7 +3645,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 54 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 57 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3733,7 +3760,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 54 Pruebas Determinísticas Quirúrgicas
+      // 57 Pruebas Determinísticas Quirúrgicas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["v1.12 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", () => !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })()],
@@ -3752,8 +3779,11 @@
           ["Holliday-Segar 8 kg = 800 mL", () => computeHollidaySegar(8) === 800],
           ["Holliday-Segar 15 kg = 1250 mL", () => computeHollidaySegar(15) === 1250],
           ["Holliday-Segar 70 kg = 2500 mL", () => computeHollidaySegar(70) === 2500],
-          ["Parkland 70 kg 30% SCQ = 8400 mL", () => computeParkland(70, 30, 0).total24 === 8400],
-          ["Parkland ajusta tasa con 2 h transcurridas", () => Math.round(computeParkland(70, 30, 2).rateFirst8) === 700],
+          ["v1.13 Parkland adulto 2 mL/kg/%SCQ: 70 kg 30 % SCQ = 4200 mL; con 2 h transcurridas, 2100 mL en 6 h = 350 mL/h", () => { const k = computeParkland(70, 30, 2, 0); return k.total24 === 4200 && Math.round(k.rate) === 350; }],
+          ["v1.13 Parkland 70 kg 40 % SCQ, 3 h, 0 mL dados: 2800 mL en 5 h = 560 mL/h", () => { const k = computeParkland(70, 40, 3, 0); return k.total24 === 5600 && k.first8 === 2800 && k.remH === 5 && Math.round(k.rate) === 560; }],
+          ["v1.13 Parkland 70 kg 40 % SCQ, 7 h, 2000 mL dados: sin fase de 8 h, pendiente 3600 mL en 17 h ≈ 212 mL/h con aviso de llegada tardía; nunca todo en 1 h", () => { const k = computeParkland(70, 40, 7, 2000), m = computeParkland(70, 40, 10, 2800), t = parklandTexto(k, false); return k.total24 === 5600 && k.tardia && !k.fase8 && k.pendiente === 3600 && k.remH === 17 && Math.round(k.rate) === 212 && t.indexOf("Llegada tardía") !== -1 && !m.fase8 && m.pendiente === 2800 && m.remH === 14 && Math.round(m.rate) === 200; }],
+          ["v1.13 Parkland 70 kg 40 % SCQ, 4 h, 3000 mL dados: «ya se superó la meta» (+200 mL), no suspender, 16 h siguientes ≈ 163 mL/h y nunca «0 mL/h»", () => { const k = computeParkland(70, 40, 4, 3000), t = parklandTexto(k, false); return k.superada && k.exceso === 200 && k.rate === null && Math.round(k.rateNext16) === 163 && t.indexOf("Ya se superó la meta (+200 mL)") !== -1 && t.indexOf("no suspender líquidos") !== -1 && t.indexOf("0 mL/h") === -1; }],
+          ["v1.13 Parkland 70 kg 40 % SCQ, 23 h: fuera de la ventana útil, sin tasa, titular por diuresis; sin ya administrado a ≥ 2 h se asume 0 mL", () => { const k = computeParkland(70, 40, 23, 0), a = computeParkland(70, 40, 3, NaN), t = parklandTexto(k, false); return k.fuera && k.rate === null && t.indexOf("Fuera de la ventana útil de Parkland") !== -1 && t.indexOf("mL/h</") === -1 && a.asume0 && parklandTexto(a, false).indexOf("Se asume 0 mL ya administrados") !== -1 && !computeParkland(70, 40, 1, NaN).asume0; }],
           ["GBS bajo riesgo = 0", () => computeGbs("M", 14, 24, 120, 80, false, false, false, false) === 0],
           ["GBS alto riesgo con choque y Hb < 10", () => computeGbs("M", 8.5, 70, 85, 115, true, true, false, false) >= 14],
           ["GBS diferencia umbral Hb mujer (11.5 = +1)", () => computeGbs("F", 11.5, 24, 120, 80, false, false, false, false) === 1],
