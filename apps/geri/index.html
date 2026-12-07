@@ -45,7 +45,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.11 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.14 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1665,7 +1665,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.11</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.14</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -1788,7 +1788,7 @@
           </button>
           <button type="button" class="tile" data-calc-group="vgi" data-panel="vgi-acb">
             <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-pill"/></svg></span><span class="tile-val" id="tv-acb">ACB 0</span></div>
-            <div class="tile-body"><span class="tile-title">ACB y Beers 2023</span><span class="tile-sub">Anticolinérgica · STOPP</span></div>
+            <div class="tile-body"><span class="tile-title">ACB y Beers 2023</span><span class="tile-sub">Anticolinérgica · STOPP/START v3 2023</span></div>
           </button>
           <button type="button" class="tile" data-calc-group="vgi" data-panel="vgi-renal">
             <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-drop"/></svg></span><span class="tile-val" id="tv-renal">-- mL</span></div>
@@ -1825,7 +1825,7 @@
               <button type="button" class="btn btn-primary" data-send-note="barthel">Enviar a Nota VGI</button>
               <button type="button" class="btn btn-secondary" id="btn-barthel-reset">Reiniciar 100</button>
             </div>
-            <p class="ref-text">Mahoney FI, Barthel DW (1965); CENETEC GPC Valoración Geriátrica Integral. Cortes: 100 ind., 60–95 leve, 40–55 moderada, 20–35 severa, &lt;20 total.</p>
+            <p class="ref-text">Mahoney FI, Barthel DW (1965); CENETEC GPC Valoración Geriátrica Integral (clave y año: POR PRECISAR). Cortes: 100 ind., 60–95 leve, 40–55 moderada, 20–35 severa, &lt;20 total.</p>
           </div>
         </div>
 
@@ -1911,9 +1911,9 @@
               <div class="metric-box" id="frail-mbox"><div class="metric-label">FRAIL</div><div class="metric-val" id="frail-score">0/5</div><div class="metric-sub" id="frail-cat">Robusto</div></div>
               <div class="metric-box" id="cfs-mbox"><div class="metric-label">CFS</div><div class="metric-val" id="cfs-score">3</div><div class="metric-sub" id="cfs-cat">Manejándose bien</div></div>
             </div>
-            <div class="alert ok" id="fragil-alert">Metas estándar: HbA1c &lt;7.0–7.5 %, PA &lt;130/80 mmHg si bien tolerada. Promover ejercicio multicomponente y proteína 1.0–1.2 g/kg/d.</div>
+            <div class="alert ok" id="fragil-alert">Metas estándar: HbA1c &lt; 7.0–7.5 % (ADA 2026 sec. 13), PA &lt; 130/80 mmHg si se tolera (AHA/ACC 2025). Promover ejercicio multicomponente y proteína 1.0–1.2 g/kg/d.</div>
             <div class="btn-row"><button type="button" class="btn btn-primary btn-block" data-send-note="fragil">Enviar a Nota VGI</button></div>
-            <p class="ref-text">Morley JE (FRAIL, 2012); Rockwood K (CFS 2.0, 2020); ADA Standards of Care Older Adults 2025 (flexibilizar HbA1c 8.0–8.5 % y PA &lt;150/90 en CFS &ge;6).</p>
+            <p class="ref-text">Morley JE (FRAIL, 2012); Rockwood K (CFS 2.0, 2020); ADA Standards of Care 2026, sec. 13 (HbA1c &lt; 8.0 % en salud compleja; en muy compleja sin depender de la HbA1c y evitando hipoglucemia); AHA/ACC 2025 (PA: &lt; 130/80 si se tolera; individualizar en fragilidad).</p>
           </div>
         </div>
 
@@ -2067,8 +2067,8 @@
                 <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="3" data-beers="Antiespasmódico (Beers): evitar salvo cuidado paliativo" data-name="Butilhioscina" /> Butilhioscina (ACB 3)</label>
                 <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="2" data-beers="Antiepiléptico: hiponatremia y sedación" data-name="Carbamazepina" /> Carbamazepina (ACB 2)</label>
                 <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="2" data-beers="Relajante muscular (Beers): pobre tolerancia geriátrica" data-name="Ciclobenzaprina" /> Ciclobenzaprina (ACB 2)</label>
-                <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="2" data-beers="Riesgo de delirium y síndrome serotoninérgico" data-name="Tramadol" /> Tramadol (ACB 2)</label>
-                <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="1" data-beers="Antipsicótico atípico: vigilar sedación/ortostatismo" data-name="Quetiapina" /> Quetiapina (ACB 1)</label>
+                <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="2" data-beers="Riesgo de delirium y síndrome serotoninérgico. Carga anticolinérgica (ACB 2): POR PRECISAR" data-name="Tramadol" /> Tramadol (ACB 2)</label>
+                <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="3" data-beers="Antipsicótico atípico: vigilar sedación/ortostatismo" data-name="Quetiapina" /> Quetiapina (ACB 3)</label>
                 <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="1" data-beers="Antipsicótico típico: CONTRAINDICADO en Parkinson/Lewy" data-name="Haloperidol" /> Haloperidol (ACB 1)</label>
                 <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="1" data-beers="Diurético de asa: riesgo de depleción de volumen e hipotensión" data-name="Furosemida" /> Furosemida (ACB 1)</label>
                 <label class="check-pill"><input type="checkbox" class="vgi-acb-chk" data-acb="1" data-beers="Evitar >0.125 mg/d en adulto mayor (Beers)" data-name="Digoxina" /> Digoxina (ACB 1)</label>
@@ -2864,9 +2864,9 @@
       <div class="foot-badges">
         <span><svg class="ic"><use href="#i-shield"/></svg> 100 % Offline · LFPDPPP</span>
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
-        <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP-START</span>
+        <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.11 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.14 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -3022,9 +3022,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (57 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (61 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 57 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 61 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -3390,13 +3390,13 @@
           9: "Enfermo terminal"
         };
         let lvl = "ok";
-        let targets = "Metas estándar: HbA1c <7.0–7.5 %, PA <130/80 mmHg si bien tolerada. Ejercicio multicomponente y proteína 1.0–1.2 g/kg/d.";
+        let targets = "Metas estándar (adulto mayor sano): HbA1c < 7.0–7.5 % (ADA 2026 sec. 13), PA < 130/80 mmHg si se tolera (AHA/ACC 2025). Ejercicio multicomponente y proteína 1.0–1.2 g/kg/d.";
         if (l >= 6) {
           lvl = "danger";
-          targets = "CFS >=6 (Fragilidad moderada-severa): FLEXIBILIZAR metas — HbA1c 8.0–8.5 % (evitar hipoglucemia), PA objetivo 140–150/90 mmHg si asintomático, deprescribir preventivos de largo plazo y priorizar calidad de vida.";
+          targets = "CFS >=6 (Fragilidad moderada o mayor; salud muy compleja): FLEXIBILIZAR metas — sin depender de la HbA1c; evitar hipoglucemia (ADA 2026 sec. 13). PA: individualizar según fragilidad y tolerancia (AHA/ACC 2025). Deprescribir preventivos de largo plazo y priorizar calidad de vida.";
         } else if (l >= 4) {
           lvl = "warn";
-          targets = "CFS 4–5 (Vulnerable / Fragilidad leve): Metas intermedias — HbA1c 7.5–8.0 %, PA <140/90 mmHg, vigilancia estrecha de caídas, polifarmacia y reserva nutricional.";
+          targets = "CFS 4–5 (Vulnerable / Fragilidad leve; salud compleja): Metas intermedias — HbA1c < 8.0 % (ADA 2026 sec. 13); PA: individualizar según fragilidad y tolerancia (AHA/ACC 2025); vigilancia estrecha de caídas, polifarmacia y reserva nutricional.";
         }
         return { level: l, label: labels[l], lvl, targets };
       },
@@ -3609,6 +3609,16 @@
         return u === 0 ? tens[d] : tens[d] + " Y " + units[u];
       },
 
+      /* v1.13 (fila 64, Beers 2023): límite diario de tramadol. TFG < 30: c/12 h y 200 mg; > 75 años: 300 mg; si no, 400 mg. */
+      tramadolLimite(edad, tfg) {
+        const t = raTfgOk(tfg), eOk = edad !== null && edad !== undefined && String(edad).trim() !== "" && Number.isFinite(Number(edad)) && Number(edad) > 0, e = Number(edad);
+        /* v1.14 fix1: con edad o TFG vacías no se afirma un límite «en este paciente»: se pide capturar ambas. */
+        const falta = !eOk || t === null, aviso = "Capture edad y TFG: > 75 años máx. 300 mg/día; TFG < 30 c/12 h máx. 200 mg/día.";
+        if (t !== null && t < 30) return { maxDia: 200, cada12h: true, msg: falta ? aviso : "TFG < 30 mL/min: c/12 h, máx. 200 mg/día." };
+        if (eOk && e > 75) return { maxDia: 300, cada12h: false, msg: falta ? aviso : "> 75 años: máx. 300 mg/día." };
+        return { maxDia: 400, cada12h: false, msg: falta ? aviso : "máx. 400 mg/día." };
+      },
+
       evalRxSafety(items, px) {
         const alerts = [];
         const tfg = raTfgOk(px.tfg);
@@ -3641,6 +3651,9 @@
           }
           if (d.beers) {
             it._warn.push("Criterio AGS Beers 2023: " + d.beers);
+          }
+          if (it.key === "tramadol") {
+            it._warn.push("Límite de dosis: máx. 400 mg/día; > 75 años máx. 300 mg/día; TFG < 30 mL/min: c/12 h, máx. 200 mg/día. En este paciente: " + GERI.tramadolLimite(px.edad, px.tfg).msg);
           }
           if (it.key === "paracetamol" && fragil) {
             it._warn.push("Fragilidad / bajo peso / hepatopatía: limitar Paracetamol a máximo 2,000 mg/día (500 mg c/6–8 h).");
@@ -3681,7 +3694,7 @@
         if (Number.isFinite(v.glu) && (v.glu < 70 || v.glu > 250)) alerts.push({ lvl: v.glu < 70 ? "danger" : "warn", msg: v.glu < 70 ? "HIPOGLUCEMIA (" + v.glu + " mg/dL): emergencia geriátrica; corregir y desescalar hipoglucemiantes." : "Hiperglucemia (" + v.glu + " mg/dL): vigilar hidratación y osmolaridad." });
         if (Number.isFinite(v.a1c)) {
           if (v.fragil && v.a1c < 7.0) {
-            alerts.push({ lvl: "danger", msg: "SOBRETRATAMIENTO EN FRÁGIL (HbA1c " + v.a1c + " % <7.0 %): alto riesgo de hipoglucemia grave y caídas; desescalar hipoglucemiantes (meta frágil 7.5–8.5 %)." });
+            alerts.push({ lvl: "danger", msg: "SOBRETRATAMIENTO EN FRÁGIL (HbA1c " + v.a1c + " % <7.0 %): alto riesgo de hipoglucemia grave y caídas; desescalar hipoglucemiantes (meta en salud compleja HbA1c < 8.0 %; en muy compleja sin depender de la HbA1c y evitando hipoglucemia, ADA 2026 sec. 13)." });
           } else if (v.a1c > 8.5) {
             alerts.push({ lvl: "warn", msg: "HbA1c elevada (" + v.a1c + " %): ajustar esquema evitando sulfonilureas de vida media larga." });
           }
@@ -3713,7 +3726,7 @@
       alendronato: { name: "Alendronato", pres: "Tabletas 70 mg", dosis: "1 tableta VO cada 7 días en ayuno con vaso lleno de agua; no recostarse 30 min", dias: 28, cant: 1, acb: 0, ctrl: null, tfgBlock: 35, beers: null },
       melatonina: { name: "Melatonina", pres: "Tabletas 3 mg", dosis: "1 tableta VO 60 minutos antes de dormir", dias: 30, cant: 1, acb: 0, ctrl: null, beers: null },
       sertralina: { name: "Sertralina", pres: "Tabletas 50 mg", dosis: "Iniciar 25 mg (media tableta) VO cada 24 h por la mañana; titular según tolerancia", dias: 30, cant: 1, acb: 0, ctrl: null, beers: null },
-      quetiapina: { name: "Quetiapina", pres: "Tabletas 25 mg", dosis: "12.5 a 25 mg VO por la noche (dosis mínima efectiva; revalorar en 72 h)", dias: 14, cant: 1, acb: 1, ctrl: null, beers: "Antipsicótico en demencia: usar solo si agitación grave/riesgo físico; vigilar sedación y ortostatismo." },
+      quetiapina: { name: "Quetiapina", pres: "Tabletas 25 mg", dosis: "12.5 a 25 mg VO por la noche (dosis mínima efectiva; revalorar en 72 h)", dias: 14, cant: 1, acb: 3, ctrl: null, beers: "Antipsicótico en demencia: usar solo si agitación grave/riesgo físico; vigilar sedación y ortostatismo." },
       haloperidol: { name: "Haloperidol", pres: "Solución oral 2 mg/mL o Tabletas 5 mg", dosis: "0.5 mg VO/IM rescate único si agitación grave (solo sin Parkinson/Lewy; vigilar QTc)", dias: 3, cant: 1, acb: 1, ctrl: null, parkinsonBlock: true, beers: "Antipsicótico típico (Beers): riesgo extrapiramidal y mortalidad en demencia." },
       donepezilo: { name: "Donepezilo", pres: "Tabletas 5 mg", dosis: "1 tableta VO cada 24 h (vigilar bradicardia y pérdida de peso)", dias: 30, cant: 1, acb: 0, ctrl: null, beers: null },
       memantina: { name: "Memantina", pres: "Tabletas 10 mg", dosis: "Iniciar 5 mg/d y titular semanalmente hasta 10 mg c/12 h (máx. 5 mg c/12 h si TFG <30)", dias: 30, cant: 1, acb: 0, ctrl: null, tfgCaution: 30, beers: null },
@@ -3724,8 +3737,8 @@
       omeprazol: { name: "Omeprazol", pres: "Cápsulas 20 mg", dosis: "1 cápsula VO 30 min antes del desayuno por tiempo limitado", dias: 14, cant: 1, acb: 0, ctrl: null, beers: "IBP >8 semanas sin indicación sólida (Beers): riesgo C. difficile, fracturas e hipomagnesemia." },
       lactulosa: { name: "Lactulosa", pres: "Jarabe 10 g / 15 mL", dosis: "15 mL VO cada 12–24 h titulando a 1 evacuación blanda diaria", dias: 15, cant: 1, acb: 0, ctrl: null, beers: null },
       gabapentina: { name: "Gabapentina", pres: "Cápsulas 300 mg", dosis: "Iniciar 100–300 mg VO por la noche; ajustar a TFG (evitar con opioides)", dias: 30, cant: 1, acb: 0, ctrl: null, tfgCaution: 60, beers: "Riesgo de sedación, mareo y caídas; evitar combinación con opioides (Beers 2023)." },
-      tramadol: { name: "Tramadol", pres: "Cápsulas 50 mg (Fracción III)", dosis: "25–50 mg VO cada 8–12 h solo si dolor moderado refractario (vigilar delirium/estreñimiento)", dias: 7, cant: 1, acb: 2, ctrl: "Grupo II", tfgCaution: 30, beers: "Opioide débil con riesgo de delirium, hipoglucemia, hiponatremia y caídas." },
-      clonazepam: { name: "Clonazepam", pres: "Tabletas 0.5 mg (Fracción III)", dosis: "EVITAR inicio; solo pauta de descenso gradual supervisado", dias: 14, cant: 1, acb: 0, ctrl: "Grupo II", beers: "BENZODIACEPINA (Beers 2023 — EVITAR): alto riesgo de caídas, fractura de cadera, delirium y dependencia." },
+      tramadol: { name: "Tramadol", pres: "Cápsulas 50 mg", dosis: "25–50 mg VO cada 8–12 h solo si dolor moderado refractario (vigilar delirium/estreñimiento). Máx. 400 mg/día; > 75 años: máx. 300 mg/día; TFG < 30 mL/min: c/12 h, máx. 200 mg/día", dias: 7, cant: 1, acb: 2, ctrl: "Grupo II", tfgCaution: 30, beers: "Opioide débil con riesgo de delirium, hipoglucemia, hiponatremia y caídas. Carga anticolinérgica (ACB 2): POR PRECISAR." },
+      clonazepam: { name: "Clonazepam", pres: "Tabletas 0.5 mg", dosis: "EVITAR inicio; solo pauta de descenso gradual supervisado", dias: 14, cant: 1, acb: 0, ctrl: "Grupo II", beers: "BENZODIACEPINA (Beers 2023 — EVITAR): alto riesgo de caídas, fractura de cadera, delirium y dependencia." },
       difenhidramina: { name: "Difenhidramina", pres: "Cápsulas 25 mg", dosis: "EVITAR en adulto mayor", dias: 3, cant: 1, acb: 3, ctrl: null, beers: "ANTIHISTAMÍNICO 1ª GEN (ACB 3 · Beers — EVITAR): alta toxicidad anticolinérgica y delirium." },
       ibuprofeno: { name: "Ibuprofeno", pres: "Tabletas 400 mg", dosis: "EVITAR uso crónico en adulto mayor", dias: 3, cant: 1, acb: 0, ctrl: null, tfgBlock: 60, beers: "AINE ORAL (Beers 2023 — EVITAR): sangrado digestivo, LRA e insuficiencia cardiaca." },
       glibenclamida: { name: "Glibenclamida", pres: "Tabletas 5 mg", dosis: "EVITAR en adulto mayor (sustituir por alternativa segura)", dias: 30, cant: 1, acb: 0, ctrl: null, tfgBlock: 60, beers: "SULFONILUREA VIDA MEDIA LARGA (Beers 2023 — EVITAR): alto riesgo de hipoglucemia grave prolongada." }
@@ -3805,6 +3818,11 @@
         ].join("\n")
       }
     };
+
+    /* v1.14 (fila 72): cada protocolo lleva guía y año. Lo no confirmado queda «POR PRECISAR». */
+    const PROTO_GUIA_BASE = "AGS Beers 2023 · STOPP/START v3 2023 · GPC CENETEC del tema (clave y año: POR PRECISAR)";
+    const PROTO_GUIA_EXTRA = { delirium: " · HELP (Inouye, 1999)", upp: " · EPUAP/NPIAP/PPPIA, guía internacional 4.ª ed. (2025)" };
+    Object.keys(PROTOCOLS).forEach((k) => { PROTOCOLS[k].text += "\nGuía: " + PROTO_GUIA_BASE + (PROTO_GUIA_EXTRA[k] || ""); });
 
     const GLOSARIO_NOM004 = [
       ["VGI", "Valoración Geriátrica Integral (4 esferas: clínica, funcional, mental, social)"],
@@ -4532,7 +4550,7 @@
     // v1.6 · EMITIR EN RECETARIO (ra-receta-borrador 1.0.0)
     // El borrador viaja solo por sessionStorage (10 min). No toca localStorage ni la IA.
     // =========================================================================
-    const RA_APP_VERSION = "1.11";
+    const RA_APP_VERSION = "1.14";
     const RA_INBOX_KEY = "ra_v1_receta_inbox";
     const RA_INBOX_TTL = 10 * 60 * 1000;
 
@@ -4622,7 +4640,7 @@
       h += '<div class="mini-label">Diagnóstico</div><p class="cfg-help">' + escHtml(b.diagnostico.texto || "--") + "</p>";
       h += '<div class="mini-label">Medicamentos (' + b.items.length + ')</div><ul class="ai-prev-list">' +
         b.items.map((i) => "<li><strong>" + escHtml(i.gen) + "</strong> — " + escHtml(i.pres) + "<br>" + escHtml(i.sig) + (i.grupoOrigen ? "<br>Controlado: Grupo " + escHtml(i.grupoOrigen) : "") + "</li>").join("") + "</ul>";
-      if (b.alertasOrigen.length) h += '<div class="mini-label">Alertas de Geri (Beers 2023, STOPP, carga anticolinérgica)</div>' + b.alertasOrigen.map((w) => '<div class="alert ' + (w.indexOf("⛔") === 0 ? "danger" : "warn") + '">' + escHtml(w) + "</div>").join("");
+      if (b.alertasOrigen.length) h += '<div class="mini-label">Alertas de Geri (Beers 2023, STOPP/START v3 2023, carga anticolinérgica)</div>' + b.alertasOrigen.map((w) => '<div class="alert ' + (w.indexOf("⛔") === 0 ? "danger" : "warn") + '">' + escHtml(w) + "</div>").join("");
       $("receta-envio-body").innerHTML = h;
       const m = $("modal-receta-envio"), send = $("btn-receta-envio-send"), cancel = $("btn-receta-envio-cancel"), x = $("btn-close-receta-envio");
       const done = () => { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; };
@@ -4818,8 +4836,15 @@
     }
 
     /* Anonimizado estricto (RACore 1.1, perfil ra-estricto). TODO texto que sale a la IA pasa por aiGuard. */
+    /* v1.12: el nombre capturado en la receta se pasa como dato conocido al filtro antes de la IA. */
+    function raAiKnownFrom(nombre) {
+      const n = String(nombre == null ? "" : nombre).trim();
+      const vacio = !n || n === "[NO REFERIDO]";
+      return { nombre: vacio ? [] : [n], apellidos: [], folio: [], fnac: [], telefono: [], curp: [], extra: [] };
+    }
     function aiKnown() {
-      return { nombre: [], apellidos: [], folio: [], fnac: [], telefono: [], curp: [], extra: [] };
+      const el = document.getElementById("rx-px-nombre");
+      return raAiKnownFrom(el ? el.value : "");
     }
     function aiPrepare(partes) {
       if (!RAC || !RAC.pii || typeof RAC.pii.prepareForAi !== "function") return null;
@@ -5393,7 +5418,7 @@
       // Excluye estrictamente tokens, API keys y fichas PII
       const payload = {
         app: "geri-assist",
-        version: "1.11",
+        version: "1.14",
         exportedAt: new Date().toISOString(),
         theme: localStorage.getItem(KEYS.THEME) || "dark",
         doc: lsGet(KEYS.DOC, null),
@@ -5434,7 +5459,7 @@
     }
 
     // =========================================================================
-    // 14. SUITE DE 56 PRUEBAS DETERMINÍSTICAS OFFLINE
+    // 14. SUITE DE 60 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runSelfTests() {
       const tests = [
@@ -5453,7 +5478,7 @@
         ["10. FRAIL 0 = Robusto", () => GERI.calcFRAIL(0).cat === "Robusto"],
         ["11. FRAIL 2 = Prefrágil", () => GERI.calcFRAIL(2).cat === "Prefrágil"],
         ["12. FRAIL 3 = Frágil", () => GERI.calcFRAIL(3).cat === "Frágil"],
-        ["13. CFS 6 flexibiliza HbA1c y PA", () => GERI.calcCFS(6).lvl === "danger" && GERI.calcCFS(6).targets.includes("8.0–8.5")],
+        ["13. CFS 6 flexibiliza HbA1c y PA", () => GERI.calcCFS(6).lvl === "danger" && GERI.calcCFS(6).targets.includes("sin depender de la HbA1c")],
         ["14. MNA-SF 13 = Normal", () => GERI.calcMNASF(13).lvl === "ok"],
         ["15. MNA-SF 9 = Riesgo desnutrición", () => GERI.calcMNASF(9).lvl === "warn"],
         ["16. MNA-SF 6 = Desnutrición", () => GERI.calcMNASF(6).lvl === "danger"],
@@ -5692,6 +5717,50 @@
           const a = $("rx-px-tfg-nota"), b = $("px-in-tfg-nota");
           return raTfgNotaVisible(true, 60) === true && raTfgNotaVisible(true, "") === false && raTfgNotaVisible(true, 0) === false && raTfgNotaVisible(false, 60) === false &&
             !!a && !!b && a.textContent.indexOf("Verifique la TFG") === 0 && b.textContent.indexOf("valor de relleno") > 0;
+        }],
+        ["58. v1.12 (fila 63): el nombre capturado se pasa como dato conocido al filtro de la IA (sale como iniciales) y la foto exige el aviso de recorte/privacidad antes de enviarse", () => {
+          const k = raAiKnownFrom("Juan Pérez García"), k0 = raAiKnownFrom("[NO REFERIDO]"), k1 = raAiKnownFrom("  ");
+          const r = RAC.pii.prepareForAi(["Paciente Juan Pérez García con caídas recurrentes."], { profile: "ra-estricto", known: k });
+          const m = $("modal-vision-crop"), w = m && m.querySelector(".vision-warn");
+          return k.nombre.length === 1 && k.nombre[0] === "Juan Pérez García" && k0.nombre.length === 0 && k1.nombre.length === 0 &&
+            r.ok === true && r.text[0].indexOf("Pérez") === -1 && r.text[0].indexOf("Juan") === -1 && r.text[0].indexOf("caídas recurrentes") > 0 &&
+            !!w && /Antes de enviar/.test(w.textContent) && /nombre, expediente, CURP/.test(w.textContent) &&
+            !!$("vis-no-pii") && $("btn-vis-run").hasAttribute("disabled");
+        }],
+        ["59. v1.13 (fila 64): tramadol máx. 400 mg/día; > 75 años 300 mg/día; TFG < 30: c/12 h y máx. 200 mg/día; sin TFG sigue «candado renal no evaluado»", () => {
+          const L = (e, t) => GERI.tramadolLimite(e, t);
+          const msg = (px) => GERI.evalRxSafety([{ key: "tramadol" }], px).alerts.map((a) => a.msg).join(" | ");
+          const a60 = msg({ edad: 70, tfg: 60, peso: 65 }), a80 = msg({ edad: 80, tfg: 60, peso: 65 }), a25 = msg({ edad: 80, tfg: 25, peso: 65 }), an = msg({ edad: 80, tfg: null, peso: 65 });
+          return L(70, 60).maxDia === 400 && L(75, 60).maxDia === 400 && L(76, 60).maxDia === 300 && L(70, 29).maxDia === 200 && L(70, 29).cada12h === true &&
+            L(80, 25).maxDia === 200 && L(80, null).maxDia === 300 && L(70, null).maxDia === 400 && L(80, 30).maxDia === 300 &&
+            /En este paciente: máx\. 400 mg\/día/.test(a60) && /En este paciente: > 75 años: máx\. 300 mg\/día/.test(a80) &&
+            /En este paciente: TFG < 30 mL\/min: c\/12 h, máx\. 200 mg\/día/.test(a25) && /candado renal no evaluado/.test(an) &&
+            /Máx\. 400 mg\/día; > 75 años: máx\. 300 mg\/día; TFG < 30 mL\/min: c\/12 h, máx\. 200 mg\/día/.test(DRUG_CATALOG.tramadol.dosis);
+        }],
+        ["60. v1.14 (filas 71 y 72): quetiapina ACB 3; tramadol ACB 2 con POR PRECISAR y sin «Fracción III» (Grupo II); metas HbA1c/PA por CFS (ADA 2026, AHA/ACC 2025); protocolos con guía y año", () => {
+          const q = DRUG_CATALOG.quetiapina, tr = DRUG_CATALOG.tramadol, cl = DRUG_CATALOG.clonazepam;
+          const aq = GERI.evalRxSafety([{ key: "quetiapina" }], { tfg: 65, peso: 65 }).alerts.map((a) => a.msg).join(" | ");
+          const chipQ = document.querySelector('.vgi-acb-chk[data-name="Quetiapina"]'), chipT = document.querySelector('.vgi-acb-chk[data-name="Tramadol"]');
+          const c2 = GERI.calcCFS(2).targets, c4 = GERI.calcCFS(4).targets, c7 = GERI.calcCFS(7).targets;
+          const lb = GERI.evalLabsGeri({ fragil: true, a1c: 6.4 }).alerts.map((a) => a.msg).join(" | ");
+          const cen = Array.from(document.querySelectorAll(".ref-text")).filter((e) => e.textContent.indexOf("CENETEC") >= 0);
+          return q.acb === 3 && /CARGA ANTICOLINÉRGICA ALTA \(ACB = 3\)/.test(aq) && !!chipQ && chipQ.dataset.acb === "3" && /ACB 3/.test(chipQ.parentNode.textContent) &&
+            tr.acb === 2 && /ACB 2\): POR PRECISAR/.test(tr.beers) && !!chipT && chipT.dataset.acb === "2" && /POR PRECISAR/.test(chipT.dataset.beers) &&
+            !/Fracción/.test(tr.pres + cl.pres) && tr.ctrl === "Grupo II" && cl.ctrl === "Grupo II" &&
+            /7\.0–7\.5 %/.test(c2) && /130\/80/.test(c2) && /ADA 2026 sec\. 13/.test(c2) && /AHA\/ACC 2025/.test(c2) &&
+            /HbA1c < 8\.0 %/.test(c4) && /individualizar/.test(c4) &&
+            /sin depender de la HbA1c/.test(c7) && /evitar hipoglucemia/.test(c7) && !/8\.0–8\.5|150\/90/.test(c7) && /SOBRETRATAMIENTO/.test(lb) && !/7\.5–8\.5/.test(lb) &&
+            Object.keys(PROTOCOLS).length === 8 && Object.keys(PROTOCOLS).every((k) => /\nGuía: AGS Beers 2023 · STOPP\/START v3 2023 · GPC CENETEC del tema \(clave y año: POR PRECISAR\)/.test(PROTOCOLS[k].text)) &&
+            /HELP \(Inouye, 1999\)/.test(PROTOCOLS.delirium.text) && cen.length >= 1 && cen.every((e) => /POR PRECISAR/.test(e.textContent));
+        }],
+        ["61. v1.14 fix1: tramadolLimite con edad o TFG vacías pide capturar (no dice «máx. 400 mg/día» en este paciente); protocolo UPP cita EPUAP/NPIAP/PPPIA 2025", () => {
+          const L = (e, t) => GERI.tramadolLimite(e, t).msg;
+          const vac = [L("", 60), L(null, 60), L(70, ""), L(70, null), L("", ""), L(undefined, undefined)];
+          const msg = (px) => GERI.evalRxSafety([{ key: "tramadol" }], px).alerts.map((a) => a.msg).join(" | ");
+          return vac.every((m) => /^Capture edad y TFG: > 75 años máx\. 300 mg\/día; TFG < 30 c\/12 h máx\. 200 mg\/día\.$/.test(m)) &&
+            L(70, 60) === "máx. 400 mg/día." && L(80, 60) === "> 75 años: máx. 300 mg/día." && /^TFG < 30/.test(L(70, 25)) &&
+            /En este paciente: Capture edad y TFG/.test(msg({ edad: "", tfg: 60, peso: 65 })) && !/En este paciente: máx\. 400/.test(msg({ edad: "", tfg: 60, peso: 65 })) &&
+            /EPUAP\/NPIAP\/PPPIA, guía internacional 4\.ª ed\. \(2025\)/.test(PROTOCOLS.upp.text) && !/NPIAP \(año/.test(PROTOCOLS.upp.text);
         }]
       ];
 
