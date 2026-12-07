@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       GyO Assist v1.12 · Tema "Base44" (Núcleo Resident Assist)
+       GyO Assist v1.13 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -613,7 +613,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Tococirugía y GyO</span>
-        <h1>GyO Assist <span class="spec-pill">GyO · v1.12</span></h1>
+        <h1>GyO Assist <span class="spec-pill">GyO · v1.13</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha obstétrica / ginecológica"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -976,6 +976,10 @@
                 <label class="field">PAS (mmHg)<input type="number" id="pr-pas" placeholder="150" /></label>
                 <label class="field">PAD (mmHg)<input type="number" id="pr-pad" placeholder="95" /></label>
               </div>
+              <div class="grid-2">
+                <label class="field">Creatinina (mg/dL)<input type="number" step="0.1" id="pr-cr" placeholder="0.8" /></label>
+                <label class="field">Diuresis (mL/h)<input type="number" id="pr-diu" placeholder="50" /></label>
+              </div>
             </div>
             <div class="mini-label danger-text">Criterios de severidad / HELLP / Eclampsia</div>
             <div class="checks">
@@ -990,6 +994,7 @@
               <label class="check-pill danger-pill"><input type="checkbox" id="pr-ecl" /> Convulsiones (ECLAMPSIA)</label>
             </div>
             <div id="pree-res" class="alert"></div>
+            <div id="pree-mg" class="alert warn"></div>
             <div class="btn-duo">
               <button type="button" class="btn btn-primary btn-lg" id="btn-pree-rx"><svg class="ic"><use href="#i-pill"/></svg>Esquema MgSO₄ / HTA</button>
               <button type="button" class="btn btn-secondary btn-lg" id="btn-pree-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
@@ -1499,7 +1504,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>GyO Assist v1.12</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
+        <strong>GyO Assist v1.13</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
         Herramienta de apoyo clínico obstétrico/ginecológico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1573,7 +1578,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.12</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.13</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1613,8 +1618,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (56 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (56)</button>
+        <h4>Autodiagnóstico determinístico (58 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (58)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1721,7 +1726,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → GyO ASSIST)
       ======================================================= */
-      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.12", prefix: "ra_v1_" };
+      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.13", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2095,8 +2100,17 @@
         calcSummaries.rmi = "Índice de Riesgo de Malignidad (RMI): " + Math.round(r.rmi) + " (U=" + r.u + ", M=" + m + ", CA-125 " + ca + " U/mL). " + rec.replace(/<[^>]+>/g, "");
       }
 
+      // 9a. Aviso renal del MgSO4 (A3, ACOG PB 222, 2020): función pura
+      function mgRenalAviso(cr, diu, crCheck) {
+        const alto = !!crCheck || (Number.isFinite(cr) && cr > 1.1), oli = Number.isFinite(diu) && diu < 30;
+        const base = "Impregnación sin cambio. Con creatinina &gt; 1.1 mg/dL o diuresis &lt; 30 mL/h: no subir a 2 g/h (dejar 1 g/h); suspender si no hay reflejo patelar o FR &lt; 12; Mg sérico si se cuenta con él (ACOG PB 222, 2020).";
+        if (alto || oli) return { cls: "danger", html: "<strong>⛔ Ajuste renal de MgSO₄ — se cumple " + (alto && oli ? "creatinina y oliguria" : alto ? "creatinina &gt; 1.1" : "diuresis &lt; 30 mL/h") + ":</strong> impregnación sin cambio; no subir a 2 g/h (dejar 1 g/h); suspender si no hay reflejo patelar o FR &lt; 12; Mg sérico si se cuenta con él (ACOG PB 222, 2020)." };
+        return { cls: "warn", html: "<strong>Ajuste renal de MgSO₄:</strong> " + base };
+      }
       // 9. PREECLAMPSIA & HELLP (TOCO 1)
       function calcPree() {
+        const mgA = mgRenalAviso(parseFloat($("pr-cr").value), parseFloat($("pr-diu").value), !!document.querySelector('.pr-sev[value^="Creatinina"]:checked'));
+        $("pree-mg").className = "alert " + mgA.cls; $("pree-mg").innerHTML = mgA.html;
         const pas = parseFloat($("pr-pas").value), pad = parseFloat($("pr-pad").value);
         if (Number.isFinite(pas) && Number.isFinite(pad) && (pas >= 160 || pad >= 110)) $("pr-hta160").checked = true;
         const sevs = Array.from(document.querySelectorAll(".pr-sev:checked")).map((e) => e.value);
@@ -2145,7 +2159,7 @@
         $("tile-hpp-val").textContent = "IC " + r.si.toFixed(2);
         $("tile-hpp-val").className = "tile-val" + (r.cls !== "ok" ? " lvl-" + r.cls : "");
         const rec = r.cls === "danger"
-          ? "<strong>⛔ ACTIVAR CÓDIGO MATER:</strong> 2 vías 16G, masaje uterino bimanual, Oxitocina 20–40 UI IV + Ergonovina 0.2 mg IM (si NO HTA) / Carbetocina / Misoprostol 800 mcg SL, <strong>Ácido Tranexámico 1 g IV en 10 min</strong> (&lt;3 h), protocolo transfusión masiva (vigilar Fibrinógeno &ge;200 mg/dL), balón de Bakri / suturas B-Lynch."
+          ? "<strong>⛔ ACTIVAR CÓDIGO MATER:</strong> 2 vías 16G, masaje uterino bimanual, Oxitocina 20–40 UI diluidas en 1,000 mL de solución cristaloide en infusión IV; nunca en bolo IV rápido (hipotensión) (OMS 2012/2023, FIGO 2022) + Ergonovina 0.2 mg IM (si NO HTA) / Carbetocina / Misoprostol 800 mcg SL, <strong>Ácido Tranexámico 1 g IV en 10 min</strong> (&lt;3 h), protocolo transfusión masiva (vigilar Fibrinógeno &ge;200 mg/dL), balón de Bakri / suturas B-Lynch."
           : r.cls === "warn"
           ? "<strong>ALERTA HPP (IC &ge;0.9 o &ge;500 mL):</strong> revisar 4T, uterotónicos de 1ª/2ª línea, valorar Ácido Tranexámico 1 g IV, cuantificar sangrado real y cruzar hemoderivados."
           : "Hemodinámicamente estable; continuar vigilancia del tono uterino y sangrado transvaginal en puerperio inmediato.";
@@ -2312,7 +2326,7 @@
       ["ren-edad", "ren-peso", "ren-cr", "ren-emb"].forEach((id) => { $(id).addEventListener("input", calcRenal); $(id).addEventListener("change", calcRenal); });
       ["rmi-ca", "rmi-m"].forEach((id) => { $(id).addEventListener("input", calcRmi); $(id).addEventListener("change", calcRmi); });
       document.querySelectorAll(".rmi-u").forEach((e) => e.addEventListener("change", calcRmi));
-      ["pr-pas", "pr-pad", "pr-ecl"].forEach((id) => { $(id).addEventListener("input", calcPree); $(id).addEventListener("change", calcPree); });
+      ["pr-pas", "pr-pad", "pr-cr", "pr-diu", "pr-ecl"].forEach((id) => { $(id).addEventListener("input", calcPree); $(id).addEventListener("change", calcPree); });
       document.querySelectorAll(".pr-sev").forEach((e) => e.addEventListener("change", calcPree));
       ["hpp-fc", "hpp-pas", "hpp-ml"].forEach((id) => $(id).addEventListener("input", calcHpp));
       document.querySelectorAll(".hpp-t").forEach((e) => e.addEventListener("change", calcHpp));
@@ -2423,11 +2437,11 @@
         const it = (key, cant, freq, dias, nota = "") => ({ key, cant, freq, dias, nota });
 
         if (proto === "pree") {
-          const g = "PROTOCOLO: PREECLAMPSIA CON SEVERIDAD / ECLAMPSIA (CÓDIGO MATER)\n• Prevención/manejo crisis convulsivas (Esquema Zuspan):\n  - Impregnación: Sulfato de Magnesio 4 g IV diluidos en 100 mL en 20 min.\n  - Mantenimiento: Infusión continua 1 g/h IV (mantener 24 h postparto).\n  - Vigilancia horaria: ROT presentes, FR ≥12 rpm, diuresis ≥30 mL/h. Antídoto: Gluconato de calcio 1 g IV lento.\n• Antihipertensivos crisis (PA ≥160/110 mmHg; meta 140–150/90–100):\n  - Nifedipino 10 mg VO (repetir en 20 min si persiste; máx. 50 mg) O\n  - Hidralazina 5 mg IV bolo (repetir 5–10 mg c/20 min; máx. 30 mg) O\n  - Labetalol 20 mg IV → 40 mg → 80 mg c/10–20 min.";
+          const g = "PROTOCOLO: PREECLAMPSIA CON SEVERIDAD / ECLAMPSIA (CÓDIGO MATER)\n• Prevención/manejo crisis convulsivas (Esquema Zuspan):\n  - Impregnación: Sulfato de Magnesio 4 g IV diluidos en 100 mL en 20 min.\n  - Mantenimiento: Infusión continua 1 g/h IV (mantener 24 h postparto).\n  - Ajuste renal: impregnación sin cambio. Con creatinina > 1.1 mg/dL o diuresis < 30 mL/h: no subir a 2 g/h (dejar 1 g/h); suspender si no hay reflejo patelar o FR < 12; Mg sérico si se cuenta con él (ACOG PB 222, 2020).\n  - Vigilancia horaria: ROT presentes, FR ≥12 rpm, diuresis ≥30 mL/h. Antídoto: Gluconato de calcio 1 g IV lento.\n• Antihipertensivos crisis (PA ≥160/110 mmHg; meta 140–150/90–100):\n  - Nifedipino 10 mg VO (repetir en 20 min si persiste; máx. 50 mg) O\n  - Hidralazina 5 mg IV bolo (repetir 5–10 mg c/20 min; máx. 30 mg) O\n  - Labetalol 20 mg IV → 40 mg → 80 mg c/10–20 min.";
           return { title: "Preeclampsia / Sulfato de Magnesio", diag: "Preeclampsia / Trastorno hipertensivo del embarazo", guide: g, items: [it("nifedipino", 1, 12, 14, "mantenimiento si indicado; llevar bitácora de PA")], indic: "Medir presión arterial mañana y noche.\nAcudir a Urgencias Obstétricas de inmediato si: dolor de cabeza intenso, ver lucecitas (fosfenos), zumbido de oídos, dolor en la boca del estómago, hinchazón súbita o disminución de movimientos del bebé." };
         }
         if (proto === "hpp") {
-          const g = "PROTOCOLO: CÓDIGO MATER — HEMORRAGIA OBSTÉTRICA (HPP)\n1. Pedir ayuda, 2 accesos 16G, O₂ suplementario, masaje uterino bimanual, sonda Foley.\n2. Uterotónicos escalonados:\n   - Oxitocina 20–40 UI en 1000 mL cristaloide IV (o Carbetocina 100 mcg IV dosis única).\n   - Ergonovina 0.2 mg IM (⛔ CONTRAINDICADA en HTA/preeclampsia).\n   - Misoprostol 800 mcg sublingual o intrarrectal.\n3. Antifibrinolítico (WOMAN Trial): Ácido Tranexámico 1 g IV en 10 min (antes de 3 h del parto; repetir 1 g si sangrado persiste >30 min).\n4. Transfusión masiva 1:1:1 si choque persistente; mantener Fibrinógeno ≥200 mg/dL.\n5. Control mecánico/Qx: Balón de Bakri, suturas compresivas (B-Lynch), ligadura arteriales o histerectomía obstétrica.";
+          const g = "PROTOCOLO: CÓDIGO MATER — HEMORRAGIA OBSTÉTRICA (HPP)\n1. Pedir ayuda, 2 accesos 16G, O₂ suplementario, masaje uterino bimanual, sonda Foley.\n2. Uterotónicos escalonados:\n   - Oxitocina 20–40 UI diluidas en 1,000 mL de solución cristaloide en infusión IV; nunca en bolo IV rápido (hipotensión) (OMS 2012/2023, FIGO 2022) (o Carbetocina 100 mcg IV dosis única).\n   - Ergonovina 0.2 mg IM (⛔ CONTRAINDICADA en HTA/preeclampsia).\n   - Misoprostol 800 mcg sublingual o intrarrectal.\n3. Antifibrinolítico (WOMAN Trial): Ácido Tranexámico 1 g IV en 10 min (antes de 3 h del parto; repetir 1 g si sangrado persiste >30 min).\n4. Transfusión masiva 1:1:1 si choque persistente; mantener Fibrinógeno ≥200 mg/dL.\n5. Control mecánico/Qx: Balón de Bakri, suturas compresivas (B-Lynch), ligadura arteriales o histerectomía obstétrica.";
           return { title: "Código Mater · Hemorragia Obstétrica", diag: "Hemorragia obstétrica / Atonía uterina", guide: g, items: [], indic: "" };
         }
         if (proto === "app") {
@@ -3555,7 +3569,7 @@
       $("btn-receta-recetario").addEventListener("click", raSendToRecetario);
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 56 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 58 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3670,9 +3684,11 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 56 Pruebas Determinísticas Obstétricas / Ginecológicas
+      // 58 Pruebas Determinísticas Obstétricas / Ginecológicas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.13 Oxitocina en HPP: diluida en 1,000 mL de cristaloide, nunca en bolo (guía de Código Mater)", () => { const g = buildProtocolData("hpp", { estado: "no" }).guide; return g.includes("1,000 mL") && g.includes("bolo") && !g.includes("1000 mL cristaloide"); }],
+          ["v1.13 MgSO4: aviso renal en rojo con Cr 1.5 o diuresis 20; fijo sin rojo con Cr 0.8 y diuresis 50", () => mgRenalAviso(1.5, NaN, false).cls === "danger" && mgRenalAviso(0.8, 20, false).cls === "danger" && mgRenalAviso(0.8, 50, false).cls === "warn" && mgRenalAviso(1.5, NaN, false).html.includes("no subir a 2 g/h (dejar 1 g/h)") && mgRenalAviso(1.5, NaN, false).html.includes("impregnación sin cambio") && mgRenalAviso(0.8, 50, false).html.includes("Impregnación sin cambio") && !mgRenalAviso(0.8, 50, false).html.includes("o suspender;")],
           ["v1.12 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", () => !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })()],
           ["v1.11 AAS en preeclampsia (fila 47): 150 mg por la noche de la semana 12 a la 36 (GPC-IMSS-028-22); ya no 100–150 mg", () => {
             const cb = document.querySelector(".aas-hi"); if (!cb) return false; const prev = cb.checked; cb.checked = true; calcAas();
