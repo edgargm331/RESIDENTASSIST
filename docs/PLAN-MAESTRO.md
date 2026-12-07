@@ -213,7 +213,7 @@
   - ✅ oculta «cama N» antes de enviar a la IA; migrada app por app, una versión cada una.
   - ❎ «−» solo para detectar sin alterar el texto: **no se hace** (6 dic 2026). Desde la 1.1, `normalizeInput` ya convierte «−» y otros guiones en «-» antes de detectar, así que ningún dato se escapa por ese signo; lo único que cambia en lo enviado es «−» por «-», que la IA lee igual. Conservar el signo original obligaría a mapear posiciones dentro del anonimizador (riesgo de privacidad sin beneficio clínico).
 - ✅ **Pruebas del núcleo de Derma y UCI** (6 dic 2026): `pruebas/ra-core-derma-uci.test.cjs` con respaldos fijos propios en `pruebas/fixtures/derma-uci/` (a-v2, 600,000). Van en archivo aparte porque las dos apps nacieron después del commit 4f497a8 y no hay código viejo contra el cual comparar.
-- **Auditoría clínica completa** de Cx, GyO, MI, Pedi, Anest y Geri (en curso, 6 dic 2026). Resultado: la lista de «POR PRECISAR» de cada app en `docs/AUDITORIA-FASE4.md`.
+- ✅ **Auditoría clínica completa** de Cx, GyO, MI, Pedi, Anest y Geri (6 dic 2026): `docs/AUDITORIA-FASE4.md`. 12 puntos de prioridad alta, a la espera de que el médico apruebe cada uno como fila de `DECISIONES-MEDICO.md`.
 - **Aceptación:** pruebas del núcleo en verde con las 19 apps y vista previa de la IA sin «cama N».
 - **Decisión del médico:** ¿se oculta el número de cama antes de la IA? **Sí** (por defecto).
 
