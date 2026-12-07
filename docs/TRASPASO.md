@@ -1,3 +1,5 @@
+> **Siguiente paso (pausa 6 dic 2026):** filas 63–72 de DECISIONES-MEDICO aprobadas («aprobado todo, adelante») y registradas (6f3135f); **ninguna app parchada aún**. Plan de versiones: Pedi v1.16 (privacidad) y v1.17 (paquete 3 + citas); Anest v1.13 (privacidad), v1.14 (tramadol, ketorolaco, benzos, receta sin ficha) y v1.15 (criterios + citas); Geri v1.12 (privacidad), v1.13 (tramadol) y v1.14 (ACB, Fracción III, metas + citas); Cx v1.14 (tramadol, ketorolaco, renales) y v1.15 (citas); GyO v1.14 (tramadol + lactancia, gentamicina) y v1.15 (criterios + citas); MI v1.14 (atorvastatina, MgSO4) y v1.15 (criterios + citas). Pendiente aparte: verificar ASRA 2025 en el original (fila 61).
+
 # TRASPASO ACTUAL — Resident Assist (5 dic 2026, Claude Code)
 
 > Lee «Estado actual» primero. Las tandas de abajo son historia.
