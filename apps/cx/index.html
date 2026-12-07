@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Cx Assist v1.13 · Tema "Base44" (Núcleo Resident Assist)
+       Cx Assist v1.15 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -613,7 +613,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Guardia Cirugía General</span>
-        <h1>Cx Assist <span class="spec-pill">CX · v1.13</span></h1>
+        <h1>Cx Assist <span class="spec-pill">CX · v1.15</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1552,7 +1552,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Cx Assist v1.13</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Cx Assist v1.15</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico quirúrgico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1617,7 +1617,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.13</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.15</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1657,8 +1657,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (57 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (57)</button>
+        <h4>Autodiagnóstico determinístico (61 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (61)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1765,7 +1765,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → CX ASSIST)
       ======================================================= */
-      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.13", prefix: "ra_v1_" };
+      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.15", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2489,6 +2489,18 @@
         };
       }
 
+      // v1.15 (fila 72): guía y año por protocolo; clave de GPC mexicana no confirmada = POR PRECISAR
+      const CX_FUENTES = {
+        profilaxis: "\nFuente: ASHP/IDSA/SIS/SHEA, Guías de profilaxis antimicrobiana quirúrgica (2013). GPC mexicana de profilaxis: POR PRECISAR.",
+        iaa: "\nFuente: SIS/IDSA, infección intraabdominal complicada (2010); WSES (2017); estudio STOP-IT (2015). GPC mexicana: POR PRECISAR.",
+        biliar: "\nFuente: Tokyo Guidelines 2018 (TG18). GPC mexicana: POR PRECISAR.",
+        trombo: "\nFuente: ACCP/CHEST, prevención de tromboembolia en cirugía no ortopédica (9.ª ed., 2012); puntaje de Caprini (2005). GPC mexicana: POR PRECISAR.",
+        eras: "\nFuente: ERAS Society, guía de cirugía colorrectal (2018); AGS Beers (2023) para ketorolaco y tramadol en mayores. GPC mexicana: POR PRECISAR.",
+        alta: "\nFuente: Escalera analgésica de la OMS (1986); AGS Beers (2023); NOM-004-SSA3-2012 (nota de egreso). GPC mexicana de alta quirúrgica: POR PRECISAR.",
+        hda: "\nFuente: ACG, hemorragia digestiva alta no variceal (2021); Baveno VII (2022). GPC mexicana: POR PRECISAR.",
+        piediab: "\nFuente: IWGDF/IDSA, infección del pie diabético (2023); IDSA, infecciones de piel y tejidos blandos (2014). GPC mexicana: POR PRECISAR."
+      };
+
       function buildProtocolData(proto, c) {
         const tfg = Number.isFinite(c.tfg) ? c.tfg : 90;
         const peso = Number.isFinite(c.peso) ? c.peso : 70;
@@ -2507,12 +2519,12 @@
           }
           // v1.1: con alergia a betalactámicos no se menciona cefazolina (ASHP/IDSA/SIS/SHEA 2013: clindamicina c/6 h)
           g += (c.alergiaBL ? "• Redosificación transoperatoria: Clindamicina cada 6 h o si sangrado >1,500 mL." : "• Redosificación transoperatoria: Cefazolina cada 4 h o si sangrado >1,500 mL.") + "\n• Suspender al concluir cirugía (no prolongar >24 h).";
-          return { title: "Profilaxis Antibiótica Quirúrgica", diag: "Profilaxis quirúrgica", guide: g, items: [], indic: "" };
+          return { title: "Profilaxis Antibiótica Quirúrgica", diag: "Profilaxis quirúrgica", guide: g + CX_FUENTES.profilaxis, items: [], indic: "" };
         }
         if (proto === "iaa") {
           let g = "PROTOCOLO: INFECCIÓN INTRAABDOMINAL (APENDICITIS COMPLICADA / PERITONITIS / DIVERTICULITIS)\n";
           if (c.iaaGrave) {
-            const pip = tfg < 20 ? "2.25 g IV c/6h (ajustado TFG <20)" : tfg < 40 ? "2.25 g IV c/6h (ajustado TFG <40)" : "4.5 g IV c/6h";
+            const pip = tfg < 20 ? "2.25 g IV c/8h (ajustado TFG <20)" : tfg < 40 ? "2.25 g IV c/6h (ajustado TFG 20–40)" : "4.5 g IV c/6h";
             g += c.alergiaBL
               ? "• Grave + Alergia BL: Aztreonam 1–2 g IV c/8h + Metronidazol 500 mg IV c/8h (+ Vancomicina si choque/nosocomial).\n"
               : "• Grave / Nosocomial: Piperacilina-tazobactam " + pip + " O Meropenem 1 g IV c/8h (ajustar si TFG <50).\n";
@@ -2525,15 +2537,15 @@
           const items = c.alergiaBL
             ? [it("ciprofloxacino", 1, 12, 5), it("metronidazol", 1, 8, 5)]
             : [it("amoxiclav", 1, 12, 5, "paso a vía oral tras tolerancia y control de foco")];
-          return { title: "Infección Intraabdominal", diag: "Infección intraabdominal postcontrol de foco", guide: g, items, indic: "Completar antibiótico indicado, dieta progresiva.\nAcudir a Urgencias si: fiebre >38 °C, dolor abdominal creciente, vómito persistente o salida de pus por herida." };
+          return { title: "Infección Intraabdominal", diag: "Infección intraabdominal postcontrol de foco", guide: g + CX_FUENTES.iaa, items, indic: "Completar antibiótico indicado, dieta progresiva.\nAcudir a Urgencias si: fiebre >38 °C, dolor abdominal creciente, vómito persistente o salida de pus por herida." };
         }
         if (proto === "biliar") {
           let g = "PROTOCOLO: INFECCIÓN DE VÍA BILIAR (TOKIO TG18 — COLECISTITIS / COLANGITIS)\n";
           g += c.alergiaBL
             ? "• Alergia BL: Ciprofloxacino 400 mg IV c/12h + Metronidazol 500 mg IV c/8h.\n"
-            : "• Grado I–II comunitaria: Ceftriaxona 1–2 g IV c/24h (+ Metronidazol 500 mg IV c/8h si anastomosis bilioentérica o necrosis/enfisematosa).\n• Grado III / Colangitis grave: Piperacilina-tazobactam 4.5 g IV c/6h (ajustar si TFG <40) o Cefepima + Metronidazol.\n";
+            : "• Grado I–II comunitaria: Ceftriaxona 1–2 g IV c/24h (+ Metronidazol 500 mg IV c/8h si anastomosis bilioentérica o necrosis/enfisematosa).\n• Grado III / Colangitis grave: Piperacilina-tazobactam 4.5 g IV c/6h (TFG 20–40: 2.25 g c/6h; TFG <20: 2.25 g c/8h) o Cefepima + Metronidazol.\n";
           g += "• Duración: Colecistitis leve-moderada suspender 24 h post-colelap; Colangitis 4–7 días tras drenaje biliar.";
-          return { title: "Vía Biliar (Tokio TG18)", diag: "Colecistitis / Colangitis aguda", guide: g, items: [], indic: "" };
+          return { title: "Vía Biliar (Tokio TG18)", diag: "Colecistitis / Colangitis aguda", guide: g + CX_FUENTES.biliar, items: [], indic: "" };
         }
         if (proto === "trombo") {
           let g = "PROTOCOLO: TROMBOPROFILAXIS QUIRÚRGICA (CAPRINI / ACCP)\n";
@@ -2548,32 +2560,32 @@
             ? "• Cirugía oncológica abdominal/pélvica: profilaxis extendida por 28 días.\n"
             : "• Duración estándar: durante estancia hospitalaria (7–10 días) + deambulación temprana.";
           const items = c.tromboOnco && tfg >= 30 ? [it("enoxaparina", 1, 24, 28, "aplicar vía subcutánea en abdomen periumbilical")] : [];
-          return { title: "Tromboprofilaxis Quirúrgica", diag: "Profilaxis antitrombótica postoperatoria", guide: g, items, indic: "Rotar sitio de aplicación subcutánea sin frotar; usar medias de compresión y caminar diario.\nAcudir a Urgencias si: sangrado activo, moretones extensos, falta de aire súbita o hinchazón asimétrica de pierna." };
+          return { title: "Tromboprofilaxis Quirúrgica", diag: "Profilaxis antitrombótica postoperatoria", guide: g + CX_FUENTES.trombo, items, indic: "Rotar sitio de aplicación subcutánea sin frotar; usar medias de compresión y caminar diario.\nAcudir a Urgencias si: sangrado activo, moretones extensos, falta de aire súbita o hinchazón asimétrica de pierna." };
         }
         if (proto === "eras") {
           let g = "PROTOCOLO: ANALGESIA POSTQUIRÚRGICA MULTIMODAL (ERAS)\n• Base horaria: Paracetamol " + (paraMax * 500) + " mg IV/VO c/8h" + (paraMax === 1 ? " (máx. 2 g/día por hepatopatía o peso <50 kg).\n" : " (máx. 3–4 g/día).\n");
           g += noAine
             ? "• AINE EVITADO (TFG <60, úlcera/riesgo GI o embarazo).\n"
-            : "• Co-analgesia AINE: Ketorolaco 30 mg IV c/8h (máx. 48–72 h, 15 mg en >65 años) + Omeprazol 40 mg IV c/24h.\n";
-          g += "• Rescate dolor EVA ≥7: Tramadol 50 mg IV/VO c/8h PRN + Ondansetrón 4–8 mg IV c/8h PRN náusea.\n• Retiro temprano de SNG/sonda Foley y dieta precoz según protocolo ERAS.";
-          return { title: "Analgesia Hospitalaria ERAS", diag: "Dolor agudo postoperatorio", guide: g, items: [], indic: "" };
+            : "• Co-analgesia AINE: Ketorolaco 30 mg IV c/8h (máx. 48–72 h; ≥65 años: 15 mg/dosis, máx. 60 mg/día, máx. 5 días) + Omeprazol 40 mg IV c/24h.\n";
+          g += "• Rescate dolor EVA ≥7: Tramadol 50 mg IV/VO c/8h PRN (máx. 400 mg/día; >75 años 300 mg/día; TFG <30: c/12h, máx. 200 mg/día) + Ondansetrón 4–8 mg IV c/8h PRN náusea.\n• Retiro temprano de SNG/sonda Foley y dieta precoz según protocolo ERAS.";
+          return { title: "Analgesia Hospitalaria ERAS", diag: "Dolor agudo postoperatorio", guide: g + CX_FUENTES.eras, items: [], indic: "" };
         }
         if (proto === "alta") {
           const items = [it("paracetamol", paraMax, 8, 5)];
           if (!noAine) items.push(it("ibuprofeno", 1, 8, 3, "con alimentos"));
           else items.push(it("tramadol", 1, 8, 3, "solo si dolor intenso; puede causar somnolencia"));
           const g = "PROTOCOLO: ALTA POSTOPERATORIA (COLELAP / HERNIOPLASTÍA / APENDILAP)\n• Analgesia oral escalonada por 5 días.\n• Cuidados de herida: lavado diario en regadera con agua y jabón neutro, secar con toques suaves y dejar descubierta si está seca.\n• Retiro de puntos/grapas en 7–10 días en consulta externa.";
-          return { title: "Alta Postoperatoria", diag: "Postoperado en evolución favorable (egreso)", guide: g, items, indic: "Lavar herida diario en la ducha con agua y jabón neutro, secar sin tallar; no cargar >5 kg por 4 semanas (hernioplastía/laparotomía); caminar en casa.\nAcudir a Urgencias si: fiebre >38 °C, enrojecimiento o pus en la herida, dolor abdominal intenso, vómito persistente o ictericia." };
+          return { title: "Alta Postoperatoria", diag: "Postoperado en evolución favorable (egreso)", guide: g + CX_FUENTES.alta, items, indic: "Lavar herida diario en la ducha con agua y jabón neutro, secar sin tallar; no cargar >5 kg por 4 semanas (hernioplastía/laparotomía); caminar en casa.\nAcudir a Urgencias si: fiebre >38 °C, enrojecimiento o pus en la herida, dolor abdominal intenso, vómito persistente o ictericia." };
         }
         if (proto === "hda") {
           const g = "PROTOCOLO: HEMORRAGIA DIGESTIVA ALTA (NO VARICEAL / VARICEAL)\n• Estabilización: 2 accesos periféricos 16–18G, ayuno, cruce de CE (umbral transfusión Hb <7 g/dL).\n• No variceal: Omeprazol 80 mg IV bolo + infusión 8 mg/h (o 40 mg IV c/12h) + Endoscopía <24 h.\n• Sospecha variceal (cirrosis): Terlipresina/Octreótido IV + Ceftriaxona 1 g IV c/24h (profilaxis PBE) + Endoscopía <12 h.";
-          return { title: "Hemorragia Digestiva Alta (HDA)", diag: "Hemorragia digestiva alta", guide: g, items: [it("omeprazol", 1, 12, 14, "en ayunas tras egreso")], indic: "Evitar estrictamente AINEs (ibuprofeno, naproxeno, ketorolaco, aspirina sin indicación), alcohol y tabaco.\nAcudir a Urgencias si: vómito con sangre o en pozos de café, evacuaciones negras (melena), mareo o desmayo." };
+          return { title: "Hemorragia Digestiva Alta (HDA)", diag: "Hemorragia digestiva alta", guide: g + CX_FUENTES.hda, items: [it("omeprazol", 1, 12, 14, "en ayunas tras egreso")], indic: "Evitar estrictamente AINEs (ibuprofeno, naproxeno, ketorolaco, aspirina sin indicación), alcohol y tabaco.\nAcudir a Urgencias si: vómito con sangre o en pozos de café, evacuaciones negras (melena), mareo o desmayo." };
         }
         // piediab
-        let g = "PROTOCOLO: PIE DIABÉTICO / INFECCIÓN QUIRÚRGICA DE TEJIDOS BLANDOS\n• Leve ambulatoria: Amoxicilina/clavulanato 875/125 mg VO c/12h x 7–10 d (alergia BL: Clindamicina 300 mg c/8h).\n• Moderada-grave hospitalaria: Piperacilina-tazobactam 4.5 g IV c/6h (ajustar si TFG <40) + Vancomicina (si SARM/grave) + control glucémico + evaluación vascular/desbridamiento quirúrgico temprano.";
+        let g = "PROTOCOLO: PIE DIABÉTICO / INFECCIÓN QUIRÚRGICA DE TEJIDOS BLANDOS\n• Leve ambulatoria: Amoxicilina/clavulanato 875/125 mg VO c/12h x 7–10 d (alergia BL: Clindamicina 300 mg c/8h). TFG <30: no usar 875/125; 500/125 mg c/12h (TFG <10: c/24h).\n• Moderada-grave hospitalaria: Piperacilina-tazobactam 4.5 g IV c/6h (TFG 20–40: 2.25 g c/6h; TFG <20: 2.25 g c/8h) + Vancomicina (si SARM/grave) + control glucémico + evaluación vascular/desbridamiento quirúrgico temprano.";
         const items = c.alergiaBL ? [it("clindamicina", 1, 8, 7), it("ciprofloxacino", 1, 12, 7)] : [it("amoxiclav", 1, 12, 7, "con alimentos")];
         items.push(it("paracetamol", paraMax, 8, 5));
-        return { title: "Pie Diabético / Tejidos Blandos", diag: "Infección de pie diabético", guide: g, items, indic: "Descarga estricta de la extremidad, curaciones diarias según indicación, control estricto de glucosa.\nAcudir a Urgencias si: fiebre, escalofríos, extensión rápida del enrojecimiento, ampollas, mal olor o pie frío/pálido." };
+        return { title: "Pie Diabético / Tejidos Blandos", diag: "Infección de pie diabético", guide: g + CX_FUENTES.piediab, items, indic: "Descarga estricta de la extremidad, curaciones diarias según indicación, control estricto de glucosa.\nAcudir a Urgencias si: fiebre, escalofríos, extensión rápida del enrojecimiento, ampollas, mal olor o pie frío/pálido." };
       }
 
       function formatRxItem(item) {
@@ -2603,6 +2615,37 @@
           if (d.aine) { aines++; if (Number.isFinite(ctx.tfg) && ctx.tfg < 60) warns.push("⚠️ " + d.gen + " (AINE) con TFG < 60 mL/min: riesgo renal."); }
           if (d.bl && ctx.alergiaBL) warns.push("⛔ ALERGIA: " + d.gen + " es betalactámico y el paciente tiene alergia registrada.");
           if (d.pregAvoid && ctx.embarazo) warns.push("⛔ EMBARAZO: evitar " + d.gen + " en embarazo/lactancia.");
+          // v1.14 (filas 64 y 65): topes por edad y ajustes por TFG; si falta edad o TFG, aviso fijo visible
+          const edadOk = Number.isFinite(ctx.edad), tfgOk = Number.isFinite(ctx.tfg), fr = Number(it.freq || 8);
+          if (it.key === "tramadol") {
+            if (edadOk && ctx.edad > 75 && fx.dailyMg > 300) warns.push("⛔ Tramadol en > 75 años: máximo 300 mg/día (ficha técnica; Beers 2023).");
+            if (tfgOk && ctx.tfg < 30) {
+              if (fr < 12) warns.push("⛔ Tramadol con TFG < 30 mL/min: indicar cada 12 h.");
+              if (fx.dailyMg > 200) warns.push("⛔ Tramadol con TFG < 30 mL/min: máximo 200 mg/día.");
+            }
+            if (!edadOk || !tfgOk) warns.push("⚠️ Tramadol: captura edad y TFG. Máximo 400 mg/día; > 75 años 300 mg/día; TFG < 30: cada 12 h y máximo 200 mg/día.");
+          }
+          if (it.key === "ketorolaco") {
+            if (edadOk && ctx.edad >= 65) {
+              if (d.mg * Number(it.cant || 1) > 15) warns.push("⛔ Ketorolaco en ≥ 65 años: 15 mg por dosis.");
+              if (fx.dailyMg > 60) warns.push("⛔ Ketorolaco en ≥ 65 años: máximo 60 mg/día.");
+            }
+            if (!edadOk) warns.push("⚠️ Ketorolaco: captura la edad. En ≥ 65 años: 15 mg por dosis, máximo 60 mg/día y máximo 5 días.");
+          }
+          if (it.key === "amoxiclav") {
+            if (tfgOk && ctx.tfg < 30) warns.push("⛔ Amoxicilina-clavulanato 875/125 no se usa con TFG < 30 mL/min: usar 500/125 mg cada 12 h (TFG < 10: cada 24 h).");
+            if (!tfgOk) warns.push("⚠️ Amoxicilina-clavulanato: captura la TFG. Con TFG < 30 no usar 875/125 (500/125 cada 12 h; < 10: cada 24 h).");
+          }
+          if (it.key === "cefalexina") {
+            if (tfgOk && ctx.tfg >= 10 && ctx.tfg <= 50 && fr < 8) warns.push("⛔ Cefalexina con TFG 10–50 mL/min: cada 8–12 h.");
+            if (tfgOk && ctx.tfg < 10 && fr < 12) warns.push("⛔ Cefalexina con TFG < 10 mL/min: cada 12–24 h.");
+            if (!tfgOk) warns.push("⚠️ Cefalexina: captura la TFG. TFG 10–50: cada 8–12 h; < 10: cada 12–24 h.");
+          }
+          if (it.key === "ciprofloxacino") {
+            if (tfgOk && ctx.tfg >= 30 && ctx.tfg <= 50 && fr < 12) warns.push("⛔ Ciprofloxacino con TFG 30–50 mL/min: cada 12 h.");
+            if (tfgOk && ctx.tfg < 30 && fr < 18) warns.push("⛔ Ciprofloxacino con TFG < 30 mL/min: cada 18–24 h.");
+            if (!tfgOk) warns.push("⚠️ Ciprofloxacino: captura la TFG. TFG 30–50: cada 12 h; < 30: cada 18–24 h.");
+          }
         });
         if (aines > 1) warns.push("⚠️ Duplicidad: hay más de un AINE en la receta.");
         return warns;
@@ -3645,7 +3688,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 57 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 61 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3760,9 +3803,13 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 57 Pruebas Determinísticas Quirúrgicas
+      // 61 Pruebas Determinísticas Quirúrgicas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.15 Cada protocolo lleva «Fuente:» con guía y año; la clave de GPC mexicana no confirmada dice POR PRECISAR (fila 72)", () => ["profilaxis", "iaa", "biliar", "trombo", "eras", "alta", "hda", "piediab"].every((p) => { const g = buildProtocolData(p, { peso: 70, tfg: 90 }).guide; return /\nFuente: [^\n]*\b(19|20)\d{2}\b/.test(g) && g.includes("POR PRECISAR"); })],
+          ["v1.14 Tramadol: > 75 años bloquea > 300 mg/día; TFG < 30 exige c/12 h y máx. 200 mg/día; sin edad o TFG sale aviso fijo (fila 64)", () => { const w = (it, c) => validateReceta([it], c).filter((x) => x.startsWith("⛔")); return w({ key: "tramadol", cant: 2, freq: 6, dias: 3 }, { edad: 80, tfg: 90 }).some((x) => x.includes("300 mg/día")) && w({ key: "tramadol", cant: 2, freq: 6, dias: 3 }, { edad: 60, tfg: 90 }).length === 0 && w({ key: "tramadol", cant: 1, freq: 8, dias: 3 }, { edad: 40, tfg: 20 }).some((x) => x.includes("cada 12 h")) && w({ key: "tramadol", cant: 3, freq: 12, dias: 3 }, { edad: 40, tfg: 20 }).some((x) => x.includes("200 mg/día")) && w({ key: "tramadol", cant: 1, freq: 12, dias: 3 }, { edad: 40, tfg: 20 }).length === 0 && validateReceta([{ key: "tramadol", cant: 1, freq: 8, dias: 3 }], {}).some((x) => x.startsWith("⚠️") && x.includes("captura edad y TFG")); }],
+          ["v1.14 Ketorolaco ≥ 65 años: 15 mg por dosis (2 tabletas de 10 mg se bloquean), máx. 5 días; sin edad sale aviso fijo (fila 64)", () => { const w = (it, c) => validateReceta([it], c); return w({ key: "ketorolaco", cant: 2, freq: 12, dias: 3 }, { edad: 70, tfg: 90 }).some((x) => x.startsWith("⛔") && x.includes("15 mg por dosis")) && !w({ key: "ketorolaco", cant: 1, freq: 12, dias: 3 }, { edad: 70, tfg: 90 }).some((x) => x.startsWith("⛔")) && !w({ key: "ketorolaco", cant: 2, freq: 12, dias: 3 }, { edad: 40, tfg: 90 }).some((x) => x.includes("15 mg por dosis")) && w({ key: "ketorolaco", cant: 1, freq: 12, dias: 3 }, {}).some((x) => x.includes("captura la edad")); }],
+          ["v1.14 Ajuste renal (fila 65): amoxi-clav 875/125 bloqueada con TFG < 30; cefalexina, ciprofloxacino y pip-tazo (< 20: 2.25 g c/8 h; 20–40: c/6 h) por TFG", () => { const w = (it, c) => validateReceta([it], c).filter((x) => x.startsWith("⛔")); const g = (t) => buildProtocolData("iaa", { peso: 70, tfg: t, iaaGrave: true }).guide; return w({ key: "amoxiclav", cant: 1, freq: 12, dias: 5 }, { tfg: 25 }).length === 1 && w({ key: "amoxiclav", cant: 1, freq: 12, dias: 5 }, { tfg: 45 }).length === 0 && w({ key: "cefalexina", cant: 1, freq: 6, dias: 5 }, { tfg: 40 }).length === 1 && w({ key: "cefalexina", cant: 1, freq: 8, dias: 5 }, { tfg: 40 }).length === 0 && w({ key: "cefalexina", cant: 1, freq: 8, dias: 5 }, { tfg: 8 }).length === 1 && w({ key: "ciprofloxacino", cant: 1, freq: 8, dias: 5 }, { tfg: 40 }).length === 1 && w({ key: "ciprofloxacino", cant: 1, freq: 12, dias: 5 }, { tfg: 20 }).length === 1 && w({ key: "ciprofloxacino", cant: 1, freq: 24, dias: 5 }, { tfg: 20 }).length === 0 && g(15).includes("2.25 g IV c/8h") && g(30).includes("2.25 g IV c/6h") && g(80).includes("4.5 g IV c/6h"); }],
           ["v1.12 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", () => !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })()],
           ["v1.11 Guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, ⛔ en rojo, POR PRECISAR resaltado, Máx./Pediátrico/Renal separados; el texto original para Copiar y Nota no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-output")],
           ["Renal CG adulto 40a 70kg Cr 0.9 M", () => Math.abs(computeRenal(40, 70, 170, 0.9, "M").crcl - 108.02) < 0.2],
