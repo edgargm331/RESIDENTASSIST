@@ -11,6 +11,8 @@ Prioridad: **Alta** = puede llevar a una dosis o conducta equivocada en guardia.
 
 ## Prioridad alta (para decidir primero)
 
+**Estado (6 dic 2026):** los 12 aprobados por el médico («Sí, apruébalos», filas 50–61) y aplicados en Cx v1.13, GyO v1.13, MI v1.13, Pedi v1.15, Anest v1.11 y Geri v1.11. Pendiente: verificar en el original de RAPM las cifras de ASRA 2025 (fila 61). Los puntos de prioridad media y baja siguen esperando decisión.
+
 | # | App | Línea | Hallazgo | Propuesta |
 |---|---|---|---|---|
 | A1 | Cx | 845, 2090 | **Parkland:** con ≥ 7 h transcurridas da todo el volumen de las primeras 8 h en 1 hora. No resta lo ya administrado. Usa 4 mL/kg/%SCQ. | Restar el volumen ya dado y repartir el resto en las horas que quedan. Usar 2 mL/kg/%SCQ en adultos (ATLS 10.ª/11.ª) y 3 mL/kg en niños. |
