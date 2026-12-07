@@ -12,7 +12,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`) y núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`). 21 módulos activos.
+- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`) núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`) y núcleo del Escriba clínico (`core/ra-scribe-1.0.js` + `.css`, fase E1: sin audio, texto limpio con `prepareForAi`; ninguna app lo usa todavía, piloto MG; `docs/PROPUESTA-ESCRIBA.md`). 21 módulos activos.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |

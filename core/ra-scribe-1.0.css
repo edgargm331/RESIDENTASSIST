@@ -1,0 +1,50 @@
+/* ra-scribe-1.0.css — Escriba clínico · Tema Base44 (usa las variables de cada app; valores de respaldo = tema oscuro) */
+.ras-launch { min-height: 44px; }
+.ras-btn {
+  min-height: 44px; padding: 0 16px; border-radius: var(--ra-rad-btn, 14px);
+  border: 1px solid var(--line, rgba(243, 241, 238, 0.12)); background: var(--card, #141314); color: var(--text, #f3f1ee);
+  font: 600 14px/1.2 var(--font, system-ui, sans-serif); cursor: pointer;
+}
+.ras-btn.sm { min-height: 44px; padding: 0 12px; font-size: 13px; }
+.ras-btn.primary { background: var(--gold, #d6a540); border-color: var(--gold, #d6a540); color: var(--gold-ink, #0b0b0c); }
+.ras-btn:disabled { opacity: 0.55; cursor: default; }
+.ras-bg {
+  position: fixed; inset: 0; z-index: 9000; display: none; align-items: flex-end; justify-content: center;
+  background: rgba(0, 0, 0, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.ras-bg.open { display: flex; }
+.ras-sheet {
+  position: relative; width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto;
+  background: var(--card, #141314); color: var(--text, #f3f1ee);
+  border: 1px solid var(--line, rgba(243, 241, 238, 0.12)); border-bottom: 0;
+  border-radius: var(--ra-rad-modal, 24px) var(--ra-rad-modal, 24px) 0 0;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.ras-hd { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.ras-title { margin: 0; font: 600 19px/1.2 var(--font-display, Georgia, serif); }
+.ras-body { display: flex; flex-direction: column; gap: 10px; }
+.ras-lbl { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2, var(--muted, #b8b2a8)); }
+.ras-in {
+  width: 100%; box-sizing: border-box; min-height: 44px; padding: 10px 12px; border-radius: var(--ra-rad-sm, 10px);
+  border: 1px solid var(--line, rgba(243, 241, 238, 0.12)); background: var(--bg, #0b0b0c); color: var(--text, #f3f1ee);
+  font: 400 15px/1.4 var(--font, system-ui, sans-serif);
+}
+.ras-ta { min-height: 180px; resize: vertical; }
+.ras-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ras-note { margin: 0; font-size: 13px; color: var(--muted, #b8b2a8); }
+.ras-box { margin: 0; padding: 10px 12px; border-radius: var(--ra-rad-sm, 10px); border: 1px solid var(--line, rgba(243, 241, 238, 0.12)); font-size: 13px; }
+.ras-box.warn { border-color: var(--gold-line, rgba(214, 165, 64, 0.45)); background: var(--gold-soft, rgba(214, 165, 64, 0.1)); }
+.ras-pre {
+  margin: 0; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; font: 400 13px/1.45 var(--font, system-ui, sans-serif);
+  border-radius: var(--ra-rad-sm, 10px); border: 1px solid var(--line, rgba(243, 241, 238, 0.12)); background: var(--bg, #0b0b0c);
+}
+.ras-field { padding: 10px 12px; border-radius: var(--ra-rad-md, 13px); border: 1px solid var(--line, rgba(243, 241, 238, 0.12)); display: flex; flex-direction: column; gap: 6px; }
+.ras-val { font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+.ras-val.muted { color: var(--muted, #b8b2a8); font-style: italic; }
+.ras-confirm {
+  position: sticky; bottom: 0; margin-top: 12px; padding: 12px; border-radius: var(--ra-rad-md, 13px);
+  background: var(--card, #141314); border: 1px solid var(--gold-line, rgba(214, 165, 64, 0.45)); display: flex; flex-direction: column; gap: 10px;
+}
+.ras-confirm p { margin: 0; font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .ras-sheet { animation: ras-up 0.22s var(--ease, ease-out); } }
+@keyframes ras-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
