@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.17 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.18 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -497,7 +497,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.17</span></h1>
+        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.18</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1355,7 +1355,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.17</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.18</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1415,7 +1415,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.17</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.18</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1451,8 +1451,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (68 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (68)</button>
+        <h4>Autodiagnóstico determinístico (69 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (69)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1556,7 +1556,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.17", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.18", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1766,6 +1766,20 @@
       function prednisolonaTopeGina(ageMonths) { return ageMonths < 24 ? 20 : ageMonths < 72 ? 30 : ageMonths < 144 ? 40 : 50; }
       /* Pura (v1.17, fila 67): IVU en menores de 3 meses no lleva receta oral: se hospitaliza */
       function ivuOralBloqueada(ageMonths) { return Number.isFinite(ageMonths) && ageMonths < 3; }
+      /* Pura (v1.18, fila 75): D10 en hipoglucemia segun edad. <1 mes 2 mL/kg (cita POR PRECISAR); >=1 mes 5 mL/kg (0.5 g/kg; PALS 2020); sin edad, ambas lineas */
+      function hipoD10Nota(peso, ageMonths) {
+        const p = Number.isFinite(peso) && peso > 0 ? (Math.round(peso * 10) / 10) + " kg" : "sin peso";
+        const e = Number.isFinite(ageMonths) && ageMonths >= 0 ? (Math.round(ageMonths * 10) / 10) + " meses" : "sin edad";
+        return " (calculado con " + p + " y " + e + " de Recetas; verifique)";
+      }
+      function hipoD10Texto(peso, ageMonths) {
+        const ok = Number.isFinite(peso) && peso > 0;
+        const ml = (k) => ok ? " = " + Math.round(peso * k * 10) / 10 + " mL" : "";
+        const neo = "D10 2 mL/kg" + ml(2) + " (neonatal; cita POR PRECISAR)";
+        const lac = "D10 5 mL/kg" + ml(5) + " (0.5 g/kg; PALS 2020)";
+        if (!Number.isFinite(ageMonths) || ageMonths < 0) return "Capture la edad. Menor de 1 mes: " + neo + ". Desde 1 mes: " + lac + ".";
+        return ageMonths < 1 ? neo : lac;
+      }
       const calcSummaries = {};
 
       // 1. CONVERSOR mg/kg -> mL
@@ -2920,7 +2934,7 @@
         if (Number.isFinite(hb)) { parts.push("Hb " + hb); if (hb < 7) add("danger", "<strong>Hb &lt;7 g/dL:</strong> valorar transfusión de CE (10–15 mL/kg)."); else if (hb < 10.5) add("warn", "<strong>Anemia pediátrica (Hb " + hb + ").</strong>"); }
         if (Number.isFinite(plt)) { parts.push("Plt " + plt + "k"); if (plt < 50) add("danger", "<strong>Plaquetas &lt;50k:</strong> alto riesgo hemorrágico."); }
         if (Number.isFinite(leu)) { parts.push("Leuc " + leu + "k"); if (leu > 15 || leu < 5) add("warn", "<strong>Leucocitos alterados (" + leu + "k):</strong> valorar foco infeccioso."); }
-        if (Number.isFinite(glu)) { parts.push("Glu " + glu); if (glu < 45) add("danger", "<strong>⛔ Hipoglucemia neonatal/pediátrica crítica (&lt;45):</strong> bolo Dextrosa 10 % 2–5 mL/kg IV inmediato."); else if (glu < 60) add("danger", "<strong>Hipoglucemia pediátrica (&lt;60 mg/dL):</strong> corrección inmediata."); else if (glu >= 250) add("danger", "<strong>Hiperglucemia (&ge;250):</strong> descartar CAD pediátrica."); }
+        if (Number.isFinite(glu)) { parts.push("Glu " + glu); if (glu < 45) add("danger", "<strong>⛔ Hipoglucemia neonatal/pediátrica crítica (&lt;45):</strong> bolo IV inmediato: " + (function () { const pp = parseFloat($("rx-peso").value), am = ageToMonths($("rx-edad").value, $("rx-euni").value); return hipoD10Texto(pp, am) + hipoD10Nota(pp, am); })()); else if (glu < 60) add("danger", "<strong>Hipoglucemia pediátrica (&lt;60 mg/dL):</strong> corrección inmediata."); else if (glu >= 250) add("danger", "<strong>Hiperglucemia (&ge;250):</strong> descartar CAD pediátrica."); }
         if (Number.isFinite(na)) { parts.push("Na " + na); if (na < 130 || na > 150) add("danger", "<strong>Disnatremia pediátrica (" + na + " mEq/L):</strong> corrección lenta (&le;8 mEq/L/24h)."); }
         if (Number.isFinite(k)) { parts.push("K " + k); if (k >= 6.0 || k < 3.0) add("danger", "<strong>Potasio crítico (" + k + " mEq/L):</strong> ECG y corrección inmediata."); }
         if (Number.isFinite(cr)) { parts.push("Cr " + cr); if (cr > 0.8) add("warn", "<strong>Creatinina " + cr + " mg/dL:</strong> calcular Schwartz con talla actual."); }
@@ -3375,7 +3389,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 68 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 69 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3490,9 +3504,13 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 68 Pruebas Determinísticas Pediátricas
+      // 69 Pruebas Determinísticas Pediátricas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.18 Fila 75: D10 en hipoglucemia segun edad (recién nacido 3 kg = 6 mL; 2 años 12 kg = 60 mL; sin edad muestra ambas líneas)", () => {
+            const rn = hipoD10Texto(3, ageToMonths(10, "d")), n2 = hipoD10Texto(12, ageToMonths(2, "a")), sin = hipoD10Texto(12, NaN);
+            return rn.indexOf("D10 2 mL/kg = 6 mL") >= 0 && rn.indexOf("POR PRECISAR") >= 0 && rn.indexOf("5 mL/kg") < 0 && n2.indexOf("D10 5 mL/kg = 60 mL") >= 0 && n2.indexOf("PALS 2020") >= 0 && n2.indexOf("2 mL/kg") < 0 && sin.indexOf("Capture la edad") >= 0 && sin.indexOf("2 mL/kg") >= 0 && sin.indexOf("5 mL/kg") >= 0 && hipoD10Texto(NaN, 6).indexOf(" mL)") < 0 && hipoD10Nota(12, 24) === " (calculado con 12 kg y 24 meses de Recetas; verifique)" && hipoD10Nota(NaN, NaN).indexOf("sin peso y sin edad") >= 0;
+          }],
           ["v1.17 Dosis fila 67: prednisolona con tope diario por edad (GINA 2025: 18 m 20 mg, 4 a 30 mg, 9 a 40 mg, 14 a 50 mg en 50 kg); metronidazol giardiasis 15 mg/kg/día (tope 250 mg) y amibiasis 35 mg/kg/día (tope 750 mg); Personalizado pide intervalo y avisa «sin tope verificado»; PALS D10 20 kg = 100 mL (5 mL/kg)", () => {
             const pr = (m) => computePediDose(50, "prednisolona", m, {});
             const g = computePediDose(60, "metronidazol_giardia", 96, {}), g2 = computePediDose(20, "metronidazol_giardia", 60, {}), a = computePediDose(80, "metronidazol_ameba", 180, {}), a2 = computePediDose(40, "metronidazol_ameba", 120, {});
