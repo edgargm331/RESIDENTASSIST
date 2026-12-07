@@ -18,9 +18,9 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
 | mg | MG Assist | v1.6.12 | 110 | A (`APP_META`, `K()` / `KA()`) |
-| gyo | GyO Assist | v1.15 | 67 | A |
-| mi | MI Assist | v1.15 | 68 | A |
-| pedi | Pedi Assist | v1.17 | 68 | A |
+| gyo | GyO Assist | v1.16 | 68 | A |
+| mi | MI Assist | v1.16 | 69 | A |
+| pedi | Pedi Assist | v1.18 | 69 | A |
 | cx | Cx Assist | v1.15 | 61 | A |
 | psiq | Psiq Assist | v1.12 | 56 | B (`STORAGE_KEYS`, `LS`) |
 | urg | Urg Assist | v1.11 | 63 | C (`KEYS`, ES5) |
