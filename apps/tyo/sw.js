@@ -43,7 +43,8 @@ self.addEventListener("install", (event) => {
     caches.open(CACHE_NAME).then(async (cache) => {
       for (const asset of CORE_ASSETS) {
         const resp = await fetch(asset, { cache: "no-cache" });
-        if (!isCacheable(asset, resp, true)) throw new Error("La página principal no es la app: se conserva la versión guardada.");
+        const isHtml = asset === "./" || asset.endsWith("/") || asset.endsWith(".html");
+        if (!isCacheable(asset, resp, isHtml)) throw new Error("Recurso crítico inválido: " + asset);
         await cache.put(asset, resp);
       }
       await Promise.allSettled(

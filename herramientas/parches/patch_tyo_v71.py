@@ -287,5 +287,10 @@ sw = rep(
     'const CORE_ASSETS = ["./"];',
     'const CORE_ASSETS = ["./", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.0.js", "../../core/ra-scribe-1.0.css"];',
 )
+sw = rep(
+    sw,
+    '        if (!isCacheable(asset, resp, true)) throw new Error("La página principal no es la app: se conserva la versión guardada.");',
+    '        const isHtml = asset === "./" || asset.endsWith("/") || asset.endsWith(".html");\n        if (!isCacheable(asset, resp, isHtml)) throw new Error("Recurso crítico inválido: " + asset);',
+)
 wr(SW_PATH, eol(sw_raw, sw))
 print("OK TyO v71 parcheada")
