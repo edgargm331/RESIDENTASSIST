@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "modulo": "pedi",
   "titulo": "Pediatría — Alto Rendimiento ENARM",
   "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
@@ -15,47 +15,67 @@
       "gpc_ref": "GPC SSA-156-08: Prevención, diagnóstico y tratamiento de diarrea aguda en niños de 2 meses a 5 años en el primer y segundo nivel de atención (actualización GPC-SS-156-24: texto POR PRECISAR) · OMS Tratamiento de la diarrea (planes A, B, C)",
       "nom_ref": "NOM-031-SSA2-1999 (numeral 7.2.6.2.1, modificado DOF 26 sep 2006)",
       "enlace_assist": "/apps/pedi/",
-      "etiquetas": ["gpc_nom"],
+      "etiquetas": [
+        "gpc_nom"
+      ],
       "vineta": "Niño de 18 meses, 10 kg, con evacuaciones líquidas sin sangre (6 al día) desde hace 2 días y 2 vómitos. Está irritable, con ojos hundidos, mucosa oral seca; bebe con avidez cuando se le ofrece agua. El signo del pliegue regresa lentamente. Llenado capilar de 2 segundos, pulsos normales, consciente.",
       "reactivos": [
         {
           "id": "enarm_pedi_c001_r1",
           "enfoque": "diagnostico",
           "pregunta": "¿Cómo se clasifica su estado de hidratación?",
-          "opciones": ["Sin deshidratación (Plan A)", "Deshidratación grave con choque (Plan C)", "Disentería", "Con deshidratación (algún grado), candidato a Plan B"],
+          "opciones": [
+            "Sin deshidratación (Plan A)",
+            "Deshidratación grave con choque (Plan C)",
+            "Disentería",
+            "Con deshidratación (algún grado), candidato a Plan B"
+          ],
           "correcta": 3,
           "explicacion": "Dos o más signos de deshidratación (irritable, ojos hundidos, bebe con avidez, pliegue que regresa lentamente) sin datos de choque corresponden a deshidratación (algún grado) y se trata con Plan B.",
           "descarte_distractores": [
             "Ya tiene varios signos de deshidratación; el Plan A es para el niño hidratado.",
             "No hay choque: está consciente, con llenado capilar y pulsos normales.",
             "La disentería se define por sangre visible en las heces, que no tiene."
-          ]
+          ],
+          "dificultad": "media"
         },
         {
           "id": "enarm_pedi_c001_r2",
           "enfoque": "tratamiento",
           "pregunta": "¿Cuál es el manejo indicado?",
-          "opciones": ["Vida Suero Oral a 50–100 mL/kg en 4 horas, fraccionado cada 30 minutos (500–1,000 mL), y revalorar cada hora", "Carga de solución salina 20 mL/kg IV", "Loperamida y dieta astringente", "Ayuno de 24 horas"],
+          "opciones": [
+            "Vida Suero Oral a 50–100 mL/kg en 4 horas, fraccionado cada 30 minutos (500–1,000 mL), y revalorar cada hora",
+            "Carga de solución salina 20 mL/kg IV",
+            "Loperamida y dieta astringente",
+            "Ayuno de 24 horas"
+          ],
           "correcta": 0,
           "explicacion": "El Plan B se da en la unidad de salud con Vida Suero Oral a 50–100 mL/kg en 4 horas, en tomas fraccionadas cada 30 minutos (NOM-031-SSA2-1999, numeral 7.2.6.2.1, modificado en 2006; la OMS calcula 75 mL/kg). Si vomita, se espera 10 minutos y se sigue más despacio. Al terminar se revalora y se pasa a Plan A.",
           "descarte_distractores": [
             "La vía IV se reserva para choque (Plan C) o falla de la vía oral.",
             "La loperamida está contraindicada en niños pequeños; no hay dieta astringente que trate la deshidratación.",
             "El ayuno empeora la nutrición; se debe continuar la alimentación."
-          ]
+          ],
+          "dificultad": "media"
         },
         {
           "id": "enarm_pedi_c001_r3",
           "enfoque": "prevencion",
           "pregunta": "Al egresar, además de seguir alimentándolo, ¿qué suplemento reduce la duración del episodio y las recurrencias?",
-          "opciones": ["Vitamina A", "Hierro", "Probiótico obligatorio en todos los casos", "Zinc 20 mg al día por 10 a 14 días"],
+          "opciones": [
+            "Vitamina A",
+            "Hierro",
+            "Probiótico obligatorio en todos los casos",
+            "Zinc 20 mg al día por 10 a 14 días"
+          ],
           "correcta": 3,
           "explicacion": "La OMS y las guías mexicanas recomiendan zinc (10 mg/día en menores de 6 meses y 20 mg/día en mayores) por 10–14 días: reduce la duración y la gravedad del episodio y las diarreas en los siguientes meses.",
           "descarte_distractores": [
             "La vitamina A se da en sarampión o deficiencia, no como tratamiento de la diarrea.",
             "El hierro no acorta la diarrea y se pospone en la fase aguda.",
             "Algunos probióticos pueden ayudar, pero no son obligatorios ni sustituyen al zinc."
-          ]
+          ],
+          "dificultad": "dificil"
         }
       ]
     },
@@ -68,47 +88,67 @@
       "gpc_ref": "GPC IMSS: Diagnóstico y tratamiento de la laringotraqueítis aguda en pacientes mayores de 3 meses hasta 15 años (año POR PRECISAR)",
       "nom_ref": "",
       "enlace_assist": "/apps/pedi/",
-      "etiquetas": ["urgencias"],
+      "etiquetas": [
+        "urgencias"
+      ],
       "vineta": "Niña de 2 años con rinorrea de 2 días; esta noche inicia tos «perruna», disfonía y estridor inspiratorio que persiste en reposo. Temperatura 38.0 °C, FR 38 rpm, tiraje supraesternal moderado, SpO2 94 % al aire ambiente. Está alerta, sin babeo, acepta líquidos.",
       "reactivos": [
         {
           "id": "enarm_pedi_c002_r1",
           "enfoque": "diagnostico",
           "pregunta": "¿Cuál es el diagnóstico más probable?",
-          "opciones": ["Epiglotitis", "Crup (laringotraqueobronquitis) moderado", "Aspiración de cuerpo extraño", "Absceso retrofaríngeo"],
+          "opciones": [
+            "Epiglotitis",
+            "Crup (laringotraqueobronquitis) moderado",
+            "Aspiración de cuerpo extraño",
+            "Absceso retrofaríngeo"
+          ],
           "correcta": 1,
           "explicacion": "Pródromo viral, tos perruna, disfonía y estridor inspiratorio en un niño de 6 meses a 3 años son típicos de crup (parainfluenza). El estridor en reposo con tiraje lo clasifica como moderado (escala de Westley).",
           "descarte_distractores": [
             "La epiglotitis da fiebre alta, aspecto tóxico, babeo y posición en trípode, sin tos perruna.",
             "El cuerpo extraño es de inicio súbito con atragantamiento y sin pródromo febril.",
             "El absceso retrofaríngeo da fiebre alta, odinofagia, rigidez de cuello y babeo."
-          ]
+          ],
+          "dificultad": "facil"
         },
         {
           "id": "enarm_pedi_c002_r2",
           "enfoque": "tratamiento",
           "pregunta": "¿Cuál es el tratamiento indicado?",
-          "opciones": ["Salbutamol nebulizado", "Amoxicilina oral", "Intubación inmediata", "Dexametasona 0.6 mg/kg dosis única (máximo 16 mg) más epinefrina nebulizada"],
+          "opciones": [
+            "Salbutamol nebulizado",
+            "Amoxicilina oral",
+            "Intubación inmediata",
+            "Dexametasona 0.6 mg/kg dosis única (máximo 16 mg) más epinefrina nebulizada"
+          ],
           "correcta": 3,
           "explicacion": "Todo crup se trata con dexametasona dosis única (0.15–0.6 mg/kg VO o IM; en moderado o grave se usa 0.6 mg/kg, máximo 16 mg). Con estridor en reposo se agrega epinefrina nebulizada (L-epinefrina 1:1000, 0.5 mL/kg, máximo 5 mL).",
           "descarte_distractores": [
             "El crup es obstrucción alta; los broncodilatadores no actúan ahí.",
             "Es una infección viral: el antibiótico no está indicado.",
             "No hay datos de falla respiratoria inminente (letargia, cianosis, agotamiento)."
-          ]
+          ],
+          "dificultad": "media"
         },
         {
           "id": "enarm_pedi_c002_r3",
           "enfoque": "complicacion",
           "pregunta": "Media hora después de la epinefrina el estridor en reposo desaparece. ¿Cuál es la conducta?",
-          "opciones": ["Observar al menos 2–4 horas por posible efecto de rebote antes de decidir el egreso", "Egreso inmediato", "Repetir epinefrina cada hora en casa", "Radiografía de cuello obligatoria antes de egresar"],
+          "opciones": [
+            "Observar al menos 2–4 horas por posible efecto de rebote antes de decidir el egreso",
+            "Egreso inmediato",
+            "Repetir epinefrina cada hora en casa",
+            "Radiografía de cuello obligatoria antes de egresar"
+          ],
           "correcta": 0,
           "explicacion": "El efecto de la epinefrina dura ~2 horas; se observa al menos 2–4 h después de la última dosis. Si el estridor en reposo reaparece o requiere más dosis, se hospitaliza.",
           "descarte_distractores": [
             "Egresar sin observación arriesga el rebote de obstrucción en casa.",
             "La epinefrina nebulizada no se usa en domicilio.",
             "El diagnóstico es clínico; la radiografía (signo de la torre o aguja) no es necesaria en un cuadro típico."
-          ]
+          ],
+          "dificultad": "dificil"
         }
       ]
     },
@@ -127,40 +167,58 @@
           "id": "enarm_pedi_c003_r1",
           "enfoque": "diagnostico",
           "pregunta": "¿Cuál es el diagnóstico más probable?",
-          "opciones": ["Escarlatina", "Sarampión", "Enfermedad de Kawasaki", "Síndrome de Stevens-Johnson"],
+          "opciones": [
+            "Escarlatina",
+            "Sarampión",
+            "Enfermedad de Kawasaki",
+            "Síndrome de Stevens-Johnson"
+          ],
           "correcta": 2,
           "explicacion": "Fiebre ≥ 5 días más al menos 4 de 5 criterios (conjuntivitis no exudativa, cambios orales, exantema, cambios en extremidades, adenopatía cervical ≥ 1.5 cm) establece Kawasaki completo.",
           "descarte_distractores": [
             "La escarlatina da exantema en lija con faringitis estreptocócica y no conjuntivitis.",
             "El sarampión tiene pródromo con tos, coriza, conjuntivitis y manchas de Koplik; exantema cefalocaudal.",
             "El Stevens-Johnson se asocia a fármacos, con lesiones mucosas erosivas y desprendimiento epidérmico."
-          ]
+          ],
+          "dificultad": "facil"
         },
         {
           "id": "enarm_pedi_c003_r2",
           "enfoque": "tratamiento",
           "pregunta": "¿Cuál es el tratamiento de elección?",
-          "opciones": ["Prednisona oral sola", "Inmunoglobulina intravenosa 2 g/kg en infusión única más ácido acetilsalicílico", "Penicilina benzatínica", "Ibuprofeno a dosis antiinflamatoria"],
+          "opciones": [
+            "Prednisona oral sola",
+            "Inmunoglobulina intravenosa 2 g/kg en infusión única más ácido acetilsalicílico",
+            "Penicilina benzatínica",
+            "Ibuprofeno a dosis antiinflamatoria"
+          ],
           "correcta": 1,
           "explicacion": "La IGIV 2 g/kg en 10–12 h, idealmente en los primeros 10 días de fiebre, reduce los aneurismas coronarios. Se agrega AAS 80–100 mg/kg/día en 4 dosis hasta 48 h sin fiebre (GPC IMSS-395-10; la AHA 2024 acepta 30–50 mg/kg/día) y después 3–5 mg/kg/día en una dosis por 6–8 semanas si no hay daño coronario. Ni la GPC ni la AHA fijan un tope en mg para la dosis baja (en la práctica 81–100 mg/día: POR PRECISAR). Kawasaki es una de las pocas indicaciones de AAS en niños.",
           "descarte_distractores": [
             "Los esteroides solos no son primera línea; se consideran en alto riesgo o resistencia a IGIV.",
             "No es una infección estreptocócica.",
             "El ibuprofeno interfiere con el efecto antiplaquetario del AAS y no previene aneurismas."
-          ]
+          ],
+          "dificultad": "media"
         },
         {
           "id": "enarm_pedi_c003_r3",
           "enfoque": "complicacion",
           "pregunta": "¿Qué complicación debe buscarse y con qué estudio?",
-          "opciones": ["Aneurismas de arterias coronarias, con ecocardiograma al diagnóstico y a las 1–2 y 4–6 semanas", "Glomerulonefritis, con examen general de orina semanal", "Hepatitis fulminante, con pruebas de función hepática diarias", "Artritis séptica, con artrocentesis"],
+          "opciones": [
+            "Aneurismas de arterias coronarias, con ecocardiograma al diagnóstico y a las 1–2 y 4–6 semanas",
+            "Glomerulonefritis, con examen general de orina semanal",
+            "Hepatitis fulminante, con pruebas de función hepática diarias",
+            "Artritis séptica, con artrocentesis"
+          ],
           "correcta": 0,
           "explicacion": "Sin tratamiento, hasta 25 % desarrolla aneurismas coronarios (principal causa de cardiopatía adquirida en niños de países desarrollados). El ecocardiograma se hace al diagnóstico y se repite a las 1–2 y 4–6 semanas.",
           "descarte_distractores": [
             "La afectación renal no es la complicación característica.",
             "Puede haber elevación leve de transaminasas, pero la hepatitis fulminante no es la complicación clave.",
             "La artritis de Kawasaki es inflamatoria y autolimitada, no séptica."
-          ]
+          ],
+          "dificultad": "media"
         }
       ]
     },
@@ -173,60 +231,87 @@
       "gpc_ref": "SSA: Manual de procedimientos estandarizados para la vigilancia epidemiológica de las enfermedades prevenibles por vacunación (año POR PRECISAR) · OMS Sarampión: vitamina A",
       "nom_ref": "NOM-017-SSA2-2012 · NOM-036-SSA2-2012",
       "enlace_assist": "/apps/pedi/",
-      "etiquetas": ["gpc_nom", "salud_publica"],
+      "etiquetas": [
+        "gpc_nom",
+        "salud_publica"
+      ],
       "vineta": "Niña de 4 años sin vacunas registradas en su cartilla. Desde hace 4 días tiene fiebre de 39.5 °C, tos, rinorrea y ojos rojos con lagrimeo. Hoy aparece un exantema maculopapular que inició detrás de las orejas y en la cara y se extiende hacia el tronco. En la mucosa de las mejillas se ven puntos blanquecinos sobre fondo eritematoso.",
       "reactivos": [
         {
           "id": "enarm_pedi_c004_r1",
           "enfoque": "diagnostico",
           "pregunta": "¿Cuál es el diagnóstico más probable?",
-          "opciones": ["Rubéola", "Exantema súbito", "Sarampión", "Eritema infeccioso"],
+          "opciones": [
+            "Rubéola",
+            "Exantema súbito",
+            "Sarampión",
+            "Eritema infeccioso"
+          ],
           "correcta": 2,
           "explicacion": "Pródromo con fiebre alta, tos, coriza y conjuntivitis («las tres C»), manchas de Koplik y exantema cefalocaudal que inicia retroauricular son característicos del sarampión.",
           "descarte_distractores": [
             "La rubéola es más leve, con adenopatías retroauriculares y occipitales y sin Koplik.",
             "En el exantema súbito el exantema aparece cuando cede la fiebre, en lactantes.",
             "El eritema infeccioso da mejillas «abofeteadas» y exantema reticulado, con poca fiebre."
-          ]
+          ],
+          "dificultad": "facil"
         },
         {
           "id": "enarm_pedi_c004_r2",
           "enfoque": "salud_publica",
           "pregunta": "¿Cuál es la acción de vigilancia epidemiológica correspondiente?",
-          "opciones": ["Notificación semanal en el informe de rutina", "Notificación inmediata como caso probable de enfermedad febril exantemática, con toma de muestras para confirmación", "Solo notificar si se confirma por laboratorio", "No requiere notificación en niños"],
+          "opciones": [
+            "Notificación semanal en el informe de rutina",
+            "Notificación inmediata como caso probable de enfermedad febril exantemática, con toma de muestras para confirmación",
+            "Solo notificar si se confirma por laboratorio",
+            "No requiere notificación en niños"
+          ],
           "correcta": 1,
           "explicacion": "El sarampión es de notificación inmediata (dentro de las primeras 24 h) desde la sospecha; se toman muestras (suero y exudado faríngeo/orina, según el manual vigente) y se inicia el estudio de brote y bloqueo vacunal.",
           "descarte_distractores": [
             "La notificación semanal es para padecimientos de menor riesgo; el sarampión es inmediato.",
             "Esperar la confirmación retrasa el cerco epidemiológico.",
             "La obligación de notificar no depende de la edad."
-          ]
+          ],
+          "dificultad": "media"
         },
         {
           "id": "enarm_pedi_c004_r3",
           "enfoque": "tratamiento",
           "pregunta": "Además del manejo de soporte, ¿qué tratamiento reduce la morbimortalidad?",
-          "opciones": ["Vitamina A 200,000 UI VO, dos dosis en días consecutivos", "Aciclovir oral", "Amoxicilina profiláctica", "Inmunoglobulina intravenosa"],
+          "opciones": [
+            "Vitamina A 200,000 UI VO, dos dosis en días consecutivos",
+            "Aciclovir oral",
+            "Amoxicilina profiláctica",
+            "Inmunoglobulina intravenosa"
+          ],
           "correcta": 0,
           "explicacion": "La OMS recomienda vitamina A en todo niño con sarampión: < 6 meses 50,000 UI, 6–11 meses 100,000 UI y ≥ 12 meses 200,000 UI, dos dosis con 24 h de diferencia (tercera dosis a las 2–4 semanas si hay signos oculares de deficiencia).",
           "descarte_distractores": [
             "El aciclovir no tiene efecto sobre el virus del sarampión.",
             "Los antibióticos se usan si hay complicación bacteriana, no como profilaxis rutinaria.",
             "La inmunoglobulina se usa como profilaxis posexposición en susceptibles de alto riesgo, no como tratamiento."
-          ]
+          ],
+          "dificultad": "dificil"
         },
         {
           "id": "enarm_pedi_c004_r4",
           "enfoque": "complicacion",
           "pregunta": "¿Cuál es la complicación que causa la mayoría de las muertes por sarampión en niños?",
-          "opciones": ["Otitis media aguda", "Encefalitis aguda", "Panencefalitis esclerosante subaguda", "Neumonía"],
+          "opciones": [
+            "Otitis media aguda",
+            "Encefalitis aguda",
+            "Panencefalitis esclerosante subaguda",
+            "Neumonía"
+          ],
           "correcta": 3,
           "explicacion": "La neumonía (viral o bacteriana secundaria) es la principal causa de muerte por sarampión. La otitis media es la complicación más frecuente, pero rara vez mortal.",
           "descarte_distractores": [
             "La otitis media es la complicación más frecuente, no la más letal.",
             "La encefalitis aguda es grave pero mucho menos frecuente.",
             "La PEES es tardía (años después) y rara."
-          ]
+          ],
+          "dificultad": "media"
         }
       ]
     },
@@ -239,47 +324,67 @@
       "gpc_ref": "GPC: Tamiz, diagnóstico y tratamiento del hipotiroidismo congénito en el primer nivel de atención (año POR PRECISAR) · Lineamiento técnico de tamiz neonatal SSA",
       "nom_ref": "NOM-034-SSA2-2013 · NOM-007-SSA2-2016",
       "enlace_assist": "/apps/pedi/",
-      "etiquetas": ["gpc_nom"],
+      "etiquetas": [
+        "gpc_nom"
+      ],
       "vineta": "Recién nacido de 6 días, de término, alimentado al seno materno, asintomático. El laboratorio estatal informa tamiz neonatal (sangre de talón tomada al tercer día) con TSH por arriba del punto de corte. La exploración muestra fontanela posterior amplia y hernia umbilical pequeña.",
       "reactivos": [
         {
           "id": "enarm_pedi_c005_r1",
           "enfoque": "estudio_inicial",
           "pregunta": "¿Cuál es el siguiente paso diagnóstico?",
-          "opciones": ["Repetir el tamiz en un mes", "Gammagrama tiroideo antes de cualquier otra acción", "Perfil tiroideo sérico confirmatorio (TSH y T4 libre) de inmediato", "Ultrasonido de tiroides y esperar resultados para decidir"],
+          "opciones": [
+            "Repetir el tamiz en un mes",
+            "Gammagrama tiroideo antes de cualquier otra acción",
+            "Perfil tiroideo sérico confirmatorio (TSH y T4 libre) de inmediato",
+            "Ultrasonido de tiroides y esperar resultados para decidir"
+          ],
           "correcta": 2,
           "explicacion": "Un tamiz sospechoso se confirma con TSH y T4 libre en suero lo antes posible. Si se confirma, el tratamiento no se retrasa por estudios de imagen (gammagrama o ultrasonido), que pueden hacerse después.",
           "descarte_distractores": [
             "Esperar un mes retrasa el tratamiento y daña el neurodesarrollo.",
             "El gammagrama ayuda a conocer la causa, pero no debe retrasar el inicio de levotiroxina.",
             "El ultrasonido es complementario y tampoco debe retrasar el tratamiento."
-          ]
+          ],
+          "dificultad": "facil"
         },
         {
           "id": "enarm_pedi_c005_r2",
           "enfoque": "tratamiento",
           "pregunta": "Se confirma TSH alta con T4 libre baja. ¿Cuál es el tratamiento?",
-          "opciones": ["Levotiroxina 10–15 µg/kg/día por vía oral, iniciada de inmediato", "Liotironina intravenosa", "Levotiroxina 1–2 µg/kg/día (dosis de adulto)", "Observación y nuevo perfil en 3 meses"],
+          "opciones": [
+            "Levotiroxina 10–15 µg/kg/día por vía oral, iniciada de inmediato",
+            "Liotironina intravenosa",
+            "Levotiroxina 1–2 µg/kg/día (dosis de adulto)",
+            "Observación y nuevo perfil en 3 meses"
+          ],
           "correcta": 0,
           "explicacion": "La levotiroxina a 10–15 µg/kg/día normaliza rápido la T4; la tableta se tritura y se da con poca agua o leche materna, sin mezclar con soya, hierro o calcio. Se vigila TSH y T4 libre a las 2 y 4 semanas.",
           "descarte_distractores": [
             "La liotironina IV no es el tratamiento de mantenimiento del hipotiroidismo congénito.",
             "1–2 µg/kg/día es dosis de adulto, insuficiente en el neonato.",
             "Observar sin tratar produce daño neurológico irreversible."
-          ]
+          ],
+          "dificultad": "media"
         },
         {
           "id": "enarm_pedi_c005_r3",
           "enfoque": "pronostico",
           "pregunta": "¿Qué factor determina principalmente el pronóstico neurológico?",
-          "opciones": ["El sexo del paciente", "La edad de inicio del tratamiento (idealmente antes de las 2 semanas de vida)", "El peso al nacer", "El tipo de alimentación"],
+          "opciones": [
+            "El sexo del paciente",
+            "La edad de inicio del tratamiento (idealmente antes de las 2 semanas de vida)",
+            "El peso al nacer",
+            "El tipo de alimentación"
+          ],
           "correcta": 1,
           "explicacion": "Iniciar levotiroxina en las primeras 2 semanas con dosis adecuada se asocia a desarrollo intelectual normal; el retraso aumenta el riesgo de discapacidad intelectual. Por eso el tamiz se toma entre el 3.er y 5.º día.",
           "descarte_distractores": [
             "El sexo no modifica el pronóstico neurológico.",
             "El peso al nacer no es el determinante principal.",
             "El tipo de alimentación no cambia el pronóstico si el tratamiento es oportuno."
-          ]
+          ],
+          "dificultad": "media"
         }
       ]
     }

@@ -1,89 +1,504 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "modulo": "srs",
   "titulo": "Perlas ENARM México — mazos de repaso espaciado",
   "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
   "estado": "borrador",
   "aprobado": null,
   "mazos": [
-    { "id": "noms", "nombre": "NOMs México", "descripcion": "Normas oficiales que más se preguntan" },
-    { "id": "vacunacion", "nombre": "Vacunación CENSIA MX", "descripcion": "Esquema pediátrico, embarazo, adulto mayor y contraindicaciones" },
-    { "id": "candados", "nombre": "Candados y contraindicaciones", "descripcion": "Embarazo, pediatría por edad, ERC e interacciones" },
-    { "id": "umbrales", "nombre": "Umbrales numéricos y escalas", "descripcion": "Cortes diagnósticos, severidad y fórmulas" },
-    { "id": "triadas", "nombre": "Tríadas, signos y patognomónicos", "descripcion": "Asociaciones clásicas" },
-    { "id": "ingles", "nombre": "Inglés médico clave", "descripcion": "Términos y frases de los reactivos en inglés" }
+    {
+      "id": "noms",
+      "nombre": "NOMs México",
+      "descripcion": "Normas oficiales que más se preguntan"
+    },
+    {
+      "id": "vacunacion",
+      "nombre": "Vacunación CENSIA MX",
+      "descripcion": "Esquema pediátrico, embarazo, adulto mayor y contraindicaciones"
+    },
+    {
+      "id": "candados",
+      "nombre": "Candados y contraindicaciones",
+      "descripcion": "Embarazo, pediatría por edad, ERC e interacciones"
+    },
+    {
+      "id": "umbrales",
+      "nombre": "Umbrales numéricos y escalas",
+      "descripcion": "Cortes diagnósticos, severidad y fórmulas"
+    },
+    {
+      "id": "triadas",
+      "nombre": "Tríadas, signos y patognomónicos",
+      "descripcion": "Asociaciones clásicas"
+    },
+    {
+      "id": "ingles",
+      "nombre": "Inglés médico clave",
+      "descripcion": "Términos y frases de los reactivos en inglés"
+    }
   ],
   "perlas": [
-    { "id": "enarm_p_noms_001", "mazo": "noms", "f": "NOM-004-SSA3-2012: ¿de qué trata y cuánto tiempo mínimo se conserva el expediente?", "r": "Del expediente clínico. Se conserva al menos 5 años contados a partir de la fecha del último acto médico.", "ref": "NOM-004-SSA3-2012" },
-    { "id": "enarm_p_noms_002", "mazo": "noms", "f": "NOM-005-SSA2-1993", "r": "De los servicios de planificación familiar.", "ref": "NOM-005-SSA2-1993" },
-    { "id": "enarm_p_noms_003", "mazo": "noms", "f": "NOM-007-SSA2-2016", "r": "Atención de la mujer durante el embarazo, parto y puerperio, y de la persona recién nacida.", "ref": "NOM-007-SSA2-2016" },
-    { "id": "enarm_p_noms_004", "mazo": "noms", "f": "NOM-015-SSA2-2010", "r": "Prevención, tratamiento y control de la diabetes mellitus.", "ref": "NOM-015-SSA2-2010" },
-    { "id": "enarm_p_noms_005", "mazo": "noms", "f": "NOM-017-SSA2-2012", "r": "Vigilancia epidemiológica (notificación inmediata, diaria, semanal; estudio de caso y brote).", "ref": "NOM-017-SSA2-2012" },
-    { "id": "enarm_p_noms_006", "mazo": "noms", "f": "NOM-025-SSA3-2013", "r": "Organización y funcionamiento de las unidades de cuidados intensivos.", "ref": "NOM-025-SSA3-2013" },
-    { "id": "enarm_p_noms_007", "mazo": "noms", "f": "NOM-030-SSA2-2009", "r": "Prevención, detección, diagnóstico, tratamiento y control de la hipertensión arterial sistémica.", "ref": "NOM-030-SSA2-2009" },
-    { "id": "enarm_p_noms_008", "mazo": "noms", "f": "NOM-031-SSA2-1999", "r": "Atención a la salud del niño (incluye enfermedad diarreica, infección respiratoria aguda, nutrición y vigilancia del crecimiento).", "ref": "NOM-031-SSA2-1999" },
-    { "id": "enarm_p_noms_009", "mazo": "noms", "f": "NOM-036-SSA2-2012", "r": "Prevención y control de enfermedades: aplicación de vacunas, toxoides, faboterápicos (sueros) e inmunoglobulinas en el humano.", "ref": "NOM-036-SSA2-2012" },
-    { "id": "enarm_p_noms_010", "mazo": "noms", "f": "NOM-046-SSA2-2005: ¿de qué trata y qué plazo tiene la anticoncepción de emergencia en violación?", "r": "Violencia familiar, sexual y contra las mujeres. Anticoncepción de emergencia hasta 120 horas después del evento; aviso al Ministerio Público con el formato correspondiente.", "ref": "NOM-046-SSA2-2005" },
-    { "id": "enarm_p_noms_011", "mazo": "noms", "f": "NOM-087-SEMARNAT-SSA1-2002: ¿dónde van los punzocortantes y los residuos patológicos (tejidos)?", "r": "Punzocortantes: recipiente rígido rojo. Patológicos sólidos (tejidos, órganos): bolsa amarilla. Residuos no anatómicos con sangre: bolsa roja.", "ref": "NOM-087-SEMARNAT-SSA1-2002 (RPBI)" },
-    { "id": "enarm_p_noms_012", "mazo": "noms", "f": "NOM-006-SSA2-2013", "r": "Prevención y control de la tuberculosis (baciloscopia seriada, TAES, estudio de contactos).", "ref": "NOM-006-SSA2-2013" },
-
-    { "id": "enarm_p_vacunacion_001", "mazo": "vacunacion", "f": "BCG: edad, vía y sitio", "r": "Al nacer (dosis única), intradérmica, región deltoidea del brazo derecho.", "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)" },
-    { "id": "enarm_p_vacunacion_002", "mazo": "vacunacion", "f": "Hepatitis B en el recién nacido", "r": "Primera dosis al nacimiento (idealmente en las primeras 12–24 horas); el esquema se completa con la vacuna hexavalente.", "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)" },
-    { "id": "enarm_p_vacunacion_003", "mazo": "vacunacion", "f": "Hexavalente (DPaT + VIP + Hib + HB): edades", "r": "2, 4, 6 y 18 meses.", "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)" },
-    { "id": "enarm_p_vacunacion_004", "mazo": "vacunacion", "f": "Neumocócica conjugada en lactantes: edades", "r": "2, 4 y 12 meses.", "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)" },
-    { "id": "enarm_p_vacunacion_005", "mazo": "vacunacion", "f": "SRP (sarampión, rubéola, parotiditis): edades en el esquema actual", "r": "12 y 18 meses (la segunda dosis se adelantó de los 6 años a los 18 meses; confirmar año del cambio: POR PRECISAR).", "ref": "CENSIA · Esquema de vacunación vigente" },
-    { "id": "enarm_p_vacunacion_006", "mazo": "vacunacion", "f": "DPT: refuerzo", "r": "A los 4 años.", "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)" },
-    { "id": "enarm_p_vacunacion_007", "mazo": "vacunacion", "f": "Vacunas recomendadas en la embarazada", "r": "Tdpa en cada embarazo a partir de la semana 20 (ventana exacta POR PRECISAR); influenza estacional en cualquier trimestre; COVID-19 según el lineamiento vigente. Contraindicadas las de virus vivos (SRP, varicela).", "ref": "CENSIA · Lineamientos de vacunación en el embarazo (año POR PRECISAR)" },
-    { "id": "enarm_p_vacunacion_008", "mazo": "vacunacion", "f": "Adulto de 65 años o más: vacunas clave", "r": "Neumocócica (polisacárida 23-valente o conjugada según disponibilidad) e influenza anual; Td de refuerzo cada 10 años; COVID-19 según el lineamiento vigente (POR PRECISAR).", "ref": "CENSIA · Esquema del adulto mayor (año POR PRECISAR)" },
-    { "id": "enarm_p_vacunacion_009", "mazo": "vacunacion", "f": "Influenza en niños de 6 meses a 8 años que se vacunan por primera vez", "r": "Dos dosis separadas por 4 semanas; después, una dosis anual.", "ref": "CENSIA · Lineamientos de influenza estacional" },
-    { "id": "enarm_p_vacunacion_010", "mazo": "vacunacion", "f": "Rotavirus: límites de edad", "r": "Primera dosis a los 2 meses; no iniciar después de las 14 semanas 6 días ni aplicar dosis después de los 8 meses de edad. Número de dosis según el biológico (POR PRECISAR el vigente).", "ref": "CENSIA · Esquema de vacunación vigente" },
-
-    { "id": "enarm_p_candados_001", "mazo": "candados", "f": "IECA y ARA-II en el embarazo", "r": "Contraindicados (fetotoxicidad: oligohidramnios, falla renal fetal). Antihipertensivos seguros: metildopa, labetalol, nifedipino.", "ref": "GPC hipertensión en el embarazo · ACOG 2019" },
-    { "id": "enarm_p_candados_002", "mazo": "candados", "f": "Warfarina en el embarazo", "r": "Teratógena (embriopatía, mayor riesgo entre las semanas 6 y 12). Se prefiere heparina de bajo peso molecular. Excepción: prótesis valvular mecánica (decide cardiología).", "ref": "ACCP / ACOG anticoagulación en el embarazo" },
-    { "id": "enarm_p_candados_003", "mazo": "candados", "f": "Hipertiroidismo en el primer trimestre: ¿metimazol o propiltiouracilo?", "r": "Propiltiouracilo en el 1.er trimestre (el metimazol se asocia a aplasia cutis y embriopatía); después se cambia a metimazol por la hepatotoxicidad del PTU.", "ref": "ATA 2017 tiroides y embarazo" },
-    { "id": "enarm_p_candados_004", "mazo": "candados", "f": "Ácido valproico en mujeres en edad fértil", "r": "Evitar: alto riesgo de defectos del tubo neural y alteraciones del neurodesarrollo. Si es indispensable, anticoncepción eficaz.", "ref": "Alertas regulatorias de valproato (EMA/COFEPRIS)" },
-    { "id": "enarm_p_candados_005", "mazo": "candados", "f": "Tetraciclinas en niños", "r": "Evitar en menores de 8 años y en el embarazo: tinción dental e hipoplasia del esmalte (la doxiciclina por periodos cortos tiene excepciones, p. ej., rickettsiosis).", "ref": "AAP Red Book" },
-    { "id": "enarm_p_candados_006", "mazo": "candados", "f": "Ácido acetilsalicílico en niños con infección viral", "r": "Contraindicado por síndrome de Reye (varicela, influenza). Excepción: enfermedad de Kawasaki.", "ref": "AAP · AHA 2017 Kawasaki" },
-    { "id": "enarm_p_candados_007", "mazo": "candados", "f": "Ceftriaxona en recién nacidos", "r": "No administrar con soluciones con calcio IV (precipitados) y evitar en hiperbilirrubinemia (desplaza bilirrubina de la albúmina); se prefiere cefotaxima.", "ref": "Alerta FDA ceftriaxona-calcio" },
-    { "id": "enarm_p_candados_008", "mazo": "candados", "f": "Metformina y función renal", "r": "Contraindicada con TFGe < 30; no iniciar con 30–45 y reducir dosis si ya la usa.", "ref": "ADA Standards of Care 2025 · FDA" },
-    { "id": "enarm_p_candados_009", "mazo": "candados", "f": "Codeína y tramadol en niños", "r": "Contraindicados en menores de 12 años (metabolizadores ultrarrápidos de CYP2D6: depresión respiratoria) y tras amigdalectomía en menores de 18.", "ref": "FDA 2017" },
-    { "id": "enarm_p_candados_010", "mazo": "candados", "f": "Sildenafil con nitratos", "r": "Contraindicado: hipotensión grave. No dar nitratos dentro de las 24 h del sildenafil (48 h con tadalafil).", "ref": "ESC/AHA SICA" },
-    { "id": "enarm_p_candados_011", "mazo": "candados", "f": "AINE en el tercer trimestre", "r": "Evitar desde la semana 20 (oligohidramnios); si son indispensables entre las 20 y 30, la menor dosis y el menor tiempo. Contraindicados después de la 30 (cierre del conducto arterioso). No aplica al AAS a dosis baja para prevenir preeclampsia.", "ref": "FDA 2020 AINE y embarazo" },
-
-    { "id": "enarm_p_umbrales_001", "mazo": "umbrales", "f": "Diagnóstico de diabetes (cuatro criterios)", "r": "Glucosa en ayuno ≥ 126 mg/dL; 2 h en curva de 75 g ≥ 200; HbA1c ≥ 6.5 %; glucosa al azar ≥ 200 con síntomas.", "ref": "NOM-015-SSA2-2010 · ADA 2025" },
-    { "id": "enarm_p_umbrales_002", "mazo": "umbrales", "f": "Diabetes gestacional con curva de 75 g (un paso)", "r": "Ayuno ≥ 92, 1 h ≥ 180, 2 h ≥ 153 mg/dL; basta un valor.", "ref": "IADPSG · ADA 2025" },
-    { "id": "enarm_p_umbrales_003", "mazo": "umbrales", "f": "Diagnóstico de hipertensión arterial en consultorio (NOM-030/GPC)", "r": "≥ 140/90 mmHg en dos o más visitas (la guía ACC/AHA usa ≥ 130/80).", "ref": "NOM-030-SSA2-2009 · GPC HAS" },
-    { "id": "enarm_p_umbrales_004", "mazo": "umbrales", "f": "Datos de severidad en preeclampsia", "r": "TA ≥ 160/110, plaquetas < 100,000, creatinina > 1.1 mg/dL o el doble, transaminasas ≥ 2 veces, edema pulmonar, cefalea o alteraciones visuales.", "ref": "ACOG PB 222 (2020)" },
-    { "id": "enarm_p_umbrales_005", "mazo": "umbrales", "f": "Peritonitis bacteriana espontánea: corte diagnóstico", "r": "Neutrófilos (PMN) ≥ 250/mm³ en líquido de ascitis.", "ref": "AASLD 2021" },
-    { "id": "enarm_p_umbrales_006", "mazo": "umbrales", "f": "Glasgow que indica asegurar la vía aérea", "r": "≤ 8.", "ref": "ATLS 11.ª ed. (2025)" },
-    { "id": "enarm_p_umbrales_007", "mazo": "umbrales", "f": "CURB-65 en neumonía: decisión", "r": "0–1 ambulatorio; 2 hospitalizar; ≥ 3 grave (considerar UCI con 4–5).", "ref": "BTS · GPC NAC" },
-    { "id": "enarm_p_umbrales_008", "mazo": "umbrales", "f": "Fórmula de Parkland y meta de diuresis en adulto", "r": "Parkland clásica: 4 mL × kg × % SCQ en 24 h (mitad en las primeras 8 h desde la quemadura). ATLS: inicio con 2 mL/kg/% SCQ en adulto, 3 mL en niños, 4 mL en eléctrica. Diuresis 0.5 mL/kg/h (niño < 30 kg: 1 mL/kg/h).", "ref": "ATLS 11.ª ed. (2025; POR PRECISAR) · Parkland" },
-    { "id": "enarm_p_umbrales_009", "mazo": "umbrales", "f": "Anemia según OMS (hemoglobina)", "r": "< 13 g/dL hombres; < 12 mujeres no embarazadas; < 11 en el 1.er y 3.er trimestre del embarazo y < 10.5 en el 2.º (a nivel del mar).", "ref": "OMS 2024 hemoglobina" },
-    { "id": "enarm_p_umbrales_010", "mazo": "umbrales", "f": "Enfermedad de Kawasaki completa", "r": "Fiebre ≥ 5 días + ≥ 4 de 5: conjuntivitis no exudativa, cambios orales, exantema, cambios en extremidades, adenopatía cervical ≥ 1.5 cm.", "ref": "AHA 2017" },
-    { "id": "enarm_p_umbrales_011", "mazo": "umbrales", "f": "qSOFA (tamizaje de mal pronóstico en sepsis)", "r": "≥ 2 de: FR ≥ 22, alteración del estado mental, PAS ≤ 100 mmHg. (No se recomienda como única herramienta de tamizaje.)", "ref": "Sepsis-3 · Surviving Sepsis Campaign 2021" },
-    { "id": "enarm_p_umbrales_012", "mazo": "umbrales", "f": "Hipoglucemia: niveles", "r": "Nivel 1: < 70 mg/dL; nivel 2: < 54 mg/dL; nivel 3: alteración mental que requiere ayuda de otra persona.", "ref": "ADA 2025" },
-
-    { "id": "enarm_p_triadas_001", "mazo": "triadas", "f": "Tríada de Beck", "r": "Hipotensión, ingurgitación yugular y ruidos cardiacos velados → taponamiento cardiaco.", "ref": "ATLS 11.ª ed. (2025)" },
-    { "id": "enarm_p_triadas_002", "mazo": "triadas", "f": "Tríada de Charcot y pentada de Reynolds", "r": "Charcot: fiebre, ictericia y dolor en hipocondrio derecho (colangitis). Reynolds: + hipotensión y alteración del estado mental (colangitis grave).", "ref": "Tokyo Guidelines 2018" },
-    { "id": "enarm_p_triadas_003", "mazo": "triadas", "f": "Tríada de Cushing", "r": "Hipertensión, bradicardia y respiración irregular → hipertensión intracraneal con riesgo de herniación.", "ref": "Neurocirugía de urgencias" },
-    { "id": "enarm_p_triadas_004", "mazo": "triadas", "f": "Tríada de Virchow", "r": "Estasis venosa, lesión endotelial e hipercoagulabilidad → trombosis.", "ref": "Fisiopatología clásica" },
-    { "id": "enarm_p_triadas_005", "mazo": "triadas", "f": "Tríada de Whipple", "r": "Síntomas de hipoglucemia, glucosa baja documentada y mejoría al corregirla (p. ej., insulinoma).", "ref": "Endocrine Society 2009" },
-    { "id": "enarm_p_triadas_006", "mazo": "triadas", "f": "Manchas de Koplik", "r": "Puntos blanquecinos en mucosa yugal: patognomónico de sarampión (aparecen antes del exantema).", "ref": "Infectología pediátrica" },
-    { "id": "enarm_p_triadas_007", "mazo": "triadas", "f": "Signo de Murphy", "r": "Detención de la inspiración al palpar el hipocondrio derecho → colecistitis aguda.", "ref": "Tokyo Guidelines 2018" },
-    { "id": "enarm_p_triadas_008", "mazo": "triadas", "f": "Signos de Cullen y Grey Turner", "r": "Equimosis periumbilical (Cullen) y en flancos (Grey Turner) → hemorragia retroperitoneal, p. ej., pancreatitis necrohemorrágica.", "ref": "Semiología quirúrgica" },
-    { "id": "enarm_p_triadas_009", "mazo": "triadas", "f": "Tríada clásica del embarazo ectópico", "r": "Amenorrea, dolor abdominal y sangrado transvaginal.", "ref": "ACOG PB 193" },
-
-    { "id": "enarm_p_ingles_001", "mazo": "ingles", "f": "Shortness of breath", "r": "Disnea (falta de aire).", "ref": "Glosario médico inglés-español" },
-    { "id": "enarm_p_ingles_002", "mazo": "ingles", "f": "Most likely diagnosis", "r": "Diagnóstico más probable.", "ref": "Glosario de reactivos ENARM" },
-    { "id": "enarm_p_ingles_003", "mazo": "ingles", "f": "Next best step in management", "r": "Siguiente paso (más adecuado) en el manejo.", "ref": "Glosario de reactivos ENARM" },
-    { "id": "enarm_p_ingles_004", "mazo": "ingles", "f": "First-line treatment", "r": "Tratamiento de primera línea (de elección).", "ref": "Glosario de reactivos ENARM" },
-    { "id": "enarm_p_ingles_005", "mazo": "ingles", "f": "Gold standard", "r": "Estándar de oro (prueba de referencia).", "ref": "Glosario de reactivos ENARM" },
-    { "id": "enarm_p_ingles_006", "mazo": "ingles", "f": "Wheezing", "r": "Sibilancias.", "ref": "Glosario médico inglés-español" },
-    { "id": "enarm_p_ingles_007", "mazo": "ingles", "f": "Rule out", "r": "Descartar.", "ref": "Glosario médico inglés-español" },
-    { "id": "enarm_p_ingles_008", "mazo": "ingles", "f": "Bruising", "r": "Equimosis (moretones).", "ref": "Glosario médico inglés-español" },
-    { "id": "enarm_p_ingles_009", "mazo": "ingles", "f": "Lightheadedness", "r": "Sensación de desvanecimiento (presíncope); no es lo mismo que «vertigo».", "ref": "Glosario médico inglés-español" },
-    { "id": "enarm_p_ingles_010", "mazo": "ingles", "f": "Bowel sounds", "r": "Ruidos intestinales (peristalsis).", "ref": "Glosario médico inglés-español" },
-    { "id": "enarm_p_ingles_011", "mazo": "ingles", "f": "Bulging tympanic membrane", "r": "Membrana timpánica abombada (signo más específico de otitis media aguda).", "ref": "AAP 2013 AOM" },
-    { "id": "enarm_p_ingles_012", "mazo": "ingles", "f": "Contraindicated", "r": "Contraindicado.", "ref": "Glosario médico inglés-español" }
+    {
+      "id": "enarm_p_noms_001",
+      "mazo": "noms",
+      "f": "NOM-004-SSA3-2012: ¿de qué trata y cuánto tiempo mínimo se conserva el expediente?",
+      "r": "Del expediente clínico. Se conserva al menos 5 años contados a partir de la fecha del último acto médico.",
+      "ref": "NOM-004-SSA3-2012"
+    },
+    {
+      "id": "enarm_p_noms_002",
+      "mazo": "noms",
+      "f": "NOM-005-SSA2-1993",
+      "r": "De los servicios de planificación familiar.",
+      "ref": "NOM-005-SSA2-1993"
+    },
+    {
+      "id": "enarm_p_noms_003",
+      "mazo": "noms",
+      "f": "NOM-007-SSA2-2016",
+      "r": "Atención de la mujer durante el embarazo, parto y puerperio, y de la persona recién nacida.",
+      "ref": "NOM-007-SSA2-2016"
+    },
+    {
+      "id": "enarm_p_noms_004",
+      "mazo": "noms",
+      "f": "NOM-015-SSA2-2010",
+      "r": "Prevención, tratamiento y control de la diabetes mellitus.",
+      "ref": "NOM-015-SSA2-2010"
+    },
+    {
+      "id": "enarm_p_noms_005",
+      "mazo": "noms",
+      "f": "NOM-017-SSA2-2012",
+      "r": "Vigilancia epidemiológica (notificación inmediata, diaria, semanal; estudio de caso y brote).",
+      "ref": "NOM-017-SSA2-2012"
+    },
+    {
+      "id": "enarm_p_noms_006",
+      "mazo": "noms",
+      "f": "NOM-025-SSA3-2013",
+      "r": "Organización y funcionamiento de las unidades de cuidados intensivos.",
+      "ref": "NOM-025-SSA3-2013"
+    },
+    {
+      "id": "enarm_p_noms_007",
+      "mazo": "noms",
+      "f": "NOM-030-SSA2-2009",
+      "r": "Prevención, detección, diagnóstico, tratamiento y control de la hipertensión arterial sistémica.",
+      "ref": "NOM-030-SSA2-2009"
+    },
+    {
+      "id": "enarm_p_noms_008",
+      "mazo": "noms",
+      "f": "NOM-031-SSA2-1999",
+      "r": "Atención a la salud del niño (incluye enfermedad diarreica, infección respiratoria aguda, nutrición y vigilancia del crecimiento).",
+      "ref": "NOM-031-SSA2-1999"
+    },
+    {
+      "id": "enarm_p_noms_009",
+      "mazo": "noms",
+      "f": "NOM-036-SSA2-2012",
+      "r": "Prevención y control de enfermedades: aplicación de vacunas, toxoides, faboterápicos (sueros) e inmunoglobulinas en el humano.",
+      "ref": "NOM-036-SSA2-2012"
+    },
+    {
+      "id": "enarm_p_noms_010",
+      "mazo": "noms",
+      "f": "NOM-046-SSA2-2005: ¿de qué trata y qué plazo tiene la anticoncepción de emergencia en violación?",
+      "r": "Violencia familiar, sexual y contra las mujeres. Anticoncepción de emergencia hasta 120 horas después del evento; aviso al Ministerio Público con el formato correspondiente.",
+      "ref": "NOM-046-SSA2-2005"
+    },
+    {
+      "id": "enarm_p_noms_011",
+      "mazo": "noms",
+      "f": "NOM-087-SEMARNAT-SSA1-2002: ¿dónde van los punzocortantes y los residuos patológicos (tejidos)?",
+      "r": "Punzocortantes: recipiente rígido rojo. Patológicos sólidos (tejidos, órganos): bolsa amarilla. Residuos no anatómicos con sangre: bolsa roja.",
+      "ref": "NOM-087-SEMARNAT-SSA1-2002 (RPBI)"
+    },
+    {
+      "id": "enarm_p_noms_012",
+      "mazo": "noms",
+      "f": "NOM-006-SSA2-2013",
+      "r": "Prevención y control de la tuberculosis (baciloscopia seriada, TAES, estudio de contactos).",
+      "ref": "NOM-006-SSA2-2013"
+    },
+    {
+      "id": "enarm_p_vacunacion_001",
+      "mazo": "vacunacion",
+      "f": "BCG: edad, vía y sitio",
+      "r": "Al nacer (dosis única), intradérmica, región deltoidea del brazo derecho.",
+      "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)"
+    },
+    {
+      "id": "enarm_p_vacunacion_002",
+      "mazo": "vacunacion",
+      "f": "Hepatitis B en el recién nacido",
+      "r": "Primera dosis al nacimiento (idealmente en las primeras 12–24 horas); el esquema se completa con la vacuna hexavalente.",
+      "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)"
+    },
+    {
+      "id": "enarm_p_vacunacion_003",
+      "mazo": "vacunacion",
+      "f": "Hexavalente (DPaT + VIP + Hib + HB): edades",
+      "r": "2, 4, 6 y 18 meses.",
+      "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)"
+    },
+    {
+      "id": "enarm_p_vacunacion_004",
+      "mazo": "vacunacion",
+      "f": "Neumocócica conjugada en lactantes: edades",
+      "r": "2, 4 y 12 meses.",
+      "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)"
+    },
+    {
+      "id": "enarm_p_vacunacion_005",
+      "mazo": "vacunacion",
+      "f": "SRP (sarampión, rubéola, parotiditis): edades en el esquema actual",
+      "r": "12 y 18 meses (la segunda dosis se adelantó de los 6 años a los 18 meses; confirmar año del cambio: POR PRECISAR).",
+      "ref": "CENSIA · Esquema de vacunación vigente"
+    },
+    {
+      "id": "enarm_p_vacunacion_006",
+      "mazo": "vacunacion",
+      "f": "DPT: refuerzo",
+      "r": "A los 4 años.",
+      "ref": "CENSIA · Esquema de vacunación vigente (año POR PRECISAR)"
+    },
+    {
+      "id": "enarm_p_vacunacion_007",
+      "mazo": "vacunacion",
+      "f": "Vacunas recomendadas en la embarazada",
+      "r": "Tdpa en cada embarazo a partir de la semana 20 (ventana exacta POR PRECISAR); influenza estacional en cualquier trimestre; COVID-19 según el lineamiento vigente. Contraindicadas las de virus vivos (SRP, varicela).",
+      "ref": "CENSIA · Lineamientos de vacunación en el embarazo (año POR PRECISAR)"
+    },
+    {
+      "id": "enarm_p_vacunacion_008",
+      "mazo": "vacunacion",
+      "f": "Adulto de 65 años o más: vacunas clave",
+      "r": "Neumocócica (polisacárida 23-valente o conjugada según disponibilidad) e influenza anual; Td de refuerzo cada 10 años; COVID-19 según el lineamiento vigente (POR PRECISAR).",
+      "ref": "CENSIA · Esquema del adulto mayor (año POR PRECISAR)"
+    },
+    {
+      "id": "enarm_p_vacunacion_009",
+      "mazo": "vacunacion",
+      "f": "Influenza en niños de 6 meses a 8 años que se vacunan por primera vez",
+      "r": "Dos dosis separadas por 4 semanas; después, una dosis anual.",
+      "ref": "CENSIA · Lineamientos de influenza estacional"
+    },
+    {
+      "id": "enarm_p_vacunacion_010",
+      "mazo": "vacunacion",
+      "f": "Rotavirus: límites de edad",
+      "r": "Primera dosis a los 2 meses; no iniciar después de las 14 semanas 6 días ni aplicar dosis después de los 8 meses de edad. Número de dosis según el biológico (POR PRECISAR el vigente).",
+      "ref": "CENSIA · Esquema de vacunación vigente"
+    },
+    {
+      "id": "enarm_p_candados_001",
+      "mazo": "candados",
+      "f": "IECA y ARA-II en el embarazo",
+      "r": "Contraindicados (fetotoxicidad: oligohidramnios, falla renal fetal). Antihipertensivos seguros: metildopa, labetalol, nifedipino.",
+      "ref": "GPC hipertensión en el embarazo · ACOG 2019"
+    },
+    {
+      "id": "enarm_p_candados_002",
+      "mazo": "candados",
+      "f": "Warfarina en el embarazo",
+      "r": "Teratógena (embriopatía, mayor riesgo entre las semanas 6 y 12). Se prefiere heparina de bajo peso molecular. Excepción: prótesis valvular mecánica (decide cardiología).",
+      "ref": "ACCP / ACOG anticoagulación en el embarazo"
+    },
+    {
+      "id": "enarm_p_candados_003",
+      "mazo": "candados",
+      "f": "Hipertiroidismo en el primer trimestre: ¿metimazol o propiltiouracilo?",
+      "r": "Propiltiouracilo en el 1.er trimestre (el metimazol se asocia a aplasia cutis y embriopatía); después se cambia a metimazol por la hepatotoxicidad del PTU.",
+      "ref": "ATA 2017 tiroides y embarazo"
+    },
+    {
+      "id": "enarm_p_candados_004",
+      "mazo": "candados",
+      "f": "Ácido valproico en mujeres en edad fértil",
+      "r": "Evitar: alto riesgo de defectos del tubo neural y alteraciones del neurodesarrollo. Si es indispensable, anticoncepción eficaz.",
+      "ref": "Alertas regulatorias de valproato (EMA/COFEPRIS)"
+    },
+    {
+      "id": "enarm_p_candados_005",
+      "mazo": "candados",
+      "f": "Tetraciclinas en niños",
+      "r": "Evitar en menores de 8 años y en el embarazo: tinción dental e hipoplasia del esmalte (la doxiciclina por periodos cortos tiene excepciones, p. ej., rickettsiosis).",
+      "ref": "AAP Red Book"
+    },
+    {
+      "id": "enarm_p_candados_006",
+      "mazo": "candados",
+      "f": "Ácido acetilsalicílico en niños con infección viral",
+      "r": "Contraindicado por síndrome de Reye (varicela, influenza). Excepción: enfermedad de Kawasaki.",
+      "ref": "AAP · AHA 2017 Kawasaki"
+    },
+    {
+      "id": "enarm_p_candados_007",
+      "mazo": "candados",
+      "f": "Ceftriaxona en recién nacidos",
+      "r": "No administrar con soluciones con calcio IV (precipitados) y evitar en hiperbilirrubinemia (desplaza bilirrubina de la albúmina); se prefiere cefotaxima.",
+      "ref": "Alerta FDA ceftriaxona-calcio"
+    },
+    {
+      "id": "enarm_p_candados_008",
+      "mazo": "candados",
+      "f": "Metformina y función renal",
+      "r": "Contraindicada con TFGe < 30; no iniciar con 30–45 y reducir dosis si ya la usa.",
+      "ref": "ADA Standards of Care 2025 · FDA"
+    },
+    {
+      "id": "enarm_p_candados_009",
+      "mazo": "candados",
+      "f": "Codeína y tramadol en niños",
+      "r": "Contraindicados en menores de 12 años (metabolizadores ultrarrápidos de CYP2D6: depresión respiratoria) y tras amigdalectomía en menores de 18.",
+      "ref": "FDA 2017"
+    },
+    {
+      "id": "enarm_p_candados_010",
+      "mazo": "candados",
+      "f": "Sildenafil con nitratos",
+      "r": "Contraindicado: hipotensión grave. No dar nitratos dentro de las 24 h del sildenafil (48 h con tadalafil).",
+      "ref": "ESC/AHA SICA"
+    },
+    {
+      "id": "enarm_p_candados_011",
+      "mazo": "candados",
+      "f": "AINE en el tercer trimestre",
+      "r": "Evitar desde la semana 20 (oligohidramnios); si son indispensables entre las 20 y 30, la menor dosis y el menor tiempo. Contraindicados después de la 30 (cierre del conducto arterioso). No aplica al AAS a dosis baja para prevenir preeclampsia.",
+      "ref": "FDA 2020 AINE y embarazo"
+    },
+    {
+      "id": "enarm_p_umbrales_001",
+      "mazo": "umbrales",
+      "f": "Diagnóstico de diabetes (cuatro criterios)",
+      "r": "Glucosa en ayuno ≥ 126 mg/dL; 2 h en curva de 75 g ≥ 200; HbA1c ≥ 6.5 %; glucosa al azar ≥ 200 con síntomas.",
+      "ref": "NOM-015-SSA2-2010 · ADA 2025"
+    },
+    {
+      "id": "enarm_p_umbrales_002",
+      "mazo": "umbrales",
+      "f": "Diabetes gestacional con curva de 75 g (un paso)",
+      "r": "Ayuno ≥ 92, 1 h ≥ 180, 2 h ≥ 153 mg/dL; basta un valor.",
+      "ref": "IADPSG · ADA 2025"
+    },
+    {
+      "id": "enarm_p_umbrales_003",
+      "mazo": "umbrales",
+      "f": "Diagnóstico de hipertensión arterial en consultorio (NOM-030/GPC)",
+      "r": "≥ 140/90 mmHg en dos o más visitas (la guía ACC/AHA usa ≥ 130/80).",
+      "ref": "NOM-030-SSA2-2009 · GPC HAS"
+    },
+    {
+      "id": "enarm_p_umbrales_004",
+      "mazo": "umbrales",
+      "f": "Datos de severidad en preeclampsia",
+      "r": "TA ≥ 160/110, plaquetas < 100,000, creatinina > 1.1 mg/dL o el doble, transaminasas ≥ 2 veces, edema pulmonar, cefalea o alteraciones visuales.",
+      "ref": "ACOG PB 222 (2020)"
+    },
+    {
+      "id": "enarm_p_umbrales_005",
+      "mazo": "umbrales",
+      "f": "Peritonitis bacteriana espontánea: corte diagnóstico",
+      "r": "Neutrófilos (PMN) ≥ 250/mm³ en líquido de ascitis.",
+      "ref": "AASLD 2021"
+    },
+    {
+      "id": "enarm_p_umbrales_006",
+      "mazo": "umbrales",
+      "f": "Glasgow que indica asegurar la vía aérea",
+      "r": "≤ 8.",
+      "ref": "ATLS 11.ª ed. (2025)"
+    },
+    {
+      "id": "enarm_p_umbrales_007",
+      "mazo": "umbrales",
+      "f": "CURB-65 en neumonía: decisión",
+      "r": "0–1 ambulatorio; 2 hospitalizar; ≥ 3 grave (considerar UCI con 4–5).",
+      "ref": "BTS · GPC NAC"
+    },
+    {
+      "id": "enarm_p_umbrales_008",
+      "mazo": "umbrales",
+      "f": "Fórmula de Parkland y meta de diuresis en adulto",
+      "r": "Parkland clásica: 4 mL × kg × % SCQ en 24 h (mitad en las primeras 8 h desde la quemadura). ATLS: inicio con 2 mL/kg/% SCQ en adulto, 3 mL en niños, 4 mL en eléctrica. Diuresis 0.5 mL/kg/h (niño < 30 kg: 1 mL/kg/h).",
+      "ref": "ATLS 11.ª ed. (2025; POR PRECISAR) · Parkland"
+    },
+    {
+      "id": "enarm_p_umbrales_009",
+      "mazo": "umbrales",
+      "f": "Anemia según OMS (hemoglobina)",
+      "r": "< 13 g/dL hombres; < 12 mujeres no embarazadas; < 11 en el 1.er y 3.er trimestre del embarazo y < 10.5 en el 2.º (a nivel del mar).",
+      "ref": "OMS 2024 hemoglobina"
+    },
+    {
+      "id": "enarm_p_umbrales_010",
+      "mazo": "umbrales",
+      "f": "Enfermedad de Kawasaki completa",
+      "r": "Fiebre ≥ 5 días + ≥ 4 de 5: conjuntivitis no exudativa, cambios orales, exantema, cambios en extremidades, adenopatía cervical ≥ 1.5 cm.",
+      "ref": "AHA 2017"
+    },
+    {
+      "id": "enarm_p_umbrales_011",
+      "mazo": "umbrales",
+      "f": "qSOFA (tamizaje de mal pronóstico en sepsis)",
+      "r": "≥ 2 de: FR ≥ 22, alteración del estado mental, PAS ≤ 100 mmHg. (No se recomienda como única herramienta de tamizaje.)",
+      "ref": "Sepsis-3 · Surviving Sepsis Campaign 2021"
+    },
+    {
+      "id": "enarm_p_umbrales_012",
+      "mazo": "umbrales",
+      "f": "Hipoglucemia: niveles",
+      "r": "Nivel 1: < 70 mg/dL; nivel 2: < 54 mg/dL; nivel 3: alteración mental que requiere ayuda de otra persona.",
+      "ref": "ADA 2025"
+    },
+    {
+      "id": "enarm_p_triadas_001",
+      "mazo": "triadas",
+      "f": "Tríada de Beck",
+      "r": "Hipotensión, ingurgitación yugular y ruidos cardiacos velados → taponamiento cardiaco.",
+      "ref": "ATLS 11.ª ed. (2025)"
+    },
+    {
+      "id": "enarm_p_triadas_002",
+      "mazo": "triadas",
+      "f": "Tríada de Charcot y pentada de Reynolds",
+      "r": "Charcot: fiebre, ictericia y dolor en hipocondrio derecho (colangitis). Reynolds: + hipotensión y alteración del estado mental (colangitis grave).",
+      "ref": "Tokyo Guidelines 2018"
+    },
+    {
+      "id": "enarm_p_triadas_003",
+      "mazo": "triadas",
+      "f": "Tríada de Cushing",
+      "r": "Hipertensión, bradicardia y respiración irregular → hipertensión intracraneal con riesgo de herniación.",
+      "ref": "Neurocirugía de urgencias"
+    },
+    {
+      "id": "enarm_p_triadas_004",
+      "mazo": "triadas",
+      "f": "Tríada de Virchow",
+      "r": "Estasis venosa, lesión endotelial e hipercoagulabilidad → trombosis.",
+      "ref": "Fisiopatología clásica"
+    },
+    {
+      "id": "enarm_p_triadas_005",
+      "mazo": "triadas",
+      "f": "Tríada de Whipple",
+      "r": "Síntomas de hipoglucemia, glucosa baja documentada y mejoría al corregirla (p. ej., insulinoma).",
+      "ref": "Endocrine Society 2009"
+    },
+    {
+      "id": "enarm_p_triadas_006",
+      "mazo": "triadas",
+      "f": "Manchas de Koplik",
+      "r": "Puntos blanquecinos en mucosa yugal: patognomónico de sarampión (aparecen antes del exantema).",
+      "ref": "Infectología pediátrica"
+    },
+    {
+      "id": "enarm_p_triadas_007",
+      "mazo": "triadas",
+      "f": "Signo de Murphy",
+      "r": "Detención de la inspiración al palpar el hipocondrio derecho → colecistitis aguda.",
+      "ref": "Tokyo Guidelines 2018"
+    },
+    {
+      "id": "enarm_p_triadas_008",
+      "mazo": "triadas",
+      "f": "Signos de Cullen y Grey Turner",
+      "r": "Equimosis periumbilical (Cullen) y en flancos (Grey Turner) → hemorragia retroperitoneal, p. ej., pancreatitis necrohemorrágica.",
+      "ref": "Semiología quirúrgica"
+    },
+    {
+      "id": "enarm_p_triadas_009",
+      "mazo": "triadas",
+      "f": "Tríada clásica del embarazo ectópico",
+      "r": "Amenorrea, dolor abdominal y sangrado transvaginal.",
+      "ref": "ACOG PB 193"
+    },
+    {
+      "id": "enarm_p_ingles_001",
+      "mazo": "ingles",
+      "f": "Shortness of breath",
+      "r": "Disnea (falta de aire).",
+      "ref": "Glosario médico inglés-español"
+    },
+    {
+      "id": "enarm_p_ingles_002",
+      "mazo": "ingles",
+      "f": "Most likely diagnosis",
+      "r": "Diagnóstico más probable.",
+      "ref": "Glosario de reactivos ENARM"
+    },
+    {
+      "id": "enarm_p_ingles_003",
+      "mazo": "ingles",
+      "f": "Next best step in management",
+      "r": "Siguiente paso (más adecuado) en el manejo.",
+      "ref": "Glosario de reactivos ENARM"
+    },
+    {
+      "id": "enarm_p_ingles_004",
+      "mazo": "ingles",
+      "f": "First-line treatment",
+      "r": "Tratamiento de primera línea (de elección).",
+      "ref": "Glosario de reactivos ENARM"
+    },
+    {
+      "id": "enarm_p_ingles_005",
+      "mazo": "ingles",
+      "f": "Gold standard",
+      "r": "Estándar de oro (prueba de referencia).",
+      "ref": "Glosario de reactivos ENARM"
+    },
+    {
+      "id": "enarm_p_ingles_006",
+      "mazo": "ingles",
+      "f": "Wheezing",
+      "r": "Sibilancias.",
+      "ref": "Glosario médico inglés-español"
+    },
+    {
+      "id": "enarm_p_ingles_007",
+      "mazo": "ingles",
+      "f": "Rule out",
+      "r": "Descartar.",
+      "ref": "Glosario médico inglés-español"
+    },
+    {
+      "id": "enarm_p_ingles_008",
+      "mazo": "ingles",
+      "f": "Bruising",
+      "r": "Equimosis (moretones).",
+      "ref": "Glosario médico inglés-español"
+    },
+    {
+      "id": "enarm_p_ingles_009",
+      "mazo": "ingles",
+      "f": "Lightheadedness",
+      "r": "Sensación de desvanecimiento (presíncope); no es lo mismo que «vertigo».",
+      "ref": "Glosario médico inglés-español"
+    },
+    {
+      "id": "enarm_p_ingles_010",
+      "mazo": "ingles",
+      "f": "Bowel sounds",
+      "r": "Ruidos intestinales (peristalsis).",
+      "ref": "Glosario médico inglés-español"
+    },
+    {
+      "id": "enarm_p_ingles_011",
+      "mazo": "ingles",
+      "f": "Bulging tympanic membrane",
+      "r": "Membrana timpánica abombada (signo más específico de otitis media aguda).",
+      "ref": "AAP 2013 AOM"
+    },
+    {
+      "id": "enarm_p_ingles_012",
+      "mazo": "ingles",
+      "f": "Contraindicated",
+      "r": "Contraindicado.",
+      "ref": "Glosario médico inglés-español"
+    }
   ]
 }

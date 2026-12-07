@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.5</span></h1>
+        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.6</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el ENARM">—</button>
@@ -417,6 +417,8 @@
         <p class="page-sub">Una viñeta, varias preguntas encadenadas: diagnóstico → estudio → tratamiento → complicación. Retroalimentación inmediata.</p>
         <div class="mini-label">Troncal</div>
         <div class="chips" id="f-troncal"></div>
+        <div class="mini-label" style="margin-top:6px">Dificultad</div>
+        <div class="chips" id="f-dif"></div>
         <div class="mini-label" style="margin-top:6px">Filtros</div>
         <div class="chips" id="f-etq"></div>
         <div id="casos-body"></div>
@@ -503,9 +505,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (64 pruebas)</h4>
+              <h4>Autodiagnóstico (67 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la calificación y la curva de fatiga, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (64)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (67)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -513,7 +515,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.5</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.6</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original alineado a Guías de Práctica Clínica (CENETEC) y Normas Oficiales Mexicanas vigentes, citadas en cada caso. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -527,7 +529,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.5 · Offline · Contenido en borrador</div>
+    <div class="app-foot">ENARM Assist v1.6 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -552,7 +554,7 @@
 
   <script src="../../core/ra-core-1.1.js"></script>
   <script src="../../core/ra-ritmo-1.0.js"></script>
-  <script src="./enarm-schema-1.0.js"></script>
+  <script src="./enarm-schema-1.1.js"></script>
   <script>
   /* RA_FLOW 1.0 · capa común de interacción de Study, ENARM y USMLE (sin red, sin diálogos nativos) */
   (function () {
@@ -659,7 +661,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.5", cacheName: "enarm-v1.5", prefix: "ra_v1_enarm_", tests: 64, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.6", cacheName: "enarm-v1.6", prefix: "ra_v1_enarm_", tests: 67, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -687,6 +689,9 @@
     const BUCKETS = ["mi", "pedi", "gyo", "cx", "en"];
     const BNOM = { mi: "Medicina Interna", pedi: "Pediatría", gyo: "Ginecología y Obstetricia", cx: "Cirugía General", en: "Inglés Médico" };
     const BCORTO = { mi: "MI", pedi: "Pedi", gyo: "GyO", cx: "Cx", en: "Inglés" };
+    const DIF_NOM = { facil: "Fácil", media: "Media", dificil: "Difícil" };
+    const DIF_CLS = { facil: "ok", media: "warn", dificil: "danger" };
+    function difBadge(d) { return d && DIF_NOM[d] ? '<span class="badge ' + DIF_CLS[d] + '">' + DIF_NOM[d] + "</span>" : ""; }
     const ASSIST_NOM = { mi: "MI Assist", gyo: "GyO Assist", pedi: "Pedi Assist", cx: "Cx Assist", tyo: "TyO Assist", urg: "Urg Assist", mg: "MG Assist", anest: "Anest Assist", psiq: "Psiq Assist", geri: "Geri Assist", uci: "UCI Assist" };
     const ESPECIALIDADES = [["mi", "Medicina Interna"], ["cx", "Cirugía General"], ["gyo", "Ginecología y Obstetricia"], ["pedi", "Pediatría"], ["tyo", "Traumatología y Ortopedia"], ["urg", "Urgencias Médico-Quirúrgicas"], ["anest", "Anestesiología"], ["psiq", "Psiquiatría"], ["geri", "Geriatría"], ["oftalmo", "Oftalmología"], ["orl", "Otorrinolaringología"], ["derma", "Dermatología"], ["radio", "Imagenología Diagnóstica y Terapéutica"], ["mf", "Medicina Familiar"]];
 
@@ -703,7 +708,7 @@
     function intervaloTxt(st, q, dia) { const n = sm2(st, q, dia).int; return n === 0 ? "hoy" : n === 1 ? "1 d" : n < 31 ? n + " d" : Math.round(n / 30) + " m"; }
 
     /* ================= Datos ================= */
-    const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fT: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
+    const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fT: "todas", fD: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
     function indexar(bancos, perlasFile) {
       const D = { bancos: bancos, casos: [], caso: {}, rx: {}, perlas: [], mazos: [], errores: [] };
       bancos.forEach((b) => (b.casos_seriados || []).forEach((c) => {
@@ -715,7 +720,7 @@
     }
     async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url + " · " + r.status); return r.json(); }
     async function cargar() {
-      if (!SCH) throw new Error("No cargó el esquema (enarm-schema-1.0.js).");
+      if (!SCH) throw new Error("No cargó el esquema (enarm-schema-1.1.js).");
       const ix = await getJSON("./data/manifest-index.json");
       const eIx = SCH.validarIndice(ix); if (eIx.length) throw new Error("Índice inválido: " + eIx[0]);
       const bancos = [], errores = []; let perlas = null;
@@ -765,15 +770,17 @@
     function bucketDe(c) { return c.idioma === "en" ? "en" : c.troncal; }
     function agregar(D, R) {
       const tr = {}; BUCKETS.forEach((b) => { tr[b] = { n: 0, ok: 0, u: 0 }; });
+      const pd = { facil: { n: 0, ok: 0, u: 0 }, media: { n: 0, ok: 0, u: 0 }, dificil: { n: 0, ok: 0, u: 0 } };
       const sub = {};
       Object.keys(R).forEach((rid) => {
         const e = D.rx[rid]; if (!e) return;
         const x = R[rid], b = bucketDe(e.c), key = b + "|" + e.c.subtema;
         tr[b].n += x.n || 0; tr[b].ok += x.ok || 0; tr[b].u++;
+        if (e.r.dificultad && pd[e.r.dificultad]) { pd[e.r.dificultad].n += x.n || 0; pd[e.r.dificultad].ok += x.ok || 0; pd[e.r.dificultad].u++; }
         if (!sub[key]) sub[key] = { key, bucket: b, subtema: e.c.subtema, n: 0, ok: 0, u: 0 };
         sub[key].n += x.n || 0; sub[key].ok += x.ok || 0; sub[key].u++;
       });
-      return { troncales: tr, subtemas: Object.values(sub).sort((a, b) => pct(a.ok, a.n) - pct(b.ok, b.n) || b.n - a.n) };
+      return { troncales: tr, dif: pd, subtemas: Object.values(sub).sort((a, b) => pct(a.ok, a.n) - pct(b.ok, b.n) || b.n - a.n) };
     }
     function semaforo(ok, n) { if (!n) return null; const p = (ok / n) * 100; return p < 60 ? "rojo" : p < 75 ? "ambar" : "verde"; }
     function puntoDebil(agg) {
@@ -792,6 +799,7 @@
         if (f.ingles && c.idioma !== "en") return false;
         if (f.alto && !c.enarm_alto_rendimiento) return false;
         if (f.urg && (c.etiquetas || []).indexOf("urgencias") < 0) return false;
+        if (f.dificultad && f.dificultad !== "todas" && !c.reactivos.some((r) => r.dificultad === f.dificultad)) return false;
         if (f.errores && !c.reactivos.some((r) => R[r.id] && R[r.id].uok === false)) return false;
         if (f.noResueltos && !c.reactivos.some((r) => !R[r.id])) return false;
         return true;
@@ -843,6 +851,7 @@
     /* ================= Calificación de simulacro ================= */
     function calificar(sim, D) {
       const total = sim.items.length, por = {}; BUCKETS.forEach((b) => { por[b] = { n: 0, ok: 0 }; });
+      const porDif = { facil: { n: 0, ok: 0 }, media: { n: 0, ok: 0 }, dificil: { n: 0, ok: 0 } };
       const q = [{ n: 0, ok: 0 }, { n: 0, ok: 0 }, { n: 0, ok: 0 }, { n: 0, ok: 0 }];
       let ok = 0, sinResp = 0, marcadas = 0, tSum = 0, tN = 0;
       sim.items.forEach((it, k) => {
@@ -851,12 +860,13 @@
         if (r == null) sinResp++;
         if (bien) ok++;
         por[b].n++; if (bien) por[b].ok++;
+        if (e.r.dificultad && porDif[e.r.dificultad]) { porDif[e.r.dificultad].n++; if (bien) porDif[e.r.dificultad].ok++; }
         q[qi].n++; if (bien) q[qi].ok++;
         if (sim.flags[k]) marcadas++;
         if (sim.tpo[k]) { tSum += sim.tpo[k]; tN++; }
       });
       return {
-        total, correctas: ok, score: total ? Math.round((ok / total) * 1000) / 10 : 0, por,
+        total, correctas: ok, score: total ? Math.round((ok / total) * 1000) / 10 : 0, por, porDif,
         fatiga: q.map((x) => (x.n ? pct(x.ok, x.n) : null)), tPromSeg: tN ? Math.round(tSum / tN / 1000) : 0, sinResp, marcadas
       };
     }
@@ -1150,7 +1160,7 @@
       }
       const it = R.items[R.i], e = S.D.rx[it.rid], c = e.c, r = e.r, resp = R.sel != null;
       let h = RAFlow.top({ i: R.i + (resp ? 1 : 0), n: R.items.length, left: "Reactivo " + (R.i + 1) + " de " + R.items.length, right: esc(R.titulo), exitAttr: 'data-salir="1"' });
-      h += '<div class="q-meta" style="margin:6px 0 8px">PREGUNTA ' + (e.n + 1) + " DE " + c.reactivos.length + " DEL CASO</div>";
+      h += '<div class="q-meta" style="margin:6px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>PREGUNTA ' + (e.n + 1) + " DE " + c.reactivos.length + " DEL CASO</span>" + difBadge(r.dificultad) + "</div>";
       h += vinetaHtml(c);
       h += '<div class="card" style="margin-top:12px"><div class="q-ask">' + esc(r.pregunta) + "</div>";
       r.opciones.forEach((o, j) => {
@@ -1353,6 +1363,7 @@
       h += '<div class="card" style="text-align:center;margin-top:6px"><span class="tag tag-gold">' + esc(u.titulo) + '</span><div class="score" style="margin-top:12px">' + res.score + '</div><p class="cfg-help">escala 0–100 · ' + res.correctas + " de " + res.total + " correctas · objetivo " + p.objMin + "–" + p.objMax + '</p><div class="tags" style="justify-content:center">' +
         '<span class="badge ' + (res.score >= p.objMin ? "ok" : "warn") + '">' + (res.score >= p.objMax ? "Arriba de tu meta" : res.score >= p.objMin ? "Dentro de tu meta" : "Debajo de tu meta") + '</span><span class="badge">' + res.tPromSeg + ' s por reactivo</span><span class="badge">' + plural(res.marcadas, "marcado", "marcados") + "</span>" + (res.sinResp ? '<span class="badge danger">' + res.sinResp + " sin responder</span>" : "") + "</div></div>";
       h += '<div class="card"><div class="card-head"><h3>Por troncal</h3></div><div class="heat">' + BUCKETS.filter((b) => res.por[b].n).map((b) => { const s = semaforo(res.por[b].ok, res.por[b].n); return '<div class="heat-cell ' + s + '"><span class="h-name">' + BNOM[b] + "</span><b>" + pct(res.por[b].ok, res.por[b].n) + " %</b><span>" + res.por[b].ok + " de " + res.por[b].n + "</span></div>"; }).join("") + "</div></div>";
+      if (res.porDif && ["facil", "media", "dificil"].some((d) => res.porDif[d] && res.porDif[d].n)) h += '<div class="card"><div class="card-head"><h3>Por dificultad</h3></div><div class="heat">' + ["facil", "media", "dificil"].filter((d) => res.porDif[d] && res.porDif[d].n).map((d) => { const x = res.porDif[d], s = semaforo(x.ok, x.n); return '<div class="heat-cell ' + s + '"><span class="h-name">' + DIF_NOM[d] + "</span><b>" + pct(x.ok, x.n) + " %</b><span>" + x.ok + " de " + x.n + "</span></div>"; }).join("") + "</div></div>";
       h += '<div class="card"><div class="card-head"><h3>Curva de fatiga</h3></div><p class="cfg-help">Aciertos por cuartil del examen (en orden de aparición). Si cae al final, entrena resistencia con simulacros más largos.</p>' + svgFatiga(res.fatiga) + "</div>";
       h += '<div class="card"><div class="card-head"><h3>Revisión</h3></div><div class="chips">' + [["incorrectas", "Solo incorrectas"], ["marcadas", "Solo marcadas"], ["todas", "Todas"]].map(([k, l]) => '<button type="button" class="chip' + (S.review === k ? " on" : "") + '" data-review="' + k + '">' + l + "</button>").join("") + '</div><div id="review-list"></div></div>';
       $("run-body").innerHTML = h; drawReview(u); window.scrollTo(0, 0); updateHeader();
@@ -1363,7 +1374,7 @@
       if (!lista.length) { box.innerHTML = '<p class="cfg-help">Nada que mostrar con este filtro.</p>'; return; }
       box.innerHTML = lista.slice(0, 60).map((x) => {
         const r = x.e.r, s = u.resp[x.k];
-        return '<div class="card" style="background:var(--tint-1);margin-top:10px"><div class="q-meta">REACTIVO ' + (x.k + 1) + (u.flags[x.k] ? " · MARCADO" : "") + '</div><details class="vin-det"><summary>Ver viñeta · ' + esc(x.e.c.subtema) + '</summary><p class="cfg-help">' + esc(x.e.c.vineta) + '</p></details><div class="q-ask">' + esc(r.pregunta) + "</div>" +
+        return '<div class="card" style="background:var(--tint-1);margin-top:10px"><div class="q-meta" style="display:flex;justify-content:space-between;align-items:center"><span>REACTIVO ' + (x.k + 1) + (u.flags[x.k] ? " · MARCADO" : "") + "</span>" + difBadge(r.dificultad) + '</div><details class="vin-det"><summary>Ver viñeta · ' + esc(x.e.c.subtema) + '</summary><p class="cfg-help">' + esc(x.e.c.vineta) + '</p></details><div class="q-ask">' + esc(r.pregunta) + "</div>" +
           r.opciones.map((o, j) => '<div class="opt' + (j === r.correcta ? " ok" : j === s ? " bad" : "") + '"><b>' + LETRAS[j] + "</b><span>" + esc(o) + "</span></div>").join("") + feedbackHtml(x.e.c, r, s) + "</div>";
       }).join("") + (lista.length > 60 ? '<p class="cfg-help">Se muestran los primeros 60.</p>' : "");
     }
@@ -1381,9 +1392,10 @@
       const D = S.D; if (!D) return;
       const R = resp();
       $("f-troncal").innerHTML = [["todas", "Todas"], ["mi", "MI"], ["pedi", "Pedi"], ["gyo", "GyO"], ["cx", "Cx"]].map(([k, l]) => '<button type="button" class="chip' + (S.fT === k ? " on" : "") + '" data-ft="' + k + '">' + l + "</button>").join("");
+      $("f-dif").innerHTML = [["todas", "Todas"], ["facil", "Fácil"], ["media", "Media"], ["dificil", "Difícil"]].map(([k, l]) => '<button type="button" class="chip' + (S.fD === k ? " on" : "") + '" data-fd="' + k + '">' + l + "</button>").join("");
       $("f-etq").innerHTML = ETQ.map(([k, l]) => '<button type="button" class="chip' + (S.fE[k] ? " on" : "") + '" data-fe="' + k + '" aria-pressed="' + !!S.fE[k] + '">' + l + "</button>").join("");
-      const casos = filtrarCasos(D, Object.assign({ troncal: S.fT }, S.fE), R);
-      const nR = casos.reduce((a, c) => a + c.reactivos.length, 0);
+      const casos = filtrarCasos(D, Object.assign({ troncal: S.fT, dificultad: S.fD }, S.fE), R);
+      const nR = casos.reduce((a, c) => a + c.reactivos.filter((r) => S.fD === "todas" || r.dificultad === S.fD).length, 0);
       let h = '<div class="btn-stack" style="margin-top:4px"><button type="button" class="btn btn-primary" data-practicar="1"' + (casos.length ? "" : " disabled") + ">Practicar " + plural(casos.length, "caso", "casos") + " · " + plural(nR, "reactivo", "reactivos") + "</button></div>";
       if (!casos.length) h += '<div class="alert">Ningún caso coincide con estos filtros.</div>';
       h += '<div style="margin-top:12px">' + casos.map((c) => {
@@ -1453,6 +1465,7 @@
       const D = S.D; if (!D) return;
       const agg = agregar(D, resp()), p = perfil();
       let h = '<div class="card"><div class="card-head"><h3>Mapa de calor por troncal</h3></div><div class="heat">' + BUCKETS.map((b) => { const t = agg.troncales[b], s = semaforo(t.ok, t.n); return '<div class="heat-cell ' + (s || "") + '"><span class="h-name">' + BNOM[b] + "</span><b>" + (t.n ? pct(t.ok, t.n) + " %" : "—") + "</b><span>" + plural(t.u, "reactivo resuelto", "reactivos resueltos") + "</span></div>"; }).join("") + '</div><p class="ref-text">Semáforo: rojo &lt; 60 % · ámbar 60–74 % · verde ≥ 75 %. Se calcula con todos tus intentos (casos y simulacros).</p></div>';
+      if (agg.dif && ["facil", "media", "dificil"].some((d) => agg.dif[d] && agg.dif[d].n)) h += '<div class="card"><div class="card-head"><h3>Acierto por dificultad</h3></div><div class="heat">' + ["facil", "media", "dificil"].map((d) => { const x = agg.dif[d], s = semaforo(x.ok, x.n); return '<div class="heat-cell ' + (s || "") + '"><span class="h-name">' + DIF_NOM[d] + "</span><b>" + (x.n ? pct(x.ok, x.n) + " %" : "—") + "</b><span>" + plural(x.u, "reactivo resuelto", "reactivos resueltos") + "</span></div>"; }).join("") + "</div></div>";
       h += '<div class="card"><div class="card-head"><h3>Por subtema</h3></div>' + (agg.subtemas.length ? '<div class="tabla-wrap"><table class="tabla"><thead><tr><th></th><th>Subtema</th><th class="num">Aciertos</th><th class="num">Intentos</th></tr></thead><tbody>' + agg.subtemas.map((s) => { const c = semaforo(s.ok, s.n); return '<tr><td><span class="dot ' + (c === "rojo" ? "mal" : c === "ambar" ? "parcial" : "ok") + '"></span></td><td>' + esc(s.subtema) + '<br><small style="color:var(--muted)">' + esc(BCORTO[s.bucket]) + '</small></td><td class="num"><b>' + pct(s.ok, s.n) + ' %</b></td><td class="num">' + s.n + "</td></tr>"; }).join("") + "</tbody></table></div>" : '<p class="cfg-help">Aún no hay respuestas. Empieza con un bloque rápido o un mini-simulacro.</p>') + "</div>";
       const sims = (lsGet(KE("sims"), []) || []).slice(-10);
       h += '<div class="card"><div class="card-head"><h3>Simulacros vs. tu meta</h3><span class="badge gold">' + esc(espNombre(p.esp)) + '</span></div>' + (sims.length ? svgEvolucion(sims, p) : '<p class="cfg-help">Haz tu primer simulacro para ver la evolución frente a tu objetivo (' + p.objMin + "–" + p.objMax + ").</p>") + "</div>";
@@ -1573,8 +1586,9 @@
         if ((el = t("[data-volver-sim]"))) { go("sim"); return; }
         if ((el = t("[data-review]"))) { S.review = el.dataset.review; document.querySelectorAll("[data-review]").forEach((b) => b.classList.toggle("on", b.dataset.review === S.review)); drawReview(lsGet(KE("sim_ultimo"), null)); return; }
         if ((el = t("[data-ft]"))) { S.fT = el.dataset.ft; renderCasos(); return; }
+        if ((el = t("[data-fd]"))) { S.fD = el.dataset.fd; renderCasos(); return; }
         if ((el = t("[data-fe]"))) { const k = el.dataset.fe; S.fE[k] = !S.fE[k]; renderCasos(); return; }
-        if ((el = t("[data-practicar]"))) { startEstudio(itemsDeCasos(filtrarCasos(S.D, Object.assign({ troncal: S.fT }, S.fE), resp())), "Casos filtrados", "casos"); return; }
+        if ((el = t("[data-practicar]"))) { const cs = filtrarCasos(S.D, Object.assign({ troncal: S.fT, dificultad: S.fD }, S.fE), resp()); const its = itemsDeCasos(cs).filter((it) => S.fD === "todas" || (S.D.rx[it.rid] && S.D.rx[it.rid].r.dificultad === S.fD)); startEstudio(its, S.fD === "todas" ? "Casos filtrados" : "Casos (" + DIF_NOM[S.fD] + ")", "casos"); return; }
         if ((el = t(".topic[data-caso]"))) { const c = S.D.caso[el.dataset.caso]; if (c) startEstudio(itemsDeCasos([c]), c.subtema, "casos"); return; }
         if ((el = t("[data-eop]"))) { estudioResponder(Number(el.dataset.eop)); return; }
         if ((el = t("[data-esig]"))) { if (S.run) { S.run.i++; S.run.sel = null; drawEstudio(); window.scrollTo(0, 0); } return; }
@@ -1784,7 +1798,28 @@
           const css = Array.from(document.querySelectorAll("style")).map((x) => x.textContent).join("\n");
           return !!link && /body\.ra-foco:has\(\.bottom-nav\) \{ padding-left: 0 !important; \}/.test(css);
         });
-        await t("64. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("64. Esquema 1.1: valida dificultad (facil/media/dificil) en v1.1 y rechaza valores inválidos", () => {
+          const b11 = clonar(bMi); b11.schema_version = "1.1";
+          b11.casos_seriados.forEach((c) => c.reactivos.forEach((r, idx) => { r.dificultad = ["facil", "media", "dificil"][idx % 3]; }));
+          const bSin = clonar(b11); delete bSin.casos_seriados[0].reactivos[0].dificultad;
+          const bMal = clonar(b11); bMal.casos_seriados[0].reactivos[0].dificultad = "extrema";
+          return SCH.VERSION === "1.1" && SCH.validarBanco(b11).length === 0 && SCH.validarBanco(bSin).length > 0 && SCH.validarBanco(bMal).length > 0;
+        });
+        await t("65. Bancos v1.6: los 80 reactivos tienen dificultad y distribucionDificultad es balanceada", () => {
+          if (!S.D || typeof SCH.distribucionDificultad !== "function") return false;
+          const d = SCH.distribucionDificultad(S.D.bancos);
+          return d.total === 80 && d.sin_etiqueta === 0 && d.facil >= 20 && d.media >= 30 && d.dificil >= 12 && d.facil + d.media + d.dificil === 80;
+        });
+        await t("66. Filtros y analítica v1.6: filtrarCasos por dificultad y calificar desglosa porDif", () => {
+          if (!S.D) return false;
+          const cf = filtrarCasos(S.D, { dificultad: "facil" }, {}), cd = filtrarCasos(S.D, { dificultad: "dificil" }, {});
+          const eF = S.D.rx.enarm_mi_c001_r1, eD = S.D.rx.enarm_mi_c001_r3;
+          const r = calificar({ items: [{ c: eF.c.id, rid: eF.r.id }, { c: eD.c.id, rid: eD.r.id }], resp: { 0: eF.r.correcta, 1: (eD.r.correcta + 1) % 4 }, flags: {}, tpo: {} }, S.D);
+          return cf.length > 0 && cd.length > 0 && cf.every((c) => c.reactivos.some((rx) => rx.dificultad === "facil")) &&
+            cd.every((c) => c.reactivos.some((rx) => rx.dificultad === "dificil")) &&
+            r.porDif && r.porDif.facil.ok === 1 && r.porDif.dificil.n === 1 && r.porDif.dificil.ok === 0;
+        });
+        await t("67. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * ENARM Assist — Validador del esquema enarm-schema v1.0 y del Service Worker
+ * ENARM Assist — Validador del esquema enarm-schema v1.1 y del Service Worker
  * Uso:
  *   node apps/enarm/scripts/validate-enarm.mjs [carpeta-data] [--check-sw] [--strict]
- * Node 18+, cero dependencias. Usa las mismas reglas que la app (enarm-schema-1.0.js).
+ * Node 18+, cero dependencias. Usa las mismas reglas que la app (enarm-schema-1.1.js).
  * --strict convierte los avisos (sesgo de respuesta correcta, banco en borrador) en errores.
  */
 import fs from "node:fs";
@@ -14,7 +14,7 @@ import { createRequire } from "node:module";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(__dirname, "..");
 const require = createRequire(import.meta.url);
-const S = require(path.join(APP, "enarm-schema-1.0.js"));
+const S = require(path.join(APP, "enarm-schema-1.1.js"));
 
 const args = process.argv.slice(2);
 const strict = args.includes("--strict");
@@ -63,15 +63,16 @@ if (checkSw) {
   const precache = [...sw.matchAll(/"\.\/data\/([a-z0-9-]+\.json)"/g)].map((m) => m[1]);
   const esperados = ["manifest-index.json", ...((ix && ix.bancos) || []).map((b) => b.archivo)];
   for (const f of esperados) if (!precache.includes(f)) errors.push(`sw.js: falta precachear ./data/${f}`);
-  for (const a of ["./index.html", "./manifest.json", "./icon.svg", "./enarm-schema-1.0.js", "../../core/ra-core-1.1.js"]) if (!sw.includes(`"${a}"`)) errors.push(`sw.js: falta precachear ${a}`);
+  for (const a of ["./index.html", "./manifest.json", "./icon.svg", "./enarm-schema-1.1.js", "../../core/ra-core-1.1.js"]) if (!sw.includes(`"${a}"`)) errors.push(`sw.js: falta precachear ${a}`);
   const html = fs.readFileSync(path.join(APP, "index.html"), "utf8");
   const ver = (html.match(/cacheName:\s*"([^"]+)"/) || [])[1];
   if (ver !== cache) errors.push(`index.html cacheName (${ver}) no coincide con sw.js (${cache})`);
   if (/\b(alert|confirm|prompt)\s*\(/.test(html.replace(/\/\*[\s\S]*?\*\//g, ""))) errors.push("index.html usa alert/confirm/prompt nativos");
 }
 
+const dif = S.distribucionDificultad(bancos);
 console.log(`ENARM Assist · esquema ${S.VERSION}`);
-console.log(`Casos: ${nCasos} · reactivos: ${nReactivos} (inglés: ${nEn}) · perlas: ${nPerlas} · correctas A/B/C/D: ${sg.conteo.join("/")}`);
+console.log(`Casos: ${nCasos} · reactivos: ${nReactivos} (inglés: ${nEn}) · dificultad F/M/D: ${dif.facil}/${dif.media}/${dif.dificil} · perlas: ${nPerlas} · correctas A/B/C/D: ${sg.conteo.join("/")}`);
 warnings.forEach((w) => console.log("AVISO  " + w));
 errors.forEach((e) => console.log("ERROR  " + e));
 const fallas = errors.length + (strict ? warnings.length : 0);
