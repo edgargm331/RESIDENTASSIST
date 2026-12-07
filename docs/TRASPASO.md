@@ -17,7 +17,7 @@ Una herramienta a la vez: `git pull` al empezar, commit y push a `main` al termi
 - **ENARM v1.4 y USMLE v1.2:** pestañas Hoy · Practicar · Simulacro · Plan · Progreso; «Estudiar ahora» (perlas vencidas o bloque de 10), «Continuar donde me quedé» (`ra_v1_enarm_sesion` / `ra_v1_usmle_sesion`), «Mis errores». El simulacro no cambia. Scripts: `_estudio_en.py`, `patch_enarm_v1.4.py`, `patch_usmle_v1.2.py`.
 - **ENARM v1.5 y USMLE v1.3 (mismo día):** versión de escritorio. Enlazan `core/ra-ds-1.0.css` (barra lateral desde 1080 px) y lo precachean con sus fuentes; en la pantalla enfocada se quita el margen de la barra y el contenido se centra (860 px). Scripts: `_escritorio_en.py`, `patch_enarm_v1.5.py`, `patch_usmle_v1.3.py`, `patch_e2e_escritorio.py`. Autodiagnóstico ENARM 64/64 y USMLE 67/67 en oscuro y claro, a 1280 y 390 px.
 - **La dificultad de ENARM pasa a v1.6** y el banco a v1.7+ (PLAN-MAESTRO).
-- **MIR Assist:** pedido por el médico el 6 dic 2026; se pasó a la sesión «Planear apps MIR y USMLE» (propuesta aprobada en `docs/PROPUESTA-MIR-USMLE-v0.1.md`).
+- **MIR Assist:** pedido por el médico el 6 dic 2026; se pasó a la sesión «Planear apps MIR y USMLE», que publicó MIR v1.0 (1e24a69). MIR v1.1 recibe el mismo ajuste de escritorio (pantalla enfocada centrada; ya enlazaba `ra-ds-1.0.css`). Pendiente: «mir» no está en `APP_CATALOG` de `core/ra-ritmo-1.0.js`.
 - **Verificado:** autodiagnóstico Study 59/59, ENARM 63/63, USMLE 66/66 en oscuro y claro; E2E 177/177; `node --test` 122/122; validadores sin errores; recorridos a 390 px.
 - **Sin commit, de otra sesión:** MG v1.6.11 con `core/ra-core-1.2.js` (archivos de MG, `core/`, y sus líneas en Hub/CLAUDE/README/plan/e2e). No se tocó.
 

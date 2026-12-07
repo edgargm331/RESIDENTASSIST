@@ -341,7 +341,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enSucias = await enPage.evaluate(() => Object.keys(localStorage).filter((k) => /enarm/.test(k) && !k.startsWith('ra_v1_enarm_')));
     ok('ENARM no escribe claves fuera de ra_v1_enarm_*', enSucias.length === 0, enSucias.join(', '));
   }
-  // MIR Assist v1.0: tarjeta en Hub, autodiagnóstico 70/70, caché mir-v1.0 (index, esquema, núcleo y bancos), sin red y solo ra_v1_mir_*
+  // MIR Assist v1.1: tarjeta en Hub, autodiagnóstico 71/71, caché mir-v1.1 (index, esquema, núcleo y bancos), sin red y solo ra_v1_mir_*
   ok('Hub muestra la tarjeta de MIR Assist', /MIR Assist/i.test(nuevas) && /Preparación MIR/i.test(nuevas));
   {
     const mirPage = await page('/apps/mir/');
@@ -349,12 +349,12 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const mirInfo = await mirPage.evaluate(() => ({ title: document.title }));
     ok('MIR v1.0 abre en apps/mir/', /MIR Assist/.test(mirInfo.title), JSON.stringify(mirInfo));
     const mirSelf = await mirPage.evaluate(async () => { try { const r = await window.MIR_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('MIR: autodiagnóstico 70/70 + integridad', mirSelf === '71/71', String(mirSelf));
+    ok('MIR: autodiagnóstico 71/71 + integridad', mirSelf === '72/72', String(mirSelf));
     await mirPage.reload(); await mirPage.waitForTimeout(800);
     await mirPage.evaluate(() => navigator.serviceWorker.ready);
     await mirPage.waitForTimeout(600);
-    const mirCache = await mirPage.evaluate(async () => { try { return (await (await caches.open('mir-v1.0')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('MIR: caché mir-v1.0 con index, esquema, núcleo y bancos', ['/apps/mir/', '/apps/mir/mir-schema-1.0.js', '/core/ra-core-1.1.js', '/apps/mir/data/manifest-index.json', '/apps/mir/data/med.json', '/apps/mir/data/perlas-es.json'].every((x) => mirCache.includes(x) || mirCache.includes(x + 'index.html')), mirCache.join(', '));
+    const mirCache = await mirPage.evaluate(async () => { try { return (await (await caches.open('mir-v1.1')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('MIR: caché mir-v1.1 con index, esquema, núcleo, ra-ds (escritorio) y bancos', ['/apps/mir/', '/apps/mir/mir-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ds-1.0.css', '/apps/mir/data/manifest-index.json', '/apps/mir/data/med.json', '/apps/mir/data/perlas-es.json'].every((x) => mirCache.includes(x) || mirCache.includes(x + 'index.html')), mirCache.join(', '));
     await ctx.setOffline(true);
     let mirOff = 'sin datos';
     try { await mirPage.reload(); await mirPage.waitForTimeout(800); mirOff = await mirPage.evaluate(() => document.title); } catch (x) { mirOff = 'error: ' + x.message; }
