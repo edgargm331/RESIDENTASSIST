@@ -139,8 +139,8 @@ Los repos de origen de cada especialidad son `mgassist`, `CXASSIST`, `GYOASSIST`
 
 ## Pruebas (5 dic 2026)
 
-- **Autodiagnóstico, en tema oscuro y claro:** MG 114/114 (v1.6.13, Escriba clínico piloto, núcleo RACore 1.2, CIE-10 offline, historia clínica NOM-004), Cx 61/61 (v1.15), GyO 68/68 (v1.16), MI 69/69 (v1.16), Pedi 69/69 (v1.18), ORL 76/76 (v1.10), Oftalmo 74/74 (v1.10), Radio 57/57 (v1.7), Derma 79/79 (v1.3), UCI 78/78 (v1.3), Psiq 56/56 (v1.12), Urg 63/63 (v1.11), Geri 61/61 (v1.14), Anest 72/72 (v1.15), Recetario 100/100 (v1.22), Ritmo 18/18 (v1.1), Resident Study 59/59 (v0.9), ENARM 64/64 (v1.5), USMLE 67/67 (v1.3), MIR 71/71 (v1.1) y TyO 88/88 (v70, dentro de `apps/tyo/`).
-- **Punta a punta (`pruebas/e2e_ra.cjs`), Hub y 21 módulos en un solo origen con el puente local:** 190/190 (6 dic 2026, Hub v0.19 con MIR). Cubre:
+- **Autodiagnóstico, en tema oscuro y claro:** MG 114/114 (v1.6.13, Escriba clínico piloto, núcleo RACore 1.2, CIE-10 offline, historia clínica NOM-004), Cx 65/65 (v1.16), GyO 72/72 (v1.17), MI 73/73 (v1.17), Pedi 73/73 (v1.19), ORL 80/80 (v1.11), Oftalmo 78/78 (v1.11), Radio 61/61 (v1.8), Derma 83/83 (v1.4), UCI 82/82 (v1.4), Psiq 60/60 (v1.13), Urg 67/67 (v1.12), Geri 65/65 (v1.15), Anest 76/76 (v1.16), Recetario 100/100 (v1.22), Ritmo 18/18 (v1.1), Resident Study 59/59 (v0.9), ENARM 64/64 (v1.5), USMLE 67/67 (v1.3), MIR 71/71 (v1.1) y TyO 92/92 (v71, dentro de `apps/tyo/`). Todas las 15 apps clínicas ya integran Escriba clínico (Fases E1–E3 completas).
+- **Punta a punta (`pruebas/e2e_ra.cjs`), Hub y 21 módulos en un solo origen con el puente local:** 191/191 (7 dic 2026, Hub v0.19 con las 15 apps clínicas integradas con Escriba clínico). Cubre:
   - Perfil, puente y rol compartidos.
   - IA por especialidad.
   - Ninguna clave clínica sin prefijo.

@@ -202,13 +202,15 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.13', 'urg-assist-v1.11', 'geri-assist-v1.14', 'anest-assist-v1.15', 'tyo-assist-v70', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.13', 'urg-assist-v1.12', 'geri-assist-v1.15', 'anest-assist-v1.16', 'tyo-assist-v71', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v71')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('TyO v71: la caché tyo-assist-v71 contiene RACore y el Escriba (ra-scribe-1.0 .js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.19')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.19 contiene /core/ra-cie10-1.0.js y /core/ra-ritmo-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.10', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.10', /Oftalmo Assist/], ['radio', 'radio-assist-v1.7', /Radio Assist/], ['derma', 'derma-assist-v1.3', /Derma Assist/], ['uci', 'uci-assist-v1.3', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.11', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.11', /Oftalmo Assist/], ['radio', 'radio-assist-v1.8', /Radio Assist/], ['derma', 'derma-assist-v1.4', /Derma Assist/], ['uci', 'uci-assist-v1.4', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -446,15 +448,15 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.15', /Cx Assist/],
-    ['gyo', 'gyo-assist-v1.16', /GyO Assist/],
-    ['mi', 'mi-assist-v1.16', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.18', /Pedi Assist/],
-    ['orl', 'orl-assist-v1.10', /ORL Assist/],
-    ['oftalmo', 'oftalmo-assist-v1.10', /Oftalmo Assist/],
-    ['radio', 'radio-assist-v1.7', /Radio Assist/],
-    ['derma', 'derma-assist-v1.3', /Derma Assist/],
-    ['uci', 'uci-assist-v1.3', /UCI Assist/]
+    ['cx', 'cx-assist-v1.16', /Cx Assist/],
+    ['gyo', 'gyo-assist-v1.17', /GyO Assist/],
+    ['mi', 'mi-assist-v1.17', /MI Assist/],
+    ['pedi', 'pedi-assist-v1.19', /Pedi Assist/],
+    ['orl', 'orl-assist-v1.11', /ORL Assist/],
+    ['oftalmo', 'oftalmo-assist-v1.11', /Oftalmo Assist/],
+    ['radio', 'radio-assist-v1.8', /Radio Assist/],
+    ['derma', 'derma-assist-v1.4', /Derma Assist/],
+    ['uci', 'uci-assist-v1.4', /UCI Assist/]
   ];
   const pagesA = {};
   for (const [id, cache, tit] of extraA) {
@@ -463,9 +465,12 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await pagesA[id].reload();
     await pagesA[id].waitForTimeout(500);
     const hasCoreCache = await hub.evaluate(async (cn) => {
-      try { return (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname).includes('/core/ra-core-1.2.js'); } catch (_) { return false; }
+      try {
+        const paths = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
+        return ['/core/ra-core-1.2.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css'].every((a) => paths.includes(a));
+      } catch (_) { return false; }
     }, cache);
-    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.2.js', hasCoreCache);
+    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.2.js y el Escriba (ra-scribe-1.0 .js y .css)', hasCoreCache);
   }
   await ctx.setOffline(true);
   for (const [id, , tit] of extraA) {
@@ -487,10 +492,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.2.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.12', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.11', /Urg Assist/],
-    ['geri', 'geri-assist-v1.14', /Geri Assist/],
-    ['anest', 'anest-assist-v1.15', /Anest Assist/]
+    ['psiq', 'psiq-assist-v1.13', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.12', /Urg Assist/],
+    ['geri', 'geri-assist-v1.15', /Geri Assist/],
+    ['anest', 'anest-assist-v1.16', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
@@ -499,9 +504,12 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const pages5 = { psiq: psiqPage, urg, geri, anest };
   for (const [id, cache] of fase5) {
     const hasCore5 = await hub.evaluate(async (cn) => {
-      try { return (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname).includes('/core/ra-core-1.2.js'); } catch (_) { return false; }
+      try {
+        const paths = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
+        return ['/core/ra-core-1.2.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css'].every((a) => paths.includes(a));
+      } catch (_) { return false; }
     }, cache);
-    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.2.js', hasCore5);
+    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.2.js y el Escriba (ra-scribe-1.0 .js y .css)', hasCore5);
   }
   await ctx.setOffline(true);
   for (const [id, , tit] of fase5) {

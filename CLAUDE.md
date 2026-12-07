@@ -12,32 +12,32 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`) núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`) y núcleo del Escriba clínico (`core/ra-scribe-1.0.js` + `.css`, sin audio, texto limpio con `prepareForAi`; piloto en MG v1.6.13; `docs/PROPUESTA-ESCRIBA.md`). 21 módulos activos.
+- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`) núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`) y núcleo del Escriba clínico (`core/ra-scribe-1.0.js` + `.css`, sin audio, texto limpio con `prepareForAi`; desplegado en las 15 apps clínicas — piloto MG v1.6.13 y fase E3 completa en las 14 especialidades; `docs/PROPUESTA-ESCRIBA.md`). 21 módulos activos.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
 | mg | MG Assist | v1.6.13 | 114 | A (`APP_META`, `K()` / `KA()`) |
-| gyo | GyO Assist | v1.16 | 68 | A |
-| mi | MI Assist | v1.16 | 69 | A |
-| pedi | Pedi Assist | v1.18 | 69 | A |
-| cx | Cx Assist | v1.15 | 61 | A |
-| psiq | Psiq Assist | v1.12 | 56 | B (`STORAGE_KEYS`, `LS`) |
-| urg | Urg Assist | v1.11 | 63 | C (`KEYS`, ES5) |
-| geri | Geri Assist | v1.14 | 61 | D (`KEYS`, `GERI.*`) |
-| orl | ORL Assist | v1.10 | 76 | A (derivada de MG) |
-| oftalmo | Oftalmo Assist | v1.10 | 74 | A (derivada de MG) |
-| radio | Radio Assist | v1.7 | 57 | A (derivada de MG) |
-| derma | Derma Assist | v1.3 | 79 | A (derivada de ORL) |
-| uci | UCI Assist | v1.3 | 78 | A (derivada de ORL, sin receta) |
+| gyo | GyO Assist | v1.17 | 72 | A |
+| mi | MI Assist | v1.17 | 73 | A |
+| pedi | Pedi Assist | v1.19 | 73 | A |
+| cx | Cx Assist | v1.16 | 65 | A |
+| psiq | Psiq Assist | v1.13 | 60 | B (`STORAGE_KEYS`, `LS`, candado suicida) |
+| urg | Urg Assist | v1.12 | 67 | C (`KEYS`, ES5) |
+| geri | Geri Assist | v1.15 | 65 | D (`KEYS`, `GERI.*`) |
+| orl | ORL Assist | v1.11 | 80 | A (derivada de MG) |
+| oftalmo | Oftalmo Assist | v1.11 | 78 | A (derivada de MG) |
+| radio | Radio Assist | v1.8 | 61 | A (derivada de MG) |
+| derma | Derma Assist | v1.4 | 83 | A (derivada de ORL) |
+| uci | UCI Assist | v1.4 | 82 | A (derivada de ORL, sin receta) |
 | receta | Recetario | v1.26 | 119 | Propia offline (`ra_v1_receta_*` cifrada, Expediente clínico Fase 1–3: vista por paciente, línea de tiempo, gráficas SVG de vitales TA/IMC/glucosa, notas SOAP NOM-004 con adenda, Historia clínica completa 13 secciones `RAHC 1.0` en `ra_v1_receta_hc`, Consentimiento informado NOM-004 §10.1 en `ra_v1_receta_consent` y Resumen clínico PDF; 65 plantillas en 11 especialidades vía `plantillas.js` + «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda, CIE-10 OMS y recepción desde especialidades por `sessionStorage["ra_v1_receta_inbox"]`, RACore 1.1, RACIE10 1.0, RAHC 1.0, jsPDF; sin IA) |
-| anest | Anest Assist | v1.15 | 72 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| anest | Anest Assist | v1.16 | 76 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.1 | 18 | F (propia, diseño morado; calendario mensual, Rol de guardias `ra_v1_rol`, `.ics`, recordatorios y enlace a apps vía `core/ra-ritmo-1.0.js`; no clínica) |
 | study | Resident Study | v0.9 | 59 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
 | enarm | ENARM Assist | v1.5 | 64 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.0.js`; banco en borrador; sin IA) |
 | usmle | USMLE Assist | v1.4 | 73 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; selector Step 1 Pass/Fail [14 bloques × 30 min, 280 q] y Step 2 CK [16 bloques × 30 min], bolsa de descanso, 4–9 opciones, pestaña Plan de estudio 14 d + Ritmo, 73 casos / 80 preguntas + 50 perlas SM-2 en borrador; sin IA) |
 | mir | MIR Assist | v1.1 | 71 | Deriva de ENARM v1.4 (`MIR_CFG`, `ra_v1_mir_*`; convocatoria 2026: 210 preguntas [200 + 10 de reserva], 4 opciones, 270 min, +3/−1 con netas, «Dejar en blanco» y «¿Te convino arriesgar?»; Plan de estudio 14 d + Ritmo; esquema `mir-schema-1.0.js` + validador `scripts/validate-mir.mjs`; 30 casos / 31 preguntas + 24 perlas en español de España, en borrador; sin IA) |
-| tyo | TyO Assist | v70 | 88 | TyO (se desarrolla en `edgargm331/tyoassist`; aquí solo se copia) |
+| tyo | TyO Assist | v71 | 92 | TyO (`apps/tyo/`, puente v31) |
 
 **Fuera de este repo:**
 - **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v33 está desplegado en Cloudflare (el médico lo confirmó el 3 dic 2026). **v34 en `main` de `tyoassist-v29` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare.** **v35 en `main` de `tyoassist-v29` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar.** Traspaso de la última sesión: `docs/TRASPASO.md`.

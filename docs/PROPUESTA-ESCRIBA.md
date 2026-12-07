@@ -78,7 +78,7 @@ El médico dicta o pega lo que vio (consulta, pase de visita, procedimiento); la
 | E0 | El médico decide los 3 puntos de abajo | `DECISIONES-MEDICO.md` | — |
 | E1 | Núcleo `core/ra-scribe-1.0.js`: hoja modal, limpieza con `prepareForAi`, armado del pedido, validador del JSON, vista campo por campo, autodiagnóstico propio | `core/` | JSON inválido no llena nada; texto con nombre/CURP/teléfono no sale; campo con texto previo pide confirmación |
 | E2 | Piloto en **MG** (plantilla A, notas y entrega de guardia ya hechas): adaptador `mg` y botón | `apps/mg` | autodiagnóstico 100 % oscuro/claro, e2e, 390 px |
-| E3 | Una app por versión con su adaptador (orden sugerido: MI, Cx, Urg, Pedi, GyO, TyO, Anest, Geri, Psiq, ORL, Oftalmo, Radio, Derma, UCI) | `apps/<id>` | prueba del adaptador por app |
+| E3 | Una app por versión con su adaptador (MI v1.17, Cx v1.16, Pedi v1.19, GyO v1.17, ORL v1.11, Oftalmo v1.11, Derma v1.4, UCI v1.4, Radio v1.8, Urg v1.12 ES5, Geri v1.15, Psiq v1.13 con candado suicida, Anest v1.16, TyO v71 contrato v31) — **COMPLETADA** | `apps/<id>` | 4 pruebas determinísticas por app + `e2e_ra.cjs` |
 | E4 | Solo si el médico lo pide: endpoint propio en el puente | `tyoassist-v29`, fuera de este repo | sin cambiar el comportamiento de TyO (v31) |
 
 ## Decisiones para el médico (con valor por defecto)
