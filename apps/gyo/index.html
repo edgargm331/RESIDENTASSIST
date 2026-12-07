@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       GyO Assist v1.15 · Tema "Base44" (Núcleo Resident Assist)
+       GyO Assist v1.16 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -613,7 +613,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Tococirugía y GyO</span>
-        <h1>GyO Assist <span class="spec-pill">GyO · v1.15</span></h1>
+        <h1>GyO Assist <span class="spec-pill">GyO · v1.16</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha obstétrica / ginecológica"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1013,6 +1013,9 @@
                 <label class="field">PAS (mmHg)<input type="number" id="hpp-pas" value="115" /></label>
                 <label class="field">Sangrado (mL)<input type="number" id="hpp-ml" step="50" value="300" /></label>
               </div>
+              <div class="checks">
+                <label class="check-pill"><input type="checkbox" id="hpp-inest" /> Signos de inestabilidad hemodinámica (hipovolemia)</label>
+              </div>
               <div class="mini-label">Regla de las 4 T (Etiología)</div>
               <div class="checks">
                 <label class="check-pill"><input type="checkbox" class="hpp-t" value="Tono (atonía uterina)" /> Tono (atonía 70 %)</label>
@@ -1023,14 +1026,14 @@
             </div>
             <div class="metric-row">
               <div class="metric-box"><div class="metric-label">Índice Choque Obs.</div><div class="metric-val" id="hpp-si">0.77</div><div class="metric-sub">Alerta &ge;0.9 · Crítico &ge;1.1</div></div>
-              <div class="metric-box"><div class="metric-label">Estadio HPP</div><div class="metric-val" id="hpp-est" style="font-size:21px">Normal</div><div class="metric-sub" id="hpp-vol">&lt;500 mL</div></div>
+              <div class="metric-box"><div class="metric-label">Estadio HPP</div><div class="metric-val" id="hpp-est" style="font-size:21px">Normal</div><div class="metric-sub" id="hpp-vol">HPP: &ge;500 mL, o &ge;300 mL con inestabilidad</div></div>
             </div>
             <div id="hpp-res" class="alert ok"></div>
             <div class="btn-duo">
               <button type="button" class="btn btn-primary btn-lg" id="btn-hpp-rx"><svg class="ic"><use href="#i-pill"/></svg>Uterotónicos + TXA</button>
               <button type="button" class="btn btn-secondary btn-lg" id="btn-hpp-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
             </div>
-            <div class="ref-text">Código Mater (Secretaría de Salud); WOMAN Trial (Lancet 2017: Ácido tranexámico 1 g IV en las primeras 3 h); Índice de Choque Obstétrico normal 0.7–0.9.</div>
+            <div class="ref-text">Código Mater (Secretaría de Salud); WOMAN Trial (Lancet 2017: Ácido tranexámico 1 g IV en las primeras 3 h); Índice de Choque Obstétrico normal 0.7–0.9. Definición de HPP (OMS/FIGO/ICM 2025): pérdida &ge;300 mL con signos de inestabilidad hemodinámica (hipovolemia), o &ge;500 mL, en las primeras 24 h.</div>
           </div>
         </div>
 
@@ -1504,7 +1507,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>GyO Assist v1.15</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
+        <strong>GyO Assist v1.16</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
         Herramienta de apoyo clínico obstétrico/ginecológico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1578,7 +1581,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.15</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.16</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1618,8 +1621,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (67 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (67)</button>
+        <h4>Autodiagnóstico determinístico (68 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (68)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1726,7 +1729,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → GyO ASSIST)
       ======================================================= */
-      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.15", prefix: "ra_v1_" };
+      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.16", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2140,18 +2143,18 @@
       }
 
       // 10. CÓDIGO MATER · HEMORRAGIA OBSTÉTRICA (HPP)
-      function computeHpp(fc, pas, ml) {
+      function computeHpp(fc, pas, ml, inest) {
         const si = pas > 0 ? fc / pas : 0;
         let cls = "ok", est = "Normal", badge = "IC " + si.toFixed(2);
         if (si >= 1.4 || ml >= 1500) { cls = "danger"; est = "Choque Grave"; badge = "MATER ROJO"; }
         else if (si >= 1.1 || ml >= 1000) { cls = "danger"; est = "HPP Grave"; badge = "CÓDIGO MATER"; }
-        else if (si >= 0.9 || ml >= 500) { cls = "warn"; est = "HPP / Alerta"; badge = "ALERTA HPP"; }
+        else if (si >= 0.9 || ml >= 500 || (inest === true && ml >= 300)) { cls = "warn"; est = "HPP / Alerta"; badge = "ALERTA HPP"; }
         return { si, cls, est, badge };
       }
       function calcHpp() {
-        const fc = parseFloat($("hpp-fc").value), pas = parseFloat($("hpp-pas").value), ml = parseFloat($("hpp-ml").value) || 0;
+        const fc = parseFloat($("hpp-fc").value), pas = parseFloat($("hpp-pas").value), ml = parseFloat($("hpp-ml").value) || 0, inest = $("hpp-inest").checked;
         if (!Number.isFinite(fc) || !Number.isFinite(pas) || pas <= 0) return;
-        const r = computeHpp(fc, pas, ml);
+        const r = computeHpp(fc, pas, ml, inest);
         const ts = Array.from(document.querySelectorAll(".hpp-t:checked")).map((e) => e.value);
         $("hpp-si").textContent = r.si.toFixed(2);
         $("hpp-est").textContent = r.est; $("hpp-vol").textContent = ml + " mL estimados";
@@ -2161,7 +2164,7 @@
         const rec = r.cls === "danger"
           ? "<strong>⛔ ACTIVAR CÓDIGO MATER:</strong> 2 vías 16G, masaje uterino bimanual, Oxitocina 20–40 UI diluidas en 1,000 mL de solución cristaloide en infusión IV; nunca en bolo IV rápido (hipotensión) (OMS 2012/2023, FIGO 2022) + Ergonovina 0.2 mg IM (si NO HTA) / Carbetocina / Misoprostol 800 mcg SL, <strong>Ácido Tranexámico 1 g IV en 10 min</strong> (&lt;3 h), protocolo transfusión masiva (vigilar Fibrinógeno &ge;200 mg/dL), balón de Bakri / suturas B-Lynch."
           : r.cls === "warn"
-          ? "<strong>ALERTA HPP (IC &ge;0.9 o &ge;500 mL):</strong> revisar 4T, uterotónicos de 1ª/2ª línea, valorar Ácido Tranexámico 1 g IV, cuantificar sangrado real y cruzar hemoderivados."
+          ? "<strong>ALERTA HPP (OMS/FIGO/ICM 2025: &ge;500 mL, o &ge;300 mL con inestabilidad hemodinámica, en 24 h; o IC &ge;0.9):</strong> revisar 4T, uterotónicos de 1ª/2ª línea, valorar Ácido Tranexámico 1 g IV, cuantificar sangrado real y cruzar hemoderivados."
           : "Hemodinámicamente estable; continuar vigilancia del tono uterino y sangrado transvaginal en puerperio inmediato.";
         $("hpp-res").className = "alert " + r.cls;
         $("hpp-res").innerHTML = "<strong>Índice de Choque Obstétrico: " + r.si.toFixed(2) + " · " + r.est + "</strong>" + (ts.length ? " (" + escapeHtml(ts.join(", ")) + ")" : "") + "<br>" + rec;
@@ -2329,6 +2332,7 @@
       ["pr-pas", "pr-pad", "pr-cr", "pr-diu", "pr-ecl"].forEach((id) => { $(id).addEventListener("input", calcPree); $(id).addEventListener("change", calcPree); });
       document.querySelectorAll(".pr-sev").forEach((e) => e.addEventListener("change", calcPree));
       ["hpp-fc", "hpp-pas", "hpp-ml"].forEach((id) => $(id).addEventListener("input", calcHpp));
+      $("hpp-inest").addEventListener("change", calcHpp);
       document.querySelectorAll(".hpp-t").forEach((e) => e.addEventListener("change", calcHpp));
       ["app-sdg", "app-dil", "app-contra"].forEach((id) => { $(id).addEventListener("input", calcApp); $(id).addEventListener("change", calcApp); });
       ["rpm-sdg", "rpm-hrs"].forEach((id) => $(id).addEventListener("input", calcRpm));
@@ -2459,7 +2463,7 @@
           return { title: "Preeclampsia / Sulfato de Magnesio", diag: "Preeclampsia / Trastorno hipertensivo del embarazo", guide: g, items: [it("nifedipino", 1, 12, 14, "mantenimiento si indicado; llevar bitácora de PA")], indic: "Medir presión arterial mañana y noche.\nAcudir a Urgencias Obstétricas de inmediato si: dolor de cabeza intenso, ver lucecitas (fosfenos), zumbido de oídos, dolor en la boca del estómago, hinchazón súbita o disminución de movimientos del bebé." };
         }
         if (proto === "hpp") {
-          const g = "PROTOCOLO: CÓDIGO MATER — HEMORRAGIA OBSTÉTRICA (HPP)\n1. Pedir ayuda, 2 accesos 16G, O₂ suplementario, masaje uterino bimanual, sonda Foley.\n2. Uterotónicos escalonados:\n   - Oxitocina 20–40 UI diluidas en 1,000 mL de solución cristaloide en infusión IV; nunca en bolo IV rápido (hipotensión) (OMS 2012/2023, FIGO 2022) (o Carbetocina 100 mcg IV dosis única).\n   - Ergonovina 0.2 mg IM (⛔ CONTRAINDICADA en HTA/preeclampsia).\n   - Misoprostol 800 mcg sublingual o intrarrectal.\n3. Antifibrinolítico (WOMAN Trial): Ácido Tranexámico 1 g IV en 10 min (antes de 3 h del parto; repetir 1 g si sangrado persiste >30 min).\n4. Transfusión masiva 1:1:1 si choque persistente; mantener Fibrinógeno ≥200 mg/dL.\n5. Control mecánico/Qx: Balón de Bakri, suturas compresivas (B-Lynch), ligadura arteriales o histerectomía obstétrica.";
+          const g = "PROTOCOLO: CÓDIGO MATER — HEMORRAGIA OBSTÉTRICA (HPP)\nDefinición y disparador (OMS/FIGO/ICM 2025): pérdida ≥300 mL con signos de inestabilidad hemodinámica (hipovolemia), o ≥500 mL, en las primeras 24 h.\n1. Pedir ayuda, 2 accesos 16G, O₂ suplementario, masaje uterino bimanual, sonda Foley.\n2. Uterotónicos escalonados:\n   - Oxitocina 20–40 UI diluidas en 1,000 mL de solución cristaloide en infusión IV; nunca en bolo IV rápido (hipotensión) (OMS 2012/2023, FIGO 2022) (o Carbetocina 100 mcg IV dosis única).\n   - Ergonovina 0.2 mg IM (⛔ CONTRAINDICADA en HTA/preeclampsia).\n   - Misoprostol 800 mcg sublingual o intrarrectal.\n3. Antifibrinolítico (WOMAN Trial): Ácido Tranexámico 1 g IV en 10 min (antes de 3 h del parto; repetir 1 g si sangrado persiste >30 min).\n4. Transfusión masiva 1:1:1 si choque persistente; mantener Fibrinógeno ≥200 mg/dL.\n5. Control mecánico/Qx: Balón de Bakri, suturas compresivas (B-Lynch), ligadura arteriales o histerectomía obstétrica.";
           return { title: "Código Mater · Hemorragia Obstétrica", diag: "Hemorragia obstétrica / Atonía uterina", guide: g, items: [], indic: "" };
         }
         if (proto === "app") {
@@ -3605,7 +3609,7 @@
       $("btn-receta-recetario").addEventListener("click", raSendToRecetario);
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 67 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 68 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3720,7 +3724,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 67 Pruebas Determinísticas Obstétricas / Ginecológicas
+      // 68 Pruebas Determinísticas Obstétricas / Ginecológicas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["v1.15 AINE: aviso desde la semana 20, bloqueo ⛔ desde la 30, sin aviso antes de la 20", () => { const w = (n) => validateReceta([{ key: "ibuprofeno", cant: 1, freq: 8, dias: 3 }], { estado: "emb", sdg: n }); return w(24).some((x) => x.includes("desde la semana 20")) && !w(24).some((x) => x.startsWith("⛔")) && w(32).some((x) => x.startsWith("⛔") && x.includes("3ER TRIMESTRE") && x.includes("semana 30")) && !w(16).some((x) => x.includes("semana 20")); }],
@@ -3762,6 +3766,7 @@
           ["HPP alerta IC >= 0.9", () => computeHpp(105, 110, 400).cls === "warn"],
           ["HPP Código Mater IC >= 1.1", () => computeHpp(120, 100, 800).cls === "danger"],
           ["HPP Código Mater por sangrado >= 1000 mL", () => computeHpp(90, 115, 1100).cls === "danger"],
+          ["v1.16 HPP OMS/FIGO/ICM 2025: 400 mL con inestabilidad = HPP; 400 mL estable = no; 600 mL = HPP; la guía cita la definición", () => computeHpp(82, 115, 400, true).cls === "warn" && computeHpp(82, 115, 400, false).cls === "ok" && computeHpp(82, 115, 400).cls === "ok" && computeHpp(82, 115, 600, false).cls === "warn" && computeHpp(82, 115, 299, true).cls === "ok" && buildProtocolData("hpp", { estado: "no" }).guide.includes("≥300 mL con signos de inestabilidad")],
           ["APP 30 SDG indica esteroides + MgSO4 + permite indometacina", () => { const p = computeAppPlan(30, false); return p.esteroides.includes("INDICADOS") && p.neuro.includes("INDICADA") && p.toco.includes("Indometacina"); }],
           ["APP 33 SDG prohíbe indometacina", () => computeAppPlan(33, false).toco.includes("EVITAR Indometacina")],
           ["APP con contraindicación bloquea tocolisis", () => computeAppPlan(29, true).toco.includes("CONTRAINDICADA")],
