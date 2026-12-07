@@ -12,12 +12,14 @@ DS_CSS = """    @media (min-width: 1080px) {
 """
 
 
-def aplicar(app, cfg, vo, vn, po, pn, nombre):
+def aplicar(app, cfg, vo, vn, po, pn, nombre, ya_enlazado=False):
+    # ya_enlazado: la app ya trae ra-ds-1.0.css y su precaché (MIR v1.0); solo falta centrar la pantalla enfocada.
     P = os.path.join(ROOT, "apps", app, "index.html"); s = rd(P)
     # 1. Hoja compartida de escritorio y ajuste de la pantalla enfocada
     s = rep(s, "    body.ra-foco main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }\n",
             "    body.ra-foco main { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }\n" + DS_CSS)
-    s = rep(s, "</head>", '  <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />\n</head>')
+    if not ya_enlazado:
+        s = rep(s, "</head>", '  <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />\n</head>')
     # 2. Versión, caché y contador
     s = rep(s, 'id="ver-pill">v%s</span>' % vo, 'id="ver-pill">v%s</span>' % vn)
     s = rep(s, 'id="about-ver">v%s</span>' % vo, 'id="about-ver">v%s</span>' % vn)
@@ -38,7 +40,8 @@ def aplicar(app, cfg, vo, vn, po, pn, nombre):
     wr(P, s)
     W = os.path.join(ROOT, "apps", app, "sw.js"); w = rd(W)
     w = rep(w, 'const CACHE_NAME = "%s-v%s";' % (app, vo), 'const CACHE_NAME = "%s-v%s";' % (app, vn))
-    w = rep(w, '  "../../core/ra-ritmo-1.0.js",\n',
+    if not ya_enlazado:
+        w = rep(w, '  "../../core/ra-ritmo-1.0.js",\n',
             '  "../../core/ra-ritmo-1.0.js",\n  "../../core/ra-ds-1.0.css",\n  "../../fonts/crimson-pro.woff2",\n  "../../fonts/commissioner.woff2",\n')
     wr(W, w)
     print("ok", app, vn, pn)
