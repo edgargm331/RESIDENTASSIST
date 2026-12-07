@@ -85,6 +85,7 @@
 
 ## Pendientes de decisión (no aplicar hasta que haya fila arriba)
 
+- **De la revisión de las filas 63–72 (7 dic 2026):** TEP con sPESI 0 + VD + troponina (hoy intermedio-bajo; ¿intermedio-alto?); gluconato de calcio 30 mL en 10 min (UKKA 2023, act. jul 2026) y si solo con cambios en ECG; D10 en hipoglucemia de labs de Pedi por edad; definición de HPP de OMS/FIGO/ICM 2025; cambios de GINA 2026 en prednisolona e ipratropio.
 - **Fase 0:** ¿v34 y v35 del puente en «Success» en Cloudflare?
 - **Nuevos de la revisión de la Fase 1:**
   - Rosuvastatina con TFG < 30: citar FDA o bloquear según la ficha UE.
