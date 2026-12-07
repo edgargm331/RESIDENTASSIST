@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.26 · Expediente clínico completo, Gráficas vitales, Consentimiento NOM-004 y Recetario · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.27 · Expediente clínico completo, Gráficas vitales, Consentimiento NOM-004 y Recetario · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -531,6 +531,10 @@
     }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
     .exp-ev.is-consent { border-left-color: var(--gold-2); }
+    .exp-ev.is-resultado { border-left-color: var(--ok-ink); }
+    .lab-row-in { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,0.8fr) minmax(0,0.7fr) minmax(0,0.9fr); gap: 6px; align-items: end; }
+    .lab-item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--inset); font-size: 12.5px; }
+    @media (max-width: 520px) { .lab-row-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .vitals-box {
       background: var(--inset); border: 1px solid var(--line); border-radius: 12px;
       padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
@@ -569,7 +573,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.26</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.27</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1053,8 +1057,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (119 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (119)</button>
+          <h3>Autodiagnóstico determinístico (124 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (124)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1356,6 +1360,7 @@
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-hc">Historia clínica</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-rx"><svg class="ic"><use href="#i-rx"/></svg> Receta</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-est">Estudios</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-res">+ Resultado</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-ref">Referencia</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-consent">Consentimiento</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-cita"><svg class="ic"><use href="#i-cal"/></svg> Cita</button>
@@ -1383,6 +1388,7 @@
         <button type="button" class="pill" data-efilt="nota">Notas</button>
         <button type="button" class="pill" data-efilt="receta">Recetas</button>
         <button type="button" class="pill" data-efilt="estudio">Estudios</button>
+        <button type="button" class="pill" data-efilt="resultado">Resultados</button>
         <button type="button" class="pill" data-efilt="referencia">Referencias</button>
         <button type="button" class="pill" data-efilt="consent">Consent.</button>
         <button type="button" class="pill" data-efilt="cita">Citas</button>
@@ -1700,6 +1706,54 @@
     </div>
   </div>
 
+  <!-- MODAL v1.27: RESULTADO DE LABORATORIO / IMAGENOLOGÍA (EXPEDIENTE FASE 4) -->
+  <div class="modal-backdrop" id="modal-resultado">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="res-title">
+      <div class="modal-head">
+        <h3 id="res-title">Registrar resultado de estudio</h3>
+        <div style="display:flex;align-items:center;gap:8px"><span class="badge gold tabular" id="res-folio-badge">LAB-000001</span><button type="button" class="icon-round" id="btn-res-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      </div>
+      <div class="grid-3">
+        <div><label class="mini-label" for="res-px">Paciente *</label><select id="res-px"></select></div>
+        <div>
+          <label class="mini-label" for="res-cat">Categoría</label>
+          <select id="res-cat">
+            <option value="laboratorio">Laboratorio</option>
+            <option value="imagen">Imagenología</option>
+            <option value="gabinete">Gabinete / Otro</option>
+          </select>
+        </div>
+        <div><label class="mini-label" for="res-fecha">Fecha de toma</label><input type="date" id="res-fecha" /></div>
+      </div>
+      <div><label class="mini-label" for="res-estudio">Nombre del estudio *</label><input type="text" id="res-estudio" placeholder="Ej. Biometría hemática, QS-6, Tele de tórax..." /></div>
+      <div class="grid-2" style="align-items:end">
+        <div><label class="mini-label" for="res-diag">Diagnóstico / Indicación (busca CIE-10)</label><input type="text" id="res-diag" placeholder="Diagnóstico o motivo" /></div>
+        <div><label class="mini-label" for="res-cie10">CIE-10 (opcional)</label><input type="text" id="res-cie10" placeholder="Ej. E11.9" /></div>
+      </div>
+      <div style="border-top:1px solid var(--line);padding-top:10px">
+        <span class="mini-label">Parámetros o mediciones</span>
+        <div class="lab-row-in">
+          <div><label class="mini-label" for="res-param">Parámetro</label><input type="text" id="res-param" placeholder="Ej. HbA1c" /></div>
+          <div><label class="mini-label" for="res-valor">Resultado</label><input type="text" id="res-valor" placeholder="Ej. 7.8" /></div>
+          <div><label class="mini-label" for="res-unidad">Unidad</label><input type="text" id="res-unidad" placeholder="%" /></div>
+          <div><label class="mini-label" for="res-ref">Referencia</label><input type="text" id="res-ref" placeholder="< 5.7 %" /></div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;align-items:center">
+          <label class="check-pill" style="margin:0"><input type="checkbox" id="res-bandera" /> Fuera de rango</label>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-res-add-row"><svg class="ic"><use href="#i-plus"/></svg> Agregar parámetro</button>
+        </div>
+        <div id="res-rows-list" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div>
+      </div>
+      <div><label class="mini-label" for="res-interp">Interpretación clínica / Hallazgos</label><textarea id="res-interp" placeholder="Síntesis de hallazgos relevantes o reporte radiológico..."></textarea></div>
+      <div><label class="mini-label" for="res-obs">Observaciones / Seguimiento</label><textarea id="res-obs" placeholder="Repetición de estudio, correlación clínica..."></textarea></div>
+      <div class="alert warn">Se guarda cifrado en este dispositivo (<code>ra_v1_receta_resultados</code>) y genera PDF anexable al expediente.</div>
+      <div class="btn-duo">
+        <button type="button" class="btn btn-primary" id="btn-res-emit"><svg class="ic"><use href="#i-pdf"/></svg> Guardar cifrado y PDF</button>
+        <button type="button" class="btn btn-secondary" id="btn-res-cancel">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="print-sheet" id="print-sheet"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1713,7 +1767,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.26";
+      const VERSION = "1.27";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -1730,6 +1784,7 @@
 
       /* v1.5 · Recetar desde las especialidades: el borrador vive solo en sessionStorage (nunca localStorage ni respaldos). */
       const INBOX_KEY = "ra_v1_receta_inbox";
+      const NOTA_INBOX_KEY = "ra_v1_receta_nota_inbox";
       const INBOX_TTL_MS = 10 * 60 * 1000;
       const INBOX_MAX_BYTES = 32 * 1024;
       const BORR_APPS = { mg: "MG Assist", cx: "Cx Assist", gyo: "GyO Assist", mi: "MI Assist", pedi: "Pedi Assist", orl: "ORL Assist", oftalmo: "Oftalmo Assist", radio: "Radio Assist", psiq: "Psiq Assist", urg: "Urg Assist", geri: "Geri Assist", anest: "Anest Assist", derma: "Derma Assist" };
@@ -1918,9 +1973,11 @@
       let stateNotas = { nextFolio: 1, items: [] }; // v1.24 · ra_v1_receta_notas (cifrada)
       let stateHc = { nextFolio: 1, items: {} }; // v1.25 · ra_v1_receta_hc (cifrada, NOM-004)
       let stateConsent = { nextFolio: 1, items: [] }; // v1.26 · ra_v1_receta_consent (cifrada)
+      let stateResultados = { nextFolio: 1, items: [] }; // v1.27 · ra_v1_receta_resultados (cifrada)
       let stateAgenda = { items: [] }; // v1.4 · ra_v1_receta_agenda (cifrada)
       let statePlantillas = { items: [] }; // v1.6 · ra_v1_receta_plantillas (cifrada): plantillas propias del médico
       let estDraft = [];
+      let resDraftRows = [];
       let histKind = "recetas";
       let expPxId = null, expFilter = "todo", expChartMetric = "ta", adendaFolio = null;
       let stateFirma = null; // dataUrl <= 40 KB solo en RAM mientras está desbloqueada
@@ -1933,6 +1990,7 @@
       let rxEditIdx = null; // v1.5 · posición del medicamento que se completa
       let pendingRxPre = null; // v1.5 · precarga del medicamento que se completa
       let importHashPending = false;
+      let notaHashPending = false;
       let pendingRxEdit = null;
       let lastActivityTs = Date.now();
       let bgHiddenTs = null;
@@ -1956,7 +2014,7 @@
       }
 
       function vaultKeyList() {
-        return [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs"), RK("estudios"), RK("referencias"), RK("agenda"), RK("plantillas"), RK("notas"), RK("hc"), RK("consent")];
+        return [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs"), RK("estudios"), RK("referencias"), RK("agenda"), RK("plantillas"), RK("notas"), RK("hc"), RK("consent"), RK("resultados")];
       }
 
       function aadFor(section, vId) {
@@ -2369,6 +2427,7 @@
         const notas = await decryptSection("notas", localStorage.getItem(RK("notas")), dek, meta.vaultId, { nextFolio: 1, items: [] });
         const hcRaw = await decryptSection("hc", localStorage.getItem(RK("hc")), dek, meta.vaultId, { nextFolio: 1, items: {} });
         const consentRaw = await decryptSection("consent", localStorage.getItem(RK("consent")), dek, meta.vaultId, { nextFolio: 1, items: [] });
+        const resRaw = await decryptSection("resultados", localStorage.getItem(RK("resultados")), dek, meta.vaultId, { nextFolio: 1, items: [] });
         vaultDek = dek;
         vaultId = meta.vaultId;
         statePacientes = Array.isArray(px) ? px : [];
@@ -2380,6 +2439,7 @@
         stateNotas = normalizeDocState(notas);
         stateHc = normalizeHcState(hcRaw);
         stateConsent = normalizeDocState(consentRaw);
+        stateResultados = normalizeDocState(resRaw);
         stateFirma = typeof sig === "string" ? sig : null;
         stateImgs = {
           logo: imgs && typeof imgs.logo === "string" ? imgs.logo : null,
@@ -2424,15 +2484,16 @@
         stateRefs = { nextFolio: 1, items: [] };
         stateAgenda = { items: [] };
         statePlantillas = { items: [] }; tplSel = null;
-        stateNotas = { nextFolio: 1, items: [] }; stateHc = { nextFolio: 1, items: {} }; stateConsent = { nextFolio: 1, items: [] }; expPxId = null; expFilter = "todo"; expChartMetric = "ta"; adendaFolio = null;
+        stateNotas = { nextFolio: 1, items: [] }; stateHc = { nextFolio: 1, items: {} }; stateConsent = { nextFolio: 1, items: [] }; stateResultados = { nextFolio: 1, items: [] }; expPxId = null; expFilter = "todo"; expChartMetric = "ta"; adendaFolio = null;
         agSel = null; ctEditId = null;
         estDraft = [];
-        ["modal-estudios", "modal-referencia", "modal-agenda", "modal-cita-acc", "modal-cita", "modal-expediente", "modal-nota", "modal-nota-adenda", "modal-hc", "modal-consent"].forEach((id) => { const m = $(id); if (m) m.classList.remove("open"); });
+        ["modal-estudios", "modal-referencia", "modal-agenda", "modal-cita-acc", "modal-cita", "modal-expediente", "modal-nota", "modal-nota-adenda", "modal-hc", "modal-consent", "modal-resultado"].forEach((id) => { const m = $(id); if (m) m.classList.remove("open"); });
         stateFirma = null;
         stateImgs = { logo: null, sello: null, marca: null };
         activePxId = null;
         rxDraftItems = [];
         clearInbox();
+        clearNotaInbox();
         rxImportCtx = null; volverCtx = null; impBorrador = null; rxEditIdx = null; pendingRxPre = null;
         ["modal-importar", "modal-free-med", "modal-tpl", "modal-tpl-save"].forEach((id) => { const m = $(id); if (m) m.classList.remove("open"); });
         if (reason) $("vault-lock-reason").textContent = reason;
@@ -3071,10 +3132,10 @@
       }
 
       async function saveAndEmitDoc(section, rec) {
-        const cur = section === "estudios" ? stateEstudios : (section === "notas" ? stateNotas : (section === "consent" ? stateConsent : stateRefs));
+        const cur = section === "estudios" ? stateEstudios : (section === "notas" ? stateNotas : (section === "consent" ? stateConsent : (section === "resultados" ? stateResultados : stateRefs)));
         const next = nextDocState(cur, rec);
         await persistSection(section, next); // si hay QuotaExceededError lanza y no se cambia nada
-        if (section === "estudios") stateEstudios = next; else if (section === "notas") stateNotas = next; else if (section === "consent") stateConsent = next; else stateRefs = next;
+        if (section === "estudios") stateEstudios = next; else if (section === "notas") stateNotas = next; else if (section === "consent") stateConsent = next; else if (section === "resultados") stateResultados = next; else stateRefs = next;
       }
 
       /* PDF v1.3: mismo membrete, logo, marca de agua, sello y firma estampada que la receta (jsPDF local). */
@@ -3786,6 +3847,148 @@
         return { html: svgHtml, count: pts.length, meta: `${title}: último ${ultTxt} · ${pts.length} registro(s)` };
       }
 
+      /* --------------------------------------------------- v1.27 · Fase 4: Resultados cifrados (LAB-000001) e Inbox de notas */
+      const RES_CATEGORIAS = { laboratorio: "Laboratorio", imagen: "Imagenología", gabinete: "Gabinete / Otro" };
+
+      function formatFolioLab(n) {
+        return "LAB-" + String(Math.max(1, Number(n) || 1)).padStart(6, "0");
+      }
+
+      function validateResultado(input, medico) {
+        const missing = [];
+        const m = medico || {}, i = input || {};
+        if (!m.nombre) missing.push("Nombre del médico (Perfil)");
+        if (!m.cedula) missing.push("Cédula profesional (Perfil)");
+        if (!i.pacienteNombre) missing.push("Paciente");
+        if (!i.estudio) missing.push("Nombre del estudio");
+        if ((!Array.isArray(i.valores) || !i.valores.length) && !i.interpretacion) {
+          missing.push("Al menos un parámetro o interpretación");
+        }
+        return missing;
+      }
+
+      function buildResultadoRecord(opts) {
+        const o = opts || {};
+        const fn = Math.max(1, Number(o.folioNum) || 1);
+        const now = o.now instanceof Date ? o.now : new Date();
+        const nowIso = now.toISOString();
+        const hora = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        const cat = Object.prototype.hasOwnProperty.call(RES_CATEGORIAS, o.categoria) ? o.categoria : "laboratorio";
+        const vals = Array.isArray(o.valores) ? o.valores.slice(0, 40).map((x) => ({
+          parametro: String((x && x.parametro) || "").trim().slice(0, 80),
+          valor: String((x && x.valor) || "").trim().slice(0, 60),
+          unidad: String((x && x.unidad) || "").trim().slice(0, 30),
+          ref: String((x && x.ref) || "").trim().slice(0, 60),
+          bandera: !!(x && x.bandera)
+        })).filter((x) => x.parametro && x.valor) : [];
+        const hayAlterado = !!o.hayAlterado || vals.some((x) => x.bandera);
+        return {
+          formato: "ra-resultado",
+          version: "1.0.0",
+          folio: formatFolioLab(fn),
+          fecha: nowIso.slice(0, 10),
+          hora,
+          creada: nowIso,
+          estado: "emitida",
+          categoria: cat,
+          fechaToma: /^\d{4}-\d{2}-\d{2}$/.test(String(o.fechaToma || "")) ? o.fechaToma : nowIso.slice(0, 10),
+          estudio: String(o.estudio || "").trim().slice(0, 140),
+          diagnostico: String(o.diagnostico || "").trim().slice(0, 200),
+          cie10: String(o.cie10 || "").trim().slice(0, 20),
+          medico: Object.assign({}, o.medico || {}),
+          paciente: docPacienteCopy(o.px),
+          valores: vals,
+          hayAlterado,
+          interpretacion: String(o.interpretacion || "").trim().slice(0, 2000),
+          observaciones: String(o.observaciones || "").trim().slice(0, 600)
+        };
+      }
+
+      function buildResultadoPdfDoc(rec, sigDataUrl, membreteId, imgs) {
+        const ctx = pdfDocBegin(rec, "REPORTE DE RESULTADOS DE ESTUDIO", membreteId, imgs);
+        pdfPatientBlock(ctx);
+        const catLbl = RES_CATEGORIAS[rec.categoria] || "Estudio";
+        pdfField(ctx, "Estudio realizado", `${rec.estudio} (${catLbl}) · Toma: ${rec.fechaToma || rec.fecha}`);
+        if (rec.diagnostico) pdfField(ctx, "Diagnóstico / Indicación", rec.diagnostico + (rec.cie10 ? " (" + rec.cie10 + ")" : ""));
+        if (Array.isArray(rec.valores) && rec.valores.length) {
+          const lines = rec.valores.map((x) =>
+            (x.bandera ? "[ALTERADO] " : "") + x.parametro + ": " + x.valor +
+            (x.unidad ? " " + x.unidad : "") + (x.ref ? " (Ref.: " + x.ref + ")" : "")
+          ).join("\n");
+          pdfField(ctx, "Parámetros registrados", lines);
+        }
+        if (rec.interpretacion) pdfField(ctx, "Interpretación clínica / Hallazgos", rec.interpretacion);
+        if (rec.observaciones) pdfField(ctx, "Observaciones", rec.observaciones);
+        return pdfDocFinish(ctx, sigDataUrl, "NOM-004-SSA3-2012 · Registro de resultados diagnósticos");
+      }
+
+      function validateNotaBorrador(input, nowMs) {
+        const now = Number.isFinite(nowMs) ? nowMs : Date.now();
+        const fail = (motivo, extra) => Object.assign({ ok: false, motivo }, extra || {});
+        try {
+          let obj = input;
+          if (typeof input === "string") {
+            if (input.length > INBOX_MAX_BYTES) return fail("El borrador pesa más de 32 KB.");
+            obj = JSON.parse(input);
+          } else if (obj && typeof obj === "object" && JSON.stringify(obj).length > INBOX_MAX_BYTES) {
+            return fail("El borrador pesa más de 32 KB.");
+          }
+          if (!obj || typeof obj !== "object" || Array.isArray(obj)) return fail("Formato no reconocido.");
+          if (obj.formato !== "ra-nota-borrador") return fail("Formato de nota no reconocido.");
+          if (typeof obj.version !== "string" || !/^1\.\d{1,3}\.\d{1,3}$/.test(obj.version)) return fail("Versión no compatible.");
+          if (typeof obj.id !== "string" || !/^nb_[A-Za-z0-9]{4,32}$/.test(obj.id)) return fail("Identificador de nota no válido.");
+          const creado = Date.parse(obj.creado), expira = Date.parse(obj.expira);
+          if (!Number.isFinite(creado) || !Number.isFinite(expira)) return fail("Fechas de la nota no válidas.");
+          if (expira <= now) return fail("La nota pendiente caducó (dura 10 minutos).", { caducado: true });
+          if (expira - now > INBOX_TTL_MS + 60000) return fail("Vigencia no válida.");
+          const txt = (s, max) => (typeof s === "string" ? s.replace(/[\u0000-\u001F\u007F-\u009F]/g, " ").trim().slice(0, max) : "");
+          const txtML = (s, max) => (typeof s === "string" ? s.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000B-\u001F\u007F-\u009F]/g, " ").trim().slice(0, max) : "");
+          const num = (v, max) => (typeof v === "number" && Number.isFinite(v) && v > 0 && v <= max ? v : null);
+          const og = obj.origen && typeof obj.origen === "object" ? obj.origen : {};
+          if (typeof og.app !== "string" || !Object.prototype.hasOwnProperty.call(BORR_APPS, og.app)) return fail("App de origen no reconocida.");
+          const P = obj.paciente && typeof obj.paciente === "object" ? obj.paciente : {};
+          const N = obj.nota && typeof obj.nota === "object" ? obj.nota : {};
+          const sg = N.signos && typeof N.signos === "object" ? N.signos : {};
+          const nota = {
+            tipo: ["Consulta externa", "Evolución", "Urgencias", "Procedimiento"].includes(N.tipo) ? N.tipo : "Consulta externa",
+            motivo: txt(N.motivo, 300),
+            subjetivo: txtML(N.subjetivo, 3000),
+            exploracion: txtML(N.exploracion, 2500),
+            diagnostico: txt(N.diagnostico, 300),
+            cie10: txt(N.cie10, 20),
+            plan: txtML(N.plan, 3000),
+            pronostico: txt(N.pronostico, 300),
+            signos: {
+              ta: txt(sg.ta, 20), fc: txt(sg.fc, 20), fr: txt(sg.fr, 20),
+              temp: txt(sg.temp, 20), sat: txt(sg.sat, 20), glu: txt(sg.glu, 20),
+              peso: txt(sg.peso, 20), talla: txt(sg.talla, 20)
+            }
+          };
+          if (!nota.diagnostico && !nota.subjetivo && !nota.plan) return fail("La nota viene vacía.");
+          return {
+            ok: true,
+            b: {
+              formato: "ra-nota-borrador",
+              version: obj.version,
+              id: obj.id,
+              creado: new Date(creado).toISOString(),
+              expira: new Date(expira).toISOString(),
+              origen: { app: og.app, nombre: txt(og.nombre, 80), version: txt(og.version, 20) },
+              paciente: {
+                nombre: txt(P.nombre, 120),
+                edad: num(P.edad, 120),
+                sexo: P.sexo === "F" || P.sexo === "M" ? P.sexo : "",
+                pesoKg: num(P.pesoKg, 500),
+                tallaCm: num(P.tallaCm, 300)
+              },
+              nota
+            }
+          };
+        } catch (e) {
+          return fail(e && e.message ? e.message : "Borrador de nota no válido.");
+        }
+      }
+
       function buildResumenClinicoPdfDoc(px, data, sigDataUrl, membreteId, imgs) {
         if (!px) throw new Error("Paciente requerido.");
         const d = data || {
@@ -3794,7 +3997,8 @@
           recetas: stateRecetas.items,
           estudios: stateEstudios.items,
           refs: stateRefs.items,
-          consents: stateConsent.items
+          consents: stateConsent.items,
+          resultados: stateResultados.items
         };
         const today = new Date().toISOString().slice(0, 10);
         const pseudoRec = { folio: "RES-" + today.replace(/-/g, ""), fecha: today, medico: readMedico(), paciente: docPacienteCopy(px) };
@@ -3849,6 +4053,11 @@
 
         const estPx = (d.estudios || []).filter((e) => e && e.paciente && e.paciente.id === px.id).length;
         const refPx = (d.refs || []).filter((r) => r && r.paciente && r.paciente.id === px.id).length;
+        const resPx = (d.resultados || []).filter((r) => r && r.paciente && r.paciente.id === px.id).slice(0, 5);
+        if (resPx.length) {
+          const lTxt = resPx.map((r) => `${r.folio} (${r.fechaToma || r.fecha}) · ${r.estudio}: ${r.valores && r.valores.length ? r.valores.map((x) => x.parametro + " " + x.valor + (x.unidad ? " " + x.unidad : "")).join(", ") : (r.interpretacion || "Registrado")}`).join("\n");
+          pdfField(ctx, "Resultados diagnósticos recientes", lTxt);
+        }
         const ciPx = (d.consents || []).filter((c) => c && c.paciente && c.paciente.id === px.id).length;
         if (estPx || refPx || ciPx) {
           pdfField(ctx, "Otros documentos archivados en expediente", `Solicitudes de estudios: ${estPx}  ·  Hojas de referencia: ${refPx}  ·  Consentimientos informados: ${ciPx}`);
@@ -3873,7 +4082,8 @@
         const d = src || {
           hc: stateHc.items, notas: stateNotas.items, recetas: stateRecetas.items,
           estudios: stateEstudios.items, refs: stateRefs.items, agenda: stateAgenda.items,
-          consents: stateConsent.items
+          consents: stateConsent.items,
+          resultados: stateResultados.items
         };
         const out = [];
         const hcDoc = d.hc && typeof d.hc === "object" ? d.hc[pxId] : null;
@@ -3939,6 +4149,16 @@
             folio: ci.folio, titulo: "Consentimiento · " + (ci.procedimiento ? ci.procedimiento.slice(0, 72) : "Acto médico"),
             resumen: [ci.diagnostico ? ci.diagnostico + (ci.cie10 ? " (" + ci.cie10 + ")" : "") : "", ci.representante ? "Autoriza: " + ci.representante : ""].filter(Boolean).join(" · "),
             estado: ci.estado || "emitida", raw: ci
+          });
+        });
+        (d.resultados || []).forEach((rs) => {
+          if (!rs || !rs.paciente || rs.paciente.id !== pxId) return;
+          const valsTxt = (rs.valores || []).slice(0, 3).map((x) => x.parametro + ": " + x.valor + (x.unidad ? " " + x.unidad : "")).join(" · ");
+          out.push({
+            tipoEv: "resultado", ts: evTsFrom(rs, rs.fecha, rs.hora), fecha: rs.fecha || "", hora: rs.hora || "",
+            folio: rs.folio, titulo: (RES_CATEGORIAS[rs.categoria] || "Estudio") + " · " + (rs.estudio || "Resultado"),
+            resumen: [valsTxt, rs.interpretacion].filter(Boolean).join(" — "),
+            estado: rs.hayAlterado ? "urgente" : (rs.estado || "emitida"), raw: rs
           });
         });
         (d.agenda || []).forEach((c) => {
@@ -5543,7 +5763,7 @@
           const stCls = ev.estado === "anulada" ? " is-anulada" : "";
           el.className = "exp-ev is-" + ev.tipoEv + stCls;
           const bCls = ev.estado === "anulada" ? "danger" : (ev.estado === "urgente" ? "warn" : (ev.tipoEv === "cita" ? "gold" : "ok"));
-          const bTxt = ev.estado === "anulada" ? "Anulada" : (ev.estado === "urgente" ? "Urgente" : (ev.tipoEv === "nota" && ev.adendas ? `Emitida · ${ev.adendas} adenda(s)` : ev.estado));
+          const bTxt = ev.estado === "anulada" ? "Anulada" : (ev.estado === "urgente" ? (ev.tipoEv === "resultado" ? "Con alteraciones" : "Urgente") : (ev.tipoEv === "nota" && ev.adendas ? `Emitida · ${ev.adendas} adenda(s)` : ev.estado));
           el.innerHTML =
             `<div class="sec-head"><strong>${esc(ev.folio)} · ${esc(ev.titulo)}</strong><span class="badge ${bCls}">${esc(bTxt)}</span></div>` +
             `<div class="muted">${esc(ev.fecha)}${ev.hora ? " " + esc(ev.hora) : ""}</div>` +
@@ -5600,6 +5820,12 @@
             const bPdf = document.createElement("button"); bPdf.type = "button"; bPdf.className = "btn btn-primary btn-sm"; bPdf.textContent = "PDF";
             bPdf.onclick = () => { try { buildReferenciaPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"); } catch (e) { showToast(e.message); } };
             act.appendChild(bPdf);
+          } else if (ev.tipoEv === "resultado") {
+            const bPdf = document.createElement("button"); bPdf.type = "button"; bPdf.className = "btn btn-primary btn-sm"; bPdf.textContent = "PDF";
+            bPdf.onclick = () => { try { buildResultadoPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"); } catch (e) { showToast(e.message); } };
+            const bDup = document.createElement("button"); bDup.type = "button"; bDup.className = "btn btn-secondary btn-sm"; bDup.textContent = "Nuevo similar";
+            bDup.onclick = () => openResultado(ev.raw, px.id);
+            act.appendChild(bPdf); act.appendChild(bDup);
           }
           if (!act.childElementCount) act.remove();
           host.appendChild(el);
@@ -6125,6 +6351,103 @@
       }
       $("btn-hc-save").addEventListener("click", () => handleSaveHc(true));
       $("btn-hc-save-only").addEventListener("click", () => handleSaveHc(false));
+
+      /* --------------------------------------------------- v1.27 · UI Resultados de laboratorio / imagen e Inbox de notas */
+      function renderResultadoRows() {
+        const box = $("res-rows-list");
+        if (!box) return;
+        if (!resDraftRows.length) {
+          box.innerHTML = '<p class="muted" style="margin:0;font-size:12px">Opcional: agrega parámetros numéricos (glucosa, HbA1c, creatinina...) o escribe solo el reporte en Interpretación.</p>';
+          return;
+        }
+        box.innerHTML = resDraftRows.map((r, i) =>
+          `<div class="lab-item-row"><span><strong>${esc(r.parametro)}:</strong> ${esc(r.valor)}${r.unidad ? " " + esc(r.unidad) : ""}${r.ref ? " (Ref. " + esc(r.ref) + ")" : ""}${r.bandera ? ' <span class="badge warn">Alterado</span>' : ""}</span>` +
+          `<button type="button" class="icon-round" data-res-del="${i}" aria-label="Quitar parámetro"><svg class="ic"><use href="#i-x"/></svg></button></div>`
+        ).join("");
+        box.querySelectorAll("[data-res-del]").forEach((b) => {
+          b.onclick = () => { resDraftRows.splice(Number(b.dataset.resDel), 1); renderResultadoRows(); };
+        });
+      }
+
+      function openResultado(dupRec, preferPxId) {
+        if (!docUiReady()) return;
+        const pid = dupRec && dupRec.paciente ? dupRec.paciente.id : (preferPxId || activePxId);
+        fillPxSelect($("res-px"), pid);
+        const today = new Date().toISOString().slice(0, 10);
+        $("res-cat").value = dupRec && dupRec.categoria ? dupRec.categoria : "laboratorio";
+        $("res-fecha").value = dupRec && dupRec.fechaToma ? dupRec.fechaToma : today;
+        $("res-estudio").value = dupRec ? dupRec.estudio || "" : "";
+        $("res-diag").value = dupRec ? dupRec.diagnostico || "" : "";
+        $("res-cie10").value = dupRec ? dupRec.cie10 || "" : "";
+        $("res-interp").value = dupRec ? dupRec.interpretacion || "" : "";
+        $("res-obs").value = dupRec ? dupRec.observaciones || "" : "";
+        resDraftRows = dupRec && Array.isArray(dupRec.valores) ? dupRec.valores.map((x) => Object.assign({}, x)) : [];
+        ["res-param", "res-valor", "res-unidad", "res-ref"].forEach((id) => { $(id).value = ""; });
+        $("res-bandera").checked = false;
+        renderResultadoRows();
+        $("res-folio-badge").textContent = formatFolioLab(stateResultados.nextFolio);
+        $("modal-resultado").classList.add("open");
+      }
+
+      if ($("btn-exp-res")) $("btn-exp-res").addEventListener("click", () => openResultado(null, expPxId));
+      $("btn-res-close").addEventListener("click", () => $("modal-resultado").classList.remove("open"));
+      $("btn-res-cancel").addEventListener("click", () => $("modal-resultado").classList.remove("open"));
+      $("btn-res-add-row").addEventListener("click", () => {
+        const param = $("res-param").value.trim(), val = $("res-valor").value.trim();
+        if (!param || !val) { showToast("Escribe parámetro y resultado."); return; }
+        resDraftRows.push({
+          parametro: param,
+          valor: val,
+          unidad: $("res-unidad").value.trim(),
+          ref: $("res-ref").value.trim(),
+          bandera: $("res-bandera").checked
+        });
+        ["res-param", "res-valor", "res-unidad", "res-ref"].forEach((id) => { $(id).value = ""; });
+        $("res-bandera").checked = false;
+        renderResultadoRows();
+        $("res-param").focus();
+      });
+
+      $("btn-res-emit").addEventListener("click", async () => {
+        if (!vaultDek) { showToast("Inicia sesión primero."); return; }
+        const px = statePacientes.find((p) => p.id === $("res-px").value);
+        const m = readMedico();
+        const pExtra = $("res-param").value.trim(), vExtra = $("res-valor").value.trim();
+        const vals = resDraftRows.slice();
+        if (pExtra && vExtra) vals.push({ parametro: pExtra, valor: vExtra, unidad: $("res-unidad").value.trim(), ref: $("res-ref").value.trim(), bandera: $("res-bandera").checked });
+        const interp = $("res-interp").value.trim();
+        const missing = validateResultado({
+          pacienteNombre: px ? (px.nombres + " " + px.apellidos).trim() : "",
+          estudio: $("res-estudio").value.trim(),
+          valores: vals,
+          interpretacion: interp
+        }, m);
+        if (missing.length) { showToast("Falta: " + missing.join(", ")); return; }
+        const rec = buildResultadoRecord({
+          folioNum: stateResultados.nextFolio,
+          px,
+          medico: m,
+          categoria: $("res-cat").value,
+          fechaToma: $("res-fecha").value,
+          estudio: $("res-estudio").value.trim(),
+          diagnostico: $("res-diag").value.trim(),
+          cie10: $("res-cie10").value.trim(),
+          valores: vals,
+          interpretacion: interp,
+          observaciones: $("res-obs").value.trim()
+        });
+        try {
+          const pdf = buildResultadoPdfDoc(rec, stateFirma, readMembrete(), stateImgs);
+          await saveAndEmitDoc("resultados", rec);
+          pdf.save(rec.folio + ".pdf");
+          activePxId = px.id;
+          $("modal-resultado").classList.remove("open");
+          renderAll();
+          showToast(`Resultado ${rec.folio} guardado cifrado.`);
+        } catch (e) {
+          showToast(e.message || "Error al guardar el resultado.");
+        }
+      });
 
       /* --------------------------------------------------- v1.26 · UI Consentimiento Informado y Resumen Clínico */
       function applyConsentTemplate(tplId) {
@@ -7027,6 +7350,40 @@
         }
       }
 
+      function clearNotaInbox() { try { sessionStorage.removeItem(NOTA_INBOX_KEY); } catch (_) {} }
+      function readNotaInbox() {
+        let raw = null;
+        try { raw = sessionStorage.getItem(NOTA_INBOX_KEY); } catch (_) { return { ok: false, vacio: true }; }
+        if (!raw) return { ok: false, vacio: true };
+        const v = validateNotaBorrador(raw, Date.now());
+        if (!v.ok) { clearNotaInbox(); return { ok: false, motivo: v.motivo, caducado: !!v.caducado }; }
+        return { ok: true, b: v.b };
+      }
+      function applyNotaBorrador(nb) {
+        if (!nb || !vaultDek) return false;
+        if (!statePacientes.length) { showToast("Crea primero al paciente en Pacientes para guardar su nota."); return false; }
+        const nom = String((nb.paciente && nb.paciente.nombre) || "").trim().toLowerCase();
+        const match = nom ? statePacientes.find((p) => (p.nombres + " " + p.apellidos).trim().toLowerCase() === nom) : null;
+        const pxId = match ? match.id : (activePxId && statePacientes.some((p) => p.id === activePxId) ? activePxId : statePacientes[0].id);
+        activePxId = pxId;
+        clearNotaInbox();
+        const n = nb.nota || {};
+        openNota({
+          paciente: { id: pxId },
+          tipo: n.tipo || "Consulta externa",
+          signos: n.signos || {},
+          motivo: n.motivo || "",
+          subjetivo: n.subjetivo || "",
+          exploracion: n.exploracion || "",
+          diagnostico: n.diagnostico || "",
+          cie10: n.cie10 || "",
+          plan: n.plan || "",
+          pronostico: n.pronostico || ""
+        }, pxId);
+        renderInboxUi();
+        showToast("Nota clínica importada desde " + (BORR_APPS[nb.origen.app] || "app origen") + ". Revisa y emite.");
+        return true;
+      }
       function clearInbox() { try { sessionStorage.removeItem(INBOX_KEY); } catch (_) {} }
       function readInbox() {
         let raw = null;
@@ -7338,6 +7695,23 @@
           setTab("pacientes");
           showToast("Revisa los datos y toca Guardar para actualizar al paciente.");
         };
+        const rdn = readNotaInbox();
+        if (!rdn.ok && notaHashPending) {
+          notaHashPending = false;
+          showToast(rdn.vacio ? "No hay nota pendiente (pudo caducar a los 10 min)." : "La nota pendiente no es válida y se borró: " + rdn.motivo);
+        }
+        if (rdn.ok && !unlocked && !$("inbox-aviso-unlock").innerHTML) {
+          $("inbox-aviso-unlock").innerHTML = `<div class="alert warn"><strong>Hay una nota clínica de ${esc(BORR_APPS[rdn.b.origen.app])} esperando.</strong> Inicia sesión para revisarla e integrarla.</div>`;
+        }
+        if (rdn.ok && unlocked && open.className === "hidden") {
+          open.className = "card";
+          open.innerHTML = `<div class="sec-head"><h3><svg class="ic gold"><use href="#i-file"/></svg> Nota clínica pendiente</h3><span class="badge warn">Vence en ${minutosRestantes(rdn.b)} min</span></div>` +
+            `<p class="muted">${esc(BORR_APPS[rdn.b.origen.app])} mandó un borrador de nota para revisar y guardar en el expediente.</p>` +
+            `<div class="btn-row"><button type="button" class="btn btn-primary" id="btn-nota-inbox-revisar">Revisar en Nota SOAP</button><button type="button" class="btn btn-secondary btn-sm" id="btn-nota-inbox-descartar">Descartar</button></div>`;
+          $("btn-nota-inbox-revisar").onclick = () => applyNotaBorrador(rdn.b);
+          $("btn-nota-inbox-descartar").onclick = () => { clearNotaInbox(); renderInboxUi(); showToast("Borrador de nota descartado."); };
+        }
+        if (notaHashPending && rdn.ok && unlocked) { notaHashPending = false; applyNotaBorrador(rdn.b); }
         if (importHashPending && rd.ok && unlocked) { importHashPending = false; openImportSheet(); }
       }
 
@@ -7346,18 +7720,20 @@
       function memSnapshot() {
         return {
           dek: vaultDek, id: vaultId, px: statePacientes, rx: stateRecetas, est: stateEstudios, ref: stateRefs, ag: stateAgenda, tp: statePlantillas, tpSel: tplSel,
-          notas: stateNotas, hc: stateHc, consent: stateConsent, expPxId: expPxId, expFilter: expFilter, expChartMetric: expChartMetric, adendaFolio: adendaFolio, estDraft: estDraft, histKind: histKind, sig: stateFirma, imgs: stateImgs, act: activePxId,
+          notas: stateNotas, hc: stateHc, consent: stateConsent, resultados: stateResultados, expPxId: expPxId, expFilter: expFilter, expChartMetric: expChartMetric, adendaFolio: adendaFolio, estDraft: estDraft, histKind: histKind, sig: stateFirma, imgs: stateImgs, act: activePxId,
           rxDraft: rxDraftItems, pendingEdit: pendingRxEdit, lastAct: lastActivityTs, bgTs: bgHiddenTs,
           inbox: (() => { try { return sessionStorage.getItem(INBOX_KEY); } catch (_) { return null; } })(),
+          notaInbox: (() => { try { return sessionStorage.getItem(NOTA_INBOX_KEY); } catch (_) { return null; } })(),
           impCtx: rxImportCtx, volver: volverCtx, impB: impBorrador, editIdx: rxEditIdx, editPre: pendingRxPre,
           reason: $("vault-lock-reason") ? $("vault-lock-reason").textContent : ""
         };
       }
       function memRestore(s) {
         vaultDek = s.dek; vaultId = s.id; statePacientes = s.px; stateRecetas = s.rx; stateEstudios = s.est; stateRefs = s.ref; stateAgenda = s.ag; statePlantillas = s.tp; tplSel = s.tpSel;
-        stateNotas = s.notas || { nextFolio: 1, items: [] }; stateHc = normalizeHcState(s.hc); stateConsent = normalizeDocState(s.consent); expPxId = s.expPxId; expFilter = s.expFilter; expChartMetric = s.expChartMetric || "ta"; adendaFolio = s.adendaFolio; estDraft = s.estDraft; histKind = s.histKind; stateFirma = s.sig; stateImgs = s.imgs; activePxId = s.act;
+        stateNotas = s.notas || { nextFolio: 1, items: [] }; stateHc = normalizeHcState(s.hc); stateConsent = normalizeDocState(s.consent); stateResultados = normalizeDocState(s.resultados); expPxId = s.expPxId; expFilter = s.expFilter; expChartMetric = s.expChartMetric || "ta"; adendaFolio = s.adendaFolio; estDraft = s.estDraft; histKind = s.histKind; stateFirma = s.sig; stateImgs = s.imgs; activePxId = s.act;
         rxDraftItems = s.rxDraft; pendingRxEdit = s.pendingEdit; lastActivityTs = s.lastAct; bgHiddenTs = s.bgTs;
         try { if (s.inbox === null || s.inbox === undefined) sessionStorage.removeItem(INBOX_KEY); else sessionStorage.setItem(INBOX_KEY, s.inbox); } catch (_) {}
+        try { if (s.notaInbox === null || s.notaInbox === undefined) sessionStorage.removeItem(NOTA_INBOX_KEY); else sessionStorage.setItem(NOTA_INBOX_KEY, s.notaInbox); } catch (_) {}
         rxImportCtx = s.impCtx; volverCtx = s.volver; impBorrador = s.impB; rxEditIdx = s.editIdx; pendingRxPre = s.editPre;
         if ($("vault-lock-reason")) $("vault-lock-reason").textContent = s.reason;
       }
@@ -7657,13 +8033,13 @@
         /* v1.3 · bóveda temporal: respalda y restaura claves y estado en memoria */
         const scratch = async (pass, fn) => {
           const snapKeys = vaultKeyList().map((k) => [k, localStorage.getItem(k)]);
-          const sv = { dek: vaultDek, id: vaultId, px: statePacientes, rx: stateRecetas, est: stateEstudios, ref: stateRefs, ag: stateAgenda, tp: statePlantillas, sig: stateFirma, imgs: stateImgs, act: activePxId };
+          const sv = { dek: vaultDek, id: vaultId, px: statePacientes, rx: stateRecetas, est: stateEstudios, ref: stateRefs, ag: stateAgenda, tp: statePlantillas, notas: stateNotas, hc: stateHc, consent: stateConsent, resultados: stateResultados, sig: stateFirma, imgs: stateImgs, act: activePxId };
           try {
             await createVault(pass, { iter: 1000 });
             return await fn();
           } finally {
             snapKeys.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
-            vaultDek = sv.dek; vaultId = sv.id; statePacientes = sv.px; stateRecetas = sv.rx; stateEstudios = sv.est; stateRefs = sv.ref; stateAgenda = sv.ag; statePlantillas = sv.tp; stateFirma = sv.sig; stateImgs = sv.imgs; activePxId = sv.act;
+            vaultDek = sv.dek; vaultId = sv.id; statePacientes = sv.px; stateRecetas = sv.rx; stateEstudios = sv.est; stateRefs = sv.ref; stateAgenda = sv.ag; statePlantillas = sv.tp; stateNotas = sv.notas; stateHc = sv.hc; stateConsent = sv.consent; stateResultados = sv.resultados; stateFirma = sv.sig; stateImgs = sv.imgs; activePxId = sv.act;
           }
         };
         const mkMed = { nombre: "Dr. Docs", cedula: "777", domicilio: "Calle 9", unidad: "Unidad Prueba" };
@@ -8247,7 +8623,7 @@
         const scratchPin = async (fn) => {
           const keys = vaultKeyList().concat(RECETA_UNLOCK_KEYS);
           const snapKeys = keys.map((k) => [k, localStorage.getItem(k)]);
-          const sv = { dek: vaultDek, id: vaultId, px: statePacientes, rx: stateRecetas, est: stateEstudios, ref: stateRefs, ag: stateAgenda, tp: statePlantillas, sig: stateFirma, imgs: stateImgs, act: activePxId };
+          const sv = { dek: vaultDek, id: vaultId, px: statePacientes, rx: stateRecetas, est: stateEstudios, ref: stateRefs, ag: stateAgenda, tp: statePlantillas, notas: stateNotas, hc: stateHc, consent: stateConsent, resultados: stateResultados, sig: stateFirma, imgs: stateImgs, act: activePxId };
           const svBio = bioProvider;
           let tmpId = "", k0 = "";
           try {
@@ -8260,7 +8636,7 @@
             const kAct = (readUnlockToken(UNLOCK_PIN_KEY) || {}).keyId;
             for (const id of [tmpId, k0, kAct]) { if (id) { try { await idbDel(id); } catch (_) {} } }
             snapKeys.forEach(([k, v]) => { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); });
-            vaultDek = sv.dek; vaultId = sv.id; statePacientes = sv.px; stateRecetas = sv.rx; stateEstudios = sv.est; stateRefs = sv.ref; stateAgenda = sv.ag; statePlantillas = sv.tp; stateFirma = sv.sig; stateImgs = sv.imgs; activePxId = sv.act;
+            vaultDek = sv.dek; vaultId = sv.id; statePacientes = sv.px; stateRecetas = sv.rx; stateEstudios = sv.est; stateRefs = sv.ref; stateAgenda = sv.ag; statePlantillas = sv.tp; stateNotas = sv.notas; stateHc = sv.hc; stateConsent = sv.consent; stateResultados = sv.resultados; stateFirma = sv.sig; stateImgs = sv.imgs; activePxId = sv.act;
           }
         };
         const tokPin = () => readUnlockToken(UNLOCK_PIN_KEY);
@@ -8746,6 +9122,93 @@
             stateConsent.items.length === 1 && stateConsent.items[0].folio === "CI-000001";
         }));
 
+        /* v1.27 · Fase 4 Expediente: Resultados cifrados (LAB-000001) e Inbox de notas */
+        t("120. v1.27: validateResultado y buildResultadoRecord generan folio LAB-000001 válido", () => {
+          const mOk = { nombre: "Dr. Uno", cedula: "1234567" };
+          const miss = validateResultado({ pacienteNombre: "Ana", estudio: "", valores: [], interpretacion: "" }, mOk);
+          const ok0 = validateResultado({ pacienteNombre: "Ana", estudio: "QS-6", valores: [{ parametro: "Glucosa", valor: "148", bandera: true }], interpretacion: "" }, mOk);
+          const rec = buildResultadoRecord({ folioNum: 1, px: { id: "p1", nombres: "Ana", apellidos: "Gil" }, medico: mOk, categoria: "laboratorio", estudio: "QS-6", valores: [{ parametro: "Glucosa", valor: "148", unidad: "mg/dL", ref: "70-99", bandera: true }] });
+          return miss.length >= 2 && ok0.length === 0 && rec.folio === "LAB-000001" && rec.formato === "ra-resultado" && rec.hayAlterado === true;
+        });
+
+        await ta("121. v1.27: resultado cifrado en ra_v1_receta_resultados sin texto claro y PDF válido", () => scratch("clave-lab-121-segura", async () => {
+          await createVault("clave-lab-121-segura");
+          const px = normalizePaciente({ id: "px_lab1", nombres: "Sofía", apellidos: "Mora", edad: 52, sexo: "F" });
+          const m = { nombre: "Dra. Luna", cedula: "5544332", especialidad: "Medicina General" };
+          const rec = buildResultadoRecord({
+            folioNum: 1, px, medico: m, categoria: "laboratorio", fechaToma: "2026-12-07",
+            estudio: "Perfil tiroideo SECRET_LAB_121", diagnostico: "Hipotiroidismo", cie10: "E03.9",
+            valores: [{ parametro: "TSH", valor: "9.4", unidad: "mUI/L", ref: "0.4-4.0", bandera: true }],
+            interpretacion: "Elevación aislada de TSH", observaciones: "Repetir en 6 semanas"
+          });
+          await saveAndEmitDoc("resultados", rec);
+          const rawLs = localStorage.getItem(RK("resultados")) || "";
+          const pdf = buildResultadoPdfDoc(rec, null, "marino", {});
+          stateResultados = { nextFolio: 1, items: [] };
+          await unlockVault("clave-lab-121-segura", false);
+          return !!pdf && pdf.output("arraybuffer").byteLength > 1500 &&
+            rawLs.length > 40 && !/SECRET_LAB_121|E03\.9|Hipotiroidismo|9\.4/i.test(rawLs) &&
+            stateResultados.items.length === 1 && stateResultados.items[0].folio === "LAB-000001";
+        }));
+
+        t("122. v1.27: buildPatientTimeline y buildResumenClinicoPdfDoc integran resultados (LAB-000001)", () => {
+          if (!window.jspdf) return false;
+          const px = normalizePaciente({ id: "px_res4", nombres: "Diego", apellidos: "Soto", edad: 44, sexo: "M" });
+          const lab = buildResultadoRecord({
+            folioNum: 1, px, medico: { nombre: "Dr. Test", cedula: "123456" }, categoria: "imagen",
+            estudio: "Radiografía de tórax PA", diagnostico: "Control", valores: [], interpretacion: "Campos pulmonares limpios"
+          });
+          const src = { hc: {}, notas: [], recetas: [], estudios: [], refs: [], agenda: [], consents: [], resultados: [lab] };
+          const tlAll = buildPatientTimeline("px_res4", "todo", src);
+          const tlLab = buildPatientTimeline("px_res4", "resultado", src);
+          const pdf = buildResumenClinicoPdfDoc(px, { hc: null, notas: [], recetas: [], estudios: [], refs: [], consents: [], resultados: [lab] }, null, "marino", {});
+          return tlAll.length === 1 && tlLab.length === 1 && tlLab[0].folio === "LAB-000001" &&
+            !!pdf && pdf.output("arraybuffer").byteLength > 1500;
+        });
+
+        t("123. v1.27: validateNotaBorrador valida whitelist/TTL y rechaza origen o campos inválidos", () => {
+          const now = Date.parse("2026-12-07T18:00:00Z");
+          const okIn = {
+            formato: "ra-nota-borrador", version: "1.0.0", id: "nb_Test1234",
+            creado: "2026-12-07T18:00:00Z", expira: "2026-12-07T18:09:00Z",
+            origen: { app: "mg", nombre: "MG Assist", version: "1.6.14" },
+            paciente: { nombre: "Ana López", edad: 30, sexo: "F" },
+            nota: { tipo: "Consulta externa", subjetivo: "Cefalea frontal", diagnostico: "Migraña", cie10: "G43", plan: "Paracetamol", extraProhibido: "X" }
+          };
+          const vOk = validateNotaBorrador(okIn, now);
+          const vExp = validateNotaBorrador(okIn, now + 15 * 60 * 1000);
+          const vApp = validateNotaBorrador(Object.assign({}, okIn, { origen: { app: "desconocida" } }), now);
+          const vVac = validateNotaBorrador(Object.assign({}, okIn, { nota: { tipo: "Consulta externa" } }), now);
+          return vOk.ok && !("extraProhibido" in vOk.b.nota) && vOk.b.nota.cie10 === "G43" &&
+            !vExp.ok && vExp.caducado && !vApp.ok && !vVac.ok;
+        });
+
+        await ta("124. v1.27: respaldo cifrado a-v2 conserva ra_v1_receta_resultados y borrador de nota se borra al bloquear", () => scratch("clave-lab-124-segura", async () => {
+          await createVault("clave-lab-124-segura");
+          const px = normalizePaciente({ id: "px_bklab", nombres: "Lucía", apellidos: "Cruz", edad: 33, sexo: "F" });
+          await persistSection("pacientes", [px]);
+          statePacientes = [px];
+          const lab = buildResultadoRecord({ folioNum: 1, px, medico: { nombre: "Dr. X", cedula: "7654321" }, estudio: "EGO", valores: [{ parametro: "Leucocitos", valor: "0-2", ref: "0-5" }] });
+          await saveAndEmitDoc("resultados", lab);
+          sessionStorage.setItem(NOTA_INBOX_KEY, JSON.stringify({
+            formato: "ra-nota-borrador", version: "1.0.0", id: "nb_Lock1234",
+            creado: new Date().toISOString(), expira: new Date(Date.now() + 300000).toISOString(),
+            origen: { app: "mg", nombre: "MG Assist", version: "1.6.14" },
+            paciente: { nombre: "Lucía Cruz" },
+            nota: { diagnostico: "Control sano" }
+          }));
+          const hadBeforeLock = sessionStorage.getItem(NOTA_INBOX_KEY) !== null;
+          const env = await exportRecetaBackup("respaldo-lab-124");
+          lockVault("test");
+          const goneAfterLock = sessionStorage.getItem(NOTA_INBOX_KEY) === null;
+          localStorage.removeItem(RK("resultados"));
+          stateResultados = { nextFolio: 1, items: [] };
+          await importRecetaBackup(env, "respaldo-lab-124");
+          await unlockVault("clave-lab-124-segura", false);
+          return hadBeforeLock && goneAfterLock && $("res-diag").dataset.cie10Attached === "1" && !!$("modal-resultado") &&
+            stateResultados.items.length === 1 && stateResultados.items[0].folio === "LAB-000001";
+        }));
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
@@ -8770,10 +9233,12 @@
       }
 
       importHashPending = window.location.hash === "#importar";
+      notaHashPending = window.location.hash === "#importar-nota";
       if (window.location.hash) { try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {} } // el hash solo avisa: no lleva datos
       window.addEventListener("hashchange", () => {
-        if (window.location.hash !== "#importar") return;
-        importHashPending = true;
+        if (window.location.hash === "#importar") importHashPending = true;
+        else if (window.location.hash === "#importar-nota") notaHashPending = true;
+        else return;
         try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
         renderAll();
       });
@@ -8784,6 +9249,7 @@
         window.RACIE10.attach({ diagInput: $("nota-diag"), codeInput: $("nota-cie10") });
         window.RACIE10.attach({ diagInput: $("hc-dx-input"), codeInput: $("hc-dx-cie10") });
         window.RACIE10.attach({ diagInput: $("ci-diag"), codeInput: $("ci-cie10") });
+        window.RACIE10.attach({ diagInput: $("res-diag"), codeInput: $("res-cie10") });
       }
       renderAll();
     })();
