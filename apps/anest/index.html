@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>Anest Assist v1.10 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.11 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.10 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.11 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -343,7 +343,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.10</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.11</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -468,7 +468,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (60 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (66 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -476,13 +476,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (60)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (66)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.10 · Anestesiología (México) · Caché <code>anest-assist-v1.10</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.11 · Anestesiología (México) · Caché <code>anest-assist-v1.11</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -650,10 +650,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.10",
+    version: "1.11",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.10",
+    cacheName: "anest-assist-v1.11",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -752,11 +752,17 @@
   }
 
   // 1. Pesos clínicos e inducción + relajantes
+  const AVISO_SIN_DEVINE = "Pediatría o talla < 152 cm: se usa peso real (Miller 9.ª ed.). Los rangos de inductores (propofol, etomidato, ketamina, midazolam, fentanilo) son de adulto, no validados en pediatría.";
+  const AVISO_FALTA_DATO = "Capture edad y talla para confirmar el peso de cálculo";
   function calcPesosInduccion({ sexo = "M", peso = 75, talla = 170, edad = 45 }) {
     peso = Number(peso); talla = Number(talla); edad = Number(edad);
     const hm = talla / 100;
     const imc = hm > 0 ? peso / (hm * hm) : 0;
-    const ibw = Math.max((sexo === "F" ? 45.5 : 50) + 0.91 * (talla - 152.4), 10);
+    // A11 (DECISIONES-MEDICO fila 60): con edad < 18 años o talla < 152 cm no se usa Devine; se usa el peso real.
+    // Vacío o 0 no cuentan como < 18 ni < 152 (Number("") = 0): solo edad > 0 y < 18, o talla > 0 y < 152.
+    const sinDevine = (edad > 0 && edad < 18) || (talla > 0 && talla < 152);
+    const faltaDato = !(edad > 0) || !(talla > 0);
+    const ibw = sinDevine ? peso : Math.max((sexo === "F" ? 45.5 : 50) + 0.91 * (talla - 152.4), 10);
     const abw = peso > ibw ? ibw + 0.4 * (peso - ibw) : peso;
     const lbwDen = sexo === "F" ? (8780 + 244 * imc) : (6680 + 216 * imc);
     const lbw = lbwDen > 0 ? (9270 * peso) / lbwDen : peso;
@@ -778,7 +784,7 @@
       return { ...d, lo: rnd(lo, 1), hi: rnd(hi, 1) };
     });
 
-    return { tbw: rnd(peso, 1), ibw: rnd(ibw, 1), abw: rnd(abw, 1), lbw: rnd(lbw, 1), imc: rnd(imc, 1), obeso: imc >= 30, drugs };
+    return { tbw: rnd(peso, 1), ibw: rnd(ibw, 1), abw: rnd(abw, 1), lbw: rnd(lbw, 1), imc: rnd(imc, 1), obeso: imc >= 30, sinDevine, faltaDato, aviso: sinDevine ? AVISO_SIN_DEVINE : (faltaDato ? AVISO_FALTA_DATO : ""), drugs };
   }
 
   // 2. Bombas TIVA y Vasoactivos
@@ -877,9 +883,12 @@
   }
 
   // 6. Ventilación Protectora
-  function calcVentilacion({ sexo = "M", talla = 170, vtMlKg = 7, peep = 5, pplat = 18, fr = 12, fgf = 1.0 }) {
-    talla = Number(talla); vtMlKg = Number(vtMlKg); peep = Number(peep); pplat = Number(pplat); fr = Number(fr); fgf = Number(fgf);
-    const pbw = Math.max((sexo === "F" ? 45.5 : 50) + 0.91 * (talla - 152.4), 10);
+  function calcVentilacion({ sexo = "M", talla = 170, edad = 45, peso = 0, vtMlKg = 7, peep = 5, pplat = 18, fr = 12, fgf = 1.0 }) {
+    talla = Number(talla); edad = Number(edad); peso = Number(peso); vtMlKg = Number(vtMlKg); peep = Number(peep); pplat = Number(pplat); fr = Number(fr); fgf = Number(fgf);
+    // Fila 60: con edad < 18 años o talla < 152 cm se usa el peso real; vacío o 0 no activan.
+    const sinDevine = (edad > 0 && edad < 18) || (talla > 0 && talla < 152);
+    const faltaDato = !(edad > 0) || !(talla > 0);
+    const pbw = sinDevine && peso > 0 ? peso : Math.max((sexo === "F" ? 45.5 : 50) + 0.91 * (talla - 152.4), 10);
     const vtMl = pbw * vtMlKg;
     const vmLmin = (vtMl * fr) / 1000;
     const drivingP = pplat - peep;
@@ -892,7 +901,7 @@
     const fgfNota = fgf <= 1.0
       ? "Flujo bajo (≤1 L/min): ahorra halogenado y conserva calor/humedad; vigilar FiO2 inspirada y absorbente CO2."
       : "Flujo moderado-alto (>1 L/min): mayor consumo volátil; útil en lavado rápido / inducción / emersión.";
-    return { pbw: rnd(pbw, 1), vtMl: rnd(vtMl, 0), vmLmin: rnd(vmLmin, 2), drivingP: rnd(drivingP, 1), compliance: rnd(compliance, 1), alertaDP, cls, fgf, fgfNota };
+    return { sinDevine, faltaDato, aviso: sinDevine ? AVISO_SIN_DEVINE : (faltaDato ? AVISO_FALTA_DATO : ""), pbw: rnd(pbw, 1), vtMl: rnd(vtMl, 0), vmLmin: rnd(vmLmin, 2), drivingP: rnd(drivingP, 1), compliance: rnd(compliance, 1), alertaDP, cls, fgf, fgfNota };
   }
 
   // 7. Reposición Hídrica + EBV y ABL
@@ -938,8 +947,11 @@
     hnf_iv: { nombre: "Heparina NF IV terapéutica", pre: "4–6 h y TTPa normal", postCat: "1 h tras punción; retirar catéter 4–6 h tras suspender", cat: "Retirar antes de reiniciar IV", nota: "Confirmar TTPa normal." },
     enoxa_prof: { nombre: "Enoxaparina profiláctica (40 mg SC c/24h)", pre: "12 h desde última dosis", postCat: "4 h tras retiro (≥12 h post-punción)", cat: "Compatible dosis única diaria", nota: "Extender a 24 h si TFG < 30 mL/min." },
     enoxa_ter: { nombre: "Enoxaparina terapéutica (1 mg/kg c/12h)", pre: "24 h desde última dosis", postCat: "4 h tras retiro (≥24 h post-punción traumática)", cat: "NO mantener catéter epidural", nota: "Precaución extrema si TFG < 30 mL/min." },
-    rivaroxaban: { nombre: "Rivaroxabán (DOAC anti-Xa)", pre: "72 h (3 días)", postCat: "6 h tras retiro de catéter", cat: "NO mantener catéter", nota: "Verificar TFG; riesgo aumentado si <30 mL/min." },
-    apixaban: { nombre: "Apixabán (DOAC anti-Xa)", pre: "72 h (3 días)", postCat: "6 h tras retiro de catéter", cat: "NO mantener catéter", nota: "En ERC avanzada considerar anti-Xa." },
+    rivaroxaban: { nombre: "Rivaroxabán dosis alta (15–20 mg/día)", pre: "≥ 72 h (3 días)", postCat: "≥ 24 h tras la punción o el retiro del catéter", cat: "NO mantener catéter", nota: "Verificar TFG; riesgo aumentado si <30 mL/min.", cita: "ASRA 5.ª ed. (Kopp, RAPM 2025)" },
+    rivaroxaban_baja: { nombre: "Rivaroxabán dosis baja (10 mg/día profiláctico; DCr < 15: no aplica)", pre: "≥ 24 h (≥ 30 h con DCr < 30 mL/min)", postCat: "≥ 6 h tras la punción o el retiro del catéter", cat: "NO mantener catéter", nota: "Verificar TFG; con DCr < 30 mL/min suspender ≥ 30 h.", cita: "ASRA 5.ª ed. (Kopp, RAPM 2025)" },
+    apixaban: { nombre: "Apixabán dosis alta (≥ 5 mg c/12 h; DOAC anti-Xa)", pre: "≥ 72 h (3 días)", postCat: "≥ 24 h tras la punción o el retiro del catéter", cat: "NO mantener catéter", nota: "En ERC avanzada considerar anti-Xa. 2.5 mg c/12 h por FA (dosis reducida por edad, peso o creatinina) = dosis alta: ≥ 72 h.", cita: "ASRA 5.ª ed. (Kopp, RAPM 2025)" },
+    apixaban_baja: { nombre: "Apixabán 2.5 mg c/12 h PROFILÁCTICO (tromboprofilaxis)", pre: "≥ 36 h", postCat: "≥ 6 h tras la punción o el retiro del catéter", cat: "NO mantener catéter", nota: "En ERC avanzada considerar anti-Xa. Solo para tromboprofilaxis; 2.5 mg c/12 h por FA (dosis reducida por edad, peso o creatinina) = dosis alta: ≥ 72 h.", cita: "ASRA 5.ª ed. (Kopp, RAPM 2025)" },
+    edoxaban: { nombre: "Edoxabán (30–60 mg/día; siempre dosis alta)", pre: "≥ 72 h (3 días)", postCat: "≥ 24 h tras la punción o el retiro del catéter", cat: "NO mantener catéter", nota: "Verificar TFG antes de decidir.", cita: "ASRA 5.ª ed. (Kopp, RAPM 2025)" },
     dabigatran: { nombre: "Dabigatrán (inhibidor trombina)", pre: "72 h (TFG ≥80) · 96 h (TFG 50–79) · 120 h (TFG 30–49) · Contraindicado <30", postCat: "6 h tras retiro", cat: "NO mantener catéter", nota: "Eliminación 80% renal: TFG obligatoria." },
     warfarina: { nombre: "Warfarina / Acenocumarol", pre: "4–5 días + INR normal (<1.4–1.5)", postCat: "Retirar catéter solo con INR < 1.5", cat: "Si INR > 1.5 diferir retiro", nota: "Confirmar INR reciente siempre." },
     clopidogrel: { nombre: "Clopidogrel (P2Y12)", pre: "5–7 días", postCat: "Inmediato sin carga (6 h si carga)", cat: "NO mantener catéter con carga", nota: "Coordinar con cardiología si stent reciente." },
@@ -966,7 +978,7 @@
         </div><div id="cp-out"></div><div class="source-line">Fuentes: Devine 1974; Janmahasatian 2005; SOBA UK 2015; Miller's Anesthesia 9ª ed.</div></div>`;
       const upd = () => {
         const r = calcPesosInduccion({ sexo: $("cp-sexo").value, edad: $("cp-edad").value, peso: $("cp-peso").value, talla: $("cp-talla").value });
-        $("cp-out").innerHTML = `<div class="kpi-grid">
+        $("cp-out").innerHTML = (r.aviso ? `<div class="res-box warn" style="font-size:13px;margin-bottom:8px"><strong>${esc(r.aviso)}</strong></div>` : "") + `<div class="kpi-grid">
           <div class="kpi"><div class="k">Peso Real (TBW)</div><div class="v">${r.tbw} kg</div><div class="s">IMC ${r.imc} kg/m² ${r.obeso?'<span class="badge warn">Obesidad</span>':''}</div></div>
           <div class="kpi"><div class="k">Peso Ideal (IBW)</div><div class="v">${r.ibw} kg</div><div class="s">Rocuronio · Cisatracurio</div></div>
           <div class="kpi"><div class="k">Peso Corregido (ABW)</div><div class="v">${r.abw} kg</div><div class="s">Mantenimiento Propofol</div></div>
@@ -1116,8 +1128,8 @@
         <div class="field"><label>Flujo de Gas Fresco — FGF (L/min)</label><input id="vt-fgf" type="number" step="0.1" value="1.0"/></div>
         <div id="vt-out"></div><div class="source-line">Fuentes: Young CC et al. Br J Anaesth 2019; Neto AS et al. Lancet Respir Med 2016.</div></div>`;
       const upd = () => {
-        const r = calcVentilacion({ sexo: $("vt-sexo").value, talla: $("vt-talla").value, vtMlKg: $("vt-mlkg").value, fr: $("vt-fr").value, peep: $("vt-peep").value, pplat: $("vt-pplat").value, fgf: $("vt-fgf").value });
-        $("vt-out").innerHTML = `<div class="kpi-grid">
+        const r = calcVentilacion({ sexo: $("vt-sexo").value, talla: $("vt-talla").value, edad: px.edad, peso: px.peso, vtMlKg: $("vt-mlkg").value, fr: $("vt-fr").value, peep: $("vt-peep").value, pplat: $("vt-pplat").value, fgf: $("vt-fgf").value });
+        $("vt-out").innerHTML = (r.aviso ? `<div class="res-box warn" style="font-size:13px;margin-bottom:8px"><strong>${esc(r.aviso)}</strong></div>` : "") + `<div class="kpi-grid">
           <div class="kpi"><div class="k">PBW / Vt Protector</div><div class="v">${r.vtMl} mL</div><div class="s">PBW ${r.pbw} kg · VM ${r.vmLmin} L/min</div></div>
           <div class="kpi"><div class="k">Driving Pressure (ΔP)</div><div class="v">${r.drivingP} cmH2O</div><div class="s">Compliance: ${r.compliance} mL/cmH2O</div></div>
         </div><div class="res-box ${r.cls}" style="font-size:13px"><strong>Evaluación:</strong> ${esc(r.alertaDP)}</div><div class="res-box" style="font-size:12.5px"><strong>FGF (${r.fgf} L/min):</strong> ${esc(r.fgfNota)}</div>`;
@@ -1158,13 +1170,13 @@
         <hr style="border:none;border-top:1px solid var(--line);margin:14px 0"/>
         <div style="font-size:14px;font-weight:800;margin-bottom:6px;color:var(--gold)">Ventanas ASRA para Bloqueo Neuroaxial</div>
         <div class="field"><label>Anticoagulante / Antiagregante</label><select id="asra-drug">${Object.entries(ASRA_DRUGS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
-        <div id="asra-out"></div><div class="source-line">Fuentes: ASA Neuromuscular Blockade 2023; ASRA Antithrombotic Guidelines 2018/2025.</div></div>`;
+        <div id="asra-out"></div><div class="source-line">Fuentes: ASA Neuromuscular Blockade 2023; ASRA Antithrombotic Guidelines: filas de apixabán, rivaroxabán y edoxabán según ASRA 5.ª ed. (Kopp, RAPM 2025) — cifras de resúmenes secundarios; verificar en el original (PMID 39880411); las demás filas, ASRA 2018 (Horlocker, RAPM 2018).</div></div>`;
       const upd = () => {
         const r = calcReversionBNM({ peso: $("bn-peso").value, bnm: $("bn-drug").value, estadoTOF: $("bn-tof").value });
         $("bn-out").innerHTML = `<div class="res-box ${r.estadoTOF==='rescate16'?'danger':'ok'}" style="font-size:13px"><strong>Sugammadex:</strong> ${esc(r.sugDesc)}<br>${r.neoMg>0?`<strong>Alternativa Neostigmina + Atropina:</strong> Neostigmina <strong>${r.neoMg} mg</strong> IV + Atropina <strong>${r.atroMg} mg</strong> IV.<br>`:''}<div style="margin-top:4px;color:var(--warn-ink)"><strong>Meta ASA 2023:</strong> ${esc(r.alerta)}</div></div>`;
         const a = ASRA_DRUGS[$("asra-drug").value];
         const gfr = calcCKDEPI2021(px.cr, px.edad, px.sexo);
-        $("asra-out").innerHTML = `<div class="res-box ${$("asra-drug").value==='aas_aine'?'ok':'warn'}" style="font-size:13px"><strong>Antes de punción:</strong> ${esc(a.pre)}<br><strong>Post punción/retiro:</strong> ${esc(a.postCat)}<br><strong>Catéter:</strong> ${esc(a.cat)}<br><strong>Nota:</strong> ${esc(a.nota)}${gfr!==null&&gfr<50?`<br><span class="badge danger">TFG paciente activo: ${gfr} mL/min — verificar ajuste renal</span>`:''}</div>`;
+        $("asra-out").innerHTML = `<div class="res-box ${$("asra-drug").value==='aas_aine'?'ok':'warn'}" style="font-size:13px"><strong>Antes de punción:</strong> ${esc(a.pre)}<br><strong>Post punción/retiro:</strong> ${esc(a.postCat)}<br><strong>Catéter:</strong> ${esc(a.cat)}<br><strong>Nota:</strong> ${esc(a.nota)}<br><span style="font-size:11.5px;color:var(--muted)">Fuente de esta fila: ${esc(a.cita || "ASRA 2018 (Horlocker, RAPM 2018)")}</span>${gfr!==null&&gfr<50?`<br><span class="badge danger">TFG paciente activo: ${gfr} mL/min — verificar ajuste renal</span>`:''}</div>`;
       };
       ["bn-peso","bn-drug","bn-tof","asra-drug"].forEach((id) => $(id).addEventListener("input", upd)); upd();
     }
@@ -1449,7 +1461,7 @@
     const gfr = calcCKDEPI2021(px.cr, px.edad, px.sexo);
 
     if (activeRxView === "prot") {
-      st.innerHTML = `<p class="pv-hint">Toca un protocolo para abrirlo o plegarlo.</p>` + ANEST_PROTOCOLS.map((p, i) => `<details class="card pv-acc"${i === 0 ? " open" : ""}><summary class="card-hd">
+      st.innerHTML = (pCalc.aviso ? `<div class="res-box warn" style="font-size:13px;margin-bottom:8px"><strong>${esc(pCalc.aviso)}</strong></div>` : "") + `<p class="pv-hint">Toca un protocolo para abrirlo o plegarlo.</p>` + ANEST_PROTOCOLS.map((p, i) => `<details class="card pv-acc"${i === 0 ? " open" : ""}><summary class="card-hd">
         <div><div class="card-title">${esc(p.titulo)}</div><div class="card-sub">${esc(p.guia)} · ${pCalc.tbw} kg (IBW ${pCalc.ibw} / LBW ${pCalc.lbw})</div></div>
         <button class="btn sm" data-copy-prot="${p.id}">Copiar</button></summary>
         <ol class="step-list">${p.resumen(pCalc.tbw, pCalc.ibw, pCalc.lbw).map((s) => `<li>${s}</li>`).join("")}</ol></details>`).join("");
@@ -1742,7 +1754,7 @@
     const hoy = new Date().toLocaleString("es-MX");
     const pC = calcPesosInduccion({ sexo: px.sexo, peso: px.peso, talla: px.talla, edad: px.edad });
     const gfr = calcCKDEPI2021(px.cr, px.edad, px.sexo);
-    const hdr = `Fecha y hora: ${hoy}\nPaciente (iniciales): ${px.ini} | Sala/Cama: ${px.sala} | Edad: ${px.edad} años | Sexo: ${px.sexo==="M"?"Masculino":"Femenino"}\nPeso real: ${px.peso} kg (IBW ${pC.ibw} kg · LBW ${pC.lbw} kg) | Talla: ${px.talla} cm | IMC: ${pC.imc} kg/m² | TFG: ${gfr ?? "N/D"} mL/min\nAlergias: ${px.alergias || "Negadas"} | Cirugía/Dx: ${px.cx} | ASA: ${px.asa}\n`;
+    const hdr = `Fecha y hora: ${hoy}\nPaciente (iniciales): ${px.ini} | Sala/Cama: ${px.sala} | Edad: ${px.edad} años | Sexo: ${px.sexo==="M"?"Masculino":"Femenino"}\nPeso real: ${px.peso} kg (IBW ${pC.ibw} kg · LBW ${pC.lbw} kg) | Talla: ${px.talla} cm | IMC: ${pC.imc} kg/m² | TFG: ${gfr ?? "N/D"} mL/min\n${pC.aviso ? pC.aviso + "\n" : ""}Alergias: ${px.alergias || "Negadas"} | Cirugía/Dx: ${px.cx} | ASA: ${px.asa}\n`;
 
     const tpls = {
       preanest: `VALORACIÓN PREANESTÉSICA (NOM-006-SSA3-2011 Numeral 9.1 / NOM-004-SSA3-2012)\n${hdr}\n1. Antecedentes relevantes y medicación habitual: [Registrar comorbilidades, anticoagulantes/ventanas ASRA, alergias y cirugías/anestesias previas]\n2. Exploración física y signos vitales basales: TA ___/___ mmHg, FC ___ lpm, FR ___ rpm, SpO2 ___%, Temp ___ °C. Cardiopulmonar: [Sin alteraciones agregadas].\n3. Valoración de vía aérea: Mallampati ___, Patil-Aldreti ___, Bellhouse-Dore ___, apertura oral ___ cm, dentición ___, STOP-BANG ___/8.\n4. Laboratorios y gabinete: Hb ___ g/dL, Plaq ___ /uL, INR ___, Cr ${px.cr} mg/dL, K+ ___ mEq/L, Gluc ___ mg/dL, ECG/Rx: [Sin hallazgos críticos].\n5. Estratificación de riesgo: ASA ${px.asa} · Lee RCRI ___/6 · Apfel NVPO ___/4 · Caprini ___ pts.\n6. Plan anestésico e indicaciones: [AGB / TIVA / Bloqueo neuroaxial / Periférico], ayuno conforme guías ASA, profilaxis NVPO, consentimiento informado explicado y firmado.`,
@@ -1898,7 +1910,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 60 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 66 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -1986,7 +1998,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.10//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.11//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2150,14 +2162,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (60 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (66 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.10'", ANEST_CFG.cacheName === "anest-assist-v1.10");
+    t("01. CACHE_NAME === 'anest-assist-v1.11'", ANEST_CFG.cacheName === "anest-assist-v1.11");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2250,7 +2262,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.10");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.11");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2460,6 +2472,40 @@
 
     t("60. v1.10 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", (function () { try { return !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })(); } catch (e) { return false; } })());
 
+    t("61. v1.11 A11: con edad < 18 o talla < 152 cm no se usa Devine (20 kg, 110 cm, 6 años: rocuronio ISR 1.2 mg/kg = 24 mg, antes 12 mg) y se muestra el aviso; adulto sin cambio", (function () {
+      const k = calcPesosInduccion({ sexo: "M", peso: 20, talla: 110, edad: 6 });
+      const isr = k.drugs.find((d) => d.nombre === "Rocuronio (ISR)");
+      const baja = calcPesosInduccion({ sexo: "F", peso: 50, talla: 150, edad: 30 });
+      const ad = calcPesosInduccion({ sexo: "M", peso: 110, talla: 175, edad: 40 });
+      return k.sinDevine === true && k.ibw === 20 && isr.lo === 24 && isr.hi === 24 && k.aviso.indexOf("Pediatría o talla < 152 cm: se usa peso real (Miller 9.ª ed.).") === 0 && k.aviso.indexOf("no validados en pediatría") > 0 && baja.sinDevine === true && baja.ibw === 50 && ad.sinDevine === false && Math.abs(ad.ibw - 70.6) < 0.2 && ad.aviso === "";
+    })());
+    t("62. v1.11 A12: ASRA 5.ª ed. (Kopp 2025): apixabán dosis baja ≥ 36 h, rivaroxabán dosis baja ≥ 24 h (30 h con DCr < 30), dosis alta ≥ 72 h con reinicio ≥ 24 h; dosis baja reinicio ≥ 6 h; las demás filas conservan 2018", (function () {
+      const A = ASRA_DRUGS;
+      return A.apixaban_baja.pre.indexOf("36 h") >= 0 && A.apixaban_baja.postCat.indexOf("6 h") >= 0 && A.rivaroxaban_baja.pre.indexOf("24 h") >= 0 && A.rivaroxaban_baja.pre.indexOf("30 h") >= 0 &&
+        ["apixaban", "rivaroxaban", "edoxaban"].every((k) => A[k].pre.indexOf("72 h") >= 0 && A[k].postCat.indexOf("24 h") >= 0) &&
+        ["apixaban", "apixaban_baja", "rivaroxaban", "rivaroxaban_baja", "edoxaban"].every((k) => A[k].cita.indexOf("5.ª ed.") >= 0) &&
+        !A.enoxa_prof.cita && !A.dabigatran.cita && A.enoxa_prof.pre === "12 h desde última dosis";
+    })());
+    t("63. v1.11: niña de 3 años (12 kg, 90 cm) usa peso real también para el peso corregido; heparina profiláctica sin cambio", calcPesosInduccion({ sexo: "F", peso: 12, talla: 90, edad: 3 }).abw === 12 && ASRA_DRUGS.hnf_prof.postCat === "1 h tras punción/retiro");
+    t("64. v1.11 fix1: adulto con edad y talla vacías no activa el peso real (sin aviso pediátrico; rocuronio por IBW de siempre) y muestra «Capture edad y talla»; con edad y talla capturadas no hay aviso", (function () {
+      const v = calcPesosInduccion({ sexo: "M", peso: 80, talla: "", edad: "" });
+      const v2 = calcPesosInduccion({ sexo: "M", peso: 80, talla: 175, edad: "" });
+      const ok = calcPesosInduccion({ sexo: "M", peso: 80, talla: 175, edad: 40 });
+      const roc = (r) => r.drugs.find((d) => d.nombre === "Rocuronio (estándar)");
+      return v.sinDevine === false && v.aviso === "Capture edad y talla para confirmar el peso de cálculo" && v.aviso.indexOf("Pediatría") < 0 && v.ibw === 10 &&
+        v2.sinDevine === false && Math.abs(v2.ibw - 70.6) < 0.2 && Math.abs(roc(v2).lo - 42.3) < 0.11 && v2.aviso.indexOf("Capture") === 0 && ok.aviso === "";
+    })());
+    t("65. v1.11 fix1: ventilación de niño de 20 kg y 110 cm calcula Vt con 20 kg (7 mL/kg = 140 mL) y avisa; adulto sin cambio (170 cm: 462 mL)", (function () {
+      const n = calcVentilacion({ sexo: "M", talla: 110, edad: 6, peso: 20, vtMlKg: 7 });
+      const a = calcVentilacion({ sexo: "M", talla: 170, edad: 45, peso: 75, vtMlKg: 7 });
+      return n.sinDevine === true && n.pbw === 20 && n.vtMl === 140 && n.aviso.indexOf("no validados en pediatría") > 0 && a.sinDevine === false && a.vtMl === 462 && a.aviso === "";
+    })());
+    t("66. v1.11 fix1: apixabán 2.5 mg c/12 h rotulado PROFILÁCTICO y la nota de FA (dosis reducida = dosis alta ≥ 72 h) en filas alta y baja; etiquetas de rivaroxabán y edoxabán", (function () {
+      const A = ASRA_DRUGS;
+      return A.apixaban_baja.nombre.indexOf("PROFILÁCTICO (tromboprofilaxis)") >= 0 && A.apixaban.nota.indexOf("por FA") >= 0 && A.apixaban.nota.indexOf("≥ 72 h") >= 0 &&
+        A.apixaban_baja.nota.indexOf("por FA") >= 0 && A.apixaban_baja.nota.indexOf("dosis alta") >= 0 && A.rivaroxaban.nombre.indexOf("15–20 mg/día") >= 0 &&
+        A.rivaroxaban_baja.nombre.indexOf("DCr < 15: no aplica") >= 0 && A.edoxaban.nombre.indexOf("siempre dosis alta") >= 0;
+    })());
     return res;
   }
 
