@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MI Assist v1.17 · Tema "Base44" (Núcleo Resident Assist)
+       MI Assist v1.18 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -306,6 +306,29 @@
     .modal-section h4 { font-size: 15px; font-weight: 750; margin-bottom: 8px; }
     .ficha-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 13px; background: var(--inset); border: 1px solid var(--line); text-align: left; margin-top: 6px; }
     .ficha-row.active { border-color: var(--gold-line); background: var(--gold-soft); }
+    /* Alta rapida de paciente (estilo MG v1.6.9) */
+    .ficha-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; scrollbar-width: none; }
+    .ficha-chips::-webkit-scrollbar { display: none; }
+    .ficha-chips .ficha-row { width: auto; flex: none; margin-top: 0; padding: 8px 12px; max-width: 220px; }
+    .ficha-chips .ficha-row strong { flex: none; max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ficha-chips .ficha-row span { min-width: 0; max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ficha-chip-new { flex: none; min-height: 40px; padding: 0 14px; border-radius: 13px; border: 1px dashed var(--gold-line); background: transparent; color: var(--gold-text); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .ficha-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .ficha-seg-btn { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--inset); color: var(--text-2); font-weight: 700; font-size: 14px; }
+    .ficha-seg-btn.is-active { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); }
+    .ficha-sexo-sel { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .ficha-alg { display: flex; gap: 8px; align-items: stretch; }
+    .ficha-alg input { flex: 1; min-width: 0; }
+    .ficha-alg .btn { flex: none; }
+    .ficha-mas { margin-top: 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--inset); }
+    .ficha-mas > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 10px 12px; font-size: 13.5px; font-weight: 700; color: var(--text-2); cursor: pointer; list-style: none; }
+    .ficha-mas > summary::-webkit-details-marker { display: none; }
+    .ficha-mas[open] > summary .ic { transform: rotate(180deg); }
+    .ficha-mas-body { padding: 0 12px 12px; }
+    .ficha-foot { position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); z-index: 2; display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 8px; margin: 14px -18px 0; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: var(--modal-bg); border-top: 1px solid var(--line); }
+    .ficha-foot .btn { width: 100%; justify-content: center; padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+    .ficha-mas-n { font-weight: 600; font-size: 12px; color: var(--muted); margin-left: auto; }
+    .ficha-mas-n.has { color: var(--gold-text); }
     .glossary-row { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 11px; background: var(--inset); border: 1px solid var(--line); font-size: 13px; margin-top: 6px; }
     .glossary-row strong { color: var(--gold-text); }
     .toast { position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 200; transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; max-width: calc(100% - 32px); padding: 11px 16px; border-radius: 14px; background: var(--solid-bg); color: var(--solid-ink); font-size: 13.5px; font-weight: 650; text-align: center; box-shadow: 0 12px 28px rgba(0,0,0,0.3); transition: opacity 0.2s, transform 0.2s; }
@@ -492,7 +515,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina Interna</span>
-        <h1>MI Assist <span class="spec-pill">MI · v1.17</span></h1>
+        <h1>MI Assist <span class="spec-pill">MI · v1.18</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente en piso"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1401,7 +1424,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MI Assist v1.17</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>MI Assist v1.18</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico para Medicina Interna. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1425,35 +1448,42 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ficha-title">
       <div class="modal-grab"></div>
       <div class="modal-head"><h3 id="ficha-title">Ficha de Piso · Medicina Interna (Local)</h3><button type="button" class="icon-round" id="btn-close-ficha" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
-      <p class="cfg-help">Sincroniza edad, peso, sexo, creatinina, alergias y diagnósticos con todo el motor metabólico, recetas y notas.</p>
-      <div class="modal-section">
-        <h4>Pacientes en piso / guardia <span class="badge" id="ficha-lista-count">0</span></h4>
-        <div id="ficha-lista"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-ficha-nuevo"><svg class="ic"><use href="#i-plus"/></svg>Nuevo paciente</button>
-          <button type="button" class="btn btn-danger btn-sm" id="btn-ficha-borrar-todos">Borrar todos</button>
+      <p class="cfg-help">Solo en este dispositivo. Sincroniza datos con el motor metabólico, recetas y notas.</p>
+      <div class="ficha-chips" id="ficha-chips">
+        <button type="button" class="ficha-chip-new" id="btn-ficha-nuevo"><svg class="ic"><use href="#i-plus"/></svg>Nuevo</button>
+        <div id="ficha-lista" style="display:contents"></div>
+      </div>
+      <div class="modal-section" id="ficha-form">
+        <h4 id="ficha-form-title">Paciente nuevo</h4>
+        <label class="field">Nombre o iniciales (solo local)<input type="text" id="ficha-nombre" placeholder="Nombre y apellidos" autocomplete="off" enterkeyhint="next" /></label>
+        <div class="grid-2" style="margin-top:12px">
+          <label class="field">Edad (a)<input type="number" id="ficha-edad" step="0.5" inputmode="decimal" enterkeyhint="next" placeholder="64" /></label>
+          <div class="field"><span>Sexo</span><div class="ficha-seg" role="group" aria-label="Sexo"><button type="button" class="ficha-seg-btn" data-ficha-sexo="M" aria-pressed="false">M</button><button type="button" class="ficha-seg-btn" data-ficha-sexo="F" aria-pressed="false">F</button></div><select id="ficha-sexo" class="ficha-sexo-sel" tabindex="-1" aria-hidden="true"><option value="">--</option><option value="M">Masc.</option><option value="F">Fem.</option></select></div>
+          <label class="field">Peso (kg)<input type="number" id="ficha-peso" step="0.5" inputmode="decimal" enterkeyhint="next" placeholder="72" /></label>
+          <label class="field">Cama / Exp.<input type="text" id="ficha-folio" enterkeyhint="next" placeholder="Cama 214 / Exp." /></label>
+        </div>
+        <label class="field" style="margin-top:12px">Diagnósticos / Problemas<input type="text" id="ficha-dx" enterkeyhint="next" placeholder="Ej. 1) CAD moderada · 2) IVU complicada · 3) DM2" /></label>
+        <label class="field" style="margin-top:12px">Alergias<span class="ficha-alg"><input type="text" id="ficha-alergias" enterkeyhint="done" placeholder="Penicilina, AINEs…" /><button type="button" class="btn btn-secondary btn-sm" id="btn-ficha-niega">Niega</button></span></label>
+        <div class="checks"><label class="check-pill danger-pill"><input type="checkbox" id="ficha-alergia-bl" /> Alergia betalactámicos</label></div>
+        <details class="ficha-mas" id="ficha-mas">
+          <summary><span>Más datos</span><span class="ficha-mas-n" id="ficha-mas-n"></span><svg class="ic"><use href="#i-chevron"/></svg></summary>
+          <div class="ficha-mas-body">
+            <label class="field">Cr actual (mg/dL)<input type="number" id="ficha-cr" step="0.05" inputmode="decimal" placeholder="1.4" /></label>
+            <div class="checks">
+              <label class="check-pill danger-pill"><input type="checkbox" id="ficha-hiperk" /> Hiperkalemia</label>
+              <label class="check-pill"><input type="checkbox" id="ficha-hepato" /> Cirrosis / Hepatopatía</label>
+            </div>
+          </div>
+        </details>
+        <div class="ficha-foot">
+          <button type="button" class="btn btn-primary" id="btn-ficha-nota"><svg class="ic"><use href="#i-file"/></svg>Guardar e ir a la nota</button>
+          <button type="button" class="btn btn-secondary" id="btn-ficha-guardar"><svg class="ic"><use href="#i-save"/></svg>Solo guardar</button>
         </div>
       </div>
       <div class="modal-section">
-        <h4>Identificación y clínica</h4>
-        <label class="field">Nombre (solo local)<input type="text" id="ficha-nombre" placeholder="Nombre y apellidos" autocomplete="off" /></label>
-        <div class="grid-3">
-          <label class="field">Edad (a)<input type="number" id="ficha-edad" placeholder="64" /></label>
-          <label class="field">Sexo<span class="select-wrap"><select id="ficha-sexo"><option value="M">Masc.</option><option value="F">Fem.</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
-          <label class="field">Peso (kg)<input type="number" id="ficha-peso" step="0.5" placeholder="72" /></label>
-        </div>
-        <div class="grid-2" style="margin-top:10px">
-          <label class="field">Cama / Exp.<input type="text" id="ficha-folio" placeholder="Cama 214 / Exp." /></label>
-          <label class="field">Cr actual (mg/dL)<input type="number" id="ficha-cr" step="0.05" placeholder="1.4" /></label>
-        </div>
-        <label class="field" style="margin-top:10px">Diagnósticos / Problemas<input type="text" id="ficha-dx" placeholder="Ej. 1) CAD moderada · 2) IVU complicada · 3) DM2" /></label>
-        <label class="field" style="margin-top:10px">Alergias<input type="text" id="ficha-alergias" placeholder="Niega o especificar" /></label>
-        <div class="checks">
-          <label class="check-pill danger-pill"><input type="checkbox" id="ficha-alergia-bl" /> Alergia betalactámicos</label>
-          <label class="check-pill danger-pill"><input type="checkbox" id="ficha-hiperk" /> Hiperkalemia</label>
-          <label class="check-pill"><input type="checkbox" id="ficha-hepato" /> Cirrosis / Hepatopatía</label>
-        </div>
-        <div class="btn-row"><button type="button" class="btn btn-primary" id="btn-ficha-guardar"><svg class="ic"><use href="#i-save"/></svg>Guardar y sincronizar</button></div>
+        <h4>Pacientes del turno <span class="badge" id="ficha-lista-count">0</span></h4>
+        <p class="cfg-help">Las fichas caducan a las 24 h. Toca un paciente arriba para activarlo.</p>
+        <div class="btn-row"><button type="button" class="btn btn-danger btn-sm" id="btn-ficha-borrar-todos">Borrar todos</button></div>
       </div>
     </div>
   </div>
@@ -1462,7 +1492,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.17</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.18</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1498,8 +1528,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (73 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (73)</button>
+        <h4>Autodiagnóstico determinístico (74 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1605,7 +1635,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MI ASSIST)
       ======================================================= */
-      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.17", prefix: "ra_v1_" };
+      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.18", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -3278,16 +3308,54 @@
         $("ficha-lista").innerHTML = fichas.map((f) =>
           '<button type="button" class="ficha-row' + (f.id === activeFichaId ? " active" : "") + '" data-fid="' + f.id + '">' +
           '<strong>' + escapeHtml(f.nombre || "Sin nombre") + '</strong><span style="margin-left:auto;color:var(--muted);font-size:12px">' + escapeHtml(f.dx || f.folio || "") + "</span></button>"
-        ).join("") || '<p class="cfg-help">Sin pacientes guardados.</p>';
+        ).join("");
         const f = getActiveFicha();
         $("ficha-nombre").value = f?.nombre || ""; $("ficha-edad").value = f?.edad || "";
-        $("ficha-sexo").value = f?.sexo || "M"; $("ficha-peso").value = f?.peso || "";
+        $("ficha-sexo").value = f?.sexo || ""; $("ficha-peso").value = f?.peso || "";
         $("ficha-folio").value = f?.folio || ""; $("ficha-cr").value = f?.cr || "";
         $("ficha-dx").value = f?.dx || ""; $("ficha-alergias").value = f?.alergias || "";
         $("ficha-alergia-bl").checked = !!f?.alergiaBL; $("ficha-hiperk").checked = !!f?.hiperK; $("ficha-hepato").checked = !!f?.hepato;
+        $("ficha-form-title").textContent = f ? "Editar: " + (f.nombre || "paciente sin nombre") : "Paciente nuevo";
+        fichaSexoSync();
+        const nMas = fichaMasLlenos();
+        $("ficha-mas").open = nMas > 0;
+        fichaMasResumen();
       }
+      const FICHA_ORDEN = ["ficha-nombre", "ficha-edad", "ficha-peso", "ficha-folio", "ficha-dx", "ficha-alergias"];
+      function fichaSexoSync() {
+        const v = $("ficha-sexo").value;
+        document.querySelectorAll("[data-ficha-sexo]").forEach((b) => { const on = b.dataset.fichaSexo === v; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      }
+      function fichaSexoSet(v) { $("ficha-sexo").value = $("ficha-sexo").value === v ? "" : v; fichaSexoSync(); }
+      function fichaMasLlenos() {
+        return [$("ficha-cr").value, $("ficha-hiperk").checked, $("ficha-hepato").checked].filter(Boolean).length;
+      }
+      function fichaMasResumen() { const n = fichaMasLlenos(); $("ficha-mas-n").classList.toggle("has", n > 0); $("ficha-mas-n").textContent = n ? n + " capturado" + (n > 1 ? "s" : "") : "Cr, hiperkalemia, hepatopatía…"; }
+      function fichaVacia() { return !$("ficha-nombre").value.trim() && !$("ficha-edad").value && !$("ficha-folio").value.trim(); }
+      function fichaExigir() {
+        if (!fichaVacia()) return true;
+        showToast("Escribe al menos nombre, edad o cama.");
+        $("ficha-nombre").focus();
+        return false;
+      }
+      document.querySelectorAll("[data-ficha-sexo]").forEach((b) => b.addEventListener("click", () => fichaSexoSet(b.dataset.fichaSexo)));
+      $("ficha-sexo").addEventListener("change", fichaSexoSync);
+      $("ficha-mas").addEventListener("change", fichaMasResumen);
+      $("btn-ficha-niega").addEventListener("click", () => { $("ficha-alergias").value = "Niega"; $("ficha-alergia-bl").checked = false; fichaMasResumen(); });
+      $("ficha-form").addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.isComposing) return;
+        const i = FICHA_ORDEN.indexOf(e.target.id);
+        if (i < 0) return;
+        e.preventDefault();
+        const sig = FICHA_ORDEN[i + 1];
+        if (sig) $(sig).focus(); else e.target.blur();
+      });
 
-      function openFichaModal() { renderFichaModal(); $("modal-ficha").classList.add("open"); }
+      function openFichaModal() {
+        renderFichaModal(); $("modal-ficha").classList.add("open");
+        const m = $("modal-ficha").querySelector(".modal"); if (m) m.scrollTop = 0;
+        if (!getActiveFicha()) $("ficha-nombre").focus();
+      }
       $("btn-new-patient").addEventListener("click", openFichaModal);
       $("btn-close-ficha").addEventListener("click", () => $("modal-ficha").classList.remove("open"));
       $("ficha-lista").addEventListener("click", (e) => {
@@ -3297,7 +3365,7 @@
         showToast("Paciente activo cambiado.");
       });
       $("btn-ficha-nuevo").addEventListener("click", () => { raScribePurge(); activeFichaId = null; renderFichaModal(); $("ficha-nombre").focus(); });
-      $("btn-ficha-guardar").addEventListener("click", () => {
+      function guardarFichaDesdeForm() {
         const obj = {
           id: activeFichaId || ("px_" + Date.now()),
           nombre: $("ficha-nombre").value.trim(), edad: parseFloat($("ficha-edad").value) || "",
@@ -3312,7 +3380,20 @@
         if (idx >= 0) fichas[idx] = obj; else fichas.unshift(obj);
         if (activeFichaId !== obj.id) raScribePurge();
         activeFichaId = obj.id; saveFichas(); syncFichaToApp(obj);
-        $("modal-ficha").classList.remove("open"); showToast("Ficha de piso guardada.");
+        return obj;
+      }
+      $("btn-ficha-guardar").addEventListener("click", () => {
+        if (!fichaExigir()) return;
+        guardarFichaDesdeForm();
+        $("modal-ficha").classList.remove("open");
+        showToast("Ficha de piso guardada.");
+      });
+      $("btn-ficha-nota").addEventListener("click", () => {
+        if (!fichaExigir()) return;
+        guardarFichaDesdeForm();
+        $("modal-ficha").classList.remove("open");
+        switchTab("tab-notas");
+        showToast("Paciente guardado. La nota ya trae sus datos.");
       });
       $("btn-ficha-borrar-todos").addEventListener("click", async () => {
         if (!await appConfirm("Borrar pacientes", "¿Eliminar todas las fichas locales de este turno?")) return;
@@ -3682,9 +3763,21 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 73 Pruebas Determinísticas de Medicina Interna
+      // 74 Pruebas Determinísticas de Medicina Interna
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.18 Alta rápida: esenciales a la vista, «Más datos» plegable, teclado numérico, botones M/F y «Guardar e ir a la nota»", () => {
+            const mas = $("ficha-mas"), esc = ["ficha-nombre", "ficha-edad", "ficha-peso", "ficha-folio", "ficha-dx", "ficha-alergias", "ficha-alergia-bl"];
+            const fueraDeMas = esc.every((id) => !!$(id) && !mas.contains($(id))), dentro = ["ficha-cr", "ficha-hiperk", "ficha-hepato"].every((id) => mas.contains($(id)));
+            const prev = $("ficha-sexo").value; $("ficha-sexo").value = ""; fichaSexoSet("M");
+            const mOn = $("ficha-sexo").value === "M" && document.querySelector('[data-ficha-sexo="M"]').classList.contains("is-active");
+            fichaSexoSet("F");
+            const segOk = mOn && $("ficha-sexo").value === "F" && document.querySelector('[data-ficha-sexo="F"]').classList.contains("is-active") && !document.querySelector('[data-ficha-sexo="M"]').classList.contains("is-active");
+            fichaSexoSet("F"); const toggleOk = $("ficha-sexo").value === ""; $("ficha-sexo").value = prev; fichaSexoSync();
+            return fueraDeMas && dentro && segOk && toggleOk && mas.tagName === "DETAILS" && $("ficha-edad").inputMode === "decimal" && $("ficha-peso").inputMode === "decimal" &&
+              $("btn-ficha-nota").classList.contains("btn-primary") && /ir a la nota/i.test($("btn-ficha-nota").textContent) && !$("btn-ficha-guardar").classList.contains("btn-primary") &&
+              FICHA_ORDEN[0] === "ficha-nombre" && $("btn-ficha-borrar-todos").closest(".modal-section") !== $("ficha-form");
+          }],
           ["v1.17 Escriba: RAScribe 1.0 cargado, botón montado en la Nota y autodiagnóstico del núcleo 12/12 con RACore", () => {
             if (!window.RAScribe || RAScribe.version !== "1.0.0" || !RAC || !raScribe) return false;
             const r = RAScribe.selfTest(RAC);
