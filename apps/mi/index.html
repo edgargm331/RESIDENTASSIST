@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MI Assist v1.13 · Tema "Base44" (Núcleo Resident Assist)
+       MI Assist v1.15 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -492,7 +492,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina Interna</span>
-        <h1>MI Assist <span class="spec-pill">MI · v1.13</span></h1>
+        <h1>MI Assist <span class="spec-pill">MI · v1.15</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente en piso"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -645,6 +645,9 @@
                 <label class="field">Solución IV<span class="select-wrap"><select class="na-in" id="na-sol"><option value="513">NaCl 3 % (513 mEq/L)</option><option value="154" selected>NaCl 0.9 % (154)</option><option value="130">Hartmann (130)</option><option value="77">NaCl 0.45 % (77)</option><option value="0">Dextrosa 5 % / Agua (0)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
               </div>
             </div>
+            <div class="inset" style="margin-top:10px">
+              <label class="field">Síntomas de la hiponatremia (ESE 2014)<span class="select-wrap"><select class="na-in" id="na-sint"><option value="0" selected>Sin síntomas / leves</option><option value="1">Moderados (náusea sin vómito, confusión, cefalea)</option><option value="2">Graves (vómito, somnolencia, convulsión, coma)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+            </div>
             <div class="metric-row metric-row-3">
               <div class="metric-box"><div class="metric-label">Na⁺ Corregido</div><div class="metric-val" id="na-corr">--</div><div class="metric-sub">Katz / Hillier</div></div>
               <div class="metric-box"><div class="metric-label">Osmolaridad</div><div class="metric-val" id="na-osm">--</div><div class="metric-sub">mOsm/kg (275–295)</div></div>
@@ -789,11 +792,11 @@
           </div>
         </div>
 
-        <!-- 7. FA: CHA2DS2-VASc & HAS-BLED -->
+        <!-- 7. FA: CHA2DS2-VA & HAS-BLED -->
         <div id="calc-fa" class="calc-panel">
           <div class="card">
-            <div class="card-head"><h3><svg class="ic gold"><use href="#i-heart"/></svg>Fibrilación Auricular: CHA₂DS₂-VASc &amp; HAS-BLED</h3><span class="badge ok" id="fa-badge">0 / 0</span></div>
-            <div class="mini-label">CHA₂DS₂-VASc (Riesgo tromboembólico)</div>
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-heart"/></svg>Fibrilación Auricular: CHA₂DS₂-VA &amp; HAS-BLED</h3><span class="badge ok" id="fa-badge">0 / 0</span></div>
+            <div class="mini-label">CHA₂DS₂-VA (Riesgo tromboembólico · sin el sexo, ESC 2024)</div>
             <div class="checks">
               <label class="check-pill"><input type="checkbox" class="fa-c" data-pts="1" value="IC" /> Insuf. cardiaca (+1)</label>
               <label class="check-pill"><input type="checkbox" class="fa-c" data-pts="1" value="HTA" /> Hipertensión (+1)</label>
@@ -802,7 +805,6 @@
               <label class="check-pill"><input type="checkbox" class="fa-c" data-pts="2" value="EVC/AIT" /> EVC / AIT (+2)</label>
               <label class="check-pill"><input type="checkbox" class="fa-c" data-pts="1" value="Vascular" /> Enf. vascular (+1)</label>
               <label class="check-pill"><input type="checkbox" class="fa-c" data-pts="1" id="fa-65" value="Edad 65-74" /> Edad 65–74 (+1)</label>
-              <label class="check-pill"><input type="checkbox" class="fa-c" data-pts="1" id="fa-fem" value="Mujer" /> Sexo femenino (+1)</label>
             </div>
             <div class="mini-label">HAS-BLED (Riesgo de sangrado)</div>
             <div class="checks">
@@ -818,7 +820,7 @@
             </div>
             <div id="fa-res" class="alert ok"></div>
             <div class="btn-stack"><button type="button" class="btn btn-secondary btn-lg" id="btn-fa-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button></div>
-            <div class="ref-text">ESC 2024 / AHA-ACC 2023 FA: CHA₂DS₂-VASc &ge;2 H / &ge;3 M indica anticoagulación oral (DOAC preferido salvo válvula mecánica/estenosis mitral).</div>
+            <div class="ref-text">ESC 2024 FA: CHA₂DS₂-VA (sin el sexo) &ge;2 indica anticoagulación oral; 1 punto: considerarla (DOAC preferido salvo válvula mecánica/estenosis mitral).</div>
           </div>
         </div>
 
@@ -967,7 +969,7 @@
             </div>
             <div id="sca-res" class="alert ok"></div>
             <div class="btn-stack"><button type="button" class="btn btn-primary btn-lg" id="btn-sca-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button></div>
-            <div class="ref-text">Antman et al., JAMA 2000 (TIMI UA/NSTEMI); ESC 2023 ACS Guidelines (IAMCEST: ICP primaria &lt;90–120 min o fibrinólisis si traslado &gt;120 min).</div>
+            <div class="ref-text">Antman et al., JAMA 2000 (TIMI UA/NSTEMI); ESC 2023 ACS Guidelines (IAMCEST: ICP primaria &lt;90–120 min o fibrinólisis si traslado &gt;120 min). Transfusión en infarto: Hb &lt;10 g/dL (MINT 2023).</div>
           </div>
         </div>
 
@@ -987,11 +989,12 @@
             <div class="mini-label danger-text">Disfunción VD / Alto riesgo</div>
             <div class="checks">
               <label class="check-pill danger-pill"><input type="checkbox" class="tep-hi" id="tep-choque" /> Choque / PAS &lt;90 mmHg sostenida (Alto riesgo → trombólisis)</label>
-              <label class="check-pill"><input type="checkbox" class="tep-hi" id="tep-vd" /> Dilatación VD (Eco/AngioTC) + Troponina elevada (Intermedio-alto)</label>
+              <label class="check-pill"><input type="checkbox" class="tep-hi" id="tep-vd" /> Disfunción / dilatación de VD (Eco o AngioTC)</label>
+              <label class="check-pill"><input type="checkbox" class="tep-hi" id="tep-trop" /> Troponina elevada</label>
             </div>
             <div id="tep-res" class="alert ok"></div>
             <div class="btn-stack"><button type="button" class="btn btn-primary btn-lg" id="btn-tep-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button></div>
-            <div class="ref-text">ESC 2019 Pulmonary Embolism Guidelines (sPESI 0 = bajo riesgo; Intermedio-alto = monitorización + HBPM/HNF; Alto riesgo = reperfusión/Alteplasa 100 mg en 2 h).</div>
+            <div class="ref-text">ESC 2019 Pulmonary Embolism Guidelines. Clases: bajo = sPESI 0 sin VD ni troponina; intermedio-bajo = sPESI &ge;1, o VD / troponina aislados; intermedio-alto = sPESI &ge;1 con VD y troponina (monitorización + HBPM/HNF); alto = inestabilidad hemodinámica (reperfusión/Alteplasa 100 mg en 2 h).</div>
           </div>
         </div>
 
@@ -1075,7 +1078,7 @@
               </div>
               <div class="grid-2" style="margin-top:10px">
                 <label class="field">Reticulocitos (%)<input type="number" class="ane-in" id="ane-ret" step="0.1" placeholder="1.2" /></label>
-                <label class="field">Contexto transfusión<span class="select-wrap"><select class="ane-in" id="ane-ctx"><option value="est">Estable sin SCA (&lt;7 g/dL)</option><option value="sca">SCA / Cardiopatía isq. (&lt;8 g/dL)</option><option value="sang">Sangrado activo / choque</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+                <label class="field">Contexto transfusión<span class="select-wrap"><select class="ane-in" id="ane-ctx"><option value="est">Estable sin SCA (&lt;7 g/dL)</option><option value="card">Cardiopatía crónica / cirugía cardiaca (&lt;8 g/dL · AABB 2023)</option><option value="sca">Infarto / SCA (&lt;10 g/dL · MINT 2023)</option><option value="sang">Sangrado activo / choque</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
               </div>
             </div>
             <div class="metric-row">
@@ -1084,7 +1087,7 @@
             </div>
             <div id="ane-res" class="alert"></div>
             <div class="btn-stack"><button type="button" class="btn btn-primary btn-lg" id="btn-ane-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button></div>
-            <div class="ref-text">IPR = [Ret% × (Hto / 45)] / factor maduración (Hto &ge;35: 1.0; 25–34: 1.5; 15–24: 2.0; &lt;15: 2.5); AABB 2023 Red Blood Cell Transfusion Guidelines.</div>
+            <div class="ref-text">IPR = [Ret% × (Hto / 45)] / factor maduración (Hto &ge;35: 1.0; 25–34: 1.5; 15–24: 2.0; &lt;15: 2.5); AABB 2023 Red Blood Cell Transfusion Guidelines; infarto de miocardio con anemia: transfundir con Hb &lt;10 g/dL (MINT 2023).</div>
           </div>
         </div>
       </div>
@@ -1398,7 +1401,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MI Assist v1.13</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>MI Assist v1.15</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico para Medicina Interna. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1459,7 +1462,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.13</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.15</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1495,8 +1498,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (64 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (64)</button>
+        <h4>Autodiagnóstico determinístico (68 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (68)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1600,7 +1603,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MI ASSIST)
       ======================================================= */
-      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.13", prefix: "ra_v1_" };
+      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.15", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1872,7 +1875,7 @@
           const mlHr = volMax8 / 24;
           lines.push("• Con 1 L de la solución elegida, Na⁺ cambia <strong>" + (r.deltaPerL >= 0 ? "+" : "") + r.deltaPerL.toFixed(1) + " mEq/L</strong>. Tope seguro (&le;8 mEq/L en 24 h): máx. <strong>" + Math.round(volMax8) + " mL/24h (~" + Math.round(mlHr) + " mL/h)</strong>.");
         }
-        if (r.na < 125) lines.push("• <strong>Hiponatremia sintomática grave (convulsiones/coma):</strong> bolo de 100–150 mL de NaCl 3 % en 20 min (elevar 4–6 mEq/L agudo) y controlar Na⁺ cada 4–6 h.");
+        const rec3 = naCl3Rec(r.na, parseInt($("na-sint").value, 10)); if (rec3) lines.push(rec3);
         if (r.aguaDef !== null) lines.push("• <strong>Déficit de agua libre:</strong> " + r.aguaDef.toFixed(2) + " L (reponer lentamente en 48–72 h; bajar máximo 8–10 mEq/L/24 h).");
         $("na-res").className = "alert " + cls; $("na-res").innerHTML = lines.join("<br>");
         calcSummaries.sodio = "Sodio/Osm: Na medido " + r.na + " (corregido " + r.naCorr.toFixed(1) + " mEq/L), Osm " + Math.round(r.osm) + " mOsm/kg" + (r.aguaDef !== null ? ", déficit agua libre " + r.aguaDef.toFixed(2) + " L" : "") + (r.deltaPerL !== null ? ", Adrogué " + r.deltaPerL.toFixed(1) + " mEq/L por litro." : ".");
@@ -1884,6 +1887,21 @@
         const a = Number.isFinite(alb) && alb > 0 ? alb : 4.0;
         return ca + 0.8 * (4.0 - a);
       }
+      /* v1.14 (fila 65): MgSO₄ IV con TFG < 30: reducir dosis y no repetir sin Mg sérico (pura; sin TFG solo recuerda la regla). */
+      function mgIvAviso(tfg) {
+        return Number.isFinite(tfg) && tfg < 30
+          ? "⚠️ TFG <30 mL/min: reducir la dosis de MgSO₄ IV; no repetir sin Mg sérico."
+          : "Con TFG <30 mL/min: reducir la dosis de MgSO₄ IV; no repetir sin Mg sérico.";
+      }
+      /* v1.15 (fila 69): NaCl 3 % solo con síntomas moderados o graves (ESE 2014): grave 150 mL en 20 min, repetible hasta 2 veces más o hasta subir 5 mEq/L; moderado 150 mL una vez (pura). */
+      function naCl3Rec(na, sint) {
+        if (!Number.isFinite(na) || na >= 135) return "";
+        if (sint === 2) return "• <strong>Hiponatremia con síntomas graves (ESE 2014):</strong> NaCl 3 % 150 mL IV en 20 min; repetible hasta 2 veces más o hasta subir 5 mEq/L; medir Na⁺ a los 20 min de cada bolo.";
+        if (sint === 1) return "• <strong>Hiponatremia con síntomas moderados (ESE 2014):</strong> NaCl 3 % 150 mL IV, una sola vez; controlar Na⁺ después.";
+        return na < 125 ? "• NaCl 3 % no está indicada sin síntomas moderados o graves (ESE 2014): tratar la causa y vigilar." : "";
+      }
+      /* v1.15 (fila 69): umbral de Hb para transfundir; en infarto 10 g/dL (MINT 2023), si no 7 g/dL (pura). */
+      function umbralTransfHb(ctx) { return ctx === "sca" ? 10 : ctx === "card" ? 8 : 7; }
       function calcElec() {
         const k = parseFloat($("el-k").value), ca = parseFloat($("el-ca").value), alb = parseFloat($("el-alb").value), mg = parseFloat($("el-mg").value), ecg = $("el-ecg").checked;
         const caC = computeCaCorr(ca, alb);
@@ -1892,13 +1910,13 @@
         if (Number.isFinite(k)) {
           if (k >= 6.5 || (k >= 5.5 && ecg)) {
             cls = "danger"; kStat = "HiperK Grave";
-            lines.push("<strong>⛔ HIPERKALEMIA GRAVE / CAMBIOS ECG (K⁺ " + k + "):</strong> 1) <strong>Gluconato de calcio 10 % 1 g (10 mL) IV en 3–5 min</strong> (estabiliza membrana); 2) Insulina regular 10 UI IV + 25–50 g Dextrosa IV; 3) Salbutamol nebulizado 10–20 mg; 4) Furosemida IV / resinas o hemodiálisis.");
+            lines.push("<strong>⛔ HIPERKALEMIA GRAVE / CAMBIOS ECG (K⁺ " + k + "):</strong> 1) <strong>Gluconato de calcio 10 % 30 mL IV</strong> (UK Kidney Association 2023; velocidad POR PRECISAR; estabiliza membrana); 2) Insulina regular 10 UI IV + 25–50 g Dextrosa IV; 3) Salbutamol nebulizado 10–20 mg; 4) Furosemida IV / resinas o hemodiálisis.");
           } else if (k > 5.0) {
             cls = "warn"; kStat = "Hiperkalemia";
             lines.push("<strong>Hiperkalemia (" + k + " mEq/L):</strong> tomar ECG 12 derivaciones, suspender IECA/ARA-II/espironolactona/AINEs y valorar diurético de asa o resinas.");
           } else if (k < 2.5) {
             cls = "danger"; kStat = "HipoK Grave";
-            lines.push("<strong>⛔ HIPOKALEMIA GRAVE (K⁺ " + k + "):</strong> monitorización ECG continua; reposición IV por vía central (20–40 mEq/h máx.) o periférica (10 mEq/h, &le;40 mEq/L) + reponer MgSO₄ 2 g IV.");
+            lines.push("<strong>⛔ HIPOKALEMIA GRAVE (K⁺ " + k + "):</strong> monitorización ECG continua; reposición IV por vía central (20–40 mEq/h máx.) o periférica (10 mEq/h, &le;40 mEq/L) + reponer MgSO₄ 2 g IV.<br>" + mgIvAviso(parseFloat($("rx-tfg").value)));
           } else if (k < 3.5) {
             cls = "warn"; kStat = "Hipokalemia";
             lines.push("<strong>Hipokalemia (" + k + " mEq/L):</strong> KCl vía oral 40–80 mEq/día dividido (preferido si tolera) o KCl IV 10 mEq/h periférico; vigilar Mg²⁺.");
@@ -1908,7 +1926,7 @@
           if (caC > 12) { cls = "danger"; lines.push("<strong>Hipercalcemia moderada-grave (Ca corr " + caC.toFixed(2) + "):</strong> hidratación agresiva con NaCl 0.9 % (200–300 mL/h) + calcitonina/bisfosfonato."); }
           else if (caC < 8.5) { if (cls === "ok") cls = "warn"; lines.push("<strong>Hipocalcemia (Ca corr " + caC.toFixed(2) + "):</strong> si sintomática/QT largo → Gluconato de calcio 1–2 g IV lento."); }
         }
-        if (Number.isFinite(mg) && mg < 1.7) { if (cls === "ok") cls = "warn"; lines.push("<strong>Hipomagnesemia (Mg " + mg + "):</strong> Sulfato de magnesio 2 g IV en 1–2 h (necesario para corregir hipoK/hipoCa)."); }
+        if (Number.isFinite(mg) && mg < 1.7) { if (cls === "ok") cls = "warn"; lines.push("<strong>Hipomagnesemia (Mg " + mg + "):</strong> Sulfato de magnesio 2 g IV en 1–2 h (necesario para corregir hipoK/hipoCa).<br>" + mgIvAviso(parseFloat($("rx-tfg").value))); }
         $("el-kstat").textContent = kStat;
         $("el-badge").textContent = Number.isFinite(k) ? "K " + k : (caC !== null ? "Ca " + caC.toFixed(1) : "--");
         $("el-badge").className = "badge " + cls;
@@ -2024,20 +2042,21 @@
         calcSummaries.hepato = "Evaluación hepática: " + [r.cp ? "Child-Pugh " + r.cpClass + " (" + r.cp + " pts)" : "", r.meldNa !== null ? "MELD-Na " + r.meldNa : "", r.maddrey !== null ? "Maddrey " + r.maddrey.toFixed(1) : "", r.gasa !== null ? "GASA " + r.gasa.toFixed(2) : ""].filter(Boolean).join(" | ") + ".";
       }
 
-      // 7. FA: CHA2DS2-VASc & HAS-BLED
+      // 7. FA: CHA2DS2-VA & HAS-BLED
+      /* v1.15 (fila 69): CHA₂DS₂-VA (ESC 2024), sin el sexo: ≥2 indicada, 1 considerar, 0 ninguna (pura). */
+      function faIndicacion(ch) { return ch >= 2 ? "indicada" : ch === 1 ? "considerar" : "ninguna"; }
       function calcFa() {
         if ($("fa-75").checked && $("fa-65").checked) $("fa-65").checked = false;
         let ch = 0; document.querySelectorAll(".fa-c:checked").forEach((e) => ch += Number(e.dataset.pts));
         const hb = document.querySelectorAll(".fa-h:checked").length;
-        const isF = $("fa-fem").checked;
-        const ind = (!isF && ch >= 2) || (isF && ch >= 3);
-        const mod = (!isF && ch === 1) || (isF && ch === 2);
+        const ind = faIndicacion(ch) === "indicada";
+        const mod = faIndicacion(ch) === "considerar";
         const cls = ind ? "danger" : mod ? "warn" : "ok";
         $("fa-badge").textContent = "CHA₂ " + ch + " · HB " + hb; $("fa-badge").className = "badge " + cls;
         $("tile-fa-val").textContent = ch + " / " + hb;
         $("fa-res").className = "alert " + cls;
-        $("fa-res").innerHTML = "<strong>CHA₂DS₂-VASc: " + ch + " · HAS-BLED: " + hb + "</strong><br>" + (ind ? "<strong>Anticoagulación oral INDICADA</strong> (Apixabán / Rivaroxabán / Dabigatrán según TFG, o Warfarina si prótesis mecánica/EM)." : mod ? "Considerar anticoagulación oral individualizada." : "Bajo riesgo: no requiere anticoagulación.") + (hb >= 3 ? "<br>⚠️ HAS-BLED &ge;3: corregir factores modificables (PA, AINEs, alcohol), NO contraindica por sí solo." : "");
-        calcSummaries.fa = "Fibrilación auricular: CHA₂DS₂-VASc " + ch + " pts, HAS-BLED " + hb + " pts — " + (ind ? "anticoagulación indicada." : mod ? "valorar anticoagulación." : "bajo riesgo.");
+        $("fa-res").innerHTML = "<strong>CHA₂DS₂-VA: " + ch + " · HAS-BLED: " + hb + "</strong><br>" + (ind ? "<strong>Anticoagulación oral INDICADA</strong> (Apixabán / Rivaroxabán / Dabigatrán según TFG, o Warfarina si prótesis mecánica/EM)." : mod ? "Considerar anticoagulación oral individualizada." : "Bajo riesgo: no requiere anticoagulación.") + (hb >= 3 ? "<br>⚠️ HAS-BLED &ge;3: corregir factores modificables (PA, AINEs, alcohol), NO contraindica por sí solo." : "");
+        calcSummaries.fa = "Fibrilación auricular: CHA₂DS₂-VA " + ch + " pts, HAS-BLED " + hb + " pts — " + (ind ? "anticoagulación indicada." : mod ? "valorar anticoagulación." : "bajo riesgo.");
       }
 
       // 8. PADUA (ETV MÉDICO)
@@ -2133,17 +2152,26 @@
       }
 
       // 12. TEP: sPESI & ESTRATIFICACIÓN
+      /* v1.15 (fila 69): clases de riesgo de TEP, ESC 2019 (pura). */
+      const TEP_ETIQ = { "alto": "ALTO RIESGO", "intermedio-alto": "Intermedio-alto", "intermedio-bajo": "Intermedio-bajo", "bajo": "Bajo riesgo" };
+      function tepClase(sp, choque, vd, trop) {
+        if (choque) return "alto";
+        if (sp >= 1 && vd && trop) return "intermedio-alto";
+        if (sp >= 1 || vd || trop) return "intermedio-bajo";
+        return "bajo";
+      }
       function calcTep() {
         const sp = document.querySelectorAll(".tep-sp:checked").length;
-        const ch = $("tep-choque").checked, vd = $("tep-vd").checked;
-        const cls = ch ? "danger" : (sp >= 1 || vd) ? "warn" : "ok";
-        const cat = ch ? "ALTO RIESGO" : (sp >= 1 && vd) ? "Intermedio-Alto" : sp >= 1 ? "Intermedio" : "Bajo Riesgo";
+        const ch = $("tep-choque").checked, vd = $("tep-vd").checked, trop = $("tep-trop").checked;
+        const cl = tepClase(sp, ch, vd, trop);
+        const cls = cl === "alto" ? "danger" : cl === "bajo" ? "ok" : "warn";
+        const cat = TEP_ETIQ[cl];
         $("tep-badge").textContent = cat; $("tep-badge").className = "badge " + cls;
         $("tile-tep-val").textContent = ch ? "Alto!" : "sPESI " + sp;
         $("tile-tep-val").className = "tile-val" + (cls !== "ok" ? " lvl-" + cls : "");
         $("tep-res").className = "alert " + cls;
-        $("tep-res").innerHTML = "<strong>TEP — " + cat + " (sPESI " + sp + ")</strong><br>" + (ch ? "<strong>⛔ Choque / hipotensión sostenida:</strong> HNF IV + valorar <strong>trombólisis sistémica</strong> (Alteplasa 100 mg en 2 h) o trombectomía de rescate." : (sp >= 1 && vd) ? "Monitorización estrecha + HBPM/HNF terapéutica (rescate trombolítico si deterioro hemodinámico)." : sp >= 1 ? "Hospitalización y anticoagulación terapéutica (HBPM o DOAC)." : "Bajo riesgo (mortalidad 30 d ~1 %): anticoagulación terapéutica (DOAC).");
-        calcSummaries.tep = "TEP: " + cat + " (sPESI " + sp + ").";
+        $("tep-res").innerHTML = "<strong>TEP — " + cat + " (sPESI " + sp + " · ESC 2019)</strong><br>" + (ch ? "<strong>⛔ Choque / hipotensión sostenida:</strong> HNF IV + valorar <strong>trombólisis sistémica</strong> (Alteplasa 100 mg en 2 h) o trombectomía de rescate." : cl === "intermedio-alto" ? "Monitorización estrecha + HBPM/HNF terapéutica (rescate trombolítico si deterioro hemodinámico)." : cl === "intermedio-bajo" ? "Hospitalización y anticoagulación terapéutica (HBPM o DOAC)." : "Bajo riesgo (mortalidad 30 d ~1 %): anticoagulación terapéutica (DOAC).");
+        calcSummaries.tep = "TEP: " + cat + " (sPESI " + sp + ", ESC 2019).";
         updateUrgDot();
       }
 
@@ -2233,14 +2261,14 @@
         $("ane-ipr-sub").textContent = ipr !== null ? (ipr >= 2 ? "Regenerativa (≥2)" : "Arregenerativa (<2)") : "<2 arregenerativa";
         $("ane-morf").textContent = morf;
         if (!Number.isFinite(hb)) { $("ane-badge").textContent = "--"; $("tile-ane-val").textContent = "--"; $("ane-res").innerHTML = ""; return; }
-        const umbral = ctx === "sca" ? 8 : 7;
+        const umbral = umbralTransfHb(ctx);
         const transf = ctx === "sang" || hb < umbral;
         const cls = transf ? "danger" : hb < 10 ? "warn" : "ok";
         $("ane-badge").textContent = "Hb " + hb; $("ane-badge").className = "badge " + cls;
         $("tile-ane-val").textContent = "Hb " + hb;
         $("tile-ane-val").className = "tile-val" + (cls !== "ok" ? " lvl-" + cls : "");
         $("ane-res").className = "alert " + cls;
-        $("ane-res").innerHTML = "<strong>Hb " + hb + " g/dL · " + morf + (ipr !== null ? " · IPR " + ipr.toFixed(2) : "") + "</strong><br>" + (transf ? "<strong>⛔ INDICACIÓN DE TRANSFUSIÓN (CE):</strong> por debajo del umbral AABB (&lt;" + umbral + " g/dL o sangrado activo). Transfundir 1 unidad y reevaluar." : "Por encima del umbral transfusional restrictivo (&ge;" + umbral + " g/dL): estudiar etiología (ferritina, B12/folatos, hemólisis) antes de transfundir.");
+        $("ane-res").innerHTML = "<strong>Hb " + hb + " g/dL · " + morf + (ipr !== null ? " · IPR " + ipr.toFixed(2) : "") + "</strong><br>" + (transf ? "<strong>⛔ INDICACIÓN DE TRANSFUSIÓN (CE):</strong> por debajo del umbral " + (ctx === "sca" ? "MINT 2023" : "AABB") + " (&lt;" + umbral + " g/dL o sangrado activo). Transfundir 1 unidad y reevaluar." : "Por encima del umbral transfusional (&ge;" + umbral + " g/dL): estudiar etiología (ferritina, B12/folatos, hemólisis) antes de transfundir.");
         calcSummaries.anemia = "Anemia: Hb " + hb + " g/dL (" + morf + ")" + (ipr !== null ? ", IPR " + ipr.toFixed(2) : "") + " — " + (transf ? "cumple umbral transfusional." : "sin indicación transfusional actual.");
         updateUrgDot();
       }
@@ -2309,7 +2337,7 @@
         furosemida: { gen: "Furosemida", pres: "tabletas de 40 mg", mg: 40, uni: "tableta", via: "oral", max: 240 },
         espironolactona: { gen: "Espironolactona", pres: "tabletas de 25 mg", mg: 25, uni: "tableta", via: "oral", max: 100, avoidK: true, minTfg: 30 },
         bisoprolol: { gen: "Bisoprolol", pres: "tabletas de 2.5 mg", mg: 2.5, uni: "tableta", via: "oral", max: 10 },
-        atorvastatina: { gen: "Atorvastatina", pres: "tabletas de 40 mg", mg: 40, uni: "tableta", via: "oral", max: 80, teratogen: true },
+        atorvastatina: { gen: "Atorvastatina", pres: "tabletas de 40 mg", mg: 40, uni: "tableta", via: "oral", max: 80, teratogen: true, tfgTope: { tfg: 60, max: 20 } },
         aas: { gen: "Ácido acetilsalicílico", pres: "tabletas de 100 mg", mg: 100, uni: "tableta", via: "oral", max: 300 },
         apixaban: { gen: "Apixabán", pres: "tabletas de 5 mg (2.5 mg si cumple 2: ≥80a, ≤60kg, Cr ≥1.5)", mg: 5, uni: "tableta", via: "oral", max: 10 },
         amoxiclav: { gen: "Amoxicilina con ácido clavulánico", pres: "tabletas de 875 mg/125 mg", mg: 875, uni: "tableta", via: "oral", max: 1750, bl: true },
@@ -2345,11 +2373,11 @@
           return { title: "Cetoacidosis Diabética (CAD) / EHH", diag: "Cetoacidosis diabética / EHH", guide: g, items: [], indic: "" };
         }
         if (proto === "hiperk") {
-          const g = "PROTOCOLO: HIPERKALEMIA AGUDA (K⁺ >5.5–6.0 O CAMBIOS ECG)\n1. Estabilización de membrana (si cambios ECG o K⁺ ≥6.5): Gluconato de calcio 10 % 1 g (10 mL) IV en 3–5 min (repetir en 5 min si persiste).\n2. Redistribución (Shift): Insulina regular 10 UI IV + 25–50 g Dextrosa IV (vigilar glucemia c/30–60 min) + Salbutamol nebulizado 10–20 mg.\n3. Eliminación: Furosemida 40–80 mg IV (si conserva uresis), Ciclosilicato de sodio-zirconio / Patiromero o Hemodiálisis de urgencia si refractaria/anuria.";
+          const g = "PROTOCOLO: HIPERKALEMIA AGUDA (K⁺ >5.5–6.0 O CAMBIOS ECG · UK Kidney Association 2023)\n1. Estabilización de membrana (si cambios ECG o K⁺ ≥6.5): Gluconato de calcio 10 % 30 mL IV (UK Kidney Association 2023; velocidad de infusión POR PRECISAR); repetir en 5 min si persisten los cambios en el ECG.\n2. Redistribución (Shift): Insulina regular 10 UI IV + 25–50 g Dextrosa IV (vigilar glucemia c/30–60 min) + Salbutamol nebulizado 10–20 mg.\n3. Eliminación: Furosemida 40–80 mg IV (si conserva uresis), Ciclosilicato de sodio-zirconio / Patiromero o Hemodiálisis de urgencia si refractaria/anuria.";
           return { title: "Hiperkalemia Aguda", diag: "Hiperkalemia", guide: g, items: [], indic: "" };
         }
         if (proto === "nac") {
-          let g = "PROTOCOLO: NEUMONÍA HOSPITALARIA (NAC PISO / NIH-NAV)\n";
+          let g = "PROTOCOLO: NEUMONÍA HOSPITALARIA (NAC PISO / NIH-NAV · ATS/IDSA 2019 · IDSA/ATS 2016)\n";
           if (c.nacNih) {
             const pip = tfg < 40 ? "2.25–3.375 g IV c/6h (ajustado TFG)" : "4.5 g IV c/6h";
             g += "• Nosocomial (NIH/NAV) o riesgo Pseudomonas/SARM: Piperacilina-tazobactam " + pip + " (o Cefepima 2 g c/8h) + Vancomicina 15–20 mg/kg IV c/8–12h (o Linezolid 600 mg c/12h).\n";
@@ -2362,7 +2390,7 @@
           return { title: "Neumonía (NAC / NIH)", diag: "Neumonía adquirida en la comunidad", guide: g, items: c.alergiaBL ? [it("levofloxacino", 1, 24, 5)] : [it("amoxiclav", 1, 12, 5), it("azitromicina", 1, 24, 5)], indic: "Completar antibiótico, hidratación y cita de control.\nAcudir a Urgencias si: falta de aire, saturación <92 %, fiebre persistente o confusión." };
         }
         if (proto === "ivu") {
-          const g = "PROTOCOLO: IVU COMPLICADA / PIELONEFRITIS / UROSEPSIS\n• Tomar urocultivo y hemocultivos antes de la 1ª dosis.\n• Comunitaria: Ceftriaxona 1–2 g IV c/24h (alergia BL: Aztreonam o Ciprofloxacino según resistencia local).\n• Riesgo BLEE / sonda / hospitalización reciente: Ertapenem 1 g IV c/24h (500 mg si TFG <30) o Meropenem 1 g IV c/8h (ajustado por TFG).\n• Desescalar a vía oral con antibiograma; duración 7–10 días.\n• Nitrofurantoína NO se usa en pielonefritis ni IVU complicada (no alcanza niveles en el riñón; IDSA 2025): solo en cistitis no complicada.";
+          const g = "PROTOCOLO: IVU COMPLICADA / PIELONEFRITIS / UROSEPSIS (IDSA 2025)\n• Tomar urocultivo y hemocultivos antes de la 1ª dosis.\n• Comunitaria: Ceftriaxona 1–2 g IV c/24h (alergia BL: Aztreonam o Ciprofloxacino según resistencia local).\n• Riesgo BLEE / sonda / hospitalización reciente: Ertapenem 1 g IV c/24h (500 mg si TFG <30) o Meropenem 1 g IV c/8h (ajustado por TFG).\n• Desescalar a vía oral con antibiograma; duración 7–10 días.\n• Nitrofurantoína NO se usa en pielonefritis ni IVU complicada (no alcanza niveles en el riñón; IDSA 2025): solo en cistitis no complicada.";
           return { title: "IVU Complicada / Pielonefritis", diag: "Infección de vías urinarias complicada", guide: g, items: [], indic: "" };
         }
         if (proto === "ic") {
@@ -2370,7 +2398,7 @@
           if (!c.hiperK && !c.embarazo) items.push(it("losartan", 1, 24, 30));
           if (tfg >= 20) items.push(it("empagliflozina", 1, 24, 30));
           if (!c.hiperK && tfg >= 30) items.push(it("espironolactona", 1, 24, 30, "control de K⁺ y Cr en 7–14 días"));
-          const g = "PROTOCOLO: INSUFICIENCIA CARDIACA (DESCOMPENSACIÓN Y GDMT)\n• Fase aguda congestiva: Furosemida IV 1–2.5× dosis oral previa; meta uresis >100–150 mL/h y balance negativo controlado.\n• 4 Pilares al egreso (ICFEr): ARNI/IECA/ARA-II + Betabloqueador + ARM (Espironolactona) + iSGLT2 (Empagliflozina/Dapagliflozina).";
+          const g = "PROTOCOLO: INSUFICIENCIA CARDIACA (DESCOMPENSACIÓN Y GDMT · ESC 2021 · AHA/ACC/HFSA 2022)\n• Fase aguda congestiva: Furosemida IV 1–2.5× dosis oral previa; meta uresis >100–150 mL/h y balance negativo controlado.\n• 4 Pilares al egreso (ICFEr): ARNI/IECA/ARA-II + Betabloqueador + ARM (Espironolactona) + iSGLT2 (Empagliflozina/Dapagliflozina).";
           return { title: "Insuficiencia Cardiaca (GDMT)", diag: "Insuficiencia cardiaca crónica compensada", guide: g, items, indic: "Restricción de sal (<2 g/día), pesarse todas las mañanas y llevar bitácora.\nAcudir a Urgencias si: sube >2 kg en 3 días, aumenta falta de aire al acostarse o hinchazón en piernas." };
         }
         if (proto === "epoc") {
@@ -2378,15 +2406,15 @@
           return { title: "EPOC Exacerbado (GOLD)", diag: "Exacerbación aguda de EPOC", guide: g, items: [it("prednisona", 2, 24, 5, "por la mañana con desayuno"), it("amoxiclav", 1, 12, 5)], indic: "Suspensión absoluta de tabaco, uso correcto de inhaladores con espaciador.\nAcudir a Urgencias si: somnolencia, confusión, falta de aire en reposo o coloración azulada en labios." };
         }
         if (proto === "cirrosis") {
-          const g = "PROTOCOLO: CIRROSIS DESCOMPENSADA (PBE / ENCEFALOPATÍA / ASCITIS)\n• PBE (PMN ≥250/mm³ en ascitis): Ceftriaxona 2 g IV c/24h × 5 días + Albúmina IV 1.5 g/kg día 1 y 1.0 g/kg día 3.\n• Encefalopatía hepática: Lactulosa 30 mL VO c/8–12h titulada a 2–3 evacuaciones blandas/día + Rifaximina 550 mg c/12h; buscar precipitantes (infección, HDA, hipoK, estreñimiento).\n• Ascitis: Espironolactona 100 mg + Furosemida 40 mg (relación 100:40) + restricción sodio <2 g/día.";
+          const g = "PROTOCOLO: CIRROSIS DESCOMPENSADA (PBE / ENCEFALOPATÍA / ASCITIS · AASLD 2021 · AASLD/EASL 2014)\n• PBE (PMN ≥250/mm³ en ascitis): Ceftriaxona 2 g IV c/24h × 5 días + Albúmina IV 1.5 g/kg día 1 y 1.0 g/kg día 3.\n• Encefalopatía hepática: Lactulosa 30 mL VO c/8–12h titulada a 2–3 evacuaciones blandas/día + Rifaximina 550 mg c/12h; buscar precipitantes (infección, HDA, hipoK, estreñimiento).\n• Ascitis: Espironolactona 100 mg + Furosemida 40 mg (relación 100:40) + restricción sodio <2 g/día.";
           return { title: "Cirrosis: PBE / Encefalopatía / Ascitis", diag: "Cirrosis hepática descompensada", guide: g, items: [it("lactulosa", 1, 12, 14, "ajustar para lograr 2–3 evacuaciones pastosas al día")], indic: "Dieta sin sal agregada, cero alcohol, evitar estrictamente AINEs y sedantes.\nAcudir a Urgencias si: somnolencia, confusión, fiebre, dolor abdominal, vómito con sangre o evacuaciones negras." };
         }
         // alta crónicos
         const items = [];
         if (tfg >= 45) items.push(it("metformina", 1, 12, 30, "con alimentos"));
         items.push(c.hiperK || c.embarazo ? it("amlodipino", 1, 24, 30) : it("losartan", 1, 24, 30));
-        if (!c.embarazo) items.push(it("atorvastatina", 1, 24, 30, "por la noche"));
-        const g = "PROTOCOLO: ALTA CRÓNICOS MEDICINA INTERNA (DM2 / HAS / RCV)\n• Conciliación medicamentosa completa al egreso y educación sobre metas (PA <130/80, HbA1c <7 %, LDL según riesgo CV).\n• Verificar función renal y K⁺ en 1–2 semanas si se iniciaron IECA/ARA-II/ARM/iSGLT2." + (tfg >= 30 && tfg < 45 ? "\n• Metformina: si ya la tomaba, máximo 1,000 mg/día; no iniciar con TFG 30–44 (FDA 2016, KDIGO 2022)." : "");
+        if (!c.embarazo) items.push(it("atorvastatina", tfg < 60 ? 0.5 : 1, 24, 30, "por la noche"));
+        const g = "PROTOCOLO: ALTA CRÓNICOS MEDICINA INTERNA (DM2 / HAS / RCV · ADA 2026 · KDIGO 2013 (lípidos))\n• Conciliación medicamentosa completa al egreso y educación sobre metas (PA <130/80, HbA1c <7 %, LDL según riesgo CV).\n• Verificar función renal y K⁺ en 1–2 semanas si se iniciaron IECA/ARA-II/ARM/iSGLT2." + (tfg >= 30 && tfg < 45 ? "\n• Metformina: si ya la tomaba, máximo 1,000 mg/día; no iniciar con TFG 30–44 (FDA 2016, KDIGO 2022)." : "") + (tfg < 60 && !c.embarazo ? "\n• Atorvastatina con TFG <60 (ERC sin diálisis): máximo 20 mg/día (KDIGO 2013); se propone media tableta de 40 mg (20 mg)." : "");
         return { title: "Alta Crónicos Medicina Interna", diag: "Diabetes mellitus tipo 2 + Hipertensión arterial sistémica", guide: g, items, indic: "Llevar bitácora de presión arterial y glucosa capilar a su cita de control en 2–4 semanas.\nAcudir a Urgencias si: glucosa <70 o >300 mg/dL con malestar, dolor de pecho, falta de aire o déficit neurológico súbito." };
       }
 
@@ -2416,6 +2444,10 @@
           if (d.maxTfg30a44 && Number.isFinite(ctx.tfg) && ctx.tfg >= d.minTfg && ctx.tfg < 45) {
             warns.push("⚠️ TFG 30–44: " + d.gen + " máximo " + d.maxTfg30a44.toLocaleString("en-US") + " mg/día; no iniciar con TFG 30–44 (FDA 2016, KDIGO 2022).");
             if (fx.dailyMg > d.maxTfg30a44) warns.push("⛔ Dosis diaria de " + d.gen + " (" + fx.dailyMg + " mg/d) excede el máximo con TFG 30–44 (" + d.maxTfg30a44.toLocaleString("en-US") + " mg/d).");
+          }
+          if (d.tfgTope && Number.isFinite(ctx.tfg) && ctx.tfg < d.tfgTope.tfg) {
+            warns.push("⚠️ ERC sin diálisis (TFG <" + d.tfgTope.tfg + "): " + d.gen + " máximo " + d.tfgTope.max + " mg/día (KDIGO 2013).");
+            if (fx.dailyMg > d.tfgTope.max) warns.push("⛔ Dosis diaria de " + d.gen + " (" + fx.dailyMg + " mg/d) excede el tope con ERC sin diálisis (" + d.tfgTope.max + " mg/d; KDIGO 2013).");
           }
           if (d.avoidK && ctx.hiperK) warns.push("⛔ HIPERKALEMIA: " + d.gen + " eleva K⁺ sérico.");
           if (d.teratogen && ctx.embarazo) warns.push("⛔ EMBARAZO: evitar " + d.gen + ".");
@@ -3378,7 +3410,7 @@
         { lbl: "Insulina Basal-Bolo / Basal-Plus en Piso", tag: "Piso", fn: () => { switchTab("tab-calc"); switchCalcPanel("insulina"); } },
         { lbl: "Función Renal: CKD-EPI, LRA KDIGO & FeNa", tag: "Piso", fn: () => { switchTab("tab-calc"); switchCalcPanel("renal"); } },
         { lbl: "Hepatopatía: Child-Pugh, MELD-Na, Maddrey & GASA", tag: "Piso", fn: () => { switchTab("tab-calc"); switchCalcPanel("hepato"); } },
-        { lbl: "FA: CHA₂DS₂-VASc & HAS-BLED", tag: "Piso", fn: () => { switchTab("tab-calc"); switchCalcPanel("fa"); } },
+        { lbl: "FA: CHA₂DS₂-VA & HAS-BLED", tag: "Piso", fn: () => { switchTab("tab-calc"); switchCalcPanel("fa"); } },
         { lbl: "Escala de Padua (Tromboprofilaxis MI)", tag: "Piso", fn: () => { switchTab("tab-calc"); switchCalcPanel("padua"); } },
         { lbl: "Cetoacidosis (CAD) & EHH (Insulina IV / K⁺)", tag: "Crítico", fn: () => { switchTab("tab-urg"); switchCalcPanel("cad"); } },
         { lbl: "Sepsis & Escala SOFA (0–24)", tag: "Crítico", fn: () => { switchTab("tab-urg"); switchCalcPanel("sofa"); } },
@@ -3422,7 +3454,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 64 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 68 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3537,9 +3569,13 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 64 Pruebas Determinísticas de Medicina Interna
+      // 68 Pruebas Determinísticas de Medicina Interna
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.15 Fila 69: TEP en 4 clases ESC 2019 (VD aislado con sPESI 0 = intermedio-bajo; sPESI ≥1 con VD y troponina = intermedio-alto; choque = alto); CHA₂DS₂-VA sin sexo (2 indica, 1 considera, 0 no) y ya no existe la casilla de sexo; infarto transfunde con Hb <10 (MINT 2023)", () => tepClase(0, false, false, false) === "bajo" && tepClase(0, false, true, false) === "intermedio-bajo" && tepClase(1, false, false, true) === "intermedio-bajo" && tepClase(0, false, true, true) === "intermedio-bajo" && tepClase(1, false, true, true) === "intermedio-alto" && tepClase(3, true, false, false) === "alto" && faIndicacion(2) === "indicada" && faIndicacion(1) === "considerar" && faIndicacion(0) === "ninguna" && !$("fa-fem") && umbralTransfHb("sca") === 10 && umbralTransfHb("est") === 7],
+          ["v1.15 Fila 69 y 72: NaCl 3 % solo con síntomas (grave 150 mL en 20 min repetible, moderado 150 mL una vez, sin síntomas no); hiperkalemia con gluconato de calcio 10 % 30 mL (UKKA 2023); los 8 protocolos citan guía y año", () => { const g = naCl3Rec(120, 2), m = naCl3Rec(120, 1), n0 = naCl3Rec(120, 0); const hk = buildProtocolData("hiperk", {}).guide; return g.indexOf("150 mL") > -1 && g.indexOf("20 min") > -1 && g.indexOf("repetible") > -1 && m.indexOf("150 mL") > -1 && m.indexOf("una sola vez") > -1 && n0.indexOf("no está indicada") > -1 && naCl3Rec(130, 0) === "" && naCl3Rec(140, 2) === "" && hk.indexOf("30 mL") > -1 && hk.indexOf("(10 mL)") === -1 && hk.indexOf("UK Kidney Association 2023") > -1 && ["cad", "hiperk", "nac", "ivu", "ic", "epoc", "cirrosis", "alta"].every((p) => /^PROTOCOLO: [^\n]*\((?:[^()\n]|\([^()\n]*\))*\d{4}(?:[^()\n]|\([^()\n]*\))*\)/.test(buildProtocolData(p, {}).guide)); }],
+          ["v1.15 fix1: umbral transfusional en 3 opciones (estable <7, cardiopatía/cirugía cardiaca <8, SCA <10) y la lista trae la opción cardiopatía", () => umbralTransfHb("est") === 7 && umbralTransfHb("card") === 8 && umbralTransfHb("sca") === 10 && !!document.querySelector("#ane-ctx option[value=card]")],
+          ["v1.14 Fila 65 (KDIGO 2013): atorvastatina con TFG <60 tope 20 mg (40 mg bloquea, 20 mg solo avisa, TFG 75 sin aviso); MgSO₄ IV con TFG <30 avisa «no repetir sin Mg sérico»", () => { const v = (c, f) => validateReceta([{ key: "atorvastatina", cant: c, freq: 24, dias: 30 }], { tfg: f }); return v(1, 45).some((w) => w.indexOf("⛔") === 0 && w.indexOf("20 mg") > -1) && v(0.5, 45).length === 1 && v(0.5, 45)[0].indexOf("⚠️") === 0 && v(1, 75).length === 0 && mgIvAviso(25).indexOf("⚠️") === 0 && mgIvAviso(25).indexOf("no repetir sin Mg sérico") > -1 && mgIvAviso(60).indexOf("⚠️") === -1; }],
           ["v1.12 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", () => !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })()],
           ["v1.11 Guía de protocolo legible (RA_PV 1.0): pasos en tarjetas, ⛔ en rojo, POR PRECISAR resaltado, Máx./Pediátrico/Renal separados; el texto original para Copiar y Nota no cambia", () => !!window.RA_PV && window.RA_PV.selfTest("rx-output")],
           ["Gaso normal (7.40 / 40 / 24)", () => computeGaso(7.40, 40, 24, 140, 104, 4.0, 1.0, "agudo").cls === "ok"],
