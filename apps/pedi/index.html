@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.18 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.19 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -497,7 +497,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.18</span></h1>
+        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.19</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1181,7 +1181,7 @@
 
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
             <label for="nota-input" style="font-size:13.5px;font-weight:650;color:var(--text-2)">Resumen clínico / exploración / antecedentes perinatales y plan</label>
-            <button type="button" class="btn btn-secondary btn-sm no-print" id="btn-nota-clear">Limpiar</button>
+            <span style="display:flex;gap:6px;align-items:center"><span id="nota-scribe-host" class="no-print" style="display:contents"></span><button type="button" class="btn btn-secondary btn-sm no-print" id="btn-nota-clear">Limpiar</button></span>
           </div>
           <textarea id="nota-input" placeholder="Interrogatorio indirecto (madre/padre), TEP, exploración física por aparatos, esquema de vacunación y plan..."></textarea>
           <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-top:6px">
@@ -1355,7 +1355,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.18</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.19</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1415,7 +1415,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.18</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.19</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1451,8 +1451,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (69 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (69)</button>
+        <h4>Autodiagnóstico determinístico (73 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (73)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1548,7 +1548,9 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <link rel="stylesheet" href="../../core/ra-scribe-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
+  <script src="../../core/ra-scribe-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1556,7 +1558,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.18", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.19", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -3216,10 +3218,11 @@
       $("btn-close-ficha").addEventListener("click", () => $("modal-ficha").classList.remove("open"));
       $("ficha-lista").addEventListener("click", (e) => {
         const b = e.target.closest("[data-fid]"); if (!b) return;
+        if (activeFichaId !== b.dataset.fid) raScribePurge();
         activeFichaId = b.dataset.fid; saveFichas(); renderFichaModal(); syncFichaToApp(getActiveFicha());
         showToast("Paciente activo cambiado.");
       });
-      $("btn-ficha-nuevo").addEventListener("click", () => { activeFichaId = null; renderFichaModal(); $("ficha-nombre").focus(); });
+      $("btn-ficha-nuevo").addEventListener("click", () => { raScribePurge(); activeFichaId = null; renderFichaModal(); $("ficha-nombre").focus(); });
       $("btn-ficha-guardar").addEventListener("click", () => {
         const obj = {
           id: activeFichaId || ("px_" + Date.now()),
@@ -3231,19 +3234,113 @@
           expiresAt: Date.now() + 24 * 3600000
         };
         const idx = fichas.findIndex((x) => x.id === obj.id);
+        if (idx >= 0 && Array.isArray(fichas[idx].pendientes)) obj.pendientes = fichas[idx].pendientes; /* v1.19: pendientes del Escriba */
         if (idx >= 0) fichas[idx] = obj; else fichas.unshift(obj);
+        if (activeFichaId !== obj.id) raScribePurge();
         activeFichaId = obj.id; saveFichas(); syncFichaToApp(obj);
         $("modal-ficha").classList.remove("open"); showToast("Ficha pediátrica guardada.");
       });
       $("btn-ficha-borrar-todos").addEventListener("click", async () => {
         if (!await appConfirm("Borrar pacientes", "¿Eliminar todas las fichas locales de este turno?")) return;
-        fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
+        raScribePurge(); fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
       });
+
+      /* =======================================================
+         v1.19 · ESCRIBA CLÍNICO (fase E3) · core/ra-scribe-1.0
+         Sin audio. El texto se limpia con RACore.pii.prepareForAi; se muestra lo que sale; el médico revisa y firma.
+         Las secciones de texto se AGREGAN al final de la nota con su etiqueta; nunca reemplazan.
+      ======================================================= */
+      let raScribe = null;
+      function raScribePurge() { try { if (raScribe) raScribe.purge(); } catch (_) {} }
+      function raScribeRead(id) {
+        if (String(id).indexOf("nota-input#") === 0) return ""; /* así el núcleo ofrece «Insertar» (agrega), no «Reemplazar» */
+        const e = $(id); return e ? String(e.value || "") : "";
+      }
+      function raScribeWrite(id, texto, modo) {
+        const t = String(texto == null ? "" : texto).trim();
+        if (!t) return;
+        const m = /^nota-input#(.+)$/.exec(String(id));
+        if (m) {
+          const box = $("nota-input"), prev = box.value.replace(/\s+$/, "");
+          box.value = (prev ? prev + "\n\n" : "") + m[1] + ": " + t;
+          box.dispatchEvent(new Event("input", { bubbles: true }));
+          return;
+        }
+        const e = $(id);
+        if (!e) { showToast("No se encontró el campo."); return; }
+        const NOM = { "nv-ta": "TA", "nv-fc": "FC", "nv-fr": "FR", "nv-temp": "Temp", "nv-spo2": "SpO₂", "nv-peso": "Peso" }, nom = NOM[id] || id;
+        const previo = String(e.value || "").trim(), agregar = modo !== "reemplazar" && !!previo;
+        let v = t;
+        if (id === "nv-ta") {
+          const mt = /(\d{2,3})\s*\/\s*(\d{2,3})/.exec(t);
+          if (!mt) { showToast("TA no válida; no se escribió."); return; }
+          v = mt[1] + "/" + mt[2];
+        } else if (e.type === "number") {
+          const n = parseFloat(t.replace(",", "."));
+          if (!isFinite(n)) { showToast("Cifra no válida en " + nom + "; no se escribió."); return; }
+          v = String(n);
+        }
+        if (agregar) { /* «Agregar al final» nunca pisa un valor: texto se concatena; cifras no se escriben */
+          if (id === "nota-pron") v = previo + "; " + t;
+          else { showToast(nom + " ya tiene valor; usa «Reemplazar» para cambiarlo."); return; }
+        }
+        e.value = v;
+        e.dispatchEvent(new Event("input", { bubbles: true }));
+        e.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      function raScribeAddPend(lineas) {
+        const nuevas = (Array.isArray(lineas) ? lineas : []).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+        if (!nuevas.length) return;
+        const f = getActiveFicha();
+        if (f) {
+          const cur = Array.isArray(f.pendientes) ? f.pendientes.slice() : [];
+          nuevas.forEach((t) => { if (cur.indexOf(t) === -1) cur.push(t); });
+          f.pendientes = cur.slice(-30);
+          saveFichas();
+          showToast("Pendientes agregados a la Entrega de guardia.");
+        } else {
+          appendToNota("Pendientes de guardia:\n- " + nuevas.join("\n- "));
+        }
+      }
+      function raScribeSend(body) {
+        const call = callAiBridge({ task: body.task, prompt: body.prompt, systemInstruction: body.systemInstruction });
+        let tm;
+        const lim = new Promise((_, rej) => { tm = setTimeout(() => rej(new Error("la IA tardó más de 45 s")), 45000); });
+        return Promise.race([call, lim]).finally(() => clearTimeout(tm));
+      }
+      try {
+        if (window.RAScribe && RAC && RAC.pii && typeof RAC.pii.prepareForAi === "function" && $("nota-scribe-host")) {
+          raScribe = window.RAScribe.mount({
+            appId: "pedi",
+            adapter: { specialty: "pedi", label: "Pediatría",
+              notas: ["Consulta Pediátrica", "Niño Sano", "Urgencias Pediátricas", "Ingreso Pediatría", "Evolución SOAP", "Atención Recién Nacido", "Alta", "Referencia"],
+              campos: [{ key: "edad_peso", label: "Edad exacta y peso" }, { key: "vacunacion", label: "Vacunación" }, { key: "hidratacion", label: "Hidratación / Plan OMS" },
+                { key: "triangulo", label: "Triángulo de evaluación pediátrica" }, { key: "signos_alarma", label: "Signos de alarma" }],
+              faltantes: ["edad exacta", "peso en kg", "signos de alarma"],
+              reglas: ["Nunca calcules dosis mg/kg: copia solo las dosis que se dictaron y márcalas en alertas_verificacion.",
+                "Edad y peso solo si se dictaron; si faltan, a campos_faltantes.", "Plan de hidratación (A/B/C) solo si se dictó."] },
+            button: $("nota-scribe-host"),
+            known: () => aiKnown(),
+            toast: showToast,
+            fieldMap: {
+              "nom.resumen_clinico": "nota-input#Resumen clínico", "nom.subjetivo": "nota-input#Subjetivo", "nom.objetivo": "nota-input#Objetivo",
+              "nom.estudios_labs": "nota-input#Estudios", "nom.analisis_diagnostico": "nota-input#Análisis y diagnóstico", "nom.plan_manejo": "nota-input#Plan",
+              "nom.pronostico": "nota-pron", "sv.ta": "nv-ta", "sv.fc": "nv-fc", "sv.fr": "nv-fr", "sv.temp": "nv-temp", "sv.spo2": "nv-spo2", "sv.peso_kg": "nv-peso",
+              "esp.edad_peso": "nota-input#Edad exacta y peso", "esp.vacunacion": "nota-input#Vacunación", "esp.hidratacion": "nota-input#Hidratación / Plan OMS",
+              "esp.triangulo": "nota-input#Triángulo de evaluación pediátrica", "esp.signos_alarma": "nota-input#Signos de alarma"
+            },
+            readField: raScribeRead, writeField: raScribeWrite, addPendientes: raScribeAddPend, send: raScribeSend
+          });
+        }
+      } catch (_) { raScribe = null; } /* si falla, las calculadoras siguen */
 
       $("btn-open-entrega").addEventListener("click", () => {
         const lines = ["ENTREGA DE GUARDIA — PEDIATRÍA · " + formatFechaMx()];
         if (!fichas.length) lines.push("Sin pacientes registrados en ficha.");
-        else fichas.forEach((f, i) => lines.push((i + 1) + ". " + initialsOf(f.nombre) + " (" + formatAgeLabel(f.edad, f.euni) + " · " + (f.peso || "--") + " kg) " + "— " + (f.dx || "Por definir")));
+        else fichas.forEach((f, i) => {
+          lines.push((i + 1) + ". " + initialsOf(f.nombre) + " (" + formatAgeLabel(f.edad, f.euni) + " · " + (f.peso || "--") + " kg) " + "— " + (f.dx || "Por definir"));
+          if (Array.isArray(f.pendientes) && f.pendientes.length) lines.push("   Pendientes: " + f.pendientes.join("; ")); /* v1.19 */
+        });
         $("entrega-output").textContent = lines.join("\n");
         $("modal-entrega").classList.add("open");
       });
@@ -3289,7 +3386,7 @@
       });
       $("btn-end-shift").addEventListener("click", async () => {
         if (!await appConfirm("Fin de guardia (LFPDPPP)", "¿Borrar todo el historial y fichas locales de este dispositivo?")) return;
-        historyItems = []; fichas = []; activeFichaId = null;
+        raScribePurge(); historyItems = []; fichas = []; activeFichaId = null;
         saveHistoryStore(); saveFichas(); renderHistory(); showToast("Fin de guardia: datos locales purgados.");
       });
 
@@ -3389,7 +3486,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 69 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 73 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3499,14 +3596,77 @@
           const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(parsed.iv) }, key, unb64(parsed.ct));
           const payload = JSON.parse(new TextDecoder().decode(pt));
           Object.entries(payload.data || {}).forEach(([k, v]) => { const t = raBackupTarget(k, payload.app); if (t) localStorage.setItem(t, v); });
-          loadFichas(); loadHistory(); loadRol(); loadModules();
+          raScribePurge(); loadFichas(); loadHistory(); loadRol(); loadModules();
           showToast("Respaldo restaurado correctamente.");
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 69 Pruebas Determinísticas Pediátricas
+      // 73 Pruebas Determinísticas Pediátricas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.19 Escriba: RAScribe 1.0 cargado, botón montado en la Nota y autodiagnóstico del núcleo 12/12 con RACore", () => {
+            if (!window.RAScribe || RAScribe.version !== "1.0.0" || !RAC || !raScribe) return false;
+            const r = RAScribe.selfTest(RAC);
+            return r.length === 12 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
+          }],
+          ["v1.19 Escriba: una sección agrega con etiqueta sin borrar la nota; readField de pseudo-id da vacío; cifras (FC, peso, TA) solo si son válidas", () => {
+            const box = $("nota-input"), fc = $("nv-fc"), ta = $("nv-ta"), pe = $("nv-peso"), pBox = box.value, pFc = fc.value, pTa = ta.value, pPe = pe.value;
+            try {
+              fc.value = ""; ta.value = ""; pe.value = "";
+              box.value = "Lactante con tos de 2 días.";
+              raScribeWrite("nota-input#Signos de alarma", "Sin tiraje.", "insertar");
+              const v1 = box.value;
+              raScribeWrite("nota-input#Vacunación", "Esquema completo para la edad.", "insertar");
+              const v2 = box.value;
+              box.value = "";
+              raScribeWrite("nota-input#Plan", "Vigilancia.", "insertar");
+              const v3 = box.value;
+              raScribeWrite("nv-fc", "112 lpm", "insertar"); const okFc = fc.value === "112";
+              raScribeWrite("nv-fc", "no referido", "insertar"); const okFc2 = fc.value === "112";
+              raScribeWrite("nv-peso", "12,5 kg", "insertar"); const okPe = pe.value === "12.5";
+              raScribeWrite("nv-ta", "TA 92 / 58 mmHg", "insertar");
+              return v1 === "Lactante con tos de 2 días.\n\nSignos de alarma: Sin tiraje." && v2.indexOf(v1) === 0 && v2.slice(-"\n\nVacunación: Esquema completo para la edad.".length) === "\n\nVacunación: Esquema completo para la edad." &&
+                v3 === "Plan: Vigilancia." && raScribeRead("nota-input#Plan") === "" && raScribeRead("nota-pron") === $("nota-pron").value &&
+                okFc && okFc2 && okPe && ta.value === "92/58";
+            } finally {
+              box.value = pBox; fc.value = pFc; ta.value = pTa; pe.value = pPe;
+              box.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+          }],
+          ["v1.19 Escriba: pendientes de guardia se guardan en la ficha activa (sin duplicados, máx. 30) y la Entrega los muestra", () => {
+            const kf = KA("fichas"), ka = KA("active_ficha"), oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
+            const sF = fichas, sA = activeFichaId, hadModal = $("modal-entrega").classList.contains("open"), prevOut = $("entrega-output").textContent;
+            try {
+              fichas = [{ id: "ra-test-pend", nombre: "Prueba Pend", edad: 2, euni: "a", sexo: "M", peso: 12, dx: "Bronquiolitis" }]; activeFichaId = "ra-test-pend";
+              raScribeAddPend(["[ALTA] BH de control", "[ALTA] BH de control", "[MEDIA] Rx de tórax"]);
+              const f = getActiveFicha(), stored = JSON.parse(localStorage.getItem(kf))[0].pendientes;
+              const muchos = []; for (let i = 0; i < 40; i++) muchos.push("P" + i);
+              raScribeAddPend(muchos);
+              const tope = getActiveFicha().pendientes.length;
+              fichas[0].pendientes = ["[ALTA] BH de control", "[MEDIA] Rx de tórax"];
+              $("btn-open-entrega").click();
+              const ent = $("entrega-output").textContent;
+              return f.pendientes.length === 2 && stored.length === 2 && tope === 30 && ent.indexOf("   Pendientes: [ALTA] BH de control; [MEDIA] Rx de tórax") !== -1;
+            } finally {
+              if (oldF === null) localStorage.removeItem(kf); else localStorage.setItem(kf, oldF);
+              if (oldA === null) localStorage.removeItem(ka); else localStorage.setItem(ka, oldA);
+              fichas = sF; activeFichaId = sA; updatePxIndicators();
+              $("entrega-output").textContent = prevOut; $("modal-entrega").classList.toggle("open", hadModal);
+            }
+          }],
+          ["v1.19 Escriba: «Agregar al final» no pisa valores (FC y peso conservan; Pronóstico concatena) y «Reemplazar» sí sustituye", () => {
+            const fc = $("nv-fc"), pe = $("nv-peso"), pr = $("nota-pron"), pFc = fc.value, pPe = pe.value, pPr = pr.value;
+            try {
+              fc.value = "90"; raScribeWrite("nv-fc", "78", "insertar"); const a = fc.value;
+              raScribeWrite("nv-fc", "78", "reemplazar"); const b = fc.value;
+              pe.value = "10"; raScribeWrite("nv-peso", "12", "insertar"); const p1 = pe.value;
+              raScribeWrite("nv-peso", "12", "reemplazar"); const p2 = pe.value;
+              pr.value = "Bueno"; raScribeWrite("nota-pron", "Reservado", "insertar"); const c = pr.value;
+              raScribeWrite("nota-pron", "Malo", "reemplazar"); const d = pr.value;
+              pr.value = ""; raScribeWrite("nota-pron", "Bueno", "insertar"); const e2 = pr.value;
+              return a === "90" && b === "78" && p1 === "10" && p2 === "12" && c === "Bueno; Reservado" && d === "Malo" && e2 === "Bueno";
+            } finally { fc.value = pFc; pe.value = pPe; pr.value = pPr; }
+          }],
           ["v1.18 Fila 75: D10 en hipoglucemia segun edad (recién nacido 3 kg = 6 mL; 2 años 12 kg = 60 mL; sin edad muestra ambas líneas)", () => {
             const rn = hipoD10Texto(3, ageToMonths(10, "d")), n2 = hipoD10Texto(12, ageToMonths(2, "a")), sin = hipoD10Texto(12, NaN);
             return rn.indexOf("D10 2 mL/kg = 6 mL") >= 0 && rn.indexOf("POR PRECISAR") >= 0 && rn.indexOf("5 mL/kg") < 0 && n2.indexOf("D10 5 mL/kg = 60 mL") >= 0 && n2.indexOf("PALS 2020") >= 0 && n2.indexOf("2 mL/kg") < 0 && sin.indexOf("Capture la edad") >= 0 && sin.indexOf("2 mL/kg") >= 0 && sin.indexOf("5 mL/kg") >= 0 && hipoD10Texto(NaN, 6).indexOf(" mL)") < 0 && hipoD10Nota(12, 24) === " (calculado con 12 kg y 24 meses de Recetas; verifique)" && hipoD10Nota(NaN, NaN).indexOf("sin peso y sin edad") >= 0;
