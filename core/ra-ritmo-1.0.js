@@ -11,6 +11,7 @@
     { id: "study", label: "Resident Study", href: "../study/" },
     { id: "enarm", label: "ENARM Assist", href: "../enarm/" },
     { id: "usmle", label: "USMLE Assist", href: "../usmle/" },
+    { id: "mir", label: "MIR Assist", href: "../mir/" },
     { id: "tyo", label: "TyO Assist", href: "../tyo/" },
     { id: "mg", label: "MG Assist", href: "../mg/" },
     { id: "urg", label: "Urg Assist", href: "../urg/" },

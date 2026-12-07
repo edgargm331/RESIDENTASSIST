@@ -127,3 +127,11 @@ test("08. Todas las claves escritas respetan el prefijo ra_v1_ritmo_", () => {
   assert.ok(nonShared.length >= 2);
   assert.ok(nonShared.every((k) => k.startsWith("ra_v1_ritmo_")), "claves: " + nonShared.join(", "));
 });
+
+test("09. APP_CATALOG incluye MIR Assist (../mir/) y sincroniza su plan", () => {
+  const { RAR, storage } = loadRitmo();
+  const mir = RAR.APP_CATALOG.find((a) => a.id === "mir");
+  assert.ok(mir && mir.href === "../mir/" && /MIR Assist/.test(mir.label));
+  RAR.syncStudyPlanToRitmo("mir", [{ date: "2026-12-07", start: "20:00", dur: 45, title: "Mir Cardiología" }], { label: "MIR Assist" }, storage, "2026-12-07");
+  assert.ok(RAR.getActs(storage).some((a) => a.sourceApp === "mir" && a.title === "Mir Cardiología"));
+});
