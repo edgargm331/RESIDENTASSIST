@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MI Assist v1.12 · Tema "Base44" (Núcleo Resident Assist)
+       MI Assist v1.13 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -492,7 +492,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina Interna</span>
-        <h1>MI Assist <span class="spec-pill">MI · v1.12</span></h1>
+        <h1>MI Assist <span class="spec-pill">MI · v1.13</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente en piso"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -914,7 +914,8 @@
                 <label class="field">Peso (kg)<input type="number" class="cad-in" id="cad-peso" step="0.5" placeholder="70" /></label>
               </div>
               <div class="checks">
-                <label class="check-pill"><input type="checkbox" class="cad-in" id="cad-cet" checked /> Cetonas positivas (séricas &ge;3 mmol/L o cetonuria)</label>
+                <label class="check-pill"><input type="checkbox" class="cad-in" id="cad-cet" /> Cetonas positivas (BHB &ge;3.0 mmol/L o cetonuria &ge;2+)</label>
+                <label class="check-pill"><input type="checkbox" class="cad-in" id="cad-dm" /> DM conocida o uso de iSGLT2</label>
                 <label class="check-pill danger-pill"><input type="checkbox" class="cad-in" id="cad-estup" /> Estupor / coma</label>
               </div>
             </div>
@@ -923,7 +924,7 @@
               <button type="button" class="btn btn-primary btn-lg" id="btn-cad-rx"><svg class="ic"><use href="#i-pill"/></svg>Protocolo CAD/EHH</button>
               <button type="button" class="btn btn-secondary btn-lg" id="btn-cad-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
             </div>
-            <div class="ref-text">ADA/EASD/JBDS Consensus 2024: K⁺ &lt;3.5 mEq/L BLOQUEA inicio de insulina hasta reponer K⁺; insulina regular IV 0.1 U/kg/h; añadir dextrosa al llegar a &lt;250 mg/dL; resolución CAD: pH &ge;7.3, HCO₃ &ge;18, cetonas &lt;0.6.</div>
+            <div class="ref-text">Consenso ADA/EASD/JBDS/AACE/DTS 2024. CAD: glucosa &ge;200 mg/dL (o DM conocida) + BHB &ge;3.0 mmol/L o cetonuria &ge;2+ + pH &lt;7.30 y/o HCO₃ &lt;18. EHH: glucosa &ge;600 + osmolalidad efectiva (2×Na + glucosa/18) &gt;300 + BHB &lt;3.0 + pH &ge;7.30 y HCO₃ &ge;15. K⁺ &lt;3.5 mEq/L BLOQUEA inicio de insulina hasta reponer K⁺; insulina regular IV 0.1 U/kg/h; añadir dextrosa al llegar a &lt;250 mg/dL; resolución CAD: pH &ge;7.3, HCO₃ &ge;18, cetonas &lt;0.6.</div>
           </div>
         </div>
 
@@ -1145,7 +1146,7 @@
         <!-- RECETA MÉDICA ART. 29-30 RIS -->
         <div class="card" style="margin-top:14px">
           <div class="card-head"><h3 class="h-sm">2. Receta de egreso / consulta (Art. 29–30)</h3><span class="tag">CANDADO RENAL / K⁺</span></div>
-          <p class="cfg-help">Valida automáticamente Metformina y Nitrofurantoína en TFG &lt;30, AINEs en TFG &lt;60, IECA/ARA-II/Espironolactona en hiperkalemia o embarazo, y controlados (tramadol: Grupo II).</p>
+          <p class="cfg-help">Valida automáticamente Metformina (contraindicada &lt;30; máx. 1,000 mg/día con TFG 30–44) y Nitrofurantoína en TFG &lt;30, AINEs en TFG &lt;60, IECA/ARA-II/Espironolactona en hiperkalemia o embarazo, y controlados (tramadol: Grupo II).</p>
           <label class="field">Diagnóstico en receta<input type="text" id="rx-receta-diag" placeholder="Ej. DM2 + HAS + ICFEr (egreso hospitalario)" /></label>
           <div id="rx-receta-alerts"></div>
           <div id="rx-receta-items"></div>
@@ -1397,7 +1398,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MI Assist v1.12</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>MI Assist v1.13</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico para Medicina Interna. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1458,7 +1459,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.12</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.13</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1494,8 +1495,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (58 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (58)</button>
+        <h4>Autodiagnóstico determinístico (64 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (64)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1599,7 +1600,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MI ASSIST)
       ======================================================= */
-      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.12", prefix: "ra_v1_" };
+      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.13", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2056,24 +2057,34 @@
       }
 
       // 9. CAD / EHH (URGENCIA 1)
-      function computeCad(glu, ph, hco3, k, na, peso, cet, estup) {
+      function computeCad(glu, ph, hco3, k, na, peso, cet, estup, dm) {
         if (!Number.isFinite(glu)) return null;
         const osmEf = Number.isFinite(na) ? 2 * na + glu / 18 : null;
-        let dx = "Hiperglucemia simple", cls = "ok";
-        if (glu >= 600 && osmEf !== null && osmEf >= 320 && (!Number.isFinite(ph) || ph >= 7.3) && (!Number.isFinite(hco3) || hco3 >= 15)) {
-          dx = "Estado Hiperosmolar Hiperglucémico (EHH)"; cls = "danger";
-        } else if (cet && Number.isFinite(ph) && ph < 7.30 && Number.isFinite(hco3) && hco3 < 18) {
+        let dx = "Hiperglucemia simple", cls = "ok", ehh = false;
+        const acid = (Number.isFinite(ph) && ph < 7.30) || (Number.isFinite(hco3) && hco3 < 18);
+        const hiperosm = glu >= 600 && osmEf !== null && osmEf > 300;
+        const noAcid = (!Number.isFinite(ph) || ph >= 7.30) && (!Number.isFinite(hco3) || hco3 >= 15);
+        const cadCrit = (glu >= 200 || !!dm) && !!cet && acid;
+        if (cadCrit && hiperosm) {
+          dx = "CAD con hiperosmolaridad (estado mixto)"; cls = "danger";
+        } else if (hiperosm && !cet && noAcid) {
+          dx = "Estado Hiperosmolar Hiperglucémico (EHH)"; cls = "danger"; ehh = true;
+        } else if (hiperosm && cet && noAcid) {
+          dx = "EHH con cetosis: descartar estado mixto (medir BHB)"; cls = "danger"; ehh = true;
+        } else if (cadCrit) {
           cls = "danger";
           if (ph < 7.0 || hco3 < 10 || estup) dx = "CAD GRAVE (UCI)";
           else if (ph < 7.25 || hco3 < 15) dx = "CAD MODERADA";
           else dx = "CAD LEVE";
+        } else if (cet && acid && glu < 200 && !dm) {
+          cls = "danger"; dx = "Cetoacidosis con glucosa < 200: si hay DM conocida o iSGLT2, es CAD euglucémica";
         } else if (glu >= 250) { cls = "warn"; dx = "Hiperglucemia severa (descartar cetosis/osmolaridad)"; }
         const blockIns = Number.isFinite(k) && k < 3.5;
         const insRate = Number.isFinite(peso) && peso > 20 ? (peso * 0.1).toFixed(1) : null;
-        return { dx, cls, osmEf, blockIns, insRate, k };
+        return { dx, cls, osmEf, blockIns, insRate, k, ehh };
       }
       function calcCad() {
-        const r = computeCad(parseFloat($("cad-glu").value), parseFloat($("cad-ph").value), parseFloat($("cad-hco3").value), parseFloat($("cad-k").value), parseFloat($("cad-na").value), parseFloat($("cad-peso").value), $("cad-cet").checked, $("cad-estup").checked);
+        const r = computeCad(parseFloat($("cad-glu").value), parseFloat($("cad-ph").value), parseFloat($("cad-hco3").value), parseFloat($("cad-k").value), parseFloat($("cad-na").value), parseFloat($("cad-peso").value), $("cad-cet").checked, $("cad-estup").checked, $("cad-dm").checked);
         if (!r) { $("cad-badge").textContent = "Evaluar"; $("tile-cad-val").textContent = "Evaluar"; $("cad-res").innerHTML = ""; return; }
         $("cad-badge").textContent = r.dx.slice(0, 14); $("cad-badge").className = "badge " + r.cls;
         $("tile-cad-val").textContent = r.blockIns ? "K<3.5!" : (r.dx.includes("CAD") ? "CAD" : r.dx.includes("EHH") ? "EHH" : "Glu");
@@ -2082,7 +2093,7 @@
         if (r.blockIns) lines.push("<strong>⛔ CANDADO K⁺ &lt;3.5 mEq/L (" + r.k + "): NO INICIAR INSULINA AÚN.</strong> Reponer KCl 20–40 mEq/h hasta K⁺ &ge;3.5 mEq/L para evitar arritmia mortal.");
         else if (r.cls === "danger") {
           lines.push("• <strong>Líquidos:</strong> NaCl 0.9 % 1,000 mL en 1ª hora (15–20 mL/kg), luego 250–500 mL/h según Na⁺ corregido.");
-          lines.push("• <strong>Insulina regular IV:</strong> " + (r.insRate ? "<strong>" + r.insRate + " UI/h</strong> (0.1 UI/kg/h)" : "0.1 UI/kg/h") + " (en EHH 0.05 UI/kg/h tras reposición hídrica inicial).");
+          lines.push("• <strong>Insulina regular IV:</strong> " + (r.ehh ? "0.05 UI/kg/h tras reposición hídrica inicial" + (r.insRate ? " (<strong>" + (r.insRate / 2).toFixed(1) + " UI/h</strong>)" : "") + "." : (r.insRate ? "<strong>" + r.insRate + " UI/h</strong> (0.1 UI/kg/h)" : "0.1 UI/kg/h") + " (en EHH 0.05 UI/kg/h tras reposición hídrica inicial)."));
           lines.push("• <strong>Potasio:</strong> " + (Number.isFinite(r.k) && r.k > 5.2 ? "NO añadir K⁺ por ahora (vigilar c/2 h)." : "añadir 20–30 mEq KCl por cada litro IV (meta K⁺ 4–5)."));
         }
         $("cad-res").className = "alert " + r.cls; $("cad-res").innerHTML = lines.join("<br>");
@@ -2290,7 +2301,7 @@
          PROTOCOLOS MI & RECETA ART. 29-30 CON CANDADOS RENALES / K+
       ======================================================= */
       const MI_DRUGS = {
-        metformina: { gen: "Metformina", pres: "tabletas de 850 mg", mg: 850, uni: "tableta", via: "oral", max: 2550, minTfg: 30 },
+        metformina: { gen: "Metformina", pres: "tabletas de 850 mg", mg: 850, uni: "tableta", via: "oral", max: 2550, minTfg: 30, maxTfg30a44: 1000 },
         empagliflozina: { gen: "Empagliflozina", pres: "tabletas de 10 mg", mg: 10, uni: "tableta", via: "oral", max: 25, minTfg: 20 },
         losartan: { gen: "Losartán", pres: "tabletas de 50 mg", mg: 50, uni: "tableta", via: "oral", max: 100, avoidK: true, teratogen: true },
         enalapril: { gen: "Enalapril", pres: "tabletas de 10 mg", mg: 10, uni: "tableta", via: "oral", max: 40, avoidK: true, teratogen: true },
@@ -2330,7 +2341,7 @@
         const it = (key, cant, freq, dias, nota = "") => ({ key, cant, freq, dias, nota });
 
         if (proto === "cad") {
-          const g = "PROTOCOLO: CETOACIDOSIS DIABÉTICA (CAD) / EHH (ADA 2024)\n1. Líquidos: NaCl 0.9 % 1,000 mL en 1ª h; luego NaCl 0.45 % o 0.9 % a 250–500 mL/h según Na⁺ corregido.\n2. Potasio ANTES de insulina: si K⁺ <3.5 mEq/L DETENER insulina y reponer KCl 20–40 mEq/h. Si K⁺ 3.5–5.2 añadir 20–30 mEq/L.\n3. Insulina regular IV: " + (peso * 0.1).toFixed(1) + " UI/h (0.1 UI/kg/h). Al bajar glucosa <250 mg/dL añadir Dextrosa 5 % y reducir a 0.05 UI/kg/h.\n4. Transición a SC: tras resolución (pH ≥7.3, HCO₃ ≥18, AG ≤12), aplicar basal SC y traslapar infusión IV 2 horas.";
+          const g = "PROTOCOLO: CETOACIDOSIS DIABÉTICA (CAD) / EHH (Consenso ADA/EASD/JBDS/AACE/DTS 2024)\n1. Líquidos: NaCl 0.9 % 1,000 mL en 1ª h; luego NaCl 0.45 % o 0.9 % a 250–500 mL/h según Na⁺ corregido.\n2. Potasio ANTES de insulina: si K⁺ <3.5 mEq/L DETENER insulina y reponer KCl 20–40 mEq/h. Si K⁺ 3.5–5.2 añadir 20–30 mEq/L.\n3. Insulina regular IV: " + (peso * 0.1).toFixed(1) + " UI/h (0.1 UI/kg/h). Al bajar glucosa <250 mg/dL añadir Dextrosa 5 % y reducir a 0.05 UI/kg/h.\n4. Transición a SC: tras resolución (pH ≥7.3, HCO₃ ≥18, AG ≤12), aplicar basal SC y traslapar infusión IV 2 horas.";
           return { title: "Cetoacidosis Diabética (CAD) / EHH", diag: "Cetoacidosis diabética / EHH", guide: g, items: [], indic: "" };
         }
         if (proto === "hiperk") {
@@ -2351,8 +2362,8 @@
           return { title: "Neumonía (NAC / NIH)", diag: "Neumonía adquirida en la comunidad", guide: g, items: c.alergiaBL ? [it("levofloxacino", 1, 24, 5)] : [it("amoxiclav", 1, 12, 5), it("azitromicina", 1, 24, 5)], indic: "Completar antibiótico, hidratación y cita de control.\nAcudir a Urgencias si: falta de aire, saturación <92 %, fiebre persistente o confusión." };
         }
         if (proto === "ivu") {
-          const g = "PROTOCOLO: IVU COMPLICADA / PIELONEFRITIS / UROSEPSIS\n• Tomar urocultivo y hemocultivos antes de la 1ª dosis.\n• Comunitaria: Ceftriaxona 1–2 g IV c/24h (alergia BL: Aztreonam o Ciprofloxacino según resistencia local).\n• Riesgo BLEE / sonda / hospitalización reciente: Ertapenem 1 g IV c/24h (500 mg si TFG <30) o Meropenem 1 g IV c/8h (ajustado por TFG).\n• Desescalar a vía oral con antibiograma; duración 7–10 días.";
-          return { title: "IVU Complicada / Pielonefritis", diag: "Infección de vías urinarias complicada", guide: g, items: tfg >= 30 ? [it("nitrofurantoina", 1, 12, 5, "solo si cistitis baja no complicada")] : [], indic: "" };
+          const g = "PROTOCOLO: IVU COMPLICADA / PIELONEFRITIS / UROSEPSIS\n• Tomar urocultivo y hemocultivos antes de la 1ª dosis.\n• Comunitaria: Ceftriaxona 1–2 g IV c/24h (alergia BL: Aztreonam o Ciprofloxacino según resistencia local).\n• Riesgo BLEE / sonda / hospitalización reciente: Ertapenem 1 g IV c/24h (500 mg si TFG <30) o Meropenem 1 g IV c/8h (ajustado por TFG).\n• Desescalar a vía oral con antibiograma; duración 7–10 días.\n• Nitrofurantoína NO se usa en pielonefritis ni IVU complicada (no alcanza niveles en el riñón; IDSA 2025): solo en cistitis no complicada.";
+          return { title: "IVU Complicada / Pielonefritis", diag: "Infección de vías urinarias complicada", guide: g, items: [], indic: "" };
         }
         if (proto === "ic") {
           const items = [it("furosemida", 1, 24, 30, "pesarse diario en ayunas"), it("bisoprolol", 1, 24, 30)];
@@ -2372,10 +2383,10 @@
         }
         // alta crónicos
         const items = [];
-        if (tfg >= 30) items.push(it("metformina", 1, 12, 30, "con alimentos"));
+        if (tfg >= 45) items.push(it("metformina", 1, 12, 30, "con alimentos"));
         items.push(c.hiperK || c.embarazo ? it("amlodipino", 1, 24, 30) : it("losartan", 1, 24, 30));
         if (!c.embarazo) items.push(it("atorvastatina", 1, 24, 30, "por la noche"));
-        const g = "PROTOCOLO: ALTA CRÓNICOS MEDICINA INTERNA (DM2 / HAS / RCV)\n• Conciliación medicamentosa completa al egreso y educación sobre metas (PA <130/80, HbA1c <7 %, LDL según riesgo CV).\n• Verificar función renal y K⁺ en 1–2 semanas si se iniciaron IECA/ARA-II/ARM/iSGLT2.";
+        const g = "PROTOCOLO: ALTA CRÓNICOS MEDICINA INTERNA (DM2 / HAS / RCV)\n• Conciliación medicamentosa completa al egreso y educación sobre metas (PA <130/80, HbA1c <7 %, LDL según riesgo CV).\n• Verificar función renal y K⁺ en 1–2 semanas si se iniciaron IECA/ARA-II/ARM/iSGLT2." + (tfg >= 30 && tfg < 45 ? "\n• Metformina: si ya la tomaba, máximo 1,000 mg/día; no iniciar con TFG 30–44 (FDA 2016, KDIGO 2022)." : "");
         return { title: "Alta Crónicos Medicina Interna", diag: "Diabetes mellitus tipo 2 + Hipertensión arterial sistémica", guide: g, items, indic: "Llevar bitácora de presión arterial y glucosa capilar a su cita de control en 2–4 semanas.\nAcudir a Urgencias si: glucosa <70 o >300 mg/dL con malestar, dolor de pecho, falta de aire o déficit neurológico súbito." };
       }
 
@@ -2402,6 +2413,10 @@
           const max = (it.key === "paracetamol" && (ctx.hepato || (Number.isFinite(ctx.peso) && ctx.peso < 50))) ? 2000 : d.max;
           if (max && fx.dailyMg > max) warns.push("⛔ Dosis diaria de " + d.gen + " (" + fx.dailyMg + " mg/d) excede el máximo (" + max + " mg/d).");
           if (d.minTfg && Number.isFinite(ctx.tfg) && ctx.tfg < d.minTfg) warns.push("⛔ RENAL (TFG <" + d.minTfg + "): " + d.gen + " contraindicado.");
+          if (d.maxTfg30a44 && Number.isFinite(ctx.tfg) && ctx.tfg >= d.minTfg && ctx.tfg < 45) {
+            warns.push("⚠️ TFG 30–44: " + d.gen + " máximo " + d.maxTfg30a44.toLocaleString("en-US") + " mg/día; no iniciar con TFG 30–44 (FDA 2016, KDIGO 2022).");
+            if (fx.dailyMg > d.maxTfg30a44) warns.push("⛔ Dosis diaria de " + d.gen + " (" + fx.dailyMg + " mg/d) excede el máximo con TFG 30–44 (" + d.maxTfg30a44.toLocaleString("en-US") + " mg/d).");
+          }
           if (d.avoidK && ctx.hiperK) warns.push("⛔ HIPERKALEMIA: " + d.gen + " eleva K⁺ sérico.");
           if (d.teratogen && ctx.embarazo) warns.push("⛔ EMBARAZO: evitar " + d.gen + ".");
           if (d.bl && ctx.alergiaBL) warns.push("⛔ ALERGIA: " + d.gen + " es betalactámico.");
@@ -3407,7 +3422,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 58 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 64 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3522,7 +3537,7 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 58 Pruebas Determinísticas de Medicina Interna
+      // 64 Pruebas Determinísticas de Medicina Interna
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
           ["v1.12 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", () => !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })()],
@@ -3557,7 +3572,13 @@
           ["CAD grave pH <7.0", () => computeCad(420, 6.95, 8, 4.5, 132, 70, true, false).dx.includes("GRAVE")],
           ["CAD BLOQUEA insulina si K⁺ <3.5", () => computeCad(420, 7.15, 10, 3.0, 132, 70, true, false).blockIns === true],
           ["v1.10 Candado de K⁺ en 3.5 mEq/L (ADA/EASD/JBDS 2024; filas 36 y 37): K 3.4 bloquea, K 3.5 y 4.2 liberan; K vacío no bloquea", () => computeCad(420, 7.15, 10, 3.4, 132, 70, true, false).blockIns === true && computeCad(420, 7.15, 10, 3.5, 132, 70, true, false).blockIns === false && computeCad(420, 7.15, 10, 4.2, 132, 70, true, false).blockIns === false && computeCad(420, 7.15, 10, NaN, 132, 70, true, false).blockIns === false],
-          ["EHH con Glu 720, Osm >320 y pH 7.36", () => computeCad(720, 7.36, 20, 4.2, 150, 70, false, true).dx.includes("EHH")],
+          ["v1.13 EHH (consenso 2024): Glu ≥600, Osm efectiva >300 (301 sí, 300 no), BHB <3.0, pH ≥7.30 y HCO₃ ≥15; con cetonas o pH 7.25 ya no es EHH", () => computeCad(720, 7.36, 20, 4.2, 150, 70, false, true).dx.includes("EHH") && computeCad(600, 7.36, 20, 4.2, 133.4, 70, false, false).dx.includes("EHH") && !computeCad(600, 7.36, 20, 4.2, 133.3, 70, false, false).dx.includes("EHH") && computeCad(720, 7.36, 20, 4.2, 150, 70, true, false).dx.includes("con cetosis") && !computeCad(720, 7.25, 20, 4.2, 150, 70, false, false).dx.includes("EHH")],
+          ["v1.13 CAD por «y/o» (consenso 2024; fila 55): pH 7.25 con HCO₃ 20 y BHB ≥3.0 es CAD; HCO₃ 16 con pH 7.35 también; glucosa 210 cuenta (≥200)", () => computeCad(420, 7.25, 20, 4.2, 132, 70, true, false).dx.includes("CAD") && computeCad(420, 7.35, 16, 4.2, 132, 70, true, false).dx.includes("CAD") && computeCad(210, 7.20, 12, 4.2, 132, 70, true, false).dx.includes("CAD") && !computeCad(420, 7.35, 20, 4.2, 132, 70, true, false).dx.includes("CAD")],
+          ["v1.13 Metformina con TFG 30–44 (fila 54; FDA 2016, KDIGO 2022): 1,700 mg/día excede el tope de 1,000, 850 mg/día solo avisa «no iniciar», TFG 50 sin aviso y TFG 25 sigue contraindicada", () => { const m = (c, f, t) => validateReceta([{ key: "metformina", cant: c, freq: f, dias: 30 }], { tfg: t }); return m(1, 12, 40).some((w) => w.includes("excede el máximo con TFG 30–44")) && !m(1, 24, 40).some((w) => w.includes("excede")) && m(1, 24, 40).some((w) => w.includes("no iniciar")) && !m(1, 12, 50).some((w) => w.includes("TFG 30–44")) && m(1, 12, 25).some((w) => w.includes("RENAL")); }],
+          ["v1.13 Nitrofurantoína fuera de pielonefritis / IVU complicada (fila 53; IDSA 2025): el protocolo no la receta con ningún TFG y avisa que solo va en cistitis no complicada; Alta crónicos con TFG 40 no prellena metformina y trae la nota", () => [75, 40, 25].every((t) => buildProtocolData("ivu", { tfg: t }).items.length === 0) && buildProtocolData("ivu", { tfg: 75 }).guide.includes("cistitis no complicada") && (() => { const d = buildProtocolData("alta", { tfg: 40 }); return !d.items.some((i) => i.key === "metformina") && d.guide.includes("Metformina: si ya la tomaba, máximo 1,000 mg/día") && buildProtocolData("alta", { tfg: 50 }).items.some((i) => i.key === "metformina"); })()],
+          ["v1.13 fix1 EHH clásico: con valores de fábrica (cetonas sin marcar) se reconoce; con cetonas positivas y sin acidosis es «EHH con cetosis» en rojo, nunca hiperglucemia amarilla", () => { const a = computeCad(720, 7.36, 20, 4.2, 150, 70, false, false); const b = computeCad(720, 7.36, 20, 4.2, 150, 70, true, false); return a.dx.includes("Hiperosmolar") && a.cls === "danger" && b.dx.includes("EHH con cetosis") && b.cls === "danger" && !document.getElementById("cad-cet").checked; }],
+          ["v1.13 fix1 estado mixto: cetonas + acidosis + glucosa ≥600 + osm >300 es «CAD con hiperosmolaridad (estado mixto)» en rojo", () => { const r = computeCad(720, 7.10, 10, 4.2, 150, 70, true, false); return r.dx.includes("estado mixto") && r.cls === "danger"; }],
+          ["v1.13 fix1 CAD euglucémica: glucosa 150 + cetonas + pH 7.10 con DM/iSGLT2 es CAD; sin la casilla es aviso rojo, nunca «Hiperglucemia simple»", () => { const a = computeCad(150, 7.10, 12, 4.2, 132, 70, true, false, true); const b = computeCad(150, 7.10, 12, 4.2, 132, 70, true, false, false); return a.dx.includes("CAD") && a.cls === "danger" && b.cls === "danger" && b.dx.includes("glucosa < 200") && !b.dx.includes("Hiperglucemia simple"); }],
           ["CAD dosis insulina IV 70 kg = 7.0 UI/h", () => computeCad(400, 7.20, 12, 4.5, 134, 70, true, false).insRate === "7.0"],
           ["Alteplasa 80 kg = 72 mg (7.2 bolo + 64.8 infusión)", () => { const r = computeRtpa(80); return Math.abs(r.total - 72) < 0.05 && Math.abs(r.bolo - 7.2) < 0.05; }],
           ["Alteplasa respeta tope máximo 90 mg en 120 kg", () => computeRtpa(120).total === 90 && computeRtpa(120).tnk === 25],
