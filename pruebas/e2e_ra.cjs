@@ -623,13 +623,33 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await recPage.waitForTimeout(150);
   const tplTyoN = await recPage.evaluate(() => ({ esp: document.getElementById('rx-tpl-esp').value, n: document.querySelectorAll('#rx-tpl-list .cat-row').length }));
   await recPage.selectOption('#rx-tpl-esp', 'todas');
+  // Recetario v1.24: Expediente por paciente + Nota SOAP cifrada (NOM-004) en #exp-timeline
+  await recPage.click('[data-tab="pacientes"]'); await recPage.waitForTimeout(200);
+  await recPage.locator('#px-list .js-px-exp').first().click();
+  await recPage.waitForSelector('#modal-expediente.open', { timeout: 5000 });
+  await recPage.click('#btn-exp-nota');
+  await recPage.waitForSelector('#modal-nota.open', { timeout: 5000 });
+  await recPage.fill('#nota-ta', '120/80'); await recPage.fill('#nota-peso', '70'); await recPage.fill('#nota-talla', '170');
+  await recPage.fill('#nota-subj', 'Control evolutivo sin datos de alarma E2ENOTA99');
+  await recPage.fill('#nota-expl', 'Campos pulmonares limpios, RCR rítmicos');
+  await recPage.fill('#nota-diag', 'Hipertensión esencial (primaria)'); await recPage.fill('#nota-cie10', 'I10');
+  await recPage.fill('#nota-plan', 'Continuar losartán 50 mg VO c/24 h');
+  const [dlNota] = await Promise.all([recPage.waitForEvent('download', { timeout: 15000 }).catch(() => null), recPage.click('#btn-nota-emit')]);
+  await recPage.waitForTimeout(600);
+  const expSt = await recPage.evaluate(() => ({
+    tl: (document.getElementById('exp-timeline') || {}).innerText || '',
+    lsNotas: localStorage.getItem('ra_v1_receta_notas') || '',
+    imcTxt: (document.getElementById('nota-imc-pill') || {}).textContent || ''
+  }));
+  await recPage.click('#btn-exp-close');
+  ok('Recetario v1.24: abre Expediente, emite Nota N-000001 con IMC y PDF cifrado en ra_v1_receta_notas sin claro', !!dlNota && /N-000001/.test(expSt.tl) && /E2ENOTA99/.test(expSt.tl) && /IMC:\s*24\.2/.test(expSt.imcTxt) && expSt.lsNotas.length > 30 && !/E2ENOTA99|losart/i.test(expSt.lsNotas), JSON.stringify({ dl: !!dlNota, imc: expSt.imcTxt, hasN: /N-000001/.test(expSt.tl) }));
   const recSelf = await recPage.evaluate(() => { document.querySelector('[data-tab="perfil"]').click(); document.getElementById('btn-run-selftest').click(); });
   await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), { timeout: 15000 }).catch(() => {});
   const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
-  ok('Recetario v1.23: 65 plantillas en 11 especialidades, filtro #rx-tpl-esp (Derma 7, TyO 7) y 104/104 pruebas', tplDermaN.n === 7 && tplTyoN.n === 7 && /104\/104 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
+  ok('Recetario v1.24: 65 plantillas en 11 esp., Expediente + Nota NOM-004 y 109/109 pruebas', tplDermaN.n === 7 && tplTyoN.n === 7 && /109\/109 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.23')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Recetario: caché receta-assist-v1.23 contiene ra-core-1.1, ra-cie10-1.0, catalogo.js, plantillas.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.24')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Recetario: caché receta-assist-v1.24 contiene ra-core-1.1, ra-cie10-1.0, catalogo.js, plantillas.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
   try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + (window.RECETA_PLANTILLAS && window.RECETA_PLANTILLAS.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
@@ -639,7 +659,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.23'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.24'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 

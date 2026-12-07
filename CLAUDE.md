@@ -30,7 +30,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | radio | Radio Assist | v1.7 | 57 | A (derivada de MG) |
 | derma | Derma Assist | v1.3 | 79 | A (derivada de ORL) |
 | uci | UCI Assist | v1.3 | 78 | A (derivada de ORL, sin receta) |
-| receta | Recetario | v1.23 | 104 | Propia offline (`ra_v1_receta_*` cifrada, 65 plantillas por padecimiento en 11 especialidades vía `plantillas.js` + «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |
+| receta | Recetario | v1.24 | 109 | Propia offline (`ra_v1_receta_*` cifrada, Expediente clínico Fase 1 (vista por paciente, línea de tiempo y notas SOAP NOM-004 cifradas con adenda y PDF), 65 plantillas por padecimiento en 11 especialidades vía `plantillas.js` + «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda de citas, autocompletado CIE-10 OMS y recepción de recetas de las especialidades por `sessionStorage["ra_v1_receta_inbox"]` (10 min), RACore 1.1, RACIE10 1.0, jsPDF; sin IA) |
 | anest | Anest Assist | v1.10 | 60 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
 | ritmo | Ritmo | v1.1 | 18 | F (propia, diseño morado; calendario mensual, Rol de guardias `ra_v1_rol`, `.ics`, recordatorios y enlace a apps vía `core/ra-ritmo-1.0.js`; no clínica) |
 | study | Resident Study | v0.9 | 59 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
