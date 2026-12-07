@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.15 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.17 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -497,7 +497,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.15</span></h1>
+        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.17</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -618,10 +618,11 @@
               <label class="field" style="margin-top:10px">Fármaco y presentación comercial (México)
                 <span class="select-wrap"><select class="dos-in" id="dos-med"></select><svg class="ic"><use href="#i-chevron"/></svg></span>
               </label>
-              <div id="dos-custom-box" class="grid-3 hidden" style="margin-top:10px">
+              <div id="dos-custom-box" class="grid-2 hidden" style="margin-top:10px">
                 <label class="field">mg/kg/dosis<input type="number" class="dos-in" id="dos-c-mgkg" step="0.5" value="15" /></label>
                 <label class="field">Conc. (mg)<input type="number" class="dos-in" id="dos-c-mg" step="1" value="250" /></label>
                 <label class="field">en (mL)<input type="number" class="dos-in" id="dos-c-ml" step="0.5" value="5" /></label>
+                <label class="field">Cada (horas)<input type="number" class="dos-in" id="dos-c-int" step="1" min="1" max="48" placeholder="Intervalo" /></label>
               </div>
             </div>
             <div class="metric-row metric-row-3">
@@ -634,7 +635,7 @@
               <button type="button" class="btn btn-primary btn-lg" id="btn-dos-sync">Pasar peso/edad a Recetas</button>
               <button type="button" class="btn btn-secondary btn-lg" id="btn-dos-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
             </div>
-            <div class="ref-text">Harriet Lane Handbook &amp; GPC Pediatría México. Candado automático de tope adulto, bloqueo de Ibuprofeno &lt;6 meses y verificación neonatal (&lt;28 días).</div>
+            <div class="ref-text">Harriet Lane Handbook (edición: POR PRECISAR) &amp; GPC Pediatría México (clave: POR PRECISAR). Candado automático de tope adulto, bloqueo de Ibuprofeno &lt;6 meses y verificación neonatal (&lt;28 días).</div>
           </div>
         </div>
 
@@ -695,7 +696,7 @@
             </div>
             <div id="oms-res" class="alert ok"></div>
             <div class="btn-stack"><button type="button" class="btn btn-primary btn-lg" id="btn-oms-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button></div>
-            <div class="ref-text">OMS / GPC IMSS-156-08 Diarrea Aguda en Pediatría: Plan A (VSO tras cada evacuación), Plan B (VSO 75–100 mL/kg en 4 h), Plan C (IV isotónico 20 mL/kg en bolo o esquema 50/25/25 mL/kg/h).</div>
+            <div class="ref-text">OMS / GPC SSA-156-08 Diarrea Aguda en Pediatría (actualización GPC-SS-156-24: POR PRECISAR): Plan A (VSO tras cada evacuación), Plan B (VSO 50–100 mL/kg en 4 h, NOM-031-SSA2-1999), Plan C (IV isotónico 20 mL/kg en bolo o esquema 50/25/25 mL/kg/h).</div>
           </div>
         </div>
 
@@ -920,7 +921,7 @@
               <button type="button" class="btn btn-primary btn-lg" id="btn-asm-rx"><svg class="ic"><use href="#i-pill"/></svg>Protocolo Asma</button>
               <button type="button" class="btn btn-secondary btn-lg" id="btn-asm-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button>
             </div>
-            <div class="ref-text">Smith et al., Arch Pediatr Adolesc Med 2002; GINA 2024: Leve 0–3 (SpO₂ &gt;94 %), Moderada 4–6 (91–94 %), Grave 7–9 (&lt;91 % → Salbutamol + Ipratropio + Esteroide + MgSO₄ 50 mg/kg IV).</div>
+            <div class="ref-text">Smith et al. 2002 (Pulmonary Score); GINA 2025: Leve 0–3 (SpO₂ &gt;94 %), Moderada 4–6 (91–94 %), Grave 7–9 (&lt;91 % → Salbutamol + Ipratropio + Esteroide + MgSO₄ 50 mg/kg IV).</div>
           </div>
         </div>
 
@@ -940,7 +941,7 @@
             </div>
             <div id="bro-res" class="alert ok"></div>
             <div class="btn-stack"><button type="button" class="btn btn-primary btn-lg" id="btn-bro-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a Nota</button></div>
-            <div class="ref-text">AAP Bronchiolitis Guidelines (1–3 leve, 4–7 moderada, &ge;8 grave): soporte con O₂ si SpO₂ &lt;90–92 %, aspiración nasal suave e hidratación; NO usar salbutamol, esteroides ni antibióticos de rutina.</div>
+            <div class="ref-text">Escala Wood-Downes-Ferrés (0–3 leve, 4–7 moderada, &ge;8 grave; escala clínica, no es una escala de la AAP). Manejo según AAP 2014 (Bronquiolitis): soporte con O₂ si SpO₂ &lt;90–92 %, aspiración nasal suave e hidratación; NO usar salbutamol, esteroides ni antibióticos de rutina.</div>
           </div>
         </div>
 
@@ -1072,6 +1073,7 @@
             <div class="checks">
               <label class="check-pill danger-pill"><input type="checkbox" id="rx-alergia" /> Alergia betalactámicos</label>
               <label class="check-pill"><input type="checkbox" id="rx-pen-rec" /> Uso reciente de amoxicilina (&lt;30 d)</label>
+              <label class="check-pill"><input type="checkbox" id="rx-strep-pos" /> Prueba rápida o cultivo positivo para S. pyogenes (faringitis)</label>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-rx-pull-ficha"><svg class="ic"><use href="#i-refresh"/></svg>Sincronizar de Ficha / Dosis</button>
           </div>
@@ -1300,7 +1302,7 @@
             </label>
             <div id="vision-preview-wrap" class="hidden" style="margin-top:12px">
               <img id="vision-preview" alt="Vista previa" style="max-width:150px;max-height:170px;border-radius:12px;border:1px solid var(--line);display:block;margin-bottom:8px" />
-              <label class="check-pill danger-pill"><input type="checkbox" id="vision-pii-confirm" /> Confirmo foto sin datos personales</label>
+              <label class="check-pill danger-pill"><input type="checkbox" id="vision-pii-confirm" /> Confirmo que la foto NO muestra datos personales del paciente (LFPDPPP)</label>
             </div>
             <div class="btn-duo">
               <button type="button" class="btn btn-primary" id="btn-vision-run" disabled="disabled">Analizar con IA</button>
@@ -1353,7 +1355,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.15</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.17</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1413,7 +1415,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.15</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.17</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1449,8 +1451,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (64 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (63)</button>
+        <h4>Autodiagnóstico determinístico (68 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (68)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1554,7 +1556,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.15", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.17", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1739,12 +1741,14 @@
         amoxi_500_oma: { name: "Amoxicilina dosis alta 500 mg/5 mL (85 mg/kg/día · OMA/NAC)", gen: "Amoxicilina", pres: "suspensión 500 mg/5 mL", mgKgDay: 85, freq: 12, concMg: 500, concMl: 5, maxDoseMg: 2000, maxDayMg: 4000, bl: true, note: "dosis alta OMA / NAC" },
         amoxiclav_400: { name: "Amoxicilina/Clavulanato 400/57 mg/5 mL (45 mg/kg/día)", gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 400 mg/57 mg en 5 mL", mgKgDay: 45, freq: 12, concMg: 400, concMl: 5, maxDoseMg: 875, maxDayMg: 1750, bl: true, note: "con alimentos" },
         amoxiclav_oma: { name: "Amoxi/Clav dosis alta 600/42.9 mg/5 mL (90 mg/kg/día · OMA)", gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 600 mg/42.9 mg en 5 mL", mgKgDay: 90, freq: 12, concMg: 600, concMl: 5, maxDoseMg: 1000, maxDayMg: 2000, bl: true, note: "OMA resistente / con alimentos" },
+        azitromicina_faringo: { name: "Azitromicina susp. 200 mg/5 mL · faringitis (12 mg/kg/día × 5 días)", gen: "Azitromicina", pres: "suspensión 200 mg/5 mL", mgKgDay: 12, freq: 24, concMg: 200, concMl: 5, maxDoseMg: 500, maxDayMg: 500, diasDef: 5, note: "1 vez al día por 5 días" },
         azitromicina: { name: "Azitromicina susp. 200 mg/5 mL (10 mg/kg/día)", gen: "Azitromicina", pres: "suspensión 200 mg/5 mL", mgKgDay: 10, freq: 24, concMg: 200, concMl: 5, maxDoseMg: 500, maxDayMg: 500, note: "1 vez al día por 3–5 días" },
         cefalexina: { name: "Cefalexina susp. 250 mg/5 mL (50 mg/kg/día)", gen: "Cefalexina", pres: "suspensión 250 mg/5 mL", mgKgDay: 50, freq: 8, concMg: 250, concMl: 5, maxDoseMg: 500, maxDayMg: 2000, bl: true, note: "piel / IVU baja" },
         cefixima: { name: "Cefixima susp. 100 mg/5 mL (8 mg/kg/día)", gen: "Cefixima", pres: "suspensión 100 mg/5 mL", mgKgDay: 8, freq: 24, concMg: 100, concMl: 5, maxDoseMg: 400, maxDayMg: 400, bl: true, minAgeMonths: 6, note: "IVU febril / pielonefritis VO" },
         clindamicina: { name: "Clindamicina sol. 75 mg/5 mL (30 mg/kg/día)", gen: "Clindamicina", pres: "solución 75 mg/5 mL", mgKgDay: 30, freq: 8, concMg: 75, concMl: 5, maxDoseMg: 450, maxDayMg: 1800, note: "alergia betalactámicos / SARM" },
-        metronidazol: { name: "Metronidazol susp. 250 mg/5 mL (30 mg/kg/día)", gen: "Metronidazol", pres: "suspensión 250 mg/5 mL", mgKgDay: 30, freq: 8, concMg: 250, concMl: 5, maxDoseMg: 500, maxDayMg: 1500, note: "giardiasis / amibiasis" },
-        prednisolona: { name: "Prednisolona sol. 15 mg/5 mL (1 mg/kg/día · Asma)", gen: "Prednisolona", pres: "solución oral 15 mg/5 mL (3 mg/mL)", mgKgDay: 1, freq: 24, concMg: 15, concMl: 5, maxDoseMg: 40, maxDayMg: 60, note: "por la mañana 3–5 días" },
+        metronidazol_giardia: { name: "Metronidazol susp. 250 mg/5 mL · giardiasis (15 mg/kg/día)", gen: "Metronidazol", pres: "suspensión 250 mg/5 mL", mgKgDay: 15, freq: 8, concMg: 250, concMl: 5, maxDoseMg: 250, maxDayMg: 750, diasDef: 5, note: "giardiasis · 5–7 días" },
+        metronidazol_ameba: { name: "Metronidazol susp. 250 mg/5 mL · amibiasis (35–50 mg/kg/día)", gen: "Metronidazol", pres: "suspensión 250 mg/5 mL", mgKgDay: 35, freq: 8, concMg: 250, concMl: 5, maxDoseMg: 750, maxDayMg: 2250, diasDef: 7, note: "amibiasis · 7–10 días (la app calcula 35 mg/kg/día; el rango llega a 50). Después, amebicida luminal (paromomicina o yodoquinol; disponibilidad en México POR PRECISAR)" },
+        prednisolona: { name: "Prednisolona sol. 15 mg/5 mL (1 mg/kg/día · Asma)", gen: "Prednisolona", pres: "solución oral 15 mg/5 mL (3 mg/mL)", mgKgDay: 1, freq: 24, concMg: 15, concMl: 5, maxDoseMg: 50, maxDayMg: 50, note: "por la mañana 3–5 días (tope por edad GINA 2025)" },
         dexametasona_crup: { name: "Dexametasona oral/IM (0.6 mg/kg dosis única · Crup)", gen: "Dexametasona", pres: "solución / ámpula 4 mg/mL", mgKgDose: 0.6, freq: 24, concMg: 4, concMl: 1, maxDoseMg: 16, maxDayMg: 16, note: "dosis única Crup" },
         ondansetron: { name: "Ondansetrón oral/IV (0.15 mg/kg dosis · Vómito GEPI)", gen: "Ondansetrón", pres: "solución 4 mg/5 mL o tab 4 mg", mgKgDose: 0.15, freq: 8, concMg: 4, concMl: 5, maxDoseMg: 8, maxDayMg: 16, minAgeMonths: 6, note: "dosis única o c/8h PRN" },
         cetirizina: { name: "Cetirizina sol. 5 mg/5 mL (0.25 mg/kg/día)", gen: "Cetirizina", pres: "solución 5 mg/5 mL (1 mg/mL)", mgKgDay: 0.25, freq: 24, concMg: 5, concMl: 5, maxDoseMg: 10, maxDayMg: 10, minAgeMonths: 6, note: "1 vez al día" },
@@ -1758,6 +1762,10 @@
         custom: { name: "⚙ Personalizado (capturar mg/kg y concentración)", gen: "Personalizado", pres: "concentración manual", custom: true }
       };
 
+      /* Pura (v1.17, fila 67): tope diario de prednisolona por edad, GINA 2025: <2 a 20 mg, 2–5 a 30 mg, 6–11 a 40 mg, >=12 a 50 mg */
+      function prednisolonaTopeGina(ageMonths) { return ageMonths < 24 ? 20 : ageMonths < 72 ? 30 : ageMonths < 144 ? 40 : 50; }
+      /* Pura (v1.17, fila 67): IVU en menores de 3 meses no lleva receta oral: se hospitaliza */
+      function ivuOralBloqueada(ageMonths) { return Number.isFinite(ageMonths) && ageMonths < 3; }
       const calcSummaries = {};
 
       // 1. CONVERSOR mg/kg -> mL
@@ -1771,13 +1779,15 @@
         let doseMg, freq, concMg, concMl, maxDose, maxDay, gotasPerMl = m.gotasPerMl || 0;
         if (m.custom) {
           doseMg = peso * (customCfg.mgKg || 0);
-          freq = 8; concMg = customCfg.concMg || 1; concMl = customCfg.concMl || 1;
+          freq = Number(customCfg.freq) > 0 ? Number(customCfg.freq) : 0; concMg = customCfg.concMg || 1; concMl = customCfg.concMl || 1;
+          if (!(freq > 0)) return { needsFreq: true, m, warns: ["⚠️ Captura el intervalo (cada cuántas horas) para calcular la dosis diaria. Sin tope verificado."] };
           maxDose = Infinity; maxDay = Infinity;
         } else {
           freq = m.freq || 8;
           concMg = m.concMg; concMl = m.concMl;
           maxDose = m.maxDoseMg || Infinity;
           maxDay = m.maxDayMg || Infinity;
+          if (medKey === "prednisolona" && Number.isFinite(ageMonths)) { maxDose = maxDay = prednisolonaTopeGina(ageMonths); }
           const tpd = 24 / freq;
           doseMg = m.mgKgDay ? (peso * m.mgKgDay) / tpd : (peso * m.mgKgDose);
         }
@@ -1789,7 +1799,9 @@
         const ml = (doseMg * concMl) / concMg;
         const gotas = gotasPerMl ? Math.round(ml * gotasPerMl) : null;
         const warns = [];
-        if (capped) warns.push("⚠️ Tope máximo adulto aplicado (" + Math.round(doseMg) + " mg/toma).");
+        if (capped) warns.push(medKey === "prednisolona" ? "⚠️ Tope por edad (GINA 2025) aplicado: " + Math.round(doseMg) + " mg/día." : "⚠️ Tope máximo adulto aplicado (" + Math.round(doseMg) + " mg/toma).");
+        if (medKey === "prednisolona" && !Number.isFinite(ageMonths)) warns.push("⚠️ Captura la edad: el tope diario de prednisolona depende de ella (GINA 2025: <2 a 20 mg, 2–5 a 30 mg, 6–11 a 40 mg, ≥12 a 50 mg).");
+        if (m.custom) warns.push("⚠️ Sin tope verificado: este fármaco no tiene máximo por dosis ni por día en la app; confirma en la fuente antes de recetar.");
         if (Number.isFinite(ageMonths)) {
           if (m.blockUnder18 && ageMonths < 216) warns.push("⛔ CONTRAINDICADO EN <18 AÑOS: riesgo de Síndrome de Reye (salvo indicación específica ej. Kawasaki).");
           if (m.blockNeonate && ageMonths < 1) warns.push("⛔ CONTRAINDICADO EN NEONATOS (<28 días): riesgo de kernícterus / precipitación con calcio.");
@@ -1806,15 +1818,15 @@
         const ageM = ageToMonths($("dos-edad").value, $("dos-euni").value);
         const key = $("dos-med").value;
         $("dos-custom-box").classList.toggle("hidden", key !== "custom");
-        const r = computePediDose(peso, key, ageM, { mgKg: parseFloat($("dos-c-mgkg").value), concMg: parseFloat($("dos-c-mg").value), concMl: parseFloat($("dos-c-ml").value) });
-        if (!r || r.textOnly) { $("dos-ml").textContent = "--"; $("dos-mg").textContent = "--"; $("dos-dia").textContent = "--"; $("dos-res").innerHTML = ""; return; }
+        const r = computePediDose(peso, key, ageM, { mgKg: parseFloat($("dos-c-mgkg").value), concMg: parseFloat($("dos-c-mg").value), concMl: parseFloat($("dos-c-ml").value), freq: parseFloat($("dos-c-int").value) });
+        if (!r || r.textOnly || r.needsFreq) { $("dos-ml").textContent = "--"; $("dos-mg").textContent = "--"; $("dos-dia").textContent = "--"; $("dos-badge").textContent = "--"; $("dos-badge").className = "badge ok"; $("dos-tope").textContent = "Tope adulto"; $("dos-freq").textContent = "c/8 h"; $("dos-gotas").textContent = "mL exactos"; $("dos-res").className = r && r.needsFreq ? "alert warn" : "alert"; $("dos-res").innerHTML = r && r.needsFreq ? escapeHtml(r.warns[0]) : ""; return; }
         const mlTxt = round1(r.ml).toFixed(1) + " mL";
         $("dos-ml").textContent = mlTxt;
         $("dos-gotas").textContent = r.gotas ? "≈ " + r.gotas + " gotas" : "mL por toma";
         $("dos-mg").textContent = Math.round(r.doseMg) + " mg";
         $("dos-freq").textContent = "cada " + r.freq + " h";
         $("dos-dia").textContent = Math.round(r.dayMg) + " mg/d";
-        $("dos-tope").textContent = r.capped ? "Tope aplicado" : (r.m.concMg + " mg/" + r.m.concMl + " mL");
+        $("dos-tope").textContent = r.capped ? "Tope aplicado" : r.m.custom ? "sin tope verificado" : (r.m.concMg + " mg/" + r.m.concMl + " mL");
         const hasStop = r.warns.some((w) => w.startsWith("⛔"));
         const cls = hasStop ? "danger" : r.warns.length ? "warn" : "ok";
         $("dos-badge").textContent = mlTxt + " c/" + r.freq + "h"; $("dos-badge").className = "badge " + cls;
@@ -1899,7 +1911,7 @@
         const msg = plan === "C"
           ? "<strong>⛔ PLAN C (Deshidratación grave / choque):</strong> acceso IV/IO inmediato + bolo isotónico (Hartmann o NaCl 0.9 %) <strong>" + Math.round(p * 20) + " mL</strong> (20 mL/kg) rápido; reevaluar perfusión (repetir si persiste choque) y vigilar glucemia."
           : plan === "B"
-          ? "<strong>PLAN B (Deshidratación leve-moderada):</strong> Vida Suero Oral 75–100 mL/kg en 4 horas = <strong>" + Math.round(p * 75) + " a " + Math.round(p * 100) + " mL</strong> en tomas fraccionadas c/20–30 min (" + Math.round((p * 75) / 8) + " mL cada 30 min). Si vómito persistente valorar Ondansetrón 0.15 mg/kg."
+          ? "<strong>PLAN B (Deshidratación leve-moderada):</strong> Vida Suero Oral 50–100 mL/kg en 4 horas = <strong>" + Math.round(p * 50) + " a " + Math.round(p * 100) + " mL</strong> en tomas fraccionadas c/20–30 min (de " + Math.round((p * 50) / 8) + " a " + Math.round((p * 100) / 8) + " mL por toma cada 30 min). Si vómito persistente valorar Ondansetrón 0.15 mg/kg."
           : "<strong>PLAN A (Sin deshidratación):</strong> continuar lactancia/alimentación + Vida Suero Oral tras cada evacuación (75 mL si &lt;1 año; 150 mL si &ge;1 año) + Zinc 10–20 mg/día × 10–14 días.";
         $("oms-res").className = "alert " + cls; $("oms-res").innerHTML = msg;
         calcSummaries.oms = "Hidratación OMS (" + p + " kg): Plan " + plan + (chks.length ? " (" + chks.join(", ") + ")" : "") + ".";
@@ -2019,7 +2031,7 @@
         const adeno2 = Math.min(12, round1(peso * 0.2));
         const desf1 = Math.round(peso * 2), desf2 = Math.min(200, Math.round(peso * 4));
         const boloIso = Math.round(peso * 20);
-        const dext10 = Math.round(peso * 2.5); // 2–5 mL/kg D10%
+        const dext10 = Math.round(peso * 5); // 5 mL/kg D10% (0.5 g/kg; PALS 2020), fila 67
         const midaz = Math.min(10, round1(peso * 0.15));
         const tetGlobo = y < 1 ? 3.0 : Math.min(7.5, Math.round((y / 4 + 3.5) * 2) / 2);
         const tetSin = y < 1 ? 3.5 : Math.min(8.0, Math.round((y / 4 + 4.0) * 2) / 2);
@@ -2048,7 +2060,7 @@
           ["Amiodarona FV/TVSP (5 mg/kg)", r.amioMg + " mg IV/IO"],
           ["Adenosina TSV (0.1 → 0.2)", r.adeno1 + " mg → " + r.adeno2 + " mg"],
           ["Bolo cristaloide (20 mL/kg)", r.boloIso + " mL IV/IO"],
-          ["Hipoglucemia Dextrosa 10 %", r.dext10 + " mL IV (2–5 mL/kg)"],
+          ["Hipoglucemia Dextrosa 10 %", r.dext10 + " mL IV (5 mL/kg = 0.5 g/kg · PALS 2020)"],
           ["Midazolam crisis convulsiva", r.midaz + " mg IV/IM (0.15 mg/kg)"]
         ].map(([k, v]) => '<div class="pals-row"><span>' + k + '</span><strong>' + v + "</strong></div>").join("");
         calcSummaries.pals = "Hoja PALS (" + r.peso + " kg, " + r.y + "a): TET con globo " + r.tetGlobo + " mm (fijación " + r.prof + " cm) | Adrenalina RCP " + r.epiMg.toFixed(2) + " mg (" + r.epiMl + " mL 1:10,000) | Anafilaxia: adrenalina IM 1:1,000 (1 mg/mL) " + ana.mg.toFixed(2) + " mg = " + ana.ml.toFixed(2) + " mL, muslo anterolateral | Desfib " + r.desf1 + "–" + r.desf2 + " J | Bolo isotónico " + r.boloIso + " mL.";
@@ -2077,8 +2089,8 @@
         const pts = frPts + sib + ecm;
         const cls = (pts >= 7 || spo2 < 91) ? "danger" : (pts >= 4 || spo2 <= 94) ? "warn" : "ok";
         const sev = cls === "danger" ? "GRAVE" : cls === "warn" ? "Moderada" : "Leve";
-        const rec = cls === "danger" ? "<strong>⛔ CRISIS ASMÁTICA GRAVE:</strong> O₂ (meta &ge;94 %), Salbutamol continuo/c/20 min + <strong>Bromuro de Ipratropio</strong> + Metilprednisolona 1–2 mg/kg IV + <strong>Sulfato de Magnesio 50 mg/kg IV</strong> en 20 min (máx 2 g)."
-          : cls === "warn" ? "<strong>Crisis Moderada:</strong> Salbutamol 4–8 disparos con aerocámara c/20 min × 3 dosis + <strong>Prednisolona 1–2 mg/kg VO</strong> (máx 40–60 mg) + Ipratropio si poca respuesta."
+        const rec = cls === "danger" ? "<strong>⛔ CRISIS ASMÁTICA GRAVE:</strong> O₂ (meta &ge;94 %), Salbutamol continuo/c/20 min + <strong>Bromuro de Ipratropio</strong> 250 mcg c/20 min × 3 + Metilprednisolona 1–2 mg/kg/día IV (máx. 60 mg/día) + <strong>Sulfato de Magnesio 50 mg/kg IV</strong> en 20 min (máx 2 g)."
+          : cls === "warn" ? "<strong>Crisis Moderada:</strong> Salbutamol 4–8 disparos con aerocámara c/20 min × 3 dosis + <strong>Prednisolona 1–2 mg/kg/día VO</strong> (tope diario por edad, GINA 2025: &lt;2 a 20 mg, 2–5 a 30 mg, 6–11 a 40 mg, &ge;12 a 50 mg) + Ipratropio 250 mcg c/20 min × 3 si poca respuesta."
           : "<strong>Crisis Leve:</strong> Salbutamol 2–4 disparos con aerocámara c/20 min (1 h), reevaluar y valorar ciclo corto de prednisolona.";
         $("asm-badge").textContent = pts + "/9 · " + sev; $("asm-badge").className = "badge " + cls;
         $("tile-asm-val").textContent = pts + "/9";
@@ -2180,7 +2192,7 @@
         let cls = "ok", badge = "Vigilancia", msg = "";
         if (Number.isFinite(hrs) && hrs < 24) {
           cls = "danger"; badge = "ICTERICIA <24h";
-          msg = "<strong>⛔ ICTERICIA EN PRIMERAS 24 H DE VIDA (SIEMPRE PATOLÓGICA):</strong> solicitar Bilirrubina total/directa, grupo/Rh, Coombs directo, BH/reticulocitos e iniciar <strong>fototerapia intensiva</strong> inmediata.";
+          msg = "<strong>⛔ ICTERICIA EN PRIMERAS 24 H DE VIDA (SIEMPRE PATOLÓGICA):</strong> solicitar <strong>bilirrubina sérica o transcutánea urgente</strong> y <strong>fototerapia según umbral (AAP 2022)</strong>; además bilirrubina total/directa, grupo/Rh, Coombs directo y BH/reticulocitos.";
         } else if (Number.isFinite(bil)) {
           // Umbral orientativo simplificado AAP 2022 para 38-40 SDG
           const base = hrs >= 72 ? 17.5 : hrs >= 48 ? 15.0 : 12.0;
@@ -2270,7 +2282,7 @@
          PROTOCOLOS PEDIÁTRICOS & RECETA EN mL (ART. 29-30 RIS)
       ======================================================= */
       let activeProto = "faringo";
-      const rxState = { items: [], diag: "", indic: "", edited: false };
+      const rxState = { items: [], diag: "", indic: "", edited: false, bloqueo: "", aviso: "" };
 
       function getRxCtx() {
         return {
@@ -2279,7 +2291,8 @@
           euni: $("rx-euni").value,
           ageMonths: ageToMonths($("rx-edad").value, $("rx-euni").value),
           alergiaBL: $("rx-alergia").checked,
-          penRec: $("rx-pen-rec").checked
+          penRec: $("rx-pen-rec").checked,
+          strepPos: !!($("rx-strep-pos") && $("rx-strep-pos").checked)
         };
       }
 
@@ -2290,52 +2303,53 @@
         const it = (key, dias, nota = "", pauta5 = false) => (pauta5 ? { key, dias, nota, pauta5: true } : { key, dias, nota });
 
         if (proto === "faringo") {
-          const abx = c.alergiaBL ? "azitromicina" : "amoxi_250";
-          const items = [it(abx, c.alergiaBL ? 5 : 10), it(paraKey, 5)];
+          const abx = c.alergiaBL ? "azitromicina_faringo" : "amoxi_250";
+          const items = c.strepPos ? [it(abx, c.alergiaBL ? 5 : 10), it(paraKey, 5)] : [it(paraKey, 5)];
           if (canIbu) items.push(it("ibuprofeno", 3, "con alimentos si fiebre o dolor"));
-          const g = "PROTOCOLO: FARINGOAMIGDALITIS BACTERIANA (S. pyogenes · " + p + " kg)\n• Primera línea: Amoxicilina 50 mg/kg/día VO c/12h × 10 días (alergia BL: Azitromicina 10–12 mg/kg/día × 5 d o Clindamicina).\n• Analgesia/fiebre: Paracetamol 15 mg/kg/dosis c/6h" + (canIbu ? " ± Ibuprofeno 10 mg/kg/dosis c/8h." : " (⛔ sin Ibuprofeno en <6 meses).");
-          return { title: "Faringoamigdalitis Bacteriana (GAS)", diag: "Faringoamigdalitis aguda bacteriana", guide: g, items, indic: "Ofrecer líquidos abundantes, alimentos suaves y completar los días de antibiótico.\nAcudir a Urgencias si: dificultad para respirar, babeo constante, incapacidad para tragar o fiebre >72 h." };
+          const g = "PROTOCOLO: FARINGOAMIGDALITIS BACTERIANA (S. pyogenes · " + p + " kg)\n• Antibiótico solo con prueba rápida o cultivo positivo para S. pyogenes.\n• Primera línea: Amoxicilina 50 mg/kg/día VO c/12h × 10 días (alergia BL: Azitromicina 12 mg/kg/día × 5 d, máx. 500 mg, o Clindamicina).\n• Analgesia/fiebre: Paracetamol 15 mg/kg/dosis c/6h" + (canIbu ? " ± Ibuprofeno 10 mg/kg/dosis c/8h." : " (⛔ sin Ibuprofeno en <6 meses).") + "\nGuía: IDSA 2012 (faringitis por estreptococo del grupo A). GPC mexicana: POR PRECISAR.";
+          return { title: "Faringoamigdalitis Bacteriana (GAS)", diag: "Faringoamigdalitis aguda bacteriana", guide: g, items, aviso: c.strepPos ? "" : "⛔ Antibiótico NO incluido: la faringoamigdalitis solo lleva antibiótico con prueba rápida o cultivo positivo para S. pyogenes. Marca la casilla cuando sea positiva.", indic: (c.strepPos ? "Ofrecer líquidos abundantes, alimentos suaves y completar los días de antibiótico." : "Ofrecer líquidos abundantes y alimentos suaves. Sin antibiótico mientras no haya prueba rápida o cultivo positivo.") + "\nAcudir a Urgencias si: dificultad para respirar, babeo constante, incapacidad para tragar o fiebre >72 h." };
         }
         if (proto === "oma") {
           const abx = c.alergiaBL ? "azitromicina" : (c.penRec ? "amoxiclav_oma" : "amoxi_500_oma");
           const dias = Number.isFinite(ageM) && ageM < 24 ? 10 : 7;
           const items = [c.alergiaBL ? it("azitromicina", 5, "", true) : it(abx, dias), it(paraKey, 5)];
           if (canIbu) items.push(it("ibuprofeno", 4, "con alimentos"));
-          const g = "PROTOCOLO: OTITIS MEDIA AGUDA (OMA · " + p + " kg)\n• Primera línea: Amoxicilina dosis alta 80–90 mg/kg/día c/12h (" + dias + " días). Si usó amoxicilina <30 d o conjuntivitis purulenta → Amoxicilina/Clavulanato 90 mg/kg/día." + (c.alergiaBL ? "\n• Alergia a betalactámicos: Azitromicina 10 mg/kg el día 1 (máx. 500 mg) y 5 mg/kg/día los días 2–5 (máx. 250 mg), 5 días en total. AAP 2013 prefiere cefalosporina si la alergia no es grave." : "") + "\n• Analgesia obligatoria desde la primera consulta.";
+          const g = "PROTOCOLO: OTITIS MEDIA AGUDA (OMA · " + p + " kg)\n• Primera línea: Amoxicilina dosis alta 80–90 mg/kg/día c/12h (" + dias + " días). Si usó amoxicilina <30 d o conjuntivitis purulenta → Amoxicilina/Clavulanato 90 mg/kg/día." + (c.alergiaBL ? "\n• Alergia a betalactámicos: Azitromicina 10 mg/kg el día 1 (máx. 500 mg) y 5 mg/kg/día los días 2–5 (máx. 250 mg), 5 días en total. AAP 2013 prefiere cefalosporina si la alergia no es grave." : "") + "\n• Analgesia obligatoria desde la primera consulta.\nGuía: AAP 2013 (otitis media aguda). GPC mexicana: POR PRECISAR.";
           return { title: "Otitis Media Aguda (OMA)", diag: "Otitis media aguda", guide: g, items, indic: "No introducir gotas no indicadas ni cotonetes al oído; control en 48–72 h si no cede la fiebre/dolor.\nAcudir a Urgencias si: inflamación o enrojecimiento detrás de la oreja, rigidez de cuello o somnolencia excesiva." };
         }
         if (proto === "nac") {
           const abx = c.alergiaBL ? "azitromicina" : "amoxi_500_oma";
           const items = [c.alergiaBL ? it("azitromicina", 5, "", true) : it(abx, 5), it(paraKey, 5)];
-          const g = "PROTOCOLO: NEUMONÍA ADQUIRIDA EN COMUNIDAD (AMBULATORIA · " + p + " kg)\n• Primera línea (S. pneumoniae): Amoxicilina dosis alta 80–90 mg/kg/día VO c/12h × 5–7 días (en escolares con sospecha atípica valorar Azitromicina)." + (c.alergiaBL ? "\n• Alergia a betalactámicos: Azitromicina 10 mg/kg el día 1 (máx. 500 mg) y 5 mg/kg/día los días 2–5 (máx. 250 mg), 5 días en total (IDSA/PIDS 2011)." : "") + "\n• Reevaluación obligatoria a las 48 horas.";
+          const g = "PROTOCOLO: NEUMONÍA ADQUIRIDA EN COMUNIDAD (AMBULATORIA · " + p + " kg)\n• Primera línea (S. pneumoniae): Amoxicilina dosis alta 80–90 mg/kg/día VO c/12h × 5–7 días (en escolares con sospecha atípica valorar Azitromicina)." + (c.alergiaBL ? "\n• Alergia a betalactámicos: Azitromicina 10 mg/kg el día 1 (máx. 500 mg) y 5 mg/kg/día los días 2–5 (máx. 250 mg), 5 días en total (IDSA/PIDS 2011)." : "") + "\n• Reevaluación obligatoria a las 48 horas.\nGuía: IDSA/PIDS 2011 (neumonía adquirida en la comunidad pediátrica). GPC mexicana: POR PRECISAR.";
           return { title: "Neumonía Pediátrica Ambulatoria", diag: "Neumonía adquirida en la comunidad", guide: g, items, indic: "Vigilar respiración, ofrecer líquidos en tomas pequeñas frecuentes, cita de control en 48 horas.\nAcudir a Urgencias de inmediato si: se le hunden las costillas, respira muy rápido, aleteo nasal, labios morados o rechaza líquidos." };
         }
         if (proto === "gepi") {
           const items = [it("vso", 5)];
           if (canIbu) items.push(it("ondansetron", 1, "dosis única solo si vómito persistente"));
-          const g = "PROTOCOLO: GASTROENTERITIS AGUDA (GEPI · " + p + " kg)\n• Pilar: Vida Suero Oral (Plan A/B OMS) + alimentación habitual temprana.\n• Zinc oral 10 mg/d (<6 m) o 20 mg/d (≥6 m) × 10–14 días.\n• NO antibióticos de rutina ni antidiarreicos (loperamida contraindicada).";
+          const g = "PROTOCOLO: GASTROENTERITIS AGUDA (GEPI · " + p + " kg)\n• Pilar: Vida Suero Oral (Plan A/B OMS; Plan B: 50–100 mL/kg en 4 h) + alimentación habitual temprana.\n• Zinc oral 10 mg/d (<6 m) o 20 mg/d (≥6 m) × 10–14 días.\n• NO antibióticos de rutina ni antidiarreicos (loperamida contraindicada).\nGuía: GPC SSA-156-08 (diarrea aguda en pediatría; actualización: POR PRECISAR) y OMS. NOM-031-SSA2-1999.";
           return { title: "Gastroenteritis Aguda (OMS)", diag: "Gastroenteritis aguda", guide: g, items, indic: "Ofrecer Vida Suero Oral a sorbos o cucharadas después de cada evacuación líquida; no suspender leche materna ni dieta normal.\nAcudir a Urgencias si: boca seca, llanto sin lágrimas, ojos hundidos, no moja el pañal en >6 horas, sangre en evacuaciones o somnolencia." };
         }
         if (proto === "crup") {
           const items = [it("dexametasona_crup", 1, "dosis única supervisada")];
-          const g = "PROTOCOLO: CRUP / LARINGOTRAQUEÍTIS (" + p + " kg)\n• Dexametasona 0.15–0.6 mg/kg VO/IM dosis única (máx. 16 mg) = " + round1(Math.min(16, p * 0.6)) + " mg.\n• Si Westley ≥3 (moderado-grave): L-Adrenalina nebulizada 0.5 mL/kg (1:1,000, máx 5 mL) + observación mínima 3–4 horas.";
+          const g = "PROTOCOLO: CRUP / LARINGOTRAQUEÍTIS (" + p + " kg)\n• Dexametasona 0.15–0.6 mg/kg VO/IM dosis única (máx. 16 mg) = " + round1(Math.min(16, p * 0.6)) + " mg.\n• Si Westley ≥3 (moderado-grave): L-Adrenalina nebulizada 0.5 mL/kg (1:1,000, máx 5 mL) + observación mínima 3–4 horas.\nGuía: POR PRECISAR (guía y año del manejo del crup). Escala de Westley.";
           return { title: "Crup / Laringotraqueítis", diag: "Laringotraqueítis aguda (Crup)", guide: g, items, indic: "Mantener al niño tranquilo, hidratado, evitar humo de tabaco.\nAcudir a Urgencias de inmediato si: ruido agudo al respirar estando en reposo, hundimiento de costillas, babeo o coloración azulada." };
         }
         if (proto === "asma") {
           const items = [it("salbutamol_inh", 5), it("prednisolona", 3, "por la mañana con alimentos")];
-          const g = "PROTOCOLO: CRISIS ASMÁTICA PEDIÁTRICA (" + p + " kg)\n• Rescate: Salbutamol 2–4 disparos (leve) o 4–8 disparos (moderada) con aerocámara c/20 min × 3 dosis.\n• Corticoide oral: Prednisolona 1–2 mg/kg/día (máx 40–60 mg) × 3–5 días.\n• Grave: añadir Ipratropio + O₂ + MgSO₄ 50 mg/kg IV (máx 2 g).";
+          const g = "PROTOCOLO: CRISIS ASMÁTICA PEDIÁTRICA (" + p + " kg)\n• Rescate: Salbutamol 2–4 disparos (leve) o 4–8 disparos (moderada) con aerocámara c/20 min × 3 dosis.\n• Corticoide oral: Prednisolona 1–2 mg/kg/día × 3–5 días; tope diario por edad (GINA 2025): <2 a 20 mg, 2–5 a 30 mg, 6–11 a 40 mg, ≥12 a 50 mg.\n• Ipratropio 250 mcg c/20 min × 3 dosis (con el salbutamol, en crisis moderada-grave).\n• Grave: añadir O₂ + Metilprednisolona IV 1–2 mg/kg/día (máx. 60 mg/día, NAEPP 2007) + MgSO₄ 50 mg/kg IV (máx 2 g).\nGuía: GINA 2025.";
           return { title: "Crisis Asmática Pediátrica", diag: "Crisis asmática pediátrica", guide: g, items, indic: "Usar SIEMPRE el inhalador con aerocámara/espaciador; agitar antes de cada disparo.\nAcudir a Urgencias si: requiere rescate antes de 4 horas, dificultad para hablar o caminar, hundimiento de costillas o labios morados." };
         }
         if (proto === "ivu") {
           const abx = (Number.isFinite(ageM) && ageM < 6) ? "cefalexina" : "cefixima";
-          const items = [it(abx, 7), it(paraKey, 5)];
-          const g = "PROTOCOLO: IVU PEDIÁTRICA (" + p + " kg)\n• Tomar EGO y urocultivo por técnica estéril (chorro medio o cateterismo, evitar bolsa recolectora para cultivo) ANTES de antibiótico.\n• Oral (>2–3 meses, sin sepsis, tolera VO): Cefixima 8 mg/kg/día c/24h o Cefalexina 50 mg/kg/día c/8h × 7–10 días.\n• Menores de 2–3 meses o aspecto tóxico: hospitalización + antibiótico IV.";
-          return { title: "IVU Pediátrica", diag: "Infección de vías urinarias pediátrica", guide: g, items, indic: "Hidratación abundante, aseo genital adecuado de adelante hacia atrás, completar esquema y llevar resultado de urocultivo.\nAcudir a Urgencias si: fiebre >38.5 °C persistente, vómito que impide tomar el antibiótico, decaimiento o dolor lumbar." };
+          const sinEdad = !Number.isFinite(ageM), bloqueaOral = ivuOralBloqueada(ageM) || sinEdad;
+          const items = bloqueaOral ? [] : [it(abx, 7), it(paraKey, 5)];
+          const g = "PROTOCOLO: IVU PEDIÁTRICA (" + p + " kg)" + (bloqueaOral ? (sinEdad ? "\n⛔ Capture la edad: en < 3 meses se hospitaliza. Receta oral BLOQUEADA." : "\n⛔ MENOR DE 3 MESES: receta oral BLOQUEADA. Hospitalizar para valoración y antibiótico IV.") : "") + "\n• Tomar EGO y urocultivo por técnica estéril (chorro medio o cateterismo, evitar bolsa recolectora para cultivo) ANTES de antibiótico.\n• Oral (≥3 meses, sin sepsis, tolera VO): Cefixima 8 mg/kg/día c/24h o Cefalexina 50 mg/kg/día c/8h × 7–10 días.\n• Menores de 3 meses o aspecto tóxico: hospitalizar + antibiótico IV (sin receta oral).\nGuía: AAP 2011 (IVU febril de 2 a 24 meses; reafirmada 2016). GPC mexicana: POR PRECISAR.";
+          return { title: "IVU Pediátrica", diag: "Infección de vías urinarias pediátrica", guide: g, items, bloqueo: bloqueaOral ? (sinEdad ? "⛔ Capture la edad: en < 3 meses se hospitaliza. Receta oral BLOQUEADA." : "⛔ Menor de 3 meses: receta oral BLOQUEADA. Hospitalizar.") : "", indic: "Hidratación abundante, aseo genital adecuado de adelante hacia atrás, completar esquema y llevar resultado de urocultivo.\nAcudir a Urgencias si: fiebre >38.5 °C persistente, vómito que impide tomar el antibiótico, decaimiento o dolor lumbar." };
         }
         // piel
         const abx = c.alergiaBL ? "clindamicina" : "cefalexina";
         const items = [it(abx, 7), it(paraKey, 5)];
-        const g = "PROTOCOLO: CELULITIS / IMPÉTIGO PEDIÁTRICO (" + p + " kg)\n• Impétigo localizado: Mupirocina ungüento 2 % c/8h × 5–7 días.\n• Celulitis no purulenta: Cefalexina 50 mg/kg/día c/8h × 5–7 días (alergia BL o sospecha SARM: Clindamicina 30 mg/kg/día c/8h).";
+        const g = "PROTOCOLO: CELULITIS / IMPÉTIGO PEDIÁTRICO (" + p + " kg)\n• Impétigo localizado: Mupirocina ungüento 2 % c/8h × 5–7 días.\n• Celulitis no purulenta: Cefalexina 50 mg/kg/día c/8h × 5–7 días (alergia BL o sospecha SARM: Clindamicina 30 mg/kg/día c/8h).\nGuía: IDSA 2014 (infecciones de piel y tejidos blandos). GPC mexicana: POR PRECISAR.";
         return { title: "Celulitis / Impétigo Pediátrico", diag: "Infección cutánea pediátrica", guide: g, items, indic: "Marcar con pluma el borde del enrojecimiento para vigilar avance, lavado suave diario con agua y jabón.\nAcudir a Urgencias si: el enrojecimiento crece rápido, aparecen ampollas, fiebre alta o dolor intenso." };
       }
 
@@ -2355,7 +2369,7 @@
 
       function formatRxItem(item, ctx) {
         const r = computePediDose(ctx.peso, item.key, ctx.ageMonths, {});
-        if (!r) return { title: "", line: "", total: "", warns: [] };
+        if (!r || r.needsFreq) return { title: "", line: "", total: "", warns: [] };
         if (r.textOnly) {
           return { title: r.m.gen.toUpperCase() + " — " + r.m.pres, line: r.line + (item.nota ? " (" + item.nota + ")" : "") + ".", total: "Durante " + item.dias + (item.dias === 1 ? " día." : " días."), warns: [] };
         }
@@ -2421,7 +2435,7 @@
         }).join("") || '<p class="cfg-help">Sin medicamentos en receta. Agrega uno del selector abajo.</p>';
 
         const warns = validateReceta(rxState.items, ctx);
-        $("rx-receta-alerts").innerHTML = warns.map((w) => '<div class="alert ' + (w.startsWith("⛔") ? "danger" : "warn") + '">' + escapeHtml(w) + "</div>").join("");
+        $("rx-receta-alerts").innerHTML = [rxState.bloqueo, rxState.aviso].filter(Boolean).map((w) => '<div class="alert danger">' + escapeHtml(w) + "</div>").join("") + warns.map((w) => '<div class="alert ' + (w.startsWith("⛔") ? "danger" : "warn") + '">' + escapeHtml(w) + "</div>").join("");
         if (document.activeElement !== $("rx-receta-diag")) $("rx-receta-diag").value = rxState.diag;
         if (document.activeElement !== $("rx-receta-indic")) $("rx-receta-indic").value = rxState.indic;
         $("rx-receta-output").textContent = rxState.items.length ? buildRecetaText() : "";
@@ -2433,6 +2447,7 @@
       function renderProtocol() {
         const ctx = getRxCtx();
         const data = buildProtocolData(activeProto, ctx);
+        rxState.bloqueo = data.bloqueo || ""; rxState.aviso = data.aviso || "";
         $("rx-active-title").textContent = data.title;
         $("rx-output").textContent = data.guide;
         $("rx-patient-summary").textContent = ctx.peso + " kg · " + formatAgeLabel(ctx.edadVal, ctx.euni) + (ctx.alergiaBL ? " · Alergia BL" : "");
@@ -2451,7 +2466,7 @@
       }
 
       document.querySelectorAll("#rx-proto-grid .tile").forEach((t) => t.addEventListener("click", () => selectProtocol(t.dataset.proto)));
-      ["rx-peso", "rx-edad", "rx-euni", "rx-alergia", "rx-pen-rec"].forEach((id) => { $(id).addEventListener("input", renderProtocol); $(id).addEventListener("change", renderProtocol); });
+      ["rx-peso", "rx-edad", "rx-euni", "rx-alergia", "rx-pen-rec", "rx-strep-pos"].forEach((id) => { $(id).addEventListener("input", renderProtocol); $(id).addEventListener("change", renderProtocol); });
       $("btn-rx-pull-ficha").addEventListener("click", () => {
         const f = getActiveFicha();
         if (f) syncFichaToApp(f);
@@ -2463,7 +2478,7 @@
       $("rx-receta-add").innerHTML = '<option value="">Agregar medicamento pediátrico...</option>' + Object.entries(PEDI_MEDS).filter(([k]) => k !== "custom").map(([k, d]) => '<option value="' + k + '">' + escapeHtml(d.name) + "</option>").join("");
       $("rx-receta-add").addEventListener("change", () => {
         const k = $("rx-receta-add").value; if (!k) return;
-        rxState.items.push({ key: k, dias: 5, nota: "" });
+        rxState.items.push({ key: k, dias: PEDI_MEDS[k].diasDef || 5, nota: "" });
         rxState.edited = true; $("rx-receta-add").value = ""; renderReceta();
       });
       $("rx-receta-items").addEventListener("input", (e) => {
@@ -2482,7 +2497,7 @@
       $("rx-receta-diag").addEventListener("input", () => { rxState.diag = $("rx-receta-diag").value; rxState.edited = true; $("rx-receta-output").textContent = buildRecetaText(); });
       $("rx-receta-indic").addEventListener("input", () => { rxState.indic = $("rx-receta-indic").value; rxState.edited = true; $("rx-receta-output").textContent = buildRecetaText(); });
       $("btn-receta-reset").addEventListener("click", () => { rxState.edited = false; renderProtocol(); showToast("Receta restablecida."); });
-      $("btn-receta-copy").addEventListener("click", () => copyText(buildRecetaText()));
+      $("btn-receta-copy").addEventListener("click", () => { if (rxState.bloqueo) { showToast(rxState.bloqueo); return; } copyText(buildRecetaText()); });
       /* =======================================================
          v1.8 · EMITIR EN RECETARIO (ra-receta-borrador 1.0.0)
          El borrador viaja solo por sessionStorage (10 min). No toca localStorage ni la IA.
@@ -2492,13 +2507,13 @@
       const RA_INBOX_TTL = 10 * 60 * 1000;
       const RA_AVISO_MGKG = "El Recetario no valida mg/kg: revisa las alertas de Pedi";
       // Claves de PEDI_MEDS que son id exacto del catálogo del Recetario (el resto va por alias RX_ALIAS o libre)
-      const RA_CAT_DIRECTO = ["ibuprofeno", "azitromicina", "cefalexina", "cefixima", "clindamicina", "metronidazol", "prednisolona", "ondansetron", "cetirizina", "ceftriaxona", "doxiciclina", "tramadol"];
+      const RA_CAT_DIRECTO = ["ibuprofeno", "azitromicina", "cefalexina", "cefixima", "clindamicina", "prednisolona", "ondansetron", "cetirizina", "ceftriaxona", "doxiciclina", "tramadol"];
       function raRecetarioEnabled(st, ctx) {
-        if (!st || !Array.isArray(st.items) || st.items.length === 0) return false;
+        if (!st || !Array.isArray(st.items) || st.items.length === 0 || st.bloqueo) return false;
         const c = ctx || getRxCtx();
         return st.items.every((i) => !!PEDI_MEDS[i.key] && !PEDI_MEDS[i.key].custom && Number(i.dias) > 0 && !!formatRxItem(i, c).line);
       }
-      function raRefreshBtn() { const b = $("btn-receta-recetario"); if (b) b.disabled = !raRecetarioEnabled({ items: rxState.items }, getRxCtx()); }
+      function raRefreshBtn() { ["btn-receta-print", "btn-receta-copy"].forEach((id) => { const x = $(id); if (x) x.disabled = !!rxState.bloqueo; }); const b = $("btn-receta-recetario"); if (b) b.disabled = !raRecetarioEnabled({ items: rxState.items, bloqueo: rxState.bloqueo }, getRxCtx()); }
       function raAlergiaClases(txt, bl) {
         const out = [];
         const add = (c) => { if (out.indexOf(c) < 0) out.push(c); };
@@ -2520,7 +2535,7 @@
       function raBuildBorrador(src) {
         const s = src || {};
         const ctx = s.ctx || getRxCtx();
-        const st = { items: s.items || rxState.items };
+        const st = { items: s.items || rxState.items, bloqueo: s.items ? "" : rxState.bloqueo };
         if (!raRecetarioEnabled(st, ctx)) return null;
         const px = s.ficha !== undefined ? s.ficha : getActiveFicha();
         const pos = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; };
@@ -2618,6 +2633,7 @@
       }
 
       $("btn-receta-print").addEventListener("click", async () => {
+        if (rxState.bloqueo) { showToast(rxState.bloqueo); return; }
         const warns = validateReceta(rxState.items, getRxCtx()).filter((w) => w.startsWith("⛔"));
         if (warns.length && !await appConfirm("Alerta pediátrica en la receta", warns.join(" ") + " ¿Imprimir bajo tu responsabilidad?")) return;
         printFormattedDocument("Receta Pediátrica", buildRecetaText(), true);
@@ -2963,8 +2979,10 @@
         }
         return url;
       }
+      /* Pura (v1.16): solo se envía una foto ya recortada y con la casilla de privacidad marcada */
+      function visionEnvioPermitido(img, rect, confirmado) { return !!(img && rect && confirmado === true); }
       function updateVisionRunGate() {
-        $("btn-vision-run").disabled = !(visionCropImg && visionCropRect && $("vision-pii-confirm").checked);
+        $("btn-vision-run").disabled = !visionEnvioPermitido(visionCropImg, visionCropRect, $("vision-pii-confirm").checked);
       }
       /* Limpia imagen, recuadro, lienzos, vista previa y desmarca el candado */
       function clearVisionImage() {
@@ -3064,6 +3082,7 @@
       $("btn-vision-crop-reset").addEventListener("click", resetCropRect);
       $("btn-vision-crop-x").addEventListener("click", cancelVisionCrop);
       $("btn-vision-crop-cancel").addEventListener("click", cancelVisionCrop);
+      $("modal-vision-crop").addEventListener("click", (ev) => { if (ev.target === ev.currentTarget) cancelVisionCrop(); });
       $("btn-vision-crop-ok").addEventListener("click", () => {
         if (!visionPending || !visionDraw) return;
         const cv = $("vision-crop-canvas"), sx = (visionPending.naturalWidth || visionPending.width) / cv.width, sy = (visionPending.naturalHeight || visionPending.height) / cv.height;
@@ -3080,7 +3099,7 @@
       $("vision-pii-confirm").addEventListener("change", updateVisionRunGate);
       $("btn-vision-run").addEventListener("click", async () => {
         if (!visionCropImg || !visionCropRect) { showToast("Selecciona una imagen primero."); return; }
-        if (!$("vision-pii-confirm").checked) { showToast("Confirma foto sin datos personales (LFPDPPP)."); return; }
+        if (!visionEnvioPermitido(visionCropImg, visionCropRect, $("vision-pii-confirm").checked)) { showToast("Confirma foto sin datos personales (LFPDPPP)."); return; }
         const mode = $("vision-mode").value;
         const prompt = mode === "cartilla"
           ? 'Revisa la cartilla de vacunación pediátrica mexicana en la foto (sin datos personales) y devuelve JSON {"aplicadas":[],"posibles_faltantes":[],"alertas":[],"resumen_nota":"resumen conciso"}.'
@@ -3356,7 +3375,7 @@
       }));
 
       /* =======================================================
-         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 63 PRUEBAS
+         AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 68 PRUEBAS
       ======================================================= */
       const MODULES = [
         ["quick-strip", "Barra de atajos"], ["home-kpis", "Tarjetas resumen"], ["home-hero", "Banner nueva nota"],
@@ -3471,9 +3490,44 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 63 Pruebas Determinísticas Pediátricas
+      // 68 Pruebas Determinísticas Pediátricas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.17 Dosis fila 67: prednisolona con tope diario por edad (GINA 2025: 18 m 20 mg, 4 a 30 mg, 9 a 40 mg, 14 a 50 mg en 50 kg); metronidazol giardiasis 15 mg/kg/día (tope 250 mg) y amibiasis 35 mg/kg/día (tope 750 mg); Personalizado pide intervalo y avisa «sin tope verificado»; PALS D10 20 kg = 100 mL (5 mL/kg)", () => {
+            const pr = (m) => computePediDose(50, "prednisolona", m, {});
+            const g = computePediDose(60, "metronidazol_giardia", 96, {}), g2 = computePediDose(20, "metronidazol_giardia", 60, {}), a = computePediDose(80, "metronidazol_ameba", 180, {}), a2 = computePediDose(40, "metronidazol_ameba", 120, {});
+            const c0 = computePediDose(20, "custom", 60, { mgKg: 10, concMg: 200, concMl: 5 }), c1 = computePediDose(20, "custom", 60, { mgKg: 10, concMg: 200, concMl: 5, freq: 8 });
+            return prednisolonaTopeGina(23) === 20 && prednisolonaTopeGina(24) === 30 && prednisolonaTopeGina(71) === 30 && prednisolonaTopeGina(72) === 40 && prednisolonaTopeGina(143) === 40 && prednisolonaTopeGina(144) === 50 &&
+              pr(18).doseMg === 20 && pr(18).capped === true && pr(48).doseMg === 30 && pr(108).doseMg === 40 && pr(168).doseMg === 50 && !pr(168).capped && !PEDI_MEDS.metronidazol &&
+              g.doseMg === 250 && g.capped === true && g2.doseMg === 100 && g2.freq === 8 && a.doseMg === 750 && a.capped === true && Math.round(a2.doseMg) === 467 && !a2.capped &&
+              c0.needsFreq === true && c0.warns[0].indexOf("intervalo") >= 0 && c1.warns.some((w) => w.indexOf("Sin tope verificado") >= 0) && c1.freq === 8 &&
+              computePals(20, 5).dext10 === 100 && computePals(10, 2).dext10 === 50;
+          }],
+          ["v1.17 Protocolos fila 67 y 72: IVU <3 meses sin receta oral y con «hospitalizar»; faringitis sin prueba positiva no lleva antibiótico y con prueba positiva y alergia BL usa azitromicina 12 mg/kg (tope 500 mg); cada protocolo cita guía y año o POR PRECISAR; ictericia <24 h pide bilirrubina urgente y fototerapia según umbral (AAP 2022)", () => {
+            const ivu2 = buildProtocolData("ivu", { peso: 4, ageMonths: 2, alergiaBL: false }), ivu4 = buildProtocolData("ivu", { peso: 6, ageMonths: 4, alergiaBL: false });
+            const f0 = buildProtocolData("faringo", { peso: 20, ageMonths: 72, alergiaBL: true, strepPos: false }), f1 = buildProtocolData("faringo", { peso: 20, ageMonths: 72, alergiaBL: true, strepPos: true });
+            const f2 = buildProtocolData("faringo", { peso: 20, ageMonths: 72, alergiaBL: false, strepPos: true }), z = computePediDose(20, "azitromicina_faringo", 72, {}), z2 = computePediDose(50, "azitromicina_faringo", 144, {});
+            const protos = ["faringo", "oma", "nac", "gepi", "crup", "asma", "ivu", "piel"];
+            const citas = protos.every((p) => { const gd = buildProtocolData(p, { peso: 12, ageMonths: 36, alergiaBL: false, penRec: false, strepPos: true }).guide; return /\nGuía: /.test(gd) && /(\d{4}|POR PRECISAR)/.test(gd.split("\nGuía: ")[1]); });
+            const hrsEl = $("ict-hrs"), antes = hrsEl.value; hrsEl.value = "12"; calcIcter(); const ict = $("ict-res").textContent; hrsEl.value = antes; calcIcter();
+            return ivu2.items.length === 0 && /Hospitalizar/.test(ivu2.bloqueo) && /BLOQUEADA/.test(ivu2.guide) && ivu4.items.length === 2 && !ivu4.bloqueo && ivuOralBloqueada(2.9) === true && ivuOralBloqueada(3) === false &&
+              raRecetarioEnabled({ items: [{ key: "paracetamol_jar", dias: 3 }], bloqueo: ivu2.bloqueo }, { peso: 4, ageMonths: 2 }) === false &&
+              f0.items.every((i) => i.key !== "azitromicina_faringo" && i.key !== "amoxi_250") && /prueba rápida o cultivo positivo/.test(f0.aviso) && f1.items[0].key === "azitromicina_faringo" && f1.items[0].dias === 5 && f2.items[0].key === "amoxi_250" && !f1.aviso &&
+              Math.round(z.doseMg) === 240 && z2.doseMg === 500 && z2.capped === true && citas && buildProtocolData("asma", { peso: 12, ageMonths: 36 }).guide.indexOf("GINA 2025") >= 0 &&
+              ict.indexOf("bilirrubina sérica o transcutánea urgente") >= 0 && ict.indexOf("fototerapia según umbral (AAP 2022)") >= 0 && ict.indexOf("fototerapia intensiva") < 0;
+          }],
+          ["v1.17 fix1: IVU sin edad válida bloquea receta oral y pide capturar la edad; faringitis sin prueba no dice «completar antibiótico»; metilprednisolona cita NAEPP 2007; amibiasis menciona amebicida luminal POR PRECISAR", () => {
+            const iN = buildProtocolData("ivu", { peso: 10, ageMonths: NaN, alergiaBL: false }), fa0 = buildProtocolData("faringo", { peso: 20, ageMonths: 72, alergiaBL: false, strepPos: false }), fa1 = buildProtocolData("faringo", { peso: 20, ageMonths: 72, alergiaBL: false, strepPos: true });
+            return iN.items.length === 0 && /Capture la edad/.test(iN.bloqueo) && fa0.indic.indexOf("completar los días de antibiótico") < 0 && fa1.indic.indexOf("completar los días de antibiótico") >= 0 &&
+              buildProtocolData("asma", { peso: 12, ageMonths: 36 }).guide.indexOf("NAEPP 2007") >= 0 && /POR PRECISAR/.test(PEDI_MEDS.metronidazol_ameba.note) && /amebicida luminal/.test(PEDI_MEDS.metronidazol_ameba.note);
+          }],
+          ["v1.16 Vision IA: aviso obligatorio de recorte/privacidad antes de enviar (como Anest): la hoja trae el aviso, la casilla dice «NO muestra datos personales» y solo se envía con foto recortada y casilla marcada", () => {
+            const hoja = $("modal-vision-crop"), cas = $("vision-pii-confirm").parentNode.textContent;
+            return !!hoja && hoja.textContent.indexOf("Antes de enviar") >= 0 && hoja.textContent.indexOf("código de barras o QR") >= 0 &&
+              cas.indexOf("NO muestra datos personales del paciente") >= 0 &&
+              visionEnvioPermitido({}, { x: 0, y: 0, w: 1, h: 1 }, true) === true && visionEnvioPermitido({}, { x: 0, y: 0, w: 1, h: 1 }, false) === false &&
+              visionEnvioPermitido(null, { x: 0, y: 0, w: 1, h: 1 }, true) === false && visionEnvioPermitido({}, null, true) === false && visionEnvioPermitido({}, {}, undefined) === false;
+          }],
           ["v1.15 fix1: azitroMl con 1 decimal (2.25 → 2.3, 4.444 → 4.4, 9 → 9.0) y la pauta de 5 días muestra el campo Días deshabilitado («pauta fija: 5 días»); un ítem normal sigue editable", () => {
             const a = buildProtocolData("oma", { peso: 12, ageMonths: 12, alergiaBL: true }).items[0];
             const h5 = rxDiasField(a), hn = rxDiasField({ key: "amoxicilina", dias: 7, nota: "" });
@@ -3515,7 +3569,7 @@
           ["Doxiciclina BLOQUEADA en <8 años", () => computePediDose(18, "doxiciclina", 60, {}).warns.some((w) => w.includes("CONTRAINDICADO"))],
           ["Tramadol es Grupo II (LGS art. 245-III/251)", () => PEDI_MEDS.tramadol.controlado === "Grupo II"],
           ["Tramadol BLOQUEADO en <12 años", () => computePediDose(28, "tramadol", 108, {}).warns.some((w) => w.includes("CONTRAINDICADO"))],
-          ["Personalizado 10 mg/kg, 200 mg/5 mL en 20 kg = 5.0 mL", () => round1(computePediDose(20, "custom", 60, { mgKg: 10, concMg: 200, concMl: 5 }).ml) === 5.0],
+          ["Personalizado 10 mg/kg, 200 mg/5 mL, cada 8 h en 20 kg = 5.0 mL", () => round1(computePediDose(20, "custom", 60, { mgKg: 10, concMg: 200, concMl: 5, freq: 8 }).ml) === 5.0],
           ["Vitales RN hipotensión <60 mmHg", () => computeVitalesPedi(10, "d").hipo === "< 60 mmHg"],
           ["Vitales 4 años hipotensión <78 mmHg (70 + 2×4)", () => computeVitalesPedi(4, "a").hipo === "< 78 mmHg"],
           ["Vitales 14 años hipotensión <90 mmHg", () => computeVitalesPedi(14, "a").hipo === "< 90 mmHg"],
