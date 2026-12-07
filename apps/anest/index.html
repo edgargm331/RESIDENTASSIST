@@ -13,7 +13,8 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>Anest Assist v1.15 — Guardia de Anestesiología (México)</title>
+  <link rel="stylesheet" href="../../core/ra-scribe-1.0.css" />
+  <title>Anest Assist v1.16 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -25,7 +26,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.15 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.16 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -343,7 +344,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.15</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.16</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -457,6 +458,7 @@
           <button class="btn sm" id="btn-nota-glosario" type="button">Normalizar jerga</button>
           <button class="btn sm" id="btn-nota-pii" type="button">Auditar PII</button>
           <button class="btn sm gold" id="btn-nota-ai" type="button">✨ Pulir con IA</button>
+          <button class="btn sm gold" id="btn-nota-scribe" type="button">✨ Escriba clínico</button>
           <button class="btn sm primary" id="btn-nota-pdf" type="button">PDF Nota</button>
           <button class="btn sm" id="btn-nota-copy" type="button">Copiar</button>
           <button class="btn sm" id="btn-nota-save" type="button">Guardar historial</button>
@@ -468,7 +470,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (72 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (76 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -476,13 +478,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (72)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (76)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.15 · Anestesiología (México) · Caché <code>anest-assist-v1.15</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.16 · Anestesiología (México) · Caché <code>anest-assist-v1.16</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -659,16 +661,17 @@
 
   <script src="./jspdf.umd.min.js"></script>
   <script src="../../core/ra-core-1.2.js"></script>
+  <script src="../../core/ra-scribe-1.0.js"></script>
   <script>
 (function () {
   "use strict";
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.15",
+    version: "1.16",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.15",
+    cacheName: "anest-assist-v1.16",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1971,7 +1974,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 72 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 76 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -2052,6 +2055,7 @@
     m.classList.add("open");
   }
   function finDeGuardiaPurge() {
+    raScribePurge();
     lsSet("fichas_v1", "[]");
     lsDel("ficha_active_id");
     lsSet("history", "[]");
@@ -2066,7 +2070,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.15//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.16//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2230,14 +2234,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (72 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (76 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.15'", ANEST_CFG.cacheName === "anest-assist-v1.15");
+    t("01. CACHE_NAME === 'anest-assist-v1.16'", ANEST_CFG.cacheName === "anest-assist-v1.16");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2330,7 +2334,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.15");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.16");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2629,6 +2633,52 @@
       return ibw > 65 && ibw < 67 && real.mgPorHora === 150 && real.avisoLido === false && ideal.avisoLido === true &&
         falta(trSin) && !falta(trCon);
     })());
+    t("73. v1.16 Escriba clínico: RAScribe montado, botón visible en Notas y adaptador Anestesiología con campos vía aérea/ASA/técnica", (function () {
+      return !!window.RAScribe && !!raScribeCtrl && !!$("btn-nota-scribe") && ANEST_SCRIBE_ADAPTER.specialty === "anest" && ANEST_SCRIBE_ADAPTER.campos.length === 3;
+    })());
+    t("74. v1.16 Escriba writeField: TA existente en #nota-editor no se pisa con agregar; secciones nuevas y FC se agregan", (function () {
+      const prev = $("nota-editor").value;
+      try {
+        $("nota-editor").value = "SIGNOS VITALES: TA 122/76 mmHg\nValoración preanestésica inicial.";
+        raScribeWrite("sv:ta", "90/60", "agregar");
+        raScribeWrite("sv:fc", "72", "agregar");
+        raScribeWrite("nota-editor", "Vía aérea Mallampati II.", "agregar");
+        const val = $("nota-editor").value;
+        return val.includes("TA 122/76") && !val.includes("90/60") && val.includes("FC 72") && val.includes("Vía aérea Mallampati II.");
+      } finally {
+        $("nota-editor").value = prev;
+      }
+    })());
+    t("75. v1.16 Escriba pendientes y purga: addPendientes respeta tope 30 en ficha activa y purge limpia sessionStorage", (function () {
+      const prevFichas = lsGet("fichas_v1", "[]"), prevAct = lsGet("ficha_active_id", "");
+      const prevSess = (() => { try { return sessionStorage.getItem("ra_v1_anest_scribe_pend"); } catch (_) { return null; } })();
+      try {
+        const tmp = [{ id: "px_anest_test", ini: "T.A.", sala: "Qx 1", edad: 40, sexo: "F", peso: 65, talla: 162, cr: 0.8, asa: "II", cx: "Lap", alergias: "", emb: false, anticoag: false, pendientes: [] }];
+        lsSet("fichas_v1", JSON.stringify(tmp));
+        lsSet("ficha_active_id", "px_anest_test");
+        const batch = Array.from({ length: 40 }, (_, i) => "Pendiente anest " + (i + 1));
+        raScribeAddPend(batch);
+        const saved = JSON.parse(lsGet("fichas_v1", "[]"))[0];
+        const okTope = !!saved && Array.isArray(saved.pendientes) && saved.pendientes.length === 30;
+        sessionStorage.setItem("ra_v1_anest_scribe_pend", JSON.stringify(["tmp"]));
+        raScribePurge();
+        const okPurge = sessionStorage.getItem("ra_v1_anest_scribe_pend") === null;
+        return okTope && okPurge;
+      } finally {
+        lsSet("fichas_v1", prevFichas);
+        if (prevAct) lsSet("ficha_active_id", prevAct);
+        else lsDel("ficha_active_id");
+        try {
+          if (prevSess === null) sessionStorage.removeItem("ra_v1_anest_scribe_pend");
+          else sessionStorage.setItem("ra_v1_anest_scribe_pend", prevSess);
+        } catch (_) {}
+      }
+    })());
+    t("76. v1.16 Escriba adaptador Anestesiología: 4 notas y reglas anti-invención de dosis/puntajes", (function () {
+      const rTxt = ANEST_SCRIBE_ADAPTER.reglas.join(" ").toLowerCase();
+      const fTxt = ANEST_SCRIBE_ADAPTER.faltantes.join(" ").toLowerCase();
+      return ANEST_SCRIBE_ADAPTER.notas.length === 4 && rTxt.includes("dosis") && rTxt.includes("aldrete") && fTxt.includes("mallampati");
+    })());
     return res;
   }
 
@@ -2725,7 +2775,7 @@
           <div class="field"><label>Balance / Sangrado</label><input id="sb-bal" value="Hartmann 1000 mL, sangrado 150 mL, uresis 120 mL"/></div>
           <div class="field"><label>Analgesia / Antieméticos</label><input id="sb-ana" value="Paracetamol 1 g, Dexametasona 4 mg, Ondansetrón 4 mg"/></div>
         </div>
-        <div class="field"><label>Pendientes / Alertas UCPA</label><input id="sb-pen" value="Vigilar EVA, NVPO y sangrado de herida; alta con Aldrete ≥9"/></div>
+        <div class="field"><label>Pendientes / Alertas UCPA</label><input id="sb-pen" value="${esc(Array.isArray(px.pendientes) && px.pendientes.length ? px.pendientes.join(' · ') : 'Vigilar EVA, NVPO y sangrado de herida; alta con Aldrete ≥9')}"/></div>
         <div id="sb-out" class="pre-box"></div>
         <div class="btn-row">
           <button class="btn primary sm" id="btn-sb-copy" type="button">Copiar SBAR</button>
@@ -2822,6 +2872,7 @@
     const activeId = lsGet("ficha_active_id", "");
     $("ficha-list-box").innerHTML = list.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${list.map((p) => `<button type="button" class="chip-btn ${p.id===activeId?'active':''}" data-sel-px="${p.id}">${esc(p.ini)} (${esc(p.sala)})</button>`).join("")}</div>` : `<div style="font-size:12px;color:var(--muted)">No hay fichas guardadas todavía.</div>`;
     $("ficha-list-box").querySelectorAll("[data-sel-px]").forEach((b) => b.addEventListener("click", () => {
+      raScribePurge();
       lsSet("ficha_active_id", b.dataset.selPx);
       loadActiveFichaToForm();
       renderFichaModal();
@@ -2887,9 +2938,150 @@
       const obj = JSON.parse(await file.text());
       const kv = await RAC.backup.open("anest-v1", obj, pass);
       Object.entries(kv).forEach(([k, v]) => { if (k.startsWith(ANEST_CFG.prefix)) localStorage.setItem(k, String(v)); });
+      raScribePurge();
       updatePatientStrip(); renderMotor(); renderCrisis(); renderRxTab();
       showToast("Respaldo restaurado correctamente");
     } catch (e) { showToast("Error al restaurar: " + (e.message || "contraseña incorrecta")); }
+  }
+
+  /* =====================================================================
+     ESCRIBA CLÍNICO v1.0 (Fase E3)
+  ===================================================================== */
+  let raScribeCtrl = null;
+  const ANEST_SCRIBE_ADAPTER = {
+    specialty: "anest",
+    label: "Anestesiología",
+    notas: [
+      { id: "preanest", label: "Valoración preanestésica (NOM-006)" },
+      { id: "trans", label: "Nota transanestésica" },
+      { id: "postanest", label: "Nota postanestésica / UCPA (Aldrete)" },
+      { id: "ic_dolor", label: "Interconsulta anestesiología / dolor" }
+    ],
+    campos: [
+      { key: "via_aerea", label: "Vía aérea (Mallampati, TMD, Cormack)" },
+      { key: "asa_ayuno", label: "Clasificación ASA, ayuno y riesgo" },
+      { key: "tecnica_anest", label: "Técnica anestésica e incidentes" }
+    ],
+    faltantes: [
+      "Estado físico ASA, horas de ayuno sólidos/líquidos y alergias conocidas",
+      "Valoración de vía aérea (Mallampati, apertura bucal, distancia tiromentoniana)",
+      "Signos vitales basales o transanestésicos y analgesia / profilaxis NVPO",
+      "Puntaje de Aldrete y criterios de egreso UCPA cuando aplique"
+    ],
+    reglas: [
+      "NUNCA inventes dosis de anestésicos, mililitros de infusión, balance hídrico ni puntajes ASA/Mallampati/Aldrete; conserva solo las cifras dictadas.",
+      "Si falta valoración de vía aérea, ayuno o alergias en el dictado, márcalo como [No referido — verificar] y repórtalo en faltantes."
+    ]
+  };
+  const ANEST_SV_LABELS = { ta: "TA", fc: "FC", fr: "FR", temp: "T", spo2: "SpO2", glu: "Gluc" };
+  function anestSvRegex(svKey) {
+    const lbl = ANEST_SV_LABELS[svKey] || svKey;
+    return new RegExp("(?:^|[,;\\n\\s])" + lbl + "\\s*:?\\s*([^,;\\n]+)", "i");
+  }
+  function raScribeRead(id) {
+    if (!id) return "";
+    if (id.startsWith("sv:")) {
+      const k = id.slice(3);
+      const ed = $("nota-editor");
+      if (!ed) return "";
+      const m = String(ed.value || "").match(anestSvRegex(k));
+      return m ? String(m[1] || "").trim() : "";
+    }
+    const el = $(id);
+    return el ? String(el.value || "") : "";
+  }
+  function raScribeWrite(id, texto, modo) {
+    if (!id) return;
+    const val = String(texto || "").trim();
+    if (!val) return;
+    if (id.startsWith("sv:")) {
+      const k = id.slice(3);
+      const ed = $("nota-editor");
+      if (!ed) return;
+      const cur = String(ed.value || "").trim();
+      const re = anestSvRegex(k);
+      if (re.test(cur) && modo === "agregar") return;
+      const entry = (ANEST_SV_LABELS[k] || k) + " " + val;
+      if (re.test(cur) && modo === "reemplazar") {
+        ed.value = cur.replace(re, (full) => {
+          const lead = full.charAt(0);
+          return (lead === "," || lead === ";" || lead === " " || lead === "\n") ? (lead + entry) : entry;
+        });
+      } else if (!re.test(cur)) {
+        ed.value = cur ? (cur + "\nSIGNOS VITALES: " + entry) : ("SIGNOS VITALES: " + entry);
+      }
+      return;
+    }
+    const el = $(id);
+    if (!el) return;
+    const prev = String(el.value || "").trim();
+    if (modo === "reemplazar" || !prev) {
+      el.value = val;
+    } else if (!prev.includes(val)) {
+      el.value = prev + "\n" + val;
+    }
+  }
+  function raScribeAddPend(lines) {
+    if (!Array.isArray(lines) || !lines.length) return;
+    let list = [];
+    try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
+    const activeId = lsGet("ficha_active_id", "");
+    const f = list.find((p) => p.id === activeId) || list[0];
+    if (!f) {
+      showToast("Crea o activa una ficha para guardar pendientes.");
+      return;
+    }
+    if (!Array.isArray(f.pendientes)) f.pendientes = [];
+    for (const raw of lines) {
+      if (f.pendientes.length >= 30) break;
+      const item = String(raw || "").trim();
+      if (!item) continue;
+      if (!f.pendientes.includes(item)) f.pendientes.push(item);
+    }
+    lsSet("fichas_v1", JSON.stringify(list.slice(0, 30)));
+    if (activeGView === "sbar") renderGuardia("sbar");
+  }
+  function raScribePurge() {
+    if (raScribeCtrl && typeof raScribeCtrl.purge === "function") {
+      try { raScribeCtrl.purge(); } catch (_) {}
+    } else {
+      try { sessionStorage.removeItem("ra_v1_anest_scribe_pend"); } catch (_) {}
+    }
+  }
+  function initRaScribe() {
+    const btn = $("btn-nota-scribe");
+    if (!btn || !window.RAScribe || typeof window.RAScribe.mount !== "function") return;
+    try {
+      raScribeCtrl = window.RAScribe.mount({
+        appId: "anest",
+        adapter: ANEST_SCRIBE_ADAPTER,
+        button: btn,
+        known: aiKnown,
+        toast: showToast,
+        fieldMap: {
+          "nom.resumen_clinico": "nota-editor",
+          "nom.subjetivo": "nota-editor",
+          "nom.objetivo": "nota-editor",
+          "nom.estudios_labs": "nota-editor",
+          "nom.analisis_diagnostico": "nota-editor",
+          "nom.plan_manejo": "nota-editor",
+          "nom.pronostico": "nota-editor",
+          "sv.ta": "sv:ta",
+          "sv.fc": "sv:fc",
+          "sv.fr": "sv:fr",
+          "sv.temp": "sv:temp",
+          "sv.spo2": "sv:spo2",
+          "sv.glu": "sv:glu",
+          "esp.via_aerea": "nota-editor",
+          "esp.asa_ayuno": "nota-editor",
+          "esp.tecnica_anest": "nota-editor"
+        },
+        readField: raScribeRead,
+        writeField: raScribeWrite,
+        addPendientes: raScribeAddPend,
+        send: (body) => callBridgeAI({ systemText: body.systemInstruction, userParts: [{ text: body.prompt }], maxTokens: 2048 })
+      });
+    } catch (_) {}
   }
 
   /* =====================================================================
@@ -2936,7 +3128,7 @@
 
     // Ficha multi-paciente
     $("btn-open-ficha").addEventListener("click", () => { renderFichaModal(); loadActiveFichaToForm(); openModal("modal-ficha"); });
-    $("btn-ficha-new").addEventListener("click", () => { lsDel("ficha_active_id"); $("f-ini").value = ""; $("f-sala").value = ""; $("f-cx").value = ""; $("f-alergias").value = ""; $("f-emb").checked = false; $("f-anticoag").checked = false; });
+    $("btn-ficha-new").addEventListener("click", () => { raScribePurge(); lsDel("ficha_active_id"); $("f-ini").value = ""; $("f-sala").value = ""; $("f-cx").value = ""; $("f-alergias").value = ""; $("f-emb").checked = false; $("f-anticoag").checked = false; });
     $("btn-ficha-save").addEventListener("click", () => {
       let list = []; try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
       let activeId = lsGet("ficha_active_id", "");
@@ -2964,6 +3156,7 @@
       showToast(`Ficha ${rec.ini} activada`);
     });
     $("btn-ficha-del").addEventListener("click", () => {
+      raScribePurge();
       let list = []; try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
       const activeId = lsGet("ficha_active_id", "");
       list = list.filter((p) => p.id !== activeId);
@@ -3038,6 +3231,7 @@
     });
 
     // Render inicial
+    initRaScribe();
     updatePatientStrip();
     renderMotor("c-pesos");
 
