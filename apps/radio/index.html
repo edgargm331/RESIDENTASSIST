@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Radio Assist v1.7 · Tema "Base44" (Núcleo Resident Assist)
+       Radio Assist v1.8 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -560,7 +560,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Radiología e Imagen</span>
-        <h1>Radio Assist <span class="spec-pill"><span class="pill-pre">RAD · </span>v1.7</span></h1>
+        <h1>Radio Assist <span class="spec-pill"><span class="pill-pre">RAD · </span>v1.8</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -860,7 +860,7 @@
 
     <section id="tab-lect" class="tab-panel">
       <div class="band band-alt">
-        <div class="section-hdr no-print"><h2>Lectura sistemática (3)</h2></div>
+        <div class="section-hdr no-print"><h2>Lectura e informe (4)</h2></div>
         <div class="tile-grid no-print" id="lect-subnav">
           <button type="button" class="tile active" data-calc="rxtor">
             <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-book"/></svg></span><span class="tile-val" id="tile-rxtor-val">0/0</span></div>
@@ -873,6 +873,10 @@
           <button type="button" class="tile" data-calc="vision">
             <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-camera"/></svg></span><span class="tile-val" id="tile-vision-val">--</span></div>
             <span class="tile-title">Vision IA</span><span class="tile-sub">Lectura orientativa</span>
+          </button>
+          <button type="button" class="tile" data-calc="informe">
+            <div class="tile-top"><span class="tile-ico"><svg class="ic"><use href="#i-book"/></svg></span><span class="tile-val" id="tile-informe-val">NOM</span></div>
+            <span class="tile-title">Informe / Escriba</span><span class="tile-sub">Dictado estructurado</span>
           </button>
         </div>
 
@@ -931,6 +935,21 @@
             <div class="ref-text"><strong>Guía vigente:</strong> Apoyo orientativo: no sustituye la interpretación del radiólogo.</div>
           </div>
         </div>
+        <div id="calc-informe" class="calc-panel">
+          <div class="card">
+            <div class="card-head">
+              <h3><svg class="ic gold"><use href="#i-book"/></svg>Informe radiológico</h3>
+              <span style="display:flex;gap:6px;align-items:center"><span id="nota-scribe-host" class="no-print" style="display:contents"></span><button type="button" class="btn btn-secondary btn-sm no-print" id="btn-radio-inf-clear">Limpiar</button></span>
+            </div>
+            <p class="cfg-help">Estructura el reporte con el Escriba sin enviar datos personales a la IA o edita el borrador localmente.</p>
+            <textarea id="radio-informe-input" rows="8" placeholder="Técnica, indicación, hallazgos por estructura, mediciones, categoría RADS e impresión diagnóstica..."></textarea>
+            <div class="btn-duo" style="margin-top:10px">
+              <button type="button" class="btn btn-primary btn-lg" id="btn-radio-inf-copy"><svg class="ic"><use href="#i-clip"/></svg>Copiar informe</button>
+              <button type="button" class="btn btn-secondary btn-lg" id="btn-radio-inf-save"><svg class="ic"><use href="#i-save"/></svg>Guardar en historial</button>
+            </div>
+            <div class="ref-text"><strong>Marco NOM-004:</strong> Apoyo documental; no sustituye la interpretación del radiólogo.</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -987,7 +1006,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Radio Assist v1.7</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Radio Assist v1.8</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico ni la interpretación del radiólogo.
       </div>
     </footer>
@@ -1050,7 +1069,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.7</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.8</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1090,8 +1109,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (57 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (57)</button>
+        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (61 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (61)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1126,7 +1145,9 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <link rel="stylesheet" href="../../core/ra-scribe-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
+  <script src="../../core/ra-scribe-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1134,7 +1155,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → RADIO ASSIST)
       ======================================================= */
-      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.7", prefix: "ra_v1_" };
+      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.8", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2162,10 +2183,11 @@
       });
       $("ficha-lista").addEventListener("click", (e) => {
         const b = e.target.closest("[data-fid]"); if (!b) return;
+        if (activeFichaId !== b.dataset.fid) raScribePurge();
         activeFichaId = b.dataset.fid; saveFichas(); renderFichaModal(); syncFichaToApp(getActiveFicha());
         showToast("Paciente activo cambiado.");
       });
-      $("btn-ficha-nuevo").addEventListener("click", () => { activeFichaId = null; renderFichaModal(); $("ficha-nombre").focus(); });
+      $("btn-ficha-nuevo").addEventListener("click", () => { raScribePurge(); activeFichaId = null; renderFichaModal(); $("ficha-nombre").focus(); });
       $("btn-ficha-guardar").addEventListener("click", () => {
         const obj = {
           id: activeFichaId || ("px_" + Date.now()),
@@ -2184,7 +2206,9 @@
           expiresAt: Date.now() + 24 * 3600000
         };
         const idx = fichas.findIndex((x) => x.id === obj.id);
+        if (idx >= 0 && Array.isArray(fichas[idx].pendientes)) obj.pendientes = fichas[idx].pendientes; /* v1.8 */
         if (idx >= 0) fichas[idx] = obj; else fichas.unshift(obj);
+        if (activeFichaId !== obj.id) raScribePurge();
         activeFichaId = obj.id;
         saveFichas(); syncFichaToApp(obj);
         $("modal-ficha").classList.remove("open");
@@ -2192,13 +2216,110 @@
       });
       $("btn-ficha-borrar-todos").addEventListener("click", async () => {
         if (!await appConfirm("Borrar pacientes", "¿Eliminar todas las fichas locales de este turno?")) return;
-        fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
+        raScribePurge(); fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
       });
 
 
       /* =======================================================
          HISTORIAL LOCAL LFPDPPP + ROL DE GUARDIAS
       ======================================================= */
+      /* =======================================================
+         v1.8 · ESCRIBA CLÍNICO EN RADIO ASSIST (fase E3) · core/ra-scribe-1.0
+         Sin audio. Limpia PII con RACore.pii.prepareForAi; agrega secciones al borrador #radio-informe-input sin pisar.
+      ======================================================= */
+      let raScribe = null;
+      function raScribePurge() { try { if (raScribe) raScribe.purge(); } catch (_) {} }
+      function raScribeRead(id) {
+        if (String(id).indexOf("radio-informe-input#") === 0) return "";
+        const e = $(id); return e ? String(e.value || "") : "";
+      }
+      function raScribeWrite(id, texto, modo) {
+        const t = String(texto == null ? "" : texto).trim();
+        if (!t) return;
+        const m = /^radio-informe-input#(.+)$/.exec(String(id));
+        const box = $(m ? "radio-informe-input" : id);
+        if (!box) { showToast("No se encontró el campo."); return; }
+        if (m) {
+          const prev = box.value.replace(/\s+$/, "");
+          box.value = (prev ? prev + "\n\n" : "") + m[1] + ": " + t;
+          box.dispatchEvent(new Event("input", { bubbles: true }));
+          return;
+        }
+        const prev = String(box.value || "").trim();
+        if (modo !== "reemplazar" && prev) { showToast("Ya tiene valor; usa «Reemplazar» para cambiarlo."); return; }
+        box.value = t;
+        box.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      function raScribeAddPend(lineas) {
+        const nuevas = (Array.isArray(lineas) ? lineas : []).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+        if (!nuevas.length) return;
+        const f = getActiveFicha();
+        if (f) {
+          const cur = Array.isArray(f.pendientes) ? f.pendientes.slice() : [];
+          nuevas.forEach((t) => { if (cur.indexOf(t) === -1) cur.push(t); });
+          f.pendientes = cur.slice(-30);
+          saveFichas();
+        }
+        const box = $("radio-informe-input");
+        if (box) {
+          const prev = box.value.replace(/\s+$/, "");
+          box.value = (prev ? prev + "\n\n" : "") + "Seguimiento / pendientes:\n- " + nuevas.slice(0, 30).join("\n- ");
+          box.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        showToast("Pendientes agregados al informe / ficha.");
+      }
+      function raScribeSend(body) {
+        const call = callAiBridge({ task: body.task, prompt: body.prompt, systemInstruction: body.systemInstruction });
+        let tm;
+        const lim = new Promise((_, rej) => { tm = setTimeout(() => rej(new Error("la IA tardó más de 45 s")), 45000); });
+        return Promise.race([call, lim]).finally(() => clearTimeout(tm));
+      }
+      if ($("btn-radio-inf-clear")) $("btn-radio-inf-clear").addEventListener("click", () => { $("radio-informe-input").value = ""; });
+      if ($("btn-radio-inf-copy")) $("btn-radio-inf-copy").addEventListener("click", async () => {
+        const t = $("radio-informe-input").value.trim();
+        if (!t) { showToast("Escribe o genera el informe primero."); return; }
+        try { await navigator.clipboard.writeText(t); showToast("Informe copiado."); } catch { showToast("No se pudo copiar."); }
+      });
+      if ($("btn-radio-inf-save")) $("btn-radio-inf-save").addEventListener("click", () => {
+        const t = $("radio-informe-input").value.trim();
+        if (!t) { showToast("Escribe o genera el informe primero."); return; }
+        saveToHistory("Informe · " + new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" }), t);
+      });
+      try {
+        if (window.RAScribe && RAC && RAC.pii && typeof RAC.pii.prepareForAi === "function" && $("nota-scribe-host")) {
+          raScribe = window.RAScribe.mount({
+            appId: "radio",
+            adapter: { specialty: "radiologia", label: "Radiología e Imagen",
+              notas: ["Informe Rx", "Informe TC", "Informe RM", "Informe Ultrasonido", "Interconsulta / Revisión"],
+              campos: [
+                { key: "tecnica_estudio", label: "Técnica y contraste" },
+                { key: "indicacion", label: "Indicación clínica" },
+                { key: "hallazgos", label: "Hallazgos por estructura" },
+                { key: "mediciones", label: "Mediciones en mm/cm" },
+                { key: "clasificacion_rads", label: "Categoría RADS / Fleischner" },
+                { key: "impresion", label: "Impresión diagnóstica" },
+                { key: "recomendaciones", label: "Recomendaciones de seguimiento" }
+              ],
+              faltantes: ["técnica del estudio", "indicación clínica", "impresión diagnóstica"],
+              reglas: ["No inventes mediciones en mm/cm ni categorías BI-RADS/TI-RADS/LI-RADS/Lung-RADS que no se dictaron.", "Solo reporta contraste o premedicación si se dictaron.", "Señala hallazgos incidentales relevantes en pendientes_guardia solo si fueron dictados."] },
+            button: $("nota-scribe-host"),
+            known: () => aiKnown(),
+            toast: showToast,
+            fieldMap: {
+              "nom.resumen_clinico": "radio-informe-input#Resumen clínico", "nom.subjetivo": "radio-informe-input#Indicación",
+              "nom.objetivo": "radio-informe-input#Hallazgos", "nom.estudios_labs": "radio-informe-input#Estudios previos",
+              "nom.analisis_diagnostico": "radio-informe-input#Impresión diagnóstica", "nom.plan_manejo": "radio-informe-input#Recomendaciones",
+              "nom.pronostico": "radio-informe-input#Conclusión",
+              "esp.tecnica_estudio": "radio-informe-input#Técnica y contraste", "esp.indicacion": "radio-informe-input#Indicación clínica",
+              "esp.hallazgos": "radio-informe-input#Hallazgos por estructura", "esp.mediciones": "radio-informe-input#Mediciones",
+              "esp.clasificacion_rads": "radio-informe-input#Categoría RADS", "esp.impresion": "radio-informe-input#Impresión diagnóstica",
+              "esp.recomendaciones": "radio-informe-input#Recomendaciones de seguimiento"
+            },
+            readField: raScribeRead, writeField: raScribeWrite, addPendientes: raScribeAddPend, send: raScribeSend
+          });
+        }
+      } catch (_) { raScribe = null; }
+
       let historyItems = [];
       function loadHistory() {
         try {
@@ -2237,7 +2358,7 @@
       });
       $("btn-end-shift").addEventListener("click", async () => {
         if (!await appConfirm("Fin de guardia (LFPDPPP)", "¿Borrar todo el historial y las fichas de pacientes de este dispositivo?")) return;
-        historyItems = []; fichas = []; activeFichaId = null;
+        raScribePurge(); historyItems = []; fichas = []; activeFichaId = null;
         saveHistoryStore(); saveFichas(); renderHistory();
         showToast("Fin de guardia: datos locales purgados.");
       });
@@ -2452,14 +2573,61 @@
           const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(parsed.iv) }, key, unb64(parsed.ct));
           const payload = JSON.parse(new TextDecoder().decode(pt));
           Object.entries(payload.data || {}).forEach(([k, v]) => { const t = raBackupTarget(k, payload.app); if (t) localStorage.setItem(t, v); });
-          loadFichas(); loadHistory(); loadRol(); loadModules();
+          raScribePurge(); loadFichas(); loadHistory(); loadRol(); loadModules();
           showToast("Respaldo restaurado correctamente.");
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 57 Pruebas Determinísticas Reales
+      // 61 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.8 Escriba: RAScribe 1.0 cargado, botón montado en #calc-informe y autodiagnóstico 12/12 con RACore", () => {
+            if (!window.RAScribe || RAScribe.version !== "1.0.0" || !RAC || !raScribe) return false;
+            const r = RAScribe.selfTest(RAC);
+            return r.length === 12 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
+          }],
+          ["v1.8 Escriba: secciones radiológicas se agregan con etiqueta al informe sin borrar texto previo y readField devuelve vacío", () => {
+            const box = $("radio-informe-input"), prev = box.value;
+            try {
+              box.value = "TC simple de cráneo.";
+              raScribeWrite("radio-informe-input#Hallazgos por estructura", "Sin colecciones hemorrágicas.", "insertar");
+              const v1 = box.value;
+              raScribeWrite("radio-informe-input#Categoría RADS", "BI-RADS 2 dictado.", "insertar");
+              return v1 === "TC simple de cráneo.\n\nHallazgos por estructura: Sin colecciones hemorrágicas." &&
+                box.value.indexOf(v1) === 0 && box.value.indexOf("Categoría RADS: BI-RADS 2 dictado.") !== -1 &&
+                raScribeRead("radio-informe-input#Hallazgos") === "";
+            } finally { box.value = prev; }
+          }],
+          ["v1.8 Escriba: pendientes de seguimiento se guardan en la ficha activa sin duplicados (máx. 30) y en el informe", () => {
+            const kf = KA("fichas"), ka = KA("active_ficha"), oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
+            const sF = fichas, sA = activeFichaId, box = $("radio-informe-input"), prev = box.value;
+            try {
+              box.value = "";
+              fichas = [{ id: "ra-test-pend", nombre: "Prueba Pend", dx: "Nódulo pulmonar" }]; activeFichaId = "ra-test-pend";
+              raScribeAddPend(["[ALTA] TC control en 3 meses", "[ALTA] TC control en 3 meses", "[MEDIA] Correlación clínica"]);
+              const f = getActiveFicha(), len1 = f.pendientes.length, stored = JSON.parse(localStorage.getItem(kf))[0].pendientes;
+              const muchos = []; for (let i = 0; i < 40; i++) muchos.push("P" + i);
+              raScribeAddPend(muchos);
+              return len1 === 2 && stored.length === 2 && getActiveFicha().pendientes.length === 30 &&
+                box.value.indexOf("- [ALTA] TC control en 3 meses") !== -1;
+            } finally {
+              box.value = prev;
+              if (oldF === null) localStorage.removeItem(kf); else localStorage.setItem(kf, oldF);
+              if (oldA === null) localStorage.removeItem(ka); else localStorage.setItem(ka, oldA);
+              fichas = sF; activeFichaId = sA; updatePxIndicators();
+            }
+          }],
+          ["v1.8 Escriba: modo «insertar» en campo directo no pisa valor existente y «reemplazar» sí sustituye", () => {
+            const box = $("radio-informe-input"), prev = box.value;
+            try {
+              box.value = "Texto previo";
+              raScribeWrite("radio-informe-input", "Nuevo", "insertar");
+              const a = box.value;
+              raScribeWrite("radio-informe-input", "Nuevo", "reemplazar");
+              const b = box.value;
+              return a === "Texto previo" && b === "Nuevo";
+            } finally { box.value = prev; }
+          }],
           ["v1.7 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", () => !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })()],
           ["v1.6 En teléfono la etiqueta del título muestra solo la versión y no se corta", () => { const h = document.querySelector("h1"), pre = h && h.querySelector(".pill-pre"); if (!pre) return false; const chica = matchMedia("(max-width: 430px)").matches, oculto = getComputedStyle(pre).display === "none"; return chica ? oculto && h.scrollWidth <= h.clientWidth + 1 : !oculto; }],
           ["TFG CKD-EPI 2021: hombre 40 a, Cr 0.9 = 110.7", () => Math.abs(egfrCkdEpi2021(40, "M", 0.9) - 110.7) < 0.3],
