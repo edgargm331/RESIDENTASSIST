@@ -14,7 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
-  <title>Anest Assist v1.19 — Guardia de Anestesiología (México)</title>
+  <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
+  <title>Anest Assist v1.20 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -26,7 +27,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.19 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.20 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -344,7 +345,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.19</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.20</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -465,13 +466,14 @@
           <button class="btn sm gold" id="btn-nota-expediente" type="button">Enviar al Expediente</button>
           <button class="btn sm" id="btn-open-glossary" type="button">📖 Glosario</button>
         </div>
+        <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
       </div>
     </section>
 
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (84 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (87 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -485,7 +487,7 @@
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.19 · Anestesiología (México) · Caché <code>anest-assist-v1.19</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.20 · Anestesiología (México) · Caché <code>anest-assist-v1.20</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -663,21 +665,34 @@
   <script src="./jspdf.umd.min.js"></script>
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
 (function () {
   "use strict";
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.19",
+    version: "1.20",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.19",
+    cacheName: "anest-assist-v1.20",
     prefix: "anest_",
     route: "apps/anest/"
   };
   window.ANEST_CONFIG = ANEST_CFG;
   let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
+  let raHc = null;
+  function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (_) {} }
+  function raHcReadMedico() {
+    return {
+      nombre: lsGet("medico", ""),
+      cedula: lsGet("cedula", ""),
+      titulo: lsGet("titulo_inst", ""),
+      unidad: lsGet("unidad", ""),
+      domicilio: lsGet("domicilio", "")
+    };
+  }
   const RA_CORE_MSG = "Recarga con internet para usar esta función.";
   function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
 
@@ -2138,6 +2153,7 @@
   }
   function finDeGuardiaPurge() {
     raScribePurge();
+    lsDel("hc");
     lsSet("fichas_v1", "[]");
     lsDel("ficha_active_id");
     lsSet("history", "[]");
@@ -2152,7 +2168,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.19//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.20//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2323,7 +2339,7 @@
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.19'", ANEST_CFG.cacheName === "anest-assist-v1.19");
+    t("01. CACHE_NAME === 'anest-assist-v1.20'", ANEST_CFG.cacheName === "anest-assist-v1.20");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2416,7 +2432,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.19");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.20");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2881,6 +2897,23 @@
       const noAudioLs = Object.keys(localStorage).every((k) => k.indexOf("scribe_audio") < 0);
       return br.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson) && !!gotSig && gotSig.aborted === true && noAudioLs;
     })());
+    t("85. v1.20 Historia Clínica NOM-004: RAHC 1.0 y RAHCUi 1.0 montados y selfTest interno 10/10", (function () {
+      if (!window.RAHC || !window.RAHCUi || !raHc || !$("btn-ra-hc-open")) return false;
+      const resSelf = window.RAHCUi.selfTest(window.RAHC);
+      return Array.isArray(resSelf) && resSelf.length === 10 && resSelf.every((x) => x.pass);
+    })());
+    t("86. v1.20 Historia Clínica NOM-004: perfil anest NOM-006 valida documento y resume vía aérea", (function () {
+      if (!window.RAHC || !window.RAHCUi) return false;
+      const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "anest" }), "anest", { asa: "ASA II", via_aerea: "Mallampati I", ayuno: "8 h sólidos" }, window.RAHC);
+      const txt = window.RAHCUi.buildTexto(doc, raHcReadMedico(), "anest", window.RAHC);
+      return window.RAHC.validar(doc).ok === true && doc.exploracion.cabeza.indexOf("Mallampati I") !== -1 && doc.identificacion.extendida === null && doc.firma.metodo === "ninguna" && txt.indexOf("SECCIÓN CLÍNICA") !== -1 && txt.indexOf("ASA II") !== -1;
+    })());
+    t("87. v1.20 Historia Clínica NOM-004: clave propia anest_hc bajo ANEST_CFG.prefix y escape HTML en impresión", (function () {
+      if (!window.RAHC || !window.RAHCUi) return false;
+      const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "anest" }), "anest", { notas: "<script>alert(1)<\/script>Valoración" }, window.RAHC);
+      const h = window.RAHCUi.buildPrintHtml(doc, raHcReadMedico(), "anest", window.RAHC);
+      return (ANEST_CFG.prefix + "hc") === "anest_hc" && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
+    })());
     return res;
   }
 
@@ -3066,6 +3099,7 @@
     $("px-pill-name").textContent = px.isDemo ? "Sin paciente activo · Toca para cargar ficha" : `${px.ini} · ${px.sala} · ${px.cx}`;
     $("px-pill-meta").textContent = `Peso ${px.peso} kg · ${px.talla} cm · ${px.sexo==="M"?"H":"M"} · ${px.edad}a · ASA ${px.asa}${px.alergias?" · Alerg: "+px.alergias:""}`;
     $("px-pill-count").textContent = `${list.length} ficha${list.length===1?"":"s"}`;
+    raHcRefresh();
   }
 
   function renderFichaModal() {
@@ -3481,6 +3515,30 @@
 
     // Render inicial
     initRaScribe();
+    try {
+      if (window.RAHCUi && window.RAHC && $("ra-hc-host")) {
+        raHc = window.RAHCUi.mount({
+          host: $("ra-hc-host"),
+          core: window.RAHC,
+          app: "anest",
+          appName: "Anest Assist",
+          storageKey: ANEST_CFG.prefix + "hc",
+          getPatient: () => {
+            const p = getActivePatient();
+            return p && !p.isDemo ? p : null;
+          },
+          getMedico: raHcReadMedico,
+          onAppendToNota: (txt) => {
+            const ed = $("nota-editor");
+            if (!ed) return;
+            const cur = ed.value.trim();
+            ed.value = cur ? cur + "\n\n" + txt : txt;
+            showToast("Historia clínica NOM-004 agregada a la nota.");
+          },
+          onToast: showToast
+        });
+      }
+    } catch (_) { raHc = null; }
     updatePatientStrip();
     renderMotor("c-pesos");
 
