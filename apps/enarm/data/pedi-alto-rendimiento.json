@@ -826,6 +826,228 @@
           "dificultad": "dificil"
         }
       ]
+    },
+    {
+      "id": "enarm_pedi_c012",
+      "troncal": "pedi",
+      "subtema": "Urgencias pediátricas · Crisis convulsivas febriles",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAP Clinical Practice Guideline: Febrile Seizures (2011, reafirmada) · GPC IMSS crisis convulsiva febril en pediatría (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Preescolar de 22 meses (12 kg) traído a urgencias tras presentar en casa una crisis tónico-clónica generalizada simétrica de 3 minutos de duración asociada a fiebre de 39.2 °C y rinofaringitis aguda de 24 horas. A su ingreso está alerta, reactivo, interactúa con su madre, sin rigidez de nuca ni déficit focal; esquema de vacunación completo para su edad y desarrollo psicomotor normal.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c012_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Por su edad (6 a 60 meses), duración (< 15 min), carácter generalizado y ausencia de recurrencia en 24 horas, ¿cómo se clasifica el episodio?",
+          "opciones": [
+            "Crisis convulsiva febril simple",
+            "Estatus epiléptico febril",
+            "Crisis convulsiva febril compleja",
+            "Epilepsia genética confirmada"
+          ],
+          "correcta": 0,
+          "explicacion": "La crisis febril simple ocurre entre los 6 meses y 5 años, con fiebre en ausencia de infección del SNC ni alteración metabólica, es generalizada, dura menos de 15 minutos y no recurre dentro de las siguientes 24 horas.",
+          "descarte_distractores": [
+            "El estatus epiléptico implica crisis continua ≥ 5 minutos (o clásicamente ≥ 30 min en definiciones antiguas de estatus febril).",
+            "Sería compleja si fuera focal, durara ≥ 15 minutos o se repitiera en las mismas 24 horas.",
+            "Una única crisis febril simple no constituye epilepsia."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c012_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "En este paciente neurológicamente íntegro, con estado de alerta recuperado y vacunación completa (incluido Hib y neumococo), ¿qué estudios paraclínicos neurológicos recomienda de rutina la AAP?",
+          "opciones": [
+            "Tomografía simple de cráneo y electroencefalograma urgentes en todos los casos",
+            "Punción lumbar obligatoria en todo niño mayor de 18 meses con crisis febril simple",
+            "Resonancia magnética cerebral antes del alta",
+            "Ningún estudio de neuroimagen ni electroencefalograma de rutina; enfocarse en identificar la causa de la fiebre"
+          ],
+          "correcta": 3,
+          "explicacion": "La AAP señala que en crisis febriles simples con exploración neurológica normal y recuperación completa NO están indicados de rutina EEG, TC/RM ni laboratorios extensos; la punción lumbar se valora solo si hay signos meníngeos, en menores de 6–12 meses no inmunizados o tras tratamiento antibiótico previo.",
+          "descarte_distractores": [
+            "La TC y el EEG de rutina en crisis febril simple tienen rendimiento muy bajo y no predicen epilepsia ni recurrencia.",
+            "A los 22 meses con exploración normal y vacunas completas no está indicada la punción lumbar sistemática.",
+            "La RM no se requiere en una crisis febril simple típica."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c012_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Qué orientación basada en evidencia debe darse a los padres respecto a prevención medicamentosa de futuras crisis febriles?",
+          "opciones": [
+            "Iniciar ácido valproico diario por 2 años",
+            "Indicar fenobarbital continuo de mantenimiento",
+            "No se recomienda terapia anticonvulsivante continua ni antipiréticos como supuestos preventivos de recurrencia; educar en signos de alarma",
+            "Administrar diazepam cada 8 horas siempre que tenga febrícula ≥ 37.5 °C"
+          ],
+          "correcta": 2,
+          "explicacion": "Aunque los antipiréticos brindan confort sintomático, NO previenen la recurrencia de crisis febriles; tampoco se justifican anticonvulsivantes diarios (fenobarbital, valproato) en crisis febriles simples porque sus riesgos tóxicos superan el curso benigno.",
+          "descarte_distractores": [
+            "El ácido valproico conlleva riesgo de hepatotoxicidad grave en menores de 2 años y no está indicado.",
+            "El fenobarbital afecta cognición y conducta sin cambiar el pronóstico neurológico a largo plazo.",
+            "El diazepam programado ante cualquier febrícula causa sedación y enmascaramiento clínico innecesarios."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c013",
+      "troncal": "pedi",
+      "subtema": "Neonatología · Síndrome de dificultad respiratoria neonatal (déficit de surfactante)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "European Consensus Guidelines on Management of RDS (2022) · GPC IMSS dificultad respiratoria del recién nacido (clave y año POR PRECISAR)",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Recién nacido pretérmino de 30 semanas de gestación (1,350 g) nacido por cesárea de urgencia sin esquema previo de maduración pulmonar fetal. A los 15 minutos de vida presenta quejido espiratorio audible, tiraje intercostal marcado, aleteo nasal y cianosis que mejora con oxígeno suplementario. Radiografía de tórax: bajo volumen pulmonar con patrón reticular fino en «vidrio despulido» y broncograma aéreo bilateral.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c013_r1",
+          "enfoque": "fisiopatologia",
+          "pregunta": "¿Cuál es la causa fisiopatológica primaria de este cuadro clínico-radiográfico?",
+          "opciones": [
+            "Déficit cuantitativo y cualitativo de surfactante pulmonar por inmadurez de neumocitos tipo II",
+            "Retraso en la reabsorción de líquido pulmonar fetal en recién nacido a término",
+            "Obstrucción de vía aérea por aspiración de meconio espeso",
+            "Fístula traqueoesofágica distal congénita"
+          ],
+          "correcta": 0,
+          "explicacion": "En el recién nacido prematuro (< 34 SDG, especialmente < 32 SDG), la insuficiencia de surfactante alveolar aumenta la tensión superficial y causa atelectasia progresiva (membrana hialina / SDR neonatal), dando el patrón radiográfico en vidrio despulido con broncograma aéreo.",
+          "descarte_distractores": [
+            "La taquipnea transitoria por líquido pulmonar ocurre típicamente en término/cercano a término con cisuritis e hiperinsuflación, no bajo volumen en vidrio despulido a 30 SDG.",
+            "La aspiración de meconio suele verse en postérmino/estrés hipóxico con atrapamiento aéreo e infiltrados gruesos irregulares.",
+            "La fístula traqueoesofágica produce sialorrea y sonda detenida en esófago, no patrón difuso de vidrio despulido."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c013_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es el manejo respiratorio y específico inicial de elección en sala de parto/UCIN para este prematuro con respiración espontánea?",
+          "opciones": [
+            "Oxígeno al 100 % en cámara cefálica sin presión positiva",
+            "Inicio temprano de CPAP nasal (presión positiva continua) más administración de surfactante exógeno intratraqueal si requiere FiO2 > 0.30",
+            "Furosemida intravenosa para secar el intersticio pulmonar como medida principal",
+            "Ventilación con FiO2 fija de 1.0 sin medir saturación objetivo"
+          ],
+          "correcta": 1,
+          "explicacion": "Las guías europeas de SDR recomiendan estabilizar de entrada con CPAP nasal en todo prematuro con esfuerzo espontáneo para evitar barotrauma/intubación innecesaria, administrando surfactante exógeno precoz de rescate si empeora o requiere FiO2 > 0.30 en CPAP ≥ 6 cmH2O (y titulando SpO2 entre 90–94 %).",
+          "descarte_distractores": [
+            "El oxígeno libre sin presión positiva no mantiene reclutados los alvéolos colapsados por falta de surfactante.",
+            "Los diuréticos no corrigen el déficit de surfactante y pueden causar hipovolemia.",
+            "La hiperoxia sin meta de SpO2 aumenta el riesgo de retinopatía del prematuro y displasia broncopulmonar."
+          ],
+          "dificultad": "dificil"
+        },
+        {
+          "id": "enarm_pedi_c013_r3",
+          "enfoque": "prevencion",
+          "pregunta": "¿Qué intervención prenatal en madres con amenaza de parto pretérmino entre 24 y 34 semanas reduce significativamente la incidencia y mortalidad de este síndrome?",
+          "opciones": [
+            "Dosis única materna de ambroxol oral",
+            "Sulfato de magnesio como único inductor de surfactante",
+            "Esquema de corticosteroides antenatales (betametasona o dexametasona)",
+            "Administración materna de vitamina K al ingreso"
+          ],
+          "correcta": 2,
+          "explicacion": "La administración materna de betametasona (12 mg IM c/24 h × 2 dosis) o dexametasona (6 mg IM c/12 h × 4 dosis) acelera la maduración de neumocitos tipo II, producción de surfactante y reduce SDR, hemorragia intraventricular y mortalidad neonatal.",
+          "descarte_distractores": [
+            "El ambroxol prenatal no sustituye a los corticoides antenatales en evidencia ni guías.",
+            "El sulfato de magnesio protege contra parálisis cerebral (< 32 SDG), pero no induce síntesis de surfactante.",
+            "La vitamina K previene enfermedad hemorrágica del recién nacido, no madura el pulmón fetal."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c014",
+      "troncal": "pedi",
+      "subtema": "Gastroenterología pediátrica · Estenosis hipertrófica del píloro",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC SS/IMSS Estenosis hipertrófica congénita del píloro (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Lactante masculino de 4 semanas de vida, primogénito, alimentado con fórmula. Presenta desde hace 6 días vómitos posprandiales inmediatos de contenido lácteo (no bilioso), progresivamente más intensos y «en proyectil», tras los cuales pide alimento con avidez. Exploración: mucosas secas, ondas peristálticas visibles en epigastrio y masa pequeña firme palpable en cuadrante superior derecho. Electrolitos: Na 133 mEq/L, K 2.9 mEq/L, Cl 84 mEq/L, HCO3 34 mEq/L, pH 7.51.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c014_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Qué patrón ácido-base y electrolítico clásico presenta este lactante?",
+          "opciones": [
+            "Acidosis metabólica con brecha aniónica elevada",
+            "Alcalosis respiratoria crónica por taquipnea compensatoria",
+            "Hiponatremia hiperkalémica con acidosis metabólica",
+            "Alcalosis metabólica hipoclorémica e hipokalémica por pérdida gástrica de HCl"
+          ],
+          "correcta": 3,
+          "explicacion": "La pérdida repetida de jugo gástrico rico en ácido clorhídrico sin contenido biliar genera alcalosis metabólica hipoclorémica e hipokalémica (por pérdida gástrica y activación de aldosterona por contracción de volumen).",
+          "descarte_distractores": [
+            "La diarrea profusa o cetoacidosis causan acidosis metabólica, no los vómitos pospilóricos/gástricos altos.",
+            "La compensación ante alcalosis metabólica es hipoventilación (retención ligera de CO2), no alcalosis respiratoria.",
+            "La hiponatremia hiperkalémica con acidosis orienta a hiperplasia suprarrenal congénita perdedora de sal."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c014_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Cuál es el estudio de imagen de primera elección para confirmar la estenosis hipertrófica del píloro?",
+          "opciones": [
+            "Endoscopia digestiva alta urgente bajo sedación profunda",
+            "Tomografía computarizada abdominal con doble contraste",
+            "Ultrasonido abdominal (grosor muscular pilórico ≥ 3–4 mm y longitud del canal ≥ 14–16 mm)",
+            "Tránsito esofagogastroduodenal con bario como primera prueba obligada"
+          ],
+          "correcta": 2,
+          "explicacion": "El ultrasonido abdominal es inocuo, sin radiación y con sensibilidad/especificidad > 95 %: confirma estenosis hipertrófica cuando el grosor del músculo pilórico es ≥ 3–4 mm y la longitud del canal pilórico ≥ 14–16 mm (signo de la diana/dona).",
+          "descarte_distractores": [
+            "La endoscopia es invasiva, requiere anestesia y no mide el grosor muscular del píloro.",
+            "La TC expone al lactante a radiación innecesaria.",
+            "La serie con contraste oral solo se usa de forma excepcional si el ultrasonido es no concluyente por el riesgo de broncoaspiración."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c014_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la conducta terapéutica correcta antes de llevar al paciente a piloromiotomía extramucosa de Fredet-Ramstedt?",
+          "opciones": [
+            "Pasar a quirófano de inmediato sin esperar reposición porque el cuadro es una emergencia quirúrgica minuto a minuto",
+            "Suspender vía oral, descomprimir si precisa y corregir primero la deshidratación, hipocloremia, hipokalemia y alcalosis metabólica IV antes de operar",
+            "Administrar bicarbonato de sodio IV para acelerar el ingreso quirúrgico",
+            "Iniciar omeprazol oral y observar 4 semanas más"
+          ],
+          "correcta": 1,
+          "explicacion": "La estenosis hipertrófica del píloro es una urgencia MÉDICA antes que quirúrgica: operar con alcalosis hipoclorémica e hipokalemia eleva el riesgo de apnea posanestésica. Debe reponerse hidratación y electrolitos IV (llevando Cl ≥ 100 mEq/L, K normalizado y bicarbonato < 28–30 mEq/L) previo a la piloromiotomía.",
+          "descarte_distractores": [
+            "Operar sin corregir alcalosis ni electrolitos aumenta morbilidad anestésica y depresión respiratoria posoperatoria.",
+            "El bicarbonato empeoraría gravemente la alcalosis metabólica.",
+            "La obstrucción mecánica por hipertrofia muscular requiere tratamiento quirúrgico definitivo."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }

@@ -1012,6 +1012,301 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_mi_c014",
+      "troncal": "mi",
+      "subtema": "Neumología · EPOC estable y exacerbación aguda",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GOLD Global Strategy for COPD (2024/2025) · GPC IMSS diagnóstico y tratamiento de EPOC (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "gpc_nom",
+        "urgencias"
+      ],
+      "vineta": "Hombre de 67 años con antecedente de tabaquismo de 45 paquetes-año, disnea progresiva mMRC 2 y tos productiva crónica. Acude por aumento de disnea, mayor volumen y purulencia del esputo desde hace 48 horas. Espirometría previa posbroncodilatador: VEF1/CVF 0.58, VEF1 46 % del predicho. Saturación al aire ambiente 86 %, FR 26 rpm, sibilancias espiratorias bilaterales sin consolidación en radiografía.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c014_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Qué hallazgo espirométrico posbroncodilatador confirma el diagnóstico de enfermedad pulmonar obstructiva crónica (GOLD 2024/2025)?",
+          "opciones": [
+            "Relación VEF1/CVF posbroncodilatador < 0.70 persistente",
+            "VEF1 basal < 80 % que normaliza a > 0.75 tras salbutamol",
+            "Disminución aislada de capacidad vital forzada con relación VEF1/CVF > 0.85",
+            "Reversibilidad del VEF1 > 12 % y > 200 mL como criterio único excluyente"
+          ],
+          "correcta": 0,
+          "explicacion": "La guía GOLD define limitación crónica al flujo aéreo compatible con EPOC cuando la relación VEF1/CVF posbroncodilatador permanece < 0.70 en un contexto clínico y de exposición compatible.",
+          "descarte_distractores": [
+            "La normalización de la relación VEF1/CVF por encima de 0.70 tras broncodilatador orienta a asma, no a EPOC.",
+            "Una CVF reducida con relación VEF1/CVF normal/alta corresponde a patrón restrictivo.",
+            "La respuesta parcial a broncodilatador no descarta EPOC ni sustituye la relación VEF1/CVF < 0.70."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c014_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Durante esta exacerbación moderada-grave con esputo purulento e hipoxemia, ¿qué esquema sistémico está indicado además de broncodilatadores de acción corta y oxígeno titulado (SpO2 88–92 %)?",
+          "opciones": [
+            "Azitromicina profiláctica indefinida sin esteroide sistémico",
+            "Prednisona 40 mg VO al día durante 5 días más antibiótico dirigido (p. ej., amoxicilina-clavulanato o equivalente) por los 3 criterios cardinales de Anthonisen",
+            "Metilprednisolona en megadosis por 21 días y ventilación mecánica invasiva inmediata",
+            "Teofilina intravenosa en infusión como monoterapia"
+          ],
+          "correcta": 1,
+          "explicacion": "GOLD recomienda prednisona 40 mg/día durante 5 días en exacerbaciones de EPOC (no más de 5–7 días), junto con antibiótico por 5 días cuando concurren los 3 síntomas cardinales (aumento de disnea, volumen y purulencia del esputo) y oxigenoterapia controlada buscando SpO2 88–92 %.",
+          "descarte_distractores": [
+            "Omitir el corticoide sistémico y los broncodilatadores empeora la recuperación y aumenta recaídas.",
+            "Los cursos prolongados de 21 días de esteroide incrementan efectos adversos sin beneficio clínico frente a 5 días.",
+            "Las metilxantinas IV tienen estrecho margen terapéutico y no son terapia de primera línea en exacerbación."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c014_r3",
+          "enfoque": "prevencion",
+          "pregunta": "Una vez estabilizado en fase estable (respirando aire ambiente), ¿qué umbral gasométrico indica oxigenoterapia domiciliaria continua (≥ 15 h/día) para prolongar la supervivencia en EPOC?",
+          "opciones": [
+            "PaO2 de 64 mmHg sin poliglobulia ni cor pulmonale",
+            "SpO2 de 93 % en reposo únicamente durante ejercicio intenso",
+            "PaO2 ≤ 55 mmHg (o SaO2 ≤ 88 %), o bien PaO2 56–59 mmHg si existe cor pulmonale, hipertensión pulmonar o hematocrito > 55 %",
+            "PaCO2 > 45 mmHg aislada con PaO2 de 72 mmHg"
+          ],
+          "correcta": 2,
+          "explicacion": "La oxigenoterapia domiciliaria ≥ 15 horas/día reduce mortalidad en pacientes estables con hipoxemia crónica grave: PaO2 ≤ 55 mmHg (o SaO2 ≤ 88 %) confirmada en reposo, o PaO2 56–59 mmHg asociada a insuficiencia cardiaca derecha o policitemia.",
+          "descarte_distractores": [
+            "Una PaO2 de 64 mmHg sin datos de sobrecarga derecha no cumple criterios de oxígeno continuo.",
+            "La SpO2 de 93 % está por encima del umbral hipoxémico que ha demostrado beneficio en supervivencia.",
+            "La hipercapnia aislada sin hipoxemia grave orienta a valorar ventilación no invasiva, no oxígeno aislado."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c015",
+      "troncal": "mi",
+      "subtema": "Endocrinología · Hipertiroidismo (Graves) y tormenta tiroidea",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ATA Guidelines for Diagnosis and Management of Hyperthyroidism (2016) · GPC IMSS hipertiroidismo (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Mujer de 32 años con antecedente de bocio difuso, pérdida de 8 kg, palpitaciones y exoftalmos bilateral desde hace 6 meses, sin apego terapéutico. Ingresa a urgencias tras infección respiratoria con temperatura 39.8 °C, FC 156 lpm irregular (fibrilación auricular), TA 142/68 mmHg, agitación psicomotriz marcada y TSH < 0.01 mUI/L con T4 libre muy elevada.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c015_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Por la combinación de fiebre alta, taquicardia > 140 lpm con fibrilación auricular y alteración del estado mental en una paciente hipertiroidea, ¿cuál es el diagnóstico sindromático inmediato?",
+          "opciones": [
+            "Hipotiroidismo subclínico descompensado",
+            "Tiroiditis subaguda indolora sin repercusión sistémica",
+            "Crisis tirotóxica (tormenta tiroidea, puntaje Burch-Wartofsky ≥ 45)",
+            "Feocromocitoma puro con TSH suprimida secundaria"
+          ],
+          "correcta": 2,
+          "explicacion": "La tormenta tiroidea es una emergencia endocrina potencialmente mortal caracterizada por descompensación multisistémica (hipertermia, taquicardia extrema/FA, delirio o agitación e insuficiencia cardiaca o disfunción GI/hepática), evaluada con la escala de Burch-Wartofsky (≥ 45 puntos alta probabilidad).",
+          "descarte_distractores": [
+            "La TSH suprimida con T4 libre muy elevada descarta hipotiroidismo.",
+            "La disfunción neurológica, fiebre de 39.8 °C y FA rápida exceden por mucho una tiroiditis indolora.",
+            "El cuadro con exoftalmos, bocio difuso y perfil tiroideo clásico corresponde a enfermedad de Graves descompensada."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c015_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la secuencia terapéutica correcta en tormenta tiroidea (ATA 2016)?",
+          "opciones": [
+            "Administrar solución yodada de Lugol primero y esperar 24 horas para iniciar antitiroideo",
+            "Suspender todo betabloqueador y administrar solo paracetamol y diazepam",
+            "Levotiroxina intravenosa en bolo más furosemida",
+            "Betabloqueador (propranolol), tionamida (propiltiouracilo o metimazol) e hidrocortisona IV de inicio, y administrar yodo (Lugol/yoduro) solo hasta 1 hora DESPUÉS de la tionamida"
+          ],
+          "correcta": 3,
+          "explicacion": "La secuencia crítica bloquea primero la respuesta adrenérgica (propranolol), la síntesis hormonal (propiltiouracilo —preferido en tormenta por frenar además conversión periférica T4→T3— o metimazol) y la inflamación/conversión periférica (hidrocortisona); el yodo (efecto Wolff-Chaikoff) debe esperarse ~1 h tras la tionamida para no servir de sustrato a más hormona.",
+          "descarte_distractores": [
+            "Dar yodo antes de bloquear la organificación con tionamida alimenta la síntesis de más hormona tiroidea (efecto Jod-Basedow).",
+            "Los betabloqueadores son clave para controlar respuesta adrenérgica y conversión T4→T3 (si no hay choque cardiogénico grave).",
+            "La levotiroxina está completamente contraindicada en tirotoxicosis."
+          ],
+          "dificultad": "dificil"
+        },
+        {
+          "id": "enarm_mi_c015_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "En una paciente con enfermedad de Graves sin tormenta tiroidea que se encuentra en el primer trimestre del embarazo, ¿qué antitiroideo se prefiere durante las primeras 16 semanas?",
+          "opciones": [
+            "Propiltiouracilo (PTU) en el primer trimestre por menor riesgo de embriopatía comparado con metimazol",
+            "Yodo radiactivo (I-131) en dosis ablativa",
+            "Metimazol en dosis altas continuas durante todo el primer trimestre sin valoración de cambio",
+            "Litio como monoterapia crónica en el primer trimestre"
+          ],
+          "correcta": 0,
+          "explicacion": "En embarazo, ATA recomienda propiltiouracilo durante el primer trimestre (menor asociación con aplasia cutis y atresia esofágica/coanal por metimazol) y valorar cambio a metimazol en el segundo trimestre por hepatotoxicidad del PTU. Fuera del 1T y sin tormenta, el metimazol es de elección.",
+          "descarte_distractores": [
+            "El yodo radiactivo I-131 está absolutamente contraindicado en el embarazo por destrucción tiroidea fetal.",
+            "El metimazol en organogénesis temprana se asocia a embriopatía específica.",
+            "El litio en el primer trimestre implica riesgo teratogénico (anomalía de Ebstein) y no es primera línea antitiroidea."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c016",
+      "troncal": "mi",
+      "subtema": "Infectología · Endocarditis infecciosa",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the management of endocarditis (2023) · Duke-ISCVID Criteria (2023)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Hombre de 49 años con fiebre de 38.9 °C de 2 semanas de evolución, malestar general y antecedente de válvulas protésicas biológicas previas no documentadas negado; refiere uso reciente de drogas intravenosas. A la exploración presenta soplo holosistólico nuevo en foco tricuspídeo, nódulos eritematosos dolorosos en pulpejos digitales y petequias conjuntivales.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c016_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Antes de iniciar antibioticoterapia empírica en un paciente hemodinámicamente estable con sospecha de endocarditis infecciosa, ¿cuál es el paso diagnóstico prioritario?",
+          "opciones": [
+            "Iniciar ceftriaxona inmediatamente y tomar un solo hemocultivo 48 horas después",
+            "Obtener al menos 3 pares de hemocultivos (aerobio y anaerobio) de sitios de venopunción distintos antes del antibiótico y realizar ecocardiograma",
+            "Realizar biopsia de nódulo de Osler como prueba diagnóstica definitiva",
+            "Solicitar únicamente procalcitonina y dímero D"
+          ],
+          "correcta": 1,
+          "explicacion": "La toma de ≥ 3 sets de hemocultivos de venopunciones separadas antes de iniciar antimicrobianos maximiza la identificación microbiológica y sensibilidad dirigida (criterios mayores de Duke junto con el hallazgo ecocardiográfico de vegetación/absceso).",
+          "descarte_distractores": [
+            "Iniciar antibióticos antes de hemocultivar reduce drásticamente el rendimiento y genera endocarditis con cultivo negativo.",
+            "Los nódulos de Osler son fenómenos inmunológicos de apoyo clínico (criterio menor), no requieren biopsia como primer paso.",
+            "Los marcadores inflamatorios son inespecíficos y no confirman endocarditis ni identifican el germen."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c016_r2",
+          "enfoque": "diagnostico",
+          "pregunta": "En usuarios de drogas intravenosas con endocarditis de válvula tricúspide, ¿qué microorganismo es el agente etiológico más frecuente?",
+          "opciones": [
+            "Streptococcus bovis (gallolyticus)",
+            "Enterococcus faecium en válvulas nativas sanas",
+            "Staphylococcus aureus",
+            "Pseudomonas aeruginosa en > 80 % de los casos"
+          ],
+          "correcta": 2,
+          "explicacion": "Staphylococcus aureus es el agente predominante de endocarditis derecha (tricuspídea) asociada al uso de drogas intravenosas y se relaciona con embolismos sépticos pulmonares frecuentes.",
+          "descarte_distractores": [
+            "Streptococcus gallolyticus se asocia clásicamente a endocarditis izquierda en pacientes con neoplasia colorrectal.",
+            "Enterococcus suele afectar adultos mayores tras instrumentación urinaria o gastrointestinal.",
+            "Pseudomonas puede aparecer ocasionalmente, pero con frecuencia mucho menor que S. aureus."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c016_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál de las siguientes situaciones constituye indicación absoluta de cirugía valvular temprana en endocarditis infecciosa (ESC 2023)?",
+          "opciones": [
+            "Fiebre persistente en las primeras 24 horas tras iniciar vancomicina con paciente estable",
+            "Presencia aislada de manchas de Roth en fondo de ojo",
+            "Vegetación tricuspídea pequeña de 4 mm en paciente respondedor al tratamiento médico",
+            "Insuficiencia valvular aguda grave con insuficiencia cardiaca refractaria / edema agudo pulmonar, absceso perivalvular o infección fúngica/no controlada"
+          ],
+          "correcta": 3,
+          "explicacion": "Las tres indicaciones principales de cirugía temprana (emergente o urgente) son: falla cardiaca por disfunción valvular aguda, infección localmente incontrolada (absceso, fístula, pseudoaneurisma, endocarditis fúngica o bacteriemia persistente) y prevención de embolismos en vegetaciones grandes (> 10 mm) con eventos previos o alto riesgo.",
+          "descarte_distractores": [
+            "La defervescencia puede tardar varios días con antibiótico adecuado sin indicar fracaso terapéutico.",
+            "Las manchas de Roth son un fenómeno inmunológico que no indica cirugía por sí solo.",
+            "Las vegetaciones pequeñas del lado derecho con buena respuesta clínica suelen resolverse con terapia antimicrobiana."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c017",
+      "troncal": "mi",
+      "subtema": "Hematología · Anemia megaloblástica por deficiencia de vitamina B12",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "BSH Guideline for diagnosis and treatment of cobalamin and folate disorders (2014/act.) · GPC IMSS anemia megaloblástica (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Mujer de 58 años con antecedente de vitíligo e hipotiroidismo autoinmune. Consulta por fatiga progresiva, glositis dolorosa y parestesias simétricas en pies de 4 meses de evolución, acompañadas de marcha inestable. Exploración: pérdida de sensibilidad vibratoria y propioceptiva en miembros inferiores con signo de Romberg positivo. Biometría hemática: Hb 8.4 g/dL, VCM 114 fL, reticulocitos bajos; frotis con neutrófilos hipersegmentados.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c017_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Ante anemia macrocítica (VCM 114 fL), neutrófilos hipersegmentados y alteración de cordones posteriores (sensibilidad vibratoria/propiocepción), ¿qué deficiencia explica el cuadro completo?",
+          "opciones": [
+            "Deficiencia aislada de ácido fólico sin alteración de B12",
+            "Anemia por deficiencia de hierro incipiente",
+            "Talasemia beta menor",
+            "Deficiencia de vitamina B12 (cobalamina), compatible con anemia perniciosa autoinmune"
+          ],
+          "correcta": 3,
+          "explicacion": "Tanto el déficit de B12 como el de folato producen anemia megaloblástica (macrocitosis + neutrófilos hipersegmentados), pero SOLO la deficiencia de vitamina B12 causa degeneración combinada subaguda de la médula espinal (ataxia sensitiva, abolición de palestesia/propiocepción y signo de Romberg). El contexto de vitíligo e hipotiroidismo sugiere anemia perniciosa.",
+          "descarte_distractores": [
+            "La deficiencia aislada de ácido fólico produce megaloblastosis hematológica, pero NO provoca neuropatía ni desmielinización cordonal.",
+            "La ferropenia cursa típicamente con microcitosis e hipocromía (VCM bajo).",
+            "Las talasemias producen microcitosis marcada con recuento eritrocitario relativamente preservado."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c017_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "En casos limítrofes donde la vitamina B12 sérica está en límite bajo-normal, ¿qué metabolito se eleva de forma característica en déficit de B12 pero permanece normal en déficit aislado de folato?",
+          "opciones": [
+            "Ferritina sérica",
+            "Ácido metilmalónico sérico o urinario (elevado junto con homocisteína)",
+            "Ácido úrico sérico como único marcador diferencial",
+            "Haptoglobina elevada"
+          ],
+          "correcta": 1,
+          "explicacion": "La cobalamina es cofactor tanto de la metionina sintasa (su déficit eleva homocisteína) como de la metilmalonil-CoA mutasa (su déficit eleva ácido metilmalónico). En cambio, en déficit de ácido fólico sube la homocisteína pero el ácido metilmalónico permanece normal.",
+          "descarte_distractores": [
+            "La ferritina evalúa depósitos de hierro y reactantes de fase aguda, no metabolismo de cobalamina.",
+            "El ácido úrico puede aumentar por eritropoyesis ineficaz en ambos trastornos, sin distinguir B12 de folato.",
+            "En anemia megaloblástica hay hemólisis intramedular con consumo (disminución) de haptoglobina, no elevación."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c017_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Por qué es un error crítico administrar únicamente ácido fólico antes de corregir o descartar deficiencia de vitamina B12?",
+          "opciones": [
+            "Porque el ácido fólico provoca aplasia medular irreversible en 24 horas",
+            "Porque bloquea de inmediato la absorción intestinal de hierro",
+            "Porque puede corregir parcialmente la anemia hematológica y enmascarar el diagnóstico mientras empeora la degeneración neurológica",
+            "Porque induce crisis hemolítica intravascular fulminante"
+          ],
+          "correcta": 2,
+          "explicacion": "La suplementación con ácido fólico solo puede mejorar los parámetros hematológicos en un paciente con déficit de B12, retrasando el diagnóstico y permitiendo la progresión potencialmente irreversible del daño neurológico (cordones posteriores y haces corticoespinales). Por ello debe reponerse hidroxocobalamina/cianocobalamina parenteral o en dosis terapéuticas.",
+          "descarte_distractores": [
+            "El folato no causa aplasia medular.",
+            "El folato no bloquea la absorción de hierro en el duodeno.",
+            "No desencadena hemólisis aguda; al contrario, corrige transitoriamente la eritropoyesis ineficaz."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }

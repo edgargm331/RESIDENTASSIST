@@ -508,6 +508,116 @@
           "dificultad": "dificil"
         }
       ]
+    },
+    {
+      "id": "enarm_ingles_c009",
+      "troncal": "mi",
+      "subtema": "Endocrinology · Diabetic foot infection and osteomyelitis",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "IWGDF/IDSA Guidelines on the Diagnosis and Treatment of Diabetes-related Foot Infections (2023)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "gpc_nom",
+        "urgencias"
+      ],
+      "vineta": "A 60-year-old man with poorly controlled type 2 diabetes and peripheral neuropathy presents with a 3-cm deep plantar ulcer under the first metatarsal head with surrounding erythema extending > 2 cm, purulent drainage and fever (38.3 °C). On sterile blunt metal probe examination, hard bone is easily palpated at the base of the ulcer. Plain foot radiographs are initially normal.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c009_r1",
+          "enfoque": "estandar_oro",
+          "pregunta": "Plain radiographs lack sensitivity in early osteomyelitis. Beyond a positive probe-to-bone test, what is the imaging modality of choice (gold-standard non-invasive imaging) to confirm diabetic foot osteomyelitis (IWGDF/IDSA 2023)?",
+          "opciones": [
+            "Repeat plain X-ray in 6 hours only",
+            "Venous duplex ultrasound of the calf",
+            "Contrast-enhanced MRI of the foot (with bone biopsy if culture-guided therapy is needed)",
+            "Surface swab culture of the ulcer exudate"
+          ],
+          "correcta": 2,
+          "explicacion": "Con una prueba de contacto óseo positiva (probe-to-bone) y radiografía inicial normal, la resonancia magnética es el estudio de imagen de mayor sensibilidad y especificidad para confirmar osteomielitis temprana y delimitar extensión antes de desbridamiento/toma ósea profunda.",
+          "descarte_distractores": [
+            "La radiografía simple requiere hasta 2–3 semanas (30–50 % de pérdida mineral) para mostrar cambios óseos; repetirla a las 6 h no aporta.",
+            "El ultrasonido Doppler evalúa sistema vascular venoso o arterial, no médula ósea.",
+            "El hisopado superficial refleja colonización polimicrobiana cutánea, no el microorganismo causal en hueso."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_ingles_c009_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Because this patient has systemic signs (fever, erythema > 2 cm, deep infection probing to bone), how should initial management proceed alongside surgical debridement and vascular assessment?",
+          "opciones": [
+            "Topical mupirocin ointment alone with dry gauze dressings",
+            "Single-agent oral amoxicillin for 3 days",
+            "Immediate below-knee amputation before antibiotic administration",
+            "Hospitalization for empiric IV broad-spectrum antibiotics covering Gram-positives (including MRSA if risk/severe), Gram-negatives and anaerobes (e.g., piperacillin-tazobactam ± vancomycin)"
+          ],
+          "correcta": 3,
+          "explicacion": "La infección grave de pie diabético (eritema > 2 cm/afección profunda + datos sistémicos) amerita hospitalización, antibióticos IV empíricos de amplio espectro (grampositivos, gramnegativos y anaerobios, ajustados tras cultivos profundos), valoración vascular y desbridamiento quirúrgico oportuno.",
+          "descarte_distractores": [
+            "El tratamiento tópico carece de penetración en tejidos profundos y hueso.",
+            "La amoxicilina oral simple es insuficiente en espectro y duración para infección grave/osteomielitis.",
+            "No se indica amputación mayor sin intento previo de control infeccioso, desbridamiento y evaluación de perfusión."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_ingles_c010",
+      "troncal": "pedi",
+      "subtema": "Pediatric Surgery · Ileocolic intussusception",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "APS/AAP Pediatric Surgery Guidelines: Intussusception · GPC IMSS invaginación intestinal en pediatría (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "An 8-month-old previously healthy boy is brought to the emergency department with sudden episodes of inconsolable crying and drawing his knees up to his abdomen lasting 2–3 minutes every 15–20 minutes, appearing lethargic between episodes. He had two episodes of non-bilious vomiting and one bloody, mucoid stool resembling 'currant jelly'. Physical exam reveals a sausage-shaped mass in the right upper quadrant with no peritoneal signs.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c010_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "What is the first-line diagnostic imaging study of choice to confirm ileocolic intussusception without ionizing radiation?",
+          "opciones": [
+            "Abdominal ultrasound showing the 'target' (doughnut) or pseudokidney sign",
+            "CT scan of the abdomen and pelvis with IV contrast",
+            "Upper endoscopy under general anesthesia",
+            "Diagnostic laparoscopy before any imaging"
+          ],
+          "correcta": 0,
+          "explicacion": "El ultrasonido abdominal tiene sensibilidad y especificidad cercanas al 98–100 % sin radiación ionizante: muestra típicamente el signo de la diana («target/doughnut sign») en corte transversal y el signo de pseudorriñón en corte longitudinal.",
+          "descarte_distractores": [
+            "La TC expone innecesariamente al lactante a radiación teniendo ecografía disponible.",
+            "La endoscopia alta no alcanza ni evalúa la región ileocecal en sospecha de invaginación.",
+            "La cirugía/laparoscopia se reserva para casos con perforación, peritonitis o fracaso de reducción no quirúrgica."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_ingles_c010_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Once ultrasound confirms ileocolic intussusception and the infant is hemodynamically stable after IV hydration without peritonitis or free air, what is the preferred definitive treatment?",
+          "opciones": [
+            "Expectant observation with oral clear liquids for 48 hours",
+            "Non-operative pneumatic (air) or hydrostatic (saline/contrast) enema reduction under ultrasound or fluoroscopic guidance",
+            "Immediate open laparotomy with mandatory bowel resection in every patient",
+            "Intravenous loperamide and rectal suppositories"
+          ],
+          "correcta": 1,
+          "explicacion": "En pacientes estables sin datos de perforación ni peritonitis, la reducción no quirúrgica mediante enema neumático (aire) o hidrostático guiado por ultrasonido o fluoroscopia logra éxito en ~80–90 % de los casos; la cirugía queda reservada si falla el enema, hay peritonitis/aire libre o inestabilidad.",
+          "descarte_distractores": [
+            "La observación diferida favorece isquemia, necrosis intestinal y perforación.",
+            "Operar de entrada con resección sin intentar enema expone a cirugía innecesaria en la mayoría de los casos estables.",
+            "La loperamida está contraindicada en lactantes y agrava cuadros obstructivos."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }

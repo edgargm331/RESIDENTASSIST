@@ -700,6 +700,227 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_cx_c010",
+      "troncal": "cx",
+      "subtema": "Trauma y Ortopedia · Fractura expuesta de tibia (Gustilo-Anderson)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "BOAST Open Fractures (2017) · AAOS Clinical Practice Guideline · GPC IMSS fracturas expuestas (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/tyo/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Hombre de 31 años atropellado por motocicleta. Presenta deformidad en tercio medio de pierna derecha con herida de 12 cm de longitud, pérdida de cobertura muscular extensa y contaminación visible con tierra de pavimento, con fractura conminuta de tibia; pulsos pedio y tibial posterior presentes con adecuado llenado capilar distal.",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c010_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Por el tamaño de la herida (> 10 cm), alta energía, daño extenso de tejidos blandos y contaminación grave con conservación del flujo arterial principal, ¿cómo se clasifica en Gustilo-Anderson?",
+          "opciones": [
+            "Grado I",
+            "Grado II",
+            "Grado IIIC obligadamente aunque tenga pulsos presentes",
+            "Grado IIIA o IIIB (dependiendo de si logra cobertura primaria adecuada de partes blandas o requiere colgajo)"
+          ],
+          "correcta": 3,
+          "explicacion": "Las lesiones de alta energía, herida > 10 cm, conminución o contaminación intensa corresponden a Gustilo III: IIIA cuando hay cobertura ósea adecuada sin colgajos y IIIB cuando existe denudamiento perióstico/pérdida de cobertura que exige colgajo plástico.",
+          "descarte_distractores": [
+            "Gustilo I corresponde a herida limpia < 1 cm con mínimo trauma de tejidos blandos.",
+            "Gustilo II mide de 1 a 10 cm sin lesión extensa de tejidos blandos ni colgajos avulsivos graves.",
+            "Gustilo IIIC se reserva específicamente para fractura expuesta con lesión arterial que requiere reparación quirúrgica vascular."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_cx_c010_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Además de inmovilización temporal, profilaxis antitetánica y fotografía/cubierta estéril antes de quirófano, ¿cuál es la medida médica de urgencia que más reduce infección profunda?",
+          "opciones": [
+            "Esperar hasta obtener resultados del cultivo de superficie antes de iniciar antibióticos",
+            "Cierre hermético primario inmediato en el área de choque sin lavado ni antibióticos",
+            "Empaquetar la herida con pasta de vancomicina tópica y diferir el lavado 5 días",
+            "Iniciar antibioticoterapia IV precoz (< 1–3 h desde el ingreso) con cobertura contra grampositivos y gramnegativos (p. ej., cefazolina + aminoglucósido o piperacilina-tazobactam; añadir penicilina si hay riesgo de anaerobios/tierra)"
+          ],
+          "correcta": 3,
+          "explicacion": "La administración temprana de antibióticos sistémicos IV es la medida aislada de mayor impacto en disminuir osteomielitis e infección profunda tras fractura expuesta; en Gustilo III se amplía cobertura contra gramnegativos (y penicilina si hay contaminación con tierra/heces por Clostridium), además de desbridamiento y lavado quirúrgico en quirófano.",
+          "descarte_distractores": [
+            "Los cultivos de superficie previos no predicen al patógeno infectante y demorar el antibiótico dispara las infecciones.",
+            "Cerrar una herida traumática contaminada sin desbridamiento formal atrapa inoculo bacteriano y favorece gangrena/osteomielitis.",
+            "Retrasar 5 días el desbridamiento es inaceptable."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_cx_c010_r3",
+          "enfoque": "prevencion",
+          "pregunta": "Para profilaxis antitetánica en esta herida propensa a tétanos (sucia/contaminada) si el paciente desconoce su esquema o tuvo su último refuerzo hace > 5 años, ¿qué debe indicarse?",
+          "opciones": [
+            "Toxoide tetánico (Td/Tdap) únicamente si tiene < 3 dosis y nunca inmunoglobulina",
+            "Vacuna toxoide tetánico + inmunoglobulina humana antitetánica (IGAT) si esquema desconocido o < 3 dosis; solo vacuna si tiene ≥ 3 dosis y última hace > 5 años",
+            "No se requiere profilaxis si recibe cefazolina intravenosa",
+            "Penicilina benzatínica 1.2 millones UI dosis única como reemplazo de la vacuna"
+          ],
+          "correcta": 1,
+          "explicacion": "En heridas sucias/contaminadas (tétanos-propensas): con historial desconocido o < 3 dosis se aplican vacuna Td/Tdap E inmunoglobulina antitetánica (sitios distintos); con ≥ 3 dosis previas, basta refuerzo vacunal si han pasado > 5 años (frente a > 10 años en heridas limpias).",
+          "descarte_distractores": [
+            "Si tiene < 3 dosis o historia desconocida, la vacuna sola no protege de inmediato; requiere IGAT.",
+            "La cefazolina no neutraliza la toxina tetánica ni sustituye la inmunización.",
+            "La penicilina no reemplaza la vacunación ni la inmunoglobulina pasiva."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_cx_c011",
+      "troncal": "cx",
+      "subtema": "Cirugía vascular · Isquemia arterial aguda de extremidad (Rutherford)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESVS Clinical Practice Guidelines on Acute Limb Ischaemia (2020) · ACC/AHA PAD Guideline",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Hombre de 71 años con antecedente de fibrilación auricular crónica sin anticoagulación. Refiere inicio súbito hace 3 horas de dolor intenso en miembro pélvico derecho, acompañado de palidez marcada y frialdad de pie y pierna distal. Exploración: ausencia de pulsos poplíteo, pedio y tibial posterior, señal Doppler venosa audible, señal Doppler arterial inaudible, hipoestesia en dedos y paresia moderada de dorsiflexión del pie.",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c011_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Por presentar déficit sensitivo que excede los dedos, debilidad motora moderada y ausencia de flujo arterial Doppler con preservación venosa, ¿en qué categoría de Rutherford se encuentra?",
+          "opciones": [
+            "Rutherford IIb (extremidad inmediatamente amenazada)",
+            "Rutherford I (extremidad viable sin amenaza)",
+            "Rutherford IIa (marginalmente amenazada, sin déficit motor)",
+            "Rutherford III (extremidad irreversible con rigidez cadavérica)"
+          ],
+          "correcta": 0,
+          "explicacion": "La clasificación de Rutherford define categoría IIb (inmediatamente amenazada) cuando hay pérdida sensitiva más allá de los dedos asociada a dolor de reposo y debilidad motora leve-moderada, con señal arterial inaudible y venosa presente; requiere revascularización de emergencia para salvar la extremidad.",
+          "descarte_distractores": [
+            "En Rutherford I no hay déficit sensitivo ni motor y las señales Doppler arterial y venosa están presentes.",
+            "En Rutherford IIa la pérdida sensitiva es mínima o limitada a dedos y NO existe debilidad muscular.",
+            "Rutherford III cursa con anestesia profunda, parálisis completa, ausencia de señal venosa y rigidez muscular irreversible."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_cx_c011_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "En espera del procedimiento urgente en quirófano/sala de hemodinamia (si no existe contraindicación hemorrágica), ¿qué medida médica inmediata se indica en urgencias?",
+          "opciones": [
+            "Elevar la extremidad a 45° y aplicar compresas calientes directamente sobre el pie",
+            "Heparina no fraccionada IV en bolo e infusión continua inmediata para evitar propagación del trombo",
+            "Ácido acetilsalicílico oral únicamente sin anticoagulación sistémica",
+            "Compresión elástica fuerte desde el pie hasta el muslo"
+          ],
+          "correcta": 1,
+          "explicacion": "Ante isquemia arterial aguda se administra anticoagulación sistémica inmediata con heparina no fraccionada IV para frenar la propagación distal/proximal del trombo en la microcirculación (salvo contraindicación absoluta), analgésicos y protección pasiva evitando calor extremo.",
+          "descarte_distractores": [
+            "Elevar la extremidad empeora la perfusión por gravedad y el calor directo aumenta la demanda metabólica y provoca quemaduras en piel isquémica.",
+            "La antiagregación sola no frena la cascada trombótica aguda sobre el lecho arterial.",
+            "Los vendajes compresivos reducen aún más el escaso flujo arterial colateral."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_cx_c011_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la conducta quirúrgica definitiva de elección para salvar esta extremidad en categoría Rutherford IIb (probable origen embólico por FA)?",
+          "opciones": [
+            "Solicitar angiotomografía con espera de 24 h antes de tomar decisiones",
+            "Iniciar warfarina oral ambulatoria y citar en 1 semana",
+            "Revascularización urgente (embolectomía con catéter de Fogarty / trombectomía quirúrgica abierta más fasciotomía profiláctica si riesgo compartimental)",
+            "Amputación supracondílea primaria inmediata"
+          ],
+          "correcta": 2,
+          "explicacion": "La categoría IIb obliga a revascularización urgente (< 6 h totales ideales) mediante embolectomía abierta (Fogarty en origen embólico típico de FA) o revascularización híbrida, vigilando síndrome compartimental tras reperfusión.",
+          "descarte_distractores": [
+            "Diferir estudios de imagen 24 horas en categoría IIb provoca necrosis muscular irreversible y pérdida de la extremidad.",
+            "La anticoagulación oral sola no restablece el flujo arterial obstruido de forma aguda.",
+            "La amputación primaria se reserva para categoría III irreversible, donde revascularizar provocaría mioglobinuria e hiperkalemia letales."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_cx_c012",
+      "troncal": "cx",
+      "subtema": "Coloproctología · Cáncer colorrectal",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NCCN Colon/Rectal Cancer Guidelines (2024) · GPC IMSS cáncer de colon y recto (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Hombre de 64 años con fatiga progresiva y pérdida ponderal de 6 kg en 4 meses, sin sangrado macroscópico visible ni cambios en el calibre de las heces. Biometría hemática: Hb 8.9 g/dL, VCM 69 fL, ferritina 9 ng/mL, sangre oculta en heces positiva. Antecedente: padre diagnosticado con cáncer de colon a los 60 años.",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c012_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Ante anemia ferropénica inexplicable en un hombre de 64 años con pérdida de peso y sangre oculta positiva, ¿cuál es la localización más frecuente del carcinoma de colon con esta presentación clínica?",
+          "opciones": [
+            "Colon descendente con obstrucción mecánica temprana como debut obligatorio",
+            "Recto inferior con hematoquezia roja rutilante aislada siempre",
+            "Apéndice cecal como hallazgo incidental en el 90 %",
+            "Colon derecho (ciego y colon ascendente), donde el lumen más amplio y contenido líquido favorecen sangrado oculto crónico"
+          ],
+          "correcta": 3,
+          "explicacion": "Los tumores de colon derecho suelen crecer en forma exofítica dentro de un diámetro luminal amplio con heces líquidas, debutando con anemia ferropénica crónica, fatiga y pérdida ponderal; en cambio los del colon izquierdo suelen dar obstrucción y cambio de hábito intestinal o hematoquezia.",
+          "descarte_distractores": [
+            "El colon descendente tiene menor luz y contenido sólido, presentándose más con dolor cólico, estreñimiento u obstrucción.",
+            "Los tumores rectales causan típicamente hematoquezia roja rutilante, tenesmo y sensación de evacuación incompleta.",
+            "El adenocarcinoma apendicular primario es infrecuente frente al colon proximal."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_cx_c012_r2",
+          "enfoque": "estandar_oro",
+          "pregunta": "¿Cuál es el estándar de oro diagnóstico para confirmar cáncer colorrectal?",
+          "opciones": [
+            "Colonoscopia total con toma de biopsia para estudio histopatológico",
+            "Antígeno carcinoembrionario (ACE) sérico elevado > 10 ng/mL",
+            "Colon por enema de doble contraste como diagnóstico definitivo",
+            "Tomografía simple de abdomen sin preparación"
+          ],
+          "correcta": 0,
+          "explicacion": "La colonoscopia completa permite visualizar todo el marco cólico (descartando lesiones sincrónicas en 3–5 %), tomar biopsias histopatológicas confirmatorias y tatuar la lesión si es necesario.",
+          "descarte_distractores": [
+            "El ACE carece de sensibilidad/especificidad para diagnóstico inicial; su utilidad principal es pronóstico basal y vigilancia posquirúrgica de recurrencia.",
+            "El colon por enema no obtiene muestra histológica y tiene menor sensibilidad para lesiones planas o pequeñas.",
+            "La TC participa en la estadificación a distancia, no sustituye la confirmación histológica."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_cx_c012_r3",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Una vez confirmado histológicamente el adenocarcinoma de colon ascendente sin obstrucción, ¿qué estudios completan la estadificación preoperatoria?",
+          "opciones": [
+            "Gammagrama óseo y PET-FDG de rutina antes de resección en todos los casos",
+            "Tomografía computarizada contrastada de tórax, abdomen y pelvis más antígeno carcinoembrionario (ACE) basal",
+            "Biopsia hepática percutánea de protocolo aunque la imagen sea normal",
+            "Únicamente telerradiografía de tórax posteroanterior"
+          ],
+          "correcta": 1,
+          "explicacion": "La estadificación estándar del carcinoma de colon confirmado incluye TC contrastada de tórax, abdomen y pelvis (evaluar metástasis hepáticas, pulmonares, ganglionares o invasión local) y ACE sérico basal preoperatorio para seguimiento futuro.",
+          "descarte_distractores": [
+            "El PET-FDG y gammagrama óseo no son estudios iniciales de rutina en colon localizado salvo hallazgos dudosos específicos.",
+            "No se biopsia hígado sano sin lesiones sospechosas.",
+            "La placa simple de tórax y ausencia de TC abdominal dejan sin evaluar el principal sitio metastásico (hígado)."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }
