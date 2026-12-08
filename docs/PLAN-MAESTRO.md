@@ -220,7 +220,7 @@
 ### Fase 5 · Lo siguiente de cada especialidad
 - ✅ MG v1.7: salud mental (`23b4025`, fila 95: PHQ-9, GAD-7, C-SSRS + NOM-025, AUDIT-C y Fagerström + 5A; fármacos siguen `POR PRECISAR`).
 - ✅ MG v1.8: prevención del adulto (`acd1bce`, fila 97: tamizajes NOM-041/NOM-014/colon/próstata, vacunación adulto y OMS MEC / NOM-005).
-- ✅ Historia clínica NOM-004 extensible Tanda 1 Plantilla A (`core/ra-hc-ui-1.0.js` + `.css`, fila 98): `GyO v1.21` (`a3160bd`, 82 pruebas), `Pedi v1.24` (`25adb33`, 84), `ORL v1.15` (`cc206e7`, 90), `Oftalmo v1.15` (`7d0721a`, 88) y `Radio v1.12` (`aa3a83c`, 71). Pendiente Tanda 2 en `Psiq`, `Geri`, `Anest` y `Urg` (una app por versión).
+- ✅ Historia clínica NOM-004 extensible completa (9/9 apps en `core/ra-hc-ui-1.0.js` + `.css`, filas 98–99): Tanda 1 Plantilla A `GyO v1.21` (`a3160bd`, 82 pruebas), `Pedi v1.24` (`25adb33`, 84), `ORL v1.15` (`cc206e7`, 90), `Oftalmo v1.15` (`7d0721a`, 88), `Radio v1.12` (`aa3a83c`, 71); y Tanda 2 (`0335cb4`) `Psiq v1.17` (`9ad156b`, 71), `Geri v1.19` (`dcc4fa1`, 76), `Anest v1.20` (`4fa9cf8`, 87) y `Urg v1.16` (`30792a4`, 78).
 - Study (siguiente): audio y «Estudiar este tema» desde cada app.
 - ✅ Recetario v1.29 (`1bd00d4`, fila 96):
   - ✅ alerta R1 de penicilina / anafilaxia;

@@ -22,16 +22,16 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | mi | MI Assist | v1.20 | 80 | A (ficha rápida + Escriba 1.1 audio + nota a Expediente) |
 | pedi | Pedi Assist | v1.24 | 84 | A (ficha rápida pediátrica + HC NOM-004 `RAHCUi 1.0` perinatal/CENSIA + Escriba 1.1 audio tutor + nota a Expediente) |
 | cx | Cx Assist | v1.20 | 73 | A (ficha rápida + Escriba 1.1 audio + nota a Expediente) |
-| psiq | Psiq Assist | v1.16 | 68 | B (`STORAGE_KEYS`, `LS`, candado suicida + Escriba 1.1 audio apagado por defecto + SW drain + nota a Expediente) |
-| urg | Urg Assist | v1.15 | 75 | C (`KEYS`, ES5 + Escriba 1.1 audio + SW drain + nota a Expediente) |
-| geri | Geri Assist | v1.18 | 73 | D (`KEYS`, `GERI.*` + Escriba 1.1 audio + SW drain + nota a Expediente) |
+| psiq | Psiq Assist | v1.17 | 71 | B (`STORAGE_KEYS`, `LS`, candado suicida + HC NOM-004 `RAHCUi 1.0` sin autollenar riesgo suicida + Escriba 1.1 audio apagado por defecto + SW drain + nota a Expediente) |
+| urg | Urg Assist | v1.16 | 78 | C (`KEYS`, ES5 + HC NOM-004 `RAHCUi 1.0` ABCDE/triage + Escriba 1.1 audio + SW drain + nota a Expediente) |
+| geri | Geri Assist | v1.19 | 76 | D (`KEYS`, `GERI.*` + HC NOM-004 `RAHCUi 1.0` VGI + Escriba 1.1 audio + SW drain + nota a Expediente) |
 | orl | ORL Assist | v1.15 | 90 | A (derivada de MG, ficha rápida + HC NOM-004 `RAHCUi 1.0` exploración ORL + Escriba 1.1 audio + nota a Expediente) |
 | oftalmo | Oftalmo Assist | v1.15 | 88 | A (derivada de MG, ficha rápida + HC NOM-004 `RAHCUi 1.0` exploración ocular + Escriba 1.1 audio + nota a Expediente) |
 | radio | Radio Assist | v1.12 | 71 | A (derivada de MG, ficha rápida + HC NOM-004 `RAHCUi 1.0` solicitud estudio -> informe + Escriba 1.1 audio + informe a Expediente) |
 | derma | Derma Assist | v1.7 | 90 | A (derivada de ORL, ficha rápida + Escriba 1.1 audio + nota a Expediente) |
 | uci | UCI Assist | v1.7 | 89 | A (derivada de ORL, ficha rápida + Escriba 1.1 audio + nota a Expediente, sin receta) |
 | receta | Recetario | v1.29 | 131 | Propia offline (`ra_v1_receta_*` cifrada, alertas RIS + penicilina R1/anafilaxia + nitrato+PDE5 + doble anticoagulante, Expediente clínico Fase 1–4: vista por paciente, línea de tiempo, gráficas SVG de vitales TA/IMC/glucosa, notas SOAP NOM-004 con adenda, Historia clínica completa `RAHC 1.0` en `ra_v1_receta_hc`, Consentimiento informado NOM-004 §10.1 en `ra_v1_receta_consent`, Resultados cifrados `LAB-000001` en `ra_v1_receta_resultados`, Resumen clínico PDF, inbox de notas para 15 especialidades `#importar-nota` + `#modal-nota-import` en `sessionStorage["ra_v1_receta_nota_inbox"]`; 65 plantillas en 11 especialidades vía `plantillas.js` + «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda, CIE-10 OMS y recepción desde especialidades por `sessionStorage["ra_v1_receta_inbox"]`, RACore 1.1, RACIE10 1.0, RAHC 1.0, jsPDF; sin IA) |
-| anest | Anest Assist | v1.19 | 84 | E (deriva de TyO; `ANEST_CFG`, `lsGet` + Escriba 1.1 audio + SW drain + nota a Expediente) |
+| anest | Anest Assist | v1.20 | 87 | E (deriva de TyO; `ANEST_CFG`, `lsGet` + HC NOM-004 `RAHCUi 1.0` en `anest_hc` + Escriba 1.1 audio + SW drain + nota a Expediente) |
 | ritmo | Ritmo | v1.1 | 18 | F (propia, diseño morado; calendario mensual, Rol de guardias `ra_v1_rol`, `.ics`, recordatorios y enlace a apps vía `core/ra-ritmo-1.0.js`; no clínica) |
 | study | Resident Study | v0.9 | 59 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
 | enarm | ENARM Assist | v1.11 | 72 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, 94 casos / 280 reactivos en borrador F/M/D 84/140/56, filtro y desglose por dificultad, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.1.js`; sin IA) |
@@ -55,7 +55,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
   - `hist_ttl`
   - `metrics_v1`, `metrics_optin` (Fase 1-E Modo A en `core/ra-metrics-1.0.js`: contadores agregados locales sin datos de pacientes, apagado por defecto)
   - `rol`, el rol cíclico. Los campos canónicos son `cada` e `inicio`: todos los escriben y todos los leen primero. Los alias (`pattern`/`anchor`, `freq`/`start`) se escriben además.
-- **Propio de cada app:** `ra_v1_<app>_*` (incluye `ra_v1_<app>_hc` de Historia Clínica NOM-004 `RAHCUi 1.0` en `mg`, `gyo`, `pedi`, `orl`, `oftalmo`, `radio`; `mg`, `cx`, `gyo`, `mi`, `pedi`, `psiq`, `urg`, `geri`, `orl`, `oftalmo`, `radio`, `derma`, `uci`, `study`, `enarm`, `usmle`, `mir`, `ritmo` con `ra_v1_ritmo_*`), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
+- **Propio de cada app:** `ra_v1_<app>_*` (incluye `ra_v1_<app>_hc` de Historia Clínica NOM-004 `RAHCUi 1.0` en `mg`, `gyo`, `pedi`, `orl`, `oftalmo`, `radio`, `psiq`, `geri`, `urg`; `mg`, `cx`, `gyo`, `mi`, `pedi`, `psiq`, `urg`, `geri`, `orl`, `oftalmo`, `radio`, `derma`, `uci`, `study`, `enarm`, `usmle`, `mir`, `ritmo` con `ra_v1_ritmo_*`), `anest_*` (incluye `anest_hc`) y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
 - **Nunca borres ni renombres una clave existente**; lo nuevo va en claves nuevas.
 - **Migraciones:** solo fuera de `/apps/`. Copiar, verificar y después retirar la copia vieja.
 - **Respaldo cifrado:** AES-GCM 256 con PBKDF2-SHA256 de 600,000 iteraciones. Lee los viejos de 120,000. Nunca lleva tokens ni `apikey`. El de cada app no pisa a las demás.

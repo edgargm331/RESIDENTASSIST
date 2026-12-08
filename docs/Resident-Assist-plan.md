@@ -12,10 +12,10 @@
 | MI | `residentassist.app/apps/mi/` | v1.20 (80 pruebas, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, anonimizado `ra-estricto`) |
 | Pedi | `residentassist.app/apps/pedi/` | v1.24 (84 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` perinatal/desarrollo/CENSIA, ficha rápida pediátrica, Escriba 1.1 audio consentimiento tutor, nota a Expediente, adrenalina IM PALS, tope amoxicilina OMA) |
 | Cx | `apps/cx/` | v1.20 (73 pruebas, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, anonimizado `ra-estricto`) |
-| Psiq | `apps/psiq/` | v1.16 (68 pruebas, Escriba 1.1 audio apagado por defecto + candado suicida, SW `arrayBuffer()`, nota a Expediente) |
-| Urg | `apps/urg/` | v1.15 (75 pruebas ES5, Escriba 1.1 audio/consentimiento/AbortController, SW `arrayBuffer()`, nota a Expediente, Vision IA) |
-| Anest | `apps/anest/` | v1.19 (84 pruebas, Base44 + SOS, Escriba 1.1 audio/consentimiento/AbortController, SW `arrayBuffer()`, nota a Expediente, Vision IA) |
-| Geri | `apps/geri/` | v1.18 (73 pruebas, Escriba 1.1 audio/consentimiento/AbortController, SW `arrayBuffer()`, nota a Expediente, Beers / STOPP) |
+| Psiq | `apps/psiq/` | v1.17 (71 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` examen mental con candado anti-invención suicida, Escriba 1.1 audio apagado por defecto + candado suicida, SW `arrayBuffer()`, nota a Expediente) |
+| Urg | `apps/urg/` | v1.16 (78 pruebas ES5, Historia Clínica NOM-004 `RAHCUi 1.0` triage/ABCDE, Escriba 1.1 audio/consentimiento/AbortController, SW `arrayBuffer()`, nota a Expediente, Vision IA) |
+| Anest | `apps/anest/` | v1.20 (87 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` NOM-006 en `anest_hc`, Base44 + SOS, Escriba 1.1 audio/consentimiento/AbortController, SW `arrayBuffer()`, nota a Expediente, Vision IA) |
+| Geri | `apps/geri/` | v1.19 (76 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` VGI, Escriba 1.1 audio/consentimiento/AbortController, SW `arrayBuffer()`, nota a Expediente, Beers / STOPP) |
 | ORL | `apps/orl/` | v1.15 (90 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` exploración ORL, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, dosis pediátricas canónicas) |
 | Oftalmo | `apps/oftalmo/` | v1.15 (88 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` exploración oftalmológica, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente) |
 | Radio | `apps/radio/` | v1.12 (71 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` solicitud e indicación -> `#radio-informe-input`, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, informe radiológico a Expediente) |

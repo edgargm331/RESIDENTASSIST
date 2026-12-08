@@ -206,7 +206,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.8', 'urg-assist-v1.15', 'geri-assist-v1.18', 'anest-assist-v1.19', 'tyo-assist-v74', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.8', 'urg-assist-v1.16', 'geri-assist-v1.19', 'anest-assist-v1.20', 'tyo-assist-v74', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v74')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v74: la caché tyo-assist-v74 contiene RACore y el Escriba (ra-scribe-1.1 .js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.20')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -505,10 +505,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.2.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.16', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.15', /Urg Assist/],
-    ['geri', 'geri-assist-v1.18', /Geri Assist/],
-    ['anest', 'anest-assist-v1.19', /Anest Assist/]
+    ['psiq', 'psiq-assist-v1.17', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.16', /Urg Assist/],
+    ['geri', 'geri-assist-v1.19', /Geri Assist/],
+    ['anest', 'anest-assist-v1.20', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
@@ -846,7 +846,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       if (cl) cl.click();
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: esc, noRec: !rec, closed: !document.querySelector('.ras-bg.open') };
     });
-    ok('Psiq v1.16 Escriba 1.1: audio apagado por defecto (sin botón Escuchar ni grabación)', psiqS1.ver === '1.1.0' && psiqS1.open && !psiqS1.hasEsc && psiqS1.noRec && psiqS1.closed, JSON.stringify(psiqS1));
+    ok('Psiq v1.17 Escriba 1.1: audio apagado por defecto (sin botón Escuchar ni grabación)', psiqS1.ver === '1.1.0' && psiqS1.open && !psiqS1.hasEsc && psiqS1.noRec && psiqS1.closed, JSON.stringify(psiqS1));
     await tyo.evaluate(() => { const b = document.querySelector('#nota-scribe-host .ras-launch'); if (b) b.click(); });
     await tyo.waitForTimeout(150);
     const tyoS1 = await tyo.evaluate(() => {
@@ -1015,6 +1015,59 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       };
     });
     ok('Pedi/ORL/Oftalmo/Radio v1.x HC NOM-004: RAHCUi 1.0 montado y Radio agrega HC al informe', Object.values(mounted).every(Boolean) && radioHcOk.hasInf && radioHcOk.valid, JSON.stringify({ mounted, radioHcOk }));
+  }
+
+  // Historia Clínica NOM-004 Tanda 2 (Psiq v1.17, Geri v1.19, Anest v1.20, Urg v1.16)
+  {
+    await pages5.psiq.evaluate(() => {
+      const t = document.querySelector('[data-tab="notas"]');
+      if (t) t.click();
+      const b = document.getElementById('btn-ra-hc-open');
+      if (b) b.click();
+    });
+    await pages5.psiq.waitForSelector('#ra-hc-modal.open');
+    await pages5.psiq.fill('#rahc-spec-afecto', 'Eutímico');
+    await pages5.psiq.fill('#rahc-spec-riesgo_suicida', '');
+    await pages5.psiq.click('#btn-ra-hc-to-nota');
+    await pages5.psiq.waitForTimeout(150);
+    const psiqHcOk = await pages5.psiq.evaluate(() => {
+      const nota = (document.getElementById('nota-raw') && document.getElementById('nota-raw').value) || '';
+      const raw = JSON.parse(localStorage.getItem('ra_v1_psiq_hc') || '{}');
+      const doc = Object.values(raw)[0] || null;
+      return {
+        hasNota: /SECCIÓN CLÍNICA/.test(nota) && /Eutímico/.test(nota) && !/riesgo suicida/i.test(nota),
+        valid: !!(doc && doc.firma && doc.firma.metodo === 'ninguna' && doc.extensiones && doc.extensiones.psiq && doc.extensiones.psiq.riesgo_suicida === undefined),
+        closed: !document.querySelector('#ra-hc-modal.open')
+      };
+    });
+    ok('Psiq v1.17 HC NOM-004: captura examen mental sin inventar riesgo suicida, agrega a nota y guarda sin firma electrónica', psiqHcOk.hasNota && psiqHcOk.valid && psiqHcOk.closed, JSON.stringify(psiqHcOk));
+
+    const mounted2 = {};
+    for (const id of ['geri', 'anest', 'urg']) {
+      mounted2[id] = await pages5[id].evaluate(() => !!(window.RAHC && window.RAHC.VERSION === '1.0.0' && window.RAHCUi && window.RAHCUi.version === '1.0.0' && document.getElementById('btn-ra-hc-open')));
+    }
+    await pages5.anest.evaluate(() => {
+      const t = document.querySelector('[data-tab="tab-notas"]');
+      if (t) t.click();
+      const b = document.getElementById('btn-ra-hc-open');
+      if (b) b.click();
+    });
+    await pages5.anest.waitForSelector('#ra-hc-modal.open');
+    await pages5.anest.fill('#rahc-spec-asa', 'ASA II');
+    await pages5.anest.fill('#rahc-spec-via_aerea', 'Mallampati I');
+    await pages5.anest.click('#btn-ra-hc-to-nota');
+    await pages5.anest.waitForTimeout(150);
+    const anestHcOk = await pages5.anest.evaluate(() => {
+      const nota = (document.getElementById('nota-editor') && document.getElementById('nota-editor').value) || '';
+      const raw = JSON.parse(localStorage.getItem('anest_hc') || '{}');
+      const doc = Object.values(raw)[0] || null;
+      const sinRa = localStorage.getItem('ra_v1_anest_hc') === null;
+      return {
+        hasNota: /SECCIÓN CLÍNICA/.test(nota) && /Mallampati I/.test(nota),
+        valid: !!(doc && doc.extensiones && doc.extensiones.anest && doc.extensiones.anest.asa === 'ASA II' && doc.firma && doc.firma.metodo === 'ninguna' && sinRa)
+      };
+    });
+    ok('Geri/Anest/Urg v1.x HC NOM-004: RAHCUi 1.0 montado y Anest agrega NOM-006 a nota bajo clave anest_hc', Object.values(mounted2).every(Boolean) && anestHcOk.hasNota && anestHcOk.valid, JSON.stringify({ mounted2, anestHcOk }));
   }
 
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
