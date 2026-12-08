@@ -1,0 +1,49 @@
+# Borrador legal — aviso de privacidad, términos de uso y aviso para pacientes
+
+> **BORRADOR PARA REVISIÓN DE ABOGADO. No publicar en el Hub hasta tener su visto bueno.** 7 dic 2026, Claude Code. Rumbo: `docs/ROADMAP.md` Fase 1-D.
+> Todo lo marcado **POR PRECISAR** depende de la opinión legal. En particular: en 2025 se publicó una nueva Ley Federal de Protección de Datos Personales en Posesión de los Particulares y el INAI dejó de existir; el abogado debe confirmar la ley, los artículos y la autoridad vigentes antes de citarlos.
+> Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.
+
+## Lo que hace hoy la plataforma con los datos (base del aviso; verificado en el código)
+- **Todo vive en el teléfono** (`localStorage` del navegador, un solo origen `residentassist.app`). No hay servidor de Resident Assist que guarde expedientes ni cuentas.
+- **Respaldos:** los genera el usuario, cifrados (AES-GCM 256, PBKDF2-SHA256 600,000) y sin tokens ni claves de IA.
+- **IA (opcional):** si el médico la configura, el texto de la nota viaja al puente de IA **después** de quitar nombre, CURP, NSS, RFC, teléfono, correo, expediente, fecha de nacimiento y cama (`RACore.pii.prepareForAi`) y de mostrárselo al médico. El puente es un Worker de Cloudflare operado por el responsable; reenvía a Google Gemini o a Cloudflare Workers AI.
+- **Escriba con audio:** aún no existe (propuesta en `docs/PROPUESTA-ESCRIBA-AUDIO.md`). Cuando exista, este aviso se actualiza antes de activarlo.
+- **POR PRECISAR:** qué registra el puente (Cloudflare y Google) y por cuánto tiempo; el puente no debe guardar texto clínico, pero los proveedores tienen sus propias políticas.
+
+## 1. Aviso de privacidad para usuarios (médicos y estudiantes) — borrador
+**Responsable:** Dr. Edgar Leonardo Garduño Martínez (POR PRECISAR: domicilio para oír notificaciones y medio de contacto ARCO).
+
+**Datos que se tratan:**
+- Del usuario: nombre, cédula profesional, especialidad, unidad, domicilio y teléfono del consultorio que él captura para sus recetas. **Se guardan solo en su teléfono.**
+- De sus pacientes: los que el médico captura en sus fichas, notas y recetas. **Se guardan solo en su teléfono**, cifrados donde la app lo indica. Resident Assist no los recibe.
+- Texto enviado a la IA: ya sin datos identificables, solo para redactar o mejorar la nota; **no se guarda** en el puente (POR PRECISAR con el abogado cómo se redacta respecto a los proveedores).
+
+**Finalidades:** primarias: funcionamiento de calculadoras, notas, recetas, estudio y respaldo. Secundarias: ninguna (no hay publicidad ni venta de datos).
+
+**Transferencias:** ninguna de datos identificables. El texto ya limpio se envía a proveedores de IA (Google, Cloudflare) como encargados (POR PRECISAR la figura correcta).
+
+**Derechos ARCO:** como los datos están en el teléfono del usuario, puede consultarlos, corregirlos y borrarlos desde la app («Fin de guardia», borrar fichas, borrar respaldo). Para dudas: (POR PRECISAR contacto).
+
+**Cambios al aviso:** se publican en residentassist.app con fecha.
+
+## 2. Términos de uso — borrador
+1. **Herramienta de apoyo:** Resident Assist es apoyo documental, educativo y de consulta. **No sustituye el juicio clínico**, no diagnostica ni prescribe por sí sola y no es un dispositivo médico (POR PRECISAR clasificación ante COFEPRIS, sobre todo de las calculadoras de dosis).
+2. **Responsabilidad del médico:** quien usa la app revisa y firma sus notas y recetas (NOM-004-SSA3-2012) y responde por ellas.
+3. **Contenido:** cada dosis y criterio cita su guía; lo no verificado dice «POR PRECISAR». El contenido de estudio marcado «borrador» no está aprobado.
+4. **IA:** el borrador de la IA puede tener errores; la app marca cifras que no estaban en el dictado, pero la revisión es del médico.
+5. **Sin garantía de disponibilidad** mientras sea gratuita; funciona sin red salvo la IA.
+6. **Estudio:** ENARM, USMLE y MIR Assist no pertenecen a la CIFRHS, la NBME ni el Ministerio de Sanidad.
+7. **Ley aplicable:** México (POR PRECISAR jurisdicción).
+
+## 3. Aviso para pacientes (cuando el médico use el Escriba) — borrador
+> «Su médico usa una herramienta que le ayuda a redactar su nota clínica. Antes de usar inteligencia artificial, la herramienta quita su nombre y sus datos de identificación. Su información se queda en el teléfono de su médico. Usted puede pedir que no se use. [Si se activa el audio:] Con su permiso, la consulta se graba solo para escribir la nota; la grabación se borra al terminar y no se guarda en ningún servidor.»
+- **POR PRECISAR:** si el consentimiento para grabar debe ser por escrito (dato sensible de salud y voz) y cómo se documenta.
+
+## Preguntas para el abogado
+1. Ley de datos personales vigente (2025), autoridad y artículos a citar.
+2. Si el responsable de los datos de pacientes es el médico usuario (lo más probable, porque los datos viven en su teléfono) y qué papel tiene Resident Assist.
+3. Figura de Google y Cloudflare frente al texto ya anonimizado.
+4. Consentimiento para grabar la consulta: verbal anotado o escrito.
+5. Clasificación COFEPRIS de las calculadoras de dosis y del Escriba.
+6. Requisitos para cobrar (persona física vs. moral) y seguro de responsabilidad civil.
