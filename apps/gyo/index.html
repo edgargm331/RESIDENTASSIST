@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       GyO Assist v1.20 · Tema "Base44" (Núcleo Resident Assist)
+       GyO Assist v1.21 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -637,7 +637,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Tococirugía y GyO</span>
-        <h1>GyO Assist <span class="spec-pill">GyO · v1.20</span></h1>
+        <h1>GyO Assist <span class="spec-pill">GyO · v1.21</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha obstétrica / ginecológica"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1424,6 +1424,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
     </section>
@@ -1534,7 +1535,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>GyO Assist v1.20</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
+        <strong>GyO Assist v1.21</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
         Herramienta de apoyo clínico obstétrico/ginecológico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1617,7 +1618,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.20</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.21</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1657,8 +1658,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (75 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (79)</button>
+        <h4>Autodiagnóstico determinístico (82 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (82)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1758,8 +1759,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
+  <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1767,7 +1771,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → GyO ASSIST)
       ======================================================= */
-      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.20", prefix: "ra_v1_" };
+      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.21", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -3314,6 +3318,7 @@
           $("kpi-px-status").textContent = "Sin Px"; $("kpi-px-sub").textContent = "Toca para Ficha Obstétrica";
         }
         $("urg-entrega-sub").textContent = fichas.length ? fichas.length + " paciente(s) activas en Toco/Piso" : "Sin pacientes capturadas";
+        raHcRefresh();
       }
 
       function syncFichaToApp(f) {
@@ -3442,6 +3447,7 @@
       });
       $("btn-ficha-borrar-todos").addEventListener("click", async () => {
         if (!await appConfirm("Borrar pacientes", "¿Eliminar todas las fichas locales de este turno?")) return;
+        try { localStorage.removeItem(KA("hc")); } catch {}
         raScribePurge(); fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
       });
 
@@ -3451,6 +3457,8 @@
          Las secciones de texto se AGREGAN al final de la nota con su etiqueta; nunca reemplazan.
       ======================================================= */
       let raScribe = null;
+      let raHc = null;
+      function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (_) {} }
       function raScribePurge() { try { if (raScribe) raScribe.purge(); } catch (_) {} }
       function raScribeRead(id) {
         if (String(id).indexOf("nota-input#") === 0) return ""; /* así el núcleo ofrece «Insertar» (agrega), no «Reemplazar» */
@@ -3620,6 +3628,7 @@
       });
       $("btn-end-shift").addEventListener("click", async () => {
         if (!await appConfirm("Fin de guardia (LFPDPPP)", "¿Borrar todo el historial y fichas locales de este dispositivo?")) return;
+        try { localStorage.removeItem(KA("hc")); } catch {}
         raScribePurge(); historyItems = []; fichas = []; activeFichaId = null;
         saveHistoryStore(); saveFichas(); renderHistory(); showToast("Fin de guardia: datos locales purgados.");
       });
@@ -3905,6 +3914,21 @@
         m.classList.add("open");
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+      try {
+        if (window.RAHCUi && window.RAHC && $("ra-hc-host")) {
+          raHc = window.RAHCUi.mount({
+            host: $("ra-hc-host"),
+            core: window.RAHC,
+            app: APP_KEY,
+            appName: APP_META.name,
+            storageKey: KA("hc"),
+            getPatient: getActiveFicha,
+            getMedico: readMedico,
+            onAppendToNota: (txt) => appendToNota(txt),
+            onToast: showToast
+          });
+        }
+      } catch (_) { raHc = null; }
 
       /* =======================================================
          AJUSTES: MÓDULOS, PUENTE, RESPALDO AES-GCM & 68 PRUEBAS
@@ -4445,6 +4469,24 @@
             return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!btn && parseFloat(btn.borderTopLeftRadius) >= 20 &&
               (wide || (!!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10)) &&
               gold === (document.body.classList.contains("dark") ? "#d6a540" : "#b7862c");
+          }],
+          ["v1.21 Historia Clínica NOM-004: RAHC 1.0 y RAHCUi 1.0 montados y selfTest interno 10/10", () => {
+            if (!window.RAHC || !window.RAHCUi || !raHc || !$("btn-ra-hc-open")) return false;
+            const res = window.RAHCUi.selfTest(window.RAHC);
+            return Array.isArray(res) && res.length === 10 && res.every((x) => x.pass);
+          }],
+          ["v1.21 Historia Clínica NOM-004: perfil gyo valida documento, sincroniza ago y genera texto clínico", () => {
+            if (!window.RAHC || !window.RAHCUi) return false;
+            const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "gyo", sexo: "F" }), "gyo", { fum: "2026-10-01", g: "2", p: "1", sdg_fpp: "32.4 SDG" }, window.RAHC);
+            const txt = window.RAHCUi.buildTexto(doc, readMedico(), "gyo", window.RAHC);
+            return window.RAHC.validar(doc).ok === true && doc.ago.g === 2 && doc.identificacion.extendida === null && doc.firma.metodo === "ninguna" && txt.indexOf("SECCIÓN CLÍNICA") !== -1 && txt.indexOf("32.4 SDG") !== -1;
+          }],
+          ["v1.21 Historia Clínica NOM-004: clave ra_v1_gyo_hc aislada con raIsOwn y buildPrintHtml escapa HTML", () => {
+            if (!window.RAHC || !window.RAHCUi) return false;
+            const k = KA("hc");
+            const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "gyo" }), "gyo", { notas: "<script>alert(1)<\/script>Control prenatal" }, window.RAHC);
+            const h = window.RAHCUi.buildPrintHtml(doc, readMedico(), "gyo", window.RAHC);
+            return k === "ra_v1_gyo_hc" && raIsOwn(k) === true && !raIsShared(k) && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
           }]
         ];
         let ok = 0; const fails = [];
