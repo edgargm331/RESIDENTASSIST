@@ -1,0 +1,286 @@
+/* core/ra-hc-ui-1.0.css — Interfaz modal de Historia Clínica NOM-004 por especialidad (Base44) */
+.rahc-launch-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rahc-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(214, 165, 64, 0.45);
+  background: rgba(214, 165, 64, 0.12);
+  color: var(--gold-text, #d6a540);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.rahc-launch:hover {
+  background: rgba(214, 165, 64, 0.2);
+}
+
+.rahc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted, #a8a29e);
+}
+
+.rahc-badge.ok {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+}
+
+.rahc-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+.rahc-bg.open {
+  display: flex;
+}
+
+@media (min-width: 720px) {
+  .rahc-bg {
+    align-items: center;
+    padding: 24px;
+  }
+}
+
+.rahc-modal {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: var(--card, #141314);
+  color: var(--text, #f3f1ee);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+body:not(.dark) .rahc-modal {
+  background: #ffffff;
+  color: #1b1814;
+  border-color: rgba(27, 24, 20, 0.14);
+}
+
+.rahc-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.rahc-hd h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.rahc-sub {
+  font-size: 12px;
+  color: var(--muted, #a8a29e);
+  margin-top: 2px;
+}
+
+.rahc-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rahc-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rahc-sec {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  background: var(--inset, rgba(255, 255, 255, 0.03));
+}
+
+body:not(.dark) .rahc-sec {
+  background: #f6f3ee;
+  border-color: rgba(27, 24, 20, 0.12);
+}
+
+.rahc-spec-box {
+  border-color: rgba(214, 165, 64, 0.55);
+  background: rgba(214, 165, 64, 0.08);
+}
+
+body:not(.dark) .rahc-spec-box {
+  background: rgba(214, 165, 64, 0.1);
+}
+
+.rahc-sec-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rahc-sec-hd h4 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--gold-text, #d6a540);
+}
+
+.rahc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .rahc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rahc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.rahc-field.rahc-full {
+  grid-column: 1 / -1;
+}
+
+.rahc-field input,
+.rahc-field select,
+.rahc-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+  background: var(--card, #141314);
+  color: inherit;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+body:not(.dark) .rahc-field input,
+body:not(.dark) .rahc-field select,
+body:not(.dark) .rahc-field textarea {
+  background: #ffffff;
+  color: #1b1814;
+  border-color: rgba(27, 24, 20, 0.18);
+}
+
+.rahc-imc {
+  font-size: 12.5px;
+  color: var(--gold-text, #d6a540);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.rahc-ft {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+}
+
+.rahc-btn {
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rahc-btn.prim {
+  background: var(--gold, #d6a540);
+  border-color: var(--gold, #d6a540);
+  color: #12100d;
+}
+
+.rahc-btn.danger {
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #f87171;
+}
+
+.rahc-confirm {
+  margin: 0 18px 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.12);
+  font-size: 13px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rahc-confirm.open {
+  display: flex;
+}
+
+.rahc-confirm-acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media print {
+  .rahc-bg {
+    display: none !important;
+  }
+  .hc-sec {
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+  .hc-fila {
+    margin: 2px 0;
+  }
+}

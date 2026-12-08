@@ -1,0 +1,94 @@
+// Pruebas unitarias de core/ra-hc-ui-1.0.js (Historia Clínica NOM-004 extensible por especialidad).
+// Correr: node --test pruebas/ra-hc-ui.test.cjs
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const path = require("path");
+const vm = require("node:vm");
+
+const HC_PATH = path.resolve(__dirname, "..", "core", "ra-hc-1.0.js");
+const UI_PATH = path.resolve(__dirname, "..", "core", "ra-hc-ui-1.0.js");
+const hcSrc = fs.readFileSync(HC_PATH, "utf8");
+const uiSrc = fs.readFileSync(UI_PATH, "utf8");
+
+function makeStorage() {
+  const m = new Map();
+  let writes = 0;
+  return {
+    getItem(k) { return m.has(k) ? m.get(k) : null; },
+    setItem(k, v) { writes++; m.set(k, String(v)); },
+    removeItem(k) { m.delete(k); },
+    _keys() { return Array.from(m.keys()); },
+    _writes() { return writes; }
+  };
+}
+
+function loadIsolated() {
+  const ls = makeStorage();
+  const win = { localStorage: ls };
+  const ctx = vm.createContext({ window: win, localStorage: ls, Date, Number, String, Boolean, Math, Object, Array, JSON, isFinite, isNaN });
+  vm.runInContext(hcSrc, ctx);
+  win.RAHC = vm.runInContext("RAHC", ctx);
+  vm.runInContext(uiSrc, ctx);
+  return { RAHC: win.RAHC, RAHCUi: win.RAHCUi, ls };
+}
+
+test("1. ES5 puro, sin red/URLs externas, sin diálogos nativos ni HTML inseguro", () => {
+  const sinStrings = uiSrc
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/^\s*\/\/.*$/gm, "")
+    .replace(/(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, '""');
+  assert.ok(!/=>|\b(let|const|class)\s|`|\basync\b|\bawait\b|\.\.\.[a-zA-Z_$]/.test(sinStrings), "debe ser ES5 estricto");
+  assert.ok(!/\bfetch\b|XMLHttpRequest|https?:\/\/|alert\s*\(|confirm\s*\(|prompt\s*\(/.test(sinStrings), "sin red ni diálogos nativos");
+});
+
+test("2. cargar ra-hc-ui-1.0.js en contexto aislado no escribe en localStorage y expone version 1.0.0", () => {
+  const { RAHCUi, ls } = loadIsolated();
+  assert.ok(RAHCUi && RAHCUi.version === "1.0.0");
+  assert.strictEqual(ls._writes(), 0);
+  assert.strictEqual(ls._keys().length, 0);
+});
+
+test("3. los 5 perfiles (gyo, pedi, orl, oftalmo, radio) validan NOM-004 y sincronizan doc.ago / inmunizaciones", () => {
+  const { RAHC, RAHCUi } = loadIsolated();
+  for (const id of ["gyo", "pedi", "orl", "oftalmo", "radio"]) {
+    assert.ok(RAHCUi.getProfile(id), "falta perfil " + id);
+  }
+  const gyo = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "gyo", sexo: "F" }), "gyo", { fum: "2026-10-15", g: "1", p: "0", sdg_fpp: "20 SDG" }, RAHC);
+  const vGyo = JSON.parse(JSON.stringify(RAHC.validar(gyo)));
+  assert.deepStrictEqual(vGyo, { ok: true, errores: [] });
+  assert.strictEqual(gyo.ago.g, 1);
+  assert.strictEqual(gyo.ago.fum, "2026-10-15");
+  assert.strictEqual(gyo.identificacion.extendida, null);
+  assert.strictEqual(gyo.firma.metodo, "ninguna");
+
+  const pedi = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "pedi" }), "pedi", { apgar: "9/9", vacunas: "Al corriente CENSIA" }, RAHC);
+  const vPedi = JSON.parse(JSON.stringify(RAHC.validar(pedi)));
+  assert.deepStrictEqual(vPedi, { ok: true, errores: [] });
+  assert.strictEqual(pedi.apnp.inmunizaciones, "Al corriente CENSIA");
+});
+
+test("4. buildTexto incluye sección de especialidad y buildPrintHtml escapa <script>", () => {
+  const { RAHC, RAHCUi } = loadIsolated();
+  const doc = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "oftalmo" }), "oftalmo", { av: "OD 20/20", notas: "<script>alert('xss')</script>Sin daño" }, RAHC);
+  const txt = RAHCUi.buildTexto(doc, { nombre: "Dra. Sol" }, "oftalmo", RAHC);
+  assert.match(txt, /SECCIÓN CLÍNICA/);
+  assert.match(txt, /OD 20\/20/);
+  const html = RAHCUi.buildPrintHtml(doc, { nombre: "Dra. Sol" }, "oftalmo", RAHC);
+  assert.ok(!/<script>/i.test(html));
+  assert.ok(html.includes("&lt;script&gt;"));
+});
+
+test("5. saveRecord/readStore/deleteRecord usan ra_v1_<app>_hc y selfTest interno pasa 10/10", () => {
+  const { RAHC, RAHCUi, ls } = loadIsolated();
+  const res = RAHCUi.selfTest(RAHC);
+  assert.strictEqual(res.length, 10);
+  assert.ok(res.every((x) => x.pass === true), JSON.stringify(res));
+  assert.strictEqual(ls.getItem("ra_v1_selftest_hc"), null);
+  const doc = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "radio" }), "radio", { modalidad: "RM cerebro" }, RAHC);
+  RAHCUi.saveRecord("ra_v1_radio_hc", "px_1", doc, RAHC);
+  const st = RAHCUi.readStore("ra_v1_radio_hc", RAHC);
+  assert.strictEqual(st.px_1.extensiones.radio.modalidad, "RM cerebro");
+  RAHCUi.deleteRecord("ra_v1_radio_hc", "px_1", RAHC);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(RAHCUi.readStore("ra_v1_radio_hc", RAHC))), {});
+});
