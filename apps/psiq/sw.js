@@ -1,8 +1,8 @@
-// sw.js — Service Worker Offline-First para Psiq Assist v1.14 (residentassist.app/apps/psiq/)
+// sw.js — Service Worker Offline-First para Psiq Assist v1.15 (residentassist.app/apps/psiq/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen por GET;
 // NUNCA cachea /api/ ni solicitudes POST.
 
-const CACHE_NAME = "psiq-assist-v1.14";
+const CACHE_NAME = "psiq-assist-v1.15";
 const CACHE_PREFIX = "psiq-assist-";
 const CORE_ASSETS = ["./", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.0.js", "../../core/ra-scribe-1.0.css"];
 const OPTIONAL_ASSETS = ["./index.html", "./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-ritmo-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
@@ -45,7 +45,8 @@ self.addEventListener("install", (event) => {
         if (!isCacheable(asset, resp, isHtml)) {
           throw new Error("Falta activo esencial (" + asset + "): se conserva la versión guardada.");
         }
-        coreEntries.push([asset, resp]);
+        const buf = await resp.arrayBuffer();
+        coreEntries.push([asset, new Response(buf, { status: resp.status, statusText: resp.statusText, headers: resp.headers })]);
       }
       const cache = await caches.open(CACHE_NAME);
       for (const [asset, resp] of coreEntries) {

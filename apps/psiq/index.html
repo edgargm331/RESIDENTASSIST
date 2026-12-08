@@ -1400,7 +1400,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.14 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.15 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1590,7 +1590,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.14</span></h1>
+          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.15</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2406,7 +2406,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.14 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.15 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -4373,7 +4373,7 @@
     ======================================================= */
     const RA_INBOX_KEY = "ra_v1_receta_inbox";
     const RA_INBOX_TTL = 10 * 60 * 1000;
-    const RA_PSIQ_VERSION = "1.14";
+    const RA_PSIQ_VERSION = "1.15";
     /* Claves de RX_CATALOG que NO existen en apps/receta/catalogo.js: catId vacío (el Recetario las resuelve por RX_ALIAS). */
     const RA_CATID_AUSENTE = ["valproato"];
     function raRecetarioEnabled(items, lockRes) {
@@ -5975,6 +5975,27 @@
             if (prevSs === null) sessionStorage.removeItem(RA_NOTA_INBOX_KEY);
             else sessionStorage.setItem(RA_NOTA_INBOX_KEY, prevSs);
           }
+        }],
+        ["63. v1.15 Escriba E3: PSIQ_SCRIBE_ADAPTER.notas son cadenas (sin [object Object] en DOM)", () => {
+          const sel = document.querySelector("#nota-scribe-host, .ras-select");
+          const opts = Array.from(document.querySelectorAll(".ras-select option"));
+          return Array.isArray(PSIQ_SCRIBE_ADAPTER.notas) && PSIQ_SCRIBE_ADAPTER.notas.length === 4 &&
+            PSIQ_SCRIBE_ADAPTER.notas.every((n) => typeof n === "string" && n.trim().length > 0) &&
+            (!sel || !String(sel.textContent || "").includes("[object Object]")) &&
+            opts.every((o) => !String(o.textContent || "").includes("[object Object]"));
+        }],
+        ["64. v1.15 Escriba E3: raScribeWrite('sv:ta', ..., 'insertar') protege vitales previos; 'reemplazar' actualiza", () => {
+          const box = $("n04-sv"), prev = box.value;
+          try {
+            box.value = "TA 125/80";
+            raScribeWrite("sv:ta", "110/70", "insertar");
+            const kept = box.value.includes("125/80") && !box.value.includes("110/70");
+            raScribeWrite("sv:ta", "110/70", "reemplazar");
+            const replaced = box.value.includes("110/70") && !box.value.includes("125/80");
+            return kept && replaced;
+          } finally {
+            box.value = prev;
+          }
         }]
       ];
 
@@ -5999,10 +6020,10 @@
       specialty: "psiquiatria",
       label: "Psiquiatría",
       notas: [
-        { id: "consulta", label: "Valoración psiquiátrica inicial" },
-        { id: "urgencias", label: "Nota de urgencias psiquiátricas" },
-        { id: "evolucion", label: "Nota de evolución / Examen mental" },
-        { id: "alta", label: "Nota de egreso / Plan de seguridad" }
+        "Valoración psiquiátrica inicial",
+        "Nota de urgencias psiquiátricas",
+        "Nota de evolución / Examen mental",
+        "Nota de egreso / Plan de seguridad"
       ],
       campos: [
         { key: "em_porte", label: "EM 1. Porte y actitud" },
@@ -6055,7 +6076,7 @@
         const cur = String(box.value || "").trim();
         const re = psiqSvRegex(k);
         const exists = re.test(cur);
-        if (exists && modo === "agregar") return;
+        if (exists && modo !== "reemplazar") return;
         const entry = (PSIQ_SV_LABELS[k] || k) + " " + val;
         if (exists && modo === "reemplazar") {
           box.value = cur.replace(re, (full) => {
@@ -6145,7 +6166,7 @@
           readField: raScribeRead,
           writeField: raScribeWrite,
           addPendientes: raScribeAddPend,
-          send: (body) => callAiBridge(body)
+          send: (body) => Promise.race([callAiBridge(body), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
         });
       } catch (_) {}
     }
