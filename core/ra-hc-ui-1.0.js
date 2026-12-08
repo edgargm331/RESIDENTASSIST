@@ -789,9 +789,29 @@
       btnPrint.addEventListener("click", function () {
         var doc = saveCurrent();
         var html = buildPrintHtml(doc, getMed(), appId, core);
-        var sheet = document.getElementById("print-sheet");
-        if (sheet) {
+        var sheet = document.getElementById("ra-hc-print-sheet");
+        if (!sheet && document.body) {
+          sheet = document.createElement("div");
+          sheet.id = "ra-hc-print-sheet";
+          sheet.setAttribute("aria-hidden", "true");
+          document.body.appendChild(sheet);
+        }
+        if (sheet && document.body) {
+          var cleaned = false;
+          function cleanupPrint() {
+            if (cleaned) return;
+            cleaned = true;
+            document.body.classList.remove("rahc-printing");
+            if (typeof window.removeEventListener === "function") {
+              window.removeEventListener("afterprint", cleanupPrint);
+            }
+          }
           sheet.innerHTML = html;
+          document.body.classList.add("rahc-printing");
+          if (typeof window.addEventListener === "function") {
+            window.addEventListener("afterprint", cleanupPrint);
+          }
+          setTimeout(cleanupPrint, 600);
           try { window.print(); } catch (e) {}
           return;
         }

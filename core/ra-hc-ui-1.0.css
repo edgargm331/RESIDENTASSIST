@@ -272,9 +272,25 @@ body:not(.dark) .rahc-field textarea {
   flex-wrap: wrap;
 }
 
+#ra-hc-print-sheet {
+  display: none;
+}
+
 @media print {
   .rahc-bg {
     display: none !important;
+  }
+  body.rahc-printing > *:not(#ra-hc-print-sheet) {
+    display: none !important;
+  }
+  body.rahc-printing #ra-hc-print-sheet {
+    display: block !important;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #111;
+    background: #fff;
+    padding: 10mm 12mm;
+    font-size: 10.5pt;
+    line-height: 1.45;
   }
   .hc-sec {
     margin-bottom: 10px;
