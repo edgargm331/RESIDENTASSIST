@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="../../core/ra-scribe-1.0.css" />
+  <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
   <title>Geri Assist — Geriatría, VGI y Ortogeriatría</title>
   <script>
     (function () {
@@ -46,7 +46,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.17 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.18 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1666,7 +1666,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.17</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.18</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2871,7 +2871,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.17 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.18 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -3027,9 +3027,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (67 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (73 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 65 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 73 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -3111,7 +3111,7 @@
   <!-- Aviso flotante (Toast) -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="../../core/ra-core-1.2.js"></script>
-  <script src="../../core/ra-scribe-1.0.js"></script>
+  <script src="../../core/ra-scribe-1.1.js"></script>
   <script>
   (function () {
     "use strict";
@@ -4556,7 +4556,7 @@
     // v1.6 · EMITIR EN RECETARIO (ra-receta-borrador 1.0.0)
     // El borrador viaja solo por sessionStorage (10 min). No toca localStorage ni la IA.
     // =========================================================================
-    const RA_APP_VERSION = "1.17";
+    const RA_APP_VERSION = "1.18";
     const RA_INBOX_KEY = "ra_v1_receta_inbox";
     const RA_INBOX_TTL = 10 * 60 * 1000;
 
@@ -4997,7 +4997,7 @@
       });
     }
 
-    async function callWorkerAI(payload) {
+    async function callWorkerAI(payload, opts) {
       if (!RAC) raNeedCore();
       payload = aiGuard(payload); /* v1.4: único punto de salida (ra-estricto); no toca imageBase64 */
       const cfg = raAiGet();
@@ -5006,11 +5006,13 @@
       if (!url || !token) {
         throw new Error("Configura primero la URL del Worker y el Token en Ajustes.");
       }
-      const resp = await fetch(url + "/api/ai", {
+      const fOpts = {
         method: "POST",
         headers: RAC.bridge.headers(token, { tokenHeaders: ["X-RA-Token", "X-TyO-Token"], specialty: "geriatria", specialtyHeader: "X-RA-Specialty" }),
         body: JSON.stringify(Object.assign({ specialty: "geriatria" }, payload))
-      });
+      };
+      if (opts && opts.signal) fOpts.signal = opts.signal;
+      const resp = await fetch(url + "/api/ai", fOpts);
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) {
         throw new Error(data.error || ("Error HTTP " + resp.status));
@@ -5979,6 +5981,61 @@
           } finally {
             el.value = prev;
           }
+        }],
+        ["70. v1.18 Escriba 1.1: RAScribe 1.1.0, núcleo 18/18, botón Escuchar y consentimiento previo sin grabación activa", () => {
+          if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribeCtrl) return false;
+          const r = RAScribe.selfTest(RAC);
+          if (r.length !== 18 || !r.every((x) => x.pass)) return false;
+          try {
+            raScribeCtrl.open();
+            const bAudio = Array.from(document.querySelectorAll(".ras-bg.open button")).find((x) => /Escuchar/.test(x.textContent || ""));
+            const noRec0 = !Array.from(document.querySelectorAll(".ras-bg.open button")).some((x) => /Detener y transcribir/.test(x.textContent || ""));
+            if (bAudio) bAudio.click();
+            const box = document.querySelector(".ras-consent-box");
+            const hasConsent = !!box && /Consentimiento previo/.test(document.querySelector(".ras-bg.open").textContent || "");
+            const noRec1 = !Array.from(document.querySelectorAll(".ras-bg.open button")).some((x) => /Detener y transcribir/.test(x.textContent || ""));
+            const bCan = Array.from(document.querySelectorAll(".ras-bg.open button")).find((x) => x.textContent === "Cancelar");
+            if (bCan) bCan.click();
+            return !!bAudio && noRec0 && hasConsent && noRec1;
+          } finally { raScribeCtrl.close(); }
+        }],
+        ["71. v1.18 Escriba 1.1: candado Whisper descarta Gemini o modelo vacío y buildTranscribeRequest usa task transcribir", () => {
+          const okW = RAScribe.validateTranscribeResponse({ text: "Barthel 80/100", model: "@cf/openai/whisper-large-v3-turbo" }).ok === true;
+          const badG = RAScribe.validateTranscribeResponse({ text: "Barthel 80/100", model: "gemini-2.5-flash" }).ok === false;
+          const badE = RAScribe.validateTranscribeResponse({ text: "Barthel 80/100", model: "" }).ok === false;
+          const tr = RAScribe.buildTranscribeRequest("QUJDRA==", "audio/webm", "geriatria", 0, 1);
+          return okW && badG && badE && tr.task === "transcribir" && tr.specialty === "geriatria";
+        }],
+        ["72. v1.18 Escriba 1.1: raScribeWrite devuelve false cuando rechaza sobrescribir vitales y true al reemplazar", () => {
+          const el = $("n-ta"), prev = el.value;
+          try {
+            el.value = "132/78";
+            const refused = raScribeWrite("n-ta", "110/70", "insertar") === false && el.value === "132/78";
+            const accepted = raScribeWrite("n-ta", "110/70", "reemplazar") === true && el.value === "110/70";
+            const emptyRef = raScribeWrite("n-ta", "", "reemplazar") === false;
+            return refused && accepted && emptyRef;
+          } finally { el.value = prev; }
+        }],
+        ["73. v1.18 Escriba 1.1: buildRequest sin audio/inlineData, callWorkerAI pasa AbortController.signal y purge limpia sin localStorage audio", () => {
+          const br = RAScribe.buildRequest("Consentimiento verbal: sí. Barthel 80", { adapter: GERI_SCRIBE_ADAPTER, core: RAC });
+          const brJson = JSON.stringify(br);
+          const ac = new AbortController();
+          const realFetch = window.fetch;
+          const sUrl = localStorage.getItem("ra_v1_proxy_url"), sTok = localStorage.getItem("ra_v1_proxy_token");
+          let gotSig = null;
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/ai");
+            localStorage.setItem("ra_v1_proxy_token", "tok-prueba-1234567890");
+            window.fetch = (_u, o) => { gotSig = o && o.signal; return Promise.reject(new Error("sintetica")); };
+            callWorkerAI({ prompt: "Barthel 80" }, { signal: ac.signal }).catch(() => {});
+          } finally {
+            window.fetch = realFetch;
+            if (sUrl === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", sUrl);
+            if (sTok === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", sTok);
+          }
+          raScribePurge();
+          const noAudioLs = Object.keys(localStorage).every((k) => k.indexOf("scribe_audio") < 0);
+          return br.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson) && gotSig === ac.signal && noAudioLs;
         }]
       ];
 
@@ -5999,7 +6056,7 @@
     }
 
     // =========================================================================
-    // 14B. ESCRIBA CLINICO v1.0 (Fase E3)
+    // 14B. ESCRIBA CLINICO v1.1 (audio con consentimiento)
     // =========================================================================
     let raScribeCtrl = null;
     const GERI_SCRIBE_ADAPTER = {
@@ -6052,14 +6109,14 @@
     }
     function raScribeWrite(id, texto, modo) {
       const el = $(id);
-      if (!el) return;
+      if (!el) return false;
       const val = String(texto || "").trim();
-      if (!val) return;
+      if (!val) return false;
       const prev = String(el.value || "").trim();
       if (GERI_SV_FIELDS.has(id)) {
-        if (prev && modo !== "reemplazar") return;
+        if (prev && modo !== "reemplazar") return false;
         el.value = val;
-        return;
+        return true;
       }
       if (modo === "reemplazar" || !prev) {
         el.value = val;
@@ -6067,6 +6124,7 @@
         el.value = prev + "\n" + val;
       }
       if (id === "nota-input") updateNotaInputMeta();
+      return true;
     }
     function raScribeAddPend(lines) {
       if (!Array.isArray(lines) || !lines.length) return;
@@ -6084,6 +6142,32 @@
       }
       lsSet(KEYS.PX_LIST, state.pxList);
       if (!$("modal-entrega").classList.contains("hidden")) renderEntregaGuardia();
+    }
+    async function raScribeTranscribe(req, extra) {
+      if (!RAC) raNeedCore();
+      const cfg = raAiGet();
+      const url = RAC.bridge.normalizeUrl(cfg.url);
+      const token = String(cfg.token || "").trim();
+      if (!url || !token) {
+        throw new Error("Configura primero la URL del Worker y el Token en Ajustes.");
+      }
+      const fOpts = {
+        method: "POST",
+        headers: RAC.bridge.headers(token, { tokenHeaders: ["X-RA-Token", "X-TyO-Token"], specialty: "geriatria", specialtyHeader: "X-RA-Specialty" }),
+        body: JSON.stringify({
+          specialty: "geriatria",
+          task: "transcribir",
+          audioBase64: req.audioBase64,
+          mimeType: req.mimeType,
+          chunkIndex: req.chunkIndex,
+          chunkTotal: req.chunkTotal
+        })
+      };
+      if (extra && extra.signal) fOpts.signal = extra.signal;
+      const resp = await fetch(url + "/api/ai", fOpts);
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || data.ok === false || data.error) throw new Error(data.error || ("Error HTTP " + resp.status));
+      return { text: String(data.text || ""), model: String(data.model || data.provider || "") };
     }
     function raScribePurge() {
       if (raScribeCtrl && typeof raScribeCtrl.purge === "function") {
@@ -6124,7 +6208,9 @@
           readField: raScribeRead,
           writeField: raScribeWrite,
           addPendientes: raScribeAddPend,
-          send: (body) => Promise.race([callWorkerAI(body), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
+          audio: { enabled: true },
+          transcribe: raScribeTranscribe,
+          send: (body, extra) => Promise.race([callWorkerAI(body, { signal: extra && extra.signal }), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
         });
       } catch (_) {}
     }

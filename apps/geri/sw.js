@@ -1,10 +1,10 @@
-// sw.js — Service Worker Offline-First para Geri Assist v1.17 (apps/geri/)
+// sw.js — Service Worker Offline-First para Geri Assist v1.18 (apps/geri/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen;
 // NUNCA cachea rutas /api/, solicitudes POST ni respuestas externas o redirigidas.
 
-const CACHE_NAME = "geri-assist-v1.17";
+const CACHE_NAME = "geri-assist-v1.18";
 const CACHE_PREFIX = "geri-assist-";
-const CORE_ASSETS = ["./", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.0.js", "../../core/ra-scribe-1.0.css"];
+const CORE_ASSETS = ["./", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.1.js", "../../core/ra-scribe-1.1.css"];
 const OPTIONAL_ASSETS = ["./index.html", "./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-ritmo-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
