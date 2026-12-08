@@ -39,11 +39,11 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - ⏳ Aprobar los 10 temas TyO en revisión; luego troncales (MI, Cx, GyO, Pedi) priorizadas por rendimiento ENARM (decisión clínica del médico).
 - ⏳ Banco ENARM: primer simulacro completo de 280 aprobado (decisión clínica del médico).
 
-**C. Escriba con audio (decisión 3 / fila 89)** *(núcleo 1.1 y piloto MG construidos el 7 dic 2026; falta puente v36)* — diseño que respeta privacidad:
+**C. Escriba con audio (decisión 3 / fila 89)** *(núcleo 1.1, piloto MG y puente v36 construidos el 7 dic 2026; pendiente despliegue en Cloudflare)* — diseño que respeta privacidad:
 - ✅ Fila 89 aprobada en `DECISIONES-MEDICO.md` (4 valores por defecto de `docs/PROPUESTA-ESCRIBA-AUDIO.md`).
 - ✅ Núcleo nuevo `core/ra-scribe-1.1.js` + `.css` (la `1.0` sigue inmutable) y piloto en **MG v1.6.15**: **consentimiento previo** obligatorio antes de grabar, `MediaRecorder` + Wake Lock + IndexedDB temporal (`ra_v1_scribe_audio`, TTL 24 h, cero audio en `localStorage`/respaldos), `writeField` booleano y `AbortController` de 45 s en envíos/transcripción.
 - ✅ Candado estricto: `validateTranscribeResponse` exige Whisper (descarta Gemini o modelo vacío), limpieza local con `prepareForAi` y revisión clínica antes de armar `buildRequest` (cero audio hacia el LLM redactor). Audio en `Psiq` apagado por defecto; `Pedi` nombra madre/padre/tutor.
-- ⏳ Pendiente (fuera de este repo hasta indicación del médico): `task: "transcribir"` solo Whisper en el Worker `tyoassist-v29` (v36).
+- ✅ **Puente v36 implementado (`tyoassist-v29`, commit `560534f`, `130/130`):** `task: "transcribir"` usa únicamente Whisper de Cloudflare (`handleTranscribe`, fallo cerrado sin enlace AI o con `MODEL_AUDIO` no Whisper, cero llamadas a Gemini y cero logs de audio/texto); falta que el médico despliegue v36 en Cloudflare.
 - En PWA solo con pantalla abierta (Wake Lock); grabación con pantalla bloqueada queda para la app nativa (Fase 3).
 
 **D. Legal mínimo:** aviso de privacidad y términos en el Hub; texto de frontera COFEPRIS en cada app; consulta con abogado sobre nueva LFPDPPP, COFEPRIS y audio.

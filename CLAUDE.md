@@ -40,7 +40,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | tyo | TyO Assist | v73 | 96 | TyO (`apps/tyo/`, puente v31 + Escriba E3 + nota a Expediente) |
 
 **Fuera de este repo:**
-- **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v33 está desplegado en Cloudflare (el médico lo confirmó el 3 dic 2026). **v34 en `main` de `tyoassist-v29` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare.** **v35 en `main` de `tyoassist-v29` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar.** Traspaso de la última sesión: `docs/TRASPASO.md`.
+- **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v33 está desplegado en Cloudflare (el médico lo confirmó el 3 dic 2026). **v34 (`7d09044`), v35 (`c02eabc`) y v36 (`560534f`, `task:"transcribir"` solo Whisper para Escriba 1.1) en `main` de `tyoassist-v29`; falta desplegar en Cloudflare.** Traspaso de la última sesión: `docs/TRASPASO.md`.
 - **TyO original:** `tyoassistx.edgargm331.workers.dev`, se conserva solo como respaldo propio del médico (sus datos ya se migraron a `apps/tyo/`; el Hub abre `./apps/tyo/`).
 - **Repos v1.0 de cada especialidad** (`mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST`): son históricos. La fuente vigente es `apps/`.
 

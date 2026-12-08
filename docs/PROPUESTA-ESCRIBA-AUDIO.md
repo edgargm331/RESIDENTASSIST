@@ -1,6 +1,6 @@
 # Propuesta: Escriba con audio (Escriba 1.1)
 
-> Estado: **aprobada (4 valores por defecto, `DECISIONES-MEDICO.md` fila 89 · 7 dic 2026).** Núcleo `core/ra-scribe-1.1.js` + piloto en **MG v1.6.15** construidos y verificados; cambio del puente v36 (`tyoassist-v29`) diferido hasta indicación del médico. Rumbo: `docs/ROADMAP.md` Fase 1-C.
+> Estado: **aprobada e implementada en código (4 valores por defecto, `DECISIONES-MEDICO.md` fila 89 · 7 dic 2026).** Núcleo `core/ra-scribe-1.1.js`, piloto en **MG v1.6.15** y **Puente v36** (`tyoassist-v29` commit `560534f`, `task:"transcribir"` solo Whisper) construidos y verificados; falta desplegar v36 en Cloudflare. Rumbo: `docs/ROADMAP.md` Fase 1-C.
 > Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez. No se construye hasta que el médico apruebe esta propuesta.
 
 ## Qué hace (en una frase)
