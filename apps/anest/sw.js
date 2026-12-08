@@ -1,8 +1,8 @@
-// sw.js — Service Worker Offline-First para Anest Assist v1.17
+// sw.js — Service Worker Offline-First para Anest Assist v1.18
 // Candado LFPDPPP: solo cachea archivos estáticos del mismo origen; CERO caché de API o POST.
 // Candado anti-puente (v64): solo guarda la raíz si es text/html real; no guarda redirecciones ni JSON ajenos.
 
-const CACHE_NAME = "anest-assist-v1.17";
+const CACHE_NAME = "anest-assist-v1.18";
 const CORE_ASSETS = ["./", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.0.js", "../../core/ra-scribe-1.0.css"];
 const OPTIONAL_ASSETS = [
   "./index.html", "./manifest.json", "./icon.svg",
@@ -40,7 +40,8 @@ self.addEventListener("install", (event) => {
         if (!isCacheable(asset, resp, isHtml)) {
           throw new Error("Falta activo esencial (" + asset + "): se conserva la versión guardada.");
         }
-        coreEntries.push([asset, resp]);
+        const buf = await resp.arrayBuffer();
+        coreEntries.push([asset, new Response(buf, { status: resp.status, statusText: resp.statusText, headers: resp.headers })]);
       }
       const cache = await caches.open(CACHE_NAME);
       for (const [asset, resp] of coreEntries) {

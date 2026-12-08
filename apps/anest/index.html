@@ -14,7 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.0.css" />
-  <title>Anest Assist v1.17 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.18 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -26,7 +26,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.17 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.18 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -344,7 +344,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.17</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.18</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -485,7 +485,7 @@
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.17 · Anestesiología (México) · Caché <code>anest-assist-v1.17</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.18 · Anestesiología (México) · Caché <code>anest-assist-v1.18</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -669,10 +669,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.17",
+    version: "1.18",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.17",
+    cacheName: "anest-assist-v1.18",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -2147,7 +2147,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.17//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.18//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2318,7 +2318,7 @@
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.17'", ANEST_CFG.cacheName === "anest-assist-v1.17");
+    t("01. CACHE_NAME === 'anest-assist-v1.18'", ANEST_CFG.cacheName === "anest-assist-v1.18");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2411,7 +2411,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.17");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.18");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2787,6 +2787,35 @@
         else sessionStorage.setItem(RA_NOTA_INBOX_KEY, prevSs);
       }
     })());
+    t("79. v1.18 Escriba E3: ANEST_SCRIBE_ADAPTER.notas son cadenas y raScribeKnown incluye sala/ini de ficha no demo", (function () {
+      const prevF = lsGet("fichas_v1", null), prevA = lsGet("ficha_active_id", null);
+      try {
+        lsSet("fichas_v1", JSON.stringify([{ id: "px_a18", ini: "M.A.R.", sala: "Qx-04", isDemo: false }]));
+        lsSet("ficha_active_id", "px_a18");
+        const k = raScribeKnown();
+        const opts = Array.from(document.querySelectorAll(".ras-select option"));
+        return Array.isArray(ANEST_SCRIBE_ADAPTER.notas) && ANEST_SCRIBE_ADAPTER.notas.length === 4 &&
+          ANEST_SCRIBE_ADAPTER.notas.every((n) => typeof n === "string" && n.trim().length > 0) &&
+          opts.every((o) => !String(o.textContent || "").includes("[object Object]")) &&
+          k.folio.includes("Qx-04") && k.extra.includes("M.A.R.");
+      } finally {
+        if (prevF === null) localStorage.removeItem(ANEST_CFG.prefix + "fichas_v1");
+        else lsSet("fichas_v1", prevF);
+        if (prevA === null) localStorage.removeItem(ANEST_CFG.prefix + "ficha_active_id");
+        else lsSet("ficha_active_id", prevA);
+      }
+    })());
+    t("80. v1.18 Escriba E3: raScribeWrite('sv:ta', ..., 'insertar') protege TA previa y 'reemplazar' actualiza", (function () {
+      const ed = $("nota-editor"), prev = ed.value;
+      try {
+        ed.value = "TA 118/74, FC 72";
+        raScribeWrite("sv:ta", "100/60", "insertar");
+        const kept = ed.value.includes("118/74") && !ed.value.includes("100/60");
+        raScribeWrite("sv:ta", "100/60", "reemplazar");
+        const repOk = ed.value.includes("100/60") && !ed.value.includes("118/74");
+        return kept && repOk;
+      } finally { ed.value = prev; }
+    })());
     return res;
   }
 
@@ -3060,10 +3089,10 @@
     specialty: "anest",
     label: "Anestesiología",
     notas: [
-      { id: "preanest", label: "Valoración preanestésica (NOM-006)" },
-      { id: "trans", label: "Nota transanestésica" },
-      { id: "postanest", label: "Nota postanestésica / UCPA (Aldrete)" },
-      { id: "ic_dolor", label: "Interconsulta anestesiología / dolor" }
+      "Valoración preanestésica (NOM-006)",
+      "Nota transanestésica",
+      "Nota postanestésica / UCPA (Aldrete)",
+      "Interconsulta anestesiología / dolor"
     ],
     campos: [
       { key: "via_aerea", label: "Vía aérea (Mallampati, TMD, Cormack)" },
@@ -3082,6 +3111,21 @@
     ]
   };
   const ANEST_SV_LABELS = { ta: "TA", fc: "FC", fr: "FR", temp: "T", spo2: "SpO2", glu: "Gluc" };
+  function raScribeKnown() {
+    const base = aiKnown();
+    const folio = Array.isArray(base.folio) ? base.folio.slice() : [];
+    const extra = Array.isArray(base.extra) ? base.extra.slice() : [];
+    try {
+      const p = typeof getActivePatient === "function" ? getActivePatient() : null;
+      if (p && !p.isDemo) {
+        const sala = String(p.sala || "").trim();
+        const ini = String(p.ini || "").trim();
+        if (sala.length >= 3 && !folio.includes(sala)) folio.push(sala);
+        if (ini.length >= 3 && ini.toUpperCase() !== "DEMO" && !extra.includes(ini)) extra.push(ini);
+      }
+    } catch (_) {}
+    return Object.assign({}, base, { folio: folio, extra: extra });
+  }
   function anestSvRegex(svKey) {
     const lbl = ANEST_SV_LABELS[svKey] || svKey;
     return new RegExp("(?:^|[,;\\n\\s])" + lbl + "\\s*:?\\s*([^,;\\n]+)", "i");
@@ -3108,7 +3152,7 @@
       if (!ed) return;
       const cur = String(ed.value || "").trim();
       const re = anestSvRegex(k);
-      if (re.test(cur) && modo === "agregar") return;
+      if (re.test(cur) && modo !== "reemplazar") return;
       const entry = (ANEST_SV_LABELS[k] || k) + " " + val;
       if (re.test(cur) && modo === "reemplazar") {
         ed.value = cur.replace(re, (full) => {
@@ -3164,7 +3208,7 @@
         appId: "anest",
         adapter: ANEST_SCRIBE_ADAPTER,
         button: btn,
-        known: aiKnown,
+        known: raScribeKnown,
         toast: showToast,
         fieldMap: {
           "nom.resumen_clinico": "nota-editor",
@@ -3187,7 +3231,7 @@
         readField: raScribeRead,
         writeField: raScribeWrite,
         addPendientes: raScribeAddPend,
-        send: (body) => callBridgeAI({ systemText: body.systemInstruction, userParts: [{ text: body.prompt }], maxTokens: 2048 })
+        send: (body) => Promise.race([callBridgeAI({ systemText: body.systemInstruction, userParts: [{ text: body.prompt }], maxTokens: 2048 }), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
       });
     } catch (_) {}
   }
