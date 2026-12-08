@@ -89,6 +89,66 @@
         { k: "consentimiento", lbl: "Consentimiento informado del estudio", tipo: "txt" },
         { k: "notas", lbl: "Observaciones radiológicas", tipo: "area", full: true }
       ]
+    },
+    psiq: {
+      id: "psiq",
+      titulo: "Evaluación psiquiátrica y examen mental",
+      campos: [
+        { k: "motivo_ref", lbl: "Motivo de referencia / ingreso", tipo: "txt" },
+        { k: "apariencia", lbl: "Apariencia, actitud y psicomotricidad", tipo: "txt" },
+        { k: "lenguaje_pensamiento", lbl: "Lenguaje y curso/contenido del pensamiento", tipo: "txt" },
+        { k: "afecto", lbl: "Estado de ánimo y afecto", tipo: "txt" },
+        { k: "sensopercepcion", lbl: "Sensopercepción", tipo: "txt" },
+        { k: "cognicion", lbl: "Cognición, orientación y juicio", tipo: "txt" },
+        { k: "riesgo_suicida", lbl: "Tamizaje de riesgo suicida / heteroagresión (NOM-025)", tipo: "txt" },
+        { k: "sustancias", lbl: "Consumo de sustancias", tipo: "txt" },
+        { k: "red_apoyo", lbl: "Red de apoyo familiar / social", tipo: "txt" },
+        { k: "notas", lbl: "Notas clínicas de psiquiatría", tipo: "area", full: true }
+      ]
+    },
+    geri: {
+      id: "geri",
+      titulo: "Valoración geriátrica integral (VGI)",
+      campos: [
+        { k: "funcional", lbl: "Esfera funcional (ABVD / AIVD · Barthel / Lawton)", tipo: "txt" },
+        { k: "cognitiva", lbl: "Esfera cognitiva y delirium (Mini-Cog / MMSE / 4AT)", tipo: "txt" },
+        { k: "afectiva", lbl: "Esfera afectiva (GDS-15)", tipo: "txt" },
+        { k: "nutricion", lbl: "Tamizaje nutricional y marcha (MNA-SF / Timed Up & Go)", tipo: "txt" },
+        { k: "fragilidad", lbl: "Fragilidad / sarcopenia (CFS / FRAIL / SARC-F)", tipo: "txt" },
+        { k: "polifarmacia", lbl: "Polifarmacia, conciliación y criterios Beers / STOPP", tipo: "area", full: true },
+        { k: "social", lbl: "Red de apoyo y cuidador primario", tipo: "txt" },
+        { k: "notas", lbl: "Notas geriátricas", tipo: "area", full: true }
+      ]
+    },
+    anest: {
+      id: "anest",
+      titulo: "Valoración preanestésica (NOM-006)",
+      campos: [
+        { k: "asa", lbl: "Estado físico ASA y clasificación de cirugía", tipo: "txt" },
+        { k: "via_aerea", lbl: "Vía aérea (Mallampati, distancia tiromentoniana, apertura)", tipo: "txt" },
+        { k: "ayuno", lbl: "Ayuno preoperatorio (sólidos / líquidos claros)", tipo: "txt" },
+        { k: "capacidad_func", lbl: "Capacidad funcional (METs) y riesgo cardiovascular", tipo: "txt" },
+        { k: "apfel_stop", lbl: "Riesgo PONV (Apfel) / SAOS (STOP-BANG)", tipo: "txt" },
+        { k: "alergias_anest", lbl: "Alergias anestésicas / hipertermia maligna familiar", tipo: "txt" },
+        { k: "anticoagulantes", lbl: "Anticoagulantes / antiagregantes y último horario", tipo: "txt" },
+        { k: "plan_anestesico", lbl: "Técnica anestésica propuesta y monitoreo", tipo: "txt" },
+        { k: "notas", lbl: "Notas preanestésicas", tipo: "area", full: true }
+      ]
+    },
+    urg: {
+      id: "urg",
+      titulo: "Valoración inicial de urgencias (ABCDE y triage)",
+      campos: [
+        { k: "triage", lbl: "Triage / nivel de prioridad y hora de ingreso", tipo: "txt" },
+        { k: "via_aerea_a", lbl: "A — Vía aérea e inmovilización cervical", tipo: "txt" },
+        { k: "ventilacion_b", lbl: "B — Ventilación y mecánica respiratoria", tipo: "txt" },
+        { k: "circulacion_c", lbl: "C — Circulación, perfusión y accesos vasculares", tipo: "txt" },
+        { k: "deficit_d", lbl: "D — Déficit neurológico (Glasgow / pupilas / glucosa)", tipo: "txt" },
+        { k: "exposicion_e", lbl: "E — Exposición y control térmico", tipo: "txt" },
+        { k: "mecanismo", lbl: "Mecanismo de lesión / evento agudo", tipo: "txt" },
+        { k: "ultima_comida", lbl: "Última ingesta y hora de inicio de síntomas", tipo: "txt" },
+        { k: "notas", lbl: "Notas de urgencias / reanimación", tipo: "area", full: true }
+      ]
     }
   };
 
@@ -195,6 +255,37 @@
         if (parts.length) d.exploracion.cabeza = parts.join(" | ");
       }
       if (d.estadoSecciones.exploracion === "no interrogado" && parts.length) {
+        d.estadoSecciones.exploracion = "positivo";
+      }
+    } else if (appId === "psiq" && hasData) {
+      /* Candado anti-invención: nunca prellena riesgo_suicida si vino vacío */
+      if (!str(d.exploracion.neurologico)) {
+        if (cleaned.afecto) parts.push("Afecto: " + cleaned.afecto);
+        if (cleaned.cognicion) parts.push("Cognición: " + cleaned.cognicion);
+        if (parts.length) d.exploracion.neurologico = parts.join(" | ");
+      }
+      if (d.estadoSecciones.exploracion === "no interrogado" && parts.length) {
+        d.estadoSecciones.exploracion = "positivo";
+      }
+    } else if (appId === "geri" && hasData) {
+      if (!str(d.exploracion.neurologico) && cleaned.cognitiva) {
+        d.exploracion.neurologico = "Cognición VGI: " + cleaned.cognitiva;
+      }
+      if (d.estadoSecciones.exploracion === "no interrogado" && cleaned.cognitiva) {
+        d.estadoSecciones.exploracion = "positivo";
+      }
+    } else if (appId === "anest" && hasData) {
+      if (!str(d.exploracion.cabeza) && cleaned.via_aerea) {
+        d.exploracion.cabeza = "Vía aérea: " + cleaned.via_aerea;
+      }
+      if (d.estadoSecciones.exploracion === "no interrogado" && cleaned.via_aerea) {
+        d.estadoSecciones.exploracion = "positivo";
+      }
+    } else if (appId === "urg" && hasData) {
+      if (!str(d.exploracion.neurologico) && cleaned.deficit_d) {
+        d.exploracion.neurologico = "Déficit (D): " + cleaned.deficit_d;
+      }
+      if (d.estadoSecciones.exploracion === "no interrogado" && cleaned.deficit_d) {
         d.estadoSecciones.exploracion = "positivo";
       }
     }
@@ -744,14 +835,20 @@
         if (existing) {
           currentDoc = existing;
         } else {
+          var pxNombre = px ? (px.nombre || px.ini || px.initials || "") : "";
+          var pxEdad = px && px.edad !== undefined && px.edad !== "" && px.edad !== null
+            ? numOrNull(px.edad)
+            : (px && px.age !== undefined ? numOrNull(px.age) : null);
+          var pxSexo = px ? (px.sexo || px.sex || (appId === "gyo" ? "F" : "")) : (appId === "gyo" ? "F" : "");
+          var pxAlergias = px ? (px.alergias || px.allergies || "") : "";
           currentDoc = core.nuevo({
             app: appId,
             appVersion: cfg.appVersion || "",
             fichaId: currentBucket === "__default__" ? "" : currentBucket,
-            nombre: px && px.nombre ? px.nombre : "",
-            edad: px && px.edad ? numOrNull(px.edad) : null,
-            sexo: px && px.sexo ? px.sexo : (appId === "gyo" ? "F" : ""),
-            alergias: px && px.alergias ? px.alergias : "",
+            nombre: pxNombre,
+            edad: pxEdad,
+            sexo: pxSexo,
+            alergias: pxAlergias,
             diagnostico: px && px.dx ? px.dx : "",
             medico: getMed(),
             caducaMs: new Date().getTime() + readTtlHours() * 3600000
@@ -873,8 +970,8 @@
       results.push({ name: name, pass: ok });
     }
     try {
-      check("01. existen 5 perfiles Plantilla A (gyo, pedi, orl, oftalmo, radio)", function () {
-        return ["gyo", "pedi", "orl", "oftalmo", "radio"].every(function (k) { return !!getProfile(k); });
+      check("01. existen los 9 perfiles clínicos (Plantilla A y Tanda 2)", function () {
+        return ["gyo", "pedi", "orl", "oftalmo", "radio", "psiq", "geri", "anest", "urg"].every(function (k) { return !!getProfile(k); });
       });
       check("02. gyo sincroniza doc.ago y extensiones.gyo con firma.metodo ninguna", function () {
         var d = applySpecToDoc(c.nuevo({ app: "gyo", sexo: "F" }), "gyo", { fum: "2026-10-01", g: "2", p: "1", sdg_fpp: "32.4 SDG" }, c);

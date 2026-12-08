@@ -92,3 +92,33 @@ test("5. saveRecord/readStore/deleteRecord usan ra_v1_<app>_hc y selfTest intern
   RAHCUi.deleteRecord("ra_v1_radio_hc", "px_1", RAHC);
   assert.deepStrictEqual(JSON.parse(JSON.stringify(RAHCUi.readStore("ra_v1_radio_hc", RAHC))), {});
 });
+
+test("6. perfiles Tanda 2 (psiq, geri, anest, urg) validan NOM-004, candado Psiq y claves propias", () => {
+  const { RAHC, RAHCUi } = loadIsolated();
+  for (const id of ["psiq", "geri", "anest", "urg"]) {
+    assert.ok(RAHCUi.getProfile(id), "falta perfil " + id);
+  }
+  const psiq = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "psiq" }), "psiq", { afecto: "Eutímico", cognicion: "Orientado en 3 esferas", riesgo_suicida: "" }, RAHC);
+  assert.strictEqual(RAHC.validar(psiq).ok, true);
+  assert.strictEqual(psiq.extensiones.psiq.riesgo_suicida, undefined);
+  assert.match(psiq.exploracion.neurologico, /Eutímico/);
+  const psiqTxt = RAHCUi.buildTexto(psiq, { nombre: "Dra. Psiq" }, "psiq", RAHC);
+  assert.match(psiqTxt, /SECCIÓN CLÍNICA/);
+  assert.ok(!/riesgo suicida/i.test(psiqTxt), "candado Psiq: no debe inventar tamizaje vacío");
+
+  const geri = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "geri" }), "geri", { cognitiva: "4AT 0", funcional: "Barthel 90" }, RAHC);
+  assert.strictEqual(RAHC.validar(geri).ok, true);
+  assert.match(geri.exploracion.neurologico, /4AT 0/);
+
+  const anest = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "anest" }), "anest", { asa: "ASA II", via_aerea: "Mallampati I" }, RAHC);
+  assert.strictEqual(RAHC.validar(anest).ok, true);
+  assert.match(anest.exploracion.cabeza, /Mallampati I/);
+  RAHCUi.saveRecord("anest_hc", "px_a1", anest, RAHC);
+  assert.strictEqual(RAHCUi.readStore("anest_hc", RAHC).px_a1.extensiones.anest.asa, "ASA II");
+
+  const urg = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "urg" }), "urg", { triage: "Amarillo", deficit_d: "Glasgow 15", notas: "<script>alert(1)</script>Dolor" }, RAHC);
+  assert.strictEqual(RAHC.validar(urg).ok, true);
+  assert.match(urg.exploracion.neurologico, /Glasgow 15/);
+  const htmlUrg = RAHCUi.buildPrintHtml(urg, { nombre: "Dr. Urg" }, "urg", RAHC);
+  assert.ok(!/<script>/i.test(htmlUrg) && htmlUrg.includes("&lt;script&gt;"));
+});
