@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Radio Assist v1.9 · Tema "Base44" (Núcleo Resident Assist)
+       Radio Assist v1.10 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -583,7 +583,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Radiología e Imagen</span>
-        <h1>Radio Assist <span class="spec-pill"><span class="pill-pre">RAD · </span>v1.9</span></h1>
+        <h1>Radio Assist <span class="spec-pill"><span class="pill-pre">RAD · </span>v1.10</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -970,6 +970,9 @@
               <button type="button" class="btn btn-primary btn-lg" id="btn-radio-inf-copy"><svg class="ic"><use href="#i-clip"/></svg>Copiar informe</button>
               <button type="button" class="btn btn-secondary btn-lg" id="btn-radio-inf-save"><svg class="ic"><use href="#i-save"/></svg>Guardar en historial</button>
             </div>
+            <div class="btn-row no-print" style="margin-top:8px">
+              <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar informe al Expediente</button>
+            </div>
             <div class="ref-text"><strong>Marco NOM-004:</strong> Apoyo documental; no sustituye la interpretación del radiólogo.</div>
           </div>
         </div>
@@ -1029,7 +1032,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Radio Assist v1.9</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Radio Assist v1.10</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico ni la interpretación del radiólogo.
       </div>
     </footer>
@@ -1099,7 +1102,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.9</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.10</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1139,8 +1142,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (62 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (62)</button>
+        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (64 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (64)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1157,6 +1160,19 @@
       <div class="btn-duo" style="margin-top:14px">
         <button type="button" class="btn btn-secondary" id="btn-vision-crop-cancel">Cancelar</button>
         <button type="button" class="btn btn-primary" id="btn-vision-crop-ok">Usar recorte</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ENVÍO DE INFORME AL EXPEDIENTE (v1.10) -->
+  <div class="modal-backdrop" id="modal-nota-envio">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nota-envio-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head"><h3 id="nota-envio-title"><svg class="ic gold"><use href="#i-shield"/></svg> Enviar informe al Expediente</h3><button type="button" class="icon-round" id="btn-close-nota-envio" aria-label="Cancelar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div id="nota-envio-body"></div>
+      <div class="btn-duo" style="margin-top:14px">
+        <button type="button" class="btn btn-secondary" id="btn-nota-envio-cancel">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-nota-envio-send">Enviar al Expediente</button>
       </div>
     </div>
   </div>
@@ -1185,7 +1201,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → RADIO ASSIST)
       ======================================================= */
-      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.9", prefix: "ra_v1_" };
+      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.10", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2364,6 +2380,74 @@
         if (!t) { showToast("Escribe o genera el informe primero."); return; }
         saveToHistory("Informe · " + new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" }), t);
       });
+      const RA_NOTA_INBOX_KEY = "ra_v1_receta_nota_inbox";
+      const RA_NOTA_INBOX_TTL = 10 * 60 * 1000;
+      function raBuildNotaInboxPayload() {
+        const f = getActiveFicha();
+        const pos = (x) => { const n = Number(x); return Number.isFinite(n) && n > 0 ? n : null; };
+        const txt = $("radio-informe-input") ? String($("radio-informe-input").value || "").trim() : "";
+        const rawDx = f && f.dx ? String(f.dx).trim() : "";
+        let imp = "";
+        const mImp = txt.match(/(?:IMPRESI[ÓO]N(?:\s+DIAGN[ÓO]STICA)?|CONCLUSI[ÓO]N)\s*:\s*([^\n]+)/i);
+        if (mImp) imp = mImp[1].trim();
+        const diagnostico = (imp || rawDx || (txt ? "Informe radiológico" : "")).slice(0, 280);
+        if (!txt && !diagnostico) return null;
+        const now = Date.now(), rb = new Uint8Array(6);
+        try { crypto.getRandomValues(rb); } catch (_) { rb.forEach((_, i) => { rb[i] = Math.floor(Math.random() * 256); }); }
+        return {
+          formato: "ra-nota-borrador",
+          version: "1.0.0",
+          id: "nb_" + Array.from(rb, (b) => b.toString(36).padStart(2, "0")).join("").slice(0, 10),
+          creado: new Date(now).toISOString(),
+          expira: new Date(now + RA_NOTA_INBOX_TTL).toISOString(),
+          origen: { app: "radio", nombre: "Radio Assist", version: APP_META.version },
+          paciente: {
+            nombre: f ? String(f.nombre || "").trim() : "",
+            edad: pos(f && f.edad),
+            sexo: f && (f.sexo === "F" || f.sexo === "M") ? f.sexo : "",
+            pesoKg: pos(f && f.peso),
+            tallaCm: pos(f && f.talla)
+          },
+          nota: {
+            tipo: "Procedimiento",
+            motivo: "Informe de imagenología",
+            subjetivo: txt,
+            exploracion: "",
+            diagnostico,
+            cie10: "",
+            plan: "",
+            pronostico: "",
+            signos: {
+              ta: "", fc: "", fr: "", temp: "", sat: "", glu: "",
+              peso: f && f.peso ? String(f.peso) : "", talla: f && f.talla ? String(f.talla) : ""
+            }
+          }
+        };
+      }
+      function raSendNotaToExpediente() {
+        const b = raBuildNotaInboxPayload();
+        if (!b) { showToast("Escribe o genera el informe antes de enviarlo al Expediente."); return; }
+        const P = b.paciente, N = b.nota, li = (k, w) => "<li><strong>" + escapeHtml(k) + ":</strong> " + escapeHtml(w) + "</li>";
+        let html = '<p class="cfg-help">Se envía solo al Expediente de tu Recetario en este dispositivo y caduca en 10 minutos. Sin IA.</p>';
+        html += '<div class="mini-label">Paciente</div><ul class="ai-prev-list">' +
+          li("Nombre", P.nombre || "(lo eliges en el Recetario)") +
+          li("Tipo de nota", N.tipo) +
+          li("Impresión / Dx", N.diagnostico || "--") + "</ul>";
+        if (N.subjetivo) html += '<div class="mini-label">Informe</div><p class="cfg-help">' + escapeHtml(N.subjetivo.slice(0, 260)) + (N.subjetivo.length > 260 ? "…" : "") + "</p>";
+        $("nota-envio-body").innerHTML = html;
+        const m = $("modal-nota-envio"), send = $("btn-nota-envio-send"), cancel = $("btn-nota-envio-cancel"), x = $("btn-close-nota-envio");
+        const done = () => { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; };
+        send.onclick = () => {
+          try { sessionStorage.setItem(RA_NOTA_INBOX_KEY, JSON.stringify(b)); }
+          catch (_) { done(); showToast("Este navegador no permite preparar el envío al Recetario."); return; }
+          done();
+          location.href = "../receta/#importar-nota";
+        };
+        cancel.onclick = done; x.onclick = done;
+        m.classList.add("open");
+      }
+      if ($("btn-nota-expediente")) $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+
       try {
         if (window.RAScribe && RAC && RAC.pii && typeof RAC.pii.prepareForAi === "function" && $("nota-scribe-host")) {
           raScribe = window.RAScribe.mount({
@@ -2660,6 +2744,38 @@
       // 62 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.10 Expediente: #btn-nota-expediente montado y raBuildNotaInboxPayload extrae impresión diagnóstica", () => {
+            const inf = $("radio-informe-input"), prev = inf.value, sF = fichas, sA = activeFichaId;
+            try {
+              inf.value = "TC de tórax simple.\nHALLAZGOS: Sin derrame pleural.\nIMPRESIÓN: Estudio sin alteraciones agudas.";
+              const b = raBuildNotaInboxPayload();
+              inf.value = ""; activeFichaId = null;
+              const emptyRes = raBuildNotaInboxPayload();
+              return !!$("btn-nota-expediente") && b && b.formato === "ra-nota-borrador" && b.version === "1.0.0" &&
+                /^nb_/.test(b.id) && b.origen.app === "radio" && b.nota.tipo === "Procedimiento" &&
+                b.nota.diagnostico === "Estudio sin alteraciones agudas." &&
+                (Date.parse(b.expira) - Date.parse(b.creado)) === RA_NOTA_INBOX_TTL && emptyRes === null;
+            } finally {
+              inf.value = prev; fichas = sF; activeFichaId = sA;
+            }
+          }],
+          ["v1.10 Expediente: raSendNotaToExpediente abre #modal-nota-envio y cancela sin escribir sessionStorage", () => {
+            const inf = $("radio-informe-input"), prev = inf.value, prevSs = sessionStorage.getItem(RA_NOTA_INBOX_KEY);
+            try {
+              sessionStorage.removeItem(RA_NOTA_INBOX_KEY);
+              inf.value = "USG abdominal: hígado de morfología normal.";
+              raSendNotaToExpediente();
+              const isOpen = $("modal-nota-envio").classList.contains("open");
+              const noWrite = sessionStorage.getItem(RA_NOTA_INBOX_KEY) === null;
+              $("btn-nota-envio-cancel").click();
+              const closed = !$("modal-nota-envio").classList.contains("open");
+              return isOpen && noWrite && closed;
+            } finally {
+              inf.value = prev;
+              if (prevSs === null) sessionStorage.removeItem(RA_NOTA_INBOX_KEY);
+              else sessionStorage.setItem(RA_NOTA_INBOX_KEY, prevSs);
+            }
+          }],
           ["v1.9 Alta rápida: esenciales a la vista, «Más datos» plegable, teclado numérico, botones M/F con embarazo condicional y «Guardar e ir al informe»", () => {
             const mas = $("ficha-mas"), esc = ["ficha-nombre", "ficha-edad", "ficha-peso", "ficha-folio", "ficha-dx", "ficha-alergias", "ficha-reaccion", "ficha-metf", "ficha-embarazo"];
             const fueraDeMas = esc.every((id) => !!$(id) && !mas.contains($(id))), dentro = ["ficha-fnac", "ficha-cr"].every((id) => mas.contains($(id)));
