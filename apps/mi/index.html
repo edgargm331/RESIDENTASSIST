@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MI Assist v1.20 · Tema "Base44" (Núcleo Resident Assist)
+       MI Assist v1.21 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -515,7 +515,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina Interna</span>
-        <h1>MI Assist <span class="spec-pill">MI · v1.20</span></h1>
+        <h1>MI Assist <span class="spec-pill">MI · v1.21</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente en piso"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1320,6 +1320,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
     </section>
@@ -1427,7 +1428,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MI Assist v1.20</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>MI Assist v1.21</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico para Medicina Interna. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1495,7 +1496,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.20</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.21</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1531,8 +1532,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (76 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (80)</button>
+        <h4>Autodiagnóstico determinístico (83 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (83)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1629,8 +1630,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
+  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-study-link-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1638,7 +1641,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MI ASSIST)
       ======================================================= */
-      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.20", prefix: "ra_v1_" };
+      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.21", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2835,6 +2838,23 @@
         m.classList.add("open");
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+
+      let raStudyLink = null;
+      if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
+        try {
+          raStudyLink = window.RAStudyLink.mount({
+            host: $("ra-study-host"),
+            app: "mi",
+            appName: "MI Assist",
+            getContext: () => {
+              const p = document.querySelector(".calc-panel.active h3, .calc-panel.active h2");
+              const dx = $("nota-dx");
+              const ni = $("nota-input");
+              return [(p ? p.textContent : ""), (dx ? dx.value : ""), (ni ? ni.value.slice(0, 120) : "")].join(" ");
+            }
+          });
+        } catch (_) {}
+      }
 
       /* =======================================================
          NOTAS MEDICINA INTERNA NOM-004 (8 FORMATOS) + VOZ + IA
@@ -4298,6 +4318,28 @@
             return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!btn && parseFloat(btn.borderTopLeftRadius) >= 20 &&
               (wide || (!!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10)) &&
               gold === (document.body.classList.contains("dark") ? "#d6a540" : "#b7862c");
+          }],
+          ["v1.21 Study Link 1.0: RAStudyLink montado (#btn-ra-study-open) y selfTest 8/8", () => {
+            const st = window.RAStudyLink && window.RAStudyLink.selfTest ? window.RAStudyLink.selfTest() : [];
+            return !!(window.RAStudyLink && window.RAStudyLink.version === "1.0.0" && raStudyLink && $("btn-ra-study-open") && st.length === 8 && st.every((x) => x.pass));
+          }],
+          ["v1.21 Study Link 1.0: catálogo MI (12 temas) y sugerencia contextual para cetoacidosis diabética", () => {
+            const topics = window.RAStudyLink.getTopics("mi");
+            const m = window.RAStudyLink.matchContext("mi", "Cetoacidosis diabética");
+            return topics.length === 12 && !!m && m.slug === "cetoacidosis-diabetica" && window.RAStudyLink.buildHref("mi", m.slug) === "../study/#mod=mi&tema=cetoacidosis-diabetica";
+          }],
+          ["v1.21 Study Link 1.0: modal #ra-study-modal abre/cierra con enlace seguro sin escribir localStorage", () => {
+            const ls0 = JSON.stringify(localStorage);
+            try {
+              raStudyLink.open();
+              const bg = $("ra-study-modal");
+              const lnk = $("ra-study-suggested-link");
+              const href = lnk ? (lnk.getAttribute("href") || "") : "";
+              const isOpen = !!(bg && bg.classList.contains("open"));
+              raStudyLink.close();
+              const isClosed = !(bg && bg.classList.contains("open"));
+              return isOpen && isClosed && /^\.\.\/study\/#mod=mi&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
+            } finally { raStudyLink.close(); }
           }]
         ];
         let ok = 0; const fails = [];
