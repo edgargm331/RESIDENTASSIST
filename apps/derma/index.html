@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Derma Assist v1.6 · Tema "Base44" (Núcleo Resident Assist)
+       Derma Assist v1.7 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -639,7 +639,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Derma</span>
-        <h1>Derma Assist <span class="spec-pill">v1.6</span></h1>
+        <h1>Derma Assist <span class="spec-pill">v1.7</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1211,7 +1211,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Derma Assist v1.6</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Derma Assist v1.7</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1285,7 +1285,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Derma Assist v1.6</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Derma Assist v1.7</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1325,8 +1325,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (86 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (86)</button>
+        <h4>Autodiagnóstico determinístico (90 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (90)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1425,9 +1425,9 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <link rel="stylesheet" href="../../core/ra-scribe-1.0.css">
+  <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
   <script src="../../core/ra-core-1.2.js"></script>
-  <script src="../../core/ra-scribe-1.0.js"></script>
+  <script src="../../core/ra-scribe-1.1.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1435,7 +1435,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → DERMA ASSIST)
       ======================================================= */
-      const APP_META = { id: "derma-assist", name: "Derma Assist", specialty: "dermatologia", version: "1.6", prefix: "ra_v1_" };
+      const APP_META = { id: "derma-assist", name: "Derma Assist", specialty: "dermatologia", version: "1.7", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -3074,7 +3074,7 @@
         return RAC ? RAC.bridge.body(APP_META.specialty, o) : { specialty: APP_META.specialty, task: o.task || "texto", prompt: o.prompt, contents: o.contents, systemInstruction: o.systemInstruction };
       }
 
-      async function callAiBridge({ task = "texto", prompt, contents, systemInstruction }) {
+      async function callAiBridge({ task = "texto", prompt, contents, systemInstruction, signal }) {
         if (!RAC) raNeedCore();
         ({ prompt, contents, systemInstruction } = aiGuard({ prompt, contents, systemInstruction })); /* v1.2: único punto de salida (ra-estricto); si bloquea, lanza y no hay fetch */
         const mode = localStorage.getItem(K("conn_mode")) || "proxy";
@@ -3084,11 +3084,13 @@
           const token = (localStorage.getItem(K("proxy_token")) || "").trim();
           const headers = { "Content-Type": "application/json" };
           if (token) headers["X-TyO-Token"] = token;
-          const resp = await fetch(url, {
+          const fOpts = {
             method: "POST",
             headers,
             body: JSON.stringify(buildBridgeBody({ task, prompt, contents, systemInstruction }))
-          });
+          };
+          if (signal) fOpts.signal = signal;
+          const resp = await fetch(url, fOpts);
           const data = await resp.json().catch(() => ({}));
           if (!resp.ok || data.ok === false || data.error) throw new Error(data.error || "HTTP " + resp.status);
           return raBridgeText(data);
@@ -3097,7 +3099,7 @@
         const model = (localStorage.getItem(K("model")) || "gemini-2.5-flash").trim();
         if (!apiKey) throw new Error("Configura tu API Key en Ajustes.");
         const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
-        const resp = await fetch(endpoint, {
+        const dOpts = {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
@@ -3105,7 +3107,9 @@
             contents: contents || [{ role: "user", parts: [{ text: prompt }] }],
             generationConfig: { temperature: 0.1 }
           })
-        });
+        };
+        if (signal) dOpts.signal = signal;
+        const resp = await fetch(endpoint, dOpts);
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(data?.error?.message || "HTTP " + resp.status);
         return data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
@@ -3531,35 +3535,36 @@
       }
       function raScribeWrite(id, texto, modo) {
         const t = String(texto == null ? "" : texto).trim();
-        if (!t) return;
+        if (!t) return false;
         const m = /^nota-input#(.+)$/.exec(String(id));
         if (m) {
           const box = $("nota-input"), prev = box.value.replace(/\s+$/, "");
           box.value = (prev ? prev + "\n\n" : "") + m[1] + ": " + t;
           box.dispatchEvent(new Event("input", { bubbles: true }));
-          return;
+          return true;
         }
         const e = $(id);
-        if (!e) { showToast("No se encontró el campo."); return; }
+        if (!e) { showToast("No se encontró el campo."); return false; }
         const NOM = { "nv-ta": "TA", "nv-fc": "FC", "nv-fr": "FR", "nv-temp": "Temp", "nv-spo2": "SpO₂" }, nom = NOM[id] || id;
         const previo = String(e.value || "").trim(), agregar = modo !== "reemplazar" && !!previo;
         let v = t;
         if (id === "nv-ta") {
           const mt = /(\d{2,3})\s*\/\s*(\d{2,3})/.exec(t);
-          if (!mt) { showToast("TA no válida; no se escribió."); return; }
+          if (!mt) { showToast("TA no válida; no se escribió."); return false; }
           v = mt[1] + "/" + mt[2];
         } else if (e.type === "number") {
           const n = parseFloat(t.replace(",", "."));
-          if (!isFinite(n)) { showToast("Cifra no válida en " + nom + "; no se escribió."); return; }
+          if (!isFinite(n)) { showToast("Cifra no válida en " + nom + "; no se escribió."); return false; }
           v = String(n);
         }
         if (agregar) {
           if (id === "nota-pron") v = previo + "; " + t;
-          else { showToast(nom + " ya tiene valor; usa «Reemplazar» para cambiarlo."); return; }
+          else { showToast(nom + " ya tiene valor; usa «Reemplazar» para cambiarlo."); return false; }
         }
         e.value = v;
         e.dispatchEvent(new Event("input", { bubbles: true }));
         e.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
       }
       function raScribeAddPend(lineas) {
         const nuevas = (Array.isArray(lineas) ? lineas : []).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
@@ -3575,8 +3580,35 @@
           appendToNota("Pendientes de guardia:\n- " + nuevas.join("\n- "));
         }
       }
-      function raScribeSend(body) {
-        const call = callAiBridge({ task: body.task, prompt: body.prompt, systemInstruction: body.systemInstruction });
+      async function raScribeTranscribe(req, extra) {
+        if (!RAC) raNeedCore();
+        const mode = localStorage.getItem(K("conn_mode")) || "proxy";
+        if (mode !== "proxy") throw new Error("La transcripción de audio requiere Puente Cloudflare (Whisper); nunca envía audio directo a Gemini.");
+        const url = normalizeUrl(localStorage.getItem(K("proxy_url")));
+        if (!url) throw new Error("Configura la URL de tu Puente Cloudflare en Ajustes.");
+        const token = (localStorage.getItem(K("proxy_token")) || "").trim();
+        const headers = { "Content-Type": "application/json" };
+        if (token) headers["X-TyO-Token"] = token;
+        const fOpts = {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            specialty: "dermatologia",
+            task: "transcribir",
+            audioBase64: req.audioBase64,
+            mimeType: req.mimeType,
+            chunkIndex: req.chunkIndex,
+            chunkTotal: req.chunkTotal
+          })
+        };
+        if (extra && extra.signal) fOpts.signal = extra.signal;
+        const resp = await fetch(url, fOpts);
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || data.ok === false || data.error) throw new Error(data.error || "HTTP " + resp.status);
+        return { text: String(data.text || ""), model: String(data.model || data.provider || "") };
+      }
+      function raScribeSend(body, extra) {
+        const call = callAiBridge({ task: body.task, prompt: body.prompt, systemInstruction: body.systemInstruction, signal: extra && extra.signal });
         let tm;
         const lim = new Promise((_, rej) => { tm = setTimeout(() => rej(new Error("la IA tardó más de 45 s")), 45000); });
         return Promise.race([call, lim]).finally(() => clearTimeout(tm));
@@ -3607,7 +3639,8 @@
               "esp.evolucion_sintomas": "nota-input#Evolución, prurito o dolor", "esp.superficie_alarma": "nota-input#SCQ / Nikolsky / mucosas",
               "esp.tratamiento_topico": "nota-input#Vehículo y manejo tópico dictado"
             },
-            readField: raScribeRead, writeField: raScribeWrite, addPendientes: raScribeAddPend, send: raScribeSend
+            readField: raScribeRead, writeField: raScribeWrite, addPendientes: raScribeAddPend, send: raScribeSend,
+            audio: { enabled: true }, transcribe: raScribeTranscribe
           });
         }
       } catch (_) { raScribe = null; }
@@ -3886,9 +3919,59 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 86 Pruebas Determinísticas Reales
+      // 90 Pruebas Determinísticas Reales
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.7 Escriba 1.1: consentimiento previo sin botón de grabar antes, Psiq audio apagado por defecto y Pedi tutor", () => {
+            if (!window.RAScribe) return false;
+            const okPsiq = RAScribe.audioAllowedFor("psiq", { audio: { enabled: true } }) === false;
+            const okPedi = /madre|padre|tutor/i.test(RAScribe.consentText("pedi").prompt);
+            raScribe.open();
+            const bAudio = Array.from(document.querySelectorAll(".ras-bg.open button")).find((x) => /Escuchar/.test(x.textContent || ""));
+            const noRecBefore = !Array.from(document.querySelectorAll(".ras-bg.open button")).some((x) => /Detener y transcribir/.test(x.textContent || ""));
+            if (bAudio) bAudio.click();
+            const hasConsent = document.querySelector(".ras-consent-box") && /Consentimiento previo/.test(document.querySelector(".ras-bg.open").textContent || "");
+            const noRecInConsent = !Array.from(document.querySelectorAll(".ras-bg.open button")).some((x) => /Detener y transcribir/.test(x.textContent || ""));
+            raScribe.close();
+            return okPsiq && okPedi && !!bAudio && noRecBefore && !!hasConsent && noRecInConsent;
+          }],
+          ["v1.7 Escriba 1.1: candado Whisper descarta Gemini o modelo vacío y buildTranscribeRequest usa task transcribir", () => {
+            const okW = RAScribe.validateTranscribeResponse({ text: "dermatosis diseminada", model: "@cf/openai/whisper-large-v3-turbo" }).ok === true;
+            const badG = RAScribe.validateTranscribeResponse({ text: "dermatosis diseminada", model: "gemini-2.5-flash" }).ok === false;
+            const badE = RAScribe.validateTranscribeResponse({ text: "dermatosis diseminada", model: "" }).ok === false;
+            const tr = RAScribe.buildTranscribeRequest("QUJDRA==", "audio/webm", "dermatologia", 0, 1);
+            return okW && badG && badE && tr.task === "transcribir" && tr.specialty === "dermatologia";
+          }],
+          ["v1.7 Escriba 1.1: raScribeWrite devuelve false cuando rechaza sobrescribir vitales y true al escribir", () => {
+            const fc = $("nv-fc"), pFc = fc.value;
+            try {
+              fc.value = "88";
+              const refused = raScribeWrite("nv-fc", "72", "insertar") === false && fc.value === "88";
+              const accepted = raScribeWrite("nv-fc", "72", "reemplazar") === true && fc.value === "72";
+              const bad = raScribeWrite("nv-fc", "abc", "reemplazar") === false;
+              return refused && accepted && bad;
+            } finally { fc.value = pFc; }
+          }],
+          ["v1.7 Escriba 1.1: buildRequest sin audio/inlineData, callAiBridge pasa AbortController.signal y purge limpia sin localStorage audio", () => {
+            const br = RAScribe.buildRequest("Consentimiento verbal: sí. FC 80", { adapter: "derma", core: RAC });
+            const brJson = JSON.stringify(br);
+            const ac = new AbortController();
+            const realFetch = window.fetch, pu = localStorage.getItem(K("proxy_url")), cm = localStorage.getItem(K("conn_mode"));
+            let gotSig = null;
+            try {
+              localStorage.setItem(K("conn_mode"), "proxy");
+              localStorage.setItem(K("proxy_url"), "https://puente.invalid/ai");
+              window.fetch = (_u, o) => { gotSig = o && o.signal; return Promise.reject(new Error("sintetica")); };
+              callAiBridge({ prompt: "FC 80", signal: ac.signal }).catch(() => {});
+            } finally {
+              window.fetch = realFetch;
+              if (pu === null) localStorage.removeItem(K("proxy_url")); else localStorage.setItem(K("proxy_url"), pu);
+              if (cm === null) localStorage.removeItem(K("conn_mode")); else localStorage.setItem(K("conn_mode"), cm);
+            }
+            raScribe.purge();
+            const noAudioLs = Object.keys(localStorage).every((k) => k.indexOf("scribe_audio") < 0);
+            return br.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson) && gotSig === ac.signal && noAudioLs;
+          }],
           ["v1.6 Expediente: #btn-nota-expediente montado y raBuildNotaInboxPayload arma ra-nota-borrador con signos y CIE-10", () => {
             const dxEl = $("nota-dx"), inEl = $("nota-input"), taEl = $("nv-ta"), fcEl = $("nv-fc");
             const pDx = dxEl.value, pIn = inEl.value, pTa = taEl.value, pFc = fcEl.value;
@@ -3939,10 +4022,10 @@
               $("btn-ficha-nota").classList.contains("btn-primary") && /ir a la nota/i.test($("btn-ficha-nota").textContent) && !$("btn-ficha-guardar").classList.contains("btn-primary") &&
               FICHA_ORDEN[0] === "ficha-nombre" && $("btn-ficha-borrar-todos").closest(".modal-section") !== $("ficha-form");
           }],
-          ["v1.4 Escriba: RAScribe 1.0 cargado, botón montado en la Nota y autodiagnóstico del núcleo 12/12 con RACore", () => {
-            if (!window.RAScribe || RAScribe.version !== "1.0.0" || !RAC || !raScribe) return false;
+          ["v1.7 Escriba 1.1: RAScribe 1.1 cargado, botón montado y autodiagnóstico del núcleo 18/18 con RACore", () => {
+            if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribe) return false;
             const r = RAScribe.selfTest(RAC);
-            return r.length === 12 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
+            return r.length === 18 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
           }],
           ["v1.4 Escriba: secciones (incluidas las de Derma) se agregan con etiqueta sin borrar la nota; vitales solo con cifra", () => {
             const box = $("nota-input"), fc = $("nv-fc"), ta = $("nv-ta"), pBox = box.value, pFc = fc.value, pTa = ta.value;
