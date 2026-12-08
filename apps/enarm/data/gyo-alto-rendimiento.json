@@ -411,6 +411,226 @@
           "dificultad": "dificil"
         }
       ]
+    },
+    {
+      "id": "enarm_gyo_c006",
+      "troncal": "gyo",
+      "subtema": "Obstetricia · Hemorragia posparto temprana (criterios OMS/FIGO/ICM 2025)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WHO/FIGO/ICM Consolidated guidelines for postpartum haemorrhage (2025) · OMS 2012/2023 · FIGO 2022 · GPC IMSS hemorragia posparto (clave y año POR PRECISAR)",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Mujer de 27 años, segundo embarazo, a los 20 minutos de parto eutócico sin episiotomía ni desgarros visibles. Presenta sangrado transvaginal cuantificado en 360 mL con coágulos y útero subinvolucionado. Se encuentra pálida, diaforética, con FC 118 lpm y TA 88/54 mmHg.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c006_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Con un sangrado estimado de 360 mL pero acompañado de taquicardia e hipotensión, ¿cuál es el criterio diagnóstico vigente (OMS/FIGO/ICM 2025)?",
+          "opciones": [
+            "Aún no cumple definición de hemorragia posparto porque es menor de 500 mL; solo vigilar",
+            "Cumple diagnóstico de hemorragia posparto (≥ 300 mL con signos de inestabilidad hemodinámica o ≥ 500 mL en 24 h) y activa el paquete de tratamiento inmediato",
+            "Se considera sangrado fisiológico del alumbramiento hasta alcanzar 1,000 mL",
+            "Solo aplica el umbral de 500 mL en cesárea y 1,000 mL en parto vaginal"
+          ],
+          "correcta": 1,
+          "explicacion": "La guía consolidada OMS/FIGO/ICM 2025 (adoptada en GyO Assist v1.16, fila 76) redefine el disparador de hemorragia posparto en las primeras 24 h como pérdida ≥ 300 mL con signos clínicos de inestabilidad hemodinámica (hipovolemia) o pérdida ≥ 500 mL independientemente de la vía de nacimiento.",
+          "descarte_distractores": [
+            "Esperar a llegar a 500 mL cuando ya existen signos de choque retrasa el paquete de tratamiento y aumenta mortalidad.",
+            "Ningún sangrado acompañado de hipotensión y taquicardia debe catalogarse como fisiológico.",
+            "El criterio actualizado 2025 unifica el umbral de 500 mL (o ≥ 300 mL con inestabilidad) sin esperar 1,000 mL."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_gyo_c006_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Para el tratamiento uterotónico intravenoso inicial con oxitocina, ¿cuál es la forma segura de administración?",
+          "opciones": [
+            "Bolo intravenoso directo rápido de 10 UI sin diluir",
+            "20 UI subcutáneas en cara anterior del muslo",
+            "Infusión intraarterial uterina directa",
+            "20–40 UI diluidas en 1,000 mL de solución cristaloide en infusión intravenosa (nunca en bolo IV rápido)"
+          ],
+          "correcta": 3,
+          "explicacion": "La oxitocina IV se administra diluida (20–40 UI en 1,000 mL de solución cristaloide en infusión continua) y nunca en bolo IV rápido, ya que el bolo rápido produce vasodilatación sistémica e hipotensión grave o arritmias (OMS 2012/2023, FIGO 2022, fila 51).",
+          "descarte_distractores": [
+            "El bolo intravenoso rápido de oxitocina está contraindicado por riesgo de colapso cardiovascular e hipotensión.",
+            "La vía de elección cuando no hay acceso venoso es la intramuscular (10 UI IM), no subcutánea.",
+            "La infusión intraarterial no corresponde al manejo obstétrico inicial de urgencia."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_gyo_c006_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Si la atonía persiste tras masaje bimanual e inicio de oxitocina, y la paciente no es hipertensa, ¿qué medidas integran el paquete temprano de respuesta?",
+          "opciones": [
+            "Suspender líquidos IV y esperar 1 hora para valorar respuesta",
+            "Indicar metilergonovina en paciente con preeclampsia grave",
+            "Sumar uterotónico de segunda línea (ergonovina si no hay hipertensión o misoprostol), ácido tranexámico 1 g IV en 10 min (< 3 h) y reanimación dirigida",
+            "Aplicar compresas frías exclusivamente sobre el fondo uterino"
+          ],
+          "correcta": 2,
+          "explicacion": "El paquete de primera respuesta combina masaje uterino, oxitocina en infusión, segunda línea uterotónica (ergonovina si no hay hipertensión, carbetocina o misoprostol), ácido tranexámico 1 g IV en 10 minutos dentro de las primeras 3 horas y cristaloides/hemoderivados según clínica.",
+          "descarte_distractores": [
+            "En hemorragia posparto activa con inestabilidad nunca se retrasa el escalamiento terapéutico una hora.",
+            "Los alcaloides del cornezuelo de centeno (ergonovina/metilergonovina) están contraindicados si hay hipertensión arterial.",
+            "Las medidas físicas locales externas sin uterotónicos ni antifibrinolíticos no corrigen la atonía ni la coagulopatía."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_gyo_c007",
+      "troncal": "gyo",
+      "subtema": "Ginecología · Criterios y contraindicaciones de metotrexato en ectópico",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ACOG Practice Bulletin 193: Tubal Ectopic Pregnancy (2018) · GPC IMSS embarazo tubario (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Mujer de 26 años con amenorrea de 7.5 semanas y dolor pélvico unilateral derecho. TA 114/72 mmHg, FC 86 lpm. hCG-β cuantitativa de 4,200 mUI/mL. Ultrasonido transvaginal: cavidad uterina vacía y gestación extrauterina en trompa derecha de 4.1 cm con actividad cardiaca embrionaria positiva, sin hemoperitoneo libre.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c007_r1",
+          "enfoque": "tratamiento",
+          "pregunta": "A pesar de la estabilidad hemodinámica actual, ¿cuál es la conducta terapéutica indicada (ACOG PB 193)?",
+          "opciones": [
+            "Metotrexato 50 mg/m² IM dosis única",
+            "Conducta expectante con nueva hCG-β en 7 días",
+            "Legrado uterino aspirativo",
+            "Manejo quirúrgico (salpingectomía o salpingostomía laparoscópica) por contraindicación a metotrexato"
+          ],
+          "correcta": 3,
+          "explicacion": "Según ACOG PB 193 (2018, fila 68), la presencia de actividad cardiaca embrionaria (contraindicación relativa mayor por alta tasa de falla) y una masa anexial ≥ 3.5 cm (aquí 4.1 cm) orientan a manejo quirúrgico laparoscópico en lugar de metotrexato.",
+          "descarte_distractores": [
+            "El metotrexato se reserva para masas < 3.5 cm sin actividad cardiaca embrionaria y con seguimiento confiable.",
+            "La conducta expectante es inapropiada con hCG en 4,200 mUI/mL y embrión con actividad cardiaca por riesgo de rotura.",
+            "El legrado uterino no remueve un embarazo localizado en la trompa uterina."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_gyo_c007_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "En una paciente distinta que sí cumpliera criterios ecográficos (masa < 3.5 cm, sin actividad cardiaca), ¿qué estudios de laboratorio basales exige el protocolo antes de aplicar metotrexato?",
+          "opciones": [
+            "Únicamente prueba inmunológica de embarazo en orina",
+            "Biometría hemática completa, pruebas de función hepática, creatinina sérica y grupo sanguíneo/Rh",
+            "Perfil tiroideo y hemoglobina glucosilada",
+            "Tiempos de coagulación y dímero D"
+          ],
+          "correcta": 1,
+          "explicacion": "El metotrexato está contraindicado en anemia grave, leucopenia, trombocitopenia, insuficiencia renal o elevación de transaminasas; además se requiere conocer el grupo Rh para profilaxis en pacientes Rh negativas (ACOG PB 193).",
+          "descarte_distractores": [
+            "La prueba cualitativa en orina no cuantifica hCG ni evalúa la seguridad hematológica, renal o hepática del fármaco.",
+            "El perfil tiroideo y la HbA1c no determinan elegibilidad para metotrexato.",
+            "Los tiempos de coagulación no sustituyen la biometría ni el perfil hepático y renal."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_gyo_c007_r3",
+          "enfoque": "prevencion",
+          "pregunta": "Si la paciente fuera Rh negativa (no sensibilizada) tras confirmarse embarazo ectópico y realizarse salpingectomía, ¿qué medida preventiva corresponde?",
+          "opciones": [
+            "Administrar inmunoglobulina anti-D para prevenir aloinmunización",
+            "No se requiere inmunoglobulina anti-D en gestaciones extrauterinas",
+            "Aplicar vacuna contra rubéola durante la hospitalización",
+            "Indicar progesterona micronizada por 12 semanas"
+          ],
+          "correcta": 0,
+          "explicacion": "Las pacientes Rh negativas no sensibilizadas con embarazo ectópico tienen riesgo de hemorragia feto-materna y deben recibir inmunoglobulina anti-D tras el diagnóstico o procedimiento (ACOG PB 193).",
+          "descarte_distractores": [
+            "El embarazo ectópico sí puede inducir sensibilización Rh si no se administra profilaxis con anti-D.",
+            "La inmunización con rubéola no guarda relación con la incompatibilidad Rh y se planifica al egreso si es susceptible.",
+            "La progesterona no previene la isoinmunización ni aplica tras salpingectomía por ectópico."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_gyo_c008",
+      "troncal": "gyo",
+      "subtema": "Obstetricia · Estreptococo del grupo B y profilaxis intraparto",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ACOG Committee Opinion 797: Prevention of Group B Streptococcal Early-Onset Disease in Newborns (2020) · GPC IMSS sepsis neonatal / RPM (clave y año POR PRECISAR)",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Gestante de 38.2 semanas en fase activa de trabajo de parto con membranas íntegras. En su control prenatal se documentó cultivo rectovaginal positivo para Streptococcus agalactiae (estreptococo del grupo B) hace 10 días. Niega alergia a penicilina, está afebril y la frecuencia cardiaca fetal es normal.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c008_r1",
+          "enfoque": "prevencion",
+          "pregunta": "¿En qué edad gestacional se recomienda realizar el tamizaje universal con cultivo rectovaginal para estreptococo del grupo B (ACOG CO 797, 2020)?",
+          "opciones": [
+            "Entre las semanas 24 y 28 junto con la curva de tolerancia a la glucosa",
+            "Entre las semanas 36 0/7 y 37 6/7 de gestación",
+            "Únicamente al ingresar en trabajo de parto si hay fiebre",
+            "En el primer trimestre en toda mujer nulípara"
+          ],
+          "correcta": 1,
+          "explicacion": "La guía ACOG Committee Opinion 797 (2020) actualizó la ventana de tamizaje universal con cultivo rectovaginal de las semanas 35–37 a las semanas 36 0/7–37 6/7 para mantener validez predictiva de 5 semanas hasta el nacimiento.",
+          "descarte_distractores": [
+            "El cultivo en el segundo trimestre pierde precisión predictiva hacia el parto de término.",
+            "Esperar a presentar fiebre intraparto corresponde a sospecha de corioamnionitis, no a profilaxis oportuna.",
+            "La colonización por estreptococo del grupo B es transitoria; el cultivo de primer trimestre no predice estado intraparto."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_gyo_c008_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Con cultivo positivo documentado y trabajo de parto activo, aunque las membranas estén íntegras y no haya fiebre, ¿cuál es la conducta correcta?",
+          "opciones": [
+            "No administrar antibiótico mientras las membranas permanezcan íntegras",
+            "Indicar profilaxis intraparto únicamente si la ruptura de membranas supera 18 horas",
+            "Realizar cesárea programada para evitar transmisión vertical",
+            "Administrar profilaxis antibiótica intraparto siempre ante cultivo positivo, sin condicionarla a ruptura ≥ 18 horas"
+          ],
+          "correcta": 3,
+          "explicacion": "Todo cultivo positivo para estreptococo del grupo B requiere profilaxis antibiótica intraparto desde el inicio del trabajo de parto o ruptura de membranas (sin condicionarla a ≥ 18 horas de evolución; la regla de 18 h aplica cuando se desconoce el estado de colonización; ACOG CO 797, fila 68).",
+          "descarte_distractores": [
+            "Esperar a la ruptura de membranas reduce el tiempo útil de exposición antibiótica materna antes del nacimiento.",
+            "El umbral de 18 horas de ruptura de membranas aplica cuando no hay resultado de cultivo, no si el cultivo ya es positivo.",
+            "La colonización por estreptococo del grupo B no es indicación de cesárea; se trata con antibiótico intraparto en parto vaginal."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_gyo_c008_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Al no tener alergia a betalactámicos, ¿cuál es el antibiótico intravenoso de primera elección para esta profilaxis?",
+          "opciones": [
+            "Gentamicina intravenosa como monoterapia",
+            "Metronidazol intravenoso",
+            "Penicilina G cristalina intravenosa (esquema estándar: 5 millones UI iniciales, luego 2.5–3 millones UI cada 4 h hasta el parto)",
+            "Azitromicina oral en dosis única"
+          ],
+          "correcta": 2,
+          "explicacion": "La penicilina G cristalina IV (por su espectro estrecho y sensibilidad universal del estreptococo del grupo B) es primera línea; la ampicilina IV es alternativa aceptable. En alergia grave sin antibiograma de sensibilidad a clindamicina se utiliza vancomicina (ACOG CO 797).",
+          "descarte_distractores": [
+            "Los aminoglucósidos no cubren adecuadamente estreptococos del grupo B en monoterapia.",
+            "El metronidazol cubre anaerobios, sin actividad frente a Streptococcus agalactiae.",
+            "Los macrólidos orales tienen altas tasas de resistencia y no sustituyen el régimen intravenoso intraparto."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
     }
   ]
 }

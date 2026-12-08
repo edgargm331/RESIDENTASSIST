@@ -428,6 +428,298 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_mi_c006",
+      "troncal": "mi",
+      "subtema": "Cardiología · Fibrilación auricular y anticoagulación",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the management of atrial fibrillation (2024) · GPC IMSS fibrilación auricular (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Mujer de 72 años con hipertensión arterial y diabetes tipo 2 en control, sin enfermedad valvular ni prótesis mecánica. Acude a consulta externa por palpitaciones intermitentes de 2 meses de evolución. TA 132/78 mmHg, FC 86 lpm irregular, creatinina 0.9 mg/dL (TFG 64 mL/min/1.73 m²). El electrocardiograma muestra ritmo irregular sin ondas P y complejos QRS estrechos.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c006_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Con los criterios vigentes (ESC 2024), ¿qué escala y puntaje guían la indicación de anticoagulación oral en esta paciente?",
+          "opciones": [
+            "Escala de Wells para trombosis",
+            "Escala CHA2DS2-VA (sin asignar punto por sexo femenino): 3 puntos",
+            "Escala de CHA2DS2-VASc sumando 1 punto por sexo femenino: 5 puntos",
+            "Escala HAS-BLED como criterio único para contraindicar anticoagulación"
+          ],
+          "correcta": 1,
+          "explicacion": "La guía ESC 2024 adopta CHA2DS2-VA eliminando el sexo como factor de riesgo: edad 65–74 años (+1), hipertensión (+1) y diabetes (+1) suman 3 puntos; un puntaje ≥ 2 indica anticoagulación oral.",
+          "descarte_distractores": [
+            "La escala de Wells evalúa probabilidad clínica de tromboembolia venosa, no riesgo embólico en fibrilación auricular.",
+            "La guía ESC 2024 retiró la categoría de sexo femenino (Sc) del puntaje de riesgo embólico.",
+            "HAS-BLED identifica factores modificables de riesgo hemorrágico; un puntaje alto no prohíbe por sí solo anticoagular."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c006_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Con indicación clara de anticoagulación oral y sin estenosis mitral ni prótesis mecánica, ¿qué fármaco es de primera elección?",
+          "opciones": [
+            "Ácido acetilsalicílico 100 mg cada 24 h como monoterapia",
+            "Clopidogrel 75 mg cada 24 h combinado con ácido acetilsalicílico",
+            "Anticoagulante oral directo (por ejemplo, apixabán o rivaroxabán) sobre antagonista de vitamina K",
+            "Enoxaparina profiláctica subcutánea a largo plazo"
+          ],
+          "correcta": 2,
+          "explicacion": "En fibrilación auricular no valvular con indicación de tromboprofilaxis, los anticoagulantes orales directos (apixabán, rivaroxabán, dabigatrán o edoxabán) se prefieren sobre los antagonistas de vitamina K por menor riesgo de hemorragia intracraneal (ESC 2024).",
+          "descarte_distractores": [
+            "La antiagregación sola es insuficiente para prevenir evento vascular cerebral cardioembólico en fibrilación auricular.",
+            "La doble antiagregación aumenta el sangrado con menor protección embólica que la anticoagulación oral.",
+            "La heparina subcutánea profiláctica no sustituye la anticoagulación crónica en fibrilación auricular."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c006_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Si la paciente tuviera además estenosis mitral reumática moderada a grave, ¿qué anticoagulante estaría indicado?",
+          "opciones": [
+            "Rivaroxabán en dosis ajustada a función renal",
+            "Apixabán a dosis baja (2.5 mg cada 12 h)",
+            "Ácido acetilsalicílico más clopidogrel",
+            "Antagonista de vitamina K (warfarina o acenocumarol) con meta de INR 2.0–3.0"
+          ],
+          "correcta": 3,
+          "explicacion": "Los anticoagulantes orales directos están contraindicados en fibrilación auricular asociada a estenosis mitral moderada a grave o prótesis valvular mecánica; en esos escenarios el tratamiento obligado es antagonista de vitamina K (ESC 2024).",
+          "descarte_distractores": [
+            "Rivaroxabán está contraindicado en estenosis mitral moderada a grave por mayor tasa de eventos embólicos y hemorrágicos.",
+            "Apixabán tampoco está indicado en valvulopatía mitral reumática significativa ni en prótesis mecánicas.",
+            "La terapia antiagregante no previene tromboembolia en estenosis mitral con fibrilación auricular."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c007",
+      "troncal": "mi",
+      "subtema": "Neumología · Tromboembolia pulmonar aguda",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the diagnosis and management of acute pulmonary embolism (2019) · GPC IMSS enfermedad tromboembólica venosa (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Hombre de 52 años, previamente sano, con cirugía ortopédica de rodilla hace 10 días. Acude por disnea súbita y dolor torácico pleurítico. TA 122/76 mmHg, FC 98 lpm, FR 22 rpm, temperatura 36.8 °C, SpO2 91 % al aire ambiente (puntaje sPESI = 0). Ecocardiograma en urgencias: dilatación y disfunción del ventrículo derecho; troponina I sérica elevada.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c007_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Con estabilidad hemodinámica y sPESI 0, pero con disfunción del ventrículo derecho y troponina elevada, ¿cómo se clasifica el riesgo de mortalidad temprana según ESC 2019?",
+          "opciones": [
+            "Riesgo intermedio-alto (vigilancia estrecha y trombólisis de rescate si se deteriora)",
+            "Riesgo bajo por tener puntaje sPESI igual a 0",
+            "Riesgo alto por presentar disfunción ventricular derecha",
+            "Riesgo intermedio-bajo con manejo ambulatorio inmediato"
+          ],
+          "correcta": 0,
+          "explicacion": "Según la guía ESC 2019 (nota de la tabla 8; estudio PEITHO), un paciente normotenso con sPESI 0 que presenta simultáneamente disfunción del ventrículo derecho y elevación de troponina se clasifica y maneja como riesgo intermedio-alto, no como riesgo bajo.",
+          "descarte_distractores": [
+            "Aunque el sPESI sea 0, la coexistencia de sobrecarga del ventrículo derecho y daño miocárdico por troponina eleva el riesgo.",
+            "El riesgo alto se define por inestabilidad hemodinámica (choque, PAS < 90 mmHg o paro cardiorrespiratorio), ausente aquí.",
+            "El riesgo intermedio-bajo ocurre cuando solo uno o ninguno de los dos marcadores (VD o troponina) es positivo."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c007_r2",
+          "enfoque": "estandar_oro",
+          "pregunta": "Con probabilidad clínica intermedia-alta y paciente estable, ¿cuál es el estudio confirmatorio de elección?",
+          "opciones": [
+            "Dímero D aislado para confirmar el diagnóstico",
+            "Radiografía simple de tórax como prueba definitiva",
+            "Gammagrafía pulmonar sin disponibilidad previa en paciente estable",
+            "Angiotomografía pulmonar (angio-TC de tórax)"
+          ],
+          "correcta": 3,
+          "explicacion": "En pacientes hemodinámicamente estables con sospecha clínica alta o dímero D positivo, la angiotomografía pulmonar es el estándar diagnóstico de primera línea porque visualiza directamente el trombo en arterias pulmonares (ESC 2019).",
+          "descarte_distractores": [
+            "El dímero D tiene alto valor predictivo negativo en probabilidad baja o intermedia, pero no confirma el diagnóstico.",
+            "La radiografía de tórax suele ser normal o mostrar signos inespecíficos; sirve para descartar diagnósticos diferenciales.",
+            "La gammagrafía V/Q se reserva principalmente cuando hay contraindicación a medio de contraste yodado o radiación."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c007_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Confirmada la tromboembolia pulmonar de riesgo intermedio-alto, ¿cuál es la conducta terapéutica recomendada?",
+          "opciones": [
+            "Alta hospitalaria temprana con anticoagulante oral en domicilio",
+            "Trombólisis sistémica inmediata con alteplasa en todos los casos",
+            "Anticoagulación parenteral o directa inmediata, monitorización estrecha y trombólisis de rescate solo ante deterioro hemodinámico",
+            "Colocación rutinaria de filtro de vena cava inferior como tratamiento único"
+          ],
+          "correcta": 2,
+          "explicacion": "En riesgo intermedio-alto se inicia anticoagulación inmediata con vigilancia hospitalaria estrecha; la trombólisis sistémica de rutina aumenta hemorragia intracraneal (estudio PEITHO), por lo que se reserva como rescate si aparece hipotensión o choque.",
+          "descarte_distractores": [
+            "El alta ambulatoria se restringe a pacientes de riesgo bajo sin disfunción ventricular derecha ni troponina positiva.",
+            "La trombólisis de rutina en normotensos eleva el riesgo de sangrado mayor sin beneficio neto sobre mortalidad.",
+            "El filtro de vena cava se indica ante contraindicación absoluta a anticoagulación o recurrencia a pesar de anticoagulación adecuada."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c008",
+      "troncal": "mi",
+      "subtema": "Nefrología · Hiperkalemia y lesión renal aguda",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "UK Kidney Association Clinical Practice Guideline: Management of Hyperkalaemia in Adults (2023, act. jul 2026) · GPC IMSS lesión renal aguda (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Hombre de 68 años con enfermedad renal crónica estadio 4, hipertensión en tratamiento con enalapril y espironolactona. Acude a urgencias por debilidad muscular progresiva en extremidades inferiores. TA 128/76 mmHg, FC 52 lpm. Potasio sérico 6.9 mEq/L, creatinina 3.8 mg/dL. El electrocardiograma muestra ondas T picudas y simétricas, prolongación del intervalo PR y ensanchamiento inicial del complejo QRS.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c008_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cómo se clasifica esta alteración hidroelectrolítica?",
+          "opciones": [
+            "Hiperkalemia leve sin repercusión clínica",
+            "Pseudohiperkalemia por hemólisis de la muestra",
+            "Hiperkalemia grave con cardiotoxicidad electrocardiográfica",
+            "Hipokalemia relativa secundaria a acidosis"
+          ],
+          "correcta": 2,
+          "explicacion": "Un potasio sérico ≥ 6.5 mEq/L o la presencia de alteraciones electrocardiográficas (ondas T picudas, PR largo, pérdida de onda P, QRS ancho) define hiperkalemia grave con riesgo inminente de arritmia ventricular.",
+          "descarte_distractores": [
+            "La hiperkalemia leve cursa con potasio entre 5.5 y 5.9 mEq/L sin cambios electrocardiográficos.",
+            "La debilidad muscular y los cambios en el electrocardiograma confirman hiperkalemia verdadera.",
+            "El potasio medido es 6.9 mEq/L y las alteraciones eléctricas son características de hiperkalemia."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c008_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la primera medida farmacológica indicada para proteger el miocardio de inmediato?",
+          "opciones": [
+            "Poliestireno sulfonato por vía oral exclusivamente",
+            "Gluconato de calcio al 10 % 30 mL IV en 10 minutos, seguido de insulina rápida con dextrosa para redistribuir potasio",
+            "Bicarbonato de sodio IV como estabilizador único de membrana",
+            "Observación y repetir electrolitos en 6 horas"
+          ],
+          "correcta": 1,
+          "explicacion": "Ante hiperkalemia con cambios electrocardiográficos se administra gluconato de calcio al 10 % 30 mL IV en 10 minutos para estabilizar la membrana miocárdica (en pacientes con digoxina se infunde más lento, velocidad POR PRECISAR), seguido de medidas de redistribución (insulina + glucosa, salbutamol) y eliminación (UK Kidney Association 2023).",
+          "descarte_distractores": [
+            "Las resinas o quelantes orales tardan horas y no protegen la membrana cardiaca de forma inmediata.",
+            "El bicarbonato no estabiliza el potencial de membrana miocárdico ni sustituye al calcio intravenoso.",
+            "Diferir el tratamiento con QRS ensanchado expone a fibrilación ventricular o asistolia."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c008_r3",
+          "enfoque": "complicacion",
+          "pregunta": "En un escenario distinto con potasio sérico de 6.6 mEq/L pero electrocardiograma completamente normal y sin digoxina, ¿cuál es la conducta respecto al calcio intravenoso según UK Kidney Association (act. jul 2026)?",
+          "opciones": [
+            "No se indica gluconato de calcio sin cambios en el ECG; se inician de inmediato medidas de redistribución, eliminación y monitoreo continuo",
+            "Aplicar gluconato de calcio al 10 % 30 mL en bolo rápido de 30 segundos",
+            "Indicar calcio oral junto con dieta baja en potasio",
+            "Administrar sulfato de magnesio como sustituto del calcio"
+          ],
+          "correcta": 0,
+          "explicacion": "La guía UK Kidney Association (actualización julio 2026) reserva el gluconato de calcio IV exclusivamente para hiperkalemia con cambios electrocardiográficos; con K ≥ 6.5 mEq/L sin cambios en el ECG se mantienen medidas reductoras de potasio y vigilancia ECG estrecha.",
+          "descarte_distractores": [
+            "Sin cambios electrocardiográficos no se indica calcio intravenoso, y los bolos rápidos de calcio aumentan riesgo arrítmico.",
+            "El calcio oral no tiene efecto agudo sobre el potencial de acción cardiaco.",
+            "El sulfato de magnesio no sustituye la estabilización de membrana de la hiperkalemia."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c009",
+      "troncal": "mi",
+      "subtema": "Neurología · Evento vascular cerebral isquémico agudo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AHA/ASA Guidelines for the Early Management of Patients With Acute Ischemic Stroke (2019) · GPC IMSS enfermedad vascular cerebral isquémica (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Hombre de 64 años, visto completamente sano hace 1 hora y 40 minutos. Inicia de forma súbita con hemiparesia derecha, desviación de la comisura labial y afasia de expresión. TA 168/92 mmHg, FC 84 lpm, glucosa capilar 118 mg/dL, SpO2 97 %. No toma anticoagulantes ni ha tenido cirugías o traumatismos craneales recientes.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c009_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Además de verificar glucemia capilar, ¿cuál es el estudio de imagen prioritario e inmediato al arribo a urgencias?",
+          "opciones": [
+            "Resonancia magnética cerebral con espectroscopia",
+            "Electroencefalograma de urgencia",
+            "Doppler carotídeo antes de cualquier otra valoración",
+            "Tomografía computarizada simple de cráneo sin contraste"
+          ],
+          "correcta": 3,
+          "explicacion": "En todo déficit neurológico agudo compatible con evento vascular cerebral se realiza tomografía computarizada simple de cráneo de inmediato (meta puerta-imagen ≤ 20–25 min) para diferenciar isquemia de hemorragia intracraneal y no retrasar la trombólisis (AHA/ASA 2019).",
+          "descarte_distractores": [
+            "La resonancia magnética suele tardar más y no debe retrasar la fibrinólisis si la tomografía simple descarta sangrado.",
+            "El electroencefalograma evalúa crisis epilépticas, pero no descarta hemorragia parenquimatosa.",
+            "El Doppler carotídeo es útil para prevención secundaria, no en la decisión aguda de reperfusión."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c009_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "La tomografía simple descarta hemorragia intracraneal y el tiempo de evolución desde el último momento sano es de 2 horas. Sin contraindicaciones, ¿qué tratamiento está indicado?",
+          "opciones": [
+            "Ácido acetilsalicílico 300 mg y diferir trombólisis hasta las 6 horas",
+            "Trombólisis intravenosa con alteplasa (dentro de la ventana ≤ 4.5 horas), manteniendo TA < 185/110 mmHg",
+            "Reducir la TA de inmediato por debajo de 120/70 mmHg con nitroprusiato",
+            "Anticoagulación plena con heparina no fraccionada en bolo"
+          ],
+          "correcta": 1,
+          "explicacion": "Dentro de las primeras 4.5 horas desde el inicio conocido de los síntomas (sin contraindicaciones y con TA < 185/110 mmHg), la trombólisis IV con alteplasa mejora el pronóstico funcional. El ácido acetilsalicílico se difiere 24 horas si se trombolisa (AHA/ASA 2019).",
+          "descarte_distractores": [
+            "Esperar 6 horas hace perder la ventana estándar de fibrinólisis intravenosa y empeora el desenlace.",
+            "Descender bruscamente la TA en fase aguda compromete la perfusión de la penumbra isquémica.",
+            "La heparina IV en fase aguda no sustituye a la fibrinólisis y aumenta el riesgo de transformación hemorrágica."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c009_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "La angiotomografía simultánea demuestra oclusión proximal del segmento M1 de la arteria cerebral media izquierda con puntaje NIHSS de 16 y ASPECTS de 9. ¿Qué procedimiento complementa al manejo en un centro capacitado?",
+          "opciones": [
+            "Craniectomía descompresiva profiláctica inmediata sin reperfusión",
+            "Repetir alteplasa a mitad de dosis a las 2 horas",
+            "Trombectomía mecánica endovascular dentro de las ventanas vigentes (≤ 6 h estándar, hasta 24 h con selección por imagen)",
+            "Suspender todo intervencionismo por haber recibido trombólisis intravenosa"
+          ],
+          "correcta": 2,
+          "explicacion": "Los pacientes elegibles para trombólisis IV deben recibir alteplasa sin esperar, y si presentan oclusión de gran vaso en circulación anterior (ACI distal o M1) con ASPECTS ≥ 6 y NIHSS ≥ 6, se benefician además de trombectomía mecánica (AHA/ASA 2019).",
+          "descarte_distractores": [
+            "La craniectomía se considera ante infarto maligno con edema y deterioro, no como sustituto de la reperfusión.",
+            "Repetir alteplasa fuera de protocolo conlleva riesgo prohibitivo de hemorragia intracraneal.",
+            "Haber recibido trombólisis IV no contraindica la trombectomía mecánica; ambos tratamientos son complementarios."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
     }
   ]
 }

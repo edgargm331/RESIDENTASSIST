@@ -291,6 +291,114 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_ingles_c005",
+      "troncal": "mi",
+      "subtema": "Neumología · Community-acquired pneumonia & CURB-65",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ATS/IDSA Clinical Practice Guideline: Diagnosis and Treatment of Adults with Community-acquired Pneumonia (2019) · GPC IMSS neumonía adquirida en la comunidad (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 68-year-old man is brought to the emergency department with fever, productive cough and new confusion for 2 days. On examination he is disoriented to time and place; BP 108/68 mmHg, HR 104 bpm, RR 24 breaths/min, temperature 38.7 °C, SpO2 90 % on room air. Chest radiograph shows right lower lobe consolidation. Labs: BUN 26 mg/dL, creatinine 1.4 mg/dL.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c005_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "According to the CURB-65 severity score, what is this patient's score and recommended site of care?",
+          "opciones": [
+            "Score 0 — outpatient oral treatment",
+            "Score 1 — discharge home with telephone follow-up",
+            "Score 2 — optional outpatient monitoring only",
+            "Score 3 — inpatient hospital admission (assess for ICU/step-down care)"
+          ],
+          "correcta": 3,
+          "explicacion": "CURB-65 suma 1 punto por cada criterio: Confusión (+1), Urea/BUN > 19 mg/dL (+1, aquí BUN 26), frecuencia respiratoria ≥ 30 rpm (0, aquí 24), presión arterial < 90/≤ 60 mmHg (0, aquí 108/68) y edad ≥ 65 años (+1, aquí 68) = 3 puntos, lo que indica ingreso hospitalario y valoración de gravedad (ATS/IDSA 2019).",
+          "descarte_distractores": [
+            "El puntaje 0 o 1 corresponde a riesgo bajo sin confusión, taquipnea ni uremia en menores de 65 años.",
+            "Con desorientación, BUN elevado, taquipnea y edad ≥ 65 años el riesgo de mortalidad temprana es alto.",
+            "Un puntaje ≥ 3 nunca es candidato a manejo ambulatorio exclusivo."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_ingles_c005_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Assuming no MRSA or Pseudomonas risk factors, what is the standard empiric inpatient antibiotic regimen (ATS/IDSA 2019)?",
+          "opciones": [
+            "Oral amoxicillin alone for 5 days",
+            "Vancomycin plus meropenem as routine initial therapy",
+            "Intravenous beta-lactam (e.g., ceftriaxone) plus a macrolide (e.g., azithromycin), or monotherapy with a respiratory fluoroquinolone",
+            "Metronidazole monotherapy"
+          ],
+          "correcta": 2,
+          "explicacion": "En neumonía adquirida en la comunidad hospitalizada (no grave o sin factores para SARM/Pseudomonas), la guía ATS/IDSA 2019 recomienda betalactámico (p. ej., ceftriaxona o ampicilina-sulbactam) más macrólido (azitromicina) o bien fluoroquinolona respiratoria (levofloxacino).",
+          "descarte_distractores": [
+            "La amoxicilina oral en monoterapia se reserva para pacientes ambulatorios sin comorbilidades ni criterios de gravedad.",
+            "Vancomicina más carbapenémico solo se indica ante factores específicos de SARM o Pseudomonas aeruginosa.",
+            "El metronidazol no cubre Streptococcus pneumoniae ni patógenos atípicos."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_ingles_c006",
+      "troncal": "cx",
+      "subtema": "Trauma · Acute compartment syndrome",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "BOAST: Diagnosis and Management of Compartment Syndrome of the Limbs (2025) · AAOS Management of Acute Compartment Syndrome (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/tyo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 29-year-old man underwent closed reduction and circumferential below-knee cast placement 4 hours ago for a tibial shaft fracture. He now reports severe, escalating leg pain refractory to intravenous morphine. Passive dorsiflexion of the great toe reproduces excruciating pain. Dorsalis pedis pulse is still palpable, and capillary refill is 2 seconds.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c006_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "What is the most likely diagnosis despite the presence of a palpable distal pulse?",
+          "opciones": [
+            "Normal post-reduction inflammatory pain",
+            "Deep vein thrombosis of the calf",
+            "Peroneal nerve neurapraxia alone",
+            "Acute compartment syndrome of the leg"
+          ],
+          "correcta": 3,
+          "explicacion": "El dolor desproporcionado refractario a analgesia y el dolor al estiramiento pasivo son los signos clínicos más tempranos y sensibles del síndrome compartimental agudo. La ausencia de pulso («pulselessness») es un signo tardío e irreversible: un pulso palpable nunca descarta el diagnóstico.",
+          "descarte_distractores": [
+            "El dolor progresivo que no cede con opioides y aumenta con estiramiento pasivo no es dolor posoperatorio normal.",
+            "La trombosis venosa no produce dolor intenso al estiramiento pasivo ni tensión aguda posreducción con yeso.",
+            "El síndrome compartimental es una urgencia que compromete músculo y nervio de forma global, no una neuropraxia aislada."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_ingles_c006_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "What is the immediate management of choice?",
+          "opciones": [
+            "Elevate the leg high above the head and observe for 4 hours",
+            "Increase opioid dosing and bivalve the plaster only without cutting the padding",
+            "Order urgent magnetic resonance imaging of the leg before removing the cast",
+            "Split and release all circumferential cast and dressing layers down to the skin, maintain limb at heart level, and perform urgent surgical fasciotomy"
+          ],
+          "correcta": 3,
+          "explicacion": "Ante sospecha clínica se deben abrir y retirar por completo yeso, vendas y algodón hasta la piel de inmediato, mantener la extremidad a la altura del corazón (decisión clínica de Resident Assist, fila 23; evita reducir la presión de perfusión) y realizar fasciotomía descompresiva urgente sin retrasar por estudios de imagen.",
+          "descarte_distractores": [
+            "Elevar excesivamente la extremidad disminuye la presión arterial local y agrava la isquemia compartimental; además esperar 4 horas causa necrosis irreversible.",
+            "Cortar solo el yeso dejando el vendaje algodonoso intacto mantiene la constricción circunferencial; se debe liberar hasta la piel.",
+            "La resonancia magnética retrasa la descompresión quirúrgica y está contraindicada ante un diagnóstico clínico urgente."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
     }
   ]
 }

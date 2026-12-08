@@ -387,6 +387,225 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_pedi_c006",
+      "troncal": "pedi",
+      "subtema": "Neumología · Bronquiolitis aguda en lactante",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAP Clinical Practice Guideline: Diagnosis, Management, and Prevention of Bronchiolitis (2014) · GPC IMSS bronquiolitis en niños (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Lactante masculino de 4 meses, sin antecedentes perinatales de relevancia, con esquema de vacunación vigente. Inicia hace 3 días con rinorrea hialina y febrícula de 37.8 °C; hoy presenta tos, taquipnea y rechazo parcial a las tomas. FC 138 lpm, FR 54 rpm, SpO2 94 % al aire ambiente, tiraje intercostal leve, sibilancias espiratorias y estertores finos bilaterales.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c006_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico clínico más probable?",
+          "opciones": [
+            "Crisis asmática persistente grave",
+            "Laringotraqueobronquitis (crup viral)",
+            "Bronquiolitis aguda",
+            "Neumonía bacteriana lobar"
+          ],
+          "correcta": 2,
+          "explicacion": "El primer episodio agudo de infección respiratoria baja en menores de 2 años, precedido de pródromo viral superior seguido de taquipnea, sibilancias y estertores finos, corresponde clínicamente a bronquiolitis aguda (virus sincicial respiratorio como agente más común).",
+          "descarte_distractores": [
+            "En un lactante de 4 meses con primer episodio sibilante febril no se establece diagnóstico de asma.",
+            "El crup se manifiesta con estridor inspiratorio y tos traqueal (perruna) por obstrucción de vía aérea superior.",
+            "La fiebre discreta con sibilancias difusas y estertores bilaterales orienta a bronquiolitis viral, no a consolidación lobar."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c006_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la base del tratamiento según la evidencia vigente (AAP 2014)?",
+          "opciones": [
+            "Medidas de soporte: aspiración suave de secreciones nasales, asegurar hidratación y vigilar signos de alarma (oxígeno solo si SpO2 < 90 %)",
+            "Salbutamol nebulizado de rutina y dexametasona oral por 5 días",
+            "Amoxicilina empírica por 7 días para prevenir sobreinfección",
+            "Adrenalina nebulizada en horario fijo cada 4 horas en domicilio"
+          ],
+          "correcta": 0,
+          "explicacion": "La guía AAP 2014 establece que la piedra angular es el manejo de soporte (higiene nasal suave, hidratación y oxígeno suplementario si la saturación cae por debajo de 90 %); no se recomiendan broncodilatadores, corticoides sistémicos ni antibióticos de rutina.",
+          "descarte_distractores": [
+            "Ni el salbutamol ni los corticoides sistémicos reducen la estancia hospitalaria o mejoran desenlaces en bronquiolitis típica.",
+            "La bronquiolitis es viral; los antibióticos profilácticos aumentan efectos adversos sin beneficio clínico.",
+            "La adrenalina nebulizada no debe administrarse de rutina ni en horario ambulatorio en bronquiolitis."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c006_r3",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Respecto a los estudios auxiliares en este lactante con cuadro clínico típico y SpO2 de 94 %, ¿cuál es la conducta adecuada?",
+          "opciones": [
+            "Solicitar radiografía de tórax, biometría hemática y proteína C reactiva a todo lactante",
+            "Realizar gasometría arterial de ingreso",
+            "Tomar panel viral múltiple como requisito para decidir manejo",
+            "El diagnóstico es clínico y no se requieren radiografía de tórax ni laboratorios de rutina"
+          ],
+          "correcta": 3,
+          "explicacion": "Según AAP 2014, el diagnóstico y la gravedad de la bronquiolitis se evalúan mediante historia clínica y exploración física; no se solicitan radiografías ni estudios de laboratorio de rutina salvo duda diagnóstica o evolución grave/atípica.",
+          "descarte_distractores": [
+            "La radiografía rutinaria con frecuencia muestra atelectasias subsegmentarias que inducen uso innecesario de antibióticos.",
+            "La gasometría arterial es dolorosa y se reserva para dificultad respiratoria grave o sospecha de falla ventilatoria.",
+            "Las pruebas virales de rutina no cambian la conducta terapéutica de soporte en el paciente típico."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c007",
+      "troncal": "pedi",
+      "subtema": "Nefrología · Infección de vías urinarias en menor de 3 meses",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAP Clinical Practice Guideline: Urinary Tract Infection (2011, reafirmada 2016) · GPC IMSS infección de vías urinarias en pediatría (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Lactante femenino de 6 semanas de vida, nacida de término sin complicaciones. Acude a urgencias por fiebre de 38.6 °C de 24 horas de evolución, irritabilidad y rechazo parcial al seno materno, sin foco respiratorio ni exantema. Peso 4.2 kg, FC 160 lpm, llenado capilar de 2 segundos. Examen general de orina preliminar sugestivo de infección urinaria (esterasa leucocitaria positiva y nitritos positivos).",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c007_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Cómo debe obtenerse la muestra de orina para el urocultivo confirmatorio antes de iniciar antibióticos?",
+          "opciones": [
+            "Mediante bolsa recolectora adhesiva estéril por ser menos invasiva",
+            "Por cateterismo vesical estéril o punción suprapúbica",
+            "Esperar emisión espontánea en pañal para enviarla a cultivo",
+            "Iniciar antibiótico y tomar el urocultivo 48 horas después"
+          ],
+          "correcta": 1,
+          "explicacion": "Para diagnosticar con certeza infección urinaria en el lactante febril que no controla esfínteres, la muestra para urocultivo debe obtenerse por cateterismo vesical o punción suprapúbica antes de iniciar el antibiótico (AAP 2011/2016); en menores de 3 meses se toman además hemocultivo y reactantes.",
+          "descarte_distractores": [
+            "La bolsa recolectora tiene altísima tasa de contaminación y falsos positivos; solo sirve si el examen general es negativo.",
+            "Exprimir o recolectar orina del pañal contamina la muestra con flora perineal.",
+            "Iniciar antibiótico antes del cultivo esteriliza la orina e impide identificar el microorganismo y su sensibilidad."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c007_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Con sospecha fundada de infección de vías urinarias febril a las 6 semanas de edad, ¿cuál es la conducta terapéutica obligada?",
+          "opciones": [
+            "Alta a domicilio con amoxicilina-clavulanato vía oral",
+            "Alta con cefixima vía oral y cita en consulta externa en 72 horas",
+            "Observación sin antibióticos hasta contar con el resultado del cultivo",
+            "Hospitalización e inicio de antibioticoterapia parenteral empírica (prohibido manejo ambulatorio oral en < 3 meses)"
+          ],
+          "correcta": 3,
+          "explicacion": "Todo lactante menor de 3 meses con infección urinaria febril requiere hospitalización y antibiótico intravenoso empírico por riesgo elevado de bacteriemia, urosepsis y lesión renal (criterio bloqueado para receta oral en Pedi Assist, fila 67; AAP 2011/2016).",
+          "descarte_distractores": [
+            "La vía oral ambulatoria está contraindicada en menores de 3 meses por absorción impredecible y riesgo de sepsis.",
+            "Citar en 72 horas con manejo oral expone al lactante a sepsis grave o choque séptico.",
+            "Retrasar el antibiótico en un menor de 3 meses febril con sospecha urinaria aumenta riesgo de daño renal y sepsis."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c007_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Tras confirmar urocultivo positivo y lograr mejoría clínica inicial, ¿qué estudio de imagen está indicado en todo lactante tras su primera infección urinaria febril?",
+          "opciones": [
+            "Tomografía abdominopélvica contrastada de rutina",
+            "Pielografía intravenosa inmediata",
+            "Ultrasonido renal y de vías urinarias (reservando cistouretrografía miccional para ultrasonido alterado, cuadro atípico o recurrencia)",
+            "Ningún estudio de imagen en el primer episodio"
+          ],
+          "correcta": 2,
+          "explicacion": "La guía AAP (2011/2016) indica ultrasonido renal y vesical tras la primera IVU febril para detectar anomalías obstructivas o hidronefrosis; la cistouretrografía miccional se indica si el ultrasonido muestra alteraciones, ante cuadros atípicos o infecciones recurrentes.",
+          "descarte_distractores": [
+            "La tomografía expone a radiación innecesaria y no es el estudio inicial de escrutinio anatómico.",
+            "La pielografía intravenosa ha sido reemplazada por el ultrasonido y estudios de medicina nuclear cuando se requieren.",
+            "En lactantes febriles con IVU confirmada sí se requiere valoración anatómica inicial mediante ultrasonido."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c008",
+      "troncal": "pedi",
+      "subtema": "Urgencias pediátricas · Anafilaxia en pediatría",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WAO Anaphylaxis Guidance (2020) · GPC IMSS diagnóstico y tratamiento de la anafilaxia (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Niño de 5 años, peso 18 kg, sin antecedentes cardiovasculares. Diez minutos después de ingerir crema de cacahuate presenta urticaria generalizada, angioedema labial, disfonía, estridor inspiratorio y taquipnea. TA 82/50 mmHg, FC 146 lpm, FR 34 rpm, SpO2 91 % al aire ambiente.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c008_r1",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la primera intervención farmacológica y la dosis correcta para este paciente de 18 kg?",
+          "opciones": [
+            "Adrenalina intramuscular (1 mg/mL, 1:1,000) a 0.01 mg/kg = 0.18 mg (0.18 mL) en cara anterolateral del muslo",
+            "Hidrocortisona intravenosa seguida de difenhidramina oral antes de considerar adrenalina",
+            "Adrenalina intravenosa en bolo rápido de 1 mg de inicio",
+            "Salbutamol inhalado como monoterapia inicial"
+          ],
+          "correcta": 0,
+          "explicacion": "La adrenalina intramuscular en la cara anterolateral del muslo (músculo vasto lateral) es el tratamiento de primera línea e insustituible en anafilaxia: 0.01 mg/kg de solución 1:1,000 (18 kg → 0.18 mg = 0.18 mL) de inmediato (WAO 2020).",
+          "descarte_distractores": [
+            "Retrasar la adrenalina por aplicar primero corticoides o antihistamínicos aumenta la mortalidad en anafilaxia.",
+            "La adrenalina en bolo intravenoso directo de 1 mg conlleva riesgo mortal de arritmias e hipertensión grave.",
+            "Los broncodilatadores inhalados no revierten el edema laríngeo ni el choque distributivo de la anafilaxia."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c008_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuáles son los topes máximos por dosis de adrenalina intramuscular en anafilaxia según la edad (WAO 2020)?",
+          "opciones": [
+            "Tope único de 0.15 mg en cualquier niño menor de 18 años",
+            "Tope de 1 mg por dosis en todas las edades",
+            "Tope de 0.3 mg por dosis en menores de 12 años y 0.5 mg por dosis en ≥ 12 años y adultos (repetible cada 5–15 min)",
+            "No existe tope por dosis cuando se administra por vía intramuscular"
+          ],
+          "correcta": 2,
+          "explicacion": "Conforme a la guía WAO 2020 (homologada en Urgencias, Dermatología y Pediatría de Resident Assist, fila 14), la dosis es 0.01 mg/kg IM con tope máximo de 0.3 mg por dosis en menores de 12 años y de 0.5 mg por dosis en ≥ 12 años y adultos; puede repetirse cada 5–15 min.",
+          "descarte_distractores": [
+            "Los autoinyectores de 0.15 mg son presentaciones fijas para niños pequeños, pero el tope clínico < 12 años es 0.3 mg.",
+            "La dosis de 1 mg corresponde al paro cardiorrespiratorio intravenoso, no a la anafilaxia intramuscular.",
+            "Sí existen topes estrictos por dosis (0.3 mg en < 12 años y 0.5 mg en ≥ 12 años) para evitar toxicidad."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c008_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Tras 10 minutos, el estridor desapareció y la TA mejoró después de la adrenalina y oxígeno. ¿Cuál es el papel de los antihistamínicos y corticoides, y qué vigilancia se requiere?",
+          "opciones": [
+            "Dar alta inmediata tras aplicar difenhidramina porque la anafilaxia ya se resolvió",
+            "Antihistamínicos y corticoides son adyuvantes de segunda línea (alivian piel, no vía aérea ni choque); mantener observación por riesgo de reacción bifásica",
+            "Sustituir la segunda dosis de adrenalina por metilprednisolona si reaparece hipotensión",
+            "Dejar al niño en posición erguida forzada aunque presente hipotensión"
+          ],
+          "correcta": 1,
+          "explicacion": "Los antihistamínicos H1 mejoran prurito y urticaria, pero nunca tratan edema laríngeo ni hipotensión; los corticoides tampoco actúan en agudo. Tras revertir el cuadro es obligado observar al paciente (varias horas según gravedad y acceso a atención) por riesgo de respuesta bifásica (WAO 2020).",
+          "descarte_distractores": [
+            "El alta inmediata omite el riesgo de reacción bifásica potencialmente mortal horas después del evento inicial.",
+            "Si recurre compromiso respiratorio o hipotensión se repite adrenalina IM, nunca se sustituye por corticoides.",
+            "En anafilaxia con inestabilidad se coloca en decúbito supino con piernas elevadas (no sentar o parar bruscamente)."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }

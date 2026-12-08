@@ -408,6 +408,152 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_cx_c006",
+      "troncal": "cx",
+      "subtema": "Trauma · Choque hemorrágico y clasificación ATLS",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ATLS 10.ª ed. (2018) · Mutschler et al. Crit Care 2013 (índice de choque) · CRASH-2 (ácido tranexámico) · GPC IMSS choque hipovolémico (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Hombre de 34 años que sufre accidente automovilístico hace 45 minutos con fractura pélvica inestable y hemoperitoneo moderado en ultrasonido FAST. En sala de choque está ansioso y confuso; TA 85/52 mmHg, FC 128 lpm, FR 32 rpm, diuresis mínima en sonda vesical (índice de choque FC/PAS = 1.51).",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c006_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Con base en la tabla de signos vitales de ATLS y el criterio clínico aprobado (fila 1), ¿cómo se clasifica el estado de choque?",
+          "opciones": [
+            "Choque clase I compensado por tener PAS > 80 mmHg",
+            "Choque clase IV automáticamente solo por el índice de choque ≥ 1.4",
+            "Choque hemorrágico clase III según signos vitales (FC 121–140, PAS disminuida, FR 30–35, confusión), con aviso de transfusión masiva por índice de choque ≥ 1.4",
+            "Choque neurogénico por el accidente automovilístico"
+          ],
+          "correcta": 2,
+          "explicacion": "La tabla de signos vitales ATLS define la clase (FC 128, PAS 85, FR 32, confusión = clase III). Conforme a Mutschler (Crit Care 2013) y la decisión en Cx Assist (fila 1), un índice de choque ≥ 1.4 emite aviso de necesidad de transfusión masiva, sin reclasificar automáticamente a clase IV.",
+          "descarte_distractores": [
+            "La clase I cursa con FC < 100 lpm, presión arterial normal y estado mental sin confusión.",
+            "El índice de choque ≥ 1.4 predice requerimiento de transfusión masiva, pero la clase ATLS se rige por la tabla de signos.",
+            "El choque neurogénico cursa clásicamente con hipotensión y bradicardia por pérdida del tono simpático, no con taquicardia de 128 lpm."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_cx_c006_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Además de asegurar vía aérea y control temprano de la hemorragia (faja pélvica y cirugía/angioembolización), ¿qué estrategia de reanimación hídrica y transfusional corresponde?",
+          "opciones": [
+            "Administrar 4 litros de solución salina 0.9 % antes de pedir sangre",
+            "Esperar biometría hemática de control antes de transfundir eritrocitos",
+            "Limitarse a cristaloides hipotónicos y vasopresores como primera línea",
+            "Reanimación balanceada activando protocolo de transfusión masiva (relación equilibrada de concentrado eritrocitario, plasma y plaquetas) evitando exceso de cristaloides"
+          ],
+          "correcta": 3,
+          "explicacion": "En choque hemorrágico clase III–IV con índice de choque ≥ 1.4 y hemorragia no controlada (FAST positivo y fractura pélvica), el ATLS 10.ª ed. indica restringir cristaloides isotónicos iniciales (≤ 1 L) y activar transfusión masiva balanceada junto con control quirúrgico/angiográfico urgente.",
+          "descarte_distractores": [
+            "Grandes volúmenes de solución salina diluyen factores de coagulación, inducen acidosis hiperclorémica e hipotermia.",
+            "En hemorragia aguda la hemoglobina inicial no refleja la pérdida real; esperar laboratorio retrasa hemoderivados vitales.",
+            "Los vasopresores sin reposición de volumen ni control del sangrado agravan la hipoperfusión tisular."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_cx_c006_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "El paciente lleva 45 minutos desde el traumatismo. ¿Qué antifibrinolítico y esquema están indicados?",
+          "opciones": [
+            "Vitamina K intramuscular",
+            "Ácido tranexámico 1 g IV en 10 minutos (dentro de las primeras 3 horas del trauma), seguido de 1 g IV en infusión de 8 horas",
+            "Protamina intravenosa",
+            "Ácido tranexámico indicado solo si han transcurrido más de 6 horas"
+          ],
+          "correcta": 1,
+          "explicacion": "Según el estudio CRASH-2 y ATLS 10.ª ed., el ácido tranexámico (1 g IV en 10 min seguido de 1 g en 8 h) reduce mortalidad por hemorragia en trauma cuando se inicia en las primeras 3 horas (máximo beneficio en la primera hora; después de 3 h puede aumentar riesgo).",
+          "descarte_distractores": [
+            "La vitamina K revierte antagonistas de vitamina K en horas, sin efecto sobre hiperfibrinólisis traumática aguda.",
+            "La protamina neutraliza heparina no fraccionada, no la coagulopatía aguda del trauma.",
+            "Iniciar ácido tranexámico después de 3 horas en trauma hemorrágico se asocia con mayor mortalidad por sangrado (CRASH-2)."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_cx_c007",
+      "troncal": "cx",
+      "subtema": "Abdomen agudo · Obstrucción intestinal mecánica por adherencias",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Bologna Guidelines for diagnosis and management of adhesive small bowel obstruction (2017) · GPC IMSS oclusión intestinal (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Mujer de 56 años con antecedente de apendicectomía abierta hace 8 años. Acude por dolor abdominal cólico difuso de 18 horas de evolución, vómito biliar en cuatro ocasiones e incapacidad para canalizar gases ni evacuar. Afebril, TA 118/76 mmHg, FC 90 lpm, abdomen distendido, ruidos peristálticos aumentados con timbre metálico, dolor difuso sin rebote ni rigidez muscular.",
+      "reactivos": [
+        {
+          "id": "enarm_cx_c007_r1",
+          "enfoque": "tratamiento",
+          "pregunta": "En esta paciente estable, con antecedente quirúrgico abdominal y sin signos de irritación peritoneal ni estrangulación, ¿cuál es el manejo inicial adecuado?",
+          "opciones": [
+            "Laparotomía exploradora inmediata en la primera hora sin manejo médico previo",
+            "Manejo conservador inicial: ayuno, descompresión con sonda nasogástrica, hidratación intravenosa y corrección de electrolitos con reevaluación estrecha",
+            "Laxante estimulante oral y alta a domicilio",
+            "Colocación de prótesis endoscópica colónica"
+          ],
+          "correcta": 1,
+          "explicacion": "La causa más frecuente de obstrucción de intestino delgado en pacientes operados son las bridas o adherencias. Sin datos de peritonitis, estrangulación ni isquemia, el 65–80 % resuelve con tratamiento conservador inicial (WSES Bologna 2017).",
+          "descarte_distractores": [
+            "La cirugía inmediata de entrada se reserva para datos de estrangulación, peritonitis, hernia incarcerada o asa cerrada.",
+            "Los laxantes están contraindicados en obstrucción mecánica porque aumentan peristalsis, vómito y riesgo de perforación.",
+            "El cuadro clínico y antecedente orientan a intestino delgado por adherencias, no a neoplasia obstructiva de colon izquierdo."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_cx_c007_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Además de radiografías abdominales iniciales (niveles hidroaéreos), ¿qué estudio tiene mayor sensibilidad para definir el sitio de transición y descartar isquemia o asa cerrada?",
+          "opciones": [
+            "Colonoscopia diagnóstica de urgencia",
+            "Ultrasonido abdominal exclusivamente para valorar vesícula biliar",
+            "Endoscopia digestiva alta",
+            "Tomografía computarizada de abdomen y pelvis con contraste intravenoso"
+          ],
+          "correcta": 3,
+          "explicacion": "La tomografía computarizada con contraste intravenoso identifica con alta sensibilidad el punto de transición, descartando hernia interna, asa cerrada, neumatosis intestinal o falta de reforzamiento mural por estrangulación (WSES Bologna 2017).",
+          "descarte_distractores": [
+            "La colonoscopia no evalúa obstrucción de intestino delgado ni descarta isquemia mesentérica segmentaria.",
+            "El ultrasonido limitado por gas intestinal tiene baja sensibilidad para caracterizar el punto de transición e isquemia profunda.",
+            "La endoscopia alta no alcanza el yeyuno-íleon y aumenta riesgo de broncoaspiración en obstrucción."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_cx_c007_r3",
+          "enfoque": "complicacion",
+          "pregunta": "A las 12 horas presenta fiebre de 38.4 °C, taquicardia de 116 lpm, dolor abdominal continuo, signo de rebote positivo y lactato sérico de 3.6 mmol/L. ¿Cuál es la conducta inmediata?",
+          "opciones": [
+            "Intervención quirúrgica de urgencia (sospecha de estrangulación o isquemia intestinal)",
+            "Continuar manejo conservador hasta completar 72 horas obligatorias",
+            "Administrar contraste hidrosoluble oral y reevaluar en 24 horas",
+            "Agregar antiespasmódico y analgésico opioide para controlar el dolor"
+          ],
+          "correcta": 0,
+          "explicacion": "La aparición de dolor continuo (no cólico), fiebre, taquicardia, irritación peritoneal, leucocitosis o acidosis láctica indica sospecha de estrangulación o necrosis intestinal, lo que obliga a cirugía inmediata sin prolongar la espera (WSES Bologna 2017).",
+          "descarte_distractores": [
+            "Prolongar la observación conservadora ante signos de estrangulación conduce a necrosis, perforación y choque séptico.",
+            "El contraste hidrosoluble diagnóstico-terapéutico solo se usa en pacientes estables sin datos de isquemia o peritonitis.",
+            "Enmascarar el dolor peritoneal con analgésicos o antiespasmódicos sin resolver la isquemia es peligroso."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
     }
   ]
 }

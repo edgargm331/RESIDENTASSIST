@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.6</span></h1>
+        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.7</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el ENARM">—</button>
@@ -505,9 +505,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (67 pruebas)</h4>
+              <h4>Autodiagnóstico (68 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la calificación y la curva de fatiga, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (67)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (68)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -515,7 +515,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.6</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.7</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original alineado a Guías de Práctica Clínica (CENETEC) y Normas Oficiales Mexicanas vigentes, citadas en cada caso. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -529,7 +529,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.6 · Offline · Contenido en borrador</div>
+    <div class="app-foot">ENARM Assist v1.7 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -661,7 +661,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.6", cacheName: "enarm-v1.6", prefix: "ra_v1_enarm_", tests: 67, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.7", cacheName: "enarm-v1.7", prefix: "ra_v1_enarm_", tests: 68, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -1805,10 +1805,10 @@
           const bMal = clonar(b11); bMal.casos_seriados[0].reactivos[0].dificultad = "extrema";
           return SCH.VERSION === "1.1" && SCH.validarBanco(b11).length === 0 && SCH.validarBanco(bSin).length > 0 && SCH.validarBanco(bMal).length > 0;
         });
-        await t("65. Bancos v1.6: los 80 reactivos tienen dificultad y distribucionDificultad es balanceada", () => {
+        await t("65. Bancos v1.7: los 120 reactivos tienen dificultad calibrada 30/50/20 (36/60/24)", () => {
           if (!S.D || typeof SCH.distribucionDificultad !== "function") return false;
           const d = SCH.distribucionDificultad(S.D.bancos);
-          return d.total === 80 && d.sin_etiqueta === 0 && d.facil >= 20 && d.media >= 30 && d.dificil >= 12 && d.facil + d.media + d.dificil === 80;
+          return d.total === 120 && d.sin_etiqueta === 0 && d.facil === 36 && d.media === 60 && d.dificil === 24;
         });
         await t("66. Filtros y analítica v1.6: filtrarCasos por dificultad y calificar desglosa porDif", () => {
           if (!S.D) return false;
@@ -1819,7 +1819,17 @@
             cd.every((c) => c.reactivos.some((rx) => rx.dificultad === "dificil")) &&
             r.porDif && r.porDif.facil.ok === 1 && r.porDif.dificil.n === 1 && r.porDif.dificil.ok === 0;
         });
-        await t("67. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("67. Bancos v1.7: 38 casos en borrador sin sesgo de letra (30/30/30/30) y anclas clínicas", () => {
+          if (!S.D) return false;
+          const sg = SCH.sesgoCorrectas(S.D.bancos);
+          const todosBorrador = S.D.bancos.every((b) => b.estado === "borrador");
+          const hk = S.D.rx.enarm_mi_c008_r2, ana = S.D.rx.enarm_pedi_c008_r2, hpp = S.D.rx.enarm_gyo_c006_r1;
+          return S.D.casos.length === 38 && todosBorrador && sg.sesgo === false && sg.conteo.join("/") === "30/30/30/30" &&
+            !!hk && /30 mL IV en 10 minutos/.test(hk.r.opciones[hk.r.correcta]) &&
+            !!ana && /0\.3 mg/.test(ana.r.opciones[ana.r.correcta]) && /0\.5 mg/.test(ana.r.opciones[ana.r.correcta]) &&
+            !!hpp && /300 mL/.test(hpp.r.opciones[hpp.r.correcta]);
+        });
+        await t("68. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;
