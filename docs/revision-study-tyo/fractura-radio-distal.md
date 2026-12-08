@@ -1,24 +1,25 @@
 # 2. Fractura distal de radio
 
-**Año:** R1 · **Tiempo:** 22 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/fractura-radio-distal.json`
+**Año:** R1 · **Tiempo:** 22 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fractura-radio-distal.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- AAOS Clinical Practice Guideline: Management of Distal Radius Fractures (2020)
+- AAOS/ASSH Management of Distal Radius Fractures (2020)
+- BOAST Distal radial fractures (POR PRECISAR)
 
 ## Resumen
 
 La fractura distal de radio es de las fracturas más frecuentes del adulto. La decisión central es si el patrón es estable y aceptable tras la reducción, o si requiere fijación. Se valora con parámetros radiográficos, edad, demanda funcional y lesiones asociadas. La GPC mexicana de CENETEC sobre este tema no se pudo verificar: clave y año POR PRECISAR.
 
 ### Parámetros radiográficos
-- Valores normales aproximados: inclinación radial 22–23°, altura radial 11–12 mm, inclinación volar 11°. Varianza ulnar cercana a neutra.
+- Valores normales aproximados: inclinación radial 22–23°, altura radial 11–12 mm, inclinación volar 11°. Varianza cubital cercana a neutra.
 - Aceptable tras la reducción en menores de 65 años (AAOS/ASSH 2020): acortamiento radial menor de 3 mm, inclinación dorsal menor de 10° y escalón articular menor de 2 mm. En 65 años o más la guía indica que la cirugía no mejora el resultado a largo plazo frente al tratamiento conservador; se individualiza.
 - Comparar con la muñeca contralateral cuando sea posible.
 - Proyecciones: PA, lateral verdadera y oblicuas; TC si hay compromiso articular complejo.
 
 ### Inestabilidad (Lafontaine)
-- Criterios: angulación dorsal mayor de 20°, conminución dorsal, compromiso articular radiocarpiano, fractura ulnar asociada y edad mayor de 60 años.
+- Criterios: angulación dorsal mayor de 20°, conminución dorsal, compromiso articular radiocarpiano, fractura cubital asociada y edad mayor de 60 años.
 - Con tres o más criterios, el riesgo de pérdida de reducción es alto.
 - Vigilar con radiografías a los 7 y 14 días tras el tratamiento conservador.
 
@@ -40,7 +41,7 @@ La fractura distal de radio es de las fracturas más frecuentes del adulto. La d
 - Una mala alineación radiográfica en el mayor suele tolerarse mejor que en el joven activo, pero la decisión debe documentarse y discutirse con el paciente.
 
 ### Lesiones asociadas y complicaciones
-- Buscar lesión de la articulación radiocubital distal (DRUJ): fractura de la base de la estiloides ulnar o inestabilidad al examen.
+- Buscar lesión de la articulación radiocubital distal (DRUJ): fractura de la base de la estiloides cubital o inestabilidad al examen.
 - Descartar fractura de escafoides (sensibilidad en tabaquera) y lesión escafolunar.
 - Síndrome de túnel del carpo agudo: parestesias progresivas en territorio del mediano tras la fractura o la reducción; requiere descompresión urgente si no mejora.
 - Rotura del extensor largo del pulgar (EPL): puede aparecer semanas después, incluso en fracturas poco desplazadas; se trata con transferencia del extensor propio del índice.
@@ -59,7 +60,7 @@ La fractura distal de radio es de las fracturas más frecuentes del adulto. La d
 - **t2.** Altura radial normal → Aproximadamente 11–12 mm.
 - **t3.** Inclinación volar normal → Aproximadamente 11° en la proyección lateral.
 - **t4.** Límites aceptables tras reducir (AAOS 2020) → En menores de 65 años (AAOS/ASSH 2020): acortamiento radial menor de 3 mm, inclinación dorsal menor de 10°, escalón articular menor de 2 mm. En 65 años o más la cirugía no mejora el resultado a largo plazo frente al conservador; se individualiza.
-- **t5.** Criterios de inestabilidad de Lafontaine → Angulación dorsal mayor de 20°, conminución dorsal, compromiso articular radiocarpiano, fractura ulnar asociada y edad mayor de 60 años.
+- **t5.** Criterios de inestabilidad de Lafontaine → Angulación dorsal mayor de 20°, conminución dorsal, compromiso articular radiocarpiano, fractura cubital asociada y edad mayor de 60 años.
 - **t6.** ¿Qué implica cumplir tres o más criterios de Lafontaine? → Alto riesgo de pérdida de reducción con yeso; se considera fijación o vigilancia estrecha.
 - **t7.** Bloqueo de hematoma: dosis de lidocaína → Lidocaína al 1%, 10 mL (100 mg). Máximo 4.5 mg/kg sin epinefrina y no más de 300 mg; reducir en hepatopatía o bajo peso.
 - **t8.** Tiempo de inmovilización conservadora → 4–6 semanas, con movilización de dedos, codo y hombro desde el primer día.
@@ -70,7 +71,7 @@ La fractura distal de radio es de las fracturas más frecuentes del adulto. La d
 - **t13.** Señal de alarma neurológica tras reducir → Parestesias progresivas en territorio del nervio mediano: síndrome de túnel del carpo agudo, descompresión urgente si no mejora.
 - **t14.** Rotura del extensor largo del pulgar: manejo → Transferencia del extensor propio del índice; puede aparecer semanas después de una fractura poco desplazada.
 - **t15.** Diagnóstico del SDRC → Criterios de Budapest. Vitamina C como prevención: indicación y dosis POR PRECISAR según la guía.
-- **t16.** Lesiones asociadas a buscar siempre → DRUJ (estiloides ulnar), fractura de escafoides, lesión escafolunar y compresión aguda del mediano.
+- **t16.** Lesiones asociadas a buscar siempre → DRUJ (estiloides cubital), fractura de escafoides, lesión escafolunar y compresión aguda del mediano.
 
 ## Preguntas (10)
 
@@ -159,18 +160,18 @@ Hombre de 66 años, fractura distal de radio tratada con yeso por 6 semanas. A l
   - _Causa dolor en tabaquera, no pérdida aislada de la extensión del pulgar._
 
 ### p7
-Mujer de 63 años, fractura distal de radio con fractura de la base de la estiloides ulnar. Tras fijar el radio, la articulación radiocubital distal se luxa al rotar el antebrazo.
+Mujer de 63 años, fractura distal de radio con fractura de la base de la estiloides cubital. Tras fijar el radio, la articulación radiocubital distal se luxa al rotar el antebrazo.
 
 **¿Qué implica este hallazgo?**
 
 - **A)** Que no se requiere ninguna acción adicional
   - _La inestabilidad de DRUJ requiere manejo._
 - ✅ **B)** Inestabilidad de la articulación radiocubital distal que debe estabilizarse o inmovilizarse
-  - _La fractura de la base de la estiloides ulnar y la luxación al rotar sugieren lesión del complejo fibrocartilaginoso; se estabiliza._
+  - _La fractura de la base de la estiloides cubital y la luxación al rotar sugieren lesión del complejo fibrocartilaginoso; se estabiliza._
 - **C)** Que se debe retirar la placa del radio
   - _El problema no es la placa del radio._
-- **D)** Que el paciente tiene una artritis reumatoide
-  - _No hay datos para inferirlo._
+- **D)** Que hay una lesión del ligamento escafolunar que explica la inestabilidad
+  - _La lesión escafolunar es una lesión asociada que se busca por separado; no explica la luxación de la articulación radiocubital distal al rotar el antebrazo._
 
 ### p8
 Hombre de 28 años con caída en bicicleta. Dolor radial en la muñeca y fractura distal de radio tipo Colles. Además, tiene sensibilidad marcada en la tabaquera anatómica.

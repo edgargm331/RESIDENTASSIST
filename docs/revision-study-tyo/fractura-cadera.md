@@ -1,6 +1,6 @@
 # 1. Fractura de cadera del adulto mayor
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/fractura-cadera.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fractura-cadera.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,7 @@
 - AAOS Clinical Practice Guideline: Management of Hip Fractures in Older Adults (2021)
 - NICE CG124 Hip fracture: management (última actualización 2023) (2023)
 - CHEST Antithrombotic Therapy and Prevention of Thrombosis, 9th ed. (prevención de TEV en cirugía ortopédica) (2012)
-- ASRA Regional Anesthesia in the Patient Receiving Antithrombotic or Thrombolytic Therapy (4.ª ed.) (2018)
+- ASRA Regional Anesthesia in the Patient Receiving Antithrombotic or Thrombolytic Therapy, 5.ª ed. (2025)
 
 ## Resumen
 
@@ -37,12 +37,12 @@ La fractura de cadera del adulto mayor es una urgencia ortopédica y geriátrica
 ### Anestesia y analgesia
 - Bloqueo de la fascia ilíaca o de nervios regionales desde urgencias, antes de mover al paciente a rayos X o quirófano (AAOS 2021 recomienda analgesia regional).
 - Ejemplo de bloqueo: bupivacaína al 0.25% sin epinefrina, 30 mL (75 mg). Dosis máxima de bupivacaína 2 mg/kg; reducir en frágiles, bajo peso o hepatopatía. Dosis única, sin ajuste renal relevante.
-- Paracetamol 1 g cada 6–8 h; máximo 3 g al día en fragilidad o peso menor de 50 kg. Evitar AINE si hay enfermedad renal o riesgo de sangrado. Opioides a dosis bajas y por poco tiempo.
+- Paracetamol: adulto de 50 kg o más, 1 g cada 6–8 h, máximo 4 g al día; menos de 50 kg, 15 mg/kg por toma con tope diario POR PRECISAR. Evitar AINE si hay enfermedad renal o riesgo de sangrado. Opioides a dosis bajas y por poco tiempo.
 - Anestesia neuroaxial o general: ambas son aceptables; decide el anestesiólogo según el riesgo.
 
 ### Tromboprofilaxis, delirium y ortogeriatría
-- Heparina de bajo peso molecular: enoxaparina 40 mg SC cada 24 h, iniciada cuando el riesgo de sangrado lo permita (iniciar 12 h o más después de la cirugía (CHEST 2012); con anestesia neuroaxial, primera dosis al menos 12 h tras la punción y al menos 4 h tras retirar el catéter (ASRA 2018)). Con depuración de creatinina menor de 30 mL/min usar 30 mg cada 24 h (ficha de EE. UU.; otras fichas indican 20 mg, POR PRECISAR protocolo local). Máximo de la dosis profiláctica: 40 mg al día.
-- Duración mínima de 10–14 días, y extender hasta 35 días (CHEST 2012). Sumar medidas mecánicas.
+- Heparina de bajo peso molecular: enoxaparina 40 mg SC cada 24 h, iniciada cuando el riesgo de sangrado lo permita (iniciar 12 h o más después de la cirugía (CHEST 2012); con anestesia neuroaxial, primera dosis al menos 12 h tras la punción y al menos 4 h tras retirar el catéter (ASRA 2025)). Con TFG o depuración de creatinina menor de 30 mL/min usar 20 mg SC cada 24 h según su ficha técnica (la etiqueta de EE. UU. indica 30 mg); alternativa: heparina no fraccionada 5,000 UI SC cada 8–12 h. Máximo de la dosis profiláctica: 40 mg al día.
+- Duración de 28–35 días. Sumar medidas mecánicas.
 - Delirium: prevención multicomponente (orientación, sueño, hidratación, anteojos y auxiliares auditivos, evitar sondas), detectar con CAM o 4AT. Evitar benzodiacepinas, anticolinérgicos y meperidina. Antipsicótico solo si hay agitación que ponga en riesgo; dosis POR PRECISAR.
 - Atención ortogeriátrica compartida desde el ingreso: reduce complicaciones y mortalidad (AAOS 2021, NICE).
 - Carga completa según tolerancia desde el primer día posoperatorio y rehabilitación temprana.
@@ -50,7 +50,7 @@ La fractura de cadera del adulto mayor es una urgencia ortopédica y geriátrica
 ### Prevención secundaria de osteoporosis
 - Una fractura de cadera por fragilidad ya establece osteoporosis clínica. Se debe tratar, no solo observar.
 - Medir 25-OH vitamina D y calcio; corregir deficiencia y asegurar ingesta de calcio y proteínas.
-- Opciones de antiosteoporótico: ácido zoledrónico 5 mg IV una vez al año (contraindicado con depuración de creatinina menor de 35 mL/min o hipocalcemia no corregida), alendronato oral semanal, o denosumab. Elegir según función renal y adherencia.
+- Opciones de antiosteoporótico: ácido zoledrónico 5 mg IV una vez al año (contraindicado con depuración de creatinina menor de 35 mL/min o hipocalcemia no corregida), alendronato oral semanal, o denosumab. Elegir según función renal y adherencia. Aplicar el zoledronato al menos 2 semanas después de la cirugía, con vitamina D repuesta (HORIZON-RFT).
 - Evaluar riesgo de caídas: visión, medicamentos, hogar, marcha.
 
 ### Perlas
@@ -72,10 +72,10 @@ La fractura de cadera del adulto mayor es una urgencia ortopédica y geriátrica
 - **t9.** Fractura trocantérica estable: opciones → Tornillo-placa deslizante (DHS) o clavo céfalo-medular.
 - **t10.** ¿Cuándo preferir clavo céfalo-medular sobre DHS? → En patrón inestable (A2, A3), oblicua inversa y subtrocantérica.
 - **t11.** Analgesia regional de elección en urgencias → Bloqueo de la fascia ilíaca. Ejemplo: bupivacaína 0.25% sin epinefrina, 30 mL; máximo 2 mg/kg; reducir en frágiles y bajo peso.
-- **t12.** Dosis máxima de paracetamol en el adulto mayor frágil → 1 g cada 6–8 h y no más de 3 g al día; con peso menor de 50 kg ajustar por peso.
-- **t13.** Tromboprofilaxis con enoxaparina → 40 mg SC cada 24 h (máximo profiláctico). Con depuración de creatinina menor de 30 mL/min: 30 mg cada 24 h según ficha de EE. UU. (POR PRECISAR protocolo local). Inicio: 12 h o más después de la cirugía (CHEST 2012); con anestesia neuroaxial, primera dosis al menos 12 h tras la punción y al menos 4 h tras retirar el catéter (ASRA 2018). Mínimo 10–14 días, hasta 35 (CHEST 2012).
+- **t12.** Dosis de paracetamol en fractura de cadera → Adulto de 50 kg o más: 1 g cada 6–8 h, máximo 4 g al día. Menos de 50 kg: 15 mg/kg por toma, con tope diario POR PRECISAR.
+- **t13.** Tromboprofilaxis con enoxaparina → 40 mg SC cada 24 h (máximo profiláctico). Con TFG o depuración de creatinina menor de 30 mL/min: 20 mg SC cada 24 h según su ficha técnica (la etiqueta de EE. UU. indica 30 mg); alternativa: heparina no fraccionada 5,000 UI SC cada 8–12 h. Inicio: 12 h o más después de la cirugía (CHEST 2012); con anestesia neuroaxial, primera dosis al menos 12 h tras la punción y al menos 4 h tras retirar el catéter (ASRA 2025). Duración de 28–35 días.
 - **t14.** Fármacos a evitar para prevenir delirium → Benzodiacepinas, anticolinérgicos y meperidina. Buscar y tratar dolor, retención urinaria, infección y estreñimiento.
-- **t15.** Ácido zoledrónico tras fractura de cadera → 5 mg IV una vez al año. Contraindicado con depuración de creatinina menor de 35 mL/min o hipocalcemia sin corregir. Primero medir y corregir vitamina D y calcio.
+- **t15.** Ácido zoledrónico tras fractura de cadera → 5 mg IV una vez al año. Contraindicado con depuración de creatinina menor de 35 mL/min o hipocalcemia sin corregir. Primero medir y corregir vitamina D y calcio; aplicarlo al menos 2 semanas después de la cirugía (HORIZON-RFT).
 
 ## Preguntas (10)
 
@@ -99,13 +99,13 @@ Hombre de 79 años con fractura pertrocantérica izquierda AO/OTA 31A1 (simple).
 **¿Cuál es la conducta correcta?**
 
 - **A)** Esperar 7 días y operar con efecto plaquetario nulo
-  - _El retraso aumenta complicaciones y mortalidad, y no está justificado para dosis bajas de aspirina._
+  - _El retraso aumenta complicaciones y mortalidad, y no está justificado para dosis bajas de ácido acetilsalicílico._
 - **B)** Esperar a tener un ecocardiograma de control aunque no haya cambios clínicos
   - _Un estudio sin indicación clínica nueva no justifica demorar; se opera si el paciente está estable._
 - **C)** Operar solo cuando haya cama de terapia intensiva libre, sin importar el tiempo
   - _El tiempo objetivo es menor de 48 h; se organiza el recurso, no se pospone indefinidamente._
-- ✅ **D)** Programar cirugía dentro de las primeras 48 h sin suspender la aspirina
-  - _AAOS 2021 recomienda cirugía en menos de 48 h. El uso de aspirina a dosis cardiovasculares no es motivo de retraso._
+- ✅ **D)** Programar cirugía dentro de las primeras 48 h sin suspender el ácido acetilsalicílico
+  - _AAOS 2021 recomienda cirugía en menos de 48 h. El uso de ácido acetilsalicílico a dosis cardiovasculares no es motivo de retraso._
 
 ### p3
 Mujer de 88 años, fractura de cadera derecha. En urgencias refiere dolor 9/10 y grita al moverla para tomar la radiografía. Su creatinina es normal y pesa 54 kg. No hay alergia conocida.
@@ -154,14 +154,14 @@ Hombre de 84 años, primer día posoperatorio de clavo céfalo-medular. Depuraci
 
 **¿Cuál es la indicación más apropiada con enoxaparina?**
 
-- ✅ **A)** 30 mg SC cada 24 h con ajuste renal (la ficha de EE. UU. indica esa dosis; confirmar con el protocolo local), por al menos 10–14 días y extendiendo hasta 35
-  - _Con depuración menor de 30 mL/min se reduce la dosis profiláctica. CHEST 2012 sugiere mínimo 10–14 días y extender hasta 35._
+- ✅ **A)** 20 mg SC cada 24 h con ajuste renal (según su ficha técnica; la etiqueta de EE. UU. indica 30 mg), por 28–35 días
+  - _Con TFG menor de 30 mL/min se reduce la dosis profiláctica a 20 mg SC cada 24 h según la ficha técnica (la etiqueta de EE. UU. usa 30 mg); la alternativa es heparina no fraccionada 5,000 UI SC cada 8–12 h. La tromboprofilaxis en cadera dura 28–35 días._
 - **B)** 40 mg SC cada 12 h como en pacientes obesos
-  - _Es una dosis mayor al máximo profiláctico habitual y es inadecuada con función renal reducida._
+  - _Supera el máximo profiláctico (40 mg al día) y es inadecuada con TFG menor de 30 mL/min, donde corresponden 20 mg cada 24 h._
 - **C)** Ninguna profilaxis porque tiene edad avanzada
   - _El riesgo de tromboembolia es alto en fractura de cadera; la edad avanzada no contraindica la profilaxis._
 - **D)** Enoxaparina 1 mg/kg cada 12 h (dosis terapéutica)
-  - _Dosis terapéutica sin indicación aumenta sangrado y es especialmente riesgosa con ERC._
+  - _Dosis terapéutica sin indicación aumenta sangrado y es especialmente riesgosa con TFG menor de 30 mL/min, donde la enoxaparina se acumula._
 
 ### p7
 Mujer de 86 años, segundo día posoperatorio de hemiartroplastia. Por la noche está desorientada, intenta quitarse el catéter y alterna somnolencia con agitación. Pide levantarse.
@@ -201,7 +201,7 @@ Mujer de 81 años en el segundo día de estancia por fractura Garden II con torn
 - ✅ **B)** Operar dentro de las primeras 48 h desde el ingreso, con optimización médica paralela
   - _AAOS 2021 recomienda cirugía en menos de 48 h; la optimización se hace en paralelo, no en serie._
 - **C)** Operar solo después de transfundir hasta hemoglobina de 13 g/dL
-  - _No hay que transfundir sin indicación; el umbral de transfusión es más bajo y se ajusta por síntomas (POR PRECISAR según protocolo local)._
+  - _No hay que transfundir sin indicación; AAOS 2021 recomienda transfundir con hemoglobina de 8 g/dL o menos si no hay síntomas, y antes si los hay._
 - **D)** Diferir hasta que camine sin dolor
   - _La movilización depende de la fijación; esperar a caminar sin dolor impide el tratamiento._
 

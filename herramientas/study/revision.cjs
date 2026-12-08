@@ -27,7 +27,7 @@ for (const u of temario.unidades) {
     const L = [];
     L.push("# " + n + ". " + t.titulo);
     L.push("");
-    L.push("**Año:** " + t.anio + " · **Tiempo:** " + (t.minutos || "—") + " min · **Estado:** " + (t.estado === "aprobado" ? "aprobado " + t.aprobado : "borrador") + " · **Archivo:** `apps/study/contenido/" + mod + "/" + slug + ".json`");
+    L.push("**Año:** " + t.anio + " · **Tiempo:** " + (t.minutos || "—") + " min · **Estado:** " + (t.estado === "aprobado" ? "aprobado " + t.aprobado : (t.estado === "en_revision" ? "en revisión" : "borrador")) + " · **Archivo:** `apps/study/contenido/" + mod + "/" + slug + ".json`");
     L.push("");
     L.push("[← Volver al índice](LEEME.md)");
     L.push("");
@@ -78,7 +78,7 @@ for (const u of temario.unidades) {
     L.push(""); L.push("[← Volver al índice](LEEME.md)"); L.push("");
     fs.writeFileSync(path.join(OUT, slug + ".md"), L.join("\n"));
     const cuenta = pend.filter((x) => x.slug === slug).length;
-    filas.push("| " + n + " | [" + t.titulo + "](" + slug + ".md) | " + t.anio + " | " + (t.estado === "aprobado" ? "Aprobado " + t.aprobado : "Borrador") + " | " + cuenta + " |");
+    filas.push("| " + n + " | [" + t.titulo + "](" + slug + ".md) | " + t.anio + " | " + (t.estado === "aprobado" ? "Aprobado " + t.aprobado : (t.estado === "en_revision" ? "En revisión" : "Borrador")) + " | " + cuenta + " |");
   }
 }
 
@@ -90,7 +90,7 @@ I.push("");
 I.push("## Cómo aprobar");
 I.push("1. Abra cada tema (tabla de abajo) y léalo de arriba abajo. Las respuestas correctas llevan ✅.");
 I.push("2. Responda en el chat, por ejemplo: «Apruebo fractura-cadera» o «Apruebo fractura-cadera con estos cambios: …».");
-I.push("3. Con su aprobación escrita, el tema pasa de «Borrador» a «Aprobado» con la fecha, y la app lo muestra así.");
+I.push("3. Con su aprobación escrita, el tema pasa de «Borrador» / «En revisión» a «Aprobado» con la fecha, y la app lo muestra así.");
 I.push("");
 I.push("## Temas");
 I.push("");

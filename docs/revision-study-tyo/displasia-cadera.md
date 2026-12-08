@@ -1,4 +1,4 @@
-# 9. Displasia del desarrollo de la cadera
+# 16. Displasia del desarrollo de la cadera
 
 **Año:** R3 · **Tiempo:** 28 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/displasia-cadera.json`
 

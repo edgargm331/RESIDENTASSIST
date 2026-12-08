@@ -1,4 +1,4 @@
-# 6. Lesión del ligamento cruzado anterior
+# 11. Lesión del ligamento cruzado anterior
 
 **Año:** R2 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/lesion-lca.json`
 

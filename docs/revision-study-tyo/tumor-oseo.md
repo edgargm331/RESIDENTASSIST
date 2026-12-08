@@ -1,4 +1,4 @@
-# 10. Abordaje del tumor óseo
+# 17. Abordaje del tumor óseo
 
 **Año:** R4 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/tumor-oseo.json`
 

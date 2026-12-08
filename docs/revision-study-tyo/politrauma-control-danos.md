@@ -1,12 +1,11 @@
 # 5. Paciente politraumatizado: control de daños ortopédico
 
-**Año:** R2 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/politrauma-control-danos.json`
+**Año:** R2 · **Tiempo:** 30 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/politrauma-control-danos.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- ATLS (Advanced Trauma Life Support), American College of Surgeons, 10.ª edición (2018)
-- ATLS Advanced Trauma Life Support, 11.ª ed., American College of Surgeons (2025)
+- ATLS (Advanced Trauma Life Support), American College of Surgeons, 11.ª ed. (xABCDE) (2025)
 - European guideline on management of major bleeding and coagulopathy following trauma, 6.ª edición (2023)
 - WSES guidelines: management of pelvic trauma (World Society of Emergency Surgery) (2017)
 
@@ -31,9 +30,9 @@ En el paciente politraumatizado la prioridad es detener la hemorragia y restaura
 - Vigila calcio iónico, fibrinógeno, temperatura y lactato.
 
 ### Estrategias de fijación
-- Early total care (ETC): fijación definitiva temprana (en 24 horas) de fémur y pelvis en pacientes estables.
-- Damage control orthopaedics (DCO): en pacientes inestables o en riesgo, fijación externa temporal, reanimación en UCI y conversión definitiva diferida (la llamada ventana, entre los días 5 y 10 aproximadamente; POR PRECISAR el momento exacto).
-- Early appropriate care (EAC): se opta por fijación definitiva dentro de las 36 horas si el paciente está bien reanimado (Vallier, J Orthop Trauma 2013). Umbrales: lactato < 4.0 mmol/L, pH ≥ 7.25 y exceso de base ≥ −5.5 mmol/L.
+- Atención total temprana (ETC): fijación definitiva temprana (en 24 horas) de fémur y pelvis en pacientes estables.
+- Control de daños ortopédico (DCO): en pacientes inestables o en riesgo, fijación externa temporal, reanimación en UCI y conversión definitiva diferida (la llamada ventana, entre los días 5 y 10 aproximadamente; POR PRECISAR el momento exacto).
+- Atención temprana apropiada (EAC): se opta por fijación definitiva dentro de las 36 horas si el paciente está bien reanimado (Vallier, J Orthop Trauma 2013). Umbrales: lactato < 4.0 mmol/L, pH ≥ 7.25 y exceso de base ≥ −5.5 mmol/L.
 - Prioriza el fémur: la fractura diafisaria de fémur sangra y compromete la ventilación si no se estabiliza.
 
 ### Complicaciones y «segundo golpe»
@@ -60,9 +59,9 @@ En el paciente politraumatizado la prioridad es detener la hemorragia y restaura
 - **t7.** ¿Qué es el REBOA? → Oclusión endovascular de la aorta con balón como puente en hemorragia no compresible; su uso depende de centros con experiencia (lugar exacto POR PRECISAR).
 - **t8.** Esquema del ácido tranexámico en trauma → 1 g IV en 10 minutos dentro de las primeras 3 horas, y luego 1 g en 8 horas (CRASH-2). Ajuste renal y pediátrico: POR PRECISAR.
 - **t9.** Hipotensión permisiva: objetivo → PAS de 80–90 mmHg hasta controlar la hemorragia, sin traumatismo craneoencefálico grave.
-- **t10.** Early total care (ETC) → Fijación definitiva temprana, en las primeras 24 horas, en pacientes bien reanimados.
-- **t11.** Damage control orthopaedics (DCO) → Fijación externa temporal y reanimación en UCI, con conversión definitiva diferida en un paciente inestable.
-- **t12.** Early appropriate care (EAC): umbrales orientadores → Lactato < 4.0 mmol/L, pH ≥ 7.25 y exceso de base ≥ −5.5 mmol/L permiten fijación definitiva dentro de las 36 horas (Vallier, J Orthop Trauma 2013).
+- **t10.** Atención total temprana (ETC) → Fijación definitiva temprana, en las primeras 24 horas, en pacientes bien reanimados.
+- **t11.** Control de daños ortopédico (DCO) → Fijación externa temporal y reanimación en UCI, con conversión definitiva diferida en un paciente inestable.
+- **t12.** Atención temprana apropiada (EAC): umbrales orientadores → Lactato < 4.0 mmol/L, pH ≥ 7.25 y exceso de base ≥ −5.5 mmol/L permiten fijación definitiva dentro de las 36 horas (Vallier, J Orthop Trauma 2013).
 - **t13.** ¿Qué es el «segundo golpe»? → Una cirugía mayor en un paciente con respuesta inflamatoria exagerada, que puede precipitar SDRA o falla orgánica.
 - **t14.** Síndrome de embolia grasa: cuadro clínico y manejo → 24–72 horas tras fractura de hueso largo: hipoxemia, confusión y petequias axilares o conjuntivales; manejo de soporte.
 - **t15.** ¿Por qué priorizar la fractura de fémur? → Sangra mucho, causa dolor y limita la ventilación; estabilizarla reduce el sangrado y las complicaciones pulmonares.
@@ -106,7 +105,7 @@ Paciente de 35 años, 1 hora tras un accidente, con sangrado activo y taquicardi
 - **A)** 500 mg cada 6 horas por 24 horas
   - _No corresponde al esquema de CRASH-2._
 - **B)** 2 g en bolo, sin segunda dosis
-  - _No es el esquema validado._
+  - _En este caso, sin TCE, corresponde 1 g en 10 min y 1 g en 8 h; el bolo de 2 g se acepta solo en traumatismo craneoencefálico (ATLS 11.ª, 2025)._
 - **C)** 1 g en 10 minutos solo después de 6 horas del trauma
   - _Después de 3 horas el beneficio disminuye y puede haber daño._
 - ✅ **D)** 1 g IV en 10 minutos (dentro de 3 horas) y luego 1 g en 8 horas

@@ -1,6 +1,6 @@
 # 4. Síndrome compartimental agudo
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/sindrome-compartimental.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/sindrome-compartimental.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -20,7 +20,7 @@ El síndrome compartimental agudo es el aumento de presión dentro de un compart
 ### Diagnóstico clínico
 - Signos tempranos: dolor desproporcionado a la lesión, que aumenta pese a analgésicos, y dolor intenso con el estiramiento pasivo de los músculos del compartimento.
 - Otros hallazgos: tensión palpable del compartimento; la hipoestesia o parestesia puede ser temprana.
-- Signos tardíos (las «P»): palidez, parálisis, ausencia de pulso, poiquilotermia (frialdad); la hipoestesia o parestesia puede aparecer antes. Su presencia indica daño ya establecido; no se espera a que aparezcan.
+- Signos tardíos (las «P»): palidez, parálisis, ausencia de pulso, poiquilotermia (frialdad). Su presencia indica daño ya establecido; no se espera a que aparezcan.
 - Los pulsos y el llenado capilar suelen estar normales en el síndrome compartimental; que haya pulso no lo descarta.
 - En niños se sospecha ante ansiedad, agitación y aumento de los requerimientos de analgesia (las «tres A»).
 - Bloqueos regionales y analgesia epidural pueden enmascarar el dolor; mantener la vigilancia clínica y sospechar ante cualquier cambio.
@@ -116,8 +116,8 @@ Un residente descarta el síndrome compartimental en un paciente con dolor inten
   - _El síndrome puede existir con pulsos conservados._
 - **B)** Solo hay síndrome compartimental en fracturas expuestas.
   - _También ocurre en fracturas cerradas y sin fractura._
-- **C)** La presión del compartimento casi nunca supera la presión diastólica, así que el pulso siempre desaparece al inicio.
-  - _Falso: el flujo capilar se compromete antes de que se pierda el pulso._
+- **C)** El pulso siempre desaparece al inicio, porque la presión del compartimento supera la presión arterial sistólica.
+  - _Falso: el flujo capilar se compromete cuando la presión del compartimento se acerca a la diastólica, mucho antes de superar la sistólica y de que se pierda el pulso._
 - ✅ **D)** Los pulsos suelen estar presentes; el diagnóstico es clínico y se basa en el dolor y la exploración.
   - _Pulsos presentes son frecuentes; no descartan el síndrome._
 

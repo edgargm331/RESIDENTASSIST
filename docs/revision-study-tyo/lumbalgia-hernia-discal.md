@@ -1,4 +1,4 @@
-# 7. Lumbalgia y hernia discal lumbar
+# 12. Lumbalgia y hernia discal lumbar
 
 **Año:** R2 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/lumbalgia-hernia-discal.json`
 

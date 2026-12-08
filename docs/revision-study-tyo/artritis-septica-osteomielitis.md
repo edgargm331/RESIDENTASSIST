@@ -1,4 +1,4 @@
-# 8. Artritis séptica y osteomielitis
+# 15. Artritis séptica y osteomielitis
 
 **Año:** R3 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/artritis-septica-osteomielitis.json`
 

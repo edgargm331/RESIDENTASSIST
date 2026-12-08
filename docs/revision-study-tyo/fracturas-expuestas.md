@@ -1,6 +1,6 @@
 # 3. Fracturas expuestas
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/fracturas-expuestas.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fracturas-expuestas.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -9,6 +9,7 @@
 - EAST Practice Management Guideline: Antibiotic Prophylaxis in Open Fractures (2011)
 - ACS TQIP Best Practices in the Management of Orthopaedic Trauma (2015)
 - AAOS/METRC Prevention of Surgical Site Infection after Major Extremity Trauma (2022)
+- BOA/BAPRAS Standards for the Management of Open Fractures (2020)
 
 ## Resumen
 
@@ -29,17 +30,17 @@ Una fractura expuesta es una urgencia ortopédica: el hueso comunica con el exte
 
 ### Antibiótico temprano
 - Meta: primera dosis intravenosa lo antes posible y de preferencia en la primera hora desde la lesión o la llegada (BOAST 2017; TQIP 2015).
-- Tipos I y II: cefazolina. Adulto: 2 g IV cada 8 h (máximo diario según guía institucional; POR PRECISAR si el peso es mayor de 120 kg). Niño: dosis por peso sin pasar la dosis del adulto (rango habitual 25–50 mg/kg por dosis; POR PRECISAR). Ajustar intervalo en insuficiencia renal según depuración de creatinina (POR PRECISAR el umbral y el nuevo intervalo con guía institucional o farmacia).
-- Tipo III: agregar cobertura gramnegativa a la cefazolina (por ejemplo un aminoglucósido o una cefalosporina de tercera generación; la elección depende de la guía local y de la función renal; POR PRECISAR). Evitar aminoglucósidos en insuficiencia renal o ajustar y vigilar niveles.
-- Contaminación agrícola, con tierra o fecal: agregar cobertura anaerobia, clásicamente penicilina cristalina (dosis y máximo POR PRECISAR por guía institucional) o alternativa con cobertura para Clostridium.
-- Alergia a betalactámicos: elegir alternativa según guía local (vancomicina, clindamicina u otra; POR PRECISAR).
+- Tipos I y II: cefazolina 2 g IV como dosis inicial y luego cada 8 h; 3 g si pesa 120 kg o más. Niño: dosis por peso sin pasar la dosis del adulto (POR PRECISAR la dosis pediátrica). Ajuste renal de cefazolina: POR PRECISAR el umbral y el nuevo intervalo con guía institucional o farmacia.
+- Tipo III: agregar a la cefazolina gentamicina 5 mg/kg IV cada 24 h. Con TFG menor de 50 mL/min la gentamicina se bloquea por nefrotoxicidad y se sustituye por ceftriaxona 1–2 g IV cada 24 h.
+- Contaminación telúrica o agrícola (tierra o fecal): agregar penicilina G sódica cristalina 4 millones de UI IV cada 4 h (o metronidazol 500 mg IV cada 8 h).
+- Alergia a betalactámicos: clindamicina 900 mg IV cada 8 h.
 - Duración: suspender a las 24 h tras el cierre de la herida en tipos I y II; en tipo III, a las 24 h tras la cobertura definitiva y sin pasar de 72 h cuando sea posible (EAST 2011; POR PRECISAR el límite exacto en la guía vigente de la institución).
 
 ### Profilaxis antitetánica
 - Revisar el esquema de vacunación en toda fractura expuesta; la herida contaminada se considera de alto riesgo.
 - Esquema incompleto, desconocido o última dosis hace más de 5 años: aplicar toxoide tetánico (Td o Tdpa según disponibilidad).
 - Esquema incompleto o desconocido con herida de alto riesgo: agregar inmunoglobulina antitetánica humana en sitio distinto al toxoide (dosis habitual 250 UI IM; POR PRECISAR si corresponde una dosis mayor en contaminación extrema).
-- Seguir la normativa mexicana vigente de prevención de tétanos; POR PRECISAR la norma y su año exacto.
+- Seguir la NOM-036-SSA2-2012, Prevención y control de enfermedades: aplicación de vacunas, toxoides, faboterápicos (sueros) e inmunoglobulinas en el humano.
 
 ### Desbridamiento, irrigación y estabilización
 - Desbridamiento quirúrgico formal: extirpar tejido desvitalizado y contaminado hasta tener bordes que sangran; extender la herida si hace falta para ver el foco.
@@ -72,9 +73,9 @@ Una fractura expuesta es una urgencia ortopédica: el hueso comunica con el exte
 - **t4.** Diferencia entre IIIA, IIIB y IIIC → IIIA: cobertura posible con tejido local. IIIB: pérdida de tejido blando que requiere colgajo. IIIC: lesión arterial que requiere reparación.
 - **t5.** ¿Cuándo se asigna la clasificación definitiva? → En quirófano, tras el desbridamiento. La de urgencias es provisional.
 - **t6.** Meta de tiempo para el primer antibiótico → Lo antes posible; de preferencia dentro de la primera hora desde la lesión o llegada (BOAST 2017, TQIP 2015).
-- **t7.** Antibiótico base en fractura expuesta tipos I y II → Cefazolina IV (adulto 2 g cada 8 h; ajustar por peso, función renal y guía local; en niños por peso sin pasar la dosis del adulto; POR PRECISAR rangos exactos).
-- **t8.** ¿Qué se agrega en el tipo III? → Cobertura gramnegativa (aminoglucósido o cefalosporina de tercera generación según guía local; cuidar la función renal con aminoglucósidos).
-- **t9.** Contaminación agrícola, con tierra o fecal: ¿qué se añade? → Cobertura anaerobia, clásicamente penicilina (dosis POR PRECISAR por guía institucional).
+- **t7.** Antibiótico base en fractura expuesta tipos I y II → Cefazolina IV: adulto 2 g como dosis inicial y luego cada 8 h (3 g si pesa 120 kg o más). Niño: dosis por peso sin pasar la del adulto (POR PRECISAR). Ajuste renal: POR PRECISAR.
+- **t8.** ¿Qué se agrega en el tipo III? → Gentamicina 5 mg/kg IV cada 24 h; con TFG menor de 50 mL/min se sustituye por ceftriaxona 1–2 g IV cada 24 h.
+- **t9.** Contaminación telúrica o agrícola (tierra o fecal): ¿qué se añade? → Penicilina G sódica cristalina 4 millones de UI IV cada 4 h (o metronidazol 500 mg IV cada 8 h).
 - **t10.** Duración del antibiótico (EAST 2011) → 24 h tras el cierre en tipos I y II; en tipo III, 24 h tras la cobertura definitiva y de preferencia sin pasar de 72 h (POR PRECISAR el límite en la guía vigente).
 - **t11.** Profilaxis antitetánica en fractura expuesta → Toxoide si el esquema es incompleto, desconocido o la última dosis fue hace más de 5 años; agregar inmunoglobulina antitetánica (250 UI IM, otro sitio) si esquema incompleto o desconocido con herida de alto riesgo.
 - **t12.** ¿Con qué se irriga una fractura expuesta? → Solución salina fisiológica a baja presión. FLOW (NEJM 2015): la presión (alta, baja o muy baja) no cambió las reintervenciones; se prefiere baja por costo y seguridad. El jabón de castilla tuvo más reintervenciones que la solución salina.
@@ -137,7 +138,7 @@ Hombre de 52 años, trabajador agrícola, que sufre una fractura expuesta de tib
 - **B)** Cambiar a un antibiótico oral para evitar la vía intravenosa.
   - _Debe ser intravenoso y de inicio inmediato._
 - ✅ **C)** Agregar cobertura gramnegativa y cobertura anaerobia (por ejemplo penicilina) a la cefazolina.
-  - _El tipo III suma gramnegativos y la contaminación agrícola o con tierra suma cobertura anaerobia (EAST 2011); dosis exactas según guía institucional (POR PRECISAR)._
+  - _El tipo III suma gramnegativos (gentamicina, o ceftriaxona si la TFG es menor de 50 mL/min) y la contaminación telúrica o agrícola suma cobertura anaerobia (penicilina G sódica cristalina o metronidazol; EAST 2011)._
 - **D)** Esperar los cultivos de la herida para elegir el antibiótico.
   - _El tratamiento es empírico y temprano; el cultivo de rutina no guía la conducta inicial._
 
@@ -242,9 +243,9 @@ Tras la irrigación a presión en urgencias, la herida sangra más y el resident
   - _Las curaciones repetidas empeoran la contaminación._
 
 ### Nodo `n2`
-El pie tiene pulsos y buena perfusión. El paciente se queja de dolor intenso en la pierna. No hay datos de hemorragia activa. Se plantea el siguiente paso.
+El pie tiene pulsos y buena perfusión. El paciente se queja de dolor intenso en la pierna. No hay datos de hemorragia activa y la herida no tiene contaminación agrícola, acuática ni de drenaje. Se plantea el siguiente paso.
 - ✅ Preparar quirófano para desbridamiento, irrigación con solución salina a baja presión, fijación y cobertura planificada con cirugía plástica. → `n3`
-  - _Correcto: desbridamiento formal inmediato por la contaminación grave (BOAST 2017; antes de 12 h si fuera alta energía sin contaminación grave), con plan de cobertura desde el inicio._
+  - _Correcto: desbridamiento formal antes de 12 h por ser una lesión de alta energía (BOAST 2017); el desbridamiento inmediato se reserva para contaminación agrícola, acuática o de drenaje, o compromiso vascular. El plan de cobertura se hace desde el inicio._
 - ❌ Colocar yeso circular cerrado, dar alta y revalorar en una semana. → `fin_mal`
   - _Una fractura expuesta no se maneja con alta; además un yeso circular oculta la herida y puede causar síndrome compartimental._
 
