@@ -46,7 +46,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.16 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.17 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1666,7 +1666,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.16</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.17</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2871,7 +2871,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.16 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.17 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -4556,7 +4556,7 @@
     // v1.6 · EMITIR EN RECETARIO (ra-receta-borrador 1.0.0)
     // El borrador viaja solo por sessionStorage (10 min). No toca localStorage ni la IA.
     // =========================================================================
-    const RA_APP_VERSION = "1.16";
+    const RA_APP_VERSION = "1.17";
     const RA_INBOX_KEY = "ra_v1_receta_inbox";
     const RA_INBOX_TTL = 10 * 60 * 1000;
 
@@ -5951,6 +5951,34 @@
             if (prevSs === null) sessionStorage.removeItem(RA_NOTA_INBOX_KEY);
             else sessionStorage.setItem(RA_NOTA_INBOX_KEY, prevSs);
           }
+        }],
+        ["68. v1.17 Escriba E3: GERI_SCRIBE_ADAPTER.notas son cadenas y raScribeKnown incluye cama/cuidador de ficha activa", () => {
+          const prevL = state.pxList, prevId = state.pxActiveId;
+          try {
+            const tmp = { id: "px_k17", ini: "M.G.R.", cama: "Cama 304", cuidador: "Rosa Pérez", edad: 82, sexo: "F", peso: 58, tfg: 50, cfs: 4, alergias: "" };
+            state.pxList = [tmp]; state.pxActiveId = "px_k17";
+            const k = raScribeKnown();
+            const opts = Array.from(document.querySelectorAll(".ras-select option"));
+            return Array.isArray(GERI_SCRIBE_ADAPTER.notas) && GERI_SCRIBE_ADAPTER.notas.length === 4 &&
+              GERI_SCRIBE_ADAPTER.notas.every((n) => typeof n === "string" && n.trim().length > 0) &&
+              opts.every((o) => !String(o.textContent || "").includes("[object Object]")) &&
+              k.folio.includes("Cama 304") && k.extra.includes("Rosa Pérez");
+          } finally {
+            state.pxList = prevL; state.pxActiveId = prevId;
+          }
+        }],
+        ["69. v1.17 Escriba E3: raScribeWrite('n-ta', ..., 'insertar') protege TA previa y 'reemplazar' la actualiza", () => {
+          const el = $("n-ta"), prev = el.value;
+          try {
+            el.value = "132/78";
+            raScribeWrite("n-ta", "110/70", "insertar");
+            const kept = el.value === "132/78";
+            raScribeWrite("n-ta", "110/70", "reemplazar");
+            const repOk = el.value === "110/70";
+            return kept && repOk;
+          } finally {
+            el.value = prev;
+          }
         }]
       ];
 
@@ -5978,10 +6006,10 @@
       specialty: "geriatria",
       label: "Geriatría",
       notas: [
-        { id: "vgi", label: "Valoración Geriátrica Integral (VGI)" },
-        { id: "evolucion", label: "Nota de evolución geriátrica" },
-        { id: "interconsulta", label: "Interconsulta geriátrica" },
-        { id: "alta", label: "Nota de egreso / plan de cuidados" }
+        "Valoración Geriátrica Integral (VGI)",
+        "Nota de evolución geriátrica",
+        "Interconsulta geriátrica",
+        "Nota de egreso / plan de cuidados"
       ],
       campos: [
         { key: "vgi_clinica", label: "1. Esfera Clínica y Comorbilidades" },
@@ -6001,6 +6029,23 @@
       ]
     };
     const GERI_SV_FIELDS = new Set(["n-ta", "n-fc", "n-fr", "n-temp", "n-spo2", "n-glu"]);
+    function raScribeKnown() {
+      const base = aiKnown();
+      const folio = Array.isArray(base.folio) ? base.folio.slice() : [];
+      const extra = Array.isArray(base.extra) ? base.extra.slice() : [];
+      try {
+        const px = typeof getActivePx === "function" ? getActivePx() : null;
+        if (px) {
+          const cama = String(px.cama || "").trim();
+          const cuid = String(px.cuidador || "").trim();
+          const ini = String(px.ini || "").trim();
+          if (cama.length >= 3 && !folio.includes(cama)) folio.push(cama);
+          if (cuid.length >= 3 && !extra.includes(cuid)) extra.push(cuid);
+          if (ini.length >= 3 && !extra.includes(ini)) extra.push(ini);
+        }
+      } catch (_) {}
+      return Object.assign({}, base, { folio: folio, extra: extra });
+    }
     function raScribeRead(id) {
       const el = $(id);
       return el ? String(el.value || "") : "";
@@ -6012,7 +6057,7 @@
       if (!val) return;
       const prev = String(el.value || "").trim();
       if (GERI_SV_FIELDS.has(id)) {
-        if (prev && modo === "agregar") return;
+        if (prev && modo !== "reemplazar") return;
         el.value = val;
         return;
       }
@@ -6055,7 +6100,7 @@
           appId: "geri",
           adapter: GERI_SCRIBE_ADAPTER,
           button: btn,
-          known: aiKnown,
+          known: raScribeKnown,
           toast: showToast,
           fieldMap: {
             "nom.resumen_clinico": "nota-input",
@@ -6079,7 +6124,7 @@
           readField: raScribeRead,
           writeField: raScribeWrite,
           addPendientes: raScribeAddPend,
-          send: (body) => callWorkerAI(body)
+          send: (body) => Promise.race([callWorkerAI(body), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
         });
       } catch (_) {}
     }
