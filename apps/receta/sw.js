@@ -58,7 +58,8 @@ self.addEventListener("install", (event) => {
         if (!isCacheable(asset, resp, isHtml)) {
           throw new Error("Falta activo esencial (" + asset + "): se conserva la versión guardada.");
         }
-        coreEntries.push([asset, resp]);
+        const buf = await resp.arrayBuffer();
+        coreEntries.push([asset, new Response(buf, { status: resp.status, statusText: resp.statusText, headers: resp.headers })]);
       }
       const cache = await caches.open(CACHE_NAME);
       for (const [asset, resp] of coreEntries) {

@@ -533,6 +533,13 @@ def main() -> None:
     # 13. Service Worker
     sw = replace_once(sw, "Recetario v1.27", "Recetario v1.28", "sw-comment")
     sw = replace_once(sw, 'const CACHE_NAME = "receta-assist-v1.27";', 'const CACHE_NAME = "receta-assist-v1.28";', "sw-cache")
+    sw = replace_once(
+        sw,
+        "        coreEntries.push([asset, resp]);",
+        "        const buf = await resp.arrayBuffer();\n"
+        "        coreEntries.push([asset, new Response(buf, { status: resp.status, statusText: resp.statusText, headers: resp.headers })]);",
+        "sw-drain",
+    )
 
     HTML.write_text(src, encoding="utf-8")
     SW.write_text(sw, encoding="utf-8")

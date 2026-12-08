@@ -18,26 +18,26 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
 | mg | MG Assist | v1.6.14 | 116 | A (`APP_META`, `K()` / `KA()`, Escriba clínico + envío de nota a Expediente) |
-| gyo | GyO Assist | v1.18 | 73 | A (ficha rápida obstétrica + Escriba) |
-| mi | MI Assist | v1.18 | 74 | A (ficha rápida + Escriba) |
-| pedi | Pedi Assist | v1.20 | 74 | A (ficha rápida pediátrica + Escriba) |
-| cx | Cx Assist | v1.17 | 66 | A (ficha rápida + Escriba) |
-| psiq | Psiq Assist | v1.13 | 60 | B (`STORAGE_KEYS`, `LS`, candado suicida) |
-| urg | Urg Assist | v1.12 | 67 | C (`KEYS`, ES5) |
-| geri | Geri Assist | v1.15 | 65 | D (`KEYS`, `GERI.*`) |
-| orl | ORL Assist | v1.12 | 81 | A (derivada de MG, ficha rápida + Escriba) |
-| oftalmo | Oftalmo Assist | v1.12 | 79 | A (derivada de MG, ficha rápida + Escriba) |
-| radio | Radio Assist | v1.9 | 62 | A (derivada de MG, ficha rápida + Escriba) |
-| derma | Derma Assist | v1.5 | 84 | A (derivada de ORL, ficha rápida + Escriba) |
-| uci | UCI Assist | v1.5 | 83 | A (derivada de ORL, ficha rápida + Escriba, sin receta) |
-| receta | Recetario | v1.27 | 124 | Propia offline (`ra_v1_receta_*` cifrada, Expediente clínico Fase 1–4: vista por paciente, línea de tiempo, gráficas SVG de vitales TA/IMC/glucosa, notas SOAP NOM-004 con adenda, Historia clínica completa `RAHC 1.0` en `ra_v1_receta_hc`, Consentimiento informado NOM-004 §10.1 en `ra_v1_receta_consent`, Resultados cifrados `LAB-000001` en `ra_v1_receta_resultados`, Resumen clínico PDF, inbox de notas `#importar-nota` en `sessionStorage["ra_v1_receta_nota_inbox"]`; 65 plantillas en 11 especialidades vía `plantillas.js` + «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda, CIE-10 OMS y recepción desde especialidades por `sessionStorage["ra_v1_receta_inbox"]`, RACore 1.1, RACIE10 1.0, RAHC 1.0, jsPDF; sin IA) |
-| anest | Anest Assist | v1.16 | 76 | E (deriva de TyO; `ANEST_CFG`, `lsGet`) |
+| gyo | GyO Assist | v1.19 | 75 | A (ficha rápida obstétrica + Escriba + nota a Expediente) |
+| mi | MI Assist | v1.19 | 76 | A (ficha rápida + Escriba + nota a Expediente) |
+| pedi | Pedi Assist | v1.21 | 76 | A (ficha rápida pediátrica + Escriba + nota a Expediente) |
+| cx | Cx Assist | v1.18 | 68 | A (ficha rápida + Escriba + nota a Expediente) |
+| psiq | Psiq Assist | v1.14 | 62 | B (`STORAGE_KEYS`, `LS`, candado suicida + nota a Expediente) |
+| urg | Urg Assist | v1.13 | 69 | C (`KEYS`, ES5 + nota a Expediente) |
+| geri | Geri Assist | v1.16 | 67 | D (`KEYS`, `GERI.*` + nota a Expediente) |
+| orl | ORL Assist | v1.13 | 83 | A (derivada de MG, ficha rápida + Escriba + nota a Expediente) |
+| oftalmo | Oftalmo Assist | v1.13 | 81 | A (derivada de MG, ficha rápida + Escriba + nota a Expediente) |
+| radio | Radio Assist | v1.10 | 64 | A (derivada de MG, ficha rápida + Escriba + informe a Expediente) |
+| derma | Derma Assist | v1.6 | 86 | A (derivada de ORL, ficha rápida + Escriba + nota a Expediente) |
+| uci | UCI Assist | v1.6 | 85 | A (derivada de ORL, ficha rápida + Escriba + nota a Expediente, sin receta) |
+| receta | Recetario | v1.28 | 127 | Propia offline (`ra_v1_receta_*` cifrada, Expediente clínico Fase 1–4: vista por paciente, línea de tiempo, gráficas SVG de vitales TA/IMC/glucosa, notas SOAP NOM-004 con adenda, Historia clínica completa `RAHC 1.0` en `ra_v1_receta_hc`, Consentimiento informado NOM-004 §10.1 en `ra_v1_receta_consent`, Resultados cifrados `LAB-000001` en `ra_v1_receta_resultados`, Resumen clínico PDF, inbox de notas para 15 especialidades `#importar-nota` + `#modal-nota-import` en `sessionStorage["ra_v1_receta_nota_inbox"]`; 65 plantillas en 11 especialidades vía `plantillas.js` + «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda, CIE-10 OMS y recepción desde especialidades por `sessionStorage["ra_v1_receta_inbox"]`, RACore 1.1, RACIE10 1.0, RAHC 1.0, jsPDF; sin IA) |
+| anest | Anest Assist | v1.17 | 78 | E (deriva de TyO; `ANEST_CFG`, `lsGet` + nota a Expediente) |
 | ritmo | Ritmo | v1.1 | 18 | F (propia, diseño morado; calendario mensual, Rol de guardias `ra_v1_rol`, `.ics`, recordatorios y enlace a apps vía `core/ra-ritmo-1.0.js`; no clínica) |
 | study | Resident Study | v0.9 | 59 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
 | enarm | ENARM Assist | v1.6 | 67 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, filtro y desglose por dificultad F/M/D, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.1.js`; banco en borrador; sin IA) |
 | usmle | USMLE Assist | v1.4 | 73 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; selector Step 1 Pass/Fail [14 bloques × 30 min, 280 q] y Step 2 CK [16 bloques × 30 min], bolsa de descanso, 4–9 opciones, pestaña Plan de estudio 14 d + Ritmo, 73 casos / 80 preguntas + 50 perlas SM-2 en borrador; sin IA) |
 | mir | MIR Assist | v1.1 | 71 | Deriva de ENARM v1.4 (`MIR_CFG`, `ra_v1_mir_*`; convocatoria 2026: 210 preguntas [200 + 10 de reserva], 4 opciones, 270 min, +3/−1 con netas, «Dejar en blanco» y «¿Te convino arriesgar?»; Plan de estudio 14 d + Ritmo; esquema `mir-schema-1.0.js` + validador `scripts/validate-mir.mjs`; 30 casos / 31 preguntas + 24 perlas en español de España, en borrador; sin IA) |
-| tyo | TyO Assist | v71 | 92 | TyO (`apps/tyo/`, puente v31) |
+| tyo | TyO Assist | v72 | 94 | TyO (`apps/tyo/`, puente v31 + nota a Expediente) |
 
 **Fuera de este repo:**
 - **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v33 está desplegado en Cloudflare (el médico lo confirmó el 3 dic 2026). **v34 en `main` de `tyoassist-v29` (commit 7d09044) con ORL, Oftalmología y Radiología; falta confirmar despliegue en Cloudflare.** **v35 en `main` de `tyoassist-v29` (commit c02eabc) con Dermatología y Medicina Crítica; falta desplegar.** Traspaso de la última sesión: `docs/TRASPASO.md`.
