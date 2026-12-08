@@ -1269,6 +1269,228 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_pedi_c018",
+      "troncal": "pedi",
+      "subtema": "Infectología · Tos ferina (Bordetella pertussis)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC Pertussis Guidelines · GPC IMSS/SS Prevención, diagnóstico y tratamiento de tos ferina (clave y año POR PRECISAR)",
+      "nom_ref": "NOM-017-SSA2-2012",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom",
+        "salud_publica"
+      ],
+      "vineta": "Lactante de 2 meses de vida (4.8 kg) que aún no inicia su esquema hexavalente de vacunación, madre sin vacunación Tdap durante el embarazo. Presentó rinorrea leve hace 10 días y desde hace 48 horas evoluciona con accesos de tos paroxística en «salvas» quintosas seguidos de estridor inspiratorio agudo («gallo»), cianosis facial transitoria y vómito emetizante posaccesos; afebril entre episodios. Biometría: leucocitos 36,000/mm³ con 78 % de linfocitos.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c018_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Por la edad no inmunizada, fase catarral seguida de paroxismos de tos quintosa con cianosis/vómito y linfocitosis marcada («reacción leucemoide linfocítica») sin fiebre elevada, ¿qué patógeno causa el cuadro?",
+          "opciones": [
+            "Bordetella pertussis (tos ferina / coqueluche)",
+            "Virus parainfluenza tipo 1 exclusivamente como laringotraqueítis simple",
+            "Haemophilus influenzae tipo b con epiglotitis fulminante",
+            "Virus sincitial respiratorio como única causa de linfocitosis > 30,000/mm³"
+          ],
+          "correcta": 0,
+          "explicacion": "Bordetella pertussis causa tos ferina clásica (fase catarral contagiosa 1–2 sem → fase paroxística con accesos quintosos, estridor inspiratorio «gallo», vómito posaccesos y en lactantes < 3 meses apneas sin fiebre). La toxina pertussis impide migración linfocitaria provocando leucocitosis marcada con linfocitosis absoluta.",
+          "descarte_distractores": [
+            "El crup cursa con estridor inspiratorio basal en reposo/llanto y tos traqueal perruna, no salvas paroxísticas prolongadas con linfocitosis de 36,000.",
+            "La epiglotitis cursa con fiebre alta, estridor rápido, disfagia/sialorrea y aspecto tóxico en horas.",
+            "El VSR causa sibilancias en bronquiolitis sin la típica reacción leucemoide linfocítica de pertussis."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c018_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Además de vigilancia hospitalaria por alto riesgo de apneas/hipertensión pulmonar en menores de 3 meses y notificación epidemiológica (NOM-017), ¿cuál es el tratamiento antibiótico de primera elección (y también para quimioprofilaxis de contactos estrechos)?",
+          "opciones": [
+            "Amoxicilina oral por 7 días exclusivamente",
+            "Macrólido: azitromicina VO (10 mg/kg/día por 5 días en < 6 meses para reducir riesgo de estenosis pilórica frente a eritromicina)",
+            "Cloranfenicol intravenoso por 14 días",
+            "Oseltamivir oral por 5 días"
+          ],
+          "correcta": 1,
+          "explicacion": "La azitromicina (10 mg/kg/día dosis única diaria × 5 días) es el antibiótico de primera línea en lactantes < 1–6 meses porque evita la asociación de eritromicina oral con estenosis hipertrófica del píloro en recién nacidos/lactantes pequeños (en mayores de 1 mes también es válida claritromicina o TMP-SMX si intolerancia). Se da quimioprofilaxis con azitromicina a todos los contactos intradomiciliarios/de alto riesgo y la prevención clave es Tdap materna entre las 27–36 SDG en cada embarazo.",
+          "descarte_distractores": [
+            "Los betalactámicos como amoxicilina no eliminan Bordetella pertussis de la nasofaringe.",
+            "El cloranfenicol conlleva toxicidad grave (síndrome gris y aplasia) y no es indicación.",
+            "El oseltamivir solo tiene acción antiviral contra influenza."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c018_r3",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Para confirmar microbiológicamente el caso en estas primeras 2–3 semanas de tos sin esperar demoras prolongadas, ¿qué prueba diagnóstica ofrece la mayor sensibilidad y rapidez?",
+          "opciones": [
+            "Coprocultivo para bacilos gramnegativos",
+            "Tinción de Ziehl-Neelsen en lavado gástrico",
+            "Reacción en cadena de la polimerasa (PCR) de hisopado o aspirado nasofaríngeo (complementado con cultivo si < 2 semanas)",
+            "Serología IgG única al día 1 en menores de 3 meses"
+          ],
+          "correcta": 2,
+          "explicacion": "El hisopado/aspirado nasofaríngeo con dacron o rayón para PCR de Bordetella pertussis (máxima sensibilidad en semanas 0–3) junto con cultivo en medio Bordet-Gengou/Regan-Lowe (estándar de especificidad en las primeras 2 semanas) confirma el diagnóstico; no requiere retrasar inicio del macrólido.",
+          "descarte_distractores": [
+            "B. pertussis coloniza epitelio respiratorio ciliado nasofaríngeo, no intestino.",
+            "Ziehl-Neelsen busca micobacterias ácido-alcohol resistentes (tuberculosis).",
+            "La serología temprana tiene baja sensibilidad en lactantes pequeños con inmunidad pasiva materna."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c019",
+      "troncal": "pedi",
+      "subtema": "Hematología / Reumatología pediátrica · Vasculitis por IgA (Henoch-Schönlein)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "SHARE Consensus Recommendations for IgA Vasculitis / HSP (2019) · GPC IMSS púrpura de Henoch-Schönlein (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Escolar masculino de 6 años que presentó cuadro catarral de vías respiratorias altas hace 10 días. Acude por aparición simétrica de lesiones purpúricas palpables no dolorosas en glúteos y caras posteriores de miembros pélvicos (no desaparecen a la vitropresión), artralgias con edema en tobillos y rodillas y dolor abdominal cólico leve. Biometría hemática: plaquetas 310,000/mm³, TP y TTP normales.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c019_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Con púrpura palpable simétrica predominante en glúteos y extremidades inferiores acompañada de artritis/artralgias y dolor abdominal, CON recuento plaquetario y coagulación normales, ¿cuál es el diagnóstico clínico?",
+          "opciones": [
+            "Trombocitopenia inmune primaria (PTI)",
+            "Meningococcemia aguda por coagulación intravascular diseminada",
+            "Leucemia linfoblástica aguda de debut típico sin citopenias",
+            "Vasculitis por inmunoglobulina A (antes púrpura de Henoch-Schönlein)"
+          ],
+          "correcta": 3,
+          "explicacion": "La vasculitis por IgA (púrpura de Henoch-Schönlein) es la vasculitis sistémica de pequeño vaso más frecuente en la infancia. Cursa típicamente tras infección respiratoria con la tétrada clásica: púrpura palpable no trombocitopénica gravitacional (glúteos y piernas), artralgias/artritis, dolor abdominal cólico (riesgo de invaginación ileoileal) y glomerulonefritis por IgA.",
+          "descarte_distractores": [
+            "La PTI presenta púrpura húmeda/petequias NO palpables con trombocitopenia marcada (< 100,000/mm³).",
+            "La meningococcemia con CID da púrpura fulminante febril con choque séptico, trombocitopenia y tiempos prolongados.",
+            "Una plaquetopenia ni coagulopatía ni blastos no apoyan leucemia frente al cuadro típico postcatarral en glúteos/tobillos."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c019_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "En ausencia de afectación renal grave o dolor abdominal intenso, ¿qué manejo requiere inicialmente (y qué complicación quirúrgica pediátrica vigilar si el dolor abdominal empeora)?",
+          "opciones": [
+            "Hidratación, reposo relativo y analgésico simple (evitando AINE si hay riesgo renal o hemorragia GI); vigilar invaginación intestinal (usualmente ileoileal); reservar corticoides sistémicos para dolor abdominal intenso, sangrado GI o nefritis grave",
+            "Transfusión profiláctica de plaquetas y plasma fresco congelado",
+            "Ciclofosfamida intravenosa desde el primer día en todos los casos leves",
+            "Esplenectomía programada al mes del diagnóstico"
+          ],
+          "correcta": 0,
+          "explicacion": "La mayoría de los casos leves son autolimitados y requieren solo soporte e hidratación; los corticosteroides NO previenen la aparición de nefritis a largo plazo, por lo que se reservan para dolor abdominal intenso/orquiepididimitis grave o glomerulonefritis proliferativa. Si empeora dolor abdominal con vómitos/sangre se descarta invaginación intestinal mediante ultrasonido.",
+          "descarte_distractores": [
+            "Las plaquetas y factores de coagulación están normales; transfundir es inútil y riesgoso.",
+            "Los inmunosupresores citotóxicos se reservan para nefritis semilunar grave que no responde a corticoides.",
+            "La esplenectomía no tiene papel alguno en vasculitis por IgA."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c019_r3",
+          "enfoque": "pronostico",
+          "pregunta": "Aunque el exantema y las artralgias suelen resolverse en semanas, ¿qué seguimiento obligatorio durante al menos 6 meses determina el pronóstico a largo plazo?",
+          "opciones": [
+            "Tomografía torácica cada 2 meses por riesgo de fibrosis pulmonar",
+            "Toma periódica de presión arterial y examen general de orina (proteinuria/hematuria) durante al menos 6 meses para detectar nefritis por IgA tardía",
+            "Electrocardiograma semanal por arteritis coronaria clásica (propia de Kawasaki)",
+            "Biometría hemática semanal indefinida"
+          ],
+          "correcta": 1,
+          "explicacion": "El pronóstico a largo plazo depende de la afectación renal (nefritis por IgA), la cual puede aparecer de forma tardía semanas o meses tras desaparecer la púrpura. Por ello se vigilan EGO, relación proteína/creatinina y presión arterial regularmente durante al menos 6 meses.",
+          "descarte_distractores": [
+            "La enfermedad pulmonar intersticial crónica no es la complicación pronóstica característica en niños.",
+            "Los aneurismas coronarios son característicos de la enfermedad de Kawasaki, no de vasculitis IgA.",
+            "El recuento sanguíneo es normal en la vasculitis por IgA."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c020",
+      "troncal": "pedi",
+      "subtema": "Toxicología pediátrica · Intoxicación aguda por paracetamol",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAP / AACT Acetaminophen Toxicity Guidelines · DECISIONES-MEDICO fila 26",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Preescolar de 3 años (15 kg) que hace 4 horas ingirió accidentalmente el contenido de un frasco de paracetamol en gotas/solución infantil (~3.2 g totales, equivalentes a > 200 mg/kg en dosis única). A su llegada a urgencias se encuentra asintomático con signos vitales normales, sin vómito ni ictericia.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c020_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Dado que el paciente está en las primeras horas (asintomático) tras una ingestión única > 150–200 mg/kg, ¿qué medición y herramienta determinan objetivamente el riesgo de hepatotoxicidad y necesidad de antídoto?",
+          "opciones": [
+            "Esperar 48 horas a que aparezca ictericia y encefalopatía antes de tomar laboratorios",
+            "Medir exclusivamente niveles de bilirrubina indirecta al minuto 30",
+            "Concentración sérica de paracetamol medida exactamente a las 4 horas o más posingestión (y transaminasas), interpretada en el nomograma de Rumack-Matthew",
+            "Solicitar examen general de orina por tiras reactivas de cetonas"
+          ],
+          "correcta": 2,
+          "explicacion": "La fase I de intoxicación por paracetamol (0–24 h) suele ser asintomática o con náusea leve. El nomograma de Rumack-Matthew requiere la concentración sérica de paracetamol tomada ≥ 4 horas desde una ingestión aguda única (nunca antes de las 4 h porque la absorción es incompleta): por encima de la línea de tratamiento (150 mcg/mL a las 4 h) indica antídoto.",
+          "descarte_distractores": [
+            "Esperar falla hepática clínica pierde la ventana de oro (< 8 h) donde el antídoto previene casi el 100 % de necrosis hepática.",
+            "Las bilirrubinas aún no se elevan en las primeras horas y no sustituyen el nivel sérico de paracetamol.",
+            "Las cetonas urinarias no detectan ni cuantifican hepatotoxicidad por paracetamol."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c020_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "El paracetamol sérico a las 4 horas es de 210 mcg/mL (por arriba de la línea de tratamiento en el nomograma). ¿Cuál es el antídoto específico que repone glutatión hepático para neutralizar el metabolito tóxico NAPQI?",
+          "opciones": [
+            "Flumazenil intravenoso en bolo",
+            "Atropina intravenosa hasta midriasis",
+            "Vitamina K intramuscular",
+            "N-acetilcisteína (NAC) IV u oral de inmediato (máxima eficacia dentro de las primeras 8 horas posingestión)"
+          ],
+          "correcta": 3,
+          "explicacion": "Cuando se saturan glucuronidación y sulfatación, CYP2E1 forma el metabolito tóxico N-acetil-p-benzoquinona imina (NAPQI), que depleta el glutatión provocando necrosis centrolobulillar (zona 3). La N-acetilcisteína aporta cisteína para regenerar glutatión y detoxificar NAPQI.",
+          "descarte_distractores": [
+            "Flumazenil revierte benzodiacepinas (además puede causar convulsiones).",
+            "La atropina revierte intoxicación colinérgica (organofosforados).",
+            "La vitamina K revierte anticoagulantes antivitamina K, no toxicidad por NAPQI."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c020_r3",
+          "enfoque": "prevencion",
+          "pregunta": "Para prevenir sobredosificaciones terapéuticas en consulta pediátrica, ¿cuál es la dosis terapéutica canónica por toma y tope máximo por toma de paracetamol en niños (DECISIONES-MEDICO fila 26)?",
+          "opciones": [
+            "15 mg/kg por toma (cada 4–6 h), con tope máximo de 1,000 mg por toma (y máx. diario habitual sin superar 60–75 mg/kg/día ni tope adulto)",
+            "50 mg/kg por toma cada 4 horas sin tope",
+            "100 mg/kg en dosis única diaria como pauta estándar antipirética",
+            "500 mg fijos por toma desde los 6 kg de peso"
+          ],
+          "correcta": 0,
+          "explicacion": "Conforme a Pedi Assist y DECISIONES-MEDICO fila 26: la dosis terapéutica pediátrica segura de paracetamol es 15 mg/kg por toma, con tope estricto de 1,000 mg por toma (evitando superar el límite diario para prevenir toxicidad acumulativa hepática).",
+          "descarte_distractores": [
+            "50 mg/kg por toma alcanza rangos altamente hepatotóxicos rápidamente en dosis repetidas.",
+            "100 mg/kg en una dosis puede provocar lesión hepática aguda en niños susceptibles.",
+            "Las dosis fijas de adulto (500 mg) en un lactante de 6 kg exceden 80 mg/kg/toma."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }

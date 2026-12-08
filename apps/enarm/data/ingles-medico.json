@@ -728,6 +728,116 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_ingles_c013",
+      "troncal": "mi",
+      "subtema": "Toxicology / Emergency · Organophosphate poisoning",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WHO / Clinical Toxicology Guidelines for Organophosphorus Pesticide Poisoning · GPC SS intoxicación por plaguicidas (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "A 42-year-old agricultural worker is brought to the emergency department 1 hour after accidental skin and inhalational exposure to an insecticide concentrate. He is diaphoretic, confused and in severe respiratory distress with copious frothy bronchial secretions, pinpoint pupils (miosis), lacrimation, salivation, urinary incontinence, diffuse wheezing, heart rate 44/min, BP 84/50 mmHg and muscle fasciculations.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c013_r1",
+          "enfoque": "tratamiento",
+          "pregunta": "After immediate external decontamination (removing clothes, washing skin with soap and water while staff wear PPE) and airway protection, what is the FIRST-LINE antidote to rapidly reverse life-threatening bronchorrhea, bronchospasm and bradycardia?",
+          "opciones": [
+            "Intravenous atropine (competitive muscarinic antagonist), doubled/titrated every few minutes until tracheobronchial secretions dry up (atropinization)",
+            "Intravenous physostigmine to stimulate cholinergic receptors",
+            "Oral activated charcoal alone without parenteral antidotes",
+            "Intravenous beta-blocker (metoprolol) to slow nodal conduction"
+          ],
+          "correcta": 0,
+          "explicacion": "La intoxicación por organofosforados inhibe irreversiblemente la acetilcolinesterasa provocando acumulación de acetilcolina en receptores muscarínicos (DUMBELS/SLUDGE + broncorrea letal) y nicotínicos (fasciculaciones, parálisis respiratoria). La atropina bloquea los receptores muscarínicos; se titula hasta secar secreciones bronquiales y revertir bradicardia/broncoespasmo.",
+          "descarte_distractores": [
+            "La fisostigmina inhibe aún más la acetilcolinesterasa y agravaría gravemente el toxíndrome colinérgico.",
+            "Sin atropina IV urgente, el paciente muere por asfixia secundaria a broncorrea y broncoespasmo.",
+            "Los betabloqueadores empeoran bradicardia grave e inducen broncoespasmo fatal."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_ingles_c013_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Why should pralidoxime (2-PAM) ALSO be administered early alongside atropine in moderate-to-severe organophosphate poisoning?",
+          "opciones": [
+            "Because atropine alone fixes all nicotinic neuromuscular junction paralysis immediately",
+            "Because pralidoxime reactivates phosphorylated acetylcholinesterase before 'aging' occurs, reversing NICOTINIC symptoms (muscle fasciculations and respiratory muscle weakness)",
+            "Because pralidoxime blocks beta-1 cardiac receptors selectively",
+            "Because pralidoxime is an opioid receptor antagonist"
+          ],
+          "correcta": 1,
+          "explicacion": "La atropina antagoniza únicamente efectos muscarínicos (no revierte parálisis muscular ni fasciculaciones nicotínicas). La oxima (pralidoxima) reactiva la acetilcolinesterasa antes de que ocurra el «envejecimiento» irreversible del enlace fosfato-enzima, mejorando síntomas nicotínicos y reduciendo falla respiratoria.",
+          "descarte_distractores": [
+            "La atropina no actúa en receptores nicotínicos de la placa neuromuscular.",
+            "La pralidoxima es un reactivador enzimático de colinesterasa, no un betabloqueador.",
+            "El antagonista opioide es naloxona, sin efecto en inhibidores de colinesterasa."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_ingles_c014",
+      "troncal": "cx",
+      "subtema": "Hepatobiliary Surgery · Acute ascending cholangitis (Tokyo TG18)",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Tokyo Guidelines 2018 (TG18) for Acute Cholangitis · GPC IMSS colangitis aguda (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "A 69-year-old woman with history of gallstones presents to the emergency room with right upper quadrant abdominal pain, high fever (39.4 °C) with rigors and progressive jaundice (Charcot triad), now complicated by confusion and hypotension (BP 82/48 mmHg, Reynolds pentad). Labs: total bilirubin 6.8 mg/dL, alkaline phosphatase 410 U/L, WBC 21,000/mm³, creatinine 2.1 mg/dL and platelets 82,000/mm³.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c014_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "According to the Tokyo Guidelines (TG18) severity grading, how is this acute cholangitis classified given the presence of shock requiring pressors/hypotension, altered mental status, thrombocytopenia (< 100,000/mm³) and acute kidney injury (Cr > 2.0 mg/dL)?",
+          "opciones": [
+            "Mild acute cholangitis (Grade I) suitable for outpatient oral therapy",
+            "Uncomplicated biliary colic without infection",
+            "Severe acute cholangitis (Grade III) due to systemic organ dysfunction",
+            "Moderate acute cholangitis (Grade II) without organ failure"
+          ],
+          "correcta": 2,
+          "explicacion": "En la clasificación de Tokio TG18 (implementada en Cx Assist), el grado III (grave) se define por disfunción orgánica de al menos un sistema (cardiovascular/hipotensión que requiere dopamina o norepinefrina, neurológica/alteración de conciencia, respiratoria, renal Cr > 2.0 mg/dL, hepática INR > 1.5 o hematológica plaquetas < 100,000/mm³).",
+          "descarte_distractores": [
+            "El grado I responde inicialmente al manejo médico sin disfunción orgánica ni predictores de severidad.",
+            "El cólico biliar cursa sin fiebre, leucocitosis, colestasis progresiva ni sepsis.",
+            "El grado II cumple ≥ 2 criterios inflamatorios/edad sin alcanzar disfunción orgánica."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_ingles_c014_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Alongside aggressive fluid resuscitation, vasopressors if needed and empiric IV broad-spectrum biliary antibiotics, what definitive intervention is REQUIRED urgently in Grade III cholangitis?",
+          "opciones": [
+            "Elective laparoscopic cholecystectomy alone without relieving common bile duct obstruction first",
+            "Oral ursodeoxycholic acid monotherapy for 30 days",
+            "Observation on IV antibiotics for 7 days before imaging or drainage",
+            "Urgent biliary tract decompression/drainage via endoscopic retrograde cholangiopancreatography (ERCP) — or percutaneous transhepatic drainage (PTBD) if ERCP fails/unavailable"
+          ],
+          "correcta": 3,
+          "explicacion": "La descompresión biliar urgente mediante CPRE (esfinterotomía/extracción o prótesis biliar; o drenaje percutáneo transhepático si falla o está contraindicada) es indispensable junto con antibióticos IV y soporte hemodinámico en colangitis grave (TG18 Grado III); la colecistectomía definitiva se realiza posteriormente una vez resuelta la sepsis.",
+          "descarte_distractores": [
+            "Operar solo la vesícula sin drenar el colédoco obstruido bajo sepsis grave conlleva altísima mortalidad y no resuelve la hipertensión biliar purulenta.",
+            "El ácido ursodesoxicólico disuelve lentamente cálculos de colesterol en pacientes estables, no en colangitis purulenta.",
+            "En colangitis Grado III con choque séptico esperar días sin descompresión es fatal."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }

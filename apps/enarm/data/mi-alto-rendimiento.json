@@ -1602,6 +1602,304 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_mi_c022",
+      "troncal": "mi",
+      "subtema": "Psiquiatría / MI · Episodio depresivo mayor y riesgo suicida",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "APA Practice Guideline for Major Depressive Disorder · GPC SS/IMSS trastorno depresivo (clave y año POR PRECISAR)",
+      "nom_ref": "NOM-025-SSA2-2014",
+      "enlace_assist": "/apps/psiq/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom",
+        "salud_publica"
+      ],
+      "vineta": "Mujer de 29 años que consulta en primer nivel por tristeza persistente casi todo el día, anhedonia, insomnio de despertar precoz, hiporexia con pérdida de 4 kg, fatiga y dificultad para concentrarse durante las últimas 5 semanas, lo que afecta su desempeño laboral. TSH y biometría hemática normales; niega episodios previos de manía o hipomanía.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c022_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuántos síntomas y duración mínima exige el DSM-5-TR para integrar un episodio depresivo mayor?",
+          "opciones": [
+            "Al menos 5 síntomas durante ≥ 2 semanas (incluyendo obligatoriamente ánimo deprimido O anhedonia) con deterioro funcional significativo",
+            "Solo 2 síntomas durante 4 días después de un duelo reciente",
+            "Cualquier síntoma somático durante 6 meses aunque no afecte el funcionamiento ni haya tristeza/anhedonia",
+            "Presencia obligatoria de alucinaciones auditivas congruentes con el ánimo"
+          ],
+          "correcta": 0,
+          "explicacion": "El episodio depresivo mayor requiere ≥ 5 de los 9 criterios SIGECAPS durante al menos 2 semanas continuas, siendo obligatorio al menos uno entre estado de ánimo deprimido o pérdida de interés/placer (anhedonia), excluyendo episodio maníaco previo y causa orgánica/sustancias.",
+          "descarte_distractores": [
+            "Un cuadro breve de 4 días con 2 síntomas no cumple duración ni umbral mínimo.",
+            "Se exige deterioro clínico-funcional significativo y al menos ánimo deprimido o anhedonia.",
+            "Las características psicóticas pueden acompañar formas graves, pero no son requisito diagnóstico."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c022_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Durante la entrevista clínica en todo paciente con sospecha de depresión, ¿qué evaluación es prioritaria y nunca debe omitirse ni inferirse como negativa (NOM-025 / candado Psiq Assist)?",
+          "opciones": [
+            "Aplicar únicamente electrocardiograma basal antes de hablar de emociones",
+            "Evaluación directa y explícita del riesgo suicida (ideación, plan estructurado, intención, letalidad, acceso a medios y factores protectores)",
+            "Evitar preguntar sobre autolesiones para no «inducir ideas» en la consulta",
+            "Indicar resonancia magnética cerebral previa al tamizaje afectivo"
+          ],
+          "correcta": 1,
+          "explicacion": "La valoración estructurada del riesgo suicida (NOM-025-SSA2-2014 y escalas SAD PERSONS / C-SSRS) es obligatoria en todo paciente con síntomas depresivos: preguntar directamente por ideación/plan NO induce suicidio y define urgencia, plan de seguridad y criterio de internamiento.",
+          "descarte_distractores": [
+            "El ECG es útil antes de ciertos fármacos (p. ej., tricíclicos/citalopram en riesgo), pero jamás sustituye la entrevista de seguridad/suicidio.",
+            "Está demostrado que indagar abiertamente sobre suicidio no induce ideas suicidas sino que permite salvar vidas.",
+            "La RM no es tamizaje psiquiátrico inicial sin déficit neurológico focal."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c022_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Descartado riesgo suicida inminente y trastorno bipolar, ¿qué manejo farmacológico de PRIMERA LÍNEA se recomienda junto con psicoterapia (TCC) en episodio depresivo mayor moderado?",
+          "opciones": [
+            "Monoterapia crónica con alprazolam durante 6 meses",
+            "Antidepresivo tricíclico (amitriptilina) en dosis plena como fármaco más seguro en primer contacto",
+            "Inhibidor selectivo de la recaptura de serotonina (ISRS: sertralina, fluoxetina o escitalopram), explicando latencia de 2–4 semanas y riesgo inicial de inquietud",
+            "Haloperidol oral en dosis bajas"
+          ],
+          "correcta": 2,
+          "explicacion": "Los ISRS (sertralina, fluoxetina, escitalopram) son la primera línea farmacológica por su perfil favorable de eficacia, tolerabilidad y seguridad en sobredosis respecto a tricíclicos. Se vigila adherencia e ideación en las primeras semanas.",
+          "descarte_distractores": [
+            "Las benzodiacepinas no tratan la depresión de fondo y conllevan riesgo de dependencia y desinhibición.",
+            "Los tricíclicos tienen alta cardiotoxicidad letal en sobredosis y efectos anticolinérgicos marcados.",
+            "Los antipsicóticos típicos no son monoterapia de primera línea en depresión unipolar sin psicosis."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c023",
+      "troncal": "mi",
+      "subtema": "Geriatría · Delirium en el adulto mayor y candado de Parkinson",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE Delirium Guideline (CG103, act. 2023) · AGS Beers Criteria (2023) · DECISIONES-MEDICO fila 71",
+      "nom_ref": "",
+      "enlace_assist": "/apps/geri/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Hombre de 79 años con antecedente de enfermedad de Parkinson en manejo con levodopa/carbidopa, hospitalizado hace 48 horas por infección de vías urinarias. Su familia refiere que desde esta tarde presenta confusión de inicio agudo, fluctuación del estado de alerta, incapacidad para mantener la atención durante la conversación y alucinaciones visuales nocturnas con agitación moderada.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c023_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Por el inicio agudo, curso fluctuante, inatención y alteración de la conciencia/pensamiento desorganizado desencadenados por infección aguda, ¿qué síndrome geriátrico integra (CAM / 4AT)?",
+          "opciones": [
+            "Progresión acelerada irreversible de demencia tipo Alzheimer pura",
+            "Esquizofrenia de inicio tardío sin causa orgánica",
+            "Trastorno depresivo mayor melancólico sin deterioro cognitivo",
+            "Delirium (síndrome confusional agudo), manifestación frecuentemente mixta o hiperactiva secundaria a infección/fármacos"
+          ],
+          "correcta": 3,
+          "explicacion": "La herramienta CAM diagnostica delirium cuando existe (1) inicio agudo y curso fluctuante + (2) inatención + (3) pensamiento desorganizado O (4) nivel de conciencia alterado. Es potencialmente reversible tratando precipitantes (infección, retención urinaria, hipoxia, electrolitos, polifarmacia).",
+          "descarte_distractores": [
+            "La demencia cursa de manera insidiosa y crónica durante meses o años con atención relativamente preservada en etapas iniciales.",
+            "El debut agudo con alucinaciones visuales en un anciano enfermo hospitalizado es delirium hasta demostrar lo contrario.",
+            "La depresión carece de inicio agudo en horas con inatención fluctuante marcada."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c023_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Como pilar inicial del manejo del delirium (antes de indicar cualquier psicofármaco sedante), ¿qué intervención es de PRIMERA ELECCIÓN?",
+          "opciones": [
+            "Identificar y tratar precipitantes reversibles (infección urinaria, hidratación, dolor, electrolitos, suspender anticolinérgicos) + medidas no farmacológicas (reorientación, lentes/audífonos, iluminación, acompañante)",
+            "Sujeción mecánica inmediata las 24 horas con sonda vesical a permanencia",
+            "Diazepam intravenoso programado cada 8 horas",
+            "Suspender bruscamente su levodopa/carbidopa hospitalaria"
+          ],
+          "correcta": 0,
+          "explicacion": "Las medidas no farmacológicas multicomponente y la resolución de factores desencadenantes (infección, fármacos con alta carga anticolinérgica Beers, dolor, hipoxia, estreñimiento) son la primera línea y el tratamiento definitivo; la sujeción y las sondas innecesarias empeoran el delirium.",
+          "descarte_distractores": [
+            "La sujeción física e inmovilización prolongan el delirium y aumentan riesgo de caídas, úlceras y tromboembolia.",
+            "Las benzodiacepinas (salvo abstinencia alcohólica o por BZD) precipitan y agravan el delirium en el adulto mayor.",
+            "Suspender bruscamente levodopa desencadena síndrome neuroléptico-like/acinesia rígida aguda."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c023_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Si persistiera agitación intensa con peligro físico pese a medidas no farmacológicas en este paciente con enfermedad de Parkinson (o en demencia por cuerpos de Lewy), ¿qué conducta farmacológica es correcta y qué está CONTRAINDICADO (Beers 2023 / Geri Assist)?",
+          "opciones": [
+            "Indicar haloperidol IM 5 mg c/6 h como fármaco de elección por su mínima afinidad extrapiramidal en Parkinson y cuerpos de Lewy",
+            "Evitar haloperidol y antipsicóticos típicos por bloqueo dopaminérgico D2 grave que desencadena rigidez extrema/parkinsonismo grave; de requerirse rescate excepcional, quetiapina en dosis baja es preferida (vigilando riesgo QTc/cerebrovascular)",
+            "Administrar metoclopramida IV para controlar la agitación motora por ser inocua en ganglios basales",
+            "Indicar difenhidramina IV como sedante anticolinérgico seguro en adultos mayores con delirium"
+          ],
+          "correcta": 1,
+          "explicacion": "En enfermedad de Parkinson y demencia por cuerpos de Lewy existe hipersensibilidad grave al bloqueo dopaminérgico D2: los criterios de Beers 2023 y el algoritmo geriátrico indican evitar haloperidol y antipsicóticos típicos (riesgo de rigidez extrema y acinesia). Solo si fallan las medidas no farmacológicas y existe peligro físico inminente se considera rescate mínimo con quetiapina en dosis baja, vigilando riesgo QTc y cerebrovascular.",
+          "descarte_distractores": [
+            "El haloperidol y los antipsicóticos típicos tienen potente bloqueo D2 y precipitan rigidez extrema y parkinsonismo grave en Parkinson y demencia por cuerpos de Lewy.",
+            "La metoclopramida cruza la barrera hematoencefálica, bloquea receptores D2 centrales y empeora drásticamente el parkinsonismo.",
+            "La difenhidramina tiene carga anticolinérgica elevada (criterios de Beers 2023) y empeora el delirium."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c024",
+      "troncal": "mi",
+      "subtema": "Infectología · VIH y neumonía por Pneumocystis jirovecii",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NIH/HIVMA/IDSA Opportunistic Infections Guidelines (2024) · GPC SSA/IMSS VIH/SIDA (clave y año POR PRECISAR)",
+      "nom_ref": "NOM-010-SSA2-2023",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom",
+        "salud_publica"
+      ],
+      "vineta": "Hombre de 34 años con diagnóstico reciente de VIH sin tratamiento antirretroviral y recuento de linfocitos T CD4+ de 68 células/mm³. Consulta por disnea progresiva de 3 semanas de evolución, tos seca no productiva y febrícula. Exploración: FR 28 rpm, SpO2 84 % aire ambiente que cae a 78 % con deambulación, auscultación casi limpia; LDH sérica de 640 U/L. Radiografía de tórax con infiltrados intersticiales reticulares bilaterales simétricos «en alas de mariposa».",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c024_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Con CD4 < 200 células/mm³, disnea subaguda, tos seca, desaturación con el esfuerzo, LDH muy elevada e infiltrado intersticial bilateral, ¿cuál es el diagnóstico etiológico más probable?",
+          "opciones": [
+            "Neumonía neumocócica lobar aguda clásica únicamente",
+            "Aspergiloma pulmonar simple sin inmunocompromiso",
+            "Neumonía por Pneumocystis jirovecii (PCP)",
+            "Bronquiolitis obliterante por reflujo"
+          ],
+          "correcta": 2,
+          "explicacion": "Pneumocystis jirovecii es una infección oportunista clásica con CD4 < 200 células/mm³ que produce neumonía intersticial subaguda (disnea progresiva, tos seca, hipoxemia desproporcionada al examen pulmonar, LDH elevada e infiltrados perihiliares bilaterales en vidrio despulido en TC).",
+          "descarte_distractores": [
+            "El neumococo suele dar inicio agudo con tos purulenta, fiebre alta, dolor pleurítico y consolidación lobar focal.",
+            "El aspergiloma aparece dentro de cavernas pulmonares previas con imagen en media luna móvil.",
+            "La bronquiolitis por reflujo no explica cuadro oportunista típico con CD4 68 y LDH 640."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c024_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Gasometría arterial aire ambiente: PaO2 56 mmHg (gradiente alvéolo-arterial de 46 mmHg). Además de trimetoprima-sulfametoxazol (TMP-SMX) a dosis terapéutica alta por 21 días, ¿qué fármaco coadyuvante reduce significativamente insuficiencia respiratoria y mortalidad?",
+          "opciones": [
+            "Azitromicina intravenosa en dosis única",
+            "Fluconazol oral 200 mg cada 24 h",
+            "Anfotericina B desoxicolato porque es un hongo atípico",
+            "Corticosteroide sistémico temprano (prednisona 40 mg c/12 h × 5 d, luego descenso hasta día 21), indicado siempre que PaO2 < 70 mmHg o gradiente A-a ≥ 35 mmHg"
+          ],
+          "correcta": 3,
+          "explicacion": "TMP-SMX (15–20 mg/kg/día del componente TMP en 3–4 dosis × 21 días) es el fármaco de elección independientemente de la gravedad. Cuando existe hipoxemia moderada-grave (PaO2 < 70 mmHg o gradiente A-a ≥ 35 mmHg), agregar prednisona dentro de las primeras 72 h frena el daño inflamatorio alveolar tras la lisis del microorganismo y disminuye mortalidad e intubación.",
+          "descarte_distractores": [
+            "La azitromicina no trata Pneumocystis jirovecii.",
+            "Aunque P. jirovecii se clasifica taxonómicamente como hongo atípico, carece de ergosterol en membrana y NO responde a azoles ni anfotericina B.",
+            "Anfotericina B no tiene actividad frente a P. jirovecii."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c024_r3",
+          "enfoque": "prevencion",
+          "pregunta": "¿En qué umbral de linfocitos T CD4+ se indica profilaxis primaria contra neumonía por Pneumocystis jirovecii con TMP-SMX?",
+          "opciones": [
+            "CD4 < 200 células/mm³ (o < 14 %, o antecedente de candidiasis orofaríngea / infección definitoria de SIDA)",
+            "CD4 < 500 células/mm³ en todos los pacientes con VIH",
+            "Solo cuando los CD4 caen por debajo de 50 células/mm³ (ese es el umbral para complejo MAC si no inicia TAR)",
+            "Nunca se indica profilaxis primaria antes de presentar un primer episodio"
+          ],
+          "correcta": 0,
+          "explicacion": "La profilaxis primaria frente a PCP con TMP-SMX (1 tableta doble 160/800 mg diaria o 3 veces/semana) inicia con CD4 < 200 células/mm³ (< 14 % o candidiasis oral) y se mantiene hasta lograr CD4 > 200/mm³ sostenidos por ≥ 3 meses con terapia antirretroviral.",
+          "descarte_distractores": [
+            "Entre 200 y 500 CD4 el riesgo de PCP es muy bajo y no requiere profilaxis primaria.",
+            "El umbral < 50 células/mm³ corresponde históricamente a profilaxis frente a Mycobacterium avium complex (MAC) si no se suprime carga viral con TAR.",
+            "Esperar el primer episodio expone al paciente a falla respiratoria potencialmente mortal evitable."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c025",
+      "troncal": "mi",
+      "subtema": "Reumatología · Arteritis de células gigantes (temporal)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "EULAR Recommendations for Large Vessel Vasculitis (2018/2023) · ACR Giant Cell Arteritis Guideline (2021) · DECISIONES-MEDICO fila 35",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Mujer de 72 años con dolor progresivo de cintura escapular y pélvica matutino de 2 meses. Consulta ahora por cefalea hemicraneal temporal derecha nueva de 10 días de evolución, dolor en músculos masticatorios al comer carne (claudicación mandibular) y dos episodios breves de pérdida visual monocular indolora transitoria (amaurosis fugaz) hoy. A la exploración: arteria temporal derecha engrosada, tortuosa y dolorosa; VSG 98 mm/h.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c025_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "En una paciente mayor de 50 años con polimialgia reumática, cefalea temporal nueva, claudicación mandibular, amaurosis fugaz y VSG muy elevada, ¿qué entidad sospecha?",
+          "opciones": [
+            "Migraña con aura típica de debut tardío sin riesgo isquémico",
+            "Arteritis de células gigantes (arteritis de la temporal)",
+            "Neuralgia esencial del trigémino",
+            "Sinusitis frontal crónica no complicada"
+          ],
+          "correcta": 1,
+          "explicacion": "La arteritis de células gigantes es una vasculitis granulomatosa de grandes vasos casi exclusiva de > 50 años (asociada en ~40–50 % a polimialgia reumática). La claudicación mandibular es muy específica y la amaurosis fugaz anuncia riesgo inminente de neuritis óptica isquémica anterior y ceguera irreversible.",
+          "descarte_distractores": [
+            "Una cefalea nueva en > 50 años con VSG de 98, claudicación mandibular y pérdida visual exige descartar vasculitis antes que atribuirla a migraña.",
+            "La neuralgia trigeminal produce paroxismos lancinantes breves sin signos inflamatorios sistémicos ni amaurosis.",
+            "La sinusitis no explica claudicación mandibular, arteria temporal dolorosa ni VSG ~100 mm/h."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c025_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la conducta inmediata PRIORITARIA para prevenir ceguera permanente (DECISIONES-MEDICO fila 35)?",
+          "opciones": [
+            "Esperar el resultado de la biopsia de arteria temporal (7–14 días) antes de iniciar esteroide para no alterar la histología",
+            "Administrar sumatriptán oral y citar con neurología en 1 mes",
+            "Iniciar DE INMEDIATO corticosteroide en dosis alta: prednisona 1 mg/kg/día (máx. 60 mg/día) —o pulsos de metilprednisolona IV si hay pérdida visual aguda/amaurosis fugaz— y programar la biopsia/ultrasonido después sin retrasar el tratamiento",
+            "Indicar únicamente ácido acetilsalicílico 100 mg sin esteroides"
+          ],
+          "correcta": 2,
+          "explicacion": "Regla de oro clínica (fila 35; EULAR/ACR): NUNCA se espera la biopsia para iniciar el esteroide por el altísimo riesgo de ceguera bilateral irreversible. Se indica prednisona oral 1 mg/kg/día con tope de 60 mg/día (y ante síntomas visuales agudos como amaurosis fugaz o pérdida visual, pulsos iniciales de metilprednisolona IV por 3 días antes de bajar a prednisona máx. 60 mg/día); los cambios histológicos persisten positivos ≥ 1–2 semanas tras iniciar corticoides.",
+          "descarte_distractores": [
+            "Demorar el esteroide hasta obtener biopsia conlleva riesgo altísimo de neuropatía óptica isquémica irreversible en días u horas.",
+            "Los triptanes son vasoconstrictores contraindicados en riesgo isquémico vascular y sin acción antiinflamatoria.",
+            "El AAS solo no detiene la arteritis granulomatosa ni previene la oclusión de arterias ciliares posteriores."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c025_r3",
+          "enfoque": "estandar_oro",
+          "pregunta": "Una vez iniciado el tratamiento con corticosteroides de inmediato, ¿qué estudio ofrece la confirmación diagnóstica definitiva (estándar de oro) o evaluación vascular temprana recomendada?",
+          "opciones": [
+            "Tomografía simple de cráneo sin medio de contraste",
+            "Electroencefalograma de superficie",
+            "Determinación aislada de factor reumatoide",
+            "Biopsia de arteria temporal unilateral de longitud suficiente (≥ 1–2 cm, evaluando panarteritis granulomatosa con células gigantes) y/o ecografía Doppler temporal con «signo del halo»"
+          ],
+          "correcta": 3,
+          "explicacion": "La biopsia de segmento adecuado (≥ 1–2 cm por lesión parcheada / «skip lesions») muestra infiltrado linfocitario transmural y células gigantes multinucleadas (mantiene positividad ~1–2 semanas tras iniciar esteroides); la ecografía Doppler de alta resolución es también herramienta temprana validada (signo del halo hipoecoico por edema de pared).",
+          "descarte_distractores": [
+            "La TC simple no evalúa inflamación de pared de arteria temporal ni sustituye biopsia/Doppler.",
+            "El EEG no tiene relación con vasculitis de grandes vasos.",
+            "El factor reumatoide es típicamente negativo en arteritis de células gigantes."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }
