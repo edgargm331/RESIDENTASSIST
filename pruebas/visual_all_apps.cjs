@@ -1,4 +1,4 @@
-// Auditoría visual y responsiva Playwright del Hub + 18 apps (1440x900 y 390x844, oscuro y claro).
+// Auditoría visual y responsiva Playwright del Hub + 21 apps (1440x900 y 390x844, oscuro y claro).
 // Uso: node pruebas/visual_all_apps.cjs [dir-capturas]
 const fs = require('node:fs');
 const path = require('node:path');
@@ -28,6 +28,9 @@ const TARGETS = [
   { id: 'receta', url: '/apps/receta/', kind: 'receta' },
   { id: 'tyo', url: '/apps/tyo/', kind: 'bottom-nav' },
   { id: 'study', url: '/apps/study/', kind: 'bottom-nav' },
+  { id: 'enarm', url: '/apps/enarm/', kind: 'bottom-nav' },
+  { id: 'usmle', url: '/apps/usmle/', kind: 'bottom-nav' },
+  { id: 'mir', url: '/apps/mir/', kind: 'bottom-nav' },
 ];
 
 const SHOTS = new Set([
@@ -38,6 +41,8 @@ const SHOTS = new Set([
   'tyo:desktop:dark', 'receta:desktop:dark',
   'ritmo:desktop:dark', 'derma:mobile:dark',
   'study:desktop:dark', 'study:desktop:light', 'study:mobile:dark',
+  'enarm:desktop:dark', 'enarm:mobile:dark',
+  'usmle:desktop:dark', 'mir:desktop:dark',
 ]);
 
 (async () => {

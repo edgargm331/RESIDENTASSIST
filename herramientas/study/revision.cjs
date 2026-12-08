@@ -76,7 +76,7 @@ for (const u of temario.unidades) {
       });
     });
     L.push(""); L.push("[← Volver al índice](LEEME.md)"); L.push("");
-    fs.writeFileSync(path.join(OUT, slug + ".md"), L.join("\n"));
+    fs.writeFileSync(path.join(OUT, slug + ".md"), L.join("\n") + (mod === "tyo" ? "" : "\n"));
     const cuenta = pend.filter((x) => x.slug === slug).length;
     filas.push("| " + n + " | [" + t.titulo + "](" + slug + ".md) | " + t.anio + " | " + (t.estado === "aprobado" ? "Aprobado " + t.aprobado : (t.estado === "en_revision" ? "En revisión" : "Borrador")) + " | " + cuenta + " |");
   }
@@ -97,10 +97,12 @@ I.push("");
 I.push("| # | Tema | Año | Estado | POR PRECISAR |");
 I.push("|---|---|---|---|---|");
 filas.forEach((f) => I.push(f));
-I.push("");
-I.push("## Decisiones del autor (resueltas el 5 dic 2026)");
-I.push("1. **Síndrome compartimental:** se enseña la extremidad **a la altura del corazón** (el texto de BOAST 2025 dice «limb elevated»; el autor eligió la enseñanza clásica).");
-I.push("2. **Casos interactivos:** si el residente se equivoca y después corrige, la corrección **no cuenta como acierto** (Resident Study v0.1.1).");
+if (mod === "tyo") {
+  I.push("");
+  I.push("## Decisiones del autor (resueltas el 5 dic 2026)");
+  I.push("1. **Síndrome compartimental:** se enseña la extremidad **a la altura del corazón** (el texto de BOAST 2025 dice «limb elevated»; el autor eligió la enseñanza clásica).");
+  I.push("2. **Casos interactivos:** si el residente se equivoca y después corrige, la corrección **no cuenta como acierto** (Resident Study v0.1.1).");
+}
 I.push("");
 I.push("## Todo lo marcado «POR PRECISAR» (" + pend.length + ")");
 let ult = "";
@@ -109,5 +111,5 @@ pend.forEach((p) => {
   I.push("- **" + p.donde + ":** " + p.texto);
 });
 I.push("");
-fs.writeFileSync(path.join(OUT, "LEEME.md"), I.join("\n"));
+fs.writeFileSync(path.join(OUT, "LEEME.md"), I.join("\n") + (mod === "tyo" ? "" : "\n"));
 console.log("Generado: docs/revision-study-" + mod + "/ · " + n + " temas · " + pend.length + " POR PRECISAR");

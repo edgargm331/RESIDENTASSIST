@@ -76,6 +76,12 @@ def main():
           "- **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: %d reactivos, %d aprobados." % tuple(resumen.get("enarm", [0, 0])),
           "- **Study:** los 10 temas de TyO en revisión aprobados; después las troncales (MI, Cx, GyO, Pedi).",
           "- **Orden sugerido de revisión:** primero lo que ya está «en revisión», luego troncales con más borradores."]
+    hojas = sorted(glob.glob(os.path.join(ROOT, "docs", "revision-*", "LEEME.md")))
+    if hojas:
+        L += ["", "## Hojas de revisión disponibles", ""]
+        for rp in hojas:
+            carpeta = os.path.basename(os.path.dirname(rp))
+            L.append("- [%s/LEEME.md](%s/LEEME.md)" % (carpeta, carpeta))
     p = os.path.join(ROOT, "docs", "TABLERO-CONTENIDO.md")
     with io.open(p, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
