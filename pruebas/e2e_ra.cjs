@@ -206,9 +206,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.8', 'urg-assist-v1.16', 'geri-assist-v1.19', 'anest-assist-v1.20', 'tyo-assist-v74', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
-  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v74')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('TyO v74: la caché tyo-assist-v74 contiene RACore y el Escriba (ra-scribe-1.1 .js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.9', 'urg-assist-v1.16', 'geri-assist-v1.19', 'anest-assist-v1.20', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v75')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('TyO v75: la caché tyo-assist-v75 contiene RACore, Escriba 1.1 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.20')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.20 contiene /core/ra-cie10-1.0.js, /core/ra-ritmo-1.0.js y /core/ra-metrics-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js') && hubCieCache.includes('/core/ra-metrics-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
@@ -299,8 +299,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await stPage.reload(); await stPage.waitForTimeout(800);
     await stPage.evaluate(() => navigator.serviceWorker.ready);
     await stPage.waitForTimeout(400);
-    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v0.9')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('Study: caché study-v0.9 contiene 145 recursos (ra-core-1.1.js, ra-ritmo-1.0.js, modulos.json, TyO/MI/Cx/GyO/Pedi/Psiq/Radio)', stCache.length === 145 && ['/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
+    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v1.0')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('Study: caché study-v1.0 contiene 145 recursos (ra-core-1.1.js, ra-ritmo-1.0.js, modulos.json, TyO/MI/Cx/GyO/Pedi/Psiq/Radio)', stCache.length === 145 && ['/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
     await ctx.setOffline(true);
     let stOff = 'sin datos';
     try { await stPage.reload(); await stPage.waitForTimeout(700); stOff = await stPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { stOff = 'error: ' + x.message; }
@@ -430,8 +430,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.8')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.1 .js y .css), plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.9')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.1 .js y .css), RAStudyLink 1.0, plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
   try { await mg.reload(); await mg.waitForTimeout(800); mgOff = await mg.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_PLANTILLAS && window.RECETA_PLANTILLAS.length) + ' ' + (window.RECETA_PLANTILLAS_PED && window.RECETA_PLANTILLAS_PED.length) + ' ' + document.title); } catch (x) { mgOff = 'error: ' + x.message; }
@@ -461,9 +461,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.20', /Cx Assist/, '1.1'],
+    ['cx', 'cx-assist-v1.21', /Cx Assist/, '1.1'],
     ['gyo', 'gyo-assist-v1.21', /GyO Assist/, '1.1'],
-    ['mi', 'mi-assist-v1.20', /MI Assist/, '1.1'],
+    ['mi', 'mi-assist-v1.21', /MI Assist/, '1.1'],
     ['pedi', 'pedi-assist-v1.24', /Pedi Assist/, '1.1'],
     ['orl', 'orl-assist-v1.15', /ORL Assist/, '1.1'],
     ['oftalmo', 'oftalmo-assist-v1.15', /Oftalmo Assist/, '1.1'],
@@ -819,7 +819,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       if (cl) cl.click();
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, noRec0, hasConsent, noRec1, closed: !document.querySelector('.ras-bg.open') };
     });
-    ok('MG v1.8 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', s1.ver === '1.1.0' && s1.open && s1.hasEsc && s1.noRec0 && s1.hasConsent && s1.noRec1 && s1.closed, JSON.stringify(s1));
+    ok('MG v1.9 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', s1.ver === '1.1.0' && s1.open && s1.hasEsc && s1.noRec0 && s1.hasConsent && s1.noRec1 && s1.closed, JSON.stringify(s1));
     await pagesA.pedi.evaluate(() => { const b = document.querySelector('#nota-scribe-host .ras-launch'); if (b) b.click(); });
     await pagesA.pedi.waitForTimeout(150);
     const pediS1 = await pagesA.pedi.evaluate(() => {
@@ -862,7 +862,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       if (cl) cl.click();
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, hasConsent, noRec: noRec0 && noRec1, closed: !document.querySelector('.ras-bg.open') };
     });
-    ok('TyO v74 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', tyoS1.ver === '1.1.0' && tyoS1.open && tyoS1.hasEsc && tyoS1.hasConsent && tyoS1.noRec && tyoS1.closed, JSON.stringify(tyoS1));
+    ok('TyO v75 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', tyoS1.ver === '1.1.0' && tyoS1.open && tyoS1.hasEsc && tyoS1.hasConsent && tyoS1.noRec && tyoS1.closed, JSON.stringify(tyoS1));
   }
 
   // Hub v0.20 RAMetrics 1.0 (Modo A sin red): opt-in apagado por defecto, vista previa obligatoria, feedback numérico y reinicio
@@ -1068,6 +1068,54 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       };
     });
     ok('Geri/Anest/Urg v1.x HC NOM-004: RAHCUi 1.0 montado y Anest agrega NOM-006 a nota bajo clave anest_hc', Object.values(mounted2).every(Boolean) && anestHcOk.hasNota && anestHcOk.valid, JSON.stringify({ mounted2, anestHcOk }));
+  }
+
+  // Resident Study v1.0 (audio offline + deep-link multi-especialidad) y RAStudyLink 1.0 en TyO/MG/MI/Cx
+  {
+    const stDl = await page('/apps/study/#mod=mi&tema=cetoacidosis-diabetica');
+    await stDl.addLocatorHandler(stDl.locator('#sheet.open #sheet-actions button', { hasText: 'Más tarde' }), async (b) => { await b.click(); await stDl.waitForTimeout(200); });
+    await stDl.waitForSelector('#study-audio-bar', { timeout: 6000 });
+    const stV10 = await stDl.evaluate(async () => {
+      const chip = (document.getElementById('mod-chip') || {}).textContent || '';
+      const back = document.querySelector('#tema-body a[href="../mi/"]');
+      const bar = !!document.getElementById('study-audio-bar') && !!document.getElementById('btn-audio-play') && !!document.getElementById('audio-rate');
+      const r = await window.STUDY_SELF_TEST_RUN();
+      const res = r && (r.filter((x) => x.pass).length + '/' + r.length);
+      return { chip, hasBack: !!(back && /Volver a MI/.test(back.textContent || '')), bar, res };
+    });
+    await stDl.close();
+    ok('Study v1.0: deep-link #mod=mi&tema=cetoacidosis-diabetica abre resumen con audio offline, «Volver a MI» y autodiagnóstico 64/64', stV10.chip === 'MI' && stV10.hasBack && stV10.bar && stV10.res === '65/65', JSON.stringify(stV10));
+
+    const studyMounted = {};
+    for (const [id, pg] of [['tyo', tyo], ['mg', mg], ['mi', pagesA.mi], ['cx', pagesA.cx]]) {
+      studyMounted[id] = await pg.evaluate(() => !!(window.RAStudyLink && window.RAStudyLink.version === '1.0.0' && document.getElementById('btn-ra-study-open')));
+    }
+    const cacheMiCx = await hub.evaluate(async () => {
+      const check = async (cn) => {
+        try {
+          const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
+          return ['/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => ps.includes(a));
+        } catch (_) { return false; }
+      };
+      return (await check('mi-assist-v1.21')) && (await check('cx-assist-v1.21'));
+    });
+    await tyo.evaluate(() => {
+      const t = document.querySelector('[data-tab="tab-notas"]');
+      if (t) t.click();
+    });
+    await tyo.waitForSelector('#btn-ra-study-open', { timeout: 4000 });
+    const lsBeforeSl = await ls(tyo);
+    await tyo.click('#btn-ra-study-open');
+    await tyo.waitForSelector('#ra-study-modal.open', { timeout: 4000 });
+    const tyoModalOk = await tyo.evaluate(() => {
+      const lnk = document.getElementById('ra-study-suggested-link');
+      const href = lnk ? (lnk.getAttribute('href') || '') : '';
+      return /^\.\.\/study\/#mod=tyo&tema=[a-z0-9-]+$/.test(href);
+    });
+    await tyo.click('#btn-ra-study-close');
+    const lsAfterSl = await ls(tyo);
+    const closedSl = !(await tyo.evaluate(() => !!document.querySelector('#ra-study-modal.open')));
+    ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.9, MI v1.21 y Cx v1.21; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
   }
 
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));

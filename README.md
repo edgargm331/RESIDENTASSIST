@@ -11,10 +11,10 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.8     (131 pruebas · 65 plantillas · Salud mental 5 · Prevención 3 · Escriba 1.1 audio · nota a Expediente)
-    ├── cx/    Cx Assist v1.20    (73 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
+    ├── mg/    MG Assist v1.9     (134 pruebas · 65 plantillas · Salud mental 5 · Prevención 3 · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
+    ├── cx/    Cx Assist v1.21    (76 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
     ├── gyo/   GyO Assist v1.21   (82 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · nota a Expediente)
-    ├── mi/    MI Assist v1.20    (80 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
+    ├── mi/    MI Assist v1.21    (83 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
     ├── pedi/  Pedi Assist v1.24  (84 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · nota a Expediente)
     ├── psiq/  Psiq Assist v1.17  (71 pruebas · HC NOM-004 · Escriba 1.1 audio apagado · SW drain · nota a Expediente)
     ├── urg/   Urg Assist v1.16   (78 pruebas · ES5 · HC NOM-004 · Escriba 1.1 audio · SW drain · nota a Expediente)
@@ -27,10 +27,10 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── derma/ Derma Assist v1.7 (90 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
     ├── uci/   UCI Assist v1.7   (89 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente, medicina crítica)
     ├── receta/ Recetario v1.29     (131 pruebas, Expediente Fase 1–4: Historia clínica NOM-004 + Consentimiento informado + Resultados cifrados LAB + gráficas SVG de vitales + Resumen clínico PDF, notas SOAP con adenda e inbox universal `#importar-nota` para 15 especialidades + `#modal-nota-import`, bóveda cifrada, alertas RIS + R1/anafilaxia + nitrato+PDE5 + doble anticoagulante, 65 plantillas en 11 especialidades + «Mis plantillas», CIE-10 OMS, recibe recetas de especialidades, agenda, estudios y referencia, 403 genéricos, sin IA)
-    ├── study/ Resident Study v0.9 (59 pruebas, motor de estudio offline SM-2, pestaña Plan de estudio sincronizable con Ritmo, 15 especialidades activas con 120 temas)
+    ├── study/ Resident Study v1.0 (64 pruebas, audio offline `speechSynthesis`, enlace directo `#mod=&tema=`, motor SM-2, Plan + Ritmo, 15 especialidades con 120 temas)
     ├── enarm/ ENARM Assist v1.11 (72 pruebas, esquema 1.1 con dificultad en 280 reactivos [94 casos], filtros y desglose, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
     ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)
-    └── tyo/   TyO Assist v74    (100 pruebas · Escriba 1.1 audio · puente v31 · nota a Expediente)
+    └── tyo/   TyO Assist v75    (103 pruebas · Escriba 1.1 audio · puente v31 · nota a Expediente · «Estudiar este tema»)
 ```
 
 TyO ya vive en `apps/tyo/` y el Hub abre su tarjeta ahí (`./apps/tyo/`); sus datos se migraron el 2 dic 2026. `tyoassistx.edgargm331.workers.dev` se conserva solo como respaldo propio del médico.

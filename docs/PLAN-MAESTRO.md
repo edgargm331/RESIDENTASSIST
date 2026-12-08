@@ -221,7 +221,7 @@
 - ✅ MG v1.7: salud mental (`23b4025`, fila 95: PHQ-9, GAD-7, C-SSRS + NOM-025, AUDIT-C y Fagerström + 5A; fármacos siguen `POR PRECISAR`).
 - ✅ MG v1.8: prevención del adulto (`acd1bce`, fila 97: tamizajes NOM-041/NOM-014/colon/próstata, vacunación adulto y OMS MEC / NOM-005).
 - ✅ Historia clínica NOM-004 extensible completa (9/9 apps en `core/ra-hc-ui-1.0.js` + `.css`, filas 98–99): Tanda 1 Plantilla A `GyO v1.21` (`a3160bd`, 82 pruebas), `Pedi v1.24` (`25adb33`, 84), `ORL v1.15` (`cc206e7`, 90), `Oftalmo v1.15` (`7d0721a`, 88), `Radio v1.12` (`aa3a83c`, 71); y Tanda 2 (`0335cb4`) `Psiq v1.17` (`9ad156b`, 71), `Geri v1.19` (`dcc4fa1`, 76), `Anest v1.20` (`4fa9cf8`, 87) y `Urg v1.16` (`30792a4`, 78).
-- Study (siguiente): audio y «Estudiar este tema» desde cada app.
+- ✅ Study v1.0 (`d41693f`, 64 pruebas, fila 100: audio offline `speechSynthesis` + deep-link multi-especialidad `#mod=&tema=`) y conector `RAStudyLink 1.0` (`56bfb8f`, «Estudiar este tema») conectado en las 4 troncales prioritarias: `TyO v75` (`18cea0c`, 103 pruebas), `MG v1.9` (`47c7303`, 134), `MI v1.21` (`1ab5b5d`, 83) y `Cx v1.21` (`3ffebe9`, 76). Pendiente para siguiente tanda si el médico lo solicita: conectar `RAStudyLink 1.0` en las demás especialidades.
 - ✅ Recetario v1.29 (`1bd00d4`, fila 96):
   - ✅ alerta R1 de penicilina / anafilaxia;
   - ✅ interacción nitrato + inhibidor de PDE5;
