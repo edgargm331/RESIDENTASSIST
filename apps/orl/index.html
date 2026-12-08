@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       ORL Assist v1.14 · Tema "Base44" (Núcleo Resident Assist)
+       ORL Assist v1.15 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -639,7 +639,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · ORL</span>
-        <h1>ORL Assist <span class="spec-pill">ORL · v1.14</span></h1>
+        <h1>ORL Assist <span class="spec-pill">ORL · v1.15</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1189,6 +1189,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
     </section>
@@ -1302,7 +1303,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>ORL Assist v1.14</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>ORL Assist v1.15</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1376,7 +1377,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.14</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.15</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1416,8 +1417,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (87 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (87)</button>
+        <h4>Autodiagnóstico determinístico (90 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (90)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1517,8 +1518,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
+  <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1526,7 +1530,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → ORL ASSIST)
       ======================================================= */
-      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.14", prefix: "ra_v1_" };
+      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.15", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1535,6 +1539,8 @@
       /* v1.1 · Resident Assist en un solo origen (residentassist.app/apps/<id>/):
          lo clínico de esta app va con prefijo propio; médico, puente, tema, rol y plazo del historial se comparten. */
       const APP_KEY = "orl";
+      let raHc = null;
+      function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (_) {} }
       const KA = (name) => APP_META.prefix + APP_KEY + "_" + name;
       const RA_SHARED = ["theme", "conn_mode", "proxy_url", "proxy_token", "apikey", "model", "rol", "hist_ttl"];
       const RA_LEGACY_OWN = ["fichas", "active_ficha", "history", "modules"];
@@ -2610,6 +2616,21 @@
         m.classList.add("open");
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+      try {
+        if (window.RAHCUi && window.RAHC && $("ra-hc-host")) {
+          raHc = window.RAHCUi.mount({
+            host: $("ra-hc-host"),
+            core: window.RAHC,
+            app: APP_KEY,
+            appName: APP_META.name,
+            storageKey: KA("hc"),
+            getPatient: getActiveFicha,
+            getMedico: readMedico,
+            onAppendToNota: (txt) => appendToNota(txt),
+            onToast: showToast
+          });
+        }
+      } catch (_) { raHc = null; }
 
       $("btn-receta-save").addEventListener("click", () => { const t = buildRecetaText(); if (t) saveToHistory("Receta · " + (rxState.diag || activeProto), t); });
 
@@ -3167,6 +3188,7 @@
           $("kpi-px-status").textContent = "Sin Px"; $("kpi-px-sub").textContent = "Toca para capturar ficha";
         }
         $("urg-entrega-sub").textContent = fichas.length ? fichas.length + " paciente(s) activos en turno" : "Sin pacientes capturados";
+        raHcRefresh();
       }
 
       function syncFichaToApp(f) {
@@ -3298,6 +3320,7 @@
       });
       $("btn-ficha-borrar-todos").addEventListener("click", async () => {
         if (!await appConfirm("Borrar pacientes", "¿Eliminar todas las fichas locales de este turno?")) return;
+        try { localStorage.removeItem(KA("hc")); } catch {}
         raScribePurge(); fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
       });
 
@@ -3480,6 +3503,7 @@
       });
       $("btn-end-shift").addEventListener("click", async () => {
         if (!await appConfirm("Fin de guardia (LFPDPPP)", "¿Borrar todo el historial y las fichas de pacientes de este dispositivo?")) return;
+        try { localStorage.removeItem(KA("hc")); } catch {}
         raScribePurge(); historyItems = []; fichas = []; activeFichaId = null;
         saveHistoryStore(); saveFichas(); renderHistory();
         showToast("Fin de guardia: datos locales purgados.");
@@ -4218,6 +4242,24 @@
               paraPedMl(80).mg === 1000 && paraPedMl(16).mg === 240 &&
               ORL_DRUGS.amoxicilina_susp.maxTxt.indexOf("2,000 mg por toma y 4,000 mg/día") !== -1 &&
               ORL_DRUGS.paracetamol_ped.maxTxt.indexOf("máx. 1,000 mg") !== -1;
+          }],
+          ["v1.15 Historia Clínica NOM-004: RAHC 1.0 y RAHCUi 1.0 montados y selfTest interno 10/10", () => {
+            if (!window.RAHC || !window.RAHCUi || !raHc || !$("btn-ra-hc-open")) return false;
+            const res = window.RAHCUi.selfTest(window.RAHC);
+            return Array.isArray(res) && res.length === 10 && res.every((x) => x.pass);
+          }],
+          ["v1.15 Historia Clínica NOM-004: perfil orl valida documento, llena exploración y genera texto clínico", () => {
+            if (!window.RAHC || !window.RAHCUi) return false;
+            const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "orl" }), "orl", { otoscopia: "Membrana timpánica abombada OD", cuello: "Sin adenomegalias" }, window.RAHC);
+            const txt = window.RAHCUi.buildTexto(doc, readMedico(), "orl", window.RAHC);
+            return window.RAHC.validar(doc).ok === true && doc.exploracion.cabeza.indexOf("Otoscopia") !== -1 && doc.exploracion.cuello === "Sin adenomegalias" && doc.identificacion.extendida === null && doc.firma.metodo === "ninguna" && txt.indexOf("SECCIÓN CLÍNICA") !== -1 && txt.indexOf("Otoscopia") !== -1;
+          }],
+          ["v1.15 Historia Clínica NOM-004: clave ra_v1_orl_hc aislada con raIsOwn y buildPrintHtml escapa HTML", () => {
+            if (!window.RAHC || !window.RAHCUi) return false;
+            const k = KA("hc");
+            const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "orl" }), "orl", { notas: "<script>alert(1)<\/script>Otalgia" }, window.RAHC);
+            const h = window.RAHCUi.buildPrintHtml(doc, readMedico(), "orl", window.RAHC);
+            return k === "ra_v1_orl_hc" && raIsOwn(k) === true && !raIsShared(k) && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
           }]
         ];
         let ok = 0; const fails = [];
