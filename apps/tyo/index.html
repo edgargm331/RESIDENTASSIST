@@ -14,6 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bgm' x1='0' y1='0' x2='0.35' y2='1'%3E%3Cstop offset='0' stop-color='%2327231c'/%3E%3Cstop offset='0.55' stop-color='%23141311'/%3E%3Cstop offset='1' stop-color='%230b0b0c'/%3E%3C/linearGradient%3E%3CradialGradient id='glm' cx='0.5' cy='0.36' r='0.62'%3E%3Cstop offset='0' stop-color='%23d6a540' stop-opacity='0.18'/%3E%3Cstop offset='1' stop-color='%23d6a540' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='crm' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6f1e6'/%3E%3Cstop offset='1' stop-color='%23e4d9c4'/%3E%3C/linearGradient%3E%3ClinearGradient id='aum' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ebc672'/%3E%3Cstop offset='1' stop-color='%23b98a2e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='0' fill='url(%23bgm)'/%3E%3Crect width='512' height='512' fill='url(%23glm)'/%3E%3Cg transform='translate(256 256) rotate(-38) scale(1.62)'%3E%3Cg fill='url(%23crm)'%3E%3Cpath d='M -15.0 -78.0 C -9.5 -28.666666666666668, -9.5 28.666666666666668, -15.0 78.0 L 15.0 78.0 C 9.5 28.666666666666668, 9.5 -28.666666666666668, 15.0 -78.0 Z'/%3E%3Ccircle cx='-15' cy='-86.0' r='27.5'/%3E%3Ccircle cx='17.5' cy='-82.0' r='23.5'/%3E%3Ccircle cx='-16' cy='86.0' r='25.0'/%3E%3Ccircle cx='16' cy='86.0' r='25.0'/%3E%3C/g%3E%3Crect x='-22.0' y='-10' width='44' height='20' rx='5' fill='url(%23aum)'/%3E%3Crect x='-22.0' y='-10' width='44' height='5' rx='2.5' fill='%23fff' opacity='0.22'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
+  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <title>TyO Assist — Atlas &amp; Guardia Clínica</title>
   <style>
     /* =======================================================
@@ -3245,6 +3246,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-shield"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
           <div class="btn-row no-print hidden" id="nota-pdf-ready">
             <button type="button" class="btn btn-primary btn-sm" id="btn-nota-pdf-share"><svg class="ic"><use href="#i-send"/></svg>Compartir PDF</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-nota-pdf-open"><svg class="ic"><use href="#i-file"/></svg>Abrir PDF</button>
@@ -3488,7 +3490,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v74 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v75 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3539,7 +3541,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v74</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v75</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3669,9 +3671,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (100 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (103 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (100)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (103)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3872,6 +3874,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-study-link-1.0.js"></script>
   <script>
     /* =======================================================
        TyO Assist — CONFIGURACIÓN CENTRAL (v71 · Interfaz Base44)
@@ -3881,8 +3884,8 @@
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "74",
-      versionLabel: "v74 Intuitiva",
+      version: "75",
+      versionLabel: "v75 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -15267,6 +15270,22 @@
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
 
+      let raStudyLink = null;
+      if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
+        try {
+          raStudyLink = window.RAStudyLink.mount({
+            host: $("ra-study-host"),
+            app: "tyo",
+            appName: "TyO Assist",
+            getContext: () => {
+              const p = document.querySelector(".calc-panel.active h2, .calc-panel.active h3, .tab-panel.active h2");
+              const ni = $("nota-input");
+              return [(p ? p.textContent : ""), (ni ? ni.value.slice(0, 140) : "")].join(" ");
+            }
+          });
+        } catch (_) {}
+      }
+
 
       /* =======================================================
          PASOS 5 Y 6: ESTUDIOS — MOTOR DETERMINÍSTICO DE LABS
@@ -18818,6 +18837,34 @@
         raScribePurge();
         const noAudioLs100 = Object.keys(localStorage).every((k) => k.indexOf("scribe_audio") < 0);
         addTest("100. v74 Escriba 1.1: buildRequest sin audio/inlineData, callGemini propaga AbortController.signal y purge limpia sin localStorage audio", br100.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson100) && !!gotSig100 && gotSig100.aborted === true && noAudioLs100, "sigAborted=" + Boolean(gotSig100 && gotSig100.aborted));
+
+        const slOk101 = !!(window.RAStudyLink && window.RAStudyLink.version === "1.0.0" && raStudyLink && $("btn-ra-study-open"));
+        const slSt101 = slOk101 ? window.RAStudyLink.selfTest() : [];
+        const slPass101 = slSt101.filter((x) => x.pass).length;
+        addTest("101. v75 Study Link 1.0: RAStudyLink montado (#btn-ra-study-open) y selfTest 8/8", slOk101 && slSt101.length === 8 && slPass101 === 8, "selfTest=" + slPass101 + "/" + slSt101.length);
+
+        const slTop102 = slOk101 ? window.RAStudyLink.getTopics("tyo") : [];
+        const slMatch102 = slOk101 ? window.RAStudyLink.matchContext("tyo", "Síndrome compartimental agudo") : null;
+        const slHref102 = slOk101 && slMatch102 ? window.RAStudyLink.buildHref("tyo", slMatch102.slug) : "";
+        addTest("102. v75 Study Link 1.0: catálogo TyO (20 temas) y sugerencia contextual para síndrome compartimental", slTop102.length === 20 && !!slMatch102 && slMatch102.slug === "sindrome-compartimental" && slHref102 === "../study/#mod=tyo&tema=sindrome-compartimental", (slMatch102 ? slMatch102.slug : "null"));
+
+        let slModalOk103 = false, slDet103 = "";
+        const lsBefore103 = JSON.stringify(localStorage);
+        try {
+          if (raStudyLink) {
+            raStudyLink.open();
+            const bg = $("ra-study-modal");
+            const lnk = $("ra-study-suggested-link");
+            const href = lnk ? (lnk.getAttribute("href") || "") : "";
+            const isOpen = !!(bg && bg.classList.contains("open"));
+            raStudyLink.close();
+            const isClosed = !(bg && bg.classList.contains("open"));
+            slModalOk103 = isOpen && isClosed && /^\.\.\/study\/#mod=tyo&tema=[a-z0-9-]+$/.test(href);
+            slDet103 = "open=" + isOpen + " closed=" + isClosed + " href=" + href;
+          }
+        } finally { if (raStudyLink) raStudyLink.close(); }
+        const lsSame103 = JSON.stringify(localStorage) === lsBefore103;
+        addTest("103. v75 Study Link 1.0: abrir/cerrar modal #ra-study-modal muestra enlace relativo seguro sin escribir localStorage", slModalOk103 && lsSame103, slDet103 + " lsSame=" + lsSame103);
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
