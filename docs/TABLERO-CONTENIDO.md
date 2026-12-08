@@ -1,0 +1,56 @@
+# Tablero de revisión de contenido
+
+> Generado con `python herramientas/tablero_contenido.py` el 2026-12-07. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
+> Definición de terminado: `docs/PLAN-MAESTRO.md` b). Solo el médico aprueba.
+
+## Resident Study (temas por especialidad)
+
+| Especialidad | Borrador | En revisión | Aprobado | Publicado (live) | Total |
+|---|---|---|---|---|---|
+| tyo | 10 | 10 | 0 | 0 | 20 |
+| cx | 12 | 0 | 0 | 0 | 12 |
+| gyo | 12 | 0 | 0 | 0 | 12 |
+| mi | 12 | 0 | 0 | 0 | 12 |
+| pedi | 12 | 0 | 0 | 0 | 12 |
+| anest | 8 | 0 | 0 | 0 | 8 |
+| mg | 8 | 0 | 0 | 0 | 8 |
+| urg | 8 | 0 | 0 | 0 | 8 |
+| derma | 4 | 0 | 0 | 0 | 4 |
+| geri | 4 | 0 | 0 | 0 | 4 |
+| oftalmo | 4 | 0 | 0 | 0 | 4 |
+| orl | 4 | 0 | 0 | 0 | 4 |
+| psiq | 4 | 0 | 0 | 0 | 4 |
+| radio | 4 | 0 | 0 | 0 | 4 |
+| uci | 4 | 0 | 0 | 0 | 4 |
+| **Total** | **110** | **10** | **0** | **0** | **120** |
+
+## Bancos de preguntas
+
+| App | Archivo | Estado | Casos | Reactivos | Otros (perlas, etc.) |
+|---|---|---|---|---|---|
+| enarm | `cx-alto-rendimiento.json` | borrador | 5 | 17 | 0 |
+| enarm | `gyo-alto-rendimiento.json` | borrador | 5 | 17 | 0 |
+| enarm | `ingles-medico.json` | borrador | 4 | 12 | 0 |
+| enarm | `mi-alto-rendimiento.json` | borrador | 5 | 18 | 0 |
+| enarm | `pedi-alto-rendimiento.json` | borrador | 5 | 16 | 0 |
+| enarm | `srs-perlas-mx.json` | borrador | 0 | 0 | 72 |
+| usmle | `med.json` | borrador | 18 | 20 | 0 |
+| usmle | `obgyn.json` | borrador | 5 | 5 | 0 |
+| usmle | `peds.json` | borrador | 7 | 8 | 0 |
+| usmle | `perlas-us.json` | borrador | 0 | 0 | 56 |
+| usmle | `psych.json` | borrador | 4 | 4 | 0 |
+| usmle | `step1.json` | borrador | 36 | 40 | 0 |
+| usmle | `surg.json` | borrador | 3 | 3 | 0 |
+| mir | `cx.json` | borrador | 4 | 4 | 0 |
+| mir | `gyo.json` | borrador | 4 | 4 | 0 |
+| mir | `med.json` | borrador | 12 | 13 | 0 |
+| mir | `pedi.json` | borrador | 4 | 4 | 0 |
+| mir | `perlas-es.json` | borrador | 0 | 0 | 30 |
+| mir | `prev.json` | borrador | 4 | 4 | 0 |
+| mir | `psiq.json` | borrador | 2 | 2 | 0 |
+
+## Meta de la Fase 1
+
+- **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: 80 reactivos, 0 aprobados.
+- **Study:** los 10 temas de TyO en revisión aprobados; después las troncales (MI, Cx, GyO, Pedi).
+- **Orden sugerido de revisión:** primero lo que ya está «en revisión», luego troncales con más borradores.
