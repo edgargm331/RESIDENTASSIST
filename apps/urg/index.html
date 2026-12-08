@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="../../core/ra-scribe-1.0.css" />
+  <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
   <title>Urg Assist — Urgencias Médico-Quirúrgicas</title>
   <script>
     (function () {
@@ -1665,7 +1665,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.14 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.15 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2799,7 +2799,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.14</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.15</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2891,7 +2891,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.14</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.15</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2972,7 +2972,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (69 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (75 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3075,7 +3075,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="../../core/ra-core-1.2.js"></script>
-  <script src="../../core/ra-scribe-1.0.js"></script>
+  <script src="../../core/ra-scribe-1.1.js"></script>
   <script>
 (function () {
   "use strict";
@@ -5324,7 +5324,7 @@
       });
     }
 
-  async function callAiBridge(payload) {
+  async function callAiBridge(payload, opts) {
     if (!RAC) raNeedCore();
     var cfg = getAiConfig();
     var url = String(cfg.url || "").trim();
@@ -5334,7 +5334,9 @@
     var headers = RAC.bridge.headers(cfg.token, { tokenHeaders: ["X-RA-Token"], bearer: true, specialty: "urgencias", specialtyHeader: "X-RA-Specialty" });
     var reqBody = Object.assign({ specialty: "urgencias", model: cfg.model || "gemini-2.5-flash" }, payload);
     reqBody = aiGuard(reqBody); /* v1.4: único punto de salida (ra-estricto); no toca imageBase64 */
-    var resp = await fetch(url, { method: "POST", headers: headers, body: JSON.stringify(reqBody) });
+    var fOpts = { method: "POST", headers: headers, body: JSON.stringify(reqBody) };
+    if (opts && opts.signal) fOpts.signal = opts.signal;
+    var resp = await fetch(url, fOpts);
     var data = await resp.json().catch(function () { return {}; });
     if (!resp.ok || data.ok === false) {
       throw new Error(data.error || ("Error HTTP " + resp.status));
@@ -6176,6 +6178,79 @@
       } finally {
         svEl.value = pSv; prEl.value = pPr;
       }
+    })(), "");
+
+    check("72. v1.15 Escriba 1.1: RAScribe 1.1.0, núcleo 18/18, botón Escuchar y consentimiento previo sin grabación activa", (function () {
+      if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribeCtrl) return false;
+      var r = RAScribe.selfTest(RAC), i;
+      if (!r || r.length !== 18) return false;
+      for (i = 0; i < r.length; i++) { if (!r[i].pass) return false; }
+      try {
+        raScribeCtrl.open();
+        var btns = document.querySelectorAll(".ras-bg.open button");
+        var bAudio = null, noRec0 = true, hasConsent = false, noRec1 = true, bCan = null;
+        for (i = 0; i < btns.length; i++) {
+          var t = btns[i].textContent || "";
+          if (/Escuchar/.test(t)) bAudio = btns[i];
+          if (/Detener y transcribir/.test(t)) noRec0 = false;
+        }
+        if (bAudio) bAudio.click();
+        var box = document.querySelector(".ras-consent-box");
+        var bgOpen = document.querySelector(".ras-bg.open");
+        hasConsent = !!box && !!bgOpen && /Consentimiento previo/.test(bgOpen.textContent || "");
+        var btns2 = document.querySelectorAll(".ras-bg.open button");
+        for (i = 0; i < btns2.length; i++) {
+          var t2 = btns2[i].textContent || "";
+          if (/Detener y transcribir/.test(t2)) noRec1 = false;
+          if (t2 === "Cancelar") bCan = btns2[i];
+        }
+        if (bCan) bCan.click();
+        return !!bAudio && noRec0 && hasConsent && noRec1;
+      } finally { raScribeCtrl.close(); }
+    })(), "");
+
+    check("73. v1.15 Escriba 1.1: candado Whisper descarta Gemini o modelo vacío y buildTranscribeRequest usa task transcribir", (function () {
+      var okW = RAScribe.validateTranscribeResponse({ text: "NEWS2 5", model: "@cf/openai/whisper-large-v3-turbo" }).ok === true;
+      var badG = RAScribe.validateTranscribeResponse({ text: "NEWS2 5", model: "gemini-2.5-flash" }).ok === false;
+      var badE = RAScribe.validateTranscribeResponse({ text: "NEWS2 5", model: "" }).ok === false;
+      var tr = RAScribe.buildTranscribeRequest("QUJDRA==", "audio/webm", "urgencias", 0, 1);
+      return okW && badG && badE && tr.task === "transcribir" && tr.specialty === "urgencias";
+    })(), "");
+
+    check("74. v1.15 Escriba 1.1: raScribeWrite devuelve false cuando rechaza sobrescribir vitales/pronóstico y true al reemplazar", (function () {
+      var svEl = $("note-vitals"), prEl = $("note-prog");
+      var pSv = svEl.value, pPr = prEl.value;
+      try {
+        svEl.value = "TA 130/80";
+        var refSv = raScribeWrite("sv:ta", "100/60", "insertar") === false && svEl.value.indexOf("130/80") !== -1;
+        var accSv = raScribeWrite("sv:ta", "100/60", "reemplazar") === true && svEl.value.indexOf("100/60") !== -1;
+        prEl.value = "Grave para la vida y la función";
+        var refPr = raScribeWrite("note-prog", "bueno", "insertar") === false && prEl.value.indexOf("Grave") !== -1;
+        var accPr = raScribeWrite("note-prog", "bueno", "reemplazar") === true && prEl.value.indexOf("Bueno") !== -1;
+        var emptyRef = raScribeWrite("sv:ta", "", "reemplazar") === false;
+        return refSv && accSv && refPr && accPr && emptyRef;
+      } finally { svEl.value = pSv; prEl.value = pPr; }
+    })(), "");
+
+    check("75. v1.15 Escriba 1.1: buildRequest sin audio/inlineData, callAiBridge pasa AbortController.signal y purge limpia sin localStorage audio", (function () {
+      var br = RAScribe.buildRequest("Consentimiento verbal: sí. NEWS2 3", { adapter: URG_SCRIBE_ADAPTER, core: RAC });
+      var brJson = JSON.stringify(br);
+      var ac = new AbortController();
+      var realFetch = window.fetch;
+      var sUrl = localStorage.getItem("ra_v1_proxy_url");
+      var gotSig = null;
+      try {
+        localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/ai");
+        window.fetch = function (_u, o) { gotSig = o && o.signal; return Promise.reject(new Error("sintetica")); };
+        callAiBridge({ prompt: "NEWS2 3" }, { signal: ac.signal }).catch(function () {});
+      } finally {
+        window.fetch = realFetch;
+        if (sUrl === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", sUrl);
+      }
+      raScribePurge();
+      var ks = Object.keys(localStorage), i, noAudioLs = true;
+      for (i = 0; i < ks.length; i++) { if (ks[i].indexOf("scribe_audio") >= 0) noAudioLs = false; }
+      return br.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson) && gotSig === ac.signal && noAudioLs;
     })(), "");
 
     var passed = results.filter(function (r) { return r.pass; }).length;
@@ -7118,7 +7193,7 @@
   }
 
   /* =========================================================================
-   * ESCRIBA CLINICO v1.0 (Fase E3, ES5 puro)
+   * ESCRIBA CLINICO v1.1 (audio con consentimiento, ES5 puro en adaptador)
    * ========================================================================= */
   var raScribeCtrl = null;
   var URG_SCRIBE_ADAPTER = {
@@ -7167,40 +7242,43 @@
     return String(el.value || "");
   }
   function raScribeWrite(id, texto, modo) {
-    if (!id) return;
+    if (!id) return false;
     var val = String(texto || "").trim();
-    if (!val) return;
+    if (!val) return false;
     if (id.indexOf("sv:") === 0) {
       var k = id.slice(3);
       var box = $("note-vitals");
-      if (!box) return;
+      if (!box) return false;
       var cur = String(box.value || "").trim();
       var re = urgSvRegex(k);
       var exists = re.test(cur);
-      if (exists && modo !== "reemplazar") return;
+      if (exists && modo !== "reemplazar") return false;
       var entry = (URG_SV_LABELS[k] || k) + " " + val;
       if (exists && modo === "reemplazar") {
         box.value = cur.replace(re, function (full) {
           var lead = full.charAt(0);
           return (lead === "," || lead === ";" || lead === " ") ? (lead + entry) : entry;
         });
+        saveDraft();
+        return true;
       } else if (!exists) {
         box.value = cur ? (cur + ", " + entry) : entry;
+        saveDraft();
+        return true;
       }
-      saveDraft();
-      return;
+      return false;
     }
     var el = $(id);
-    if (!el) return;
+    if (!el) return false;
     if (id === "note-prog") {
-      if (modo !== "reemplazar" && el.value && el.value !== "Reservado a evolución") return;
+      if (modo !== "reemplazar" && el.value && el.value !== "Reservado a evolución") return false;
       var low = val.toLowerCase();
       if (low.indexOf("bueno") !== -1) el.value = "Bueno para la vida y la función";
       else if (low.indexOf("delicado") !== -1) el.value = "Delicado para la vida, reservado para la función";
       else if (low.indexOf("grave") !== -1) el.value = "Grave para la vida y la función";
       else el.value = "Reservado a evolución";
       saveDraft();
-      return;
+      return true;
     }
     var prev = String(el.value || "").trim();
     if (modo === "reemplazar" || !prev) {
@@ -7209,6 +7287,7 @@
       el.value = prev + "\n" + val;
     }
     saveDraft();
+    return true;
   }
   function raScribeAddPend(lines) {
     if (!Array.isArray(lines) || !lines.length) return;
@@ -7229,9 +7308,35 @@
     }
     renderSbarPanel();
   }
-  function raScribeSend(body) {
+  async function raScribeTranscribe(req, extra) {
+    if (!RAC) raNeedCore();
+    var cfg = getAiConfig();
+    var url = String(cfg.url || "").trim();
+    if (!url) {
+      throw new Error("Configura la URL de tu Puente Cloudflare Worker en Ajustes → Puente IA.");
+    }
+    var headers = RAC.bridge.headers(cfg.token, { tokenHeaders: ["X-RA-Token"], bearer: true, specialty: "urgencias", specialtyHeader: "X-RA-Specialty" });
+    var fOpts = {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({
+        specialty: "urgencias",
+        task: "transcribir",
+        audioBase64: req.audioBase64,
+        mimeType: req.mimeType,
+        chunkIndex: req.chunkIndex,
+        chunkTotal: req.chunkTotal
+      })
+    };
+    if (extra && extra.signal) fOpts.signal = extra.signal;
+    var resp = await fetch(url, fOpts);
+    var data = await resp.json().catch(function () { return {}; });
+    if (!resp.ok || data.ok === false || data.error) throw new Error(data.error || ("Error HTTP " + resp.status));
+    return { text: String(data.text || ""), model: String(data.model || data.provider || "") };
+  }
+  function raScribeSend(body, extra) {
     return Promise.race([
-      callAiBridge(body).then(function (res) {
+      callAiBridge(body, { signal: extra && extra.signal }).then(function (res) {
         return res && res.text ? res.text : "";
       }),
       new Promise(function (_, rej) {
@@ -7276,6 +7381,8 @@
         readField: raScribeRead,
         writeField: raScribeWrite,
         addPendientes: raScribeAddPend,
+        audio: { enabled: true },
+        transcribe: raScribeTranscribe,
         send: raScribeSend
       });
     } catch (e) {}
