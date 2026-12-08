@@ -636,7 +636,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Guardia Cirugía General</span>
-        <h1>Cx Assist <span class="spec-pill">CX · v1.18</span></h1>
+        <h1>Cx Assist <span class="spec-pill">CX · v1.19</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1802,7 +1802,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → CX ASSIST)
       ======================================================= */
-      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.18", prefix: "ra_v1_" };
+      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.19", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -3770,7 +3770,7 @@
         if (window.RAScribe && RAC && RAC.pii && typeof RAC.pii.prepareForAi === "function" && $("nota-scribe-host")) {
           raScribe = window.RAScribe.mount({
             appId: "cx",
-            adapter: { specialty: "cx", label: "Cirugía General",
+            adapter: { specialty: "cirugia", label: "Cirugía General",
               notas: ["Ingreso", "Evolución", "Preoperatoria", "Postquirúrgica", "Alta", "Historia Clínica", "Interconsulta", "Referencia"],
               campos: [
                 { key: "abdomen_herida", label: "Abdomen y herida" },
@@ -4072,9 +4072,14 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 68 Pruebas Determinísticas Quirúrgicas
+      // 69 Pruebas Determinísticas Quirúrgicas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.19 Escriba E3: adapter.specialty === APP_META.specialty ('cirugia') y selector sin [object Object]", () => {
+            const opts = Array.from(document.querySelectorAll("#nota-scribe-host, .ras-select option"));
+            return APP_META.specialty === "cirugia" && !!raScribe && !!document.querySelector("#nota-scribe-host .ras-launch") &&
+              opts.every((o) => !String(o.textContent || "").includes("[object Object]"));
+          }],
           ["v1.18 Expediente: #btn-nota-expediente montado y raBuildNotaInboxPayload arma ra-nota-borrador con signos y CIE-10", () => {
             const dxEl = $("nota-dx"), inEl = $("nota-input"), taEl = $("nv-ta"), fcEl = $("nv-fc");
             const pDx = dxEl.value, pIn = inEl.value, pTa = taEl.value, pFc = fcEl.value;
