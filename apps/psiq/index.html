@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="../../core/ra-scribe-1.0.css" />
+  <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
   <title>Psiq Assist — Psiquiatría Clínica y Urgencias</title>
   <script>
     (function () {
@@ -1400,7 +1400,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.15 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.16 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1590,7 +1590,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.15</span></h1>
+          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.16</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2406,7 +2406,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.15 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.16 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2498,9 +2498,9 @@
         <div class="alert" id="cfg-bk-status"></div>
       </div>
       <div class="modal-section">
-        <h4>4. Suite de 60 Pruebas Determinísticas</h4>
+        <h4>4. Suite de 68 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 62 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 68 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -2568,7 +2568,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="../../core/ra-core-1.2.js"></script>
-  <script src="../../core/ra-scribe-1.0.js"></script>
+  <script src="../../core/ra-scribe-1.1.js"></script>
   <script>
   (function () {
     "use strict";
@@ -4373,7 +4373,7 @@
     ======================================================= */
     const RA_INBOX_KEY = "ra_v1_receta_inbox";
     const RA_INBOX_TTL = 10 * 60 * 1000;
-    const RA_PSIQ_VERSION = "1.15";
+    const RA_PSIQ_VERSION = "1.16";
     /* Claves de RX_CATALOG que NO existen en apps/receta/catalogo.js: catId vacío (el Recetario las resuelve por RX_ALIAS). */
     const RA_CATID_AUSENTE = ["valproato"];
     function raRecetarioEnabled(items, lockRes) {
@@ -4976,7 +4976,7 @@
     }
 
     // Puente IA Cloudflare Worker (Pulir Nota + Vision IA)
-    async function callAiBridge(payload) {
+    async function callAiBridge(payload, opts) {
       if (!RAC) raNeedCore();
       payload = aiGuard(payload); /* v1.5: único punto de salida (ra-estricto); si bloquea, lanza y no hay fetch */
       const bridge = raBridgeGet();
@@ -4985,11 +4985,13 @@
       if (!url || token.length < 16) {
         throw new Error("Configura URL y token (mín. 16 caracteres) en Ajustes → Puente IA.");
       }
-      const resp = await fetch(url, {
+      const fOpts = {
         method: "POST",
         headers: RAC.bridge.headers(token, { tokenHeaders: ["X-RA-Token", "X-TyO-Token"], specialty: "psiquiatria", specialtyHeader: "X-RA-Specialty" }),
         body: JSON.stringify(payload)
-      });
+      };
+      if (opts && opts.signal) fOpts.signal = opts.signal;
+      const resp = await fetch(url, fOpts);
       const data = await resp.json().catch(() => null);
       if (!resp.ok) {
         throw new Error((data && data.error) || "Error HTTP " + resp.status);
@@ -5996,6 +5998,58 @@
           } finally {
             box.value = prev;
           }
+        }],
+        ["65. v1.16 Escriba 1.1: RAScribe 1.1.0, núcleo 18/18 y candado Psiq con audio APAGADO por defecto (fila 89)", () => {
+          if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribeCtrl) return false;
+          const r = RAScribe.selfTest(RAC);
+          if (r.length !== 18 || !r.every((x) => x.pass)) return false;
+          if (RAScribe.audioAllowedFor("psiq", { audio: { enabled: true, allowPsiq: false } }) !== false) return false;
+          if (RAScribe.audioAllowedFor("psiq", { audio: { enabled: true } }) !== false) return false;
+          try {
+            raScribeCtrl.open();
+            const btns = Array.from(document.querySelectorAll(".ras-bg.open button"));
+            const noEscuchar = !btns.some((x) => /Escuchar/.test(x.textContent || ""));
+            const noGrabar = !btns.some((x) => /Detener y transcribir/.test(x.textContent || ""));
+            return noEscuchar && noGrabar;
+          } finally { raScribeCtrl.close(); }
+        }],
+        ["66. v1.16 Escriba 1.1: candado Whisper descarta Gemini o modelo vacío y buildTranscribeRequest usa task transcribir", () => {
+          const okW = RAScribe.validateTranscribeResponse({ text: "afecto eutímico", model: "@cf/openai/whisper-large-v3-turbo" }).ok === true;
+          const badG = RAScribe.validateTranscribeResponse({ text: "afecto eutímico", model: "gemini-2.5-flash" }).ok === false;
+          const badE = RAScribe.validateTranscribeResponse({ text: "afecto eutímico", model: "" }).ok === false;
+          const tr = RAScribe.buildTranscribeRequest("QUJDRA==", "audio/webm", "psiquiatria", 0, 1);
+          return okW && badG && badE && tr.task === "transcribir" && tr.specialty === "psiquiatria";
+        }],
+        ["67. v1.16 Escriba 1.1: raScribeWrite devuelve false cuando rechaza sobrescribir vitales y true al escribir", () => {
+          const box = $("n04-sv"), prev = box.value;
+          try {
+            box.value = "TA 125/80";
+            const refused = raScribeWrite("sv:ta", "110/70", "insertar") === false && box.value.includes("125/80");
+            const accepted = raScribeWrite("sv:ta", "110/70", "reemplazar") === true && box.value.includes("110/70");
+            const emptyRef = raScribeWrite("sv:ta", "", "reemplazar") === false;
+            return refused && accepted && emptyRef;
+          } finally { box.value = prev; }
+        }],
+        ["68. v1.16 Escriba 1.1: buildRequest sin audio/inlineData, callAiBridge pasa AbortController.signal y purge limpia sin localStorage audio", () => {
+          const br = RAScribe.buildRequest("Consentimiento verbal: sí. Orientado en 3 esferas", { adapter: PSIQ_SCRIBE_ADAPTER, core: RAC });
+          const brJson = JSON.stringify(br);
+          const ac = new AbortController();
+          const realFetch = window.fetch;
+          const sUrl = localStorage.getItem("ra_v1_proxy_url"), sTok = localStorage.getItem("ra_v1_proxy_token");
+          let gotSig = null;
+          try {
+            localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/ai");
+            localStorage.setItem("ra_v1_proxy_token", "tok-prueba-1234567890");
+            window.fetch = (_u, o) => { gotSig = o && o.signal; return Promise.reject(new Error("sintetica")); };
+            callAiBridge({ prompt: "EM tranquilo" }, { signal: ac.signal }).catch(() => {});
+          } finally {
+            window.fetch = realFetch;
+            if (sUrl === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", sUrl);
+            if (sTok === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", sTok);
+          }
+          raScribePurge();
+          const noAudioLs = Object.keys(localStorage).every((k) => k.indexOf("scribe_audio") < 0);
+          return br.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson) && gotSig === ac.signal && noAudioLs;
         }]
       ];
 
@@ -6013,7 +6067,7 @@
     }
 
     // =========================================================================
-    // 14B. ESCRIBA CLINICO v1.0 CON CANDADO DE RIESGO SUICIDA (Fase E3)
+    // 14B. ESCRIBA CLINICO v1.1 CON CANDADO DE RIESGO SUICIDA (audio apagado por defecto, fila 89)
     // =========================================================================
     let raScribeCtrl = null;
     const PSIQ_SCRIBE_ADAPTER = {
@@ -6066,30 +6120,32 @@
       return el ? String(el.value || "") : "";
     }
     function raScribeWrite(id, texto, modo) {
-      if (!id) return;
+      if (!id) return false;
       const val = String(texto || "").trim();
-      if (!val) return;
+      if (!val) return false;
       if (id.startsWith("sv:")) {
         const k = id.slice(3);
         const box = $("n04-sv");
-        if (!box) return;
+        if (!box) return false;
         const cur = String(box.value || "").trim();
         const re = psiqSvRegex(k);
         const exists = re.test(cur);
-        if (exists && modo !== "reemplazar") return;
+        if (exists && modo !== "reemplazar") return false;
         const entry = (PSIQ_SV_LABELS[k] || k) + " " + val;
         if (exists && modo === "reemplazar") {
           box.value = cur.replace(re, (full) => {
             const lead = full.charAt(0);
             return (lead === "," || lead === ";" || lead === " ") ? (lead + entry) : entry;
           });
+          return true;
         } else if (!exists) {
           box.value = cur ? (cur + ", " + entry) : entry;
+          return true;
         }
-        return;
+        return false;
       }
       const el = $(id);
-      if (!el) return;
+      if (!el) return false;
       const prev = String(el.value || "").trim();
       if (modo === "reemplazar" || !prev) {
         el.value = val;
@@ -6097,6 +6153,7 @@
         el.value = prev + "\n" + val;
       }
       if (id === "nota-raw") updateNoteStats();
+      return true;
     }
     function raScribeAddPend(lines) {
       if (!Array.isArray(lines) || !lines.length) return;
@@ -6121,6 +6178,32 @@
         $("ficha-pend").value = f.pend;
       }
       if ($("modal-entrega").classList.contains("open")) renderEntregaModal();
+    }
+    async function raScribeTranscribe(req, extra) {
+      if (!RAC) raNeedCore();
+      const bridge = raBridgeGet();
+      const url = String(bridge.url || "").trim();
+      const token = String(bridge.token || "").trim();
+      if (!url || token.length < 16) {
+        throw new Error("Configura URL y token (mín. 16 caracteres) en Ajustes → Puente IA.");
+      }
+      const fOpts = {
+        method: "POST",
+        headers: RAC.bridge.headers(token, { tokenHeaders: ["X-RA-Token", "X-TyO-Token"], specialty: "psiquiatria", specialtyHeader: "X-RA-Specialty" }),
+        body: JSON.stringify({
+          specialty: "psiquiatria",
+          task: "transcribir",
+          audioBase64: req.audioBase64,
+          mimeType: req.mimeType,
+          chunkIndex: req.chunkIndex,
+          chunkTotal: req.chunkTotal
+        })
+      };
+      if (extra && extra.signal) fOpts.signal = extra.signal;
+      const resp = await fetch(url, fOpts);
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || (data && data.ok === false) || (data && data.error)) throw new Error((data && data.error) || ("Error HTTP " + resp.status));
+      return { text: String((data && data.text) || ""), model: String((data && (data.model || data.provider)) || "") };
     }
     function raScribePurge() {
       if (raScribeCtrl && typeof raScribeCtrl.purge === "function") {
@@ -6166,7 +6249,9 @@
           readField: raScribeRead,
           writeField: raScribeWrite,
           addPendientes: raScribeAddPend,
-          send: (body) => Promise.race([callAiBridge(body), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
+          audio: { enabled: true, allowPsiq: false },
+          transcribe: raScribeTranscribe,
+          send: (body, extra) => Promise.race([callAiBridge(body, { signal: extra && extra.signal }), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
         });
       } catch (_) {}
     }
