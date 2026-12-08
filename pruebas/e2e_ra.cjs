@@ -327,7 +327,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.click('.nav-btn[data-tab="casos"]');
     await enPage.waitForSelector('#f-dif [data-fd]', { timeout: 4000 });
     const enDifCount = await enPage.evaluate(() => document.querySelectorAll('#f-dif [data-fd]').length);
-    ok('ENARM v1.6: autodiagnóstico 67/67 + integridad y chips de dificultad #f-dif', enSelf === '68/68' && enDifCount === 4, JSON.stringify({ enSelf, enDifCount }));
+    ok('ENARM v1.7: autodiagnóstico 68/68 + integridad y chips de dificultad #f-dif', enSelf === '69/69' && enDifCount === 4, JSON.stringify({ enSelf, enDifCount }));
     const enFoco = await enPage.evaluate(async () => {
       document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
       document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
@@ -346,8 +346,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.6')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM v1.6: caché enarm-v1.6 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds (escritorio) y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.7')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('ENARM v1.7: caché enarm-v1.7 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds (escritorio) y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }
@@ -461,29 +461,29 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.19', /Cx Assist/],
-    ['gyo', 'gyo-assist-v1.19', /GyO Assist/],
-    ['mi', 'mi-assist-v1.19', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.22', /Pedi Assist/],
-    ['orl', 'orl-assist-v1.13', /ORL Assist/],
-    ['oftalmo', 'oftalmo-assist-v1.13', /Oftalmo Assist/],
-    ['radio', 'radio-assist-v1.10', /Radio Assist/],
-    ['derma', 'derma-assist-v1.6', /Derma Assist/],
-    ['uci', 'uci-assist-v1.6', /UCI Assist/]
+    ['cx', 'cx-assist-v1.20', /Cx Assist/, '1.1'],
+    ['gyo', 'gyo-assist-v1.20', /GyO Assist/, '1.1'],
+    ['mi', 'mi-assist-v1.20', /MI Assist/, '1.1'],
+    ['pedi', 'pedi-assist-v1.23', /Pedi Assist/, '1.1'],
+    ['orl', 'orl-assist-v1.13', /ORL Assist/, '1.0'],
+    ['oftalmo', 'oftalmo-assist-v1.13', /Oftalmo Assist/, '1.0'],
+    ['radio', 'radio-assist-v1.10', /Radio Assist/, '1.0'],
+    ['derma', 'derma-assist-v1.6', /Derma Assist/, '1.0'],
+    ['uci', 'uci-assist-v1.6', /UCI Assist/, '1.0']
   ];
   const pagesA = {};
-  for (const [id, cache, tit] of extraA) {
+  for (const [id, cache, tit, sv] of extraA) {
     pagesA[id] = await page('/apps/' + id + '/');
     await pagesA[id].waitForTimeout(400);
     await pagesA[id].reload();
     await pagesA[id].waitForTimeout(500);
-    const hasCoreCache = await hub.evaluate(async (cn) => {
+    const hasCoreCache = await hub.evaluate(async ([cn, v]) => {
       try {
         const paths = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
-        return ['/core/ra-core-1.2.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css'].every((a) => paths.includes(a));
+        return ['/core/ra-core-1.2.js', '/core/ra-scribe-' + v + '.js', '/core/ra-scribe-' + v + '.css'].every((a) => paths.includes(a));
       } catch (_) { return false; }
-    }, cache);
-    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.2.js y el Escriba (ra-scribe-1.0 .js y .css)', hasCoreCache);
+    }, [cache, sv]);
+    ok(id + ': la caché ' + cache + ' contiene /core/ra-core-1.2.js y el Escriba (ra-scribe-' + sv + ' .js y .css)', hasCoreCache);
   }
   await ctx.setOffline(true);
   for (const [id, , tit] of extraA) {
@@ -819,6 +819,22 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, noRec0, hasConsent, noRec1, closed: !document.querySelector('.ras-bg.open') };
     });
     ok('MG v1.6.15 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', s1.ver === '1.1.0' && s1.open && s1.hasEsc && s1.noRec0 && s1.hasConsent && s1.noRec1 && s1.closed, JSON.stringify(s1));
+    await pagesA.pedi.evaluate(() => { const b = document.querySelector('#nota-scribe-host .ras-launch'); if (b) b.click(); });
+    await pagesA.pedi.waitForTimeout(150);
+    const pediS1 = await pagesA.pedi.evaluate(() => {
+      const open = !!document.querySelector('.ras-bg.open');
+      const esc = Array.from(document.querySelectorAll('.ras-bg.open button')).find((b) => /Escuchar/.test(b.textContent || ''));
+      if (esc) esc.click();
+      const box = document.querySelector('.ras-consent-box');
+      const hasTutor = box && /madre|padre|tutor/i.test(box.textContent || '');
+      const noRec = !Array.from(document.querySelectorAll('.ras-bg.open button')).some((b) => /Detener y transcribir/.test(b.textContent || ''));
+      const can = Array.from(document.querySelectorAll('.ras-bg.open button')).find((b) => b.textContent === 'Cancelar');
+      if (can) can.click();
+      const cl = document.querySelector('.ras-bg.open .ras-hd button');
+      if (cl) cl.click();
+      return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, hasConsent: !!box, hasTutor: !!hasTutor, noRec, closed: !document.querySelector('.ras-bg.open') };
+    });
+    ok('Pedi v1.23 Escriba 1.1: consentimiento nombra madre/padre/tutor sin grabación activa antes de aceptar', pediS1.ver === '1.1.0' && pediS1.open && pediS1.hasEsc && pediS1.hasConsent && pediS1.hasTutor && pediS1.noRec && pediS1.closed, JSON.stringify(pediS1));
   }
 
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));

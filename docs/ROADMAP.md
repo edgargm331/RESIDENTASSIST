@@ -37,18 +37,18 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 **B. Contenido (el cuello de botella)** — con >5 h/semana:
 - ✅ Proceso y guía para revisores externos (`docs/GUIA-REVISORES.md`) alineado con `docs/PLAN-MAESTRO.md` b) (aprobación final exclusiva del médico en `docs/DECISIONES-MEDICO.md`) + `docs/TABLERO-CONTENIDO.md` regenerado.
 - ⏳ Aprobar los 10 temas TyO en revisión; luego troncales (MI, Cx, GyO, Pedi) priorizadas por rendimiento ENARM (decisión clínica del médico).
-- ⏳ Banco ENARM: primer simulacro completo de 280 aprobado (decisión clínica del médico).
+- ⏳ Banco ENARM: **120 reactivos en borrador** (`v1.7`, 38 casos, F/M/D 36/60/24); falta llegar a 280 y aprobación clínica del médico.
 
-**C. Escriba con audio (decisión 3 / fila 89)** *(núcleo 1.1, piloto MG y puente v36 construidos el 7 dic 2026; pendiente despliegue en Cloudflare)* — diseño que respeta privacidad:
-- ✅ Fila 89 aprobada en `DECISIONES-MEDICO.md` (4 valores por defecto de `docs/PROPUESTA-ESCRIBA-AUDIO.md`).
-- ✅ Núcleo nuevo `core/ra-scribe-1.1.js` + `.css` (la `1.0` sigue inmutable) y piloto en **MG v1.6.15**: **consentimiento previo** obligatorio antes de grabar, `MediaRecorder` + Wake Lock + IndexedDB temporal (`ra_v1_scribe_audio`, TTL 24 h, cero audio en `localStorage`/respaldos), `writeField` booleano y `AbortController` de 45 s en envíos/transcripción.
-- ✅ Candado estricto: `validateTranscribeResponse` exige Whisper (descarta Gemini o modelo vacío), limpieza local con `prepareForAi` y revisión clínica antes de armar `buildRequest` (cero audio hacia el LLM redactor). Audio en `Psiq` apagado por defecto; `Pedi` nombra madre/padre/tutor.
-- ✅ **Puente v36 implementado (`tyoassist-v29`, commit `560534f`, `130/130`):** `task: "transcribir"` usa únicamente Whisper de Cloudflare (`handleTranscribe`, fallo cerrado sin enlace AI o con `MODEL_AUDIO` no Whisper, cero llamadas a Gemini y cero logs de audio/texto); falta que el médico despliegue v36 en Cloudflare.
+**C. Escriba con audio (decisión 3 / filas 89–90)** *(núcleo 1.1 en 5 troncales `MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23` y puente v36 en `origin/main`; pendiente despliegue en Cloudflare)* — diseño que respeta privacidad:
+- ✅ Filas 89–90 aprobadas en `DECISIONES-MEDICO.md` (4 valores por defecto de `docs/PROPUESTA-ESCRIBA-AUDIO.md` y extensión a troncales Plantilla A).
+- ✅ Núcleo nuevo `core/ra-scribe-1.1.js` + `.css` (la `1.0` sigue inmutable) conectado en las **5 troncales Plantilla A** (`MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20` y `Pedi v1.23`): **consentimiento previo** obligatorio antes de grabar, `MediaRecorder` + Wake Lock + IndexedDB temporal (`ra_v1_scribe_audio`, TTL 24 h, cero audio en `localStorage`/respaldos), `writeField` booleano y `AbortController` de 45 s en envíos/transcripción.
+- ✅ Candado estricto: `validateTranscribeResponse` exige Whisper (descarta Gemini o modelo vacío), limpieza local con `prepareForAi` y revisión clínica antes de armar `buildRequest` (cero audio hacia el LLM redactor). Audio en `Psiq` apagado por defecto; `Pedi v1.23` nombra madre/padre/tutor.
+- ✅ **Puente v36 implementado (`tyoassist-v29`, `560534f` + `cbf2ae6` en `origin/main`, `130/130`):** `task: "transcribir"` usa únicamente Whisper de Cloudflare (`handleTranscribe`, fallo cerrado sin enlace AI o con `MODEL_AUDIO` no Whisper, cero llamadas a Gemini y cero logs de audio/texto); falta que el médico despliegue v36 en Cloudflare.
 - En PWA solo con pantalla abierta (Wake Lock); grabación con pantalla bloqueada queda para la app nativa (Fase 3).
 
-**D. Legal mínimo:** aviso de privacidad y términos en el Hub; texto de frontera COFEPRIS en cada app; consulta con abogado sobre nueva LFPDPPP, COFEPRIS y audio.
+**D. Legal mínimo:** aviso de privacidad y términos en el Hub; texto de frontera COFEPRIS en cada app; consulta con abogado sobre nueva LFPDPPP, COFEPRIS y audio (`docs/LEGAL-BORRADOR.md`).
 
-**E. Piloto cerrado:** 10–20 colegas; métricas **sin datos de pacientes** y con permiso (contador local que el usuario exporta, o métrica anónima opcional): uso semanal, notas con Escriba, tiempo ahorrado, errores reportados.
+**E. Piloto cerrado:** propuesta redactada en `docs/PROPUESTA-METRICAS-PILOTO.md` (pendiente de aprobación médica y cierre legal). 10–20 colegas; métricas **sin datos de pacientes** y con permiso (contador local que el usuario exporta, o métrica anónima opcional): uso semanal, notas con Escriba, tiempo ahorrado, errores reportados.
 
 **Criterio de salida:** ≥ 10 usuarios activos 4 semanas seguidas; 0 errores clínicos abiertos; troncales y 1 simulacro aprobados; opinión legal por escrito.
 

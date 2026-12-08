@@ -12,10 +12,10 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
     ├── mg/    MG Assist v1.6.15  (120 pruebas · 65 plantillas · piloto Escriba 1.1 audio · nota a Expediente)
-    ├── cx/    Cx Assist v1.19    (69 pruebas · ficha rápida · Escriba E3 · nota a Expediente)
-    ├── gyo/   GyO Assist v1.19   (75 pruebas · ficha rápida · nota a Expediente)
-    ├── mi/    MI Assist v1.19    (76 pruebas · ficha rápida · nota a Expediente)
-    ├── pedi/  Pedi Assist v1.22  (77 pruebas · ficha rápida · Escriba E3 · nota a Expediente)
+    ├── cx/    Cx Assist v1.20    (73 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
+    ├── gyo/   GyO Assist v1.20   (79 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
+    ├── mi/    MI Assist v1.20    (80 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
+    ├── pedi/  Pedi Assist v1.23  (81 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
     ├── psiq/  Psiq Assist v1.15  (64 pruebas · Escriba E3 · SW drain · nota a Expediente)
     ├── urg/   Urg Assist v1.14   (71 pruebas · Escriba E3 · SW drain · nota a Expediente)
     ├── anest/ Anest Assist v1.18 (80 pruebas, tema Base44 · Escriba E3 · SW drain · nota a Expediente)
@@ -28,7 +28,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── uci/   UCI Assist v1.6   (85 pruebas · ficha rápida · nota a Expediente, medicina crítica)
     ├── receta/ Recetario v1.28     (127 pruebas, Expediente Fase 1–4: Historia clínica NOM-004 + Consentimiento informado + Resultados cifrados LAB + gráficas SVG de vitales + Resumen clínico PDF, notas SOAP con adenda e inbox universal `#importar-nota` para 15 especialidades + `#modal-nota-import`, bóveda cifrada, 65 plantillas en 11 especialidades + «Mis plantillas», CIE-10 OMS, recibe recetas de especialidades, agenda, estudios y referencia, 403 genéricos, sin IA)
     ├── study/ Resident Study v0.9 (59 pruebas, motor de estudio offline SM-2, pestaña Plan de estudio sincronizable con Ritmo, 15 especialidades activas con 120 temas)
-    ├── enarm/ ENARM Assist v1.6 (67 pruebas, esquema 1.1 con dificultad en 80 reactivos, filtros y desglose, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
+    ├── enarm/ ENARM Assist v1.7 (68 pruebas, esquema 1.1 con dificultad en 120 reactivos [38 casos], filtros y desglose, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
     ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)
     └── tyo/   TyO Assist v73    (96 pruebas · Escriba E3 · nota a Expediente)
 ```

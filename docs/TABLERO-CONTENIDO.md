@@ -1,6 +1,6 @@
 # Tablero de revisión de contenido
 
-> Generado con `python herramientas/tablero_contenido.py` el 2026-12-07. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
+> Generado con `python herramientas/tablero_contenido.py` el 2026-12-08. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
 > Definición de terminado: `docs/PLAN-MAESTRO.md` b). Solo el médico aprueba.
 
 ## Resident Study (temas por especialidad)
@@ -28,11 +28,11 @@
 
 | App | Archivo | Estado | Casos | Reactivos | Otros (perlas, etc.) |
 |---|---|---|---|---|---|
-| enarm | `cx-alto-rendimiento.json` | borrador | 5 | 17 | 0 |
-| enarm | `gyo-alto-rendimiento.json` | borrador | 5 | 17 | 0 |
-| enarm | `ingles-medico.json` | borrador | 4 | 12 | 0 |
-| enarm | `mi-alto-rendimiento.json` | borrador | 5 | 18 | 0 |
-| enarm | `pedi-alto-rendimiento.json` | borrador | 5 | 16 | 0 |
+| enarm | `cx-alto-rendimiento.json` | borrador | 7 | 23 | 0 |
+| enarm | `gyo-alto-rendimiento.json` | borrador | 8 | 26 | 0 |
+| enarm | `ingles-medico.json` | borrador | 6 | 16 | 0 |
+| enarm | `mi-alto-rendimiento.json` | borrador | 9 | 30 | 0 |
+| enarm | `pedi-alto-rendimiento.json` | borrador | 8 | 25 | 0 |
 | enarm | `srs-perlas-mx.json` | borrador | 0 | 0 | 72 |
 | usmle | `med.json` | borrador | 18 | 20 | 0 |
 | usmle | `obgyn.json` | borrador | 5 | 5 | 0 |
@@ -51,6 +51,6 @@
 
 ## Meta de la Fase 1
 
-- **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: 80 reactivos, 0 aprobados.
+- **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: 120 reactivos, 0 aprobados.
 - **Study:** los 10 temas de TyO en revisión aprobados; después las troncales (MI, Cx, GyO, Pedi).
 - **Orden sugerido de revisión:** primero lo que ya está «en revisión», luego troncales con más borradores.
