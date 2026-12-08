@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.24 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.25 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -520,7 +520,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.24</span></h1>
+        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.25</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1276,6 +1276,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
           <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
@@ -1382,7 +1383,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.24</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.25</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1447,7 +1448,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.24</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.25</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1483,8 +1484,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (84 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (84)</button>
+        <h4>Autodiagnóstico determinístico (87 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (87)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1581,9 +1582,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
+  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css">
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
@@ -1593,7 +1596,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.24", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.25", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2740,6 +2743,23 @@
         m.classList.add("open");
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+
+      let raStudyLink = null;
+      if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
+        try {
+          raStudyLink = window.RAStudyLink.mount({
+            host: $("ra-study-host"),
+            app: "pedi",
+            appName: "Pedi Assist",
+            getContext: () => {
+              const p = document.querySelector(".calc-panel.active h3, .calc-panel.active h2");
+              const parts = [p ? p.textContent : ""];
+              ["nota-dx", "nota-input", "radio-informe-input"].forEach((id) => { const el = $(id); if (el && el.value) parts.push(el.value.slice(0, 120)); });
+              return parts.join(" ");
+            }
+          });
+        } catch (_) {}
+      }
       try {
         if (window.RAHCUi && window.RAHC && $("ra-hc-host")) {
           raHc = window.RAHCUi.mount({
@@ -4324,6 +4344,28 @@
             const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "pedi" }), "pedi", { notas: "<script>alert(1)<\/script>Niño sano" }, window.RAHC);
             const h = window.RAHCUi.buildPrintHtml(doc, readMedico(), "pedi", window.RAHC);
             return k === "ra_v1_pedi_hc" && raIsOwn(k) === true && !raIsShared(k) && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
+          }],
+          ["v1.25 Study Link 1.0: RAStudyLink montado (#btn-ra-study-open) y selfTest 8/8", () => {
+            const st = window.RAStudyLink && window.RAStudyLink.selfTest ? window.RAStudyLink.selfTest() : [];
+            return !!(window.RAStudyLink && window.RAStudyLink.version === "1.0.0" && raStudyLink && $("btn-ra-study-open") && st.length === 8 && st.every((x) => x.pass));
+          }],
+          ["v1.25 Study Link 1.0: catálogo pedi (12 temas) y sugerencia contextual «Bronquiolitis aguda»", () => {
+            const topics = window.RAStudyLink.getTopics("pedi");
+            const m = window.RAStudyLink.matchContext("pedi", "Bronquiolitis aguda");
+            return topics.length === 12 && !!m && m.slug === "bronquiolitis-aguda" && window.RAStudyLink.buildHref("pedi", m.slug) === "../study/#mod=pedi&tema=bronquiolitis-aguda";
+          }],
+          ["v1.25 Study Link 1.0: modal #ra-study-modal abre/cierra con enlace seguro sin escribir localStorage", () => {
+            const ls0 = JSON.stringify(localStorage);
+            try {
+              raStudyLink.open();
+              const bg = $("ra-study-modal");
+              const lnk = $("ra-study-suggested-link");
+              const href = lnk ? (lnk.getAttribute("href") || "") : "";
+              const isOpen = !!(bg && bg.classList.contains("open"));
+              raStudyLink.close();
+              const isClosed = !(bg && bg.classList.contains("open"));
+              return isOpen && isClosed && /^\.\.\/study\/#mod=pedi&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
+            } finally { raStudyLink.close(); }
           }]
         ];
         let ok = 0; const fails = [];
