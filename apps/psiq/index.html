@@ -14,6 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
+  <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
   <title>Psiq Assist — Psiquiatría Clínica y Urgencias</title>
   <script>
     (function () {
@@ -1400,7 +1401,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.16 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.17 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1590,7 +1591,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.16</span></h1>
+          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.17</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2296,6 +2297,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-shield"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
     </section>
@@ -2406,7 +2408,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.16 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.17 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2498,9 +2500,9 @@
         <div class="alert" id="cfg-bk-status"></div>
       </div>
       <div class="modal-section">
-        <h4>4. Suite de 68 Pruebas Determinísticas</h4>
+        <h4>4. Suite de 71 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 68 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 71 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -2569,6 +2571,8 @@
 
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
   (function () {
     "use strict";
@@ -2584,9 +2588,12 @@
       fichas: "ra_v1_psiq_fichas",
       activeFicha: "ra_v1_psiq_active_ficha",
       history: "ra_v1_psiq_history",
+      hc: "ra_v1_psiq_hc",
       ttl: "ra_v1_psiq_ttl",
       rol: "ra_v1_rol"
     };
+    let raHc = null;
+    function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (_) {} }
 
     const LS = {
       get(key, fallback) {
@@ -5432,6 +5439,7 @@
           });
         });
       }
+      raHcRefresh();
     }
 
     function populateFichaForm() {
@@ -6050,6 +6058,27 @@
           raScribePurge();
           const noAudioLs = Object.keys(localStorage).every((k) => k.indexOf("scribe_audio") < 0);
           return br.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson) && gotSig === ac.signal && noAudioLs;
+        }],
+        ["69. v1.17 Historia Clínica NOM-004: RAHC 1.0 y RAHCUi 1.0 montados y selfTest interno 10/10", () => {
+          if (!window.RAHC || !window.RAHCUi || !raHc || !$("btn-ra-hc-open")) return false;
+          const res = window.RAHCUi.selfTest(window.RAHC);
+          return Array.isArray(res) && res.length === 10 && res.every((x) => x.pass);
+        }],
+        ["70. v1.17 Historia Clínica NOM-004: perfil psiq valida documento y no inventa riesgo suicida vacío", () => {
+          if (!window.RAHC || !window.RAHCUi) return false;
+          const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "psiq" }), "psiq", { afecto: "Eutímico", cognicion: "Orientado en 3 esferas", riesgo_suicida: "" }, window.RAHC);
+          const d = raDoctorGet();
+          const med = { nombre: d.name || "", cedula: d.ced || "", titulo: d.inst || "", especialidad: d.esp || "", domicilio: d.dir || "", tel: d.tel || "" };
+          const txt = window.RAHCUi.buildTexto(doc, med, "psiq", window.RAHC);
+          return window.RAHC.validar(doc).ok === true && doc.extensiones.psiq.riesgo_suicida === undefined && doc.exploracion.neurologico.indexOf("Eutímico") !== -1 && doc.identificacion.extendida === null && doc.firma.metodo === "ninguna" && txt.indexOf("SECCIÓN CLÍNICA") !== -1 && !/riesgo suicida/i.test(txt);
+        }],
+        ["71. v1.17 Historia Clínica NOM-004: clave propia ra_v1_psiq_hc y buildPrintHtml escapa HTML", () => {
+          if (!window.RAHC || !window.RAHCUi) return false;
+          const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "psiq" }), "psiq", { notas: "<script>alert(1)<\/script>Examen mental" }, window.RAHC);
+          const d = raDoctorGet();
+          const med = { nombre: d.name || "", cedula: d.ced || "", titulo: d.inst || "", especialidad: d.esp || "", domicilio: d.dir || "", tel: d.tel || "" };
+          const h = window.RAHCUi.buildPrintHtml(doc, med, "psiq", window.RAHC);
+          return STORAGE_KEYS.hc === "ra_v1_psiq_hc" && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
         }]
       ];
 
@@ -6478,6 +6507,24 @@
       $("btn-nota-copy").addEventListener("click", () => copyText($("nota-output").value, "Nota NOM-004"));
       $("btn-nota-save").addEventListener("click", () => saveToHistory("nota", $("nota-type-badge").textContent, $("nota-output").value));
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+      try {
+        if (window.RAHCUi && window.RAHC && $("ra-hc-host")) {
+          raHc = window.RAHCUi.mount({
+            host: $("ra-hc-host"),
+            core: window.RAHC,
+            app: "psiq",
+            appName: "Psiq Assist",
+            storageKey: STORAGE_KEYS.hc,
+            getPatient: getActiveFicha,
+            getMedico: () => {
+              const d = raDoctorGet();
+              return { nombre: d.name || "", cedula: d.ced || "", titulo: d.inst || "", especialidad: d.esp || "", domicilio: d.dir || "", tel: d.tel || "" };
+            },
+            onAppendToNota: (txt) => appendToNote(txt, "Historia clínica NOM-004"),
+            onToast: showToast
+          });
+        }
+      } catch (_) { raHc = null; }
       $("btn-nota-clear").addEventListener("click", async () => {
         const ok = await askConfirm("Limpiar nota", "¿Deseas borrar la vista previa y el dictado actual?", "Limpiar");
         if (ok) {
@@ -6509,6 +6556,7 @@
         const ok = await askConfirm("Fin de guardia (LFPDPPP)", "Esto eliminará el historial local y todas las fichas de pacientes de la guardia actual. ¿Deseas continuar?", "Borrar todo");
         if (ok) {
           raScribePurge();
+          try { localStorage.removeItem(STORAGE_KEYS.hc); } catch (_) {}
           LS.set(STORAGE_KEYS.history, []);
           LS.set(STORAGE_KEYS.fichas, []);
           LS.setRaw(STORAGE_KEYS.activeFicha, "");
@@ -6576,6 +6624,7 @@
         if (!active) return;
         const ok = await askConfirm("Eliminar ficha", "¿Eliminar la ficha local de " + active.ini + "?", "Eliminar");
         if (ok) {
+          if (raHc) raHc.purgeForPatient(active.id);
           raScribePurge();
           const next = getFichas().filter((x) => x.id !== active.id);
           LS.set(STORAGE_KEYS.fichas, next);
