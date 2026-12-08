@@ -1,8 +1,8 @@
-/* Urg Assist v1.13 — Service Worker 100% Offline (residentassist.app/apps/urg/)
+/* Urg Assist v1.14 — Service Worker 100% Offline (residentassist.app/apps/urg/)
  * Candado LFPDPPP: solo cachea archivos estáticos GET del mismo origen; CERO caché de API o POST.
  * Valida Content-Type HTML en navegaciones para evitar sobrescribir la app por errores del servidor.
  */
-const CACHE_NAME = "urg-assist-v1.13";
+const CACHE_NAME = "urg-assist-v1.14";
 const CACHE_PREFIX = "urg-assist-";
 const CORE_ASSETS = ["./", "./index.html", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.0.js", "../../core/ra-scribe-1.0.css"];
 const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-ritmo-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
@@ -60,7 +60,8 @@ self.addEventListener("install", (event) => {
           try {
             const resp = await fetch(asset, { cache: "no-cache" });
             if (isCacheable(asset, resp, true)) {
-              coreEntries.push([asset, resp]);
+              const buf = await resp.arrayBuffer();
+              coreEntries.push([asset, new Response(buf, { status: resp.status, statusText: resp.statusText, headers: resp.headers })]);
               anyPageOk = true;
             }
           } catch (err) {
@@ -71,7 +72,8 @@ self.addEventListener("install", (event) => {
           if (!isCacheable(asset, resp, false)) {
             throw new Error("Falta activo esencial del núcleo: se conserva la versión guardada.");
           }
-          coreEntries.push([asset, resp]);
+          const buf = await resp.arrayBuffer();
+          coreEntries.push([asset, new Response(buf, { status: resp.status, statusText: resp.statusText, headers: resp.headers })]);
         }
       }
       if (!anyPageOk) {

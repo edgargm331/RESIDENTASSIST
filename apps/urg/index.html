@@ -1665,7 +1665,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.13 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.14 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2799,7 +2799,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.13</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.14</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2891,7 +2891,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.13</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.14</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -6148,6 +6148,36 @@
       }
     })(), "");
 
+    check("70. v1.14 Escriba E3: URG_SCRIBE_ADAPTER.notas son cadenas ES5 válidas (sin [object Object])", (function () {
+      var i, okN = Array.isArray(URG_SCRIBE_ADAPTER.notas) && URG_SCRIBE_ADAPTER.notas.length === 4;
+      for (i = 0; i < URG_SCRIBE_ADAPTER.notas.length; i++) {
+        if (typeof URG_SCRIBE_ADAPTER.notas[i] !== "string" || !URG_SCRIBE_ADAPTER.notas[i]) okN = false;
+      }
+      var opts = document.querySelectorAll(".ras-select option");
+      for (i = 0; i < opts.length; i++) {
+        if (String(opts[i].textContent || "").indexOf("[object Object]") !== -1) okN = false;
+      }
+      return okN;
+    })(), "");
+
+    check("71. v1.14 Escriba E3: raScribeWrite con 'insertar' protege #note-vitals TA y #note-prog previos", (function () {
+      var svEl = $("note-vitals"), prEl = $("note-prog");
+      var pSv = svEl.value, pPr = prEl.value;
+      try {
+        svEl.value = "TA 130/80";
+        raScribeWrite("sv:ta", "100/60", "insertar");
+        var keptSv = svEl.value.indexOf("130/80") !== -1 && svEl.value.indexOf("100/60") === -1;
+        prEl.value = "Grave para la vida y la función";
+        raScribeWrite("note-prog", "bueno", "insertar");
+        var keptPr = prEl.value.indexOf("Grave") !== -1;
+        raScribeWrite("note-prog", "bueno", "reemplazar");
+        var repPr = prEl.value.indexOf("Bueno") !== -1;
+        return keptSv && keptPr && repPr;
+      } finally {
+        svEl.value = pSv; prEl.value = pPr;
+      }
+    })(), "");
+
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");
@@ -7095,10 +7125,10 @@
     specialty: "urgencias",
     label: "Urgencias",
     notas: [
-      { id: "inicial", label: "Ingreso a Urgencias" },
-      { id: "evolucion", label: "Evolución / Revaloración" },
-      { id: "choque", label: "Choque / Estabilización" },
-      { id: "egreso", label: "Nota de Egreso / Alta" }
+      "Ingreso a Urgencias",
+      "Evolución / Revaloración",
+      "Choque / Estabilización",
+      "Nota de Egreso / Alta"
     ],
     campos: [
       { key: "abcde_urg", label: "Exploración ABCDE / Física" },
@@ -7147,7 +7177,7 @@
       var cur = String(box.value || "").trim();
       var re = urgSvRegex(k);
       var exists = re.test(cur);
-      if (exists && modo === "agregar") return;
+      if (exists && modo !== "reemplazar") return;
       var entry = (URG_SV_LABELS[k] || k) + " " + val;
       if (exists && modo === "reemplazar") {
         box.value = cur.replace(re, function (full) {
@@ -7163,7 +7193,7 @@
     var el = $(id);
     if (!el) return;
     if (id === "note-prog") {
-      if (modo === "agregar" && el.value && el.value !== "Reservado a evolución") return;
+      if (modo !== "reemplazar" && el.value && el.value !== "Reservado a evolución") return;
       var low = val.toLowerCase();
       if (low.indexOf("bueno") !== -1) el.value = "Bueno para la vida y la función";
       else if (low.indexOf("delicado") !== -1) el.value = "Delicado para la vida, reservado para la función";
@@ -7200,9 +7230,14 @@
     renderSbarPanel();
   }
   function raScribeSend(body) {
-    return callAiBridge(body).then(function (res) {
-      return res && res.text ? res.text : "";
-    });
+    return Promise.race([
+      callAiBridge(body).then(function (res) {
+        return res && res.text ? res.text : "";
+      }),
+      new Promise(function (_, rej) {
+        setTimeout(function () { rej(new Error("Tiempo de espera agotado (45 s).")); }, 45000);
+      })
+    ]);
   }
   function raScribePurge() {
     if (raScribeCtrl && typeof raScribeCtrl.purge === "function") {
