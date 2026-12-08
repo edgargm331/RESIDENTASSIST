@@ -214,7 +214,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.13', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.13', /Oftalmo Assist/], ['radio', 'radio-assist-v1.10', /Radio Assist/], ['derma', 'derma-assist-v1.6', /Derma Assist/], ['uci', 'uci-assist-v1.6', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.14', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.14', /Oftalmo Assist/], ['radio', 'radio-assist-v1.11', /Radio Assist/], ['derma', 'derma-assist-v1.7', /Derma Assist/], ['uci', 'uci-assist-v1.7', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -327,7 +327,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.click('.nav-btn[data-tab="casos"]');
     await enPage.waitForSelector('#f-dif [data-fd]', { timeout: 4000 });
     const enDifCount = await enPage.evaluate(() => document.querySelectorAll('#f-dif [data-fd]').length);
-    ok('ENARM v1.7: autodiagnóstico 68/68 + integridad y chips de dificultad #f-dif', enSelf === '69/69' && enDifCount === 4, JSON.stringify({ enSelf, enDifCount }));
+    ok('ENARM v1.8: autodiagnóstico 69/69 + integridad y chips de dificultad #f-dif', enSelf === '70/70' && enDifCount === 4, JSON.stringify({ enSelf, enDifCount }));
     const enFoco = await enPage.evaluate(async () => {
       document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
       document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
@@ -346,8 +346,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.7')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM v1.7: caché enarm-v1.7 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds (escritorio) y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.8')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('ENARM v1.8: caché enarm-v1.8 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds (escritorio) y bancos', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }
@@ -465,11 +465,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['gyo', 'gyo-assist-v1.20', /GyO Assist/, '1.1'],
     ['mi', 'mi-assist-v1.20', /MI Assist/, '1.1'],
     ['pedi', 'pedi-assist-v1.23', /Pedi Assist/, '1.1'],
-    ['orl', 'orl-assist-v1.13', /ORL Assist/, '1.0'],
-    ['oftalmo', 'oftalmo-assist-v1.13', /Oftalmo Assist/, '1.0'],
-    ['radio', 'radio-assist-v1.10', /Radio Assist/, '1.0'],
-    ['derma', 'derma-assist-v1.6', /Derma Assist/, '1.0'],
-    ['uci', 'uci-assist-v1.6', /UCI Assist/, '1.0']
+    ['orl', 'orl-assist-v1.14', /ORL Assist/, '1.1'],
+    ['oftalmo', 'oftalmo-assist-v1.14', /Oftalmo Assist/, '1.1'],
+    ['radio', 'radio-assist-v1.11', /Radio Assist/, '1.1'],
+    ['derma', 'derma-assist-v1.7', /Derma Assist/, '1.1'],
+    ['uci', 'uci-assist-v1.7', /UCI Assist/, '1.1']
   ];
   const pagesA = {};
   for (const [id, cache, tit, sv] of extraA) {
@@ -749,7 +749,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
 
-  // Flujo E2E universal de Nota clínica: UCI v1.6 -> #modal-nota-envio -> Recetario v1.28 #importar-nota -> #modal-nota-import (+ Crear paciente nuevo) -> #modal-nota -> emitir cifrada -> Volver a UCI Assist
+  // Flujo E2E universal de Nota clínica: UCI v1.7 -> #modal-nota-envio -> Recetario v1.28 #importar-nota -> #modal-nota-import (+ Crear paciente nuevo) -> #modal-nota -> emitir cifrada -> Volver a UCI Assist
   {
     const uciExp = await page('/apps/uci/');
     await uciExp.click('[data-tab="tab-notas"]');
@@ -776,7 +776,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await uciExp.waitForTimeout(600);
     const uciVolverTxt = await uciExp.evaluate(() => (document.getElementById('btn-nota-volver') || {}).textContent || '');
     const uciNotaLeak = Object.entries(await ls(uciExp)).some(([, v]) => typeof v === 'string' && /MendezE2E|Choque séptico E2E/i.test(v));
-    ok('E2E Expediente universal: UCI v1.6 -> #modal-nota-import (alta paciente) -> Nota SOAP cifrada y Volver a UCI Assist', modalUciOpen && /UCI Assist/.test(impTxt) && notaPre.dx === 'Choque séptico E2E' && notaPre.cie === 'R57.2' && notaPre.ta === '114/74' && /norepinefrina/.test(notaPre.subj) && !!dlUciNota && /UCI Assist/.test(uciVolverTxt) && !uciNotaLeak, JSON.stringify({ impTxt: (impTxt || '').slice(0, 60), notaPre, dl: !!dlUciNota, uciVolverTxt, uciNotaLeak }));
+    ok('E2E Expediente universal: UCI v1.7 -> #modal-nota-import (alta paciente) -> Nota SOAP cifrada y Volver a UCI Assist', modalUciOpen && /UCI Assist/.test(impTxt) && notaPre.dx === 'Choque séptico E2E' && notaPre.cie === 'R57.2' && notaPre.ta === '114/74' && /norepinefrina/.test(notaPre.subj) && !!dlUciNota && /UCI Assist/.test(uciVolverTxt) && !uciNotaLeak, JSON.stringify({ impTxt: (impTxt || '').slice(0, 60), notaPre, dl: !!dlUciNota, uciVolverTxt, uciNotaLeak }));
     await uciExp.close();
   }
 

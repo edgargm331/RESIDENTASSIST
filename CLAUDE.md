@@ -12,7 +12,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`), núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`), núcleo Escriba `1.0` (`core/ra-scribe-1.0.js` + `.css`, texto limpio, inmutable en las restantes apps E3) y núcleo Escriba `1.1` con audio (`core/ra-scribe-1.1.js` + `.css`, en `MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20` y `Pedi v1.23`, `docs/PROPUESTA-ESCRIBA-AUDIO.md`). 21 módulos activos.
+- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`), núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`), núcleo Escriba `1.0` (`core/ra-scribe-1.0.js` + `.css`, texto limpio, inmutable en las 5 apps E3 restantes: `Psiq`, `Urg`, `Geri`, `Anest`, `TyO`) y núcleo Escriba `1.1` con audio (`core/ra-scribe-1.1.js` + `.css`, en las **10 apps Plantilla A**: `MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23`, `ORL v1.14`, `Oftalmo v1.14`, `Radio v1.11`, `Derma v1.7`, `UCI v1.7`, `docs/PROPUESTA-ESCRIBA-AUDIO.md`). 21 módulos activos.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
@@ -25,16 +25,16 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | psiq | Psiq Assist | v1.15 | 64 | B (`STORAGE_KEYS`, `LS`, candado suicida + Escriba E3 + SW drain + nota a Expediente) |
 | urg | Urg Assist | v1.14 | 71 | C (`KEYS`, ES5 + Escriba E3 + SW drain + nota a Expediente) |
 | geri | Geri Assist | v1.17 | 69 | D (`KEYS`, `GERI.*` + Escriba E3 + SW drain + nota a Expediente) |
-| orl | ORL Assist | v1.13 | 83 | A (derivada de MG, ficha rápida + Escriba + nota a Expediente) |
-| oftalmo | Oftalmo Assist | v1.13 | 81 | A (derivada de MG, ficha rápida + Escriba + nota a Expediente) |
-| radio | Radio Assist | v1.10 | 64 | A (derivada de MG, ficha rápida + Escriba + informe a Expediente) |
-| derma | Derma Assist | v1.6 | 86 | A (derivada de ORL, ficha rápida + Escriba + nota a Expediente) |
-| uci | UCI Assist | v1.6 | 85 | A (derivada de ORL, ficha rápida + Escriba + nota a Expediente, sin receta) |
+| orl | ORL Assist | v1.14 | 87 | A (derivada de MG, ficha rápida + Escriba 1.1 audio + nota a Expediente) |
+| oftalmo | Oftalmo Assist | v1.14 | 85 | A (derivada de MG, ficha rápida + Escriba 1.1 audio + nota a Expediente) |
+| radio | Radio Assist | v1.11 | 68 | A (derivada de MG, ficha rápida + Escriba 1.1 audio + informe a Expediente) |
+| derma | Derma Assist | v1.7 | 90 | A (derivada de ORL, ficha rápida + Escriba 1.1 audio + nota a Expediente) |
+| uci | UCI Assist | v1.7 | 89 | A (derivada de ORL, ficha rápida + Escriba 1.1 audio + nota a Expediente, sin receta) |
 | receta | Recetario | v1.28 | 127 | Propia offline (`ra_v1_receta_*` cifrada, Expediente clínico Fase 1–4: vista por paciente, línea de tiempo, gráficas SVG de vitales TA/IMC/glucosa, notas SOAP NOM-004 con adenda, Historia clínica completa `RAHC 1.0` en `ra_v1_receta_hc`, Consentimiento informado NOM-004 §10.1 en `ra_v1_receta_consent`, Resultados cifrados `LAB-000001` en `ra_v1_receta_resultados`, Resumen clínico PDF, inbox de notas para 15 especialidades `#importar-nota` + `#modal-nota-import` en `sessionStorage["ra_v1_receta_nota_inbox"]`; 65 plantillas en 11 especialidades vía `plantillas.js` + «Mis plantillas» cifradas, firma/logo/sello/marca, estudios, referencia, agenda, CIE-10 OMS y recepción desde especialidades por `sessionStorage["ra_v1_receta_inbox"]`, RACore 1.1, RACIE10 1.0, RAHC 1.0, jsPDF; sin IA) |
 | anest | Anest Assist | v1.18 | 80 | E (deriva de TyO; `ANEST_CFG`, `lsGet` + Escriba E3 + SW drain + nota a Expediente) |
 | ritmo | Ritmo | v1.1 | 18 | F (propia, diseño morado; calendario mensual, Rol de guardias `ra_v1_rol`, `.ics`, recordatorios y enlace a apps vía `core/ra-ritmo-1.0.js`; no clínica) |
 | study | Resident Study | v0.9 | 59 | Propia offline (`ra_v1_study_*`, motor de estudio SM-2 + pestaña Plan de estudio sincronizable con Ritmo + esquema v1.1 + 15 especialidades activas con 120 temas: 10 de TyO en revisión y 110 en borrador, `RACore` 1.1, `RARitmo` 1.0; sin IA) |
-| enarm | ENARM Assist | v1.7 | 68 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, 38 casos / 120 reactivos en borrador F/M/D 36/60/24, filtro y desglose por dificultad, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.1.js`; sin IA) |
+| enarm | ENARM Assist | v1.8 | 69 | Propia offline (`ENARM_CFG`, `ra_v1_enarm_*`; pestaña Plan de estudio 14 d + Ritmo, simulacros 280/140/50, casos seriados, 52 casos / 160 reactivos en borrador F/M/D 48/80/32, filtro y desglose por dificultad, perlas SM-2 en 6 mazos y diagnóstico de brecha; esquema `enarm-schema-1.1.js`; sin IA) |
 | usmle | USMLE Assist | v1.4 | 73 | Deriva de ENARM (`USMLE_CFG`, `ra_v1_usmle_*`; selector Step 1 Pass/Fail [14 bloques × 30 min, 280 q] y Step 2 CK [16 bloques × 30 min], bolsa de descanso, 4–9 opciones, pestaña Plan de estudio 14 d + Ritmo, 73 casos / 80 preguntas + 50 perlas SM-2 en borrador; sin IA) |
 | mir | MIR Assist | v1.1 | 71 | Deriva de ENARM v1.4 (`MIR_CFG`, `ra_v1_mir_*`; convocatoria 2026: 210 preguntas [200 + 10 de reserva], 4 opciones, 270 min, +3/−1 con netas, «Dejar en blanco» y «¿Te convino arriesgar?»; Plan de estudio 14 d + Ritmo; esquema `mir-schema-1.0.js` + validador `scripts/validate-mir.mjs`; 30 casos / 31 preguntas + 24 perlas en español de España, en borrador; sin IA) |
 | tyo | TyO Assist | v73 | 96 | TyO (`apps/tyo/`, puente v31 + Escriba E3 + nota a Expediente) |
