@@ -14,6 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
+  <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
   <title>Urg Assist — Urgencias Médico-Quirúrgicas</title>
   <script>
     (function () {
@@ -1665,7 +1666,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.15 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.16 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2641,6 +2642,7 @@
             <div class="btn-row no-print">
               <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg> Enviar al Expediente (Recetario)</button>
             </div>
+            <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
           </div>
         </div>
       </div>
@@ -2799,7 +2801,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.15</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.16</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2891,7 +2893,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.15</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.16</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2972,7 +2974,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (75 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (78 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3076,6 +3078,8 @@
 
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
 (function () {
   "use strict";
@@ -3100,8 +3104,11 @@
     backupMeta: "ra_v1_urg_backup_meta",
     labs: "ra_v1_urg_labs",
     draft: "ra_v1_urg_draft",
+    hc: "ra_v1_urg_hc",
     purgeHours: "ra_v1_urg_purge_hours"
   };
+  var raHc = null;
+  function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (e) {} }
   var RA_LEGACY = [
     ["ra_v1_patients", "ra_v1_urg_patients"], ["ra_v1_active_patient", "ra_v1_urg_active_patient"],
     ["ra_v1_purge_hours", "ra_v1_urg_purge_hours"], ["ra_v1_backup_meta", "ra_v1_urg_backup_meta"],
@@ -3406,6 +3413,7 @@
     recalcAllClinical();
     renderRx();
     renderSbarPanel();
+    raHcRefresh();
   }
 
   function populateFichaModal() {
@@ -5624,6 +5632,7 @@
       patients: lsGet(KEYS.patients, []),
       activePx: localStorage.getItem(KEYS.activePx) || "",
       history: lsGet(KEYS.history, []),
+      hc: lsGet(KEYS.hc, {}),
       rol: lsGet(KEYS.rol, {}),
       purgeHours: getPurgeHours()
     };
@@ -6251,6 +6260,33 @@
       var ks = Object.keys(localStorage), i, noAudioLs = true;
       for (i = 0; i < ks.length; i++) { if (ks[i].indexOf("scribe_audio") >= 0) noAudioLs = false; }
       return br.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson) && gotSig === ac.signal && noAudioLs;
+    })(), "");
+
+    check("76. v1.16 Historia Clínica NOM-004: RAHC 1.0 y RAHCUi 1.0 montados y selfTest interno 10/10", (function () {
+      if (!window.RAHC || !window.RAHCUi || !raHc || !$("btn-ra-hc-open")) return false;
+      var resSelf = window.RAHCUi.selfTest(window.RAHC), j;
+      if (!Array.isArray(resSelf) || resSelf.length !== 10) return false;
+      for (j = 0; j < resSelf.length; j++) { if (!resSelf[j].pass) return false; }
+      return true;
+    })(), "");
+
+    check("77. v1.16 Historia Clínica NOM-004: perfil urg ABCDE valida documento y resume déficit neurológico", (function () {
+      if (!window.RAHC || !window.RAHCUi) return false;
+      var doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "urg" }), "urg", { triage: "Amarillo", deficit_d: "Glasgow 15" }, window.RAHC);
+      var d = raDoctorGet();
+      var med = { nombre: d.name || "", cedula: d.ced || "", unidad: d.inst || "", domicilio: d.addr || "", especialidad: d.spec || "" };
+      var txt = window.RAHCUi.buildTexto(doc, med, "urg", window.RAHC);
+      return window.RAHC.validar(doc).ok === true && doc.exploracion.neurologico.indexOf("Glasgow 15") !== -1 && doc.identificacion.extendida === null && doc.firma.metodo === "ninguna" && txt.indexOf("SECCIÓN CLÍNICA") !== -1 && txt.indexOf("Amarillo") !== -1;
+    })(), "");
+
+    check("78. v1.16 Historia Clínica NOM-004: clave ra_v1_urg_hc respaldada en collectBackupData y escape HTML", (function () {
+      if (!window.RAHC || !window.RAHCUi) return false;
+      var doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "urg" }), "urg", { notas: "<script>alert(1)<\/script>Triage" }, window.RAHC);
+      var d = raDoctorGet();
+      var med = { nombre: d.name || "", cedula: d.ced || "", unidad: d.inst || "", domicilio: d.addr || "", especialidad: d.spec || "" };
+      var h = window.RAHCUi.buildPrintHtml(doc, med, "urg", window.RAHC);
+      var bk = collectBackupData();
+      return KEYS.hc === "ra_v1_urg_hc" && bk && typeof bk.hc === "object" && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
     })(), "");
 
     var passed = results.filter(function (r) { return r.pass; }).length;
@@ -7020,7 +7056,7 @@
       );
       if (!ok) return;
       raScribePurge();
-      [KEYS.patients, KEYS.activePx, KEYS.history, KEYS.labs, KEYS.draft].forEach(function (k) { localStorage.removeItem(k); });
+      [KEYS.patients, KEYS.activePx, KEYS.history, KEYS.labs, KEYS.draft, KEYS.hc].forEach(function (k) { localStorage.removeItem(k); });
       state.rxItems = [];
       loadPatients();
       loadHistory();
@@ -7163,6 +7199,7 @@
         if (Array.isArray(data.patients) && data.patients.length) lsSet(KEYS.patients, data.patients);
         if (data.activePx) localStorage.setItem(KEYS.activePx, data.activePx);
         if (Array.isArray(data.history)) lsSet(KEYS.history, data.history);
+        if (data.hc && typeof data.hc === "object") lsSet(KEYS.hc, data.hc);
         if (data.rol) lsSet(KEYS.rol, raRolMergeUrg(lsGet(KEYS.rol, null), raRolUrg(data.rol)));
         if (data.purgeHours) localStorage.setItem(KEYS.purgeHours, String(data.purgeHours));
         raScribePurge();
@@ -7388,6 +7425,27 @@
     } catch (e) {}
   }
 
+  function initRaHc() {
+    var host = $("ra-hc-host");
+    if (!host || !window.RAHC || !window.RAHCUi || typeof window.RAHCUi.mount !== "function") return;
+    try {
+      raHc = window.RAHCUi.mount({
+        host: host,
+        core: window.RAHC,
+        app: "urg",
+        appName: "Urg Assist",
+        storageKey: KEYS.hc,
+        getPatient: getActivePatient,
+        getMedico: function () {
+          var d = raDoctorGet();
+          return { nombre: d.name || "", cedula: d.ced || "", unidad: d.inst || "", domicilio: d.addr || "", especialidad: d.spec || "" };
+        },
+        onAppendToNota: function (txt) { appendToNoteResults(txt); },
+        onToast: showToast
+      });
+    } catch (e) { raHc = null; }
+  }
+
   /* Arranque inicial */
   function init() {
     raMigrateLegacy();
@@ -7403,6 +7461,7 @@
     loadSettingsToUI();
     bindAllEvents();
     initRaScribe();
+    initRaHc();
     syncPatientToUI();
     renderRolCalendar();
     updateOnlineStatus();
