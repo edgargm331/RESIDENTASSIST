@@ -1,3 +1,5 @@
+> **Regla de publicación (desde el 7 dic 2026, `docs/ROADMAP.md` Fase 1-A):** una sola sesión o herramienta publica en `main` a la vez. Antes de empezar: `git pull` y revisar `git log`; si otra sesión está publicando, esperar o coordinar por este archivo. Rumbo del proyecto: `docs/ROADMAP.md`.
+
 > **Estado (7 dic 2026, cierre — Ficha rápida + ENARM v1.6 + Expediente Fase 4):** Completado y verificado todo el paquete aprobado (`docs/DECISIONES-MEDICO.md` filas 80–83):
 > 1. **`RARitmo 1.0` (`core/ra-ritmo-1.0.js`):** agregado `mir` (`../mir/`) a `APP_CATALOG` (`9/9` en `ra-ritmo.test.cjs`).
 > 2. **Ficha rápida de paciente en las 9 apps Plantilla A restantes:** Cx v1.17 (66 pruebas), ORL v1.12 (81), Derma v1.5 (84), Oftalmo v1.12 (79), UCI v1.5 (83, conserva `sepsisT0` y bloqueo pediátrico), MI v1.18 (74), Pedi v1.20 (74, conserva unidad `d`/`m`/`a`), GyO v1.18 (73, estado obstétrico segmentado y SDG condicional) y Radio v1.9 (62, abre `#calc-informe` al guardar).

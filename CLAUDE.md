@@ -44,7 +44,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 - **TyO original:** `tyoassistx.edgargm331.workers.dev`, se conserva solo como respaldo propio del médico (sus datos ya se migraron a `apps/tyo/`; el Hub abre `./apps/tyo/`).
 - **Repos v1.0 de cada especialidad** (`mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST`): son históricos. La fuente vigente es `apps/`.
 
-**Historia y decisiones:** `docs/Resident-Assist-plan.md`. Léelo antes de proponer.
+**Historia y decisiones:** `docs/Resident-Assist-plan.md`. Léelo antes de proponer. **Rumbo (fases hasta NOM-024):** `docs/ROADMAP.md`.
 **Plan vigente y reglas de calidad:** `docs/PLAN-MAESTRO.md`. **Decisiones clínicas aprobadas:** `docs/DECISIONES-MEDICO.md` (sin fila ahí no se cambia ninguna dosis ni criterio).
 
 ## Datos en el teléfono (un solo origen → `localStorage` compartido)

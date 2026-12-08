@@ -1,0 +1,86 @@
+# ROADMAP — Resident Assist: de v0.19 a consultorio certificado NOM-024
+
+> Documento rector aprobado por el médico el 7 dic 2026. Reemplaza al «Master Roadmap» externo (`resident_assist_master_roadmap_v0_19_a_v3_0_nom_024.md`), que estaba escrito sobre un estado viejo del repo. Decisiones: `docs/DECISIONES-MEDICO.md` filas 84–86. Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.
+
+## Contexto
+El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fuera de este repo y pidió una opinión y un plan bien estructurado para llegar a la meta. El documento tiene buena tesis de negocio, pero está escrito sobre un estado viejo del proyecto y choca con decisiones ya tomadas. Este plan lo corrige contra lo real (repo al 7 dic 2026) y ordena las fases con criterios de salida medibles.
+
+**Decisiones del médico en esta sesión (7 dic 2026):**
+1. Cobrar **cuando esté validado** (piloto con colegas y uso medido primero).
+2. Consultorio en la nube con **cifrado de extremo a extremo** (el servidor no puede leer expedientes).
+3. **Audio como en el documento** (escucha de consulta y pase). Revoca la fila 77 → requiere fila nueva y diseño de privacidad (ver Fase 1-C).
+4. Puede dedicar **más de 5 h/semana** a revisar contenido.
+
+## Qué me parece el documento
+**Lo bueno (se conserva):** ciclo ENARM → residencia → consultorio; competir por valor clínico y no por agenda barata; frontera COFEPRIS como «apoyo documental con validación humana»; inmutabilidad de notas firmadas; ejecutar NOM-024 solo con flujo de caja.
+
+**Desfasado respecto al repo real:**
+- UCI (v1.5) y Derma (v1.5) **ya existen**; ENARM ya va en **v1.6**; el Escriba ya está **publicado en 14 apps** (texto, sin audio) — no hay `/shared/` ni `POST /scribe`: vive en `core/ra-scribe-1.0.js` y usa el puente actual.
+- «1,436 temas»: hoy hay **144 piezas de contenido: 117 en borrador, 10 en revisión y 17 publicadas**. El cuello de botella real es la **aprobación clínica**, no el código.
+- Hosting es GitHub Pages (no Cloudflare Pages).
+- El Recetario **ya tiene expediente local** (fases 1–4: notas SOAP, HC, consentimiento, resultados cifrados): el «Consultorio Lite» no empieza de cero.
+
+**Riesgos que el documento no cubre:**
+- **Audio a la IA:** el audio no se puede anonimizar; la voz y los nombres dichos son datos sensibles. Hoy CLAUDE.md prohíbe que datos identificables lleguen a la IA.
+- **Marco legal POR PRECISAR con abogado:** nueva LFPDPPP (publicada en 2025; el INAI desapareció y sus funciones pasaron a otra dependencia — verificar), clasificación COFEPRIS de software médico (las calculadoras de dosis podrían considerarse dispositivo médico), receta electrónica de controlados, seguro de responsabilidad civil.
+- **Medición:** la app es offline y no mide uso; sin métricas no se puede declarar «validado».
+- **Gobernanza:** hoy varias sesiones/herramientas publican en `main` en paralelo (pasó el 7 dic); con usuarios reales hace falta un canal de prueba antes de producción.
+- **Un solo aprobador clínico** para 15 especialidades.
+
+## Fases (cada una cierra con criterio de salida medible)
+
+### Fase 1 · Validar (dic 2026 – mar 2027) — sin cobrar
+**A. Calidad y gobernanza**
+- Revisar el Escriba ya publicado en las 14 apps (arquitecto + auditor clínico); corregir lo que salga.
+- Canal de pruebas: rama/`/beta/` para piloto antes de `main`; una sola sesión publica a la vez (regla en `docs/TRASPASO.md`).
+- Reemplazar el roadmap externo por `docs/ROADMAP.md` (este plan, en el repo).
+
+**B. Contenido (el cuello de botella)** — con >5 h/semana:
+- Aprobar los 10 temas TyO en revisión; luego troncales (MI, Cx, GyO, Pedi) priorizadas por rendimiento ENARM.
+- Banco ENARM: primer simulacro completo de 280 aprobado.
+- Proceso para revisores externos (residentes/adscritos con nombre y cédula en la ficha del tema; el médico da la aprobación final), usando `docs/PLAN-MAESTRO.md` b) como definición de terminado.
+
+**C. Escriba con audio (decisión 3)** — diseño que respeta privacidad:
+- Fila nueva en `DECISIONES-MEDICO.md` que reemplaza la 77, con sus palabras.
+- **Consentimiento del paciente** antes de grabar (hoja propia + texto del aviso de privacidad), visible en la nota.
+- **Transcripción primero en el teléfono** cuando se pueda; si no, Whisper en el puente con **retención cero** (el Worker ya tiene una sección «Audio → texto»), y **solo el texto limpio con `prepareForAi`** va al modelo que redacta. Así el audio nunca llega al LLM y la regla de CLAUDE.md se ajusta sin romper el espíritu.
+- Audio temporal en IndexedDB, borrado al confirmar/descartar; nunca en respaldo.
+- Nueva versión del núcleo `core/ra-scribe-1.1.js` (la 1.0 es inmutable); incluye los pendientes anotados: `writeField` que devuelve si escribió y corte real (AbortController) en `callAiBridge`.
+- En PWA solo con pantalla abierta (Wake Lock); grabación con pantalla bloqueada queda para la app nativa (Fase 3).
+
+**D. Legal mínimo:** aviso de privacidad y términos en el Hub; texto de frontera COFEPRIS en cada app; consulta con abogado sobre nueva LFPDPPP, COFEPRIS y audio.
+
+**E. Piloto cerrado:** 10–20 colegas; métricas **sin datos de pacientes** y con permiso (contador local que el usuario exporta, o métrica anónima opcional): uso semanal, notas con Escriba, tiempo ahorrado, errores reportados.
+
+**Criterio de salida:** ≥ 10 usuarios activos 4 semanas seguidas; 0 errores clínicos abiertos; troncales y 1 simulacro aprobados; opinión legal por escrito.
+
+### Fase 2 · Consultorio Lite + primer cobro (2027)
+- **Resident ID:** cuenta con passkey/MFA.
+- **Sincronización con cifrado de extremo a extremo:** se reutiliza el cifrado que ya existe (AES-GCM 256 + PBKDF2 600,000 en `core/ra-core-1.2.js`); el servidor guarda solo blobs cifrados. Recuperación de clave diseñada antes de construir (si el médico pierde su clave, nadie puede abrir sus expedientes).
+- **Consultorio Lite sobre el expediente del Recetario** (ya existe local): agenda, enlace público de citas y recordatorios WhatsApp. Lo único legible en el servidor: horario, nombre para la cita y teléfono (mínimo indispensable, con consentimiento).
+- **Cobro:** primero ENARM y Plan Residente; régimen fiscal con contador (persona física con actividad empresarial alcanza para empezar; persona moral se decide antes de Fase 4).
+- **Criterio de salida:** 8–15 suscriptores pagando 3 meses seguidos.
+
+### Fase 3 · Clínica multiusuario + app nativa
+- Roles (titular, asociado, recepción) con **claves compartidas por clínica** (compatible con el cifrado de extremo a extremo; recepción nunca recibe la clave del expediente).
+- Módulo ARCO, bitácora de auditoría (metadatos sin contenido clínico legible), catálogos DGIS (CIE-10 ya está; faltan medicamentos, CIE-9-MC, CLUES).
+- **Capacitor** (iOS/Android): grabación con pantalla bloqueada, Face ID, notificaciones.
+- CFDI vía PAC.
+
+### Fase 4 · Certificación NOM-024 + IA clínica completa
+- Persona moral, políticas de seguridad, continuidad, interoperabilidad (HL7/FHIR según DGIS vigente).
+- **POR PRECISAR con la entidad certificadora:** si el cifrado de extremo a extremo es compatible con los requisitos de auditoría NOM-024 (hacerlo en Fase 2 como consulta previa para no rediseñar).
+- Firma electrónica avanzada y NOM-151.
+- RAG sobre contenido **aprobado** + llamada a las calculadoras ya auditadas (la IA cita; el código calcula).
+
+## Qué hago primero (próximas versiones, una por cambio)
+1. Revisión del Escriba publicado en las 14 apps y correcciones.
+2. `docs/ROADMAP.md` con este plan + regla de una sola sesión publicando.
+3. Fila nueva de audio en `DECISIONES-MEDICO.md` + `docs/PROPUESTA-ESCRIBA-AUDIO.md` (diseño de 1-C) para su aprobación antes de construir.
+4. Aviso de privacidad y términos en el Hub (borrador para revisión legal).
+5. Tablero de revisión de contenido (qué falta aprobar, por especialidad y rendimiento ENARM).
+
+## Verificación
+- Cada versión: autodiagnóstico 100 % oscuro/claro, `pruebas/e2e_ra.cjs` en verde, `node --test pruebas/`, 390 px, revisión de arquitecto (y auditor clínico si hay contenido).
+- Escriba con audio: prueba con grabación sintética (sin pacientes reales) que confirme que el modelo de redacción recibe solo texto limpio y que el audio se borra.
+- Fases: el criterio de salida de cada una se mide con las métricas del piloto y se anota en `docs/Resident-Assist-plan.md` antes de pasar a la siguiente.
