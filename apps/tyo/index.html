@@ -3488,7 +3488,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v72 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v73 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3539,7 +3539,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v72</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v73</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3881,8 +3881,8 @@
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "72",
-      versionLabel: "v72 Intuitiva",
+      version: "73",
+      versionLabel: "v73 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -18728,6 +18728,26 @@
         }
         addTest("94. v72 Expediente: raSendNotaToExpediente abre #modal-nota-envio y cancela sin escribir sessionStorage", ok94, det94);
 
+        const opts95 = Array.from(document.querySelectorAll(".ras-select option"));
+        const ok95 = Array.isArray(TYO_SCRIBE_ADAPTER.notas) && TYO_SCRIBE_ADAPTER.notas.length === 4 &&
+          TYO_SCRIBE_ADAPTER.notas.every((n) => typeof n === "string" && n.trim().length > 0) &&
+          opts95.every((o) => !String(o.textContent || "").includes("[object Object]"));
+        addTest("95. v73 Escriba E3: TYO_SCRIBE_ADAPTER.notas son cadenas (sin [object Object])", ok95, "notas=" + TYO_SCRIBE_ADAPTER.notas.length);
+
+        const pTa96 = $("nv-ta").value;
+        let ok96 = false, det96 = "";
+        try {
+          $("nv-ta").value = "128/78";
+          raScribeWrite("nv-ta", "100/60", "insertar");
+          const kept96 = $("nv-ta").value === "128/78";
+          raScribeWrite("nv-ta", "100/60", "reemplazar");
+          const rep96 = $("nv-ta").value === "100/60";
+          ok96 = kept96 && rep96;
+          det96 = "kept=" + kept96 + " replaced=" + rep96;
+        } catch (e) { det96 = "Error: " + e.message; }
+        finally { $("nv-ta").value = pTa96; }
+        addTest("96. v73 Escriba E3: raScribeWrite('nv-ta', ..., 'insertar') protege TA previa", ok96, det96);
+
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
         const rows = tests.map((t) => (t.ok ? "✅ " : "❌ ") + "<strong>" + escapeHtml(t.name) + "</strong>: " + escapeHtml(t.detail)).join("<br>");
@@ -20857,10 +20877,10 @@
         specialty: "tyo",
         label: "Traumatología y Ortopedia",
         notas: [
-          { id: "Ingreso", label: "Nota de Ingreso TyO (8.1 / 7.1)" },
-          { id: "Evolución", label: "Nota de Evolución (8.3)" },
-          { id: "Preoperatoria", label: "Preoperatoria / Postquirúrgica" },
-          { id: "Alta", label: "Nota de Egreso / Alta TyO (8.9)" }
+          "Nota de Ingreso TyO (8.1 / 7.1)",
+          "Nota de Evolución (8.3)",
+          "Preoperatoria / Postquirúrgica",
+          "Nota de Egreso / Alta TyO (8.9)"
         ],
         campos: [
           { key: "neurovascular", label: "Exploración neurovascular distal" },
@@ -20907,7 +20927,7 @@
         if (!val) return;
         const prev = String(el.value || "").trim();
         if (TYO_SV_FIELDS.has(id)) {
-          if (prev && modo === "agregar") return;
+          if (prev && modo !== "reemplazar") return;
           el.value = id === "nv-ta" ? val : (val.match(/-?\d+(?:\.\d+)?/) ? val.match(/-?\d+(?:\.\d+)?/)[0] : val);
           return;
         }
@@ -20976,7 +20996,7 @@
             readField: raScribeRead,
             writeField: raScribeWrite,
             addPendientes: raScribeAddPend,
-            send: (body) => callGemini([{ text: body.prompt }], { systemInstruction: body.systemInstruction })
+            send: (body) => Promise.race([callGemini([{ text: body.prompt }], { systemInstruction: body.systemInstruction }), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
           });
         } catch (_) {}
       }
