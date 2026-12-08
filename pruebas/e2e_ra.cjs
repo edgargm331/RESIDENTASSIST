@@ -200,11 +200,15 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   ok('Pacientes de MG intactos', /Juana Mg Uno/.test(s.ra_v1_mg_fichas || ''));
   ok('La cédula guardada en Anest llega a todas (ra_v1_med_cedula)', s.ra_v1_med_cedula === '1112223', s.ra_v1_med_cedula);
 
-  await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload(); await hub.waitForTimeout(3000);
+  await hub.reload(); await mg.reload(); await urg.reload(); await geri.reload(); await anest.reload(); await tyo.reload(); await ritmo.reload();
+  for (const pSw of [hub, mg, urg, geri, anest, tyo, ritmo]) {
+    await pSw.evaluate(() => Promise.race([navigator.serviceWorker && navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 6000))])).catch(() => {});
+  }
+  await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.14', 'urg-assist-v1.13', 'geri-assist-v1.16', 'anest-assist-v1.17', 'tyo-assist-v72', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
-  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v72')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('TyO v72: la caché tyo-assist-v72 contiene RACore y el Escriba (ra-scribe-1.0 .js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.14', 'urg-assist-v1.14', 'geri-assist-v1.17', 'anest-assist-v1.18', 'tyo-assist-v73', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v73')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('TyO v73: la caché tyo-assist-v73 contiene RACore y el Escriba (ra-scribe-1.0 .js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.19')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.19 contiene /core/ra-cie10-1.0.js y /core/ra-ritmo-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
@@ -457,10 +461,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.18', /Cx Assist/],
+    ['cx', 'cx-assist-v1.19', /Cx Assist/],
     ['gyo', 'gyo-assist-v1.19', /GyO Assist/],
     ['mi', 'mi-assist-v1.19', /MI Assist/],
-    ['pedi', 'pedi-assist-v1.21', /Pedi Assist/],
+    ['pedi', 'pedi-assist-v1.22', /Pedi Assist/],
     ['orl', 'orl-assist-v1.13', /ORL Assist/],
     ['oftalmo', 'oftalmo-assist-v1.13', /Oftalmo Assist/],
     ['radio', 'radio-assist-v1.10', /Radio Assist/],
@@ -501,16 +505,19 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.2.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.14', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.13', /Urg Assist/],
-    ['geri', 'geri-assist-v1.16', /Geri Assist/],
-    ['anest', 'anest-assist-v1.17', /Anest Assist/]
+    ['psiq', 'psiq-assist-v1.15', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.14', /Urg Assist/],
+    ['geri', 'geri-assist-v1.17', /Geri Assist/],
+    ['anest', 'anest-assist-v1.18', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
   await psiqPage.reload();
-  await psiqPage.waitForTimeout(500);
   const pages5 = { psiq: psiqPage, urg, geri, anest };
+  for (const [id] of fase5) {
+    await pages5[id].evaluate(() => Promise.race([navigator.serviceWorker && navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 8000))])).catch(() => {});
+  }
+  await psiqPage.waitForTimeout(300);
   for (const [id, cache] of fase5) {
     const hasCore5 = await hub.evaluate(async (cn) => {
       try {
@@ -771,6 +778,27 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const uciNotaLeak = Object.entries(await ls(uciExp)).some(([, v]) => typeof v === 'string' && /MendezE2E|Choque séptico E2E/i.test(v));
     ok('E2E Expediente universal: UCI v1.6 -> #modal-nota-import (alta paciente) -> Nota SOAP cifrada y Volver a UCI Assist', modalUciOpen && /UCI Assist/.test(impTxt) && notaPre.dx === 'Choque séptico E2E' && notaPre.cie === 'R57.2' && notaPre.ta === '114/74' && /norepinefrina/.test(notaPre.subj) && !!dlUciNota && /UCI Assist/.test(uciVolverTxt) && !uciNotaLeak, JSON.stringify({ impTxt: (impTxt || '').slice(0, 60), notaPre, dl: !!dlUciNota, uciVolverTxt, uciNotaLeak }));
     await uciExp.close();
+  }
+
+  // Escriba E3 anti-[object Object]: verificar opciones reales en Psiq, Urg, Geri, Anest y TyO
+  {
+    const scribaApps = [['psiq', psiqPage], ['urg', urg], ['geri', geri], ['anest', anest], ['tyo', tyo]];
+    const badOpts = [];
+    for (const [id, pg] of scribaApps) {
+      await pg.evaluate(() => {
+        const b = document.querySelector('#nota-scribe-host .ras-launch');
+        if (b) b.click();
+      });
+      await pg.waitForTimeout(150);
+      const st = await pg.evaluate(() => {
+        const opts = Array.from(document.querySelectorAll('.ras-bg.open select.ras-in option')).map((o) => String(o.textContent || ''));
+        const closeBtn = document.querySelector('.ras-bg.open .ras-hd button');
+        if (closeBtn) closeBtn.click();
+        return { n: opts.length, bad: opts.some((t) => !t.trim() || t.includes('[object Object]')), sample: opts.slice(1, 3).join(' | ') };
+      });
+      if (st.n < 5 || st.bad) badOpts.push(id + ':' + JSON.stringify(st));
+    }
+    ok('Escriba E3 (Psiq, Urg, Geri, Anest, TyO): selector de tipo de nota sin [object Object]', badOpts.length === 0, badOpts.join('; '));
   }
 
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));

@@ -30,15 +30,14 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 ## Fases (cada una cierra con criterio de salida medible)
 
 ### Fase 1 · Validar (dic 2026 – mar 2027) — sin cobrar
-**A. Calidad y gobernanza**
-- Revisar el Escriba ya publicado en las 14 apps (arquitecto + auditor clínico); corregir lo que salga.
-- Canal de pruebas: rama/`/beta/` para piloto antes de `main`; una sola sesión publica a la vez (regla en `docs/TRASPASO.md`).
-- Reemplazar el roadmap externo por `docs/ROADMAP.md` (este plan, en el repo).
+**A. Calidad y gobernanza** *(auditoría técnica y gobernanza completadas el 7 dic 2026; pendiente puerta de piloto humano)*
+- ✅ Revisar el Escriba ya publicado en las 14 apps (arquitecto Plantilla A, arquitecto B–E/TyO y auditor clínico) → `docs/AUDITORIA-ESCRIBA-E3.md`; correcciones aplicadas una app por versión (`Cx v1.19`, `Pedi v1.22`, `Psiq v1.15`, `Urg v1.14`, `Geri v1.17`, `Anest v1.18`, `TyO v73`) y drenado `resp.arrayBuffer()` en `sw.js`.
+- ✅ Gobernanza de liberación y canal de pruebas (`docs/GOBERNANZA-RELEASE.md`: piloto antes de `main`, publicador único, checklist de pruebas y rollback); reemplazar el roadmap externo por `docs/ROADMAP.md`.
 
 **B. Contenido (el cuello de botella)** — con >5 h/semana:
-- Aprobar los 10 temas TyO en revisión; luego troncales (MI, Cx, GyO, Pedi) priorizadas por rendimiento ENARM.
-- Banco ENARM: primer simulacro completo de 280 aprobado.
-- Proceso para revisores externos (residentes/adscritos con nombre y cédula en la ficha del tema; el médico da la aprobación final), usando `docs/PLAN-MAESTRO.md` b) como definición de terminado.
+- ✅ Proceso y guía para revisores externos (`docs/GUIA-REVISORES.md`) alineado con `docs/PLAN-MAESTRO.md` b) (aprobación final exclusiva del médico en `docs/DECISIONES-MEDICO.md`) + `docs/TABLERO-CONTENIDO.md` regenerado.
+- ⏳ Aprobar los 10 temas TyO en revisión; luego troncales (MI, Cx, GyO, Pedi) priorizadas por rendimiento ENARM (decisión clínica del médico).
+- ⏳ Banco ENARM: primer simulacro completo de 280 aprobado (decisión clínica del médico).
 
 **C. Escriba con audio (decisión 3)** — diseño que respeta privacidad:
 - Fila nueva en `DECISIONES-MEDICO.md` que reemplaza la 77, con sus palabras.

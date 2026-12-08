@@ -12,15 +12,15 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
     ├── mg/    MG Assist v1.6.14  (116 pruebas · 65 plantillas · nota a Expediente)
-    ├── cx/    Cx Assist v1.18    (68 pruebas · ficha rápida · nota a Expediente)
+    ├── cx/    Cx Assist v1.19    (69 pruebas · ficha rápida · Escriba E3 · nota a Expediente)
     ├── gyo/   GyO Assist v1.19   (75 pruebas · ficha rápida · nota a Expediente)
     ├── mi/    MI Assist v1.19    (76 pruebas · ficha rápida · nota a Expediente)
-    ├── pedi/  Pedi Assist v1.21  (76 pruebas · ficha rápida · nota a Expediente)
-    ├── psiq/  Psiq Assist v1.14  (62 pruebas · nota a Expediente)
-    ├── urg/   Urg Assist v1.13   (69 pruebas · nota a Expediente)
-    ├── anest/ Anest Assist v1.17 (78 pruebas, tema Base44 · nota a Expediente)
+    ├── pedi/  Pedi Assist v1.22  (77 pruebas · ficha rápida · Escriba E3 · nota a Expediente)
+    ├── psiq/  Psiq Assist v1.15  (64 pruebas · Escriba E3 · SW drain · nota a Expediente)
+    ├── urg/   Urg Assist v1.14   (71 pruebas · Escriba E3 · SW drain · nota a Expediente)
+    ├── anest/ Anest Assist v1.18 (80 pruebas, tema Base44 · Escriba E3 · SW drain · nota a Expediente)
     ├── ritmo/ Ritmo v1.1 (18 pruebas, diseño propio; calendario mensual, Rol de guardias, recordatorios, .ics, enlace a apps + escenas de casa vía `core/ra-ritmo-1.0.js`)
-    ├── geri/  Geri Assist v1.16  (67 pruebas · nota a Expediente)
+    ├── geri/  Geri Assist v1.17  (69 pruebas · Escriba E3 · SW drain · nota a Expediente)
     ├── orl/   ORL Assist v1.13   (83 pruebas · ficha rápida · nota a Expediente)
     ├── oftalmo/ Oftalmo Assist v1.13 (81 pruebas · ficha rápida · nota a Expediente)
     ├── radio/ Radio Assist v1.10 (64 pruebas · ficha rápida · informe a Expediente)
@@ -30,7 +30,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── study/ Resident Study v0.9 (59 pruebas, motor de estudio offline SM-2, pestaña Plan de estudio sincronizable con Ritmo, 15 especialidades activas con 120 temas)
     ├── enarm/ ENARM Assist v1.6 (67 pruebas, esquema 1.1 con dificultad en 80 reactivos, filtros y desglose, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
     ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)
-    └── tyo/   TyO Assist v72    (94 pruebas · nota a Expediente)
+    └── tyo/   TyO Assist v73    (96 pruebas · Escriba E3 · nota a Expediente)
 ```
 
 TyO ya vive en `apps/tyo/` y el Hub abre su tarjeta ahí (`./apps/tyo/`); sus datos se migraron el 2 dic 2026. `tyoassistx.edgargm331.workers.dev` se conserva solo como respaldo propio del médico.
