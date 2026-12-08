@@ -12,12 +12,12 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`) núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`) y núcleo del Escriba clínico (`core/ra-scribe-1.0.js` + `.css`, sin audio, texto limpio con `prepareForAi`; desplegado en las 15 apps clínicas — piloto MG v1.6.13 y fase E3 completa en las 14 especialidades; `docs/PROPUESTA-ESCRIBA.md`). 21 módulos activos.
+- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`), núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`), núcleo Escriba `1.0` (`core/ra-scribe-1.0.js` + `.css`, texto limpio, inmutable en las 14 especialidades E3) y núcleo Escriba `1.1` con audio (`core/ra-scribe-1.1.js` + `.css`, piloto en `MG v1.6.15`, `docs/PROPUESTA-ESCRIBA-AUDIO.md`). 21 módulos activos.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
-| mg | MG Assist | v1.6.14 | 116 | A (`APP_META`, `K()` / `KA()`, Escriba clínico + envío de nota a Expediente) |
+| mg | MG Assist | v1.6.15 | 120 | A (`APP_META`, `K()` / `KA()`, piloto Escriba 1.1 con audio + envío de nota a Expediente) |
 | gyo | GyO Assist | v1.19 | 75 | A (ficha rápida obstétrica + Escriba + nota a Expediente) |
 | mi | MI Assist | v1.19 | 76 | A (ficha rápida + Escriba + nota a Expediente) |
 | pedi | Pedi Assist | v1.22 | 77 | A (ficha rápida pediátrica + Escriba E3 auditado + nota a Expediente) |

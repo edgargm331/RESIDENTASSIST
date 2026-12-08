@@ -39,12 +39,11 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - ⏳ Aprobar los 10 temas TyO en revisión; luego troncales (MI, Cx, GyO, Pedi) priorizadas por rendimiento ENARM (decisión clínica del médico).
 - ⏳ Banco ENARM: primer simulacro completo de 280 aprobado (decisión clínica del médico).
 
-**C. Escriba con audio (decisión 3)** — diseño que respeta privacidad:
-- Fila nueva en `DECISIONES-MEDICO.md` que reemplaza la 77, con sus palabras.
-- **Consentimiento del paciente** antes de grabar (hoja propia + texto del aviso de privacidad), visible en la nota.
-- **Transcripción primero en el teléfono** cuando se pueda; si no, Whisper en el puente con **retención cero** (el Worker ya tiene una sección «Audio → texto»), y **solo el texto limpio con `prepareForAi`** va al modelo que redacta. Así el audio nunca llega al LLM y la regla de CLAUDE.md se ajusta sin romper el espíritu.
-- Audio temporal en IndexedDB, borrado al confirmar/descartar; nunca en respaldo.
-- Nueva versión del núcleo `core/ra-scribe-1.1.js` (la 1.0 es inmutable); incluye los pendientes anotados: `writeField` que devuelve si escribió y corte real (AbortController) en `callAiBridge`.
+**C. Escriba con audio (decisión 3 / fila 89)** *(núcleo 1.1 y piloto MG construidos el 7 dic 2026; falta puente v36)* — diseño que respeta privacidad:
+- ✅ Fila 89 aprobada en `DECISIONES-MEDICO.md` (4 valores por defecto de `docs/PROPUESTA-ESCRIBA-AUDIO.md`).
+- ✅ Núcleo nuevo `core/ra-scribe-1.1.js` + `.css` (la `1.0` sigue inmutable) y piloto en **MG v1.6.15**: **consentimiento previo** obligatorio antes de grabar, `MediaRecorder` + Wake Lock + IndexedDB temporal (`ra_v1_scribe_audio`, TTL 24 h, cero audio en `localStorage`/respaldos), `writeField` booleano y `AbortController` de 45 s en envíos/transcripción.
+- ✅ Candado estricto: `validateTranscribeResponse` exige Whisper (descarta Gemini o modelo vacío), limpieza local con `prepareForAi` y revisión clínica antes de armar `buildRequest` (cero audio hacia el LLM redactor). Audio en `Psiq` apagado por defecto; `Pedi` nombra madre/padre/tutor.
+- ⏳ Pendiente (fuera de este repo hasta indicación del médico): `task: "transcribir"` solo Whisper en el Worker `tyoassist-v29` (v36).
 - En PWA solo con pantalla abierta (Wake Lock); grabación con pantalla bloqueada queda para la app nativa (Fase 3).
 
 **D. Legal mínimo:** aviso de privacidad y términos en el Hub; texto de frontera COFEPRIS en cada app; consulta con abogado sobre nueva LFPDPPP, COFEPRIS y audio.

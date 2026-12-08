@@ -206,7 +206,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.14', 'urg-assist-v1.14', 'geri-assist-v1.17', 'anest-assist-v1.18', 'tyo-assist-v73', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.15', 'urg-assist-v1.14', 'geri-assist-v1.17', 'anest-assist-v1.18', 'tyo-assist-v73', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v73')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v73: la caché tyo-assist-v73 contiene RACore y el Escriba (ra-scribe-1.0 .js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.19')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -430,8 +430,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.14')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.0 .js y .css), plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.0.js', '/core/ra-scribe-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.15')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.1 .js y .css), plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
   try { await mg.reload(); await mg.waitForTimeout(800); mgOff = await mg.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_PLANTILLAS && window.RECETA_PLANTILLAS.length) + ' ' + (window.RECETA_PLANTILLAS_PED && window.RECETA_PLANTILLAS_PED.length) + ' ' + document.title); } catch (x) { mgOff = 'error: ' + x.message; }
@@ -799,6 +799,26 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       if (st.n < 5 || st.bad) badOpts.push(id + ':' + JSON.stringify(st));
     }
     ok('Escriba E3 (Psiq, Urg, Geri, Anest, TyO): selector de tipo de nota sin [object Object]', badOpts.length === 0, badOpts.join('; '));
+  }
+
+  // Piloto MG v1.6.15 Escriba 1.1: botón Escuchar abre consentimiento previo y no inicia grabación sin aceptar
+  {
+    await mg.evaluate(() => { const b = document.querySelector('#nota-scribe-host .ras-launch'); if (b) b.click(); });
+    await mg.waitForTimeout(150);
+    const s1 = await mg.evaluate(() => {
+      const open = !!document.querySelector('.ras-bg.open');
+      const esc = Array.from(document.querySelectorAll('.ras-bg.open button')).find((b) => /Escuchar/.test(b.textContent || ''));
+      const noRec0 = !Array.from(document.querySelectorAll('.ras-bg.open button')).some((b) => /Detener y transcribir/.test(b.textContent || ''));
+      if (esc) esc.click();
+      const hasConsent = !!document.querySelector('.ras-consent-box');
+      const noRec1 = !Array.from(document.querySelectorAll('.ras-bg.open button')).some((b) => /Detener y transcribir/.test(b.textContent || ''));
+      const can = Array.from(document.querySelectorAll('.ras-bg.open button')).find((b) => b.textContent === 'Cancelar');
+      if (can) can.click();
+      const cl = document.querySelector('.ras-bg.open .ras-hd button');
+      if (cl) cl.click();
+      return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, noRec0, hasConsent, noRec1, closed: !document.querySelector('.ras-bg.open') };
+    });
+    ok('MG v1.6.15 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', s1.ver === '1.1.0' && s1.open && s1.hasEsc && s1.noRec0 && s1.hasConsent && s1.noRec1 && s1.closed, JSON.stringify(s1));
   }
 
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));

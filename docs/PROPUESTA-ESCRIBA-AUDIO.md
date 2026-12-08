@@ -1,6 +1,6 @@
 # Propuesta: Escriba con audio (Escriba 1.1)
 
-> Estado: **propuesta, sin construir.** 7 dic 2026, Claude Code. Decisión que la origina: `DECISIONES-MEDICO.md` fila 84 (reemplaza la 77). Rumbo: `docs/ROADMAP.md` Fase 1-C.
+> Estado: **aprobada (4 valores por defecto, `DECISIONES-MEDICO.md` fila 89 · 7 dic 2026).** Núcleo `core/ra-scribe-1.1.js` + piloto en **MG v1.6.15** construidos y verificados; cambio del puente v36 (`tyoassist-v29`) diferido hasta indicación del médico. Rumbo: `docs/ROADMAP.md` Fase 1-C.
 > Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez. No se construye hasta que el médico apruebe esta propuesta.
 
 ## Qué hace (en una frase)
