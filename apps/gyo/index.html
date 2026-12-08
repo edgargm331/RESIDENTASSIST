@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       GyO Assist v1.21 · Tema "Base44" (Núcleo Resident Assist)
+       GyO Assist v1.22 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -637,7 +637,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Tococirugía y GyO</span>
-        <h1>GyO Assist <span class="spec-pill">GyO · v1.21</span></h1>
+        <h1>GyO Assist <span class="spec-pill">GyO · v1.22</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha obstétrica / ginecológica"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1424,6 +1424,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
           <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
@@ -1535,7 +1536,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>GyO Assist v1.21</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
+        <strong>GyO Assist v1.22</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
         Herramienta de apoyo clínico obstétrico/ginecológico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1618,7 +1619,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.21</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.22</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1658,8 +1659,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (82 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (82)</button>
+        <h4>Autodiagnóstico determinístico (85 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (85)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1759,9 +1760,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
+  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css">
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
@@ -1771,7 +1774,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → GyO ASSIST)
       ======================================================= */
-      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.21", prefix: "ra_v1_" };
+      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.22", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -3914,6 +3917,23 @@
         m.classList.add("open");
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+
+      let raStudyLink = null;
+      if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
+        try {
+          raStudyLink = window.RAStudyLink.mount({
+            host: $("ra-study-host"),
+            app: "gyo",
+            appName: "GyO Assist",
+            getContext: () => {
+              const p = document.querySelector(".calc-panel.active h3, .calc-panel.active h2");
+              const parts = [p ? p.textContent : ""];
+              ["nota-dx", "nota-input", "radio-informe-input"].forEach((id) => { const el = $(id); if (el && el.value) parts.push(el.value.slice(0, 120)); });
+              return parts.join(" ");
+            }
+          });
+        } catch (_) {}
+      }
       try {
         if (window.RAHCUi && window.RAHC && $("ra-hc-host")) {
           raHc = window.RAHCUi.mount({
@@ -4487,6 +4507,28 @@
             const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "gyo" }), "gyo", { notas: "<script>alert(1)<\/script>Control prenatal" }, window.RAHC);
             const h = window.RAHCUi.buildPrintHtml(doc, readMedico(), "gyo", window.RAHC);
             return k === "ra_v1_gyo_hc" && raIsOwn(k) === true && !raIsShared(k) && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
+          }],
+          ["v1.22 Study Link 1.0: RAStudyLink montado (#btn-ra-study-open) y selfTest 8/8", () => {
+            const st = window.RAStudyLink && window.RAStudyLink.selfTest ? window.RAStudyLink.selfTest() : [];
+            return !!(window.RAStudyLink && window.RAStudyLink.version === "1.0.0" && raStudyLink && $("btn-ra-study-open") && st.length === 8 && st.every((x) => x.pass));
+          }],
+          ["v1.22 Study Link 1.0: catálogo gyo (12 temas) y sugerencia contextual «Hemorragia obstétrica posparto»", () => {
+            const topics = window.RAStudyLink.getTopics("gyo");
+            const m = window.RAStudyLink.matchContext("gyo", "Hemorragia obstétrica posparto");
+            return topics.length === 12 && !!m && m.slug === "hemorragia-obstetrica-posparto" && window.RAStudyLink.buildHref("gyo", m.slug) === "../study/#mod=gyo&tema=hemorragia-obstetrica-posparto";
+          }],
+          ["v1.22 Study Link 1.0: modal #ra-study-modal abre/cierra con enlace seguro sin escribir localStorage", () => {
+            const ls0 = JSON.stringify(localStorage);
+            try {
+              raStudyLink.open();
+              const bg = $("ra-study-modal");
+              const lnk = $("ra-study-suggested-link");
+              const href = lnk ? (lnk.getAttribute("href") || "") : "";
+              const isOpen = !!(bg && bg.classList.contains("open"));
+              raStudyLink.close();
+              const isClosed = !(bg && bg.classList.contains("open"));
+              return isOpen && isClosed && /^\.\.\/study\/#mod=gyo&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
+            } finally { raStudyLink.close(); }
           }]
         ];
         let ok = 0; const fails = [];
