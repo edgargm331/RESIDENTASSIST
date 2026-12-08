@@ -13,8 +13,8 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <link rel="stylesheet" href="../../core/ra-scribe-1.0.css" />
-  <title>Anest Assist v1.18 — Guardia de Anestesiología (México)</title>
+  <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
+  <title>Anest Assist v1.19 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -26,7 +26,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.18 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.19 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -344,7 +344,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.18</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.19</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -471,7 +471,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (78 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (84 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -479,13 +479,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (78)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (84)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.18 · Anestesiología (México) · Caché <code>anest-assist-v1.18</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.19 · Anestesiología (México) · Caché <code>anest-assist-v1.19</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -662,17 +662,17 @@
 
   <script src="./jspdf.umd.min.js"></script>
   <script src="../../core/ra-core-1.2.js"></script>
-  <script src="../../core/ra-scribe-1.0.js"></script>
+  <script src="../../core/ra-scribe-1.1.js"></script>
   <script>
 (function () {
   "use strict";
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.18",
+    version: "1.19",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.18",
+    cacheName: "anest-assist-v1.19",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1989,7 +1989,7 @@
   }
 
   // Llamada unificada al Puente Cloudflare (worker specialty: "anest")
-  async function callBridgeAI({ systemText, userParts, maxTokens = 2048 }) {
+  async function callBridgeAI({ systemText, userParts, maxTokens = 2048, signal }) {
     if (!RAC) raNeedCore();
     ({ systemText, userParts } = aiGuard({ systemText, userParts })); /* v1.5: único punto de salida (ra-estricto); conserva inlineData */
     const url = RAC.bridge.normalizeUrl(lsGet("proxy_url", ""));
@@ -2004,6 +2004,11 @@
       generationConfig: { maxOutputTokens: maxTokens, temperature: 0.2 }
     };
     const ctrl = new AbortController();
+    const onExtAbort = () => ctrl.abort();
+    if (signal) {
+      if (signal.aborted) ctrl.abort();
+      else signal.addEventListener("abort", onExtAbort, { once: true });
+    }
     const tOut = setTimeout(() => ctrl.abort(), 45000);
     try {
       const resp = await fetch(url, {
@@ -2017,7 +2022,7 @@
       const text = RAC.bridge.text(data, { order: "candidates", parts: "first", textFallback: false });
       if (!text) throw new Error("Respuesta vacía del puente IA.");
       return text;
-    } finally { clearTimeout(tOut); }
+    } finally { clearTimeout(tOut); if (signal) signal.removeEventListener("abort", onExtAbort); }
   }
 
   let pendingAiText = "";
@@ -2051,7 +2056,7 @@
   }
 
   /* =====================================================================
-     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 78 PRUEBAS
+     PESTAÑA 5: LABS/GASO · VISION IA · SBAR · HISTORIAL · ROL · 84 PRUEBAS
   ===================================================================== */
 
   // Motor determinístico de Laboratorios Preoperatorios y Gasometría Crítica
@@ -2147,7 +2152,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.18//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.19//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2311,14 +2316,14 @@
     });
   })();
   /* =====================================================================
-     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (78 PRUEBAS)
+     BATERÍA DE AUTODIAGNÓSTICO DETERMINÍSTICO (84 PRUEBAS)
   ===================================================================== */
   function runDeterministicTests() {
     const res = [];
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.18'", ANEST_CFG.cacheName === "anest-assist-v1.18");
+    t("01. CACHE_NAME === 'anest-assist-v1.19'", ANEST_CFG.cacheName === "anest-assist-v1.19");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2411,7 +2416,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.18");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.19");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2816,6 +2821,66 @@
         return kept && repOk;
       } finally { ed.value = prev; }
     })());
+    t("81. v1.19 Escriba 1.1: RAScribe 1.1.0, núcleo 18/18, botón Escuchar y consentimiento previo sin grabación activa", (function () {
+      if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribeCtrl) return false;
+      const r = RAScribe.selfTest(RAC);
+      if (r.length !== 18 || !r.every((x) => x.pass)) return false;
+      try {
+        raScribeCtrl.open();
+        const bAudio = Array.from(document.querySelectorAll(".ras-bg.open button")).find((x) => /Escuchar/.test(x.textContent || ""));
+        const noRec0 = !Array.from(document.querySelectorAll(".ras-bg.open button")).some((x) => /Detener y transcribir/.test(x.textContent || ""));
+        if (bAudio) bAudio.click();
+        const box = document.querySelector(".ras-consent-box");
+        const hasConsent = !!box && /Consentimiento previo/.test(document.querySelector(".ras-bg.open").textContent || "");
+        const noRec1 = !Array.from(document.querySelectorAll(".ras-bg.open button")).some((x) => /Detener y transcribir/.test(x.textContent || ""));
+        const bCan = Array.from(document.querySelectorAll(".ras-bg.open button")).find((x) => x.textContent === "Cancelar");
+        if (bCan) bCan.click();
+        return !!bAudio && noRec0 && hasConsent && noRec1;
+      } finally { raScribeCtrl.close(); }
+    })());
+    t("82. v1.19 Escriba 1.1: candado Whisper descarta Gemini o modelo vacío y buildTranscribeRequest usa task transcribir", (function () {
+      const okW = RAScribe.validateTranscribeResponse({ text: "vía aérea difícil", model: "@cf/openai/whisper-large-v3-turbo" }).ok === true;
+      const badG = RAScribe.validateTranscribeResponse({ text: "vía aérea difícil", model: "gemini-2.5-flash" }).ok === false;
+      const badE = RAScribe.validateTranscribeResponse({ text: "vía aérea difícil", model: "" }).ok === false;
+      const tr = RAScribe.buildTranscribeRequest("QUJDRA==", "audio/webm", "anest", 0, 1);
+      return okW && badG && badE && tr.task === "transcribir" && tr.specialty === "anest";
+    })());
+    t("83. v1.19 Escriba 1.1: raScribeWrite devuelve false cuando rechaza sobrescribir TA y true al reemplazar", (function () {
+      const ed = $("nota-editor"), prev = ed.value;
+      try {
+        ed.value = "TA 124/78";
+        const refused = raScribeWrite("sv:ta", "100/60", "insertar") === false && ed.value.includes("124/78");
+        const accepted = raScribeWrite("sv:ta", "100/60", "reemplazar") === true && ed.value.includes("100/60");
+        const emptyRef = raScribeWrite("sv:ta", "", "reemplazar") === false;
+        return refused && accepted && emptyRef;
+      } finally { ed.value = prev; }
+    })());
+    t("84. v1.19 Escriba 1.1: buildRequest sin audio/inlineData, callBridgeAI propaga AbortController.signal y purge limpia sin localStorage audio", (function () {
+      const br = RAScribe.buildRequest("Consentimiento verbal: sí. ASA II", { adapter: ANEST_SCRIBE_ADAPTER, core: RAC });
+      const brJson = JSON.stringify(br);
+      const ac = new AbortController();
+      const realFetch = window.fetch;
+      const sUrl = localStorage.getItem("ra_v1_proxy_url"), sTok = localStorage.getItem("ra_v1_proxy_token"), sMode = localStorage.getItem("ra_v1_conn_mode");
+      const oUrl = localStorage.getItem(ANEST_CFG.prefix + "proxy_url"), oTok = localStorage.getItem(ANEST_CFG.prefix + "proxy_token");
+      let gotSig = null;
+      try {
+        localStorage.setItem("ra_v1_proxy_url", "https://puente.invalid/ai");
+        localStorage.setItem("ra_v1_proxy_token", "tok-prueba-1234567890");
+        window.fetch = (_u, o) => { gotSig = o && o.signal; return Promise.reject(new Error("sintetica")); };
+        callBridgeAI({ systemText: "Anestesia", userParts: [{ text: "ASA II" }], signal: ac.signal }).catch(() => {});
+        ac.abort();
+      } finally {
+        window.fetch = realFetch;
+        if (sUrl === null) localStorage.removeItem("ra_v1_proxy_url"); else localStorage.setItem("ra_v1_proxy_url", sUrl);
+        if (sTok === null) localStorage.removeItem("ra_v1_proxy_token"); else localStorage.setItem("ra_v1_proxy_token", sTok);
+        if (sMode === null) localStorage.removeItem("ra_v1_conn_mode"); else localStorage.setItem("ra_v1_conn_mode", sMode);
+        if (oUrl === null) localStorage.removeItem(ANEST_CFG.prefix + "proxy_url"); else localStorage.setItem(ANEST_CFG.prefix + "proxy_url", oUrl);
+        if (oTok === null) localStorage.removeItem(ANEST_CFG.prefix + "proxy_token"); else localStorage.setItem(ANEST_CFG.prefix + "proxy_token", oTok);
+      }
+      raScribePurge();
+      const noAudioLs = Object.keys(localStorage).every((k) => k.indexOf("scribe_audio") < 0);
+      return br.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson) && !!gotSig && gotSig.aborted === true && noAudioLs;
+    })());
     return res;
   }
 
@@ -3143,35 +3208,40 @@
     return el ? String(el.value || "") : "";
   }
   function raScribeWrite(id, texto, modo) {
-    if (!id) return;
+    if (!id) return false;
     const val = String(texto || "").trim();
-    if (!val) return;
+    if (!val) return false;
     if (id.startsWith("sv:")) {
       const k = id.slice(3);
       const ed = $("nota-editor");
-      if (!ed) return;
+      if (!ed) return false;
       const cur = String(ed.value || "").trim();
       const re = anestSvRegex(k);
-      if (re.test(cur) && modo !== "reemplazar") return;
+      if (re.test(cur) && modo !== "reemplazar") return false;
       const entry = (ANEST_SV_LABELS[k] || k) + " " + val;
       if (re.test(cur) && modo === "reemplazar") {
         ed.value = cur.replace(re, (full) => {
           const lead = full.charAt(0);
           return (lead === "," || lead === ";" || lead === " " || lead === "\n") ? (lead + entry) : entry;
         });
+        return true;
       } else if (!re.test(cur)) {
         ed.value = cur ? (cur + "\nSIGNOS VITALES: " + entry) : ("SIGNOS VITALES: " + entry);
+        return true;
       }
-      return;
+      return false;
     }
     const el = $(id);
-    if (!el) return;
+    if (!el) return false;
     const prev = String(el.value || "").trim();
     if (modo === "reemplazar" || !prev) {
       el.value = val;
+      return true;
     } else if (!prev.includes(val)) {
       el.value = prev + "\n" + val;
+      return true;
     }
+    return false;
   }
   function raScribeAddPend(lines) {
     if (!Array.isArray(lines) || !lines.length) return;
@@ -3192,6 +3262,30 @@
     }
     lsSet("fichas_v1", JSON.stringify(list.slice(0, 30)));
     if (activeGView === "sbar") renderGuardia("sbar");
+  }
+  async function raScribeTranscribe(req, extra) {
+    if (!RAC) raNeedCore();
+    const url = RAC.bridge.normalizeUrl(lsGet("proxy_url", ""));
+    const token = lsGet("proxy_token", "").trim();
+    if (!url || !token) throw new Error("Configura URL HTTPS y Token del puente en ⚙ Ajustes.");
+    if (!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)/i.test(url)) throw new Error("La URL del puente debe ser HTTPS.");
+    const fOpts = {
+      method: "POST",
+      headers: RAC.bridge.headers(token, { tokenHeaders: ["X-TyO-Token"] }),
+      body: JSON.stringify({
+        specialty: ANEST_CFG.specialty,
+        task: "transcribir",
+        audioBase64: req.audioBase64,
+        mimeType: req.mimeType,
+        chunkIndex: req.chunkIndex,
+        chunkTotal: req.chunkTotal
+      })
+    };
+    if (extra && extra.signal) fOpts.signal = extra.signal;
+    const resp = await fetch(url, fOpts);
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || data.ok === false || data.error) throw new Error(data.error || `Error puente HTTP ${resp.status}`);
+    return { text: String(data.text || ""), model: String(data.model || data.provider || "") };
   }
   function raScribePurge() {
     if (raScribeCtrl && typeof raScribeCtrl.purge === "function") {
@@ -3231,7 +3325,9 @@
         readField: raScribeRead,
         writeField: raScribeWrite,
         addPendientes: raScribeAddPend,
-        send: (body) => Promise.race([callBridgeAI({ systemText: body.systemInstruction, userParts: [{ text: body.prompt }], maxTokens: 2048 }), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
+        audio: { enabled: true },
+        transcribe: raScribeTranscribe,
+        send: (body, extra) => Promise.race([callBridgeAI({ systemText: body.systemInstruction, userParts: [{ text: body.prompt }], maxTokens: 2048, signal: extra && extra.signal }), new Promise((_, rej) => setTimeout(() => rej(new Error("Tiempo de espera agotado (45 s).")), 45000))])
       });
     } catch (_) {}
   }
