@@ -214,7 +214,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.14', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.14', /Oftalmo Assist/], ['radio', 'radio-assist-v1.11', /Radio Assist/], ['derma', 'derma-assist-v1.7', /Derma Assist/], ['uci', 'uci-assist-v1.7', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.15', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.15', /Oftalmo Assist/], ['radio', 'radio-assist-v1.12', /Radio Assist/], ['derma', 'derma-assist-v1.7', /Derma Assist/], ['uci', 'uci-assist-v1.7', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -462,12 +462,12 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
     ['cx', 'cx-assist-v1.20', /Cx Assist/, '1.1'],
-    ['gyo', 'gyo-assist-v1.20', /GyO Assist/, '1.1'],
+    ['gyo', 'gyo-assist-v1.21', /GyO Assist/, '1.1'],
     ['mi', 'mi-assist-v1.20', /MI Assist/, '1.1'],
-    ['pedi', 'pedi-assist-v1.23', /Pedi Assist/, '1.1'],
-    ['orl', 'orl-assist-v1.14', /ORL Assist/, '1.1'],
-    ['oftalmo', 'oftalmo-assist-v1.14', /Oftalmo Assist/, '1.1'],
-    ['radio', 'radio-assist-v1.11', /Radio Assist/, '1.1'],
+    ['pedi', 'pedi-assist-v1.24', /Pedi Assist/, '1.1'],
+    ['orl', 'orl-assist-v1.15', /ORL Assist/, '1.1'],
+    ['oftalmo', 'oftalmo-assist-v1.15', /Oftalmo Assist/, '1.1'],
+    ['radio', 'radio-assist-v1.12', /Radio Assist/, '1.1'],
     ['derma', 'derma-assist-v1.7', /Derma Assist/, '1.1'],
     ['uci', 'uci-assist-v1.7', /UCI Assist/, '1.1']
   ];
@@ -835,7 +835,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       if (cl) cl.click();
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, hasConsent: !!box, hasTutor: !!hasTutor, noRec, closed: !document.querySelector('.ras-bg.open') };
     });
-    ok('Pedi v1.23 Escriba 1.1: consentimiento nombra madre/padre/tutor sin grabación activa antes de aceptar', pediS1.ver === '1.1.0' && pediS1.open && pediS1.hasEsc && pediS1.hasConsent && pediS1.hasTutor && pediS1.noRec && pediS1.closed, JSON.stringify(pediS1));
+    ok('Pedi v1.24 Escriba 1.1: consentimiento nombra madre/padre/tutor sin grabación activa antes de aceptar', pediS1.ver === '1.1.0' && pediS1.open && pediS1.hasEsc && pediS1.hasConsent && pediS1.hasTutor && pediS1.noRec && pediS1.closed, JSON.stringify(pediS1));
     await psiqPage.evaluate(() => { const b = document.querySelector('#nota-scribe-host .ras-launch'); if (b) b.click(); });
     await psiqPage.waitForTimeout(150);
     const psiqS1 = await psiqPage.evaluate(() => {
@@ -961,6 +961,60 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       return /Categoría 4/.test(t) && /Categoría 1/.test(t) && /OMS MEC/.test(n);
     });
     ok('MG v1.8 Prevención: tamizajes NOM-041/014, vacunación en embarazo sin vivas + Tdpa y OMS MEC en nota', tamOk && vacOk && pfOk, JSON.stringify({ tamOk, vacOk, pfOk }));
+  }
+
+  // Historia Clínica NOM-004 Tanda 1 (Plantilla A: GyO v1.21, Pedi v1.24, ORL v1.15, Oftalmo v1.15, Radio v1.12)
+  {
+    await pagesA.gyo.evaluate(() => {
+      const t = document.querySelector('[data-tab="tab-notas"]');
+      if (t) t.click();
+      const b = document.getElementById('btn-ra-hc-open');
+      if (b) b.click();
+    });
+    await pagesA.gyo.waitForSelector('#ra-hc-modal.open');
+    await pagesA.gyo.fill('#rahc-spec-fum', '2026-10-15');
+    await pagesA.gyo.fill('#rahc-spec-sdg_fpp', '30.2 SDG');
+    await pagesA.gyo.click('#btn-ra-hc-to-nota');
+    await pagesA.gyo.waitForTimeout(150);
+    const gyoHcOk = await pagesA.gyo.evaluate(() => {
+      const nota = (document.getElementById('nota-input') && document.getElementById('nota-input').value) || '';
+      const raw = JSON.parse(localStorage.getItem('ra_v1_gyo_hc') || '{}');
+      const docs = Object.values(raw);
+      const doc = docs[0] || null;
+      return {
+        hasNota: /SECCIÓN CLÍNICA/.test(nota) && /30\.2 SDG/.test(nota),
+        valid: !!(doc && doc.firma && doc.firma.metodo === 'ninguna' && doc.identificacion && doc.identificacion.extendida === null),
+        closed: !document.querySelector('#ra-hc-modal.open')
+      };
+    });
+    ok('GyO v1.21 HC NOM-004: captura extensión gineco-obstétrica, agrega a nota y guarda sin firma electrónica', gyoHcOk.hasNota && gyoHcOk.valid && gyoHcOk.closed, JSON.stringify(gyoHcOk));
+
+    const mounted = {};
+    for (const id of ['pedi', 'orl', 'oftalmo', 'radio']) {
+      mounted[id] = await pagesA[id].evaluate(() => !!(window.RAHC && window.RAHC.VERSION === '1.0.0' && window.RAHCUi && window.RAHCUi.version === '1.0.0' && document.getElementById('btn-ra-hc-open')));
+    }
+    await pagesA.radio.evaluate(() => {
+      const t = document.querySelector('[data-tab="tab-lect"]');
+      if (t) t.click();
+      const c = document.querySelector('[data-calc="informe"]');
+      if (c) c.click();
+      const b = document.getElementById('btn-ra-hc-open');
+      if (b) b.click();
+    });
+    await pagesA.radio.waitForSelector('#ra-hc-modal.open');
+    await pagesA.radio.fill('#rahc-spec-modalidad', 'TC de tórax');
+    await pagesA.radio.click('#btn-ra-hc-to-nota');
+    await pagesA.radio.waitForTimeout(150);
+    const radioHcOk = await pagesA.radio.evaluate(() => {
+      const inf = (document.getElementById('radio-informe-input') && document.getElementById('radio-informe-input').value) || '';
+      const raw = JSON.parse(localStorage.getItem('ra_v1_radio_hc') || '{}');
+      const doc = Object.values(raw)[0] || null;
+      return {
+        hasInf: /SECCIÓN CLÍNICA/.test(inf) && /TC de tórax/.test(inf),
+        valid: !!(doc && doc.extensiones && doc.extensiones.radio && doc.extensiones.radio.modalidad === 'TC de tórax' && doc.firma && doc.firma.metodo === 'ninguna')
+      };
+    });
+    ok('Pedi/ORL/Oftalmo/Radio v1.x HC NOM-004: RAHCUi 1.0 montado y Radio agrega HC al informe', Object.values(mounted).every(Boolean) && radioHcOk.hasInf && radioHcOk.valid, JSON.stringify({ mounted, radioHcOk }));
   }
 
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));

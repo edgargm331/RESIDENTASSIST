@@ -8,17 +8,17 @@
 |---|---|---|
 | Hub | repo `edgargm331/residentassist` (GitHub Pages) → `https://residentassist.app/` | v0.20, 21 módulos activos (lanzador editorial Base44, logo Vara de Esculapio, biblioteca CIE-10 OMS offline con 14,259 códigos, barra lateral compartida en `ra-ds-1.0.css` y métricas locales de piloto Modo A `core/ra-metrics-1.0.js` sin red ni datos de pacientes) |
 | MG | `residentassist.app/apps/mg/` | v1.8 (131 pruebas, Prevención del adulto [tamizajes NOM-041/NOM-014/colon/próstata, vacunación CENSIA/ACIP, planificación familiar OMS MEC / NOM-005], Salud mental y adicciones [PHQ-9 con candado ítem 9, GAD-7, C-SSRS + NOM-025 anti-minimización, AUDIT-C, Fagerström + 5A], piloto Escriba 1.1 con audio/consentimiento/AbortController + nota a Expediente, ficha rápida, aviso Beers 2023, DM2, Lípidos ACC/AHA 2026, HTA AHA/ACC 2025, CIE-10 OMS, `ra-estricto` RACore 1.2, historia clínica NOM-004) |
-| GyO | `residentassist.app/apps/gyo/` | v1.20 (79 pruebas, ficha rápida obstétrica, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, anonimizado `ra-estricto`) |
+| GyO | `residentassist.app/apps/gyo/` | v1.21 (82 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` gineco-obstétrica, ficha rápida obstétrica, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, anonimizado `ra-estricto`) |
 | MI | `residentassist.app/apps/mi/` | v1.20 (80 pruebas, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, anonimizado `ra-estricto`) |
-| Pedi | `residentassist.app/apps/pedi/` | v1.23 (81 pruebas, ficha rápida pediátrica, Escriba 1.1 audio consentimiento tutor, nota a Expediente, adrenalina IM PALS, tope amoxicilina OMA) |
+| Pedi | `residentassist.app/apps/pedi/` | v1.24 (84 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` perinatal/desarrollo/CENSIA, ficha rápida pediátrica, Escriba 1.1 audio consentimiento tutor, nota a Expediente, adrenalina IM PALS, tope amoxicilina OMA) |
 | Cx | `apps/cx/` | v1.20 (73 pruebas, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, anonimizado `ra-estricto`) |
 | Psiq | `apps/psiq/` | v1.16 (68 pruebas, Escriba 1.1 audio apagado por defecto + candado suicida, SW `arrayBuffer()`, nota a Expediente) |
 | Urg | `apps/urg/` | v1.15 (75 pruebas ES5, Escriba 1.1 audio/consentimiento/AbortController, SW `arrayBuffer()`, nota a Expediente, Vision IA) |
 | Anest | `apps/anest/` | v1.19 (84 pruebas, Base44 + SOS, Escriba 1.1 audio/consentimiento/AbortController, SW `arrayBuffer()`, nota a Expediente, Vision IA) |
 | Geri | `apps/geri/` | v1.18 (73 pruebas, Escriba 1.1 audio/consentimiento/AbortController, SW `arrayBuffer()`, nota a Expediente, Beers / STOPP) |
-| ORL | `apps/orl/` | v1.14 (87 pruebas, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, dosis pediátricas canónicas) |
-| Oftalmo | `apps/oftalmo/` | v1.14 (85 pruebas, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente) |
-| Radio | `apps/radio/` | v1.11 (68 pruebas, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, informe radiológico a Expediente) |
+| ORL | `apps/orl/` | v1.15 (90 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` exploración ORL, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, dosis pediátricas canónicas) |
+| Oftalmo | `apps/oftalmo/` | v1.15 (88 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` exploración oftalmológica, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente) |
+| Radio | `apps/radio/` | v1.12 (71 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0` solicitud e indicación -> `#radio-informe-input`, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, informe radiológico a Expediente) |
 | Derma | `apps/derma/` | v1.7 (90 pruebas, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente) |
 | UCI | `apps/uci/` | v1.7 (89 pruebas, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente sin puente de recetas) |
 | Recetario | `apps/receta/` | v1.29 (131 pruebas, alertas penicilina R1/anafilaxia + nitrato+PDE5 + doble anticoagulante, Expediente Fase 1–4: HC `RAHC 1.0`, consentimiento, LAB cifrado, gráficas SVG, Resumen PDF, `#importar-nota` universal 15 esp., bóveda cifrada, 65 plantillas, 403 genéricos, sin IA) |
