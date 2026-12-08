@@ -606,6 +606,226 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_pedi_c009",
+      "troncal": "pedi",
+      "subtema": "Neonatología · Ictericia neonatal temprana (< 24 h)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAP Clinical Practice Guideline: Management of Hyperbilirubinemia in the Newborn Infant ≥ 35 Weeks (2022) · GPC IMSS ictericia neonatal (clave y año POR PRECISAR)",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Recién nacido masculino de término (39 semanas de gestación, peso 3,200 g) producto de madre grupo O Rh positivo y padre A Rh positivo. A las 14 horas de vida presenta ictericia evidente en cara y tórax (zona II de Kramer), con adecuada succión y tono muscular normal.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c009_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Por el momento de aparición (a las 14 horas de vida), ¿cómo se clasifica esta ictericia y cuál es la causa principal a descartar?",
+          "opciones": [
+            "Ictericia patológica (< 24 h de vida), obligando a descartar enfermedad hemolítica (incompatibilidad ABO o Rh, déficit de G6PD) o sepsis",
+            "Ictericia fisiológica normal del recién nacido",
+            "Ictericia tardía asociada a leche materna",
+            "Atresia de vías biliares extrahepáticas"
+          ],
+          "correcta": 0,
+          "explicacion": "Toda ictericia visible en las primeras 24 horas de vida es patológica por definición (AAP 2022) y sugiere hemólisis (aquí madre O con padre A plantea riesgo de incompatibilidad ABO) o infección neonatal; la ictericia fisiológica aparece después de las 24 h.",
+          "descarte_distractores": [
+            "La ictericia fisiológica nunca inicia en las primeras 24 horas de vida.",
+            "La ictericia por leche materna inicia después de los primeros días (pico entre el día 7 y 14).",
+            "La atresia biliar causa colestasis (bilirrubina directa elevada y acolia) habitualmente después de las 2 semanas de vida."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c009_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Qué estudios iniciales de laboratorio deben solicitarse de inmediato ante ictericia en las primeras 24 horas (AAP 2022)?",
+          "opciones": [
+            "Esperar 48 horas para repetir inspección visual clínica",
+            "Bilirrubina sérica total y fraccionada urgente (o transcutánea con confirmación sérica), grupo y Rh neonatal, prueba de Coombs directa y biometría hemática con reticulocitos",
+            "Ultrasonido abdominal exclusivamente para valorar vesícula",
+            "Únicamente bilirrubina directa al egreso hospitalario"
+          ],
+          "correcta": 1,
+          "explicacion": "La estimación visual es imprecisa. Con ictericia < 24 h, la guía AAP 2022 (fila 67) exige medir bilirrubina sérica total urgente junto con estudio inmunohematológico (grupo, Rh, Coombs directo) y frotis/reticulocitos para identificar hemólisis como factor de riesgo de neurotoxicidad.",
+          "descarte_distractores": [
+            "Esperar 48 horas con sospecha de hemólisis expone al recién nacido a hiperbilirrubinemia grave y kernícterus.",
+            "El ultrasonido hepatobiliar evalúa ictericia colestásica prolongada, no hemólisis aguda en las primeras 24 horas.",
+            "La bilirrubina en hemólisis es predominantemente indirecta (no conjugada), que es la que cruza la barrera hematoencefálica."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c009_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "La bilirrubina sérica total reporta 13.5 mg/dL a las 16 horas de vida (por arriba del umbral para su edad gestacional con Coombs positivo). ¿Cuál es la conducta inmediata?",
+          "opciones": [
+            "Exposición solar indirecta en domicilio y alta hospitalaria",
+            "Suspender definitivamente la lactancia materna por 2 semanas",
+            "Iniciar fototerapia intensiva inmediata según curvas de umbral por edad en horas y vigilar ascenso o signos de encefalopatía (AAP 2022)",
+            "Administrar fenobarbital oral como primera línea"
+          ],
+          "correcta": 2,
+          "explicacion": "Con bilirrubina por arriba del umbral horario (y presencia de factor de riesgo neurotóxico por hemólisis isoimmune/Coombs positivo), la guía AAP 2022 indica fototerapia intensiva inmediata, manteniendo la alimentación al seno materno o hidratación adecuada y vigilando velocidad de ascenso por si requiriera inmunoglobulina/exanguinotransfusión.",
+          "descarte_distractores": [
+            "La exposición solar es ineficaz, insegura (riesgo de quemadura/hipotermia) y contraindicada frente a fototerapia médica (AAP 2022).",
+            "No debe suspenderse definitivamente la lactancia materna; el aporte frecuente ayuda a disminuir la circulación enterohepática.",
+            "El fenobarbital no sustituye a la fototerapia en el manejo agudo de hiperbilirrubinemia neonatal."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c010",
+      "troncal": "pedi",
+      "subtema": "Neumología · Crisis asmática pediátrica moderada-grave",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GINA Global Strategy for Asthma Management and Prevention (2025) · GPC IMSS asma en menores de 18 años (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Niño de 7 años, peso 24 kg, con diagnóstico previo de asma sin apego a tratamiento controlador. Acude a urgencias por dificultad respiratoria progresiva desde hace 6 horas. Habla en frases cortas, presenta sibilancias espiratorias e inspiratorias audibles, tiraje intercostal y supraesternal. FR 36 rpm, FC 128 lpm, SpO2 90 % al aire ambiente.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c010_r1",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Qué combinación broncodilatadora inicial y oxigenoterapia corresponde en esta crisis moderada-grave (GINA 2025)?",
+          "opciones": [
+            "Oxígeno solo si SpO2 < 85 % y aminofilina IV de inicio",
+            "Salbutamol en dosis única sin broncodilatador anticolinérgico",
+            "Nebulización con solución salina hipertónica al 3 % sin broncodilatadores",
+            "Oxígeno suplementario (meta SpO2 ≥ 94 % en niños), salbutamol inhalado repetido más bromuro de ipratropio 250 mcg cada 20 min por 3 dosis"
+          ],
+          "correcta": 3,
+          "explicacion": "En crisis asmática moderada a grave en niños (GINA 2025, fila 67), se administra oxígeno suplementario para mantener SpO2 ≥ 94 % (94–98 % en niños), agonista beta-2 de acción corta (salbutamol) repetido cada 20 min la primera hora y bromuro de ipratropio (250 mcg c/20 min × 3 en crisis moderada-grave) porque reduce hospitalizaciones.",
+          "descarte_distractores": [
+            "En niños la meta de saturación en crisis asmática es ≥ 94 %, y las metilxantinas (aminofilina) tienen margen terapéutico estrecho y no son primera línea.",
+            "En crisis moderada-grave una sola dosis de salbutamol es insuficiente y omitir ipratropio pierde beneficio sinérgico.",
+            "La salina hipertónica sin broncodilatadores puede inducir broncoespasmo en el paciente asmático."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c010_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Además de los broncodilatadores, ¿qué corticoide sistémico y tope diario corresponden para su grupo de edad (7 años, 24 kg)?",
+          "opciones": [
+            "Budesonida inhalada a dosis bajas en lugar de vía oral",
+            "Prednisolona 1–2 mg/kg/día vía oral en la primera hora, respetando tope GINA de 40 mg/día para edad 6–11 años",
+            "Dexametasona 2 mg/kg/día sin tope máximo",
+            "Diferir el corticoide 24 horas hasta ver si requiere hospitalización"
+          ],
+          "correcta": 1,
+          "explicacion": "Los corticoides sistémicos tempranos (en la primera hora) reducen recaídas y hospitalizaciones. Conforme al esquema GINA adoptado en Pedi Assist (fila 67): prednisolona 1–2 mg/kg/día con tope de 20 mg (< 2 años), 30 mg (2–5 años), 40 mg (6–11 años) y 50 mg (≥ 12 años); en 24 kg corresponde 24–40 mg/día (tope 40 mg).",
+          "descarte_distractores": [
+            "Los corticoides inhalados de mantenimiento no reemplazan al esteroide sistémico durante una exacerbación moderada-grave.",
+            "La dexametasona tiene su propio esquema de dosis bajas y todo corticoide pediátrico respeta topes absolutos.",
+            "Retrasar el corticoide disminuye la eficacia porque su acción antiinflamatoria genómica inicia en 4–6 horas."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c010_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Si tras la primera hora presenta ausencia súbita de sibilancias («tórax silencioso»), somnolencia y cianosis, ¿qué indica y qué manejo debe considerarse?",
+          "opciones": [
+            "Insuficiencia respiratoria inminente por obstrucción crítica y fatiga: valorar sulfato de magnesio IV, vía aérea avanzada y traslado a UCI pediátrica",
+            "Resolución completa del broncoespasmo; reducir vigilancia",
+            "Efecto esperado normal del bromuro de ipratropio",
+            "Alta con inhalador de rescate a domicilio"
+          ],
+          "correcta": 0,
+          "explicacion": "La desaparición de sibilancias acompañada de letargo, bradicardia, hipotensión o cianosis significa flujo aéreo críticamente bajo (tórax silencioso) y paro respiratorio inminente; requiere soporte inmediato en área crítica, sulfato de magnesio IV y preparación para manejo de vía aérea.",
+          "descarte_distractores": [
+            "Nunca debe interpretarse la pérdida de sibilancias con deterioro clínico como mejoría.",
+            "El ipratropio mejora la broncodilatación, no causa letargo ni cianosis.",
+            "El tórax silencioso es un signo de gravedad máxima que contraindica por completo el egreso."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c011",
+      "troncal": "pedi",
+      "subtema": "Infectología · Meningitis bacteriana aguda en pediatría",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAP Red Book: Bacterial Meningitis (2024) · GPC IMSS meningitis bacteriana aguda en pediatría (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Niña de 4 años, con esquema de vacunación incompleto. Inicia hace 18 horas con fiebre de 39.4 °C, cefalea intensa, vómito en proyectil y letargo progresivo. TA 88/54 mmHg, FC 136 lpm, rigidez de nuca franca, signos de Kernig y Brudzinski positivos y algunas petequias en tronco.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c011_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico clínico prioritario y los principales agentes causales en esta edad fuera del periodo neonatal?",
+          "opciones": [
+            "Encefalitis herpética exclusivamente por virus herpes simple tipo 2",
+            "Gastroenteritis viral con deshidratación leve",
+            "Meningitis bacteriana aguda (principales agentes: Streptococcus pneumoniae y Neisseria meningitidis)",
+            "Meningitis tuberculosa subaguda de 18 horas"
+          ],
+          "correcta": 2,
+          "explicacion": "Fiebre alta, deterioro del estado de alerta, signos meníngeos (rigidez de nuca, Kernig/Brudzinski) y petequias en una niña con vacunación incompleta integran el cuadro clásico de meningitis bacteriana aguda; los agentes predominantes tras el periodo neonatal son S. pneumoniae y N. meningitidis (y H. influenzae tipo b en no vacunados).",
+          "descarte_distractores": [
+            "La encefalitis cursa sobre todo con déficit focal/alteración conductual y convulsiones, y las petequias con rigidez franca orientan fuertemente a meningococcemia/bacteriana.",
+            "La rigidez de nuca, Kernig/Brudzinski y petequias descartan un cuadro gastrointestinal simple.",
+            "La meningitis tuberculosa suele tener evolución subaguda de semanas, no un cuadro fulminante de 18 horas."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c011_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Por el letargo e inestabilidad hemodinámica inicial se decide diferir la punción lumbar hasta estabilizar o realizar tomografía. ¿Cuál es la conducta respecto al tratamiento antibiótico?",
+          "opciones": [
+            "Esperar a obtener líquido cefalorraquídeo y resultado de tomografía antes de iniciar antibióticos",
+            "Administrar ampicilina sola como monoterapia empírica a los 4 años",
+            "Indicar aciclovir oral y antipiréticos durante 24 horas",
+            "Tomar hemocultivos e iniciar de inmediato antibiótico empírico IV (ceftriaxona o cefotaxima más vancomicina) sin retrasarlo"
+          ],
+          "correcta": 3,
+          "explicacion": "Cuando hay contraindicación o demora para la punción lumbar (choque, coagulopatía, focalización, edema cerebral/hipertensión intracraneal), se toman hemocultivos y se inicia de inmediato antibioticoterapia empírica intravenosa a dosis meníngeas (cefalosporina de tercera generación más vancomicina para neumococo resistente; Red Book 2024).",
+          "descarte_distractores": [
+            "Retrasar los antibióticos en meningitis bacteriana incrementa de forma crítica la mortalidad y las secuelas neurológicas.",
+            "La ampicilina se suma en menores de 1–3 meses (cobertura para Listeria), pero no cubre por sí sola neumococo resistente a los 4 años.",
+            "El aciclovir oral no trata meningitis bacteriana y carece de indicación como monoterapia."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c011_r3",
+          "enfoque": "prevencion",
+          "pregunta": "Los hemocultivos confirman Neisseria meningitidis. Además de completar el esquema IV y mantener aislamiento por gotas las primeras 24 horas de antibiótico efectivo, ¿qué medida preventiva corresponde?",
+          "opciones": [
+            "No se requiere ninguna medida en convivientes si están asintomáticos",
+            "Indicar quimioprofilaxis oportuna (por ejemplo, rifampicina o esquema autorizado) a contactos estrechos intradomiciliarios y personal con exposición de riesgo",
+            "Aplicar vacuna antirrábica a la familia",
+            "Aislar únicamente las sábanas sin profilaxis a contactos"
+          ],
+          "correcta": 1,
+          "explicacion": "En infección invasiva por Neisseria meningitidis (o H. influenzae tipo b en contactos susceptibles), los contactos estrechos (hogar, guardería o exposición directa a secreciones respiratorias sin protección) requieren quimioprofilaxis temprana idealmente dentro de las 24 horas del diagnóstico del caso índice (Red Book 2024).",
+          "descarte_distractores": [
+            "Los convivientes cercanos de un caso de enfermedad meningocócica tienen riesgo elevado de infección secundaria grave aunque estén asintomáticos.",
+            "La vacuna antirrábica no tiene relación con patógenos bacterianos respiratorios.",
+            "El manejo ambiental sin quimioprofilaxis deja desprotegidos a los contactos estrechos colonizados en nasofaringe."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
     }
   ]
 }

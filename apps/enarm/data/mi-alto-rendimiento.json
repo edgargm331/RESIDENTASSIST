@@ -720,6 +720,298 @@
           "dificultad": "dificil"
         }
       ]
+    },
+    {
+      "id": "enarm_mi_c010",
+      "troncal": "mi",
+      "subtema": "Nefrología · Hiponatremia aguda sintomática",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "European Society of Endocrinology Clinical Practice Guideline on diagnosis and treatment of hyponatraemia (2014) · GPC IMSS alteraciones del sodio (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Mujer de 66 años que inició hidroclorotiazida hace 5 días y fue traída a urgencias por somnolencia progresiva, vómito en tres ocasiones y una crisis convulsiva tónico-clónica generalizada de 1 minuto. TA 126/74 mmHg, FC 88 lpm, glucosa 104 mg/dL, sodio sérico 114 mEq/L, potasio 3.6 mEq/L, osmolalidad plasmática 242 mOsm/kg.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c010_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cómo se clasifica esta alteración del sodio sérico?",
+          "opciones": [
+            "Hiponatremia hipotónica sintomática grave",
+            "Pseudohiponatremia secundaria a hiperglucemia",
+            "Hiponatremia hipertónica por tiazida",
+            "Hiponatremia leve sin urgencia terapéutica"
+          ],
+          "correcta": 0,
+          "explicacion": "La osmolalidad plasmática baja (< 275 mOsm/kg) define hiponatremia hipotónica verdadera; con sodio < 125 mEq/L y síntomas neurológicos graves (vómito, somnolencia y convulsiones) se clasifica como sintomática grave (ESE 2014).",
+          "descarte_distractores": [
+            "La glucemia es normal (104 mg/dL) y la osmolalidad plasmática está disminuida, lo que descarta pseudohiponatremia.",
+            "Las tiazidas causan hiponatremia hipotónica por pérdida de sodio y alteración de dilución urinaria, no hipertónica.",
+            "La presencia de convulsiones y Na 114 mEq/L constituye una urgencia médica con riesgo de edema cerebral y herniación."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c010_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la intervención intravenosa inmediata recomendada para revertir el edema cerebral (ESE 2014)?",
+          "opciones": [
+            "Restricción hídrica sola sin soluciones intravenosas",
+            "Solución salina hipertónica al 3 % 150 mL IV en 20 minutos, vigilando respuesta clínica y sodio sérico",
+            "Solución glucosada al 5 % en infusión rápida",
+            "Furosemida intravenosa en bolo único"
+          ],
+          "correcta": 1,
+          "explicacion": "En hiponatremia con síntomas graves (convulsiones, coma, vómito grave), la guía europea ESE 2014 (implementada en MI Assist, fila 69) indica infundir 150 mL de solución salina al 3 % IV en 20 minutos (repetible según control de sodio y síntomas para lograr ascenso inicial rápido de ~5 mEq/L).",
+          "descarte_distractores": [
+            "La restricción hídrica sola es útil en hiponatremia leve o crónica asintomática, nunca ante convulsiones.",
+            "La solución glucosada al 5 % aporta agua libre y empeora el edema cerebral.",
+            "La furosemida sola sin solución hipertónica no garantiza el incremento controlado e inmediato del sodio."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c010_r3",
+          "enfoque": "complicacion",
+          "pregunta": "¿Qué complicación neurológica grave se evita al respetar el límite de corrección (no superar 8–10 mEq/L en las primeras 24 horas)?",
+          "opciones": [
+            "Hematoma subdural bilateral",
+            "Hidrocefalia obstructiva aguda",
+            "Síndrome de desmielinización osmótica (mielinólisis central pontina)",
+            "Meningitis aséptica"
+          ],
+          "correcta": 2,
+          "explicacion": "Una elevación demasiado rápida de la natremia (> 10 mEq/L en 24 h o > 8 mEq/L en alto riesgo) provoca deshidratación neuronal brusca y síndrome de desmielinización osmótica; una vez revertidos los síntomas graves, se frena la reposición hipertónica y se mide sodio cada 4–6 h.",
+          "descarte_distractores": [
+            "El hematoma subdural se asocia a trauma o atrofia cortical, no al ritmo de corrección del sodio.",
+            "La hidrocefalia obstructiva no es consecuencia de la corrección osmótica rápida.",
+            "La meningitis aséptica se relaciona con infecciones virales o fármacos, no con hipercorrección de sodio."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c011",
+      "troncal": "mi",
+      "subtema": "Cardiología · Insuficiencia cardiaca con FEVI reducida",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (2021, act. 2023) · GPC IMSS insuficiencia cardiaca crónica (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Hombre de 61 años con antecedente de infarto anterior hace 2 años. Consulta por disnea de medianos esfuerzos (clase funcional NYHA II–III) y edema maleolar vespertino. TA 116/72 mmHg, FC 74 lpm, K 4.3 mEq/L, TFG 56 mL/min/1.73 m². Ecocardiograma transtorácico reciente: fracción de eyección del ventrículo izquierdo (FEVI) de 32 % sin valvulopatía primaria.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c011_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Con FEVI de 32 % y síntomas típicos, ¿en qué categoría se clasifica su insuficiencia cardiaca?",
+          "opciones": [
+            "Insuficiencia cardiaca con FEVI preservada",
+            "Insuficiencia cardiaca con FEVI ligeramente reducida",
+            "Disfunción ventricular derecha aislada sin falla izquierda",
+            "Insuficiencia cardiaca con fracción de eyección reducida (ICFEr, FEVI ≤ 40 %)"
+          ],
+          "correcta": 3,
+          "explicacion": "La guía ESC 2021 define insuficiencia cardiaca con fracción de eyección reducida (ICFEr) cuando la FEVI es ≤ 40 % (ligeramente reducida: 41–49 %; preservada: ≥ 50 %).",
+          "descarte_distractores": [
+            "La FEVI preservada exige fracción de eyección ≥ 50 % con evidencia objetiva de disfunción diastólica o péptidos elevados.",
+            "La categoría ligeramente reducida abarca FEVI entre 41 % y 49 %.",
+            "El antecedente de infarto anterior y FEVI de 32 % demuestran disfunción sistólica grave del ventrículo izquierdo."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c011_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Qué cuatro grupos farmacológicos constituyen la terapia fundamental modificadora de mortalidad en ICFEr (ESC 2021/2023)?",
+          "opciones": [
+            "IECA o ARNI (sacubitrilo-valsartán), betabloqueador basado en evidencia, antagonista del receptor mineralocorticoide e inhibidor SGLT2",
+            "Digoxina, furosemida, calcioantagonista no dihidropiridínico y ácido acetilsalicílico",
+            "Bloqueador de canales de calcio, dinitrato de isosorbida solo, tiazida y amiodarona",
+            "Ivabradina como monoterapia inicial con diurético de asa"
+          ],
+          "correcta": 0,
+          "explicacion": "Los cuatro pilares que reducen hospitalizaciones y mortalidad cardiovascular en ICFEr son: IECA o ARNI, betabloqueador (bisoprolol, carvedilol, metoprolol succinato o nebivolol), antagonista mineralocorticoide (espironolactona/eplerenona) e inhibidor SGLT2 (dapagliflozina/empagliflozina), más diurético de asa solo si hay congestión.",
+          "descarte_distractores": [
+            "La digoxina y los diuréticos alivian síntomas, pero no sustituyen los cuatro pilares modificadores de pronóstico; el verapamilo/diltiazem empeoran ICFEr.",
+            "La amiodarona y los calcioantagonistas no forman parte de la cuádruple terapia basal de ICFEr.",
+            "La ivabradina se agrega solo si persiste ritmo sinusal con FC ≥ 70 lpm pese a dosis máximas toleradas de betabloqueador."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c011_r3",
+          "enfoque": "prevencion",
+          "pregunta": "Si tras ≥ 3 meses con tratamiento médico óptimo persiste con FEVI ≤ 35 % y clase funcional NYHA II–III de etiología isquémica, ¿qué dispositivo reduce muerte súbita?",
+          "opciones": [
+            "Marcapaso unicameral VVI de rutina",
+            "Desfibrilador automático implantable (DAI) en prevención primaria",
+            "Balón de contrapulsación aórtico permanente",
+            "Ablación profiláctica del nodo auriculoventricular"
+          ],
+          "correcta": 1,
+          "explicacion": "En pacientes con insuficiencia cardiaca sintomática (NYHA II–III), cardiopatía isquémica y FEVI ≤ 35 % pese a ≥ 3 meses de tratamiento médico óptimo (y expectativa de vida > 1 año), está indicado el desfibrilador automático implantable en prevención primaria de muerte súbita (ESC 2021).",
+          "descarte_distractores": [
+            "El marcapaso convencional no trata arritmias ventriculares malignas ni reduce muerte súbita en ICFEr sin bloqueo AV.",
+            "El balón de contrapulsación es un soporte mecánico temporal en choque cardiogénico hospitalario.",
+            "La ablación del nodo AV induce dependencia de marcapaso y se reserva para fibrilación auricular refractaria sin control de frecuencia."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c012",
+      "troncal": "mi",
+      "subtema": "Endocrinología · Hipotiroidismo primario y coma mixedematoso",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ATA Guidelines for the Treatment of Hypothyroidism (2014) · GPC IMSS hipotiroidismo en el adulto (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Mujer de 74 años con hipotiroidismo diagnosticado hace 10 años, quien suspendió la levotiroxina hace 4 meses. Ingresa en invierno por letargo profundo progresivo hasta estupor tras una infección respiratoria. Temperatura 34.4 °C, TA 84/54 mmHg, FC 44 lpm, FR 10 rpm, piel seca y edema periorbitario sin fóvea. Sodio sérico 124 mEq/L, glucosa 64 mg/dL, PaCO2 56 mmHg.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c012_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico clínico de esta urgencia endocrina?",
+          "opciones": [
+            "Tormenta tiroidea",
+            "Cetoacidosis diabética hipotérmica",
+            "Coma mixedematoso",
+            "Síndrome de secreción inapropiada de vasopresina aislado"
+          ],
+          "correcta": 2,
+          "explicacion": "La tríada clásica de alteración del estado mental, hipotermia y un evento precipitante (infección o suspensión de levotiroxina), junto con bradicardia, hipoventilación (hipercapnia), hiponatremia e hipoglucemia, define el coma mixedematoso.",
+          "descarte_distractores": [
+            "La tormenta tiroidea cursa con hipertiroidismo extremo: hipertermia, taquicardia marcada y agitación.",
+            "La glucosa está baja (64 mg/dL), opuesto a las crisis hiperglucémicas.",
+            "Aunque hay hiponatremia, la hipotermia, bradicardia e hipoventilación explican un cuadro sistémico por déficit tiroideo grave."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c012_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Además de gasometría, electrolitos y hemocultivos, ¿qué perfil bioquímico se solicita al ingreso (sin esperar el resultado para iniciar tratamiento)?",
+          "opciones": [
+            "Tiroglobulina y calcitonina séricas",
+            "Únicamente T3 reversa",
+            "Anticuerpos estimulantes del receptor de TSH",
+            "TSH, T4 libre y cortisol sérico basal (para descartar insuficiencia suprarrenal asociada)"
+          ],
+          "correcta": 3,
+          "explicacion": "En el coma mixedematoso por hipotiroidismo primario se encuentra TSH muy elevada y T4 libre baja (o ambas bajas si fuera central); siempre se toma muestra para cortisol antes de aplicar esteroide para documentar posible insuficiencia suprarrenal concomitante (ATA 2014).",
+          "descarte_distractores": [
+            "La tiroglobulina y calcitonina son marcadores de seguimiento oncológico tiroideo, no urgencias metabólicas.",
+            "La T3 reversa no se utiliza para diagnosticar coma mixedematoso.",
+            "Los anticuerpos estimulantes del receptor de TSH (TRAb) se usan en enfermedad de Graves (hipertiroidismo)."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c012_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la conducta terapéutica inicial más adecuada (ATA 2014)?",
+          "opciones": [
+            "Soporte ventilatorio/hemodinámico, recalentamiento pasivo, levotiroxina IV e hidrocortisona IV empírica desde el inicio",
+            "Levotiroxina oral sola en dosis de 25 mcg esperando 48 horas",
+            "Recalentamiento activo externo agresivo con mantas eléctricas calientes y esperar cortisol",
+            "Metimazol intravenoso y propranolol"
+          ],
+          "correcta": 0,
+          "explicacion": "La guía ATA 2014 indica iniciar de inmediato (sin esperar laboratorio): soporte de vía aérea/ventilación, líquidos y glucosa si hay hipoglucemia, recalentamiento pasivo (el activo rápido induce vasodilatación y colapso), levotiroxina IV e hidrocortisona IV empírica (para evitar crisis suprarrenal al acelerar el metabolismo del cortisol).",
+          "descarte_distractores": [
+            "En el coma mixedematoso la absorción gastrointestinal es impredecible y requiere terapia intravenosa e hidrocortisona.",
+            "El recalentamiento activo rápido empeora el choque por vasodilatación periférica, y esperar al cortisol retrasa un tratamiento vital.",
+            "El metimazol y propranolol tratan la tormenta tiroidea (hipertiroidismo), lo cual sería fatal aquí."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_mi_c013",
+      "troncal": "mi",
+      "subtema": "Reumatología · Artritis reumatoide",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ACR/EULAR Rheumatoid Arthritis Classification Criteria (2010) · EULAR 2022 · GPC IMSS artritis reumatoide (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Mujer de 39 años con cuadro de 4 meses de evolución caracterizado por dolor e inflamación simétrica en ambas muñecas, segunda a cuarta articulaciones metacarpofalángicas e interfalángicas proximales, acompañado de rigidez articular matutina de 90 minutos y fatiga. En la exploración presenta sinovitis palpable bilateral con respeto de las interfalángicas distales.",
+      "reactivos": [
+        {
+          "id": "enarm_mi_c013_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es el diagnóstico clínico más probable?",
+          "opciones": [
+            "Osteoartrosis erosiva de manos",
+            "Artritis reumatoide",
+            "Artritis gotosa aguda",
+            "Lupus eritematoso sistémico sin compromiso articular"
+          ],
+          "correcta": 1,
+          "explicacion": "Poliartritis inflamatoria crónica (> 6 semanas), simétrica, de pequeñas articulaciones (muñecas, MCF, IFP) que respeta las interfalángicas distales y cursa con rigidez matutina prolongada (> 60 min) es la presentación típica de artritis reumatoide.",
+          "descarte_distractores": [
+            "La osteoartrosis afecta típicamente las articulaciones interfalángicas distales (nódulos de Heberden) con rigidez matutina breve (< 30 min).",
+            "La gota suele iniciar como monoartritis aguda intensa de primera metatarsofalángica o rodilla.",
+            "La artritis lúpica suele ser no erosiva y se acompaña de manifestaciones mucocutáneas, renales o hematológicas."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_mi_c013_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Qué marcador serológico posee mayor especificidad para confirmar este diagnóstico dentro de los criterios ACR/EULAR 2010?",
+          "opciones": [
+            "Anticuerpos antinucleares (ANA) en patrón homogéneo",
+            "Ácido úrico sérico",
+            "Anticuerpos antipéptido cíclico citrulinado (anti-CCP) junto con factor reumatoide y reactantes de fase aguda",
+            "Anticuerpos anticitoplasma de neutrófilo (ANCA)"
+          ],
+          "correcta": 2,
+          "explicacion": "Los criterios ACR/EULAR 2010 combinan articulaciones afectadas, serología (factor reumatoide y anti-CCP), reactantes de fase aguda (PCR/VSG) y duración ≥ 6 semanas. El anti-CCP tiene especificidad > 95 % y valor pronóstico de daño erosivo.",
+          "descarte_distractores": [
+            "Los ANA orientan a lupus u otras enfermedades del tejido conectivo, con baja especificidad para artritis reumatoide.",
+            "El ácido úrico sirve para seguimiento de gota, no para artritis reumatoide.",
+            "Los ANCA se emplean en el diagnóstico de vasculitis de pequeño vaso."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_mi_c013_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "Una vez establecido el diagnóstico (sin contraindicaciones hepáticas ni embarazo actual), ¿cuál es el tratamiento modificador de la enfermedad (FARME) de primera elección?",
+          "opciones": [
+            "Ibuprofeno solo como tratamiento único a largo plazo",
+            "Infliximab (anti-TNF) de entrada sin FARME sintético previo",
+            "Prednisona indefinida en dosis altas como monoterapia",
+            "Metotrexato semanal acompañado de suplementación con ácido fólico (pudiendo usar ciclo corto de glucocorticoide puente)"
+          ],
+          "correcta": 3,
+          "explicacion": "Las guías EULAR 2022 y ACR recomiendan iniciar metotrexato de inmediato (fármaco ancla de primera línea) junto con ácido fólico para reducir toxicidad hematológica/mucosa y considerar puente corto de glucocorticoide mientras actúa (6–12 semanas); requiere anticoncepción estricta por ser teratógeno.",
+          "descarte_distractores": [
+            "Los AINE solo controlan dolor de forma sintomática, pero no detienen la erosión articular ni modifican la evolución.",
+            "Los biológicos se reservan para falla o contraindicación a FARME convencionales sintéticos como el metotrexato.",
+            "Los corticoides solos no sustituyen al FARME y en uso crónico producen alta toxicidad metabólica y ósea."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }

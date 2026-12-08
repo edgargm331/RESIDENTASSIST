@@ -631,6 +631,227 @@
           "dificultad": "dificil"
         }
       ]
+    },
+    {
+      "id": "enarm_gyo_c009",
+      "troncal": "gyo",
+      "subtema": "Obstetricia · Hipertensión arterial grave en el embarazo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ACOG Committee Opinion 767: Emergent Therapy for Acute-Onset, Severe Hypertension During Pregnancy and the Postpartum Period (2019) · GPC-IMSS-020-08",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Gestante de 33 semanas que acude a urgencias obstétricas por cefalea frontal pulsátil y epigastralgia. En dos mediciones separadas por 15 minutos presenta TA de 172/114 mmHg y 170/112 mmHg, FC 92 lpm, FCF 144 lpm. Cuenta con acceso venoso periférico permeable.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c009_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "¿Cuál es la clasificación prioritaria de esta situación clínica?",
+          "opciones": [
+            "Emergencia hipertensiva en el embarazo (TA grave sostenida ≥ 160/110 mmHg ≥ 15 min) que exige antihipertensivo en los primeros 30–60 minutos",
+            "Hipertensión reactiva transitoria que se reevalúa en consulta externa en 7 días",
+            "Hipertensión gestacional leve sin necesidad de fármacos agudos",
+            "Hipotensión ortostática del tercer trimestre"
+          ],
+          "correcta": 0,
+          "explicacion": "Cualquier cifra ≥ 160/110 mmHg persistente por 15 minutos o más en el embarazo o puerperio se trata como emergencia hipertensiva obstétrica dentro de los 30–60 minutos para prevenir evento vascular cerebral hemorrágico materno (ACOG CO 767, 2019).",
+          "descarte_distractores": [
+            "Diferir una semana cifras sostenidas ≥ 160/110 mmHg con síntomas premonitorios expone a hemorragia intracraneal y eclampsia.",
+            "La hipertensión no grave (< 160/110) no cumple criterio de terapia emergente inmediata, pero aquí ambas tomas superan 170/110 mmHg.",
+            "Las cifras se encuentran marcadamente elevadas, no bajas."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_gyo_c009_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Al contar con vía venosa y no existir asma ni bradicardia materna, ¿cómo se administra el algoritmo de labetalol o hidralazina IV según ACOG CO 767 (fila 68)?",
+          "opciones": [
+            "Nitroprusiato de sodio como primera línea por su rapidez",
+            "Captopril sublingual cada 15 minutos",
+            "Labetalol IV escalonado 20 → 40 → 80 mg cada 10 minutos (máximo acumulado 300 mg), o hidralazina 5–10 mg IV cada 20 minutos (cambiar de fármaco si no responde tras 20 mg)",
+            "Furosemida intravenosa para reducir presión por depleción de volumen"
+          ],
+          "correcta": 2,
+          "explicacion": "Según ACOG CO 767 (2019, integrado en GyO Assist v1.15, fila 68), los tres fármacos de primera línea son labetalol IV (20 → 40 → 80 mg c/10 min, tope 300 mg), hidralazina IV (5–10 mg c/20 min, cambiar si tras 20 mg no hay respuesta) y nifedipino oral de liberación inmediata (si no hay vía IV).",
+          "descarte_distractores": [
+            "El nitroprusiato se reserva solo para crisis refractarias extremas en UCI por riesgo de toxicidad fetal por cianuro.",
+            "Los inhibidores de la ECA (captopril) están contraindicados en el embarazo por fetotoxicidad renal y oligohidramnios.",
+            "Los diuréticos de asa empeoran la hemoconcentración e hipoperfusión placentaria de la preeclampsia."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_gyo_c009_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es el objetivo terapéutico seguro de TA durante la estabilización aguda en el embarazo?",
+          "opciones": [
+            "Normalizar de golpe por debajo de 100/60 mmHg en 10 minutos",
+            "Suspender antihipertensivos si la paciente refiere epigastralgia",
+            "Mantener la presión por arriba de 160/110 mmHg para asegurar flujo fetal",
+            "Alcanzar rango seguro aproximado de 140–150/90–100 mmHg sin descensos bruscos, e iniciar sulfato de magnesio para prevenir eclampsia"
+          ],
+          "correcta": 3,
+          "explicacion": "La reducción excesiva o abrupta compromete la perfusión uteroplacentaria y causa sufrimiento fetal; se busca llevar la TA a ~140–150/90–100 mmHg (ACOG CO 767) mientras se administra sulfato de magnesio como profilaxis de eclampsia.",
+          "descarte_distractores": [
+            "Bajar la TA por debajo de 100/60 mmHg produce hipoperfusión placentaria aguda y bradicardia fetal.",
+            "La epigastralgia en preeclampsia indica distensión de cápsula hepática (severidad), lo que refuerza el control de TA y sulfato de magnesio.",
+            "Dejar la TA ≥ 160/110 mmHg mantiene un riesgo inaceptable de hemorragia cerebral materna."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_gyo_c010",
+      "troncal": "gyo",
+      "subtema": "Obstetricia · Ruptura prematura de membranas pretérmino",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ACOG Practice Bulletin 217: Prelabor Rupture of Membranes (2020) · GPC IMSS ruptura prematura de membranas (clave y año POR PRECISAR)",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Gestante de 30.4 semanas que acude por salida repentina de líquido claro y abundante por vagina hace 2 horas. Niega contracciones regulares, sangrado o fiebre. Temperatura 36.7 °C, TA 112/68 mmHg, FC materna 82 lpm, FCF 146 lpm con buena variabilidad; útero sin sensibilidad a la palpación ni leucocitosis.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c010_r1",
+          "enfoque": "estudio_inicial",
+          "pregunta": "¿Cuál es la maniobra exploratoria inicial indicada para confirmar el diagnóstico disminuyendo el riesgo de infección ascendente?",
+          "opciones": [
+            "Tactos vaginales seriados cada 2 horas para medir dilatación",
+            "Especuloscopia estéril (observar salida de líquido por orificio cervical, nitrazina o arborización en helecho), evitando el tacto vaginal salvo parto inminente",
+            "Amniocentesis diagnóstica obligada como primer paso en todas las pacientes",
+            "Legrado endocervical diagnóstico"
+          ],
+          "correcta": 1,
+          "explicacion": "La especuloscopia estéril permite confirmar salida de líquido amniótico de fondo de saco y estimar dilatación visualmente; el tacto digital acorta el periodo de latencia y aumenta corioamnionitis y sepsis neonatal (ACOG PB 217, 2020).",
+          "descarte_distractores": [
+            "Los tactos vaginales repetidos en ruptura de membranas pretérmino sin trabajo de parto introducen flora vaginal y reducen la latencia.",
+            "La amniocentesis se reserva para dudas muy específicas o sospecha de infección intraamniótica oculta, no como primer paso rutinario.",
+            "El legrado está contraindicado en el embarazo."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_gyo_c010_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Confirmada la ruptura de membranas a las 30.4 semanas sin datos de corioamnionitis ni compromiso fetal, ¿qué pilares integran el manejo expectante hospitalario (ACOG PB 217)?",
+          "opciones": [
+            "Inducción inmediata del parto en todos los casos menores de 32 semanas",
+            "Alta a domicilio con antibiótico oral sin esquema pulmonar",
+            "Tocolisis prolongada indefinida aunque exista fiebre materna",
+            "Maduración pulmonar antenatal con corticoide (betametasona o dexametasona) y antibióticos de latencia (ampicilina más macrólido) con vigilancia estrecha"
+          ],
+          "correcta": 3,
+          "explicacion": "Entre las 24 y < 34 semanas sin infección ni sufrimiento fetal (ACOG PB 217, 2020), se ofrece manejo expectante hospitalario con esquema único de corticoides antenatales (reduce SDR, hemorragia intraventricular y mortalidad) y antibióticos de latencia para prolongar el embarazo y reducir sepsis neonatal.",
+          "descarte_distractores": [
+            "A las 30 semanas sin infección, interrumpir de inmediato aumenta morbilidad por prematuridad frente al manejo expectante con corticoides.",
+            "La ruptura de membranas pretérmino requiere hospitalización para vigilancia de corioamnionitis, desprendimiento y bienestar fetal.",
+            "Los tocolíticos no prolongan de forma segura la latencia tras RPM y están contraindicados si hay sospecha de infección."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_gyo_c010_r3",
+          "enfoque": "prevencion",
+          "pregunta": "Tres días después inicia trabajo de parto espontáneo progresivo a las 31 semanas. ¿Qué fármaco se indica de forma adicional para neuroprotección fetal?",
+          "opciones": [
+            "Vitamina K materna intravenosa",
+            "Nifedipino para detener el parto en presencia de dilatación avanzada",
+            "Sulfato de magnesio intravenoso (reduce riesgo de parálisis cerebral cuando el parto < 32 SDG es inminente)",
+            "Ácido acetilsalicílico 150 mg en bolo"
+          ],
+          "correcta": 2,
+          "explicacion": "Cuando el nacimiento pretérmino por debajo de las 32 semanas es inminente (espontáneo o indicado en las siguientes 24 h), el sulfato de magnesio IV materno reduce de manera significativa el riesgo de parálisis cerebral infantil en el neonato (ACOG PB 217).",
+          "descarte_distractores": [
+            "La vitamina K materna no previene lesión neurológica fetal ni hemorragia intraventricular neonatal.",
+            "En trabajo de parto establecido tras RPM, la tocolisis no sustituye la neuroprotección y puede enmascarar infección.",
+            "El ácido acetilsalicílico no tiene indicación aguda de neuroprotección durante el trabajo de parto pretérmino."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_gyo_c011",
+      "troncal": "gyo",
+      "subtema": "Ginecología · Sangrado uterino anormal (PALM-COEIN)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "FIGO PALM-COEIN Classification (2018) · ACOG Practice Bulletin 136 · GPC IMSS hemorragia uterina anormal (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Mujer de 48 años con IMC de 33 kg/m² que consulta por ciclos menstruales irregulares y sangrado uterino abundante en los últimos 6 meses. Niega dismenorrea progresiva, síntomas compresivos o uso de hormonales. Exploración física con especuloscopia sin lesiones cervicales; prueba de embarazo negativa, Hb 11.1 g/dL. Ultrasonido transvaginal: útero de tamaño normal con endometrio engrosado heterogéneo de 14 mm.",
+      "reactivos": [
+        {
+          "id": "enarm_gyo_c011_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Dentro de la clasificación FIGO PALM-COEIN del sangrado uterino anormal, ¿qué categorías agrupa el acrónimo PALM frente a COEIN?",
+          "opciones": [
+            "PALM agrupa causas infecciosas y COEIN neoplásicas",
+            "PALM agrupa causas obstétricas y COEIN urológicas",
+            "PALM agrupa causas estructurales (Pólipo, Adenomiosis, Leiomioma, Malignidad/hiperplasia) y COEIN causas no estructurales",
+            "Ambos acrónimos se utilizan exclusivamente en posmenopausia"
+          ],
+          "correcta": 2,
+          "explicacion": "La clasificación FIGO PALM-COEIN ordena el sangrado uterino anormal en mujeres no embarazadas en edad reproductiva: PALM (Pólipo, Adenomiosis, Leiomioma, Malignidad e hiperplasia) son estructurales evaluables por imagen/histología; COEIN (Coagulopatía, Ovulatoria, Endometrial, Iatrogénica, No clasificada) son no estructurales.",
+          "descarte_distractores": [
+            "Las infecciones no integran el acrónimo PALM y las neoplasias están en M (Malignidad/hiperplasia) dentro de PALM.",
+            "PALM-COEIN aplica a mujeres no gestantes; todo sangrado en edad fértil excluye primero embarazo.",
+            "El sistema PALM-COEIN fue diseñado para edad reproductiva (aunque hiperplasia/malignidad también se evalúa en perimenopausia y posmenopausia)."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_gyo_c011_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "Dada su edad (48 años), obesidad y engrosamiento endometrial de 14 mm, ¿qué procedimiento diagnóstico es obligado antes de iniciar terapia hormonal empírica?",
+          "opciones": [
+            "Biopsia de endometrio para descartar hiperplasia con atipias o carcinoma endometrial",
+            "Histerectomía abdominal total directa sin biopsia previa",
+            "Medición seriada de progesterona en fase lútea solamente",
+            "Repetir el ultrasonido en 1 año sin toma de muestra"
+          ],
+          "correcta": 0,
+          "explicacion": "Toda mujer ≥ 45 años con sangrado uterino anormal (o < 45 años con factores de riesgo para exposición estrogénica sin oposición como obesidad/anovulación crónica) debe contar con toma de biopsia endometrial para descartar hiperplasia o cáncer endometrial antes de tratar médicamente (ACOG).",
+          "descarte_distractores": [
+            "Realizar histerectomía sin diagnóstico histológico previo puede subestadificar un cáncer endometrial.",
+            "La progesterona sérica no descarta neoplasia ni hiperplasia endometrial.",
+            "Vigilar un año un endometrio de 14 mm con sangrado anormal a los 48 años retrasa peligrosamente el diagnóstico oncológico."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_gyo_c011_r3",
+          "enfoque": "tratamiento",
+          "pregunta": "La biopsia descarta atipia o malignidad (reporta endometrio proliferativo anovulatorio). Sin contraindicaciones y sin deseo gestacional, ¿qué tratamiento médico ofrece mayor reducción del sangrado a largo plazo?",
+          "opciones": [
+            "Estrógenos conjugados sin oposición de progestágeno",
+            "Sistema intrauterino liberador de levonorgestrel (o anticonceptivos/progestágenos cíclicos como alternativa)",
+            "Ácido acetilsalicílico diario",
+            "Legrado hemostático mensual de repetición"
+          ],
+          "correcta": 1,
+          "explicacion": "Una vez descartada patología maligna en sangrado anovulatorio o endometrial, el sistema intrauterino liberador de levonorgestrel es el tratamiento médico más eficaz para reducir la pérdida menstrual y proteger el endometrio (alternativas: anticonceptivos combinados, progestágenos orales o ácido tranexámico durante los días de sangrado).",
+          "descarte_distractores": [
+            "Los estrógenos sin oposición progestacional estimulan el endometrio e incrementan el riesgo de hiperplasia y cáncer.",
+            "El ácido acetilsalicílico inhibe agregación plaquetaria y puede empeorar el sangrado menstrual.",
+            "El legrado no es un tratamiento de mantenimiento y conlleva riesgos anestésicos y de sinequias uterinas."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }
