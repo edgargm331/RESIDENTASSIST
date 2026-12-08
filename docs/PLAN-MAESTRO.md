@@ -218,14 +218,14 @@
 - **Decisión del médico:** ¿se oculta el número de cama antes de la IA? **Sí** (por defecto).
 
 ### Fase 5 · Lo siguiente de cada especialidad
-- MG v1.7: salud mental.
-- MG v1.8: prevención.
+- ✅ MG v1.7: salud mental (`23b4025`, fila 95: PHQ-9, GAD-7, C-SSRS + NOM-025, AUDIT-C y Fagerström + 5A; fármacos siguen `POR PRECISAR`).
+- ✅ MG v1.8: prevención del adulto (`acd1bce`, fila 97: tamizajes NOM-041/NOM-014/colon/próstata, vacunación adulto y OMS MEC / NOM-005).
 - Historia clínica en GyO, Pedi, Psiq, Geri, Anest, ORL, Oftalmo, Radio y Urg (una app por versión).
 - Study (siguiente): audio y «Estudiar este tema» desde cada app.
-- Recetario:
-  - alerta R1 de penicilina;
-  - interacción de PDE5;
-  - doble anticoagulante.
+- ✅ Recetario v1.29 (`1bd00d4`, fila 96):
+  - ✅ alerta R1 de penicilina / anafilaxia;
+  - ✅ interacción nitrato + inhibidor de PDE5;
+  - ✅ doble anticoagulante simultáneo.
 - **Decisión del médico:** prioridad. **MG v1.7** (por defecto).
 
 ---

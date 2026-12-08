@@ -11,7 +11,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.7     (126 pruebas · 65 plantillas · Salud mental 5 escalas · Escriba 1.1 audio · nota a Expediente)
+    ├── mg/    MG Assist v1.8     (131 pruebas · 65 plantillas · Salud mental 5 · Prevención 3 · Escriba 1.1 audio · nota a Expediente)
     ├── cx/    Cx Assist v1.20    (73 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
     ├── gyo/   GyO Assist v1.20   (79 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
     ├── mi/    MI Assist v1.20    (80 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
@@ -26,7 +26,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── radio/ Radio Assist v1.11 (68 pruebas · ficha rápida · Escriba 1.1 audio · informe a Expediente)
     ├── derma/ Derma Assist v1.7 (90 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
     ├── uci/   UCI Assist v1.7   (89 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente, medicina crítica)
-    ├── receta/ Recetario v1.28     (127 pruebas, Expediente Fase 1–4: Historia clínica NOM-004 + Consentimiento informado + Resultados cifrados LAB + gráficas SVG de vitales + Resumen clínico PDF, notas SOAP con adenda e inbox universal `#importar-nota` para 15 especialidades + `#modal-nota-import`, bóveda cifrada, 65 plantillas en 11 especialidades + «Mis plantillas», CIE-10 OMS, recibe recetas de especialidades, agenda, estudios y referencia, 403 genéricos, sin IA)
+    ├── receta/ Recetario v1.29     (131 pruebas, Expediente Fase 1–4: Historia clínica NOM-004 + Consentimiento informado + Resultados cifrados LAB + gráficas SVG de vitales + Resumen clínico PDF, notas SOAP con adenda e inbox universal `#importar-nota` para 15 especialidades + `#modal-nota-import`, bóveda cifrada, alertas RIS + R1/anafilaxia + nitrato+PDE5 + doble anticoagulante, 65 plantillas en 11 especialidades + «Mis plantillas», CIE-10 OMS, recibe recetas de especialidades, agenda, estudios y referencia, 403 genéricos, sin IA)
     ├── study/ Resident Study v0.9 (59 pruebas, motor de estudio offline SM-2, pestaña Plan de estudio sincronizable con Ritmo, 15 especialidades activas con 120 temas)
     ├── enarm/ ENARM Assist v1.11 (72 pruebas, esquema 1.1 con dificultad en 280 reactivos [94 casos], filtros y desglose, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
     ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)
