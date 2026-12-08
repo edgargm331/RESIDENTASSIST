@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.9</span></h1>
+        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.10</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el ENARM">—</button>
@@ -505,9 +505,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (70 pruebas)</h4>
+              <h4>Autodiagnóstico (71 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la calificación y la curva de fatiga, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (70)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (71)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -515,7 +515,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.9</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.10</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original alineado a Guías de Práctica Clínica (CENETEC) y Normas Oficiales Mexicanas vigentes, citadas en cada caso. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -529,7 +529,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.9 · Offline · Contenido en borrador</div>
+    <div class="app-foot">ENARM Assist v1.10 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -661,7 +661,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.9", cacheName: "enarm-v1.9", prefix: "ra_v1_enarm_", tests: 70, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.10", cacheName: "enarm-v1.10", prefix: "ra_v1_enarm_", tests: 71, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -1805,10 +1805,10 @@
           const bMal = clonar(b11); bMal.casos_seriados[0].reactivos[0].dificultad = "extrema";
           return SCH.VERSION === "1.1" && SCH.validarBanco(b11).length === 0 && SCH.validarBanco(bSin).length > 0 && SCH.validarBanco(bMal).length > 0;
         });
-        await t("65. Bancos v1.9: los 200 reactivos tienen dificultad calibrada 30/50/20 (60/100/40)", () => {
+        await t("65. Bancos v1.10: los 240 reactivos tienen dificultad calibrada 30/50/20 (72/120/48)", () => {
           if (!S.D || typeof SCH.distribucionDificultad !== "function") return false;
           const d = SCH.distribucionDificultad(S.D.bancos);
-          return d.total === 200 && d.sin_etiqueta === 0 && d.facil === 60 && d.media === 100 && d.dificil === 40;
+          return d.total === 240 && d.sin_etiqueta === 0 && d.facil === 72 && d.media === 120 && d.dificil === 48;
         });
         await t("66. Filtros y analítica v1.6: filtrarCasos por dificultad y calificar desglosa porDif", () => {
           if (!S.D) return false;
@@ -1835,17 +1835,25 @@
             !!asma && /40 mg/.test(asma.r.opciones[asma.r.correcta]) &&
             !!lab && /300 mg/.test(lab.r.opciones[lab.r.correcta]);
         });
-        await t("69. Bancos v1.9: 66 casos en borrador sin sesgo de letra (50/50/50/50) y anclas clínicas", () => {
+        await t("69. Bancos v1.9: anclas clínicas de EPOC, estenosis hipertrófica del píloro y fractura expuesta", () => {
           if (!S.D) return false;
-          const sg = SCH.sesgoCorrectas(S.D.bancos);
-          const todosBorrador = S.D.bancos.every((b) => b.estado === "borrador");
           const epoc = S.D.rx.enarm_mi_c014_r2, piloro = S.D.rx.enarm_pedi_c014_r2, exp = S.D.rx.enarm_cx_c010_r2;
-          return S.D.casos.length === 66 && todosBorrador && sg.sesgo === false && sg.conteo.join("/") === "50/50/50/50" &&
+          return S.D.casos.length >= 66 && SCH.sesgoCorrectas(S.D.bancos).sesgo === false &&
             !!epoc && /Prednisona 40 mg VO al día durante 5 días/.test(epoc.r.opciones[epoc.r.correcta]) &&
             !!piloro && /Ultrasonido abdominal/.test(piloro.r.opciones[piloro.r.correcta]) &&
             !!exp && /antibioticoterapia IV precoz/i.test(exp.r.opciones[exp.r.correcta]);
         });
-        await t("70. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("70. Bancos v1.10: 80 casos en borrador sin sesgo de letra (60/60/60/60) y anclas clínicas", () => {
+          if (!S.D) return false;
+          const sg = SCH.sesgoCorrectas(S.D.bancos);
+          const todosBorrador = S.D.bancos.every((b) => b.estado === "borrador");
+          const erc = S.D.rx.enarm_mi_c018_r3, cadk = S.D.rx.enarm_pedi_c017_r2, pp = S.D.rx.enarm_gyo_c014_r1;
+          return S.D.casos.length === 80 && todosBorrador && sg.sesgo === false && sg.conteo.join("/") === "60/60/60/60" &&
+            !!erc && /atorvastatina a tope de 20 mg/i.test(erc.r.opciones[erc.r.correcta]) && /rosuvastatina.*10 mg/i.test(erc.r.opciones[erc.r.correcta]) &&
+            !!cadk && /3\.5 mEq\/L/.test(cadk.r.opciones[cadk.r.correcta]) &&
+            !!pp && /CONTRAINDICADO realizar tacto vaginal/.test(pp.r.opciones[pp.r.correcta]);
+        });
+        await t("71. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;

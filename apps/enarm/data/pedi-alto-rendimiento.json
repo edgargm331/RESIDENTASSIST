@@ -1048,6 +1048,227 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_pedi_c015",
+      "troncal": "pedi",
+      "subtema": "Infectología pediátrica · Neumonía adquirida en la comunidad (NAC)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "PIDS/IDSA Pediatric Community-Acquired Pneumonia Guideline (2011) · GPC IMSS neumonía adquirida en la comunidad en niños (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "gpc_nom",
+        "urgencias"
+      ],
+      "vineta": "Preescolar de 4 años (16 kg) con esquema de vacunación completo que consulta por fiebre de 39 °C de 3 días de evolución, tos húmeda y taquipnea leve. A la exploración: FC 118 lpm, FR 44 rpm (taquipnea para su edad ≥ 40 rpm), SpO2 94 % aire ambiente, sin tiraje intercostal grave ni cianosis; estertores crepitantes y disminución del murmullo vesicular en base pulmonar derecha; tolera adecuadamente la vía oral.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c015_r1",
+          "enfoque": "tratamiento",
+          "pregunta": "En un preescolar inmunizado con sospecha de NAC bacteriana no complicada apto para manejo ambulatorio, ¿cuál es el agente bacteriano típico más frecuente y el antibiótico oral de primera elección (PIDS/IDSA)?",
+          "opciones": [
+            "Streptococcus pneumoniae; amoxicilina VO a dosis alta de 90 mg/kg/día (en dos o tres tomas) durante 5–7 días",
+            "Staphylococcus aureus resistente a meticilina; linezolid oral de inicio ambulatorio",
+            "Pseudomonas aeruginosa; ciprofloxacino VO como primera línea",
+            "Mycoplasma pneumoniae; amikacina IM ambulatoria en todos los menores de 5 años"
+          ],
+          "correcta": 0,
+          "explicacion": "S. pneumoniae continúa siendo el patógeno bacteriano típico predominante en NAC infantil > 3 meses. La dosis alta de amoxicilina (90 mg/kg/día, tope habitual adulto según peso) supera resistencias relativas de neumococo y es primera línea ambulatoria.",
+          "descarte_distractores": [
+            "SARM es causa infrecuente de NAC ambulatoria simple; se sospecha en neumonía necrosante/empiema grave.",
+            "Pseudomonas no causa NAC habitual en niños inmunocompetentes y ciprofloxacino no es primera línea.",
+            "En < 5 años predominan virus y neumococo, no Mycoplasma (que aumenta en escolares/adolescentes) y la amikacina es nefrotóxica/ototóxica sin cobertura adecuada para neumococo."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c015_r2",
+          "enfoque": "estudio_inicial",
+          "pregunta": "En este niño con cuadro clínico claro y manejo ambulatorio estable (SpO2 94 % y sin dificultad respiratoria grave), ¿qué conducta respecto a radiografía de tórax y hemocultivos recomienda IDSA/GPC?",
+          "opciones": [
+            "Tomar hemocultivo y tomografía contrastada de tórax en todos los casos ambulatorios",
+            "No se requieren radiografía de tórax ni hemocultivos de rutina en NAC no complicada de manejo ambulatorio (reservar radiografía para duda diagnóstica, hipoxemia, falla terapéutica o ingreso)",
+            "Solicitar aspirado traqueal invasivo obligatorio antes de iniciar amoxicilina",
+            "Realizar broncoscopia diagnóstica previa al tratamiento"
+          ],
+          "correcta": 1,
+          "explicacion": "En niños previamente sanos con NAC leve manejada ambulatoriamente y buena respuesta clínica, la radiografía de tórax y los hemocultivos no modifican el desenlace ni son obligatorios de rutina; se reservan para casos graves, hospitalizados, hipoxemia o falta de mejoría en 48–72 h.",
+          "descarte_distractores": [
+            "La TC y hemocultivos rutinarios en cuadros leves añaden radiación y costos con mínimo rendimiento (< 2 % bacteriemia ambulatoria).",
+            "Los procedimientos invasivos de vía aérea se reservan para UCI o huéspedes inmunocomprometidos graves.",
+            "La broncoscopia no tiene cabida en NAC ambulatoria típica."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c015_r3",
+          "enfoque": "diagnostico",
+          "pregunta": "Si 48 horas después el paciente regresa con SpO2 < 90 %, tiraje grave, rechazo a la vía oral y matidez extensa en hemitórax derecho con radiografía que muestra derrame pleural paraneumónico, ¿qué criterio y acción proceden?",
+          "opciones": [
+            "Agregar jarabe antitusígeno con codeína y citar en 1 semana",
+            "Suspender antibióticos por considerar probable etiología viral tardía",
+            "Hospitalización inmediata, oxígeno suplementario, antibiótico IV (ampicilina/ceftriaxona; añadir cobertura antiestafilocócica si sospecha de empiema grave) y ultrasonido pleural para valorar drenaje",
+            "Indicar nebulizaciones con esteroide inhalado en casa únicamente"
+          ],
+          "correcta": 2,
+          "explicacion": "La presencia de hipoxemia (< 90–92 %), dificultad respiratoria moderada-grave, intolerancia oral o derrame pleural/empiema indica hospitalización inmediata, antibióticos IV y evaluación ecográfica del derrame para toracocentesis/tubo pleural si está tabicado o es empiema.",
+          "descarte_distractores": [
+            "Los opioides antitusígenos están contraindicados en pediatría y agravan hipoventilación.",
+            "El derrame paraneumónico con empeoramiento clínico orienta a infección bacteriana complicada o empiema, nunca a suspender antibióticos.",
+            "Los esteroides inhalados no tratan neumonía bacteriana ni derrame pleural."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c016",
+      "troncal": "pedi",
+      "subtema": "Nefrología pediátrica · Síndrome nefrótico idiopático (enfermedad por cambios mínimos)",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "KDIGO Clinical Practice Guideline for Glomerular Diseases (2021/2024) · GPC IMSS síndrome nefrótico en pediatría (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "Escolar de 5 años (18 kg) llevado a consulta por edema palpebral matutino desde hace 10 días que progresó a edema escrotal, ascitis y edema blando en miembros inferiores. TA 98/62 mmHg (percentil 50), sin hematuria macroscópica ni exantema. Laboratorios: albúmina sérica 1.8 g/dL, colesterol total 340 mg/dL, creatinina normal 0.4 mg/dL, C3/C4 normales, EGO con proteínas 4+ (índice proteína/creatinina 5.2 mg/mg) sin cilindros hemáticos.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c016_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Por la edad (1–10 años), proteinuria en rango nefrótico, hipoalbuminemia (< 2.5–3 g/dL), hiperlipidemia y ausencia de hipertensión, hematuria o consumo de complemento, ¿cuál es la causa histológica más probable?",
+          "opciones": [
+            "Glomerulonefritis rápidamente progresiva por ANCA",
+            "Nefropatía membranosa secundaria a hepatitis B siempre",
+            "Glomerulonefritis posestreptocócica clásica",
+            "Enfermedad por cambios mínimos (síndrome nefrótico idiopático córticosensible en ~85–90 %)"
+          ],
+          "correcta": 3,
+          "explicacion": "Entre 1 y 10 años, ~85–90 % de los síndromes nefróticos idiopáticos puros (normotensos, sin hematuria macroscópica, función renal y C3 normales) corresponden a enfermedad por cambios mínimos y responden al tratamiento empírico con corticosteroides sin requerir biopsia inicial.",
+          "descarte_distractores": [
+            "Las glomerulonefritis rápidamente progresivas cursan con deterioro rápido de creatinina, hematuria dismórfica y cilindros hemáticos.",
+            "La nefropatía membranosa es mucho menos frecuente en preescolares y suele vincularse a causas secundarias o adolescentes.",
+            "La posestreptocócica da síndrome nefrítico (hematuria, HTA, oliguria y C3 bajo)."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c016_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "¿Cuál es la conducta diagnóstica y terapéutica inicial de primera elección en este debut típico (KDIGO)?",
+          "opciones": [
+            "Iniciar prednisona o prednisolona VO (2 mg/kg/día o 60 mg/m²/día, máx. 60 mg/día, por 4–6 semanas seguido de reducción en días alternos) sin realizar biopsia renal inicial",
+            "Realizar biopsia renal obligatoria antes de iniciar cualquier medicamento",
+            "Administrar ciclofosfamida intravenosa como primer fármaco de elección",
+            "Indicar restricción severa de proteínas de la dieta y furosemida sola sin corticoides"
+          ],
+          "correcta": 0,
+          "explicacion": "En el debut típico pediátrico (1–12 años, sin datos atípicos de síndrome nefrítico o hipocomplementemia), KDIGO indica iniciar corticoterapia oral empírica directa (prednisona 60 mg/m²/día o 2 mg/kg/día, máx. 60 mg/día × 4–6 sem, luego 40 mg/m² días alternos) y reservar biopsia para corticoresistencia (falta de remisión en 4–8 sem) o presentación atípica.",
+          "descarte_distractores": [
+            "La biopsia inicial no está indicada en debut típico por altísima probabilidad de respuesta a esteroide.",
+            "La ciclofosfamida es ahorradora de esteroide en recaídas frecuentes/corticorresistencia, nunca primera línea al debut.",
+            "Los diuréticos solos empeoran la depleción intravascular en anasarca y no inducen remisión glomerular."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c016_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Durante una recaída con ascitis importante, el niño inicia súbitamente con fiebre de 39.3 °C, dolor abdominal difuso y signo de rebote. ¿Qué complicación infecciosa grave debe sospecharse primero y qué germen predomina?",
+          "opciones": [
+            "Apendicitis parasitaria por Enterobius como causa predominante",
+            "Peritonitis bacteriana espontánea (PBE), siendo Streptococcus pneumoniae el patógeno aislado con mayor frecuencia (seguido de bacilos gramnegativos como E. coli)",
+            "Colitis pseudomembranosa adquirida en comunidad sin antibióticos previos",
+            "Trombosis mesentérica por trombocitopenia severa"
+          ],
+          "correcta": 1,
+          "explicacion": "Los niños nefróticos pierden inmunoglobulinas (IgG) y factores del complemento (factor B/D) por la orina, presentando riesgo alto de infecciones por bacterias encapsuladas, destacando la peritonitis bacteriana espontánea por S. pneumoniae (requiere paracentesis diagnóstica y cobertura empírica IV p. ej. cefotaxima/ceftriaxona).",
+          "descarte_distractores": [
+            "Aunque siempre se valora abdomen quirúrgico, en un nefrótico con ascitis y fiebre la PBE neumocócica es una complicación clásica prioritaria.",
+            "Clostridioides difficile no explica peritonitis en ascitis sin exposición previa.",
+            "El síndrome nefrótico cursa con estado protrombótico (pérdida de antitrombina III), no trombocitopenia."
+          ],
+          "dificultad": "dificil"
+        }
+      ]
+    },
+    {
+      "id": "enarm_pedi_c017",
+      "troncal": "pedi",
+      "subtema": "Endocrinología pediátrica · Cetoacidosis diabética (CAD) pediátrica",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ISPAD Clinical Practice Consensus Guidelines: DKA (2022) · DECISIONES-MEDICO filas 36–37 · GPC SSA/IMSS CAD pediátrica (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Escolar de 10 años (32 kg) con poliuria, polidipsia y pérdida de peso de 3 semanas que llega a urgencias por vómito, dolor abdominal y respiración profunda de Kussmaul. TA 96/60 mmHg, FC 128 lpm, llenado capilar 2 s, consciente pero somnoliento. Laboratorios: glucosa 460 mg/dL, pH venoso 7.12, HCO3 9 mEq/L, cetonas séricas elevadas, sodio 133 mEq/L, potasio sérico inicial 3.1 mEq/L.",
+      "reactivos": [
+        {
+          "id": "enarm_pedi_c017_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Con pH venoso de 7.12 y bicarbonato de 9 mEq/L en presencia de hiperglucemia y cetonemia, ¿cómo se clasifica la gravedad de esta cetoacidosis diabética?",
+          "opciones": [
+            "CAD leve",
+            "CAD moderada",
+            "CAD moderada-grave en límite superior (pH 7.10–7.19 corresponde a moderada según ISPAD; < 7.10 es grave)",
+            "Estado hiperosmolar hiperglucémico puro sin acidosis"
+          ],
+          "correcta": 2,
+          "explicacion": "ISPAD 2022 clasifica la CAD pediátrica como: leve (pH 7.20–7.29 o HCO3 10–14), moderada (pH 7.10–7.19 o HCO3 5–9) y grave (pH < 7.10 o HCO3 < 5). Este escolar con pH 7.12 y HCO3 9 mEq/L entra en CAD moderada (cerca del umbral grave).",
+          "descarte_distractores": [
+            "CAD leve corresponde a pH ≥ 7.20 y bicarbonato ≥ 10 mEq/L.",
+            "Aunque es moderada, la opción C precisa exactamente los puntos de corte ISPAD frente a la gravedad (< 7.10 / < 5).",
+            "La presencia de cetonas positivas con acidosis pH 7.12 descarta EHH puro."
+          ],
+          "dificultad": "facil"
+        },
+        {
+          "id": "enarm_pedi_c017_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "Dado que el potasio sérico inicial es de 3.1 mEq/L (< 3.5 mEq/L), ¿cuál es la regla de seguridad OBLIGATORIA antes de iniciar la infusión de insulina regular IV (ISPAD / MI & Urg Assist filas 36–37)?",
+          "opciones": [
+            "Administrar un bolo IV de insulina de 0.1 U/kg de inmediato seguido de infusión sin potasio",
+            "Administrar bicarbonato de sodio en bolo para subir primero el pH",
+            "Agregar potasio de golpe por catéter periférico sin diluir en 5 minutos",
+            "Bloquear/diferir el inicio de insulina hasta reponer potasio IV (una vez verificada diuresis) y elevar K+ a ≥ 3.5 mEq/L"
+          ],
+          "correcta": 3,
+          "explicacion": "Candado crítico en MI, Urg y ENARM (filas 36 y 37; ISPAD 2022): iniciar insulina con K+ < 3.5 mEq/L empuja potasio al compartimiento intracelular y precipita hipokalemia mortal y arritmias ventriculares. Se debe expandir volumen con NaCl 0.9 %, confirmar diuresis, reponer KCl IV y esperar K+ ≥ 3.5 mEq/L antes de encender la insulina (y en pediatría NUNCA se da bolo inicial de insulina IV).",
+          "descarte_distractores": [
+            "Dar insulina con K 3.1 mEq/L desencadena hipokalemia severa fatal; además el bolo inicial de insulina está contraindicado en pediatría por riesgo de edema cerebral.",
+            "El bicarbonato en CAD agrava hipokalemia, acidosis paradójica del SNC y riesgo de edema cerebral.",
+            "El potasio IV rápido en bolo sin dilución causa paro cardiaco por hiperkalemia aguda."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_pedi_c017_r3",
+          "enfoque": "complicacion",
+          "pregunta": "Al iniciar la insulina (cuando K+ ya sea ≥ 3.5 mEq/L), ¿qué dosis se usa en pediatría y qué complicación neurológica devastadora se previene evitando cargas excesivas de volumen, bolo de insulina, bicarbonato y descenso osmolar rápido?",
+          "opciones": [
+            "Infusión continua de insulina regular a 0.05–0.1 U/kg/h SIN bolo inicial; se previene el edema cerebral agudo",
+            "Bolo de 0.2 U/kg seguido de 0.5 U/kg/h para prevenir necrosis tubular aguda",
+            "Insulina glargina SC única al ingreso para prevenir hipofosfatemia",
+            "Bicarbonato en infusión por 12 h para prevenir síndrome de Reye"
+          ],
+          "correcta": 0,
+          "explicacion": "En pediatría la insulina se administra en infusión continua sin bolo inicial (0.05–0.1 U/kg/h tras 1–2 h de hidratación inicial). La complicación más letal de la CAD infantil es el edema cerebral (signos de alarma: cefalea intensa, bradicardia relativa, ascenso de TA, letargo/irritabilidad), tratado de urgencia con manitol o NaCl 3 % y reducción del aporte hídrico.",
+          "descarte_distractores": [
+            "El bolo y dosis de 0.5 U/kg/h elevan el riesgo de edema cerebral e hipoglucemia grave.",
+            "Glargina subcutánea inicial no sustituye la insulina regular IV continua en cetoacidosis descompensada.",
+            "El bicarbonato se asocia estadísticamente a mayor incidencia de edema cerebral en niños con CAD."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }

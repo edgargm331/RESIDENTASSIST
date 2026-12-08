@@ -618,6 +618,116 @@
           "dificultad": "media"
         }
       ]
+    },
+    {
+      "id": "enarm_ingles_c011",
+      "troncal": "mi",
+      "subtema": "Rheumatology · Acute gout flare vs septic arthritis",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ACR Guideline for the Management of Gout (2020) · GPC IMSS artritis gotosa aguda (clave y año POR PRECISAR)",
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "A 55-year-old man with obesity, hypertension on hydrochlorothiazide and chronic kidney disease stage 3a wakes up with severe pain, warmth, erythema and swelling in his right first metatarsophalangeal joint (podagra) over the last 8 hours. Temperature is 37.6 °C. He had two similar self-limited episodes in the past year after heavy alcohol intake.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c011_r1",
+          "enfoque": "estandar_oro",
+          "pregunta": "Although the presentation is classic for acute podagra, what diagnostic procedure confirms crystal-induced arthritis and definitively rules out concomitant septic arthritis before committing solely to anti-inflammatory therapy?",
+          "opciones": [
+            "Diagnostic arthrocentesis with synovial fluid Gram stain/culture and polarized light microscopy showing strongly negatively birefringent, needle-shaped intracellular monosodium urate crystals",
+            "Single serum uric acid measurement alone (which can be normal or low during an acute flare)",
+            "Plain foot radiograph looking for bone erosions only",
+            "Immediate empiric allopurinol challenge test"
+          ],
+          "correcta": 0,
+          "explicacion": "La artrocentesis con análisis de líquido sinovial (tinción de Gram, cultivo y microscopía con luz polarizada) es el estándar de oro: los cristales de urato monosódico tienen forma de aguja con birrefringencia negativa intensa (amarillos paralelos al eje del compensador) y la tinción/cultivo descartan artritis séptica, dado que el ácido úrico sérico suele descender transitoriamente en el ataque agudo.",
+          "descarte_distractores": [
+            "Un ácido úrico normal durante el brote agudo no descarta gota ni excluye infección articular.",
+            "En brotes iniciales la radiografía solo muestra edema de partes blandas; las erosiones en sacabocado aparecen años después.",
+            "El alopurinol no tiene papel diagnóstico y nunca se utiliza como prueba provocadora."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_ingles_c011_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "In this patient with stage 3a chronic kidney disease and acute gout flare (once septic arthritis is excluded), which anti-inflammatory management is safest and most appropriate acutely, and how should urate-lowering therapy (allopurinol) be handled?",
+          "opciones": [
+            "High-dose indomethacin 50 mg tid without gastroprotection plus immediate high-dose probenecid",
+            "Oral or intra-articular corticosteroid (e.g., prednisone short course) avoiding nephrotoxic NSAIDs in CKD; do NOT stop chronic allopurinol if already taking it, or start urate-lowering therapy after flare control with prophylaxis",
+            "Intravenous vancomycin and immediate surgical synovectomy",
+            "Double-strength allopurinol 600 mg/day on day 1 as the only analgesic"
+          ],
+          "correcta": 1,
+          "explicacion": "En gota aguda se emplean AINE, colchicina a dosis baja (< 12–24 h de inicio) o corticosteroides (orales o intraarticulares); en ERC/úlcera se prefieren corticosteroides evitando AINE nefrotóxicos. El alopurinol NO trata el dolor agudo (y si ya lo toma no debe suspenderse porque las fluctuaciones bruscas prolongan el brote).",
+          "descarte_distractores": [
+            "Las dosis altas de indometacina en enfermedad renal crónica aumentan lesión renal aguda y sangrado digestivo.",
+            "Sin infección bacteriana no está indicada sinovectomía ni antibióticos IV.",
+            "El alopurinol carece de efecto antiinflamatorio y dar dosis altas de entrada sin profilaxis precipita más ataques agudos."
+          ],
+          "dificultad": "media"
+        }
+      ]
+    },
+    {
+      "id": "enarm_ingles_c012",
+      "troncal": "gyo",
+      "subtema": "Obstetrics & Gynecology · Postpartum endometritis",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ACOG Postpartum Infection Guidance · GPC IMSS infección puerperal (clave y año POR PRECISAR)",
+      "nom_ref": "NOM-007-SSA2-2016",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "A 26-year-old woman on postoperative day 2 after an emergency cesarean delivery performed following 20 hours of ruptured membranes develops fever of 38.7 °C, chills, lower abdominal pain and malaise. On physical exam, the surgical incision is clean and dry without erythema or fluctuance, lungs are clear, breasts are soft without focal redness, and the uterine fundus is boggy and markedly tender with foul-smelling lochia.",
+      "reactivos": [
+        {
+          "id": "enarm_ingles_c012_r1",
+          "enfoque": "diagnostico",
+          "pregunta": "Based on timing (> 24 hours after prolonged rupture of membranes and cesarean delivery), fever, marked uterine fundal tenderness and foul-smelling lochia with a clean incision, what is the most likely diagnosis?",
+          "opciones": [
+            "Normal physiologic breast engorgement",
+            "Superficial abdominal wound cellulitis",
+            "Postpartum endometritis (polymicrobial ascending uterine infection)",
+            "Septic pelvic thrombophlebitis as initial day-2 assumption"
+          ],
+          "correcta": 2,
+          "explicacion": "El factor de riesgo más importante para endometritis posparto es el parto por cesárea (especialmente urgente tras ruptura prolongada de membranas y múltiples tactos); es una infección polimicrobiana (aerobios + anaerobios) con fiebre, taquicardia, dolor exquisito a la palpación del fondo uterino y loquios fétidos.",
+          "descarte_distractores": [
+            "La congestión mamaria puede elevar levemente la temperatura (< 24 h), pero no produce sensibilidad uterina ni loquios fétidos.",
+            "La incisión abdominal se reporta limpia, seca y sin eritema ni fluctuación.",
+            "La tromboflebitis pélvica séptica se sospecha después, cuando la fiebre persiste > 48–72 h pese a antibióticos adecuados en endometritis."
+          ],
+          "dificultad": "media"
+        },
+        {
+          "id": "enarm_ingles_c012_r2",
+          "enfoque": "tratamiento",
+          "pregunta": "What is the gold-standard empiric intravenous antibiotic regimen for postpartum endometritis (covering Gram-positives, Gram-negatives and beta-lactamase-producing anaerobes) until the patient is afebrile for 24–48 hours?",
+          "opciones": [
+            "Oral amoxicillin monotherapy outpatient",
+            "IV vancomycin alone for 14 days",
+            "Oral nitrofurantoin for 5 days",
+            "IV clindamycin plus IV gentamicin (adding ampicillin if no improvement in 48–72 h to cover Enterococcus)"
+          ],
+          "correcta": 3,
+          "explicacion": "El esquema de elección clásica en endometritis poscesárea es clindamicina (900 mg IV c/8 h) más gentamicina (5 mg/kg/día IV o esquema c/8 h), continuando hasta 24–48 h afebril y asintomática sin requerir curso oral posterior salvo bacteriemia. Si persiste fiebre a las 48 h se añade ampicilina por cobertura de Enterococcus y se descarta absceso/tromboflebitis pélvica séptica.",
+          "descarte_distractores": [
+            "La vía oral en monoterapia es inadecuada e insuficiente para anaerobios productores de betalactamasa tras cesárea.",
+            "La vancomicina carece de actividad frente a bacilos gramnegativos y anaerobios pélvicos clave.",
+            "La nitrofurantoína actúa únicamente en vías urinarias inferiores."
+          ],
+          "dificultad": "media"
+        }
+      ]
     }
   ]
 }
