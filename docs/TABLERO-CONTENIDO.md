@@ -54,3 +54,12 @@
 - **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: 280 reactivos, 0 aprobados.
 - **Study:** los 10 temas de TyO en revisión aprobados; después las troncales (MI, Cx, GyO, Pedi).
 - **Orden sugerido de revisión:** primero lo que ya está «en revisión», luego troncales con más borradores.
+
+## Hojas de revisión disponibles
+
+- [revision-enarm/LEEME.md](revision-enarm/LEEME.md)
+- [revision-study-cx/LEEME.md](revision-study-cx/LEEME.md)
+- [revision-study-gyo/LEEME.md](revision-study-gyo/LEEME.md)
+- [revision-study-mi/LEEME.md](revision-study-mi/LEEME.md)
+- [revision-study-pedi/LEEME.md](revision-study-pedi/LEEME.md)
+- [revision-study-tyo/LEEME.md](revision-study-tyo/LEEME.md)

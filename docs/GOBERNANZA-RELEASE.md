@@ -18,7 +18,7 @@
 1. **Rama de trabajo / piloto para cambios mayores:** antes de llevar cambios clínicos nuevos, módulos de UI mayores o alteraciones de reglas de negocio a `main`, se validan en rama piloto (`/beta/` o despliegue previo en GitHub Pages) con el médico responsable.
 2. **Promoción a `main`:** solo tras aprobar toda la batería de pruebas determinísticas, visuales y E2E, más la confirmación escrita en `docs/DECISIONES-MEDICO.md` cuando el cambio involucre contenido clínico, reglas legales o decisiones de producto.
 3. **Bloqueos activos que no entran a `main` sin puerta humana:**
-   - Captura de audio del Escriba (`core/ra-scribe-1.1.js`, Fase 1-C): bloqueada hasta decisión sobre los 4 parámetros de `docs/PROPUESTA-ESCRIBA-AUDIO.md`.
+   - Despliegue en Cloudflare de captura de audio del Escriba (`core/ra-scribe-1.1.js` + puente `v36`, Fase 1-C): decisiones aprobadas en `DECISIONES-MEDICO.md` filas 89–92 y código listo en 15/15 apps clínicas + `tyoassist-v29`, bloqueado en producción hasta despliegue manual del Worker `v34–v36` en Cloudflare por el médico.
    - Avisos legales en Hub (`docs/LEGAL-BORRADOR.md`, Fase 1-D): bloqueados hasta revisión de abogado.
    - Paso de contenido de `"borrador"` / `"en revisión"` a `"aprobado"`: reservado exclusivamente al Dr. Garduño.
 
@@ -33,7 +33,7 @@ Todo lote antes de `git push origin main` debe verificar **cero fallos** en:
 3. **Autodiagnósticos en navegador (oscuro y claro, 0 errores JS):**
    - `driver.cjs selftest receta --theme dark` y `--theme light`
    - `driver.cjs selftest` para cada app modificada en `--theme dark` y `--theme light`.
-4. **Inspección visual móvil (`390×844` oscuro y claro):** sin desbordamiento horizontal ni elementos superpuestos en las apps modificadas; `node pruebas/visual_all_apps.cjs` sin fallos (`76/76`).
+4. **Inspección visual móvil y escritorio (`390×844` y `1440×900`, oscuro y claro):** sin desbordamiento horizontal ni elementos superpuestos en las apps modificadas; `node pruebas/visual_all_apps.cjs` sin fallos (`88/88` en Hub + 21 apps).
 5. **E2E integral y offline PWA:** `node pruebas/e2e_ra.cjs` con `0 con falla` (incluyendo instalación atómica de Service Workers y recarga sin red).
 6. **Candados de privacidad y contenido:**
    - Ningún nombre completo, CURP, teléfono ni folio real sale en solicitudes IA (`RAC.pii.prepareForAi` perfil `ra-estricto`).
