@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Oftalmo Assist v1.15 · Tema "Base44" (Núcleo Resident Assist)
+       Oftalmo Assist v1.16 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -641,7 +641,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Oftalmología</span>
-        <h1>Oftalmo Assist <span class="spec-pill">v1.15</span></h1>
+        <h1>Oftalmo Assist <span class="spec-pill">v1.16</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1201,6 +1201,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
           <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
@@ -1308,7 +1309,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Oftalmo Assist v1.15</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Oftalmo Assist v1.16</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1388,7 +1389,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.15</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.16</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1428,8 +1429,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="selftest-title">Autodiagnóstico determinístico (88 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (88)</button>
+        <h4 id="selftest-title">Autodiagnóstico determinístico (91 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (91)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1529,9 +1530,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
+  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css">
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
@@ -1541,7 +1544,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → OFTALMO ASSIST)
       ======================================================= */
-      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.15", prefix: "ra_v1_" };
+      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.16", prefix: "ra_v1_" };
       const BRIDGE_SPECIALTY = "oftalmologia";
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
@@ -2508,6 +2511,23 @@
         m.classList.add("open");
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+
+      let raStudyLink = null;
+      if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
+        try {
+          raStudyLink = window.RAStudyLink.mount({
+            host: $("ra-study-host"),
+            app: "oftalmo",
+            appName: "Oftalmo Assist",
+            getContext: () => {
+              const p = document.querySelector(".calc-panel.active h3, .calc-panel.active h2");
+              const parts = [p ? p.textContent : ""];
+              ["nota-dx", "nota-input", "radio-informe-input"].forEach((id) => { const el = $(id); if (el && el.value) parts.push(el.value.slice(0, 120)); });
+              return parts.join(" ");
+            }
+          });
+        } catch (_) {}
+      }
       try {
         if (window.RAHCUi && window.RAHC && $("ra-hc-host")) {
           raHc = window.RAHCUi.mount({
@@ -3876,7 +3896,7 @@
             const x = new XMLHttpRequest(); x.open("GET", "./sw.js", false); x.send();
             return x.status === 200 && x.responseText.indexOf('const CACHE_NAME = "oftalmo-assist-v' + APP_META.version + '";') !== -1 && x.responseText.indexOf('k.startsWith("oftalmo-assist-")') !== -1 && x.responseText.indexOf('startsWith("mg-assist-")') === -1;
           }],
-          ["Versión 1.15 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.15" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.15") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.15") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
+          ["Versión 1.16 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.16" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.16") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.16") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
           ["Ficha: al cargar, el chip de paciente muestra las iniciales de la ficha activa", () => {
             const kf = KA("fichas"), ka = KA("active_ficha");
             const oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
@@ -4106,6 +4126,28 @@
             const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "oftalmo" }), "oftalmo", { notas: "<script>alert(1)<\/script>Ojo rojo" }, window.RAHC);
             const h = window.RAHCUi.buildPrintHtml(doc, readMedico(), "oftalmo", window.RAHC);
             return k === "ra_v1_oftalmo_hc" && raIsOwn(k) === true && !raIsShared(k) && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
+          }],
+          ["v1.16 Study Link 1.0: RAStudyLink montado (#btn-ra-study-open) y selfTest 8/8", () => {
+            const st = window.RAStudyLink && window.RAStudyLink.selfTest ? window.RAStudyLink.selfTest() : [];
+            return !!(window.RAStudyLink && window.RAStudyLink.version === "1.0.0" && raStudyLink && $("btn-ra-study-open") && st.length === 8 && st.every((x) => x.pass));
+          }],
+          ["v1.16 Study Link 1.0: catálogo oftalmo (4 temas) y sugerencia contextual «Glaucoma agudo de ángulo cerrado»", () => {
+            const topics = window.RAStudyLink.getTopics("oftalmo");
+            const m = window.RAStudyLink.matchContext("oftalmo", "Glaucoma agudo de ángulo cerrado");
+            return topics.length === 4 && !!m && m.slug === "glaucoma-agudo-angulo-cerrado" && window.RAStudyLink.buildHref("oftalmo", m.slug) === "../study/#mod=oftalmo&tema=glaucoma-agudo-angulo-cerrado";
+          }],
+          ["v1.16 Study Link 1.0: modal #ra-study-modal abre/cierra con enlace seguro sin escribir localStorage", () => {
+            const ls0 = JSON.stringify(localStorage);
+            try {
+              raStudyLink.open();
+              const bg = $("ra-study-modal");
+              const lnk = $("ra-study-suggested-link");
+              const href = lnk ? (lnk.getAttribute("href") || "") : "";
+              const isOpen = !!(bg && bg.classList.contains("open"));
+              raStudyLink.close();
+              const isClosed = !(bg && bg.classList.contains("open"));
+              return isOpen && isClosed && /^\.\.\/study\/#mod=oftalmo&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
+            } finally { raStudyLink.close(); }
           }]
         ];
         let ok = 0; const fails = [];
