@@ -62,10 +62,10 @@ def apply(app, name, old, new, tests_old, tests_new, n_topics, hint, slug):
     t = rep(t, '<link rel="stylesheet" href="../../core/ra-scribe-1.1.css">', '<link rel="stylesheet" href="../../core/ra-scribe-1.1.css">\n  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css">', 1, "html css")
     t = rep(t, '<script src="../../core/ra-scribe-1.1.js"></script>', '<script src="../../core/ra-scribe-1.1.js"></script>\n  <script src="../../core/ra-study-link-1.0.js"></script>', 1, "html js")
 
-    t = rep(
+    t = rep_re(
         t,
-        '      $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);',
-        '      $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);\n\n'
+        r'(      (?:if \(\$\("btn-nota-expediente"\)\) )?\$\("btn-nota-expediente"\)\.addEventListener\("click", raSendNotaToExpediente\);)',
+        r'\g<1>\n\n'
         '      let raStudyLink = null;\n'
         '      if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {\n'
         '        try {\n'
