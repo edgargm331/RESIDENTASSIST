@@ -12,7 +12,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.19 con 21 activas', info.live === '21' && /v0.19/.test(info.ver), info.live + ' ' + info.ver);
+  ok('Hub v0.20 con 21 activas', info.live === '21' && /v0.20/.test(info.ver), info.live + ' ' + info.ver);
   for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle', 'mir']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
@@ -206,11 +206,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.19', 'mg-assist-v1.6.15', 'urg-assist-v1.15', 'geri-assist-v1.18', 'anest-assist-v1.19', 'tyo-assist-v74', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.7', 'urg-assist-v1.15', 'geri-assist-v1.18', 'anest-assist-v1.19', 'tyo-assist-v74', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v74')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v74: la caché tyo-assist-v74 contiene RACore y el Escriba (ra-scribe-1.1 .js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.19')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.19 contiene /core/ra-cie10-1.0.js y /core/ra-ritmo-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js'), hubCieCache.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.20')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.20 contiene /core/ra-cie10-1.0.js, /core/ra-ritmo-1.0.js y /core/ra-metrics-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js') && hubCieCache.includes('/core/ra-metrics-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
@@ -430,7 +430,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.6.15')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.7')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.1 .js y .css), plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
@@ -818,7 +818,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       if (cl) cl.click();
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, noRec0, hasConsent, noRec1, closed: !document.querySelector('.ras-bg.open') };
     });
-    ok('MG v1.6.15 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', s1.ver === '1.1.0' && s1.open && s1.hasEsc && s1.noRec0 && s1.hasConsent && s1.noRec1 && s1.closed, JSON.stringify(s1));
+    ok('MG v1.7 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', s1.ver === '1.1.0' && s1.open && s1.hasEsc && s1.noRec0 && s1.hasConsent && s1.noRec1 && s1.closed, JSON.stringify(s1));
     await pagesA.pedi.evaluate(() => { const b = document.querySelector('#nota-scribe-host .ras-launch'); if (b) b.click(); });
     await pagesA.pedi.waitForTimeout(150);
     const pediS1 = await pagesA.pedi.evaluate(() => {
@@ -862,6 +862,70 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, hasConsent, noRec: noRec0 && noRec1, closed: !document.querySelector('.ras-bg.open') };
     });
     ok('TyO v74 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', tyoS1.ver === '1.1.0' && tyoS1.open && tyoS1.hasEsc && tyoS1.hasConsent && tyoS1.noRec && tyoS1.closed, JSON.stringify(tyoS1));
+  }
+
+  // Hub v0.20 RAMetrics 1.0 (Modo A sin red): opt-in apagado por defecto, vista previa obligatoria, feedback numérico y reinicio
+  {
+    await hub.click('#btn-settings');
+    await hub.waitForTimeout(200);
+    const pil0 = await hub.evaluate(() => ({
+      on: document.getElementById('piloto-optin').checked,
+      copyDis: document.getElementById('btn-piloto-copy').disabled,
+      dlDis: document.getElementById('btn-piloto-dl').disabled
+    }));
+    await hub.click('#piloto-optin');
+    await hub.evaluate(() => { window.RAMetrics.recordEvent('scribe', 'texto', 1); });
+    await hub.fill('#piloto-fb-min', '25');
+    await hub.fill('#piloto-fb-ok', '4');
+    await hub.fill('#piloto-fb-bugs', '0');
+    await hub.click('#btn-piloto-fb-save');
+    await hub.click('#btn-piloto-preview');
+    await hub.waitForTimeout(150);
+    const pil1 = await hub.evaluate(() => {
+      const box = document.getElementById('piloto-preview-box').textContent || '';
+      return {
+        txt: box,
+        copyDis: document.getElementById('btn-piloto-copy').disabled,
+        dlDis: document.getElementById('btn-piloto-dl').disabled
+      };
+    });
+    await hub.click('#btn-piloto-reset');
+    await hub.click('#btn-piloto-reset-ok');
+    await hub.click('#piloto-optin');
+    const pil2 = await hub.evaluate(() => ({
+      on: window.RAMetrics.isEnabled(),
+      tot: window.RAMetrics.buildSummary().semanas_totales
+    }));
+    await hub.click('#btn-close-settings');
+    ok('Hub v0.20 RAMetrics 1.0: opt-in apagado por defecto, vista previa JSON sin PII/red y reinicio inline', !pil0.on && pil0.copyDis && pil0.dlDis && /ra-piloto-resumen/.test(pil1.txt) && /manual-offline-sin-red/.test(pil1.txt) && !pil1.copyDis && !pil1.dlDis && !pil2.on && pil2.tot === 0, JSON.stringify({ pil0, pil2 }));
+  }
+
+  // MG v1.7 Salud mental: ítem 9 PHQ-9 enlaza C-SSRS, candado anti-minimización y envío NOM-025 a nota
+  {
+    await mg.evaluate(() => { document.querySelector('.nav-btn[data-tab="tab-calc"]').click(); });
+    await mg.click('#sm-subnav [data-calc="phq9"]');
+    await mg.selectOption('#phq9-q9', '1');
+    await mg.waitForTimeout(150);
+    const phqAlert = await mg.evaluate(() => {
+      const t = document.getElementById('phq9-res').textContent || '';
+      return /800 911 2000/.test(t) && !!document.getElementById('btn-phq9-cssrs');
+    });
+    await mg.click('#btn-phq9-cssrs');
+    await mg.waitForTimeout(150);
+    await mg.selectOption('#cssrs-q1', 'no');
+    const cssrsInc = await mg.evaluate(() => {
+      const t = document.getElementById('cssrs-res').textContent || '';
+      return document.getElementById('calc-cssrs').classList.contains('active') && /Evaluación incompleta/.test(t) && !/sin riesgo suicida/i.test(t);
+    });
+    await mg.selectOption('#cssrs-q5', 'si');
+    await mg.click('#btn-cssrs-note');
+    await mg.waitForTimeout(150);
+    const cssrsNota = await mg.evaluate(() => {
+      const resTxt = document.getElementById('cssrs-res').textContent || '';
+      const notaTxt = document.getElementById('nota-input').value || '';
+      return /CANDADO ROJO/.test(resTxt) && /Alto/.test(resTxt) && /\[No evaluado\]/.test(notaTxt) && /NOM-025-SSA2-2014/.test(notaTxt);
+    });
+    ok('MG v1.7 Salud mental: PHQ-9 ítem 9 -> C-SSRS, candado anti-minimización y candado rojo NOM-025 en nota', phqAlert && cssrsInc && cssrsNota, JSON.stringify({ phqAlert, cssrsInc, cssrsNota }));
   }
 
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));

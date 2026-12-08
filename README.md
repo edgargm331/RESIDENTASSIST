@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.18
+# Resident Assist (`residentassist.app`) — v0.20
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -11,7 +11,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.6.15  (120 pruebas · 65 plantillas · piloto Escriba 1.1 audio · nota a Expediente)
+    ├── mg/    MG Assist v1.7     (126 pruebas · 65 plantillas · Salud mental 5 escalas · Escriba 1.1 audio · nota a Expediente)
     ├── cx/    Cx Assist v1.20    (73 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
     ├── gyo/   GyO Assist v1.20   (79 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
     ├── mi/    MI Assist v1.20    (80 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente)
@@ -43,7 +43,7 @@ Todas las apps de `apps/` comparten origen, así que comparten lo que es del mé
 
 | Compartido (`ra_v1_…`) | Propio de cada app |
 |---|---|
-| `theme`, `med_*` (datos del médico, RIS art. 29), `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`, `rol`, `hist_ttl` | MG, Cx, GyO, MI, Pedi: `ra_v1_<app>_fichas`, `_active_ficha`, `_history`, `_modules` · Psiq: `ra_v1_psiq_*` · Urg: `ra_v1_urg_*` · Geri: `ra_v1_geri_*` · ORL, Oftalmo, Radio, Derma y UCI: `ra_v1_<app>_*` · Anest: `anest_*` · TyO: `tyo_*` |
+| `theme`, `med_*` (datos del médico, RIS art. 29), `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`, `rol`, `hist_ttl`, `metrics_*` (Modo A piloto) | MG, Cx, GyO, MI, Pedi: `ra_v1_<app>_fichas`, `_active_ficha`, `_history`, `_modules` · Psiq: `ra_v1_psiq_*` · Urg: `ra_v1_urg_*` · Geri: `ra_v1_geri_*` · ORL, Oftalmo, Radio, Derma y UCI: `ra_v1_<app>_*` · Anest: `anest_*` · TyO: `tyo_*` |
 
 - Los pacientes no se comparten entre apps porque cada una guarda campos distintos (GyO: SDG, FUM, G-P-C-A; Pedi: edad en meses o años).
 - El rol cíclico (cada N días desde una fecha) se comparte entre todas: cada app escribe `cada`/`inicio` y además sus propios nombres (`pattern`/`anchor`, `freq`/`start`). Anest marca su rol día por día (G/P/Q) y lo guarda aparte; TyO usa su propio rol (`tyo_rol_v60`).

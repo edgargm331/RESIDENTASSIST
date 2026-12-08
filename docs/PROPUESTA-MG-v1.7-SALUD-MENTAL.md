@@ -1,6 +1,6 @@
 # Propuesta clínica — MG Assist v1.7 · Salud mental y adicciones
 
-> **Estado:** **Propuesta técnico-clínica para revisión del Dr. Edgar Leonardo Garduño Martínez (`CLAUDE.md` regla 3 y `docs/PLAN-MAESTRO.md` b). No se modifica `apps/mg/` ni se implementan algoritmos hasta aprobación escrita en `docs/DECISIONES-MEDICO.md`.**
+> **Estado:** **Implementada en `MG Assist v1.7` (`docs/DECISIONES-MEDICO.md` fila 95, aprobado el 8 dic 2026, alcance tamizaje + intervención breve + referencia; fármacos e ISRS/cesación tabáquica siguen `POR PRECISAR`).**
 > **Responsable clínico:** Dr. Edgar Leonardo Garduño Martínez.
 
 ---

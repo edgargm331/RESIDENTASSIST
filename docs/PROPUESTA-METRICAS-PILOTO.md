@@ -1,6 +1,6 @@
 # Propuesta: Métricas locales sin datos de pacientes y Piloto cerrado (Fase 1-E)
 
-> **Estado:** **Propuesta técnica-operativa para revisión del Dr. Edgar Leonardo Garduño Martínez (`docs/ROADMAP.md` Fase 1-E). No se implementa en código hasta aprobación escrita y cierre previo de la puerta legal (`docs/LEGAL-BORRADOR.md`).**
+> **Estado:** **Implementada en Modo A (sin red) en `core/ra-metrics-1.0.js` y Hub `v0.20` (`docs/DECISIONES-MEDICO.md` fila 94, aprobado el 8 dic 2026); Modo B opcional sigue diferido hasta opinión legal (`docs/LEGAL-BORRADOR.md`).**
 > **Responsable clínico:** Dr. Edgar Leonardo Garduño Martínez.
 
 ---

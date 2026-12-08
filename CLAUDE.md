@@ -12,12 +12,12 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.19 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`), núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`), núcleo Escriba `1.0` (`core/ra-scribe-1.0.js` + `.css`, inmutable como legado en `pruebas/ra-scribe.test.cjs`) y núcleo Escriba `1.1` con audio (`core/ra-scribe-1.1.js` + `.css`, completo en las **15/15 apps clínicas**: `MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23`, `ORL v1.14`, `Oftalmo v1.14`, `Radio v1.11`, `Derma v1.7`, `UCI v1.7`, `Anest v1.19`, `Psiq v1.16` con audio apagado por defecto, `Geri v1.18`, `Urg v1.15` y `TyO v74`; `docs/PROPUESTA-ESCRIBA-AUDIO.md`). 21 módulos activos.
+- **Hub v0.20 (raíz):** `index.html`, `sw.js`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`), núcleo calendario/recordatorios (`core/ra-ritmo-1.0.js`), métricas locales de piloto Modo A (`core/ra-metrics-1.0.js`, fila 94), núcleo Escriba `1.0` (`core/ra-scribe-1.0.js` + `.css`, inmutable como legado en `pruebas/ra-scribe.test.cjs`) y núcleo Escriba `1.1` con audio (`core/ra-scribe-1.1.js` + `.css`, completo en las **15/15 apps clínicas**: `MG v1.7`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23`, `ORL v1.14`, `Oftalmo v1.14`, `Radio v1.11`, `Derma v1.7`, `UCI v1.7`, `Anest v1.19`, `Psiq v1.16` con audio apagado por defecto, `Geri v1.18`, `Urg v1.15` y `TyO v74`; `docs/PROPUESTA-ESCRIBA-AUDIO.md`). 21 módulos activos.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
-| mg | MG Assist | v1.6.15 | 120 | A (`APP_META`, `K()` / `KA()`, piloto Escriba 1.1 con audio + envío de nota a Expediente) |
+| mg | MG Assist | v1.7 | 126 | A (`APP_META`, `K()` / `KA()`, piloto Escriba 1.1 con audio + nota a Expediente + Salud mental PHQ-9/GAD-7/C-SSRS/AUDIT-C/Fagerström+5A) |
 | gyo | GyO Assist | v1.20 | 79 | A (ficha rápida obstétrica + Escriba 1.1 audio + nota a Expediente) |
 | mi | MI Assist | v1.20 | 80 | A (ficha rápida + Escriba 1.1 audio + nota a Expediente) |
 | pedi | Pedi Assist | v1.23 | 81 | A (ficha rápida pediátrica + Escriba 1.1 audio tutor + nota a Expediente) |
@@ -53,6 +53,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
   - `med_nombre`, `med_titulo_prof`, `med_cedula`, `med_titulo` (institución del título), `med_especialidad`, `med_cedula_esp`, `med_unidad`, `med_domicilio`, `med_tel`
   - `conn_mode`, `proxy_url`, `proxy_token`, `apikey`, `model`
   - `hist_ttl`
+  - `metrics_v1`, `metrics_optin` (Fase 1-E Modo A en `core/ra-metrics-1.0.js`: contadores agregados locales sin datos de pacientes, apagado por defecto)
   - `rol`, el rol cíclico. Los campos canónicos son `cada` e `inicio`: todos los escriben y todos los leen primero. Los alias (`pattern`/`anchor`, `freq`/`start`) se escriben además.
 - **Propio de cada app:** `ra_v1_<app>_*` (mg, cx, gyo, mi, pedi, psiq, urg, geri, orl, oftalmo, radio, derma, uci, study, enarm, usmle, mir, ritmo con `ra_v1_ritmo_*`), `anest_*` y `tyo_*`. TyO conserva `tyo_` para siempre. Ritmo no maneja datos clínicos (planificador + escenas de casa).
 - **Nunca borres ni renombres una clave existente**; lo nuevo va en claves nuevas.

@@ -48,7 +48,7 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 
 **D. Legal mínimo:** aviso de privacidad y términos en el Hub; texto de frontera COFEPRIS en cada app; consulta con abogado sobre nueva LFPDPPP, COFEPRIS y audio (`docs/LEGAL-BORRADOR.md`).
 
-**E. Piloto cerrado:** propuesta redactada en `docs/PROPUESTA-METRICAS-PILOTO.md` (pendiente de aprobación médica y cierre legal). 10–20 colegas; métricas **sin datos de pacientes** y con permiso (contador local que el usuario exporta, o métrica anónima opcional): uso semanal, notas con Escriba, tiempo ahorrado, errores reportados.
+**E. Piloto cerrado:** ✅ módulo `core/ra-metrics-1.0.js` implementado en **Modo A (sin red, opt-in apagado por defecto, cero datos de pacientes y vista previa JSON obligatoria)** dentro del **Hub `v0.20`** (`docs/DECISIONES-MEDICO.md` fila 94, `docs/PROPUESTA-METRICAS-PILOTO.md`). Pendiente opinión legal previa (Fase 1-D) y arranque del piloto humano de 4 semanas con 10–20 colegas (uso semanal, notas con Escriba, tiempo ahorrado, incidentes reportados); Modo B opcional diferido.
 
 **Criterio de salida:** ≥ 10 usuarios activos 4 semanas seguidas; 0 errores clínicos abiertos; troncales y 1 simulacro aprobados; opinión legal por escrito.
 
