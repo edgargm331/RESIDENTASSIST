@@ -28,7 +28,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── uci/   UCI Assist v1.7   (89 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente, medicina crítica)
     ├── receta/ Recetario v1.28     (127 pruebas, Expediente Fase 1–4: Historia clínica NOM-004 + Consentimiento informado + Resultados cifrados LAB + gráficas SVG de vitales + Resumen clínico PDF, notas SOAP con adenda e inbox universal `#importar-nota` para 15 especialidades + `#modal-nota-import`, bóveda cifrada, 65 plantillas en 11 especialidades + «Mis plantillas», CIE-10 OMS, recibe recetas de especialidades, agenda, estudios y referencia, 403 genéricos, sin IA)
     ├── study/ Resident Study v0.9 (59 pruebas, motor de estudio offline SM-2, pestaña Plan de estudio sincronizable con Ritmo, 15 especialidades activas con 120 temas)
-    ├── enarm/ ENARM Assist v1.8 (69 pruebas, esquema 1.1 con dificultad en 160 reactivos [52 casos], filtros y desglose, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
+    ├── enarm/ ENARM Assist v1.11 (72 pruebas, esquema 1.1 con dificultad en 280 reactivos [94 casos], filtros y desglose, pestaña Plan de estudio + Ritmo, simulacros, casos seriados, perlas SM-2 y diagnóstico de brecha; banco en borrador)
     ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)
     └── tyo/   TyO Assist v74    (100 pruebas · Escriba 1.1 audio · puente v31 · nota a Expediente)
 ```

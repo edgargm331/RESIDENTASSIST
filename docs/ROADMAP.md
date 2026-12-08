@@ -37,7 +37,7 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 **B. Contenido (el cuello de botella)** — con >5 h/semana:
 - ✅ Proceso y guía para revisores externos (`docs/GUIA-REVISORES.md`) alineado con `docs/PLAN-MAESTRO.md` b) (aprobación final exclusiva del médico en `docs/DECISIONES-MEDICO.md`) + `docs/TABLERO-CONTENIDO.md` regenerado.
 - ⏳ Aprobar los 10 temas TyO en revisión; luego troncales (MI, Cx, GyO, Pedi) priorizadas por rendimiento ENARM (decisión clínica del médico).
-- ⏳ Banco ENARM: **160 reactivos en borrador** (`v1.8`, 52 casos, F/M/D 48/80/32); falta llegar a 280 y aprobación clínica del médico.
+- ⏳ Banco ENARM: **280 reactivos en borrador** (`v1.11`, 94 casos, F/M/D 84/140/56); meta numérica de Fase 1 alcanzada en borrador, falta aprobación clínica del médico.
 
 **C. Escriba con audio (decisión 3 / filas 89–92)** *(núcleo 1.1 completo en las **15/15 apps clínicas**: `MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23`, `ORL v1.14`, `Oftalmo v1.14`, `Radio v1.11`, `Derma v1.7`, `UCI v1.7`, `Anest v1.19`, `Psiq v1.16` con audio apagado por defecto, `Geri v1.18`, `Urg v1.15` y `TyO v74`, más puente v36 en `origin/main`; pendiente despliegue en Cloudflare)* — diseño que respeta privacidad:
 - ✅ Filas 89–92 aprobadas en `DECISIONES-MEDICO.md` (4 valores por defecto de `docs/PROPUESTA-ESCRIBA-AUDIO.md` y despliegue completo de Escriba 1.1 en las 15 apps clínicas).
