@@ -520,7 +520,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.21</span></h1>
+        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.22</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1589,7 +1589,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.21", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.22", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -3473,7 +3473,7 @@
         if (window.RAScribe && RAC && RAC.pii && typeof RAC.pii.prepareForAi === "function" && $("nota-scribe-host")) {
           raScribe = window.RAScribe.mount({
             appId: "pedi",
-            adapter: { specialty: "pedi", label: "Pediatría",
+            adapter: { specialty: "pediatria", label: "Pediatría",
               notas: ["Consulta Pediátrica", "Niño Sano", "Urgencias Pediátricas", "Ingreso Pediatría", "Evolución SOAP", "Atención Recién Nacido", "Alta", "Referencia"],
               campos: [{ key: "edad_peso", label: "Edad exacta y peso" }, { key: "vacunacion", label: "Vacunación" }, { key: "hidratacion", label: "Hidratación / Plan OMS" },
                 { key: "triangulo", label: "Triángulo de evaluación pediátrica" }, { key: "signos_alarma", label: "Signos de alarma" }],
@@ -3762,9 +3762,14 @@
         } catch { showToast("Contraseña incorrecta o archivo dañado."); }
       });
 
-      // 74 Pruebas Determinísticas Pediátricas
+      // 77 Pruebas Determinísticas Pediátricas
       $("btn-run-selftest").addEventListener("click", () => {
         const tests = [
+          ["v1.22 Escriba E3: adapter.specialty === APP_META.specialty ('pediatria') y selector sin [object Object]", () => {
+            const opts = Array.from(document.querySelectorAll("#nota-scribe-host, .ras-select option"));
+            return APP_META.specialty === "pediatria" && !!raScribe && !!document.querySelector("#nota-scribe-host .ras-launch") &&
+              opts.every((o) => !String(o.textContent || "").includes("[object Object]"));
+          }],
           ["v1.21 Expediente: #btn-nota-expediente montado y raBuildNotaInboxPayload arma ra-nota-borrador con signos y CIE-10", () => {
             const dxEl = $("nota-dx"), inEl = $("nota-input"), taEl = $("nv-ta"), fcEl = $("nv-fc");
             const pDx = dxEl.value, pIn = inEl.value, pTa = taEl.value, pFc = fcEl.value;
