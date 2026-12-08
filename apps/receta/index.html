@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.28 · Expediente clínico completo, Gráficas vitales, Consentimiento NOM-004 y Recetario · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.29 · Expediente clínico completo, Gráficas vitales, Consentimiento NOM-004 y Recetario · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -573,7 +573,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.28</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.29</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -775,6 +775,7 @@
               <label><input type="checkbox" id="px-hepato" /> Hepatopatía crónica</label>
               <label><input type="checkbox" id="px-embarazo" /> Embarazo</label>
               <label><input type="checkbox" id="px-lactancia" /> Lactancia</label>
+              <label><input type="checkbox" id="px-anafilaxia-bl" /> Anafilaxia / reacción grave (SJS/NET/DRESS) a betalactámico</label>
             </div>
           </div>
           <div>
@@ -1057,7 +1058,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (127 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (131 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (127)</button>
         </div>
         <div id="selftest-output"></div>
@@ -1796,7 +1797,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.28";
+      const VERSION = "1.29";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -2599,6 +2600,7 @@
           hepatopatia: !!r.hepatopatia,
           embarazo: !!r.embarazo,
           lactancia: !!r.lactancia,
+          anafilaxiaBL: !!r.anafilaxiaBL,
           avisoPrivacidadFecha: r.avisoPrivacidadFecha || "",
           creado: r.creado || new Date().toISOString(),
           actualizado: new Date().toISOString()
@@ -2652,14 +2654,23 @@
         return null;
       }
 
+      const CEFA_R1_PENI = new Set(["cefalexina", "cefadroxilo"]);
+      const NITRATO_IDS = new Set(["isosorbida_dinitrato", "isosorbida_mononitrato"]);
+      const PDE5_IDS = new Set(["sildenafil", "tadalafil"]);
+      const ANTICOAG_IDS = new Set(["enoxaparina", "heparina", "rivaroxaban", "apixaban", "dabigatran", "acenocumarol", "warfarina"]);
+
       function evalRecetaAlerts(items, px) {
         const red = [], yellow = [], info = [];
         let hasClassAllergy = false;
         let hasGrupoI = false;
         let ainesSys = 0;
         let totalParacetamolDia = 0;
+        const nitratos = [];
+        const pde5s = [];
+        const anticoagulantes = [];
         const freeTxtAllergy = String((px && px.alergiasTexto) || "").toLowerCase();
         const pxClasses = new Set((px && px.alergiasClases) || []);
+        const hasAnafilaxiaBL = !!(px && px.anafilaxiaBL) || /anafilax|choque\s+anafil|stevens|sjs|dress|edema\s+(de\s+)?glotis/i.test(freeTxtAllergy);
         const tfg = px ? numOrNull(px.tfg) : null;
         const edad = px ? numOrNull(px.edad) : null;
         const peso = px ? numOrNull(px.peso) : null;
@@ -2673,6 +2684,13 @@
             yellow.push(`Medicamento libre «${it.gen || "sin nombre"}»: sin verificación de alertas.`);
             return;
           }
+          const idAndGen = `${cat.id} ${cat.gen}`.toLowerCase();
+          if (NITRATO_IDS.has(cat.id) || /nitroglicerina|trinitrato|isosorbida/i.test(idAndGen)) nitratos.push(cat.gen);
+          if (PDE5_IDS.has(cat.id) || /sildenafil|tadalafil|vardenafil|avanafil/i.test(idAndGen)) pde5s.push(cat.gen);
+          if (ANTICOAG_IDS.has(cat.id) || /enoxaparina|heparina|rivaroxab|apixab|dabigatr|acenocumar|warfarina|edoxab|fondaparin/i.test(idAndGen)) {
+            if (!anticoagulantes.includes(cat.gen)) anticoagulantes.push(cat.gen);
+          }
+
           if (cat.frac === "I") {
             hasGrupoI = true;
             red.push(`⛔ GRUPO I BLOQUEADO (${cat.gen}): estupefaciente (art. 234 LGS): recetario especial COFEPRIS con código de barras; la app no lo emite.`);
@@ -2683,11 +2701,18 @@
             info.push(`Antibiótico (${cat.gen}): la farmacia retiene la receta; lleva firma autógrafa.`);
           }
 
-          // Alergias
+          // Alergias y cadena lateral R1 en alergia a penicilinas (v1.29)
           const matchCls = (cat.al || []).filter((c) => pxClasses.has(c));
           if (matchCls.length) {
             hasClassAllergy = true;
             red.push(`⛔ ALERGIA POR CLASE (${cat.gen}): coincide con ${matchCls.join(", ")}. Escribe el motivo si decides continuar.`);
+          } else if (pxClasses.has("betalactamico_penicilina") && (cat.al || []).includes("betalactamico_cefalosporina")) {
+            if (CEFA_R1_PENI.has(cat.id) || hasAnafilaxiaBL) {
+              hasClassAllergy = true;
+              red.push(`⛔ ALERGIA CRUZADA R1 / ANAFILAXIA (${cat.gen}): paciente alérgico a penicilinas con ${CEFA_R1_PENI.has(cat.id) ? "cefalosporina de cadena lateral R1 similar" : "antecedente de anafilaxia/reacción grave"} (AAAAI/ACAAI 2022). Escribe el motivo si decides continuar.`);
+            } else {
+              yellow.push(`⚠️ Alergia a penicilina + ${cat.gen} (cadena lateral R1 distinta): bajo riesgo de reactividad cruzada sin anafilaxia ni reacción cutánea grave (AAAAI/ACAAI 2022); confirmar historia clínica.`);
+            }
           } else if (freeTxtAllergy && freeTxtAllergy.split(/[\s,;]+/).some((w) => w.length >= 4 && cat.gen.toLowerCase().includes(w))) {
             yellow.push(`⚠️ Alergia posible en texto libre («${px.alergiasTexto}») relacionada con ${cat.gen}.`);
           }
@@ -2740,6 +2765,12 @@
         });
 
         if (ainesSys > 1) yellow.push("⚠️ Duplicidad AINE: hay más de un AINE sistémico en la misma receta.");
+        if (nitratos.length > 0 && pde5s.length > 0) {
+          red.push(`⛔ INTERACCIÓN GRAVE (Nitrato + inhibidor PDE5: ${nitratos.join(", ")} + ${pde5s.join(", ")}): combinación contraindicada por riesgo de hipotensión severa y síncope potencialmente letal.`);
+        }
+        if (anticoagulantes.length >= 2) {
+          red.push(`⛔ DOBLE ANTICOAGULANTE (${anticoagulantes.join(" + ")}): riesgo grave de hemorragia; solo válido en puenteo intrahospitalario documentado (p. ej., HBPM + AVK hasta INR terapéutico).`);
+        }
         if (totalParacetamolDia > ((hepato || (peso !== null && peso < 50)) ? 2000 : 4000)) {
           red.push(`⛔ ACUMULADO PARACETAMOL (${Math.round(totalParacetamolDia)} mg/día considerando combinaciones) excede el tope seguro.`);
         }
@@ -4530,6 +4561,7 @@
         $("px-hepato").checked = !!(px && px.hepatopatia);
         $("px-embarazo").checked = !!(px && px.embarazo);
         $("px-lactancia").checked = !!(px && px.lactancia);
+        $("px-anafilaxia-bl").checked = !!(px && px.anafilaxiaBL);
         $("px-alergia-txt").value = px ? px.alergiasTexto : "";
         const set = new Set((px && px.alergiasClases) || []);
         document.querySelectorAll("#px-allergy-pills .pill").forEach((b) => b.classList.toggle("active", set.has(b.dataset.al)));
@@ -4563,7 +4595,7 @@
           sexo: $("px-sexo").value, edad: $("px-edad").value, fechaNac: $("px-fnac").value,
           peso: $("px-peso").value, talla: $("px-talla").value, telefono: $("px-tel").value,
           tfg: $("px-tfg").value, hepatopatia: $("px-hepato").checked,
-          embarazo: $("px-embarazo").checked, lactancia: $("px-lactancia").checked,
+          embarazo: $("px-embarazo").checked, lactancia: $("px-lactancia").checked, anafilaxiaBL: $("px-anafilaxia-bl").checked,
           alergiasClases, alergiasTexto: $("px-alergia-txt").value,
           avisoPrivacidadFecha: $("px-aviso-ok").checked ? new Date().toISOString().slice(0, 10) : ""
         });
@@ -9446,6 +9478,42 @@
           const cleared = !impNotaBorrador && !notaImportCtx && !notaVolverCtx && !$("modal-nota-import").classList.contains("open");
           return hasVolver && cleared;
         }));
+
+        /* v1.29 · Alertas farmacológicas Fase 5: R1/anafilaxia, nitrato+PDE5 y doble anticoagulante */
+        t("128. v1.29 Alergia penicilina + cefalosporina R1 similar (cefalexina) = roja con hasClassAllergy; R1 distinta (ceftriaxona) = aviso amarillo", () => {
+          const px = normalizePaciente({ nombres: "A", apellidos: "B", alergiasClases: ["betalactamico_penicilina"] });
+          const r1Sim = evalRecetaAlerts([{ catId: "cefalexina", gen: "Cefalexina", freqH: 8, mgToma: 500 }], px);
+          const r1Dist = evalRecetaAlerts([{ catId: "ceftriaxona", gen: "Ceftriaxona", freqH: 24, mgToma: 1000 }], px);
+          return r1Sim.hasClassAllergy === true && r1Sim.red.some((x) => /R1/.test(x)) &&
+            r1Dist.hasClassAllergy === false && r1Dist.red.length === 0 && r1Dist.yellow.some((x) => /cadena lateral R1 distinta/.test(x));
+        });
+
+        t("129. v1.29 Alergia penicilina + ceftriaxona con antecedente de anafilaxia (casilla o texto) = alerta roja con hasClassAllergy", () => {
+          const pxFlag = normalizePaciente({ nombres: "A", apellidos: "B", alergiasClases: ["betalactamico_penicilina"], anafilaxiaBL: true });
+          const pxTxt = normalizePaciente({ nombres: "A", apellidos: "B", alergiasClases: ["betalactamico_penicilina"], alergiasTexto: "choque anafiláctico con penicilina" });
+          const evFlag = evalRecetaAlerts([{ catId: "ceftriaxona", gen: "Ceftriaxona", freqH: 24, mgToma: 1000 }], pxFlag);
+          const evTxt = evalRecetaAlerts([{ catId: "ceftriaxona", gen: "Ceftriaxona", freqH: 24, mgToma: 1000 }], pxTxt);
+          return !!$("px-anafilaxia-bl") && evFlag.hasClassAllergy === true && evFlag.red.some((x) => /ANAFILAXIA/.test(x)) &&
+            evTxt.hasClassAllergy === true && evTxt.red.some((x) => /ANAFILAXIA/.test(x));
+        });
+
+        t("130. v1.29 Interacción grave nitrato + inhibidor PDE5 dispara alerta roja", () => {
+          const ev1 = evalRecetaAlerts([{ catId: "isosorbida_dinitrato", gen: "Dinitrato de isosorbida" }, { catId: "sildenafil", gen: "Sildenafil" }], null);
+          const ev2 = evalRecetaAlerts([{ catId: "isosorbida_mononitrato", gen: "Mononitrato de isosorbida" }, { catId: "tadalafil", gen: "Tadalafil" }], null);
+          const evSolo = evalRecetaAlerts([{ catId: "sildenafil", gen: "Sildenafil" }], null);
+          return ev1.red.some((x) => /INTERACCIÓN GRAVE.*Nitrato \+ inhibidor PDE5/.test(x)) &&
+            ev2.red.some((x) => /INTERACCIÓN GRAVE.*Nitrato \+ inhibidor PDE5/.test(x)) &&
+            evSolo.red.length === 0;
+        });
+
+        t("131. v1.29 Doble anticoagulante simultáneo dispara alerta roja; anticoagulante único sin falsa alerta", () => {
+          const ev1 = evalRecetaAlerts([{ catId: "enoxaparina", gen: "Enoxaparina" }, { catId: "apixaban", gen: "Apixabán" }], null);
+          const ev2 = evalRecetaAlerts([{ catId: "warfarina", gen: "Warfarina" }, { catId: "rivaroxaban", gen: "Rivaroxabán" }], null);
+          const evUno = evalRecetaAlerts([{ catId: "apixaban", gen: "Apixabán" }], null);
+          return ev1.red.some((x) => /DOBLE ANTICOAGULANTE/.test(x)) &&
+            ev2.red.some((x) => /DOBLE ANTICOAGULANTE/.test(x)) &&
+            !evUno.red.some((x) => /DOBLE ANTICOAGULANTE/.test(x));
+        });
 
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
