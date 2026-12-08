@@ -14,6 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
+  <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
   <title>Geri Assist — Geriatría, VGI y Ortogeriatría</title>
   <script>
     (function () {
@@ -46,7 +47,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.18 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.19 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1666,7 +1667,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.18</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.19</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2714,6 +2715,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-block btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-shield"/></svg> Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
     </section>
@@ -2871,7 +2873,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.18 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.19 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -3027,9 +3029,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (73 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (76 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 73 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 76 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -3112,6 +3114,8 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
   (function () {
     "use strict";
@@ -3131,8 +3135,11 @@
       PX_LIST: "ra_v1_geri_px_list",
       PX_ACTIVE: "ra_v1_geri_px_active",
       HIST: "ra_v1_geri_hist",
+      HC: "ra_v1_geri_hc",
       ROL: "ra_v1_rol"
     };
+    let raHc = null;
+    function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (_) {} }
     const RA_LEGACY = [["ra_v1_doc_profile", "ra_v1_geri_doc"], ["ra_v1_ai_cfg", "ra_v1_geri_ai"], ["ra_v1_px_list", "ra_v1_geri_px_list"], ["ra_v1_px_active", "ra_v1_geri_px_active"], ["ra_v1_hist", "ra_v1_geri_hist"]];
     const RA_MED_MAP = [["nombre", "ra_v1_med_nombre"], ["cedula", "ra_v1_med_cedula"], ["uni", "ra_v1_med_titulo"], ["dom", "ra_v1_med_domicilio"]];
     const RA_BK_ITER = 600000;        // respaldos nuevos (OWASP 2023; igual que TyO)
@@ -5383,6 +5390,7 @@
         $("kpi-px-val").textContent = "Sin Px";
         $("kpi-px-lbl").textContent = "Toca para cargar ficha geriátrica y TFG";
         $("urg-sum-pt").textContent = "Sin paciente activo";
+        raHcRefresh();
         return;
       }
       $("px-chip-lbl").textContent = px.ini;
@@ -5417,6 +5425,7 @@
       updateHiperna();
       updateLabs();
       renderRx();
+      raHcRefresh();
     }
 
     function renderPxModal() {
@@ -6036,6 +6045,27 @@
           raScribePurge();
           const noAudioLs = Object.keys(localStorage).every((k) => k.indexOf("scribe_audio") < 0);
           return br.task === "scribe" && !/audioBase64|inlineData|data:audio/i.test(brJson) && gotSig === ac.signal && noAudioLs;
+        }],
+        ["74. v1.19 Historia Clínica NOM-004: RAHC 1.0 y RAHCUi 1.0 montados y selfTest interno 10/10", () => {
+          if (!window.RAHC || !window.RAHCUi || !raHc || !$("btn-ra-hc-open")) return false;
+          const res = window.RAHCUi.selfTest(window.RAHC);
+          return Array.isArray(res) && res.length === 10 && res.every((x) => x.pass);
+        }],
+        ["75. v1.19 Historia Clínica NOM-004: perfil geri VGI valida documento y resume cognición en exploración", () => {
+          if (!window.RAHC || !window.RAHCUi) return false;
+          const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "geri" }), "geri", { cognitiva: "4AT 0", funcional: "Barthel 90/100" }, window.RAHC);
+          const d = getDocProfile();
+          const med = { nombre: d.nombre || "", cedula: d.cedula || "", titulo: d.uni || "", especialidad: d.esp || "", domicilio: d.dom || "" };
+          const txt = window.RAHCUi.buildTexto(doc, med, "geri", window.RAHC);
+          return window.RAHC.validar(doc).ok === true && doc.exploracion.neurologico.indexOf("4AT 0") !== -1 && doc.identificacion.extendida === null && doc.firma.metodo === "ninguna" && txt.indexOf("SECCIÓN CLÍNICA") !== -1 && txt.indexOf("Barthel 90/100") !== -1;
+        }],
+        ["76. v1.19 Historia Clínica NOM-004: clave ra_v1_geri_hc y buildPrintHtml escapa HTML", () => {
+          if (!window.RAHC || !window.RAHCUi) return false;
+          const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "geri" }), "geri", { notas: "<script>alert(1)<\/script>Valoración VGI" }, window.RAHC);
+          const d = getDocProfile();
+          const med = { nombre: d.nombre || "", cedula: d.cedula || "", titulo: d.uni || "", especialidad: d.esp || "", domicilio: d.dom || "" };
+          const h = window.RAHCUi.buildPrintHtml(doc, med, "geri", window.RAHC);
+          return KEYS.HC === "ra_v1_geri_hc" && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
         }]
       ];
 
@@ -6448,6 +6478,31 @@
       });
       $("btn-nota-print").addEventListener("click", () => printSheetText($("nota-output").value));
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+      try {
+        if (window.RAHCUi && window.RAHC && $("ra-hc-host")) {
+          raHc = window.RAHCUi.mount({
+            host: $("ra-hc-host"),
+            core: window.RAHC,
+            app: "geri",
+            appName: "Geri Assist",
+            storageKey: KEYS.HC,
+            getPatient: getActivePx,
+            getMedico: () => {
+              const d = getDocProfile();
+              return { nombre: d.nombre || "", cedula: d.cedula || "", titulo: d.uni || "", especialidad: d.esp || "", domicilio: d.dom || "" };
+            },
+            onAppendToNota: (txt) => {
+              const ta = $("nota-input");
+              if (!ta) return;
+              const cur = ta.value.trim();
+              ta.value = cur ? cur + "\n\n" + txt : txt;
+              updateNotaInputMeta();
+              showToast("Historia clínica NOM-004 agregada a la nota.");
+            },
+            onToast: showToast
+          });
+        }
+      } catch (_) { raHc = null; }
       $("btn-open-glosario").addEventListener("click", () => openModal("modal-glosario"));
 
       // Pestaña 5: Más (Estudios, Historial, Rol)
@@ -6512,6 +6567,7 @@
           state.pxList = [];
           state.pxActiveId = null;
           state.hist = [];
+          try { localStorage.removeItem(KEYS.HC); } catch (_) {}
           lsSet(KEYS.PX_LIST, []);
           lsSet(KEYS.HIST, []);
           localStorage.removeItem(KEYS.PX_ACTIVE);
