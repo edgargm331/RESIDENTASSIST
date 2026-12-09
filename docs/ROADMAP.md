@@ -71,7 +71,7 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - Persona moral, políticas de seguridad y continuidad.
 - **POR PRECISAR con la entidad certificadora:** si el cifrado de extremo a extremo es compatible con los requisitos de auditoría NOM-024 (hacerlo en Fase 2 como consulta previa para no rediseñar).
 - Firma electrónica avanzada y operación NOM-151: el backend tiene cadena hash SHA-256 y modo fail-closed si falta PSC, pero eso por sí solo no representa sellado de tiempo NOM-151 acreditado.
-- RAG sobre contenido **aprobado** + llamada a las calculadoras ya auditadas (la IA cita; el código calcula). El corpus Study actual está en `120/120` temas aprobados; falta construir y verificar un manifiesto/versionado de ingestión antes de conectar búsqueda o modelos.
+- RAG sobre contenido **aprobado** + llamada a las calculadoras ya auditadas (la IA cita; el código calcula). Base de ingesta lista en [`docs/ARQUITECTURA-RAG-1.0.md`](ARQUITECTURA-RAG-1.0.md): artefacto reproducible con `120` temas, `1,045` fragmentos citables, cero pendientes y hash fijado; aún falta recuperación con abstención/citas y conexión controlada antes de activar modelos.
 
 ## Qué hago primero (activación de terceros, apps nativas y contenido en paralelo)
 1. En Cloudflare Dashboard (`residentassist-cloud`): habilitar R2 (`codigo 10042` pendiente) si se desea almacenamiento por objetos separado de D1 `vault_blobs`, y cargar `EMAIL_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `PAC_API_KEY` al activar correos, cobros reales y timbrado CFDI 4.0.
