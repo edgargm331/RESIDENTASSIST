@@ -1,8 +1,9 @@
 // Puente real (index.js de tyoassist-v29) en :8788 con IA simulada, para el Hub servido en http://localhost:8111.
 // Uso: PUENTE_JS=/ruta/a/tyoassist-v29/index.js node pruebas/puente_local.mjs
 import http from "node:http";
-const PUENTE_JS = process.env.PUENTE_JS || new URL("../../tyoassist-v29/index.js", import.meta.url).pathname;
-const { default: worker } = await import(PUENTE_JS);
+import { fileURLToPath, pathToFileURL } from "node:url";
+const PUENTE_JS = process.env.PUENTE_JS || fileURLToPath(new URL("../../tyoassist-v29/index.js", import.meta.url));
+const { default: worker } = await import(pathToFileURL(PUENTE_JS).href);
 const calls = [];
 const AI = { async run(model, input) {
   const sys = (input.messages || []).filter((m) => m.role === "system").map((m) => String(m.content)).join(" ");

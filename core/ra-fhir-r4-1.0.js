@@ -4,7 +4,7 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.0.1";
   var ICD10 = "http://hl7.org/fhir/sid/icd-10";
 
   function text(v, max) {
@@ -66,7 +66,7 @@
     var condition;
     var code = text(note.cie10, 20), diagnosis = text(note.diagnostico, 300);
     if (code && diagnosis) {
-      condition = { resourceType: "Condition", id: uuid(), code: { coding: [{ system: ICD10, code: code, display: diagnosis }], text: diagnosis }, subject: { reference: "urn:uuid:" + pid }, encounter: { reference: "urn:uuid:" + eid } };
+      condition = { resourceType: "Condition", id: uuid(), code: { coding: [{ system: ICD10, code: code }], text: diagnosis }, subject: { reference: "urn:uuid:" + pid }, encounter: { reference: "urn:uuid:" + eid } };
       sections.push({ title: "Diagnóstico", entry: [{ reference: "urn:uuid:" + condition.id }] });
     } else section("Diagnóstico", diagnosis);
 
@@ -75,25 +75,26 @@
       ["fc", "8867-4", "Heart rate", "beats/min", "/min"],
       ["fr", "9279-1", "Respiratory rate", "breaths/min", "/min"],
       ["temp", "8310-5", "Body temperature", "Cel", "Cel"],
-      ["sat", "59408-5", "Oxygen saturation", "%", "%"],
+      ["sat", "2708-6", "Oxygen saturation in Arterial blood", "%", "%"],
       ["peso", "29463-7", "Body weight", "kg", "kg"],
       ["talla", "8302-2", "Body height", "cm", "cm"],
-      ["glu", "2339-0", "Glucose", "mg/dL", "mg/dL"]
+      ["glu", "2339-0", "Glucose [Mass/volume] in Blood", "mg/dL", "mg/dL"]
     ];
     vitals.forEach(function (v) {
       var raw = text(signs[v[0]], 24), val = Number(raw.replace(",", "."));
       if (!raw || !isFinite(val) || val <= 0) return;
-      var obs = { resourceType: "Observation", id: uuid(), status: "final", category: [{ coding: [{ system: "http://terminology.hl7.org/CodeSystem/observation-category", code: "vital-signs" }] }], code: { coding: [{ system: "http://loinc.org", code: v[1], display: v[2] }] }, subject: { reference: "urn:uuid:" + pid }, encounter: { reference: "urn:uuid:" + eid }, effectiveDateTime: at, valueQuantity: { value: val, unit: v[3], system: "http://unitsofmeasure.org", code: v[4] } };
+      var obs = { resourceType: "Observation", id: uuid(), status: "final", category: [{ coding: [{ system: "http://terminology.hl7.org/CodeSystem/observation-category", code: "vital-signs" }] }], code: { coding: [{ system: "http://loinc.org", code: v[1], display: v[2] }] }, subject: { reference: "urn:uuid:" + pid }, encounter: { reference: "urn:uuid:" + eid }, performer: [{ reference: "urn:uuid:" + rid }], effectiveDateTime: at, valueQuantity: { value: val, unit: v[3], system: "http://unitsofmeasure.org", code: v[4] } };
       observations.push(obs);
       sections.push({ title: v[2], entry: [{ reference: "urn:uuid:" + obs.id }] });
     });
     var ta = text(signs.ta, 20).match(/^\s*(\d{2,3})\s*\/\s*(\d{2,3})\s*$/);
     if (ta) {
-      [ ["8480-6", "Systolic blood pressure", ta[1]], ["8462-4", "Diastolic blood pressure", ta[2]] ].forEach(function (x) {
-        var obs = { resourceType: "Observation", id: uuid(), status: "final", category: [{ coding: [{ system: "http://terminology.hl7.org/CodeSystem/observation-category", code: "vital-signs" }] }], code: { coding: [{ system: "http://loinc.org", code: x[0], display: x[1] }] }, subject: { reference: "urn:uuid:" + pid }, encounter: { reference: "urn:uuid:" + eid }, effectiveDateTime: at, valueQuantity: { value: Number(x[2]), unit: "mmHg", system: "http://unitsofmeasure.org", code: "mm[Hg]" } };
-        observations.push(obs);
-        sections.push({ title: x[1], entry: [{ reference: "urn:uuid:" + obs.id }] });
-      });
+      var pressure = { resourceType: "Observation", id: uuid(), status: "final", category: [{ coding: [{ system: "http://terminology.hl7.org/CodeSystem/observation-category", code: "vital-signs" }] }], code: { coding: [{ system: "http://loinc.org", code: "85354-9", display: "Blood pressure panel with all children optional" }] }, subject: { reference: "urn:uuid:" + pid }, encounter: { reference: "urn:uuid:" + eid }, performer: [{ reference: "urn:uuid:" + rid }], effectiveDateTime: at, component: [
+        { code: { coding: [{ system: "http://loinc.org", code: "8480-6", display: "Systolic blood pressure" }] }, valueQuantity: { value: Number(ta[1]), unit: "mmHg", system: "http://unitsofmeasure.org", code: "mm[Hg]" } },
+        { code: { coding: [{ system: "http://loinc.org", code: "8462-4", display: "Diastolic blood pressure" }] }, valueQuantity: { value: Number(ta[2]), unit: "mmHg", system: "http://unitsofmeasure.org", code: "mm[Hg]" } }
+      ] };
+      observations.push(pressure);
+      sections.push({ title: "Blood pressure", entry: [{ reference: "urn:uuid:" + pressure.id }] });
     }
     var comp = { resourceType: "Composition", id: cid, status: "final", type: { coding: [{ system: "http://loinc.org", code: "34117-2", display: "History and physical note" }] }, subject: { reference: "urn:uuid:" + pid }, encounter: { reference: "urn:uuid:" + eid }, date: at, author: [{ reference: "urn:uuid:" + rid }], title: "Nota clínica " + text(note.tipo, 60), section: sections };
     var resources = [comp, patientResource, practitionerResource, encounter];

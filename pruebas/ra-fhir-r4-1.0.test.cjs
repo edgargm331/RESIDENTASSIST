@@ -23,7 +23,7 @@ test("FHIR R4: ES5, módulo puro local sin red, DOM ni almacenamiento", () => {
   assert.doesNotMatch(stripped, /=>|\b(let|const|class)\s|\basync\b|\bawait\b/);
   assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|document\.(?:querySelector|createElement)/);
   const api = load();
-  assert.equal(api.VERSION, "1.0.0");
+  assert.equal(api.VERSION, "1.0.1");
 });
 
 test("FHIR R4: produce documento con Composition primero y referencias incluidas", () => {
@@ -35,7 +35,12 @@ test("FHIR R4: produce documento con Composition primero y referencias incluidas
   assert.equal(api.validateDocument(bundle).ok, true);
   assert.ok(bundle.entry.some((e) => e.resource.resourceType === "Patient" && e.resource.birthDate === "1980-02-03"));
   assert.ok(bundle.entry.some((e) => e.resource.resourceType === "Condition" && e.resource.code.coding[0].code === "G43.9"));
-  assert.equal(bundle.entry.filter((e) => e.resource.resourceType === "Observation").length, 9);
+  const observations = bundle.entry.filter((e) => e.resource.resourceType === "Observation");
+  assert.equal(observations.length, 8);
+  const bloodPressure = observations.find((o) => o.resource.code.coding[0].code === "85354-9").resource;
+  assert.equal(bloodPressure.component.length, 2);
+  assert.equal(bloodPressure.component[0].code.coding[0].code, "8480-6");
+  assert.equal(bloodPressure.component[1].code.coding[0].code, "8462-4");
   const narrative = bundle.entry[0].resource.section.find((s) => s.text)?.text.div || "";
   assert.ok(!narrative.includes("<script>"));
 });
@@ -66,6 +71,6 @@ test("FHIR R4: Recetario carga el núcleo offline y ofrece exportación solo en 
   assert.match(html, /js-h-fhir/);
   assert.match(html, /function downloadNotaFhir\(nota\)/);
   assert.match(html, /application\/fhir\+json/);
-  assert.match(sw, /receta-assist-v1\.32/);
+  assert.match(sw, /receta-assist-v1\.33/);
   assert.match(sw, /\.\.\/\.\.\/core\/ra-fhir-r4-1\.0\.js/);
 });
