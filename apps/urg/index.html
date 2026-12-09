@@ -14,6 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
+  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
   <title>Urg Assist — Urgencias Médico-Quirúrgicas</title>
   <script>
@@ -1666,7 +1667,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.16 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.17 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2642,6 +2643,7 @@
             <div class="btn-row no-print">
               <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg> Enviar al Expediente (Recetario)</button>
             </div>
+            <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
             <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
           </div>
         </div>
@@ -2801,7 +2803,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.16</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.17</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2893,7 +2895,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.16</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.17</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2974,7 +2976,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (78 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (81 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3079,6 +3081,7 @@
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
 (function () {
@@ -3108,6 +3111,7 @@
     purgeHours: "ra_v1_urg_purge_hours"
   };
   var raHc = null;
+  var raStudyLink = null;
   function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (e) {} }
   var RA_LEGACY = [
     ["ra_v1_patients", "ra_v1_urg_patients"], ["ra_v1_active_patient", "ra_v1_urg_active_patient"],
@@ -6289,6 +6293,33 @@
       return KEYS.hc === "ra_v1_urg_hc" && bk && typeof bk.hc === "object" && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
     })(), "");
 
+    check("79. v1.17 Study Link 1.0: RAStudyLink montado (#btn-ra-study-open) y selfTest 8/8", (function () {
+      var st = window.RAStudyLink && window.RAStudyLink.selfTest ? window.RAStudyLink.selfTest() : [];
+      var allOk = st.length === 8;
+      for (var i = 0; i < st.length; i++) { if (!st[i].pass) allOk = false; }
+      return !!(window.RAStudyLink && window.RAStudyLink.version === "1.0.0" && raStudyLink && $("btn-ra-study-open") && allOk);
+    })(), "");
+
+    check("80. v1.17 Study Link 1.0: catálogo urg (8 temas) y sugerencia «Anafilaxia»", (function () {
+      var topics = window.RAStudyLink.getTopics("urg");
+      var m = window.RAStudyLink.matchContext("urg", "Anafilaxia");
+      return topics.length === 8 && !!m && m.slug === "anafilaxia-urgencias" && window.RAStudyLink.buildHref("urg", m.slug) === "../study/#mod=urg&tema=anafilaxia-urgencias";
+    })(), "");
+
+    check("81. v1.17 Study Link 1.0: modal #ra-study-modal abre/cierra con enlace seguro sin escribir localStorage", (function () {
+      var ls0 = JSON.stringify(localStorage);
+      try {
+        raStudyLink.open();
+        var bg = $("ra-study-modal");
+        var lnk = $("ra-study-suggested-link");
+        var href = lnk ? (lnk.getAttribute("href") || "") : "";
+        var isOpen = !!(bg && bg.classList.contains("open"));
+        raStudyLink.close();
+        var isClosed = !(bg && bg.classList.contains("open"));
+        return isOpen && isClosed && /^\.\.\/study\/#mod=urg&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
+      } finally { raStudyLink.close(); }
+    })(), "");
+
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");
@@ -7446,6 +7477,28 @@
     } catch (e) { raHc = null; }
   }
 
+  function initRaStudyLink() {
+    var host = $("ra-study-host");
+    if (!host || !window.RAStudyLink || typeof window.RAStudyLink.mount !== "function") return;
+    try {
+      raStudyLink = window.RAStudyLink.mount({
+        host: host,
+        app: "urg",
+        appName: "Urg Assist",
+        getContext: function () {
+          var p = document.querySelector(".calc-panel.active h2, .calc-panel.active h3, .tab-panel.active h2");
+          var parts = [p ? p.textContent : ""];
+          var ids = ["note-dx", "note-chief", "note-hpi"];
+          for (var i = 0; i < ids.length; i++) {
+            var el = $(ids[i]);
+            if (el && el.value) parts.push(el.value.slice(0, 120));
+          }
+          return parts.join(" ");
+        }
+      });
+    } catch (e) { raStudyLink = null; }
+  }
+
   /* Arranque inicial */
   function init() {
     raMigrateLegacy();
@@ -7462,6 +7515,7 @@
     bindAllEvents();
     initRaScribe();
     initRaHc();
+    initRaStudyLink();
     syncPatientToUI();
     renderRolCalendar();
     updateOnlineStatus();
