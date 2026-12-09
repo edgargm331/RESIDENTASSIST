@@ -8,7 +8,7 @@
 - **Todo vive en el teléfono** (`localStorage` del navegador, un solo origen `residentassist.app`). No hay servidor de Resident Assist que guarde expedientes ni cuentas.
 - **Respaldos:** los genera el usuario, cifrados (AES-GCM 256, PBKDF2-SHA256 600,000) y sin tokens ni claves de IA.
 - **IA (opcional):** si el médico la configura, el texto de la nota viaja al puente de IA **después** de quitar nombre, CURP, NSS, RFC, teléfono, correo, expediente, fecha de nacimiento y cama (`RACore.pii.prepareForAi`) y de mostrárselo al médico. El puente es un Worker de Cloudflare operado por el responsable; reenvía a Google Gemini o a Cloudflare Workers AI.
-- **Escriba con audio:** aún no existe (propuesta en `docs/PROPUESTA-ESCRIBA-AUDIO.md`). Cuando exista, este aviso se actualiza antes de activarlo.
+- **Escriba con audio:** Escriba 1.1 está integrado en las 15 apps clínicas. Su despliegue depende del Worker v36, que transcribe exclusivamente con Whisper de Cloudflare; el audio temporal se procesa en el puente y no se envía al modelo redactor. La función no debe usarse hasta completar el despliegue y la revisión jurídica de este aviso. El audio temporal se conserva en IndexedDB local con borrado automático a las 24 horas y no se incluye en respaldos.
 - **POR PRECISAR:** qué registra el puente (Cloudflare y Google) y por cuánto tiempo; el puente no debe guardar texto clínico, pero los proveedores tienen sus propias políticas.
 
 ## 1. Aviso de privacidad para usuarios (médicos y estudiantes) — borrador
@@ -37,7 +37,7 @@
 7. **Ley aplicable:** México (POR PRECISAR jurisdicción).
 
 ## 3. Aviso para pacientes (cuando el médico use el Escriba) — borrador
-> «Su médico usa una herramienta que le ayuda a redactar su nota clínica. Antes de usar inteligencia artificial, la herramienta quita su nombre y sus datos de identificación. Su información se queda en el teléfono de su médico. Usted puede pedir que no se use. [Si se activa el audio:] Con su permiso, la consulta se graba solo para escribir la nota; la grabación se borra al terminar y no se guarda en ningún servidor.»
+> «Su médico usa una herramienta que le ayuda a redactar su nota clínica. Antes de usar inteligencia artificial, la herramienta intenta quitar los datos identificables del texto. Usted puede pedir que no se use. [Si se activa el audio:] Con su permiso, la voz se envía al servicio de transcripción de Cloudflare para convertirla en texto; el audio se conserva temporalmente en el dispositivo y se elimina al purgarlo o al vencer el plazo de 24 horas. El texto transcrito se revisa y limpia antes de enviarse al servicio de redacción. La herramienta no guarda el audio en sus propios servidores.»
 - **POR PRECISAR:** si el consentimiento para grabar debe ser por escrito (dato sensible de salud y voz) y cómo se documenta.
 
 ## Preguntas para el abogado

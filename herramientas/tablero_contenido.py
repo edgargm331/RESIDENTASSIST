@@ -72,9 +72,12 @@ def main():
         a = resumen.setdefault(app, [0, 0])
         a[0] += r
         a[1] += r if est in ("aprobado", "live") else 0
+    tyo = s.get("tyo", {})
+    tyo_aprobados = tyo.get("aprobado", 0) + tyo.get("live", 0)
+    tyo_total = sum(tyo.values())
     L += ["", "## Meta de la Fase 1", "",
           "- **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: %d reactivos, %d aprobados." % tuple(resumen.get("enarm", [0, 0])),
-          "- **Study:** los 10 temas de TyO en revisión aprobados; después las troncales (MI, Cx, GyO, Pedi).",
+          "- **Study:** TyO tiene %d/%d temas aprobados; seguir con las troncales (MI, Cx, GyO, Pedi)." % (tyo_aprobados, tyo_total),
           "- **Orden sugerido de revisión:** primero lo que ya está «en revisión», luego troncales con más borradores."]
     hojas = sorted(glob.glob(os.path.join(ROOT, "docs", "revision-*", "LEEME.md")))
     if hojas:

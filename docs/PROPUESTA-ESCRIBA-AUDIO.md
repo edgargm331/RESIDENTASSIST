@@ -1,7 +1,7 @@
 # Propuesta: Escriba con audio (Escriba 1.1)
 
 > Estado: **aprobada e implementada en código (4 valores por defecto, `DECISIONES-MEDICO.md` fila 89 · 7 dic 2026).** Núcleo `core/ra-scribe-1.1.js`, piloto en **MG v1.6.15** y **Puente v36** (`tyoassist-v29` commit `560534f`, `task:"transcribir"` solo Whisper) construidos y verificados; falta desplegar v36 en Cloudflare. Rumbo: `docs/ROADMAP.md` Fase 1-C.
-> Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez. No se construye hasta que el médico apruebe esta propuesta.
+> Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez. La puerta de aprobación para construir ya está cerrada; el uso operativo sigue pendiente del despliegue autenticado del Worker y de la revisión jurídica.
 
 ## Qué hace (en una frase)
 El médico pide permiso al paciente, toca «Escuchar», la app graba la consulta o el pase, **convierte el audio en texto**, quita los datos del paciente de ese texto **en el teléfono**, se lo muestra al médico y solo entonces pide el borrador a la IA, igual que el Escriba de hoy.

@@ -58,7 +58,7 @@
 ## Meta de la Fase 1
 
 - **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: 1708 reactivos, 0 aprobados.
-- **Study:** los 10 temas de TyO en revisión aprobados; después las troncales (MI, Cx, GyO, Pedi).
+- **Study:** TyO tiene 20/20 temas aprobados; seguir con las troncales (MI, Cx, GyO, Pedi).
 - **Orden sugerido de revisión:** primero lo que ya está «en revisión», luego troncales con más borradores.
 
 ## Hojas de revisión disponibles
