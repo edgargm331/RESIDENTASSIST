@@ -1,6 +1,6 @@
 > **Regla de publicación (desde el 7 dic 2026, `docs/ROADMAP.md` Fase 1-A y `docs/GOBERNANZA-RELEASE.md`):** una sola sesión o herramienta publica en `main` a la vez. Antes de empezar: `git pull` y revisar `git log`; si otra sesión está publicando, esperar o coordinar por este archivo. Rumbo del proyecto: `docs/ROADMAP.md`.
 
-> **PRIORIDAD (fila 123, 9 dic 2026): PAUSA DE CONSOLIDACIÓN.** Ninguna sesión agrega funciones nuevas. Orden: 1) preguntar al médico qué contenido revisó él mismo y regresar el resto a `en_revision`; 2) ocultar el Pase `$899` del Hub/inicio/acceso hasta el abogado; 3) relanzar la revisión del Escriba (arquitecto ×2 + auditor-clinico); 4) piloto con 10 colegas.
+> **PRIORIDAD (fila 123, 9 dic 2026): PAUSA DE CONSOLIDACIÓN.** Ninguna sesión agrega funciones nuevas. Orden: 1) el médico respondió «solo el banco base» (ENARM 280 + 66 perlas, fila 113): regresar a `en_revision` ENARM Vol. 1–5, Study 120 temas, USMLE y MIR, con las apps mostrando la etiqueta de revisión y el Hub/inicio/diagnóstico sin decir «1,708 aprobados»; 2) ocultar el Pase `$899` del Hub/inicio/acceso hasta el abogado; 3) relanzar la revisión del Escriba (arquitecto ×2 + auditor-clinico); 4) piloto con 10 colegas.
 
 > **Estado actual (9 dic 2026 — Fase 3 Técnica + Cierre Clínico 100 % ENARM: `Hub v0.28`, `ENARM v1.15`, `RAVaultIDB 1.0`, CSP cerrada en 21 apps y `cloud v1.3.0`, fila 122):**
 > 1. **Cierre clínico 100 % de bancos ENARM + `ENARM Assist v1.15` (fila 122, `0` avisos en `validate-enarm.mjs`):**
