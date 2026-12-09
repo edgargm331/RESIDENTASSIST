@@ -1,6 +1,6 @@
 # MIR · Pediatría
 
-**Módulo:** pedi · **Estado:** Borrador · **Archivo:** `apps/mir/data/pedi.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** pedi · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/mir/data/pedi.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 
@@ -41,7 +41,7 @@
 - ✅ **C)** Inmunoglobulina intravenosa 2 g/kg en dosis única junto con AAS
 - **D)** Corticoide oral en monoterapia
 
-**Explicación:** Con Kawasaki completo se administra IGIV 2 g/kg en dosis única (en 8–12 h) más AAS a dosis moderadas (30–50 mg/kg/día) en la fase aguda, pasando después a dosis bajas (3–5 mg/kg/día) (AHA 2024; tope en adultos POR PRECISAR). Debe darse en los primeros 10 días de fiebre.
+**Explicación:** Con Kawasaki completo se administra IGIV 2 g/kg en dosis única (en 8–12 h) más AAS a dosis moderadas (30–50 mg/kg/día) en la fase aguda, pasando después a dosis bajas (3–5 mg/kg/día) (AHA Scientific Statement 2024). Debe darse en los primeros 10 días de fiebre.
 
 **Descarte de distractores:**
 - **A):** No es una infección bacteriana; retrasar el tratamiento aumenta el riesgo de aneurismas coronarios.

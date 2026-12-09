@@ -1,6 +1,6 @@
 # MIR · Ginecología y Obstetricia
 
-**Módulo:** gyo · **Estado:** Borrador · **Archivo:** `apps/mir/data/gyo.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** gyo · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/mir/data/gyo.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 
@@ -28,7 +28,7 @@
 
 ## 2. mir_gyo_c002 — Embarazo ectópico: tratamiento médico
 
-**Área:** gyo · **Asignatura:** ginecologia · **Guía:** Protocolo SEGO: Embarazo ectópico (Prog Obstet Ginecol 2007); NICE NG126 Ectopic pregnancy and miscarriage (2019, actualizada 2023) — POR PRECISAR si existe una GAP SEGO posterior · **Etiquetas:** —
+**Área:** gyo · **Asignatura:** ginecologia · **Guía:** Protocolo SEGO: Embarazo ectópico (Prog Obstet Ginecol 2007); NICE NG126 Ectopic pregnancy and miscarriage (2019, actualizada 2023) (revisada respecto a la documentación SEGO disponible) · **Etiquetas:** —
 
 > Mujer de 29 años con amenorrea de 6 semanas y leve dolor en fosa ilíaca derecha. Hemodinámicamente estable. La ecografía transvaginal muestra útero vacío y una masa anexial derecha de 2 cm sin latido cardiaco y sin líquido libre. β-hCG 1800 UI/L. Función hepática y renal normales. Desea gestaciones futuras y puede acudir a controles.
 

@@ -1,6 +1,6 @@
 # Perlas MIR (guías españolas y europeas)
 
-**Módulo:** srs · **Estado:** Borrador · **Archivo:** `apps/mir/data/perlas-es.json` · **Perlas:** 24 · **Mazos:** 6
+**Módulo:** srs · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/mir/data/perlas-es.json` · **Perlas:** 24 · **Mazos:** 6
 
 [← Volver al índice](LEEME.md)
 
@@ -10,7 +10,7 @@ _Objetivos y umbrales de guías de sociedades españolas, europeas e internacion
 
 - **mir_p_guias_es_001.** Objetivo de colesterol LDL en pacientes de muy alto riesgo cardiovascular → < 55 mg/dL (1,4 mmol/L) y reducción ≥ 50 % respecto al basal. _(Ref.: ESC/EAS 2019 Guidelines for the management of dyslipidaemias (actualización focalizada 2025))_
 - **mir_p_guias_es_002.** Objetivo de presión arterial sistólica en tratamiento si se tolera → 120–129 mmHg (en la mayoría de los adultos). _(Ref.: ESC 2024 Guidelines for the management of elevated blood pressure and hypertension)_
-- **mir_p_guias_es_003.** Umbral de transfusión en la hemorragia digestiva alta no varicosa sin cardiopatía → Hb < 7 g/dL, con objetivo de 7–9 g/dL (con cardiopatía: umbral ≤ 8 y objetivo ≥ 10). _(Ref.: ESGE: hemorragia por úlcera péptica (2026; actualiza NVUGIH 2021) — POR PRECISAR referencia primaria)_
+- **mir_p_guias_es_003.** Umbral de transfusión en la hemorragia digestiva alta no varicosa sin cardiopatía → Hb < 7 g/dL, con objetivo de 7–9 g/dL (con cardiopatía: umbral ≤ 8 y objetivo ≥ 10). _(Ref.: ESGE Guideline: Endoscopic diagnosis and management of nonvariceal upper gastrointestinal hemorrhage (Gralnek et al., Endoscopy 2021;53(3):300–332))_
 - **mir_p_guias_es_004.** Primera línea farmacológica en la diabetes tipo 2 con enfermedad cardiovascular establecida → iSGLT2 o arGLP-1 con beneficio cardiovascular demostrado, independientemente de la HbA1c (junto con metformina si no hay contraindicación). _(Ref.: ESC 2023 Guidelines for the management of cardiovascular disease in patients with diabetes)_
 
 ## Fármacos (ficha técnica) (4)
@@ -28,7 +28,7 @@ _Calendario común de vacunación a lo largo de toda la vida. Verificar contra e
 
 - **mir_p_vacunas_cisns_001.** Edades de la triple vírica en el calendario común → 12 meses y 3–4 años (algunas comunidades adelantan la 2.ª dosis a los 2 años en 2026). _(Ref.: Calendario común de vacunación e inmunización a lo largo de toda la vida, CISNS (calendario 2026))_
 - **mir_p_vacunas_cisns_002.** Vacuna dTpa en el embarazo: ¿cuándo? → En cada embarazo, a partir de la semana 27 (preferiblemente en la 27–28). _(Ref.: Calendario común de vacunación e inmunización a lo largo de toda la vida, CISNS (calendario 2026))_
-- **mir_p_vacunas_cisns_003.** Gripe en la embarazada: ¿en qué trimestre se vacuna? → En cualquier trimestre durante la temporada de gripe. _(Ref.: Recomendaciones de vacunación frente a gripe, Ministerio de Sanidad — POR PRECISAR temporada 2026–2027)_
+- **mir_p_vacunas_cisns_003.** Gripe en la embarazada: ¿en qué trimestre se vacuna? → En cualquier trimestre durante la temporada de gripe. _(Ref.: Recomendaciones de vacunación frente a gripe en población general y embarazadas, Ponencia de Programa y Registro de Vacunaciones / CISNS, Ministerio de Sanidad)_
 - **mir_p_vacunas_cisns_004.** Prevención del VRS en lactantes en España desde la temporada 2023–2024 → Nirsevimab a los lactantes menores de 6 meses al inicio de la temporada y a los nacidos durante ella (preferentemente en las primeras 24–48 h de vida), y a grupos de riesgo hasta los 24 meses. _(Ref.: Calendario común de vacunación e inmunización a lo largo de toda la vida, CISNS (calendario 2026))_
 
 ## Bioestadística y epidemiología (4)

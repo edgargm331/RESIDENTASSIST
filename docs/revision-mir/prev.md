@@ -1,6 +1,6 @@
 # MIR · Preventiva, bioestadística, ética y legislación
 
-**Módulo:** prev · **Estado:** Borrador · **Archivo:** `apps/mir/data/prev.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** prev · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/mir/data/prev.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 
@@ -50,7 +50,7 @@
 
 ## 3. mir_prev_c003 — Cribado de cáncer colorrectal en España
 
-**Área:** prev · **Asignatura:** preventiva · **Guía:** Cartera común de servicios del SNS: cribado poblacional de cáncer colorrectal (RD 1030/2006, actualizado por la Orden SND/356/2026, de 13 de abril) — POR PRECISAR n.º BOE-A · **Etiquetas:** prevencion
+**Área:** prev · **Asignatura:** preventiva · **Guía:** Cartera común de servicios del SNS: cribado poblacional de cáncer colorrectal (RD 1030/2006, actualizado por la Orden SND/356/2026, de 13 de abril); Ministerio de Sanidad / Red de Programas de Cribado de Cáncer · **Etiquetas:** prevencion
 
 > Varón de 56 años, sin antecedentes personales ni familiares de cáncer colorrectal ni de enfermedad inflamatoria intestinal, que consulta en atención primaria porque quiere saber qué prueba de cribado le corresponde.
 

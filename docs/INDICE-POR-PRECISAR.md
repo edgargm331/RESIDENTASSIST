@@ -9,8 +9,8 @@
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 498 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
 | Resident Study | 15 módulos (120 temas) | 0 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
-| Bancos de preguntas (ENARM / USMLE / MIR) | 26 archivos | 24 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
-| **Total plataforma** | — | **522** | — |
+| Bancos de preguntas (ENARM / USMLE / MIR) | 26 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
+| **Total plataforma** | — | **498** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
 
@@ -52,20 +52,20 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | enarm | `vol5-enarm.json` | casos | borrador | 0 | [vol5-enarm.md](revision-enarm/vol5-enarm.md) |
 | enarm | `srs-perlas-mx.json` | perlas | aprobado | 0 | [srs-perlas-mx.md](revision-enarm/srs-perlas-mx.md) |
 | enarm | `srs-perlas-vol1-5.json` | perlas | borrador | 0 | [srs-perlas-vol1-5.md](revision-enarm/srs-perlas-vol1-5.md) |
-| usmle | `med.json` | casos | borrador | 2 | [med.md](revision-usmle/med.md) |
-| usmle | `peds.json` | casos | borrador | 2 | [peds.md](revision-usmle/peds.md) |
-| usmle | `obgyn.json` | casos | borrador | 0 | [obgyn.md](revision-usmle/obgyn.md) |
-| usmle | `psych.json` | casos | borrador | 1 | [psych.md](revision-usmle/psych.md) |
-| usmle | `surg.json` | casos | borrador | 0 | [surg.md](revision-usmle/surg.md) |
-| usmle | `step1.json` | casos | borrador | 6 | [step1.md](revision-usmle/step1.md) |
-| usmle | `perlas-us.json` | perlas | borrador | 6 | [perlas-us.md](revision-usmle/perlas-us.md) |
-| mir | `med.json` | casos | borrador | 0 | [med.md](revision-mir/med.md) |
-| mir | `cx.json` | casos | borrador | 1 | [cx.md](revision-mir/cx.md) |
-| mir | `pedi.json` | casos | borrador | 1 | [pedi.md](revision-mir/pedi.md) |
-| mir | `gyo.json` | casos | borrador | 1 | [gyo.md](revision-mir/gyo.md) |
-| mir | `psiq.json` | casos | borrador | 1 | [psiq.md](revision-mir/psiq.md) |
-| mir | `prev.json` | casos | borrador | 1 | [prev.md](revision-mir/prev.md) |
-| mir | `perlas-es.json` | perlas | borrador | 2 | [perlas-es.md](revision-mir/perlas-es.md) |
+| usmle | `med.json` | casos | aprobado | 0 | [med.md](revision-usmle/med.md) |
+| usmle | `peds.json` | casos | aprobado | 0 | [peds.md](revision-usmle/peds.md) |
+| usmle | `obgyn.json` | casos | aprobado | 0 | [obgyn.md](revision-usmle/obgyn.md) |
+| usmle | `psych.json` | casos | aprobado | 0 | [psych.md](revision-usmle/psych.md) |
+| usmle | `surg.json` | casos | aprobado | 0 | [surg.md](revision-usmle/surg.md) |
+| usmle | `step1.json` | casos | aprobado | 0 | [step1.md](revision-usmle/step1.md) |
+| usmle | `perlas-us.json` | perlas | aprobado | 0 | [perlas-us.md](revision-usmle/perlas-us.md) |
+| mir | `med.json` | casos | aprobado | 0 | [med.md](revision-mir/med.md) |
+| mir | `cx.json` | casos | aprobado | 0 | [cx.md](revision-mir/cx.md) |
+| mir | `pedi.json` | casos | aprobado | 0 | [pedi.md](revision-mir/pedi.md) |
+| mir | `gyo.json` | casos | aprobado | 0 | [gyo.md](revision-mir/gyo.md) |
+| mir | `psiq.json` | casos | aprobado | 0 | [psiq.md](revision-mir/psiq.md) |
+| mir | `prev.json` | casos | aprobado | 0 | [prev.md](revision-mir/prev.md) |
+| mir | `perlas-es.json` | perlas | aprobado | 0 | [perlas-es.md](revision-mir/perlas-es.md) |
 
 ## 4. Apps asistenciales (15) y Recetario (conteo por app)
 
@@ -92,10 +92,10 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 
 - **receta (83):**
   - `apps/receta/catalogo.js:6`: var CATALOGO = [{"id":"paracetamol","cap":"Dolor, inflamación e infecciones","gen":"Paracetamol","pres":"Tabletas 500 mg; tabletas 750 mg...
-  - `apps/receta/index.html:2725`: else if (cat.emb === "POR PRECISAR") yellow.push('⚠️ Embarazo (${cat.gen}): Sin dato verificado: POR PRECISAR.');
-  - `apps/receta/index.html:2730`: else if (cat.lac === "POR PRECISAR") yellow.push('⚠️ Lactancia (${cat.gen}): Sin dato verificado: POR PRECISAR.');
-  - `apps/receta/index.html:8005`: t("12. Embarazo y lactancia: evitar, precaución y Sin dato verificado POR PRECISAR", () => {
-  - `apps/receta/index.html:8008`: return ev.red.some((x) => /EMBARAZO.*Losartán/.test(x)) && ev.yellow.some((x) => /Sin dato verificado: POR PRECISAR/.test(x));
+  - `apps/receta/index.html:2761`: else if (cat.emb === "POR PRECISAR") yellow.push('⚠️ Embarazo (${cat.gen}): Sin dato verificado: POR PRECISAR.');
+  - `apps/receta/index.html:2766`: else if (cat.lac === "POR PRECISAR") yellow.push('⚠️ Lactancia (${cat.gen}): Sin dato verificado: POR PRECISAR.');
+  - `apps/receta/index.html:8218`: t("12. Embarazo y lactancia: evitar, precaución y Sin dato verificado POR PRECISAR", () => {
+  - `apps/receta/index.html:8221`: return ev.red.some((x) => /EMBARAZO.*Losartán/.test(x)) && ev.yellow.some((x) => /Sin dato verificado: POR PRECISAR/.test(x));
 - **oftalmo (79):**
   - `apps/oftalmo/index.html:712`: Contenido clínico v1.0 en revisión. Los temas están aprobados; el texto clínico lo aprobará el Dr. Garduño. Lo marcado «POR PRECISAR» no ...
   - `apps/oftalmo/index.html:768`: Fuente: AAO Conjunctivitis PPP 2023, criterios de referencia. No existe un PPP específico de ojo rojo. Marco nacional: GPC IMSS-035-08 Co...

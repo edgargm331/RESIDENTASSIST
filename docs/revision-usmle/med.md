@@ -1,6 +1,6 @@
 # Step 2 CK · Medicine (incl. biostatistics and ethics)
 
-**Módulo:** med · **Estado:** Borrador · **Archivo:** `apps/usmle/data/med.json` · **Casos:** 18 · **Preguntas:** 20
+**Módulo:** med · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/med.json` · **Casos:** 18 · **Preguntas:** 20
 
 [← Volver al índice](LEEME.md)
 
@@ -120,7 +120,7 @@
 
 ## 5. usmle_med_c005 — Thyroid nodule with suppressed TSH
 
-**Disciplina:** med · **Sistema:** endocrine · **Step:** 2ck · **Guía:** 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer (POR PRECISAR: la guía ATA 2025 excluye nódulos; confirmar si ya salió la guía de nódulos) · **Etiquetas:** —
+**Disciplina:** med · **Sistema:** endocrine · **Step:** 2ck · **Guía:** 2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer (Haugen et al., Thyroid 2016;26(1):1–133; la guía ATA 2025 se limita a cáncer diferenciado y mantiene vigentes las recomendaciones de nódulos de 2015) · **Etiquetas:** —
 
 > A 46-year-old woman is found to have a 2.5-cm nodule in the right thyroid lobe on routine examination. She reports mild heat intolerance and weight loss of 2 kg over 3 months. Pulse is 96/min. TSH is 0.05 microU/mL (suppressed) and free T4 is mildly elevated. Ultrasonography shows a solid isoechoic nodule without microcalcifications.
 
@@ -259,7 +259,7 @@
 **Descarte de distractores:**
 - **A):** Hydrocortisone is suggested only when there is an ongoing need for vasopressors.
 - **B):** Norepinephrine is added when hypotension persists during or after fluid resuscitation; it may be started peripherally if needed, but fluids are not withheld.
-- **D):** Balanced crystalloids are first-line; adding albumin to crystalloids is not suggested (POR PRECISAR contra el texto completo de SSC 2026).
+- **D):** Balanced crystalloids are first-line; adding albumin to crystalloids is not suggested (Surviving Sepsis Campaign, Evans et al., Crit Care Med 2021;49:e1063–e1143: albúmina reservada solo tras grandes volúmenes de cristaloides).
 - **E):** There is no indication for transfusion without severe anemia.
 
 ## 11. usmle_med_c011 — Outpatient community-acquired pneumonia

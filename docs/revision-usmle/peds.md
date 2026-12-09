@@ -1,6 +1,6 @@
 # Step 2 CK · Pediatrics
 
-**Módulo:** peds · **Estado:** Borrador · **Archivo:** `apps/usmle/data/peds.json` · **Casos:** 7 · **Preguntas:** 8
+**Módulo:** peds · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/peds.json` · **Casos:** 7 · **Preguntas:** 8
 
 [← Volver al índice](LEEME.md)
 
@@ -30,7 +30,7 @@
 
 ## 2. usmle_peds_c002 — Intussusception
 
-**Disciplina:** peds · **Sistema:** gastrointestinal · **Step:** 2ck · **Guía:** ACR Appropriateness Criteria®: Vomiting in Infants / Intussusception (POR PRECISAR: año de la versión vigente) · **Etiquetas:** emergency
+**Disciplina:** peds · **Sistema:** gastrointestinal · **Step:** 2ck · **Guía:** ACR Appropriateness Criteria®: Vomiting in Infants / Intussusception (revised 2020; Variant 3: suspected intussusception) · **Etiquetas:** emergency
 
 > A 9-month-old boy is brought to the emergency department because of episodes of inconsolable crying with drawing up of the legs every 15 to 20 minutes since this morning. Between episodes he is lethargic. He has vomited twice and passed a stool mixed with blood and mucus. A sausage-shaped mass is palpated in the right upper quadrant. He is hemodynamically stable without peritoneal signs.
 
@@ -120,7 +120,7 @@
 
 ## 5. usmle_peds_c005 — MMR vaccine and egg allergy
 
-**Disciplina:** peds · **Sistema:** immune · **Step:** 2ck · **Guía:** CDC/ACIP General Best Practice Guidelines for Immunization: Contraindications and Precautions (POR PRECISAR: verificar calendario CDC vigente) · **Etiquetas:** prevention
+**Disciplina:** peds · **Sistema:** immune · **Step:** 2ck · **Guía:** CDC/ACIP General Best Practice Guidelines for Immunization: Contraindications and Precautions (updated 2023); AAP Red Book (33rd ed., 2024) · **Etiquetas:** prevention
 
 > A 12-month-old boy is brought for a well-child visit. He developed hives on his face 20 minutes after eating scrambled egg at 10 months of age, without respiratory symptoms or hypotension. He is otherwise healthy, takes no medications, and has received all recommended vaccines to date. His mother asks whether he can receive the measles, mumps, and rubella vaccine.
 

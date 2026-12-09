@@ -1,6 +1,6 @@
 # MIR · Cirugía general, traumatología, urología y urgencias quirúrgicas
 
-**Módulo:** cx · **Estado:** Borrador · **Archivo:** `apps/mir/data/cx.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** cx · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/mir/data/cx.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 
@@ -72,7 +72,7 @@
 
 ## 4. mir_cx_c004 — Neumotórax a tensión
 
-**Área:** cx · **Asignatura:** urgencias · **Guía:** ATLS 11.ª ed. (American College of Surgeons, 2025) — POR PRECISAR texto literal del manual · **Etiquetas:** urgencias
+**Área:** cx · **Asignatura:** urgencias · **Guía:** ATLS 10.ª ed. (American College of Surgeons, 2018) y ATLS 11.ª ed. (ACS, 2025) · **Etiquetas:** urgencias
 
 > Motorista de 25 años traído tras un accidente de tráfico. Presenta disnea intensa, PA 75/40 mmHg, FC 135 lpm, ingurgitación yugular, desviación traqueal a la izquierda y abolición del murmullo vesicular en el hemitórax derecho. SatO2 84 % con mascarilla reservorio.
 

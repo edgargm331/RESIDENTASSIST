@@ -1,6 +1,6 @@
 # Step 2 CK · Surgery
 
-**Módulo:** surg · **Estado:** Borrador · **Archivo:** `apps/usmle/data/surg.json` · **Casos:** 3 · **Preguntas:** 3
+**Módulo:** surg · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/surg.json` · **Casos:** 3 · **Preguntas:** 3
 
 [← Volver al índice](LEEME.md)
 

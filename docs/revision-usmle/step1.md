@@ -1,6 +1,6 @@
 # Step 1 · Foundational Sciences & Organ Systems
 
-**Módulo:** stepone · **Estado:** Borrador · **Archivo:** `apps/usmle/data/step1.json` · **Casos:** 36 · **Preguntas:** 40
+**Módulo:** stepone · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/step1.json` · **Casos:** 36 · **Preguntas:** 40
 
 [← Volver al índice](LEEME.md)
 
@@ -144,7 +144,7 @@
 
 ## 6. usmle_stepone_c006 — Oxygen-hemoglobin dissociation curve shift
 
-**Disciplina:** med · **Sistema:** respiratory · **Step:** 1 · **Guía:** ATS/ERS Pulmonary Physiology Standards and Acid-Base Principles (POR PRECISAR: edición vigente) · **Etiquetas:** —
+**Disciplina:** med · **Sistema:** respiratory · **Step:** 1 · **Guía:** West's Respiratory Physiology: The Essentials (11th ed., 2021); Boron & Boulpaep Medical Physiology (3rd ed., 2017) · **Etiquetas:** —
 
 > A 24-year-old medical student travels rapidly from sea level to a mountain lodge at 3,800 meters (12,500 feet). Over the next 48 hours, she develops mild headache and tachypnea, and her erythrocytes increase production of 2,3-bisphosphoglycerate (2,3-BPG). Arterial blood gas shows mild respiratory alkalosis with partial compensation.
 
@@ -444,7 +444,7 @@
 
 ## 17. usmle_stepone_c017 — Chronic myeloid leukemia BCR-ABL and imatinib
 
-**Disciplina:** med · **Sistema:** blood_lymph · **Step:** 1 · **Guía:** NCCN Clinical Practice Guidelines in Oncology: Chronic Myeloid Leukemia (POR PRECISAR: versión vigente) · **Etiquetas:** —
+**Disciplina:** med · **Sistema:** blood_lymph · **Step:** 1 · **Guía:** NCCN Clinical Practice Guidelines in Oncology: Chronic Myeloid Leukemia (v2.2024); Robbins & Cotran Pathologic Basis of Disease (10th ed., 2021) · **Etiquetas:** —
 
 > A 56-year-old man is evaluated for fatigue, night sweats, and early satiety. Physical examination shows splenomegaly 6 cm below the left costal margin. Leukocyte count is 118,000/mm3 with prominent neutrophils, metamyelocytes, myelocytes, and basophils. Leukocyte alkaline phosphatase score is low, and bone marrow karyotype reveals a t(9;22) translocation.
 
@@ -678,7 +678,7 @@
 
 ## 26. usmle_stepone_c026 — Lambert-Eaton myasthenic syndrome pathophysiology
 
-**Disciplina:** med · **Sistema:** nervous · **Step:** 1 · **Guía:** AANEM Practice Guidance on Lambert-Eaton Myasthenic Syndrome (2020, POR PRECISAR: año exacto) · **Etiquetas:** —
+**Disciplina:** med · **Sistema:** nervous · **Step:** 1 · **Guía:** EFNS Guidelines on Treatment of Autoimmune Neuromuscular Transmission Disorders (Skeie et al., Eur J Neurol 2010;17:893–902); Titulaer et al., Lancet Neurol 2011;10:1098–1107 · **Etiquetas:** —
 
 > A 64-year-old man with a 45-pack-year smoking history reports progressive proximal leg weakness, dry mouth, and difficulty rising from chairs over 4 months. Deep tendon reflexes are absent at rest but transiently reappear after 15 seconds of maximal isometric quadriceps contraction. Repetitive nerve stimulation at 30 Hz produces a 180% incremental increase in compound muscle action potential amplitude.
 
@@ -702,7 +702,7 @@
 
 ## 27. usmle_stepone_c027 — Organophosphate poisoning and pralidoxime rescue
 
-**Disciplina:** med · **Sistema:** nervous · **Step:** 1 · **Guía:** ACMT/WHO Clinical Toxicology Guidance for Organophosphorus Pesticide Poisoning (2019, POR PRECISAR: año) · **Etiquetas:** emergency
+**Disciplina:** med · **Sistema:** nervous · **Step:** 1 · **Guía:** Goldfrank's Toxicologic Emergencies (11th ed., 2019, Organophosphorus Insecticides); Eddleston et al., Lancet 2008;371:597–607 · **Etiquetas:** emergency
 
 > A 34-year-old agricultural worker is brought to the emergency department with profuse diaphoresis, lacrimation, bronchorrhea, pinpoint pupils, bradycardia (44/min), and generalized skeletal muscle fasciculations after spraying insecticides without protective gear. Immediate atropine therapy improves his bronchorrhea and heart rate, but fasciculations and weakness persist.
 
@@ -798,7 +798,7 @@
 
 ## 31. usmle_stepone_c031 — Midshaft humeral fracture and radial nerve injury
 
-**Disciplina:** surg · **Sistema:** musculoskeletal · **Step:** 1 · **Guía:** AAOS Clinical Practice Guidelines on Humeral Shaft Fractures (POR PRECISAR: documento AAOS vigente) · **Etiquetas:** —
+**Disciplina:** surg · **Sistema:** musculoskeletal · **Step:** 1 · **Guía:** Rockwood and Green's Fractures in Adults (9th ed., 2019); Moore Clinically Oriented Anatomy (9th ed., 2023) · **Etiquetas:** —
 
 > A 29-year-old motorcyclist sustains a closed, displaced fracture of the middle third of the right humeral shaft after a fall. On examination, he is unable to extend his right wrist or metacarpophalangeal joints and has diminished sensation over the dorsal first web space. Elbow extension against resistance remains intact.
 
@@ -822,7 +822,7 @@
 
 ## 32. usmle_stepone_c032 — Pemphigus vulgaris vs bullous pemphigoid immunopathology
 
-**Disciplina:** med · **Sistema:** skin · **Step:** 1 · **Guía:** AAD Clinical Guidance on Autoimmune Blistering Diseases (2020, POR PRECISAR: año) · **Etiquetas:** —
+**Disciplina:** med · **Sistema:** skin · **Step:** 1 · **Guía:** European Academy of Dermatology and Venereology (EADV) Guidelines on Management of Pemphigus (Joly et al., JEADV 2020;34:1900–1913); Fitzpatrick's Dermatology (9th ed., 2019) · **Etiquetas:** —
 
 > A 52-year-old man presents with painful oral mucosal erosions and flaccid cutaneous blisters over his chest and back that rupture easily. Gentle lateral pressure on perilesional skin causes separation of the upper epidermis (positive Nikolsky sign). Skin biopsy shows intraepidermal suprabasal acantholysis with a single row of basal cells attached to the basement membrane.
 

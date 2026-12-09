@@ -1,6 +1,6 @@
 # MIR · Medicina (cardiología, neumología, digestivo, nefrología, endocrino, infecciosas, hematología, neurología, reumatología)
 
-**Módulo:** med · **Estado:** Borrador · **Archivo:** `apps/mir/data/med.json` · **Casos:** 12 · **Preguntas:** 13
+**Módulo:** med · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/mir/data/med.json` · **Casos:** 12 · **Preguntas:** 13
 
 [← Volver al índice](LEEME.md)
 

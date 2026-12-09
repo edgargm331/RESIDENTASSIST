@@ -3,8 +3,8 @@
   "modulo": "med",
   "titulo": "Step 2 CK · Medicine (incl. biostatistics and ethics)",
   "autor_responsable": "Dr. Edgar Leonardo Garduño Martínez",
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "casos": [
     {
       "id": "usmle_med_c001",
@@ -14,14 +14,22 @@
       "subtema": "Inferior STEMI with right ventricular involvement",
       "alto_rendimiento": true,
       "guia_ref": "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes",
-      "etiquetas": ["emergency"],
+      "etiquetas": [
+        "emergency"
+      ],
       "vineta": "A 61-year-old man with hypertension and type 2 diabetes comes to the emergency department 40 minutes after the onset of crushing substernal chest pain with diaphoresis. Blood pressure is 88/56 mm Hg, pulse 54/min, and oxygen saturation 96% on room air. Jugular venous pressure is elevated and the lungs are clear to auscultation. ECG shows 3-mm ST-segment elevation in leads II, III, and aVF; right-sided lead V4R shows 1-mm ST elevation. The hospital has a 24-hour catheterization laboratory.",
       "reactivos": [
         {
           "id": "usmle_med_c001_r1",
           "enfoque": "pharmacotherapy",
           "pregunta": "Which of the following medications should be avoided in this patient at this time?",
-          "opciones": ["Aspirin", "Nitroglycerin", "Unfractionated heparin", "High-intensity atorvastatin", "Intravenous normal saline"],
+          "opciones": [
+            "Aspirin",
+            "Nitroglycerin",
+            "Unfractionated heparin",
+            "High-intensity atorvastatin",
+            "Intravenous normal saline"
+          ],
           "correcta": 1,
           "explicacion": "Hypotension, elevated JVP and clear lungs with ST elevation in V4R indicate right ventricular infarction. The RV is preload-dependent, so venodilators such as nitroglycerin can cause profound hypotension and are avoided; nitrates are also contraindicated with SBP < 90 mm Hg.",
           "descarte_distractores": [
@@ -35,7 +43,13 @@
           "id": "usmle_med_c001_r2",
           "enfoque": "management",
           "pregunta": "Which of the following is the most appropriate reperfusion strategy?",
-          "opciones": ["Fibrinolysis in the emergency department followed by transfer", "Primary percutaneous coronary intervention", "Coronary artery bypass grafting within 24 hours", "Medical therapy and stress testing in 72 hours", "CT coronary angiography before deciding on reperfusion"],
+          "opciones": [
+            "Fibrinolysis in the emergency department followed by transfer",
+            "Primary percutaneous coronary intervention",
+            "Coronary artery bypass grafting within 24 hours",
+            "Medical therapy and stress testing in 72 hours",
+            "CT coronary angiography before deciding on reperfusion"
+          ],
           "correcta": 1,
           "explicacion": "In STEMI presenting within 12 hours of symptom onset at a PCI-capable hospital, primary PCI is the preferred reperfusion strategy, with a first-medical-contact-to-device goal of 90 minutes or less.",
           "descarte_distractores": [
@@ -61,7 +75,13 @@
           "id": "usmle_med_c002_r1",
           "enfoque": "pharmacotherapy",
           "pregunta": "Which of the following is the most appropriate long-term therapy to reduce her risk of stroke?",
-          "opciones": ["Aspirin alone", "Aspirin plus clopidogrel", "Apixaban", "No antithrombotic therapy", "Subcutaneous enoxaparin"],
+          "opciones": [
+            "Aspirin alone",
+            "Aspirin plus clopidogrel",
+            "Apixaban",
+            "No antithrombotic therapy",
+            "Subcutaneous enoxaparin"
+          ],
           "correcta": 2,
           "explicacion": "Her CHA2DS2-VASc score is 4 (age 65–74, female sex, hypertension, diabetes). Oral anticoagulation is recommended, and a direct oral anticoagulant such as apixaban is preferred over warfarin in non-valvular AF.",
           "descarte_distractores": [
@@ -81,14 +101,22 @@
       "subtema": "Pulmonary embolism rule-out criteria (PERC)",
       "alto_rendimiento": true,
       "guia_ref": "ACEP Clinical Policy: Suspected Acute Pulmonary Embolism (2018)",
-      "etiquetas": ["emergency"],
+      "etiquetas": [
+        "emergency"
+      ],
       "vineta": "A 29-year-old man comes to the emergency department with sharp left-sided chest pain that worsens with deep inspiration after a long run yesterday. He takes no medications and has no history of surgery, trauma, hemoptysis, or venous thromboembolism. Pulse is 82/min and oxygen saturation 98% on room air. There is no leg swelling. The clinician's gestalt pretest probability of pulmonary embolism is low.",
       "reactivos": [
         {
           "id": "usmle_med_c003_r1",
           "enfoque": "lab_imaging",
           "pregunta": "Which of the following is the most appropriate next step regarding pulmonary embolism?",
-          "opciones": ["D-dimer testing", "CT pulmonary angiography", "Ventilation-perfusion scan", "Bilateral lower-extremity duplex ultrasonography", "No further testing for pulmonary embolism"],
+          "opciones": [
+            "D-dimer testing",
+            "CT pulmonary angiography",
+            "Ventilation-perfusion scan",
+            "Bilateral lower-extremity duplex ultrasonography",
+            "No further testing for pulmonary embolism"
+          ],
           "correcta": 4,
           "explicacion": "With low pretest probability and all eight PERC criteria negative (age < 50, HR < 100, SpO2 ≥ 95%, no hemoptysis, no estrogen use, no prior VTE, no unilateral leg swelling, no recent surgery or trauma), PE can be excluded without further testing.",
           "descarte_distractores": [
@@ -108,14 +136,22 @@
       "subtema": "Diabetic ketoacidosis with hypokalemia",
       "alto_rendimiento": true,
       "guia_ref": "Hyperglycemic Crises in Adults With Diabetes: A Consensus Report (ADA/EASD/JBDS/AACE/DTS), Diabetes Care 2024",
-      "etiquetas": ["emergency"],
+      "etiquetas": [
+        "emergency"
+      ],
       "vineta": "A 24-year-old woman with type 1 diabetes comes to the emergency department with vomiting and abdominal pain for 1 day. She ran out of insulin 3 days ago. Pulse is 118/min and blood pressure 102/64 mm Hg. Glucose is 486 mg/dL, sodium 132 mEq/L, potassium 3.1 mEq/L, bicarbonate 9 mEq/L, arterial pH 7.12, and serum beta-hydroxybutyrate is markedly elevated. An intravenous isotonic saline infusion has been started.",
       "reactivos": [
         {
           "id": "usmle_med_c004_r1",
           "enfoque": "next_step",
           "pregunta": "Which of the following is the most appropriate next step in management?",
-          "opciones": ["Intravenous regular insulin bolus and infusion", "Intravenous potassium chloride before starting insulin", "Intravenous sodium bicarbonate", "Subcutaneous insulin glargine", "Switch the fluid to 0.45% saline"],
+          "opciones": [
+            "Intravenous regular insulin bolus and infusion",
+            "Intravenous potassium chloride before starting insulin",
+            "Intravenous sodium bicarbonate",
+            "Subcutaneous insulin glargine",
+            "Switch the fluid to 0.45% saline"
+          ],
           "correcta": 1,
           "explicacion": "Insulin drives potassium into cells. When the serum potassium is below 3.5 mEq/L, insulin is held and potassium is replaced first to avoid life-threatening hypokalemia and arrhythmia.",
           "descarte_distractores": [
@@ -134,14 +170,20 @@
       "sistema": "endocrine",
       "subtema": "Thyroid nodule with suppressed TSH",
       "alto_rendimiento": true,
-      "guia_ref": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer (POR PRECISAR: la guía ATA 2025 excluye nódulos; confirmar si ya salió la guía de nódulos)",
+      "guia_ref": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer (Haugen et al., Thyroid 2016;26(1):1–133; la guía ATA 2025 se limita a cáncer diferenciado y mantiene vigentes las recomendaciones de nódulos de 2015)",
       "vineta": "A 46-year-old woman is found to have a 2.5-cm nodule in the right thyroid lobe on routine examination. She reports mild heat intolerance and weight loss of 2 kg over 3 months. Pulse is 96/min. TSH is 0.05 microU/mL (suppressed) and free T4 is mildly elevated. Ultrasonography shows a solid isoechoic nodule without microcalcifications.",
       "reactivos": [
         {
           "id": "usmle_med_c005_r1",
           "enfoque": "lab_imaging",
           "pregunta": "Which of the following is the most appropriate next step in evaluation?",
-          "opciones": ["Fine-needle aspiration biopsy", "Radionuclide thyroid uptake and scan", "Total thyroidectomy", "Repeat ultrasonography in 12 months", "Serum calcitonin measurement"],
+          "opciones": [
+            "Fine-needle aspiration biopsy",
+            "Radionuclide thyroid uptake and scan",
+            "Total thyroidectomy",
+            "Repeat ultrasonography in 12 months",
+            "Serum calcitonin measurement"
+          ],
           "correcta": 1,
           "explicacion": "A low TSH in a patient with a thyroid nodule calls for a radionuclide scan. A hyperfunctioning ('hot') nodule is rarely malignant and does not need cytologic evaluation.",
           "descarte_distractores": [
@@ -161,14 +203,22 @@
       "subtema": "Upper GI bleeding: transfusion threshold",
       "alto_rendimiento": true,
       "guia_ref": "ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding (2021)",
-      "etiquetas": ["emergency"],
+      "etiquetas": [
+        "emergency"
+      ],
       "vineta": "A 57-year-old man who takes ibuprofen daily for knee osteoarthritis comes to the emergency department after two episodes of melena. He has no history of coronary disease. After 1 L of crystalloid, pulse is 98/min and blood pressure 118/72 mm Hg. Hemoglobin is 7.6 g/dL. An intravenous proton pump inhibitor has been started and endoscopy is planned.",
       "reactivos": [
         {
           "id": "usmle_med_c006_r1",
           "enfoque": "management",
           "pregunta": "At which hemoglobin level is red blood cell transfusion indicated in this patient?",
-          "opciones": ["Below 7 g/dL", "Below 8 g/dL", "Below 9 g/dL", "Below 10 g/dL", "Transfuse now regardless of level"],
+          "opciones": [
+            "Below 7 g/dL",
+            "Below 8 g/dL",
+            "Below 9 g/dL",
+            "Below 10 g/dL",
+            "Transfuse now regardless of level"
+          ],
           "correcta": 0,
           "explicacion": "In upper GI bleeding without cardiovascular disease, a restrictive threshold of 7 g/dL reduces rebleeding and mortality compared with a liberal strategy. A higher threshold (about 8 g/dL) is considered in patients with cardiovascular disease.",
           "descarte_distractores": [
@@ -194,7 +244,13 @@
           "id": "usmle_med_c007_r1",
           "enfoque": "pharmacotherapy",
           "pregunta": "Which of the following is the most appropriate initial treatment?",
-          "opciones": ["Lactulose", "Neomycin", "Lorazepam", "Protein-free diet", "Flumazenil"],
+          "opciones": [
+            "Lactulose",
+            "Neomycin",
+            "Lorazepam",
+            "Protein-free diet",
+            "Flumazenil"
+          ],
           "correcta": 0,
           "explicacion": "Overt hepatic encephalopathy precipitated by constipation is treated with lactulose, titrated to 2–3 soft bowel movements per day. Rifaximin is added for recurrence. Spontaneous bacterial peritonitis is excluded (fewer than 250 neutrophils/microL).",
           "descarte_distractores": [
@@ -214,14 +270,22 @@
       "subtema": "Hyperkalemia with ECG changes",
       "alto_rendimiento": true,
       "guia_ref": "UK Kidney Association Clinical Practice Guideline: Treatment of Acute Hyperkalaemia in Adults (2023)",
-      "etiquetas": ["emergency"],
+      "etiquetas": [
+        "emergency"
+      ],
       "vineta": "A 68-year-old man with stage 4 chronic kidney disease who recently started spironolactone is brought to the emergency department with generalized weakness. Pulse is 52/min and blood pressure 128/76 mm Hg. Serum potassium is 7.4 mEq/L. ECG shows peaked T waves and a QRS duration of 140 msec.",
       "reactivos": [
         {
           "id": "usmle_med_c008_r1",
           "enfoque": "next_step",
           "pregunta": "Which of the following is the most appropriate immediate step?",
-          "opciones": ["Intravenous calcium gluconate", "Intravenous insulin with dextrose", "Oral sodium polystyrene sulfonate", "Intravenous furosemide", "Emergency hemodialysis"],
+          "opciones": [
+            "Intravenous calcium gluconate",
+            "Intravenous insulin with dextrose",
+            "Oral sodium polystyrene sulfonate",
+            "Intravenous furosemide",
+            "Emergency hemodialysis"
+          ],
           "correcta": 0,
           "explicacion": "Hyperkalemia with ECG changes (QRS widening) requires immediate membrane stabilization with intravenous calcium. Calcium gluconate 10% 10 mL (1 g) IV over 2–3 min, repeated if ECG changes persist, works within minutes but does not lower potassium, so insulin-glucose and potassium removal follow. (No formal US guideline exists; UK guideline cited.)",
           "descarte_distractores": [
@@ -241,14 +305,22 @@
       "subtema": "Severe symptomatic hyponatremia",
       "alto_rendimiento": true,
       "guia_ref": "Diagnosis, Evaluation, and Treatment of Hyponatremia: Expert Panel Recommendations (Am J Med 2013)",
-      "etiquetas": ["emergency"],
+      "etiquetas": [
+        "emergency"
+      ],
       "vineta": "A 66-year-old woman with small cell lung cancer is brought to the emergency department after a generalized tonic-clonic seizure at home. She is now drowsy but protecting her airway. She is euvolemic on examination. Serum sodium is 114 mEq/L, serum osmolality 238 mOsm/kg, urine osmolality 520 mOsm/kg, and urine sodium 54 mEq/L.",
       "reactivos": [
         {
           "id": "usmle_med_c009_r1",
           "enfoque": "management",
           "pregunta": "Which of the following is the most appropriate initial treatment?",
-          "opciones": ["Fluid restriction to 800 mL/day", "Intravenous 0.9% saline infusion", "Bolus of 3% hypertonic saline", "Oral tolvaptan", "Oral salt tablets with furosemide"],
+          "opciones": [
+            "Fluid restriction to 800 mL/day",
+            "Intravenous 0.9% saline infusion",
+            "Bolus of 3% hypertonic saline",
+            "Oral tolvaptan",
+            "Oral salt tablets with furosemide"
+          ],
           "correcta": 2,
           "explicacion": "Hyponatremia with severe symptoms (seizure) is an emergency: a 100–150 mL bolus of 3% saline, repeated as needed, aims to raise sodium by 4–6 mEq/L promptly. Total correction should not exceed 8 mEq/L in 24 hours in high-risk patients, to avoid osmotic demyelination.",
           "descarte_distractores": [
@@ -268,20 +340,28 @@
       "subtema": "Septic shock: initial resuscitation",
       "alto_rendimiento": true,
       "guia_ref": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2026",
-      "etiquetas": ["emergency"],
+      "etiquetas": [
+        "emergency"
+      ],
       "vineta": "A 74-year-old woman is brought from a nursing facility with fever, confusion, and dysuria for 1 day. Temperature is 39.1°C, pulse 122/min, respirations 26/min, and blood pressure 82/48 mm Hg. Serum lactate is 4.6 mmol/L. Urinalysis shows pyuria and nitrites. Blood and urine cultures have been obtained.",
       "reactivos": [
         {
           "id": "usmle_med_c010_r1",
           "enfoque": "management",
           "pregunta": "In addition to broad-spectrum antibiotics within 1 hour, which of the following is the most appropriate initial intervention?",
-          "opciones": ["Intravenous hydrocortisone", "Norepinephrine infusion before any fluids", "Intravenous crystalloid 30 mL/kg within the first 3 hours", "Intravenous 5% albumin as the initial fluid", "Red blood cell transfusion"],
+          "opciones": [
+            "Intravenous hydrocortisone",
+            "Norepinephrine infusion before any fluids",
+            "Intravenous crystalloid 30 mL/kg within the first 3 hours",
+            "Intravenous 5% albumin as the initial fluid",
+            "Red blood cell transfusion"
+          ],
           "correcta": 2,
           "explicacion": "For sepsis-induced hypoperfusion (hypotension or lactate ≥ 4 mmol/L), at least 30 mL/kg of IV crystalloid is suggested within the first 3 hours, with norepinephrine if MAP remains below 65 mm Hg.",
           "descarte_distractores": [
             "Hydrocortisone is suggested only when there is an ongoing need for vasopressors.",
             "Norepinephrine is added when hypotension persists during or after fluid resuscitation; it may be started peripherally if needed, but fluids are not withheld.",
-            "Balanced crystalloids are first-line; adding albumin to crystalloids is not suggested (POR PRECISAR contra el texto completo de SSC 2026).",
+            "Balanced crystalloids are first-line; adding albumin to crystalloids is not suggested (Surviving Sepsis Campaign, Evans et al., Crit Care Med 2021;49:e1063–e1143: albúmina reservada solo tras grandes volúmenes de cristaloides).",
             "There is no indication for transfusion without severe anemia."
           ]
         }
@@ -301,7 +381,13 @@
           "id": "usmle_med_c011_r1",
           "enfoque": "pharmacotherapy",
           "pregunta": "Which of the following is the most appropriate outpatient treatment?",
-          "opciones": ["Levofloxacin", "Amoxicillin", "Ceftriaxone plus azithromycin", "Vancomycin plus piperacillin-tazobactam", "Oseltamivir"],
+          "opciones": [
+            "Levofloxacin",
+            "Amoxicillin",
+            "Ceftriaxone plus azithromycin",
+            "Vancomycin plus piperacillin-tazobactam",
+            "Oseltamivir"
+          ],
           "correcta": 1,
           "explicacion": "For outpatients with CAP and no comorbidities or risk factors for resistant pathogens, high-dose amoxicillin (1 g three times daily) is recommended; doxycycline is an alternative, and a macrolide only where pneumococcal macrolide resistance is below 25%.",
           "descarte_distractores": [
@@ -327,7 +413,13 @@
           "id": "usmle_med_c012_r1",
           "enfoque": "next_step",
           "pregunta": "Which of the following is the most appropriate next step?",
-          "opciones": ["Oral iron and repeat hemoglobin in 3 months", "Fecal immunochemical test", "Bidirectional endoscopy (upper endoscopy and colonoscopy)", "Hemoglobin electrophoresis", "Bone marrow biopsy"],
+          "opciones": [
+            "Oral iron and repeat hemoglobin in 3 months",
+            "Fecal immunochemical test",
+            "Bidirectional endoscopy (upper endoscopy and colonoscopy)",
+            "Hemoglobin electrophoresis",
+            "Bone marrow biopsy"
+          ],
           "correcta": 2,
           "explicacion": "Iron deficiency anemia in a man or a postmenopausal woman is gastrointestinal blood loss, including colorectal or gastric cancer, until proven otherwise. Bidirectional endoscopy is recommended, together with iron replacement.",
           "descarte_distractores": [
@@ -353,7 +445,13 @@
           "id": "usmle_med_c013_r1",
           "enfoque": "management",
           "pregunta": "In addition to sending a heparin-PF4 antibody test, which of the following is the most appropriate management?",
-          "opciones": ["Continue heparin and repeat the platelet count tomorrow", "Switch to enoxaparin", "Platelet transfusion", "Stop heparin and start argatroban", "Stop heparin and start warfarin"],
+          "opciones": [
+            "Continue heparin and repeat the platelet count tomorrow",
+            "Switch to enoxaparin",
+            "Platelet transfusion",
+            "Stop heparin and start argatroban",
+            "Stop heparin and start warfarin"
+          ],
           "correcta": 3,
           "explicacion": "A high 4Ts score requires stopping all heparin and starting a non-heparin anticoagulant (argatroban, bivalirudin, fondaparinux or a DOAC) without waiting for test results, because HIT is prothrombotic.",
           "descarte_distractores": [
@@ -373,14 +471,22 @@
       "subtema": "Acute ischemic stroke: blood pressure before thrombolysis",
       "alto_rendimiento": true,
       "guia_ref": "2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke",
-      "etiquetas": ["emergency"],
+      "etiquetas": [
+        "emergency"
+      ],
       "vineta": "A 67-year-old man is brought to the emergency department 90 minutes after the sudden onset of right arm and face weakness and difficulty speaking. Blood pressure is 204/112 mm Hg. Fingerstick glucose is 128 mg/dL. Noncontrast CT of the head shows no hemorrhage. He has no contraindications to thrombolysis other than his blood pressure.",
       "reactivos": [
         {
           "id": "usmle_med_c014_r1",
           "enfoque": "next_step",
           "pregunta": "Which of the following is the most appropriate next step?",
-          "opciones": ["Give intravenous alteplase immediately", "Lower blood pressure to below 185/110 mm Hg, then give thrombolysis", "Withhold thrombolysis because of the blood pressure", "Lower blood pressure to below 140/90 mm Hg before any treatment", "Start aspirin and admit for observation"],
+          "opciones": [
+            "Give intravenous alteplase immediately",
+            "Lower blood pressure to below 185/110 mm Hg, then give thrombolysis",
+            "Withhold thrombolysis because of the blood pressure",
+            "Lower blood pressure to below 140/90 mm Hg before any treatment",
+            "Start aspirin and admit for observation"
+          ],
           "correcta": 1,
           "explicacion": "Thrombolysis is reasonable once blood pressure is lowered to below 185/110 mm Hg (for example, with IV labetalol or nicardipine) and must then be kept below 180/105 mm Hg for 24 hours. IV thrombolysis: tenecteplase 0.25 mg/kg single bolus (max 25 mg) or alteplase 0.9 mg/kg (max 90 mg).",
           "descarte_distractores": [
@@ -406,7 +512,13 @@
           "id": "usmle_med_c015_r1",
           "enfoque": "management",
           "pregunta": "Which of the following is the most appropriate next step?",
-          "opciones": ["Wait for the biopsy result before treating", "Start low-dose prednisone 10 mg daily", "Start nonsteroidal anti-inflammatory drugs", "Start high-dose glucocorticoids now", "Start methotrexate as monotherapy"],
+          "opciones": [
+            "Wait for the biopsy result before treating",
+            "Start low-dose prednisone 10 mg daily",
+            "Start nonsteroidal anti-inflammatory drugs",
+            "Start high-dose glucocorticoids now",
+            "Start methotrexate as monotherapy"
+          ],
           "correcta": 3,
           "explicacion": "Suspected GCA with visual symptoms is treated immediately with high-dose glucocorticoids to prevent permanent vision loss; biopsy remains diagnostic for days to weeks after treatment begins. Tocilizumab is added as a glucocorticoid-sparing agent.",
           "descarte_distractores": [
@@ -426,14 +538,22 @@
       "subtema": "Colorectal cancer screening at 45",
       "alto_rendimiento": true,
       "guia_ref": "USPSTF Recommendation Statement: Screening for Colorectal Cancer (2021)",
-      "etiquetas": ["prevention"],
+      "etiquetas": [
+        "prevention"
+      ],
       "vineta": "A 45-year-old man comes for a routine health maintenance visit. He feels well. He has no family history of colorectal cancer or polyps, no inflammatory bowel disease, and no rectal bleeding. Physical examination is normal. He asks whether he needs any colon cancer testing.",
       "reactivos": [
         {
           "id": "usmle_med_c016_r1",
           "enfoque": "prevention",
           "pregunta": "Which of the following is the most appropriate recommendation?",
-          "opciones": ["Begin screening at age 50", "Screening is not indicated without symptoms", "Begin screening now, for example with colonoscopy every 10 years", "Annual colonoscopy", "Serum CEA every year"],
+          "opciones": [
+            "Begin screening at age 50",
+            "Screening is not indicated without symptoms",
+            "Begin screening now, for example with colonoscopy every 10 years",
+            "Annual colonoscopy",
+            "Serum CEA every year"
+          ],
           "correcta": 2,
           "explicacion": "The USPSTF recommends colorectal cancer screening for average-risk adults aged 45 to 75. Options include colonoscopy every 10 years or annual FIT, among others.",
           "descarte_distractores": [
@@ -453,14 +573,22 @@
       "subtema": "Predictive values and prevalence",
       "alto_rendimiento": true,
       "guia_ref": "CDC. Principles of Epidemiology in Public Health Practice, 3rd ed. (2012)",
-      "etiquetas": ["biostat"],
+      "etiquetas": [
+        "biostat"
+      ],
       "vineta": "A new rapid test for a disease is evaluated in 1,000 people. Of the 200 people who have the disease, 180 test positive. Of the 800 people who do not have the disease, 720 test negative. The investigators plan to use the test in a primary care population in which the disease is much less common.",
       "reactivos": [
         {
           "id": "usmle_med_c017_r1",
           "enfoque": "biostatistics",
           "pregunta": "What is the positive predictive value of the test in this study population?",
-          "opciones": ["20%", "69%", "75%", "90%", "97%"],
+          "opciones": [
+            "20%",
+            "69%",
+            "75%",
+            "90%",
+            "97%"
+          ],
           "correcta": 1,
           "explicacion": "True positives = 180 and false positives = 800 − 720 = 80. PPV = TP / (TP + FP) = 180 / 260 ≈ 69%. Sensitivity and specificity are both 90%.",
           "descarte_distractores": [
@@ -474,7 +602,13 @@
           "id": "usmle_med_c017_r2",
           "enfoque": "biostatistics",
           "pregunta": "When the test is used in the lower-prevalence primary care population, which change is expected?",
-          "opciones": ["Sensitivity decreases", "Specificity increases", "Positive predictive value decreases and negative predictive value increases", "Positive predictive value increases", "All values remain unchanged"],
+          "opciones": [
+            "Sensitivity decreases",
+            "Specificity increases",
+            "Positive predictive value decreases and negative predictive value increases",
+            "Positive predictive value increases",
+            "All values remain unchanged"
+          ],
           "correcta": 2,
           "explicacion": "Sensitivity and specificity are properties of the test and do not change with prevalence. As prevalence falls, false positives make up a larger share of positive results (PPV falls) and NPV rises.",
           "descarte_distractores": [
@@ -494,14 +628,22 @@
       "subtema": "Medical interpreters and informed consent",
       "alto_rendimiento": true,
       "guia_ref": "HHS Final Rule, Section 1557 of the Affordable Care Act: Nondiscrimination in Health Programs (2024)",
-      "etiquetas": ["ethics"],
+      "etiquetas": [
+        "ethics"
+      ],
       "vineta": "A 58-year-old woman who speaks only Spanish is admitted for elective cholecystectomy. Her 15-year-old son, who is bilingual, offers to translate so that the surgeon can obtain informed consent quickly before the operating room schedule starts. The hospital has telephone and video interpreter services available 24 hours a day.",
       "reactivos": [
         {
           "id": "usmle_med_c018_r1",
           "enfoque": "ethics_communication",
           "pregunta": "Which of the following is the most appropriate way to obtain informed consent?",
-          "opciones": ["Use the son as interpreter because he is bilingual", "Use a qualified medical interpreter", "Give her a consent form written in English to sign", "Ask a bilingual nurse from another unit to translate informally", "Postpone surgery until she learns enough English"],
+          "opciones": [
+            "Use the son as interpreter because he is bilingual",
+            "Use a qualified medical interpreter",
+            "Give her a consent form written in English to sign",
+            "Ask a bilingual nurse from another unit to translate informally",
+            "Postpone surgery until she learns enough English"
+          ],
           "correcta": 1,
           "explicacion": "Patients with limited English proficiency must be offered a qualified medical interpreter. Family members, and especially minors, should not interpret except in emergencies because of errors, omissions and confidentiality concerns.",
           "descarte_distractores": [

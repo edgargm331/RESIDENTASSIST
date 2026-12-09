@@ -1,12 +1,12 @@
 # MIR · Psiquiatría
 
-**Módulo:** psiq · **Estado:** Borrador · **Archivo:** `apps/mir/data/psiq.json` · **Casos:** 2 · **Preguntas:** 2
+**Módulo:** psiq · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/mir/data/psiq.json` · **Casos:** 2 · **Preguntas:** 2
 
 [← Volver al índice](LEEME.md)
 
 ## 1. mir_psiq_c001 — Síndrome neuroléptico maligno
 
-**Área:** psiq · **Asignatura:** psiquiatria · **Guía:** Ficha técnica de haloperidol (AEMPS/CIMA); NICE CKS: neuroleptic malignant syndrome — POR PRECISAR guía de referencia española · **Etiquetas:** urgencias
+**Área:** psiq · **Asignatura:** psiquiatria · **Guía:** Ficha técnica de haloperidol (AEMPS/CIMA); NICE CKS: neuroleptic malignant syndrome ; Guía de Práctica Clínica sobre la Esquizofrenia y el Trastorno Psicótico Incipiente (SNS / Ministerio de Sanidad) · **Etiquetas:** urgencias
 
 > Varón de 35 años con esquizofrenia al que se aumentó la dosis de haloperidol hace 4 días. Presenta fiebre de 40 °C, rigidez muscular generalizada «en tubo de plomo», sudoración, PA lábil y disminución del nivel de conciencia. CK 9500 U/L.
 

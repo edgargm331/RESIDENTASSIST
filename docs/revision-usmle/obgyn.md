@@ -1,6 +1,6 @@
 # Step 2 CK · Obstetrics and Gynecology
 
-**Módulo:** obgyn · **Estado:** Borrador · **Archivo:** `apps/usmle/data/obgyn.json` · **Casos:** 5 · **Preguntas:** 5
+**Módulo:** obgyn · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/obgyn.json` · **Casos:** 5 · **Preguntas:** 5
 
 [← Volver al índice](LEEME.md)
 

@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>MIR Assist <span class="spec-pill" id="ver-pill">v1.1</span></h1>
+        <h1>MIR Assist <span class="spec-pill" id="ver-pill">v1.2</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el MIR">—</button>
@@ -516,7 +516,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>MIR Assist <span id="about-ver">v1.1</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>MIR Assist <span id="about-ver">v1.2</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original basado en guías españolas y europeas (SEC/ESC, semFYC, SEMI, SEEN, SEGO, AEP, SEPAR, ERC, KDIGO y otras) y en fichas técnicas de la AEMPS (CIMA), citadas en cada pregunta. No sustituye el juicio clínico. No pertenece ni está avalado por el Ministerio de Sanidad. Las preguntas son originales «estilo MIR»: no son del examen real ni de academias. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -530,7 +530,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">MIR Assist v1.1 · Offline · Contenido en borrador</div>
+    <div class="app-foot">MIR Assist v1.2 · Offline · Contenido aprobado</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -662,7 +662,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const MIR_CFG = { id: "mir", version: "1.1", cacheName: "mir-v1.1", prefix: "ra_v1_mir_", tests: 71, nuevasPorDia: 15, segPorReactivo: 270 * 60 / 210 };
+    const MIR_CFG = { id: "mir", version: "1.2", cacheName: "mir-v1.2", prefix: "ra_v1_mir_", tests: 71, nuevasPorDia: 15, segPorReactivo: 270 * 60 / 210 };
     window.MIR_CFG = MIR_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.MIRSchema || null;
@@ -1178,7 +1178,7 @@
         const u = sims[sims.length - 1];
         h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>Último simulacro</h3><span class="badge ' + (valorMeta(u, p) >= p.objMin ? "ok" : "warn") + '">' + u.netas + ' netas</span></div><p class="cfg-help">' + esc(u.titulo) + " · " + u.fecha + " · " + plural(u.total, "pregunta", "preguntas") + " · " + u.score + " % de aciertos</p></div>";
       }
-      h += '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " preguntas y " + D.perlas.length + " perlas pendientes de aprobación del autor.</div>";
+      h += '<div class="alert info" style="margin-top:14px">Contenido <b>aprobado</b> (9 dic 2026): ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " preguntas y " + D.perlas.length + " perlas.</div>";
       $("hoy-body").innerHTML = h;
     }
 

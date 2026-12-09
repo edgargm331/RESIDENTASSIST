@@ -1,12 +1,12 @@
 # Step 2 CK · Psychiatry
 
-**Módulo:** psych · **Estado:** Borrador · **Archivo:** `apps/usmle/data/psych.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** psych · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/psych.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 
 ## 1. usmle_psych_c001 — Lithium toxicity from a drug interaction
 
-**Disciplina:** psych · **Sistema:** behavioral · **Step:** 2ck · **Guía:** Lithium carbonate FDA prescribing information, drug interactions section (POR PRECISAR: año de la etiqueta vigente) · **Etiquetas:** —
+**Disciplina:** psych · **Sistema:** behavioral · **Step:** 2ck · **Guía:** Lithium carbonate FDA prescribing information, drug interactions section (DailyMed / FDA label); APA Practice Guideline for the Treatment of Patients With Bipolar Disorder · **Etiquetas:** —
 
 > A 45-year-old man with bipolar I disorder that has been stable on lithium for 4 years is brought to the clinic by his wife because of a coarse tremor, diarrhea, unsteady gait and confusion for 3 days. Two weeks ago his primary care physician started a new medication for hypertension. His serum lithium level is 2.1 mEq/L (previously 0.8 mEq/L).
 

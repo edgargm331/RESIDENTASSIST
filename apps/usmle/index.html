@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.4</span></h1>
+        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.5</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para tu examen">—</button>
@@ -514,7 +514,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.4</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.5</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original basado en guías vigentes de EE. UU. (ACC/AHA, ADA, USPSTF, CDC/ACIP, ACOG, AAP, IDSA y otras), citadas en cada pregunta, con nombres de medicamentos USAN. No sustituye el juicio clínico. No está afiliado ni avalado por la FSMB ni el NBME (USMLE® es marca registrada de ambos). Las preguntas son originales: no provienen del examen real ni de bancos comerciales. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -528,7 +528,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">USMLE Assist v1.4 · Offline · Contenido en borrador</div>
+    <div class="app-foot">USMLE Assist v1.5 · Offline · Contenido aprobado</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -660,7 +660,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const USMLE_CFG = { id: "usmle", version: "1.4", cacheName: "usmle-v1.4", prefix: "ra_v1_usmle_", tests: 73, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
+    const USMLE_CFG = { id: "usmle", version: "1.5", cacheName: "usmle-v1.5", prefix: "ra_v1_usmle_", tests: 73, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
     window.USMLE_CFG = USMLE_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.USMLESchema || null;
@@ -1224,7 +1224,7 @@
       }
       const c1 = D.casos.filter((c) => c.step === "1"), q1 = c1.reduce((a, c) => a + c.reactivos.length, 0);
       const c2 = D.casos.filter((c) => c.step === "2ck"), q2 = c2.reduce((a, c) => a + c.reactivos.length, 0);
-      h += '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: Step 1 (' + c1.length + ' casos / ' + q1 + ' preguntas) · Step 2 CK (' + c2.length + ' casos / ' + q2 + ' preguntas) · ' + D.perlas.length + ' perlas pendientes de aprobación del autor.</div>';
+      h += '<div class="alert info" style="margin-top:14px">Contenido <b>aprobado</b> (9 dic 2026): Step 1 (' + c1.length + ' casos / ' + q1 + ' preguntas) · Step 2 CK (' + c2.length + ' casos / ' + q2 + ' preguntas) · ' + D.perlas.length + ' perlas.</div>';
       $("hoy-body").innerHTML = h;
     }
 

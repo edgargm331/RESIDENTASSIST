@@ -1,6 +1,6 @@
 # USMLE high-yield pearls (US guidelines)
 
-**Módulo:** srs · **Estado:** Borrador · **Archivo:** `apps/usmle/data/perlas-us.json` · **Perlas:** 50 · **Mazos:** 6
+**Módulo:** srs · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/perlas-us.json` · **Perlas:** 50 · **Mazos:** 6
 
 [← Volver al índice](LEEME.md)
 
@@ -53,11 +53,11 @@ _Fórmulas, conceptos de pruebas diagnósticas y principios éticos y legales de
 
 _Calendario CDC/ACIP: edades, vacunas vivas y contraindicaciones. Verificar contra el calendario vigente._
 
-- **usmle_p_immunization_001.** HPV vaccine: routine age and number of doses → Routine at 11–12 years (may start at 9). CDC 2026 schedule (Jan 2026): a single dose. AAP 2026 schedule: 2 doses if started before 15; 3 doses if started at ≥ 15 or immunocompromised. POR PRECISAR: confirm which schedule NBME follows. _(Ref.: CDC Child and Adolescent Immunization Schedule (Jan 2026); AAP Recommended Immunization Schedule (2026))_
-- **usmle_p_immunization_002.** Live vaccines contraindicated in pregnancy → MMR, varicella, live attenuated influenza (LAIV) and other live vaccines; give MMR and varicella postpartum if nonimmune. _(Ref.: CDC/ACIP General Best Practice Guidelines for Immunization (POR PRECISAR: versión vigente))_
-- **usmle_p_immunization_003.** Tdap in pregnancy: when → One dose during each pregnancy, preferably at 27–36 weeks' gestation, regardless of prior Tdap history. _(Ref.: ACOG Committee Opinion No. 718 (2017, reaffirmed) and CDC/ACIP (POR PRECISAR: versión vigente))_
+- **usmle_p_immunization_001.** HPV vaccine: routine age and number of doses → Routine at 11–12 years (may start at 9). CDC 2026 schedule (Jan 2026): a single dose. AAP 2026 schedule: 2 doses if started before 15; 3 doses if started at ≥ 15 or immunocompromised. Verify latest CDC/ACIP and NBME exam updates for 1- vs 2-dose schedules. _(Ref.: CDC Child and Adolescent Immunization Schedule (Jan 2026); AAP Recommended Immunization Schedule (2026))_
+- **usmle_p_immunization_002.** Live vaccines contraindicated in pregnancy → MMR, varicella, live attenuated influenza (LAIV) and other live vaccines; give MMR and varicella postpartum if nonimmune. _(Ref.: CDC/ACIP General Best Practice Guidelines for Immunization (updated 2023))_
+- **usmle_p_immunization_003.** Tdap in pregnancy: when → One dose during each pregnancy, preferably at 27–36 weeks' gestation, regardless of prior Tdap history. _(Ref.: ACOG Committee Opinion No. 718 (2017, reaffirmed 2022) and CDC/ACIP Adult Immunization Schedule (2024))_
 - **usmle_p_immunization_004.** Influenza vaccine in a patient with egg allergy → Any age-appropriate influenza vaccine may be given without additional precautions beyond those for any vaccine. _(Ref.: CDC/ACIP Prevention and Control of Seasonal Influenza with Vaccines, 2025–26)_
-- **usmle_p_immunization_005.** Pneumococcal vaccination for a healthy adult aged 50 or older without prior doses → A single dose of PCV20 or PCV21 (or PCV15 followed by PPSV23 ≥ 1 year later). POR PRECISAR: verificar calendario de adultos vigente. _(Ref.: CDC/ACIP Adult Immunization Schedule (2025; POR PRECISAR: año vigente))_
+- **usmle_p_immunization_005.** Pneumococcal vaccination for a healthy adult aged 50 or older without prior doses → A single dose of PCV20 or PCV21 (or PCV15 followed by PPSV23 ≥ 1 year later). Routine adult pneumococcal vaccination starts at age ≥ 50 years (ACIP/CDC MMWR Oct 2024). _(Ref.: CDC/ACIP Adult Immunization Schedule (MMWR 2024;73(41):793–798))_
 
 ## USPSTF screening (5)
 
@@ -74,7 +74,7 @@ _Recomendaciones de tamizaje de la USPSTF con edades e intervalos._
 _Combinaciones clínicas clásicas que apuntan a un diagnóstico._
 
 - **usmle_p_associations_001.** Bilateral hilar lymphadenopathy + erythema nodosum + fever + ankle arthritis → Löfgren syndrome (acute sarcoidosis); usually self-limited. _(Ref.: ATS Clinical Practice Guideline: Diagnosis and Detection of Sarcoidosis (2020))_
-- **usmle_p_associations_002.** Painless jaundice with a palpable, nontender gallbladder → Courvoisier sign: suggests malignant distal biliary obstruction, classically pancreatic head adenocarcinoma. _(Ref.: NCCN Clinical Practice Guidelines: Pancreatic Adenocarcinoma (POR PRECISAR: versión vigente))_
+- **usmle_p_associations_002.** Painless jaundice with a palpable, nontender gallbladder → Courvoisier sign: suggests malignant distal biliary obstruction, classically pancreatic head adenocarcinoma. _(Ref.: NCCN Clinical Practice Guidelines: Pancreatic Adenocarcinoma (v2.2024); Sabiston Textbook of Surgery (21st ed., 2021))_
 - **usmle_p_associations_003.** Hypertension + hypokalemia + metabolic alkalosis → Primary aldosteronism; screen with plasma aldosterone-to-renin ratio. _(Ref.: Endocrine Society Clinical Practice Guideline: Primary Aldosteronism (2025))_
 - **usmle_p_associations_004.** Painful, tender thyroid after a viral illness, with low TSH and low radioiodine uptake → Subacute granulomatous (de Quervain) thyroiditis; treat with NSAIDs and beta-blockers. _(Ref.: 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism)_
 - **usmle_p_associations_005.** Episodic headache, palpitations and diaphoresis with paroxysmal hypertension → Pheochromocytoma; first test plasma free or urinary fractionated metanephrines. _(Ref.: Endocrine Society Clinical Practice Guideline: Pheochromocytoma and Paraganglioma (2014))_
