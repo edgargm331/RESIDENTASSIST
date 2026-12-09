@@ -31,6 +31,7 @@ const leer = (f) => {
 const ixPath = path.join(dataDir, "manifest-index.json");
 const ix = leer(ixPath);
 const bancos = [];
+const perlasFiles = [];
 let nCasos = 0, nReactivos = 0, nPerlas = 0, nEn = 0;
 if (ix) {
   S.validarIndice(ix).forEach((e) => errors.push(`manifest-index.json: ${e}`));
@@ -45,13 +46,17 @@ if (ix) {
     if (b.tipo === "casos") {
       bancos.push(j);
       for (const c of j.casos_seriados || []) { nCasos++; nReactivos += (c.reactivos || []).length; if (c.idioma === "en") nEn += (c.reactivos || []).length; }
-    } else nPerlas += (j.perlas || []).length;
+    } else {
+      perlasFiles.push(j);
+      nPerlas += (j.perlas || []).length;
+    }
   }
   // Archivos JSON en la carpeta que no están en el índice
   const enIndice = new Set((ix.bancos || []).map((b) => b.archivo));
   for (const f of fs.readdirSync(dataDir)) if (f.endsWith(".json") && f !== "manifest-index.json" && !enIndice.has(f)) warnings.push(`${f}: no está en manifest-index.json (la app no lo carga)`);
 }
 S.validarConjunto(bancos).forEach((e) => errors.push(e));
+if (typeof S.validarConjuntoPerlas === "function") S.validarConjuntoPerlas(perlasFiles).forEach((e) => errors.push(e));
 const sg = S.sesgoCorrectas(bancos);
 if (sg.sesgo) warnings.push(`Sesgo de respuesta correcta A/B/C/D = ${sg.conteo.join("/")}`);
 

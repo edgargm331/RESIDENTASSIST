@@ -18,7 +18,7 @@
   var DIFICULTAD_NOMBRE = { facil: "Fácil", media: "Media", dificil: "Difícil" };
   var ETIQUETAS = ["urgencias", "gpc_nom", "salud_publica"];
   var MAZOS = ["noms", "vacunacion", "candados", "umbrales", "triadas", "ingles"];
-  var ENLACE_RE = /^\/apps\/(mi|gyo|pedi|cx|tyo|urg|mg|anest|psiq|geri|uci)\/$/;
+  var ENLACE_RE = /^\/apps\/(mi|gyo|pedi|cx|tyo|urg|mg|anest|psiq|geri|uci|orl|oftalmo|radio|derma)\/$/;
   var CASO_ID_RE = /^enarm_[a-z]+_c\d{3}$/;
   var PERLA_ID_RE = /^enarm_p_[a-z]+_\d{3}$/;
   var PII = [
@@ -145,6 +145,19 @@
     return errs;
   }
 
+  function validarConjuntoPerlas(perlasFiles) {
+    var errs = [], ids = {};
+    (perlasFiles || []).forEach(function (p) {
+      ((p && p.perlas) || []).forEach(function (x) {
+        if (x && x.id) {
+          if (ids[x.id]) errs.push(x.id + ": id de perla repetido entre bancos (" + ids[x.id] + " y " + (p.modulo || "perlas") + ")");
+          ids[x.id] = p.modulo || "perlas";
+        }
+      });
+    });
+    return errs;
+  }
+
   /* Distribución de la respuesta correcta (aviso de sesgo si una letra pasa de 45 %). */
   function sesgoCorrectas(bancos) {
     var n = [0, 0, 0, 0], t = 0;
@@ -171,6 +184,6 @@
     ENFOQUES: ENFOQUES, DIFICULTADES: DIFICULTADES, DIFICULTAD_NOMBRE: DIFICULTAD_NOMBRE,
     ETIQUETAS: ETIQUETAS, MAZOS: MAZOS, ENLACE_RE: ENLACE_RE,
     validarBanco: validarBanco, validarPerlas: validarPerlas, validarIndice: validarIndice,
-    validarConjunto: validarConjunto, sesgoCorrectas: sesgoCorrectas, distribucionDificultad: distribucionDificultad, piiEn: piiEn
+    validarConjunto: validarConjunto, validarConjuntoPerlas: validarConjuntoPerlas, sesgoCorrectas: sesgoCorrectas, distribucionDificultad: distribucionDificultad, piiEn: piiEn
   };
 });

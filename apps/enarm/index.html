@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.11</span></h1>
+        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.12</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el ENARM">—</button>
@@ -415,7 +415,11 @@
         <div class="ra-seg2" role="tablist" aria-label="Qué practicar"><button type="button" role="tab" aria-selected="true" class="on" data-pseg="casos">Casos</button><button type="button" role="tab" aria-selected="false" data-pseg="perlas">Perlas</button></div>
         <h2 class="page-title">Casos seriados</h2>
         <p class="page-sub">Una viñeta, varias preguntas encadenadas: diagnóstico → estudio → tratamiento → complicación. Retroalimentación inmediata.</p>
-        <div class="mini-label">Troncal</div>
+        <div class="mini-label">Buscar</div>
+        <input type="search" id="f-q" placeholder="Buscar por subtema, patología o GPC/NOM…" aria-label="Buscar casos" />
+        <div class="mini-label" style="margin-top:10px">Banco / Volumen</div>
+        <div class="chips" id="f-vol"></div>
+        <div class="mini-label" style="margin-top:6px">Troncal</div>
         <div class="chips" id="f-troncal"></div>
         <div class="mini-label" style="margin-top:6px">Dificultad</div>
         <div class="chips" id="f-dif"></div>
@@ -505,9 +509,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (72 pruebas)</h4>
+              <h4>Autodiagnóstico (74 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la calificación y la curva de fatiga, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (72)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -515,7 +519,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.11</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.12</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original alineado a Guías de Práctica Clínica (CENETEC) y Normas Oficiales Mexicanas vigentes, citadas en cada caso. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -529,7 +533,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.11 · Offline · Contenido en borrador</div>
+    <div class="app-foot">ENARM Assist v1.12 · Offline · Contenido en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -661,7 +665,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.11", cacheName: "enarm-v1.11", prefix: "ra_v1_enarm_", tests: 72, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.12", cacheName: "enarm-v1.12", prefix: "ra_v1_enarm_", tests: 74, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -692,7 +696,7 @@
     const DIF_NOM = { facil: "Fácil", media: "Media", dificil: "Difícil" };
     const DIF_CLS = { facil: "ok", media: "warn", dificil: "danger" };
     function difBadge(d) { return d && DIF_NOM[d] ? '<span class="badge ' + DIF_CLS[d] + '">' + DIF_NOM[d] + "</span>" : ""; }
-    const ASSIST_NOM = { mi: "MI Assist", gyo: "GyO Assist", pedi: "Pedi Assist", cx: "Cx Assist", tyo: "TyO Assist", urg: "Urg Assist", mg: "MG Assist", anest: "Anest Assist", psiq: "Psiq Assist", geri: "Geri Assist", uci: "UCI Assist" };
+    const ASSIST_NOM = { mi: "MI Assist", gyo: "GyO Assist", pedi: "Pedi Assist", cx: "Cx Assist", tyo: "TyO Assist", urg: "Urg Assist", mg: "MG Assist", anest: "Anest Assist", psiq: "Psiq Assist", geri: "Geri Assist", uci: "UCI Assist", orl: "ORL Assist", oftalmo: "Oftalmo Assist", radio: "Radio Assist", derma: "Derma Assist" };
     const ESPECIALIDADES = [["mi", "Medicina Interna"], ["cx", "Cirugía General"], ["gyo", "Ginecología y Obstetricia"], ["pedi", "Pediatría"], ["tyo", "Traumatología y Ortopedia"], ["urg", "Urgencias Médico-Quirúrgicas"], ["anest", "Anestesiología"], ["psiq", "Psiquiatría"], ["geri", "Geriatría"], ["oftalmo", "Oftalmología"], ["orl", "Otorrinolaringología"], ["derma", "Dermatología"], ["radio", "Imagenología Diagnóstica y Terapéutica"], ["mf", "Medicina Familiar"]];
 
     /* ================= Repaso espaciado (SM-2 adaptado, igual que Resident Study) ================= */
@@ -708,14 +712,24 @@
     function intervaloTxt(st, q, dia) { const n = sm2(st, q, dia).int; return n === 0 ? "hoy" : n === 1 ? "1 d" : n < 31 ? n + " d" : Math.round(n / 30) + " m"; }
 
     /* ================= Datos ================= */
-    const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fT: "todas", fD: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
-    function indexar(bancos, perlasFile) {
-      const D = { bancos: bancos, casos: [], caso: {}, rx: {}, perlas: [], mazos: [], errores: [] };
-      bancos.forEach((b) => (b.casos_seriados || []).forEach((c) => {
-        D.casos.push(c); D.caso[c.id] = c;
-        c.reactivos.forEach((r, i) => { D.rx[r.id] = { c: c, r: r, n: i }; });
-      }));
-      if (perlasFile) { D.perlas = perlasFile.perlas.slice(); D.mazos = perlasFile.mazos.slice(); }
+    const VOL_MOD = { voluno: "vol1", voldos: "vol2", voltres: "vol3", volcuatro: "vol4", volcinco: "vol5" };
+    const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fV: "todos", fQ: "", cLim: 60, fT: "todas", fD: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
+    function indexar(bancos, perlasInput) {
+      const D = { bancos: bancos, casos: [], caso: {}, rx: {}, volDe: {}, perlas: [], mazos: [], errores: [] };
+      bancos.forEach((b) => {
+        const vol = VOL_MOD[b.modulo] || "base";
+        (b.casos_seriados || []).forEach((c) => {
+          D.casos.push(c); D.caso[c.id] = c; D.volDe[c.id] = vol;
+          c.reactivos.forEach((r, i) => { D.rx[r.id] = { c: c, r: r, n: i }; });
+        });
+      });
+      const pArr = Array.isArray(perlasInput) ? perlasInput : (perlasInput ? [perlasInput] : []);
+      const mVistos = {};
+      pArr.forEach((pf) => {
+        if (!pf) return;
+        (pf.mazos || []).forEach((m) => { if (!mVistos[m.id]) { mVistos[m.id] = 1; D.mazos.push(m); } });
+        (pf.perlas || []).forEach((p) => { D.perlas.push(p); });
+      });
       return D;
     }
     async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url + " · " + r.status); return r.json(); }
@@ -723,17 +737,22 @@
       if (!SCH) throw new Error("No cargó el esquema (enarm-schema-1.1.js).");
       const ix = await getJSON("./data/manifest-index.json");
       const eIx = SCH.validarIndice(ix); if (eIx.length) throw new Error("Índice inválido: " + eIx[0]);
-      const bancos = [], errores = []; let perlas = null;
-      for (const b of ix.bancos) {
-        try {
-          const j = await getJSON("./data/" + b.archivo);
-          const e = b.tipo === "perlas" ? SCH.validarPerlas(j) : SCH.validarBanco(j);
-          if (e.length) { errores.push(b.archivo + ": " + e[0] + (e.length > 1 ? " (+" + (e.length - 1) + ")" : "")); continue; }
-          if (b.tipo === "perlas") perlas = j; else bancos.push(j);
-        } catch (err) { errores.push(b.archivo + ": " + err.message); }
+      const bancos = [], perlasFiles = [], errores = [];
+      const cargados = await Promise.all(ix.bancos.map(async (b) => {
+        try { return { b, j: await getJSON("./data/" + b.archivo) }; }
+        catch (err) { return { b, err }; }
+      }));
+      for (const item of cargados) {
+        const b = item.b;
+        if (item.err) { errores.push(b.archivo + ": " + item.err.message); continue; }
+        const j = item.j;
+        const e = b.tipo === "perlas" ? SCH.validarPerlas(j) : SCH.validarBanco(j);
+        if (e.length) { errores.push(b.archivo + ": " + e[0] + (e.length > 1 ? " (+" + (e.length - 1) + ")" : "")); continue; }
+        if (b.tipo === "perlas") perlasFiles.push(j); else bancos.push(j);
       }
       SCH.validarConjunto(bancos).forEach((e) => errores.push(e));
-      const D = indexar(bancos, perlas); D.errores = errores;
+      if (SCH.validarConjuntoPerlas) SCH.validarConjuntoPerlas(perlasFiles).forEach((e) => errores.push(e));
+      const D = indexar(bancos, perlasFiles); D.errores = errores;
       return D;
     }
 
@@ -791,9 +810,12 @@
     }
 
     /* ================= Filtros y armado ================= */
+    function normTxt(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
     function esGpcNom(c) { return (c.nom_ref || "").trim() !== "" || (c.etiquetas || []).indexOf("gpc_nom") >= 0; }
     function filtrarCasos(D, f, R) {
+      const q = f.q ? normTxt(f.q.trim()) : "";
       return D.casos.filter((c) => {
+        if (f.vol && f.vol !== "todos" && (!D.volDe || D.volDe[c.id] !== f.vol)) return false;
         if (f.troncal && f.troncal !== "todas" && c.troncal !== f.troncal) return false;
         if (f.gpc && !esGpcNom(c)) return false;
         if (f.ingles && c.idioma !== "en") return false;
@@ -802,6 +824,7 @@
         if (f.dificultad && f.dificultad !== "todas" && !c.reactivos.some((r) => r.dificultad === f.dificultad)) return false;
         if (f.errores && !c.reactivos.some((r) => R[r.id] && R[r.id].uok === false)) return false;
         if (f.noResueltos && !c.reactivos.some((r) => !R[r.id])) return false;
+        if (q && normTxt((c.subtema || "") + " " + (c.gpc_ref || "") + " " + (c.nom_ref || "") + " " + (c.vineta || "")).indexOf(q) < 0) return false;
         return true;
       });
     }
@@ -1388,21 +1411,26 @@
 
     /* ================= Pestaña Casos ================= */
     const ETQ = [["gpc", "Solo GPC/NOM"], ["ingles", "Solo Inglés Médico"], ["alto", "Alto rendimiento"], ["errores", "Solo mis errores"], ["noResueltos", "No resueltos"]];
+    const VOL_CHIPS = [["todos", "Todos"], ["base", "Base (94)"], ["vol1", "Vol. 1"], ["vol2", "Vol. 2"], ["vol3", "Vol. 3"], ["vol4", "Vol. 4"], ["vol5", "Vol. 5"]];
     function renderCasos() {
       const D = S.D; if (!D) return;
       const R = resp();
+      if ($("f-q") && $("f-q").value !== S.fQ) $("f-q").value = S.fQ;
+      $("f-vol").innerHTML = VOL_CHIPS.map(([k, l]) => '<button type="button" class="chip' + (S.fV === k ? " on" : "") + '" data-fv="' + k + '">' + l + "</button>").join("");
       $("f-troncal").innerHTML = [["todas", "Todas"], ["mi", "MI"], ["pedi", "Pedi"], ["gyo", "GyO"], ["cx", "Cx"]].map(([k, l]) => '<button type="button" class="chip' + (S.fT === k ? " on" : "") + '" data-ft="' + k + '">' + l + "</button>").join("");
       $("f-dif").innerHTML = [["todas", "Todas"], ["facil", "Fácil"], ["media", "Media"], ["dificil", "Difícil"]].map(([k, l]) => '<button type="button" class="chip' + (S.fD === k ? " on" : "") + '" data-fd="' + k + '">' + l + "</button>").join("");
       $("f-etq").innerHTML = ETQ.map(([k, l]) => '<button type="button" class="chip' + (S.fE[k] ? " on" : "") + '" data-fe="' + k + '" aria-pressed="' + !!S.fE[k] + '">' + l + "</button>").join("");
-      const casos = filtrarCasos(D, Object.assign({ troncal: S.fT, dificultad: S.fD }, S.fE), R);
+      const casos = filtrarCasos(D, Object.assign({ vol: S.fV, q: S.fQ, troncal: S.fT, dificultad: S.fD }, S.fE), R);
       const nR = casos.reduce((a, c) => a + c.reactivos.filter((r) => S.fD === "todas" || r.dificultad === S.fD).length, 0);
       let h = '<div class="btn-stack" style="margin-top:4px"><button type="button" class="btn btn-primary" data-practicar="1"' + (casos.length ? "" : " disabled") + ">Practicar " + plural(casos.length, "caso", "casos") + " · " + plural(nR, "reactivo", "reactivos") + "</button></div>";
       if (!casos.length) h += '<div class="alert">Ningún caso coincide con estos filtros.</div>';
-      h += '<div style="margin-top:12px">' + casos.map((c) => {
+      const mostrados = casos.slice(0, S.cLim);
+      h += '<div style="margin-top:12px">' + mostrados.map((c) => {
         const hechos = c.reactivos.filter((r) => R[r.id]).length, malos = c.reactivos.filter((r) => R[r.id] && R[r.id].uok === false).length;
         const dot = !hechos ? "" : malos ? (malos === hechos ? " mal" : " parcial") : hechos === c.reactivos.length ? " ok" : " parcial";
         return '<button type="button" class="topic" data-caso="' + esc(c.id) + '"><span class="dot' + dot + '"></span><span class="topic-main"><span class="topic-title">' + esc(c.subtema) + '</span><span class="topic-sub">' + esc(BCORTO[bucketDe(c)]) + " · " + plural(c.reactivos.length, "pregunta", "preguntas") + (hechos ? " · " + hechos + " resueltas" : "") + (esGpcNom(c) ? " · GPC/NOM" : "") + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
       }).join("") + "</div>";
+      if (casos.length > mostrados.length) h += '<button type="button" class="btn btn-secondary btn-block" data-mas-casos="1" style="margin-top:10px">Mostrar más casos (' + (casos.length - mostrados.length) + " restantes)</button>";
       $("casos-body").innerHTML = h;
     }
 
@@ -1585,10 +1613,12 @@
         if ((el = t("[data-revisar]"))) { S.review = "incorrectas"; mostrarResultado(); return; }
         if ((el = t("[data-volver-sim]"))) { go("sim"); return; }
         if ((el = t("[data-review]"))) { S.review = el.dataset.review; document.querySelectorAll("[data-review]").forEach((b) => b.classList.toggle("on", b.dataset.review === S.review)); drawReview(lsGet(KE("sim_ultimo"), null)); return; }
-        if ((el = t("[data-ft]"))) { S.fT = el.dataset.ft; renderCasos(); return; }
-        if ((el = t("[data-fd]"))) { S.fD = el.dataset.fd; renderCasos(); return; }
-        if ((el = t("[data-fe]"))) { const k = el.dataset.fe; S.fE[k] = !S.fE[k]; renderCasos(); return; }
-        if ((el = t("[data-practicar]"))) { const cs = filtrarCasos(S.D, Object.assign({ troncal: S.fT, dificultad: S.fD }, S.fE), resp()); const its = itemsDeCasos(cs).filter((it) => S.fD === "todas" || (S.D.rx[it.rid] && S.D.rx[it.rid].r.dificultad === S.fD)); startEstudio(its, S.fD === "todas" ? "Casos filtrados" : "Casos (" + DIF_NOM[S.fD] + ")", "casos"); return; }
+        if ((el = t("[data-fv]"))) { S.fV = el.dataset.fv; S.cLim = 60; renderCasos(); return; }
+        if ((el = t("[data-mas-casos]"))) { S.cLim += 60; renderCasos(); return; }
+        if ((el = t("[data-ft]"))) { S.fT = el.dataset.ft; S.cLim = 60; renderCasos(); return; }
+        if ((el = t("[data-fd]"))) { S.fD = el.dataset.fd; S.cLim = 60; renderCasos(); return; }
+        if ((el = t("[data-fe]"))) { const k = el.dataset.fe; S.fE[k] = !S.fE[k]; S.cLim = 60; renderCasos(); return; }
+        if ((el = t("[data-practicar]"))) { const cs = filtrarCasos(S.D, Object.assign({ vol: S.fV, q: S.fQ, troncal: S.fT, dificultad: S.fD }, S.fE), resp()); const its = itemsDeCasos(cs).filter((it) => S.fD === "todas" || (S.D.rx[it.rid] && S.D.rx[it.rid].r.dificultad === S.fD)); startEstudio(its, S.fD === "todas" ? "Casos filtrados" : "Casos (" + DIF_NOM[S.fD] + ")", "casos"); return; }
         if ((el = t(".topic[data-caso]"))) { const c = S.D.caso[el.dataset.caso]; if (c) startEstudio(itemsDeCasos([c]), c.subtema, "casos"); return; }
         if ((el = t("[data-eop]"))) { estudioResponder(Number(el.dataset.eop)); return; }
         if ((el = t("[data-esig]"))) { if (S.run) { S.run.i++; S.run.sel = null; drawEstudio(); window.scrollTo(0, 0); } return; }
@@ -1619,6 +1649,7 @@
         }
         if ((el = t("[data-tema]"))) { setTheme(el.dataset.tema === "dark"); return; }
       });
+      $("f-q").addEventListener("input", (e) => { S.fQ = e.target.value; S.cLim = 60; renderCasos(); });
       $("btn-perfil").addEventListener("click", guardarPerfil);
       $("btn-bk-export").addEventListener("click", exportar);
       $("btn-bk-import").addEventListener("click", () => $("bk-file").click());
@@ -1805,10 +1836,10 @@
           const bMal = clonar(b11); bMal.casos_seriados[0].reactivos[0].dificultad = "extrema";
           return SCH.VERSION === "1.1" && SCH.validarBanco(b11).length === 0 && SCH.validarBanco(bSin).length > 0 && SCH.validarBanco(bMal).length > 0;
         });
-        await t("65. Bancos v1.11: los 280 reactivos tienen dificultad calibrada 30/50/20 (84/140/56)", () => {
+        await t("65. Bancos v1.12: los 1,708 reactivos tienen dificultad calibrada (F/M/D: 506/903/299)", () => {
           if (!S.D || typeof SCH.distribucionDificultad !== "function") return false;
           const d = SCH.distribucionDificultad(S.D.bancos);
-          return d.total === 280 && d.sin_etiqueta === 0 && d.facil === 84 && d.media === 140 && d.dificil === 56;
+          return d.total === 1708 && d.sin_etiqueta === 0 && d.facil === 506 && d.media === 903 && d.dificil === 299;
         });
         await t("66. Filtros y analítica v1.6: filtrarCasos por dificultad y calificar desglosa porDif", () => {
           if (!S.D) return false;
@@ -1851,17 +1882,46 @@
             !!cadk && /3\.5 mEq\/L/.test(cadk.r.opciones[cadk.r.correcta]) &&
             !!pp && /CONTRAINDICADO realizar tacto vaginal/.test(pp.r.opciones[pp.r.correcta]);
         });
-        await t("71. Bancos v1.11: 94 casos / 280 reactivos en borrador sin sesgo de letra (70/70/70/70) y anclas clínicas", () => {
+        await t("71. Bancos v1.12: 547 casos / 1,708 reactivos / 1,146 perlas en borrador sin sesgo A/B/C/D y anclas base", () => {
           if (!S.D) return false;
           const sg = SCH.sesgoCorrectas(S.D.bancos);
           const todosBorrador = S.D.bancos.every((b) => b.estado === "borrador");
           const acg = S.D.rx.enarm_mi_c025_r2, pcm = S.D.rx.enarm_pedi_c020_r3, sep = S.D.rx.enarm_gyo_c019_r2;
-          return S.D.casos.length === 94 && sg.total === 280 && todosBorrador && sg.sesgo === false && sg.conteo.join("/") === "70/70/70/70" &&
+          return S.D.casos.length === 547 && sg.total === 1708 && S.D.perlas.length === 1146 && todosBorrador && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
             !!acg && /1 mg\/kg\/día.*60 mg\/día/.test(acg.r.opciones[acg.r.correcta]) &&
             !!pcm && /15 mg\/kg por toma.*1,000 mg por toma/.test(pcm.r.opciones[pcm.r.correcta]) &&
             !!sep && /1 a 2 L IV/.test(sep.r.opciones[sep.r.correcta]);
         });
-        await t("72. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("72. Volúmenes 1–5 integrados, enlaces válidos, sin Markdown ** y armonización clínica", () => {
+          if (!S.D) return false;
+          const volsOk = S.D.bancos.length === 10 && ["vol1", "vol2", "vol3", "vol4", "vol5"].every((v) => S.D.casos.some((c) => S.D.volDe[c.id] === v)) &&
+            S.D.casos.filter((c) => /^vol/.test(S.D.volDe[c.id])).length === 453;
+          const sinMd = S.D.casos.every((c) => ![c.subtema, c.vineta, ...c.reactivos.flatMap((r) => [r.pregunta, r.explicacion, ...r.opciones, ...r.descarte_distractores])].some((x) => /\*\*/.test(x || ""))) &&
+            S.D.perlas.every((p) => !/\*\*/.test((p.f || "") + (p.r || "")));
+          const enlacesOk = S.D.casos.every((c) => c.enlace_assist === "" || SCH.ENLACE_RE.test(c.enlace_assist));
+          const cad1 = S.D.rx.enarm_voluno_c012_r2, cad2 = S.D.rx.enarm_volcuatro_c087_r1;
+          const pe1 = S.D.rx.enarm_voluno_c062_r4, pe2 = S.D.rx.enarm_volcinco_c050_r4;
+          const pb = S.D.rx.enarm_voluno_c053_r1, hk1 = S.D.rx.enarm_voluno_c022_r1, hk2 = S.D.rx.enarm_volcuatro_c010_r1;
+          const kw1 = S.D.caso.enarm_voluno_c055, kw2 = S.D.caso.enarm_volcuatro_c036;
+          const clinOk = !!cad1 && /3\.5 mEq\/L/.test(cad1.r.opciones[cad1.r.correcta]) && !/3\.3/.test(cad1.r.opciones[cad1.r.correcta]) &&
+            !!cad2 && /3\.5 mEq\/L/.test(cad2.r.opciones[cad2.r.correcta]) &&
+            !!pe1 && /150 mg\/día por la noche desde la semana 12/.test(pe1.r.opciones[pe1.r.correcta]) &&
+            !!pe2 && /150 mg\/día por la noche desde la semana 12/.test(pe2.r.opciones[pe2.r.correcta]) &&
+            !!pb && /50–100 mL\/kg/.test(pb.r.opciones[pb.r.correcta]) &&
+            !!hk1 && /30 mL IV en 10 minutos/.test(hk1.r.opciones[hk1.r.correcta]) &&
+            !!hk2 && /30 mL IV en 10 minutos/.test(hk2.r.opciones[hk2.r.correcta]) &&
+            !!kw1 && /IMSS-395-10/.test(kw1.gpc_ref) && !!kw2 && /IMSS-395-10/.test(kw2.gpc_ref);
+          return volsOk && sinMd && enlacesOk && clinOk;
+        });
+        await t("73. Filtros v1.12 (volumen, búsqueda) y fusión de múltiples bancos de perlas", () => {
+          if (!S.D) return false;
+          const v1 = filtrarCasos(S.D, { vol: "vol1" }, {});
+          const busq = filtrarCasos(S.D, { q: "Kawasaki" }, {});
+          const pExtra = Object.assign({}, perlasP, { perlas: [Object.assign({}, perlasP.perlas[0], { id: "enarm_p_noms_999" })] });
+          const dm = indexar([bMi], [perlasP, pExtra]);
+          return v1.length === 91 && busq.length >= 2 && dm.perlas.length === 31 && dm.mazos.length === 2;
+        });
+        await t("74. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;
