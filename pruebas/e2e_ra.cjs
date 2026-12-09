@@ -206,7 +206,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.9', 'urg-assist-v1.16', 'geri-assist-v1.19', 'anest-assist-v1.20', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.9', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v75')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v75: la caché tyo-assist-v75 contiene RACore, Escriba 1.1 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.20')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -214,7 +214,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.15', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.15', /Oftalmo Assist/], ['radio', 'radio-assist-v1.12', /Radio Assist/], ['derma', 'derma-assist-v1.7', /Derma Assist/], ['uci', 'uci-assist-v1.7', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.16', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/], ['radio', 'radio-assist-v1.13', /Radio Assist/], ['derma', 'derma-assist-v1.8', /Derma Assist/], ['uci', 'uci-assist-v1.8', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -462,14 +462,14 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
     ['cx', 'cx-assist-v1.21', /Cx Assist/, '1.1'],
-    ['gyo', 'gyo-assist-v1.21', /GyO Assist/, '1.1'],
+    ['gyo', 'gyo-assist-v1.22', /GyO Assist/, '1.1'],
     ['mi', 'mi-assist-v1.21', /MI Assist/, '1.1'],
-    ['pedi', 'pedi-assist-v1.24', /Pedi Assist/, '1.1'],
-    ['orl', 'orl-assist-v1.15', /ORL Assist/, '1.1'],
-    ['oftalmo', 'oftalmo-assist-v1.15', /Oftalmo Assist/, '1.1'],
-    ['radio', 'radio-assist-v1.12', /Radio Assist/, '1.1'],
-    ['derma', 'derma-assist-v1.7', /Derma Assist/, '1.1'],
-    ['uci', 'uci-assist-v1.7', /UCI Assist/, '1.1']
+    ['pedi', 'pedi-assist-v1.25', /Pedi Assist/, '1.1'],
+    ['orl', 'orl-assist-v1.16', /ORL Assist/, '1.1'],
+    ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/, '1.1'],
+    ['radio', 'radio-assist-v1.13', /Radio Assist/, '1.1'],
+    ['derma', 'derma-assist-v1.8', /Derma Assist/, '1.1'],
+    ['uci', 'uci-assist-v1.8', /UCI Assist/, '1.1']
   ];
   const pagesA = {};
   for (const [id, cache, tit, sv] of extraA) {
@@ -505,10 +505,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.2.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.17', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.16', /Urg Assist/],
-    ['geri', 'geri-assist-v1.19', /Geri Assist/],
-    ['anest', 'anest-assist-v1.20', /Anest Assist/]
+    ['psiq', 'psiq-assist-v1.18', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.17', /Urg Assist/],
+    ['geri', 'geri-assist-v1.20', /Geri Assist/],
+    ['anest', 'anest-assist-v1.21', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
@@ -750,7 +750,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.close();
   ok('Recetario v1.29: selector clínico #px-anafilaxia-bl montado en Pacientes', recFase4Ui, JSON.stringify({ recFase4Ui }));
 
-  // Flujo E2E universal de Nota clínica: UCI v1.7 -> #modal-nota-envio -> Recetario v1.28 #importar-nota -> #modal-nota-import (+ Crear paciente nuevo) -> #modal-nota -> emitir cifrada -> Volver a UCI Assist
+  // Flujo E2E universal de Nota clínica: UCI v1.8 -> #modal-nota-envio -> Recetario v1.29 #importar-nota -> #modal-nota-import (+ Crear paciente nuevo) -> #modal-nota -> emitir cifrada -> Volver a UCI Assist
   {
     const uciExp = await page('/apps/uci/');
     await uciExp.click('[data-tab="tab-notas"]');
@@ -777,7 +777,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await uciExp.waitForTimeout(600);
     const uciVolverTxt = await uciExp.evaluate(() => (document.getElementById('btn-nota-volver') || {}).textContent || '');
     const uciNotaLeak = Object.entries(await ls(uciExp)).some(([, v]) => typeof v === 'string' && /MendezE2E|Choque séptico E2E/i.test(v));
-    ok('E2E Expediente universal: UCI v1.7 -> #modal-nota-import (alta paciente) -> Nota SOAP cifrada y Volver a UCI Assist', modalUciOpen && /UCI Assist/.test(impTxt) && notaPre.dx === 'Choque séptico E2E' && notaPre.cie === 'R57.2' && notaPre.ta === '114/74' && /norepinefrina/.test(notaPre.subj) && !!dlUciNota && /UCI Assist/.test(uciVolverTxt) && !uciNotaLeak, JSON.stringify({ impTxt: (impTxt || '').slice(0, 60), notaPre, dl: !!dlUciNota, uciVolverTxt, uciNotaLeak }));
+    ok('E2E Expediente universal: UCI v1.8 -> #modal-nota-import (alta paciente) -> Nota SOAP cifrada y Volver a UCI Assist', modalUciOpen && /UCI Assist/.test(impTxt) && notaPre.dx === 'Choque séptico E2E' && notaPre.cie === 'R57.2' && notaPre.ta === '114/74' && /norepinefrina/.test(notaPre.subj) && !!dlUciNota && /UCI Assist/.test(uciVolverTxt) && !uciNotaLeak, JSON.stringify({ impTxt: (impTxt || '').slice(0, 60), notaPre, dl: !!dlUciNota, uciVolverTxt, uciNotaLeak }));
     await uciExp.close();
   }
 
@@ -835,7 +835,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       if (cl) cl.click();
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, hasConsent: !!box, hasTutor: !!hasTutor, noRec, closed: !document.querySelector('.ras-bg.open') };
     });
-    ok('Pedi v1.24 Escriba 1.1: consentimiento nombra madre/padre/tutor sin grabación activa antes de aceptar', pediS1.ver === '1.1.0' && pediS1.open && pediS1.hasEsc && pediS1.hasConsent && pediS1.hasTutor && pediS1.noRec && pediS1.closed, JSON.stringify(pediS1));
+    ok('Pedi v1.25 Escriba 1.1: consentimiento nombra madre/padre/tutor sin grabación activa antes de aceptar', pediS1.ver === '1.1.0' && pediS1.open && pediS1.hasEsc && pediS1.hasConsent && pediS1.hasTutor && pediS1.noRec && pediS1.closed, JSON.stringify(pediS1));
     await psiqPage.evaluate(() => { const b = document.querySelector('#nota-scribe-host .ras-launch'); if (b) b.click(); });
     await psiqPage.waitForTimeout(150);
     const psiqS1 = await psiqPage.evaluate(() => {
@@ -846,7 +846,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       if (cl) cl.click();
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: esc, noRec: !rec, closed: !document.querySelector('.ras-bg.open') };
     });
-    ok('Psiq v1.17 Escriba 1.1: audio apagado por defecto (sin botón Escuchar ni grabación)', psiqS1.ver === '1.1.0' && psiqS1.open && !psiqS1.hasEsc && psiqS1.noRec && psiqS1.closed, JSON.stringify(psiqS1));
+    ok('Psiq v1.18 Escriba 1.1: audio apagado por defecto (sin botón Escuchar ni grabación)', psiqS1.ver === '1.1.0' && psiqS1.open && !psiqS1.hasEsc && psiqS1.noRec && psiqS1.closed, JSON.stringify(psiqS1));
     await tyo.evaluate(() => { const b = document.querySelector('#nota-scribe-host .ras-launch'); if (b) b.click(); });
     await tyo.waitForTimeout(150);
     const tyoS1 = await tyo.evaluate(() => {
@@ -987,7 +987,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
         closed: !document.querySelector('#ra-hc-modal.open')
       };
     });
-    ok('GyO v1.21 HC NOM-004: captura extensión gineco-obstétrica, agrega a nota y guarda sin firma electrónica', gyoHcOk.hasNota && gyoHcOk.valid && gyoHcOk.closed, JSON.stringify(gyoHcOk));
+    ok('GyO v1.22 HC NOM-004: captura extensión gineco-obstétrica, agrega a nota y guarda sin firma electrónica', gyoHcOk.hasNota && gyoHcOk.valid && gyoHcOk.closed, JSON.stringify(gyoHcOk));
 
     const mounted = {};
     for (const id of ['pedi', 'orl', 'oftalmo', 'radio']) {
@@ -1040,7 +1040,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
         closed: !document.querySelector('#ra-hc-modal.open')
       };
     });
-    ok('Psiq v1.17 HC NOM-004: captura examen mental sin inventar riesgo suicida, agrega a nota y guarda sin firma electrónica', psiqHcOk.hasNota && psiqHcOk.valid && psiqHcOk.closed, JSON.stringify(psiqHcOk));
+    ok('Psiq v1.18 HC NOM-004: captura examen mental sin inventar riesgo suicida, agrega a nota y guarda sin firma electrónica', psiqHcOk.hasNota && psiqHcOk.valid && psiqHcOk.closed, JSON.stringify(psiqHcOk));
 
     const mounted2 = {};
     for (const id of ['geri', 'anest', 'urg']) {
@@ -1116,6 +1116,63 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const lsAfterSl = await ls(tyo);
     const closedSl = !(await tyo.evaluate(() => !!document.querySelector('#ra-study-modal.open')));
     ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.9, MI v1.21 y Cx v1.21; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
+
+    const slRestApps = [
+      ['gyo', 'gyo-assist-v1.22', pagesA.gyo],
+      ['pedi', 'pedi-assist-v1.25', pagesA.pedi],
+      ['orl', 'orl-assist-v1.16', pagesA.orl],
+      ['oftalmo', 'oftalmo-assist-v1.16', pagesA.oftalmo],
+      ['radio', 'radio-assist-v1.13', pagesA.radio],
+      ['derma', 'derma-assist-v1.8', pagesA.derma],
+      ['uci', 'uci-assist-v1.8', pagesA.uci],
+      ['psiq', 'psiq-assist-v1.18', pages5.psiq],
+      ['geri', 'geri-assist-v1.20', pages5.geri],
+      ['anest', 'anest-assist-v1.21', pages5.anest],
+      ['urg', 'urg-assist-v1.17', pages5.urg]
+    ];
+    const studyRestMounted = {};
+    for (const [id, , pg] of slRestApps) {
+      studyRestMounted[id] = await pg.evaluate(() => !!(window.RAStudyLink && window.RAStudyLink.version === '1.0.0' && document.getElementById('btn-ra-study-open')));
+    }
+    const cacheRestOk = await hub.evaluate(async (cns) => {
+      for (const cn of cns) {
+        try {
+          const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
+          if (!['/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => ps.includes(a))) return cn;
+        } catch (_) { return cn; }
+      }
+      return true;
+    }, slRestApps.map((x) => x[1]));
+
+    await pages5.urg.evaluate(() => {
+      const t = document.querySelector('[data-tab="tab-notas"]');
+      if (t) t.click();
+    });
+    await pages5.urg.waitForSelector('#btn-ra-study-open', { timeout: 4000 });
+    const urgLs0 = await ls(pages5.urg);
+    await pages5.urg.click('#btn-ra-study-open');
+    await pages5.urg.waitForSelector('#ra-study-modal.open', { timeout: 4000 });
+    const urgModalOk = await pages5.urg.evaluate(() => /^\.\.\/study\/#mod=urg&tema=[a-z0-9-]+$/.test(((document.getElementById('ra-study-suggested-link') || {}).getAttribute && document.getElementById('ra-study-suggested-link').getAttribute('href')) || ''));
+    await pages5.urg.click('#btn-ra-study-close');
+    const urgClosedOk = !(await pages5.urg.evaluate(() => !!document.querySelector('#ra-study-modal.open')));
+    const urgLsSame = JSON.stringify(urgLs0) === JSON.stringify(await ls(pages5.urg));
+
+    await pagesA.radio.evaluate(() => {
+      const t = document.querySelector('[data-tab="tab-lect"]');
+      if (t) t.click();
+      const c = document.querySelector('[data-calc="informe"]');
+      if (c) c.click();
+    });
+    await pagesA.radio.waitForSelector('#btn-ra-study-open', { timeout: 4000 });
+    const radioLs0 = await ls(pagesA.radio);
+    await pagesA.radio.click('#btn-ra-study-open');
+    await pagesA.radio.waitForSelector('#ra-study-modal.open', { timeout: 4000 });
+    const radioModalOk = await pagesA.radio.evaluate(() => /^\.\.\/study\/#mod=radio&tema=[a-z0-9-]+$/.test(((document.getElementById('ra-study-suggested-link') || {}).getAttribute && document.getElementById('ra-study-suggested-link').getAttribute('href')) || ''));
+    await pagesA.radio.click('#btn-ra-study-close');
+    const radioClosedOk = !(await pagesA.radio.evaluate(() => !!document.querySelector('#ra-study-modal.open')));
+    const radioLsSame = JSON.stringify(radioLs0) === JSON.stringify(await ls(pagesA.radio));
+
+    ok('RAStudyLink 1.0 completo (15/15): montado y cacheado en GyO/Pedi/ORL/Oftalmo/Radio/Derma/UCI/Psiq/Geri/Anest/Urg; modales Urg y Radio apuntan sin escribir localStorage', Object.values(studyRestMounted).every(Boolean) && cacheRestOk === true && urgModalOk && urgClosedOk && urgLsSame && radioModalOk && radioClosedOk && radioLsSame, JSON.stringify({ studyRestMounted, cacheRestOk, urgModalOk, urgClosedOk, urgLsSame, radioModalOk, radioClosedOk, radioLsSame }));
   }
 
   ok('Sin errores de JavaScript', errs.length === 0, errs.join(' ; '));
