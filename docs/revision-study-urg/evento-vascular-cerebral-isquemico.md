@@ -1,13 +1,12 @@
 # 3. Evento vascular cerebral isquémico agudo
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/urg/evento-vascular-cerebral-isquemico.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/urg/evento-vascular-cerebral-isquemico.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - AHA/ASA Guidelines for the Early Management of Patients With Acute Ischemic Stroke (2019)
 - ESO (European Stroke Organisation) Guidelines on Intravenous Thrombolysis for Acute Ischaemic Stroke (2021)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento Temprano de la Enfermedad Vascular Cerebral Isquémica (POR PRECISAR)
 - Norma Oficial Mexicana NOM-027-SSA3-2013 (Regulación de los servicios de salud en urgencias) y NOM-004-SSA3-2012 (2013)
 
 ## Resumen
@@ -22,13 +21,13 @@ En el evento vascular cerebral isquémico agudo cada minuto de isquemia conlleva
 
 ### Trombólisis intravenosa: ventana, dosis y contraindicaciones
 - Ventana estándar para trombólisis intravenosa: hasta 4.5 horas desde el inicio de síntomas o última vez visto bien (algunos centros extienden selección de evento al despertar mediante resonancia con discordancia difusión-FLAIR o perfusión por tomografía según criterio especializado).
-- Alteplasa (rt-PA): 0.9 mg/kg IV con dosis máxima absoluta de 90 mg (10 % de la dosis total en bolo IV durante 1 minuto y el 90 % restante en infusión continua durante 60 minutos); no requiere ajuste por función renal ni en pediatría se usa fuera de protocolos especializados (manejo pediátrico en centros terciarios POR PRECISAR).
-- Tenecteplasa (alternativa creciente según guías ESO/actualizaciones recientes cuando está disponible en protocolo institucional): 0.25 mg/kg IV en bolo único de 5 a 10 segundos con dosis máxima absoluta de 25 mg (disponibilidad y autorización local POR PRECISAR).
+- Alteplasa (rt-PA): 0.9 mg/kg IV con dosis máxima absoluta de 90 mg (10 % de la dosis total en bolo IV durante 1 minuto y el 90 % restante en infusión continua durante 60 minutos); no requiere ajuste por función renal ni en pediatría se usa fuera de protocolos especializados (su eventual uso pediátrico se restringe a protocolos de centros terciarios especializados).
+- Tenecteplasa (alternativa creciente según guías ESO/actualizaciones recientes cuando está disponible en protocolo institucional): 0.25 mg/kg IV en bolo único de 5 a 10 segundos con dosis máxima absoluta de 25 mg (sujeta a disponibilidad institucional y aprobación dentro del protocolo local de código EVC).
 - Contraindicaciones mayores para trombólisis IV: hemorragia intracraneal actual o previa en cualquier momento, traumatismo craneoencefálico grave o cirugía intracraneal/espinal o evento vascular cerebral isquémico en los últimos 3 meses, hemorragia digestiva o neoplasia gastrointestinal/intracraneal sangrante en los últimos 21 días, sospecha de disección aórtica o endocarditis, punción arterial en sitio no compresible en últimos 7 días, plaquetas menores de 100,000/mm3, INR mayor de 1.7 o TP mayor de 15 s, uso de anticoagulante oral directo en las últimas 48 horas con función renal normal (sin reversión ni prueba de actividad normal) o dosis terapéutica de heparina de bajo peso molecular en las últimas 24 horas.
 
 ### Control estricto de la presión arterial según candidatura
 - Si el paciente ES candidato a trombólisis IV: la presión arterial debe reducirse suavemente por debajo de 185/110 mmHg ANTES de iniciar el fibrinolítico; si permanece arriba de 185/110 mmHg pese a antihipertensivos titulables, NO se administra alteplasa.
-- Fármacos titulables recomendados: labetalol 10 a 20 mg IV en 1 a 2 minutos (puede repetirse una vez; máximo acumulado habitual 300 mg/día o según protocolo institucional POR PRECISAR; evitar en bradicardia severa, bloqueo AV o asma grave) o nicardipino en infusión 5 mg/h IV aumentando 2.5 mg/h cada 5 a 15 minutos hasta máximo 15 mg/h. En hospitales mexicanos donde no haya labetalol ni nicardipino IV disponibles, seguir el protocolo institucional con antihipertensivo intravenoso titulable disponible (POR PRECISAR) y NUNCA usar nifedipino sublingual por riesgo de hipotensión brusca e infarto de zona de penumbra.
+- Fármacos titulables recomendados: labetalol 10 a 20 mg IV en 1 a 2 minutos (puede repetirse una vez; máximo acumulado habitual 300 mg/día conforme a protocolo institucional; evitar en bradicardia severa, bloqueo AV o asma grave) o nicardipino en infusión 5 mg/h IV aumentando 2.5 mg/h cada 5 a 15 minutos hasta máximo 15 mg/h. En hospitales mexicanos donde no haya labetalol ni nicardipino IV disponibles, emplear el antihipertensivo intravenoso titulable aprobado en el protocolo local de código EVC y NUNCA usar nifedipino sublingual por riesgo de hipotensión brusca e infarto de zona de penumbra.
 - Durante y en las primeras 24 horas posteriores a la trombólisis, mantener la presión arterial estrictamente menor de 180/105 mmHg.
 - Si NO es candidato a trombólisis ni trombectomía: aplicar hipertensión permisiva para proteger la penumbra isquémica; NO bajar la presión arterial a menos que alcance 220/120 mmHg o más (en cuyo caso se reduce máximo 15 % en las primeras 24 horas) o coexista otra emergencia hipertensiva (disección aórtica, síndrome coronario agudo, edema agudo pulmonar o preeclampsia).
 

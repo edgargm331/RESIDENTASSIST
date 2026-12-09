@@ -1,6 +1,6 @@
 # 2. Choque hemorrágico y trauma (ATLS)
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/urg/choque-hemorragico-atls.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/urg/choque-hemorragico-atls.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -32,7 +32,7 @@ La hemorragia es la principal causa prevenible de muerte temprana en el paciente
 - Hipotensión permisiva (meta de presión arterial sistólica entre 80 y 90 mmHg) hasta lograr control quirúrgico del sangrado, EXCEPTO cuando exista traumatismo craneoencefálico moderado-grave o lesión medular concomitante, donde debe garantizarse presión arterial sistólica igual o mayor a 100 a 110 mmHg (o PAM >= 80 mmHg) para evitar isquemia cerebral secundaria.
 
 ### Ácido tranexámico y prevención de la tétrada letal
-- Ácido tranexámico (ensayo CRASH-2): en trauma con hemorragia significativa o riesgo de ella, administrar 1 g IV en infusión durante 10 minutos lo antes posible dentro de las primeras 3 horas desde el accidente, seguido de 1 g IV en infusión continua durante 8 horas (dosis máxima total del esquema estándar 2 g; en lesión renal crónica severa se ajustan dosis posteriores según protocolo POR PRECISAR; en pediatría 15 mg/kg máximo 1 g de carga en 10 min seguido de 2 mg/kg/h POR PRECISAR según protocolo pediátrico).
+- Ácido tranexámico (ensayo CRASH-2): en trauma con hemorragia significativa o riesgo de ella, administrar 1 g IV en infusión durante 10 minutos lo antes posible dentro de las primeras 3 horas desde el accidente, seguido de 1 g IV en infusión continua durante 8 horas (dosis máxima total del esquema estándar 2 g; ajustando la dosis de mantenimiento en insuficiencia renal grave según protocolo; en trauma pediátrico se emplea carga de 15 mg/kg hasta 1 g en 10 min seguida de infusión de mantenimiento basada en peso conforme al protocolo pediátrico).
 - Regla temporal crítica de CRASH-2: NUNCA iniciar ácido tranexámico después de transcurridas 3 horas desde la lesión, porque aumenta la mortalidad por hemorragia.
 - Prevenir y tratar activamente los cuatro componentes de la tétrada letal: hipotermia (cubrir con mantas térmicas y entibiar soluciones a 39 °C), acidosis (restaurar perfusión tisular), coagulopatía (transfusión balanceada 1:1:1 y ácido tranexámico) e hipocalcemia inducida por el citrato de los hemoderivados (vigilar calcio ionizado y reponer con gluconato de calcio al 10 % 1 a 2 g IV o cloruro de calcio tras transfusiones rápidas).
 

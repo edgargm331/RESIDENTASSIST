@@ -1,6 +1,6 @@
 # 5. Dislipidemia y riesgo cardiovascular en primer contacto
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mg/dislipidemia-riesgo-cardiovascular-primer-contacto.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mg/dislipidemia-riesgo-cardiovascular-primer-contacto.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - AHA/ACC Guideline on the Management of Blood Cholesterol (2018)
 - ESC/EAS Guidelines for the management of dyslipidaemias (2019)
 - NOM-037-SSA2-2012 para la prevención, tratamiento y control de las dislipidemias (2012)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento de dislipidemias en el adulto: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -26,7 +25,7 @@ El manejo de las dislipidemias en primer contacto no trata un número aislado de
 - Grupo 4 — Prevención primaria sin diabetes (40 a 75 años, LDL 70–189 mg/dL): calcular riesgo cardiovascular a 10 años (por ejemplo Globorisk validado en población mexicana, SCORE2 o Pooled Cohort Equations). Riesgo bajo (<5 %): estilo de vida; riesgo intermedio (7.5–19.9 %) o limítrofe con potenciadores (historia familiar precoz, enfermedad renal crónica, síndrome metabólico, enfermedad inflamatoria): estatina moderada intensidad; riesgo alto (>=20 %): estatina alta intensidad.
 
 ### Fármacos, dosis máximas, ajustes y seguridad muscular/hepática
-- Atorvastatina: 10–20 mg/día VO (moderada intensidad) o 40–80 mg/día VO (alta intensidad; máximo diario 80 mg/día; no requiere ajuste renal; contraindicada en hepatopatía activa aguda o embarazo). Rosuvastatina: 5–10 mg/día (moderada) o 20–40 mg/día (alta intensidad; máximo diario 40 mg/día, pero limitar máximo a 10 mg/día si TFGe <30 mL/min/1.73 m2). Simvastatina: máximo habitual 40 mg/día (no iniciar 80 mg por miopatía y evitar con inhibidores potentes de CYP3A4 o amlodipino >20 mg simvastatina). Uso pediátrico en hipercolesterolemia familiar por especialidad (POR PRECISAR).
+- Atorvastatina: 10–20 mg/día VO (moderada intensidad) o 40–80 mg/día VO (alta intensidad; máximo diario 80 mg/día; no requiere ajuste renal; contraindicada en hepatopatía activa aguda o embarazo). Rosuvastatina: 5–10 mg/día (moderada) o 20–40 mg/día (alta intensidad; máximo diario 40 mg/día; KDIGO 2013 limita el máximo a 10 mg/día si TFGe <60 mL/min/1.73 m2; con TFGe <30 mL/min iniciar 5 mg y no pasar de 10 mg/día según ficha FDA EE. UU., contraindicada con DCr <30 en ficha europea UE). Simvastatina: máximo habitual 40 mg/día (no iniciar 80 mg por miopatía y evitar con inhibidores potentes de CYP3A4 o amlodipino >20 mg simvastatina). Uso pediátrico en hipercolesterolemia familiar reservado para manejo y ajuste por especialidad.
 - Si con dosis máxima tolerada de estatina no se alcanza la meta en alto o muy alto riesgo, agregar ezetimiba 10 mg VO cada 24 horas (máximo 10 mg/día; no requiere ajuste renal).
 - Mialgias asociadas a estatinas: pedir CPK solo si hay dolor o debilidad muscular intensa; si CPK <10 veces el límite superior y tolera, considerar suspender brevemente y reiniciar otra estatina (por ejemplo rosuvastatina en días alternos o dosis menor) porque la mayoría tolera una segunda opción. NO pedir enzimas hepáticas de rutina periódicamente tras iniciar estatina si no hay síntomas de hepatotoxicidad.
 - Contraindicación absoluta de estatinas: embarazo y lactancia (suspender antes de buscar embarazo).
@@ -50,7 +49,7 @@ El manejo de las dislipidemias en primer contacto no trata un número aislado de
 - **t2.** ¿Por arriba de qué cifra de triglicéridos falla la fórmula de Friedewald para estimar LDL? → Por arriba de 400 mg/dL (se prefiere colesterol no-HDL o medición directa de LDL).
 - **t3.** Cuatro grupos principales que se benefician claramente de tratamiento con estatinas (ACC/AHA) → 1) Enfermedad aterosclerótica clínica, 2) LDL >=190 mg/dL, 3) diabetes de 40–75 años, 4) prevención primaria 40–75 años con riesgo cardiovascular elevado.
 - **t4.** Dosis que definen estatina de ALTA intensidad en atorvastatina y rosuvastatina → Atorvastatina 40–80 mg/día o rosuvastatina 20–40 mg/día (buscan bajar LDL >=50 %).
-- **t5.** Ajuste renal obligatorio de rosuvastatina cuando la TFGe cae por debajo de 30 mL/min/1.73 m2 → Iniciar con 5 mg/día y no superar el máximo de 10 mg/día (la atorvastatina no requiere ajuste renal).
+- **t5.** Ajuste renal obligatorio de rosuvastatina cuando la TFGe cae por debajo de 30 mL/min/1.73 m2 → Conforme a KDIGO 2013 y la ficha FDA EE. UU., limitar el máximo a 10 mg/día (iniciar 5 mg/día si TFGe <30; en ficha europea UE está contraindicada con DCr <30 mL/min). La atorvastatina es preferible por no requerir ajuste renal.
 - **t6.** Fibrato que NUNCA debe combinarse con estatinas por altísimo riesgo de rabdomiólisis → Gemfibrozilo (inhibe glucuronidación y transporte de estatinas).
 - **t7.** Umbral de triglicéridos a partir del cual se indica tratamiento farmacológico prioritario para prevenir pancreatitis → >=500 mg/dL (el riesgo se vuelve muy alto por encima de 1,000 mg/dL).
 - **t8.** Principales causas secundarias que deben descartarse ante dislipidemia nueva o severa → Hipotiroidismo (TSH), diabetes descontrolada, alcohol, síndrome nefrótico, enfermedad renal crónica, colestasis y fármacos.

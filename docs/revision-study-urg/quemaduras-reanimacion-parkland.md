@@ -1,6 +1,6 @@
 # 8. Quemaduras graves y reanimación hídrica
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/urg/quemaduras-reanimacion-parkland.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/urg/quemaduras-reanimacion-parkland.json`
 
 [← Volver al índice](LEEME.md)
 

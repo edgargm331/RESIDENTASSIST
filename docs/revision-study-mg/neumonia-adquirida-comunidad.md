@@ -1,13 +1,12 @@
 # 4. Neumonía adquirida en la comunidad en el adulto
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mg/neumonia-adquirida-comunidad.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mg/neumonia-adquirida-comunidad.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ATS/IDSA Clinical Practice Guideline: Diagnosis and Treatment of Adults with Community-acquired Pneumonia (2019)
 - NICE NG138 / BTS Pneumonia (community-acquired): antimicrobial prescribing and management (2019)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento de neumonía adquirida en la comunidad en adultos: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -25,7 +24,7 @@ La neumonía adquirida en la comunidad es una infección aguda del parénquima p
 - En caso de hospitalización, tomar hemocultivos y cultivo de esputo (antes del antibiótico si no retrasa el inicio), además de pruebas virales (influenza o SARS-CoV-2 según temporada epidemiológica).
 
 ### Tratamiento antibiótico empírico ambulatorio y hospitalario
-- Ambulatorio SIN comorbilidades (ni uso reciente de antibióticos en los últimos 3 meses, ni factores de riesgo para SARM o Pseudomonas; ATS/IDSA 2019): amoxicilina 1 g VO cada 8 horas (máximo diario 3 g/día en adulto; ajuste renal a cada 12 h si TFGe 10–30 mL/min y cada 24 h si <10 mL/min; pediátrico habitual 80–90 mg/kg/día dividido c/8–12 h sin pasar dosis adulto POR PRECISAR en esquema pediátrico), O doxiciclina 100 mg VO cada 12 horas (máximo habitual 200 mg/día en NAC; evitar en embarazo y menores de 8 años salvo excepciones), O macrólido (azitromicina 500 mg primer día y luego 250 mg/día, máximo 500 mg/día) SOLO donde la resistencia neumocócica a macrólidos sea <25 % (en México suele superar ese umbral, por lo que no se prefiere como monoterapia).
+- Ambulatorio SIN comorbilidades (ni uso reciente de antibióticos en los últimos 3 meses, ni factores de riesgo para SARM o Pseudomonas; ATS/IDSA 2019): amoxicilina 1 g VO cada 8 horas (máximo diario 3 g/día en adulto; ajuste renal a cada 12 h si TFGe 10–30 mL/min y cada 24 h si <10 mL/min; pediátrico habitual 80–90 mg/kg/día dividido c/8–12 h sin superar el tope pediátrico habitual de 2,000 mg por toma ni 4,000 mg/día), O doxiciclina 100 mg VO cada 12 horas (máximo habitual 200 mg/día en NAC; evitar en embarazo y menores de 8 años salvo excepciones), O macrólido (azitromicina 500 mg primer día y luego 250 mg/día, máximo 500 mg/día) SOLO donde la resistencia neumocócica a macrólidos sea <25 % (en México suele superar ese umbral, por lo que no se prefiere como monoterapia).
 - Ambulatorio CON comorbilidades (EPOC, cardiopatía, diabetes, hepatopatía, nefropatía, asplenia o uso reciente de antibióticos): terapia combinada con amoxicilina-clavulanato (por ejemplo 875/125 mg VO cada 12 h o 500/125 mg VO cada 8 h; máximo de componente clavulánico 375 mg/día, ajustar si TFGe <30 mL/min) o cefalosporina oral (cefuroxima 500 mg VO cada 12 h, máximo 1,000 mg/día), MÁS macrólido (azitromicina 500 mg/día × 3–5 días o claritromicina 500 mg cada 12 h, máximo 1,000 mg/día con ajuste si TFGe <30 mL/min) o doxiciclina 100 mg VO cada 12 h; o bien monoterapia con fluoroquinolona respiratoria (levofloxacino 750 mg VO cada 24 h, máximo 750 mg/día, ajustar si TFGe <50 mL/min; o moxifloxacino 400 mg/día, máximo 400 mg/día; recordar descartar tuberculosis antes de dar quinolona si hay cuadro subagudo/cavitario).
 - Hospitalizado no grave (piso): betalactámico IV (ceftriaxona 1 a 2 g IV cada 24 h, máximo 4 g/día; o ampicilina-sulbactam) MÁS macrólido (azitromicina 500 mg/día) o doxiciclina; o monoterapia con fluoroquinolona respiratoria. Duración habitual: mínimo 5 días si está estable y afebril por 48–72 horas (en casos leves sin complicaciones suelen bastar 5 días).
 - No usar antibióticos en bronquitis aguda viral ni prescribir corticoesteroides sistémicos de rutina en neumonía leve-moderada ambulatoria.

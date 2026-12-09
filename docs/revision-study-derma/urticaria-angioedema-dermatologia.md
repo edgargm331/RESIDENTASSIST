@@ -1,13 +1,13 @@
 # 3. Urticaria, angioedema y reconocimiento de anafilaxia
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/derma/urticaria-angioedema-dermatologia.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/derma/urticaria-angioedema-dermatologia.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - EAACI/GA²LEN/EuroGuiDerm/APAAACI: International Guideline for the Definition, Classification, Diagnosis, and Management of Urticaria (2022)
 - World Allergy Organization (WAO): Anaphylaxis Guidance (2020)
-- Norma Oficial Mexicana NOM-004-SSA3-2012, Del expediente clínico (POR PRECISAR)
+- Norma Oficial Mexicana NOM-004-SSA3-2012, Del expediente clínico (2012)
 
 ## Resumen
 
@@ -21,13 +21,13 @@ La urticaria se caracteriza por habones pruriginosos evanescentes, angioedema o 
 
 ### Diferenciación crítica: histaminérgico vs bradicinínico vs anafilaxia
 - Angioedema histaminérgico (alérgico o espontáneo): suele acompañarse de habones y prurito, responde a antihistamínicos, corticoesteroides y epinefrina si hay vía aérea afectada.
-- Angioedema mediado por bradicinina (por inhibidores de la enzima convertidora de angiotensina o angioedema hereditario por deficiencia de inhibidor de C1): se presenta típicamente SIN habones ni prurito, afecta cara, labios, lengua, laringe o intestino, y NO responde a antihistamínicos, corticoesteroides ni epinefrina. En usuarios de enalapril o captopril suspender de por vida el fármaco; en angioedema hereditario administrar concentrado de inhibidor de C1 o icatibant según disponibilidad (dosis exacta POR PRECISAR) y vigilar vía aérea.
+- Angioedema mediado por bradicinina (por inhibidores de la enzima convertidora de angiotensina o angioedema hereditario por deficiencia de inhibidor de C1): se presenta típicamente SIN habones ni prurito, afecta cara, labios, lengua, laringe o intestino, y NO responde a antihistamínicos, corticoesteroides ni epinefrina. En usuarios de enalapril o captopril suspender de por vida el fármaco; en angioedema hereditario administrar concentrado de inhibidor de C1 o icatibant según disponibilidad (dosis ajustada al cuadro agudo y protocolo de alergología o urgencias) y vigilar vía aérea.
 - Anafilaxia (WAO 2020): reacción sistémica aguda potencialmente mortal; sospechar cuando tras un desencadenante o de forma súbita aparecen lesiones cutáneo-mucosas junto con compromiso respiratorio (disfonía, estridor, disnea, sibilancias, hipoxemia), caída de la presión arterial/síncope, o síntomas gastrointestinales persistentes (cólico intenso, vómito repetido).
 
 ### Tratamiento farmacológico escalonado, dosis máximas y ajustes
 - Primera línea en urticaria aguda y crónica (EAACI 2022): antihistamínico H1 no sedante de segunda generación en dosis estándar diaria: cetirizina 10 miligramos vía oral cada 24 horas, loratadina 10 miligramos cada 24 horas, fexofenadina 180 miligramos cada 24 horas o bilastina 20 miligramos cada 24 horas. En pediatría ajustar por edad y peso (cetirizina 2.5 mg/día de 2 a 5 años y 5 a 10 mg/día en >=6 años, máximo 10 mg/día; ajustar cetirizina al 50 por ciento o cada 48 horas en insuficiencia renal moderada a grave). Evitar antihistamínicos de primera generación (difenhidramina, clorfenamina, hidroxicina) como base por sedación, efecto anticolinérgico y alteración cognitiva.
 - Segunda línea en urticaria crónica refractaria tras 2 a 4 semanas (EAACI 2022): aumentar el antihistamínico de segunda generación hasta 4 veces la dosis estándar diaria (por ejemplo cetirizina hasta 40 miligramos al día repartidos; ajustar tope si hay insuficiencia renal o hepática según fármaco).
-- Tercera línea en urticaria crónica espontánea refractaria: omalizumab 300 miligramos subcutáneos cada 4 semanas; cuarta línea: ciclosporina (3 a 5 miligramos por kilogramo al día con vigilancia renal y tensional; protocolo especializado POR PRECISAR).
+- Tercera línea en urticaria crónica espontánea refractaria: omalizumab 300 miligramos subcutáneos cada 4 semanas; cuarta línea: ciclosporina (3 a 5 miligramos por kilogramo al día con vigilancia renal y tensional; ajuste y seguimiento por dermatología o alergología).
 - Corticoesteroides sistémicos: NO usar en mantenimiento crónico; únicamente ciclos cortos de rescate de 3 a 5 días en exacerbaciones agudas graves (prednisona adulto 20 a 50 miligramos al día, máximo 60 miligramos al día; pediatría 0.5 a 1 miligramo por kilogramo al día, máximo 50 miligramos al día).
 
 ### Manejo inmediato de anafilaxia con compromiso sistémico

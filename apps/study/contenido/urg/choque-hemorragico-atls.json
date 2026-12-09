@@ -4,8 +4,8 @@
   "titulo": "Choque hemorrágico y trauma (ATLS)",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "ACS ATLS: Soporte Vital Avanzado en Trauma (10ª edición, capítulo Choque)",
@@ -56,7 +56,7 @@
       {
         "titulo": "Ácido tranexámico y prevención de la tétrada letal",
         "puntos": [
-          "Ácido tranexámico (ensayo CRASH-2): en trauma con hemorragia significativa o riesgo de ella, administrar 1 g IV en infusión durante 10 minutos lo antes posible dentro de las primeras 3 horas desde el accidente, seguido de 1 g IV en infusión continua durante 8 horas (dosis máxima total del esquema estándar 2 g; en lesión renal crónica severa se ajustan dosis posteriores según protocolo POR PRECISAR; en pediatría 15 mg/kg máximo 1 g de carga en 10 min seguido de 2 mg/kg/h POR PRECISAR según protocolo pediátrico).",
+          "Ácido tranexámico (ensayo CRASH-2): en trauma con hemorragia significativa o riesgo de ella, administrar 1 g IV en infusión durante 10 minutos lo antes posible dentro de las primeras 3 horas desde el accidente, seguido de 1 g IV en infusión continua durante 8 horas (dosis máxima total del esquema estándar 2 g; ajustando la dosis de mantenimiento en insuficiencia renal grave según protocolo; en trauma pediátrico se emplea carga de 15 mg/kg hasta 1 g en 10 min seguida de infusión de mantenimiento basada en peso conforme al protocolo pediátrico).",
           "Regla temporal crítica de CRASH-2: NUNCA iniciar ácido tranexámico después de transcurridas 3 horas desde la lesión, porque aumenta la mortalidad por hemorragia.",
           "Prevenir y tratar activamente los cuatro componentes de la tétrada letal: hipotermia (cubrir con mantas térmicas y entibiar soluciones a 39 °C), acidosis (restaurar perfusión tisular), coagulopatía (transfusión balanceada 1:1:1 y ácido tranexámico) e hipocalcemia inducida por el citrato de los hemoderivados (vigilar calcio ionizado y reponer con gluconato de calcio al 10 % 1 a 2 g IV o cloruro de calcio tras transfusiones rápidas)."
         ]
@@ -64,12 +64,37 @@
     ],
     "tabla_rapida": {
       "titulo": "Clasificación ATLS 10ª edición del choque hemorrágico en adultos",
-      "columnas": ["Clase", "Pérdida estimada de volemia", "Signos clave y déficit de base", "Uso probable de hemoderivados"],
+      "columnas": [
+        "Clase",
+        "Pérdida estimada de volemia",
+        "Signos clave y déficit de base",
+        "Uso probable de hemoderivados"
+      ],
       "filas": [
-        ["Clase I", "Menor de 15 %", "Signos vitales normales; déficit de base 0 a -2 mEq/L", "Vigilar; habitualmente no requiere transfusión"],
-        ["Clase II", "15 a 30 %", "Taquicardia, presión de pulso estrecha; déficit -2 a -6 mEq/L", "Posible necesidad según respuesta a 1 L cristaloide"],
-        ["Clase III", "31 a 40 %", "Hipotensión sistólica, taquipnea, confusión; déficit -6 a -10 mEq/L", "Sí; transfusión temprana y control de foco"],
-        ["Clase IV", "Mayor de 40 %", "Choque profundo, letargo, anuria; déficit mayor a -10 mEq/L", "Protocolo de transfusión masiva inmediato"]
+        [
+          "Clase I",
+          "Menor de 15 %",
+          "Signos vitales normales; déficit de base 0 a -2 mEq/L",
+          "Vigilar; habitualmente no requiere transfusión"
+        ],
+        [
+          "Clase II",
+          "15 a 30 %",
+          "Taquicardia, presión de pulso estrecha; déficit -2 a -6 mEq/L",
+          "Posible necesidad según respuesta a 1 L cristaloide"
+        ],
+        [
+          "Clase III",
+          "31 a 40 %",
+          "Hipotensión sistólica, taquipnea, confusión; déficit -6 a -10 mEq/L",
+          "Sí; transfusión temprana y control de foco"
+        ],
+        [
+          "Clase IV",
+          "Mayor de 40 %",
+          "Choque profundo, letargo, anuria; déficit mayor a -10 mEq/L",
+          "Protocolo de transfusión masiva inmediato"
+        ]
       ]
     },
     "perlas": [

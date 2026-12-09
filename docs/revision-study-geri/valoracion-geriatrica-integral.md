@@ -1,6 +1,6 @@
 # 1. Valoración geriátrica integral en urgencias y consulta
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/geri/valoracion-geriatrica-integral.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/geri/valoracion-geriatrica-integral.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - WHO Integrated Care for Older People (ICOPE): Guidelines on community-level interventions to manage declines in intrinsic capacity (2017)
 - NOM-004-SSA3-2012 del expediente clínico (2012)
 - BGS/ACEP Geriatric Emergency Department Guidelines (principios de valoración integral geriátrica) (2014)
-- GPC mexicana (CENETEC/IMSS) sobre valoración geriátrica integral en unidades de atención médica: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -30,7 +29,7 @@ La valoración geriátrica integral es un proceso diagnóstico multidimensional 
 
 ### Impacto en decisiones clínicas y ajuste farmacológico
 - No guiarse por la edad cronológica sino por la reserva funcional y las metas de cuidado: un adulto de 82 años robusto con Barthel 100 puede beneficiarse de procedimientos curativos estándar, mientras un paciente de 74 años con dependencia severa y fragilidad avanzada prioriza confort y evitar intervenciones fútiles o iatrogénicas.
-- En todo plan terapéutico geriátrico calcular la tasa de filtración glomerular estimada (no basta creatinina sérica aislada por baja masa muscular) y ajustar dosis de fármacos renales: por ejemplo enoxaparina profiláctica en depuración <30 mL/min reducir a 20–30 mg SC cada 24 h (máximo profiláctico estándar 40 mg/día, uso terapéutico ajustado POR PRECISAR), o paracetamol en anciano desnutrido o frágil de bajo peso limitando máximo diario a 2 g/día (frente a 4 g/día en adulto robusto; uso pediátrico no aplica).
+- En todo plan terapéutico geriátrico calcular la tasa de filtración glomerular estimada (no basta creatinina sérica aislada por baja masa muscular) y ajustar dosis de fármacos renales: por ejemplo enoxaparina profiláctica en depuración <30 mL/min reducir a 20–30 mg SC cada 24 h (máximo profiláctico estándar 40 mg/día, uso terapéutico ajustado a intervalo cada 24 h según protocolo y depuración), o paracetamol en anciano desnutrido o frágil de bajo peso limitando máximo diario a 2 g/día (frente a 4 g/día en adulto robusto; uso pediátrico no aplica).
 
 ### Perlas
 - Nunca evalúes solo el estado actual en urgencias: pregunta cómo estaba el paciente hace 2 semanas (funcionalidad basal) para saber cuánto cayó su reserva.

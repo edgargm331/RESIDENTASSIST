@@ -1,13 +1,12 @@
 # 1. Epistaxis anterior y posterior
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/orl/epistaxis-anterior-posterior.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/orl/epistaxis-anterior-posterior.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - AAO-HNS Clinical Practice Guideline: Nosebleed (Epistaxis) (2020)
 - NOM-004-SSA3-2012: Del expediente clínico (México) (2012)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de epistaxis (México) (POR PRECISAR)
 
 ## Resumen
 
@@ -21,7 +20,7 @@ La epistaxis es una de las urgencias otorrinolaringológicas más comunes en tod
 ### Manejo escalonado inicial y primeros auxilios correctos
 - Prioridad inicial: verificar permeabilidad de la vía aérea, frecuencia cardiaca, presión arterial y estado de hidratación; en sangrado activo intenso canalizar acceso venoso, tomar biometría hemática, grupo y Rh y tiempos de coagulación.
 - Compresión nasal correcta: sentar al paciente inclinado HACIA ADELANTE (nunca inclinar la cabeza hacia atrás para evitar deglución de sangre, vómito o broncoaspiración), pedir que se suene suavemente una vez para expulsar coágulos y comprimir firmemente la porción blanda cartilaginosa de ambas alas nasales contra el tabique durante 10 a 15 minutos continuos sin soltar.
-- Si no cede con compresión: aplicar vasoconstrictor tópico más anestésico en torunda o aerosol (por ejemplo oximetazolina al 0.05 % nasal, 2 a 3 disparos; máximo 2 aplicaciones al día por no más de 3 a 5 días para evitar rinitis medicamentosa; precaución en hipertensión grave no controlada o tirotoxicosis y evitar en menores de 6 años salvo indicación pediátrica, POR PRECISAR) y repetir compresión 10 minutos.
+- Si no cede con compresión: aplicar vasoconstrictor tópico más anestésico en torunda o aerosol (por ejemplo oximetazolina al 0.05 % nasal, 2 a 3 disparos; máximo 2 aplicaciones al día por no más de 3 a 5 días para evitar rinitis medicamentosa; precaución en hipertensión grave no controlada o tirotoxicosis y evitar en menores de 6 años salvo indicación expresa y dosis ajustada por otorrinolaringología pediátrica) y repetir compresión 10 minutos.
 - Rinoscopia anterior con buena luz y aspiración: si se identifica un punto sangrante único anterior, realizar cauterización química con nitrato de plata de forma circunferencial alrededor del vaso y luego sobre el punto; PROHIBIDO cauterizar ambos lados del tabique nasal en el mismo sitio durante la misma sesión por riesgo de necrosis cartilaginosa y perforación septal.
 
 ### Taponamiento anterior, posterior y poblaciones especiales

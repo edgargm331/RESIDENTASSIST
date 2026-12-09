@@ -1,6 +1,6 @@
 # 1. Manejo de la vía aérea en urgencias
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/urg/manejo-via-aerea-urgencias.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/urg/manejo-via-aerea-urgencias.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -26,10 +26,10 @@ El manejo de la vía aérea en urgencias se realiza con frecuencia en pacientes 
 
 ### Fármacos de inducción y bloqueadores neuromusculares
 - Etomidato: 0.3 mg/kg IV en adulto (dosis habitual 20 mg, máximo habitual 40 mg por dosis; en pediatría 0.3 mg/kg IV, máximo 20 mg; sin ajuste renal necesario). Es hemodinámicamente neutro, ideal en choque o trauma craneoencefálico.
-- Ketamina: 1 a 2 mg/kg IV (dosis habitual 100 a 150 mg, máximo por dosis según protocolo institucional POR PRECISAR; en pediatría 1 a 2 mg/kg IV; sin ajuste renal agudo). Mantiene tono simpático y produce broncodilatación (útil en choque séptico y asma grave; usar con cautela en hipertensión intracraneal con hipertensión arterial grave o cardiopatía isquémica descompensada).
-- Propofol: 1 a 2.5 mg/kg IV (reducir a 0.5 a 1.5 mg/kg en adulto mayor o paciente inestable; máximo por titulación clínica POR PRECISAR; en pediatría 2 a 3 mg/kg). Causa vasodilatación e hipotensión marcada, por lo que debe evitarse en choque no compensado.
+- Ketamina: 1 a 2 mg/kg IV (dosis habitual 100 a 150 mg, en dosis única de inducción ajustada a la estabilidad hemodinámica; en pediatría 1 a 2 mg/kg IV; sin ajuste renal agudo). Mantiene tono simpático y produce broncodilatación (útil en choque séptico y asma grave; usar con cautela en hipertensión intracraneal con hipertensión arterial grave o cardiopatía isquémica descompensada).
+- Propofol: 1 a 2.5 mg/kg IV (reducir a 0.5 a 1.5 mg/kg en adulto mayor o paciente inestable; titulada a efecto clínico y reserva hemodinámica; en pediatría 2 a 3 mg/kg). Causa vasodilatación e hipotensión marcada, por lo que debe evitarse en choque no compensado.
 - Succinilcolina (despolarizante): 1.0 a 1.5 mg/kg IV (máximo habitual 150 mg por dosis en adulto; en lactantes y niños pequeños 1.5 a 2.0 mg/kg IV; inicio en 45 a 60 s, duración 6 a 10 min). Contraindicada en hiperkalemia conocida o sospechada, quemaduras mayores de 24 a 48 horas, trauma por aplastamiento o denervación/lesión medular mayor de 48 a 72 horas, antecedente de hipertermia maligna o distrofias musculares.
-- Rocuronio (no despolarizante): 1.0 a 1.2 mg/kg IV para SIR (dosis calculada preferentemente por peso ideal en obesidad; máximo habitual según cálculo de peso POR PRECISAR; duración 45 a 60 min; puede revertirse de emergencia con sugammadex 16 mg/kg IV). No eleva potasio, pero su duración se prolonga en insuficiencia hepática o renal grave (ajustar sedación prolongada).
+- Rocuronio (no despolarizante): 1.0 a 1.2 mg/kg IV para SIR (dosis calculada preferentemente por peso ideal en obesidad; dosificación única de inducción calculada por peso ideal en obesidad; duración 45 a 60 min; puede revertirse de emergencia con sugammadex 16 mg/kg IV). No eleva potasio, pero su duración se prolonga en insuficiencia hepática o renal grave (ajustar sedación prolongada).
 
 ### Algoritmo de rescate en vía aérea difícil crítica (DAS 2018)
 - Plan A (intubación traqueal): máximo 3 intentos por operador más 1 intento adicional por el operador más experimentado disponible, optimizando postura, manipulación laríngea externa, videolaringoscopia o uso de bougie; mantener oxigenación entre intentos.

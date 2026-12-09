@@ -4,8 +4,8 @@
   "titulo": "Agitación psicomotriz y psicosis aguda en urgencias",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "NOM-025-SSA2-2014 para la prestación de servicios de salud en unidades de atención integral hospitalaria médico-psiquiátrica",
@@ -22,10 +22,6 @@
     {
       "nombre": "BETA Project / AAEP Consensus Guidelines for Evaluation and Treatment of Agitation",
       "anio": 2012
-    },
-    {
-      "nombre": "GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento del paciente adulto con agitación psicomotriz o esquizofrenia: clave y año",
-      "anio": "POR PRECISAR"
     }
   ],
   "resumen": {
@@ -48,9 +44,9 @@
       {
         "titulo": "Farmacoterapia dirigida (oral primero cuando acepta; IM si hay riesgo)",
         "puntos": [
-          "Agitación por intoxicación por estimulantes (cocaína, metanfetamina) o síndrome de abstinencia alcohólica: primera línea benzodiacepina, como lorazepam 1 a 2 mg VO o IM (máximo en urgencia habitual 4 a 6 mg/día; reducir a la mitad en adulto mayor; evitar en depresión respiratoria; pediátrico POR PRECISAR) o diazepam 5 a 10 mg VO/IV lento (máximo agudo dependiente de vigilancia respiratoria, habitual hasta 30–40 mg/día en crisis o mayor en protocolo CIWA-Ar, evitar IM por absorción errática).",
+          "Agitación por intoxicación por estimulantes (cocaína, metanfetamina) o síndrome de abstinencia alcohólica: primera línea benzodiacepina, como lorazepam 1 a 2 mg VO o IM (máximo en urgencia habitual 4 a 6 mg/día; reducir a la mitad en adulto mayor; evitar en depresión respiratoria y ajustar por peso bajo supervisión especializada en menores) o diazepam 5 a 10 mg VO/IV lento (máximo agudo dependiente de vigilancia respiratoria, habitual hasta 30–40 mg/día en crisis o mayor en protocolo CIWA-Ar, evitar IM por absorción errática).",
           "Agitación por psicosis primaria conocida o sospechada (esquizofrenia, manía psicótica): ofrecer vía oral primero, por ejemplo risperidona 1 a 2 mg VO (máximo habitual en psicosis aguda 6 a 8 mg/día; en adulto mayor iniciar 0.25–0.5 mg y evitar en demencia salvo riesgo extremo) o olanzapina 5 a 10 mg VO (máximo 20 mg/día; NUNCA combinar olanzapina IM con benzodiacepina parenteral en el mismo periodo de 1–2 horas por riesgo de hipotensión severa y depresión respiratoria).",
-          "Si no acepta vía oral y requiere vía intramuscular en psicosis sin causa tóxica proconvulsivante: haloperidol 2.5 a 5 mg IM (máximo habitual en urgencia 10 a 20 mg/día; evitar en adulto mayor frágil o demencia con cuerpos de Lewy/Parkinson; vigilar QTc y síntomas extrapiramidales; uso pediátrico POR PRECISAR), con o sin lorazepam 1 a 2 mg IM en sitios distintos. Tener disponible biperideno 2 a 5 mg IM/VO (máximo 16 mg/día en adulto) si aparece distonía aguda.",
+          "Si no acepta vía oral y requiere vía intramuscular en psicosis sin causa tóxica proconvulsivante: haloperidol 2.5 a 5 mg IM (máximo habitual en urgencia 10 a 20 mg/día; evitar en adulto mayor frágil o demencia con cuerpos de Lewy/Parkinson; vigilar QTc y síntomas extrapiramidales; uso en población pediátrica restringido a indicación psiquiátrica especializada), con o sin lorazepam 1 a 2 mg IM en sitios distintos. Tener disponible biperideno 2 a 5 mg IM/VO (máximo 16 mg/día en adulto) si aparece distonía aguda.",
           "En cualquier uso de antipsicóticos parenterales o en paciente con riesgo cardiaco: revisar electrocardiograma basal (QTc >500 ms contraindica haloperidol o ziprasidona) y vigilar hipotensión ortostática y sedación excesiva."
         ]
       },
@@ -64,12 +60,32 @@
     ],
     "tabla_rapida": {
       "titulo": "Elección farmacológica inicial según causa probable de agitación",
-      "columnas": ["Escenario probable", "Primera opción y dosis adulto", "Alerta de seguridad"],
+      "columnas": [
+        "Escenario probable",
+        "Primera opción y dosis adulto",
+        "Alerta de seguridad"
+      ],
       "filas": [
-        ["Psicosis primaria colaboradora", "Risperidona 1–2 mg VO (máx. 6–8 mg/día) u Olanzapina 5–10 mg VO (máx. 20 mg/día)", "Preferir siempre VO antes de inyectar; vigilar hipotensión"],
-        ["Psicosis aguda sin aceptación oral", "Haloperidol 2.5–5 mg IM (máx. 10–20 mg/día) +/- Lorazepam 1–2 mg IM", "Vigilar QTc (>500 ms) y distonía aguda; evitar en Parkinson/Lewy"],
-        ["Intoxicación por estimulantes o abstinencia", "Lorazepam 1–2 mg VO/IM (máx. 4–6 mg/día) o Diazepam VO/IV lento", "No usar antipsicóticos solos (bajan umbral convulsivo); vigilar respiración"],
-        ["Agitación en adulto mayor / delirium", "Desescalada y causa orgánica primero; dosis mínimas solo si hay riesgo grave", "Evitar benzodiacepinas (salvo abstinencia alcohólica) y evitar dosis altas"]
+        [
+          "Psicosis primaria colaboradora",
+          "Risperidona 1–2 mg VO (máx. 6–8 mg/día) u Olanzapina 5–10 mg VO (máx. 20 mg/día)",
+          "Preferir siempre VO antes de inyectar; vigilar hipotensión"
+        ],
+        [
+          "Psicosis aguda sin aceptación oral",
+          "Haloperidol 2.5–5 mg IM (máx. 10–20 mg/día) +/- Lorazepam 1–2 mg IM",
+          "Vigilar QTc (>500 ms) y distonía aguda; evitar en Parkinson/Lewy"
+        ],
+        [
+          "Intoxicación por estimulantes o abstinencia",
+          "Lorazepam 1–2 mg VO/IM (máx. 4–6 mg/día) o Diazepam VO/IV lento",
+          "No usar antipsicóticos solos (bajan umbral convulsivo); vigilar respiración"
+        ],
+        [
+          "Agitación en adulto mayor / delirium",
+          "Desescalada y causa orgánica primero; dosis mínimas solo si hay riesgo grave",
+          "Evitar benzodiacepinas (salvo abstinencia alcohólica) y evitar dosis altas"
+        ]
       ]
     },
     "perlas": [

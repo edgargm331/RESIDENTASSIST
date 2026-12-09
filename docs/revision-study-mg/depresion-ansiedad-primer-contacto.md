@@ -1,6 +1,6 @@
 # 7. Depresión mayor y trastorno de ansiedad generalizada en primer contacto
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mg/depresion-ansiedad-primer-contacto.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mg/depresion-ansiedad-primer-contacto.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - NICE NG222 Depression in adults: treatment and management (2022)
 - ACP Clinical Guidelines: Nonpharmacologic and Pharmacologic Treatments of Adults in the Acute Phase of Major Depressive Disorder (2023)
 - NOM-025-SSA2-2014 para la prestación de servicios de salud en unidades de atención integral hospitalaria médico-psiquiátrica (2014)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento del trastorno depresivo y de ansiedad en el adulto: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -22,7 +21,7 @@ La depresión mayor y el trastorno de ansiedad generalizada son sumamente frecue
 ### Manejo de primera línea: psicoterapia y fármacos ISRS
 - En depresión leve o ansiedad leve: priorizar intervenciones psicosociales y psicoterapia basada en evidencia (terapia cognitivo-conductual, activación conductual, higiene del sueño y ejercicio físico regular) antes que fármacos de rutina (NICE NG222 2022; ACP 2023).
 - En depresión moderada-grave o ansiedad generalizada moderada-grave: combinar psicoterapia con un inhibidor selectivo de recaptura de serotonina (ISRS) o IRSN.
-- Dosis en adulto y máximos diarios: sertralina iniciar 25–50 mg VO cada 24 h (máximo 200 mg/día; perfil seguro en cardiopatía isquémica y embarazo/lactancia comparado con paroxetina; no requiere ajuste renal habitual, reducir en hepatopatía grave; uso pediátrico en TOC aprobado, depresión pediátrica manejo por especialidad POR PRECISAR); fluoxetina iniciar 20 mg VO por la mañana (máximo 80 mg/día; vida media muy larga con menor síndrome de discontinuación, mayor interacción CYP2D6); escitalopram iniciar 10 mg VO cada 24 h (máximo 20 mg/día en adulto; MÁXIMO 10 mg/día en >=65 años o hepatopatía por riesgo de prolongación de QTc); venlafaxina (IRSN útil en ansiedad o depresión con dolor) iniciar 37.5–75 mg/día liberación prolongada (máximo 225–375 mg/día según indicación; vigilar presión arterial y reducir dosis a la mitad en TFGe <30 mL/min).
+- Dosis en adulto y máximos diarios: sertralina iniciar 25–50 mg VO cada 24 h (máximo 200 mg/día; perfil seguro en cardiopatía isquémica y embarazo/lactancia comparado con paroxetina; no requiere ajuste renal habitual, reducir en hepatopatía grave; uso pediátrico en TOC aprobado, en depresión o ansiedad pediátrica referir para valoración y ajuste por psiquiatría infantil); fluoxetina iniciar 20 mg VO por la mañana (máximo 80 mg/día; vida media muy larga con menor síndrome de discontinuación, mayor interacción CYP2D6); escitalopram iniciar 10 mg VO cada 24 h (máximo 20 mg/día en adulto; MÁXIMO 10 mg/día en >=65 años o hepatopatía por riesgo de prolongación de QTc); venlafaxina (IRSN útil en ansiedad o depresión con dolor) iniciar 37.5–75 mg/día liberación prolongada (máximo 225–375 mg/día según indicación; vigilar presión arterial y reducir dosis a la mitad en TFGe <30 mL/min).
 
 ### Expectativas, seguimiento temprano, duración y retiro gradual
 - Informar explícitamente desde el día 1 que el antidepresivo NO actúa en 2 días: la mejoría clínica suele iniciar entre las 2 y 4 semanas, y la respuesta plena se evalúa entre 6 y 8 semanas. No abandonar por náusea o inquietud leve los primeros días.

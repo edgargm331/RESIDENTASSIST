@@ -1,6 +1,6 @@
 # 4. Pérdida súbita de la agudeza visual
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/oftalmo/perdida-subita-agudeza-visual.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/oftalmo/perdida-subita-agudeza-visual.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - AAO Preferred Practice Pattern: Retinal and Ophthalmic Artery Occlusions (2019)
 - EULAR Recommendations for the management of large vessel vasculitis (arteritis de células gigantes) (2018)
 - NOM-004-SSA3-2012: Del expediente clínico (México) (2012)
-- Guía de Práctica Clínica IMSS: Desprendimiento de retina y oclusiones vasculares retinianas (México) (POR PRECISAR)
 
 ## Resumen
 
@@ -24,7 +23,7 @@ La pérdida súbita de la agudeza visual no dolorosa o con dolor leve suele corr
 - La OACR no arterítica es un EQUIVALENTE DE EVENTO VASCULAR CEREBRAL ISQUÉMICO (AAO 2019 / AHA): obliga a activar estudio neurovascular urgente (tomografía o resonancia cerebral, ultrasonido Doppler carotídeo, electrocardiograma, ecocardiograma y perfil lipídico/glucémico) por alto riesgo de infarto cerebral simultáneo o recurrente.
 - Medidas oculares tempranas en ventana aguda (<4 a 6 horas, mientras valora oftalmología): reducir PIO para intentar desplazar el émbolo (acetazolamida, masaje ocular breve intermitente y paracentesis de cámara anterior por oftalmólogo), aunque su eficacia visual es limitada.
 - Arteritis de células gigantes (ACG / neuropatía óptica isquémica anterior arterítica): sospechar SIEMPRE en mayores de 50 años (típico >70 años) con pérdida visual súbita indolora, cefalea temporal, dolor al masticar (claudicación mandibular), sensibilidad del cuero cabelludo y elevación marcada de VSG y PCR; el fondo de ojo muestra disco óptico pálido edematoso («blanco tiza»).
-- Emergencia en ACG: iniciar corticosteroides sistémicos INMEDIATAMENTE sin esperar la biopsia de arteria temporal para evitar la ceguera bilateral en las siguientes 24 a 72 horas (metilprednisolona 500 a 1,000 mg IV al día por 3 días, máximo 1,000 mg/día en pulso, vigilando glucemia y presión arterial; sin ajuste renal específico; luego transición a prednisona 1 mg/kg/día VO, máximo habitual 60 a 80 mg/día o esquema de descenso POR PRECISAR).
+- Emergencia en ACG: iniciar corticosteroides sistémicos INMEDIATAMENTE sin esperar la biopsia de arteria temporal para evitar la ceguera bilateral en las siguientes 24 a 72 horas (metilprednisolona 500 a 1,000 mg IV al día por 3 días, máximo 1,000 mg/día en pulso, vigilando glucemia y presión arterial; sin ajuste renal específico; luego transición a prednisona 1 mg/kg/día VO, máximo 60 mg/día (EULAR 2018), con descenso gradual guiado por reumatología y respuesta clínica).
 
 ### Oclusión venosa, desprendimiento de retina y hemorragia vítrea
 - Oclusión de vena central de la retina (OVCR): pérdida visual unilateral indolora subaguda/súbita en pacientes hipertensos, diabéticos o con glaucoma; fondo de ojo clásico en «sangre y tormenta» (hemorragias en llama en los cuatro cuadrantes, venas dilatadas tortuosas, edema papilar y exudados algodonosos). Vigilar desarrollo de glaucoma neovascular hacia los 90 días.
@@ -215,7 +214,7 @@ Recibió la primera dosis de metilprednisolona 1,000 mg IV. Sus laboratorios mue
 
 ### Nodo `n3`
 Completados los 3 días de pulso intravenoso, la cefalea y claudicación mandibular remitieron y el ojo izquierdo se mantuvo 20/25. La biopsia confirmó arteritis de células gigantes.
-- ✅ Continuar transición a prednisona oral (aprox. 1 mg/kg/día, máximo habitual 60–80 mg/día) con descenso gradual guiado por reumatología/oftalmología, profilaxis ósea y seguimiento estrecho. → `fin_ok`
+- ✅ Continuar transición a prednisona oral (1 mg/kg/día, máximo 60 mg/día conforme a EULAR 2018) con descenso gradual guiado por reumatología/oftalmología, profilaxis ósea y seguimiento estrecho. → `fin_ok`
   - _Correcto: la arteritis de células gigantes requiere mantenimiento oral prolongado con descenso paulatino para evitar recaídas visuales._
 - ❌ Suspender bruscamente todo esteroide al tercer día porque ya desapareció la cefalea. → `fin_mal`
   - _Suspender de golpe los esteroides al tercer día provoca recaída inmediata y pérdida visual contralateral._

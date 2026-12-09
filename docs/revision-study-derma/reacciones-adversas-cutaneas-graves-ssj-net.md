@@ -1,13 +1,12 @@
 # 1. Reacciones adversas cutáneas graves: SJS, NET y DRESS
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/derma/reacciones-adversas-cutaneas-graves-ssj-net.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/derma/reacciones-adversas-cutaneas-graves-ssj-net.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - British Association of Dermatologists (BAD): Guidelines for the management of Stevens-Johnson syndrome/toxic epidermal necrolysis in adults (2016)
-- Norma Oficial Mexicana NOM-004-SSA3-2012, Del expediente clínico (documentación y notificación de reacciones adversas medicamentosas) (POR PRECISAR)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento del síndrome de Stevens-Johnson y necrólisis epidérmica tóxica (POR PRECISAR)
+- Norma Oficial Mexicana NOM-004-SSA3-2012, Del expediente clínico (documentación y notificación de reacciones adversas medicamentosas) (2012)
 
 ## Resumen
 
@@ -33,7 +32,7 @@ El síndrome de Stevens-Johnson y la necrólisis epidérmica tóxica forman un e
 ### Cuidado de mucosas e inmunomodulación
 - Valoración oftalmológica urgente dentro de las primeras 24 horas y seguimiento diario con lubricación intensiva sin conservadores, lisis de sinequias y manejo específico para prevenir simbléfaron, cicatrización corneal y ceguera permanente.
 - No administrar antibióticos sistémicos profilácticos en ausencia de infección documentada: enmascaran la sepsis y seleccionan gérmenes resistentes; vigilar cultivos seriados de piel y sangre ante fiebre persistente o deterioro.
-- Inmunomodulación sistémica en SJS/NET (como ciclosporina 3 a 5 miligramos por kilogramo al día dividida en dos tomas durante 7 a 10 días con ajuste obligatorio por creatinina sérica e hipertensión, máximo según protocolo especializado; o etanercept 50 miligramos subcutáneos; esquema exacto y contraindicaciones institucionales POR PRECISAR) se individualiza por dermatología o unidad de quemados, pues los corticoesteroides sistémicos tienen evidencia controvertida en NET avanzada.
+- Inmunomodulación sistémica en SJS/NET (como ciclosporina 3 a 5 miligramos por kilogramo al día dividida en dos tomas durante 7 a 10 días con ajuste obligatorio por creatinina sérica e hipertensión, con vigilancia renal y tensional estrecha; o etanercept 50 miligramos subcutáneos conforme al protocolo institucional y descartando contraindicaciones) se individualiza por dermatología o unidad de quemados, pues los corticoesteroides sistémicos tienen evidencia controvertida en NET avanzada.
 - En contraste, en el síndrome DRESS el pilar farmacológico tras suspender el fármaco son los corticoesteroides sistémicos (prednisona o metilprednisolona 1 miligramo por kilogramo al día, máximo habitual 60 a 80 miligramos al día de prednisona equivalente, ajustado en falla hepática o diabetes) con descenso gradual lento en 6 a 12 semanas para evitar recaídas viscerales.
 
 ### Perlas

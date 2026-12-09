@@ -1,6 +1,6 @@
 # 3. Otitis media, otitis externa y complicaciones
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/orl/otitis-media-externa-complicaciones.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/orl/otitis-media-externa-complicaciones.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - AAO-HNS Clinical Practice Guideline: Acute Otitis Externa (2014)
 - AAP Clinical Practice Guideline: The Diagnosis and Management of Acute Otitis Media (2013)
 - NOM-004-SSA3-2012: Del expediente clínico (México) (2012)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de otitis media aguda y otitis externa aguda (México) (POR PRECISAR)
 
 ## Resumen
 

@@ -1,13 +1,12 @@
 # 6. Hipertermia maligna: crisis en quirófano y dantroleno
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/anest/hipertermia-maligna-crisis-quirofano.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/anest/hipertermia-maligna-crisis-quirofano.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - European Malignant Hyperthermia Group (EMHG): Guideline for perioperative management of malignant hyperthermia-susceptible patients (2020)
-- Malignant Hyperthermia Association of the United States (MHAUS): Emergency Therapy for Malignant Hyperthermia (POR PRECISAR)
-- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (POR PRECISAR)
+- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (publicada DOF 2012) (2012)
 
 ## Resumen
 

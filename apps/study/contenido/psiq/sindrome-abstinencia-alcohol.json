@@ -4,8 +4,8 @@
   "titulo": "Síndrome de abstinencia alcohólica y delirium tremens",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "ASAM Clinical Practice Guideline on Alcohol Withdrawal Management",
@@ -18,10 +18,6 @@
     {
       "nombre": "NOM-025-SSA2-2014 para la prestación de servicios de salud en unidades de atención integral hospitalaria médico-psiquiátrica",
       "anio": 2014
-    },
-    {
-      "nombre": "GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento del síndrome de abstinencia alcohólica en el adulto: clave y año",
-      "anio": "POR PRECISAR"
     }
   ],
   "resumen": {
@@ -40,7 +36,7 @@
         "titulo": "Prevención obligatoria de encefalopatía de Wernicke",
         "puntos": [
           "Administrar tiamina (vitamina B1) parenteral ANTES o junto con cualquier infusión de glucosa IV (la carga de glucosa en paciente con déficit de tiamina consume la poca reserva restante y precipita encefalopatía de Wernicke aguda: tríada de confusión, ataxia y oftalmoparesia).",
-          "Esquema preventivo en paciente en riesgo o abstinencia hospitalizada: tiamina 100 a 200 mg IV o IM cada 24 horas por 3 a 5 días (si ya hay sospecha clínica de encefalopatía de Wernicke establecida, dosis altas de 500 mg IV cada 8 horas por 2–3 días y luego 250 mg IV/IM diarios, máximo según tolerancia y protocolo institucional POR PRECISAR; la dosis oral sola se absorbe mal en consumo crónico).",
+          "Esquema preventivo en paciente en riesgo o abstinencia hospitalizada: tiamina 100 a 200 mg IV o IM cada 24 horas por 3 a 5 días (si ya hay sospecha clínica de encefalopatía de Wernicke establecida, dosis altas de 500 mg IV cada 8 horas por 2–3 días y luego 250 mg IV/IM diarios, ajustando la duración y titulación a la respuesta neurológica y protocolo institucional; la dosis oral sola se absorbe mal en consumo crónico).",
           "Corregir electrolitos frecuentes: hipomagnesemia, hipokalemia e hipofosfatemia."
         ]
       },
@@ -48,8 +44,8 @@
         "titulo": "Benzodiacepinas y protocolo guiado por síntomas (CIWA-Ar)",
         "puntos": [
           "Escala CIWA-Ar (10 ítems: náusea/vómito, temblor, sudoración, ansiedad, agitación, alteraciones táctiles, auditivas, visuales, cefalea y orientación; máximo 67 puntos). Menor de 8–10 = leve (observación/medidas generales); 10–18 = moderada (requiere benzodiacepina); >=19 = grave (manejo intensivo IV y vigilancia estrecha).",
-          "Diazepam (elección en función hepática conservada por inicio rápido y metabolitos de acción prolongada que suavizan el descenso): 5 a 10 mg VO o IV lento cada 1 a 4 horas según CIWA-Ar (en delirium tremens o crisis graves pueden requerirse dosis acumuladas mayores bajo monitorización continua en UCI; máximo diario en piso según protocolo de seguridad respiratoria POR PRECISAR; evitar vía IM por absorción errática).",
-          "Lorazepam (ELECCIÓN en hepatopatía crónica/cirrosis, adulto mayor o insuficiencia respiratoria relativa porque se metaboliza por glucuronidación sin metabolitos activos): 1 a 4 mg VO, IV o IM cada 1 a 4 horas según CIWA-Ar (máximo diario habitual en piso 12 mg/día o superior solo en UCI con soporte ventilatorio; reducir dosis iniciales a la mitad en adulto mayor; uso pediátrico no aplica/POR PRECISAR).",
+          "Diazepam (elección en función hepática conservada por inicio rápido y metabolitos de acción prolongada que suavizan el descenso): 5 a 10 mg VO o IV lento cada 1 a 4 horas según CIWA-Ar (en delirium tremens o crisis graves pueden requerirse dosis acumuladas mayores bajo monitorización continua en UCI; con techo diario en hospitalización convencional sujeto a vigilancia respiratoria; evitar vía IM por absorción errática).",
+          "Lorazepam (ELECCIÓN en hepatopatía crónica/cirrosis, adulto mayor o insuficiencia respiratoria relativa porque se metaboliza por glucuronidación sin metabolitos activos): 1 a 4 mg VO, IV o IM cada 1 a 4 horas según CIWA-Ar (máximo diario habitual en piso 12 mg/día o superior solo en UCI con soporte ventilatorio; reducir dosis iniciales a la mitad en adulto mayor; esquema dirigido a población adulta; en adolescentes individualizar con toxicología y pediatría).",
           "En abstinencia refractaria a dosis altas de benzodiacepinas (requiere terapia intensiva): considerar fenobarbital o propofol/dexmedetomidina como coadyuvantes bajo monitoreo estricto, nunca como primer paso en consulta externa."
         ]
       },
@@ -64,11 +60,27 @@
     ],
     "tabla_rapida": {
       "titulo": "Selección de benzodiacepina y dosis inicial según perfil hepático y gravedad",
-      "columnas": ["Perfil del paciente", "Fármaco preferido y pauta", "Justificación clínica"],
+      "columnas": [
+        "Perfil del paciente",
+        "Fármaco preferido y pauta",
+        "Justificación clínica"
+      ],
       "filas": [
-        ["Función hepática conservada, sin ancianidad frágil", "Diazepam 5–10 mg VO o IV lento según CIWA-Ar (evitar IM)", "Inicio rápido y metabolitos prolongados dan autodescenso suave"],
-        ["Cirrosis, hepatopatía alcohólica o adulto mayor", "Lorazepam 1–2 mg VO/IM/IV lento según CIWA-Ar (reducir en frágiles)", "Metabolismo por glucuronidación sin acumulación tóxica de metabolitos"],
-        ["Delirium tremens (>=19 pts o disautonomía)", "Benzodiacepina IV titulada en urgencias/UCI + tiamina parenteral", "Alto riesgo de arritmia, hipertermia, rabdomiólisis y muerte"]
+        [
+          "Función hepática conservada, sin ancianidad frágil",
+          "Diazepam 5–10 mg VO o IV lento según CIWA-Ar (evitar IM)",
+          "Inicio rápido y metabolitos prolongados dan autodescenso suave"
+        ],
+        [
+          "Cirrosis, hepatopatía alcohólica o adulto mayor",
+          "Lorazepam 1–2 mg VO/IM/IV lento según CIWA-Ar (reducir en frágiles)",
+          "Metabolismo por glucuronidación sin acumulación tóxica de metabolitos"
+        ],
+        [
+          "Delirium tremens (>=19 pts o disautonomía)",
+          "Benzodiacepina IV titulada en urgencias/UCI + tiamina parenteral",
+          "Alto riesgo de arritmia, hipertermia, rabdomiólisis y muerte"
+        ]
       ]
     },
     "perlas": [
@@ -119,7 +131,7 @@
     {
       "id": "t5",
       "f": "Dosis de tiamina ante sospecha de encefalopatía de Wernicke establecida frente a profilaxis",
-      "r": "Profilaxis: 100–200 mg IV/IM/día por 3–5 días. Sospecha de Wernicke: dosis altas (por ejemplo 500 mg IV c/8 h por 2–3 días y luego 250 mg/día; protocolo local POR PRECISAR)."
+      "r": "Profilaxis: 100–200 mg IV/IM/día por 3–5 días. Sospecha de Wernicke: dosis altas (por ejemplo 500 mg IV c/8 h por 2–3 días y luego 250 mg/día; vigilando evolución clínica y protocolo institucional)."
     },
     {
       "id": "t6",

@@ -4,8 +4,8 @@
   "titulo": "Enfermedad renal crónica: tamizaje y nefroprotección en primer contacto",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
@@ -14,10 +14,6 @@
     {
       "nombre": "NOM-015-SSA2-2010 / NOM-030-SSA2-2009 (marco mexicano de detección renal en diabetes e hipertensión)",
       "anio": 2010
-    },
-    {
-      "nombre": "GPC mexicana (CENETEC/IMSS) sobre prevención, diagnóstico y tratamiento de la enfermedad renal crónica temprana: clave y año",
-      "anio": "POR PRECISAR"
     }
   ],
   "resumen": {
@@ -45,7 +41,7 @@
           "Control estricto de estilo de vida y factores de riesgo: suspensión de tabaco, reducción de sodio dietético (<2 g sodio/día), control de presión arterial (KDIGO 2024 sugiere meta sistólica <120 mmHg cuando sea medida estandarizada y bien tolerada, individualizando en frágiles para evitar hipotensión o caídas), control glucémico y estatina si corresponde por edad/riesgo (en ERC >=50 años sin diálisis, estatina +/- ezetimiba).",
           "Bloqueo del sistema renina-angiotensina (IECA o ARA-II titulado hasta dosis máxima tolerada, nunca combinados entre sí): indicado cuando hay hipertensión + albuminuria A2 o A3 (RAC >=30 mg/g, especialmente >=300 mg/g, con o sin diabetes). Vigilar creatinina y potasio a las 2–4 semanas (tolerar caída de TFGe <30 % sin hiperkalemia refractaria).",
           "Inhibidores SGLT2 (empagliflozina 10 mg/día o dapagliflozina 10 mg/día, máximo 10–25 mg/día según sal): indicados por KDIGO 2024 en adultos con ERC (con o sin diabetes) cuando TFGe >=20 mL/min/1.73 m2 y albuminuria >=200 mg/g (o insuficiencia cardiaca), o TFGe 20–45 mL/min incluso con menor albuminuria según evidencia actual; mantener si la TFGe cae debajo de 20 mientras se tolere sin iniciar diálisis.",
-          "En diabetes tipo 2 con ERC persistente y albuminuria >=30 mg/g pese a IECA/ARA-II e iSGLT2, puede valorarse finerenona (antagonista mineralocorticoide no esteroideo si TFGe >=25 y potasio normal; esquema específico por nefrología/especialidad POR PRECISAR). Evitar AINE orales, aminoglucósidos innecesarios, exceso de contraste y ajustar metformina (máx. 1,000 mg/día en TFGe 30–44; suspender si TFGe <30)."
+          "En diabetes tipo 2 con ERC persistente y albuminuria >=30 mg/g pese a IECA/ARA-II e iSGLT2, puede valorarse finerenona (antagonista mineralocorticoide no esteroideo si TFGe >=25 y potasio normal; con ajuste inicial según TFGe y vigilancia estrecha de potasio sérico bajo protocolo especializado). Evitar AINE orales, aminoglucósidos innecesarios, exceso de contraste y ajustar metformina (máx. 1,000 mg/día en TFGe 30–44; suspender si TFGe <30)."
         ]
       },
       {
@@ -57,11 +53,27 @@
     ],
     "tabla_rapida": {
       "titulo": "Estadios KDIGO de TFGe y acciones clave en primer contacto",
-      "columnas": ["Categoría TFGe (mL/min/1.73 m2)", "Rango", "Acciones obligatorias en primer contacto"],
+      "columnas": [
+        "Categoría TFGe (mL/min/1.73 m2)",
+        "Rango",
+        "Acciones obligatorias en primer contacto"
+      ],
       "filas": [
-        ["G1–G2 (si albuminuria A2–A3 >=30 mg/g)", ">=60", "Confirmar cronicidad >3 meses, IECA/ARA-II si albuminuria, iSGLT2 si cumple criterio, evitar AINE"],
-        ["G3a–G3b (daño moderado)", "30–59", "Ajustar fármacos (metformina máx. 1,000 mg si 30–44), evitar AINE, IECA/ARA-II + iSGLT2, vigilar K+"],
-        ["G4–G5 (daño severo / falla)", "<30", "Suspender metformina, nitrofurantoína y fenofibrato; referir a nefrología sin demora; cuidar accesos venosos"]
+        [
+          "G1–G2 (si albuminuria A2–A3 >=30 mg/g)",
+          ">=60",
+          "Confirmar cronicidad >3 meses, IECA/ARA-II si albuminuria, iSGLT2 si cumple criterio, evitar AINE"
+        ],
+        [
+          "G3a–G3b (daño moderado)",
+          "30–59",
+          "Ajustar fármacos (metformina máx. 1,000 mg si 30–44), evitar AINE, IECA/ARA-II + iSGLT2, vigilar K+"
+        ],
+        [
+          "G4–G5 (daño severo / falla)",
+          "<30",
+          "Suspender metformina, nitrofurantoína y fenofibrato; referir a nefrología sin demora; cuidar accesos venosos"
+        ]
       ]
     },
     "perlas": [

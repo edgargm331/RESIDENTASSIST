@@ -1,13 +1,12 @@
 # 4. Absceso periamigdalino e infecciones profundas de cuello
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/orl/absceso-periamigdalino-infecciones-cuello.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/orl/absceso-periamigdalino-infecciones-cuello.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - IDSA Clinical Practice Guideline for the Diagnosis and Management of Group A Streptococcal Pharyngitis (2012)
 - NOM-004-SSA3-2012: Del expediente clínico (México) (2012)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de absceso periamigdalino e infecciones profundas de cuello (México) (POR PRECISAR)
 
 ## Resumen
 

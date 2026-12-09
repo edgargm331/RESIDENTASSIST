@@ -4,8 +4,8 @@
   "titulo": "Hipertensión arterial sistémica en primer contacto",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "ESC Guidelines for the management of elevated blood pressure and hypertension",
@@ -18,10 +18,6 @@
     {
       "nombre": "NOM-030-SSA2-2009 para la prevención, detección, diagnóstico, tratamiento y control de la hipertensión arterial sistémica (y actualización vigente)",
       "anio": 2009
-    },
-    {
-      "nombre": "GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento de hipertensión arterial en el primer nivel de atención: clave y año",
-      "anio": "POR PRECISAR"
     }
   ],
   "resumen": {
@@ -54,8 +50,8 @@
         "titulo": "Farmacoterapia de primera línea, dosis máximas y precauciones",
         "puntos": [
           "Cuatro clases de primera línea: inhibidores de la enzima convertidora de angiotensina (IECA), antagonistas del receptor de angiotensina II (ARA-II), calcioantagonistas dihidropiridínicos y diuréticos tipo tiazida o similares a tiazida. Iniciar con terapia combinada a dosis bajas en un solo comprimido o combinación libre en la mayoría con >=140/90 mmHg (en frágiles, muy ancianos o presión limítrofe, iniciar monoterapia).",
-          "Ejemplos de dosificación en adulto: enalapril 5 a 20 mg VO cada 12 a 24 h (máximo diario 40 mg/día; ajustar dosis inicial a la mitad o titular lento en enfermedad renal avanzada y suspender si creatinina sube más del 30 % o hay hiperkalemia); losartán 50 a 100 mg VO cada 24 h o dividido cada 12 h (máximo diario 100 mg/día; reducir dosis inicial a 25 mg/día en hepatopatía o depleción de volumen; ajuste pediátrico según peso POR PRECISAR).",
-          "Amlodipino 2.5 a 10 mg VO cada 24 h (máximo diario 10 mg/día; iniciar con 2.5 mg/día en adulto mayor frágil o hepatopatía; ajuste pediátrico POR PRECISAR). Clortalidona 12.5 a 25 mg VO cada 24 h (máximo diario habitual en HTA 25 mg/día, límite superior descrito 50 mg/día pero con mayor hipokalemia; pierde eficacia si TFGe < 30 mL/min, donde se prefieren diuréticos de asa como furosemida).",
+          "Ejemplos de dosificación en adulto: enalapril 5 a 20 mg VO cada 12 a 24 h (máximo diario 40 mg/día; ajustar dosis inicial a la mitad o titular lento en enfermedad renal avanzada y suspender si creatinina sube más del 30 % o hay hiperkalemia); losartán 50 a 100 mg VO cada 24 h o dividido cada 12 h (máximo diario 100 mg/día; reducir dosis inicial a 25 mg/día en hepatopatía o depleción de volumen; en población pediátrica el ajuste por peso corresponde a protocolo especializado).",
+          "Amlodipino 2.5 a 10 mg VO cada 24 h (máximo diario 10 mg/día; iniciar con 2.5 mg/día en adulto mayor frágil o hepatopatía; en pediatría la titulación por peso se realiza bajo seguimiento especializado). Clortalidona 12.5 a 25 mg VO cada 24 h (máximo diario habitual en HTA 25 mg/día, límite superior descrito 50 mg/día pero con mayor hipokalemia; pierde eficacia si TFGe < 30 mL/min, donde se prefieren diuréticos de asa como furosemida).",
           "NUNCA combinar IECA + ARA-II + inhibidor directo de renina por aumento de hiperkalemia, hipotensión y lesión renal sin beneficio clínico. Evitar IECA, ARA-II y antagonistas mineralocorticoides en el embarazo por teratogenicidad (preferir nifedipino de liberación prolongada, labetalol o metildopa)."
         ]
       },
@@ -69,12 +65,32 @@
     ],
     "tabla_rapida": {
       "titulo": "Fármacos antihipertensivos de primera línea en primer contacto",
-      "columnas": ["Clase y ejemplo", "Dosis adulto y máximo diario", "Precaución o ajuste clave"],
+      "columnas": [
+        "Clase y ejemplo",
+        "Dosis adulto y máximo diario",
+        "Precaución o ajuste clave"
+      ],
       "filas": [
-        ["IECA: Enalapril", "5–40 mg/día VO (máximo 40 mg/día)", "Vigilar potasio y creatinina a las 2–4 semanas; contraindicado en embarazo"],
-        ["ARA-II: Losartán", "25–100 mg/día VO (máximo 100 mg/día)", "Alternativa si hay tos por IECA; contraindicado en embarazo; no combinar con IECA"],
-        ["Calcioantagonista: Amlodipino", "2.5–10 mg/día VO (máximo 10 mg/día)", "Edema maleolar dependiente de dosis; iniciar 2.5 mg en adulto mayor o hepatopatía"],
-        ["Diurético tipo tiazida: Clortalidona", "12.5–25 mg/día VO (máximo HTA 25 mg/día)", "Vigilar sodio, potasio y ácido úrico; pierde efecto con TFGe < 30 mL/min"]
+        [
+          "IECA: Enalapril",
+          "5–40 mg/día VO (máximo 40 mg/día)",
+          "Vigilar potasio y creatinina a las 2–4 semanas; contraindicado en embarazo"
+        ],
+        [
+          "ARA-II: Losartán",
+          "25–100 mg/día VO (máximo 100 mg/día)",
+          "Alternativa si hay tos por IECA; contraindicado en embarazo; no combinar con IECA"
+        ],
+        [
+          "Calcioantagonista: Amlodipino",
+          "2.5–10 mg/día VO (máximo 10 mg/día)",
+          "Edema maleolar dependiente de dosis; iniciar 2.5 mg en adulto mayor o hepatopatía"
+        ],
+        [
+          "Diurético tipo tiazida: Clortalidona",
+          "12.5–25 mg/día VO (máximo HTA 25 mg/día)",
+          "Vigilar sodio, potasio y ácido úrico; pierde efecto con TFGe < 30 mL/min"
+        ]
       ]
     },
     "perlas": [

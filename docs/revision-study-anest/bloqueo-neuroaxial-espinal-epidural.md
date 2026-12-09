@@ -1,12 +1,12 @@
 # 3. Bloqueo neuroaxial: espinal, epidural y seguridad
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/anest/bloqueo-neuroaxial-espinal-epidural.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/anest/bloqueo-neuroaxial-espinal-epidural.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- American Society of Regional Anesthesia and Pain Medicine (ASRA): Regional Anesthesia in the Patient Receiving Antithrombotic or Thrombolytic Therapy (4th Edition) (2018)
-- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (POR PRECISAR)
+- American Society of Regional Anesthesia and Pain Medicine (ASRA): Regional Anesthesia in the Patient Receiving Antithrombotic or Thrombolytic Therapy (5th Edition, Kopp SL et al., Reg Anesth Pain Med) (2025)
+- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (publicada DOF 2012) (2012)
 - American Society of Anesthesiologists (ASA): Practice Guidelines for Obstetric Anesthesia (manejo neuroaxial e hipotensión) (2016)
 
 ## Resumen
@@ -22,14 +22,14 @@ Los bloqueos neuroaxiales (subaracnoideo o espinal y epidural) brindan anestesia
 ### Dosis máximas, dosis de prueba y ajustes
 - Bupivacaína hiperbárica espinal habitual en adultos: 7.5 a 15 miligramos según cirugía (máximo intratecal habitual 15 a 20 miligramos; reducir 20 a 30 por ciento en embarazo avanzado y adultos mayores por menor volumen de líquido cefalorraquídeo y mayor sensibilidad).
 - Para administración epidural (o bloqueo regional parenteral): bupivacaína dosis máxima 2 a 2.5 miligramos por kilogramo sin epinefrina (máximo absoluto 150 a 175 miligramos) y hasta 3 miligramos por kilogramo con epinefrina (máximo absoluto 225 miligramos). Lidocaína dosis máxima sin epinefrina 4.5 miligramos por kilogramo (máximo absoluto 300 miligramos) y con epinefrina 7 miligramos por kilogramo (máximo absoluto 500 miligramos). Evitar lidocaína intratecal por su asociación con síntomas neurológicos transitorios.
-- En población pediátrica (por ejemplo bloqueo caudal o epidural) y en pacientes con uremia avanzada o hepatopatía grave, ajustar estrictamente por peso ideal y reducir dosis máxima (ajuste exacto por edad neonatal POR PRECISAR).
+- En población pediátrica (por ejemplo bloqueo caudal o epidural) y en pacientes con uremia avanzada o hepatopatía grave, ajustar estrictamente por peso ideal y reducir dosis máxima (ajustando estrictamente el volumen y la dosis por edad posconcepcional y peso según protocolo de anestesia pediátrica y neonatal).
 - Dosis de prueba epidural clásica tras colocar catéter: 3 mililitros de lidocaína al 1.5 por ciento o 2 por ciento con epinefrina 1 en 200,000 (contiene 45 a 60 miligramos de lidocaína y 15 microgramos de epinefrina). Un aumento de frecuencia cardiaca mayor o igual a 20 latidos por minuto (o mayor de 20 por ciento) dentro del primer minuto sugiere catéter intravascular; bloqueo motor o sensitivo rápido en menos de 5 minutos sugiere catéter intratecal.
 
-### Contraindicaciones y anticoagulación (ASRA 2018)
+### Contraindicaciones y anticoagulación (ASRA 5.ª ed., 2025)
 - Contraindicaciones absolutas: rechazo del paciente, infección en el sitio de punción, coagulopatía clínica grave o trombocitopenia severa sin corregir, hipertensión intracraneal con riesgo de herniación, choque hipovolémico no reanimado y estenosis aórtica crítica.
 - Heparina no fraccionada subcutánea profiláctica (5,000 unidades dos veces al día): esperar 4 a 6 horas tras la última dosis antes de punción o retiro de catéter (revisar plaquetas si lleva más de 4 días). En dosis terapéuticas intravenosas: suspender 4 a 6 horas y confirmar tiempo de tromboplastina parcial activada normal.
 - Heparina de bajo peso molecular (enoxaparina): dosis profiláctica (40 miligramos cada 24 horas) requiere esperar mínimo 12 horas antes de punción o retiro y esperar 4 horas tras el procedimiento antes de reiniciar; dosis terapéutica (1 miligramo por kilogramo cada 12 horas) exige esperar mínimo 24 horas antes de punción.
-- Antiagregantes y anticoagulantes orales: ácido acetilsalicílico y antiinflamatorios no esteroideos solos no contraindican bloqueo neuroaxial. Clopidogrel suspender 5 a 7 días; ticagrelor 5 días; warfarina suspender ~5 días y comprobar razón internacional normalizada (INR) menor o igual a 1.4; rivaroxabán y apixabán en dosis terapéutica suspender 72 horas con función renal normal (prolongar intervalo si depuración renal disminuida; esquema exacto por depuración POR PRECISAR).
+- Antiagregantes y anticoagulantes orales: ácido acetilsalicílico y antiinflamatorios no esteroideos solos no contraindican bloqueo neuroaxial. Clopidogrel suspender 5 a 7 días; ticagrelor 5 días; warfarina suspender ~5 días y comprobar razón internacional normalizada (INR) menor o igual a 1.4. Conforme a ASRA 5.ª ed. (2025): en dosis alta o terapéutica suspender apixabán, rivaroxabán o edoxabán al menos 72 horas (prolongar intervalo según depuración de creatinina); en dosis baja profiláctica suspender apixabán (2.5 mg cada 12 h) al menos 36 horas y rivaroxabán (10 mg/día) al menos 24 horas (30 horas si depuración de creatinina menor de 30 mL/min); reiniciar tras punción o retiro de catéter en al menos 24 horas para dosis alta y 6 horas para dosis baja.
 
 ### Complicaciones agudas y su manejo inmediato
 - Hipotensión arterial tras bloqueo simpático (especialmente en niveles por arriba de T4 a T6 o en embarazadas con compresión aortocava): lateralizar útero a la izquierda si es gestante, administrar carga rápida de cristaloide y vasopresor titulado: fenilefrina 50 a 100 microgramos intravenosos en bolo (máximo inicial titulado según respuesta) o efedrina 5 a 10 miligramos intravenosos en bolo (máximo habitual 50 miligramos en bolos acumulados antes de escalar a infusión).
@@ -43,7 +43,7 @@ Los bloqueos neuroaxiales (subaracnoideo o espinal y epidural) brindan anestesia
 - En obstetricia, si un bloqueo neuroaxial causa hipotensión, las náuseas súbitas suelen ser el primer síntoma de hipoperfusión cerebral antes de que el monitor termine de ciclar la presión.
 
 ### Qué cambió
-- **2018:** La cuarta edición de las guías ASRA 2018 estandarizó intervalos estrictos para anticoagulantes orales directos (72 horas para dosis terapéuticas de rivaroxabán y apixabán en función renal normal) y equiparó el riesgo del retiro de catéter al de su colocación.
+- **2018:** La quinta edición de las guías ASRA (2025) precisó ventanas diferenciadas para anticoagulantes orales directos (≥ 72 h en dosis alta; ≥ 36 h en apixabán dosis baja y ≥ 24 h en rivaroxabán dosis baja, o 30 h si DCr < 30 mL/min; reinicio ≥ 24 h dosis alta y ≥ 6 h dosis baja) y mantuvo la equiparación de riesgo entre colocación y retiro del catéter.
 
 ## Tarjetas (13)
 
@@ -54,7 +54,7 @@ Los bloqueos neuroaxiales (subaracnoideo o espinal y epidural) brindan anestesia
 - **t5.** ¿Cuánto tiempo debe esperarse tras enoxaparina terapéutica (cada 12 h) antes de un bloqueo neuroaxial? → Mínimo 24 horas antes de la punción neuroaxial.
 - **t6.** ¿El ácido acetilsalicílico o los antiinflamatorios no esteroideos solos contraindican un bloqueo neuroaxial? → No; según ASRA 2018 no aumentan de forma aislada el riesgo de hematoma epidural si no se combinan con otros antitrombóticos.
 - **t7.** ¿Cuánto tiempo antes debe suspenderse clopidogrel antes de punción neuroaxial? → 5 a 7 días según guías ASRA 2018.
-- **t8.** ¿Cuál es el intervalo de suspensión de rivaroxabán o apixabán en dosis terapéutica con función renal normal? → 72 horas antes de la punción o retiro del catéter (prolongar si hay insuficiencia renal).
+- **t8.** ¿Cuál es el intervalo de suspensión de rivaroxabán o apixabán en dosis terapéutica con función renal normal? → En dosis alta o terapéutica: ≥ 72 horas antes de punción o retiro (prolongar en deterioro renal); en dosis baja: ≥ 36 h para apixabán (2.5 mg c/12 h) y ≥ 24 h para rivaroxabán 10 mg/día (30 h si DCr < 30 mL/min). Reinicio: ≥ 24 h dosis alta, ≥ 6 h dosis baja (ASRA 2025).
 - **t9.** ¿Por qué no se recomienda usar lidocaína hiperbárica por vía intratecal? → Por su elevada incidencia de síntomas neurológicos transitorios (dolor glúteo o radicular posoperatorio); se prefiere bupivacaína.
 - **t10.** ¿Cuáles son los datos clínicos de alarma de un hematoma epidural? → Dolor lumbar intenso de nueva aparición, debilidad motora progresiva o que no cede tras terminar el efecto esperado del anestésico, y disfunción vesical o rectal.
 - **t11.** ¿Qué ventana de tiempo existe para descompresión quirúrgica en hematoma epidural con déficit neurológico? → Urgencia absoluta: resonancia magnética inmediata y laminectomía descompresiva idealmente dentro de las primeras 6 a 8 horas desde el inicio del déficit.

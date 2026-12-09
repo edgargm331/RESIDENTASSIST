@@ -1,6 +1,6 @@
 # 2. Tomografía de cráneo en trauma y EVC agudo
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/radio/tomografia-craneo-trauma-evc.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/radio/tomografia-craneo-trauma-evc.json`
 
 [← Volver al índice](LEEME.md)
 

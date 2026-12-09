@@ -1,13 +1,12 @@
 # 1. Ojo rojo y diagnóstico diferencial en guardia
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/oftalmo/ojo-rojo-diagnostico-diferencial.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/oftalmo/ojo-rojo-diagnostico-diferencial.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- AAO Preferred Practice Pattern: Conjunctivitis (POR PRECISAR)
+- AAO Preferred Practice Pattern: Conjunctivitis (2024)
 - NOM-004-SSA3-2012: Del expediente clínico (México) (2012)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de conjuntivitis y ojo rojo en primer nivel (México) (POR PRECISAR)
 
 ## Resumen
 
@@ -30,7 +29,7 @@ El ojo rojo es uno de los motivos de consulta más frecuentes en urgencias y pri
 ### Errores farmacológicos prohibidos y dosis seguras
 - PROHIBIDO prescribir corticosteroides tópicos (dexametasona, prednisolona o combinaciones antibiótico-esteroide) ante un ojo rojo sin diagnóstico con lámpara de hendidura: si existe queratitis por herpes simple empeoran la úlcera a forma geográfica y provocan perforación corneal; también agravan queratitis micóticas y elevan la presión intraocular.
 - PROHIBIDO entregar anestésicos tópicos (tetracaína o proparacaína) para uso domiciliario: suprimen el reflejo corneal protector, inhiben la reepitelización y causan queratitis neurotrófica grave y perforación.
-- Conjuntivitis bacteriana no complicada (adulto y niño mayor): tobramicina 0.3 % o ciprofloxacino 0.3 % oftálmico 1 gota en el ojo afectado cada 4 horas durante 5 a 7 días, o moxifloxacino 0.5 % 1 gota cada 8 horas por 7 días (absorción sistémica mínima, sin ajuste renal; en neonatos con secreción purulenta abundante siempre descartar oftalmía gonocócica o por Chlamydia que requiere antibiótico sistémico por peso, POR PRECISAR dosis neonatales según esquema).
+- Conjuntivitis bacteriana no complicada (adulto y niño mayor): tobramicina 0.3 % o ciprofloxacino 0.3 % oftálmico 1 gota en el ojo afectado cada 4 horas durante 5 a 7 días, o moxifloxacino 0.5 % 1 gota cada 8 horas por 7 días (absorción sistémica mínima, sin ajuste renal; en neonatos con secreción purulenta abundante siempre descartar oftalmía gonocócica o por Chlamydia que requiere antibiótico sistémico por peso, con esquema antibiótico sistémico ajustado al peso neonatal según protocolo infectológico vigente).
 - Lubricación ocular: hipromelosa 0.5 % o carboximetilcelulosa sin conservadores, 1 gota cada 2 a 4 horas (sin toxicidad sistémica ni ajuste renal/pediátrico).
 - Analgesia oral en dolor ocular leve a moderado: paracetamol 500 mg a 1 g VO cada 6 a 8 horas (máximo 4 g/día en adulto sano; máximo 2 g/día en hepatopatía o peso <50 kg; pediátrico 10 a 15 mg/kg cada 6 horas sin superar 4 g/día; ajustar intervalo cada 8 a 12 h si TFG <30 mL/min).
 

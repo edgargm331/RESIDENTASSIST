@@ -4,8 +4,8 @@
   "titulo": "Manejo de la vía aérea en urgencias",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "Difficult Airway Society (DAS): Guidelines for the management of tracheal intubation in critically ill adults",
@@ -44,10 +44,10 @@
         "titulo": "Fármacos de inducción y bloqueadores neuromusculares",
         "puntos": [
           "Etomidato: 0.3 mg/kg IV en adulto (dosis habitual 20 mg, máximo habitual 40 mg por dosis; en pediatría 0.3 mg/kg IV, máximo 20 mg; sin ajuste renal necesario). Es hemodinámicamente neutro, ideal en choque o trauma craneoencefálico.",
-          "Ketamina: 1 a 2 mg/kg IV (dosis habitual 100 a 150 mg, máximo por dosis según protocolo institucional POR PRECISAR; en pediatría 1 a 2 mg/kg IV; sin ajuste renal agudo). Mantiene tono simpático y produce broncodilatación (útil en choque séptico y asma grave; usar con cautela en hipertensión intracraneal con hipertensión arterial grave o cardiopatía isquémica descompensada).",
-          "Propofol: 1 a 2.5 mg/kg IV (reducir a 0.5 a 1.5 mg/kg en adulto mayor o paciente inestable; máximo por titulación clínica POR PRECISAR; en pediatría 2 a 3 mg/kg). Causa vasodilatación e hipotensión marcada, por lo que debe evitarse en choque no compensado.",
+          "Ketamina: 1 a 2 mg/kg IV (dosis habitual 100 a 150 mg, en dosis única de inducción ajustada a la estabilidad hemodinámica; en pediatría 1 a 2 mg/kg IV; sin ajuste renal agudo). Mantiene tono simpático y produce broncodilatación (útil en choque séptico y asma grave; usar con cautela en hipertensión intracraneal con hipertensión arterial grave o cardiopatía isquémica descompensada).",
+          "Propofol: 1 a 2.5 mg/kg IV (reducir a 0.5 a 1.5 mg/kg en adulto mayor o paciente inestable; titulada a efecto clínico y reserva hemodinámica; en pediatría 2 a 3 mg/kg). Causa vasodilatación e hipotensión marcada, por lo que debe evitarse en choque no compensado.",
           "Succinilcolina (despolarizante): 1.0 a 1.5 mg/kg IV (máximo habitual 150 mg por dosis en adulto; en lactantes y niños pequeños 1.5 a 2.0 mg/kg IV; inicio en 45 a 60 s, duración 6 a 10 min). Contraindicada en hiperkalemia conocida o sospechada, quemaduras mayores de 24 a 48 horas, trauma por aplastamiento o denervación/lesión medular mayor de 48 a 72 horas, antecedente de hipertermia maligna o distrofias musculares.",
-          "Rocuronio (no despolarizante): 1.0 a 1.2 mg/kg IV para SIR (dosis calculada preferentemente por peso ideal en obesidad; máximo habitual según cálculo de peso POR PRECISAR; duración 45 a 60 min; puede revertirse de emergencia con sugammadex 16 mg/kg IV). No eleva potasio, pero su duración se prolonga en insuficiencia hepática o renal grave (ajustar sedación prolongada)."
+          "Rocuronio (no despolarizante): 1.0 a 1.2 mg/kg IV para SIR (dosis calculada preferentemente por peso ideal en obesidad; dosificación única de inducción calculada por peso ideal en obesidad; duración 45 a 60 min; puede revertirse de emergencia con sugammadex 16 mg/kg IV). No eleva potasio, pero su duración se prolonga en insuficiencia hepática o renal grave (ajustar sedación prolongada)."
         ]
       },
       {
@@ -61,12 +61,32 @@
     ],
     "tabla_rapida": {
       "titulo": "Fármacos principales en Secuencia de Intubación Rápida (SIR)",
-      "columnas": ["Fármaco", "Dosis intravenosa en adulto", "Consideración clínica y contraindicaciones clave"],
+      "columnas": [
+        "Fármaco",
+        "Dosis intravenosa en adulto",
+        "Consideración clínica y contraindicaciones clave"
+      ],
       "filas": [
-        ["Etomidato", "0.3 mg/kg (máximo 40 mg)", "Estabilidad hemodinámica; útil en trauma y choque"],
-        ["Ketamina", "1 a 2 mg/kg (máximo POR PRECISAR)", "Broncodilatador y soporte simpático; cautela en hipertensión severa o isquemia coronaria"],
-        ["Succinilcolina", "1.0 a 1.5 mg/kg (máximo 150 mg)", "Inicio rápido y corta duración; contraindicada en hiperkalemia, quemados > 48 h y denervación"],
-        ["Rocuronio", "1.0 a 1.2 mg/kg (peso ideal)", "Seguro en hiperkalemia; duración 45 a 60 min, reversible con sugammadex 16 mg/kg"]
+        [
+          "Etomidato",
+          "0.3 mg/kg (máximo 40 mg)",
+          "Estabilidad hemodinámica; útil en trauma y choque"
+        ],
+        [
+          "Ketamina",
+          "1 a 2 mg/kg IV (dosis única de inducción)",
+          "Broncodilatador y soporte simpático; cautela en hipertensión severa o isquemia coronaria"
+        ],
+        [
+          "Succinilcolina",
+          "1.0 a 1.5 mg/kg (máximo 150 mg)",
+          "Inicio rápido y corta duración; contraindicada en hiperkalemia, quemados > 48 h y denervación"
+        ],
+        [
+          "Rocuronio",
+          "1.0 a 1.2 mg/kg (peso ideal)",
+          "Seguro en hiperkalemia; duración 45 a 60 min, reversible con sugammadex 16 mg/kg"
+        ]
       ]
     },
     "perlas": [

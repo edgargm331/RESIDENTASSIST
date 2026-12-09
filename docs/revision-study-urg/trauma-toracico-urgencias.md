@@ -1,6 +1,6 @@
 # 7. Trauma torácico de urgencia (ATLS)
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/urg/trauma-toracico-urgencias.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/urg/trauma-toracico-urgencias.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -30,7 +30,7 @@ El trauma torácico ocasiona hipoxia, hipovolemia y choque obstructivo rápidame
 
 ### Lesión aórtica traumática y otras lesiones en revisión secundaria
 - Ruptura traumática de aorta (habitualmente a nivel del ligamento arterioso por desaceleración brusca): sospechar en radiografía de tórax con ensanchamiento mediastinal (> 8 cm en AP supina), borramiento del botón aórtico, desviación de tráquea o sonda nasogástrica hacia la derecha, depresión del bronquio principal izquierdo, casquete apical izquierdo o fractura de 1ª/2ª costilla o escápula.
-- Confirmar con angiotomografía de tórax en paciente hemodinámicamente estable; mientras se repara (reparación endovascular torácica TEVAR preferida), controlar estrictamente frecuencia cardíaca (< 80 lpm) y presión sistólica (100 a 120 mmHg) iniciando primero betabloqueador IV titulable (por ejemplo esmolol o labetalol; máximo institucional POR PRECISAR) antes que vasodilatadores puros.
+- Confirmar con angiotomografía de tórax en paciente hemodinámicamente estable; mientras se repara (reparación endovascular torácica TEVAR preferida), controlar estrictamente frecuencia cardíaca (< 80 lpm) y presión sistólica (100 a 120 mmHg) iniciando primero betabloqueador IV titulable (por ejemplo esmolol o labetalol; titulado bajo vigilancia hemodinámica continua hasta la reparación definitiva) antes que vasodilatadores puros.
 - Recordar trauma contuso cardíaco (arritmias o elevación de troponina tras golpe esternal directo), ruptura diafragmática (más diagnosticada del lado izquierdo con asas o sonda gástrica en tórax) y ruptura esofágica (neumomediastino o hidroneumotórax izquierdo tras trauma penetrante o barotrauma).
 
 ### Perlas

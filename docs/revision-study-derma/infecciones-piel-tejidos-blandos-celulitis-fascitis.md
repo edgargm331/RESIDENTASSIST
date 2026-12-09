@@ -1,13 +1,12 @@
 # 2. Infecciones de piel y tejidos blandos: celulitis y fascitis necrosante
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/derma/infecciones-piel-tejidos-blandos-celulitis-fascitis.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/derma/infecciones-piel-tejidos-blandos-celulitis-fascitis.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - Infectious Diseases Society of America (IDSA): Practice Guidelines for the Diagnosis and Management of Skin and Soft Tissue Infections (2014)
 - World Society of Emergency Surgery (WSES) / Surgical Infection Society Europe: Guidelines for management of skin and soft-tissue infections (necrotizing soft-tissue infections) (2018)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento de infecciones agudas de piel y tejidos blandos en adultos (POR PRECISAR)
 
 ## Resumen
 

@@ -1,6 +1,6 @@
 # 6. Bradiarritmias y taquiarritmias en urgencias (ACLS)
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/urg/bradiarritmias-taquiarritmias-acls.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/urg/bradiarritmias-taquiarritmias-acls.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -22,7 +22,7 @@ El manejo de urgencia de cualquier arritmia con pulso gira alrededor de una prim
 ### Bradiarritmias sintomáticas en adultos y pediatría
 - En adulto con bradicardia (habitualmente FC < 50 lpm) CON signos de inestabilidad: primera línea atropina 1 mg IV en bolo (la guía AHA 2020 duplicó la dosis inicial de 0.5 mg a 1 mg), repetible cada 3 a 5 minutos hasta una dosis máxima acumulada de 3 mg (sin ajuste renal necesario).
 - Limitación importante de atropina: suele ser ineficaz en bloqueos auriculoventriculares infranodales (Mobitz II o bloqueo AV completo de tercer grado con QRS ancho) y está contraindicada/ineficaz en pacientes con corazón denervado (trasplante cardíaco), donde puede producir bloqueo paradójico.
-- Si no responde a atropina (o mientras se prepara): iniciar marcapasos transcutáneo (previa sedoanalgesia si está consciente, verificando captura eléctrica Y pulso mecánico) O infusión de dopamina (5 a 20 mcg/kg/min, máximo 20 mcg/kg/min) o epinefrina (2 a 10 mcg/min, máximo según respuesta clínica POR PRECISAR).
+- Si no responde a atropina (o mientras se prepara): iniciar marcapasos transcutáneo (previa sedoanalgesia si está consciente, verificando captura eléctrica Y pulso mecánico) O infusión de dopamina (5 a 20 mcg/kg/min, máximo 20 mcg/kg/min) o epinefrina (2 a 10 mcg/min, titulada según frecuencia cardíaca y perfusión clínica).
 - En población pediátrica (PALS): la causa principal de bradicardia es hipoxia; primero ventilar y oxigenar. Si FC < 60 lpm con signos de mala perfusión pese a oxigenación adecuada, iniciar compresiones torácicas y epinefrina 0.01 mg/kg IV (máximo 1 mg por dosis); usar atropina 0.02 mg/kg (mínimo 0.1 mg, máximo 0.5 mg dosis única) solo cuando haya aumento del tono vagal o bloqueo AV primario.
 
 ### Taquiarritmias inestables frente a estables de complejo estrecho

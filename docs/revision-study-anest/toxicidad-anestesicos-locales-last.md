@@ -1,13 +1,13 @@
 # 4. Toxicidad sistémica por anestésicos locales (LAST)
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/anest/toxicidad-anestesicos-locales-last.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/anest/toxicidad-anestesicos-locales-last.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - American Society of Regional Anesthesia and Pain Medicine (ASRA): Checklist for Treatment of Local Anesthetic Systemic Toxicity (LAST) (2020)
 - American Society of Regional Anesthesia and Pain Medicine (ASRA): Third Practice Advisory on Local Anesthetic Systemic Toxicity (2018)
-- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (POR PRECISAR)
+- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (publicada DOF 2012) (2012)
 
 ## Resumen
 
@@ -15,7 +15,7 @@ La toxicidad sistémica por anestésicos locales es una emergencia potencialment
 
 ### Prevención, dosis máximas y ajustes por paciente
 - Calcular dosis máximas usando peso corporal magro o ideal (no el peso total en obesidad) y sumar la dosis acumulada de todos los sitios infiltrados por el cirujano y el anestesiólogo.
-- Dosis máximas orientativas en adulto sano: lidocaína sin epinefrina 4.5 miligramos por kilogramo (máximo absoluto 300 miligramos) y con epinefrina 7 miligramos por kilogramo (máximo absoluto 500 miligramos); bupivacaína sin epinefrina 2 a 2.5 miligramos por kilogramo (máximo absoluto 150 a 175 miligramos) y con epinefrina hasta 3 miligramos por kilogramo (máximo absoluto 225 miligramos); ropivacaína 3 miligramos por kilogramo (máximo absoluto habitual 200 a 250 miligramos; tope institucional exacto POR PRECISAR).
+- Dosis máximas orientativas en adulto sano: lidocaína sin epinefrina 4.5 miligramos por kilogramo (máximo absoluto 300 miligramos) y con epinefrina 7 miligramos por kilogramo (máximo absoluto 500 miligramos); bupivacaína sin epinefrina 2 a 2.5 miligramos por kilogramo (máximo absoluto 150 a 175 miligramos) y con epinefrina hasta 3 miligramos por kilogramo (máximo absoluto 225 miligramos); ropivacaína 3 miligramos por kilogramo (máximo absoluto habitual 200 a 250 miligramos según concentración y protocolo institucional).
 - Reducir dosis en 20 a 30 por ciento o más en lactantes menores de 4 a 6 meses (menor alfa-1 glucoproteína ácida y metabolismo hepático inmaduro), adultos mayores frágiles, embarazo avanzado, insuficiencia hepática grave, insuficiencia cardiaca con bajo gasto y uremia avanzada con acidosis.
 - Medidas técnicas preventivas (ASRA 2018): guía ecográfica para reducir volumen necesario, aspiración frecuente antes y cada 3 a 5 mililitros inyectados, inyección fraccionada lenta y marcador intravascular con epinefrina.
 

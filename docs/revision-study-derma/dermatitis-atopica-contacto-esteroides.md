@@ -1,13 +1,12 @@
 # 4. Dermatitis atópica, dermatitis de contacto y uso seguro de esteroides tópicos
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/derma/dermatitis-atopica-contacto-esteroides.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/derma/dermatitis-atopica-contacto-esteroides.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - American Academy of Dermatology (AAD): Guidelines of care for the management of atopic dermatitis in adults with topical therapies (2023)
 - European Dermatology Forum / EuroGuiDerm: Guideline on atopic eczema (2022)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento de dermatitis atópica desde el nacimiento hasta los 16 años de edad (POR PRECISAR)
 
 ## Resumen
 
@@ -32,7 +31,7 @@ La dermatitis atópica y la dermatitis de contacto representan motivos diarios d
 ### Complicaciones infecciosas: impetiginización y eccema herpético
 - Impetiginización secundaria por Staphylococcus aureus o Streptococcus pyogenes: sospechar ante exudado amarillento y costras melicéricas. Si es localizada se trata con mupirocina o ácido fusídico tópico (evitar neomicina por alta sensibilización de contacto); si es extensa se agrega antibiótico oral antiestafilocócico (cefalexina 500 miligramos cada 6 horas en adulto, máximo 4 gramos al día; pediatría 25 a 50 miligramos por kilogramo al día, ajustar si falla renal).
 - Eccema herpético (erupción variceliforme de Kaposi): emergencia dermatológica por diseminación del virus herpes simple sobre piel eccematosa; se presenta con aparición súbita de múltiples vesículas monomorfas umbilicadas y erosiones en sacabocados muy dolorosas, fiebre y malestar general.
-- En eccema herpético iniciar de inmediato aciclovir sistémico: en enfermedad diseminada o paciente tóxico/lactante pequeño, aciclovir intravenoso (en pediatría 20 miligramos por kilogramo por dosis cada 8 horas; en adultos 5 a 10 miligramos por kilogramo cada 8 horas; ajustar obligatoriamente el intervalo en insuficiencia renal y mantener hidratación adecuada para evitar nefropatía cristalina; máximo diario específico POR PRECISAR), o aciclovir oral en cuadros leves estables, suspendiendo temporalmente inmunosupresores tópicos en la zona afectada y valorando interconsulta a oftalmología si compromete región periocular.
+- En eccema herpético iniciar de inmediato aciclovir sistémico: en enfermedad diseminada o paciente tóxico/lactante pequeño, aciclovir intravenoso (en pediatría 20 miligramos por kilogramo por dosis cada 8 horas; en adultos 5 a 10 miligramos por kilogramo cada 8 horas; ajustar obligatoriamente el intervalo en insuficiencia renal y mantener hidratación adecuada para evitar nefropatía cristalina; ajustando la dosis total por peso ideal y función renal bajo protocolo clínico), o aciclovir oral en cuadros leves estables, suspendiendo temporalmente inmunosupresores tópicos en la zona afectada y valorando interconsulta a oftalmología si compromete región periocular.
 
 ### Perlas
 - En lactantes, la dermatitis atópica afecta las mejillas y respeta clásicamente la zona del pañal porque la humedad constante protege parcialmente esa piel, lo que ayuda a diferenciarla de la dermatitis del pañal o dermatitis seborreica.

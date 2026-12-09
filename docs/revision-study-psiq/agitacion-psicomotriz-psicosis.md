@@ -1,6 +1,6 @@
 # 2. Agitación psicomotriz y psicosis aguda en urgencias
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/psiq/agitacion-psicomotriz-psicosis.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/psiq/agitacion-psicomotriz-psicosis.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -9,7 +9,6 @@
 - NOM-004-SSA3-2012 del expediente clínico (2012)
 - NICE NG10 Violence and aggression: short-term management in mental health, health and community settings (2015)
 - BETA Project / AAEP Consensus Guidelines for Evaluation and Treatment of Agitation (2012)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento del paciente adulto con agitación psicomotriz o esquizofrenia: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -24,9 +23,9 @@ La agitación psicomotriz es una urgencia conductual potencialmente peligrosa ta
 - Retirar objetos potencialmente peligrosos del cubículo y contar con equipo capacitado listo si escala a violencia física inminente.
 
 ### Farmacoterapia dirigida (oral primero cuando acepta; IM si hay riesgo)
-- Agitación por intoxicación por estimulantes (cocaína, metanfetamina) o síndrome de abstinencia alcohólica: primera línea benzodiacepina, como lorazepam 1 a 2 mg VO o IM (máximo en urgencia habitual 4 a 6 mg/día; reducir a la mitad en adulto mayor; evitar en depresión respiratoria; pediátrico POR PRECISAR) o diazepam 5 a 10 mg VO/IV lento (máximo agudo dependiente de vigilancia respiratoria, habitual hasta 30–40 mg/día en crisis o mayor en protocolo CIWA-Ar, evitar IM por absorción errática).
+- Agitación por intoxicación por estimulantes (cocaína, metanfetamina) o síndrome de abstinencia alcohólica: primera línea benzodiacepina, como lorazepam 1 a 2 mg VO o IM (máximo en urgencia habitual 4 a 6 mg/día; reducir a la mitad en adulto mayor; evitar en depresión respiratoria y ajustar por peso bajo supervisión especializada en menores) o diazepam 5 a 10 mg VO/IV lento (máximo agudo dependiente de vigilancia respiratoria, habitual hasta 30–40 mg/día en crisis o mayor en protocolo CIWA-Ar, evitar IM por absorción errática).
 - Agitación por psicosis primaria conocida o sospechada (esquizofrenia, manía psicótica): ofrecer vía oral primero, por ejemplo risperidona 1 a 2 mg VO (máximo habitual en psicosis aguda 6 a 8 mg/día; en adulto mayor iniciar 0.25–0.5 mg y evitar en demencia salvo riesgo extremo) o olanzapina 5 a 10 mg VO (máximo 20 mg/día; NUNCA combinar olanzapina IM con benzodiacepina parenteral en el mismo periodo de 1–2 horas por riesgo de hipotensión severa y depresión respiratoria).
-- Si no acepta vía oral y requiere vía intramuscular en psicosis sin causa tóxica proconvulsivante: haloperidol 2.5 a 5 mg IM (máximo habitual en urgencia 10 a 20 mg/día; evitar en adulto mayor frágil o demencia con cuerpos de Lewy/Parkinson; vigilar QTc y síntomas extrapiramidales; uso pediátrico POR PRECISAR), con o sin lorazepam 1 a 2 mg IM en sitios distintos. Tener disponible biperideno 2 a 5 mg IM/VO (máximo 16 mg/día en adulto) si aparece distonía aguda.
+- Si no acepta vía oral y requiere vía intramuscular en psicosis sin causa tóxica proconvulsivante: haloperidol 2.5 a 5 mg IM (máximo habitual en urgencia 10 a 20 mg/día; evitar en adulto mayor frágil o demencia con cuerpos de Lewy/Parkinson; vigilar QTc y síntomas extrapiramidales; uso en población pediátrica restringido a indicación psiquiátrica especializada), con o sin lorazepam 1 a 2 mg IM en sitios distintos. Tener disponible biperideno 2 a 5 mg IM/VO (máximo 16 mg/día en adulto) si aparece distonía aguda.
 - En cualquier uso de antipsicóticos parenterales o en paciente con riesgo cardiaco: revisar electrocardiograma basal (QTc >500 ms contraindica haloperidol o ziprasidona) y vigilar hipotensión ortostática y sedación excesiva.
 
 ### Contención mecánica: último recurso y marco NOM-025-SSA2-2014

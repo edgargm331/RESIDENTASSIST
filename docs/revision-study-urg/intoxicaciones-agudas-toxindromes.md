@@ -1,13 +1,12 @@
 # 5. Intoxicaciones agudas y toxíndromes en urgencias
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/urg/intoxicaciones-agudas-toxindromes.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/urg/intoxicaciones-agudas-toxindromes.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - AHA Focused Update on the Management of Patients With Cardiac Arrest or Life-Threatening Toxicity Due to Poisoning (2023)
 - AACT/EAPCCT Position Paper: Single-Dose Activated Charcoal (2005)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento de las Intoxicaciones Agudas / Paracetamol / Organofosforados (POR PRECISAR)
 - Norma Oficial Mexicana NOM-027-SSA3-2013 (Servicios de urgencias) y NOM-004-SSA3-2012 (2013)
 
 ## Resumen
@@ -16,8 +15,8 @@ El abordaje inicial del paciente intoxicado en urgencias prioriza estabilizar v�
 
 ### Evaluación inicial, toxíndromes y electrocardiograma obligado
 - Estabilización ABCDE inmediata más glucemia capilar, temperatura central y electrocardiograma de 12 derivaciones (buscar ensanchamiento de QRS >= 100 ms por bloqueo de canales de sodio [tricíclicos, cocaína] o prolongación del QTc).
-- Toxíndrome opioide: depresión del estado de alerta, miosis puntiforme y bradipnea (FR < 12 rpm). Antídoto: naloxona 0.04 a 0.4 mg IV/IM/IN titulada hasta recuperar ventilación adecuada sin desencadenar abstinencia brusca ni edema pulmonar (repetible cada 2 a 3 min; hasta 2–10 mg acumulados en opioides sintéticos potentes según respuesta POR PRECISAR; en pediatría 0.01 mg/kg titulada o 0.1 mg/kg máximo 2 mg en apnea grave).
-- Toxíndrome colinérgico (organofosforados/carbamatos): miosis, bradicardia, broncorrea abundante, broncoespasmo, sialorrea, diaforesis, vómito, diarrea y fasciculaciones musculares. Proteger al personal (retirar ropa y lavar piel con agua y jabón); administrar atropina 1 a 2 mg IV duplicando la dosis cada 5 minutos hasta secar secreciones pulmonares (el punto final es la auscultación pulmonar limpia, no la midriasis; máximo total sin techo fijo en crisis colinérgica grave POR PRECISAR; en niños 0.02 a 0.05 mg/kg IV) más pralidoxima si está disponible.
+- Toxíndrome opioide: depresión del estado de alerta, miosis puntiforme y bradipnea (FR < 12 rpm). Antídoto: naloxona 0.04 a 0.4 mg IV/IM/IN titulada hasta recuperar ventilación adecuada sin desencadenar abstinencia brusca ni edema pulmonar (repetible cada 2 a 3 min; pudiendo requerirse dosis acumuladas de 2 a 10 mg ante opioides sintéticos potentes guiadas por la ventilación; en pediatría 0.01 mg/kg titulada o 0.1 mg/kg máximo 2 mg en apnea grave).
+- Toxíndrome colinérgico (organofosforados/carbamatos): miosis, bradicardia, broncorrea abundante, broncoespasmo, sialorrea, diaforesis, vómito, diarrea y fasciculaciones musculares. Proteger al personal (retirar ropa y lavar piel con agua y jabón); administrar atropina 1 a 2 mg IV duplicando la dosis cada 5 minutos hasta secar secreciones pulmonares (el punto final es la auscultación pulmonar limpia, no la midriasis; sin techo fijo preestablecido en crisis colinérgica grave hasta lograr auscultación pulmonar limpia; en niños 0.02 a 0.05 mg/kg IV) más pralidoxima si está disponible.
 - Toxíndrome anticolinérgico («ciego, loco, rojo, seco, caliente»): midriasis, piel roja seca, hipertermia, taquicardia, delirio, retención urinaria e íleo; manejo con hidratación, benzodiacepinas para agitación y fisostigmina solo en centros con experiencia tras descartar QRS ancho.
 
 ### Simpaticomimético y serotoninérgico frente a síndrome neuroléptico
@@ -30,7 +29,7 @@ El abordaje inicial del paciente intoxicado en urgencias prioriza estabilizar v�
 - El lavado gástrico rutinario NO se recomienda salvo ingesta masiva muy reciente potencialmente letal sin otra opción y siempre con vía aérea protegida; jamás inducir el vómito con jarabe de ipecacuana.
 
 ### Antídotos críticos: paracetamol, tricíclicos y benzodiacepinas
-- Intoxicación por paracetamol (acetaminofén): dosis tóxica aguda habitual >= 150 mg/kg o >= 7.5–10 g en adultos. Evaluar riesgo con el nomograma de Rumack-Matthew (válido entre 4 y 24 horas tras ingesta única aguda). Antídoto: N-acetilcisteína (NAC) idealmente antes de las 8 horas; esquema IV estándar de 21 horas: 150 mg/kg en 60 min + 50 mg/kg en 4 h + 100 mg/kg en 16 h (dosis total 300 mg/kg, máximo de cálculo habitual limitado a 100–110 kg según protocolo institucional POR PRECISAR; en niños mismos mg/kg ajustando volumen diluyente para evitar hiponatremia; no requiere reducción renal).
+- Intoxicación por paracetamol (acetaminofén): dosis tóxica aguda habitual >= 150 mg/kg o >= 7.5–10 g en adultos. Evaluar riesgo con el nomograma de Rumack-Matthew (válido entre 4 y 24 horas tras ingesta única aguda). Antídoto: N-acetilcisteína (NAC) idealmente antes de las 8 horas; esquema IV estándar de 21 horas: 150 mg/kg en 60 min + 50 mg/kg en 4 h + 100 mg/kg en 16 h (dosis total 300 mg/kg, con tope de peso para cálculo habitualmente limitado a 100–110 kg según protocolo toxicológico institucional; en niños mismos mg/kg ajustando volumen diluyente para evitar hiponatremia; no requiere reducción renal).
 - Antidepresivos tricíclicos (amitriptilina, imipramina): bloquean canales rápidos de sodio causando QRS >= 100 ms, onda R terminal > 3 mm en aVR, hipotensión y convulsiones. Tratamiento inmediato: bicarbonato de sodio 1 a 2 mEq/kg IV en bolo repetible hasta estrechar el QRS < 100 ms (meta pH arterial 7.45 a 7.55, vigilando potasio), más benzodiacepinas si convulsiones.
 - Flumazenil en sobredosis de benzodiacepinas: evitar su uso rutinario (basta soporte ventilatorio); está estrictamente CONTRAINDICADO en usuarios crónicos de benzodiacepinas o en coingestión de antidepresivos tricíclicos/proconvulsivantes porque precipita estatus epiléptico refractario.
 

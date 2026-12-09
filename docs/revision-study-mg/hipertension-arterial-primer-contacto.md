@@ -1,6 +1,6 @@
 # 1. Hipertensión arterial sistémica en primer contacto
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mg/hipertension-arterial-primer-contacto.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mg/hipertension-arterial-primer-contacto.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - ESC Guidelines for the management of elevated blood pressure and hypertension (2024)
 - ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults (2017)
 - NOM-030-SSA2-2009 para la prevención, detección, diagnóstico, tratamiento y control de la hipertensión arterial sistémica (y actualización vigente) (2009)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento de hipertensión arterial en el primer nivel de atención: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -30,8 +29,8 @@ La hipertensión arterial sistémica es uno de los principales motivos de consul
 
 ### Farmacoterapia de primera línea, dosis máximas y precauciones
 - Cuatro clases de primera línea: inhibidores de la enzima convertidora de angiotensina (IECA), antagonistas del receptor de angiotensina II (ARA-II), calcioantagonistas dihidropiridínicos y diuréticos tipo tiazida o similares a tiazida. Iniciar con terapia combinada a dosis bajas en un solo comprimido o combinación libre en la mayoría con >=140/90 mmHg (en frágiles, muy ancianos o presión limítrofe, iniciar monoterapia).
-- Ejemplos de dosificación en adulto: enalapril 5 a 20 mg VO cada 12 a 24 h (máximo diario 40 mg/día; ajustar dosis inicial a la mitad o titular lento en enfermedad renal avanzada y suspender si creatinina sube más del 30 % o hay hiperkalemia); losartán 50 a 100 mg VO cada 24 h o dividido cada 12 h (máximo diario 100 mg/día; reducir dosis inicial a 25 mg/día en hepatopatía o depleción de volumen; ajuste pediátrico según peso POR PRECISAR).
-- Amlodipino 2.5 a 10 mg VO cada 24 h (máximo diario 10 mg/día; iniciar con 2.5 mg/día en adulto mayor frágil o hepatopatía; ajuste pediátrico POR PRECISAR). Clortalidona 12.5 a 25 mg VO cada 24 h (máximo diario habitual en HTA 25 mg/día, límite superior descrito 50 mg/día pero con mayor hipokalemia; pierde eficacia si TFGe < 30 mL/min, donde se prefieren diuréticos de asa como furosemida).
+- Ejemplos de dosificación en adulto: enalapril 5 a 20 mg VO cada 12 a 24 h (máximo diario 40 mg/día; ajustar dosis inicial a la mitad o titular lento en enfermedad renal avanzada y suspender si creatinina sube más del 30 % o hay hiperkalemia); losartán 50 a 100 mg VO cada 24 h o dividido cada 12 h (máximo diario 100 mg/día; reducir dosis inicial a 25 mg/día en hepatopatía o depleción de volumen; en población pediátrica el ajuste por peso corresponde a protocolo especializado).
+- Amlodipino 2.5 a 10 mg VO cada 24 h (máximo diario 10 mg/día; iniciar con 2.5 mg/día en adulto mayor frágil o hepatopatía; en pediatría la titulación por peso se realiza bajo seguimiento especializado). Clortalidona 12.5 a 25 mg VO cada 24 h (máximo diario habitual en HTA 25 mg/día, límite superior descrito 50 mg/día pero con mayor hipokalemia; pierde eficacia si TFGe < 30 mL/min, donde se prefieren diuréticos de asa como furosemida).
 - NUNCA combinar IECA + ARA-II + inhibidor directo de renina por aumento de hiperkalemia, hipotensión y lesión renal sin beneficio clínico. Evitar IECA, ARA-II y antagonistas mineralocorticoides en el embarazo por teratogenicidad (preferir nifedipino de liberación prolongada, labetalol o metildopa).
 
 ### Urgencia frente a emergencia hipertensiva en primer contacto

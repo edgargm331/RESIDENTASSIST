@@ -1,6 +1,6 @@
 # 1. Evaluación y manejo del riesgo suicida en urgencias
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/psiq/riesgo-suicida-urgencias.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/psiq/riesgo-suicida-urgencias.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -9,7 +9,6 @@
 - NOM-004-SSA3-2012 del expediente clínico (2012)
 - NICE NG225 Self-harm: assessment, management and preventing recurrence (2022)
 - VA/DoD Clinical Practice Guideline for the Assessment and Management of Patients at Risk for Suicide (2024)
-- GPC mexicana (CENETEC/IMSS) sobre prevención, diagnóstico y manejo de la conducta suicida: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -31,7 +30,7 @@ La valoración del paciente con ideación o intento suicida en urgencias y prime
 - Documentar claramente en el expediente la evaluación médica orgánica, el estado mental, el nivel de riesgo, la restricción de medios letales acordada y el seguimiento estricto.
 
 ### Manejo farmacológico sintomático y precauciones
-- No existe un fármaco único inmediato «antisuicida» para uso ambulatorio de urgencia: tratar la agitación grave o insomnio agudo asociado si compromete la seguridad, por ejemplo con benzodiacepina de corta duración en dosis cautelosa como lorazepam 0.5 a 2 mg VO o IM (máximo en urgencia psiquiátrica habitual 4 a 6 mg/día, evitar o reducir a la mitad en adulto mayor por caídas/delirium, contraindicado si hay intoxicación por alcohol o depresores; ajuste pediátrico POR PRECISAR).
+- No existe un fármaco único inmediato «antisuicida» para uso ambulatorio de urgencia: tratar la agitación grave o insomnio agudo asociado si compromete la seguridad, por ejemplo con benzodiacepina de corta duración en dosis cautelosa como lorazepam 0.5 a 2 mg VO o IM (máximo en urgencia psiquiátrica habitual 4 a 6 mg/día, evitar o reducir a la mitad en adulto mayor por caídas/delirium, contraindicado si hay intoxicación por alcohol o depresores; en población pediátrica solo bajo valoración e indicación de paidopsiquiatría).
 - Si se inicia antidepresivo en depresión mayor sin riesgo inmediato de egreso no seguro, preferir un inhibidor selectivo de recaptura de serotonina en cantidad limitada (por ejemplo sertralina 50 mg/día, máximo 200 mg/día, evitando entregar cajas con dosis letales de tricíclicos como amitriptilina por su cardiotoxicidad en sobredosis); vigilar activación o aumento transitorio de ideación en jóvenes durante las primeras semanas.
 - El litio (rango terapéutico y monitoreo estrecho renal/tiroideo, dosis máxima dependiente de litemia) reduce el riesgo suicida a largo plazo en trastorno bipolar, pero su inicio corresponde al seguimiento psiquiátrico especializado por su estrecho margen terapéutico y alto riesgo en sobredosis.
 
@@ -59,7 +58,7 @@ La valoración del paciente con ideación o intento suicida en urgencias y prime
 - **t11.** ¿Por qué no es válido aceptar un «contrato de no suicidio» firmado como garantía para dar el alta? → No tiene evidencia de prevenir el suicidio y genera falsa seguridad; debe sustituirse por un Plan de Seguridad colaborativo y red de apoyo real.
 - **t12.** Signo clínico que obliga a considerar alto riesgo inmediato aunque el paciente niegue plan actual → Arrepentimiento por haber sobrevivido al intento, alucinaciones auditivas imperativas o acceso inmediato a medios letales sin red de apoyo.
 - **t13.** Tiempo recomendado para la primera consulta ambulatoria tras egreso de bajo riesgo desde urgencias → Idealmente dentro de las primeras 24 a 72 horas, con contacto telefónico o presencial confirmado.
-- **t14.** Dosis de lorazepam si se requiere ansiólisis aguda breve en urgencia por agitación asociada sin intoxicación depresora → 0.5 a 2 mg VO o IM (máximo habitual 4 a 6 mg/día en urgencia; reducir a la mitad en adulto mayor y ajustar en hepatopatía/fragilidad; pediátrico POR PRECISAR).
+- **t14.** Dosis de lorazepam si se requiere ansiólisis aguda breve en urgencia por agitación asociada sin intoxicación depresora → 0.5 a 2 mg VO o IM (máximo habitual 4 a 6 mg/día en urgencia; reducir a la mitad en adulto mayor y ajustar en hepatopatía/fragilidad; en menores de edad solo bajo indicación especializada de paidopsiquiatría).
 
 ## Preguntas (9)
 

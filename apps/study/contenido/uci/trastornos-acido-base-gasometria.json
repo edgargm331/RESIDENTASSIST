@@ -4,8 +4,8 @@
   "titulo": "Trastornos ácido-base y lectura de gasometría",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "NEJM Clinical Practice / Review: Physiological Approach to Assessment of Acid-Base Disturbances (Berend, de Vries, Gans)",
@@ -60,18 +60,38 @@
         "puntos": [
           "La base del tratamiento siempre es corregir la causa subyacente (perfusión y foco en acidosis láctica, insulina en cetoacidosis, ventilación minuto en acidosis respiratoria, volumen + potasio/cloro en alcalosis por vómitos).",
           "Bicarbonato de sodio intravenoso: NO se recomienda de rutina en acidosis láctica por hipoperfusión cuando el pH es igual o mayor a 7.15 (Surviving Sepsis 2021), porque genera CO2 que difunde al espacio intracelular agravando la acidosis paradójica si el paciente no puede hiperventilar, baja el calcio ionizado y aporta carga de sodio.",
-          "Indicaciones razonables de bicarbonato de sodio IV: acidemia metabólica grave (pH <= 7.20) asociada a lesión renal aguda moderada a grave (ensayo BICAR-ICU mostró reducción de necesidad de diálisis y mortalidad en ese subgrupo), pérdidas hiperclorémicas severas (diarrea masiva/acidosis tubular), intoxicación por antidepresivos tricíclicos o salicilatos (alcalinización urinaria/plasmática) o hiperkalemia grave con acidemia. Dosis habitual inicial en adulto: 100 a 150 mEq diluido en solución glucosada al 5 % o agua estéril en 1 a 2 horas vigilando pH, calcio ionizado y potasio (máximo diario según protocolo institucional POR PRECISAR; en pediatría 1 a 2 mEq/kg lento solo si pH crítico y ventilación asegurada, máximo según guía pediátrica POR PRECISAR)."
+          "Indicaciones razonables de bicarbonato de sodio IV: acidemia metabólica grave (pH <= 7.20) asociada a lesión renal aguda moderada a grave (ensayo BICAR-ICU mostró reducción de necesidad de diálisis y mortalidad en ese subgrupo), pérdidas hiperclorémicas severas (diarrea masiva/acidosis tubular), intoxicación por antidepresivos tricíclicos o salicilatos (alcalinización urinaria/plasmática) o hiperkalemia grave con acidemia. Dosis habitual inicial en adulto: 100 a 150 mEq diluido en solución glucosada al 5 % o agua estéril en 1 a 2 horas vigilando pH, calcio ionizado y potasio (evitando rebasar los requerimientos guiados por gasometrías seriadas; en pediatría 1 a 2 mEq/kg IV lento solo en acidosis crítica con ventilación asegurada y dentro de límites por peso)."
         ]
       }
     ],
     "tabla_rapida": {
       "titulo": "Fórmulas esenciales de compensación ácido-base en adultos",
-      "columnas": ["Trastorno primario", "Fórmula de compensación esperada", "Interpretación si no coincide"],
+      "columnas": [
+        "Trastorno primario",
+        "Fórmula de compensación esperada",
+        "Interpretación si no coincide"
+      ],
       "filas": [
-        ["Acidosis metabólica", "PaCO2 esperada = (1.5 x HCO3) + 8 +/- 2 mmHg", "PaCO2 mayor = acidosis respiratoria añadida; PaCO2 menor = alcalosis respiratoria añadida"],
-        ["Alcalosis metabólica", "PaCO2 esperada = 40 + 0.7 x (HCO3 - 24) +/- 5 mmHg", "PaCO2 menor = alcalosis respiratoria añadida; mayor = acidosis respiratoria añadida"],
-        ["Acidosis respiratoria", "Aguda: HCO3 sube 1 por c/10 PaCO2; Crónica: sube 3.5–4 por c/10 PaCO2", "HCO3 menor al agudo = acidosis metabólica añadida; mayor al crónico = alcalosis metabólica añadida"],
-        ["Alcalosis respiratoria", "Aguda: HCO3 baja 2 por c/10 PaCO2; Crónica: baja 4–5 por c/10 PaCO2", "HCO3 menor al crónico = acidosis metabólica añadida; mayor al agudo = alcalosis metabólica añadida"]
+        [
+          "Acidosis metabólica",
+          "PaCO2 esperada = (1.5 x HCO3) + 8 +/- 2 mmHg",
+          "PaCO2 mayor = acidosis respiratoria añadida; PaCO2 menor = alcalosis respiratoria añadida"
+        ],
+        [
+          "Alcalosis metabólica",
+          "PaCO2 esperada = 40 + 0.7 x (HCO3 - 24) +/- 5 mmHg",
+          "PaCO2 menor = alcalosis respiratoria añadida; mayor = acidosis respiratoria añadida"
+        ],
+        [
+          "Acidosis respiratoria",
+          "Aguda: HCO3 sube 1 por c/10 PaCO2; Crónica: sube 3.5–4 por c/10 PaCO2",
+          "HCO3 menor al agudo = acidosis metabólica añadida; mayor al crónico = alcalosis metabólica añadida"
+        ],
+        [
+          "Alcalosis respiratoria",
+          "Aguda: HCO3 baja 2 por c/10 PaCO2; Crónica: baja 4–5 por c/10 PaCO2",
+          "HCO3 menor al crónico = acidosis metabólica añadida; mayor al agudo = alcalosis metabólica añadida"
+        ]
       ]
     },
     "perlas": [

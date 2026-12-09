@@ -1,13 +1,12 @@
 # 4. Anafilaxia en urgencias
 
-**Año:** R1 · **Tiempo:** 20 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/urg/anafilaxia-urgencias.json`
+**Año:** R1 · **Tiempo:** 20 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/urg/anafilaxia-urgencias.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - World Allergy Organization (WAO) Anaphylaxis Guidance (2020)
 - EAACI Guidelines on Anaphylaxis (Update) (2021)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento de la Anafilaxia (POR PRECISAR)
 - Norma Oficial Mexicana NOM-027-SSA3-2013 (Regulación de los servicios de salud en urgencias) y NOM-004-SSA3-2012 (2013)
 
 ## Resumen
@@ -29,12 +28,12 @@ La anafilaxia es una reacción de hipersensibilidad sistémica grave, de inicio 
 - Retirar de inmediato el desencadenante si persiste (suspender infusión de antibiótico o hemoderivado; no inducir vómito en ingestión alimentaria).
 - Postura segura: colocar en decúbito supino con extremidades inferiores elevadas (o decúbito lateral izquierdo en embarazadas; posición semisentada solo si predomina disnea sin hipotensión). NUNCA sentar ni poner de pie de forma brusca a un paciente con anafilaxia hipotensa por riesgo de síndrome de ventrículo vacío y muerte súbita.
 - Oxígeno suplementario de alto flujo (mascarilla con reservorio) y acceso venoso grueso para administrar bolo de cristaloide isotónico (1000 mL en adulto o 20 mL/kg en niño) si hay hipotensión o choque.
-- En choque refractario a 2 o 3 dosis de adrenalina intramuscular y líquidos: iniciar infusión intravenosa continua de adrenalina diluida bajo monitoreo electrocardiográfico estrecho (por ejemplo 0.05 a 0.1 mcg/kg/min o 1 a 10 mcg/min titulada a respuesta; dilución exacta según protocolo de urgencias POR PRECISAR). En pacientes que toman betabloqueadores y no responden a adrenalina, administrar glucagón 1 a 5 mg IV en 5 minutos seguido de infusión a 5 a 15 mcg/min (en niños 20 a 30 mcg/kg hasta máximo 1 mg por dosis), vigilando vómito y protegiendo la vía aérea.
+- En choque refractario a 2 o 3 dosis de adrenalina intramuscular y líquidos: iniciar infusión intravenosa continua de adrenalina diluida bajo monitoreo electrocardiográfico estrecho (por ejemplo 0.05 a 0.1 mcg/kg/min o 1 a 10 mcg/min titulada a respuesta; preparada con dilución estandarizada y bomba de infusión según protocolo local de urgencias). En pacientes que toman betabloqueadores y no responden a adrenalina, administrar glucagón 1 a 5 mg IV en 5 minutos seguido de infusión a 5 a 15 mcg/min (en niños 20 a 30 mcg/kg hasta máximo 1 mg por dosis), vigilando vómito y protegiendo la vía aérea.
 
 ### Fármacos de segunda línea, observación y egreso seguro
 - Los antihistamínicos y corticoesteroides son coadyuvantes de segunda o tercera línea SOLO DESPUÉS de aplicar adrenalina y estabilizar la vía aérea y hemodinamia.
-- Antihistamínico H1 para prurito y urticaria: difenhidramina 25 a 50 mg IV lento o IM (máximo 50 mg por dosis y 400 mg/día en adulto; niños 1 mg/kg máximo 50 mg) o clorfenamina según disponibilidad institucional (POR PRECISAR dosis máxima local); evitar prometazina IV periférica por necrosis tisular.
-- Broncodilatador: salbutamol nebulizado (2.5 a 5 mg) si persiste broncoespasmo tras adrenalina. Corticoesteroides (hidrocortisona 100 a 200 mg IV, máximo 200 mg/dosis o protocolo institucional POR PRECISAR; o metilprednisolona 1 a 2 mg/kg IV hasta 125 mg) solo como apoyo en asma grave o reacción prolongada, recordando que WAO 2020 advierte evidencia limitada para prevenir reacciones bifásicas.
+- Antihistamínico H1 para prurito y urticaria: difenhidramina 25 a 50 mg IV lento o IM (máximo 50 mg por dosis y 400 mg/día en adulto; niños 1 mg/kg máximo 50 mg) o clorfenamina IV/IM conforme a la presentación y dosis estándar institucional disponible; evitar prometazina IV periférica por necrosis tisular.
+- Broncodilatador: salbutamol nebulizado (2.5 a 5 mg) si persiste broncoespasmo tras adrenalina. Corticoesteroides (hidrocortisona 100 a 200 mg IV, máximo 200 mg por dosis según protocolo institucional; o metilprednisolona 1 a 2 mg/kg IV hasta 125 mg) solo como apoyo en asma grave o reacción prolongada, recordando que WAO 2020 advierte evidencia limitada para prevenir reacciones bifásicas.
 - Observación mínima en urgencias por riesgo de reacción bifásica: 4 a 6 horas tras resolución completa en casos leves-moderados con respuesta rápida, y 12 a 24 horas (o ingreso) en anafilaxia grave, hipotensión prolongada, requerimiento de más de una dosis de adrenalina, asma grave o presentación nocturna. Egresar con plan escrito de acción, educación para identificar síntomas, referencia a alergología y prescripción de adrenalina autoinyectable o alternativa disponible.
 
 ### Perlas

@@ -1,12 +1,11 @@
 # 3. Sedoanalgesia y delirium en UCI
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/uci/sedoanalgesia-delirium-uci.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/uci/sedoanalgesia-delirium-uci.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - SCCM Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption (PADIS) (2018)
-- Guía de Práctica Clínica IMSS: Prevención, Diagnóstico y Tratamiento del Delirium en el Adulto Hospitalizado (POR PRECISAR)
 - Norma Oficial Mexicana NOM-025-SSA3-2013 (Unidades de cuidados intensivos) y NOM-004-SSA3-2012 (2013)
 
 ## Resumen
@@ -15,7 +14,7 @@ En la unidad de cuidados intensivos la estrategia estándar es analgesia primero
 
 ### Principio de analgesia primero y escalas validadas
 - Evaluar sistemáticamente el dolor antes de iniciar o subir sedantes: usar escala numérica o visual análoga en el paciente que puede comunicarse, y escala conductual de dolor (BPS o CPOT) en el paciente intubado o incapacitado para hablar.
-- Fentanilo: opioide de elección frecuente en UCI; dosis inicial 25 a 100 mcg IV en bolo seguida de infusión de 0.5 a 2 mcg/kg/h (máximo según titulación clínica y protocolo de UCI POR PRECISAR). Tiene metabolismo hepático sin metabolitos activos renales (seguro en lesión renal aguda), aunque es lipofílico y se acumula en tejido adiposo tras infusiones prolongadas.
+- Fentanilo: opioide de elección frecuente en UCI; dosis inicial 25 a 100 mcg IV en bolo seguida de infusión de 0.5 a 2 mcg/kg/h (titulada a dosis mínima eficaz para metas de analgesia (CPOT/BPS)). Tiene metabolismo hepático sin metabolitos activos renales (seguro en lesión renal aguda), aunque es lipofílico y se acumula en tejido adiposo tras infusiones prolongadas.
 - Evitar morfina en infusión continua en pacientes con lesión renal aguda o enfermedad renal crónica porque acumula metabolitos activos (morfina-6-glucurónido y morfina-3-glucurónido) que causan depresión respiratoria prolongada y neurotoxicidad. Remifentanilo ofrece metabolismo por esterasas plasmáticas independiente de riñón e hígado (útil en destetes breves, vigilando hiperalgesia al suspender).
 - Combinar analgesia multimodal no opioide (por ejemplo paracetamol 1 g IV cada 6 a 8 horas en adulto >= 50 kg, máximo 4 g/día y reducir a 2 g/día o según protocolo en hepatopatía; en pediatría 10 a 15 mg/kg cada 6 horas, máximo 60 a 75 mg/kg/día sin pasar 4 g/día) para reducir requerimientos opioides; evitar antiinflamatorios no esteroideos en riesgo renal o hemorrágico.
 

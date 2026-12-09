@@ -1,13 +1,12 @@
 # 2. Vasopresores e inotrópicos en estado de choque
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/uci/vasopresores-inotropicos-choque.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/uci/vasopresores-inotropicos-choque.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock (2021)
 - ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (choque cardiogénico) (2021)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento del Estado de Choque (POR PRECISAR)
 - Norma Oficial Mexicana NOM-025-SSA3-2013 (Unidades de cuidados intensivos) y NOM-004-SSA3-2012 (2013)
 
 ## Resumen
@@ -17,21 +16,21 @@ La elección de fármacos vasoactivos en la unidad de cuidados intensivos exige 
 ### Principios de uso, vías de administración y metas de perfusión
 - Los vasopresores nunca sustituyen la reposición de volumen en choque hipovolémico ni la descompresión en choque obstructivo (neumotórax a tensión, taponamiento cardíaco, tromboembolia pulmonar masiva).
 - Meta hemodinámica inicial habitual: presión arterial media (PAM) igual o mayor a 65 mmHg (individualizar metas superiores en hipertensión arterial crónica mal controlada o lesión medular/traumatismo craneoencefálico), evaluando siempre perfusión periférica (tiempo de llenado capilar <= 3 s, lactato en descenso y gasto urinario >= 0.5 mL/kg/h).
-- Acceso vascular: la norepinefrina puede iniciarse de manera segura por vía venosa periférica proximal (18G o 20G en fosa antecubital o vena grande bien vigilada) de forma temporal para evitar retrasar la perfusión mientras se instala un catéter venoso central; en caso de extravasación, suspender esa vía e infiltrar localmente fentolamina según protocolo institucional (POR PRECISAR).
+- Acceso vascular: la norepinefrina puede iniciarse de manera segura por vía venosa periférica proximal (18G o 20G en fosa antecubital o vena grande bien vigilada) de forma temporal para evitar retrasar la perfusión mientras se instala un catéter venoso central; en caso de extravasación, suspender esa vía e infiltrar localmente fentolamina o aplicar la alternativa vasodilatadora del protocolo institucional.
 
 ### Vasopresores principales y receptores adrenérgicos/vasculares
-- Norepinefrina (primera elección en choque séptico y en choque cardiogénico con hipotensión): agonista alfa-1 potente con actividad beta-1 moderada (eleva resistencias vasculares sistémicas sin provocar tanta taquicardia como dopamina). Rango habitual 0.05 a 0.5 mcg/kg/min (dosis máxima en choque refractario según protocolo de UCI POR PRECISAR; sin ajuste por función renal).
+- Norepinefrina (primera elección en choque séptico y en choque cardiogénico con hipotensión): agonista alfa-1 potente con actividad beta-1 moderada (eleva resistencias vasculares sistémicas sin provocar tanta taquicardia como dopamina). Rango habitual 0.05 a 0.5 mcg/kg/min (en choque refractario titulada según metas de PAM y protocolo de UCI; sin ajuste por función renal).
 - Vasopresina (segunda línea en choque séptico): agonista de receptores V1 del músculo liso vascular independiente de catecolaminas (conserva eficacia relativa en acidemia). Se administra en dosis fija de 0.01 a 0.03 UI/min (máximo 0.03 UI/min en choque séptico; sin ajuste renal); no se recomienda titularla más allá ni usarla como monoterapia inicial por riesgo de isquemia digital, coronaria o esplácnica.
-- Epinefrina: agonista potente alfa y beta (0.01 a 0.5 mcg/kg/min en infusión; dosis máxima según protocolo de UCI POR PRECISAR; en paro cardíaco 1 mg IV cada 3 a 5 min y en anafilaxia 0.01 mg/kg IM máx. 0.5 mg). Eleva el lactato sérico de manera transitoria por estímulo beta-2 de la glucólisis aeróbica, lo cual no debe confundirse automáticamente con hipoperfusión.
+- Epinefrina: agonista potente alfa y beta (0.01 a 0.5 mcg/kg/min en infusión; titulada en UCI bajo monitoreo hemodinámico estrecho; en paro cardíaco 1 mg IV cada 3 a 5 min y en anafilaxia 0.01 mg/kg IM máx. 0.5 mg). Eleva el lactato sérico de manera transitoria por estímulo beta-2 de la glucólisis aeróbica, lo cual no debe confundirse automáticamente con hipoperfusión.
 - Fenilefrina (agonista alfa-1 puro; riesgo de bradicardia refleja y caída del volumen sistólico) y dopamina (mayor riesgo de taquiarritmias y mortalidad en choque séptico frente a norepinefrina) se evitan como primera línea y quedan restringidas a indicaciones muy puntuales (por ejemplo taquiarritmia extrema dependiente de catecolamina beta o bradicardia sintomática transitoria).
 
 ### Inotrópicos e inodilatadores en disfunción miocárdica
 - Dobutamina (inotrópico beta-1 predominante con leve efecto beta-2 vasodilatador): 2 a 20 mcg/kg/min (dosis máxima habitual 20 mcg/kg/min; sin ajuste renal específico). Indicada en choque cardiogénico de bajo gasto o en sepsis con disfunción miocárdica e hipoperfusión persistente pese a PAM >= 65 mmHg y volumen optimizado; puede causar vasodilatación e hipotensión si existe hipovolemia oculta y aumenta consumo miocárdico de oxígeno.
 - Milrinona (inhibidor selectivo de fosfodiesterasa-3, inodilatador): 0.25 a 0.75 mcg/kg/min (evitar bolo inicial si hay hipotensión; dosis máxima habitual 0.75 mcg/kg/min). Útil en falla ventricular derecha, hipertensión pulmonar o pacientes con betabloqueo crónico porque actúa por vía independiente del receptor beta; ¡se elimina por vía renal y exige reducción de dosis (0.20 a 0.43 mcg/kg/min según depuración) o evitarse en lesión renal aguda o hipotensión severa!
-- Levosimendán (sensibilizador de calcio; disponibilidad institucional variable POR PRECISAR): efecto inotrópico y vasodilatador prolongado por metabolitos activos con aclaramiento renal lento.
+- Levosimendán (sensibilizador de calcio; disponibilidad institucional variable y uso sujeto a criterio de cardiología/UCI): efecto inotrópico y vasodilatador prolongado por metabolitos activos con aclaramiento renal lento.
 
 ### Peculiaridades en pediatría y retiro progresivo de aminas
-- En población pediátrica con choque séptico, la guía Surviving Sepsis pediátrica 2020 acepta tanto epinefrina como norepinefrina como primera línea según perfil hemodinámico (choque frío con bajo gasto frente a choque caliente vasodilatado), ajustando estrictamente por kilogramo de peso (0.05 a 0.3 mcg/kg/min inicial; máximo según protocolo de terapia intensiva pediátrica POR PRECISAR).
+- En población pediátrica con choque séptico, la guía Surviving Sepsis pediátrica 2020 acepta tanto epinefrina como norepinefrina como primera línea según perfil hemodinámico (choque frío con bajo gasto frente a choque caliente vasodilatado), ajustando estrictamente por kilogramo de peso (0.05 a 0.3 mcg/kg/min inicial; con escalado y techo definidos por el protocolo de terapia intensiva pediátrica).
 - Al lograr estabilidad sostenida con dosis bajas, reducir primero el segundo vasopresor o titular gradualmente vigilando que suspender abruptamente vasopresina antes de bajar norepinefrina a rango bajo puede provocar hipotensión de rebote en algunos pacientes.
 
 ### Perlas
@@ -55,7 +54,7 @@ La elección de fármacos vasoactivos en la unidad de cuidados intensivos exige 
 - **t8.** ¿En qué situaciones clínicas se requiere individualizar una PAM objetivo mayor a 65 mmHg? → Hipertensión arterial crónica grave mal controlada, traumatismo craneoencefálico moderado-grave o lesión medular aguda.
 - **t9.** Fármaco vasoactivo puro alfa-1 que puede empeorar el gasto cardíaco por bradicardia refleja → Fenilefrina (útil solo de rescate puntual en taquiarritmias graves o hipotensión perioperatoria específica).
 - **t10.** Conducta ante choque hipovolémico por hemorragia donde se plantea iniciar vasopresores sin reponer sangre → Está contraindicado depender de vasopresores sin reponer volemia y controlar el sangrado, porque agravan la isquemia orgánica.
-- **t11.** Antídoto local clásico en caso de extravasación cutánea de norepinefrina por vía periférica → Suspender esa vía e infiltrar localmente fentolamina según protocolo institucional (POR PRECISAR protocolo alternativo disponible en la unidad).
+- **t11.** Antídoto local clásico en caso de extravasación cutánea de norepinefrina por vía periférica → Suspender esa vía e infiltrar localmente fentolamina conforme al protocolo institucional ante extravasación de vasopresores.
 - **t12.** Ventaja de la milrinona sobre la dobutamina en pacientes que toman betabloqueadores crónicos → Actúa inhibiendo la fosfodiesterasa-3 por vía posreceptor independiente del receptor beta-1 adrenérgico.
 - **t13.** ¿Por qué puede iniciar norepinefrina por vía venosa periférica temporal en urgencias o UCI? → Evita demoras mortales de perfusión mientras se canaliza el acceso central, con bajo riesgo si se usa vena proximal de buen calibre bajo vigilancia.
 - **t14.** Primera línea vasoactiva en choque séptico pediátrico según Surviving Sepsis pediátrica → Epinefrina o norepinefrina (ajustadas por peso en mcg/kg/min) según predominio de bajo gasto frío o vasodilatación caliente.

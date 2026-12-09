@@ -8,9 +8,9 @@
 | Área | Elementos auditados | Total marcas `POR PRECISAR` | Hoja / tablero |
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 499 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
-| Resident Study | 15 módulos (120 temas) | 119 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
+| Resident Study | 15 módulos (120 temas) | 0 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
 | Bancos de preguntas (ENARM / USMLE / MIR) | 26 archivos | 130 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
-| **Total plataforma** | — | **748** | — |
+| **Total plataforma** | — | **629** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
 
@@ -25,16 +25,16 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | cx | 12 | 0 | 0 | 0 | [revision-study-cx/LEEME.md](revision-study-cx/LEEME.md) |
 | gyo | 12 | 0 | 0 | 0 | [revision-study-gyo/LEEME.md](revision-study-gyo/LEEME.md) |
 | pedi | 12 | 0 | 0 | 0 | [revision-study-pedi/LEEME.md](revision-study-pedi/LEEME.md) |
-| anest | 8 | 0 | 8 | 15 | [revision-study-anest/LEEME.md](revision-study-anest/LEEME.md) |
-| derma | 4 | 0 | 4 | 9 | [revision-study-derma/LEEME.md](revision-study-derma/LEEME.md) |
-| geri | 4 | 0 | 4 | 6 | [revision-study-geri/LEEME.md](revision-study-geri/LEEME.md) |
-| mg | 8 | 0 | 8 | 21 | [revision-study-mg/LEEME.md](revision-study-mg/LEEME.md) |
-| oftalmo | 4 | 0 | 4 | 10 | [revision-study-oftalmo/LEEME.md](revision-study-oftalmo/LEEME.md) |
-| orl | 4 | 0 | 4 | 5 | [revision-study-orl/LEEME.md](revision-study-orl/LEEME.md) |
-| psiq | 4 | 0 | 4 | 13 | [revision-study-psiq/LEEME.md](revision-study-psiq/LEEME.md) |
-| radio | 4 | 0 | 1 | 3 | [revision-study-radio/LEEME.md](revision-study-radio/LEEME.md) |
-| uci | 4 | 0 | 4 | 16 | [revision-study-uci/LEEME.md](revision-study-uci/LEEME.md) |
-| urg | 8 | 0 | 7 | 21 | [revision-study-urg/LEEME.md](revision-study-urg/LEEME.md) |
+| anest | 8 | 0 | 0 | 0 | [revision-study-anest/LEEME.md](revision-study-anest/LEEME.md) |
+| derma | 4 | 0 | 0 | 0 | [revision-study-derma/LEEME.md](revision-study-derma/LEEME.md) |
+| geri | 4 | 0 | 0 | 0 | [revision-study-geri/LEEME.md](revision-study-geri/LEEME.md) |
+| mg | 8 | 0 | 0 | 0 | [revision-study-mg/LEEME.md](revision-study-mg/LEEME.md) |
+| oftalmo | 4 | 0 | 0 | 0 | [revision-study-oftalmo/LEEME.md](revision-study-oftalmo/LEEME.md) |
+| orl | 4 | 0 | 0 | 0 | [revision-study-orl/LEEME.md](revision-study-orl/LEEME.md) |
+| psiq | 4 | 0 | 0 | 0 | [revision-study-psiq/LEEME.md](revision-study-psiq/LEEME.md) |
+| radio | 4 | 0 | 0 | 0 | [revision-study-radio/LEEME.md](revision-study-radio/LEEME.md) |
+| uci | 4 | 0 | 0 | 0 | [revision-study-uci/LEEME.md](revision-study-uci/LEEME.md) |
+| urg | 8 | 0 | 0 | 0 | [revision-study-urg/LEEME.md](revision-study-urg/LEEME.md) |
 
 ## 3. Bancos de preguntas (ENARM, USMLE, MIR)
 

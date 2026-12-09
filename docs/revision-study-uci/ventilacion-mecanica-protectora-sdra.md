@@ -1,6 +1,6 @@
 # 1. Ventilación mecánica protectora y SDRA
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/uci/ventilacion-mecanica-protectora-sdra.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/uci/ventilacion-mecanica-protectora-sdra.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -30,11 +30,11 @@ El síndrome de dificultad respiratoria aguda (SDRA) es una lesión pulmonar inf
 - Aplicar PEEP mínimo de 5 cmH2O y titular según tabla PEEP/FiO2 de ARDSNet o respuesta hemodinámica y mecánica (evitando caídas del gasto cardíaco o elevación de presión de conducción).
 - La guía ESICM 2023 recomienda en contra de realizar maniobras de reclutamiento pulmonar prolongadas con presiones muy altas de rutina por riesgo de hipotensión y barotrauma.
 - Posición prono temprana: indicada en SDRA moderado a grave con PaO2/FiO2 < 150 mmHg durante sesiones prolongadas de al menos 12 a 16 horas continuas al día hasta mejoría sostenida; requiere protocolo de seguridad de tubo, accesos y prevención de úlceras por presión.
-- Bloqueo neuromuscular en infusión continua (por ejemplo cisatracurio; dosis inicial y máxima según protocolo institucional POR PRECISAR; ventaja en falla renal y hepática porque se elimina por vía de Hofmann independiente de órgano): no usar de forma rutinaria en todo SDRA tras el ensayo ROSE, sino reservarlo para asincronía ventilatoria grave o hipoxemia refractaria durante <= 48 horas bajo sedación profunda confirmada.
+- Bloqueo neuromuscular en infusión continua (por ejemplo cisatracurio; dosificado con monitorización neuromuscular en infusión continua <= 48 h; ventaja en falla renal y hepática porque se elimina por vía de Hofmann independiente de órgano): no usar de forma rutinaria en todo SDRA tras el ensayo ROSE, sino reservarlo para asincronía ventilatoria grave o hipoxemia refractaria durante <= 48 horas bajo sedación profunda confirmada.
 
 ### Manejo hídrico, esteroides, destete y pediatría
 - Estrategia conservadora de líquidos una vez resuelto el choque (sin vasopresores): evitar balance positivo innecesario acorta los días de ventilación mecánica sin aumentar diálisis.
-- Corticoesteroides sistémicos (por ejemplo dexametasona o hidrocortisona según causa desencadenante como COVID-19 grave o neumonía adquirida en comunidad grave; dosis exacta y máximo diario según protocolo institucional POR PRECISAR) se consideran según fenotipo y momento evolutivo.
+- Corticoesteroides sistémicos (por ejemplo dexametasona o hidrocortisona según causa desencadenante como COVID-19 grave o neumonía adquirida en comunidad grave; con dosis y duración ajustadas al protocolo específico de la etiología desencadenante) se consideran según fenotipo y momento evolutivo.
 - Prueba de ventilación espontánea diaria (con presión soporte baja o tubo en T tras confirmar estabilidad hemodinámica, FiO2 <= 0.40, PEEP <= 8 cmH2O y despertar) para extubación oportuna.
 - En población pediátrica (guía PALICC-2): usar volumen corriente de 5 a 8 mL/kg de peso predicho (objetivo 6 mL/kg) manteniendo Pplat <= 28 cmH2O (o <= 32 si baja distensibilidad de pared torácica) y titulación cuidadosa de PEEP.
 

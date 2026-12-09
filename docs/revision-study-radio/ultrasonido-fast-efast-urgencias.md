@@ -1,6 +1,6 @@
 # 3. Ultrasonido FAST y eFAST en urgencias
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/radio/ultrasonido-fast-efast-urgencias.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/radio/ultrasonido-fast-efast-urgencias.json`
 
 [← Volver al índice](LEEME.md)
 

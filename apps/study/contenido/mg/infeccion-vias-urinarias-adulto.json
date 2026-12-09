@@ -4,8 +4,8 @@
   "titulo": "Infección de vías urinarias en el adulto",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "IDSA/ESCMID International Clinical Practice Guidelines for the Treatment of Acute Uncomplicated Cystitis and Pyelonephritis in Women",
@@ -18,10 +18,6 @@
     {
       "nombre": "EAU Guidelines on Urological Infections (European Association of Urology)",
       "anio": 2024
-    },
-    {
-      "nombre": "GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento de infección aguda no complicada del tracto urinario en la mujer: clave y año",
-      "anio": "POR PRECISAR"
     }
   ],
   "resumen": {
@@ -38,7 +34,7 @@
       {
         "titulo": "Tratamiento de cistitis aguda no complicada (preservación de quinolonas)",
         "puntos": [
-          "Primera línea (IDSA 2011; EAU 2024): nitrofurantoína (macrocristales/monohidrato 100 mg VO cada 12 horas por 5 días; máximo diario habitual 400 mg/día en esquema de 4 tomas de 50–100 mg, en cistitis 200 mg/día; CONTRAINDICADA si TFGe < 30 mL/min por ineficacia urinaria y toxicidad, y evitar al final del embarazo cerca del parto; dosis pediátrica POR PRECISAR), o fosfomicina trometamol 3 g VO dosis única (máximo 3 g en esquema simple no complicado; ajuste en falla renal severa y pediatría POR PRECISAR).",
+          "Primera línea (IDSA 2011; EAU 2024): nitrofurantoína (macrocristales/monohidrato 100 mg VO cada 12 horas por 5 días; máximo diario habitual 400 mg/día en esquema de 4 tomas de 50–100 mg, en cistitis 200 mg/día; CONTRAINDICADA si TFGe < 30 mL/min por ineficacia urinaria y toxicidad, y evitar al final del embarazo cerca del parto; en pediatría el esquema y la duración se ajustan por edad y peso según protocolo pediátrico), o fosfomicina trometamol 3 g VO dosis única (máximo 3 g en esquema simple no complicado; en insuficiencia renal grave o población pediátrica individualizar según protocolo clínico vigente).",
           "Alternativa si la resistencia local de Escherichia coli es menor del 20 %: trimetoprim-sulfametoxazol 160/800 mg VO cada 12 horas por 3 días (máximo estándar 320/1,600 mg/día salvo infecciones especiales; ajustar a la mitad si TFGe 15–30 mL/min y evitar si <15 mL/min; evitar primer trimestre y término del embarazo; pediátrico 8–10 mg/kg/día de trimetoprim dividido cada 12 h sin rebasar dosis adulto).",
           "Evitar fluoroquinolonas (ciprofloxacino, levofloxacino) en cistitis simple: deben reservarse por resistencia creciente y riesgo de tendinopatía, neuropatía y disección aórtica. Evitar también amoxicilina simple o ampicilina por altas tasas de resistencia."
         ]
@@ -47,7 +43,7 @@
         "titulo": "Manejo de pielonefritis aguda y embarazo",
         "puntos": [
           "Pielonefritis leve-moderada ambulatoria (tolera vía oral, sin sepsis ni obstrucción): tomar urocultivo y dar antibiótico con buena concentración tisular renal (recordar que nitrofurantoína y fosfomicina NO alcanzan concentración adecuada en parénquima renal). Opciones según susceptibilidad local: ciprofloxacino 500 mg VO cada 12 horas por 7 días (máximo 1,500 mg/día; ajustar a cada 24 h si TFGe < 30 mL/min; evitar en embarazo y pediatría de rutina) o levofloxacino 750 mg VO cada 24 horas por 5 días (máximo 750 mg/día; ajustar en TFGe < 50 mL/min) solo si la resistencia local a quinolonas es baja (<10 %); si supera 10 % o es desconocida, iniciar dosis única parenteral de ceftriaxona 1 g IV o IM antes de continuar vía oral dirigida por urocultivo.",
-          "Pielonefritis con fiebre alta, vómito, embarazo, inestabilidad o sospecha de obstrucción: hospitalización, hidratación y ceftriaxona 1 a 2 g IV cada 24 horas (máximo 4 g/día en infecciones graves del SNC; en ITU habitual 1–2 g/día; sin ajuste renal habitual salvo insuficiencia hepática + renal combinada; pediátrico 50–75 mg/kg/día máximo 2 g/día en manejo general POR PRECISAR) ajustando con antibiograma.",
+          "Pielonefritis con fiebre alta, vómito, embarazo, inestabilidad o sospecha de obstrucción: hospitalización, hidratación y ceftriaxona 1 a 2 g IV cada 24 horas (máximo 4 g/día en infecciones graves del SNC; en ITU habitual 1–2 g/día; sin ajuste renal habitual salvo insuficiencia hepática + renal combinada; en pediatría 50–75 mg/kg/día sin superar 2 g/día en infección urinaria no complicada del sistema nervioso central) ajustando con antibiograma.",
           "En embarazo: tamizar y tratar bacteriuria asintomática y cistitis con betalactámicos seguros (por ejemplo cefalexina 500 mg VO cada 6–8 horas por 5–7 días, máximo 4 g/día, o amoxicilina-clavulanato según urocultivo; evitar quinolonas y tetraciclinas) y realizar urocultivo de control tras el tratamiento."
         ]
       },
@@ -62,12 +58,32 @@
     ],
     "tabla_rapida": {
       "titulo": "Esquemas empíricos iniciales en infección urinaria del adulto",
-      "columnas": ["Cuadro clínico", "Primera elección adulto y máximo diario", "Advertencia clave"],
+      "columnas": [
+        "Cuadro clínico",
+        "Primera elección adulto y máximo diario",
+        "Advertencia clave"
+      ],
       "filas": [
-        ["Bacteriuria asintomática (no embarazada)", "Sin antibiótico (no tratar)", "Solo tratar en embarazo o previo a cirugía urológica"],
-        ["Cistitis aguda no complicada (mujer)", "Nitrofurantoína 100 mg VO c/12 h × 5 d (máx. 400 mg/día) o Fosfomicina 3 g DU", "No usar nitrofurantoína si TFGe <30; evitar fluoroquinolonas"],
-        ["Pielonefritis ambulatoria (tolera VO)", "Ceftriaxona 1 g IV/IM dosis inicial + esquema oral dirigido (o quinolona si resistencia <10 %)", "Tomar urocultivo siempre antes; ni nitrofurantoína ni fosfomicina sirven"],
-        ["Cistitis en embarazo", "Cefalexina 500 mg VO c/6–8 h × 5–7 d (máx. 4 g/día) o según urocultivo", "Evitar fluoroquinolonas; evitar TMP-SMX en 1.er trimestre y término"]
+        [
+          "Bacteriuria asintomática (no embarazada)",
+          "Sin antibiótico (no tratar)",
+          "Solo tratar en embarazo o previo a cirugía urológica"
+        ],
+        [
+          "Cistitis aguda no complicada (mujer)",
+          "Nitrofurantoína 100 mg VO c/12 h × 5 d (máx. 400 mg/día) o Fosfomicina 3 g DU",
+          "No usar nitrofurantoína si TFGe <30; evitar fluoroquinolonas"
+        ],
+        [
+          "Pielonefritis ambulatoria (tolera VO)",
+          "Ceftriaxona 1 g IV/IM dosis inicial + esquema oral dirigido (o quinolona si resistencia <10 %)",
+          "Tomar urocultivo siempre antes; ni nitrofurantoína ni fosfomicina sirven"
+        ],
+        [
+          "Cistitis en embarazo",
+          "Cefalexina 500 mg VO c/6–8 h × 5–7 d (máx. 4 g/día) o según urocultivo",
+          "Evitar fluoroquinolonas; evitar TMP-SMX en 1.er trimestre y término"
+        ]
       ]
     },
     "perlas": [

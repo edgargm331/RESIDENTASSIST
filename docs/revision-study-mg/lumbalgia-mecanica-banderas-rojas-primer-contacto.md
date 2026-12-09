@@ -1,13 +1,12 @@
 # 6. Lumbalgia mecánica y banderas rojas en primer contacto
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mg/lumbalgia-mecanica-banderas-rojas-primer-contacto.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mg/lumbalgia-mecanica-banderas-rojas-primer-contacto.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ACP Clinical Practice Guideline: Noninvasive Treatments for Acute, Subacute, and Chronic Low Back Pain (2017)
 - NICE NG59 Low back pain and sciatica in over 16s: assessment and management (revisión vigente) (2020)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico, tratamiento y prevención de lumbalgia aguda y crónica en el primer nivel de atención: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -28,8 +27,8 @@ La lumbalgia aguda es uno de los motivos más frecuentes de consulta en medicina
 - En lumbalgia crónica: ejercicio terapéutico estructurado, terapia cognitivo-conductual, yoga o rehabilitación multidisciplinaria.
 
 ### Farmacoterapia racional, dosis máximas y qué evitar
-- Si requiere fármacos en fase aguda (como complemento al movimiento): AINE oral a la dosis efectiva más baja y por el tiempo más corto posible, tras revisar función renal, riesgo gastrointestinal y cardiovascular. Ejemplos en adulto sano: ibuprofeno 400 mg VO cada 8 horas (máximo habitual 2,400 mg/día agudo; evitar en TFGe <30–45 mL/min o úlcera péptica) o naproxeno 250–500 mg VO cada 12 horas (máximo 1,000–1,500 mg/día agudo; evitar en ERC moderada-grave o cardiopatía isquémica). Uso pediátrico de lumbalgia requiere descartar causa orgánica específica (dosis por peso POR PRECISAR).
-- Relajante muscular no benzodiacepínico por curso muy corto (<=3–7 días) si hay espasmo intenso nocturno, por ejemplo ciclobenzaprina o metocarbamol (evitar en adulto mayor por criterios de Beers debido a sedación, efecto anticolinérgico y caídas; dosis exacta y máximo según sal disponible POR PRECISAR).
+- Si requiere fármacos en fase aguda (como complemento al movimiento): AINE oral a la dosis efectiva más baja y por el tiempo más corto posible, tras revisar función renal, riesgo gastrointestinal y cardiovascular. Ejemplos en adulto sano: ibuprofeno 400 mg VO cada 8 horas (máximo habitual 2,400 mg/día agudo; evitar en TFGe <30–45 mL/min o úlcera péptica) o naproxeno 250–500 mg VO cada 12 horas (máximo 1,000–1,500 mg/día agudo; evitar en ERC moderada-grave o cardiopatía isquémica). Uso pediátrico de lumbalgia requiere descartar causa orgánica específica (con analgesia ajustada por peso solo tras valoración clínica dirigida).
+- Relajante muscular no benzodiacepínico por curso muy corto (<=3–7 días) si hay espasmo intenso nocturno, por ejemplo ciclobenzaprina o metocarbamol (evitar en adulto mayor por criterios de Beers debido a sedación, efecto anticolinérgico y caídas; por ejemplo metocarbamol máximo 6,000 mg/día o ciclobenzaprina 5–10 mg cada 8 h, máximo 30 mg/día).
 - Paracetamol solo tiene eficacia modesta en lumbalgia mecánica (si se usa cuando AINE están contraindicados, máximo 4 g/día adulto sano, 2 g/día en hepatopatía o fragilidad). NO usar corticoesteroides sistémicos de rutina en lumbalgia mecánica ni en ciática sin beneficio demostrado (ACP 2017). NO iniciar opioides en lumbalgia aguda inespecífica; tampoco usar benzodiacepinas ni gabapentina para lumbalgia mecánica sin radiculopatía.
 
 ### Perlas

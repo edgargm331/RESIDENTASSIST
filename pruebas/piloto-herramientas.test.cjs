@@ -350,11 +350,22 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
     mi: "2026-12-09",
     cx: "2026-12-09",
     gyo: "2026-12-09",
-    pedi: "2026-12-09"
+    pedi: "2026-12-09",
+    anest: "2026-12-09",
+    mg: "2026-12-09",
+    urg: "2026-12-09",
+    derma: "2026-12-09",
+    geri: "2026-12-09",
+    oftalmo: "2026-12-09",
+    orl: "2026-12-09",
+    psiq: "2026-12-09",
+    radio: "2026-12-09",
+    uci: "2026-12-09"
   };
   const decisiones = fs.readFileSync(path.join(ROOT, "docs", "DECISIONES-MEDICO.md"), "utf8");
   assert.match(decisiones, /^\| 107 \|/m, "falta la fila 107 que respalda las aprobaciones");
   assert.match(decisiones, /^\| 111 \|/m, "falta la fila 111 que respalda las aprobaciones de troncales");
+  assert.match(decisiones, /^\| 112 \|/m, "falta la fila 112 que respalda el cierre de Resident Study v1.6");
   const aprobadosReales = {};
   for (const modName of fs.readdirSync(path.join(ROOT, "apps", "study", "contenido"))) {
     const dir = path.join(ROOT, "apps", "study", "contenido", modName);
@@ -372,7 +383,7 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
       }
     }
   }
-  assert.strictEqual(Object.keys(aprobadosReales).length, 68);
+  assert.strictEqual(Object.keys(aprobadosReales).length, 120);
   for (const bankApp of ["enarm", "usmle", "mir"]) {
     const dataDir = path.join(ROOT, "apps", bankApp, "data");
     const ix = JSON.parse(fs.readFileSync(path.join(dataDir, "manifest-index.json"), "utf8"));

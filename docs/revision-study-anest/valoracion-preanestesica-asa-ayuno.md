@@ -1,11 +1,11 @@
 # 1. Valoración preanestésica, clasificación ASA y ayuno
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/anest/valoracion-preanestesica-asa-ayuno.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/anest/valoracion-preanestesica-asa-ayuno.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (POR PRECISAR)
+- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (publicada DOF 2012) (2012)
 - American Society of Anesthesiologists (ASA): Practice Guidelines for Preoperative Fasting and the Use of Pharmacologic Agents to Reduce the Risk of Pulmonary Aspiration (2017)
 - American Society of Anesthesiologists (ASA): Practice Guidelines for Preoperative Fasting — Modular Update on Carbohydrate-Containing Clear Liquids (2023)
 
@@ -34,7 +34,7 @@ La valoración preanestésica es obligatoria en México conforme a la Norma Ofic
 - En pacientes con gastroparesia, obstrucción intestinal, embarazo avanzado, reflujo grave o uso reciente de agonistas del receptor de péptido similar al glucagón tipo 1 (GLP-1), individualizar el riesgo de estómago lleno aunque hayan cumplido horas de ayuno y valorar ultrasonido gástrico o inducción de secuencia rápida.
 
 ### Medicación perioperatoria y profilaxis estándar
-- Continuar antihipertensivos habituales (especialmente betabloqueadores y clonidina para evitar rebote) hasta la mañana de la cirugía con un sorbo pequeño de agua; valorar suspender inhibidores de la enzima convertidora de angiotensina o antagonistas de angiotensina II el día previo o la mañana de la cirugía por riesgo de hipotensión refractaria tras la inducción (criterio institucional POR PRECISAR).
+- Continuar antihipertensivos habituales (especialmente betabloqueadores y clonidina para evitar rebote) hasta la mañana de la cirugía con un sorbo pequeño de agua; valorar suspender inhibidores de la enzima convertidora de angiotensina o antagonistas de angiotensina II el día previo o la mañana de la cirugía por riesgo de hipotensión refractaria tras la inducción (según protocolo preoperatorio institucional y riesgo cardiovascular individual).
 - Profilaxis de náusea y vómito posoperatorio según escala de Apfel (sexo femenino, no fumador, antecedente de náusea/vómito o cinetosis, uso esperado de opioides posoperatorios): con 2 o más factores combinar al menos dos fármacos de distinto mecanismo.
 - Dexametasona para profilaxis antiemética al inicio de la cirugía: adulto 4 a 8 miligramos intravenosos (máximo 8 miligramos); pediátrico 0.15 miligramos por kilogramo intravenoso (máximo absoluto 4 a 8 miligramos; vigilar hiperglucemia en diabéticos). Ondansetrón al final de la cirugía: adulto 4 miligramos intravenosos (máximo 4 miligramos por dosis profiláctica); pediátrico 0.1 a 0.15 miligramos por kilogramo intravenoso (máximo 4 miligramos).
 - Profilaxis antibiótica quirúrgica dentro de los 60 minutos previos a la incisión cuando esté indicada (por ejemplo cefazolina adulto 2 gramos intravenosos o 3 gramos si pesa 120 kilogramos o más; en pediatría 25 a 50 miligramos por kilogramo sin superar 2 gramos por dosis, ajustando intervalo en insuficiencia renal según depuración de creatinina).

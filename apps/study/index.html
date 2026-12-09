@@ -355,7 +355,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.5</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.6</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -476,13 +476,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.5</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.6</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.5 · Offline · TyO y troncales aprobados</div>
+    <div class="app-foot">Resident Study v1.6 · Offline · 15 especialidades aprobadas (120/120)</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -613,7 +613,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.5", cacheName: "study-v1.5", prefix: "ra_v1_study_", tests: 64, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.6", cacheName: "study-v1.6", prefix: "ra_v1_study_", tests: 64, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -1814,25 +1814,26 @@
           const otro = await fetch("./contenido/tyo/lesion-lca.json", { cache: "no-store" }).then((r) => r.json());
           return ts.every((t) => validarTema(t).length === 0 && t.estado === "aprobado" && t.aprobado === "2026-12-08" && !/POR PRECISAR/.test(JSON.stringify(t)));
         });
-        await t("47. Troncales aprobadas (v1.5): MI, Cx, GyO y Pedi con 3 unidades y 12 temas aprobados sin POR PRECISAR (total >= 120)", async () => {
-          const mods = ["mi", "cx", "gyo", "pedi"];
+        await t("47. Cierre clinico Study (v1.6): 15 especialidades y 120/120 temas aprobados sin POR PRECISAR", async () => {
+          const troncales = ["mi", "cx", "gyo", "pedi"];
           const reg = await fetch("./contenido/modulos.json", { cache: "no-store" }).then((r) => r.json());
           let total = 0;
           for (const m of reg.modulos.filter((x) => x.estado === "live")) {
             const tm = await fetch("./contenido/" + m.id + "/temario.json", { cache: "no-store" }).then((r) => r.json());
             const slugs = (tm.unidades || []).flatMap((u) => u.temas || []);
             total += slugs.length;
-            if (mods.includes(m.id)) {
+            const todos = await Promise.all(slugs.map((sl) => fetch("./contenido/" + m.id + "/" + sl + ".json", { cache: "no-store" }).then((r) => r.json())));
+            const fechaEsp = m.id === "tyo" ? "2026-12-08" : "2026-12-09";
+            if (todos.some((x) => x.estado !== "aprobado" || x.aprobado !== fechaEsp || /POR PRECISAR/.test(JSON.stringify(x)) || validarTema(x).length > 0)) return false;
+            if (troncales.includes(m.id)) {
               if ((tm.unidades || []).length < 3 || slugs.length < 12) return false;
               const u3 = (tm.unidades || []).find((u) => u.id === "u3");
               if (!u3 || u3.anios !== "R2" || u3.temas.length !== 4) return false;
               const ts = await Promise.all(u3.temas.map((sl) => fetch("./contenido/" + m.id + "/" + sl + ".json", { cache: "no-store" }).then((r) => r.json())));
-              const todos = await Promise.all(slugs.map((sl) => fetch("./contenido/" + m.id + "/" + sl + ".json", { cache: "no-store" }).then((r) => r.json())));
-              if (todos.some((x) => x.estado !== "aprobado" || x.aprobado !== "2026-12-09" || /POR PRECISAR/.test(JSON.stringify(x)) || validarTema(x).length > 0)) return false;
               if (ts.some((x) => !x.resumen.tabla_rapida || !(x.resumen.banderas_rojas || []).length)) return false;
             }
           }
-          return total >= 120;
+          return total === 120;
         });
         await t("48. Pestaña y panel Plan montados en Study", () => !!$("tab-plan") && !!document.querySelector('.nav-btn[data-tab="plan"]'));
         await t("49. generarPlanStudy crea 14 días según perfil y respeta Rol de guardia", () => {

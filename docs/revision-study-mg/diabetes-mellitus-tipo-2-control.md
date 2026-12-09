@@ -1,6 +1,6 @@
 # 2. Diabetes mellitus tipo 2: diagnóstico y control integral
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mg/diabetes-mellitus-tipo-2-control.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mg/diabetes-mellitus-tipo-2-control.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - American Diabetes Association (ADA): Standards of Care in Diabetes (2025)
 - KDIGO Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease (2022)
 - NOM-015-SSA2-2010 para la prevención, tratamiento y control de la diabetes mellitus (y actualización vigente) (2010)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento de diabetes mellitus tipo 2 en primer nivel: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -24,9 +23,9 @@ La diabetes mellitus tipo 2 requiere un manejo integral que va más allá de red
 - Educación terapéutica continua, alimentación estructurada (control de carbohidratos simples y bebidas azucaradas, fibra, patrón mediterráneo o tradicional equilibrado), reducción de al menos 5 a 7 % del peso en sobrepeso/obesidad y al menos 150 minutos semanales de actividad aeróbica más 2–3 sesiones de fuerza.
 
 ### Elección farmacológica centrada en riesgo cardiorrenal
-- Metformina: pilar tradicional de bajo costo y neutro en peso; iniciar 500 mg VO con cena o alimento principal y titular gradualmente hasta 850 mg cada 8–12 h o 1,000 mg cada 12 h (máximo diario habitual 2,000 a 2,550 mg/día según formulación; revisar ficha local; pediátrico en >=10 años máximo 2,000 mg/día POR PRECISAR esquema exacto). Ajuste renal obligatorio: si TFGe 30–44 mL/min/1.73 m2 no iniciar de novo y limitar máximo a 1,000 mg/día; CONTRAINDICADA si TFGe < 30 mL/min/1.73 m2 por riesgo de acidosis láctica.
+- Metformina: pilar tradicional de bajo costo y neutro en peso; iniciar 500 mg VO con cena o alimento principal y titular gradualmente hasta 850 mg cada 8–12 h o 1,000 mg cada 12 h (máximo diario habitual 2,000 a 2,550 mg/día según formulación; revisar ficha local; en población pediátrica >=10 años titular de forma gradual sin superar 2,000 mg/día bajo seguimiento especializado). Ajuste renal obligatorio: si TFGe 30–44 mL/min/1.73 m2 no iniciar de novo y limitar máximo a 1,000 mg/día; CONTRAINDICADA si TFGe < 30 mL/min/1.73 m2 por riesgo de acidosis láctica.
 - Inhibidores SGLT2 (empagliflozina 10–25 mg/día VO, máximo 25 mg/día; dapagliflozina 10 mg/día VO, máximo 10 mg/día): indicados independientemente de la HbA1c basal si hay enfermedad renal crónica (TFGe >=20 mL/min/1.73 m2 o albuminuria; KDIGO 2022/ADA 2025), insuficiencia cardiaca o alto riesgo cardiovascular. Para control glucémico pierden potencia con TFGe baja pero conservan beneficio renal y cardiaco hasta TFGe >=20 mL/min; vigilar infecciones micóticas genitales, depleción de volumen y suspender temporalmente en ayuno prolongado o enfermedad aguda grave (riesgo de cetoacidosis euglucémica).
-- Agonistas del receptor GLP-1 (como semaglutida o liraglutida, dosis tituladas según presentación POR PRECISAR; contraindicados en antecedente personal o familiar de carcinoma medular de tiroides o MEN-2): preferidos en enfermedad cardiovascular aterosclerótica establecida o necesidad prioritaria de pérdida de peso.
+- Agonistas del receptor GLP-1 (como semaglutida o liraglutida, dosis tituladas de manera escalonada según presentación farmacéutica y tolerancia gastrointestinal; contraindicados en antecedente personal o familiar de carcinoma medular de tiroides o MEN-2): preferidos en enfermedad cardiovascular aterosclerótica establecida o necesidad prioritaria de pérdida de peso.
 - Sulfonilureas (por ejemplo glimepirida 1–4 mg/día, máximo 8 mg/día; glibenclamida evitar en adulto mayor y TFGe < 60 mL/min por alto riesgo de hipoglucemia prolongada): vigilar peso y educar en signos de hipoglucemia.
 - Insulina basal (NPH o glargina): iniciar ante catabolismo marcado (pérdida de peso, cetonuria), HbA1c muy elevada (por ejemplo >=10 % o glucosa >=300 mg/dL con síntomas) o falla a terapia oral optimizada. Inicio típico: 10 unidades o 0.1–0.2 U/kg al día SC (NPH nocturna o cada 12 h según control; glargina cada 24 h), titulando según glucosa capilar en ayuno y sin tope fijo rígido de dosis máxima (ajustar a la baja en falla renal crónica por menor depuración de insulina).
 

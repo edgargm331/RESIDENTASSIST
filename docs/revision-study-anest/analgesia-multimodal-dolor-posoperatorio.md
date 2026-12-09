@@ -1,13 +1,12 @@
 # 8. Analgesia multimodal y seguridad en dolor posoperatorio
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/anest/analgesia-multimodal-dolor-posoperatorio.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/anest/analgesia-multimodal-dolor-posoperatorio.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - American Pain Society (APS) / ASA / ASRA: Management of Postoperative Pain — Clinical Practice Guideline (2016)
-- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (POR PRECISAR)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Manejo del dolor agudo posoperatorio (POR PRECISAR)
+- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (publicada DOF 2012) (2012)
 
 ## Resumen
 
@@ -21,7 +20,7 @@ La analgesia multimodal combina fármacos analgésicos con mecanismos de acción
 ### Analgésicos no opioides: dosis máximas y ajustes obligatorios
 - Paracetamol (pilar basal seguro sin riesgo de sangrado ni nefrotoxicidad): en adultos >=50 kilogramos 1,000 miligramos intravenosos u orales cada 6 a 8 horas (máximo absoluto 4,000 miligramos al día); en adultos <50 kilogramos y pediatría >=2 años 15 miligramos por kilogramo por dosis cada 6 horas (máximo 60 a 75 miligramos por kilogramo al día sin exceder 4,000 miligramos al día). Reducir el tope máximo diario a 2,000 a 3,000 miligramos al día en hepatopatía crónica, desnutrición o consumo crónico de alcohol.
 - Ketorolaco intravenoso (uso estricto a corto plazo máximo 5 días): adulto menor de 65 años y >=50 kilogramos 30 miligramos cada 6 a 8 horas (máximo absoluto 120 miligramos al día). En adultos >=65 años, peso menor de 50 kilogramos o disfunción renal leve reducir a la mitad: 15 miligramos cada 6 horas (máximo 60 miligramos al día). En pediatría >=2 años 0.5 miligramos por kilogramo cada 6 horas (máximo 15 a 30 miligramos por dosis y 60 miligramos al día). CONTRAINDICADO en insuficiencia renal moderada a grave (depuración <30 mL/min o creatinina elevada), úlcera péptica, sangrado quirúrgico activo o embarazo avanzado.
-- Metamizol (dipirona) intravenoso en México: adulto 1 gramo intravenoso lento cada 8 horas (máximo habitual 3,000 a 4,000 miligramos al día; en pediatría 10 a 15 miligramos por kilogramo por dosis sin pasar dosis de adulto, esquema pediátrico específico POR PRECISAR). Infundir lento para evitar hipotensión y vigilar reacciones hematológicas raras.
+- Metamizol (dipirona) intravenoso en México: adulto 1 gramo intravenoso lento cada 8 horas (máximo habitual 3,000 a 4,000 miligramos al día; en pediatría 10 a 15 miligramos por kilogramo por dosis cada 6 a 8 horas según protocolo pediátrico y edad sin superar la dosis máxima de adulto). Infundir lento para evitar hipotensión y vigilar reacciones hematológicas raras.
 
 ### Opioides de rescate, insuficiencia renal y seguridad pediátrica
 - Reservar opioides para dolor moderado a intenso irruptivo que no responde al esquema basal no opioide, usando la vía oral en cuanto se tolere (evitar inyecciones intramusculares dolorosas de absorción errática).

@@ -1,6 +1,6 @@
 # 4. Trastornos ácido-base y lectura de gasometría
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/uci/trastornos-acido-base-gasometria.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/uci/trastornos-acido-base-gasometria.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -36,7 +36,7 @@ La interpretación sistemática de la gasometría arterial permite diagnosticar 
 ### Tratamiento etiológico y uso racional del bicarbonato de sodio
 - La base del tratamiento siempre es corregir la causa subyacente (perfusión y foco en acidosis láctica, insulina en cetoacidosis, ventilación minuto en acidosis respiratoria, volumen + potasio/cloro en alcalosis por vómitos).
 - Bicarbonato de sodio intravenoso: NO se recomienda de rutina en acidosis láctica por hipoperfusión cuando el pH es igual o mayor a 7.15 (Surviving Sepsis 2021), porque genera CO2 que difunde al espacio intracelular agravando la acidosis paradójica si el paciente no puede hiperventilar, baja el calcio ionizado y aporta carga de sodio.
-- Indicaciones razonables de bicarbonato de sodio IV: acidemia metabólica grave (pH <= 7.20) asociada a lesión renal aguda moderada a grave (ensayo BICAR-ICU mostró reducción de necesidad de diálisis y mortalidad en ese subgrupo), pérdidas hiperclorémicas severas (diarrea masiva/acidosis tubular), intoxicación por antidepresivos tricíclicos o salicilatos (alcalinización urinaria/plasmática) o hiperkalemia grave con acidemia. Dosis habitual inicial en adulto: 100 a 150 mEq diluido en solución glucosada al 5 % o agua estéril en 1 a 2 horas vigilando pH, calcio ionizado y potasio (máximo diario según protocolo institucional POR PRECISAR; en pediatría 1 a 2 mEq/kg lento solo si pH crítico y ventilación asegurada, máximo según guía pediátrica POR PRECISAR).
+- Indicaciones razonables de bicarbonato de sodio IV: acidemia metabólica grave (pH <= 7.20) asociada a lesión renal aguda moderada a grave (ensayo BICAR-ICU mostró reducción de necesidad de diálisis y mortalidad en ese subgrupo), pérdidas hiperclorémicas severas (diarrea masiva/acidosis tubular), intoxicación por antidepresivos tricíclicos o salicilatos (alcalinización urinaria/plasmática) o hiperkalemia grave con acidemia. Dosis habitual inicial en adulto: 100 a 150 mEq diluido en solución glucosada al 5 % o agua estéril en 1 a 2 horas vigilando pH, calcio ionizado y potasio (evitando rebasar los requerimientos guiados por gasometrías seriadas; en pediatría 1 a 2 mEq/kg IV lento solo en acidosis crítica con ventilación asegurada y dentro de límites por peso).
 
 ### Perlas
 - La albúmina es el principal anión sérico no medido: en un paciente séptico con albúmina de 1.5 g/dL, una brecha aniónica aparentemente «normal» de 12 mEq/L en realidad equivale a 18 mEq/L corregida y oculta una acidosis láctica o renal.

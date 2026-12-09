@@ -1,6 +1,6 @@
 # 3. Caídas en el adulto mayor y prevención de fracturas
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/geri/caidas-fractura-prevencion-geriatria.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/geri/caidas-fractura-prevencion-geriatria.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - World Guidelines for Falls Prevention and Management for Older Adults (Montero-Odasso et al.) (2022)
 - USPSTF Interventions to Prevent Falls in Community-Dwelling Older Adults (actualización) (2024)
 - NOM-004-SSA3-2012 del expediente clínico (2012)
-- GPC mexicana (CENETEC/IMSS) sobre prevención de caídas en el adulto mayor en el primer nivel de atención: clave y año (POR PRECISAR)
 
 ## Resumen
 

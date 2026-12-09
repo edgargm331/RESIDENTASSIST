@@ -1,13 +1,13 @@
 # 5. Inducción de secuencia rápida y prevención de broncoaspiración
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/anest/secuencia-rapida-induccion-anestesia.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/anest/secuencia-rapida-induccion-anestesia.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - American Society of Anesthesiologists (ASA): Practice Guidelines for Management of the Difficult Airway (2022)
 - Difficult Airway Society (DAS): Guidelines for management of unanticipated difficult intubation in adults (2015)
-- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (POR PRECISAR)
+- Norma Oficial Mexicana NOM-006-SSA3-2011, Para la práctica de la anestesiología (publicada DOF 2012) (2012)
 
 ## Resumen
 

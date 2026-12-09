@@ -1,6 +1,6 @@
 # 2. Fragilidad y sarcopenia en el adulto mayor
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/geri/fragilidad-sarcopenia-adulto-mayor.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/geri/fragilidad-sarcopenia-adulto-mayor.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - EWGSOP2: Sarcopenia: revised European consensus on definition and diagnosis (2019)
 - ICFSR International Clinical Practice Guidelines for Identification and Management of Physical Frailty (2019)
 - WHO Integrated Care for Older People (ICOPE) / NOM-004-SSA3-2012 del expediente clínico (2017)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento de fragilidad y sarcopenia en el adulto mayor: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -26,7 +25,7 @@ La fragilidad es un síndrome clínico caracterizado por disminución de la rese
 
 ### Tratamiento basado en evidencia: ejercicio y nutrición
 - Pilar terapéutico principal tanto en fragilidad como en sarcopenia (ICFSR 2019; EWGSOP2 2019): ejercicio físico multicomponente que incluya entrenamiento de RESISTENCIA progresiva (fuerza muscular 2 a 3 días por semana) combinado con equilibrio y actividad aeróbica adaptada (como programa Vivifrail).
-- Aporte proteico y calórico adecuado: en adultos mayores con riesgo de sarcopenia o desnutrición se suele recomendar 1.0 a 1.2 g/kg/día de proteína distribuida en las comidas (hasta 1.2–1.5 g/kg/día en enfermedad aguda o rehabilitación; EN ENFERMEDAD RENAL CRÓNICA avanzada sin diálisis restringir o individualizar bajo vigilancia nefrológica, límite exacto según estadio POR PRECISAR).
+- Aporte proteico y calórico adecuado: en adultos mayores con riesgo de sarcopenia o desnutrición se suele recomendar 1.0 a 1.2 g/kg/día de proteína distribuida en las comidas (hasta 1.2–1.5 g/kg/día en enfermedad aguda o rehabilitación; EN ENFERMEDAD RENAL CRÓNICA avanzada sin diálisis restringir o individualizar bajo vigilancia nefrológica, ajustando la restricción según estadio de filtrado glomerular y estado nutricional).
 - Suplementación de vitamina D únicamente si existe deficiencia documentada o alto riesgo de deficiencia (por ejemplo colecalciferol 800 a 2,000 UI/día en corrección o mantenimiento según nivel sérico; máximo diario sostenido sin toxicidad habitual 4,000 UI/día en adulto; evitar megadosis únicas muy altas anuales por mayor riesgo de caídas). No existe ningún fármaco específico aprobado que sustituya al ejercicio de fuerza y la nutrición.
 
 ### Prevención de fragilidad hospitalaria y ajuste farmacológico

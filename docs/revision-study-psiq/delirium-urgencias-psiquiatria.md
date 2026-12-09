@@ -1,6 +1,6 @@
 # 3. Delirium (síndrome confusional agudo) en urgencias
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/psiq/delirium-urgencias-psiquiatria.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/psiq/delirium-urgencias-psiquiatria.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - NICE CG103 Delirium: prevention, diagnosis and management in hospital and long-term care (actualización) (2023)
 - NOM-025-SSA2-2014 para la prestación de servicios de salud en unidades de atención integral hospitalaria médico-psiquiátrica (2014)
 - SCCM PADIS Clinical Practice Guidelines for Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption (2018)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento del delirium en el adulto mayor hospitalizado: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -29,7 +28,7 @@ El delirium es una falla cerebral aguda caracterizada por alteración de la aten
 
 ### Uso restringido y seguro de fármacos en delirium hiperactivo grave
 - Los antipsicóticos NO acortan la duración del delirium ni están indicados en delirium hipoactivo o preventivo; se reservan únicamente si el paciente presenta angustia severa o agitación que pone en peligro su integridad o impide cuidados médicos vitales cuando fallaron las medidas no farmacológicas (NICE CG103; SCCM 2018).
-- Si se requiere en adulto sin Parkinson ni demencia con cuerpos de Lewy: haloperidol a dosis baja de 0.5 a 1 mg VO o IM/IV lento si es imprescindible (máximo habitual en adulto mayor frágil 2 a 3 mg/día, mucho menor que en psicosis joven; revisar QTc basal <500 ms; evitar en falla hepática grave sin ajuste y pediátrico POR PRECISAR) o quetiapina 12.5 a 25 mg VO cada 12 horas (máximo en delirium geriátrico habitual 50–100 mg/día; preferida si hay parkinsonismo; vigilar hipotensión ortostática y sedación).
+- Si se requiere en adulto sin Parkinson ni demencia con cuerpos de Lewy: haloperidol a dosis baja de 0.5 a 1 mg VO o IM/IV lento si es imprescindible (máximo habitual en adulto mayor frágil 2 a 3 mg/día, mucho menor que en psicosis joven; revisar QTc basal <500 ms; ajustar o evitar en falla hepática grave y restringir uso pediátrico a valoración especializada) o quetiapina 12.5 a 25 mg VO cada 12 horas (máximo en delirium geriátrico habitual 50–100 mg/día; preferida si hay parkinsonismo; vigilar hipotensión ortostática y sedación).
 - Evitar benzodiacepinas (lorazepam, diazepam) en delirium común porque empeoran y prolongan la confusión y elevan caídas, EXCEPTO cuando la causa es síndrome de abstinencia alcohólica o por benzodiacepinas (o delirium con convulsiones).
 - Suspender cualquier antipsicótico iniciado en urgencias en cuanto se resuelva el cuadro agudo (antes del alta o en seguimiento cercano), nunca dejarlo crónicamente por inercia.
 

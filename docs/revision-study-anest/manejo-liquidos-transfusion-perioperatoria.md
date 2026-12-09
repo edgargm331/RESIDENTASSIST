@@ -1,13 +1,13 @@
 # 7. Manejo de líquidos, EBV/ABL y transfusión perioperatoria
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/anest/manejo-liquidos-transfusion-perioperatoria.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/anest/manejo-liquidos-transfusion-perioperatoria.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - Association for the Advancement of Blood & Biotherapies (AABB): Red Blood Cell Transfusion International Guidelines (2023)
 - American Society of Anesthesiologists (ASA): Practice Guidelines for Perioperative Blood Management (2015)
-- Norma Oficial Mexicana NOM-253-SSA1-2012, Para la disposición de sangre humana y sus componentes con fines terapéuticos (POR PRECISAR)
+- Norma Oficial Mexicana NOM-253-SSA1-2012, Para la disposición de sangre humana y sus componentes con fines terapéuticos (2012)
 
 ## Resumen
 

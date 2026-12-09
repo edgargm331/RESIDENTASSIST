@@ -1,13 +1,12 @@
 # 2. Glaucoma agudo de ángulo cerrado
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/oftalmo/glaucoma-agudo-angulo-cerrado.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/oftalmo/glaucoma-agudo-angulo-cerrado.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - AAO Preferred Practice Pattern: Primary Angle-Closure Disease (2020)
 - NOM-004-SSA3-2012: Del expediente clínico (México) (2012)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de glaucoma primario de ángulo cerrado (México) (POR PRECISAR)
 
 ## Resumen
 
@@ -25,7 +24,7 @@ El glaucoma agudo primario por cierre angular es una emergencia oftalmológica c
 
 ### Manejo médico inmediato (dosis, máximos y ajustes)
 - Objetivo urgente: reducir de inmediato la producción de humor acuoso y deshidratar el vítreo para disminuir la presión intraocular y aclarar la córnea, permitiendo el tratamiento definitivo con láser.
-- Acetazolamida (inhibidor sistémico de anhidrasa carbónica): dosis inicial 500 mg VO (dos tabletas de 250 mg; o 500 mg IV si hay vómito incoercible), seguida de 250 mg VO cada 6 horas (máximo habitual 1,000 mg/día). CONTRAINDICADA en insuficiencia renal grave o anuria (TFG <10 mL/min; si TFG 10–50 mL/min espaciar intervalo a cada 12 h o evitar dosis repetidas), insuficiencia hepática grave, hipokalemia o hiponatremia severa, acidosis hiperclorémica y alergia grave a sulfonamidas; en pediatría ajuste por peso (POR PRECISAR).
+- Acetazolamida (inhibidor sistémico de anhidrasa carbónica): dosis inicial 500 mg VO (o IV si hay vómito incoercible), seguida de 250 mg VO cada 6 horas, hasta 1,250 mg el día 1 y máximo 1,000 mg/24 h después. CONTRAINDICADA en insuficiencia renal grave o anuria (TFG <10 mL/min evitar; si TFG 10–50 mL/min espaciar a cada 12 h), insuficiencia hepática grave, hipokalemia o hiponatremia severa, acidosis hiperclorémica y alergia grave a sulfonamidas; en pediatría 2.5 mg/kg 2–3 veces/día al inicio, luego 5–7 mg/kg 2–3 veces/día, máximo 750 mg/día (12–17 años: 250 mg 2–4 veces/día).
 - Manitol al 20 % intravenoso (agente hiperosmótico para crisis refractaria o PIO muy elevada): 1 a 2 g/kg IV en infusión durante 30 a 60 minutos (habitualmente 1 a 1.5 g/kg dosis única; máximo según osmolaridad y estado volémico). CONTRAINDICADO en insuficiencia cardiaca descompensada, edema pulmonar, anuria/lesión renal aguda establecida o hemorragia intracraneal activa; vigilar presión arterial, electrolitos y diuresis.
 - Colirios hipotensores tópicos simultáneos: timolol 0.5 % 1 gota (evitar en asma, EPOC grave, bradicardia sinusal o bloqueo AV), brimonidina 0.1 a 0.2 % 1 gota (evitar en niños menores de 2 años o peso bajo por depresión del sistema nervioso central) y dorzolamida 2 % 1 gota cada 8 horas.
 - Pilocarpina al 2 %: aplicar 1 gota cada 15 minutos por 2 dosis SOLO cuando la presión intraocular comience a descender por debajo de ~40 mmHg (con PIO >50 mmHg el esfínter pupilar está isquémico y no responde; evitar dosis excesivas que causan crisis colinérgica y evitar pilocarpina si el cierre angular es secundario a topiramato o cristalino luxado). Agregar prednisolona acetato 1 % tópica (1 gota cada 1–4 h) para limitar inflamación y sinequias una vez descartada infección corneal.
@@ -50,7 +49,7 @@ El glaucoma agudo primario por cierre angular es una emergencia oftalmológica c
 - **t2.** ¿Cómo se encuentra la pupila en el glaucoma agudo frente a la uveítis anterior? → En glaucoma agudo está en midriasis media arrefléctica; en uveítis anterior aguda está en miosis.
 - **t3.** ¿Qué pacientes tienen mayor riesgo anatómico de cierre angular primario? → Personas mayores de 50 años, sexo femenino, ojos hipermétropes con cámara anterior estrecha y cristalino engrosado.
 - **t4.** ¿Qué fármacos sistémicos o inhalados pueden precipitar un glaucoma agudo en guardia? → Gotas midriáticas, antihistamínicos anticolinérgicos, tricíclicos, simpaticomiméticos, ipratropio nebulizado sin gafas protectoras y topiramato (efusión uveal).
-- **t5.** ¿Cuál es la dosis inicial y máxima diaria de acetazolamida en glaucoma agudo? → 500 mg VO o IV de carga, seguido de 250 mg VO cada 6 h (máximo 1,000 mg/día); ajustar si TFG 10–50 mL/min y evitar si <10 mL/min o alergia grave a sulfas.
+- **t5.** ¿Cuál es la dosis inicial y máxima diaria de acetazolamida en glaucoma agudo? → 500 mg VO o IV de carga, seguido de 250 mg VO cada 6 h (hasta 1,250 mg día 1 y máx. 1,000 mg/24 h después; pediatría máx. 750 mg/día); si TFG 10–50 mL/min espaciar c/12 h y evitar si <10 mL/min o alergia grave a sulfas.
 - **t6.** ¿Cuál es la dosis de manitol al 20 % IV y sus contraindicaciones principales? → 1 a 2 g/kg IV (habitual 1–1.5 g/kg) en 30–60 min. Contraindicado en insuficiencia cardiaca descompensada, edema pulmonar, anuria o hemorragia intracraneal.
 - **t7.** ¿Por qué la pilocarpina suele ser ineficaz al inicio de una crisis con PIO >50 mmHg? → Porque la presión tan elevada causa isquemia del músculo esfínter del iris y lo vuelve refractario hasta que la PIO baja por debajo de ~40 mmHg.
 - **t8.** ¿En qué paciente está contraindicado el timolol tópico al 0.5 %? → En pacientes con asma bronquial, EPOC grave, bradicardia sinusal o bloqueo auriculoventricular de segundo/tercer grado.

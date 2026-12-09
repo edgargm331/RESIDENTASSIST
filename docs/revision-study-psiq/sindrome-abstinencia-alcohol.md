@@ -1,6 +1,6 @@
 # 4. Síndrome de abstinencia alcohólica y delirium tremens
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/psiq/sindrome-abstinencia-alcohol.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/psiq/sindrome-abstinencia-alcohol.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - ASAM Clinical Practice Guideline on Alcohol Withdrawal Management (2020)
 - NICE CG100 Alcohol-use disorders: diagnosis and management of physical complications (revisión vigente) (2017)
 - NOM-025-SSA2-2014 para la prestación de servicios de salud en unidades de atención integral hospitalaria médico-psiquiátrica (2014)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento del síndrome de abstinencia alcohólica en el adulto: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -22,13 +21,13 @@ El síndrome de abstinencia alcohólica ocurre al reducir o suspender bruscament
 
 ### Prevención obligatoria de encefalopatía de Wernicke
 - Administrar tiamina (vitamina B1) parenteral ANTES o junto con cualquier infusión de glucosa IV (la carga de glucosa en paciente con déficit de tiamina consume la poca reserva restante y precipita encefalopatía de Wernicke aguda: tríada de confusión, ataxia y oftalmoparesia).
-- Esquema preventivo en paciente en riesgo o abstinencia hospitalizada: tiamina 100 a 200 mg IV o IM cada 24 horas por 3 a 5 días (si ya hay sospecha clínica de encefalopatía de Wernicke establecida, dosis altas de 500 mg IV cada 8 horas por 2–3 días y luego 250 mg IV/IM diarios, máximo según tolerancia y protocolo institucional POR PRECISAR; la dosis oral sola se absorbe mal en consumo crónico).
+- Esquema preventivo en paciente en riesgo o abstinencia hospitalizada: tiamina 100 a 200 mg IV o IM cada 24 horas por 3 a 5 días (si ya hay sospecha clínica de encefalopatía de Wernicke establecida, dosis altas de 500 mg IV cada 8 horas por 2–3 días y luego 250 mg IV/IM diarios, ajustando la duración y titulación a la respuesta neurológica y protocolo institucional; la dosis oral sola se absorbe mal en consumo crónico).
 - Corregir electrolitos frecuentes: hipomagnesemia, hipokalemia e hipofosfatemia.
 
 ### Benzodiacepinas y protocolo guiado por síntomas (CIWA-Ar)
 - Escala CIWA-Ar (10 ítems: náusea/vómito, temblor, sudoración, ansiedad, agitación, alteraciones táctiles, auditivas, visuales, cefalea y orientación; máximo 67 puntos). Menor de 8–10 = leve (observación/medidas generales); 10–18 = moderada (requiere benzodiacepina); >=19 = grave (manejo intensivo IV y vigilancia estrecha).
-- Diazepam (elección en función hepática conservada por inicio rápido y metabolitos de acción prolongada que suavizan el descenso): 5 a 10 mg VO o IV lento cada 1 a 4 horas según CIWA-Ar (en delirium tremens o crisis graves pueden requerirse dosis acumuladas mayores bajo monitorización continua en UCI; máximo diario en piso según protocolo de seguridad respiratoria POR PRECISAR; evitar vía IM por absorción errática).
-- Lorazepam (ELECCIÓN en hepatopatía crónica/cirrosis, adulto mayor o insuficiencia respiratoria relativa porque se metaboliza por glucuronidación sin metabolitos activos): 1 a 4 mg VO, IV o IM cada 1 a 4 horas según CIWA-Ar (máximo diario habitual en piso 12 mg/día o superior solo en UCI con soporte ventilatorio; reducir dosis iniciales a la mitad en adulto mayor; uso pediátrico no aplica/POR PRECISAR).
+- Diazepam (elección en función hepática conservada por inicio rápido y metabolitos de acción prolongada que suavizan el descenso): 5 a 10 mg VO o IV lento cada 1 a 4 horas según CIWA-Ar (en delirium tremens o crisis graves pueden requerirse dosis acumuladas mayores bajo monitorización continua en UCI; con techo diario en hospitalización convencional sujeto a vigilancia respiratoria; evitar vía IM por absorción errática).
+- Lorazepam (ELECCIÓN en hepatopatía crónica/cirrosis, adulto mayor o insuficiencia respiratoria relativa porque se metaboliza por glucuronidación sin metabolitos activos): 1 a 4 mg VO, IV o IM cada 1 a 4 horas según CIWA-Ar (máximo diario habitual en piso 12 mg/día o superior solo en UCI con soporte ventilatorio; reducir dosis iniciales a la mitad en adulto mayor; esquema dirigido a población adulta; en adolescentes individualizar con toxicología y pediatría).
 - En abstinencia refractaria a dosis altas de benzodiacepinas (requiere terapia intensiva): considerar fenobarbital o propofol/dexmedetomidina como coadyuvantes bajo monitoreo estricto, nunca como primer paso en consulta externa.
 
 ### Lo que NO sustituye a las benzodiacepinas
@@ -51,7 +50,7 @@ El síndrome de abstinencia alcohólica ocurre al reducir o suspender bruscament
 - **t2.** Ventana clásica y características definitorias del delirium tremens → Entre 48 y 96 horas (hasta 5–7 días): confusión severa, desorientación, agitación, alucinaciones e hiperactividad autonómica (fiebre, taquicardia, hipertensión, diaforesis).
 - **t3.** Tríada clásica de la encefalopatía de Wernicke → Encefalopatía (confusión), disfunción oculomotora (nistagmo, parálisis del VI par) y ataxia de la marcha (no siempre aparecen los tres juntos).
 - **t4.** Regla obligatoria respecto a tiamina y soluciones glucosadas en el paciente alcohólico → Administrar siempre tiamina parenteral ANTES o simultáneamente con la glucosa IV para no precipitar encefalopatía de Wernicke aguda.
-- **t5.** Dosis de tiamina ante sospecha de encefalopatía de Wernicke establecida frente a profilaxis → Profilaxis: 100–200 mg IV/IM/día por 3–5 días. Sospecha de Wernicke: dosis altas (por ejemplo 500 mg IV c/8 h por 2–3 días y luego 250 mg/día; protocolo local POR PRECISAR).
+- **t5.** Dosis de tiamina ante sospecha de encefalopatía de Wernicke establecida frente a profilaxis → Profilaxis: 100–200 mg IV/IM/día por 3–5 días. Sospecha de Wernicke: dosis altas (por ejemplo 500 mg IV c/8 h por 2–3 días y luego 250 mg/día; vigilando evolución clínica y protocolo institucional).
 - **t6.** Puntos de corte prácticos de la escala CIWA-Ar → <10 leve (vigilancia), 10–18 moderada (iniciar benzodiacepina), >=19 grave (tratamiento IV estrecho y valorar UCI).
 - **t7.** ¿Qué benzodiacepina se prefiere en paciente con cirrosis hepática o adulto mayor y por qué? → Lorazepam (o oxazepam), porque se metaboliza por glucuronidación sin generar metabolitos activos de vida media larga.
 - **t8.** ¿Por qué no debe aplicarse diazepam por vía intramuscular? → Su absorción muscular es lenta y errática; debe usarse por vía oral o intravenosa lenta.

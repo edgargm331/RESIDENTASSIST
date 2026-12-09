@@ -1,6 +1,6 @@
 # 4. Polifarmacia, criterios de Beers y STOPP/START
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/geri/polifarmacia-criterios-beers-stopp.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/geri/polifarmacia-criterios-beers-stopp.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - American Geriatrics Society (AGS) Updated Beers Criteria for Potentially Inappropriate Medication Use in Older Adults (2023)
 - STOPP/START criteria version 3 for potentially inappropriate prescribing in older people (O'Mahony et al.) (2023)
 - NOM-004-SSA3-2012 del expediente clínico (2012)
-- GPC mexicana (CENETEC/IMSS) sobre prescripción farmacológica y prevención de polifarmacia en el adulto mayor: clave y año (POR PRECISAR)
 
 ## Resumen
 

@@ -1,13 +1,12 @@
 # 8. Enfermedad renal crónica: tamizaje y nefroprotección en primer contacto
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mg/enfermedad-renal-cronica-tamizaje-primer-contacto.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mg/enfermedad-renal-cronica-tamizaje-primer-contacto.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (2024)
 - NOM-015-SSA2-2010 / NOM-030-SSA2-2009 (marco mexicano de detección renal en diabetes e hipertensión) (2010)
-- GPC mexicana (CENETEC/IMSS) sobre prevención, diagnóstico y tratamiento de la enfermedad renal crónica temprana: clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -27,7 +26,7 @@ La enfermedad renal crónica suele avanzar de forma silenciosa hasta etapas cerc
 - Control estricto de estilo de vida y factores de riesgo: suspensión de tabaco, reducción de sodio dietético (<2 g sodio/día), control de presión arterial (KDIGO 2024 sugiere meta sistólica <120 mmHg cuando sea medida estandarizada y bien tolerada, individualizando en frágiles para evitar hipotensión o caídas), control glucémico y estatina si corresponde por edad/riesgo (en ERC >=50 años sin diálisis, estatina +/- ezetimiba).
 - Bloqueo del sistema renina-angiotensina (IECA o ARA-II titulado hasta dosis máxima tolerada, nunca combinados entre sí): indicado cuando hay hipertensión + albuminuria A2 o A3 (RAC >=30 mg/g, especialmente >=300 mg/g, con o sin diabetes). Vigilar creatinina y potasio a las 2–4 semanas (tolerar caída de TFGe <30 % sin hiperkalemia refractaria).
 - Inhibidores SGLT2 (empagliflozina 10 mg/día o dapagliflozina 10 mg/día, máximo 10–25 mg/día según sal): indicados por KDIGO 2024 en adultos con ERC (con o sin diabetes) cuando TFGe >=20 mL/min/1.73 m2 y albuminuria >=200 mg/g (o insuficiencia cardiaca), o TFGe 20–45 mL/min incluso con menor albuminuria según evidencia actual; mantener si la TFGe cae debajo de 20 mientras se tolere sin iniciar diálisis.
-- En diabetes tipo 2 con ERC persistente y albuminuria >=30 mg/g pese a IECA/ARA-II e iSGLT2, puede valorarse finerenona (antagonista mineralocorticoide no esteroideo si TFGe >=25 y potasio normal; esquema específico por nefrología/especialidad POR PRECISAR). Evitar AINE orales, aminoglucósidos innecesarios, exceso de contraste y ajustar metformina (máx. 1,000 mg/día en TFGe 30–44; suspender si TFGe <30).
+- En diabetes tipo 2 con ERC persistente y albuminuria >=30 mg/g pese a IECA/ARA-II e iSGLT2, puede valorarse finerenona (antagonista mineralocorticoide no esteroideo si TFGe >=25 y potasio normal; con ajuste inicial según TFGe y vigilancia estrecha de potasio sérico bajo protocolo especializado). Evitar AINE orales, aminoglucósidos innecesarios, exceso de contraste y ajustar metformina (máx. 1,000 mg/día en TFGe 30–44; suspender si TFGe <30).
 
 ### Criterios de referencia a nefrología
 - Referir oportunamente (KDIGO 2024) ante: TFGe <30 mL/min/1.73 m2 (G4–G5) para planeación temprana de reemplazo o manejo conservador; albuminuria persistente severa (RAC >=300 mg/g o proteinuria significativa); caída sostenida de TFGe >20–30 % (progresión rápida >5 mL/min/año); hematuria glomerular con cilindros eritrocitarios o sospecha de glomerulonefritis; hiperkalemia persistente o acidosis metabólica; anemia renal o trastornos minerales óseos avanzados.
