@@ -14,8 +14,9 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
+  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
-  <title>Anest Assist v1.20 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.21 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -27,7 +28,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.20 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.21 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -345,7 +346,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.20</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.21</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -466,6 +467,7 @@
           <button class="btn sm gold" id="btn-nota-expediente" type="button">Enviar al Expediente</button>
           <button class="btn sm" id="btn-open-glossary" type="button">📖 Glosario</button>
         </div>
+        <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
         <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
       </div>
     </section>
@@ -473,7 +475,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (87 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (90 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -481,13 +483,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (84)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (90)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.20 · Anestesiología (México) · Caché <code>anest-assist-v1.20</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.21 · Anestesiología (México) · Caché <code>anest-assist-v1.21</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -666,6 +668,7 @@
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
 (function () {
@@ -673,16 +676,17 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.20",
+    version: "1.21",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.20",
+    cacheName: "anest-assist-v1.21",
     prefix: "anest_",
     route: "apps/anest/"
   };
   window.ANEST_CONFIG = ANEST_CFG;
   let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
   let raHc = null;
+  let raStudyLink = null;
   function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (_) {} }
   function raHcReadMedico() {
     return {
@@ -2168,7 +2172,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.20//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.21//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2339,7 +2343,7 @@
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.20'", ANEST_CFG.cacheName === "anest-assist-v1.20");
+    t("01. CACHE_NAME === 'anest-assist-v1.21'", ANEST_CFG.cacheName === "anest-assist-v1.21");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -2432,7 +2436,7 @@
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.20");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.21");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -2913,6 +2917,28 @@
       const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "anest" }), "anest", { notas: "<script>alert(1)<\/script>Valoración" }, window.RAHC);
       const h = window.RAHCUi.buildPrintHtml(doc, raHcReadMedico(), "anest", window.RAHC);
       return (ANEST_CFG.prefix + "hc") === "anest_hc" && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
+    })());
+    t("88. v1.21 Study Link 1.0: RAStudyLink montado (#btn-ra-study-open) y selfTest 8/8", (function () {
+      const st = window.RAStudyLink && window.RAStudyLink.selfTest ? window.RAStudyLink.selfTest() : [];
+      return !!(window.RAStudyLink && window.RAStudyLink.version === "1.0.0" && raStudyLink && $("btn-ra-study-open") && st.length === 8 && st.every((x) => x.pass));
+    })());
+    t("89. v1.21 Study Link 1.0: catálogo anest (8 temas) y sugerencia «Hipertermia maligna»", (function () {
+      const topics = window.RAStudyLink.getTopics("anest");
+      const m = window.RAStudyLink.matchContext("anest", "Hipertermia maligna");
+      return topics.length === 8 && !!m && m.slug === "hipertermia-maligna-crisis-quirofano" && window.RAStudyLink.buildHref("anest", m.slug) === "../study/#mod=anest&tema=hipertermia-maligna-crisis-quirofano";
+    })());
+    t("90. v1.21 Study Link 1.0: modal #ra-study-modal abre/cierra con enlace seguro sin escribir localStorage", (function () {
+      const ls0 = JSON.stringify(localStorage);
+      try {
+        raStudyLink.open();
+        const bg = $("ra-study-modal");
+        const lnk = $("ra-study-suggested-link");
+        const href = lnk ? (lnk.getAttribute("href") || "") : "";
+        const isOpen = !!(bg && bg.classList.contains("open"));
+        raStudyLink.close();
+        const isClosed = !(bg && bg.classList.contains("open"));
+        return isOpen && isClosed && /^\.\.\/study\/#mod=anest&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
+      } finally { raStudyLink.close(); }
     })());
     return res;
   }
@@ -3539,6 +3565,20 @@
         });
       }
     } catch (_) { raHc = null; }
+    try {
+      if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
+        raStudyLink = window.RAStudyLink.mount({
+          host: $("ra-study-host"),
+          app: "anest",
+          appName: "Anest Assist",
+          getContext: () => {
+            const p = document.querySelector("#motor-stage h2, #motor-stage h3, .tab-panel.active h1");
+            const ed = $("nota-editor");
+            return [(p ? p.textContent : ""), (ed ? ed.value.slice(0, 120) : "")].join(" ");
+          }
+        });
+      }
+    } catch (_) { raStudyLink = null; }
     updatePatientStrip();
     renderMotor("c-pesos");
 
