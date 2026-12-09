@@ -206,7 +206,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.9', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.12', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v75')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v75: la caché tyo-assist-v75 contiene RACore, Escriba 1.1 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.20')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -432,7 +432,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.9')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.12')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.1 .js y .css), RAStudyLink 1.0, plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
@@ -821,7 +821,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       if (cl) cl.click();
       return { ver: window.RAScribe && window.RAScribe.version, open, hasEsc: !!esc, noRec0, hasConsent, noRec1, closed: !document.querySelector('.ras-bg.open') };
     });
-    ok('MG v1.9 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', s1.ver === '1.1.0' && s1.open && s1.hasEsc && s1.noRec0 && s1.hasConsent && s1.noRec1 && s1.closed, JSON.stringify(s1));
+    ok('MG v1.12 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', s1.ver === '1.1.0' && s1.open && s1.hasEsc && s1.noRec0 && s1.hasConsent && s1.noRec1 && s1.closed, JSON.stringify(s1));
     await pagesA.pedi.evaluate(() => { const b = document.querySelector('#nota-scribe-host .ras-launch'); if (b) b.click(); });
     await pagesA.pedi.waitForTimeout(150);
     const pediS1 = await pagesA.pedi.evaluate(() => {
@@ -963,6 +963,61 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       return /Categoría 4/.test(t) && /Categoría 1/.test(t) && /OMS MEC/.test(n);
     });
     ok('MG v1.8 Prevención: tamizajes NOM-041/014, vacunación en embarazo sin vivas + Tdpa y OMS MEC en nota', tamOk && vacOk && pfOk, JSON.stringify({ tamOk, vacOk, pfOk }));
+
+    // MG v1.10 Materno-infantil: Control prenatal (NOM-007) y Niño sano (NOM-031 / CENSIA)
+    await mg.click('#matinf-subnav [data-calc="prenatal"]');
+    await mg.fill('#pn-sdg', '25');
+    await mg.check('#pn-aas-riesgo');
+    await mg.check('#pn-rh-neg');
+    const pnOk = await mg.evaluate(() => {
+      const t = document.getElementById('prenatal-res')?.innerText || '';
+      return /150 mg/.test(t) && /anti-D/.test(t);
+    });
+    await mg.click('#matinf-subnav [data-calc="ninosano"]');
+    await mg.fill('#ns-edad-m', '8');
+    await mg.check('#ns-miel');
+    const nsOk = await mg.evaluate(() => /botulismo infantil/.test(document.getElementById('ninosano-res')?.innerText || '') && !!document.querySelector('#ninosano-res .alert.danger'));
+    ok('MG v1.10 Materno-infantil: Control prenatal NOM-007 (AAS + Rh) y candado botulismo infantil por miel < 12 m', pnOk && nsOk, JSON.stringify({ pnOk, nsOk }));
+
+    // MG v1.11 Documentos clínicos: candado certificado, incapacidad IMSS/ISSSTE y referencia NOM-004 §9
+    await mg.click('#docs-subnav [data-calc="docclin"]');
+    await mg.fill('#dc-px-nombre', 'Paciente E2E');
+    const docBloqOk = await mg.evaluate(() => /Bloqueado/.test(document.getElementById('docclin-badge')?.textContent || ''));
+    await mg.selectOption('#dc-tipo', 'incapacidad');
+    await mg.fill('#dc-inc-dias', '3');
+    await mg.fill('#dc-inc-justif', 'Reposo temporal E2E');
+    const docIncOk = await mg.evaluate(() => {
+      const p = document.getElementById('docclin-preview')?.textContent || '';
+      return /NO sustituye/.test(p) && /IMSS, ISSSTE/.test(p);
+    });
+    await mg.selectOption('#dc-tipo', 'referencia');
+    await mg.fill('#dc-ref-recibe', 'HG Urgencias');
+    await mg.fill('#dc-ref-motivo', 'Dolor torácico');
+    const docRefOk = await mg.evaluate(() => /CONTRARREFERENCIA/.test(document.getElementById('docclin-preview')?.textContent || ''));
+    ok('MG v1.11 Documentos clínicos: candado certificado sin EF, cláusula IMSS/ISSSTE y referencia NOM-004 §9', docBloqOk && docIncOk && docRefOk, JSON.stringify({ docBloqOk, docIncOk, docRefOk }));
+
+    // MG v1.12 Protocolos ambulatorios: Obesidad NOM-008, Adulto mayor STEADI/Beers e interacciones críticas, y Respiratorio SpO2
+    await mg.click('#amb-subnav [data-calc="obesidad"]');
+    await mg.fill('#ob-peso', '58');
+    await mg.fill('#ob-talla', '148');
+    await mg.selectOption('#ob-sexo', 'F');
+    await mg.fill('#ob-cintura', '84');
+    const obOk = await mg.evaluate(() => {
+      const t = document.getElementById('obesidad-res')?.innerText || '';
+      return /Obesidad/.test(t) && /POR PRECISAR/.test(t);
+    });
+    await mg.click('#amb-subnav [data-calc="amcaidas"]');
+    await mg.check('#am-triple');
+    await mg.check('#am-nitrato-pde5');
+    const amOk = await mg.evaluate(() => {
+      const t = document.getElementById('amcaidas-res')?.innerText || '';
+      return /TRIPLE WHAMMY/.test(t) && /PDE5/.test(t);
+    });
+    await mg.click('#amb-subnav [data-calc="respamb"]');
+    await mg.fill('#ra-spo2', '89');
+    await mg.fill('#ra-fr', '24');
+    const raOk = await mg.evaluate(() => /HIPOXEMIA/.test(document.getElementById('respamb-res')?.innerText || '') && !!document.querySelector('#respamb-res .alert.danger'));
+    ok('MG v1.12 Protocolos ambulatorios: Obesidad NOM-008, Adulto mayor Triple Whammy/PDE5 y candado SpO2', obOk && amOk && raOk, JSON.stringify({ obOk, amOk, raOk }));
   }
 
   // Historia Clínica NOM-004 Tanda 1 (Plantilla A: GyO v1.21, Pedi v1.24, ORL v1.15, Oftalmo v1.15, Radio v1.12)
@@ -1117,7 +1172,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await tyo.click('#btn-ra-study-close');
     const lsAfterSl = await ls(tyo);
     const closedSl = !(await tyo.evaluate(() => !!document.querySelector('#ra-study-modal.open')));
-    ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.9, MI v1.21 y Cx v1.21; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
+    ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.12, MI v1.21 y Cx v1.21; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
 
     const slRestApps = [
       ['gyo', 'gyo-assist-v1.22', pagesA.gyo],

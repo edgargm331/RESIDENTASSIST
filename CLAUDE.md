@@ -17,7 +17,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
-| mg | MG Assist | v1.9 | 134 | A (`APP_META`, `K()` / `KA()`, «Estudiar este tema» `RAStudyLink 1.0`, piloto Escriba 1.1 con audio + nota a Expediente + Salud mental PHQ-9/GAD-7/C-SSRS/AUDIT-C/Fagerström+5A + Prevención NOM-041/NOM-014/vacunación/OMS MEC) |
+| mg | MG Assist | v1.12 | 148 | A (`APP_META`, `K()` / `KA()`, «Estudiar este tema» `RAStudyLink 1.0`, Materno-infantil NOM-007/NOM-031, Documentos clínicos NOM-004, Protocolos ambulatorios [Obesidad NOM-008, Adulto mayor STEADI/Beers, Respiratorio], Prevención, Salud mental, piloto Escriba 1.1 con audio + nota a Expediente) |
 | gyo | GyO Assist | v1.22 | 85 | A (ficha rápida obstétrica + HC NOM-004 `RAHCUi 1.0` gineco-obstétrica + Escriba 1.1 audio + nota a Expediente + «Estudiar este tema» `RAStudyLink 1.0`) |
 | mi | MI Assist | v1.21 | 83 | A (ficha rápida + Escriba 1.1 audio + nota a Expediente + «Estudiar este tema» `RAStudyLink 1.0`) |
 | pedi | Pedi Assist | v1.25 | 87 | A (ficha rápida pediátrica + HC NOM-004 `RAHCUi 1.0` perinatal/CENSIA + Escriba 1.1 audio tutor + nota a Expediente + «Estudiar este tema» `RAStudyLink 1.0`) |

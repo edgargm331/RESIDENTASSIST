@@ -8,6 +8,8 @@
 
 ## a) Estado actual (verificado en el código, 5 dic 2026, después de `16382fb`)
 
+> *Nota posterior (8 dic 2026): el detalle vivo más reciente está en `docs/TRASPASO.md` y `docs/DECISIONES-MEDICO.md` (hasta fila 103: `MG Assist v1.12` con 148 pruebas, `ENARM Assist v1.12` con 1,708 reactivos en borrador y Hub `v0.20` `211/211` E2E).*
+
 | Módulo | Versión | Pruebas | Caché | En el Hub | «POR PRECISAR» | Nota |
 |---|---|---|---|---|---|---|
 | Hub | v0.16 | e2e 164 | resident-assist-hub-v0.16 | — | — | 19 módulos activos |

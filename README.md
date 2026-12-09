@@ -11,7 +11,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
-    ├── mg/    MG Assist v1.9     (134 pruebas · 65 plantillas · Salud mental 5 · Prevención 3 · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
+    ├── mg/    MG Assist v1.12    (148 pruebas · 65 plantillas · Salud mental 5 · Prevención 3 · Materno-infantil · Docs NOM-004 · Protocolos ambulatorios · Escriba 1.1 · «Estudiar este tema»)
     ├── cx/    Cx Assist v1.21    (76 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
     ├── gyo/   GyO Assist v1.22   (85 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
     ├── mi/    MI Assist v1.21    (83 pruebas · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
