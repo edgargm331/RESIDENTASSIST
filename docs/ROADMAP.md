@@ -15,8 +15,8 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 **Lo bueno (se conserva):** ciclo ENARM → residencia → consultorio; competir por valor clínico y no por agenda barata; frontera COFEPRIS como «apoyo documental con validación humana»; inmutabilidad de notas firmadas; ejecutar NOM-024 solo con flujo de caja.
 
 **Desfasado respecto al repo real:**
-- UCI y Derma, y las 15 apps clínicas, ya existen; Resident Study tiene **120 temas: 20 aprobados y 100 en borrador**; ENARM tiene **1,708 reactivos, aún sin aprobación clínica**. Escriba 1.1 está integrado en las 15 apps y el Worker v36 ya está desplegado; el dictado queda sujeto a revisión legal antes del piloto.
-- «1,436 temas»: hoy hay **144 piezas de contenido: 117 en borrador, 10 en revisión y 17 publicadas**. El cuello de botella real es la **aprobación clínica**, no el código.
+- UCI y Derma, y las 15 apps clínicas, ya existen; Resident Study tiene **120/120 temas aprobados** (`v1.6`, `0 POR PRECISAR`); ENARM tiene **280 reactivos + 66 perlas del banco base aprobados** (`v1.13`) y **Volúmenes 1–5 (1,428 reactivos + 1,080 perlas) en borrador**. Escriba 1.1 está integrado en las 15 apps y el Worker v36 ya está desplegado; el dictado queda sujeto a revisión legal antes del piloto.
+- «1,436 temas»: hoy el cuello de botella clínico quedó superado en `Resident Study` (`120/120` aprobados) y banco base `ENARM` (`v1.13`), quedando pendientes solo los Volúmenes 1–5 de ENARM (`1,428` reactivos), `USMLE`/`MIR` en borrador y la puerta legal previa al piloto.
 - Hosting es GitHub Pages (no Cloudflare Pages).
 - El Recetario **ya tiene expediente local** (fases 1–4: notas SOAP, HC, consentimiento, resultados cifrados): el «Consultorio Lite» no empieza de cero.
 
@@ -36,8 +36,9 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 
 **B. Contenido (el cuello de botella)** — con >5 h/semana:
 - ✅ Proceso y guía para revisores externos (`docs/GUIA-REVISORES.md`) alineado con `docs/PLAN-MAESTRO.md` b) (aprobación final exclusiva del médico en `docs/DECISIONES-MEDICO.md`), **18 carpetas de revisión** generadas (`docs/TABLERO-CONTENIDO.md`), inventario [`docs/INDICE-POR-PRECISAR.md`](INDICE-POR-PRECISAR.md) (`herramientas/auditar_por_precisar.mjs`) y CLI segura [`herramientas/aprobar_contenido.mjs`](../herramientas/aprobar_contenido.mjs) (*dry-run* por defecto).
-- ✅ Los **20 temas TyO** están aprobados (incluida la Unidad 1). Siguiente: revisar y aprobar los módulos troncales (MI, Cx, GyO, Pedi) priorizados por rendimiento ENARM.
-- ⏳ Banco ENARM: **1,708 reactivos en borrador** (`v1.12`, 547 casos, F/M/D 506/903/299 + 1,146 perlas SRS); meta numérica de Fase 1 superada en borrador, falta aprobación clínica del médico.
+- ✅ **120/120 temas de `Resident Study v1.6` aprobados** (`study = 0 POR PRECISAR`): 20 temas `TyO` (filas 107–110), 48 temas troncales `MI`/`Cx`/`GyO`/`Pedi` (`v1.5`, fila 111) y 52 temas restantes en `anest`/`mg`/`urg`/`derma`/`geri`/`oftalmo`/`orl`/`psiq`/`radio`/`uci` (`v1.6`, fila 112).
+- ✅ Banco ENARM (`v1.13`): **banco base aprobado** (`280` reactivos en `94` casos + `66` perlas SRS, fila 113, `0 POR PRECISAR`); **Volúmenes 1–5** (`1,428` reactivos en `453` casos + `1,080` perlas SRS) y `USMLE`/`MIR` permanecen en `borrador` para revisión clínica futura.
+- ✅ Puntos `#2`, `#3`, `#4`, `#5` y `#10` de `docs/DOSIS-CANONICAS.md` unificados en `MG v1.13`, `Pedi v1.26`, `ORL v1.17` y `Recetario v1.30` (fila 114).
 
 **C. Escriba con audio (decisión 3 / filas 89–92)** *(núcleo 1.1 completo en las **15/15 apps clínicas**: `MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23`, `ORL v1.14`, `Oftalmo v1.14`, `Radio v1.11`, `Derma v1.7`, `UCI v1.7`, `Anest v1.19`, `Psiq v1.16` con audio apagado por defecto, `Geri v1.18`, `Urg v1.15` y `TyO v74`; Worker v36 desplegado en Cloudflare el 9 dic 2026)* — diseño que respeta privacidad:
 - ✅ Filas 89–92 aprobadas en `DECISIONES-MEDICO.md` (4 valores por defecto de `docs/PROPUESTA-ESCRIBA-AUDIO.md` y despliegue completo de Escriba 1.1 en las 15 apps clínicas).
@@ -50,7 +51,7 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 
 **E. Piloto cerrado:** ✅ módulo `core/ra-metrics-1.0.js` implementado en **Modo A (sin red, opt-in apagado por defecto, cero datos de pacientes y vista previa JSON obligatoria)** dentro del **Hub `v0.20`** (`docs/DECISIONES-MEDICO.md` fila 94, `docs/PROPUESTA-METRICAS-PILOTO.md`), además de la guía operativa [`docs/GUIA-PILOTO.md`](GUIA-PILOTO.md) y el consolidador offline anti-PII [`herramientas/piloto/consolidar_piloto.mjs`](../herramientas/piloto/consolidar_piloto.mjs). ⏳ Pendiente opinión legal previa (Fase 1-D), aprobación clínica mínima y arranque del piloto humano de 4 semanas con 10–20 colegas; Modo B opcional diferido.
 
-**Criterio de salida:** ≥ 10 usuarios activos 4 semanas seguidas; 0 errores clínicos abiertos; troncales y 1 simulacro aprobados; opinión legal por escrito.
+**Criterio de salida:** ≥ 10 usuarios activos 4 semanas seguidas; 0 errores clínicos abiertos; ✅ troncales (120/120 temas) y banco base ENARM (280 reactivos + 66 perlas) aprobados; ⏳ opinión legal por escrito.
 
 ### Fase 2 · Consultorio Lite + primer cobro (2027)
 - **Resident ID:** cuenta con passkey/MFA.

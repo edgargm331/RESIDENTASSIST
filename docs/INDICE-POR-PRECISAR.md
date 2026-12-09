@@ -7,10 +7,10 @@
 
 | Área | Elementos auditados | Total marcas `POR PRECISAR` | Hoja / tablero |
 |---|---:|---:|---|
-| Apps asistenciales + Recetario | 16 apps | 499 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
+| Apps asistenciales + Recetario | 16 apps | 498 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
 | Resident Study | 15 módulos (120 temas) | 0 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
 | Bancos de preguntas (ENARM / USMLE / MIR) | 26 archivos | 24 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
-| **Total plataforma** | — | **523** | — |
+| **Total plataforma** | — | **522** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
 
@@ -71,7 +71,7 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 
 | App | Líneas detectadas | Total marcas `POR PRECISAR` | Muestras representativas |
 |---|---:|---:|---|
-| receta | 15 | 84 | L6: var CATALOGO = [{"id":"paracetamol","cap":"Dolor, inflamación e infecciones","gen":"Paracetamol","pres":"Tabletas 500 mg; tabletas 750 mg... |
+| receta | 15 | 83 | L6: var CATALOGO = [{"id":"paracetamol","cap":"Dolor, inflamación e infecciones","gen":"Paracetamol","pres":"Tabletas 500 mg; tabletas 750 mg... |
 | oftalmo | 63 | 79 | L712: Contenido clínico v1.0 en revisión. Los temas están aprobados; el texto clínico lo aprobará el Dr. Garduño. Lo marcado «POR PRECISAR» no ... |
 | mg | 69 | 75 | L1177: ADA Standards of Care in Diabetes 2026 (revisar al publicarse la 2027: POR PRECISAR); KDIGO 2022 Diabetes en ERC; GPC IMSS-718-18; NOM-01... |
 | derma | 52 | 53 | L858: Fármacos de alto riesgo: alopurinol, carbamazepina, lamotrigina, fenitoína, sulfonamidas, nevirapina y oxicams. Suspende el sospechoso. S... |
@@ -90,12 +90,12 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 
 ### Extractos de muestra en apps asistenciales
 
-- **receta (84):**
+- **receta (83):**
   - `apps/receta/catalogo.js:6`: var CATALOGO = [{"id":"paracetamol","cap":"Dolor, inflamación e infecciones","gen":"Paracetamol","pres":"Tabletas 500 mg; tabletas 750 mg...
-  - `apps/receta/index.html:2724`: else if (cat.emb === "POR PRECISAR") yellow.push('⚠️ Embarazo (${cat.gen}): Sin dato verificado: POR PRECISAR.');
-  - `apps/receta/index.html:2729`: else if (cat.lac === "POR PRECISAR") yellow.push('⚠️ Lactancia (${cat.gen}): Sin dato verificado: POR PRECISAR.');
-  - `apps/receta/index.html:7999`: t("12. Embarazo y lactancia: evitar, precaución y Sin dato verificado POR PRECISAR", () => {
-  - `apps/receta/index.html:8002`: return ev.red.some((x) => /EMBARAZO.*Losartán/.test(x)) && ev.yellow.some((x) => /Sin dato verificado: POR PRECISAR/.test(x));
+  - `apps/receta/index.html:2725`: else if (cat.emb === "POR PRECISAR") yellow.push('⚠️ Embarazo (${cat.gen}): Sin dato verificado: POR PRECISAR.');
+  - `apps/receta/index.html:2730`: else if (cat.lac === "POR PRECISAR") yellow.push('⚠️ Lactancia (${cat.gen}): Sin dato verificado: POR PRECISAR.');
+  - `apps/receta/index.html:8005`: t("12. Embarazo y lactancia: evitar, precaución y Sin dato verificado POR PRECISAR", () => {
+  - `apps/receta/index.html:8008`: return ev.red.some((x) => /EMBARAZO.*Losartán/.test(x)) && ev.yellow.some((x) => /Sin dato verificado: POR PRECISAR/.test(x));
 - **oftalmo (79):**
   - `apps/oftalmo/index.html:712`: Contenido clínico v1.0 en revisión. Los temas están aprobados; el texto clínico lo aprobará el Dr. Garduño. Lo marcado «POR PRECISAR» no ...
   - `apps/oftalmo/index.html:768`: Fuente: AAO Conjunctivitis PPP 2023, criterios de referencia. No existe un PPP específico de ojo rojo. Marco nacional: GPC IMSS-035-08 Co...
