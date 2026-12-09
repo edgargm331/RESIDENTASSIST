@@ -1,7 +1,8 @@
 # Borrador legal — aviso de privacidad, términos de uso y aviso para pacientes
 
-> **BORRADOR PARA REVISIÓN DE ABOGADO. No publicar en el Hub hasta tener su visto bueno.** 7 dic 2026, Claude Code. Rumbo: `docs/ROADMAP.md` Fase 1-D.
-> Todo lo marcado **POR PRECISAR** depende de la opinión legal. En particular: en 2025 se publicó una nueva Ley Federal de Protección de Datos Personales en Posesión de los Particulares y el INAI dejó de existir; el abogado debe confirmar la ley, los artículos y la autoridad vigentes antes de citarlos.
+> **BORRADOR PARA REVISIÓN DE ABOGADO. No publicar en el Hub hasta tener su visto bueno.** 9 dic 2026. Rumbo: `docs/ROADMAP.md` Fase 1-D.
+> **Base legal identificada:** la nueva LFPDPPP se publicó en el DOF el 20-03-2025; el texto vigente de la Cámara de Diputados indica última reforma DOF 14-11-2025. Su artículo 2, fracción XV, define «Secretaría» como la Secretaría Anticorrupción y Buen Gobierno. El abogado debe confirmar la aplicación de esos artículos al responsable, las apps, la atención médica y la transcripción de audio, así como verificar si existe reforma posterior.
+> Todo lo marcado **POR PRECISAR** depende de la opinión legal. La base normativa es una referencia de trabajo, no un dictamen ni autorización para publicar.
 > Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.
 
 ## Lo que hace hoy la plataforma con los datos (base del aviso; verificado en el código)
@@ -37,13 +38,17 @@
 7. **Ley aplicable:** México (POR PRECISAR jurisdicción).
 
 ## 3. Aviso para pacientes (cuando el médico use el Escriba) — borrador
-> «Su médico usa una herramienta que le ayuda a redactar su nota clínica. Antes de usar inteligencia artificial, la herramienta intenta quitar los datos identificables del texto. Usted puede pedir que no se use. [Si se activa el audio:] Con su permiso, la voz se envía al servicio de transcripción de Cloudflare para convertirla en texto; el audio se conserva temporalmente en el dispositivo y se elimina al purgarlo o al vencer el plazo de 24 horas. El texto transcrito se revisa y limpia antes de enviarse al servicio de redacción. La herramienta no guarda el audio en sus propios servidores.»
-- **POR PRECISAR:** si el consentimiento para grabar debe ser por escrito (dato sensible de salud y voz) y cómo se documenta.
+> «Su médico usa una herramienta que le ayuda a redactar su nota clínica. Antes de usar inteligencia artificial, la herramienta intenta quitar los datos identificables del texto. Usted puede pedir que no se use. [Si se activa el audio y tras la autorización que indique el aviso aplicable:] la voz se envía al servicio de transcripción de Cloudflare para convertirla en texto; el audio se conserva temporalmente en el dispositivo y se elimina al purgarlo o al vencer el plazo de 24 horas. El texto transcrito se revisa y limpia antes de enviarse al servicio de redacción. La herramienta no guarda el audio en sus propios servidores.»
+- **POR PRECISAR:** la LFPDPPP, art. 8, exige consentimiento expreso y por escrito para tratar datos personales sensibles, con las excepciones previstas en la ley. El abogado debe confirmar cómo aplica a voz y datos de salud en el flujo de audio, si existe una excepción pertinente, el mecanismo válido para recabarlo y cómo documentarlo.
 
 ## Preguntas para el abogado
-1. Ley de datos personales vigente (2025), autoridad y artículos a citar.
+1. Confirmar la última reforma aplicable y cómo citar la LFPDPPP vigente, incluidos los artículos 2, 8–9, 12–15 y 35–39, junto con las disposiciones de salud que correspondan.
 2. Si el responsable de los datos de pacientes es el médico usuario (lo más probable, porque los datos viven en su teléfono) y qué papel tiene Resident Assist.
 3. Figura de Google y Cloudflare frente al texto ya anonimizado.
 4. Consentimiento para grabar la consulta: verbal anotado o escrito.
 5. Clasificación COFEPRIS de las calculadoras de dosis y del Escriba.
 6. Requisitos para cobrar (persona física vs. moral) y seguro de responsabilidad civil.
+
+## Fuentes normativas para la revisión
+- [LFPDPPP — texto vigente de la Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf) (nueva ley DOF 20-03-2025; el PDF consultado señala última reforma DOF 14-11-2025).
+- [Decreto de expedición publicado en el DOF el 20-03-2025](https://www.dof.gob.mx/nota_detalle.php?codigo=5752569&fecha=20/03/2025).
