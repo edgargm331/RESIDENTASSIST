@@ -95,6 +95,8 @@ test("3. matriz exacta de capacidades, precios y recomendaciones por plan", () =
   assert.equal(RAPlans.formatPrice("residente", "year"), "$2,690 MXN/año");
   assert.equal(RAPlans.formatPrice("consultorio", "month"), "$499 MXN/mes");
   assert.equal(RAPlans.formatPrice("consultorio", "year"), "$4,490 MXN/año");
+  assert.equal(RAPlans.formatPrice("enarm", "season"), "$899 MXN (6 meses · pago único)");
+  assert.equal(RAPlans.formatPrice("free", "season"), "$0 MXN");
 
   assert.ok(RAPlans.getRecommendedAppIds("enarm").includes("enarm"));
   assert.ok(RAPlans.getRecommendedAppIds("consultorio").includes("receta"));
@@ -117,6 +119,7 @@ test("4. alineacion exacta con residentassist-cloud/src/billing.js (si existe en
     assert.equal(lp.name, bp.name);
     assert.equal(lp.monthlyMxn, bp.monthlyMxn);
     assert.equal(lp.annualMxn, bp.annualMxn);
+    if (bp.seasonMxn) assert.equal(lp.seasonMxn, bp.seasonMxn);
     assert.deepEqual(JSON.parse(JSON.stringify(lp.entitlements)), bp.entitlements);
   }
 });

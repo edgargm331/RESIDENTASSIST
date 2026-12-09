@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Mini-diagnóstico ENARM gratuito de 5 preguntas clínicas aprobadas sin registro — Resident Assist." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <title>Mini-diagnóstico ENARM (5 preguntas) · Resident Assist</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ra_v1_theme");
+        var dark = t !== "light";
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        document.documentElement.dataset.initTheme = dark ? "dark" : "light";
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "Crimson Pro";
+      src: url("../fonts/crimson-pro.woff2") format("woff2");
+      font-weight: 500 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Commissioner";
+      src: url("../fonts/commissioner.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #f6f3ee;
+      --bg-alt: #efeae2;
+      --card: #ffffff;
+      --inset: #f3f0ea;
+      --text: #1b1814;
+      --text-2: #3b352d;
+      --muted: #6f685e;
+      --line: rgba(40, 30, 15, 0.10);
+      --line-2: rgba(40, 30, 15, 0.17);
+      --tint-1: rgba(40, 30, 15, 0.03);
+      --tint-2: rgba(40, 30, 15, 0.06);
+      --gold: #b7862c;
+      --gold-2: #d4a74e;
+      --gold-text: #7f5c12;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(183, 134, 44, 0.11);
+      --gold-line: rgba(183, 134, 44, 0.42);
+      --glow: rgba(214, 165, 64, 0.12);
+      --header-bg: rgba(246, 243, 238, 0.88);
+      --ok-bg: rgba(34, 139, 94, 0.10);
+      --ok-line: rgba(34, 139, 94, 0.34);
+      --ok-ink: #1f6b47;
+      --bad-bg: rgba(180, 48, 48, 0.10);
+      --bad-line: rgba(180, 48, 48, 0.34);
+      --bad-ink: #992626;
+      --shadow: 0 12px 30px rgba(60, 45, 20, 0.07);
+      --font: "Commissioner", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-display: "Crimson Pro", Georgia, serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --gutter: max(16px, calc((100% - 860px) / 2));
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.dark {
+      --bg: #0b0b0c;
+      --bg-alt: #100f10;
+      --card: #141314;
+      --inset: #0b0a0c;
+      --text: #f3f1ee;
+      --text-2: #d9d4cc;
+      --muted: #9a948c;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.14);
+      --tint-1: rgba(255, 255, 255, 0.03);
+      --tint-2: rgba(255, 255, 255, 0.06);
+      --gold: #d6a540;
+      --gold-2: #e3b862;
+      --gold-text: #d6a540;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(214, 165, 64, 0.12);
+      --gold-line: rgba(214, 165, 64, 0.42);
+      --glow: rgba(214, 165, 64, 0.10);
+      --header-bg: rgba(11, 11, 12, 0.86);
+      --ok-bg: rgba(63, 191, 143, 0.12);
+      --ok-line: rgba(63, 191, 143, 0.36);
+      --ok-ink: #9fe3c4;
+      --bad-bg: rgba(224, 96, 96, 0.12);
+      --bad-line: rgba(224, 96, 96, 0.36);
+      --bad-ink: #f4a4a4;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 14.5px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(62% 38% at 14% 12%, var(--glow), transparent 72%),
+        radial-gradient(48% 32% at 86% 86%, var(--glow), transparent 74%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .hidden { display: none !important; }
+
+    .top-hd {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: saturate(170%) blur(18px);
+      backdrop-filter: saturate(170%) blur(18px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px;
+    }
+    .top-hd-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 32px; height: 32px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px var(--gold-line); }
+    .brand-copy { min-width: 0; }
+    .domain-lbl { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .brand-name { font-family: var(--font-display); font-size: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ver-pill { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); flex: none; }
+    .hd-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+    .hbtn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--tint-1); color: var(--text); font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .hbtn:hover { border-color: var(--gold-line); }
+    .hbtn-round { width: 36px; padding: 0; }
+    @media (max-width: 520px) {
+      .domain-lbl, .ver-pill { display: none; }
+      .brand-name { font-size: 16.5px; }
+      .hbtn { min-height: 34px; padding: 0 10px; font-size: 11.5px; }
+      .hbtn-round { width: 34px; }
+    }
+
+    main { position: relative; z-index: 1; padding: 22px var(--gutter) 44px; display: flex; flex-direction: column; gap: 16px; }
+    .kicker { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold-text); font-weight: 700; }
+    h1 { font-family: var(--font-display); font-size: clamp(28px, 4.8vw, 44px); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; margin-top: 6px; }
+    .hero-sub { color: var(--text-2); font-size: 14px; max-width: 62ch; margin-top: 8px; }
+
+    .controls-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .area-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--card); color: var(--text-2); font-size: 12px; font-weight: 600;
+    }
+    .pill.active { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); border-color: transparent; font-weight: 700; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line-2); border-radius: 24px; padding: 20px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px;
+    }
+    .q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .q-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--tint-1); border: 1px solid var(--line); color: var(--text-2); }
+    .tag-gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); }
+
+    .progress-bar { height: 7px; border-radius: 999px; background: var(--tint-2); overflow: hidden; }
+    .progress-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-2), var(--gold)); transition: width 0.25s var(--ease); }
+
+    .vineta { padding: 14px; border-radius: 16px; background: var(--inset); border: 1px solid var(--line); font-size: 14px; line-height: 1.58; color: var(--text); }
+    .q-ask { font-family: var(--font-display); font-size: 21px; font-weight: 600; line-height: 1.24; }
+    .opts { display: flex; flex-direction: column; gap: 8px; }
+    .opt {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid var(--line-2); background: var(--card); color: var(--text);
+      display: flex; align-items: flex-start; gap: 10px; transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+    }
+    .opt:hover:not(:disabled) { border-color: var(--gold-line); background: var(--tint-1); }
+    .opt:disabled { cursor: default; }
+    .opt b {
+      width: 24px; height: 24px; border-radius: 999px; flex: none; display: inline-flex;
+      align-items: center; justify-content: center; font-family: var(--mono); font-size: 11.5px;
+      background: var(--tint-2); border: 1px solid var(--line);
+    }
+    .opt.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .opt.ok b { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .opt.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-ink); }
+    .opt.bad b { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-ink); }
+
+    .fb { padding: 14px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--tint-1); display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+    .fb-banner { padding: 9px 12px; border-radius: 12px; font-weight: 700; }
+    .fb-banner.ok { background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok-ink); }
+    .fb-banner.bad { background: var(--bad-bg); border: 1px solid var(--bad-line); color: var(--bad-ink); }
+    .fb ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--text-2); }
+    .fb-ref { font-size: 12px; color: var(--muted); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 700;
+    }
+    .btn:hover { border-color: var(--gold-line); }
+    .btn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--gold-ink); }
+    .btn-sm { min-height: 36px; padding: 6px 14px; font-size: 12.5px; }
+
+    .score-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .score-big { font-family: var(--font-display); font-size: clamp(38px, 6vw, 52px); font-weight: 700; color: var(--gold-text); line-height: 1; }
+    .breakdown { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    @media (min-width: 620px) { .breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .area-card {
+      padding: 12px; border-radius: 14px; background: var(--inset); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .area-card.weak { border-color: var(--gold-line); background: var(--gold-soft); }
+    .status-note { font-size: 12.5px; color: var(--gold-text); min-height: 18px; }
+
+    footer {
+      border-top: 1px solid var(--line); background: var(--bg-alt);
+      padding: 20px var(--gutter) calc(26px + env(safe-area-inset-bottom));
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 600; color: var(--text-2); }
+    .foot-links a:hover { color: var(--gold-text); }
+  </style>
+</head>
+<body class="dark">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  </svg>
+
+  <header class="top-hd">
+    <div class="top-hd-in">
+      <a class="brand" href="../inicio/">
+        <img src="../icon.svg" alt="Resident Assist" />
+        <div class="brand-copy">
+          <span class="domain-lbl">residentassist.app · Diagnóstico ENARM</span>
+          <div class="brand-row"><span class="brand-name">Resident Assist</span><span class="ver-pill">Base Aprobada</span></div>
+        </div>
+      </a>
+      <div class="hd-actions">
+        <a class="hbtn" href="../inicio/">Inicio</a>
+        <a class="hbtn" href="../apps/enarm/">ENARM Assist</a>
+        <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <span class="kicker">Mini-diagnóstico ENARM · Sin registro previo</span>
+      <h1>5 preguntas clínicas reales de nuestro banco aprobado.</h1>
+      <p class="hero-sub">Evalúa tu nivel en menos de 3 minutos con casos seriados de medicina basada en GPC/NOM, identifica tu área de mejora y enlaza directo al resumen correspondiente.</p>
+    </section>
+
+    <div class="controls-row">
+      <div class="area-pills" id="diag-area-pills" role="group" aria-label="Área del mini-diagnóstico">
+        <button type="button" class="pill active" data-diag-area="mixto">Mixto (5 áreas)</button>
+        <button type="button" class="pill" data-diag-area="mi">MI</button>
+        <button type="button" class="pill" data-diag-area="pedi">Pedi</button>
+        <button type="button" class="pill" data-diag-area="gyo">GyO</button>
+        <button type="button" class="pill" data-diag-area="cx">Cx</button>
+        <button type="button" class="pill" data-diag-area="en">Inglés</button>
+      </div>
+      <button type="button" class="btn btn-sm" id="btn-diag-other">Otro reto de 5 preguntas</button>
+    </div>
+
+    <section class="card" id="diag-stage" aria-live="polite">
+      <div class="q-tags"><span class="tag tag-gold">Cargando banco aprobado…</span></div>
+      <p class="hero-sub">Preparando reactivos auditados de Medicina Interna, Pediatría, Ginecología, Cirugía e Inglés Médico.</p>
+    </section>
+
+    <section class="card hidden" id="diag-result" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div>Resident Assist · Banco base aprobado ENARM (280 reactivos) · Sin envío de red externo</div>
+    <div class="foot-links">
+      <a href="../inicio/">Inicio</a>
+      <a href="../acceso/?modo=registro&amp;plan=enarm&amp;interval=season">Pase Temporada ($899)</a>
+      <a href="../apps/study/">Resident Study (120 temas)</a>
+      <a href="../apps/enarm/">ENARM Assist</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      var LETRAS = ["A", "B", "C", "D"];
+      var BANK_DEFS = [
+        { key: "mi", label: "Medicina Interna", studyMod: "mi", file: "../apps/enarm/data/mi-alto-rendimiento.json" },
+        { key: "pedi", label: "Pediatría", studyMod: "pedi", file: "../apps/enarm/data/pedi-alto-rendimiento.json" },
+        { key: "gyo", label: "Ginecología y Obstetricia", studyMod: "gyo", file: "../apps/enarm/data/gyo-alto-rendimiento.json" },
+        { key: "cx", label: "Cirugía General", studyMod: "cx", file: "../apps/enarm/data/cx-alto-rendimiento.json" },
+        { key: "en", label: "Inglés Médico", studyMod: "mi", file: "../apps/enarm/data/ingles-medico.json" }
+      ];
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      }
+
+      function applyTheme(dark, persist) {
+        document.body.classList.toggle("dark", dark);
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        var mc = $("meta-theme-color");
+        if (mc) mc.setAttribute("content", dark ? "#0b0b0c" : "#f6f3ee");
+        if ($("btn-theme")) {
+          $("btn-theme").innerHTML = '<svg class="ic"><use href="#i-' + (dark ? "sun" : "moon") + '"/></svg>';
+        }
+        if (persist) {
+          try { localStorage.setItem("ra_v1_theme", dark ? "dark" : "light"); } catch (_) {}
+        }
+      }
+      applyTheme(document.documentElement.dataset.initTheme !== "light", false);
+      if ($("btn-theme")) {
+        $("btn-theme").addEventListener("click", function () {
+          applyTheme(!document.body.classList.contains("dark"), true);
+        });
+      }
+
+      function dayHash(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function todayYmd() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      var params = new URLSearchParams(location.search);
+      var initArea = String(params.get("area") || "mixto").trim().toLowerCase();
+      if (!/^(mixto|mi|pedi|gyo|cx|en)$/.test(initArea)) initArea = "mixto";
+
+      var state = {
+        banks: {},
+        area: initArea,
+        seedOffset: 0,
+        items: [],
+        idx: 0,
+        answers: {}
+      };
+
+      function flattenBank(bankDef, json) {
+        if (!json || json.estado !== "aprobado" || !Array.isArray(json.casos_seriados)) return [];
+        var out = [];
+        json.casos_seriados.forEach(function (c) {
+          (c.reactivos || []).forEach(function (r) {
+            out.push({ areaKey: bankDef.key, areaLabel: bankDef.label, studyMod: bankDef.studyMod, caso: c, rx: r });
+          });
+        });
+        return out;
+      }
+
+      function pickFiveItems() {
+        var baseSeed = dayHash(todayYmd() + ":" + state.area + ":" + state.seedOffset);
+        var chosen = [];
+        var seenCaso = {};
+        if (state.area === "mixto") {
+          BANK_DEFS.forEach(function (def, i) {
+            var pool = state.banks[def.key] || [];
+            if (!pool.length) return;
+            var idx = (baseSeed + i * 31) % pool.length;
+            chosen.push(pool[idx]);
+          });
+        } else {
+          var pool = state.banks[state.area] || [];
+          if (pool.length) {
+            var step = Math.max(1, Math.floor(pool.length / 5));
+            var start = baseSeed % pool.length;
+            for (var k = 0; k < pool.length && chosen.length < 5; k++) {
+              var cand = pool[(start + k * step) % pool.length];
+              if (!seenCaso[cand.caso.id] || pool.length < 5) {
+                seenCaso[cand.caso.id] = true;
+                chosen.push(cand);
+              }
+            }
+          }
+        }
+        state.items = chosen.slice(0, 5);
+        state.idx = 0;
+        state.answers = {};
+      }
+
+      function syncAreaPills() {
+        if (!$("diag-area-pills")) return;
+        $("diag-area-pills").querySelectorAll("[data-diag-area]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-diag-area") === state.area);
+        });
+      }
+
+      function renderQuestion() {
+        var stage = $("diag-stage");
+        var resBox = $("diag-result");
+        if (!stage) return;
+        if (resBox) resBox.classList.add("hidden");
+        stage.classList.remove("hidden");
+
+        if (!state.items.length) {
+          stage.innerHTML = '<div class="fb-banner bad">No se encontraron reactivos aprobados para esta selección.</div>';
+          return;
+        }
+
+        var total = state.items.length;
+        var item = state.items[state.idx];
+        var sel = state.answers[state.idx];
+        var answered = typeof sel === "number";
+        var pctDone = Math.round(((state.idx + (answered ? 1 : 0)) / total) * 100);
+
+        var h = '';
+        h += '<div class="q-head">';
+        h += '  <div class="q-tags">';
+        h += '    <span class="tag tag-gold">Pregunta ' + (state.idx + 1) + ' de ' + total + '</span>';
+        h += '    <span class="tag">' + esc(item.areaLabel) + '</span>';
+        h += '    <span class="tag">' + esc(item.caso.subtema) + '</span>';
+        h += '  </div>';
+        h += '  <span class="tag">Banco base aprobado</span>';
+        h += '</div>';
+        h += '<div class="progress-bar"><i style="width:' + pctDone + '%"></i></div>';
+        h += '<div class="vineta">' + esc(item.caso.vineta) + '</div>';
+        h += '<div class="q-ask">' + esc(item.rx.pregunta) + '</div>';
+        h += '<div class="opts">';
+        item.rx.opciones.forEach(function (opt, j) {
+          var cls = "opt";
+          if (answered) {
+            if (j === item.rx.correcta) cls += " ok";
+            else if (j === sel) cls += " bad";
+          }
+          h += '<button type="button" class="' + cls + '" data-diag-opt="' + j + '"' + (answered ? " disabled" : "") + '><b>' + LETRAS[j] + '</b><span>' + esc(opt) + '</span></button>';
+        });
+        h += '</div>';
+
+        if (answered) {
+          var bien = sel === item.rx.correcta;
+          h += '<div class="fb">';
+          h += '  <div class="fb-banner ' + (bien ? "ok" : "bad") + '">' + (bien ? "Correcto." : "Incorrecto. La respuesta correcta es " + LETRAS[item.rx.correcta] + ".") + '</div>';
+          h += '  <div><strong>Explicación clínica:</strong> ' + esc(item.rx.explicacion) + '</div>';
+          if (Array.isArray(item.rx.descarte_distractores) && item.rx.descarte_distractores.length) {
+            h += '<ul>';
+            var k = 0;
+            item.rx.opciones.forEach(function (_, j) {
+              if (j === item.rx.correcta) return;
+              var desc = item.rx.descarte_distractores[k++] || "";
+              if (desc) h += '<li><strong>' + LETRAS[j] + ')</strong> ' + esc(desc) + '</li>';
+            });
+            h += '</ul>';
+          }
+          h += '  <div class="fb-ref">Referencia: ' + esc(item.caso.gpc_ref || "") + (item.caso.nom_ref ? " · " + esc(item.caso.nom_ref) : "") + '</div>';
+          h += '</div>';
+          h += '<div class="btn-row"><button type="button" class="btn btn-primary" id="btn-diag-next">' + (state.idx + 1 < total ? "Siguiente pregunta" : "Ver diagnóstico de brechas") + ' <svg class="ic"><use href="#i-arrow"/></svg></button></div>';
+        }
+        stage.innerHTML = h;
+      }
+
+      function renderResult() {
+        var stage = $("diag-stage");
+        var resBox = $("diag-result");
+        if (!stage || !resBox) return;
+        stage.classList.add("hidden");
+        resBox.classList.remove("hidden");
+
+        var total = state.items.length || 1;
+        var okCount = 0;
+        var byArea = {};
+        state.items.forEach(function (it, idx) {
+          if (!byArea[it.areaKey]) byArea[it.areaKey] = { key: it.areaKey, label: it.areaLabel, studyMod: it.studyMod, ok: 0, n: 0 };
+          byArea[it.areaKey].n++;
+          if (state.answers[idx] === it.rx.correcta) {
+            okCount++;
+            byArea[it.areaKey].ok++;
+          }
+        });
+
+        var areasList = Object.keys(byArea).map(function (k) { return byArea[k]; });
+        areasList.sort(function (a, b) {
+          var pa = a.ok / (a.n || 1);
+          var pb = b.ok / (b.n || 1);
+          return pa - pb;
+        });
+        var weakest = areasList[0] || { key: "mi", label: "Medicina Interna", studyMod: "mi", ok: 0, n: 0 };
+        var pctScore = Math.round((okCount / total) * 100);
+        var weakStudyHref = weakest.key === "en" ? "../apps/enarm/" : ("../apps/study/#mod=" + encodeURIComponent(weakest.studyMod));
+
+        var breakdownHtml = areasList.map(function (a, idx) {
+          var isWeak = idx === 0 && a.ok < a.n;
+          var lnk = a.key === "en" ? "../apps/enarm/" : ("../apps/study/#mod=" + encodeURIComponent(a.studyMod));
+          return '<div class="area-card' + (isWeak ? " weak" : "") + '">' +
+            '<div><strong>' + esc(a.label) + '</strong><div style="font-size:12px;color:var(--muted)">' + a.ok + ' de ' + a.n + ' correctas</div></div>' +
+            '<a class="btn btn-sm" href="' + lnk + '">Repasar</a>' +
+          '</div>';
+        }).join("");
+
+        resBox.innerHTML =
+          '<div class="score-hero">' +
+          '  <div><span class="kicker">Resultado del mini-diagnóstico</span><h2 style="font-family:var(--font-display);font-size:28px;margin-top:4px">' + okCount + ' de ' + total + ' respuestas correctas</h2></div>' +
+          '  <div class="score-big">' + pctScore + '%</div>' +
+          '</div>' +
+          '<p style="color:var(--text-2);font-size:13.8px">' +
+          (okCount === total
+            ? 'Excelente desempeño en el bloque base aprobado. El área sugerida para mantener ritmo es <strong>' + esc(weakest.label) + '</strong>.'
+            : 'Tu prioridad inmediata de estudio está en <strong>' + esc(weakest.label) + '</strong> (' + weakest.ok + '/' + weakest.n + '). Repasa sus guías aprobadas en Resident Study o sigue con simulacros completos offline.') +
+          '</p>' +
+          '<div class="breakdown" id="diag-breakdown">' + breakdownHtml + '</div>' +
+          '<div class="btn-row">' +
+          '  <a class="btn btn-primary" id="cta-diag-season" href="../acceso/?modo=registro&plan=enarm&interval=season">Guardar progreso y activar Pase Temporada ($899 único) <svg class="ic"><use href="#i-arrow"/></svg></a>' +
+          '  <a class="btn" id="cta-diag-study" href="' + weakStudyHref + '">Estudiar ' + esc(weakest.label) + '</a>' +
+          '  <a class="btn" id="cta-diag-enarm" href="../apps/enarm/">Seguir gratis sin cuenta</a>' +
+          '</div>' +
+          '<div class="btn-row">' +
+          '  <button type="button" class="btn btn-sm" id="btn-diag-share">Compartir resultado (sin PII)</button>' +
+          '  <button type="button" class="btn btn-sm" id="btn-diag-retry">Intentar otras 5 preguntas</button>' +
+          '</div>' +
+          '<div class="status-note" id="diag-share-status"></div>';
+
+        resBox.dataset.scoreText = "Saqué " + okCount + "/" + total + " (" + pctScore + "%) en el mini-diagnóstico ENARM de hoy en https://residentassist.app/diagnostico/";
+      }
+
+      document.addEventListener("click", function (e) {
+        var optBtn = e.target.closest("[data-diag-opt]");
+        if (optBtn) {
+          var j = Number(optBtn.getAttribute("data-diag-opt"));
+          if (typeof state.answers[state.idx] === "number" || !Number.isFinite(j)) return;
+          state.answers[state.idx] = j;
+          renderQuestion();
+          return;
+        }
+        if (e.target.closest("#btn-diag-next")) {
+          if (state.idx + 1 < state.items.length) {
+            state.idx++;
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+          return;
+        }
+        var areaBtn = e.target.closest("[data-diag-area]");
+        if (areaBtn) {
+          state.area = areaBtn.getAttribute("data-diag-area") || "mixto";
+          syncAreaPills();
+          pickFiveItems();
+          renderQuestion();
+          return;
+        }
+        if (e.target.closest("#btn-diag-other") || e.target.closest("#btn-diag-retry")) {
+          state.seedOffset++;
+          pickFiveItems();
+          renderQuestion();
+          return;
+        }
+        if (e.target.closest("#btn-diag-share")) {
+          var msg = ($("diag-result") && $("diag-result").dataset.scoreText) || "Mini-diagnóstico ENARM en https://residentassist.app/diagnostico/";
+          var stEl = $("diag-share-status");
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(msg).then(function () {
+              if (stEl) stEl.textContent = "Resumen copiado al portapapeles (sin datos personales).";
+            }).catch(function () {
+              if (stEl) stEl.textContent = msg;
+            });
+          } else if (stEl) {
+            stEl.textContent = msg;
+          }
+        }
+      });
+
+      syncAreaPills();
+      Promise.all(BANK_DEFS.map(function (def) {
+        return fetch(def.file, { cache: "no-cache" }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then(function (json) {
+          state.banks[def.key] = flattenBank(def, json);
+        });
+      })).then(function () {
+        pickFiveItems();
+        renderQuestion();
+      }).catch(function () {
+        if ($("diag-stage")) {
+          $("diag-stage").innerHTML = '<div class="fb-banner bad">No se pudo cargar el banco aprobado offline. Abre primero ENARM Assist o recarga la página.</div>';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

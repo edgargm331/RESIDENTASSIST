@@ -257,11 +257,14 @@
         <img src="../icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl">residentassist.app · México</span>
-          <div class="brand-row"><span class="brand-name">Resident Assist</span><span class="ver-pill">v0.26</span></div>
+          <div class="brand-row"><span class="brand-name">Resident Assist</span><span class="ver-pill">v0.27</span></div>
         </div>
       </a>
+      <nav class="header-nav" aria-label="Navegación de inicio" style="display:none">
+      </nav>
       <nav class="hd-nav" aria-label="Navegación de inicio">
         <a href="#sec-pilares">Módulos</a>
+        <a href="../diagnostico/">Diagnóstico ENARM</a>
         <a href="#sec-planes">Planes MXN</a>
         <a href="#sec-privacidad">Privacidad</a>
         <a href="../">Panel Clínico</a>
@@ -282,7 +285,8 @@
           <h1>Estudia el ENARM y resuelve tu guardia <span class="gold-text hero-it">sin conexión.</span></h1>
           <p class="hero-sub">Empieza gratis hoy con 21 módulos clínicos y de estudio funcionando al 100 % en tu dispositivo: <strong>120 temas Study aprobados</strong>, <strong>280 reactivos ENARM auditados</strong> y calculadoras de guardia en 15 especialidades. Activa tu cuenta Resident ID solo si deseas sincronización cifrada multi-dispositivo.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" id="cta-hero-register" href="../acceso/?modo=registro">Crear cuenta gratis <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-primary" id="cta-hero-diag" href="../diagnostico/">Mini-diagnóstico ENARM · 5 preg. <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn" id="cta-hero-register" href="../acceso/?modo=registro">Crear cuenta gratis</a>
             <a class="btn" id="cta-hero-login" href="../acceso/?modo=login">Iniciar sesión</a>
             <a class="btn btn-ghost" id="cta-hero-offline" href="../">Entrar sin cuenta (Offline)</a>
           </div>
@@ -334,6 +338,7 @@
         <div class="bill-switch" role="group" aria-label="Periodo de facturación">
           <button type="button" class="pill active" id="btn-bill-month">Mensual</button>
           <button type="button" class="pill" id="btn-bill-year">Anual (ahorra ~25 %)</button>
+          <button type="button" class="pill" id="btn-bill-season">Temporada ENARM · $899</button>
         </div>
       </div>
       <div class="plans-grid" id="landing-plans-grid"></div>
@@ -376,8 +381,9 @@
   </main>
 
   <footer>
-    <div>Resident Assist · v0.26 · Hecho en México · Uso 100 % offline gratuito en un dispositivo</div>
+    <div>Resident Assist · v0.27 · Hecho en México · Uso 100 % offline gratuito en un dispositivo</div>
     <div class="foot-links">
+      <a href="../diagnostico/">Mini-diagnóstico ENARM</a>
       <a href="../">Abrir Panel Clínico</a>
       <a href="../acceso/?modo=login">Iniciar sesión</a>
       <a href="../acceso/?modo=registro">Crear cuenta</a>
@@ -425,9 +431,10 @@
           var caps = P.getCapabilities(p.id);
           var featured = p.id === "residente" ? " featured" : "";
           var priceTxt = P.formatPrice(p.id, interval);
+          var ctaHref = "../acceso/?modo=registro&plan=" + esc(p.id) + (interval === "season" && p.seasonMxn ? "&interval=season" : "");
           var ctaHtml = p.id === "free"
             ? '<a class="btn btn-primary btn-sm" href="../acceso/?modo=registro&plan=free" data-plan-cta="free">Crear cuenta gratis</a><a class="btn btn-sm" href="../">Entrar sin cuenta</a>'
-            : '<a class="btn btn-primary btn-sm" href="../acceso/?modo=registro&plan=' + esc(p.id) + '" data-plan-cta="' + esc(p.id) + '">Elegir ' + esc(p.name) + '</a>';
+            : '<a class="btn btn-primary btn-sm" href="' + ctaHref + '" data-plan-cta="' + esc(p.id) + '">' + (interval === "season" && p.seasonMxn ? "Elegir Pase Temporada ($899)" : ("Elegir " + esc(p.name))) + '</a>';
           var capItems = caps.map(function (c) {
             return '<li><span class="p-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.58") + '">' + esc(c.title) + '</span></li>';
           }).join("");
@@ -442,22 +449,16 @@
         }).join("");
       }
 
-      if ($("btn-bill-month")) {
-        $("btn-bill-month").addEventListener("click", function () {
-          interval = "month";
-          $("btn-bill-month").classList.add("active");
-          $("btn-bill-year").classList.remove("active");
-          renderPlans();
-        });
+      function setBillingInterval(next) {
+        interval = next;
+        if ($("btn-bill-month")) $("btn-bill-month").classList.toggle("active", next === "month");
+        if ($("btn-bill-year")) $("btn-bill-year").classList.toggle("active", next === "year");
+        if ($("btn-bill-season")) $("btn-bill-season").classList.toggle("active", next === "season");
+        renderPlans();
       }
-      if ($("btn-bill-year")) {
-        $("btn-bill-year").addEventListener("click", function () {
-          interval = "year";
-          $("btn-bill-year").classList.add("active");
-          $("btn-bill-month").classList.remove("active");
-          renderPlans();
-        });
-      }
+      if ($("btn-bill-month")) $("btn-bill-month").addEventListener("click", function () { setBillingInterval("month"); });
+      if ($("btn-bill-year")) $("btn-bill-year").addEventListener("click", function () { setBillingInterval("year"); });
+      if ($("btn-bill-season")) $("btn-bill-season").addEventListener("click", function () { setBillingInterval("season"); });
 
       applyTheme(document.documentElement.dataset.initTheme !== "light", false);
       renderPlans();

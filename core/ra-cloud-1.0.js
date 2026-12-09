@@ -349,6 +349,20 @@
       return rawRequest("POST", "/v1/nom151/stamp", p);
     }
 
+    function sendTelemetryEvent(eventType, moduleId, meta) {
+      var m = meta && typeof meta === "object" ? meta : {};
+      var bad = hasForbiddenClinicalData(m);
+      if (bad) return Promise.reject(cloudError(400, "Por privacidad LFPDPPP no se permiten datos clinicos en telemetria (" + bad + ")."));
+      return rawRequest("POST", "/v1/telemetry/event", {
+        eventType: eventType,
+        moduleId: moduleId,
+        meta: m
+      });
+    }
+    function getTelemetrySummary() {
+      return rawRequest("GET", "/v1/telemetry/summary");
+    }
+
     return {
       version: VERSION,
       setBaseUrl: setBaseUrl,
@@ -413,7 +427,9 @@
       createPortal: createPortal,
       anchorNom151: anchorNom151,
       listNom151Anchors: listNom151Anchors,
-      stampNom151: stampNom151
+      stampNom151: stampNom151,
+      sendTelemetryEvent: sendTelemetryEvent,
+      getTelemetrySummary: getTelemetrySummary
     };
   }
 

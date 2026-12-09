@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.26
+# Resident Assist (`residentassist.app`) — v0.27
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -7,9 +7,10 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ```text
 ├── CNAME              residentassist.app
 ├── .nojekyll          GitHub Pages sirve los archivos tal cual
-├── inicio/index.html  Página de inicio comercial offline-first (v0.26, ENARM + Guardia), planes MXN, #sec-proximamente y enlaces Registro/Acceso/Offline
-├── acceso/index.html  Portal dedicado de Iniciar sesión y Crear cuenta (Resident ID OTP/TOTP/Passkey, entrega cookie HttpOnly sin tokens y ?api= local)
-├── index.html         Hub v0.26: panel por plan (`#plan-session-bar` y `#sec-plan-workspace`), barra `#wedge-focus-bar`, CIE-10 bajo demanda, CSP cerrada, avisos de cuota, respaldo, DGIS y Fase 4
+├── inicio/index.html      Página de inicio comercial offline-first (v0.27, ENARM + Guardia), planes MXN + Pase Temporada $899, #sec-proximamente y enlaces Registro/Acceso/Offline
+├── diagnostico/index.html Embudo gratuito sin registro: 5 preguntas clínicas del banco base ENARM aprobado, brechas por área y enlace directo a Study/Temporada
+├── acceso/index.html      Portal dedicado de Iniciar sesión y Crear cuenta (Resident ID OTP/TOTP/Passkey, entrega cookie HttpOnly sin tokens y ?api= local)
+├── index.html             Hub v0.27: panel por plan (`#plan-session-bar` y `#sec-plan-workspace`), barra `#wedge-focus-bar`, CIE-10 bajo demanda, telemetría opt-in piloto, CSP cerrada y Fase 4
 ├── citas/index.html   Consultorio Lite: página pública de reservas sin PII clínica + recordatorio .ics RFC 5545 + enlace nube oficial
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
@@ -21,7 +22,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── pedi/  Pedi Assist v1.26  (88 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
     ├── psiq/  Psiq Assist v1.18  (74 pruebas · HC NOM-004 · Escriba 1.1 audio apagado · SW drain · nota a Expediente · «Estudiar este tema»)
     ├── urg/   Urg Assist v1.17   (81 pruebas · ES5 · HC NOM-004 · Escriba 1.1 audio · SW drain · nota a Expediente · «Estudiar este tema»)
-    ├── anest/ Anest Assist v1.21 (90 pruebas, tema Base44 · HC NOM-004 · Escriba 1.1 audio · SW drain · nota a Expediente · «Estudiar este tema»)
+    ├── anest/ Anest Assist v1.22 (91 pruebas, tema Base44 · carga diferida jsPDF · HC NOM-004 · Escriba 1.1 audio · SW drain · nota a Expediente · «Estudiar este tema»)
     ├── ritmo/ Ritmo v1.1 (18 pruebas, diseño propio; calendario mensual, Rol de guardias, recordatorios, .ics, enlace a apps + escenas de casa vía `core/ra-ritmo-1.0.js`)
     ├── geri/  Geri Assist v1.20  (79 pruebas · HC NOM-004 · Escriba 1.1 audio · SW drain · nota a Expediente · «Estudiar este tema»)
     ├── orl/   ORL Assist v1.17   (94 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)

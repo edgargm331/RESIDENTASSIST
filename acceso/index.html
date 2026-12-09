@@ -228,6 +228,7 @@
       </a>
       <div class="hd-actions">
         <a class="hbtn" href="../inicio/">Inicio</a>
+        <a class="hbtn" href="../diagnostico/">Diagnóstico ENARM</a>
         <a class="hbtn" href="../">Panel</a>
         <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
       </div>
@@ -324,6 +325,8 @@
       var P = window.RAPlans;
       var qPlan = params.get("plan");
       var qModo = (params.get("modo") || "").toLowerCase();
+      var qInterval = (params.get("interval") || "").toLowerCase();
+      if (qInterval !== "season" && qInterval !== "year") qInterval = "month";
       var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
       var qApi = isLocal ? (params.get("api") || "").trim() : "";
 
@@ -396,10 +399,11 @@
         if (!box || !P) return;
         var plan = P.getPlan(selectedPlan);
         var caps = P.getCapabilities(plan.id);
+        var effInterval = (qInterval === "season" && plan.seasonMxn) ? "season" : (qInterval === "year" ? "year" : "month");
         box.innerHTML =
           '<div class="preview-head">' +
             '<div><span class="kicker">' + esc(plan.badge) + '</span><div class="preview-name">' + esc(plan.name) + '</div></div>' +
-            '<div class="preview-price">' + esc(P.formatPrice(plan.id, "month")) + '</div>' +
+            '<div class="preview-price">' + esc(P.formatPrice(plan.id, effInterval)) + '</div>' +
           '</div>' +
           '<p class="muted" style="margin-top:6px">' + esc(plan.tagline) + '</p>' +
           '<ul class="cap-list">' + caps.map(function (c) {
@@ -412,9 +416,10 @@
         if (!host || !P) return;
         var plans = P.listPlans();
         host.innerHTML = plans.map(function (p) {
+          var pickInterval = (qInterval === "season" && p.seasonMxn) ? "season" : (qInterval === "year" ? "year" : "month");
           return '<button type="button" class="plan-pick' + (p.id === selectedPlan ? " active" : "") + '" data-plan-pick="' + esc(p.id) + '">' +
             '<strong>' + esc(p.name) + '</strong>' +
-            '<span>' + esc(P.formatPrice(p.id, "month")) + '</span>' +
+            '<span>' + esc(P.formatPrice(p.id, pickInterval)) + '</span>' +
           '</button>';
         }).join("");
       }
@@ -467,7 +472,8 @@
             planId: res.user.planId || "free",
             planStatus: res.user.planStatus || "active",
             apiUrl: url,
-            desiredPlan: desiredPlan || ""
+            desiredPlan: desiredPlan || "",
+            desiredInterval: (qInterval === "season" && desiredPlan === "enarm") ? "season" : ""
           }));
         } catch (_) {}
         location.href = "../";

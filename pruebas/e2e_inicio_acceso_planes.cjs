@@ -1,4 +1,4 @@
-// Prueba E2E Inicio (/inicio/), Acceso (/acceso/) y Panel por Plan (Hub v0.25)
+// Prueba E2E Inicio (/inicio/), Acceso (/acceso/), Diagnostico (/diagnostico/) y Panel por Plan (Hub v0.27)
 // Uso: BASE=http://localhost:8111 CLOUD=http://localhost:8789 node pruebas/e2e_inicio_acceso_planes.cjs
 "use strict";
 const { launch } = require("./_pw.cjs");
@@ -90,7 +90,7 @@ async function sendStripeWebhook(event) {
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "/acceso/ offline entra a Hub v0.26 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
+      "/acceso/ offline entra a Hub v0.27 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
       cloudAccBoot === 0 && lsAccBoot.length === 0 && offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
         /ENARM Pro/.test(lockMsg) && recCount === 6,
@@ -254,9 +254,31 @@ async function sendStripeWebhook(event) {
       };
     });
     ok("Iniciar sesion en /acceso/?modo=login rehidrata sesion por cookie HttpOnly en / sin tokens en storage", loginRehyd.lbl.includes(email) && !loginRehyd.tokenLeaked, JSON.stringify(loginRehyd));
+
+    // Telemetria opt-in en nube desde Hub v0.27 con sesion activa en ctx2
+    await page.click("#btn-settings");
+    await page.waitForSelector("#piloto-cloud-optin", { timeout: 4000 });
+    await page.click("#piloto-cloud-optin");
+    await page.click("#btn-close-settings");
+    await page.click('#wedge-focus-bar [data-wedge-pick="wedge_enarm"]');
+    await page.waitForTimeout(350);
+    await page.click("#btn-settings");
+    await page.click("#btn-piloto-cloud-summary");
+    await page.waitForFunction(() => {
+      const box = document.getElementById("piloto-cloud-box");
+      return box && box.style.display !== "none" && /myEventsCount/.test(box.textContent || "");
+    }, null, { timeout: 6000 });
+    const telSumTxt = await page.textContent("#piloto-cloud-box");
+    const telSum = JSON.parse(telSumTxt);
+    ok(
+      "Telemetria opt-in sin PII envia evento al habilitar casilla y consulta /v1/telemetry/summary (pilotBoard=null)",
+      telSum && telSum.ok === true && telSum.myEventsCount >= 1 && telSum.pilotBoard === null,
+      telSumTxt.slice(0, 180)
+    );
+    await page.click("#btn-close-settings");
     await ctx2.close();
 
-    // 5B. Hub v0.26: CIE-10 lazy-loaded y barra de enfoque 1 clic (#wedge-focus-bar)
+    // 5B. Hub v0.27: CIE-10 lazy-loaded y barra de enfoque 1 clic (#wedge-focus-bar)
     const ctx3 = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
     const pHub = await ctx3.newPage();
     pHub.on("pageerror", (e) => errs.push("hubV026: " + e.message));
@@ -280,7 +302,7 @@ async function sendStripeWebhook(event) {
     const cieLazyTxt = await pHub.textContent("#cie10-results");
     await pHub.click("#btn-close-cie10");
     ok(
-      "Hub v0.26 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
+      "Hub v0.27 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
       !coldLazy.hasCieBoot && coldLazy.hasWedgeBar && coldLazy.cardsAll === 21 &&
         nEnarmWedge === 3 && nGuardiaWedge === 9 && nAllWedge === 21 && /E11\.9/.test(cieLazyTxt),
       JSON.stringify({ coldLazy, nEnarmWedge, nGuardiaWedge, nAllWedge })
@@ -326,10 +348,68 @@ async function sendStripeWebhook(event) {
     );
     await ctx3.close();
 
-    // 6. Auditoria responsiva 390x844 y 1440x900 (oscuro y claro) en /inicio/, /acceso/ y /
+    // 5E. Embudo organico /diagnostico/: 0 red externa, 0 localStorage al abrir, 5 preguntas aprobadas y diagnostico
+    const ctxDiag = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+    const pDiag = await ctxDiag.newPage();
+    pDiag.on("pageerror", (e) => errs.push("diagnostico: " + e.message));
+    let cloudDiagHits = 0;
+    pDiag.on("request", (q) => { if (q.url().startsWith(CLOUD)) cloudDiagHits++; });
+    await pDiag.goto(BASE + "/diagnostico/", { waitUntil: "networkidle" });
+    await pDiag.waitForSelector('[data-diag-opt="0"]', { timeout: 6000 });
+    const diagColdLs = await pDiag.evaluate(() => Object.keys(localStorage).length);
+    for (let step = 0; step < 5; step++) {
+      await pDiag.click('[data-diag-opt="0"]');
+      await pDiag.waitForSelector("#btn-diag-next", { timeout: 4000 });
+      await pDiag.click("#btn-diag-next");
+    }
+    await pDiag.waitForSelector("#diag-result:not(.hidden)", { timeout: 5000 });
+    const diagResInfo = await pDiag.evaluate(() => ({
+      breakdownCount: document.querySelectorAll("#diag-breakdown .area-card").length,
+      seasonHref: (document.getElementById("cta-diag-season") || {}).getAttribute("href") || "",
+      studyHref: (document.getElementById("cta-diag-study") || {}).getAttribute("href") || ""
+    }));
+    ok(
+      "/diagnostico/ carga 0 red nube y 0 localStorage, completa 5 preguntas aprobadas y enlaza a Pase Temporada ($899) y Study",
+      cloudDiagHits === 0 && diagColdLs === 0 && diagResInfo.breakdownCount >= 1 &&
+        diagResInfo.seasonHref === "../acceso/?modo=registro&plan=enarm&interval=season" &&
+        diagResInfo.studyHref.startsWith("../apps/"),
+      JSON.stringify({ cloudDiagHits, diagColdLs, diagResInfo })
+    );
+
+    // 5F. /inicio/ Pase Temporada $899 + Anest v1.22 lazy jsPDF y 91/91
+    const pInitSeason = await ctxDiag.newPage();
+    pInitSeason.on("pageerror", (e) => errs.push("initSeason: " + e.message));
+    await pInitSeason.goto(BASE + "/inicio/", { waitUntil: "networkidle" });
+    await pInitSeason.click("#btn-bill-season");
+    const enarmCardInfo = await pInitSeason.evaluate(() => {
+      const card = document.querySelector('#landing-plans-grid [data-landing-plan="enarm"]');
+      const cta = card && card.querySelector("[data-plan-cta]");
+      return {
+        txt: (card && card.textContent) || "",
+        href: (cta && cta.getAttribute("href")) || ""
+      };
+    });
+    const pAn = await ctxDiag.newPage();
+    pAn.on("pageerror", (e) => errs.push("anestV122: " + e.message));
+    await pAn.goto(BASE + "/apps/anest/", { waitUntil: "networkidle" });
+    const anBootNoPdf = await pAn.evaluate(() => typeof window.jspdf === "undefined");
+    await pAn.click('.nav-btn[data-tab="tab-guardia"]');
+    await pAn.click('#guardia-subnav [data-gview="tests"]');
+    await pAn.waitForSelector("#guardia-stage .card-title", { timeout: 5000 });
+    const anTestsTitle = await pAn.textContent("#guardia-stage .card-title");
+    await ctxDiag.close();
+    ok(
+      "/inicio/ muestra Pase Temporada $899 MXN y Anest v1.22 difiere jsPDF con 91/91 pruebas",
+      /\$899 MXN \(6 meses · pago único\)/.test(enarmCardInfo.txt) &&
+        enarmCardInfo.href === "../acceso/?modo=registro&plan=enarm&interval=season" &&
+        anBootNoPdf && /91\/91/.test(anTestsTitle),
+      JSON.stringify({ enarmCardInfo: enarmCardInfo.href, anBootNoPdf, anTestsTitle })
+    );
+
+    // 6. Auditoria responsiva 390x844 y 1440x900 (oscuro y claro) en /inicio/, /acceso/, /diagnostico/ y /
     let respOk = true;
     const respDetails = [];
-    for (const urlPath of ["/inicio/", "/acceso/", "/"]) {
+    for (const urlPath of ["/inicio/", "/acceso/", "/diagnostico/", "/"]) {
       for (const vp of [{ w: 390, h: 844 }, { w: 1440, h: 900 }]) {
         for (const theme of ["dark", "light"]) {
           const c = await b.newContext({ viewport: { width: vp.w, height: vp.h }, serviceWorkers: "block" });
@@ -354,7 +434,7 @@ async function sendStripeWebhook(event) {
         }
       }
     }
-    ok("/inicio/, /acceso/ y / v0.26 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
+    ok("/inicio/, /acceso/, /diagnostico/ y / v0.27 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
     ok("Cero errores de JavaScript en E2E Inicio/Acceso/Planes", errs.length === 0, errs.join(" ; "));
   } finally {
     await b.close();

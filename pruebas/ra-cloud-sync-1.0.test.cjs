@@ -318,3 +318,18 @@ test("5. normalizeBaseUrl restringe a lista blanca oficial salvo localhost", () 
     assert.throws(() => RACloud.normalizeBaseUrl(bad), /no autorizada|HTTPS|invalida/i, "debio rechazar: " + bad);
   }
 });
+
+test("6. sendTelemetryEvent bloquea datos clinicos en cliente sin lanzar llamadas de red", async () => {
+  let netCalls = 0;
+  const ctx = loadAll((url) => {
+    netCalls++;
+    return new Response(JSON.stringify({ ok: true }), { status: 200 });
+  });
+  const cli = ctx.RACloud.createClient({ baseUrl: "http://localhost:8789" });
+  cli.setSession("tok_sintetico", { id: "usr_1", email: "u@residentassist.app" });
+  await assert.rejects(
+    () => cli.sendTelemetryEvent("app_open", "enarm", { diagnostico: "DM2" }),
+    /LFPDPPP|clinicos/i
+  );
+  assert.equal(netCalls, 0);
+});

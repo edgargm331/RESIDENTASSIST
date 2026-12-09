@@ -639,7 +639,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Guardias México</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.26</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.27</span></h1>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
@@ -784,6 +784,7 @@
         <button type="button" class="pill" data-wedge-pick="wedge_enarm">Preparo ENARM</button>
         <button type="button" class="pill" data-wedge-pick="wedge_guardia">Estoy en guardia</button>
         <button type="button" class="pill active" data-wedge-pick="all">Ver las 21 apps</button>
+        <a class="pill" href="./diagnostico/" id="btn-wedge-diag">Mini-diagnóstico 5 preg.</a>
       </div>
       <div class="spec-grid" id="spec-grid"></div>
     </section>
@@ -834,11 +835,12 @@
     <div class="foot-watermark" aria-hidden="true">Resident Assist</div>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.26</span></div>
+        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.27</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
         <a href="./inicio/">Página de inicio y planes</a>
+        <a href="./diagnostico/">Mini-diagnóstico ENARM (5 preg.)</a>
         <a href="./acceso/">Iniciar sesión / Crear cuenta</a>
         <a href="#sec-especialidades">Directorio de especialidades (21)</a>
         <button type="button" id="foot-open-cie10">Biblioteca de diagnósticos CIE-10</button>
@@ -943,6 +945,16 @@
             <button type="button" class="btn btn-secondary btn-sm" id="btn-piloto-reset-cancel">Cancelar</button>
           </div>
         </div>
+              <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+          <label class="field" style="display:flex;align-items:center;gap:10px;cursor:pointer;margin-bottom:8px">
+            <input type="checkbox" id="piloto-cloud-optin" style="width:auto;margin:0" />
+            <span>Enviar métricas agregadas de piloto a la nube (opt-in con Resident ID, sin PII ni texto libre)</span>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-piloto-cloud-summary">Consultar resumen nube / piloto</button>
+          </div>
+          <pre id="piloto-cloud-box" style="display:none;margin-top:8px;padding:10px;border-radius:10px;background:var(--surface-2);color:var(--text);font-family:var(--mono);font-size:12px;overflow:auto;max-height:220px;white-space:pre-wrap;border:1px solid var(--border)"></pre>
+        </div>
       </div>
 
       <div class="modal-section" id="sec-cloud-link">
@@ -1029,6 +1041,7 @@
         <p class="legal-p"><strong>Datos que se tratan:</strong></p>
         <ul class="legal-list">
           <li><strong>Del usuario:</strong> nombre, cédula profesional, especialidad, unidad, domicilio y teléfono del consultorio que él captura para sus recetas. <strong>Se guardan solo en su teléfono</strong> (almacenamiento local en un solo origen residentassist.app). Los respaldos los genera el usuario cifrados (AES-GCM 256, PBKDF2-SHA256 600,000) y sin tokens ni claves de IA.</li>
+          <li><strong>Telemetría opcional de piloto:</strong> el modo offline nunca envía telemetría. Quien conecte Resident ID y active voluntariamente las métricas de piloto transmite únicamente eventos técnicos agregados (módulo abierto, enfoque inicial, puntaje numérico) sin datos de pacientes ni texto libre, eliminables con ARCO.</li>
           <li><strong>De sus pacientes:</strong> los que el médico captura en sus fichas, notas y recetas. <strong>Se guardan solo en su teléfono</strong>, cifrados donde la app lo indica. Resident Assist no los recibe ni almacena expedientes en servidor propio.</li>
           <li><strong>Texto o audio enviados opcionalmente a la IA:</strong> si el médico configura el puente de IA (Worker de Cloudflare operado por el responsable), el texto de la nota viaja <strong>después</strong> de quitar nombre, CURP, NSS, RFC, teléfono, correo, expediente, fecha de nacimiento y cama (RACore.pii.prepareForAi) y de mostrárselo al médico, sin guardarse en el puente. En Escriba 1.1, el audio se procesa únicamente con Whisper de Cloudflare Workers AI y no se envía al modelo redactor; el audio temporal permanece en IndexedDB local con borrado automático a las 24 horas y no se incluye en respaldos. Cloudflare y Google tratan las solicitudes transitorias conforme a sus respectivas políticas vigentes.</li>
         </ul>
@@ -1460,6 +1473,7 @@
           return true;
         } catch (_) {
           showToast("Almacenamiento lleno: libera espacio o descarga un respaldo cifrado.");
+          try { if (typeof sendOptInTelemetry === "function") sendOptInTelemetry("quota_error", "hub", { source: "hub" }); } catch (__) {}
           return false;
         }
       }
@@ -1561,13 +1575,13 @@
           id: "anest",
           name: "Anestesiología",
           appName: "Anest Assist",
-          version: "v1.21",
+          version: "v1.22",
           status: "live",
           group: "troncal",
           href: "./apps/anest/",
           icon: "./apps/anest/icon.svg",
           desc: "Valoración preanestésica NOM-006 (Mallampati, Apfel, STOP-BANG), dosis por peso real/ideal/ajustado y dosis tóxicas máximas de anestésicos locales.",
-          tags: ["NOM-006", "3 Pesos", "Anestésicos locales", "90 pruebas"],
+          tags: ["NOM-006", "3 Pesos", "Anestésicos locales", "91 pruebas"],
           keywords: ["anestesiologia", "mallampati", "apfel", "stop bang", "anestesicos locales", "nom 006"]
         },
         {
@@ -1768,6 +1782,7 @@
         try {
           if (window.RAMetrics && window.RAMetrics.isEnabled()) window.RAMetrics.recordApp(id);
         } catch {}
+        try { sendOptInTelemetry("app_open", id, { source: "hub" }); } catch {}
       }
 
       function renderResume() {
@@ -1898,6 +1913,7 @@
           activeFilter = b.dataset.wedgePick;
           syncFilterUi();
           renderGrid();
+          try { sendOptInTelemetry("onboarding_pick", "hub", { wedge: activeFilter }); } catch {}
         });
       }
 
@@ -2279,8 +2295,11 @@
           const eff = getEffectivePlanId();
           if (hubPlanState.desiredPlan && window.RAPlans.getPlan(hubPlanState.desiredPlan).tier > window.RAPlans.getPlan(eff).tier) {
             const want = window.RAPlans.getPlan(hubPlanState.desiredPlan);
+            const priceLabel = (meta.desiredInterval === "season" && want.seasonMxn)
+              ? window.RAPlans.formatPrice(want.id, "season")
+              : ("$" + want.monthlyMxn + " MXN/mes");
             setPlanUpgradeNotice(
-              'Tu cuenta (' + escapeHtml((ref && ref.user && ref.user.email) || hubPlanState.email) + ') está activa en <strong>' + escapeHtml(window.RAPlans.getPlan(eff).name) + '</strong>. Elegiste <strong>' + escapeHtml(want.name) + '</strong> ($' + want.monthlyMxn + ' MXN/mes): ' +
+              'Tu cuenta (' + escapeHtml((ref && ref.user && ref.user.email) || hubPlanState.email) + ') está activa en <strong>' + escapeHtml(window.RAPlans.getPlan(eff).name) + '</strong>. Elegiste <strong>' + escapeHtml(want.name) + '</strong> (' + escapeHtml(priceLabel) + '): ' +
               '<button type="button" class="btn btn-primary btn-sm" id="btn-pw-open-plans" style="margin-left:8px">Activar suscripción</button>',
               "ok"
             );
@@ -2368,22 +2387,40 @@
           if (p) p.classList.toggle("active", t === tab);
         });
       }
+      const CLOUD_TEL_OPTIN_KEY = "ra_v1_telemetry_cloud_optin";
+      function isCloudTelemetryEnabled() {
+        try { return localStorage.getItem(CLOUD_TEL_OPTIN_KEY) === "1"; } catch { return false; }
+      }
+      function sendOptInTelemetry(eventType, moduleId, meta) {
+        try {
+          if (!isCloudTelemetryEnabled()) return;
+          if (typeof cloudClient === "undefined" || !cloudClient || !cloudClient.getAccessToken()) return;
+          ensureCloudClientUrl();
+          cloudClient.sendTelemetryEvent(eventType, moduleId, meta || {}).catch(() => {});
+        } catch {}
+      }
       function renderPlansFallback(plans, activeId, checkoutEnabled) {
-        const list = plans || [
+        const list = plans || (window.RAPlans ? window.RAPlans.listPlans() : [
           { id: "free", name: "Gratis Offline", monthlyMxn: 0, features: ["21 módulos offline", "Respaldo AES-GCM manual"] },
-          { id: "enarm", name: "ENARM Pro", monthlyMxn: 199, features: ["Resident ID + Sync estudio SM-2"] },
+          { id: "enarm", name: "ENARM Pro", monthlyMxn: 199, seasonMxn: 899, features: ["Resident ID + Sync estudio SM-2"] },
           { id: "residente", name: "Plan Residente", monthlyMxn: 299, features: ["Sync E2EE 15 apps + HC NOM-004"] },
           { id: "consultorio", name: "Consultorio Lite", monthlyMxn: 499, features: ["Agenda pública sin PII + .ics + Recetario"] }
-        ];
+        ]);
         if (!$("cl-plans-grid")) return;
-        $("cl-plans-grid").innerHTML = list.map((p) =>
-          '<div class="plan-card' + (p.id === activeId ? " active" : "") + '">'
-          + '<strong>' + escapeHtml(p.name) + '</strong>'
-          + '<div class="plan-price">' + (p.monthlyMxn ? "$" + p.monthlyMxn + " MXN/mes" : "$0 MXN") + '</div>'
-          + '<div class="cfg-help" style="margin:0">' + escapeHtml((p.features || []).join(" · ")) + '</div>'
-          + (p.id !== "free" ? '<button type="button" class="btn btn-primary btn-sm" data-cl-buy="' + escapeHtml(p.id) + '">' + (checkoutEnabled ? "Suscribirme" : "Suscribirme (pendiente Stripe)") + "</button>" : "")
-          + "</div>"
-        ).join("");
+        $("cl-plans-grid").innerHTML = list.map((p) => {
+          const buyBtn = p.id !== "free"
+            ? '<button type="button" class="btn btn-primary btn-sm" data-cl-buy="' + escapeHtml(p.id) + '" data-cl-interval="month">' + (checkoutEnabled ? "Suscribirme" : "Suscribirme (pendiente Stripe)") + "</button>"
+            : "";
+          const seasonBtn = (p.id === "enarm" && p.seasonMxn)
+            ? '<button type="button" class="btn btn-secondary btn-sm" data-cl-buy="enarm" data-cl-interval="season">Pase Temporada ($' + escapeHtml(String(p.seasonMxn)) + ' único)</button>'
+            : "";
+          return '<div class="plan-card' + (p.id === activeId ? " active" : "") + '">'
+            + '<strong>' + escapeHtml(p.name) + '</strong>'
+            + '<div class="plan-price">' + (p.monthlyMxn ? "$" + p.monthlyMxn + " MXN/mes" : "$0 MXN") + '</div>'
+            + '<div class="cfg-help" style="margin:0">' + escapeHtml((p.features || []).join(" · ")) + '</div>'
+            + buyBtn + seasonBtn
+            + "</div>";
+        }).join("");
       }
       function openCloudModal(initialTab) {
         const m = $("modal-cloud");
@@ -3240,7 +3277,10 @@
           if (!btn) return;
           try {
             ensureCloudClientUrl();
-            const r = await cloudClient.createCheckout(btn.getAttribute("data-cl-buy"), "month");
+            const buyPlan = btn.getAttribute("data-cl-buy");
+            const buyInt = btn.getAttribute("data-cl-interval") || "month";
+            sendOptInTelemetry("checkout_intent", "cloud", { planId: buyPlan, interval: buyInt });
+            const r = await cloudClient.createCheckout(buyPlan, buyInt);
             if (r && r.url) location.href = r.url;
           } catch (err) {
             setCloudStatus("cl-plan-msg", err.message, "danger");
@@ -3548,6 +3588,7 @@
         if (!M) return;
         const on = M.isEnabled();
         if ($("piloto-optin")) $("piloto-optin").checked = on;
+        if ($("piloto-cloud-optin")) $("piloto-cloud-optin").checked = isCloudTelemetryEnabled();
         const sum = M.buildSummary();
         const totalAcc = Object.keys(sum.semanas).reduce((acc, wk) => acc + (sum.semanas[wk].acciones || 0), 0);
         if ($("piloto-stat")) {
@@ -3640,6 +3681,33 @@
           window.RAMetrics.reset();
           refreshPilotoUi(true);
           showToast("Contadores locales del piloto reiniciados.");
+        });
+      }
+      if ($("piloto-cloud-optin")) {
+        $("piloto-cloud-optin").addEventListener("change", () => {
+          const on = !!$("piloto-cloud-optin").checked;
+          safeSetItem(CLOUD_TEL_OPTIN_KEY, on ? "1" : "0");
+          showToast(on ? "Telemetría opt-in en nube activada (solo con Resident ID)." : "Telemetría opt-in en nube desactivada.");
+        });
+      }
+      if ($("btn-piloto-cloud-summary")) {
+        $("btn-piloto-cloud-summary").addEventListener("click", async () => {
+          const box = $("piloto-cloud-box");
+          if (!box) return;
+          try {
+            ensureCloudClientUrl();
+            if (!cloudClient.getAccessToken()) {
+              box.textContent = "Conecta primero tu cuenta Resident ID en Cuenta y Nube E2EE para consultar el resumen.";
+              box.style.display = "block";
+              return;
+            }
+            const sum = await cloudClient.getTelemetrySummary();
+            box.textContent = JSON.stringify(sum, null, 2);
+            box.style.display = "block";
+          } catch (err) {
+            box.textContent = (err && err.message) || "No se pudo consultar el resumen en la nube.";
+            box.style.display = "block";
+          }
         });
       }
 

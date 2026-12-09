@@ -39,6 +39,8 @@
       currency: "MXN",
       monthlyMxn: 199,
       annualMxn: 1790,
+      seasonMxn: 899,
+      seasonDays: 180,
       badge: "Estudio y Examen",
       tagline: "Sincroniza tu avance de estudio, tarjetas SM-2 y simulacros entre telefono y computadora.",
       features: [
@@ -150,7 +152,7 @@
   }
 
   function clonePlan(p) {
-    return {
+    var out = {
       id: p.id,
       name: p.name,
       tier: p.tier,
@@ -167,6 +169,9 @@
       },
       recommendedApps: cloneArray(p.recommendedApps)
     };
+    if (p.seasonMxn) out.seasonMxn = p.seasonMxn;
+    if (p.seasonDays) out.seasonDays = p.seasonDays;
+    return out;
   }
 
   function resolveEffectivePlan(planId, planStatus) {
@@ -257,7 +262,11 @@
 
   function formatPrice(planId, interval) {
     var p = PLAN_MAP[resolveEffectivePlan(planId)] || PLAN_MAP.free;
-    var isYear = String(interval || "month").toLowerCase() === "year";
+    var mode = String(interval || "month").toLowerCase();
+    if (mode === "season" && p.seasonMxn) {
+      return "$" + formatThousands(p.seasonMxn) + " MXN (6 meses \u00b7 pago \u00fanico)";
+    }
+    var isYear = mode === "year";
     var amount = isYear ? p.annualMxn : p.monthlyMxn;
     if (!amount) return "$0 MXN";
     return "$" + formatThousands(amount) + " MXN/" + (isYear ? "a\u00f1o" : "mes");
@@ -290,6 +299,7 @@
       pass: formatPrice("free", "month") === "$0 MXN" &&
         formatPrice("enarm", "month") === "$199 MXN/mes" &&
         formatPrice("consultorio", "year") === "$4,490 MXN/a\u00f1o" &&
+        formatPrice("enarm", "season") === "$899 MXN (6 meses \u00b7 pago \u00fanico)" &&
         isAppRecommended("enarm", "enarm") &&
         getAppSyncTier("study") === "enarm" &&
         getAppSyncTier("receta") === "consultorio" &&
