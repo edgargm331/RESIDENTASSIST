@@ -1905,7 +1905,7 @@
               if (ts.some((x) => !x.resumen.tabla_rapida || !(x.resumen.banderas_rojas || []).length)) return false;
             }
           }
-          if (total !== 120 || !window.RARagSearch || window.RARagSearch.VERSION !== "1.0.0") return false;
+          if (total !== 120 || !window.RARagSearch || window.RARagSearch.VERSION !== "1.0.1") return false;
           const corpus = await cargarCorpusRag();
           const result = window.RARagSearch.search(corpus, "crisis asmatica pediatrica", { limit: 3 });
           return result.ok && !result.abstained && result.results[0].slug === "crisis-asmatica-pediatrica" && !!result.results[0].citation && !!result.results[0].sourcePointer;
