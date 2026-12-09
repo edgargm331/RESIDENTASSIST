@@ -104,7 +104,7 @@ test("ENARM v1.12: calidad editorial (sin muletillas de IA, Markdown **, marcado
   assert.deepStrictEqual(hallazgos, []);
 });
 
-test("Hojas de revisión clínica Fase 1-B presentes y sincronizadas (ENARM + Study TyO y 4 troncales)", () => {
+test("Hojas de revisión clínica Fase 1-B presentes y sincronizadas (ENARM, USMLE, MIR y 15/15 Study)", () => {
   const ix = loadJson(path.join(DATA_DIR, "manifest-index.json"));
   const enarmRevDir = path.join(ROOT, "docs", "revision-enarm");
   const enarmLeemePath = path.join(enarmRevDir, "LEEME.md");
@@ -121,8 +121,21 @@ test("Hojas de revisión clínica Fase 1-B presentes y sincronizadas (ENARM + St
     assert.match(enarmLeeme, new RegExp(`${slug}\\.md`), `LEEME.md debe enlazar ${slug}.md`);
   }
 
-  for (const mod of ["tyo", "mi", "cx", "gyo", "pedi"]) {
+  for (const mod of ["tyo", "mi", "cx", "gyo", "pedi", "anest", "mg", "urg", "derma", "geri", "oftalmo", "orl", "psiq", "radio", "uci"]) {
     const modLeeme = path.join(ROOT, "docs", `revision-study-${mod}`, "LEEME.md");
     assert.ok(fs.existsSync(modLeeme), `falta docs/revision-study-${mod}/LEEME.md`);
+  }
+
+  for (const bankApp of ["usmle", "mir"]) {
+    const bIx = loadJson(path.join(ROOT, "apps", bankApp, "data", "manifest-index.json"));
+    const revDir = path.join(ROOT, "docs", `revision-${bankApp}`);
+    const leemePath = path.join(revDir, "LEEME.md");
+    assert.ok(fs.existsSync(leemePath), `falta docs/revision-${bankApp}/LEEME.md`);
+    const leeme = fs.readFileSync(leemePath, "utf8");
+    for (const b of bIx.bancos) {
+      const slug = b.archivo.replace(/\.json$/, "");
+      assert.ok(fs.existsSync(path.join(revDir, `${slug}.md`)), `falta docs/revision-${bankApp}/${slug}.md`);
+      assert.match(leeme, new RegExp(`${slug}\\.md`), `${bankApp}/LEEME.md debe enlazar ${slug}.md`);
+    }
   }
 });
