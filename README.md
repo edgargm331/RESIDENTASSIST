@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.23
+# Resident Assist (`residentassist.app`) — v0.24
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -7,7 +7,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ```text
 ├── CNAME              residentassist.app
 ├── .nojekyll          GitHub Pages sirve los archivos tal cual
-├── index.html         Hub: selector, buscador, perfil del médico, puente IA, respaldo global, aviso legal, Cuenta/Nube E2EE (`#modal-cloud`: Resident ID, Bóveda, Planes MX, Clínica E2EE, ARCO y CFDI 4.0) y Catálogos DGIS offline (`#modal-dgis`)
+├── index.html         Hub: selector, buscador, perfil del médico, puente IA, respaldo global, aviso legal, Cuenta/Nube E2EE (`#modal-cloud`: Resident ID, Bóveda, Planes MX, Clínica E2EE, ARCO y CFDI 4.0), Catálogos DGIS offline (`#modal-dgis`) y Fase 4 (`#modal-fase4`: RAG aprobado + calculadoras determinísticas, HL7 FHIR R4 local e inmutabilidad NOM-151)
 ├── citas/index.html   Consultorio Lite: página pública de reservas sin PII clínica + recordatorio .ics RFC 5545 + enlace nube oficial
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
@@ -27,10 +27,11 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── radio/ Radio Assist v1.13 (74 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · informe a Expediente · «Estudiar este tema»)
     ├── derma/ Derma Assist v1.9 (96 pruebas · HC NOM-004 · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
     ├── uci/   UCI Assist v1.10  (96 pruebas · ajuste móvil 390 px · HC NOM-004 · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema», medicina crítica)
-    ├── receta/ Recetario v1.32     (138 pruebas + 5 FHIR R4, Consultorio Lite citas en línea sin PII + citaRef, expediente NOM-004 cifrado, notas SOAP con adenda, descarga local FHIR R4 de notas emitidas sin envío al backend; base técnica en validación, no implica perfil DGIS ni certificación NOM-024)
-    ├── study/ Resident Study v1.6 (64 pruebas, audio offline `speechSynthesis`, enlace directo `#mod=&tema=`, motor SM-2, Plan + Ritmo, 15 especialidades con 120/120 temas aprobados)
+    ├── receta/ Recetario v1.33     (138 pruebas, Consultorio Lite citas en línea sin PII + citaRef, expediente NOM-004 cifrado, notas SOAP con adenda, descarga local HL7 FHIR R4 de notas emitidas vía `core/ra-fhir-r4-1.0.js` sin envío al backend; interoperabilidad técnica R4, no implica perfil DGIS ni certificación NOM-024)
+    ├── study/ Resident Study v1.7 (64 pruebas, buscador RAG local trazable `RARagSearch 1.0.1` sobre 120 temas aprobados, audio offline `speechSynthesis`, enlace directo `#mod=&tema=`, motor SM-2, Plan + Ritmo)
     ├── enarm/ ENARM Assist v1.13 (74 pruebas, esquema 1.1 con dificultad en 1,708 reactivos [547 casos] y 1,146 perlas SM-2: banco base aprobado [280 reactivos + 66 perlas] + Volúmenes 1–5 en borrador, filtros por volumen/dificultad/búsqueda, Plan + Ritmo)
-    ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)
+    ├── usmle/ USMLE Assist v1.5 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; contenido aprobado fila 118, 0 POR PRECISAR)
+    ├── mir/   MIR Assist v1.2    (71 pruebas, convocatoria 2026 [210 q / 270 min / +3/−1], Plan + Ritmo y perlas SM-2; contenido aprobado fila 118, 0 POR PRECISAR)
     └── tyo/   TyO Assist v75    (103 pruebas · Escriba 1.1 audio · puente v31 · nota a Expediente · «Estudiar este tema»)
 ```
 
