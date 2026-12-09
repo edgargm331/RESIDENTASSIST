@@ -122,3 +122,33 @@ test("6. perfiles Tanda 2 (psiq, geri, anest, urg) validan NOM-004, candado Psiq
   const htmlUrg = RAHCUi.buildPrintHtml(urg, { nombre: "Dr. Urg" }, "urg", RAHC);
   assert.ok(!/<script>/i.test(htmlUrg) && htmlUrg.includes("&lt;script&gt;"));
 });
+
+test("7. perfiles Tanda 3 (mi, cx, derma, uci) validan NOM-004, sincronizan exploracion/app y escapan HTML", () => {
+  const { RAHC, RAHCUi } = loadIsolated();
+  for (const id of ["mi", "cx", "derma", "uci"]) {
+    assert.ok(RAHCUi.getProfile(id), "falta perfil " + id);
+  }
+  const mi = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "mi" }), "mi", { comorbilidades: "DM2 e HTA", cardiopulmonar: "Sin estertores" }, RAHC);
+  assert.strictEqual(RAHC.validar(mi).ok, true);
+  assert.strictEqual(mi.identificacion.extendida, null);
+  assert.strictEqual(mi.firma.metodo, "ninguna");
+  assert.match(mi.app.texto, /Comorbilidades MI: DM2/);
+  assert.match(mi.exploracion.torax, /Cardiopulmonar MI: Sin estertores/);
+  assert.match(RAHCUi.buildTexto(mi, { nombre: "Dra. MI" }, "mi", RAHC), /SECCIÓN CLÍNICA/);
+
+  const cx = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "cx" }), "cx", { abdomen_agudo: "Rebote positivo en FID", asa_riesgo: "ASA II" }, RAHC);
+  assert.strictEqual(RAHC.validar(cx).ok, true);
+  assert.match(cx.exploracion.abdomen, /Abdomen Cx: Rebote positivo/);
+
+  const derma = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "derma" }), "derma", { topografia: "Cara y tronco", morfologia: "Pápulas y pústulas" }, RAHC);
+  assert.strictEqual(RAHC.validar(derma).ok, true);
+  assert.match(derma.exploracion.piel, /Topografía: Cara y tronco/);
+  assert.match(derma.exploracion.piel, /Morfología: Pápulas y pústulas/);
+
+  const uci = RAHCUi.applySpecToDoc(RAHC.nuevo({ app: "uci" }), "uci", { via_aerea_vm: "AC/VC Vt 400 mL", neuro_sedacion: "RASS -2", notas: "<script>xss</script>Choque" }, RAHC);
+  assert.strictEqual(RAHC.validar(uci).ok, true);
+  assert.match(uci.exploracion.torax, /VM \/ vía aérea: AC\/VC/);
+  assert.match(uci.exploracion.neurologico, /Sedación \/ delirium: RASS -2/);
+  const htmlUci = RAHCUi.buildPrintHtml(uci, { nombre: "Dr. UCI" }, "uci", RAHC);
+  assert.ok(!/<script>/i.test(htmlUci) && htmlUci.includes("&lt;script&gt;"));
+});

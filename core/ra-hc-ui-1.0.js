@@ -149,6 +149,64 @@
         { k: "ultima_comida", lbl: "Última ingesta y hora de inicio de síntomas", tipo: "txt" },
         { k: "notas", lbl: "Notas de urgencias / reanimación", tipo: "area", full: true }
       ]
+    },
+    mi: {
+      id: "mi",
+      titulo: "Valoración de Medicina Interna y comorbilidades",
+      campos: [
+        { k: "comorbilidades", lbl: "Comorbilidades principales y tiempo de evolución", tipo: "area", full: true },
+        { k: "tratamiento_habitual", lbl: "Tratamiento habitual y conciliación medicamentosa", tipo: "area", full: true },
+        { k: "funcionalidad", lbl: "Clase funcional (NYHA / ECOG) y red de apoyo", tipo: "txt" },
+        { k: "cardiopulmonar", lbl: "Exploración cardiopulmonar dirigida", tipo: "txt" },
+        { k: "renal_metabolico", lbl: "Función renal / estado metabólico / electrolitos", tipo: "txt" },
+        { k: "hospitalizaciones", lbl: "Hospitalizaciones o infecciones recientes", tipo: "txt" },
+        { k: "profilaxis", lbl: "Profilaxis TVP / úlcera / vacunación", tipo: "txt" },
+        { k: "notas", lbl: "Notas clínicas de Medicina Interna", tipo: "area", full: true }
+      ]
+    },
+    cx: {
+      id: "cx",
+      titulo: "Valoración quirúrgica (Cirugía General)",
+      campos: [
+        { k: "cirugias_previas", lbl: "Cirugías previas y complicaciones", tipo: "area", full: true },
+        { k: "abdomen_agudo", lbl: "Exploración abdominal dirigida y signos peritoneales", tipo: "area", full: true },
+        { k: "asa_riesgo", lbl: "Clasificación ASA y riesgo quirúrgico", tipo: "txt" },
+        { k: "ayuno", lbl: "Ayuno y última ingesta", tipo: "txt" },
+        { k: "hemoderivados", lbl: "Grupo y Rh / reserva de hemoderivados", tipo: "txt" },
+        { k: "anticoagulacion", lbl: "Anticoagulantes / antiagregantes", tipo: "txt" },
+        { k: "herida_drenajes", lbl: "Herida quirúrgica / estomas / drenajes", tipo: "txt" },
+        { k: "consentimiento_qx", lbl: "Consentimiento informado quirúrgico", tipo: "txt" },
+        { k: "notas", lbl: "Notas quirúrgicas", tipo: "area", full: true }
+      ]
+    },
+    derma: {
+      id: "derma",
+      titulo: "Exploración dermatológica dirigida",
+      campos: [
+        { k: "topografia", lbl: "Topografía (localización, simetría, segmentos)", tipo: "txt" },
+        { k: "morfologia", lbl: "Morfología (lesiones elementales primarias y secundarias)", tipo: "area", full: true },
+        { k: "evolucion_sintomas", lbl: "Evolución, prurito, dolor y tratamientos tópicos previos", tipo: "area", full: true },
+        { k: "fototipo", lbl: "Fototipo (Fitzpatrick) y fotoexposición", tipo: "txt" },
+        { k: "anexos_mucosas", lbl: "Anexos (pelo/uñas) y mucosas (Nikolsky si aplica)", tipo: "txt" },
+        { k: "dermatoscopia", lbl: "Dermatoscopia / luz de Wood / KOH", tipo: "txt" },
+        { k: "biopsia", lbl: "Sitio de biopsia o cultivo propuesto", tipo: "txt" },
+        { k: "notas", lbl: "Notas dermatológicas", tipo: "area", full: true }
+      ]
+    },
+    uci: {
+      id: "uci",
+      titulo: "Valoración de Medicina Crítica / UCI",
+      campos: [
+        { k: "motivo_uci", lbl: "Motivo de ingreso a UCI y procedencia", tipo: "txt" },
+        { k: "via_aerea_vm", lbl: "Vía aérea y ventilación mecánica (modo, Vt, PEEP, FiO₂)", tipo: "area", full: true },
+        { k: "hemodinamia", lbl: "Estado hemodinámico, perfusión y vasopresores", tipo: "area", full: true },
+        { k: "neuro_sedacion", lbl: "Estado neurológico y sedación (RASS / CAM-ICU / CPOT)", tipo: "txt" },
+        { k: "renal_balance", lbl: "Balance hídrico, diuresis y función renal", tipo: "txt" },
+        { k: "accesos_dispositivos", lbl: "Accesos vasculares, sondas y dispositivos invasivos", tipo: "txt" },
+        { k: "gravedad", lbl: "Escalas de gravedad (SOFA / APACHE II)", tipo: "txt" },
+        { k: "fasthug", lbl: "Profilaxis UCI (FAST-HUG-BID)", tipo: "txt" },
+        { k: "notas", lbl: "Notas de Medicina Crítica / UCI", tipo: "area", full: true }
+      ]
     }
   };
 
@@ -286,6 +344,39 @@
         d.exploracion.neurologico = "Déficit (D): " + cleaned.deficit_d;
       }
       if (d.estadoSecciones.exploracion === "no interrogado" && cleaned.deficit_d) {
+        d.estadoSecciones.exploracion = "positivo";
+      }
+    } else if (appId === "mi" && hasData) {
+      if (!str(d.app.texto) && cleaned.comorbilidades) {
+        d.app.texto = "Comorbilidades MI: " + cleaned.comorbilidades;
+        if (d.app.estado === "no interrogado") d.app.estado = "positivo";
+      }
+      if (!str(d.exploracion.torax) && cleaned.cardiopulmonar) {
+        d.exploracion.torax = "Cardiopulmonar MI: " + cleaned.cardiopulmonar;
+        if (d.estadoSecciones.exploracion === "no interrogado") d.estadoSecciones.exploracion = "positivo";
+      }
+    } else if (appId === "cx" && hasData) {
+      if (!str(d.exploracion.abdomen) && cleaned.abdomen_agudo) {
+        d.exploracion.abdomen = "Abdomen Cx: " + cleaned.abdomen_agudo;
+        if (d.estadoSecciones.exploracion === "no interrogado") d.estadoSecciones.exploracion = "positivo";
+      }
+    } else if (appId === "derma" && hasData) {
+      if (!str(d.exploracion.piel)) {
+        if (cleaned.topografia) parts.push("Topografía: " + cleaned.topografia);
+        if (cleaned.morfologia) parts.push("Morfología: " + cleaned.morfologia);
+        if (parts.length) {
+          d.exploracion.piel = parts.join(" | ");
+          if (d.estadoSecciones.exploracion === "no interrogado") d.estadoSecciones.exploracion = "positivo";
+        }
+      }
+    } else if (appId === "uci" && hasData) {
+      if (!str(d.exploracion.torax) && cleaned.via_aerea_vm) {
+        d.exploracion.torax = "VM / vía aérea: " + cleaned.via_aerea_vm;
+      }
+      if (!str(d.exploracion.neurologico) && cleaned.neuro_sedacion) {
+        d.exploracion.neurologico = "Sedación / delirium: " + cleaned.neuro_sedacion;
+      }
+      if (d.estadoSecciones.exploracion === "no interrogado" && (cleaned.via_aerea_vm || cleaned.neuro_sedacion)) {
         d.estadoSecciones.exploracion = "positivo";
       }
     }
@@ -970,8 +1061,8 @@
       results.push({ name: name, pass: ok });
     }
     try {
-      check("01. existen los 9 perfiles clínicos (Plantilla A y Tanda 2)", function () {
-        return ["gyo", "pedi", "orl", "oftalmo", "radio", "psiq", "geri", "anest", "urg"].every(function (k) { return !!getProfile(k); });
+      check("01. existen los 13 perfiles clínicos (Plantilla A, Tanda 2 y Tanda 3)", function () {
+        return ["gyo", "pedi", "orl", "oftalmo", "radio", "psiq", "geri", "anest", "urg", "mi", "cx", "derma", "uci"].every(function (k) { return !!getProfile(k); });
       });
       check("02. gyo sincroniza doc.ago y extensiones.gyo con firma.metodo ninguna", function () {
         var d = applySpecToDoc(c.nuevo({ app: "gyo", sexo: "F" }), "gyo", { fum: "2026-10-01", g: "2", p: "1", sdg_fpp: "32.4 SDG" }, c);
