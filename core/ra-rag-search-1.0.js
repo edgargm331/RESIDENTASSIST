@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.0.1";
   var CORPUS_VERSION = "resident-study-approved-v1";
   var STOP = Object.create(null);
   var STOP_WORDS = "a al algo como con cual cuando de del desde donde e el ella ellas ellos en era es esa ese eso esta este esto estos fue ha hacia hasta hay la las le les lo los mas me mi muy o para pero por porque que se su sus te tu un una unas uno unos y ya".split(" ");
@@ -120,7 +120,12 @@
       });
     });
     scored.sort(function (a, b) { return b.score - a.score || (a.id < b.id ? -1 : (a.id > b.id ? 1 : 0)); });
-    var results = scored.slice(0, limit);
+    var results = [], seenDocuments = Object.create(null);
+    scored.forEach(function (item) {
+      if (seenDocuments[item.documentId] || results.length >= limit) return;
+      seenDocuments[item.documentId] = true;
+      results.push(item);
+    });
     return {
       ok: true,
       abstained: results.length === 0,

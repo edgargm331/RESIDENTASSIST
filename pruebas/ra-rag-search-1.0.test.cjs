@@ -26,7 +26,7 @@ function corpus() {
 
 test("RAG search: módulo aislado, sin red y sin persistencia", () => {
   const api = load();
-  assert.equal(api.VERSION, "1.0.0");
+  assert.equal(api.VERSION, "1.0.1");
   assert.equal(api.validateCorpus(corpus()), true);
   assert.doesNotMatch(source, /\bfetch\s*\(|XMLHttpRequest|localStorage|sessionStorage/);
 });
@@ -67,7 +67,7 @@ test("RAG search: cap de resultados, desempate determinista y conserva negacione
   sourceCorpus.chunks.push({ ...sourceCorpus.chunks[0], id: "study:pedi:crisis-asmatica#/resumen/perlas", sourcePointer: "/resumen/perlas", text: "No omitir valoración de crisis asmática grave.", textSha256: hash });
   sourceCorpus.chunkCount = sourceCorpus.chunks.length;
   const result = api.search(sourceCorpus, "no omitir crisis asmática grave", { limit: 100 });
-  assert.equal(result.results.length, 2);
+  assert.equal(result.results.length, 1);
   assert.ok(result.results[0].matchedTerms.includes("no"));
   assert.equal(result.results[0].id, "study:pedi:crisis-asmatica#/resumen/perlas");
 });

@@ -756,7 +756,7 @@
       if (RAG_STATE.promise) return RAG_STATE.promise;
       RAG_STATE.promise = (async () => {
         const api = window.RARagSearch;
-        if (!api || api.VERSION !== "1.0.0" || typeof api.validateCorpus !== "function") throw new Error("No está disponible el buscador local.");
+        if (!api || api.VERSION !== "1.0.1" || typeof api.validateCorpus !== "function") throw new Error("No está disponible el buscador local.");
         if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) throw new Error("Este navegador no permite verificar el corpus; no se mostrarán resultados.");
         const response = await fetch("../../herramientas/rag/corpus-study-approved-v1.json", { cache: "no-cache" });
         if (!response.ok) throw new Error("No se pudo cargar el corpus local.");
