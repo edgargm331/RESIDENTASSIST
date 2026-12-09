@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Derma Assist v1.8 · Tema "Base44" (Núcleo Resident Assist)
+       Derma Assist v1.9 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -639,7 +639,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Derma</span>
-        <h1>Derma Assist <span class="spec-pill">v1.8</span></h1>
+        <h1>Derma Assist <span class="spec-pill">v1.9</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1124,6 +1124,7 @@
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
           <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
+          <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
     </section>
@@ -1212,7 +1213,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Derma Assist v1.8</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Derma Assist v1.9</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1286,7 +1287,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Derma Assist v1.8</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Derma Assist v1.9</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1326,8 +1327,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (93 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (93)</button>
+        <h4>Autodiagnóstico determinístico (96 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (96)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1428,9 +1429,12 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
   <link rel="stylesheet" href="../../core/ra-study-link-1.0.css">
+  <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
   <script src="../../core/ra-study-link-1.0.js"></script>
+  <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1438,7 +1442,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → DERMA ASSIST)
       ======================================================= */
-      const APP_META = { id: "derma-assist", name: "Derma Assist", specialty: "dermatologia", version: "1.8", prefix: "ra_v1_" };
+      const APP_META = { id: "derma-assist", name: "Derma Assist", specialty: "dermatologia", version: "1.9", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2818,6 +2822,24 @@
         m.classList.add("open");
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+      let raHc = null;
+      function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (_) {} }
+      try {
+        if (window.RAHCUi && window.RAHC && $("ra-hc-host")) {
+          raHc = window.RAHCUi.mount({
+            host: $("ra-hc-host"),
+            core: window.RAHC,
+            app: APP_KEY,
+            appName: APP_META.name,
+            appVersion: APP_META.version,
+            storageKey: KA("hc"),
+            getPatient: getActiveFicha,
+            getMedico: readMedico,
+            onAppendToNota: (txt) => appendToNota(txt),
+            onToast: showToast
+          });
+        }
+      } catch (_) { raHc = null; }
 
       let raStudyLink = null;
       if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
@@ -3390,6 +3412,7 @@
           $("kpi-px-status").textContent = "Sin Px"; $("kpi-px-sub").textContent = "Toca para capturar ficha";
         }
         $("urg-entrega-sub").textContent = fichas.length ? fichas.length + " paciente(s) activos en turno" : "Sin pacientes capturados";
+        raHcRefresh();
       }
 
       function syncFichaToApp(f) {
@@ -3521,6 +3544,7 @@
       });
       $("btn-ficha-borrar-todos").addEventListener("click", async () => {
         if (!await appConfirm("Borrar pacientes", "¿Eliminar todas las fichas locales de este turno?")) return;
+        try { localStorage.removeItem(KA("hc")); } catch {}
         raScribePurge(); fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
       });
 
@@ -3703,6 +3727,7 @@
       });
       $("btn-end-shift").addEventListener("click", async () => {
         if (!await appConfirm("Fin de guardia (LFPDPPP)", "¿Borrar todo el historial y las fichas de pacientes de este dispositivo?")) return;
+        try { localStorage.removeItem(KA("hc")); } catch {}
         raScribePurge(); historyItems = []; fichas = []; activeFichaId = null;
         saveHistoryStore(); saveFichas(); renderHistory();
         showToast("Fin de guardia: datos locales purgados.");
@@ -4532,6 +4557,24 @@
               const isClosed = !(bg && bg.classList.contains("open"));
               return isOpen && isClosed && /^\.\.\/study\/#mod=derma&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
             } finally { raStudyLink.close(); }
+          }],
+          ["v1.9 Historia Clínica NOM-004: RAHC 1.0 y RAHCUi 1.0 montados (#btn-ra-hc-open) y selfTest interno 10/10", () => {
+            if (!window.RAHC || !window.RAHCUi || !raHc || !$("btn-ra-hc-open")) return false;
+            const res = window.RAHCUi.selfTest(window.RAHC);
+            return Array.isArray(res) && res.length === 10 && res.every((x) => x.pass);
+          }],
+          ["v1.9 Historia Clínica NOM-004: perfil derma valida, sincroniza piel y genera SECCIÓN CLÍNICA", () => {
+            if (!window.RAHC || !window.RAHCUi) return false;
+            const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "derma" }), "derma", { topografia: "Cara y tronco", morfologia: "Pápulas y pústulas" }, window.RAHC);
+            const txt = window.RAHCUi.buildTexto(doc, readMedico(), "derma", window.RAHC);
+            return window.RAHC.validar(doc).ok === true && doc.identificacion.extendida === null && doc.firma.metodo === "ninguna" && /Topografía: Cara y tronco/.test(doc.exploracion.piel) && /SECCIÓN CLÍNICA/.test(txt);
+          }],
+          ["v1.9 Historia Clínica NOM-004: clave ra_v1_derma_hc aislada con raIsOwn y buildPrintHtml escapa <script>", () => {
+            if (!window.RAHC || !window.RAHCUi) return false;
+            const k = KA("hc");
+            const doc = window.RAHCUi.applySpecToDoc(window.RAHC.nuevo({ app: "derma" }), "derma", { notas: "<script>alert(1)<\/script>Seguimiento acné" }, window.RAHC);
+            const h = window.RAHCUi.buildPrintHtml(doc, readMedico(), "derma", window.RAHC);
+            return k === "ra_v1_derma_hc" && raIsOwn(k) === true && !raIsShared(k) && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
           }]
         ];
         let ok = 0; const fails = [];
