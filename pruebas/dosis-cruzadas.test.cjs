@@ -42,23 +42,29 @@ test("Paracetamol pediátrico: 15 mg/kg por toma, máx. 1,000 mg por toma (fila 
   assert.match(linea(ORL, /paracetamol_ped:\s*\{[^}]*maxTxt:\s*"([^"]*)"/, "ORL paracetamol_ped")[1], /máx\. 1,000 mg\); máx\. 75 mg\/kg\/día/, "ORL texto");
 });
 
-test("Metocarbamol: tope 6,000 mg/día y aviso de Beers en ≥ 65 años (filas 9b y 28)", () => {
+test("Metocarbamol: tope 6,000 mg/día y aviso de Beers en ≥ 65 años en MG y Recetario (filas 9b, 28 y 114)", () => {
   const m = linea(MG, /metocarbamol:\s*\{[^}]*max:\s*(\d+)[^}]*\}/, "MG metocarbamol");
   assert.strictEqual(+m[1], 6000, "MG max");
   assert.match(m[0], /beers:\s*"/, "MG campo beers");
   assert.match(MG, /d\.beers && Number\.isFinite\(ctx\.edad\) && ctx\.edad >= 65\) warns\.push\("⚠️ BEERS/, "MG aviso (⚠️, no ⛔)");
-  assert.strictEqual(topeMg(cat("metocarbamol").tope), 6000, "Recetario tope de alerta (texto «4,000–6,000 mg/día», POR PRECISAR)");
+  assert.strictEqual(topeMg(cat("metocarbamol").tope), 6000, "Recetario tope de alerta sin POR PRECISAR");
+  assert.doesNotMatch(cat("metocarbamol").tope, /POR PRECISAR/, "catálogo metocarbamol sin POR PRECISAR en tope");
+  assert.match(RECETA, /cat\.id === "metocarbamol" && edad !== null && edad >= 65[\s\S]{0,140}BEERS \(Metocarbamol\)/, "Recetario aviso Beers en >= 65 años (#10)");
   // TyO conserva su esquema propio (fila 27): 1 tableta c/8 h PRN × 3 días en lumbalgia y cervicalgia.
   assert.strictEqual((TYO.match(/rxItem\("metocarbamol", 0, 1, 8, 3, true/g) || []).length, 2, "TyO fila 27");
 });
 
-test("Estatinas en ERC: atorvastatina 20 mg con TFG < 30; rosuvastatina 10 mg con TFG < 60 (filas 17 y 29)", () => {
+test("Estatinas en ERC: atorvastatina 20 mg con TFG < 30; rosuvastatina 10 mg con TFG < 60 y cita FDA/UE en TFG < 30 (filas 17, 29 y 114)", () => {
   const a = linea(MG, /atorvastatina:\s*\{[^\n]*tfgTope:\s*\{\s*tfg:\s*(\d+),\s*max:\s*(\d+)/, "MG atorvastatina");
   assert.deepStrictEqual([+a[1], +a[2]], [30, 20], "MG atorvastatina");
-  const r = linea(MG, /rosuvastatina:\s*\{[^\n]*\{\s*tfg:\s*60,\s*max:\s*(\d+)/, "MG rosuvastatina");
-  assert.strictEqual(+r[1], 10, "MG rosuvastatina");
+  const r = linea(MG, /rosuvastatina:\s*\{[^\n]*\{\s*tfg:\s*30,\s*max:\s*(\d+),\s*src:\s*"([^"]*)"[^\n]*\{\s*tfg:\s*60,\s*max:\s*(\d+)/, "MG rosuvastatina");
+  assert.deepStrictEqual([+r[1], +r[3]], [10, 10], "MG rosuvastatina");
+  assert.match(r[2], /FDA EE\. UU\./, "MG cita FDA EE. UU.");
+  assert.match(r[2], /UE/, "MG menciona ficha europea UE");
   assert.match(cat("atorvastatina").ren, /20 mg\/día con TFG < 30 mL\/min/, "catálogo atorvastatina");
   assert.match(cat("rosuvastatina").ren, /10 mg\/día con TFG < 60 mL\/min/, "catálogo rosuvastatina");
+  assert.match(cat("rosuvastatina").ren, /FDA EE\. UU\./, "catálogo rosuvastatina FDA EE. UU.");
+  assert.match(cat("rosuvastatina").ren, /UE/, "catálogo rosuvastatina ficha UE");
   assert.match(RECETA, /⛔ RENAL \(Atorvastatina\)/, "Recetario alerta atorvastatina");
   assert.match(RECETA, /⛔ RENAL \(Rosuvastatina\)/, "Recetario alerta rosuvastatina");
 });
@@ -138,5 +144,23 @@ test("CAD: la insulina se bloquea con K < 3.5 mEq/L en MI, Urg y ENARM (filas 36
   const e = JSON.parse(leer("apps/enarm/data/mi-alto-rendimiento.json")), r3 = e.casos_seriados.flatMap((c) => c.reactivos).find((r) => r.id === "enarm_mi_c002_r3");
   assert.strictEqual(r3.opciones[r3.correcta], "Potasio sérico ≥ 3.5 mEq/L", "ENARM");
   for (const id of ["mi", "urg"]) assert.doesNotMatch(leer("apps/" + id + "/index.html"), /K\S* *(?:<|&lt;) *3\.3/, id + " sin candado de 3.3");
+});
+
+test("Paracetamol en Recetario (< 18 años vs adulto < 50 kg): 75 mg/kg/día hasta 4,000 mg en pediatría (fila 114, #3)", () => {
+  assert.match(RECETA, /const limitePara = hepato \? 2000 : \(edad !== null && edad < 18 && peso !== null && peso > 0 \? Math\.min\(4000, Math\.round\(peso \* 75\)\) : \(peso !== null && peso < 50 \? 2000 : 4000\)\);/, "Recetario limitePara pediátrico vs adulto");
+  assert.match(RECETA, /totalParacetamolDia > limitePara/, "Recetario usa limitePara en acumulado");
+});
+
+test("Amoxicilina-clavulanato en OMA pediátrica (relación 14:1): 2,000/4,000 mg en Pedi, ORL y Recetario (fila 114, #4)", () => {
+  const p = linea(PEDI, /amoxiclav_oma:\s*\{[^}]*maxDoseMg:\s*(\d+),\s*maxDayMg:\s*(\d+)/, "Pedi amoxiclav_oma");
+  assert.deepStrictEqual([+p[1], +p[2]], [2000, 4000], "Pedi amoxiclav_oma");
+  assert.match(linea(ORL, /amoxiclav_susp:\s*\{[^}]*maxTxt:\s*"([^"]*)"/, "ORL amoxiclav_susp")[1], /relación 14:1.*2,000 mg\/toma y 4,000 mg\/día/, "ORL amoxiclav_susp");
+  assert.strictEqual(topeMg(cat("amoxiclav").tope), 3000, "Recetario tope adulto amoxiclav");
+  assert.match(cat("amoxiclav").tope, /4,000 mg\/día/, "Recetario catálogo OMA amoxiclav");
+  assert.match(RECETA, /cat\.id === "amoxiclav" \? \(edad !== null && edad < 18 \? 4000 : 3000\)/, "Recetario tope amoxiclav < 18 vs adulto");
+});
+
+test("Amoxicilina y amoxiclav con TFG < 30 mL/min en Recetario: aviso amarillo de ajuste renal (fila 114, #5)", () => {
+  assert.match(RECETA, /\(cat\.id === "amoxicilina" \|\| cat\.id === "amoxiclav"\) && tfg !== null && tfg < 30[\s\S]{0,220}⚠️ RENAL/, "Recetario aviso renal amoxicilina/amoxiclav");
 });
 
