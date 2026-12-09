@@ -18,7 +18,7 @@
 1. **Rama de trabajo / piloto para cambios mayores:** antes de llevar cambios clínicos nuevos, módulos de UI mayores o alteraciones de reglas de negocio a `main`, se validan en rama piloto (`/beta/` o despliegue previo en GitHub Pages) con el médico responsable.
 2. **Promoción a `main`:** solo tras aprobar toda la batería de pruebas determinísticas, visuales y E2E, más la confirmación escrita en `docs/DECISIONES-MEDICO.md` cuando el cambio involucre contenido clínico, reglas legales o decisiones de producto.
 3. **Bloqueos activos que no entran a `main` sin puerta humana:**
-   - Despliegue en Cloudflare de captura de audio del Escriba (`core/ra-scribe-1.1.js` + puente `v36`, Fase 1-C): decisiones aprobadas en `DECISIONES-MEDICO.md` filas 89–92 y código listo en 15/15 apps clínicas + `tyoassist-v29`, bloqueado en producción hasta despliegue manual del Worker `v34–v36` en Cloudflare por el médico.
+   - Escriba 1.1 (`core/ra-scribe-1.1.js` + puente `v36`, Fase 1-C): decisiones aprobadas en `DECISIONES-MEDICO.md` filas 89–92; código en 15/15 apps clínicas y Worker `v34–v36` desplegado en Cloudflare el 9 dic 2026. El piloto externo sigue bloqueado hasta dictamen legal y aprobación clínica de los módulos que se incluirán.
    - Avisos legales en Hub (`docs/LEGAL-BORRADOR.md`, Fase 1-D): bloqueados hasta revisión de abogado.
    - Paso de contenido de `"borrador"` / `"en revisión"` a `"aprobado"`: reservado exclusivamente al Dr. Garduño.
 

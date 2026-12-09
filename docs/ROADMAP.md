@@ -15,13 +15,13 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 **Lo bueno (se conserva):** ciclo ENARM → residencia → consultorio; competir por valor clínico y no por agenda barata; frontera COFEPRIS como «apoyo documental con validación humana»; inmutabilidad de notas firmadas; ejecutar NOM-024 solo con flujo de caja.
 
 **Desfasado respecto al repo real:**
-- UCI y Derma, y las 15 apps clínicas, ya existen; Resident Study tiene **120 temas: 20 aprobados y 100 en borrador**; ENARM tiene **1,708 reactivos, aún sin aprobación clínica**. Escriba 1.1 está integrado en las 15 apps, pero el dictado permanece pendiente de despliegue del Worker v36 y de revisión legal.
+- UCI y Derma, y las 15 apps clínicas, ya existen; Resident Study tiene **120 temas: 20 aprobados y 100 en borrador**; ENARM tiene **1,708 reactivos, aún sin aprobación clínica**. Escriba 1.1 está integrado en las 15 apps y el Worker v36 ya está desplegado; el dictado queda sujeto a revisión legal antes del piloto.
 - «1,436 temas»: hoy hay **144 piezas de contenido: 117 en borrador, 10 en revisión y 17 publicadas**. El cuello de botella real es la **aprobación clínica**, no el código.
 - Hosting es GitHub Pages (no Cloudflare Pages).
 - El Recetario **ya tiene expediente local** (fases 1–4: notas SOAP, HC, consentimiento, resultados cifrados): el «Consultorio Lite» no empieza de cero.
 
 **Riesgos que el documento no cubre:**
-- **Audio a la IA:** el audio no se puede anonimizar; la voz y los nombres dichos son datos sensibles. Escriba 1.1 transcribe con Whisper de Cloudflare y mantiene la transcripción fuera del redactor; la función no debe usarse en producción hasta cerrar despliegue y revisión legal.
+- **Audio a la IA:** el audio no se puede anonimizar; la voz y los nombres dichos son datos sensibles. Escriba 1.1 transcribe con Whisper de Cloudflare y mantiene la transcripción fuera del redactor. El Worker v36 ya está desplegado, pero el uso con pacientes y el piloto siguen bloqueados hasta cerrar la revisión legal y las aprobaciones clínicas correspondientes.
 - **Marco legal POR PRECISAR con abogado:** nueva LFPDPPP (publicada en 2025; el INAI desapareció y sus funciones pasaron a otra dependencia — verificar), clasificación COFEPRIS de software médico (las calculadoras de dosis podrían considerarse dispositivo médico), receta electrónica de controlados, seguro de responsabilidad civil.
 - **Medición:** la app es offline y no mide uso; sin métricas no se puede declarar «validado».
 - **Gobernanza:** hoy varias sesiones/herramientas publican en `main` en paralelo (pasó el 7 dic); con usuarios reales hace falta un canal de prueba antes de producción.
@@ -39,11 +39,11 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - ✅ Los **20 temas TyO** están aprobados (incluida la Unidad 1). Siguiente: revisar y aprobar los módulos troncales (MI, Cx, GyO, Pedi) priorizados por rendimiento ENARM.
 - ⏳ Banco ENARM: **1,708 reactivos en borrador** (`v1.12`, 547 casos, F/M/D 506/903/299 + 1,146 perlas SRS); meta numérica de Fase 1 superada en borrador, falta aprobación clínica del médico.
 
-**C. Escriba con audio (decisión 3 / filas 89–92)** *(núcleo 1.1 completo en las **15/15 apps clínicas**: `MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23`, `ORL v1.14`, `Oftalmo v1.14`, `Radio v1.11`, `Derma v1.7`, `UCI v1.7`, `Anest v1.19`, `Psiq v1.16` con audio apagado por defecto, `Geri v1.18`, `Urg v1.15` y `TyO v74`, más puente v36 en `origin/main`; pendiente despliegue en Cloudflare)* — diseño que respeta privacidad:
+**C. Escriba con audio (decisión 3 / filas 89–92)** *(núcleo 1.1 completo en las **15/15 apps clínicas**: `MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23`, `ORL v1.14`, `Oftalmo v1.14`, `Radio v1.11`, `Derma v1.7`, `UCI v1.7`, `Anest v1.19`, `Psiq v1.16` con audio apagado por defecto, `Geri v1.18`, `Urg v1.15` y `TyO v74`; Worker v36 desplegado en Cloudflare el 9 dic 2026)* — diseño que respeta privacidad:
 - ✅ Filas 89–92 aprobadas en `DECISIONES-MEDICO.md` (4 valores por defecto de `docs/PROPUESTA-ESCRIBA-AUDIO.md` y despliegue completo de Escriba 1.1 en las 15 apps clínicas).
 - ✅ Núcleo nuevo `core/ra-scribe-1.1.js` + `.css` (la `1.0` sigue inmutable) conectado en las **15/15 apps clínicas** (`MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23`, `ORL v1.14`, `Oftalmo v1.14`, `Radio v1.11`, `Derma v1.7`, `UCI v1.7`, `Anest v1.19`, `Psiq v1.16`, `Geri v1.18`, `Urg v1.15` y `TyO v74` preservando contrato v31): **consentimiento previo** obligatorio antes de grabar, `MediaRecorder` + Wake Lock + IndexedDB temporal (`ra_v1_scribe_audio`, TTL 24 h, cero audio en `localStorage`/respaldos), `writeField` booleano y `AbortController` de 45 s en envíos/transcripción.
 - ✅ Candado estricto: `validateTranscribeResponse` exige Whisper (descarta Gemini o modelo vacío), limpieza local con `prepareForAi` y revisión clínica antes de armar `buildRequest` (cero audio hacia el LLM redactor). Audio en `Psiq v1.16` apagado por defecto (`allowPsiq: false`); `Pedi v1.23` nombra madre/padre/tutor.
-- ✅ **Puente v36 implementado (`tyoassist-v29`, `560534f` + `cbf2ae6`, `130/130`):** `task: "transcribir"` usa únicamente Whisper de Cloudflare (`handleTranscribe`, fallo cerrado sin enlace AI o con `MODEL_AUDIO` no Whisper, cero llamadas a Gemini y cero logs de audio/texto). El *dry-run* de Wrangler empaqueta el Worker (`63.44 KiB`, `20.34 KiB` gzip) y confirma el binding `AI` y `MODEL_AUDIO` Whisper. ⏳ Despliegue pendiente: Wrangler requiere `CLOUDFLARE_API_TOKEN`, que no está disponible en el entorno de esta sesión; `GEMINI_ACTIVO` permanece sin cambios.
+- ✅ **Puente v36 (`tyoassist-v29`, `560534f` + `cbf2ae6`, `130/130`) desplegado en Cloudflare:** `task: "transcribir"` usa únicamente Whisper (`handleTranscribe`, fallo cerrado sin enlace AI o con `MODEL_AUDIO` no Whisper, cero llamadas a Gemini y cero logs de audio/texto). Despliegue activo al 100 %: versión `808f48f3-314f-4262-a989-30da0f0a3367`; *dry-run* de `63.44 KiB` (`20.34 KiB` gzip), binding `AI` y modelos Whisper confirmados. Se verificaron los nombres de los Secrets requeridos sin leer sus valores; `GEMINI_ACTIVO` sigue en `no`. ⏳ Pendiente opinión legal antes del piloto.
 - En PWA solo con pantalla abierta (Wake Lock); grabación con pantalla bloqueada queda para la app nativa (Fase 3).
 
 **D. Legal mínimo:** ⏳ aviso de privacidad y términos en el Hub; texto de frontera COFEPRIS en cada app; consulta con abogado sobre nueva LFPDPPP, COFEPRIS y audio (`docs/LEGAL-BORRADOR.md`).
@@ -72,10 +72,9 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - RAG sobre contenido **aprobado** + llamada a las calculadoras ya auditadas (la IA cita; el código calcula).
 
 ## Qué hago primero (próximas versiones, una por cambio)
-1. Completar el despliegue autenticado del Worker v36 en Cloudflare.
-2. Obtener revisión jurídica escrita de `docs/LEGAL-BORRADOR.md` y publicar los avisos solo después del visto bueno legal.
-3. Continuar la aprobación clínica por bloques: troncales de Resident Study y un simulacro ENARM de 280 reactivos.
-4. Iniciar el piloto de 4 semanas con 10–20 colegas cuando estén cerradas las puertas legal, clínica y técnica.
+1. Obtener revisión jurídica escrita de `docs/LEGAL-BORRADOR.md` y publicar los avisos solo después del visto bueno legal.
+2. Continuar la aprobación clínica por bloques: troncales de Resident Study y un simulacro ENARM de 280 reactivos.
+3. Iniciar el piloto de 4 semanas con 10–20 colegas cuando estén cerradas las puertas legal, clínica y técnica.
 
 ## Verificación
 - Cada versión: autodiagnóstico 100 % oscuro/claro, `pruebas/e2e_ra.cjs` en verde, `node --test pruebas/`, 390 px, revisión de arquitecto (y auditor clínico si hay contenido).
