@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.6";
+const CACHE_NAME = "study-v1.7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,9 +9,11 @@ const CORE_ASSETS = [
   "./icon.svg",
   "../../core/ra-core-1.1.js",
   "../../core/ra-ritmo-1.0.js",
+  "../../core/ra-rag-search-1.0.js",
   "../../core/ra-ds-1.0.css",
   "../../fonts/crimson-pro.woff2",
   "../../fonts/commissioner.woff2",
+  "../../herramientas/rag/corpus-study-approved-v1.json",
   "./contenido/modulos.json",
   "./contenido/tyo/temario.json",
   "./contenido/tyo/fractura-cadera.json",

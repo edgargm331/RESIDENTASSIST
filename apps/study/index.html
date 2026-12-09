@@ -218,6 +218,14 @@
     .assist-links { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
     .assist-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700; }
     .assist-link:hover { border-color: var(--gold); }
+    .evidence-card { margin-top: 14px; }
+    .evidence-card h3 { font-size: 17px; font-weight: 800; }
+    .evidence-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .evidence-result { padding: 12px; border: 1px solid var(--line); border-radius: 15px; background: var(--tint-1); }
+    .evidence-result h4 { font-size: 14px; line-height: 1.35; font-weight: 750; }
+    .evidence-meta { margin-top: 5px; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+    .evidence-quote { margin-top: 8px; color: var(--text-2); font-size: 13.5px; line-height: 1.5; white-space: pre-line; }
+    .evidence-guides { margin: 7px 0 0; padding-left: 18px; color: var(--muted-2); font-size: 11.5px; line-height: 1.4; }
     .mod-list { display: flex; flex-direction: column; gap: 8px; }
     .mod-opt { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 15px; background: var(--tint-1); border: 1px solid var(--line-2); color: var(--text); }
     .mod-opt.on { border-color: var(--gold-line); background: var(--gold-soft); }
@@ -355,7 +363,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.6</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.7</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -380,8 +388,14 @@
       <div class="pad">
         <h2 class="page-title">Temario</h2>
         <p class="page-sub" id="temario-sub">Organizado por unidad y año de residencia.</p>
-        <div class="field" style="margin-top:14px"><input type="search" id="temario-q" placeholder="Buscar tema…" autocomplete="off" aria-label="Buscar tema" /></div>
+        <div class="field" style="margin-top:14px"><input type="search" id="temario-q" placeholder="Busca tema o evidencia aprobada…" autocomplete="off" aria-label="Buscar tema o evidencia aprobada" /></div>
         <div class="chips" id="temario-anios"></div>
+        <section class="card evidence-card" aria-labelledby="evidence-title">
+          <h3 id="evidence-title">Coincidencias en contenido aprobado</h3>
+          <p class="cfg-help">Búsqueda local en los resúmenes aprobados de 15 especialidades. Muestra citas y fuentes; no envía la consulta ni genera recomendaciones con IA.</p>
+          <div id="evidence-status" class="ref-text" role="status" aria-live="polite">Escribe al menos dos términos para buscar.</div>
+          <div id="evidence-results" class="evidence-list"></div>
+        </section>
         <div id="temario-list"></div>
       </div>
     </section>
@@ -476,13 +490,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.6</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.7</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.6 · Offline · 15 especialidades aprobadas (120/120)</div>
+    <div class="app-foot">Resident Study v1.7 · Offline · 15 especialidades aprobadas (120/120)</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -507,6 +521,7 @@
 
   <script src="../../core/ra-core-1.1.js"></script>
   <script src="../../core/ra-ritmo-1.0.js"></script>
+  <script src="../../core/ra-rag-search-1.0.js"></script>
   <script>
   /* RA_FLOW 1.0 · capa común de interacción de Study, ENARM y USMLE (sin red, sin diálogos nativos) */
   (function () {
@@ -613,7 +628,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.6", cacheName: "study-v1.6", prefix: "ra_v1_study_", tests: 64, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.7", cacheName: "study-v1.7", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 64, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -722,6 +737,7 @@
 
     /* ================= Estado ================= */
     const S = { mods: null, mod: null, temario: null, orden: [], temas: Object.create(null), errores: [], tab: "inicio", tema: null, modo: "resumen", anioFiltro: "todos", run: null };
+    const RAG_STATE = { corpus: null, promise: null, seq: 0, timer: null };
     const pk = (slug) => S.mod.id + ":" + slug;
     const ck = (slug, cid) => S.mod.id + ":" + slug + ":" + cid;
     function perfil() { const p = lsGet(KS("perfil"), null) || {}; return { modo: p.modo === "especialista" ? "especialista" : "residente", anio: /^R[1-4]$/.test(p.anio) ? p.anio : "R1" }; }
@@ -734,6 +750,61 @@
     function temasCargados() { return S.orden.filter((s) => S.temas[s]); }
 
     async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url + " · " + r.status); return r.json(); }
+    function hashHex(buffer) { return Array.prototype.map.call(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, "0")).join(""); }
+    async function cargarCorpusRag() {
+      if (RAG_STATE.corpus) return RAG_STATE.corpus;
+      if (RAG_STATE.promise) return RAG_STATE.promise;
+      RAG_STATE.promise = (async () => {
+        const api = window.RARagSearch;
+        if (!api || api.VERSION !== "1.0.0" || typeof api.validateCorpus !== "function") throw new Error("No está disponible el buscador local.");
+        if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) throw new Error("Este navegador no permite verificar el corpus; no se mostrarán resultados.");
+        const response = await fetch("../../herramientas/rag/corpus-study-approved-v1.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error("No se pudo cargar el corpus local.");
+        const corpus = await response.json();
+        if (corpus.corpusSha256 !== STUDY_CFG.ragCorpusSha256) throw new Error("La huella del corpus no coincide; no se mostrarán resultados.");
+        const payload = {};
+        Object.keys(corpus).forEach((key) => { if (key !== "corpusSha256") payload[key] = corpus[key]; });
+        const digest = await window.crypto.subtle.digest("SHA-256", new window.TextEncoder().encode(JSON.stringify(payload)));
+        if (hashHex(digest) !== STUDY_CFG.ragCorpusSha256 || !api.validateCorpus(corpus)) throw new Error("El corpus no pasó la verificación local.");
+        RAG_STATE.corpus = corpus;
+        return corpus;
+      })().catch((error) => { RAG_STATE.promise = null; throw error; });
+      return RAG_STATE.promise;
+    }
+    function scheduleEvidenceSearch(query) {
+      const seq = ++RAG_STATE.seq;
+      clearTimeout(RAG_STATE.timer);
+      const status = $("evidence-status"), results = $("evidence-results");
+      if (!query || query.trim().length < 3) {
+        status.textContent = "Escribe al menos dos términos para buscar.";
+        results.innerHTML = "";
+        return;
+      }
+      status.textContent = "Buscando localmente en contenido aprobado…";
+      RAG_STATE.timer = setTimeout(async () => {
+        try {
+          const corpus = await cargarCorpusRag();
+          if (seq !== RAG_STATE.seq) return;
+          const found = window.RARagSearch.search(corpus, query, { limit: 5 });
+          if (!found.ok && found.reason === "invalid-query") { status.textContent = "La búsqueda admite hasta 240 caracteres."; results.innerHTML = ""; return; }
+          if (found.abstained) {
+            status.textContent = found.reason === "query-too-short" ? "Escribe al menos dos términos clínicos." : "No encontré evidencia suficiente en los resúmenes aprobados.";
+            results.innerHTML = "";
+            return;
+          }
+          status.textContent = found.results.length + " coincidencia(s) · búsqueda local · sin envío a IA.";
+          results.innerHTML = found.results.map((item) => {
+            const guides = item.guides.map((guide) => "<li>" + esc(guide.name) + " (" + esc(guide.year) + ")</li>").join("");
+            const href = "./#mod=" + encodeURIComponent(item.module) + "&tema=" + encodeURIComponent(item.slug);
+            return '<article class="evidence-result"><h4>' + esc(item.title) + " · " + esc(item.section) + '</h4><div class="evidence-meta">' + esc(item.moduleName) + " · aprobado " + esc(item.approvedOn) + " · puntuación de coincidencia " + esc(item.score) + '</div><p class="evidence-quote">' + esc(item.snippet) + '</p><div class="ref-text">' + esc(item.citation) + '<br>Origen: ' + esc(item.sourcePath + "#" + item.sourcePointer) + '</div><ul class="evidence-guides">' + guides + '</ul><a class="link-gold" href="' + esc(href) + '">Abrir tema completo</a></article>';
+          }).join("");
+        } catch (error) {
+          if (seq !== RAG_STATE.seq) return;
+          status.textContent = error && error.message ? error.message : "No se pudo verificar la búsqueda local.";
+          results.innerHTML = "";
+        }
+      }, 180);
+    }
     async function cargar() {
       S.mods = await getJSON("./contenido/modulos.json");
       const vivos = S.mods.modulos.filter((m) => m.estado === "live");
@@ -888,6 +959,7 @@
         return '<div class="unit-h"><h3>' + esc(u.titulo) + "</h3><span>" + esc(u.anios || "") + "</span></div>" + items.map(topicRow).join("");
       }).join("");
       $("temario-list").innerHTML = html || '<div class="alert">Sin resultados.</div>';
+      scheduleEvidenceSearch(q);
     }
 
     /* ================= Tema ================= */
@@ -1814,7 +1886,7 @@
           const otro = await fetch("./contenido/tyo/lesion-lca.json", { cache: "no-store" }).then((r) => r.json());
           return ts.every((t) => validarTema(t).length === 0 && t.estado === "aprobado" && t.aprobado === "2026-12-08" && !/POR PRECISAR/.test(JSON.stringify(t)));
         });
-        await t("47. Cierre clinico Study (v1.6): 15 especialidades y 120/120 temas aprobados sin POR PRECISAR", async () => {
+        await t("47. Cierre clínico Study (v1.7): búsqueda local citada y 120/120 temas aprobados", async () => {
           const troncales = ["mi", "cx", "gyo", "pedi"];
           const reg = await fetch("./contenido/modulos.json", { cache: "no-store" }).then((r) => r.json());
           let total = 0;
@@ -1833,7 +1905,10 @@
               if (ts.some((x) => !x.resumen.tabla_rapida || !(x.resumen.banderas_rojas || []).length)) return false;
             }
           }
-          return total === 120;
+          if (total !== 120 || !window.RARagSearch || window.RARagSearch.VERSION !== "1.0.0") return false;
+          const corpus = await cargarCorpusRag();
+          const result = window.RARagSearch.search(corpus, "crisis asmatica pediatrica", { limit: 3 });
+          return result.ok && !result.abstained && result.results[0].slug === "crisis-asmatica-pediatrica" && !!result.results[0].citation && !!result.results[0].sourcePointer;
         });
         await t("48. Pestaña y panel Plan montados en Study", () => !!$("tab-plan") && !!document.querySelector('.nav-btn[data-tab="plan"]'));
         await t("49. generarPlanStudy crea 14 días según perfil y respeta Rol de guardia", () => {

@@ -1,6 +1,6 @@
 # Manifiesto de corpus aprobado para RAG
 
-**Estado:** contrato de ingesta local, sin generación ni consulta clínica con IA.
+**Estado:** ingesta y recuperación léxica local disponibles en Resident Study; sin embeddings ni generación de respuestas.
 
 ## Alcance
 
@@ -26,6 +26,8 @@ node --test pruebas/rag-study-corpus.test.cjs
 
 El test de artefacto compara el JSON generado con las fuentes actuales y falla si quedó obsoleto. El artefacto actual tiene **120 documentos, 1,045 fragmentos y 0 temas no aprobados**; SHA-256 del corpus: `60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a`.
 
+`core/ra-rag-search-1.0.js` ejecuta búsqueda léxica BM25 en el navegador, sin red ni persistencia. Resident Study carga el corpus del mismo origen, verifica ese SHA-256 fijado y conserva cada resultado con cita, fecha de aprobación, ruta y puntero al JSON fuente. El buscador exige al menos dos términos con evidencia, limita resultados y se abstiene ante corpus inválido o evidencia insuficiente. La caché offline incluye el buscador y el manifiesto. El campo de búsqueda envía la consulta solo al código local; no hay llamada a modelos.
+
 ## Puertas pendientes antes de RAG clínico activo
 
-Este manifiesto aún no calcula embeddings ni realiza recuperación. Tampoco llama a un modelo, añade un endpoint, cambia el Worker, conecta una base vectorial ni activa IA. La siguiente implementación debe recuperar solo estos fragmentos, devolver la cita junto con cada resultado, abstenerse cuando no haya evidencia suficiente y mantener los datos identificables fuera de la consulta. Las calculadoras clínicas siguen siendo determinísticas: el modelo puede citarlas, pero no sustituirlas ni inventar resultados.
+No se calculan embeddings ni se llama a modelos, endpoints o bases vectoriales. Antes de generación clínica hace falta validar relevancia con revisión humana, definir el contrato de abstención y citas y conectar exclusivamente calculadoras determinísticas auditadas; los datos identificables deben mantenerse fuera de cualquier consulta. Un modelo futuro puede citar calculadoras, pero no sustituirlas ni inventar resultados.
