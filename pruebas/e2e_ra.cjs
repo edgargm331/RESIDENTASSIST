@@ -214,7 +214,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.16', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/], ['radio', 'radio-assist-v1.13', /Radio Assist/], ['derma', 'derma-assist-v1.9', /Derma Assist/], ['uci', 'uci-assist-v1.9', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.16', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/], ['radio', 'radio-assist-v1.13', /Radio Assist/], ['derma', 'derma-assist-v1.9', /Derma Assist/], ['uci', 'uci-assist-v1.10', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -471,7 +471,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/, '1.1'],
     ['radio', 'radio-assist-v1.13', /Radio Assist/, '1.1'],
     ['derma', 'derma-assist-v1.9', /Derma Assist/, '1.1'],
-    ['uci', 'uci-assist-v1.9', /UCI Assist/, '1.1']
+    ['uci', 'uci-assist-v1.10', /UCI Assist/, '1.1']
   ];
   const pagesA = {};
   for (const [id, cache, tit, sv] of extraA) {
@@ -752,7 +752,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.close();
   ok('Recetario v1.29: selector clínico #px-anafilaxia-bl montado en Pacientes', recFase4Ui, JSON.stringify({ recFase4Ui }));
 
-  // Flujo E2E universal de Nota clínica: UCI v1.9 -> #modal-nota-envio -> Recetario v1.29 #importar-nota -> #modal-nota-import (+ Crear paciente nuevo) -> #modal-nota -> emitir cifrada -> Volver a UCI Assist
+  // Flujo E2E universal de Nota clínica: UCI v1.10 -> #modal-nota-envio -> Recetario v1.29 #importar-nota -> #modal-nota-import (+ Crear paciente nuevo) -> #modal-nota -> emitir cifrada -> Volver a UCI Assist
   {
     const uciExp = await page('/apps/uci/');
     await uciExp.click('[data-tab="tab-notas"]');
@@ -779,7 +779,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await uciExp.waitForTimeout(600);
     const uciVolverTxt = await uciExp.evaluate(() => (document.getElementById('btn-nota-volver') || {}).textContent || '');
     const uciNotaLeak = Object.entries(await ls(uciExp)).some(([, v]) => typeof v === 'string' && /MendezE2E|Choque séptico E2E/i.test(v));
-    ok('E2E Expediente universal: UCI v1.9 -> #modal-nota-import (alta paciente) -> Nota SOAP cifrada y Volver a UCI Assist', modalUciOpen && /UCI Assist/.test(impTxt) && notaPre.dx === 'Choque séptico E2E' && notaPre.cie === 'R57.2' && notaPre.ta === '114/74' && /norepinefrina/.test(notaPre.subj) && !!dlUciNota && /UCI Assist/.test(uciVolverTxt) && !uciNotaLeak, JSON.stringify({ impTxt: (impTxt || '').slice(0, 60), notaPre, dl: !!dlUciNota, uciVolverTxt, uciNotaLeak }));
+    ok('E2E Expediente universal: UCI v1.10 -> #modal-nota-import (alta paciente) -> Nota SOAP cifrada y Volver a UCI Assist', modalUciOpen && /UCI Assist/.test(impTxt) && notaPre.dx === 'Choque séptico E2E' && notaPre.cie === 'R57.2' && notaPre.ta === '114/74' && /norepinefrina/.test(notaPre.subj) && !!dlUciNota && /UCI Assist/.test(uciVolverTxt) && !uciNotaLeak, JSON.stringify({ impTxt: (impTxt || '').slice(0, 60), notaPre, dl: !!dlUciNota, uciVolverTxt, uciNotaLeak }));
     await uciExp.close();
   }
 
@@ -1133,7 +1133,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     }
     const cacheT3 = await hub.evaluate(async () => {
       const checks = [];
-      for (const cn of ['mi-assist-v1.22', 'cx-assist-v1.22', 'derma-assist-v1.9', 'uci-assist-v1.9']) {
+      for (const cn of ['mi-assist-v1.22', 'cx-assist-v1.22', 'derma-assist-v1.9', 'uci-assist-v1.10']) {
         try {
           const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
           checks.push(['/core/ra-hc-1.0.js', '/core/ra-hc-ui-1.0.js', '/core/ra-hc-ui-1.0.css'].every((a) => ps.includes(a)));
@@ -1219,7 +1219,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       ['oftalmo', 'oftalmo-assist-v1.16', pagesA.oftalmo],
       ['radio', 'radio-assist-v1.13', pagesA.radio],
       ['derma', 'derma-assist-v1.9', pagesA.derma],
-      ['uci', 'uci-assist-v1.9', pagesA.uci],
+      ['uci', 'uci-assist-v1.10', pagesA.uci],
       ['psiq', 'psiq-assist-v1.18', pages5.psiq],
       ['geri', 'geri-assist-v1.20', pages5.geri],
       ['anest', 'anest-assist-v1.21', pages5.anest],

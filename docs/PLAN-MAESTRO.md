@@ -8,7 +8,7 @@
 
 ## a) Estado actual (verificado en el código, 5 dic 2026, después de `16382fb`)
 
-> *Nota posterior (8 dic 2026): el detalle vivo más reciente está en `docs/TRASPASO.md` y `docs/DECISIONES-MEDICO.md` (hasta fila 104: HC NOM-004 completa en **15/15** especialidades con `MI v1.22`, `Cx v1.22`, `Derma v1.9` y `UCI v1.9`; `MG Assist v1.12` con 148 pruebas; `ENARM Assist v1.12` con 1,708 reactivos en borrador; Hub `v0.20` `212/212` E2E y `194/194` pruebas unitarias).*
+> *Nota posterior (8 dic 2026): el detalle vivo más reciente está en `docs/TRASPASO.md` y `docs/DECISIONES-MEDICO.md` (hasta fila 105: `UCI v1.10` con `0 px` móvil en las 15/15 apps, HC NOM-004 completa **15/15**, `MG v1.12` 148 pruebas, hojas de revisión completas Fase 1-B [15/15 Study + ENARM + USMLE + MIR], diseño `docs/ARQUITECTURA-FASE2-E2E.md`, Hub `v0.20` `212/212` E2E y `194/194` unitarias).*
 
 | Módulo | Versión | Pruebas | Caché | En el Hub | «POR PRECISAR» | Nota |
 |---|---|---|---|---|---|---|
