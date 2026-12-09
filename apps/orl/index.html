@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       ORL Assist v1.16 · Tema "Base44" (Núcleo Resident Assist)
+       ORL Assist v1.17 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -639,7 +639,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · ORL</span>
-        <h1>ORL Assist <span class="spec-pill">ORL · v1.16</span></h1>
+        <h1>ORL Assist <span class="spec-pill">ORL · v1.17</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1304,7 +1304,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>ORL Assist v1.16</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>ORL Assist v1.17</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1378,7 +1378,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.16</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.17</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1418,8 +1418,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (93 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (93)</button>
+        <h4>Autodiagnóstico determinístico (94 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (94)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1533,7 +1533,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → ORL ASSIST)
       ======================================================= */
-      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.16", prefix: "ra_v1_" };
+      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.17", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2005,7 +2005,7 @@
         amoxicilina: { gen: "Amoxicilina", pres: "cápsulas de 500 mg", mg: 500, uni: "cápsula", via: "oral", max: 3000, bl: true },
         amoxicilina_susp: { gen: "Amoxicilina", pres: "suspensión 250 mg/5 mL", mg: null, uni: "mL", uniPl: "mL", via: "oral", bl: true, maxTxt: "hasta 90 mg/kg/día; tope 2,000 mg por toma y 4,000 mg/día" },
         amoxiclav: { gen: "Amoxicilina con ácido clavulánico", pres: "tabletas de 875 mg/125 mg", mg: 875, uni: "tableta", via: "oral", max: 1750, bl: true },
-        amoxiclav_susp: { gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 400 mg/57 mg por 5 mL", mg: null, uni: "mL", uniPl: "mL", via: "oral", bl: true, maxTxt: "45 mg/kg/día de amoxicilina (hasta 90 mg/kg/día con factores de riesgo); tope 1,750 mg/día de amoxicilina" },
+        amoxiclav_susp: { gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 400 mg/57 mg por 5 mL", mg: null, uni: "mL", uniPl: "mL", via: "oral", bl: true, maxTxt: "45 mg/kg/día estándar (tope 1,750 mg/día); hasta 90 mg/kg/día en OMA resistente usando relación 14:1 (600/42.9 mg/5 mL), tope 2,000 mg/toma y 4,000 mg/día de amoxicilina" },
         cefuroxima: { gen: "Cefuroxima axetilo", pres: "tabletas de 500 mg", mg: 500, uni: "tableta", via: "oral", max: 1000, bl: true, ajusteTfg: 30, ajusteTxt: "cefuroxima con TFG < 30 mL/min: espaciar la dosis (10–29 mL/min c/24 h; < 10 mL/min c/48 h; ficha técnica, POR PRECISAR confirmar)." },
         cefalexina: { gen: "Cefalexina", pres: "cápsulas de 500 mg", mg: 500, uni: "cápsula", via: "oral", max: 4000, bl: true },
         clindamicina: { gen: "Clindamicina", pres: "cápsulas de 300 mg", mg: 300, uni: "cápsula", via: "oral", max: 1800 },
@@ -2114,7 +2114,7 @@
               g += "• Adulto: amoxicilina 500 mg VO c/8 h por " + dias + " días (máx. 3,000 mg/día). Dosis de adulto extrapolada de la guía pediátrica: POR PRECISAR.\n";
               d.items.push(it("amoxicilina", 1, 8, dias));
             }
-            g += "• Si no mejora en 48–72 h: amoxicilina-clavulanato (pediátrico 90 mg/kg/día de amoxicilina c/12 h; máx. 1,750 mg/día de amoxicilina en adulto) o ceftriaxona 50 mg/kg IM/IV c/24 h por 1–3 días (máximo por dosis: POR PRECISAR).\n";
+            g += "• Si no mejora en 48–72 h: amoxicilina-clavulanato (pediátrico 90 mg/kg/día de amoxicilina c/12 h con relación 14:1, tope 2,000 mg/toma y 4,000 mg/día; adulto 875/125 mg c/12 h, máx. 1,750 mg/día) o ceftriaxona 50 mg/kg IM/IV c/24 h por 1–3 días (máximo por dosis: POR PRECISAR).\n";
           }
           d.guide = g;
           d.items = d.items.concat(analg(isPed ? 3 : 5));
@@ -4302,6 +4302,11 @@
               const isClosed = !(bg && bg.classList.contains("open"));
               return isOpen && isClosed && /^\.\.\/study\/#mod=orl&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
             } finally { raStudyLink.close(); }
+          }],
+          ["v1.17 Amoxi/Clav OMA 14:1 (DOSIS-CANONICAS #4): amoxiclav_susp aclara relación 14:1 y tope 2,000 mg/toma y 4,000 mg/día", () => {
+            const oma = buildProtocolData("oma", { peso: 15, edad: 3, omaGrave: true, alergiaBL: false });
+            return /relación 14:1/.test(ORL_DRUGS.amoxiclav_susp.maxTxt) && /2,000 mg\/toma y 4,000 mg\/día/.test(ORL_DRUGS.amoxiclav_susp.maxTxt) &&
+              /2,000 mg\/toma y 4,000 mg\/día/.test(oma.guide);
           }]
         ];
         let ok = 0; const fails = [];
