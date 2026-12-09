@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.12 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.13 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -730,7 +730,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.12</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.13</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -2278,7 +2278,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.12</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.13</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -2354,7 +2354,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.12</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.13</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -2394,8 +2394,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (148 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (148)</button>
+        <h4>Autodiagnóstico determinístico (149 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (149)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -2585,7 +2585,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.12", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.13", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -3526,7 +3526,7 @@
         let ibody = ind.txt;
         if (ind.nivel === "alta" || ind.nivel === "moderada" || ind.nivel === "considerar") {
           ibody += " " + LIP_DOSIS[ind.nivel === "alta" ? "alta" : "moderada"];
-          if (Number.isFinite(tfg) && tfg < 60) ibody += " Rosuvastatina con TFG &lt; 60: máximo 10 mg/día (KDIGO 2013); con TFG &lt; 30, iniciar 5 mg (ficha técnica UE)." + (ind.nivel === "alta" ? " Con intensidad alta, sugiere atorvastatina." : "");
+          if (Number.isFinite(tfg) && tfg < 60) ibody += " Rosuvastatina con TFG &lt; 60: máximo 10 mg/día (KDIGO 2013); con TFG &lt; 30, iniciar 5 mg y máx. 10 mg/día (ficha FDA EE. UU.; contraindicada en ficha europea UE con DCr &lt; 30 mL/min)." + (ind.nivel === "alta" ? " Con intensidad alta, sugiere atorvastatina." : "");
           ibody += " Ezetimiba 10 mg c/24 h si no se alcanza la meta con la estatina a la dosis máxima tolerada. Contraindicaciones: embarazo/lactancia y hepatopatía activa. Vigilancia: perfil lipídico a las 4–12 semanas del inicio o del ajuste (ACC/AHA 2018; POR PRECISAR en la guía 2026); CK solo si hay síntomas musculares.";
         }
         if (cat === "intermedio" || cat === "limítrofe") ibody += " " + LIP_CAC;
@@ -5274,7 +5274,7 @@
         espironolactona: { gen: "Espironolactona", pres: "tabletas de 25 mg", mg: 25, pm: [25, 50], uni: "tableta", via: "oral", max: 50, minTfg: 45, pregAvoid: true, kUp: true, media: true },
         metformina: { gen: "Metformina", pres: "tabletas de 850 mg", mg: 850, uni: "tableta", via: "oral", max: 2550, minTfg: 30, tfgTope: { tfg: 45, max: 1000 } },
         atorvastatina: { gen: "Atorvastatina", pres: "tabletas de 20 mg", mg: 20, pm: [20, 40], uni: "tableta", via: "oral", max: 80, tfgTope: { tfg: 30, max: 20, txt: "KDIGO 2013: 20 mg en ERC con TFG < 30 (criterio del médico)" }, pregAvoid: true, crono: true },
-        rosuvastatina: { gen: "Rosuvastatina", pres: "tabletas de 10 mg", mg: 10, pm: [5, 10, 20], uni: "tableta", via: "oral", max: 40, tfgTope: [{ tfg: 30, max: 10, src: "ficha técnica UE" }, { tfg: 60, max: 10, txt: "KDIGO 2013: máximo 10 mg con TFG < 60" }], pregAvoid: true, crono: true },
+        rosuvastatina: { gen: "Rosuvastatina", pres: "tabletas de 10 mg", mg: 10, pm: [5, 10, 20], uni: "tableta", via: "oral", max: 40, tfgTope: [{ tfg: 30, max: 10, src: "ficha FDA EE. UU.; contraindicada en ficha europea UE con DCr < 30 mL/min" }, { tfg: 60, max: 10, txt: "KDIGO 2013: máximo 10 mg con TFG < 60" }], pregAvoid: true, crono: true },
         ezetimiba: { gen: "Ezetimiba", pres: "tabletas de 10 mg", mg: 10, uni: "tableta", via: "oral", max: 10, pregAvoid: true, crono: true },
         insulina_glargina: { gen: "Insulina glargina", pres: "solución inyectable 100 UI/mL (U-100), pluma de 3 mL = 300 UI", mg: null, uni: "pluma", via: "subcutánea", ui: true, uiTam: 300, envMed: "de 3 mL (300 UI)" },
         insulina_nph: { gen: "Insulina NPH", pres: "suspensión inyectable 100 UI/mL (U-100), frasco de 10 mL = 1,000 UI", mg: null, uni: "frasco", via: "subcutánea", ui: true, uiTam: 1000, envMed: "de 10 mL (1,000 UI)" },
@@ -5461,7 +5461,7 @@
             const mg = est === "atorvastatina" ? (kdigo ? 20 : niv === "alta" ? 40 : 20) : rosuRenal ? 5 : t60 ? 10 : (niv === "alta" ? 20 : 10);
             items.push({ key: est, cant: 1, freq: 24, dias: 30, nota: "a la misma hora todos los días", mgTab: mg });
             guide += "• Estatina de intensidad " + niv + ": " + MG_DRUGS[est].gen.toLowerCase() + " " + mg + " mg c/24 h por 30 días (" + (kdigo ? "TFG < 30: tope de KDIGO 2013" : niv === "alta" ? (est === "rosuvastatina" && t60 && !t30 ? "intensidad alta (rosuvastatina 20–40 mg); con TFG < 60 el tope renal KDIGO 2013 la limita a 10 mg" : "alta: atorvastatina 40–80 mg o rosuvastatina 20–40 mg") : "moderada: atorvastatina 10–20 mg o rosuvastatina 5–10 mg") + ").\n";
-            if (est === "rosuvastatina" && t60) guide += "• TFG < 60: rosuvastatina máximo 10 mg/día (KDIGO 2013); con TFG < 30, iniciar 5 mg (ficha técnica UE).\n";
+            if (est === "rosuvastatina" && t60) guide += "• TFG < 60: rosuvastatina máximo 10 mg/día (KDIGO 2013); con TFG < 30, iniciar 5 mg y máx. 10 mg/día (ficha FDA EE. UU.; contraindicada en ficha europea UE con DCr < 30 mL/min).\n";
           } else guide += "• Sin estatina en este protocolo: elige la intensidad o calcula la indicación en Crónicos · Lípidos.\n";
           if (c.lipEze) {
             items.push({ key: "ezetimiba", cant: 1, freq: 24, dias: 30, nota: "", mgTab: 10 });
@@ -9833,6 +9833,12 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             const epocMal = evalRespAmb({ cuadro: "epoc", epocConocido: true, spo2: 86, fr: 31 });
             const iraOk = evalRespAmb({ cuadro: "ira", spo2: 96, fr: 18 });
             return hip.urgencia && !epocOk.urgencia && epocMal.urgencia && !iraOk.urgencia && /NO prescribir antibiótico/.test(iraOk.manejo.join(" "));
+          }],
+          ["v1.13 Rosuvastatina TFG < 30 (DOSIS-CANONICAS #2): cita FDA EE. UU. y contraindicación en ficha UE manteniendo tope 10 mg/día", () => {
+            const w20 = validateReceta([{ key: "rosuvastatina", cant: 1, freq: 24, dias: 30, mgTab: 20 }], { tfg: 25 });
+            const p = buildProtocolData("lipidos", { edad: 62, peso: 72, tfg: 25, redflags: 0, lipInt: "moderada", lipEst: "rosuvastatina" });
+            return MG_DRUGS.rosuvastatina.tfgTope[0].max === 10 && /FDA EE\. UU\./.test(MG_DRUGS.rosuvastatina.tfgTope[0].src) && /UE/.test(MG_DRUGS.rosuvastatina.tfgTope[0].src) &&
+              w20.some((x) => x.startsWith("⛔") && /FDA EE\. UU\./.test(x) && /UE/.test(x)) && /FDA EE\. UU\./.test(p.guide);
           }]
         ];
         let ok = 0; const fails = [];
