@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       UCI Assist v1.7 · Tema "Base44" (Núcleo Resident Assist)
+       UCI Assist v1.8 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -615,7 +615,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · UCI</span>
-        <h1>UCI Assist <span class="spec-pill">UCI · v1.7</span></h1>
+        <h1>UCI Assist <span class="spec-pill">UCI · v1.8</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1012,6 +1012,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
     </section>
@@ -1164,7 +1165,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>UCI Assist v1.7</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>UCI Assist v1.8</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1232,7 +1233,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.7</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.8</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1272,8 +1273,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (89 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (89)</button>
+        <h4>Autodiagnóstico determinístico (92 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (92)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1358,8 +1359,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
+  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css">
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-study-link-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1367,7 +1370,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → UCI ASSIST)
       ======================================================= */
-      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.7", prefix: "ra_v1_" };
+      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.8", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2495,6 +2498,23 @@
         m.classList.add("open");
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+
+      let raStudyLink = null;
+      if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
+        try {
+          raStudyLink = window.RAStudyLink.mount({
+            host: $("ra-study-host"),
+            app: "uci",
+            appName: "UCI Assist",
+            getContext: () => {
+              const p = document.querySelector(".calc-panel.active h3, .calc-panel.active h2");
+              const parts = [p ? p.textContent : ""];
+              ["nota-dx", "nota-input", "radio-informe-input"].forEach((id) => { const el = $(id); if (el && el.value) parts.push(el.value.slice(0, 120)); });
+              return parts.join(" ");
+            }
+          });
+        } catch (_) {}
+      }
 
       // Dictado de voz local (Web Speech API es-MX)
       let recognition = null, recTimerInt = null, recSecs = 0;
@@ -3655,6 +3675,28 @@
             const m = UCI_INFUSIONES.midaz, f = UCI_INFUSIONES.fenta, fu = UCI_TOPICS.inf.fuente;
             return m.min === 0.02 && m.max === 0.15 && f.min === 0.5 && f.max === 3.0 && m.nota.indexOf("POR PRECISAR") === -1 && f.nota.indexOf("POR PRECISAR") === -1 && fu.indexOf("midazolam y fentanilo en UCI: POR PRECISAR") === -1 && fu.indexOf("5 dic 2026") !== -1 && fu.indexOf("0.02–0.1 y 0.7–10") !== -1;
           }],
+          ["v1.8 Study Link 1.0: RAStudyLink montado (#btn-ra-study-open) y selfTest 8/8", () => {
+            const st = window.RAStudyLink && window.RAStudyLink.selfTest ? window.RAStudyLink.selfTest() : [];
+            return !!(window.RAStudyLink && window.RAStudyLink.version === "1.0.0" && raStudyLink && $("btn-ra-study-open") && st.length === 8 && st.every((x) => x.pass));
+          }],
+          ["v1.8 Study Link 1.0: catálogo uci (4 temas) y sugerencia contextual «Vasopresores en choque»", () => {
+            const topics = window.RAStudyLink.getTopics("uci");
+            const m = window.RAStudyLink.matchContext("uci", "Vasopresores en choque");
+            return topics.length === 4 && !!m && m.slug === "vasopresores-inotropicos-choque" && window.RAStudyLink.buildHref("uci", m.slug) === "../study/#mod=uci&tema=vasopresores-inotropicos-choque";
+          }],
+          ["v1.8 Study Link 1.0: modal #ra-study-modal abre/cierra con enlace seguro sin escribir localStorage", () => {
+            const ls0 = JSON.stringify(localStorage);
+            try {
+              raStudyLink.open();
+              const bg = $("ra-study-modal");
+              const lnk = $("ra-study-suggested-link");
+              const href = lnk ? (lnk.getAttribute("href") || "") : "";
+              const isOpen = !!(bg && bg.classList.contains("open"));
+              raStudyLink.close();
+              const isClosed = !(bg && bg.classList.contains("open"));
+              return isOpen && isClosed && /^\.\.\/study\/#mod=uci&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
+            } finally { raStudyLink.close(); }
+          }]
         ];
         let ok = 0; const fails = [];
         tests.forEach(([name, fn]) => { try { if (fn()) ok++; else fails.push(name); } catch (e) { fails.push(name + " (" + e.message + ")"); } });
