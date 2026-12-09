@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.21
+# Resident Assist (`residentassist.app`) — v0.22 (rama `fase2-e2ee`)
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -7,7 +7,8 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ```text
 ├── CNAME              residentassist.app
 ├── .nojekyll          GitHub Pages sirve los archivos tal cual
-├── index.html         Hub: selector, buscador, perfil del médico, puente IA, respaldo global y aviso legal offline
+├── index.html         Hub: selector, buscador, perfil del médico, puente IA, respaldo global, aviso legal y Cuenta/Nube E2EE (`#modal-cloud`)
+├── citas/index.html   Consultorio Lite: página pública de reservas sin PII clínica + recordatorio .ics RFC 5545
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
@@ -26,7 +27,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── radio/ Radio Assist v1.13 (74 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · informe a Expediente · «Estudiar este tema»)
     ├── derma/ Derma Assist v1.9 (96 pruebas · HC NOM-004 · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
     ├── uci/   UCI Assist v1.10  (96 pruebas · ajuste móvil 390 px · HC NOM-004 · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema», medicina crítica)
-    ├── receta/ Recetario v1.30     (135 pruebas, Expediente Fase 1–4: Historia clínica NOM-004 + Consentimiento informado + Resultados cifrados LAB + gráficas SVG de vitales + Resumen clínico PDF, notas SOAP con adenda e inbox universal `#importar-nota` para 15 especialidades + `#modal-nota-import`, bóveda cifrada, alertas RIS + R1/anafilaxia + nitrato+PDE5 + doble anticoagulante + dosis canónicas unificadas, 65 plantillas en 11 especialidades + «Mis plantillas», CIE-10 OMS, recibe recetas de especialidades, agenda, estudios y referencia, 403 genéricos, sin IA)
+    ├── receta/ Recetario v1.31     (138 pruebas, Consultorio Lite citas en línea sin PII + citaRef, Expediente Fase 1–4: Historia clínica NOM-004 + Consentimiento informado + Resultados cifrados LAB + gráficas SVG de vitales + Resumen clínico PDF, notas SOAP con adenda e inbox universal `#importar-nota` para 15 especialidades + `#modal-nota-import`, bóveda cifrada, alertas RIS + R1/anafilaxia + nitrato+PDE5 + doble anticoagulante + dosis canónicas unificadas, 65 plantillas en 11 especialidades + «Mis plantillas», CIE-10 OMS, recibe recetas de especialidades, agenda, estudios y referencia, 403 genéricos, sin IA)
     ├── study/ Resident Study v1.6 (64 pruebas, audio offline `speechSynthesis`, enlace directo `#mod=&tema=`, motor SM-2, Plan + Ritmo, 15 especialidades con 120/120 temas aprobados)
     ├── enarm/ ENARM Assist v1.13 (74 pruebas, esquema 1.1 con dificultad en 1,708 reactivos [547 casos] y 1,146 perlas SM-2: banco base aprobado [280 reactivos + 66 perlas] + Volúmenes 1–5 en borrador, filtros por volumen/dificultad/búsqueda, Plan + Ritmo)
     ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Reservar cita · Consultorio Lite · Resident Assist</title>
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ra_v1_theme");
+        var dark = t ? t !== "light" : true;
+        document.documentElement.dataset.initTheme = dark ? "dark" : "light";
+        document.documentElement.style.backgroundColor = dark ? "#0b0b0c" : "#f6f3ee";
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    @font-face { font-family: "Crimson Pro"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/crimson-pro.woff2") format("woff2"); }
+    @font-face { font-family: "Commissioner"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/commissioner.woff2") format("woff2"); }
+    :root {
+      --bg: #f6f3ee;
+      --bg-alt: #efeae0;
+      --card: #ffffff;
+      --inset: #f3efe6;
+      --text: #1c1813;
+      --text-2: #4b4338;
+      --muted: #6f6659;
+      --line: rgba(45, 34, 15, 0.12);
+      --gold: #b7862c;
+      --gold-text: #8a6016;
+      --gold-soft: rgba(183, 134, 44, 0.14);
+      --gold-line: rgba(183, 134, 44, 0.42);
+      --ok-bg: rgba(34, 139, 94, 0.12);
+      --ok-line: rgba(34, 139, 94, 0.35);
+      --ok-ink: #176944;
+      --danger-bg: rgba(196, 62, 62, 0.11);
+      --danger-line: rgba(196, 62, 62, 0.36);
+      --danger-ink: #a32c2c;
+      --font-display: "Crimson Pro", Georgia, serif;
+      --font-sans: "Commissioner", system-ui, -apple-system, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    body.dark {
+      --bg: #0b0b0c;
+      --bg-alt: #111114;
+      --card: #141314;
+      --inset: #19181a;
+      --text: #f3f1ee;
+      --text-2: #d1cbc2;
+      --muted: #9a9389;
+      --line: rgba(255, 255, 255, 0.1);
+      --gold: #d6a540;
+      --gold-text: #e2b963;
+      --gold-soft: rgba(214, 165, 64, 0.14);
+      --gold-line: rgba(214, 165, 64, 0.4);
+      --ok-bg: rgba(46, 178, 120, 0.14);
+      --ok-line: rgba(46, 178, 120, 0.35);
+      --ok-ink: #6ee0aa;
+      --danger-bg: rgba(235, 87, 87, 0.14);
+      --danger-line: rgba(235, 87, 87, 0.35);
+      --danger-ink: #ff9c9c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); min-height: 100vh; overflow-x: hidden; }
+    .top { border-bottom: 1px solid var(--line); background: var(--bg-alt); padding: 14px 16px; }
+    .top-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+    .brand-t { font-family: var(--font-display); font-size: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
+    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); font-weight: 700; }
+    h1 { font-family: var(--font-display); font-size: clamp(24px, 4vw, 32px); margin: 4px 0 6px; line-height: 1.1; }
+    .muted { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 0; }
+    .slots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    @media (min-width: 560px) { .slots-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .slot-btn { min-height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--inset); color: var(--text); font-family: var(--mono); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .slot-btn:hover:not(:disabled) { border-color: var(--gold-line); color: var(--gold-text); }
+    .slot-btn.active { background: var(--gold); color: #14110a; border-color: transparent; }
+    .slot-btn:disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); margin-top: 12px; }
+    input[type="text"], input[type="date"], select {
+      width: 100%; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--inset); color: var(--text); font-size: 14.5px; outline: none; font-family: inherit;
+    }
+    input:focus, select:focus { border-color: var(--gold-line); }
+    .chk-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.45; color: var(--text-2); margin-top: 12px; cursor: pointer; }
+    .chk-row input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--gold); }
+    .btn { min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--inset); color: var(--text); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+    .btn-primary { background: var(--gold); color: #14110a; border-color: transparent; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .alert { padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.45; border: 1px solid var(--line); background: var(--inset); color: var(--text-2); margin-top: 10px; overflow-wrap: anywhere; }
+    .alert.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .alert.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+    .hidden { display: none !important; }
+    .mono { font-family: var(--mono); }
+  </style>
+</head>
+<body class="dark">
+  <header class="top">
+    <div class="top-in">
+      <div class="brand">
+        <img src="../icon.svg" alt="Resident Assist" />
+        <span class="brand-t">Consultorio Lite · Citas</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="btn" id="btn-citas-theme" style="min-height:36px;padding:6px 12px;font-size:12.5px">Tema</button>
+        <a href="../" class="btn" style="min-height:36px;padding:6px 12px;font-size:12.5px">Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <span class="kicker">Agenda pública · LFPDPPP</span>
+      <h1 id="doc-name">Consultorio médico</h1>
+      <p class="muted" id="doc-meta">Cargando disponibilidad...</p>
+      <div id="citas-alert"></div>
+    </section>
+
+    <section class="card" id="sec-booking-form">
+      <span class="kicker">1 · Elige fecha y horario</span>
+      <label class="field">Fecha de cita<input type="date" id="citas-date" /></label>
+      <div class="slots-grid" id="citas-slots"></div>
+
+      <div style="margin-top:16px">
+        <span class="kicker">2 · Datos mínimos de contacto</span>
+        <div class="alert" style="margin-top:8px">
+          <strong>Privacidad LFPDPPP:</strong> Por tu seguridad, <strong>no escribas diagnósticos, síntomas, medicamentos ni datos clínicos</strong> aquí. Solo se envía tu nombre/alias y contacto operativo.
+        </div>
+        <label class="field">Nombre completo o alias *<input type="text" id="citas-nombre" maxlength="80" placeholder="Ej. Ana López" /></label>
+        <label class="field">Medio de recordatorio
+          <select id="citas-canal">
+            <option value="ics">Solo archivo de calendario (.ics)</option>
+            <option value="email">Correo electrónico + recordatorio (.ics)</option>
+            <option value="whatsapp">WhatsApp (opcional) + recordatorio (.ics)</option>
+          </select>
+        </label>
+        <label class="field hidden" id="wrap-contacto">Correo o teléfono *<input type="text" id="citas-contacto" maxlength="120" placeholder="correo@ejemplo.com o 10 dígitos" /></label>
+        <label class="chk-row">
+          <input type="checkbox" id="citas-consent" />
+          <span>Autorizo el tratamiento operativo mínimo de mi nombre/alias y medio de contacto únicamente para confirmar y recordar esta cita.</span>
+        </label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-citas-submit">Solicitar cita</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="sec-booking-done">
+      <span class="kicker">Cita registrada</span>
+      <h1>Tu solicitud quedó agendada</h1>
+      <div class="alert ok" id="done-summary"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-citas-ics">Descargar recordatorio (.ics)</button>
+        <button type="button" class="btn" id="btn-citas-nueva">Agendar otra cita</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../core/ra-cloud-1.0.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      function applyTheme(dark) {
+        document.body.classList.toggle("dark", dark);
+        document.documentElement.style.backgroundColor = dark ? "#0b0b0c" : "#f6f3ee";
+        try { localStorage.setItem("ra_v1_theme", dark ? "dark" : "light"); } catch (_) {}
+      }
+      applyTheme(document.documentElement.dataset.initTheme !== "light");
+      $("btn-citas-theme").addEventListener("click", function () {
+        applyTheme(!document.body.classList.contains("dark"));
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var slug = String(params.get("doc") || "").trim().toLowerCase();
+      var apiParam = String(params.get("api") || "").trim();
+      var apiUrl = apiParam;
+      if (!apiUrl) {
+        try { apiUrl = String(localStorage.getItem("ra_v1_cloud_url") || "").trim(); } catch (_) {}
+      }
+
+      var selectedHora = "";
+      var lastBooking = null;
+      var client = null;
+      if (window.RACloud && apiUrl) {
+        try { client = window.RACloud.createClient({ baseUrl: apiUrl }); } catch (e) {
+          $("citas-alert").innerHTML = '<div class="alert danger">' + String(e.message || "URL inválida") + "</div>";
+        }
+      }
+
+      function nextWeekdayYmd() {
+        var d = new Date();
+        while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      $("citas-date").value = nextWeekdayYmd();
+
+      function showAlert(msg, kind) {
+        $("citas-alert").innerHTML = msg ? '<div class="alert ' + (kind || "") + '">' + msg.replace(/</g, "&lt;") + "</div>" : "";
+      }
+
+      function loadSlots() {
+        selectedHora = "";
+        $("citas-slots").innerHTML = "";
+        if (!slug || !client) {
+          $("doc-meta").textContent = slug
+            ? "Falta la URL del servidor de Consultorio Lite (?api=... o desde el Hub)."
+            : "Abre esta página desde el enlace público compartido por tu médico (?doc=...).";
+          $("sec-booking-form").classList.add("hidden");
+          return;
+        }
+        $("sec-booking-form").classList.remove("hidden");
+        showAlert("", "");
+        client.getPublicSlots(slug, $("citas-date").value).then(function (res) {
+          var p = res.profile || {};
+          $("doc-name").textContent = p.displayName || "Consultorio médico";
+          $("doc-meta").textContent = (p.specialty || "") + (p.locationText ? " · " + p.locationText : "") + " · Consulta de " + (p.slotMinutes || 30) + " min";
+          var host = $("citas-slots");
+          host.innerHTML = "";
+          var list = res.slots || [];
+          if (!list.length) {
+            host.innerHTML = '<p class="muted" style="grid-column:1/-1">Sin horarios de atención para esta fecha. Prueba otro día hábil.</p>';
+            return;
+          }
+          list.forEach(function (s) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "slot-btn";
+            b.textContent = s.hora;
+            b.disabled = !s.available;
+            b.addEventListener("click", function () {
+              selectedHora = s.hora;
+              var all = host.querySelectorAll(".slot-btn");
+              for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+              b.classList.add("active");
+            });
+            host.appendChild(b);
+          });
+        }, function (err) {
+          $("doc-meta").textContent = "Consultorio no disponible.";
+          showAlert(err.message || "No se pudo cargar la agenda.", "danger");
+        });
+      }
+
+      $("citas-date").addEventListener("change", loadSlots);
+      $("citas-canal").addEventListener("change", function () {
+        $("wrap-contacto").classList.toggle("hidden", $("citas-canal").value === "ics");
+      });
+
+      $("btn-citas-submit").addEventListener("click", function () {
+        if (!client || !slug) return;
+        if (!selectedHora) { showAlert("Elige un horario disponible.", "danger"); return; }
+        var nombre = $("citas-nombre").value.trim();
+        var canal = $("citas-canal").value;
+        var contacto = $("citas-contacto").value.trim();
+        var consent = $("citas-consent").checked;
+        client.createPublicBooking(slug, {
+          fecha: $("citas-date").value,
+          hora: selectedHora,
+          patientLabel: nombre,
+          contactChannel: canal,
+          contactValue: contacto,
+          consentAccepted: consent
+        }).then(function (res) {
+          lastBooking = res.booking;
+          showAlert("", "");
+          $("sec-booking-form").classList.add("hidden");
+          $("sec-booking-done").classList.remove("hidden");
+          $("done-summary").innerHTML = "<strong>Referencia:</strong> <span class=\"mono\">" + String(lastBooking.citaRef).replace(/</g, "&lt;") + "</span><br/><strong>Fecha y hora:</strong> " + String(lastBooking.fecha) + " · " + String(lastBooking.hora) + " h (" + String(lastBooking.duracion) + " min)<br/><strong>Médico:</strong> " + String($("doc-name").textContent).replace(/</g, "&lt;");
+        }, function (err) {
+          showAlert(err.message || "No se pudo agendar.", "danger");
+        });
+      });
+
+      $("btn-citas-ics").addEventListener("click", function () {
+        if (!lastBooking || !client) return;
+        var url = client.buildBookingIcsUrl(slug, lastBooking.id);
+        fetch(url).then(function (r) { return r.text(); }).then(function (txt) {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([txt], { type: "text/calendar;charset=utf-8" }));
+          a.download = (lastBooking.citaRef || "cita") + ".ics";
+          a.click();
+        }).catch(function () {
+          showAlert("No se pudo descargar el archivo .ics.", "danger");
+        });
+      });
+
+      $("btn-citas-nueva").addEventListener("click", function () {
+        $("sec-booking-done").classList.add("hidden");
+        loadSlots();
+      });
+
+      loadSlots();
+    })();
+  </script>
+</body>
+</html>

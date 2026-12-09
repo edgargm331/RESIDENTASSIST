@@ -12,7 +12,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.21 con 21 activas', info.live === '21' && /v0.21/.test(info.ver), info.live + ' ' + info.ver);
+  ok('Hub v0.22 con 21 activas', info.live === '21' && /v0.22/.test(info.ver), info.live + ' ' + info.ver);
   for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle', 'mir']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
@@ -206,11 +206,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.21', 'mg-assist-v1.13', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.22', 'mg-assist-v1.13', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v75')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v75: la caché tyo-assist-v75 contiene RACore, Escriba 1.1 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.21')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.21 contiene /core/ra-cie10-1.0.js, /core/ra-ritmo-1.0.js y /core/ra-metrics-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js') && hubCieCache.includes('/core/ra-metrics-1.0.js'), hubCieCache.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.22')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.22 contiene CIE-10, Ritmo, Metrics, RAE2EE, RACloud y RASync', ['/core/ra-cie10-1.0.js', '/core/ra-ritmo-1.0.js', '/core/ra-metrics-1.0.js', '/core/ra-e2ee-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-sync-1.0.js'].every((p) => hubCieCache.includes(p)), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
@@ -729,15 +729,15 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   ok('Recetario v1.25: Historia clínica HC-000001 con IT 10 pq-año, IMC 24.2 y PDF cifrada en ra_v1_receta_hc', !!dlHc && /HC-000001/.test(hcSt.tl) && /HC \d+\/11/.test(hcSt.sum) && /IT:\s*10/.test(hcSt.itTxt) && /IMC:\s*24\.2/.test(hcSt.imcTxt) && hcSt.lsHc.length > 40 && !/E2EHC99/i.test(hcSt.lsHc), JSON.stringify({ dl: !!dlHc, it: hcSt.itTxt, hasHc: /HC-000001/.test(hcSt.tl) }));
   ok('Recetario v1.26: Gráfica SVG vitales, Consentimiento CI-000001 cifrado y Resumen clínico PDF', !!dlCi && !!dlRes && ciSt.svgN === 1 && /CI-000001/.test(ciSt.tl) && ciSt.lsCi.length > 40 && !/E2ECI99|S51\.9/i.test(ciSt.lsCi), JSON.stringify({ dlCi: !!dlCi, dlRes: !!dlRes, svgN: ciSt.svgN, vBadge: ciSt.vBadge }));
   const recSelf = await recPage.evaluate(() => { document.querySelector('[data-tab="perfil"]').click(); document.getElementById('btn-run-selftest').click(); });
-  await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), { timeout: 45000 }).catch(() => {});
+  await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), null, { timeout: 60000 }).catch(() => {});
   const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
   const recFase4Ui = await recPage.evaluate(() => !!document.getElementById('modal-resultado') && !!document.getElementById('btn-exp-res') && !!document.querySelector('#exp-filter [data-efilt="resultado"]') && !!document.getElementById('px-anafilaxia-bl'));
-  ok('Recetario v1.30: 65 plantillas, Expediente Fase 1–4 (#modal-resultado) y 135/135 pruebas (R1/PDE5/doble anticoag./dosis canónicas)', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /135\/135 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
+  ok('Recetario v1.31: 65 plantillas, Expediente Fase 1–4 (#modal-resultado) y 138/138 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /138\/138 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
   await recPage.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready).catch(() => {});
   await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.30')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Recetario: caché receta-assist-v1.30 contiene ra-core-1.1, ra-hc-1.0, ra-cie10-1.0, catalogo.js, plantillas.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.31')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Recetario: caché receta-assist-v1.31 contiene ra-core-1.1, ra-hc-1.0, ra-cie10-1.0, ra-cloud-1.0, catalogo.js, plantillas.js y jspdf', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/core/ra-cloud-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
   try { await recPage.reload(); await recPage.waitForTimeout(600); recOff = await recPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + typeof window.RAHC + ' ' + (window.RECETA_CATALOGO && window.RECETA_CATALOGO.length) + ' ' + (window.RECETA_PLANTILLAS && window.RECETA_PLANTILLAS.length) + ' ' + Boolean(window.jspdf && window.jspdf.jsPDF)); } catch (x) { recOff = 'error: ' + x.message; }
@@ -747,10 +747,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.route('**/core/**', (q) => q.abort());
   const pRecSw = await ctxRecSw.newPage();
   await pRecSw.goto(BASE + '/apps/receta/'); await pRecSw.waitForTimeout(1200);
-  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.30'); } catch (_) { return false; } });
+  const recSwAtomic = await pRecSw.evaluate(async () => { try { return !(await caches.keys()).includes('receta-assist-v1.31'); } catch (_) { return false; } });
   ok('Recetario: sw.js falla atómicamente en install si falta /core/ra-core-1.1.js', recSwAtomic);
   await ctxRecSw.close();
-  ok('Recetario v1.30: selector clínico #px-anafilaxia-bl montado en Pacientes', recFase4Ui, JSON.stringify({ recFase4Ui }));
+  ok('Recetario v1.31: selector clínico #px-anafilaxia-bl montado en Pacientes', recFase4Ui, JSON.stringify({ recFase4Ui }));
 
   // Flujo E2E universal de Nota clínica: UCI v1.10 -> #modal-nota-envio -> Recetario v1.29 #importar-nota -> #modal-nota-import (+ Crear paciente nuevo) -> #modal-nota -> emitir cifrada -> Volver a UCI Assist
   {
@@ -867,7 +867,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('TyO v75 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', tyoS1.ver === '1.1.0' && tyoS1.open && tyoS1.hasEsc && tyoS1.hasConsent && tyoS1.noRec && tyoS1.closed, JSON.stringify(tyoS1));
   }
 
-  // Hub v0.21 RAMetrics 1.0 (Modo A sin red): opt-in apagado por defecto, vista previa obligatoria, feedback numérico y reinicio
+  // Hub v0.22 RAMetrics 1.0 (Modo A sin red): opt-in apagado por defecto, vista previa obligatoria, feedback numérico y reinicio
   {
     await hub.click('#btn-settings');
     await hub.waitForTimeout(200);
@@ -900,10 +900,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       tot: window.RAMetrics.buildSummary().semanas_totales
     }));
     await hub.click('#btn-close-settings');
-    ok('Hub v0.21 RAMetrics 1.0: opt-in apagado por defecto, vista previa JSON sin PII/red y reinicio inline', !pil0.on && pil0.copyDis && pil0.dlDis && /ra-piloto-resumen/.test(pil1.txt) && /manual-offline-sin-red/.test(pil1.txt) && !pil1.copyDis && !pil1.dlDis && !pil2.on && pil2.tot === 0, JSON.stringify({ pil0, pil2 }));
+    ok('Hub v0.22 RAMetrics 1.0: opt-in apagado por defecto, vista previa JSON sin PII/red y reinicio inline', !pil0.on && pil0.copyDis && pil0.dlDis && /ra-piloto-resumen/.test(pil1.txt) && /manual-offline-sin-red/.test(pil1.txt) && !pil1.copyDis && !pil1.dlDis && !pil2.on && pil2.tot === 0, JSON.stringify({ pil0, pil2 }));
   }
 
-  // Hub v0.21: modal legal offline (#modal-legal) — sin red, sin localStorage ni desbordamiento 390 px
+  // Hub v0.22: modal legal offline (#modal-legal) — sin red, sin localStorage ni desbordamiento 390 px
   {
     const lsLegalBefore = JSON.stringify(await ls(hub));
     let legalNetCalls = 0;
@@ -948,7 +948,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       'Aviso para pacientes'
     ].every((s) => leg1.txt.includes(s));
     ok(
-      'Hub v0.21: modal legal offline (Aviso de Privacidad, Términos y Escriba) sin red/localStorage/overflow',
+      'Hub v0.22: modal legal offline (Aviso de Privacidad, Términos y Escriba) sin red/localStorage/overflow',
       leg1.open && hasFields && !/POR PRECISAR/i.test(leg1.txt) && !leg1.docOverflow && !leg1.dlgOverflow && closedByBtn && fromCfg.cfgClosed && fromCfg.legalOpen && closedByEsc && legalNetCalls === 0 && lsLegalBefore === lsLegalAfter,
       JSON.stringify({ docOverflow: leg1.docOverflow, dlgOverflow: leg1.dlgOverflow, closedByBtn, fromCfg, closedByEsc, legalNetCalls })
     );

@@ -53,12 +53,12 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 
 **Criterio de salida:** ✅ **Fase 1 cerrada (9 dic 2026, fila 115):** troncales (`120/120` temas) y banco base ENARM (`280` reactivos + `66` perlas) aprobados, Worker `v36` desplegado en Cloudflare, aviso legal aprobado y publicado en Hub `v0.21`, y piloto humano de 4 semanas omitido por decisión del médico. Luz verde para arrancar Fase 2 tras definir infraestructura y cobro (`docs/ARQUITECTURA-FASE2-E2E.md`).
 
-### Fase 2 · Consultorio Lite + primer cobro (2027)
-- **Resident ID:** cuenta con passkey/MFA.
-- **Sincronización con cifrado de extremo a extremo:** se reutiliza el cifrado que ya existe (AES-GCM 256 + PBKDF2 600,000 en `core/ra-core-1.2.js`); el servidor guarda solo blobs cifrados. Recuperación de clave diseñada antes de construir (si el médico pierde su clave, nadie puede abrir sus expedientes).
-- **Consultorio Lite sobre el expediente del Recetario** (ya existe local): agenda, enlace público de citas y recordatorios WhatsApp. Lo único legible en el servidor: horario, nombre para la cita y teléfono (mínimo indispensable, con consentimiento).
-- **Cobro:** primero ENARM y Plan Residente; régimen fiscal con contador (persona física con actividad empresarial alcanza para empezar; persona moral se decide antes de Fase 4).
-- **Criterio de salida:** 8–15 suscriptores pagando 3 meses seguidos.
+### Fase 2 · Consultorio Lite + primer cobro (`residentassist-cloud` + rama `fase2-e2ee`, fila 116)
+- ✅ **Resident ID (`src/auth.js` + `core/ra-cloud-1.0.js`):** cuenta por correo + OTP de 6 dígitos, TOTP 2FA (RFC 6238), Passkeys WebAuthn (ES256/RS256) y sesiones JWT 15 min + refresh rotatorio `HttpOnly`.
+- ✅ **Sincronización con cifrado de extremo a extremo (`core/ra-e2ee-1.0.js` + `core/ra-sync-1.0.js` + `src/sync.js`):** `DEK`/`KEK` AES-GCM 256 + PBKDF2 600,000, código de recuperación de 24 caracteres, sobres opacos en R2, control optimista `If-Match` / `409 Conflict` con fusión sin pérdida y bitácora sin texto clínico en D1 (`audit_log`).
+- ✅ **Consultorio Lite sobre Recetario `v1.31` + [`citas/index.html`](../citas/index.html):** agenda pública sin PII clínica (candado LFPDPPP + consentimiento explícito), `.ics` RFC 5545, adaptadores Resend/WhatsApp listos tras Secret, e importación cifrada hacia `ra_v1_receta_agenda` con `citaRef` opaco.
+- ✅ **Cobro Stripe México (`src/billing.js` + Hub `v0.22` `#modal-cloud`):** catálogo MXN (`free`, `enarm` $199, `residente` $299, `consultorio` $499/mes), fallo cerrado `503` sin Secrets y webhook HMAC-SHA256 idempotente.
+- ⏳ **Criterio de salida comercial:** desplegar `residentassist-cloud` en Cloudflare (con D1, R2 y Secrets), fusionar `fase2-e2ee` → `main` y alcanzar 8–15 suscriptores pagando 3 meses seguidos.
 
 ### Fase 3 · Clínica multiusuario + app nativa
 - Roles (titular, asociado, recepción) con **claves compartidas por clínica** (compatible con el cifrado de extremo a extremo; recepción nunca recibe la clave del expediente).
@@ -72,9 +72,9 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - Firma electrónica avanzada y NOM-151.
 - RAG sobre contenido **aprobado** + llamada a las calculadoras ya auditadas (la IA cita; el código calcula).
 
-## Qué hago primero (arranque de Fase 2, una versión por cambio)
-1. Confirmar las definiciones operativas pendientes de **Fase 2** (`docs/ARQUITECTURA-FASE2-E2E.md`): proveedor de backend (`Cloudflare Workers + D1 + R2` vs. `Supabase`), pasarela de cobro (`Stripe México` vs. `Mercado Pago`) y canal de recordatorios para Consultorio Lite.
-2. Iniciar **Hito 2.1** en rama de trabajo separada (`core/ra-e2ee-1.0.js`: envoltorio `DEK/KEK`, código de recuperación de 24 caracteres y pruebas determinísticas ES5 heredando invariantes de `RACore 1.2`).
+## Qué hago primero (despliegue Fase 2 y contenido en paralelo)
+1. Desplegar `C:\Users\52445\residentassist-cloud` en Cloudflare (`wrangler d1 create`, migración `0001_init.sql`, `wrangler r2 bucket create`, `wrangler secret put` y `wrangler deploy`) y fusionar `fase2-e2ee` → `main`.
+2. Cargar `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `EMAIL_API_KEY` al activar suscripciones reales y recordatorios de correo en `citas/`.
 3. En paralelo (cuando el médico lo solicite), continuar la revisión clínica de Volúmenes 1–5 de ENARM (`1,428` reactivos), `USMLE`/`MIR` y puntos `#6`–`#14` de `docs/DOSIS-CANONICAS.md`.
 
 ## Verificación
