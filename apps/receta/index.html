@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.31 · Consultorio Lite, Expediente clínico completo, Gráficas vitales, Consentimiento NOM-004 y Recetario · Tema Base44 (Resident Assist, offline-first, sin IA) */
+    /* Recetario v1.32 · Exportación local FHIR R4 para notas NOM-004 */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -573,7 +573,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.31</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.32</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1825,6 +1825,7 @@
   <script src="../../core/ra-cie10-1.0.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
   <script src="../../core/ra-cloud-1.0.js"></script>
+  <script src="../../core/ra-fhir-r4-1.0.js"></script>
   <script src="./catalogo.js"></script>
   <script src="./plantillas.js"></script>
   <script src="./jspdf.umd.min.js"></script>
@@ -5576,6 +5577,21 @@
       }
       document.querySelectorAll("#hist-kind .pill").forEach((b) => b.addEventListener("click", () => { histKind = b.dataset.kind; renderHistorial(); }));
 
+      function downloadNotaFhir(nota) {
+        if (!vaultDek) { showToast("Inicia sesión para exportar la nota descifrada."); return; }
+        if (!window.RAFhirR4 || typeof window.RAFhirR4.buildDocument !== "function") { showToast("No está disponible el exportador FHIR R4 offline."); return; }
+        try {
+          const bundle = window.RAFhirR4.buildDocument(nota);
+          const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/fhir+json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = String(nota.folio || "nota-clinica").replace(/[^A-Za-z0-9_-]/g, "_") + ".fhir.json";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("Documento FHIR R4 descargado en este dispositivo. Contiene datos clínicos identificables; guárdalo de forma segura.");
+        } catch (e) { showToast(e.message || "No se pudo exportar el documento FHIR R4."); }
+      }
+
       function renderHistorialDocs() {
         const q = $("hist-search").value.trim().toLowerCase();
         const isH = histKind === "hc", isCi = histKind === "consent", isE = histKind === "estudios", isN = histKind === "notas";
@@ -5619,11 +5635,14 @@
               <div class="muted">${esc(r.fecha)}${r.hora ? " " + esc(r.hora) : ""} · ${esc(r.tipo)} · ${esc(r.diagnostico)}${r.cie10 ? " (" + esc(r.cie10) + ")" : ""}</div>
               <div class="btn-row">
                 <button type="button" class="btn btn-primary btn-sm js-h-pdf">PDF</button>
+                ${r.estado !== "anulada" ? '<button type="button" class="btn btn-secondary btn-sm js-h-fhir">FHIR R4 JSON</button>' : ""}
                 ${r.estado !== "anulada" ? '<button type="button" class="btn btn-secondary btn-sm js-h-ad">Adenda</button>' : ""}
                 <button type="button" class="btn btn-secondary btn-sm js-h-dup">Duplicar</button>
                 ${r.estado !== "anulada" ? '<button type="button" class="btn btn-danger btn-sm js-h-anu">Anular</button>' : ""}
               </div>`;
             el.querySelector(".js-h-pdf").onclick = () => { try { buildNotaPdfDoc(r, stateFirma, readMembrete(), stateImgs).save(r.folio + ".pdf"); } catch (e) { showToast(e.message); } };
+            const fhirBtn = el.querySelector(".js-h-fhir");
+            if (fhirBtn) fhirBtn.onclick = () => downloadNotaFhir(r);
             const adB = el.querySelector(".js-h-ad");
             if (adB) adB.onclick = () => openAdendaModal(r.folio);
             el.querySelector(".js-h-dup").onclick = () => { openNota(r, r.paciente.id); showToast(`${r.folio} copiada a nueva nota.`); };

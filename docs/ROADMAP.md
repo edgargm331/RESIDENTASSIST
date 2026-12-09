@@ -67,9 +67,10 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - ✅ **CFDI 4.0 (`src/cfdi.js` + Hub `v0.23`):** perfil fiscal SAT, vista previa exenta de IVA Art. 15-XIV LIVA (`ObjetoImp = "01"`, cero CIE-10/diagnósticos) y timbrado fail-closed `503` listo para conectar PAC autorizado (`PAC_MODE` + `PAC_API_KEY`).
 
 ### Fase 4 · Certificación NOM-024 + IA clínica completa
-- Persona moral, políticas de seguridad, continuidad, interoperabilidad (HL7/FHIR según DGIS vigente).
+- **Interoperabilidad (en implementación):** Recetario `v1.32` exporta notas emitidas como FHIR R4 `Bundle.type=document` desde el dispositivo, con `Composition` primero, recursos Patient/Practitioner/Encounter, Condition CIE-10 cuando existe código y Observations para signos parseables. Exportación JSON explícita desde el historial; no sube datos al backend. Pruebas determinísticas cubren composición/refs/vitales. Este bloque base aún requiere validación con el validador HL7 y definición de perfiles mexicanos DGIS antes de declararse interoperable o certificado.
+- Persona moral, políticas de seguridad y continuidad.
 - **POR PRECISAR con la entidad certificadora:** si el cifrado de extremo a extremo es compatible con los requisitos de auditoría NOM-024 (hacerlo en Fase 2 como consulta previa para no rediseñar).
-- Firma electrónica avanzada y NOM-151.
+- Firma electrónica avanzada y operación NOM-151: el backend tiene cadena hash SHA-256 y modo fail-closed si falta PSC, pero eso por sí solo no representa sellado de tiempo NOM-151 acreditado.
 - RAG sobre contenido **aprobado** + llamada a las calculadoras ya auditadas (la IA cita; el código calcula).
 
 ## Qué hago primero (activación de terceros, apps nativas y contenido en paralelo)
