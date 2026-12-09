@@ -12,14 +12,46 @@
     "curp", "nss", "rfc", "clinicalnote", "reason"
   ];
 
+  var OFFICIAL_CLOUD_HOST = "residentassist-cloud.edgargm331.workers.dev";
+  var SUBDOMAIN_RE = /^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.residentassist\.app$/;
+
+  function isAllowedCloudHost(host, isHttps) {
+    if (!host) return false;
+    if (host === "localhost" || host === "127.0.0.1") return true;
+    if (!isHttps) return false;
+    return host === OFFICIAL_CLOUD_HOST || host === "residentassist.app" || SUBDOMAIN_RE.test(host);
+  }
+
   function normalizeBaseUrl(raw) {
     var s = String(raw || "").trim().replace(/\/+$/, "");
     if (!s) return "";
+    if (/[\s?#\\@]/.test(s)) {
+      throw new Error("URL de servidor invalida.");
+    }
     var low = s.toLowerCase();
     var sep = ":" + "//";
-    if (low.indexOf("https" + sep) === 0) return s;
-    if (low.indexOf("http" + sep + "localhost") === 0 || low.indexOf("http" + sep + "127.0.0.1") === 0) return s;
-    throw new Error("La URL del servidor nube debe usar HTTPS (o localhost en pruebas).");
+    var isHttps = low.indexOf("https" + sep) === 0;
+    var isHttpLocal = low.indexOf("http" + sep) === 0;
+    if (!isHttps && !isHttpLocal) {
+      throw new Error("La URL del servidor nube debe usar HTTPS (o localhost en pruebas).");
+    }
+    var rest = low.slice((isHttps ? 5 : 4) + sep.length);
+    if (!rest || rest.indexOf("/") !== -1) {
+      throw new Error("URL de servidor nube invalida (no se permiten rutas ni prefijos).");
+    }
+    var parts = rest.split(":");
+    if (parts.length > 2) {
+      throw new Error("URL de servidor nube invalida.");
+    }
+    var host = parts[0];
+    var port = parts.length === 2 ? parts[1] : "";
+    if (port && !/^\d{1,5}$/.test(port)) {
+      throw new Error("Puerto de servidor nube invalido.");
+    }
+    if (!isAllowedCloudHost(host, isHttps)) {
+      throw new Error("URL de servidor no autorizada: usa el dominio oficial de Resident Assist.");
+    }
+    return s;
   }
 
   function hasForbiddenBookingData(payload) {
@@ -389,10 +421,16 @@
     var checks = [];
     checks.push({ name: "01. version 1.0.0", pass: VERSION === "1.0.0" });
     var urlOk = false;
-    var urlBad = false;
+    var urlOfficial = false;
+    var urlBadHttp = false;
+    var urlBadHost = false;
+    var urlBadPrefix = false;
     try { urlOk = normalizeBaseUrl("https:" + "//cloud.residentassist.app/") === ("https:" + "//cloud.residentassist.app"); } catch (_) {}
-    try { normalizeBaseUrl("http:" + "//inseguro.ejemplo/"); } catch (_) { urlBad = true; }
-    checks.push({ name: "02. normalizeBaseUrl exige HTTPS salvo localhost", pass: urlOk && urlBad });
+    try { urlOfficial = normalizeBaseUrl("https:" + "//" + OFFICIAL_CLOUD_HOST + "/") === ("https:" + "//" + OFFICIAL_CLOUD_HOST); } catch (_) {}
+    try { normalizeBaseUrl("http:" + "//inseguro.ejemplo/"); } catch (_) { urlBadHttp = true; }
+    try { normalizeBaseUrl("https:" + "//evil.ejemplo/"); } catch (_) { urlBadHost = true; }
+    try { normalizeBaseUrl("https:" + "//residentassist.app.evil.com/"); } catch (_) { urlBadPrefix = true; }
+    checks.push({ name: "02. normalizeBaseUrl exige allowlist oficial salvo localhost", pass: urlOk && urlOfficial && urlBadHttp && urlBadHost && urlBadPrefix });
     checks.push({ name: "03. bloqueo clinico en reservas publicas", pass: hasForbiddenBookingData({ diagnostico: "HTA" }) === "diagnostico" && hasForbiddenBookingData({ fecha: "2026-12-14" }) === null });
     return checks;
   }

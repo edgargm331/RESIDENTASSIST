@@ -90,7 +90,7 @@ async function sendStripeWebhook(event) {
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "/acceso/ offline entra a Hub v0.25 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
+      "/acceso/ offline entra a Hub v0.26 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
       cloudAccBoot === 0 && lsAccBoot.length === 0 && offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
         /ENARM Pro/.test(lockMsg) && recCount === 6,
@@ -256,6 +256,76 @@ async function sendStripeWebhook(event) {
     ok("Iniciar sesion en /acceso/?modo=login rehidrata sesion por cookie HttpOnly en / sin tokens en storage", loginRehyd.lbl.includes(email) && !loginRehyd.tokenLeaked, JSON.stringify(loginRehyd));
     await ctx2.close();
 
+    // 5B. Hub v0.26: CIE-10 lazy-loaded y barra de enfoque 1 clic (#wedge-focus-bar)
+    const ctx3 = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+    const pHub = await ctx3.newPage();
+    pHub.on("pageerror", (e) => errs.push("hubV026: " + e.message));
+    await pHub.goto(BASE + "/", { waitUntil: "networkidle" });
+    const coldLazy = await pHub.evaluate(() => ({
+      hasCieBoot: typeof window.RACIE10 !== "undefined",
+      hasWedgeBar: !!document.getElementById("wedge-focus-bar"),
+      cardsAll: document.querySelectorAll("#spec-grid [data-launch]").length
+    }));
+    await pHub.click('#wedge-focus-bar [data-wedge-pick="wedge_enarm"]');
+    const nEnarmWedge = await pHub.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
+    await pHub.click('#wedge-focus-bar [data-wedge-pick="wedge_guardia"]');
+    const nGuardiaWedge = await pHub.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
+    await pHub.click('#wedge-focus-bar [data-wedge-pick="all"]');
+    const nAllWedge = await pHub.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
+    await pHub.click("#btn-cie10");
+    await pHub.waitForSelector("#modal-cie10.open", { timeout: 5000 });
+    await pHub.waitForFunction(() => !!window.RACIE10 && document.querySelectorAll("#cie10-chapter option").length > 1, null, { timeout: 6000 });
+    await pHub.fill("#cie10-search", "DM2");
+    await pHub.waitForTimeout(200);
+    const cieLazyTxt = await pHub.textContent("#cie10-results");
+    await pHub.click("#btn-close-cie10");
+    ok(
+      "Hub v0.26 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
+      !coldLazy.hasCieBoot && coldLazy.hasWedgeBar && coldLazy.cardsAll === 21 &&
+        nEnarmWedge === 3 && nGuardiaWedge === 9 && nAllWedge === 21 && /E11\.9/.test(cieLazyTxt),
+      JSON.stringify({ coldLazy, nEnarmWedge, nGuardiaWedge, nAllWedge })
+    );
+
+    // 5C. Citas publicas (/citas/): rechaza API no autorizada sin DOM XSS y 0 localStorage al abrir en frio
+    const ctxCitas = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+    const pCitasCold = await ctxCitas.newPage();
+    pCitasCold.on("pageerror", (e) => errs.push("citasCold: " + e.message));
+    await pCitasCold.goto(BASE + "/citas/", { waitUntil: "networkidle" });
+    const citasColdLs = await pCitasCold.evaluate(() => Object.keys(localStorage).length);
+    const pCitasEvil = await ctxCitas.newPage();
+    pCitasEvil.on("pageerror", (e) => errs.push("citasEvil: " + e.message));
+    await pCitasEvil.goto(BASE + "/citas/?doc=demo&api=https://evil.example/%3Cimg%20src=x%20onerror=1%3E", { waitUntil: "networkidle" });
+    const citasEvilCheck = await pCitasEvil.evaluate(() => ({
+      alertTxt: (document.getElementById("citas-alert") || {}).textContent || "",
+      injectedDom: document.querySelectorAll("#citas-alert img, #citas-alert script, #citas-slots img").length,
+      evilSlots: document.querySelectorAll("#citas-slots [data-hora]").length
+    }));
+    await ctxCitas.close();
+    ok(
+      "/citas/ bloquea URL de backend no permitida sin inyectar HTML y mantiene 0 localStorage al abrir",
+      citasColdLs === 0 && /no permitido|inv[aá]lida/i.test(citasEvilCheck.alertTxt) && citasEvilCheck.injectedDom === 0 && citasEvilCheck.evilSlots === 0,
+      `ls=${citasColdLs}, evil=${JSON.stringify(citasEvilCheck)}`
+    );
+
+    // 5D. ENARM Assist v1.14: arranca en base aprobada (94 casos / 280 reactivos), toggle Beta desmarcado y Vol. 1-5 marcados Borrador Beta
+    const pEn = await ctx3.newPage();
+    pEn.on("pageerror", (e) => errs.push("enarmV114: " + e.message));
+    await pEn.goto(BASE + "/apps/enarm/", { waitUntil: "networkidle" });
+    await pEn.waitForSelector("#en-beta-toggle", { timeout: 6000 });
+    const enBetaDefault = await pEn.evaluate(() => !document.getElementById("en-beta-toggle").checked);
+    await pEn.click('.nav-btn[data-tab="casos"]');
+    await pEn.waitForSelector('#f-vol [data-fv="base"].on', { timeout: 4000 });
+    const enBaseTxt = await pEn.textContent("#casos-body [data-practicar]");
+    await pEn.click('#f-vol [data-fv="vol1"]');
+    await pEn.waitForSelector('#f-vol [data-fv="vol1"].on', { timeout: 4000 });
+    const enVol1Txt = await pEn.textContent("#casos-body");
+    ok(
+      "ENARM v1.14 separa base aprobada por defecto (94 casos / 280 reactivos, Beta opt-in) y marca Vol. 1-5 como Borrador Beta",
+      enBetaDefault && /94 casos\s*·\s*280 reactivos/.test(enBaseTxt) && /Borrador Beta/.test(enVol1Txt),
+      `betaDefault=${enBetaDefault}, baseBtn=${enBaseTxt}`
+    );
+    await ctx3.close();
+
     // 6. Auditoria responsiva 390x844 y 1440x900 (oscuro y claro) en /inicio/, /acceso/ y /
     let respOk = true;
     const respDetails = [];
@@ -284,7 +354,7 @@ async function sendStripeWebhook(event) {
         }
       }
     }
-    ok("/inicio/, /acceso/ y / v0.25 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
+    ok("/inicio/, /acceso/ y / v0.26 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
     ok("Cero errores de JavaScript en E2E Inicio/Acceso/Planes", errs.length === 0, errs.join(" ; "));
   } finally {
     await b.close();

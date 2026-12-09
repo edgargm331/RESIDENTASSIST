@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.13</span></h1>
+        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.14</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el ENARM">—</button>
@@ -509,9 +509,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (74 pruebas)</h4>
+              <h4>Autodiagnóstico (75 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la calificación y la curva de fatiga, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (75)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -519,7 +519,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.13</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.14</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original alineado a Guías de Práctica Clínica (CENETEC) y Normas Oficiales Mexicanas vigentes, citadas en cada caso. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -533,7 +533,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.13 · Offline · Base aprobada (280 + 66) · Vol. 1–5 en borrador</div>
+    <div class="app-foot">ENARM Assist v1.14 · Offline · Base aprobada (280 + 66) · Vol. 1–5 en Borrador Beta</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -665,7 +665,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.13", cacheName: "enarm-v1.13", prefix: "ra_v1_enarm_", tests: 74, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.14", cacheName: "enarm-v1.14", prefix: "ra_v1_enarm_", tests: 75, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -713,7 +713,13 @@
 
     /* ================= Datos ================= */
     const VOL_MOD = { voluno: "vol1", voldos: "vol2", voltres: "vol3", volcuatro: "vol4", volcinco: "vol5" };
-    const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fV: "todos", fQ: "", cLim: 60, fT: "todas", fD: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
+    const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fV: "base", fQ: "", cLim: 60, fT: "todas", fD: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
+    function esBorradorBeta(D, c) { return !!(D && D.volDe && c && D.volDe[c.id] && D.volDe[c.id] !== "base"); }
+    function incluirBeta() { return !!lsGet(KE("incluir_beta"), false); }
+    function casosActivosHoy(D) {
+      if (!D || !Array.isArray(D.casos)) return [];
+      return incluirBeta() ? D.casos : D.casos.filter((c) => !esBorradorBeta(D, c));
+    }
     function indexar(bancos, perlasInput) {
       const pArr0 = Array.isArray(perlasInput) ? perlasInput : (perlasInput ? [perlasInput] : []);
       const D = { bancos: bancos, perlasBancos: pArr0, casos: [], caso: {}, rx: {}, volDe: {}, perlas: [], mazos: [], errores: [] };
@@ -1162,7 +1168,8 @@
       const pBaseOk = (D.perlasBancos || []).some((pf) => (pf.perlas || []).length === 66 && pf.estado === "aprobado");
       const baseAprobada = bBase.length === 5 && bBase.every((b) => b.estado === "aprobado") && pBaseOk;
       const rxBase = bBase.reduce((a, b) => a + b.casos_seriados.reduce((s, c) => s + c.reactivos.length, 0), 0);
-      h += baseAprobada ? '<div class="alert ok" style="margin-top:14px"><b>Banco base aprobado clínicamente por el autor:</b> ' + rxBase + " reactivos y 66 perlas. <b>Volúmenes 1–5 en borrador</b> (" + (Object.keys(D.rx).length - rxBase) + " reactivos y " + (D.perlas.length - 66) + " perlas pendientes de aprobación).</div>" : '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " reactivos y " + D.perlas.length + " perlas pendientes de aprobación del autor.</div>";
+      const rxBeta = Object.keys(D.rx).length - rxBase;
+      h += baseAprobada ? '<div class="alert ok" style="margin-top:14px"><b>Banco base aprobado clínicamente:</b> ' + rxBase + " reactivos y 66 perlas listas para estudiar. <br/><label style=\"display:flex;align-items:flex-start;gap:8px;margin-top:8px;cursor:pointer\"><input type=\"checkbox\" id=\"en-beta-toggle\"" + (incluirBeta() ? " checked" : "") + " style=\"width:18px;height:18px;margin-top:2px;accent-color:var(--gold)\" /><span>Incluir <b>Volúmenes 1–5 (Borrador Beta)</b> en bloques rápidos (" + rxBeta + " reactivos pendientes de aprobación)</span></label></div>" : '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " reactivos y " + D.perlas.length + " perlas pendientes de aprobación del autor.</div>";
       $("hoy-body").innerHTML = h;
     }
 
@@ -1176,7 +1183,8 @@
     }
     function itemsDeCasos(casos) { return casos.reduce((a, c) => a.concat(c.reactivos.map((r) => ({ c: c.id, rid: r.id }))), []); }
     function vinetaHtml(c, extra) {
-      return '<div class="vineta"><div class="tags"><span class="tag tag-gold">' + esc(BCORTO[bucketDe(c)]) + '</span><span class="tag">' + esc(c.subtema) + "</span>" + (c.idioma === "en" ? '<span class="tag">EN</span>' : "") + (extra || "") + "</div>" + esc(c.vineta) + "</div>";
+      const betaTag = esBorradorBeta(S.D, c) ? '<span class="tag" style="background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-line)">Borrador Beta</span>' : "";
+      return '<div class="vineta"><div class="tags"><span class="tag tag-gold">' + esc(BCORTO[bucketDe(c)]) + '</span><span class="tag">' + esc(c.subtema) + "</span>" + (c.idioma === "en" ? '<span class="tag">EN</span>' : "") + betaTag + (extra || "") + "</div>" + esc(c.vineta) + "</div>";
     }
     function drawEstudio() {
       const R = S.run, box = $("run-body");
@@ -1262,7 +1270,7 @@
     function estudiarAhora() {
       const D = S.D; if (!D) return;
       if (vencidas(D, hoy())) { S.mazo = "todos"; startTarjetas(); return; }
-      startEstudio(itemsDeCasos(barajar(D.casos)).slice(0, 10), "Bloque rápido", "hoy");
+      startEstudio(itemsDeCasos(barajar(casosActivosHoy(D))).slice(0, 10), incluirBeta() ? "Bloque rápido (inc. Beta)" : "Bloque rápido (Base aprobada)", "hoy");
     }
 
     /* ================= Simulacro (modo examen) ================= */
@@ -1416,7 +1424,7 @@
 
     /* ================= Pestaña Casos ================= */
     const ETQ = [["gpc", "Solo GPC/NOM"], ["ingles", "Solo Inglés Médico"], ["alto", "Alto rendimiento"], ["errores", "Solo mis errores"], ["noResueltos", "No resueltos"]];
-    const VOL_CHIPS = [["todos", "Todos"], ["base", "Base (94)"], ["vol1", "Vol. 1"], ["vol2", "Vol. 2"], ["vol3", "Vol. 3"], ["vol4", "Vol. 4"], ["vol5", "Vol. 5"]];
+    const VOL_CHIPS = [["base", "Aprobado (94)"], ["todos", "Todos (inc. Beta)"], ["vol1", "Vol. 1 (Beta)"], ["vol2", "Vol. 2 (Beta)"], ["vol3", "Vol. 3 (Beta)"], ["vol4", "Vol. 4 (Beta)"], ["vol5", "Vol. 5 (Beta)"]];
     function renderCasos() {
       const D = S.D; if (!D) return;
       const R = resp();
@@ -1433,7 +1441,7 @@
       h += '<div style="margin-top:12px">' + mostrados.map((c) => {
         const hechos = c.reactivos.filter((r) => R[r.id]).length, malos = c.reactivos.filter((r) => R[r.id] && R[r.id].uok === false).length;
         const dot = !hechos ? "" : malos ? (malos === hechos ? " mal" : " parcial") : hechos === c.reactivos.length ? " ok" : " parcial";
-        return '<button type="button" class="topic" data-caso="' + esc(c.id) + '"><span class="dot' + dot + '"></span><span class="topic-main"><span class="topic-title">' + esc(c.subtema) + '</span><span class="topic-sub">' + esc(BCORTO[bucketDe(c)]) + " · " + plural(c.reactivos.length, "pregunta", "preguntas") + (hechos ? " · " + hechos + " resueltas" : "") + (esGpcNom(c) ? " · GPC/NOM" : "") + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
+        return '<button type="button" class="topic" data-caso="' + esc(c.id) + '"><span class="dot' + dot + '"></span><span class="topic-main"><span class="topic-title">' + esc(c.subtema) + '</span><span class="topic-sub">' + esc(BCORTO[bucketDe(c)]) + " · " + plural(c.reactivos.length, "pregunta", "preguntas") + (hechos ? " · " + hechos + " resueltas" : "") + (esGpcNom(c) ? " · GPC/NOM" : "") + (esBorradorBeta(D, c) ? " · Borrador Beta" : "") + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
       }).join("") + "</div>";
       if (casos.length > mostrados.length) h += '<button type="button" class="btn btn-secondary btn-block" data-mas-casos="1" style="margin-top:10px">Mostrar más casos (' + (casos.length - mostrados.length) + " restantes)</button>";
       $("casos-body").innerHTML = h;
@@ -1589,6 +1597,7 @@
     function bind() {
       document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => go(b.dataset.tab)));
       $("btn-theme").addEventListener("click", toggleTheme);
+      $("hoy-body").addEventListener("change", (e) => { if (e.target && e.target.id === "en-beta-toggle") { lsSet(KE("incluir_beta"), !!e.target.checked); renderHoy(); } });
       $("btn-cuenta").addEventListener("click", () => { S.dseg = "ajustes"; go("diag"); });
       $("sheet-x").addEventListener("click", closeSheet);
       $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
@@ -1605,7 +1614,7 @@
         if ((el = t("[data-reanudar]"))) { reanudar(); return; }
         if ((el = t("[data-accion]"))) {
           const a = el.dataset.accion, D = S.D;
-          if (a === "bloque") startEstudio(itemsDeCasos(barajar(D.casos)).slice(0, 10), "Bloque rápido", "hoy");
+          if (a === "bloque") startEstudio(itemsDeCasos(barajar(casosActivosHoy(D))).slice(0, 10), incluirBeta() ? "Bloque rápido (inc. Beta)" : "Bloque rápido (Base aprobada)", "hoy");
           else if (a === "srs") { S.mazo = "todos"; go("perlas"); }
           else if (a === "debil") {
             const d = puntoDebil(agregar(D, resp())); if (!d) return;
@@ -1933,7 +1942,16 @@
           const dm = indexar([bMi], [perlasP, pExtra]);
           return v1.length === 91 && busq.length >= 2 && dm.perlas.length === 31 && dm.mazos.length === 2;
         });
-        await t("74. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("74. Separación v1.14: filtro inicial base aprobada (94 casos / 280 reactivos) y Vol. 1–5 marcados Beta", () => {
+          if (!S.D) return false;
+          store.removeItem(KE("incluir_beta"));
+          const activosBase = casosActivosHoy(S.D);
+          const rxBaseN = activosBase.reduce((a, c) => a + c.reactivos.length, 0);
+          const v1Case = S.D.casos.find((c) => S.D.volDe[c.id] === "vol1");
+          const baseCase = S.D.casos.find((c) => S.D.volDe[c.id] === "base");
+          return S.fV === "base" && activosBase.length === 94 && rxBaseN === 280 && !!v1Case && esBorradorBeta(S.D, v1Case) && !!baseCase && !esBorradorBeta(S.D, baseCase);
+        });
+        await t("75. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Reservar cita · Consultorio Lite · Resident Assist</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" />
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
   <script>
@@ -135,7 +136,7 @@
           <select id="citas-canal">
             <option value="ics">Solo archivo de calendario (.ics)</option>
             <option value="email">Correo electrónico + recordatorio (.ics)</option>
-            <option value="whatsapp">WhatsApp (opcional) + recordatorio (.ics)</option>
+            <option value="whatsapp">WhatsApp (próximamente) + recordatorio (.ics)</option>
           </select>
         </label>
         <label class="field hidden" id="wrap-contacto">Correo o teléfono *<input type="text" id="citas-contacto" maxlength="120" placeholder="correo@ejemplo.com o 10 dígitos" /></label>
@@ -165,32 +166,46 @@
     (function () {
       "use strict";
       var $ = function (id) { return document.getElementById(id); };
-      function applyTheme(dark) {
+      function applyTheme(dark, persist) {
         document.body.classList.toggle("dark", dark);
         document.documentElement.style.backgroundColor = dark ? "#0b0b0c" : "#f6f3ee";
-        try { localStorage.setItem("ra_v1_theme", dark ? "dark" : "light"); } catch (_) {}
+        if (persist) {
+          try { localStorage.setItem("ra_v1_theme", dark ? "dark" : "light"); } catch (_) {}
+        }
       }
-      applyTheme(document.documentElement.dataset.initTheme !== "light");
+      applyTheme(document.documentElement.dataset.initTheme !== "light", false);
       $("btn-citas-theme").addEventListener("click", function () {
-        applyTheme(!document.body.classList.contains("dark"));
+        applyTheme(!document.body.classList.contains("dark"), true);
       });
 
       var DEFAULT_CLOUD_API = "https://residentassist-cloud.edgargm331.workers.dev";
       var params = new URLSearchParams(window.location.search);
       var slug = String(params.get("doc") || "").trim().toLowerCase();
-      var apiParam = String(params.get("api") || "").trim();
+      var isLocalHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      var apiParam = isLocalHost ? String(params.get("api") || "").trim() : "";
       var apiUrl = apiParam;
       if (!apiUrl) {
         try { apiUrl = String(localStorage.getItem("ra_v1_cloud_url") || "").trim(); } catch (_) {}
       }
       if (!apiUrl && slug) apiUrl = DEFAULT_CLOUD_API;
 
+      function showAlert(msg, kind) {
+        var box = $("citas-alert");
+        if (!box) return;
+        box.textContent = "";
+        if (!msg) return;
+        var el = document.createElement("div");
+        el.className = "alert" + (kind === "ok" || kind === "danger" ? " " + kind : "");
+        el.textContent = String(msg);
+        box.appendChild(el);
+      }
+
       var selectedHora = "";
       var lastBooking = null;
       var client = null;
       if (window.RACloud && apiUrl) {
         try { client = window.RACloud.createClient({ baseUrl: apiUrl }); } catch (e) {
-          $("citas-alert").innerHTML = '<div class="alert danger">' + String(e.message || "URL inválida") + "</div>";
+          showAlert((e && e.message) || "URL inválida", "danger");
         }
       }
 
@@ -201,16 +216,12 @@
       }
       $("citas-date").value = nextWeekdayYmd();
 
-      function showAlert(msg, kind) {
-        $("citas-alert").innerHTML = msg ? '<div class="alert ' + (kind || "") + '">' + msg.replace(/</g, "&lt;") + "</div>" : "";
-      }
-
       function loadSlots() {
         selectedHora = "";
-        $("citas-slots").innerHTML = "";
+        $("citas-slots").textContent = "";
         if (!slug || !client) {
           $("doc-meta").textContent = slug
-            ? "Falta la URL del servidor de Consultorio Lite (?api=... o desde el Hub)."
+            ? "Usa el enlace público oficial compartido por tu médico (?doc=...)."
             : "Abre esta página desde el enlace público compartido por tu médico (?doc=...).";
           $("sec-booking-form").classList.add("hidden");
           return;
@@ -222,10 +233,14 @@
           $("doc-name").textContent = p.displayName || "Consultorio médico";
           $("doc-meta").textContent = (p.specialty || "") + (p.locationText ? " · " + p.locationText : "") + " · Consulta de " + (p.slotMinutes || 30) + " min";
           var host = $("citas-slots");
-          host.innerHTML = "";
+          host.textContent = "";
           var list = res.slots || [];
           if (!list.length) {
-            host.innerHTML = '<p class="muted" style="grid-column:1/-1">Sin horarios de atención para esta fecha. Prueba otro día hábil.</p>';
+            var emptyP = document.createElement("p");
+            emptyP.className = "muted";
+            emptyP.style.gridColumn = "1 / -1";
+            emptyP.textContent = "Sin horarios de atención para esta fecha. Prueba otro día hábil.";
+            host.appendChild(emptyP);
             return;
           }
           list.forEach(function (s) {
@@ -272,7 +287,22 @@
           showAlert("", "");
           $("sec-booking-form").classList.add("hidden");
           $("sec-booking-done").classList.remove("hidden");
-          $("done-summary").innerHTML = "<strong>Referencia:</strong> <span class=\"mono\">" + String(lastBooking.citaRef).replace(/</g, "&lt;") + "</span><br/><strong>Fecha y hora:</strong> " + String(lastBooking.fecha) + " · " + String(lastBooking.hora) + " h (" + String(lastBooking.duracion) + " min)<br/><strong>Médico:</strong> " + String($("doc-name").textContent).replace(/</g, "&lt;");
+          var sumEl = $("done-summary");
+          sumEl.textContent = "";
+          var addSummaryRow = function (lbl, val, isMono) {
+            var st = document.createElement("strong");
+            st.textContent = lbl + " ";
+            var sp = document.createElement("span");
+            if (isMono) sp.className = "mono";
+            sp.textContent = String(val == null ? "" : val);
+            sumEl.appendChild(st);
+            sumEl.appendChild(sp);
+          };
+          addSummaryRow("Referencia:", lastBooking.citaRef, true);
+          sumEl.appendChild(document.createElement("br"));
+          addSummaryRow("Fecha y hora:", String(lastBooking.fecha) + " · " + String(lastBooking.hora) + " h (" + String(lastBooking.duracion) + " min)", false);
+          sumEl.appendChild(document.createElement("br"));
+          addSummaryRow("Médico:", $("doc-name").textContent, false);
         }, function (err) {
           showAlert(err.message || "No se pudo agendar.", "danger");
         });

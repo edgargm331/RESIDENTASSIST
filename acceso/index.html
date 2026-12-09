@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Iniciar sesión o crear cuenta Resident ID — Acceso clínico E2EE y selección de plan para Resident Assist." />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
   <link rel="icon" type="image/svg+xml" href="../icon.svg" />
   <title>Resident Assist — Iniciar sesión y Crear cuenta</title>
@@ -295,7 +295,7 @@
 
       <div id="auth-status" class="alert" role="status" aria-live="polite"></div>
 
-      <details class="srv-box" id="auth-srv-details">
+      <details class="srv-box hidden" id="auth-srv-details">
         <summary>Servidor Resident ID · Avanzado</summary>
         <label class="field">URL HTTPS del servidor nube<input type="text" id="auth-srv-url" placeholder="https://residentassist-cloud.edgargm331.workers.dev" /></label>
         <div class="btn-row">
@@ -324,7 +324,12 @@
       var P = window.RAPlans;
       var qPlan = params.get("plan");
       var qModo = (params.get("modo") || "").toLowerCase();
-      var qApi = (params.get("api") || "").trim();
+      var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      var qApi = isLocal ? (params.get("api") || "").trim() : "";
+
+      if ($("auth-srv-details") && (isLocal || params.get("debug") === "1")) {
+        $("auth-srv-details").classList.remove("hidden");
+      }
 
       var selectedPlan = P ? P.resolveEffectivePlan(qPlan || "free") : "free";
       var currentMode = (qModo === "registro" || (qPlan && qModo !== "login")) ? "register" : "login";
@@ -333,11 +338,16 @@
         try { return String(localStorage.getItem("ra_v1_cloud_url") || "").trim(); } catch (_) { return ""; }
       }
       var activeSrvUrl = qApi || readSavedCloudUrl() || OFFICIAL_CLOUD;
+      var client = null;
+      if (window.RACloud && typeof window.RACloud.createClient === "function") {
+        try {
+          client = window.RACloud.createClient({ baseUrl: activeSrvUrl });
+        } catch (_) {
+          activeSrvUrl = OFFICIAL_CLOUD;
+          client = window.RACloud.createClient({ baseUrl: OFFICIAL_CLOUD });
+        }
+      }
       if ($("auth-srv-url")) $("auth-srv-url").value = activeSrvUrl;
-
-      var client = (window.RACloud && typeof window.RACloud.createClient === "function")
-        ? window.RACloud.createClient({ baseUrl: activeSrvUrl })
-        : null;
 
       function getCurrentBaseUrl() {
         var raw = ($("auth-srv-url") && $("auth-srv-url").value.trim()) || activeSrvUrl || OFFICIAL_CLOUD;
@@ -355,6 +365,16 @@
         el.textContent = msg || "";
       }
 
+      function safeLsSet(k, v) {
+        try {
+          localStorage.setItem(k, v);
+          return true;
+        } catch (_) {
+          setStatus("Almacenamiento del navegador lleno: no se pudo guardar " + k + ".", "danger");
+          return false;
+        }
+      }
+
       function applyTheme(dark, persist) {
         document.body.classList.toggle("dark", dark);
         document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
@@ -363,9 +383,7 @@
         if ($("btn-theme")) {
           $("btn-theme").innerHTML = '<svg class="ic"><use href="#i-' + (dark ? "sun" : "moon") + '"/></svg>';
         }
-        if (persist) {
-          try { localStorage.setItem("ra_v1_theme", dark ? "dark" : "light"); } catch (_) {}
-        }
+        if (persist) safeLsSet("ra_v1_theme", dark ? "dark" : "light");
       }
       if ($("btn-theme")) {
         $("btn-theme").addEventListener("click", function () {
@@ -429,15 +447,17 @@
           return;
         }
         var url = getCurrentBaseUrl();
-        try { localStorage.setItem("ra_v1_cloud_url", url); } catch (_) {}
+        safeLsSet("ra_v1_cloud_url", url);
         if (currentMode === "register") {
           var nom = ($("reg-med-nombre") && $("reg-med-nombre").value.trim()) || "";
           var tit = ($("reg-med-titulo") && $("reg-med-titulo").value.trim()) || "";
           if (nom) {
-            try { localStorage.setItem("ra_v1_med_nombre", nom); localStorage.setItem("tyo_medico", nom); } catch (_) {}
+            safeLsSet("ra_v1_med_nombre", nom);
+            safeLsSet("tyo_medico", nom);
           }
           if (tit) {
-            try { localStorage.setItem("ra_v1_med_titulo_prof", tit); localStorage.setItem("tyo_titulo_prof", tit); } catch (_) {}
+            safeLsSet("ra_v1_med_titulo_prof", tit);
+            safeLsSet("tyo_titulo_prof", tit);
           }
         }
         try {

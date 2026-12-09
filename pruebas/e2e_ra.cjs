@@ -12,7 +12,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.25 con 21 activas', info.live === '21' && /v0\.25/.test(info.ver), info.live + ' ' + info.ver);
+  ok('Hub v0.26 con 21 activas', info.live === '21' && /v0\.26/.test(info.ver), info.live + ' ' + info.ver);
   for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle', 'mir']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
@@ -22,6 +22,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   ok('Puente v33 responde con geriatría', /geriatria/.test(await hub.locator('#g-proxy-status').textContent()));
   await hub.click('#btn-close-settings');
   await hub.click('#btn-cie10'); await hub.waitForSelector('#modal-cie10.open', { timeout: 4000 });
+  await hub.waitForFunction(() => !!window.RACIE10 && document.querySelectorAll('#cie10-chapter option').length > 1, null, { timeout: 4000 });
   await hub.fill('#cie10-search', 'DM2'); await hub.waitForTimeout(200);
   const cieHubTxt = await hub.textContent('#cie10-results');
   await hub.selectOption('#cie10-chapter', 'IV'); await hub.waitForTimeout(150);
@@ -39,7 +40,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await hub.fill('#dgis-cnis-q', '010.000.0104.00'); await hub.waitForTimeout(100);
   const dgisCnisTxt = await hub.textContent('#dgis-cnis-results');
   await hub.click('#btn-close-dgis');
-  ok('Hub v0.25: Catálogos DGIS offline (CIE-9-MC 47.01, CLUES GTSSA001234 y CNIS 010.000.0104.00)', /Apendicectomia/i.test(dgisCie9Txt) && /Guanajuato/.test(dgisCluesTxt) && /Paracetamol/i.test(dgisCnisTxt));
+  ok('Hub v0.26: Catálogos DGIS offline (CIE-9-MC 47.01, CLUES GTSSA001234 y CNIS 010.000.0104.00)', /Apendicectomia/i.test(dgisCie9Txt) && /Guanajuato/.test(dgisCluesTxt) && /Paracetamol/i.test(dgisCnisTxt));
 
   // Rol desde MG
   const mg = await page('/apps/mg/');
@@ -217,11 +218,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.25', 'mg-assist-v1.13', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.26', 'mg-assist-v1.13', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v75')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v75: la caché tyo-assist-v75 contiene RACore, Escriba 1.1 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.25')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.25 contiene RAPlans, CIE-10, Ritmo, Metrics, RAE2EE, RACloud, RASync, RAClinic, RADGIS, RAFhirR4, RANom151, RARagSearch y RARagCalc', ['/core/ra-plans-1.0.js', '/core/ra-cie10-1.0.js', '/core/ra-ritmo-1.0.js', '/core/ra-metrics-1.0.js', '/core/ra-e2ee-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-sync-1.0.js', '/core/ra-clinic-1.0.js', '/core/ra-dgis-1.0.js', '/core/ra-fhir-r4-1.0.js', '/core/ra-nom151-1.0.js', '/core/ra-rag-search-1.0.js', '/core/ra-rag-calc-1.0.js'].every((p) => hubCieCache.includes(p)), hubCieCache.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.26')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.26 contiene RAPlans, CIE-10, Ritmo, Metrics, RAE2EE, RACloud, RASync, RAClinic, RADGIS, RAFhirR4, RANom151, RARagSearch y RARagCalc', ['/core/ra-plans-1.0.js', '/core/ra-cie10-1.0.js', '/core/ra-ritmo-1.0.js', '/core/ra-metrics-1.0.js', '/core/ra-e2ee-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-sync-1.0.js', '/core/ra-clinic-1.0.js', '/core/ra-dgis-1.0.js', '/core/ra-fhir-r4-1.0.js', '/core/ra-nom151-1.0.js', '/core/ra-rag-search-1.0.js', '/core/ra-rag-calc-1.0.js'].every((p) => hubCieCache.includes(p)), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
@@ -345,7 +346,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enDifCount = await enPage.evaluate(() => document.querySelectorAll('#f-dif [data-fd]').length);
     const enVolCount = await enPage.evaluate(() => document.querySelectorAll('#f-vol [data-fv]').length);
     const enHasQ = await enPage.evaluate(() => !!document.getElementById('f-q'));
-    ok('ENARM v1.12: autodiagnóstico 74/74 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '75/75' && enDifCount === 4 && enVolCount === 7 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
+    ok('ENARM v1.14: autodiagnóstico 75/75 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '76/76' && enDifCount === 4 && enVolCount === 7 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
     const enFoco = await enPage.evaluate(async () => {
       document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
       document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
@@ -364,8 +365,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.13')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM v1.13: caché enarm-v1.13 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds y 12 JSON (base + Vol. 1–5)', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json', '/apps/enarm/data/vol1-enarm.json', '/apps/enarm/data/vol2-enarm.json', '/apps/enarm/data/vol3-enarm.json', '/apps/enarm/data/vol4-enarm.json', '/apps/enarm/data/vol5-enarm.json', '/apps/enarm/data/srs-perlas-vol1-5.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.14')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('ENARM v1.14: caché enarm-v1.14 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds y 12 JSON (base + Vol. 1–5)', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json', '/apps/enarm/data/vol1-enarm.json', '/apps/enarm/data/vol2-enarm.json', '/apps/enarm/data/vol3-enarm.json', '/apps/enarm/data/vol4-enarm.json', '/apps/enarm/data/vol5-enarm.json', '/apps/enarm/data/srs-perlas-vol1-5.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }

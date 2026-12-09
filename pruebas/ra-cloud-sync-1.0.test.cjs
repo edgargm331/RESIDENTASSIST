@@ -287,3 +287,34 @@ test("4. integración Fase 3: Clínica E2EE (titular/asociado/recepción), ARCO 
   assert.equal(anchorsList.pscEnabled, false);
   await assert.rejects(() => tit.cli.stampNom151({ docId: "nota-f4-1", docHash: "b".repeat(64) }), (e) => e.status === 503);
 });
+
+test("5. normalizeBaseUrl restringe a lista blanca oficial salvo localhost", () => {
+  const { RACloud } = loadAll();
+  assert.equal(
+    RACloud.normalizeBaseUrl("https://residentassist-cloud.edgargm331.workers.dev/"),
+    "https://residentassist-cloud.edgargm331.workers.dev"
+  );
+  assert.equal(
+    RACloud.normalizeBaseUrl("https://cloud.residentassist.app"),
+    "https://cloud.residentassist.app"
+  );
+  assert.equal(
+    RACloud.normalizeBaseUrl("http://localhost:8789/"),
+    "http://localhost:8789"
+  );
+  assert.equal(
+    RACloud.normalizeBaseUrl("http://127.0.0.1:8789"),
+    "http://127.0.0.1:8789"
+  );
+
+  for (const bad of [
+    "https://evil.example",
+    "https://residentassist.app.evil.com",
+    "https://user@residentassist.app",
+    "https://residentassist-cloud.edgargm331.workers.dev/otra-ruta",
+    "http://cloud.residentassist.app",
+    "javascript:alert(1)"
+  ]) {
+    assert.throws(() => RACloud.normalizeBaseUrl(bad), /no autorizada|HTTPS|invalida/i, "debio rechazar: " + bad);
+  }
+});

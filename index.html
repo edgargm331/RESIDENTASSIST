@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Resident Assist — Plataforma clínica offline-first por especialidades médicas en México. Escalas determinísticas, protocolos, recetas Art. 29-30 RIS y notas NOM-004." />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app https://*.workers.dev http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -609,6 +609,8 @@
     }
     .plan-rec-chip:hover { border-color: var(--gold-line); }
     .plan-rec-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+    .wedge-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-width: 0; }
+    .wedge-lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 
     
   </style>
@@ -637,7 +639,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Guardias México</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.25</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.26</span></h1>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
@@ -777,6 +779,12 @@
           <button type="button" class="pill" data-filter="spec">Especialidades</button>
         </div>
       </div>
+      <div class="wedge-bar" id="wedge-focus-bar" role="group" aria-label="Enfoque rápido">
+        <span class="wedge-lbl">Tu enfoque:</span>
+        <button type="button" class="pill" data-wedge-pick="wedge_enarm">Preparo ENARM</button>
+        <button type="button" class="pill" data-wedge-pick="wedge_guardia">Estoy en guardia</button>
+        <button type="button" class="pill active" data-wedge-pick="all">Ver las 21 apps</button>
+      </div>
       <div class="spec-grid" id="spec-grid"></div>
     </section>
 
@@ -826,7 +834,7 @@
     <div class="foot-watermark" aria-hidden="true">Resident Assist</div>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.25</span></div>
+        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.26</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -1143,7 +1151,7 @@
       <div class="cloud-panel" id="cl-panel-plans">
         <div class="modal-section" style="margin-top:8px;padding-top:10px">
           <h4>Planes MXN (Stripe México)</h4>
-          <p class="cfg-help">El uso 100 % offline en un dispositivo es gratuito. Las suscripciones habilitan sincronización multi-dispositivo E2EE y Consultorio Lite.</p>
+          <p class="cfg-help">El uso 100 % offline en un dispositivo es gratuito. Las suscripciones habilitan sincronización E2EE y Consultorio Lite. <strong>Próximamente:</strong> timbrado CFDI PAC, WhatsApp Cloud y constancia PSC NOM-151.</p>
           <div class="btn-row">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-load-plans">Actualizar planes</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-portal">Administrar suscripción</button>
@@ -1404,7 +1412,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./core/ra-plans-1.0.js"></script>
-  <script src="./core/ra-cie10-1.0.js"></script>
   <script src="./core/ra-ritmo-1.0.js"></script>
   <script src="./core/ra-metrics-1.0.js"></script>
   <script src="./core/ra-e2ee-1.0.js"></script>
@@ -1446,6 +1453,15 @@
         el.classList.add("show", "act");
         clearTimeout(showToast._t);
         showToast._t = setTimeout(() => el.classList.remove("show", "act"), 10000);
+      }
+      function safeSetItem(k, v) {
+        try {
+          localStorage.setItem(k, v);
+          return true;
+        } catch (_) {
+          showToast("Almacenamiento lleno: libera espacio o descarga un respaldo cifrado.");
+          return false;
+        }
       }
 
       /* ---------- Catálogo Maestro de Especialidades ---------- */
@@ -1688,13 +1704,13 @@
           id: "enarm",
           name: "Preparación ENARM",
           appName: "ENARM Assist",
-          version: "v1.13",
+          version: "v1.14",
           status: "live",
           group: "spec",
           href: "./apps/enarm/",
           icon: "./apps/enarm/icon.svg",
           desc: "Preparación offline para el ENARM: 1,708 reactivos en 547 casos seriados y 1,146 perlas SM-2 (banco base aprobado: 280 reactivos + 66 perlas; Volúmenes 1–5 en borrador), plan de estudio de 14 días sincronizado con Ritmo, simulacros de 280/140/50 reactivos con pausa, búsqueda, filtros por volumen/dificultad/GPC-NOM y diagnóstico de brecha. No pertenece a la CIFRHS.",
-          tags: ["1,708 reactivos · Vol. 1–5", "Plan · Simulacros · SRS", "74 pruebas"],
+          tags: ["Base aprobada 280 · Vol. 1–5 Beta", "Plan · Simulacros · SRS", "75 pruebas"],
           keywords: ["enarm", "examen", "nacional", "aspirantes", "residencias", "simulacro", "casos", "seriados", "perlas", "srs", "gpc", "nom", "cifrhs"]
         },
         {
@@ -1731,11 +1747,9 @@
         document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
         $("meta-theme-color").setAttribute("content", dark ? "#0b0b0c" : "#f6f3ee");
         $("btn-theme").innerHTML = '<svg class="ic"><use href="#i-' + (dark ? "sun" : "moon") + '"/></svg>';
-        try {
-          localStorage.setItem(K("theme"), dark ? "dark" : "light");
-          localStorage.setItem("tyo_theme_v2", dark ? "dark" : "light");
-          localStorage.setItem("tyo_dark", dark ? "1" : "0");
-        } catch {}
+        safeSetItem(K("theme"), dark ? "dark" : "light");
+        safeSetItem("tyo_theme_v2", dark ? "dark" : "light");
+        safeSetItem("tyo_dark", dark ? "1" : "0");
       }
       $("btn-theme").addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
 
@@ -1746,11 +1760,11 @@
       function toggleFav(id) {
         const favs = new Set(getFavs());
         if (favs.has(id)) favs.delete(id); else favs.add(id);
-        try { localStorage.setItem(K("fav_specs"), JSON.stringify([...favs])); } catch {}
+        safeSetItem(K("fav_specs"), JSON.stringify([...favs]));
         renderGrid();
       }
       function rememberLaunch(id) {
-        try { localStorage.setItem(K("last_app"), id); } catch {}
+        safeSetItem(K("last_app"), id);
         try {
           if (window.RAMetrics && window.RAMetrics.isEnabled()) window.RAMetrics.recordApp(id);
         } catch {}
@@ -1797,7 +1811,11 @@
         if ($("pill-pinned")) $("pill-pinned").textContent = favs.size ? "Fijadas (" + favs.size + ")" : "Fijadas";
         const dispPlanForGrid = typeof getDisplayPlanId === "function" ? getDisplayPlanId() : "free";
         const effPlanForGrid = typeof getEffectivePlanId === "function" ? getEffectivePlanId() : "free";
+        const WEDGE_ENARM_IDS = ["enarm", "study", "ritmo"];
+        const WEDGE_GUARDIA_IDS = ["mg", "urg", "pedi", "tyo", "mi", "cx", "gyo", "anest", "uci"];
         const list = SPECIALTIES.filter((s) => {
+          if (activeFilter === "wedge_enarm") return WEDGE_ENARM_IDS.indexOf(s.id) !== -1;
+          if (activeFilter === "wedge_guardia") return WEDGE_GUARDIA_IDS.indexOf(s.id) !== -1;
           if (activeFilter === "live") return s.status === "live";
           if (activeFilter === "myplan") return !window.RAPlans || window.RAPlans.isAppRecommended(dispPlanForGrid, s.id);
           if (activeFilter === "pinned") return favs.has(s.id);
@@ -1860,12 +1878,28 @@
         }
       });
 
+      function syncFilterUi() {
+        if ($("filter-pills")) {
+          $("filter-pills").querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.filter === activeFilter));
+        }
+        if ($("wedge-focus-bar")) {
+          $("wedge-focus-bar").querySelectorAll("[data-wedge-pick]").forEach((p) => p.classList.toggle("active", p.dataset.wedgePick === activeFilter));
+        }
+      }
       $("filter-pills").addEventListener("click", (e) => {
         const b = e.target.closest("[data-filter]"); if (!b) return;
         activeFilter = b.dataset.filter;
-        $("filter-pills").querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === b));
+        syncFilterUi();
         renderGrid();
       });
+      if ($("wedge-focus-bar")) {
+        $("wedge-focus-bar").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-wedge-pick]"); if (!b) return;
+          activeFilter = b.dataset.wedgePick;
+          syncFilterUi();
+          renderGrid();
+        });
+      }
 
       /* ---------- Biblioteca CIE-10 ---------- */
       function copyTextOffline(text, toastMsg) {
@@ -1891,6 +1925,20 @@
         }
       }
 
+      let cie10Promise = null;
+      function ensureCie10Loaded() {
+        if (window.RACIE10) return Promise.resolve(window.RACIE10);
+        if (cie10Promise) return cie10Promise;
+        cie10Promise = new Promise((resolve, reject) => {
+          const sc = document.createElement("script");
+          sc.src = "./core/ra-cie10-1.0.js";
+          sc.async = true;
+          sc.onload = () => window.RACIE10 ? resolve(window.RACIE10) : reject(new Error("RACIE10 no inicializó."));
+          sc.onerror = () => { cie10Promise = null; reject(new Error("No se pudo cargar la biblioteca CIE-10.")); };
+          document.head.appendChild(sc);
+        });
+        return cie10Promise;
+      }
       function populateCieChapters() {
         const sel = $("cie10-chapter");
         if (!sel || sel.options.length > 1 || !window.RACIE10 || !Array.isArray(window.RACIE10.chapters)) return;
@@ -1953,10 +2001,19 @@
       }
 
       function openCieModal(initialQuery) {
-        populateCieChapters();
         $("modal-cie10").classList.add("open");
         if (typeof initialQuery === "string") $("cie10-search").value = initialQuery;
-        renderCieResults();
+        if (window.RACIE10) {
+          populateCieChapters();
+          renderCieResults();
+        } else {
+          if ($("cie10-meta")) $("cie10-meta").textContent = "Cargando biblioteca CIE-10 offline (14,259 códigos)…";
+          if ($("cie10-results")) $("cie10-results").innerHTML = '<div class="alert">Preparando catálogo CIE-10 sin conexión…</div>';
+          ensureCie10Loaded().then(() => {
+            populateCieChapters();
+            renderCieResults();
+          }).catch(() => renderCieResults());
+        }
         setTimeout(() => { try { $("cie10-search").focus(); } catch {} }, 60);
       }
 
@@ -2352,7 +2409,7 @@
         $("btn-cl-use-official").addEventListener("click", () => {
           const official = "https://residentassist-cloud.edgargm331.workers.dev";
           if ($("cl-srv-url")) $("cl-srv-url").value = official;
-          try { localStorage.setItem(K("cloud_url"), official); } catch {}
+          safeSetItem(K("cloud_url"), official);
           if (cloudClient) cloudClient.setBaseUrl(official);
           setCloudStatus("cl-auth-status", "Servidor oficial configurado: " + official, "ok");
         });
@@ -2941,7 +2998,7 @@
           try {
             const raw = $("cl-srv-url").value.trim();
             const norm = raw ? window.RACloud.normalizeBaseUrl(raw) : "";
-            try { localStorage.setItem(K("cloud_url"), norm); } catch {}
+            safeSetItem(K("cloud_url"), norm);
             if (cloudClient) cloudClient.setBaseUrl(norm);
             setCloudStatus("cl-auth-status", norm ? "URL guardada: " + norm : "URL limpiada.", "ok");
           } catch (e) {
@@ -3220,6 +3277,12 @@
             ? '<a class="search-item" href="' + s.href + '" data-launch="' + s.id + '"><span><strong>' + escapeHtml(s.appName) + '</strong> — ' + escapeHtml(s.name) + '</span><small>Abrir →</small></a>'
             : '<div class="search-item" style="opacity:0.7"><span><strong>' + escapeHtml(s.appName) + '</strong> — ' + escapeHtml(s.name) + '</span><small>Próximo</small></div>'
         ).join("");
+        if (q.length >= 2 && !window.RACIE10) {
+          ensureCie10Loaded().then(() => {
+            const cur = $("global-search") ? $("global-search").value.trim() : "";
+            if (cur.length >= 2) $("global-search").dispatchEvent(new Event("input"));
+          }).catch(() => {});
+        }
         const cieHits = (q.length >= 2 && window.RACIE10) ? window.RACIE10.search(raw, { limit: 4 }) : [];
         if (cieHits.length) {
           html += '<div class="search-sep">Biblioteca CIE-10</div>' + cieHits.map((c) =>
@@ -3291,7 +3354,7 @@
       $("btn-save-med").addEventListener("click", () => {
         MED_SYNC.forEach(([id, raKey, tyoKey]) => {
           const val = $(id).value.trim();
-          try { localStorage.setItem(K(raKey), val); localStorage.setItem(tyoKey, val); } catch {}
+          safeSetItem(K(raKey), val); safeSetItem(tyoKey, val);
         });
         updateProfileStat();
         showToast("Perfil médico guardado y sincronizado con todas las apps.");
@@ -3304,14 +3367,12 @@
           $("g-proxy-status").innerHTML = '<div class="alert danger">La URL del puente debe iniciar con https://</div>';
           return;
         }
-        try {
-          localStorage.setItem(K("conn_mode"), "proxy");
-          localStorage.setItem(K("proxy_url"), url);
-          localStorage.setItem(K("proxy_token"), tok);
-          localStorage.setItem("tyo_conn_mode", "proxy");
-          localStorage.setItem("tyo_proxy_url", url);
-          localStorage.setItem("tyo_proxy_token", tok);
-        } catch {}
+        safeSetItem(K("conn_mode"), "proxy");
+        safeSetItem(K("proxy_url"), url);
+        safeSetItem(K("proxy_token"), tok);
+        safeSetItem("tyo_conn_mode", "proxy");
+        safeSetItem("tyo_proxy_url", url);
+        safeSetItem("tyo_proxy_token", tok);
         showToast("Puente IA guardado para toda la plataforma.");
       });
 
