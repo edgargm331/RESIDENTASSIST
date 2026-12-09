@@ -25,7 +25,7 @@
     })();
   </script>
   <style>
-    /* Recetario v1.29 · Expediente clínico completo, Gráficas vitales, Consentimiento NOM-004 y Recetario · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
+    /* Recetario v1.30 · Expediente clínico completo, Gráficas vitales, Consentimiento NOM-004 y Recetario · Tema Base44 (Resident Assist, 100 % offline, sin IA) */
     body {
       --bg: #f6f3ee;
       --bg-alt: #efeae2;
@@ -573,7 +573,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.29</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.30</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1058,8 +1058,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (131 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (127)</button>
+          <h3>Autodiagnóstico determinístico (135 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -1797,7 +1797,7 @@
     (function () {
       "use strict";
 
-      const VERSION = "1.29";
+      const VERSION = "1.30";
       const PREFIX = "ra_v1_";
       const R_PREFIX = "ra_v1_receta_";
       const RK = (n) => R_PREFIX + n;
@@ -2677,6 +2677,7 @@
         const hepato = !!(px && px.hepatopatia);
         const emb = !!(px && px.embarazo);
         const lac = !!(px && px.lactancia);
+        const limitePara = hepato ? 2000 : (edad !== null && edad < 18 && peso !== null && peso > 0 ? Math.min(4000, Math.round(peso * 75)) : (peso !== null && peso < 50 ? 2000 : 4000));
 
         items.forEach((it) => {
           const cat = it.catId ? CAT_MAP.get(it.catId) : null;
@@ -2738,12 +2739,17 @@
           if ((cat.id === "metformina" || cat.id === "nitrofurantoina") && tfg !== null && tfg < 30) {
             red.push(`⛔ RENAL (${cat.gen}): contraindicado con TFG ${tfg} (< 30 mL/min).`);
           }
+          if ((cat.id === "amoxicilina" || cat.id === "amoxiclav") && tfg !== null && tfg < 30) {
+            yellow.push(`⚠️ RENAL (${cat.gen}): con TFG ${tfg} (< 30 mL/min) ajustar intervalo (500 mg cada 12 h si TFG 10–30; cada 24 h si < 10${cat.id === "amoxiclav" ? "; evitar tableta 875/125 mg" : ""}).`);
+          }
+          if (cat.id === "metocarbamol" && edad !== null && edad >= 65) {
+            yellow.push("⚠️ BEERS (Metocarbamol): evitar en adultos ≥ 65 años por sedación, efecto anticolinérgico y riesgo de caídas (AGS Beers 2023).");
+          }
 
           const tomasDia = Number(it.freqH) > 0 ? 24 / Number(it.freqH) : 0;
           const mgDia = Number(it.mgToma) > 0 && tomasDia > 0 ? Number(it.mgToma) * tomasDia : 0;
           if (cat.id === "paracetamol") {
             totalParacetamolDia += mgDia;
-            const limitePara = (hepato || (peso !== null && peso < 50)) ? 2000 : 4000;
             if (mgDia > limitePara) red.push(`⛔ SOBREDOSIS Paracetamol (${Math.round(mgDia)} mg/día) rebasa tope de ${limitePara} mg/día.`);
           } else if (cat.id === "tramadol_paracetamol" && mgDia > 0) {
             totalParacetamolDia += mgDia * (325 / 37.5);
@@ -2752,7 +2758,7 @@
             red.push(`⛔ TOPE EDAD (${cat.gen}): en >75 años máx. 300 mg/día (${Math.round(mgDia)} mg/d calculados).`);
           }
           // v1.21: amoxicilina en < 18 años usa el tope pediátrico de 4 g/día (OMA, AAP 2013; DECISIONES-MEDICO fila 25); el adulto conserva el del catálogo.
-          const topeMg = (cat.id === "amoxicilina" && edad !== null && edad < 18) ? 4000 : parseTopeMg(cat.tope);
+          const topeMg = (cat.id === "amoxicilina" && edad !== null && edad < 18) ? 4000 : (cat.id === "amoxiclav" ? (edad !== null && edad < 18 ? 4000 : 3000) : parseTopeMg(cat.tope));
           if (cat.id === "atorvastatina" && tfg !== null && tfg < 30 && mgDia > 20) {
             red.push(`⛔ RENAL (Atorvastatina): con TFG ${tfg} (< 30 mL/min) máx. 20 mg/día (KDIGO 2013; umbral por criterio del médico).`);
           }
@@ -2771,8 +2777,8 @@
         if (anticoagulantes.length >= 2) {
           red.push(`⛔ DOBLE ANTICOAGULANTE (${anticoagulantes.join(" + ")}): riesgo grave de hemorragia; solo válido en puenteo intrahospitalario documentado (p. ej., HBPM + AVK hasta INR terapéutico).`);
         }
-        if (totalParacetamolDia > ((hepato || (peso !== null && peso < 50)) ? 2000 : 4000)) {
-          red.push(`⛔ ACUMULADO PARACETAMOL (${Math.round(totalParacetamolDia)} mg/día considerando combinaciones) excede el tope seguro.`);
+        if (totalParacetamolDia > limitePara) {
+          red.push(`⛔ ACUMULADO PARACETAMOL (${Math.round(totalParacetamolDia)} mg/día considerando combinaciones) excede el tope seguro de ${limitePara} mg/día.`);
         }
         return { red, yellow, info, hasClassAllergy, hasGrupoI };
       }
@@ -9513,6 +9519,34 @@
           return ev1.red.some((x) => /DOBLE ANTICOAGULANTE/.test(x)) &&
             ev2.red.some((x) => /DOBLE ANTICOAGULANTE/.test(x)) &&
             !evUno.red.some((x) => /DOBLE ANTICOAGULANTE/.test(x));
+        });
+
+        /* v1.30 · Cierre DOSIS-CANONICAS (#2–#5, #10) */
+        t("132. v1.30 Paracetamol pediátrico (45 kg, 12 años) permite 2,700 mg/día (75 mg/kg/d = 3,375 mg) pero en adulto 45 kg dispara ⛔ (> 2,000 mg/d)", () => {
+          const it = [{ catId: "paracetamol", gen: "Paracetamol", freqH: 6, mgToma: 675 }];
+          const pedOk = evalRecetaAlerts(it, normalizePaciente({ nombres: "A", apellidos: "B", edad: 12, peso: 45 }));
+          const pedSobre = evalRecetaAlerts([{ catId: "paracetamol", gen: "Paracetamol", freqH: 6, mgToma: 1000 }], normalizePaciente({ nombres: "A", apellidos: "B", edad: 12, peso: 45 }));
+          const adu = evalRecetaAlerts(it, normalizePaciente({ nombres: "A", apellidos: "B", edad: 35, peso: 45 }));
+          return !pedOk.red.some((x) => /PARACETAMOL/i.test(x)) && pedSobre.red.some((x) => /SOBREDOSIS Paracetamol/.test(x)) && adu.red.some((x) => /SOBREDOSIS Paracetamol/.test(x));
+        });
+
+        t("133. v1.30 Amoxiclav usa tope explícito (4,000 mg/día en < 18 años; 3,000 mg/día en adulto) sin depender de rango ambiguo", () => {
+          const ped = evalRecetaAlerts([{ catId: "amoxiclav", gen: "Amoxicilina con ácido clavulánico", freqH: 12, mgToma: 1800 }], normalizePaciente({ nombres: "A", apellidos: "B", edad: 10 }));
+          const adu = evalRecetaAlerts([{ catId: "amoxiclav", gen: "Amoxicilina con ácido clavulánico", freqH: 12, mgToma: 1800 }], normalizePaciente({ nombres: "A", apellidos: "B", edad: 30 }));
+          return !ped.red.some((x) => /SOBREDOSIS/.test(x)) && adu.red.some((x) => /SOBREDOSIS/.test(x));
+        });
+
+        t("134. v1.30 Amoxicilina y amoxiclav con TFG < 30 mL/min disparan aviso amarillo renal", () => {
+          const a = evalRecetaAlerts([{ catId: "amoxicilina", gen: "Amoxicilina", freqH: 8, mgToma: 500 }], normalizePaciente({ nombres: "A", apellidos: "B", tfg: 22 }));
+          const c = evalRecetaAlerts([{ catId: "amoxiclav", gen: "Amoxicilina con ácido clavulánico", freqH: 12, mgToma: 500 }], normalizePaciente({ nombres: "A", apellidos: "B", tfg: 22 }));
+          return a.yellow.some((x) => /RENAL.*Amoxicilina/.test(x)) && c.yellow.some((x) => /RENAL.*clavulánico/.test(x) && /875\/125/.test(x));
+        });
+
+        t("135. v1.30 Metocarbamol dispara aviso amarillo Beers en adulto ≥ 65 años y no en 40 años", () => {
+          const m = [{ catId: "metocarbamol", gen: "Metocarbamol", freqH: 8, mgToma: 500 }];
+          const mayor = evalRecetaAlerts(m, normalizePaciente({ nombres: "A", apellidos: "B", edad: 70 }));
+          const joven = evalRecetaAlerts(m, normalizePaciente({ nombres: "A", apellidos: "B", edad: 40 }));
+          return mayor.yellow.some((x) => /BEERS \(Metocarbamol\)/.test(x)) && !joven.yellow.some((x) => /BEERS/.test(x));
         });
 
         const passCount = res.filter((x) => x.pass).length;
