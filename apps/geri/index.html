@@ -14,6 +14,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
+  <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
   <title>Geri Assist — Geriatría, VGI y Ortogeriatría</title>
   <script>
@@ -47,7 +48,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.19 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.20 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1667,7 +1668,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.19</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.20</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2715,6 +2716,7 @@
           <div class="btn-row no-print" style="margin-top:8px">
             <button type="button" class="btn btn-ghost-gold btn-block btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-shield"/></svg> Enviar al Expediente (Recetario)</button>
           </div>
+          <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
           <div id="ra-hc-host" class="no-print" style="margin-top:8px"></div>
         </div>
       </div>
@@ -2873,7 +2875,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.19 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.20 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -3029,7 +3031,7 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (76 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (79 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
         <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 76 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
@@ -3115,6 +3117,7 @@
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
   (function () {
@@ -3139,6 +3142,7 @@
       ROL: "ra_v1_rol"
     };
     let raHc = null;
+    let raStudyLink = null;
     function raHcRefresh() { try { if (raHc) raHc.refreshBadge(); } catch (_) {} }
     const RA_LEGACY = [["ra_v1_doc_profile", "ra_v1_geri_doc"], ["ra_v1_ai_cfg", "ra_v1_geri_ai"], ["ra_v1_px_list", "ra_v1_geri_px_list"], ["ra_v1_px_active", "ra_v1_geri_px_active"], ["ra_v1_hist", "ra_v1_geri_hist"]];
     const RA_MED_MAP = [["nombre", "ra_v1_med_nombre"], ["cedula", "ra_v1_med_cedula"], ["uni", "ra_v1_med_titulo"], ["dom", "ra_v1_med_domicilio"]];
@@ -6066,6 +6070,28 @@
           const med = { nombre: d.nombre || "", cedula: d.cedula || "", titulo: d.uni || "", especialidad: d.esp || "", domicilio: d.dom || "" };
           const h = window.RAHCUi.buildPrintHtml(doc, med, "geri", window.RAHC);
           return KEYS.HC === "ra_v1_geri_hc" && h.indexOf("<script>") === -1 && h.indexOf("&lt;script&gt;") !== -1;
+        }],
+        ["77. v1.20 Study Link 1.0: RAStudyLink montado (#btn-ra-study-open) y selfTest 8/8", () => {
+          const st = window.RAStudyLink && window.RAStudyLink.selfTest ? window.RAStudyLink.selfTest() : [];
+          return !!(window.RAStudyLink && window.RAStudyLink.version === "1.0.0" && raStudyLink && $("btn-ra-study-open") && st.length === 8 && st.every((x) => x.pass));
+        }],
+        ["78. v1.20 Study Link 1.0: catálogo geri (4 temas) y sugerencia «Polifarmacia Beers STOPP»", () => {
+          const topics = window.RAStudyLink.getTopics("geri");
+          const m = window.RAStudyLink.matchContext("geri", "Polifarmacia Beers STOPP");
+          return topics.length === 4 && !!m && m.slug === "polifarmacia-criterios-beers-stopp" && window.RAStudyLink.buildHref("geri", m.slug) === "../study/#mod=geri&tema=polifarmacia-criterios-beers-stopp";
+        }],
+        ["79. v1.20 Study Link 1.0: modal #ra-study-modal abre/cierra con enlace seguro sin escribir localStorage", () => {
+          const ls0 = JSON.stringify(localStorage);
+          try {
+            raStudyLink.open();
+            const bg = $("ra-study-modal");
+            const lnk = $("ra-study-suggested-link");
+            const href = lnk ? (lnk.getAttribute("href") || "") : "";
+            const isOpen = !!(bg && bg.classList.contains("open"));
+            raStudyLink.close();
+            const isClosed = !(bg && bg.classList.contains("open"));
+            return isOpen && isClosed && /^\.\.\/study\/#mod=geri&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
+          } finally { raStudyLink.close(); }
         }]
       ];
 
@@ -6503,6 +6529,20 @@
           });
         }
       } catch (_) { raHc = null; }
+      try {
+        if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
+          raStudyLink = window.RAStudyLink.mount({
+            host: $("ra-study-host"),
+            app: "geri",
+            appName: "Geri Assist",
+            getContext: () => {
+              const p = document.querySelector(".calc-panel.active h2, .calc-panel.active h3, .tab-panel.active h2");
+              const ni = $("nota-input");
+              return [(p ? p.textContent : ""), (ni ? ni.value.slice(0, 120) : "")].join(" ");
+            }
+          });
+        }
+      } catch (_) { raStudyLink = null; }
       $("btn-open-glosario").addEventListener("click", () => openModal("modal-glosario"));
 
       // Pestaña 5: Más (Estudios, Historial, Rol)
