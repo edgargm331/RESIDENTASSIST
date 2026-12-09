@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.25 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.26 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -520,7 +520,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.25</span></h1>
+        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.26</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1383,7 +1383,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.25</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.26</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1448,7 +1448,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.25</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.26</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1484,8 +1484,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (87 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (87)</button>
+        <h4>Autodiagnóstico determinístico (88 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (88)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1596,7 +1596,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.25", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.26", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1782,7 +1782,7 @@
         amoxi_250: { name: "Amoxicilina susp. 250 mg/5 mL (50 mg/kg/día)", gen: "Amoxicilina", pres: "suspensión 250 mg/5 mL", mgKgDay: 50, freq: 12, concMg: 250, concMl: 5, maxDoseMg: 500, maxDayMg: 1500, bl: true, note: "faringoamigdalitis / estándar" },
         amoxi_500_oma: { name: "Amoxicilina dosis alta 500 mg/5 mL (85 mg/kg/día · OMA/NAC)", gen: "Amoxicilina", pres: "suspensión 500 mg/5 mL", mgKgDay: 85, freq: 12, concMg: 500, concMl: 5, maxDoseMg: 2000, maxDayMg: 4000, bl: true, note: "dosis alta OMA / NAC" },
         amoxiclav_400: { name: "Amoxicilina/Clavulanato 400/57 mg/5 mL (45 mg/kg/día)", gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 400 mg/57 mg en 5 mL", mgKgDay: 45, freq: 12, concMg: 400, concMl: 5, maxDoseMg: 875, maxDayMg: 1750, bl: true, note: "con alimentos" },
-        amoxiclav_oma: { name: "Amoxi/Clav dosis alta 600/42.9 mg/5 mL (90 mg/kg/día · OMA)", gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 600 mg/42.9 mg en 5 mL", mgKgDay: 90, freq: 12, concMg: 600, concMl: 5, maxDoseMg: 1000, maxDayMg: 2000, bl: true, note: "OMA resistente / con alimentos" },
+        amoxiclav_oma: { name: "Amoxi/Clav dosis alta 600/42.9 mg/5 mL (90 mg/kg/día · OMA)", gen: "Amoxicilina con ácido clavulánico", pres: "suspensión 600 mg/42.9 mg en 5 mL", mgKgDay: 90, freq: 12, concMg: 600, concMl: 5, maxDoseMg: 2000, maxDayMg: 4000, bl: true, note: "OMA resistente · relación 14:1 (600/42.9) limita clavulanato · con alimentos" },
         azitromicina_faringo: { name: "Azitromicina susp. 200 mg/5 mL · faringitis (12 mg/kg/día × 5 días)", gen: "Azitromicina", pres: "suspensión 200 mg/5 mL", mgKgDay: 12, freq: 24, concMg: 200, concMl: 5, maxDoseMg: 500, maxDayMg: 500, diasDef: 5, note: "1 vez al día por 5 días" },
         azitromicina: { name: "Azitromicina susp. 200 mg/5 mL (10 mg/kg/día)", gen: "Azitromicina", pres: "suspensión 200 mg/5 mL", mgKgDay: 10, freq: 24, concMg: 200, concMl: 5, maxDoseMg: 500, maxDayMg: 500, note: "1 vez al día por 3–5 días" },
         cefalexina: { name: "Cefalexina susp. 250 mg/5 mL (50 mg/kg/día)", gen: "Cefalexina", pres: "suspensión 250 mg/5 mL", mgKgDay: 50, freq: 8, concMg: 250, concMl: 5, maxDoseMg: 500, maxDayMg: 2000, bl: true, note: "piel / IVU baja" },
@@ -4366,6 +4366,12 @@
               const isClosed = !(bg && bg.classList.contains("open"));
               return isOpen && isClosed && /^\.\.\/study\/#mod=pedi&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
             } finally { raStudyLink.close(); }
+          }],
+          ["v1.26 Amoxi/Clav OMA 14:1 (DOSIS-CANONICAS #4): 90 mg/kg/día con tope 2,000 mg/toma y 4,000 mg/día (25 kg = 1,125 mg sin tope; 50 kg = 2,000 mg)", () => {
+            const r25 = computePediDose(25, "amoxiclav_oma", 72, {});
+            const r50 = computePediDose(50, "amoxiclav_oma", 120, {});
+            return PEDI_MEDS.amoxiclav_oma.maxDoseMg === 2000 && PEDI_MEDS.amoxiclav_oma.maxDayMg === 4000 &&
+              /14:1/.test(PEDI_MEDS.amoxiclav_oma.note) && Math.round(r25.doseMg) === 1125 && !r25.capped && r50.doseMg === 2000 && r50.capped === true;
           }]
         ];
         let ok = 0; const fails = [];
