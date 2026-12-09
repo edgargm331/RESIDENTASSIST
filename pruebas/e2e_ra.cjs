@@ -214,7 +214,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.16', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/], ['radio', 'radio-assist-v1.13', /Radio Assist/], ['derma', 'derma-assist-v1.8', /Derma Assist/], ['uci', 'uci-assist-v1.8', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.16', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/], ['radio', 'radio-assist-v1.13', /Radio Assist/], ['derma', 'derma-assist-v1.9', /Derma Assist/], ['uci', 'uci-assist-v1.9', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -463,15 +463,15 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.21', /Cx Assist/, '1.1'],
+    ['cx', 'cx-assist-v1.22', /Cx Assist/, '1.1'],
     ['gyo', 'gyo-assist-v1.22', /GyO Assist/, '1.1'],
-    ['mi', 'mi-assist-v1.21', /MI Assist/, '1.1'],
+    ['mi', 'mi-assist-v1.22', /MI Assist/, '1.1'],
     ['pedi', 'pedi-assist-v1.25', /Pedi Assist/, '1.1'],
     ['orl', 'orl-assist-v1.16', /ORL Assist/, '1.1'],
     ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/, '1.1'],
     ['radio', 'radio-assist-v1.13', /Radio Assist/, '1.1'],
-    ['derma', 'derma-assist-v1.8', /Derma Assist/, '1.1'],
-    ['uci', 'uci-assist-v1.8', /UCI Assist/, '1.1']
+    ['derma', 'derma-assist-v1.9', /Derma Assist/, '1.1'],
+    ['uci', 'uci-assist-v1.9', /UCI Assist/, '1.1']
   ];
   const pagesA = {};
   for (const [id, cache, tit, sv] of extraA) {
@@ -752,7 +752,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxRecSw.close();
   ok('Recetario v1.29: selector clínico #px-anafilaxia-bl montado en Pacientes', recFase4Ui, JSON.stringify({ recFase4Ui }));
 
-  // Flujo E2E universal de Nota clínica: UCI v1.8 -> #modal-nota-envio -> Recetario v1.29 #importar-nota -> #modal-nota-import (+ Crear paciente nuevo) -> #modal-nota -> emitir cifrada -> Volver a UCI Assist
+  // Flujo E2E universal de Nota clínica: UCI v1.9 -> #modal-nota-envio -> Recetario v1.29 #importar-nota -> #modal-nota-import (+ Crear paciente nuevo) -> #modal-nota -> emitir cifrada -> Volver a UCI Assist
   {
     const uciExp = await page('/apps/uci/');
     await uciExp.click('[data-tab="tab-notas"]');
@@ -779,7 +779,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await uciExp.waitForTimeout(600);
     const uciVolverTxt = await uciExp.evaluate(() => (document.getElementById('btn-nota-volver') || {}).textContent || '');
     const uciNotaLeak = Object.entries(await ls(uciExp)).some(([, v]) => typeof v === 'string' && /MendezE2E|Choque séptico E2E/i.test(v));
-    ok('E2E Expediente universal: UCI v1.8 -> #modal-nota-import (alta paciente) -> Nota SOAP cifrada y Volver a UCI Assist', modalUciOpen && /UCI Assist/.test(impTxt) && notaPre.dx === 'Choque séptico E2E' && notaPre.cie === 'R57.2' && notaPre.ta === '114/74' && /norepinefrina/.test(notaPre.subj) && !!dlUciNota && /UCI Assist/.test(uciVolverTxt) && !uciNotaLeak, JSON.stringify({ impTxt: (impTxt || '').slice(0, 60), notaPre, dl: !!dlUciNota, uciVolverTxt, uciNotaLeak }));
+    ok('E2E Expediente universal: UCI v1.9 -> #modal-nota-import (alta paciente) -> Nota SOAP cifrada y Volver a UCI Assist', modalUciOpen && /UCI Assist/.test(impTxt) && notaPre.dx === 'Choque séptico E2E' && notaPre.cie === 'R57.2' && notaPre.ta === '114/74' && /norepinefrina/.test(notaPre.subj) && !!dlUciNota && /UCI Assist/.test(uciVolverTxt) && !uciNotaLeak, JSON.stringify({ impTxt: (impTxt || '').slice(0, 60), notaPre, dl: !!dlUciNota, uciVolverTxt, uciNotaLeak }));
     await uciExp.close();
   }
 
@@ -1125,6 +1125,44 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       };
     });
     ok('Geri/Anest/Urg v1.x HC NOM-004: RAHCUi 1.0 montado y Anest agrega NOM-006 a nota bajo clave anest_hc', Object.values(mounted2).every(Boolean) && anestHcOk.hasNota && anestHcOk.valid, JSON.stringify({ mounted2, anestHcOk }));
+
+    // Tanda 3 HC NOM-004 (MI, Cx, Derma, UCI -> 15/15 completas)
+    const mounted3 = {};
+    for (const id of ['mi', 'cx', 'derma', 'uci']) {
+      mounted3[id] = await pagesA[id].evaluate(() => !!(window.RAHC && window.RAHC.VERSION === '1.0.0' && window.RAHCUi && window.RAHCUi.version === '1.0.0' && document.getElementById('btn-ra-hc-open')));
+    }
+    const cacheT3 = await hub.evaluate(async () => {
+      const checks = [];
+      for (const cn of ['mi-assist-v1.22', 'cx-assist-v1.22', 'derma-assist-v1.9', 'uci-assist-v1.9']) {
+        try {
+          const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
+          checks.push(['/core/ra-hc-1.0.js', '/core/ra-hc-ui-1.0.js', '/core/ra-hc-ui-1.0.css'].every((a) => ps.includes(a)));
+        } catch (_) { checks.push(false); }
+      }
+      return checks.every(Boolean);
+    });
+    await pagesA.uci.evaluate(() => {
+      const t = document.querySelector('[data-tab="tab-notas"]');
+      if (t) t.click();
+      const b = document.getElementById('btn-ra-hc-open');
+      if (b) b.click();
+    });
+    await pagesA.uci.waitForSelector('#ra-hc-modal.open');
+    await pagesA.uci.fill('#rahc-spec-via_aerea_vm', 'AC/VC Vt 400 mL');
+    await pagesA.uci.fill('#rahc-spec-hemodinamia', 'PAM 70 mmHg con norepinefrina');
+    await pagesA.uci.click('#btn-ra-hc-to-nota');
+    await pagesA.uci.waitForTimeout(150);
+    const uciHcOk = await pagesA.uci.evaluate(() => {
+      const nota = (document.getElementById('nota-input') && document.getElementById('nota-input').value) || '';
+      const raw = JSON.parse(localStorage.getItem('ra_v1_uci_hc') || '{}');
+      const doc = Object.values(raw)[0] || null;
+      return {
+        closed: !document.querySelector('#ra-hc-modal.open'),
+        hasNota: /SECCIÓN CLÍNICA/.test(nota) && /AC\/VC Vt 400 mL/.test(nota),
+        valid: !!(doc && doc.extensiones && doc.extensiones.uci && doc.extensiones.uci.via_aerea_vm === 'AC/VC Vt 400 mL' && doc.firma && doc.firma.metodo === 'ninguna')
+      };
+    });
+    ok('MI/Cx/Derma/UCI HC NOM-004 (15/15 completas): RAHCUi 1.0 montado, cacheado y UCI agrega VM a nota bajo ra_v1_uci_hc', Object.values(mounted3).every(Boolean) && cacheT3 && uciHcOk.closed && uciHcOk.hasNota && uciHcOk.valid, JSON.stringify({ mounted3, cacheT3, uciHcOk }));
   }
 
   // Resident Study v1.0 (audio offline + deep-link multi-especialidad) y RAStudyLink 1.0 en TyO/MG/MI/Cx
@@ -1154,7 +1192,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
           return ['/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => ps.includes(a));
         } catch (_) { return false; }
       };
-      return (await check('mi-assist-v1.21')) && (await check('cx-assist-v1.21'));
+      return (await check('mi-assist-v1.22')) && (await check('cx-assist-v1.22'));
     });
     await tyo.evaluate(() => {
       const t = document.querySelector('[data-tab="tab-notas"]');
@@ -1172,7 +1210,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await tyo.click('#btn-ra-study-close');
     const lsAfterSl = await ls(tyo);
     const closedSl = !(await tyo.evaluate(() => !!document.querySelector('#ra-study-modal.open')));
-    ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.12, MI v1.21 y Cx v1.21; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
+    ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.12, MI v1.22 y Cx v1.22; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
 
     const slRestApps = [
       ['gyo', 'gyo-assist-v1.22', pagesA.gyo],
@@ -1180,8 +1218,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       ['orl', 'orl-assist-v1.16', pagesA.orl],
       ['oftalmo', 'oftalmo-assist-v1.16', pagesA.oftalmo],
       ['radio', 'radio-assist-v1.13', pagesA.radio],
-      ['derma', 'derma-assist-v1.8', pagesA.derma],
-      ['uci', 'uci-assist-v1.8', pagesA.uci],
+      ['derma', 'derma-assist-v1.9', pagesA.derma],
+      ['uci', 'uci-assist-v1.9', pagesA.uci],
       ['psiq', 'psiq-assist-v1.18', pages5.psiq],
       ['geri', 'geri-assist-v1.20', pages5.geri],
       ['anest', 'anest-assist-v1.21', pages5.anest],
