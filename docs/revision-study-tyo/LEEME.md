@@ -11,10 +11,10 @@ Hoja generada desde el contenido publicado con `node herramientas/study/revision
 
 | # | Tema | Año | Estado | POR PRECISAR |
 |---|---|---|---|---|
-| 1 | [Fractura de cadera del adulto mayor](fractura-cadera.md) | R1 | En revisión | 6 |
-| 2 | [Fractura distal de radio](fractura-radio-distal.md) | R1 | En revisión | 6 |
-| 3 | [Fracturas expuestas](fracturas-expuestas.md) | R1 | En revisión | 6 |
-| 4 | [Síndrome compartimental agudo](sindrome-compartimental.md) | R1 | En revisión | 2 |
+| 1 | [Fractura de cadera del adulto mayor](fractura-cadera.md) | R1 | Aprobado 2026-12-08 | 0 |
+| 2 | [Fractura distal de radio](fractura-radio-distal.md) | R1 | Aprobado 2026-12-08 | 0 |
+| 3 | [Fracturas expuestas](fracturas-expuestas.md) | R1 | Aprobado 2026-12-08 | 0 |
+| 4 | [Síndrome compartimental agudo](sindrome-compartimental.md) | R1 | Aprobado 2026-12-08 | 0 |
 | 5 | [Paciente politraumatizado: control de daños ortopédico](politrauma-control-danos.md) | R2 | En revisión | 7 |
 | 6 | [Luxación glenohumeral anterior](luxacion-glenohumeral.md) | R1 | En revisión | 9 |
 | 7 | [Fracturas del anillo pélvico](fracturas-pelvis.md) | R2 | En revisión | 12 |
@@ -36,35 +36,7 @@ Hoja generada desde el contenido publicado con `node herramientas/study/revision
 1. **Síndrome compartimental:** se enseña la extremidad **a la altura del corazón** (el texto de BOAST 2025 dice «limb elevated»; el autor eligió la enseñanza clásica).
 2. **Casos interactivos:** si el residente se equivoca y después corrige, la corrección **no cuenta como acierto** (Resident Study v0.1.1).
 
-## Todo lo marcado «POR PRECISAR» (123)
-
-### [Fractura de cadera del adulto mayor](fractura-cadera.md)
-- **introducción:** La fractura de cadera del adulto mayor es una urgencia ortopédica y geriátrica a la vez: tiene alta mortalidad y deja secuelas funcionales si se retrasa la cirugía o se descuida la fragilidad. El mejor resultado se logra con diagnóstico rápido, cirugía temprana, analgesia regional, movilización al día siguiente y manejo conjunto con geriatría. La GPC mexicana de CENETEC sobre el tema existe, pero su clave y año quedan POR PRECISAR.
-- **resumen · Tiempo y elección de implante · punto 2:** No retrasar por antiagregantes. Con anticoagulante oral, seguir el protocolo del hospital (POR PRECISAR).
-- **resumen · Anestesia y analgesia · punto 3:** Paracetamol: adulto de 50 kg o más, 1 g cada 6–8 h, máximo 4 g al día; menos de 50 kg, 15 mg/kg por toma con tope diario POR PRECISAR. Evitar AINE si hay enfermedad renal o riesgo de sangrado. Opioides a dosis bajas y por poco tiempo.
-- **resumen · Tromboprofilaxis, delirium y ortogeriatría · punto 3:** Delirium: prevención multicomponente (orientación, sueño, hidratación, anteojos y auxiliares auditivos, evitar sondas), detectar con CAM o 4AT. Evitar benzodiacepinas, anticolinérgicos y meperidina. Antipsicótico solo si hay agitación que ponga en riesgo; dosis POR PRECISAR.
-- **tarjeta t6:** ¿Se retrasa la cirugía por estar con ácido acetilsalicílico o clopidogrel? → No. Con anticoagulantes orales se sigue el protocolo local (POR PRECISAR).
-- **tarjeta t12:** Dosis de paracetamol en fractura de cadera → Adulto de 50 kg o más: 1 g cada 6–8 h, máximo 4 g al día. Menos de 50 kg: 15 mg/kg por toma, con tope diario POR PRECISAR.
-
-### [Fractura distal de radio](fractura-radio-distal.md)
-- **guías 2:** BOAST Distal radial fractures (POR PRECISAR)
-- **introducción:** La fractura distal de radio es de las fracturas más frecuentes del adulto. La decisión central es si el patrón es estable y aceptable tras la reducción, o si requiere fijación. Se valora con parámetros radiográficos, edad, demanda funcional y lesiones asociadas. La GPC mexicana de CENETEC sobre este tema no se pudo verificar: clave y año POR PRECISAR.
-- **resumen · Lesiones asociadas y complicaciones · punto 5:** Síndrome de dolor regional complejo (SDRC): criterios de Budapest. Vitamina C como prevención: indicación y dosis POR PRECISAR según la guía vigente.
-- **tarjeta t15:** Diagnóstico del SDRC → Criterios de Budapest. Vitamina C como prevención: indicación y dosis POR PRECISAR según la guía.
-- **pregunta p4 · opción C:** Dar vitamina C y observar — No trata la compresión; la vitamina C se relaciona con SDRC y su indicación es POR PRECISAR.
-- **pregunta p9 · opción C:** Criterios de Budapest — Son los criterios diagnósticos clínicos del SDRC. El uso de vitamina C como prevención es POR PRECISAR según la guía vigente.
-
-### [Fracturas expuestas](fracturas-expuestas.md)
-- **resumen · Antibiótico temprano · punto 2:** Tipos I y II: cefazolina 2 g IV como dosis inicial y luego cada 8 h; 3 g si pesa 120 kg o más. Niño: dosis por peso sin pasar la dosis del adulto (POR PRECISAR la dosis pediátrica). Ajuste renal de cefazolina: POR PRECISAR el umbral y el nuevo intervalo con guía institucional o farmacia.
-- **resumen · Antibiótico temprano · punto 6:** Duración: suspender a las 24 h tras el cierre de la herida en tipos I y II; en tipo III, a las 24 h tras la cobertura definitiva y sin pasar de 72 h cuando sea posible (EAST 2011; POR PRECISAR el límite exacto en la guía vigente de la institución).
-- **resumen · Profilaxis antitetánica · punto 3:** Esquema incompleto o desconocido con herida de alto riesgo: agregar inmunoglobulina antitetánica humana en sitio distinto al toxoide (dosis habitual 250 UI IM; POR PRECISAR si corresponde una dosis mayor en contaminación extrema).
-- **resumen · Desbridamiento, irrigación y estabilización · punto 3:** Irrigación: solución salina fisiológica a baja presión, en cantidad suficiente (volumen exacto POR PRECISAR). FLOW (NEJM 2015): la presión de irrigación (alta, baja o muy baja) no cambió las reintervenciones; se prefiere baja presión por costo y seguridad. El jabón de castilla tuvo más reintervenciones que la solución salina.
-- **tarjeta t7:** Antibiótico base en fractura expuesta tipos I y II → Cefazolina IV: adulto 2 g como dosis inicial y luego cada 8 h (3 g si pesa 120 kg o más). Niño: dosis por peso sin pasar la del adulto (POR PRECISAR). Ajuste renal: POR PRECISAR.
-- **tarjeta t10:** Duración del antibiótico (EAST 2011) → 24 h tras el cierre en tipos I y II; en tipo III, 24 h tras la cobertura definitiva y de preferencia sin pasar de 72 h (POR PRECISAR el límite en la guía vigente).
-
-### [Síndrome compartimental agudo](sindrome-compartimental.md)
-- **resumen · Complicaciones y tiempos · punto 3:** El daño muscular irreversible se asocia a isquemia mayor de unas 6 horas (POR PRECISAR el tiempo exacto; la ventana varía con la temperatura, la presión y el músculo).
-- **tarjeta t15:** Tiempo de isquemia muscular tolerada → El daño irreversible se asocia a unas 6 horas de isquemia (POR PRECISAR el tiempo exacto).
+## Todo lo marcado «POR PRECISAR» (103)
 
 ### [Paciente politraumatizado: control de daños ortopédico](politrauma-control-danos.md)
 - **resumen · Choque hemorrágico y pelvis · punto 3:** Con inestabilidad hemodinámica y FAST negativo, el algoritmo WSES contempla empaquetamiento preperitoneal y/o angioembolización; si FAST positivo, laparotomía. El REBOA se menciona como puente en centros con experiencia (su lugar exacto, POR PRECISAR).

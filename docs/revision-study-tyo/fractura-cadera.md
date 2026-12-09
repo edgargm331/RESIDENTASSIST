@@ -1,6 +1,6 @@
 # 1. Fractura de cadera del adulto mayor
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fractura-cadera.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/fractura-cadera.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -12,7 +12,7 @@
 
 ## Resumen
 
-La fractura de cadera del adulto mayor es una urgencia ortopédica y geriátrica a la vez: tiene alta mortalidad y deja secuelas funcionales si se retrasa la cirugía o se descuida la fragilidad. El mejor resultado se logra con diagnóstico rápido, cirugía temprana, analgesia regional, movilización al día siguiente y manejo conjunto con geriatría. La GPC mexicana de CENETEC sobre el tema existe, pero su clave y año quedan POR PRECISAR.
+La fractura de cadera del adulto mayor es una urgencia ortopédica y geriátrica a la vez: tiene alta mortalidad y deja secuelas funcionales si se retrasa la cirugía o se descuida la fragilidad. El mejor resultado se logra con diagnóstico rápido, cirugía temprana, analgesia regional, movilización al día siguiente y manejo conjunto con geriatría. Marco nacional: GPC-IMSS-236-24, Diagnóstico y tratamiento integral de la fractura de cadera en la persona adulta mayor (actualiza la IMSS-236-14).
 
 ### Clasificación
 - Intracapsular (cuello femoral, AO/OTA 31B) frente a extracapsular (trocantérica, AO/OTA 31A). Esta división decide el tipo de implante.
@@ -29,7 +29,7 @@ La fractura de cadera del adulto mayor es una urgencia ortopédica y geriátrica
 
 ### Tiempo y elección de implante
 - Cirugía en las primeras 48 h desde el ingreso (AAOS 2021). NICE pide operar el mismo día o el día siguiente.
-- No retrasar por antiagregantes. Con anticoagulante oral, seguir el protocolo del hospital (POR PRECISAR).
+- No retrasar por antiagregantes. Con anticoagulante oral, coordinar la reversión o la ventana de suspensión según el fármaco, la función renal y el protocolo institucional (ASRA 2025 si se planea anestesia neuroaxial).
 - Cuello desplazado (Garden III–IV) en adulto mayor: artroplastia. Hemiartroplastia en la mayoría; artroplastia total si es independiente, con buena cognición y esperanza de vida razonable. Vástago cementado.
 - Cuello no desplazado (Garden I–II): osteosíntesis (tornillos canulados o tornillo deslizante).
 - Extracapsular estable: tornillo-placa deslizante (DHS) o clavo céfalo-medular. Inestable, oblicua inversa o subtrocantérica: clavo céfalo-medular.
@@ -37,13 +37,13 @@ La fractura de cadera del adulto mayor es una urgencia ortopédica y geriátrica
 ### Anestesia y analgesia
 - Bloqueo de la fascia ilíaca o de nervios regionales desde urgencias, antes de mover al paciente a rayos X o quirófano (AAOS 2021 recomienda analgesia regional).
 - Ejemplo de bloqueo: bupivacaína al 0.25% sin epinefrina, 30 mL (75 mg). Dosis máxima de bupivacaína 2 mg/kg; reducir en frágiles, bajo peso o hepatopatía. Dosis única, sin ajuste renal relevante.
-- Paracetamol: adulto de 50 kg o más, 1 g cada 6–8 h, máximo 4 g al día; menos de 50 kg, 15 mg/kg por toma con tope diario POR PRECISAR. Evitar AINE si hay enfermedad renal o riesgo de sangrado. Opioides a dosis bajas y por poco tiempo.
+- Paracetamol: adulto de 50 kg o más, 1 g cada 6–8 h, máximo 4 g al día; menos de 50 kg, 15 mg/kg por toma con máximo de 2 g al día. Evitar AINE si hay enfermedad renal o riesgo de sangrado. Opioides a dosis bajas y por poco tiempo.
 - Anestesia neuroaxial o general: ambas son aceptables; decide el anestesiólogo según el riesgo.
 
 ### Tromboprofilaxis, delirium y ortogeriatría
 - Heparina de bajo peso molecular: enoxaparina 40 mg SC cada 24 h, iniciada cuando el riesgo de sangrado lo permita (iniciar 12 h o más después de la cirugía (CHEST 2012); con anestesia neuroaxial, primera dosis al menos 12 h tras la punción y al menos 4 h tras retirar el catéter (ASRA 2025)). Con TFG o depuración de creatinina menor de 30 mL/min usar 20 mg SC cada 24 h según su ficha técnica (la etiqueta de EE. UU. indica 30 mg); alternativa: heparina no fraccionada 5,000 UI SC cada 8–12 h. Máximo de la dosis profiláctica: 40 mg al día.
 - Duración de 28–35 días. Sumar medidas mecánicas.
-- Delirium: prevención multicomponente (orientación, sueño, hidratación, anteojos y auxiliares auditivos, evitar sondas), detectar con CAM o 4AT. Evitar benzodiacepinas, anticolinérgicos y meperidina. Antipsicótico solo si hay agitación que ponga en riesgo; dosis POR PRECISAR.
+- Delirium: prevención multicomponente (orientación, sueño, hidratación, anteojos y auxiliares auditivos, evitar sondas), detectar con CAM o 4AT. Evitar benzodiacepinas, anticolinérgicos y meperidina. Antipsicótico solo si hay agitación con riesgo inminente para el paciente o el personal, a la dosis mínima eficaz según el protocolo hospitalario y vigilando el QTc.
 - Atención ortogeriátrica compartida desde el ingreso: reduce complicaciones y mortalidad (AAOS 2021, NICE).
 - Carga completa según tolerancia desde el primer día posoperatorio y rehabilitación temprana.
 
@@ -66,13 +66,13 @@ La fractura de cadera del adulto mayor es una urgencia ortopédica y geriátrica
 - **t3.** ¿Qué grupos de AO/OTA 31 hay? → 31A trocantéricas (A1 simple, A2 multifragmentaria, A3 intertrocantérica u oblicua inversa); 31B cuello; 31C cabeza.
 - **t4.** Estudios de imagen iniciales → AP de pelvis y lateral de la cadera. Si hay duda con radiografía normal, resonancia magnética (o TC si no hay acceso).
 - **t5.** Tiempo recomendado a cirugía → Dentro de las primeras 48 h desde el ingreso (AAOS 2021). NICE: el mismo día o el siguiente.
-- **t6.** ¿Se retrasa la cirugía por estar con ácido acetilsalicílico o clopidogrel? → No. Con anticoagulantes orales se sigue el protocolo local (POR PRECISAR).
+- **t6.** ¿Se retrasa la cirugía por estar con ácido acetilsalicílico o clopidogrel? → No. Con anticoagulantes orales se coordina la reversión o la ventana de suspensión según el fármaco, la función renal y el protocolo institucional.
 - **t7.** Implante para cuello desplazado en adulto mayor → Artroplastia cementada. Hemiartroplastia en la mayoría; artroplastia total si es independiente, con buena cognición y esperanza de vida razonable.
 - **t8.** Implante para cuello no desplazado (Garden I–II) → Osteosíntesis con tornillos canulados paralelos o tornillo deslizante.
 - **t9.** Fractura trocantérica estable: opciones → Tornillo-placa deslizante (DHS) o clavo céfalo-medular.
 - **t10.** ¿Cuándo preferir clavo céfalo-medular sobre DHS? → En patrón inestable (A2, A3), oblicua inversa y subtrocantérica.
 - **t11.** Analgesia regional de elección en urgencias → Bloqueo de la fascia ilíaca. Ejemplo: bupivacaína 0.25% sin epinefrina, 30 mL; máximo 2 mg/kg; reducir en frágiles y bajo peso.
-- **t12.** Dosis de paracetamol en fractura de cadera → Adulto de 50 kg o más: 1 g cada 6–8 h, máximo 4 g al día. Menos de 50 kg: 15 mg/kg por toma, con tope diario POR PRECISAR.
+- **t12.** Dosis de paracetamol en fractura de cadera → Adulto de 50 kg o más: 1 g cada 6–8 h, máximo 4 g al día. Menos de 50 kg: 15 mg/kg por toma, con máximo de 2 g al día.
 - **t13.** Tromboprofilaxis con enoxaparina → 40 mg SC cada 24 h (máximo profiláctico). Con TFG o depuración de creatinina menor de 30 mL/min: 20 mg SC cada 24 h según su ficha técnica (la etiqueta de EE. UU. indica 30 mg); alternativa: heparina no fraccionada 5,000 UI SC cada 8–12 h. Inicio: 12 h o más después de la cirugía (CHEST 2012); con anestesia neuroaxial, primera dosis al menos 12 h tras la punción y al menos 4 h tras retirar el catéter (ASRA 2025). Duración de 28–35 días.
 - **t14.** Fármacos a evitar para prevenir delirium → Benzodiacepinas, anticolinérgicos y meperidina. Buscar y tratar dolor, retención urinaria, infección y estreñimiento.
 - **t15.** Ácido zoledrónico tras fractura de cadera → 5 mg IV una vez al año. Contraindicado con depuración de creatinina menor de 35 mL/min o hipocalcemia sin corregir. Primero medir y corregir vitamina D y calcio; aplicarlo al menos 2 semanas después de la cirugía (HORIZON-RFT).

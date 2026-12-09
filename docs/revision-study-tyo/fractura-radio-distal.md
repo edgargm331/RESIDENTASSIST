@@ -1,16 +1,16 @@
 # 2. Fractura distal de radio
 
-**Año:** R1 · **Tiempo:** 22 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fractura-radio-distal.json`
+**Año:** R1 · **Tiempo:** 22 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/fractura-radio-distal.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - AAOS/ASSH Management of Distal Radius Fractures (2020)
-- BOAST Distal radial fractures (POR PRECISAR)
+- BOA/BSSH BOAST: The Management of Distal Radial Fractures (2017)
 
 ## Resumen
 
-La fractura distal de radio es de las fracturas más frecuentes del adulto. La decisión central es si el patrón es estable y aceptable tras la reducción, o si requiere fijación. Se valora con parámetros radiográficos, edad, demanda funcional y lesiones asociadas. La GPC mexicana de CENETEC sobre este tema no se pudo verificar: clave y año POR PRECISAR.
+La fractura distal de radio es de las fracturas más frecuentes del adulto. La decisión central es si el patrón es estable y aceptable tras la reducción, o si requiere fijación. Se valora con parámetros radiográficos, edad, demanda funcional y lesiones asociadas. Marco nacional: GPC IMSS-534-11, Diagnóstico y tratamiento de fractura cerrada de la epífisis inferior del radio en los adultos mayores, e IMSS-636-13, Rehabilitación de fracturas distales de radio.
 
 ### Parámetros radiográficos
 - Valores normales aproximados: inclinación radial 22–23°, altura radial 11–12 mm, inclinación volar 11°. Varianza cubital cercana a neutra.
@@ -45,7 +45,7 @@ La fractura distal de radio es de las fracturas más frecuentes del adulto. La d
 - Descartar fractura de escafoides (sensibilidad en tabaquera) y lesión escafolunar.
 - Síndrome de túnel del carpo agudo: parestesias progresivas en territorio del mediano tras la fractura o la reducción; requiere descompresión urgente si no mejora.
 - Rotura del extensor largo del pulgar (EPL): puede aparecer semanas después, incluso en fracturas poco desplazadas; se trata con transferencia del extensor propio del índice.
-- Síndrome de dolor regional complejo (SDRC): criterios de Budapest. Vitamina C como prevención: indicación y dosis POR PRECISAR según la guía vigente.
+- Síndrome de dolor regional complejo (SDRC): criterios de Budapest. La vitamina C como prevención ya no se recomienda de rutina: AAOS/ASSH 2020 retiró la recomendación de 2009 por falta de beneficio consistente en ensayos aleatorizados.
 - Otras: consolidación viciosa, rigidez, irritación tendinosa por material de osteosíntesis.
 
 ### Perlas
@@ -70,7 +70,7 @@ La fractura distal de radio es de las fracturas más frecuentes del adulto. La d
 - **t12.** Resultado del ensayo WRIST en mayores de 60 años → WRIST (Chung et al., Plast Reconstr Surg 2020; mayores de 60 años): sin diferencia funcional a 12 meses entre placa volar, fijador externo y clavillos (aleatorizados); la cohorte de yeso (no aleatorizada) tuvo resultados funcionales satisfactorios pese a más consolidación viciosa.
 - **t13.** Señal de alarma neurológica tras reducir → Parestesias progresivas en territorio del nervio mediano: síndrome de túnel del carpo agudo, descompresión urgente si no mejora.
 - **t14.** Rotura del extensor largo del pulgar: manejo → Transferencia del extensor propio del índice; puede aparecer semanas después de una fractura poco desplazada.
-- **t15.** Diagnóstico del SDRC → Criterios de Budapest. Vitamina C como prevención: indicación y dosis POR PRECISAR según la guía.
+- **t15.** Diagnóstico del SDRC → Criterios de Budapest. La vitamina C preventiva ya no se recomienda de rutina (AAOS/ASSH 2020 retiró la recomendación de 2009).
 - **t16.** Lesiones asociadas a buscar siempre → DRUJ (estiloides cubital), fractura de escafoides, lesión escafolunar y compresión aguda del mediano.
 
 ## Preguntas (10)
@@ -127,7 +127,7 @@ Hombre de 58 años. Tras reducción de fractura de radio distal con yeso cerrado
 - **B)** Aplicar más vendaje compresivo
   - _Aumenta la presión sobre el túnel del carpo._
 - **C)** Dar vitamina C y observar
-  - _No trata la compresión; la vitamina C se relaciona con SDRC y su indicación es POR PRECISAR._
+  - _No trata la compresión; además, la vitamina C preventiva del SDRC ya no se recomienda de rutina (AAOS/ASSH 2020)._
 - ✅ **D)** Aflojar vendajes y yeso, colocar la muñeca en posición neutra y valorar descompresión urgente si no mejora
   - _Es un síndrome de túnel del carpo agudo hasta demostrar lo contrario; se alivia la compresión y se descomprime pronto si no cede._
 
@@ -197,7 +197,7 @@ Mujer de 70 años. Seis semanas después de una fractura de radio distal, tiene 
 - **B)** Criterios de Lafontaine
   - _Predicen inestabilidad de fractura, no SDRC._
 - ✅ **C)** Criterios de Budapest
-  - _Son los criterios diagnósticos clínicos del SDRC. El uso de vitamina C como prevención es POR PRECISAR según la guía vigente._
+  - _Son los criterios diagnósticos clínicos del SDRC. La vitamina C preventiva ya no se recomienda de rutina (AAOS/ASSH 2020)._
 - **D)** Clasificación de Gustilo
   - _Clasifica fracturas expuestas._
 

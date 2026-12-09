@@ -315,14 +315,14 @@ test("aprobar_contenido.mjs: dry-run por defecto, candados POR PRECISAR/fecha/fi
   }
 });
 
-test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md y no-aprobación automática", async () => {
+test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md y aprobaciones solo con fila del médico", async () => {
   const mod = await importMjs(AUDITAR_PATH);
   const report = mod.auditPorPrecisar(ROOT);
 
   assert.strictEqual(report.apps.length, 16);
   assert.strictEqual(report.study.modulos.length, 15);
   assert.strictEqual(report.study.totalTemas, 120);
-  assert.strictEqual(report.study.temasEnRevision.length, 10);
+  assert.strictEqual(report.study.temasEnRevision.length, 6);
   assert.strictEqual(report.bancos.apps.length, 3);
   assert.ok(report.totalGlobal > 0);
 
@@ -343,17 +343,32 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
   assert.match(guia, /Ver vista previa del resumen/);
   assert.match(guia, /consolidar_piloto\.mjs/);
 
-  // Confirmar que ningún tema de Study ni banco real pasó a "aprobado"
+  // Solo los temas con aprobación explícita del médico (fila 107) pueden estar "aprobado";
+  // cualquier otro aprobado sin fila en docs/DECISIONES-MEDICO.md hace fallar la prueba.
+  const APROBADOS_CON_FILA = {
+    "tyo/fractura-cadera.json": "2026-12-08",
+    "tyo/fractura-radio-distal.json": "2026-12-08",
+    "tyo/fracturas-expuestas.json": "2026-12-08",
+    "tyo/sindrome-compartimental.json": "2026-12-08"
+  };
+  const decisiones = fs.readFileSync(path.join(ROOT, "docs", "DECISIONES-MEDICO.md"), "utf8");
+  assert.match(decisiones, /^\| 107 \|/m, "falta la fila 107 que respalda las aprobaciones");
+  const aprobadosReales = {};
   for (const modName of fs.readdirSync(path.join(ROOT, "apps", "study", "contenido"))) {
     const dir = path.join(ROOT, "apps", "study", "contenido", modName);
     if (!fs.statSync(dir).isDirectory()) continue;
     for (const f of fs.readdirSync(dir)) {
       if (!f.endsWith(".json") || f === "temario.json") continue;
       const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
-      assert.notStrictEqual(j.estado, "aprobado", `${modName}/${f} no debe aprobarse automáticamente`);
-      assert.strictEqual(j.aprobado, null);
+      if (j.estado === "aprobado") {
+        aprobadosReales[`${modName}/${f}`] = j.aprobado;
+        assert.doesNotMatch(JSON.stringify(j), /POR PRECISAR/, `${modName}/${f} aprobado no debe conservar POR PRECISAR`);
+      } else {
+        assert.strictEqual(j.aprobado, null, `${modName}/${f} sin aprobar debe tener aprobado: null`);
+      }
     }
   }
+  assert.deepStrictEqual(aprobadosReales, APROBADOS_CON_FILA);
   for (const bankApp of ["enarm", "usmle", "mir"]) {
     const dataDir = path.join(ROOT, "apps", bankApp, "data");
     const ix = JSON.parse(fs.readFileSync(path.join(dataDir, "manifest-index.json"), "utf8"));

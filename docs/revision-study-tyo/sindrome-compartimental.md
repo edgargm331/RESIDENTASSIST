@@ -1,6 +1,6 @@
 # 4. Síndrome compartimental agudo
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/sindrome-compartimental.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/sindrome-compartimental.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -48,7 +48,7 @@ El síndrome compartimental agudo es el aumento de presión dentro de un compart
 ### Complicaciones y tiempos
 - Rabdomiólisis: pedir CK, creatinina, potasio y examen de orina; hidratación intensiva y vigilancia de hiperkalemia y de lesión renal aguda.
 - Contractura isquémica de Volkmann, déficit neurológico permanente, infección de las heridas de fasciotomía y amputación en casos tardíos.
-- El daño muscular irreversible se asocia a isquemia mayor de unas 6 horas (POR PRECISAR el tiempo exacto; la ventana varía con la temperatura, la presión y el músculo).
+- El daño muscular irreversible suele establecerse a partir de las 4–6 horas de isquemia; la ventana varía con la presión, la perfusión y el músculo, por lo que BOAST 2025 pide fasciotomía urgente sin esperar un plazo fijo.
 - La fasciotomía tardía (con músculo ya necrótico) aumenta la infección y el riesgo de sepsis; en esos casos se debe valorar con cuidado y sin retrasar la decisión.
 
 ### Perlas
@@ -74,7 +74,7 @@ El síndrome compartimental agudo es el aumento de presión dentro de un compart
 - **t12.** Fasciotomía de antebrazo → Incisión volar (con liberación del túnel del carpo si hace falta) y dorsal según los compartimentos afectados.
 - **t13.** Tres A del niño con sospecha de síndrome compartimental → Ansiedad, agitación y aumento de los requerimientos de analgésicos.
 - **t14.** Complicación sistémica principal por necrosis muscular → Rabdomiólisis: mioglobinuria, hiperkalemia y lesión renal aguda; pedir CK, potasio y creatinina e hidratar.
-- **t15.** Tiempo de isquemia muscular tolerada → El daño irreversible se asocia a unas 6 horas de isquemia (POR PRECISAR el tiempo exacto).
+- **t15.** Tiempo de isquemia muscular tolerada → El daño irreversible suele establecerse a partir de 4–6 horas de isquemia; no se espera un plazo fijo para la fasciotomía (BOAST 2025).
 - **t16.** ¿Se cierra la fasciotomía en el mismo acto? → No. Se deja abierta y se cierra de forma diferida o con injerto cuando ceda el edema.
 
 ## Preguntas (10)

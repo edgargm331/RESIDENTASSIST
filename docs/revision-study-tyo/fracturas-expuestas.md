@@ -1,6 +1,6 @@
 # 3. Fracturas expuestas
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fracturas-expuestas.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/fracturas-expuestas.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -30,22 +30,22 @@ Una fractura expuesta es una urgencia ortopédica: el hueso comunica con el exte
 
 ### Antibiótico temprano
 - Meta: primera dosis intravenosa lo antes posible y de preferencia en la primera hora desde la lesión o la llegada (BOAST 2017; TQIP 2015).
-- Tipos I y II: cefazolina 2 g IV como dosis inicial y luego cada 8 h; 3 g si pesa 120 kg o más. Niño: dosis por peso sin pasar la dosis del adulto (POR PRECISAR la dosis pediátrica). Ajuste renal de cefazolina: POR PRECISAR el umbral y el nuevo intervalo con guía institucional o farmacia.
+- Tipos I y II: cefazolina 2 g IV como dosis inicial y luego cada 8 h; 3 g si pesa 120 kg o más. Niño de 1 mes o más (ficha FDA): 25–50 mg/kg/día IV dividida cada 6–8 h, hasta 100 mg/kg/día en infección grave, sin pasar 2 g por dosis ni 6 g al día. Ajuste renal del adulto tras la dosis inicial completa (ficha FDA): depuración de 35–54 mL/min, dosis habitual cada 8 h o más; 11–34 mL/min, mitad de la dosis cada 12 h; 10 mL/min o menos, mitad de la dosis cada 18–24 h.
 - Tipo III: agregar a la cefazolina gentamicina 5 mg/kg IV cada 24 h. Con TFG menor de 50 mL/min la gentamicina se bloquea por nefrotoxicidad y se sustituye por ceftriaxona 1–2 g IV cada 24 h.
 - Contaminación telúrica o agrícola (tierra o fecal): agregar penicilina G sódica cristalina 4 millones de UI IV cada 4 h (o metronidazol 500 mg IV cada 8 h).
 - Alergia a betalactámicos: clindamicina 900 mg IV cada 8 h.
-- Duración: suspender a las 24 h tras el cierre de la herida en tipos I y II; en tipo III, a las 24 h tras la cobertura definitiva y sin pasar de 72 h cuando sea posible (EAST 2011; POR PRECISAR el límite exacto en la guía vigente de la institución).
+- Duración: suspender a las 24 h tras el cierre de la herida en tipos I y II; en tipo III, a las 24 h tras la cobertura definitiva y sin pasar de 72 h cuando sea posible (EAST 2011; AAOS/METRC 2022). No prolongar la profilaxis si no hay infección activa.
 
 ### Profilaxis antitetánica
 - Revisar el esquema de vacunación en toda fractura expuesta; la herida contaminada se considera de alto riesgo.
 - Esquema incompleto, desconocido o última dosis hace más de 5 años: aplicar toxoide tetánico (Td o Tdpa según disponibilidad).
-- Esquema incompleto o desconocido con herida de alto riesgo: agregar inmunoglobulina antitetánica humana en sitio distinto al toxoide (dosis habitual 250 UI IM; POR PRECISAR si corresponde una dosis mayor en contaminación extrema).
-- Seguir la NOM-036-SSA2-2012, Prevención y control de enfermedades: aplicación de vacunas, toxoides, faboterápicos (sueros) e inmunoglobulinas en el humano.
+- Esquema incompleto o desconocido con herida de alto riesgo: agregar inmunoglobulina antitetánica humana en sitio distinto al toxoide (250 UI IM en dosis única como profilaxis, según CDC y ficha técnica; la dosis de 500 UI corresponde al tratamiento del tétanos establecido).
+- Seguir la NOM-036-SSA2-2012, Prevención y control de enfermedades. Aplicación de vacunas, toxoides, faboterápicos (sueros) e inmunoglobulinas en el humano.
 
 ### Desbridamiento, irrigación y estabilización
 - Desbridamiento quirúrgico formal: extirpar tejido desvitalizado y contaminado hasta tener bordes que sangran; extender la herida si hace falta para ver el foco.
 - Tiempo (BOAST 2017): inmediato si hay contaminación grave (agrícola, acuática o de drenaje) o compromiso vascular; antes de 12 h en las demás de alta energía; antes de 24 h en las de baja energía.
-- Irrigación: solución salina fisiológica a baja presión, en cantidad suficiente (volumen exacto POR PRECISAR). FLOW (NEJM 2015): la presión de irrigación (alta, baja o muy baja) no cambió las reintervenciones; se prefiere baja presión por costo y seguridad. El jabón de castilla tuvo más reintervenciones que la solución salina.
+- Irrigación: solución salina fisiológica a baja presión, en cantidad suficiente hasta la limpieza macroscópica (volúmenes del protocolo FLOW: 3, 6 y 9 L para los tipos I, II y III). FLOW (NEJM 2015): la presión de irrigación (alta, baja o muy baja) no cambió las reintervenciones; se prefiere baja presión por costo y seguridad. El jabón de castilla tuvo más reintervenciones que la solución salina.
 - Fijación: definitiva en el primer tiempo solo si se logra la cobertura definitiva en el mismo tiempo (BOAST 2017); si no, fijación externa temporal más presión negativa como puente. También se prefiere la temporal si hay contaminación severa, inestabilidad fisiológica o necesidad de revascularizar primero (control de daños).
 - Lesión vascular: revascularizar rápido, con estabilización ósea previa o shunt temporal según el caso.
 
@@ -73,10 +73,10 @@ Una fractura expuesta es una urgencia ortopédica: el hueso comunica con el exte
 - **t4.** Diferencia entre IIIA, IIIB y IIIC → IIIA: cobertura posible con tejido local. IIIB: pérdida de tejido blando que requiere colgajo. IIIC: lesión arterial que requiere reparación.
 - **t5.** ¿Cuándo se asigna la clasificación definitiva? → En quirófano, tras el desbridamiento. La de urgencias es provisional.
 - **t6.** Meta de tiempo para el primer antibiótico → Lo antes posible; de preferencia dentro de la primera hora desde la lesión o llegada (BOAST 2017, TQIP 2015).
-- **t7.** Antibiótico base en fractura expuesta tipos I y II → Cefazolina IV: adulto 2 g como dosis inicial y luego cada 8 h (3 g si pesa 120 kg o más). Niño: dosis por peso sin pasar la del adulto (POR PRECISAR). Ajuste renal: POR PRECISAR.
+- **t7.** Antibiótico base en fractura expuesta tipos I y II → Cefazolina IV: adulto 2 g como dosis inicial y luego cada 8 h (3 g si pesa 120 kg o más). Niño: 25–50 mg/kg/día dividida cada 6–8 h (hasta 100 mg/kg/día si es grave), máximo 2 g por dosis. Ajuste renal tras la dosis inicial: depuración de 11–34 mL/min, mitad de la dosis cada 12 h; 10 mL/min o menos, mitad cada 18–24 h.
 - **t8.** ¿Qué se agrega en el tipo III? → Gentamicina 5 mg/kg IV cada 24 h; con TFG menor de 50 mL/min se sustituye por ceftriaxona 1–2 g IV cada 24 h.
 - **t9.** Contaminación telúrica o agrícola (tierra o fecal): ¿qué se añade? → Penicilina G sódica cristalina 4 millones de UI IV cada 4 h (o metronidazol 500 mg IV cada 8 h).
-- **t10.** Duración del antibiótico (EAST 2011) → 24 h tras el cierre en tipos I y II; en tipo III, 24 h tras la cobertura definitiva y de preferencia sin pasar de 72 h (POR PRECISAR el límite en la guía vigente).
+- **t10.** Duración del antibiótico (EAST 2011) → 24 h tras el cierre en tipos I y II; en tipo III, 24 h tras la cobertura definitiva y de preferencia sin pasar de 72 h (EAST 2011; AAOS/METRC 2022).
 - **t11.** Profilaxis antitetánica en fractura expuesta → Toxoide si el esquema es incompleto, desconocido o la última dosis fue hace más de 5 años; agregar inmunoglobulina antitetánica (250 UI IM, otro sitio) si esquema incompleto o desconocido con herida de alto riesgo.
 - **t12.** ¿Con qué se irriga una fractura expuesta? → Solución salina fisiológica a baja presión. FLOW (NEJM 2015): la presión (alta, baja o muy baja) no cambió las reintervenciones; se prefiere baja por costo y seguridad. El jabón de castilla tuvo más reintervenciones que la solución salina.
 - **t13.** ¿Cuándo se desbrida con urgencia (inmediata)? → Inmediato si hay contaminación grave (agrícola, acuática o de drenaje) o compromiso vascular; antes de 12 h en las demás de alta energía; antes de 24 h en las de baja energía (BOAST 2017).
