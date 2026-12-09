@@ -1,17 +1,17 @@
 # Arquitectura Fase 2 — Resident ID, Sincronización Cifrada E2E y Consultorio Lite
 
-> **PROPUESTA DE DISEÑO — SIN IMPLEMENTAR NI ACTIVAR COBRO HASTA CERRAR FASE 1.**
-> **Rumbo:** `docs/ROADMAP.md` (Fase 2 · Consultorio Lite + primer cobro) y `docs/DECISIONES-MEDICO.md` (filas 85 y 86: cifrado de extremo a extremo obligatorio; cobro solo tras piloto validado).
+> **ARQUITECTURA LISTA PARA ARRANCAR TRAS CIERRE DE FASE 1 (fila 115, 9 dic 2026) — SIN IMPLEMENTAR NI ACTIVAR COBRO HASTA CONFIRMAR INFRAESTRUCTURA.**
+> **Rumbo:** `docs/ROADMAP.md` (Fase 2 · Consultorio Lite + primer cobro) y `docs/DECISIONES-MEDICO.md` (filas 85, 86 y 115: cifrado de extremo a extremo obligatorio; Fase 1 cerrada y piloto omitido por el médico).
 > **Base técnica existente:** `core/ra-core-1.2.js` (AES-GCM 256 + PBKDF2-SHA256 600,000 iteraciones con soporte de `AAD`) y el Expediente cifrado local de `apps/receta/` (`ra_v1_receta_*`).
 
 ---
 
-## 1. Puertas de entrada desde Fase 1 (candados no negociables)
-No se despliega backend de cuentas, sincronización ni pasarela de cobro hasta cumplir simultáneamente los 4 criterios de salida de Fase 1 (`docs/ROADMAP.md`):
-1. **Uso medido del piloto cerrado:** ≥ 10 médicos activos durante 4 semanas consecutivas vía [`core/ra-metrics-1.0.js`](../core/ra-metrics-1.0.js) (Modo A local; Modo B solo si la opinión legal lo autoriza).
-2. **Calidad clínica:** 0 errores clínicos abiertos y revisión/aprobación humana del Dr. Garduño sobre las troncales (`Study`) y al menos 1 simulacro completo de 280 reactivos (`ENARM`).
-3. **Marco legal por escrito:** dictamen de abogado sobre [`docs/LEGAL-BORRADOR.md`](LEGAL-BORRADOR.md) (LFPDPPP 2025, clasificación COFEPRIS, consentimiento de audio y relación de encargados/proveedores).
-4. **Infraestructura de prueba:** canal de preproducción separado de `main` conforme a [`docs/GOBERNANZA-RELEASE.md`](GOBERNANZA-RELEASE.md).
+## 1. Puertas de entrada desde Fase 1 (estado al cierre, 9 dic 2026)
+Estado de los 4 criterios de Fase 1 (`docs/ROADMAP.md`, fila 115):
+1. **Piloto cerrado:** ⏭️ **omitido por autorización explícita del médico** (9 dic 2026, fila 115); `core/ra-metrics-1.0.js` Modo A permanece disponible opcionalmente en Ajustes del Hub `v0.21`.
+2. **Calidad clínica:** ✅ `Resident Study v1.6` con `120/120` temas aprobados (`0 POR PRECISAR`, filas 107–112), banco base `ENARM v1.13` con `280` reactivos + `66` perlas aprobados (fila 113) y puntos `#2`, `#3`, `#4`, `#5`, `#10` de `docs/DOSIS-CANONICAS.md` unificados (fila 114).
+3. **Marco legal publicado (Fase 1-D):** ✅ aviso de privacidad, términos de uso y aviso para pacientes aprobados por el médico y publicados offline en Hub `v0.21` ([`docs/LEGAL-BORRADOR.md`](LEGAL-BORRADOR.md), fila 115). Consultas evolutivas de Fase 2/Fase 4 permanecen documentadas en §5.
+4. **Infraestructura de prueba y definiciones pendientes:** construir Fase 2 en rama separada conforme a [`docs/GOBERNANZA-RELEASE.md`](GOBERNANZA-RELEASE.md) antes de promover a `main`, y confirmar las definiciones operativas del médico (proveedor backend E2EE, pasarela de cobro y canal de recordatorios).
 
 ---
 

@@ -12,7 +12,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.20 con 21 activas', info.live === '21' && /v0.20/.test(info.ver), info.live + ' ' + info.ver);
+  ok('Hub v0.21 con 21 activas', info.live === '21' && /v0.21/.test(info.ver), info.live + ' ' + info.ver);
   for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle', 'mir']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
@@ -206,11 +206,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.20', 'mg-assist-v1.13', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.21', 'mg-assist-v1.13', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v75')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v75: la caché tyo-assist-v75 contiene RACore, Escriba 1.1 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.20')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.20 contiene /core/ra-cie10-1.0.js, /core/ra-ritmo-1.0.js y /core/ra-metrics-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js') && hubCieCache.includes('/core/ra-metrics-1.0.js'), hubCieCache.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.21')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.21 contiene /core/ra-cie10-1.0.js, /core/ra-ritmo-1.0.js y /core/ra-metrics-1.0.js', hubCieCache.includes('/core/ra-cie10-1.0.js') && hubCieCache.includes('/core/ra-ritmo-1.0.js') && hubCieCache.includes('/core/ra-metrics-1.0.js'), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
@@ -867,7 +867,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('TyO v75 Escriba 1.1: consentimiento previo sin grabación activa antes de aceptar', tyoS1.ver === '1.1.0' && tyoS1.open && tyoS1.hasEsc && tyoS1.hasConsent && tyoS1.noRec && tyoS1.closed, JSON.stringify(tyoS1));
   }
 
-  // Hub v0.20 RAMetrics 1.0 (Modo A sin red): opt-in apagado por defecto, vista previa obligatoria, feedback numérico y reinicio
+  // Hub v0.21 RAMetrics 1.0 (Modo A sin red): opt-in apagado por defecto, vista previa obligatoria, feedback numérico y reinicio
   {
     await hub.click('#btn-settings');
     await hub.waitForTimeout(200);
@@ -900,7 +900,58 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       tot: window.RAMetrics.buildSummary().semanas_totales
     }));
     await hub.click('#btn-close-settings');
-    ok('Hub v0.20 RAMetrics 1.0: opt-in apagado por defecto, vista previa JSON sin PII/red y reinicio inline', !pil0.on && pil0.copyDis && pil0.dlDis && /ra-piloto-resumen/.test(pil1.txt) && /manual-offline-sin-red/.test(pil1.txt) && !pil1.copyDis && !pil1.dlDis && !pil2.on && pil2.tot === 0, JSON.stringify({ pil0, pil2 }));
+    ok('Hub v0.21 RAMetrics 1.0: opt-in apagado por defecto, vista previa JSON sin PII/red y reinicio inline', !pil0.on && pil0.copyDis && pil0.dlDis && /ra-piloto-resumen/.test(pil1.txt) && /manual-offline-sin-red/.test(pil1.txt) && !pil1.copyDis && !pil1.dlDis && !pil2.on && pil2.tot === 0, JSON.stringify({ pil0, pil2 }));
+  }
+
+  // Hub v0.21: modal legal offline (#modal-legal) — sin red, sin localStorage ni desbordamiento 390 px
+  {
+    const lsLegalBefore = JSON.stringify(await ls(hub));
+    let legalNetCalls = 0;
+    const onReq = () => { legalNetCalls++; };
+    hub.on('request', onReq);
+    await hub.click('#foot-open-legal');
+    await hub.waitForSelector('#modal-legal.open', { timeout: 4000 });
+    const leg1 = await hub.evaluate(() => {
+      const m = document.getElementById('modal-legal');
+      const dlg = m ? m.querySelector('.modal') : null;
+      return {
+        open: !!(m && m.classList.contains('open')),
+        txt: m ? (m.textContent || '') : '',
+        docOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        dlgOverflow: !!(dlg && dlg.scrollWidth > dlg.clientWidth)
+      };
+    });
+    await hub.click('#btn-close-legal');
+    await hub.waitForTimeout(150);
+    const closedByBtn = await hub.evaluate(() => !document.getElementById('modal-legal').classList.contains('open'));
+    await hub.click('#btn-settings');
+    await hub.waitForSelector('#modal-settings.open', { timeout: 4000 });
+    await hub.click('#btn-open-legal');
+    await hub.waitForSelector('#modal-legal.open', { timeout: 4000 });
+    const fromCfg = await hub.evaluate(() => ({
+      cfgClosed: !document.getElementById('modal-settings').classList.contains('open'),
+      legalOpen: document.getElementById('modal-legal').classList.contains('open')
+    }));
+    await hub.keyboard.press('Escape');
+    await hub.waitForTimeout(150);
+    const closedByEsc = await hub.evaluate(() => !document.getElementById('modal-legal').classList.contains('open'));
+    hub.off('request', onReq);
+    const lsLegalAfter = JSON.stringify(await ls(hub));
+    const hasFields = [
+      'Dr. Edgar Leonardo Garduño Martínez',
+      'Álvaro Obregón 366',
+      'Moroleón, Guanajuato',
+      '442 506 2370',
+      'edgargm331@gmail.com',
+      'Aviso de privacidad',
+      'Términos de uso',
+      'Aviso para pacientes'
+    ].every((s) => leg1.txt.includes(s));
+    ok(
+      'Hub v0.21: modal legal offline (Aviso de Privacidad, Términos y Escriba) sin red/localStorage/overflow',
+      leg1.open && hasFields && !/POR PRECISAR/i.test(leg1.txt) && !leg1.docOverflow && !leg1.dlgOverflow && closedByBtn && fromCfg.cfgClosed && fromCfg.legalOpen && closedByEsc && legalNetCalls === 0 && lsLegalBefore === lsLegalAfter,
+      JSON.stringify({ docOverflow: leg1.docOverflow, dlgOverflow: leg1.dlgOverflow, closedByBtn, fromCfg, closedByEsc, legalNetCalls })
+    );
   }
 
   // MG v1.7 Salud mental: ítem 9 PHQ-9 enlaza C-SSRS, candado anti-minimización y envío NOM-025 a nota

@@ -44,14 +44,14 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - ✅ Filas 89–92 aprobadas en `DECISIONES-MEDICO.md` (4 valores por defecto de `docs/PROPUESTA-ESCRIBA-AUDIO.md` y despliegue completo de Escriba 1.1 en las 15 apps clínicas).
 - ✅ Núcleo nuevo `core/ra-scribe-1.1.js` + `.css` (la `1.0` sigue inmutable) conectado en las **15/15 apps clínicas** (`MG v1.6.15`, `Cx v1.20`, `GyO v1.20`, `MI v1.20`, `Pedi v1.23`, `ORL v1.14`, `Oftalmo v1.14`, `Radio v1.11`, `Derma v1.7`, `UCI v1.7`, `Anest v1.19`, `Psiq v1.16`, `Geri v1.18`, `Urg v1.15` y `TyO v74` preservando contrato v31): **consentimiento previo** obligatorio antes de grabar, `MediaRecorder` + Wake Lock + IndexedDB temporal (`ra_v1_scribe_audio`, TTL 24 h, cero audio en `localStorage`/respaldos), `writeField` booleano y `AbortController` de 45 s en envíos/transcripción.
 - ✅ Candado estricto: `validateTranscribeResponse` exige Whisper (descarta Gemini o modelo vacío), limpieza local con `prepareForAi` y revisión clínica antes de armar `buildRequest` (cero audio hacia el LLM redactor). Audio en `Psiq v1.16` apagado por defecto (`allowPsiq: false`); `Pedi v1.23` nombra madre/padre/tutor.
-- ✅ **Puente v36 (`tyoassist-v29`, `560534f` + `cbf2ae6`, `130/130`) desplegado en Cloudflare:** `task: "transcribir"` usa únicamente Whisper (`handleTranscribe`, fallo cerrado sin enlace AI o con `MODEL_AUDIO` no Whisper, cero llamadas a Gemini y cero logs de audio/texto). Despliegue activo al 100 %: versión `808f48f3-314f-4262-a989-30da0f0a3367`; *dry-run* de `63.44 KiB` (`20.34 KiB` gzip), binding `AI` y modelos Whisper confirmados. Se verificaron los nombres de los Secrets requeridos sin leer sus valores; `GEMINI_ACTIVO` sigue en `no`. ⏳ Pendiente opinión legal antes del piloto.
+- ✅ **Puente v36 (`tyoassist-v29`, `560534f` + `cbf2ae6`, `130/130`) desplegado en Cloudflare:** `task: "transcribir"` usa únicamente Whisper (`handleTranscribe`, fallo cerrado sin enlace AI o con `MODEL_AUDIO` no Whisper, cero llamadas a Gemini y cero logs de audio/texto). Despliegue activo al 100 %: versión `808f48f3-314f-4262-a989-30da0f0a3367`; *dry-run* de `63.44 KiB` (`20.34 KiB` gzip), binding `AI` y modelos Whisper confirmados. Se verificaron los nombres de los Secrets requeridos sin leer sus valores; `GEMINI_ACTIVO` sigue en `no`. ✅ Legal aprobado y publicado en Hub `v0.21` (fila 115); piloto omitido por decisión del médico.
 - En PWA solo con pantalla abierta (Wake Lock); grabación con pantalla bloqueada queda para la app nativa (Fase 3).
 
-**D. Legal mínimo:** ⏳ aviso de privacidad y términos en el Hub; texto de frontera COFEPRIS en cada app; consulta con abogado sobre nueva LFPDPPP, COFEPRIS y audio (`docs/LEGAL-BORRADOR.md`).
+**D. Legal mínimo:** ✅ aviso de privacidad, términos de uso y aviso para pacientes (Escriba) aprobados por el médico y publicados en Hub `v0.21` (`#modal-legal`, 100 % offline, LFPDPPP vigente DOF 20-03-2025 / reforma 14-11-2025, `Calle Álvaro Obregón 366, Moroleón, Guanajuato, México`, `edgargm331@gmail.com`, Tel. `442 506 2370`, [`docs/LEGAL-BORRADOR.md`](LEGAL-BORRADOR.md), fila 115). Consultas evolutivas de Fase 2/Fase 4 (subencargados en nube, COFEPRIS/NOM-024, PFAE vs. persona moral) quedan documentadas para su fase.
 
-**E. Piloto cerrado:** ✅ módulo `core/ra-metrics-1.0.js` implementado en **Modo A (sin red, opt-in apagado por defecto, cero datos de pacientes y vista previa JSON obligatoria)** dentro del **Hub `v0.20`** (`docs/DECISIONES-MEDICO.md` fila 94, `docs/PROPUESTA-METRICAS-PILOTO.md`), además de la guía operativa [`docs/GUIA-PILOTO.md`](GUIA-PILOTO.md) y el consolidador offline anti-PII [`herramientas/piloto/consolidar_piloto.mjs`](../herramientas/piloto/consolidar_piloto.mjs). ⏳ Pendiente opinión legal previa (Fase 1-D), aprobación clínica mínima y arranque del piloto humano de 4 semanas con 10–20 colegas; Modo B opcional diferido.
+**E. Piloto cerrado:** ⏭️ **omitido por autorización explícita del médico** (9 dic 2026, fila 115) para avanzar directo a Fase 2. El módulo local opcional `core/ra-metrics-1.0.js` (Modo A sin red ni datos de pacientes, fila 94) permanece disponible en Ajustes del Hub `v0.21`, junto con [`docs/GUIA-PILOTO.md`](GUIA-PILOTO.md) y [`herramientas/piloto/consolidar_piloto.mjs`](../herramientas/piloto/consolidar_piloto.mjs).
 
-**Criterio de salida:** ≥ 10 usuarios activos 4 semanas seguidas; 0 errores clínicos abiertos; ✅ troncales (120/120 temas) y banco base ENARM (280 reactivos + 66 perlas) aprobados; ⏳ opinión legal por escrito.
+**Criterio de salida:** ✅ **Fase 1 cerrada (9 dic 2026, fila 115):** troncales (`120/120` temas) y banco base ENARM (`280` reactivos + `66` perlas) aprobados, Worker `v36` desplegado en Cloudflare, aviso legal aprobado y publicado en Hub `v0.21`, y piloto humano de 4 semanas omitido por decisión del médico. Luz verde para arrancar Fase 2 tras definir infraestructura y cobro (`docs/ARQUITECTURA-FASE2-E2E.md`).
 
 ### Fase 2 · Consultorio Lite + primer cobro (2027)
 - **Resident ID:** cuenta con passkey/MFA.
@@ -72,10 +72,10 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - Firma electrónica avanzada y NOM-151.
 - RAG sobre contenido **aprobado** + llamada a las calculadoras ya auditadas (la IA cita; el código calcula).
 
-## Qué hago primero (próximas versiones, una por cambio)
-1. Obtener revisión jurídica escrita de `docs/LEGAL-BORRADOR.md` y publicar los avisos solo después del visto bueno legal.
-2. Continuar la aprobación clínica por bloques: troncales de Resident Study y un simulacro ENARM de 280 reactivos.
-3. Iniciar el piloto de 4 semanas con 10–20 colegas cuando estén cerradas las puertas legal, clínica y técnica.
+## Qué hago primero (arranque de Fase 2, una versión por cambio)
+1. Confirmar las definiciones operativas pendientes de **Fase 2** (`docs/ARQUITECTURA-FASE2-E2E.md`): proveedor de backend (`Cloudflare Workers + D1 + R2` vs. `Supabase`), pasarela de cobro (`Stripe México` vs. `Mercado Pago`) y canal de recordatorios para Consultorio Lite.
+2. Iniciar **Hito 2.1** en rama de trabajo separada (`core/ra-e2ee-1.0.js`: envoltorio `DEK/KEK`, código de recuperación de 24 caracteres y pruebas determinísticas ES5 heredando invariantes de `RACore 1.2`).
+3. En paralelo (cuando el médico lo solicite), continuar la revisión clínica de Volúmenes 1–5 de ENARM (`1,428` reactivos), `USMLE`/`MIR` y puntos `#6`–`#14` de `docs/DOSIS-CANONICAS.md`.
 
 ## Verificación
 - Cada versión: autodiagnóstico 100 % oscuro/claro, `pruebas/e2e_ra.cjs` en verde, `node --test pruebas/`, 390 px, revisión de arquitecto (y auditor clínico si hay contenido).

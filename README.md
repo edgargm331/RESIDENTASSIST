@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.20
+# Resident Assist (`residentassist.app`) — v0.21
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -7,7 +7,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ```text
 ├── CNAME              residentassist.app
 ├── .nojekyll          GitHub Pages sirve los archivos tal cual
-├── index.html         Hub: selector, buscador, perfil del médico, puente IA y respaldo global
+├── index.html         Hub: selector, buscador, perfil del médico, puente IA, respaldo global y aviso legal offline
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
 └── apps/
