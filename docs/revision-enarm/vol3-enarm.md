@@ -1,6 +1,6 @@
 # Volumen 3 — Alta Complejidad, Críticos y Cirugía
 
-**Módulo:** voltres · **Estado:** Borrador · **Archivo:** `apps/enarm/data/vol3-enarm.json` · **Casos:** 91 · **Reactivos:** 280 · **F/M/D:** 112/153/15 · **Inglés:** 18
+**Módulo:** voltres · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/vol3-enarm.json` · **Casos:** 91 · **Reactivos:** 280 · **F/M/D:** 112/153/15 · **Inglés:** 18
 
 [← Volver al índice](LEEME.md)
 

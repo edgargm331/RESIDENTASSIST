@@ -45,13 +45,13 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | enarm | `gyo-alto-rendimiento.json` | casos | aprobado | 0 | [gyo-alto-rendimiento.md](revision-enarm/gyo-alto-rendimiento.md) |
 | enarm | `cx-alto-rendimiento.json` | casos | aprobado | 0 | [cx-alto-rendimiento.md](revision-enarm/cx-alto-rendimiento.md) |
 | enarm | `ingles-medico.json` | casos | aprobado | 0 | [ingles-medico.md](revision-enarm/ingles-medico.md) |
-| enarm | `vol1-enarm.json` | casos | borrador | 0 | [vol1-enarm.md](revision-enarm/vol1-enarm.md) |
-| enarm | `vol2-enarm.json` | casos | borrador | 0 | [vol2-enarm.md](revision-enarm/vol2-enarm.md) |
-| enarm | `vol3-enarm.json` | casos | borrador | 0 | [vol3-enarm.md](revision-enarm/vol3-enarm.md) |
-| enarm | `vol4-enarm.json` | casos | borrador | 0 | [vol4-enarm.md](revision-enarm/vol4-enarm.md) |
-| enarm | `vol5-enarm.json` | casos | borrador | 0 | [vol5-enarm.md](revision-enarm/vol5-enarm.md) |
+| enarm | `vol1-enarm.json` | casos | aprobado | 0 | [vol1-enarm.md](revision-enarm/vol1-enarm.md) |
+| enarm | `vol2-enarm.json` | casos | aprobado | 0 | [vol2-enarm.md](revision-enarm/vol2-enarm.md) |
+| enarm | `vol3-enarm.json` | casos | aprobado | 0 | [vol3-enarm.md](revision-enarm/vol3-enarm.md) |
+| enarm | `vol4-enarm.json` | casos | aprobado | 0 | [vol4-enarm.md](revision-enarm/vol4-enarm.md) |
+| enarm | `vol5-enarm.json` | casos | aprobado | 0 | [vol5-enarm.md](revision-enarm/vol5-enarm.md) |
 | enarm | `srs-perlas-mx.json` | perlas | aprobado | 0 | [srs-perlas-mx.md](revision-enarm/srs-perlas-mx.md) |
-| enarm | `srs-perlas-vol1-5.json` | perlas | borrador | 0 | [srs-perlas-vol1-5.md](revision-enarm/srs-perlas-vol1-5.md) |
+| enarm | `srs-perlas-vol1-5.json` | perlas | aprobado | 0 | [srs-perlas-vol1-5.md](revision-enarm/srs-perlas-vol1-5.md) |
 | usmle | `med.json` | casos | aprobado | 0 | [med.md](revision-usmle/med.md) |
 | usmle | `peds.json` | casos | aprobado | 0 | [peds.md](revision-usmle/peds.md) |
 | usmle | `obgyn.json` | casos | aprobado | 0 | [obgyn.md](revision-usmle/obgyn.md) |
@@ -85,7 +85,7 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | tyo | 9 | 9 | L3665: De dónde sale cada cálculo y protocolo, y cuándo se revisó contra la versión vigente. «Por precisar»: citas generales sin año. |
 | mi | 7 | 7 | L1950: ? "1) Gluconato de calcio 10 % 30 mL IV en 10 minutos , solo con cambios en el ECG (UK Kidney Association 2023, act. jul 2026); con digox... |
 | psiq | 7 | 7 | L2959: { id: "zolpidem", name: "Zolpidem", pres: "Tabletas 10 mg", defDose: "5–10 mg", defFreq: "VO al acostarse (máx. 2 semanas)", defDays: 14,... |
-| anest | 4 | 4 | L951: const LIQ_OBJETIVO_MSG = "Objetivo: balance cercano a cero (euvolemia). Sin reposición de ayuno si hubo líquidos claros hasta 2 h antes y... |
+| anest | 4 | 4 | L950: const LIQ_OBJETIVO_MSG = "Objetivo: balance cercano a cero (euvolemia). Sin reposición de ayuno si hubo líquidos claros hasta 2 h antes y... |
 | urg | 3 | 3 | L4637: var dx = ($("rx-dx").value // px.dx // "Por precisar").trim(); |
 
 ### Extractos de muestra en apps asistenciales
@@ -175,10 +175,10 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
   - `apps/psiq/index.html:5821`: g("metilfenidato").group === "I" && /POR PRECISAR/.test(g("zolpidem").legalNote) &&
   - `apps/psiq/index.html:6793`: String(s).split(/(POR PRECISAR)/).forEach(function (part) {
 - **anest (4):**
-  - `apps/anest/index.html:951`: const LIQ_OBJETIVO_MSG = "Objetivo: balance cercano a cero (euvolemia). Sin reposición de ayuno si hubo líquidos claros hasta 2 h antes y...
-  - `apps/anest/index.html:1415`: { id: "p-cesarea", titulo: "4. Anestesia Neuroaxial en Cesárea / Obstetricia", guia: "SOAP / ASA Obstetric 2016 · GPC CENETEC (clave y añ...
-  - `apps/anest/index.html:2708`: t("70. v1.15: lidocaína IV ≤ 1.5 mg/kg/h con aviso, equianalgesia sin buprenorfina ni nalbufina, líquidos sin reposición de ayuno con cla...
-  - `apps/anest/index.html:2719`: ANEST_PROTOCOLS.every((p) => /\d{4}/.test(p.guia)) && ANEST_PROTOCOLS.some((p) => /GPC CENETEC \(clave y año POR PRECISAR\)/.test(p.guia));
+  - `apps/anest/index.html:950`: const LIQ_OBJETIVO_MSG = "Objetivo: balance cercano a cero (euvolemia). Sin reposición de ayuno si hubo líquidos claros hasta 2 h antes y...
+  - `apps/anest/index.html:1414`: { id: "p-cesarea", titulo: "4. Anestesia Neuroaxial en Cesárea / Obstetricia", guia: "SOAP / ASA Obstetric 2016 · GPC CENETEC (clave y añ...
+  - `apps/anest/index.html:2727`: t("70. v1.15: lidocaína IV ≤ 1.5 mg/kg/h con aviso, equianalgesia sin buprenorfina ni nalbufina, líquidos sin reposición de ayuno con cla...
+  - `apps/anest/index.html:2738`: ANEST_PROTOCOLS.every((p) => /\d{4}/.test(p.guia)) && ANEST_PROTOCOLS.some((p) => /GPC CENETEC \(clave y año POR PRECISAR\)/.test(p.guia));
 - **urg (3):**
   - `apps/urg/index.html:4637`: var dx = ($("rx-dx").value // px.dx // "Por precisar").trim();
   - `apps/urg/index.html:4646`: "MÉDICO: " + (doc.name // "[Configurar en Ajustes → Perfil RIS]") + " / CÉD. PROF.: " + (doc.ced // "POR PRECISAR"),

@@ -1,6 +1,6 @@
 # Volumen 2 — Subespecialidades, Salud Pública y Transversales
 
-**Módulo:** voldos · **Estado:** Borrador · **Archivo:** `apps/enarm/data/vol2-enarm.json` · **Casos:** 91 · **Reactivos:** 283 · **F/M/D:** 122/145/16 · **Inglés:** 18
+**Módulo:** voldos · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/vol2-enarm.json` · **Casos:** 91 · **Reactivos:** 283 · **F/M/D:** 122/145/16 · **Inglés:** 18
 
 [← Volver al índice](LEEME.md)
 

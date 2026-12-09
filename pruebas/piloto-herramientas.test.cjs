@@ -386,27 +386,15 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
   assert.strictEqual(Object.keys(aprobadosReales).length, 120);
   assert.match(decisiones, /^\| 113 \|/m, "falta la fila 113 que respalda la aprobación del banco base ENARM");
   assert.match(decisiones, /^\| 118 \|/m, "falta la fila 118 que respalda la aprobación de USMLE y MIR");
-  const enarmBaseAprobados = new Set([
-    "mi-alto-rendimiento.json",
-    "pedi-alto-rendimiento.json",
-    "gyo-alto-rendimiento.json",
-    "cx-alto-rendimiento.json",
-    "ingles-medico.json",
-    "srs-perlas-mx.json"
-  ]);
+  assert.match(decisiones, /^\| 122 \|/m, "falta la fila 122 que respalda la aprobación completa ENARM Vol. 1–5");
   for (const bankApp of ["enarm", "usmle", "mir"]) {
     const dataDir = path.join(ROOT, "apps", bankApp, "data");
     const ix = JSON.parse(fs.readFileSync(path.join(dataDir, "manifest-index.json"), "utf8"));
     for (const b of ix.bancos) {
       const j = JSON.parse(fs.readFileSync(path.join(dataDir, b.archivo), "utf8"));
-      if ((bankApp === "enarm" && enarmBaseAprobados.has(b.archivo)) || bankApp === "usmle" || bankApp === "mir") {
-        assert.strictEqual(j.estado, "aprobado", `${bankApp}/${b.archivo} debe estar aprobado`);
-        assert.strictEqual(j.aprobado, "2026-12-09");
-        assert.doesNotMatch(JSON.stringify(j), /POR PRECISAR/, `${bankApp}/${b.archivo} aprobado no debe conservar POR PRECISAR`);
-      } else {
-        assert.strictEqual(j.estado, "borrador", `${bankApp}/${b.archivo} debe seguir en borrador`);
-        assert.strictEqual(j.aprobado, null);
-      }
+      assert.strictEqual(j.estado, "aprobado", `${bankApp}/${b.archivo} debe estar aprobado`);
+      assert.strictEqual(j.aprobado, "2026-12-09");
+      assert.doesNotMatch(JSON.stringify(j), /POR PRECISAR/, `${bankApp}/${b.archivo} aprobado no debe conservar POR PRECISAR`);
     }
   }
 });

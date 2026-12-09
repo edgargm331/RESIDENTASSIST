@@ -1,6 +1,6 @@
 # Volumen 1 — Troncal General y Urgencias ENARM
 
-**Módulo:** voluno · **Estado:** Borrador · **Archivo:** `apps/enarm/data/vol1-enarm.json` · **Casos:** 91 · **Reactivos:** 289 · **F/M/D:** 107/162/20 · **Inglés:** 18
+**Módulo:** voluno · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/vol1-enarm.json` · **Casos:** 91 · **Reactivos:** 289 · **F/M/D:** 107/162/20 · **Inglés:** 18
 
 [← Volver al índice](LEEME.md)
 

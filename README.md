@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.27
+# Resident Assist (`residentassist.app`) — v0.28
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -7,10 +7,10 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ```text
 ├── CNAME              residentassist.app
 ├── .nojekyll          GitHub Pages sirve los archivos tal cual
-├── inicio/index.html      Página de inicio comercial offline-first (v0.27, ENARM + Guardia), planes MXN + Pase Temporada $899, #sec-proximamente y enlaces Registro/Acceso/Offline
-├── diagnostico/index.html Embudo gratuito sin registro: 5 preguntas clínicas del banco base ENARM aprobado, brechas por área y enlace directo a Study/Temporada
+├── inicio/index.html      Página de inicio comercial offline-first (v0.28, ENARM + Guardia con 1,708 reactivos aprobados), planes MXN + Pase Temporada $899, #sec-proximamente y enlaces Registro/Acceso/Offline
+├── diagnostico/index.html Embudo gratuito sin registro: 5 preguntas clínicas del banco ENARM aprobado (1,708 reactivos), brechas por área y enlace directo a Study/Temporada
 ├── acceso/index.html      Portal dedicado de Iniciar sesión y Crear cuenta (Resident ID OTP/TOTP/Passkey, entrega cookie HttpOnly sin tokens y ?api= local)
-├── index.html             Hub v0.27: panel por plan (`#plan-session-bar` y `#sec-plan-workspace`), barra `#wedge-focus-bar`, CIE-10 bajo demanda, telemetría opt-in piloto, CSP cerrada y Fase 4
+├── index.html             Hub v0.28: panel por plan (`#plan-session-bar` y `#sec-plan-workspace`), bóveda IndexedDB (`RAVaultIDB`, AES-GCM-256 + WebAuthn PRF), CSP cerrada en 21 apps, `#wedge-focus-bar`, CIE-10 bajo demanda, telemetría opt-in y Fase 4
 ├── citas/index.html   Consultorio Lite: página pública de reservas sin PII clínica + recordatorio .ics RFC 5545 + enlace nube oficial
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
@@ -32,7 +32,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── uci/   UCI Assist v1.10  (96 pruebas · ajuste móvil 390 px · HC NOM-004 · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema», medicina crítica)
     ├── receta/ Recetario v1.33     (138 pruebas, Consultorio Lite citas en línea sin PII + citaRef, expediente NOM-004 cifrado, notas SOAP con adenda, descarga local HL7 FHIR R4 de notas emitidas vía `core/ra-fhir-r4-1.0.js` sin envío al backend; interoperabilidad técnica R4, no implica perfil DGIS ni certificación NOM-024)
     ├── study/ Resident Study v1.7 (64 pruebas, buscador RAG local trazable `RARagSearch 1.0.1` sobre 120 temas aprobados, audio offline `speechSynthesis`, enlace directo `#mod=&tema=`, motor SM-2, Plan + Ritmo)
-    ├── enarm/ ENARM Assist v1.14 (75 pruebas, esquema 1.1; arranca en banco base aprobado [94 casos / 280 reactivos + 66 perlas] + Vol. 1–5 marcados Borrador Beta con toggle opt-in, filtros volumen/dificultad/búsqueda, Plan + Ritmo)
+    ├── enarm/ ENARM Assist v1.15 (75 pruebas, esquema 1.1; banco completo 100 % aprobado [547 casos / 1,708 reactivos + 1,146 perlas, 0 POR PRECISAR], filtros volumen/dificultad/búsqueda, Plan + Ritmo)
     ├── usmle/ USMLE Assist v1.5 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; contenido aprobado fila 118, 0 POR PRECISAR)
     ├── mir/   MIR Assist v1.2    (71 pruebas, convocatoria 2026 [210 q / 270 min / +3/−1], Plan + Ritmo y perlas SM-2; contenido aprobado fila 118, 0 POR PRECISAR)
     └── tyo/   TyO Assist v75    (103 pruebas · Escriba 1.1 audio · puente v31 · nota a Expediente · «Estudiar este tema»)

@@ -1,4 +1,4 @@
-// Prueba E2E Inicio (/inicio/), Acceso (/acceso/), Diagnostico (/diagnostico/) y Panel por Plan (Hub v0.27)
+// Prueba E2E Inicio (/inicio/), Acceso (/acceso/), Diagnostico (/diagnostico/) y Panel por Plan (Hub v0.28)
 // Uso: BASE=http://localhost:8111 CLOUD=http://localhost:8789 node pruebas/e2e_inicio_acceso_planes.cjs
 "use strict";
 const { launch } = require("./_pw.cjs");
@@ -90,7 +90,7 @@ async function sendStripeWebhook(event) {
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "/acceso/ offline entra a Hub v0.27 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
+      "/acceso/ offline entra a Hub v0.28 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
       cloudAccBoot === 0 && lsAccBoot.length === 0 && offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
         /ENARM Pro/.test(lockMsg) && recCount === 6,
@@ -255,7 +255,7 @@ async function sendStripeWebhook(event) {
     });
     ok("Iniciar sesion en /acceso/?modo=login rehidrata sesion por cookie HttpOnly en / sin tokens en storage", loginRehyd.lbl.includes(email) && !loginRehyd.tokenLeaked, JSON.stringify(loginRehyd));
 
-    // Telemetria opt-in en nube desde Hub v0.27 con sesion activa en ctx2
+    // Telemetria opt-in en nube desde Hub v0.28 con sesion activa en ctx2
     await page.click("#btn-settings");
     await page.waitForSelector("#piloto-cloud-optin", { timeout: 4000 });
     await page.click("#piloto-cloud-optin");
@@ -278,7 +278,7 @@ async function sendStripeWebhook(event) {
     await page.click("#btn-close-settings");
     await ctx2.close();
 
-    // 5B. Hub v0.27: CIE-10 lazy-loaded y barra de enfoque 1 clic (#wedge-focus-bar)
+    // 5B. Hub v0.28: CIE-10 lazy-loaded y barra de enfoque 1 clic (#wedge-focus-bar)
     const ctx3 = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
     const pHub = await ctx3.newPage();
     pHub.on("pageerror", (e) => errs.push("hubV026: " + e.message));
@@ -302,7 +302,7 @@ async function sendStripeWebhook(event) {
     const cieLazyTxt = await pHub.textContent("#cie10-results");
     await pHub.click("#btn-close-cie10");
     ok(
-      "Hub v0.27 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
+      "Hub v0.28 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
       !coldLazy.hasCieBoot && coldLazy.hasWedgeBar && coldLazy.cardsAll === 21 &&
         nEnarmWedge === 3 && nGuardiaWedge === 9 && nAllWedge === 21 && /E11\.9/.test(cieLazyTxt),
       JSON.stringify({ coldLazy, nEnarmWedge, nGuardiaWedge, nAllWedge })
@@ -329,22 +329,24 @@ async function sendStripeWebhook(event) {
       `ls=${citasColdLs}, evil=${JSON.stringify(citasEvilCheck)}`
     );
 
-    // 5D. ENARM Assist v1.14: arranca en base aprobada (94 casos / 280 reactivos), toggle Beta desmarcado y Vol. 1-5 marcados Borrador Beta
+    // 5D. ENARM Assist v1.15: banco completo 100 % aprobado (547 casos / 1,708 reactivos / 1,146 perlas), arranca unificado en todos sin Borrador Beta
     const pEn = await ctx3.newPage();
-    pEn.on("pageerror", (e) => errs.push("enarmV114: " + e.message));
+    pEn.on("pageerror", (e) => errs.push("enarmV115: " + e.message));
     await pEn.goto(BASE + "/apps/enarm/", { waitUntil: "networkidle" });
-    await pEn.waitForSelector("#en-beta-toggle", { timeout: 6000 });
-    const enBetaDefault = await pEn.evaluate(() => !document.getElementById("en-beta-toggle").checked);
+    await pEn.waitForSelector("#hoy-body .alert.ok", { timeout: 6000 });
+    const enHoyTxt = await pEn.textContent("#hoy-body .alert.ok");
+    const enNoBetaToggle = await pEn.evaluate(() => !document.getElementById("en-beta-toggle"));
     await pEn.click('.nav-btn[data-tab="casos"]');
-    await pEn.waitForSelector('#f-vol [data-fv="base"].on', { timeout: 4000 });
-    const enBaseTxt = await pEn.textContent("#casos-body [data-practicar]");
-    await pEn.click('#f-vol [data-fv="vol1"]');
-    await pEn.waitForSelector('#f-vol [data-fv="vol1"].on', { timeout: 4000 });
-    const enVol1Txt = await pEn.textContent("#casos-body");
+    await pEn.waitForSelector('#f-vol [data-fv="todos"].on', { timeout: 4000 });
+    const enPracticarTxt = await pEn.textContent("#casos-body [data-practicar]");
+    const enCasosTxt = await pEn.textContent("#casos-body");
     ok(
-      "ENARM v1.14 separa base aprobada por defecto (94 casos / 280 reactivos, Beta opt-in) y marca Vol. 1-5 como Borrador Beta",
-      enBetaDefault && /94 casos\s*·\s*280 reactivos/.test(enBaseTxt) && /Borrador Beta/.test(enVol1Txt),
-      `betaDefault=${enBetaDefault}, baseBtn=${enBaseTxt}`
+      "ENARM v1.15 arranca unificado y 100 % aprobado (547 casos / 1,708 reactivos / 1,146 perlas, 0 Borrador Beta)",
+      enNoBetaToggle &&
+        /547 casos.*1,?708 reactivos.*1,?146 perlas.*0 pendientes/.test(enHoyTxt) &&
+        /547 casos\s*·\s*1,?708 reactivos/.test(enPracticarTxt) &&
+        !/Borrador Beta/.test(enCasosTxt),
+      `noToggle=${enNoBetaToggle}, hoy=${enHoyTxt}, btn=${enPracticarTxt}`
     );
     await ctx3.close();
 
@@ -406,6 +408,73 @@ async function sendStripeWebhook(event) {
       JSON.stringify({ enarmCardInfo: enarmCardInfo.href, anBootNoPdf, anTestsTitle })
     );
 
+    // 5G. Hub v0.28: boveda local IndexedDB AES-GCM (RAVaultIDB 1.0) migra SM-2 sin filtrar secretos ni tokens y purga limpio
+    const ctxIdb = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: "block" });
+    const pIdb = await ctxIdb.newPage();
+    pIdb.on("pageerror", (e) => errs.push("hubVaultIdb: " + e.message));
+    await pIdb.goto(BASE + "/", { waitUntil: "networkidle" });
+    await pIdb.waitForSelector("#btn-open-cloud", { timeout: 6000 });
+    const coldCheck = await pIdb.evaluate(async () => {
+      const dbs = typeof indexedDB.databases === "function" ? await indexedDB.databases() : [];
+      return {
+        ver: window.RAVaultIDB && window.RAVaultIDB.version,
+        hasIdbOnBoot: dbs.some((d) => d && d.name === "ra_v1_vault_idb"),
+        lsVaultLeak: Object.keys(localStorage).filter((k) => /cloud|sync|e2ee|token|vault_idb/i.test(k)).length
+      };
+    });
+    await pIdb.evaluate(() => {
+      localStorage.setItem("ra_v1_enarm_sm2_e2e", JSON.stringify({ step: 2, secreto: "CLI_SM2_CIFRADO" }));
+      localStorage.setItem("ra_cloud_token_e2e", "TOKEN_PROHIBIDO_NO_MIGRAR");
+    });
+    await pIdb.click("#btn-open-cloud");
+    await pIdb.click('#modal-cloud [data-cl-tab="vault"]');
+    await pIdb.fill("#cl-vault-pass", "clave-idb-e2e-2026");
+    await pIdb.click("#btn-cl-idb-migrate");
+    await pIdb.waitForFunction(
+      () => /migrados/.test((document.getElementById("cl-idb-status") || {}).textContent || ""),
+      { timeout: 8000 }
+    );
+    const migrateTxt = await pIdb.textContent("#cl-idb-status");
+    const idbRaw = await pIdb.evaluate(() => new Promise((resolve) => {
+      const req = indexedDB.open("ra_v1_vault_idb", 1);
+      req.onsuccess = () => {
+        const db = req.result;
+        const tx = db.transaction("records", "readonly");
+        const st = tx.objectStore("records");
+        const getAll = st.getAll();
+        getAll.onsuccess = () => {
+          const rows = getAll.result || [];
+          const jsonStr = JSON.stringify(rows);
+          db.close();
+          resolve({
+            count: rows.length,
+            hasCtIvAad: rows.every((r) => typeof r.ct === "string" && typeof r.iv === "string" && typeof r.aad === "string"),
+            leaksPlain: /CLI_SM2_CIFRADO|TOKEN_PROHIBIDO_NO_MIGR/.test(jsonStr)
+          });
+        };
+      };
+      req.onerror = () => resolve({ count: 0, hasCtIvAad: false, leaksPlain: true });
+    }));
+    await pIdb.click("#btn-cl-idb-clear");
+    await pIdb.waitForFunction(
+      () => /purgada \(0 registros\)/.test((document.getElementById("cl-idb-status") || {}).textContent || ""),
+      { timeout: 6000 }
+    );
+    const clearTxt = await pIdb.textContent("#cl-idb-status");
+    await ctxIdb.close();
+    ok(
+      "Hub v0.28 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
+      coldCheck.ver === "1.0.0" &&
+        !coldCheck.hasIdbOnBoot &&
+        coldCheck.lsVaultLeak === 0 &&
+        /1 registro\(s\) migrados.*total en bóveda local:\s*1/.test(migrateTxt) &&
+        idbRaw.count === 1 &&
+        idbRaw.hasCtIvAad &&
+        !idbRaw.leaksPlain &&
+        /purgada \(0 registros\)/.test(clearTxt),
+      JSON.stringify({ coldCheck, migrateTxt, idbRaw, clearTxt })
+    );
+
     // 6. Auditoria responsiva 390x844 y 1440x900 (oscuro y claro) en /inicio/, /acceso/, /diagnostico/ y /
     let respOk = true;
     const respDetails = [];
@@ -434,7 +503,7 @@ async function sendStripeWebhook(event) {
         }
       }
     }
-    ok("/inicio/, /acceso/, /diagnostico/ y / v0.27 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
+    ok("/inicio/, /acceso/, /diagnostico/ y / v0.28 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
     ok("Cero errores de JavaScript en E2E Inicio/Acceso/Planes", errs.length === 0, errs.join(" ; "));
   } finally {
     await b.close();

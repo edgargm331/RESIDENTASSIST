@@ -1,6 +1,6 @@
 # Volumen 4 — Especialidades Avanzadas y Normativa MX
 
-**Módulo:** volcuatro · **Estado:** Borrador · **Archivo:** `apps/enarm/data/vol4-enarm.json` · **Casos:** 90 · **Reactivos:** 288 · **F/M/D:** 30/156/102 · **Inglés:** 16
+**Módulo:** volcuatro · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/vol4-enarm.json` · **Casos:** 90 · **Reactivos:** 288 · **F/M/D:** 30/156/102 · **Inglés:** 16
 
 [← Volver al índice](LEEME.md)
 

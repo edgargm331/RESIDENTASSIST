@@ -1,6 +1,6 @@
 # Volumen 5 — Integración Clínica y Urgencias ENARM
 
-**Módulo:** volcinco · **Estado:** Borrador · **Archivo:** `apps/enarm/data/vol5-enarm.json` · **Casos:** 90 · **Reactivos:** 288 · **F/M/D:** 51/147/90 · **Inglés:** 16
+**Módulo:** volcinco · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/vol5-enarm.json` · **Casos:** 90 · **Reactivos:** 288 · **F/M/D:** 51/147/90 · **Inglés:** 16
 
 [← Volver al índice](LEEME.md)
 

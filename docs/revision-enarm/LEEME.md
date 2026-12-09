@@ -16,13 +16,13 @@ Hoja generada desde el contenido publicado con `node herramientas/enarm/revision
 | `gyo-alto-rendimiento.json` [Ginecología y Obstetricia — Alto Rendimiento ENARM](gyo-alto-rendimiento.md) | Aprobado 2026-12-09 | 19 | 59 | F/M/D 18/29/12 | 0 |
 | `cx-alto-rendimiento.json` [Cirugía General — Alto Rendimiento ENARM](cx-alto-rendimiento.md) | Aprobado 2026-12-09 | 16 | 50 | F/M/D 16/25/9 | 0 |
 | `ingles-medico.json` [Inglés Médico — Casos seriados ENARM](ingles-medico.md) | Aprobado 2026-12-09 | 14 | 32 | F/M/D 4/23/5 (32 inglés) | 0 |
-| `vol1-enarm.json` [Volumen 1 — Troncal General y Urgencias ENARM](vol1-enarm.md) | Borrador | 91 | 289 | F/M/D 107/162/20 (18 inglés) | 0 |
-| `vol2-enarm.json` [Volumen 2 — Subespecialidades, Salud Pública y Transversales](vol2-enarm.md) | Borrador | 91 | 283 | F/M/D 122/145/16 (18 inglés) | 0 |
-| `vol3-enarm.json` [Volumen 3 — Alta Complejidad, Críticos y Cirugía](vol3-enarm.md) | Borrador | 91 | 280 | F/M/D 112/153/15 (18 inglés) | 0 |
-| `vol4-enarm.json` [Volumen 4 — Especialidades Avanzadas y Normativa MX](vol4-enarm.md) | Borrador | 90 | 288 | F/M/D 30/156/102 (16 inglés) | 0 |
-| `vol5-enarm.json` [Volumen 5 — Integración Clínica y Urgencias ENARM](vol5-enarm.md) | Borrador | 90 | 288 | F/M/D 51/147/90 (16 inglés) | 0 |
+| `vol1-enarm.json` [Volumen 1 — Troncal General y Urgencias ENARM](vol1-enarm.md) | Aprobado 2026-12-09 | 91 | 289 | F/M/D 107/162/20 (18 inglés) | 0 |
+| `vol2-enarm.json` [Volumen 2 — Subespecialidades, Salud Pública y Transversales](vol2-enarm.md) | Aprobado 2026-12-09 | 91 | 283 | F/M/D 122/145/16 (18 inglés) | 0 |
+| `vol3-enarm.json` [Volumen 3 — Alta Complejidad, Críticos y Cirugía](vol3-enarm.md) | Aprobado 2026-12-09 | 91 | 280 | F/M/D 112/153/15 (18 inglés) | 0 |
+| `vol4-enarm.json` [Volumen 4 — Especialidades Avanzadas y Normativa MX](vol4-enarm.md) | Aprobado 2026-12-09 | 90 | 288 | F/M/D 30/156/102 (16 inglés) | 0 |
+| `vol5-enarm.json` [Volumen 5 — Integración Clínica y Urgencias ENARM](vol5-enarm.md) | Aprobado 2026-12-09 | 90 | 288 | F/M/D 51/147/90 (16 inglés) | 0 |
 | `srs-perlas-mx.json` [Perlas ENARM México — mazos de repaso espaciado](srs-perlas-mx.md) | Aprobado 2026-12-09 | 0 | 0 | 66 perlas (6 mazos) | 0 |
-| `srs-perlas-vol1-5.json` [Perlas ENARM Volúmenes 1–5 — Repaso Espaciado](srs-perlas-vol1-5.md) | Borrador | 0 | 0 | 1080 perlas (6 mazos) | 0 |
+| `srs-perlas-vol1-5.json` [Perlas ENARM Volúmenes 1–5 — Repaso Espaciado](srs-perlas-vol1-5.md) | Aprobado 2026-12-09 | 0 | 0 | 1080 perlas (6 mazos) | 0 |
 | **Total** | — | **547** | **1708** | **F/M/D 506/903/299 · 118 inglés · 1146 perlas** | **0** |
 
 ## Todo lo marcado «POR PRECISAR» (0)

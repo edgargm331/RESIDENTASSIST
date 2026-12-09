@@ -1,6 +1,6 @@
 # Perlas ENARM Volúmenes 1–5 — Repaso Espaciado
 
-**Módulo:** srsvol · **Estado:** Borrador · **Archivo:** `apps/enarm/data/srs-perlas-vol1-5.json` · **Perlas:** 1080 · **Mazos:** 6
+**Módulo:** srsvol · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/srs-perlas-vol1-5.json` · **Perlas:** 1080 · **Mazos:** 6
 
 [← Volver al índice](LEEME.md)
 

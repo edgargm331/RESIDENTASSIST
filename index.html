@@ -639,7 +639,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Guardias México</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.27</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.28</span></h1>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
@@ -835,7 +835,7 @@
     <div class="foot-watermark" aria-hidden="true">Resident Assist</div>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.27</span></div>
+        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.28</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -1159,6 +1159,16 @@
           </div>
           <div id="cl-sync-status" class="alert" style="margin-top:10px"></div>
         </div>
+        <div class="modal-section">
+          <h4>Bóveda local granular (IndexedDB AES-GCM + Biométrico PRF)</h4>
+          <p class="cfg-help">Resguarda progreso SM-2 y clínica en IndexedDB cifrado por registro (sin tokens) y permite asociar Passkey WebAuthn PRF cuando tu dispositivo lo soporte.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-idb-migrate">Migrar progreso a IndexedDB cifrado</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-idb-bio-enroll">Activar desbloqueo biométrico PRF</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-cl-idb-clear">Purgar IndexedDB local</button>
+          </div>
+          <div id="cl-idb-status" class="alert" style="margin-top:8px"></div>
+        </div>
       </div>
 
       <div class="cloud-panel" id="cl-panel-plans">
@@ -1428,6 +1438,7 @@
   <script src="./core/ra-ritmo-1.0.js"></script>
   <script src="./core/ra-metrics-1.0.js"></script>
   <script src="./core/ra-e2ee-1.0.js"></script>
+  <script src="./core/ra-vault-idb-1.0.js"></script>
   <script src="./core/ra-cloud-1.0.js"></script>
   <script src="./core/ra-sync-1.0.js"></script>
   <script src="./core/ra-clinic-1.0.js"></script>
@@ -1718,13 +1729,13 @@
           id: "enarm",
           name: "Preparación ENARM",
           appName: "ENARM Assist",
-          version: "v1.14",
+          version: "v1.15",
           status: "live",
           group: "spec",
           href: "./apps/enarm/",
           icon: "./apps/enarm/icon.svg",
           desc: "Preparación offline para el ENARM: 1,708 reactivos en 547 casos seriados y 1,146 perlas SM-2 (banco base aprobado: 280 reactivos + 66 perlas; Volúmenes 1–5 en borrador), plan de estudio de 14 días sincronizado con Ritmo, simulacros de 280/140/50 reactivos con pausa, búsqueda, filtros por volumen/dificultad/GPC-NOM y diagnóstico de brecha. No pertenece a la CIFRHS.",
-          tags: ["Base aprobada 280 · Vol. 1–5 Beta", "Plan · Simulacros · SRS", "75 pruebas"],
+          tags: ["1,708 reactivos aprobados", "Plan · Simulacros · SRS", "75 pruebas"],
           keywords: ["enarm", "examen", "nacional", "aspirantes", "residencias", "simulacro", "casos", "seriados", "perlas", "srs", "gpc", "nom", "cifrhs"]
         },
         {
@@ -3249,6 +3260,65 @@
             setCloudStatus("cl-sync-status", "Sincronización E2EE lista: subidos " + r.pushed + " · descargados " + r.pulled + " · conflictos resueltos " + r.conflictsResolved + ".", "ok");
           } catch (e) {
             setCloudStatus("cl-sync-status", e.message, "danger");
+          }
+        });
+      }
+      let localIdbVault = null;
+      let localIdbDek = null;
+      function getIdbVault() {
+        if (!window.RAVaultIDB) throw new Error("Módulo RAVaultIDB no disponible.");
+        if (!localIdbVault) localIdbVault = window.RAVaultIDB.createVault();
+        return localIdbVault;
+      }
+      async function ensureIdbDek() {
+        if (cloudDek) return cloudDek;
+        if (localIdbDek) return localIdbDek;
+        const pass = ($("cl-vault-pass") && $("cl-vault-pass").value) || "";
+        if (pass.length < 8) {
+          throw new Error("Desbloquea tu bóveda E2EE o escribe una frase maestra de al menos 8 caracteres arriba.");
+        }
+        if (!window.RAE2EE) throw new Error("Módulo RAE2EE no disponible.");
+        const created = await window.RAE2EE.createKeyBundle(pass);
+        localIdbDek = created && (created.key ? created : (created.dek || created));
+        return localIdbDek;
+      }
+      if ($("btn-cl-idb-migrate")) {
+        $("btn-cl-idb-migrate").addEventListener("click", async () => {
+          try {
+            const dek = await ensureIdbDek();
+            const vault = getIdbVault();
+            const res = await vault.migrateFromLocalStorage(localStorage, dek, dek.vaultId || "local");
+            const st = await vault.getStats();
+            setCloudStatus("cl-idb-status", "IndexedDB cifrado actualizado: " + res.migrated + " registro(s) migrados · total en bóveda local: " + st.totalRecords + ".", "ok");
+          } catch (e) {
+            setCloudStatus("cl-idb-status", (e && e.message) || "No se pudo migrar a IndexedDB.", "danger");
+          }
+        });
+      }
+      if ($("btn-cl-idb-bio-enroll")) {
+        $("btn-cl-idb-bio-enroll").addEventListener("click", async () => {
+          try {
+            const vault = getIdbVault();
+            if (!window.RAVaultIDB.isBiometricPrfSupported()) {
+              throw new Error("Tu navegador actual no expone WebAuthn PRF para desbloqueo biométrico.");
+            }
+            const rawDek = window.crypto.getRandomValues(new Uint8Array(32));
+            await vault.enrollBiometricUnlock(rawDek, {});
+            setCloudStatus("cl-idb-status", "Desbloqueo biométrico WebAuthn PRF registrado en IndexedDB.", "ok");
+          } catch (e) {
+            setCloudStatus("cl-idb-status", (e && e.message) || "No se pudo activar el desbloqueo biométrico PRF.", "danger");
+          }
+        });
+      }
+      if ($("btn-cl-idb-clear")) {
+        $("btn-cl-idb-clear").addEventListener("click", async () => {
+          try {
+            const vault = getIdbVault();
+            await vault.clearVault();
+            const st = await vault.getStats();
+            setCloudStatus("cl-idb-status", "Bóveda IndexedDB local purgada (" + st.totalRecords + " registros).", "ok");
+          } catch (e) {
+            setCloudStatus("cl-idb-status", (e && e.message) || "No se pudo purgar IndexedDB.", "danger");
           }
         });
       }

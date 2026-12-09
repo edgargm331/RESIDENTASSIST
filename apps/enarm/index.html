@@ -519,7 +519,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.14</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.15</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original alineado a Guías de Práctica Clínica (CENETEC) y Normas Oficiales Mexicanas vigentes, citadas en cada caso. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -533,7 +533,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.14 · Offline · Base aprobada (280 + 66) · Vol. 1–5 en Borrador Beta</div>
+    <div class="app-foot">ENARM Assist v1.15 · Offline · 547 casos · 1,708 reactivos · 1,146 perlas aprobadas</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -665,7 +665,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.14", cacheName: "enarm-v1.14", prefix: "ra_v1_enarm_", tests: 75, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.15", cacheName: "enarm-v1.15", prefix: "ra_v1_enarm_", tests: 75, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -713,8 +713,13 @@
 
     /* ================= Datos ================= */
     const VOL_MOD = { voluno: "vol1", voldos: "vol2", voltres: "vol3", volcuatro: "vol4", volcinco: "vol5" };
-    const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fV: "base", fQ: "", cLim: 60, fT: "todas", fD: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
-    function esBorradorBeta(D, c) { return !!(D && D.volDe && c && D.volDe[c.id] && D.volDe[c.id] !== "base"); }
+    const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fV: "todos", fQ: "", cLim: 60, fT: "todas", fD: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
+    function esBorradorBeta(D, c) {
+      if (!D || !c || !Array.isArray(D.bancos)) return false;
+      const vol = D.volDe && D.volDe[c.id];
+      if (!vol || vol === "base") return false;
+      return !D.bancos.some((b) => VOL_MOD[b.modulo] === vol && b.estado === "aprobado");
+    }
     function incluirBeta() { return !!lsGet(KE("incluir_beta"), false); }
     function casosActivosHoy(D) {
       if (!D || !Array.isArray(D.casos)) return [];
@@ -1169,7 +1174,10 @@
       const baseAprobada = bBase.length === 5 && bBase.every((b) => b.estado === "aprobado") && pBaseOk;
       const rxBase = bBase.reduce((a, b) => a + b.casos_seriados.reduce((s, c) => s + c.reactivos.length, 0), 0);
       const rxBeta = Object.keys(D.rx).length - rxBase;
-      h += baseAprobada ? '<div class="alert ok" style="margin-top:14px"><b>Banco base aprobado clínicamente:</b> ' + rxBase + " reactivos y 66 perlas listas para estudiar. <br/><label style=\"display:flex;align-items:flex-start;gap:8px;margin-top:8px;cursor:pointer\"><input type=\"checkbox\" id=\"en-beta-toggle\"" + (incluirBeta() ? " checked" : "") + " style=\"width:18px;height:18px;margin-top:2px;accent-color:var(--gold)\" /><span>Incluir <b>Volúmenes 1–5 (Borrador Beta)</b> en bloques rápidos (" + rxBeta + " reactivos pendientes de aprobación)</span></label></div>" : '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " reactivos y " + D.perlas.length + " perlas pendientes de aprobación del autor.</div>";
+      const todosAprobados = D.bancos.length >= 10 && D.bancos.every((b) => b.estado === "aprobado") && (D.perlasBancos || []).every((pf) => pf.estado === "aprobado");
+      h += todosAprobados
+        ? '<div class="alert ok" style="margin-top:14px"><b>Banco ENARM completo aprobado clínicamente:</b> ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " reactivos y " + D.perlas.length + " perlas SM-2 listas para estudiar (0 pendientes).</div>"
+        : (baseAprobada ? '<div class="alert ok" style="margin-top:14px"><b>Banco base aprobado clínicamente:</b> ' + rxBase + " reactivos y 66 perlas listas para estudiar. <br/><label style=\"display:flex;align-items:flex-start;gap:8px;margin-top:8px;cursor:pointer\"><input type=\"checkbox\" id=\"en-beta-toggle\"" + (incluirBeta() ? " checked" : "") + " style=\"width:18px;height:18px;margin-top:2px;accent-color:var(--gold)\" /><span>Incluir <b>Volúmenes 1–5 (Borrador Beta)</b> en bloques rápidos (" + rxBeta + " reactivos pendientes de aprobación)</span></label></div>" : '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " reactivos y " + D.perlas.length + " perlas pendientes de aprobación del autor.</div>");
       $("hoy-body").innerHTML = h;
     }
 
@@ -1424,7 +1432,7 @@
 
     /* ================= Pestaña Casos ================= */
     const ETQ = [["gpc", "Solo GPC/NOM"], ["ingles", "Solo Inglés Médico"], ["alto", "Alto rendimiento"], ["errores", "Solo mis errores"], ["noResueltos", "No resueltos"]];
-    const VOL_CHIPS = [["base", "Aprobado (94)"], ["todos", "Todos (inc. Beta)"], ["vol1", "Vol. 1 (Beta)"], ["vol2", "Vol. 2 (Beta)"], ["vol3", "Vol. 3 (Beta)"], ["vol4", "Vol. 4 (Beta)"], ["vol5", "Vol. 5 (Beta)"]];
+    const VOL_CHIPS = [["todos", "Todos (547)"], ["base", "Base (94)"], ["vol1", "Vol. 1 (91)"], ["vol2", "Vol. 2 (91)"], ["vol3", "Vol. 3 (91)"], ["vol4", "Vol. 4 (90)"], ["vol5", "Vol. 5 (90)"]];
     function renderCasos() {
       const D = S.D; if (!D) return;
       const R = resp();
@@ -1896,7 +1904,7 @@
             !!cadk && /3\.5 mEq\/L/.test(cadk.r.opciones[cadk.r.correcta]) &&
             !!pp && /CONTRAINDICADO realizar tacto vaginal/.test(pp.r.opciones[pp.r.correcta]);
         });
-        await t("71. Bancos v1.13: 6 bancos base aprobados (280 reactivos + 66 perlas), Vol. 1–5 en borrador sin sesgo y anclas base", () => {
+        await t("71. Bancos v1.15: 12 JSON (base + Vol. 1–5 + perlas) 100 % aprobados, sin sesgo ni POR PRECISAR y anclas clínicas", () => {
           if (!S.D) return false;
           const sg = SCH.sesgoCorrectas(S.D.bancos);
           const baseCasos = S.D.bancos.filter((b) => !VOL_MOD[b.modulo]);
@@ -1905,10 +1913,10 @@
           const pVol = (S.D.perlasBancos || []).find((p) => (p.perlas || []).length > 66);
           const baseOk = baseCasos.length === 5 && baseCasos.every((b) => b.estado === "aprobado" && b.aprobado === "2026-12-09" && !/POR PRECISAR/.test(JSON.stringify(b))) &&
             !!pBase && pBase.estado === "aprobado" && pBase.aprobado === "2026-12-09" && !/POR PRECISAR/.test(JSON.stringify(pBase));
-          const volBorrador = volCasos.length === 5 && volCasos.every((b) => b.estado === "borrador" && b.aprobado === null) &&
-            !!pVol && pVol.estado === "borrador" && pVol.aprobado === null;
+          const volAprobados = volCasos.length === 5 && volCasos.every((b) => b.estado === "aprobado" && b.aprobado === "2026-12-09" && !/POR PRECISAR/.test(JSON.stringify(b))) &&
+            !!pVol && pVol.estado === "aprobado" && pVol.aprobado === "2026-12-09" && !/POR PRECISAR/.test(JSON.stringify(pVol));
           const acg = S.D.rx.enarm_mi_c025_r2, pcm = S.D.rx.enarm_pedi_c020_r3, sep = S.D.rx.enarm_gyo_c019_r2;
-          return S.D.casos.length === 547 && sg.total === 1708 && S.D.perlas.length === 1146 && baseOk && volBorrador && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
+          return S.D.casos.length === 547 && sg.total === 1708 && S.D.perlas.length === 1146 && baseOk && volAprobados && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
             !!acg && /1 mg\/kg\/día.*60 mg\/día/.test(acg.r.opciones[acg.r.correcta]) &&
             !!pcm && /15 mg\/kg por toma.*1,000 mg por toma/.test(pcm.r.opciones[pcm.r.correcta]) &&
             !!sep && /1 a 2 L IV/.test(sep.r.opciones[sep.r.correcta]);
@@ -1942,14 +1950,13 @@
           const dm = indexar([bMi], [perlasP, pExtra]);
           return v1.length === 91 && busq.length >= 2 && dm.perlas.length === 31 && dm.mazos.length === 2;
         });
-        await t("74. Separación v1.14: filtro inicial base aprobada (94 casos / 280 reactivos) y Vol. 1–5 marcados Beta", () => {
+        await t("74. ENARM v1.15 completo aprobado: 547 casos / 1,708 reactivos / 1,146 perlas y filtro inicial todos", () => {
           if (!S.D) return false;
-          store.removeItem(KE("incluir_beta"));
-          const activosBase = casosActivosHoy(S.D);
-          const rxBaseN = activosBase.reduce((a, c) => a + c.reactivos.length, 0);
+          const activos = casosActivosHoy(S.D);
+          const rxN = activos.reduce((a, c) => a + c.reactivos.length, 0);
           const v1Case = S.D.casos.find((c) => S.D.volDe[c.id] === "vol1");
           const baseCase = S.D.casos.find((c) => S.D.volDe[c.id] === "base");
-          return S.fV === "base" && activosBase.length === 94 && rxBaseN === 280 && !!v1Case && esBorradorBeta(S.D, v1Case) && !!baseCase && !esBorradorBeta(S.D, baseCase);
+          return S.fV === "todos" && activos.length === 547 && rxN === 1708 && S.D.perlas.length === 1146 && !!v1Case && !esBorradorBeta(S.D, v1Case) && !!baseCase && !esBorradorBeta(S.D, baseCase);
         });
         await t("75. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
