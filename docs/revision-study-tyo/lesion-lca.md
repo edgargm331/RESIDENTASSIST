@@ -1,11 +1,12 @@
 # 11. Lesión del ligamento cruzado anterior
 
-**Año:** R2 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/lesion-lca.json`
+**Año:** R2 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/lesion-lca.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - AAOS Clinical Practice Guideline: Management of Anterior Cruciate Ligament Injuries (aprobada en agosto de 2022) (2022)
+- 2018 International Olympic Committee consensus statement on paediatric anterior cruciate ligament injuries (2018)
 
 ## Resumen
 
@@ -42,7 +43,7 @@ La lesión del LCA suele ocurrir por un mecanismo sin contacto: desaceleración,
 
 ### Rehabilitación, retorno al deporte y esqueleto inmaduro
 - Rehabilitación temprana: control del derrame, extensión completa, activación del cuádriceps y carga progresiva según el protocolo del cirujano.
-- El retorno al deporte se decide por criterios funcionales (fuerza, saltos, control neuromuscular, confianza psicológica) y no solo por el calendario; la evidencia observacional favorece esperar alrededor de 9 meses o más para deportes de pivote (POR PRECISAR: confirmar el dato en la guía).
+- El retorno al deporte se decide por criterios funcionales (fuerza, saltos, control neuromuscular, confianza psicológica) y no solo por el calendario; la evidencia observacional favorece esperar alrededor de 9 meses o más para deportes de pivote (como mínimo 9 meses en adultos; en jóvenes, retrasar deportes de pivote hasta al menos 12 meses según consenso IOC).
 - En niños y adolescentes con fisis abiertas el manejo conservador prolongado se asocia con nuevas lesiones meniscales y cartilaginosas; existen técnicas que respetan la fisis o transfisarias modificadas.
 - En esqueleto inmaduro evita bloques óseos y fijación que crucen la fisis y vigila deformidad angular y discrepancia de longitud.
 
@@ -247,7 +248,7 @@ Se discute el injerto. Es un atleta joven que casi no se hinca en su trabajo. Pr
   - _En atletas jóvenes el aloinjerto se asocia con mayor tasa de falla._
 
 ### Nodo `fin` (final)
-Se reconstruye el LCA con autoinjerto y se repara el menisco. La rehabilitación avanza con criterios funcionales y el retorno a deportes de pivote se autoriza cuando cumple fuerza, saltos, control neuromuscular y confianza, alrededor de 9 meses o más (POR PRECISAR). Enseñanza: confirma con exploración y RM, optimiza la rodilla antes de operar y elige el injerto según el paciente.
+Se reconstruye el LCA con autoinjerto y se repara el menisco. La rehabilitación avanza con criterios funcionales y el retorno a deportes de pivote se autoriza cuando cumple fuerza, saltos, control neuromuscular y confianza, alrededor de 9 meses o más ; en jóvenes, al menos 12 meses (consenso IOC 2018). Enseñanza: confirma con exploración y RM, optimiza la rodilla antes de operar y elige el injerto según el paciente.
 
 ### Nodo `fin_mal` (final)
 La decisión elegida expone al paciente a un riesgo evitable: nuevas lesiones, rigidez, falla del injerto o daño meniscal. Revisa el caso: explora, confirma con imagen, optimiza la rodilla y elige el tratamiento según inestabilidad, demanda y lesiones asociadas.

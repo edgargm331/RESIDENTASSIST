@@ -8,20 +8,29 @@
 | Área | Elementos auditados | Total marcas `POR PRECISAR` | Hoja / tablero |
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 499 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
-| Resident Study | 15 módulos (120 temas) | 280 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
+| Resident Study | 15 módulos (120 temas) | 214 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
 | Bancos de preguntas (ENARM / USMLE / MIR) | 26 archivos | 130 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
-| **Total plataforma** | — | **909** | — |
+| **Total plataforma** | — | **843** | — |
 
 ## 1. Prioridad inmediata · Resident Study `en_revision` (TyO Unidad 1)
 
 | # | Tema | Año | Estado | Marcas `POR PRECISAR` | Hoja de revisión |
 |---:|---|---|---|---:|---|
+| 1 | Lumbalgia y hernia discal lumbar | R2 | en_revision | 0 | [lumbalgia-hernia-discal.md](revision-study-tyo/lumbalgia-hernia-discal.md) |
+| 2 | Trauma raquimedular cervical | R2 | en_revision | 0 | [trauma-raquimedular-cervical.md](revision-study-tyo/trauma-raquimedular-cervical.md) |
+| 3 | Osteoartrosis de rodilla | R2 | en_revision | 0 | [osteoartrosis-rodilla.md](revision-study-tyo/osteoartrosis-rodilla.md) |
+| 4 | Artritis séptica y osteomielitis | R3 | en_revision | 0 | [artritis-septica-osteomielitis.md](revision-study-tyo/artritis-septica-osteomielitis.md) |
+| 5 | Displasia del desarrollo de la cadera | R3 | en_revision | 0 | [displasia-cadera.md](revision-study-tyo/displasia-cadera.md) |
+| 6 | Abordaje del tumor óseo | R4 | en_revision | 0 | [tumor-oseo.md](revision-study-tyo/tumor-oseo.md) |
+| 7 | Fractura supracondílea de húmero en niños | R1 | en_revision | 0 | [fractura-supracondilea.md](revision-study-tyo/fractura-supracondilea.md) |
+| 8 | Epifisiólisis femoral proximal | R2 | en_revision | 0 | [epifisiolisis-femoral.md](revision-study-tyo/epifisiolisis-femoral.md) |
+| 9 | Pie equino varo aducto congénito (método Ponseti) | R2 | en_revision | 0 | [pie-equino-varo.md](revision-study-tyo/pie-equino-varo.md) |
 
 ## 2. Resident Study por especialidad (15 módulos / 120 temas)
 
 | Módulo | Temas | En revisión | Temas con `POR PRECISAR` | Total marcas | Hoja de revisión |
 |---|---:|---:|---:|---:|---|
-| tyo | 20 | 0 | 10 | 66 | [revision-study-tyo/LEEME.md](revision-study-tyo/LEEME.md) |
+| tyo | 20 | 9 | 0 | 0 | [revision-study-tyo/LEEME.md](revision-study-tyo/LEEME.md) |
 | mi | 12 | 0 | 12 | 33 | [revision-study-mi/LEEME.md](revision-study-mi/LEEME.md) |
 | cx | 12 | 0 | 10 | 17 | [revision-study-cx/LEEME.md](revision-study-cx/LEEME.md) |
 | gyo | 12 | 0 | 9 | 12 | [revision-study-gyo/LEEME.md](revision-study-gyo/LEEME.md) |

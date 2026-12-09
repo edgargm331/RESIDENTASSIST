@@ -355,7 +355,17 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
     "tyo/fracturas-pelvis.json": "2026-12-08",
     "tyo/fractura-diafisaria-femur.json": "2026-12-08",
     "tyo/fractura-meseta-tibial.json": "2026-12-08",
-    "tyo/fractura-tobillo.json": "2026-12-08"
+    "tyo/fractura-tobillo.json": "2026-12-08",
+    "tyo/lesion-lca.json": "2026-12-08",
+    "tyo/lumbalgia-hernia-discal.json": "2026-12-08",
+    "tyo/trauma-raquimedular-cervical.json": "2026-12-08",
+    "tyo/osteoartrosis-rodilla.json": "2026-12-08",
+    "tyo/artritis-septica-osteomielitis.json": "2026-12-08",
+    "tyo/displasia-cadera.json": "2026-12-08",
+    "tyo/tumor-oseo.json": "2026-12-08",
+    "tyo/fractura-supracondilea.json": "2026-12-08",
+    "tyo/epifisiolisis-femoral.json": "2026-12-08",
+    "tyo/pie-equino-varo.json": "2026-12-08"
   };
   const decisiones = fs.readFileSync(path.join(ROOT, "docs", "DECISIONES-MEDICO.md"), "utf8");
   assert.match(decisiones, /^\| 107 \|/m, "falta la fila 107 que respalda las aprobaciones");

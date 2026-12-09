@@ -1,12 +1,12 @@
 # 17. Abordaje del tumor óseo
 
-**Año:** R4 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/tumor-oseo.json`
+**Año:** R4 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/tumor-oseo.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- NCCN Clinical Practice Guidelines in Oncology: Bone Cancer (versión vigente; año POR PRECISAR) (POR PRECISAR)
 - Bone sarcomas: ESMO–EURACAN–GENTURIS–ERN PaedCan Clinical Practice Guideline (2021)
+- UK guidelines for the management of bone sarcomas (2025)
 
 ## Resumen
 

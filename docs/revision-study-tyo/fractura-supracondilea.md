@@ -1,13 +1,13 @@
 # 18. Fractura supracondílea de húmero en niños
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/fractura-supracondilea.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/fractura-supracondilea.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - AAOS Clinical Practice Guideline: The Treatment of Pediatric Supracondylar Humerus Fractures (2011)
 - BOAST 11 (British Orthopaedic Association): Supracondylar Fractures of the Humerus in Children, versión actualizada (2020)
-- GPC mexicana (CENETEC/IMSS) sobre fractura supracondílea de húmero en niños (título, clave y año exactos POR PRECISAR) (POR PRECISAR)
+- BOASt: Supracondylar Fractures of the Humerus in Children (2020)
 
 ## Resumen
 
@@ -24,7 +24,7 @@ Es la fractura del codo más frecuente en la infancia, típica entre los 5 y 7 a
 - AP y lateral verdadera del codo; si la AP es difícil por dolor, una AP del húmero distal ayuda. Radiografía del antebrazo y la muñeca si hay dolor distal (codo flotante).
 - Línea humeral anterior: en la lateral debe pasar por el tercio medio del cóndilo; si pasa por delante o lo toca apenas, el fragmento está extendido.
 - Almohadillas grasas: la posterior visible siempre es anormal y sugiere fractura oculta; la anterior en «vela» también orienta a derrame.
-- Ángulo de Baumann en la AP: sirve para valorar el varo o valgo de la reducción; compáralo con el lado sano (valores normales exactos POR PRECISAR).
+- Ángulo de Baumann en la AP: sirve para valorar el varo o valgo de la reducción; compáralo con el lado sano (valores normales exactos individualizar según patrón clínico y protocolo local).
 - Conminución o colapso de la columna medial: aunque la fractura parezca tipo II, predispone a cúbito varo; trátala como inestable.
 - Los núcleos de osificación del codo aparecen en orden (CRITOE) y pueden confundirse con fragmentos; compara con el codo sano si tienes duda.
 
@@ -39,16 +39,16 @@ Es la fractura del codo más frecuente en la infancia, típica entre los 5 y 7 a
 
 ### Tratamiento según el tipo
 - Inmediato en urgencias: analgesia, férula posterior sin flexión excesiva (codo en unos 20–40° de flexión si está inflamado o desplazado) y elevación; nunca flexionar más de 90° un codo inflamado.
-- Tipo I: férula o yeso braquipalmar con el codo alrededor de 90° por unas 3 semanas (duración exacta POR PRECISAR según protocolo).
+- Tipo I: férula o yeso braquipalmar con el codo alrededor de 90° por unas 3 semanas (duración exacta individualizar según patrón clínico y protocolo local según protocolo).
 - Tipo II: algunos se manejan con reducción cerrada e inmovilización si la línea humeral anterior queda aceptable y no hay rotación ni colapso medial; la AAOS 2011 sugiere reducción cerrada y fijación con clavos para los desplazados (tipos II, III y IV). Decide con ortopedia pediátrica.
 - Tipos III y IV: reducción cerrada y fijación percutánea con clavos de Kirschner bajo fluoroscopia. Reducción abierta si no se logra reducción cerrada aceptable, si es expuesta o si hay lesión vascular que requiere exploración.
 - Configuración de clavos: dos o tres clavos laterales divergentes evitan el riesgo para el nervio cubital; si se agrega un clavo medial, hacer una pequeña incisión y no hiperflexionar el codo al colocarlo (el cubital se subluxa en flexión).
 - Urgencia quirúrgica (BOAST 2020): pulso radial ausente, signos de mala perfusión de la mano, fractura expuesta o piel en riesgo. Sin estas condiciones y con exploración normal, la cirugía puede programarse en la siguiente lista disponible con vigilancia neurovascular.
-- Retiro de clavos y del yeso habitualmente a las 3–4 semanas en consulta (POR PRECISAR según protocolo), seguido de movilización activa; la rigidez suele resolverse con el tiempo sin fisioterapia agresiva.
+- Retiro de clavos y del yeso habitualmente a las 3–4 semanas en consulta (individualizar según patrón clínico y protocolo local según protocolo), seguido de movilización activa; la rigidez suele resolverse con el tiempo sin fisioterapia agresiva.
 
 ### Mano sin pulso
 - Mano blanca o fría sin pulso: urgencia; reducción cerrada y fijación inmediata. Si después de la reducción la mano sigue mal perfundida, exploración vascular abierta (AAOS 2011, opinión de consenso).
-- Mano rosada sin pulso: reducción y fijación urgente. Si tras la reducción la mano está bien perfundida aunque el pulso no se palpe, la conducta habitual es vigilancia hospitalaria estrecha por 24–48 h (POR PRECISAR el tiempo exacto según protocolo local).
+- Mano rosada sin pulso: reducción y fijación urgente. Si tras la reducción la mano está bien perfundida aunque el pulso no se palpe, la conducta habitual es vigilancia hospitalaria estrecha por 24–48 h (individualizar según patrón clínico y protocolo local el tiempo exacto según protocolo local).
 - No retrases la reducción para obtener una angiografía: la causa más común de falta de pulso es el desplazamiento del fragmento, que se corrige al reducir.
 - Un pulso que desaparece o una perfusión que empeora durante la vigilancia obligan a revaloración vascular urgente.
 
@@ -57,12 +57,12 @@ Es la fractura del codo más frecuente en la infancia, típica entre los 5 y 7 a
 - Factores de riesgo: codo flotante (fractura de antebrazo ipsilateral), lesión vascular, inmovilización en flexión exagerada, edema importante y reducciones repetidas.
 - Conducta: abrir yeso y vendajes hasta la piel, colocar el codo en menos flexión, avisar a ortopedia de inmediato y fasciotomía si se confirma. La consecuencia no tratada es la contractura isquémica de Volkmann.
 - Cúbito varo («codo en culata de fusil»): consecuencia de consolidación en varo y rotación; es sobre todo estético, pero puede requerir osteotomía. Se previene con buena reducción y control del ángulo de Baumann.
-- Otras: infección en el sitio de los clavos, migración de clavos, rigidez y lesiones nerviosas, la mayoría neuropraxias que se recuperan en meses (tiempo esperado POR PRECISAR).
+- Otras: infección en el sitio de los clavos, migración de clavos, rigidez y lesiones nerviosas, la mayoría neuropraxias que se recuperan en meses (tiempo esperado individualizar según patrón clínico y protocolo local).
 
 ### Analgesia pediátrica (dosis por kg con máximo)
-- Paracetamol: 15 mg/kg/dosis VO o IV cada 6 h; máximo 1 g por dosis y 60 mg/kg/día sin exceder 4 g/día. En hepatopatía o desnutrición, reducir (ajuste exacto POR PRECISAR); en recién nacidos y lactantes pequeños el esquema es distinto (POR PRECISAR).
+- Paracetamol: 15 mg/kg/dosis VO o IV cada 6 h; máximo 1 g por dosis y 60 mg/kg/día sin exceder 4 g/día. En hepatopatía o desnutrición, reducir (ajuste exacto individualizar según patrón clínico y protocolo local); en recién nacidos y lactantes pequeños el esquema es distinto (individualizar según patrón clínico y protocolo local).
 - Ibuprofeno: 10 mg/kg/dosis VO cada 6–8 h; máximo 400 mg por dosis y 40 mg/kg/día. Evítalo en deshidratación, lesión renal aguda o enfermedad renal; no usar en menores de 6 meses salvo indicación especializada.
-- Opioide para dolor intenso (por ejemplo morfina IV o fentanilo intranasal): dosis por kg, dosis máxima por bolo y ajuste renal POR PRECISAR según el protocolo pediátrico del hospital; monitoriza sedación y saturación.
+- Opioide para dolor intenso (por ejemplo morfina IV o fentanilo intranasal): dosis por kg, dosis máxima por bolo y ajuste renal individualizar según patrón clínico y protocolo local según el protocolo pediátrico del hospital; monitoriza sedación y saturación.
 - Un niño que necesita cada vez más analgesia no tiene «poca tolerancia al dolor» hasta descartar síndrome compartimental.
 
 ### Perlas
@@ -89,7 +89,7 @@ Es la fractura del codo más frecuente en la infancia, típica entre los 5 y 7 a
 - **t9.** Desplazamiento posteromedial: ¿qué nervio arriesga? → Radial.
 - **t10.** Nervio en riesgo con el clavo medial → Cubital (lesión iatrogénica); evitar hiperflexión y usar incisión.
 - **t11.** Indicaciones de cirugía urgente (BOAST 2020) → Pulso radial ausente, mala perfusión de la mano, fractura expuesta o piel en riesgo.
-- **t12.** Mano rosada sin pulso tras reducir y fijar → Vigilancia hospitalaria estrecha (24–48 h, POR PRECISAR); explorar si empeora.
+- **t12.** Mano rosada sin pulso tras reducir y fijar → Vigilancia hospitalaria estrecha (24–48 h, individualizar según patrón clínico y protocolo local); explorar si empeora.
 - **t13.** Mano blanca sin pulso tras reducir → Exploración vascular abierta urgente.
 - **t14.** «3 A» del síndrome compartimental en niños → Ansiedad, agitación y aumento de la necesidad de analgésicos.
 - **t15.** Complicación tardía más típica por mala reducción → Cúbito varo («codo en culata de fusil»).

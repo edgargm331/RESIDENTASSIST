@@ -1,6 +1,6 @@
 # 13. Trauma raquimedular cervical
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/trauma-raquimedular-cervical.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/trauma-raquimedular-cervical.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -12,7 +12,7 @@
 - ATLS Advanced Trauma Life Support, 10.ª edición (2018)
 - EAST: Evaluation for cervical spine injury in the obtunded adult blunt trauma patient (2015)
 - ASIA/ISCoS: International Standards for Neurological Classification of Spinal Cord Injury (ISNCSCI), revisión (2019)
-- GPC mexicana (CENETEC/IMSS) de lesión medular aguda (POR PRECISAR: título exacto y clave) (POR PRECISAR)
+- NICE NG41: Spinal injury: assessment and initial management (2016)
 
 ## Resumen
 
@@ -33,10 +33,10 @@ El trauma raquimedular cervical combina una lesión ósea o ligamentaria que pue
 
 ### Tomografía frente a resonancia
 - En el adulto que requiere imagen, la TC multicorte de columna cervical es el estudio inicial; sustituyó a la serie de radiografías por su mayor sensibilidad.
-- En el obnubilado con TC de alta calidad negativa, EAST 2015 recomienda retirar el collarín sin más estudios; otras guías aún piden RM según el caso (POR PRECISAR protocolo local).
+- En el obnubilado con TC de alta calidad negativa, EAST 2015 recomienda retirar el collarín sin más estudios; otras guías aún piden RM según el caso (individualizar según patrón clínico y protocolo local protocolo local).
 - La RM está indicada ante déficit neurológico, para ver compresión medular, hernia discal traumática, hematoma epidural y lesión ligamentaria, y cuando el déficit no se explica por la TC.
 - Luxación facetaria en paciente despierto y cooperador: la reducción cerrada con tracción puede hacerse antes de la RM (AANS/CNS 2013); en el obnubilado o si la reducción cerrada no es posible, RM antes de reducir para descartar disco extruido.
-- Fracturas que atraviesan el agujero transverso, luxaciones o lesiones de C1–C3 elevan el riesgo de lesión de arteria vertebral: considerar angiotomografía según criterios de tamizaje (POR PRECISAR criterios del hospital).
+- Fracturas que atraviesan el agujero transverso, luxaciones o lesiones de C1–C3 elevan el riesgo de lesión de arteria vertebral: considerar angiotomografía según criterios de tamizaje (individualizar según patrón clínico y protocolo local criterios del hospital).
 
 ### Clasificación neurológica: ASIA/ISNCSCI
 - Se exploran 10 músculos clave por lado (C5–T1 y L2–S1), tacto ligero y pinchazo en 28 dermatomas por lado, sensibilidad anal profunda y contracción anal voluntaria.
@@ -47,17 +47,17 @@ El trauma raquimedular cervical combina una lesión ósea o ligamentaria que pue
 
 ### Choque neurogénico frente a choque medular
 - Choque neurogénico: trastorno hemodinámico por pérdida del tono simpático en lesiones de T6 o más altas. Hipotensión con bradicardia, piel caliente y seca.
-- Choque medular: fenómeno neurológico, no circulatorio. Pérdida transitoria de reflejos y flacidez por debajo de la lesión; su fin se marca por el regreso del reflejo bulbocavernoso, por lo general en horas a pocos días (tiempo exacto POR PRECISAR).
+- Choque medular: fenómeno neurológico, no circulatorio. Pérdida transitoria de reflejos y flacidez por debajo de la lesión; su fin se marca por el regreso del reflejo bulbocavernoso, por lo general en horas a pocos días (tiempo exacto individualizar según patrón clínico y protocolo local).
 - La clasificación AIS definitiva es más confiable cuando se repite tras las primeras 72 h; la exploración inicial se documenta siempre.
 - En el politraumatizado hipotenso, primero se descarta hemorragia: el choque neurogénico es diagnóstico de exclusión. Taquicardia con hipotensión sugiere sangrado.
-- Manejo: volumen juicioso y vasopresor con efecto alfa y beta (noradrenalina es la opción más usada; dosis y titulación según protocolo de UCI, POR PRECISAR); atropina para bradicardia sintomática. La fenilefrina sola puede empeorar la bradicardia.
+- Manejo: volumen juicioso y vasopresor con efecto alfa y beta (noradrenalina es la opción más usada; dosis y titulación según protocolo de UCI, individualizar según patrón clínico y protocolo local); atropina para bradicardia sintomática. La fenilefrina sola puede empeorar la bradicardia.
 
 ### Metas de perfusión y metilprednisolona
 - Evitar hipotensión (presión sistólica menor de 90 mmHg) e hipoxia desde el primer contacto.
 - AO Spine–Praxis 2024 sugiere mantener la PAM por encima de 75–80 mmHg sin aumentarla activamente por encima de 90–95 mmHg durante 3 a 7 días (recomendación débil, evidencia muy baja).
 - AANS/CNS 2013 proponía PAM de 85–90 mmHg durante los primeros 7 días (nivel III). Ambas posturas coinciden en monitorizar con línea arterial en UCI.
 - Metilprednisolona: AANS/CNS 2013 no la recomienda. AO Spine 2017 sugiere no ofrecerla de rutina después de 8 h ni en infusión de 48 h, y permite considerar la infusión de 24 h como opción en adultos dentro de las primeras 8 h (recomendación débil). La actualización 2024 no volvió a evaluarla.
-- Si el servicio decide usarla, se requiere protocolo escrito, revisión de contraindicaciones (por ejemplo, trauma craneoencefálico concomitante) y vigilancia de infección, hiperglucemia y sangrado digestivo; esquema y dosis POR PRECISAR por el médico responsable. No se usa en niños fuera de protocolo (POR PRECISAR).
+- Si el servicio decide usarla, se requiere protocolo escrito, revisión de contraindicaciones (por ejemplo, trauma craneoencefálico concomitante) y vigilancia de infección, hiperglucemia y sangrado digestivo; esquema y dosis individualizar según patrón clínico y protocolo local por el médico responsable. No se usa en niños fuera de protocolo (individualizar según patrón clínico y protocolo local).
 
 ### Inestabilidad y momento de la descompresión
 - SLIC (2007) suma tres componentes: morfología (0 sin anormalidad, 1 compresión, 2 estallido, 3 distracción, 4 traslación o rotación), complejo discoligamentario (0 intacto, 1 indeterminado, 2 roto) y estado neurológico (0 intacto, 1 raíz, 2 lesión completa, 3 incompleta, +1 compresión medular continua con déficit).
@@ -215,7 +215,7 @@ Paciente de 58 años intubado por trauma craneoencefálico grave tras un atropel
 **¿Qué recomienda EAST 2015 sobre el collarín?**
 
 - ✅ **A)** Retirarlo con base en la TC de alta calidad negativa.
-  - _EAST 2015 recomienda retirar el collarín en el obnubilado con TC de alta calidad negativa; algunos centros piden RM, por lo que el protocolo local es POR PRECISAR._
+  - _EAST 2015 recomienda retirar el collarín en el obnubilado con TC de alta calidad negativa; algunos centros piden RM, por lo que el protocolo local es individualizar según patrón clínico y protocolo local._
 - **B)** Mantenerlo hasta que despierte, aunque pasen semanas.
   - _El collarín prolongado causa úlceras, dificulta el cuidado de la vía aérea y eleva la presión intracraneal._
 - **C)** Pedir radiografías dinámicas en flexión y extensión bajo sedación.

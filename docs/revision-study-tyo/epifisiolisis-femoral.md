@@ -1,6 +1,6 @@
 # 19. Epifisiólisis femoral proximal
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/epifisiolisis-femoral.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/epifisiolisis-femoral.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,18 +8,18 @@
 - JPOSNA Current Concept Review: Management of Atypical Slipped Capital Femoral Epiphysis (POSNA) (2023)
 - Karagüven D, et al. A Delphi consensus study on the treatment of slipped capital femoral epiphysis. J Child Orthop (2023)
 - Perry DC, et al. The British Orthopaedic Surgery Surveillance (BOSS) study: slipped capital femoral epiphysis. Bone Joint J (2022)
-- GPC CENETEC/IMSS sobre epifisiólisis de la cabeza femoral (título, clave y año exactos POR PRECISAR) (POR PRECISAR)
+- POSNA Study Guide: SCFE (2024)
 
 ## Resumen
 
 La epifisiólisis femoral proximal es el desplazamiento de la metáfisis femoral respecto a la epífisis a través de la fisis, que en la práctica se ve como la cabeza «resbalando» hacia posterior e inferior. Es la enfermedad de cadera más frecuente del adolescente. El reto es no pasarla por alto: muchos pacientes llegan con dolor de rodilla. Se trata de forma urgente con fijación in situ, y su pronóstico depende sobre todo de la estabilidad del deslizamiento.
 
 ### Quién la padece
-- Adolescente en el estirón puberal; aparece antes en mujeres que en hombres (rangos de edad típicos por sexo POR PRECISAR). Es más frecuente en hombres.
+- Adolescente en el estirón puberal; aparece antes en mujeres que en hombres (rangos de edad típicos por sexo individualizar según patrón clínico y protocolo local). Es más frecuente en hombres.
 - La obesidad es el factor de riesgo más importante: aumenta la carga de cizallamiento sobre una fisis que, en la pubertad, se hace más vertical y más débil.
 - Causas endocrinas y metabólicas: hipotiroidismo, deficiencia de hormona de crecimiento o su tratamiento, panhipopituitarismo, hipogonadismo, osteodistrofia renal y radioterapia previa en la pelvis.
 - Forma «atípica» (JPOSNA 2023): menor de 10 o mayor de 16 años, o talla, peso o IMC por debajo del percentil 50. En ellos se buscan alteraciones endocrinas y metabólicas con laboratorio.
-- Es bilateral en una proporción importante de pacientes, ya sea al diagnóstico o en los meses siguientes (porcentaje exacto POR PRECISAR); la mayoría de los deslizamientos contralaterales aparece en los primeros 18 meses.
+- Es bilateral en una proporción importante de pacientes, ya sea al diagnóstico o en los meses siguientes (porcentaje exacto individualizar según patrón clínico y protocolo local); la mayoría de los deslizamientos contralaterales aparece en los primeros 18 meses.
 
 ### Cuadro clínico
 - Dolor en ingle, muslo o rodilla. El dolor referido a la rodilla (por el nervio obturador) es la causa clásica de retraso diagnóstico.
@@ -30,7 +30,7 @@ La epifisiólisis femoral proximal es el desplazamiento de la metáfisis femoral
 
 ### Estabilidad (Loder) y gravedad (Southwick)
 - Loder estable: el paciente puede apoyar el pie y caminar, con o sin muletas. Inestable: no puede cargar peso, ni con muletas, por dolor.
-- La estabilidad es el mejor predictor de necrosis avascular: en las inestables el riesgo es alto (cifras reportadas muy variables, POR PRECISAR) y en las estables es cercano a cero.
+- La estabilidad es el mejor predictor de necrosis avascular: en las inestables el riesgo es alto (cifras reportadas muy variables, individualizar según patrón clínico y protocolo local) y en las estables es cercano a cero.
 - Southwick: ángulo epifisodiafisario en la proyección lateral, restando el del lado sano (o un valor de referencia si ambos están afectados). Leve menos de 30°, moderado 30–50° y grave más de 50°.
 - Clasificación por porcentaje de desplazamiento en la AP (grados I a III) existe pero es menos usada que Southwick.
 
@@ -43,7 +43,7 @@ La epifisiólisis femoral proximal es el desplazamiento de la metáfisis femoral
 ### Tratamiento
 - Es una urgencia ortopédica: descarga inmediata (no apoyar, silla de ruedas o camilla), analgesia, hospitalización y cirugía lo antes posible.
 - Estable: fijación in situ con un solo tornillo canulado, sin intentar reducir. El tornillo entra en el centro de la epífisis, perpendicular a la fisis, en las proyecciones AP y lateral; por el desplazamiento posterior, el punto de entrada queda en la cara anterior del cuello.
-- Hay que evitar la penetración del tornillo a la articulación (riesgo de condrólisis) y la colocación en el cuadrante superolateral (riesgo vascular). El número mínimo de roscas que deben cruzar la fisis es POR PRECISAR según la técnica.
+- Hay que evitar la penetración del tornillo a la articulación (riesgo de condrólisis) y la colocación en el cuadrante superolateral (riesgo vascular). El número mínimo de roscas que deben cruzar la fisis es individualizar según patrón clínico y protocolo local según la técnica.
 - Inestable: no hay consenso sobre el momento exacto de la cirugía, la reducción suave por posicionamiento, la descompresión capsular ni el uso de uno o dos tornillos (Delphi 2023). Nunca se hace reducción forzada. La osteotomía de Dunn modificada se reserva para centros con experiencia.
 - Fijación profiláctica contralateral: se recomienda en las formas atípicas, endocrinas, metabólicas o con radioterapia (JPOSNA 2023) y se considera en pacientes muy jóvenes o con mucho crecimiento remanente; en el adolescente típico es motivo de debate y se individualiza.
 

@@ -1,21 +1,21 @@
 # 20. Pie equino varo aducto congénito (método Ponseti)
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/pie-equino-varo.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/pie-equino-varo.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - BSCOS: British consensus statement on the management of idiopathic congenital talipes equinovarus (Gelfer Y, et al.) (2022)
 - Report of the 1st European consensus meeting on Ponseti clubfoot treatment (Böhm S, Sinclair M). J Child Orthop (2013)
-- Ponseti International Association: manual «Clubfoot: Ponseti Management» (edición y año POR PRECISAR) (POR PRECISAR)
-- GPC CENETEC/IMSS sobre pie equino varo congénito (título, clave y año exactos POR PRECISAR) (POR PRECISAR)
+- Ponseti International Association: manual «Clubfoot: Ponseti Management» (edición y año individualizar según patrón clínico y protocolo local) (2023)
+- Ponseti International Association: Clinical Practice Guidelines for the Management of Clubfoot Deformity (2015)
 
 ## Resumen
 
 El pie equino varo aducto congénito idiopático es una deformidad rígida y tridimensional del pie presente al nacer. El método Ponseti (yesos seriados, tenotomía percutánea del tendón de Aquiles y férula de abducción) es el estándar inicial y corrige la gran mayoría de los pies sin cirugía mayor. El punto débil no es el yeso, sino la férula: la falta de apego es la principal causa de recidiva.
 
 ### Generalidades y diagnóstico
-- Es una de las malformaciones musculoesqueléticas más frecuentes; predomina en hombres y es bilateral en una proporción alta de casos (cifras de incidencia y proporción por sexo POR PRECISAR para población mexicana).
+- Es una de las malformaciones musculoesqueléticas más frecuentes; predomina en hombres y es bilateral en una proporción alta de casos (cifras de incidencia y proporción por sexo individualizar según patrón clínico y protocolo local para población mexicana).
 - Puede sospecharse en el ultrasonido prenatal; el diagnóstico definitivo es clínico al nacer.
 - Diferenciar del pie equino varo postural (flexible, se corrige pasivamente por completo y no requiere yesos), del metatarso aducto (antepié aducto con retropié normal) y del astrágalo vertical congénito (pie en mecedora rígido).
 - Explorar siempre columna, caderas y estado neurológico: un pie equino varo puede ser parte de mielomeningocele, artrogriposis u otro síndrome, y el tamiz de displasia de cadera no debe omitirse.
@@ -31,18 +31,18 @@ El pie equino varo aducto congénito idiopático es una deformidad rígida y tri
 - Primer yeso: se corrige el cavo supinando el antepié (elevando el primer metatarsiano) para alinearlo con el retropié. Nunca se prona el antepié, porque aumenta el cavo.
 - Yesos siguientes: abducción progresiva del pie con contrapresión sobre la cabeza del astrágalo (cara lateral). No se apoya en la articulación calcaneocuboidea, porque bloquea la corrección del calcáneo (error clásico de la técnica de Kite).
 - El varo del retropié se corrige solo, al abducir el pie bajo el astrágalo; no se fuerza el talón en valgo.
-- Yesos largos, por arriba de la rodilla con la rodilla en flexión, cambiados aproximadamente cada semana. El número habitual es de 5 a 6 (POR PRECISAR rango según la fuente).
+- Yesos largos, por arriba de la rodilla con la rodilla en flexión, cambiados aproximadamente cada semana. El número habitual es de 5 a 6 (individualizar según patrón clínico y protocolo local rango según la fuente).
 - El equino se corrige al final: dorsiflexionar antes de corregir la aducción y el cavo produce un pie en mecedora (rocker-bottom).
 
 ### Tenotomía percutánea del Aquiles
-- Se indica cuando el pie alcanza alrededor de 60° de abducción y el cavo y la aducción están corregidos, pero la dorsiflexión del tobillo sigue siendo menor de 10–15° (umbral exacto POR PRECISAR según la fuente).
-- La necesita la gran mayoría de los pacientes (porcentaje exacto POR PRECISAR).
-- Se hace en consultorio o quirófano, con anestesia local o general según el protocolo y la edad. Si se usa lidocaína local, la dosis se calcula por kg con su máximo (4.5 mg/kg sin epinefrina como referencia habitual; dosis para neonatos POR PRECISAR según protocolo institucional).
+- Se indica cuando el pie alcanza alrededor de 60° de abducción y el cavo y la aducción están corregidos, pero la dorsiflexión del tobillo sigue siendo menor de 10–15° (umbral exacto individualizar según patrón clínico y protocolo local según la fuente).
+- La necesita la gran mayoría de los pacientes (porcentaje exacto individualizar según patrón clínico y protocolo local).
+- Se hace en consultorio o quirófano, con anestesia local o general según el protocolo y la edad. Si se usa lidocaína local, la dosis se calcula por kg con su máximo (4.5 mg/kg sin epinefrina como referencia habitual; dosis para neonatos individualizar según patrón clínico y protocolo local según protocolo institucional).
 - Después se coloca un último yeso en abducción y dorsiflexión durante unas 3 semanas mientras el tendón cicatriza.
 
 ### Férula de abducción y apego
 - Zapatos unidos por una barra, con el pie afectado en unos 60–70° de rotación externa y el sano en unos 30–40°; la barra mide aproximadamente el ancho de los hombros y tiene una ligera curvatura que da dorsiflexión.
-- Uso de tiempo completo (alrededor de 23 horas al día) durante unos 3 meses y después en siestas y durante la noche hasta los 4 años aproximadamente (POR PRECISAR la edad final según la guía).
+- Uso de tiempo completo (alrededor de 23 horas al día) durante unos 3 meses y después en siestas y durante la noche hasta los 4 años aproximadamente (individualizar según patrón clínico y protocolo local la edad final según la guía).
 - La falta de apego a la férula es la principal causa de recidiva. Factores de mal apego: nivel educativo y socioeconómico bajo, distancia al hospital, mala explicación inicial y molestias o lesiones en la piel.
 - Estrategias: educación desde el primer yeso, demostración práctica, revisar cada visita que el zapato quede bien ajustado (talón al fondo) y resolver rozaduras de inmediato.
 

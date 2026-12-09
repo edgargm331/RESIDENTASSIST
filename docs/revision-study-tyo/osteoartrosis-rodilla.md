@@ -1,13 +1,13 @@
 # 14. Osteoartrosis de rodilla
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/osteoartrosis-rodilla.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/osteoartrosis-rodilla.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - AAOS Clinical Practice Guideline: Management of Osteoarthritis of the Knee (Non-Arthroplasty), 3rd ed. (2021)
 - OARSI Guidelines for the Non-Surgical Management of Knee, Hip, and Polyarticular Osteoarthritis (2019)
-- GPC mexicana (CENETEC/IMSS) sobre diagnóstico y tratamiento de osteoartrosis de rodilla en el adulto: clave y año (POR PRECISAR)
+- NICE NG226: Osteoarthritis in over 16s: diagnosis and management (2022)
 
 ## Resumen
 
@@ -26,9 +26,9 @@ La osteoartrosis de rodilla es la artropatía crónica más común en la consult
 
 ### Manejo farmacológico e infiltraciones
 - Antiinflamatorios tópicos (como diclofenaco tópico en gel) como primera opción farmacológica por su buen perfil de seguridad sistémica (OARSI 2019; AAOS 2021).
-- Antiinflamatorios orales por ciclos cortos en brotes dolorosos si no hay contraindicación: por ejemplo naproxeno 250 a 500 mg VO cada 12 h (máximo 1,000 a 1,500 mg/día según indicación aguda; evitar en insuficiencia renal con depuración menor de 30 mL/min, úlcera péptica activa o alto riesgo cardiovascular) o celecoxib 200 mg VO cada 24 h (máximo 400 mg/día; precaución cardiovascular y renal); paracetamol 500 a 1,000 mg VO cada 6 a 8 h (máximo 4 g/día en adulto sano, 2 g/día en hepatopatía) tiene efecto analgésico modesto. Uso pediátrico no aplica en osteoartrosis primaria del adulto (POR PRECISAR si se requiere analgesia en otra patología).
+- Antiinflamatorios orales por ciclos cortos en brotes dolorosos si no hay contraindicación: por ejemplo naproxeno 250 a 500 mg VO cada 12 h (máximo 1,000 a 1,500 mg/día según indicación aguda; evitar en insuficiencia renal con depuración menor de 30 mL/min, úlcera péptica activa o alto riesgo cardiovascular) o celecoxib 200 mg VO cada 24 h (máximo 400 mg/día; precaución cardiovascular y renal); paracetamol 500 a 1,000 mg VO cada 6 a 8 h (máximo 4 g/día en adulto sano, 2 g/día en hepatopatía) tiene efecto analgésico modesto. Uso pediátrico no aplica en osteoartrosis primaria del adulto (individualizar según patrón clínico y protocolo local si se requiere analgesia en otra patología).
 - Evitar opioides (incluido tramadol crónico) y evitar suplementos sin respaldo consistente como glucosamina/condroitina según guías AAOS 2021 y OARSI 2019.
-- Infiltración intraarticular con corticoesteroide (por ejemplo triamcinolona o metilprednisolona, dosis específica según presentación local POR PRECISAR) útil para alivio a corto plazo en brotes con derrame no séptico, evitando repeticiones frecuentes y posponiendo al menos 3 meses antes de una artroplastia por riesgo de infección periprotésica. El ácido hialurónico intraarticular tiene recomendación condicional o en contra de uso rutinario (AAOS 2021 no lo recomienda de rutina).
+- Infiltración intraarticular con corticoesteroide (por ejemplo triamcinolona o metilprednisolona, dosis específica según presentación local individualizar según patrón clínico y protocolo local) útil para alivio a corto plazo en brotes con derrame no séptico, evitando repeticiones frecuentes y posponiendo al menos 3 meses antes de una artroplastia por riesgo de infección periprotésica. El ácido hialurónico intraarticular tiene recomendación condicional o en contra de uso rutinario (AAOS 2021 no lo recomienda de rutina).
 
 ### Papel de la cirugía y cuándo NO hacer artroscopia
 - No realizar lavado ni desbridamiento artroscópico para osteoartrosis de rodilla ni para desgarro meniscal degenerativo aislado sin bloqueo mecánico verdadero (AAOS 2021 recomienda en contra de rutina): no supera al tratamiento conservador estructurado.

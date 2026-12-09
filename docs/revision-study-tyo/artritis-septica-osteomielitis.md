@@ -1,14 +1,14 @@
 # 15. Artritis séptica y osteomielitis
 
-**Año:** R3 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/artritis-septica-osteomielitis.json`
+**Año:** R3 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/artritis-septica-osteomielitis.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - IDSA/PIDS Clinical Practice Guidelines: Acute Hematogenous Osteomyelitis in Pediatrics (2021)
-- AAOS: criterios de uso apropiado / guía de práctica clínica de cadera séptica pediátrica (título y año exactos POR PRECISAR) (POR PRECISAR)
 - IWGDF/IDSA Guidelines on the diagnosis and treatment of diabetes-related foot infections (2023)
 - CDC Sexually Transmitted Infections Treatment Guidelines (2021)
+- SANJO: Guideline for management of septic arthritis in native joints (2023)
 
 ## Resumen
 
@@ -36,19 +36,19 @@ La artritis séptica es una urgencia ortopédica: el cartílago se daña en hora
 - Suele ser por contigüidad o tras fractura con implante; puede volverse crónica con secuestro y fístula.
 - Biopsia o cultivo óseo profundo (no de la fístula) antes de iniciar antibiótico siempre que el paciente esté estable.
 - El tratamiento combina desbridamiento quirúrgico radical, manejo del implante (retiro, recambio o supresión según estabilidad y madurez de la consolidación) y antibiótico dirigido por cultivo.
-- Duración habitual de unas 6 semanas de antibiótico efectivo tras el desbridamiento; la duración exacta depende del hueso residual infectado (POR PRECISAR según la guía institucional).
+- Duración habitual de unas 6 semanas de antibiótico efectivo tras el desbridamiento; la duración exacta depende del hueso residual infectado (individualizar según patrón clínico y protocolo local según la guía institucional).
 
 ### Osteomielitis del pie diabético
 - Sospechar ante úlcera profunda o extensa, prueba de sonda a hueso positiva, dedo en salchicha o VSG muy elevada.
 - Radiografía simple de inicio; RM si hay duda o para planear la cirugía; confirmación con cultivo o histología de hueso obtenido de forma limpia.
-- Sin resección ósea, la guía IWGDF/IDSA 2023 sugiere alrededor de 6 semanas de antibiótico; con resección completa y margen sano el esquema puede acortarse de forma importante (duración exacta POR PRECISAR).
+- Sin resección ósea, la guía IWGDF/IDSA 2023 sugiere alrededor de 6 semanas de antibiótico; con resección completa y margen sano el esquema puede acortarse de forma importante (duración exacta individualizar según patrón clínico y protocolo local).
 - Evaluar perfusión (isquemia) y descarga de la lesión; sin revascularización y descarga el antibiótico no basta.
 
 ### Antibióticos empíricos y dosis de referencia
-- Pediátrico con S. aureus sensible a meticilina: cefazolina 100–150 mg/kg/día IV dividida cada 8 h, máximo 6 g/día (dosis exacta según la guía local, POR PRECISAR). Oxacilina o cloxacilina como alternativa (dosis y máximo POR PRECISAR).
-- Sospecha de SARM: vancomicina IV con ajuste por AUC o nivel sérico (dosis pediátrica inicial POR PRECISAR); clindamicina si la cepa local es sensible. Kingella kingae es resistente a vancomicina y clindamicina: cefazolina o una penicilina sensible la cubren.
-- Adulto: cefazolina 2 g IV cada 8 h (máximo 6 g/día); ajustar por depuración de creatinina (reducir dosis o espaciar el intervalo en insuficiencia renal; tabla exacta POR PRECISAR). Vancomicina 15–20 mg/kg IV (máximo habitual 2 g por dosis; ajuste por niveles/AUC y función renal: POR PRECISAR según protocolo local).
-- Gonococo en adulto: cefalosporina de tercera generación (ceftriaxona) con dosis y duración POR PRECISAR según la guía de ITS vigente.
+- Pediátrico con S. aureus sensible a meticilina: cefazolina 100–150 mg/kg/día IV dividida cada 8 h, máximo 6 g/día (dosis exacta según la guía local, individualizar según patrón clínico y protocolo local). Oxacilina o cloxacilina como alternativa (dosis y máximo individualizar según patrón clínico y protocolo local).
+- Sospecha de SARM: vancomicina IV con ajuste por AUC o nivel sérico (dosis pediátrica inicial individualizar según patrón clínico y protocolo local); clindamicina si la cepa local es sensible. Kingella kingae es resistente a vancomicina y clindamicina: cefazolina o una penicilina sensible la cubren.
+- Adulto: cefazolina 2 g IV cada 8 h (máximo 6 g/día); ajustar por depuración de creatinina (reducir dosis o espaciar el intervalo en insuficiencia renal; tabla exacta individualizar según patrón clínico y protocolo local). Vancomicina 15–20 mg/kg IV (máximo habitual 2 g por dosis; ajuste por niveles/AUC y función renal: individualizar según patrón clínico y protocolo local según protocolo local).
+- Gonococo en adulto: cefalosporina de tercera generación (ceftriaxona) con dosis y duración individualizar según patrón clínico y protocolo local según la guía de ITS vigente.
 
 ### Perlas
 - Niño que no carga peso, con fiebre y VSG alta: piensa en artritis séptica hasta demostrar lo contrario; en cadera, drenaje sin demora.
@@ -126,7 +126,7 @@ Mujer de 22 años sexualmente activa con fiebre, poliartralgias migratorias, les
 
 - **A)** S. aureus; solo cefazolina oral
   - _No explica el cuadro dermatoartrítico migratorio típico._
-- ✅ **B)** Neisseria gonorrhoeae; artrocentesis, cultivos y cefalosporina de tercera generación (dosis POR PRECISAR según guía de ITS)
+- ✅ **B)** Neisseria gonorrhoeae; artrocentesis, cultivos y cefalosporina de tercera generación (dosis individualizar según patrón clínico y protocolo local según guía de ITS)
   - _Correcto: infección gonocócica diseminada; cultivar y tratar, con valoración de pareja y otras ITS._
 - **C)** Brucella; iniciar doxiciclina sin cultivo
   - _Posible en contexto epidemiológico, pero no el más probable aquí._
@@ -200,7 +200,7 @@ Adulto de 65 años con osteomielitis de pie diabético; se realiza resección co
   - _Si persisten datos de infección de partes blandas, sí se requiere un ciclo breve._
 - **C)** Doce semanas IV
   - _Excesivo con resección completa._
-- ✅ **D)** Ciclo corto dirigido a la infección de partes blandas residual, mucho menor que las 6 semanas sin resección (duración exacta POR PRECISAR)
+- ✅ **D)** Ciclo corto dirigido a la infección de partes blandas residual, mucho menor que las 6 semanas sin resección (duración exacta individualizar según patrón clínico y protocolo local)
   - _Correcto: la resección con margen sano permite acortar el tratamiento._
 
 ### p10

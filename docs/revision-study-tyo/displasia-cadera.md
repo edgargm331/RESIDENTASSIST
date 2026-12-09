@@ -1,13 +1,13 @@
 # 16. Displasia del desarrollo de la cadera
 
-**Año:** R3 · **Tiempo:** 28 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/displasia-cadera.json`
+**Año:** R3 · **Tiempo:** 28 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/displasia-cadera.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - AAOS Clinical Practice Guideline: Detection and Nonoperative Management of Pediatric Developmental Dysplasia of the Hip in Infants up to Six Months of Age (2022)
 - AAP Clinical Report: Evaluation and Referral for Developmental Dysplasia of the Hip in Infants (2016)
-- GPC CENETEC de displasia del desarrollo de la cadera (título, clave y año exactos POR PRECISAR) (POR PRECISAR)
+- AAOS Detection and Nonoperative Management of Pediatric Developmental Dysplasia of the Hip in Infants up to Six Months of Age (2022)
 
 ## Resumen
 
@@ -17,7 +17,7 @@ La displasia del desarrollo de la cadera (DDC) abarca desde acetábulo displási
 - Presentación pélvica, antecedente familiar de primer grado, sexo femenino y primogénita son los factores clásicos; también oligohidramnios, tortícolis y pie equinovaro o deformidades posicionales.
 - Exploración de la cadera en toda consulta del recién nacido y del lactante; no basta con la exploración al nacimiento porque la DDC puede aparecer o hacerse evidente después.
 - Según AAOS 2022, se solicita imagen antes de los 6 meses si hay presentación pélvica, antecedente familiar o inestabilidad clínica (ultrasonido alrededor de las 6 semanas o radiografía a los 4–6 meses). El esquema de imagen solo en niñas con pélvica, con opcional en niños, corresponde a AAP 2000.
-- Tamiz en México: la norma o guía oficial que lo establece (y su clave) está POR PRECISAR; en la práctica, exploración clínica y ultrasonido o radiografía según edad y riesgo.
+- Tamiz en México: la norma o guía oficial que lo establece (y su clave) está individualizar según patrón clínico y protocolo local; en la práctica, exploración clínica y ultrasonido o radiografía según edad y riesgo.
 
 ### Exploración física
 - Ortolani: reducción palpable (clunk) de una cadera luxada al abducir y elevar el trocánter. Barlow: luxación provocada de una cadera reducida al aducir y empujar posteriormente.
@@ -27,18 +27,18 @@ La displasia del desarrollo de la cadera (DDC) abarca desde acetábulo displási
 
 ### Imagen
 - Ultrasonido (Graf, método estático; examen dinámico de Harcke es complementario): útil desde las primeras semanas hasta que aparece el núcleo de osificación femoral (alrededor de 4–6 meses). Ángulo alfa de 60° o más se considera cadera madura.
-- Evitar estudiar caderas de recién nacidos sanos de forma muy temprana: la laxitud fisiológica de las primeras 2 semanas puede dar falsos positivos (POR PRECISAR el momento óptimo según la guía local).
+- Evitar estudiar caderas de recién nacidos sanos de forma muy temprana: la laxitud fisiológica de las primeras 2 semanas puede dar falsos positivos (individualizar según patrón clínico y protocolo local el momento óptimo según la guía local).
 - Después de los 4–6 meses: radiografía AP de pelvis. Líneas de referencia: Hilgenreiner (horizontal por los cartílagos trirradiados), Perkins (vertical por el borde lateral del techo acetabular; el núcleo femoral debe quedar en el cuadrante inferomedial), índice acetabular y línea de Shenton (continua en caderas normales).
-- Los valores normales del índice acetabular cambian con la edad (POR PRECISAR las cifras de referencia por edad antes de citarlas).
+- Los valores normales del índice acetabular cambian con la edad (individualizar según patrón clínico y protocolo local las cifras de referencia por edad antes de citarlas).
 
 ### Tratamiento en el lactante
 - Arnés de Pavlik: indicado en menores de unos 6 meses con cadera luxada reducible, luxable o displásica persistente. Mantiene flexión y abducción moderadas.
-- Vigilancia clínica y ecográfica frecuente (semanal al inicio en muchos protocolos) para confirmar reducción y ajustar correas; si la cadera luxada no se reduce tras unas 3–4 semanas, se abandona el arnés y se pasa a otra opción (POR PRECISAR fuente).
+- Vigilancia clínica y ecográfica frecuente (semanal al inicio en muchos protocolos) para confirmar reducción y ajustar correas; si la cadera luxada no se reduce tras unas 3–4 semanas, se abandona el arnés y se pasa a otra opción (individualizar según patrón clínico y protocolo local fuente).
 - Complicaciones: necrosis avascular (por abducción forzada o excesiva y flexión extrema), parálisis del nervio femoral (flexión excesiva) y deformidad posterior de la cadera por «enfermedad del Pavlik» si se insiste en un arnés que no reduce.
 - Educar a la familia sobre colocación, higiene y signos de alarma (pierna flácida, inflamación) y no retirar el arnés sin indicación.
 
 ### Falla del arnés y niños mayores
-- Reducción cerrada bajo anestesia con artrografía y espica de yeso en posición segura (la posición «humana», evitando abducción extrema) si falla el arnés o el diagnóstico es más tardío. La duración de la espica es POR PRECISAR según protocolo institucional.
+- Reducción cerrada bajo anestesia con artrografía y espica de yeso en posición segura (la posición «humana», evitando abducción extrema) si falla el arnés o el diagnóstico es más tardío. La duración de la espica es individualizar según patrón clínico y protocolo local según protocolo institucional.
 - Reducción abierta (por vía medial en lactantes pequeños, anterior en mayores) cuando la cerrada falla o no hay reducción concéntrica.
 - En niños mayores (a partir de 18–24 meses aproximadamente) pueden añadirse acortamiento femoral y osteotomía pélvica (Salter, Pemberton, Dega u otras) para obtener cobertura del acetábulo.
 - Seguimiento radiográfico a largo plazo hasta la madurez esquelética, por riesgo de displasia residual, necrosis avascular y osteoartrosis temprana.

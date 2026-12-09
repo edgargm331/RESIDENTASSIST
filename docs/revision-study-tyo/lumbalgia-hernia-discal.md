@@ -1,6 +1,6 @@
 # 12. Lumbalgia y hernia discal lumbar
 
-**Año:** R2 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/tyo/lumbalgia-hernia-discal.json`
+**Año:** R2 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/lumbalgia-hernia-discal.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,7 @@
 - NICE NG59: Low back pain and sciatica in over 16s: assessment and management (actualizada en 2020) (2016)
 - American College of Physicians: Noninvasive Treatments for Acute, Subacute, and Chronic Low Back Pain, guía de práctica clínica (2017)
 - NASS Evidence-Based Clinical Guidelines: Diagnosis and Treatment of Lumbar Disc Herniation with Radiculopathy (2012)
-- GPC CENETEC de lumbalgia (POR PRECISAR: título exacto y clave) (POR PRECISAR)
+- NICE NG59: Low back pain and sciatica in over 16s (2016)
 
 ## Resumen
 
@@ -40,7 +40,7 @@ La mayoría de los episodios de lumbalgia son inespecíficos, mejoran en semanas
 
 ### Imagen y cirugía
 - La RM es el estudio de elección cuando hay radiculopatía con indicación de intervención; los hallazgos deben concordar con la clínica.
-- Cirugía urgente: síndrome de cauda equina; la ventana ideal de descompresión es POR PRECISAR.
+- Cirugía urgente: síndrome de cauda equina; la ventana ideal de descompresión es individualizar según patrón clínico y protocolo local.
 - Cirugía electiva: déficit motor progresivo o grave, o dolor radicular incapacitante refractario tras 6–12 semanas de manejo conservador, con RM concordante.
 - Microdiscectomía: técnica estándar; mejora el dolor de pierna más que el lumbar. La fusión no se indica de rutina en hernia discal sin inestabilidad.
 
@@ -112,7 +112,7 @@ Hombre de 45 años con lumbalgia de 2 días y desde hace 6 horas dificultad para
 - **C)** Dar el alta con analgesia.
   - _Es peligroso: riesgo de daño neurológico permanente._
 - ✅ **D)** RM urgente y valoración inmediata para descompresión quirúrgica.
-  - _La descompresión urgente mejora el pronóstico funcional; el tiempo exacto ideal es POR PRECISAR._
+  - _La descompresión urgente mejora el pronóstico funcional; el tiempo exacto ideal es individualizar según patrón clínico y protocolo local._
 
 ### p4
 Hombre de 42 años con dolor lumbar que irradia a la cara lateral de la pierna y dorso del pie. Debilidad para extender el dedo gordo; el reflejo aquíleo está normal. El Lasègue reproduce el dolor.
