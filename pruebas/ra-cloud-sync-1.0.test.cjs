@@ -10,6 +10,7 @@ const { pathToFileURL } = require("node:url");
 
 const ROOT = path.resolve(__dirname, "..");
 const E2EE_SRC = fs.readFileSync(path.join(ROOT, "core", "ra-e2ee-1.0.js"), "utf8");
+const CLINIC_SRC = fs.readFileSync(path.join(ROOT, "core", "ra-clinic-1.0.js"), "utf8");
 const CLOUD_SRC = fs.readFileSync(path.join(ROOT, "core", "ra-cloud-1.0.js"), "utf8");
 const SYNC_SRC = fs.readFileSync(path.join(ROOT, "core", "ra-sync-1.0.js"), "utf8");
 const CLOUD_REPO = path.resolve(ROOT, "..", "residentassist-cloud");
@@ -64,9 +65,10 @@ function loadAll({ fetchImpl } = {}) {
     isFinite
   });
   vm.runInContext(E2EE_SRC, ctx);
+  vm.runInContext(CLINIC_SRC, ctx);
   vm.runInContext(CLOUD_SRC, ctx);
   vm.runInContext(SYNC_SRC, ctx);
-  return { RAE2EE: win.RAE2EE, RACloud: win.RACloud, RASync: win.RASync, ls };
+  return { RAE2EE: win.RAE2EE, RAClinic: win.RAClinic, RACloud: win.RACloud, RASync: win.RASync, ls };
 }
 
 function makeWorkerFetch(workerMod, env) {
@@ -206,4 +208,72 @@ test("3. integración real E2EE multi-dispositivo (2 dispositivos, código 24 ch
   assert.equal(finalOpened.rev, 3);
   assert.equal(finalOpened.payload.entries.ra_v1_receta_notas, "NOTA ACTUALIZADA POR A");
   assert.equal(finalOpened.payload.entries.ra_v1_receta_estudios, "EstudioB");
+});
+
+test("4. integración Fase 3: Clínica E2EE (titular/asociado/recepción), ARCO y CFDI 4.0 contra residentassist-cloud", async () => {
+  const { default: worker } = await import(pathToFileURL(path.join(CLOUD_REPO, "src", "index.js")).href);
+  const { createCloudEnv } = await import(pathToFileURL(path.join(CLOUD_REPO, "test", "mock_env.js")).href);
+  const { env, sentOtps } = createCloudEnv({ RP_ID: "residentassist.app", VAULT_R2: undefined });
+
+  const makeActor = async (email) => {
+    const dev = loadAll();
+    const cli = dev.RACloud.createClient({
+      baseUrl: "https://cloud.residentassist.app",
+      deviceId: "dev_" + email.split("@")[0],
+      fetch: makeWorkerFetch(worker, env)
+    });
+    await cli.registerStart(email);
+    await cli.registerVerify(email, sentOtps[sentOtps.length - 1].code);
+    const bun = await dev.RAE2EE.createKeyBundle("FraseFase3Seguro!", { iter: 100000 });
+    await cli.uploadKeyBundle(bun.bundle);
+    const kp = await dev.RAClinic.generateIdentityKeyPair();
+    const wPriv = await dev.RAClinic.wrapPrivateKeyWithDek(bun.dek, kp.privJwk);
+    await cli.publishPublicKey({ pubJwk: kp.pubJwk, wrappedPriv: wPriv, keyId: "kid_" + email.split("@")[0] });
+    return { dev, cli, bun, kp };
+  };
+
+  const tit = await makeActor("tit.f3@residentassist.app");
+  const asoc = await makeActor("asoc.f3@residentassist.app");
+  const rec = await makeActor("rec.f3@residentassist.app");
+
+  const cKey = await tit.dev.RAClinic.createClinicKey("cln_temp", 1);
+  // Real id se crea en servidor; probamos con ownerKeyWrap vía rotate o creando sin slug
+  cKey.zero();
+  const created = await tit.cli.createClinic({ name: "Consultorio F3" });
+  const clinicId = created.clinic.id;
+  const cKeyReal = await tit.dev.RAClinic.createClinicKey(clinicId, 1);
+
+  const asocPub = await tit.cli.fetchPublicKey("asoc.f3@residentassist.app");
+  const wrapTit = await cKeyReal.wrapForMember(tit.kp.privJwk, tit.kp.pubJwk, tit.kp.pubJwk, "titular");
+  const wrapAsoc = await cKeyReal.wrapForMember(tit.kp.privJwk, tit.kp.pubJwk, asocPub.pubJwk, "asociado");
+
+  await tit.cli.addClinicMember(clinicId, { email: "tit.f3@residentassist.app", role: "titular", keyWrap: wrapTit });
+  await tit.cli.addClinicMember(clinicId, { email: "asoc.f3@residentassist.app", role: "asociado", keyWrap: wrapAsoc });
+  await tit.cli.addClinicMember(clinicId, { email: "rec.f3@residentassist.app", role: "recepcion" });
+
+  // Recepción bloqueada al pedir keyWrap o sync
+  await assert.rejects(() => rec.cli.getClinicKeyWrap(clinicId), (e) => e.status === 403);
+  await assert.rejects(() => rec.cli.listClinicChanges(clinicId, "expediente_receta", 0), (e) => e.status === 403);
+
+  // Titular cifra expediente en clínica, asociado descifra
+  const sealed = await tit.dev.RAClinic.sealClinicRecord(cKeyReal.dek, { collection: "expediente_receta", id: "px_cln_1", rev: 1, deviceId: "dev_tit" }, { nota: "Expediente compartido E2EE" });
+  cKeyReal.zero();
+  await tit.cli.putClinicRecord(clinicId, "expediente_receta", "px_cln_1", sealed, 0);
+
+  const asocWrap = await asoc.cli.getClinicKeyWrap(clinicId);
+  const asocDek = await asoc.dev.RAClinic.unwrapClinicDek(asocWrap.wrap, asoc.kp.privJwk, clinicId);
+  const listAsoc = await asoc.cli.listClinicChanges(clinicId, "expediente_receta", 0);
+  const opened = await asoc.dev.RAClinic.openClinicRecord(asocDek, listAsoc.items[0]);
+  assert.equal(opened.payload.nota, "Expediente compartido E2EE");
+
+  // ARCO + CFDI cliente bloquea PII local antes de red
+  await assert.rejects(() => tit.cli.createArcoRequest({ requestType: "acceso", diagnostico: "Diabetes" }), /LFPDPPP/);
+  const arcoExp = await tit.cli.getArcoExport();
+  assert.equal(arcoExp.zeroKnowledgeVerified, true);
+
+  await tit.cli.saveCfdiProfile({ rfc: "GAME850101ABC", razonSocial: "Dr. F3", regimenFiscal: "612", codigoPostal: "38800", usoCfdi: "D01" });
+  await assert.rejects(() => tit.cli.previewCfdi({ subtotalMxn: 500, cie10: "I10" }), /LFPDPPP/);
+  const cfdiPrev = await tit.cli.previewCfdi({ subtotalMxn: 500, receptorRfc: "XAXX010101000" });
+  assert.equal(cfdiPrev.cfdiPreview.concepto.objetoImp, "01");
+  await assert.rejects(() => tit.cli.timbrarCfdi({}), (e) => e.status === 503);
 });

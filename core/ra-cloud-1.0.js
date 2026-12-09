@@ -23,11 +23,17 @@
   }
 
   function hasForbiddenBookingData(payload) {
+    return hasForbiddenClinicalData(payload, []);
+  }
+
+  function hasForbiddenClinicalData(payload, extraAllowed) {
     if (!payload || typeof payload !== "object") return "payload";
+    var allow = extraAllowed || [];
     var k;
     for (k in payload) {
       if (!Object.prototype.hasOwnProperty.call(payload, k)) continue;
-      if (FORBIDDEN_BOOKING_KEYS.indexOf(k.toLowerCase()) !== -1) return k;
+      var low = k.toLowerCase();
+      if (allow.indexOf(low) === -1 && FORBIDDEN_BOOKING_KEYS.indexOf(low) !== -1) return k;
     }
     return null;
   }
@@ -199,7 +205,74 @@
         { headers: { "If-Match": '"rev-' + String(Number(expectedRev) || 0) + '"' } }
       );
     }
-    function getAuditLog() { return rawRequest("GET", "/v1/audit"); }
+    function getAuditLog(limit, action) {
+      var q = [];
+      if (limit) q.push("limit=" + encodeURIComponent(limit));
+      if (action) q.push("action=" + encodeURIComponent(action));
+      return rawRequest("GET", "/v1/audit" + (q.length ? "?" + q.join("&") : ""));
+    }
+
+    function publishPublicKey(payload) { return rawRequest("PUT", "/v1/keys/public", payload); }
+    function fetchPublicKey(email) {
+      var q = email ? "?email=" + encodeURIComponent(email) : "";
+      return rawRequest("GET", "/v1/keys/public" + q);
+    }
+    function createClinic(payload) { return rawRequest("POST", "/v1/clinic", payload); }
+    function listClinics() { return rawRequest("GET", "/v1/clinic"); }
+    function addClinicMember(clinicId, payload) {
+      return rawRequest("POST", "/v1/clinic/" + encodeURIComponent(clinicId) + "/members", payload);
+    }
+    function revokeClinicMember(clinicId, userId) {
+      return rawRequest("DELETE", "/v1/clinic/" + encodeURIComponent(clinicId) + "/members/" + encodeURIComponent(userId));
+    }
+    function getClinicKeyWrap(clinicId) {
+      return rawRequest("GET", "/v1/clinic/" + encodeURIComponent(clinicId) + "/key-wrap");
+    }
+    function rotateClinicKeys(clinicId, wrapsByUserId) {
+      return rawRequest("PUT", "/v1/clinic/" + encodeURIComponent(clinicId) + "/keys/rotate", { wrapsByUserId: wrapsByUserId });
+    }
+    function listClinicChanges(clinicId, collection, since, limit) {
+      var q = "?since=" + encodeURIComponent(Number(since) || 0) + (limit ? "&limit=" + encodeURIComponent(limit) : "");
+      return rawRequest("GET", "/v1/clinic/" + encodeURIComponent(clinicId) + "/sync/" + encodeURIComponent(collection) + q);
+    }
+    function putClinicRecord(clinicId, collection, id, envelope, expectedRev) {
+      return rawRequest(
+        "PUT",
+        "/v1/clinic/" + encodeURIComponent(clinicId) + "/sync/" + encodeURIComponent(collection) + "/" + encodeURIComponent(id),
+        envelope,
+        { headers: { "If-Match": '"rev-' + String(Number(expectedRev) || 0) + '"' } }
+      );
+    }
+    function listClinicBookings(clinicId) {
+      return rawRequest("GET", "/v1/clinic/" + encodeURIComponent(clinicId) + "/bookings");
+    }
+    function updateClinicBookingStatus(clinicId, bookingId, status) {
+      return rawRequest("PATCH", "/v1/clinic/" + encodeURIComponent(clinicId) + "/bookings/" + encodeURIComponent(bookingId), { status: status });
+    }
+
+    function getArcoExport() { return rawRequest("GET", "/v1/arco/export"); }
+    function listArcoRequests() { return rawRequest("GET", "/v1/arco/requests"); }
+    function createArcoRequest(payload) {
+      var bad = hasForbiddenBookingData(payload);
+      if (bad) return Promise.reject(cloudError(400, "Por privacidad LFPDPPP no incluyas datos clinicos en solicitudes ARCO (" + bad + ")."));
+      return rawRequest("POST", "/v1/arco/requests", payload);
+    }
+    function cancelArcoAccount(confirmPhrase) {
+      return rawRequest("POST", "/v1/arco/cancel-account", { confirm: confirmPhrase });
+    }
+
+    function getCfdiProfile() { return rawRequest("GET", "/v1/cfdi/profile"); }
+    function saveCfdiProfile(profile) {
+      var bad = hasForbiddenClinicalData(profile, ["rfc"]);
+      if (bad) return Promise.reject(cloudError(400, "Datos clinicos no permitidos en perfil fiscal (" + bad + ")."));
+      return rawRequest("PUT", "/v1/cfdi/profile", profile);
+    }
+    function previewCfdi(payload) {
+      var bad = hasForbiddenClinicalData(payload, ["rfc", "receptorrfc"]);
+      if (bad) return Promise.reject(cloudError(400, "Por privacidad LFPDPPP no incluyas datos clinicos en CFDI (" + bad + ")."));
+      return rawRequest("POST", "/v1/cfdi/preview", payload);
+    }
+    function timbrarCfdi(payload) { return rawRequest("POST", "/v1/cfdi/timbrar", payload || {}); }
 
     function getConsultorioProfile() { return rawRequest("GET", "/v1/consultorio/profile"); }
     function saveConsultorioProfile(profile) { return rawRequest("PUT", "/v1/consultorio/profile", profile); }
@@ -258,6 +331,26 @@
       getRecord: getRecord,
       putRecord: putRecord,
       getAuditLog: getAuditLog,
+      publishPublicKey: publishPublicKey,
+      fetchPublicKey: fetchPublicKey,
+      createClinic: createClinic,
+      listClinics: listClinics,
+      addClinicMember: addClinicMember,
+      revokeClinicMember: revokeClinicMember,
+      getClinicKeyWrap: getClinicKeyWrap,
+      rotateClinicKeys: rotateClinicKeys,
+      listClinicChanges: listClinicChanges,
+      putClinicRecord: putClinicRecord,
+      listClinicBookings: listClinicBookings,
+      updateClinicBookingStatus: updateClinicBookingStatus,
+      getArcoExport: getArcoExport,
+      listArcoRequests: listArcoRequests,
+      createArcoRequest: createArcoRequest,
+      cancelArcoAccount: cancelArcoAccount,
+      getCfdiProfile: getCfdiProfile,
+      saveCfdiProfile: saveCfdiProfile,
+      previewCfdi: previewCfdi,
+      timbrarCfdi: timbrarCfdi,
       getConsultorioProfile: getConsultorioProfile,
       saveConsultorioProfile: saveConsultorioProfile,
       listBookings: listBookings,
@@ -289,6 +382,7 @@
     version: VERSION,
     normalizeBaseUrl: normalizeBaseUrl,
     hasForbiddenBookingData: hasForbiddenBookingData,
+    hasForbiddenClinicalData: hasForbiddenClinicalData,
     createClient: createClient,
     selfTest: selfTest
   };

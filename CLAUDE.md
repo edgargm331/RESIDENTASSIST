@@ -12,7 +12,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 **Al médico le respondes** en español de México, claro y sin jerga; el detalle técnico va en `docs/`.
 
 ## Mapa del repo (`edgargm331/residentassist` → GitHub Pages → https://residentassist.app)
-- **Hub v0.22 (raíz en rama `fase2-e2ee`):** `index.html`, `sw.js`, `citas/index.html`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`), calendario/recordatorios (`core/ra-ritmo-1.0.js`), métricas locales Modo A (`core/ra-metrics-1.0.js`, fila 94), modal legal offline (`#modal-legal`, fila 115), núcleos Fase 2 ES5 (`core/ra-e2ee-1.0.js`, `core/ra-cloud-1.0.js`, `core/ra-sync-1.0.js`, modal `#modal-cloud`, fila 116), conector «Estudiar este tema» (`core/ra-study-link-1.0.js` + `.css`, completo en **15/15 apps clínicas**, filas 100–101), Escriba `1.0` (`core/ra-scribe-1.0.js` + `.css`, inmutable) y Escriba `1.1` (`core/ra-scribe-1.1.js` + `.css`, **15/15 apps clínicas**). 21 módulos activos.
+- **Hub v0.23 (raíz `main`):** `index.html`, `sw.js`, `citas/index.html`, `fonts/` (Crimson Pro y Commissioner OFL locales), `manifest.json`, `404.html`, `CNAME`, `.nojekyll`, `img/`, biblioteca CIE-10 (`core/ra-cie10-1.0.js`), Catálogos DGIS offline (`core/ra-dgis-1.0.js`: CIE-9-MC, CLUES, CNIS en `#modal-dgis`), calendario/recordatorios (`core/ra-ritmo-1.0.js`), métricas locales Modo A (`core/ra-metrics-1.0.js`, fila 94), modal legal offline (`#modal-legal`, fila 115), núcleos E2EE Fase 2–3 (`core/ra-e2ee-1.0.js`, `core/ra-cloud-1.0.js`, `core/ra-sync-1.0.js`, `core/ra-clinic-1.0.js`, modal `#modal-cloud` con Clínica E2EE/ARCO/CFDI 4.0, filas 116–117), conector «Estudiar este tema» (`core/ra-study-link-1.0.js` + `.css`, completo en **15/15 apps clínicas**, filas 100–101), Escriba `1.0` (`core/ra-scribe-1.0.js` + `.css`, inmutable) y Escriba `1.1` (`core/ra-scribe-1.1.js` + `.css`, **15/15 apps clínicas**). 21 módulos activos.
 - **`apps/<id>/`:** cada app es un `index.html` autocontenido (CSS y JS vanilla, sin CDN), más `sw.js`, `manifest.json` e `icon.svg`.
 
 | id | App | Versión | Pruebas | Plantilla |
@@ -40,7 +40,9 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 | tyo | TyO Assist | v75 | 103 | TyO (`apps/tyo/`, puente v31 + Escriba 1.1 audio + nota a Expediente + «Estudiar este tema» `RAStudyLink 1.0`) |
 
 **Fuera de este repo:**
-- **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29`. El v33 está desplegado en Cloudflare (el médico lo confirmó el 3 dic 2026). **v34 (`7d09044`), v35 (`c02eabc`) y v36 (`560534f`, `task:"transcribir"` solo Whisper para Escriba 1.1) en `main` de `tyoassist-v29`; falta desplegar en Cloudflare.** Traspaso de la última sesión: `docs/TRASPASO.md`.
+- **Nube E2EE (Fase 2–3):** `C:\Users\52445\residentassist-cloud` (`edgargm331/residentassist-cloud`), Worker Cloudflare `v1.1.0` desplegado en `https://residentassist-cloud.edgargm331.workers.dev` sobre D1 (`residentassist-cloud-db`).
+- **Wrapper nativo iOS/Android (Capacitor Fase 3):** `C:\Users\52445\residentassist-mobile` (`edgargm331/residentassist-mobile`), con puente `RANative` y sincronizador de activos desde `..\residentassist`.
+- **Puente de IA:** Worker de Cloudflare en `edgargm331/tyoassist-v29` (**v36** desplegado al 100 % en Cloudflare el 9 dic 2026: `808f48f3-314f-4262-a989-30da0f0a3367`, `130/130` pruebas, `task:"transcribir"` solo Whisper, `GEMINI_ACTIVO = no`). Traspaso de la última sesión: `docs/TRASPASO.md`.
 - **TyO original:** `tyoassistx.edgargm331.workers.dev`, se conserva solo como respaldo propio del médico (sus datos ya se migraron a `apps/tyo/`; el Hub abre `./apps/tyo/`).
 - **Repos v1.0 de cada especialidad** (`mgassist`, `CXASSIST`, `GYOASSIST`, `MIASSIST`, `PEDIA-ASSIST`, `PSYCHASSIST`, `URG-ASSIST`, `ANEST-ASSIST`, `GERIASSIST`): son históricos. La fuente vigente es `apps/`.
 

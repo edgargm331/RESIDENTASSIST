@@ -12,7 +12,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.22 con 21 activas', info.live === '21' && /v0.22/.test(info.ver), info.live + ' ' + info.ver);
+  ok('Hub v0.23 con 21 activas', info.live === '21' && /v0\.23/.test(info.ver), info.live + ' ' + info.ver);
   for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle', 'mir']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
@@ -29,6 +29,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   ok('Hub v0.13: Biblioteca CIE-10 busca DM2 (E11.9) y filtra por capítulo OMS', /E11\.9/.test(cieHubTxt) && /Cap\. IV/.test(cieHubChapTxt));
   await hub.selectOption('#cie10-chapter', '');
   await hub.click('#btn-close-cie10');
+  await hub.click('#btn-open-dgis'); await hub.waitForSelector('#modal-dgis.open', { timeout: 4000 });
+  await hub.fill('#dgis-cie9-q', '47.01'); await hub.waitForTimeout(100);
+  const dgisCie9Txt = await hub.textContent('#dgis-cie9-results');
+  await hub.click('#modal-dgis [data-dgis-tab="clues"]');
+  await hub.fill('#dgis-clues-in', 'GTSSA001234'); await hub.waitForTimeout(100);
+  const dgisCluesTxt = await hub.textContent('#dgis-clues-out');
+  await hub.click('#modal-dgis [data-dgis-tab="cnis"]');
+  await hub.fill('#dgis-cnis-q', '010.000.0104.00'); await hub.waitForTimeout(100);
+  const dgisCnisTxt = await hub.textContent('#dgis-cnis-results');
+  await hub.click('#btn-close-dgis');
+  ok('Hub v0.23: Catálogos DGIS offline (CIE-9-MC 47.01, CLUES GTSSA001234 y CNIS 010.000.0104.00)', /Apendicectomia/i.test(dgisCie9Txt) && /Guanajuato/.test(dgisCluesTxt) && /Paracetamol/i.test(dgisCnisTxt));
 
   // Rol desde MG
   const mg = await page('/apps/mg/');
@@ -206,11 +217,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.22', 'mg-assist-v1.13', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.23', 'mg-assist-v1.13', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.21', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v75')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v75: la caché tyo-assist-v75 contiene RACore, Escriba 1.1 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.22')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.22 contiene CIE-10, Ritmo, Metrics, RAE2EE, RACloud y RASync', ['/core/ra-cie10-1.0.js', '/core/ra-ritmo-1.0.js', '/core/ra-metrics-1.0.js', '/core/ra-e2ee-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-sync-1.0.js'].every((p) => hubCieCache.includes(p)), hubCieCache.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.23')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.23 contiene CIE-10, Ritmo, Metrics, RAE2EE, RACloud, RASync, RAClinic y RADGIS', ['/core/ra-cie10-1.0.js', '/core/ra-ritmo-1.0.js', '/core/ra-metrics-1.0.js', '/core/ra-e2ee-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-sync-1.0.js', '/core/ra-clinic-1.0.js', '/core/ra-dgis-1.0.js'].every((p) => hubCieCache.includes(p)), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));

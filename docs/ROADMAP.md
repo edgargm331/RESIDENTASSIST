@@ -58,13 +58,13 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - ✅ **Sincronización con cifrado de extremo a extremo (`core/ra-e2ee-1.0.js` + `core/ra-sync-1.0.js` + `src/sync.js`):** `DEK`/`KEK` AES-GCM 256 + PBKDF2 600,000, código de recuperación de 24 caracteres, sobres opacos en R2, control optimista `If-Match` / `409 Conflict` con fusión sin pérdida y bitácora sin texto clínico en D1 (`audit_log`).
 - ✅ **Consultorio Lite sobre Recetario `v1.31` + [`citas/index.html`](../citas/index.html):** agenda pública sin PII clínica (candado LFPDPPP + consentimiento explícito), `.ics` RFC 5545, adaptadores Resend/WhatsApp listos tras Secret, e importación cifrada hacia `ra_v1_receta_agenda` con `citaRef` opaco.
 - ✅ **Cobro Stripe México (`src/billing.js` + Hub `v0.22` `#modal-cloud`):** catálogo MXN (`free`, `enarm` $199, `residente` $299, `consultorio` $499/mes), fallo cerrado `503` sin Secrets y webhook HMAC-SHA256 idempotente.
-- ⏳ **Criterio de salida comercial:** desplegar `residentassist-cloud` en Cloudflare (con D1, R2 y Secrets), fusionar `fase2-e2ee` → `main` y alcanzar 8–15 suscriptores pagando 3 meses seguidos.
+- ✅ **Despliegue Fase 2 en Cloudflare + fusión a `main` (9 dic 2026, fila 117):** Worker `residentassist-cloud v1.1.0` activo en `https://residentassist-cloud.edgargm331.workers.dev` (`14091e08-a2f3-4123-b1c5-5806ca86c6e7`), D1 `residentassist-cloud-db` (`d3030070-83fa-482b-b82d-a47397fbf3c2`) con migraciones `0001`–`0002`, secreto `SESSION_SIGNING_KEY` y almacenamiento E2EE opaco en D1 `vault_blobs` mientras se habilita R2 en Dashboard (`código 10042`). Meta comercial vigente tras cargar `STRIPE_SECRET_KEY`/`EMAIL_API_KEY`: alcanzar 8–15 suscriptores pagando 3 meses seguidos.
 
-### Fase 3 · Clínica multiusuario + app nativa
-- Roles (titular, asociado, recepción) con **claves compartidas por clínica** (compatible con el cifrado de extremo a extremo; recepción nunca recibe la clave del expediente).
-- Módulo ARCO, bitácora de auditoría (metadatos sin contenido clínico legible), catálogos DGIS (CIE-10 ya está; faltan medicamentos, CIE-9-MC, CLUES).
-- **Capacitor** (iOS/Android): grabación con pantalla bloqueada, Face ID, notificaciones.
-- CFDI vía PAC.
+### Fase 3 · Clínica multiusuario + app nativa (base completa en código e infraestructura, fila 117)
+- ✅ **Roles con llaves compartidas por clínica (`core/ra-clinic-1.0.js` + `src/clinic.js`):** roles `titular`, `asociado` y `recepcion` sobre ECDH P-256 + HKDF-AES256GCM; candado criptográfico `403` para que **recepción nunca reciba la clave clínica E2EE** ni acceda a `/sync/`.
+- ✅ **Módulo ARCO (`src/arco.js`), bitácora NOM-024 y catálogos DGIS offline (`core/ra-dgis-1.0.js` + Hub `v0.23`):** exportación ARCO JSON, folio LFPDPPP (20 días hábiles), borrado criptográfico total en D1/R2 y consulta 100 % offline de `CIE-9-MC`, validador `CLUES` y `CNIS` orientativo (CIE-10 ya en `core/ra-cie10-1.0.js`).
+- ✅ **Capacitor (`C:\Users\52445\residentassist-mobile` → `edgargm331/residentassist-mobile`):** scaffold iOS/Android con puente ES5 `RANative` (Face ID/biometría, notificaciones operativas sin PII LFPDPPP, audio en segundo plano con consentimiento obligatorio) y `sync_web_assets.mjs`. Pendiente compilación nativa en Xcode / Android Studio.
+- ✅ **CFDI 4.0 (`src/cfdi.js` + Hub `v0.23`):** perfil fiscal SAT, vista previa exenta de IVA Art. 15-XIV LIVA (`ObjetoImp = "01"`, cero CIE-10/diagnósticos) y timbrado fail-closed `503` listo para conectar PAC autorizado (`PAC_MODE` + `PAC_API_KEY`).
 
 ### Fase 4 · Certificación NOM-024 + IA clínica completa
 - Persona moral, políticas de seguridad, continuidad, interoperabilidad (HL7/FHIR según DGIS vigente).
@@ -72,9 +72,9 @@ El médico compartió un «Master Roadmap» (v0.19 → v3.0 NOM-024) generado fu
 - Firma electrónica avanzada y NOM-151.
 - RAG sobre contenido **aprobado** + llamada a las calculadoras ya auditadas (la IA cita; el código calcula).
 
-## Qué hago primero (despliegue Fase 2 y contenido en paralelo)
-1. Desplegar `C:\Users\52445\residentassist-cloud` en Cloudflare (`wrangler d1 create`, migración `0001_init.sql`, `wrangler r2 bucket create`, `wrangler secret put` y `wrangler deploy`) y fusionar `fase2-e2ee` → `main`.
-2. Cargar `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `EMAIL_API_KEY` al activar suscripciones reales y recordatorios de correo en `citas/`.
+## Qué hago primero (activación de terceros, apps nativas y contenido en paralelo)
+1. En Cloudflare Dashboard (`residentassist-cloud`): habilitar R2 (`codigo 10042` pendiente) si se desea almacenamiento por objetos separado de D1 `vault_blobs`, y cargar `EMAIL_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` y `PAC_API_KEY` al activar correos, cobros reales y timbrado CFDI 4.0.
+2. En `C:\Users\52445\residentassist-mobile`: ejecutar `npm install && npm run sync:web && npx cap add ios && npx cap add android` al preparar builds firmados de App Store / Play Store.
 3. En paralelo (cuando el médico lo solicite), continuar la revisión clínica de Volúmenes 1–5 de ENARM (`1,428` reactivos), `USMLE`/`MIR` y puntos `#6`–`#14` de `docs/DOSIS-CANONICAS.md`.
 
 ## Verificación

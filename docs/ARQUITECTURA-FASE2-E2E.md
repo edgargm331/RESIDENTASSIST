@@ -1,8 +1,8 @@
 # Arquitectura Fase 2 — Resident ID, Sincronización Cifrada E2E y Consultorio Lite
 
-> **IMPLEMENTACIÓN COMPLETA EN `residentassist-cloud` (`f8ce494`) Y RAMA `fase2-e2ee` (fila 116, 9 dic 2026) — PENDIENTE DESPLIEGUE EN CLOUDFLARE Y FUSIÓN A `main`.**
-> **Rumbo:** `docs/ROADMAP.md` (Fase 2 · Consultorio Lite + primer cobro) y `docs/DECISIONES-MEDICO.md` (filas 85, 86, 115 y 116).
-> **Base técnica implementada:** `core/ra-e2ee-1.0.js`, `core/ra-cloud-1.0.js`, `core/ra-sync-1.0.js` (ES5 estricto), `Hub v0.22` (`#modal-cloud`), `citas/index.html`, `Recetario v1.31` (`138` pruebas) y repo hermano `C:\Users\52445\residentassist-cloud` (Cloudflare Workers + D1 `0001_init.sql` + R2 + Stripe MX fail-closed).
+> **DESPLEGADO EN CLOUDFLARE (`https://residentassist-cloud.edgargm331.workers.dev`, D1 `d3030070-83fa-482b-b82d-a47397fbf3c2`) Y FUSIONADO A `main` (Hub `v0.23`, filas 116–117, 9 dic 2026).**
+> **Rumbo:** `docs/ROADMAP.md` (Fases 2 y 3) y `docs/DECISIONES-MEDICO.md` (filas 85, 86, 115, 116 y 117).
+> **Base técnica implementada:** `core/ra-e2ee-1.0.js`, `core/ra-cloud-1.0.js`, `core/ra-sync-1.0.js`, `core/ra-clinic-1.0.js`, `core/ra-dgis-1.0.js` (ES5 estricto), `Hub v0.23` (`#modal-cloud` + `#modal-dgis`), `citas/index.html`, `Recetario v1.31` (`138` pruebas), repo backend `C:\Users\52445\residentassist-cloud` (`edgargm331/residentassist-cloud`, Cloudflare Workers + D1 `0001_init.sql`/`0002_fase3_clinica_arco.sql` + respaldo D1 `vault_blobs` / R2 opcional + Stripe MX / PAC CFDI 4.0 fail-closed) y repo nativo `C:\Users\52445\residentassist-mobile` (`edgargm331/residentassist-mobile`, Capacitor).
 
 ---
 

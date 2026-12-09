@@ -175,6 +175,7 @@
         applyTheme(!document.body.classList.contains("dark"));
       });
 
+      var DEFAULT_CLOUD_API = "https://residentassist-cloud.edgargm331.workers.dev";
       var params = new URLSearchParams(window.location.search);
       var slug = String(params.get("doc") || "").trim().toLowerCase();
       var apiParam = String(params.get("api") || "").trim();
@@ -182,6 +183,7 @@
       if (!apiUrl) {
         try { apiUrl = String(localStorage.getItem("ra_v1_cloud_url") || "").trim(); } catch (_) {}
       }
+      if (!apiUrl && slug) apiUrl = DEFAULT_CLOUD_API;
 
       var selectedHora = "";
       var lastBooking = null;
