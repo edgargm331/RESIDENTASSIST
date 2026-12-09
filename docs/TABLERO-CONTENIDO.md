@@ -1,16 +1,12 @@
 # Tablero de revisión de contenido
 
-> Generado con `python herramientas/tablero_contenido.py` el 2026-12-08. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
+> Generado con `python herramientas/tablero_contenido.py` el 2026-12-09. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
 > Definición de terminado: `docs/PLAN-MAESTRO.md` b). Solo el médico aprueba.
 
 ## Resident Study (temas por especialidad)
 
 | Especialidad | Borrador | En revisión | Aprobado | Publicado (live) | Total |
 |---|---|---|---|---|---|
-| cx | 12 | 0 | 0 | 0 | 12 |
-| gyo | 12 | 0 | 0 | 0 | 12 |
-| mi | 12 | 0 | 0 | 0 | 12 |
-| pedi | 12 | 0 | 0 | 0 | 12 |
 | anest | 8 | 0 | 0 | 0 | 8 |
 | mg | 8 | 0 | 0 | 0 | 8 |
 | urg | 8 | 0 | 0 | 0 | 8 |
@@ -21,8 +17,12 @@
 | psiq | 4 | 0 | 0 | 0 | 4 |
 | radio | 4 | 0 | 0 | 0 | 4 |
 | uci | 4 | 0 | 0 | 0 | 4 |
+| cx | 0 | 0 | 12 | 0 | 12 |
+| gyo | 0 | 0 | 12 | 0 | 12 |
+| mi | 0 | 0 | 12 | 0 | 12 |
+| pedi | 0 | 0 | 12 | 0 | 12 |
 | tyo | 0 | 0 | 20 | 0 | 20 |
-| **Total** | **100** | **0** | **20** | **0** | **120** |
+| **Total** | **52** | **0** | **68** | **0** | **120** |
 
 ## Bancos de preguntas
 

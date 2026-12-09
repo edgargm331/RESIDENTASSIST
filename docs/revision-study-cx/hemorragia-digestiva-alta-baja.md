@@ -1,6 +1,6 @@
 # 6. Hemorragia digestiva alta y baja
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/hemorragia-digestiva-alta-baja.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/hemorragia-digestiva-alta-baja.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - ESGE Guideline: Endoscopic diagnosis and management of nonvariceal upper gastrointestinal hemorrhage (actualización) (2021)
 - Baveno VII Consensus Workshop: Personalized care in portal hypertension (hemorragia variceal) (2022)
 - ACG Clinical Guideline: Management of patients with acute lower gastrointestinal bleeding (2023)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de hemorragia digestiva alta (México) (POR PRECISAR)
 
 ## Resumen
 
@@ -22,7 +21,7 @@ La hemorragia digestiva es una urgencia médica y quirúrgica frecuente que se d
 
 ### HDA no variceal: Glasgow-Blatchford, IBP y Forrest
 - Escala de Glasgow-Blatchford (GBS, 0 a 23 puntos, basada en BUN, hemoglobina, presión sistólica, pulso, melena, síncope, hepatopatía e insuficiencia cardiaca): un puntaje de 0 a 1 predice muy bajo riesgo de intervención y permite manejo ambulatorio seguro; puntaje >=2 requiere hospitalización y endoscopia.
-- Inhibidor de bomba de protones (IBP) en HDA no variceal: omeprazol 80 mg IV en bolo inicial (o dosis equivalente), seguido tras confirmar estigmas de alto riesgo en endoscopia de infusión continua de 8 mg/hora durante 72 horas (máximo habitual 192–200 mg/24 h en protocolo de infusión posendoscópica, frente a tope estándar de 40–80 mg/día en uso ordinario; en hepatopatía crónica grave reducir dosis de mantenimiento oral/IV estándar a 20 mg/día o POR PRECISAR en protocolo local de infusión).
+- Inhibidor de bomba de protones (IBP) en HDA no variceal: omeprazol 80 mg IV en bolo inicial (o dosis equivalente), seguido tras confirmar estigmas de alto riesgo en endoscopia de infusión continua de 8 mg/hora durante 72 horas (máximo habitual 192–200 mg/24 h en protocolo de infusión posendoscópica, frente a tope estándar de 40–80 mg/día en uso ordinario; en hepatopatía crónica grave ajustar la dosis de mantenimiento tras la fase aguda a 20 mg/día según protocolo institucional).
 - Momento de endoscopia (ESGE 2021): dentro de las primeras 24 horas una vez estabilizado hemodinámicamente el paciente.
 - Clasificación de Forrest en úlcera péptica: alto riesgo de resangrado que requiere terapia endoscópica combinada (inyección de epinefrina MÁS método térmico o clip mecánico) en Forrest Ia (sangrado en chorro), Ib (en babeo), IIa (vaso visible no sangrante) y IIb (coágulo adherido tras intentar lavado); Forrest IIc (base hematínica) y III (base limpia de fibrina) no requieren terapia endoscópica.
 

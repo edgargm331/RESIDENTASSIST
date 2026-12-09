@@ -1,6 +1,6 @@
 # 11. Estado hiperosmolar hiperglucémico
 
-**Año:** R2 · **Tiempo:** 20 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mi/estado-hiperosmolar-hiperglucemico.json`
+**Año:** R2 · **Tiempo:** 20 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mi/estado-hiperosmolar-hiperglucemico.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -24,7 +24,7 @@ El estado hiperosmolar hiperglucémico cursa con hiperglucemia extrema, deshidra
 
 ### Insulina, electrolitos y prevención de trombosis
 - Verificar SIEMPRE potasio >= 3.5 mmol/L antes de iniciar insulina (regla de oro compartida con cetoacidosis; con < 3.5 reponer primero a 20–40 mEq/h con monitorización).
-- Cuando se inicie insulina regular IV, hacerlo a velocidad menor que en cetoacidosis (0.05 UI/kg/h, ajustando según protocolo; máximo POR PRECISAR) y mantener glucosa objetivo entre 200 y 250–300 mg/dL añadiendo dextrosa al llegar a 250–300 mg/dL.
+- Cuando se inicie insulina regular IV, hacerlo a velocidad menor que en cetoacidosis (0.05 UI/kg/h, ajustando según glucemia horaria y protocolo institucional) y mantener glucosa objetivo entre 200 y 250–300 mg/dL añadiendo dextrosa al llegar a 250–300 mg/dL.
 - La hiperosmolaridad grave confiere un riesgo elevado de trombosis venosa y arterial: iniciar tromboprofilaxis farmacológica con heparina de bajo peso molecular o HNF salvo contraindicación hemorrágica activa.
 
 ### Perlas

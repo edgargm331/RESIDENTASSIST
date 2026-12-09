@@ -1,6 +1,6 @@
 # 12. Distocia de hombros y parto vaginal instrumentado
 
-**Año:** R2 · **Tiempo:** 20 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/distocia-hombros-parto-instrumentado.json`
+**Año:** R2 · **Tiempo:** 20 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/distocia-hombros-parto-instrumentado.json`
 
 [← Volver al índice](LEEME.md)
 

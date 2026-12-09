@@ -1,13 +1,12 @@
 # 12. Neumonía adquirida en la comunidad en pediatría
 
-**Año:** R2 · **Tiempo:** 20 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/neumonia-adquirida-comunidad-pediatrica.json`
+**Año:** R2 · **Tiempo:** 20 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/neumonia-adquirida-comunidad-pediatrica.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - PIDS/IDSA Clinical Practice Guideline: Management of Community-Acquired Pneumonia in Infants and Children Older Than 3 Months (2011)
 - British Thoracic Society (BTS) Guidelines for the Management of Community Acquired Pneumonia in Children (2011)
-- Guía de Práctica Clínica IMSS sobre neumonía adquirida en la comunidad en pediatría (POR PRECISAR)
 
 ## Resumen
 

@@ -1,13 +1,12 @@
 # 10. Meningitis bacteriana aguda y encefalitis viral
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mi/meningitis-bacteriana-encefalitis.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mi/meningitis-bacteriana-encefalitis.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - IDSA Practice Guidelines for the Management of Bacterial Meningitis (2004)
 - ESCMID Guideline: Diagnosis and Treatment of Acute Bacterial Meningitis (2016)
-- Guía de Práctica Clínica IMSS sobre meningitis bacteriana aguda (POR PRECISAR)
 
 ## Resumen
 
@@ -25,7 +24,7 @@ La meningitis bacteriana aguda es una emergencia neurológica tiempo-dependiente
 
 ### Tratamiento empírico inmediato (dosis de penetración meníngea)
 - Dexametasona IV 10 mg (adulto; niños 0.15 mg/kg) antes o simultáneamente con la primera dosis antibiótica (máximo hasta 4 horas después según ESCMID; suspender si se descarta S. pneumoniae o no es bacteriana).
-- Adulto de 18–50 años inmunocompetente: ceftriaxona 2 g IV c/12 h (máx. 4 g/día) MÁS vancomicina 15–20 mg/kg IV c/8–12 h (dosis de carga según función renal y protocolo institucional, máx. POR PRECISAR).
+- Adulto de 18–50 años inmunocompetente: ceftriaxona 2 g IV c/12 h (máx. 4 g/día) MÁS vancomicina 15–20 mg/kg IV c/8–12 h (dosis de carga de 25 a 30 mg/kg IV según protocolo institucional y seguimiento de niveles valle/AUC y función renal).
 - Adulto > 50 años, inmunocomprometido o alcohólico: agregar ampicilina 2 g IV c/4 h (máx. 12 g/día) para cubrir Listeria monocytogenes. Si hay crisis, deterioro conductual o afectación temporal sugestiva de encefalitis herpética, añadir aciclovir 10 mg/kg IV c/8 h (ajustado con TFG disminuida).
 
 ### Perlas

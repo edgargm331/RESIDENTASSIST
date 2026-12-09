@@ -1,6 +1,6 @@
 # 5. Amenaza de parto pretérmino y ruptura prematura de membranas
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/amenaza-parto-pretermino-rpm.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/amenaza-parto-pretermino-rpm.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - ACOG Practice Bulletin No. 217: Prelabor Rupture of Membranes (2020)
 - ACOG Practice Bulletin No. 171: Management of Preterm Labor (2016)
 - NOM-007-SSA2-2016: Para la atención de la mujer durante el embarazo, parto y puerperio, y de la persona recién nacida (México) (2016)
-- Guía de Práctica Clínica IMSS: Prevención, diagnóstico y tratamiento del parto pretérmino y ruptura prematura de membranas (México) (POR PRECISAR)
 
 ## Resumen
 

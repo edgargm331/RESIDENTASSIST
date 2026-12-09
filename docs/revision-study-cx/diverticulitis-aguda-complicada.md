@@ -1,6 +1,6 @@
 # 9. Diverticulitis aguda no complicada y complicada
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/diverticulitis-aguda-complicada.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/diverticulitis-aguda-complicada.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -19,7 +19,7 @@ La enfermedad diverticular del colon izquierdo es una causa frecuente de abdomen
 
 ### Conducta en diverticulitis no complicada y abscesos (Hinchey I–II)
 - En diverticulitis aguda NO complicada (Hinchey Ia) en pacientes inmunocompetentes, sin sepsis ni comorbilidad grave, las guías WSES/ASCRS 2020 permiten manejo conservador SIN antibióticos (observación, hidratación, analgesia y dieta líquida), reservando antibióticos para signos sistémicos, embarazo, inmunosupresión o deterioro.
-- Absceso < 3–4 cm (Hinchey Ib pequeño): suele responder a antibióticos intravenosos de amplio espectro (cobertura gramnegativos y anaerobios, p. ej. ceftriaxona + metronidazol o piperacilina-tazobactam según sensibilidad local; ajuste renal POR PRECISAR).
+- Absceso < 3–4 cm (Hinchey Ib pequeño): suele responder a antibióticos intravenosos de amplio espectro (cobertura gramnegativos y anaerobios, p. ej. ceftriaxona + metronidazol o piperacilina-tazobactam según sensibilidad local, ajustando piperacilina-tazobactam por depuración de creatinina).
 - Absceso >= 4 cm (Hinchey II o Ib grande): requiere antibiótico IV MÁS drenaje percutáneo guiado por tomografía o ultrasonido, evitando en lo posible la cirugía de urgencia en etapa aguda.
 
 ### Peritonitis generalizada (Hinchey III y IV): cirugía de urgencia

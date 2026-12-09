@@ -1,13 +1,12 @@
 # 7. Choque séptico pediátrico y reanimación PALS
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/choque-septico-pediatrico-pals.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/choque-septico-pediatrico-pals.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - Surviving Sepsis Campaign (SSC): International Guidelines for the Management of Septic Shock and Sepsis-Associated Organ Dysfunction in Children (2020)
 - American Heart Association (AHA): Pediatric Advanced Life Support (PALS) — manejo del choque séptico (2020)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento del choque séptico en pediatría (POR PRECISAR)
 
 ## Resumen
 
@@ -31,7 +30,7 @@ El choque séptico pediátrico es una disfunción cardiovascular potencialmente 
 
 ### Vasoactivos tempranos y choque refractario
 - Si persisten datos de choque tras 40 a 60 mililitros por kilogramo (o antes si aparecen signos de sobrecarga hídrica), iniciar infusión continua de catecolamina sin demora; puede iniciarse diluida por vía venosa periférica segura o intraósea mientras se coloca un catéter venoso central (SSC 2020).
-- Primera línea vasoactiva: epinefrina (0.05 a 0.3 microgramos por kilogramo por minuto; máximo inicial orientativo acorde a protocolo adulto ~0.5 a 1 mcg/kg/min, tope exacto POR PRECISAR) cuando predomina choque frío o bajo gasto; norepinefrina (0.05 a 0.3 microgramos por kilogramo por minuto) cuando predomina vasodilatación o choque caliente. La guía SSC 2020 ya NO recomienda dopamina como primera línea en niños.
+- Primera línea vasoactiva: epinefrina (0.05 a 0.3 microgramos por kilogramo por minuto; titulando por respuesta hemodinámica hasta dosis altas según protocolo de terapia intensiva pediátrica) cuando predomina choque frío o bajo gasto; norepinefrina (0.05 a 0.3 microgramos por kilogramo por minuto) cuando predomina vasodilatación o choque caliente. La guía SSC 2020 ya NO recomienda dopamina como primera línea en niños.
 - En choque refractario a líquidos y catecolaminas considerar hidrocortisona intravenosa (dosis de choque habitual 2 miligramos por kilogramo en bolo, máximo 100 miligramos, seguida de 1 miligramo por kilogramo cada 6 horas; confirmar protocolo institucional) y descartar neumotórax, taponamiento cardiaco o hipocalcemia.
 
 ### Perlas

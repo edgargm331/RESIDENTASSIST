@@ -1,6 +1,6 @@
 # 9. Enfermedad de Kawasaki y prevención de aneurismas coronarios
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -20,7 +20,7 @@ La enfermedad de Kawasaki es una vasculitis aguda de vasos de mediano calibre y 
 
 ### Tratamiento agudo: IGIV y Ácido Acetilsalicílico (según decisión aprobada IMSS-395-10)
 - Inmunoglobulina intravenosa (IGIV): dosis única de 2 g/kg IV en infusión continua de 10–12 horas, idealmente dentro de los primeros 10 días desde el inicio de la fiebre (incluso después si persiste fiebre o inflamación sistémica activa).
-- Ácido acetilsalicílico (AAS, alineado a GPC IMSS-395-10 y DOSIS-CANONICAS): iniciar fase antiinflamatoria a 80–100 mg/kg/día dividido cada 6 horas hasta completar 48 horas afebril (nota académica: AHA 2024 también acepta 30–50 mg/kg/día en la fase febril). Después pasar a dosis antiagregante de 3–5 mg/kg/día en una toma por 6 a 8 semanas si no hay anomalías coronarias (tope absoluto en mg de la dosis baja POR PRECISAR).
+- Ácido acetilsalicílico (AAS, alineado a GPC IMSS-395-10 y DOSIS-CANONICAS): iniciar fase antiinflamatoria a 80–100 mg/kg/día dividido cada 6 horas hasta completar 48 horas afebril (nota académica: AHA 2024 también acepta 30–50 mg/kg/día en la fase febril). Después pasar a dosis antiagregante de 3–5 mg/kg/día en una toma por 6 a 8 semanas si no hay anomalías coronarias (ni GPC IMSS-395-10 ni AHA 2024 fijan un tope único en mg para la dosis baja; en la práctica suelen emplearse 81 a 100 mg/día).
 - Resistente a IGIV (persistencia o reaparición de fiebre >= 36 horas tras finalizar primera dosis de IGIV): administrar segunda dosis de IGIV 2 g/kg IV o considerar corticoesteroides IV/infliximab según protocolo cardiológico.
 
 ### Ecocardiografía, vacunas vivas y síndrome de choque / PIMS

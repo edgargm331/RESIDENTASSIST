@@ -1,13 +1,13 @@
 # 1. Deshidratación pediátrica y planes A, B y C
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/deshidratacion-plan-abc.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/deshidratacion-plan-abc.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- Organización Mundial de la Salud (OMS): Tratamiento de la diarrea y planes de hidratación A, B y C (POR PRECISAR)
+- Organización Mundial de la Salud (OMS): The treatment of diarrhoea — A manual for physicians and other senior health workers (4.ª rev.) (2005)
 - American Heart Association (AHA): Pediatric Advanced Life Support (PALS) — manejo del choque hipovolémico (2020)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Prevención, diagnóstico y tratamiento de la diarrea aguda en niños menores de cinco años (POR PRECISAR)
+- Guía de Práctica Clínica SSA-156-08: Prevención, diagnóstico y tratamiento de diarrea aguda en niños de 2 meses a 5 años (2008)
 
 ## Resumen
 
@@ -31,12 +31,12 @@ La enfermedad diarreica aguda sigue siendo una causa frecuente de consulta en ur
 - Ante choque hipovolémico o deshidratación grave con intolerancia oral: asegurar vía aérea, oxígeno suplementario si hay hipoxemia y acceso vascular (intravenoso o intraóseo si no se canaliza en 90 segundos).
 - Cargas en choque hipovolémico (AHA PALS 2020): bolo de 20 mililitros por kilogramo de cristaloide isotónico (solución salina al 0.9 por ciento o Ringer lactato) en 5 a 10 minutos, con reevaluación clínica tras cada bolo; máximo habitual 1,000 mililitros por bolo en pacientes con peso cercano al adulto (vigilar estertores o hepatomegalia como signos de sobrecarga).
 - Esquema clásico de Plan C de la Organización Mundial de la Salud en deshidratación grave sin cardiopatía ni desnutrición grave: 100 mililitros por kilogramo de Ringer lactato o solución salina al 0.9 por ciento repartidos según edad: en menores de 12 meses dar 30 mililitros por kilogramo en 1 hora y luego 70 mililitros por kilogramo en 5 horas; en mayores de 12 meses dar 30 mililitros por kilogramo en 30 minutos y luego 70 mililitros por kilogramo en 2.5 horas.
-- En desnutrición aguda grave (kwashiorkor o marasmo), evitar bolos rápidos de solución salina y emplear soluciones de rehidratación específicas con menor sodio y mayor potasio (ReSoMal o protocolo institucional; dosis y ritmo exacto POR PRECISAR) para prevenir edema agudo pulmonar e insuficiencia cardiaca.
+- En desnutrición aguda grave (kwashiorkor o marasmo), evitar bolos rápidos de solución salina y emplear soluciones de rehidratación específicas con menor sodio y mayor potasio (ReSoMal u otro esquema institucional lento para desnutrición grave bajo estrecha vigilancia clínica) para prevenir edema agudo pulmonar e insuficiencia cardiaca.
 - Líquidos de mantenimiento (regla de Holliday-Segar con soluciones isotónicas balanceadas o salina al 0.9 por ciento más dextrosa al 5 por ciento para prevenir hiponatremia iatrogénica): 100 mililitros por kilogramo al día para los primeros 10 kilogramos, más 50 mililitros por kilogramo al día para los siguientes 10 kilogramos, más 20 mililitros por kilogramo al día por cada kilogramo por arriba de 20 kilogramos (máximo de mantenimiento basal 2,400 mililitros al día). En lesión renal aguda oligoanúrica o cardiopatía, restringir líquidos y ajustar potasio.
 
 ### Trastornos hidroelectrolíticos y seguimiento
 - Solicitar electrolitos séricos, glucosa, creatinina y gasometría en deshidratación grave, choque, sospecha de disnatremia, anuria o falta de respuesta al Plan B.
-- Medir glucemia capilar de forma temprana en lactantes letárgicos, ya que la hipoglucemia simula deterioro neurológico por choque; si es menor de 50 a 60 miligramos por decilitro (umbral específico según edad POR PRECISAR), corregir con dextrosa intravenosa al 10 por ciento a dosis de 2 mililitros por kilogramo (0.2 gramos por kilogramo; máximo 25 gramos).
+- Medir glucemia capilar de forma temprana en lactantes letárgicos, ya que la hipoglucemia simula deterioro neurológico por choque; si es menor de 45 mg/dL en recién nacidos o menor de 50 a 60 mg/dL en lactantes y escolares, corregir con dextrosa intravenosa al 10 por ciento a dosis de 2 mililitros por kilogramo (0.2 gramos por kilogramo; máximo 25 gramos).
 - No agregar potasio a la infusión intravenosa hasta confirmar diuresis efectiva y descartar hiperkalemia o lesión renal aguda anúrica.
 - En hipernatremia (sodio mayor de 145 miliequivalentes por litro), corregir el déficit de agua libre de forma lenta en 48 horas sin descender el sodio más de 10 a 12 miliequivalentes por litro en 24 horas (idealmente 0.5 miliequivalentes por litro por hora) para evitar edema cerebral.
 

@@ -1,6 +1,6 @@
 # 11. Pérdida gestacional del primer trimestre y enfermedad trofoblástica
 
-**Año:** R2 · **Tiempo:** 20 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/aborto-espontaneo-enfermedad-trofoblastica.json`
+**Año:** R2 · **Tiempo:** 20 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/aborto-espontaneo-enfermedad-trofoblastica.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -19,7 +19,7 @@ El sangrado en el primer trimestre requiere diferenciar entre embarazo intrauter
 
 ### Opciones de manejo: expectante, médico y evacuación uterina
 - En paciente hemodinámicamente estable, sin infección intrauterina ni anemia grave, las tres opciones (expectante, médico o aspiración manual endouterina AMEU) son válidas tras consejería.
-- Manejo médico con mejor eficacia según ACOG 200: pretratamiento con mifepristona 200 mg VO seguido en 24 h de misoprostol 800 mcg vaginal (o misoprostol 800 mcg vaginal/sublingual solo si no se dispone de mifepristona; dosis exactas locales POR PRECISAR).
+- Manejo médico con mejor eficacia según ACOG 200: pretratamiento con mifepristona 200 mg VO seguido en 24 h de misoprostol 800 mcg vaginal (o misoprostol 800 mcg vía vaginal o sublingual repetible según respuesta y protocolo institucional si no se dispone de mifepristona).
 - Ante hemorragia profusa, inestabilidad hemodinámica, signos de aborto séptico (fiebre, flujo fétido, dolor uterino) o sospecha de enfermedad trofoblástica: evacuación uterina urgente por AMEU/legrado por aspiración (antibióticos IV inmediatos si séptico) y profilaxis anti-D si es Rh negativa.
 
 ### Enfermedad trofoblástica gestacional (mola completa vs parcial)

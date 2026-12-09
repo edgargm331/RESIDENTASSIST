@@ -4,8 +4,8 @@
   "titulo": "Síndrome coronario agudo",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "ESC Guidelines for the management of acute coronary syndromes",
@@ -14,10 +14,6 @@
     {
       "nombre": "AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain",
       "anio": 2021
-    },
-    {
-      "nombre": "Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento del Infarto Agudo al Miocardio con Elevación del Segmento ST",
-      "anio": "POR PRECISAR"
     },
     {
       "nombre": "Norma Oficial Mexicana NOM-027-SSA3-2013 (Regulación de los servicios de salud en urgencias) y NOM-004-SSA3-2012",
@@ -51,7 +47,7 @@
           "Oxígeno suplementario únicamente si la saturación es menor de 90 % o hay insuficiencia respiratoria; evitar hiperoxia innecesaria.",
           "Ácido acetilsalicílico: dosis de carga de 150 a 300 mg por vía oral (masticada, sin capa entérica; rango 162 a 325 mg en guías estadounidenses, máximo 325 mg de carga) seguido de 75 a 100 mg cada 24 horas de mantenimiento (sin ajuste renal habitual).",
           "Segundo antiagregante (doble antiagregación plaquetaria): en intervención coronaria percutánea primaria se prefiere ticagrelor (carga 180 mg y mantenimiento 90 mg cada 12 horas; máximo 180 mg/día en mantenimiento) o prasugrel (carga 60 mg y 10 mg/día, reducido a 5 mg/día si peso menor de 60 kg o edad igual o mayor a 75 años; contraindicado si antecedente de evento vascular cerebral o ataque isquémico transitorio). Si se usa clopidogrel en intervención coronaria, carga de 600 mg y 75 mg/día; en fibrinólisis se usa clopidogrel (carga de 300 mg si tiene 75 años o menos, o 75 mg sin carga si es mayor de 75 años) y 75 mg/día.",
-          "Anticoagulación parenteral inicial: enoxaparina 1 mg/kg subcutáneo cada 12 horas en manejo conservador o sin elevación del ST (reducir a 0.75 mg/kg cada 12 horas en mayores de 75 años; en tasa de filtración glomerular de 15 a 30 mL/min/1.73 m2 ajustar a 1 mg/kg cada 24 horas; contraindicada si menor de 15 mL/min/1.73 m2, donde se prefiere heparina no fraccionada), o bolo IV de 30 mg seguido de 1 mg/kg SC en menores de 75 años durante fibrinólisis (dosis máxima por aplicación en obesidad extrema según guía institucional POR PRECISAR). En intervención coronaria primaria se suele usar heparina no fraccionada IV.",
+          "Anticoagulación parenteral inicial: enoxaparina 1 mg/kg subcutáneo cada 12 horas en manejo conservador o sin elevación del ST (reducir a 0.75 mg/kg cada 12 horas en mayores de 75 años; en tasa de filtración glomerular de 15 a 30 mL/min/1.73 m2 ajustar a 1 mg/kg cada 24 horas; contraindicada si menor de 15 mL/min/1.73 m2, donde se prefiere heparina no fraccionada), o bolo IV de 30 mg seguido de 1 mg/kg SC en menores de 75 años durante fibrinólisis (sin bolo IV en >= 75 años y ajustando en obesidad extrema o falla renal según protocolo institucional). En intervención coronaria primaria se suele usar heparina no fraccionada IV.",
           "Estatina de alta intensidad desde las primeras horas: atorvastatina 40 a 80 mg cada 24 horas (máximo 80 mg/día; no requiere ajuste por función renal) o rosuvastatina 20 a 40 mg cada 24 horas (máximo 40 mg/día; en enfermedad renal con depuración menor de 30 mL/min/1.73 m2 iniciar con 5 mg y no exceder 10 mg/día)."
         ]
       },
@@ -67,11 +63,27 @@
     ],
     "tabla_rapida": {
       "titulo": "Selección de reperfusión y esquema antiagregante en infarto con elevación del segmento ST",
-      "columnas": ["Escenario clínico", "Meta de tiempo", "Antitrombótico inicial clave"],
+      "columnas": [
+        "Escenario clínico",
+        "Meta de tiempo",
+        "Antitrombótico inicial clave"
+      ],
       "filas": [
-        ["Hospital con hemodinamia (ICP primaria)", "Puerta-dispositivo igual o menor a 90 minutos", "Ácido acetilsalicílico + ticagrelor o prasugrel + heparina no fraccionada"],
-        ["Sin hemodinamia y traslado igual o menor a 120 minutos", "Primer contacto a dispositivo menor o igual a 120 minutos", "Ácido acetilsalicílico + inhibidor P2Y12 + anticoagulación y traslado inmediato"],
-        ["Sin hemodinamia y traslado mayor de 120 minutos (inicio menor de 12 h)", "Fibrinólisis ideal en menor o igual a 10 minutos tras diagnóstico", "Ácido acetilsalicílico + clopidogrel (300 mg si 75 años o menos; 75 mg si mayor de 75) + enoxaparina + traslado fármaco-invasivo"]
+        [
+          "Hospital con hemodinamia (ICP primaria)",
+          "Puerta-dispositivo igual o menor a 90 minutos",
+          "Ácido acetilsalicílico + ticagrelor o prasugrel + heparina no fraccionada"
+        ],
+        [
+          "Sin hemodinamia y traslado igual o menor a 120 minutos",
+          "Primer contacto a dispositivo menor o igual a 120 minutos",
+          "Ácido acetilsalicílico + inhibidor P2Y12 + anticoagulación y traslado inmediato"
+        ],
+        [
+          "Sin hemodinamia y traslado mayor de 120 minutos (inicio menor de 12 h)",
+          "Fibrinólisis ideal en menor o igual a 10 minutos tras diagnóstico",
+          "Ácido acetilsalicílico + clopidogrel (300 mg si 75 años o menos; 75 mg si mayor de 75) + enoxaparina + traslado fármaco-invasivo"
+        ]
       ]
     },
     "perlas": [

@@ -1,13 +1,12 @@
 # 8. Trastornos del sodio y del potasio en guardia
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mi/trastornos-sodio-potasio-guardia.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mi/trastornos-sodio-potasio-guardia.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ESE/ESICM/ERA-EDTA Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia (2014)
 - KDIGO Controversies Conference: Potassium Management in Kidney Disease (2020)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento de los Trastornos Hidroelectrolíticos en el Adulto (POR PRECISAR)
 - Norma Oficial Mexicana NOM-004-SSA3-2012 (Del expediente clínico) (2012)
 
 ## Resumen
@@ -18,7 +17,7 @@ Las alteraciones graves del sodio y del potasio figuran entre las urgencias meta
 - Definición: sodio sérico < 135 mEq/L (grave bioquímicamente < 125 mEq/L). Descartar primero pseudohiponatremia (hiperglucemia: corregir sumando 1.6 mEq/L por cada 100 mg/dL arriba de 100; hipertrigliceridemia o paraproteinemia).
 - Si hay síntomas GRAVES (convulsiones, coma, somnolencia profunda, vómito incoercible o dificultad cardiorrespiratoria), independientemente de si es aguda o crónica: administrar de inmediato un bolo intravenoso de 100 a 150 mL de solución salina hipertónica al 3 % en 10 a 20 minutos (en pediatría 2 a 3 mL/kg IV en 10–20 min, máximo 100–150 mL por bolo). Puede repetirse 1 o 2 veces vigilando sodio sérico hasta lograr un aumento agudo seguro de 4 a 6 mEq/L que frene el edema cerebral.
 - Regla máxima de seguridad (prevención del síndrome de desmielinización osmótica / mielinólisis pontina): en hiponatremia crónica (>= 48 horas) o de duración desconocida, NO exceder un aumento de 8 mEq/L en las primeras 24 horas (meta conservadora 4 a 6 mEq/L en 24 h en pacientes de alto riesgo: alcoholismo, desnutrición, cirrosis, hipokalemia o Na < 105 mEq/L; la guía europea fija tope absoluto máximo de 10 mEq/L en primeras 24 h y 8 mEq/L en cada 24 h siguientes).
-- Recordar que reponer potasio simultáneamente también sube el sodio sérico, y que en hipovolemia o SIADH al recuperar volumen puede aparecer «acuaresis» súbita (diuresis diluida abundante) que dispara el sodio. Si sobrecorrige (> 8 mEq/L en 24 h), frenar de inmediato con agua libre (glucosada al 5 %) y considerar desmopresina 1 a 2 mcg IV o SC (máximo según protocolo institucional POR PRECISAR).
+- Recordar que reponer potasio simultáneamente también sube el sodio sérico, y que en hipovolemia o SIADH al recuperar volumen puede aparecer «acuaresis» súbita (diuresis diluida abundante) que dispara el sodio. Si sobrecorrige (> 8 mEq/L en 24 h), frenar de inmediato con agua libre (glucosada al 5 %) y considerar desmopresina 1 a 2 mcg IV o SC cada 6 a 8 horas bajo vigilancia estrecha de sodio y balance hídrico según protocolo institucional.
 
 ### Hipernatremia y déficit de agua libre
 - Sodio sérico > 145 mEq/L indica déficit relativo de agua libre (pérdidas gastrointestinales, diuresis osmótica, diabetes insípida, falta de acceso al agua en adulto mayor o lactante).
@@ -27,14 +26,14 @@ Las alteraciones graves del sodio y del potasio figuran entre las urgencias meta
 
 ### Hipokalemia y el papel indispensable del magnesio
 - Hipokalemia (< 3.5 mEq/L; grave < 2.5 mEq/L o con síntomas/cambios en ECG: ondas T aplanadas, depresión del ST y aparición de ondas U): evaluar siempre si es por desplazamiento intracelular (insulina, beta-2 agonistas, alcalosis) o pérdida real (diuréticos, diarrea, vómitos).
-- Vía y velocidades máximas seguras de cloruro de potasio: en hipokalemia leve a moderada asintomática preferir vía oral (40 a 80 mEq/día fraccionados para tolerancia gástrica). Si requiere vía IV: máximo 10 a 20 mEq/h por vena periférica (concentración <= 40 mEq/L para evitar flebitis) y hasta 20 a 40 mEq/h por catéter venoso central bajo telemetría continua (dosis máxima diaria habitual 100 a 200 mEq/día en ausencia de pérdidas masivas continuas; en pediatría 0.5 a 1 mEq/kg en 1–2 h, máximo 20–40 mEq por dosis según protocolo POR PRECISAR; ¡NO usar en anuria u oliguria severa sin corregir causa!).
+- Vía y velocidades máximas seguras de cloruro de potasio: en hipokalemia leve a moderada asintomática preferir vía oral (40 a 80 mEq/día fraccionados para tolerancia gástrica). Si requiere vía IV: máximo 10 a 20 mEq/h por vena periférica (concentración <= 40 mEq/L para evitar flebitis) y hasta 20 a 40 mEq/h por catéter venoso central bajo telemetría continua (dosis máxima diaria habitual 100 a 200 mEq/día en ausencia de pérdidas masivas continuas; en pediatría 0.5 a 1 mEq/kg en 1–2 h bajo monitoreo continuo según protocolo pediátrico; ¡NO usar en anuria u oliguria severa sin corregir causa!).
 - Regla de oro: hasta 50 % de las hipokalemias graves coexisten con hipomagnesemia. Si no corriges el magnesio (sulfato de magnesio 1 a 2 g IV en 30 a 60 min; ajustar o espaciar si TFG < 30 mL/min/1.73 m2 por riesgo de hipermagnesemia), los canales renales ROMK siguen perdiendo potasio y la hipokalemia resulta refractaria.
 
 ### Hiperkalemia: secuencia de urgencia en cuatro pasos
 - 1) Tomar electrocardiograma de inmediato: ondas T picudas simétricas, prolongación del PR, desaparición de onda P, ensanchamiento de QRS y patrón sinusoidal (descartar también pseudo-hiperkalemia por hemólisis de muestra).
-- 2) Estabilizar membrana miocárdica si hay cambios eléctricos o K+ >= 6.5 mEq/L: gluconato de calcio al 10 %, 10 mL (1 g) IV lento en 2 a 5 minutos con monitorización (inicio 1–3 min, duración 30–60 min; repetible en 5–10 min si persiste QRS ancho; en pediatría 0.5 a 1 mL/kg máx. 10–20 mL).
+- 2) Estabilizar membrana miocárdica SOLO si hay cambios eléctricos (UK Kidney Association 2023/2026; con K+ >= 6.5 mEq/L sin cambios en ECG no se indica calcio y se aplican las medidas de redistribución y eliminación): gluconato de calcio al 10 %, 30 mL IV lento en 10 minutos con monitorización (inicio 1–3 min, duración 30–60 min; repetible si persisten cambios eléctricos y más lento si toma digoxina según protocolo local; en pediatría 0.5 mL/kg máx. 20 mL).
 - 3) Desplazar potasio hacia la célula: insulina regular 10 UI IV (considerar 5 UI si TFG < 30 mL/min o alto riesgo de hipoglucemia) más 25 g de glucosa IV (50 mL dextrosa al 50 % si glucemia < 250 mg/dL, monitorizando glucosa capilar 4–6 h), más salbutamol nebulizado 10 a 20 mg (niños 2.5 a 5 mg).
-- 4) Eliminar potasio del organismo: furosemida IV solo si hay respuesta renal y euvolemia/hipervolemia, quelantes orales modernos (ciclosilicato de zirconio sódico o patiromer según disponibilidad POR PRECISAR) o hemodiálisis urgente si hay oliguria/anuria o refractariedad.
+- 4) Eliminar potasio del organismo: furosemida IV solo si hay respuesta renal y euvolemia/hipervolemia, quelantes orales modernos (ciclosilicato de zirconio sódico o patiromer según disponibilidad en cuadro básico de la unidad) o hemodiálisis urgente si hay oliguria/anuria o refractariedad.
 
 ### Perlas
 - En hipokalemia grave, diluye el cloruro de potasio en solución salina sin glucosa: si lo pones en solución glucosada estimularás insulina endógena y bajarás paradójicamente aún más el potasio sérico al inicio.
@@ -125,7 +124,7 @@ Hombre de 67 años con enfermedad renal crónica estadio 4 acude por náuseas y 
 
 **¿Cuál es la primera medida farmacológica inmediata y cuál su mecanismo?**
 
-- ✅ **A)** Gluconato de calcio al 10 %, 10 mL (1 g) IV en 2 a 5 minutos para estabilizar la membrana miocárdica en 1 a 3 minutos mientras se aplican medidas para redistribuir y eliminar potasio.
+- ✅ **A)** Gluconato de calcio al 10 %, 30 mL IV en 10 minutos para estabilizar la membrana miocárdica en 1 a 3 minutos mientras se aplican medidas para redistribuir y eliminar potasio.
   - _El ensanchamiento del QRS indica toxicidad eléctrica inminente; el calcio antagoniza la despolarización en membrana miocárdica de forma inmediata._
 - **B)** Resina quelante oral únicamente, porque estabiliza el corazón en 2 minutos.
   - _Las resinas tardan horas y no protegen de fibrilación ventricular inmediata._

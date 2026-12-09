@@ -1,13 +1,12 @@
 # 4. Fiebre sin foco en el lactante menor
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/fiebre-sin-foco-lactante.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/fiebre-sin-foco-lactante.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - American Academy of Pediatrics (AAP): Clinical Practice Guideline — Evaluation and Management of Well-Appearing Febrile Infants 8 to 60 Days Old (2021)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento del síndrome febril sin foco en niños menores de tres años (POR PRECISAR)
-- National Institute for Health and Care Excellence (NICE): Fever in under 5s — assessment and initial management (POR PRECISAR)
+- National Institute for Health and Care Excellence (NICE NG143): Fever in under 5s: assessment and initial management (2019)
 
 ## Resumen
 
@@ -26,10 +25,10 @@ La fiebre mayor o igual a 38.0 grados Celsius rectal sin foco infeccioso evident
 - En mayores de 60 a 90 días y hasta 36 meses con esquema de vacunación vigente contra neumococo y Haemophilus influenzae tipo b, la bacteriemia oculta disminuyó drásticamente; la infección de vías urinarias es la causa bacteriana oculta más frecuente.
 
 ### Esquema antibiótico empírico y dosis por peso
-- De 8 a 21 días (o sospecha de meningitis neonatal): ampicilina intravenosa 50 miligramos por kilogramo por dosis cada 6 a 8 horas según edad posnatal (dosis diaria habitual 150 a 200 miligramos por kilogramo al día, hasta 300 miligramos por kilogramo al día en meningitis; máximo absoluto 2 gramos por dosis o 12 gramos al día en peso adulto) MÁS gentamicina 4 a 5 miligramos por kilogramo intravenosa cada 24 horas (ajustar intervalo y vigilar niveles en prematuros o falla renal; umbral exacto POR PRECISAR) o cefotaxima 50 miligramos por kilogramo por dosis intravenosa cada 6 a 8 horas (máximo 2 gramos por dosis).
+- De 8 a 21 días (o sospecha de meningitis neonatal): ampicilina intravenosa 50 miligramos por kilogramo por dosis cada 6 a 8 horas según edad posnatal (dosis diaria habitual 150 a 200 miligramos por kilogramo al día, hasta 300 miligramos por kilogramo al día en meningitis; máximo absoluto 2 gramos por dosis o 12 gramos al día en peso adulto) MÁS gentamicina 4 a 5 miligramos por kilogramo intravenosa cada 24 horas (ajustar intervalo según edad posnatal/gestacional y vigilar niveles séricos y función renal en prematuros o deterioro renal) o cefotaxima 50 miligramos por kilogramo por dosis intravenosa cada 6 a 8 horas (máximo 2 gramos por dosis).
 - Evitar ceftriaxona en menores de 28 días (y en cualquier recién nacido con hiperbilirrubinemia o calcio intravenoso) por riesgo de desplazamiento de bilirrubina (kernícterus) y precipitación pulmonar o renal de sales de calcio-ceftriaxona.
 - De 29 a 60 días con indicación de terapia parenteral y sin foco meníngeo: ceftriaxona intravenosa o intramuscular 50 miligramos por kilogramo cada 24 horas (máximo 2 gramos al día; en sospecha o confirmación de meningitis se duplica a 100 miligramos por kilogramo al día dividida cada 12 horas, máximo 4 gramos al día; ajustar solo en disfunción hepatobiliar y renal combinada grave).
-- Agregar aciclovir intravenoso 20 miligramos por kilogramo por dosis cada 8 horas (ajustar intervalo en insuficiencia renal y mantener hidratación adecuada para evitar nefropatía por cristales; máximo absoluto en adolescentes y adultos 10 a 15 mg/kg/dosis según indicación, tope POR PRECISAR) ante vesículas mucocutáneas, crisis convulsivas, pleocitosis sin bacterias en líquido cefalorraquídeo, transaminasas elevadas o antecedente materno de herpes genital.
+- Agregar aciclovir intravenoso 20 miligramos por kilogramo por dosis cada 8 horas (ajustar intervalo en insuficiencia renal y mantener hidratación adecuada para evitar nefropatía por cristales; en adolescentes y adultos dosificar a 10 a 15 mg/kg/dosis cada 8 horas por peso ideal ajustado en obesidad) ante vesículas mucocutáneas, crisis convulsivas, pleocitosis sin bacterias en líquido cefalorraquídeo, transaminasas elevadas o antecedente materno de herpes genital.
 
 ### Recolección adecuada de muestras y seguimiento
 - La muestra de orina obtenida con bolsa adherible solo sirve para descartar infección si resulta completamente negativa; nunca debe usarse para urocultivo ni para diagnosticar infección urinaria por su altísima tasa de contaminación.

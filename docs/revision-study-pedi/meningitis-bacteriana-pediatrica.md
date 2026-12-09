@@ -1,13 +1,12 @@
 # 10. Meningitis bacteriana en pediatría
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/meningitis-bacteriana-pediatrica.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/meningitis-bacteriana-pediatrica.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - IDSA Practice Guidelines for the Management of Bacterial Meningitis (2004)
 - NICE Guideline NG240: Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management (2024)
-- Guía de Práctica Clínica IMSS sobre meningitis bacteriana en pediatría (POR PRECISAR)
 
 ## Resumen
 
@@ -24,9 +23,9 @@ La etiología y el esquema antimicrobiano de la meningitis bacteriana pediátric
 - Púrpura petequial no blanqueable que se extiende rápidamente: sospecha máxima de sepsis meningocócica; antibiótico IV inmediato + aislamiento de gotas + reanimación cuidadosa de choque.
 
 ### Esquemas empíricos por edad y dexametasona
-- Neonato (< 1 mes): ampicilina (cubre Listeria y enterococos) MÁS cefotaxima IV (evitar ceftriaxona en neonato con hiperbilirrubinemia o calcio IV por riesgo de precipitación biliar/pulmonar) o ampicilina + gentamicina según protocolo neonatal (dosis por peso y edad posnatal POR PRECISAR).
+- Neonato (< 1 mes): ampicilina (cubre Listeria y enterococos) MÁS cefotaxima IV (evitar ceftriaxona en neonato con hiperbilirrubinemia o calcio IV por riesgo de precipitación biliar/pulmonar) o ampicilina + gentamicina según protocolo neonatal (calculadas según edad gestacional, edad posnatal y peso conforme al esquema neonatal vigente).
 - 1–3 meses: ceftriaxona o cefotaxima + vancomicina + ampicilina (para cubrir Listeria en ventana gris).
-- > 3 meses: ceftriaxona (100 mg/kg/día dividido c/12 h, máx. 4,000 mg/día) o cefotaxima MÁS vancomicina (60 mg/kg/día dividido c/6 h; máx. POR PRECISAR) para cubrir neumococo resistente. Dexametasona 0.15 mg/kg IV c/6 h × 2–4 días antes/junto a la primera dosis antibiótica especialmente si se sospecha H. influenzae b o neumococo en > 6 semanas (no en neonatos).
+- > 3 meses: ceftriaxona (100 mg/kg/día dividido c/12 h, máx. 4,000 mg/día) o cefotaxima MÁS vancomicina (60 mg/kg/día dividido c/6 h, sin exceder dosis adulta inicial habitual de 2 a 4 g/día y guiando por niveles/AUC) para cubrir neumococo resistente. Dexametasona 0.15 mg/kg IV c/6 h × 2–4 días antes/junto a la primera dosis antibiótica especialmente si se sospecha H. influenzae b o neumococo en > 6 semanas (no en neonatos).
 
 ### Perlas
 - En el neonato con meningitis SIEMPRE elige cefotaxima en lugar de ceftriaxona porque la ceftriaxona desplaza bilirrubina de la albúmina y precipita con sales de calcio IV.

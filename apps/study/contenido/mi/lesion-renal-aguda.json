@@ -4,8 +4,8 @@
   "titulo": "Lesión renal aguda",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
@@ -14,10 +14,6 @@
     {
       "nombre": "NICE Guideline NG148: Acute kidney injury: prevention, detection and management",
       "anio": 2019
-    },
-    {
-      "nombre": "Guía de Práctica Clínica IMSS: Prevención, Diagnóstico y Tratamiento de la Lesión Renal Aguda",
-      "anio": "POR PRECISAR"
     },
     {
       "nombre": "Norma Oficial Mexicana NOM-004-SSA3-2012 (Del expediente clínico)",
@@ -50,14 +46,14 @@
           "Suspender de inmediato fármacos nefrotóxicos o que empeoran la hemodinámica glomerular durante enfermedad aguda: antiinflamatorios no esteroideos, aminoglucósidos, anfotericina B, inhibidores de la enzima convertidora de angiotensina, antagonistas de receptores de angiotensina II, inhibidores de SGLT2 y metformina (por riesgo de acidosis láctica).",
           "Restaurar el volumen intravascular únicamente si hay datos de hipovolemia (usando cristaloides isotónicos balanceados o salina al 0.9 %); evitar cargas rutinarias en pacientes euvolémicos o congestivos porque la sobrecarga hídrica empeora la mortalidad.",
           "Las fórmulas de tasa de filtración glomerular (CKD-EPI, Cockcroft-Gault) asumen creatinina en estado estable y sobreestiman la función real cuando la creatinina está subiendo; ajustar dosis de medicamentos con margen estrecho (vancomicina, enoxaparina, meropenem, digoxina) considerando oliguria y tendencia clínica.",
-          "La furosemida NO previene ni revierte la lesión renal aguda; su única indicación terapéutica es el manejo de sobrecarga hídrica en pacientes que responden a diurético. En pacientes euvolémicos con estadios 1 a 2 puede usarse la prueba de estrés con furosemida (1.0 mg/kg IV en quienes no usaban diurético previo o 1.5 mg/kg IV en usuarios crónicos; máximo diario IV habitual 400 a 600 mg/día o según protocolo institucional POR PRECISAR) para predecir progresión a estadio 3 si la diuresis a 2 horas es menor de 200 mL."
+          "La furosemida NO previene ni revierte la lesión renal aguda; su única indicación terapéutica es el manejo de sobrecarga hídrica en pacientes que responden a diurético. En pacientes euvolémicos con estadios 1 a 2 puede usarse la prueba de estrés con furosemida (1.0 mg/kg IV en quienes no usaban diurético previo o 1.5 mg/kg IV en usuarios crónicos; evitando repetir cargas si la prueba muestra resistencia diurética y ajustando el tope al protocolo institucional) para predecir progresión a estadio 3 si la diuresis a 2 horas es menor de 200 mL."
         ]
       },
       {
         "titulo": "Hiperkalemia grave e indicaciones absolutas de diálisis urgente",
         "puntos": [
           "Ante sospecha o hallazgo de hiperkalemia (mayor de 5.5 mmol/L o en ascenso rápido en oliguria), tomar electrocardiograma de 12 derivaciones de inmediato: ondas T picudas simétricas, prolongación del PR, aplanamiento de onda P, ensanchamiento del QRS o patrón sinusoidal anteceden a la fibrilación ventricular.",
-          "Estabilización de membrana miocárdica si hay cambios electrocardiográficos o potasio igual o mayor a 6.5 mmol/L: gluconato de calcio al 10 %, 10 mL (1 g) IV lento en 2 a 5 minutos bajo monitoreo cardíaco (inicio en 1 a 3 min, duración 30 a 60 min; puede repetirse si persisten cambios electrocardiográficos, máximo según protocolo institucional POR PRECISAR; en pediatría 0.5 a 1 mL/kg, máximo 10 a 20 mL por dosis).",
+          "Estabilización de membrana miocárdica SOLO si hay cambios electrocardiográficos (UK Kidney Association 2023/2026; con potasio >= 6.5 mmol/L sin cambios en el ECG no se indica calcio y se aplican las demás medidas): gluconato de calcio al 10 %, 30 mL IV lento en 10 minutos bajo monitoreo cardíaco (inicio en 1 a 3 min, duración 30 a 60 min; puede repetirse si persisten cambios eléctricos y, en pacientes con digoxina, se infunde más lento bajo monitoreo continuo según protocolo institucional; en pediatría 0.5 mL/kg, máximo 20 mL por dosis).",
           "Redistribución intracelular de potasio: insulina regular 10 UI IV más glucosa 25 g IV (por ejemplo 50 mL de dextrosa al 50 %; omitir dextrosa adicional si glucemia mayor de 250 mg/dL y vigilar glucosa capilar hasta por 4 a 6 horas por riesgo de hipoglucemia tardía; en niños 0.1 UI/kg con 0.5 g/kg de glucosa; en falla renal severa considerar reducir insulina a 5 UI por menor aclaramiento), más salbutamol nebulizado 10 a 20 mg (niños 2.5 a 5 mg).",
           "Indicaciones urgentes de terapia de reemplazo renal (mnemotecnia AEIOU): Acidosis metabólica severa refractaria (pH menor de 7.1), Electrolitos (hiperkalemia refractaria mayor de 6.5 mmol/L o con cambios eléctricos persistentes), Intoxicaciones dializables (metanol, etilenglicol, salicilatos, litio), Sobrecarga hídrica (edema agudo pulmonar refractario a diuréticos) y Uremia sintomática (encefalopatía, pericarditis urémica o diátesis hemorrágica)."
         ]
@@ -65,11 +61,27 @@
     ],
     "tabla_rapida": {
       "titulo": "Clasificación de gravedad KDIGO de lesión renal aguda",
-      "columnas": ["Estadio KDIGO", "Criterio de creatinina sérica", "Criterio de volumen urinario"],
+      "columnas": [
+        "Estadio KDIGO",
+        "Criterio de creatinina sérica",
+        "Criterio de volumen urinario"
+      ],
       "filas": [
-        ["Estadio 1", "1.5 a 1.9 veces el basal O incremento igual o mayor a 0.3 mg/dL en 48 h", "Menor de 0.5 mL/kg/h durante 6 a 12 horas"],
-        ["Estadio 2", "2.0 a 2.9 veces el basal", "Menor de 0.5 mL/kg/h durante 12 horas o más"],
-        ["Estadio 3", "Igual o mayor a 3.0 veces el basal O mayor o igual a 4.0 mg/dL O inicio de diálisis", "Menor de 0.3 mL/kg/h por 24 h o más O anuria por 12 h o más"]
+        [
+          "Estadio 1",
+          "1.5 a 1.9 veces el basal O incremento igual o mayor a 0.3 mg/dL en 48 h",
+          "Menor de 0.5 mL/kg/h durante 6 a 12 horas"
+        ],
+        [
+          "Estadio 2",
+          "2.0 a 2.9 veces el basal",
+          "Menor de 0.5 mL/kg/h durante 12 horas o más"
+        ],
+        [
+          "Estadio 3",
+          "Igual o mayor a 3.0 veces el basal O mayor o igual a 4.0 mg/dL O inicio de diálisis",
+          "Menor de 0.3 mL/kg/h por 24 h o más O anuria por 12 h o más"
+        ]
       ]
     },
     "perlas": [
@@ -79,7 +91,7 @@
       "La sobrecarga positiva de líquidos en paciente oligúrico euvolémico aumenta la presión venosa renal, empeora la filtración y eleva la mortalidad."
     ],
     "banderas_rojas": [
-      "Hiperkalemia igual o mayor a 6.5 mmol/L o cualquier cambio electrocardiográfico (ensanchamiento de QRS, pérdida de onda P, patrón sinusoidal): estabilización inmediata con calcio intravenoso.",
+      "Hiperkalemia con cambios electrocardiográficos (ondas T picudas, prolongación PR, pérdida de onda P, ensanchamiento de QRS o patrón sinusoidal): estabilización inmediata con gluconato de calcio al 10 % (30 mL IV en 10 min); con K+ >= 6.5 mmol/L sin cambios en ECG, iniciar de inmediato redistribución y eliminación.",
       "Edema agudo pulmonar con anuria u oliguria refractaria a diuréticos de asa: urgencia de terapia de reemplazo renal.",
       "Frote pericárdico o encefalopatía progresiva con asterixis en paciente urémico: indicación absoluta de inicio urgente de diálisis (y evitar anticoagulación en el circuito por riesgo de taponamiento)."
     ]
@@ -140,7 +152,7 @@
     {
       "id": "t9",
       "f": "Dosis de gluconato de calcio al 10 % en hiperkalemia con cambios electrocardiográficos",
-      "r": "10 mL (1 g) intravenoso en 2 a 5 minutos bajo monitorización continua; estabiliza membrana en 1 a 3 minutos pero no reduce el potasio sérico."
+      "r": "30 mL intravenosos en 10 minutos bajo monitorización continua (solo con cambios en el ECG; más lento si usa digoxina según protocolo local); estabiliza membrana en 1 a 3 minutos pero no reduce el potasio sérico."
     },
     {
       "id": "t10",
@@ -202,7 +214,7 @@
       "pregunta": "¿Cuál es la primera intervención farmacológica intravenosa que debe aplicarse?",
       "opciones": [
         {
-          "t": "Gluconato de calcio al 10 %, 10 mL (1 g) intravenoso en 2 a 5 minutos bajo monitoreo cardíaco.",
+          "t": "Gluconato de calcio al 10 %, 30 mL intravenosos en 10 minutos bajo monitoreo cardíaco.",
           "ok": true,
           "e": "Los cambios graves en el QRS indican toxicidad miocárdica inminente; el calcio estabiliza el potencial umbral de inmediato mientras se preparan las medidas que bajan el potasio."
         },
@@ -439,7 +451,7 @@
         "texto": "Quince minutos después el paciente refiere opresión torácica y debilidad. El trazo electrocardiográfico muestra ondas T muy picudas y ensanchamiento inicial del QRS. Además se palpa vejiga distendida en hipogastrio.",
         "opciones": [
           {
-            "t": "Corregir: aplicar de inmediato gluconato de calcio al 10 % (10 mL IV en 2 a 5 min), iniciar insulina-dextrosa más salbutamol nebulizado y colocar sonda vesical.",
+            "t": "Corregir: aplicar de inmediato gluconato de calcio al 10 % (30 mL IV en 10 min), iniciar insulina-dextrosa más salbutamol nebulizado y colocar sonda vesical.",
             "ir": "n2",
             "ok": false,
             "fb": "Estabilizar el miocardio, redistribuir potasio y liberar la vejiga corrige el manejo urgente, aunque no suma acierto por el retraso inicial."
@@ -457,7 +469,7 @@
         "texto": "El electrocardiograma muestra ondas T picudas y PR prolongado (sin ensanchamiento severo del QRS todavía) y la exploración confirma globo vesical voluminoso; el ultrasonido reporta hidronefrosis bilateral leve.",
         "opciones": [
           {
-            "t": "Administrar gluconato de calcio al 10 % 10 mL IV en 2 a 5 min, insulina regular 10 UI IV con 25 g de glucosa IV y salbutamol nebulizado, más colocación suave de sonda vesical.",
+            "t": "Administrar gluconato de calcio al 10 % 30 mL IV en 10 min, insulina regular 10 UI IV con 25 g de glucosa IV y salbutamol nebulizado, más colocación suave de sonda vesical.",
             "ir": "n3",
             "ok": true,
             "fb": "Correcto: protege el corazón de inmediato, desplaza potasio al espacio intracelular y resuelve la obstrucción posrenal."
@@ -510,7 +522,7 @@
         "fin": true
       },
       "fin_mal": {
-        "texto": "Complicación grave evitable (arritmia por hiperkalemia, hipoglucemia o recurrencia renal). Enseñanza: nunca omitas electrocardiograma ni tratamiento cardioprotector con potasio >= 6.5 mmol/L, ni olvides descartar globo vesical y nefrotóxicos.",
+        "texto": "Complicación grave evitable (arritmia por hiperkalemia, hipoglucemia o recurrencia renal). Enseñanza: nunca omitas el electrocardiograma ante potasio >= 6.5 mmol/L ni el tratamiento cardioprotector con calcio ante cambios eléctricos, y descarta siempre globo vesical y nefrotóxicos.",
         "fin": true
       }
     }

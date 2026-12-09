@@ -355,7 +355,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.4</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.5</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -476,13 +476,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.4</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.5</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Los temas marcados «Borrador» están pendientes de aprobación del autor.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.4 · Offline · Contenido en borrador y revisión</div>
+    <div class="app-foot">Resident Study v1.5 · Offline · TyO y troncales aprobados</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -613,7 +613,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.4", cacheName: "study-v1.4", prefix: "ra_v1_study_", tests: 64, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.5", cacheName: "study-v1.5", prefix: "ra_v1_study_", tests: 64, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -864,7 +864,8 @@
         const mios = temasCargados().filter((s) => S.temas[s].anio === pf.anio);
         body.push('<div class="mini-label">Temas de ' + esc(pf.anio) + "</div>" + (mios.length ? mios.map(topicRow).join("") : '<div class="alert">No hay temas de ' + esc(pf.anio) + " en esta versión. Puedes estudiar cualquiera desde Temario.</div>"));
       }
-      body.push('<div class="alert warn"><b>Contenido en borrador.</b> Los temas están pendientes de aprobación del autor y los puntos sin verificar dicen <mark class="pp">POR PRECISAR</mark>. Material educativo: no sustituye el juicio clínico.</div>');
+      const todoAprobado = temasCargados().length > 0 && temasCargados().every((s) => S.temas[s].estado === "aprobado");
+      body.push(todoAprobado ? '<div class="alert ok"><b>Módulo aprobado clínicamente por el autor.</b> Material educativo basado en guías citadas en cada tema: no sustituye el juicio clínico.</div>' : '<div class="alert warn"><b>Contenido en borrador.</b> Los temas están pendientes de aprobación del autor y los puntos sin verificar dicen <mark class="pp">POR PRECISAR</mark>. Material educativo: no sustituye el juicio clínico.</div>');
       $("home-body").innerHTML = body.join("");
       updateDue();
     }
@@ -1807,13 +1808,13 @@
           return validarTema(b).length === 0 && validarTema(r).length === 0 && validarTema(rf).length > 0 && validarTema(a).length === 0 && validarTema(an).length > 0 && validarTema(x).length > 0 &&
             /tag-gold">Borrador</.test(etiquetaEstado(b)) && /tag-gold">En revisión</.test(etiquetaEstado(r)) && />Aprobado 2026-12-06</.test(etiquetaEstado(a));
         });
-        await t("46. TyO Unidad 1: 20 temas aprobados y sin POR PRECISAR (filas 107�110)", async () => {
+        await t("46. TyO Unidad 1: 20 temas aprobados y sin POR PRECISAR (filas 107–110)", async () => {
           const u1 = ["fractura-cadera", "fractura-radio-distal", "fracturas-expuestas", "sindrome-compartimental", "politrauma-control-danos", "luxacion-glenohumeral", "fracturas-pelvis", "fractura-diafisaria-femur", "fractura-meseta-tibial", "fractura-tobillo", "lesion-lca", "lumbalgia-hernia-discal", "trauma-raquimedular-cervical", "osteoartrosis-rodilla", "artritis-septica-osteomielitis", "displasia-cadera", "tumor-oseo", "fractura-supracondilea", "epifisiolisis-femoral", "pie-equino-varo"];
           const ts = await Promise.all(u1.map((sl) => fetch("./contenido/tyo/" + sl + ".json", { cache: "no-store" }).then((r) => r.json())));
           const otro = await fetch("./contenido/tyo/lesion-lca.json", { cache: "no-store" }).then((r) => r.json());
           return ts.every((t) => validarTema(t).length === 0 && t.estado === "aprobado" && t.aprobado === "2026-12-08" && !/POR PRECISAR/.test(JSON.stringify(t)));
         });
-        await t("47. Ampliación Troncales Lote 1 (v0.7): MI, Cx, GyO y Pedi con 3 unidades y 12 temas v1.4 válidos (total >= 120 temas)", async () => {
+        await t("47. Troncales aprobadas (v1.5): MI, Cx, GyO y Pedi con 3 unidades y 12 temas aprobados sin POR PRECISAR (total >= 120)", async () => {
           const mods = ["mi", "cx", "gyo", "pedi"];
           const reg = await fetch("./contenido/modulos.json", { cache: "no-store" }).then((r) => r.json());
           let total = 0;
@@ -1826,7 +1827,9 @@
               const u3 = (tm.unidades || []).find((u) => u.id === "u3");
               if (!u3 || u3.anios !== "R2" || u3.temas.length !== 4) return false;
               const ts = await Promise.all(u3.temas.map((sl) => fetch("./contenido/" + m.id + "/" + sl + ".json", { cache: "no-store" }).then((r) => r.json())));
-              if (ts.some((x) => x.estado !== "borrador" || validarTema(x).length > 0 || !x.resumen.tabla_rapida || !(x.resumen.banderas_rojas || []).length)) return false;
+              const todos = await Promise.all(slugs.map((sl) => fetch("./contenido/" + m.id + "/" + sl + ".json", { cache: "no-store" }).then((r) => r.json())));
+              if (todos.some((x) => x.estado !== "aprobado" || x.aprobado !== "2026-12-09" || /POR PRECISAR/.test(JSON.stringify(x)) || validarTema(x).length > 0)) return false;
+              if (ts.some((x) => !x.resumen.tabla_rapida || !(x.resumen.banderas_rojas || []).length)) return false;
             }
           }
           return total >= 120;

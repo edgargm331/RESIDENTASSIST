@@ -1,12 +1,12 @@
 # 11. Invaginación intestinal y estenosis hipertrófica del píloro
 
-**Año:** R2 · **Tiempo:** 20 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/invaginacion-intestinal-estenosis-pilorica.json`
+**Año:** R2 · **Tiempo:** 20 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/invaginacion-intestinal-estenosis-pilorica.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- WSES / Pediatric Surgical Reference: Intussusception & Hypertrophic Pyloric Stenosis Principles (POR PRECISAR)
-- Guía de Práctica Clínica IMSS sobre invaginación intestinal / estenosis hipertrófica del píloro (POR PRECISAR)
+- Kuppermann N et al. (PECARN / Pediatrics): Risk Stratification of Children Being Evaluated for Intussusception (2011)
+- AAP / Hospital Pediatrics: National Trends in Infantile Hypertrophic Pyloric Stenosis (2019)
 
 ## Resumen
 

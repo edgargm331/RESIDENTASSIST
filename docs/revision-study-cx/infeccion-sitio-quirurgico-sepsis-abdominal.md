@@ -1,6 +1,6 @@
 # 8. Infección de sitio quirúrgico y sepsis abdominal
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/infeccion-sitio-quirurgico-sepsis-abdominal.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/infeccion-sitio-quirurgico-sepsis-abdominal.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - Surviving Sepsis Campaign (SSC): International Guidelines for Management of Sepsis and Septic Shock (2021)
 - WSES / SIS Guidelines for Management of Intra-abdominal Infections (2017)
 - WHO Global Guidelines for the Prevention of Surgical Site Infection (actualización) (2018)
-- Guía de Práctica Clínica IMSS: Prevención, diagnóstico y tratamiento de infección de sitio quirúrgico (México) (POR PRECISAR)
 
 ## Resumen
 
@@ -32,7 +31,7 @@ La infección de sitio quirúrgico (ISQ) y la sepsis abdominal posoperatoria con
 ### Esquemas antibióticos, ajuste renal y prevención (OMS)
 - ISQ superficial con celulitis extensa (>5 cm) o signos sistémicos (sin choque abdominal): cobertura frente a estafilococos y estreptococos (por ejemplo cefalexina 500 mg VO c/6 h, máx 4 g/día, ajustando si TFG <30 mL/min, o cefazolina 2 g IV c/8 h ajustada a función renal; si sospecha de S. aureus resistente a meticilina considerar clindamicina 300–450 mg VO c/6–8 h máx 1,800 mg/día o trimetoprima-sulfametoxazol ajustado a TFG).
 - Sepsis intraabdominal grave / nosocomial / posoperatoria (cobertura de enterobacterias resistentes, Pseudomonas y anaerobios): piperacilina-tazobactam 4.5 g IV cada 6 horas (máximo 18 g/día; ajustar reduciendo dosis o espaciando si depuración de creatinina <40 mL/min; pediátrico 100 mg/kg de piperacilina c/8 h máx 4.5 g/dosis) o meropenem 1 g IV cada 8 horas (máximo 6 g/día; ajustar a 1 g c/12 h si TFG 26–50 mL/min, 500 mg c/12 h si TFG 10–25 mL/min; pediátrico 20 mg/kg c/8 h máx 1 g/dosis).
-- En choque séptico posoperatorio de alto riesgo añadir cobertura contra Gram positivos resistentes (vancomicina con dosis de carga 25 a 30 mg/kg IV, máximo 3 g por dosis única, y mantenimiento guiado por niveles valle/AUC y función renal, POR PRECISAR por protocolo institucional y depuración) y antifúngico solo si perforación digestiva alta recurrente o choque séptico refractario.
+- En choque séptico posoperatorio de alto riesgo añadir cobertura contra Gram positivos resistentes (vancomicina con dosis de carga 25 a 30 mg/kg IV, máximo 3 g por dosis única, y mantenimiento de 15 a 20 mg/kg IV cada 8 a 12 h guiado por niveles valle/AUC y función renal) y antifúngico solo si perforación digestiva alta recurrente o choque séptico refractario.
 - Duración antibiótica tras control exitoso del foco intraabdominal: curso corto de 4 días (rango 3 a 5 días, ensayo STOP-IT / WSES 2017) y desescalar según cultivos; solo prolongar si el foco no pudo controlarse o hay bacteriemia específica.
 - Prevención OMS 2018: baño preoperatorio, NO rasurar con navaja (usar cortadora eléctrica si es indispensable), profilaxis antibiótica 30–60 min antes de la incisión (y redosificar en cirugías >2 vidas medias del fármaco o sangrado >1.5 L), antisepsia cutánea con clorhexidina alcohólica y control glucémico perioperatorio.
 

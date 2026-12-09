@@ -1,13 +1,12 @@
 # 5. Crisis asmática pediátrica en urgencias
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/crisis-asmatica-pediatrica.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/crisis-asmatica-pediatrica.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - Global Initiative for Asthma (GINA): Global Strategy for Asthma Management and Prevention (2024)
 - American Heart Association (AHA): Pediatric Advanced Life Support (PALS) — dificultad respiratoria por obstrucción de vía aérea inferior (2020)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento del asma en menores de 18 años (POR PRECISAR)
 
 ## Resumen
 
@@ -26,7 +25,7 @@ La crisis asmática es una causa habitual de atención urgente en niños mayores
 
 ### Corticoesteroides sistémicos tempranos
 - Administrar corticoesteroide sistémico en la primera hora de urgencias en toda crisis moderada, grave o que no resuelve tras la primera dosis de salbutamol; reduce hospitalizaciones y recaídas.
-- Vía oral preferida cuando el niño tolera y está consciente (igual eficacia que la vía intravenosa): prednisona o prednisolona 1 a 2 miligramos por kilogramo al día durante 3 a 5 días (máximo absoluto según GINA 2024: 40 miligramos al día en niños de 6 a 11 años y 50 miligramos al día en mayores de 12 años y adultos; en menores de 5 años máximo habitual 20 a 30 miligramos al día según edad, tope exacto POR PRECISAR).
+- Vía oral preferida cuando el niño tolera y está consciente (igual eficacia que la vía intravenosa): prednisona o prednisolona 1 a 2 miligramos por kilogramo al día durante 3 a 5 días (máximo diario por edad aprobado según GINA 2025: 20 miligramos en menores de 2 años, 30 miligramos de 2 a 5 años, 40 miligramos de 6 a 11 años y 50 miligramos en mayores o iguales a 12 años).
 - Alternativa oral de ciclo corto: dexametasona 0.6 miligramos por kilogramo por dosis (máximo absoluto 16 miligramos al día) por 1 a 2 días.
 - Si hay vómito, dificultad grave o riesgo de intubación: metilprednisolona intravenosa 1 a 2 miligramos por kilogramo como dosis inicial (máximo 60 miligramos) seguida de 0.5 a 1 miligramo por kilogramo cada 6 horas, o hidrocortisona intravenosa (ajuste en disfunción hepática grave según metabolismo).
 

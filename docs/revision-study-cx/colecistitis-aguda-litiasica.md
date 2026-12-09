@@ -1,13 +1,12 @@
 # 2. Colecistitis aguda litiásica
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/colecistitis-aguda-litiasica.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/colecistitis-aguda-litiasica.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - Tokyo Guidelines 2018 (TG18): Diagnostic criteria and severity grading of acute cholecystitis (2018)
 - Tokyo Guidelines 2018 (TG18): Flowchart for the management of acute cholecystitis (2018)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de colecistitis y colelitiasis (México) (POR PRECISAR)
 
 ## Resumen
 
@@ -35,7 +34,7 @@ La colecistitis aguda litiásica es la inflamación aguda de la vesícula biliar
 
 ### Manejo médico inicial, antibióticos y analgesia
 - Medidas iniciales: ayuno, hidratación intravenosa con cristaloides isotónicos, corrección electrolítica y analgesia adecuada.
-- Analgesia: el ketorolaco o paracetamol controlan el cólico biliar y el dolor inflamatorio sin inducir espasmo del esfínter de Oddi. Ketorolaco 30 mg IV cada 6 a 8 horas (máximo 120 mg/día en menores de 65 años y máximo 60 mg/día en adultos >=65 años, peso <50 kg o daño renal leve; no exceder 5 días; contraindicado si TFG <30 mL/min o úlcera péptica activa; en pediatría 0.5 mg/kg/dosis máximo 30 mg/dosis o POR PRECISAR según edad).
+- Analgesia: el ketorolaco o paracetamol controlan el cólico biliar y el dolor inflamatorio sin inducir espasmo del esfínter de Oddi. Ketorolaco 30 mg IV cada 6 a 8 horas (máximo 120 mg/día en menores de 65 años y máximo 60 mg/día en adultos >=65 años, peso <50 kg o daño renal leve; no exceder 5 días; contraindicado si TFG <30 mL/min o úlcera péptica activa; en pediatría uso restringido a 0.5 mg/kg/dosis máximo 15 a 30 mg según edad y protocolo pediátrico).
 - Paracetamol 1 g IV cada 6 a 8 horas (máximo 4 g/día en adulto sano; 2 g/día en hepatopatía; pediátrico 10 a 15 mg/kg cada 6 horas sin pasar 4 g/día; ajustar intervalo si TFG <30 mL/min). Evitar morfina en dosis altas si existen alternativas, aunque en dolor refractario los opioides no contraindican su uso clínico bajo vigilancia.
 - Antibióticos según TG18: en Grado I leve pueden usarse solo como profilaxis preoperatoria o curso corto si no hay infección establecida (por ejemplo cefazolina 2 g IV preoperatoria, o ceftriaxona 2 g IV cada 24 h; máximo 4 g/día en adulto). En Grado II o III o sospecha de gangrena: cobertura de enterobacterias y anaerobios (por ejemplo ceftriaxona 2 g IV cada 24 h más metronidazol 500 mg IV cada 8 h, máximo metronidazol 4 g/día; o piperacilina-tazobactam 4.5 g IV cada 6 a 8 h, máximo 18 g/día, ajustado si depuración de creatinina <40 mL/min).
 - En colecistitis no complicada operada, los antibióticos se suspenden dentro de las primeras 24 horas posoperatorias (o tras dosis profiláctica en Grado I).

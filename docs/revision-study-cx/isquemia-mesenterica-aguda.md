@@ -1,6 +1,6 @@
 # 11. Isquemia mesentérica aguda
 
-**Año:** R2 · **Tiempo:** 20 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/isquemia-mesenterica-aguda.json`
+**Año:** R2 · **Tiempo:** 20 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/isquemia-mesenterica-aguda.json`
 
 [← Volver al índice](LEEME.md)
 

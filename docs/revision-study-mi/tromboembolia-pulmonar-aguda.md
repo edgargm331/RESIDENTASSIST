@@ -1,13 +1,12 @@
 # 9. Tromboembolia pulmonar aguda
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ESC/ERS Guidelines for the Diagnosis and Management of Acute Pulmonary Embolism (2019)
 - CHEST Guideline: Antithrombotic Therapy for VTE Disease (2nd Update) (2021)
-- Guía de Práctica Clínica IMSS sobre enfermedad tromboembólica venosa (POR PRECISAR)
 
 ## Resumen
 
@@ -24,7 +23,7 @@ La tromboembolia pulmonar aguda es la tercera urgencia cardiovascular más frecu
 - Riesgo intermedio-bajo: normotenso con sPESI >= 1 y solo uno (o ninguno) de los marcadores VD o troponina positivos. Riesgo bajo: sPESI = 0 y sin disfunción del ventrículo derecho.
 
 ### Anticoagulación, trombólisis y contraindicaciones
-- Si la sospecha es intermedia o alta y no hay sangrado activo, iniciar anticoagulación parenteral empírica mientras llega el estudio diagnóstico (enoxaparina 1 mg/kg SC c/12 h o 1.5 mg/kg/día con TFG >= 30 mL/min; ajustar en obesidad extrema y con TFG < 30 mL/min preferir heparina no fraccionada IV ajustada por TTPa; dosis exacta institucional POR PRECISAR).
+- Si la sospecha es intermedia o alta y no hay sangrado activo, iniciar anticoagulación parenteral empírica mientras llega el estudio diagnóstico (enoxaparina 1 mg/kg SC cada 12 h o 1.5 mg/kg/día con TFG >= 30 mL/min; ajustar en obesidad extrema con anti-Xa si está disponible y, con TFG < 30 mL/min, preferir heparina no fraccionada IV ajustada por TTPa según protocolo institucional).
 - En riesgo alto sin contraindicación absoluta de sangrado, administrar trombólisis sistémica urgente (ej. alteplasa 100 mg IV en 2 h o régimen acelerado en paro; valorar contraindicaciones intracraneales).
 - En riesgo intermedio-alto NO se recomienda trombólisis sistémica de rutina por riesgo de hemorragia intracraneal; vigilar en terapia y reservar reperfusión (trombólisis o embolectomía/catéter) ante descompensación hemodinámica.
 

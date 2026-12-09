@@ -1,13 +1,12 @@
 # 10. Diabetes gestacional y manejo obstétrico
 
-**Año:** R2 · **Tiempo:** 20 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json`
+**Año:** R2 · **Tiempo:** 20 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ADA Standards of Care in Diabetes: Management of Diabetes in Pregnancy (2024)
 - ACOG Practice Bulletin No. 190: Gestational Diabetes Mellitus (2018)
-- Guía de Práctica Clínica IMSS sobre diagnóstico y tratamiento de la diabetes en el embarazo (POR PRECISAR)
 
 ## Resumen
 
@@ -21,7 +20,7 @@ La diabetes gestacional es la intolerancia a los carbohidratos diagnosticada dur
 ### Metas glucémicas y tratamiento (dieta, ejercicio e insulina)
 - Primera línea obligatoria durante 1–2 semanas (o todo el embarazo si se controlan metas): plan médico nutricional personalizado y actividad física moderada segura + automonitoreo capilar.
 - Metas estrictas en embarazo (ADA/ACOG): ayuno < 95 mg/dL (< 5.3 mmol/L); 1 hora posprandial < 140 mg/dL O 2 horas posprandial < 120 mg/dL.
-- Si tras 1–2 semanas de estilo de vida persisten valores arriba de meta (ej. > 20–30 % de tomas), la INSULINA es el fármaco de primera línea (no atraviesa la placenta; esquema NPH o detemir/rápida ajustado por peso y trimestre; ajuste individual POR PRECISAR). Metformina y glibenclamida cruzan la placenta y se reservan como segunda línea/alternativa informada cuando insulina no es factible (ADA 2024).
+- Si tras 1–2 semanas de estilo de vida persisten valores arriba de meta (ej. > 20–30 % de tomas), la INSULINA es el fármaco de primera línea (no atraviesa la placenta; iniciar esquema basal-bolo con NPH o análogos aprobados titulado según automonitoreo capilar y trimestre). Metformina y glibenclamida cruzan la placenta y se reservan como segunda línea/alternativa informada cuando insulina no es factible (ADA 2024).
 
 ### Resolución obstétrica y reclasificación posparto
 - DMG bien controlada solo con dieta (clase A1): puede continuarse hasta 39–40+6 semanas sin inducción temprana obligatoria (vigilancia fetal si pasa 40 semanas).

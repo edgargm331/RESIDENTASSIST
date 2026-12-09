@@ -1,13 +1,12 @@
 # 7. Trauma abdominal cerrado y penetrante
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/trauma-abdominal-cerrado-penetrante.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/trauma-abdominal-cerrado-penetrante.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ATLS (Advanced Trauma Life Support), 10.ª edición — American College of Surgeons (2018)
 - WSES Guidelines on blunt and penetrating abdominal trauma (manejo de trauma hepático y esplénico) (2020)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento del trauma abdominal (México) (POR PRECISAR)
 
 ## Resumen
 

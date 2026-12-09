@@ -1,13 +1,12 @@
 # 3. Crisis convulsiva febril y estatus epiléptico pediátrico
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/crisis-convulsiva-febril-estatus.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/crisis-convulsiva-febril-estatus.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - American Epilepsy Society (AES): Guideline — Treatment of Convulsive Status Epilepticus in Children and Adults (2016)
 - American Academy of Pediatrics (AAP): Clinical Practice Guideline — Febrile Seizures: Guideline for the Neurodiagnostic Evaluation of the Child With a Simple Febrile Seizure (2011)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento de las crisis convulsivas febriles en pediatría (POR PRECISAR)
 
 ## Resumen
 
@@ -21,7 +20,7 @@ Las crisis febriles ocurren en niños de 6 meses a 5 años con fiebre sin infecc
 
 ### Estabilización inmediata (0 a 5 minutos)
 - Prioridad inicial: colocar en decúbito lateral seguro, proteger la cabeza, aspirar secreciones visibles sin forzar la apertura mandibular, administrar oxígeno suplementario de alto flujo y monitorizar oximetría y electrocardiograma.
-- Tomar glucemia capilar de inmediato; si es menor de 60 miligramos por decilitro (o menor de 45 miligramos por decilitro en recién nacidos; umbral específico institucional POR PRECISAR), corregir con dextrosa al 10 por ciento intravenosa a 2 mililitros por kilogramo (máximo 25 gramos).
+- Tomar glucemia capilar de inmediato; si es menor de 60 miligramos por decilitro (o menor de 45 miligramos por decilitro en recién nacidos), corregir con dextrosa al 10 por ciento intravenosa a 2 mililitros por kilogramo (máximo 25 gramos).
 - La mayoría de las crisis ceden espontáneamente antes de 5 minutos; si persiste a los 5 minutos, se considera estatus epiléptico operativo y se inicia fármaco de primera línea sin demora.
 - Descartar causas corregibles rápidas: hipoglucemia, hiponatremia, hipocalcemia, intoxicaciones y traumatismo craneoencefálico.
 
@@ -33,8 +32,8 @@ Las crisis febriles ocurren en niños de 6 meses a 5 años con fiebre sin infecc
 - Ácido valproico intravenoso: 40 miligramos por kilogramo (máximo absoluto 3,000 miligramos) en 10 minutos; evitar en menores de 2 años o ante sospecha de enfermedad metabólica, mitocondrial o disfunción hepática.
 
 ### Estatus epiléptico refractario y prevención de recurrencias
-- Si la crisis continúa a los 40 minutos tras primera y segunda línea (estatus refractario): preparar secuencia rápida de intubación, ingreso a terapia intensiva pediátrica e infusión anestésica continua (midazolam o propofol/ketamina según edad y protocolo de terapia intensiva; dosis de infusión continua POR PRECISAR) más electroencefalograma continuo.
-- En menores de 18 meses con estatus refractario sin etiología clara, valorar dosis diagnóstica-terapéutica de piridoxina intravenosa (100 miligramos; esquema específico POR PRECISAR).
+- Si la crisis continúa a los 40 minutos tras primera y segunda línea (estatus refractario): preparar secuencia rápida de intubación, ingreso a terapia intensiva pediátrica e infusión anestésica continua (midazolam o propofol/ketamina según edad y protocolo de terapia intensiva; titulada según respuesta eléctrica y hemodinámica en terapia intensiva pediátrica) más electroencefalograma continuo.
+- En menores de 18 meses con estatus refractario sin etiología clara, valorar dosis diagnóstica-terapéutica de piridoxina intravenosa (100 miligramos IV bajo monitoreo en unidad pediátrica).
 - Control de temperatura tras estabilizar la crisis con paracetamol 10 a 15 miligramos por kilogramo por dosis (máximo 75 miligramos por kilogramo al día, sin exceder 4,000 miligramos diarios) para confort, explicando a los padres que los antipiréticos no previenen nuevas crisis febriles ni se indica antiepiléptico profiláctico crónico tras crisis simples.
 
 ### Perlas

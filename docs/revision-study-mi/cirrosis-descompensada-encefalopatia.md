@@ -1,6 +1,6 @@
 # 7. Cirrosis descompensada y encefalopatía hepática
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mi/cirrosis-descompensada-encefalopatia.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mi/cirrosis-descompensada-encefalopatia.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - AASLD Practice Guidance: Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome (2021)
 - AASLD Practice Guidance: Risk Stratification and Management of Portal Hypertension and Varices in Cirrhosis (2024)
 - EASL Clinical Practice Guidelines for the management of patients with decompensated cirrhosis (2018)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento de la Encefalopatía Hepática en el Adulto (POR PRECISAR)
 - Norma Oficial Mexicana NOM-004-SSA3-2012 (Del expediente clínico) (2012)
 
 ## Resumen
@@ -18,19 +17,19 @@ La descompensación aguda de la cirrosis hepática incluye ascitis, peritonitis 
 ### Encefalopatía hepática: precipitantes y tratamiento sin restricción proteica
 - Clasificación de West Haven: grado I (euforia/ansiedad, alteración sutil de sueño y cálculo), grado II (desorientación temporal, letargo, asterixis franca), grado III (somnolencia marcada/estupor con respuesta al llamado, desorientación grave) y grado IV (coma).
 - Regla fundamental: el amonio sérico NO es indispensable para diagnosticar ni para seguir la respuesta clínica en urgencias; lo decisivo es identificar y corregir el precipitante (infección especialmente peritonitis bacteriana espontánea, hemorragia digestiva, estreñimiento, deshidratación/diuréticos, hipokalemia con alcalosis metabólica, benzodiacepinas/opioides o lesión renal aguda).
-- Lactulosa (primera línea): 15 a 30 mL vía oral cada 8 a 12 horas (en episodio agudo 20 a 30 mL cada 1 a 2 horas hasta lograr evacuaciones, ajustando luego para mantener 2 a 3 evacuaciones blandas por día; evitar diarrea profusa porque deshidrata, causa hipernatremia y empeora la encefalopatía; si el paciente tiene íleo o grado III–IV sin vía aérea segura ni tolerancia oral, administrar enema de 300 mL de lactulosa en 700 mL de agua; dosis máxima según tolerancia evacuatoria POR PRECISAR; sin ajuste renal necesario).
+- Lactulosa (primera línea): 15 a 30 mL vía oral cada 8 a 12 horas (en episodio agudo 20 a 30 mL cada 1 a 2 horas hasta lograr evacuaciones, ajustando luego para mantener 2 a 3 evacuaciones blandas por día; evitar diarrea profusa porque deshidrata, causa hipernatremia y empeora la encefalopatía; si el paciente tiene íleo o grado III–IV sin vía aérea segura ni tolerancia oral, administrar enema de 300 mL de lactulosa en 700 mL de agua; ajustar la dosis según respuesta y tolerancia clínica sin provocar deshidratación ni diarrea acuosa profusa; sin ajuste renal necesario).
 - Rifaximina 550 mg vía oral cada 12 horas (máximo 1100 mg/día; sin ajuste renal): se agrega a la lactulosa para prevenir recurrencias o en episodios refractarios; evitar neomicina y metronidazol prolongado por ototoxicidad, nefrotoxicidad y neuropatía. ¡NUNCA restringir proteínas en la dieta! Mantener aporte de 1.2 a 1.5 g/kg/día para prevenir sarcopenia.
 
 ### Ascitis, paracentesis diagnóstica y peritonitis bacteriana espontánea (PBE)
 - Realizar paracentesis diagnóstica OBLIGATORIA en todo paciente cirrótico con ascitis que ingresa al hospital, presenta fiebre, dolor abdominal, empeoramiento de encefalopatía, leucocitosis, lesión renal aguda o hemorragia digestiva (incluso con INR elevado o trombocitopenia leve-moderada, sin transfundir plasma o plaquetas de rutina antes de la punción).
 - Criterio diagnóstico de peritonitis bacteriana espontánea: conteo absoluto de polimorfonucleares (PMN) en líquido ascítico igual o mayor a 250 células/mm3 (sin esperar el cultivo, que además debe sembrarse en frascos de hemocultivo a la cabecera).
-- Tratamiento inmediato de PBE: cefotaxima 2 g IV cada 8 horas (ajustar intervalo en tasa de filtración glomerular < 20 mL/min a cada 12–24 h según guía local POR PRECISAR) o ceftriaxona 1 a 2 g IV cada 24 horas (máximo 2 a 4 g/día según gravedad; no requiere ajuste renal aislado) por 5 a 7 días (evitar piperacilina-tazobactam o carbapenémicos salvo infección nosocomial o resistencia previa).
-- Albúmina intravenosa en PBE (reduce síndrome hepatorrenal y mortalidad): 1.5 g/kg el día 1 (dentro de las primeras 6 horas; dosis máxima absoluta habitual en pacientes muy obesos según protocolo de hepatología POR PRECISAR) y 1.0 g/kg el día 3. En paracentesis evacuadora de gran volumen (> 5 litros), reponer 6 a 8 g de albúmina por cada litro total extraído.
+- Tratamiento inmediato de PBE: cefotaxima 2 g IV cada 8 horas (ajustar el intervalo con tasa de filtración glomerular < 20 mL/min según ficha técnica y guía local de infectología) o ceftriaxona 1 a 2 g IV cada 24 horas (máximo 2 a 4 g/día según gravedad; no requiere ajuste renal aislado) por 5 a 7 días (evitar piperacilina-tazobactam o carbapenémicos salvo infección nosocomial o resistencia previa).
+- Albúmina intravenosa en PBE (reduce síndrome hepatorrenal y mortalidad): 1.5 g/kg el día 1 (dentro de las primeras 6 horas; verificar dosis total máxima en obesidad extrema según el protocolo local de hepatología) y 1.0 g/kg el día 3. En paracentesis evacuadora de gran volumen (> 5 litros), reponer 6 a 8 g de albúmina por cada litro total extraído.
 
 ### Hemorragia variceal aguda y prevención de complicaciones
 - Reanimación restrictiva: transfundir concentrado eritrocitario solo cuando la hemoglobina es < 7.0 g/dL buscando meta de 7 a 8 g/dL (sobretransfundir eleva la presión portal y provoca resangrado y mortalidad).
 - Fármacos vasoactivos portales desde la sospecha (antes de la endoscopia): terlipresina (2 mg IV cada 4 h inicial o infusión; contraindicada en cardiopatía isquémica activa o isquemia periférica; ajustar vigilancia en hiponatremia/falla renal) u octreótide (bolo 50 mcg IV seguido de infusión 50 mcg/h durante 2 a 5 días; dosis máxima habitual 50 mcg/h en sangrado variceal; sin ajuste renal mayor).
-- Profilaxis antibiótica obligada en todo cirrótico con hemorragia digestiva (con o sin ascitis): ceftriaxona 1 g IV cada 24 horas hasta por 7 días (máximo 2 g/día en profilaxis; en pediatría 50 a 75 mg/kg/día máximo 1–2 g/día POR PRECISAR).
+- Profilaxis antibiótica obligada en todo cirrótico con hemorragia digestiva (con o sin ascitis): ceftriaxona 1 g IV cada 24 horas hasta por 7 días (máximo 2 g/día en profilaxis; en pacientes pediátricos ajustar por peso (50 a 75 mg/kg/día, máximo 1 a 2 g/día según edad y protocolo pediátrico)).
 - Endoscopia digestiva alta en las primeras 12 horas tras estabilización hemodinámica (y protección de vía aérea si encefalopatía grado III–IV o hematemesis masiva) para ligadura con bandas.
 
 ### Síndrome hepatorrenal-LRA (HRS-AKI) y precauciones farmacológicas

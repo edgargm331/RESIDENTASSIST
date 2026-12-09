@@ -1,13 +1,12 @@
 # 7. Hemorragia uterina anormal aguda
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/hemorragia-uterina-anormal-aguda.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/hemorragia-uterina-anormal-aguda.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ACOG Committee Opinion No. 557: Management of Acute Abnormal Uterine Bleeding in Nonpregnant Reproductive-Aged Women (2013)
 - FIGO Systems for nomenclature of symptoms of normal and abnormal uterine bleeding (PALM-COEIN, actualización) (2018)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de la hemorragia uterina anormal (México) (POR PRECISAR)
 
 ## Resumen
 

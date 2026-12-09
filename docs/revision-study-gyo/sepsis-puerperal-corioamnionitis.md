@@ -1,6 +1,6 @@
 # 6. Corioamnionitis y sepsis puerperal
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/sepsis-puerperal-corioamnionitis.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/sepsis-puerperal-corioamnionitis.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -28,7 +28,7 @@ La infección intraamniótica (corioamnionitis o «Triple I») y la sepsis puerp
 
 ### Sepsis materna, Código Mater y paquete de la hora 1
 - La sepsis materna tiene progresión rápida; los cambios fisiológicos del embarazo pueden ocultar el choque inicial hasta descompensación brusca. Sospechar sepsis ante fiebre o hipotermia (<36 °C), taquicardia (>110 lpm), taquipnea (>=22–25 rpm), alteración mental, oliguria o PAS <90 mmHg (índice de choque >1.0).
-- Paquete de primera hora (SSC 2021): tomar 2 hemocultivos (más urocultivo y cultivo endometrial/herida si procede sin demorar), medir lactato sérico, iniciar antibiótico intravenoso de amplio espectro dentro de los primeros 60 minutos («hora dorada»), reanimar con cristaloide balanceado (30 mL/kg iniciales en hipotensión o lactato >=4 mmol/L, con prudencia si coexiste preeclampsia por riesgo de edema pulmonar) e iniciar norepinefrina temprana si persiste PAM <65 mmHg.
+- Paquete de primera hora (SSC 2021): tomar 2 hemocultivos (más urocultivo y cultivo endometrial/herida si procede sin demorar), medir lactato sérico, iniciar antibiótico intravenoso de amplio espectro dentro de los primeros 60 minutos («hora dorada»), reanimar con bolo inicial prudente de cristaloide balanceado (1 a 2 L con reevaluación hemodinámica estrecha según SMFM Consult 47, evitando cargas fijas de 30 mL/kg que sobrecargan en embarazo o preeclampsia) e iniciar norepinefrina temprana si persiste PAM <65 mmHg.
 - Control del foco obstétrico: evacuar restos placentarios infectados, drenar abscesos de pared o pélvicos, desbridar fascitis necrosante de episiotomía/herida o, en sepsis uterina necrosante refractaria, histerectomía de control de daños.
 
 ### Otros focos puerperales clave y analgesia compatible con lactancia
@@ -138,7 +138,7 @@ Mujer de 22 años en tercer día posparto llega a urgencias con fiebre de 39.4 �
 
 **¿Cuál es la prioridad en los primeros 60 minutos (hora dorada de sepsis materna)?**
 
-- ✅ **A)** Activar Código Mater, tomar 2 hemocultivos y urocultivo, iniciar antibiótico IV de amplio espectro en <60 minutos, pasar 30 mL/kg de cristaloide balanceado e iniciar norepinefrina si PAM <65 mmHg.
+- ✅ **A)** Activar Código Mater, tomar 2 hemocultivos y urocultivo, iniciar antibiótico IV de amplio espectro en <60 minutos, iniciar reanimación con bolo de 1 a 2 L de cristaloide balanceado y reevaluación continua (SMFM Consult 47) e iniciar norepinefrina si PAM <65 mmHg.
   - _En choque séptico materno cada hora de retraso antibiótico eleva fuertemente la mortalidad; se aplica el paquete hora 1 de SSC 2021._
 - **B)** Esperar 48 horas el resultado de los hemocultivos antes de elegir un antibiótico específico.
   - _Esperar cultivos antes de iniciar antibióticos en choque séptico es mortal._

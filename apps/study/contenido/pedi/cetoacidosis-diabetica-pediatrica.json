@@ -4,8 +4,8 @@
   "titulo": "Cetoacidosis diabética pediátrica y prevención de edema cerebral",
   "anio": "R1",
   "minutos": 30,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "International Society for Pediatric and Adolescent Diabetes (ISPAD): Clinical Practice Consensus Guidelines — Diabetic Ketoacidosis and Hyperglycemic Hyperosmolar State",
@@ -14,10 +14,6 @@
     {
       "nombre": "American Heart Association (AHA): Pediatric Advanced Life Support (PALS) — emergencias metabólicas",
       "anio": 2020
-    },
-    {
-      "nombre": "Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento de cetoacidosis diabética en niñas, niños y adolescentes",
-      "anio": "POR PRECISAR"
     }
   ],
   "resumen": {
@@ -43,9 +39,9 @@
         "titulo": "Insulina en infusión continua y manejo del potasio",
         "puntos": [
           "Esperar al menos 1 hora después de iniciar la hidratación intravenosa antes de arrancar la insulina; iniciar insulina en el minuto cero junto con el primer bolo aumenta el riesgo de edema cerebral y caída brusca de potasio.",
-          "PROHIBIDO administrar bolo inicial de insulina intravenosa en pediatría. Iniciar infusión continua de insulina rápida o regular a 0.05 a 0.1 unidades por kilogramo por hora (0.05 UI/kg/h puede usarse en menores de 5 años o formas leves; tope habitual en adolescentes obesos acorde a adulto hasta 10 a 15 UI/h, límite específico POR PRECISAR).",
+          "PROHIBIDO administrar bolo inicial de insulina intravenosa en pediatría. Iniciar infusión continua de insulina rápida o regular a 0.05 a 0.1 unidades por kilogramo por hora (0.05 UI/kg/h puede usarse en menores de 5 años o formas leves; ajustando en adolescentes mayores hacia dosis de adulto sin exceder el tope del protocolo institucional de terapia intensiva).",
           "Cuando la glucemia descienda a 250 a 300 miligramos por decilitro (o baje más rápido de 90 mg/dL por hora), agregar dextrosa al 5 o 10 por ciento a las soluciones intravenosas SIN suspender la insulina hasta que se cierre la brecha aniónica y resuelva la cetosis/acidosis (pH >7.30 y bicarbonato >=15 a 18).",
-          "Potasio (el paciente siempre tiene déficit corporal total aunque el sérico parezca normal o alto): si el potasio inicial es menor de 3.3 miliequivalentes por litro, reponer potasio ANTES de iniciar insulina; si está entre 3.3 y 5.5 y hay diuresis confirmada, agregar 40 miliequivalentes por litro de potasio a las soluciones al iniciar la insulina; si es mayor de 5.5 o hay anuria, esperar descenso y diuresis."
+          "Potasio (el paciente siempre tiene déficit corporal total aunque el sérico parezca normal o alto): si el potasio inicial es menor de 3.5 mEq/L (corte conservador aprobado; ISPAD 2022 marca 3.3 mEq/L), reponer potasio ANTES de iniciar insulina; si está entre 3.5 y 5.5 y hay diuresis confirmada, agregar 40 miliequivalentes por litro de potasio a las soluciones al iniciar la insulina; si es mayor de 5.5 o hay anuria, esperar descenso y diuresis."
         ]
       },
       {
@@ -78,7 +74,7 @@
         [
           "Potasio y bicarbonato",
           "Vigilar potasio cada 2 h; iniciar K+ (40 mEq/L) al arrancar insulina si K <=5.5 y hay diuresis; NO bicarbonato",
-          "Iniciar insulina con K+ <3.3 mEq/L o dar bicarbonato por pH de 7.10"
+          "Iniciar insulina con K+ <3.5 mEq/L (ISPAD 3.3 mEq/L) o dar bicarbonato por pH de 7.10"
         ]
       ]
     },
@@ -89,7 +85,7 @@
     ],
     "banderas_rojas": [
       "Cefalea intensa de inicio nuevo, bradicardia relativa, ascenso de presión arterial, vómito repetido o deterioro del estado de alerta durante el tratamiento: diagnosticar edema cerebral e iniciar manitol o salina al 3 por ciento de inmediato sin esperar neuroimagen.",
-      "Potasio sérico menor de 3.3 miliequivalentes por litro antes de iniciar insulina o cambios electrocardiográficos (ondas U, T aplanadas): corregir potasio antes de arrancar la infusión de insulina."
+      "Potasio sérico menor de 3.5 miliequivalentes por litro (ISPAD 3.3 mEq/L) antes de iniciar insulina o cambios electrocardiográficos (ondas U, T aplanadas): corregir potasio antes de arrancar la infusión de insulina."
     ]
   },
   "novedades": [
@@ -227,7 +223,7 @@
       "pregunta": "¿Qué medida debe ejecutarse respecto al potasio y la insulina?",
       "opciones": [
         {
-          "t": "Iniciar reposición intravenosa de potasio antes de arrancar la infusión de insulina (y diferir la insulina hasta que el potasio supere 3.3 mEq/L).",
+          "t": "Iniciar reposición intravenosa de potasio antes de arrancar la infusión de insulina (y diferir la insulina hasta alcanzar potasio >= 3.5 mEq/L; ISPAD 2022 marca 3.3 mEq/L).",
           "ok": true,
           "e": "La insulina introduce potasio al espacio intracelular; iniciar insulina con potasio de 2.8 mEq/L puede desencadenar hipokalemia crítica y paro por arritmia."
         },

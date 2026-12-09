@@ -1,13 +1,13 @@
 # 1. Preeclampsia y eclampsia
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/preeclampsia-eclampsia.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/preeclampsia-eclampsia.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia (2020)
 - NOM-007-SSA2-2016: Para la atención de la mujer durante el embarazo, parto y puerperio, y de la persona recién nacida (México) (2016)
-- Guía de Práctica Clínica IMSS: Detección, diagnóstico y tratamiento de enfermedades hipertensivas del embarazo (México) (POR PRECISAR)
+- Guía de Práctica Clínica IMSS: Prevención, diagnóstico y tratamiento de la preeclampsia (GPC-IMSS-028-22) (2022)
 
 ## Resumen
 
@@ -48,7 +48,7 @@ Los trastornos hipertensivos del embarazo siguen siendo una de las principales c
 - En México, la NOM-007-SSA2-2016 y el Código Mater exigen activar el Equipo de Respuesta Inmediata Obstétrica ante triage rojo (TA >=160/110, convulsiones, dolor epigástrico intenso o datos de vasoespasmo).
 - La abolición del reflejo rotuliano es el primer signo clínico de toxicidad por magnesio (aparece alrededor de 7 a 10 mEq/L, antes que la parálisis respiratoria).
 - Nunca prescribas ergometrina (ergonovina) para atonía uterina en una paciente con preeclampsia o hipertensión: puede desencadenar crisis hipertensiva grave, EVC o eclampsia.
-- Para prevenir preeclampsia en gestantes de alto riesgo se inicia ácido acetilsalicílico 100 a 150 mg/día por la noche entre las semanas 12 y 16 hasta la semana 36.
+- Para prevenir preeclampsia en gestantes de alto riesgo se inicia ácido acetilsalicílico 150 mg/día por la noche desde la semana 12 (antes de la 16) hasta la semana 36 (GPC-IMSS-028-22).
 
 ### Qué cambió
 - **2020:** El Boletín ACOG No. 222 consolidó que la proteinuria no es indispensable para diagnosticar preeclampsia cuando existe hipertensión de nueva aparición acompañada de cualquier dato de severidad orgánica o hematológica.
@@ -68,7 +68,7 @@ Los trastornos hipertensivos del embarazo siguen siendo una de las principales c
 - **t11.** ¿Qué antihipertensivos están contraindicados durante el embarazo? → IECA (enalapril, captopril), ARA-II (losartán, telmisartán) y antagonistas de mineralocorticoides por fetotoxicidad renal y malformaciones.
 - **t12.** ¿Cuándo se interrumpe el embarazo en preeclampsia sin severidad frente a preeclampsia con severidad? → Sin severidad: a las 37 SDG. Con severidad: a las >=34 SDG tras estabilizar; antes de 34 SDG solo manejo expectante en tercer nivel si hay estabilidad total.
 - **t13.** ¿Qué uterotónico está contraindicado en preeclampsia si presenta hemorragia posparto? → Ergometrina (metilergonovina), porque produce vasoconstricción severa y crisis hipertensiva o evento vascular cerebral.
-- **t14.** ¿Qué medida farmacológica previene preeclampsia en embarazos de alto riesgo? → Ácido acetilsalicílico 100 a 150 mg/día por la noche iniciado entre las semanas 12 y 16 de gestación y mantenido hasta la semana 36.
+- **t14.** ¿Qué medida farmacológica previene preeclampsia en embarazos de alto riesgo? → Ácido acetilsalicílico 150 mg/día por la noche iniciado desde la semana 12 (antes de la 16) hasta la semana 36 (GPC-IMSS-028-22).
 
 ## Preguntas (9)
 
@@ -189,7 +189,7 @@ Mujer de 36 años con antecedente de preeclampsia grave en embarazo previo, hipe
 
 **¿Qué intervención preventiva está indicada de acuerdo con las guías vigentes?**
 
-- ✅ **A)** Ácido acetilsalicílico 100 a 150 mg vía oral cada noche desde ahora (antes de las 16 semanas) hasta la semana 36.
+- ✅ **A)** Ácido acetilsalicílico 150 mg vía oral cada noche desde ahora (semana 12 a < 16) hasta la semana 36 (GPC-IMSS-028-22).
   - _En pacientes con factores de alto riesgo de preeclampsia, la profilaxis con ácido acetilsalicílico nocturno a dosis bajas reduce significativamente la preeclampsia pretérmino._
 - **B)** Sulfato de magnesio oral diario durante todo el embarazo.
   - _No tiene eficacia preventiva ambulatoria ni se usa por vía oral._

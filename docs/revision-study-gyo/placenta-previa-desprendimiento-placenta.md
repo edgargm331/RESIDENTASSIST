@@ -1,11 +1,11 @@
 # 9. Hemorragia de la segunda mitad del embarazo (placenta previa y DPPNI)
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/placenta-previa-desprendimiento-placenta.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/placenta-previa-desprendimiento-placenta.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- ACOG Practice Bulletin: Management of Antepartum Stillbirth / Placenta Accreta Spectrum & Antepartum Hemorrhage (POR PRECISAR)
+- ACOG/SMFM Obstetric Care Consensus No. 7: Placenta Accreta Spectrum (2018)
 - RCOG Green-top Guideline No. 27a: Placenta Praevia and Placenta Accreta (2018)
 - RCOG Green-top Guideline No. 63: Antepartum Haemorrhage (2011)
 

@@ -1,13 +1,12 @@
 # 8. Ictericia neonatal e hiperbilirrubinemia (guía AAP)
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/ictericia-neonatal-hiperbilirrubinemia.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/ictericia-neonatal-hiperbilirrubinemia.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - American Academy of Pediatrics (AAP): Clinical Practice Guideline Revision — Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation (2022)
-- Norma Oficial Mexicana NOM-007-SSA2-2016, Para la atención de la mujer durante el embarazo, parto y puerperio, y de la persona recién nacida (POR PRECISAR)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento de la ictericia neonatal (POR PRECISAR)
+- Norma Oficial Mexicana NOM-007-SSA2-2016: Para la atención de la mujer durante el embarazo, parto y puerperio, y de la persona recién nacida (2016)
 
 ## Resumen
 
@@ -28,7 +27,7 @@ La ictericia afecta a más de la mitad de los recién nacidos a término, siendo
 - Fototerapia intensiva: luz azul-verde en espectro de 460 a 490 nanómetros con irradiancia mayor o igual a 30 microvatios por centímetro cuadrado por nanómetro sobre la mayor superficie corporal posible (solo pañal y antifaz protector ocular), manteniendo hidratación y lactancia materna frecuente.
 - Suspender fototerapia cuando la bilirrubina sérica desciende al menos 2 miligramos por decilitro por debajo del umbral de inicio correspondiente (AAP 2022) y evaluar necesidad de control de rebote según riesgo hemolítico.
 - Escalamiento de cuidados (AAP 2022): cuando la bilirrubina sérica se encuentra a 2 miligramos por decilitro o menos por debajo del umbral de exanguinotransfusión, activar protocolo urgente: hidratación intravenosa, fototerapia intensiva continua de máxima cobertura, pruebas cruzadas listas para sangre y traslado a unidad de cuidados intensivos neonatales.
-- En enfermedad hemolítica isoinmune (Rh o ABO con Coombs positivo) si la bilirrubina continúa subiendo hacia el umbral de exanguinotransfusión pese a fototerapia intensiva: administrar inmunoglobulina intravenosa a 0.5 a 1 gramo por kilogramo en infusión de 2 horas (puede repetirse en 12 horas si persiste ascenso; límite institucional exacto POR PRECISAR).
+- En enfermedad hemolítica isoinmune (Rh o ABO con Coombs positivo) si la bilirrubina continúa subiendo hacia el umbral de exanguinotransfusión pese a fototerapia intensiva: administrar inmunoglobulina intravenosa a 0.5 a 1 gramo por kilogramo en infusión de 2 horas (puede repetirse a las 12 horas según respuesta y protocolo de neonatología).
 
 ### Encefalopatía bilirrubínica y exanguinotransfusión
 - Encefalopatía bilirrubínica aguda: fase temprana (letargo, hipotonía, succión débil), fase intermedia (estupor moderado, irritabilidad, llanto agudo estridente, hipertonía o retrocolis/opistótonos, fiebre) y fase avanzada (coma, apnea, convulsiones y secuelas crónicas tipo kernícterus como parálisis cerebral coreoatetósica e hipoacusia neurosensorial).

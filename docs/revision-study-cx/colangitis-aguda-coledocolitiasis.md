@@ -1,6 +1,6 @@
 # 10. Colangitis aguda y coledocolitiasis
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/colangitis-aguda-coledocolitiasis.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/colangitis-aguda-coledocolitiasis.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -23,7 +23,7 @@ La colangitis aguda ocurre cuando coexiste obstrucción biliar (habitualmente co
 - Tras resolver la colangitis y limpiar la vía biliar, realizar colecistectomía en la misma hospitalización (o temprana) en pacientes con colelitiasis para evitar recurrencia.
 
 ### Antibióticos y momento del drenaje biliar (CPRE)
-- Reanimación con líquidos IV, hemocultivos y antibiótico empírico activo contra bacilos gramnegativos entéricos y anaerobios según gravedad TG18 (p. ej. ceftriaxona + metronidazol en leve/moderada comunitaria; piperacilina-tazobactam o meropenem en grave/nosocomial; ajuste renal POR PRECISAR).
+- Reanimación con líquidos IV, hemocultivos y antibiótico empírico activo contra bacilos gramnegativos entéricos y anaerobios según gravedad TG18 (p. ej. ceftriaxona + metronidazol en leve/moderada comunitaria; piperacilina-tazobactam o meropenem en grave/nosocomial, ajustando dosis e intervalo por depuración de creatinina).
 - Grado III (grave): drenaje biliar URGENTE (en las primeras 12–24 horas mediante CPRE con esfinterotomía o prótesis plástica sin forzar canulación prolongada). Si falla o no es posible, drenaje percutáneo transhepático (CPTH).
 - Grado II (moderada): drenaje biliar TEMPRANO ( idealmente en las primeras 24–48 horas). Grado I (leve): iniciar soporte y antibióticos; si no responde en 24 h realizar drenaje.
 

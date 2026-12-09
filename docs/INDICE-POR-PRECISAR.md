@@ -8,9 +8,9 @@
 | Área | Elementos auditados | Total marcas `POR PRECISAR` | Hoja / tablero |
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 499 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
-| Resident Study | 15 módulos (120 temas) | 213 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
+| Resident Study | 15 módulos (120 temas) | 119 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
 | Bancos de preguntas (ENARM / USMLE / MIR) | 26 archivos | 130 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
-| **Total plataforma** | — | **842** | — |
+| **Total plataforma** | — | **748** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
 
@@ -21,10 +21,10 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | Módulo | Temas | En revisión | Temas con `POR PRECISAR` | Total marcas | Hoja de revisión |
 |---|---:|---:|---:|---:|---|
 | tyo | 20 | 0 | 0 | 0 | [revision-study-tyo/LEEME.md](revision-study-tyo/LEEME.md) |
-| mi | 12 | 0 | 12 | 32 | [revision-study-mi/LEEME.md](revision-study-mi/LEEME.md) |
-| cx | 12 | 0 | 10 | 17 | [revision-study-cx/LEEME.md](revision-study-cx/LEEME.md) |
-| gyo | 12 | 0 | 9 | 12 | [revision-study-gyo/LEEME.md](revision-study-gyo/LEEME.md) |
-| pedi | 12 | 0 | 12 | 33 | [revision-study-pedi/LEEME.md](revision-study-pedi/LEEME.md) |
+| mi | 12 | 0 | 0 | 0 | [revision-study-mi/LEEME.md](revision-study-mi/LEEME.md) |
+| cx | 12 | 0 | 0 | 0 | [revision-study-cx/LEEME.md](revision-study-cx/LEEME.md) |
+| gyo | 12 | 0 | 0 | 0 | [revision-study-gyo/LEEME.md](revision-study-gyo/LEEME.md) |
+| pedi | 12 | 0 | 0 | 0 | [revision-study-pedi/LEEME.md](revision-study-pedi/LEEME.md) |
 | anest | 8 | 0 | 8 | 15 | [revision-study-anest/LEEME.md](revision-study-anest/LEEME.md) |
 | derma | 4 | 0 | 4 | 9 | [revision-study-derma/LEEME.md](revision-study-derma/LEEME.md) |
 | geri | 4 | 0 | 4 | 6 | [revision-study-geri/LEEME.md](revision-study-geri/LEEME.md) |

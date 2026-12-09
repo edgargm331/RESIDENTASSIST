@@ -4,8 +4,8 @@
   "titulo": "Cetoacidosis diabética",
   "anio": "R1",
   "minutos": 25,
-  "estado": "borrador",
-  "aprobado": null,
+  "estado": "aprobado",
+  "aprobado": "2026-12-09",
   "guias": [
     {
       "nombre": "ADA/EASD/JBDS Consensus Report: Hyperglycemic Crises in Adults With Diabetes",
@@ -54,27 +54,43 @@
           "Aunque el potasio sérico inicial parezca normal o alto por el intercambio extracelular secundario a la acidosis, existe un déficit corporal total de 3 a 5 mEq/kg; la insulina introduce potasio a la célula y puede precipitar arritmias fatales.",
           "Si el potasio sérico es menor de 3.5 mmol/L (umbral clásico menor de 3.3 mmol/L): NO iniciar insulina; reponer potasio a 20 a 40 mEq/h por vía intravenosa (con monitoreo electrocardiográfico y verificación horaria) hasta superar 3.5 mmol/L.",
           "Si el potasio sérico está entre 3.5 y 5.0 mmol/L (o hasta 5.2 mmol/L con diuresis conservada): agregar 20 a 30 mEq de cloruro de potasio por cada litro de solución intravenosa para mantenerlo entre 4.0 y 5.0 mmol/L.",
-          "Si el potasio es mayor de 5.2 mmol/L: no agregar potasio inicialmente, iniciar hidratación e insulina y reevaluar electrolitos cada 2 horas, asegurando siempre gasto urinario adecuado antes de reponer (ajuste estricto en enfermedad renal crónica; dosis máxima intravenosa periférica habitual de 10 a 20 mEq/h y por acceso central hasta 40 mEq/h bajo telemetría, POR PRECISAR límites exactos de la unidad)."
+          "Si el potasio es mayor de 5.2 mmol/L: no agregar potasio inicialmente, iniciar hidratación e insulina y reevaluar electrolitos cada 2 horas, asegurando siempre gasto urinario adecuado antes de reponer (ajuste estricto en enfermedad renal crónica; velocidad habitual por vena periférica de 10 a 20 mEq/h y hasta 40 mEq/h por acceso central bajo telemetría según el protocolo de la unidad)."
         ]
       },
       {
         "titulo": "Insulinoterapia intravenosa, bicarbonato y transición",
         "puntos": [
-          "Una vez confirmado potasio igual o mayor a 3.5 mmol/L, iniciar insulina regular (acción rápida) intravenosa en bomba de infusión continua a 0.1 UI/kg/h (sin exceder 10 a 15 UI/h sin valoración crítica; dosis máxima horaria institucional POR PRECISAR). El consenso ADA 2024 permite omitir el bolo inicial (o usar bolo de 0.1 UI/kg seguido de 0.1 UI/kg/h); en pacientes pediátricos está proscrito el bolo por riesgo de edema cerebral y se inicia infusión a 0.05 a 0.1 UI/kg/h.",
+          "Una vez confirmado potasio igual o mayor a 3.5 mmol/L, iniciar insulina regular (acción rápida) intravenosa en bomba de infusión continua a 0.1 UI/kg/h (evitando superar 10 a 15 UI/h sin valoración crítica y ajustando la velocidad máxima según el protocolo institucional). El consenso ADA 2024 permite omitir el bolo inicial (o usar bolo de 0.1 UI/kg seguido de 0.1 UI/kg/h); en pacientes pediátricos está proscrito el bolo por riesgo de edema cerebral y se inicia infusión a 0.05 a 0.1 UI/kg/h.",
           "En enfermedad renal crónica avanzada, la depuración de insulina disminuye y aumenta el riesgo de hipoglucemia; vigilar glucosa capilar cada hora y ajustar velocidad a 0.05 UI/kg/h cuando se acerque al cierre de brecha aniónica.",
           "Esperar un descenso de glucosa de 50 a 75 mg/dL por hora; si no baja al menos 10 % en la primera hora pese a hidratación, verificar permeabilidad venosa y considerar incrementar la infusión según protocolo.",
-          "El bicarbonato de sodio NO se recomienda de rutina; considerarlo solo si pH arterial o venoso menor de 6.90 a 7.00 (100 mmol en 400 mL de agua estéril con 20 mEq de cloruro de potasio en 2 horas; máximo según protocolo institucional POR PRECISAR).",
+          "El bicarbonato de sodio NO se recomienda de rutina; considerarlo solo si pH arterial o venoso menor de 6.90 a 7.00 (100 mmol en 400 mL de agua estéril con 20 mEq de cloruro de potasio en 2 horas, sin infundir de manera repetida sin reevaluar gasometría y potasio según protocolo institucional).",
           "Criterios de resolución: beta-hidroxibutirato menor de 0.6 mmol/L, pH venoso igual o mayor a 7.30, bicarbonato igual o mayor a 18 mmol/L y brecha aniónica normalizada. Traslapar con insulina subcutánea basal al menos 1 a 2 horas antes de suspender la infusión intravenosa para evitar rebote de cetosis."
         ]
       }
     ],
     "tabla_rapida": {
       "titulo": "Conducta inmediata según nivel de potasio sérico al ingreso",
-      "columnas": ["Potasio sérico (mmol/L)", "Conducta con insulina IV", "Reposición de potasio"],
+      "columnas": [
+        "Potasio sérico (mmol/L)",
+        "Conducta con insulina IV",
+        "Reposición de potasio"
+      ],
       "filas": [
-        ["Menor de 3.5 (crítico menor de 3.3)", "Posponer insulina hasta corregir potasio", "Administrar 20 a 40 mEq/h IV con monitoreo electrocardiográfico y control horario"],
-        ["Entre 3.5 y 5.0 (o hasta 5.2)", "Iniciar insulina regular IV a 0.1 UI/kg/h", "Agregar 20 a 30 mEq de cloruro de potasio por cada litro de solución si hay diuresis"],
-        ["Mayor de 5.2", "Iniciar insulina regular IV a 0.1 UI/kg/h", "Omitir potasio al inicio y repetir electrolitos cada 2 horas"]
+        [
+          "Menor de 3.5 (crítico menor de 3.3)",
+          "Posponer insulina hasta corregir potasio",
+          "Administrar 20 a 40 mEq/h IV con monitoreo electrocardiográfico y control horario"
+        ],
+        [
+          "Entre 3.5 y 5.0 (o hasta 5.2)",
+          "Iniciar insulina regular IV a 0.1 UI/kg/h",
+          "Agregar 20 a 30 mEq de cloruro de potasio por cada litro de solución si hay diuresis"
+        ],
+        [
+          "Mayor de 5.2",
+          "Iniciar insulina regular IV a 0.1 UI/kg/h",
+          "Omitir potasio al inicio y repetir electrolitos cada 2 horas"
+        ]
       ]
     },
     "perlas": [

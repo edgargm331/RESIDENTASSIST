@@ -1,6 +1,6 @@
 # 2. Hemorragia obstétrica posparto
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/hemorragia-obstetrica-posparto.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/hemorragia-obstetrica-posparto.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,14 +8,14 @@
 - ACOG Practice Bulletin No. 183: Postpartum Hemorrhage (2017)
 - Ensayo WOMAN (World Maternal Antifibrinolytic Trial): Efecto del ácido tranexámico temprano en hemorragia posparto (2017)
 - NOM-007-SSA2-2016: Para la atención de la mujer durante el embarazo, parto y puerperio, y de la persona recién nacida (México) (2016)
-- Guía de Práctica Clínica IMSS: Prevención y manejo de la hemorragia posparto (México) (POR PRECISAR)
+- WHO/FIGO/ICM Consolidated Guidelines for Postpartum Haemorrhage (2025)
 
 ## Resumen
 
 La hemorragia posparto es la primera causa de mortalidad materna prevenible en el mundo y una de las principales en México. El manejo exitoso depende del reconocimiento temprano mediante cuantificación del sangrado e índice de choque, activación inmediata de Código Mater, abordaje etiológico con las 4 T y uso oportuno de uterotónicos y ácido tranexámico dentro de la hora dorada.
 
 ### Definición, clasificación e índice de choque
-- Definición ACOG 2017: pérdida sanguínea acumulada >=1,000 mL o pérdida hemática acompañada de signos o síntomas de hipovolemia dentro de las primeras 24 horas posteriores al nacimiento, independientemente de la vía (parto o cesárea). En vigilancia clínica de alerta temprana (OMS/México), un sangrado >500 mL tras parto vaginal ya exige medidas inmediatas sin esperar a llegar a 1,000 mL.
+- Definición actualizada OMS/FIGO/ICM 2025: pérdida sanguínea >=300 mL acompañada de signos de inestabilidad hemodinámica (hipovolemia) o >=500 mL en las primeras 24 horas posteriores al nacimiento para activar el paquete de tratamiento temprano (la definición clásica ACOG 2017 de >=1,000 mL o signos de hipovolemia también sigue vigente como referencia).
 - Clasificación temporal: primaria o temprana (<24 horas posparto, la más grave y frecuente) y secundaria o tardía (entre 24 horas y 12 semanas posparto, frecuentemente por restos placentarios, subinvolución del lecho o endometritis).
 - Índice de choque (frecuencia cardiaca dividida entre presión arterial sistólica): en el puerperio inmediato lo normal es <0.9. Un índice >=0.9 a 1.0 alerta sobre hipovolemia compensada; >=1.0 se asocia con necesidad de transfusión y >=1.4 indica choque hemorrágico grave.
 - La embarazada a término tiene hipervolemia fisiológica, por lo que puede perder 1,000 a 1,500 mL antes de mostrar hipotensión franca; el primer signo clínico suele ser taquicardia y aumento del índice de choque.
@@ -30,10 +30,10 @@ La hemorragia posparto es la primera causa de mortalidad materna prevenible en e
 - Activación de Código Mater: solicitar ayuda multidisciplinaria, asegurar dos accesos venosos periféricos gruesos (14G o 16G), oxígeno si hipoxemia, evitar hipotermia y colocar sonda Foley para vaciar vejiga (una vejiga llena impide la contracción uterina) y medir diuresis.
 - Estudios urgentes: biometría hemática, grupo y Rh con cruce de concentrados eritrocitarios, tiempos de coagulación, fibrinógeno sérico (meta >=200 mg/dL en hemorragia obstétrica; valores <200 mg/dL predicen progresión grave) y lactato.
 - Reanimación con líquidos y hemoderivados: cristaloides isotónicos tibios con prudencia (evitar infusiones masivas >2–3 L que diluyen factores de coagulación y agravan coagulopatía); en hemorragia masiva activar protocolo de transfusión equilibrada (concentrados eritrocitarios, plasma fresco congelado y plaquetas en relación 1:1:1) y reponer fibrinógeno con crioprecipitados si está bajo.
-- Ácido tranexámico (ensayo WOMAN 2017): 1 g IV en infusión durante 10 minutos, administrado tan pronto como se diagnostique HPP y siempre dentro de las primeras 3 horas desde el nacimiento (mayor beneficio cuanto más temprano). Si el sangrado continúa a los 30 minutos o recurre dentro de las primeras 24 horas, repetir segunda dosis de 1 g IV (máximo absoluto 2 g por evento de HPP; ajustar o espaciar dosis repetidas en insuficiencia renal moderada a grave según depuración de creatinina, POR PRECISAR en caso de disfunción renal aguda persistente).
+- Ácido tranexámico (ensayo WOMAN 2017): 1 g IV en infusión durante 10 minutos, administrado tan pronto como se diagnostique HPP y siempre dentro de las primeras 3 horas desde el nacimiento (mayor beneficio cuanto más temprano). Si el sangrado continúa a los 30 minutos o recurre dentro de las primeras 24 horas, repetir segunda dosis de 1 g IV (máximo acumulado de 2 g por evento de HPP; no repetir dosis sin reevaluar función renal si existe insuficiencia renal moderada a grave).
 
 ### Uterotónicos (dosis, máximos y contraindicaciones) y control mecánico-quirúrgico
-- Oxitocina (primera línea): prevención con 10 UI IM o IV diluida tras salida de hombro anterior o alumbramiento. Tratamiento de atonía: 10 a 40 UI en 500 a 1,000 mL de solución cristaloide en infusión intravenosa continua titulada (nunca en bolo IV rápido sin diluir por riesgo de hipotensión severa y colapso; máximo habitual 40 a 80 UI en protocolo de infusión, vigilando sobrecarga hídrica e hiponatremia por efecto antidiurético en infusiones prolongadas).
+- Oxitocina (primera línea): prevención con 10 UI IM o IV diluida tras salida de hombro anterior o alumbramiento. Tratamiento de atonía (OMS 2012/2023, FIGO 2022): 20 a 40 UI diluidas en 1,000 mL de solución cristaloide en infusión intravenosa continua titulada (nunca en bolo IV rápido sin diluir por riesgo de hipotensión severa y colapso; vigilar sobrecarga hídrica e hiponatremia por efecto antidiurético en infusiones prolongadas).
 - Carbetocina: 100 mcg IV dosis única lenta (>1 minuto) o IM en prevención de atonía (dosis máxima 100 mcg única; no repetir ni usar en infusión; precaución en preeclampsia grave, epilepsia o insuficiencia renal/hepática grave).
 - Ergometrina (maleato de ergonovina / metilergonovina): 0.2 mg IM (puede repetirse a los 20 min y luego cada 2 a 4 horas, máximo 5 dosis = 1 mg en 24 horas). CONTRAINDICADA en hipertensión arterial crónica, preeclampsia, eclampsia, cardiopatía y enfermedad vascular periférica.
 - Misoprostol: 800 mcg por vía sublingual o rectal dosis única cuando fallan o no están disponibles oxitocina/ergometrina (máximo 800 a 1,000 mcg en evento agudo; no requiere ajuste renal específico; vigilar fiebre y escalofríos transitorios).
@@ -50,7 +50,7 @@ La hemorragia posparto es la primera causa de mortalidad materna prevenible en e
 
 ## Tarjetas (14)
 
-- **t1.** ¿Cómo define ACOG 2017 la hemorragia posparto? → Pérdida sanguínea acumulada >=1,000 mL o pérdida acompañada de signos/síntomas de hipovolemia en las primeras 24 horas posparto, sin importar vía de nacimiento.
+- **t1.** ¿Cómo define ACOG 2017 la hemorragia posparto? → ACOG 2017: >=1,000 mL o hipovolemia en 24 h; OMS/FIGO/ICM 2025: >=300 mL con inestabilidad hemodinámica o >=500 mL en 24 h para iniciar el paquete de tratamiento temprano.
 - **t2.** ¿Cómo se calcula e interpreta el índice de choque obstétrico? → Frecuencia cardiaca / presión arterial sistólica. Normal posparto <0.9; >=0.9 a 1.0 indica alerta; >=1.0 predice necesidad de transfusión y >1.4 choque grave.
 - **t3.** ¿Qué representan las 4 T de la hemorragia posparto y cuál es la más frecuente? → Tono (atonía uterina, 70–80 %, más frecuente), Trauma (desgarros/rotura, 20 %), Tejido (restos placentarios, 10 %) y Trombina (coagulopatía, <1 %).
 - **t4.** ¿Qué indica un útero bien contraído con sangrado rojo rutilante activo tras el parto? → Trauma del canal de parto (desgarro cervical, vaginal o perineal profundo); obliga a exploración completa bajo buena iluminación y valvas.

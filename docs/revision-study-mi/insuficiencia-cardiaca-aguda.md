@@ -1,13 +1,12 @@
 # 5. Insuficiencia cardiaca aguda descompensada
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mi/insuficiencia-cardiaca-aguda.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mi/insuficiencia-cardiaca-aguda.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (con actualización enfocada 2023) (2023)
 - AHA/ACC/HFSA Guideline for the Management of Heart Failure (2022)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento de la Insuficiencia Cardíaca Aguda (POR PRECISAR)
 - Norma Oficial Mexicana NOM-004-SSA3-2012 (Del expediente clínico) y NOM-027-SSA3-2013 (2012)
 
 ## Resumen
@@ -22,13 +21,13 @@ La insuficiencia cardiaca aguda se presenta como aparición rápida o empeoramie
 
 ### Diuréticos de asa intravenosos: dosis inicial, escalamiento y ajuste renal
 - La furosemida intravenosa debe iniciarse lo antes posible ante sobrecarga de volumen; evitar la vía oral inicial por edema de mucosa intestinal con absorción errática.
-- Dosificación inicial: en pacientes sin uso previo de diurético oral, iniciar con 20 a 40 mg IV en bolo; en pacientes que ya tomaban furosemida crónica en casa, administrar al menos 1 a 2 veces su dosis oral diaria total dividida en bolos IV o infusión continua (dosis máxima diaria intravenosa habitual de 400 a 600 mg/día o según protocolo de cardiología POR PRECISAR).
-- En enfermedad renal crónica o lesión renal aguda concomitante, el túbulo proximal excreta menos furosemida, por lo que suelen requerirse dosis unitarias más altas para alcanzar el umbral diurético; en población pediátrica se dosifica a 0.5 a 1 mg/kg IV por dosis (máximo habitual 2 mg/kg/dosis o 40 mg iniciales POR PRECISAR).
-- Evaluar objetivamente la respuesta temprana (ESC 2021/2023): medir sodio urinario aislado a las 2 horas (meta > 50 a 70 mEq/L) y gasto urinario a las 6 horas (meta > 100 a 150 mL/h); si no se alcanza, duplicar la dosis intravenosa de furosemida. Si persiste resistencia tras dosis plenas, agregar bloqueo secuencial de nefrona (por ejemplo tiazida oral o acetazolamida IV según protocolo del ensayo ADVOR, disponibilidad institucional POR PRECISAR).
+- Dosificación inicial: en pacientes sin uso previo de diurético oral, iniciar con 20 a 40 mg IV en bolo; en pacientes que ya tomaban furosemida crónica en casa, administrar al menos 1 a 2 veces su dosis oral diaria total dividida en bolos IV o infusión continua (vigilando respuesta diurética y evitando escalar sin límite por arriba de 400 a 600 mg/día salvo indicación de cardiología).
+- En enfermedad renal crónica o lesión renal aguda concomitante, el túbulo proximal excreta menos furosemida, por lo que suelen requerirse dosis unitarias más altas para alcanzar el umbral diurético; en población pediátrica se dosifica a 0.5 a 1 mg/kg IV por dosis (iniciando habitualmente con máximo de 20 a 40 mg iniciales según edad y función renal en pediatría).
+- Evaluar objetivamente la respuesta temprana (ESC 2021/2023): medir sodio urinario aislado a las 2 horas (meta > 50 a 70 mEq/L) y gasto urinario a las 6 horas (meta > 100 a 150 mL/h); si no se alcanza, duplicar la dosis intravenosa de furosemida. Si persiste resistencia tras dosis plenas, agregar bloqueo secuencial de nefrona (por ejemplo tiazida oral o acetazolamida IV según protocolo ADVOR y disponibilidad institucional).
 
 ### Soporte respiratorio, vasodilatadores e inotrópicos
 - Oxígeno suplementario únicamente si SpO2 < 90 % o PaO2 < 60 mmHg. En edema agudo pulmonar cardiogénico con dificultad respiratoria (frecuencia > 25 rpm o SpO2 < 90 %), iniciar ventilación mecánica no invasiva temprana (CPAP o BiPAP), ya que reduce el trabajo respiratorio, disminuye precarga y poscarga y reduce la necesidad de intubación y la mortalidad.
-- Vasodilatadores intravenosos (nitroglicerina iniciando 10 a 20 mcg/min titulada hasta 200 mcg/min según respuesta; máximo institucional POR PRECISAR; sin ajuste renal): indicados cuando la presión arterial sistólica es > 110 mmHg, especialmente en edema pulmonar hipertensivo agudo; evitar si presión sistólica < 90 a 100 mmHg, estenosis aórtica severa o uso reciente de inhibidores de fosfodiesterasa-5.
+- Vasodilatadores intravenosos (nitroglicerina iniciando 10 a 20 mcg/min titulada hasta 200 mcg/min según presión arterial y respuesta clínica; sin ajuste renal): indicados cuando la presión arterial sistólica es > 110 mmHg, especialmente en edema pulmonar hipertensivo agudo; evitar si presión sistólica < 90 a 100 mmHg, estenosis aórtica severa o uso reciente de inhibidores de fosfodiesterasa-5.
 - Inotrópicos (dobutamina 2 a 20 mcg/kg/min) y vasopresores (norepinefrina si hipotensión): reservados EXCLUSIVAMENTE para pacientes con perfil frío (hipoperfusión orgánica o choque cardiogénico); están contraindicados si hay presión normal y buena perfusión porque aumentan arritmias y mortalidad.
 
 ### Continuación de terapia fundacional y transición al alta

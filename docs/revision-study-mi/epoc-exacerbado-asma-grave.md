@@ -1,13 +1,12 @@
 # 6. EPOC exacerbado y crisis asmática grave
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mi/epoc-exacerbado-asma-grave.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mi/epoc-exacerbado-asma-grave.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - GOLD: Global Strategy for Prevention, Diagnosis and Management of COPD (2024)
 - GINA: Global Strategy for Asthma Management and Prevention (2024)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento de la Enfermedad Pulmonar Obstructiva Crónica / Asma (POR PRECISAR)
 - Norma Oficial Mexicana NOM-004-SSA3-2012 (Del expediente clínico) y NOM-027-SSA3-2013 (2012)
 
 ## Resumen

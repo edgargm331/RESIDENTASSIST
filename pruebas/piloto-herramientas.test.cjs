@@ -343,32 +343,18 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
   assert.match(guia, /Ver vista previa del resumen/);
   assert.match(guia, /consolidar_piloto\.mjs/);
 
-  // Solo los temas con aprobación explícita del médico (fila 107) pueden estar "aprobado";
+  // Solo los módulos con fila explícita del médico pueden estar "aprobado";
   // cualquier otro aprobado sin fila en docs/DECISIONES-MEDICO.md hace fallar la prueba.
-  const APROBADOS_CON_FILA = {
-    "tyo/fractura-cadera.json": "2026-12-08",
-    "tyo/fractura-radio-distal.json": "2026-12-08",
-    "tyo/fracturas-expuestas.json": "2026-12-08",
-    "tyo/sindrome-compartimental.json": "2026-12-08",
-    "tyo/politrauma-control-danos.json": "2026-12-08",
-    "tyo/luxacion-glenohumeral.json": "2026-12-08",
-    "tyo/fracturas-pelvis.json": "2026-12-08",
-    "tyo/fractura-diafisaria-femur.json": "2026-12-08",
-    "tyo/fractura-meseta-tibial.json": "2026-12-08",
-    "tyo/fractura-tobillo.json": "2026-12-08",
-    "tyo/lesion-lca.json": "2026-12-08",
-    "tyo/lumbalgia-hernia-discal.json": "2026-12-08",
-    "tyo/trauma-raquimedular-cervical.json": "2026-12-08",
-    "tyo/osteoartrosis-rodilla.json": "2026-12-08",
-    "tyo/artritis-septica-osteomielitis.json": "2026-12-08",
-    "tyo/displasia-cadera.json": "2026-12-08",
-    "tyo/tumor-oseo.json": "2026-12-08",
-    "tyo/fractura-supracondilea.json": "2026-12-08",
-    "tyo/epifisiolisis-femoral.json": "2026-12-08",
-    "tyo/pie-equino-varo.json": "2026-12-08"
+  const fechasPorModulo = {
+    tyo: "2026-12-08",
+    mi: "2026-12-09",
+    cx: "2026-12-09",
+    gyo: "2026-12-09",
+    pedi: "2026-12-09"
   };
   const decisiones = fs.readFileSync(path.join(ROOT, "docs", "DECISIONES-MEDICO.md"), "utf8");
   assert.match(decisiones, /^\| 107 \|/m, "falta la fila 107 que respalda las aprobaciones");
+  assert.match(decisiones, /^\| 111 \|/m, "falta la fila 111 que respalda las aprobaciones de troncales");
   const aprobadosReales = {};
   for (const modName of fs.readdirSync(path.join(ROOT, "apps", "study", "contenido"))) {
     const dir = path.join(ROOT, "apps", "study", "contenido", modName);
@@ -378,13 +364,15 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
       const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
       if (j.estado === "aprobado") {
         aprobadosReales[`${modName}/${f}`] = j.aprobado;
+        assert.strictEqual(j.aprobado, fechasPorModulo[modName], `${modName}/${f} aprobado sin respaldo en bitácora`);
         assert.doesNotMatch(JSON.stringify(j), /POR PRECISAR/, `${modName}/${f} aprobado no debe conservar POR PRECISAR`);
       } else {
+        assert.strictEqual(modName in fechasPorModulo, false, `${modName}/${f} debía estar aprobado`);
         assert.strictEqual(j.aprobado, null, `${modName}/${f} sin aprobar debe tener aprobado: null`);
       }
     }
   }
-  assert.deepStrictEqual(aprobadosReales, APROBADOS_CON_FILA);
+  assert.strictEqual(Object.keys(aprobadosReales).length, 68);
   for (const bankApp of ["enarm", "usmle", "mir"]) {
     const dataDir = path.join(ROOT, "apps", bankApp, "data");
     const ix = JSON.parse(fs.readFileSync(path.join(dataDir, "manifest-index.json"), "utf8"));

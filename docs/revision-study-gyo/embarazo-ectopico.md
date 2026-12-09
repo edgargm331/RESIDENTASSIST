@@ -1,13 +1,12 @@
 # 3. Embarazo ectópico
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/embarazo-ectopico.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/embarazo-ectopico.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - ACOG Practice Bulletin No. 193: Tubal Ectopic Pregnancy (2018)
 - NICE Guideline NG126: Ectopic pregnancy and miscarriage: diagnosis and initial management (2019)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de embarazo ectópico (México) (POR PRECISAR)
 
 ## Resumen
 
@@ -30,7 +29,7 @@ El embarazo ectópico es la implantación del blastocisto fuera de la cavidad en
 - Candidata ideal: paciente hemodinámicamente estable, sin datos de rotura ni dolor severo, sin líquido libre abundante, con acceso confiable a seguimiento seriado y sin contraindicaciones médicas.
 - Contraindicaciones absolutas de metotrexato: inestabilidad hemodinámica, rotura tubárica, embarazo intrauterino viable (incluyendo heterotópico), lactancia materna, inmunodeficiencia, anemia/leucopenia/trombocitopenia significativa, hepatopatía activa, enfermedad renal activa (depuración renal reducida) o úlcera péptica activa.
 - Contraindicaciones relativas (mayor tasa de falla): beta-hCG >5,000 mUI/mL, actividad cardiaca embrionaria visible en ultrasonido o masa anexial >3.5 a 4 cm.
-- Esquema de dosis única (ACOG 2018): metotrexato 50 mg/m2 de superficie corporal por vía intramuscular en dosis única (máximo habitual según superficie corporal sin rebasar topes institucionales de 100 mg por dosis; contraindicado en insuficiencia renal significativa por eliminación renal predominante; en adolescentes se calcula igualmente por superficie corporal con supervisión especializada; POR PRECISAR protocolo de dos dosis si la institución lo prefiere).
+- Esquema de dosis única (ACOG 2018): metotrexato 50 mg/m2 de superficie corporal por vía intramuscular en dosis única (máximo habitual según superficie corporal sin rebasar topes institucionales de 100 mg por dosis; contraindicado en insuficiencia renal significativa por eliminación renal predominante; en adolescentes se calcula igualmente por superficie corporal con supervisión especializada; si la institución adopta el esquema de dos dosis o multidosis de ACOG 2018, seguir estrictamente su calendario de seguimiento de beta-hCG).
 - Control obligatorio: medir beta-hCG en el día 4 y día 7 posteriores a la aplicación. Entre el día 4 y el día 7 la beta-hCG debe descender al menos 15 % (es normal que suba ligeramente del día 1 al día 4). Si el descenso es menor de 15 %, se administra una segunda dosis de 50 mg/m2 IM o se pasa a cirugía. Posteriormente se vigila semanalmente hasta negativizar (<5 mUI/mL).
 - Instrucciones clave tras metotrexato: evitar ácido fólico/multivitamínicos prenatales, AINEs, alcohol, exposición solar excesiva y relaciones sexuales hasta negativización; usar anticoncepción confiable por al menos 3 meses.
 

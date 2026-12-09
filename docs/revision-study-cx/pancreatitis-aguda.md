@@ -1,6 +1,6 @@
 # 4. Pancreatitis aguda
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/pancreatitis-aguda.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/pancreatitis-aguda.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -8,7 +8,6 @@
 - Clasificación Revisada de Atlanta para Pancreatitis Aguda (2012)
 - IAP/APA Evidence-Based Guidelines for the Management of Acute Pancreatitis (2013)
 - WSES Guidelines for the Management of Severe Acute Pancreatitis (2019)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de pancreatitis aguda (México) (POR PRECISAR)
 
 ## Resumen
 
@@ -34,7 +33,7 @@ La pancreatitis aguda es una urgencia médico-quirúrgica cuya mortalidad depend
 
 ### Antibióticos, CPRE y colecistectomía
 - Antibióticos: NO están indicados de forma profiláctica en pancreatitis leve ni en necrosis pancreática estéril.
-- Solo se prescriben antibióticos cuando hay infección extrapancreática documentada (colangitis, neumonía, bacteriemia) o sospecha/confirmación de necrosis infectada (gas retroperitoneal en tomografía o deterioro séptico después de los 7 a 10 días), usando fármacos con buena penetración pancreática como meropenem 1 g IV cada 8 horas (máximo 6 g/día en adulto; ajustar dosis e intervalo si depuración de creatinina <50 mL/min; pediátrico 20 mg/kg cada 8 horas, máximo 1 g por dosis o POR PRECISAR en neonatos).
+- Solo se prescriben antibióticos cuando hay infección extrapancreática documentada (colangitis, neumonía, bacteriemia) o sospecha/confirmación de necrosis infectada (gas retroperitoneal en tomografía o deterioro séptico después de los 7 a 10 días), usando fármacos con buena penetración pancreática como meropenem 1 g IV cada 8 horas (máximo 6 g/día en adulto; ajustar dosis e intervalo si depuración de creatinina <50 mL/min; en pediatría 20 mg/kg cada 8 horas sin pasar 1 g por dosis y ajustando intervalo en neonatos por edad gestacional y posnatal).
 - CPRE urgente (<24 horas): indicada únicamente si coexiste colangitis aguda (fiebre, ictericia, dolor y/o disfunción orgánica) u obstrucción biliar persistente documentada; no mejora el pronóstico en pancreatitis biliar leve sin colangitis.
 - En pancreatitis biliar leve debe realizarse colecistectomía laparoscópica durante la misma hospitalización una vez resuelto el cuadro agudo, para evitar recurrencias graves en las semanas siguientes.
 - En necrosis infectada confirmada se sigue el abordaje escalonado («step-up»): antibióticos, drenaje percutáneo o endoscópico guiado por ultrasonido y, solo si falla, necrosectomía mínimamente invasiva idealmente diferida después de 4 semanas cuando la colección esté encapsulada (necrosis amurallada).

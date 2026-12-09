@@ -1,13 +1,12 @@
 # 6. Cetoacidosis diabética pediátrica y prevención de edema cerebral
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/cetoacidosis-diabetica-pediatrica.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/cetoacidosis-diabetica-pediatrica.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - International Society for Pediatric and Adolescent Diabetes (ISPAD): Clinical Practice Consensus Guidelines — Diabetic Ketoacidosis and Hyperglycemic Hyperosmolar State (2022)
 - American Heart Association (AHA): Pediatric Advanced Life Support (PALS) — emergencias metabólicas (2020)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento de cetoacidosis diabética en niñas, niños y adolescentes (POR PRECISAR)
 
 ## Resumen
 
@@ -25,9 +24,9 @@ La cetoacidosis diabética es la urgencia endocrina más peligrosa en pediatría
 
 ### Insulina en infusión continua y manejo del potasio
 - Esperar al menos 1 hora después de iniciar la hidratación intravenosa antes de arrancar la insulina; iniciar insulina en el minuto cero junto con el primer bolo aumenta el riesgo de edema cerebral y caída brusca de potasio.
-- PROHIBIDO administrar bolo inicial de insulina intravenosa en pediatría. Iniciar infusión continua de insulina rápida o regular a 0.05 a 0.1 unidades por kilogramo por hora (0.05 UI/kg/h puede usarse en menores de 5 años o formas leves; tope habitual en adolescentes obesos acorde a adulto hasta 10 a 15 UI/h, límite específico POR PRECISAR).
+- PROHIBIDO administrar bolo inicial de insulina intravenosa en pediatría. Iniciar infusión continua de insulina rápida o regular a 0.05 a 0.1 unidades por kilogramo por hora (0.05 UI/kg/h puede usarse en menores de 5 años o formas leves; ajustando en adolescentes mayores hacia dosis de adulto sin exceder el tope del protocolo institucional de terapia intensiva).
 - Cuando la glucemia descienda a 250 a 300 miligramos por decilitro (o baje más rápido de 90 mg/dL por hora), agregar dextrosa al 5 o 10 por ciento a las soluciones intravenosas SIN suspender la insulina hasta que se cierre la brecha aniónica y resuelva la cetosis/acidosis (pH >7.30 y bicarbonato >=15 a 18).
-- Potasio (el paciente siempre tiene déficit corporal total aunque el sérico parezca normal o alto): si el potasio inicial es menor de 3.3 miliequivalentes por litro, reponer potasio ANTES de iniciar insulina; si está entre 3.3 y 5.5 y hay diuresis confirmada, agregar 40 miliequivalentes por litro de potasio a las soluciones al iniciar la insulina; si es mayor de 5.5 o hay anuria, esperar descenso y diuresis.
+- Potasio (el paciente siempre tiene déficit corporal total aunque el sérico parezca normal o alto): si el potasio inicial es menor de 3.5 mEq/L (corte conservador aprobado; ISPAD 2022 marca 3.3 mEq/L), reponer potasio ANTES de iniciar insulina; si está entre 3.5 y 5.5 y hay diuresis confirmada, agregar 40 miliequivalentes por litro de potasio a las soluciones al iniciar la insulina; si es mayor de 5.5 o hay anuria, esperar descenso y diuresis.
 
 ### Bicarbonato proscrito y tratamiento de edema cerebral
 - No administrar bicarbonato de sodio de rutina en cetoacidosis diabética pediátrica: empeora la acidosis intracelular cerebral paradójica, agrava la hipokalemia y aumenta significativamente el riesgo de edema cerebral (solo considerar en pH menor de 6.9 con disfunción miocárdica o hiperkalemia amenazante bajo indicación de especialista).
@@ -92,7 +91,7 @@ Adolescente de 13 años y 45 kilogramos ingresa con cetoacidosis diabética grav
 
 **¿Qué medida debe ejecutarse respecto al potasio y la insulina?**
 
-- ✅ **A)** Iniciar reposición intravenosa de potasio antes de arrancar la infusión de insulina (y diferir la insulina hasta que el potasio supere 3.3 mEq/L).
+- ✅ **A)** Iniciar reposición intravenosa de potasio antes de arrancar la infusión de insulina (y diferir la insulina hasta alcanzar potasio >= 3.5 mEq/L; ISPAD 2022 marca 3.3 mEq/L).
   - _La insulina introduce potasio al espacio intracelular; iniciar insulina con potasio de 2.8 mEq/L puede desencadenar hipokalemia crítica y paro por arritmia._
 - **B)** Iniciar inmediatamente insulina a 0.1 UI/kg/h en bolo y reponer potasio 6 horas después.
   - _Es extremadamente peligroso e induce arritmia ventricular por hipokalemia profunda._

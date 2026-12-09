@@ -1,13 +1,12 @@
 # 2. Bronquiolitis aguda en el lactante
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/pedi/bronquiolitis-aguda.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/pedi/bronquiolitis-aguda.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - American Academy of Pediatrics (AAP): Clinical Practice Guideline — The Diagnosis, Management, and Prevention of Bronchiolitis (2014)
-- Guía de Práctica Clínica Mexicana (IMSS/Secretaría de Salud): Diagnóstico y tratamiento de bronquiolitis aguda en niñas y niños en el primer nivel y segundo nivel de atención (POR PRECISAR)
-- National Institute for Health and Care Excellence (NICE): Bronchiolitis in children — diagnosis and management (POR PRECISAR)
+- National Institute for Health and Care Excellence (NICE NG9): Bronchiolitis in children (act. 2021) (2015)
 
 ## Resumen
 
@@ -21,7 +20,7 @@ La bronquiolitis aguda es la infección viral de vías respiratorias inferiores 
 
 ### Tratamiento de soporte basado en evidencia
 - Aspiración nasal suave de secreciones con solución salina fisiológica antes de alimentar y ante obstrucción nasal evidente; evitar aspiración profunda traumática repetida de faringe o laringe.
-- Oxigenoterapia suplementaria cuando la saturación periférica de oxígeno cae de manera sostenida por debajo del umbral de guía (menor de 90 por ciento según AAP 2014; algunas guías locales usan menor de 92 por ciento, umbral institucional exacto POR PRECISAR). Iniciar con puntas nasales de bajo flujo (1 a 2 litros por minuto) y escalar a cánula nasal de alto flujo humidificada (1 a 2 litros por kilogramo por minuto, máximo habitual 25 a 40 litros por minuto según tamaño de cánula; ajuste exacto POR PRECISAR) si persiste trabajo respiratorio grave.
+- Oxigenoterapia suplementaria cuando la saturación periférica de oxígeno cae de manera sostenida por debajo del umbral de guía (menor de 90 por ciento según AAP 2014; algunas guías locales usan menor de 92 por ciento, confirmar si el protocolo hospitalario local usa 90 o 92 por ciento). Iniciar con puntas nasales de bajo flujo (1 a 2 litros por minuto) y escalar a cánula nasal de alto flujo humidificada (1 a 2 litros por kilogramo por minuto, ajustando el flujo máximo al tamaño de la cánula y peso según la guía de terapia respiratoria pediátrica) si persiste trabajo respiratorio grave.
 - Hidratación y alimentación: mantener tomas fraccionadas si la frecuencia respiratoria es menor de 60 respiraciones por minuto y no hay dificultad grave; si supera 60 a 70 respiraciones por minuto o hay riesgo de aspiración, preferir alimentación por sonda nasogástrica o líquidos intravenosos isotónicos de mantenimiento (regla de Holliday-Segar, máximo basal 2,400 mililitros al día; ajustar restricción leve si hay secreción inadecuada de hormona antidiurética).
 - En caso de fiebre o malestar que dificulte el descanso o la toma: paracetamol oral a dosis de 10 a 15 miligramos por kilogramo por dosis cada 6 horas (máximo 60 a 75 miligramos por kilogramo al día, sin pasar de 4,000 miligramos al día en pacientes de peso adulto; ajustar intervalo en disfunción hepática).
 
@@ -34,7 +33,7 @@ La bronquiolitis aguda es la infección viral de vías respiratorias inferiores 
 ### Criterios de hospitalización y prevención
 - Hospitalizar ante hipoxemia sostenida (saturación menor de 90 a 92 por ciento), pausas respiratorias o apneas, incapacidad para alimentarse o deshidratación moderada a grave, trabajo respiratorio intenso (aleteo nasal, quejido, tiraje universal) o edad menor de 1 a 3 meses con factor de riesgo.
 - Egreso seguro desde urgencias o piso cuando el paciente mantiene saturación estable al aire ambiente, ingiere líquidos por vía oral sin fatiga extrema, no requiere aspiraciones frecuentes y los cuidadores comprenden los signos de alarma.
-- Prevención: lavado de manos estricto, evitar exposición a humo de tabaco y, en grupos de alto riesgo específicos, inmunoprofilaxis pasiva según disponibilidad del programa nacional (palivizumab o nirsevimab según esquema vigente; elegibilidad institucional exacta POR PRECISAR).
+- Prevención: lavado de manos estricto, evitar exposición a humo de tabaco y, en grupos de alto riesgo específicos, inmunoprofilaxis pasiva según disponibilidad del programa nacional (palivizumab o nirsevimab según disponibilidad del sector salud y criterios vigentes de prematuridad o cardiopatía).
 
 ### Perlas
 - En un lactante de 1 a 2 meses con infección por virus sincitial respiratorio, la apnea central puede ser la primera manifestación grave antes de que aparezcan sibilancias floridas.

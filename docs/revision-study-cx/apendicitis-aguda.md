@@ -1,12 +1,11 @@
 # 1. Apendicitis aguda
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/apendicitis-aguda.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/apendicitis-aguda.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - WSES Jerusalem Guidelines: Diagnosis and treatment of acute appendicitis (actualización) (2020)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de apendicitis aguda (México) (POR PRECISAR)
 - SIS / WSES Recomendaciones de duración antibiótica tras control del foco intraabdominal (ensayo STOP-IT) (2015)
 
 ## Resumen
@@ -36,7 +35,7 @@ La apendicitis aguda es la urgencia quirúrgica abdominal más frecuente en guar
 - Profilaxis preoperatoria (30 a 60 minutos antes de la incisión) en apendicitis no complicada: cefazolina 2 g IV dosis única (3 g si peso igual o mayor de 120 kg; pediátrico 30 mg/kg IV sin exceder 2 g; ajustar intervalo en insuficiencia renal si se requieren dosis subsecuentes) más metronidazol 500 mg IV (pediátrico 10 a 15 mg/kg IV, máximo 500 mg por dosis; máximo diario adulto 4 g/día).
 - Alternativa institucional en México para cobertura gramnegativa y anaerobia: ceftriaxona 2 g IV cada 24 horas (máximo 4 g/día en adulto; pediátrico 50 a 75 mg/kg/día sin superar 2 g/día en profilaxis o 4 g/día en infección grave; sin ajuste renal aislado salvo falla hepatorrenal concomitante) más metronidazol 500 mg IV cada 8 horas (máximo 1.5 a 4 g/día según protocolo; reducir dosis 50 % en insuficiencia hepática grave; pediátrico 30 mg/kg/día dividido cada 8 horas).
 - En apendicitis no complicada (congestiva o supurada sin perforación) no se prolongan antibióticos después de la cirugía.
-- En apendicitis complicada (gangrenosa perforada o absceso) con adecuado control quirúrgico del foco: continuar antibióticos 3 a 5 días (estudio STOP-IT y guías WSES 2020); opciones de amplio espectro incluyen piperacilina-tazobactam 4.5 g IV cada 6 a 8 horas (máximo 18 g/día en adulto; ajustar si depuración de creatinina menor de 40 mL/min; pediátrico 100 mg/kg de piperacilina cada 8 horas, dosis máxima 4.5 g o POR PRECISAR en protocolo local).
+- En apendicitis complicada (gangrenosa perforada o absceso) con adecuado control quirúrgico del foco: continuar antibióticos 3 a 5 días (estudio STOP-IT y guías WSES 2020); opciones de amplio espectro incluyen piperacilina-tazobactam 4.5 g IV cada 6 a 8 horas (máximo 18 g/día en adulto; ajustar si depuración de creatinina menor de 40 mL/min; en pediatría 100 mg/kg de piperacilina cada 8 horas sin exceder la dosis adulta de 4.5 g por toma).
 - Analgesia: la administración prudente de analgesia una vez realizada la exploración inicial no enmascara signos peritoneales. Paracetamol 1 g IV cada 6 a 8 horas (máximo 4 g/día en adulto sano; máximo 2 g/día en hepatopatía o peso menor de 50 kg; pediátrico 10 a 15 mg/kg cada 6 horas, máximo 60 a 75 mg/kg/día sin pasar de 4 g/día; espaciar a cada 8 a 12 horas si tasa de filtración glomerular menor de 30 mL/min).
 
 ### Perlas

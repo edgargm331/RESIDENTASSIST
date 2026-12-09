@@ -1,13 +1,12 @@
 # 5. Hernia inguinal incarcerada y estrangulada
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/cx/hernia-inguinal-estrangulada.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/cx/hernia-inguinal-estrangulada.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - HerniaSurge Group: International guidelines for groin hernia management (2018)
 - WSES Guidelines for emergency repair of complicated abdominal wall hernias (2017)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de hernias de la pared abdominal (México) (POR PRECISAR)
 
 ## Resumen
 

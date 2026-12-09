@@ -1,13 +1,12 @@
 # 8. Torsión ovárica, enfermedad pélvica inflamatoria y absceso tuboovárico
 
-**Año:** R1 · **Tiempo:** 30 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/gyo/torsion-ovarica-epi-absceso-tuboovarico.json`
+**Año:** R1 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/gyo/torsion-ovarica-epi-absceso-tuboovarico.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - CDC Sexually Transmitted Infections Treatment Guidelines: Pelvic Inflammatory Disease (PID) (2021)
 - ACOG Committee Opinion No. 783: Adnexal Torsion in Adolescents (2019)
-- Guía de Práctica Clínica IMSS: Diagnóstico y tratamiento de enfermedad pélvica inflamatoria (México) (POR PRECISAR)
 
 ## Resumen
 

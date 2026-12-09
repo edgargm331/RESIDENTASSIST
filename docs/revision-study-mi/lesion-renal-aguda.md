@@ -1,13 +1,12 @@
 # 4. Lesión renal aguda
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mi/lesion-renal-aguda.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mi/lesion-renal-aguda.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - KDIGO Clinical Practice Guideline for Acute Kidney Injury (2012)
 - NICE Guideline NG148: Acute kidney injury: prevention, detection and management (2019)
-- Guía de Práctica Clínica IMSS: Prevención, Diagnóstico y Tratamiento de la Lesión Renal Aguda (POR PRECISAR)
 - Norma Oficial Mexicana NOM-004-SSA3-2012 (Del expediente clínico) (2012)
 
 ## Resumen
@@ -29,11 +28,11 @@ La lesión renal aguda se define por el deterioro brusco de la función renal ma
 - Suspender de inmediato fármacos nefrotóxicos o que empeoran la hemodinámica glomerular durante enfermedad aguda: antiinflamatorios no esteroideos, aminoglucósidos, anfotericina B, inhibidores de la enzima convertidora de angiotensina, antagonistas de receptores de angiotensina II, inhibidores de SGLT2 y metformina (por riesgo de acidosis láctica).
 - Restaurar el volumen intravascular únicamente si hay datos de hipovolemia (usando cristaloides isotónicos balanceados o salina al 0.9 %); evitar cargas rutinarias en pacientes euvolémicos o congestivos porque la sobrecarga hídrica empeora la mortalidad.
 - Las fórmulas de tasa de filtración glomerular (CKD-EPI, Cockcroft-Gault) asumen creatinina en estado estable y sobreestiman la función real cuando la creatinina está subiendo; ajustar dosis de medicamentos con margen estrecho (vancomicina, enoxaparina, meropenem, digoxina) considerando oliguria y tendencia clínica.
-- La furosemida NO previene ni revierte la lesión renal aguda; su única indicación terapéutica es el manejo de sobrecarga hídrica en pacientes que responden a diurético. En pacientes euvolémicos con estadios 1 a 2 puede usarse la prueba de estrés con furosemida (1.0 mg/kg IV en quienes no usaban diurético previo o 1.5 mg/kg IV en usuarios crónicos; máximo diario IV habitual 400 a 600 mg/día o según protocolo institucional POR PRECISAR) para predecir progresión a estadio 3 si la diuresis a 2 horas es menor de 200 mL.
+- La furosemida NO previene ni revierte la lesión renal aguda; su única indicación terapéutica es el manejo de sobrecarga hídrica en pacientes que responden a diurético. En pacientes euvolémicos con estadios 1 a 2 puede usarse la prueba de estrés con furosemida (1.0 mg/kg IV en quienes no usaban diurético previo o 1.5 mg/kg IV en usuarios crónicos; evitando repetir cargas si la prueba muestra resistencia diurética y ajustando el tope al protocolo institucional) para predecir progresión a estadio 3 si la diuresis a 2 horas es menor de 200 mL.
 
 ### Hiperkalemia grave e indicaciones absolutas de diálisis urgente
 - Ante sospecha o hallazgo de hiperkalemia (mayor de 5.5 mmol/L o en ascenso rápido en oliguria), tomar electrocardiograma de 12 derivaciones de inmediato: ondas T picudas simétricas, prolongación del PR, aplanamiento de onda P, ensanchamiento del QRS o patrón sinusoidal anteceden a la fibrilación ventricular.
-- Estabilización de membrana miocárdica si hay cambios electrocardiográficos o potasio igual o mayor a 6.5 mmol/L: gluconato de calcio al 10 %, 10 mL (1 g) IV lento en 2 a 5 minutos bajo monitoreo cardíaco (inicio en 1 a 3 min, duración 30 a 60 min; puede repetirse si persisten cambios electrocardiográficos, máximo según protocolo institucional POR PRECISAR; en pediatría 0.5 a 1 mL/kg, máximo 10 a 20 mL por dosis).
+- Estabilización de membrana miocárdica SOLO si hay cambios electrocardiográficos (UK Kidney Association 2023/2026; con potasio >= 6.5 mmol/L sin cambios en el ECG no se indica calcio y se aplican las demás medidas): gluconato de calcio al 10 %, 30 mL IV lento en 10 minutos bajo monitoreo cardíaco (inicio en 1 a 3 min, duración 30 a 60 min; puede repetirse si persisten cambios eléctricos y, en pacientes con digoxina, se infunde más lento bajo monitoreo continuo según protocolo institucional; en pediatría 0.5 mL/kg, máximo 20 mL por dosis).
 - Redistribución intracelular de potasio: insulina regular 10 UI IV más glucosa 25 g IV (por ejemplo 50 mL de dextrosa al 50 %; omitir dextrosa adicional si glucemia mayor de 250 mg/dL y vigilar glucosa capilar hasta por 4 a 6 horas por riesgo de hipoglucemia tardía; en niños 0.1 UI/kg con 0.5 g/kg de glucosa; en falla renal severa considerar reducir insulina a 5 UI por menor aclaramiento), más salbutamol nebulizado 10 a 20 mg (niños 2.5 a 5 mg).
 - Indicaciones urgentes de terapia de reemplazo renal (mnemotecnia AEIOU): Acidosis metabólica severa refractaria (pH menor de 7.1), Electrolitos (hiperkalemia refractaria mayor de 6.5 mmol/L o con cambios eléctricos persistentes), Intoxicaciones dializables (metanol, etilenglicol, salicilatos, litio), Sobrecarga hídrica (edema agudo pulmonar refractario a diuréticos) y Uremia sintomática (encefalopatía, pericarditis urémica o diátesis hemorrágica).
 
@@ -56,7 +55,7 @@ La lesión renal aguda se define por el deterioro brusco de la función renal ma
 - **t6.** ¿Por qué se suspende metformina durante un episodio de lesión renal aguda? → Porque se acumula al disminuir su excreción renal y aumenta el riesgo de acidosis láctica asociada a metformina.
 - **t7.** ¿Sirve la furosemida para curar o prevenir la lesión renal aguda? → No. Solo se indica para tratar sobrecarga hídrica en pacientes con respuesta diurética o como prueba pronóstica en paciente euvolémico.
 - **t8.** Primer paso ante hiperkalemia mayor de 6.0 mmol/L o sospecha clínica → Tomar inmediatamente un electrocardiograma de 12 derivaciones para buscar toxicidad miocárdica.
-- **t9.** Dosis de gluconato de calcio al 10 % en hiperkalemia con cambios electrocardiográficos → 10 mL (1 g) intravenoso en 2 a 5 minutos bajo monitorización continua; estabiliza membrana en 1 a 3 minutos pero no reduce el potasio sérico.
+- **t9.** Dosis de gluconato de calcio al 10 % en hiperkalemia con cambios electrocardiográficos → 30 mL intravenosos en 10 minutos bajo monitorización continua (solo con cambios en el ECG; más lento si usa digoxina según protocolo local); estabiliza membrana en 1 a 3 minutos pero no reduce el potasio sérico.
 - **t10.** Dosis y precaución de insulina regular más dextrosa en hiperkalemia aguda → Insulina regular 10 UI IV (considerar 5 UI en falla renal avanzada) + 25 g de glucosa IV; vigilar glucemia capilar por 4 a 6 horas ante hipoglucemia tardía.
 - **t11.** Mnemotecnia de indicaciones absolutas de diálisis de urgencia → AEIOU: Acidosis refractaria, Electrolitos (hiperkalemia refractaria), Intoxicaciones dializables, Sobrecarga hídrica (Overload) refractaria y Uremia sintomática.
 - **t12.** Triada clínica clásica de nefritis intersticial aguda inducida por fármacos → Fiebre, exantema maculopapular y eosinofilia/eosinofiluria días después de iniciar antibióticos, AINEs o inhibidores de bomba de protones.
@@ -84,7 +83,7 @@ Mujer de 69 años con enfermedad renal aguda oligúrica ingresa por debilidad ge
 
 **¿Cuál es la primera intervención farmacológica intravenosa que debe aplicarse?**
 
-- ✅ **A)** Gluconato de calcio al 10 %, 10 mL (1 g) intravenoso en 2 a 5 minutos bajo monitoreo cardíaco.
+- ✅ **A)** Gluconato de calcio al 10 %, 30 mL intravenosos en 10 minutos bajo monitoreo cardíaco.
   - _Los cambios graves en el QRS indican toxicidad miocárdica inminente; el calcio estabiliza el potencial umbral de inmediato mientras se preparan las medidas que bajan el potasio._
 - **B)** Furosemida 40 mg IV en bolo y esperar respuesta urinaria en 2 horas.
   - _La furosemida tarda en actuar y no protege el miocardio frente a un QRS ensanchado._
@@ -202,14 +201,14 @@ Hombre de 72 años hospitalizado hace 48 horas por neumonía comunitaria (tratad
 
 ### Nodo `e1`
 Quince minutos después el paciente refiere opresión torácica y debilidad. El trazo electrocardiográfico muestra ondas T muy picudas y ensanchamiento inicial del QRS. Además se palpa vejiga distendida en hipogastrio.
-- ❌ Corregir: aplicar de inmediato gluconato de calcio al 10 % (10 mL IV en 2 a 5 min), iniciar insulina-dextrosa más salbutamol nebulizado y colocar sonda vesical. → `n2`
+- ❌ Corregir: aplicar de inmediato gluconato de calcio al 10 % (30 mL IV en 10 min), iniciar insulina-dextrosa más salbutamol nebulizado y colocar sonda vesical. → `n2`
   - _Estabilizar el miocardio, redistribuir potasio y liberar la vejiga corrige el manejo urgente, aunque no suma acierto por el retraso inicial._
 - ❌ Repetir otros 80 mg de furosemida IV y esperar nueva química sanguínea en 4 horas. → `fin_mal`
   - _Sin calcio ni redistribución ni descompresión urinaria, el QRS ensanchado progresa a fibrilación ventricular._
 
 ### Nodo `n2`
 El electrocardiograma muestra ondas T picudas y PR prolongado (sin ensanchamiento severo del QRS todavía) y la exploración confirma globo vesical voluminoso; el ultrasonido reporta hidronefrosis bilateral leve.
-- ✅ Administrar gluconato de calcio al 10 % 10 mL IV en 2 a 5 min, insulina regular 10 UI IV con 25 g de glucosa IV y salbutamol nebulizado, más colocación suave de sonda vesical. → `n3`
+- ✅ Administrar gluconato de calcio al 10 % 30 mL IV en 10 min, insulina regular 10 UI IV con 25 g de glucosa IV y salbutamol nebulizado, más colocación suave de sonda vesical. → `n3`
   - _Correcto: protege el corazón de inmediato, desplaza potasio al espacio intracelular y resuelve la obstrucción posrenal._
 - ❌ Colocar sonda vesical solamente y no dar tratamiento para el potasio esperando que baje solo en 6 horas. → `fin_mal`
   - _Con potasio de 6.6 mmol/L y cambios en el electrocardiograma, esperar horas sin estabilizar membrana es peligroso._
@@ -232,7 +231,7 @@ Al día siguiente la creatinina descendió a 1.5 mg/dL, el potasio está en 4.4 
 Resolución completa de la lesión renal aguda posobstructiva y sin eventos arrítmicos ni hipoglucemia. Enseñanza: en lesión renal aguda solicita electrocardiograma ante hiperkalemia, estabiliza membrana con calcio cuando hay cambios eléctricos, descarta obstrucción con exploración y ultrasonido, y vigila hipoglucemia tardía y poliuria posobstructiva.
 
 ### Nodo `fin_mal` (final)
-Complicación grave evitable (arritmia por hiperkalemia, hipoglucemia o recurrencia renal). Enseñanza: nunca omitas electrocardiograma ni tratamiento cardioprotector con potasio >= 6.5 mmol/L, ni olvides descartar globo vesical y nefrotóxicos.
+Complicación grave evitable (arritmia por hiperkalemia, hipoglucemia o recurrencia renal). Enseñanza: nunca omitas el electrocardiograma ante potasio >= 6.5 mmol/L ni el tratamiento cardioprotector con calcio ante cambios eléctricos, y descarta siempre globo vesical y nefrotóxicos.
 
 [← Volver al índice](LEEME.md)
 

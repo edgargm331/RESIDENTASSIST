@@ -1,13 +1,12 @@
 # 3. Sepsis y choque séptico
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** borrador · **Archivo:** `apps/study/contenido/mi/sepsis-choque-septico.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-09 · **Archivo:** `apps/study/contenido/mi/sepsis-choque-septico.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock (2021)
 - Sepsis-3: The Third International Consensus Definitions for Sepsis and Septic Shock (JAMA) (2016)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento de Sepsis Grave y Choque Séptico en el Adulto (POR PRECISAR)
 - Norma Oficial Mexicana NOM-004-SSA3-2012 (Del expediente clínico) y NOM-027-SSA3-2013 (Urgencias) (2012)
 
 ## Resumen
@@ -28,13 +27,13 @@ La sepsis es una disfunción orgánica que amenaza la vida causada por una respu
 
 ### Antimicrobianos empíricos, dosis inicial y ajustes
 - Elegir el esquema según foco probable, adquisición (comunitaria frente a nosocomial), colonización previa y factores del huésped; desescalar a las 48 a 72 horas según cultivos y evolución.
-- En choque séptico sin foco claro o riesgo de bacilos no fermentadores: antipseudomónico (por ejemplo piperacilina-tazobactam 4.5 g IV cada 6 horas, máximo 18 g/día; o meropenem 1 g IV cada 8 horas, máximo 6 g/día en infección del sistema nervioso central) más vancomicina si existe riesgo de Staphylococcus aureus resistente a meticilina (carga de 25 a 30 mg/kg IV en adulto sin exceder 3 g por dosis, seguida de 15 a 20 mg/kg cada 8 a 12 horas, POR PRECISAR monitoreo de niveles valle o área bajo la curva).
+- En choque séptico sin foco claro o riesgo de bacilos no fermentadores: antipseudomónico (por ejemplo piperacilina-tazobactam 4.5 g IV cada 6 horas, máximo 18 g/día; o meropenem 1 g IV cada 8 horas, máximo 6 g/día en infección del sistema nervioso central) más vancomicina si existe riesgo de Staphylococcus aureus resistente a meticilina (carga de 25 a 30 mg/kg IV en adulto sin exceder 3 g por dosis, seguida de 15 a 20 mg/kg cada 8 a 12 horas con monitoreo estrecho de niveles valle o área bajo la curva y función renal).
 - Regla crítica de ajuste renal en sepsis: la PRIMERA dosis (dosis de carga) de betalactámicos y vancomicina NO se reduce aunque el paciente tenga lesión renal aguda, porque el volumen de distribución está aumentado por la reanimación; el ajuste por depuración de creatinina se aplica a partir de la segunda dosis.
 - En población pediátrica (guía Surviving Sepsis pediátrica 2020): administrar bolos de 10 a 20 mL/kg (hasta 40 a 60 mL/kg en la primera hora si hay acceso a cuidados intensivos, o menor volumen con vigilancia estrecha si no hay soporte ventilatorio), e iniciar antibiótico en la primera hora ajustado estrictamente por peso.
 
 ### Vasopresores, esteroides y metas hemodinámicas
 - Iniciar vasopresor si la presión arterial media permanece menor de 65 mmHg durante o después de la reanimación con líquidos, sin retrasar su inicio por esperar un catéter venoso central: puede administrarse de forma segura por una vía venosa periférica proximal de buen calibre de manera temporal.
-- Norepinefrina es el vasopresor de primera elección (titulación habitual 0.05 a 0.5 mcg/kg/min para meta de presión arterial media de 65 mmHg; dosis máxima según protocolo de terapia intensiva POR PRECISAR).
+- Norepinefrina es el vasopresor de primera elección (titulación habitual desde 0.05 mcg/kg/min para meta de presión arterial media >= 65 mmHg; en choque refractario añadir vasopresina 0.03 UI/min y escalar según criterio y protocolo de terapia intensiva).
 - Si la presión arterial media no alcanza 65 mmHg pese a dosis moderadas o crecientes de norepinefrina (habitualmente 0.25 a 0.5 mcg/kg/min), agregar vasopresina a dosis fija de hasta 0.03 UI/min en lugar de seguir escalando indefinidamente la norepinefrina; epinefrina es alternativa de tercera línea y dobutamina se considera si persiste hipoperfusión con disfunción miocárdica.
 - Hidrocortisona intravenosa (200 mg/día, administrada como 50 mg IV cada 6 horas o infusión continua de 200 mg/24 h; máximo 200 mg/día para choque séptico; sin ajuste renal necesario) se sugiere en choque séptico con requerimiento continuo de norepinefrina igual o mayor a 0.25 mcg/kg/min durante al menos 4 horas.
 
