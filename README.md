@@ -28,7 +28,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── uci/   UCI Assist v1.10  (96 pruebas · ajuste móvil 390 px · HC NOM-004 · ficha rápida · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema», medicina crítica)
     ├── receta/ Recetario v1.29     (131 pruebas, Expediente Fase 1–4: Historia clínica NOM-004 + Consentimiento informado + Resultados cifrados LAB + gráficas SVG de vitales + Resumen clínico PDF, notas SOAP con adenda e inbox universal `#importar-nota` para 15 especialidades + `#modal-nota-import`, bóveda cifrada, alertas RIS + R1/anafilaxia + nitrato+PDE5 + doble anticoagulante, 65 plantillas en 11 especialidades + «Mis plantillas», CIE-10 OMS, recibe recetas de especialidades, agenda, estudios y referencia, 403 genéricos, sin IA)
     ├── study/ Resident Study v1.6 (64 pruebas, audio offline `speechSynthesis`, enlace directo `#mod=&tema=`, motor SM-2, Plan + Ritmo, 15 especialidades con 120/120 temas aprobados)
-    ├── enarm/ ENARM Assist v1.12 (74 pruebas, esquema 1.1 con dificultad en 1,708 reactivos [547 casos, banco base + Volúmenes 1–5] y 1,146 perlas SM-2, filtros por volumen/dificultad/búsqueda, Plan de estudio + Ritmo y brecha; banco en borrador)
+    ├── enarm/ ENARM Assist v1.13 (74 pruebas, esquema 1.1 con dificultad en 1,708 reactivos [547 casos] y 1,146 perlas SM-2: banco base aprobado [280 reactivos + 66 perlas] + Volúmenes 1–5 en borrador, filtros por volumen/dificultad/búsqueda, Plan + Ritmo)
     ├── usmle/ USMLE Assist v1.4 (73 pruebas, Step 1 Pass/Fail + Step 2 CK bloques de 30 min, Plan de estudio + Ritmo y perlas SM-2; banco en borrador)
     └── tyo/   TyO Assist v75    (103 pruebas · Escriba 1.1 audio · puente v31 · nota a Expediente · «Estudiar este tema»)
 ```

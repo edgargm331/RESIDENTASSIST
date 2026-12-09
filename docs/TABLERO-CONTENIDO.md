@@ -28,12 +28,12 @@
 
 | App | Archivo | Estado | Casos | Reactivos | Otros (perlas, etc.) |
 |---|---|---|---|---|---|
-| enarm | `cx-alto-rendimiento.json` | borrador | 16 | 50 | 0 |
-| enarm | `gyo-alto-rendimiento.json` | borrador | 19 | 59 | 0 |
-| enarm | `ingles-medico.json` | borrador | 14 | 32 | 0 |
-| enarm | `mi-alto-rendimiento.json` | borrador | 25 | 78 | 0 |
-| enarm | `pedi-alto-rendimiento.json` | borrador | 20 | 61 | 0 |
-| enarm | `srs-perlas-mx.json` | borrador | 0 | 0 | 72 |
+| enarm | `cx-alto-rendimiento.json` | aprobado | 16 | 50 | 0 |
+| enarm | `gyo-alto-rendimiento.json` | aprobado | 19 | 59 | 0 |
+| enarm | `ingles-medico.json` | aprobado | 14 | 32 | 0 |
+| enarm | `mi-alto-rendimiento.json` | aprobado | 25 | 78 | 0 |
+| enarm | `pedi-alto-rendimiento.json` | aprobado | 20 | 61 | 0 |
+| enarm | `srs-perlas-mx.json` | aprobado | 0 | 0 | 72 |
 | enarm | `srs-perlas-vol1-5.json` | borrador | 0 | 0 | 1086 |
 | enarm | `vol1-enarm.json` | borrador | 91 | 289 | 0 |
 | enarm | `vol2-enarm.json` | borrador | 91 | 283 | 0 |
@@ -57,7 +57,7 @@
 
 ## Meta de la Fase 1
 
-- **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: 1708 reactivos, 0 aprobados.
+- **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: 1708 reactivos, 280 aprobados.
 - **Study:** TyO tiene 20/20 temas aprobados; seguir con las troncales (MI, Cx, GyO, Pedi).
 - **Orden sugerido de revisión:** primero lo que ya está «en revisión», luego troncales con más borradores.
 

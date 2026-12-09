@@ -1,6 +1,6 @@
 # Ginecología y Obstetricia — Alto Rendimiento ENARM
 
-**Módulo:** gyo · **Estado:** Borrador · **Archivo:** `apps/enarm/data/gyo-alto-rendimiento.json` · **Casos:** 19 · **Reactivos:** 59 · **F/M/D:** 18/29/12 · **Inglés:** 0
+**Módulo:** gyo · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/gyo-alto-rendimiento.json` · **Casos:** 19 · **Reactivos:** 59 · **F/M/D:** 18/29/12 · **Inglés:** 0
 
 [← Volver al índice](LEEME.md)
 
@@ -76,7 +76,7 @@
 
 ## 2. enarm_gyo_c002 — Ginecología · Hemorragia de la primera mitad del embarazo
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** GPC IMSS: Diagnóstico y tratamiento del embarazo tubario (año POR PRECISAR) · ACOG Practice Bulletin 193 Tubal Ectopic Pregnancy (2018) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias
+**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Practice Bulletin 193: Tubal Ectopic Pregnancy (2018) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias
 
 > Mujer de 28 años con retraso menstrual de 7 semanas y antecedente de enfermedad pélvica inflamatoria. Refiere dolor en fosa iliaca izquierda y sangrado transvaginal escaso. TA 118/74 mmHg, FC 82 lpm, abdomen blando con dolor leve a la palpación profunda izquierda. hCG-β cuantitativa 1,800 mUI/mL. Ultrasonido transvaginal: útero sin saco gestacional y masa anexial izquierda extraovárica, heterogénea, de 2.5 cm (signo del anillo tubario) sin actividad cardiaca, sin líquido libre.
 
@@ -146,7 +146,7 @@
 
 ## 3. enarm_gyo_c003 — Obstetricia · Hemorragia obstétrica
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** GPC IMSS: Prevención y manejo de la hemorragia posparto en el primer, segundo y tercer nivel de atención (año POR PRECISAR) · OMS 2017 ácido tranexámico en HPP · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** WHO/FIGO/ICM Consolidated guidelines for postpartum haemorrhage (2025) · OMS 2017 ácido tranexámico en HPP · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
 
 > Mujer de 31 años, tercer embarazo, con parto vaginal de un recién nacido de 4,200 g tras trabajo de parto prolongado. A los 15 minutos del alumbramiento (placenta completa) presenta sangrado transvaginal estimado en 1,000 mL. Útero blando, por arriba de la cicatriz umbilical. FC 118 lpm, TA 90/60 mmHg. Sin desgarros visibles.
 
@@ -175,7 +175,7 @@
 - ✅ **C)** Activar código rojo, masaje uterino bimanual, oxitocina IV en infusión y ácido tranexámico 1 g IV en las primeras 3 horas
 - **D)** Taponamiento vaginal con gasas y observación
 
-**Explicación:** El manejo es simultáneo: pedir ayuda (código rojo), dos accesos venosos, cristaloides, masaje uterino y uterotónicos (oxitocina primera línea; luego ergonovina si no hay hipertensión, carbetocina o misoprostol). El ácido tranexámico 1 g IV en 10 minutos dentro de las 3 h reduce la mortalidad por sangrado; segunda dosis de 1 g si persiste a los 30 min o reaparece en 24 h. Dosis y máximo de oxitocina en infusión según la GPC vigente (POR PRECISAR).
+**Explicación:** El manejo es simultáneo: pedir ayuda (código rojo), dos accesos venosos, cristaloides, masaje uterino y uterotónicos (oxitocina primera línea; luego ergonovina si no hay hipertensión, carbetocina o misoprostol). El ácido tranexámico 1 g IV en 10 minutos dentro de las 3 h reduce la mortalidad por sangrado; segunda dosis de 1 g si persiste a los 30 min o reaparece en 24 h. Esquema habitual de oxitocina posparto: 20 a 40 UI en 1,000 mL de cristaloide IV titulando según tono uterino.
 
 **Descarte de distractores:**
 - **A):** La histerectomía es el último escalón tras fallar medidas médicas y conservadoras.
@@ -191,7 +191,7 @@
 - **C)** Episiotomía sistemática
 - **D)** Reposo en cama 24 horas
 
-**Explicación:** El manejo activo del alumbramiento, con oxitocina como uterotónico de elección, es la principal medida preventiva de hemorragia posparto. Tras la oxitocina, la OMS recomienda vigilar el tono y dar masaje si hay atonía (no masaje sostenido rutinario; comparar con la GPC: POR PRECISAR).
+**Explicación:** El manejo activo del alumbramiento, con oxitocina como uterotónico de elección, es la principal medida preventiva de hemorragia posparto. Tras la oxitocina, la OMS recomienda vigilar el tono y dar masaje si hay atonía (sin masaje uterino sostenido rutinario tras oxitocina si el útero está firme, OMS).
 
 **Descarte de distractores:**
 - **B):** El pinzamiento inmediato no previene la hemorragia; se prefiere el pinzamiento tardío por beneficio neonatal.
@@ -200,7 +200,7 @@
 
 ## 4. enarm_gyo_c004 — Obstetricia · Diabetes y embarazo
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** GPC IMSS: Diagnóstico y tratamiento de la diabetes en el embarazo (año POR PRECISAR) · ADA Standards of Care 2025, sección 15 · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** ADA Standards of Care in Diabetes 2025, sección 15 (Diabetes en el embarazo) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
 
 > Mujer de 30 años, segundo embarazo de 26 semanas, IMC pregestacional 31 kg/m², madre con diabetes tipo 2. Glucosa en ayuno del primer trimestre: 88 mg/dL. Curva de tolerancia oral con 75 g: ayuno 95 mg/dL, 1 hora 170 mg/dL, 2 horas 140 mg/dL.
 
@@ -254,7 +254,7 @@
 
 ## 5. enarm_gyo_c005 — Ginecología oncológica · Cáncer cervicouterino
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** GPC: Prevención y detección oportuna del cáncer cervicouterino en el primer nivel de atención (año POR PRECISAR) · **NOM:** NOM-014-SSA2-1994 (modificación 2007) · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom, salud_publica
+**Troncal:** gyo · **Idioma:** es · **GPC:** Modificación a la NOM-014-SSA2-1994 para la prevención, detección, diagnóstico, tratamiento, control y vigilancia epidemiológica del cáncer cérvico uterino (DOF 2007) · **NOM:** NOM-014-SSA2-1994 (modificación 2007) · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom, salud_publica
 
 > Mujer de 34 años, inicio de vida sexual a los 15 años, cuatro parejas sexuales y tabaquismo. Acude por resultado de citología cervical de tamizaje: lesión escamosa intraepitelial de alto grado (LEIAG). Asintomática; cérvix sin lesiones macroscópicas a la especuloscopia.
 
@@ -283,7 +283,7 @@
 - **C)** Solo colposcopia a mujeres sintomáticas
 - **D)** Prueba de VPH desde los 18 años en todas
 
-**Explicación:** La NOM-014 (modificada) establece citología cervical de 25 a 64 años y la detección biomolecular de VPH en mujeres de 35 a 64 años, con intervalos según resultados. (Verificar con el médico si el programa estatal vigente cambió edades o intervalos: POR PRECISAR.)
+**Explicación:** La NOM-014 (modificada) establece citología cervical de 25 a 64 años y la detección biomolecular de VPH en mujeres de 35 a 64 años, con intervalos según resultados. (Aplicar conforme a la NOM-014-SSA2-1994 modificada [DOF 2007] y los lineamientos estatales vigentes.)
 
 **Descarte de distractores:**
 - **A):** El tamizaje no inicia en la menarca; en adolescentes las lesiones regresan con frecuencia.
@@ -308,7 +308,7 @@
 
 ## 6. enarm_gyo_c006 — Obstetricia · Hemorragia posparto temprana (criterios OMS/FIGO/ICM 2025)
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** WHO/FIGO/ICM Consolidated guidelines for postpartum haemorrhage (2025) · OMS 2012/2023 · FIGO 2022 · GPC IMSS hemorragia posparto (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** WHO/FIGO/ICM Consolidated guidelines for postpartum haemorrhage (2025) · OMS 2012/2023 · FIGO 2022 · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
 
 > Mujer de 27 años, segundo embarazo, a los 20 minutos de parto eutócico sin episiotomía ni desgarros visibles. Presenta sangrado transvaginal cuantificado en 360 mL con coágulos y útero subinvolucionado. Se encuentra pálida, diaforética, con FC 118 lpm y TA 88/54 mmHg.
 
@@ -362,7 +362,7 @@
 
 ## 7. enarm_gyo_c007 — Ginecología · Criterios y contraindicaciones de metotrexato en ectópico
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Practice Bulletin 193: Tubal Ectopic Pregnancy (2018) · GPC IMSS embarazo tubario (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias
+**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Practice Bulletin 193: Tubal Ectopic Pregnancy (2018) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias
 
 > Mujer de 26 años con amenorrea de 7.5 semanas y dolor pélvico unilateral derecho. TA 114/72 mmHg, FC 86 lpm. hCG-β cuantitativa de 4,200 mUI/mL. Ultrasonido transvaginal: cavidad uterina vacía y gestación extrauterina en trompa derecha de 4.1 cm con actividad cardiaca embrionaria positiva, sin hemoperitoneo libre.
 
@@ -416,7 +416,7 @@
 
 ## 8. enarm_gyo_c008 — Obstetricia · Estreptococo del grupo B y profilaxis intraparto
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Committee Opinion 797: Prevention of Group B Streptococcal Early-Onset Disease in Newborns (2020) · GPC IMSS sepsis neonatal / RPM (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Committee Opinion 797: Prevention of Group B Streptococcal Early-Onset Disease in Newborns (2020) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
 
 > Gestante de 38.2 semanas en fase activa de trabajo de parto con membranas íntegras. En su control prenatal se documentó cultivo rectovaginal positivo para Streptococcus agalactiae (estreptococo del grupo B) hace 10 días. Niega alergia a penicilina, está afebril y la frecuencia cardiaca fetal es normal.
 
@@ -524,7 +524,7 @@
 
 ## 10. enarm_gyo_c010 — Obstetricia · Ruptura prematura de membranas pretérmino
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Practice Bulletin 217: Prelabor Rupture of Membranes (2020) · GPC IMSS ruptura prematura de membranas (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Practice Bulletin 217: Prelabor Rupture of Membranes (2020) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
 
 > Gestante de 30.4 semanas que acude por salida repentina de líquido claro y abundante por vagina hace 2 horas. Niega contracciones regulares, sangrado o fiebre. Temperatura 36.7 °C, TA 112/68 mmHg, FC materna 82 lpm, FCF 146 lpm con buena variabilidad; útero sin sensibilidad a la palpación ni leucocitosis.
 
@@ -578,7 +578,7 @@
 
 ## 11. enarm_gyo_c011 — Ginecología · Sangrado uterino anormal (PALM-COEIN)
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** FIGO PALM-COEIN Classification (2018) · ACOG Practice Bulletin 136 · GPC IMSS hemorragia uterina anormal (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** FIGO PALM-COEIN Classification (2018) · ACOG Practice Bulletin 136 · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
 
 > Mujer de 48 años con IMC de 33 kg/m² que consulta por ciclos menstruales irregulares y sangrado uterino abundante en los últimos 6 meses. Niega dismenorrea progresiva, síntomas compresivos o uso de hormonales. Exploración física con especuloscopia sin lesiones cervicales; prueba de embarazo negativa, Hb 11.1 g/dL. Ultrasonido transvaginal: útero de tamaño normal con endometrio engrosado heterogéneo de 14 mm.
 
@@ -632,7 +632,7 @@
 
 ## 12. enarm_gyo_c012 — Ginecología · Enfermedad pélvica inflamatoria (EPI)
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** CDC Sexually Transmitted Infections Treatment Guidelines: Pelvic Inflammatory Disease (2021) · GPC IMSS EPI (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** CDC Sexually Transmitted Infections Treatment Guidelines: Pelvic Inflammatory Disease (2021) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
 
 > Mujer de 23 años nuligesta con múltiples parejas sexuales sin uso regular de preservativo. Consulta por dolor hipogástrico progresivo de 4 días de evolución, dispareunia y flujo vaginal mucopurulento. Temperatura 37.9 °C, prueba de embarazo negativa. Tacto bimanual: dolor intenso a la movilización cervical y dolor anexial bilateral sin masas palpables; tolera la vía oral.
 
@@ -686,7 +686,7 @@
 
 ## 13. enarm_gyo_c013 — Obstetricia · Amenaza de parto pretérmino y neuroprotección fetal
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Practice Bulletin No. 234 (2021) · ACOG CO 652 / MgSO4 Neuroprotection · GPC IMSS parto pretérmino (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Practice Bulletin No. 234 (2021) · ACOG CO 652 / MgSO4 Neuroprotection · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
 
 > Secundigesta de 27 años con embarazo único de 29 semanas de gestación (USG del primer trimestre). Consulta por contracciones uterinas regulares cada 6 minutos desde hace 3 horas. Exploración: signos vitales normales, sin fiebre ni sangrado, FCF 144 lpm categoría I, membranas íntegras, cérvix con 3 cm de dilatación y 60 % de borramiento.
 
@@ -740,7 +740,7 @@
 
 ## 14. enarm_gyo_c014 — Obstetricia · Placenta previa vs desprendimiento prematuro de placenta normoinserta
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG / SMFM Obstetric Hemorrhage Guidelines · GPC IMSS hemorragia de la segunda mitad del embarazo (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG / SMFM Obstetric Hemorrhage Guidelines · ACOG/SMFM Obstetric Care Consensus No. 7 (2018) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
 
 > Tercigesta de 34 años con antecedente de dos cesáreas previas, cursando embarazo de 33 semanas de gestación. Acude a urgencias obstétricas por presentar hace 1 hora sangrado transvaginal rojo brillante abundante de inicio súbito, completamente INDOLORO y sin antecedente de trauma. Signos vitales: TA 112/72 mmHg, FC 94 lpm; abdomen con tono uterino normal y blando, FCF 146 lpm reactiva.
 
@@ -794,7 +794,7 @@
 
 ## 15. enarm_gyo_c015 — Ginecología · Síndrome de ovario poliquístico (SOP)
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** International Evidence-Based Guideline for Assessment and Management of PCOS (2023) · GPC IMSS SOP (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** International Evidence-Based Guideline for Assessment and Management of PCOS (2023) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
 
 > Mujer de 26 años nuligesta con IMC de 31 kg/m². Consulta por oligomenorrea de 6 años de evolución (ciclos cada 50–70 días), acné facial persistente e hirsutismo moderado (Ferriman-Gallwey de 11 puntos). Prueba de embarazo negativa, TSH 1.9 mUI/L, prolactina 14 ng/mL, testosterona total elevada, glucemia en ayunas 104 mg/dL. Ultrasonido endovaginal: ovarios con volumen de 13 mL y 22 folículos periféricos de 2–9 mm cada uno.
 
@@ -848,7 +848,7 @@
 
 ## 16. enarm_gyo_c016 — Ginecología oncológica · Cáncer de mama y tamizaje
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** GPC IMSS Diagnóstico y tratamiento del cáncer de mama (clave y año POR PRECISAR) · NCCN Breast Cancer · **NOM:** NOM-041-SSA2-2011 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom, salud_publica
+**Troncal:** gyo · **Idioma:** es · **GPC:** NCCN Clinical Practice Guidelines in Oncology: Breast Cancer · **NOM:** NOM-041-SSA2-2011 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom, salud_publica
 
 > Mujer de 52 años en posmenopausia que acude con resultado de mastografía bilateral de tamizaje reportada como BI-RADS 4C por microcalcificaciones pleomórficas agrupadas asociadas a nódulo espiculado de 1.8 cm en cuadrante superoexterno de mama derecha, palpable como lesión dura, mal delimitada e indolora, sin adenopatías axilares palpables.
 
@@ -902,7 +902,7 @@
 
 ## 17. enarm_gyo_c017 — Obstetricia · Isoinmunización materno-fetal Rh negativo
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Practice Bulletin No. 181: Prevention of Rh D Alloimmunization (2017) · GPC IMSS isoinmunización Rh (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** ACOG Practice Bulletin No. 181: Prevention of Rh D Alloimmunization (2017) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
 
 > Primigesta de 25 años con grupo sanguíneo O Rh negativo que acude a control prenatal a las 12 semanas de gestación. Padre del feto con grupo A Rh positivo. Prueba de Coombs indirecto basal (anticuerpos irregulares anti-D) reportada negativa; embarazo normoevolutivo sin episodios de sangrado ni trauma.
 
@@ -956,7 +956,7 @@
 
 ## 18. enarm_gyo_c018 — Ginecología · Infecciones vulvovaginales (vaginosis bacteriana y tricomoniasis)
 
-**Troncal:** gyo · **Idioma:** es · **GPC:** CDC STI Treatment Guidelines (2021) · GPC IMSS vaginitis infecciosa en mujeres en edad reproductiva (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
+**Troncal:** gyo · **Idioma:** es · **GPC:** CDC STI Treatment Guidelines (2021) · **NOM:** — · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
 
 > Mujer de 27 años que acude por leucorrea homogénea gris-blanquecina fluida y mal olor vaginal («a pescado») que se intensifica tras las relaciones sexuales y la menstruación, sin dispareunia grave ni eritema vulvar marcado. Especuloscopia: flujo grisáceo adherente con pH vaginal de 5.2, prueba de aminas (KOH al 10 %) positiva y frotis en fresco con > 20 % de «células clave» (clue cells).
 

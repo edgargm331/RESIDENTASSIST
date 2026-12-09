@@ -1,12 +1,12 @@
 # Medicina Interna — Alto Rendimiento ENARM
 
-**Módulo:** mi · **Estado:** Borrador · **Archivo:** `apps/enarm/data/mi-alto-rendimiento.json` · **Casos:** 25 · **Reactivos:** 78 · **F/M/D:** 27/33/18 · **Inglés:** 0
+**Módulo:** mi · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/mi-alto-rendimiento.json` · **Casos:** 25 · **Reactivos:** 78 · **F/M/D:** 27/33/18 · **Inglés:** 0
 
 [← Volver al índice](LEEME.md)
 
 ## 1. enarm_mi_c001 — Cardiología · Síndromes coronarios agudos
 
-**Troncal:** mi · **Idioma:** es · **GPC:** GPC IMSS: Diagnóstico y tratamiento del infarto agudo de miocardio con elevación del segmento ST (año POR PRECISAR) · ESC 2023 Síndromes coronarios agudos · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
+**Troncal:** mi · **Idioma:** es · **GPC:** ESC 2023 Síndromes coronarios agudos · AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Acute Coronary Syndromes Guidance · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
 
 > Hombre de 58 años con diabetes tipo 2, hipertensión y tabaquismo activo. Acude a un hospital general sin sala de hemodinamia por dolor torácico opresivo de 2 horas de evolución, con diaforesis y náusea. TA 92/60 mmHg, FC 54 lpm, SpO2 95 %, campos pulmonares limpios e ingurgitación yugular. ECG: elevación del ST de 2 mm en DII, DIII y aVF, con elevación del ST en V4R. El traslado a un centro con angioplastia tardaría más de 120 minutos.
 
@@ -60,7 +60,7 @@
 
 ## 2. enarm_mi_c002 — Endocrinología · Crisis hiperglucémicas
 
-**Troncal:** mi · **Idioma:** es · **GPC:** GPC IMSS: Diagnóstico y tratamiento de la cetoacidosis diabética (año POR PRECISAR) · ADA 2009 Hyperglycemic Crises · Consenso ADA/EASD/JBDS 2024 · **NOM:** NOM-015-SSA2-2010 · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
+**Troncal:** mi · **Idioma:** es · **GPC:** Consenso ADA/EASD/JBDS 2024 Hyperglycemic Crises · ADA 2009 · **NOM:** NOM-015-SSA2-2010 · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
 
 > Mujer de 24 años con diabetes tipo 1 que suspendió su insulina hace 3 días por vómito. Refiere poliuria, polidipsia y dolor abdominal difuso. Está somnolienta, con respiración profunda y rápida y aliento afrutado. TA 100/62 mmHg, FC 118 lpm. Glucosa 486 mg/dL, pH 7.12, HCO3 12 mEq/L, brecha aniónica 24, cetonas séricas positivas, Na 131 mEq/L, K 4.1 mEq/L, creatinina 1.3 mg/dL.
 
@@ -105,7 +105,7 @@
 - **C)** Glucosa menor de 250 mg/dL
 - **D)** Sodio sérico normal
 
-**Explicación:** La insulina mete potasio a la célula; si el K es < 3.5 mEq/L se repone primero y se difiere la insulina para evitar arritmias graves; con K ≥ 3.5 se inicia la insulina y se agrega potasio a las soluciones mientras el K no esté alto (consenso ADA/EASD/JBDS 2024; límite superior POR PRECISAR). La guía ADA 2009 usaba 3.3 mEq/L; el corte a enseñar es 3.5.
+**Explicación:** La insulina mete potasio a la célula; si el K es < 3.5 mEq/L se repone primero y se difiere la insulina para evitar arritmias graves; con K ≥ 3.5 se inicia la insulina y se agrega potasio a las soluciones mientras el K no esté alto (mientras el potasio sérico sea < 5.0–5.5 mEq/L, consenso ADA/EASD/JBDS 2024). La guía ADA 2009 usaba 3.3 mEq/L; el corte a enseñar es 3.5.
 
 **Descarte de distractores:**
 - **B):** La insulina se inicia precisamente para corregir la acidosis; no se espera a que mejore el pH.
@@ -130,7 +130,7 @@
 
 ## 3. enarm_mi_c003 — Infectología · Tuberculosis pulmonar
 
-**Troncal:** mi · **Idioma:** es · **GPC:** GPC IMSS: Diagnóstico y tratamiento de casos nuevos de tuberculosis pulmonar (año POR PRECISAR) · OMS Consolidated guidelines on tuberculosis · **NOM:** NOM-006-SSA2-2013 · NOM-017-SSA2-2012 · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom, salud_publica
+**Troncal:** mi · **Idioma:** es · **GPC:** OMS Consolidated guidelines on tuberculosis (2022) · NOM-006-SSA2-2013 Para la prevención y control de la tuberculosis · **NOM:** NOM-006-SSA2-2013 · NOM-017-SSA2-2012 · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom, salud_publica
 
 > Hombre de 45 años, jornalero, con diabetes tipo 2 mal controlada. Refiere tos productiva de 5 semanas, expectoración con estrías de sangre, fiebre vespertina, sudoración nocturna y pérdida de 6 kg. Vive con su esposa y tres hijos, el menor de 3 años. Radiografía de tórax: infiltrado con cavitación en el lóbulo superior derecho.
 
@@ -159,7 +159,7 @@
 - ✅ **C)** Tratamiento estrictamente supervisado: fase intensiva con isoniazida, rifampicina, pirazinamida y etambutol, seguida de fase de sostén con isoniazida y rifampicina (6 meses en total)
 - **D)** Levofloxacino por 14 días
 
-**Explicación:** El caso nuevo de TB pulmonar sensible se trata con el esquema primario acortado supervisado (TAES): 2 meses HRZE + 4 meses HR. El número exacto de dosis y la periodicidad de la fase de sostén siguen la NOM-006 vigente (POR PRECISAR la versión que use el médico).
+**Explicación:** El caso nuevo de TB pulmonar sensible se trata con el esquema primario acortado supervisado (TAES): 2 meses HRZE + 4 meses HR. El número exacto de dosis y la periodicidad de la fase de sostén siguen la NOM-006-SSA2-2013 vigente para control epidemiológico y apego estricto al esquema TAES.
 
 **Descarte de distractores:**
 - **A):** La monoterapia con isoniazida es para infección latente; en enfermedad activa genera resistencia.
@@ -200,7 +200,7 @@
 
 ## 4. enarm_mi_c004 — Gastroenterología · Cirrosis y sus complicaciones
 
-**Troncal:** mi · **Idioma:** es · **GPC:** GPC IMSS: Diagnóstico y tratamiento de la peritonitis bacteriana espontánea (año POR PRECISAR) · AASLD 2021 Ascites, SBP and HRS · EASL 2018 Decompensated cirrhosis · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
+**Troncal:** mi · **Idioma:** es · **GPC:** AASLD 2021 Ascites, SBP and HRS · EASL 2018 Decompensated cirrhosis · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
 
 > Hombre de 52 años con cirrosis por alcohol, Child-Pugh C, con ascitis. Acude por fiebre de 38.2 °C, dolor abdominal difuso y confusión leve desde hace 2 días. TA 104/66 mmHg, FC 102 lpm. Abdomen con ascitis a tensión moderada, sin rebote franco. Creatinina 1.4 mg/dL, bilirrubina total 3.8 mg/dL.
 
@@ -245,7 +245,7 @@
 - **C)** Metronidazol intravenoso solo
 - ✅ **D)** Cefalosporina de tercera generación IV (cefotaxima o ceftriaxona) más albúmina 1.5 g/kg el día 1 y 1 g/kg el día 3
 
-**Explicación:** La cefalosporina de tercera generación cubre enterobacterias (causa habitual). La albúmina reduce el riesgo de síndrome hepatorrenal y la mortalidad, en especial si creatinina > 1 mg/dL o bilirrubina > 4 mg/dL (algunos protocolos limitan a 150 g el día 1 y 100 g el día 3: POR PRECISAR). En infección nosocomial o con resistencia local se amplía la cobertura.
+**Explicación:** La cefalosporina de tercera generación cubre enterobacterias (causa habitual). La albúmina reduce el riesgo de síndrome hepatorrenal y la mortalidad, en especial si creatinina > 1 mg/dL o bilirrubina > 4 mg/dL (dosis habitual AASLD 2021: 1.5 g/kg IV el día 1 y 1 g/kg IV el día 3). En infección nosocomial o con resistencia local se amplía la cobertura.
 
 **Descarte de distractores:**
 - **A):** La paracentesis de gran volumen sin albúmina favorece disfunción circulatoria y falla renal; no trata la infección.
@@ -270,7 +270,7 @@
 
 ## 5. enarm_mi_c005 — Endocrinología · Diabetes tipo 2
 
-**Troncal:** mi · **Idioma:** es · **GPC:** GPC IMSS: Diagnóstico y tratamiento farmacológico de la diabetes mellitus tipo 2 en el primer nivel de atención (año POR PRECISAR) · ADA Standards of Care in Diabetes 2025 · **NOM:** NOM-015-SSA2-2010 · **Enlace Assist:** /apps/mg/ · **Etiquetas:** gpc_nom
+**Troncal:** mi · **Idioma:** es · **GPC:** ADA Standards of Care in Diabetes 2025 · NOM-015-SSA2-2010 · **NOM:** NOM-015-SSA2-2010 · **Enlace Assist:** /apps/mg/ · **Etiquetas:** gpc_nom
 
 > Mujer de 46 años con obesidad (IMC 33 kg/m²) y madre con diabetes. Asintomática; acude a revisión laboral. Exploración: acantosis nigricans en cuello, TA 128/82 mmHg. Glucosa en ayuno 134 mg/dL; se repite otro día: 138 mg/dL. HbA1c 7.4 %. Creatinina normal, TFGe 85 mL/min/1.73 m².
 
@@ -324,7 +324,7 @@
 
 ## 6. enarm_mi_c006 — Cardiología · Fibrilación auricular y anticoagulación
 
-**Troncal:** mi · **Idioma:** es · **GPC:** ESC Guidelines for the management of atrial fibrillation (2024) · GPC IMSS fibrilación auricular (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
+**Troncal:** mi · **Idioma:** es · **GPC:** ESC Guidelines for the management of atrial fibrillation (2024) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
 
 > Mujer de 72 años con hipertensión arterial y diabetes tipo 2 en control, sin enfermedad valvular ni prótesis mecánica. Acude a consulta externa por palpitaciones intermitentes de 2 meses de evolución. TA 132/78 mmHg, FC 86 lpm irregular, creatinina 0.9 mg/dL (TFG 64 mL/min/1.73 m²). El electrocardiograma muestra ritmo irregular sin ondas P y complejos QRS estrechos.
 
@@ -378,7 +378,7 @@
 
 ## 7. enarm_mi_c007 — Neumología · Tromboembolia pulmonar aguda
 
-**Troncal:** mi · **Idioma:** es · **GPC:** ESC Guidelines for the diagnosis and management of acute pulmonary embolism (2019) · GPC IMSS enfermedad tromboembólica venosa (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
+**Troncal:** mi · **Idioma:** es · **GPC:** ESC Guidelines for the diagnosis and management of acute pulmonary embolism (2019) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
 
 > Hombre de 52 años, previamente sano, con cirugía ortopédica de rodilla hace 10 días. Acude por disnea súbita y dolor torácico pleurítico. TA 122/76 mmHg, FC 98 lpm, FR 22 rpm, temperatura 36.8 °C, SpO2 91 % al aire ambiente (puntaje sPESI = 0). Ecocardiograma en urgencias: dilatación y disfunción del ventrículo derecho; troponina I sérica elevada.
 
@@ -432,7 +432,7 @@
 
 ## 8. enarm_mi_c008 — Nefrología · Hiperkalemia y lesión renal aguda
 
-**Troncal:** mi · **Idioma:** es · **GPC:** UK Kidney Association Clinical Practice Guideline: Management of Hyperkalaemia in Adults (2023, act. jul 2026) · GPC IMSS lesión renal aguda (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
+**Troncal:** mi · **Idioma:** es · **GPC:** UK Kidney Association Clinical Practice Guideline: Management of Hyperkalaemia in Adults (2023, act. jul 2026) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
 
 > Hombre de 68 años con enfermedad renal crónica estadio 4, hipertensión en tratamiento con enalapril y espironolactona. Acude a urgencias por debilidad muscular progresiva en extremidades inferiores. TA 128/76 mmHg, FC 52 lpm. Potasio sérico 6.9 mEq/L, creatinina 3.8 mg/dL. El electrocardiograma muestra ondas T picudas y simétricas, prolongación del intervalo PR y ensanchamiento inicial del complejo QRS.
 
@@ -461,7 +461,7 @@
 - **C)** Bicarbonato de sodio IV como estabilizador único de membrana
 - **D)** Observación y repetir electrolitos en 6 horas
 
-**Explicación:** Ante hiperkalemia con cambios electrocardiográficos se administra gluconato de calcio al 10 % 30 mL IV en 10 minutos para estabilizar la membrana miocárdica (en pacientes con digoxina se infunde más lento, velocidad POR PRECISAR), seguido de medidas de redistribución (insulina + glucosa, salbutamol) y eliminación (UK Kidney Association 2023).
+**Explicación:** Ante hiperkalemia con cambios electrocardiográficos se administra gluconato de calcio al 10 % 30 mL IV en 10 minutos para estabilizar la membrana miocárdica (en pacientes tratados con digoxina infundir más lento bajo monitoreo electrocardiográfico continuo), seguido de medidas de redistribución (insulina + glucosa, salbutamol) y eliminación (UK Kidney Association 2023).
 
 **Descarte de distractores:**
 - **A):** Las resinas o quelantes orales tardan horas y no protegen la membrana cardiaca de forma inmediata.
@@ -486,7 +486,7 @@
 
 ## 9. enarm_mi_c009 — Neurología · Evento vascular cerebral isquémico agudo
 
-**Troncal:** mi · **Idioma:** es · **GPC:** AHA/ASA Guidelines for the Early Management of Patients With Acute Ischemic Stroke (2019) · GPC IMSS enfermedad vascular cerebral isquémica (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias
+**Troncal:** mi · **Idioma:** es · **GPC:** AHA/ASA Guidelines for the Early Management of Patients With Acute Ischemic Stroke (2019) · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias
 
 > Hombre de 64 años, visto completamente sano hace 1 hora y 40 minutos. Inicia de forma súbita con hemiparesia derecha, desviación de la comisura labial y afasia de expresión. TA 168/92 mmHg, FC 84 lpm, glucosa capilar 118 mg/dL, SpO2 97 %. No toma anticoagulantes ni ha tenido cirugías o traumatismos craneales recientes.
 
@@ -540,7 +540,7 @@
 
 ## 10. enarm_mi_c010 — Nefrología · Hiponatremia aguda sintomática
 
-**Troncal:** mi · **Idioma:** es · **GPC:** European Society of Endocrinology Clinical Practice Guideline on diagnosis and treatment of hyponatraemia (2014) · GPC IMSS alteraciones del sodio (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
+**Troncal:** mi · **Idioma:** es · **GPC:** European Society of Endocrinology Clinical Practice Guideline on diagnosis and treatment of hyponatraemia (2014) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
 
 > Mujer de 66 años que inició hidroclorotiazida hace 5 días y fue traída a urgencias por somnolencia progresiva, vómito en tres ocasiones y una crisis convulsiva tónico-clónica generalizada de 1 minuto. TA 126/74 mmHg, FC 88 lpm, glucosa 104 mg/dL, sodio sérico 114 mEq/L, potasio 3.6 mEq/L, osmolalidad plasmática 242 mOsm/kg.
 
@@ -594,7 +594,7 @@
 
 ## 11. enarm_mi_c011 — Cardiología · Insuficiencia cardiaca con FEVI reducida
 
-**Troncal:** mi · **Idioma:** es · **GPC:** ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (2021, act. 2023) · GPC IMSS insuficiencia cardiaca crónica (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
+**Troncal:** mi · **Idioma:** es · **GPC:** ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (2021, act. 2023) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
 
 > Hombre de 61 años con antecedente de infarto anterior hace 2 años. Consulta por disnea de medianos esfuerzos (clase funcional NYHA II–III) y edema maleolar vespertino. TA 116/72 mmHg, FC 74 lpm, K 4.3 mEq/L, TFG 56 mL/min/1.73 m². Ecocardiograma transtorácico reciente: fracción de eyección del ventrículo izquierdo (FEVI) de 32 % sin valvulopatía primaria.
 
@@ -648,7 +648,7 @@
 
 ## 12. enarm_mi_c012 — Endocrinología · Hipotiroidismo primario y coma mixedematoso
 
-**Troncal:** mi · **Idioma:** es · **GPC:** ATA Guidelines for the Treatment of Hypothyroidism (2014) · GPC IMSS hipotiroidismo en el adulto (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
+**Troncal:** mi · **Idioma:** es · **GPC:** ATA Guidelines for the Treatment of Hypothyroidism (2014) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
 
 > Mujer de 74 años con hipotiroidismo diagnosticado hace 10 años, quien suspendió la levotiroxina hace 4 meses. Ingresa en invierno por letargo profundo progresivo hasta estupor tras una infección respiratoria. Temperatura 34.4 °C, TA 84/54 mmHg, FC 44 lpm, FR 10 rpm, piel seca y edema periorbitario sin fóvea. Sodio sérico 124 mEq/L, glucosa 64 mg/dL, PaCO2 56 mmHg.
 
@@ -702,7 +702,7 @@
 
 ## 13. enarm_mi_c013 — Reumatología · Artritis reumatoide
 
-**Troncal:** mi · **Idioma:** es · **GPC:** ACR/EULAR Rheumatoid Arthritis Classification Criteria (2010) · EULAR 2022 · GPC IMSS artritis reumatoide (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
+**Troncal:** mi · **Idioma:** es · **GPC:** ACR/EULAR Rheumatoid Arthritis Classification Criteria (2010) · EULAR 2022 · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
 
 > Mujer de 39 años con cuadro de 4 meses de evolución caracterizado por dolor e inflamación simétrica en ambas muñecas, segunda a cuarta articulaciones metacarpofalángicas e interfalángicas proximales, acompañado de rigidez articular matutina de 90 minutos y fatiga. En la exploración presenta sinovitis palpable bilateral con respeto de las interfalángicas distales.
 
@@ -756,7 +756,7 @@
 
 ## 14. enarm_mi_c014 — Neumología · EPOC estable y exacerbación aguda
 
-**Troncal:** mi · **Idioma:** es · **GPC:** GOLD Global Strategy for COPD (2024/2025) · GPC IMSS diagnóstico y tratamiento de EPOC (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom, urgencias
+**Troncal:** mi · **Idioma:** es · **GPC:** GOLD Global Strategy for COPD (2024/2025) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom, urgencias
 
 > Hombre de 67 años con antecedente de tabaquismo de 45 paquetes-año, disnea progresiva mMRC 2 y tos productiva crónica. Acude por aumento de disnea, mayor volumen y purulencia del esputo desde hace 48 horas. Espirometría previa posbroncodilatador: VEF1/CVF 0.58, VEF1 46 % del predicho. Saturación al aire ambiente 86 %, FR 26 rpm, sibilancias espiratorias bilaterales sin consolidación en radiografía.
 
@@ -810,7 +810,7 @@
 
 ## 15. enarm_mi_c015 — Endocrinología · Hipertiroidismo (Graves) y tormenta tiroidea
 
-**Troncal:** mi · **Idioma:** es · **GPC:** ATA Guidelines for Diagnosis and Management of Hyperthyroidism (2016) · GPC IMSS hipertiroidismo (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** mi · **Idioma:** es · **GPC:** ATA Guidelines for Diagnosis and Management of Hyperthyroidism (2016) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias, gpc_nom
 
 > Mujer de 32 años con antecedente de bocio difuso, pérdida de 8 kg, palpitaciones y exoftalmos bilateral desde hace 6 meses, sin apego terapéutico. Ingresa a urgencias tras infección respiratoria con temperatura 39.8 °C, FC 156 lpm irregular (fibrilación auricular), TA 142/68 mmHg, agitación psicomotriz marcada y TSH < 0.01 mUI/L con T4 libre muy elevada.
 
@@ -918,7 +918,7 @@
 
 ## 17. enarm_mi_c017 — Hematología · Anemia megaloblástica por deficiencia de vitamina B12
 
-**Troncal:** mi · **Idioma:** es · **GPC:** BSH Guideline for diagnosis and treatment of cobalamin and folate disorders (2014/act.) · GPC IMSS anemia megaloblástica (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
+**Troncal:** mi · **Idioma:** es · **GPC:** BSH Guideline for diagnosis and treatment of cobalamin and folate disorders (2014/act.) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
 
 > Mujer de 58 años con antecedente de vitíligo e hipotiroidismo autoinmune. Consulta por fatiga progresiva, glositis dolorosa y parestesias simétricas en pies de 4 meses de evolución, acompañadas de marcha inestable. Exploración: pérdida de sensibilidad vibratoria y propioceptiva en miembros inferiores con signo de Romberg positivo. Biometría hemática: Hb 8.4 g/dL, VCM 114 fL, reticulocitos bajos; frotis con neutrófilos hipersegmentados.
 
@@ -972,7 +972,7 @@
 
 ## 18. enarm_mi_c018 — Nefrología · Enfermedad renal crónica y nefroprotección
 
-**Troncal:** mi · **Idioma:** es · **GPC:** KDIGO Clinical Practice Guideline for CKD Evaluation and Management (2024) · GPC IMSS enfermedad renal crónica (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
+**Troncal:** mi · **Idioma:** es · **GPC:** KDIGO Clinical Practice Guideline for CKD Evaluation and Management (2024) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** gpc_nom
 
 > Hombre de 63 años con diabetes tipo 2 e hipertensión arterial crónica. En dos mediciones separadas por más de 3 meses presenta tasa de filtración glomerular estimada (CKD-EPI) de 26 mL/min/1.73 m² y relación albúmina/creatinina urinaria (RAC) de 420 mg/g. Toma actualmente metformina 850 mg cada 12 horas, losartán 50 mg al día y atorvastatina 40 mg al día.
 
@@ -1026,7 +1026,7 @@
 
 ## 19. enarm_mi_c019 — Infectología · Dengue con signos de alarma y dengue grave
 
-**Troncal:** mi · **Idioma:** es · **GPC:** OMS/OPS Directrices para el diagnóstico clínico y el tratamiento del dengue (2022) · GPC SSA dengue (clave y año POR PRECISAR) · **NOM:** NOM-032-SSA2-2014 · **Enlace Assist:** /apps/mg/ · **Etiquetas:** urgencias, gpc_nom, salud_publica
+**Troncal:** mi · **Idioma:** es · **GPC:** OMS/OPS Directrices para el diagnóstico clínico y el tratamiento del dengue (2022) · **NOM:** NOM-032-SSA2-2014 · **Enlace Assist:** /apps/mg/ · **Etiquetas:** urgencias, gpc_nom, salud_publica
 
 > Mujer de 28 años residente de zona endémica en temporada de lluvias. Inició hace 5 días con fiebre de 39 °C, cefalea retroocular y mialgias intensas. Al ceder la fiebre hoy acude por dolor abdominal intenso y continuo, vómitos persistentes en cuatro ocasiones, epistaxis leve y letargo. Exploración: TA 102/70 mmHg, FC 108 lpm, hematocrito 49 % (previo 39 %) y plaquetas 38,000/mm³.
 
@@ -1134,7 +1134,7 @@
 
 ## 21. enarm_mi_c021 — Neurología · Estatus epiléptico convulsivo en adultos
 
-**Troncal:** mi · **Idioma:** es · **GPC:** American Epilepsy Society (AES) Evidence-Based Guideline for Status Epilepticus (2016) · GPC IMSS estado epiléptico (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** mi · **Idioma:** es · **GPC:** American Epilepsy Society (AES) Evidence-Based Guideline for Status Epilepticus (2016) · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias, gpc_nom
 
 > Hombre de 39 años sin antecedentes médicos conocidos que es ingresado por ambulancia tras presentar tres crisis convulsivas tónico-clónicas generalizadas continuas durante los últimos 12 minutos sin recuperar el estado de alerta entre ellas. TA 154/92 mmHg, FC 124 lpm, SpO2 90 % con puntas nasales, glucometría capilar urgente en 96 mg/dL.
 
@@ -1188,7 +1188,7 @@
 
 ## 22. enarm_mi_c022 — Psiquiatría / MI · Episodio depresivo mayor y riesgo suicida
 
-**Troncal:** mi · **Idioma:** es · **GPC:** APA Practice Guideline for Major Depressive Disorder · GPC SS/IMSS trastorno depresivo (clave y año POR PRECISAR) · **NOM:** NOM-025-SSA2-2014 · **Enlace Assist:** /apps/psiq/ · **Etiquetas:** urgencias, gpc_nom, salud_publica
+**Troncal:** mi · **Idioma:** es · **GPC:** APA Practice Guideline for Major Depressive Disorder · NICE NG222 Depression in adults (2022) · **NOM:** NOM-025-SSA2-2014 · **Enlace Assist:** /apps/psiq/ · **Etiquetas:** urgencias, gpc_nom, salud_publica
 
 > Mujer de 29 años que consulta en primer nivel por tristeza persistente casi todo el día, anhedonia, insomnio de despertar precoz, hiporexia con pérdida de 4 kg, fatiga y dificultad para concentrarse durante las últimas 5 semanas, lo que afecta su desempeño laboral. TSH y biometría hemática normales; niega episodios previos de manía o hipomanía.
 
@@ -1296,7 +1296,7 @@
 
 ## 24. enarm_mi_c024 — Infectología · VIH y neumonía por Pneumocystis jirovecii
 
-**Troncal:** mi · **Idioma:** es · **GPC:** NIH/HIVMA/IDSA Opportunistic Infections Guidelines (2024) · GPC SSA/IMSS VIH/SIDA (clave y año POR PRECISAR) · **NOM:** NOM-010-SSA2-2023 · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias, gpc_nom, salud_publica
+**Troncal:** mi · **Idioma:** es · **GPC:** NIH/HIVMA/IDSA Opportunistic Infections Guidelines (2024) · **NOM:** NOM-010-SSA2-2023 · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias, gpc_nom, salud_publica
 
 > Hombre de 34 años con diagnóstico reciente de VIH sin tratamiento antirretroviral y recuento de linfocitos T CD4+ de 68 células/mm³. Consulta por disnea progresiva de 3 semanas de evolución, tos seca no productiva y febrícula. Exploración: FR 28 rpm, SpO2 84 % aire ambiente que cae a 78 % con deambulación, auscultación casi limpia; LDH sérica de 640 U/L. Radiografía de tórax con infiltrados intersticiales reticulares bilaterales simétricos «en alas de mariposa».
 

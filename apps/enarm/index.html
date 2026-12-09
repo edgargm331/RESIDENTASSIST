@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.12</span></h1>
+        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.13</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el ENARM">—</button>
@@ -519,7 +519,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.12</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.13</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original alineado a Guías de Práctica Clínica (CENETEC) y Normas Oficiales Mexicanas vigentes, citadas en cada caso. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -533,7 +533,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.12 · Offline · Contenido en borrador</div>
+    <div class="app-foot">ENARM Assist v1.13 · Offline · Base aprobada (280 + 66) · Vol. 1–5 en borrador</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -665,7 +665,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.12", cacheName: "enarm-v1.12", prefix: "ra_v1_enarm_", tests: 74, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.13", cacheName: "enarm-v1.13", prefix: "ra_v1_enarm_", tests: 74, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -715,7 +715,8 @@
     const VOL_MOD = { voluno: "vol1", voldos: "vol2", voltres: "vol3", volcuatro: "vol4", volcinco: "vol5" };
     const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fV: "todos", fQ: "", cLim: 60, fT: "todas", fD: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
     function indexar(bancos, perlasInput) {
-      const D = { bancos: bancos, casos: [], caso: {}, rx: {}, volDe: {}, perlas: [], mazos: [], errores: [] };
+      const pArr0 = Array.isArray(perlasInput) ? perlasInput : (perlasInput ? [perlasInput] : []);
+      const D = { bancos: bancos, perlasBancos: pArr0, casos: [], caso: {}, rx: {}, volDe: {}, perlas: [], mazos: [], errores: [] };
       bancos.forEach((b) => {
         const vol = VOL_MOD[b.modulo] || "base";
         (b.casos_seriados || []).forEach((c) => {
@@ -723,7 +724,7 @@
           c.reactivos.forEach((r, i) => { D.rx[r.id] = { c: c, r: r, n: i }; });
         });
       });
-      const pArr = Array.isArray(perlasInput) ? perlasInput : (perlasInput ? [perlasInput] : []);
+      const pArr = pArr0;
       const mVistos = {};
       pArr.forEach((pf) => {
         if (!pf) return;
@@ -1157,7 +1158,11 @@
         const u = sims[sims.length - 1];
         h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>Último simulacro</h3><span class="badge ' + (u.score >= p.objMin ? "ok" : "warn") + '">' + u.score + ' / 100</span></div><p class="cfg-help">' + esc(u.titulo) + " · " + u.fecha + " · " + plural(u.total, "reactivo", "reactivos") + '</p></div>';
       }
-      h += '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " reactivos y " + D.perlas.length + " perlas pendientes de aprobación del autor.</div>";
+      const bBase = D.bancos.filter((b) => !VOL_MOD[b.modulo]);
+      const pBaseOk = (D.perlasBancos || []).some((pf) => (pf.perlas || []).length === 66 && pf.estado === "aprobado");
+      const baseAprobada = bBase.length === 5 && bBase.every((b) => b.estado === "aprobado") && pBaseOk;
+      const rxBase = bBase.reduce((a, b) => a + b.casos_seriados.reduce((s, c) => s + c.reactivos.length, 0), 0);
+      h += baseAprobada ? '<div class="alert ok" style="margin-top:14px"><b>Banco base aprobado clínicamente por el autor:</b> ' + rxBase + " reactivos y 66 perlas. <b>Volúmenes 1–5 en borrador</b> (" + (Object.keys(D.rx).length - rxBase) + " reactivos y " + (D.perlas.length - 66) + " perlas pendientes de aprobación).</div>" : '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " reactivos y " + D.perlas.length + " perlas pendientes de aprobación del autor.</div>";
       $("hoy-body").innerHTML = h;
     }
 
@@ -1882,12 +1887,19 @@
             !!cadk && /3\.5 mEq\/L/.test(cadk.r.opciones[cadk.r.correcta]) &&
             !!pp && /CONTRAINDICADO realizar tacto vaginal/.test(pp.r.opciones[pp.r.correcta]);
         });
-        await t("71. Bancos v1.12: 547 casos / 1,708 reactivos / 1,146 perlas en borrador sin sesgo A/B/C/D y anclas base", () => {
+        await t("71. Bancos v1.13: 6 bancos base aprobados (280 reactivos + 66 perlas), Vol. 1–5 en borrador sin sesgo y anclas base", () => {
           if (!S.D) return false;
           const sg = SCH.sesgoCorrectas(S.D.bancos);
-          const todosBorrador = S.D.bancos.every((b) => b.estado === "borrador");
+          const baseCasos = S.D.bancos.filter((b) => !VOL_MOD[b.modulo]);
+          const volCasos = S.D.bancos.filter((b) => !!VOL_MOD[b.modulo]);
+          const pBase = (S.D.perlasBancos || []).find((p) => (p.perlas || []).length === 66);
+          const pVol = (S.D.perlasBancos || []).find((p) => (p.perlas || []).length > 66);
+          const baseOk = baseCasos.length === 5 && baseCasos.every((b) => b.estado === "aprobado" && b.aprobado === "2026-12-09" && !/POR PRECISAR/.test(JSON.stringify(b))) &&
+            !!pBase && pBase.estado === "aprobado" && pBase.aprobado === "2026-12-09" && !/POR PRECISAR/.test(JSON.stringify(pBase));
+          const volBorrador = volCasos.length === 5 && volCasos.every((b) => b.estado === "borrador" && b.aprobado === null) &&
+            !!pVol && pVol.estado === "borrador" && pVol.aprobado === null;
           const acg = S.D.rx.enarm_mi_c025_r2, pcm = S.D.rx.enarm_pedi_c020_r3, sep = S.D.rx.enarm_gyo_c019_r2;
-          return S.D.casos.length === 547 && sg.total === 1708 && S.D.perlas.length === 1146 && todosBorrador && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
+          return S.D.casos.length === 547 && sg.total === 1708 && S.D.perlas.length === 1146 && baseOk && volBorrador && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
             !!acg && /1 mg\/kg\/día.*60 mg\/día/.test(acg.r.opciones[acg.r.correcta]) &&
             !!pcm && /15 mg\/kg por toma.*1,000 mg por toma/.test(pcm.r.opciones[pcm.r.correcta]) &&
             !!sep && /1 a 2 L IV/.test(sep.r.opciones[sep.r.correcta]);

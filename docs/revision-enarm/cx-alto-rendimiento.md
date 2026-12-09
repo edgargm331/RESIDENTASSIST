@@ -1,12 +1,12 @@
 # Cirugía General — Alto Rendimiento ENARM
 
-**Módulo:** cx · **Estado:** Borrador · **Archivo:** `apps/enarm/data/cx-alto-rendimiento.json` · **Casos:** 16 · **Reactivos:** 50 · **F/M/D:** 16/25/9 · **Inglés:** 0
+**Módulo:** cx · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/cx-alto-rendimiento.json` · **Casos:** 16 · **Reactivos:** 50 · **F/M/D:** 16/25/9 · **Inglés:** 0
 
 [← Volver al índice](LEEME.md)
 
 ## 1. enarm_cx_c001 — Abdomen agudo · Apendicitis aguda
 
-**Troncal:** cx · **Idioma:** es · **GPC:** GPC IMSS: Diagnóstico de apendicitis aguda (año POR PRECISAR) · WSES Jerusalem Guidelines 2020 · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** es · **GPC:** WSES Jerusalem Guidelines for Diagnosis and Treatment of Acute Appendicitis (2020) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
 
 > Hombre de 19 años con dolor abdominal de 18 horas que inició en región periumbilical y migró a fosa iliaca derecha, con anorexia y náusea. Temperatura 38.1 °C, FC 98 lpm. Dolor a la palpación en el punto de McBurney, signo de Rovsing positivo y rebote presente en fosa iliaca derecha. Leucocitos 14,500 con 82 % de neutrófilos.
 
@@ -76,7 +76,7 @@
 
 ## 2. enarm_cx_c002 — Vías biliares · Colecistitis y colangitis
 
-**Troncal:** cx · **Idioma:** es · **GPC:** Tokyo Guidelines 2018 (TG18) · GPC IMSS: Diagnóstico y tratamiento de colecistitis y coledocolitiasis (año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** es · **GPC:** Tokyo Guidelines 2018 (TG18) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
 
 > Mujer de 42 años con obesidad y tres embarazos. Presenta dolor en hipocondrio derecho de 10 horas, continuo, que inició tras una comida abundante en grasa, irradiado a la escápula derecha, con náusea. Temperatura 38.3 °C. Signo de Murphy positivo. Leucocitos 13,000; bilirrubinas, fosfatasa alcalina y lipasa normales.
 
@@ -130,7 +130,7 @@
 
 ## 3. enarm_cx_c003 — Páncreas · Pancreatitis aguda
 
-**Troncal:** cx · **Idioma:** es · **GPC:** Clasificación de Atlanta revisada 2012 · ACG Guideline Acute Pancreatitis 2024 · GPC IMSS: Diagnóstico y tratamiento de pancreatitis aguda (año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** es · **GPC:** Clasificación de Atlanta revisada 2012 · ACG Guideline Acute Pancreatitis 2024 · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
 
 > Hombre de 38 años con consumo intenso de alcohol el fin de semana. Presenta dolor epigástrico intenso, continuo, irradiado «en cinturón» a la espalda, con vómito. TA 118/76 mmHg, FC 104 lpm, temperatura 37.6 °C. Lipasa 5 veces el límite superior normal. Ultrasonido sin litiasis vesicular.
 
@@ -200,7 +200,7 @@
 
 ## 4. enarm_cx_c004 — Trauma · Trauma de tórax
 
-**Troncal:** cx · **Idioma:** es · **GPC:** ATLS 11.ª edición (American College of Surgeons, 2025; cotejar sitio de punción con el compendio oficial: POR PRECISAR) · GPC de atención inicial del trauma torácico (POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** es · **GPC:** ATLS 11.ª edición (American College of Surgeons, 2025) · ATLS 10.ª ed. (2018) · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias
 
 > Hombre de 27 años que llega tras choque en motocicleta. Presenta disnea intensa y angustia. TA 80/50 mmHg, FC 132 lpm, SpO2 84 %. Ingurgitación yugular, tráquea desviada a la derecha, hemitórax izquierdo hiperresonante con ruidos respiratorios abolidos. Ruidos cardiacos audibles.
 
@@ -254,7 +254,7 @@
 
 ## 5. enarm_cx_c005 — Trauma · Quemaduras
 
-**Troncal:** cx · **Idioma:** es · **GPC:** ATLS 11.ª edición (2025; esquema de líquidos POR PRECISAR) · ABA · GPC IMSS: Manejo del paciente gran quemado (año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** es · **GPC:** ATLS 11.ª edición (ACS, 2025) · American Burn Association (ABA) Guidelines · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
 
 > Hombre de 35 años, 70 kg, rescatado de un incendio en su taller hace 1 hora. Tiene quemaduras de espesor parcial profundo en toda la cara anterior del tronco y en ambas extremidades superiores completas. Vía aérea sin datos de lesión por inhalación. TA 112/70 mmHg, FC 110 lpm.
 
@@ -308,7 +308,7 @@
 
 ## 6. enarm_cx_c006 — Trauma · Choque hemorrágico y clasificación ATLS
 
-**Troncal:** cx · **Idioma:** es · **GPC:** ATLS 10.ª ed. (2018) · Mutschler et al. Crit Care 2013 (índice de choque) · CRASH-2 (ácido tranexámico) · GPC IMSS choque hipovolémico (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** es · **GPC:** ATLS 10.ª ed. (2018) · Mutschler et al. Crit Care 2013 (índice de choque) · CRASH-2 (ácido tranexámico) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
 
 > Hombre de 34 años que sufre accidente automovilístico hace 45 minutos con fractura pélvica inestable y hemoperitoneo moderado en ultrasonido FAST. En sala de choque está ansioso y confuso; TA 85/52 mmHg, FC 128 lpm, FR 32 rpm, diuresis mínima en sonda vesical (índice de choque FC/PAS = 1.51).
 
@@ -362,7 +362,7 @@
 
 ## 7. enarm_cx_c007 — Abdomen agudo · Obstrucción intestinal mecánica por adherencias
 
-**Troncal:** cx · **Idioma:** es · **GPC:** WSES Bologna Guidelines for diagnosis and management of adhesive small bowel obstruction (2017) · GPC IMSS oclusión intestinal (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** es · **GPC:** WSES Bologna Guidelines for diagnosis and management of adhesive small bowel obstruction (2017) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
 
 > Mujer de 56 años con antecedente de apendicectomía abierta hace 8 años. Acude por dolor abdominal cólico difuso de 18 horas de evolución, vómito biliar en cuatro ocasiones e incapacidad para canalizar gases ni evacuar. Afebril, TA 118/76 mmHg, FC 90 lpm, abdomen distendido, ruidos peristálticos aumentados con timbre metálico, dolor difuso sin rebote ni rigidez muscular.
 
@@ -416,7 +416,7 @@
 
 ## 8. enarm_cx_c008 — Cirugía general · Diverticulitis aguda y clasificación de Hinchey
 
-**Troncal:** cx · **Idioma:** es · **GPC:** WSES Guidelines for the management of acute colonic diverticulitis (2020) · GPC IMSS enfermedad diverticular (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** es · **GPC:** WSES Guidelines for the management of acute colonic diverticulitis (2020) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
 
 > Hombre de 59 años con obesidad y estreñimiento crónico. Acude por dolor continuo en fosa iliaca izquierda de 48 horas, fiebre de 38.4 °C y náusea. TA 122/76 mmHg, FC 96 lpm, dolor intenso a la palpación en cuadrante inferior izquierdo con defensa muscular localizada, sin irritación peritoneal generalizada; leucocitos 14,800/mm³.
 
@@ -470,7 +470,7 @@
 
 ## 9. enarm_cx_c009 — Cirugía general · Hemorragia de tubo digestivo alto no variceal
 
-**Troncal:** cx · **Idioma:** es · **GPC:** ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding (2021) · MINT Trial NEJM 2023 (umbral en IAM) · GPC IMSS hemorragia digestiva alta (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** es · **GPC:** ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding (2021) · MINT Trial NEJM 2023 (umbral en IAM) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
 
 > Hombre de 54 años con uso diario de naproxeno por lumbalgia en el último mes. Acude a urgencias por hematemesis en dos ocasiones y melena. TA 102/64 mmHg, FC 106 lpm, sin estigmas de hepatopatía crónica ni infarto cardiaco agudo. Hemoglobina de ingreso 8.2 g/dL, plaquetas 210,000/mm³, INR 1.0.
 
@@ -524,7 +524,7 @@
 
 ## 10. enarm_cx_c010 — Trauma y Ortopedia · Fractura expuesta de tibia (Gustilo-Anderson)
 
-**Troncal:** cx · **Idioma:** es · **GPC:** BOAST Open Fractures (2017) · AAOS Clinical Practice Guideline · GPC IMSS fracturas expuestas (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/tyo/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** cx · **Idioma:** es · **GPC:** BOAST Open Fractures (2017) · AAOS Clinical Practice Guideline · **NOM:** — · **Enlace Assist:** /apps/tyo/ · **Etiquetas:** urgencias, gpc_nom
 
 > Hombre de 31 años atropellado por motocicleta. Presenta deformidad en tercio medio de pierna derecha con herida de 12 cm de longitud, pérdida de cobertura muscular extensa y contaminación visible con tierra de pavimento, con fractura conminuta de tibia; pulsos pedio y tibial posterior presentes con adecuado llenado capilar distal.
 
@@ -632,7 +632,7 @@
 
 ## 12. enarm_cx_c012 — Coloproctología · Cáncer colorrectal
 
-**Troncal:** cx · **Idioma:** es · **GPC:** NCCN Colon/Rectal Cancer Guidelines (2024) · GPC IMSS cáncer de colon y recto (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** gpc_nom
+**Troncal:** cx · **Idioma:** es · **GPC:** NCCN Colon/Rectal Cancer Guidelines (2024) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** gpc_nom
 
 > Hombre de 64 años con fatiga progresiva y pérdida ponderal de 6 kg en 4 meses, sin sangrado macroscópico visible ni cambios en el calibre de las heces. Biometría hemática: Hb 8.9 g/dL, VCM 69 fL, ferritina 9 ng/mL, sangre oculta en heces positiva. Antecedente: padre diagnosticado con cáncer de colon a los 60 años.
 
@@ -686,7 +686,7 @@
 
 ## 13. enarm_cx_c013 — Cirugía general · Hernia inguinal encarcelada y estrangulada
 
-**Troncal:** cx · **Idioma:** es · **GPC:** HerniaSurge World Guidelines for Groin Hernia Management (2018/2023) · GPC IMSS hernia inguinal (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** cx · **Idioma:** es · **GPC:** HerniaSurge World Guidelines for Groin Hernia Management (2018/2023) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias, gpc_nom
 
 > Hombre de 68 años con antecedente de aumento de volumen inguinal derecho reducible de 3 años. Acude a urgencias por dolor inguinal intenso súbito de 8 horas de evolución tras cargar peso, acompañado de náusea y dos vómitos biliosos. Exploración: TA 110/70 mmHg, FC 108 lpm, T 38.1 °C, masa inguinal derecha por arriba del ligamento inguinal de 6 cm, irreductible, indurada, muy dolorosa y con eritema y edema cutáneo suprayacente.
 
@@ -740,7 +740,7 @@
 
 ## 14. enarm_cx_c014 — Trauma · Trauma craneoencefálico y hematoma epidural vs subdural
 
-**Troncal:** cx · **Idioma:** es · **GPC:** ATLS 10.ª/11.ª ed. (ACS) · Brain Trauma Foundation Guidelines · GPC IMSS TCE (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** cx · **Idioma:** es · **GPC:** ATLS 10.ª/11.ª ed. (ACS) · Brain Trauma Foundation Guidelines · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias, gpc_nom
 
 > Hombre de 24 años que recibió golpe directo con bate en región temporal derecha. Presentó pérdida breve del estado de alerta de 1 minuto seguida de un periodo lúcido de 45 minutos conversando normal; posteriormente desarrolla deterioro rápido del sensorio con Glasgow de 8 (O2 V2 M4), anisocoria por midriasis arreactiva derecha y hemiparesia izquierda. TA 168/92 mmHg, FC 52 lpm.
 
@@ -794,7 +794,7 @@
 
 ## 15. enarm_cx_c015 — Trauma y Ortopedia · Fractura de cadera en el adulto mayor
 
-**Troncal:** cx · **Idioma:** es · **GPC:** NICE Clinical Guideline CG124 (act. 2023) · AAOS Hip Fractures Guideline · GPC IMSS fractura de cadera en adulto mayor (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/tyo/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** cx · **Idioma:** es · **GPC:** NICE Clinical Guideline CG124 (act. 2023) · AAOS Hip Fractures Guideline · **NOM:** — · **Enlace Assist:** /apps/tyo/ · **Etiquetas:** urgencias, gpc_nom
 
 > Mujer de 81 años que sufrió caída desde su propia altura al tropezar en su domicilio. Llega a urgencias con dolor intenso en ingle derecha e imposibilidad absoluta para la marcha y bipedestación. A la exploración, miembro pélvico derecho acortado y en rotación externa evidente, con pulsos pedios presentes. Radiografía AP de pelvis: fractura subcapital (intracapsular) desplazada del cuello femoral derecho (Garden grado IV).
 
@@ -848,7 +848,7 @@
 
 ## 16. enarm_cx_c016 — Urología / Cirugía · Torsión testicular aguda
 
-**Troncal:** cx · **Idioma:** es · **GPC:** EAU Paediatric Urology / Acute Scrotum Guidelines · AUA Acute Scrotum Guidance · GPC IMSS escroto agudo (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** cx · **Idioma:** es · **GPC:** EAU Paediatric Urology / Acute Scrotum Guidelines · AUA Acute Scrotum Guidance · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias, gpc_nom
 
 > Adolescente de 15 años que es llevado a urgencias tras iniciar súbitamente hace 3 horas con dolor escrotal derecho intenso, constante, acompañado de náusea y un vómito, sin fiebre ni síntomas urinarios ni antecedente sexual reciente. Exploración: testículo derecho ascendido en posición horizontal, muy doloroso, sin disminución del dolor al elevarlo manualmente (signo de Prehn negativo) y reflejo cremastérico abolido del lado derecho.
 

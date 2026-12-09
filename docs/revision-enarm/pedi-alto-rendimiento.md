@@ -1,12 +1,12 @@
 # Pediatría — Alto Rendimiento ENARM
 
-**Módulo:** pedi · **Estado:** Borrador · **Archivo:** `apps/enarm/data/pedi-alto-rendimiento.json` · **Casos:** 20 · **Reactivos:** 61 · **F/M/D:** 19/30/12 · **Inglés:** 0
+**Módulo:** pedi · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/pedi-alto-rendimiento.json` · **Casos:** 20 · **Reactivos:** 61 · **F/M/D:** 19/30/12 · **Inglés:** 0
 
 [← Volver al índice](LEEME.md)
 
 ## 1. enarm_pedi_c001 — Gastroenterología · Diarrea aguda y deshidratación
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** GPC SSA-156-08: Prevención, diagnóstico y tratamiento de diarrea aguda en niños de 2 meses a 5 años en el primer y segundo nivel de atención (actualización GPC-SS-156-24: texto POR PRECISAR) · OMS Tratamiento de la diarrea (planes A, B, C) · **NOM:** NOM-031-SSA2-1999 (numeral 7.2.6.2.1, modificado DOF 26 sep 2006) · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** GPC SSA-156-08: Prevención, diagnóstico y tratamiento de diarrea aguda en niños de 2 meses a 5 años en el primer y segundo nivel de atención · OMS The Treatment of Diarrhoea (4.ª rev., 2005: planes A, B, C) · **NOM:** NOM-031-SSA2-1999 (numeral 7.2.6.2.1, modificado DOF 26 sep 2006) · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
 
 > Niño de 18 meses, 10 kg, con evacuaciones líquidas sin sangre (6 al día) desde hace 2 días y 2 vómitos. Está irritable, con ojos hundidos, mucosa oral seca; bebe con avidez cuando se le ofrece agua. El signo del pliegue regresa lentamente. Llenado capilar de 2 segundos, pulsos normales, consciente.
 
@@ -60,7 +60,7 @@
 
 ## 2. enarm_pedi_c002 — Neumología · Crup (laringotraqueobronquitis)
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** GPC IMSS: Diagnóstico y tratamiento de la laringotraqueítis aguda en pacientes mayores de 3 meses hasta 15 años (año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
+**Troncal:** pedi · **Idioma:** es · **GPC:** Canadian Paediatric Society (CPS): Acute management of croup in the emergency department (reafirmada 2017) · NICE CKS Croup · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
 
 > Niña de 2 años con rinorrea de 2 días; esta noche inicia tos «perruna», disfonía y estridor inspiratorio que persiste en reposo. Temperatura 38.0 °C, FR 38 rpm, tiraje supraesternal moderado, SpO2 94 % al aire ambiente. Está alerta, sin babeo, acepta líquidos.
 
@@ -114,7 +114,7 @@
 
 ## 3. enarm_pedi_c003 — Reumatología · Enfermedad de Kawasaki
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** GPC IMSS-395-10: Diagnóstico y tratamiento de la enfermedad de Kawasaki (síndrome mucocutáneo linfonodular) (año de actualización POR PRECISAR) · AHA 2024 (Jone, Circulation 2024;150:e481) · AHA 2017 · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** —
+**Troncal:** pedi · **Idioma:** es · **GPC:** GPC IMSS-395-10: Diagnóstico y tratamiento de la enfermedad de Kawasaki (síndrome mucocutáneo linfonodular) · AHA 2024 (Jone, Circulation 2024;150:e481) · AHA 2017 · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** —
 
 > Niño de 3 años con fiebre de 39–40 °C desde hace 6 días que no cede con antipiréticos. Presenta conjuntivitis bilateral sin secreción, labios rojos y fisurados, lengua «en fresa», exantema polimorfo en tronco, edema indurado de manos y pies, y una adenopatía cervical unilateral de 2 cm. Leucocitos 16,000, PCR elevada, plaquetas 480,000.
 
@@ -143,7 +143,7 @@
 - **C)** Penicilina benzatínica
 - **D)** Ibuprofeno a dosis antiinflamatoria
 
-**Explicación:** La IGIV 2 g/kg en 10–12 h, idealmente en los primeros 10 días de fiebre, reduce los aneurismas coronarios. Se agrega AAS 80–100 mg/kg/día en 4 dosis hasta 48 h sin fiebre (GPC IMSS-395-10; la AHA 2024 acepta 30–50 mg/kg/día) y después 3–5 mg/kg/día en una dosis por 6–8 semanas si no hay daño coronario. Ni la GPC ni la AHA fijan un tope en mg para la dosis baja (en la práctica 81–100 mg/día: POR PRECISAR). Kawasaki es una de las pocas indicaciones de AAS en niños.
+**Explicación:** La IGIV 2 g/kg en 10–12 h, idealmente en los primeros 10 días de fiebre, reduce los aneurismas coronarios. Se agrega AAS 80–100 mg/kg/día en 4 dosis hasta 48 h sin fiebre (GPC IMSS-395-10; la AHA 2024 acepta 30–50 mg/kg/día) y después 3–5 mg/kg/día en una dosis por 6–8 semanas si no hay daño coronario. Ni la GPC ni la AHA fijan un tope en mg para la dosis baja (habitualmente sin superar dosis bajas antiagregantes estándar según criterio cardiológico). Kawasaki es una de las pocas indicaciones de AAS en niños.
 
 **Descarte de distractores:**
 - **A):** Los esteroides solos no son primera línea; se consideran en alto riesgo o resistencia a IGIV.
@@ -168,7 +168,7 @@
 
 ## 4. enarm_pedi_c004 — Infectología · Enfermedades exantemáticas
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** SSA: Manual de procedimientos estandarizados para la vigilancia epidemiológica de las enfermedades prevenibles por vacunación (año POR PRECISAR) · OMS Sarampión: vitamina A · **NOM:** NOM-017-SSA2-2012 · NOM-036-SSA2-2012 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom, salud_publica
+**Troncal:** pedi · **Idioma:** es · **GPC:** OMS Sarampión: vitamina A · Lineamientos de vigilancia epidemiológica de enfermedades prevenibles por vacunación (SSA) · **NOM:** NOM-017-SSA2-2012 · NOM-036-SSA2-2012 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom, salud_publica
 
 > Niña de 4 años sin vacunas registradas en su cartilla. Desde hace 4 días tiene fiebre de 39.5 °C, tos, rinorrea y ojos rojos con lagrimeo. Hoy aparece un exantema maculopapular que inició detrás de las orejas y en la cara y se extiende hacia el tronco. En la mucosa de las mejillas se ven puntos blanquecinos sobre fondo eritematoso.
 
@@ -238,7 +238,7 @@
 
 ## 5. enarm_pedi_c005 — Neonatología · Tamiz neonatal
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** GPC: Tamiz, diagnóstico y tratamiento del hipotiroidismo congénito en el primer nivel de atención (año POR PRECISAR) · Lineamiento técnico de tamiz neonatal SSA · **NOM:** NOM-034-SSA2-2013 · NOM-007-SSA2-2016 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Clinical Report: Congenital Hypothyroidism — Screening and Management (Rose SR et al., Pediatrics 2023) · **NOM:** NOM-034-SSA2-2013 · NOM-007-SSA2-2016 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
 
 > Recién nacido de 6 días, de término, alimentado al seno materno, asintomático. El laboratorio estatal informa tamiz neonatal (sangre de talón tomada al tercer día) con TSH por arriba del punto de corte. La exploración muestra fontanela posterior amplia y hernia umbilical pequeña.
 
@@ -292,7 +292,7 @@
 
 ## 6. enarm_pedi_c006 — Neumología · Bronquiolitis aguda en lactante
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Clinical Practice Guideline: Diagnosis, Management, and Prevention of Bronchiolitis (2014) · GPC IMSS bronquiolitis en niños (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Clinical Practice Guideline: Diagnosis, Management, and Prevention of Bronchiolitis (2014) · NICE NG9 Bronchiolitis in children (2015, act. 2021) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
 
 > Lactante masculino de 4 meses, sin antecedentes perinatales de relevancia, con esquema de vacunación vigente. Inicia hace 3 días con rinorrea hialina y febrícula de 37.8 °C; hoy presenta tos, taquipnea y rechazo parcial a las tomas. FC 138 lpm, FR 54 rpm, SpO2 94 % al aire ambiente, tiraje intercostal leve, sibilancias espiratorias y estertores finos bilaterales.
 
@@ -346,7 +346,7 @@
 
 ## 7. enarm_pedi_c007 — Nefrología · Infección de vías urinarias en menor de 3 meses
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Clinical Practice Guideline: Urinary Tract Infection (2011, reafirmada 2016) · GPC IMSS infección de vías urinarias en pediatría (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
+**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Clinical Practice Guideline: Urinary Tract Infection (2011, reafirmada 2016) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
 
 > Lactante femenino de 6 semanas de vida, nacida de término sin complicaciones. Acude a urgencias por fiebre de 38.6 °C de 24 horas de evolución, irritabilidad y rechazo parcial al seno materno, sin foco respiratorio ni exantema. Peso 4.2 kg, FC 160 lpm, llenado capilar de 2 segundos. Examen general de orina preliminar sugestivo de infección urinaria (esterasa leucocitaria positiva y nitritos positivos).
 
@@ -400,7 +400,7 @@
 
 ## 8. enarm_pedi_c008 — Urgencias pediátricas · Anafilaxia en pediatría
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** WAO Anaphylaxis Guidance (2020) · GPC IMSS diagnóstico y tratamiento de la anafilaxia (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
+**Troncal:** pedi · **Idioma:** es · **GPC:** WAO Anaphylaxis Guidance (2020) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
 
 > Niño de 5 años, peso 18 kg, sin antecedentes cardiovasculares. Diez minutos después de ingerir crema de cacahuate presenta urticaria generalizada, angioedema labial, disfonía, estridor inspiratorio y taquipnea. TA 82/50 mmHg, FC 146 lpm, FR 34 rpm, SpO2 91 % al aire ambiente.
 
@@ -454,7 +454,7 @@
 
 ## 9. enarm_pedi_c009 — Neonatología · Ictericia neonatal temprana (< 24 h)
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Clinical Practice Guideline: Management of Hyperbilirubinemia in the Newborn Infant ≥ 35 Weeks (2022) · GPC IMSS ictericia neonatal (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Clinical Practice Guideline: Management of Hyperbilirubinemia in the Newborn Infant ≥ 35 Weeks (2022) · NOM-007-SSA2-2016 · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
 
 > Recién nacido masculino de término (39 semanas de gestación, peso 3,200 g) producto de madre grupo O Rh positivo y padre A Rh positivo. A las 14 horas de vida presenta ictericia evidente en cara y tórax (zona II de Kramer), con adecuada succión y tono muscular normal.
 
@@ -508,7 +508,7 @@
 
 ## 10. enarm_pedi_c010 — Neumología · Crisis asmática pediátrica moderada-grave
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** GINA Global Strategy for Asthma Management and Prevention (2025) · GPC IMSS asma en menores de 18 años (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
+**Troncal:** pedi · **Idioma:** es · **GPC:** GINA Global Strategy for Asthma Management and Prevention (2025) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
 
 > Niño de 7 años, peso 24 kg, con diagnóstico previo de asma sin apego a tratamiento controlador. Acude a urgencias por dificultad respiratoria progresiva desde hace 6 horas. Habla en frases cortas, presenta sibilancias espiratorias e inspiratorias audibles, tiraje intercostal y supraesternal. FR 36 rpm, FC 128 lpm, SpO2 90 % al aire ambiente.
 
@@ -562,7 +562,7 @@
 
 ## 11. enarm_pedi_c011 — Infectología · Meningitis bacteriana aguda en pediatría
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Red Book: Bacterial Meningitis (2024) · GPC IMSS meningitis bacteriana aguda en pediatría (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
+**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Red Book: Bacterial Meningitis (2024) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias
 
 > Niña de 4 años, con esquema de vacunación incompleto. Inicia hace 18 horas con fiebre de 39.4 °C, cefalea intensa, vómito en proyectil y letargo progresivo. TA 88/54 mmHg, FC 136 lpm, rigidez de nuca franca, signos de Kernig y Brudzinski positivos y algunas petequias en tronco.
 
@@ -616,7 +616,7 @@
 
 ## 12. enarm_pedi_c012 — Urgencias pediátricas · Crisis convulsivas febriles
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Clinical Practice Guideline: Febrile Seizures (2011, reafirmada) · GPC IMSS crisis convulsiva febril en pediatría (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** AAP Clinical Practice Guideline: Febrile Seizures (2011, reafirmada) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
 
 > Preescolar de 22 meses (12 kg) traído a urgencias tras presentar en casa una crisis tónico-clónica generalizada simétrica de 3 minutos de duración asociada a fiebre de 39.2 °C y rinofaringitis aguda de 24 horas. A su ingreso está alerta, reactivo, interactúa con su madre, sin rigidez de nuca ni déficit focal; esquema de vacunación completo para su edad y desarrollo psicomotor normal.
 
@@ -670,7 +670,7 @@
 
 ## 13. enarm_pedi_c013 — Neonatología · Síndrome de dificultad respiratoria neonatal (déficit de surfactante)
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** European Consensus Guidelines on Management of RDS (2022) · GPC IMSS dificultad respiratoria del recién nacido (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** European Consensus Guidelines on Management of RDS (2022) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
 
 > Recién nacido pretérmino de 30 semanas de gestación (1,350 g) nacido por cesárea de urgencia sin esquema previo de maduración pulmonar fetal. A los 15 minutos de vida presenta quejido espiratorio audible, tiraje intercostal marcado, aleteo nasal y cianosis que mejora con oxígeno suplementario. Radiografía de tórax: bajo volumen pulmonar con patrón reticular fino en «vidrio despulido» y broncograma aéreo bilateral.
 
@@ -724,7 +724,7 @@
 
 ## 14. enarm_pedi_c014 — Gastroenterología pediátrica · Estenosis hipertrófica del píloro
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** GPC SS/IMSS Estenosis hipertrófica congénita del píloro (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** AAP / Hospital Pediatrics: National Trends in Infantile Hypertrophic Pyloric Stenosis (2019) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
 
 > Lactante masculino de 4 semanas de vida, primogénito, alimentado con fórmula. Presenta desde hace 6 días vómitos posprandiales inmediatos de contenido lácteo (no bilioso), progresivamente más intensos y «en proyectil», tras los cuales pide alimento con avidez. Exploración: mucosas secas, ondas peristálticas visibles en epigastrio y masa pequeña firme palpable en cuadrante superior derecho. Electrolitos: Na 133 mEq/L, K 2.9 mEq/L, Cl 84 mEq/L, HCO3 34 mEq/L, pH 7.51.
 
@@ -778,7 +778,7 @@
 
 ## 15. enarm_pedi_c015 — Infectología pediátrica · Neumonía adquirida en la comunidad (NAC)
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** PIDS/IDSA Pediatric Community-Acquired Pneumonia Guideline (2011) · GPC IMSS neumonía adquirida en la comunidad en niños (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom, urgencias
+**Troncal:** pedi · **Idioma:** es · **GPC:** PIDS/IDSA Pediatric Community-Acquired Pneumonia Guideline (2011) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom, urgencias
 
 > Preescolar de 4 años (16 kg) con esquema de vacunación completo que consulta por fiebre de 39 °C de 3 días de evolución, tos húmeda y taquipnea leve. A la exploración: FC 118 lpm, FR 44 rpm (taquipnea para su edad ≥ 40 rpm), SpO2 94 % aire ambiente, sin tiraje intercostal grave ni cianosis; estertores crepitantes y disminución del murmullo vesicular en base pulmonar derecha; tolera adecuadamente la vía oral.
 
@@ -832,7 +832,7 @@
 
 ## 16. enarm_pedi_c016 — Nefrología pediátrica · Síndrome nefrótico idiopático (enfermedad por cambios mínimos)
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** KDIGO Clinical Practice Guideline for Glomerular Diseases (2021/2024) · GPC IMSS síndrome nefrótico en pediatría (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** KDIGO Clinical Practice Guideline for Glomerular Diseases (2021/2024) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
 
 > Escolar de 5 años (18 kg) llevado a consulta por edema palpebral matutino desde hace 10 días que progresó a edema escrotal, ascitis y edema blando en miembros inferiores. TA 98/62 mmHg (percentil 50), sin hematuria macroscópica ni exantema. Laboratorios: albúmina sérica 1.8 g/dL, colesterol total 340 mg/dL, creatinina normal 0.4 mg/dL, C3/C4 normales, EGO con proteínas 4+ (índice proteína/creatinina 5.2 mg/mg) sin cilindros hemáticos.
 
@@ -886,7 +886,7 @@
 
 ## 17. enarm_pedi_c017 — Endocrinología pediátrica · Cetoacidosis diabética (CAD) pediátrica
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** ISPAD Clinical Practice Consensus Guidelines: DKA (2022) · DECISIONES-MEDICO filas 36–37 · GPC SSA/IMSS CAD pediátrica (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** ISPAD Clinical Practice Consensus Guidelines: DKA (2022) · DECISIONES-MEDICO filas 36–37 · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
 
 > Escolar de 10 años (32 kg) con poliuria, polidipsia y pérdida de peso de 3 semanas que llega a urgencias por vómito, dolor abdominal y respiración profunda de Kussmaul. TA 96/60 mmHg, FC 128 lpm, llenado capilar 2 s, consciente pero somnoliento. Laboratorios: glucosa 460 mg/dL, pH venoso 7.12, HCO3 9 mEq/L, cetonas séricas elevadas, sodio 133 mEq/L, potasio sérico inicial 3.1 mEq/L.
 
@@ -940,7 +940,7 @@
 
 ## 18. enarm_pedi_c018 — Infectología · Tos ferina (Bordetella pertussis)
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** CDC Pertussis Guidelines · GPC IMSS/SS Prevención, diagnóstico y tratamiento de tos ferina (clave y año POR PRECISAR) · **NOM:** NOM-017-SSA2-2012 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom, salud_publica
+**Troncal:** pedi · **Idioma:** es · **GPC:** CDC Pertussis Guidelines · NOM-036-SSA2-2012 · **NOM:** NOM-017-SSA2-2012 · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom, salud_publica
 
 > Lactante de 2 meses de vida (4.8 kg) que aún no inicia su esquema hexavalente de vacunación, madre sin vacunación Tdap durante el embarazo. Presentó rinorrea leve hace 10 días y desde hace 48 horas evoluciona con accesos de tos paroxística en «salvas» quintosas seguidos de estridor inspiratorio agudo («gallo»), cianosis facial transitoria y vómito emetizante posaccesos; afebril entre episodios. Biometría: leucocitos 36,000/mm³ con 78 % de linfocitos.
 
@@ -994,7 +994,7 @@
 
 ## 19. enarm_pedi_c019 — Hematología / Reumatología pediátrica · Vasculitis por IgA (Henoch-Schönlein)
 
-**Troncal:** pedi · **Idioma:** es · **GPC:** SHARE Consensus Recommendations for IgA Vasculitis / HSP (2019) · GPC IMSS púrpura de Henoch-Schönlein (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
+**Troncal:** pedi · **Idioma:** es · **GPC:** SHARE Consensus Recommendations for IgA Vasculitis / HSP (2019) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
 
 > Escolar masculino de 6 años que presentó cuadro catarral de vías respiratorias altas hace 10 días. Acude por aparición simétrica de lesiones purpúricas palpables no dolorosas en glúteos y caras posteriores de miembros pélvicos (no desaparecen a la vitropresión), artralgias con edema en tobillos y rodillas y dolor abdominal cólico leve. Biometría hemática: plaquetas 310,000/mm³, TP y TTP normales.
 

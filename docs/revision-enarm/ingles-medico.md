@@ -1,12 +1,12 @@
 # Inglés Médico — Casos seriados ENARM
 
-**Módulo:** ingles · **Estado:** Borrador · **Archivo:** `apps/enarm/data/ingles-medico.json` · **Casos:** 14 · **Reactivos:** 32 · **F/M/D:** 4/23/5 · **Inglés:** 32
+**Módulo:** ingles · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/ingles-medico.json` · **Casos:** 14 · **Reactivos:** 32 · **F/M/D:** 4/23/5 · **Inglés:** 32
 
 [← Volver al índice](LEEME.md)
 
 ## 1. enarm_ingles_c001 — Hematología · Anemia ferropénica
 
-**Troncal:** mi · **Idioma:** en · **GPC:** GPC IMSS: Prevención, diagnóstico y tratamiento de la anemia por deficiencia de hierro en adultos (año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** —
+**Troncal:** mi · **Idioma:** en · **GPC:** BSG Guidelines for the Management of Iron Deficiency Anaemia in Adults (Snook et al., Gut 2021) · AGA Clinical Practice Guideline (2020) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** —
 
 > A 32-year-old woman presents with fatigue, shortness of breath on exertion and brittle nails for 3 months. She reports heavy menstrual bleeding. On examination she has conjunctival pallor; vital signs are normal. Labs: hemoglobin 9.1 g/dL, mean corpuscular volume (MCV) 68 fL, red cell distribution width (RDW) increased, serum ferritin 6 ng/mL.
 
@@ -60,7 +60,7 @@
 
 ## 2. enarm_ingles_c002 — Otorrinolaringología pediátrica · Otitis media aguda
 
-**Troncal:** pedi · **Idioma:** en · **GPC:** AAP Clinical Practice Guideline: Diagnosis and Management of Acute Otitis Media (2013) · GPC IMSS otitis media aguda en pediatría (POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** —
+**Troncal:** pedi · **Idioma:** en · **GPC:** AAP Clinical Practice Guideline: Diagnosis and Management of Acute Otitis Media (2013) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** —
 
 > A 3-year-old boy is brought to the clinic with fever of 39 °C, irritability and right ear pain for 2 days, preceded by a runny nose. He has had no antibiotics in the past month and has no drug allergies. Otoscopy shows a red, bulging right tympanic membrane with decreased mobility.
 
@@ -114,7 +114,7 @@
 
 ## 3. enarm_ingles_c003 — Obstetricia · Infección urinaria en el embarazo
 
-**Troncal:** gyo · **Idioma:** en · **GPC:** GPC IMSS: Diagnóstico y tratamiento de la infección del tracto urinario en el embarazo (año POR PRECISAR) · USPSTF 2019 Asymptomatic Bacteriuria · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
+**Troncal:** gyo · **Idioma:** en · **GPC:** USPSTF Recommendation Statement: Asymptomatic Bacteriuria in Adults (2019) · IDSA Urinary Tract Infections Guidance · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** gpc_nom
 
 > A 24-year-old woman, gravida 1, at 14 weeks of gestation attends her first prenatal visit. She has no urinary symptoms and no fever. A routine urine culture grows more than 100,000 colony-forming units per mL of Escherichia coli, sensitive to cephalexin and nitrofurantoin.
 
@@ -168,7 +168,7 @@
 
 ## 4. enarm_ingles_c004 — Abdomen agudo · Úlcera péptica perforada
 
-**Troncal:** cx · **Idioma:** en · **GPC:** WSES Guidelines on perforated and bleeding peptic ulcer (2020) · GPC IMSS úlcera péptica complicada (POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** en · **GPC:** WSES Guidelines on perforated and bleeding peptic ulcer (2020) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias
 
 > A 55-year-old man with chronic knee pain who takes over-the-counter NSAIDs daily presents with sudden, severe epigastric pain that started 4 hours ago and is now generalized. He lies still on the stretcher. Blood pressure 104/68 mmHg, heart rate 112 bpm. The abdomen is rigid (board-like) with rebound tenderness and absent bowel sounds.
 
@@ -222,7 +222,7 @@
 
 ## 5. enarm_ingles_c005 — Neumología · Community-acquired pneumonia & CURB-65
 
-**Troncal:** mi · **Idioma:** en · **GPC:** ATS/IDSA Clinical Practice Guideline: Diagnosis and Treatment of Adults with Community-acquired Pneumonia (2019) · GPC IMSS neumonía adquirida en la comunidad (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
+**Troncal:** mi · **Idioma:** en · **GPC:** ATS/IDSA Clinical Practice Guideline: Diagnosis and Treatment of Adults with Community-acquired Pneumonia (2019) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias
 
 > A 68-year-old man is brought to the emergency department with fever, productive cough and new confusion for 2 days. On examination he is disoriented to time and place; BP 108/68 mmHg, HR 104 bpm, RR 24 breaths/min, temperature 38.7 °C, SpO2 90 % on room air. Chest radiograph shows right lower lobe consolidation. Labs: BUN 26 mg/dL, creatinine 1.4 mg/dL.
 
@@ -260,7 +260,7 @@
 
 ## 6. enarm_ingles_c006 — Trauma · Acute compartment syndrome
 
-**Troncal:** cx · **Idioma:** en · **GPC:** BOAST: Diagnosis and Management of Compartment Syndrome of the Limbs (2025) · AAOS Management of Acute Compartment Syndrome (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/tyo/ · **Etiquetas:** urgencias
+**Troncal:** cx · **Idioma:** en · **GPC:** BOAST: Diagnosis and Management of Compartment Syndrome of the Limbs (2025) · AAOS Management of Acute Compartment Syndrome · **NOM:** — · **Enlace Assist:** /apps/tyo/ · **Etiquetas:** urgencias
 
 > A 29-year-old man underwent closed reduction and circumferential below-knee cast placement 4 hours ago for a tibial shaft fracture. He now reports severe, escalating leg pain refractory to intravenous morphine. Passive dorsiflexion of the great toe reproduces excruciating pain. Dorsalis pedis pulse is still palpable, and capillary refill is 2 seconds.
 
@@ -298,7 +298,7 @@
 
 ## 7. enarm_ingles_c007 — Obstetricia · Severe preeclampsia & magnesium sulfate in renal impairment
 
-**Troncal:** gyo · **Idioma:** en · **GPC:** ACOG Practice Bulletin 222: Gestational Hypertension and Preeclampsia (2020) · GPC IMSS preeclampsia (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** gyo · **Idioma:** en · **GPC:** ACOG Practice Bulletin 222: Gestational Hypertension and Preeclampsia (2020) · GPC-IMSS-028-22 (2022) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
 
 > A 29-year-old woman at 35 weeks of gestation is admitted with severe preeclampsia (BP 168/108 mmHg, headache, visual scotomas). She receives a 4 g IV loading dose of magnesium sulfate. Two hours later, her serum creatinine returns at 1.6 mg/dL and urine output has dropped to 20 mL/h over the past 2 hours.
 
@@ -336,7 +336,7 @@
 
 ## 8. enarm_ingles_c008 — Infectología · Pediatric giardiasis vs amebiasis metronidazole dosing
 
-**Troncal:** pedi · **Idioma:** en · **GPC:** AAP Red Book: Giardiasis & Amebiasis (2024) · GPC IMSS infecciones intestinales parasitarias (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
+**Troncal:** pedi · **Idioma:** en · **GPC:** AAP Red Book: Giardiasis & Amebiasis (2024) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** gpc_nom
 
 > A 6-year-old boy weighing 20 kg presents with a 3-week history of foul-smelling greasy diarrhea, abdominal bloating, flatulence and poor weight gain without fever or bloody stools. Stool examination identifies trophozoites and cysts of Giardia duodenalis.
 
@@ -412,7 +412,7 @@
 
 ## 10. enarm_ingles_c010 — Pediatric Surgery · Ileocolic intussusception
 
-**Troncal:** pedi · **Idioma:** en · **GPC:** APS/AAP Pediatric Surgery Guidelines: Intussusception · GPC IMSS invaginación intestinal en pediatría (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** pedi · **Idioma:** en · **GPC:** APS/AAP Pediatric Surgery Guidelines: Intussusception · Kuppermann et al. (PECARN / Pediatrics 2011) · **NOM:** — · **Enlace Assist:** /apps/pedi/ · **Etiquetas:** urgencias, gpc_nom
 
 > An 8-month-old previously healthy boy is brought to the emergency department with sudden episodes of inconsolable crying and drawing his knees up to his abdomen lasting 2–3 minutes every 15–20 minutes, appearing lethargic between episodes. He had two episodes of non-bilious vomiting and one bloody, mucoid stool resembling 'currant jelly'. Physical exam reveals a sausage-shaped mass in the right upper quadrant with no peritoneal signs.
 
@@ -450,7 +450,7 @@
 
 ## 11. enarm_ingles_c011 — Rheumatology · Acute gout flare vs septic arthritis
 
-**Troncal:** mi · **Idioma:** en · **GPC:** ACR Guideline for the Management of Gout (2020) · GPC IMSS artritis gotosa aguda (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** mi · **Idioma:** en · **GPC:** ACR Guideline for the Management of Gout (2020) · **NOM:** — · **Enlace Assist:** /apps/mi/ · **Etiquetas:** urgencias, gpc_nom
 
 > A 55-year-old man with obesity, hypertension on hydrochlorothiazide and chronic kidney disease stage 3a wakes up with severe pain, warmth, erythema and swelling in his right first metatarsophalangeal joint (podagra) over the last 8 hours. Temperature is 37.6 °C. He had two similar self-limited episodes in the past year after heavy alcohol intake.
 
@@ -488,7 +488,7 @@
 
 ## 12. enarm_ingles_c012 — Obstetrics & Gynecology · Postpartum endometritis
 
-**Troncal:** gyo · **Idioma:** en · **GPC:** ACOG Postpartum Infection Guidance · GPC IMSS infección puerperal (clave y año POR PRECISAR) · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** gyo · **Idioma:** en · **GPC:** ACOG Postpartum Infection Guidance · **NOM:** NOM-007-SSA2-2016 · **Enlace Assist:** /apps/gyo/ · **Etiquetas:** urgencias, gpc_nom
 
 > A 26-year-old woman on postoperative day 2 after an emergency cesarean delivery performed following 20 hours of ruptured membranes develops fever of 38.7 °C, chills, lower abdominal pain and malaise. On physical exam, the surgical incision is clean and dry without erythema or fluctuance, lungs are clear, breasts are soft without focal redness, and the uterine fundus is boggy and markedly tender with foul-smelling lochia.
 
@@ -526,7 +526,7 @@
 
 ## 13. enarm_ingles_c013 — Toxicology / Emergency · Organophosphate poisoning
 
-**Troncal:** mi · **Idioma:** en · **GPC:** WHO / Clinical Toxicology Guidelines for Organophosphorus Pesticide Poisoning · GPC SS intoxicación por plaguicidas (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** mi · **Idioma:** en · **GPC:** WHO / Clinical Toxicology Guidelines for Organophosphorus Pesticide Poisoning · **NOM:** — · **Enlace Assist:** /apps/urg/ · **Etiquetas:** urgencias, gpc_nom
 
 > A 42-year-old agricultural worker is brought to the emergency department 1 hour after accidental skin and inhalational exposure to an insecticide concentrate. He is diaphoretic, confused and in severe respiratory distress with copious frothy bronchial secretions, pinpoint pupils (miosis), lacrimation, salivation, urinary incontinence, diffuse wheezing, heart rate 44/min, BP 84/50 mmHg and muscle fasciculations.
 
@@ -564,7 +564,7 @@
 
 ## 14. enarm_ingles_c014 — Hepatobiliary Surgery · Acute ascending cholangitis (Tokyo TG18)
 
-**Troncal:** cx · **Idioma:** en · **GPC:** Tokyo Guidelines 2018 (TG18) for Acute Cholangitis · GPC IMSS colangitis aguda (clave y año POR PRECISAR) · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias, gpc_nom
+**Troncal:** cx · **Idioma:** en · **GPC:** Tokyo Guidelines 2018 (TG18) for Acute Cholangitis · **NOM:** — · **Enlace Assist:** /apps/cx/ · **Etiquetas:** urgencias, gpc_nom
 
 > A 69-year-old woman with history of gallstones presents to the emergency room with right upper quadrant abdominal pain, high fever (39.4 °C) with rigors and progressive jaundice (Charcot triad), now complicated by confusion and hypotension (BP 82/48 mmHg, Reynolds pentad). Labs: total bilirubin 6.8 mg/dL, alkaline phosphatase 410 U/L, WBC 21,000/mm³, creatinine 2.1 mg/dL and platelets 82,000/mm³.
 

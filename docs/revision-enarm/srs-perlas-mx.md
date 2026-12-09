@@ -1,6 +1,6 @@
 # Perlas ENARM México — mazos de repaso espaciado
 
-**Módulo:** srs · **Estado:** Borrador · **Archivo:** `apps/enarm/data/srs-perlas-mx.json` · **Perlas:** 66 · **Mazos:** 6
+**Módulo:** srs · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/enarm/data/srs-perlas-mx.json` · **Perlas:** 66 · **Mazos:** 6
 
 [← Volver al índice](LEEME.md)
 
@@ -25,16 +25,16 @@ _Normas oficiales que más se preguntan_
 
 _Esquema pediátrico, embarazo, adulto mayor y contraindicaciones_
 
-- **enarm_p_vacunacion_001.** BCG: edad, vía y sitio → Al nacer (dosis única), intradérmica, región deltoidea del brazo derecho. _(Ref.: CENSIA · Esquema de vacunación vigente (año POR PRECISAR))_
-- **enarm_p_vacunacion_002.** Hepatitis B en el recién nacido → Primera dosis al nacimiento (idealmente en las primeras 12–24 horas); el esquema se completa con la vacuna hexavalente. _(Ref.: CENSIA · Esquema de vacunación vigente (año POR PRECISAR))_
-- **enarm_p_vacunacion_003.** Hexavalente (DPaT + VIP + Hib + HB): edades → 2, 4, 6 y 18 meses. _(Ref.: CENSIA · Esquema de vacunación vigente (año POR PRECISAR))_
-- **enarm_p_vacunacion_004.** Neumocócica conjugada en lactantes: edades → 2, 4 y 12 meses. _(Ref.: CENSIA · Esquema de vacunación vigente (año POR PRECISAR))_
-- **enarm_p_vacunacion_005.** SRP (sarampión, rubéola, parotiditis): edades en el esquema actual → 12 y 18 meses (la segunda dosis se adelantó de los 6 años a los 18 meses; confirmar año del cambio: POR PRECISAR). _(Ref.: CENSIA · Esquema de vacunación vigente)_
-- **enarm_p_vacunacion_006.** DPT: refuerzo → A los 4 años. _(Ref.: CENSIA · Esquema de vacunación vigente (año POR PRECISAR))_
-- **enarm_p_vacunacion_007.** Vacunas recomendadas en la embarazada → Tdpa en cada embarazo a partir de la semana 20 (ventana exacta POR PRECISAR); influenza estacional en cualquier trimestre; COVID-19 según el lineamiento vigente. Contraindicadas las de virus vivos (SRP, varicela). _(Ref.: CENSIA · Lineamientos de vacunación en el embarazo (año POR PRECISAR))_
-- **enarm_p_vacunacion_008.** Adulto de 65 años o más: vacunas clave → Neumocócica (polisacárida 23-valente o conjugada según disponibilidad) e influenza anual; Td de refuerzo cada 10 años; COVID-19 según el lineamiento vigente (POR PRECISAR). _(Ref.: CENSIA · Esquema del adulto mayor (año POR PRECISAR))_
+- **enarm_p_vacunacion_001.** BCG: edad, vía y sitio → Al nacer (dosis única), intradérmica, región deltoidea del brazo derecho. _(Ref.: NOM-036-SSA2-2012 · CENSIA Programa de Vacunación Universal (esquema vigente México))_
+- **enarm_p_vacunacion_002.** Hepatitis B en el recién nacido → Primera dosis al nacimiento (idealmente en las primeras 12–24 horas); el esquema se completa con la vacuna hexavalente. _(Ref.: NOM-036-SSA2-2012 · CENSIA Programa de Vacunación Universal (esquema vigente México))_
+- **enarm_p_vacunacion_003.** Hexavalente (DPaT + VIP + Hib + HB): edades → 2, 4, 6 y 18 meses. _(Ref.: NOM-036-SSA2-2012 · CENSIA Programa de Vacunación Universal (esquema vigente México))_
+- **enarm_p_vacunacion_004.** Neumocócica conjugada en lactantes: edades → 2, 4 y 12 meses. _(Ref.: NOM-036-SSA2-2012 · CENSIA Programa de Vacunación Universal (esquema vigente México))_
+- **enarm_p_vacunacion_005.** SRP (sarampión, rubéola, parotiditis): edades en el esquema actual → 12 y 18 meses (en la actualización CENSIA aplicable desde la cohorte nacida en julio de 2020 la segunda dosis se adelantó de los 6 años a los 18 meses). _(Ref.: CENSIA · Esquema de vacunación vigente)_
+- **enarm_p_vacunacion_006.** DPT: refuerzo → A los 4 años. _(Ref.: NOM-036-SSA2-2012 · CENSIA Programa de Vacunación Universal (esquema vigente México))_
+- **enarm_p_vacunacion_007.** Vacunas recomendadas en la embarazada → Tdpa en cada embarazo a partir de la semana 20 (preferentemente entre las semanas 27 y 36 de gestación según lineamiento CENSIA); influenza estacional en cualquier trimestre; COVID-19 según el lineamiento vigente. Contraindicadas las de virus vivos (SRP, varicela). _(Ref.: NOM-036-SSA2-2012 · CENSIA Lineamientos de vacunación en el embarazo)_
+- **enarm_p_vacunacion_008.** Adulto de 65 años o más: vacunas clave → Neumocócica (polisacárida 23-valente o conjugada según disponibilidad) e influenza anual; Td de refuerzo cada 10 años; COVID-19 según el lineamiento CENSIA vigente para adulto mayor. _(Ref.: NOM-036-SSA2-2012 · CENSIA Esquema del adulto mayor)_
 - **enarm_p_vacunacion_009.** Influenza en niños de 6 meses a 8 años que se vacunan por primera vez → Dos dosis separadas por 4 semanas; después, una dosis anual. _(Ref.: CENSIA · Lineamientos de influenza estacional)_
-- **enarm_p_vacunacion_010.** Rotavirus: límites de edad → Primera dosis a los 2 meses; no iniciar después de las 14 semanas 6 días ni aplicar dosis después de los 8 meses de edad. Número de dosis según el biológico (POR PRECISAR el vigente). _(Ref.: CENSIA · Esquema de vacunación vigente)_
+- **enarm_p_vacunacion_010.** Rotavirus: límites de edad → Primera dosis a los 2 meses; no iniciar después de las 14 semanas 6 días ni aplicar dosis después de los 8 meses de edad. Número de dosis (2 o 3) según el biológico disponible en el esquema nacional vigente. _(Ref.: CENSIA · Esquema de vacunación vigente)_
 
 ## Candados y contraindicaciones (11)
 
@@ -63,7 +63,7 @@ _Cortes diagnósticos, severidad y fórmulas_
 - **enarm_p_umbrales_005.** Peritonitis bacteriana espontánea: corte diagnóstico → Neutrófilos (PMN) ≥ 250/mm³ en líquido de ascitis. _(Ref.: AASLD 2021)_
 - **enarm_p_umbrales_006.** Glasgow que indica asegurar la vía aérea → ≤ 8. _(Ref.: ATLS 11.ª ed. (2025))_
 - **enarm_p_umbrales_007.** CURB-65 en neumonía: decisión → 0–1 ambulatorio; 2 hospitalizar; ≥ 3 grave (considerar UCI con 4–5). _(Ref.: BTS · GPC NAC)_
-- **enarm_p_umbrales_008.** Fórmula de Parkland y meta de diuresis en adulto → Parkland clásica: 4 mL × kg × % SCQ en 24 h (mitad en las primeras 8 h desde la quemadura). ATLS: inicio con 2 mL/kg/% SCQ en adulto, 3 mL en niños, 4 mL en eléctrica. Diuresis 0.5 mL/kg/h (niño < 30 kg: 1 mL/kg/h). _(Ref.: ATLS 11.ª ed. (2025; POR PRECISAR) · Parkland)_
+- **enarm_p_umbrales_008.** Fórmula de Parkland y meta de diuresis en adulto → Parkland clásica: 4 mL × kg × % SCQ en 24 h (mitad en las primeras 8 h desde la quemadura). ATLS: inicio con 2 mL/kg/% SCQ en adulto, 3 mL en niños, 4 mL en eléctrica. Diuresis 0.5 mL/kg/h (niño < 30 kg: 1 mL/kg/h). _(Ref.: ATLS 11.ª ed. (ACS, 2025) · Parkland)_
 - **enarm_p_umbrales_009.** Anemia según OMS (hemoglobina) → < 13 g/dL hombres; < 12 mujeres no embarazadas; < 11 en el 1.er y 3.er trimestre del embarazo y < 10.5 en el 2.º (a nivel del mar). _(Ref.: OMS 2024 hemoglobina)_
 - **enarm_p_umbrales_010.** Enfermedad de Kawasaki completa → Fiebre ≥ 5 días + ≥ 4 de 5: conjuntivitis no exudativa, cambios orales, exantema, cambios en extremidades, adenopatía cervical ≥ 1.5 cm. _(Ref.: AHA 2017)_
 - **enarm_p_umbrales_011.** qSOFA (tamizaje de mal pronóstico en sepsis) → ≥ 2 de: FR ≥ 22, alteración del estado mental, PAS ≤ 100 mmHg. (No se recomienda como única herramienta de tamizaje.) _(Ref.: Sepsis-3 · Surviving Sepsis Campaign 2021)_
