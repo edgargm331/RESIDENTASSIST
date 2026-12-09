@@ -34,6 +34,12 @@
 | enarm | `mi-alto-rendimiento.json` | borrador | 25 | 78 | 0 |
 | enarm | `pedi-alto-rendimiento.json` | borrador | 20 | 61 | 0 |
 | enarm | `srs-perlas-mx.json` | borrador | 0 | 0 | 72 |
+| enarm | `srs-perlas-vol1-5.json` | borrador | 0 | 0 | 1086 |
+| enarm | `vol1-enarm.json` | borrador | 91 | 289 | 0 |
+| enarm | `vol2-enarm.json` | borrador | 91 | 283 | 0 |
+| enarm | `vol3-enarm.json` | borrador | 91 | 280 | 0 |
+| enarm | `vol4-enarm.json` | borrador | 90 | 288 | 0 |
+| enarm | `vol5-enarm.json` | borrador | 90 | 288 | 0 |
 | usmle | `med.json` | borrador | 18 | 20 | 0 |
 | usmle | `obgyn.json` | borrador | 5 | 5 | 0 |
 | usmle | `peds.json` | borrador | 7 | 8 | 0 |
@@ -51,7 +57,7 @@
 
 ## Meta de la Fase 1
 
-- **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: 280 reactivos, 0 aprobados.
+- **ENARM:** un simulacro completo de 280 reactivos aprobado. Hoy: 1708 reactivos, 0 aprobados.
 - **Study:** los 10 temas de TyO en revisión aprobados; después las troncales (MI, Cx, GyO, Pedi).
 - **Orden sugerido de revisión:** primero lo que ya está «en revisión», luego troncales con más borradores.
 
