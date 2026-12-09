@@ -1,4 +1,4 @@
-# Resident Assist — estado y decisiones (9 dic 2026, Hub v0.24 · main)
+# Resident Assist — estado y decisiones (9 dic 2026, Hub v0.25 · main)
 
 > Plan vigente por fases: `docs/PLAN-MAESTRO.md`. Decisiones clínicas aprobadas: `docs/DECISIONES-MEDICO.md`.
 
@@ -6,7 +6,7 @@
 
 | Pieza | Dónde | Versión |
 |---|---|---|
-| Hub | repo `edgargm331/residentassist` (`main`, `residentassist.app`) | v0.24, 21 módulos activos (lanzador editorial Base44, Vara de Esculapio, CIE-10 OMS 14,259 códigos, Catálogos DGIS offline `#modal-dgis` [`core/ra-dgis-1.0.js`: CIE-9-MC, CLUES, CNIS], métricas locales Modo A `core/ra-metrics-1.0.js`, modal legal offline `#modal-legal` [fila 115], modal E2EE `#modal-cloud` [Resident ID, `RAE2EE 1.0`, `RASync 1.0`, Planes Stripe MX `RACloud 1.0` con NOM-151, Clínica multiusuario E2EE `RAClinic 1.0`, ARCO/NOM-024 y CFDI 4.0, filas 116–118], modal Fase 4 `#modal-fase4` [`RARagSearch 1.0.1` + `RARagCalc 1.0`, `RAFhirR4 1.0.1` local, `RANom151 1.0` SHA-256]) + página pública [`citas/index.html`](../citas/index.html) |
+| Hub + Inicio + Acceso | repo `edgargm331/residentassist` (`main`, `residentassist.app`) | v0.25, 21 módulos activos (lanzador editorial Base44, [`inicio/index.html`](../inicio/index.html) portada con planes MXN, [`acceso/index.html`](../acceso/index.html) registro/login OTP y Passkey sin guardar tokens en storage, [`core/ra-plans-1.0.js`](../core/ra-plans-1.0.js) panel dinámico `#plan-session-bar` y `#sec-plan-workspace` por plan activo, Vara de Esculapio, CIE-10 OMS 14,259 códigos, Catálogos DGIS offline `#modal-dgis`, métricas locales Modo A, modal legal offline `#modal-legal` [fila 115], modal E2EE `#modal-cloud` [filas 116–118], modal Fase 4 `#modal-fase4`) + página pública [`citas/index.html`](../citas/index.html) |
 | MG | `residentassist.app/apps/mg/` | v1.13 (149 pruebas, Materno-infantil `NOM-007`/`NOM-031`/CENSIA, Documentos clínicos `NOM-004 §9` [certificado/constancia/incapacidad/referencia], Protocolos ambulatorios [Obesidad `NOM-008`, Adulto mayor STEADI/Beers 2023, Respiratorio ambulatorio], cita FDA/UE rosuvastatina TFG < 30, botón «Estudiar este tema» `RAStudyLink 1.0`, Prevención del adulto, Salud mental y adicciones, piloto Escriba 1.1 con audio + nota a Expediente, 65 plantillas, CIE-10 OMS, `ra-estricto` RACore 1.2, historia clínica NOM-004) |
 | GyO | `residentassist.app/apps/gyo/` | v1.22 (85 pruebas, botón «Estudiar este tema» `RAStudyLink 1.0`, Historia Clínica NOM-004 `RAHCUi 1.0` gineco-obstétrica, ficha rápida obstétrica, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, anonimizado `ra-estricto`) |
 | MI | `residentassist.app/apps/mi/` | v1.22 (86 pruebas, Historia Clínica NOM-004 `RAHCUi 1.0`, botón «Estudiar este tema» `RAStudyLink 1.0`, ficha rápida, Escriba 1.1 audio/consentimiento/AbortController, nota a Expediente, anonimizado `ra-estricto`) |

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Resident Assist — Plataforma clínica offline-first y ecosistema médico E2EE en México: 21 módulos gratuitos en dispositivo, sincronización estudio/guardia y Consultorio Lite." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <title>Resident Assist — Plataforma Clínica por Especialidades · Inicio</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ra_v1_theme");
+        var dark = t !== "light";
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        document.documentElement.dataset.initTheme = dark ? "dark" : "light";
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "Crimson Pro";
+      src: url("../fonts/crimson-pro.woff2") format("woff2");
+      font-weight: 500 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Commissioner";
+      src: url("../fonts/commissioner.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #f6f3ee;
+      --bg-alt: #efeae2;
+      --card: #ffffff;
+      --card-2: #f3efe8;
+      --inset: #f3f0ea;
+      --text: #1b1814;
+      --text-2: #3b352d;
+      --muted: #6f685e;
+      --line: rgba(40, 30, 15, 0.10);
+      --line-2: rgba(40, 30, 15, 0.17);
+      --tint-1: rgba(40, 30, 15, 0.03);
+      --tint-2: rgba(40, 30, 15, 0.06);
+      --gold: #b7862c;
+      --gold-2: #d4a74e;
+      --gold-text: #7f5c12;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(183, 134, 44, 0.11);
+      --gold-line: rgba(183, 134, 44, 0.42);
+      --glow: rgba(214, 165, 64, 0.13);
+      --header-bg: rgba(246, 243, 238, 0.88);
+      --ok-bg: rgba(34, 139, 94, 0.10);
+      --ok-line: rgba(34, 139, 94, 0.28);
+      --ok-ink: #1f6b47;
+      --shadow: 0 12px 30px rgba(60, 45, 20, 0.07);
+      --font: "Commissioner", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-display: "Crimson Pro", Georgia, serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --gutter: max(16px, calc((100% - 1160px) / 2));
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.dark {
+      --bg: #0b0b0c;
+      --bg-alt: #100f10;
+      --card: #141314;
+      --card-2: #1b1a1a;
+      --inset: #0b0a0c;
+      --text: #f3f1ee;
+      --text-2: #d9d4cc;
+      --muted: #9a948c;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.14);
+      --tint-1: rgba(255, 255, 255, 0.03);
+      --tint-2: rgba(255, 255, 255, 0.06);
+      --gold: #d6a540;
+      --gold-2: #e3b862;
+      --gold-text: #d6a540;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(214, 165, 64, 0.12);
+      --gold-line: rgba(214, 165, 64, 0.42);
+      --glow: rgba(214, 165, 64, 0.10);
+      --header-bg: rgba(11, 11, 12, 0.86);
+      --ok-bg: rgba(63, 191, 143, 0.10);
+      --ok-line: rgba(63, 191, 143, 0.28);
+      --ok-ink: #9fe3c4;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 14.5px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(62% 38% at 14% 12%, var(--glow), transparent 72%),
+        radial-gradient(48% 32% at 86% 86%, var(--glow), transparent 74%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* Header */
+    .top-hd {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: saturate(170%) blur(18px);
+      backdrop-filter: saturate(170%) blur(18px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px;
+    }
+    .top-hd-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px var(--gold-line); }
+    .brand-copy { min-width: 0; }
+    .domain-lbl { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .brand-name { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ver-pill { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); flex: none; }
+    .hd-nav { display: none; align-items: center; gap: 22px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+    @media (min-width: 860px) { .hd-nav { display: flex; } }
+    .hd-nav a:hover { color: var(--gold-text); }
+    .hd-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+    .hbtn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--tint-1); color: var(--text); font-size: 12.5px; font-weight: 600; white-space: nowrap;
+      transition: transform 0.16s var(--ease), border-color 0.18s var(--ease);
+    }
+    .hbtn:hover { border-color: var(--gold-line); }
+    .hbtn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); border-color: transparent; font-weight: 700; }
+    .hbtn-round { width: 38px; padding: 0; }
+    @media (max-width: 520px) {
+      .domain-lbl, .ver-pill { display: none; }
+      .brand img { width: 30px; height: 30px; border-radius: 8px; }
+      .brand-name { font-size: 16.5px; }
+      .hbtn { min-height: 34px; padding: 0 10px; font-size: 11.5px; }
+      .hbtn-round { width: 34px; padding: 0; }
+    }
+
+    main { position: relative; z-index: 1; padding-bottom: 44px; }
+    .sec { padding: 30px var(--gutter) 12px; }
+    .kicker { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); font-weight: 700; }
+
+    /* Hero */
+    .hero { padding: 28px var(--gutter) 20px; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.3fr 0.7fr; } }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(34px, 5.4vw, 60px); font-weight: 600;
+      letter-spacing: -0.025em; line-height: 0.99; margin-top: 10px; max-width: 17ch;
+    }
+    .hero-it { font-style: italic; font-weight: 500; }
+    .hero-sub { font-size: 15.5px; color: var(--text-2); max-width: 56ch; margin-top: 14px; line-height: 1.55; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 700;
+      transition: transform 0.16s var(--ease), border-color 0.18s var(--ease);
+    }
+    .btn:hover { border-color: var(--gold-line); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--gold-ink); box-shadow: 0 8px 20px rgba(183, 134, 44, 0.25); }
+    .btn-ghost { background: transparent; border-style: dashed; color: var(--text-2); }
+    .btn-sm { min-height: 38px; padding: 7px 15px; font-size: 12.5px; }
+
+    .proof-card {
+      background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 20px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    }
+    .proof-item { padding: 12px; border-radius: 16px; background: var(--tint-1); border: 1px solid var(--line); }
+    .proof-item b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--gold-text); line-height: 1.05; }
+    .proof-item span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(26px, 3.8vw, 38px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.06; margin-top: 4px; }
+
+    /* Pillars */
+    .pillars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    @media (min-width: 760px) { .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .pillar {
+      background: var(--card); border: 1px solid var(--line-2); border-radius: 24px; padding: 20px;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+    }
+    .pillar-num { font-family: var(--mono); font-size: 11px; color: var(--gold-text); font-weight: 700; }
+    .pillar h3 { font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.1; }
+    .pillar p { font-size: 13.5px; color: var(--text-2); line-height: 1.5; }
+    .pillar-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .mini-tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--tint-1); border: 1px solid var(--line); color: var(--muted); }
+
+    /* Billing toggle & Plan cards */
+    .bill-switch {
+      display: inline-flex; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line-2); gap: 4px; max-width: 100%;
+    }
+    .pill {
+      min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid transparent;
+      background: transparent; color: var(--text-2); font-size: 12.5px; font-weight: 600;
+    }
+    .pill.active { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); font-weight: 700; }
+
+    .plans-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    @media (min-width: 680px) { .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1080px) { .plans-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .p-card {
+      background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
+    }
+    .p-card.featured { border-color: var(--gold-line); background-image: radial-gradient(95% 45% at 50% 0%, var(--gold-soft), transparent 70%); }
+    .p-badge { align-self: flex-start; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); }
+    .p-card h3 { font-family: var(--font-display); font-size: 25px; font-weight: 600; line-height: 1.08; }
+    .p-price { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--gold-text); }
+    .p-tag { font-size: 12.8px; color: var(--text-2); line-height: 1.45; }
+    .p-list { list-style: none; padding: 10px 0 0; margin: 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: var(--text-2); }
+    .p-list li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.38; }
+    .p-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok-ink); }
+    .p-dot.lock { background: var(--tint-2); border-color: var(--line); color: var(--muted); }
+    .p-foot { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .p-foot .btn { width: 100%; }
+
+    /* Privacy block */
+    .priv-card {
+      background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 22px;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; box-shadow: var(--shadow);
+    }
+    @media (min-width: 820px) { .priv-card { grid-template-columns: 1.1fr 0.9fr; } }
+    .priv-list { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--text-2); }
+    .priv-box { padding: 16px; border-radius: 18px; background: var(--tint-1); border: 1px solid var(--line); font-size: 12.8px; color: var(--text-2); line-height: 1.55; }
+
+    footer {
+      border-top: 1px solid var(--line); background: var(--bg-alt);
+      padding: 26px var(--gutter) calc(34px + env(safe-area-inset-bottom));
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 12.5px; color: var(--muted);
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 600; color: var(--text-2); }
+    .foot-links a:hover { color: var(--gold-text); }
+  </style>
+</head>
+<body class="dark">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  </svg>
+
+  <header class="top-hd">
+    <div class="top-hd-in">
+      <a class="brand" href="./">
+        <img src="../icon.svg" alt="Resident Assist" />
+        <div class="brand-copy">
+          <span class="domain-lbl">residentassist.app · México</span>
+          <div class="brand-row"><span class="brand-name">Resident Assist</span><span class="ver-pill">v0.25</span></div>
+        </div>
+      </a>
+      <nav class="hd-nav" aria-label="Navegación de inicio">
+        <a href="#sec-pilares">Módulos</a>
+        <a href="#sec-planes">Planes MXN</a>
+        <a href="#sec-privacidad">Privacidad</a>
+        <a href="../">Panel Clínico</a>
+      </nav>
+      <div class="hd-actions">
+        <a class="hbtn" href="../acceso/?modo=login" id="nav-login-btn">Iniciar sesión</a>
+        <a class="hbtn hbtn-primary" href="../acceso/?modo=registro" id="nav-register-btn">Crear cuenta</a>
+        <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">01 · Plataforma Clínica para México · Offline-First + E2EE</span>
+          <h1>Medicina de guardia, estudio y consultorio <span class="gold-text hero-it">sin fricción.</span></h1>
+          <p class="hero-sub">21 módulos clínicos y de certificación que funcionan 100 % sin conexión en tu dispositivo (siempre gratis), con sincronización cifrada extremo a extremo, Historia Clínica NOM-004, HL7 FHIR R4 y Consultorio Lite según tu plan.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" id="cta-hero-register" href="../acceso/?modo=registro">Crear cuenta gratis <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn" id="cta-hero-login" href="../acceso/?modo=login">Iniciar sesión</a>
+            <a class="btn btn-ghost" id="cta-hero-offline" href="../">Entrar sin cuenta (Offline)</a>
+          </div>
+        </div>
+        <div class="proof-card" aria-label="Resumen de capacidades">
+          <div class="proof-item"><b>21</b><span>Módulos offline activos</span></div>
+          <div class="proof-item"><b>15</b><span>Especialidades médicas MX</span></div>
+          <div class="proof-item"><b>AES-GCM</b><span>Bóveda E2EE zero-knowledge</span></div>
+          <div class="proof-item"><b>NOM-004</b><span>FHIR R4 y sellos SHA-256</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-pilares">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">02 · Tu carrera médica completa</span>
+          <h2>Un panel que crece con tu etapa clínica</h2>
+        </div>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <span class="pillar-num">PILAR 01 · ESTUDIO Y EXAMEN</span>
+          <h3>ENARM, USMLE, MIR y PUEM</h3>
+          <p>Motor de repaso SM-2, simulacros completos, planes de 14 días vinculados a Ritmo y buscador RAG local únicamente sobre 120 temas aprobados.</p>
+          <div class="pillar-tags"><span class="mini-tag">1,708 reactivos ENARM</span><span class="mini-tag">SM-2</span><span class="mini-tag">Audio offline</span></div>
+        </article>
+        <article class="pillar">
+          <span class="pillar-num">PILAR 02 · GUARDIA HOSPITALARIA</span>
+          <h3>15 especialidades con candados reales</h3>
+          <p>Calculadoras determinísticas (dosis pediátricas mg/kg → mL, infusiones, gasometría, electrolitos, escalas validadas), CIE-10 OMS, DGIS y notas NOM-004.</p>
+          <div class="pillar-tags"><span class="mini-tag">Sin red en quirófano</span><span class="mini-tag">Anonimizado IA</span><span class="mini-tag">Escriba 1.1</span></div>
+        </article>
+        <article class="pillar">
+          <span class="pillar-num">PILAR 03 · CONSULTORIO PRIVADO</span>
+          <h3>Recetario, Citas y Clínica E2EE</h3>
+          <p>Recetas Art. 29–30 RIS, agenda pública en /citas/ sin PII clínica con exportación .ics, clínica multiusuario ECDH P-256, derechos ARCO y CFDI 4.0 exento de IVA.</p>
+          <div class="pillar-tags"><span class="mini-tag">HL7 FHIR R4</span><span class="mini-tag">NOM-151 SHA-256</span><span class="mini-tag">CFDI 4.0</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-planes">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">03 · Planes en pesos mexicanos (MXN)</span>
+          <h2>Comienza gratis offline; activa nube cuando la necesites</h2>
+        </div>
+        <div class="bill-switch" role="group" aria-label="Periodo de facturación">
+          <button type="button" class="pill active" id="btn-bill-month">Mensual</button>
+          <button type="button" class="pill" id="btn-bill-year">Anual (ahorra ~25 %)</button>
+        </div>
+      </div>
+      <div class="plans-grid" id="landing-plans-grid"></div>
+    </section>
+
+    <section class="sec" id="sec-privacidad">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">04 · Privacidad LFPDPPP y transparencia regulatoria</span>
+          <h2>Diseñado para proteger al médico y al paciente</h2>
+        </div>
+      </div>
+      <div class="priv-card">
+        <div>
+          <h3 style="font-family:var(--font-display);font-size:24px;font-weight:600">Arquitectura zero-knowledge</h3>
+          <ul class="priv-list">
+            <li><strong>Cero expedientes legibles en servidor:</strong> tu bóveda E2EE cifra todo en el navegador con AES-GCM 256 antes de sincronizar.</li>
+            <li><strong>Rol de Recepción aislado:</strong> en clínicas multiusuario, recepción gestiona agenda operativa sin recibir llaves criptográficas ni diagnósticos.</li>
+            <li><strong>Respeto a límites regulatorios:</strong> FHIR R4 es interoperabilidad técnica local; los sellos SHA-256 no sustituyen constancia NOM-151 hasta integrar PSC acreditado y el timbrado CFDI requiere PAC autorizado.</li>
+          </ul>
+        </div>
+        <div class="priv-box">
+          <strong>Responsable legal (LFPDPPP):</strong><br/>
+          Dr. Edgar Leonardo Garduño Martínez<br/>
+          Calle Álvaro Obregón 366, Moroleón, Guanajuato, México<br/>
+          Contacto ARCO: <strong>edgargm331@gmail.com</strong> · Tel. <strong>442 506 2370</strong><br/><br/>
+          Herramienta de apoyo documental y educativo. No sustituye el juicio clínico ni constituye dispositivo médico.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Resident Assist · v0.25 · Hecho en México · Uso 100 % offline gratuito en un dispositivo</div>
+    <div class="foot-links">
+      <a href="../">Abrir Panel Clínico</a>
+      <a href="../acceso/?modo=login">Iniciar sesión</a>
+      <a href="../acceso/?modo=registro">Crear cuenta</a>
+      <a href="../citas/">Portal público de citas</a>
+    </div>
+  </footer>
+
+  <script src="../core/ra-plans-1.0.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      };
+      var interval = "month";
+
+      function applyTheme(dark, persist) {
+        document.body.classList.toggle("dark", dark);
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        var mc = $("meta-theme-color");
+        if (mc) mc.setAttribute("content", dark ? "#0b0b0c" : "#f6f3ee");
+        if ($("btn-theme")) {
+          $("btn-theme").innerHTML = '<svg class="ic"><use href="#i-' + (dark ? "sun" : "moon") + '"/></svg>';
+        }
+        if (persist) {
+          try { localStorage.setItem("ra_v1_theme", dark ? "dark" : "light"); } catch (_) {}
+        }
+      }
+
+      if ($("btn-theme")) {
+        $("btn-theme").addEventListener("click", function () {
+          applyTheme(!document.body.classList.contains("dark"), true);
+        });
+      }
+
+      function renderPlans() {
+        var grid = $("landing-plans-grid");
+        var P = window.RAPlans;
+        if (!grid || !P) return;
+        var plans = P.listPlans();
+        grid.innerHTML = plans.map(function (p) {
+          var caps = P.getCapabilities(p.id);
+          var featured = p.id === "residente" ? " featured" : "";
+          var priceTxt = P.formatPrice(p.id, interval);
+          var ctaHtml = p.id === "free"
+            ? '<a class="btn btn-primary btn-sm" href="../acceso/?modo=registro&plan=free" data-plan-cta="free">Crear cuenta gratis</a><a class="btn btn-sm" href="../">Entrar sin cuenta</a>'
+            : '<a class="btn btn-primary btn-sm" href="../acceso/?modo=registro&plan=' + esc(p.id) + '" data-plan-cta="' + esc(p.id) + '">Elegir ' + esc(p.name) + '</a>';
+          var capItems = caps.map(function (c) {
+            return '<li><span class="p-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.58") + '">' + esc(c.title) + '</span></li>';
+          }).join("");
+          return '<article class="p-card' + featured + '" data-landing-plan="' + esc(p.id) + '">' +
+            '<span class="p-badge">' + esc(p.badge) + '</span>' +
+            '<h3>' + esc(p.name) + '</h3>' +
+            '<div class="p-price">' + esc(priceTxt) + '</div>' +
+            '<p class="p-tag">' + esc(p.tagline) + '</p>' +
+            '<ul class="p-list">' + capItems + '</ul>' +
+            '<div class="p-foot">' + ctaHtml + '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      if ($("btn-bill-month")) {
+        $("btn-bill-month").addEventListener("click", function () {
+          interval = "month";
+          $("btn-bill-month").classList.add("active");
+          $("btn-bill-year").classList.remove("active");
+          renderPlans();
+        });
+      }
+      if ($("btn-bill-year")) {
+        $("btn-bill-year").addEventListener("click", function () {
+          interval = "year";
+          $("btn-bill-year").classList.add("active");
+          $("btn-bill-month").classList.remove("active");
+          renderPlans();
+        });
+      }
+
+      applyTheme(document.documentElement.dataset.initTheme !== "light", false);
+      renderPlans();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Iniciar sesión o crear cuenta Resident ID — Acceso clínico E2EE y selección de plan para Resident Assist." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <title>Resident Assist — Iniciar sesión y Crear cuenta</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ra_v1_theme");
+        var dark = t !== "light";
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        document.documentElement.dataset.initTheme = dark ? "dark" : "light";
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "Crimson Pro";
+      src: url("../fonts/crimson-pro.woff2") format("woff2");
+      font-weight: 500 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Commissioner";
+      src: url("../fonts/commissioner.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #f6f3ee;
+      --bg-alt: #efeae2;
+      --card: #ffffff;
+      --card-2: #f3efe8;
+      --inset: #f3f0ea;
+      --text: #1b1814;
+      --text-2: #3b352d;
+      --muted: #6f685e;
+      --line: rgba(40, 30, 15, 0.10);
+      --line-2: rgba(40, 30, 15, 0.17);
+      --tint-1: rgba(40, 30, 15, 0.03);
+      --tint-2: rgba(40, 30, 15, 0.06);
+      --gold: #b7862c;
+      --gold-2: #d4a74e;
+      --gold-text: #7f5c12;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(183, 134, 44, 0.11);
+      --gold-line: rgba(183, 134, 44, 0.42);
+      --glow: rgba(214, 165, 64, 0.13);
+      --header-bg: rgba(246, 243, 238, 0.88);
+      --ok-bg: rgba(34, 139, 94, 0.10);
+      --ok-line: rgba(34, 139, 94, 0.28);
+      --ok-ink: #1f6b47;
+      --danger-bg: rgba(200, 50, 50, 0.08);
+      --danger-line: rgba(200, 50, 50, 0.32);
+      --danger-ink: #a12a22;
+      --shadow: 0 12px 30px rgba(60, 45, 20, 0.07);
+      --font: "Commissioner", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-display: "Crimson Pro", Georgia, serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --gutter: max(16px, calc((100% - 1120px) / 2));
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.dark {
+      --bg: #0b0b0c;
+      --bg-alt: #100f10;
+      --card: #141314;
+      --card-2: #1b1a1a;
+      --inset: #0b0a0c;
+      --text: #f3f1ee;
+      --text-2: #d9d4cc;
+      --muted: #9a948c;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.14);
+      --tint-1: rgba(255, 255, 255, 0.03);
+      --tint-2: rgba(255, 255, 255, 0.06);
+      --gold: #d6a540;
+      --gold-2: #e3b862;
+      --gold-text: #d6a540;
+      --gold-ink: #1a1408;
+      --gold-soft: rgba(214, 165, 64, 0.12);
+      --gold-line: rgba(214, 165, 64, 0.42);
+      --glow: rgba(214, 165, 64, 0.10);
+      --header-bg: rgba(11, 11, 12, 0.86);
+      --ok-bg: rgba(63, 191, 143, 0.10);
+      --ok-line: rgba(63, 191, 143, 0.28);
+      --ok-ink: #9fe3c4;
+      --danger-bg: rgba(229, 72, 77, 0.11);
+      --danger-line: rgba(229, 72, 77, 0.34);
+      --danger-ink: #f2a199;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 14.5px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(62% 38% at 14% 12%, var(--glow), transparent 72%),
+        radial-gradient(48% 32% at 86% 86%, var(--glow), transparent 74%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    h1, h2, h3, h4, p { margin: 0; }
+    .hidden { display: none !important; }
+    .ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    .top-hd {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: saturate(170%) blur(18px);
+      backdrop-filter: saturate(170%) blur(18px);
+      border-bottom: 1px solid var(--line);
+      padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px;
+    }
+    .top-hd-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; flex: none; box-shadow: 0 0 0 1px var(--gold-line); }
+    .brand-name { font-family: var(--font-display); font-size: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hd-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+    .hbtn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--tint-1); color: var(--text); font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    }
+    .hbtn:hover { border-color: var(--gold-line); }
+    .hbtn-round { width: 36px; padding: 0; }
+    @media (max-width: 480px) {
+      .brand-name { font-size: 16.5px; }
+      .hbtn { min-height: 34px; padding: 0 9px; font-size: 11.5px; }
+      .hbtn-round { width: 34px; padding: 0; }
+    }
+
+    main {
+      position: relative; z-index: 1; padding: 24px var(--gutter) calc(40px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start;
+    }
+    @media (min-width: 900px) { main { grid-template-columns: 0.92fr 1.08fr; gap: 24px; padding-top: 32px; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 22px; box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .kicker { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold-text); font-weight: 700; }
+    h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 38px); font-weight: 600; line-height: 1.04; margin-top: 6px; letter-spacing: -0.02em; }
+    .muted { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin-top: 8px; }
+
+    /* Context plan preview */
+    .preview-box { margin-top: 16px; padding: 16px; border-radius: 18px; background: var(--tint-1); border: 1px solid var(--gold-line); }
+    .preview-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .preview-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+    .preview-price { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--gold-text); }
+    .cap-list { list-style: none; padding: 10px 0 0; margin: 10px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 7px; font-size: 12.8px; color: var(--text-2); }
+    .cap-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .cap-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok-ink); }
+    .cap-dot.lock { background: var(--tint-2); border-color: var(--line); color: var(--muted); }
+    .offline-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+
+    /* Tabs & Forms */
+    .tab-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 999px; background: var(--inset); border: 1px solid var(--line); margin-bottom: 16px; }
+    .tab-btn {
+      min-height: 40px; border-radius: 999px; border: none; background: transparent; color: var(--text-2); font-size: 13.5px; font-weight: 650;
+    }
+    .tab-btn.active { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); font-weight: 700; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); margin-top: 12px; min-width: 0; }
+    .field input {
+      width: 100%; min-height: 44px; padding: 0 13px; border-radius: 13px; border: 1px solid var(--line-2);
+      background: var(--inset); color: var(--text); font-size: 14.5px; outline: none;
+    }
+    .field input:focus { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 520px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .grid-2 > .field { margin-top: 10px; }
+
+    .plan-pick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .plan-pick {
+      text-align: left; padding: 11px 12px; border-radius: 16px; border: 1px solid var(--line-2);
+      background: var(--inset); display: flex; flex-direction: column; gap: 3px; min-width: 0;
+    }
+    .plan-pick.active { border-color: var(--gold-line); background: var(--gold-soft); }
+    .plan-pick strong { font-size: 13px; }
+    .plan-pick span { font-family: var(--mono); font-size: 11.5px; color: var(--gold-text); font-weight: 700; }
+
+    .chk-row { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; font-size: 12.5px; color: var(--text-2); cursor: pointer; }
+    .chk-row input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--gold); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 9px 17px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--card-2); color: var(--text); font-size: 13.5px; font-weight: 700;
+    }
+    .btn:hover { border-color: var(--gold-line); }
+    .btn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--gold-ink); }
+    .btn-sm { min-height: 38px; padding: 6px 14px; font-size: 12.5px; }
+
+    details.srv-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    details.srv-box summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .alert { margin-top: 12px; padding: 11px 13px; border-radius: 14px; font-size: 13px; line-height: 1.45; border: 1px solid var(--line); background: var(--tint-1); color: var(--text-2); word-break: break-word; }
+    .alert:empty { display: none; }
+    .alert.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+    .alert.danger { background: var(--danger-bg); border-color: var(--danger-line); color: var(--danger-ink); }
+  </style>
+</head>
+<body class="dark">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  </svg>
+
+  <header class="top-hd">
+    <div class="top-hd-in">
+      <a class="brand" href="../inicio/">
+        <img src="../icon.svg" alt="Resident Assist" />
+        <span class="brand-name">Resident Assist · Resident ID</span>
+      </a>
+      <div class="hd-actions">
+        <a class="hbtn" href="../inicio/">Inicio</a>
+        <a class="hbtn" href="../">Panel</a>
+        <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="auth-context-card">
+      <span class="kicker">Acceso clínico · Zero-Knowledge E2EE</span>
+      <h1>Tu espacio se adapta a tu plan</h1>
+      <p class="muted">Conecta tu cuenta Resident ID con código OTP o Passkey para habilitar sincronización cifrada, estudio multi-dispositivo o Consultorio Lite. Los tokens de sesión nunca se guardan en almacenamiento local.</p>
+
+      <div class="preview-box" id="auth-plan-preview"></div>
+
+      <div class="offline-box">
+        <span class="muted" style="margin:0">¿Prefieres trabajar ahora mismo sin conexión ni cuenta? Todos los cálculos clínicos y escalas siguen disponibles.</span>
+        <a class="btn" id="btn-auth-offline" href="../">Entrar gratis en modo offline (sin cuenta)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tab-row" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-login" data-auth-tab="login">Iniciar sesión</button>
+        <button type="button" class="tab-btn" id="tab-register" data-auth-tab="register">Crear cuenta</button>
+      </div>
+
+      <div id="panel-login">
+        <label class="field">Correo profesional<input type="email" id="login-email" placeholder="medico@ejemplo.mx" autocomplete="email" /></label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-login-otp">Enviar código OTP</button>
+          <button type="button" class="btn btn-sm" id="btn-login-passkey">Entrar con Passkey</button>
+        </div>
+        <div class="grid-2">
+          <label class="field">Código OTP (6 dígitos)<input type="text" id="login-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
+          <label class="field">TOTP 2FA (si está activo)<input type="text" id="login-totp" maxlength="6" placeholder="Opcional" inputmode="numeric" /></label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-login-verify">Iniciar sesión y abrir mi panel</button>
+        </div>
+      </div>
+
+      <div id="panel-register" class="hidden">
+        <span class="kicker">1. Elige el plan con el que iniciarás</span>
+        <div class="plan-pick-grid" id="reg-plan-grid"></div>
+
+        <label class="field">Correo profesional<input type="email" id="reg-email" placeholder="medico@ejemplo.mx" autocomplete="email" /></label>
+        <div class="grid-2">
+          <label class="field">Nombre para recetas (opcional)<input type="text" id="reg-med-nombre" placeholder="Dr(a). Nombre Apellido" /></label>
+          <label class="field">Grado / Especialidad (opcional)<input type="text" id="reg-med-titulo" placeholder="Residente TyO / MG..." /></label>
+        </div>
+
+        <label class="chk-row">
+          <input type="checkbox" id="reg-consent" />
+          <span>Acepto el Aviso de Privacidad LFPDPPP y los Términos de uso (los expedientes clínicos cifrados permanecen bajo tu llave E2EE).</span>
+        </label>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-reg-otp">Enviar código de registro</button>
+        </div>
+        <label class="field">Código de verificación OTP (6 dígitos)<input type="text" id="reg-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btn-reg-verify">Crear cuenta y entrar al panel</button>
+        </div>
+      </div>
+
+      <div id="auth-status" class="alert" role="status" aria-live="polite"></div>
+
+      <details class="srv-box" id="auth-srv-details">
+        <summary>Servidor Resident ID · Avanzado</summary>
+        <label class="field">URL HTTPS del servidor nube<input type="text" id="auth-srv-url" placeholder="https://residentassist-cloud.edgargm331.workers.dev" /></label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" id="btn-auth-srv-official">Usar nube oficial</button>
+          <button type="button" class="btn btn-sm" id="btn-auth-srv-test">Probar conexión</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <script src="../core/ra-plans-1.0.js"></script>
+  <script src="../core/ra-e2ee-1.0.js"></script>
+  <script src="../core/ra-cloud-1.0.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var OFFICIAL_CLOUD = "https://residentassist-cloud.edgargm331.workers.dev";
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+      };
+
+      var params = new URLSearchParams(location.search);
+      var P = window.RAPlans;
+      var qPlan = params.get("plan");
+      var qModo = (params.get("modo") || "").toLowerCase();
+      var qApi = (params.get("api") || "").trim();
+
+      var selectedPlan = P ? P.resolveEffectivePlan(qPlan || "free") : "free";
+      var currentMode = (qModo === "registro" || (qPlan && qModo !== "login")) ? "register" : "login";
+
+      function readSavedCloudUrl() {
+        try { return String(localStorage.getItem("ra_v1_cloud_url") || "").trim(); } catch (_) { return ""; }
+      }
+      var activeSrvUrl = qApi || readSavedCloudUrl() || OFFICIAL_CLOUD;
+      if ($("auth-srv-url")) $("auth-srv-url").value = activeSrvUrl;
+
+      var client = (window.RACloud && typeof window.RACloud.createClient === "function")
+        ? window.RACloud.createClient({ baseUrl: activeSrvUrl })
+        : null;
+
+      function getCurrentBaseUrl() {
+        var raw = ($("auth-srv-url") && $("auth-srv-url").value.trim()) || activeSrvUrl || OFFICIAL_CLOUD;
+        if (client) {
+          client.setBaseUrl(raw);
+          return client.getBaseUrl();
+        }
+        return raw;
+      }
+
+      function setStatus(msg, kind) {
+        var el = $("auth-status");
+        if (!el) return;
+        el.className = "alert" + (kind ? " " + kind : "");
+        el.textContent = msg || "";
+      }
+
+      function applyTheme(dark, persist) {
+        document.body.classList.toggle("dark", dark);
+        document.documentElement.style.background = dark ? "#0b0b0c" : "#f6f3ee";
+        var mc = $("meta-theme-color");
+        if (mc) mc.setAttribute("content", dark ? "#0b0b0c" : "#f6f3ee");
+        if ($("btn-theme")) {
+          $("btn-theme").innerHTML = '<svg class="ic"><use href="#i-' + (dark ? "sun" : "moon") + '"/></svg>';
+        }
+        if (persist) {
+          try { localStorage.setItem("ra_v1_theme", dark ? "dark" : "light"); } catch (_) {}
+        }
+      }
+      if ($("btn-theme")) {
+        $("btn-theme").addEventListener("click", function () {
+          applyTheme(!document.body.classList.contains("dark"), true);
+        });
+      }
+
+      function renderPlanPreview() {
+        var box = $("auth-plan-preview");
+        if (!box || !P) return;
+        var plan = P.getPlan(selectedPlan);
+        var caps = P.getCapabilities(plan.id);
+        box.innerHTML =
+          '<div class="preview-head">' +
+            '<div><span class="kicker">' + esc(plan.badge) + '</span><div class="preview-name">' + esc(plan.name) + '</div></div>' +
+            '<div class="preview-price">' + esc(P.formatPrice(plan.id, "month")) + '</div>' +
+          '</div>' +
+          '<p class="muted" style="margin-top:6px">' + esc(plan.tagline) + '</p>' +
+          '<ul class="cap-list">' + caps.map(function (c) {
+            return '<li><span class="cap-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.56") + '">' + esc(c.title) + '</span></li>';
+          }).join("") + '</ul>';
+      }
+
+      function renderRegPlanPicker() {
+        var host = $("reg-plan-grid");
+        if (!host || !P) return;
+        var plans = P.listPlans();
+        host.innerHTML = plans.map(function (p) {
+          return '<button type="button" class="plan-pick' + (p.id === selectedPlan ? " active" : "") + '" data-plan-pick="' + esc(p.id) + '">' +
+            '<strong>' + esc(p.name) + '</strong>' +
+            '<span>' + esc(P.formatPrice(p.id, "month")) + '</span>' +
+          '</button>';
+        }).join("");
+      }
+
+      function setAuthTab(mode) {
+        currentMode = mode === "register" ? "register" : "login";
+        $("tab-login").classList.toggle("active", currentMode === "login");
+        $("tab-register").classList.toggle("active", currentMode === "register");
+        $("panel-login").classList.toggle("hidden", currentMode !== "login");
+        $("panel-register").classList.toggle("hidden", currentMode !== "register");
+        setStatus("", "");
+      }
+
+      $("tab-login").addEventListener("click", function () { setAuthTab("login"); });
+      $("tab-register").addEventListener("click", function () { setAuthTab("register"); });
+
+      if ($("reg-plan-grid")) {
+        $("reg-plan-grid").addEventListener("click", function (e) {
+          var b = e.target.closest("[data-plan-pick]");
+          if (!b || !P) return;
+          selectedPlan = P.resolveEffectivePlan(b.getAttribute("data-plan-pick"));
+          renderRegPlanPicker();
+          renderPlanPreview();
+        });
+      }
+
+      function completeAuthAndRedirect(res, desiredPlan) {
+        if (!res || !res.user || !res.user.email) {
+          setStatus("No se recibió información válida de usuario.", "danger");
+          return;
+        }
+        var url = getCurrentBaseUrl();
+        try { localStorage.setItem("ra_v1_cloud_url", url); } catch (_) {}
+        if (currentMode === "register") {
+          var nom = ($("reg-med-nombre") && $("reg-med-nombre").value.trim()) || "";
+          var tit = ($("reg-med-titulo") && $("reg-med-titulo").value.trim()) || "";
+          if (nom) {
+            try { localStorage.setItem("ra_v1_med_nombre", nom); localStorage.setItem("tyo_medico", nom); } catch (_) {}
+          }
+          if (tit) {
+            try { localStorage.setItem("ra_v1_med_titulo_prof", tit); localStorage.setItem("tyo_titulo_prof", tit); } catch (_) {}
+          }
+        }
+        try {
+          sessionStorage.setItem("ra_v1_auth_hint", "1");
+          sessionStorage.setItem("ra_v1_auth_meta", JSON.stringify({
+            email: res.user.email,
+            planId: res.user.planId || "free",
+            planStatus: res.user.planStatus || "active",
+            apiUrl: url,
+            desiredPlan: desiredPlan || ""
+          }));
+        } catch (_) {}
+        location.href = "../";
+      }
+
+      if ($("btn-auth-srv-official")) {
+        $("btn-auth-srv-official").addEventListener("click", function () {
+          $("auth-srv-url").value = OFFICIAL_CLOUD;
+          if (client) client.setBaseUrl(OFFICIAL_CLOUD);
+          setStatus("Servidor oficial seleccionado: " + OFFICIAL_CLOUD, "ok");
+        });
+      }
+      if ($("btn-auth-srv-test")) {
+        $("btn-auth-srv-test").addEventListener("click", function () {
+          try {
+            getCurrentBaseUrl();
+            client.health().then(function (h) {
+              setStatus("Servidor activo: " + h.service + " v" + h.version + " · DB=" + h.bindings.db, "ok");
+            }, function (e) {
+              setStatus(e.message || "Error al conectar.", "danger");
+            });
+          } catch (e) {
+            setStatus(e.message, "danger");
+          }
+        });
+      }
+
+      /* Login OTP & Passkey */
+      $("btn-login-otp").addEventListener("click", function () {
+        try {
+          getCurrentBaseUrl();
+          var email = $("login-email").value.trim();
+          client.loginStart(email).then(function () {
+            setStatus("Código OTP de entrada enviado a " + email + ".", "ok");
+          }, function (e) {
+            setStatus(e.message || "No se pudo enviar el código.", "danger");
+          });
+        } catch (e) {
+          setStatus(e.message, "danger");
+        }
+      });
+
+      $("btn-login-verify").addEventListener("click", function () {
+        try {
+          getCurrentBaseUrl();
+          var email = $("login-email").value.trim();
+          var code = $("login-otp").value.trim();
+          var totp = $("login-totp").value.trim();
+          client.loginVerify(email, code, totp).then(function (res) {
+            completeAuthAndRedirect(res, "");
+          }, function (e) {
+            setStatus(e.message || "No se pudo verificar el código.", "danger");
+          });
+        } catch (e) {
+          setStatus(e.message, "danger");
+        }
+      });
+
+      function b64u(buf) {
+        var bytes = new Uint8Array(buf);
+        var bin = "";
+        var i;
+        for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      }
+      function unb64u(s) {
+        var p = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+        while (p.length % 4) p += "=";
+        var bin = atob(p);
+        var out = new Uint8Array(bin.length);
+        var i;
+        for (i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      $("btn-login-passkey").addEventListener("click", function () {
+        try {
+          getCurrentBaseUrl();
+          if (!window.PublicKeyCredential) {
+            setStatus("Passkeys WebAuthn no soportadas en este navegador.", "danger");
+            return;
+          }
+          var email = $("login-email").value.trim();
+          client.passkeyLoginOptions(email).then(function (optRes) {
+            var o = optRes.options;
+            return navigator.credentials.get({
+              publicKey: {
+                challenge: unb64u(o.challenge),
+                rpId: o.rpId,
+                timeout: o.timeout,
+                allowCredentials: (o.allowCredentials || []).map(function (c) {
+                  return { id: unb64u(c.id), type: "public-key" };
+                })
+              }
+            }).then(function (cred) {
+              return client.passkeyLoginVerify({
+                challengeId: optRes.challengeId,
+                id: cred.id,
+                clientDataJSON: b64u(cred.response.clientDataJSON),
+                authenticatorData: b64u(cred.response.authenticatorData),
+                signature: b64u(cred.response.signature)
+              });
+            });
+          }).then(function (res) {
+            completeAuthAndRedirect(res, "");
+          }, function (e) {
+            setStatus(e.message || "Error al iniciar sesión con Passkey.", "danger");
+          });
+        } catch (e) {
+          setStatus(e.message, "danger");
+        }
+      });
+
+      /* Registro OTP */
+      $("btn-reg-otp").addEventListener("click", function () {
+        try {
+          getCurrentBaseUrl();
+          var email = $("reg-email").value.trim();
+          client.registerStart(email).then(function () {
+            setStatus("Código OTP de registro enviado a " + email + ".", "ok");
+          }, function (e) {
+            setStatus(e.message || "No se pudo enviar el código de registro.", "danger");
+          });
+        } catch (e) {
+          setStatus(e.message, "danger");
+        }
+      });
+
+      $("btn-reg-verify").addEventListener("click", function () {
+        try {
+          if (!$("reg-consent").checked) {
+            setStatus("Acepta primero el Aviso de Privacidad LFPDPPP y Términos de uso.", "danger");
+            return;
+          }
+          getCurrentBaseUrl();
+          var email = $("reg-email").value.trim();
+          var code = $("reg-otp").value.trim();
+          client.registerVerify(email, code).then(function (res) {
+            completeAuthAndRedirect(res, selectedPlan);
+          }, function (e) {
+            setStatus(e.message || "No se pudo completar el registro.", "danger");
+          });
+        } catch (e) {
+          setStatus(e.message, "danger");
+        }
+      });
+
+      applyTheme(document.documentElement.dataset.initTheme !== "light", false);
+      renderRegPlanPicker();
+      renderPlanPreview();
+      setAuthTab(currentMode);
+    })();
+  </script>
+</body>
+</html>

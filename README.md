@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.24
+# Resident Assist (`residentassist.app`) — v0.25
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -7,7 +7,9 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ```text
 ├── CNAME              residentassist.app
 ├── .nojekyll          GitHub Pages sirve los archivos tal cual
-├── index.html         Hub: selector, buscador, perfil del médico, puente IA, respaldo global, aviso legal, Cuenta/Nube E2EE (`#modal-cloud`: Resident ID, Bóveda, Planes MX, Clínica E2EE, ARCO y CFDI 4.0), Catálogos DGIS offline (`#modal-dgis`) y Fase 4 (`#modal-fase4`: RAG aprobado + calculadoras determinísticas, HL7 FHIR R4 local e inmutabilidad NOM-151)
+├── inicio/index.html  Página de inicio comercial offline-first, comparativa Mensual/Anual de planes MXN y enlaces hacia Registro/Acceso/Offline
+├── acceso/index.html  Portal dedicado de Iniciar sesión y Crear cuenta (Resident ID OTP/TOTP/Passkey, elección de plan y entrega vía cookie HttpOnly sin tokens en storage)
+├── index.html         Hub v0.25: panel adaptado al plan activo (`#plan-session-bar` y `#sec-plan-workspace` vía `core/ra-plans-1.0.js`), selector, buscador, perfil del médico, puente IA, respaldo global, aviso legal, Cuenta/Nube E2EE (`#modal-cloud`), Catálogos DGIS offline (`#modal-dgis`) y Fase 4 (`#modal-fase4`)
 ├── citas/index.html   Consultorio Lite: página pública de reservas sin PII clínica + recordatorio .ics RFC 5545 + enlace nube oficial
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)
