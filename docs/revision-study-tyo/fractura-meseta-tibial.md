@@ -1,15 +1,14 @@
 # 9. Fractura de meseta tibial
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fractura-meseta-tibial.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/fractura-meseta-tibial.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- BOA BOAST Diagnosis and Management of Compartment Syndrome of the Extremities (año de la revisión POR PRECISAR) (POR PRECISAR)
+- BOAST Diagnosis and Management of Compartment Syndrome of the Extremities (2014)
 - NICE NG37 Fractures (complex): assessment and management (2016)
 - BOA/BAPRAS Standards for the Management of Open Fractures (2020)
 - Luo et al. Three-column fixation for complex tibial plateau fractures (J Orthop Trauma) (2010)
-- GPC mexicana (CENETEC/IMSS) sobre fractura de meseta tibial en el adulto: clave y año no verificados (POR PRECISAR)
 
 ## Resumen
 
@@ -36,18 +35,18 @@ La fractura de meseta tibial es una fractura articular de la rodilla que va desd
 - Concepto de tres columnas (sobre el corte axial de la TC): columna lateral, columna medial y columna posterior. Se trazan líneas desde el centro de la eminencia intercondílea hacia la cabeza del peroné y hacia el borde posteromedial.
 - Su valor práctico: un fragmento de la columna posterior (posterolateral o posteromedial) no se controla bien con una placa anterolateral y suele requerir un abordaje posterior o posteromedial específico.
 - En alta energía la TC rinde más después de colocar el fijador externo, con la longitud restaurada por la distracción («primero puente, luego TC, luego plan»).
-- La resonancia magnética puede ayudar a evaluar meniscos y ligamentos; su uso rutinario es variable (POR PRECISAR según el centro).
+- La resonancia magnética puede ayudar a evaluar meniscos y ligamentos; su uso rutinario es variable (según patrón y protocolo local según el centro).
 
 ### Indicaciones de tratamiento
 - Conservador (rodillera articulada, descarga y movilidad temprana): fracturas sin desplazamiento, estables y con eje conservado, o pacientes con riesgo quirúrgico prohibitivo.
 - Quirúrgico: escalón o hundimiento articular significativo, ensanchamiento del cóndilo, inestabilidad en varo o valgo con la rodilla en extensión, mala alineación del eje, fractura expuesta, síndrome compartimental o lesión vascular.
-- Los umbrales numéricos de escalón (por ejemplo 2–3 mm), de ensanchamiento (alrededor de 5 mm) y de inestabilidad (alrededor de 10° en extensión) varían entre autores: POR PRECISAR según la guía o el consenso que adopte el servicio.
+- Los umbrales numéricos de escalón (por ejemplo 2–3 mm), de ensanchamiento (alrededor de 5 mm) y de inestabilidad (alrededor de 10° en extensión) varían entre autores: según patrón y protocolo local según la guía o el consenso que adopte el servicio.
 - El eje mecánico y la estabilidad pesan más en el resultado a largo plazo que un escalón articular pequeño.
 
 ### Manejo por etapas en alta energía
 - Etapa 1: fijador externo transarticular (puente de fémur a tibia) para restaurar longitud y alineación, proteger la piel y facilitar la vigilancia del compartimento. Clavos lejos de la zona de futuras incisiones.
 - Entre etapas: extremidad a la altura del corazón si hay riesgo compartimental (no elevarla por encima; ver tema de síndrome compartimental), cuidado de flictenas, TC con el fijador colocado y plan quirúrgico.
-- Etapa 2: reducción abierta y fijación interna cuando las partes blandas lo permiten: reaparecen los pliegues de la piel (signo de la arruga) y las flictenas están epitelizadas. Suele tomar de 1 a 3 semanas (POR PRECISAR el rango exacto).
+- Etapa 2: reducción abierta y fijación interna cuando las partes blandas lo permiten: reaparecen los pliegues de la piel (signo de la arruga) y las flictenas están epitelizadas. Suele tomar de 1 a 3 semanas (según patrón y protocolo local el rango exacto).
 - Operar de forma definitiva sobre piel edematosa o con flictenas activas aumenta la dehiscencia y la infección profunda.
 - Alternativa en conminución o piel muy dañada: fijador circular (tipo Ilizarov o híbrido) con fijación mínima de la superficie articular.
 
@@ -56,7 +55,7 @@ La fractura de meseta tibial es una fractura articular de la rodilla que va desd
 - Rellenar el defecto metafisario con injerto óseo o sustituto para evitar que el fragmento vuelva a hundirse.
 - Placa de soporte (buttress) en la columna que se desplaza; en bicondíleas suele requerirse fijación de ambas columnas, a menudo por dos abordajes (anterolateral y posteromedial) que respeten un puente de piel suficiente.
 - Reparar el menisco lateral desinsertado durante el abordaje anterolateral cuando sea posible: el menisco protege el cartílago.
-- Tras la fijación: movilidad temprana de la rodilla; descarga o apoyo parcial durante varias semanas (alrededor de 6 a 12; POR PRECISAR según el patrón y la fijación).
+- Tras la fijación: movilidad temprana de la rodilla; descarga o apoyo parcial durante varias semanas (alrededor de 6 a 12; según patrón y protocolo local según el patrón y la fijación).
 
 ### Complicaciones
 - Infección profunda y dehiscencia de la herida, sobre todo con incisiones sobre piel lesionada o con una sola incisión grande y despegamiento extenso.

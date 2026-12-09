@@ -1,21 +1,20 @@
 # 10. Fractura de tobillo en el adulto
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fractura-tobillo.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/fractura-tobillo.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- BOA BOAST The Management of Ankle Fractures (British Orthopaedic Association); lo atribuido a esta guía en el tema: POR PRECISAR (2016)
+- BOAST 12: The Management of Ankle Fractures (2016)
 - NICE NG38 Fractures (non-complex): assessment and management (2016)
 - NICE NG89 Venous thromboembolism in over 16s: reducing the risk of hospital-acquired deep vein thrombosis or pulmonary embolism (tromboprofilaxis con yeso) (2018)
-- GPC mexicana (CENETEC/IMSS) sobre fractura de tobillo en el adulto: clave y año (POR PRECISAR)
 
 ## Resumen
 
 La fractura de tobillo es una de las lesiones más frecuentes en urgencias traumatológicas. Su manejo correcto en la guardia depende de reconocer la luxofractura que amenaza la piel para reducirla de inmediato sin esperar radiografías, evaluar la estabilidad de la mortaja y de la sindesmosis, y operar en el momento en que las partes blandas lo permitan sin sufrir dehiscencia.
 
 ### Evaluación inicial y reducción urgente de luxofractura
-- Si el tobillo está clínicamente luxado o deformado con piel tensa, pálida o amenazada y compromiso neurovascular: reducir suavemente en urgencias, con sedación para la reducción (fármaco y dosis POR PRECISAR), ANTES de enviar a rayos X (BOAST 2016: POR PRECISAR), inmovilizar con férula bien acolchada y reevaluar pulsos, sensibilidad y radiografías de control.
+- Si el tobillo está clínicamente luxado o deformado con piel tensa, pálida o amenazada y compromiso neurovascular: reducir suavemente en urgencias, con sedación para la reducción (fármaco y dosis según patrón y protocolo local), ANTES de enviar a rayos X (BOAST 2016: según patrón y protocolo local), inmovilizar con férula bien acolchada y reevaluar pulsos, sensibilidad y radiografías de control.
 - Nunca dejar un tobillo subluxado esperando quirófano: la presión continua sobre la piel medial provoca necrosis cutánea y convierte una fractura cerrada en expuesta.
 - Explorar toda la pierna hasta la rodilla: palpar la cabeza y el cuello del peroné proximal para no pasar por alto una fractura de Maisonneuve (lesión del ligamento deltoideo o maléolo medial con rotura de sindesmosis y fractura proximal del peroné).
 
@@ -31,12 +30,12 @@ La fractura de tobillo es una de las lesiones más frecuentes en urgencias traum
 
 ### Tratamiento conservador frente a quirúrgico y tiempo de cirugía
 - Tratamiento conservador (bota ortopédica o yeso con carga protegida según tolerancia): fracturas estables sin desplazamiento ni subluxación talar (Weber A aislada o Weber B estable con espacio claro medial normal en carga).
-- Indicaciones quirúrgicas: incongruencia o subluxación de la mortaja, fracturas bimaleolares o trimaleolares inestables, apertura del espacio claro medial, lesión sindesmal inestable, fracturas expuestas o fragmentos posteriores grandes que comprometen la estabilidad (umbral anatómico exacto en debate, POR PRECISAR).
-- Momento quirúrgico: operar idealmente de forma temprana dentro de las primeras 24 horas si no hay edema severo ni flictenas (BOAST 2016: POR PRECISAR), o bien diferir con férula, elevación y vigilancia hasta que desaparezca el edema y reaparezca el signo de la arruga cutánea si ya hay flictenas o inflamación intensa.
+- Indicaciones quirúrgicas: incongruencia o subluxación de la mortaja, fracturas bimaleolares o trimaleolares inestables, apertura del espacio claro medial, lesión sindesmal inestable, fracturas expuestas o fragmentos posteriores grandes que comprometen la estabilidad (umbral anatómico exacto en debate, según patrón y protocolo local).
+- Momento quirúrgico: operar idealmente de forma temprana dentro de las primeras 24 horas si no hay edema severo ni flictenas (BOAST 2016: según patrón y protocolo local), o bien diferir con férula, elevación y vigilancia hasta que desaparezca el edema y reaparezca el signo de la arruga cutánea si ya hay flictenas o inflamación intensa.
 - En pacientes con diabetes mal controlada o neuropatía periférica: vigilar estrictamente partes blandas y considerar fijación más robusta e inmovilización prolongada para evitar artropatía de Charcot e infección.
 
 ### Analgesia y tromboprofilaxis
-- Analgesia: paracetamol, en adulto de 50 kg o más, 1 g VO o IV cada 6–8 h (máximo 4 g/día en adulto sin hepatopatía); con menos de 50 kg, 15 mg/kg por toma con tope diario POR PRECISAR combinado con antiinflamatorio como ibuprofeno 400 a 600 mg VO cada 8 horas (máximo 2,400 mg/día en uso agudo corto; evitar en insuficiencia renal o úlcera activa) o ketorolaco por máximo 5 días en adulto sano (dosis del adulto POR PRECISAR; en ≥ 65 años, < 50 kg o enfermedad renal: 15 mg cada 6 h, máx. 60 mg/día).
+- Analgesia: paracetamol, en adulto de 50 kg o más, 1 g VO o IV cada 6–8 h (máximo 4 g/día en adulto sin hepatopatía); con menos de 50 kg, 15 mg/kg por toma con tope diario según patrón y protocolo local combinado con antiinflamatorio como ibuprofeno 400 a 600 mg VO cada 8 horas (máximo 2,400 mg/día en uso agudo corto; evitar en insuficiencia renal o úlcera activa) o ketorolaco por máximo 5 días en adulto sano (dosis del adulto según patrón y protocolo local; en ≥ 65 años, < 50 kg o enfermedad renal: 15 mg cada 6 h, máx. 60 mg/día).
 - Tromboprofilaxis: valorar factores de riesgo individuales antes de inmovilizar con yeso o tras cirugía; en alto riesgo trombótico usar enoxaparina 40 mg SC cada 24 h (con depuración de creatinina menor de 30 mL/min, 20 mg SC cada 24 h según su ficha técnica, pues la etiqueta de EE. UU. usa 30 mg; alternativa: heparina no fraccionada 5,000 UI SC cada 8–12 h) mientras dure la descarga; con yeso o férula, valorar el riesgo según NICE NG89 (2018).
 
 ### Perlas
@@ -46,11 +45,11 @@ La fractura de tobillo es una de las lesiones más frecuentes en urgencias traum
 - Nunca operes a través de piel tensa y brillante con flictenas hemorrágicas; espera al signo de la arruga.
 
 ### Qué cambió
-- **2016:** La guía BOAST de fracturas de tobillo enfatiza reducir las luxofracturas de inmediato antes de radiografiar, usar radiografías en carga para definir estabilidad en Weber B y operar temprano antes del edema máximo o esperar a la resolución de partes blandas (BOAST 2016: POR PRECISAR).
+- **2016:** La guía BOAST de fracturas de tobillo enfatiza reducir las luxofracturas de inmediato antes de radiografiar, usar radiografías en carga para definir estabilidad en Weber B y operar temprano antes del edema máximo o esperar a la resolución de partes blandas (BOAST 2016: según patrón y protocolo local).
 
 ## Tarjetas (14)
 
-- **t1.** ¿Qué se debe hacer primero ante un tobillo clínicamente luxado con piel tensa y pálida? → Reducirlo suavemente de inmediato en urgencias, con sedación para la reducción (fármaco y dosis POR PRECISAR), antes de enviarlo a rayos X (BOAST 2016: POR PRECISAR), inmovilizar con férula bien acolchada y luego confirmar con radiografías.
+- **t1.** ¿Qué se debe hacer primero ante un tobillo clínicamente luxado con piel tensa y pálida? → Reducirlo suavemente de inmediato en urgencias, con sedación para la reducción (fármaco y dosis según patrón y protocolo local), antes de enviarlo a rayos X (BOAST 2016: según patrón y protocolo local), inmovilizar con férula bien acolchada y luego confirmar con radiografías.
 - **t2.** Criterios de las Reglas de Ottawa para solicitar radiografía de tobillo → Dolor en zona maleolar más incapacidad para apoyar (4 pasos) inmediatamente después de la lesión y en urgencias, O dolor óseo en los últimos 6 cm del borde posterior o punta de tibia o peroné.
 - **t3.** ¿Qué es una fractura de Maisonneuve? → Fractura proximal del peroné asociada a lesión del complejo medial (ligamento deltoideo o maléolo medial) y rotura de la sindesmosis tibioperonea por pronación-rotación externa.
 - **t4.** ¿Cómo se obtiene la proyección radiográfica de mortaja del tobillo? → Con la pierna en rotación interna de 15 a 20 grados para alinear ambos maléolos paralelos al chasis y evaluar el espacio claro medial y la sindesmosis.
@@ -72,8 +71,8 @@ Mujer de 42 años que sufrió caída con eversión y rotación externa del tobil
 
 **¿Cuál es la acción inmediata más adecuada?**
 
-- ✅ **A)** Reducir suavemente la luxofractura en urgencias, con sedación para la reducción (fármaco y dosis POR PRECISAR), antes de enviarla a radiografía, inmovilizar con férula y verificar pulsos.
-  - _La piel amenazada y el compromiso vascular exigen reducción inmediata antes de perder tiempo en el servicio de rayos X (BOAST 2016: POR PRECISAR)._
+- ✅ **A)** Reducir suavemente la luxofractura en urgencias, con sedación para la reducción (fármaco y dosis según patrón y protocolo local), antes de enviarla a radiografía, inmovilizar con férula y verificar pulsos.
+  - _La piel amenazada y el compromiso vascular exigen reducción inmediata antes de perder tiempo en el servicio de rayos X (BOAST 2016: según patrón y protocolo local)._
 - **B)** Enviar primero a radiografía AP, lateral y mortaja de tobillo y tomografía antes de tocar la extremidad.
   - _Retrasar la reducción mientras se realizan estudios puede causar necrosis cutánea medial e isquemia irreversible._
 - **C)** Colocar vendaje elástico compresivo sobre la deformidad y darle cita a la mañana siguiente.

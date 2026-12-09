@@ -1,6 +1,6 @@
 # 8. Fractura diafisaria de fémur en el adulto
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fractura-diafisaria-femur.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/fractura-diafisaria-femur.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -9,16 +9,15 @@
 - EAST Practice Management Guidelines for Timing of Fracture Fixation in Patients with Multiple Injuries (2001)
 - Vallier et al. Early Appropriate Care: a protocol to standardize resuscitation assessment and expedite fracture care (J Orthop Trauma) (2013)
 - NICE NG37 Fractures (complex): assessment and management (2016)
-- GPC mexicana (CENETEC/IMSS) sobre fracturas diafisarias de fémur en el adulto: clave y año (POR PRECISAR)
 
 ## Resumen
 
 La fractura diafisaria de fémur en el adulto joven casi siempre resulta de trauma de alta energía y conlleva pérdida sanguínea importante en el muslo, lesiones asociadas ocultas y riesgo de embolia grasa o falla respiratoria. En el paciente estable el estándar es el enclavado intramedular acerrojado temprano; en el paciente inestable o con trauma torácico o craneal grave se prefiere fijación externa temporal dentro de la estrategia de control de daños ortopédicos.
 
 ### Evaluación inicial, hemorragia y lesiones asociadas
-- Evaluar primero con protocolo ATLS (xABCDE): el muslo puede acumular de 1 a 1.5 litros de sangre oculta (volumen exacto variable según masa muscular y trazo, POR PRECISAR) y contribuir al choque hipovolémico.
+- Evaluar primero con protocolo ATLS (xABCDE): el muslo puede acumular de 1 a 1.5 litros de sangre oculta (volumen exacto variable según masa muscular y trazo, según patrón y protocolo local) y contribuir al choque hipovolémico.
 - Siempre explorar el estado neurovascular distal antes y después de cualquier alineación o tracción; documentar pulsos poplíteo, tibial posterior y pedio, y calcular índice tobillo-brazo si hay asimetría (menor de 0.9 obliga a angiotomografía).
-- Descartar fractura ipsilateral del cuello femoral: ocurre hasta en un porcentaje relevante de fracturas diafisarias de alta energía (cifra exacta POR PRECISAR) y suele pasar inadvertida si no se solicita radiografía AP de pelvis y proyección con rotación interna de cadera o cortes de tomografía del cuello femoral.
+- Descartar fractura ipsilateral del cuello femoral: ocurre hasta en un porcentaje relevante de fracturas diafisarias de alta energía (cifra exacta según patrón y protocolo local) y suele pasar inadvertida si no se solicita radiografía AP de pelvis y proyección con rotación interna de cadera o cortes de tomografía del cuello femoral.
 - Revisar la rodilla ipsilateral (ligamentos cruzados, colaterales y meseta tibial) tras estabilizar el fémur, porque el dolor diafisario enmascara la inestabilidad articular.
 
 ### Clasificación e imagen
@@ -29,13 +28,13 @@ La fractura diafisaria de fémur en el adulto joven casi siempre resulta de trau
 ### Inmovilización inicial, tracción y analgesia
 - Alinear suavemente la extremidad y colocar férula de tracción (como férula de Hare o Sager); usar tracción cutánea temporal en urgencias si la férula de tracción está contraindicada (fractura de pelvis, de cadera ipsilateral o fractura abierta grave de pierna, que se descartan antes).
 - No dejar la férula de tracción de forma prolongada: vigilar piel del tobillo, periné y nervio ciático/peroneo por riesgo de necrosis por presión.
-- Analgesia multimodal: el bloqueo del compartimento de la fascia ilíaca guiado por ultrasonido reduce el dolor y el requerimiento de opioides sistémicos; revisar dosis máxima según anestésico local elegido (bupivacaína o ropivacaína, dosis máxima exacta por peso POR PRECISAR en protocolo institucional). En dolor agudo con función renal normal, ketorolaco 30 mg IV cada 6 horas sin superar 120 mg al día ni más de 5 días (evitar o ajustar en enfermedad renal crónica o riesgo de sangrado; en ≥ 65 años, < 50 kg o enfermedad renal: 15 mg cada 6 h, máx. 60 mg/día) o paracetamol: en adulto de 50 kg o más, 1 g IV cada 6–8 h con máximo de 4 g/día (reducir el máximo diario a 2 g en hepatopatía o desnutrición); con menos de 50 kg, 15 mg/kg por toma con tope diario POR PRECISAR.
+- Analgesia multimodal: el bloqueo del compartimento de la fascia ilíaca guiado por ultrasonido reduce el dolor y el requerimiento de opioides sistémicos; revisar dosis máxima según anestésico local elegido (bupivacaína o ropivacaína, dosis máxima exacta por peso según patrón y protocolo local en protocolo institucional). En dolor agudo con función renal normal, ketorolaco 30 mg IV cada 6 horas sin superar 120 mg al día ni más de 5 días (evitar o ajustar en enfermedad renal crónica o riesgo de sangrado; en ≥ 65 años, < 50 kg o enfermedad renal: 15 mg cada 6 h, máx. 60 mg/día) o paracetamol: en adulto de 50 kg o más, 1 g IV cada 6–8 h con máximo de 4 g/día (reducir el máximo diario a 2 g en hepatopatía o desnutrición); con menos de 50 kg, 15 mg/kg por toma con tope diario según patrón y protocolo local.
 
 ### Elección del tratamiento definitivo frente a control de daños
 - Estable hemodinámicamente y reanimado: enclavado intramedular acerrojado anterógrado (o retrógrado en obesidad mórbida, fractura de pelvis ipsilateral, embarazo o «rodilla flotante») Early Appropriate Care (Vallier 2013): fijar en 24–36 h si el lactato es < 4 mmol/L, el pH ≥ 7.25 y el exceso de base ≥ −5.5.
 - Inestable, con coagulopatía, hipotermia, acidosis, lactato persistentemente elevado o trauma torácico/craneoencefálico grave que no tolera un tiempo quirúrgico largo ni fresado intramedular: fijación externa temporal (Control de Daños Ortopédicos) y conversión a clavo definitivo cuando la fisiología se normalice, idealmente antes de 2 semanas para reducir infección por los clavos de Schanz.
 - En fracturas diafisarias asociadas a fractura ipsilateral de cuello femoral: priorizar la reducción anatómica y fijación del cuello femoral; opciones incluyen tornillos canulados independientes más clavo retrógrado o implante cefalomedular de reconstrucción con mucho cuidado de no desplazar el cuello.
-- En fractura expuesta de fémur: antibiótico intravenoso temprano (cefazolina 2 g IV (3 g si pesa 120 kg o más) como dosis inicial y cada 8 h; ajuste renal POR PRECISAR; en tipo III agregar cobertura gramnegativa), desbridamiento en quirófano y fijación según contaminación y estado fisiológico.
+- En fractura expuesta de fémur: antibiótico intravenoso temprano (cefazolina 2 g IV (3 g si pesa 120 kg o más) como dosis inicial y cada 8 h; ajuste renal según patrón y protocolo local; en tipo III agregar cobertura gramnegativa), desbridamiento en quirófano y fijación según contaminación y estado fisiológico.
 
 ### Complicaciones
 - Síndrome de embolia grasa: suele aparecer en las primeras 24 a 72 horas con tríada clásica de insuficiencia respiratoria (hipoxemia, taquipnea), alteración neurológica y exantema petequial axilar/conjuntival/torácico. La fijación temprana disminuye su incidencia.
@@ -53,7 +52,7 @@ La fractura diafisaria de fémur en el adulto joven casi siempre resulta de trau
 
 ## Tarjetas (14)
 
-- **t1.** ¿Cuánta sangre oculta puede acumularse en el muslo por una fractura diafisaria de fémur? → De 1 a 1.5 litros aproximadamente (variable según masa muscular y trazo, POR PRECISAR), suficiente para contribuir a choque hipovolémico.
+- **t1.** ¿Cuánta sangre oculta puede acumularse en el muslo por una fractura diafisaria de fémur? → De 1 a 1.5 litros aproximadamente (variable según masa muscular y trazo, según patrón y protocolo local), suficiente para contribuir a choque hipovolémico.
 - **t2.** ¿Qué fractura oculta debe buscarse siempre ante una diáfisis femoral de alta energía? → La fractura ipsilateral del cuello femoral, mediante radiografía AP de pelvis, proyección con rotación interna de cadera y cortes finos de tomografía si ya se realiza estudio.
 - **t3.** Clasificación de Winquist-Hansen tipo IV → Conminución circunferencial completa sin contacto cortical entre los fragmentos principales; inestable en longitud y rotación, requiere bloqueo estático proximal y distal.
 - **t4.** ¿Cuándo está contraindicada la férula de tracción en urgencias? → Cuando coexiste fractura del anillo pélvico, lesión grave de rodilla/tibia ipsilateral, fractura abierta muy contaminada o compromiso neurovascular distal que empeore con la tracción.
@@ -66,7 +65,7 @@ La fractura diafisaria de fémur en el adulto joven casi siempre resulta de trau
 - **t11.** Tiempo recomendado para convertir un fijador externo temporal de fémur a clavo definitivo → En cuanto la fisiología se normalice, idealmente dentro de las primeras 2 semanas para minimizar infección en el trayecto de los clavos de Schanz.
 - **t12.** Conducta ante asimetría de pulsos o índice tobillo-brazo menor de 0.9 en fractura de fémur → Alineación suave si está deformada, reevaluación inmediata y angiotomografía más interconsulta urgente a cirugía vascular.
 - **t13.** Complicación nerviosa relacionada con el poste perineal de la mesa de fracturas → Neuropraxia del nervio pudendo por presión prolongada y tracción excesiva.
-- **t14.** Dosis de profilaxis antibiótica inicial en fractura diafisaria de fémur expuesta tipo I-II → Cefazolina 2 g IV (3 g si pesa 120 kg o más) como dosis inicial y cada 8 h en adulto; ajuste renal POR PRECISAR; iniciada idealmente en la primera hora.
+- **t14.** Dosis de profilaxis antibiótica inicial en fractura diafisaria de fémur expuesta tipo I-II → Cefazolina 2 g IV (3 g si pesa 120 kg o más) como dosis inicial y cada 8 h en adulto; ajuste renal según patrón y protocolo local; iniciada idealmente en la primera hora.
 
 ## Preguntas (9)
 

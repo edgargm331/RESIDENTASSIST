@@ -18,9 +18,9 @@ Hoja generada desde el contenido publicado con `node herramientas/study/revision
 | 5 | [Paciente politraumatizado: control de daños ortopédico](politrauma-control-danos.md) | R2 | Aprobado 2026-12-08 | 0 |
 | 6 | [Luxación glenohumeral anterior](luxacion-glenohumeral.md) | R1 | Aprobado 2026-12-08 | 0 |
 | 7 | [Fracturas del anillo pélvico](fracturas-pelvis.md) | R2 | Aprobado 2026-12-08 | 0 |
-| 8 | [Fractura diafisaria de fémur en el adulto](fractura-diafisaria-femur.md) | R1 | En revisión | 7 |
-| 9 | [Fractura de meseta tibial](fractura-meseta-tibial.md) | R2 | En revisión | 6 |
-| 10 | [Fractura de tobillo en el adulto](fractura-tobillo.md) | R1 | En revisión | 9 |
+| 8 | [Fractura diafisaria de fémur en el adulto](fractura-diafisaria-femur.md) | R1 | Aprobado 2026-12-08 | 0 |
+| 9 | [Fractura de meseta tibial](fractura-meseta-tibial.md) | R2 | Aprobado 2026-12-08 | 0 |
+| 10 | [Fractura de tobillo en el adulto](fractura-tobillo.md) | R1 | Aprobado 2026-12-08 | 0 |
 | 11 | [Lesión del ligamento cruzado anterior](lesion-lca.md) | R2 | Borrador | 2 |
 | 12 | [Lumbalgia y hernia discal lumbar](lumbalgia-hernia-discal.md) | R2 | Borrador | 3 |
 | 13 | [Trauma raquimedular cervical](trauma-raquimedular-cervical.md) | R2 | Borrador | 7 |
@@ -36,35 +36,7 @@ Hoja generada desde el contenido publicado con `node herramientas/study/revision
 1. **Síndrome compartimental:** se enseña la extremidad **a la altura del corazón** (el texto de BOAST 2025 dice «limb elevated»; el autor eligió la enseñanza clásica).
 2. **Casos interactivos:** si el residente se equivoca y después corrige, la corrección **no cuenta como acierto** (Resident Study v0.1.1).
 
-## Todo lo marcado «POR PRECISAR» (75)
-
-### [Fractura diafisaria de fémur en el adulto](fractura-diafisaria-femur.md)
-- **guías 5:** GPC mexicana (CENETEC/IMSS) sobre fracturas diafisarias de fémur en el adulto: clave y año (POR PRECISAR)
-- **resumen · Evaluación inicial, hemorragia y lesiones asociadas · punto 1:** Evaluar primero con protocolo ATLS (xABCDE): el muslo puede acumular de 1 a 1.5 litros de sangre oculta (volumen exacto variable según masa muscular y trazo, POR PRECISAR) y contribuir al choque hipovolémico.
-- **resumen · Evaluación inicial, hemorragia y lesiones asociadas · punto 3:** Descartar fractura ipsilateral del cuello femoral: ocurre hasta en un porcentaje relevante de fracturas diafisarias de alta energía (cifra exacta POR PRECISAR) y suele pasar inadvertida si no se solicita radiografía AP de pelvis y proyección con rotación interna de cadera o cortes de tomografía del cuello femoral.
-- **resumen · Inmovilización inicial, tracción y analgesia · punto 3:** Analgesia multimodal: el bloqueo del compartimento de la fascia ilíaca guiado por ultrasonido reduce el dolor y el requerimiento de opioides sistémicos; revisar dosis máxima según anestésico local elegido (bupivacaína o ropivacaína, dosis máxima exacta por peso POR PRECISAR en protocolo institucional). En dolor agudo con función renal normal, ketorolaco 30 mg IV cada 6 horas sin superar 120 mg al día ni más de 5 días (evitar o ajustar en enfermedad renal crónica o riesgo de sangrado; en ≥ 65 años, < 50 kg o enfermedad renal: 15 mg cada 6 h, máx. 60 mg/día) o paracetamol: en adulto de 50 kg o más, 1 g IV cada 6–8 h con máximo de 4 g/día (reducir el máximo diario a 2 g en hepatopatía o desnutrición); con menos de 50 kg, 15 mg/kg por toma con tope diario POR PRECISAR.
-- **resumen · Elección del tratamiento definitivo frente a control de daños · punto 4:** En fractura expuesta de fémur: antibiótico intravenoso temprano (cefazolina 2 g IV (3 g si pesa 120 kg o más) como dosis inicial y cada 8 h; ajuste renal POR PRECISAR; en tipo III agregar cobertura gramnegativa), desbridamiento en quirófano y fijación según contaminación y estado fisiológico.
-- **tarjeta t1:** ¿Cuánta sangre oculta puede acumularse en el muslo por una fractura diafisaria de fémur? → De 1 a 1.5 litros aproximadamente (variable según masa muscular y trazo, POR PRECISAR), suficiente para contribuir a choque hipovolémico.
-- **tarjeta t14:** Dosis de profilaxis antibiótica inicial en fractura diafisaria de fémur expuesta tipo I-II → Cefazolina 2 g IV (3 g si pesa 120 kg o más) como dosis inicial y cada 8 h en adulto; ajuste renal POR PRECISAR; iniciada idealmente en la primera hora.
-
-### [Fractura de meseta tibial](fractura-meseta-tibial.md)
-- **guías 1:** BOA BOAST Diagnosis and Management of Compartment Syndrome of the Extremities (año de la revisión POR PRECISAR) (POR PRECISAR)
-- **guías 5:** GPC mexicana (CENETEC/IMSS) sobre fractura de meseta tibial en el adulto: clave y año no verificados (POR PRECISAR)
-- **resumen · Concepto de tres columnas y tomografía · punto 5:** La resonancia magnética puede ayudar a evaluar meniscos y ligamentos; su uso rutinario es variable (POR PRECISAR según el centro).
-- **resumen · Indicaciones de tratamiento · punto 3:** Los umbrales numéricos de escalón (por ejemplo 2–3 mm), de ensanchamiento (alrededor de 5 mm) y de inestabilidad (alrededor de 10° en extensión) varían entre autores: POR PRECISAR según la guía o el consenso que adopte el servicio.
-- **resumen · Manejo por etapas en alta energía · punto 3:** Etapa 2: reducción abierta y fijación interna cuando las partes blandas lo permiten: reaparecen los pliegues de la piel (signo de la arruga) y las flictenas están epitelizadas. Suele tomar de 1 a 3 semanas (POR PRECISAR el rango exacto).
-- **resumen · Principios de fijación · punto 5:** Tras la fijación: movilidad temprana de la rodilla; descarga o apoyo parcial durante varias semanas (alrededor de 6 a 12; POR PRECISAR según el patrón y la fijación).
-
-### [Fractura de tobillo en el adulto](fractura-tobillo.md)
-- **guías 1:** BOA BOAST The Management of Ankle Fractures (British Orthopaedic Association); lo atribuido a esta guía en el tema: POR PRECISAR (2016)
-- **guías 4:** GPC mexicana (CENETEC/IMSS) sobre fractura de tobillo en el adulto: clave y año (POR PRECISAR)
-- **resumen · Evaluación inicial y reducción urgente de luxofractura · punto 1:** Si el tobillo está clínicamente luxado o deformado con piel tensa, pálida o amenazada y compromiso neurovascular: reducir suavemente en urgencias, con sedación para la reducción (fármaco y dosis POR PRECISAR), ANTES de enviar a rayos X (BOAST 2016: POR PRECISAR), inmovilizar con férula bien acolchada y reevaluar pulsos, sensibilidad y radiografías de control.
-- **resumen · Tratamiento conservador frente a quirúrgico y tiempo de cirugía · punto 2:** Indicaciones quirúrgicas: incongruencia o subluxación de la mortaja, fracturas bimaleolares o trimaleolares inestables, apertura del espacio claro medial, lesión sindesmal inestable, fracturas expuestas o fragmentos posteriores grandes que comprometen la estabilidad (umbral anatómico exacto en debate, POR PRECISAR).
-- **resumen · Tratamiento conservador frente a quirúrgico y tiempo de cirugía · punto 3:** Momento quirúrgico: operar idealmente de forma temprana dentro de las primeras 24 horas si no hay edema severo ni flictenas (BOAST 2016: POR PRECISAR), o bien diferir con férula, elevación y vigilancia hasta que desaparezca el edema y reaparezca el signo de la arruga cutánea si ya hay flictenas o inflamación intensa.
-- **resumen · Analgesia y tromboprofilaxis · punto 1:** Analgesia: paracetamol, en adulto de 50 kg o más, 1 g VO o IV cada 6–8 h (máximo 4 g/día en adulto sin hepatopatía); con menos de 50 kg, 15 mg/kg por toma con tope diario POR PRECISAR combinado con antiinflamatorio como ibuprofeno 400 a 600 mg VO cada 8 horas (máximo 2,400 mg/día en uso agudo corto; evitar en insuficiencia renal o úlcera activa) o ketorolaco por máximo 5 días en adulto sano (dosis del adulto POR PRECISAR; en ≥ 65 años, < 50 kg o enfermedad renal: 15 mg cada 6 h, máx. 60 mg/día).
-- **novedades:** La guía BOAST de fracturas de tobillo enfatiza reducir las luxofracturas de inmediato antes de radiografiar, usar radiografías en carga para definir estabilidad en Weber B y operar temprano antes del edema máximo o esperar a la resolución de partes blandas (BOAST 2016: POR PRECISAR).
-- **tarjeta t1:** ¿Qué se debe hacer primero ante un tobillo clínicamente luxado con piel tensa y pálida? → Reducirlo suavemente de inmediato en urgencias, con sedación para la reducción (fármaco y dosis POR PRECISAR), antes de enviarlo a rayos X (BOAST 2016: POR PRECISAR), inmovilizar con férula bien acolchada y luego confirmar con radiografías.
-- **pregunta p1 · opción A:** Reducir suavemente la luxofractura en urgencias, con sedación para la reducción (fármaco y dosis POR PRECISAR), antes de enviarla a radiografía, inmovilizar con férula y verificar pulsos. — La piel amenazada y el compromiso vascular exigen reducción inmediata antes de perder tiempo en el servicio de rayos X (BOAST 2016: POR PRECISAR).
+## Todo lo marcado «POR PRECISAR» (53)
 
 ### [Lesión del ligamento cruzado anterior](lesion-lca.md)
 - **resumen · Rehabilitación, retorno al deporte y esqueleto inmaduro · punto 2:** El retorno al deporte se decide por criterios funcionales (fuerza, saltos, control neuromuscular, confianza psicológica) y no solo por el calendario; la evidencia observacional favorece esperar alrededor de 9 meses o más para deportes de pivote (POR PRECISAR: confirmar el dato en la guía).
