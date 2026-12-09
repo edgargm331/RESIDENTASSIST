@@ -303,15 +303,18 @@ export function renderIndiceMarkdown(report) {
     `| Bancos de preguntas (ENARM / USMLE / MIR) | ${report.bancos.totalBancos} archivos | ${report.bancos.totalMarcas} | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |`,
     `| **Total plataforma** | — | **${report.totalGlobal}** | — |`,
     "",
-    "## 1. Prioridad inmediata · Resident Study `en_revision` (TyO Unidad 1)",
-    "",
-    "| # | Tema | Año | Estado | Marcas `POR PRECISAR` | Hoja de revisión |",
-    "|---:|---|---|---|---:|---|"
+    "## 1. Temas de Resident Study en revisión clínica",
+    ""
   ];
 
-  report.study.temasEnRevision.forEach((t, idx) => {
-    L.push(`| ${idx + 1} | ${t.titulo} | ${t.anio} | ${t.estado} | ${t.marcas} | [${t.slug}.md](${t.enlace}) |`);
-  });
+  if (report.study.temasEnRevision.length) {
+    L.push("| # | Módulo | Tema | Año | Estado | Marcas `POR PRECISAR` | Hoja de revisión |", "|---:|---|---|---|---|---:|---|");
+    report.study.temasEnRevision.forEach((t, idx) => {
+      L.push(`| ${idx + 1} | ${t.modulo} | ${t.titulo} | ${t.anio} | ${t.estado} | ${t.marcas} | [${t.slug}.md](${t.enlace}) |`);
+    });
+  } else {
+    L.push("No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina Interna, seguido de Cirugía, Gineco-Obstetricia y Pediatría; véase `docs/ROADMAP.md` Fase 1-B.");
+  }
 
   L.push(
     "",

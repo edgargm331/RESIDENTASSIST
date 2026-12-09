@@ -1,6 +1,6 @@
 # Índice consolidado de marcas `POR PRECISAR`
 
-> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-08. No editar a mano.
+> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-09. No editar a mano.
 > Propósito: ofrecer al Dr. Garduño un tablero único de todos los pendientes clínicos y de citas antes de aprobar módulos (`docs/DECISIONES-MEDICO.md`).
 
 ## Resumen global
@@ -8,30 +8,20 @@
 | Área | Elementos auditados | Total marcas `POR PRECISAR` | Hoja / tablero |
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 499 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
-| Resident Study | 15 módulos (120 temas) | 214 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
+| Resident Study | 15 módulos (120 temas) | 213 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
 | Bancos de preguntas (ENARM / USMLE / MIR) | 26 archivos | 130 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
-| **Total plataforma** | — | **843** | — |
+| **Total plataforma** | — | **842** | — |
 
-## 1. Prioridad inmediata · Resident Study `en_revision` (TyO Unidad 1)
+## 1. Temas de Resident Study en revisión clínica
 
-| # | Tema | Año | Estado | Marcas `POR PRECISAR` | Hoja de revisión |
-|---:|---|---|---|---:|---|
-| 1 | Lumbalgia y hernia discal lumbar | R2 | en_revision | 0 | [lumbalgia-hernia-discal.md](revision-study-tyo/lumbalgia-hernia-discal.md) |
-| 2 | Trauma raquimedular cervical | R2 | en_revision | 0 | [trauma-raquimedular-cervical.md](revision-study-tyo/trauma-raquimedular-cervical.md) |
-| 3 | Osteoartrosis de rodilla | R2 | en_revision | 0 | [osteoartrosis-rodilla.md](revision-study-tyo/osteoartrosis-rodilla.md) |
-| 4 | Artritis séptica y osteomielitis | R3 | en_revision | 0 | [artritis-septica-osteomielitis.md](revision-study-tyo/artritis-septica-osteomielitis.md) |
-| 5 | Displasia del desarrollo de la cadera | R3 | en_revision | 0 | [displasia-cadera.md](revision-study-tyo/displasia-cadera.md) |
-| 6 | Abordaje del tumor óseo | R4 | en_revision | 0 | [tumor-oseo.md](revision-study-tyo/tumor-oseo.md) |
-| 7 | Fractura supracondílea de húmero en niños | R1 | en_revision | 0 | [fractura-supracondilea.md](revision-study-tyo/fractura-supracondilea.md) |
-| 8 | Epifisiólisis femoral proximal | R2 | en_revision | 0 | [epifisiolisis-femoral.md](revision-study-tyo/epifisiolisis-femoral.md) |
-| 9 | Pie equino varo aducto congénito (método Ponseti) | R2 | en_revision | 0 | [pie-equino-varo.md](revision-study-tyo/pie-equino-varo.md) |
+No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina Interna, seguido de Cirugía, Gineco-Obstetricia y Pediatría; véase `docs/ROADMAP.md` Fase 1-B.
 
 ## 2. Resident Study por especialidad (15 módulos / 120 temas)
 
 | Módulo | Temas | En revisión | Temas con `POR PRECISAR` | Total marcas | Hoja de revisión |
 |---|---:|---:|---:|---:|---|
-| tyo | 20 | 9 | 0 | 0 | [revision-study-tyo/LEEME.md](revision-study-tyo/LEEME.md) |
-| mi | 12 | 0 | 12 | 33 | [revision-study-mi/LEEME.md](revision-study-mi/LEEME.md) |
+| tyo | 20 | 0 | 0 | 0 | [revision-study-tyo/LEEME.md](revision-study-tyo/LEEME.md) |
+| mi | 12 | 0 | 12 | 32 | [revision-study-mi/LEEME.md](revision-study-mi/LEEME.md) |
 | cx | 12 | 0 | 10 | 17 | [revision-study-cx/LEEME.md](revision-study-cx/LEEME.md) |
 | gyo | 12 | 0 | 9 | 12 | [revision-study-gyo/LEEME.md](revision-study-gyo/LEEME.md) |
 | pedi | 12 | 0 | 12 | 33 | [revision-study-pedi/LEEME.md](revision-study-pedi/LEEME.md) |

@@ -5,9 +5,9 @@
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
-- ADA/EASD/JBDS Consensus Report: Hyperglycemic Crises in Adults With Diabetes (2024)
-- Joint British Diabetes Societies (JBDS): The Management of Diabetic Ketoacidosis in Adults (2023)
-- Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento de la Cetoacidosis Diabética en Adultos (POR PRECISAR)
+- ADA/EASD/JBDS Consensus Report: Hyperglycemic Crises in Adults With Diabetes (2024) — https://doi.org/10.2337/dci24-0032
+- Joint British Diabetes Societies (JBDS): The Management of Diabetic Ketoacidosis in Adults (2023) — https://abcd.care/sites/default/files/site_uploads/JBDS_Guidelines_Current/JBDS_02_DKA_Guideline_with_QR_code_March_2023.pdf
+- Guía de Práctica Clínica: Diagnóstico y tratamiento de la cetoacidosis diabética y el estado hiperglucémico hiperosmolar en población mayor de 18 años (SS-160-22) (2022) — https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3038
 - Norma Oficial Mexicana NOM-004-SSA3-2012 (Del expediente clínico) y NOM-027-SSA3-2013 (Regulación de los servicios de salud en urgencias) (2012)
 
 ## Resumen

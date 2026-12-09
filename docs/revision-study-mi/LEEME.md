@@ -11,7 +11,7 @@ Hoja generada desde el contenido publicado con `node herramientas/study/revision
 
 | # | Tema | Año | Estado | POR PRECISAR |
 |---|---|---|---|---|
-| 1 | [Cetoacidosis diabética](cetoacidosis-diabetica.md) | R1 | Borrador | 4 |
+| 1 | [Cetoacidosis diabética](cetoacidosis-diabetica.md) | R1 | Borrador | 3 |
 | 2 | [Síndrome coronario agudo](sindrome-coronario-agudo.md) | R1 | Borrador | 2 |
 | 3 | [Sepsis y choque séptico](sepsis-choque-septico.md) | R1 | Borrador | 3 |
 | 4 | [Lesión renal aguda](lesion-renal-aguda.md) | R1 | Borrador | 3 |
@@ -24,10 +24,9 @@ Hoja generada desde el contenido publicado con `node herramientas/study/revision
 | 11 | [Estado hiperosmolar hiperglucémico](estado-hiperosmolar-hiperglucemico.md) | R2 | Borrador | 1 |
 | 12 | [Tormenta tiroidea y coma mixedematoso](crisis-tiroidea-coma-mixedematoso.md) | R2 | Borrador | 1 |
 
-## Todo lo marcado «POR PRECISAR» (33)
+## Todo lo marcado «POR PRECISAR» (32)
 
 ### [Cetoacidosis diabética](cetoacidosis-diabetica.md)
-- **guías 3:** Guía de Práctica Clínica IMSS: Diagnóstico y Tratamiento de la Cetoacidosis Diabética en Adultos (POR PRECISAR)
 - **resumen · Regla de oro del potasio antes de iniciar insulina · punto 4:** Si el potasio es mayor de 5.2 mmol/L: no agregar potasio inicialmente, iniciar hidratación e insulina y reevaluar electrolitos cada 2 horas, asegurando siempre gasto urinario adecuado antes de reponer (ajuste estricto en enfermedad renal crónica; dosis máxima intravenosa periférica habitual de 10 a 20 mEq/h y por acceso central hasta 40 mEq/h bajo telemetría, POR PRECISAR límites exactos de la unidad).
 - **resumen · Insulinoterapia intravenosa, bicarbonato y transición · punto 1:** Una vez confirmado potasio igual o mayor a 3.5 mmol/L, iniciar insulina regular (acción rápida) intravenosa en bomba de infusión continua a 0.1 UI/kg/h (sin exceder 10 a 15 UI/h sin valoración crítica; dosis máxima horaria institucional POR PRECISAR). El consenso ADA 2024 permite omitir el bolo inicial (o usar bolo de 0.1 UI/kg seguido de 0.1 UI/kg/h); en pacientes pediátricos está proscrito el bolo por riesgo de edema cerebral y se inicia infusión a 0.05 a 0.1 UI/kg/h.
 - **resumen · Insulinoterapia intravenosa, bicarbonato y transición · punto 4:** El bicarbonato de sodio NO se recomienda de rutina; considerarlo solo si pH arterial o venoso menor de 6.90 a 7.00 (100 mmol en 400 mL de agua estéril con 20 mEq de cloruro de potasio en 2 horas; máximo según protocolo institucional POR PRECISAR).

@@ -32,7 +32,7 @@ for (const u of temario.unidades) {
     L.push("[← Volver al índice](LEEME.md)");
     L.push("");
     L.push("## Guías citadas");
-    t.guias.forEach((g, i) => { L.push("- " + g.nombre + " (" + g.anio + ")"); anota("guías " + (i + 1), g.nombre + " (" + g.anio + ")"); });
+    t.guias.forEach((g, i) => { var ref = g.nombre + " (" + g.anio + ")" + (g.url ? " — " + g.url : ""); L.push("- " + ref); anota("guías " + (i + 1), ref); });
     L.push("");
     L.push("## Resumen");
     L.push("");
