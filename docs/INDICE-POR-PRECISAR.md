@@ -8,26 +8,23 @@
 | Área | Elementos auditados | Total marcas `POR PRECISAR` | Hoja / tablero |
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 499 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
-| Resident Study | 15 módulos (120 temas) | 339 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
+| Resident Study | 15 módulos (120 temas) | 308 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
 | Bancos de preguntas (ENARM / USMLE / MIR) | 26 archivos | 130 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
-| **Total plataforma** | — | **968** | — |
+| **Total plataforma** | — | **937** | — |
 
 ## 1. Prioridad inmediata · Resident Study `en_revision` (TyO Unidad 1)
 
 | # | Tema | Año | Estado | Marcas `POR PRECISAR` | Hoja de revisión |
 |---:|---|---|---|---:|---|
-| 1 | Paciente politraumatizado: control de daños ortopédico | R2 | en_revision | 8 | [politrauma-control-danos.md](revision-study-tyo/politrauma-control-danos.md) |
-| 2 | Luxación glenohumeral anterior | R1 | en_revision | 10 | [luxacion-glenohumeral.md](revision-study-tyo/luxacion-glenohumeral.md) |
-| 3 | Fracturas del anillo pélvico | R2 | en_revision | 13 | [fracturas-pelvis.md](revision-study-tyo/fracturas-pelvis.md) |
-| 4 | Fractura diafisaria de fémur en el adulto | R1 | en_revision | 8 | [fractura-diafisaria-femur.md](revision-study-tyo/fractura-diafisaria-femur.md) |
-| 5 | Fractura de meseta tibial | R2 | en_revision | 7 | [fractura-meseta-tibial.md](revision-study-tyo/fractura-meseta-tibial.md) |
-| 6 | Fractura de tobillo en el adulto | R1 | en_revision | 13 | [fractura-tobillo.md](revision-study-tyo/fractura-tobillo.md) |
+| 1 | Fractura diafisaria de fémur en el adulto | R1 | en_revision | 8 | [fractura-diafisaria-femur.md](revision-study-tyo/fractura-diafisaria-femur.md) |
+| 2 | Fractura de meseta tibial | R2 | en_revision | 7 | [fractura-meseta-tibial.md](revision-study-tyo/fractura-meseta-tibial.md) |
+| 3 | Fractura de tobillo en el adulto | R1 | en_revision | 13 | [fractura-tobillo.md](revision-study-tyo/fractura-tobillo.md) |
 
 ## 2. Resident Study por especialidad (15 módulos / 120 temas)
 
 | Módulo | Temas | En revisión | Temas con `POR PRECISAR` | Total marcas | Hoja de revisión |
 |---|---:|---:|---:|---:|---|
-| tyo | 20 | 6 | 16 | 125 | [revision-study-tyo/LEEME.md](revision-study-tyo/LEEME.md) |
+| tyo | 20 | 3 | 13 | 94 | [revision-study-tyo/LEEME.md](revision-study-tyo/LEEME.md) |
 | mi | 12 | 0 | 12 | 33 | [revision-study-mi/LEEME.md](revision-study-mi/LEEME.md) |
 | cx | 12 | 0 | 10 | 17 | [revision-study-cx/LEEME.md](revision-study-cx/LEEME.md) |
 | gyo | 12 | 0 | 9 | 12 | [revision-study-gyo/LEEME.md](revision-study-gyo/LEEME.md) |

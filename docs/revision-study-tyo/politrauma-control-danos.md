@@ -1,6 +1,6 @@
 # 5. Paciente politraumatizado: control de daños ortopédico
 
-**Año:** R2 · **Tiempo:** 30 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/politrauma-control-danos.json`
+**Año:** R2 · **Tiempo:** 30 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/politrauma-control-danos.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -21,24 +21,24 @@ En el paciente politraumatizado la prioridad es detener la hemorragia y restaura
 ### Choque hemorrágico y pelvis
 - Sospecha lesión pélvica con mecanismo de alta energía, dolor, inestabilidad o equimosis; no hagas maniobras repetidas de compresión de la pelvis.
 - Coloca cinturón o sábana pélvica a nivel de los trocánteres mayores (no de las crestas ilíacas), con rotación interna de las piernas si se requiere; reduce el volumen pélvico y el sangrado venoso y óseo.
-- Con inestabilidad hemodinámica y FAST negativo, el algoritmo WSES contempla empaquetamiento preperitoneal y/o angioembolización; si FAST positivo, laparotomía. El REBOA se menciona como puente en centros con experiencia (su lugar exacto, POR PRECISAR).
+- Con inestabilidad hemodinámica y FAST negativo, el algoritmo WSES contempla empaquetamiento preperitoneal y/o angioembolización; si FAST positivo, laparotomía. El REBOA se menciona como puente en centros con experiencia (reservado para equipos entrenados y protocolo institucional; no sustituye el control definitivo de la hemorragia).
 - El fijador externo pélvico (marco anterior o abrazadera posterior) se usa como control temporal del volumen.
 
 ### Reanimación y ácido tranexámico
 - Reanimación de control de daños: hipotensión permisiva (PAS objetivo de 80–90 mmHg si no hay traumatismo craneoencefálico grave), hemoderivados tempranos, evitar exceso de cristaloides, y prevenir hipotermia, acidosis y coagulopatía.
-- Ácido tranexámico lo antes posible y siempre dentro de las primeras 3 horas: 1 g IV en 10 minutos, seguido de 1 g en 8 horas (estudio CRASH-2; guía europea de sangrado mayor). Dosis máxima del esquema: 2 g. Ajuste renal: POR PRECISAR en insuficiencia renal grave; no retrases la primera dosis. Dosis pediátrica: POR PRECISAR según protocolo local.
+- Ácido tranexámico lo antes posible y siempre dentro de las primeras 3 horas: 1 g IV en 10 minutos, seguido de 1 g en 8 horas (estudio CRASH-2; guía europea de sangrado mayor). Dosis máxima del esquema: 2 g. En insuficiencia renal, individualizar conforme a ficha técnica y función renal; la pauta adulta no se extrapola a pediatría. En menores de 12 años, guía de trauma pediátrico: 15 mg/kg IV (máx. 1 g) en 10 min, seguida de 2 mg/kg/h (máx. 125 mg/h) hasta controlar sangrado o por 8 h; aplicar protocolo local.
 - Vigila calcio iónico, fibrinógeno, temperatura y lactato.
 
 ### Estrategias de fijación
 - Atención total temprana (ETC): fijación definitiva temprana (en 24 horas) de fémur y pelvis en pacientes estables.
-- Control de daños ortopédico (DCO): en pacientes inestables o en riesgo, fijación externa temporal, reanimación en UCI y conversión definitiva diferida (la llamada ventana, entre los días 5 y 10 aproximadamente; POR PRECISAR el momento exacto).
+- Control de daños ortopédico (DCO): en pacientes inestables o en riesgo, fijación externa temporal, reanimación en UCI y conversión definitiva diferida; el momento de conversión se decide según recuperación fisiológica, tejidos blandos y estabilidad, sin una ventana fija por calendario.
 - Atención temprana apropiada (EAC): se opta por fijación definitiva dentro de las 36 horas si el paciente está bien reanimado (Vallier, J Orthop Trauma 2013). Umbrales: lactato < 4.0 mmol/L, pH ≥ 7.25 y exceso de base ≥ −5.5 mmol/L.
 - Prioriza el fémur: la fractura diafisaria de fémur sangra y compromete la ventilación si no se estabiliza.
 
 ### Complicaciones y «segundo golpe»
 - El primer golpe es el trauma; el segundo golpe es una cirugía mayor prolongada en un paciente con respuesta inflamatoria exagerada, que aumenta riesgo de SDRA y falla orgánica múltiple.
 - Síndrome de embolia grasa: típicamente 24–72 horas tras fractura de hueso largo; hipoxemia, alteración neurológica y petequias axilares o conjuntivales; el tratamiento es de soporte.
-- Fracturas abiertas: antibiótico lo antes posible (idealmente en la primera hora; POR PRECISAR por guía local), lavado y desbridamiento, y estabilización.
+- Fracturas abiertas: antibiótico tan pronto como sea posible, conforme a guía de fractura abierta, lavado y desbridamiento, y estabilización.
 - Vigila síndrome compartimental y lesión vascular.
 
 ### Perlas
@@ -56,8 +56,8 @@ En el paciente politraumatizado la prioridad es detener la hemorragia y restaura
 - **t4.** ¿A qué nivel se coloca el cinturón pélvico? → A nivel de los trocánteres mayores, no de las crestas ilíacas.
 - **t5.** ¿Qué evitar al explorar una pelvis sospechosa de inestabilidad? → Maniobras repetidas de compresión o balanceo, porque desprenden coágulos y aumentan el sangrado.
 - **t6.** Pelvis inestable, choque y FAST negativo: opciones de control → Empaquetamiento preperitoneal y/o angioembolización, además de fijación externa pélvica temporal.
-- **t7.** ¿Qué es el REBOA? → Oclusión endovascular de la aorta con balón como puente en hemorragia no compresible; su uso depende de centros con experiencia (lugar exacto POR PRECISAR).
-- **t8.** Esquema del ácido tranexámico en trauma → 1 g IV en 10 minutos dentro de las primeras 3 horas, y luego 1 g en 8 horas (CRASH-2). Ajuste renal y pediátrico: POR PRECISAR.
+- **t7.** ¿Qué es el REBOA? → Oclusión endovascular de la aorta con balón como puente en hemorragia no compresible; su uso depende de centros con experiencia (solo por equipos entrenados y según protocolo institucional; el momento y la zona se individualizan).
+- **t8.** Esquema del ácido tranexámico en trauma → Ácido tranexámico lo antes posible y siempre dentro de las primeras 3 horas: 1 g IV en 10 minutos, seguido de 1 g en 8 horas (estudio CRASH-2; guía europea de sangrado mayor). Dosis máxima del esquema: 2 g. En insuficiencia renal, individualizar conforme a ficha técnica y función renal; la pauta adulta no se extrapola a pediatría. En menores de 12 años, guía de trauma pediátrico: 15 mg/kg IV (máx. 1 g) en 10 min, seguida de 2 mg/kg/h (máx. 125 mg/h) hasta controlar sangrado o por 8 h; aplicar protocolo local.
 - **t9.** Hipotensión permisiva: objetivo → PAS de 80–90 mmHg hasta controlar la hemorragia, sin traumatismo craneoencefálico grave.
 - **t10.** Atención total temprana (ETC) → Fijación definitiva temprana, en las primeras 24 horas, en pacientes bien reanimados.
 - **t11.** Control de daños ortopédico (DCO) → Fijación externa temporal y reanimación en UCI, con conversión definitiva diferida en un paciente inestable.
@@ -65,7 +65,7 @@ En el paciente politraumatizado la prioridad es detener la hemorragia y restaura
 - **t13.** ¿Qué es el «segundo golpe»? → Una cirugía mayor en un paciente con respuesta inflamatoria exagerada, que puede precipitar SDRA o falla orgánica.
 - **t14.** Síndrome de embolia grasa: cuadro clínico y manejo → 24–72 horas tras fractura de hueso largo: hipoxemia, confusión y petequias axilares o conjuntivales; manejo de soporte.
 - **t15.** ¿Por qué priorizar la fractura de fémur? → Sangra mucho, causa dolor y limita la ventilación; estabilizarla reduce el sangrado y las complicaciones pulmonares.
-- **t16.** Fractura abierta en un politraumatizado: primeras medidas → Antibiótico lo antes posible (idealmente <1 hora; POR PRECISAR), lavado y desbridamiento, y estabilización temporal.
+- **t16.** Fractura abierta en un politraumatizado: primeras medidas → Antibiótico tan pronto como sea posible, lavado y desbridamiento, y estabilización temporal según protocolo de fractura abierta.
 
 ## Preguntas (10)
 

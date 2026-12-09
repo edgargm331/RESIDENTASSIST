@@ -1,13 +1,13 @@
 # 6. Luxación glenohumeral anterior
 
-**Año:** R1 · **Tiempo:** 25 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/luxacion-glenohumeral.json`
+**Año:** R1 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/luxacion-glenohumeral.json`
 
 [← Volver al índice](LEEME.md)
 
 ## Guías citadas
 - BESS/BOA Patient Care Pathways: Traumatic Anterior Shoulder Instability (Shoulder & Elbow) (2015)
 - ATLS Advanced Trauma Life Support, 11.ª ed. (American College of Surgeons) (2025)
-- GPC mexicana (CENETEC/IMSS) sobre luxación glenohumeral o anterior de hombro en el adulto (título, clave y año exactos POR PRECISAR) (POR PRECISAR)
+- Clinical practice on treatment of primary traumatic anterior shoulder dislocation: a multidisciplinary guideline (2026)
 
 ## Resumen
 
@@ -34,31 +34,31 @@ El hombro es la articulación grande que se luxa con más frecuencia, y la gran 
 - Busca fractura asociada: troquíter (tuberosidad mayor), borde anterior de la glena (Bankart óseo) y, sobre todo, fractura del cuello quirúrgico o anatómico del húmero.
 - Si hay fractura del cuello humeral, NO intentes reducción cerrada en urgencias: el riesgo de desplazar la fractura y de necrosis de la cabeza obliga a reducción en quirófano por ortopedia.
 - Después de reducir: radiografía de control en dos planos para confirmar la reducción concéntrica y descartar fractura provocada.
-- Omitir la radiografía previa en luxaciones recurrentes atraumáticas de pacientes conocidos es práctica de algunos centros; su seguridad depende de criterios locales (POR PRECISAR).
+- Omitir la radiografía previa en luxaciones recurrentes atraumáticas de pacientes conocidos es práctica de algunos centros; su seguridad depende de criterios locales (si no hay imagen previa, limitarlo a recurrencia atraumática conocida, sin trauma nuevo ni sospecha de fractura, y conforme a protocolo local).
 
 ### Lesiones asociadas
 - Lesión de Hill-Sachs: impactación posterolateral de la cabeza humeral contra el borde anterior de la glena.
 - Lesión de Bankart: desinserción del labrum anteroinferior (blanda) o fractura del borde glenoideo anteroinferior (ósea). Es la lesión esencial de la inestabilidad recurrente.
-- Fractura del troquíter: más frecuente en mayores; a menudo se reduce al reducir la luxación. Si queda desplazada después de la reducción, requiere valoración por ortopedia (umbral de desplazamiento en milímetros POR PRECISAR).
+- Fractura del troquíter: más frecuente en mayores; a menudo se reduce al reducir la luxación. Si queda desplazada después de la reducción, requiere valoración por ortopedia ; el desplazamiento residual requiere valoración por ortopedia, sin aplicar un umbral milimétrico único.
 - Rotura del manguito rotador: más probable a partir de los 40 años. La debilidad para elevar el brazo después de la reducción no debe atribuirse solo al nervio axilar.
 - Lesión neurológica: el nervio axilar es el más afectado; la mayoría son neuropraxias que se recuperan en meses, pero requieren seguimiento y, si no mejoran, estudio electrofisiológico.
 
 ### Analgesia y técnicas de reducción
 - Reduce lo antes posible: cuanto más tiempo pasa, más espasmo muscular y más difícil la reducción.
-- Opciones de analgesia: bloqueo intraarticular con lidocaína, sedación para la reducción (fármaco y dosis POR PRECISAR; con monitorización, personal capacitado y equipo de vía aérea) o bloqueo interescalénico si hay anestesiólogo. Algunas técnicas suaves funcionan con mínima o ninguna sedación.
-- Lidocaína intraarticular (sin epinefrina): volumen habitual de 10–20 mL al 1 % por vía lateral o posterior con técnica estéril; dosis máxima de lidocaína sin epinefrina 4.5 mg/kg sin exceder 300 mg. No suele requerir ajuste renal; reducir en hepatopatía grave o insuficiencia cardiaca (ajuste exacto POR PRECISAR).
+- Opciones de analgesia: bloqueo intraarticular con lidocaína, sedación para la reducción (selección de fármaco y dosis según protocolo institucional, monitorización, personal capacitado y equipo de vía aérea) o bloqueo interescalénico si hay anestesiólogo. Algunas técnicas suaves funcionan con mínima o ninguna sedación.
+- Lidocaína intraarticular (sin epinefrina): volumen habitual de 10–20 mL al 1 % por vía lateral o posterior con técnica estéril; dosis máxima de lidocaína sin epinefrina 4.5 mg/kg sin exceder 300 mg. No suele requerir ajuste renal; reducir en hepatopatía grave o insuficiencia cardiaca (en hepatopatía grave o insuficiencia cardiaca, valorar reducción y monitorizar según contexto clínico).
 - Técnicas suaves de primera línea: rotación externa lenta con el codo pegado al cuerpo, manipulación escapular, FARES, Cunningham (masaje y reposicionamiento), Milch o Stimson (prono con peso colgando). Elige la que domines.
 - Tracción-contratracción: útil y segura con sábana alrededor del tórax; requiere dos operadores y tracción sostenida, no tirones.
 - Kocher: evita la versión con palanca forzada, sobre todo en adultos mayores con hueso osteoporótico, por riesgo de fractura humeral y lesión neurovascular.
 - Si fallan dos o tres intentos bien hechos con analgesia adecuada, no insistas: reducción bajo anestesia en quirófano.
-- Luxación crónica (no reducida por varias semanas; umbral exacto POR PRECISAR): no se intenta en urgencias; manejo por ortopedia.
+- Luxación crónica  (de duración prolongada o diagnóstico tardío): no se intenta en urgencias; manejo por ortopedia.
 
 ### Después de la reducción y seguimiento
 - Confirmar: rango de movimiento pasivo suave, exploración neurovascular y radiografía de control.
-- Cabestrillo convencional en rotación interna por comodidad durante un periodo corto; la inmovilización en rotación externa no se recomienda de rutina (BESS/BOA 2015). La duración ideal es POR PRECISAR y suele individualizarse.
+- Cabestrillo convencional en rotación interna por comodidad durante un periodo corto; la inmovilización en rotación externa no se recomienda de rutina (BESS/BOA 2015). Tras una luxación traumática primaria, usar cabestrillo para analgesia por periodo breve (aproximadamente 1 semana según guía clínica 2026) e iniciar movilidad progresiva según dolor; en jóvenes, puede considerarse hasta 3 semanas. En recurrencia, limitarlo a 1–2 semanas para analgesia.
 - Rehabilitación temprana dirigida por fisioterapia para recuperar movilidad y fuerza del manguito y de los estabilizadores escapulares.
 - Mayores de 40 años: buscar rotura del manguito con ultrasonido o resonancia (BESS/BOA 2015), sobre todo si no pueden elevar el brazo a las 2–3 semanas.
-- Jóvenes y deportistas: riesgo alto de recurrencia tras el primer episodio (cifras POR PRECISAR); referir a cirugía de hombro para valorar estabilización según la pérdida ósea y la demanda funcional.
+- Jóvenes y deportistas: riesgo alto de recurrencia tras el primer episodio ; el riesgo aumenta con edad joven, sexo masculino, deporte de contacto y pérdida ósea; discutir estabilización según edad, actividad y lesiones asociadas, sin aplicar un porcentaje único; referir a cirugía de hombro para valorar estabilización según la pérdida ósea y la demanda funcional.
 - Pérdida ósea glenoidea importante (alrededor del 20 % o más según BESS/BOA 2015) o fracaso de una estabilización de tejidos blandos: se considera procedimiento óseo tipo Latarjet.
 
 ### Perlas
@@ -86,7 +86,7 @@ El hombro es la articulación grande que se luxa con más frecuencia, y la gran 
 - **t13.** Mayor de 40 años con luxación anterior: ¿qué buscar? → Rotura del manguito rotador con ultrasonido o resonancia (BESS/BOA 2015).
 - **t14.** Contexto típico de la luxación posterior → Convulsión o descarga eléctrica; brazo en rotación interna sin poder rotar hacia fuera.
 - **t15.** ¿Cuándo considerar Latarjet? → Inestabilidad recurrente con pérdida ósea glenoidea de alrededor del 20 % o más, o fracaso de una reparación de tejidos blandos.
-- **t16.** Factor que más predice recurrencia → Edad joven al primer episodio, sobre todo en deportistas de contacto (cifras POR PRECISAR).
+- **t16.** Factor que más predice recurrencia → Edad joven al primer episodio, sobre todo en deportistas de contacto ; el riesgo aumenta con edad joven, sexo masculino, deporte de contacto y pérdida ósea; discutir estabilización según edad, actividad y lesiones asociadas, sin aplicar un porcentaje único.
 
 ## Preguntas (9)
 

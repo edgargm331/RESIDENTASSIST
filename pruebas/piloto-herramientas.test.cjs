@@ -322,7 +322,7 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
   assert.strictEqual(report.apps.length, 16);
   assert.strictEqual(report.study.modulos.length, 15);
   assert.strictEqual(report.study.totalTemas, 120);
-  assert.strictEqual(report.study.temasEnRevision.length, 6);
+  assert.strictEqual(report.study.temasEnRevision.length, 3);
   assert.strictEqual(report.bancos.apps.length, 3);
   assert.ok(report.totalGlobal > 0);
 
@@ -349,7 +349,10 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
     "tyo/fractura-cadera.json": "2026-12-08",
     "tyo/fractura-radio-distal.json": "2026-12-08",
     "tyo/fracturas-expuestas.json": "2026-12-08",
-    "tyo/sindrome-compartimental.json": "2026-12-08"
+    "tyo/sindrome-compartimental.json": "2026-12-08",
+    "tyo/politrauma-control-danos.json": "2026-12-08",
+    "tyo/luxacion-glenohumeral.json": "2026-12-08",
+    "tyo/fracturas-pelvis.json": "2026-12-08"
   };
   const decisiones = fs.readFileSync(path.join(ROOT, "docs", "DECISIONES-MEDICO.md"), "utf8");
   assert.match(decisiones, /^\| 107 \|/m, "falta la fila 107 que respalda las aprobaciones");

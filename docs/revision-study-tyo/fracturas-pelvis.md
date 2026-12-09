@@ -1,6 +1,6 @@
 # 7. Fracturas del anillo pélvico
 
-**Año:** R2 · **Tiempo:** 25 min · **Estado:** en revisión · **Archivo:** `apps/study/contenido/tyo/fracturas-pelvis.json`
+**Año:** R2 · **Tiempo:** 25 min · **Estado:** aprobado 2026-12-08 · **Archivo:** `apps/study/contenido/tyo/fracturas-pelvis.json`
 
 [← Volver al índice](LEEME.md)
 
@@ -10,7 +10,6 @@
 - EAST Practice management guidelines for hemorrhage in pelvic fracture: update and systematic review (Eastern Association for the Surgery of Trauma) (2011)
 - European guideline on management of major bleeding and coagulopathy following trauma, 6.ª edición (2023)
 - Urotrauma Guideline 2020: AUA Guideline (American Urological Association) (2020)
-- GPC mexicana (CENETEC) sobre fractura de pelvis en el adulto; clave y año (POR PRECISAR)
 
 ## Resumen
 
@@ -18,9 +17,9 @@ La fractura del anillo pélvico por alta energía es una causa de choque hemorr�
 
 ### Anatomía y fuente del sangrado
 - El anillo pélvico es estable gracias a los ligamentos posteriores (sacroilíacos, sacroespinoso y sacrotuberoso); la sínfisis aporta menos estabilidad. Si se rompe el complejo posterior, la pelvis se vuelve vertical o rotacionalmente inestable.
-- La mayor parte del sangrado es venoso (plexo presacro) y del hueso esponjoso fracturado; la minoría es arterial (glútea superior, pudenda interna, obturatriz). La proporción exacta varía entre series (POR PRECISAR).
+- El sangrado procede principalmente del plexo venoso presacro y del hueso esponjoso; también puede ser arterial. La proporción varía por patrón y serie, por lo que la reanimación y el control se guían por la fisiología y la imagen.
 - Abrir la pelvis en libro aumenta el volumen del espacio retroperitoneal, por eso el sangrado no se autolimita; cerrarla reduce ese espacio y favorece el taponamiento.
-- La mortalidad de la fractura pélvica con inestabilidad hemodinámica es alta (cifra POR PRECISAR según serie); la causa principal de muerte temprana es la hemorragia.
+- La mortalidad de la fractura pélvica con inestabilidad hemodinámica es alta (la mortalidad varía según lesión, fisiología y sistema de atención; no se establece una cifra única); la causa principal de muerte temprana es la hemorragia.
 
 ### Evaluación inicial (ATLS 11.ª ed.: xABCDE)
 - Primero la «x»: controla la hemorragia externa exanguinante; luego vía aérea, ventilación y circulación. La pelvis es uno de los cinco sitios de hemorragia (suelo, tórax, abdomen, pelvis y huesos largos); el suelo es hemorragia externa, no oculta.
@@ -33,28 +32,28 @@ La fractura del anillo pélvico por alta energía es una causa de choque hemorr�
 - Young-Burgess (por mecanismo): compresión anteroposterior APC I–III (libro abierto), compresión lateral LC I–III, cizallamiento vertical (VS) y mecanismo combinado (CM). APC II–III, LC III y VS se asocian a más sangrado y transfusión.
 - Tile (por estabilidad): A estable; B rotacionalmente inestable pero verticalmente estable (libro abierto y compresión lateral); C inestable en rotación y en vertical.
 - WSES 2017 combina anatomía y fisiología: grado I (APC I, LC I estables), II (LC II–III, APC II–III estables), III (VS y CM estables) y IV (cualquier lesión con inestabilidad hemodinámica). La fisiología manda sobre la radiografía.
-- Signos de inestabilidad en la placa: diástasis de sínfisis amplia (más de 2.5 cm sugiere lesión del complejo anterior y sacroespinoso; umbral POR PRECISAR por clasificación), ensanchamiento sacroilíaco, ascenso de una hemipelvis y avulsión de la apófisis transversa de L5.
+- La diástasis de sínfisis mayor de 2.5 cm sugiere lesión del complejo anterior; interpretar junto con la clasificación y el resto de hallazgos, pues los umbrales no son intercambiables.
 
 ### Control del sangrado
-- Cinturón pélvico o sábana a nivel de los trocánteres mayores, no de las crestas ilíacas; junta rodillas y tobillos en rotación interna. Es temporal: revisa la piel y cambia a fijación en cuanto se pueda (tiempo máximo seguro POR PRECISAR).
+- Cinturón pélvico o sábana a nivel de los trocánteres mayores, no de las crestas ilíacas; junta rodillas y tobillos en rotación interna. Es temporal: revisa la piel y cambia a fijación en cuanto se pueda (retirarlo o cambiarlo tan pronto como sea seguro; revisar piel y evitar permanencia innecesaria).
 - Reanimación de control de daños: hemoderivados tempranos en proporción balanceada, cristaloides limitados, hipotensión permisiva (PAS de 80–90 mmHg sin TCE grave), calcio, temperatura y fibrinógeno.
-- Ácido tranexámico dentro de las primeras 3 horas: 1 g IV en 10 minutos y después 1 g en 8 horas (CRASH-2; guía europea 2023). Dosis máxima del esquema: 2 g. Ajuste renal: POR PRECISAR en insuficiencia renal grave; no retrases la primera dosis. Dosis pediátrica: POR PRECISAR según protocolo local.
+- Ácido tranexámico dentro de las primeras 3 horas: 1 g IV en 10 minutos y después 1 g en 8 horas (CRASH-2; guía europea 2023). Dosis máxima del esquema: 2 g. En insuficiencia renal, individualizar conforme a ficha técnica y función renal. La dosis pediátrica requiere protocolo pediátrico; no extrapolar la pauta adulta.
 - Inestable con eFAST positivo: laparotomía. Inestable con eFAST negativo: empaquetamiento preperitoneal y/o angioembolización, con fijación externa o pinza pélvica temporal (WSES 2017; EAST 2011).
-- Paciente estable con fuga de contraste («blush») arterial en la tomografía: considerar angiografía y embolizar si se confirma sangrado arterial, sin importar el estado hemodinámico (EAST 2011); no es obligatoria. El tiempo objetivo hasta la embolización es POR PRECISAR según centro.
-- REBOA (zona III) como puente en centros con experiencia; su lugar exacto en el algoritmo, POR PRECISAR.
+- Paciente estable con fuga de contraste («blush») arterial en la tomografía: considerar angiografía y embolizar si se confirma sangrado arterial, sin importar el estado hemodinámico (EAST 2011); no es obligatoria. La embolización debe coordinarse con rapidez según disponibilidad local, estabilidad y control de daños; no hay un tiempo universal aplicable a todos los centros.
+- REBOA en zona III puede considerarse como puente en pacientes seleccionados por equipos entrenados; no reemplaza el control definitivo y su indicación depende del protocolo y recursos del centro.
 
 ### Lesión urológica
 - Uretra posterior (casi siempre en el hombre): sangre en el meato, hematoma perineal o escrotal, imposibilidad para orinar o próstata alta. Con cualquiera de ellos, no metas sonda Foley a ciegas: primero uretrografía retrógrada.
 - Si hay lesión uretral, el drenaje inicial preferido es la cistostomía suprapúbica, percutánea o abierta (AUA 2020); la uretroplastia definitiva se difiere. No intentes realineación abierta urgente.
 - Vejiga: hematuria macroscópica con fractura pélvica obliga a cistografía retrógrada por tomografía (llenado activo, no solo la fase tardía del contraste IV).
 - Ruptura extraperitoneal no complicada: drenaje con sonda; ruptura intraperitoneal: reparación quirúrgica. Si el paciente va a fijación interna de la sínfisis, se suele reparar también la vejiga extraperitoneal para evitar infección del implante.
-- Incidencia de lesión uretral y vesical en fractura pélvica: cifras POR PRECISAR.
+- Las lesiones uretrales y vesicales son complicaciones asociadas; la frecuencia varía por patrón y población. Mantener búsqueda clínica dirigida sin usar una cifra única.
 
 ### Fijación definitiva
 - Se hace cuando la fisiología lo permite (lactato y coagulación corregidos, sin requerir transfusión); en el paciente inestable primero se controla la hemorragia.
 - APC con diástasis: placa de sínfisis; lesión posterior: tornillos iliosacros percutáneos o placa; VS: fijación posterior obligatoria. LC I suele tratarse sin cirugía con carga protegida.
 - Lesión de Morel-Lavallée (despegamiento cutáneo cerrado sobre el trocánter): vigila infección y planea la incisión.
-- Tromboprofilaxis en cuanto el sangrado esté controlado, con el esquema de enoxaparina 40 mg SC cada 24 h del tema de fractura diafisaria de fémur (momento de inicio y ajuste renal POR PRECISAR); el riesgo de trombosis en la fractura pélvica es alto.
+- Tromboprofilaxis en cuanto el sangrado esté controlado, con el esquema de enoxaparina 40 mg SC cada 24 h del tema de fractura diafisaria de fémur (iniciar cuando la hemostasia sea adecuada; momento y ajuste renal según riesgo hemorrágico, función renal y protocolo institucional); el riesgo de trombosis en la fractura pélvica es alto.
 
 ### Perlas
 - Cinturón pélvico a nivel de los trocánteres mayores, no de las crestas ilíacas.
@@ -69,7 +68,7 @@ La fractura del anillo pélvico por alta energía es una causa de choque hemorr�
 
 ## Tarjetas (16)
 
-- **t1.** ¿De dónde proviene la mayor parte del sangrado en la fractura pélvica? → Del plexo venoso presacro y del hueso esponjoso fracturado; la minoría es arterial (glútea superior, pudenda interna, obturatriz). Proporción exacta POR PRECISAR.
+- **t1.** ¿De dónde proviene la mayor parte del sangrado en la fractura pélvica? → Del plexo venoso presacro y del hueso esponjoso fracturado; la minoría es arterial (glútea superior, pudenda interna, obturatriz). La proporción varía entre series; la fuente venosa y ósea predomina.
 - **t2.** Clasificación de Young-Burgess → Por mecanismo: compresión anteroposterior (APC I–III), compresión lateral (LC I–III), cizallamiento vertical (VS) y mecanismo combinado (CM).
 - **t3.** Clasificación de Tile → A estable; B rotacionalmente inestable y verticalmente estable; C inestable en rotación y en vertical.
 - **t4.** Grado IV de la clasificación WSES 2017 → Cualquier lesión del anillo pélvico con inestabilidad hemodinámica, sin importar el patrón radiográfico.
@@ -78,7 +77,7 @@ La fractura del anillo pélvico por alta energía es una causa de choque hemorr�
 - **t7.** Pelvis inestable, choque y eFAST positivo → Laparotomía para controlar la hemorragia abdominal, con control pélvico temporal.
 - **t8.** Pelvis inestable, choque y eFAST negativo → Empaquetamiento preperitoneal y/o angioembolización, con fijación externa o pinza pélvica temporal (WSES 2017).
 - **t9.** Paciente estable con «blush» arterial pélvico en la tomografía → Considerar angiografía y embolizar si se confirma sangrado arterial, sin importar el estado hemodinámico (EAST 2011).
-- **t10.** Esquema de ácido tranexámico en trauma → Dentro de 3 horas: 1 g IV en 10 minutos y luego 1 g en 8 horas; máximo 2 g. Ajuste renal y dosis pediátrica: POR PRECISAR.
+- **t10.** Esquema de ácido tranexámico en trauma → Dentro de 3 horas: 1 g IV en 10 minutos y luego 1 g en 8 horas; máximo 2 g. En insuficiencia renal, individualizar según ficha técnica y función renal; en pediatría, usar protocolo específico sin extrapolar la dosis adulta.
 - **t11.** Signos de lesión de uretra posterior → Sangre en el meato, hematoma perineal o escrotal, imposibilidad para orinar y próstata alta.
 - **t12.** Sangre en el meato con fractura pélvica: ¿qué estudio antes de la sonda? → Uretrografía retrógrada. No se coloca Foley a ciegas.
 - **t13.** Manejo inicial preferido de la lesión uretral por fractura pélvica (AUA 2020) → Cistostomía suprapúbica percutánea o abierta; uretroplastia diferida.

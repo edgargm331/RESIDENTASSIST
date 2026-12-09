@@ -15,9 +15,9 @@ Hoja generada desde el contenido publicado con `node herramientas/study/revision
 | 2 | [Fractura distal de radio](fractura-radio-distal.md) | R1 | Aprobado 2026-12-08 | 0 |
 | 3 | [Fracturas expuestas](fracturas-expuestas.md) | R1 | Aprobado 2026-12-08 | 0 |
 | 4 | [Síndrome compartimental agudo](sindrome-compartimental.md) | R1 | Aprobado 2026-12-08 | 0 |
-| 5 | [Paciente politraumatizado: control de daños ortopédico](politrauma-control-danos.md) | R2 | En revisión | 7 |
-| 6 | [Luxación glenohumeral anterior](luxacion-glenohumeral.md) | R1 | En revisión | 9 |
-| 7 | [Fracturas del anillo pélvico](fracturas-pelvis.md) | R2 | En revisión | 12 |
+| 5 | [Paciente politraumatizado: control de daños ortopédico](politrauma-control-danos.md) | R2 | Aprobado 2026-12-08 | 0 |
+| 6 | [Luxación glenohumeral anterior](luxacion-glenohumeral.md) | R1 | Aprobado 2026-12-08 | 0 |
+| 7 | [Fracturas del anillo pélvico](fracturas-pelvis.md) | R2 | Aprobado 2026-12-08 | 0 |
 | 8 | [Fractura diafisaria de fémur en el adulto](fractura-diafisaria-femur.md) | R1 | En revisión | 7 |
 | 9 | [Fractura de meseta tibial](fractura-meseta-tibial.md) | R2 | En revisión | 6 |
 | 10 | [Fractura de tobillo en el adulto](fractura-tobillo.md) | R1 | En revisión | 9 |
@@ -36,41 +36,7 @@ Hoja generada desde el contenido publicado con `node herramientas/study/revision
 1. **Síndrome compartimental:** se enseña la extremidad **a la altura del corazón** (el texto de BOAST 2025 dice «limb elevated»; el autor eligió la enseñanza clásica).
 2. **Casos interactivos:** si el residente se equivoca y después corrige, la corrección **no cuenta como acierto** (Resident Study v0.1.1).
 
-## Todo lo marcado «POR PRECISAR» (103)
-
-### [Paciente politraumatizado: control de daños ortopédico](politrauma-control-danos.md)
-- **resumen · Choque hemorrágico y pelvis · punto 3:** Con inestabilidad hemodinámica y FAST negativo, el algoritmo WSES contempla empaquetamiento preperitoneal y/o angioembolización; si FAST positivo, laparotomía. El REBOA se menciona como puente en centros con experiencia (su lugar exacto, POR PRECISAR).
-- **resumen · Reanimación y ácido tranexámico · punto 2:** Ácido tranexámico lo antes posible y siempre dentro de las primeras 3 horas: 1 g IV en 10 minutos, seguido de 1 g en 8 horas (estudio CRASH-2; guía europea de sangrado mayor). Dosis máxima del esquema: 2 g. Ajuste renal: POR PRECISAR en insuficiencia renal grave; no retrases la primera dosis. Dosis pediátrica: POR PRECISAR según protocolo local.
-- **resumen · Estrategias de fijación · punto 2:** Control de daños ortopédico (DCO): en pacientes inestables o en riesgo, fijación externa temporal, reanimación en UCI y conversión definitiva diferida (la llamada ventana, entre los días 5 y 10 aproximadamente; POR PRECISAR el momento exacto).
-- **resumen · Complicaciones y «segundo golpe» · punto 3:** Fracturas abiertas: antibiótico lo antes posible (idealmente en la primera hora; POR PRECISAR por guía local), lavado y desbridamiento, y estabilización.
-- **tarjeta t7:** ¿Qué es el REBOA? → Oclusión endovascular de la aorta con balón como puente en hemorragia no compresible; su uso depende de centros con experiencia (lugar exacto POR PRECISAR).
-- **tarjeta t8:** Esquema del ácido tranexámico en trauma → 1 g IV en 10 minutos dentro de las primeras 3 horas, y luego 1 g en 8 horas (CRASH-2). Ajuste renal y pediátrico: POR PRECISAR.
-- **tarjeta t16:** Fractura abierta en un politraumatizado: primeras medidas → Antibiótico lo antes posible (idealmente <1 hora; POR PRECISAR), lavado y desbridamiento, y estabilización temporal.
-
-### [Luxación glenohumeral anterior](luxacion-glenohumeral.md)
-- **guías 3:** GPC mexicana (CENETEC/IMSS) sobre luxación glenohumeral o anterior de hombro en el adulto (título, clave y año exactos POR PRECISAR) (POR PRECISAR)
-- **resumen · Imagen · punto 6:** Omitir la radiografía previa en luxaciones recurrentes atraumáticas de pacientes conocidos es práctica de algunos centros; su seguridad depende de criterios locales (POR PRECISAR).
-- **resumen · Lesiones asociadas · punto 3:** Fractura del troquíter: más frecuente en mayores; a menudo se reduce al reducir la luxación. Si queda desplazada después de la reducción, requiere valoración por ortopedia (umbral de desplazamiento en milímetros POR PRECISAR).
-- **resumen · Analgesia y técnicas de reducción · punto 2:** Opciones de analgesia: bloqueo intraarticular con lidocaína, sedación para la reducción (fármaco y dosis POR PRECISAR; con monitorización, personal capacitado y equipo de vía aérea) o bloqueo interescalénico si hay anestesiólogo. Algunas técnicas suaves funcionan con mínima o ninguna sedación.
-- **resumen · Analgesia y técnicas de reducción · punto 3:** Lidocaína intraarticular (sin epinefrina): volumen habitual de 10–20 mL al 1 % por vía lateral o posterior con técnica estéril; dosis máxima de lidocaína sin epinefrina 4.5 mg/kg sin exceder 300 mg. No suele requerir ajuste renal; reducir en hepatopatía grave o insuficiencia cardiaca (ajuste exacto POR PRECISAR).
-- **resumen · Analgesia y técnicas de reducción · punto 8:** Luxación crónica (no reducida por varias semanas; umbral exacto POR PRECISAR): no se intenta en urgencias; manejo por ortopedia.
-- **resumen · Después de la reducción y seguimiento · punto 2:** Cabestrillo convencional en rotación interna por comodidad durante un periodo corto; la inmovilización en rotación externa no se recomienda de rutina (BESS/BOA 2015). La duración ideal es POR PRECISAR y suele individualizarse.
-- **resumen · Después de la reducción y seguimiento · punto 5:** Jóvenes y deportistas: riesgo alto de recurrencia tras el primer episodio (cifras POR PRECISAR); referir a cirugía de hombro para valorar estabilización según la pérdida ósea y la demanda funcional.
-- **tarjeta t16:** Factor que más predice recurrencia → Edad joven al primer episodio, sobre todo en deportistas de contacto (cifras POR PRECISAR).
-
-### [Fracturas del anillo pélvico](fracturas-pelvis.md)
-- **guías 6:** GPC mexicana (CENETEC) sobre fractura de pelvis en el adulto; clave y año (POR PRECISAR)
-- **resumen · Anatomía y fuente del sangrado · punto 2:** La mayor parte del sangrado es venoso (plexo presacro) y del hueso esponjoso fracturado; la minoría es arterial (glútea superior, pudenda interna, obturatriz). La proporción exacta varía entre series (POR PRECISAR).
-- **resumen · Anatomía y fuente del sangrado · punto 4:** La mortalidad de la fractura pélvica con inestabilidad hemodinámica es alta (cifra POR PRECISAR según serie); la causa principal de muerte temprana es la hemorragia.
-- **resumen · Clasificación · punto 4:** Signos de inestabilidad en la placa: diástasis de sínfisis amplia (más de 2.5 cm sugiere lesión del complejo anterior y sacroespinoso; umbral POR PRECISAR por clasificación), ensanchamiento sacroilíaco, ascenso de una hemipelvis y avulsión de la apófisis transversa de L5.
-- **resumen · Control del sangrado · punto 1:** Cinturón pélvico o sábana a nivel de los trocánteres mayores, no de las crestas ilíacas; junta rodillas y tobillos en rotación interna. Es temporal: revisa la piel y cambia a fijación en cuanto se pueda (tiempo máximo seguro POR PRECISAR).
-- **resumen · Control del sangrado · punto 3:** Ácido tranexámico dentro de las primeras 3 horas: 1 g IV en 10 minutos y después 1 g en 8 horas (CRASH-2; guía europea 2023). Dosis máxima del esquema: 2 g. Ajuste renal: POR PRECISAR en insuficiencia renal grave; no retrases la primera dosis. Dosis pediátrica: POR PRECISAR según protocolo local.
-- **resumen · Control del sangrado · punto 5:** Paciente estable con fuga de contraste («blush») arterial en la tomografía: considerar angiografía y embolizar si se confirma sangrado arterial, sin importar el estado hemodinámico (EAST 2011); no es obligatoria. El tiempo objetivo hasta la embolización es POR PRECISAR según centro.
-- **resumen · Control del sangrado · punto 6:** REBOA (zona III) como puente en centros con experiencia; su lugar exacto en el algoritmo, POR PRECISAR.
-- **resumen · Lesión urológica · punto 5:** Incidencia de lesión uretral y vesical en fractura pélvica: cifras POR PRECISAR.
-- **resumen · Fijación definitiva · punto 4:** Tromboprofilaxis en cuanto el sangrado esté controlado, con el esquema de enoxaparina 40 mg SC cada 24 h del tema de fractura diafisaria de fémur (momento de inicio y ajuste renal POR PRECISAR); el riesgo de trombosis en la fractura pélvica es alto.
-- **tarjeta t1:** ¿De dónde proviene la mayor parte del sangrado en la fractura pélvica? → Del plexo venoso presacro y del hueso esponjoso fracturado; la minoría es arterial (glútea superior, pudenda interna, obturatriz). Proporción exacta POR PRECISAR.
-- **tarjeta t10:** Esquema de ácido tranexámico en trauma → Dentro de 3 horas: 1 g IV en 10 minutos y luego 1 g en 8 horas; máximo 2 g. Ajuste renal y dosis pediátrica: POR PRECISAR.
+## Todo lo marcado «POR PRECISAR» (75)
 
 ### [Fractura diafisaria de fémur en el adulto](fractura-diafisaria-femur.md)
 - **guías 5:** GPC mexicana (CENETEC/IMSS) sobre fracturas diafisarias de fémur en el adulto: clave y año (POR PRECISAR)
