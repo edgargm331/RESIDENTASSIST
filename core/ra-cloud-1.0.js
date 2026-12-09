@@ -301,6 +301,22 @@
     function createCheckout(planId, interval) { return rawRequest("POST", "/v1/billing/checkout", { planId: planId, interval: interval || "month" }); }
     function createPortal() { return rawRequest("POST", "/v1/billing/portal", {}); }
 
+    function anchorNom151(payload) {
+      var bad = hasForbiddenClinicalData(payload);
+      if (bad) return Promise.reject(cloudError(400, "Por privacidad LFPDPPP solo se anclan hashes SHA-256 sin datos clinicos (" + bad + ")."));
+      return rawRequest("POST", "/v1/nom151/anchor", payload || {});
+    }
+    function listNom151Anchors(docId) {
+      var q = docId ? "?docId=" + encodeURIComponent(docId) : "";
+      return rawRequest("GET", "/v1/nom151/anchors" + q);
+    }
+    function stampNom151(payload) {
+      var p = payload || {};
+      var bad = hasForbiddenClinicalData(p);
+      if (bad) return Promise.reject(cloudError(400, "Por privacidad LFPDPPP no incluyas datos clinicos en sellado (" + bad + ")."));
+      return rawRequest("POST", "/v1/nom151/stamp", p);
+    }
+
     return {
       version: VERSION,
       setBaseUrl: setBaseUrl,
@@ -362,7 +378,10 @@
       getPlans: getPlans,
       getEntitlements: getEntitlements,
       createCheckout: createCheckout,
-      createPortal: createPortal
+      createPortal: createPortal,
+      anchorNom151: anchorNom151,
+      listNom151Anchors: listNom151Anchors,
+      stampNom151: stampNom151
     };
   }
 

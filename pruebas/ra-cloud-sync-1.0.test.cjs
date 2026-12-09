@@ -276,4 +276,14 @@ test("4. integración Fase 3: Clínica E2EE (titular/asociado/recepción), ARCO 
   const cfdiPrev = await tit.cli.previewCfdi({ subtotalMxn: 500, receptorRfc: "XAXX010101000" });
   assert.equal(cfdiPrev.cfdiPreview.concepto.objetoImp, "01");
   await assert.rejects(() => tit.cli.timbrarCfdi({}), (e) => e.status === 503);
+
+  // Fase 4 NOM-151: bloqueo cliente si intentan enviar datos clínicos; anclaje por hashes y 503 PSC fail-closed
+  await assert.rejects(() => tit.cli.anchorNom151({ docId: "n1", docType: "nota", docHash: "a".repeat(64), nota: "Texto clinico" }), /LFPDPPP/);
+  const anchored = await tit.cli.anchorNom151({ docId: "nota-f4-1", docType: "nota", docHash: "a".repeat(64), prevHash: "0".repeat(64), chainHash: "b".repeat(64) });
+  assert.equal(anchored.ok, true);
+  assert.match(anchored.anchor.folio, /^NOM151-/);
+  const anchorsList = await tit.cli.listNom151Anchors("nota-f4-1");
+  assert.equal(anchorsList.anchors.length, 1);
+  assert.equal(anchorsList.pscEnabled, false);
+  await assert.rejects(() => tit.cli.stampNom151({ docId: "nota-f4-1", docHash: "b".repeat(64) }), (e) => e.status === 503);
 });
