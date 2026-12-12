@@ -17,7 +17,7 @@ Plataforma de apps de guardia **offline-first** para residentes y médicos en M�
 
 | id | App | Versión | Pruebas | Plantilla |
 |---|---|---|---|---|
-| mg | MG Assist | v1.13 | 149 | A (`APP_META`, `K()` / `KA()`, «Estudiar este tema» `RAStudyLink 1.0`, Materno-infantil NOM-007/NOM-031, Documentos clínicos NOM-004, Protocolos ambulatorios [Obesidad NOM-008, Adulto mayor STEADI/Beers, Respiratorio], Prevención, Salud mental, piloto Escriba 1.1 con audio + nota a Expediente, cita FDA/UE rosuvastatina TFG < 30) |
+| mg | MG Assist | v1.14 | 150 | A (`APP_META`, `K()` / `KA()`, Inicio minimalista en teléfono con 6 grupos plegables `ra_v1_mg_home_fold`, «Estudiar este tema» `RAStudyLink 1.0`, Materno-infantil NOM-007/NOM-031, Documentos clínicos NOM-004, Protocolos ambulatorios [Obesidad NOM-008, Adulto mayor STEADI/Beers, Respiratorio], Prevención, Salud mental, piloto Escriba 1.1 con audio + nota a Expediente, cita FDA/UE rosuvastatina TFG < 30) |
 | gyo | GyO Assist | v1.22 | 85 | A (ficha rápida obstétrica + HC NOM-004 `RAHCUi 1.0` gineco-obstétrica + Escriba 1.1 audio + nota a Expediente + «Estudiar este tema» `RAStudyLink 1.0`) |
 | mi | MI Assist | v1.22 | 86 | A (HC NOM-004 `RAHCUi 1.0` + ficha rápida + Escriba 1.1 audio + nota a Expediente + «Estudiar este tema» `RAStudyLink 1.0`) |
 | pedi | Pedi Assist | v1.26 | 88 | A (ficha rápida pediátrica + HC NOM-004 `RAHCUi 1.0` perinatal/CENSIA + Escriba 1.1 audio tutor + nota a Expediente + «Estudiar este tema» `RAStudyLink 1.0` + `amoxiclav_oma` 14:1 2,000/4,000 mg) |

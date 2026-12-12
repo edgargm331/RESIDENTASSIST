@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.13 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.14 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -679,6 +679,34 @@
     .mg-tpl-sub { font-size: 12px; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
     .mg-tpl-opc-row { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--inset); margin-top: 6px; font-size: 13px; color: var(--text); cursor: pointer; }
     .mg-tpl-opc-row input { margin-top: 3px; flex-shrink: 0; }
+    /* ---------- v1.14 · Inicio minimalista en teléfono (< 860 px) ---------- */
+    .mg-fold-chev { display: none; }
+    @media (max-width: 859.98px) {
+      .quick-chip { height: 36px; padding: 0 12px; font-size: 12.5px; }
+      #tab-calc > .pad { padding-top: 12px; padding-bottom: 14px; }
+      #tab-calc .kpi-grid { gap: 8px; margin-top: 10px; }
+      #tab-calc .kpi-card { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 12px; }
+      #tab-calc .kpi-ico { grid-row: span 2; width: 30px; height: 30px; border-radius: 9px; }
+      #tab-calc .kpi-num { margin-top: 0; font-size: 18px; line-height: 1.15; }
+      #tab-calc .kpi-lbl { margin-top: 1px; font-size: 11px; line-height: 1.25; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      #tab-calc .hero-card { margin-top: 10px; padding: 13px 16px; }
+      #tab-calc .hero-card .tag { height: 22px; padding: 0 9px; font-size: 10.5px; }
+      #tab-calc .hero-title { margin: 8px 0 0; font-size: 18px; }
+      #tab-calc .hero-desc { display: none; }
+      #tab-calc .quick-3 { gap: 8px; margin-top: 10px; }
+      #tab-calc .q3 { flex-direction: row; justify-content: center; gap: 8px; padding: 9px 6px; font-size: 13px; }
+      #tab-calc .q3-ico { width: 28px; height: 28px; border-radius: 9px; }
+      #tab-calc .q3-ico .ic { width: 15px; height: 15px; }
+      #tab-calc .tile { gap: 4px; padding: 11px; }
+      #tab-calc .tile-sub { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+      #tab-calc .section-hdr.mg-fold-hdr { margin-top: 8px !important; margin-bottom: 0; padding: 12px 2px; border-top: 1px solid var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      #tab-calc .section-hdr.mg-fold-hdr h2 { font-size: 15.5px; font-weight: 700; }
+      #tab-calc .section-hdr.mg-fold-hdr[aria-expanded="true"] { margin-bottom: 10px; }
+      .mg-fold-chev { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint-2); color: var(--muted); transition: transform 0.18s; }
+      .mg-fold-chev .ic { width: 15px; height: 15px; transform: rotate(90deg); }
+      .mg-fold-hdr[aria-expanded="true"] .mg-fold-chev { transform: rotate(180deg); color: var(--gold-text); }
+      #tab-calc .tile-grid.mg-folded { display: none; }
+    }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -730,7 +758,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.13</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.14</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -2278,7 +2306,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.13</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.14</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -2354,7 +2382,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.13</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.14</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -2394,8 +2422,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (149 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (149)</button>
+        <h4>Autodiagnóstico determinístico (150 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (150)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -2585,7 +2613,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.13", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.14", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -2730,6 +2758,7 @@
         const root = panel.closest(".tab-panel") || document;
         root.querySelectorAll(".tile-grid button[data-calc]").forEach((b) => b.classList.toggle("active", b.dataset.calc === calcKey));
         root.querySelectorAll(".calc-panel").forEach((p) => p.classList.toggle("active", p.id === "calc-" + calcKey));
+        if (typeof window.mgFoldReveal === "function") window.mgFoldReveal(calcKey);
       }
 
       function switchMorePanel(key) {
@@ -8453,6 +8482,48 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         else if (a === "more-labs") { switchTab("tab-more"); switchMorePanel("estudios"); }
       }));
 
+      /* v1.14 · Inicio minimalista: en teléfono los 6 grupos secundarios se pliegan; lo abierto se recuerda. */
+      const MG_FOLD = (() => {
+        const key = KA("home_fold");
+        const groups = ["cron-subnav", "sm-subnav", "prev-subnav", "matinf-subnav", "docs-subnav", "amb-subnav"];
+        const mq = window.matchMedia("(max-width: 859.98px)");
+        let open = [];
+        try { const v = JSON.parse(localStorage.getItem(key) || "[]"); if (Array.isArray(v)) open = v.filter((g) => groups.includes(g)); } catch {}
+        const save = () => { try { localStorage.setItem(key, JSON.stringify(open)); } catch {} };
+        const set = (grid, isOpen, persist) => {
+          grid.classList.toggle("mg-folded", !isOpen);
+          const hdr = grid.previousElementSibling; if (hdr && mq.matches) hdr.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (persist) { open = open.filter((g) => g !== grid.id); if (isOpen) open.push(grid.id); save(); }
+        };
+        // Solo en teléfono el encabezado se anuncia como botón; en computadora vuelve a ser un título normal.
+        const syncA11y = () => groups.forEach((id) => {
+          const grid = $(id); const hdr = grid && grid.previousElementSibling;
+          if (!grid || !hdr || !hdr.classList.contains("mg-fold-hdr")) return;
+          if (mq.matches) {
+            hdr.setAttribute("role", "button"); hdr.setAttribute("tabindex", "0"); hdr.setAttribute("aria-controls", id);
+            hdr.setAttribute("aria-expanded", grid.classList.contains("mg-folded") ? "false" : "true");
+          } else ["role", "tabindex", "aria-controls", "aria-expanded"].forEach((a) => hdr.removeAttribute(a));
+        });
+        groups.forEach((id) => {
+          const grid = $(id); const hdr = grid && grid.previousElementSibling;
+          if (!grid || !hdr || !hdr.classList.contains("section-hdr")) return;
+          hdr.classList.add("mg-fold-hdr");
+          hdr.insertAdjacentHTML("beforeend", '<span class="mg-fold-chev" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>');
+          const toggle = () => { if (mq.matches) set(grid, grid.classList.contains("mg-folded"), true); };
+          hdr.addEventListener("click", toggle);
+          hdr.addEventListener("keydown", (e) => { if (mq.matches && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(); } });
+          set(grid, open.includes(id), false);
+        });
+        syncA11y();
+        if (mq.addEventListener) mq.addEventListener("change", syncA11y); else if (mq.addListener) mq.addListener(syncA11y);
+        // switchCalcPanel (buscador, atajos, notas) llama aquí: si la escala está en un grupo plegado, el grupo se muestra sin guardarlo.
+        window.mgFoldReveal = (calcKey) => {
+          const b = document.querySelector('#tab-calc .tile-grid.mg-folded button[data-calc="' + calcKey + '"]');
+          if (b) set(b.closest(".tile-grid"), true, false);
+        };
+        return { key, groups, isOpen: (id) => open.includes(id) };
+      })();
+
       /* =======================================================
          AJUSTES: MÓDULOS, PUENTE, RESPALDO CIFRADO AES-GCM & 106 PRUEBAS
       ======================================================= */
@@ -9839,6 +9910,11 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             const p = buildProtocolData("lipidos", { edad: 62, peso: 72, tfg: 25, redflags: 0, lipInt: "moderada", lipEst: "rosuvastatina" });
             return MG_DRUGS.rosuvastatina.tfgTope[0].max === 10 && /FDA EE\. UU\./.test(MG_DRUGS.rosuvastatina.tfgTope[0].src) && /UE/.test(MG_DRUGS.rosuvastatina.tfgTope[0].src) &&
               w20.some((x) => x.startsWith("⛔") && /FDA EE\. UU\./.test(x) && /UE/.test(x)) && /FDA EE\. UU\./.test(p.guide);
+          }],
+          ["v1.14 Inicio minimalista: 6 grupos plegables con clave propia ra_v1_mg_home_fold, escalas de consulta siempre abiertas", () => {
+            const hdrs = MG_FOLD.groups.map((g) => $(g) && $(g).previousElementSibling).filter((h) => h && h.classList.contains("mg-fold-hdr") && h.querySelector(".mg-fold-chev"));
+            return MG_FOLD.key === "ra_v1_mg_home_fold" && MG_FOLD.groups.length === 6 && hdrs.length === 6 &&
+              !$("calc-subnav").classList.contains("mg-folded") && !$("calc-subnav").previousElementSibling.classList.contains("mg-fold-hdr") && typeof window.mgFoldReveal === "function";
           }]
         ];
         let ok = 0; const fails = [];

@@ -46,6 +46,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   // Rol desde MG
   const mg = await page('/apps/mg/');
+  const abreGrupoMg = (pg, id) => pg.evaluate((g) => { const el = document.getElementById(g); if (el && el.classList.contains('mg-folded')) el.previousElementSibling.click(); }, id);
   await mg.evaluate(() => { document.getElementById('rol-cada').value = '3'; document.getElementById('rol-inicio').value = '2026-12-03'; document.getElementById('rol-nombre').value = 'A-C'; document.getElementById('btn-rol-save').click(); });
   await mg.click('#btn-new-patient'); await mg.waitForTimeout(250);
   await mg.fill('#ficha-nombre', 'Juana Mg Uno'); await mg.fill('#ficha-folio', 'EXP-77123'); await mg.click('#btn-ficha-hc'); await mg.waitForSelector('#modal-hc.open', { timeout: 5000 });
@@ -220,7 +221,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.29', 'mg-assist-v1.13', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.22', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.29', 'mg-assist-v1.14', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.22', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v75')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v75: la caché tyo-assist-v75 contiene RACore, Escriba 1.1 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.29')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -452,7 +453,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.13')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.14')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.1 .js y .css), RAStudyLink 1.0, plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
@@ -980,7 +981,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // MG v1.7 Salud mental: ítem 9 PHQ-9 enlaza C-SSRS, candado anti-minimización y envío NOM-025 a nota
   {
     await mg.evaluate(() => { document.querySelector('.nav-btn[data-tab="tab-calc"]').click(); });
-    await mg.click('#sm-subnav [data-calc="phq9"]');
+    await abreGrupoMg(mg, 'sm-subnav'); await mg.click('#sm-subnav [data-calc="phq9"]');
     await mg.selectOption('#phq9-q9', '1');
     await mg.waitForTimeout(150);
     const phqAlert = await mg.evaluate(() => {
@@ -1008,14 +1009,14 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   // MG v1.8 Prevención del adulto: tamizajes NOM-041/NOM-014, vacunas embarazo sin vivas + Tdpa, y OMS MEC en nota
   {
     await mg.evaluate(() => { document.querySelector('.nav-btn[data-tab="tab-calc"]').click(); });
-    await mg.click('#prev-subnav [data-calc="tamizaje"]');
+    await abreGrupoMg(mg, 'prev-subnav'); await mg.click('#prev-subnav [data-calc="tamizaje"]');
     await mg.fill('#tam-edad', '45');
     await mg.selectOption('#tam-sexo', 'F');
     const tamOk = await mg.evaluate(() => {
       const t = document.getElementById('tamizaje-res').textContent || '';
       return /NOM-041/.test(t) && /NOM-014/.test(t);
     });
-    await mg.click('#prev-subnav [data-calc="vacunas"]');
+    await abreGrupoMg(mg, 'prev-subnav'); await mg.click('#prev-subnav [data-calc="vacunas"]');
     await mg.evaluate(() => {
       const cb = document.getElementById('vac-emb');
       if (!cb.checked) cb.click();
@@ -1024,7 +1025,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       const t = document.getElementById('vacunas-res').textContent || '';
       return /CONTRAINDICADAS vacunas vivas atenuadas/.test(t) && /Tdpa/.test(t);
     });
-    await mg.click('#prev-subnav [data-calc="planfam"]');
+    await abreGrupoMg(mg, 'prev-subnav'); await mg.click('#prev-subnav [data-calc="planfam"]');
     await mg.evaluate(() => {
       const cb = document.getElementById('pf-migrana-aura');
       if (!cb.checked) cb.click();
@@ -1039,7 +1040,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('MG v1.8 Prevención: tamizajes NOM-041/014, vacunación en embarazo sin vivas + Tdpa y OMS MEC en nota', tamOk && vacOk && pfOk, JSON.stringify({ tamOk, vacOk, pfOk }));
 
     // MG v1.10 Materno-infantil: Control prenatal (NOM-007) y Niño sano (NOM-031 / CENSIA)
-    await mg.click('#matinf-subnav [data-calc="prenatal"]');
+    await abreGrupoMg(mg, 'matinf-subnav'); await mg.click('#matinf-subnav [data-calc="prenatal"]');
     await mg.fill('#pn-sdg', '25');
     await mg.check('#pn-aas-riesgo');
     await mg.check('#pn-rh-neg');
@@ -1047,14 +1048,14 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       const t = document.getElementById('prenatal-res')?.innerText || '';
       return /150 mg/.test(t) && /anti-D/.test(t);
     });
-    await mg.click('#matinf-subnav [data-calc="ninosano"]');
+    await abreGrupoMg(mg, 'matinf-subnav'); await mg.click('#matinf-subnav [data-calc="ninosano"]');
     await mg.fill('#ns-edad-m', '8');
     await mg.check('#ns-miel');
     const nsOk = await mg.evaluate(() => /botulismo infantil/.test(document.getElementById('ninosano-res')?.innerText || '') && !!document.querySelector('#ninosano-res .alert.danger'));
     ok('MG v1.10 Materno-infantil: Control prenatal NOM-007 (AAS + Rh) y candado botulismo infantil por miel < 12 m', pnOk && nsOk, JSON.stringify({ pnOk, nsOk }));
 
     // MG v1.11 Documentos clínicos: candado certificado, incapacidad IMSS/ISSSTE y referencia NOM-004 §9
-    await mg.click('#docs-subnav [data-calc="docclin"]');
+    await abreGrupoMg(mg, 'docs-subnav'); await mg.click('#docs-subnav [data-calc="docclin"]');
     await mg.fill('#dc-px-nombre', 'Paciente E2E');
     const docBloqOk = await mg.evaluate(() => /Bloqueado/.test(document.getElementById('docclin-badge')?.textContent || ''));
     await mg.selectOption('#dc-tipo', 'incapacidad');
@@ -1071,7 +1072,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('MG v1.11 Documentos clínicos: candado certificado sin EF, cláusula IMSS/ISSSTE y referencia NOM-004 §9', docBloqOk && docIncOk && docRefOk, JSON.stringify({ docBloqOk, docIncOk, docRefOk }));
 
     // MG v1.12 Protocolos ambulatorios: Obesidad NOM-008, Adulto mayor STEADI/Beers e interacciones críticas, y Respiratorio SpO2
-    await mg.click('#amb-subnav [data-calc="obesidad"]');
+    await abreGrupoMg(mg, 'amb-subnav'); await mg.click('#amb-subnav [data-calc="obesidad"]');
     await mg.fill('#ob-peso', '58');
     await mg.fill('#ob-talla', '148');
     await mg.selectOption('#ob-sexo', 'F');
@@ -1080,14 +1081,14 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       const t = document.getElementById('obesidad-res')?.innerText || '';
       return /Obesidad/.test(t) && /POR PRECISAR/.test(t);
     });
-    await mg.click('#amb-subnav [data-calc="amcaidas"]');
+    await abreGrupoMg(mg, 'amb-subnav'); await mg.click('#amb-subnav [data-calc="amcaidas"]');
     await mg.check('#am-triple');
     await mg.check('#am-nitrato-pde5');
     const amOk = await mg.evaluate(() => {
       const t = document.getElementById('amcaidas-res')?.innerText || '';
       return /TRIPLE WHAMMY/.test(t) && /PDE5/.test(t);
     });
-    await mg.click('#amb-subnav [data-calc="respamb"]');
+    await abreGrupoMg(mg, 'amb-subnav'); await mg.click('#amb-subnav [data-calc="respamb"]');
     await mg.fill('#ra-spo2', '89');
     await mg.fill('#ra-fr', '24');
     const raOk = await mg.evaluate(() => /HIPOXEMIA/.test(document.getElementById('respamb-res')?.innerText || '') && !!document.querySelector('#respamb-res .alert.danger'));
