@@ -74,7 +74,7 @@ TEST = '''}],
         let ok = 0; const fails = [];'''
 
 
-def run(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub_tags_new, extra=(), hero_id="hero-banner-nota"):
+def run(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub_tags_new, extra=(), hero_id="hero-banner-nota", css=None, test=None):
     tests_new = tests_old + 1
     v = {"new": new, "hero": hero_id}
     rel = "apps/%s/index.html" % app_id
@@ -87,8 +87,8 @@ def run(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub
         d.rep("Autodiagnóstico determinístico (%d pruebas)" % tests_old, "Autodiagnóstico determinístico (%d pruebas)" % tests_new)
         d.rep("Ejecutar pruebas (%d)" % tests_old, "Ejecutar pruebas (%d)" % tests_new)
         d.rep('version: "%s", prefix: "ra_v1_" }' % old, 'version: "%s", prefix: "ra_v1_" }' % new)
-        d.rep("  </style>\n", CSS % v + "  </style>\n")
-        d.rep("}]\n        ];\n        let ok = 0; const fails = [];", TEST % v)
+        d.rep("  </style>\n", (css or CSS) % v + "  </style>\n")
+        d.rep("}]\n        ];\n        let ok = 0; const fails = [];", (test or TEST) % v)
         for e_old, e_new, e_n in extra:  # textos de versión fijos propios de cada app (p. ej. una prueba de versión)
             d.rep(e_old, e_new, e_n)
         d.save()
@@ -164,3 +164,27 @@ def hub_and_e2e(app_id, name, old, new, hub_tags_old, hub_tags_new):
         viejo = "'%s-assist-v%s'" % (app_id, old)
         d.rep(viejo, "'%s-assist-v%s'" % (app_id, new), max(1, d.txt.count(viejo)))
         d.save()
+
+
+# ------------------------------------------------------------------ ficha del Inicio nunca recortada (plantilla A)
+CSS_FICHA = '''    /* ---------- v%(new)s · La etiqueta de la ficha del Inicio nunca se recorta (edad, dx, G-P-C-A, Rh) ---------- */
+    @media (max-width: 859.98px) {
+      #tab-calc #kpi-px-sub { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    }
+'''
+
+TEST_FICHA = '''}],
+          ["v%(new)s Ficha del Inicio: la etiqueta del paciente (edad, dx, G-P-C-A, Rh) nunca se recorta en teléfono", () => {
+            const sub = $("kpi-px-sub"); if (!sub) return false;
+            const prev = sub.textContent;
+            sub.textContent = "34 a · G3P1C1A0 · Rh negativo · Preeclampsia con datos de severidad · Folio 000123";
+            const entero = sub.scrollHeight <= sub.clientHeight + 1;
+            sub.textContent = prev;
+            return entero && sub.textContent === prev;
+          }]
+        ];
+        let ok = 0; const fails = [];'''
+
+
+def run_ficha(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub_tags_new, extra=()):
+    run(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub_tags_new, extra=extra, css=CSS_FICHA, test=TEST_FICHA)
