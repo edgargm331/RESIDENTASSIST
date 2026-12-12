@@ -484,10 +484,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.22', /Cx Assist/, '1.1'],
-    ['gyo', 'gyo-assist-v1.22', /GyO Assist/, '1.1'],
-    ['mi', 'mi-assist-v1.22', /MI Assist/, '1.1'],
-    ['pedi', 'pedi-assist-v1.26', /Pedi Assist/, '1.1'],
+    ['cx', 'cx-assist-v1.23', /Cx Assist/, '1.1'],
+    ['gyo', 'gyo-assist-v1.23', /GyO Assist/, '1.1'],
+    ['mi', 'mi-assist-v1.23', /MI Assist/, '1.1'],
+    ['pedi', 'pedi-assist-v1.27', /Pedi Assist/, '1.1'],
     ['orl', 'orl-assist-v1.17', /ORL Assist/, '1.1'],
     ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/, '1.1'],
     ['radio', 'radio-assist-v1.13', /Radio Assist/, '1.1'],
@@ -1208,7 +1208,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     }
     const cacheT3 = await hub.evaluate(async () => {
       const checks = [];
-      for (const cn of ['mi-assist-v1.22', 'cx-assist-v1.22', 'derma-assist-v1.9', 'uci-assist-v1.10']) {
+      for (const cn of ['mi-assist-v1.23', 'cx-assist-v1.23', 'derma-assist-v1.9', 'uci-assist-v1.10']) {
         try {
           const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
           checks.push(['/core/ra-hc-1.0.js', '/core/ra-hc-ui-1.0.js', '/core/ra-hc-ui-1.0.css'].every((a) => ps.includes(a)));
@@ -1267,7 +1267,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
           return ['/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => ps.includes(a));
         } catch (_) { return false; }
       };
-      return (await check('mi-assist-v1.22')) && (await check('cx-assist-v1.22'));
+      return (await check('mi-assist-v1.23')) && (await check('cx-assist-v1.23'));
     });
     await tyo.evaluate(() => {
       const t = document.querySelector('[data-tab="tab-notas"]');
@@ -1288,8 +1288,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.12, MI v1.22 y Cx v1.22; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
 
     const slRestApps = [
-      ['gyo', 'gyo-assist-v1.22', pagesA.gyo],
-      ['pedi', 'pedi-assist-v1.26', pagesA.pedi],
+      ['gyo', 'gyo-assist-v1.23', pagesA.gyo],
+      ['pedi', 'pedi-assist-v1.27', pagesA.pedi],
       ['orl', 'orl-assist-v1.17', pagesA.orl],
       ['oftalmo', 'oftalmo-assist-v1.16', pagesA.oftalmo],
       ['radio', 'radio-assist-v1.13', pagesA.radio],
