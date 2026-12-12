@@ -230,7 +230,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await irA(hub, 'apps');
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.17', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/], ['radio', 'radio-assist-v1.13', /Radio Assist/], ['derma', 'derma-assist-v1.9', /Derma Assist/], ['uci', 'uci-assist-v1.10', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.18', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.17', /Oftalmo Assist/], ['radio', 'radio-assist-v1.14', /Radio Assist/], ['derma', 'derma-assist-v1.10', /Derma Assist/], ['uci', 'uci-assist-v1.11', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -488,11 +488,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['gyo', 'gyo-assist-v1.23', /GyO Assist/, '1.1'],
     ['mi', 'mi-assist-v1.23', /MI Assist/, '1.1'],
     ['pedi', 'pedi-assist-v1.27', /Pedi Assist/, '1.1'],
-    ['orl', 'orl-assist-v1.17', /ORL Assist/, '1.1'],
-    ['oftalmo', 'oftalmo-assist-v1.16', /Oftalmo Assist/, '1.1'],
-    ['radio', 'radio-assist-v1.13', /Radio Assist/, '1.1'],
-    ['derma', 'derma-assist-v1.9', /Derma Assist/, '1.1'],
-    ['uci', 'uci-assist-v1.10', /UCI Assist/, '1.1']
+    ['orl', 'orl-assist-v1.18', /ORL Assist/, '1.1'],
+    ['oftalmo', 'oftalmo-assist-v1.17', /Oftalmo Assist/, '1.1'],
+    ['radio', 'radio-assist-v1.14', /Radio Assist/, '1.1'],
+    ['derma', 'derma-assist-v1.10', /Derma Assist/, '1.1'],
+    ['uci', 'uci-assist-v1.11', /UCI Assist/, '1.1']
   ];
   const pagesA = {};
   for (const [id, cache, tit, sv] of extraA) {
@@ -1208,7 +1208,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     }
     const cacheT3 = await hub.evaluate(async () => {
       const checks = [];
-      for (const cn of ['mi-assist-v1.23', 'cx-assist-v1.23', 'derma-assist-v1.9', 'uci-assist-v1.10']) {
+      for (const cn of ['mi-assist-v1.23', 'cx-assist-v1.23', 'derma-assist-v1.10', 'uci-assist-v1.11']) {
         try {
           const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
           checks.push(['/core/ra-hc-1.0.js', '/core/ra-hc-ui-1.0.js', '/core/ra-hc-ui-1.0.css'].every((a) => ps.includes(a)));
@@ -1290,11 +1290,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const slRestApps = [
       ['gyo', 'gyo-assist-v1.23', pagesA.gyo],
       ['pedi', 'pedi-assist-v1.27', pagesA.pedi],
-      ['orl', 'orl-assist-v1.17', pagesA.orl],
-      ['oftalmo', 'oftalmo-assist-v1.16', pagesA.oftalmo],
-      ['radio', 'radio-assist-v1.13', pagesA.radio],
-      ['derma', 'derma-assist-v1.9', pagesA.derma],
-      ['uci', 'uci-assist-v1.10', pagesA.uci],
+      ['orl', 'orl-assist-v1.18', pagesA.orl],
+      ['oftalmo', 'oftalmo-assist-v1.17', pagesA.oftalmo],
+      ['radio', 'radio-assist-v1.14', pagesA.radio],
+      ['derma', 'derma-assist-v1.10', pagesA.derma],
+      ['uci', 'uci-assist-v1.11', pagesA.uci],
       ['psiq', 'psiq-assist-v1.18', pages5.psiq],
       ['geri', 'geri-assist-v1.20', pages5.geri],
       ['anest', 'anest-assist-v1.22', pages5.anest],

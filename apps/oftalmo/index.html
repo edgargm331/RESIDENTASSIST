@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Oftalmo Assist v1.16 · Tema "Base44" (Núcleo Resident Assist)
+       Oftalmo Assist v1.17 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -588,6 +588,26 @@
     .pv-p.is-danger { color: var(--danger-ink); }
     .pv-pp { display: inline-block; padding: 0 6px; border-radius: 6px; background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink); font-size: 0.86em; font-weight: 600; white-space: nowrap; }
     @media print { .pv { display: none !important; } .pv-src { display: block !important; } }
+    /* ---------- v1.17 · Inicio minimalista en teléfono (< 860 px) ---------- */
+    @media (max-width: 859.98px) {
+      .quick-chip { height: 36px; padding: 0 12px; font-size: 12.5px; }
+      #tab-calc > .pad { padding-top: 12px; padding-bottom: 14px; }
+      #tab-calc .kpi-grid { gap: 8px; margin-top: 10px; }
+      #tab-calc .kpi-card { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 12px; }
+      #tab-calc .kpi-ico { grid-row: span 2; width: 30px; height: 30px; border-radius: 9px; }
+      #tab-calc .kpi-num { margin-top: 0; font-size: 18px; line-height: 1.15; }
+      #tab-calc .kpi-lbl { margin-top: 1px; font-size: 11px; line-height: 1.25; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      #tab-calc .hero-card { margin-top: 10px; padding: 13px 16px; }
+      #tab-calc .hero-card .tag { height: 22px; padding: 0 9px; font-size: 10.5px; }
+      #tab-calc .hero-title { margin: 8px 0 0; font-size: 18px; }
+      #tab-calc .hero-desc { display: none; }
+      #tab-calc .quick-3 { gap: 8px; margin-top: 10px; }
+      #tab-calc .q3 { flex-direction: row; justify-content: center; gap: 8px; padding: 9px 6px; font-size: 13px; }
+      #tab-calc .q3-ico { width: 28px; height: 28px; border-radius: 9px; }
+      #tab-calc .q3-ico .ic { width: 15px; height: 15px; }
+      #tab-calc .tile { gap: 4px; padding: 11px; }
+      #tab-calc .tile-sub { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    }
   </style>
 
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
@@ -641,7 +661,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Oftalmología</span>
-        <h1>Oftalmo Assist <span class="spec-pill">v1.16</span></h1>
+        <h1>Oftalmo Assist <span class="spec-pill">v1.17</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1309,7 +1329,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Oftalmo Assist v1.16</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Oftalmo Assist v1.17</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1389,7 +1409,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.16</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.17</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1429,8 +1449,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="selftest-title">Autodiagnóstico determinístico (91 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (91)</button>
+        <h4 id="selftest-title">Autodiagnóstico determinístico (92 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (92)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1544,7 +1564,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → OFTALMO ASSIST)
       ======================================================= */
-      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.16", prefix: "ra_v1_" };
+      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.17", prefix: "ra_v1_" };
       const BRIDGE_SPECIALTY = "oftalmologia";
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
@@ -3896,7 +3916,7 @@
             const x = new XMLHttpRequest(); x.open("GET", "./sw.js", false); x.send();
             return x.status === 200 && x.responseText.indexOf('const CACHE_NAME = "oftalmo-assist-v' + APP_META.version + '";') !== -1 && x.responseText.indexOf('k.startsWith("oftalmo-assist-")') !== -1 && x.responseText.indexOf('startsWith("mg-assist-")') === -1;
           }],
-          ["Versión 1.16 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.16" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.16") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.16") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
+          ["Versión 1.17 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.17" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.17") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.17") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
           ["Ficha: al cargar, el chip de paciente muestra las iniciales de la ficha activa", () => {
             const kf = KA("fichas"), ka = KA("active_ficha");
             const oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
@@ -4148,6 +4168,10 @@
               const isClosed = !(bg && bg.classList.contains("open"));
               return isOpen && isClosed && /^\.\.\/study\/#mod=oftalmo&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
             } finally { raStudyLink.close(); }
+          }],
+          ["v1.17 Inicio minimalista: compactación < 860 px activa (banner sin relleno) conservando nota, ficha y 3 accesos rápidos", () => {
+            const rule = [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.media && /859\.98/.test(r.media.mediaText) && /#tab-calc \.hero-desc/.test(r.cssText)); } catch (_) { return false; } });
+            return rule && !!$("hero-banner-nota") && !!$("kpi-card-px") && document.querySelectorAll("#tab-calc .quick-3 .q3").length === 3;
           }]
         ];
         let ok = 0; const fails = [];

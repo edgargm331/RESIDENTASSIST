@@ -6,7 +6,8 @@ accesos rápidos más bajos y sin texto de relleno; escalas con subtítulo en un
 Solo CSS bajo @media + una prueba de autodiagnóstico. No borra ni renombra ids,
 claves ni contenido clínico. En computadora no cambia nada.
 
-Lo usan patch_mi_v1.23.py, patch_cx_v1.23.py, patch_gyo_v1.23.py y patch_pedi_v1.27.py.
+Lo usan patch_mi_v1.23.py, patch_cx_v1.23.py, patch_gyo_v1.23.py, patch_pedi_v1.27.py,
+patch_orl_v1.18.py, patch_oftalmo_v1.17.py, patch_radio_v1.14.py, patch_derma_v1.10.py y patch_uci_v1.11.py.
 """
 import io
 import os
@@ -67,15 +68,15 @@ CSS = '''    /* ---------- v%(new)s · Inicio minimalista en teléfono (< 860 px
 TEST = '''}],
           ["v%(new)s Inicio minimalista: compactación < 860 px activa (banner sin relleno) conservando nota, ficha y 3 accesos rápidos", () => {
             const rule = [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.media && /859\\.98/.test(r.media.mediaText) && /#tab-calc \\.hero-desc/.test(r.cssText)); } catch (_) { return false; } });
-            return rule && !!$("hero-banner-nota") && !!$("kpi-card-px") && document.querySelectorAll("#tab-calc .quick-3 .q3").length === 3;
+            return rule && !!$("%(hero)s") && !!$("kpi-card-px") && document.querySelectorAll("#tab-calc .quick-3 .q3").length === 3;
           }]
         ];
         let ok = 0; const fails = [];'''
 
 
-def run(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub_tags_new):
+def run(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub_tags_new, extra=(), hero_id="hero-banner-nota"):
     tests_new = tests_old + 1
-    v = {"new": new}
+    v = {"new": new, "hero": hero_id}
     rel = "apps/%s/index.html" % app_id
     if want(rel):
         d = Doc(rel)
@@ -88,6 +89,8 @@ def run(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub
         d.rep('version: "%s", prefix: "ra_v1_" }' % old, 'version: "%s", prefix: "ra_v1_" }' % new)
         d.rep("  </style>\n", CSS % v + "  </style>\n")
         d.rep("}]\n        ];\n        let ok = 0; const fails = [];", TEST % v)
+        for e_old, e_new, e_n in extra:  # textos de versión fijos propios de cada app (p. ej. una prueba de versión)
+            d.rep(e_old, e_new, e_n)
         d.save()
     rel = "apps/%s/sw.js" % app_id
     if want(rel):
