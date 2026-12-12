@@ -48,7 +48,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.20 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.21 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1606,6 +1606,30 @@
     @media print { .pv { display: none !important; } .pv-src { display: block !important; } }
     /* v-pill-pre: en teléfono la etiqueta del título muestra solo la versión (el nombre ya está al lado) */
     @media (max-width: 430px) { h1 .pill-pre { display: none; } }
+    /* ---------- v1.21 · Inicio minimalista en teléfono (< 860 px) ---------- */
+    @media (max-width: 859.98px) {
+      .quick-chip { height: 36px; padding: 0 12px; font-size: 12.5px; }
+      #tab-vgi > .pad { padding-top: 12px; padding-bottom: 14px; }
+      #tab-vgi .kpi-grid { gap: 8px; margin-top: 10px; }
+      #tab-vgi .kpi-card { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 12px; }
+      #tab-vgi .kpi-ico { grid-row: span 2; width: 30px; height: 30px; border-radius: 9px; }
+      #tab-vgi .kpi-watermark { display: none; }
+      #tab-vgi .kpi-num { margin-top: 0; font-size: 18px; line-height: 1.15; }
+      #tab-vgi .kpi-lbl { margin-top: 1px; font-size: 11px; line-height: 1.25; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      #tab-vgi .hero-card { margin-top: 10px; padding: 13px 16px; }
+      #tab-vgi .hero-card .tag { height: 22px; padding: 0 9px; font-size: 10.5px; }
+      #tab-vgi .hero-title { margin: 8px 0 0; font-size: 18px; }
+      #tab-vgi .hero-desc { display: none; }
+      #tab-vgi .hero-mic { width: 46px; height: 46px; border-radius: 14px; }
+      #tab-vgi .hero-mic > .ic { width: 20px; height: 20px; }
+      #tab-vgi .quick-3 { gap: 8px; margin-top: 10px; }
+      #tab-vgi .q3 { flex-direction: row; justify-content: center; gap: 8px; padding: 9px 6px; font-size: 13px; }
+      #tab-vgi .q3-ico { width: 28px; height: 28px; border-radius: 9px; }
+      #tab-vgi .q3-ico .ic { width: 15px; height: 15px; }
+      #tab-vgi .info-card { margin-top: 10px; padding: 10px 12px; gap: 10px; font-size: 12.5px; line-height: 1.4; }
+      #tab-vgi .info-ico { width: 30px; height: 30px; }
+      #tab-vgi #kpi-px-lbl { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -1668,7 +1692,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.20</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.21</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2875,7 +2899,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.20 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.21 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -3031,9 +3055,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (79 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (80 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 76 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 80 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -6092,6 +6116,13 @@
             const isClosed = !(bg && bg.classList.contains("open"));
             return isOpen && isClosed && /^\.\.\/study\/#mod=geri&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
           } finally { raStudyLink.close(); }
+        }],
+        ["80. v1.21 Inicio minimalista: compactación < 860 px activa, bandera PARKINSON/LEWY y TFG de la ficha nunca recortadas", () => {
+          const rule = [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.media && /859\.98/.test(r.media.mediaText) && /#tab-vgi \.hero-desc/.test(r.cssText)); } catch (_) { return false; } });
+          const lbl = $("kpi-px-lbl"), prev = lbl ? lbl.textContent : "";
+          let entero = false;
+          if (lbl) { lbl.textContent = "TFG sin capturar · CFS sin capturar · PARKINSON/LEWY"; entero = lbl.scrollHeight <= lbl.clientHeight + 1; lbl.textContent = prev; }
+          return rule && entero && !!$("btn-hero-nota") && document.querySelectorAll("#tab-vgi .quick-3 .q3").length === 3;
         }]
       ];
 

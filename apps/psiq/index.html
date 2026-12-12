@@ -1402,7 +1402,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.18 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.19 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1545,6 +1545,31 @@
     @media print { .pv { display: none !important; } .pv-src { display: block !important; } }
     /* v-pill-pre: en teléfono la etiqueta del título muestra solo la versión (el nombre ya está al lado) */
     @media (max-width: 430px) { h1 .pill-pre { display: none; } }
+    /* ---------- v1.19 · Inicio minimalista en teléfono (< 860 px) ---------- */
+    @media (max-width: 859.98px) {
+      .quick-chip { height: 36px; padding: 0 12px; font-size: 12.5px; }
+      #tab-escalas > .pad { padding-top: 12px; padding-bottom: 14px; }
+      #tab-escalas .kpi-grid { gap: 8px; margin-top: 10px; }
+      #tab-escalas .kpi-card { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 12px; }
+      #tab-escalas .kpi-ico { grid-row: span 2; width: 30px; height: 30px; border-radius: 9px; }
+      #tab-escalas .kpi-watermark { display: none; }
+      #tab-escalas .kpi-num { margin-top: 0; font-size: 18px; line-height: 1.15; }
+      #tab-escalas .kpi-lbl { margin-top: 1px; font-size: 11px; line-height: 1.25; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      #tab-escalas .hero-card { margin-top: 10px; padding: 13px 16px; }
+      #tab-escalas .hero-card .tag { height: 22px; padding: 0 9px; font-size: 10.5px; }
+      #tab-escalas .hero-title { margin: 8px 0 0; font-size: 18px; }
+      #tab-escalas .hero-desc { display: none; }
+      #tab-escalas .hero-mic { width: 46px; height: 46px; border-radius: 14px; }
+      #tab-escalas .hero-mic > .ic { width: 20px; height: 20px; }
+      #tab-escalas .quick-3 { gap: 8px; margin-top: 10px; }
+      #tab-escalas .q3 { flex-direction: row; justify-content: center; gap: 8px; padding: 9px 6px; font-size: 13px; }
+      #tab-escalas .q3-ico { width: 28px; height: 28px; border-radius: 9px; }
+      #tab-escalas .q3-ico .ic { width: 15px; height: 15px; }
+      #tab-escalas .info-card { margin-top: 10px; padding: 10px 12px; gap: 10px; font-size: 12.5px; line-height: 1.4; }
+      #tab-escalas .info-ico { width: 30px; height: 30px; }
+      #tab-escalas .hero-card { padding-right: 76px; }
+      #tab-escalas .hero-mic { position: absolute; right: 14px; top: 50%; margin: 0; transform: translateY(-50%); }
+    }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -1592,7 +1617,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.18</span></h1>
+          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.19</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2410,7 +2435,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.18 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.19 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2502,9 +2527,9 @@
         <div class="alert" id="cfg-bk-status"></div>
       </div>
       <div class="modal-section">
-        <h4>4. Suite de 74 Pruebas Determinísticas</h4>
+        <h4>4. Suite de 75 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 74 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 75 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -6105,6 +6130,10 @@
             const isClosed = !(bg && bg.classList.contains("open"));
             return isOpen && isClosed && /^\.\.\/study\/#mod=psiq&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
           } finally { raStudyLink.close(); }
+        }],
+        ["75. v1.19 Inicio minimalista: compactación < 860 px activa conservando nota rápida, fichas y 3 accesos", () => {
+          const rule = [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.media && /859\.98/.test(r.media.mediaText) && /#tab-escalas \.hero-desc/.test(r.cssText)); } catch (_) { return false; } });
+          return rule && !!$("btn-hero-nota") && document.querySelectorAll("#tab-escalas .quick-3 .q3").length === 3;
         }]
       ];
 

@@ -221,7 +221,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.29', 'mg-assist-v1.14', 'urg-assist-v1.17', 'geri-assist-v1.20', 'anest-assist-v1.22', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.29', 'mg-assist-v1.14', 'urg-assist-v1.18', 'geri-assist-v1.21', 'anest-assist-v1.22', 'tyo-assist-v75', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v75')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v75: la caché tyo-assist-v75 contiene RACore, Escriba 1.1 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.1.js', '/core/ra-scribe-1.1.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.29')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -528,9 +528,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.2.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.18', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.17', /Urg Assist/],
-    ['geri', 'geri-assist-v1.20', /Geri Assist/],
+    ['psiq', 'psiq-assist-v1.19', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.18', /Urg Assist/],
+    ['geri', 'geri-assist-v1.21', /Geri Assist/],
     ['anest', 'anest-assist-v1.22', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
@@ -1295,10 +1295,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       ['radio', 'radio-assist-v1.14', pagesA.radio],
       ['derma', 'derma-assist-v1.10', pagesA.derma],
       ['uci', 'uci-assist-v1.11', pagesA.uci],
-      ['psiq', 'psiq-assist-v1.18', pages5.psiq],
-      ['geri', 'geri-assist-v1.20', pages5.geri],
+      ['psiq', 'psiq-assist-v1.19', pages5.psiq],
+      ['geri', 'geri-assist-v1.21', pages5.geri],
       ['anest', 'anest-assist-v1.22', pages5.anest],
-      ['urg', 'urg-assist-v1.17', pages5.urg]
+      ['urg', 'urg-assist-v1.18', pages5.urg]
     ];
     const studyRestMounted = {};
     for (const [id, , pg] of slRestApps) {

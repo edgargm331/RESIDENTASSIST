@@ -110,3 +110,57 @@ def run(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub
         viejo = "'%s-assist-v%s'" % (app_id, old)
         d.rep(viejo, "'%s-assist-v%s'" % (app_id, new), max(1, d.txt.count(viejo)))
         d.save()
+
+
+# ------------------------------------------------------------------ plantillas B, C y D (Psiq, Urg, Geri)
+def css_panel(panel, new, extra=""):
+    """Mismo bloque compacto, acotado al panel de Inicio de cada app (#tab-escalas, #tab-motor, #tab-vgi)."""
+    P = panel
+    return ('''    /* ---------- v%(new)s · Inicio minimalista en teléfono (< 860 px) ---------- */
+    @media (max-width: 859.98px) {
+      .quick-chip { height: 36px; padding: 0 12px; font-size: 12.5px; }
+      P > .pad { padding-top: 12px; padding-bottom: 14px; }
+      P .kpi-grid { gap: 8px; margin-top: 10px; }
+      P .kpi-card { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 12px; }
+      P .kpi-ico { grid-row: span 2; width: 30px; height: 30px; border-radius: 9px; }
+      P .kpi-watermark { display: none; }
+      P .kpi-num { margin-top: 0; font-size: 18px; line-height: 1.15; }
+      P .kpi-lbl { margin-top: 1px; font-size: 11px; line-height: 1.25; max-width: 100%%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      P .hero-card { margin-top: 10px; padding: 13px 16px; }
+      P .hero-card .tag { height: 22px; padding: 0 9px; font-size: 10.5px; }
+      P .hero-title { margin: 8px 0 0; font-size: 18px; }
+      P .hero-desc { display: none; }
+      P .hero-mic { width: 46px; height: 46px; border-radius: 14px; }
+      P .hero-mic > .ic { width: 20px; height: 20px; }
+      P .quick-3 { gap: 8px; margin-top: 10px; }
+      P .q3 { flex-direction: row; justify-content: center; gap: 8px; padding: 9px 6px; font-size: 13px; }
+      P .q3-ico { width: 28px; height: 28px; border-radius: 9px; }
+      P .q3-ico .ic { width: 15px; height: 15px; }
+      P .info-card { margin-top: 10px; padding: 10px 12px; gap: 10px; font-size: 12.5px; line-height: 1.4; }
+      P .info-ico { width: 30px; height: 30px; }
+''' % {"new": new}).replace("P ", P + " ").replace("P >", P + " >") + extra + "    }\n"
+
+
+def bump(d, pairs):
+    for old, new, n in pairs:
+        d.rep(old, new, n)
+
+
+def hub_and_e2e(app_id, name, old, new, hub_tags_old, hub_tags_new):
+    if want("apps/%s/sw.js" % app_id):
+        d = Doc("apps/%s/sw.js" % app_id)
+        d.rep("%s Assist v%s" % (name, old), "%s Assist v%s" % (name, new))
+        d.rep('const CACHE_NAME = "%s-assist-v%s";' % (app_id, old), 'const CACHE_NAME = "%s-assist-v%s";' % (app_id, new))
+        d.save()
+    if want("index.html"):
+        d = Doc("index.html")
+        d.rep('''          appName: "%s Assist",
+          version: "v%s",''' % (name, old), '''          appName: "%s Assist",
+          version: "v%s",''' % (name, new))
+        d.rep(hub_tags_old, hub_tags_new)
+        d.save()
+    if want("pruebas/e2e_ra.cjs"):
+        d = Doc("pruebas/e2e_ra.cjs")
+        viejo = "'%s-assist-v%s'" % (app_id, old)
+        d.rep(viejo, "'%s-assist-v%s'" % (app_id, new), max(1, d.txt.count(viejo)))
+        d.save()

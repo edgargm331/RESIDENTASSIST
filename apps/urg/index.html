@@ -1548,6 +1548,30 @@
       .toast { bottom: calc(98px + env(safe-area-inset-bottom)); }
     }
     @media (min-width: 1080px) { .modal { border-radius: 28px; } }
+    /* ---------- v1.18 · Inicio minimalista en teléfono (< 860 px) ---------- */
+    @media (max-width: 859.98px) {
+      .quick-chip { height: 36px; padding: 0 12px; font-size: 12.5px; }
+      #tab-motor > .pad { padding-top: 12px; padding-bottom: 14px; }
+      #tab-motor .kpi-grid { gap: 8px; margin-top: 10px; }
+      #tab-motor .kpi-card { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 12px; }
+      #tab-motor .kpi-ico { grid-row: span 2; width: 30px; height: 30px; border-radius: 9px; }
+      #tab-motor .kpi-watermark { display: none; }
+      #tab-motor .kpi-num { margin-top: 0; font-size: 18px; line-height: 1.15; }
+      #tab-motor .kpi-lbl { margin-top: 1px; font-size: 11px; line-height: 1.25; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      #tab-motor .hero-card { margin-top: 10px; padding: 13px 16px; }
+      #tab-motor .hero-card .tag { height: 22px; padding: 0 9px; font-size: 10.5px; }
+      #tab-motor .hero-title { margin: 8px 0 0; font-size: 18px; }
+      #tab-motor .hero-desc { display: none; }
+      #tab-motor .hero-mic { width: 46px; height: 46px; border-radius: 14px; }
+      #tab-motor .hero-mic > .ic { width: 20px; height: 20px; }
+      #tab-motor .quick-3 { gap: 8px; margin-top: 10px; }
+      #tab-motor .q3 { flex-direction: row; justify-content: center; gap: 8px; padding: 9px 6px; font-size: 13px; }
+      #tab-motor .q3-ico { width: 28px; height: 28px; border-radius: 9px; }
+      #tab-motor .q3-ico .ic { width: 15px; height: 15px; }
+      #tab-motor .info-card { margin-top: 10px; padding: 10px 12px; gap: 10px; font-size: 12.5px; line-height: 1.4; }
+      #tab-motor .info-ico { width: 30px; height: 30px; }
+      #tab-motor #kpi-px-sub { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -1667,7 +1691,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.17 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.18 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2803,7 +2827,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.17</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.18</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2895,7 +2919,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.17</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.18</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -2976,7 +3000,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (81 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (82 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -6318,6 +6342,25 @@
         var isClosed = !(bg && bg.classList.contains("open"));
         return isOpen && isClosed && /^\.\.\/study\/#mod=urg&tema=[a-z0-9-]+$/.test(href) && JSON.stringify(localStorage) === ls0;
       } finally { raStudyLink.close(); }
+    })(), "");
+
+    check("82. v1.18 Inicio minimalista: compactación < 860 px activa (sin marca de agua), alergias y TFG de la ficha nunca recortadas", (function () {
+      var rule = false;
+      for (var i = 0; i < document.styleSheets.length; i++) {
+        var rs = null;
+        try { rs = document.styleSheets[i].cssRules; } catch (e) { rs = null; }
+        if (!rs) continue;
+        for (var j = 0; j < rs.length; j++) {
+          if (rs[j].media && /859\.98/.test(rs[j].media.mediaText) && /#tab-motor \.kpi-watermark/.test(rs[j].cssText)) rule = true;
+        }
+      }
+      var sub = $("kpi-px-sub"), prev = sub ? sub.textContent : "", entero = false;
+      if (sub) {
+        sub.textContent = "P.A. · 70 kg · TFG 90 · Alergias: Penicilina, sulfas, AINE, metamizol, látex y yodo";
+        entero = sub.scrollHeight <= sub.clientHeight + 1;
+        sub.textContent = prev;
+      }
+      return rule && entero && !!$("kpi-go-px") && !!$("kpi-go-hist") && !!$("offline-status-card");
     })(), "");
 
     var passed = results.filter(function (r) { return r.pass; }).length;
