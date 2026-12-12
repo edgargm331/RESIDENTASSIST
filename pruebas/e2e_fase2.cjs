@@ -3,6 +3,7 @@
 const { launch } = require('./_pw.cjs');
 
 const BASE = process.env.BASE || 'http://localhost:8111';
+const irA = async (pg, v) => { const t = pg.locator('.ra-tab[data-ra-tab="' + v + '"]'); if (await t.isVisible().catch(() => false)) await t.click(); }; // Hub v0.29: pestañas en < 860 px
 const CLOUD = process.env.CLOUD || 'http://localhost:8789';
 
 let pass = 0;
@@ -38,6 +39,7 @@ async function getLatestOtp(email) {
     ok('Hub v0.22 inicia offline con 0 llamadas a la nube y 0 claves cloud/sync en localStorage', cloudCallsOnBoot === 0 && !hasCloudKeysOnBoot, `cloud=${cloudCallsOnBoot}, keys=${lsBootKeys.join(',')}`);
 
     // Abrir modal nube y registrar Resident ID en Dispositivo A
+    await irA(hubA, 'mas');
     await hubA.click('#btn-open-cloud');
     await hubA.waitForSelector('#modal-cloud.open', { timeout: 4000 });
     await hubA.fill('#cl-srv-url', CLOUD);
@@ -84,6 +86,7 @@ async function getLatestOtp(email) {
     const hubB = await ctxB.newPage();
     hubB.on('pageerror', (e) => errs.push('hubB: ' + e.message));
     await hubB.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await irA(hubB, 'mas');
     await hubB.click('#btn-open-cloud');
     await hubB.waitForSelector('#modal-cloud.open', { timeout: 4000 });
     await hubB.fill('#cl-srv-url', CLOUD);
@@ -202,6 +205,7 @@ async function getLatestOtp(email) {
         const pH = await cResp.newPage();
         pH.on('pageerror', (e) => errs.push('respHub: ' + e.message));
         await pH.goto(BASE + '/', { waitUntil: 'networkidle' });
+        await irA(pH, 'mas');
         await pH.click('#btn-open-cloud');
         await pH.waitForSelector('#modal-cloud.open', { timeout: 4000 });
         for (const tab of ['auth', 'vault', 'plans']) {

@@ -1,5 +1,5 @@
 // sw.js — Service Worker Offline-First para Resident Assist (residentassist.app)
-const CACHE_NAME = "resident-assist-hub-v0.28";
+const CACHE_NAME = "resident-assist-hub-v0.29";
 const CORE_ASSETS = ["./", "./index.html"];
 const OPTIONAL_ASSETS = ["./manifest.json", "./icon.svg", "./img/tyo.svg", "./fonts/crimson-pro.woff2", "./fonts/commissioner.woff2", "./core/ra-ds-1.0.css", "./core/ra-plans-1.0.js", "./core/ra-cie10-1.0.js", "./core/ra-ritmo-1.0.js", "./core/ra-metrics-1.0.js", "./core/ra-e2ee-1.0.js", "./core/ra-vault-idb-1.0.js", "./core/ra-cloud-1.0.js", "./core/ra-sync-1.0.js", "./core/ra-clinic-1.0.js", "./core/ra-dgis-1.0.js", "./core/ra-fhir-r4-1.0.js", "./core/ra-nom151-1.0.js", "./core/ra-rag-search-1.0.js", "./core/ra-rag-calc-1.0.js", "./herramientas/rag/corpus-study-approved-v1.json", "./inicio/", "./inicio/index.html", "./acceso/", "./acceso/index.html", "./diagnostico/", "./diagnostico/index.html"];
 

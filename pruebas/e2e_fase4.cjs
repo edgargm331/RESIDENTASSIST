@@ -4,6 +4,7 @@
 const { launch } = require('./_pw.cjs');
 
 const BASE = process.env.BASE || 'http://localhost:8111';
+const irA = async (pg, v) => { const t = pg.locator('.ra-tab[data-ra-tab="' + v + '"]'); if (await t.isVisible().catch(() => false)) await t.click(); }; // Hub v0.29: pestañas en < 860 px
 const CLOUD = process.env.CLOUD || 'http://localhost:8789';
 
 let pass = 0;
@@ -36,6 +37,7 @@ async function getLatestOtp(email) {
     const lsBefore = await page.evaluate(() => Object.keys(localStorage).length);
 
     // 1. Verificar 0 red al servidor nube y 0 escrituras localStorage al abrir #modal-fase4 y usar RAG + Calculadoras
+    await irA(page, 'mas');
     await page.click('#btn-open-fase4');
     await page.waitForSelector('#modal-fase4.open', { timeout: 4000 });
     await page.fill('#f4-rag-q', 'crisis asmatica pediatrica');
@@ -113,6 +115,7 @@ async function getLatestOtp(email) {
 
     // 4. Conectar a residentassist-cloud local y anclar solo hashes en /v1/nom151/anchor + 503 en /v1/nom151/stamp
     const email = 'fase4.nom151@residentassist.app';
+    await irA(page, 'mas');
     await page.click('#btn-open-cloud');
     await page.waitForSelector('#modal-cloud.open', { timeout: 4000 });
     await page.fill('#cl-srv-url', CLOUD);
@@ -126,6 +129,7 @@ async function getLatestOtp(email) {
     await page.waitForFunction(() => /Sesión conectada/.test((document.getElementById('cl-auth-status') || {}).textContent || ''), null, { timeout: 8000 });
     await page.click('#btn-close-cloud');
 
+    await irA(page, 'mas');
     await page.click('#btn-open-fase4');
     await page.click('#modal-fase4 [data-f4-tab="nom151"]');
     await page.click('#btn-f4-n151-anchor');

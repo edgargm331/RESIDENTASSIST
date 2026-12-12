@@ -4,6 +4,7 @@
 const { launch } = require("./_pw.cjs");
 
 const BASE = process.env.BASE || "http://localhost:8111";
+const irA = async (pg, v) => { const t = pg.locator('.ra-tab[data-ra-tab="' + v + '"]'); if (await t.isVisible().catch(() => false)) await t.click(); }; // Hub v0.29: pestañas en < 860 px
 const CLOUD = process.env.CLOUD || "http://localhost:8789";
 
 let pass = 0;
@@ -82,15 +83,17 @@ async function sendStripeWebhook(event) {
       launches: document.querySelectorAll("[data-launch]").length
     }));
     // Comprobar candado y vista previa sin bypass
+    await irA(pAccOff, 'mas');
     await pAccOff.click('#plan-preview-pills [data-plan-preview="consultorio"]');
     await pAccOff.click('#plan-capabilities-grid [data-cap-id="sync_study"]');
     const lockMsg = await pAccOff.textContent("#plan-upgrade-msg");
     const unlockedAfterPreview = await pAccOff.evaluate(() => document.querySelectorAll('#plan-capabilities-grid [data-cap-state="unlocked"]').length);
+    await irA(pAccOff, 'apps');
     await pAccOff.click('#filter-pills [data-filter="myplan"]');
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "/acceso/ offline entra a Hub v0.28 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
+      "/acceso/ offline entra a Hub v0.29 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
       cloudAccBoot === 0 && lsAccBoot.length === 0 && offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
         /ENARM Pro/.test(lockMsg) && recCount === 6,
@@ -172,6 +175,7 @@ async function sendStripeWebhook(event) {
       type: "checkout.session.completed",
       data: { object: { client_reference_id: postAuth.userId, customer: `cus_${RUN_ID}`, subscription: `sub_${RUN_ID}`, metadata: { userId: postAuth.userId, planId: "residente" } } }
     });
+    await irA(page, 'mas');
     await page.click("#btn-hub-plans");
     await page.waitForSelector("#modal-cloud.open", { timeout: 4000 });
     await page.click("#btn-cl-load-plans");
@@ -194,6 +198,7 @@ async function sendStripeWebhook(event) {
       type: "checkout.session.completed",
       data: { object: { client_reference_id: postAuth.userId, customer: `cus_${RUN_ID}`, subscription: `sub_${RUN_ID}`, metadata: { userId: postAuth.userId, planId: "consultorio" } } }
     });
+    await irA(page, 'mas');
     await page.click("#btn-hub-plans");
     await page.waitForSelector("#modal-cloud.open", { timeout: 4000 });
     await page.click("#btn-cl-load-plans");
@@ -227,6 +232,7 @@ async function sendStripeWebhook(event) {
     );
 
     // 5. Cierre de sesion desde Hub limpia hint e interfaz
+    await irA(page, 'mas');
     await page.click("#btn-hub-logout");
     await page.waitForFunction(() => /Modo offline local/.test((document.getElementById("hub-session-lbl") || {}).textContent || ""), null, { timeout: 6000 });
     const loggedOutHint = await page.evaluate(() => sessionStorage.getItem("ra_v1_auth_hint"));
@@ -260,6 +266,7 @@ async function sendStripeWebhook(event) {
     await page.waitForSelector("#piloto-cloud-optin", { timeout: 4000 });
     await page.click("#piloto-cloud-optin");
     await page.click("#btn-close-settings");
+    await irA(page, 'apps');
     await page.click('#wedge-focus-bar [data-wedge-pick="wedge_enarm"]');
     await page.waitForTimeout(350);
     await page.click("#btn-settings");
@@ -288,6 +295,7 @@ async function sendStripeWebhook(event) {
       hasWedgeBar: !!document.getElementById("wedge-focus-bar"),
       cardsAll: document.querySelectorAll("#spec-grid [data-launch]").length
     }));
+    await irA(pHub, 'apps');
     await pHub.click('#wedge-focus-bar [data-wedge-pick="wedge_enarm"]');
     const nEnarmWedge = await pHub.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pHub.click('#wedge-focus-bar [data-wedge-pick="wedge_guardia"]');
@@ -302,7 +310,7 @@ async function sendStripeWebhook(event) {
     const cieLazyTxt = await pHub.textContent("#cie10-results");
     await pHub.click("#btn-close-cie10");
     ok(
-      "Hub v0.28 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
+      "Hub v0.29 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
       !coldLazy.hasCieBoot && coldLazy.hasWedgeBar && coldLazy.cardsAll === 21 &&
         nEnarmWedge === 3 && nGuardiaWedge === 9 && nAllWedge === 21 && /E11\.9/.test(cieLazyTxt),
       JSON.stringify({ coldLazy, nEnarmWedge, nGuardiaWedge, nAllWedge })
@@ -426,6 +434,7 @@ async function sendStripeWebhook(event) {
       localStorage.setItem("ra_v1_enarm_sm2_e2e", JSON.stringify({ step: 2, secreto: "CLI_SM2_CIFRADO" }));
       localStorage.setItem("ra_cloud_token_e2e", "TOKEN_PROHIBIDO_NO_MIGRAR");
     });
+    await irA(pIdb, 'mas');
     await pIdb.click("#btn-open-cloud");
     await pIdb.click('#modal-cloud [data-cl-tab="vault"]');
     await pIdb.fill("#cl-vault-pass", "clave-idb-e2e-2026");
@@ -463,7 +472,7 @@ async function sendStripeWebhook(event) {
     const clearTxt = await pIdb.textContent("#cl-idb-status");
     await ctxIdb.close();
     ok(
-      "Hub v0.28 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
+      "Hub v0.29 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
       coldCheck.ver === "1.0.0" &&
         !coldCheck.hasIdbOnBoot &&
         coldCheck.lsVaultLeak === 0 &&
@@ -503,7 +512,7 @@ async function sendStripeWebhook(event) {
         }
       }
     }
-    ok("/inicio/, /acceso/, /diagnostico/ y / v0.28 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
+    ok("/inicio/, /acceso/, /diagnostico/ y / v0.29 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
     ok("Cero errores de JavaScript en E2E Inicio/Acceso/Planes", errs.length === 0, errs.join(" ; "));
   } finally {
     await b.close();

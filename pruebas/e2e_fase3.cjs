@@ -3,6 +3,7 @@
 const { launch } = require('./_pw.cjs');
 
 const BASE = process.env.BASE || 'http://localhost:8111';
+const irA = async (pg, v) => { const t = pg.locator('.ra-tab[data-ra-tab="' + v + '"]'); if (await t.isVisible().catch(() => false)) await t.click(); }; // Hub v0.29: pestañas en < 860 px
 const CLOUD = process.env.CLOUD || 'http://localhost:8789';
 
 let pass = 0;
@@ -21,6 +22,7 @@ async function getLatestOtp(email) {
 
 async function loginHubAccount(page, email, passMaster) {
   await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  await irA(page, 'mas');
   await page.click('#btn-open-cloud');
   await page.waitForSelector('#modal-cloud.open', { timeout: 4000 });
   await page.fill('#cl-srv-url', CLOUD);
@@ -63,6 +65,7 @@ async function loginHubAccount(page, email, passMaster) {
     pgT.on('request', (q) => { if (q.url().startsWith(CLOUD)) dgisNet++; });
     await pgT.goto(BASE + '/', { waitUntil: 'networkidle' });
     const ls0 = await pgT.evaluate(() => Object.keys(localStorage).length);
+    await irA(pgT, 'mas');
     await pgT.click('#btn-open-dgis');
     await pgT.waitForSelector('#modal-dgis.open', { timeout: 4000 });
     await pgT.fill('#dgis-cie9-q', '47.01');
@@ -170,6 +173,7 @@ async function loginHubAccount(page, email, passMaster) {
         await p.goto(BASE + '/', { waitUntil: 'networkidle' });
         const ovRoot = await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
         if (ovRoot) respOk = false;
+        await irA(p, 'mas');
         await p.click('#btn-open-cloud');
         await p.waitForSelector('#modal-cloud.open', { timeout: 4000 });
         for (const tab of ['auth', 'vault', 'plans', 'fase3']) {
@@ -182,6 +186,7 @@ async function loginHubAccount(page, email, passMaster) {
           if (ovM) respOk = false;
         }
         await p.click('#btn-close-cloud');
+        await irA(p, 'mas');
         await p.click('#btn-open-dgis');
         await p.waitForSelector('#modal-dgis.open', { timeout: 4000 });
         for (const dt of ['cie9', 'clues', 'cnis']) {
