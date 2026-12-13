@@ -1,10 +1,11 @@
 /* MIR Assist · Service Worker
    Precaché atómico del motor y de todos los bancos JSON (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("mir-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "mir-v1.2";
+const CACHE_NAME = "mir-v1.3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./selftest.js",
   "./manifest.json",
   "./icon.svg",
   "./mir-schema-1.0.js",

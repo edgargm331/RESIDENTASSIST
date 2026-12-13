@@ -13,10 +13,11 @@ const { launch } = require('./_pw.cjs');
       await p.goto(base.replace('{id}', id)); await p.waitForTimeout(700);
       if (tema === 'light') { await p.evaluate(() => { try { localStorage.setItem('ra_v1_theme', 'light'); localStorage.setItem('anest_theme', 'light'); } catch (_) {} }); await p.reload(); await p.waitForTimeout(600); }
       const r = await p.evaluate(async () => {
-        if (typeof window.ANEST_SELF_TEST === 'function') { const x = window.ANEST_SELF_TEST(); return { txt: x.filter((t) => t.pass).length + '/' + x.length, fails: x.filter((t) => !t.pass).map((t) => t.name) }; }
+        if (typeof window.ANEST_SELF_TEST === 'function') { const x = await window.ANEST_SELF_TEST(); return { txt: x.filter((t) => t.pass).length + '/' + x.length, fails: x.filter((t) => !t.pass).map((t) => t.name) }; }
         const btn = document.getElementById('btn-run-selftest') || document.getElementById('btn-run-tests') || document.querySelector('[id*="selftest"][id^="btn"]');
         if (!btn) return { txt: 'SIN BOTÓN DE PRUEBAS', fails: [] };
         btn.click(); await new Promise((r) => setTimeout(r, 1800));
+        for (let i = 0; i < 40 && !/\d+\s*\/\s*\d+/.test(((document.getElementById('selftest-summary') || {}).textContent || '') + ((document.getElementById('selftest-output') || {}).textContent || '')); i++) await new Promise((r) => setTimeout(r, 250));
         const s = document.getElementById('selftest-summary');
         const o = (s && s.textContent.trim()) ? s : (document.getElementById('selftest-output') || document.querySelector('[id*="selftest"][id*="out"], [id*="selftest-result"]'));
         const txt = o ? o.textContent.replace(/\s+/g, ' ').trim() : 'SIN SALIDA';

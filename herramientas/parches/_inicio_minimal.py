@@ -88,10 +88,18 @@ def run(app_id, name, old, new, tests_old, pill_old, pill_new, hub_tags_old, hub
         d.rep("Ejecutar pruebas (%d)" % tests_old, "Ejecutar pruebas (%d)" % tests_new)
         d.rep('version: "%s", prefix: "ra_v1_" }' % old, 'version: "%s", prefix: "ra_v1_" }' % new)
         d.rep("  </style>\n", (css or CSS) % v + "  </style>\n")
-        d.rep("}]\n        ];\n        let ok = 0; const fails = [];", (test or TEST) % v)
+        tst = (test or TEST) % v
+        st_rel = "apps/%s/selftest.js" % app_id  # autodiagnóstico separado (herramientas/separar_pruebas.cjs)
+        st_sep = os.path.exists(os.path.join(ROOT, st_rel))
+        if not st_sep:
+            d.rep("}]\n        ];\n        let ok = 0; const fails = [];", tst)
         for e_old, e_new, e_n in extra:  # textos de versión fijos propios de cada app (p. ej. una prueba de versión)
             d.rep(e_old, e_new, e_n)
         d.save()
+        if st_sep:
+            ds = Doc(st_rel)
+            ds.rep("}]\n        ];\n        return tests;\n  }\n};", tst.replace("        let ok = 0; const fails = [];", "        return tests;\n  }\n};"))
+            ds.save()
     rel = "apps/%s/sw.js" % app_id
     if want(rel):
         d = Doc(rel)
