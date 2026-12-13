@@ -1572,6 +1572,11 @@
       #tab-motor .info-ico { width: 30px; height: 30px; }
       #tab-motor #kpi-px-sub { display: block; -webkit-line-clamp: unset; overflow: visible; }
     }
+    /* ---------- v1.19 · Nota segura: lo que viene de la ficha se ve antes de entrar ---------- */
+    .nota-origen { margin: 10px 0 4px; padding: 11px 13px; border-radius: 14px; border: 1px dashed var(--gold-line); background: var(--gold-soft); font-size: 13px; color: var(--text-2); display: grid; gap: 7px; }
+    .nota-origen strong { color: var(--text); }
+    .nota-origen .nota-origen-sub { color: var(--muted); font-size: 12.5px; }
+    .nota-origen .btn { justify-self: start; }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -1691,7 +1696,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.18 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.19 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2652,6 +2657,7 @@
               <span class="badge ok" id="pii-badge">Sin PII detectada</span>
             </div>
             <div id="pii-alert-box"></div>
+            <div class="nota-origen no-print" id="nota-origen" aria-live="polite"></div>
             <textarea id="note-final-text" rows="16" style="font-family:var(--mono); font-size:12.5px; line-height:1.5;" placeholder="Pulsa «Generar NOM-004» para ensamblar la nota completa conforme a NOM-004-SSA3-2012..."></textarea>
             <div class="btn-row">
               <button type="button" class="btn btn-primary btn-sm" id="btn-note-build">Generar NOM-004</button>
@@ -2827,7 +2833,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.18</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.19</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2919,7 +2925,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.18</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.19</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -3000,7 +3006,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (82 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (83 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3417,8 +3423,42 @@
     return state.patients[0] || defaultPatient();
   }
 
+  /* v1.19 · Nota segura: al cambiar de paciente se limpia la nota (recuperable en memoria). */
+  var raNotaUltimoPx = null, raNotaUltimoIni = "", raNotaPrev = null;
+  var RA_NOTA_CAMPOS = ["note-chief", "note-vitals", "note-hpi", "note-exam", "note-results", "note-dx", "note-plan", "note-prog", "note-final-text", "rx-dx", "rx-indications"];
+  function raNotaOrigenRender() {
+    var box = $("nota-origen");
+    if (!box) return;
+    var p = getActivePatient();
+    var out = ["<div><strong>Paciente activo:</strong> " + esc(p.initials || "Px") + " · <strong>Alergias:</strong> " + esc(p.allergies || "sin capturar") + "</div>",
+      '<div class="nota-origen-sub">Diagnóstico y plan: solo lo que está escrito en los campos de arriba.</div>'];
+    if (raNotaPrev) out.push('<button type="button" class="btn btn-secondary btn-sm" id="btn-nota-recuperar">Recuperar nota anterior (' + esc(raNotaPrev.px) + ")</button>");
+    box.innerHTML = out.join("");
+  }
+  function raNotaReset() {
+    var snap = {}, lleno = false;
+    RA_NOTA_CAMPOS.forEach(function (id) { var el = $(id); if (el) { snap[id] = el.value; if (String(el.value || "").trim()) lleno = true; } });
+    raNotaPrev = lleno ? { px: raNotaUltimoIni || "anterior", campos: snap, rx: state.rxItems } : null;
+    RA_NOTA_CAMPOS.forEach(function (id) { var el = $(id); if (!el) return; if (el.tagName === "SELECT") el.selectedIndex = 0; else el.value = ""; });
+    state.rxItems = [];
+    saveDraft();
+    updatePiiIndicator();
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("#btn-nota-recuperar") || !raNotaPrev) return;
+    Object.keys(raNotaPrev.campos).forEach(function (id) { var el = $(id); if (el) el.value = raNotaPrev.campos[id]; });
+    state.rxItems = raNotaPrev.rx || [];
+    raNotaPrev = null;
+    renderRx();
+    updatePiiIndicator();
+    raNotaOrigenRender();
+    showToast("Nota anterior recuperada. Revisa que sea del paciente correcto.");
+  });
+
   function syncPatientToUI() {
     var p = getActivePatient();
+    if (raNotaUltimoPx != null && raNotaUltimoPx !== p.id) raNotaReset();
+    raNotaUltimoPx = p.id; raNotaUltimoIni = p.initials || "Px";
     $("px-chip-label").textContent = (p.initials || "Px") + (p.bed ? " · " + p.bed : "");
     $("btn-open-ficha").classList.add("has-ficha");
     $("kpi-px-count").textContent = String(state.patients.length);
@@ -3442,6 +3482,7 @@
     renderRx();
     renderSbarPanel();
     raHcRefresh();
+    raNotaOrigenRender();
   }
 
   function populateFichaModal() {
@@ -4915,7 +4956,7 @@
       return el ? String(el.value || "").trim() : "";
     }
     function pos(v) { var n = Number(v); return isFinite(n) && n > 0 ? n : null; }
-    var rawDx = val("note-dx") || (px && px.dx ? String(px.dx).trim() : "");
+    var rawDx = val("note-dx");
     var mCie = rawDx.match(/\s*\(([A-Z]\d{2}(?:\.[0-9A-Z])?)\)$/);
     var diagnostico = mCie ? rawDx.slice(0, mCie.index).trim() : rawDx;
     var cie10 = mCie ? mCie[1] : "";
@@ -5099,7 +5140,7 @@
       ($("note-results").value || "Sin estudios registrados al momento.").trim(),
       "",
       "IMPRESIÓN DIAGNÓSTICA:",
-      ($("note-dx").value || px.dx || "En estudio").trim(),
+      ($("note-dx").value || "En estudio").trim(),
       "",
       "PLAN TERAPÉUTICO E INDICACIONES:",
       ($("note-plan").value || "Vigilancia estrecha y revaloración clínica.").trim(),
@@ -6363,6 +6404,28 @@
       return rule && entero && !!$("kpi-go-px") && !!$("kpi-go-hist") && !!$("offline-status-card");
     })(), "");
 
+    check("83. v1.19 Nota segura: el diagnóstico no cae a la ficha y cambiar de paciente limpia la nota y permite recuperar", (function () {
+      var ids = RA_NOTA_CAMPOS, prev = ids.map(function (i) { return $(i) ? $(i).value : ""; });
+      var sP = state.patients, sA = state.activePxId, sPrev = raNotaPrev, sRx = state.rxItems, sDraft = localStorage.getItem(KEYS.draft);
+      var sinDx = false, limpio = false;
+      try {
+        state.patients = [Object.assign(defaultPatient(), { id: "ra-t-a", initials: "A.A.", dx: "Dx de prueba ficha" }), Object.assign(defaultPatient(), { id: "ra-t-b", initials: "B.B.", dx: "" })];
+        state.activePxId = "ra-t-a"; raNotaUltimoPx = "ra-t-a"; raNotaUltimoIni = "A.A.";
+        $("note-dx").value = ""; $("note-hpi").value = "Dolor de prueba.";
+        sinDx = !/Dx de prueba ficha/.test(buildNom004Note());
+        state.activePxId = "ra-t-b"; syncPatientToUI();
+        limpio = $("note-hpi").value === "" && $("note-dx").value === "" && state.rxItems.length === 0 && !!raNotaPrev && raNotaPrev.px === "A.A." && !!$("btn-nota-recuperar");
+      } finally {
+        state.patients = sP; state.activePxId = sA; raNotaUltimoPx = sA;
+        syncPatientToUI();
+        ids.forEach(function (i, k) { if ($(i)) $(i).value = prev[k]; });
+        state.rxItems = sRx; raNotaPrev = sPrev;
+        if (sDraft === null) localStorage.removeItem(KEYS.draft); else localStorage.setItem(KEYS.draft, sDraft);
+        renderRx(); updatePiiIndicator(); raNotaOrigenRender();
+      }
+      return sinDx && limpio;
+    })(), "");
+
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");
@@ -7137,6 +7200,8 @@
       qAll(".lab-in").forEach(function (i) { i.value = ""; });
       ["note-chief", "note-vitals", "note-hpi", "note-exam", "note-results", "note-dx", "note-plan", "note-final-text"].forEach(function (id) { $(id).value = ""; });
       syncPatientToUI();
+      raNotaPrev = null; raNotaOrigenRender();
+      localStorage.removeItem(KEYS.draft);
       renderLabs();
       renderHistory();
       showToast("Turno purgado conforme a LFPDPPP.");

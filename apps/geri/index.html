@@ -48,7 +48,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.21 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.22 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1630,6 +1630,11 @@
       #tab-vgi .info-ico { width: 30px; height: 30px; }
       #tab-vgi #kpi-px-lbl { display: block; -webkit-line-clamp: unset; overflow: visible; }
     }
+    /* ---------- v1.22 · Nota segura: lo que viene de la ficha o de la receta se ve antes de entrar ---------- */
+    .nota-origen { margin: 12px 0 2px; padding: 11px 13px; border-radius: 14px; border: 1px dashed var(--gold-line); background: var(--gold-soft); font-size: 13px; color: var(--text-2); display: grid; gap: 7px; }
+    .nota-origen strong { color: var(--text); }
+    .nota-origen .nota-origen-sub { color: var(--muted); font-size: 12.5px; }
+    .nota-origen .btn { justify-self: start; }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -1692,7 +1697,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.21</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.22</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2713,6 +2718,8 @@
             </div>
           </details>
 
+          <div class="nota-origen no-print" id="nota-origen" aria-live="polite"></div>
+
           <div class="btn-duo">
             <button type="button" class="btn btn-primary" id="btn-nota-gen">Generar Nota NOM-004</button>
             <button type="button" class="btn btn-ghost-gold" id="btn-nota-ai"><svg class="ic"><use href="#i-spark"/></svg> Pulir con IA</button>
@@ -2899,7 +2906,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.21 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.22 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -3055,9 +3062,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (80 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (81 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 80 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 81 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -4494,6 +4501,7 @@
     }
 
     function renderRx() {
+      if (typeof raNotaOrigenRender === "function") raNotaOrigenRender();
       const px = getRxProfile();
       $("rx-px-summary").textContent = "TFG: " + (raTfgOk(px.tfg) === null ? "sin capturar" : px.tfg + " mL/min") + " · Fragilidad: " + (px.fragil ? "Sí" : "No") + " · Parkinson/Lewy: " + (px.parkinson ? "SÍ (BLOQUEO)" : "No");
       $("rx-count-badge").textContent = state.rxItems.length + (state.rxItems.length === 1 ? " fármaco" : " fármacos");
@@ -4702,7 +4710,7 @@
       const fi = getActivePx();
       const v = (id) => ($(id) ? String($(id).value || "").trim() : "");
       const pos = (x) => { const n = Number(x); return Number.isFinite(n) && n > 0 ? n : null; };
-      const rawDx = v("n-dx") || (fi && fi.dx ? String(fi.dx).trim() : "");
+      const rawDx = v("n-dx");
       const mCie = rawDx.match(/\s*\(([A-Z]\d{2}(?:\.[0-9A-Z])?)\)$/);
       const diagnostico = mCie ? rawDx.slice(0, mCie.index).trim() : rawDx;
       const cie10 = mCie ? mCie[1] : "";
@@ -5409,8 +5417,54 @@
       return state.pxList.find((p) => p.id === state.pxActiveId) || null;
     }
 
+    /* v1.22 · Nota segura: al cambiar de paciente se limpia la nota y la receta (recuperable solo en memoria). */
+    var raNotaUltimoPx = null, raNotaUltimoIni = "", raNotaPrev = null;
+    var RA_NOTA_CAMPOS = ["nota-input", "n-ta", "n-fc", "n-fr", "n-temp", "n-spo2", "n-glu", "n-ef", "n-dx", "n-plan", "vgi-esf-clinica", "vgi-esf-funcional", "vgi-esf-mental", "vgi-esf-social", "nota-output"];
+    function raNotaOrigenRender() {
+      const box = $("nota-origen");
+      if (!box) return;
+      const px = getActivePx();
+      const out = [px
+        ? "<div><strong>Paciente activo:</strong> " + escHtml(px.ini || "Px") + " · <strong>Alergias:</strong> " + escHtml(px.alergias || "sin capturar") + "</div>"
+        : "<div><strong>Sin paciente activo.</strong> La nota usa solo lo que escribas aquí.</div>"];
+      const rx = state.rxItems.map((i) => (DRUG_CATALOG[i.key] ? DRUG_CATALOG[i.key].name : "")).filter(Boolean);
+      out.push('<div class="nota-origen-sub">' + (rx.length
+        ? "La nota de «Conciliación» listará la receta actual: " + escHtml(rx.join(", ")) + "."
+        : "Diagnóstico y plan: solo lo que está escrito en los campos.") + "</div>");
+      if (raNotaPrev) out.push('<button type="button" class="btn btn-ghost-gold" id="btn-nota-recuperar">Recuperar nota anterior (' + escHtml(raNotaPrev.px) + ")</button>");
+      box.innerHTML = out.join("");
+    }
+    function raNotaReset(guardar) {
+      const snap = {};
+      let lleno = false;
+      RA_NOTA_CAMPOS.forEach((id) => { const el = $(id); if (el) { snap[id] = el.value; if (String(el.value || "").trim()) lleno = true; } });
+      raNotaPrev = guardar !== false && (lleno || state.rxItems.length) ? { px: raNotaUltimoIni || "anterior", campos: snap, rx: state.rxItems } : null;
+      RA_NOTA_CAMPOS.forEach((id) => { const el = $(id); if (el) el.value = ""; });
+      state.rxItems = [];
+      renderRx();
+      /* ACB/Beers, Barthel y laboratorios del paciente anterior no pasan al nuevo; los resultados de escalas
+         (que «Importar VGI» y la nota de Conciliación usan) quedan vacíos hasta capturarlas de nuevo. */
+      ["btn-acb-reset", "btn-barthel-reset", "btn-lab-clear"].forEach((id) => { const b = $(id); if (b) b.click(); });
+      state.lastScores = {};
+    }
+    /* Fin de guardia: se limpia sin dejar copia para recuperar (LFPDPPP). */
+    function raNotaPurgar() { raNotaReset(false); raNotaOrigenRender(); }
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest || !e.target.closest("#btn-nota-recuperar") || !raNotaPrev) return;
+      Object.keys(raNotaPrev.campos).forEach((id) => { const el = $(id); if (el) el.value = raNotaPrev.campos[id]; });
+      state.rxItems = raNotaPrev.rx || [];
+      raNotaPrev = null;
+      renderRx();
+      raNotaOrigenRender();
+      showToast("Nota anterior recuperada. Revisa que sea del paciente correcto.");
+    });
+
     function syncActivePxToUI() {
       const px = getActivePx();
+      const raAid = px ? px.id : "";
+      if (raNotaUltimoPx != null && raNotaUltimoPx !== raAid) raNotaReset();
+      raNotaUltimoPx = raAid; raNotaUltimoIni = px ? (px.ini || "Px") : "";
+      raNotaOrigenRender();
       const btnPx = $("btn-px");
       if (!px) {
         $("px-chip-lbl").textContent = "Px";
@@ -6123,6 +6177,31 @@
           let entero = false;
           if (lbl) { lbl.textContent = "TFG sin capturar · CFS sin capturar · PARKINSON/LEWY"; entero = lbl.scrollHeight <= lbl.clientHeight + 1; lbl.textContent = prev; }
           return rule && entero && !!$("btn-hero-nota") && document.querySelectorAll("#tab-vgi .quick-3 .q3").length === 3;
+        }],
+        ["81. v1.22 Nota segura: cambiar de paciente limpia diagnóstico, plan, receta y escalas ACB/Barthel (recuperable), Fin de guardia no deja copia y el Expediente no toma el dx de la ficha", () => {
+          const ctl = Array.from(document.querySelectorAll("input, select, textarea")), ctlPrev = ctl.map((el) => [el.value, el.checked]);
+          const sScores = state.lastScores;
+          const sL = state.pxList, sA = state.pxActiveId, sRx = state.rxItems, sU = raNotaUltimoPx, sI = raNotaUltimoIni, sPrev = raNotaPrev;
+          try {
+            const base = { edad: 80, sexo: "F", peso: 60, cfs: 4, tfg: 60, cama: "" };
+            state.pxList = [Object.assign({}, base, { id: "ra-t-a", ini: "A.A.", dx: "Dx de prueba ficha" }), Object.assign({}, base, { id: "ra-t-b", ini: "B.B.", dx: "" })];
+            state.pxActiveId = "ra-t-a"; raNotaUltimoPx = "ra-t-a"; raNotaUltimoIni = "A.A.";
+            $("n-dx").value = ""; $("nota-input").value = "Caída de prueba.";
+            state.rxItems = [{ key: Object.keys(DRUG_CATALOG)[0] }];
+            const b = raBuildNotaInboxPayload();
+            const sinDx = !!b && b.nota.diagnostico === "";
+            state.pxActiveId = "ra-t-b"; syncActivePxToUI();
+            const limpio = $("nota-input").value === "" && $("n-dx").value === "" && state.rxItems.length === 0 && !state.lastScores.acb && !!raNotaPrev && raNotaPrev.px === "A.A." && raNotaPrev.rx.length === 1 && !!$("btn-nota-recuperar");
+            raNotaPurgar();
+            return sinDx && limpio && raNotaPrev === null;
+          } finally {
+            state.pxList = sL; state.pxActiveId = sA; state.rxItems = sRx; raNotaUltimoPx = null;
+            syncActivePxToUI();
+            ctl.forEach((el, k) => { const [v, c] = ctlPrev[k]; if (el.value !== v || el.checked !== c) { el.value = v; el.checked = c; el.dispatchEvent(new Event("change", { bubbles: true })); el.dispatchEvent(new Event("input", { bubbles: true })); } });
+            state.lastScores = sScores;
+            renderRx();
+            raNotaUltimoPx = sU; raNotaUltimoIni = sI; raNotaPrev = sPrev; raNotaOrigenRender();
+          }
         }]
       ];
 
@@ -6634,7 +6713,7 @@
       });
       $("btn-fin-guardia").addEventListener("click", () => {
         askConfirm("Fin de guardia (Purga LFPDPPP)", "Se eliminarán todas las fichas de pacientes y el historial local de las últimas 24 horas. Tu perfil médico y tu rol se conservan.", () => {
-          raScribePurge();
+          raScribePurge(); raNotaPurgar();
           state.pxList = [];
           state.pxActiveId = null;
           state.hist = [];

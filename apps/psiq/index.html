@@ -1402,7 +1402,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.19 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.20 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1570,6 +1570,11 @@
       #tab-escalas .hero-card { padding-right: 76px; }
       #tab-escalas .hero-mic { position: absolute; right: 14px; top: 50%; margin: 0; transform: translateY(-50%); }
     }
+    /* ---------- v1.20 · Nota segura: lo que viene de la ficha se ve antes de entrar ---------- */
+    .nota-origen { margin: 12px 0 2px; padding: 11px 13px; border-radius: 14px; border: 1px dashed var(--gold-line); background: var(--gold-soft); font-size: 13px; color: var(--text-2); display: grid; gap: 7px; }
+    .nota-origen strong { color: var(--text); }
+    .nota-origen .nota-origen-sub { color: var(--muted); font-size: 12.5px; }
+    .nota-origen .btn { justify-self: start; }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -1617,7 +1622,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.19</span></h1>
+          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.20</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2303,6 +2308,8 @@
             </div>
           </details>
 
+          <div class="nota-origen no-print" id="nota-origen" aria-live="polite"></div>
+
           <div class="btn-duo">
             <button type="button" class="btn btn-primary" id="btn-nota-build">Armar Nota NOM-004</button>
             <button type="button" class="btn btn-ghost-gold" id="btn-nota-ai"><svg class="ic"><use href="#i-spark"/></svg>Pulir con IA</button>
@@ -2435,7 +2442,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.19 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.20 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2527,9 +2534,9 @@
         <div class="alert" id="cfg-bk-status"></div>
       </div>
       <div class="modal-section">
-        <h4>4. Suite de 75 Pruebas Determinísticas</h4>
+        <h4>4. Suite de 76 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 75 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 76 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -4537,7 +4544,7 @@
       const fi = getActiveFicha();
       const v = (id) => ($(id) ? String($(id).value || "").trim() : "");
       const pos = (x) => { const n = Number(x); return Number.isFinite(n) && n > 0 ? n : null; };
-      const rawDx = v("n04-dx") || (fi ? String(fi.dx || "").trim() : "");
+      const rawDx = v("n04-dx");
       const mCie = rawDx.match(/\s*\(([A-Z]\d{2}(?:\.[0-9A-Z])?)\)$/);
       const diagnostico = mCie ? rawDx.slice(0, mCie.index).trim() : rawDx;
       const cie10 = mCie ? mCie[1] : "";
@@ -5428,9 +5435,52 @@
       return active && active.ini ? String(active.ini) : "Px";
     }
 
+    /* v1.20 · Nota segura: al cambiar de ficha activa se limpia la nota (recuperable solo en memoria). */
+    var raNotaUltimoPx = null, raNotaUltimoIni = "", raNotaPrev = null;
+    var raNotaEnPruebas = false; /* el autodiagnóstico cambia fichas de prueba: no debe borrar la nota del médico */
+    var RA_NOTA_CAMPOS = ["n04-sv", "n04-motivo", "nota-raw", "n04-app", "em-porte", "em-conciencia", "em-atencion", "em-lenguaje", "em-afecto", "em-pensamiento", "em-senso", "em-juicio", "em-riesgo", "n04-dx", "n04-plan", "n04-pronostico", "nota-output"];
+    function raNotaOrigenRender() {
+      const box = $("nota-origen");
+      if (!box) return;
+      const f = getActiveFicha();
+      const out = [f
+        ? "<div><strong>Paciente activo:</strong> " + escapeHtml(f.ini || "Px") + (f.edad ? " · " + escapeHtml(f.edad) + " años" : "") + (f.sexo ? " · " + escapeHtml(f.sexo) : "") + " · <strong>Alergias:</strong> " + escapeHtml(f.alergias || "sin capturar") + "</div>"
+        : "<div><strong>Sin paciente activo.</strong> La nota usa solo lo que escribas aquí.</div>",
+        '<div class="nota-origen-sub">Diagnóstico, plan y riesgo: solo lo que está escrito en los campos. Al cambiar de paciente se limpian la nota, las escalas (incluida C-SSRS) y la receta.</div>'];
+      if (raNotaPrev) out.push('<button type="button" class="btn btn-ghost-gold" id="btn-nota-recuperar">Recuperar nota anterior (' + escapeHtml(raNotaPrev.px) + ")</button>");
+      box.innerHTML = out.join("");
+    }
+    /* Escalas del paciente (C-SSRS, SAD PERSONS, PHQ-9, GAD-7, YMRS, cognitivo, QTc, EPS): se reinician al cambiar de paciente. */
+    var RA_NOTA_ESCALAS = ["btn-phq9-reset", "btn-gad7-reset", "btn-ymrs-reset", "btn-suic-reset", "btn-cog-reset", "btn-qtc-reset", "btn-eps-reset"];
+    function raNotaReset(guardar) {
+      const snap = {};
+      let lleno = state.rxItems.length > 0;
+      RA_NOTA_CAMPOS.forEach((id) => { const el = $(id); if (el) { snap[id] = el.value; if (String(el.value || "").trim()) lleno = true; } });
+      raNotaPrev = guardar !== false && lleno ? { px: raNotaUltimoIni || "anterior", campos: snap, rx: state.rxItems } : null;
+      RA_NOTA_CAMPOS.forEach((id) => { const el = $(id); if (el) el.value = ""; });
+      state.rxItems = [];
+      renderRx();
+      RA_NOTA_ESCALAS.forEach((id) => { const b = $(id); if (b) b.click(); });
+    }
+    /* Fin de guardia: se limpia sin dejar copia para recuperar (LFPDPPP). */
+    function raNotaPurgar() { raNotaReset(false); raNotaOrigenRender(); }
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest || !e.target.closest("#btn-nota-recuperar") || !raNotaPrev) return;
+      Object.keys(raNotaPrev.campos).forEach((id) => { const el = $(id); if (el) el.value = raNotaPrev.campos[id]; });
+      state.rxItems = raNotaPrev.rx || [];
+      renderRx();
+      raNotaPrev = null;
+      raNotaOrigenRender();
+      showToast("Nota anterior recuperada. Revisa que sea del paciente correcto.");
+    });
+
     function renderFichasUI() {
       const fichas = getFichas();
       const active = getActiveFicha();
+      const raAid = active ? active.id : "";
+      if (raNotaUltimoPx != null && raNotaUltimoPx !== raAid && !raNotaEnPruebas) raNotaReset();
+      raNotaUltimoPx = raAid; raNotaUltimoIni = active ? (active.ini || "Px") : "";
+      raNotaOrigenRender();
       $("kpi-fichas-num").textContent = String(fichas.length);
       const btnPx = $("btn-px");
       const lbl = $("px-chip-lbl");
@@ -5625,6 +5675,7 @@
     // 14. SUITE DE 60 PRUEBAS DETERMINÍSTICAS OFFLINE
     // =========================================================================
     function runDeterministicTests() {
+      raNotaEnPruebas = true;
       const tests = [
         ["56. v1.12 RACore 1.2: el número de cama no viaja a la IA («cama 12» → [CAMA]); «reposo en cama 24 horas» no cambia", () => !!RAC && RAC.version === "1.2.0" && (function () { var r = aiPrepare(["Paciente en cama 12. Reposo en cama 24 horas."]); return !!r && r.ok === true && r.text[0] === "Paciente en cama [CAMA]. Reposo en cama 24 horas." && r.redactions.some(function (z) { return z.tipo === "cama" && z.count === 1; }); })()],
         ["55. v1.11: en teléfono la etiqueta del título muestra solo la versión y no se corta", () => { const h = document.querySelector("h1"), pre = h && h.querySelector(".pill-pre"); if (!pre) return false; const chica = matchMedia("(max-width: 430px)").matches, oculto = getComputedStyle(pre).display === "none"; return chica ? oculto && h.scrollWidth <= h.clientWidth + 1 : !oculto; }],
@@ -6134,6 +6185,33 @@
         ["75. v1.19 Inicio minimalista: compactación < 860 px activa conservando nota rápida, fichas y 3 accesos", () => {
           const rule = [...document.styleSheets].some((s) => { try { return [...s.cssRules].some((r) => r.media && /859\.98/.test(r.media.mediaText) && /#tab-escalas \.hero-desc/.test(r.cssText)); } catch (_) { return false; } });
           return rule && !!$("btn-hero-nota") && document.querySelectorAll("#tab-escalas .quick-3 .q3").length === 3;
+        }],
+        ["76. v1.20 Nota segura: cambiar de ficha limpia diagnóstico, plan, riesgo suicida y C-SSRS (recuperable), Fin de guardia no deja copia y el Expediente no toma el dx de la ficha", () => {
+          const ctl = Array.from(document.querySelectorAll("input, select, textarea")), ctlPrev = ctl.map((el) => [el.value, el.checked]);
+          const sRx = state.rxItems;
+          const sF = localStorage.getItem(STORAGE_KEYS.fichas), sA = localStorage.getItem(STORAGE_KEYS.activeFicha);
+          const sU = raNotaUltimoPx, sI = raNotaUltimoIni, sPrev = raNotaPrev;
+          raNotaEnPruebas = false;
+          try {
+            const now = Date.now();
+            LS.set(STORAGE_KEYS.fichas, [{ id: "ra-t-a", ini: "A.A.", edad: "40", sexo: "M", dx: "Dx de prueba ficha", ts: now }, { id: "ra-t-b", ini: "B.B.", edad: "30", sexo: "F", dx: "", ts: now }]);
+            LS.setRaw(STORAGE_KEYS.activeFicha, "ra-t-a"); raNotaUltimoPx = "ra-t-a"; raNotaUltimoIni = "A.A.";
+            $("n04-dx").value = ""; $("nota-raw").value = "Ánimo bajo de prueba."; $("em-riesgo").value = "Riesgo de prueba"; $("cssrs-1").checked = true;
+            const b = raBuildNotaInboxPayload();
+            const sinDx = !!b && b.nota.diagnostico === "";
+            LS.setRaw(STORAGE_KEYS.activeFicha, "ra-t-b"); renderFichasUI();
+            const limpio = $("nota-raw").value === "" && $("em-riesgo").value === "" && $("n04-dx").value === "" && !$("cssrs-1").checked && !!raNotaPrev && raNotaPrev.px === "A.A." && !!$("btn-nota-recuperar");
+            raNotaPurgar();
+            return sinDx && limpio && raNotaPrev === null;
+          } finally {
+            if (sF === null) localStorage.removeItem(STORAGE_KEYS.fichas); else localStorage.setItem(STORAGE_KEYS.fichas, sF);
+            if (sA === null) localStorage.removeItem(STORAGE_KEYS.activeFicha); else localStorage.setItem(STORAGE_KEYS.activeFicha, sA);
+            raNotaUltimoPx = null; renderFichasUI();
+            state.rxItems = sRx; renderRx();
+            ctl.forEach((el, k) => { const [v, c] = ctlPrev[k]; if (el.value !== v || el.checked !== c) { el.value = v; el.checked = c; el.dispatchEvent(new Event("change", { bubbles: true })); el.dispatchEvent(new Event("input", { bubbles: true })); } });
+            raNotaUltimoPx = sU; raNotaUltimoIni = sI; raNotaPrev = sPrev; raNotaOrigenRender();
+            raNotaEnPruebas = true;
+          }
         }]
       ];
 
@@ -6147,6 +6225,7 @@
       $("selftest-output").innerHTML =
         '<div class="alert ' + (passed === tests.length ? "ok" : "danger") + '"><strong>Resultado: ' + passed + " / " + tests.length + " pruebas determinísticas aprobadas.</strong></div>" +
         rows.join("");
+      raNotaEnPruebas = false;
       showToast("Pruebas: " + passed + "/" + tests.length + " aprobadas.");
     }
 
@@ -6624,7 +6703,7 @@
       $("btn-fin-guardia").addEventListener("click", async () => {
         const ok = await askConfirm("Fin de guardia (LFPDPPP)", "Esto eliminará el historial local y todas las fichas de pacientes de la guardia actual. ¿Deseas continuar?", "Borrar todo");
         if (ok) {
-          raScribePurge();
+          raScribePurge(); raNotaPurgar();
           try { localStorage.removeItem(STORAGE_KEYS.hc); } catch (_) {}
           LS.set(STORAGE_KEYS.history, []);
           LS.set(STORAGE_KEYS.fichas, []);

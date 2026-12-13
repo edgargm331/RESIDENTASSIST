@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Oftalmo Assist v1.18 · Tema "Base44" (Núcleo Resident Assist)
+       Oftalmo Assist v1.19 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -612,6 +612,12 @@
     @media (max-width: 859.98px) {
       #tab-calc #kpi-px-sub { display: block; -webkit-line-clamp: unset; overflow: visible; }
     }
+    /* ---------- v1.19 · Nota segura: lo que viene de la ficha o de la receta se ve antes de entrar ---------- */
+    .nota-origen { margin: 12px 0 2px; padding: 11px 13px; border-radius: 14px; border: 1px dashed var(--gold-line); background: var(--gold-soft); font-size: 13px; color: var(--text-2); display: grid; gap: 7px; }
+    .nota-origen strong { color: var(--text); }
+    .nota-origen .check-pill { align-items: flex-start; white-space: normal; line-height: 1.35; }
+    .nota-origen .nota-origen-sub { color: var(--muted); font-size: 12.5px; }
+    .nota-origen .btn { justify-self: start; }
   </style>
 
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
@@ -665,7 +671,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Oftalmología</span>
-        <h1>Oftalmo Assist <span class="spec-pill">v1.18</span></h1>
+        <h1>Oftalmo Assist <span class="spec-pill">v1.19</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1206,6 +1212,8 @@
             </div>
           </details>
 
+          <div class="nota-origen no-print" id="nota-origen" aria-live="polite"></div>
+
           <div class="btn-duo no-print">
             <button type="button" class="btn btn-primary btn-lg" id="btn-format-local"><svg class="ic"><use href="#i-file"/></svg>Estructurar NOM-004</button>
             <button type="button" class="btn btn-ghost-gold btn-lg" id="btn-format-ai" data-mod="ia-pulir"><svg class="ic"><use href="#i-sparkles"/></svg>Pulir con IA</button>
@@ -1333,7 +1341,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Oftalmo Assist v1.18</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Oftalmo Assist v1.19</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1413,7 +1421,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.18</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.19</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1453,8 +1461,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="selftest-title">Autodiagnóstico determinístico (93 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (93)</button>
+        <h4 id="selftest-title">Autodiagnóstico determinístico (94 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (94)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1568,7 +1576,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → OFTALMO ASSIST)
       ======================================================= */
-      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.18", prefix: "ra_v1_" };
+      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.19", prefix: "ra_v1_" };
       const BRIDGE_SPECIALTY = "oftalmologia";
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
@@ -2300,6 +2308,7 @@
       }
 
       function renderReceta() {
+        raNotaOrigenRender();
         const ctx = getRxCtx();
         $("rx-receta-items").innerHTML = rxState.items.map((it, idx) => {
           const d = OFT_DRUGS[it.key]; if (!d) return "";
@@ -2459,14 +2468,14 @@
         const f = getActiveFicha();
         const v = (id) => ($(id) ? String($(id).value || "").trim() : "");
         const pos = (x) => { const n = Number(x); return Number.isFinite(n) && n > 0 ? n : null; };
-        const rawDx = v("nota-dx") || (f && f.dx ? String(f.dx).trim() : "");
+        const rawDx = v("nota-dx");
         const mCie = rawDx.match(/\s*\(([A-Z]\d{2}(?:\.[0-9A-Z])?)\)$/);
         const diagnostico = mCie ? rawDx.slice(0, mCie.index).trim() : rawDx;
         const cie10 = mCie ? mCie[1] : "";
         const bodyRaw = v("nota-output") || v("nota-input");
         const subjetivo = $("nota-expand-jerga") && $("nota-expand-jerga").checked && bodyRaw === v("nota-input")
           ? expandGlossary(bodyRaw) : bodyRaw;
-        const plan = rxState.items.length && typeof OFT_DRUGS === "object" ? rxState.items.map((i) => { const d = OFT_DRUGS[i.key]; return d ? (d.gen + " — " + d.pres + ": " + d.dosis) : ""; }).filter(Boolean).join("; ") : "";
+        const plan = raNotaPlan("; ");
         const exploracion = "";
         if (!diagnostico && !subjetivo && !plan) return null;
         const tMap = { "Evolución": "Evolución", "Urgencias": "Urgencias", "Procedimiento": "Procedimiento" };
@@ -2761,6 +2770,59 @@
         $("nota-ref-extra").style.display = activeNotaTipo === "Referencia" ? "grid" : "none";
       }));
 
+      /* v1.19 · Nota segura: nada de la ficha ni de la receta entra a la nota sin verse en #nota-origen. */
+      var raNotaRx = false, raNotaPrev = null; /* var: renderReceta puede correr antes de esta línea */
+      const RA_NOTA_CAMPOS = ["nota-input", "nota-output", "nv-ta", "nv-fc", "nv-fr", "nv-temp", "nv-spo2", "nv-glu", "nota-edadsexo", "nota-folio", "nota-dx", "nota-pron", "nota-ref-envia", "nota-ref-recibe"];
+      const RA_NOTA_FICHA = ["rx-edad", "lab-edad", "pvs-edad", "rx-peso", "rx-tfg"]; /* datos que la ficha alimenta (peso, edad, TFG…): se vacían al cambiar de paciente */
+      const RA_NOTA_CHECKS = "";
+      function raNotaRxTitulo(i) { return (OFT_DRUGS[i.key] ? OFT_DRUGS[i.key].gen : ""); }
+      function raNotaRxLinea(i) { return (OFT_DRUGS[i.key] ? OFT_DRUGS[i.key].gen + " — " + OFT_DRUGS[i.key].pres + ": " + OFT_DRUGS[i.key].dosis : ""); }
+      function raNotaUsaRx() { return raNotaRx && !rxState.blocked && rxState.items.length > 0; }
+      function raNotaPlan(sep) { return raNotaUsaRx() ? rxState.items.map(raNotaRxLinea).filter(Boolean).join(sep) : ""; }
+      function raNotaOrigenRender() {
+        const box = $("nota-origen"); if (!box) return;
+        const f = getActiveFicha();
+        const out = [];
+        out.push(f
+          ? "<div><strong>Paciente activo:</strong> " + escapeHtml(initialsOf(f.nombre)) + " · <strong>Alergias:</strong> " + escapeHtml(f.alergias || "sin capturar") + "</div>"
+          : "<div><strong>Sin paciente activo.</strong> La nota usa solo lo que escribas aquí.</div>");
+        if (rxState.blocked) out.push('<div class="nota-origen-sub">Plan: la receta está bloqueada por banderas rojas; no se agrega.</div>');
+        else if (rxState.items.length) out.push('<label class="check-pill"><input type="checkbox" id="nota-incluir-rx"' + (raNotaRx ? " checked" : "") + " /> Agregar receta al plan: " + escapeHtml(rxState.items.map(raNotaRxTitulo).filter(Boolean).join(", ")) + "</label>");
+        else out.push('<div class="nota-origen-sub">Plan: sin receta; escríbelo en el dictado o ármala en Recetas.</div>');
+        if (raNotaPrev) out.push('<button type="button" class="btn btn-secondary btn-sm" id="btn-nota-recuperar">Recuperar nota anterior (' + escapeHtml(raNotaPrev.px) + ")</button>");
+        box.innerHTML = out.join("");
+      }
+      function raNotaVaciar(el) { if (el.tagName === "SELECT") el.selectedIndex = 0; else el.value = ""; }
+      function raNotaChecks() { return RA_NOTA_CHECKS ? Array.from(document.querySelectorAll(RA_NOTA_CHECKS)) : []; }
+      function raNotaReset(guardar) {
+        const snap = {}; let lleno = false;
+        RA_NOTA_CAMPOS.forEach((id) => { const el = $(id); if (el) { snap[id] = el.value; if (String(el.value || "").trim()) lleno = true; } });
+        const chk = raNotaChecks();
+        if (chk.some((el) => el.checked)) lleno = true;
+        const f = getActiveFicha();
+        raNotaPrev = guardar !== false && lleno ? { px: f ? initialsOf(f.nombre) : "sin paciente", campos: snap, checks: chk.map((el) => el.checked), rx: rxState.edited && rxState.items.length ? { items: rxState.items, diag: rxState.diag, indic: rxState.indic, edited: true, incluir: raNotaRx } : null } : null;
+        RA_NOTA_CAMPOS.forEach((id) => { const el = $(id); if (el) raNotaVaciar(el); });
+        chk.forEach((el) => { el.checked = false; });
+        RA_NOTA_FICHA.forEach((id) => { const el = $(id); if (el) el.value = ""; });
+        /* edited = true: el protocolo abierto para el paciente anterior no vuelve a llenar la receta; se recarga solo al elegir protocolo */
+        raNotaRx = false; rxState.items = []; rxState.diag = ""; rxState.indic = ""; rxState.edited = true;
+        renderReceta();
+        try { $("nota-input").dispatchEvent(new Event("input")); } catch (_) {}
+        raNotaOrigenRender();
+      }
+      /* Fin de guardia / borrar fichas: se limpia sin dejar copia para recuperar (LFPDPPP). */
+      function raNotaPurgar() { raNotaReset(false); raNotaOrigenRender(); }
+      document.addEventListener("change", (e) => { if (e.target && e.target.id === "nota-incluir-rx") raNotaRx = e.target.checked; });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest || !e.target.closest("#btn-nota-recuperar") || !raNotaPrev) return;
+        Object.entries(raNotaPrev.campos).forEach(([id, v]) => { const el = $(id); if (el) el.value = v; });
+        raNotaChecks().forEach((el, k) => { if (raNotaPrev.checks && k < raNotaPrev.checks.length) el.checked = raNotaPrev.checks[k]; });
+        if (raNotaPrev.rx) { Object.assign(rxState, { items: raNotaPrev.rx.items, diag: raNotaPrev.rx.diag, indic: raNotaPrev.rx.indic, edited: true }); raNotaRx = raNotaPrev.rx.incluir; renderReceta(); }
+        raNotaPrev = null;
+        try { $("nota-input").dispatchEvent(new Event("input")); } catch (_) {}
+        raNotaOrigenRender(); showToast("Nota anterior recuperada. Revisa que sea del paciente correcto.");
+      });
+
       function buildNom004Note() {
         const m = readMedico(), f = getActiveFicha();
         const raw = $("nota-input").value.trim();
@@ -2768,7 +2830,7 @@
         const v = (id) => ($(id).value || "").trim() || "[NO REFERIDO]";
         const vitals = "TA: " + v("nv-ta") + " mmHg | FC: " + v("nv-fc") + " lpm | FR: " + v("nv-fr") + " rpm | Temp: " + v("nv-temp") + " °C | SpO₂: " + v("nv-spo2") + " % | Glucosa: " + v("nv-glu") + " mg/dL";
         const edadSexo = $("nota-edadsexo").value.trim() || (f ? [f.sexo === "F" ? "Femenino" : f.sexo === "M" ? "Masculino" : "", f.edad ? f.edad + " años" : ""].filter(Boolean).join(", ") : "") || "[NO REFERIDO]";
-        const dx = $("nota-dx").value.trim() || f?.dx || "[NO REFERIDO]";
+        const dx = $("nota-dx").value.trim() || "[NO REFERIDO]";
         const pron = $("nota-pron").value.trim() || "[NO REFERIDO]";
         const sections = [
           "NOTA DE " + activeNotaTipo.toUpperCase() + " (NOM-004-SSA3-2012)",
@@ -2789,7 +2851,7 @@
           "",
           "DIAGNÓSTICO(S) O PROBLEMAS CLÍNICOS: " + dx,
           "PRONÓSTICO: " + pron,
-          "PLAN / INDICACIONES: " + (rxState.items.length ? rxState.items.map((i) => OFT_DRUGS[i.key] ? OFT_DRUGS[i.key].gen + " — " + OFT_DRUGS[i.key].dosis : "").filter(Boolean).join(" | ") : "[NO REFERIDO]"),
+          "PLAN / INDICACIONES: " + (raNotaPlan(" | ") || "[NO REFERIDO]"),
           "------------------------------------------------------------",
           "Elabora: " + (m.nombre || "[NO REFERIDO]") + (m.cedula ? " · Céd. Prof. " + m.cedula : "")
         );
@@ -3175,8 +3237,12 @@
         $("rx-asma").checked = !!f.asma;
         $("rx-brady").checked = !!f.brady;
         $("rx-hepato").checked = !!f.hepato;
-        if (f.dx) $("nota-dx").value = f.dx;
-        if (f.folio) $("nota-folio").value = f.folio;
+        if (f.dx && !$("nota-dx").value) $("nota-dx").value = f.dx;
+        if (f.folio && !$("nota-folio").value) $("nota-folio").value = f.folio;
+        const raEdadSexo = [f.sexo === "F" ? "Femenino" : f.sexo === "M" ? "Masculino" : "", f.edad ? f.edad + " años" : ""].filter(Boolean).join(", ");
+        if (raEdadSexo && !$("nota-edadsexo").value) $("nota-edadsexo").value = raEdadSexo;
+        if (f.dx && !rxState.diag) rxState.diag = f.dx;
+        raNotaOrigenRender();
         renderProtocol(); calcPvs(); evalLabs();
       }
 
@@ -3247,11 +3313,11 @@
       });
       $("ficha-lista").addEventListener("click", (e) => {
         const b = e.target.closest("[data-fid]"); if (!b) return;
-        if (activeFichaId !== b.dataset.fid) raScribePurge();
+        if (activeFichaId !== b.dataset.fid) { raScribePurge(); if (activeFichaId) raNotaReset(); }
         activeFichaId = b.dataset.fid; saveFichas(); renderFichaModal(); syncFichaToApp(getActiveFicha());
         showToast("Paciente activo cambiado.");
       });
-      $("btn-ficha-nuevo").addEventListener("click", () => { raScribePurge(); activeFichaId = null; renderFichaModal(); $("ficha-nombre").focus(); });
+      $("btn-ficha-nuevo").addEventListener("click", () => { raScribePurge(); if (activeFichaId) raNotaReset(); activeFichaId = null; renderFichaModal(); $("ficha-nombre").focus(); });
       function guardarFichaDesdeForm() {
         const obj = {
           id: activeFichaId || ("px_" + Date.now()),
@@ -3277,7 +3343,7 @@
         const idx = fichas.findIndex((x) => x.id === obj.id);
         if (idx >= 0 && Array.isArray(fichas[idx].pendientes)) obj.pendientes = fichas[idx].pendientes; /* v1.11: pendientes del Escriba */
         if (idx >= 0) fichas[idx] = obj; else fichas.unshift(obj);
-        if (activeFichaId !== obj.id) raScribePurge();
+        if (activeFichaId !== obj.id) { raScribePurge(); if (activeFichaId) raNotaReset(); }
         activeFichaId = obj.id;
         saveFichas(); syncFichaToApp(obj);
         return obj;
@@ -3298,7 +3364,7 @@
       $("btn-ficha-borrar-todos").addEventListener("click", async () => {
         if (!await appConfirm("Borrar pacientes", "¿Eliminar todas las fichas locales de este turno?")) return;
         try { localStorage.removeItem(KA("hc")); } catch {}
-        raScribePurge(); fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
+        raScribePurge(); raNotaPurgar(); fichas = []; activeFichaId = null; saveFichas(); renderFichaModal(); showToast("Fichas eliminadas.");
       });
 
       // Entrega de guardia
@@ -3480,7 +3546,7 @@
       $("btn-end-shift").addEventListener("click", async () => {
         if (!await appConfirm("Fin de guardia (LFPDPPP)", "¿Borrar todo el historial y las fichas de pacientes de este dispositivo?")) return;
         try { localStorage.removeItem(KA("hc")); } catch {}
-        raScribePurge(); historyItems = []; fichas = []; activeFichaId = null;
+        raScribePurge(); raNotaPurgar(); historyItems = []; fichas = []; activeFichaId = null;
         saveHistoryStore(); saveFichas(); renderHistory();
         showToast("Fin de guardia: datos locales purgados.");
       });
@@ -3920,7 +3986,7 @@
             const x = new XMLHttpRequest(); x.open("GET", "./sw.js", false); x.send();
             return x.status === 200 && x.responseText.indexOf('const CACHE_NAME = "oftalmo-assist-v' + APP_META.version + '";') !== -1 && x.responseText.indexOf('k.startsWith("oftalmo-assist-")') !== -1 && x.responseText.indexOf('startsWith("mg-assist-")') === -1;
           }],
-          ["Versión 1.18 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.18" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.18") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.18") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
+          ["Versión 1.19 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.19" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.19") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.19") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
           ["Ficha: al cargar, el chip de paciente muestra las iniciales de la ficha activa", () => {
             const kf = KA("fichas"), ka = KA("active_ficha");
             const oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
@@ -4184,6 +4250,33 @@
             const entero = sub.scrollHeight <= sub.clientHeight + 1;
             sub.textContent = prev;
             return entero && sub.textContent === prev;
+          }],
+          ["v1.19 Nota segura: sin «Agregar receta al plan» el plan no copia la receta, el diagnóstico no cae a la ficha, cambiar de paciente limpia sin que el protocolo anterior rellene la receta y Fin de guardia no deja copia", () => {
+            const ids = RA_NOTA_CAMPOS.concat(RA_NOTA_FICHA).filter((i) => $(i)), prev = ids.map((i) => $(i).value);
+            const chk = raNotaChecks(), prevChk = chk.map((el) => el.checked);
+            const sF = fichas, sA = activeFichaId, sRx = raNotaRx, sPrev = raNotaPrev; const sRxS = { items: rxState.items, diag: rxState.diag, indic: rxState.indic, edited: rxState.edited };
+            try {
+              fichas = [{ id: "ra-test-ns", nombre: "Zz Prueba", edad: "50", sexo: "M", dx: "Dx de prueba ficha" }]; activeFichaId = "ra-test-ns";
+              $("nota-dx").value = ""; $("nota-input").value = "Paciente refiere cefalea."; raNotaRx = false;
+              const sinDxFicha = !/Dx de prueba ficha/.test(buildNom004Note());
+              rxState.items = [{ key: Object.keys(OFT_DRUGS)[0], cant: 1, freq: 8, dias: 5, nota: "" }]; rxState.edited = false;
+              const sinRx = raNotaPlan("; ") === "";
+              raNotaRx = true;
+              const conRx = raNotaPlan("; ").length > 0;
+              raNotaRx = false;
+              raNotaReset();
+              renderProtocol();
+              const sinRelleno = rxState.items.length === 0;
+              const limpio = $("nota-input").value === "" && $("nota-dx").value === "" && raNotaRx === false && !!raNotaPrev && chk.every((el) => !el.checked);
+              raNotaPurgar();
+              const purga = raNotaPrev === null;
+              return sinDxFicha && sinRx && conRx && sinRelleno && limpio && purga && !!$("nota-origen");
+            } finally {
+              ids.forEach((i, k) => { $(i).value = prev[k]; });
+              chk.forEach((el, k) => { el.checked = prevChk[k]; });
+              fichas = sF; activeFichaId = sA; raNotaRx = sRx; raNotaPrev = sPrev; Object.assign(rxState, sRxS); renderProtocol();
+              raNotaOrigenRender();
+            }
           }]
         ];
         let ok = 0; const fails = [];
