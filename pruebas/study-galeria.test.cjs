@@ -38,18 +38,18 @@ test('Compendio conserva 46 años, 322 bloques y 1610 temarios con sus enlaces l
   assert.equal(links, 108);
 });
 
-test('Cinco lecciones educativas, separadas del banco clínico y disponibles offline', () => {
+test('Diez lecciones educativas, separadas del banco clínico y disponibles offline', () => {
   const blocks = json('galeria/tyo.json');
-  const lessons = json('galeria/tyo-r1-b1.json');
+  const lessons = [1, 2].flatMap(n => json('galeria/tyo-r1-b' + n + '.json'));
   const approved = json('contenido/tyo/temario.json').unidades.flatMap(u => u.temas);
   const sw = read('sw.js');
   for (const file of fs.readdirSync(path.join(root, 'galeria'))) {
     assert(sw.includes('"./galeria/' + file + '"'), file);
   }
-  assert.equal(lessons.length, 5);
+  assert.equal(lessons.length, 10);
   lessons.forEach((t, i) => {
-    assert.equal(t.titulo, blocks[0].temas[i].split(':')[0]);
-    assert.equal(t.numero, i + 1);
+    assert.equal(t.titulo, blocks[Math.floor(i / 5)].temas[i % 5].split(':')[0]);
+    assert.equal(t.numero, i % 5 + 1);
     assert.equal(t.estado, 'educativo');
     assert.equal(t.aprobado, null);
     assert(!approved.includes(t.slug));
