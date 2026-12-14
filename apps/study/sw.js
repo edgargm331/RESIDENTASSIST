@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.10";
+const CACHE_NAME = "study-v1.11";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -16,6 +16,21 @@ const CORE_ASSETS = [
   "../../fonts/commissioner.woff2",
   "../../herramientas/rag/corpus-study-approved-v1.json",
   "./galeria/anest.json",
+  "./galeria/ao-fijacion-externa.mp4",
+  "./galeria/ao-fijacion-externa.svg",
+  "./galeria/ao-fijacion-externa.vtt",
+  "./galeria/ao-implantes.mp4",
+  "./galeria/ao-implantes.svg",
+  "./galeria/ao-implantes.vtt",
+  "./galeria/ao-principios.mp4",
+  "./galeria/ao-principios.svg",
+  "./galeria/ao-principios.vtt",
+  "./galeria/ao-traccion.mp4",
+  "./galeria/ao-traccion.svg",
+  "./galeria/ao-traccion.vtt",
+  "./galeria/ao-yesos-ferulas.mp4",
+  "./galeria/ao-yesos-ferulas.svg",
+  "./galeria/ao-yesos-ferulas.vtt",
   "./galeria/bases-biomecanica.mp4",
   "./galeria/bases-biomecanica.svg",
   "./galeria/bases-biomecanica.vtt",
@@ -57,6 +72,7 @@ const CORE_ASSETS = [
   "./galeria/radio.json",
   "./galeria/tyo-r1-b1.json",
   "./galeria/tyo-r1-b2.json",
+  "./galeria/tyo-r1-b3.json",
   "./galeria/tyo.json",
   "./galeria/uci.json",
   "./galeria/urg.json",

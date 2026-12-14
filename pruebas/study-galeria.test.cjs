@@ -38,16 +38,25 @@ test('Compendio conserva 46 años, 322 bloques y 1610 temarios con sus enlaces l
   assert.equal(links, 108);
 });
 
-test('Diez lecciones educativas, separadas del banco clínico y disponibles offline', () => {
+test('Quince lecciones educativas, separadas del banco clínico y disponibles offline', () => {
   const blocks = json('galeria/tyo.json');
-  const lessons = [1, 2].flatMap(n => json('galeria/tyo-r1-b' + n + '.json'));
+  const lessons = [1, 2, 3].flatMap(n => json('galeria/tyo-r1-b' + n + '.json'));
   const approved = json('contenido/tyo/temario.json').unidades.flatMap(u => u.temas);
   const sw = read('sw.js');
   for (const file of fs.readdirSync(path.join(root, 'galeria'))) {
     assert(sw.includes('"./galeria/' + file + '"'), file);
   }
-  assert.equal(lessons.length, 10);
+  assert.equal(lessons.length, 15);
+  assert.equal(new Set(lessons.map(t => t.slug)).size, lessons.length);
+  assert.equal(new Set(lessons.flatMap(t => t.tarjetas.map(c => c.f))).size, 180);
   lessons.forEach((t, i) => {
+    assert.equal(t.bloque, Math.floor(i / 5) + 1);
+    assert.equal(t.anio, 'R1');
+    assert(t.guias.length >= 2 && t.guias.every(g => new URL(g.url).protocol === 'https:'));
+    for (const node of Object.values(t.caso.nodos).filter(n => !n.fin)) {
+      assert.equal(node.opciones.filter(o => o.ok).length, 1);
+      assert(node.opciones.every(o => o.fb && t.caso.nodos[o.ir]));
+    }
     assert.equal(t.titulo, blocks[Math.floor(i / 5)].temas[i % 5].split(':')[0]);
     assert.equal(t.numero, i % 5 + 1);
     assert.equal(t.estado, 'educativo');
@@ -63,6 +72,9 @@ test('Diez lecciones educativas, separadas del banco clínico y disponibles offl
     const media = 'galeria/' + t.slug;
     assert.match(read(media + '.svg'), /<title>.+<\/title>/);
     assert.match(read(media + '.vtt'), /^WEBVTT/);
+    const spoken = read(media + '.vtt').split(/\r?\n/).filter(l => l && !l.includes('-->') && l !== 'WEBVTT').join(' ');
+    const expected = [t.preguntaInicial, t.resumen.intro, ...t.resumen.secciones.flatMap(s => [s.titulo, ...s.puntos]), 'Para recordar', ...t.resumen.perlas];
+    assert.equal(spoken, expected.join(' '), t.slug);
     assert(fs.statSync(path.join(root, media + '.mp4')).size > 100000);
   });
 });
