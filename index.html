@@ -794,7 +794,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Guardias México</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.29</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.30</span></h1>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
@@ -1023,7 +1023,7 @@
     <div class="foot-watermark" aria-hidden="true">Resident Assist</div>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.29</span></div>
+        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.30</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -1922,8 +1922,8 @@
           group: "spec",
           href: "./apps/enarm/",
           icon: "./apps/enarm/icon.svg",
-          desc: "Preparación offline para el ENARM: 1,708 reactivos en 547 casos seriados y 1,146 perlas SM-2 (banco base aprobado: 280 reactivos + 66 perlas; Volúmenes 1–5 en borrador), plan de estudio de 14 días sincronizado con Ritmo, simulacros de 280/140/50 reactivos con pausa, búsqueda, filtros por volumen/dificultad/GPC-NOM y diagnóstico de brecha. No pertenece a la CIFRHS.",
-          tags: ["1,708 reactivos aprobados", "Plan · Simulacros · SRS", "77 pruebas"],
+          desc: "Preparación offline para el ENARM: 280 reactivos en 94 casos seriados y 66 perlas SM-2 (banco base aprobado; Volúmenes 1–5 en borrador), plan de estudio de 14 días sincronizado con Ritmo, simulacros de 280/140/50 reactivos con pausa, búsqueda, filtros por volumen/dificultad/GPC-NOM y diagnóstico de brecha. No pertenece a la CIFRHS.",
+          tags: ["280 reactivos aprobados (banco base)", "Plan · Simulacros · SRS", "77 pruebas"],
           keywords: ["enarm", "examen", "nacional", "aspirantes", "residencias", "simulacro", "casos", "seriados", "perlas", "srs", "gpc", "nom", "cifrhs"]
         },
         {
@@ -2607,7 +2607,7 @@
       function renderPlansFallback(plans, activeId, checkoutEnabled) {
         const list = plans || (window.RAPlans ? window.RAPlans.listPlans() : [
           { id: "free", name: "Gratis Offline", monthlyMxn: 0, features: ["21 módulos offline", "Respaldo AES-GCM manual"] },
-          { id: "enarm", name: "ENARM Pro", monthlyMxn: 199, seasonMxn: 899, features: ["Resident ID + Sync estudio SM-2"] },
+          { id: "enarm", name: "ENARM Pro", monthlyMxn: 199, features: ["Resident ID + Sync estudio SM-2"] },
           { id: "residente", name: "Plan Residente", monthlyMxn: 299, features: ["Sync E2EE 15 apps + HC NOM-004"] },
           { id: "consultorio", name: "Consultorio Lite", monthlyMxn: 499, features: ["Agenda pública sin PII + .ics + Recetario"] }
         ]);
@@ -2616,9 +2616,8 @@
           const buyBtn = p.id !== "free"
             ? '<button type="button" class="btn btn-primary btn-sm" data-cl-buy="' + escapeHtml(p.id) + '" data-cl-interval="month">' + (checkoutEnabled ? "Suscribirme" : "Suscribirme (pendiente Stripe)") + "</button>"
             : "";
-          const seasonBtn = (p.id === "enarm" && p.seasonMxn)
-            ? '<button type="button" class="btn btn-secondary btn-sm" data-cl-buy="enarm" data-cl-interval="season">Pase Temporada ($' + escapeHtml(String(p.seasonMxn)) + ' único)</button>'
-            : "";
+          // Temporada ENARM oculta hasta revisión legal (TRASPASO.md fila 123, paso 2).
+          const seasonBtn = "";
           return '<div class="plan-card' + (p.id === activeId ? " active" : "") + '">'
             + '<strong>' + escapeHtml(p.name) + '</strong>'
             + '<div class="plan-price">' + (p.monthlyMxn ? "$" + p.monthlyMxn + " MXN/mes" : "$0 MXN") + '</div>'

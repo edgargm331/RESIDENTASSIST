@@ -93,7 +93,7 @@ async function sendStripeWebhook(event) {
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "/acceso/ offline entra a Hub v0.29 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
+      "/acceso/ offline entra a Hub v0.30 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
       cloudAccBoot === 0 && lsAccBoot.length === 0 && offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
         /ENARM Pro/.test(lockMsg) && recCount === 6,
@@ -310,7 +310,7 @@ async function sendStripeWebhook(event) {
     const cieLazyTxt = await pHub.textContent("#cie10-results");
     await pHub.click("#btn-close-cie10");
     ok(
-      "Hub v0.29 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
+      "Hub v0.30 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
       !coldLazy.hasCieBoot && coldLazy.hasWedgeBar && coldLazy.cardsAll === 21 &&
         nEnarmWedge === 3 && nGuardiaWedge === 9 && nAllWedge === 21 && /E11\.9/.test(cieLazyTxt),
       JSON.stringify({ coldLazy, nEnarmWedge, nGuardiaWedge, nAllWedge })
@@ -337,24 +337,23 @@ async function sendStripeWebhook(event) {
       `ls=${citasColdLs}, evil=${JSON.stringify(citasEvilCheck)}`
     );
 
-    // 5D. ENARM Assist v1.15: banco completo 100 % aprobado (547 casos / 1,708 reactivos / 1,146 perlas), arranca unificado en todos sin Borrador Beta
+    // 5D. ENARM Assist v1.17 (fila 123): banco base aprobado (280 reactivos + 66 perlas); Vol. 1–5 en revisión como beta opcional
     const pEn = await ctx3.newPage();
     pEn.on("pageerror", (e) => errs.push("enarmV115: " + e.message));
     await pEn.goto(BASE + "/apps/enarm/", { waitUntil: "networkidle" });
     await pEn.waitForSelector("#hoy-body .alert.ok", { timeout: 6000 });
     const enHoyTxt = await pEn.textContent("#hoy-body .alert.ok");
-    const enNoBetaToggle = await pEn.evaluate(() => !document.getElementById("en-beta-toggle"));
+    const enBetaToggle = await pEn.evaluate(() => !!document.getElementById("en-beta-toggle"));
     await pEn.click('.nav-btn[data-tab="casos"]');
     await pEn.waitForSelector('#f-vol [data-fv="todos"].on', { timeout: 4000 });
     const enPracticarTxt = await pEn.textContent("#casos-body [data-practicar]");
     const enCasosTxt = await pEn.textContent("#casos-body");
     ok(
-      "ENARM v1.15 arranca unificado y 100 % aprobado (547 casos / 1,708 reactivos / 1,146 perlas, 0 Borrador Beta)",
-      enNoBetaToggle &&
-        /547 casos.*1,?708 reactivos.*1,?146 perlas.*0 pendientes/.test(enHoyTxt) &&
-        /547 casos\s*·\s*1,?708 reactivos/.test(enPracticarTxt) &&
-        !/Borrador Beta/.test(enCasosTxt),
-      `noToggle=${enNoBetaToggle}, hoy=${enHoyTxt}, btn=${enPracticarTxt}`
+      "ENARM v1.17 arranca con el banco base aprobado (280 reactivos + 66 perlas) y ofrece Vol. 1–5 como beta en revisión",
+      enBetaToggle &&
+        /Banco base aprobado clínicamente:.*280 reactivos y 66 perlas/.test(enHoyTxt) &&
+        !/1,?146 perlas.*0 pendientes/.test(enHoyTxt),
+      `betaToggle=${enBetaToggle}, hoy=${enHoyTxt}, btn=${enPracticarTxt}`
     );
     await ctx3.close();
 
@@ -376,21 +375,22 @@ async function sendStripeWebhook(event) {
     const diagResInfo = await pDiag.evaluate(() => ({
       breakdownCount: document.querySelectorAll("#diag-breakdown .area-card").length,
       seasonHref: (document.getElementById("cta-diag-season") || {}).getAttribute("href") || "",
+      sin899: !/899|Temporada/.test(document.body.textContent),
       studyHref: (document.getElementById("cta-diag-study") || {}).getAttribute("href") || ""
     }));
     ok(
-      "/diagnostico/ carga 0 red nube y 0 localStorage, completa 5 preguntas aprobadas y enlaza a Pase Temporada ($899) y Study",
+      "/diagnostico/ carga 0 red nube y 0 localStorage, completa 5 preguntas aprobadas, invita a cuenta gratis (sin Pase Temporada, fila 123) y enlaza a Study",
       cloudDiagHits === 0 && diagColdLs === 0 && diagResInfo.breakdownCount >= 1 &&
-        diagResInfo.seasonHref === "../acceso/?modo=registro&plan=enarm&interval=season" &&
+        diagResInfo.seasonHref === "../acceso/?modo=registro" && diagResInfo.sin899 &&
         diagResInfo.studyHref.startsWith("../apps/"),
       JSON.stringify({ cloudDiagHits, diagColdLs, diagResInfo })
     );
 
-    // 5F. /inicio/ Pase Temporada $899 + Anest v1.22 lazy jsPDF y 91/91
+    // 5F. /inicio/ sin Pase Temporada visible (fila 123) + Anest lazy jsPDF
     const pInitSeason = await ctxDiag.newPage();
     pInitSeason.on("pageerror", (e) => errs.push("initSeason: " + e.message));
     await pInitSeason.goto(BASE + "/inicio/", { waitUntil: "networkidle" });
-    await pInitSeason.click("#btn-bill-season");
+    const seasonOculto = await pInitSeason.evaluate(() => { const b = document.getElementById("btn-bill-season"); return !!b && b.hidden && b.offsetParent === null; });
     const enarmCardInfo = await pInitSeason.evaluate(() => {
       const card = document.querySelector('#landing-plans-grid [data-landing-plan="enarm"]');
       const cta = card && card.querySelector("[data-plan-cta]");
@@ -409,11 +409,10 @@ async function sendStripeWebhook(event) {
     const anTestsTitle = await pAn.textContent("#guardia-stage .card-title");
     await ctxDiag.close();
     ok(
-      "/inicio/ muestra Pase Temporada $899 MXN y Anest v1.22 difiere jsPDF con 91/91 pruebas",
-      /\$899 MXN \(6 meses · pago único\)/.test(enarmCardInfo.txt) &&
-        enarmCardInfo.href === "../acceso/?modo=registro&plan=enarm&interval=season" &&
-        anBootNoPdf && /91\/91/.test(anTestsTitle),
-      JSON.stringify({ enarmCardInfo: enarmCardInfo.href, anBootNoPdf, anTestsTitle })
+      "/inicio/ oculta el Pase Temporada $899 (fila 123), las tarjetas no enlazan interval=season y Anest difiere jsPDF con 92/92 pruebas",
+      seasonOculto && !/899/.test(enarmCardInfo.txt) && !/interval=season/.test(enarmCardInfo.href) &&
+        anBootNoPdf && /92\/92/.test(anTestsTitle),
+      JSON.stringify({ seasonOculto, enarmCardInfo: enarmCardInfo.href, anBootNoPdf, anTestsTitle })
     );
 
     // 5G. Hub v0.28: boveda local IndexedDB AES-GCM (RAVaultIDB 1.0) migra SM-2 sin filtrar secretos ni tokens y purga limpio
@@ -472,7 +471,7 @@ async function sendStripeWebhook(event) {
     const clearTxt = await pIdb.textContent("#cl-idb-status");
     await ctxIdb.close();
     ok(
-      "Hub v0.29 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
+      "Hub v0.30 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
       coldCheck.ver === "1.0.0" &&
         !coldCheck.hasIdbOnBoot &&
         coldCheck.lsVaultLeak === 0 &&
@@ -512,7 +511,7 @@ async function sendStripeWebhook(event) {
         }
       }
     }
-    ok("/inicio/, /acceso/, /diagnostico/ y / v0.29 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
+    ok("/inicio/, /acceso/, /diagnostico/ y / v0.30 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
     ok("Cero errores de JavaScript en E2E Inicio/Acceso/Planes", errs.length === 0, errs.join(" ; "));
   } finally {
     await b.close();

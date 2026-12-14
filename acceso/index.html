@@ -326,7 +326,9 @@
       var qPlan = params.get("plan");
       var qModo = (params.get("modo") || "").toLowerCase();
       var qInterval = (params.get("interval") || "").toLowerCase();
-      if (qInterval !== "season" && qInterval !== "year") qInterval = "month";
+      // Temporada ENARM ($899) oculta hasta revisión legal (TRASPASO.md fila 123, paso 2).
+      // Solo se aceptan intervalos month y year; season cae a month.
+      if (qInterval !== "year") qInterval = "month";
       var isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
       var qApi = isLocal ? (params.get("api") || "").trim() : "";
 

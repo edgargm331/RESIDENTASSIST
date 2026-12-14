@@ -45,27 +45,27 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | enarm | `gyo-alto-rendimiento.json` | casos | aprobado | 0 | [gyo-alto-rendimiento.md](revision-enarm/gyo-alto-rendimiento.md) |
 | enarm | `cx-alto-rendimiento.json` | casos | aprobado | 0 | [cx-alto-rendimiento.md](revision-enarm/cx-alto-rendimiento.md) |
 | enarm | `ingles-medico.json` | casos | aprobado | 0 | [ingles-medico.md](revision-enarm/ingles-medico.md) |
-| enarm | `vol1-enarm.json` | casos | aprobado | 0 | [vol1-enarm.md](revision-enarm/vol1-enarm.md) |
-| enarm | `vol2-enarm.json` | casos | aprobado | 0 | [vol2-enarm.md](revision-enarm/vol2-enarm.md) |
-| enarm | `vol3-enarm.json` | casos | aprobado | 0 | [vol3-enarm.md](revision-enarm/vol3-enarm.md) |
-| enarm | `vol4-enarm.json` | casos | aprobado | 0 | [vol4-enarm.md](revision-enarm/vol4-enarm.md) |
-| enarm | `vol5-enarm.json` | casos | aprobado | 0 | [vol5-enarm.md](revision-enarm/vol5-enarm.md) |
+| enarm | `vol1-enarm.json` | casos | borrador | 0 | [vol1-enarm.md](revision-enarm/vol1-enarm.md) |
+| enarm | `vol2-enarm.json` | casos | borrador | 0 | [vol2-enarm.md](revision-enarm/vol2-enarm.md) |
+| enarm | `vol3-enarm.json` | casos | borrador | 0 | [vol3-enarm.md](revision-enarm/vol3-enarm.md) |
+| enarm | `vol4-enarm.json` | casos | borrador | 0 | [vol4-enarm.md](revision-enarm/vol4-enarm.md) |
+| enarm | `vol5-enarm.json` | casos | borrador | 0 | [vol5-enarm.md](revision-enarm/vol5-enarm.md) |
 | enarm | `srs-perlas-mx.json` | perlas | aprobado | 0 | [srs-perlas-mx.md](revision-enarm/srs-perlas-mx.md) |
-| enarm | `srs-perlas-vol1-5.json` | perlas | aprobado | 0 | [srs-perlas-vol1-5.md](revision-enarm/srs-perlas-vol1-5.md) |
-| usmle | `med.json` | casos | aprobado | 0 | [med.md](revision-usmle/med.md) |
-| usmle | `peds.json` | casos | aprobado | 0 | [peds.md](revision-usmle/peds.md) |
-| usmle | `obgyn.json` | casos | aprobado | 0 | [obgyn.md](revision-usmle/obgyn.md) |
-| usmle | `psych.json` | casos | aprobado | 0 | [psych.md](revision-usmle/psych.md) |
-| usmle | `surg.json` | casos | aprobado | 0 | [surg.md](revision-usmle/surg.md) |
-| usmle | `step1.json` | casos | aprobado | 0 | [step1.md](revision-usmle/step1.md) |
-| usmle | `perlas-us.json` | perlas | aprobado | 0 | [perlas-us.md](revision-usmle/perlas-us.md) |
-| mir | `med.json` | casos | aprobado | 0 | [med.md](revision-mir/med.md) |
-| mir | `cx.json` | casos | aprobado | 0 | [cx.md](revision-mir/cx.md) |
-| mir | `pedi.json` | casos | aprobado | 0 | [pedi.md](revision-mir/pedi.md) |
-| mir | `gyo.json` | casos | aprobado | 0 | [gyo.md](revision-mir/gyo.md) |
-| mir | `psiq.json` | casos | aprobado | 0 | [psiq.md](revision-mir/psiq.md) |
-| mir | `prev.json` | casos | aprobado | 0 | [prev.md](revision-mir/prev.md) |
-| mir | `perlas-es.json` | perlas | aprobado | 0 | [perlas-es.md](revision-mir/perlas-es.md) |
+| enarm | `srs-perlas-vol1-5.json` | perlas | borrador | 0 | [srs-perlas-vol1-5.md](revision-enarm/srs-perlas-vol1-5.md) |
+| usmle | `med.json` | casos | borrador | 0 | [med.md](revision-usmle/med.md) |
+| usmle | `peds.json` | casos | borrador | 0 | [peds.md](revision-usmle/peds.md) |
+| usmle | `obgyn.json` | casos | borrador | 0 | [obgyn.md](revision-usmle/obgyn.md) |
+| usmle | `psych.json` | casos | borrador | 0 | [psych.md](revision-usmle/psych.md) |
+| usmle | `surg.json` | casos | borrador | 0 | [surg.md](revision-usmle/surg.md) |
+| usmle | `step1.json` | casos | borrador | 0 | [step1.md](revision-usmle/step1.md) |
+| usmle | `perlas-us.json` | perlas | borrador | 0 | [perlas-us.md](revision-usmle/perlas-us.md) |
+| mir | `med.json` | casos | borrador | 0 | [med.md](revision-mir/med.md) |
+| mir | `cx.json` | casos | borrador | 0 | [cx.md](revision-mir/cx.md) |
+| mir | `pedi.json` | casos | borrador | 0 | [pedi.md](revision-mir/pedi.md) |
+| mir | `gyo.json` | casos | borrador | 0 | [gyo.md](revision-mir/gyo.md) |
+| mir | `psiq.json` | casos | borrador | 0 | [psiq.md](revision-mir/psiq.md) |
+| mir | `prev.json` | casos | borrador | 0 | [prev.md](revision-mir/prev.md) |
+| mir | `perlas-es.json` | perlas | borrador | 0 | [perlas-es.md](revision-mir/perlas-es.md) |
 
 ## 4. Apps asistenciales (15) y Recetario (conteo por app)
 
