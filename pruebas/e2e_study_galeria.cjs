@@ -1,0 +1,101 @@
+// NODE_PATH con Playwright y CHROME_PATH con soporte H.264. BASE apunta a la raíz del sitio local.
+const { launch } = require('./_pw.cjs');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const base = process.env.BASE || 'http://localhost:8111';
+
+(async () => {
+  const browser = await launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.setDefaultTimeout(12000);
+    await page.goto(base + '/apps/study/');
+    await page.waitForSelector('#abrir-atlas');
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    const tests = await page.evaluate(() => window.STUDY_SELF_TEST_RUN());
+    assert.deepEqual(tests.filter(x => !x.pass), []);
+    console.log('Autodiagnóstico e integridad', tests.length);
+    await ctx.setOffline(true);
+    await page.reload();
+    await page.click('.nav-btn[data-tab="temario"]');
+    await page.waitForSelector('#temario-list .topic');
+    assert.equal(await page.locator('#temario-list .topic').count(), 25);
+    const batch = page.waitForEvent('download');
+    await page.click('#anki-lote');
+    const batchPath = await (await batch).path();
+    assert.equal(fs.readFileSync(batchPath, 'utf8').trim().split('\n').length, 63);
+    await page.click('.nav-btn[data-tab="inicio"]');
+    await page.click('#abrir-atlas');
+    assert.equal(await page.locator('.atlas-block article').count(), 140);
+    await page.click('[data-anio="R2"]');
+    assert.equal(await page.locator('.atlas-block article').count(), 35);
+    await page.click('[data-anio="R1"]');
+    await page.fill('#temario-q', 'biologia osea');
+    assert.equal(await page.locator('.atlas-block article').count(), 1);
+    await page.click('[data-slug="bases-consolidacion"]');
+    const download = page.waitForEvent('download');
+    await page.click('#anki-export');
+    const rows = fs.readFileSync(await (await download).path(), 'utf8').trim().split('\n');
+    assert.equal(rows.length, 15);
+    assert(rows.slice(3).every(row => row.split('\t').length === 3 && row.endsWith('::educativo')));
+    console.log('Filtros y descarga Anki correctos');
+    for (const [idx, lesson] of require('../apps/study/galeria/tyo-r1-b1.json').entries()) {
+      if (idx) {
+        await page.click('#tema-back');
+        await page.fill('#temario-q', '');
+        await page.click('[data-slug="' + lesson.slug + '"]');
+      }
+      await page.click('.atlas-lesson summary');
+      await page.evaluate(() => document.querySelector('video').play());
+      await page.waitForFunction(() => {
+        const v = document.querySelector('video');
+        return v.currentTime > 0 && v.textTracks[0].cues?.length > 10;
+      });
+      const info = await page.evaluate(() => {
+        const v = document.querySelector('video');
+        v.currentTime = 60;
+        return [v.duration, v.videoWidth, document.documentElement.scrollWidth, document.querySelector('.atlas-lesson img').naturalWidth];
+      });
+      assert(info[0] > 90 && info[1] === 1280 && info[2] <= 375 && info[3] > 0, JSON.stringify(info));
+      await page.waitForFunction(() => document.querySelector('video').currentTime > 60.1);
+      await page.click('.atlas-lesson summary');
+      await page.waitForFunction(() => document.querySelector('video').paused);
+      console.log('Video sin conexión', lesson.slug, info[0]);
+    }
+    await page.click('[data-modo="preguntas"]');
+    await page.locator('#tema-body [data-op]').first().click();
+    assert.equal(await page.locator('#tema-body .opt-e').count(), 4);
+    await page.click('#tema-body [data-salir]');
+    await page.goto(base + '/apps/study/#mod=tyo&tema=bases-tejidos');
+    await page.waitForSelector('#atlas-video', { state: 'attached' });
+    await page.click('[data-modo="caso"]');
+    for (const n of [0, 1]) {
+      await page.click('[data-cop="' + n + '"]');
+      await page.click('[data-caso="seguir"]');
+    }
+    await page.waitForSelector('[data-caso="reiniciar"]');
+    await page.reload();
+    await page.click('[data-modo="tarjetas"]');
+    await page.click('[data-card="ver"]');
+    await page.click('[data-q="4"]');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(base + '/apps/study/#mod=mi');
+    await page.waitForSelector('#tab-temario.active');
+    await page.click('[data-vista="compendio"]');
+    await page.fill('#temario-q', 'hiperglucemicas');
+    await page.click('#temario-list [data-slug="cetoacidosis-diabetica"]');
+    assert.equal(await page.locator('#atlas-video').count(), 0);
+    await page.click('#btn-modulo');
+    await page.click('[data-pick-mod="mg"]');
+    await page.waitForSelector('#tab-inicio.active');
+    await page.click('.nav-btn[data-tab="temario"]');
+    assert.equal(await page.locator('#atlas-tabs').isVisible(), false);
+    assert.deepEqual(errors, []);
+    console.log('Preguntas, caso, tarjetas, cambios de módulo y enlaces correctos');
+  } finally {
+    await browser.close();
+  }
+})().catch(e => { console.error(e); process.exitCode = 1; });

@@ -257,9 +257,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const stInfo = await stPage.evaluate(() => ({
       title: document.title,
       topics: document.querySelectorAll('#temario-list .topic').length,
+      lessons: document.querySelectorAll('#temario-list [data-slug^="bases-"]').length,
       sucias: Object.keys(localStorage).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k))
     }));
-    ok('Study v0.7 abre en apps/study/ con 20 temas de TyO y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 20 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
+    ok('Study v1.9 abre en apps/study/ con 20 temas de TyO y 5 lecciones y sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 25 && stInfo.lessons === 5 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
     await stPage.click('#btn-modulo');
     await stPage.waitForSelector('#sheet.open #sheet-body [data-pick-mod]', { timeout: 4000 }).catch(async () => {
       await stPage.click('#btn-modulo');
@@ -315,8 +316,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await stPage.reload(); await stPage.waitForTimeout(800);
     await stPage.evaluate(() => navigator.serviceWorker.ready);
     await stPage.waitForTimeout(400);
-    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v1.8')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('Study: caché study-v1.8 contiene el buscador RAG, corpus aprobado y 120 temas', stCache.length === 148 && ['/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-rag-search-1.0.js', '/herramientas/rag/corpus-study-approved-v1.json', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
+    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v1.9')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('Study: caché study-v1.9 contiene el buscador RAG, corpus aprobado y 120 temas', stCache.length === 177 && ['/apps/study/galeria/tyo.json', '/apps/study/galeria/bases-consolidacion.mp4', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-rag-search-1.0.js', '/herramientas/rag/corpus-study-approved-v1.json', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
     await ctx.setOffline(true);
     let stOff = 'sin datos';
     try { await stPage.reload(); await stPage.waitForTimeout(700); stOff = await stPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { stOff = 'error: ' + x.message; }

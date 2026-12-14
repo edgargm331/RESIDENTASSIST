@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.8";
+const CACHE_NAME = "study-v1.9";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -15,6 +15,35 @@ const CORE_ASSETS = [
   "../../fonts/crimson-pro.woff2",
   "../../fonts/commissioner.woff2",
   "../../herramientas/rag/corpus-study-approved-v1.json",
+  "./galeria/anest.json",
+  "./galeria/bases-biomecanica.mp4",
+  "./galeria/bases-biomecanica.svg",
+  "./galeria/bases-biomecanica.vtt",
+  "./galeria/bases-consolidacion.mp4",
+  "./galeria/bases-consolidacion.svg",
+  "./galeria/bases-consolidacion.vtt",
+  "./galeria/bases-miembro-inferior.mp4",
+  "./galeria/bases-miembro-inferior.svg",
+  "./galeria/bases-miembro-inferior.vtt",
+  "./galeria/bases-miembro-superior.mp4",
+  "./galeria/bases-miembro-superior.svg",
+  "./galeria/bases-miembro-superior.vtt",
+  "./galeria/bases-tejidos.mp4",
+  "./galeria/bases-tejidos.svg",
+  "./galeria/bases-tejidos.vtt",
+  "./galeria/cx.json",
+  "./galeria/geri.json",
+  "./galeria/gyo.json",
+  "./galeria/mi.json",
+  "./galeria/oftalmo.json",
+  "./galeria/orl.json",
+  "./galeria/pedi.json",
+  "./galeria/psiq.json",
+  "./galeria/radio.json",
+  "./galeria/tyo-r1-b1.json",
+  "./galeria/tyo.json",
+  "./galeria/uci.json",
+  "./galeria/urg.json",
   "./contenido/modulos.json",
   "./contenido/tyo/temario.json",
   "./contenido/tyo/fractura-cadera.json",
@@ -172,6 +201,21 @@ self.addEventListener("message", (e) => {
   if (e.data === "SKIP_WAITING") self.skipWaiting();
 });
 
+// Los reproductores solicitan intervalos incluso al reproducir desde la caché local.
+async function videoParcial(hit, range) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+  if (!match || (!match[1] && !match[2])) return hit;
+  const blob = await hit.blob();
+  const size = blob.size;
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(size - 1, Number(match[2])) : size - 1;
+  if (start > end) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + size } });
+  return new Response(blob.slice(start, end + 1), { status: 206, headers: {
+    "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Content-Length": String(end - start + 1),
+    "Content-Range": "bytes " + start + "-" + end + "/" + size
+  } });
+}
+
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
@@ -179,10 +223,13 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const hit = await cache.match(e.request, { ignoreSearch: true });
+      if (hit && url.pathname.endsWith(".mp4") && e.request.headers.has("Range")) {
+        return videoParcial(hit, e.request.headers.get("Range"));
+      }
       if (hit) return hit;
       try {
         const res = await fetch(e.request);
-        if (res && res.ok && !res.redirected && url.pathname.indexOf("/apps/study/") !== -1) cache.put(e.request, res.clone());
+        if (res && res.status === 200 && !res.redirected && url.pathname.indexOf("/apps/study/") !== -1) cache.put(e.request, res.clone());
         return res;
       } catch (err) {
         if (e.request.mode === "navigate") {
