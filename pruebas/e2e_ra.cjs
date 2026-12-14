@@ -351,7 +351,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enDifCount = await enPage.evaluate(() => document.querySelectorAll('#f-dif [data-fd]').length);
     const enVolCount = await enPage.evaluate(() => document.querySelectorAll('#f-vol [data-fv]').length);
     const enHasQ = await enPage.evaluate(() => !!document.getElementById('f-q'));
-    ok('ENARM v1.17: autodiagnóstico 77/77 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '78/78' && enDifCount === 4 && enVolCount === 7 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
+    ok('ENARM v1.18: autodiagnóstico 78/78 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '79/79' && enDifCount === 4 && enVolCount === 7 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
     const enFoco = await enPage.evaluate(async () => {
       document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
       document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
@@ -370,8 +370,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.17')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM v1.17: caché enarm-v1.17 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds y 12 JSON (base + Vol. 1–5)', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json', '/apps/enarm/data/vol1-enarm.json', '/apps/enarm/data/vol2-enarm.json', '/apps/enarm/data/vol3-enarm.json', '/apps/enarm/data/vol4-enarm.json', '/apps/enarm/data/vol5-enarm.json', '/apps/enarm/data/srs-perlas-vol1-5.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.18')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('ENARM v1.18: caché enarm-v1.18 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds y 12 JSON (base + Vol. 1–5)', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json', '/apps/enarm/data/vol1-enarm.json', '/apps/enarm/data/vol2-enarm.json', '/apps/enarm/data/vol3-enarm.json', '/apps/enarm/data/vol4-enarm.json', '/apps/enarm/data/vol5-enarm.json', '/apps/enarm/data/srs-perlas-vol1-5.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }

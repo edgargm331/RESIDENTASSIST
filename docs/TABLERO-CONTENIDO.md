@@ -1,6 +1,6 @@
 # Tablero de revisión de contenido
 
-> Generado con `python herramientas/tablero_contenido.py` el 2026-12-09. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
+> Generado con `python herramientas/tablero_contenido.py` el 2026-12-14. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
 > Definición de terminado: `docs/PLAN-MAESTRO.md` b). Solo el médico aprueba.
 
 ## Resident Study (temas por especialidad)
@@ -40,20 +40,20 @@
 | enarm | `vol3-enarm.json` | aprobado | 91 | 280 | 0 |
 | enarm | `vol4-enarm.json` | aprobado | 90 | 288 | 0 |
 | enarm | `vol5-enarm.json` | aprobado | 90 | 288 | 0 |
-| usmle | `med.json` | aprobado | 18 | 20 | 0 |
-| usmle | `obgyn.json` | aprobado | 5 | 5 | 0 |
-| usmle | `peds.json` | aprobado | 7 | 8 | 0 |
-| usmle | `perlas-us.json` | aprobado | 0 | 0 | 56 |
-| usmle | `psych.json` | aprobado | 4 | 4 | 0 |
-| usmle | `step1.json` | aprobado | 36 | 40 | 0 |
-| usmle | `surg.json` | aprobado | 3 | 3 | 0 |
-| mir | `cx.json` | aprobado | 4 | 4 | 0 |
-| mir | `gyo.json` | aprobado | 4 | 4 | 0 |
-| mir | `med.json` | aprobado | 12 | 13 | 0 |
-| mir | `pedi.json` | aprobado | 4 | 4 | 0 |
-| mir | `perlas-es.json` | aprobado | 0 | 0 | 30 |
-| mir | `prev.json` | aprobado | 4 | 4 | 0 |
-| mir | `psiq.json` | aprobado | 2 | 2 | 0 |
+| usmle | `med.json` | borrador | 18 | 20 | 0 |
+| usmle | `obgyn.json` | borrador | 5 | 5 | 0 |
+| usmle | `peds.json` | borrador | 7 | 8 | 0 |
+| usmle | `perlas-us.json` | borrador | 0 | 0 | 56 |
+| usmle | `psych.json` | borrador | 4 | 4 | 0 |
+| usmle | `step1.json` | borrador | 36 | 40 | 0 |
+| usmle | `surg.json` | borrador | 3 | 3 | 0 |
+| mir | `cx.json` | borrador | 4 | 4 | 0 |
+| mir | `gyo.json` | borrador | 4 | 4 | 0 |
+| mir | `med.json` | borrador | 12 | 13 | 0 |
+| mir | `pedi.json` | borrador | 4 | 4 | 0 |
+| mir | `perlas-es.json` | borrador | 0 | 0 | 30 |
+| mir | `prev.json` | borrador | 4 | 4 | 0 |
+| mir | `psiq.json` | borrador | 2 | 2 | 0 |
 
 ## Meta de la Fase 1
 
