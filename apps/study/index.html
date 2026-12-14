@@ -332,6 +332,7 @@
     .atlas-block { border:1px solid var(--line-2); border-radius:18px; background:var(--card); margin-top:12px; }
     .atlas-block summary { cursor:pointer; padding:16px; font-weight:700; line-height:1.4; }
     .atlas-block summary::marker { color:var(--gold-text); }
+    .atlas-block > .chips { margin:0 16px 14px; }
     .atlas-block article { border-top:1px solid var(--line); padding:16px; }
     .atlas-block h4 { font-size:16px; line-height:1.4; margin:0 0 5px; }
     .atlas-block .topic { margin-top:10px; background:var(--tint-1); }
@@ -384,7 +385,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.10</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.11</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -516,13 +517,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.10</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.11</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.10 · Offline · 120 temas aprobados · Compendio ilustrado</div>
+    <div class="app-foot">Resident Study v1.11 · Offline · 120 temas aprobados · Compendio ilustrado</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -654,7 +655,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.10", cacheName: "study-v1.10", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.11", cacheName: "study-v1.11", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -855,7 +856,7 @@
     /* El compendio describe el alcance. Sus materiales educativos se mantienen fuera del banco aprobado. */
     const atlas = { vista: "resumenes", bloques: [], lecciones: [], error: false };
     const catalogo = {
-      tyo: ["tyo-r1-b1", "tyo-r1-b2"], mi: [], cx: [], gyo: [], pedi: [], urg: [], anest: [],
+      tyo: ["tyo-r1-b1", "tyo-r1-b2", "tyo-r1-b3"], mi: [], cx: [], gyo: [], pedi: [], urg: [], anest: [],
       psiq: [], geri: [], uci: [], oftalmo: [], orl: [], radio: []
     };
     async function cargarGaleria(id) {
@@ -915,13 +916,16 @@
     }
 
     /* ================= Estadísticas ================= */
+    function temasParaProgreso() {
+      return temasCargados().concat(atlas.lecciones.map((t) => t.slug));
+    }
     function stats() {
       const all = progreso(), s = srs(), dia = hoy();
       let dominados = 0, ok = 0, n = 0;
-      temasCargados().forEach((slug) => { const p = all[pk(slug)] || {}; if (p.estado === "dominado") dominados++; if (p.q) { ok += p.q.ok || 0; n += p.q.n || 0; } });
+      temasParaProgreso().forEach((slug) => { const p = all[pk(slug)] || {}; if (p.estado === "dominado") dominados++; if (p.q) { ok += p.q.ok || 0; n += p.q.n || 0; } });
       const pref = S.mod.id + ":";
       const keys = Object.keys(s).filter((k) => k.indexOf(pref) === 0);
-      return { dominados, total: temasCargados().length, precision: pct(ok, n), respondidas: n, consolidadas: keys.filter((k) => s[k].rep >= 2).length, pendientes: colaRepaso(dia).length };
+      return { dominados, total: temasParaProgreso().length, precision: pct(ok, n), respondidas: n, consolidadas: keys.filter((k) => s[k].rep >= 2).length, pendientes: colaRepaso(dia).length };
     }
     function debiles() {
       return temasCargados().map((slug) => ({ slug, q: prog(slug).q })).filter((x) => x.q && x.q.n >= 3 && pct(x.q.ok, x.q.n) < 70).sort((a, b) => pct(a.q.ok, a.q.n) - pct(b.q.ok, b.q.n));
@@ -930,7 +934,7 @@
       const s = srs(), all = progreso(), out = [], nuevas = [];
       let introHoy = 0;
       Object.keys(s).forEach((k) => { if (k.indexOf(S.mod.id + ":") === 0 && s[k].ini === dia) introHoy++; });
-      temasCargados().concat(atlas.lecciones.map((t) => t.slug)).forEach((slug) => {
+      temasParaProgreso().forEach((slug) => {
         const abierto = !!all[pk(slug)];
         S.temas[slug].tarjetas.forEach((c) => {
           const st = s[ck(slug, c.id)];
@@ -974,7 +978,7 @@
         '<div class="kpi-card"><span class="kpi-num">' + st.dominados + "/" + st.total + '</span><span class="kpi-lbl">Temas dominados</span><div class="bar" style="width:100%"><i style="width:' + pct(st.dominados, st.total) + '%"></i></div></div>' +
         '<div class="kpi-card"><span class="kpi-num">' + (st.respondidas ? st.precision + " %" : "—") + '</span><span class="kpi-lbl">Aciertos en ' + plural(st.respondidas, "pregunta", "preguntas") + "</span></div>" +
         '<div class="kpi-card"><span class="kpi-num">' + st.consolidadas + '</span><span class="kpi-lbl">Tarjetas consolidadas</span></div>' +
-        '<div class="kpi-card"><span class="kpi-num">' + temasCargados().filter((s) => prog(s).estado).length + '</span><span class="kpi-lbl">Temas estudiados</span></div></div>');
+        '<div class="kpi-card"><span class="kpi-num">' + temasParaProgreso().filter((s) => prog(s).estado).length + '</span><span class="kpi-lbl">Temas estudiados</span></div></div>');
       const deb = debiles();
       if (deb.length) body.push('<div class="mini-label">Temas por reforzar</div>' + deb.slice(0, 3).map((d) => topicRow(d.slug)).join(""));
       if (pf.modo === "especialista") {
@@ -993,6 +997,22 @@
     }
 
     /* ================= Temario ================= */
+    function practicarBloque(grupo) {
+      const items = grupo.flatMap((t) => t.preguntas.map((p) => ({ slug: t.slug, p })));
+      S.run = null;
+      go("practica");
+      startQuiz(barajar(items), $("practica-body"), "practica");
+    }
+    function accionesBloque(b) {
+      const grupo = atlas.lecciones.filter((t) => t.anio === b.anio && t.bloque === b.bloque);
+      if (grupo.length !== b.temas.length) return "";
+      const clave = b.anio + "-" + b.bloque;
+      const preguntas = grupo.reduce((n, t) => n + t.preguntas.length, 0);
+      const tarjetas = grupo.reduce((n, t) => n + t.tarjetas.length, 0);
+      return '<div class="chips no-print" role="group" aria-label="Acciones de ' + esc(b.titulo) + '">' +
+        '<button class="chip" type="button" data-practicar-bloque="' + esc(clave) + '">Practicar ' + preguntas + ' preguntas</button>' +
+        '<button class="chip" type="button" data-anki-bloque="' + esc(clave) + '">Anki · ' + tarjetas + ' tarjetas</button></div>';
+    }
     function filasIlustradas(temas) {
       const grupos = new Map();
       temas.forEach((t) => {
@@ -1004,7 +1024,7 @@
         const { anio, bloque } = grupo[0];
         const b = atlas.bloques.find((item) => item.anio === anio && item.bloque === bloque);
         return '<div class="unit-h"><h3>' + esc(b.titulo) + '</h3><span>' + esc(anio) + ' · B' + bloque + '</span></div>' +
-          grupo.map((t) => topicRow(t.slug)).join("");
+          (grupo.length === b.temas.length ? accionesBloque(b) : "") + grupo.map((t) => topicRow(t.slug)).join("");
       }).join("");
     }
     const normalizar = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -1025,7 +1045,7 @@
             (!leccion && !relacionados.length ? '<span class="topic-sub">Solo temario</span>' : "") + '</article>';
         }).join("");
         if (!items) return "";
-        return '<details class="atlas-block"' + (q || atlas.lecciones.some((t) => t.anio === b.anio && t.bloque === b.bloque) || b.bloque === 1 && (S.anioFiltro !== "todos" || b.anio === "R1") ? " open" : "") + '><summary>' + esc(b.anio) + ' · Bloque ' + b.bloque + ' · ' + esc(b.titulo) + '</summary>' + items + '</details>';
+        return '<details class="atlas-block"' + (q || atlas.lecciones.some((t) => t.anio === b.anio && t.bloque === b.bloque) || b.bloque === 1 && (S.anioFiltro !== "todos" || b.anio === "R1") ? " open" : "") + '><summary>' + esc(b.anio) + ' · Bloque ' + b.bloque + ' · ' + esc(b.titulo) + '</summary>' + (!q ? accionesBloque(b) : '') + items + '</details>';
       }).join("");
       $("atlas-status").textContent = plural(total, "tema del compendio", "temas del compendio") + " · Abre cada bloque para ver su contenido." + (atlas.error ? " Faltan materiales por cargar." : "");
       $("temario-list").innerHTML = html || '<div class="alert">Sin resultados. Prueba otro año o término.</div>';
@@ -1218,7 +1238,7 @@
       } catch (_) { hablarBloque(); }
     }
 
-    function exportarAnki(temas) {
+    function exportarAnki(temas, nombreLote = "compendio") {
       const campo = (s) => '"' + String(s).replace(/\s+/g, " ").trim().replace(/"/g, '""') + '"';
       const filas = temas.flatMap((t) => {
         const tag = ["ResidentStudy", S.mod.id, t.anio, t.slug, t.estado].join("::");
@@ -1227,7 +1247,7 @@
       const texto = ["#separator:tab", "#html:false", "#tags column:3", ...filas].join("\n") + "\n";
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([texto], { type: "text/plain;charset=utf-8" }));
-      a.download = "anki-" + S.mod.id + "-" + (temas.length === 1 ? temas[0].slug + "-" + temas[0].estado : "compendio") + ".txt";
+      a.download = "anki-" + S.mod.id + "-" + (temas.length === 1 ? temas[0].slug + "-" + temas[0].estado : nombreLote) + ".txt";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     }
@@ -1267,7 +1287,7 @@
       if (t.novedades && t.novedades.length) h += '<div class="alert"><b>Qué cambió</b><ul>' + t.novedades.map((n) => "<li><b>" + esc(n.anio) + ":</b> " + rich(n.texto) + "</li>").join("") + "</ul></div>";
       const enlaces = (Array.isArray(t.enlaces_assist) ? t.enlaces_assist : []).filter((el) => el && el.etiqueta && hrefSeguro(el.href));
       if (enlaces.length) h += '<div class="mini-label">En Resident Assist</div><div class="assist-links">' + enlaces.map((el) => '<a class="assist-link" href="' + esc(el.href) + '"><span>' + esc(el.etiqueta) + '</span><svg class="ic gold"><use href="#i-arrow"/></svg></a>').join("") + "</div>";
-      h += '<div class="mini-label">Fuentes de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + (/^https:\/\/(?:(?:www|pmc|pubmed)\.ncbi\.nlm\.nih\.gov|dof\.gob\.mx|www\.nice\.org\.uk|ota\.org|www\.msdmanuals\.com|www\.radiologyinfo\.org)\//.test(g.url || "") ? '<a class="link-gold" target="_blank" rel="noopener noreferrer" href="' + esc(g.url) + '">' + rich(g.nombre) + '</a>' : rich(g.nombre)) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
+      h += '<div class="mini-label">Fuentes de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + (/^https:\/\/(?:(?:www|pmc|pubmed)\.ncbi\.nlm\.nih\.gov|dof\.gob\.mx|www\.nice\.org\.uk|ota\.org|www\.msdmanuals\.com|www\.radiologyinfo\.org|(?:int|surgeryreference)\.aofoundation\.org|(?:orthoinfo|www)\.aaos\.org|www\.aafp\.org|www\.rch\.org\.au)\//.test(g.url || "") ? '<a class="link-gold" target="_blank" rel="noopener noreferrer" href="' + esc(g.url) + '">' + rich(g.nombre) + '</a>' : rich(g.nombre)) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
       h += '<div class="mini-label">¿Cómo vas con este tema?</div><div class="chips" id="estado-chips">' + [["visto", "Visto"], ["repasar", "Por repasar"], ["dominado", "Dominado"]].map(([k, l]) => '<button type="button" class="chip' + (p.estado === k ? " on" : "") + '" data-estado="' + k + '">' + l + "</button>").join("") + "</div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-primary" data-ir="tarjetas">Tarjetas</button><button type="button" class="btn btn-secondary" data-ir="preguntas">Preguntas</button></div>';
       box.innerHTML = h;
@@ -1468,7 +1488,7 @@
       if (!S.mod) return;
       if (S.run && S.run.ctx === "repaso") return drawCard();
       const cola = colaRepaso(hoy()), box = $("repaso-body");
-      const abiertos = temasCargados().filter((s) => progreso()[pk(s)]).length;
+      const abiertos = temasParaProgreso().filter((s) => progreso()[pk(s)]).length;
       if (!cola.length) { box.innerHTML = '<div class="alert ok"><b>Nada pendiente.</b> ' + (abiertos ? "Vuelve mañana: la app calcula cuándo repasar cada tarjeta." : "Abre un tema en Temario y sus tarjetas se sumarán a tu repaso (hasta " + STUDY_CFG.nuevasPorDia + " nuevas al día).") + "</div>"; updateDue(); return; }
       const nuevas = cola.filter((x) => !srs()[ck(x.slug, x.c.id)]).length;
       box.innerHTML = '<div class="card"><div class="kpi-num">' + cola.length + '</div><p class="cfg-help">' + plural(cola.length - nuevas, "tarjeta por repasar", "tarjetas por repasar") + " y " + plural(nuevas, "nueva", "nuevas") + ' de los temas que has abierto.</p><div class="btn-stack"><button type="button" class="btn btn-primary" id="btn-repaso-start">Empezar repaso</button></div></div><p class="ref-text">Toca la tarjeta para voltearla y desliza: a la derecha «La sabía», a la izquierda «No la sabía» (la repite hoy). «Muy fácil» la aleja más días. Algoritmo SM-2, calculado en tu teléfono.</p>';
@@ -1810,6 +1830,15 @@
         if (e.target.closest("#abrir-atlas")) {
           atlas.vista = "compendio"; S.anioFiltro = "todos"; $("temario-q").value = ""; go("temario"); return;
         }
+        const bloque = e.target.closest("[data-anki-bloque], [data-practicar-bloque]");
+        if (bloque) {
+          const clave = bloque.dataset.ankiBloque || bloque.dataset.practicarBloque;
+          const grupo = atlas.lecciones.filter((t) => t.anio + "-" + t.bloque === clave);
+          if (!grupo.length) return;
+          if (bloque.dataset.ankiBloque) exportarAnki(grupo, "bloque-" + clave);
+          else practicarBloque(grupo);
+          return;
+        }
         if (e.target.closest("#anki-export")) { exportarAnki([S.temas[S.tema]]); return; }
         if (e.target.closest("#anki-lote")) { exportarAnki(atlas.lecciones); return; }
         const tp = e.target.closest(".topic[data-slug]"); if (tp) { abrirTema(tp.dataset.slug); return; }
@@ -1824,7 +1853,16 @@
         const gq = e.target.closest("[data-q]"); if (gq && S.run && S.run.kind === "cards") { gradeCard(Number(gq.dataset.q)); return; }
         const fin = e.target.closest("[data-fin]"); if (fin) { const ctx = S.run && S.run.ctx; S.run = null; if (ctx === "tema") renderModo(); else go(ctx === "repaso" ? "repaso" : "inicio"); return; }
         const op = e.target.closest("[data-op]"); if (op && S.run && S.run.kind === "quiz") { answer(Number(op.dataset.op)); return; }
-        const qz = e.target.closest("[data-quiz]"); if (qz && S.run) { if (qz.dataset.quiz === "sig") { S.run.i++; S.run.sel = null; drawQuiz(); window.scrollTo(0, 0); } else if (qz.dataset.quiz === "errores") { const R0 = S.run, ex = (R0.err || []).map((k) => R0.items[k]).filter(Boolean); startQuiz(ex.map((x) => ({ slug: x.slug, p: x.p })), R0.box, R0.ctx); window.scrollTo(0, 0); } else { const ctx = S.run.ctx; S.run = null; if (ctx === "tema") renderModo(); else renderPractica(); } return; }
+        const qz = e.target.closest("[data-quiz]"); if (qz && S.run) { if (qz.dataset.quiz === "sig") { S.run.i++; S.run.sel = null; drawQuiz(); window.scrollTo(0, 0); } else if (qz.dataset.quiz === "errores") { const R0 = S.run, ex = (R0.err || []).map((k) => R0.items[k]).filter(Boolean); startQuiz(ex.map((x) => ({ slug: x.slug, p: x.p })), R0.box, R0.ctx); window.scrollTo(0, 0); } else {
+          const { ctx, items } = S.run;
+          S.run = null;
+          if (ctx === "tema") renderModo();
+          else if (items.every((it) => S.temas[it.slug].estado === "educativo")) {
+            const { anio, bloque } = S.temas[items[0].slug];
+            const grupo = atlas.lecciones.filter((t) => t.anio === anio && t.bloque === bloque);
+            practicarBloque(grupo);
+          } else renderPractica();
+        } return; }
         const cop = e.target.closest("[data-cop]"); if (cop && S.run && S.run.kind === "caso") { casoElegir(Number(cop.dataset.cop)); return; }
         const cs = e.target.closest("[data-caso]"); if (cs && S.run) { if (cs.dataset.caso === "seguir") casoSeguir(); else startCaso(S.run.slug, S.run.box); return; }
         const fu = e.target.closest("[data-fuente]"); if (fu) { PR.fuente = fu.dataset.fuente; renderPractica(); return; }
