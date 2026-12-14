@@ -384,7 +384,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.9</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.10</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -516,13 +516,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.9</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.10</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.9 · Offline · 120 temas aprobados · Compendio ilustrado</div>
+    <div class="app-foot">Resident Study v1.10 · Offline · 120 temas aprobados · Compendio ilustrado</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -654,7 +654,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.9", cacheName: "study-v1.9", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.10", cacheName: "study-v1.10", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -855,7 +855,7 @@
     /* El compendio describe el alcance. Sus materiales educativos se mantienen fuera del banco aprobado. */
     const atlas = { vista: "resumenes", bloques: [], lecciones: [], error: false };
     const catalogo = {
-      tyo: ["tyo-r1-b1"], mi: [], cx: [], gyo: [], pedi: [], urg: [], anest: [],
+      tyo: ["tyo-r1-b1", "tyo-r1-b2"], mi: [], cx: [], gyo: [], pedi: [], urg: [], anest: [],
       psiq: [], geri: [], uci: [], oftalmo: [], orl: [], radio: []
     };
     async function cargarGaleria(id) {
@@ -993,6 +993,20 @@
     }
 
     /* ================= Temario ================= */
+    function filasIlustradas(temas) {
+      const grupos = new Map();
+      temas.forEach((t) => {
+        const clave = t.anio + "-" + t.bloque;
+        if (!grupos.has(clave)) grupos.set(clave, []);
+        grupos.get(clave).push(t);
+      });
+      return [...grupos.values()].map((grupo) => {
+        const { anio, bloque } = grupo[0];
+        const b = atlas.bloques.find((item) => item.anio === anio && item.bloque === bloque);
+        return '<div class="unit-h"><h3>' + esc(b.titulo) + '</h3><span>' + esc(anio) + ' · B' + bloque + '</span></div>' +
+          grupo.map((t) => topicRow(t.slug)).join("");
+      }).join("");
+    }
     const normalizar = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     function renderCompendio(q) {
       let total = 0;
@@ -1011,7 +1025,7 @@
             (!leccion && !relacionados.length ? '<span class="topic-sub">Solo temario</span>' : "") + '</article>';
         }).join("");
         if (!items) return "";
-        return '<details class="atlas-block"' + (q || b.bloque === 1 && (S.anioFiltro !== "todos" || b.anio === "R1") ? " open" : "") + '><summary>' + esc(b.anio) + ' · Bloque ' + b.bloque + ' · ' + esc(b.titulo) + '</summary>' + items + '</details>';
+        return '<details class="atlas-block"' + (q || atlas.lecciones.some((t) => t.anio === b.anio && t.bloque === b.bloque) || b.bloque === 1 && (S.anioFiltro !== "todos" || b.anio === "R1") ? " open" : "") + '><summary>' + esc(b.anio) + ' · Bloque ' + b.bloque + ' · ' + esc(b.titulo) + '</summary>' + items + '</details>';
       }).join("");
       $("atlas-status").textContent = plural(total, "tema del compendio", "temas del compendio") + " · Abre cada bloque para ver su contenido." + (atlas.error ? " Faltan materiales por cargar." : "");
       $("temario-list").innerHTML = html || '<div class="alert">Sin resultados. Prueba otro año o término.</div>';
@@ -1036,9 +1050,9 @@
       const q = normalizar($("temario-q").value.trim());
       if (compendio) return renderCompendio(q);
       const ilustrados = atlas.lecciones.filter((t) => (S.anioFiltro === "todos" || t.anio === S.anioFiltro) &&
-        normalizar(t.titulo + " " + t.resumen.intro + " " + t.preguntaInicial).includes(q));
+        (!q || normalizar([t.titulo, t.resumen.intro, t.preguntaInicial, ...t.resumen.secciones.flatMap((sec) => [sec.titulo, ...sec.puntos])].join(" ")).includes(q)));
       $("atlas-status").textContent = atlas.error ? "No se pudo cargar todo el compendio." : "";
-      const nuevos = ilustrados.length ? '<div class="atlas-head"><h3>Resúmenes ilustrados</h3><span class="tag tag-gold">Compendio</span></div><p class="cfg-help">Cada tema incluye una videoclase, un caso y tarjetas para Anki.</p>' + ilustrados.map((t) => topicRow(t.slug)).join("") +
+      const nuevos = ilustrados.length ? '<div class="atlas-head"><h3>Resúmenes ilustrados</h3><span class="tag tag-gold">Compendio</span></div><p class="cfg-help">Cada tema incluye una videoclase, un caso y tarjetas para Anki.</p>' + filasIlustradas(ilustrados) +
         (ilustrados.length === atlas.lecciones.length ? '<button type="button" class="btn btn-secondary btn-sm" id="anki-lote">Descargar ' + ilustrados.reduce((n, t) => n + t.tarjetas.length, 0) + ' tarjetas para Anki</button>' : "") : "";
       const html = S.temario.unidades.map((u) => {
         const items = u.temas.filter((slug) => {
@@ -1253,7 +1267,7 @@
       if (t.novedades && t.novedades.length) h += '<div class="alert"><b>Qué cambió</b><ul>' + t.novedades.map((n) => "<li><b>" + esc(n.anio) + ":</b> " + rich(n.texto) + "</li>").join("") + "</ul></div>";
       const enlaces = (Array.isArray(t.enlaces_assist) ? t.enlaces_assist : []).filter((el) => el && el.etiqueta && hrefSeguro(el.href));
       if (enlaces.length) h += '<div class="mini-label">En Resident Assist</div><div class="assist-links">' + enlaces.map((el) => '<a class="assist-link" href="' + esc(el.href) + '"><span>' + esc(el.etiqueta) + '</span><svg class="ic gold"><use href="#i-arrow"/></svg></a>').join("") + "</div>";
-      h += '<div class="mini-label">Guías de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + (/^https:\/\/(?:www\.ncbi\.nlm|pmc\.ncbi\.nlm|pubmed\.ncbi\.nlm)\.nih\.gov\//.test(g.url || "") ? '<a class="link-gold" target="_blank" rel="noopener noreferrer" href="' + esc(g.url) + '">' + rich(g.nombre) + '</a>' : rich(g.nombre)) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
+      h += '<div class="mini-label">Fuentes de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + (/^https:\/\/(?:(?:www|pmc|pubmed)\.ncbi\.nlm\.nih\.gov|dof\.gob\.mx|www\.nice\.org\.uk|ota\.org|www\.msdmanuals\.com|www\.radiologyinfo\.org)\//.test(g.url || "") ? '<a class="link-gold" target="_blank" rel="noopener noreferrer" href="' + esc(g.url) + '">' + rich(g.nombre) + '</a>' : rich(g.nombre)) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
       h += '<div class="mini-label">¿Cómo vas con este tema?</div><div class="chips" id="estado-chips">' + [["visto", "Visto"], ["repasar", "Por repasar"], ["dominado", "Dominado"]].map(([k, l]) => '<button type="button" class="chip' + (p.estado === k ? " on" : "") + '" data-estado="' + k + '">' + l + "</button>").join("") + "</div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-primary" data-ir="tarjetas">Tarjetas</button><button type="button" class="btn btn-secondary" data-ir="preguntas">Preguntas</button></div>';
       box.innerHTML = h;
