@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Iniciar sesión o crear cuenta Resident ID — Acceso clínico E2EE y selección de plan para Resident Assist." />
+  <meta name="description" content="Iniciar sesión o crear tu cuenta médica en Resident Assist — Privacidad protegida sin guardar contraseñas en el navegador." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
   <link rel="icon" type="image/svg+xml" href="../icon.svg" />
@@ -224,7 +224,7 @@
     <div class="top-hd-in">
       <a class="brand" href="../inicio/">
         <img src="../icon.svg" alt="Resident Assist" />
-        <span class="brand-name">Resident Assist · Resident ID</span>
+        <span class="brand-name">Resident Assist · Tu cuenta médica</span>
       </a>
       <div class="hd-actions">
         <a class="hbtn" href="../inicio/">Inicio</a>
@@ -237,15 +237,15 @@
 
   <main>
     <section class="card" id="auth-context-card">
-      <span class="kicker">Acceso clínico · Zero-Knowledge E2EE</span>
+      <span class="kicker">Cuenta médica · Privacidad protegida</span>
       <h1>Tu espacio se adapta a tu plan</h1>
-      <p class="muted">Conecta tu cuenta Resident ID con código OTP o Passkey para habilitar sincronización cifrada, estudio multi-dispositivo o Consultorio Lite. Los tokens de sesión nunca se guardan en almacenamiento local.</p>
+      <p class="muted">Entra con un código enviado a tu correo o con Face ID / huella para respaldar tu avance entre teléfono y computadora o activar Consultorio Lite. Tu sesión queda protegida sin guardar contraseñas en el navegador.</p>
 
       <div class="preview-box" id="auth-plan-preview"></div>
 
       <div class="offline-box">
         <span class="muted" style="margin:0">¿Prefieres trabajar ahora mismo sin conexión ni cuenta? Todos los cálculos clínicos y escalas siguen disponibles.</span>
-        <a class="btn" id="btn-auth-offline" href="../">Entrar gratis en modo offline (sin cuenta)</a>
+        <a class="btn" id="btn-auth-offline" href="../">Entrar gratis sin cuenta (100 % sin internet)</a>
       </div>
     </section>
 
@@ -258,12 +258,12 @@
       <div id="panel-login">
         <label class="field">Correo profesional<input type="email" id="login-email" placeholder="medico@ejemplo.mx" autocomplete="email" /></label>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-login-otp">Enviar código OTP</button>
-          <button type="button" class="btn btn-sm" id="btn-login-passkey">Entrar con Passkey</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-login-otp">Enviar código a mi correo</button>
+          <button type="button" class="btn btn-sm" id="btn-login-passkey">Entrar con Face ID / huella</button>
         </div>
         <div class="grid-2">
-          <label class="field">Código OTP (6 dígitos)<input type="text" id="login-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
-          <label class="field">TOTP 2FA (si está activo)<input type="text" id="login-totp" maxlength="6" placeholder="Opcional" inputmode="numeric" /></label>
+          <label class="field">Código de 6 dígitos (enviado a tu correo)<input type="text" id="login-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
+          <label class="field">Código de seguridad adicional (opcional)<input type="text" id="login-totp" maxlength="6" placeholder="Opcional" inputmode="numeric" /></label>
         </div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="btn-login-verify">Iniciar sesión y abrir mi panel</button>
@@ -282,13 +282,13 @@
 
         <label class="chk-row">
           <input type="checkbox" id="reg-consent" />
-          <span>Acepto el Aviso de Privacidad LFPDPPP y los Términos de uso (los expedientes clínicos cifrados permanecen bajo tu llave E2EE).</span>
+          <span>Acepto el Aviso de Privacidad LFPDPPP y los Términos de uso (solo tú puedes abrir tus expedientes con tu clave personal).</span>
         </label>
 
         <div class="btn-row">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-reg-otp">Enviar código de registro</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-reg-otp">Enviar código a mi correo</button>
         </div>
-        <label class="field">Código de verificación OTP (6 dígitos)<input type="text" id="reg-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
+        <label class="field">Código de 6 dígitos recibido en tu correo<input type="text" id="reg-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="btn-reg-verify">Crear cuenta y entrar al panel</button>
         </div>
@@ -368,6 +368,18 @@
         if (!el) return;
         el.className = "alert" + (kind ? " " + kind : "");
         el.textContent = msg || "";
+      }
+
+      function friendlyAuthError(err, fallbackMsg) {
+        var raw = String((err && err.message) || "");
+        var isPaused = (err && Number(err.status) === 503) || /\b503\b|disabled|deshabilitad|no configurado|EMAIL_MODE|STRIPE_MODE|servicio no disponible/i.test(raw);
+        if (isPaused) {
+          return {
+            kind: "warn",
+            msg: "El envío de códigos por correo está en pausa temporal durante el piloto por invitación. Puedes usar hoy mismo las 21 especialidades gratis tocando «Entrar gratis sin cuenta» arriba."
+          };
+        }
+        return { kind: "danger", msg: raw || fallbackMsg || "No se pudo completar la operación." };
       }
 
       function safeLsSet(k, v) {
@@ -509,9 +521,10 @@
           getCurrentBaseUrl();
           var email = $("login-email").value.trim();
           client.loginStart(email).then(function () {
-            setStatus("Código OTP de entrada enviado a " + email + ".", "ok");
+            setStatus("Código de entrada enviado a " + email + ". Revisa tu bandeja.", "ok");
           }, function (e) {
-            setStatus(e.message || "No se pudo enviar el código.", "danger");
+            var f = friendlyAuthError(e, "No se pudo enviar el código.");
+            setStatus(f.msg, f.kind);
           });
         } catch (e) {
           setStatus(e.message, "danger");
@@ -527,7 +540,8 @@
           client.loginVerify(email, code, totp).then(function (res) {
             completeAuthAndRedirect(res, "");
           }, function (e) {
-            setStatus(e.message || "No se pudo verificar el código.", "danger");
+            var f = friendlyAuthError(e, "No se pudo verificar el código.");
+            setStatus(f.msg, f.kind);
           });
         } catch (e) {
           setStatus(e.message, "danger");
@@ -555,7 +569,7 @@
         try {
           getCurrentBaseUrl();
           if (!window.PublicKeyCredential) {
-            setStatus("Passkeys WebAuthn no soportadas en este navegador.", "danger");
+            setStatus("Face ID / huella no disponible en este navegador. Usa el código por correo.", "warn");
             return;
           }
           var email = $("login-email").value.trim();
@@ -582,7 +596,8 @@
           }).then(function (res) {
             completeAuthAndRedirect(res, "");
           }, function (e) {
-            setStatus(e.message || "Error al iniciar sesión con Passkey.", "danger");
+            var f = friendlyAuthError(e, "No se pudo iniciar sesión con Face ID / huella. Usa el código por correo.");
+            setStatus(f.msg, f.kind);
           });
         } catch (e) {
           setStatus(e.message, "danger");
@@ -595,9 +610,10 @@
           getCurrentBaseUrl();
           var email = $("reg-email").value.trim();
           client.registerStart(email).then(function () {
-            setStatus("Código OTP de registro enviado a " + email + ".", "ok");
+            setStatus("Código de registro enviado a " + email + ". Revisa tu bandeja.", "ok");
           }, function (e) {
-            setStatus(e.message || "No se pudo enviar el código de registro.", "danger");
+            var f = friendlyAuthError(e, "No se pudo enviar el código de registro.");
+            setStatus(f.msg, f.kind);
           });
         } catch (e) {
           setStatus(e.message, "danger");
@@ -616,7 +632,8 @@
           client.registerVerify(email, code).then(function (res) {
             completeAuthAndRedirect(res, selectedPlan);
           }, function (e) {
-            setStatus(e.message || "No se pudo completar el registro.", "danger");
+            var f = friendlyAuthError(e, "No se pudo completar el registro.");
+            setStatus(f.msg, f.kind);
           });
         } catch (e) {
           setStatus(e.message, "danger");

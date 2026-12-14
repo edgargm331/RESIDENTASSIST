@@ -93,7 +93,7 @@ async function sendStripeWebhook(event) {
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "/acceso/ offline entra a Hub v0.30 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
+      "/acceso/ offline entra a Hub v0.31 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
       cloudAccBoot === 0 && lsAccBoot.length === 0 && offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
         /ENARM Pro/.test(lockMsg) && recCount === 6,
@@ -117,7 +117,7 @@ async function sendStripeWebhook(event) {
     await page.fill("#reg-med-nombre", "Dr. Planes E2E");
     await page.check("#reg-consent");
     await page.click("#btn-reg-otp");
-    await page.waitForFunction(() => /Código OTP de registro enviado/.test((document.getElementById("auth-status") || {}).textContent || ""), null, { timeout: 8000 });
+    await page.waitForFunction(() => /Código (OTP )?de registro enviado/.test((document.getElementById("auth-status") || {}).textContent || ""), null, { timeout: 8000 });
     const otp1 = await getLatestOtp(email);
     await page.fill("#reg-otp", otp1);
     await Promise.all([
@@ -242,7 +242,7 @@ async function sendStripeWebhook(event) {
     await page.goto(BASE + "/acceso/?modo=login&api=" + encodeURIComponent(CLOUD), { waitUntil: "networkidle" });
     await page.fill("#login-email", email);
     await page.click("#btn-login-otp");
-    await page.waitForFunction(() => /Código OTP de entrada enviado/.test((document.getElementById("auth-status") || {}).textContent || ""), null, { timeout: 8000 });
+    await page.waitForFunction(() => /Código (OTP )?de entrada enviado/.test((document.getElementById("auth-status") || {}).textContent || ""), null, { timeout: 8000 });
     const otpLogin = await getLatestOtp(email);
     await page.fill("#login-otp", otpLogin);
     await Promise.all([
@@ -310,7 +310,7 @@ async function sendStripeWebhook(event) {
     const cieLazyTxt = await pHub.textContent("#cie10-results");
     await pHub.click("#btn-close-cie10");
     ok(
-      "Hub v0.30 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
+      "Hub v0.31 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
       !coldLazy.hasCieBoot && coldLazy.hasWedgeBar && coldLazy.cardsAll === 21 &&
         nEnarmWedge === 3 && nGuardiaWedge === 9 && nAllWedge === 21 && /E11\.9/.test(cieLazyTxt),
       JSON.stringify({ coldLazy, nEnarmWedge, nGuardiaWedge, nAllWedge })
@@ -469,7 +469,7 @@ async function sendStripeWebhook(event) {
     const clearTxt = await pIdb.textContent("#cl-idb-status");
     await ctxIdb.close();
     ok(
-      "Hub v0.30 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
+      "Hub v0.31 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
       coldCheck.ver === "1.0.0" &&
         !coldCheck.hasIdbOnBoot &&
         coldCheck.lsVaultLeak === 0 &&
@@ -509,7 +509,32 @@ async function sendStripeWebhook(event) {
         }
       }
     }
-    ok("/inicio/, /acceso/, /diagnostico/ y / v0.30 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
+    ok("/inicio/, /acceso/, /diagnostico/ y / v0.31 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
+
+    // 7. Bloque 1: /inicio/ y /acceso/ en español médico claro (0 jerga técnica) + aviso amable si 503
+    const ctxJerga = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+    const pJ1 = await ctxJerga.newPage();
+    pJ1.on("pageerror", (e) => errs.push("jergaInicio: " + e.message));
+    await pJ1.goto(BASE + "/inicio/", { waitUntil: "networkidle" });
+    const txtInicio = await pJ1.evaluate(() => document.body.innerText);
+    const pJ2 = await ctxJerga.newPage();
+    pJ2.on("pageerror", (e) => errs.push("jergaAcceso: " + e.message));
+    await pJ2.route("**/v1/auth/register/start", (r) => r.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ ok: false, error: "EMAIL_MODE disabled (503)" }) }));
+    await pJ2.goto(BASE + "/acceso/?modo=registro", { waitUntil: "networkidle" });
+    const txtAcceso = await pJ2.evaluate(() => document.body.innerText);
+    await pJ2.fill("#reg-email", "colega.piloto@ejemplo.mx");
+    await pJ2.click("#btn-reg-otp");
+    await pJ2.waitForFunction(() => /pausa temporal/.test((document.getElementById("auth-status") || {}).textContent || ""), null, { timeout: 5000 });
+    const status503 = await pJ2.textContent("#auth-status");
+    await ctxJerga.close();
+    const jargonRe = /\bOTP\b|\bTOTP\b|\bPasskey\b|zero-knowledge|\bE2EE\b|almacenamiento local|\bAES-GCM\b|\bRAG\b|\bPII\b/i;
+    ok(
+      "/inicio/ y /acceso/ usan lenguaje médico claro (0 jerga técnica) y muestran aviso amable sin exponer 503 cuando el correo está en pausa",
+      !jargonRe.test(txtInicio) && !jargonRe.test(txtAcceso) && /1,708/.test(txtInicio) &&
+        /pausa temporal/.test(status503) && !/503|EMAIL_MODE/i.test(status503),
+      `status503=${status503}`
+    );
+
     ok("Cero errores de JavaScript en E2E Inicio/Acceso/Planes", errs.length === 0, errs.join(" ; "));
   } finally {
     await b.close();

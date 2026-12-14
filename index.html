@@ -619,6 +619,21 @@
     ======================================================= */
     .ra-greet, .ra-plan-mini, .ra-quick-edit, .ra-tabbar, .ra-group-lbl, .ra-view-title, #sec-mas, #sec-estudio { display: none; }
     .ra-tab .cie-pill-dot, .hbtn#btn-cie10 .ic { display: none; }
+    .hub-welcome-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 12px; margin: 0 0 12px; border-radius: 14px;
+      border: 1px solid var(--gold-line); background: var(--gold-soft);
+    }
+    .hub-welcome-bar.hidden { display: none; }
+    .hub-welcome-txt { font-size: 13px; color: var(--text); font-weight: 600; min-width: 0; }
+    .hub-welcome-txt small { display: block; font-size: 11.5px; font-weight: 400; color: var(--text-2); }
+    .hub-welcome-act { display: flex; align-items: center; gap: 6px; flex: none; }
+    @media (max-width: 859.98px) {
+      body.ra-tabs .ra-greet { margin-bottom: 10px; }
+      body.ra-tabs .hub-welcome-bar { padding: 7px 10px; margin: 0 0 10px; }
+      body.ra-tabs .hub-welcome-txt small { display: none; }
+      body.ra-tabs .hub-welcome-bar .btn { min-height: 32px; padding: 0 10px; font-size: 12px; }
+    }
     @media (max-width: 859.98px) {
       body.ra-tabs { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
       body.ra-tabs main { display: flex; flex-direction: column; }
@@ -794,7 +809,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Guardias México</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.30</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.31</span></h1>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
@@ -824,6 +839,13 @@
       <div class="ra-greet" id="ra-greet">
         <h2 class="ra-greet-h" id="ra-greet-h">Hola</h2>
         <div class="ra-greet-sub"><span id="ra-greet-date"></span><span class="ra-dot-ok" aria-hidden="true"></span><span>Offline · datos solo en tu teléfono</span></div>
+      </div>
+      <div class="hub-welcome-bar hidden" id="hub-welcome-bar">
+        <div class="hub-welcome-txt">Perfil médico en 30 s<small>Guarda tu nombre, cédula y especialidad favorita solo en este dispositivo.</small></div>
+        <div class="hub-welcome-act">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-welcome-open">Configurar</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-welcome-skip">Saltar</button>
+        </div>
       </div>
       <div class="plan-session-bar" id="plan-session-bar">
         <div class="psb-info">
@@ -1023,7 +1045,7 @@
     <div class="foot-watermark" aria-hidden="true">Resident Assist</div>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.30</span></div>
+        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.31</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -1052,6 +1074,50 @@
       </div>
     </div>
   </footer>
+
+  <!-- MODAL BIENVENIDA EN 30 SEGUNDOS (Hub v0.31) -->
+  <div class="modal-backdrop" id="modal-welcome">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="modal-grab"></div>
+      <div class="modal-head">
+        <h3 id="welcome-title">Tu perfil para guardia (30 s)</h3>
+        <button type="button" class="hbtn hbtn-round" id="btn-close-welcome" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <p class="cfg-help">Se guarda solo en tu teléfono para llenar tus notas y recetas automáticamente.</p>
+      <div class="modal-section" style="border-top:0;margin-top:0;padding-top:4px">
+        <label class="field">Nombre completo<input type="text" id="w-med-nombre" placeholder="Dr(a). Nombre y Apellidos" autocomplete="name" /></label>
+        <div class="grid-2">
+          <label class="field">Cédula profesional (opcional)<input type="text" id="w-med-cedula" inputmode="numeric" placeholder="12345678" /></label>
+          <label class="field">Especialidad favorita
+            <select id="w-med-esp">
+              <option value="mg">Medicina General</option>
+              <option value="tyo">Traumatología y Ortopedia</option>
+              <option value="urg">Urgencias</option>
+              <option value="mi">Medicina Interna</option>
+              <option value="cx">Cirugía General</option>
+              <option value="gyo">Ginecología y Obstetricia</option>
+              <option value="pedi">Pediatría</option>
+              <option value="anest">Anestesiología</option>
+              <option value="uci">Medicina Crítica / UCI</option>
+              <option value="geri">Geriatría</option>
+              <option value="psiq">Psiquiatría</option>
+              <option value="orl">Otorrinolaringología</option>
+              <option value="oftalmo">Oftalmología</option>
+              <option value="derma">Dermatología</option>
+              <option value="radio">Radiología</option>
+              <option value="receta">Consultorio / Recetario</option>
+              <option value="enarm">Preparación ENARM</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Hospital o unidad médica (opcional)<input type="text" id="w-med-unidad" placeholder="Hospital o consultorio" /></label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-welcome-save">Guardar y entrar a guardia</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-welcome-modal-skip">Saltar e ir directo a guardia</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL AJUSTES GLOBALES COMPARTIDOS -->
   <div class="modal-backdrop" id="modal-settings">
@@ -3654,12 +3720,79 @@
         $("stat-med-ok").textContent = nom ? "Listo" : "Local";
       }
 
+      function refreshWelcomeBar() {
+        const bar = $("hub-welcome-bar");
+        if (!bar) return;
+        let nom = "", skip = "";
+        try {
+          nom = (localStorage.getItem(K("med_nombre")) || localStorage.getItem("tyo_medico") || "").trim();
+          skip = localStorage.getItem(K("hub_welcome_skip")) || "";
+        } catch {}
+        bar.classList.toggle("hidden", !!nom || skip === "1");
+      }
+      function openWelcomeModal() {
+        const m = $("modal-welcome");
+        if (!m) return;
+        if ($("w-med-nombre")) $("w-med-nombre").value = localStorage.getItem(K("med_nombre")) || localStorage.getItem("tyo_medico") || "";
+        if ($("w-med-cedula")) $("w-med-cedula").value = localStorage.getItem(K("med_cedula")) || localStorage.getItem("tyo_cedula") || "";
+        if ($("w-med-unidad")) $("w-med-unidad").value = localStorage.getItem(K("med_unidad")) || localStorage.getItem("tyo_unidad") || "";
+        const sel = $("w-med-esp");
+        if (sel) {
+          const favs = getFavs();
+          const hit = favs.find((id) => Array.from(sel.options).some((o) => o.value === id));
+          sel.value = hit || "mg";
+        }
+        m.classList.add("open");
+        setTimeout(() => { try { $("w-med-nombre").focus(); } catch {} }, 60);
+      }
+      function skipWelcome() {
+        safeSetItem(K("hub_welcome_skip"), "1");
+        if ($("modal-welcome")) $("modal-welcome").classList.remove("open");
+        refreshWelcomeBar();
+      }
+      if ($("btn-welcome-open")) $("btn-welcome-open").addEventListener("click", openWelcomeModal);
+      if ($("btn-close-welcome")) $("btn-close-welcome").addEventListener("click", () => $("modal-welcome").classList.remove("open"));
+      if ($("modal-welcome")) $("modal-welcome").addEventListener("click", (e) => { if (e.target === $("modal-welcome")) $("modal-welcome").classList.remove("open"); });
+      if ($("btn-welcome-skip")) $("btn-welcome-skip").addEventListener("click", skipWelcome);
+      if ($("btn-welcome-modal-skip")) $("btn-welcome-modal-skip").addEventListener("click", skipWelcome);
+      if ($("btn-welcome-save")) {
+        $("btn-welcome-save").addEventListener("click", () => {
+          const nom = ($("w-med-nombre") && $("w-med-nombre").value.trim()) || "";
+          if (!nom) {
+            showToast("Escribe tu nombre o toca «Saltar e ir directo a guardia».");
+            try { $("w-med-nombre").focus(); } catch {}
+            return;
+          }
+          const ced = ($("w-med-cedula") && $("w-med-cedula").value.trim()) || "";
+          const uni = ($("w-med-unidad") && $("w-med-unidad").value.trim()) || "";
+          const sel = $("w-med-esp");
+          const espId = (sel && sel.value) || "mg";
+          const espLbl = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].textContent.trim() : "";
+          safeSetItem(K("med_nombre"), nom); safeSetItem("tyo_medico", nom);
+          if (ced) { safeSetItem(K("med_cedula"), ced); safeSetItem("tyo_cedula", ced); }
+          if (espLbl) safeSetItem(K("med_especialidad"), espLbl);
+          if (uni) { safeSetItem(K("med_unidad"), uni); safeSetItem("tyo_unidad", uni); }
+          const nextFavs = [espId, ...getFavs().filter((x) => x !== espId)];
+          safeSetItem(K("fav_specs"), JSON.stringify(nextFavs));
+          safeSetItem(K("hub_welcome_skip"), "1");
+          updateProfileStat();
+          renderGrid();
+          renderQuickStrip();
+          refreshWelcomeBar();
+          if (typeof window.raHubGreet === "function") window.raHubGreet();
+          if ($("modal-welcome")) $("modal-welcome").classList.remove("open");
+          showToast("Listo. Tu perfil y especialidad quedaron configurados.");
+        });
+      }
+
       $("btn-save-med").addEventListener("click", () => {
         MED_SYNC.forEach(([id, raKey, tyoKey]) => {
           const val = $(id).value.trim();
           safeSetItem(K(raKey), val); safeSetItem(tyoKey, val);
         });
         updateProfileStat();
+        refreshWelcomeBar();
+        if (typeof window.raHubGreet === "function") window.raHubGreet();
         showToast("Perfil médico guardado y sincronizado con todas las apps.");
       });
 
@@ -3749,7 +3882,7 @@
       }
       let bkUndo = null;     // solo en memoria: se pierde al cerrar la página
       let bkPending = null;
-      function bkRefreshUi() { renderGrid(); renderResume(); updateProfileStat(); }
+      function bkRefreshUi() { renderGrid(); renderResume(); updateProfileStat(); refreshWelcomeBar(); if (typeof window.raHubGreet === "function") window.raHubGreet(); }
       function bkClose() { $("modal-restore").classList.remove("open"); bkPending = null; }
       function bkReview(payload) {
         const items = bkPlan(payload.data, payload.app, (k) => localStorage.getItem(k));
@@ -4044,6 +4177,7 @@
       renderResume();
       renderHubRitmo();
       updateProfileStat();
+      refreshWelcomeBar();
       if (window.RARitmo) window.RARitmo.startReminderLoop({ baseHref: "./apps/ritmo/" });
       (function () {
         let shouldRehydrate = false;
@@ -4127,7 +4261,7 @@
       document.addEventListener("click", function (e) {
         var t = e.target.closest ? e.target.closest("[data-ra-tab]") : null;
         if (t) { e.preventDefault(); setView(t.getAttribute("data-ra-tab")); return; }
-        if (e.target.closest && e.target.closest("#btn-save-med")) setTimeout(greet, 50);
+        if (e.target.closest && (e.target.closest("#btn-save-med") || e.target.closest("#btn-welcome-save"))) setTimeout(greet, 50);
       });
       if (mq.addEventListener) mq.addEventListener("change", applyMode); else if (mq.addListener) mq.addListener(applyMode);
       window.addEventListener("hashchange", fromHash);
@@ -4135,6 +4269,7 @@
       var pill = document.getElementById("hub-plan-pill");
       if (pill && window.MutationObserver) new MutationObserver(syncPlanMini).observe(pill, { childList: true, characterData: true, subtree: true });
 
+      window.raHubGreet = greet;
       applyMode();
       setView("inicio", false);
       greet();

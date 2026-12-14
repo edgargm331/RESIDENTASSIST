@@ -24,10 +24,10 @@
       badge: "100 % Local",
       tagline: "Todo el trabajo clinico y de estudio en tu dispositivo, sin conexion ni cuenta obligatoria.",
       features: [
-        "21 modulos 100 % offline",
+        "21 modulos 100 % sin conexion",
         "Expediente local cifrado",
-        "Respaldos manuales AES-GCM",
-        "RAG aprobado, calculadoras y HL7 FHIR R4 local"
+        "Respaldos cifrados descargables",
+        "Buscador clinico con fuentes, calculadoras y exportacion estandar"
       ],
       entitlements: { syncStudy: false, syncClinical: false, consultorioLite: false },
       recommendedApps: ["mg", "tyo", "urg", "receta", "study", "ritmo"]
@@ -59,11 +59,11 @@
       monthlyMxn: 299,
       annualMxn: 2690,
       badge: "Guardia Hospitalaria",
-      tagline: "Sincronizacion E2EE zero-knowledge para todas tus apps de guardia e Historia Clinica NOM-004.",
+      tagline: "Sincronizacion privada (solo tu puedes leer tus datos) para tus 15 apps de guardia e Historia Clinica NOM-004.",
       features: [
         "Todo ENARM Pro",
-        "Sincronizacion E2EE de las 15 apps clinicas e Historia Clinica NOM-004",
-        "Boveda zero-knowledge y anclaje de hashes NOM-151"
+        "Sincronizacion privada de las 15 apps clinicas e Historia Clinica NOM-004",
+        "Respaldo donde solo tu abres tus expedientes y huella digital de notas"
       ],
       entitlements: { syncStudy: true, syncClinical: true, consultorioLite: false },
       recommendedApps: ["tyo", "mi", "cx", "gyo", "urg", "pedi", "uci", "anest"]
@@ -76,11 +76,11 @@
       monthlyMxn: 499,
       annualMxn: 4490,
       badge: "Practica Privada",
-      tagline: "Agenda publica /citas/ sin datos clinicos, clinica multiusuario E2EE, ARCO LFPDPPP y vista previa CFDI 4.0 (timbrado PAC/WhatsApp en activacion).",
+      tagline: "Agenda publica /citas/ sin datos clinicos del paciente, consultorio compartido privado, derechos ARCO y vista previa CFDI 4.0 (timbrado y WhatsApp en activacion).",
       features: [
         "Todo Plan Residente",
-        "Agenda publica sin PII clinica + archivo .ics e importacion cifrada",
-        "Clinica multiusuario E2EE y vista previa CFDI 4.0 (PAC en activacion)"
+        "Agenda publica sin datos clinicos + calendario .ics e importacion cifrada",
+        "Consultorio compartido privado y vista previa CFDI 4.0 (timbrado en activacion)"
       ],
       entitlements: { syncStudy: true, syncClinical: true, consultorioLite: true },
       recommendedApps: ["receta", "mg", "ritmo", "tyo", "gyo", "pedi"]
@@ -101,8 +101,8 @@
       minPlan: "free",
       entitlementKey: "",
       actionKind: "open_fase4",
-      title: "RAG aprobado, calculadoras y HL7 FHIR R4",
-      desc: "Busqueda trazable en 120 temas aprobados, calculadoras deterministicas, FHIR R4 y sellos SHA-256."
+      title: "Buscador clinico, calculadoras y exportacion estandar",
+      desc: "Busqueda con citas en 120 temas, calculadoras exactas, exportacion estandar local y huella digital de notas."
     },
     {
       id: "sync_study",
@@ -117,8 +117,8 @@
       minPlan: "residente",
       entitlementKey: "syncClinical",
       actionKind: "open_vault",
-      title: "Sincronizacion Clinica E2EE + Sellos SHA-256",
-      desc: "Boveda AES-GCM zero-knowledge para las 15 apps clinicas, Historia Clinica NOM-004 y sellos locales SHA-256 (constancia PSC NOM-151 en preparacion)."
+      title: "Sincronizacion Clinica Privada + Huella Digital",
+      desc: "Respaldo cifrado que solo tu puedes abrir para las 15 apps clinicas, Historia Clinica NOM-004 y huella digital de notas (constancia oficial en preparacion)."
     },
     {
       id: "consultorio_lite",
@@ -126,15 +126,15 @@
       entitlementKey: "consultorioLite",
       actionKind: "open_citas",
       title: "Agenda publica /citas/ (.ics) + Importacion",
-      desc: "Enlace publico para pacientes sin PII clinica, descarga .ics e importacion directa en Recetario."
+      desc: "Enlace publico para pacientes sin datos clinicos, descarga de calendario .ics e importacion directa en Recetario."
     },
     {
       id: "clinica_cfdi_arco",
       minPlan: "consultorio",
       entitlementKey: "consultorioLite",
       actionKind: "open_fase3",
-      title: "Clinica Multiusuario E2EE + ARCO + Vista Previa CFDI",
-      desc: "Llaves compartidas ECDH P-256 (sin llaves para Recepcion), bitacora NOM-024, ARCO y vista previa CFDI 4.0 (timbrado PAC en activacion)."
+      title: "Consultorio Compartido + Derechos ARCO + Vista Previa CFDI",
+      desc: "Accesos compartidos donde Recepcion no ve expedientes clinicos, bitacora NOM-024, ARCO y vista previa CFDI 4.0 (timbrado en activacion)."
     }
   ];
 

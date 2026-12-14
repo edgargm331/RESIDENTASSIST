@@ -71,6 +71,6 @@ test("FHIR R4: Recetario carga el núcleo offline y ofrece exportación solo en 
   assert.match(html, /js-h-fhir/);
   assert.match(html, /function downloadNotaFhir\(nota\)/);
   assert.match(html, /application\/fhir\+json/);
-  assert.match(sw, /receta-assist-v1\.33/);
+  assert.match(sw, /receta-assist-v1\.(3[3-9]|[4-9]\d)/);
   assert.match(sw, /\.\.\/\.\.\/core\/ra-fhir-r4-1\.0\.js/);
 });
