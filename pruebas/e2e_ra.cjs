@@ -230,7 +230,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await irA(hub, 'apps');
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.24', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.23', /Oftalmo Assist/], ['radio', 'radio-assist-v1.19', /Radio Assist/], ['derma', 'derma-assist-v1.16', /Derma Assist/], ['uci', 'uci-assist-v1.17', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.25', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.24', /Oftalmo Assist/], ['radio', 'radio-assist-v1.20', /Radio Assist/], ['derma', 'derma-assist-v1.17', /Derma Assist/], ['uci', 'uci-assist-v1.18', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -485,15 +485,15 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.29', /Cx Assist/, '1.2'],
-    ['gyo', 'gyo-assist-v1.29', /GyO Assist/, '1.2'],
-    ['mi', 'mi-assist-v1.29', /MI Assist/, '1.2'],
-    ['pedi', 'pedi-assist-v1.33', /Pedi Assist/, '1.2'],
-    ['orl', 'orl-assist-v1.24', /ORL Assist/, '1.2'],
-    ['oftalmo', 'oftalmo-assist-v1.23', /Oftalmo Assist/, '1.2'],
-    ['radio', 'radio-assist-v1.19', /Radio Assist/, '1.2'],
-    ['derma', 'derma-assist-v1.16', /Derma Assist/, '1.2'],
-    ['uci', 'uci-assist-v1.17', /UCI Assist/, '1.2']
+    ['cx', 'cx-assist-v1.30', /Cx Assist/, '1.2'],
+    ['gyo', 'gyo-assist-v1.30', /GyO Assist/, '1.2'],
+    ['mi', 'mi-assist-v1.30', /MI Assist/, '1.2'],
+    ['pedi', 'pedi-assist-v1.34', /Pedi Assist/, '1.2'],
+    ['orl', 'orl-assist-v1.25', /ORL Assist/, '1.2'],
+    ['oftalmo', 'oftalmo-assist-v1.24', /Oftalmo Assist/, '1.2'],
+    ['radio', 'radio-assist-v1.20', /Radio Assist/, '1.2'],
+    ['derma', 'derma-assist-v1.17', /Derma Assist/, '1.2'],
+    ['uci', 'uci-assist-v1.18', /UCI Assist/, '1.2']
   ];
   const pagesA = {};
   for (const [id, cache, tit, sv] of extraA) {
@@ -1210,7 +1210,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     }
     const cacheT3 = await hub.evaluate(async () => {
       const checks = [];
-      for (const cn of ['mi-assist-v1.29', 'cx-assist-v1.29', 'derma-assist-v1.16', 'uci-assist-v1.17']) {
+      for (const cn of ['mi-assist-v1.30', 'cx-assist-v1.30', 'derma-assist-v1.17', 'uci-assist-v1.18']) {
         try {
           const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
           checks.push(['/core/ra-hc-1.0.js', '/core/ra-hc-ui-1.0.js', '/core/ra-hc-ui-1.0.css'].every((a) => ps.includes(a)));
@@ -1269,7 +1269,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
           return ['/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => ps.includes(a));
         } catch (_) { return false; }
       };
-      return (await check('mi-assist-v1.29')) && (await check('cx-assist-v1.29'));
+      return (await check('mi-assist-v1.30')) && (await check('cx-assist-v1.30'));
     });
     await tyo.evaluate(() => {
       const t = document.querySelector('[data-tab="tab-notas"]');
@@ -1290,13 +1290,13 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.12, MI v1.22 y Cx v1.22; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
 
     const slRestApps = [
-      ['gyo', 'gyo-assist-v1.29', pagesA.gyo],
-      ['pedi', 'pedi-assist-v1.33', pagesA.pedi],
-      ['orl', 'orl-assist-v1.24', pagesA.orl],
-      ['oftalmo', 'oftalmo-assist-v1.23', pagesA.oftalmo],
-      ['radio', 'radio-assist-v1.19', pagesA.radio],
-      ['derma', 'derma-assist-v1.16', pagesA.derma],
-      ['uci', 'uci-assist-v1.17', pagesA.uci],
+      ['gyo', 'gyo-assist-v1.30', pagesA.gyo],
+      ['pedi', 'pedi-assist-v1.34', pagesA.pedi],
+      ['orl', 'orl-assist-v1.25', pagesA.orl],
+      ['oftalmo', 'oftalmo-assist-v1.24', pagesA.oftalmo],
+      ['radio', 'radio-assist-v1.20', pagesA.radio],
+      ['derma', 'derma-assist-v1.17', pagesA.derma],
+      ['uci', 'uci-assist-v1.18', pagesA.uci],
       ['psiq', 'psiq-assist-v1.25', pages5.psiq],
       ['geri', 'geri-assist-v1.26', pages5.geri],
       ['anest', 'anest-assist-v1.27', pages5.anest],

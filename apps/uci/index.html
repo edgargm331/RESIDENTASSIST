@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       UCI Assist v1.17 · Tema "Base44" (Núcleo Resident Assist)
+       UCI Assist v1.18 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -597,6 +597,7 @@
     /* v1.14 · autodiagnóstico en ./selftest.js (se carga al pulsar «Ejecutar pruebas») */
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
+  <link rel="stylesheet" href="../../core/ra-pasos-1.0.css" />
 </head>
 <body class="dark">
   <!-- Sprite SVG -->
@@ -646,7 +647,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · UCI</span>
-        <h1>UCI Assist <span class="spec-pill">UCI · v1.17</span></h1>
+        <h1>UCI Assist <span class="spec-pill">UCI · v1.18</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1199,7 +1200,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>UCI Assist v1.17</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>UCI Assist v1.18</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1267,7 +1268,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.17</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.18</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1307,8 +1308,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (103 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (103)</button>
+        <h4>Autodiagnóstico determinístico (104 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (104)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1396,6 +1397,7 @@
   <link rel="stylesheet" href="../../core/ra-study-link-1.0.css">
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css">
   <script src="../../core/ra-sheet-1.0.js"></script>
+  <script src="../../core/ra-pasos-1.0.js"></script>
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.2.js"></script>
   <script src="../../core/ra-study-link-1.0.js"></script>
@@ -1408,7 +1410,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → UCI ASSIST)
       ======================================================= */
-      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.17", prefix: "ra_v1_" };
+      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.18", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1535,6 +1537,27 @@
         try { localStorage.setItem(K("theme"), dark ? "dark" : "light"); } catch {}
       }
 
+      /* v1.18 · Bloque 4: barra guiada del paciente activo (RAPasos 1.0). var: switchTab y updatePxIndicators corren antes de montarla. */
+      var raPasos = null;
+      function raPasosHc() { if (raHc && typeof raHc.open === "function") raHc.open(); else switchTab("tab-notas"); } /* RAHCUi.mount devuelve la instancia */
+      function raPasosMontar() {
+        if (!window.RAPasos || raPasos) return;
+        const host = document.querySelector("main .tab-panel");
+        if (!host) return;
+        const mapa = {"tab-calc": "hc", "tab-urg": "hc", "tab-inf": "inf", "tab-notas": "nota"};
+        raPasos = window.RAPasos.mount({
+          host,
+          pasos: [
+            { id: "ficha", etiqueta: "Ficha", ir: () => openFichaModal() },
+            { id: "hc", etiqueta: "Escalas / HC", ir: () => raPasosHc() },
+            { id: "inf", etiqueta: "Infusiones", ir: () => switchTab("tab-inf") },
+            { id: "nota", etiqueta: "Nota y cierre", ir: () => switchTab("tab-notas") }
+          ],
+          paciente: () => { const f = getActiveFicha(); return f ? initialsOf(f.nombre) + (f.edad ? " · " + f.edad + " a" : "") : ""; },
+          actual: () => { const a = document.querySelector(".tab-panel.active"); return (a && mapa[a.id]) || ""; },
+          cierre: { etiqueta: "Enviar nota al Expediente", ir: () => raSendNotaToExpediente() }
+        });
+      }
       function switchTab(tabId) {
         document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -1543,6 +1566,7 @@
         const btn = document.querySelector('.nav-btn[data-tab="' + tabId + '"]');
         if (btn) btn.classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
+        if (raPasos) raPasos.refresh(); /* v1.18 · barra guiada */
       }
 
       function switchCalcPanel(calcKey) {
@@ -2852,6 +2876,7 @@
         }
         $("urg-entrega-sub").textContent = fichas.length ? fichas.length + " paciente(s) activos en turno" : "Sin pacientes capturados";
         raHcRefresh();
+        if (raPasos) raPasos.refresh(); /* v1.18 · barra guiada */
       }
 
       function syncFichaToApp(f) {
@@ -3458,6 +3483,8 @@
           get "raBuildNotaInboxPayload"() { return raBuildNotaInboxPayload; },
           get "raLeerAtender"() { return raLeerAtender; },
           get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
+          get "raPasos"() { return raPasos; },
+          get "switchTab"() { return switchTab; },
           get "raHc"() { return raHc; },
           get "raIsOwn"() { return raIsOwn; },
           get "raIsShared"() { return raIsShared; },
@@ -3534,6 +3561,7 @@
       calcAll();
       const fInit = getActiveFicha();
       if (fInit) syncFichaToApp(fInit);
+      raPasosMontar(); /* v1.18 · barra guiada del paciente activo */
       raAtenderHash(); /* v1.17 · «Atender en UCI» desde el Expediente del Recetario */
       window.addEventListener("hashchange", raAtenderHash);
       tickSepsis();

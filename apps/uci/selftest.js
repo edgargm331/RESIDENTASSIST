@@ -594,6 +594,27 @@ window.RA_SELFTEST["uci"] = function (__raAmbito) {
             return nueva.rxPacienteId === "px_vr9" && nueva.nombre === "Ana Ruiz Prueba" && nueva.edad === 40 && nueva.sexo === "F" && nueva.peso === 60 && nueva.talla === 160 && nueva.alergias === "Penicilinas" && nueva.dx === "Hipertensión arterial" && !("alergiaBL" in nueva) &&
               !misma.nueva && misma.ficha.id === "px_1" && misma.ficha.edad === 41 && misma.ficha.alergias === "Penicilina (urticaria)" && misma.ficha.rxPacienteId === "px_vr9" &&
               !!nota && nota.paciente.pacienteId === "px_vr9" && !!document.getElementById("btn-nota-expediente");
+          }],
+          ["v1.18 Bloque 4: barra guiada del paciente activo (oculta sin paciente; Ficha → Escalas / HC → Infusiones → Nota y cierre)", () => {
+            if (!window.RAPasos || RAPasos.version !== "1.0.0" || !RAPasos.selfTest().every((x) => x.ok) || !raPasos || !raHc || typeof raHc.open !== "function") return false;
+            const svF = fichas, svA = activeFichaId, svOpen = raHc.open;
+            const panelActivo = document.querySelector(".tab-panel.active"), idActivo = panelActivo ? panelActivo.id : "tab-calc";
+            const on = () => (raPasos.el.querySelector(".rap-on") || {}).textContent || "";
+            let sinPx = false, inicio = false, medio = false, fin = false, abrioHc = 0;
+            try {
+              raHc.open = () => { abrioHc++; }; /* sin abrir la ventana: confirma que el paso 2 llega a la HC NOM-004 */
+              fichas = []; activeFichaId = null; raPasos.refresh(); sinPx = /hidden/.test(raPasos.el.className);
+              fichas = [{ id: "px_pasos", nombre: "Juan Prueba", edad: 34 }]; activeFichaId = "px_pasos";
+              switchTab("tab-calc");
+              inicio = !/hidden/.test(raPasos.el.className) && raPasos.el.querySelectorAll(".rap-paso").length === 4 && raPasos.el.querySelector(".rap-px").textContent === "JP · 34 a" &&
+                /Escalas \/ HC/.test(on()) && /Siguiente paso: Infusiones →/.test(raPasos.el.textContent);
+              raPasos.el.querySelector('.rap-paso[data-rap="1"]').click();
+              switchTab("tab-inf");
+              medio = /Infusiones/.test(on()) && /Siguiente paso: Nota y cierre →/.test(raPasos.el.textContent);
+              switchTab("tab-notas");
+              fin = /Nota y cierre/.test(on()) && /Enviar nota al Expediente/.test((raPasos.el.querySelector(".rap-cierre") || {}).textContent || "");
+            } finally { raHc.open = svOpen; fichas = svF; activeFichaId = svA; switchTab(idActivo); }
+            return sinPx && inicio && medio && fin && abrioHc === 1;
           }]
         ];
         return tests;
