@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.15";
+const CACHE_NAME = "study-v1.16";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -111,18 +111,44 @@ const CORE_ASSETS = [
   "./galeria/pedi.json",
   "./galeria/psiq.json",
   "./galeria/radio.json",
+  "./galeria/trauma-abierta-antibiotico.svg",
+  "./galeria/trauma-abierta-desbridar.svg",
+  "./galeria/trauma-abierta-primera.svg",
+  "./galeria/trauma-abierta-reloj.svg",
+  "./galeria/trauma-abierta-tetanos.svg",
+  "./galeria/trauma-comp-cirugia.svg",
+  "./galeria/trauma-comp-corte.svg",
+  "./galeria/trauma-comp-equipo.svg",
+  "./galeria/trauma-comp-presion.svg",
+  "./galeria/trauma-comp-vigila.svg",
   "./galeria/trauma-compartimental.mp4",
   "./galeria/trauma-compartimental.svg",
   "./galeria/trauma-compartimental.vtt",
   "./galeria/trauma-embolia-vascular.mp4",
   "./galeria/trauma-embolia-vascular.svg",
   "./galeria/trauma-embolia-vascular.vtt",
+  "./galeria/trauma-ev-arteria.svg",
+  "./galeria/trauma-ev-gurd.svg",
+  "./galeria/trauma-ev-indice.svg",
+  "./galeria/trauma-ev-patron.svg",
+  "./galeria/trauma-ev-soporte.svg",
   "./galeria/trauma-expuestas.mp4",
   "./galeria/trauma-expuestas.svg",
   "./galeria/trauma-expuestas.vtt",
+  "./galeria/trauma-lux-cadera.svg",
+  "./galeria/trauma-lux-codo.svg",
+  "./galeria/trauma-lux-equipo.svg",
+  "./galeria/trauma-lux-escapula.svg",
+  "./galeria/trauma-lux-rodilla.svg",
+  "./galeria/trauma-lux-tobillo.svg",
   "./galeria/trauma-luxaciones.mp4",
   "./galeria/trauma-luxaciones.svg",
   "./galeria/trauma-luxaciones.vtt",
+  "./galeria/trauma-poli-imagen.svg",
+  "./galeria/trauma-poli-pase.svg",
+  "./galeria/trauma-poli-pelvis.svg",
+  "./galeria/trauma-poli-primaria.svg",
+  "./galeria/trauma-poli-ronda.svg",
   "./galeria/trauma-politrauma.mp4",
   "./galeria/trauma-politrauma.svg",
   "./galeria/trauma-politrauma.vtt",
@@ -289,11 +315,11 @@ const HUELLAS_MULTIMEDIA = {
   "./galeria/evaluacion-imagen-musculoesqueletica.mp4": "32e072cdc4ab06a974279f2f4f0ee075975bdc1c80b6d3dec4d04765ec9a5199",
   "./galeria/evaluacion-radiologia-fracturas.mp4": "60b795614db7677fb7966508d7df6f3b98bca2fe3afebbf22977c5b4dac75003",
   "./galeria/evaluacion-valoracion-preoperatoria.mp4": "507f8c5c68afac62d598f96abd9cfe9a68a02f92dd33528e9aec83506ff57b5a",
-  "./galeria/trauma-compartimental.mp4": "9b8f13361fbddc98d6ad4a791d04439ba86e8c8fcad4bd424b037ac4ab1e3e93",
-  "./galeria/trauma-embolia-vascular.mp4": "1820d0340e1953d80ad492ed454f624ff8a7ad0291923a974be0ee8d81ceabb1",
-  "./galeria/trauma-expuestas.mp4": "5065a399feef9f41c1ea04411df94b4a98a6de3cae146dfc438c52045e9c5247",
-  "./galeria/trauma-luxaciones.mp4": "514e1c4f10502c0e6cc7c8476f98fad3c1d98d6806d55f0d7845b710be771e6a",
-  "./galeria/trauma-politrauma.mp4": "5092362114d5e6124c31a6e9f6a6a23cbd7d7ea0c46f4f424fee3db40b9b4a2a"
+  "./galeria/trauma-compartimental.mp4": "9cbb69e3d0d4b11215f8be248341b74baec0b19787e59d6527850a9116673ecd",
+  "./galeria/trauma-embolia-vascular.mp4": "28189da5a83d16a28eb653d9d5a5916b58dd6197a50c59dfa4030622cae841f9",
+  "./galeria/trauma-expuestas.mp4": "9cc94f4f7b01c0e6b1aca0b96712ffc215193974ad53202a726d56d292b7c7a7",
+  "./galeria/trauma-luxaciones.mp4": "cf45349f3f0ef402a057cc77137229fdc783b8d4fdc459656d1b17c90e91b60f",
+  "./galeria/trauma-politrauma.mp4": "d4b25b684a55d2b886abb39cc72966b281e0616bfe82dda1903fa9a952bd0aa0"
 };
 async function coincideArchivo(res, esperado) {
   if (!res || res.status !== 200 || res.redirected) return false;

@@ -6,7 +6,7 @@
     "anio": "R1",
     "bloque": 4,
     "numero": 1,
-    "minutos": 4,
+    "minutos": 6,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -29,6 +29,21 @@
         "nombre": "Evaluation and management of haemorrhagic shock in polytrauma",
         "anio": 2021,
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7919934/"
+      },
+      {
+        "nombre": "NICE NG37. Fracturas complejas y contención pélvica · consulta",
+        "anio": 2026,
+        "url": "https://www.nice.org.uk/guidance/NG37/chapter/recommendations"
+      },
+      {
+        "nombre": "Pelvic ring injuries. Emergency assessment and management · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4600881/"
+      },
+      {
+        "nombre": "Guía europea de hemorragia traumática, sexta edición · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977110/"
       }
     ],
     "resumen": {
@@ -39,6 +54,10 @@
           "puntos": [
             "La undécima edición de ATLS adelanta el control de la hemorragia externa exanguinante. Si existe, aplica presión directa. En una extremidad con sangrado que amenaza la vida y persiste pese a la presión, el equipo entrenado utiliza un torniquete.",
             "Evalúa vía aérea con protección cervical, ventilación, circulación y fuentes de sangrado, estado neurológico y exposición con prevención de hipotermia. Trata los problemas al encontrarlos y repite la evaluación si el paciente cambia."
+          ],
+          "rotulos": [
+            "Hemorragia externa",
+            "Reevaluación primaria"
           ]
         },
         {
@@ -46,6 +65,10 @@
           "puntos": [
             "Considera tórax, abdomen, retroperitoneo, pelvis y huesos largos. Un ultrasonido de trauma negativo no descarta hemorragia interna, en particular la retroperitoneal. Evita comprimir repetidamente la pelvis para demostrar inestabilidad.",
             "Si sospechas sangrado activo por fractura pélvica tras trauma cerrado de alta energía, coloca un cinturón pélvico a nivel de los trocánteres mayores. Si no se dispone de él, el equipo puede emplear una sábana según el protocolo institucional."
+          ],
+          "rotulos": [
+            "Fuentes ocultas",
+            "Contención pélvica"
           ]
         },
         {
@@ -53,7 +76,112 @@
           "puntos": [
             "La contención pélvica es temporal. Activa el protocolo de hemorragia mayor cuando corresponda y coordina la hemostasia con el equipo de trauma. La respuesta a la reanimación orienta la elección entre imagen e intervención inmediata.",
             "Una extremidad deformada exige exploración neurovascular, alineación e inmovilización según la lesión y nueva exploración. En un paciente fisiológicamente inestable, considera estabilización ortopédica temporal dentro del plan de control de daños."
+          ],
+          "rotulos": [
+            "Hemostasia y respuesta",
+            "Extremidad lesionada"
           ]
+        },
+        {
+          "titulo": "Primeros minutos de un caso simulado",
+          "puntos": [
+            "Una persona mantiene la evaluación primaria y comunica los problemas en voz alta. Otra vigila las constantes y la respuesta al tratamiento. Mientras tanto, el equipo de trauma controla los sangrados, activa los recursos y prepara la vía de atención definitiva según el protocolo. Cada indicación debe recibir una confirmación.",
+            "La vía aérea permeable hace dos minutos puede dejar de serlo. Si aparece deterioro, vuelve a evaluar desde la primera amenaza. Observa el trabajo respiratorio y la simetría del tórax antes de atribuir toda la inestabilidad al fémur lesionado. La lesión más visible no siempre explica el choque.",
+            "Explora lo necesario para detectar otras heridas o deformidades. Retira la ropa mojada y vuelve a cubrir al paciente. Limita la pérdida de calor mientras continúa la reanimación. La prevención de hipotermia forma parte de la atención de la hemorragia y no tiene que esperar a que finalice el examen."
+          ],
+          "rotulos": [
+            "Reparte las tareas",
+            "Busca lo que cambia la prioridad",
+            "Expón y protege"
+          ],
+          "figura": {
+            "archivo": "trauma-poli-primaria",
+            "descripcion": "Las tareas se distribuyen entre integrantes entrenados. Quien dirige integra los hallazgos y repite la evaluación ante cualquier deterioro."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué haces si la saturación cae mientras revisas el pie?",
+            "respuesta": "Comunica el cambio y regresa a la evaluación primaria. El equipo debe reevaluar de inmediato vía aérea, ventilación, circulación y monitorización antes de seguir con la exploración detallada."
+          }
+        },
+        {
+          "titulo": "Taller de contención pélvica",
+          "puntos": [
+            "Ante trauma cerrado de alta energía, sospecha de fractura pélvica y hemorragia activa, prepara un cinturón específico. Si se requiere una alternativa improvisada por falta de ajuste o disponibilidad, sigue el protocolo de trauma. Evita las maniobras repetidas de apertura o compresión para comprobar si la pelvis se mueve.",
+            "Localiza las prominencias laterales del fémur proximal. Desliza la banda con ayuda y minimiza el movimiento del paciente. Centra la parte más ancha a nivel de los trocánteres mayores, por debajo de las crestas ilíacas. Retira objetos que puedan quedar atrapados entre la piel y la banda.",
+            "En la simulación con sábana, utiliza una banda ancha y lisa sobre el mismo nivel trocantérico. Coordina la tensión simétrica y la sujeción según la técnica institucional. Para el dispositivo comercial sigue su mecanismo de cierre. Anota la hora, revisa la posición, la piel accesible y la perfusión distal.",
+            "El cinturón es temporal. Avisa al equipo de imagen de que está colocado. Acuerda con el especialista cómo mantener la estabilidad antes de retirarlo. La guía británica para fracturas complejas indica retirarlo tan pronto como proceda y dentro de veinticuatro horas. No esperes ese límite para volver a evaluar."
+          ],
+          "rotulos": [
+            "Confirma la sospecha",
+            "Marca la referencia en el modelo",
+            "Comprueba el resultado",
+            "Planifica la retirada"
+          ],
+          "figura": {
+            "archivo": "trauma-poli-pelvis",
+            "descripcion": "El centro de la banda pasa por los trocánteres mayores. Una banda en la cintura queda por encima del nivel previsto."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué error corrige el dibujo?",
+            "respuesta": "Una banda sobre la cintura puede aparentar una sujeción firme y quedar demasiado alta. Verifica los trocánteres, el cierre y la respuesta fisiológica por separado."
+          }
+        },
+        {
+          "titulo": "Interpreta la respuesta a la reanimación",
+          "puntos": [
+            "Si persiste la inestabilidad con sospecha de sangrado, limita los estudios a los que dirigen una intervención urgente. Activa la coordinación con cirugía, anestesia, banco de sangre y radiología intervencionista según el centro. Trasladar al paciente a una tomografía no debe retrasar la hemostasia necesaria.",
+            "La presión aumenta y después vuelve a caer. Comunica la tendencia y reevalúa fuentes de pérdida, ventilación y eficacia de las intervenciones. Un valor aislado favorable no convierte automáticamente a la persona en candidata a un traslado prolongado.",
+            "Si el estado se normaliza o la respuesta permite una evaluación segura, la tomografía indicada por el equipo puede precisar lesiones y orientar la intervención. Continúa la monitorización durante el traslado. Un ultrasonido negativo solo responde una parte de la pregunta sobre sangrado."
+          ],
+          "rotulos": [
+            "Sin respuesta sostenida",
+            "Respuesta transitoria",
+            "Respuesta mantenida"
+          ],
+          "figura": {
+            "archivo": "trauma-poli-imagen",
+            "descripcion": "La respuesta hemodinámica orienta cuánto tiempo puede dedicarse a la imagen sin retrasar el control de la hemorragia."
+          }
+        },
+        {
+          "titulo": "Reanimación y control de daños",
+          "puntos": [
+            "Confirma disponibilidad de hemoderivados y toma las muestras necesarias sin demorar la atención. Usa el protocolo local de hemorragia mayor, con transición a una estrategia dirigida por coagulación tan pronto como sea posible. Integra lactato, perfusión, temperatura y evolución junto a los signos vitales.",
+            "La guía británica para trauma mayor recomienda ácido tranexámico intravenoso cuanto antes si hay sangrado activo o sospechado. Después de tres horas desde la lesión, restringe su uso a situaciones con evidencia de hiperfibrinólisis según esa guía. Verifica la hora real, las indicaciones y el protocolo institucional.",
+            "Compara dos escenarios. Una persona con choque persistente puede necesitar una intervención abreviada que controle la hemorragia y aporte estabilización temporal. Si la fisiología lo permite, el equipo puede considerar tratamiento definitivo. Registra qué objetivos quedan pendientes y cuándo se reevaluarán."
+          ],
+          "rotulos": [
+            "Activa el protocolo de hemorragia",
+            "Reconoce la ventana terapéutica",
+            "Decide cuánto operar ahora"
+          ],
+          "figura": {
+            "archivo": "trauma-poli-ronda",
+            "descripcion": "Distingue acciones que deben ocurrir en paralelo de decisiones que dependen de una nueva evaluación fisiológica."
+          },
+          "ejercicio": {
+            "pregunta": "¿Qué dato te haría abandonar una exploración secundaria prolongada?",
+            "respuesta": "Un nuevo deterioro circulatorio, respiratorio o neurológico. El siguiente paso es volver a la evaluación primaria y tratar la amenaza detectada."
+          }
+        },
+        {
+          "titulo": "Entrega ortopédica con reevaluación",
+          "puntos": [
+            "Practica una entrega breve. Menciona el mecanismo, el tiempo desde la lesión, los cambios de perfusión, las intervenciones y la respuesta. Di dónde se sospecha sangrado, qué lado está lesionado y qué falta controlar. Incluye el momento de colocación de cada dispositivo.",
+            "Si la extremidad está cubierta, informa qué se documentó previamente sobre la piel, la herida y la función distal. Si la sedación impide valorar sensibilidad o fuerza, deja esa limitación explícita y programa una nueva exploración. Un dato ausente no se registra como normal.",
+            "Identifica quién revisará la extremidad, la contención pélvica y el tratamiento de las heridas. Si aparece frialdad, empeoramiento neurológico o dolor desproporcionado, solicita una nueva evaluación urgente. La calidad de la vigilancia forma parte del tratamiento inicial."
+          ],
+          "rotulos": [
+            "Informa con referencias temporales",
+            "Distingue lo comprobado de lo pendiente",
+            "Anticipa el cambio"
+          ],
+          "figura": {
+            "archivo": "trauma-poli-pase",
+            "descripcion": "Registra el estado distal antes de la intervención, después de inmovilizar y al cambiar de equipo o trasladar."
+          }
         }
       ],
       "perlas": [
@@ -379,8 +507,65 @@
     },
     "ilustracion": "En xABCDE se controla primero la hemorragia externa exanguinante. Si cambia el estado del paciente se repite la evaluación.",
     "video": {
-      "segundos": 139
-    }
+      "segundos": 698,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Ordena la evaluación primaria",
+          "inicio": 20.77
+        },
+        {
+          "titulo": "Busca la sangre oculta",
+          "inicio": 56.98
+        },
+        {
+          "titulo": "Coordina el tratamiento definitivo",
+          "inicio": 93.01
+        },
+        {
+          "titulo": "Primeros minutos de un caso simulado",
+          "inicio": 127.89
+        },
+        {
+          "titulo": "Taller de contención pélvica",
+          "inicio": 212.25
+        },
+        {
+          "titulo": "Interpreta la respuesta a la reanimación",
+          "inicio": 315.68
+        },
+        {
+          "titulo": "Reanimación y control de daños",
+          "inicio": 376.27
+        },
+        {
+          "titulo": "Entrega ortopédica con reevaluación",
+          "inicio": 459.13
+        },
+        {
+          "titulo": "Caso · La fractura que distrae",
+          "inicio": 520.7
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 612.7
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 686.82
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      2,
+      4,
+      5,
+      8
+    ]
   },
   {
     "esquema": 1,
@@ -389,7 +574,7 @@
     "anio": "R1",
     "bloque": 4,
     "numero": 2,
-    "minutos": 4,
+    "minutos": 6,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -412,6 +597,16 @@
         "nombre": "Update on the Management of Open Lower Limb Fractures",
         "anio": 2012,
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3522114/"
+      },
+      {
+        "nombre": "Surgical Infection Society. Guía de antibióticos para fracturas abiertas de 2022 · consulta",
+        "anio": 2026,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36350736/"
+      },
+      {
+        "nombre": "AO Surgery Reference. Manejo de fracturas abiertas · consulta",
+        "anio": 2026,
+        "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/further-reading/principles-of-management-of-open-fractures"
       }
     ],
     "resumen": {
@@ -422,6 +617,10 @@
           "puntos": [
             "Tras controlar las amenazas vitales, documenta la función neurovascular. Cubre la herida con gasa estéril humedecida con solución salina y una cubierta oclusiva. Alinea e inmoviliza según la lesión y vuelve a explorar.",
             "Inicia antibiótico intravenoso cuanto antes, idealmente durante la primera hora desde la lesión. En adultos, la guía ortopédica estadounidense contempla cefazolina o clindamicina y prefiere cobertura adicional contra gramnegativos en tipo tres y algunos tipo dos. Sigue el protocolo local, las alergias y la contaminación."
+          ],
+          "rotulos": [
+            "Cubre y explora",
+            "Antibiótico temprano"
           ]
         },
         {
@@ -429,6 +628,10 @@
           "puntos": [
             "En Gustilo y Anderson, el tipo uno suele ser una herida limpia menor de un centímetro. El dos es mayor sin daño extenso. Alta energía, gran contaminación o destrucción tisular pueden indicar tipo tres incluso con una abertura pequeña.",
             "Tras el desbridamiento, el tipo tres A conserva cobertura adecuada. En el tres B hay pérdida importante de cobertura y hueso expuesto que necesita reconstrucción. El tres C implica lesión arterial que requiere reparación."
+          ],
+          "rotulos": [
+            "Clasificación inicial",
+            "Cobertura y lesión arterial"
           ]
         },
         {
@@ -436,7 +639,112 @@
           "puntos": [
             "Coordina lavado y desbridamiento formales en quirófano. La isquemia o la contaminación intensa exigen actuación inmediata. La guía británica establece hasta doce horas para otras lesiones de alta energía y hasta veinticuatro para las restantes de baja energía.",
             "Para heridas mayores, los CDC indican refuerzo con serie primaria completa si han pasado cinco años o más. Con historial desconocido o serie incompleta indican vacuna e inmunoglobulina. El VIH o la inmunodeficiencia grave también indican inmunoglobulina. Confirma el protocolo de tu institución."
+          ],
+          "rotulos": [
+            "Prioridad quirúrgica",
+            "Profilaxis antitetánica"
           ]
+        },
+        {
+          "titulo": "Primer contacto con una herida sobre la fractura",
+          "puntos": [
+            "Anota hora, mecanismo, exposición al agua, suelo agrícola u otras fuentes de contaminación. Verifica antibióticos ya administrados, horario, alergias y estado de vacunación. Pide apoyo temprano a traumatología y, si hay defectos extensos de tejidos, al equipo reconstructivo.",
+            "En la primera exposición clínica identifica las heridas y la pérdida de piel. Documenta conforme al circuito seguro de la institución. Evita explorar a ciegas la comunicación con el hueso y evita descubrir la herida repetidamente. Las fotografías clínicas solo se gestionan dentro del sistema autorizado del centro.",
+            "Valora perfusión y función distal antes y después de alinear e inmovilizar. Una lesión arterial con isquemia, una amenaza compartimental o contaminación agrícola, acuática o por aguas residuales modifica la prioridad. Activa el circuito de intervención inmediata y coordina traslado si el centro carece del equipo necesario."
+          ],
+          "rotulos": [
+            "Recoge la información que cambia el plan",
+            "Protege sin añadir lesión",
+            "Decide si puede esperar"
+          ],
+          "figura": {
+            "archivo": "trauma-abierta-primera",
+            "descripcion": "La profilaxis, la estabilización y la coordinación quirúrgica se preparan en paralelo. No esperes a tener un grado definitivo."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "Una herida puntiforme no deja ver hueso. ¿Puedes llamarla cerrada?",
+            "respuesta": "La herida puede comunicar con el foco incluso si no ves hueso. Mantén la sospecha y la atención de una posible fractura expuesta hasta aclarar la situación."
+          }
+        },
+        {
+          "titulo": "Antibióticos y diferencias entre guías",
+          "puntos": [
+            "La profilaxis temprana busca disminuir el riesgo de infección tras la exposición. Si ya hay infección clínica, se requiere una estrategia diagnóstica y terapéutica diferente. El antibiótico inicial no reemplaza el desbridamiento y no debe esperar a que el cirujano confirme el grado.",
+            "Para trauma grave de extremidades, la guía ortopédica estadounidense de dos mil veintidós contempla ampliar la cobertura frente a gramnegativos en tipo tres y posiblemente en tipo dos. La Sociedad de Infección Quirúrgica, también en dos mil veintidós, aconseja evitar la ampliación rutinaria más allá de grampositivos en tipo tres para prevenir complicaciones infecciosas.",
+            "Esta segunda guía recomienda en tipo tres una duración preventiva de hasta veinticuatro horas tras la lesión si no hay signos de infección activa. No extrapoles ese límite a una infección establecida. Comprueba la guía vigente del hospital, la contaminación específica, el tipo de alergia y la función renal. Registra fármaco, dosis real, hora y plan de revisión."
+          ],
+          "rotulos": [
+            "Aclara el objetivo",
+            "Compara las recomendaciones",
+            "Aplica un protocolo coherente"
+          ],
+          "figura": {
+            "archivo": "trauma-abierta-antibiotico",
+            "descripcion": "Las guías coinciden en la importancia de la atención temprana. La cobertura adicional en lesiones graves debe interpretarse según el protocolo adoptado en el centro."
+          },
+          "ejercicio": {
+            "pregunta": "¿Se resuelve la discrepancia combinando ambos esquemas?",
+            "respuesta": "No se suman automáticamente. Fundamenta la decisión en el protocolo local y en el contexto individual. Si hay contaminación especial o dudas, pide apoyo al responsable y a infectología sin demorar la profilaxis indicada."
+          }
+        },
+        {
+          "titulo": "Desbridamiento en quirófano",
+          "puntos": [
+            "Simula el inventario con el equipo. Para la fase de herida se requieren campo estéril, instrumental de disección y escisión, aspiración y solución salina. Prevé un nuevo juego de instrumental y campos para una fase limpia posterior si se realiza en el mismo acto.",
+            "Ortopedia y cirugía reconstructiva acuerdan el acceso, las estructuras que deben conservarse, las opciones de cobertura y la estabilización. Las extensiones de la herida se planifican considerando las futuras vías quirúrgicas. Un lavado superficial en urgencias no sustituye la intervención formal.",
+            "En cirugía supervisada se exploran sistemáticamente piel, tejido subcutáneo, fascia, músculo y hueso. Se retiran contaminantes y tejidos inviables preservando estructuras viables y su aporte vascular. El aspecto inicial puede subestimar la lesión profunda. Si persisten dudas, el equipo valora una nueva exploración.",
+            "La guía ortopédica estadounidense recomienda solución salina sin aditivos para la irrigación de estas heridas. Revisa qué tejidos y hueso quedan expuestos tras el desbridamiento. En ese momento se puede describir mejor el grado y el defecto que necesita cobertura."
+          ],
+          "rotulos": [
+            "Prepara dos fases",
+            "Planifica la exposición",
+            "Valora cada plano",
+            "Irriga y reevalúa"
+          ],
+          "figura": {
+            "archivo": "trauma-abierta-desbridar",
+            "descripcion": "La valoración de la viabilidad, la irrigación y el plan de cobertura forman una secuencia coordinada. El orden concreto se adapta a la lesión."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Coordina estabilización y cobertura",
+          "puntos": [
+            "Una tibia con isquemia distal no se coloca en la cola de doce horas. Requiere respuesta inmediata. En alta energía sin esos agravantes, las doce horas representan el límite propuesto para otras lesiones aisladas. La ventana de veinticuatro horas corresponde a las demás de baja energía.",
+            "Si se utiliza una fijación temporal, reserva las áreas necesarias para los abordajes y la reconstrucción. La norma británica plantea realizar estabilización interna definitiva cuando pueda seguirse de cobertura definitiva inmediata. Si el cierre o cobertura no se realiza en el primer desbridamiento, marca el objetivo de completarlo dentro de las primeras setenta y dos horas.",
+            "Una fractura de alta energía con cobertura viable tras el desbridamiento puede corresponder al subtipo tres A. Si el defecto deja hueso expuesto y necesita reconstrucción de los tejidos blandos, considera tres B. Una lesión arterial que requiere reparación define tres C aunque el defecto cutáneo sea pequeño."
+          ],
+          "rotulos": [
+            "Ordena los tiempos",
+            "Define el siguiente acto",
+            "Explica dos situaciones"
+          ],
+          "figura": {
+            "archivo": "trauma-abierta-reloj",
+            "descripcion": "Ventanas de la guía británica para fracturas expuestas de huesos largos y regiones incluidas. Se cuentan desde la lesión, con actuación antes si la situación lo exige."
+          }
+        },
+        {
+          "titulo": "Práctica de profilaxis antitetánica",
+          "puntos": [
+            "Una persona inmunocompetente completó la serie primaria y recibió la última dosis hace dos años. Para esta herida mayor los CDC no indican otra dosis ni inmunoglobulina. Si la misma persona hubiera cumplido cinco años desde su última dosis, correspondería un refuerzo de vacuna.",
+            "Si se desconoce la vacunación o la serie es incompleta, en una herida mayor los CDC indican vacuna e inmunoglobulina. La vacuna inicia o continúa la protección activa. La inmunoglobulina aporta anticuerpos temporales. Organiza la continuación del esquema cuando proceda.",
+            "Ante inmunodeficiencia grave o infección por VIH y una herida mayor, la inmunoglobulina está indicada según los CDC aunque la serie esté completa. La fecha del último refuerzo y la serie siguen determinando si necesita vacuna. Verifica la pauta y los productos con el equipo local."
+          ],
+          "rotulos": [
+            "Caso uno",
+            "Caso dos",
+            "Caso tres"
+          ],
+          "figura": {
+            "archivo": "trauma-abierta-tetanos",
+            "descripcion": "En una herida mayor se decide por separado la necesidad de vacuna y de inmunoglobulina. La infección por VIH o la inmunodeficiencia grave modifican la rama de protección pasiva."
+          },
+          "ejercicio": {
+            "pregunta": "¿El antibiótico administrado por la fractura sustituye esta valoración?",
+            "respuesta": "No. Prevenir la infección de la fractura y valorar la protección antitetánica son tareas distintas. Documenta ambas y comunica las dosis pendientes."
+          }
         }
       ],
       "perlas": [
@@ -768,8 +1076,65 @@
       "fuente": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/"
     },
     "video": {
-      "segundos": 154
-    }
+      "segundos": 728,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Actúa antes de conocer el grado",
+          "inicio": 20.43
+        },
+        {
+          "titulo": "Clasifica por el daño real",
+          "inicio": 60.68
+        },
+        {
+          "titulo": "Evita dos retrasos",
+          "inicio": 95.25
+        },
+        {
+          "titulo": "Primer contacto con una herida sobre la fractura",
+          "inicio": 136.18
+        },
+        {
+          "titulo": "Antibióticos y diferencias entre guías",
+          "inicio": 221.69
+        },
+        {
+          "titulo": "Desbridamiento en quirófano",
+          "inicio": 314.55
+        },
+        {
+          "titulo": "Coordina estabilización y cobertura",
+          "inicio": 396.22
+        },
+        {
+          "titulo": "Práctica de profilaxis antitetánica",
+          "inicio": 463.91
+        },
+        {
+          "titulo": "Caso · La pequeña abertura",
+          "inicio": 544.3
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 625.65
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 711.82
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      1,
+      3,
+      6,
+      8
+    ]
   },
   {
     "esquema": 1,
@@ -778,7 +1143,7 @@
     "anio": "R1",
     "bloque": 4,
     "numero": 3,
-    "minutos": 4,
+    "minutos": 6,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -796,6 +1161,16 @@
         "nombre": "Evaluation and Management of Acute Compartment Syndrome in the Emergency Department",
         "anio": 2019,
         "url": "https://pubmed.ncbi.nlm.nih.gov/30685220/"
+      },
+      {
+        "nombre": "AO Surgery Reference. Anatomía y fasciotomía de la pierna · consulta",
+        "anio": 2026,
+        "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/further-reading/compartment-syndrome-leg"
+      },
+      {
+        "nombre": "Manual MSD profesional. Medición de presión compartimental en la pierna · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-other-orthopedic-procedures/how-to-measure-compartment-pressure-in-the-lower-leg"
       }
     ],
     "resumen": {
@@ -806,6 +1181,10 @@
           "puntos": [
             "Dentro de una envoltura fascial poco distensible, un hematoma o el edema aumentan el contenido. Un vendaje circular apretado puede reducir el espacio disponible. La presión creciente compromete la microcirculación.",
             "El dolor desproporcionado y el dolor al estiramiento pasivo son señales de alarma. Registra también la respuesta a la analgesia, la tensión del compartimento, la sensibilidad y el movimiento. No esperes parálisis o pérdida del pulso."
+          ],
+          "rotulos": [
+            "Presión y volumen",
+            "Los primeros indicios"
           ]
         },
         {
@@ -813,6 +1192,10 @@
           "puntos": [
             "Si la exploración es dudosa o poco fiable, solicita valoración ortopédica urgente y considera medir los compartimentos sospechosos con presión arterial simultánea. Resta la presión del compartimento a la diastólica.",
             "Con diastólica de sesenta y presión del compartimento de treinta y cinco, la diferencia es veinticinco milímetros de mercurio. Menos de treinta indica mayor riesgo según la guía británica. Integra tendencia y clínica con el especialista."
+          ],
+          "rotulos": [
+            "Cuándo medir",
+            "Un ejemplo con números"
           ]
         },
         {
@@ -820,7 +1203,115 @@
           "puntos": [
             "Ante sospecha, avisa de inmediato al equipo quirúrgico. Libera toda compresión circular hasta exponer la piel. Corrige la hipotensión y mantén la extremidad aproximadamente a nivel del corazón. Continúa la reevaluación documentada.",
             "Un diagnóstico clínico claro requiere descompresión quirúrgica inmediata de todos los compartimentos afectados. No esperes otra medición. En la pierna, la fasciotomía suele liberar los cuatro compartimentos."
+          ],
+          "rotulos": [
+            "Quita la compresión",
+            "Cuándo operar"
           ]
+        },
+        {
+          "titulo": "Reconoce los cuatro compartimentos de la pierna",
+          "puntos": [
+            "Ubica el borde anterior de la tibia con la pierna de frente. A su lado está el grupo que eleva el pie y extiende los dedos. Más hacia el peroné, los músculos del compartimento lateral participan en la eversión. Una exploración parcial puede pasar por alto el segundo grupo.",
+            "Los gemelos y el sóleo forman el relieve de la pantorrilla. Profundos a ellos se alojan el tibial posterior, los flexores largos y el paquete neurovascular tibial. Una superficie blanda no demuestra que el plano profundo tenga una presión segura.",
+            "Al llevar el tobillo suavemente a flexión plantar alargas los dorsiflexores. Si aparece dolor llamativo en la cara anterior, comunica el cambio y evita repetir una prueba dolorosa. El dolor con estiramiento orienta, pero su ausencia aislada no descarta el cuadro."
+          ],
+          "rotulos": [
+            "Anterior y lateral",
+            "Dos planos posteriores",
+            "Conecta el mapa con la exploración"
+          ],
+          "figura": {
+            "archivo": "trauma-comp-corte",
+            "descripcion": "Corte transversal esquemático. Localiza primero la tibia y el peroné. La membrana entre ambos ayuda a distinguir el grupo anterior del posterior profundo."
+          },
+          "ejercicio": {
+            "pregunta": "El paciente mueve los dedos y conserva pulso pedio. ¿Puedes cerrar la vigilancia?",
+            "respuesta": "No. La perfusión capilar del músculo puede estar comprometida aunque una arteria grande conserve flujo. Compara el dolor, la respuesta al analgésico y la exploración con el registro previo."
+          }
+        },
+        {
+          "titulo": "Organiza la vigilancia y la llamada urgente",
+          "puntos": [
+            "Deja hora de lesión, mecanismo, estado de conciencia y exploración de cada extremidad en riesgo. Incluye dolor, sensibilidad, movimiento, temperatura y pulsos. Especifica el analgésico administrado, la dosis, la hora y el alivio obtenido. Un registro inicial detallado hace visibles los cambios.",
+            "En el primer control la persona descansa con el tratamiento. En el siguiente, pide analgesia antes de tiempo, refiere hormigueo y apenas tolera movilización pasiva. Reúne esos datos en una llamada urgente aunque la escala numérica del dolor apenas haya variado.",
+            "Avisa a traumatología y retira la compresión externa, incluidas las capas profundas del vendaje. Reevalúa de inmediato. La guía británica pide otra valoración dentro de treinta minutos tras liberar la compresión. Ese límite no autoriza a diferir el quirófano ante un diagnóstico evidente.",
+            "Durante la vigilancia de personas en riesgo, la misma guía propone controles cada hora. Registra incluso los hallazgos ausentes, interpreta la tendencia y especifica quién hará el siguiente control. Todo cambio clínico adelanta la valoración."
+          ],
+          "rotulos": [
+            "Establece el punto de partida",
+            "Identifica un cambio real",
+            "Actúa mientras llega ayuda",
+            "Asigna responsable"
+          ],
+          "figura": {
+            "archivo": "trauma-comp-vigila",
+            "descripcion": "La decisión se toma con el equipo quirúrgico. Una clínica concluyente obliga a pasar directamente a la descompresión. El seguimiento horario se reserva para pacientes en riesgo sin diagnóstico establecido."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Prepara una medición interpretable",
+          "puntos": [
+            "En un paciente sedado o con una exploración difícil, acuerda con el cirujano qué compartimentos se sospechan. Un resultado obtenido en el anterior no describe el posterior profundo. Prepara el registro arterial simultáneo y confirma con el equipo el lado afectado.",
+            "En un sistema portátil con cámara de diafragma se utilizan monitor, cámara, aguja específica y jeringa con solución salina. Prepara antiséptico, guantes, campos y apósito. Verifica compatibilidad, integridad del empaque y disponibilidad de los insumos antes de iniciar.",
+            "El operador entrenado purga el aire y calibra el dispositivo a cero en la orientación prevista para medir. Verifica el sitio anatómico, realiza la medición estéril siguiendo el manual y repite la calibración para cada lectura. Registra el valor junto a la presión diastólica de ese momento."
+          ],
+          "rotulos": [
+            "Define la pregunta",
+            "Reúne el material",
+            "Evita errores técnicos"
+          ],
+          "figura": {
+            "archivo": "trauma-comp-equipo",
+            "descripcion": "Ejemplo con monitor portátil de presión. Se requiere entrenamiento, campo estéril y las instrucciones del dispositivo disponible. Cada lectura debe identificar lado, compartimento, presión arterial y hora."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "Si la cifra parece tranquilizadora pero el paciente empeora, ¿cómo respondes?",
+            "respuesta": "Activa la reevaluación quirúrgica urgente. Comprueba el compartimento elegido, el funcionamiento del sistema y el momento de la presión arterial. Una medición discordante no debe anular el deterioro clínico."
+          }
+        },
+        {
+          "titulo": "Calcula el margen y explica la tendencia",
+          "puntos": [
+            "Resta treinta y dos a una diastólica de setenta y ocho. El margen es cuarenta y seis. Esta diferencia aproxima la presión disponible para perfundir el tejido. No garantiza que el músculo esté sano ni predice cómo se encontrará después de un episodio de hipotensión.",
+            "Tras una pérdida de sangre, la diastólica cae a cincuenta y seis. El compartimento sigue en treinta y dos. Ahora quedan veinticuatro. Comunica ambos pares de cifras y el cambio clínico mientras el equipo trata la causa de la hipotensión y valora la urgencia quirúrgica.",
+            "En la guía británica un margen menor de treinta indica riesgo aumentado. También aconseja considerar descompresión urgente si la presión absoluta supera cuarenta milímetros de mercurio. La decisión corresponde al cirujano responsable con la exploración y la evolución a la vista."
+          ],
+          "rotulos": [
+            "Primera medición",
+            "Cambia una sola variable",
+            "Interpreta los límites"
+          ],
+          "figura": {
+            "archivo": "trauma-comp-presion",
+            "descripcion": "Dos mediciones simuladas en milímetros de mercurio. La presión muscular permanece en 32. Al bajar la diastólica de 78 a 56, el margen pasa de 46 a 24."
+          }
+        },
+        {
+          "titulo": "Fasciotomía y segunda exploración",
+          "puntos": [
+            "Antes de iniciar, señala con el equipo las dos vías de acceso y nombra los cuatro compartimentos. Prepara instrumental de disección y hemostasia, separadores, irrigación y cobertura temporal. Acuerda cómo registrar la viabilidad y la extensión de cada liberación.",
+            "El cirujano identifica el tabique que separa los músculos anteriores de los laterales. Abre de forma amplia la fascia a ambos lados del tabique y comprueba la extensión de la apertura. Protege el nervio peroneo superficial y sus posibles ramas distales.",
+            "Con atención a la vena y el nervio safenos se accede a los dos grupos posteriores. La fascia bajo el sóleo requiere identificación específica. Comprueba que se haya liberado el plano profundo, con cuidado del paquete tibial posterior, además de la fascia superficial.",
+            "Se inspeccionan los músculos de cada compartimento y se desbrida el tejido no viable. Documenta los hallazgos y el plan de cobertura. La guía británica indica consultar a cirugía plástica en las primeras veinticuatro horas y reexplorar dentro de setenta y dos horas, antes si el estado lo exige."
+          ],
+          "rotulos": [
+            "Planifica la liberación",
+            "Acceso anterolateral",
+            "Acceso posteromedial",
+            "Documenta y programa"
+          ],
+          "figura": {
+            "archivo": "trauma-comp-cirugia",
+            "descripcion": "Mapa docente para quirófano con supervisión directa. En la técnica de dos incisiones, cada vía da acceso a dos compartimentos. La herida requiere un plan específico de cobertura."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué falta en una nota que solo dice «se hicieron dos incisiones»?",
+            "respuesta": "Identificar los compartimentos efectivamente liberados, los hallazgos de viabilidad, los tejidos retirados, el estado neurovascular posterior y el plan de nueva exploración. El número de heridas por sí solo no confirma una liberación completa."
+          }
         }
       ],
       "perlas": [
@@ -1146,8 +1637,65 @@
     },
     "ilustracion": "Una presión diastólica de 60 menos una presión compartimental de 35 da una diferencia de 25 mmHg. Una diferencia pequeña aumenta la sospecha.",
     "video": {
-      "segundos": 138
-    }
+      "segundos": 706,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Comprende el círculo de presión",
+          "inicio": 20.5
+        },
+        {
+          "titulo": "Interpreta la diferencia de presiones",
+          "inicio": 54.62
+        },
+        {
+          "titulo": "Decide qué no puede esperar",
+          "inicio": 88.75
+        },
+        {
+          "titulo": "Reconoce los cuatro compartimentos de la pierna",
+          "inicio": 122.74
+        },
+        {
+          "titulo": "Organiza la vigilancia y la llamada urgente",
+          "inicio": 201.31
+        },
+        {
+          "titulo": "Prepara una medición interpretable",
+          "inicio": 282.48
+        },
+        {
+          "titulo": "Calcula el margen y explica la tendencia",
+          "inicio": 364.05
+        },
+        {
+          "titulo": "Fasciotomía y segunda exploración",
+          "inicio": 423.28
+        },
+        {
+          "titulo": "Caso · El pulso que tranquiliza de más",
+          "inicio": 522.13
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 607.07
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 691.31
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      1,
+      4,
+      6,
+      8
+    ]
   },
   {
     "esquema": 1,
@@ -1156,7 +1704,7 @@
     "anio": "R1",
     "bloque": 4,
     "numero": 4,
-    "minutos": 4,
+    "minutos": 6,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -1189,6 +1737,31 @@
         "nombre": "Manual MSD. Ankle Dislocation · consulta",
         "anio": 2026,
         "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-an-ankle-dislocation"
+      },
+      {
+        "nombre": "Manual MSD profesional. Escápula en la luxación anterior · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-anterior-shoulder-dislocations-using-scapular-manipulation"
+      },
+      {
+        "nombre": "Manual MSD profesional. Reducción de codo posterior · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-elbow-dislocation"
+      },
+      {
+        "nombre": "Manual MSD profesional. Reducción de cadera posterior · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-hip-dislocation"
+      },
+      {
+        "nombre": "Manual MSD profesional. Luxación tibiofemoral · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations"
+      },
+      {
+        "nombre": "StatPearls. Luxación de rodilla y técnicas de reducción · consulta",
+        "anio": 2026,
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK470595/"
       }
     ],
     "resumen": {
@@ -1199,6 +1772,10 @@
           "puntos": [
             "Tras atender las amenazas vitales, inspecciona piel y heridas. Compara pulsos, perfusión, fuerza y sensibilidad distales y registra la hora. Busca fracturas asociadas con imágenes previas cuando sea seguro hacerlo.",
             "La piel amenazada o una extremidad mal perfundida exigen actuación inmediata por personal capacitado. Coordina la reducción urgente y el apoyo especializado sin demoras evitables. Una herida abierta requiere además manejo quirúrgico urgente."
+          ],
+          "rotulos": [
+            "Mapa inicial",
+            "Piel y circulación"
           ]
         },
         {
@@ -1206,6 +1783,10 @@
           "puntos": [
             "En el hombro anterior no complicado se consideran manipulación escapular o rotación externa suave. En el codo posterior suelen emplearse tracción y contratracción. La selección depende de la dirección, las fracturas asociadas y la experiencia.",
             "La cadera nativa luxada requiere reducción urgente con analgesia y relajación adecuadas. En la rodilla preocupa la arteria poplítea. En el tobillo, la deformidad puede tensar la piel hasta comprometerla. Evita maniobras forzadas o intentos repetidos."
+          ],
+          "rotulos": [
+            "Miembro superior",
+            "Miembro inferior"
           ]
         },
         {
@@ -1213,7 +1794,130 @@
           "puntos": [
             "Repite el examen neurovascular tras la reducción y después de inmovilizar. Revisa el nervio axilar en el hombro, los nervios mediano y cubital en el codo y el ciático en la cadera posterior. Documenta cualquier diferencia.",
             "Confirma congruencia y lesiones asociadas con imagen de control. Si persiste mala perfusión o hay asimetría de pulsos, activa de inmediato la vía de lesión arterial. Una rodilla aparentemente reducida necesita evaluación vascular y vigilancia seriada."
+          ],
+          "rotulos": [
+            "Compara la función",
+            "Confirma la alineación"
           ]
+        },
+        {
+          "titulo": "Organiza una reducción segura",
+          "puntos": [
+            "Identifica qué superficie se desplazó y hacia dónde. Revisa la imagen en dos proyecciones cuando sea posible. Una lesión abierta, una fractura asociada, una articulación protésica o una presentación tardía pueden cambiar la vía de reducción. Solicita apoyo especializado desde el inicio.",
+            "Un integrante controla la articulación, el ayudante estabiliza el segmento proximal y el profesional a cargo de la sedación vigila la respiración y la circulación. Explica el procedimiento, confirma consentimiento cuando sea posible y acuerda cómo interrumpir la maniobra si surge una complicación.",
+            "Ten disponibles monitorización, oxígeno, aspiración, equipo de vía aérea y rescate, además de analgesia según el protocolo. Prepara almohadillado, férula y vendas de tamaño adecuado. Registra antes de sedar qué puede mover y sentir la persona. Si algo no se puede valorar, déjalo explícito."
+          ],
+          "rotulos": [
+            "Delimita el problema",
+            "Prepara tres funciones",
+            "Comprueba la estación"
+          ],
+          "figura": {
+            "archivo": "trauma-lux-equipo",
+            "descripcion": "Estación de simulación para personal de salud. Requiere entrenamiento en la técnica, supervisión directa y capacidad de rescate. Prepara la inmovilización antes de empezar."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué obliga a detener una maniobra que no progresa?",
+            "respuesta": "Una resistencia fija, deterioro neurovascular o una complicación de la sedación exigen interrumpir el intento, atender el problema y escalar de inmediato. Evita aumentar la fuerza para vencer un posible bloqueo óseo."
+          }
+        },
+        {
+          "titulo": "Hombro anterior y manipulación escapular",
+          "puntos": [
+            "Utiliza este ejemplo en una luxación anterior reciente sin fractura compleja. Revisa pulso radial, sensibilidad en la cara lateral del hombro y contracción del deltoides cuando el dolor lo permita. El déficit del nervio axilar puede existir antes de la reducción.",
+            "Con la persona sentada y el brazo elevado hacia delante a noventa grados, el ayudante mantiene una tracción suave y estabiliza la cintura escapular. El operador sujeta la región superomedial de la escápula y desplaza despacio el ángulo inferior hacia la columna y ligeramente hacia atrás.",
+            "El objetivo es orientar la glenoides para que reciba la cabeza del húmero. El cambio de contorno y el alivio pueden ser sutiles. Evita provocar una nueva luxación al comprobar la movilidad. Coloca cabestrillo, repite el examen del axilar y confirma la reducción con radiografías."
+          ],
+          "rotulos": [
+            "Selecciona el caso",
+            "Dirige la escápula",
+            "Comprueba el resultado"
+          ],
+          "figura": {
+            "archivo": "trauma-lux-escapula",
+            "descripcion": "Vista posterior del hombro derecho. El ayudante sostiene el brazo por delante. El operador estabiliza el borde superior y guía la punta inferior hacia la columna, con un componente dorsal suave."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Codo posterior y tracción sostenida",
+          "puntos": [
+            "Descarta lesiones que impidan el decúbito prono. Comprueba pulso radial y llenado capilar. Explora la pinza entre índice y pulgar, la separación de los dedos y la extensión de muñeca y dedos. Registra sensibilidad en territorios mediano, cubital y radial.",
+            "Con el húmero apoyado, el ayudante estabiliza su extremo distal y guía el olécranon. El operador mantiene el codo flexionado y ejerce tracción gradual hacia abajo siguiendo el antebrazo. Evita convertir la muñeca en una palanca. El movimiento debe mantenerse controlado.",
+            "Tras comprobar estabilidad y perfusión, una férula posterior larga cerca de noventa grados suele proteger un codo estable. Deja espacio para el edema. Revisa el pulso nuevamente después de vendar, confirma congruencia en dos vistas y solicita control de traumatología."
+          ],
+          "rotulos": [
+            "Antes de colocar al paciente",
+            "Mantén los ejes",
+            "Protege la reducción"
+          ],
+          "figura": {
+            "archivo": "trauma-lux-codo",
+            "descripcion": "Posición en decúbito prono para un codo posterior simple. El brazo queda respaldado por la camilla y el antebrazo cuelga con espacio suficiente. Vigila la vía aérea durante toda la maniobra."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Cómo interpretas un pulso que se debilita después de colocar la férula?",
+            "respuesta": "Revisa de inmediato la alineación y cualquier compresión externa. Repite el examen y activa valoración vascular urgente. No atribuyas automáticamente la diferencia al vendaje."
+          }
+        },
+        {
+          "titulo": "Cadera posterior y principio de Allis",
+          "puntos": [
+            "La extremidad puede verse acortada, flexionada, aducida y rotada hacia dentro. Tras estabilizar al paciente, revisa la pelvis y el fémur proximal. Documenta dorsiflexión, flexión plantar y sensibilidad del pie para valorar la función del ciático. Requiere reducción urgente y relajación adecuada.",
+            "En decúbito supino, el equipo entrenado lleva cadera y rodilla a noventa grados. Un ayudante estabiliza la pelvis. El operador sostiene la tibia proximal cerca de la rodilla y aplica tracción progresiva hacia arriba, alineada con el fémur, con rotaciones pequeñas y controladas.",
+            "Revalora el ciático, protege la extremidad y confirma la reducción. En el adulto con luxación traumática de cadera nativa, la tomografía posterior ayuda a identificar fragmentos articulares y fracturas de cabeza femoral o acetábulo. Una reducción incongruente exige resolución especializada."
+          ],
+          "rotulos": [
+            "Distingue una urgencia profunda",
+            "Aplica el principio mecánico",
+            "Busca fragmentos residuales"
+          ],
+          "figura": {
+            "archivo": "trauma-lux-cadera",
+            "descripcion": "Esquema lateral de una cadera nativa. La tracción sigue el eje del fémur mientras un ayudante estabiliza la pelvis. La fractura asociada exige que traumatología defina el abordaje."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Rodilla tibiofemoral y arteria poplítea",
+          "puntos": [
+            "Describe la posición de la tibia respecto al fémur. Evalúa ambos pies y registra pulsos pedio y tibial posterior. Comprueba la capacidad de elevar el pie y la sensibilidad del dorso para detectar participación del nervio peroneo común.",
+            "Con apoyo experto se aplica tracción axial y se corrige la traslación observada. Si la tibia está desplazada hacia atrás, se guía hacia delante. Una depresión fija de la piel medial sugiere tejidos atrapados y posible irreductibilidad. Evita insistir y solicita manejo quirúrgico urgente.",
+            "Inmoviliza en una posición estable, confirma la alineación y repite la exploración. La sospecha arterial requiere consulta inmediata y estudio vascular según la urgencia. Un pulso presente no excluye daño de la íntima. Prevé controles seriados y asigna un responsable para detectar cambios."
+          ],
+          "rotulos": [
+            "Nombra la dirección",
+            "Recupera la alineación",
+            "Asegura la vigilancia"
+          ],
+          "figura": {
+            "archivo": "trauma-lux-rodilla",
+            "descripcion": "La reducción espontánea puede ocultar una lesión de la íntima arterial. Revisa perfusión y función nerviosa aunque la radiografía ya muestre la rodilla alineada."
+          }
+        },
+        {
+          "titulo": "Tobillo posterior y protección de la piel",
+          "puntos": [
+            "Busca blanqueamiento, heridas y bordes óseos que amenacen la piel. Registra pulsos, movilidad y sensibilidad distal. Con frecuencia hay fracturas maleolares. El especialista valora si la urgencia cutánea o vascular obliga a alinear antes de completar las radiografías.",
+            "El ayudante estabiliza la pantorrilla. El operador controla el talón y el antepié, inicia una ligera flexión plantar y separa el talón en el eje de la pierna. Al mantener la distracción, otra persona aporta contrapresión anterior y el operador lleva el pie hacia dorsiflexión para centrar el astrágalo.",
+            "Usa una férula posterior acolchada con soporte lateral según la estabilidad. Revisa que el talón esté protegido y el apósito permita la expansión. Compara perfusión y sensibilidad con los datos iniciales. Las imágenes de control y la valoración ortopédica definen el tratamiento definitivo."
+          ],
+          "rotulos": [
+            "Reduce la tensión",
+            "Libera y centra",
+            "Inmoviliza y verifica"
+          ],
+          "figura": {
+            "archivo": "trauma-lux-tobillo",
+            "descripcion": "En la luxación posterior, el astrágalo queda detrás de la tibia distal. El objetivo es liberar la cúpula y centrarla en la mortaja. Otras direcciones requieren maniobras distintas."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué información falta si el traslado solo comunica «tobillo reducido»?",
+            "respuesta": "Deben constar dirección, estado inicial de la piel, hallazgos neurovasculares antes y después, hora de reducción, estabilidad, tipo de férula, estudios de control y problemas pendientes."
+          }
         }
       ],
       "perlas": [
@@ -1539,8 +2243,69 @@
     },
     "ilustracion": "La exploración neurovascular y de la piel se registra antes y después de reducir. Un déficit nuevo requiere atención inmediata.",
     "video": {
-      "segundos": 139
-    }
+      "segundos": 728,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Antes de reducir",
+          "inicio": 19.69
+        },
+        {
+          "titulo": "Elige la técnica según la lesión",
+          "inicio": 54.29
+        },
+        {
+          "titulo": "Después de recuperar la alineación",
+          "inicio": 91.99
+        },
+        {
+          "titulo": "Organiza una reducción segura",
+          "inicio": 127.56
+        },
+        {
+          "titulo": "Hombro anterior y manipulación escapular",
+          "inicio": 213.16
+        },
+        {
+          "titulo": "Codo posterior y tracción sostenida",
+          "inicio": 271.92
+        },
+        {
+          "titulo": "Cadera posterior y principio de Allis",
+          "inicio": 350.39
+        },
+        {
+          "titulo": "Rodilla tibiofemoral y arteria poplítea",
+          "inicio": 415.23
+        },
+        {
+          "titulo": "Tobillo posterior y protección de la piel",
+          "inicio": 475.5
+        },
+        {
+          "titulo": "Caso · La rodilla que volvió a su sitio",
+          "inicio": 558.42
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 641.11
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 716.54
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      1,
+      2,
+      4,
+      7
+    ]
   },
   {
     "esquema": 1,
@@ -1549,7 +2314,7 @@
     "anio": "R1",
     "bloque": 4,
     "numero": 5,
-    "minutos": 4,
+    "minutos": 6,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -1572,6 +2337,26 @@
         "nombre": "BOAST. Arterial injuries associated with musculoskeletal trauma",
         "anio": 2026,
         "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html"
+      },
+      {
+        "nombre": "StatPearls. Síndrome de embolia grasa y medidas de soporte · consulta",
+        "anio": 2026,
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK499885/"
+      },
+      {
+        "nombre": "StatPearls. Índice tobillo brazo y técnica de medición · consulta",
+        "anio": 2026,
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK544226/"
+      },
+      {
+        "nombre": "Manual MSD profesional. Evaluación vascular tras luxación de rodilla · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations"
+      },
+      {
+        "nombre": "Manejo inmediato de la luxación traumática de rodilla · consulta",
+        "anio": 2026,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26493970/"
       }
     ],
     "resumen": {
@@ -1582,6 +2367,10 @@
           "puntos": [
             "La presencia de gotas de grasa en la circulación después de una fractura de hueso largo no equivale a síndrome clínico. El síndrome de embolia grasa suele manifestarse entre veinticuatro y setenta y dos horas después del trauma.",
             "Busca deterioro respiratorio, alteración neurológica sin otra explicación y petequias, por ejemplo en axilas o conjuntivas. La tríada puede estar incompleta. Considera también tromboembolia pulmonar, contusión pulmonar, infección y lesión cerebral."
+          ],
+          "rotulos": [
+            "Embolia o síndrome",
+            "La tríada incompleta"
           ]
         },
         {
@@ -1589,6 +2378,10 @@
           "puntos": [
             "Los criterios mayores de Gurd incluyen petequias características, hipoxemia con cambios pulmonares bilaterales y signos cerebrales que otras causas no explican. Entre los menores figuran taquicardia, fiebre y descenso brusco de plaquetas o hematocrito.",
             "La propuesta de un criterio mayor y cuatro menores tiene validación limitada. No retrases la estabilización para reunir criterios. Prioriza oxigenación, soporte respiratorio y hemodinámico según necesidad, y valoración por cuidados críticos."
+          ],
+          "rotulos": [
+            "Criterios de Gurd",
+            "La prioridad clínica"
           ]
         },
         {
@@ -1596,7 +2389,117 @@
           "puntos": [
             "Un pie frío, pulsos asimétricos, hemorragia persistente o un hematoma en expansión exigen respuesta urgente. Activa traumatología y cirugía vascular. La imagen no debe retrasar la revascularización de una extremidad con isquemia manifiesta.",
             "En pacientes estables sin signos evidentes de isquemia tras luxación de rodilla, algunos protocolos usan el índice tobillo brazo. Una cifra menor de cero punto nueve exige estudio arterial urgente. Un resultado normal no sustituye las exploraciones seriadas."
+          ],
+          "rotulos": [
+            "Alarma vascular",
+            "Dónde sirve el índice"
           ]
+        },
+        {
+          "titulo": "Distingue el patrón que aparece en la guardia",
+          "puntos": [
+            "Tras una fractura diafisaria de fémur, una persona que conversaba se vuelve desorientada y aumenta su necesidad de oxígeno. Mira la frecuencia respiratoria, el esfuerzo ventilatorio y la evolución de la saturación. Solicita ayuda para estabilizar y buscar causas de deterioro sistémico.",
+            "En otra cama, una persona lúcida mueve los dedos con dificultad después de una luxación de rodilla. Un pie está más frío y el pulso se palpa con menor intensidad. La saturación tomada en la mano no informa sobre el flujo arterial de esa pierna. Activa la vía vascular.",
+            "El material graso de la médula puede pasar a la circulación tras una fractura. La obstrucción microvascular y la respuesta inflamatoria contribuyen al daño sistémico. En la rodilla, en cambio, el estiramiento de la arteria poplítea puede lesionar la íntima y favorecer una oclusión diferida."
+          ],
+          "rotulos": [
+            "Primera llamada",
+            "Segunda llamada",
+            "Un mecanismo diferente"
+          ],
+          "figura": {
+            "archivo": "trauma-ev-patron",
+            "descripcion": "Compara el tiempo, la distribución y el tipo de deterioro. La oxigenación general y la llegada de sangre a un pie son preguntas diferentes. Ambos problemas pueden coexistir."
+          },
+          "ejercicio": {
+            "pregunta": "Si ambos cambios ocurren en la misma persona, ¿qué llamada haces primero?",
+            "respuesta": "Activa al equipo de trauma de inmediato. Durante la evaluación primaria asigna el soporte vital a un grupo y la amenaza de la extremidad a otro. Comparte la evolución y evita esperar a resolver un diagnóstico para comunicar el segundo."
+          }
+        },
+        {
+          "titulo": "Construye una hipótesis con los criterios de Gurd",
+          "puntos": [
+            "Revisa axilas, parte alta del tórax y conjuntivas con buena luz en busca de petequias. Relaciona la hipoxemia con la imagen pulmonar. Si hay confusión, considera también lesión cerebral, hipoperfusión, hipoxia de otra causa y fármacos. Anota qué hallazgos permanecen sin explicación.",
+            "La fiebre y la taquicardia son frecuentes tras un trauma. Compara hemoglobina y plaquetas con los resultados previos. La caída puede relacionarse con sangrado o dilución, así que añade el balance de líquidos, las pérdidas conocidas y la respuesta a la reanimación.",
+            "Imagina petequias axilares nuevas, fiebre, taquicardia, anemia y trombocitopenia. En una versión de Gurd y Wilson hay un hallazgo mayor y cuatro menores. El patrón apoya la sospecha. La ausencia de validación sólida obliga a investigar otras causas y evitar un diagnóstico automático."
+          ],
+          "rotulos": [
+            "Busca los mayores",
+            "Interpreta los menores",
+            "Trabaja el ejemplo"
+          ],
+          "figura": {
+            "archivo": "trauma-ev-gurd",
+            "descripcion": "Ejemplo de una propuesta diagnóstica clásica. Las listas publicadas presentan variaciones. El valor de los criterios es ordenar los datos y revisar explicaciones alternativas."
+          },
+          "ejercicio": {
+            "pregunta": "La persona está hipoxémica y no reúne cuatro hallazgos menores. ¿Esperas otro hemograma?",
+            "respuesta": "Inicia el soporte necesario y estudia la causa ahora. Una lista incompleta no mide la gravedad ni excluye una complicación respiratoria de otra naturaleza."
+          }
+        },
+        {
+          "titulo": "Organiza el soporte y el diagnóstico diferencial",
+          "puntos": [
+            "Comprueba la vía aérea y la ventilación, administra oxígeno según necesidad y evalúa perfusión y estado neurológico. Solicita al equipo capacitado soporte ventilatorio avanzado si el trabajo respiratorio, la hipoxemia o la alteración de conciencia lo requieren.",
+            "La gasometría ayuda a cuantificar el intercambio gaseoso. La radiografía puede mostrar opacidades bilaterales poco específicas. Un hemograma seriado muestra tendencias. Decide estudios adicionales según las amenazas concretas, el mecanismo y si el traslado a imagen es seguro.",
+            "Una contusión pulmonar, un tromboembolismo, una aspiración, una infección y una hemorragia oculta necesitan evaluaciones y tratamientos distintos. Evita atribuir el deterioro a la grasa solo por el antecedente de fractura. Tampoco hay una prueba aislada que confirme todos los casos.",
+            "Asegura soporte y estabilización de la extremidad. Traumatología y cuidados críticos deciden el momento y el tipo de fijación de acuerdo con la fisiología del paciente. Documenta necesidades de oxígeno, cambios neurológicos, perfusión y respuesta a cada intervención."
+          ],
+          "rotulos": [
+            "Repite la evaluación primaria",
+            "Elige estudios con propósito",
+            "Revisa explicaciones rivales",
+            "Coordina el manejo de la fractura"
+          ],
+          "figura": {
+            "archivo": "trauma-ev-soporte",
+            "descripcion": "Reevaluación coordinada en el área de reanimación. El soporte se ajusta al estado respiratorio y circulatorio, con valoración temprana de cuidados críticos."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Calcula el índice tobillo brazo en un escenario estable",
+          "puntos": [
+            "La persona está estable y el protocolo del centro contempla el índice como parte de la evaluación vascular. Una extremidad fría, sin pulso o con perfusión claramente alterada requiere una respuesta inmediata. Nunca detengas ese proceso para reunir los valores de un ejercicio.",
+            "Con el paciente en decúbito supino, utiliza manguitos adecuados, gel y Doppler de mano. Obtén las presiones sistólicas braquiales de ambos lados cuando sea apropiado y las de las arterias pedia y tibial posterior de la pierna evaluada. Anota cada valor y su localización.",
+            "Las sistólicas braquiales son ciento dieciséis y ciento veinte. En el tobillo, la pedia es noventa y la tibial posterior noventa y seis. En el método convencional divide el mayor valor del tobillo de ese lado entre el mayor de los brazos. Noventa y seis entre ciento veinte es cero punto ocho.",
+            "El resultado requiere estudio vascular urgente. Algunos protocolos seleccionan para vigilancia seriada a pacientes con exploración completamente normal e índice de al menos cero punto nueve. Otras recomendaciones favorecen angiotomografía más amplia. Una cifra limítrofe, una medición dudosa o un cambio de pulso requieren valoración experta."
+          ],
+          "rotulos": [
+            "Selecciona bien el escenario",
+            "Prepara y mide",
+            "Escoge numerador y denominador",
+            "Actúa según los hallazgos"
+          ],
+          "figura": {
+            "archivo": "trauma-ev-indice",
+            "descripcion": "Ejemplo simulado tras una reducción, sin isquemia manifiesta. Usa presiones sistólicas en milímetros de mercurio. Con 96 en el tobillo y 120 en el brazo, el cociente es 0.80."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué error se comete al dividir ciento veinte entre noventa y seis?",
+            "respuesta": "Se invierten los sitios de medición. Escribe primero el nombre del índice y conserva el orden. Tobillo arriba, brazo abajo. Si la técnica no fue fiable, comunica la limitación en lugar de considerar seguro el resultado."
+          }
+        },
+        {
+          "titulo": "Coordina la recuperación del flujo y la fijación",
+          "puntos": [
+            "Controla el sangrado externo y comunica la hora de lesión, el estado hemodinámico y los hallazgos neurológicos y arteriales. El equipo entrenado realinea e inmoviliza la extremidad deformada sin pulso y registra la respuesta. No intentes localizar un vaso con pinzas a ciegas.",
+            "Una asimetría persistente de pulsos tras la alineación mantiene la sospecha de lesión arterial. Solicita valoración especializada y angiotomografía cuando esté indicada sin demorar la reperfusión. En la isquemia manifiesta no hay un intervalo garantizado de seguridad.",
+            "En lesiones combinadas, el cirujano vascular puede restablecer el flujo con una derivación temporal. Esto permite obtener estabilidad esquelética con rapidez antes de la reparación arterial definitiva. Acordar la secuencia evita que una manipulación posterior ponga en riesgo la reconstrucción.",
+            "La recuperación del flujo puede aumentar el edema. El equipo debe valorar fasciotomía y dejar documentada la decisión. Continúa comprobando perfusión, estado neurológico y signos de síndrome compartimental. Entrega el caso con las horas clave, cualquier cambio y el nombre de quien recibirá el siguiente control."
+          ],
+          "rotulos": [
+            "Activa dos especialidades",
+            "Elige imagen o intervención",
+            "Anticipa la estrategia del quirófano",
+            "Después de la reperfusión"
+          ],
+          "figura": {
+            "archivo": "trauma-ev-arteria",
+            "descripcion": "Secuencia de referencia de la guía británica de lesión arterial asociada a trauma musculoesquelético. El equipo tratante adapta la estrategia a la anatomía, el sangrado y los recursos."
+          },
+          "pasos": true
         }
       ],
       "perlas": [
@@ -1922,7 +2825,64 @@
     },
     "ilustracion": "Tras una fractura, la hipoxemia y la confusión orientan a un problema sistémico. La frialdad asimétrica distal obliga a descartar isquemia urgente.",
     "video": {
-      "segundos": 152
-    }
+      "segundos": 757,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Reconoce el patrón sistémico",
+          "inicio": 23.96
+        },
+        {
+          "titulo": "Usa los criterios como apoyo",
+          "inicio": 59.55
+        },
+        {
+          "titulo": "Identifica la amenaza arterial",
+          "inicio": 95.93
+        },
+        {
+          "titulo": "Distingue el patrón que aparece en la guardia",
+          "inicio": 134.19
+        },
+        {
+          "titulo": "Construye una hipótesis con los criterios de Gurd",
+          "inicio": 217.73
+        },
+        {
+          "titulo": "Organiza el soporte y el diagnóstico diferencial",
+          "inicio": 301.69
+        },
+        {
+          "titulo": "Calcula el índice tobillo brazo en un escenario estable",
+          "inicio": 381.53
+        },
+        {
+          "titulo": "Coordina la recuperación del flujo y la fijación",
+          "inicio": 488.23
+        },
+        {
+          "titulo": "Caso · Dos llamadas de urgencias",
+          "inicio": 569.55
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 658.24
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 742.01
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      2,
+      4,
+      7,
+      8
+    ]
   }
 ]
