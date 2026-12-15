@@ -626,7 +626,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.52</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.53</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1139,7 +1139,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (160 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (161 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -6521,7 +6521,7 @@
          mínimos del paciente en sessionStorage (contrato ra-atender 1.0.0, 10 minutos, la especialidad lo borra al leerlo) y
          abre ../mg/#atender. Nunca folio, CURP, teléfono ni fecha de nacimiento. Solo apps que ya entienden #atender. */
       const ATENDER_KEY = "ra_v1_receta_atender";
-      const ATENDER_APPS = { mg: "MG", gyo: "GyO", mi: "MI", pedi: "Pedi", cx: "Cx", orl: "ORL", derma: "Derma", oftalmo: "Oftalmo", uci: "UCI", radio: "Radio", psiq: "Psiq" }; /* v1.49–v1.52: fase C */
+      const ATENDER_APPS = { mg: "MG", gyo: "GyO", mi: "MI", pedi: "Pedi", cx: "Cx", orl: "ORL", derma: "Derma", oftalmo: "Oftalmo", uci: "UCI", radio: "Radio", psiq: "Psiq", urg: "Urg" }; /* v1.49–v1.53: fase C */
       /* v1.49 · por defecto: donde «Grabar consulta» abre el Escriba (Hub), si no la especialidad del Perfil, si no MG */
       function atenderAppPreferida() {
         let pref = "";
@@ -6538,6 +6538,7 @@
         if (/intensiv|critic/.test(esp)) return "uci"; /* v1.51 */
         if (/radiolog|imagen/.test(esp)) return "radio";
         if (/psiquiatr/.test(esp)) return "psiq"; /* v1.52 */
+        if (/urgenc/.test(esp)) return "urg"; /* v1.53 */
         return "mg";
       }
       function renderAtenderUi() {
@@ -6562,8 +6563,8 @@
           destino,
           paciente: {
             pacienteId: String(px.id),
-            /* v1.52: Psiq guarda solo iniciales; a Psiq se le mandan solo las iniciales */
-            nombre: destino === "psiq"
+            /* v1.52–v1.53: Psiq y Urg guardan solo iniciales; a ellas se les mandan solo las iniciales */
+            nombre: destino === "psiq" || destino === "urg"
               ? ((px.nombres || "") + " " + (px.apellidos || "")).trim().split(/\s+/).filter(Boolean).slice(0, 5).map((w) => w.charAt(0).toUpperCase() + ".").join("")
               : ((px.nombres || "") + " " + (px.apellidos || "")).trim().slice(0, 120),
             edad: pos(px.edad, 120), sexo: px.sexo === "F" || px.sexo === "M" ? px.sexo : "",

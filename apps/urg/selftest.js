@@ -751,6 +751,28 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
         !/new Date\(\)\.toISOString\(\)\.slice\(0, ?10\)/.test(src);
     })(), "");
 
+    check("88. v1.24 Viaje redondo: «Atender en Urg» crea la ficha solo con iniciales, la busca por pacienteId y la nota regresa con él", (function () {
+      var now = Date.now();
+      function payload(cambios) {
+        var b = { formato: "ra-atender", version: "1.0.0", id: "at_prueba0001", creado: new Date(now).toISOString(), expira: new Date(now + 5 * 60000).toISOString(), destino: "urg",
+          paciente: { pacienteId: "px_vr6", nombre: "A.R.P.", edad: 40, sexo: "F", pesoKg: 62, tfg: 85, alergias: { clases: ["betalactamico_penicilina"], texto: "" }, embarazo: true },
+          contexto: { diagnosticos: ["Dolor abdominal agudo"] } };
+        for (var k in cambios) b[k] = cambios[k];
+        return JSON.stringify(b);
+      }
+      var ok = raLeerAtender(payload({}), now), otra = raLeerAtender(payload({ destino: "mg" }), now);
+      var conNombre = raLeerAtender(payload({ paciente: { pacienteId: "px_vr6", nombre: "Ana Ruiz Prueba" } }), now);
+      if (!ok.ok || otra.ok || !conNombre.ok) return false;
+      var nueva = raFichaDesdeAtender(ok.p, [], now).ficha;
+      var mismasIni = raFichaDesdeAtender(ok.p, [{ id: "px_otro", initials: "A.R.P.", age: 70 }], now);
+      var misma = raFichaDesdeAtender(ok.p, [{ id: "px_1", initials: "A.R.P.", age: 41, rxPacienteId: "px_vr6" }], now);
+      var sinAlg = raFichaDesdeAtender(raLeerAtender(payload({ paciente: { pacienteId: "px_vr8", nombre: "B.C.", edad: 30 } }), now).p, [], now).ficha;
+      return nueva.initials === "A.R.P." && nueva.age === 40 && nueva.sex === "F" && nueva.weight === 62 && nueva.egfr === 85 && nueva.allergies === "Penicilinas" &&
+        nueva.preg === "t1" && /trimestre/.test(nueva.pending) && nueva.dx === "Dolor abdominal agudo" && nueva.rxPacienteId === "px_vr6" &&
+        conNombre.p.ini === "A.R.P." && JSON.stringify(nueva).indexOf("Ruiz") < 0 && mismasIni.nueva === true && misma.nueva === false && misma.ficha.age === 41 &&
+        sinAlg.allergies === "Sin capturar en el Expediente" && /Verificar peso/.test(sinAlg.pending) && !/Verificar peso/.test(nueva.pending) && raIniciales("Ana Ruiz Prueba") === "A.R.P." && !!document.getElementById("btn-consulta-expediente");
+    })(), "");
+
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");

@@ -1,7 +1,7 @@
-// sw.js — Service Worker Offline-First para Recetario v1.52 (residentassist.app/apps/receta/)
+// sw.js — Service Worker Offline-First para Recetario v1.53 (residentassist.app/apps/receta/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen por GET; CERO caché de API o POST.
 
-const CACHE_NAME = "receta-assist-v1.52";
+const CACHE_NAME = "receta-assist-v1.53";
 const CACHE_PREFIX = "receta-assist-";
 const CORE_ASSETS = [
   "./",
