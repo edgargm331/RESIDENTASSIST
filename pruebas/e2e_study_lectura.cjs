@@ -45,6 +45,16 @@ const base = process.env.BASE || 'http://127.0.0.1:8111';
     await page.click('#lector-mas');
     assert.equal(await size(), 28);
     await page.click('.video-main summary');
+    assert.equal(await page.locator('.study-figure img').count(), 13);
+    assert.equal(await page.locator('.sum-sec ol').count(), 9);
+    assert(await page.locator('.study-figure img').evaluateAll(images => images.every(i => i.complete && i.naturalWidth > 0)));
+    const caps = require('../apps/study/galeria/tyo-r1-b3.json')[3].video.capitulos;
+    const tobillo = caps.find(c => c.titulo === 'Estribo de tobillo');
+    await page.selectOption('#video-capitulo', String(tobillo.inicio));
+    await page.waitForFunction(t => {
+      const v = document.querySelector('video');
+      return v.duration >= 600 && v.currentTime > t && v.currentTime < t + 6 && v.readyState >= 2;
+    }, tobillo.inicio);
     await page.click('#btn-theme');
     for (const [width, height] of [[320,620],[390,844],[768,1024],[860,390],[1280,800]]) {
       await page.setViewportSize({ width, height });

@@ -1150,7 +1150,7 @@
     "anio": "R1",
     "bloque": 3,
     "numero": 4,
-    "minutos": 4,
+    "minutos": 10,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -1178,38 +1178,304 @@
         "nombre": "StatPearls. Acute Compartment Syndrome · consulta",
         "anio": 2026,
         "url": "https://www.ncbi.nlm.nih.gov/books/NBK448124/"
+      },
+      {
+        "nombre": "MSD. Volar de muñeca · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-a-volar-arm-splint"
+      },
+      {
+        "nombre": "MSD. Canaleta cubital · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-an-ulnar-gutter-splint"
+      },
+      {
+        "nombre": "MSD. Espica de pulgar · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-a-thumb-spica-splint"
+      },
+      {
+        "nombre": "MSD. Pinza de azúcar · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-a-sugar-tong-arm-splint"
+      },
+      {
+        "nombre": "MSD. Férula larga posterior · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-a-long-arm-splint"
+      },
+      {
+        "nombre": "MSD. Estribo de tobillo · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-a-lower-limb/how-to-apply-a-sugar-tong-ankle-splint"
+      },
+      {
+        "nombre": "MSD. Férula posterior de tobillo · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-a-lower-limb/how-to-apply-a-posterior-ankle-splint"
+      },
+      {
+        "nombre": "MSD. Yeso antebraquial · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-casting-procedures/how-to-apply-a-short-arm-cast"
+      },
+      {
+        "nombre": "MSD. Rotura del tendón de Aquiles · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/injuries-poisoning/sprains-and-other-soft-tissue-injuries/achilles-tendon-tears"
       }
     ],
     "resumen": {
-      "intro": "Después de un traumatismo de muñeca el volumen de la mano sigue aumentando. La persona pregunta si la fibra de vidrio evitaría la compresión. Para responder, separa la forma del dispositivo del material con que se fabrica.",
+      "intro": "La misma muñeca puede necesitar una férula volar, una pinza de azúcar o un aparato circular. Para elegir, identifica la lesión, el movimiento que debes limitar y cuánto puede aumentar el volumen. Esta guía está pensada para práctica en simulador y formación clínica supervisada.",
       "secciones": [
         {
-          "titulo": "Primero la geometría",
+          "titulo": "Antes de elegir una férula",
           "puntos": [
-            "Una férula tiene una parte rígida no circunferencial que permite acomodar mejor los cambios iniciales de volumen. Aun así, un vendaje apretado puede comprimir. Un aparato circular rodea la extremidad y admite menos expansión.",
-            "La férula en pinza de azúcar limita la rotación del antebrazo. La canaleta cubital protege el lado del cuarto y quinto dedos. En el tobillo, la férula posterior limita la flexión y el estribo ayuda a controlar inversión y eversión."
-          ]
+            "En la estación de práctica, una persona se ha caído sobre la mano. Tiene dolor de muñeca y los dedos empiezan a hincharse. Antes de abrir el paquete, confirma la identidad, el lado, el diagnóstico provisional y las indicaciones del equipo. Explica la maniobra, pide consentimiento y comprueba la analgesia.",
+            "Retira anillos y pulseras si es seguro. Inspecciona heridas, ampollas, deformidad y tensión de la piel. Compara temperatura, color, llenado capilar y pulsos. Añade sensibilidad y función motora por territorios, sin forzar una fractura. Escribe los hallazgos con la hora.",
+            "Si hay una herida que puede comunicar con la fractura, piel amenazada, perfusión deficiente, dolor desproporcionado o déficit neurológico progresivo, activa atención urgente. Protege y estabiliza la extremidad dentro de ese circuito. No demores la asistencia para terminar un aparato definitivo."
+          ],
+          "rotulos": [
+            "Valora antes de cubrir",
+            "Documenta el punto de partida",
+            "Identifica lo urgente"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-algoritmo",
+            "descripcion": "Primero busca una amenaza para la extremidad. Si la exploración es estable, elige el movimiento que debes limitar y anticipa el edema."
+          },
+          "ejercicio": {
+            "pregunta": "¿Una mano caliente permite omitir el examen neurológico?",
+            "respuesta": "No. La temperatura aporta información sobre perfusión. Para detectar un cambio nervioso posterior necesitas saber qué movía y qué sentía la persona antes de inmovilizar."
+          }
         },
         {
-          "titulo": "Después el material y el molde",
+          "titulo": "Material de la mesa y función de cada capa",
           "puntos": [
-            "El yeso tradicional se adapta bien al contorno y tarda más en endurecer. La fibra de vidrio suele ser más ligera y endurece antes. Ambos materiales pueden generar calor mientras fraguan.",
-            "El moldeo en tres puntos usa una fuerza central y dos contrafuerzas separadas para oponerse a la angulación. Las presiones se distribuyen sobre áreas amplias. Una huella focal sobre una prominencia puede dañar la piel."
-          ]
+            "Prepara guantes, protección para la ropa y todo el material antes de humedecerlo. La malla tubular, si se utiliza, separa la piel del resto. El acolchado reparte la presión. La lámina rígida mantiene la forma. Una venda exterior retiene la lámina sin estrangular la extremidad.",
+            "Una férula deja parte del perímetro sin cubierta rígida. Un aparato circular lo rodea por completo. Si aumenta el volumen, la férula suele ofrecer más espacio, siempre que la venda y el acolchado tampoco aprieten. Tanto el yeso como la fibra de vidrio pueden usarse en diferentes diseños.",
+            "El yeso tradicional facilita el moldeado y endurece más despacio. La fibra suele ser más ligera y fragua antes. Sigue las indicaciones del producto sobre agua, tiempo y capas. El agua caliente, el exceso de espesor y cubrir el material durante el fraguado aumentan el riesgo de lesión térmica."
+          ],
+          "rotulos": [
+            "De la piel hacia fuera",
+            "Distingue forma y material",
+            "Controla el fraguado"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-material",
+            "descripcion": "Arriba se ven la malla tubular, el acolchado y las tiras de material rígido. Abajo están la venda elástica, las tijeras, el agua y la toalla. El dibujo no prescribe un número de capas.",
+            "formato": "png"
+          },
+          "ejercicio": {
+            "pregunta": "¿Cambiar de yeso a fibra elimina el riesgo de compresión?",
+            "respuesta": "La forma del dispositivo, el edema y la tensión de las capas determinan el espacio disponible. Incluso una venda elástica puede provocar compresión."
+          }
         },
         {
-          "titulo": "Revisa lo que queda distal",
+          "titulo": "Preparación y moldeo en tres puntos",
           "puntos": [
-            "Compara y documenta perfusión, sensibilidad y movimiento antes y después de inmovilizar. Explica cómo proteger el dispositivo y cuándo acudir a revisión. El acolchado habitual debe mantenerse seco.",
-            "Dolor creciente, sensación de presión intensa, parestesias nuevas, dificultad para mover los dedos o cambios de color requieren atención inmediata. Un pulso presente no descarta compromiso compartimental."
-          ]
+            "Practica primero en un simulador con supervisión. Las posiciones descritas sirven para lesiones seleccionadas que lo toleran. Un paciente con deformidad o compromiso vascular requiere un plan específico. La colocación de una férula no sustituye la reducción indicada por el equipo.",
+            "Mide el recorrido antes de mojar la lámina. Coloca la malla y el acolchado sin tensión, solapando de forma uniforme. Refuerza las prominencias y deja márgenes más allá de la parte rígida. Evita arrugas y bandas estrechas. Cubre las heridas ya valoradas con el apósito indicado.",
+            "Activa el material según el fabricante, elimina el exceso de agua sin retorcer y alisa las capas. Mantén la posición indicada mientras adaptas el contorno con las palmas. Cuando se requiere moldeo en tres puntos, una fuerza amplia central se equilibra con dos contrafuerzas separadas para mantener la corrección.",
+            "Repliega los bordes blandos sobre el material rígido y sujeta sin tracción excesiva. Deja expuestos los extremos que necesitas vigilar. Repite la exploración al colocar la férula y tras el fraguado. Si hubo reducción, comprueba también la alineación con la imagen que corresponda."
+          ],
+          "rotulos": [
+            "Mide en seco",
+            "Acolcha sin anillos de presión",
+            "Moldea con las palmas",
+            "Prueba antes de salir"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-capas",
+            "descripcion": "En corte transversal, la férula deja un sector flexible. El aparato circular es rígido en todo el perímetro. Ambos necesitan acolchado sin pliegues."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Por qué evitar las yemas de los dedos al moldear?",
+            "respuesta": "Concentran la carga en un área pequeña. Una hendidura que apenas se aprecia por fuera puede lesionar la piel bajo el aparato."
+          }
+        },
+        {
+          "titulo": "Férula volar de muñeca",
+          "puntos": [
+            "Úsala en lesiones estables de muñeca seleccionadas cuando baste limitar la flexión y la extensión. Apoya el antebrazo. Si la lesión lo permite, mantén la muñeca con diez a veinte grados de extensión. Deja el pulgar y los dedos móviles.",
+            "Mide desde la mitad del antebrazo por la superficie volar hasta justo antes de las articulaciones metacarpofalángicas. Tras acolchar, adapta la lámina por la palma. Evita que el extremo distal cruce el pliegue palmar distal o que un borde presione la base del pulgar.",
+            "Coloca la venda de sujeción y verifica que la persona pueda flexionar los nudillos sin que el borde se clave. Explora la sensibilidad y el llenado capilar. Este diseño deja libre el codo y ofrece poco control de la rotación del antebrazo."
+          ],
+          "rotulos": [
+            "Objetivo y postura",
+            "Recorrido palmar",
+            "Comprobación"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-volar",
+            "descripcion": "La lámina se apoya en la cara palmar del antebrazo y termina antes de los nudillos. Los dedos quedan libres. La capa exterior se omite para mostrar el recorrido."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué dato te haría cambiar el diseño antes de empezar?",
+            "respuesta": "La necesidad de controlar la pronación y la supinación. Una férula limitada a la muñeca no controla bien ese movimiento."
+          }
+        },
+        {
+          "titulo": "Pinza de azúcar del antebrazo",
+          "puntos": [
+            "Se utiliza, por ejemplo, en determinadas fracturas del radio distal que requieren limitar el giro del antebrazo. Con ayuda, sostén el codo a noventa grados y la muñeca en la posición indicada para la lesión. No fuerces la pronosupinación.",
+            "Mide desde la palma justo antes de los nudillos, recorre la cara volar del antebrazo, rodea el codo por detrás y regresa por el dorso hasta el mismo nivel distal. Protege el olécranon y las prominencias de la muñeca. Adapta la curva sin pliegues ni compresión focal.",
+            "Sujeta las dos ramas sin cerrar la flexura con una banda tensa. Mantén la posición hasta que adquiera firmeza. Revisa que los nudillos puedan flexionarse y repite la exploración distal. Una parestesia nueva obliga a reevaluar en ese momento."
+          ],
+          "rotulos": [
+            "Define la rotación",
+            "Traza una U",
+            "Respeta el pliegue anterior"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-pinza",
+            "descripcion": "La tira vuelve por la cara opuesta del antebrazo tras rodear el codo. Las dos ramas pertenecen a una sola pieza en forma de U."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Canaleta cubital",
+          "puntos": [
+            "Es útil en algunas fracturas del cuarto y quinto metacarpianos. Antes de cubrir los dedos comprueba la alineación y busca cruce anormal al flexionarlos si es seguro. Una deformidad rotacional requiere valoración específica.",
+            "Coloca acolchado entre anular y meñique. En una posición protectora habitual, mantén la muñeca en ligera extensión, los nudillos de esos dedos flexionados de setenta a noventa grados y las interfalángicas cerca de la extensión, con ligera flexión según la lesión.",
+            "Desde el antebrazo medio, adapta la lámina por el borde cubital de la mano y alrededor del cuarto y quinto dedos, con soporte dorsal y palmar. Deja las puntas accesibles para la vigilancia. Revisa la piel entre los dedos, su eje y la circulación después de sujetar."
+          ],
+          "rotulos": [
+            "Identifica los dos radios",
+            "Separa y protege",
+            "Moldea la canaleta"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-cubital",
+            "descripcion": "La canaleta protege el borde del meñique e incluye los dedos cuarto y quinto. El dibujo de la mano localiza los dedos. El recuadro muestra la flexión de los nudillos."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Basta con medir la angulación de un metacarpiano?",
+            "respuesta": "También debes explorar la rotación. Un dedo que se cruza sobre el vecino al cerrar la mano puede limitar la prensión aunque la radiografía parezca aceptable."
+          }
+        },
+        {
+          "titulo": "Espica de pulgar",
+          "puntos": [
+            "Se usa en lesiones seleccionadas del primer metacarpiano o de los ligamentos del pulgar y en determinados protocolos ante lesión del escafoides. Mantén la muñeca en ligera extensión y el pulgar algo separado y flexionado como si sostuviera un vaso pequeño.",
+            "Prepara acolchado propio para el pulgar y protege el espacio que lo separa del índice. Modela la lámina desde el antebrazo medio por el borde radial de la muñeca hacia el pulgar. La extensión distal depende de la estructura que se deba proteger.",
+            "Asegura la espica sin cerrar el primer espacio ni comprimir la base del pulgar. Comprueba sensibilidad y perfusión del pulpejo. Verifica que índice, medio, anular y meñique puedan moverse y que ningún borde roce la piel."
+          ],
+          "rotulos": [
+            "Sostén un vaso imaginario",
+            "Protege la comisura",
+            "Libera los demás dedos"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-espica",
+            "descripcion": "La espica continúa por el lado radial de la muñeca hasta el pulgar. Mantén el primer espacio abierto, sin una cuerda de vendaje entre el pulgar y el índice."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Férula posterior larga de brazo",
+          "puntos": [
+            "Se usa para determinadas lesiones del codo o del antebrazo proximal. Si la lesión y la perfusión lo permiten, un ayudante sostiene el codo a noventa grados, el antebrazo en la orientación prescrita y la muñeca en ligera extensión.",
+            "Mide desde la mitad del brazo, pasa por detrás del olécranon y continúa por el borde posterior del antebrazo hasta los metacarpianos. Acolcha el olécranon y los epicóndilos. Alisa la curva del codo y evita pliegues de vendaje en la flexura anterior.",
+            "Sujeta sin comprimir y compara pulsos, sensibilidad y función de los nervios mediano, radial y cubital. Si se altera la perfusión con la flexión, interrumpe la maniobra y pide ayuda urgente. No mantengas un ángulo predeterminado a costa de la circulación."
+          ],
+          "rotulos": [
+            "Protege el codo",
+            "Cubre la superficie posterior",
+            "Comprueba la mano"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-brazo",
+            "descripcion": "Vista lateral del apoyo posterior desde el brazo hasta la mano, pasando por detrás del codo. La flexura anterior queda libre de material rígido."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Férula posterior de tobillo",
+          "puntos": [
+            "En lesiones seleccionadas de tobillo se busca una posición plantígrada, con el pie a noventa grados respecto de la pierna. Comprueba si hay una excepción. Por ejemplo, la sospecha de rotura del tendón de Aquiles requiere un protocolo en flexión plantar y valoración ortopédica urgente.",
+            "Mide desde debajo de la cabeza del peroné por la pantorrilla hasta el talón y continúa por la planta hasta las cabezas metatarsianas. Protege talón y maléolos. Adapta el ángulo sin acumular pliegues junto al tendón de Aquiles.",
+            "Sostén la posición indicada durante todo el fraguado. Revisa color, sensibilidad y movimiento de los dedos. Deja claras las instrucciones sobre descarga, apoyo y ayudas para caminar. La dureza de una férula no autoriza a cargar peso."
+          ],
+          "rotulos": [
+            "Elige la posición",
+            "Acolcha el talón",
+            "Sostén el pie sin cargar"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-tobillo",
+            "descripcion": "La lámina recorre pantorrilla, talón y planta hasta las cabezas metatarsianas. Deja libre la cabeza del peroné y visibles los dedos."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Estribo de tobillo",
+          "puntos": [
+            "Si hace falta limitar inversión y eversión, el estribo aporta soporte lateral. En algunas lesiones se combina con la férula posterior. Valora el edema y comprueba que la suma de las piezas no forme un anillo rígido que comprima.",
+            "Con el pie en la posición prescrita, mide desde la cara externa de la pierna, por debajo de la cabeza del peroné. Desciende junto al maléolo lateral, cruza por debajo del talón y asciende por la cara medial. Protege ambos maléolos con acolchado adicional.",
+            "Adapta la U a ambos lados sin presionar las prominencias. Sujeta y conserva la posición hasta que el material fragüe. Comprueba que la rama lateral no alcance el cuello del peroné. Repite el examen distal y revisa si hay presión localizada."
+          ],
+          "rotulos": [
+            "Elige el plano",
+            "Rodea el talón",
+            "Revisa las dos ramas"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-estribo",
+            "descripcion": "Vista posterior. El estribo pasa por debajo del talón y asciende por ambos lados de la pierna. Las ramas estabilizan el plano lateral."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué aporta el estribo a una férula posterior?",
+            "respuesta": "Mejora el control de los movimientos laterales del retropié. La pieza posterior actúa sobre todo sobre la flexión plantar y la dorsiflexión."
+          }
+        },
+        {
+          "titulo": "Yeso o fibra circular de antebrazo",
+          "puntos": [
+            "Reserva el aparato corto circular para un patrón compatible con ese grado de control y con edema estable. Si la hinchazón evoluciona, reconsidera la férula temporal. El tratamiento definitivo y cualquier maniobra de reducción requieren entrenamiento y supervisión presencial.",
+            "Coloca malla y acolchado desde la palma hasta el antebrazo proximal, sin invadir el pliegue del codo. Protege las estiloides, la base del pulgar y los bordes. Mantén la posición indicada. Comprueba que se pueda flexionar el codo y cerrar la mano.",
+            "Aplica la venda de yeso o fibra de distal a proximal, sin traccionar, solapando aproximadamente la mitad del ancho en cada vuelta según el fabricante. Alisa con las palmas, repliega los márgenes y evita estrechar la comisura del pulgar. Deja disipar el calor.",
+            "Repite la exploración una vez fraguado y comprueba la imagen cuando corresponda. Si surge dolor progresivo o déficit distal, el equipo debe evaluar y aliviar con urgencia cualquier constricción, incluidas las capas blandas, y descartar síndrome compartimental."
+          ],
+          "rotulos": [
+            "Confirma que procede",
+            "Prepara los límites",
+            "Envuelve y adapta",
+            "Reevalúa el conjunto"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-circular",
+            "descripcion": "La cubierta rodea todo el antebrazo. Los márgenes acolchados protegen los bordes y permiten el movimiento del codo, los nudillos y el pulgar cuando deben quedar libres."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Vigilancia, registro y alta",
+          "puntos": [
+            "Deja constancia de lesión, lado, material, posición, tolerancia, estado de la piel, exploración neurovascular previa y posterior e indicaciones de seguimiento. Anota cuándo se revisará, qué imagen se necesita y quién recibirá al paciente si hay un cambio.",
+            "La persona debe saber mantener seco el acolchado habitual, evitar objetos dentro del dispositivo, proteger los bordes y mover solo las articulaciones permitidas. Aclara cuándo puede apoyar y cómo usar las ayudas. Pide que repita las instrucciones con sus propias palabras.",
+            "Indica atención inmediata ante dolor creciente o intenso, presión marcada, quemazón, pérdida de sensibilidad, debilidad, dificultad para mover los dedos, frialdad o cambio de color. El pulso puede conservarse en un síndrome compartimental. Un dispositivo mojado, roto o flojo también requiere revisión."
+          ],
+          "rotulos": [
+            "Registra una comparación",
+            "Pide que te lo expliquen",
+            "Reconoce las alarmas"
+          ],
+          "figura": {
+            "archivo": "ao-yesos-control",
+            "descripcion": "Contrasta los mismos hallazgos en tres momentos. Cualquier deterioro exige una respuesta en ese momento, aunque aún se palpe el pulso."
+          }
         }
       ],
       "perlas": [
         "Al elegir una inmovilización, explica qué movimiento quieres limitar, cuánto puede cambiar el volumen y qué señales obligan a volver de inmediato."
       ]
     },
-    "preguntaInicial": "¿Qué diferencia hay entre una férula y un yeso circular cuando aumenta el edema?",
+    "preguntaInicial": "¿Qué movimiento hay que controlar y qué debe quedar libre?",
     "tarjetas": [
       {
         "id": "t1",
@@ -1528,7 +1794,70 @@
     },
     "ilustracion": "En el moldeo, dos fuerzas periféricas se oponen a una central. Deben repartirse en áreas amplias para evitar presión focal.",
     "video": {
-      "segundos": 128
+      "segundos": 929,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Antes de elegir una férula",
+          "inicio": 22.68
+        },
+        {
+          "titulo": "Material de la mesa y función de cada capa",
+          "inicio": 107.21
+        },
+        {
+          "titulo": "Preparación y moldeo en tres puntos",
+          "inicio": 188.97
+        },
+        {
+          "titulo": "Férula volar de muñeca",
+          "inicio": 285.82
+        },
+        {
+          "titulo": "Pinza de azúcar del antebrazo",
+          "inicio": 353.22
+        },
+        {
+          "titulo": "Canaleta cubital",
+          "inicio": 408.04
+        },
+        {
+          "titulo": "Espica de pulgar",
+          "inicio": 477.09
+        },
+        {
+          "titulo": "Férula posterior larga de brazo",
+          "inicio": 526.91
+        },
+        {
+          "titulo": "Férula posterior de tobillo",
+          "inicio": 580.44
+        },
+        {
+          "titulo": "Estribo de tobillo",
+          "inicio": 634.84
+        },
+        {
+          "titulo": "Yeso o fibra circular de antebrazo",
+          "inicio": 702.0
+        },
+        {
+          "titulo": "Vigilancia, registro y alta",
+          "inicio": 776.9
+        },
+        {
+          "titulo": "Caso · La llamada de madrugada",
+          "inicio": 839.73
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 917.07
+        }
+      ],
+      "version": 2
     }
   },
   {

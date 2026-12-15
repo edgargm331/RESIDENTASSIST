@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.13";
+const CACHE_NAME = "study-v1.14";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -29,9 +29,21 @@ const CORE_ASSETS = [
   "./galeria/ao-traccion.mp4",
   "./galeria/ao-traccion.svg",
   "./galeria/ao-traccion.vtt",
+  "./galeria/ao-yesos-algoritmo.svg",
+  "./galeria/ao-yesos-brazo.svg",
+  "./galeria/ao-yesos-capas.svg",
+  "./galeria/ao-yesos-circular.svg",
+  "./galeria/ao-yesos-control.svg",
+  "./galeria/ao-yesos-cubital.svg",
+  "./galeria/ao-yesos-espica.svg",
+  "./galeria/ao-yesos-estribo.svg",
   "./galeria/ao-yesos-ferulas.mp4",
   "./galeria/ao-yesos-ferulas.svg",
   "./galeria/ao-yesos-ferulas.vtt",
+  "./galeria/ao-yesos-material.png",
+  "./galeria/ao-yesos-pinza.svg",
+  "./galeria/ao-yesos-tobillo.svg",
+  "./galeria/ao-yesos-volar.svg",
   "./galeria/bases-biomecanica.mp4",
   "./galeria/bases-biomecanica.svg",
   "./galeria/bases-biomecanica.vtt",

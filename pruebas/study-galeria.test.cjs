@@ -72,9 +72,65 @@ test('Veinte lecciones educativas, separadas del banco clínico y disponibles of
     const media = 'galeria/' + t.slug;
     assert.match(read(media + '.svg'), /<title>.+<\/title>/);
     assert.match(read(media + '.vtt'), /^WEBVTT/);
-    const spoken = read(media + '.vtt').split(/\r?\n/).filter(l => l && !l.includes('-->') && l !== 'WEBVTT').join(' ');
-    const expected = [t.preguntaInicial, t.resumen.intro, ...t.resumen.secciones.flatMap(s => [s.titulo, ...s.puntos]), 'Para recordar', ...t.resumen.perlas];
-    assert.equal(spoken, expected.join(' '), t.slug);
-    assert(fs.statSync(path.join(root, media + '.mp4')).size > 100000);
+    const vtt = read(media + '.vtt');
+    const spoken = vtt.split(/\r?\n/).filter(l => l && !l.includes('-->') && l !== 'WEBVTT')
+      .join(' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+    const expected = [t.preguntaInicial, t.resumen.intro];
+    const movie = fs.readFileSync(path.join(root, media + '.mp4'));
+    const hdr = movie.indexOf(Buffer.from('mvhd'));
+    assert(hdr > 0 && movie[hdr + 4] === 0);
+    const duration = movie.readUInt32BE(hdr + 20) / movie.readUInt32BE(hdr + 16);
+    assert.equal(t.video.segundos, Math.round(duration));
+    for (const s of t.resumen.secciones) {
+      expected.push(s.titulo, ...s.puntos);
+      if (s.ejercicio) expected.push(s.ejercicio.pregunta, s.ejercicio.respuesta);
+      if (s.figura) {
+        const img = s.figura.archivo + '.' + (s.figura.formato || 'svg');
+        assert.match(img, /^[a-z0-9-]+\.(svg|png)$/);
+        assert(fs.existsSync(path.join(root, 'galeria', img)), img);
+        assert(s.figura.descripcion.length > 12);
+      }
+    }
+    if (t.video.version === 2) {
+      assert(duration >= 600, t.slug);
+      assert(spoken.split(/\s+/).length >= 1250, t.slug);
+      const caps = t.video.capitulos;
+      assert.equal(caps[0].inicio, 0);
+      assert(caps.every((c, i) => c.titulo && c.inicio < duration && (!i || c.inicio > caps[i - 1].inicio)));
+      assert(t.resumen.secciones.every(s => caps.some(c => c.titulo === s.titulo)));
+      assert(t.resumen.secciones.filter(s => s.figura).length >= 3, t.slug);
+      expected.push('Caso de aplicación. ' + t.caso.titulo);
+      const seen = new Set();
+      let node = t.caso.nodos[t.caso.inicio];
+      while (!node.fin) {
+        assert(!seen.has(node));
+        seen.add(node);
+        expected.push(node.texto, ...node.opciones.map((op, j) => 'Opción ' + (j + 1) + '. ' + op.t));
+        const pos = node.opciones.findIndex(op => op.ok);
+        const ok = node.opciones[pos];
+        expected.push('La respuesta correcta es la opción ' + (pos + 1) + '. ' + ok.fb, ...node.opciones.filter(o => !o.ok).map(o => o.fb));
+        node = t.caso.nodos[ok.ir];
+      }
+      expected.push(node.texto);
+      for (const n of t.repasoClase || []) {
+        const q = t.preguntas[n - 1];
+        const answer = q.opciones.find(opt => opt.ok);
+        expected.push(q.pregunta, answer.t + '. ' + answer.e);
+      }
+      let last = 0, voice = 0;
+      function sec(ts) {
+        return ts.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
+      }
+      for (const [, a, b] of vtt.matchAll(/^([\d:.]+) --> ([\d:.]+)$/gm)) {
+        const start = sec(a), end = sec(b);
+        assert(start >= last && end > start && end <= duration + .05);
+        voice += end - start;
+        last = end;
+      }
+      assert(voice >= 600 && duration - last < 2, t.slug);
+    }
+    expected.push('Para recordar', ...t.resumen.perlas);
+    assert.equal(spoken, expected.join(' ').replace(/\s+/g, ' '), t.slug);
+    assert(movie.length > 100000);
   });
 });
