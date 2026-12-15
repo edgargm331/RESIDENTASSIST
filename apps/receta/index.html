@@ -626,7 +626,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.57</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.58</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1139,7 +1139,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (165 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (166 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -6966,8 +6966,32 @@
         refreshHcImcPill();
         refreshHcItPill();
         refreshHcBadges();
+        hcFormBase = existing && px ? { pxId: px.id, doc: readHcForm() } : null; /* v1.58 · lo que el formulario produce sin cambios */
       }
 
+      /* v1.58 · Editar la HC sin perder lo que el formulario no muestra. Al abrirla se guarda lo que el formulario produciría
+         sin cambios (hcFormBase); al guardar, del formulario solo se toma lo que el médico cambió. Lo demás se conserva tal cual:
+         extensión de la especialidad, listas con varios renglones, estados por aparato y sistema, identificación ampliada y
+         extra.integradoDesde. La identidad (nombre, iniciales, edad, sexo, folio y fecha) la pone el Expediente al guardar. */
+      let hcFormBase = null;
+      function hcMezclarEdicion(prev, base, edit) {
+        if (!prev || !base || !edit) return edit;
+        const copia = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));
+        const esObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
+        const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const mezclar = (p, b, e) => {
+          if (igual(b, e)) return p === undefined ? copia(e) : copia(p);
+          if (esObj(p) && esObj(b) && esObj(e)) {
+            const out = copia(p);
+            Object.keys(e).forEach((k) => { const v = mezclar(p[k], b[k], e[k]); if (v === undefined) delete out[k]; else out[k] = v; });
+            return out;
+          }
+          return copia(e);
+        };
+        const out = mezclar(prev, base, edit);
+        if (esObj(out.identificacion)) ["nombre", "iniciales", "edad", "sexo", "folio", "fecha"].forEach((k) => { delete out.identificacion[k]; });
+        return out;
+      }
       function readHcForm() {
         const v = (id) => ($(id) ? $(id).value.trim() : "");
         const num = (id) => { const s = v(id); if (!s) return null; const n = Number(s); return Number.isFinite(n) ? n : null; };
@@ -7130,8 +7154,11 @@
         const px = statePacientes.find((p) => p.id === $("hc-px").value);
         if (!px) { showToast("Selecciona un paciente."); return; }
         const payload = readHcForm();
+        const prevHc = hcForPatient(px.id);
+        const docIn = prevHc && hcFormBase && hcFormBase.pxId === px.id ? hcMezclarEdicion(prevHc, hcFormBase.doc, payload) : payload; /* v1.58 */
         try {
-          const saved = await saveHcRecord(px, payload);
+          const saved = await saveHcRecord(px, docIn);
+          hcFormBase = null;
           if (emitPdf) {
             const pdf = buildHcPdfDoc(saved, px, stateFirma, readMembrete(), stateImgs);
             pdf.save((saved.folio || "HC-000001") + ".pdf");
@@ -9437,6 +9464,10 @@
           get "handleEmitNota"() { return handleEmitNota; },
           get "hcCompletionStats"() { return hcCompletionStats; },
           get "hcForPatient"() { return hcForPatient; },
+          get "hcMezclarEdicion"() { return hcMezclarEdicion; },
+          get "loadHcFormFromPatient"() { return loadHcFormFromPatient; },
+          get "readHcForm"() { return readHcForm; },
+          get "hcFormBase"() { return hcFormBase; }, set "hcFormBase"(v) { hcFormBase = v; },
           get "horaMin"() { return horaMin; },
           get "idbDel"() { return idbDel; },
           get "impNotaBorrador"() { return impNotaBorrador; },

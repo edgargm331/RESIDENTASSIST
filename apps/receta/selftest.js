@@ -1997,6 +1997,32 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             hcApartadosLlenos(ok.b.hc).length === 3 && !!document.getElementById("modal-hc-import");
         });
 
+        t("166. v1.58 Editar la Historia clínica conserva lo que el formulario no muestra (extensión de la especialidad, listas, estados por sistema, origen) y guarda lo que el médico cambió", () => {
+          const prev = RAHC.nuevo({ app: "orl", fichaId: "px_v158", nombre: "Ana Ruiz", edad: 40, sexo: "F" });
+          prev.ahf.estado = "positivo"; prev.ahf.texto = "Madre con DM2";
+          prev.app.estado = "positivo";
+          prev.app.cronicos = [{ texto: "DM2", cie10: { codigo: "E11", texto: "DM2" }, desde: "2019", tratamiento: "Metformina" }, { texto: "HTA", cie10: { codigo: "I10", texto: "HTA" }, desde: "2020", tratamiento: "" }];
+          prev.sistemas.respiratorio = { estado: "negado", texto: "" };
+          prev.identificacion.informante = "La paciente";
+          prev.extensiones.orl = { otoscopia: "Membranas timpánicas íntegras" };
+          prev.extra = { integradoDesde: { app: "orl", version: "1.26", fecha: "2026-12-15T10:00:00", modo: "nueva" } };
+          prev.folio = "HC-000009";
+          const svP = statePacientes, svH = stateHc;
+          let sinCambios = null, conCambio = null, base = null;
+          try {
+            statePacientes = [{ id: "px_v158", nombres: "Ana", apellidos: "Ruiz", edad: 40, sexo: "F" }];
+            stateHc = Object.assign({}, svH, { items: { px_v158: JSON.parse(JSON.stringify(prev)) } });
+            loadHcFormFromPatient("px_v158");
+            base = hcFormBase;
+            sinCambios = hcMezclarEdicion(hcForPatient("px_v158"), base.doc, readHcForm());
+            $("hc-ahf-txt").value = "Madre con DM2 y abuelo con EVC";
+            conCambio = hcMezclarEdicion(hcForPatient("px_v158"), base.doc, readHcForm());
+          } finally { statePacientes = svP; stateHc = svH; hcFormBase = null; }
+          const conserva = (o) => !!o && o.extensiones.orl.otoscopia === "Membranas timpánicas íntegras" && o.app.cronicos.length === 2 && o.app.cronicos[0].tratamiento === "Metformina" &&
+            o.sistemas.respiratorio.estado === "negado" && o.identificacion.informante === "La paciente" && o.extra.integradoDesde.app === "orl" && !("nombre" in o.identificacion) && !("folio" in o.identificacion);
+          return !!base && base.pxId === "px_v158" && conserva(sinCambios) && sinCambios.ahf.texto === "Madre con DM2" && conserva(conCambio) &&
+            conCambio.ahf.texto === "Madre con DM2 y abuelo con EVC" && hcMezclarEdicion(null, {}, { a: 1 }).a === 1 && prev.ahf.texto === "Madre con DM2";
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
