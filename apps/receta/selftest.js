@@ -1795,6 +1795,34 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             [eM, rM, nM, eC, ci].every((x) => /FINAL_INSTITUCION/.test(raw(x))) && /Contrarreferencia/.test(raw(rM)) && /SOLICITUD DE ESTUDIOS/.test(raw(eM));
         });
 
+        t("154. v1.46 «Próxima cita» en la receta: la siguiente cita programada del paciente sale en la receta ordinaria y no en la de controlados", () => {
+          const sv = stateAgenda;
+          try {
+            const ahora = new Date(2026, 11, 14, 12, 0);
+            stateAgenda = { items: [
+              normalizeCita({ id: "c1", pacienteId: "pxN", fecha: "2026-12-14", hora: "09:00", estado: "programada" }),
+              normalizeCita({ id: "c2", pacienteId: "pxN", fecha: "2026-12-30", hora: "10:00", estado: "programada" }),
+              normalizeCita({ id: "c3", pacienteId: "pxN", fecha: "2026-12-21", hora: "17:30", estado: "programada" }),
+              normalizeCita({ id: "c4", pacienteId: "pxN", fecha: "2026-12-16", hora: "08:00", estado: "cancelada" }),
+              normalizeCita({ id: "c5", pacienteId: "otro", fecha: "2026-12-15", hora: "08:00", estado: "programada" })
+            ] };
+            const pc = proximaCitaPx("pxN", ahora);
+            const nada = proximaCitaPx("sinCitas", ahora);
+            const px = normalizePaciente({ id: "pxN", nombres: "Ana", apellidos: "Prueba" });
+            const med = { nombre: "Dr. Uno", cedula: "1234567", domicilio: "Centro" };
+            const raw = (x) => x.internal.pages.slice(1).map((p) => p.join("\n")).join("\n");
+            const ord = buildRecetaRecord({ folioNum: 41, px, medico: med, diagnostico: "Cefalea", items: [{ catId: "paracetamol", gen: "Paracetamol", pres: "500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 3, cant: 9, frac: "VI", ab: false }] });
+            ord.proximaCita = pc;
+            const ctl = buildRecetaRecord({ folioNum: 42, px, medico: med, diagnostico: "Dolor", items: [{ catId: "tramadol", gen: "Tramadol", pres: "50 mg", via: "oral", dosis: "50 mg", mgToma: 50, freqH: 8, dias: 3, cant: 9, frac: "II", ab: false }] });
+            ctl.proximaCita = pc;
+            const rOrd = raw(buildRecetaPdfDoc(ord, null, "marino", null, "carta")), rCtl = raw(buildRecetaPdfDoc(ctl, null, "marino", null, "media"));
+            return !!pc && pc.fecha === "2026-12-21" && pc.hora === "17:30" && nada === null &&
+              proximaCitaTexto(pc) === "Próxima cita: lunes 21 de diciembre de 2026, 17:30 h" && proximaCitaTexto(null) === "" &&
+              /Pr.xima cita: lunes 21 de diciembre de 2026, 17:30 h/.test(rOrd) && !/xima cita/.test(rCtl) &&
+              buildPrintHtml(ord, null).includes("Próxima cita: lunes 21 de diciembre de 2026, 17:30 h");
+          } finally { stateAgenda = sv; }
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

@@ -620,7 +620,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.45</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.46</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1133,7 +1133,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (153 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (154 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -3284,6 +3284,21 @@
         ops.push({ t: "text", s: "Rx", y, size: S.rxSize, font: "times", style: "bold", color: accent, x: L });
         return { ops, bodyTop: y + S.itemsGap };
       }
+      /* v1.46 · Bloque 5: «Próxima cita» en la receta. Al emitir se toma de la agenda cifrada la siguiente cita programada
+         del paciente (desde ahora) y se guarda en la receta, para que el PDF vuelva a salir igual después. */
+      function proximaCitaPx(pxId, ahora) {
+        if (!pxId) return null;
+        const now = ahora instanceof Date ? ahora : new Date();
+        const hoy = fechaLocalStr(now), minAhora = now.getHours() * 60 + now.getMinutes();
+        const prox = ((stateAgenda && stateAgenda.items) || [])
+          .filter((c) => c && c.pacienteId === pxId && c.estado === "programada" && isFechaOk(c.fecha) && /^\d{2}:\d{2}$/.test(String(c.hora || "")) &&
+            (c.fecha > hoy || (c.fecha === hoy && horaMin(c.hora) > minAhora)))
+          .sort((a, b) => (a.fecha + " " + a.hora < b.fecha + " " + b.hora ? -1 : 1))[0];
+        return prox ? { fecha: prox.fecha, hora: prox.hora } : null;
+      }
+      function proximaCitaTexto(pc) {
+        return pc && isFechaOk(pc.fecha) ? "Próxima cita: " + fechaLarga(pc.fecha) + (pc.hora ? ", " + pc.hora + " h" : "") : "";
+      }
       // Cuerpo en bloques que no se parten (cada medicamento completo; indicaciones con al menos 2 renglones).
       function rxPdfBody(doc, rec, gr, S) {
         const L = S.L, R = S.R, blocks = [], tinta = [20, 20, 20];
@@ -3307,6 +3322,11 @@
           doc.setFont("helvetica", "normal"); doc.setFontSize(S.indSize);
           pdfLines(doc, rec.indicaciones, R - L).forEach((s) => b.push({ s, x: L, size: S.indSize, style: "normal", color: [25, 25, 25], h: S.indLh }));
           blocks.push({ lines: b, keep: Math.min(3, b.length), contLabel: Object.assign({}, b[0], { s: "Indicaciones generales y signos de alarma (continuación):" }) });
+        }
+        const pcTxt = gr.tipo === "ordinaria" ? proximaCitaTexto(rec.proximaCita) : ""; /* v1.46 */
+        if (pcTxt) {
+          const pl = lines(pcTxt, R - L, "bold", S.indLblSize + 0.5);
+          blocks.push({ lines: [{ s: "", x: L, size: S.indSize, h: 6 }].concat(pl.map((s, i) => ({ s, x: L, size: S.indLblSize + 0.5, style: "bold", color: [25, 25, 25], h: i === pl.length - 1 ? S.indLblAfter : S.indLh }))), keep: pl.length + 1 });
         }
         return blocks;
       }
@@ -3418,6 +3438,7 @@
               ${gr.items.map((it, idx) => `<p><strong>${idx + 1}. ${esc(it.gen)}</strong> (${esc(it.pres)})<br/>${esc(it.dosis)} · Vía ${esc(it.via)} · c/${esc(it.freqH)} h x ${esc(it.dias)} días · <strong>Surtir: ${esc(it.cant)}${it.cantUnidad ? " " + esc(it.cantUnidad) : ""} (${esc(it.cantLetra)})</strong></p>`).join("")}
               ${gr.hasAb ? `<p><strong>La farmacia retiene esta receta de antibiótico.</strong></p>` : ""}
               ${rec.indicaciones && gr.tipo === "ordinaria" ? `<p><strong>Indicaciones:</strong> ${esc(rec.indicaciones)}</p>` : ""}
+              ${gr.tipo === "ordinaria" && proximaCitaTexto(rec.proximaCita) ? `<p><strong>${esc(proximaCitaTexto(rec.proximaCita))}</strong></p>` : ""}
               <div style="margin-top:42px;display:flex;align-items:flex-end;justify-content:center;">
                 <div style="text-align:center;border-top:1px solid #222;width:240px;padding-top:4px">${sigHtml}</div>
                 ${selloHtml}
@@ -5046,8 +5067,10 @@
         if (px.hepatopatia) flags.push("Hepatopatía");
         if (px.embarazo) flags.push("Embarazo");
         if (px.lactancia) flags.push("Lactancia");
+        let pcTxt = "";
+        try { const pc = proximaCitaPx(px.id); if (pc) pcTxt = " · Próxima cita: " + fechaCorta(pc.fecha) + " " + pc.hora + " h (saldrá en la receta)"; } catch (_) {} /* v1.46 */
         b.className = "alert ok";
-        b.textContent = `Paciente: ${px.nombres} ${px.apellidos}${px.edad ? " · " + px.edad + " años" : ""}${flags.length ? " · " + flags.join(", ") : ""}`;
+        b.textContent = `Paciente: ${px.nombres} ${px.apellidos}${px.edad ? " · " + px.edad + " años" : ""}${flags.length ? " · " + flags.join(", ") : ""}${pcTxt}`;
       }
 
       function renderCatalogSearch() {
@@ -5809,6 +5832,8 @@
           motivoAlergia: reason,
           origen: rxImportCtx ? { app: rxImportCtx.app, borradorId: rxImportCtx.borradorId } : null
         });
+        const proxCita = proximaCitaPx(px.id); /* v1.46: se guarda en la receta y sale en el PDF */
+        if (proxCita) rec.proximaCita = proxCita;
         try {
           if (usePrintFallback) {
             await saveAndEmitReceta(rec);
@@ -8948,6 +8973,8 @@
           get "pdfFormato"() { return pdfFormato; },
           get "fechaLocalStr"() { return fechaLocalStr; },
           get "clPerfilCitas"() { return clPerfilCitas; },
+          get "proximaCitaPx"() { return proximaCitaPx; },
+          get "proximaCitaTexto"() { return proximaCitaTexto; },
           get "buildRecetaRecord"() { return buildRecetaRecord; },
           get "buildReferenciaPdfDoc"() { return buildReferenciaPdfDoc; },
           get "buildReferenciaRecord"() { return buildReferenciaRecord; },
