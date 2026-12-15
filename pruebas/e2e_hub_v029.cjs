@@ -28,8 +28,8 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       launches: document.querySelectorAll('#spec-grid [data-launch]').length,
       ls: Object.keys(localStorage).filter((k) => !/^(ra_v1_theme|tyo_theme_v2|tyo_dark)$/.test(k)).length
     }));
-    ok('Hub v0.33 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.33' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
-    ok('Hub v0.33 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
+    ok('Hub v0.34 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.34' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
+    ok('Hub v0.34 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
     ok('Inicio cabe en ~1 pantalla (≤ 1.3 × 844 px) con 8 accesos en «Tus apps»', boot.h <= 1100 && boot.quick === 8, 'h=' + boot.h + ', quick=' + boot.quick);
     ok('Saludo y línea de plan sincronizada con #hub-plan-pill', /^Buen(os|as) /.test(boot.greet) && boot.planMini === 'Gratis Offline', boot.greet + ' | ' + boot.planMini);
     ok('Barra de sesión vive en «Más» en móvil y siguen las 21 apps; arranque sin claves nuevas (solo las de tema de siempre)', boot.barInMas && boot.launches === 21 && boot.ls === 0, 'ls=' + boot.ls);
@@ -158,10 +158,19 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
     }));
     await pW.click('#btn-welcome-open');
     await pW.waitForSelector('#modal-welcome.open', { timeout: 4000 });
+    const paso1 = await pW.evaluate(() => ({ panes: document.querySelectorAll('#modal-welcome [data-w-pane]').length, visible: Array.from(document.querySelectorAll('#modal-welcome [data-w-pane]')).filter((x) => x.getClientRects().length > 0).map((x) => x.dataset.wPane), lbl: document.getElementById('w-step-lbl').textContent }));
+    await pW.click('#btn-welcome-next');
+    const sinNombre = await pW.evaluate(() => document.getElementById('w-step-lbl').textContent);
     await pW.fill('#w-med-nombre', 'Dra. Sofía Márquez');
+    await pW.click('#btn-welcome-next');
+    const chips = await pW.evaluate(() => document.querySelectorAll('#w-esp-chips [data-w-esp]').length);
+    await pW.click('#w-esp-chips [data-w-esp="pedi"]');
+    await pW.click('#btn-welcome-next');
     await pW.fill('#w-med-cedula', '8765432');
-    await pW.selectOption('#w-med-esp', 'pedi');
+    await pW.fill('#w-med-tel', '4451234567');
     await pW.fill('#w-med-unidad', 'Hospital General Uriangato');
+    const vista = await pW.evaluate(() => document.querySelector('.w-prev-card').innerText);
+    ok('Alta en 3 pantallas cortas: nombre y modo, especialidad en 17 botones, cédula/teléfono/unidad con «Así te verán tus pacientes»', paso1.panes === 3 && JSON.stringify(paso1.visible) === '["1"]' && paso1.lbl === 'Paso 1 de 3' && sinNombre === 'Paso 1 de 3' && chips === 17 && /Dra\. Sofía Márquez/.test(vista) && /Pediatría/.test(vista) && /8765432/.test(vista) && /4451234567/.test(vista), JSON.stringify({ paso1, sinNombre, chips, vista }));
     await pW.click('#btn-welcome-save');
     await pW.waitForFunction(() => !document.getElementById('modal-welcome').classList.contains('open'), null, { timeout: 4000 });
     const wSaved = await pW.evaluate(() => ({
@@ -170,11 +179,28 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       tyoNom: localStorage.getItem('tyo_medico'),
       esp: localStorage.getItem('ra_v1_med_especialidad'),
       fav0: (JSON.parse(localStorage.getItem('ra_v1_fav_specs') || '[]'))[0],
+      tel: localStorage.getItem('ra_v1_med_tel'), modo: localStorage.getItem('ra_v1_hub_modo'),
       quick0: (document.querySelector('#quick-strip [data-quick]') || {}).dataset && document.querySelector('#quick-strip [data-quick]').dataset.quick,
       greet: (document.getElementById('ra-greet-h') || {}).textContent || ''
     }));
     await ctxW.close();
     ok('Bienvenida en 30 s guarda perfil, fija especialidad favorita #1 y actualiza saludo', wCold.barVisible && wCold.modalClosed && wCold.lsCount === 0 && wSaved.barHidden && wSaved.nom === 'Dra. Sofía Márquez' && wSaved.tyoNom === 'Dra. Sofía Márquez' && /Pediatr/.test(wSaved.esp || '') && wSaved.fav0 === 'pedi' && wSaved.quick0 === 'pedi' && wSaved.greet.includes('Dra. Sofía Márquez'), JSON.stringify({ wCold, wSaved }));
+
+    // Hub v0.34 · elegir «Consultorio» en la bienvenida cambia la barra y abre Agenda
+    const ctxM = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const pM = await ctxM.newPage();
+    pM.on('pageerror', (e) => errs.push('bienvenida-consultorio: ' + e.message));
+    await pM.goto(BASE + '/', { waitUntil: 'networkidle' });
+    await pM.click('#btn-welcome-open');
+    await pM.waitForSelector('#modal-welcome.open', { timeout: 4000 });
+    await pM.fill('#w-med-nombre', 'Dr. Consultorio Prueba');
+    await pM.click('#w-modo-chips [data-w-modo="consultorio"]');
+    await pM.click('#btn-welcome-next'); await pM.click('#btn-welcome-next');
+    await pM.click('#btn-welcome-save');
+    await pM.waitForFunction(() => !document.getElementById('modal-welcome').classList.contains('open'), null, { timeout: 4000 });
+    const wCons = await pM.evaluate(() => ({ modo: localStorage.getItem('ra_v1_hub_modo'), cls: document.body.classList.contains('ra-modo-consultorio'), view: document.body.dataset.raView, bar: getComputedStyle(document.getElementById('ra-tabbar-cons')).display }));
+    ok('Elegir «Consultorio» en la bienvenida activa la barra Agenda · Pacientes · (+) y abre Agenda', wCons.modo === 'consultorio' && wCons.cls && wCons.view === 'agenda' && wCons.bar === 'flex', JSON.stringify(wCons));
+    await ctxM.close();
 
     const ctxS = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     const pSkip = await ctxS.newPage();

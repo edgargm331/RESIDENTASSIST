@@ -65,7 +65,7 @@ offline-first y estética Base44 (negro `#0b0b0c` / dorado `#d6a540`, papel `#f6
 Al terminar cada paso: actualizar este archivo (marcar hecho), `docs/Resident-Assist-plan.md` y la tabla de `CLAUDE.md`.
 
 ## Estado
-- [x] Paso 1 · [x] Paso 2 · [x] Paso 3 · [ ] Paso 4 · [ ] Paso 5 · [ ] Paso 6
+- [x] Paso 1 · [x] Paso 2 · [x] Paso 3 · [x] Paso 4 · [ ] Paso 5 · [ ] Paso 6
 
 ### Hecho (14 dic 2026)
 - **Pasos 1 y 2 · Hub `v0.33` + Recetario `v1.36` + Escriba `1.2` con `#dictar`** (`patch_hub_v0.33.py`, `patch_receta_v1.36.py`, `patch_scribe_1.2.py`):
@@ -75,3 +75,5 @@ Al terminar cada paso: actualizar este archivo (marcar hecho), `docs/Resident-As
   - Cada opción abre la función que ya existe: Recetario `#accion=<id>` (lista cerrada de 12, sin datos en la URL, corre después del PIN o Face ID) y Escriba `#dictar` en la especialidad elegida (clave nueva `ra_v1_hub_escriba_app`; por defecto la primera favorita o MG). El Hub no ve ni guarda datos de pacientes.
   - Pruebas: Hub `33/33` (`e2e_hub_v029.cjs`, 8 nuevas), Recetario `142/142`, Escriba `11/11`, `e2e_ra.cjs` `216/216`, `e2e_inicio_acceso_planes.cjs` `19/19`, `node --test` `252/252`.
 - **Paso 3 · Recetario `v1.37`** (`patch_receta_v1.37.py`): el resumen del expediente muestra arriba **Alergias** (chips en rojo) y **Medicamentos activos** (`medsActivosPx`: renglones de recetas emitidas, no anuladas, cuyo tratamiento sigue en curso: fecha + días ≥ hoy; dice «Según la duración de las recetas emitidas aquí»). Debajo: Condiciones (diagnósticos de la HC y recientes), Estudios (resultados y solicitudes, «Ver»), Consentimientos («Ver» y «Solicitar firma») y Consultas («Ver» filtra notas). Se corrigió que el resumen saliera vacío al abrir el expediente. Recetario `143/143` oscuro y claro, `e2e_ra.cjs` `216/216`.
+- **Paso 4 · Hub `v0.34`** (`patch_hub_v0.34.py`): la bienvenida (`#modal-welcome`) pasa a **3 pantallas cortas**: (1) ¿Cómo te llamas? y ¿Cómo usarás Resident Assist? (Guardia | Consultorio → `ra_v1_hub_modo`); (2) tu especialidad en 17 botones (el `<select id="w-med-esp">` sigue como respaldo); (3) cédula, teléfono (opcional) y hospital o consultorio, con la vista **«Así te verán tus pacientes»** y **«Después, cuando quieras»** (segunda cédula/título/domicilio en Ajustes, firma y sello en el Recetario, horarios y citas en línea). Mismas claves de perfil (`ra_v1_med_*` y espejos `tyo_*`); nada se escribe hasta «Guardar y empezar» o «Saltar por ahora». Elegir Consultorio cambia la barra y abre Agenda. Hub `35/35`, `e2e_ra.cjs` `216/216`, inicio/acceso `19/19`, `node --test` `252/252`.
+  - **Pendiente de este paso:** la verificación de la cédula ante la SEP necesita internet y un servicio intermedio (la SEP no permite consultarla directo desde el navegador). Queda para cuando se decida dónde vive (nube `residentassist-cloud` o puente); la app sigue funcionando sin ella.
