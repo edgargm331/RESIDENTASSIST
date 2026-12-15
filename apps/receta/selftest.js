@@ -1823,6 +1823,20 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           } finally { stateAgenda = sv; }
         });
 
+        t("155. v1.47 Código QR del enlace de citas: RAQR 1.0 sin red, enlace corto ?doc= y cartel PDF con el código", () => {
+          const Q = window.RAQR;
+          if (!Q || Q.version !== "1.0.0") return false;
+          const url = clEnlacePublico("dr-prueba");
+          const qr = Q.encode(url);
+          const cartel = buildCartelQrPdf(url, { nombre: "Edgar Prueba", tituloProf: "Dr.", especialidad: "Traumatología y Ortopedia", unidad: "Consultorio Centro" }, "marino");
+          const raw = cartel.internal.pages.slice(1).map((p) => p.join("\n")).join("\n");
+          const nP = nombreParaPacientes;
+          return Q.selfTest().every((x) => x.ok) && /\/citas\/\?doc=dr-prueba$/.test(url) && clEnlacePublico("Dr Mal") === "" &&
+            nP({ nombre: "Juan Pérez", tituloProf: "Médico Cirujano" }) === "Juan Pérez" && nP({ nombre: "Juan Pérez", tituloProf: "Dr." }) === "Dr. Juan Pérez" && nP({ nombre: "Dra. Ana Gil", tituloProf: "Dra." }) === "Dra. Ana Gil" &&
+            qr.size === qr.version * 4 + 17 && cartel.getNumberOfPages() === 1 && /Agenda tu cita en l.nea/.test(raw) && (raw.match(/\sf\b|\sF\b/g) || []).length > 50 &&
+            !!document.getElementById("btn-cl-rec-qr") && !!document.getElementById("btn-cl-rec-qr-pdf");
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
