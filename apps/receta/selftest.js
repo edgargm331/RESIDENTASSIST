@@ -2060,6 +2060,23 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             !!pdfCon && pdfCon.output("arraybuffer").byteLength > pdfSin.output("arraybuffer").byteLength &&
             !!ev && /Desde Pedi Assist/.test(ev.resumen) && /Con el apartado de Pedi Assist/.test(ev.resumen);
         });
+        t("169. v1.61 «Historia clínica» muestra de solo lectura el apartado que trajo la especialidad (escapado) y lo oculta si no hay", () => {
+          const svP = statePacientes, svH = stateHc;
+          let con = null, sin = null;
+          try {
+            const a = window.RAHC.nuevo({ app: "pedi", fichaId: "px_v161a", nombre: "Leo Prueba", edad: 2, sexo: "M" });
+            a.extensiones.pedi = { peso_nac: "3100", via_nac: "<b>Parto</b>" };
+            const b = window.RAHC.nuevo({ app: "receta", fichaId: "px_v161b", nombre: "Eva Prueba", edad: 30, sexo: "F" });
+            statePacientes = [{ id: "px_v161a", nombres: "Leo", apellidos: "Prueba", edad: 2, sexo: "M" }, { id: "px_v161b", nombres: "Eva", apellidos: "Prueba", edad: 30, sexo: "F" }];
+            stateHc = Object.assign({}, svH, { items: { px_v161a: a, px_v161b: b } });
+            loadHcFormFromPatient("px_v161a");
+            con = { oculto: $("hc-sec-esp").hidden, pill: $("hc-jump-esp").hidden, badge: $("hc-b-esp").textContent, html: $("hc-esp-body").innerHTML, txt: $("hc-esp-body").textContent };
+            loadHcFormFromPatient("px_v161b");
+            sin = { oculto: $("hc-sec-esp").hidden, pill: $("hc-jump-esp").hidden, vacio: $("hc-esp-body").innerHTML === "" };
+          } finally { statePacientes = svP; stateHc = svH; hcFormBase = null; }
+          return con.oculto === false && con.pill === false && con.badge === "Pedi Assist" && /Peso al nacer \(g\):/.test(con.txt) && /3100/.test(con.txt) &&
+            con.html.indexOf("<b>Parto</b>") === -1 && con.html.indexOf("&lt;b&gt;Parto&lt;/b&gt;") !== -1 && sin.oculto === true && sin.pill === true && sin.vacio;
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

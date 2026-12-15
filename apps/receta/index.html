@@ -626,7 +626,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.60</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.61</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1139,7 +1139,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (168 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (169 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -1723,6 +1723,7 @@
         <button type="button" class="pill" data-hcjump="hc-sec-dx">10. Diagnósticos</button>
         <button type="button" class="pill" data-hcjump="hc-sec-plan">11. Plan</button>
         <button type="button" class="pill" data-hcjump="hc-sec-pron">12. Pronóstico</button>
+        <button type="button" class="pill" data-hcjump="hc-sec-esp" id="hc-jump-esp" hidden>13. Especialidad</button>
       </div>
 
       <details class="hc-acc" id="hc-sec-id" open>
@@ -1890,6 +1891,14 @@
         <div class="hc-acc-body">
           <div><label class="mini-label" for="hc-pron-est">Estado</label><select id="hc-pron-est" class="js-hc-est"><option value="no interrogado">Pendiente</option><option value="positivo">Establecido</option></select></div>
           <div><label class="mini-label" for="hc-pron-txt">Pronóstico</label><input type="text" id="hc-pron-txt" placeholder="Bueno para la vida y la función con apego terapéutico..." /></div>
+        </div>
+      </details>
+
+      <details class="hc-acc" id="hc-sec-esp" hidden>
+        <summary><span>13. De la especialidad (solo lectura)</span><span class="badge" id="hc-b-esp"></span></summary>
+        <div class="hc-acc-body">
+          <p class="muted" style="margin:0">Lo trajo la Historia clínica de la especialidad. Se conserva al guardar y sale en el PDF. Para corregirlo, corrígelo en la especialidad y vuelve a mandarla.</p>
+          <div id="hc-esp-body" style="display:flex;flex-direction:column;gap:8px"></div>
         </div>
       </details>
 
@@ -6991,6 +7000,12 @@
         refreshHcItPill();
         refreshHcBadges();
         hcFormBase = existing && px ? { pxId: px.id, doc: readHcForm() } : null; /* v1.58 · lo que el formulario produce sin cambios */
+        const espBloques = existing ? hcEspecialidadFilas(existing) : []; /* v1.61 · apartado de la especialidad, solo lectura */
+        $("hc-sec-esp").hidden = !espBloques.length;
+        $("hc-jump-esp").hidden = !espBloques.length;
+        $("hc-b-esp").textContent = espBloques.map((b) => b.appNombre).join(", ");
+        $("hc-esp-body").innerHTML = espBloques.map((b) => '<div class="card-2" style="display:flex;flex-direction:column;gap:4px"><strong>' + esc(b.titulo) + "</strong>" +
+          b.filas.map(([l, v]) => "<div><strong>" + esc(l) + ":</strong> " + esc(v) + "</div>").join("") + "</div>").join("");
       }
 
       /* v1.58 · Editar la HC sin perder lo que el formulario no muestra. Al abrirla se guarda lo que el formulario produciría
