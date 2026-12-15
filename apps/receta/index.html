@@ -615,7 +615,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.40</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.41</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1119,7 +1119,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (147 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (149 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -1204,6 +1204,12 @@
         <div style="display:flex;align-items:center;gap:8px"><span class="badge" id="ca-estado">Programada</span><button type="button" class="icon-round" id="btn-ca-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       </div>
       <div class="card-2" id="ca-info" style="display:flex;flex-direction:column;gap:4px"></div>
+      <div class="btn-duo">
+        <button type="button" class="btn btn-primary" id="btn-ca-consulta"><svg class="ic"><use href="#i-plus"/></svg> Pasar a consulta</button>
+        <button type="button" class="btn btn-secondary" id="btn-ca-cobrar"><svg class="ic"><use href="#i-hist"/></svg> Cobrar</button>
+      </div>
+      <button type="button" class="btn btn-secondary" id="btn-ca-wa">Recordatorio por WhatsApp</button>
+      <p class="muted" style="margin:0;font-size:12px">El recordatorio lleva solo fecha, hora y lugar; nunca el motivo ni el diagnóstico.</p>
       <span class="mini-label">Cambiar estado</span>
       <div class="btn-row" id="ca-states"></div>
       <div class="btn-duo">
@@ -7768,6 +7774,57 @@
         $("modal-cita-acc").classList.add("open");
       }
       const citaSel = () => stateAgenda.items.find((x) => x.id === agSel) || null;
+
+      /* v1.41 · Bloque 5: recordatorio por WhatsApp solo con datos de logística (sin motivo, nota ni diagnóstico; LFPDPPP).
+         Pura: devuelve la liga wa.me con el texto listo; el médico decide si lo envía. */
+      function waNumeroMx(tel) {
+        let d = String(tel || "").replace(/\D/g, "");
+        if (d.length === 10) d = "52" + d;
+        else if (d.length === 13 && d.indexOf("521") === 0) d = "52" + d.slice(3);
+        return /^\d{11,15}$/.test(d) ? d : "";
+      }
+      function waRecordatorio(c, px, medico) {
+        const num = waNumeroMx(px && px.telefono);
+        if (!num) return { ok: false, error: "Agrega el teléfono del paciente en Pacientes para enviarle recordatorios." };
+        const m = medico || {};
+        const quien = m.nombre ? (m.tituloProf ? m.tituloProf + " " : "") + m.nombre : "su médico";
+        const texto = "Hola, le recordamos su cita con " + quien + " el " + fechaLarga(c.fecha) + " a las " + c.hora + " h" +
+          (m.unidad ? " en " + m.unidad : "") + (m.domicilio ? " (" + m.domicilio + ")" : "") + ". Si no puede asistir, por favor avísenos por este medio.";
+        return { ok: true, numero: num, texto, url: "https://wa.me/" + num + "?text=" + encodeURIComponent(texto) };
+      }
+      $("btn-ca-consulta").addEventListener("click", async () => {
+        const c = citaSel();
+        if (!c) return;
+        const px = c.pacienteId ? statePacientes.find((p) => p.id === c.pacienteId) : null;
+        if (!px) { showToast("Esta cita no está ligada a un paciente de tu cuenta. Regístralo en Pacientes."); return; }
+        if (c.estado === "programada") { try { await setCitaEstado(c.id, "atendida"); } catch (e) { showToast(e.message || "No se pudo marcar la cita."); return; } }
+        activePxId = px.id;
+        $("modal-cita-acc").classList.remove("open");
+        $("modal-agenda").classList.remove("open");
+        renderAll();
+        openNota(null, px.id);
+        showToast("Consulta de " + ((px.identificacion && px.identificacion.iniciales) || px.nombres) + ": cita marcada como atendida.");
+      });
+      $("btn-ca-cobrar").addEventListener("click", () => {
+        const c = citaSel();
+        if (!c) return;
+        const px = c.pacienteId ? statePacientes.find((p) => p.id === c.pacienteId) : null;
+        $("modal-cita-acc").classList.remove("open");
+        $("modal-agenda").classList.remove("open");
+        openCaja();
+        $("caja-concepto").value = c.tipo === "subsecuente" ? "Consulta subsecuente" : "Consulta";
+        if (px) $("caja-px").value = px.id;
+        if (stateCaja.ajustes.precioConsulta && !$("caja-monto").value) $("caja-monto").value = String(stateCaja.ajustes.precioConsulta);
+      });
+      $("btn-ca-wa").addEventListener("click", () => {
+        const c = citaSel();
+        if (!c) return;
+        const px = c.pacienteId ? statePacientes.find((p) => p.id === c.pacienteId) : null;
+        const r = waRecordatorio(c, px, readMedico());
+        if (!r.ok) { showToast(r.error); return; }
+        const w = window.open(r.url, "_blank", "noopener");
+        if (!w) window.location.href = r.url;
+      });
       $("btn-ca-close").addEventListener("click", () => $("modal-cita-acc").classList.remove("open"));
       $("btn-ca-cerrar").addEventListener("click", () => $("modal-cita-acc").classList.remove("open"));
       $("btn-ca-receta").addEventListener("click", () => {
@@ -8662,6 +8719,8 @@
           get "addNotaAdenda"() { return addNotaAdenda; },
           get "allergyDisplay"() { return allergyDisplay; },
           get "medsActivosPx"() { return medsActivosPx; },
+          get "waNumeroMx"() { return waNumeroMx; },
+          get "waRecordatorio"() { return waRecordatorio; },
           get "pdfEntrega"() { return pdfEntrega; },
           get "puedeCompartirPdf"() { return puedeCompartirPdf; },
           get "stateCaja"() { return stateCaja; }, set "stateCaja"(v) { stateCaja = v; },

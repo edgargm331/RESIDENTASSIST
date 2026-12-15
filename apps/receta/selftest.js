@@ -1700,6 +1700,19 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             /#modal-expediente \.exp-tl \{[^}]*max-height: none/.test(css) && /Nueva consulta/.test(($("btn-exp-nota") || {}).textContent || "");
         });
 
+        t("148. v1.41 Recordatorio por WhatsApp: número de México, sin motivo, nota ni diagnóstico y sin teléfono no hay liga", () => {
+          const c = { fecha: "2026-12-16", hora: "10:30", motivo: "DIAGNOSTICO_SECRETO", nota: "NOTA_PRIVADA", tipo: "primera" };
+          const med = { nombre: "Edgar Prueba", tituloProf: "Dr.", unidad: "Consultorio Centro", domicilio: "" };
+          const r = waRecordatorio(c, { telefono: "445 123 4567" }, med);
+          const dec = r.ok ? decodeURIComponent(r.url.split("?text=")[1]) : "";
+          const sinTel = waRecordatorio(c, { telefono: "" }, med);
+          return r.ok && r.numero === "524451234567" && /^https:\/\/wa\.me\/524451234567\?text=/.test(r.url) && /Dr\. Edgar Prueba/.test(dec) && /10:30 h/.test(dec) && /Consultorio Centro/.test(dec) &&
+            !/DIAGNOSTICO_SECRETO|NOTA_PRIVADA/.test(dec) && sinTel.ok === false && waNumeroMx("+52 1 445 123 4567") === "524451234567" && waNumeroMx("123") === "";
+        });
+
+        t("149. v1.41 La cita trae «Pasar a consulta», «Cobrar» y «Recordatorio por WhatsApp»", () =>
+          !!document.getElementById("btn-ca-consulta") && !!document.getElementById("btn-ca-cobrar") && !!document.getElementById("btn-ca-wa"));
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
