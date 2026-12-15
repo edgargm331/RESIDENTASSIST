@@ -1,9 +1,9 @@
-// sw.js — Service Worker Offline-First para Anest Assist v1.24
+// sw.js — Service Worker Offline-First para Anest Assist v1.25
 // Candado LFPDPPP: solo cachea archivos estáticos del mismo origen; CERO caché de API o POST.
 // Candado anti-puente (v64): solo guarda la raíz si es text/html real; no guarda redirecciones ni JSON ajenos.
 
-const CACHE_NAME = "anest-assist-v1.24";
-const CORE_ASSETS = ["./", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.1.js", "../../core/ra-scribe-1.1.css", "../../core/ra-study-link-1.0.js", "../../core/ra-study-link-1.0.css", "../../core/ra-hc-1.0.js", "../../core/ra-hc-ui-1.0.js", "../../core/ra-hc-ui-1.0.css"];
+const CACHE_NAME = "anest-assist-v1.25";
+const CORE_ASSETS = ["./", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.2.js", "../../core/ra-scribe-1.2.css", "../../core/ra-study-link-1.0.js", "../../core/ra-study-link-1.0.css", "../../core/ra-hc-1.0.js", "../../core/ra-hc-ui-1.0.js", "../../core/ra-hc-ui-1.0.css"];
 const OPTIONAL_ASSETS = ["./selftest.js", 
   "./index.html", "./manifest.json", "./icon.svg",
   "./icon-180.png", "./icon-192.png", "./icon-512.png",

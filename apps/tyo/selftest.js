@@ -1363,7 +1363,7 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
         try {
           const core = window.RACore;
           const rCore = window.RAScribe && core ? RAScribe.selfTest(core) : [];
-          const coreOk = rCore.length === 18 && rCore.every((x) => x.pass);
+          const coreOk = rCore.length === 20 && rCore.every((x) => x.pass);
           raScribeCtrl.open();
           const bAudio97 = Array.from(document.querySelectorAll(".ras-bg.open button")).find((x) => /Escuchar/.test(x.textContent || ""));
           const noRec0 = !Array.from(document.querySelectorAll(".ras-bg.open button")).some((x) => /Detener y transcribir/.test(x.textContent || ""));
@@ -1373,7 +1373,7 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
           const noRec1 = !Array.from(document.querySelectorAll(".ras-bg.open button")).some((x) => /Detener y transcribir/.test(x.textContent || ""));
           const bCan97 = Array.from(document.querySelectorAll(".ras-bg.open button")).find((x) => x.textContent === "Cancelar");
           if (bCan97) bCan97.click();
-          ok97 = !!(window.RAScribe && RAScribe.version === "1.1.0" && raScribeCtrl && coreOk && bAudio97 && noRec0 && hasConsent && noRec1);
+          ok97 = !!(window.RAScribe && RAScribe.version === "1.2.0" && raScribeCtrl && coreOk && bAudio97 && noRec0 && hasConsent && noRec1);
           det97 = "ver=" + (window.RAScribe && RAScribe.version) + " core=" + rCore.length + " consent=" + hasConsent;
         } catch (e) { det97 = "Error: " + e.message; }
         finally { try { raScribeCtrl.close(); } catch (_) {} }
@@ -1476,6 +1476,18 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
             if (!R || R.version !== "1.0.0") return false;
             const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
             return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
+          })(), "");
+
+        addTest("108. v78 Escriba 1.2: «Dictado del médico» y «Escuchar consulta», paso directo a redactar solo sin datos personales y micrófono viejo oculto cuando el puente está listo",
+          (() => {
+            if (!window.RAScribe || RAScribe.version !== "1.2.0" || !raScribeCtrl) return false;
+            raScribeCtrl.open();
+            const bs = Array.from(document.querySelectorAll(".ras-bg.open button"));
+            const dict = bs.find((x) => /Dictado del médico/.test(x.textContent || ""));
+            const esc = bs.find((x) => /Escuchar consulta/.test(x.textContent || ""));
+            const noRec = !bs.some((x) => /Detener y (transcribir|redactar)/.test(x.textContent || ""));
+            raScribeCtrl.close();
+            return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribeCtrl.refreshMic === "function";
           })(), "");
 
         const passed = tests.filter((t) => t.ok).length;

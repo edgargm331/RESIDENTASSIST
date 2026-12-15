@@ -107,9 +107,9 @@ window.RA_SELFTEST["oftalmo"] = function (__raAmbito) {
               FICHA_ORDEN[0] === "ficha-nombre" && $("btn-ficha-borrar-todos").closest(".modal-section") !== $("ficha-form");
           }],
           ["v1.14 Escriba 1.1: RAScribe 1.1 cargado, botón montado y autodiagnóstico del núcleo 18/18 con RACore", () => {
-            if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribe) return false;
+            if (!window.RAScribe || RAScribe.version !== "1.2.0" || !RAC || !raScribe) return false;
             const r = RAScribe.selfTest(RAC);
-            return r.length === 18 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
+            return r.length === 20 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
           }],
           ["v1.11 Escriba: secciones (incluidas las de Oftalmo) se agregan con etiqueta sin borrar la nota; vitales solo con cifra", () => {
             const box = $("nota-input"), fc = $("nv-fc"), ta = $("nv-ta"), pBox = box.value, pFc = fc.value, pTa = ta.value;
@@ -223,7 +223,7 @@ window.RA_SELFTEST["oftalmo"] = function (__raAmbito) {
             const x = new XMLHttpRequest(); x.open("GET", "./sw.js", false); x.send();
             return x.status === 200 && x.responseText.indexOf('const CACHE_NAME = "oftalmo-assist-v' + APP_META.version + '";') !== -1 && x.responseText.indexOf('k.startsWith("oftalmo-assist-")') !== -1 && x.responseText.indexOf('startsWith("mg-assist-")') === -1;
           }],
-          ["Versión 1.21 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.21" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.21") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.21") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
+          ["Versión 1.22 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.22" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.22") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.22") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
           ["Ficha: al cargar, el chip de paciente muestra las iniciales de la ficha activa", () => {
             const kf = KA("fichas"), ka = KA("active_ficha");
             const oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
@@ -524,6 +524,16 @@ window.RA_SELFTEST["oftalmo"] = function (__raAmbito) {
             if (!R || R.version !== "1.0.0") return false;
             const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
             return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
+          }],
+          ["v1.22 Escriba 1.2: «Dictado del médico» y «Escuchar consulta», paso directo a redactar solo sin datos personales y micrófono viejo oculto cuando el puente está listo", () => {
+            if (!window.RAScribe || RAScribe.version !== "1.2.0" || !raScribe) return false;
+            raScribe.open();
+            const bs = Array.from(document.querySelectorAll(".ras-bg.open button"));
+            const dict = bs.find((x) => /Dictado del médico/.test(x.textContent || ""));
+            const esc = bs.find((x) => /Escuchar consulta/.test(x.textContent || ""));
+            const noRec = !bs.some((x) => /Detener y (transcribir|redactar)/.test(x.textContent || ""));
+            raScribe.close();
+            return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribe.refreshMic === "function";
           }]
         ];
         return tests;

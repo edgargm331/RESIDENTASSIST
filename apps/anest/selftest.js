@@ -10,7 +10,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.24'", ANEST_CFG.cacheName === "anest-assist-v1.24");
+    t("01. CACHE_NAME === 'anest-assist-v1.25'", ANEST_CFG.cacheName === "anest-assist-v1.25");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -103,7 +103,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.24");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.25");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -509,9 +509,9 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
       } finally { ed.value = prev; }
     })());
     t("81. v1.19 Escriba 1.1: RAScribe 1.1.0, núcleo 18/18, botón Escuchar y consentimiento previo sin grabación activa", (function () {
-      if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribeCtrl) return false;
+      if (!window.RAScribe || RAScribe.version !== "1.2.0" || !RAC || !raScribeCtrl) return false;
       const r = RAScribe.selfTest(RAC);
-      if (r.length !== 18 || !r.every((x) => x.pass)) return false;
+      if (r.length !== 20 || !r.every((x) => x.pass)) return false;
       try {
         raScribeCtrl.open();
         const bAudio = Array.from(document.querySelectorAll(".ras-bg.open button")).find((x) => /Escuchar/.test(x.textContent || ""));
@@ -632,6 +632,16 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
           ed.value = prevTxt; raNotaPrev = sPrev; updatePatientStrip();
         }
       })());
+    t("94. v1.25 Escriba 1.2: «Dictado del médico» y «Escuchar consulta», paso directo a redactar solo sin datos personales y micrófono viejo oculto cuando el puente está listo", (function () {
+      if (!window.RAScribe || RAScribe.version !== "1.2.0" || !raScribeCtrl) return false;
+      raScribeCtrl.open();
+      const bs = Array.from(document.querySelectorAll(".ras-bg.open button"));
+      const dict = bs.find((x) => /Dictado del médico/.test(x.textContent || ""));
+      const esc = bs.find((x) => /Escuchar consulta/.test(x.textContent || ""));
+      const noRec = !bs.some((x) => /Detener y (transcribir|redactar)/.test(x.textContent || ""));
+      raScribeCtrl.close();
+      return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribeCtrl.refreshMic === "function";
+    })());
     return res;
   };
   }

@@ -554,9 +554,9 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
     })(), "");
 
     check("72. v1.15 Escriba 1.1: RAScribe 1.1.0, núcleo 18/18, botón Escuchar y consentimiento previo sin grabación activa", (function () {
-      if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribeCtrl) return false;
+      if (!window.RAScribe || RAScribe.version !== "1.2.0" || !RAC || !raScribeCtrl) return false;
       var r = RAScribe.selfTest(RAC), i;
-      if (!r || r.length !== 18) return false;
+      if (!r || r.length !== 20) return false;
       for (i = 0; i < r.length; i++) { if (!r[i].pass) return false; }
       try {
         raScribeCtrl.open();
@@ -731,6 +731,17 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
       if (!R || R.version !== "1.0.0") return false;
       var sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
       return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
+    })(), "");
+
+    check("86. v1.22 Escriba 1.2: «Dictado del médico» y «Escuchar consulta», paso directo a redactar solo sin datos personales y micrófono viejo oculto cuando el puente está listo", (function () {
+      if (!window.RAScribe || RAScribe.version !== "1.2.0" || !raScribeCtrl) return false;
+      raScribeCtrl.open();
+      var bs = Array.prototype.slice.call(document.querySelectorAll(".ras-bg.open button"));
+      var dict = bs.filter(function (x) { return /Dictado del médico/.test(x.textContent || ""); })[0];
+      var esc = bs.filter(function (x) { return /Escuchar consulta/.test(x.textContent || ""); })[0];
+      var noRec = !bs.some(function (x) { return /Detener y (transcribir|redactar)/.test(x.textContent || ""); });
+      raScribeCtrl.close();
+      return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribeCtrl.refreshMic === "function";
     })(), "");
 
     var passed = results.filter(function (r) { return r.pass; }).length;

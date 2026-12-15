@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Derma Assist v1.14 · Tema "Base44" (Núcleo Resident Assist)
+       Derma Assist v1.15 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -670,7 +670,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Derma</span>
-        <h1>Derma Assist <span class="spec-pill">v1.14</span></h1>
+        <h1>Derma Assist <span class="spec-pill">v1.15</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1246,7 +1246,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Derma Assist v1.14</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Derma Assist v1.15</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1320,7 +1320,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Derma Assist v1.14</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Derma Assist v1.15</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1360,8 +1360,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (101 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (101)</button>
+        <h4>Autodiagnóstico determinístico (102 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (102)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1460,12 +1460,12 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <link rel="stylesheet" href="../../core/ra-scribe-1.1.css">
+  <link rel="stylesheet" href="../../core/ra-scribe-1.2.css">
   <link rel="stylesheet" href="../../core/ra-study-link-1.0.css">
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css">
   <script src="../../core/ra-sheet-1.0.js"></script>
   <script src="../../core/ra-core-1.2.js"></script>
-  <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-scribe-1.2.js"></script>
   <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
@@ -1476,7 +1476,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → DERMA ASSIST)
       ======================================================= */
-      const APP_META = { id: "derma-assist", name: "Derma Assist", specialty: "dermatologia", version: "1.14", prefix: "ra_v1_" };
+      const APP_META = { id: "derma-assist", name: "Derma Assist", specialty: "dermatologia", version: "1.15", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -3776,7 +3776,7 @@
               "esp.tratamiento_topico": "nota-input#Vehículo y manejo tópico dictado"
             },
             readField: raScribeRead, writeField: raScribeWrite, addPendientes: raScribeAddPend, send: raScribeSend,
-            audio: { enabled: true }, transcribe: raScribeTranscribe
+            audio: { enabled: true }, dictadoListo: function () { try { return !!localStorage.getItem("ra_v1_proxy_url"); } catch (e) { return false; } }, transcribe: raScribeTranscribe
           });
         }
       } catch (_) { raScribe = null; }

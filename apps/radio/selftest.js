@@ -101,9 +101,9 @@ window.RA_SELFTEST["radio"] = function (__raAmbito) {
               FICHA_ORDEN[0] === "ficha-nombre" && $("btn-ficha-borrar-todos").closest(".modal-section") !== $("ficha-form");
           }],
           ["v1.11 Escriba 1.1: RAScribe 1.1 cargado, botón montado en #calc-informe y autodiagnóstico 18/18 con RACore", () => {
-            if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribe) return false;
+            if (!window.RAScribe || RAScribe.version !== "1.2.0" || !RAC || !raScribe) return false;
             const r = RAScribe.selfTest(RAC);
-            return r.length === 18 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
+            return r.length === 20 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
           }],
           ["v1.8 Escriba: secciones radiológicas se agregan con etiqueta al informe sin borrar texto previo y readField devuelve vacío", () => {
             const box = $("radio-informe-input"), prev = box.value;
@@ -401,6 +401,16 @@ window.RA_SELFTEST["radio"] = function (__raAmbito) {
               ed.value = ""; fichas = sF; activeFichaId = sA; updatePxIndicators();
               ed.value = prevTxt; raNotaPrev = sPrev; updatePxIndicators();
             }
+          }],
+          ["v1.18 Escriba 1.2: «Dictado del médico» y «Escuchar consulta», paso directo a redactar solo sin datos personales y micrófono viejo oculto cuando el puente está listo", () => {
+            if (!window.RAScribe || RAScribe.version !== "1.2.0" || !raScribe) return false;
+            raScribe.open();
+            const bs = Array.from(document.querySelectorAll(".ras-bg.open button"));
+            const dict = bs.find((x) => /Dictado del médico/.test(x.textContent || ""));
+            const esc = bs.find((x) => /Escuchar consulta/.test(x.textContent || ""));
+            const noRec = !bs.some((x) => /Detener y (transcribir|redactar)/.test(x.textContent || ""));
+            raScribe.close();
+            return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribe.refreshMic === "function";
           }]
         ];
         return tests;

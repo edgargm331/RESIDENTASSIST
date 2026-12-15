@@ -117,9 +117,9 @@ window.RA_SELFTEST["pedi"] = function (__raAmbito) {
               FICHA_ORDEN[0] === "ficha-nombre" && $("btn-ficha-borrar-todos").closest(".modal-section") !== $("ficha-form");
           }],
           ["v1.23 Escriba 1.1: RAScribe 1.1 cargado, botón montado y autodiagnóstico del núcleo 18/18 con RACore", () => {
-            if (!window.RAScribe || RAScribe.version !== "1.1.0" || !RAC || !raScribe) return false;
+            if (!window.RAScribe || RAScribe.version !== "1.2.0" || !RAC || !raScribe) return false;
             const r = RAScribe.selfTest(RAC);
-            return r.length === 18 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
+            return r.length === 20 && r.every((x) => x.pass) && !!document.querySelector("#nota-scribe-host .ras-launch") && typeof raScribe.purge === "function";
           }],
           ["v1.19 Escriba: una sección agrega con etiqueta sin borrar la nota; readField de pseudo-id da vacío; cifras (FC, peso, TA) solo si son válidas", () => {
             const box = $("nota-input"), fc = $("nv-fc"), ta = $("nv-ta"), pe = $("nv-peso"), pBox = box.value, pFc = fc.value, pTa = ta.value, pPe = pe.value;
@@ -585,6 +585,16 @@ window.RA_SELFTEST["pedi"] = function (__raAmbito) {
             if (!R || R.version !== "1.0.0") return false;
             const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
             return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
+          }],
+          ["v1.32 Escriba 1.2: «Dictado del médico» y «Escuchar consulta», paso directo a redactar solo sin datos personales y micrófono viejo oculto cuando el puente está listo", () => {
+            if (!window.RAScribe || RAScribe.version !== "1.2.0" || !raScribe) return false;
+            raScribe.open();
+            const bs = Array.from(document.querySelectorAll(".ras-bg.open button"));
+            const dict = bs.find((x) => /Dictado del médico/.test(x.textContent || ""));
+            const esc = bs.find((x) => /Escuchar consulta/.test(x.textContent || ""));
+            const noRec = !bs.some((x) => /Detener y (transcribir|redactar)/.test(x.textContent || ""));
+            raScribe.close();
+            return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribe.refreshMic === "function";
           }]
         ];
         return tests;
