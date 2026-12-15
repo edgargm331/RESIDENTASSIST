@@ -3540,7 +3540,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v78 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v79 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3589,7 +3589,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v78</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v79</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3719,9 +3719,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (108 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (109 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (108)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (109)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3933,8 +3933,8 @@
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "78",
-      versionLabel: "v78 Intuitiva",
+      version: "79",
+      versionLabel: "v79 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -15272,7 +15272,7 @@
         let rnd = "";
         try { const a = new Uint8Array(6); crypto.getRandomValues(a); rnd = Array.from(a, (x) => (x % 36).toString(36)).join(""); } catch (_) { rnd = Date.now().toString(36); }
         const now = Date.now();
-        return {
+        const nb = {
           formato: "ra-nota-borrador",
           version: "1.0.0",
           id: "nb_" + rnd.slice(0, 12),
@@ -15300,6 +15300,9 @@
             }
           }
         };
+        /* v79: el mismo paciente del Expediente (rxPacienteId vive en el item de tyo_fichas_v2) */
+        try { const it = fiRec && typeof loadFichaStore === "function" ? loadFichaStore().items.find((x) => x.id === fiRec.id) : null; if (it && it.rxPacienteId) nb.paciente.pacienteId = String(it.rxPacienteId); } catch (_) {}
+        return nb;
       }
       function raSendNotaToExpediente() {
         const b = raBuildNotaInboxPayload();
@@ -16750,6 +16753,96 @@
         return true;
       }
 
+      /* v79 · Bloque 5: viaje redondo con el Expediente del Recetario (docs/PLAN-VIAJE-REDONDO.md §5). «Atender en TyO» deja
+         los datos mínimos del paciente en sessionStorage (ra-atender 1.0.0, 10 min) y abre #atender: se leen una vez, se borran
+         y se crea o elige su ficha en la lista de la guardia. */
+      const RA_ATENDER_KEY = "ra_v1_receta_atender";
+      const RA_ALERGIA_TXT = { betalactamico_penicilina: "Penicilinas", betalactamico_cefalosporina: "Cefalosporinas", sulfonamida: "Sulfonamidas", aine: "AINE",
+        salicilato: "Salicilatos", pirazolona: "Metamizol (pirazolonas)", opioide: "Opioides", macrolido: "Macrólidos", fluoroquinolona: "Fluoroquinolonas", tetraciclina: "Tetraciclinas" };
+      function raLeerAtender(raw, nowMs) {
+        const now = Number.isFinite(nowMs) ? nowMs : Date.now();
+        const fail = (motivo) => ({ ok: false, motivo });
+        let o = null;
+        try { o = typeof raw === "string" ? (raw.length > 8192 ? null : JSON.parse(raw)) : raw; } catch (_) { o = null; }
+        if (!o || typeof o !== "object" || Array.isArray(o) || o.formato !== "ra-atender") return fail("Los datos del Expediente no se reconocen.");
+        if (typeof o.version !== "string" || !/^1\.\d{1,3}\.\d{1,3}$/.test(o.version)) return fail("Versión de datos del Expediente no compatible.");
+        if (o.destino !== "tyo") return fail("Estos datos eran para otra especialidad.");
+        const creado = Date.parse(o.creado), expira = Date.parse(o.expira);
+        if (!Number.isFinite(creado) || !Number.isFinite(expira) || expira <= now || expira - now > RA_NOTA_INBOX_TTL + 60000) return fail("Los datos del Expediente caducaron (duran 10 minutos). Vuelve a tocar «Atender en TyO».");
+        const P = o.paciente && typeof o.paciente === "object" ? o.paciente : {};
+        const txt = (s, max) => (typeof s === "string" ? s.replace(/[\u0000-\u001F\u007F-\u009F]/g, " ").trim().slice(0, max) : "");
+        const pos = (v, max) => (typeof v === "number" && Number.isFinite(v) && v > 0 && v <= max ? v : null);
+        const pid = typeof P.pacienteId === "string" && /^[A-Za-z0-9_-]{2,64}$/.test(P.pacienteId) ? P.pacienteId : "";
+        const nombre = txt(P.nombre, 80);
+        if (!pid || !nombre) return fail("Faltan datos del paciente.");
+        const A = P.alergias && typeof P.alergias === "object" ? P.alergias : {};
+        const clases = Array.isArray(A.clases) ? A.clases.filter((c) => typeof c === "string" && /^[a-z_]{2,40}$/.test(c)).slice(0, 12) : [];
+        const C = o.contexto && typeof o.contexto === "object" ? o.contexto : {};
+        const dx = Array.isArray(C.diagnosticos) ? C.diagnosticos.map((x) => txt(x, 120)).filter(Boolean) : [];
+        return { ok: true, p: { pacienteId: pid, nombre, edad: pos(P.edad, 120), sexo: P.sexo === "F" || P.sexo === "M" ? P.sexo : "", pesoKg: pos(P.pesoKg, 300), tallaCm: pos(P.tallaCm, 250),
+          alergias: (txt(A.texto, 120) || clases.map((c) => RA_ALERGIA_TXT[c] || c).join(", ")).slice(0, 120), alergiaBL: clases.some((c) => /^betalactamico/.test(c)),
+          embarazo: P.embarazo === true, lactancia: P.lactancia === true, dx: dx[0] || "" } };
+      }
+      /* Pura sobre una copia de la lista: el item que se usará (el mismo por pacienteId o nombre; si no, uno nuevo). Completa lo
+         que falte sin borrar; sin alergias en el Expediente no marca «niega». */
+      function raItemDesdeAtender(p, store, ahoraMs) {
+        const now = Number.isFinite(ahoraMs) ? ahoraMs : Date.now();
+        const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+        const items = store && Array.isArray(store.items) ? store.items : [];
+        const prev = items.find((it) => it && it.rxPacienteId === p.pacienteId) || items.find((it) => it && it.data && norm(it.data.nombre) === norm(p.nombre)) || null;
+        if (prev) {
+          const dd = normalizeFicha(prev.data);
+          if (dd.edad === "" && p.edad) { dd.edad = p.edad; dd.edadUnidad = "a"; }
+          if (!dd.sexo && p.sexo) dd.sexo = p.sexo;
+          if (dd.peso === "" && p.pesoKg) dd.peso = p.pesoKg;
+          if (dd.talla === "" && p.tallaCm) dd.talla = p.tallaCm;
+          if (!dd.dx && p.dx) dd.dx = p.dx;
+          if (!dd.alergiaEstado && p.alergias) { dd.alergiaEstado = "si"; dd.alergias = p.alergias; dd.alergiaBetalact = p.alergiaBL; }
+          return { item: Object.assign({}, prev, { data: dd, rxPacienteId: p.pacienteId }), nuevo: false };
+        }
+        if (items.length >= FICHA_MAX_PATIENTS) return { error: "Tu lista de pacientes está llena (" + FICHA_MAX_PATIENTS + "). Da de alta a alguno y vuelve a tocar «Atender en TyO»." };
+        const data = normalizeFicha({ nombre: p.nombre, edad: p.edad || "", edadUnidad: "a", sexo: p.sexo, peso: p.pesoKg || "", talla: p.tallaCm || "", dx: p.dx,
+          alergiaEstado: p.alergias ? "si" : "", alergias: p.alergias, alergiaBetalact: p.alergiaBL,
+          embarazo: p.sexo === "F" ? (p.embarazo ? "embarazo" : (p.lactancia ? "lactancia" : "")) : "" });
+        return { item: { id: fichaNewId(), savedAt: now, ttlHours: 24, data, rxPacienteId: p.pacienteId }, nuevo: true };
+      }
+      function raAtenderDesdeExpediente() {
+        let raw = null;
+        try { raw = sessionStorage.getItem(RA_ATENDER_KEY); sessionStorage.removeItem(RA_ATENDER_KEY); } catch (_) {}
+        if (!raw) { showToast("No llegaron datos del Expediente (duran 10 minutos). Vuelve a tocar «Atender en TyO»."); return false; }
+        const v = raLeerAtender(raw, Date.now());
+        if (!v.ok) { showToast(v.motivo); return false; }
+        const store = loadFichaStore();
+        const current = store.items.find((x) => x.id === store.activeId);
+        if (!current && snapshotHasData(captureWorkSnapshot())) {
+          showToast("Tienes una nota o laboratorios sin paciente en pantalla. Guárdalos en una ficha o bórralos, y vuelve a tocar «Atender en TyO» en el Expediente.");
+          return false;
+        }
+        const r = raItemDesdeAtender(v.p, store, Date.now());
+        if (r.error) { showToast(r.error); return false; }
+        const idx = store.items.findIndex((x) => x.id === r.item.id);
+        if (idx >= 0) store.items[idx] = r.item; else store.items.push(r.item);
+        saveFichaStore(store);
+        raScribePurge();
+        if (store.activeId !== r.item.id) {
+          if (!switchFichaPatient(r.item.id)) return false;
+        } else {
+          applyFichaToApp(normalizeFicha(r.item.data), true);
+          updateFichaChip();
+        }
+        showToast((r.nuevo ? "Paciente agregado desde tu Expediente: " : "Atendiendo desde tu Expediente: ") + r.item.data.nombre + ".");
+        return true;
+      }
+      function raAtenderHash() {
+        if (location.hash !== "#atender") return;
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+        raAtenderDesdeExpediente();
+      }
+      function initAtenderV79() {
+        raAtenderHash();
+        window.addEventListener("hashchange", raAtenderHash);
+      }
+
       function fichaInitials(nombre) {
         return String(nombre || "").trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join("");
       }
@@ -17599,6 +17692,10 @@
           get "moduleOverrides"() { return moduleOverrides; }, set "moduleOverrides"(v) { moduleOverrides = v; },
           get "nPts"() { return nPts; },
           get "normalizeFicha"() { return normalizeFicha; },
+          get "raLeerAtender"() { return raLeerAtender; },
+          get "raItemDesdeAtender"() { return raItemDesdeAtender; },
+          get "initAtenderV79"() { return initAtenderV79; },
+          get "FICHA_MAX_PATIENTS"() { return FICHA_MAX_PATIENTS; },
           get "normalizeGeminiAudioMime"() { return normalizeGeminiAudioMime; },
           get "notaPdfFileName"() { return notaPdfFileName; },
           get "notaPdfParse"() { return notaPdfParse; },
@@ -20083,6 +20180,7 @@
         ["Pulido v37", initPulidoV37],
         ["Clasificación de fracturas v68", initClasifV68],
         ["Escriba clínico v71", initRaScribeV71],
+        ["Viaje redondo v79", initAtenderV79],
         ["Módulos v26", initModulesV26] /* siempre al final */
       ].forEach(([name, fn]) => runInit(name, fn));
 

@@ -1954,7 +1954,20 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             if (pH === null) localStorage.removeItem(kH); else localStorage.setItem(kH, pH);
             if (pE === null) localStorage.removeItem(kE); else localStorage.setItem(kE, pE);
           }
-          return !!b && b.destino === "anest" && b.paciente.nombre === "L.M." && !/Laura|Martínez/.test(JSON.stringify(b)) && Object.keys(ATENDER_APPS).length === 14 && pref === "anest";
+          return !!b && b.destino === "anest" && b.paciente.nombre === "L.M." && !/Laura|Martínez/.test(JSON.stringify(b)) && Object.keys(ATENDER_APPS).length >= 14 && pref === "anest";
+        });
+
+        t("164. v1.56 «Atender en TyO» (15 de 15 especialidades): TyO recibe el nombre completo; la preferida reconoce Traumatología y Ortopedia", () => {
+          const px = normalizePaciente({ id: "px_vr15", nombres: "Ana", apellidos: "Ruiz Prueba", edad: 40, sexo: "F" });
+          const b = buildAtenderPayload(px, "tyo");
+          const kH = "ra_v1_hub_escriba_app", kE = "ra_v1_med_especialidad", pH = localStorage.getItem(kH), pE = localStorage.getItem(kE);
+          let pref = "";
+          try { localStorage.removeItem(kH); localStorage.setItem(kE, "Traumatología y Ortopedia"); pref = atenderAppPreferida(); }
+          finally {
+            if (pH === null) localStorage.removeItem(kH); else localStorage.setItem(kH, pH);
+            if (pE === null) localStorage.removeItem(kE); else localStorage.setItem(kE, pE);
+          }
+          return !!b && b.destino === "tyo" && b.paciente.nombre === "Ana Ruiz Prueba" && Object.keys(ATENDER_APPS).length === 15 && pref === "tyo";
         });
 
         const passCount = res.filter((x) => x.pass).length;

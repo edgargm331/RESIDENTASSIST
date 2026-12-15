@@ -626,7 +626,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.55</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.56</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1139,7 +1139,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (163 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (164 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -6521,7 +6521,7 @@
          mínimos del paciente en sessionStorage (contrato ra-atender 1.0.0, 10 minutos, la especialidad lo borra al leerlo) y
          abre ../mg/#atender. Nunca folio, CURP, teléfono ni fecha de nacimiento. Solo apps que ya entienden #atender. */
       const ATENDER_KEY = "ra_v1_receta_atender";
-      const ATENDER_APPS = { mg: "MG", gyo: "GyO", mi: "MI", pedi: "Pedi", cx: "Cx", orl: "ORL", derma: "Derma", oftalmo: "Oftalmo", uci: "UCI", radio: "Radio", psiq: "Psiq", urg: "Urg", geri: "Geri", anest: "Anest" }; /* v1.49–v1.55: fase C */
+      const ATENDER_APPS = { mg: "MG", gyo: "GyO", mi: "MI", pedi: "Pedi", cx: "Cx", orl: "ORL", derma: "Derma", oftalmo: "Oftalmo", uci: "UCI", radio: "Radio", psiq: "Psiq", urg: "Urg", geri: "Geri", anest: "Anest", tyo: "TyO" }; /* v1.49–v1.56: fase C completa */
       /* v1.49 · por defecto: donde «Grabar consulta» abre el Escriba (Hub), si no la especialidad del Perfil, si no MG */
       function atenderAppPreferida() {
         let pref = "";
@@ -6541,6 +6541,7 @@
         if (/urgenc/.test(esp)) return "urg"; /* v1.53 */
         if (/geriatr/.test(esp)) return "geri"; /* v1.54 */
         if (/anestesi/.test(esp)) return "anest"; /* v1.55 */
+        if (/traumatolog|ortoped/.test(esp)) return "tyo"; /* v1.56 */
         return "mg";
       }
       function renderAtenderUi() {

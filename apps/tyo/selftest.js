@@ -1489,6 +1489,24 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
             raScribeCtrl.close();
             return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribeCtrl.refreshMic === "function";
           })(), "");
+        addTest("109. v79 Viaje redondo: «Atender en TyO» crea o elige al paciente (rxPacienteId en el item, sin «niega» en alergias) y la nota regresa con su pacienteId",
+          (() => {
+            const now = Date.now();
+            const base = { formato: "ra-atender", version: "1.0.0", id: "at_prueba0001", creado: new Date(now).toISOString(), expira: new Date(now + 5 * 60000).toISOString(), destino: "tyo",
+              paciente: { pacienteId: "px_vr13", nombre: "Ana Ruiz Prueba", edad: 40, sexo: "F", pesoKg: 60, tallaCm: 160, alergias: { clases: ["betalactamico_penicilina"], texto: "" } },
+              contexto: { diagnosticos: ["Fractura de radio distal"] } };
+            const ok = raLeerAtender(JSON.stringify(base), now), otra = raLeerAtender(JSON.stringify(Object.assign({}, base, { destino: "mg" })), now);
+            if (!ok.ok || otra.ok) return false;
+            const nuevo = raItemDesdeAtender(ok.p, { items: [] }, now);
+            const sinAlg = raItemDesdeAtender(raLeerAtender(JSON.stringify(Object.assign({}, base, { paciente: { pacienteId: "px_vr14", nombre: "Luis Prueba", sexo: "M" } })), now).p, { items: [] }, now);
+            const mismo = raItemDesdeAtender(ok.p, { items: [{ id: "p1", savedAt: now, ttlHours: 24, data: { nombre: "ana ruiz  prueba", edad: 41, alergiaEstado: "niega" } }] }, now);
+            const lleno = raItemDesdeAtender(ok.p, { items: Array.from({ length: FICHA_MAX_PATIENTS }, (_, i) => ({ id: "x" + i, savedAt: now, ttlHours: 24, data: { nombre: "P" + i } })) }, now);
+            const d0 = nuevo.item.data;
+            return nuevo.nuevo && nuevo.item.rxPacienteId === "px_vr13" && d0.nombre === "Ana Ruiz Prueba" && d0.edad === 40 && d0.edadUnidad === "a" && d0.sexo === "F" &&
+              d0.peso === 60 && d0.talla === 160 && d0.alergiaEstado === "si" && d0.alergias === "Penicilinas" && d0.alergiaBetalact === true && d0.dx === "Fractura de radio distal" &&
+              d0.embarazo === "" && sinAlg.item.data.alergiaEstado === "" && !mismo.nuevo && mismo.item.id === "p1" && mismo.item.data.edad === 41 &&
+              mismo.item.data.alergiaEstado === "niega" && mismo.item.rxPacienteId === "px_vr13" && !!lleno.error && typeof initAtenderV79 === "function";
+          })(), "");
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
