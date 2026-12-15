@@ -1,8 +1,9 @@
 // Prueba E2E Hub v0.29 «Guardia primero»: vistas con barra inferior en 390 px y Hub clásico en computadora.
-// Hub v0.33: modo Consultorio elegible (Plan Consultorio pasos 1 y 2).
+// Hub v0.33: modo Consultorio elegible (Plan Consultorio pasos 1 y 2). Hub v0.34: alta en 3 pantallas. Hub v0.35: Copiloto clínico.
 // Uso: BASE=http://localhost:8111 node pruebas/e2e_hub_v029.cjs
 const { launch } = require('./_pw.cjs');
 const BASE = process.env.BASE || 'http://localhost:8111';
+const PUENTE = process.env.PUENTE || 'http://localhost:8788', TOKEN = 'token-ra-prueba-0123456789'; // Hub v0.35: Copiloto con el puente local
 let pass = 0, fail = 0;
 const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((cond ? '✅ ' : '❌ ') + name + (extra ? '  — ' + extra : '')); };
 
@@ -28,8 +29,8 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       launches: document.querySelectorAll('#spec-grid [data-launch]').length,
       ls: Object.keys(localStorage).filter((k) => !/^(ra_v1_theme|tyo_theme_v2|tyo_dark)$/.test(k)).length
     }));
-    ok('Hub v0.34 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.34' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
-    ok('Hub v0.34 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
+    ok('Hub v0.35 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.35' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
+    ok('Hub v0.35 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
     ok('Inicio cabe en ~1 pantalla (≤ 1.3 × 844 px) con 8 accesos en «Tus apps»', boot.h <= 1100 && boot.quick === 8, 'h=' + boot.h + ', quick=' + boot.quick);
     ok('Saludo y línea de plan sincronizada con #hub-plan-pill', /^Buen(os|as) /.test(boot.greet) && boot.planMini === 'Gratis Offline', boot.greet + ' | ' + boot.planMini);
     ok('Barra de sesión vive en «Más» en móvil y siguen las 21 apps; arranque sin claves nuevas (solo las de tema de siempre)', boot.barInMas && boot.launches === 21 && boot.ls === 0, 'ls=' + boot.ls);
@@ -118,7 +119,7 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
     await c.waitForSelector('#modal-accion.open', { timeout: 4000 });
     const hoja = await c.evaluate(() => Array.from(document.querySelectorAll('#modal-accion [data-accion]')).map((a) => [a.dataset.accion, a.getAttribute('href')]));
     const permitidas = ['estudios', 'receta', 'cita', 'nota', 'informe', 'paciente'];
-    ok('(+) abre «¿Qué quieres hacer?» con 7 opciones que abren funciones existentes (Recetario #accion=, Escriba #dictar)', hoja.length === 7 && hoja.every(([acc, href]) => acc === 'dictar' ? /^\.\/apps\/[a-z]+\/#dictar$/.test(href) : (permitidas.includes(acc) && href === './apps/receta/#accion=' + acc)), JSON.stringify(hoja));
+    ok('(+) abre «¿Qué quieres hacer?» con 8 opciones que abren funciones existentes (Recetario #accion=, Escriba #dictar, Copiloto)', hoja.length === 8 && hoja.every(([acc, href]) => acc === 'copiloto' ? href === null : (acc === 'dictar' ? /^\.\/apps\/[a-z]+\/#dictar$/.test(href) : (permitidas.includes(acc) && href === './apps/receta/#accion=' + acc))), JSON.stringify(hoja));
     await c.selectOption('#accion-escriba-app', 'pedi');
     const escApp = await c.evaluate(() => ({ href: document.getElementById('accion-dictar').getAttribute('href'), key: localStorage.getItem('ra_v1_hub_escriba_app') }));
     ok('«Grabar consulta» abre el Escriba de la especialidad elegida (ra_v1_hub_escriba_app)', escApp.href === './apps/pedi/#dictar' && escApp.key === 'pedi', JSON.stringify(escApp));
@@ -146,6 +147,44 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
     const back = await c.evaluate(() => ({ modo: localStorage.getItem('ra_v1_hub_modo'), view: document.body.dataset.raView, guardVis: getComputedStyle(document.getElementById('ra-tabbar')).display, cieInTab: !!document.querySelector('#ra-tabbar #btn-cie10') }));
     ok('El modo se recuerda al recargar y volver a Guardia restaura Inicio y la barra de 5 pestañas con CIE-10', recarga.cls && recarga.view === 'agenda' && back.modo === 'guardia' && back.view === 'inicio' && back.guardVis === 'flex' && back.cieInTab, JSON.stringify({ recarga, back }));
     await ctxC.close();
+
+    // ---------- Hub v0.35 · Copiloto clínico sin identificadores (Plan Consultorio paso 5) ----------
+    const ctxP = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const cp = await ctxP.newPage();
+    cp.on('pageerror', (e) => errs.push('copiloto: ' + e.message));
+    const salidas = [];
+    cp.on('request', (r) => { if (r.method() === 'POST') salidas.push(r.postData() || ''); });
+    await cp.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const ls0 = await cp.evaluate(() => Object.keys(localStorage).sort().join(','));
+    const arranque = await cp.evaluate(() => ({ core: !!window.RACore, cop: !!window.RACopiloto }));
+    const preguntaConDatos = 'Paciente: José Pérez López, CURP XEXX010101HNEXXXA4, tel 449 000 0000. ¿Tratamiento de faringoamigdalitis estreptocócica?';
+    await cp.click('.ra-tab[data-ra-tab="mas"]');
+    await cp.click('#btn-open-copiloto');
+    await cp.waitForSelector('#modal-copiloto.open', { timeout: 4000 });
+    await cp.waitForFunction(() => !!window.RACopiloto && !!window.RACore, null, { timeout: 8000 });
+    await cp.fill('#cop-q', preguntaConDatos);
+    await cp.click('#btn-cop-revisar');
+    const rev = await cp.evaluate(() => ({ vis: document.getElementById('cop-step-rev').getClientRects().length > 0, pre: document.getElementById('cop-pre').textContent, red: document.getElementById('cop-redact').textContent }));
+    ok('Copiloto: carga bajo demanda, limpia en el teléfono y muestra «Esto es exactamente lo que va a la IA» antes de enviar', !arranque.core && !arranque.cop && rev.vis && !/José|Pérez|XEXX010101|449 000 0000/.test(rev.pre) && /Se ocultaron \d+ dato/.test(rev.red) && salidas.length === 0, JSON.stringify({ arranque, rev, salidas: salidas.length }));
+    await cp.click('#btn-cop-enviar');
+    await cp.waitForSelector('#modal-settings.open', { timeout: 4000 });
+    ok('Copiloto sin puente configurado: no envía nada y abre Ajustes', salidas.length === 0);
+    await cp.click('#btn-close-settings');
+    await cp.evaluate(([u, t]) => { localStorage.setItem('ra_v1_proxy_url', u); localStorage.setItem('ra_v1_proxy_token', t); }, [PUENTE, TOKEN]);
+    await cp.click('#btn-open-copiloto');
+    await cp.waitForSelector('#modal-copiloto.open', { timeout: 4000 });
+    await cp.fill('#cop-q', preguntaConDatos);
+    await cp.click('#btn-cop-revisar');
+    await cp.click('#btn-cop-enviar');
+    await cp.waitForFunction(() => !document.getElementById('cop-step-res').classList.contains('hidden'), null, { timeout: 15000 }).catch(() => {});
+    const resp = await cp.evaluate(() => ({ txt: document.getElementById('cop-res').textContent, aviso: (document.querySelector('#cop-step-res .cop-aviso') || {}).textContent || '', vis: !document.getElementById('cop-step-res').classList.contains('hidden') }));
+    const enviado = salidas.join('\n');
+    const ls1 = await cp.evaluate(() => Object.keys(localStorage).filter((k) => !/^ra_v1_proxy_(url|token)$/.test(k)).sort().join(','));
+    ok('Copiloto responde por el puente como borrador y lo que salió no lleva nombre, CURP ni teléfono; no guarda nada', resp.vis && /\S/.test(resp.txt) && /Borrador de IA/.test(resp.aviso) && /"task":"copiloto"/.test(enviado) && !/José|Pérez|XEXX010101|449 000 0000/.test(enviado) && ls1 === ls0, JSON.stringify({ resp: { vis: resp.vis, txt: resp.txt.slice(0, 60) }, ls0, ls1 }));
+    await cp.click('#btn-close-copiloto');
+    const limpio = await cp.evaluate(() => ({ q: document.getElementById('cop-q').value, res: document.getElementById('cop-res').textContent }));
+    ok('Al cerrar el Copiloto se borra la pregunta y la respuesta de la pantalla', limpio.q === '' && limpio.res === '', JSON.stringify(limpio));
+    await ctxP.close();
 
     // Bienvenida en 30 s: franja compacta visible sin perfil (0 claves nuevas), guarda nombre/cédula/esp favorita y «Saltar» oculta sin ruido
     const ctxW = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
