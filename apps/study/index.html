@@ -396,7 +396,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.18</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.19</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -419,20 +419,37 @@
     <!-- Temario -->
     <section class="tab-panel" id="tab-temario">
       <div class="pad">
-        <h2 class="page-title">Galería de estudio</h2>
-        <p class="page-sub" id="temario-sub">Organizado por unidad y año de residencia.</p>
-        <div class="ra-seg2" id="atlas-tabs" role="group" aria-label="Vista del temario" hidden>
-          <button type="button" data-vista="resumenes">Resúmenes</button>
-          <button type="button" data-vista="compendio">Temario completo</button>
+        <div class="library-heading">
+          <h2 class="page-title" id="nombre-biblioteca">Biblioteca</h2>
+          <p class="page-sub" id="temario-sub"></p>
         </div>
-        <div class="field" style="margin-top:14px"><input type="search" id="temario-q" placeholder="Busca tema o evidencia aprobada…" autocomplete="off" aria-label="Buscar tema o evidencia aprobada" /></div>
-        <div class="chips" id="temario-anios"></div>
-        <div class="gallery-filters">
-          <select id="galeria-anio" class="reader-select" aria-label="Año de residencia" hidden></select>
-        <select id="galeria-filtro" class="reader-select" aria-label="Elegir bloque de estudio" hidden></select>
+        <div class="library-search" role="search">
+          <label class="busqueda-principal"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" id="temario-q" autocomplete="off" aria-label="Buscar en la biblioteca" placeholder="Buscar un tema…" enterkeyhint="search" />
+          </label>
+          <button id="filtros-toggle" type="button" aria-expanded="false" aria-controls="panel-filtros">
+            <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+            <span>Filtros</span>
+          </button>
         </div>
+        <div id="panel-filtros" hidden>
+          <div class="ra-seg2" id="atlas-tabs" role="group" aria-label="Vista de la biblioteca" hidden>
+            <button type="button" data-vista="resumenes">Material disponible</button>
+            <button type="button" data-vista="compendio">Temario completo</button>
+          </div>
+          <div class="chips" id="temario-anios"></div>
+          <div class="gallery-filters">
+            <select id="galeria-anio" class="reader-select" aria-label="Año de residencia" hidden></select>
+            <select id="galeria-filtro" class="reader-select" aria-label="Elegir bloque de estudio" hidden></select>
+          </div>
+        </div>
+        <div id="filtro-actual" hidden></div>
+        <div id="volver-lectura" hidden></div>
         <div id="atlas-status" role="status" aria-atomic="true" class="cfg-help"></div>
-        <div id="temario-list"></div>
+        <div class="library-shelf">
+          <nav id="indice-biblioteca" aria-label="Ir a un bloque" hidden></nav>
+          <div id="temario-list"></div>
+        </div>
         <section class="card evidence-card" hidden aria-labelledby="evidence-title">
           <h3 id="evidence-title">Coincidencias en contenido aprobado</h3>
           <p class="cfg-help">Búsqueda local en los resúmenes aprobados de 15 especialidades. Muestra citas y fuentes; no envía la consulta ni genera recomendaciones con IA.</p>
@@ -445,17 +462,23 @@
     <!-- Tema -->
     <section class="tab-panel" id="tab-tema">
       <div class="pad">
-        <div class="reader-nav ra-hide-foco"><button type="button" class="back" id="tema-back"><svg class="ic"><use href="#i-left"/></svg>Galería</button>
-          <div class="reader-zoom" role="group" aria-label="Tamaño del texto">
-            <button type="button" id="lector-menos" aria-label="Reducir letra">A−</button>
-            <output id="lector-tamano" aria-live="polite"></output>
-            <button type="button" id="lector-mas" aria-label="Aumentar letra">A+</button>
-          </div>
+        <div class="reader-nav ra-hide-foco">
+          <button type="button" class="back" id="tema-back"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Biblioteca</button>
+          <div id="indice-fijo"></div>
+          <details class="opciones-letra" id="opciones-letra">
+            <summary aria-label="Opciones de lectura" title="Tamaño del texto">Aa</summary>
+            <div class="reader-zoom" role="group" aria-label="Tamaño del texto">
+              <button type="button" id="lector-menos" aria-label="Reducir letra">A−</button>
+              <output id="lector-tamano" aria-live="polite"></output>
+              <button type="button" id="lector-mas" aria-label="Aumentar letra">A+</button>
+            </div>
+          </details>
+          <span class="avance-lector" aria-hidden="true"></span>
         </div>
-        <h2 class="page-title ra-hide-foco" id="tema-title" tabindex="-1">Tema</h2>
         <div class="tags ra-hide-foco" id="tema-tags"></div>
+        <h2 class="page-title ra-hide-foco" id="tema-title" tabindex="-1">Tema</h2>
         <div class="seg ra-hide-foco" id="tema-seg" role="group" aria-label="Actividad del tema">
-          <button type="button" data-modo="resumen" class="on">Resumen</button>
+          <button type="button" data-modo="resumen" class="on">Leer</button>
           <button type="button" data-modo="tarjetas">Tarjetas</button>
           <button type="button" data-modo="preguntas">Preguntas</button>
           <button type="button" data-modo="caso">Caso</button>
@@ -538,19 +561,19 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.18</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.19</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.18 · Offline · 120 temas aprobados · Compendio ilustrado</div>
+    <div class="app-foot">Resident Study v1.19 · Offline · 120 temas aprobados · Compendio ilustrado</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
     <div class="bottom-nav-in">
-      <button type="button" class="nav-btn active" data-tab="inicio"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span>Inicio</button>
-      <button type="button" class="nav-btn" data-tab="temario"><span class="ico"><svg class="ic"><use href="#i-book"/></svg></span>Galería</button>
+      <button type="button" class="nav-btn active" data-tab="temario"><span class="ico"><svg class="ic"><use href="#i-book"/></svg></span>Biblioteca</button>
+      <button type="button" class="nav-btn" data-tab="inicio"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span>Progreso</button>
       <button type="button" class="nav-btn" data-tab="repaso"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg><span class="nav-count hidden" id="nav-due"></span></span>Practicar</button>
       <button type="button" class="nav-btn" data-tab="plan"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span>Plan</button>
       <button type="button" class="nav-btn" data-tab="ajustes"><span class="ico"><svg class="ic"><use href="#i-settings"/></svg></span>Más</button>
@@ -570,6 +593,7 @@
   <script src="../../core/ra-core-1.1.js"></script>
   <script src="../../core/ra-ritmo-1.0.js"></script>
   <script src="../../core/ra-rag-search-1.0.js"></script>
+  <script src="./biblioteca.js"></script>
   <script src="./laboratorios.js"></script>
   <script>
   /* RA_FLOW 1.0 · capa común de interacción de Study, ENARM y USMLE (sin red, sin diálogos nativos) */
@@ -677,7 +701,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.18", cacheName: "study-v1.18", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.19", cacheName: "study-v1.19", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -976,19 +1000,25 @@
       if (/^".*"$/.test(nom)) { try { nom = JSON.parse(nom); } catch (_) {} }
       return base + (nom ? ", " + nom : "") + (S.mod ? " · " + S.mod.corto : "");
     }
-    function topicRow(slug) {
-      const t = S.temas[slug]; if (!t) return "";
-      const p = prog(slug); const est = p.estado || "";
-      const lbl = { visto: "Visto", repasar: "Por repasar", dominado: "Dominado" }[est] || "Nuevo";
-      const q = p.q && p.q.n ? " · " + pct(p.q.ok, p.q.n) + " % aciertos" : "";
-      if (t.ilustracion && safeSlugToken(slug)) {
-        return '<button type="button" class="topic" data-slug="' + esc(slug) + '">' +
-          '<img class="topic-art" loading="lazy" width="420" height="268" alt="" src="./galeria/' + esc(slug) + '.svg">' +
-          '<span class="topic-main"><span class="topic-title">' + esc(t.titulo) + '</span><span class="topic-sub">' +
-          '<span class="topic-duration">' + iconoClase + 'Clase ' + relojClase(t.video?.segundos) + '</span>' +
-          '<span>' + esc(lbl) + q + '</span></span></span></button>';
-      }
-      return '<button type="button" class="topic" data-slug="' + esc(slug) + '"><span class="dot ' + esc(est) + '" aria-hidden="true"></span><span class="topic-main"><span class="topic-title">' + esc(t.titulo) + '</span><span class="topic-sub">' + esc(t.anio) + (t.estado === "educativo" ? " · Video" : "") + " · " + esc(lbl) + " · " + t.tarjetas.length + " tarjetas · " + t.preguntas.length + " preguntas" + q + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
+    function topicRow(slug, apartado = null) {
+      const t = S.temas[slug];
+      if (!t) return "";
+      const p = prog(slug);
+      const estado = { visto: "Visto", repasar: "Por repasar", dominado: "Dominado" }[p.estado];
+      const seccion = Number.isInteger(apartado) && t.resumen.secciones[apartado];
+      const imagen = t.ilustracion && safeSlugToken(slug);
+      let ayuda = imagen ? '<span class="topic-duration">' + iconoClase + 'Clase ' + relojClase(t.video?.segundos) + '</span>' :
+        '<span>' + esc(t.anio) + ' · Resumen</span>';
+      if (estado) ayuda += '<span>' + esc(estado) + '</span>';
+      if (p.q?.n) ayuda += '<span>' + pct(p.q.ok, p.q.n) + ' % aciertos</span>';
+      return '<button type="button" class="topic" data-slug="' + esc(slug) + '"' +
+        (seccion ? ' data-apartado="' + apartado + '"' : "") + '>' +
+        (imagen ? window.RABiblioteca.miniatura(t) :
+          '<span class="dot ' + esc(p.estado || "") + '" aria-hidden="true"></span>') +
+        '<span class="topic-main"><span class="topic-title">' + esc(t.titulo) + '</span>' +
+        (seccion ? '<span class="directo-apartado">Ir a ' + esc(seccion.titulo) + '</span>' : "") +
+        '<span class="topic-sub">' + ayuda + '</span></span>' +
+        '<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>';
     }
     function renderInicio() {
       $("header-greeting").textContent = saludo();
@@ -997,16 +1027,10 @@
       $("home-mod-tag").textContent = S.mod.nombre;
       $("home-title").textContent = pf.modo === "especialista" ? "Actualización y recertificación" : "Tu estudio de " + pf.anio;
       if (S.errores.length) body.push('<div class="alert danger"><b>Contenido con problemas:</b><ul>' + S.errores.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>");
-      body.push('<button class="topic" id="abrir-galeria" type="button"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span class="topic-main"><span class="topic-title">' +
-        (atlas.lecciones.length ? 'Resúmenes y videoclases' : 'Galería de resúmenes') + '</span><span class="topic-sub">' +
-        (atlas.lecciones.length ? atlas.lecciones.length + ' clases ilustradas · ' : '') + temasCargados().length + ' temas del banco</span></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>');
       const hechas = hechasHoy(), rch = rachaStudy(), ses = leerSesion();
       body.push('<div class="ra-meta"><div class="ra-top-txt"><span>Hoy: ' + hechas + " de " + STUDY_CFG.metaDiaria + '</span><span>' + (rch ? "Racha: " + plural(rch, "día", "días") : "Empieza tu racha hoy") + '</span></div><div class="ra-bar" role="progressbar" aria-label="Meta del día" aria-valuemin="0" aria-valuemax="' + STUDY_CFG.metaDiaria + '" aria-valuenow="' + Math.min(hechas, STUDY_CFG.metaDiaria) + '"><i style="width:' + Math.min(100, pct(hechas, STUDY_CFG.metaDiaria)) + '%"></i></div></div>');
       body.push('<button type="button" class="ra-start" id="btn-estudiar"><b>Estudiar ahora</b><span>' + (st.pendientes ? plural(st.pendientes, "tarjeta pendiente", "tarjetas pendientes") + " de tu repaso" : "10 preguntas " + (pf.modo === "residente" && temasCargados().some((x) => S.temas[x].anio === pf.anio) ? "de tus temas de " + esc(pf.anio) : "de todo el temario")) + "</span></button>");
       if (ses) { const sx = sesionTxt(ses); body.push('<button type="button" class="ra-cont" data-reanudar="1"><span class="ra-cont-main"><span class="ra-cont-k">Continuar donde me quedé</span><span class="ra-cont-t">' + esc(sx.t) + '</span><span class="ra-cont-s">' + esc(sx.s) + '</span></span><svg class="ic gold"><use href="#i-right"/></svg></button>'); }
-      if (atlas.bloques.length) body.push('<button type="button" class="topic" id="abrir-atlas"><span class="topic-main"><span class="topic-title">Compendio de ' + esc(S.mod.corto) + '</span><span class="topic-sub">' + atlas.bloques.length + ' bloques organizados por año' + (atlas.lecciones.length ? ' · ' + atlas.lecciones.length + ' videoclases' : '') + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>');
-      const ult = lsGet(KS("ultimo"), null);
-      if (ult && ult.mod === S.mod.id && tieneTema(ult.slug)) body.push('<div class="mini-label">Último tema abierto</div>' + topicRow(ult.slug));
       body.push('<div class="kpi-grid">' +
         '<div class="kpi-card"><span class="kpi-num">' + st.dominados + "/" + st.total + '</span><span class="kpi-lbl">Temas dominados</span><div class="bar" style="width:100%"><i style="width:' + pct(st.dominados, st.total) + '%"></i></div></div>' +
         '<div class="kpi-card"><span class="kpi-num">' + (st.respondidas ? st.precision + " %" : "—") + '</span><span class="kpi-lbl">Aciertos en ' + plural(st.respondidas, "pregunta", "preguntas") + "</span></div>" +
@@ -1019,10 +1043,9 @@
         temasCargados().forEach((slug) => (S.temas[slug].novedades || []).forEach((n) => nov.push({ slug, n })));
         nov.sort((a, b) => (b.n.anio || 0) - (a.n.anio || 0));
         body.push('<div class="mini-label">Qué cambió</div>' + (nov.length ? '<div class="card">' + nov.slice(0, 8).map((x) => '<div class="sum-sec"><span class="badge gold">' + esc(x.n.anio) + "</span> <b>" + esc(S.temas[x.slug].titulo) + '</b><p class="cfg-help" style="margin-top:4px">' + rich(x.n.texto) + "</p></div>").join("") + "</div>" : '<div class="alert">Todavía no hay novedades registradas en este temario.</div>'));
-      } else {
-        const mios = temasCargados().filter((s) => S.temas[s].anio === pf.anio);
-        body.push('<div class="mini-label">Temas de ' + esc(pf.anio) + "</div>" + (mios.length ? mios.map(topicRow).join("") : '<div class="alert">No hay temas de ' + esc(pf.anio) + " en esta versión. Puedes estudiar cualquiera desde Temario.</div>"));
       }
+      body.push('<div class="enlaces-biblioteca"><button id="abrir-galeria" class="back" type="button">Biblioteca</button>' +
+        (atlas.bloques.length ? '<button class="back" id="abrir-atlas" type="button">Temario completo</button>' : "") + '</div>');
       const todoAprobado = temasCargados().length > 0 && temasCargados().every((s) => S.temas[s].estado === "aprobado");
       body.push(todoAprobado ? '<div class="alert ok"><b>Banco base aprobado clínicamente por el autor.</b> Material educativo basado en guías citadas en cada tema: no sustituye el juicio clínico.</div>' : '<div class="alert warn"><b>Contenido en borrador.</b> Los temas están pendientes de aprobación del autor y los puntos sin verificar dicen <mark class="pp">POR PRECISAR</mark>. Material educativo: no sustituye el juicio clínico.</div>');
       $("home-body").innerHTML = body.join("");
@@ -1042,9 +1065,9 @@
       const clave = b.anio + "-" + b.bloque;
       const preguntas = grupo.reduce((n, t) => n + t.preguntas.length, 0);
       const tarjetas = grupo.reduce((n, t) => n + t.tarjetas.length, 0);
-      return '<div class="chips no-print" role="group" aria-label="Acciones de ' + esc(b.titulo) + '">' +
-        '<button class="chip" type="button" data-practicar-bloque="' + esc(clave) + '">Practicar ' + preguntas + ' preguntas</button>' +
-        '<button class="chip" type="button" data-anki-bloque="' + esc(clave) + '">Anki · ' + tarjetas + ' tarjetas</button></div>';
+      return '<details class="acciones-bloque no-print"><summary aria-label="Opciones del bloque ' + b.bloque + '"><span aria-hidden="true">•••</span></summary>' +
+        '<div><button type="button" data-practicar-bloque="' + esc(clave) + '">Practicar ' + preguntas + ' preguntas</button>' +
+        '<button type="button" data-anki-bloque="' + esc(clave) + '">Descargar ' + tarjetas + ' tarjetas Anki</button></div></details>';
     }
     function filasIlustradas(temas) {
       const grupos = new Map();
@@ -1056,9 +1079,9 @@
       return [...grupos.values()].map((grupo) => {
         const { anio, bloque } = grupo[0];
         const b = atlas.bloques.find((item) => item.anio === anio && item.bloque === bloque);
-        return '<div class="unit-h"><h3>' + esc(b.titulo) + '</h3><span>' + esc(anio) + ' · B' + bloque + '</span></div>' +
-          '<div class="atlas-grid">' + grupo.map((t) => topicRow(t.slug)).join("") + '</div>' +
-          (grupo.length === b.temas.length ? accionesBloque(b) : "");
+        return '<div class="unit-h"><div><span>' + esc(anio) + ' · Bloque ' + bloque + '</span><h3>' + esc(bloqueCorto(b)) + '</h3></div>' +
+          (grupo.length === b.temas.length ? accionesBloque(b) : "") + '</div>' +
+          '<div class="atlas-grid">' + grupo.map(t => topicRow(t.slug)).join("") + '</div>';
       }).join("");
     }
     const normalizar = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -1070,12 +1093,12 @@
           const num = i + 1;
           const relacionados = (b.relacionados?.[num] || []).filter(tieneTema);
           const leccion = atlas.lecciones.find((t) => t.anio === b.anio && t.bloque === b.bloque && t.numero === num);
-          if (q && !normalizar([b.titulo, texto, ...relacionados.map((slug) => S.temas[slug].titulo)].join(" ")).includes(q)) return "";
+          if (q && !window.RABiblioteca.coincide([b.titulo, texto, ...relacionados.map(slug => S.temas[slug].titulo)].join(" "), q)) return "";
           total++;
           const corte = texto.indexOf(":");
           return '<article><h4>' + ((b.bloque - 1) * 5 + num) + '. ' + esc(texto.slice(0, corte)) + '</h4><p class="cfg-help">' + esc(texto.slice(corte + 1).trim()) + '</p>' +
             (leccion ? topicRow(leccion.slug) : "") +
-            (relacionados.length ? '<div class="mini-label">Material aprobado relacionado</div>' + relacionados.map(topicRow).join("") : "") +
+            (relacionados.length ? '<div class="mini-label">Material aprobado relacionado</div>' + relacionados.map(slug => topicRow(slug)).join("") : "") +
             (!leccion && !relacionados.length ? '<span class="topic-sub">Solo temario</span>' : "") + '</article>';
         }).join("");
         if (!items) return "";
@@ -1106,47 +1129,89 @@
       if (opciones.hidden || !Array.from(opciones.options).some((o) => o.value === filtroGaleria)) filtroGaleria = "";
       opciones.value = filtroGaleria;
     }
+    function filtroAbierto(si) {
+      $("panel-filtros").hidden = !si;
+      $("filtros-toggle").setAttribute("aria-expanded", String(si));
+    }
+    function bloqueCorto(b) {
+      const nombres = ["Anatomía y biomecánica", "Exploración e imagen", "Principios AO e inmovilización",
+        "Urgencias y politrauma", "Trauma de miembro superior", "Trauma de miembro inferior", "Infecciones y procedimientos"];
+      return S.mod.id === "tyo" && b.anio === "R1" ? nombres[b.bloque - 1] || b.titulo : b.titulo;
+    }
+    function indiceBiblioteca(compendio, q) {
+      const nav = $("indice-biblioteca");
+      nav.hidden = !!q || compendio || !atlas.lecciones.length;
+      if (nav.hidden) { nav.replaceChildren(); return; }
+      const btn = (clave, nombre) => '<button type="button" data-indice-bloque="' + esc(clave) + '" aria-pressed="' +
+        (clave === filtroGaleria) + '">' + esc(nombre) + '</button>';
+      const grupos = atlas.bloques.filter(b => (S.anioFiltro === "todos" || S.anioFiltro === b.anio) &&
+        atlas.lecciones.some(t => t.anio === b.anio && t.bloque === b.bloque));
+      nav.innerHTML = '<h3>Explorar</h3>' + btn("", "Todos los temas") + grupos.map(b =>
+        btn(b.anio + "-" + b.bloque, b.bloque + ". " + bloqueCorto(b))).join("") + btn("banco", "Banco aprobado") +
+        '<button type="button" data-abrir-temario>Temario completo</button>';
+    }
     function renderTemario() {
       if (!S.temario) return;
-      $("temario-sub").textContent = S.mod.nombre + " · " + (atlas.lecciones.length ? atlas.lecciones.length + " clases y " : "") + plural(temasCargados().length, "resumen aprobado", "resúmenes aprobados");
       const compendio = atlas.vista === "compendio" && atlas.bloques.length > 0;
+      const disponibles = temasCargados().length + atlas.lecciones.length;
+      $("nombre-biblioteca").textContent = S.mod.nombre;
+      $("temario-sub").textContent = compendio ? "Temario completo · " + atlas.bloques.length + " bloques" :
+        plural(disponibles, "tema disponible", "temas disponibles") + (atlas.lecciones.length ? " · " + atlas.lecciones.length + " videoclases" : "");
       $("atlas-tabs").hidden = !atlas.bloques.length;
       $("atlas-tabs").querySelectorAll("button").forEach((btn) => {
         btn.classList.toggle("on", btn.dataset.vista === atlas.vista);
         btn.setAttribute("aria-pressed", String(btn.dataset.vista === atlas.vista));
       });
       const field = $("temario-q");
-      field.placeholder = compendio ? "Buscar en el temario…" : "Buscar por tema o concepto…";
-      field.setAttribute("aria-label", field.placeholder);
-      document.querySelector(".evidence-card").hidden = compendio || !field.value.trim();
-      if (compendio) $("temario-sub").textContent = S.mod.nombre + " · " + atlas.bloques.length + " bloques del compendio";
-      const anios = compendio ? ["todos", ...new Set(atlas.bloques.map((b) => b.anio))] : ["todos", "R1", "R2", "R3", "R4"];
+      const q = field.value.trim();
+      field.placeholder = compendio ? "Buscar en el temario…" : "Buscar un tema…";
+      document.querySelector(".evidence-card").hidden = compendio || q.length < 3;
+      const anios = compendio ? ["todos", ...new Set(atlas.bloques.map(b => b.anio))] : ["todos", "R1", "R2", "R3", "R4"];
       if (!anios.includes(S.anioFiltro)) S.anioFiltro = "todos";
-      $("temario-anios").innerHTML = anios.map((a) => '<button type="button" class="chip' + (S.anioFiltro === a ? " on" : "") + '" data-anio="' + a + '">' + (a === "todos" ? "Todos" : a) + "</button>").join("");
-      const q = normalizar($("temario-q").value.trim());
+      $("temario-anios").innerHTML = anios.map(a => '<button type="button" class="chip' + (S.anioFiltro === a ? " on" : "") +
+        '" data-anio="' + a + '" aria-pressed="' + (S.anioFiltro === a) + '">' + (a === "todos" ? "Todos" : a) + '</button>').join("");
       bloquesDisponibles(compendio);
+      indiceBiblioteca(compendio, q);
+      const filtro = $("filtro-actual");
+      const activos = [compendio ? "Temario completo" : "", S.anioFiltro !== "todos" ? S.anioFiltro : "",
+        filtroGaleria && $("galeria-filtro").selectedOptions[0]?.textContent].filter(Boolean);
+      filtro.hidden = !activos.length;
+      filtro.innerHTML = activos.length ? '<button type="button" id="quitar-filtro"><span>' + esc(activos.join(" · ")) + ' </span><b>Quitar filtros ×</b></button>' : "";
+      const ultimo = lsGet(KS("ultimo"), null);
+      const retomar = $("volver-lectura");
+      retomar.hidden = !!(q || activos.length) || !ultimo || ultimo.mod !== S.mod.id || !tieneTema(ultimo.slug);
+      retomar.innerHTML = retomar.hidden ? "" : '<button type="button" data-retomar="' + esc(ultimo.slug) +
+        '"><span>Continuar</span><b>' + esc(S.temas[ultimo.slug].titulo) + '</b><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>';
+      scheduleEvidenceSearch(compendio ? "" : q);
       if (compendio) return renderCompendio(q);
-      const ilustrados = atlas.lecciones.filter((t) =>
-        (!filtroGaleria || filtroGaleria === "clases" || t.anio + "-" + t.bloque === filtroGaleria) &&
-        (S.anioFiltro === "todos" || t.anio === S.anioFiltro) &&
-        (!q || normalizar([t.titulo, t.resumen.intro, t.preguntaInicial, ...t.resumen.secciones.flatMap((sec) =>
-          [sec.titulo, ...sec.puntos, sec.figura?.descripcion || ""])].join(" ")).includes(q)));
-      $("atlas-status").textContent = atlas.error ? "No se pudo cargar todo el compendio." : "";
+      const enAnio = t => S.anioFiltro === "todos" || t.anio === S.anioFiltro;
+      const ilustrados = atlas.lecciones.filter(t => enAnio(t) &&
+        (!filtroGaleria || filtroGaleria === "clases" || t.anio + "-" + t.bloque === filtroGaleria));
+      const banco = filtroGaleria && filtroGaleria !== "banco" ? [] : temasCargados().map(k => S.temas[k]).filter(enAnio);
+      const estado = $("atlas-status");
+      const error = atlas.error || S.errores.length ? "Algunos temas no se pudieron cargar. " : "";
+      estado.textContent = error;
+      const lista = $("temario-list");
+      if (q) {
+        const resultados = window.RABiblioteca.buscar([...ilustrados, ...banco], q);
+        estado.textContent = error + (resultados[0]?.aproximada ? "Coincidencias aproximadas · " : "") +
+          plural(resultados.length, "resultado", "resultados");
+        lista.innerHTML = resultados.map(r => topicRow(r.tema.slug, r.apartado)).join("") ||
+          '<p class="sin-resultados">Prueba otro término' + (activos.length ? ' o quita los filtros' : '') + '.</p>' +
+          (atlas.bloques.length ? '<button class="back" type="button" data-abrir-temario>Buscar en el temario completo</button>' : "");
+        return;
+      }
       const nuevos = ilustrados.length ? filasIlustradas(ilustrados) +
-        (ilustrados.length === atlas.lecciones.length ? '<button type="button" class="btn btn-secondary btn-sm" id="anki-lote">Descargar ' + ilustrados.reduce((n, t) => n + t.tarjetas.length, 0) + ' tarjetas para Anki</button>' : "") : "";
-      const html = filtroGaleria && filtroGaleria !== "banco" ? "" : S.temario.unidades.map((u) => {
-        const items = u.temas.filter((slug) => {
-          const t = S.temas[slug]; if (!t) return false;
-          if (S.anioFiltro !== "todos" && t.anio !== S.anioFiltro) return false;
-          if (!q) return true;
-          return normalizar(t.titulo + " " + (t.resumen.intro || "")).includes(q);
-        });
+        (ilustrados.length === atlas.lecciones.length ? '<button type="button" class="back" id="anki-lote">Descargar todas las tarjetas Anki · ' +
+          ilustrados.reduce((n, t) => n + t.tarjetas.length, 0) + '</button>' : "") : "";
+      const html = S.temario.unidades.map(u => {
+        const items = u.temas.filter(slug => banco.includes(S.temas[slug]));
         if (!items.length) return "";
-        return '<div class="unit-h"><h3>' + esc(u.titulo) + "</h3><span>" + esc(u.anios || "") + "</span></div>" + items.map(topicRow).join("");
+        return '<div class="unit-h"><h3>' + esc(u.titulo) + "</h3><span>" + esc(u.anios || "") + "</span></div>" +
+          items.map(slug => topicRow(slug)).join("");
       }).join("");
-      $("temario-list").innerHTML = (nuevos + (html && atlas.lecciones.length ? '<div class="atlas-head"><h3>Banco aprobado</h3></div>' : '') + html) ||
-        '<div class="alert">No hay temas con estos filtros. <button class="back" id="limpiar-filtros" type="button">Ver todos</button></div>';
-      scheduleEvidenceSearch(q);
+      lista.innerHTML = (nuevos + (html && atlas.lecciones.length ? '<div class="atlas-head"><h3>Banco aprobado</h3></div>' : '') + html) ||
+        '<p class="sin-resultados">Sin temas con estos filtros. <button class="back" id="limpiar-filtros" type="button">Ver todos</button></p>';
     }
 
     /* ================= Tema ================= */
@@ -1154,7 +1219,8 @@
       if (!tieneTema(slug)) { toast("Ese tema no está disponible."); return; }
       detenerAudio(); pausarVideo();
       if (S.tab !== "tema") origenGaleria = S.tab === "temario" ? { y: window.scrollY, slug,
-        abiertos: Array.from(document.querySelectorAll(".atlas-block")).map((x) => x.open) } : null;
+        alto: $("volver-lectura").offsetHeight,
+        abiertos: Array.from(document.querySelectorAll(".atlas-block")).map(x => x.open) } : null;
       const t = S.temas[slug];
       S.tema = slug; S.modo = modo || "resumen"; S.run = null;
       lsSet(KS("ultimo"), { mod: S.mod.id, slug });
@@ -1165,6 +1231,9 @@
     }
     function renderModo() {
       pausarVideo();
+      $("opciones-letra").open = false;
+      $("indice-fijo").replaceChildren();
+      $("tab-tema").style.setProperty("--leido", 0);
       if (S.modo !== "resumen") detenerAudio();
       document.querySelectorAll("#tema-seg button").forEach((b) => {
         b.classList.toggle("on", b.dataset.modo === S.modo);
@@ -1415,11 +1484,11 @@
           '</summary><p>' + rich(s.ejercicio.respuesta) + '</p></details>' : '') + '</section>';
     }
     function herramientasLectura(t) {
-      return '<div class="reader-tools no-print"><select class="reader-select" id="lector-indice" aria-label="Ir a una sección del resumen">' +
-        '<option value="">Ir a una sección…</option>' + t.resumen.secciones.map((s, i) =>
-          '<option value="lectura-' + i + '">' + (i + 1) + '. ' + esc(s.titulo) + '</option>').join("") +
-        '<option value="lectura-fuentes">Fuentes de referencia</option></select>' +
-        '<button type="button" class="btn btn-secondary btn-sm" id="anki-export">Descargar Anki</button></div>';
+      return '<label class="ir-capitulo">Índice<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg>' +
+        '<select class="reader-select" id="lector-indice" aria-label="Ir a una sección del resumen">' +
+        '<option value="">Ir a una sección…</option><option value="tema-title">Inicio del tema</option>' +
+        t.resumen.secciones.map((s, i) => '<option value="lectura-' + i + '">' + (i + 1) + '. ' + esc(s.titulo) + '</option>').join("") +
+        '<option value="lectura-fuentes">Fuentes de referencia</option></select></label>';
     }
     function pieLectura(t) {
       const i = atlas.lecciones.indexOf(t);
@@ -1428,7 +1497,49 @@
         (siguiente ? '<button type="button" class="btn btn-secondary" data-siguiente="' + esc(siguiente.slug) +
         '">Siguiente · ' + esc(siguiente.titulo) + '<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>' : '') + '</div>';
     }
+    function irApartado(id) {
+      const destino = $(id);
+      if (!destino) return;
+      destino.focus({ preventScroll: true });
+      if (id === "tema-title") window.scrollTo(0, 0);
+      else destino.scrollIntoView({ block: "start" });
+    }
+    let siguienteCuadro = 0, marcaGuardada = "";
+    function actualizarAvance() {
+      siguienteCuadro = 0;
+      if (S.tab !== "tema" || S.modo !== "resumen") return;
+      const alto = document.documentElement.scrollHeight - window.innerHeight;
+      const parte = alto > 0 ? Math.max(0, Math.min(1, window.scrollY / alto)) : 0;
+      $("tab-tema").style.setProperty("--leido", parte);
+      let seccion = null;
+      for (const elem of $("tema-body").querySelectorAll("section.sum-sec[id]")) {
+        if (elem.getBoundingClientRect().top > 130) break;
+        seccion = Number(elem.id.slice(8));
+      }
+      const marca = S.tema + "/" + seccion;
+      if (marca !== marcaGuardada) {
+        marcaGuardada = marca;
+        lsSet(KS("lectura_" + S.tema), seccion);
+      }
+    }
+    function avancePendiente() {
+      if (!siguienteCuadro) siguienteCuadro = requestAnimationFrame(actualizarAvance);
+    }
     function configurarLector() {
+      window.addEventListener("scroll", avancePendiente, { passive: true });
+      window.addEventListener("resize", avancePendiente);
+      document.addEventListener("click", e => {
+        if (!e.target.closest("#opciones-letra")) $("opciones-letra").open = false;
+        const bloque = e.target.closest("details.acciones-bloque");
+        for (const otro of document.querySelectorAll("details.acciones-bloque[open]")) if (otro !== bloque) otro.open = false;
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        for (const menu of document.querySelectorAll("details.acciones-bloque[open], #opciones-letra[open]")) {
+          menu.open = false;
+          menu.querySelector("summary").focus();
+        }
+      });
       const tamanos = [17, 19, 21, 24, 28];
       let indice = tamanos.indexOf(lsGet(KS("lectura_px"), 19));
       if (indice < 0) indice = 1;
@@ -1481,11 +1592,9 @@
         const siguiente = ev.target.closest("[data-siguiente]");
         if (siguiente) abrirTema(siguiente.dataset.siguiente);
       });
-      $("tema-body").addEventListener("change", (ev) => {
+      $("indice-fijo").addEventListener("change", ev => {
         if (ev.target.id !== "lector-indice" || !ev.target.value) return;
-        const destino = $(ev.target.value);
-        destino?.focus({ preventScroll: true });
-        destino?.scrollIntoView({ block: "start" });
+        irApartado(ev.target.value);
         ev.target.value = "";
       });
     }
@@ -1518,11 +1627,9 @@
         '<span class="study-audio-st" id="audio-status">Sin reproducir · 100 % offline</span>' +
       "</div>";
       const audio = h;
-      h = materialVisual(t) + aclaracionesGaleria(t) + herramientasLectura(t);
-      if (!t.ilustracion) h += '<div class="card reader-intro"><p class="intro">' + rich(r.intro) + "</p></div>";
-      h += '<details class="reader-aux no-print"><summary>Escuchar resumen y ayuda de Anki</summary>' + audio +
-        '<p class="cfg-help">El archivo de Anki contiene ' + t.tarjetas.length +
-        ' tarjetas. Al importarlo elige el tipo Básico y asigna los campos a anverso, reverso y etiquetas.</p></details>';
+      $("indice-fijo").innerHTML = herramientasLectura(t);
+      h = materialVisual(t) + aclaracionesGaleria(t);
+      if (!t.ilustracion) h += '<div class="reader-intro"><p class="intro">' + rich(r.intro) + '</p></div>';
       h += r.secciones.map(seccionLectura).join("");
       if (r.tabla_rapida && Array.isArray(r.tabla_rapida.columnas) && Array.isArray(r.tabla_rapida.filas)) {
         h += '<div class="card sum-sec"><h4>' + esc(r.tabla_rapida.titulo || "Tabla rápida") + '</h4><div class="tabla-wrap"><table class="tabla-rapida"><thead><tr>' + r.tabla_rapida.columnas.map((col) => "<th>" + esc(col) + "</th>").join("") + "</tr></thead><tbody>" + r.tabla_rapida.filas.map((fila) => "<tr>" + fila.map((cel) => "<td>" + rich(cel) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div></div>";
@@ -1534,10 +1641,13 @@
       if (enlaces.length) h += '<div class="mini-label">En Resident Assist</div><div class="assist-links">' + enlaces.map((el) => '<a class="assist-link" href="' + esc(el.href) + '"><span>' + esc(el.etiqueta) + '</span><svg class="ic gold"><use href="#i-arrow"/></svg></a>').join("") + "</div>";
       h += '<div class="mini-label" tabindex="-1" id="lectura-fuentes">Fuentes de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + (fuentePermitida(g.url) ? '<a class="link-gold" target="_blank" rel="noopener noreferrer" href="' + esc(g.url) + '">' + rich(g.nombre) + '</a>' : rich(g.nombre)) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
       h += '<div class="mini-label">¿Cómo vas con este tema?</div><div class="chips" id="estado-chips">' + [["visto", "Visto"], ["repasar", "Por repasar"], ["dominado", "Dominado"]].map(([k, l]) => '<button type="button" class="chip' + (p.estado === k ? " on" : "") + '" data-estado="' + k + '">' + l + "</button>").join("") + "</div>";
-      h += '<div class="btn-duo"><button type="button" class="btn btn-primary" data-ir="tarjetas">Tarjetas</button><button type="button" class="btn btn-secondary" data-ir="preguntas">Preguntas</button></div>';
+      h += '<div class="reader-tools no-print"><button type="button" class="back" id="anki-export">Descargar ' + t.tarjetas.length + ' tarjetas Anki</button></div>' +
+        '<details class="reader-aux no-print"><summary>Audio del dispositivo y ayuda de Anki</summary>' + audio +
+        '<p class="cfg-help">Para importar el archivo en Anki, elige Básico y asigna los campos a anverso, reverso y etiquetas.</p></details>';
       box.innerHTML = h + pieLectura(t);
       activarClase(t, $("atlas-video"));
       window.RAStudyLabs?.activar(box, r.secciones);
+      avancePendiente();
     }
 
     /* ---------- Tarjetas (sesión compartida por Tema y Repaso) ---------- */
@@ -2056,8 +2166,47 @@
     /* ================= Eventos ================= */
     function bind() {
       configurarLector();
-      $("galeria-anio").addEventListener("change", (event) => { S.anioFiltro = event.target.value; filtroGaleria = ""; renderTemario(); });
-      $("galeria-filtro").addEventListener("change", (event) => { filtroGaleria = event.target.value; renderTemario(); });
+      const buscar = $("temario-q");
+      $("filtros-toggle").addEventListener("click", () => filtroAbierto($("panel-filtros").hidden));
+      document.addEventListener("keydown", e => {
+        if (S.tab !== "temario" || $("sheet").classList.contains("open") || e.altKey || e.metaKey || e.ctrlKey) return;
+        if (e.key === "/" && !e.target.closest("input,select,textarea,[contenteditable]")) {
+          e.preventDefault(); buscar.focus(); buscar.select();
+        }
+        if (e.key === "Escape" && !$("panel-filtros").hidden) {
+          filtroAbierto(false); $("filtros-toggle").focus();
+        }
+      });
+      buscar.addEventListener("input", () => { filtroAbierto(false); renderTemario(); });
+      buscar.addEventListener("keydown", e => {
+        if (e.key !== "Enter" || !buscar.value.trim() || e.isComposing) return;
+        const primero = $("temario-list").querySelector(".topic");
+        if (primero) { e.preventDefault(); buscar.blur(); primero.click(); }
+      });
+      $("indice-biblioteca").addEventListener("click", e => {
+        const boton = e.target.closest("[data-indice-bloque]");
+        if (!boton) return;
+        filtroGaleria = boton.dataset.indiceBloque;
+        renderTemario();
+        const nuevo = [...$("indice-biblioteca").querySelectorAll("[data-indice-bloque]")].find(b => b.dataset.indiceBloque === filtroGaleria);
+        nuevo?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      });
+      $("volver-lectura").addEventListener("click", e => {
+        const b = e.target.closest("[data-retomar]");
+        if (b) {
+          const lugar = lsGet(KS("lectura_" + b.dataset.retomar), null);
+          abrirTema(b.dataset.retomar);
+          if (Number.isInteger(lugar)) irApartado("lectura-" + lugar);
+        }
+      });
+      $("galeria-anio").addEventListener("change", e => { S.anioFiltro = e.target.value; filtroGaleria = ""; renderTemario(); });
+      $("galeria-filtro").addEventListener("change", e => { filtroGaleria = e.target.value; renderTemario(); filtroAbierto(false); $("filtros-toggle").focus(); });
+      $("filtro-actual").addEventListener("click", e => {
+        if (e.target.closest("#quitar-filtro")) {
+          atlas.vista = "resumenes"; S.anioFiltro = "todos"; filtroGaleria = ""; filtroAbierto(false); renderTemario(); buscar.focus();
+        }
+      });
       document.addEventListener("click", (event) => {
         if (event.target.closest("#abrir-galeria, #limpiar-filtros")) {
           atlas.vista = "resumenes"; filtroGaleria = ""; S.anioFiltro = "todos"; $("temario-q").value = ""; go("temario");
@@ -2074,7 +2223,8 @@
           document.querySelectorAll(".atlas-block").forEach((x, i) => { x.open = !!origenGaleria.abiertos[i]; });
           const origen = Array.from($("temario-list").querySelectorAll("[data-slug]")).find((x) => x.dataset.slug === origenGaleria.slug);
           origen?.focus({ preventScroll: true });
-          window.scrollTo(0, origenGaleria.y);
+          const cambio = origenGaleria.y ? $("volver-lectura").offsetHeight - origenGaleria.alto : 0;
+          window.scrollTo(0, origenGaleria.y + cambio);
         }
       });
       $("tema-seg").addEventListener("click", (e) => { const b = e.target.closest("button[data-modo]"); if (!b) return; S.modo = b.dataset.modo; S.run = null; renderModo(); window.scrollTo(0, 0); });
@@ -2082,11 +2232,11 @@
         const b = e.target.closest("[data-vista]");
         if (b) { atlas.vista = b.dataset.vista; renderTemario(); }
       });
-      $("temario-q").addEventListener("input", renderTemario);
       $("temario-anios").addEventListener("click", (e) => { const b = e.target.closest("[data-anio]"); if (b) { S.anioFiltro = b.dataset.anio; filtroGaleria = ""; renderTemario(); } });
       document.addEventListener("click", (e) => {
-        if (e.target.closest("#abrir-atlas")) {
-          atlas.vista = "compendio"; S.anioFiltro = "todos"; $("temario-q").value = ""; go("temario"); return;
+        if (e.target.closest("#abrir-atlas, [data-abrir-temario]")) {
+          if (e.target.closest("#abrir-atlas")) $("temario-q").value = "";
+          atlas.vista = "compendio"; S.anioFiltro = "todos"; filtroAbierto(true); go("temario"); return;
         }
         const bloque = e.target.closest("[data-anki-bloque], [data-practicar-bloque]");
         if (bloque) {
@@ -2099,7 +2249,12 @@
         }
         if (e.target.closest("#anki-export")) { exportarAnki([S.temas[S.tema]]); return; }
         if (e.target.closest("#anki-lote")) { exportarAnki(atlas.lecciones); return; }
-        const tp = e.target.closest(".topic[data-slug]"); if (tp) { abrirTema(tp.dataset.slug); return; }
+        const tp = e.target.closest(".topic[data-slug]");
+        if (tp) {
+          abrirTema(tp.dataset.slug);
+          if (tp.dataset.apartado) irApartado("lectura-" + tp.dataset.apartado);
+          return;
+        }
         if (e.target.closest("[data-salir]")) { salirSesion(); return; }
         if (e.target.closest("#btn-estudiar")) { estudiarAhora(); return; }
         if (e.target.closest("[data-reanudar]")) { reanudarSesion(); return; }
@@ -2298,7 +2453,10 @@
         await cargar();
         $("mod-chip").textContent = S.mod.corto;
         renderInicio(); updateDue();
-        if (recarga) { S.anioFiltro = "todos"; $("temario-q").value = ""; go("inicio"); } else { await deepLink(); if (S.tab === "temario") renderTemario(); }
+        if (recarga) { S.anioFiltro = "todos"; $("temario-q").value = ""; }
+        filtroAbierto(false);
+        go("temario");
+        if (!recarga) await deepLink();
       } catch (e) {
         $("home-body").innerHTML = '<div class="alert danger"><b>No se pudo cargar el contenido.</b> Abre la app una vez con internet para guardarla en el teléfono. <span class="ref-text">' + esc(e.message) + "</span></div>";
       }

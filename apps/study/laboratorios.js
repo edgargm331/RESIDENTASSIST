@@ -265,7 +265,7 @@
   }
 
   function activar(contenedor, secciones) {
-    const indice = contenedor.querySelector("#lector-indice");
+    const indice = document.getElementById("lector-indice");
     secciones.forEach((s, i) => {
       const clave = s.figura?.archivo;
       const modelo = Object.hasOwn(simuladores, clave) && simuladores[clave];
