@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.11";
+const CACHE_NAME = "study-v1.12";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -70,9 +70,25 @@ const CORE_ASSETS = [
   "./galeria/pedi.json",
   "./galeria/psiq.json",
   "./galeria/radio.json",
+  "./galeria/trauma-compartimental.mp4",
+  "./galeria/trauma-compartimental.svg",
+  "./galeria/trauma-compartimental.vtt",
+  "./galeria/trauma-embolia-vascular.mp4",
+  "./galeria/trauma-embolia-vascular.svg",
+  "./galeria/trauma-embolia-vascular.vtt",
+  "./galeria/trauma-expuestas.mp4",
+  "./galeria/trauma-expuestas.svg",
+  "./galeria/trauma-expuestas.vtt",
+  "./galeria/trauma-luxaciones.mp4",
+  "./galeria/trauma-luxaciones.svg",
+  "./galeria/trauma-luxaciones.vtt",
+  "./galeria/trauma-politrauma.mp4",
+  "./galeria/trauma-politrauma.svg",
+  "./galeria/trauma-politrauma.vtt",
   "./galeria/tyo-r1-b1.json",
   "./galeria/tyo-r1-b2.json",
   "./galeria/tyo-r1-b3.json",
+  "./galeria/tyo-r1-b4.json",
   "./galeria/tyo.json",
   "./galeria/uci.json",
   "./galeria/urg.json",

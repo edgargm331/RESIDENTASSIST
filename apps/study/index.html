@@ -385,7 +385,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.11</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.12</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -517,13 +517,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.11</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.12</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.11 · Offline · 120 temas aprobados · Compendio ilustrado</div>
+    <div class="app-foot">Resident Study v1.12 · Offline · 120 temas aprobados · Compendio ilustrado</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -655,7 +655,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.11", cacheName: "study-v1.11", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.12", cacheName: "study-v1.12", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -856,7 +856,7 @@
     /* El compendio describe el alcance. Sus materiales educativos se mantienen fuera del banco aprobado. */
     const atlas = { vista: "resumenes", bloques: [], lecciones: [], error: false };
     const catalogo = {
-      tyo: ["tyo-r1-b1", "tyo-r1-b2", "tyo-r1-b3"], mi: [], cx: [], gyo: [], pedi: [], urg: [], anest: [],
+      tyo: ["tyo-r1-b1", "tyo-r1-b2", "tyo-r1-b3", "tyo-r1-b4"], mi: [], cx: [], gyo: [], pedi: [], urg: [], anest: [],
       psiq: [], geri: [], uci: [], oftalmo: [], orl: [], radio: []
     };
     async function cargarGaleria(id) {
@@ -1287,7 +1287,7 @@
       if (t.novedades && t.novedades.length) h += '<div class="alert"><b>Qué cambió</b><ul>' + t.novedades.map((n) => "<li><b>" + esc(n.anio) + ":</b> " + rich(n.texto) + "</li>").join("") + "</ul></div>";
       const enlaces = (Array.isArray(t.enlaces_assist) ? t.enlaces_assist : []).filter((el) => el && el.etiqueta && hrefSeguro(el.href));
       if (enlaces.length) h += '<div class="mini-label">En Resident Assist</div><div class="assist-links">' + enlaces.map((el) => '<a class="assist-link" href="' + esc(el.href) + '"><span>' + esc(el.etiqueta) + '</span><svg class="ic gold"><use href="#i-arrow"/></svg></a>').join("") + "</div>";
-      h += '<div class="mini-label">Fuentes de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + (/^https:\/\/(?:(?:www|pmc|pubmed)\.ncbi\.nlm\.nih\.gov|dof\.gob\.mx|www\.nice\.org\.uk|ota\.org|www\.msdmanuals\.com|www\.radiologyinfo\.org|(?:int|surgeryreference)\.aofoundation\.org|(?:orthoinfo|www)\.aaos\.org|www\.aafp\.org|www\.rch\.org\.au)\//.test(g.url || "") ? '<a class="link-gold" target="_blank" rel="noopener noreferrer" href="' + esc(g.url) + '">' + rich(g.nombre) + '</a>' : rich(g.nombre)) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
+      h += '<div class="mini-label">Fuentes de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + (/^https:\/\/(?:(?:www|pmc|pubmed)\.ncbi\.nlm\.nih\.gov|dof\.gob\.mx|www\.nice\.org\.uk|ota\.org|www\.msdmanuals\.com|www\.radiologyinfo\.org|(?:int|surgeryreference)\.aofoundation\.org|(?:orthoinfo|www)\.aaos\.org|www\.aafp\.org|www\.rch\.org\.au|www\.facs\.org|www\.boa\.ac\.uk|www\.cdc\.gov)\//.test(g.url || "") ? '<a class="link-gold" target="_blank" rel="noopener noreferrer" href="' + esc(g.url) + '">' + rich(g.nombre) + '</a>' : rich(g.nombre)) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
       h += '<div class="mini-label">¿Cómo vas con este tema?</div><div class="chips" id="estado-chips">' + [["visto", "Visto"], ["repasar", "Por repasar"], ["dominado", "Dominado"]].map(([k, l]) => '<button type="button" class="chip' + (p.estado === k ? " on" : "") + '" data-estado="' + k + '">' + l + "</button>").join("") + "</div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-primary" data-ir="tarjetas">Tarjetas</button><button type="button" class="btn btn-secondary" data-ir="preguntas">Preguntas</button></div>';
       box.innerHTML = h;
