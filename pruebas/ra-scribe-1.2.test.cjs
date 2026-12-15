@@ -329,3 +329,25 @@ test("10. 1.0 y 1.1 siguen intactos (sha256 fijado) y la instrucción pide espa�
   assert.match(s, /español médico de México, natural y conciso/);
   assert.match(s, /No propongas fármacos/);
 });
+
+test("11. #dictar (Plan Consultorio): abre el Escriba al cargar, borra el hash y no lleva datos; sin #dictar no abre", async () => {
+  const llamadas = [];
+  const mk = (hash) => {
+    const dom = fakeDom();
+    const host = dom.doc.createElement("div");
+    const { RAScribe } = load(true, {
+      location: { hash, pathname: "/apps/mg/", search: "" },
+      history: { replaceState: (a, b, url) => llamadas.push(url) }
+    });
+    const ctrl = RAScribe.mount({ appId: "mg", document: dom.doc, adapter: AD, button: host, known: () => ({}), audio: { enabled: true }, audioStore: {}, transcribe: () => Promise.resolve({}) });
+    return ctrl;
+  };
+  const con = mk("#dictar");
+  await new Promise((r) => setTimeout(r, 380));
+  assert.strictEqual(con.element.classList.contains("open"), true, "con #dictar se abre el Escriba");
+  assert.deepStrictEqual(llamadas, ["/apps/mg/"], "el hash se borra de la barra");
+  const sin = mk("#otra-cosa");
+  await new Promise((r) => setTimeout(r, 380));
+  assert.strictEqual(sin.element.classList.contains("open"), false);
+  con.purge(); sin.purge();
+});

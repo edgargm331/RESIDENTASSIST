@@ -584,7 +584,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.35</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.36</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1069,7 +1069,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (141 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (142 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -2073,6 +2073,19 @@
       let notaVolverCtx = null; // v1.28 · app a la que volver tras emitir nota
       let importHashPending = false;
       let notaHashPending = false;
+      /* v1.36 · Plan Consultorio: el Hub abre una acción con #accion=<id>. El hash solo nombra la acción (lista cerrada,
+         sin datos del paciente); se borra de la barra al leerlo y la acción corre después del PIN o Face ID. */
+      const RX_ACCIONES = {
+        receta: "Nueva receta", estudios: "Solicitud de estudios", cita: "Nueva cita", agenda: "Agenda",
+        nota: "Nueva nota clínica", informe: "Informe médico (resumen clínico)", referencia: "Hoja de referencia",
+        paciente: "Nuevo paciente", pacientes: "Pacientes", expediente: "Expediente clínico",
+        hc: "Historia clínica", consentimiento: "Consentimiento informado"
+      };
+      let accionHashPending = "";
+      function parseAccionHash(h) {
+        const m = /^#accion=([a-z]+)$/.exec(String(h || ""));
+        return m && Object.prototype.hasOwnProperty.call(RX_ACCIONES, m[1]) ? m[1] : "";
+      }
       let pendingRxEdit = null;
       let lastActivityTs = Date.now();
       let bgHiddenTs = null;
@@ -8148,6 +8161,37 @@
         }
         if (notaHashPending && rdn.ok && unlocked) { notaHashPending = false; openNotaImportSheet(rdn.b); }
         if (importHashPending && rd.ok && unlocked) { importHashPending = false; openImportSheet(); }
+        if (accionHashPending) { /* v1.36 · Plan Consultorio */
+          if (unlocked) { const a = accionHashPending; accionHashPending = ""; setTimeout(() => runAccionHash(a), 0); }
+          else if (!$("inbox-aviso-unlock").innerHTML) $("inbox-aviso-unlock").innerHTML = `<div class="alert warn"><strong>Inicia sesión para continuar:</strong> ${esc(RX_ACCIONES[accionHashPending])}.</div>`;
+        }
+      }
+
+      /* v1.36 · Plan Consultorio: cada acción abre la función que ya existe (las de documentos piden sesión y paciente). */
+      function runAccionHash(a) {
+        switch (a) {
+          case "receta": setTab("receta"); break;
+          case "estudios": openEstudios(null); break;
+          case "cita": openCitaForm(null); break;
+          case "agenda": openAgenda(); break;
+          case "nota": openNota(null, null); break;
+          case "informe":
+            openExpediente(null);
+            if (vaultDek && statePacientes.length) showToast("Elige al paciente y toca «Resumen PDF» para el informe médico.");
+            break;
+          case "referencia": openReferencia(null); break;
+          case "paciente":
+            setTab("pacientes");
+            if ($("btn-px-new")) $("btn-px-new").click();
+            showToast("Captura al nuevo paciente y toca Guardar.");
+            break;
+          case "pacientes": setTab("pacientes"); break;
+          case "expediente": openExpediente(null); break;
+          case "hc": openHc(null); break;
+          case "consentimiento": openConsent(null, null); break;
+          default: return false;
+        }
+        return true;
       }
 
       /* --------------------------------------------------- Guarda del autodiagnóstico (v1.3.1) */
@@ -8359,6 +8403,10 @@
           get "semanaDe"() { return semanaDe; },
           get "setCitaEstado"() { return setCitaEstado; },
           get "setTab"() { return setTab; },
+          get "RX_ACCIONES"() { return RX_ACCIONES; },
+          get "parseAccionHash"() { return parseAccionHash; },
+          get "runAccionHash"() { return runAccionHash; },
+          get "accionHashPending"() { return accionHashPending; }, set "accionHashPending"(v) { accionHashPending = v; },
           get "sigCanvas"() { return sigCanvas; },
           get "stateAgenda"() { return stateAgenda; }, set "stateAgenda"(v) { stateAgenda = v; },
           get "stateConsent"() { return stateConsent; }, set "stateConsent"(v) { stateConsent = v; },
@@ -8441,10 +8489,12 @@
 
       importHashPending = window.location.hash === "#importar";
       notaHashPending = window.location.hash === "#importar-nota";
+      accionHashPending = parseAccionHash(window.location.hash); /* v1.36 */
       if (window.location.hash) { try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {} } // el hash solo avisa: no lleva datos
       window.addEventListener("hashchange", () => {
         if (window.location.hash === "#importar") importHashPending = true;
         else if (window.location.hash === "#importar-nota") notaHashPending = true;
+        else if (parseAccionHash(window.location.hash)) accionHashPending = parseAccionHash(window.location.hash); /* v1.36 */
         else return;
         try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
         renderAll();

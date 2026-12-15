@@ -1625,6 +1625,18 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           return regla && !!document.getElementById("kpi-docs-row") && !!document.getElementById("btn-go-receta") && !!document.getElementById("agenda-card");
         });
 
+        t("142. v1.36 Plan Consultorio: #accion=<id> abre la función existente tras el PIN (lista cerrada de 12, sin datos en la URL)", () => {
+          const parse = parseAccionHash("#accion=receta") === "receta" && parseAccionHash("#accion=cita") === "cita" &&
+            parseAccionHash("#accion=borrar") === "" && parseAccionHash("#accion=receta&px=Juan") === "" && parseAccionHash("") === "" && parseAccionHash("#importar") === "";
+          const ids = Object.keys(RX_ACCIONES);
+          const lista = ids.length === 12 && ["receta", "estudios", "cita", "agenda", "nota", "informe", "referencia", "paciente", "pacientes", "expediente", "hc", "consentimiento"].every((k) => ids.includes(k));
+          const act = document.querySelector(".nav-btn.active");
+          const prevTab = act ? act.dataset.tab : "inicio";
+          const corre = runAccionHash("pacientes") === true && document.getElementById("tab-pacientes").classList.contains("active") && runAccionHash("nada") === false;
+          setTab(prevTab);
+          return parse && lista && corre && accionHashPending === "";
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

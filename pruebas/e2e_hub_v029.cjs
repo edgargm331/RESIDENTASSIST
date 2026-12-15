@@ -1,4 +1,5 @@
 // Prueba E2E Hub v0.29 «Guardia primero»: vistas con barra inferior en 390 px y Hub clásico en computadora.
+// Hub v0.33: modo Consultorio elegible (Plan Consultorio pasos 1 y 2).
 // Uso: BASE=http://localhost:8111 node pruebas/e2e_hub_v029.cjs
 const { launch } = require('./_pw.cjs');
 const BASE = process.env.BASE || 'http://localhost:8111';
@@ -27,8 +28,8 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       launches: document.querySelectorAll('#spec-grid [data-launch]').length,
       ls: Object.keys(localStorage).filter((k) => !/^(ra_v1_theme|tyo_theme_v2|tyo_dark)$/.test(k)).length
     }));
-    ok('Hub v0.32 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.32' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
-    ok('Hub v0.32 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
+    ok('Hub v0.33 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.33' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
+    ok('Hub v0.33 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
     ok('Inicio cabe en ~1 pantalla (≤ 1.3 × 844 px) con 8 accesos en «Tus apps»', boot.h <= 1100 && boot.quick === 8, 'h=' + boot.h + ', quick=' + boot.quick);
     ok('Saludo y línea de plan sincronizada con #hub-plan-pill', /^Buen(os|as) /.test(boot.greet) && boot.planMini === 'Gratis Offline', boot.greet + ' | ' + boot.planMini);
     ok('Barra de sesión vive en «Más» en móvil y siguen las 21 apps; arranque sin claves nuevas (solo las de tema de siempre)', boot.barInMas && boot.launches === 21 && boot.ls === 0, 'ls=' + boot.ls);
@@ -96,6 +97,56 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
     ok('0 px de desbordamiento horizontal en 390 px (4 vistas × oscuro/claro)', over.length === 0, over.join(', '));
     await ctx.close();
 
+    // ---------- Hub v0.33 · Plan Consultorio (pasos 1 y 2): modo elegible ----------
+    const ctxC = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const c = await ctxC.newPage();
+    c.on('pageerror', (e) => errs.push('consultorio: ' + e.message));
+    await c.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const c0 = await c.evaluate(() => ({ modo: localStorage.getItem('ra_v1_hub_modo'), consVis: getComputedStyle(document.getElementById('ra-tabbar-cons')).display, guardVis: getComputedStyle(document.getElementById('ra-tabbar')).display }));
+    ok('Hub v0.33 arranca en modo Guardia sin escribir ra_v1_hub_modo y oculta la barra del consultorio', c0.modo === null && c0.consVis === 'none' && c0.guardVis === 'flex', JSON.stringify(c0));
+    await c.click('.ra-tab[data-ra-tab="mas"]');
+    await c.click('#hub-modo-pills [data-hub-modo="consultorio"]');
+    const c1 = await c.evaluate(() => ({
+      modo: localStorage.getItem('ra_v1_hub_modo'), cls: document.body.classList.contains('ra-modo-consultorio'), view: document.body.dataset.raView,
+      consVis: getComputedStyle(document.getElementById('ra-tabbar-cons')).display, guardVis: getComputedStyle(document.getElementById('ra-tabbar')).display,
+      btns: Array.from(document.querySelectorAll('#ra-tabbar-cons .ra-tab')).map((x) => (x.textContent || '').trim() || x.getAttribute('aria-label')),
+      dias: document.querySelectorAll('#cons-days .cons-day').length, hoy: !!document.querySelector('#cons-days .cons-day.hoy'),
+      agendaVis: document.getElementById('sec-agenda').getClientRects().length > 0
+    }));
+    ok('Modo Consultorio: barra Agenda · Pacientes · (+) · Guardia · Más, abre en Agenda con la semana y guarda ra_v1_hub_modo', c1.modo === 'consultorio' && c1.cls && c1.view === 'agenda' && c1.consVis === 'flex' && c1.guardVis === 'none' && JSON.stringify(c1.btns) === JSON.stringify(['Agenda', 'Pacientes', '¿Qué quieres hacer?', 'Guardia', 'Más']) && c1.dias === 7 && c1.hoy && c1.agendaVis, JSON.stringify(c1));
+    await c.click('#btn-accion-plus');
+    await c.waitForSelector('#modal-accion.open', { timeout: 4000 });
+    const hoja = await c.evaluate(() => Array.from(document.querySelectorAll('#modal-accion [data-accion]')).map((a) => [a.dataset.accion, a.getAttribute('href')]));
+    const permitidas = ['estudios', 'receta', 'cita', 'nota', 'informe', 'paciente'];
+    ok('(+) abre «¿Qué quieres hacer?» con 7 opciones que abren funciones existentes (Recetario #accion=, Escriba #dictar)', hoja.length === 7 && hoja.every(([acc, href]) => acc === 'dictar' ? /^\.\/apps\/[a-z]+\/#dictar$/.test(href) : (permitidas.includes(acc) && href === './apps/receta/#accion=' + acc)), JSON.stringify(hoja));
+    await c.selectOption('#accion-escriba-app', 'pedi');
+    const escApp = await c.evaluate(() => ({ href: document.getElementById('accion-dictar').getAttribute('href'), key: localStorage.getItem('ra_v1_hub_escriba_app') }));
+    ok('«Grabar consulta» abre el Escriba de la especialidad elegida (ra_v1_hub_escriba_app)', escApp.href === './apps/pedi/#dictar' && escApp.key === 'pedi', JSON.stringify(escApp));
+    await c.click('#btn-close-accion');
+    await c.click('#ra-tabbar-cons .ra-tab[data-ra-tab-cons="pacientes"]');
+    const pac = await c.evaluate(() => ({ view: document.body.dataset.raView, vis: document.getElementById('sec-pacientes').getClientRects().length > 0, links: Array.from(document.querySelectorAll('#sec-pacientes a')).every((a) => /^\.\/apps\/receta\/#accion=[a-z]+$/.test(a.getAttribute('href'))) }));
+    await c.click('#ra-tabbar-cons .ra-tab[data-ra-tab-cons="apps"]');
+    const gua = await c.evaluate(() => ({ grid: document.getElementById('sec-especialidades').getClientRects().length > 0, cie: !!document.querySelector('#ra-cie-slot #btn-cie10') && document.getElementById('btn-cie10').getClientRects().length > 0 }));
+    await c.click('#btn-cie10'); await c.waitForSelector('#modal-cie10.open', { timeout: 4000 }); await c.click('#btn-close-cie10');
+    ok('Pacientes abre el Recetario cifrado y Guardia muestra las 21 apps con CIE-10 a la mano', pac.view === 'pacientes' && pac.vis && pac.links && gua.grid && gua.cie, JSON.stringify({ pac, gua }));
+    const overC = [];
+    for (const theme of ['dark', 'light']) {
+      await c.evaluate((t) => { if (document.body.classList.contains('dark') !== (t === 'dark')) document.getElementById('btn-theme').click(); }, theme);
+      for (const v of ['agenda', 'pacientes', 'apps', 'mas']) {
+        await c.click('#ra-tabbar-cons .ra-tab[data-ra-tab-cons="' + v + '"]');
+        const o = await c.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        if (o > 0) overC.push(theme + '/' + v + '=' + o);
+      }
+    }
+    ok('Modo Consultorio sin desbordamiento horizontal en 390 px (4 vistas × oscuro/claro)', overC.length === 0, overC.join(', '));
+    await c.reload({ waitUntil: 'networkidle' });
+    const recarga = await c.evaluate(() => ({ cls: document.body.classList.contains('ra-modo-consultorio'), view: document.body.dataset.raView }));
+    await c.click('#ra-tabbar-cons .ra-tab[data-ra-tab-cons="mas"]');
+    await c.click('#hub-modo-pills [data-hub-modo="guardia"]');
+    const back = await c.evaluate(() => ({ modo: localStorage.getItem('ra_v1_hub_modo'), view: document.body.dataset.raView, guardVis: getComputedStyle(document.getElementById('ra-tabbar')).display, cieInTab: !!document.querySelector('#ra-tabbar #btn-cie10') }));
+    ok('El modo se recuerda al recargar y volver a Guardia restaura Inicio y la barra de 5 pestañas con CIE-10', recarga.cls && recarga.view === 'agenda' && back.modo === 'guardia' && back.view === 'inicio' && back.guardVis === 'flex' && back.cieInTab, JSON.stringify({ recarga, back }));
+    await ctxC.close();
+
     // Bienvenida en 30 s: franja compacta visible sin perfil (0 claves nuevas), guarda nombre/cédula/esp favorita y «Saltar» oculta sin ruido
     const ctxW = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     const pW = await ctxW.newPage();
@@ -154,6 +205,12 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
     await d.click('#btn-cie10'); await d.waitForSelector('#modal-cie10.open', { timeout: 4000 });
     ok('En 1280 px #btn-cie10 vuelve al encabezado y abre la biblioteca', cieHdr);
     await d.click('#btn-close-cie10');
+    await d.evaluate(() => localStorage.setItem('ra_v1_hub_modo', 'consultorio'));
+    await d.reload({ waitUntil: 'networkidle' });
+    const deskC = await d.evaluate(() => { const shown = (s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; }; return { agenda: shown('#sec-agenda'), pac: shown('#sec-pacientes'), modo: shown('#sec-modo'), tabbar: shown('#ra-tabbar-cons') }; });
+    await d.click('#btn-accion-desk'); await d.waitForSelector('#modal-accion.open', { timeout: 4000 });
+    ok('En 1280 px el modo Consultorio agrega Agenda, Pacientes y «¿Qué quieres hacer?» sin barra inferior', deskC.agenda && deskC.pac && deskC.modo && !deskC.tabbar, JSON.stringify(deskC));
+    await d.click('#btn-close-accion');
     await ctxD.close();
   } catch (e) {
     fail++; console.log('❌ Excepción: ' + (e && e.stack || e));

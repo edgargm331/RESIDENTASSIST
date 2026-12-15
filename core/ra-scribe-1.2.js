@@ -1047,6 +1047,17 @@
     b.onclick = open;
     var host = opts.button || opts.container;
     if (host) host.appendChild(b);
+    if (allowAudio && root.location && str(root.location.hash) === "#dictar") {
+      try { if (root.history && typeof root.history.replaceState === "function") root.history.replaceState(null, "", str(root.location.pathname) + str(root.location.search)); } catch (_) {}
+      setTimeout(function () {
+        try {
+          var panel = host && typeof host.closest === "function" ? host.closest(".tab-panel") : null;
+          var nb = panel && panel.id && typeof doc.querySelector === "function" ? doc.querySelector('.nav-btn[data-tab="' + panel.id + '"]') : null;
+          if (nb && typeof nb.click === "function") nb.click();
+        } catch (_) {}
+        open();
+      }, 300);
+    }
     return {
       open: open, close: close, button: b, element: bg, refreshMic: refreshMic,
       purge: function () {

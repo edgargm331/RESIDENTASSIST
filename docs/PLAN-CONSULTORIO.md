@@ -65,4 +65,12 @@ offline-first y estética Base44 (negro `#0b0b0c` / dorado `#d6a540`, papel `#f6
 Al terminar cada paso: actualizar este archivo (marcar hecho), `docs/Resident-Assist-plan.md` y la tabla de `CLAUDE.md`.
 
 ## Estado
-- [ ] Paso 1 · [ ] Paso 2 · [ ] Paso 3 · [ ] Paso 4 · [ ] Paso 5 · [ ] Paso 6
+- [x] Paso 1 · [x] Paso 2 · [ ] Paso 3 · [ ] Paso 4 · [ ] Paso 5 · [ ] Paso 6
+
+### Hecho (14 dic 2026)
+- **Pasos 1 y 2 · Hub `v0.33` + Recetario `v1.36` + Escriba `1.2` con `#dictar`** (`patch_hub_v0.33.py`, `patch_receta_v1.36.py`, `patch_scribe_1.2.py`):
+  - Decisión por defecto aplicada: **modo elegible**. Clave nueva `ra_v1_hub_modo` (`guardia` | `consultorio`); sin clave = guardia y nada se escribe al abrir. Selector en «Más» (y sección «Modo de inicio» en computadora).
+  - Modo Consultorio en teléfono: barra **Agenda · Pacientes · (+) · Guardia · Más** (`#ra-tabbar-cons`, botones `data-ra-tab-cons`). Agenda = semana en tira + agenda cifrada, nueva cita, citas en línea y Ritmo. Pacientes = accesos al Recetario. Guardia = las 21 apps con CIE-10 a la mano. Más = Estudio, modo y ajustes.
+  - Botón (+) → hoja «¿Qué quieres hacer?» (`#modal-accion`): Orden de estudios, Nueva receta, Grabar consulta, Nueva cita, Nueva nota, Nuevo informe y Nuevo paciente.
+  - Cada opción abre la función que ya existe: Recetario `#accion=<id>` (lista cerrada de 12, sin datos en la URL, corre después del PIN o Face ID) y Escriba `#dictar` en la especialidad elegida (clave nueva `ra_v1_hub_escriba_app`; por defecto la primera favorita o MG). El Hub no ve ni guarda datos de pacientes.
+  - Pruebas: Hub `33/33` (`e2e_hub_v029.cjs`, 8 nuevas), Recetario `142/142`, Escriba `11/11`, `e2e_ra.cjs` `216/216`, `e2e_inicio_acceso_planes.cjs` `19/19`, `node --test` `252/252`.

@@ -194,6 +194,25 @@ rep('''    var b = btn(doc, "✍️ Escriba", "ras-launch");
     refreshMic();''', 1)
 rep("      open: open, close: close, button: b, element: bg,\n", "      open: open, close: close, button: b, element: bg, refreshMic: refreshMic,\n", 1)
 
+# Plan Consultorio (paso 2, 14 dic 2026): «Grabar consulta» del Hub abre la app con #dictar. El hash no lleva datos:
+# se borra de la barra, se muestra la pestaña donde vive el botón del Escriba y se abre el Escriba.
+rep("""    var host = opts.button || opts.container;
+    if (host) host.appendChild(b);
+""", """    var host = opts.button || opts.container;
+    if (host) host.appendChild(b);
+    if (allowAudio && root.location && str(root.location.hash) === "#dictar") {
+      try { if (root.history && typeof root.history.replaceState === "function") root.history.replaceState(null, "", str(root.location.pathname) + str(root.location.search)); } catch (_) {}
+      setTimeout(function () {
+        try {
+          var panel = host && typeof host.closest === "function" ? host.closest(".tab-panel") : null;
+          var nb = panel && panel.id && typeof doc.querySelector === "function" ? doc.querySelector('.nav-btn[data-tab="' + panel.id + '"]') : null;
+          if (nb && typeof nb.click === "function") nb.click();
+        } catch (_) {}
+        open();
+      }, 300);
+    }
+""", 1)
+
 # ---------------------------------------------------------------- autodiagnóstico del núcleo
 rep('["S1. versión 1.1.0 y marca de no referido", function () { return VERSION === "1.1.0" && NO_REF === "[No referido — verificar]"; }],',
     '["S1. versión 1.2.0 y marca de no referido", function () { return VERSION === "1.2.0" && NO_REF === "[No referido — verificar]"; }],', 1)
