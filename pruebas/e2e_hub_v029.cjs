@@ -29,8 +29,8 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       launches: document.querySelectorAll('#spec-grid [data-launch]').length,
       ls: Object.keys(localStorage).filter((k) => !/^(ra_v1_theme|tyo_theme_v2|tyo_dark)$/.test(k)).length
     }));
-    ok('Hub v0.35 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.35' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
-    ok('Hub v0.35 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
+    ok('Hub v0.36 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.36' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
+    ok('Hub v0.36 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
     ok('Inicio cabe en ~1 pantalla (≤ 1.3 × 844 px) con 8 accesos en «Tus apps»', boot.h <= 1100 && boot.quick === 8, 'h=' + boot.h + ', quick=' + boot.quick);
     ok('Saludo y línea de plan sincronizada con #hub-plan-pill', /^Buen(os|as) /.test(boot.greet) && boot.planMini === 'Gratis Offline', boot.greet + ' | ' + boot.planMini);
     ok('Barra de sesión vive en «Más» en móvil y siguen las 21 apps; arranque sin claves nuevas (solo las de tema de siempre)', boot.barInMas && boot.launches === 21 && boot.ls === 0, 'ls=' + boot.ls);
@@ -118,8 +118,8 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
     await c.click('#btn-accion-plus');
     await c.waitForSelector('#modal-accion.open', { timeout: 4000 });
     const hoja = await c.evaluate(() => Array.from(document.querySelectorAll('#modal-accion [data-accion]')).map((a) => [a.dataset.accion, a.getAttribute('href')]));
-    const permitidas = ['estudios', 'receta', 'cita', 'nota', 'informe', 'paciente'];
-    ok('(+) abre «¿Qué quieres hacer?» con 8 opciones que abren funciones existentes (Recetario #accion=, Escriba #dictar, Copiloto)', hoja.length === 8 && hoja.every(([acc, href]) => acc === 'copiloto' ? href === null : (acc === 'dictar' ? /^\.\/apps\/[a-z]+\/#dictar$/.test(href) : (permitidas.includes(acc) && href === './apps/receta/#accion=' + acc))), JSON.stringify(hoja));
+    const permitidas = ['estudios', 'receta', 'cita', 'nota', 'informe', 'paciente', 'caja'];
+    ok('(+) abre «¿Qué quieres hacer?» con 9 opciones que abren funciones existentes (Recetario #accion=, Escriba #dictar, Copiloto, Caja)', hoja.length === 9 && hoja.every(([acc, href]) => acc === 'copiloto' ? href === null : (acc === 'dictar' ? /^\.\/apps\/[a-z]+\/#dictar$/.test(href) : (permitidas.includes(acc) && href === './apps/receta/#accion=' + acc))), JSON.stringify(hoja));
     await c.selectOption('#accion-escriba-app', 'pedi');
     const escApp = await c.evaluate(() => ({ href: document.getElementById('accion-dictar').getAttribute('href'), key: localStorage.getItem('ra_v1_hub_escriba_app') }));
     ok('«Grabar consulta» abre el Escriba de la especialidad elegida (ra_v1_hub_escriba_app)', escApp.href === './apps/pedi/#dictar' && escApp.key === 'pedi', JSON.stringify(escApp));

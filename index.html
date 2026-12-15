@@ -893,6 +893,7 @@
     <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6.3L4.6 18.1A2 2 0 0 0 6.4 21h11.2a2 2 0 0 0 1.8-2.9L14 8.3V2"/><path d="M7.5 15h9"/></symbol>
     <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
     <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
   </svg>
 
@@ -902,7 +903,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Guardias México</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.35</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.36</span></h1>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
@@ -1025,6 +1026,7 @@
       <div class="cons-list">
         <a class="cons-row" href="./apps/receta/#accion=agenda"><span class="cons-ico"><svg class="ic"><use href="#i-cal"/></svg></span><span class="cons-txt"><b>Agenda del consultorio</b><small>Tus citas, protegidas con tu PIN o Face ID</small></span><svg class="ic"><use href="#i-chevron"/></svg></a>
         <a class="cons-row" href="./apps/receta/#accion=cita"><span class="cons-ico"><svg class="ic"><use href="#i-plus"/></svg></span><span class="cons-txt"><b>Nueva cita</b><small>Agenda a un paciente</small></span><svg class="ic"><use href="#i-chevron"/></svg></a>
+        <a class="cons-row" href="./apps/receta/#accion=caja"><span class="cons-ico"><svg class="ic"><use href="#i-wallet"/></svg></span><span class="cons-txt"><b>Caja del día</b><small>Cobros cifrados con tu PIN, sin facturación</small></span><svg class="ic"><use href="#i-chevron"/></svg></a>
         <a class="cons-row" href="./citas/"><span class="cons-ico"><svg class="ic"><use href="#i-globe"/></svg></span><span class="cons-txt"><b>Citas en línea</b><small>La página donde tus pacientes reservan</small></span><svg class="ic"><use href="#i-chevron"/></svg></a>
         <a class="cons-row" href="./apps/ritmo/"><span class="cons-ico"><svg class="ic"><use href="#i-clock"/></svg></span><span class="cons-txt"><b>Guardias y recordatorios</b><small>Rol, calendario y avisos (Ritmo)</small></span><svg class="ic"><use href="#i-chevron"/></svg></a>
       </div>
@@ -1183,7 +1185,7 @@
     <div class="foot-watermark" aria-hidden="true">Resident Assist</div>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.35</span></div>
+        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.36</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -1290,6 +1292,11 @@
       <div class="cons-grupo"><span class="cons-grupo-lbl">Consultar</span>
         <div class="cons-list">
           <button type="button" class="cons-row" id="accion-copiloto" data-accion="copiloto"><span class="cons-ico"><svg class="ic"><use href="#i-sparkles"/></svg></span><span class="cons-txt"><b>Preguntar al Copiloto</b><small>Dudas clínicas con guías citadas, sin datos del paciente</small></span><svg class="ic"><use href="#i-chevron"/></svg></button>
+        </div>
+      </div>
+      <div class="cons-grupo"><span class="cons-grupo-lbl">Administrar</span>
+        <div class="cons-list">
+          <a class="cons-row" href="./apps/receta/#accion=caja" data-accion="caja"><span class="cons-ico"><svg class="ic"><use href="#i-wallet"/></svg></span><span class="cons-txt"><b>Registrar cobro</b><small>Caja del consultorio, total del día</small></span><svg class="ic"><use href="#i-chevron"/></svg></a>
         </div>
       </div>
       <div class="cons-grupo"><span class="cons-grupo-lbl">Pacientes</span>
