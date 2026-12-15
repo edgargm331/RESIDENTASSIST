@@ -726,6 +726,13 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
       return !!window.RA_SELFTEST && typeof window.RA_SELFTEST.urg === "function" && !enLinea;
     })(), "");
 
+    check("85. v1.21 Hojas modales en iPhone: RASheet 1.0 sigue al teclado (--ra-vvh, --ra-kb-inset) y cierra al deslizar, sin tocar localStorage", (function () {
+      var R = window.RASheet;
+      if (!R || R.version !== "1.0.0") return false;
+      var sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
+      return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
+    })(), "");
+
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");

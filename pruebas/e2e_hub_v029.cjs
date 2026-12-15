@@ -27,7 +27,8 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       launches: document.querySelectorAll('#spec-grid [data-launch]').length,
       ls: Object.keys(localStorage).filter((k) => !/^(ra_v1_theme|tyo_theme_v2|tyo_dark)$/.test(k)).length
     }));
-    ok('Hub v0.31 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.31' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
+    ok('Hub v0.32 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.32' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
+    ok('Hub v0.32 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
     ok('Inicio cabe en ~1 pantalla (≤ 1.3 × 844 px) con 8 accesos en «Tus apps»', boot.h <= 1100 && boot.quick === 8, 'h=' + boot.h + ', quick=' + boot.quick);
     ok('Saludo y línea de plan sincronizada con #hub-plan-pill', /^Buen(os|as) /.test(boot.greet) && boot.planMini === 'Gratis Offline', boot.greet + ' | ' + boot.planMini);
     ok('Barra de sesión vive en «Más» en móvil y siguen las 21 apps; arranque sin claves nuevas (solo las de tema de siempre)', boot.barInMas && boot.launches === 21 && boot.ls === 0, 'ls=' + boot.ls);

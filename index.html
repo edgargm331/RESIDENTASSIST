@@ -809,7 +809,7 @@
         <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
         <div class="brand-copy">
           <span class="domain-lbl" id="header-sub">residentassist.app · Guardias México</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.31</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.32</span></h1>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
@@ -1045,7 +1045,7 @@
     <div class="foot-watermark" aria-hidden="true">Resident Assist</div>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.31</span></div>
+        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.32</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -1688,6 +1688,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./core/ra-sheet-1.0.js"></script>
   <script src="./core/ra-plans-1.0.js"></script>
   <script src="./core/ra-ritmo-1.0.js"></script>
   <script src="./core/ra-metrics-1.0.js"></script>
@@ -1762,78 +1763,78 @@
           id: "mg",
           name: "Medicina General",
           appName: "MG Assist",
-          version: "v1.17",
+          version: "v1.18",
           status: "live",
           group: "live",
           href: "./apps/mg/",
           icon: "./apps/mg/icon.svg",
           desc: "Primer contacto y consulta externa: 16 escalas clínicas, 3 de crónicos, Salud mental (5), Prevención (3), Materno-infantil (NOM-007 prenatal y NOM-031/CENSIA niño sano), Documentos clínicos NOM-004 (certificado, constancia, incapacidad y referencia) y Protocolos ambulatorios (Obesidad NOM-008, Adulto mayor STEADI/Beers y Respiratorio). Historia clínica NOM-004 con CIE-10.",
-          tags: ["16 escalas · 3 crónicos", "Salud mental · Prevención · Mat-Inf", "Docs NOM-004 · Obesidad · Adulto mayor", "65 plantillas · 11 esp.", "Art. 29-30 RIS", "CIE-10 offline", "153 pruebas"],
+          tags: ["16 escalas · 3 crónicos", "Salud mental · Prevención · Mat-Inf", "Docs NOM-004 · Obesidad · Adulto mayor", "65 plantillas · 11 esp.", "Art. 29-30 RIS", "CIE-10 offline", "154 pruebas"],
           keywords: ["medicina general", "news2", "curb65", "qsofa", "heart", "centor", "findrisc", "wells", "glasgow", "evc", "cincinnati", "crisis hta", "ivu", "faringoamigdalitis", "schwartz", "diabetes", "dm2", "metformina", "insulina basal", "colesterol", "estatina", "lipidos", "ascvd"]
         },
         {
           id: "cx",
           name: "Cirugía General",
           appName: "Cx Assist",
-          version: "v1.26",
+          version: "v1.27",
           status: "live",
           group: "live",
           href: "./apps/cx/",
           icon: "./apps/cx/icon.svg",
           desc: "Piso y urgencias quirúrgicas: Alvarado, Tokio TG18 (colecistitis/colangitis), BISAP, Hinchey, Child-Pugh/MELD-Na, Blatchford, Bologna, ATLS, Parkland, Clavien-Dindo, notas Preop/Postqx 8.8 e Historia clínica NOM-004.",
-          tags: ["16 escalas", "Preop 8.5 / Postqx 8.8", "Historia clínica NOM-004", "83 pruebas"],
+          tags: ["16 escalas", "Preop 8.5 / Postqx 8.8", "Historia clínica NOM-004", "84 pruebas"],
           keywords: ["cirugia general", "alvarado", "apendicitis", "tokio", "tg18", "colecistitis", "colangitis", "bisap", "pancreatitis", "hinchey", "diverticulitis", "meld", "child", "blatchford", "parkland", "clavien", "atls", "bologna"]
         },
         {
           id: "gyo",
           name: "Ginecología y Obstetricia",
           appName: "GyO Assist",
-          version: "v1.26",
+          version: "v1.27",
           status: "live",
           group: "live",
           href: "./apps/gyo/",
           icon: "./apps/gyo/icon.svg",
           desc: "Tococirugía, prenatal y ginecología: SDG/FPP (Naegele/USG), Bishop, Preeclampsia/HELLP/Zuspan, Código Mater (HPP), Parto Pretérmino, RPM, RCTG, CTOG 75 g, Apgar/Silverman y candados por trimestre.",
-          tags: ["16 escalas", "Código Mater", "Candado 3T", "89 pruebas"],
+          tags: ["16 escalas", "Código Mater", "Candado 3T", "90 pruebas"],
           keywords: ["ginecologia", "obstetricia", "tococirugia", "sdg", "fpp", "naegele", "bishop", "preeclampsia", "hellp", "eclampsia", "codigo mater", "hpp", "parto pretermino", "rpm", "rctg", "apgar", "silverman", "ctog", "ectopico", "rmi"]
         },
         {
           id: "mi",
           name: "Medicina Interna",
           appName: "MI Assist",
-          version: "v1.26",
+          version: "v1.27",
           status: "live",
           group: "troncal",
           href: "./apps/mi/",
           icon: "./apps/mi/icon.svg",
           desc: "Motor metabólico y piso hospitalario: gasometría completa (Anion Gap, Winter, Δ/Δ), reposición de Na⁺/K⁺/Ca²⁺, CAD/EHH, esquemas de insulina basal-bolo, SOFA e Historia clínica NOM-004.",
-          tags: ["Gasometría", "Electrolitos", "CAD / Insulina", "Historia clínica NOM-004", "90 pruebas"],
+          tags: ["Gasometría", "Electrolitos", "CAD / Insulina", "Historia clínica NOM-004", "91 pruebas"],
           keywords: ["medicina interna", "gasometria", "anion gap", "winter", "sodio", "potasio", "insulina", "cetoacidosis", "sofa"]
         },
         {
           id: "pedi",
           name: "Pediatría",
           appName: "Pedi Assist",
-          version: "v1.30",
+          version: "v1.31",
           status: "live",
           group: "troncal",
           href: "./apps/pedi/",
           icon: "./apps/pedi/icon.svg",
           desc: "Conversor exacto mg/kg/dosis → mL por presentación comercial con tope adulto, líquidos y déficit, signos vitales por edad, Westley, Wood-Downes y vacunación.",
-          tags: ["mg/kg → mL", "Signos por edad", "Crup / Asma", "92 pruebas"],
+          tags: ["mg/kg → mL", "Signos por edad", "Crup / Asma", "93 pruebas"],
           keywords: ["pediatria", "dosis", "jarabe", "suspension", "westley", "wood downes", "neonatologia"]
         },
         {
           id: "urg",
           name: "Urgencias Médico-Quirúrgicas",
           appName: "Urg Assist",
-          version: "v1.20",
+          version: "v1.21",
           status: "live",
           group: "troncal",
           href: "./apps/urg/",
           icon: "./apps/urg/icon.svg",
           desc: "Bombas de infusión y vasoactivos (mcg/kg/min ↔ mL/h), secuencia rápida de intubación (SRI), ACLS/PALS, toxicología/antídotos y triage.",
-          tags: ["Infusiones mL/h", "SRI / Vía aérea", "ACLS · Tox", "84 pruebas"],
+          tags: ["Infusiones mL/h", "SRI / Vía aérea", "ACLS · Tox", "85 pruebas"],
           keywords: ["urgencias", "sri", "intubacion", "vasopresores", "infusiones", "acls", "toxicologia"]
         },
         {
@@ -1853,26 +1854,26 @@
           id: "psiq",
           name: "Psiquiatría",
           appName: "Psiq Assist",
-          version: "v1.21",
+          version: "v1.22",
           status: "live",
           group: "spec",
           href: "./apps/psiq/",
           icon: "./apps/psiq/icon.svg",
           desc: "PHQ-9, GAD-7, SAD PERSONS, CIWA-Ar, COWS, YMRS, Mini-Mental, interacciones psicofarmacológicas y recetas controladas Grupo II/III.",
-          tags: ["PHQ-9 · GAD-7", "CIWA-Ar · COWS", "77 pruebas"],
+          tags: ["PHQ-9 · GAD-7", "CIWA-Ar · COWS", "78 pruebas"],
           keywords: ["psiquiatria", "phq9", "gad7", "ciwa", "depresion", "ansiedad"]
         },
         {
           id: "geri",
           name: "Geriatría",
           appName: "Geri Assist",
-          version: "v1.23",
+          version: "v1.24",
           status: "live",
           group: "spec",
           href: "./apps/geri/",
           icon: "./apps/geri/icon.svg",
           desc: "Valoración geriátrica integral: Barthel, Lawton-Brody, Katz, 4AT/CAM, Frail, MNA y criterios de Beers / STOPP-START para deprescripción.",
-          tags: ["Barthel · Katz", "Beers / STOPP", "82 pruebas"],
+          tags: ["Barthel · Katz", "Beers / STOPP", "83 pruebas"],
           keywords: ["geriatria", "barthel", "katz", "beers", "fragilidad", "delirium"]
         },
         {
@@ -1892,26 +1893,26 @@
           id: "orl",
           name: "Otorrinolaringología",
           appName: "ORL Assist",
-          version: "v1.21",
+          version: "v1.22",
           status: "live",
           group: "spec",
           href: "./apps/orl/",
           icon: "./apps/orl/icon.svg",
           desc: "Guardia de ORL: HINTS en vértigo agudo, hipoacusia súbita, epistaxis, parálisis de Bell (House-Brackmann), Centor/McIsaac, absceso periamigdalino y audiometría rápida.",
-          tags: ["HINTS · Vértigo", "Epistaxis", "Bell · House-Brackmann", "98 pruebas"],
+          tags: ["HINTS · Vértigo", "Epistaxis", "Bell · House-Brackmann", "99 pruebas"],
           keywords: ["orl", "otorrinolaringologia", "otorrino", "hints", "vertigo", "epistaxis", "hipoacusia", "bell", "house-brackmann", "centor", "absceso periamigdalino", "audiometria", "oido", "nariz", "garganta"]
         },
         {
           id: "oftalmo",
           name: "Oftalmología",
           appName: "Oftalmo Assist",
-          version: "v1.20",
+          version: "v1.21",
           status: "live",
           group: "spec",
           href: "./apps/oftalmo/",
           icon: "./apps/oftalmo/icon.svg",
           desc: "Urgencias oculares: agudeza visual, ojo rojo con banderas rojas, glaucoma agudo, Ocular Trauma Score, quemadura química, conjuntivitis, pérdida visual súbita y arteritis de células gigantes.",
-          tags: ["Glaucoma agudo", "OTS · Trauma", "Ojo rojo", "95 pruebas"],
+          tags: ["Glaucoma agudo", "OTS · Trauma", "Ojo rojo", "96 pruebas"],
           keywords: ["oftalmologia", "oftalmo", "ojo", "glaucoma", "conjuntivitis", "trauma ocular", "ots", "quemadura quimica", "ojo rojo", "arteritis", "agudeza visual", "perdida visual"]
         },
         {
@@ -1944,26 +1945,26 @@
           id: "uci",
           name: "UCI Assist · Medicina Crítica",
           appName: "UCI Assist",
-          version: "v1.14",
+          version: "v1.15",
           status: "live",
           group: "spec",
           href: "./apps/uci/",
           icon: "./apps/uci/icon.svg",
           desc: "Medicina crítica: ventilación mecánica protectora (PBW, driving pressure, PaO₂/FiO₂), APACHE II, SOFA diario, RASS/CPOT, sepsis, perfusiones críticas con diluciones editables e Historia clínica NOM-004.",
-          tags: ["Ventilación PBW", "APACHE II · SOFA", "Infusiones", "Historia clínica NOM-004", "100 pruebas"],
+          tags: ["Ventilación PBW", "APACHE II · SOFA", "Infusiones", "Historia clínica NOM-004", "101 pruebas"],
           keywords: ["uci", "terapia intensiva", "medicina critica", "ventilacion", "apache", "rass", "cpot", "sofa", "sdra", "sepsis", "noradrenalina", "infusiones", "perfusiones"]
         },
         {
           id: "derma",
           name: "Dermatología",
           appName: "Derma Assist",
-          version: "v1.13",
+          version: "v1.14",
           status: "live",
           group: "spec",
           href: "./apps/derma/",
           icon: "./apps/derma/icon.svg",
           desc: "Guardia de Dermatología: SCORTEN en SJS/NET, DRESS, urticaria, escabiosis, acné, regla de la palma y unidades de la punta del dedo (FTU), PASI, potencia de corticoides e Historia clínica NOM-004.",
-          tags: ["SCORTEN · SJS/NET", "FTU · PASI", "Historia clínica NOM-004", "100 pruebas"],
+          tags: ["SCORTEN · SJS/NET", "FTU · PASI", "Historia clínica NOM-004", "101 pruebas"],
           keywords: ["dermatologia", "derma", "piel", "scorten", "urticaria", "escabiosis", "acne", "corticoide", "ftu", "pasi", "psoriasis", "sjs", "dress"]
         },
         {

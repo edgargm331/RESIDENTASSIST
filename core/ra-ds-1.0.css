@@ -207,6 +207,80 @@ textarea {
   }
 }
 
+/* ---------- Bloque 2 · Ergonomía iPhone: hojas modales, teclado iOS y barra fija ---------- */
+.modal-backdrop.open,
+.modal-bg.open,
+.ras-bg.open,
+.ra-sc-bg.open {
+  padding-bottom: var(--ra-kb-inset, 0px);
+}
+.modal,
+.ras-sheet,
+.ra-sc-sheet {
+  max-height: min(92dvh, calc(var(--ra-vvh, 100dvh) - 16px));
+}
+.modal-grab {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+.modal-grab::after {
+  content: "";
+  position: absolute;
+  inset: -14px -48px;
+}
+@media (max-width: 1079.98px) {
+  .modal > .modal-foot,
+  .modal > .modal-actions,
+  .modal > .ficha-actions,
+  .modal > .hc-foot,
+  .modal > .btn-duo:last-child,
+  .modal > .btn-row:last-child,
+  .modal .ficha-form-actions,
+  #modal-ficha .btn-duo:has(#btn-ficha-guardar),
+  #modal-ficha .btn-row:has(#btn-ficha-save),
+  #modal-ficha .btn-row:has(#btn-ficha-guardar),
+  .ras-sheet .ras-row:has(.ras-btn.primary) {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: var(--modal-bg, var(--card, #141314));
+    padding-top: 10px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    margin-top: 12px;
+    border-top: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+  }
+  html.ra-kb-open .modal-backdrop.open,
+  html.ra-kb-open .modal-bg.open,
+  html.ra-kb-open .ras-bg.open {
+    align-items: flex-end;
+  }
+}
+
+/* ---------- Bloque 2 · Portadas compactas en teléfono: la herramienta clínica sube a la primera pantalla ---------- */
+@media (max-width: 859.98px) {
+  body .band-hero {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+  body .band-hero:not(.band) {
+    padding-left: var(--gutter, 16px);
+    padding-right: var(--gutter, 16px);
+  }
+  body .band-hero > .tag,
+  body .band-hero > .page-sub {
+    display: none;
+  }
+  body .band-hero .page-title {
+    margin: 0;
+    font-size: clamp(19px, 5.4vw, 23px);
+    line-height: 1.15;
+  }
+  body .band-hero .page-title br {
+    display: none;
+  }
+}
+
 @media print {
   .modal-backdrop.open .modal {
     animation: none !important;

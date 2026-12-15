@@ -56,6 +56,7 @@
 
 .rahc-bg.open {
   display: flex;
+  padding-bottom: calc(12px + var(--ra-kb-inset, 0px));
 }
 
 @media (min-width: 720px) {
@@ -68,7 +69,7 @@
 .rahc-modal {
   width: 100%;
   max-width: 760px;
-  max-height: 90vh;
+  max-height: min(92dvh, calc(var(--ra-vvh, 100dvh) - 24px));
   display: flex;
   flex-direction: column;
   border-radius: 18px;
@@ -77,6 +78,21 @@
   color: var(--text, #f3f1ee);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   overflow: hidden;
+}
+
+.rahc-grab {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--tint-3, rgba(255, 255, 255, 0.22));
+  margin: 8px auto 0;
+  flex-shrink: 0;
+  position: relative;
+  touch-action: none;
+}
+
+body:not(.dark) .rahc-grab {
+  background: rgba(27, 24, 20, 0.18);
 }
 
 body:not(.dark) .rahc-modal {
@@ -220,10 +236,15 @@ body:not(.dark) .rahc-field textarea {
 }
 
 .rahc-ft {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  flex-shrink: 0;
+  background: inherit;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px 18px;
+  padding: 12px 18px max(12px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
 }
 

@@ -545,6 +545,12 @@ window.RA_SELFTEST["psiq"] = function (__raAmbito) {
           ["v1.21 Autodiagnóstico en archivo aparte: selftest.js se carga solo al pulsar «Ejecutar pruebas» y el arreglo de pruebas ya no vive en index.html", () => {
             const enLinea = [...document.scripts].some((s) => !s.src && s.textContent.indexOf("const tests = [") >= 0);
             return !!window.RA_SELFTEST && typeof window.RA_SELFTEST["psiq"] === "function" && !enLinea;
+          }],
+          ["v1.22 Hojas modales en iPhone: RASheet 1.0 sigue al teclado (--ra-vvh, --ra-kb-inset) y cierra al deslizar, sin tocar localStorage", () => {
+            const R = window.RASheet;
+            if (!R || R.version !== "1.0.0") return false;
+            const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
+            return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
           }]
       ];
         return tests;

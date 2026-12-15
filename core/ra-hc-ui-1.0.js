@@ -791,6 +791,9 @@
       ft.appendChild(btnPrint);
       ft.appendChild(btnDel);
 
+      var grab = el("div", "modal-grab rahc-grab");
+      grab.setAttribute("aria-hidden", "true");
+      modal.appendChild(grab);
       modal.appendChild(hd);
       modal.appendChild(body);
       modal.appendChild(delConfirm);
