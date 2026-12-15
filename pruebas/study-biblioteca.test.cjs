@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const { strict: assert } = require('node:assert');
 const { buscar, coincide, miniatura } = require('../apps/study/biblioteca.js');
-const temas = [1,2,3,4].flatMap(n => require('../apps/study/galeria/tyo-r1-b' + n + '.json'));
+const temas = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-r1-b' + n + '.json'));
 
 test('Biblioteca ordena por relevancia y busca cada término de forma independiente', () => {
   assert.equal(buscar(temas, 'ORTOPEDICA  historia')[0].tema.slug, 'evaluacion-historia-ortopedica');
@@ -13,7 +13,14 @@ test('Biblioteca ordena por relevancia y busca cada término de forma independie
 });
 
 test('Biblioteca abre los apartados relevantes incluso mediante abreviaturas', () => {
-  for (const [q, esperado] of [['USG supraespinoso', /supraespinoso/], ['Rx tibia', /radiografía/], ['tobillo estribo', /Estribo/]]) {
+  for (const [q, esperado] of [
+    ['USG supraespinoso', /supraespinoso/],
+    ['Rx tibia', /radiografía/],
+    ['tobillo estribo', /Estribo/],
+    ['Lafontaine', /Lafontaine/],
+    ['Lisfranc', /Lisfranc/],
+    ['Kanavel', /Kanavel/],
+  ]) {
     const { tema, apartado, aproximada } = buscar(temas, q)[0];
     assert.match(tema.resumen.secciones[apartado].titulo, esperado);
     assert.equal(aproximada, false);

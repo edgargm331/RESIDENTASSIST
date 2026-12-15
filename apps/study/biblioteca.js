@@ -73,8 +73,9 @@
         (f.titulo === consultaLimpia ? 60 : f.titulo.includes(consultaLimpia) ? 18 : 0);
       const seccion = f.partes.map(p => {
         const n = contar(p.texto);
+        const enRotulo = contar(p.rotulo);
         const exacta = p.texto.includes(consultaLimpia);
-        return { i: p.i, n, puntos: (n === claves.length ? 12 : 0) + n * 4 + contar(p.rotulo) * 8 + (exacta ? 4 : 0) };
+        return { i: p.i, n, puntos: (n === claves.length ? 12 : 0) + (enRotulo === claves.length ? 18 : 0) + n * 4 + enRotulo * 8 + (exacta ? 4 : 0) };
       }).sort((a,b) => b.puntos - a.puntos)[0];
       const apartado = enTitulo !== claves.length && seccion?.n === claves.length ? seccion.i : null;
       encontrados.push({ tema, apartado, peso: peso + (seccion?.puntos || 0) - penalizacion, aproximada: !!penalizacion });

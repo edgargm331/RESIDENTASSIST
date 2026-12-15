@@ -45,7 +45,13 @@ MANIFEST_NB3 = STUDY_TOOLS / "nb3_manifest.json"
 TEMP_DIR = pathlib.Path(os.environ.get("TEMP", "/tmp")) / "ra-pdf_tools"
 CHROME_EXE = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
-for _p in (str(STUDY_TOOLS), str(PIPELINE_DIR), str(TEMP_DIR)):
+for _p in (
+    str(STUDY_TOOLS),
+    str(PIPELINE_DIR),
+    str(TEMP_DIR),
+    str(TEMP_DIR / "voces" / "lib"),
+    str(TEMP_DIR / "voces" / "runtime"),
+):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -249,10 +255,14 @@ def _trim_panel(img_arr, tol: int = 18):
     while right > w - max_x and is_border_line(img_arr[:, right - 1]):
         right -= 1
 
-    # Pequeño margen interior de seguridad de 3px para eliminar restos de línea divisoria
-    pad = 3
-    if bot - top > 40 and right - left > 40:
-        return img_arr[top + pad : bot - pad, left + pad : right - pad]
+    # Dejar un margen respirable de 10 px alrededor de la ilustración sin cortar bordes
+    pad = 10
+    t0 = max(0, top - pad)
+    b0 = min(h, bot + pad)
+    l0 = max(0, left - pad)
+    r0 = min(w, right + pad)
+    if b0 - t0 > 40 and r0 - l0 > 40:
+        return img_arr[t0:b0, l0:r0]
     return img_arr
 
 
@@ -530,22 +540,28 @@ def _compose_video(slug: str, page, audio_dir: pathlib.Path, creditos: dict) -> 
         )
         frame = f"s{i:03d}.png"
         page.screenshot(path=str(outdir / frame))
+        n_ticks = round(s["end"] * 25) - round(s["start"] * 25)
         parts.append(f"file '{frame}'")
-        parts.append(f"duration {s['end'] - s['start']:.4f}")
+        parts.append(f"duration {n_ticks / 25:.4f}")
     parts.append(f"file 's{len(scenes) - 1:03d}.png'")
     (outdir / "slides.ffconcat").write_text("\n".join(parts) + "\n", encoding="utf-8")
 
-    # 3. Ensamblar MP4 con FFmpeg
+    # 3. Ensamblar MP4 con FFmpeg (VFR rápido + audio filtrado limpio + sincronía exacta)
     mp4_tmp = outdir / "video.mp4"
     subprocess.run(
         [
             ff, "-v", "error", "-y",
             "-f", "concat", "-safe", "0", "-i", str(outdir / "slides.ffconcat"),
             "-i", str(outdir / "voz.wav"),
-            "-c:v", "libx264", "-tune", "stillimage", "-preset", "medium", "-crf", "24",
-            "-r", "6", "-pix_fmt", "yuv420p",
+            "-fps_mode:v", "vfr",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-bf", "0", "-threads", "2", "-g", "6",
+            "-preset", "fast", "-crf", "22",
+            "-af", "highpass=f=65,alimiter=limit=0.93:level=0",
             "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-ar", "22050",
-            "-movflags", "+faststart", "-shortest",
+            "-metadata:s:a:0", "language=spa",
+            "-metadata", f"title={t['titulo']}",
+            "-metadata", "artist=Resident Study",
+            "-movflags", "+faststart",
             str(mp4_tmp),
         ],
         check=True,
@@ -642,7 +658,7 @@ def cmd_package(bnum: int) -> int:
     tsv = csv.writer(buf, delimiter="\t", lineterminator="\n")
     for t in data:
         for c in t["tarjetas"]:
-            tsv.writerow([c["f"], c["b"], f"TyO::R1::B{bnum}::{t['slug']}"])
+            tsv.writerow([c["f"], c.get("r", c.get("b", "")), f"TyO::R1::B{bnum}::{t['slug']}"])
     anki_path = DOWNLOADS / f"{stem}-Anki.txt"
     _persist(anki_path, buf.getvalue().encode("utf-8"))
 

@@ -266,11 +266,14 @@
 
   function activar(contenedor, secciones) {
     const indice = document.getElementById("lector-indice");
+    const vistos = new Set();
     secciones.forEach((s, i) => {
       const clave = s.figura?.archivo;
+      if (!clave || vistos.has(clave)) return;
       const modelo = Object.hasOwn(simuladores, clave) && simuladores[clave];
       const reto = Object.hasOwn(retos, clave) && retos[clave];
       if (!modelo && !reto) return;
+      vistos.add(clave);
       const cont = contenedor.querySelector("#lectura-" + i);
       const nodo = document.createElement("aside");
       nodo.className = "study-lab no-print";

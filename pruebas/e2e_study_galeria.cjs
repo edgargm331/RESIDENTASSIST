@@ -22,11 +22,11 @@ const base = process.env.BASE || 'http://localhost:8111';
     await page.reload();
     await page.click('.nav-btn[data-tab="temario"]');
     await page.waitForSelector('#temario-list .topic');
-    assert.equal(await page.locator('#temario-list .topic').count(), 40);
+    assert.equal(await page.locator('#temario-list .topic').count(), 55);
     const batch = page.waitForEvent('download');
     await page.click('#anki-lote');
     const batchPath = await (await batch).path();
-    assert.equal(fs.readFileSync(batchPath, 'utf8').trim().split('\n').length, 243);
+    assert.equal(fs.readFileSync(batchPath, 'utf8').trim().split('\n').length, 423);
     const groupDownload = page.waitForEvent('download');
     await page.click('details.acciones-bloque:has([data-anki-bloque="R1-4"]) summary');
     await page.click('[data-anki-bloque="R1-4"]');
@@ -62,7 +62,7 @@ const base = process.env.BASE || 'http://localhost:8111';
     assert.equal(rows.length, 15);
     assert(rows.slice(3).every(row => row.split('\t').length === 3 && row.endsWith('::educativo')));
     console.log('Filtros y descarga Anki correctos');
-    for (const [idx, lesson] of [1, 2, 3, 4].flatMap(n => require('../apps/study/galeria/tyo-r1-b' + n + '.json')).entries()) {
+    for (const [idx, lesson] of [1, 2, 3, 4, 5, 6, 7].flatMap(n => require('../apps/study/galeria/tyo-r1-b' + n + '.json')).entries()) {
       if (idx) {
         await page.click('#tema-back');
         await page.fill('#temario-q', '');

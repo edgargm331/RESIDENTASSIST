@@ -78,7 +78,7 @@ const base = process.env.BASE || 'http://127.0.0.1:8111';
     await page.click('#lector-mas');
     assert.equal(await size(), 28);
     await page.click('.video-main summary');
-    assert.equal(await page.locator('.study-figure img').count(), 13);
+    assert.equal(await page.locator('.study-figure img').count(), 14);
     assert.equal(await page.locator('.sum-sec ol').count(), 9);
     assert(await page.locator('.study-figure img').evaluateAll(images => images.every(i => i.complete && i.naturalWidth > 0)));
     const caps = require('../apps/study/galeria/tyo-r1-b3.json')[3].video.capitulos;

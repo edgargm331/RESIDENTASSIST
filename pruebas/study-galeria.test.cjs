@@ -38,15 +38,16 @@ test('Compendio conserva 46 años, 322 bloques y 1610 temarios con sus enlaces l
   assert.equal(links, 108);
 });
 
-test('Veinte lecciones educativas, separadas del banco clínico y disponibles offline', () => {
+test('Lecciones educativas de TyO R1, separadas del banco clínico y disponibles offline', () => {
   const blocks = json('galeria/tyo.json');
-  const lessons = [1, 2, 3, 4].flatMap(n => json('galeria/tyo-r1-b' + n + '.json'));
+  const publishedBlocks = [1, 2, 3, 4, 5, 6, 7].filter(n => fs.existsSync(path.join(root, 'galeria', 'tyo-r1-b' + n + '.json')));
+  const lessons = publishedBlocks.flatMap(n => json('galeria/tyo-r1-b' + n + '.json'));
   const approved = json('contenido/tyo/temario.json').unidades.flatMap(u => u.temas);
   const sw = read('sw.js');
   for (const file of fs.readdirSync(path.join(root, 'galeria'))) {
     assert(sw.includes('"./galeria/' + file + '"'), file);
   }
-  assert.equal(lessons.length, 20);
+  assert.equal(lessons.length, publishedBlocks.length * 5);
   assert.equal(new Set(lessons.map(t => t.slug)).size, lessons.length);
   assert.equal(new Set(lessons.flatMap(t => t.tarjetas.map(c => c.f))).size, lessons.length * 12);
   lessons.forEach((t, i) => {
@@ -75,14 +76,16 @@ test('Veinte lecciones educativas, separadas del banco clínico y disponibles of
     const vtt = read(media + '.vtt');
     const spoken = vtt.split(/\r?\n/).filter(l => l && !l.includes('-->') && l !== 'WEBVTT')
       .join(' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-    const expected = [t.preguntaInicial, t.resumen.intro];
+    const v3 = t.video.version === 3;
+    const guion = v3 && t.guion ? t.guion : null;
+    const expected = [t.preguntaInicial, guion ? guion.entrada : t.resumen.intro];
     const movie = fs.readFileSync(path.join(root, media + '.mp4'));
     const hdr = movie.indexOf(Buffer.from('mvhd'));
     assert(hdr > 0 && movie[hdr + 4] === 0);
     const duration = movie.readUInt32BE(hdr + 20) / movie.readUInt32BE(hdr + 16);
     assert.equal(t.video.segundos, Math.round(duration));
-    for (const s of t.resumen.secciones) {
-      expected.push(s.titulo, ...s.puntos);
+    t.resumen.secciones.forEach((s, sIdx) => {
+      expected.push(guion ? guion.puentes[sIdx] : s.titulo, ...s.puntos);
       if (s.ejercicio) expected.push(s.ejercicio.pregunta, s.ejercicio.respuesta);
       if (s.figura) {
         const img = s.figura.archivo + '.' + (s.figura.formato || 'svg');
@@ -102,8 +105,8 @@ test('Veinte lecciones educativas, separadas del banco clínico y disponibles of
           assert.match(c.url, /^https:\/\/creativecommons\.org\/(?:publicdomain|licenses)\//);
         }
       }
-    }
-    assert.equal(t.video.version, 2, t.slug);
+    });
+    assert(t.video.version === 2 || t.video.version === 3, t.slug);
     assert(duration >= 600, t.slug);
     assert(spoken.split(/\s+/).length >= 1250, t.slug);
     const caps = t.video.capitulos;
@@ -111,16 +114,19 @@ test('Veinte lecciones educativas, separadas del banco clínico y disponibles of
     assert(caps.every((c, i) => c.titulo && c.inicio < duration && (!i || c.inicio > caps[i - 1].inicio)));
     assert(t.resumen.secciones.every(s => caps.some(c => c.titulo === s.titulo)));
     assert(t.resumen.secciones.filter(s => s.figura).length >= 3, t.slug);
-    expected.push('Caso de aplicación. ' + t.caso.titulo);
+    expected.push(guion ? 'Vamos a ponerlo a prueba en un caso. ' + t.caso.titulo + '.' : 'Caso de aplicación. ' + t.caso.titulo);
     const seen = new Set();
     let node = t.caso.nodos[t.caso.inicio];
     while (!node.fin) {
       assert(!seen.has(node));
       seen.add(node);
-      expected.push(node.texto, ...node.opciones.map((op, j) => 'Opción ' + (j + 1) + '. ' + op.t));
+      expected.push(node.texto, ...node.opciones.map((op, j) => (v3 ? (j === 0 ? 'Primera opción. ' : j === 1 ? 'Segunda opción. ' : 'Opción ' + (j + 1) + '. ') : 'Opción ' + (j + 1) + '. ') + op.t));
       const pos = node.opciones.findIndex(op => op.ok);
       const ok = node.opciones[pos];
-      expected.push('La respuesta correcta es la opción ' + (pos + 1) + '. ' + ok.fb, ...node.opciones.filter(o => !o.ok).map(o => o.fb));
+      const ansLead = v3
+        ? (pos === 0 ? 'Me quedo con la primera opción. ' : pos === 1 ? 'La segunda opción es la más adecuada. ' : 'La respuesta correcta es la opción ' + (pos + 1) + '. ')
+        : 'La respuesta correcta es la opción ' + (pos + 1) + '. ';
+      expected.push(ansLead + ok.fb, ...node.opciones.filter(o => !o.ok).map(o => o.fb));
       node = t.caso.nodos[ok.ir];
     }
     expected.push(node.texto);
@@ -140,7 +146,7 @@ test('Veinte lecciones educativas, separadas del banco clínico y disponibles of
       last = end;
     }
     assert(voice >= 600 && duration - last < 2, t.slug);
-    expected.push('Para recordar', ...t.resumen.perlas);
+    expected.push(guion ? 'Antes de cerrar, trata de explicarlo con tus propias palabras.' : 'Para recordar', ...(guion ? [guion.cierre] : t.resumen.perlas));
     assert.equal(spoken, expected.join(' ').replace(/\s+/g, ' '), t.slug);
     assert(movie.length > 100000);
   });
