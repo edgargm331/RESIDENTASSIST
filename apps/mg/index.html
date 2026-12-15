@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.21 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.22 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -770,7 +770,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.21</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.22</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -2321,7 +2321,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.21</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.22</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -2397,7 +2397,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.21</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.22</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -2437,8 +2437,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (157 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (157)</button>
+        <h4>Autodiagnóstico determinístico (158 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (158)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -2630,7 +2630,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.21", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.22", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -6487,17 +6487,54 @@
       }
       /* v1.20 · Consulta completa: nota y (si hay una lista) receta en un solo viaje; el Recetario guarda la nota y en seguida
          abre la receta para el mismo paciente. Nada se emite solo. */
+      /* v1.22 · Fase D del viaje redondo (docs/PLAN-VIAJE-REDONDO.md §6): la Historia clínica NOM-004 del paciente activo viaja al
+         Expediente con la consulta completa («ra-hc-borrador 1.0.0», sessionStorage, 10 min). El Recetario pregunta qué hacer. */
+      const RA_HC_INBOX_KEY = "ra_v1_receta_hc_inbox";
+      function raHcApartados(doc) {
+        if (!doc) return 0; /* en MG, RAHC vive dentro de la app (no en window) */
+        const es = doc.estadoSecciones || {}, lleno = (v) => !!v && v !== "no interrogado";
+        return RAHC.secciones.filter((s) => {
+          if (s.id === "identificacion" || s.id === "firma") return false;
+          if (["ahf", "apnp", "app", "ago"].includes(s.id)) return !!doc[s.id] && lleno(doc[s.id].estado);
+          if (s.id === "sistemas") return RAHC.sistemas.some(([k]) => !!(doc.sistemas && doc.sistemas[k]) && lleno(doc.sistemas[k].estado));
+          return lleno(es[s.id]);
+        }).length;
+      }
+      function raBuildHcBorrador() {
+        const f = getActiveFicha();
+        if (!f) return null;
+        const raw = hcLeerMapa()[f.id];
+        if (!raw || typeof raw !== "object") return null;
+        let hc = null;
+        try { hc = RAHC.normalizar(JSON.parse(JSON.stringify(raw))); } catch (_) { hc = null; }
+        if (!hc || !hc.identificacion) return null;
+        hc.identificacion.extendida = null;
+        hc.caduca = null;
+        const now = Date.now();
+        const edad = f.edad !== "" && f.edad != null && Number.isFinite(Number(f.edad)) ? Number(f.edad) : null;
+        const b = {
+          formato: "ra-hc-borrador", version: "1.0.0", id: "hcb_" + now.toString(36) + Math.random().toString(36).slice(2, 8),
+          creado: new Date(now).toISOString(), expira: new Date(now + RA_INBOX_TTL).toISOString(),
+          origen: { app: "mg", nombre: APP_META.name, version: APP_META.version },
+          paciente: { pacienteId: f.rxPacienteId ? String(f.rxPacienteId) : "", nombre: f.nombre || "", iniciales: initialsOf(f.nombre), edad, sexo: f.sexo === "F" || f.sexo === "M" ? f.sexo : "" },
+          hc
+        };
+        return JSON.stringify(b).length <= 65536 ? b : null;
+      }
       function raGuardarConsultaCompleta() {
         const nota = raBuildNotaInboxPayload();
         if (!nota) { showToast("Escribe la nota (evolución, diagnóstico o plan) antes de guardar la consulta."); return; }
         const receta = raBuildBorrador();
         const sugerida = !!receta && !rxState.edited; /* receta del protocolo que el médico no ha tocado: va desmarcada */
         const P = nota.paciente, li = (k, v) => "<li><strong>" + escapeHtml(k) + ":</strong> " + escapeHtml(v) + "</li>";
-        let h = '<p class="cfg-help">Se envía solo a tu Recetario, en este mismo teléfono, y caduca en 10 minutos. Sin IA. Primero revisas la nota; al guardarla se abre la receta para el mismo paciente.</p>';
+        const hcb = raBuildHcBorrador(); /* v1.22 · fase D */
+        let h = '<p class="cfg-help">Se envía solo a tu Recetario, en este mismo teléfono, y caduca en 10 minutos. Sin IA. Primero revisas la nota; al guardarla se abre la receta' + (hcb ? " y después la Historia clínica" : "") + ' para el mismo paciente.</p>';
         h += '<ul class="ai-prev-list">' + li("Paciente", P.nombre || "(lo eliges en el Recetario)") + (P.pacienteId ? li("Expediente", "el mismo paciente que abriste desde el Recetario") : "") +
           li("Nota", nota.nota.tipo + " · " + (nota.nota.diagnostico || "sin diagnóstico")) + (receta ? "" : li("Receta", "sin receta")) + "</ul>";
         if (receta) h += '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="cc-incluir-rx"' + (sugerida ? "" : " checked") + ' /> <span>Incluir la receta: ' +
           escapeHtml(receta.items.map((i) => i.gen).join(", ")) + (sugerida ? " <em>(sugerida por el protocolo; márcala solo si es la que quieres)</em>" : "") + "</span></label>";
+        if (hcb) h += '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="cc-incluir-hc" checked /> <span>Incluir la Historia clínica NOM-004 (' +
+          raHcApartados(hcb.hc) + ' de 11 apartados). En el Recetario eliges si es nueva, si completa o si reemplaza la del Expediente.</span></label>';
         $("receta-envio-body").innerHTML = h;
         const m = $("modal-receta-envio"), send = $("btn-receta-envio-send"), cancel = $("btn-receta-envio-cancel"), x = $("btn-close-receta-envio");
         const done = () => { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; };
@@ -6505,6 +6542,8 @@
           try {
             sessionStorage.setItem(RA_NOTA_INBOX_KEY, JSON.stringify(nota));
             if (receta && $("cc-incluir-rx") && $("cc-incluir-rx").checked) sessionStorage.setItem(RA_INBOX_KEY, JSON.stringify(receta));
+            if (hcb && $("cc-incluir-hc") && $("cc-incluir-hc").checked) sessionStorage.setItem(RA_HC_INBOX_KEY, JSON.stringify(hcb));
+            else sessionStorage.removeItem(RA_HC_INBOX_KEY);
           } catch (_) { done(); showToast("Este navegador no permite preparar el envío al Recetario."); return; }
           done();
           location.href = "../receta/#importar-nota";
@@ -8995,6 +9034,9 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           get "raLeerAtender"() { return raLeerAtender; },
           get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
           get "raPasos"() { return raPasos; },
+          get "raBuildHcBorrador"() { return raBuildHcBorrador; },
+          get "raHcApartados"() { return raHcApartados; },
+          get "hcCrear"() { return hcCrear; },
           get "switchTab"() { return switchTab; },
           get "raIsOwn"() { return raIsOwn; },
           get "raIsShared"() { return raIsShared; },

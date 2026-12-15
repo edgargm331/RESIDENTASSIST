@@ -1970,6 +1970,33 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           return !!b && b.destino === "tyo" && b.paciente.nombre === "Ana Ruiz Prueba" && Object.keys(ATENDER_APPS).length === 15 && pref === "tyo";
         });
 
+        t("165. v1.57 Fase D: «ra-hc-borrador» se valida (formato, caducidad, origen, tamaño) y «Completar solo lo que falta» no cambia lo que ya estaba", () => {
+          const now = Date.now();
+          const src = RAHC.nuevo({ app: "mg", fichaId: "f1", nombre: "Ana Ruiz", iniciales: "AR", edad: 40, sexo: "F", caducaMs: now + 864e5 });
+          src.ahf.estado = "positivo"; src.ahf.texto = "Madre con DM2";
+          src.app.estado = "positivo"; src.app.texto = "HTA";
+          src.estadoSecciones.plan = "positivo"; src.plan.texto = "Plan de la especialidad";
+          src.extensiones.mg = { nota: "extensión MG" };
+          const env = (o) => JSON.stringify(Object.assign({ formato: "ra-hc-borrador", version: "1.0.0", id: "hcb_prueba01", creado: new Date(now).toISOString(), expira: new Date(now + 5 * 60000).toISOString(),
+            origen: { app: "mg", nombre: "MG Assist", version: "1.22" }, paciente: { pacienteId: "px_hc1", nombre: "Ana Ruiz", iniciales: "AR", edad: 40, sexo: "F" }, hc: src }, o || {}));
+          const ok = validateHcBorrador(env(), now);
+          const caduco = validateHcBorrador(env({ expira: new Date(now - 1000).toISOString() }), now);
+          const tyo = validateHcBorrador(env({ origen: { app: "tyo" } }), now);
+          const malo = validateHcBorrador(env({ hc: { formato: "otro" } }), now);
+          const grande = validateHcBorrador("x".repeat(HC_INBOX_MAX_BYTES + 1), now);
+          if (!ok.ok || caduco.ok || !caduco.caducado || tyo.ok || malo.ok || grande.ok) return false;
+          const dst = RAHC.nuevo({ app: "receta", fichaId: "px_hc1", nombre: "Ana Ruiz", iniciales: "AR", edad: 40, sexo: "F", folio: "HC-000007" });
+          dst.app.estado = "negado"; dst.app.texto = "Sin antecedentes (Expediente)";
+          const comp = hcFusionar(dst, ok.b.hc, "completar", ok.b.origen, now);
+          const reem = hcFusionar(dst, ok.b.hc, "reemplazar", ok.b.origen, now);
+          const nueva = hcFusionar(null, ok.b.hc, "completar", ok.b.origen, now);
+          const c = comp.docInput, r = reem.docInput, n = nueva.docInput;
+          return c.app.texto === "Sin antecedentes (Expediente)" && c.ahf.texto === "Madre con DM2" && c.plan.texto === "Plan de la especialidad" && !!c.extensiones.mg &&
+            comp.llenados.includes("ahf") && !comp.llenados.includes("app") && r.app.texto === "HTA" && r.id === dst.id && !r.identificacion.nombre &&
+            !("firma" in r) && !("caduca" in n) && n.extra.integradoDesde.app === "mg" && n.extra.integradoDesde.modo === "nueva" &&
+            hcApartadosLlenos(ok.b.hc).length === 3 && !!document.getElementById("modal-hc-import");
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

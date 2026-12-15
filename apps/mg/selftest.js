@@ -1370,6 +1370,24 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
               receta = /Receta y cierre/.test(on()) && /Guardar consulta en Expediente/.test((raPasos.el.querySelector(".rap-cierre") || {}).textContent || "");
             } finally { fichas = svF; activeFichaId = svA; switchTab(idActivo); }
             return sinPx && inicio && nota && receta;
+          }],
+          ["v1.22 Fase D: la Historia clínica NOM-004 del paciente viaja al Expediente («ra-hc-borrador» con su pacienteId, sin caducidad ni datos extendidos)", () => {
+            const svF = fichas, svA = activeFichaId, mapa0 = localStorage.getItem(HC_KEY);
+            let b = null, sinHc = "x";
+            try {
+              fichas = [{ id: "px_hcb", nombre: "Ana Ruiz Prueba", edad: 40, sexo: "F", rxPacienteId: "px_vr22", expiresAt: Date.now() + 864e5 }]; activeFichaId = "px_hcb";
+              const m0 = hcLeerMapa(); delete m0.px_hcb; localStorage.setItem(HC_KEY, JSON.stringify(m0));
+              sinHc = raBuildHcBorrador();
+              const doc = hcCrear(fichas[0]); doc.ahf.estado = "positivo"; doc.ahf.texto = "Madre con DM2";
+              const m1 = hcLeerMapa(); m1.px_hcb = doc; localStorage.setItem(HC_KEY, JSON.stringify(m1));
+              b = raBuildHcBorrador();
+            } finally {
+              fichas = svF; activeFichaId = svA;
+              if (mapa0 === null) localStorage.removeItem(HC_KEY); else localStorage.setItem(HC_KEY, mapa0);
+            }
+            return sinHc === null && !!b && b.formato === "ra-hc-borrador" && b.version === "1.0.0" && b.origen.app === "mg" && b.paciente.pacienteId === "px_vr22" &&
+              b.paciente.nombre === "Ana Ruiz Prueba" && b.hc.formato === "ra-hc" && b.hc.identificacion.extendida === null && b.hc.caduca === null && b.hc.ahf.texto === "Madre con DM2" &&
+              Date.parse(b.expira) - Date.parse(b.creado) === 600000 && JSON.stringify(b).length < 65536 && raHcApartados(b.hc) >= 1;
           }]
         ];
         return tests;
