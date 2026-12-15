@@ -567,6 +567,22 @@ window.RA_SELFTEST["psiq"] = function (__raAmbito) {
             const src = Array.from(document.scripts).map((x) => x.textContent || "").join("\n");
             return raHoyLocal(noche) === "2026-12-14" && raHoyLocal(madrugada) === "2026-12-14" && /^\d{4}-\d{2}-\d{2}$/.test(raHoyLocal()) &&
               !/new Date\(\)\.toISOString\(\)\.slice\(0, ?10\)/.test(src);
+          }],
+          ["v1.25 Viaje redondo: «Atender en Psiq» crea la ficha solo con iniciales y la busca por pacienteId; la nota regresa con él", () => {
+            const now = Date.now();
+            const base = { formato: "ra-atender", version: "1.0.0", id: "at_prueba0001", creado: new Date(now).toISOString(), expira: new Date(now + 5 * 60000).toISOString(), destino: "psiq",
+              paciente: { pacienteId: "px_vr7", nombre: "A.R.P.", edad: 40, sexo: "F", alergias: { clases: ["betalactamico_penicilina"], texto: "" } }, contexto: { diagnosticos: ["Trastorno depresivo mayor"] } };
+            const ok = raLeerAtender(JSON.stringify(base), now);
+            const conNombre = raLeerAtender(JSON.stringify(Object.assign({}, base, { paciente: Object.assign({}, base.paciente, { nombre: "Ana Ruiz Prueba" }) })), now);
+            const otra = raLeerAtender(JSON.stringify(Object.assign({}, base, { destino: "mg" })), now);
+            if (!ok.ok || !conNombre.ok || otra.ok) return false;
+            const nueva = raFichaDesdeAtender(ok.p, [], now).ficha;
+            const mismasIni = raFichaDesdeAtender(ok.p, [{ id: "px_otro", ini: "A.R.P.", edad: "70" }], now);
+            const misma = raFichaDesdeAtender(ok.p, [{ id: "px_1", ini: "A.R.P.", edad: "41", rxPacienteId: "px_vr7" }], now);
+            const txt = JSON.stringify(nueva) + JSON.stringify(conNombre.p);
+            return nueva.ini === "A.R.P." && nueva.edad === "40" && nueva.sexo === "F" && nueva.alergias === "Penicilinas" && nueva.dx === "Trastorno depresivo mayor" && nueva.rxPacienteId === "px_vr7" &&
+              conNombre.p.ini === "A.R.P." && !/Ruiz|Prueba/.test(txt) && mismasIni.nueva === true && misma.nueva === false && misma.ficha.id === "px_1" && misma.ficha.edad === "41" &&
+              raIniciales("Ana Ruiz Prueba") === "A.R.P." && raIniciales("a.r.p.") === "A.R.P." && !!document.getElementById("btn-consulta-expediente");
           }]
       ];
         return tests;

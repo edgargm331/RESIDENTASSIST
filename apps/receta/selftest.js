@@ -1868,7 +1868,7 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             localStorage.setItem(k, "derma"); pref = atenderAppPreferida();
             localStorage.setItem(k, "psiq"); prefNo = atenderAppPreferida();
           } finally { if (prev === null) localStorage.removeItem(k); else localStorage.setItem(k, prev); }
-          return ["mg", "orl", "derma", "oftalmo"].every((x) => Object.prototype.hasOwnProperty.call(ATENDER_APPS, x)) && destinos === "mg,orl,derma,oftalmo" && buildAtenderPayload(px, "psiq") === null &&
+          return ["mg", "orl", "derma", "oftalmo"].every((x) => Object.prototype.hasOwnProperty.call(ATENDER_APPS, x)) && destinos === "mg,orl,derma,oftalmo" && buildAtenderPayload(px, "zz") === null &&
             pref === "derma" && Object.prototype.hasOwnProperty.call(ATENDER_APPS, prefNo) && !!document.getElementById("exp-atender-app");
         });
 
@@ -1900,7 +1900,22 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             if (pH === null) localStorage.removeItem(kH); else localStorage.setItem(kH, pH);
             if (pE === null) localStorage.removeItem(kE); else localStorage.setItem(kE, pE);
           }
-          return ok && Object.keys(ATENDER_APPS).length === 10 && prefs.join(",") === "uci,uci,radio,radio";
+          return ok && Object.keys(ATENDER_APPS).length >= 10 && prefs.join(",") === "uci,uci,radio,radio";
+        });
+
+        t("160. v1.52 «Atender en Psiq» manda solo iniciales (Psiq no guarda nombres) y el regreso se identifica por pacienteId", () => {
+          const px = normalizePaciente({ id: "px_vr5", nombres: "Ana María", apellidos: "Ruiz Prueba", edad: 35, sexo: "F" });
+          const b = buildAtenderPayload(px, "psiq"), mg = buildAtenderPayload(px, "mg");
+          const txt = JSON.stringify(b);
+          const kH = "ra_v1_hub_escriba_app", kE = "ra_v1_med_especialidad", pH = localStorage.getItem(kH), pE = localStorage.getItem(kE);
+          let pref = "";
+          try { localStorage.removeItem(kH); localStorage.setItem(kE, "Psiquiatría"); pref = atenderAppPreferida(); }
+          finally {
+            if (pH === null) localStorage.removeItem(kH); else localStorage.setItem(kH, pH);
+            if (pE === null) localStorage.removeItem(kE); else localStorage.setItem(kE, pE);
+          }
+          return !!b && b.destino === "psiq" && b.paciente.nombre === "A.M.R.P." && b.paciente.pacienteId === "px_vr5" && !/Ana|María|Ruiz|Prueba/.test(txt) &&
+            mg.paciente.nombre === "Ana María Ruiz Prueba" && Object.keys(ATENDER_APPS).length === 11 && pref === "psiq";
         });
 
         const passCount = res.filter((x) => x.pass).length;
