@@ -57,6 +57,17 @@ La bóveda única es el Recetario (cifrado AES-GCM con PIN). Las especialidades 
 | C (3/3, parte 2) | Psiq `v1.25` + Recetario `v1.52` y Urg `v1.24` + Recetario `v1.53` (hecho; a Psiq y Urg solo iniciales, búsqueda por `pacienteId`). Geri `v1.26` + Recetario `v1.54` y Anest `v1.27` + Recetario `v1.55` (hecho, solo iniciales). Falta TyO | Receptor `#atender`, `rxPacienteId` en la ficha, `pacienteId` en los borradores y el botón de consulta completa. Orden sugerido por plantilla: A (gyo, mi, pedi, cx, orl, oftalmo, derma, uci, radio), B (psiq), C (urg, ES5), D (geri), E (anest) y TyO. Al publicar cada una se agrega a `ATENDER_APPS` del Recetario. |
 | D | Recetario + apps | `ra-hc-borrador`: HC NOM-004 de la especialidad hacia `ra_v1_receta_hc`. |
 
+## 5. Pendiente: TyO (la app de guardia personal del médico; con cuidado)
+
+TyO guarda **nombre completo** (como MG), así que se le manda el nombre. Pero su modelo es distinto y hay que cuidar cuatro puntos antes de parcharla:
+
+1. **Dónde guardar `rxPacienteId`:** `tyo_fichas_v2 = { v: 2, activeId, items: [{ id, savedAt, ttlHours, data, snap }] }`. `normalizeFicha()` hace lista blanca de los campos de `data`, así que `rxPacienteId` se perdería ahí. Debe ir **en el item** (`it.rxPacienteId`). `migrateFichaStore` y `saveFicha` conservan los campos del item.
+2. **Leerlo para la nota:** `raBuildNotaInboxPayload()` (≈ línea 15240) usa `loadFicha()`, que devuelve la vista `fichaRecordView` sin campos extra. Hay que leer el item con `loadFichaStore().items.find((x) => x.id === fiRec.id)` para tomar `rxPacienteId`.
+3. **Cambio de paciente:** usar `switchFichaPatient(id)`, que guarda en `snap` la nota y los laboratorios del paciente anterior. Tiene un `confirm()` **nativo** cuando hay trabajo en pantalla sin paciente; eso rompe la regla «cero `confirm`». Al recibir `#atender` conviene cambiarlo por la hoja de confirmación propia de TyO o, si no hay trabajo, no preguntar.
+4. **Ficha nueva:** crear el item con `fichaNewId()`, `savedAt`, `ttlHours: 24` y `data` con los campos de `normalizeFicha`: `nombre`, `edad` + `edadUnidad: "a"`, `sexo`, `peso`, `talla`, `dx`, `alergiaEstado` («si» con texto o vacío, **nunca «niega» si el Expediente no lo dice**), etc. Antes de escribir, respetar `FICHA_MAX_PATIENTS` (20).
+
+TyO no arma `ra-receta-borrador`; por eso la vuelta es solo la nota con `pacienteId`.
+
 ## 4. Privacidad (LFPDPPP)
 
 - Mismo dispositivo y mismo origen. Va por `sessionStorage` (por pestaña), caduca en 10 minutos y se borra al leer. No pasa por la nube ni por la IA.
