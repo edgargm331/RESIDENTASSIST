@@ -624,7 +624,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.47</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.48</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1137,7 +1137,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (155 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (156 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -1529,6 +1529,7 @@
       <div id="exp-summary" class="exp-summary"></div>
       <div class="exp-actions">
         <button type="button" class="btn btn-primary btn-sm" id="btn-exp-nota"><svg class="ic"><use href="#i-plus"/></svg> Nueva consulta</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-atender">Atender en MG</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-hc">Historia clínica</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-rx"><svg class="ic"><use href="#i-rx"/></svg> Receta</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-est">Estudios</button>
@@ -4428,6 +4429,7 @@
               origen: { app: og.app, nombre: txt(og.nombre, 80), version: txt(og.version, 20) },
               paciente: {
                 nombre: txt(P.nombre, 120),
+                pacienteId: typeof P.pacienteId === "string" && /^[A-Za-z0-9_-]{2,64}$/.test(P.pacienteId) ? P.pacienteId : "", /* v1.48 */
                 edad: num(P.edad, 120),
                 sexo: P.sexo === "F" || P.sexo === "M" ? P.sexo : "",
                 pesoKg: num(P.pesoKg, 500),
@@ -6512,6 +6514,41 @@
         });
       }
 
+      /* v1.48 · Bloque 5: viaje redondo con las especialidades (docs/PLAN-VIAJE-REDONDO.md). «Atender en MG» deja los datos
+         mínimos del paciente en sessionStorage (contrato ra-atender 1.0.0, 10 minutos, la especialidad lo borra al leerlo) y
+         abre ../mg/#atender. Nunca folio, CURP, teléfono ni fecha de nacimiento. Solo apps que ya entienden #atender. */
+      const ATENDER_KEY = "ra_v1_receta_atender";
+      const ATENDER_APPS = { mg: "MG" };
+      function buildAtenderPayload(px, destino, ahoraMs) {
+        if (!px || !px.id || !Object.prototype.hasOwnProperty.call(ATENDER_APPS, destino)) return null;
+        const now = Number.isFinite(ahoraMs) ? ahoraMs : Date.now();
+        const pos = (v, max) => { const n = Number(v); return Number.isFinite(n) && n > 0 && n <= max ? n : null; };
+        const dx = ((stateNotas && stateNotas.items) || [])
+          .filter((n) => n && n.paciente && n.paciente.id === px.id && n.estado !== "anulada" && n.diagnostico)
+          .slice(0, 3).map((n) => String(n.diagnostico).slice(0, 120));
+        return {
+          formato: "ra-atender", version: "1.0.0", id: "at_" + randomId(10),
+          creado: new Date(now).toISOString(), expira: new Date(now + INBOX_TTL_MS).toISOString(),
+          destino,
+          paciente: {
+            pacienteId: String(px.id),
+            nombre: ((px.nombres || "") + " " + (px.apellidos || "")).trim().slice(0, 120),
+            edad: pos(px.edad, 120), sexo: px.sexo === "F" || px.sexo === "M" ? px.sexo : "",
+            pesoKg: pos(px.peso, 500), tallaCm: pos(px.talla, 300),
+            alergias: { clases: (Array.isArray(px.alergiasClases) ? px.alergiasClases : []).slice(0, 12), texto: String(px.alergiasTexto || "").slice(0, 300) },
+            embarazo: !!px.embarazo, lactancia: !!px.lactancia, hepatopatia: !!px.hepatopatia, tfg: pos(px.tfg, 250)
+          },
+          contexto: { diagnosticos: dx }
+        };
+      }
+      $("btn-exp-atender").addEventListener("click", () => {
+        const px = statePacientes.find((p) => p.id === expPxId) || null;
+        const b = buildAtenderPayload(px, "mg");
+        if (!b) { showToast("Abre primero el expediente de un paciente."); return; }
+        try { sessionStorage.setItem(ATENDER_KEY, JSON.stringify(b)); }
+        catch (_) { showToast("Este navegador no permite pasar el paciente a la especialidad."); return; }
+        window.location.assign("../mg/#atender");
+      });
       function openExpediente(pxId) {
         if (!docUiReady()) return;
         const pid = pxId && statePacientes.some((p) => p.id === pxId) ? pxId : (activePxId && statePacientes.some((p) => p.id === activePxId) ? activePxId : statePacientes[0].id);
@@ -6621,6 +6658,9 @@
             notaImportCtx = null;
           }
           activePxId = px.id;
+          /* v1.48 · consulta completa: si la misma especialidad dejó también la receta, se abre enseguida para este paciente */
+          const rdc = notaVolverCtx && !goReceta ? readInbox() : { ok: false };
+          const sigueReceta = !!(rdc.ok && notaVolverCtx && rdc.b.origen.app === notaVolverCtx.app && (!rdc.b.paciente.pacienteId || rdc.b.paciente.pacienteId === px.id));
           if (goReceta) {
             $("rx-diag").value = rec.diagnostico; $("rx-cie10").value = rec.cie10 || "";
             $("modal-expediente").classList.remove("open");
@@ -6628,6 +6668,7 @@
           }
           renderAll();
           showToast(`Nota ${rec.folio} emitida y guardada cifrada.`);
+          if (sigueReceta) setTimeout(openImportSheet, 0);
         } catch (e) { showToast(e.message || "Error al emitir la nota."); }
       }
       $("btn-nota-emit").addEventListener("click", () => handleEmitNota(false));
@@ -8379,6 +8420,7 @@
           });
           const paciente = {
             nombre: txt(P.nombre, 120),
+            pacienteId: typeof P.pacienteId === "string" && /^[A-Za-z0-9_-]{2,64}$/.test(P.pacienteId) ? P.pacienteId : "", /* v1.48 */
             edad: nul(P.edad, 120, "edad"), edadMeses: nul(P.edadMeses, 1440, "edad en meses"),
             sexo: P.sexo === "F" || P.sexo === "M" ? P.sexo : "",
             pesoKg: nul(P.pesoKg, 500, "peso"), tallaCm: nul(P.tallaCm, 300, "talla"), tfg: nul(P.tfg, 250, "TFG"),
@@ -8442,7 +8484,8 @@
           (preview ? `<div class="muted">${esc(preview)}${preview.length >= 180 ? "…" : ""}</div>` : "");
         const bp = nb.paciente || {};
         const nom = String(bp.nombre || "").trim().toLowerCase();
-        const matches = nom ? statePacientes.filter((p) => (p.nombres + " " + p.apellidos).trim().toLowerCase() === nom) : [];
+        const porId = bp.pacienteId ? statePacientes.find((p) => p.id === bp.pacienteId) || null : null; /* v1.48 */
+        const matches = porId ? [porId] : (nom ? statePacientes.filter((p) => (p.nombres + " " + p.apellidos).trim().toLowerCase() === nom) : []);
         const sel = $("imp-nota-px");
         sel.innerHTML = "";
         const addOpt = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); };
@@ -8467,7 +8510,7 @@
         $("imp-nota-new-sexo").value = pre.sexo || "";
         $("imp-nota-new-wrap").classList.toggle("hidden", sel.value !== "__nuevo__");
         $("imp-nota-match").innerHTML = matches.length === 1
-          ? `<div class="alert ok">Coincide por nombre con <strong>${esc((matches[0].nombres + " " + matches[0].apellidos).trim())}</strong>.</div>`
+          ? `<div class="alert ok">${porId ? "Es el mismo paciente del Expediente:" : "Coincide por nombre con"} <strong>${esc((matches[0].nombres + " " + matches[0].apellidos).trim())}</strong>.</div>`
           : !statePacientes.length
             ? `<div class="alert warn">Aún no tienes pacientes guardados. Completa o confirma los datos para crear uno y abrir la Nota SOAP.</div>`
             : `<div class="alert warn">Selecciona el paciente del expediente o crea uno nuevo antes de abrir la Nota SOAP.</div>`;
@@ -8589,6 +8632,9 @@
       }
 
       function matchPacienteBorrador(b, lista) {
+        const pid = b && b.paciente ? b.paciente.pacienteId : ""; /* v1.48: el mismo paciente del Expediente gana al nombre */
+        const porId = pid ? (lista || []).find((p) => p.id === pid) : null;
+        if (porId) return { tipo: "id", lista: [porId] };
         const key = (s) => foldGen(s).split(" ").filter(Boolean).sort().join(" ");
         const k = key(b && b.paciente ? b.paciente.nombre : "");
         if (!k) return { tipo: "ninguno", lista: [] };
@@ -8738,8 +8784,10 @@
         opt("", "Elegir paciente de tu cuenta…");
         statePacientes.forEach((p) => opt(p.id, (p.nombres + " " + p.apellidos).trim()));
         opt("__nuevo__", "Crear paciente nuevo con estos datos");
-        sel.value = mt.tipo === "unico" ? mt.lista[0].id : (mt.tipo === "ninguno" ? "__nuevo__" : "");
-        $("imp-match").innerHTML = mt.tipo === "unico"
+        sel.value = mt.tipo === "unico" || mt.tipo === "id" ? mt.lista[0].id : (mt.tipo === "ninguno" ? "__nuevo__" : "");
+        $("imp-match").innerHTML = mt.tipo === "id"
+          ? `<div class="alert ok">Es el mismo paciente del Expediente: <strong>${esc((mt.lista[0].nombres + " " + mt.lista[0].apellidos).trim())}</strong>.</div>`
+          : mt.tipo === "unico"
           ? `<div class="alert ok">Coincide por nombre con <strong>${esc((mt.lista[0].nombres + " " + mt.lista[0].apellidos).trim())}</strong>. Confirma que es la misma persona o elige otro paciente.</div>`
           : mt.tipo === "varios"
             ? `<div class="alert warn">Hay ${mt.lista.length} pacientes con ese nombre en tu cuenta: elige el correcto.</div>`
@@ -9066,6 +9114,8 @@
           get "proximaCitaPx"() { return proximaCitaPx; },
           get "proximaCitaTexto"() { return proximaCitaTexto; },
           get "nombreParaPacientes"() { return nombreParaPacientes; },
+          get "buildAtenderPayload"() { return buildAtenderPayload; },
+          get "ATENDER_KEY"() { return ATENDER_KEY; },
           get "clEnlacePublico"() { return clEnlacePublico; },
           get "buildCartelQrPdf"() { return buildCartelQrPdf; },
           get "buildRecetaRecord"() { return buildRecetaRecord; },

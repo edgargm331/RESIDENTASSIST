@@ -1327,6 +1327,28 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
             const noRec = !bs.some((x) => /Detener y (transcribir|redactar)/.test(x.textContent || ""));
             raScribe.close();
             return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribe.refreshMic === "function";
+          }],
+          ["v1.20 Viaje redondo: «Atender en MG» desde el Expediente crea o elige la ficha con su pacienteId, y la nota y la receta regresan con él", () => {
+            const now = Date.now();
+            const base = { formato: "ra-atender", version: "1.0.0", id: "at_prueba0001", creado: new Date(now).toISOString(), expira: new Date(now + 5 * 60000).toISOString(), destino: "mg",
+              paciente: { pacienteId: "px_vr9", nombre: "Ana Ruiz Prueba", edad: 40, sexo: "F", pesoKg: 60, tallaCm: 160, alergias: { clases: ["betalactamico_penicilina"], texto: "" }, embarazo: false, lactancia: false, hepatopatia: true },
+              contexto: { diagnosticos: ["Hipertensión arterial"] } };
+            const ok = raLeerAtender(JSON.stringify(base), now);
+            const otra = raLeerAtender(JSON.stringify(Object.assign({}, base, { destino: "pedi" })), now);
+            const vieja = raLeerAtender(JSON.stringify(Object.assign({}, base, { expira: new Date(now - 1000).toISOString() })), now);
+            const sinId = raLeerAtender(JSON.stringify(Object.assign({}, base, { paciente: Object.assign({}, base.paciente, { pacienteId: "" }) })), now);
+            if (!ok.ok || otra.ok || vieja.ok || sinId.ok) return false;
+            const nueva = raFichaDesdeAtender(ok.p, [], now).ficha;
+            const misma = raFichaDesdeAtender(ok.p, [{ id: "px_1", nombre: "ana  ruiz prueba", edad: 41, alergias: "Penicilina (urticaria)", embarazo: "no" }], now);
+            const b = raBuildBorrador({ ficha: nueva, items: [{ key: "amoxicilina", cant: 1, freq: 12, dias: 10, nota: "" }], diag: "Faringitis", indic: "", ctx: { tfg: 90, edad: 40, peso: 60, alergiaBL: false, embarazo: false, hepato: false }, proto: "faringo", blocked: false });
+            const svF = fichas, svA = activeFichaId, dxEl = $("nota-dx"), svDx = dxEl.value;
+            let nota = null;
+            try { fichas = [nueva]; activeFichaId = nueva.id; dxEl.value = "Faringitis aguda (J02.9)"; nota = raBuildNotaInboxPayload(); }
+            finally { fichas = svF; activeFichaId = svA; dxEl.value = svDx; }
+            return nueva.rxPacienteId === "px_vr9" && nueva.nombre === "Ana Ruiz Prueba" && nueva.edad === 40 && nueva.sexo === "F" && nueva.peso === 60 &&
+              nueva.alergiaBL === true && nueva.alergias === "Penicilinas" && nueva.hepato === true && nueva.dx === "Hipertensión arterial" &&
+              !misma.nueva && misma.ficha.id === "px_1" && misma.ficha.edad === 41 && misma.ficha.alergias === "Penicilina (urticaria)" && misma.ficha.rxPacienteId === "px_vr9" &&
+              !!b && b.paciente.pacienteId === "px_vr9" && !!nota && nota.paciente.pacienteId === "px_vr9" && !!document.getElementById("btn-consulta-expediente");
           }]
         ];
         return tests;

@@ -1837,6 +1837,28 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             !!document.getElementById("btn-cl-rec-qr") && !!document.getElementById("btn-cl-rec-qr-pdf");
         });
 
+        t("156. v1.48 Viaje redondo: «Atender en MG» con datos mínimos y pacienteId; la nota y la receta de vuelta eligen al mismo paciente", () => {
+          const px = normalizePaciente({ id: "px_vr1", nombres: "Ana", apellidos: "Ruiz Prueba", edad: 40, sexo: "F", peso: 60, talla: 160,
+            alergiasClases: ["betalactamico_penicilina"], alergiasTexto: "Penicilina", curp: "CURP_SECRETA", telefono: "4451234567", fnac: "1986-01-01" });
+          const b = buildAtenderPayload(px, "mg", Date.parse("2026-12-15T10:00:00Z"));
+          const txt = JSON.stringify(b);
+          const ahora = Date.now(), en5 = new Date(ahora + 5 * 60000).toISOString(), ya = new Date(ahora).toISOString();
+          const nb = validateNotaBorrador(JSON.stringify({ formato: "ra-nota-borrador", version: "1.0.0", id: "nb_prueba01", creado: ya, expira: en5,
+            origen: { app: "mg", nombre: "MG Assist", version: "1.20" }, paciente: { pacienteId: "px_vr1", nombre: "Otro Nombre" }, nota: { diagnostico: "Dx" } }), ahora);
+          const rb = validateBorrador(JSON.stringify({ formato: "ra-receta-borrador", version: "1.0.0", id: "b_prueba01", creado: ya, expira: en5,
+            origen: { app: "mg", nombre: "MG Assist", version: "1.20" }, paciente: { pacienteId: "px_vr1", nombre: "X", alergias: { clases: [], texto: "" } },
+            items: [{ gen: "Paracetamol", catId: "paracetamol" }] }), ahora);
+          const malo = validateNotaBorrador(JSON.stringify({ formato: "ra-nota-borrador", version: "1.0.0", id: "nb_prueba02", creado: ya, expira: en5,
+            origen: { app: "mg" }, paciente: { pacienteId: "<script>", nombre: "X" }, nota: { diagnostico: "Dx" } }), ahora);
+          const mt = matchPacienteBorrador({ paciente: { pacienteId: "px_vr1", nombre: "Nombre distinto" } }, [px]);
+          const mtNo = matchPacienteBorrador({ paciente: { pacienteId: "px_noexiste", nombre: "Ana Ruiz Prueba" } }, [px]);
+          return !!b && b.formato === "ra-atender" && b.version === "1.0.0" && b.destino === "mg" && b.paciente.pacienteId === "px_vr1" && b.paciente.nombre === "Ana Ruiz Prueba" &&
+            b.paciente.edad === 40 && b.paciente.sexo === "F" && b.paciente.alergias.clases.includes("betalactamico_penicilina") && Date.parse(b.expira) - Date.parse(b.creado) === 10 * 60000 &&
+            !/CURP_SECRETA|4451234567|1986-01-01/.test(txt) && buildAtenderPayload(px, "otra") === null && buildAtenderPayload(null, "mg") === null &&
+            nb.ok && nb.b.paciente.pacienteId === "px_vr1" && rb.ok && rb.b.paciente.pacienteId === "px_vr1" && malo.ok && malo.b.paciente.pacienteId === "" &&
+            mt.tipo === "id" && mt.lista[0].id === "px_vr1" && mtNo.tipo === "unico" && ATENDER_KEY === "ra_v1_receta_atender" && !!document.getElementById("btn-exp-atender");
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

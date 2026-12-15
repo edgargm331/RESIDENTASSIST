@@ -1,0 +1,61 @@
+# Viaje redondo Especialidad ↔ Expediente (Bloque 5, fila 124)
+
+**Qué pidió el médico (Plan de Pulido Final, 14 dic 2026):** «botón **Atender en [Especialidad]** (o *Traer del Expediente* pasando por Face ID / PIN) que precarga al paciente con su `pacienteId`, y al cerrar el Paso 4 en la especialidad, botón **Guardar consulta completa en Expediente** que envía juntos Ficha + Historia Clínica + Nota + Receta + Vitales al mismo expediente».
+
+La bóveda única es el Recetario (cifrado AES-GCM con PIN). Las especialidades guardan fichas locales de 24 h. El viaje redondo conecta las dos sin servidor: todo pasa por `sessionStorage` del mismo origen (residentassist.app), en el mismo teléfono, con caducidad de 10 minutos y borrado al leer.
+
+## 1. Ida: «Atender en …» (Recetario → especialidad)
+
+- **Botón:** en la cabecera del Expediente (`#modal-expediente`, junto a «Nueva consulta»): `#btn-exp-atender`, «Atender en MG». Solo se ofrecen las apps de `ATENDER_APPS`, que ya entienden `#atender`. Cada app se agrega a esa lista cuando se publica su versión con el receptor.
+- **Clave:** `sessionStorage["ra_v1_receta_atender"]`, que es del Recetario. La especialidad la lee una vez y la borra.
+- **Hash:** `../<app>/#atender`. El hash solo avisa: no lleva datos.
+- **Contrato `ra-atender 1.0.0`** (JSON de ≤ 8 KB):
+
+```json
+{
+  "formato": "ra-atender", "version": "1.0.0", "id": "at_xxxxxxxxxx",
+  "creado": "ISO", "expira": "ISO (creado + 10 min)",
+  "destino": "mg",
+  "paciente": {
+    "pacienteId": "px_…",
+    "nombre": "Nombres Apellidos",
+    "edad": 34, "sexo": "F", "pesoKg": 62, "tallaCm": 158,
+    "alergias": { "clases": ["betalactamico_penicilina"], "texto": "Penicilina (urticaria)" },
+    "embarazo": false, "lactancia": false, "hepatopatia": false, "tfg": null
+  },
+  "contexto": { "diagnosticos": ["Diabetes tipo 2", "…"] }
+}
+```
+
+- **Nunca viaja:** folio, CURP, NSS, RFC, fecha de nacimiento, teléfono, correo, notas privadas ni el contenido de otros documentos.
+- **Receptor (especialidad):**
+  1. Valida formato, versión, `destino`, caducidad y tamaños.
+  2. Busca una ficha con el mismo `rxPacienteId`, o con el mismo nombre normalizado. Si no hay, crea una ficha nueva con nombre, edad, sexo, peso, talla, alergias (betalactámicos → `alergiaBL`), embarazo o lactancia, hepatopatía y el último diagnóstico.
+  3. Guarda `rxPacienteId` en la ficha.
+  4. La deja activa y lo avisa.
+  5. Antes de cambiar de paciente, aplica la regla de «nota segura»: limpia la nota y el Escriba del paciente anterior.
+
+## 2. Vuelta: «Guardar consulta completa en Expediente» (especialidad → Recetario)
+
+- **Nota y receta de siempre:** `ra-nota-borrador` y `ra-receta-borrador` agregan `paciente.pacienteId`, que es opcional. Es el `rxPacienteId` de la ficha activa. El Recetario lo prefiere sobre el nombre: si existe ese paciente, lo elige solo y avisa «Es el mismo paciente del Expediente».
+- **Consulta completa** (botón `#btn-consulta-expediente` en Notas):
+  1. Escribe juntos el borrador de nota (obligatorio) y el de receta, si hay una lista.
+  2. Abre `../receta/#importar-nota`.
+  3. Al guardar la nota, si la misma especialidad dejó una receta pendiente, el Recetario abre de inmediato su importación para ese paciente.
+  4. Al emitir la receta aparece «Volver a MG».
+  5. Nada se emite solo: el médico confirma cada documento, como hoy.
+- **Historia clínica y vitales:** los vitales ya viajan en la nota (`nota.signos`). La HC NOM-004 de la especialidad (`RAHCUi`) se integra en una fase posterior (contrato `ra-hc-borrador`), porque su esquema difiere por especialidad.
+
+## 3. Fases
+
+| Fase | Versiones | Qué |
+|---|---|---|
+| A + B (piloto) | Recetario `v1.48` + MG `v1.20` | Ida y vuelta con `pacienteId`, consulta completa (nota + receta) y «Volver a MG». |
+| C | Las otras 14 apps, una versión por app | Receptor `#atender`, `rxPacienteId` en la ficha, `pacienteId` en los borradores y el botón de consulta completa. Orden sugerido por plantilla: A (gyo, mi, pedi, cx, orl, oftalmo, derma, uci, radio), B (psiq), C (urg, ES5), D (geri), E (anest) y TyO. Al publicar cada una se agrega a `ATENDER_APPS` del Recetario. |
+| D | Recetario + apps | `ra-hc-borrador`: HC NOM-004 de la especialidad hacia `ra_v1_receta_hc`. |
+
+## 4. Privacidad (LFPDPPP)
+
+- Mismo dispositivo y mismo origen. Va por `sessionStorage` (por pestaña), caduca en 10 minutos y se borra al leer. No pasa por la nube ni por la IA.
+- La especialidad ya guardaba en su ficha local nombre, edad, sexo, peso y alergias. El viaje solo evita volver a escribirlos.
+- El `pacienteId` es un identificador interno opaco del Recetario (`px_…`). No identifica a nadie fuera de este teléfono.
