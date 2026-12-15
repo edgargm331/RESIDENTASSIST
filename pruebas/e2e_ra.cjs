@@ -221,7 +221,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.36', 'mg-assist-v1.20', 'urg-assist-v1.24', 'geri-assist-v1.26', 'anest-assist-v1.27', 'tyo-assist-v79', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.36', 'mg-assist-v1.21', 'urg-assist-v1.24', 'geri-assist-v1.26', 'anest-assist-v1.27', 'tyo-assist-v79', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v79')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v76: la caché tyo-assist-v76 contiene RACore, Escriba 1.2 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.36')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -260,7 +260,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       lessons: document.querySelectorAll('#temario-list [data-slug^="bases-"], #temario-list [data-slug^="evaluacion-"], #temario-list [data-slug^="ao-"], #temario-list [data-slug^="trauma-"]:not([data-slug="trauma-raquimedular-cervical"])').length,
       sucias: Object.keys(localStorage).filter((k) => /^ra_v1_(fichas|history|modules|active_ficha)$/.test(k))
     }));
-    ok('Study v1.18 abre 20 temas de TyO y 20 lecciones sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 40 && stInfo.lessons === 20 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
+    ok('Study v1.19 abre 20 temas de TyO y 20 lecciones sin claves clínicas', /Resident Study/.test(stInfo.title) && stInfo.topics === 40 && stInfo.lessons === 20 && stInfo.sucias.length === 0, JSON.stringify(stInfo));
     await stPage.click('#btn-modulo');
     await stPage.waitForSelector('#sheet.open #sheet-body [data-pick-mod]', { timeout: 4000 }).catch(async () => {
       await stPage.click('#btn-modulo');
@@ -316,8 +316,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await stPage.reload(); await stPage.waitForTimeout(800);
     await stPage.evaluate(() => navigator.serviceWorker.ready);
     await stPage.waitForTimeout(400);
-    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v1.18')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('Study: caché study-v1.18 contiene el buscador RAG, corpus aprobado y 120 temas', stCache.length === 353 && ['/apps/study/lectura.css', '/apps/study/galeria/tyo-r1-b4.json', '/apps/study/galeria/trauma-politrauma.mp4', '/apps/study/galeria/ao-traccion.mp4', '/apps/study/galeria/tyo-r1-b3.json', '/apps/study/galeria/tyo.json', '/apps/study/galeria/bases-consolidacion.mp4', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-rag-search-1.0.js', '/herramientas/rag/corpus-study-approved-v1.json', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
+    const stCache = await stPage.evaluate(async () => { try { return (await (await caches.open('study-v1.19')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('Study: caché study-v1.19 contiene el buscador RAG, corpus aprobado y 120 temas', stCache.length === 354 && ['/apps/study/lectura.css', '/apps/study/galeria/tyo-r1-b4.json', '/apps/study/galeria/trauma-politrauma.mp4', '/apps/study/galeria/ao-traccion.mp4', '/apps/study/galeria/tyo-r1-b3.json', '/apps/study/galeria/tyo.json', '/apps/study/galeria/bases-consolidacion.mp4', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-rag-search-1.0.js', '/herramientas/rag/corpus-study-approved-v1.json', '/apps/study/contenido/modulos.json', '/apps/study/contenido/tyo/temario.json', '/apps/study/contenido/mi/temario.json', '/apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json', '/apps/study/contenido/cx/diverticulitis-aguda-complicada.json', '/apps/study/contenido/gyo/diabetes-gestacional-control-obstetrico.json', '/apps/study/contenido/pedi/enfermedad-kawasaki-pediatrica.json', '/apps/study/contenido/psiq/temario.json', '/apps/study/contenido/radio/temario.json'].every((p) => stCache.includes(p)), stCache.length + ' entradas');
     await ctx.setOffline(true);
     let stOff = 'sin datos';
     try { await stPage.reload(); await stPage.waitForTimeout(700); stOff = await stPage.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + document.title); } catch (x) { stOff = 'error: ' + x.message; }
@@ -454,8 +454,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.20')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.2 .js y .css), RAStudyLink 1.0, plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.21')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.2 .js y .css), RAStudyLink 1.0, la barra guiada (ra-pasos-1.0 .js y .css), plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-pasos-1.0.js', '/core/ra-pasos-1.0.css', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
   try { await mg.reload(); await mg.waitForTimeout(800); mgOff = await mg.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_PLANTILLAS && window.RECETA_PLANTILLAS.length) + ' ' + (window.RECETA_PLANTILLAS_PED && window.RECETA_PLANTILLAS_PED.length) + ' ' + document.title); } catch (x) { mgOff = 'error: ' + x.message; }

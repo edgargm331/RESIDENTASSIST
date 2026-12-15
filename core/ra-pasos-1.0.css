@@ -1,0 +1,47 @@
+/* RAPasos 1.0 · barra guiada del paciente activo (Bloque 4). Base44: tarjeta oscura/clara con acento dorado.
+   Usa las variables de cada app con respaldo. En el teléfono: arriba los 4 pasos (se deslizan de lado y el paso actual
+   queda a la vista); abajo el paciente y «Siguiente paso». En pantallas anchas, todo en una línea. */
+.rap-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  margin: 10px var(--gutter, 16px) 0; padding: 7px 8px;
+  border: 1px solid var(--gold-line, rgba(214, 165, 64, 0.45)); border-radius: 14px;
+  background: var(--card, #141314); color: var(--text, #f3f1ee);
+}
+.rap-bar.hidden { display: none !important; }
+.rap-pasos {
+  order: 0; flex: 1 1 100%; min-width: 0; position: relative;
+  display: flex; gap: 6px; list-style: none; margin: 0; padding: 0;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.rap-pasos::-webkit-scrollbar { display: none; }
+.rap-pasos > li { flex: 0 0 auto; }
+.rap-paso {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 11px;
+  border-radius: 999px; border: 1px solid var(--line-2, rgba(255, 255, 255, 0.12)); background: transparent;
+  color: var(--muted, #9a948c); font: inherit; font-size: 12.5px; font-weight: 650; white-space: nowrap; cursor: pointer;
+}
+.rap-n {
+  display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--line-2, rgba(255, 255, 255, 0.12)); font-size: 11px; font-weight: 700;
+}
+.rap-paso.rap-hecho { color: var(--text, #f3f1ee); }
+.rap-paso.rap-hecho .rap-n { background: var(--gold-soft, rgba(214, 165, 64, 0.18)); color: var(--gold-text, #d6a540); }
+.rap-paso.rap-on { background: var(--gold, #d6a540); border-color: transparent; color: var(--gold-ink, #1a1408); }
+.rap-paso.rap-on .rap-n { background: rgba(0, 0, 0, 0.14); color: inherit; }
+.rap-px {
+  order: 1; flex: 0 1 auto; min-width: 0; padding-left: 4px;
+  font-size: 12.5px; font-weight: 700; color: var(--gold-text, #d6a540); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rap-sig {
+  order: 2; flex: 0 1 auto; min-width: 0; margin-left: auto; min-height: 34px; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--gold-line, rgba(214, 165, 64, 0.45)); background: var(--gold-soft, rgba(214, 165, 64, 0.14));
+  color: var(--gold-text, #d6a540); font: inherit; font-size: 12.5px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.rap-sig.rap-cierre { background: var(--gold, #d6a540); color: var(--gold-ink, #1a1408); border-color: transparent; }
+@media (min-width: 760px) {
+  .rap-bar { flex-wrap: nowrap; padding-left: 12px; }
+  .rap-px { order: 0; flex: 0 0 auto; padding-left: 0; }
+  .rap-pasos { order: 1; flex: 0 1 auto; }
+}
+@media print { .rap-bar { display: none !important; } }
