@@ -72,6 +72,69 @@ const base = process.env.BASE || 'http://127.0.0.1:8111';
     await page.click('#video-seguir');
     await page.waitForFunction(() => document.querySelector('video').currentTime >= 37);
     await page.click('#tema-back');
+    const abrirEjercicio = async (slug, bloque = 'R1-1') => {
+      await page.selectOption('#galeria-filtro', bloque);
+      await page.click('#temario-list [data-slug="' + slug + '"]');
+      const lab = page.locator('.study-lab');
+      const id = await lab.getAttribute('id');
+      await page.selectOption('#lector-indice', id);
+      assert.equal(await page.evaluate(() => document.activeElement.id), id);
+      assert(await page.locator('.reader-focus').count() > 3);
+      assert.equal(await page.locator('#toast.show').count(), 0, 'Se canceló la reproducción al salir del tema');
+      await screen('laboratorio-' + slug);
+      return lab;
+    };
+    const mover = async (lab, nombre, valor) => {
+      await lab.getByRole('slider', { name: nombre, exact: true }).evaluate((input, x) => {
+        input.value = x;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }, valor);
+    };
+    const valores = lab => lab.locator('dd').allTextContents();
+    await page.setViewportSize({ width: 320, height: 650 });
+    let lab = await abrirEjercicio('bases-biomecanica');
+    assert.deepEqual(await valores(lab), ['10 MPa', '2,000 N/mm', '0.1 mm', '0.1 %']);
+    await mover(lab, 'Área', 40);
+    assert.deepEqual(await valores(lab), ['5 MPa', '4,000 N/mm', '0.05 mm', '0.05 %']);
+    await mover(lab, 'Longitud', 200);
+    assert.equal((await valores(lab))[1], '2,000 N/mm');
+    await mover(lab, 'Fuerza', 500);
+    assert.equal((await valores(lab))[0], '12.5 MPa');
+    await lab.locator('.lab-reset').click();
+    assert.equal((await valores(lab))[0], '10 MPa');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await lab.evaluate(e => e.scrollIntoView({block:'start'}));
+    await screen('laboratorio-barra');
+    await page.click('#tema-back');
+    lab = await abrirEjercicio('bases-consolidacion');
+    assert.equal((await valores(lab))[0], '10 %');
+    await mover(lab, 'Brecha inicial', 4);
+    assert.deepEqual(await valores(lab), ['5 %', '3.8 mm']);
+    await page.click('#tema-back');
+    lab = await abrirEjercicio('bases-tejidos');
+    await mover(lab, 'Tiempo', 60);
+    assert.deepEqual(await valores(lab), ['143 % del inicio', 'Fluencia']);
+    await lab.locator('[data-modo="1"]').click();
+    assert.deepEqual(await valores(lab), ['57 % del inicio', 'Relajación']);
+    await lab.locator('.lab-reset').click();
+    assert.equal((await valores(lab))[1], 'Fluencia');
+    await page.click('#tema-back');
+    for (const [slug, grupo, respuestas] of [
+      ['bases-miembro-superior','R1-1',[2,0,1]], ['bases-miembro-inferior','R1-1',[1,0,2]],
+      ['trauma-compartimental','R1-4',[1,0]], ['trauma-embolia-vascular','R1-4',[1,2]]
+    ]) {
+      lab = await abrirEjercicio(slug, grupo);
+      for (const i of respuestas) {
+        await lab.locator('.lab-choice button').nth((i+1)%3).click();
+        assert.match(await lab.locator('.lab-fb').textContent(), /^La respuesta es/);
+        await lab.locator('.lab-choice button').nth(i).click();
+        assert.match(await lab.locator('.lab-fb').textContent(), /^Correcto/);
+        await lab.locator('.lab-next').click();
+      }
+      assert.equal(await lab.locator('.lab-fb').textContent(), '');
+      assert.equal(await lab.locator('.lab-next').isVisible(), false);
+      await page.click('#tema-back');
+    }
     await page.selectOption('#galeria-filtro', 'banco');
     assert.equal(await page.locator('#temario-list .topic').count(), 20);
     await page.locator('#temario-list .topic').first().click();
