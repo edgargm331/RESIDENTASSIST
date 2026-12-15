@@ -626,7 +626,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.58</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.59</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1139,7 +1139,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (166 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (167 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -6974,6 +6974,14 @@
          extensión de la especialidad, listas con varios renglones, estados por aparato y sistema, identificación ampliada y
          extra.integradoDesde. La identidad (nombre, iniciales, edad, sexo, folio y fecha) la pone el Expediente al guardar. */
       let hcFormBase = null;
+      /* v1.59 · Alergias negadas, sin agente: lo que ya empezaba con «Negad…» (como antes) o una frase negativa completa:
+         «Ninguna» (lo que pone el formulario si el paciente no tiene alergias registradas), «Ninguna conocida», «Niega
+         alergias», «Sin alergias conocidas», «No conocidas», «No refiere». Si la frase trae algo más («Ninguna a penicilina,
+         sí a sulfas»), se guarda completa como alergia positiva: nunca se pierde texto. */
+      function hcAlergiaNegada(txt) {
+        const s = String(txt || "").trim();
+        return /^negad/i.test(s) || /^(ningun[ao]s?|niega(\s+alergias?)?|sin\s+alergias?|no\s+conocidas?|no\s+refiere)(\s+(conocidas?|a\s+medicamentos))?\s*\.?$/i.test(s);
+      }
       function hcMezclarEdicion(prev, base, edit) {
         if (!prev || !base || !edit) return edit;
         const copia = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));
@@ -7063,7 +7071,7 @@
             traumaticos: [],
             transfusionales: transf ? [{ texto: transf, fecha: "", detalle: "" }] : [],
             hospitalizaciones: hosp ? [{ texto: hosp, fecha: "", detalle: "" }] : [],
-            alergias: { estado: aler && !/^negad/i.test(aler) ? "positivo" : (aler ? "negadas" : "no interrogado"), items: aler && !/^negad/i.test(aler) ? [{ agente: aler, reaccion: "", gravedad: "" }] : [] },
+            alergias: { estado: aler && !hcAlergiaNegada(aler) ? "positivo" : (aler ? "negadas" : "no interrogado"), items: aler && !hcAlergiaNegada(aler) ? [{ agente: aler, reaccion: "", gravedad: "" }] : [] },
             medicamentos: tx ? [{ nombre: tx, dosis: "", via: "", frecuencia: "" }] : [],
             texto: appTxt
           },
@@ -9465,6 +9473,7 @@
           get "hcCompletionStats"() { return hcCompletionStats; },
           get "hcForPatient"() { return hcForPatient; },
           get "hcMezclarEdicion"() { return hcMezclarEdicion; },
+          get "hcAlergiaNegada"() { return hcAlergiaNegada; },
           get "loadHcFormFromPatient"() { return loadHcFormFromPatient; },
           get "readHcForm"() { return readHcForm; },
           get "hcFormBase"() { return hcFormBase; }, set "hcFormBase"(v) { hcFormBase = v; },

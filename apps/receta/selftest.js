@@ -2023,6 +2023,24 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           return !!base && base.pxId === "px_v158" && conserva(sinCambios) && sinCambios.ahf.texto === "Madre con DM2" && conserva(conCambio) &&
             conCambio.ahf.texto === "Madre con DM2 y abuelo con EVC" && hcMezclarEdicion(null, {}, { a: 1 }).a === 1 && prev.ahf.texto === "Madre con DM2";
         });
+        t("167. v1.59 Historia clínica: «Ninguna» en alergias (lo que pone el formulario sin alergias registradas) se guarda como negadas, no como alergia «Ninguna»", () => {
+          const svP = statePacientes, svH = stateHc;
+          let ninguna = null, peni = null, niega = null, vacio = null;
+          try {
+            statePacientes = [{ id: "px_v159", nombres: "Luis", apellidos: "Prueba", edad: 50, sexo: "M" }];
+            stateHc = Object.assign({}, svH, { items: {} });
+            loadHcFormFromPatient("px_v159");
+            const campo = $("hc-app-aler"), prefill = campo.value;
+            ninguna = Object.assign({ prefill }, readHcForm().app.alergias);
+            campo.value = "Penicilina (urticaria)"; peni = readHcForm().app.alergias;
+            campo.value = "Niega alergias"; niega = readHcForm().app.alergias;
+            campo.value = ""; vacio = readHcForm().app.alergias;
+          } finally { statePacientes = svP; stateHc = svH; hcFormBase = null; }
+          return ninguna.prefill === "Ninguna" && ninguna.estado === "negadas" && ninguna.items.length === 0 &&
+            peni.estado === "positivo" && peni.items[0].agente === "Penicilina (urticaria)" && niega.estado === "negadas" && niega.items.length === 0 &&
+            vacio.estado === "no interrogado" && hcAlergiaNegada("Sin alergias conocidas") && hcAlergiaNegada("NINGUNA") && hcAlergiaNegada("Ninguna conocida") && hcAlergiaNegada("Negadas") &&
+            !hcAlergiaNegada("Ninguna a penicilina, sí a sulfas") && !hcAlergiaNegada("Sulfas") && !hcAlergiaNegada("AINE");
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
