@@ -329,9 +329,9 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
         t("44. PDF de estudios y de referencia se generan con membrete, logo, sello y firma estampada permitida", () => {
           const sig = exportSignatureDataUrl(sigCanvas);
           const e = mkEst(pxDoc, 1), r = mkRef(pxDoc, 1);
-          const d1 = buildEstudiosPdfDoc(e, sig, "marino", imgsDoc), d2 = buildReferenciaPdfDoc(r, sig, "verde", imgsDoc);
+          const d1 = buildEstudiosPdfDoc(e, sig, "marino", imgsDoc, "carta"), d2 = buildReferenciaPdfDoc(r, sig, "verde", imgsDoc, "carta");
           const o1 = d1.output(), o2 = d2.output();
-          const largo = buildEstudiosPdfDoc(mkEst(pxDoc, 2, { estudios: ESTUDIOS_FLAT.concat(ESTUDIOS_FLAT).map((x) => ({ id: x.id, nombre: x.nombre, grupo: x.grupo, nota: "nota de prueba" })) }), null, "dorado", null);
+          const largo = buildEstudiosPdfDoc(mkEst(pxDoc, 2, { estudios: ESTUDIOS_FLAT.concat(ESTUDIOS_FLAT).map((x) => ({ id: x.id, nombre: x.nombre, grupo: x.grupo, nota: "nota de prueba" })) }), null, "dorado", null, "carta");
           return d1.getNumberOfPages() === 1 && d2.getNumberOfPages() >= 1 && largo.getNumberOfPages() >= 2 &&
             o1.includes("SOLICITUD DE ESTUDIOS") && o1.includes("E-000001") && o1.includes("Firma del M") && !o1.includes("Firma aut") &&
             o2.includes("HOJA DE REFERENCIA") && o2.includes("REF-000001") && o2.includes("Firma del M") && /^%PDF/.test(o1);
@@ -1777,6 +1777,22 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             bien.perfil.specialty === "Medicina General" && esp.perfil.specialty === "Pediatría" && bien.perfil.active === true && bien.espacios === 8 && /Lun, Mié, Sáb/.test(bien.resumen) &&
             !sinDias.ok && !alReves.ok && !corto.ok && !mala.ok && pausa.ok && pausa.perfil.active === false && /pausa/i.test(pausa.resumen) &&
             document.querySelectorAll("#cl-rec-dias input[data-dia]").length === 7 && !!document.getElementById("cl-rec-activo") && !!document.getElementById("cl-rec-ini");
+        });
+
+        t("153. v1.45 Estudios, referencia y nota en Media carta (en Carta con «2 por hoja»); encabezado sin recortes en todos los PDF", () => {
+          const med = { nombre: "Dr. Uno", tituloProf: "Médico Cirujano", especialidad: "Medicina Familiar", cedula: "12345678", cedulaEsp: "87654321",
+            titulo: "Universidad Autonoma de Prueba con un Nombre Muy Largo para Forzar Otra Linea FINAL_INSTITUCION", domicilio: "Calle 1", unidad: "Consultorio" };
+          const px = normalizePaciente({ nombres: "Ana", apellidos: "Prueba" });
+          const est = buildEstudioRecord({ folioNum: 21, px, medico: med, diagnostico: "Cefalea", estudios: [{ nombre: "Biometría hemática" }] });
+          const ref = buildReferenciaRecord({ folioNum: 21, px, medico: med, envia: "A", recibe: "B", motivo: "M", resumen: "R", diagnostico: "D", terapeutica: "Ninguna" });
+          const nota = buildNotaRecord({ folioNum: 21, px, medico: med, subjetivo: "S", exploracion: "E", diagnostico: "D" });
+          const alto = (x) => Math.round(x.internal.pageSize.getHeight());
+          const raw = (x) => x.internal.pages.slice(1).map((p) => p.join("\n")).join("\n");
+          const eM = buildEstudiosPdfDoc(est, null, "marino", null, "media"), rM = buildReferenciaPdfDoc(ref, null, "marino", null, "media"), nM = buildNotaPdfDoc(nota, null, "marino", null, "media");
+          const eD = buildEstudiosPdfDoc(est, null, "marino", null, "dos"), eC = buildEstudiosPdfDoc(est, null, "marino", null, "carta");
+          const ci = buildConsentPdfDoc(buildConsentRecord({ folioNum: 21, px, medico: med, diagnostico: "Herida", procedimiento: "Sutura", riesgos: "Sangrado" }), null, "marino", null);
+          return alto(eM) === 396 && alto(rM) === 396 && alto(nM) === 396 && alto(eD) === 792 && alto(eC) === 792 && alto(ci) === 792 &&
+            [eM, rM, nM, eC, ci].every((x) => /FINAL_INSTITUCION/.test(raw(x))) && /Contrarreferencia/.test(raw(rM)) && /SOLICITUD DE ESTUDIOS/.test(raw(eM));
         });
 
         const passCount = res.filter((x) => x.pass).length;

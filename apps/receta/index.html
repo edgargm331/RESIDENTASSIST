@@ -620,7 +620,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.44</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.45</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1061,13 +1061,13 @@
           </select>
         </div>
         <div>
-          <label class="mini-label" for="p-pdf-formato">Tamaño de la receta</label>
+          <label class="mini-label" for="p-pdf-formato">Tamaño del papel (receta, estudios, referencia y nota)</label>
           <select id="p-pdf-formato">
             <option value="carta">Carta vertical (como siempre)</option>
             <option value="media">Media carta horizontal</option>
             <option value="dos">2 por hoja: original y copia en una hoja carta</option>
           </select>
-          <p class="muted" style="margin:4px 0 0;font-size:12px">En «2 por hoja», la copia sale sin firma ni sello y dice «no válida para surtir».</p>
+          <p class="muted" style="margin:4px 0 0;font-size:12px">Media carta también aplica a estudios, referencia y nota clínica. «2 por hoja» es solo para recetas: la copia sale sin firma ni sello y dice «no válida para surtir».</p>
         </div>
         <div>
           <label class="mini-label" for="p-pdf-entrega">Al generar un PDF en el teléfono</label>
@@ -1133,7 +1133,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (152 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (153 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -3193,7 +3193,8 @@
             indLblSize: 8.5, indLblAfter: 11, indSize: 8.5, indLh: 10,
             bodyBottom: 300, contY: 318,
             sigY: 350, sigW: 112, sigH: 38, selloW: 64, selloH: 44, sigHalf: 80, sigLblSize: 8.5, sigLblGap: 11,
-            footY: 380, footSize: 7, marca: 180, marcaDy: 10
+            footY: 380, footSize: 7, marca: 180, marcaDy: 10,
+            pbAfterRule: 13, fldLblSize: 8.5, fldLblAfter: 11, fldSize: 9, fldLh: 10.5, fldAfter: 4
           };
         }
         return {
@@ -3206,17 +3207,18 @@
           indLblSize: 9.5, indLblAfter: 13, indSize: 9.5, indLh: 11,
           bodyBottom: 640, contY: 660,
           sigY: 700, sigW: 140, sigH: 48, selloW: 84, selloH: 58, sigHalf: 95, sigLblSize: 9.5, sigLblGap: 14,
-          footY: 756, footSize: 8, marca: 280, marcaDy: 20
+          footY: 756, footSize: 8, marca: 280, marcaDy: 20,
+          pbAfterRule: 18, fldLblSize: 9.5, fldLblAfter: 13, fldSize: 10, fldLh: 12, fldAfter: 6
         };
       }
       function rxImgOk(doc, data) {
         if (!data) return false;
         try { if (typeof doc.getImageProperties === "function") doc.getImageProperties(data); return true; } catch (_) { return false; }
       }
-      // Encabezado de cada hoja del grupo: médico (sin recortes), título con folio y fecha, paciente y «Rx».
-      function rxPdfHead(doc, rec, gr, S, vis, accent) {
-        const ops = [], m = rec.medico || {}, p = rec.paciente || {}, L = S.L, R = S.R;
-        const txt = (s, y, size, style, color, x, align) => ops.push({ t: "text", s, y, size, style, color, x: x == null ? L : x, align });
+      // v1.45: encabezado del médico sin recortes (RIS art. 29), común a la receta y a los demás PDF del Recetario.
+      function rxPdfMedico(doc, rec, S, vis, accent) {
+        const ops = [], m = rec.medico || {}, L = S.L, R = S.R;
+        const txt = (s, y, size, style, color, x) => ops.push({ t: "text", s, y, size, style, color, x: x == null ? L : x });
         const wrap = (s, width, style, size) => { doc.setFont("helvetica", style); doc.setFontSize(size); return doc.splitTextToSize(pdfSafe(s), width); };
         let textX = L, logoBottom = 0;
         if (rxImgOk(doc, vis.logo)) {
@@ -3237,12 +3239,27 @@
         if (m.sepRevisadaEl) { y += S.sepGap; txt(pdfSafe("Cédula consultada en SEP el " + m.sepRevisadaEl), y, S.sepSize, "normal", [100, 100, 100], textX); last = y; }
         const rule1 = Math.max(S.ruleMin, last + S.ruleGap, logoBottom ? logoBottom + 6 : 0);
         ops.push({ t: "line", color: accent, w: S.ruleW, x1: L, y1: rule1, x2: R, y2: rule1 });
-        y = rule1 + S.titleGap;
+        return { ops, rule1 };
+      }
+      // Título con folio y fecha a la derecha; el título baja de línea si no cabe junto al folio.
+      function rxPdfTitulo(doc, rec, titulo, S, accent, y0) {
+        const ops = [];
         doc.setFont("helvetica", "bold"); doc.setFontSize(S.titleSize);
         const folioTxt = pdfSafe("Folio: " + rec.folio + "   Fecha: " + rec.fecha);
-        const titulo = doc.splitTextToSize(pdfSafe(gr.title), Math.max(140, R - L - doc.getTextWidth(folioTxt) - 14));
-        txt(folioTxt, y, S.titleSize, "bold", accent, R, "right");
-        titulo.forEach((ln, i) => { if (i) y += S.titleSize + 2; txt(ln, y, S.titleSize, "bold", accent); });
+        const lineas = doc.splitTextToSize(pdfSafe(titulo), Math.max(140, S.R - S.L - doc.getTextWidth(folioTxt) - 14));
+        let y = y0;
+        ops.push({ t: "text", s: folioTxt, y, size: S.titleSize, style: "bold", color: accent, x: S.R, align: "right" });
+        lineas.forEach((ln, i) => { if (i) y += S.titleSize + 2; ops.push({ t: "text", s: ln, y, size: S.titleSize, style: "bold", color: accent, x: S.L }); });
+        return { ops, y };
+      }
+      // Encabezado de cada hoja del grupo: médico (sin recortes), título con folio y fecha, paciente y «Rx».
+      function rxPdfHead(doc, rec, gr, S, vis, accent) {
+        const med = rxPdfMedico(doc, rec, S, vis, accent);
+        const tit = rxPdfTitulo(doc, rec, gr.title, S, accent, med.rule1 + S.titleGap);
+        const ops = med.ops.concat(tit.ops), p = rec.paciente || {}, L = S.L, R = S.R;
+        const txt = (s, y, size, style, color, x, align) => ops.push({ t: "text", s, y, size, style, color, x: x == null ? L : x, align });
+        const wrap = (s, width, style, size) => { doc.setFont("helvetica", style); doc.setFontSize(size); return doc.splitTextToSize(pdfSafe(s), width); };
+        let y = tit.y;
         y += S.pxGap;
         const negro = [25, 25, 25];
         const campo = (s, width) => wrap(s, width, "normal", S.pxSize).slice(0, S.pxMax).forEach((ln, i) => { if (i) y += S.pxWrapLh; txt(ln, y, S.pxSize, "normal", negro); });
@@ -3552,48 +3569,44 @@
       }
 
       function pdfPageHead(ctx) {
-        const { doc, accent, vis, W, H, L, R, rec } = ctx;
-        const med = rec.medico;
-        if (vis.marca) {
-          try {
-            const mb = fitBox(dataUrlAspect(vis.marca), 280, 280);
-            doc.addImage(vis.marca, pdfImgFmt(vis.marca), (W - mb.w) / 2, (H - mb.h) / 2 + 20, mb.w, mb.h);
-          } catch (_) {}
+        const { doc, accent, vis, rec, S } = ctx;
+        const ops = [];
+        if (rxImgOk(doc, vis.marca)) {
+          const mb = fitBox(dataUrlAspect(vis.marca), S.marca, S.marca);
+          ops.push({ t: "img", data: vis.marca, fmt: pdfImgFmt(vis.marca), x: (S.W - mb.w) / 2, y: (S.H - mb.h) / 2 + S.marcaDy, w: mb.w, h: mb.h });
         }
-        let textX = L;
-        if (vis.logo) {
-          try {
-            const lb = fitBox(dataUrlAspect(vis.logo), 52, 52);
-            doc.addImage(vis.logo, pdfImgFmt(vis.logo), L, 36 + (52 - lb.h) / 2, lb.w, lb.h);
-            textX = L + Math.ceil(lb.w) + 12;
-          } catch (_) {}
+        /* v1.45: el mismo encabezado sin recortes que la receta (cédulas, institución del título y domicilio bajan de línea). */
+        const med = rxPdfMedico(doc, rec, S, vis, accent);
+        const tit = rxPdfTitulo(doc, rec, ctx.title, S, accent, med.rule1 + S.titleGap);
+        rxPdfDibujar(doc, ops.concat(med.ops, tit.ops), 0);
+        ctx.y = tit.y + S.pxGap;
+        // En hojas de continuación se repite el nombre del paciente (NOM-004: cada hoja identifica al paciente).
+        const px = rec.paciente;
+        if (doc.getNumberOfPages() > 1 && px && px.nombreCompleto) {
+          doc.setFont("helvetica", "italic"); doc.setFontSize(S.fldSize); doc.setTextColor(90, 90, 90);
+          doc.text(pdfSafe("Paciente: " + px.nombreCompleto + " (continuación)"), S.L, ctx.y);
+          ctx.y += S.pxLh;
         }
-        doc.setTextColor(...accent);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(15);
-        doc.text(pdfSafe(doc.splitTextToSize(med.nombre || "", R - textX)[0] || ""), textX, 50);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(60, 60, 60);
-        const l2 = [med.tituloProf, med.especialidad, med.cedula ? "Céd. Prof. " + med.cedula : "", med.cedulaEsp ? "Céd. Esp. " + med.cedulaEsp : "", med.titulo].filter(Boolean).join(" · ");
-        if (l2) doc.text(pdfSafe(doc.splitTextToSize(l2, R - textX)[0]), textX, 66);
-        const l3 = [med.unidad, med.domicilio, med.tel ? "Tel. " + med.tel : ""].filter(Boolean).join(" · ");
-        if (l3) doc.text(pdfSafe(doc.splitTextToSize(l3, R - textX)[0]), textX, 80);
-        if (med.sepRevisadaEl) {
-          doc.setFontSize(8); doc.setTextColor(100, 100, 100);
-          doc.text(pdfSafe("Cédula consultada en SEP el " + med.sepRevisadaEl), textX, 92);
-        }
-        doc.setDrawColor(...accent); doc.setLineWidth(1.8); doc.line(L, 100, R, 100);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(...accent);
-        doc.text(pdfSafe(ctx.title), L, 118);
-        doc.text(pdfSafe("Folio: " + rec.folio + "   Fecha: " + rec.fecha), R, 118, { align: "right" });
-        ctx.y = 140;
       }
 
-      function pdfDocBegin(rec, title, membreteId, imgs) {
+      /* v1.45 · Bloque 5: estudios, referencia y nota también salen en Media carta horizontal si así se eligió en Perfil.
+         «2 por hoja» (original y copia) es solo para recetas: con esa opción estos documentos van en Carta. */
+      function pdfFormatoDocs(formato) {
+        const f = RX_PDF_FORMATOS.includes(formato) ? formato : pdfFormato();
+        return f === "media" ? "media" : "carta";
+      }
+
+      function pdfDocBegin(rec, title, membreteId, imgs, formato) {
         const jsPDF = window.jspdf && window.jspdf.jsPDF;
         if (!jsPDF) throw new Error("jsPDF no disponible offline.");
-        const doc = new jsPDF({ unit: "pt", format: "letter", orientation: "portrait" });
+        const fmt = formato === "media" ? "media" : "carta";
+        const S = rxPdfSpec(fmt);
+        const doc = fmt === "media"
+          ? new jsPDF({ unit: "pt", format: [612, 396], orientation: "landscape" })
+          : new jsPDF({ unit: "pt", format: "letter", orientation: "portrait" });
         doc.setProperties({ title: title + " " + rec.folio, creator: "Resident Assist Recetario v" + VERSION });
         const ctx = {
-          doc, rec, title, W: 612, H: 792, L: 44, R: 568, y: 0,
+          doc, rec, title, fmt, S, W: S.W, H: S.H, L: S.L, R: S.R, y: 0, bottom: S.bodyBottom || PDF_BOTTOM,
           accent: (MEMBRETES[membreteId] || MEMBRETES.marino).rgb,
           vis: imgs && typeof imgs === "object" ? imgs : {}
         };
@@ -3601,95 +3614,100 @@
         return ctx;
       }
 
+      function pdfNuevaHoja(ctx) {
+        if (ctx.fmt === "media") ctx.doc.addPage([612, 396], "landscape"); else ctx.doc.addPage("letter", "portrait");
+        pdfPageHead(ctx);
+      }
+
       function pdfEnsure(ctx, need) {
-        if (ctx.y + need > PDF_BOTTOM) {
-          ctx.doc.addPage("letter", "portrait");
-          pdfPageHead(ctx);
-        }
+        if (ctx.y + need > ctx.bottom) pdfNuevaHoja(ctx);
       }
 
       function pdfPatientBlock(ctx) {
-        const { doc, L, R } = ctx;
+        const { doc, L, R, S } = ctx;
         const p = ctx.rec.paciente;
-        doc.setTextColor(25, 25, 25); doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-        doc.text(pdfSafe("Paciente: " + p.nombreCompleto), L, ctx.y);
-        const bio = [p.edad ? p.edad + " años" : "", p.sexo, p.peso ? p.peso + " kg" : ""].filter(Boolean).join(" · ");
-        if (bio) doc.text(pdfSafe(bio), R, ctx.y, { align: "right" });
-        ctx.y += 16;
-        const al = pdfLines(doc, "Alergias: " + p.alergias, R - L);
-        doc.text(al, L, ctx.y);
-        ctx.y += al.length * 12 + 2;
+        doc.setTextColor(25, 25, 25); doc.setFont("helvetica", "normal"); doc.setFontSize(S.pxSize);
+        const bio = pdfSafe([p.edad ? p.edad + " años" : "", p.sexo, p.peso ? p.peso + " kg" : ""].filter(Boolean).join(" · "));
+        const bioW = bio ? doc.getTextWidth(bio) + 14 : 0;
+        if (bio) doc.text(bio, R, ctx.y, { align: "right" });
+        doc.splitTextToSize(pdfSafe("Paciente: " + p.nombreCompleto), R - L - bioW).slice(0, S.pxMax).forEach((ln, i) => { if (i) ctx.y += S.pxWrapLh; doc.text(ln, L, ctx.y); });
+        ctx.y += S.pxLh;
+        pdfLines(doc, "Alergias: " + p.alergias, R - L).forEach((ln, i) => { if (i) ctx.y += S.pxWrapLh; doc.text(ln, L, ctx.y); });
+        ctx.y += S.pxWrapLh + 2;
         doc.setDrawColor(190, 190, 190); doc.setLineWidth(0.7); doc.line(L, ctx.y, R, ctx.y);
-        ctx.y += 18;
+        ctx.y += S.pbAfterRule;
       }
 
       function pdfField(ctx, label, text) {
-        const { doc, L, R } = ctx;
+        const { doc, L, R, S } = ctx;
+        doc.setFont("helvetica", "normal"); doc.setFontSize(S.fldSize);
         const lines = pdfLines(doc, String(text || "").trim() || "-", R - L - 8);
-        pdfEnsure(ctx, 14 + Math.min(lines.length, 3) * 12);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...ctx.accent);
+        pdfEnsure(ctx, S.fldLblAfter + 1 + Math.min(lines.length, 3) * S.fldLh);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(S.fldLblSize); doc.setTextColor(...ctx.accent);
         doc.text(pdfSafe(label), L, ctx.y);
-        ctx.y += 13;
-        doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(25, 25, 25);
-        lines.forEach((l) => { pdfEnsure(ctx, 12); doc.text(l, L + 8, ctx.y); ctx.y += 12; });
-        ctx.y += 6;
+        ctx.y += S.fldLblAfter;
+        doc.setFont("helvetica", "normal"); doc.setFontSize(S.fldSize); doc.setTextColor(25, 25, 25);
+        lines.forEach((l) => { pdfEnsure(ctx, S.fldLh); doc.text(l, L + 8, ctx.y); ctx.y += S.fldLh; });
+        ctx.y += S.fldAfter;
       }
 
       function pdfDocFinish(ctx, sigDataUrl, footerText) {
-        const { doc, W, L, R, accent, vis } = ctx;
-        if (ctx.y > PDF_BOTTOM) { doc.addPage("letter", "portrait"); pdfPageHead(ctx); }
-        const sigY = 700;
+        const { doc, W, R, accent, vis, S } = ctx;
+        if (ctx.y > ctx.bottom) pdfNuevaHoja(ctx);
+        const sigY = S.sigY;
         // Estudios y referencia no son receta de controlados: la firma estampada sí se permite.
         if (sigDataUrl) {
-          try { doc.addImage(sigDataUrl, "PNG", W / 2 - 70, sigY - 54, 140, 48); } catch (_) {}
+          try { doc.addImage(sigDataUrl, "PNG", W / 2 - S.sigW / 2, sigY - S.sigH - 6, S.sigW, S.sigH); } catch (_) {}
         }
         if (vis.sello) {
           try {
-            const sb = fitBox(dataUrlAspect(vis.sello), 84, 58);
+            const sb = fitBox(dataUrlAspect(vis.sello), S.selloW, S.selloH);
             doc.addImage(vis.sello, pdfImgFmt(vis.sello), R - sb.w, sigY - sb.h + 4, sb.w, sb.h);
           } catch (_) {}
         }
         doc.setDrawColor(...accent); doc.setLineWidth(0.9);
-        doc.line(W / 2 - 95, sigY, W / 2 + 95, sigY);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...accent);
-        doc.text(pdfSafe(sigDataUrl ? "Firma del Médico" : "Firma autógrafa del Médico"), W / 2, sigY + 14, { align: "center" });
+        doc.line(W / 2 - S.sigHalf, sigY, W / 2 + S.sigHalf, sigY);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(S.sigLblSize); doc.setTextColor(...accent);
+        doc.text(pdfSafe(sigDataUrl ? "Firma del Médico" : "Firma autógrafa del Médico"), W / 2, sigY + S.sigLblGap, { align: "center" });
         const n = doc.getNumberOfPages();
         for (let i = 1; i <= n; i++) {
           doc.setPage(i);
-          doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(110, 110, 110);
-          doc.text(pdfSafe(`Página ${i} de ${n} · ${footerText}`), R, 756, { align: "right" });
+          doc.setFont("helvetica", "normal"); doc.setFontSize(S.footSize); doc.setTextColor(110, 110, 110);
+          doc.text(pdfSafe(`Página ${i} de ${n} · ${footerText}`), R, S.footY, { align: "right" });
         }
         return doc;
       }
 
-      function buildEstudiosPdfDoc(rec, sigDataUrl, membreteId, imgs) {
-        const ctx = pdfDocBegin(rec, "SOLICITUD DE ESTUDIOS", membreteId, imgs);
+      function buildEstudiosPdfDoc(rec, sigDataUrl, membreteId, imgs, formato) {
+        const ctx = pdfDocBegin(rec, "SOLICITUD DE ESTUDIOS", membreteId, imgs, pdfFormatoDocs(formato));
         const { doc, L, R } = ctx;
         pdfPatientBlock(ctx);
         pdfField(ctx, "Diagnóstico / impresión diagnóstica", rec.diagnostico + (rec.cie10 ? " (" + rec.cie10 + ")" : ""));
         if (rec.datosClinicos) pdfField(ctx, "Datos clínicos relevantes", rec.datosClinicos);
+        const md = ctx.fmt === "media"; /* v1.45: más compacto en Media carta; en Carta, mismas medidas */
         pdfEnsure(ctx, 20);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(10);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(md ? 9.5 : 10);
         if (rec.urgencia === "urgente") doc.setTextColor(150, 35, 35); else doc.setTextColor(25, 25, 25);
         doc.text(pdfSafe("Prioridad: " + (rec.urgencia === "urgente" ? "URGENTE" : "ORDINARIA") + "     Ayuno: " + (rec.ayuno === "si" ? "SÍ" : "NO")), L, ctx.y);
-        ctx.y += 22;
-        pdfEnsure(ctx, 30);
-        doc.setFont("times", "bold"); doc.setFontSize(14); doc.setTextColor(...ctx.accent);
+        ctx.y += md ? 15 : 22;
+        pdfEnsure(ctx, md ? 24 : 30);
+        doc.setFont("times", "bold"); doc.setFontSize(md ? 12 : 14); doc.setTextColor(...ctx.accent);
         doc.text("Estudios solicitados", L, ctx.y);
-        ctx.y += 18;
-        doc.setTextColor(20, 20, 20);
+        ctx.y += md ? 14 : 18;
+        const lh = md ? 10.5 : 12, gap = md ? 2 : 4, talla = md ? 9.5 : 10.5;
         rec.estudios.forEach((e, i) => {
+          doc.setFont("helvetica", "normal"); doc.setFontSize(talla);
           const lines = pdfLines(doc, `${i + 1}. ${e.nombre}${e.nota ? " - " + e.nota : ""}`, R - L - 12);
-          pdfEnsure(ctx, lines.length * 12 + 4);
-          doc.setFont("helvetica", "normal"); doc.setFontSize(10.5);
-          doc.text(lines, L + 8, ctx.y);
-          ctx.y += lines.length * 12 + 4;
+          pdfEnsure(ctx, lines.length * lh + gap);
+          doc.setFont("helvetica", "normal"); doc.setFontSize(talla); doc.setTextColor(20, 20, 20);
+          lines.forEach((ln, k) => doc.text(ln, L + 8, ctx.y + k * lh));
+          ctx.y += lines.length * lh + gap;
         });
         return pdfDocFinish(ctx, sigDataUrl, "Solicitud de estudios");
       }
 
-      function buildReferenciaPdfDoc(rec, sigDataUrl, membreteId, imgs) {
-        const ctx = pdfDocBegin(rec, "HOJA DE REFERENCIA", membreteId, imgs);
+      function buildReferenciaPdfDoc(rec, sigDataUrl, membreteId, imgs, formato) {
+        const ctx = pdfDocBegin(rec, "HOJA DE REFERENCIA", membreteId, imgs, pdfFormatoDocs(formato));
         const { doc, L, R } = ctx;
         pdfPatientBlock(ctx);
         // NOM-004 7.3
@@ -3699,7 +3717,8 @@
         doc.setFont("helvetica", "bold"); doc.setFontSize(10);
         if (rec.urgencia === "urgente") doc.setTextColor(150, 35, 35); else doc.setTextColor(25, 25, 25);
         doc.text(pdfSafe("Urgencia: " + (rec.urgencia === "urgente" ? "URGENTE" : "ORDINARIA")), L, ctx.y);
-        ctx.y += 20;
+        const md = ctx.fmt === "media"; /* v1.45: más compacto en Media carta; en Carta, mismas medidas */
+        ctx.y += md ? 14 : 20;
         pdfField(ctx, "Motivo de envío", rec.motivo);
         pdfField(ctx, "Resumen clínico", rec.resumen);
         pdfField(ctx, "Impresión diagnóstica", rec.diagnostico + (rec.cie10 ? " (" + rec.cie10 + ")" : ""));
@@ -3709,14 +3728,14 @@
         pdfField(ctx, "Estado del paciente al envío / signos vitales", estado);
         pdfField(ctx, "Terapéutica empleada", rec.terapeutica);
         // Contrarreferencia (espacio en blanco para la unidad receptora)
-        pdfEnsure(ctx, 112);
+        pdfEnsure(ctx, md ? 86 : 112);
         doc.setDrawColor(...ctx.accent); doc.setLineWidth(0.8);
         doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(...ctx.accent);
         doc.text(pdfSafe("Contrarreferencia — a llenar por la unidad receptora"), L, ctx.y);
         ctx.y += 6;
         doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(90, 90, 90);
         ["Establecimiento y servicio que responde:", "Diagnóstico definitivo y resumen de la atención:", "Tratamiento e indicaciones de seguimiento:", "Fecha, nombre y firma de quien contrarrefiere:"].forEach((lbl) => {
-          ctx.y += 22;
+          ctx.y += md ? 16 : 22;
           doc.text(pdfSafe(lbl), L, ctx.y - 4);
           doc.setDrawColor(150, 150, 150); doc.setLineWidth(0.5);
           doc.line(L + 215, ctx.y, R, ctx.y);
@@ -3820,9 +3839,9 @@
         };
       }
 
-      function buildNotaPdfDoc(rec, sigDataUrl, membreteId, imgs) {
+      function buildNotaPdfDoc(rec, sigDataUrl, membreteId, imgs, formato) {
         const title = "NOTA DE " + String(rec.tipo || "CONSULTA EXTERNA").toUpperCase();
-        const ctx = pdfDocBegin(rec, title, membreteId, imgs);
+        const ctx = pdfDocBegin(rec, title, membreteId, imgs, pdfFormatoDocs(formato));
         const { doc, L, R } = ctx;
         pdfPatientBlock(ctx);
         if (rec.estado === "anulada") {
