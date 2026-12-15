@@ -1713,6 +1713,37 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
         t("149. v1.41 La cita trae «Pasar a consulta», «Cobrar» y «Recordatorio por WhatsApp»", () =>
           !!document.getElementById("btn-ca-consulta") && !!document.getElementById("btn-ca-cobrar") && !!document.getElementById("btn-ca-wa"));
 
+        t("150. v1.42 Tamaño de la receta: Carta, Media carta horizontal y 2 por hoja (copia sin firma); encabezado sin recortes", () => {
+          const px = normalizePaciente({ nombres: "Ana", apellidos: "Prueba" });
+          const rec = buildRecetaRecord({
+            folioNum: 9, px,
+            medico: { nombre: "Dr. Uno", tituloProf: "Médico Cirujano", especialidad: "Medicina Familiar", cedula: "12345678", cedulaEsp: "87654321",
+              titulo: "Universidad Autonoma de Prueba con un Nombre Muy Largo para Forzar Otra Linea FINAL_INSTITUCION", domicilio: "Calle 1", unidad: "Consultorio" },
+            diagnostico: "Dolor agudo",
+            items: [{ catId: "paracetamol", gen: "Paracetamol", pres: "500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 3, cant: 9, frac: "VI", ab: false }]
+          });
+          const sig = exportSignatureDataUrl(sigCanvas);
+          const carta = buildRecetaPdfDoc(rec, sig, "marino", null, "carta");
+          const media = buildRecetaPdfDoc(rec, sig, "marino", null, "media");
+          const dos = buildRecetaPdfDoc(rec, sig, "marino", null, "dos");
+          const tam = (x) => Math.round(x.internal.pageSize.getWidth()) + "x" + Math.round(x.internal.pageSize.getHeight());
+          const raw = (x) => x.internal.pages.slice(1).map((p) => p.join("\n")).join("\n");
+          const rd = raw(dos);
+          const k = RK("pdf_formato"), prev = localStorage.getItem(k);
+          let porDefecto = false, raro = false, elegido = false;
+          try {
+            localStorage.removeItem(k); porDefecto = pdfFormato() === "carta";
+            localStorage.setItem(k, "otra"); raro = pdfFormato() === "carta";
+            localStorage.setItem(k, "media"); elegido = pdfFormato() === "media" && Math.round(buildRecetaPdfDoc(rec, null, "marino").internal.pageSize.getHeight()) === 396;
+          } finally { if (prev === null) localStorage.removeItem(k); else localStorage.setItem(k, prev); }
+          return tam(carta) === "612x792" && tam(media) === "612x396" && tam(dos) === "612x792" &&
+            carta.getNumberOfPages() === 1 && media.getNumberOfPages() === 1 && dos.getNumberOfPages() === 1 &&
+            /FINAL_INSTITUCION/.test(raw(carta)) && /FINAL_INSTITUCION/.test(raw(media)) &&
+            /ORIGINAL/.test(rd) && /NO V.LIDA PARA SURTIR/.test(rd) && /Copia sin firma/.test(rd) && (rd.match(/PARACETAMOL/g) || []).length === 2 &&
+            (rd.match(/\sDo\b/g) || []).length === 1 && (raw(carta).match(/\sDo\b/g) || []).length === 1 &&
+            porDefecto && raro && elegido && !!document.getElementById("p-pdf-formato");
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
