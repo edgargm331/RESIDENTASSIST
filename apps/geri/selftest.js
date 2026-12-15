@@ -585,6 +585,27 @@ window.RA_SELFTEST["geri"] = function (__raAmbito) {
             const noRec = !bs.some((x) => /Detener y (transcribir|redactar)/.test(x.textContent || ""));
             raScribeCtrl.close();
             return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribeCtrl.refreshMic === "function";
+          }],
+          ["v1.26 Viaje redondo: «Atender en Geri» crea la ficha solo con iniciales, la busca por pacienteId y la nota regresa con él", () => {
+            const now = Date.now();
+            const base = { formato: "ra-atender", version: "1.0.0", id: "at_prueba0001", creado: new Date(now).toISOString(), expira: new Date(now + 5 * 60000).toISOString(), destino: "geri",
+              paciente: { pacienteId: "px_vr3", nombre: "M.G.R.", edad: 82, sexo: "F", pesoKg: 58, tfg: 45, alergias: { clases: ["aine"], texto: "" } }, contexto: { diagnosticos: ["Síndrome de caídas"] } };
+            const ok = raLeerAtender(JSON.stringify(base), now);
+            const conNombre = raLeerAtender(JSON.stringify(Object.assign({}, base, { paciente: Object.assign({}, base.paciente, { nombre: "María García Ruiz" }) })), now);
+            const otra = raLeerAtender(JSON.stringify(Object.assign({}, base, { destino: "mg" })), now);
+            if (!ok.ok || !conNombre.ok || otra.ok) return false;
+            const r = raFichaDesdeAtender(ok.p, [], now), nueva = r.ficha;
+            const mismasIni = raFichaDesdeAtender(ok.p, [{ id: "px_otro", ini: "M.G.R.", edad: 70 }], now);
+            const misma = raFichaDesdeAtender(ok.p, [{ id: "px_1", ini: "M.G.R.", edad: 83, rxPacienteId: "px_vr3" }], now);
+            const sinPeso = raFichaDesdeAtender(raLeerAtender(JSON.stringify(Object.assign({}, base, { paciente: { pacienteId: "px_vr4", nombre: "J.P." } })), now).p, [], now);
+            const svL = state.pxList, svA = state.pxActiveId;
+            let nota = null;
+            try { state.pxList = [nueva]; state.pxActiveId = nueva.id; const dx = $("n-dx"), pdx = dx ? dx.value : ""; if (dx) dx.value = "Síndrome de caídas"; nota = raBuildNotaInboxPayload(); if (dx) dx.value = pdx; }
+            finally { state.pxList = svL; state.pxActiveId = svA; }
+            return nueva.ini === "M.G.R." && nueva.edad === 82 && nueva.sexo === "F" && nueva.peso === 58 && nueva.tfg === 45 && nueva.alergias === "AINE" && nueva.dx === "Síndrome de caídas" &&
+              nueva.rxPacienteId === "px_vr3" && !r.faltan && conNombre.p.ini === "M.G.R." && JSON.stringify(nueva).indexOf("García") < 0 && mismasIni.nueva === true &&
+              misma.nueva === false && misma.ficha.edad === 83 && sinPeso.faltan === true && sinPeso.ficha.peso === 62 && !!nota && nota.paciente.pacienteId === "px_vr3" &&
+              !!document.getElementById("btn-consulta-expediente");
           }]
       ];
         return tests;

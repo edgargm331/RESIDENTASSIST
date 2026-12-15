@@ -1928,7 +1928,20 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             if (pH === null) localStorage.removeItem(kH); else localStorage.setItem(kH, pH);
             if (pE === null) localStorage.removeItem(kE); else localStorage.setItem(kE, pE);
           }
-          return !!b && b.destino === "urg" && b.paciente.nombre === "J.L.P." && !/José|López/.test(JSON.stringify(b)) && Object.keys(ATENDER_APPS).length === 12 && pref === "urg";
+          return !!b && b.destino === "urg" && b.paciente.nombre === "J.L.P." && !/José|López/.test(JSON.stringify(b)) && Object.keys(ATENDER_APPS).length >= 12 && pref === "urg";
+        });
+
+        t("162. v1.54 «Atender en Geri» manda solo iniciales (Geri no guarda nombres); la preferida reconoce Geriatría", () => {
+          const px = normalizePaciente({ id: "px_vr10", nombres: "María", apellidos: "García Ruiz", edad: 82, sexo: "F" });
+          const b = buildAtenderPayload(px, "geri");
+          const kH = "ra_v1_hub_escriba_app", kE = "ra_v1_med_especialidad", pH = localStorage.getItem(kH), pE = localStorage.getItem(kE);
+          let pref = "";
+          try { localStorage.removeItem(kH); localStorage.setItem(kE, "Geriatría"); pref = atenderAppPreferida(); }
+          finally {
+            if (pH === null) localStorage.removeItem(kH); else localStorage.setItem(kH, pH);
+            if (pE === null) localStorage.removeItem(kE); else localStorage.setItem(kE, pE);
+          }
+          return !!b && b.destino === "geri" && b.paciente.nombre === "M.G.R." && !/María|García/.test(JSON.stringify(b)) && Object.keys(ATENDER_APPS).length === 13 && pref === "geri";
         });
 
         const passCount = res.filter((x) => x.pass).length;
