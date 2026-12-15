@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../core/ra-scribe-1.2.css" />
   <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
-  <title>Anest Assist v1.26 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.27 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -28,7 +28,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.26 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.27 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -354,7 +354,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.26</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.27</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -484,7 +484,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (95 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (96 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -492,13 +492,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (95)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (96)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.26 · Anestesiología (México) · Caché <code>anest-assist-v1.26</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.27 · Anestesiología (México) · Caché <code>anest-assist-v1.27</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -685,10 +685,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.26",
+    version: "1.27",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.26",
+    cacheName: "anest-assist-v1.27",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1662,7 +1662,7 @@
     try { const a = new Uint8Array(8); crypto.getRandomValues(a); rid = Array.from(a, (x) => (x % 36).toString(36)).join(""); } catch (_) { rid = Date.now().toString(36); }
     const now = Date.now();
     const typed = String(s.nombre || "").trim();
-    return {
+    const borr = {
       formato: "ra-receta-borrador", version: "1.0.0", id: "b_" + rid,
       creado: new Date(now).toISOString(), expira: new Date(now + RA_INBOX_TTL).toISOString(),
       origen: { app: "anest", nombre: "Anest Assist", version: ANEST_CFG.version, protocolo: "" },
@@ -1678,6 +1678,8 @@
       items: items, indicaciones: v.ordinarios.length ? RX_ALARMA_TXT : "",
       alertasOrigen: v.alerts.map((a) => a.msg)
     };
+    if (px && !px.isDemo && px.rxPacienteId) borr.paciente.pacienteId = String(px.rxPacienteId); /* v1.27: el mismo paciente del Expediente */
+    return borr;
   }
   function raSendToRecetario(src) {
     const b = raBuildBorrador(src);
@@ -1723,7 +1725,7 @@
     let rid = "";
     try { const a = new Uint8Array(6); crypto.getRandomValues(a); rid = Array.from(a, (x) => (x % 36).toString(36)).join(""); } catch (_) { rid = Date.now().toString(36); }
     const now = Date.now();
-    return {
+    const nb = {
       formato: "ra-nota-borrador",
       version: "1.0.0",
       id: "nb_" + rid.slice(0, 12),
@@ -1753,6 +1755,79 @@
         }
       }
     };
+    if (px && !px.isDemo && px.rxPacienteId) nb.paciente.pacienteId = String(px.rxPacienteId); /* v1.27: el mismo paciente del Expediente */
+    return nb;
+  }
+  /* v1.27 · Bloque 5: viaje redondo con el Expediente del Recetario (docs/PLAN-VIAJE-REDONDO.md). Anest guarda solo
+     iniciales: el nombre no se guarda aquí y la ficha se busca solo por pacienteId (las iniciales se repiten). */
+  const RA_ATENDER_KEY = "ra_v1_receta_atender";
+  const RA_ALERGIA_TXT = { betalactamico_penicilina: "Penicilinas", betalactamico_cefalosporina: "Cefalosporinas", sulfonamida: "Sulfonamidas", aine: "AINE",
+    salicilato: "Salicilatos", pirazolona: "Metamizol (pirazolonas)", opioide: "Opioides", macrolido: "Macrólidos", fluoroquinolona: "Fluoroquinolonas", tetraciclina: "Tetraciclinas" };
+  function raIniciales(nombre) {
+    const t = String(nombre || "").trim(), junto = t.replace(/\s+/g, "");
+    if (/^([A-Za-zÁÉÍÓÚÑáéíóúñ]\.){1,6}$/.test(junto)) return junto.toUpperCase();
+    return t.split(/\s+/).filter(Boolean).slice(0, 5).map((w) => w.charAt(0).toUpperCase() + ".").join("");
+  }
+  function raLeerAtender(raw, nowMs) {
+    const now = Number.isFinite(nowMs) ? nowMs : Date.now();
+    const fail = (motivo) => ({ ok: false, motivo });
+    let o = null;
+    try { o = typeof raw === "string" ? (raw.length > 8192 ? null : JSON.parse(raw)) : raw; } catch (_) { o = null; }
+    if (!o || typeof o !== "object" || Array.isArray(o) || o.formato !== "ra-atender") return fail("Los datos del Expediente no se reconocen.");
+    if (typeof o.version !== "string" || !/^1\.\d{1,3}\.\d{1,3}$/.test(o.version)) return fail("Versión de datos del Expediente no compatible.");
+    if (o.destino !== "anest") return fail("Estos datos eran para otra especialidad.");
+    const creado = Date.parse(o.creado), expira = Date.parse(o.expira);
+    if (!Number.isFinite(creado) || !Number.isFinite(expira) || expira <= now || expira - now > RA_INBOX_TTL + 60000) return fail("Los datos del Expediente caducaron (duran 10 minutos). Vuelve a tocar «Atender en Anest».");
+    const P = o.paciente && typeof o.paciente === "object" ? o.paciente : {};
+    const txt = (s, max) => (typeof s === "string" ? s.replace(/[\u0000-\u001F\u007F-\u009F]/g, " ").trim().slice(0, max) : "");
+    const pos = (v, max) => (typeof v === "number" && Number.isFinite(v) && v > 0 && v <= max ? v : null);
+    const pid = typeof P.pacienteId === "string" && /^[A-Za-z0-9_-]{2,64}$/.test(P.pacienteId) ? P.pacienteId : "";
+    const ini = raIniciales(txt(P.nombre, 120)).slice(0, 12);
+    if (!pid || !ini) return fail("Faltan datos del paciente.");
+    const A = P.alergias && typeof P.alergias === "object" ? P.alergias : {};
+    const clases = Array.isArray(A.clases) ? A.clases.filter((c) => typeof c === "string" && /^[a-z_]{2,40}$/.test(c)).slice(0, 12) : [];
+    return { ok: true, p: { pacienteId: pid, ini, edad: pos(P.edad, 120), sexo: P.sexo === "F" || P.sexo === "M" ? P.sexo : "", pesoKg: pos(P.pesoKg, 300), tallaCm: pos(P.tallaCm, 250),
+      alergias: txt(A.texto, 300) || clases.map((c) => RA_ALERGIA_TXT[c] || c).join(", "), embarazo: P.embarazo === true } };
+  }
+  /* Pura: la ficha que se usará (la misma solo si coincide el pacienteId; si no, una nueva). Lo que falte queda con los valores
+     de la ficha de Anest y con un pendiente para verificarlo (mueven las dosis). */
+  function raFichaDesdeAtender(p, lista, ahoraMs) {
+    const now = Number.isFinite(ahoraMs) ? ahoraMs : Date.now();
+    const L = Array.isArray(lista) ? lista : [];
+    const prev = L.find((f) => f && f.rxPacienteId === p.pacienteId) || null;
+    if (prev) return { ficha: Object.assign({}, prev, { rxPacienteId: p.pacienteId }), nueva: false, faltan: [] };
+    const faltan = [];
+    if (!p.edad) faltan.push("edad");
+    if (!p.pesoKg) faltan.push("peso");
+    if (!p.tallaCm) faltan.push("talla");
+    faltan.push("creatinina");
+    const f = { id: "px_" + now, ini: p.ini, sala: "Qx", edad: p.edad || 45, sexo: p.sexo || "M", peso: p.pesoKg || 75, talla: p.tallaCm || 170, cr: 0.9, asa: "II",
+      cx: "Procedimiento quirúrgico", alergias: p.alergias || "", emb: !!p.embarazo, anticoag: false, rxPacienteId: p.pacienteId,
+      pendientes: ["Verificar " + faltan.join(", ") + " (no venían del Expediente; mueven las dosis)."] };
+    return { ficha: f, nueva: true, faltan };
+  }
+  function raAtenderDesdeExpediente() {
+    let raw = null;
+    try { raw = sessionStorage.getItem(RA_ATENDER_KEY); sessionStorage.removeItem(RA_ATENDER_KEY); } catch (_) {}
+    if (!raw) { showToast("No llegaron datos del Expediente (duran 10 minutos). Vuelve a tocar «Atender en Anest»."); return false; }
+    const v = raLeerAtender(raw, Date.now());
+    if (!v.ok) { showToast(v.motivo); return false; }
+    let list = [];
+    try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
+    const r = raFichaDesdeAtender(v.p, list, Date.now());
+    raScribePurge();
+    const idx = list.findIndex((x) => x.id === r.ficha.id);
+    if (idx >= 0) list[idx] = r.ficha; else list.unshift(r.ficha);
+    lsSet("fichas_v1", JSON.stringify(list.slice(0, 30)));
+    lsSet("ficha_active_id", r.ficha.id);
+    updatePatientStrip(); renderMotor(); renderCrisis(); renderRxTab();
+    showToast((r.nueva ? "Ficha creada desde tu Expediente: " : "Atendiendo desde tu Expediente: ") + r.ficha.ini + (r.nueva ? ". Verifica " + r.faltan.join(", ") + " antes de dosificar." : "."));
+    return true;
+  }
+  function raAtenderHash() {
+    if (location.hash !== "#atender") return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+    raAtenderDesdeExpediente();
   }
   function raSendNotaToExpediente(src) {
     const b = raBuildNotaInboxPayload(src);
@@ -2201,7 +2276,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.26//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.27//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2429,6 +2504,9 @@
           get "openFinGuardiaSheet"() { return openFinGuardiaSheet; },
           get "raBuildBorrador"() { return raBuildBorrador; },
           get "raBuildNotaInboxPayload"() { return raBuildNotaInboxPayload; },
+          get "raLeerAtender"() { return raLeerAtender; },
+          get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
+          get "raIniciales"() { return raIniciales; },
           get "raHc"() { return raHc; },
           get "raHcReadMedico"() { return raHcReadMedico; },
           get "raPick"() { return raPick; },
@@ -3026,6 +3104,9 @@
         emb: $("f-emb").checked,
         anticoag: $("f-anticoag").checked
       };
+      const prevRec = list.find((p) => p.id === rec.id);
+      if (prevRec && prevRec.rxPacienteId) rec.rxPacienteId = prevRec.rxPacienteId; /* v1.27: viaje redondo */
+      if (prevRec && Array.isArray(prevRec.pendientes)) rec.pendientes = prevRec.pendientes;
       const idx = list.findIndex((p) => p.id === rec.id);
       if (idx >= 0) list[idx] = rec; else list.unshift(rec);
       lsSet("fichas_v1", JSON.stringify(list.slice(0, 30)));
@@ -3152,6 +3233,8 @@
     } catch (_) { raStudyLink = null; }
     updatePatientStrip();
     renderMotor("c-pesos");
+    raAtenderHash(); /* v1.27 · «Atender en Anest» desde el Expediente del Recetario */
+    window.addEventListener("hashchange", raAtenderHash);
 
     // Registro Service Worker Offline-First
     if ("serviceWorker" in navigator) {

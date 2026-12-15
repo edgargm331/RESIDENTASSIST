@@ -10,7 +10,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.26'", ANEST_CFG.cacheName === "anest-assist-v1.26");
+    t("01. CACHE_NAME === 'anest-assist-v1.27'", ANEST_CFG.cacheName === "anest-assist-v1.27");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -103,7 +103,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.26");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.27");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -647,6 +647,22 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
       const src = Array.from(document.scripts).map((x) => x.textContent || "").join("\n");
       return raHoyLocal(noche) === "2026-12-14" && raHoyLocal(madrugada) === "2026-12-14" && /^\d{4}-\d{2}-\d{2}$/.test(raHoyLocal()) &&
         !/new Date\(\)\.toISOString\(\)\.slice\(0, ?10\)/.test(src);
+    })());
+    t("96. v1.27 Viaje redondo: «Atender en Anest» crea la ficha solo con iniciales y pendientes por verificar, la busca por pacienteId y la nota regresa con él", (function () {
+      const now = Date.now();
+      const base = { formato: "ra-atender", version: "1.0.0", id: "at_prueba0001", creado: new Date(now).toISOString(), expira: new Date(now + 5 * 60000).toISOString(), destino: "anest",
+        paciente: { pacienteId: "px_vr11", nombre: "L.M.", edad: 52, sexo: "F", pesoKg: 68, alergias: { clases: ["opioide"], texto: "" }, embarazo: false } };
+      const ok = raLeerAtender(JSON.stringify(base), now);
+      const conNombre = raLeerAtender(JSON.stringify(Object.assign({}, base, { paciente: Object.assign({}, base.paciente, { nombre: "Laura Martínez" }) })), now);
+      const otra = raLeerAtender(JSON.stringify(Object.assign({}, base, { destino: "mg" })), now);
+      if (!ok.ok || !conNombre.ok || otra.ok) return false;
+      const r = raFichaDesdeAtender(ok.p, [], now), nueva = r.ficha;
+      const misma = raFichaDesdeAtender(ok.p, [{ id: "px_1", ini: "L.M.", edad: 53, peso: 70, rxPacienteId: "px_vr11" }], now);
+      const mismasIni = raFichaDesdeAtender(ok.p, [{ id: "px_otro", ini: "L.M.", edad: 30 }], now);
+      const nota = raBuildNotaInboxPayload({ px: nueva, texto: "Valoración preanestésica sin incidencias.", dx: "Colecistectomía" });
+      return nueva.ini === "L.M." && nueva.edad === 52 && nueva.sexo === "F" && nueva.peso === 68 && nueva.talla === 170 && nueva.alergias === "Opioides" && nueva.rxPacienteId === "px_vr11" &&
+        /talla/.test(nueva.pendientes[0]) && /creatinina/.test(nueva.pendientes[0]) && !/peso/.test(nueva.pendientes[0]) && conNombre.p.ini === "L.M." && JSON.stringify(nueva).indexOf("Laura") < 0 &&
+        misma.nueva === false && misma.ficha.edad === 53 && mismasIni.nueva === true && !!nota && nota.paciente.pacienteId === "px_vr11";
     })());
     return res;
   };
