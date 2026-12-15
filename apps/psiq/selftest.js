@@ -561,6 +561,12 @@ window.RA_SELFTEST["psiq"] = function (__raAmbito) {
             const noRec = !bs.some((x) => /Detener y (transcribir|redactar)/.test(x.textContent || ""));
             raScribeCtrl.close();
             return !!dict && !esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribeCtrl.refreshMic === "function";
+          }],
+          ["v1.24 Rol de guardias: «hoy» con la fecha local de México, no UTC (después de las 18:00 marcaba el día siguiente)", () => {
+            const noche = new Date(2026, 11, 14, 23, 59), madrugada = new Date(2026, 11, 14, 0, 1);
+            const src = Array.from(document.scripts).map((x) => x.textContent || "").join("\n");
+            return raHoyLocal(noche) === "2026-12-14" && raHoyLocal(madrugada) === "2026-12-14" && /^\d{4}-\d{2}-\d{2}$/.test(raHoyLocal()) &&
+              !/new Date\(\)\.toISOString\(\)\.slice\(0, ?10\)/.test(src);
           }]
       ];
         return tests;

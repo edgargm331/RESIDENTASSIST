@@ -1402,7 +1402,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.23 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.24 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1622,7 +1622,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.23</span></h1>
+          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.24</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2442,7 +2442,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.23 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.24 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2536,7 +2536,7 @@
       <div class="modal-section">
         <h4>4. Suite de 79 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 79 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 80 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -2698,9 +2698,14 @@
       LS.setRaw("ra_v1_proxy_token", br.token || "");
       LS.setRaw("ra_v1_conn_mode", "proxy");
     }
+    // v1.24: «hoy» con la fecha local (México), no UTC: después de las 18:00 el rol marcaba el día siguiente.
+    function raHoyLocal(d) {
+      const x = d instanceof Date ? d : new Date();
+      return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+    }
     // Puras: rol compartido (Psiq usa pattern/anchor; las demás apps, cada/inicio).
     function raRolPsiq(r) {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = raHoyLocal();
       if (!RAC) return { pattern: 3, anchor: today, turno: "G" };
       r = r && typeof r === "object" ? r : {};
       const c = RAC.rol.read(r, { order: "psiq", def: 3, today });
@@ -5375,7 +5380,7 @@
     function renderRolCalendar() {
       const cfg = raRolPsiq(LS.get(STORAGE_KEYS.rol, null));
       $("rol-pattern").value = String(cfg.pattern || 3);
-      $("rol-anchor").value = cfg.anchor || new Date().toISOString().slice(0, 10);
+      $("rol-anchor").value = cfg.anchor || raHoyLocal();
       $("rol-turno").value = cfg.turno || "G";
 
       const y = state.rolYear;
@@ -5385,7 +5390,7 @@
 
       const anchorMs = Date.parse(cfg.anchor + "T00:00:00Z");
       const pattern = Math.max(2, Number(cfg.pattern) || 3);
-      const todayYmd = new Date().toISOString().slice(0, 10);
+      const todayYmd = raHoyLocal();
 
       const firstDay = new Date(Date.UTC(y, m, 1)).getUTCDay();
       const offset = (firstDay + 6) % 7; // Lunes = 0
@@ -5633,7 +5638,7 @@
         const a = document.createElement("a");
         const url = URL.createObjectURL(blob);
         a.href = url;
-        a.download = "psiq-assist-respaldo-" + new Date().toISOString().slice(0, 10) + ".enc.json";
+        a.download = "psiq-assist-respaldo-" + raHoyLocal() + ".enc.json";
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         st.className = "alert ok";
@@ -5737,6 +5742,7 @@
           get "raRecetarioEnabled"() { return raRecetarioEnabled; },
           get "raRolMergePsiq"() { return raRolMergePsiq; },
           get "raRolPsiq"() { return raRolPsiq; },
+          get "raHoyLocal"() { return raHoyLocal; },
           get "raScribeAddPend"() { return raScribeAddPend; },
           get "raScribeCtrl"() { return raScribeCtrl; },
           get "raScribePurge"() { return raScribePurge; },
@@ -6270,7 +6276,7 @@
         if (!RAC) { showToast(RA_CORE_MSG); return; }
         LS.set(STORAGE_KEYS.rol, raRolMergePsiq(LS.get(STORAGE_KEYS.rol, null), {
           pattern: Number($("rol-pattern").value) || 3,
-          anchor: $("rol-anchor").value || new Date().toISOString().slice(0, 10),
+          anchor: $("rol-anchor").value || raHoyLocal(),
           turno: $("rol-turno").value.trim() || "G"
         }));
         renderRolCalendar();

@@ -1696,7 +1696,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.22 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.23 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2833,7 +2833,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.22</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.23</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2925,7 +2925,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.22</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.23</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -3006,7 +3006,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (86 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (87 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -5616,9 +5616,15 @@
     });
   }
 
+  /* v1.23: «hoy» con la fecha local (México), no UTC: después de las 18:00 la insignia HOY GUARDIA cambiaba de día. */
+  function raHoyLocal(d) {
+    var x = d instanceof Date ? d : new Date();
+    return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2);
+  }
+
   /* Rol de Guardias (ra_v1_rol, compartido con las demás apps) */
   function loadRol() {
-    var todayStr = new Date().toISOString().slice(0, 10);
+    var todayStr = raHoyLocal();
     var r = raRolUrg(lsGet(KEYS.rol, null), todayStr);
     $("rol-pattern").value = String(r.pattern || 4);
     $("rol-anchor").value = r.anchor || todayStr;
@@ -5642,9 +5648,9 @@
     var y = state.rolYear;
     var m = state.rolMonth;
     $("rol-month-title").textContent = months[m] + " " + y;
-    var anchor = $("rol-anchor").value || new Date().toISOString().slice(0, 10);
+    var anchor = $("rol-anchor").value || raHoyLocal();
     var pattern = parseInt($("rol-pattern").value || "4", 10);
-    var todayIso = new Date().toISOString().slice(0, 10);
+    var todayIso = raHoyLocal();
     var todayKind = isGuardDayPure(todayIso, anchor, pattern);
     var tBadge = $("rol-today-badge");
     tBadge.className = "badge " + (todayKind === "guard" ? "danger" : (todayKind === "post" ? "ok" : "warn"));
@@ -5777,6 +5783,7 @@
           get "raRecetarioEnabled"() { return raRecetarioEnabled; },
           get "raRolMergeUrg"() { return raRolMergeUrg; },
           get "raRolUrg"() { return raRolUrg; },
+          get "raHoyLocal"() { return raHoyLocal; },
           get "raScribeAddPend"() { return raScribeAddPend; },
           get "raScribeCtrl"() { return raScribeCtrl; },
           get "raScribePurge"() { return raScribePurge; },
@@ -6672,7 +6679,7 @@
         var a = document.createElement("a");
         var url = URL.createObjectURL(blob);
         a.href = url;
-        a.download = "UrgAssist-respaldo-" + new Date().toISOString().slice(0, 10) + ".json";
+        a.download = "UrgAssist-respaldo-" + raHoyLocal() + ".json";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);

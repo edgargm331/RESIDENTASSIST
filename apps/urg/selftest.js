@@ -744,6 +744,13 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
       return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribeCtrl.refreshMic === "function";
     })(), "");
 
+    check("87. v1.23 Rol de guardias: «hoy» con la fecha local de México, no UTC (la insignia HOY GUARDIA cambiaba de día a las 18:00)", (function () {
+      var noche = new Date(2026, 11, 14, 23, 59), madrugada = new Date(2026, 11, 14, 0, 1);
+      var src = Array.prototype.map.call(document.scripts, function (x) { return x.textContent || ""; }).join("\n");
+      return raHoyLocal(noche) === "2026-12-14" && raHoyLocal(madrugada) === "2026-12-14" && /^\d{4}-\d{2}-\d{2}$/.test(raHoyLocal()) &&
+        !/new Date\(\)\.toISOString\(\)\.slice\(0, ?10\)/.test(src);
+    })(), "");
+
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");

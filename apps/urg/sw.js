@@ -1,8 +1,8 @@
-/* Urg Assist v1.22 — Service Worker 100% Offline (residentassist.app/apps/urg/)
+/* Urg Assist v1.23 — Service Worker 100% Offline (residentassist.app/apps/urg/)
  * Candado LFPDPPP: solo cachea archivos estáticos GET del mismo origen; CERO caché de API o POST.
  * Valida Content-Type HTML en navegaciones para evitar sobrescribir la app por errores del servidor.
  */
-const CACHE_NAME = "urg-assist-v1.22";
+const CACHE_NAME = "urg-assist-v1.23";
 const CACHE_PREFIX = "urg-assist-";
 const CORE_ASSETS = ["./", "./index.html", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.2.js", "../../core/ra-scribe-1.2.css", "../../core/ra-study-link-1.0.js", "../../core/ra-study-link-1.0.css", "../../core/ra-hc-1.0.js", "../../core/ra-hc-ui-1.0.js", "../../core/ra-hc-ui-1.0.css"];
 const OPTIONAL_ASSETS = ["./selftest.js", "./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-sheet-1.0.js", "../../core/ra-ritmo-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
