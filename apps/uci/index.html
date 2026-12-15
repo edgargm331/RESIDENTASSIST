@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       UCI Assist v1.18 · Tema "Base44" (Núcleo Resident Assist)
+       UCI Assist v1.19 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -647,7 +647,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · UCI</span>
-        <h1>UCI Assist <span class="spec-pill">UCI · v1.18</span></h1>
+        <h1>UCI Assist <span class="spec-pill">UCI · v1.19</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1200,7 +1200,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>UCI Assist v1.18</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>UCI Assist v1.19</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1268,7 +1268,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.18</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.19</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1308,8 +1308,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (104 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (104)</button>
+        <h4>Autodiagnóstico determinístico (105 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (105)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1403,6 +1403,7 @@
   <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
+  <script src="../../core/ra-hc-envio-1.0.js"></script>
   <script>
     (function () {
       "use strict";
@@ -1410,7 +1411,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → UCI ASSIST)
       ======================================================= */
-      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.18", prefix: "ra_v1_" };
+      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.19", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2584,21 +2585,29 @@
         if (f && f.rxPacienteId) nb.paciente.pacienteId = String(f.rxPacienteId); /* v1.17: el mismo paciente del Expediente */
         return nb;
       }
+      /* v1.19 · Fase D del viaje redondo (docs/PLAN-VIAJE-REDONDO.md §6): la Historia clínica NOM-004 del paciente activo viaja al
+         Expediente con la nota (RAHCEnvio 1.0, «ra-hc-borrador», sessionStorage, 10 min). El Recetario pregunta qué hacer. */
+      function raHcBorrador(nota, ficha) {
+        const f = ficha || getActiveFicha();
+        return window.RAHCEnvio && nota && f && f.id ? window.RAHCEnvio.borrador(nota, { hcKey: KA("hc"), fichaId: f.id }) : null;
+      }
       function raSendNotaToExpediente() {
         const b = raBuildNotaInboxPayload();
         if (!b) { showToast("Escribe al menos la evolución o diagnóstico antes de enviar."); return; }
         const P = b.paciente, N = b.nota, li = (k, w) => "<li><strong>" + escapeHtml(k) + ":</strong> " + escapeHtml(w) + "</li>";
+        const hcb = raHcBorrador(b); /* v1.19 · fase D */
         let html = '<p class="cfg-help">Se envía solo al Expediente de tu Recetario en este dispositivo y caduca en 10 minutos. Sin IA.</p>';
         html += '<div class="mini-label">Paciente</div><ul class="ai-prev-list">' +
           li("Nombre", P.nombre || "(lo eliges en el Recetario)") +
           li("Tipo de nota", N.tipo) +
           li("Diagnóstico", (N.diagnostico || "--") + (N.cie10 ? " (" + N.cie10 + ")" : "")) + "</ul>";
         if (N.subjetivo) html += '<div class="mini-label">Resumen</div><p class="cfg-help">' + escapeHtml(N.subjetivo.slice(0, 260)) + (N.subjetivo.length > 260 ? "…" : "") + "</p>";
+        if (hcb) html += window.RAHCEnvio.casilla(hcb); /* v1.19 · fase D */
         $("nota-envio-body").innerHTML = html;
         const m = $("modal-nota-envio"), send = $("btn-nota-envio-send"), cancel = $("btn-nota-envio-cancel"), x = $("btn-close-nota-envio");
         const done = () => { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; };
         send.onclick = () => {
-          try { sessionStorage.setItem(RA_NOTA_INBOX_KEY, JSON.stringify(b)); }
+          try { sessionStorage.setItem(RA_NOTA_INBOX_KEY, JSON.stringify(b)); if (window.RAHCEnvio) window.RAHCEnvio.guardar(hcb, !!(hcb && $("cc-incluir-hc") && $("cc-incluir-hc").checked)); } /* v1.19 · fase D */
           catch (_) { done(); showToast("Este navegador no permite preparar el envío al Recetario."); return; }
           done();
           location.href = "../receta/#importar-nota";
@@ -3484,6 +3493,7 @@
           get "raLeerAtender"() { return raLeerAtender; },
           get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
           get "raPasos"() { return raPasos; },
+          get "raHcBorrador"() { return raHcBorrador; },
           get "switchTab"() { return switchTab; },
           get "raHc"() { return raHc; },
           get "raIsOwn"() { return raIsOwn; },

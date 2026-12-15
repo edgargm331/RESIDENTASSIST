@@ -665,6 +665,23 @@ window.RA_SELFTEST["orl"] = function (__raAmbito) {
               fin = /Receta y cierre/.test(on()) && /Guardar consulta en Expediente/.test((raPasos.el.querySelector(".rap-cierre") || {}).textContent || "");
             } finally { raHc.open = svOpen; fichas = svF; activeFichaId = svA; switchTab(idActivo); }
             return sinPx && inicio && medio && fin && abrioHc === 2;
+          }],
+          ["v1.26 Fase D: la Historia clínica NOM-004 del paciente viaja al Expediente con la consulta completa (RAHCEnvio 1.0, «ra-hc-borrador» con su pacienteId)", () => {
+            if (!window.RAHCEnvio || RAHCEnvio.version !== "1.0.0" || !RAHCEnvio.selfTest().every((x) => x.ok) || !window.RAHC) return false;
+            const key = KA("hc"), prev = localStorage.getItem(key), src = String(raGuardarConsultaCompleta);
+            const nota = { formato: "ra-nota-borrador", origen: { app: "orl", nombre: "ORL Assist", version: APP_META.version }, paciente: { nombre: "Ana Ruiz Prueba", edad: 40, sexo: "F", pacienteId: "px_vrfd" } };
+            let sin = "x", b = null;
+            try {
+              const m0 = JSON.parse(prev || "{}"); delete m0.px_hcfd; localStorage.setItem(key, JSON.stringify(m0));
+              sin = raHcBorrador(nota, { id: "px_hcfd" });
+              const doc = RAHC.nuevo({ app: "orl", fichaId: "px_hcfd", nombre: "Ana Ruiz Prueba", sexo: "F", edad: 40, caducaMs: Date.now() + 36e5 });
+              doc.ahf.estado = "positivo"; doc.ahf.texto = "Madre con DM2";
+              const m1 = JSON.parse(localStorage.getItem(key) || "{}"); m1.px_hcfd = doc; localStorage.setItem(key, JSON.stringify(m1));
+              b = raHcBorrador(nota, { id: "px_hcfd" });
+            } finally { if (prev === null) localStorage.removeItem(key); else localStorage.setItem(key, prev); }
+            return sin === null && !!b && b.formato === "ra-hc-borrador" && b.origen.app === "orl" && b.paciente.pacienteId === "px_vrfd" && b.paciente.nombre === "Ana Ruiz Prueba" &&
+              b.hc.ahf.texto === "Madre con DM2" && b.hc.identificacion.extendida === null && b.hc.caduca === null && RAHCEnvio.apartados(b.hc) === 1 &&
+              src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
           }]
         ];
         return tests;
