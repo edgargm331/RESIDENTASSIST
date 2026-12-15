@@ -275,6 +275,7 @@ body:has(.bottom-nav) .bottom-nav .nav-btn.active .ico { background:transparent;
   body .app-header-in { gap:6px; }
 }
 @media(min-width:900px) {
+  #tab-temario:has(#indice-biblioteca:not([hidden])) .library-chips { display:none; }
   .library-shelf:has(#indice-biblioteca:not([hidden])) { display:grid; grid-template-columns:minmax(204px,24%) minmax(0,1fr); gap:clamp(32px,5vw,72px); }
   #indice-biblioteca { display:flex; flex-direction:column; gap:3px; position:sticky; top:calc(var(--bajo-cabecera) + 80px); padding:8px 0; align-self:start; max-height:calc(100dvh - 250px); overflow:auto; }
   #indice-biblioteca h3 { color:var(--text-2); font-size:.97rem; margin:0 0 10px 12px; }
@@ -358,4 +359,30 @@ body:has(#tab-tema.active) main { padding-bottom:env(safe-area-inset-bottom); }
 @media(min-width:1080px) {
   body:has(#tab-tema.active):not(.ra-foco) { padding-left:0!important; }
   body:has(#tab-tema.active):not(.ra-foco) main { margin-inline:auto!important; padding-left:0!important; }
+}
+
+/* v1.20: chips rápidos de Biblioteca, controles didácticos de videoclase y jerarquía editorial */
+.library-chips { display:flex; align-items:center; gap:8px; overflow-x:auto; padding:4px 0 10px; scrollbar-width:none; -webkit-overflow-scrolling:touch; max-width:100%; }
+.library-chips::-webkit-scrollbar { display:none; }
+.chip-rapida { flex:none; min-height:44px; padding:0 14px; border-radius:999px; border:1px solid var(--line-2); background:var(--card); color:var(--text-2); font:inherit; font-size:.92rem; font-weight:620; white-space:nowrap; transition:background .15s,border-color .15s,color .15s; }
+.chip-rapida:hover { border-color:var(--borde-lectura); color:var(--text); }
+.chip-rapida.on { background:var(--papel-lectura); border-color:var(--borde-lectura); color:var(--tinta-lectura); font-weight:720; }
+.video-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
+.video-controls .reader-select { margin-top:0; flex:1 1 180px; }
+.video-controls .study-audio-rate { min-height:48px; }
+.video-chapters { display:flex; gap:7px; overflow-x:auto; padding:9px 0 3px; scrollbar-width:none; -webkit-overflow-scrolling:touch; max-width:100%; }
+.video-chapters::-webkit-scrollbar { display:none; }
+.video-cap-chip { flex:none; min-height:44px; padding:6px 12px; border-radius:12px; border:1px solid var(--line-2); background:var(--card); color:var(--text); font:inherit; font-size:.88rem; font-weight:600; white-space:nowrap; }
+.video-cap-chip span { color:var(--tinta-lectura); font-weight:750; font-variant-numeric:tabular-nums; margin-right:4px; }
+.video-cap-chip:hover { background:var(--papel-lectura); border-color:var(--borde-lectura); }
+#tema-body .tabla-wrap { border:1px solid var(--line-2); border-radius:14px; background:var(--card); padding:2px 0; }
+#tema-body .tabla-rapida th { background:var(--papel-lectura); color:var(--tinta-lectura); padding:10px 12px; font-size:.82rem; }
+#tema-body .tabla-rapida td { padding:10px 12px; }
+#tema-body .tabla-rapida tbody tr:nth-child(even) { background:var(--tint-1); }
+#tema-body .alert.danger, #tema-body .alert.info { border-width:1px 1px 1px 4px; border-radius:14px; padding:14px 16px; margin-top:18px; }
+#tema-body .alert.danger ul, #tema-body .alert.info ul { margin:6px 0 0; padding-left:1.25em; }
+@media(max-width:430px) {
+  #tab-tema #tema-title { font-size:clamp(1.55rem,6.4vw,2.1rem); margin:4px 0 10px; }
+  #tab-tema .atlas-lesson .lead-question { font-size:1.14em; margin:12px 0 6px; }
+  #tema-body .sum-sec h4 { font-size:1.3em; }
 }

@@ -287,6 +287,14 @@ window.RA_SELFTEST["study"] = function (__raAmbito) {
         await t("65. v1.8 Autodiagnóstico en archivo aparte: selftest.js se carga solo al pulsar «Ejecutar pruebas» y las pruebas ya no viven en index.html", () =>
           !!window.RA_SELFTEST && typeof window.RA_SELFTEST["study"] === "function" &&
           !Array.from(document.scripts).some((s) => !s.src && s.textContent.indexOf('await t("01. Configuración: prefijo ra_v1_study_') >= 0));
+        await t("66. v1.20 Chips rápidos en Biblioteca y persistencia de velocidad ra_v1_study_video_rate", () => {
+          const prev = leerVideoRate();
+          try {
+            setVideoRate(1.5);
+            const bar = $("chips-rapidos");
+            return !!bar && bar.querySelectorAll("[data-chip-filtro]").length >= 4 && leerVideoRate() === 1.5 && Number(lsGet(KS("video_rate"), 0)) === 1.5;
+          } finally { setVideoRate(prev); }
+        });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {
         detenerAudio();

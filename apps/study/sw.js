@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.19";
+const CACHE_NAME = "study-v1.20";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -366,7 +366,7 @@ const HUELLAS_MULTIMEDIA = {
   "./galeria/ao-principios.mp4": "16da8c3bce715d2c64bf513622a0571f1e901a465ac935ca7da6c70d8b49d552",
   "./galeria/ao-traccion.mp4": "7291697b006959bb5160d15ecfb416484507b9fc2fe2298b26cc9a7a6baae692",
   "./galeria/ao-yesos-ferulas.mp4": "909ca90d6186f953adca110775e34305cc309805c7ff722101d1e9f26059bc8d",
-  "./galeria/ao-yesos-material.png": "eee7ca3d662019b04b5527b393ad504afedc7fb0fe960eaf2b60714c98d40662",
+  "./galeria/ao-yesos-material.png": "fb45f4a5cbbad6448ed8e597323dcd61f25e08e9328234c13d3eb62f7f68beba",
   "./galeria/bases-biomecanica.mp4": "3a54fc1df7127fcdea9e35105166430bc91329128c9be6c3c0bbc71f73312f27",
   "./galeria/bases-consolidacion.mp4": "d4c6d191e670fe49036096e0f4ddb91bfc9ec42a7b701068c60dcd06971b420a",
   "./galeria/bases-miembro-inferior.mp4": "4c9b3226bbe4e6f689f0719d346a9a5b6faed208e0c481286da4c9be0e03f53d",
