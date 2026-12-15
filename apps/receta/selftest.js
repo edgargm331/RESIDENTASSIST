@@ -1868,8 +1868,24 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             localStorage.setItem(k, "derma"); pref = atenderAppPreferida();
             localStorage.setItem(k, "psiq"); prefNo = atenderAppPreferida();
           } finally { if (prev === null) localStorage.removeItem(k); else localStorage.setItem(k, prev); }
-          return Object.keys(ATENDER_APPS).join(",") === "mg,orl,derma,oftalmo" && destinos === "mg,orl,derma,oftalmo" && buildAtenderPayload(px, "psiq") === null &&
+          return ["mg", "orl", "derma", "oftalmo"].every((x) => Object.prototype.hasOwnProperty.call(ATENDER_APPS, x)) && destinos === "mg,orl,derma,oftalmo" && buildAtenderPayload(px, "psiq") === null &&
             pref === "derma" && Object.prototype.hasOwnProperty.call(ATENDER_APPS, prefNo) && !!document.getElementById("exp-atender-app");
+        });
+
+        t("158. v1.50 «Atender en …» también GyO, MI, Pedi y Cx; la preferida reconoce su especialidad en el Perfil", () => {
+          const px = normalizePaciente({ id: "px_vr3", nombres: "Rosa", apellidos: "Prueba", edad: 30, sexo: "F" });
+          const ocho = ["mg", "gyo", "mi", "pedi", "cx", "orl", "derma", "oftalmo"];
+          const ok = ocho.every((k) => { const b = buildAtenderPayload(px, k); return !!b && b.destino === k; });
+          const kH = "ra_v1_hub_escriba_app", kE = "ra_v1_med_especialidad", pH = localStorage.getItem(kH), pE = localStorage.getItem(kE);
+          const prefs = [];
+          try {
+            localStorage.removeItem(kH);
+            ["Ginecología y Obstetricia", "Pediatría", "Medicina Interna", "Cirugía General", "Medicina Familiar"].forEach((e) => { localStorage.setItem(kE, e); prefs.push(atenderAppPreferida()); });
+          } finally {
+            if (pH === null) localStorage.removeItem(kH); else localStorage.setItem(kH, pH);
+            if (pE === null) localStorage.removeItem(kE); else localStorage.setItem(kE, pE);
+          }
+          return ok && Object.keys(ATENDER_APPS).length === 8 && prefs.join(",") === "gyo,pedi,mi,cx,mg";
         });
 
         const passCount = res.filter((x) => x.pass).length;
