@@ -1,7 +1,7 @@
 /* ENARM Assist · Service Worker
    Precaché atómico del motor y de todos los bancos JSON (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("enarm-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "enarm-v1.18";
+const CACHE_NAME = "enarm-v1.19";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,7 @@ const CORE_ASSETS = [
   "../../core/ra-core-1.1.js",
   "../../core/ra-ritmo-1.0.js",
   "../../core/ra-ds-1.0.css",
+  "../../core/ra-sheet-1.0.js",
   "../../fonts/crimson-pro.woff2",
   "../../fonts/commissioner.woff2",
   "./data/manifest-index.json",

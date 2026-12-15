@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.6</span></h1>
+        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.7</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para tu examen">—</button>
@@ -504,9 +504,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (74 pruebas)</h4>
+              <h4>Autodiagnóstico (75 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, los bloques con candado, la bolsa de descanso, la calificación, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (74)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (75)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -514,7 +514,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.6</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.7</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original basado en guías vigentes de EE. UU. (ACC/AHA, ADA, USPSTF, CDC/ACIP, ACOG, AAP, IDSA y otras), citadas en cada pregunta, con nombres de medicamentos USAN. No sustituye el juicio clínico. No está afiliado ni avalado por la FSMB ni el NBME (USMLE® es marca registrada de ambos). Las preguntas son originales: no provienen del examen real ni de bancos comerciales. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -528,7 +528,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">USMLE Assist v1.6 · Offline · Contenido aprobado</div>
+    <div class="app-foot">USMLE Assist v1.7 · Offline · Contenido aprobado</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -551,6 +551,7 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="../../core/ra-sheet-1.0.js"></script>
   <script src="../../core/ra-core-1.1.js"></script>
   <script src="../../core/ra-ritmo-1.0.js"></script>
   <script src="./usmle-schema-1.0.js"></script>
@@ -660,7 +661,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const USMLE_CFG = { id: "usmle", version: "1.6", cacheName: "usmle-v1.6", prefix: "ra_v1_usmle_", tests: 74, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
+    const USMLE_CFG = { id: "usmle", version: "1.7", cacheName: "usmle-v1.7", prefix: "ra_v1_usmle_", tests: 75, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
     window.USMLE_CFG = USMLE_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.USMLESchema || null;

@@ -202,7 +202,13 @@ window.RA_SELFTEST["usmle"] = function (__raAmbito) {
         await t("73. v1.6 Autodiagnóstico en archivo aparte: selftest.js se carga solo al pulsar «Ejecutar pruebas» y las pruebas ya no viven en index.html", () =>
           !!window.RA_SELFTEST && typeof window.RA_SELFTEST["usmle"] === "function" &&
           !Array.from(document.scripts).some((s) => !s.src && s.textContent.indexOf('await t("01. Configuración: prefijo ra_v1_usmle_') >= 0));
-        await t("74. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("74. v1.7 Hojas modales en iPhone: RASheet 1.0 sigue al teclado (--ra-vvh, --ra-kb-inset) y cierra al deslizar, sin tocar localStorage", () => {
+          const R = window.RASheet;
+          if (!R || R.version !== "1.0.0") return false;
+          const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
+          return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
+        });
+        await t("75. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === USMLE_CFG.tests && Number(h) === USMLE_CFG.tests && out.length + 1 === USMLE_CFG.tests;

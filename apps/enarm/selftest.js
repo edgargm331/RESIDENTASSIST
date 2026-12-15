@@ -269,14 +269,20 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           !Array.from(document.scripts).some((s) => !s.src && s.textContent.indexOf('await t("01. Configuración: prefijo ra_v1_enarm_') >= 0));
         await t("76. v1.18 Pie de página alineado con fila 124: muestra 547 casos, 1,708 reactivos y 1,146 perlas aprobadas", () => {
           const pie = (document.querySelector(".app-foot") || {}).textContent || "";
-          return /v1\.18/.test(pie) && /547 casos/.test(pie) && /1,708 reactivos/.test(pie) && /1,146 perlas aprobadas/.test(pie);
+          return /v1\.19/.test(pie) && /547 casos/.test(pie) && /1,708 reactivos/.test(pie) && /1,146 perlas aprobadas/.test(pie);
         });
         await t("77. v1.18 Hoy muestra el banco completo aprobado (547 casos / 1,708 reactivos / 1,146 perlas) sin interruptor de borrador beta", () => {
           renderHoy();
           const txt = (document.getElementById("hoy-body") || {}).textContent || "";
           return !document.getElementById("en-beta-toggle") && /Banco ENARM completo aprobado clínicamente:.*547 casos, 1708 reactivos y 1146 perlas/.test(txt);
         });
-        await t("78. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("78. v1.19 Hojas modales en iPhone: RASheet 1.0 sigue al teclado (--ra-vvh, --ra-kb-inset) y cierra al deslizar, sin tocar localStorage", () => {
+          const R = window.RASheet;
+          if (!R || R.version !== "1.0.0") return false;
+          const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
+          return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
+        });
+        await t("79. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;
