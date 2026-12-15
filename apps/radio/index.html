@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Radio Assist v1.18 · Tema "Base44" (Núcleo Resident Assist)
+       Radio Assist v1.19 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -612,7 +612,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Radiología e Imagen</span>
-        <h1>Radio Assist <span class="spec-pill"><span class="pill-pre">RAD · </span>v1.18</span></h1>
+        <h1>Radio Assist <span class="spec-pill"><span class="pill-pre">RAD · </span>v1.19</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1064,7 +1064,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Radio Assist v1.18</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Radio Assist v1.19</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico ni la interpretación del radiólogo.
       </div>
     </footer>
@@ -1134,7 +1134,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.18</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.19</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1174,8 +1174,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (79 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (79)</button>
+        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (80 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (80)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1239,7 +1239,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → RADIO ASSIST)
       ======================================================= */
-      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.18", prefix: "ra_v1_" };
+      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.19", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2371,6 +2371,7 @@
         };
         const idx = fichas.findIndex((x) => x.id === obj.id);
         if (idx >= 0 && Array.isArray(fichas[idx].pendientes)) obj.pendientes = fichas[idx].pendientes; /* v1.8 */
+        if (idx >= 0 && fichas[idx].rxPacienteId) obj.rxPacienteId = fichas[idx].rxPacienteId; /* v1.19: viaje redondo con el Expediente */
         if (idx >= 0) fichas[idx] = obj; else fichas.unshift(obj);
         if (activeFichaId !== obj.id) raScribePurge();
         activeFichaId = obj.id;
@@ -2504,7 +2505,7 @@
         if (!txt && !diagnostico) return null;
         const now = Date.now(), rb = new Uint8Array(6);
         try { crypto.getRandomValues(rb); } catch (_) { rb.forEach((_, i) => { rb[i] = Math.floor(Math.random() * 256); }); }
-        return {
+        const nb = {
           formato: "ra-nota-borrador",
           version: "1.0.0",
           id: "nb_" + Array.from(rb, (b) => b.toString(36).padStart(2, "0")).join("").slice(0, 10),
@@ -2533,6 +2534,8 @@
             }
           }
         };
+        if (f && f.rxPacienteId) nb.paciente.pacienteId = String(f.rxPacienteId); /* v1.19: el mismo paciente del Expediente */
+        return nb;
       }
       function raSendNotaToExpediente() {
         const b = raBuildNotaInboxPayload();
@@ -2557,6 +2560,83 @@
         m.classList.add("open");
       }
       if ($("btn-nota-expediente")) $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+
+      /* v1.19 · Bloque 5: viaje redondo con el Expediente del Recetario (docs/PLAN-VIAJE-REDONDO.md). «Atender en Radio» deja
+         los datos mínimos del paciente en sessionStorage (ra-atender 1.0.0, 10 min) y abre #atender: aquí se leen una sola vez,
+         se borran y se crea o elige su ficha. La nota y la receta regresan con el mismo pacienteId. */
+      const RA_ATENDER_KEY = "ra_v1_receta_atender";
+      const RA_ALERGIA_TXT = { betalactamico_penicilina: "Penicilinas", betalactamico_cefalosporina: "Cefalosporinas", sulfonamida: "Sulfonamidas", aine: "AINE",
+        salicilato: "Salicilatos", pirazolona: "Metamizol (pirazolonas)", opioide: "Opioides", macrolido: "Macrólidos", fluoroquinolona: "Fluoroquinolonas", tetraciclina: "Tetraciclinas" };
+      function raLeerAtender(raw, nowMs) {
+        const now = Number.isFinite(nowMs) ? nowMs : Date.now();
+        const fail = (motivo) => ({ ok: false, motivo });
+        let o = null;
+        try { o = typeof raw === "string" ? (raw.length > 8192 ? null : JSON.parse(raw)) : raw; } catch (_) { o = null; }
+        if (!o || typeof o !== "object" || Array.isArray(o) || o.formato !== "ra-atender") return fail("Los datos del Expediente no se reconocen.");
+        if (typeof o.version !== "string" || !/^1\.\d{1,3}\.\d{1,3}$/.test(o.version)) return fail("Versión de datos del Expediente no compatible.");
+        if (o.destino !== "radio") return fail("Estos datos eran para otra especialidad.");
+        const creado = Date.parse(o.creado), expira = Date.parse(o.expira);
+        if (!Number.isFinite(creado) || !Number.isFinite(expira) || expira <= now || expira - now > RA_NOTA_INBOX_TTL + 60000) return fail("Los datos del Expediente caducaron (duran 10 minutos). Vuelve a tocar «Atender en Radio».");
+        const P = o.paciente && typeof o.paciente === "object" ? o.paciente : {};
+        const txt = (s, max) => (typeof s === "string" ? s.replace(/[\u0000-\u001F\u007F-\u009F]/g, " ").trim().slice(0, max) : "");
+        const pos = (v, max) => (typeof v === "number" && Number.isFinite(v) && v > 0 && v <= max ? v : null);
+        const pid = typeof P.pacienteId === "string" && /^[A-Za-z0-9_-]{2,64}$/.test(P.pacienteId) ? P.pacienteId : "";
+        const nombre = txt(P.nombre, 120);
+        if (!pid || !nombre) return fail("Faltan datos del paciente.");
+        const A = P.alergias && typeof P.alergias === "object" ? P.alergias : {};
+        const clases = Array.isArray(A.clases) ? A.clases.filter((c) => typeof c === "string" && /^[a-z_]{2,40}$/.test(c)).slice(0, 12) : [];
+        const C = o.contexto && typeof o.contexto === "object" ? o.contexto : {};
+        const dx = Array.isArray(C.diagnosticos) ? C.diagnosticos.map((x) => txt(x, 120)).filter(Boolean) : [];
+        return { ok: true, p: {
+          pacienteId: pid, nombre, edad: pos(P.edad, 120), sexo: P.sexo === "F" || P.sexo === "M" ? P.sexo : "", pesoKg: pos(P.pesoKg, 500), tallaCm: pos(P.tallaCm, 300),
+          alergiasTexto: txt(A.texto, 300), clases, alergiaBL: clases.some((c) => /^betalactamico/.test(c)),
+          embarazo: P.embarazo === true, lactancia: P.lactancia === true, hepatopatia: P.hepatopatia === true, dx: dx[0] || ""
+        } };
+      }
+      /* Pura: la ficha que se usará (la misma persona por pacienteId o nombre; si no, una nueva). Lo del Expediente completa lo
+         que falte y no borra lo que la ficha ya tenía. */
+      function raFichaDesdeAtender(p, lista, ahoraMs) {
+        const now = Number.isFinite(ahoraMs) ? ahoraMs : Date.now();
+        const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+        const L = Array.isArray(lista) ? lista : [];
+        const prev = L.find((f) => f && f.rxPacienteId === p.pacienteId) || L.find((f) => f && norm(f.nombre) === norm(p.nombre)) || null;
+        const f = prev ? Object.assign({}, prev) : { id: "px_" + now, nombre: p.nombre, fnac: "", edad: "", sexo: "", folio: "", peso: "", dx: "", cr: "", embarazo: "no", alergias: "", reaccion: false, metformina: false };
+        const alergias = p.alergiasTexto || p.clases.map((c) => RA_ALERGIA_TXT[c] || c).join(", ");
+        const tiene = (k) => Object.prototype.hasOwnProperty.call(f, k);
+        if (tiene("edad") && (f.edad === "" || f.edad == null) && p.edad) { f.edad = p.edad; if (tiene("euni")) f.euni = "a"; }
+        if (tiene("sexo") && !f.sexo && p.sexo) f.sexo = p.sexo;
+        if (tiene("peso") && !f.peso && p.pesoKg) f.peso = p.pesoKg;
+        if (tiene("talla") && !f.talla && p.tallaCm) f.talla = p.tallaCm;
+        if (tiene("dx") && !f.dx && p.dx) f.dx = p.dx;
+        if (tiene("alergias") && !f.alergias && alergias) f.alergias = alergias;
+        if (tiene("alergiaBL") && p.alergiaBL) f.alergiaBL = true;
+        if (tiene("hepato") && p.hepatopatia) f.hepato = true;
+        if (tiene("embarazo") && (!f.embarazo || f.embarazo === "no") && (p.embarazo || p.lactancia)) f.embarazo = p.embarazo ? "embarazo" : "lactancia";
+        if (tiene("estado") && (!f.estado || f.estado === "no") && (p.embarazo || p.lactancia)) f.estado = p.embarazo ? "emb" : "lact";
+        f.rxPacienteId = p.pacienteId;
+        f.expiresAt = now + 24 * 3600000;
+        return { ficha: f, nueva: !prev };
+      }
+      function raAtenderDesdeExpediente() {
+        let raw = null;
+        try { raw = sessionStorage.getItem(RA_ATENDER_KEY); sessionStorage.removeItem(RA_ATENDER_KEY); } catch (_) {}
+        if (!raw) { showToast("No llegaron datos del Expediente (duran 10 minutos). Vuelve a tocar «Atender en Radio»."); return false; }
+        const v = raLeerAtender(raw, Date.now());
+        if (!v.ok) { showToast(v.motivo); return false; }
+        const r = raFichaDesdeAtender(v.p, fichas, Date.now());
+        if (activeFichaId && activeFichaId !== r.ficha.id) { raScribePurge(); raNotaReset(); }
+        const idx = fichas.findIndex((x) => x.id === r.ficha.id);
+        if (idx >= 0) fichas[idx] = r.ficha; else fichas.unshift(r.ficha);
+        activeFichaId = r.ficha.id;
+        saveFichas(); syncFichaToApp(r.ficha);
+        showToast((r.nueva ? "Ficha creada desde tu Expediente: " : "Atendiendo desde tu Expediente: ") + r.ficha.nombre + ".");
+        return true;
+      }
+      function raAtenderHash() {
+        if (location.hash !== "#atender") return;
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+        raAtenderDesdeExpediente();
+      }
 
       let raStudyLink = null;
       if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
@@ -2951,6 +3031,8 @@
           get "raBackupTarget"() { return raBackupTarget; },
           get "raBridgeText"() { return raBridgeText; },
           get "raBuildNotaInboxPayload"() { return raBuildNotaInboxPayload; },
+          get "raLeerAtender"() { return raLeerAtender; },
+          get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
           get "raHc"() { return raHc; },
           get "raHcReadMedico"() { return raHcReadMedico; },
           get "raIsOwn"() { return raIsOwn; },
@@ -3026,6 +3108,8 @@
       loadRol();
       const fInit = getActiveFicha();
       if (fInit) syncFichaToApp(fInit);
+      raAtenderHash(); /* v1.19 · «Atender en Radio» desde el Expediente del Recetario */
+      window.addEventListener("hashchange", raAtenderHash);
     })();
   </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="radio" data-ra-label="Radio Assist" data-ra-href="../radio/"></script>

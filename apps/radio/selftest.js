@@ -411,6 +411,26 @@ window.RA_SELFTEST["radio"] = function (__raAmbito) {
             const noRec = !bs.some((x) => /Detener y (transcribir|redactar)/.test(x.textContent || ""));
             raScribe.close();
             return !!dict && !!esc && noRec && RAScribe.needsReview({ ok: true, redactions: [], warnings: [] }) === false && RAScribe.needsReview({ ok: true, redactions: [{ tipo: "tel" }], warnings: [] }) === true && typeof raScribe.refreshMic === "function";
+          }],
+          ["v1.19 Viaje redondo: «Atender en Radio» desde el Expediente crea o elige la ficha con su pacienteId, y la nota regresa con él", () => {
+            const now = Date.now();
+            const base = { formato: "ra-atender", version: "1.0.0", id: "at_prueba0001", creado: new Date(now).toISOString(), expira: new Date(now + 5 * 60000).toISOString(), destino: "radio",
+              paciente: { pacienteId: "px_vr9", nombre: "Ana Ruiz Prueba", edad: 40, sexo: "F", pesoKg: 60, tallaCm: 160, alergias: { clases: ["betalactamico_penicilina"], texto: "" }, embarazo: false, lactancia: false, hepatopatia: true },
+              contexto: { diagnosticos: ["Hipertensión arterial"] } };
+            const ok = raLeerAtender(JSON.stringify(base), now);
+            const otra = raLeerAtender(JSON.stringify(Object.assign({}, base, { destino: "mg" })), now);
+            const vieja = raLeerAtender(JSON.stringify(Object.assign({}, base, { expira: new Date(now - 1000).toISOString() })), now);
+            const sinId = raLeerAtender(JSON.stringify(Object.assign({}, base, { paciente: Object.assign({}, base.paciente, { pacienteId: "" }) })), now);
+            if (!ok.ok || otra.ok || vieja.ok || sinId.ok) return false;
+            const nueva = raFichaDesdeAtender(ok.p, [], now).ficha;
+            const misma = raFichaDesdeAtender(ok.p, [{ id: "px_1", nombre: "ana  ruiz prueba", edad: 41, alergias: "Penicilina (urticaria)", embarazo: "no" }], now);
+            const svF = fichas, svA = activeFichaId, dxEl = $("nota-dx") || { value: "" }, svDx = dxEl.value;
+            let nota = null;
+            try { fichas = [nueva]; activeFichaId = nueva.id; dxEl.value = "Diagnóstico de prueba"; nota = raBuildNotaInboxPayload(); }
+            finally { fichas = svF; activeFichaId = svA; dxEl.value = svDx; }
+            return nueva.rxPacienteId === "px_vr9" && nueva.nombre === "Ana Ruiz Prueba" && nueva.edad === 40 && nueva.sexo === "F" && nueva.peso === 60 && !("talla" in nueva) && nueva.alergias === "Penicilinas" && nueva.dx === "Hipertensión arterial" && nueva.embarazo === "no" &&
+              !misma.nueva && misma.ficha.id === "px_1" && misma.ficha.edad === 41 && misma.ficha.alergias === "Penicilina (urticaria)" && misma.ficha.rxPacienteId === "px_vr9" &&
+              !!nota && nota.paciente.pacienteId === "px_vr9" && !!document.getElementById("btn-nota-expediente");
           }]
         ];
         return tests;

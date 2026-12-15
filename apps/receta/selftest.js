@@ -1885,7 +1885,22 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             if (pH === null) localStorage.removeItem(kH); else localStorage.setItem(kH, pH);
             if (pE === null) localStorage.removeItem(kE); else localStorage.setItem(kE, pE);
           }
-          return ok && Object.keys(ATENDER_APPS).length === 8 && prefs.join(",") === "gyo,pedi,mi,cx,mg";
+          return ok && Object.keys(ATENDER_APPS).length >= 8 && prefs.join(",") === "gyo,pedi,mi,cx,mg";
+        });
+
+        t("159. v1.51 «Atender en …» también UCI y Radio (10 especialidades); la preferida reconoce Medicina Crítica y Radiología", () => {
+          const px = normalizePaciente({ id: "px_vr4", nombres: "Jorge", apellidos: "Prueba", edad: 60, sexo: "M" });
+          const ok = ["uci", "radio"].every((k) => { const b = buildAtenderPayload(px, k); return !!b && b.destino === k; });
+          const kH = "ra_v1_hub_escriba_app", kE = "ra_v1_med_especialidad", pH = localStorage.getItem(kH), pE = localStorage.getItem(kE);
+          const prefs = [];
+          try {
+            localStorage.removeItem(kH);
+            ["Medicina del Enfermo en Estado Crítico", "Terapia Intensiva", "Imagenología Diagnóstica y Terapéutica", "Radiología"].forEach((e) => { localStorage.setItem(kE, e); prefs.push(atenderAppPreferida()); });
+          } finally {
+            if (pH === null) localStorage.removeItem(kH); else localStorage.setItem(kH, pH);
+            if (pE === null) localStorage.removeItem(kE); else localStorage.setItem(kE, pE);
+          }
+          return ok && Object.keys(ATENDER_APPS).length === 10 && prefs.join(",") === "uci,uci,radio,radio";
         });
 
         const passCount = res.filter((x) => x.pass).length;

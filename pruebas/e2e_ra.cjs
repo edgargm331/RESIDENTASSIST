@@ -230,7 +230,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await irA(hub, 'apps');
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.24', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.23', /Oftalmo Assist/], ['radio', 'radio-assist-v1.18', /Radio Assist/], ['derma', 'derma-assist-v1.16', /Derma Assist/], ['uci', 'uci-assist-v1.16', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.24', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.23', /Oftalmo Assist/], ['radio', 'radio-assist-v1.19', /Radio Assist/], ['derma', 'derma-assist-v1.16', /Derma Assist/], ['uci', 'uci-assist-v1.17', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -491,9 +491,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['pedi', 'pedi-assist-v1.33', /Pedi Assist/, '1.2'],
     ['orl', 'orl-assist-v1.24', /ORL Assist/, '1.2'],
     ['oftalmo', 'oftalmo-assist-v1.23', /Oftalmo Assist/, '1.2'],
-    ['radio', 'radio-assist-v1.18', /Radio Assist/, '1.2'],
+    ['radio', 'radio-assist-v1.19', /Radio Assist/, '1.2'],
     ['derma', 'derma-assist-v1.16', /Derma Assist/, '1.2'],
-    ['uci', 'uci-assist-v1.16', /UCI Assist/, '1.2']
+    ['uci', 'uci-assist-v1.17', /UCI Assist/, '1.2']
   ];
   const pagesA = {};
   for (const [id, cache, tit, sv] of extraA) {
@@ -754,11 +754,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), null, { timeout: 60000 }).catch(() => {});
   const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
   const recFase4Ui = await recPage.evaluate(() => !!document.getElementById('modal-resultado') && !!document.getElementById('btn-exp-res') && !!document.querySelector('#exp-filter [data-efilt="resultado"]') && !!document.getElementById('px-anafilaxia-bl'));
-  ok('Recetario v1.50: 65 plantillas, Expediente Fase 1–4 (#modal-resultado) y 158/158 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /158\/158 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
+  ok('Recetario v1.51: 65 plantillas, Expediente Fase 1–4 (#modal-resultado) y 159/159 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /159\/159 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
   await recPage.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready).catch(() => {});
   await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.50')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.51')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: caché receta-assist-v1.34 incluye el módulo FHIR R4 y activos clínicos', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-fhir-r4-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
@@ -1210,7 +1210,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     }
     const cacheT3 = await hub.evaluate(async () => {
       const checks = [];
-      for (const cn of ['mi-assist-v1.29', 'cx-assist-v1.29', 'derma-assist-v1.16', 'uci-assist-v1.16']) {
+      for (const cn of ['mi-assist-v1.29', 'cx-assist-v1.29', 'derma-assist-v1.16', 'uci-assist-v1.17']) {
         try {
           const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
           checks.push(['/core/ra-hc-1.0.js', '/core/ra-hc-ui-1.0.js', '/core/ra-hc-ui-1.0.css'].every((a) => ps.includes(a)));
@@ -1294,9 +1294,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       ['pedi', 'pedi-assist-v1.33', pagesA.pedi],
       ['orl', 'orl-assist-v1.24', pagesA.orl],
       ['oftalmo', 'oftalmo-assist-v1.23', pagesA.oftalmo],
-      ['radio', 'radio-assist-v1.18', pagesA.radio],
+      ['radio', 'radio-assist-v1.19', pagesA.radio],
       ['derma', 'derma-assist-v1.16', pagesA.derma],
-      ['uci', 'uci-assist-v1.16', pagesA.uci],
+      ['uci', 'uci-assist-v1.17', pagesA.uci],
       ['psiq', 'psiq-assist-v1.24', pages5.psiq],
       ['geri', 'geri-assist-v1.25', pages5.geri],
       ['anest', 'anest-assist-v1.26', pages5.anest],
