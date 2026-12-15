@@ -6,7 +6,7 @@
     "anio": "R1",
     "bloque": 2,
     "numero": 1,
-    "minutos": 4,
+    "minutos": 7,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -29,6 +29,21 @@
         "nombre": "StatPearls. Goniometer",
         "anio": 2020,
         "url": "https://www.ncbi.nlm.nih.gov/books/NBK558985/"
+      },
+      {
+        "nombre": "Medición goniométrica del arco de codo · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6555111/"
+      },
+      {
+        "nombre": "StatPearls. Exploración musculoesquelética · consulta",
+        "anio": 2026,
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK551505/"
+      },
+      {
+        "nombre": "Evaluación ortopédica en el servicio de urgencias · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13419882/"
       }
     ],
     "resumen": {
@@ -39,6 +54,10 @@
           "puntos": [
             "Registra lado, mecanismo, hora, capacidad funcional previa y cambios desde la lesión. Pregunta por lesiones previas, medicamentos, alergias y enfermedades relevantes.",
             "La norma mexicana del expediente clínico pide identificar al paciente y documentar la atención. Incluye fecha, hora, nombre y firma de quien elabora la nota. Describe los hallazgos y las limitaciones de la exploración."
+          ],
+          "rotulos": [
+            "Del mecanismo a la consulta",
+            "Identificación y firma"
           ]
         },
         {
@@ -46,6 +65,10 @@
           "puntos": [
             "Si la situación permite explorar, distingue el movimiento activo del pasivo. En goniometría alinea el eje con la referencia articular y los brazos con los segmentos proximal y distal. Anota posición, grados y dolor.",
             "La escala de fuerza va de cero a cinco. Cero indica ausencia de contracción, uno contracción sin movimiento y dos movimiento con gravedad eliminada. Tres vence gravedad, cuatro añade resistencia y cinco corresponde a fuerza normal."
+          ],
+          "rotulos": [
+            "Goniómetro y movimiento",
+            "Escala muscular"
           ]
         },
         {
@@ -53,7 +76,135 @@
           "puntos": [
             "Compara ambos lados. Documenta nervios explorados, sensibilidad por territorio, movimiento y fuerza, pulsos y perfusión distal. Registra lo que no se pudo evaluar y por qué.",
             "Repite y anota la exploración tras una intervención y ante cambios clínicos. Un déficit nuevo o progresivo requiere valoración urgente. Un pulso palpable por sí solo no excluye una lesión importante."
+          ],
+          "rotulos": [
+            "Territorios distintos",
+            "Repetir y comparar"
           ]
+        },
+        {
+          "titulo": "Convierte el relato en una línea de tiempo",
+          "puntos": [
+            "Una persona que trabaja con la mano derecha se cae al bajar una escalera. Antes de preguntar cuánto le duele, averigua qué extremidad usa para las tareas importantes, qué limitaciones existían y si tenía debilidad o adormecimiento. Esa referencia permite distinguir un déficit previo.",
+            "Pregunta si apoyó la palma, recibió un golpe directo o sufrió torsión. Distingue la hora aproximada del evento y el momento en que apareció cada síntoma. Localiza dolor, heridas, deformidad y cambios de sensibilidad. Verifica si hubo pérdida de conciencia u otras lesiones que modifiquen las prioridades.",
+            "Registra alineación, férulas, vendajes, analgesia y cambios tras cada intervención. Solicita los datos de la primera exploración si existen. Si nadie comprobó una función antes de colocar la férula, deja clara la incertidumbre. No inventes un valor previo para completar la nota."
+          ],
+          "rotulos": [
+            "Antes del accidente",
+            "Durante la caída",
+            "Desde el traslado"
+          ],
+          "figura": {
+            "archivo": "evaluacion-historia-crono",
+            "descripcion": "Caso ficticio para entrenar el interrogatorio. Separa la hora de la lesión de la hora de consulta. Incluye lo ocurrido durante el traslado y después de inmovilizar."
+          },
+          "ejercicio": {
+            "pregunta": "La persona describe hormigueo desde el traslado. ¿Qué pregunta ayuda más a construir la secuencia?",
+            "respuesta": "Pregunta si empezó antes o después del vendaje, dónde se distribuye y cómo ha cambiado. Explora la extremidad de inmediato si el síntoma continúa o progresa. La reconstrucción del relato se realiza sin demorar la atención."
+          }
+        },
+        {
+          "titulo": "Organiza la exploración con una salida de seguridad",
+          "puntos": [
+            "Explica el examen, ofrece privacidad y expón la zona necesaria. Compara posición, piel, heridas, edema, color y contorno con el otro lado. Observa cómo protege la extremidad y si realiza movimientos espontáneos. Una deformidad importante puede convertir una exploración rutinaria en una urgencia.",
+            "Antes de pedir maniobras dolorosas registra perfusión, función motora y sensibilidad. Si la extremidad está fría o hay cambios neurológicos, solicita valoración urgente y revisa compresiones externas. Un dato anormal modifica la secuencia. No necesitas terminar todas las pruebas para comunicarlo.",
+            "Cuando la situación lo permite, empieza lejos del máximo dolor y avanza por referencias anatómicas. Evalúa las articulaciones vecinas cuando corresponda. Distingue movimiento activo, asistido y pasivo. Ante fractura sin estabilizar, inestabilidad o dolor intenso, evita forzar el arco para completar una medición."
+          ],
+          "rotulos": [
+            "Inspección dirigida",
+            "Primer control distal",
+            "Palpación y movimiento"
+          ],
+          "figura": {
+            "archivo": "evaluacion-historia-flujo",
+            "descripcion": "La secuencia parte de una persona estable. Los problemas de perfusión, una herida abierta y el deterioro neurológico cambian la prioridad. Evita pruebas provocativas en una lesión potencialmente inestable."
+          }
+        },
+        {
+          "titulo": "Mide flexión de codo con goniómetro",
+          "puntos": [
+            "Utiliza un goniómetro de dos brazos con escala legible. En este ejercicio mantén el hombro junto al cuerpo, antebrazo en supinación y tronco quieto. Deja espacio para que la persona flexione el codo sin elevar el hombro. Registra la posición utilizada para poder repetirla.",
+            "Palpa el acromion, el epicóndilo lateral del húmero y la estiloides radial. Centra el eje sobre el epicóndilo. Alinea el brazo fijo con el húmero hacia el acromion y el móvil con el lado radial del antebrazo. Escoge la escala que corresponda al sentido de la flexión.",
+            "Pide flexión activa dentro del arco permitido. Vigila que el eje permanezca centrado y que el hombro no avance. Registra la extensión inicial, la flexión máxima y el síntoma que limita. Si procede medir pasivamente, hazlo por separado y distingue ambos resultados.",
+            "En una consulta ficticia faltan veinte grados para extender por completo y la flexión alcanza ciento diez grados. El arco recorrido es de noventa grados. Anota ambos extremos, el lado y si había dolor. Solo escribir noventa grados oculta la posición de inicio."
+          ],
+          "rotulos": [
+            "Prepara la posición",
+            "Localiza las referencias",
+            "Lee ambos extremos",
+            "Interpreta el recorrido"
+          ],
+          "figura": {
+            "archivo": "evaluacion-historia-gonio",
+            "descripcion": "Ejemplo de control ambulatorio con movilidad permitida. El eje coincide con el epicóndilo lateral. Un brazo mira al acromion y el otro sigue el radio hacia su estiloides."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué sesgo introduces si permites que el hombro se adelante y el eje se desplace?",
+            "respuesta": "El movimiento de otros segmentos y la desalineación del instrumento pueden cambiar la lectura. Recoloca el eje, estabiliza el segmento proximal y repite en condiciones comparables si es seguro."
+          }
+        },
+        {
+          "titulo": "Gradúa la fuerza con un criterio reproducible",
+          "puntos": [
+            "Demuestra el gesto y estabiliza el segmento proximal. Verifica si hay dolor, restricciones posoperatorias o dificultad para entender la orden. Si el intento no es interpretable, explica la limitación en el registro. El grado cero exige haber podido buscar una contracción sin encontrarla.",
+            "Si no completa el arco contra gravedad, coloca el segmento en un plano de deslizamiento y proporciona apoyo sin impulsar el movimiento. Completar el arco disponible en ese plano corresponde a dos. Una contracción apenas palpable sin desplazamiento corresponde a uno.",
+            "Completar el arco contra gravedad da la referencia de tres. Si es seguro, aplica resistencia progresiva en sentido opuesto al movimiento. Reserva cuatro para movimiento completo contra cierta resistencia con fuerza disminuida. Cinco describe la fuerza normal esperada en una prueba válida.",
+            "Escribe qué movimiento evaluaste, de qué lado, en qué posición y con qué resultado. Si el recorrido es parcial, describe lo que observaste en lugar de redondearlo a un grado completo. Comparar con el lado opuesto ayuda si ese lado no tiene una limitación previa."
+          ],
+          "rotulos": [
+            "Comprueba la colaboración",
+            "Quita el peso del segmento",
+            "Añade resistencia cuando proceda",
+            "Documenta la función exacta"
+          ],
+          "figura": {
+            "archivo": "evaluacion-historia-fuerza",
+            "descripcion": "Esquema de la escala del Medical Research Council para una prueba interpretable. Separa una contracción sin desplazamiento de un movimiento completo con el peso del segmento sostenido."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "La férula impide mover la muñeca. ¿Equivale a fuerza cero de extensores?",
+            "respuesta": "No se ha podido valorar ese movimiento. Describe la restricción, registra las funciones accesibles y aclara cuándo se podrá repetir el examen. No retires una estabilización necesaria solo para obtener una cifra."
+          }
+        },
+        {
+          "titulo": "Entrega un control neurovascular comparable",
+          "puntos": [
+            "En una lesión de muñeca compara ambas manos. Describe temperatura, relleno capilar y pulsos radial y cubital cuando sean accesibles. Explora por separado oposición del pulgar, separación de dedos y extensión de los nudillos, además de sus territorios sensitivos correspondientes.",
+            "Repite las mismas comprobaciones accesibles y registra la hora. Si una zona quedó cubierta, indica cómo evaluaste la circulación y qué no pudiste palpar. Especifica la respuesta al tratamiento y si el síntoma referido cambió. Dos anotaciones idénticas por copia no acreditan una nueva exploración.",
+            "El pulpejo del índice ahora siente menos y la oposición se ha debilitado. Aunque el color siga siendo normal, comunica el cambio y solicita reevaluación urgente. Revisa la inmovilización y cualquier compresión. Anota a quién avisaste, cuándo y qué sucedió después."
+          ],
+          "rotulos": [
+            "Antes de inmovilizar",
+            "Después de inmovilizar",
+            "Si aparece una diferencia"
+          ],
+          "figura": {
+            "archivo": "evaluacion-historia-distal",
+            "descripcion": "Ejemplo docente de dos observaciones consecutivas. Cada registro debe identificar hora, lado, nervios, movimientos, sensibilidad y pulsos concretos, además de los límites de la exploración."
+          }
+        },
+        {
+          "titulo": "Redacta la nota según el contexto en México",
+          "puntos": [
+            "Incluye nombre completo del paciente, edad, sexo y, cuando proceda, cama o expediente. Toda nota debe llevar fecha, hora, nombre completo y firma de quien la elabora conforme a la modalidad aplicable. Usa lenguaje técnico legible, sin abreviaturas, tachaduras ni enmendaduras.",
+            "En la historia clínica integra identificación, antecedentes, padecimiento actual, interrogatorio por sistemas y exploración. Registra los estudios relevantes, problemas o diagnósticos, pronóstico e indicaciones. Consulta el apartado correspondiente para los elementos completos. La exploración ortopédica complementa esa estructura.",
+            "Incluye fecha y hora de atención, signos vitales, motivo, síntesis del interrogatorio y exploración, estado mental cuando corresponda y resultados relevantes disponibles. Documenta diagnósticos o problemas, tratamiento y pronóstico. La evolución posterior requiere su propio registro y las interconsultas deben quedar por escrito."
+          ],
+          "rotulos": [
+            "Datos generales",
+            "Consulta de especialidad",
+            "Nota inicial de urgencias"
+          ],
+          "figura": {
+            "archivo": "evaluacion-historia-norma",
+            "descripcion": "Mapa de consulta de la norma mexicana del expediente clínico. Los apartados 5, 6 y 7 distinguen reglas generales, consulta y urgencias. El ejemplo ortopédico ilustra una parte del registro."
+          },
+          "ejercicio": {
+            "pregunta": "En una nota aparece únicamente «neurovascular íntegro». ¿Qué mejorarías?",
+            "respuesta": "Sustituye esa conclusión aislada por la hora, los pulsos, las funciones motoras y las zonas sensitivas realmente exploradas de cada lado. Añade las limitaciones y el cambio observado después de intervenir."
+          }
         }
       ],
       "perlas": [
@@ -379,8 +530,69 @@
     },
     "ilustracion": "Fuerza de cero a cinco. Se distingue contracción visible, movimiento sin gravedad, contra gravedad y contra resistencia.",
     "video": {
-      "segundos": 131
-    }
+      "segundos": 789,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Reconstruye la secuencia",
+          "inicio": 19.64
+        },
+        {
+          "titulo": "Separa movilidad y fuerza",
+          "inicio": 51.04
+        },
+        {
+          "titulo": "Deja una línea de base distal",
+          "inicio": 85.43
+        },
+        {
+          "titulo": "Convierte el relato en una línea de tiempo",
+          "inicio": 116.24
+        },
+        {
+          "titulo": "Organiza la exploración con una salida de seguridad",
+          "inicio": 205.3
+        },
+        {
+          "titulo": "Mide flexión de codo con goniómetro",
+          "inicio": 275.97
+        },
+        {
+          "titulo": "Gradúa la fuerza con un criterio reproducible",
+          "inicio": 374.66
+        },
+        {
+          "titulo": "Entrega un control neurovascular comparable",
+          "inicio": 477.65
+        },
+        {
+          "titulo": "Redacta la nota según el contexto en México",
+          "inicio": 541.03
+        },
+        {
+          "titulo": "Caso · El dato que faltaba",
+          "inicio": 636.05
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 708.6
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 775.47
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      1,
+      4,
+      6,
+      8
+    ]
   },
   {
     "esquema": 1,
@@ -389,7 +601,7 @@
     "anio": "R1",
     "bloque": 2,
     "numero": 2,
-    "minutos": 4,
+    "minutos": 6,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -412,6 +624,36 @@
         "nombre": "StatPearls. Anatomy, Bony Pelvis and Lower Limb, Ankle Joint",
         "anio": 2023,
         "url": "https://www.ncbi.nlm.nih.gov/books/NBK545158/"
+      },
+      {
+        "nombre": "American Family Physician. Exploración del hombro doloroso · consulta",
+        "anio": 2026,
+        "url": "https://www.aafp.org/afp/2008/0215/p453"
+      },
+      {
+        "nombre": "Tendinopatías alrededor del codo · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8190485/"
+      },
+      {
+        "nombre": "Manual MSD profesional. Evaluación de la mano · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/approach-to-the-patient-with-joint-symptoms/evaluation-of-the-hand"
+      },
+      {
+        "nombre": "Exploración clínica de la cadera dolorosa · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12088335/"
+      },
+      {
+        "nombre": "StatPearls. Prueba de Lachman · consulta",
+        "anio": 2026,
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK554415/"
+      },
+      {
+        "nombre": "Exploración clínica del tobillo lesionado · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC164372/"
       }
     ],
     "resumen": {
@@ -422,6 +664,10 @@
           "puntos": [
             "Comienza con historia, inspección, palpación y movilidad según tolerancia. Si sospechas fractura o luxación aguda, evita forzar el arco o realizar pruebas de estrés y prioriza la evaluación de la lesión.",
             "Al comparar lados, distingue dolor familiar, debilidad y laxitud. El dolor y la defensa muscular pueden alterar la respuesta. Ninguna maniobra aislada sustituye la integración clínica."
+          ],
+          "rotulos": [
+            "Cuándo detenerse",
+            "Qué variable comparar"
           ]
         },
         {
@@ -429,6 +675,10 @@
           "puntos": [
             "En el hombro, el arco doloroso durante la elevación puede orientar a dolor subacromial. En el codo, la extensión resistida de muñeca puede reproducir dolor en el origen extensor lateral.",
             "En la muñeca, la prueba de Phalen busca reproducir parestesias en el territorio del mediano. El dolor local sin esa distribución aporta una pista distinta."
+          ],
+          "rotulos": [
+            "Hombro y codo",
+            "Muñeca y mediano"
           ]
         },
         {
@@ -436,7 +686,135 @@
           "puntos": [
             "En la cadera, la combinación de flexión, aducción y rotación interna puede reproducir dolor inguinal. En la rodilla, la prueba de Lachman evalúa traslación anterior de la tibia y calidad del tope.",
             "En el tobillo, el cajón anterior explora sobre todo el ligamento talofibular anterior. Describe si hay asimetría de desplazamiento o solamente dolor."
+          ],
+          "rotulos": [
+            "Cadera y rodilla",
+            "Cajón de tobillo"
           ]
+        },
+        {
+          "titulo": "Hombro y arco doloroso",
+          "puntos": [
+            "En una consulta de hombro sin traumatismo inestable, pide señalar dónde aparece el dolor al alcanzar una repisa. Pregunta si hay molestias en reposo, debilidad y síntomas cervicales. Explica que puede detenerse en cualquier momento. Deja ambos hombros visibles para comparar.",
+            "Solicita que eleve lentamente el brazo por el costado y lo baje dentro de lo tolerable. Observa desde delante y detrás. Anota cuándo empieza el dolor, si disminuye al avanzar y si la escápula o el tronco compensan el movimiento. Evita empujar para alcanzar una cifra.",
+            "Una persona refiere el dolor conocido entre sesenta y cien grados y mejora al continuar. Esto es un arco doloroso. El patrón orienta a revisar estructuras subacromiales. Valora por separado la movilidad pasiva y la fuerza si está indicado. El intervalo aislado no identifica un tendón roto."
+          ],
+          "rotulos": [
+            "Define el síntoma",
+            "Observa el recorrido",
+            "Interpreta una respuesta"
+          ],
+          "figura": {
+            "archivo": "evaluacion-region-hombro",
+            "descripcion": "Observa la elevación activa sin ayudar con la otra mano. La franja representa un intervalo sintomático ficticio durante la abducción. El comienzo y el final del dolor se registran en cada persona."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "El brazo se detiene por dolor y el paciente inclina el tronco. ¿Puedes registrar debilidad pura del deltoides?",
+            "respuesta": "No con ese intento. Describe dolor y compensación, compara el movimiento en condiciones seguras y completa la exploración motora cuando pueda interpretarse."
+          }
+        },
+        {
+          "titulo": "Codo y carga del origen extensor lateral",
+          "puntos": [
+            "Pide señalar con un dedo el sitio habitual del dolor. Identifica el epicóndilo lateral y el origen común de los extensores. Distingue sensibilidad sobre esa región de un dolor más distal en el antebrazo. Compara el lado contrario antes de aplicar resistencia.",
+            "Apoya el antebrazo con la palma hacia abajo y estabiliza el codo. En esta variante el codo permanece extendido. Pide levantar el dorso de la mano mientras aplicas resistencia suave sobre los metacarpianos. Mantén la muñeca alineada y evita que el hombro sustituya el esfuerzo.",
+            "La reproducción del dolor habitual en el origen lateral apoya una hipótesis de tendinopatía extensora. Un dolor localizado solo en la muñeca apunta a otro sitio. Si aparece debilidad llamativa, busca limitación por dolor y completa la evaluación neurológica y tendinosa."
+          ],
+          "rotulos": [
+            "Localiza el punto",
+            "Estabiliza y solicita extensión",
+            "Vuelve a preguntar dónde"
+          ],
+          "figura": {
+            "archivo": "evaluacion-region-codo",
+            "descripcion": "Ejercicio con antebrazo en pronación y codo extendido según tolerancia. El paciente intenta extender la muñeca. La resistencia se dirige en sentido opuesto y se añade gradualmente."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Muñeca y prueba de Phalen",
+          "puntos": [
+            "Antes de empezar, pregunta qué dedos se duermen y si el síntoma despierta a la persona de noche. Marca pulgar, índice, medio y lado radial del anular como referencia del mediano. Pregunta también por el meñique para comprobar si el patrón se extiende a otro territorio.",
+            "Con los antebrazos apoyados permite que las muñecas adopten flexión, cercana a noventa grados si es cómoda. Pueden aproximarse los dorsos de ambas manos sin presión añadida. Observa hasta un minuto y finaliza antes si se reproduce la molestia o aumenta el dolor.",
+            "Anota los segundos hasta el comienzo, los dedos involucrados y si la sensación es familiar. La presencia de parestesias en territorio del mediano tiene un significado diferente de notar solo tirantez dorsal. Completa sensibilidad, musculatura tenar y antecedentes. Una maniobra negativa aislada no excluye compresión."
+          ],
+          "rotulos": [
+            "Dibuja la distribución inicial",
+            "Flexiona sin forzar",
+            "Registra el resultado"
+          ],
+          "figura": {
+            "archivo": "evaluacion-region-phalen",
+            "descripcion": "La maniobra se interpreta por la distribución del hormigueo. El dibujo muestra los dorsos próximos y sin presión añadida. El examinador compara el síntoma con el motivo habitual de consulta."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "Aparece hormigueo solo en el meñique. ¿Lo registrarías como reproducción típica del túnel carpiano?",
+            "respuesta": "Describe el territorio observado. El meñique orienta a revisar la vía cubital. No cambies el síntoma para que coincida con el nombre de la prueba."
+          }
+        },
+        {
+          "titulo": "Cadera y provocación anterior",
+          "puntos": [
+            "Con la persona en decúbito supino y la pelvis alineada, pregunta dónde aparece el dolor habitual al sentarse o flexionar la cadera. Asegúrate de que no hay sospecha de fractura ni restricciones que impidan la prueba. Sostén rodilla y pierna para evitar torsión del miembro.",
+            "Flexiona cadera y rodilla, llevando la cadera cerca de noventa grados según tolerancia. Acerca el muslo a la línea media y añade rotación interna suave. Vigila que la pelvis no gire para aumentar el recorrido aparente. Detente con la reproducción del dolor conocido.",
+            "Si se reproduce el dolor inguinal, considera una fuente intraarticular dentro del diagnóstico diferencial. Registra también cualquier dolor lateral o posterior. La respuesta puede aparecer en distintas condiciones. Para atribuirla a una lesión concreta integra movilidad, historia e imagen cuando proceda."
+          ],
+          "rotulos": [
+            "Prepara la cadera",
+            "Combina movimientos",
+            "Interpreta la localización"
+          ],
+          "figura": {
+            "archivo": "evaluacion-region-cadera",
+            "descripcion": "La maniobra conocida como FADIR combina flexión, aducción y rotación interna. Al rotar internamente la cadera con la rodilla flexionada, el pie se desplaza hacia fuera. La pelvis se mantiene estable."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Rodilla y prueba de Lachman",
+          "puntos": [
+            "Con el paciente en decúbito supino, apoya el muslo y lleva la rodilla a unos veinte a treinta grados de flexión. Explora primero la rodilla de referencia. Si hay derrame, dolor intenso o contracción defensiva, reconoce que el resultado puede ser poco fiable.",
+            "Una mano estabiliza el fémur distal. La otra sostiene la tibia proximal y la desplaza suavemente hacia delante respecto al fémur. Comprueba que el muslo no se mueva con la tibia. Evita convertir una maniobra de traslación en rotación de toda la pierna.",
+            "En el lado de referencia aprecia el punto en el que la traslación se detiene. Un recorrido mayor con tope blando en el lado lesionado aumenta la sospecha de lesión del cruzado anterior. Describe ambos componentes. Si el examen no es interpretable, acuerda reevaluación o estudio complementario."
+          ],
+          "rotulos": [
+            "Consigue relajación",
+            "Controla dos segmentos",
+            "Compara el tope"
+          ],
+          "figura": {
+            "archivo": "evaluacion-region-lachman",
+            "descripcion": "La fuerza se dirige hacia la cara anterior de la tibia proximal con el fémur estabilizado. La prueba compara desplazamiento y calidad del tope. El ángulo se mide desde la extensión de la rodilla."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "El paciente contrae la musculatura y no permite completar la maniobra. ¿Lo anotas como prueba negativa?",
+            "respuesta": "Registra que la defensa muscular limita la interpretación. No poder demostrar laxitud en esas condiciones aporta información distinta de un tope firme comparable en una prueba válida."
+          }
+        },
+        {
+          "titulo": "Tobillo y cajón anterior",
+          "puntos": [
+            "Una persona consulta por sensación de inestabilidad después de un esguince. Evalúa si el dolor y el edema permiten explorar y si hay datos que exijan imagen primero. Con el paciente sentado, flexiona la rodilla para relajar la pantorrilla y deja el pie libre.",
+            "Coloca una mano sobre la cara anterior de la tibia distal. Con la otra abraza el calcáneo. Mantén el tobillo cerca de la posición neutra o en ligera flexión plantar. Desplaza el talón hacia delante con suavidad y evita añadir inversión involuntaria.",
+            "Compara la excursión y el tope con el lado contrario. El exceso de traslación anterior orienta al ligamento talofibular anterior. Puede haber dolor sin laxitud demostrable o laxitud sin el dolor habitual. Reporta los dos aspectos por separado y correlaciona con la limitación funcional."
+          ],
+          "rotulos": [
+            "Elige el momento",
+            "Estabiliza la pierna",
+            "Interpreta el desplazamiento"
+          ],
+          "figura": {
+            "archivo": "evaluacion-region-tobillo",
+            "descripcion": "Con la tibia estable, el talón se desplaza hacia delante. El esquema ilustra la dirección de la prueba en una lesión lateral evaluable. Debe descartarse primero una fractura u otra contraindicación."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué error introduce tirar de los dedos con la tibia libre?",
+            "respuesta": "La fuerza puede mover el antepié y toda la pierna. Pierdes la referencia relativa del astrágalo respecto de la tibia. Vuelve a estabilizar los segmentos si la prueba sigue indicada."
+          }
         }
       ],
       "perlas": [
@@ -762,8 +1140,69 @@
     },
     "ilustracion": "La exploración puede reproducir un síntoma, mostrar laxitud o revelar una pérdida de fuerza. Cada dato responde una pregunta distinta.",
     "video": {
-      "segundos": 116
-    }
+      "segundos": 689,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Antes de provocar síntomas",
+          "inicio": 17.7
+        },
+        {
+          "titulo": "Hombro, codo y muñeca",
+          "inicio": 48.46
+        },
+        {
+          "titulo": "Cadera, rodilla y tobillo",
+          "inicio": 74.56
+        },
+        {
+          "titulo": "Hombro y arco doloroso",
+          "inicio": 101.43
+        },
+        {
+          "titulo": "Codo y carga del origen extensor lateral",
+          "inicio": 183.6
+        },
+        {
+          "titulo": "Muñeca y prueba de Phalen",
+          "inicio": 241.96
+        },
+        {
+          "titulo": "Cadera y provocación anterior",
+          "inicio": 322.67
+        },
+        {
+          "titulo": "Rodilla y prueba de Lachman",
+          "inicio": 383.11
+        },
+        {
+          "titulo": "Tobillo y cajón anterior",
+          "inicio": 463.14
+        },
+        {
+          "titulo": "Caso · Dolor y tope final",
+          "inicio": 537.64
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 610.43
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 674.04
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      1,
+      3,
+      5,
+      7
+    ]
   },
   {
     "esquema": 1,
@@ -772,7 +1211,7 @@
     "anio": "R1",
     "bloque": 2,
     "numero": 3,
-    "minutos": 4,
+    "minutos": 6,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -785,6 +1224,26 @@
         "nombre": "Manual MSD. Overview of Fractures",
         "anio": 2025,
         "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/overview-of-fractures"
+      },
+      {
+        "nombre": "AO Surgery Reference. Clasificación de fracturas del antebrazo distal · consulta",
+        "anio": 2026,
+        "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/distal-forearm"
+      },
+      {
+        "nombre": "AO Surgery Reference. Clasificación de fracturas diafisarias de tibia · consulta",
+        "anio": 2026,
+        "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft"
+      },
+      {
+        "nombre": "Manual MSD profesional. Relación espacial de fragmentos · consulta",
+        "anio": 2026,
+        "url": "https://www.msdmanuals.com/professional/multimedia/image/spatial-relationship-between-fracture-fragments"
+      },
+      {
+        "nombre": "ACR y RSNA. Imagen en traumatismo de mano y muñeca · consulta",
+        "anio": 2026,
+        "url": "https://www.radiologyinfo.org/en/info/acs-acute-hand-and-wrist-trauma"
       }
     ],
     "resumen": {
@@ -795,6 +1254,10 @@
           "puntos": [
             "Confirma identidad, fecha, lado, región y calidad técnica. Dos proyecciones aproximadamente perpendiculares permiten valorar desplazamientos en planos diferentes. Algunas regiones requieren vistas adicionales.",
             "Sigue la cortical, la trama ósea, la alineación articular y los tejidos blandos. Si persiste una sospecha importante pese a imágenes iniciales negativas, considera reevaluación y estudios dirigidos."
+          ],
+          "rotulos": [
+            "Datos de la imagen",
+            "Recorrido ordenado"
           ]
         },
         {
@@ -802,6 +1265,10 @@
           "puntos": [
             "Nombra hueso, lado, segmento y extensión a la superficie articular. Distingue un trazo transversal, oblicuo o espiral. Si hay varios fragmentos describe su distribución.",
             "Para la traslación, toma el segmento proximal como referencia y describe hacia dónde se desplaza el distal. Separa esa medida de angulación, acortamiento y rotación. Especifica la convención angular utilizada."
+          ],
+          "rotulos": [
+            "Región y trazo",
+            "Posición del fragmento"
           ]
         },
         {
@@ -809,7 +1276,140 @@
           "puntos": [
             "En el sistema de clasificación de la asociación de osteosíntesis, primero se identifica el hueso y el segmento. La interpretación de las letras depende del segmento. Consulta la lámina correspondiente.",
             "En muchas fracturas de segmento terminal, el tipo A es extraarticular, el B es articular parcial y el C es articular completo. Comprueba la continuidad de la superficie articular con la diáfisis antes de elegir."
+          ],
+          "rotulos": [
+            "Hueso y segmento",
+            "Relación articular"
           ]
+        },
+        {
+          "titulo": "Busca las dos lesiones en una radiografía real",
+          "puntos": [
+            "En la vista de la izquierda reconoces el talón y el perfil del pie. En la de la derecha se distinguen los extremos distales de los dos huesos de la pierna junto al tobillo. El material superpuesto dificulta algunos bordes. No deduzcas el lado del paciente por la posición de cada imagen en la página.",
+            "Empezando en la tibia distal, recorre el borde de la diáfisis hasta encontrar una interrupción y un cambio de alineación. Localiza el mismo nivel en la segunda proyección. Fíjate en que el desplazamiento aparente y el grado de superposición cambian con el plano.",
+            "Busca ahora el peroné, más delgado, siguiendo su cortical desde el maléolo lateral. Identifica la pérdida de continuidad y los fragmentos adicionales. Si te hubieras detenido al reconocer la lesión tibial, habrías dejado sin describir una lesión asociada importante."
+          ],
+          "rotulos": [
+            "Orienta la lámina",
+            "Sigue el hueso más ancho",
+            "Haz una segunda pasada"
+          ],
+          "figura": {
+            "archivo": "evaluacion-rx-tibia",
+            "descripcion": "Radiografías de pierna en dos proyecciones. Amplía la lámina, localiza el tobillo y sigue cada cortical de la tibia y del peroné hacia arriba. La imagen corresponde a un ejemplo educativo de Wikimedia Commons.",
+            "formato": "png",
+            "credito": {
+              "autor": "Stqin",
+              "titulo": "X-rays of a tibial fracture and fibular fracture",
+              "fuente": "https://commons.wikimedia.org/wiki/File:X-rays_of_a_tibial_fracture_and_fibular_fracture.png",
+              "licencia": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          },
+          "ejercicio": {
+            "pregunta": "¿Qué conclusiones evitarías a partir de esta reproducción?",
+            "respuesta": "Evita asignar lateralidad sin un marcador verificado, medir milímetros sin calibración y deducir si la fractura es abierta solo por la imagen. La exploración de la piel y la serie radiográfica completa aportan datos necesarios."
+          }
+        },
+        {
+          "titulo": "Aprovecha dos proyecciones ortogonales",
+          "puntos": [
+            "Coloca dos cilindros alineados uno sobre otro. Desplaza el inferior hacia el fondo de una mesa sin inclinarlo. Si miras desde el frente, sus ejes parecen coincidir. Al desplazarte noventa grados hacia un costado, el escalón entre los cilindros se vuelve evidente.",
+            "Una proyección frontal puede mostrar buena alineación en sentido radial y cubital mientras la lateral revela traslación dorsal del fragmento distal. Antes de describir la dirección ubica palma y dorso en la imagen. La izquierda de la pantalla no siempre representa el mismo lado anatómico.",
+            "Verifica exposición, rotación y cobertura suficiente de la región. En una lesión diafisaria identifica si se incluyeron las articulaciones vecinas cuando corresponda. Si falta la proyección adecuada, documenta la limitación y solicita la vista necesaria en condiciones seguras."
+          ],
+          "rotulos": [
+            "Imagina una maqueta",
+            "Traduce a la muñeca",
+            "Comprueba el estudio"
+          ],
+          "figura": {
+            "archivo": "evaluacion-rx-ortogonal",
+            "descripcion": "Dos vistas simuladas del mismo modelo. La flecha de la lateral marca una traslación que no se reconoce en el plano frontal. El dibujo aísla un movimiento y no reproduce la radiografía anterior."
+          }
+        },
+        {
+          "titulo": "Distingue cuatro patrones del trazo",
+          "puntos": [
+            "Imagina una línea perpendicular al eje largo del hueso. Un trazo cercano a esa orientación se describe como transversal. Si la línea atraviesa la diáfisis de forma inclinada, considera un trazo oblicuo. Para clasificar formalmente revisa los criterios concretos del segmento y la edición elegida.",
+            "El trazo cambia de nivel alrededor del hueso. En una imagen puede simular una línea oblicua. Compara la forma en la otra proyección y sigue ambos extremos antes de decidir. El dibujo permite imaginar el trayecto, pero no demuestra por sí mismo las circunstancias exactas de la lesión.",
+            "Identifica los dos segmentos principales y determina si hay una cuña íntegra, una cuña fragmentada o una zona intermedia más compleja. Anota localización y extensión. Más adelante usarás la relación entre los fragmentos principales tras una reducción hipotética para distinguir categorías diafisarias."
+          ],
+          "rotulos": [
+            "Transversal u oblicuo",
+            "Espiral",
+            "Fragmentos intermedios"
+          ],
+          "figura": {
+            "archivo": "evaluacion-rx-trazos",
+            "descripcion": "Los esquemas muestran una fractura transversal, una oblicua, una espiral y una con fragmento en cuña. Una línea de proyección puede ocultar parte del recorrido tridimensional."
+          },
+          "ejercicio": {
+            "pregunta": "Si ves tres fragmentos, ¿ya sabes la categoría diafisaria?",
+            "respuesta": "No basta contarlos. Identifica cómo se relacionarían los dos segmentos principales al reconstruir la longitud y la forma del hueso. Comprueba si pueden entrar en contacto."
+          }
+        },
+        {
+          "titulo": "Describe distancia, ángulo y longitud por separado",
+          "puntos": [
+            "En una imagen calibrada el diámetro local de la diáfisis es veinte milímetros y el eje distal se ha desplazado cinco milímetros hacia lateral. Cinco dividido entre veinte equivale al veinticinco por ciento del ancho. Describe magnitud, dirección y vista. En este ejemplo los ejes permanecen paralelos.",
+            "Dibuja una línea central en cada fragmento principal. Si las líneas divergen, mide el ángulo entre ellas. Por ejemplo, el fragmento distal se inclina quince grados hacia dorsal. Si eliges describir el vértice de la deformidad, quedará hacia palmar. Evita mezclar ambas convenciones.",
+            "El cabalgamiento produce superposición longitudinal y puede acortar el hueso. La distracción separa los extremos. Mide en una proyección adecuada y explica si la superposición o la rotación de la toma limita la estimación. Una separación transversal y una pérdida de longitud son variables independientes.",
+            "Busca incongruencia entre los perfiles de los extremos y correlaciona con la exploración clínica. Una vista aislada rara vez permite cuantificar con precisión una deformidad rotacional. Evita asignar grados de rotación sin un método que los sustente."
+          ],
+          "rotulos": [
+            "Cuantifica la traslación",
+            "Traza los ejes",
+            "Revisa la longitud",
+            "Integra la rotación"
+          ],
+          "figura": {
+            "archivo": "evaluacion-rx-medidas",
+            "descripcion": "El fragmento proximal permanece fijo en cada ejemplo. La traslación se mide perpendicular al eje de referencia y el acortamiento a lo largo de él. Declara qué convención usas para el ángulo."
+          },
+          "pasos": true
+        },
+        {
+          "titulo": "Clasifica el radio distal con una pregunta anatómica",
+          "puntos": [
+            "En el primer esquema el trazo metafisario separa un fragmento distal, pero la superficie de la articulación permanece íntegra. Para el radio distal corresponde al tipo A. La presencia de desplazamiento o de más de un fragmento metafisario no convierte por sí sola la fractura en articular.",
+            "En el segundo esquema una porción de la superficie se separa, mientras otra sigue en continuidad ósea con la diáfisis. Corresponde al tipo B. Busca esa conexión siguiendo la cortical desde la superficie hasta el eje en todas las vistas disponibles.",
+            "En el tercero, la superficie articular está dividida y ninguno de sus fragmentos mantiene continuidad ósea con la diáfisis. Corresponde al tipo C. Si la superposición impide seguir la línea, explica la duda y evalúa con el equipo si la tomografía cambiará la planificación."
+          ],
+          "rotulos": [
+            "Extraarticular",
+            "Articular parcial",
+            "Articular completa"
+          ],
+          "figura": {
+            "archivo": "evaluacion-rx-articular",
+            "descripcion": "Ejemplo del compendio AO y OTA de 2018 para radio distal. El código base es 2R3. La primera decisión es si el trazo entra en la superficie articular y qué parte permanece conectada al eje."
+          },
+          "ejercicio": {
+            "pregunta": "Una línea articular separa solo una parte de la superficie. El resto sigue unido a la diáfisis. ¿Qué dato decide el tipo?",
+            "respuesta": "La continuidad de una parte de la superficie con la diáfisis identifica una lesión articular parcial. El tamaño o el desplazamiento del fragmento no sustituyen esa pregunta anatómica."
+          }
+        },
+        {
+          "titulo": "Cambia de criterio al llegar a la diáfisis tibial",
+          "puntos": [
+            "Un trazo que divide la diáfisis tibial en dos fragmentos principales puede corresponder al tipo A. En esta región el patrón espiral, oblicuo o transversal permite avanzar hacia el grupo. Comprueba la lámina oficial antes de asignar los detalles.",
+            "En el tipo B, los extremos principales conservan algún contacto tras la reconstrucción del patrón, con una cuña intermedia íntegra o fragmentada. En el tipo C, la zona intermedia impide ese contacto. Imagina la reducción para clasificar sin manipular al paciente con ese fin.",
+            "Resume hueso, lado confirmado, localización, morfología, relación articular, desplazamiento y alineación. Añade lesiones asociadas y limitaciones técnicas. En una muñeca con sospecha persistente e imágenes iniciales negativas, según el caso puede proceder repetir radiografías o solicitar tomografía o resonancia sin contraste."
+          ],
+          "rotulos": [
+            "Simple",
+            "Cuña o zona multifragmentaria",
+            "Cierra el informe"
+          ],
+          "figura": {
+            "archivo": "evaluacion-rx-diafisis",
+            "descripcion": "En la diáfisis tibial el segmento 42 tiene tipos simple, en cuña y multifragmentario. Las letras no significan aquí lo mismo que en el extremo distal del radio."
+          },
+          "ejercicio": {
+            "pregunta": "¿Cómo informarías una fractura si aún falta la vista lateral?",
+            "respuesta": "Describe lo demostrado en la proyección disponible y qué falta valorar en el otro plano. Solicita completar el estudio cuando sea seguro. Si el código depende de esa información, déjalo pendiente."
+          }
         }
       ],
       "perlas": [
@@ -1135,8 +1735,69 @@
     },
     "ilustracion": "El eje puede trasladarse conservando su orientación, cambiar de ángulo o acortarse por cabalgamiento.",
     "video": {
-      "segundos": 136
-    }
+      "segundos": 749,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Empieza por la imagen",
+          "inicio": 18.61
+        },
+        {
+          "titulo": "Describe antes de clasificar",
+          "inicio": 51.27
+        },
+        {
+          "titulo": "Usa la clasificación con contexto",
+          "inicio": 82.86
+        },
+        {
+          "titulo": "Busca las dos lesiones en una radiografía real",
+          "inicio": 114.49
+        },
+        {
+          "titulo": "Aprovecha dos proyecciones ortogonales",
+          "inicio": 194.39
+        },
+        {
+          "titulo": "Distingue cuatro patrones del trazo",
+          "inicio": 254.52
+        },
+        {
+          "titulo": "Describe distancia, ángulo y longitud por separado",
+          "inicio": 337.73
+        },
+        {
+          "titulo": "Clasifica el radio distal con una pregunta anatómica",
+          "inicio": 421.51
+        },
+        {
+          "titulo": "Cambia de criterio al llegar a la diáfisis tibial",
+          "inicio": 504.34
+        },
+        {
+          "titulo": "Caso · La segunda proyección",
+          "inicio": 589.06
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 662.23
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 732.47
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      2,
+      4,
+      6,
+      7
+    ]
   },
   {
     "esquema": 1,
@@ -1145,7 +1806,7 @@
     "anio": "R1",
     "bloque": 2,
     "numero": 4,
-    "minutos": 4,
+    "minutos": 6,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -1163,6 +1824,36 @@
         "nombre": "ACR y RSNA. Musculoskeletal MRI",
         "anio": 2026,
         "url": "https://www.radiologyinfo.org/en/info/muscmr"
+      },
+      {
+        "nombre": "Papel de la tomografía y reconstrucción tridimensional en radio distal · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13602497/"
+      },
+      {
+        "nombre": "Resonancia de rodilla. Secuencias y anatomía · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/"
+      },
+      {
+        "nombre": "ACR y RSNA. Seguridad antes de resonancia · consulta",
+        "anio": 2026,
+        "url": "https://www.radiologyinfo.org/en/info/how-to-prepare-for-mri-exam"
+      },
+      {
+        "nombre": "ACR y RSNA. Sospecha de fractura oculta de cadera · consulta",
+        "anio": 2026,
+        "url": "https://www.radiologyinfo.org/en/info/fracture"
+      },
+      {
+        "nombre": "Ecografía dinámica de tendones peroneos · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8696136/"
+      },
+      {
+        "nombre": "Artefactos del ultrasonido musculoesquelético · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7555047/"
       }
     ],
     "resumen": {
@@ -1173,6 +1864,10 @@
           "puntos": [
             "La tomografía utiliza rayos equis y permite reconstruir cortes en distintos planos. Resulta útil para entender fragmentos, hundimientos y escalones en fracturas articulares complejas.",
             "La reconstrucción tridimensional facilita visualizar relaciones espaciales. Revisa también los cortes originales y las reconstrucciones multiplanares. El procesamiento puede ocultar detalles finos."
+          ],
+          "rotulos": [
+            "Cortes y fragmentos",
+            "Modelo tridimensional"
           ]
         },
         {
@@ -1180,6 +1875,10 @@
           "puntos": [
             "La resonancia magnética permite valorar médula ósea, ligamentos, meniscos, músculos y tendones sin radiación ionizante. Puede mostrar lesiones ocultas en la radiografía inicial.",
             "Antes del estudio hay que verificar la seguridad de implantes y dispositivos, así como las condiciones de uso. La presencia de metal requiere identificación específica y puede producir artefactos."
+          ],
+          "rotulos": [
+            "Contraste de los tejidos",
+            "Seguridad del estudio"
           ]
         },
         {
@@ -1187,7 +1886,201 @@
           "puntos": [
             "El ultrasonido muestra tejidos blandos superficiales en tiempo real. Permite estudiar el deslizamiento de un tendón al reproducir un movimiento seguro y comparar con el lado contrario.",
             "El hueso limita la visualización de estructuras profundas. El resultado también depende del operador y del ángulo del transductor. Un hallazgo debe corresponder al sitio y mecanismo del síntoma."
+          ],
+          "rotulos": [
+            "Movimiento en tiempo real",
+            "Límites del ultrasonido"
           ]
+        },
+        {
+          "titulo": "Muñeca en perfil y fragmento marginal",
+          "puntos": [
+            "En esta presentación la mano está arriba y el antebrazo abajo. Sigue el radio desde la diáfisis hasta su extremo distal. Detente donde cambia la continuidad de la cortical y busca el fragmento que incluye el borde articular. Compara su posición con la de los huesos del carpo.",
+            "Ante una fractura marginal interesa la relación del carpo con la porción articular desplazada. Una proyección lateral aporta información sobre el desplazamiento palmar. Los fragmentos superpuestos pueden dificultar saber cuántas piezas intervienen y qué superficie conserva continuidad.",
+            "Una solicitud útil describe el lado, el traumatismo, la fractura marginal identificada y la necesidad de definir la distribución de los fragmentos para planear el tratamiento. Explica qué dato adicional buscas. Esto ayuda a seleccionar la región y las reconstrucciones adecuadas."
+          ],
+          "rotulos": [
+            "Orienta la imagen",
+            "Haz una pregunta concreta",
+            "Formula la solicitud"
+          ],
+          "figura": {
+            "archivo": "evaluacion-img-lateral",
+            "descripcion": "Radiografía lateral de muñeca derecha. La fuente describe una fractura del reborde palmar del radio distal de tipo Barton. Ubica el radio, el carpo y el fragmento antes de consultar la reconstrucción.",
+            "formato": "jpg",
+            "credito": {
+              "autor": "Mikael Häggström",
+              "titulo": "Radiograph of Barton's fracture",
+              "fuente": "https://commons.wikimedia.org/wiki/File:Radiograph_of_Barton%27s_fracture.jpg",
+              "licencia": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "grupo": "barton",
+            "vista": "Radiografía"
+          }
+        },
+        {
+          "titulo": "Reconstrucción tridimensional de muñeca",
+          "puntos": [
+            "Identifica el radio por el ensanchamiento de su extremo distal y localiza el cúbito vecino. Observa cómo el volumen permite separar contornos antes superpuestos. Ubica los fragmentos marginales y su relación con el carpo. Imagina qué vista necesitarías para ver la superficie articular desde arriba.",
+            "Los planos axial, coronal y sagital ayudan a seguir líneas articulares, escalones y zonas de hundimiento. Recorre cortes consecutivos en lugar de elegir uno porque parece más claro. El modelo de superficie puede ocultar fragmentos pequeños o estructuras profundas según el procesamiento."
+          ],
+          "rotulos": [
+            "Sigue los huesos largos",
+            "Regresa a los cortes"
+          ],
+          "figura": {
+            "archivo": "evaluacion-img-tc",
+            "descripcion": "Reconstrucción de tomografía de una fractura de Barton palmar. Compárala con la radiografía previa. El color de la superficie corresponde al procesamiento de imagen.",
+            "formato": "jpg",
+            "credito": {
+              "autor": "Mikael Häggström",
+              "titulo": "3D-rendered CT of Barton's fracture",
+              "fuente": "https://commons.wikimedia.org/wiki/File:3D-rendered_CT_of_Barton%27s_fracture.jpg",
+              "licencia": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "grupo": "barton",
+            "vista": "TC en 3D"
+          },
+          "ejercicio": {
+            "pregunta": "¿Puedes medir de forma fiable el escalón articular sobre esta captura de volumen?",
+            "respuesta": "Faltan la serie completa, una referencia de medida y el plano adecuado. La reconstrucción orienta la forma general. Para cuantificar el defecto necesitas las imágenes calibradas que lo muestran de manera reproducible."
+          }
+        },
+        {
+          "titulo": "Rodilla en resonancia ponderada en T1",
+          "puntos": [
+            "Reconoce el cóndilo femoral redondeado, la meseta tibial por debajo y la rótula por delante. Entre el fémur y la tibia aparecen perfiles triangulares de baja señal correspondientes a porciones del menisco. Utiliza el contorno óseo para mantener la orientación.",
+            "En esta secuencia la médula con abundante grasa se ve relativamente brillante. La corteza ósea tiene poca señal. El contraste de la grasa ayuda a estudiar la anatomía y a localizar cambios en el patrón medular. El brillo por sí mismo carece de significado sin conocer la secuencia.",
+            "Antes de solicitar el estudio, comunica cirugías, dispositivos y antecedentes relevantes. Si hay un implante, aporta tarjeta, fabricante y modelo cuando estén disponibles. El equipo de resonancia verifica la compatibilidad y las condiciones concretas de uso antes de permitir el acceso."
+          ],
+          "rotulos": [
+            "Ubica tres superficies",
+            "Reconoce el contraste",
+            "Pregunta por seguridad"
+          ],
+          "figura": {
+            "archivo": "evaluacion-img-t1",
+            "descripcion": "Corte sagital de rodilla ponderado en T1 sin supresión grasa. La rótula se encuentra a la izquierda de la imagen. Busca la grasa subcutánea y la médula ósea como referencias.",
+            "formato": "jpg",
+            "credito": {
+              "autor": "Ptrump16",
+              "titulo": "Knee MRI T1 TSE Sagittal",
+              "fuente": "https://commons.wikimedia.org/wiki/File:Knee_MRI_T1_TSE_Sagittal.jpg",
+              "licencia": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "grupo": "rodilla",
+            "vista": "T1"
+          }
+        },
+        {
+          "titulo": "Rodilla con supresión de grasa",
+          "puntos": [
+            "Localiza la grasa bajo la piel y dentro de la médula. Su señal se atenúa comparada con la secuencia anterior. En una secuencia sensible al líquido, los cambios con mayor contenido de agua pueden destacar frente al fondo oscuro. Este contraste es útil para buscar edema.",
+            "Un área brillante en una sola imagen puede corresponder a líquido normal, efecto de volumen parcial u otro hallazgo. Sigue la estructura en cortes vecinos y en otros planos. Antes de llamar lesión a un cambio meniscal revisa su morfología, la relación con la superficie y el informe completo."
+          ],
+          "rotulos": [
+            "Busca qué se oscurece",
+            "Evita diagnosticar por un punto"
+          ],
+          "figura": {
+            "archivo": "evaluacion-img-dp",
+            "descripcion": "Corte sagital ponderado en densidad de protones con supresión grasa. Compara el aspecto de la grasa y el líquido con la imagen anterior. Las secciones tienen orientación semejante y no deben superponerse como si fueran idénticas.",
+            "formato": "jpg",
+            "credito": {
+              "autor": "Ptrump16",
+              "titulo": "Knee MRI PD TSE FS Sagittal",
+              "fuente": "https://commons.wikimedia.org/wiki/File:Knee_MRI_PD_TSE_FS_Sagittal.jpg",
+              "licencia": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "grupo": "rodilla",
+            "vista": "DP con supresión grasa"
+          },
+          "ejercicio": {
+            "pregunta": "En una persona mayor persiste dolor de cadera tras una caída y la radiografía inicial es negativa. ¿Acaba ahí el estudio?",
+            "respuesta": "Si la sospecha clínica de fractura persiste, está indicada una nueva evaluación. La resonancia sin contraste puede identificar una fractura oculta. La tomografía sin contraste también puede ser apropiada según el contexto, la disponibilidad y la seguridad del paciente."
+          }
+        },
+        {
+          "titulo": "Ecografía longitudinal del supraespinoso",
+          "puntos": [
+            "Empieza en el borde superior, junto al transductor. Identifica la piel y el tejido subcutáneo. Reconoce el deltoides y, más profundo, la banda tendinosa del supraespinoso. El arco brillante indicado por la flecha corresponde a la superficie de la cabeza humeral.",
+            "En el eje largo las fibras muestran una disposición alargada. Debajo de la cortical brillante apenas se obtiene información del interior del hueso. Si la pregunta principal concierne a la médula, una mejor vista superficial por ultrasonido seguirá siendo insuficiente.",
+            "En una práctica supervisada usa un transductor lineal apropiado para la profundidad, gel y una posición tolerable. Verifica la relación del marcador con la pantalla y alinea la sonda con las fibras. Ajusta profundidad, foco y ganancia antes de interpretar la textura."
+          ],
+          "rotulos": [
+            "Lee por capas",
+            "Distingue dos patrones",
+            "Orienta el transductor"
+          ],
+          "figura": {
+            "archivo": "evaluacion-img-eco-largo",
+            "descripcion": "Corte a lo largo de las fibras. Los rótulos originales indican piel, músculo deltoides, tendón del supraespinoso y contorno de la cabeza humeral. La flecha señala el límite óseo.",
+            "formato": "jpg",
+            "credito": {
+              "autor": "RSatUSZ",
+              "titulo": "Longitudinal US supraspinatus",
+              "fuente": "https://commons.wikimedia.org/wiki/File:Longitudinal_US_supraspinatus.jpg",
+              "licencia": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "grupo": "supraespinoso",
+            "vista": "Longitudinal"
+          }
+        },
+        {
+          "titulo": "Ecografía transversal y cambio de ángulo",
+          "puntos": [
+            "Una vez reconocido el eje largo, gira el transductor aproximadamente noventa grados sobre la estructura para explorar el eje corto. Mantén el punto de referencia. Un barrido progresivo permite seguir el ancho del tendón y contrastar zonas vecinas.",
+            "Si el haz incide oblicuamente sobre las fibras, parte del eco se refleja lejos de la sonda. Así puede aparecer una zona oscura que simula lesión. Inclina suavemente el transductor hasta recuperar una incidencia más perpendicular y vuelve a examinar la región en ambos ejes."
+          ],
+          "rotulos": [
+            "Cambia de plano",
+            "Identifica la anisotropía"
+          ],
+          "figura": {
+            "archivo": "evaluacion-img-eco-corto",
+            "descripcion": "El mismo tipo de tendón aparece en eje corto. El rótulo amarillo identifica el supraespinoso. El aspecto depende del plano y de la incidencia del haz.",
+            "formato": "jpg",
+            "credito": {
+              "autor": "RSatUSZ",
+              "titulo": "Transversal US supraspinatus",
+              "fuente": "https://commons.wikimedia.org/wiki/File:Transversal_US_supraspinatus.jpg",
+              "licencia": "CC BY-SA 4.0",
+              "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+            },
+            "grupo": "supraespinoso",
+            "vista": "Transversal"
+          },
+          "ejercicio": {
+            "pregunta": "¿Qué aporta que una zona oscura desaparezca al cambiar la inclinación?",
+            "respuesta": "Favorece un artefacto de anisotropía. Revisa continuidad y patrón de fibras con la técnica corregida. Si persiste una anomalía, documenta sus dimensiones, localización y relación con los síntomas para que el profesional responsable la interprete."
+          }
+        },
+        {
+          "titulo": "Resuelve el chasquido detrás del maléolo",
+          "puntos": [
+            "Pregunta dónde se siente el chasquido y qué gesto lo reproduce. Descarta una lesión aguda que contraindique el movimiento. Con el tobillo en reposo, localiza el maléolo lateral y reconoce los tendones peroneos en la región posterior al relieve óseo.",
+            "Aplica suficiente gel para conseguir contacto sin comprimir de forma excesiva. La presión de la sonda puede impedir el desplazamiento que buscas. Si es seguro, el examinador solicita una combinación controlada de dorsiflexión y eversión mientras mantiene visible el reparo óseo.",
+            "Observa la posición de los tendones antes, durante y después del gesto. Relaciona el instante del chasquido con el movimiento visible, guarda la secuencia y compara con la otra extremidad si resulta útil. Si el síntoma no se reprodujo, acláralo al informar el estudio."
+          ],
+          "rotulos": [
+            "Encuentra el punto inicial",
+            "Registra el movimiento",
+            "Compara y comunica"
+          ],
+          "figura": {
+            "archivo": "evaluacion-img-dinamica",
+            "descripcion": "Secuencia de un estudio dinámico supervisado de los tendones peroneos. El transductor se mantiene en eje corto detrás del peroné. El movimiento se ensaya únicamente si está permitido."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Cómo pedirías el estudio para que quede clara la duda?",
+            "respuesta": "Especifica tobillo y lado, región retromaleolar lateral, movimiento desencadenante y sospecha de inestabilidad de los tendones peroneos. Solicita correlación dinámica si el examen es seguro y explica las restricciones de movilidad."
+          }
         }
       ],
       "perlas": [
@@ -1513,8 +2406,73 @@
     },
     "ilustracion": "La tomografía muestra cortes de la cortical, la resonancia caracteriza la médula y el ultrasonido permite seguir un tendón en movimiento.",
     "video": {
-      "segundos": 119
-    }
+      "segundos": 721,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Tomografía y geometría ósea",
+          "inicio": 18.03
+        },
+        {
+          "titulo": "Resonancia y contraste tisular",
+          "inicio": 48.35
+        },
+        {
+          "titulo": "Ultrasonido y movimiento",
+          "inicio": 77.99
+        },
+        {
+          "titulo": "Muñeca en perfil y fragmento marginal",
+          "inicio": 105.77
+        },
+        {
+          "titulo": "Reconstrucción tridimensional de muñeca",
+          "inicio": 165.45
+        },
+        {
+          "titulo": "Rodilla en resonancia ponderada en T1",
+          "inicio": 231.3
+        },
+        {
+          "titulo": "Rodilla con supresión de grasa",
+          "inicio": 292.4
+        },
+        {
+          "titulo": "Ecografía longitudinal del supraespinoso",
+          "inicio": 362.51
+        },
+        {
+          "titulo": "Ecografía transversal y cambio de ángulo",
+          "inicio": 421.77
+        },
+        {
+          "titulo": "Resuelve el chasquido detrás del maléolo",
+          "inicio": 484.24
+        },
+        {
+          "titulo": "Caso · Una imagen en reposo",
+          "inicio": 563.18
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 637.97
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 707.84
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      2,
+      4,
+      6,
+      8
+    ]
   },
   {
     "esquema": 1,
@@ -1523,7 +2481,7 @@
     "anio": "R1",
     "bloque": 2,
     "numero": 5,
-    "minutos": 4,
+    "minutos": 7,
     "estado": "educativo",
     "aprobado": null,
     "guias": [
@@ -1541,6 +2499,31 @@
         "nombre": "NICE NG180. Atención perioperatoria del adulto",
         "anio": 2020,
         "url": "https://www.nice.org.uk/guidance/ng180/chapter/recommendations"
+      },
+      {
+        "nombre": "NICE NG5. Conciliación y transferencia de medicamentos · consulta",
+        "anio": 2026,
+        "url": "https://www.nice.org.uk/guidance/ng5/chapter/Recommendations"
+      },
+      {
+        "nombre": "ICCAMS. Evaluación de la anemia quirúrgica · consulta",
+        "anio": 2026,
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/mid/NIHMS1836628/"
+      },
+      {
+        "nombre": "NICE NG24. Conservación de sangre y transfusión · consulta",
+        "anio": 2026,
+        "url": "https://www.nice.org.uk/guidance/ng24/resources/blood-transfusion-pdf-1837331897029#page=9"
+      },
+      {
+        "nombre": "OMS. Lista de verificación de la seguridad de la cirugía · consulta",
+        "anio": 2026,
+        "url": "https://www.who.int/docs/default-source/patient-safety/9789243598598-spa-checklist.pdf#page=1"
+      },
+      {
+        "nombre": "APSF. Deterioro ventilatorio asociado a opioides · consulta",
+        "anio": 2026,
+        "url": "https://www.apsf.org/article/monitoring-for-opioid-induced-respiratory-depression/"
       }
     ],
     "resumen": {
@@ -1551,6 +2534,10 @@
           "puntos": [
             "En el adulto hospitalizado, valora el riesgo de tromboembolia venosa y el riesgo hemorrágico. Considera antecedentes, movilidad, procedimiento, fármacos y función renal. Reevalúa cuando cambie la situación.",
             "Las medidas mecánicas y farmacológicas tienen indicaciones y limitaciones propias. La selección y el momento deben coordinarse con el equipo quirúrgico y anestésico según el protocolo local."
+          ],
+          "rotulos": [
+            "Riesgos en paralelo",
+            "Elección del método"
           ]
         },
         {
@@ -1558,6 +2545,10 @@
           "puntos": [
             "En cirugía limpia con implante se recomienda profilaxis antibiótica. Verifica alergias, protocolo institucional y momento de administración para lograr cobertura al realizar la incisión.",
             "Si se anticipa pérdida de sangre, revisa hemoglobina y estudia la causa de la anemia con tiempo suficiente cuando sea posible. Planifica con el equipo cómo reducir pérdidas y qué recursos podrían necesitarse."
+          ],
+          "rotulos": [
+            "Cobertura del implante",
+            "Reserva hematológica"
           ]
         },
         {
@@ -1565,7 +2556,135 @@
           "puntos": [
             "La analgesia multimodal combina estrategias con mecanismos complementarios. Considera función renal, riesgo hemorrágico, fragilidad, medicación habitual y preferencias.",
             "Además del dolor en reposo, pregunta por dolor al movimiento y vigila efectos adversos. Define con la persona un objetivo funcional alcanzable, como participar en la rehabilitación indicada."
+          ],
+          "rotulos": [
+            "Analgesia multimodal",
+            "Meta funcional"
           ]
+        },
+        {
+          "titulo": "Reconstruye la medicación real",
+          "puntos": [
+            "Imagina que el expediente dice que la persona toma un anticoagulante por la noche. Ella recuerda haberlo tomado al desayunar. Pregunta por el nombre, la presentación, la dosis, la vía, el motivo y la hora de la última toma. Registra qué dato sigue siendo incierto.",
+            "Pide los envases, consulta la receta disponible y escucha a quien administra los medicamentos en casa. Incluye los productos sin receta, remedios y tratamientos intermitentes. Una caja cerrada demuestra que hubo una dispensación. La entrevista aclara si el medicamento llegó a tomarse.",
+            "Ante una alergia registrada como desconocida, pregunta qué ocurrió, cuánto tardó en aparecer la reacción y qué atención requirió. Deja visible la duda si la información es insuficiente. Para seleccionar la profilaxis, el equipo necesita conocer la reacción además del nombre del fármaco.",
+            "Comunica a anestesia y cirugía las dos versiones sobre la última dosis. Aclaren la indicación original y la función renal, quién decidirá la conducta perioperatoria y cómo se documentará la reanudación. Una hora estimada puede cambiar la seguridad de una técnica neuroaxial."
+          ],
+          "rotulos": [
+            "Pregunta por el último día en casa",
+            "Contrasta dos fuentes",
+            "Aclara la reacción",
+            "Cierra la discrepancia"
+          ],
+          "figura": {
+            "archivo": "evaluacion-pre-lista",
+            "descripcion": "El recorrido de una discrepancia empieza en la entrevista y termina cuando el equipo confirma el plan."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "¿Qué anotas mientras buscas la receta?",
+            "respuesta": "Identifica las dos fuentes, el dato en conflicto y quién lo verificará. Evita registrar como confirmada una hora que nadie ha podido corroborar."
+          }
+        },
+        {
+          "titulo": "Un cambio antes de entrar a quirófano",
+          "puntos": [
+            "Una persona con artroplastia planeada tuvo trombosis venosa profunda hace tres años. Desde ayer apenas camina. Identifica qué antecedente indica trombosis previa y cuál describe su movilidad actual. Valora ambos junto con el procedimiento y el riesgo de sangrado mediante la herramienta institucional.",
+            "En la visita se detecta un sangrado nuevo. Atiende la situación aguda y comunica el hallazgo de inmediato. Revisa el plan preventivo con el equipo antes de ejecutar la siguiente indicación. El antecedente trombótico sigue siendo relevante mientras se esclarece el origen y la gravedad de la hemorragia.",
+            "Si se contemplan medias antiembólicas, verifica primero la circulación arterial, la sensibilidad, la integridad de la piel y la talla. La sospecha de enfermedad arterial periférica contraindica esas medias. Cada dispositivo de compresión requiere su propia evaluación de seguridad.",
+            "Al regresar de quirófano pueden cambiar el sangrado, la movilidad o la técnica anestésica prevista. En el pase identifica qué medida se está usando, cómo se vigila y cuándo toca revisar de nuevo su indicación. Si hay catéter neuroaxial, acuerda los tiempos con anestesia."
+          ],
+          "rotulos": [
+            "Antes del cambio",
+            "Una hora después",
+            "También importa la piel",
+            "Regreso a la sala"
+          ],
+          "figura": {
+            "archivo": "evaluacion-pre-flujo",
+            "descripcion": "Dos caminos ante una nueva señal de sangrado. Ambos terminan en una reevaluación con responsable y momento definidos."
+          }
+        },
+        {
+          "titulo": "La incisión como referencia",
+          "puntos": [
+            "En una artroplastia limpia verifica la indicación preventiva, las alergias y el antibiótico previsto por el protocolo local. Confirma con la persona responsable cuánto tarda la infusión. La hora de escribir una orden puede ser muy diferente de la hora en que se administra.",
+            "El equipo anticipa la profilaxis para que el antibiótico pueda alcanzar el tejido antes de limitar el flujo sanguíneo. Expresa el orden de los eventos en voz alta y comprueba el registro. Calcula la anticipación según las características del medicamento.",
+            "El equipo confirma identidad, sitio y procedimiento. Cuando se pregunta por la profilaxis, responde con el producto, el momento real de administración y cualquier incidencia. Si el registro está vacío, aclara lo ocurrido antes de avanzar. Distingue una dosis omitida de una dosis administrada que aún no se ha documentado.",
+            "Compara el tiempo transcurrido con el intervalo de repetición específico del antibiótico. Su vida media influye en esa decisión. Deja asignada a una persona la verificación durante el procedimiento y documenta cualquier dosis adicional según el protocolo."
+          ],
+          "rotulos": [
+            "Antes de la inducción",
+            "Antes de inflar el torniquete",
+            "En la pausa de seguridad",
+            "Durante una cirugía larga"
+          ],
+          "figura": {
+            "archivo": "evaluacion-pre-tiempo",
+            "descripcion": "Secuencia de coordinación entre inducción, torniquete, incisión y revisión durante una cirugía prolongada."
+          },
+          "pasos": true,
+          "ejercicio": {
+            "pregunta": "El torniquete ya está preparado y la infusión sigue pendiente. ¿Qué falta coordinar?",
+            "respuesta": "Avisa al equipo antes del inflado. Hay que confirmar que el tiempo de administración permita la llegada del antibiótico al tejido que se va a intervenir."
+          }
+        },
+        {
+          "titulo": "Lee la anemia en contexto",
+          "puntos": [
+            "En una artroplastia electiva quedan varias semanas para estudiar una hemoglobina baja. Revisa resultados previos, volumen de los glóbulos rojos, historia de pérdidas y comorbilidades. Pregunta si se trata de una caída reciente o de un hallazgo persistente. Esa diferencia dirige el estudio.",
+            "La ferritina aporta información sobre las reservas de hierro y la saturación de transferrina ayuda a estimar su disponibilidad. La inflamación puede elevar la ferritina. Por eso una cifra conservada en una persona con inflamación requiere interpretación conjunta con otros indicadores de hierro.",
+            "Si se confirma deficiencia de hierro, busca el origen de la pérdida o del aporte insuficiente. Si los estudios de hierro no la explican, considera otras causas, como enfermedad renal o deficiencias nutricionales. Coordina con el equipo la corrección dirigida y el seguimiento.",
+            "El tiempo disponible cambia la estrategia. Obtén la información que pueda modificar el manejo inmediato en paralelo con la preparación quirúrgica. Documenta qué parte del estudio queda pendiente y quién la completará durante la hospitalización o después del egreso."
+          ],
+          "rotulos": [
+            "Separa detección y causa",
+            "Interpreta dos datos juntos",
+            "Sigue el hallazgo",
+            "Si la cirugía es urgente"
+          ],
+          "figura": {
+            "archivo": "evaluacion-pre-anemia",
+            "descripcion": "La hemoglobina identifica el problema. Los antecedentes y los estudios dirigidos orientan hacia su causa."
+          }
+        },
+        {
+          "titulo": "Anticipa una pérdida importante",
+          "puntos": [
+            "Piensa en una reconstrucción pélvica compleja. Pregunta al cirujano qué pérdida anticipa y contrástala con la reserva del paciente. Revisa los estudios de compatibilidad requeridos, la disponibilidad real de componentes y las preferencias de la persona respecto a la transfusión.",
+            "Si se prevé una pérdida muy elevada, discutan si procede recuperar sangre del campo quirúrgico para procesarla y reinfundirla. Esto exige equipo y personal entrenado. Revisen también el uso de ácido tranexámico de acuerdo con las indicaciones, contraindicaciones y el protocolo institucional.",
+            "Informa la pérdida estimada, las medidas utilizadas, la evolución clínica y los controles pendientes. En caso de sangrado activo e inestabilidad se requiere una respuesta inmediata conforme al protocolo de hemorragia. Una sola cifra de hemoglobina puede ocultar la urgencia del cuadro."
+          ],
+          "rotulos": [
+            "Antes de entrar",
+            "Durante la intervención",
+            "Al entregar al paciente"
+          ],
+          "figura": {
+            "archivo": "evaluacion-pre-sangre",
+            "descripcion": "Tres momentos para coordinar la conservación de sangre y comunicar el plan de contingencia."
+          },
+          "ejercicio": {
+            "pregunta": "¿Qué aporta el banco de sangre antes de la cirugía?",
+            "respuesta": "Puede confirmar qué estudios faltan y qué componentes compatibles estarán disponibles. Esa información permite anticipar dificultades antes de que se presente una pérdida importante."
+          }
+        },
+        {
+          "titulo": "Ensaya un pase de recuperación",
+          "puntos": [
+            "La indicación autoriza sentarse al borde de la cama con ayuda. En reposo la persona califica el dolor en dos de diez. Al intentar incorporarse llega a ocho y tiene que detenerse. Registra ambos valores, la tarea, la asistencia y el motivo por el que se interrumpió.",
+            "Antes de proponer un cambio, pregunta dónde duele y qué pasó desde la cirugía. Explora causas de dolor inesperado. Si recibió opioides, comprueba el estado de alerta y la respiración. Una somnolencia progresiva o respiración anormal exige valoración y respuesta inmediatas.",
+            "Después de revisar el plan analgésico y cuando sea seguro, repite la misma tarea con apoyo. Si ahora tolera sentarse y permanece alerta, puedes describir una ganancia funcional concreta. Comunica al siguiente turno qué actividad se permite, qué se consiguió y qué falta vigilar."
+          ],
+          "rotulos": [
+            "Define una tarea permitida",
+            "Revisa beneficio y tolerancia",
+            "Comprueba el resultado"
+          ],
+          "figura": {
+            "archivo": "evaluacion-pre-funcion",
+            "descripcion": "Dos mediciones del mismo paciente. El dolor en movimiento y la vigilancia de efectos adversos guían la nueva valoración."
+          }
         }
       ],
       "perlas": [
@@ -1891,7 +3010,68 @@
     },
     "ilustracion": "Equilibra riesgo de trombosis y sangrado. El plan incluye prevenir infección, anticipar pérdidas y acordar objetivos de analgesia.",
     "video": {
-      "segundos": 125
-    }
+      "segundos": 763,
+      "capitulos": [
+        {
+          "titulo": "Punto de partida",
+          "inicio": 0.0
+        },
+        {
+          "titulo": "Contrasta trombosis y sangrado",
+          "inicio": 18.52
+        },
+        {
+          "titulo": "Anticipa infección y pérdida de sangre",
+          "inicio": 50.07
+        },
+        {
+          "titulo": "Acuerda objetivos funcionales",
+          "inicio": 80.2
+        },
+        {
+          "titulo": "Reconstruye la medicación real",
+          "inicio": 109.13
+        },
+        {
+          "titulo": "Un cambio antes de entrar a quirófano",
+          "inicio": 205.37
+        },
+        {
+          "titulo": "La incisión como referencia",
+          "inicio": 286.82
+        },
+        {
+          "titulo": "Lee la anemia en contexto",
+          "inicio": 382.02
+        },
+        {
+          "titulo": "Anticipa una pérdida importante",
+          "inicio": 459.55
+        },
+        {
+          "titulo": "Ensaya un pase de recuperación",
+          "inicio": 538.44
+        },
+        {
+          "titulo": "Caso · Un riesgo que cambia",
+          "inicio": 599.22
+        },
+        {
+          "titulo": "Preguntas de repaso",
+          "inicio": 679.29
+        },
+        {
+          "titulo": "Para recordar",
+          "inicio": 748.27
+        }
+      ],
+      "version": 2
+    },
+    "repasoClase": [
+      1,
+      3,
+      5,
+      8
+    ]
   }
 ]

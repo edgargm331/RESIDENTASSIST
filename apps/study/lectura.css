@@ -91,7 +91,20 @@ body .topic:active { background:var(--gold-soft); }
 #tema-body .atlas-lesson .reader-text { max-width:var(--measure); margin:auto; }
 .study-figure { margin:1.1em auto .3em; max-width:720px; }
 .study-figure button { width:100%; color:var(--text); display:block; padding:0; background:transparent; border:0; cursor:zoom-in!important; position:relative; }
+.reader-credit { display:block; margin-block:6px; font-size:max(.82em,.95rem); }
 .study-figure img { display:block; width:100%; height:auto; border-radius:14px; background:#14232b; }
+.study-figure:has(.reader-credit) img { object-fit:contain; max-height:68dvh; }
+.par-estudio { margin:1em auto; max-width:720px; }
+.par-estudio .study-figure img { height:clamp(255px,min(100vw,58dvh),540px); object-fit:contain; }
+#tema-body .sum-sec .par-estudio .study-figure { margin:.45em auto; }
+.elegir-vista { display:flex; flex-wrap:wrap; gap:6px; }
+.elegir-vista button { flex:1 1 7em; font:inherit; font-size:max(.86em,1rem); line-height:1.25; font-weight:650; border-radius:12px; border:1px solid var(--borde-lectura); background:var(--card); color:var(--text); padding:.46em; min-height:46px; white-space:normal; }
+.elegir-vista button[aria-pressed="true"] { background:var(--tinta-lectura); color:var(--card); }
+@media print {
+  .par-estudio .foto-estudio:not(.original) { display:none!important; }
+  .par-estudio .foto-estudio.original { display:block!important; }
+  .par-estudio .study-figure img { height:auto; max-height:10cm; }
+}
 .study-figure figcaption { font-size:.91em; line-height:1.52; margin:9px 0 5px; color:var(--text-2); }
 .zoom-prompt { position:absolute; right:8px; bottom:8px; border-radius:8px; display:grid; place-items:center; background:#0c191e; border:1px solid #638483; color:white; width:38px; height:38px; }
 .zoom-prompt .ic { width:21px; height:21px; }

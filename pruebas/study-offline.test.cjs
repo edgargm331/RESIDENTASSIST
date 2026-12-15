@@ -17,7 +17,7 @@ async function install(corrupt) {
   const requests = [], deleted = [], writes = new Map(), listeners = {};
   let essential;
   const previous = { './galeria/uno.mp4': 'uno', './galeria/dos.mp4': 'anterior' };
-  const current = { './galeria/uno.mp4': 'uno', './galeria/dos.mp4': 'dos', './galeria/tres.png': 'tres' };
+  const current = { './galeria/uno.mp4': 'uno', './galeria/dos.mp4': 'dos', './galeria/tres.png': 'tres', './galeria/cuatro.jpg': 'cuatro' };
   const hashes = Object.fromEntries(Object.entries(current).map(([k, s]) => [k, createHash('sha256').update(s).digest('hex')]));
   const context = {
     crypto: webcrypto,
@@ -52,7 +52,7 @@ async function install(corrupt) {
     assert.deepEqual(deleted, []);
     assert.deepEqual(Object.fromEntries(writes), current);
     assert.deepEqual(essential, ['./index.html']);
-    assert.deepEqual(requests.sort(), ['./galeria/dos.mp4', './galeria/tres.png']);
+    assert.deepEqual(requests.sort(), ['./galeria/cuatro.jpg', './galeria/dos.mp4', './galeria/tres.png']);
   }
 }
 test('Estudio reutiliza los bytes verificados y descarga solo medios nuevos o modificados', () => install(false));

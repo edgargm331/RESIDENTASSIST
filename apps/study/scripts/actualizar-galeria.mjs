@@ -11,8 +11,8 @@ const dir = join(study, 'galeria');
 const files = readdirSync(dir, { withFileTypes: true }).filter(d => d.isFile()).map(d => d.name).sort();
 const digests = {};
 for (const name of files) {
-  if (!/^[a-z0-9-]+\.(json|mp4|vtt|svg|png)$/.test(name)) throw Error('Recurso inesperado ' + name);
-  if (/\.(mp4|png)$/.test(name)) {
+  if (!/^[a-z0-9-]+\.(json|mp4|vtt|svg|png|jpg)$/.test(name)) throw Error('Recurso inesperado ' + name);
+  if (/\.(mp4|png|jpg)$/.test(name)) {
     const bytes = readFileSync(join(dir, name));
     digests['./galeria/' + name] = createHash('sha256').update(bytes).digest('hex');
   }

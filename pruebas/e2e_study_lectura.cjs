@@ -119,8 +119,43 @@ const base = process.env.BASE || 'http://127.0.0.1:8111';
     await lab.locator('.lab-reset').click();
     assert.equal((await valores(lab))[1], 'Fluencia');
     await page.click('#tema-back');
+    lab = await abrirEjercicio('evaluacion-radiologia-fracturas', 'R1-2');
+    assert.deepEqual(await valores(lab), ['25 %', '0°']);
+    await mover(lab, 'Traslación', 10);
+    await mover(lab, 'Angulación', 15);
+    assert.deepEqual(await valores(lab), ['50 %', '15°']);
+    await lab.locator('.lab-reset').click();
+    assert.deepEqual(await valores(lab), ['25 %', '0°']);
+    await page.click('#tema-back');
+    await page.setViewportSize({ width: 320, height: 650 });
+    await page.click('#temario-list [data-slug="evaluacion-imagen-musculoesqueletica"]');
+    const pares = page.locator('.par-estudio');
+    assert.equal(await pares.count(), 6);
+    for (const [i, archivo] of [[0, 'tc'], [2, 'dp'], [4, 'eco-corto']]) {
+      const par = pares.nth(i);
+      await par.locator('button[data-vista="1"]').click();
+      assert.equal(await par.locator('button[aria-pressed="true"]').getAttribute('data-vista'), '1');
+      const foto = par.locator('.foto-estudio:visible');
+      assert.equal(await foto.locator('img').getAttribute('src'), './galeria/evaluacion-img-' + archivo + '.jpg');
+      assert(await foto.locator('img').evaluate(async img => { await img.decode(); return img.naturalWidth > 80; }));
+      const enlace = await foto.locator('.reader-credit a').first().getAttribute('href');
+      await par.evaluate(el => el.scrollIntoView({block:'start'}));
+      await screen('par-' + archivo);
+      await foto.locator('[data-ampliar]').click();
+      assert.equal(await page.locator('#visor-caption a').first().getAttribute('href'), enlace);
+      await page.locator('#visor-imagen').evaluate(img => img.decode());
+      assert((await page.locator('#visor-imagen').boundingBox()).height <= 420);
+      await page.click('#visor-mas');
+      await screen('visor-' + archivo);
+      await page.click('#visor-cerrar');
+      await par.locator('button[data-vista="0"]').click();
+      assert.notEqual(await foto.locator('.reader-credit a').first().getAttribute('href'), enlace);
+    }
+    await page.click('#tema-back');
     for (const [slug, grupo, respuestas] of [
       ['bases-miembro-superior','R1-1',[2,0,1]], ['bases-miembro-inferior','R1-1',[1,0,2]],
+      ['evaluacion-historia-ortopedica','R1-2',[1,0,3,2]], ['evaluacion-exploracion-regional','R1-2',[2,0,1]],
+      ['evaluacion-imagen-musculoesqueletica','R1-2',[2,0,1]], ['evaluacion-valoracion-preoperatoria','R1-2',[0,2,1]],
       ['trauma-compartimental','R1-4',[1,0]], ['trauma-embolia-vascular','R1-4',[1,2]]
     ]) {
       lab = await abrirEjercicio(slug, grupo);

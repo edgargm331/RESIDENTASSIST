@@ -86,49 +86,60 @@ test('Veinte lecciones educativas, separadas del banco clínico y disponibles of
       if (s.ejercicio) expected.push(s.ejercicio.pregunta, s.ejercicio.respuesta);
       if (s.figura) {
         const img = s.figura.archivo + '.' + (s.figura.formato || 'svg');
-        assert.match(img, /^[a-z0-9-]+\.(svg|png)$/);
+        assert.match(img, /^[a-z0-9-]+\.(svg|png|jpg)$/);
         assert(fs.existsSync(path.join(root, 'galeria', img)), img);
         assert(s.figura.descripcion.length > 12);
+        const f = s.figura;
+        if (f.grupo) {
+          const views = t.resumen.secciones.map(row => row.figura).filter(a => a?.grupo === f.grupo);
+          assert(views.length >= 2 && views.every(a => a.vista), img);
+          assert.equal(new Set(views.map(a => a.vista)).size, views.length);
+        }
+        if (f.formato === 'jpg' || f.credito) {
+          const c = f.credito;
+          assert(c && c.autor && c.titulo && c.licencia, img);
+          assert.match(c.fuente, /^https:\/\/commons\.wikimedia\.org\/wiki\/File(?::|%3A)/);
+          assert.match(c.url, /^https:\/\/creativecommons\.org\/(?:publicdomain|licenses)\//);
+        }
       }
     }
-    if (t.video.version === 2) {
-      assert(duration >= 600, t.slug);
-      assert(spoken.split(/\s+/).length >= 1250, t.slug);
-      const caps = t.video.capitulos;
-      assert.equal(caps[0].inicio, 0);
-      assert(caps.every((c, i) => c.titulo && c.inicio < duration && (!i || c.inicio > caps[i - 1].inicio)));
-      assert(t.resumen.secciones.every(s => caps.some(c => c.titulo === s.titulo)));
-      assert(t.resumen.secciones.filter(s => s.figura).length >= 3, t.slug);
-      expected.push('Caso de aplicación. ' + t.caso.titulo);
-      const seen = new Set();
-      let node = t.caso.nodos[t.caso.inicio];
-      while (!node.fin) {
-        assert(!seen.has(node));
-        seen.add(node);
-        expected.push(node.texto, ...node.opciones.map((op, j) => 'Opción ' + (j + 1) + '. ' + op.t));
-        const pos = node.opciones.findIndex(op => op.ok);
-        const ok = node.opciones[pos];
-        expected.push('La respuesta correcta es la opción ' + (pos + 1) + '. ' + ok.fb, ...node.opciones.filter(o => !o.ok).map(o => o.fb));
-        node = t.caso.nodos[ok.ir];
-      }
-      expected.push(node.texto);
-      for (const n of t.repasoClase || []) {
-        const q = t.preguntas[n - 1];
-        const answer = q.opciones.find(opt => opt.ok);
-        expected.push(q.pregunta, answer.t + '. ' + answer.e);
-      }
-      let last = 0, voice = 0;
-      function sec(ts) {
-        return ts.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
-      }
-      for (const [, a, b] of vtt.matchAll(/^([\d:.]+) --> ([\d:.]+)$/gm)) {
-        const start = sec(a), end = sec(b);
-        assert(start >= last && end > start && end <= duration + .05);
-        voice += end - start;
-        last = end;
-      }
-      assert(voice >= 600 && duration - last < 2, t.slug);
+    assert.equal(t.video.version, 2, t.slug);
+    assert(duration >= 600, t.slug);
+    assert(spoken.split(/\s+/).length >= 1250, t.slug);
+    const caps = t.video.capitulos;
+    assert.equal(caps[0].inicio, 0);
+    assert(caps.every((c, i) => c.titulo && c.inicio < duration && (!i || c.inicio > caps[i - 1].inicio)));
+    assert(t.resumen.secciones.every(s => caps.some(c => c.titulo === s.titulo)));
+    assert(t.resumen.secciones.filter(s => s.figura).length >= 3, t.slug);
+    expected.push('Caso de aplicación. ' + t.caso.titulo);
+    const seen = new Set();
+    let node = t.caso.nodos[t.caso.inicio];
+    while (!node.fin) {
+      assert(!seen.has(node));
+      seen.add(node);
+      expected.push(node.texto, ...node.opciones.map((op, j) => 'Opción ' + (j + 1) + '. ' + op.t));
+      const pos = node.opciones.findIndex(op => op.ok);
+      const ok = node.opciones[pos];
+      expected.push('La respuesta correcta es la opción ' + (pos + 1) + '. ' + ok.fb, ...node.opciones.filter(o => !o.ok).map(o => o.fb));
+      node = t.caso.nodos[ok.ir];
     }
+    expected.push(node.texto);
+    for (const n of t.repasoClase || []) {
+      const q = t.preguntas[n - 1];
+      const answer = q.opciones.find(opt => opt.ok);
+      expected.push(q.pregunta, answer.t + '. ' + answer.e);
+    }
+    let last = 0, voice = 0;
+    function sec(ts) {
+      return ts.split(':').reduce((sum, n) => sum * 60 + Number(n), 0);
+    }
+    for (const [, a, b] of vtt.matchAll(/^([\d:.]+) --> ([\d:.]+)$/gm)) {
+      const start = sec(a), end = sec(b);
+      assert(start >= last && end > start && end <= duration + .05);
+      voice += end - start;
+      last = end;
+    }
+    assert(voice >= 600 && duration - last < 2, t.slug);
     expected.push('Para recordar', ...t.resumen.perlas);
     assert.equal(spoken, expected.join(' ').replace(/\s+/g, ' '), t.slug);
     assert(movie.length > 100000);

@@ -6,6 +6,34 @@
   const format = new Intl.NumberFormat("es-MX", { maximumFractionDigits: 4 });
   const n = valor => format.format(valor);
   const simuladores = {
+    "evaluacion-rx-medidas": {
+      titulo: "Mueve el fragmento distal",
+      instruccion: "El fragmento proximal está a la izquierda y mide 20 mm de ancho. Lleva la traslación a 10 mm y luego modifica solo el ángulo. ¿Cambia el porcentaje?",
+      variables: [["Traslación", "mm", 0, 20, 1, 5], ["Angulación", "°", 0, 25, 1, 0]],
+      modelo: "Proyección esquemática. La separación fija facilita la lectura de los ejes. Este modelo no define criterios de tratamiento.",
+      evaluar([d, angulo]) {
+        const y = 60 + d * 2;
+        const giro = "rotate(" + -angulo + " 245 " + y + ")";
+        return {
+          grafica: `<path d="M19 40H214V80H19Z" fill="#f7e3be"/>
+            <path d="M19 60H214" stroke="#ac774b" stroke-width="18"/>
+            <path d="M14 60H467" stroke="#88c6ff" stroke-width="3" stroke-dasharray="9 5"/>
+            <g transform="${giro}">
+              <rect x="245" y="${y-20}" width="201" height="40" fill="#f7e3be"/>
+              <path d="M245 ${y}h201" stroke="#ac774b" stroke-width="18"/>
+              <path d="M238 ${y}h220" stroke="#73e1c5" stroke-width="4"/>
+            </g>
+            <path d="M230 60V${y}" stroke="#ff9e89" stroke-width="4"/>
+            <circle cx="230" cy="60" r="4" fill="#88c6ff"/>
+            <circle cx="230" cy="${y}" r="4" fill="#73e1c5"/>
+            <text x="107" y="133">Proximal</text><text x="352" y="147">Distal</text>`,
+          resultados: [["Traslación", n(5 * d) + " %"], ["Ángulo entre ejes", n(angulo) + "°"]],
+          razon: n(d) + " mm ÷ 20 mm × 100 = " + n(d * 5) + " %. " +
+            (angulo ? "Al girar sobre el centro del extremo distal cambia la dirección del eje verde. La distancia medida en el trazo se conserva." :
+              "Los ejes son paralelos. El fragmento puede trasladarse aunque la angulación sea cero.")
+        };
+      }
+    },
     "bases-bio-barras": {
       titulo: "Ensaya una barra a tracción",
       instruccion: "Duplica el área. Después duplica también la longitud. ¿En qué momento vuelves a la rigidez inicial?",
@@ -126,6 +154,43 @@
 
   // Casos cerrados para razonar con los ejemplos de las láminas. Sin captura de datos clínicos.
   const retos = {
+    "evaluacion-historia-fuerza": {
+      titulo: "Distingue los grados de fuerza",
+      opciones: ["Grado 2", "Grado 3", "Grado 4", "No valorable"],
+      ejemplos: [
+        ["Completa el movimiento contra gravedad. Al añadir una resistencia mínima ya no logra mantenerlo.", 1, "Vence la gravedad, pero no la resistencia adicional."],
+        ["Completa todo el arco solo con el antebrazo apoyado, sin que el examinador lo impulse.", 0, "Consigue mover el segmento al eliminar el efecto de la gravedad."],
+        ["El dolor impide siquiera comenzar la prueba y no fue posible explorar la contracción.", 3, "Registra la limitación. No se ha demostrado ausencia de contracción."],
+        ["Completa el arco contra gravedad y resiste una presión moderada. La fuerza es menor de lo esperado en una prueba válida.", 2, "Supera resistencia sin alcanzar la fuerza normal esperada."]
+      ]
+    },
+    "evaluacion-region-lachman": {
+      titulo: "Asocia el hallazgo con la maniobra",
+      opciones: ["Arco doloroso", "Phalen", "Lachman"],
+      ejemplos: [
+        ["En la rodilla explorada con seguridad, la tibia se desplaza más hacia delante y el tope es menos firme.", 2, "La comparación de traslación anterior y tope orienta sobre el ligamento cruzado anterior."],
+        ["Al elevar el brazo por el costado, el dolor habitual aparece a mitad del recorrido y luego disminuye.", 0, "El patrón orienta la exploración de hombro. Por sí solo no identifica un tendón lesionado."],
+        ["Al mantener la muñeca flexionada, reaparece el hormigueo conocido en pulgar, índice y medio.", 1, "La distribución importa. Correlaciona el síntoma con el resto de la exploración del nervio mediano."]
+      ]
+    },
+    "evaluacion-img-dinamica": {
+      titulo: "Escoge la vista que responde la pregunta",
+      opciones: ["TC de muñeca", "RM de rodilla", "Ecografía dinámica"],
+      ejemplos: [
+        ["Necesitas ver si los tendones peroneos se desplazan justo al producirse un chasquido reproducible y seguro de explorar.", 2, "La observación en tiempo real permite correlacionar el movimiento con el síntoma."],
+        ["Tras las radiografías de una fractura de Barton, quieres delimitar la superficie ósea y la disposición de los fragmentos.", 0, "Revisa los cortes y las reconstrucciones multiplanares. La vista en 3D complementa el análisis."],
+        ["Quieres comparar en cortes sagitales el aspecto de la grasa de la rodilla en T1 y en una secuencia con supresión grasa.", 1, "La comparación depende de la secuencia. Confirma la orientación y el nivel de cada corte."]
+      ]
+    },
+    "evaluacion-pre-tiempo": {
+      titulo: "Ordena las verificaciones del quirófano",
+      opciones: ["Antes del inflado", "En la pausa", "Durante la cirugía"],
+      ejemplos: [
+        ["Se piensa usar torniquete y nadie ha comprobado que el antibiótico haya tenido tiempo de llegar al tejido. ¿Cuándo resolverlo?", 0, "Anticipa la infusión. El torniquete va a limitar el flujo hacia ese tejido."],
+        ["En una operación que se ha prolongado, toca comprobar el intervalo para repetir la dosis preventiva.", 2, "Verifica la hora real y el intervalo del fármaco en el protocolo local."],
+        ["El equipo hace la comprobación conjunta inmediatamente previa a la incisión. ¿En qué momento confirma sitio, procedimiento y profilaxis administrada?", 1, "En la pausa se comparte la información con todo el equipo y se aclaran discrepancias antes de continuar."]
+      ]
+    },
     "bases-superior-mano": {
       titulo: "¿Qué nervio explorarías?",
       opciones: ["Mediano", "Cubital", "Radial"],
