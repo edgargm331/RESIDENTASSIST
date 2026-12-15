@@ -1600,6 +1600,7 @@
     }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
+  <link rel="stylesheet" href="../../core/ra-pasos-1.0.css" />
 </head>
 <body class="dark">
   <!-- Iconos (estilo Lucide, trazo 2). Uso: <svg class="ic"><use href="#i-mic"/></svg> -->
@@ -3540,7 +3541,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v79 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v80 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3589,7 +3590,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v79</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v80</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3719,9 +3720,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (109 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (110 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (109)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (110)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3923,6 +3924,7 @@
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.2.js"></script>
   <script src="../../core/ra-sheet-1.0.js"></script>
+  <script src="../../core/ra-pasos-1.0.js"></script>
   <script src="../../core/ra-study-link-1.0.js"></script>
   <script>
     /* =======================================================
@@ -3933,8 +3935,8 @@
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "79",
-      versionLabel: "v79 Intuitiva",
+      version: "80",
+      versionLabel: "v80 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -4055,6 +4057,34 @@
         document.body.classList.toggle("notas-dock-open", show);
       }
 
+      /* v80 · Bloque 4: barra guiada del paciente activo (RAPasos 1.0). TyO no tiene la HC NOM-004 de RAHCUi: el paso 2 son las
+         escalas de Inicio. var: switchTab y updateFichaChip corren antes de montarla (initPasosV80). */
+      var raPasos = null;
+      function raPasosEtiqueta() {
+        const rec = loadFicha();
+        if (!rec || !fichaHasData(rec.data)) return "";
+        const f = rec.data;
+        const edad = f.edad !== "" && Number.isFinite(f.edad) ? f.edad + (f.edadUnidad === "m" ? " m" : " a") : "";
+        return [fichaInitials(f.nombre) || "Px", edad].filter(Boolean).join(" · ");
+      }
+      function initPasosV80() {
+        if (!window.RAPasos || raPasos) return;
+        const host = document.querySelector("main .tab-panel");
+        if (!host) return;
+        const mapa = { "tab-calc": "escalas", "tab-urg": "escalas", "tab-notas": "nota", "tab-rx": "receta" };
+        raPasos = window.RAPasos.mount({
+          host,
+          pasos: [
+            { id: "ficha", etiqueta: "Ficha", ir: () => openFichaModal() },
+            { id: "escalas", etiqueta: "Escalas", ir: () => switchTab("tab-calc") },
+            { id: "nota", etiqueta: "Nota", ir: () => switchTab("tab-notas") },
+            { id: "receta", etiqueta: "Receta y cierre", ir: () => switchTab("tab-rx") }
+          ],
+          paciente: raPasosEtiqueta,
+          actual: () => { const a = document.querySelector(".tab-panel.active"); return (a && mapa[a.id]) || ""; },
+          cierre: { etiqueta: "Enviar nota al Expediente", ir: () => raSendNotaToExpediente() }
+        });
+      }
       function switchTab(tabId) {
         document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -4065,6 +4095,7 @@
         if (btn) btn.classList.add("active");
         syncThumbDockVisibility(tabId);
         window.scrollTo({ top: 0, behavior: "smooth" });
+        if (raPasos) raPasos.refresh(); /* v80 · barra guiada */
       }
 
       function switchCalcPanel(calcKey) {
@@ -17252,6 +17283,7 @@
         if (typeof refreshDashboardHubv18 === "function") refreshDashboardHubv18();
         renderRxFichaBanner();
         try { renderReceta(); } catch (_) {}
+        if (raPasos) raPasos.refresh(); /* v80 · barra guiada */
       }
 
       function renderFichaList() {
@@ -17695,6 +17727,7 @@
           get "raLeerAtender"() { return raLeerAtender; },
           get "raItemDesdeAtender"() { return raItemDesdeAtender; },
           get "initAtenderV79"() { return initAtenderV79; },
+          get "raPasos"() { return raPasos; },
           get "FICHA_MAX_PATIENTS"() { return FICHA_MAX_PATIENTS; },
           get "normalizeGeminiAudioMime"() { return normalizeGeminiAudioMime; },
           get "notaPdfFileName"() { return notaPdfFileName; },
@@ -20181,6 +20214,7 @@
         ["Clasificación de fracturas v68", initClasifV68],
         ["Escriba clínico v71", initRaScribeV71],
         ["Viaje redondo v79", initAtenderV79],
+        ["Barra guiada v80", initPasosV80],
         ["Módulos v26", initModulesV26] /* siempre al final */
       ].forEach(([name, fn]) => runInit(name, fn));
 

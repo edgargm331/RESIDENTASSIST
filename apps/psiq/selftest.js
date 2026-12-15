@@ -583,6 +583,37 @@ window.RA_SELFTEST["psiq"] = function (__raAmbito) {
             return nueva.ini === "A.R.P." && nueva.edad === "40" && nueva.sexo === "F" && nueva.alergias === "Penicilinas" && nueva.dx === "Trastorno depresivo mayor" && nueva.rxPacienteId === "px_vr7" &&
               conNombre.p.ini === "A.R.P." && !/Ruiz|Prueba/.test(txt) && mismasIni.nueva === true && misma.nueva === false && misma.ficha.id === "px_1" && misma.ficha.edad === "41" &&
               raIniciales("Ana Ruiz Prueba") === "A.R.P." && raIniciales("a.r.p.") === "A.R.P." && !!document.getElementById("btn-consulta-expediente");
+          }],
+          ["v1.26 Bloque 4: barra guiada del paciente activo, solo iniciales (oculta sin paciente; Ficha → Escalas / HC → Nota → Receta y cierre) y «Historia Clínica» abre la HC NOM-004", () => {
+            if (!window.RAPasos || RAPasos.version !== "1.0.0" || !RAPasos.selfTest().every((x) => x.ok) || !raPasos || !raHc || typeof raHc.open !== "function") return false;
+            const pill = $("btn-nota-hc");
+            if (!pill || pill.dataset.ntype || !/NOM-004/.test(pill.textContent)) return false;
+            const prevFichas = LS.getRaw(STORAGE_KEYS.fichas, ""), prevAct = LS.getRaw(STORAGE_KEYS.activeFicha, ""), svOpen = raHc.open;
+            const panelActivo = document.querySelector(".tab-panel.active"), tabPrev = panelActivo ? panelActivo.id.replace(/^tab-/, "") : "escalas";
+            const on = () => (raPasos.el.querySelector(".rap-on") || {}).textContent || "";
+            let sinPx = false, inicio = false, medio = false, fin = false, abrioHc = 0;
+            try {
+              raHc.open = () => { abrioHc++; }; /* sin abrir la ventana: confirma que el paso 2 y la píldora llegan a la HC NOM-004 */
+              localStorage.removeItem(STORAGE_KEYS.fichas); LS.setRaw(STORAGE_KEYS.activeFicha, "");
+              raPasos.refresh(); sinPx = /hidden/.test(raPasos.el.className);
+              LS.set(STORAGE_KEYS.fichas, [{ id: "px_pasos", ts: Date.now(), ini: "J.P.", edad: "34", sexo: "M", cama: "", alergias: "", dx: "", pend: "" }]);
+              LS.setRaw(STORAGE_KEYS.activeFicha, "px_pasos");
+              switchTab("escalas");
+              inicio = !/hidden/.test(raPasos.el.className) && raPasos.el.querySelectorAll(".rap-paso").length === 4 && raPasos.el.querySelector(".rap-px").textContent === "J.P. · 34 a" &&
+                /Escalas \/ HC/.test(on()) && /Siguiente paso: Nota →/.test(raPasos.el.textContent);
+              raPasos.el.querySelector('.rap-paso[data-rap="1"]').click();
+              pill.click();
+              switchTab("notas");
+              medio = /Nota/.test(on()) && /Siguiente paso: Receta y cierre →/.test(raPasos.el.textContent);
+              switchTab("rx");
+              fin = /Receta y cierre/.test(on()) && /Guardar consulta en Expediente/.test((raPasos.el.querySelector(".rap-cierre") || {}).textContent || "");
+            } finally {
+              raHc.open = svOpen;
+              if (prevFichas) LS.setRaw(STORAGE_KEYS.fichas, prevFichas); else localStorage.removeItem(STORAGE_KEYS.fichas);
+              LS.setRaw(STORAGE_KEYS.activeFicha, prevAct);
+              switchTab(tabPrev);
+            }
+            return sinPx && inicio && medio && fin && abrioHc === 2;
           }]
       ];
         return tests;

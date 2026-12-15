@@ -55,7 +55,7 @@ La bóveda única es el Recetario (cifrado AES-GCM con PIN). Las especialidades 
 | C (2/3, hecho) | GyO `v1.29`, MI `v1.29`, Pedi `v1.33`, Cx `v1.29` + Recetario `v1.50` | `patch_viaje_redondo_b.py`: ficha nueva con los campos de cada app. |
 | C (3/3, parte 1, hecho) | UCI `v1.17`, Radio `v1.19` + Recetario `v1.51` | `patch_viaje_redondo_c.py`: solo ida y nota/informe de vuelta (no hacen receta). |
 | C (3/3, parte 2) | Psiq `v1.25` + Recetario `v1.52` y Urg `v1.24` + Recetario `v1.53` (hecho; a Psiq y Urg solo iniciales, búsqueda por `pacienteId`). Geri `v1.26` + Recetario `v1.54` y Anest `v1.27` + Recetario `v1.55` (hecho, solo iniciales). TyO `v79` + Recetario `v1.56` (hecho, §5). **Fase C completa: 15 de 15** | Receptor `#atender`, `rxPacienteId` en la ficha, `pacienteId` en los borradores y el botón de consulta completa. Orden sugerido por plantilla: A (gyo, mi, pedi, cx, orl, oftalmo, derma, uci, radio), B (psiq), C (urg, ES5), D (geri), E (anest) y TyO. Al publicar cada una se agrega a `ATENDER_APPS` del Recetario. |
-| D | Recetario + apps | `ra-hc-borrador`: HC NOM-004 de la especialidad hacia `ra_v1_receta_hc`. |
+| D | Recetario `v1.57` + MG `v1.22` (piloto); luego las 12 apps con `RAHCUi` | `ra-hc-borrador`: HC NOM-004 de la especialidad hacia `ra_v1_receta_hc` (detalle en §6). |
 
 ## 5. TyO (hecho en `v79`; se dejan los cuidados como referencia)
 
@@ -73,3 +73,27 @@ TyO no arma `ra-receta-borrador`; por eso la vuelta es solo la nota con `pacient
 - Mismo dispositivo y mismo origen. Va por `sessionStorage` (por pestaña), caduca en 10 minutos y se borra al leer. No pasa por la nube ni por la IA.
 - La especialidad ya guardaba en su ficha local nombre, edad, sexo, peso y alergias. El viaje solo evita volver a escribirlos.
 - El `pacienteId` es un identificador interno opaco del Recetario (`px_…`). No identifica a nadie fuera de este teléfono.
+
+## 6. Fase D: la Historia clínica NOM-004 de la especialidad al Expediente (`ra-hc-borrador`)
+
+**Por qué:** la HC que el médico llena en la especialidad (MG con su HC propia; las otras 12 con `RAHCUi 1.0`) vive 24 h en el teléfono y se pierde con la ficha. El Expediente del Recetario guarda **una HC cifrada por paciente** (`ra_v1_receta_hc`, folio `HC-000001`, esquema `RAHC 1.0`, el mismo de las especialidades).
+
+**Contrato `ra-hc-borrador 1.0.0`** en `sessionStorage["ra_v1_receta_hc_inbox"]` (clave del Recetario; ≤ 64 KB; caduca en 10 minutos; se borra al leer):
+
+```json
+{
+  "formato": "ra-hc-borrador", "version": "1.0.0", "id": "hcb_xxxxxxxxxx",
+  "creado": "ISO", "expira": "ISO (creado + 10 min)",
+  "origen": { "app": "mg", "nombre": "MG Assist", "version": "1.22" },
+  "paciente": { "pacienteId": "px_… (opcional)", "nombre": "solo en apps que guardan nombre", "iniciales": "J.P.", "edad": 34, "sexo": "F" },
+  "hc": { "…documento RAHC 1.0 normalizado; identificacion.extendida = null; sin firma (la pone el Recetario al guardar)…" }
+}
+```
+
+- **Salida (especialidad):** en «Guardar consulta completa en Expediente» aparece «Incluir la Historia clínica NOM-004 (n/12 apartados)» solo si el paciente activo tiene HC guardada (marcada; el médico la puede quitar). En UCI, Radio y Anest, que no tienen consulta completa, va en «Enviar nota al Expediente». TyO no tiene HC NOM-004.
+- **Entrada (Recetario, `#modal-hc-import`):** después de la nota (y de la receta, si venía), el Recetario abre la HC pendiente de la misma especialidad. Busca al paciente por `pacienteId`; si no, por nombre (apps con nombre); en las apps de solo iniciales hay que elegirlo. Muestra qué apartados trae.
+  - **El paciente no tiene HC en el Expediente:** «Guardar como Historia clínica».
+  - **Ya tiene HC:** «Completar solo lo que falta» (predeterminado: llena los apartados vacíos o «no interrogado» y agrega la extensión de la especialidad, sin tocar lo que ya estaba) o «Reemplazar la del Expediente» (pide confirmar en una hoja propia, sin `confirm` nativo).
+  - Se guarda con `saveHcRecord` (cifrado, misma firma del médico del Perfil). Nada se guarda sin que el médico toque el botón.
+- **Privacidad:** igual que la nota: mismo teléfono y origen, `sessionStorage`, 10 minutos, se borra al leer, sin nube ni IA. En Psiq, Urg, Geri y Anest la HC lleva solo iniciales en la identificación.
+- **Orden:** Recetario `v1.57` (receptor) + MG `v1.22` (emisor piloto); después las apps con `RAHCUi` por tandas (plantilla A; luego Psiq, Urg, Geri y Anest).

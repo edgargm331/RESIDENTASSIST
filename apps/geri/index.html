@@ -48,7 +48,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.26 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.27 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1637,6 +1637,7 @@
     .nota-origen .btn { justify-self: start; }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
+  <link rel="stylesheet" href="../../core/ra-pasos-1.0.css" />
 </head>
 <body class="dark">
   <!-- Sprite SVG interno (100 % offline) -->
@@ -1697,7 +1698,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.26</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.27</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2907,7 +2908,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.26 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.27 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -3063,9 +3064,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (85 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (86 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 85 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 86 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -3147,6 +3148,7 @@
   <!-- Aviso flotante (Toast) -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="../../core/ra-sheet-1.0.js"></script>
+  <script src="../../core/ra-pasos-1.0.js"></script>
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.2.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
@@ -3951,11 +3953,33 @@
       try { localStorage.setItem(KEYS.THEME, isLight ? "light" : "dark"); } catch (_) {}
     }
 
+    /* v1.27 · Bloque 4: barra guiada del paciente activo (RAPasos 1.0), solo con iniciales. var: switchTab y syncActivePxToUI corren antes de montarla. */
+    var raPasos = null;
+    function raPasosHc() { if (raHc && typeof raHc.open === "function") raHc.open(); else switchTab("notas"); }
+    function raPasosMontar() {
+      if (!window.RAPasos || raPasos) return;
+      const host = document.querySelector("main .tab-panel");
+      if (!host) return;
+      const mapa = { vgi: "hc", agudos: "hc", notas: "nota", recetas: "receta" };
+      raPasos = window.RAPasos.mount({
+        host,
+        pasos: [
+          { id: "ficha", etiqueta: "Ficha", ir: () => { renderPxModal(); openModal("modal-px"); } },
+          { id: "hc", etiqueta: "VGI / HC", ir: () => raPasosHc() },
+          { id: "nota", etiqueta: "Nota", ir: () => switchTab("notas") },
+          { id: "receta", etiqueta: "Receta y cierre", ir: () => switchTab("recetas") }
+        ],
+        paciente: () => { const px = getActivePx(); return px ? (px.ini || "Px") + (px.edad ? " · " + px.edad + " a" : "") : ""; },
+        actual: () => { const a = document.querySelector(".tab-panel.active"); return (a && mapa[a.id.replace(/^tab-/, "")]) || ""; },
+        cierre: { etiqueta: "Guardar consulta en Expediente", ir: () => raGuardarConsultaCompleta() }
+      });
+    }
     function switchTab(tabName) {
       state.activeTab = tabName;
       $$(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + tabName));
       $$(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
       window.scrollTo({ top: 0, behavior: "instant" });
+      if (raPasos) raPasos.refresh(); /* v1.27 · barra guiada */
     }
 
     function openCalcPanel(group, panelId) {
@@ -5567,6 +5591,7 @@
 
     function syncActivePxToUI() {
       const px = getActivePx();
+      if (raPasos) raPasos.refresh(); /* v1.27 · barra guiada */
       const raAid = px ? px.id : "";
       if (raNotaUltimoPx != null && raNotaUltimoPx !== raAid) raNotaReset();
       raNotaUltimoPx = raAid; raNotaUltimoIni = px ? (px.ini || "Px") : "";
@@ -5781,6 +5806,8 @@
           get "raBuildNotaInboxPayload"() { return raBuildNotaInboxPayload; },
           get "raLeerAtender"() { return raLeerAtender; },
           get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
+          get "raPasos"() { return raPasos; },
+          get "switchTab"() { return switchTab; },
           get "raIniciales"() { return raIniciales; },
           get "raDoctorMerge"() { return raDoctorMerge; },
           get "raHc"() { return raHc; },
@@ -6549,6 +6576,7 @@
       renderRx();
       syncActivePxToUI();
       if ($("btn-consulta-expediente")) $("btn-consulta-expediente").addEventListener("click", raGuardarConsultaCompleta); /* v1.26 */
+      raPasosMontar(); /* v1.27 · barra guiada del paciente activo */
       raAtenderHash(); /* v1.26 · «Atender en Geri» desde el Expediente del Recetario */
       window.addEventListener("hashchange", raAtenderHash);
 

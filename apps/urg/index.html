@@ -1579,6 +1579,7 @@
     .nota-origen .btn { justify-self: start; }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
+  <link rel="stylesheet" href="../../core/ra-pasos-1.0.css" />
 </head>
 <body class="dark mod-quick-strip">
   <!-- Sprite de íconos SVG (Base44) -->
@@ -1696,7 +1697,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.24 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.25 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2834,7 +2835,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.24</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.25</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2926,7 +2927,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.24</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.25</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -3007,7 +3008,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (88 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (89 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3110,6 +3111,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="../../core/ra-sheet-1.0.js"></script>
+  <script src="../../core/ra-pasos-1.0.js"></script>
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.2.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
@@ -3463,6 +3465,7 @@
     raNotaUltimoPx = p.id; raNotaUltimoIni = p.initials || "Px";
     $("px-chip-label").textContent = (p.initials || "Px") + (p.bed ? " · " + p.bed : "");
     $("btn-open-ficha").classList.add("has-ficha");
+    if (raPasos) raPasos.refresh(); /* v1.25 · barra guiada */
     $("kpi-px-count").textContent = String(state.patients.length);
     $("kpi-px-sub").textContent = (p.initials || "Px") + " · " + p.weight + " kg · TFG " + p.egfr + " · Alergias: " + (p.allergies || "Negadas");
 
@@ -3542,10 +3545,33 @@
   /* =========================================================================
    * 4. NAVEGACIÓN DE 5 PESTAÑAS Y BUSCADOR GLOBAL
    * ========================================================================= */
+  /* v1.25 · Bloque 4: barra guiada del paciente activo (RAPasos 1.0), solo con iniciales. En Urg siempre hay una ficha de trabajo
+     («P.A.»): la barra aparece cuando la ficha activa ya tiene diagnóstico o viene del Expediente; si no, las pestañas quedan libres. */
+  var raPasos = null;
+  function raPasosHc() { if (raHc && typeof raHc.open === "function") raHc.open(); else switchTab("tab-notas"); }
+  function raPasosMontar() {
+    if (!window.RAPasos || raPasos) return;
+    var host = document.querySelector("main .tab-panel");
+    if (!host) return;
+    var mapa = { "tab-motor": "hc", "tab-choque": "hc", "tab-notas": "nota", "tab-rx": "receta" };
+    raPasos = window.RAPasos.mount({
+      host: host,
+      pasos: [
+        { id: "ficha", etiqueta: "Ficha", ir: function () { populateFichaModal(); openModal("modal-ficha"); } },
+        { id: "hc", etiqueta: "Escalas / HC", ir: function () { raPasosHc(); } },
+        { id: "nota", etiqueta: "Nota", ir: function () { switchTab("tab-notas"); } },
+        { id: "receta", etiqueta: "Receta y cierre", ir: function () { switchTab("tab-rx"); } }
+      ],
+      paciente: function () { var p = getActivePatient(); return p && (p.dx || p.rxPacienteId) ? (p.initials || "Px") + (p.age ? " · " + p.age + " a" : "") : ""; },
+      actual: function () { var a = document.querySelector(".tab-panel.active"); return (a && mapa[a.id]) || ""; },
+      cierre: { etiqueta: "Guardar consulta en Expediente", ir: function () { raGuardarConsultaCompleta(); } }
+    });
+  }
   function switchTab(tabId) {
     qAll(".tab-panel").forEach(function (el) { el.classList.toggle("active", el.id === tabId); });
     qAll(".nav-btn").forEach(function (btn) { btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId); });
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (raPasos) raPasos.refresh(); /* v1.25 · barra guiada */
   }
 
   function switchMotorSub(panelId) {
@@ -5901,6 +5927,8 @@
           get "raBuildNotaInboxPayload"() { return raBuildNotaInboxPayload; },
           get "raLeerAtender"() { return raLeerAtender; },
           get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
+          get "raPasos"() { return raPasos; },
+          get "switchTab"() { return switchTab; },
           get "raIniciales"() { return raIniciales; },
           get "raDoctorGet"() { return raDoctorGet; },
           get "raDoctorMerge"() { return raDoctorMerge; },
@@ -7143,6 +7171,7 @@
     registerServiceWorker();
 
     if ($("btn-consulta-expediente")) $("btn-consulta-expediente").addEventListener("click", raGuardarConsultaCompleta); /* v1.24 */
+    raPasosMontar(); /* v1.25 · barra guiada del paciente activo */
     raAtenderHash(); /* v1.24 · «Atender en Urg» desde el Expediente del Recetario */
     window.addEventListener("hashchange", raAtenderHash);
 

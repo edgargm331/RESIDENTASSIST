@@ -606,6 +606,27 @@ window.RA_SELFTEST["geri"] = function (__raAmbito) {
               nueva.rxPacienteId === "px_vr3" && !r.faltan && conNombre.p.ini === "M.G.R." && JSON.stringify(nueva).indexOf("García") < 0 && mismasIni.nueva === true &&
               misma.nueva === false && misma.ficha.edad === 83 && sinPeso.faltan === true && sinPeso.ficha.peso === 62 && !!nota && nota.paciente.pacienteId === "px_vr3" &&
               !!document.getElementById("btn-consulta-expediente");
+          }],
+          ["v1.27 Bloque 4: barra guiada del paciente activo, solo iniciales (oculta sin paciente; Ficha → VGI / HC → Nota → Receta y cierre)", () => {
+            if (!window.RAPasos || RAPasos.version !== "1.0.0" || !RAPasos.selfTest().every((x) => x.ok) || !raPasos || !raHc || typeof raHc.open !== "function") return false;
+            const svL = state.pxList, svA = state.pxActiveId, svOpen = raHc.open;
+            const panelActivo = document.querySelector(".tab-panel.active"), tabPrev = panelActivo ? panelActivo.id.replace(/^tab-/, "") : "vgi";
+            const on = () => (raPasos.el.querySelector(".rap-on") || {}).textContent || "";
+            let sinPx = false, inicio = false, medio = false, fin = false, abrioHc = 0;
+            try {
+              raHc.open = () => { abrioHc++; }; /* sin abrir la ventana: confirma que el paso 2 llega a la HC NOM-004 */
+              state.pxList = []; state.pxActiveId = ""; raPasos.refresh(); sinPx = /hidden/.test(raPasos.el.className);
+              state.pxList = [{ id: "px_pasos", ini: "J.P.", edad: 78 }]; state.pxActiveId = "px_pasos";
+              switchTab("vgi");
+              inicio = !/hidden/.test(raPasos.el.className) && raPasos.el.querySelectorAll(".rap-paso").length === 4 && raPasos.el.querySelector(".rap-px").textContent === "J.P. · 78 a" &&
+                /VGI \/ HC/.test(on()) && /Siguiente paso: Nota →/.test(raPasos.el.textContent);
+              raPasos.el.querySelector('.rap-paso[data-rap="1"]').click();
+              switchTab("notas");
+              medio = /Nota/.test(on()) && /Siguiente paso: Receta y cierre →/.test(raPasos.el.textContent);
+              switchTab("recetas");
+              fin = /Receta y cierre/.test(on()) && /Guardar consulta en Expediente/.test((raPasos.el.querySelector(".rap-cierre") || {}).textContent || "");
+            } finally { raHc.open = svOpen; state.pxList = svL; state.pxActiveId = svA; switchTab(tabPrev); }
+            return sinPx && inicio && medio && fin && abrioHc === 1;
           }]
       ];
         return tests;

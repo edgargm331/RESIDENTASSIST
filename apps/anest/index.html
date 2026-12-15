@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../core/ra-scribe-1.2.css" />
   <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
-  <title>Anest Assist v1.27 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.28 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -28,7 +28,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.27 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.28 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -117,6 +117,7 @@
     .badge.accent { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
     .badge.gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold); }
     main { position: relative; z-index: 5; padding: 12px var(--gutter) 20px; }
+    main > .rap-bar { margin: 0 0 12px; } /* v1.28 · la barra guiada ya va dentro del margen de main */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.16s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
@@ -337,6 +338,7 @@
     .pv-acc > summary > div { flex: 1; min-width: 0; }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
+  <link rel="stylesheet" href="../../core/ra-pasos-1.0.css" />
 </head>
 <body class="dark">
 
@@ -354,7 +356,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.27</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.28</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -484,7 +486,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (96 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (97 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -492,13 +494,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (96)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (97)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.27 · Anestesiología (México) · Caché <code>anest-assist-v1.27</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.28 · Anestesiología (México) · Caché <code>anest-assist-v1.28</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -677,6 +679,7 @@
   <script src="../../core/ra-scribe-1.2.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
   <script src="../../core/ra-sheet-1.0.js"></script>
+  <script src="../../core/ra-pasos-1.0.js"></script>
   <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
@@ -685,10 +688,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.27",
+    version: "1.28",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.27",
+    cacheName: "anest-assist-v1.28",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -2276,7 +2279,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.27//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.28//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2506,6 +2509,8 @@
           get "raBuildNotaInboxPayload"() { return raBuildNotaInboxPayload; },
           get "raLeerAtender"() { return raLeerAtender; },
           get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
+          get "raPasos"() { return raPasos; },
+          get "switchTab"() { return switchTab; },
           get "raIniciales"() { return raIniciales; },
           get "raHc"() { return raHc; },
           get "raHcReadMedico"() { return raHcReadMedico; },
@@ -2774,6 +2779,7 @@
     $("px-pill-count").textContent = `${list.length} ficha${list.length===1?"":"s"}`;
     raNotaPxCambio();
     raHcRefresh();
+    if (raPasos) raPasos.refresh(); /* v1.28 · barra guiada */
   }
 
   function renderFichaModal() {
@@ -3044,6 +3050,28 @@
   /* =====================================================================
      INICIALIZACIÓN Y EVENTOS GLOBALES
   ===================================================================== */
+  /* v1.28 · Bloque 4: barra guiada del paciente activo (RAPasos 1.0), solo con iniciales; con la ficha DEMO no se ve.
+     var: switchTab y updatePatientStrip corren antes de montarla. */
+  var raPasos = null;
+  function raPasosHc() { if (raHc && typeof raHc.open === "function") raHc.open(); else switchTab("tab-notas"); }
+  function raPasosMontar() {
+    if (!window.RAPasos || raPasos) return;
+    const host = document.querySelector("main .tab-panel");
+    if (!host) return;
+    const mapa = { "tab-motor": "hc", "tab-crisis": "hc", "tab-notas": "nota", "tab-rx": "receta" };
+    raPasos = window.RAPasos.mount({
+      host,
+      pasos: [
+        { id: "ficha", etiqueta: "Ficha", ir: () => { renderFichaModal(); loadActiveFichaToForm(); openModal("modal-ficha"); } },
+        { id: "hc", etiqueta: "Escalas / HC", ir: () => raPasosHc() },
+        { id: "nota", etiqueta: "Nota", ir: () => switchTab("tab-notas") },
+        { id: "receta", etiqueta: "Receta y cierre", ir: () => switchTab("tab-rx") }
+      ],
+      paciente: () => { const p = getActivePatient(); return p && !p.isDemo ? (p.ini || "Px") + (p.edad ? " · " + p.edad + " a" : "") : ""; },
+      actual: () => { const a = document.querySelector(".tab-panel.active"); return (a && mapa[a.id]) || ""; },
+      cierre: { etiqueta: "Enviar nota al Expediente", ir: () => raSendNotaToExpediente() }
+    });
+  }
   function switchTab(tabId) {
     document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
     document.querySelectorAll(".bottom-nav .nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
@@ -3052,6 +3080,7 @@
     else if (tabId === "tab-rx") renderRxTab();
     else if (tabId === "tab-guardia") renderGuardia();
     window.scrollTo({ top: 0, behavior: "instant" });
+    if (raPasos) raPasos.refresh(); /* v1.28 · barra guiada */
   }
 
   function initApp() {
@@ -3233,6 +3262,7 @@
     } catch (_) { raStudyLink = null; }
     updatePatientStrip();
     renderMotor("c-pesos");
+    raPasosMontar(); /* v1.28 · barra guiada del paciente activo */
     raAtenderHash(); /* v1.27 · «Atender en Anest» desde el Expediente del Recetario */
     window.addEventListener("hashchange", raAtenderHash);
 

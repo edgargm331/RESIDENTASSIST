@@ -773,6 +773,30 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
         sinAlg.allergies === "Sin capturar en el Expediente" && /Verificar peso/.test(sinAlg.pending) && !/Verificar peso/.test(nueva.pending) && raIniciales("Ana Ruiz Prueba") === "A.R.P." && !!document.getElementById("btn-consulta-expediente");
     })(), "");
 
+    check("89. v1.25 Bloque 4: barra guiada del paciente activo, solo iniciales (sin diagnóstico no se ve; Ficha → Escalas / HC → Nota → Receta y cierre)", (function () {
+      if (!window.RAPasos || RAPasos.version !== "1.0.0" || !RAPasos.selfTest().every(function (x) { return x.ok; }) || !raPasos || !raHc || typeof raHc.open !== "function") return false;
+      var svP = state.patients, svA = state.activePxId, svOpen = raHc.open;
+      var panelActivo = document.querySelector(".tab-panel.active"), tabPrev = panelActivo ? panelActivo.id : "tab-motor";
+      var on = function () { var b = raPasos.el.querySelector(".rap-on"); return b ? b.textContent : ""; };
+      var sinPx = false, inicio = false, medio = false, fin = false, abrioHc = 0;
+      try {
+        raHc.open = function () { abrioHc++; }; /* sin abrir la ventana: confirma que el paso 2 llega a la HC NOM-004 */
+        state.patients = [{ id: "px_pasos0", initials: "P.A.", bed: "Urg 1", age: 45, dx: "" }]; state.activePxId = "px_pasos0";
+        raPasos.refresh(); sinPx = /hidden/.test(raPasos.el.className);
+        state.patients = [{ id: "px_pasos", initials: "J.P.", bed: "Urg 2", age: 34, dx: "Dolor torácico" }]; state.activePxId = "px_pasos";
+        switchTab("tab-motor");
+        inicio = !/hidden/.test(raPasos.el.className) && raPasos.el.querySelectorAll(".rap-paso").length === 4 && raPasos.el.querySelector(".rap-px").textContent === "J.P. · 34 a" &&
+          /Escalas \/ HC/.test(on()) && /Siguiente paso: Nota →/.test(raPasos.el.textContent);
+        raPasos.el.querySelector('.rap-paso[data-rap="1"]').click();
+        switchTab("tab-notas");
+        medio = /Nota/.test(on()) && /Siguiente paso: Receta y cierre →/.test(raPasos.el.textContent);
+        switchTab("tab-rx");
+        var c = raPasos.el.querySelector(".rap-cierre");
+        fin = /Receta y cierre/.test(on()) && !!c && /Guardar consulta en Expediente/.test(c.textContent);
+      } finally { raHc.open = svOpen; state.patients = svP; state.activePxId = svA; switchTab(tabPrev); }
+      return sinPx && inicio && medio && fin && abrioHc === 1;
+    })(), "");
+
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");

@@ -10,7 +10,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.27'", ANEST_CFG.cacheName === "anest-assist-v1.27");
+    t("01. CACHE_NAME === 'anest-assist-v1.28'", ANEST_CFG.cacheName === "anest-assist-v1.28");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -103,7 +103,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.27");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.28");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -663,6 +663,34 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
       return nueva.ini === "L.M." && nueva.edad === 52 && nueva.sexo === "F" && nueva.peso === 68 && nueva.talla === 170 && nueva.alergias === "Opioides" && nueva.rxPacienteId === "px_vr11" &&
         /talla/.test(nueva.pendientes[0]) && /creatinina/.test(nueva.pendientes[0]) && !/peso/.test(nueva.pendientes[0]) && conNombre.p.ini === "L.M." && JSON.stringify(nueva).indexOf("Laura") < 0 &&
         misma.nueva === false && misma.ficha.edad === 53 && mismasIni.nueva === true && !!nota && nota.paciente.pacienteId === "px_vr11";
+    })());
+    t("97. v1.28 Bloque 4: barra guiada del paciente activo, solo iniciales (oculta sin paciente o con la ficha DEMO; Ficha → Escalas / HC → Nota → Receta y cierre)", (function () {
+      if (!window.RAPasos || RAPasos.version !== "1.0.0" || !RAPasos.selfTest().every((x) => x.ok) || !raPasos || !raHc || typeof raHc.open !== "function") return false;
+      const prevF = lsGet("fichas_v1", null), prevA = lsGet("ficha_active_id", null), svOpen = raHc.open;
+      const panelActivo = document.querySelector(".tab-panel.active"), tabPrev = panelActivo ? panelActivo.id : "tab-motor";
+      const on = () => (raPasos.el.querySelector(".rap-on") || {}).textContent || "";
+      let sinPx = false, inicio = false, medio = false, fin = false, abrioHc = 0;
+      try {
+        raHc.open = () => { abrioHc++; }; /* sin abrir la ventana: confirma que el paso 2 llega a la HC NOM-004 */
+        lsSet("fichas_v1", "[]"); lsSet("ficha_active_id", "");
+        raPasos.refresh(); sinPx = /hidden/.test(raPasos.el.className);
+        lsSet("fichas_v1", JSON.stringify([{ id: "px_pasos", ini: "J.P.", sala: "Qx 2", edad: 34, sexo: "M", peso: 70, talla: 170, cr: 0.9, asa: "II", cx: "Prueba", alergias: "", emb: false, anticoag: false }]));
+        lsSet("ficha_active_id", "px_pasos");
+        switchTab("tab-motor");
+        inicio = !/hidden/.test(raPasos.el.className) && raPasos.el.querySelectorAll(".rap-paso").length === 4 && raPasos.el.querySelector(".rap-px").textContent === "J.P. · 34 a" &&
+          /Escalas \/ HC/.test(on()) && /Siguiente paso: Nota →/.test(raPasos.el.textContent);
+        raPasos.el.querySelector('.rap-paso[data-rap="1"]').click();
+        switchTab("tab-notas");
+        medio = /Nota/.test(on()) && /Siguiente paso: Receta y cierre →/.test(raPasos.el.textContent);
+        switchTab("tab-rx");
+        fin = /Receta y cierre/.test(on()) && /Enviar nota al Expediente/.test((raPasos.el.querySelector(".rap-cierre") || {}).textContent || "");
+      } finally {
+        raHc.open = svOpen;
+        if (prevF === null) localStorage.removeItem(ANEST_CFG.prefix + "fichas_v1"); else lsSet("fichas_v1", prevF);
+        if (prevA === null) localStorage.removeItem(ANEST_CFG.prefix + "ficha_active_id"); else lsSet("ficha_active_id", prevA);
+        switchTab(tabPrev);
+      }
+      return sinPx && inicio && medio && fin && abrioHc === 1;
     })());
     return res;
   };

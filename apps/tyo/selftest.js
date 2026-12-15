@@ -1507,6 +1507,30 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
               d0.embarazo === "" && sinAlg.item.data.alergiaEstado === "" && !mismo.nuevo && mismo.item.id === "p1" && mismo.item.data.edad === 41 &&
               mismo.item.data.alergiaEstado === "niega" && mismo.item.rxPacienteId === "px_vr13" && !!lleno.error && typeof initAtenderV79 === "function";
           })(), "");
+        addTest("110. v80 Bloque 4: barra guiada del paciente activo (oculta sin paciente; Ficha → Escalas → Nota → Receta y cierre con «Enviar nota al Expediente»)",
+          (() => {
+            if (!window.RAPasos || RAPasos.version !== "1.0.0" || !RAPasos.selfTest().every((x) => x.ok) || !raPasos) return false;
+            const prev = localStorage.getItem(FICHA_STORE_KEY);
+            const panelActivo = document.querySelector(".tab-panel.active"), tabPrev = panelActivo ? panelActivo.id : "tab-calc";
+            const on = () => (raPasos.el.querySelector(".rap-on") || {}).textContent || "";
+            let sinPx = false, inicio = false, medio = false, fin = false;
+            try {
+              localStorage.removeItem(FICHA_STORE_KEY);
+              raPasos.refresh(); sinPx = /hidden/.test(raPasos.el.className);
+              saveFichaStore({ activeId: "p_pasos", items: [{ id: "p_pasos", savedAt: Date.now(), ttlHours: 24, data: { nombre: "Juan Prueba", edad: 34, edadUnidad: "a", sexo: "M" } }] });
+              switchTab("tab-calc");
+              inicio = !/hidden/.test(raPasos.el.className) && raPasos.el.querySelectorAll(".rap-paso").length === 4 && raPasos.el.querySelector(".rap-px").textContent === "JP · 34 a" &&
+                /Escalas/.test(on()) && /Siguiente paso: Nota →/.test(raPasos.el.textContent);
+              switchTab("tab-notas");
+              medio = /Nota/.test(on()) && /Siguiente paso: Receta y cierre →/.test(raPasos.el.textContent);
+              switchTab("tab-rx");
+              fin = /Receta y cierre/.test(on()) && /Enviar nota al Expediente/.test((raPasos.el.querySelector(".rap-cierre") || {}).textContent || "");
+            } finally {
+              if (prev === null) localStorage.removeItem(FICHA_STORE_KEY); else localStorage.setItem(FICHA_STORE_KEY, prev);
+              switchTab(tabPrev);
+            }
+            return sinPx && inicio && medio && fin;
+          })(), "");
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
