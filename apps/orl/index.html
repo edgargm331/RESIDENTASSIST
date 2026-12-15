@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       ORL Assist v1.23 · Tema "Base44" (Núcleo Resident Assist)
+       ORL Assist v1.24 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -670,7 +670,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · ORL</span>
-        <h1>ORL Assist <span class="spec-pill">ORL · v1.23</span></h1>
+        <h1>ORL Assist <span class="spec-pill">ORL · v1.24</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1220,6 +1220,7 @@
             <button type="button" class="btn btn-secondary" id="btn-nota-print"><svg class="ic gold"><use href="#i-printer"/></svg>Imprimir / PDF</button>
           </div>
           <div class="btn-row no-print" style="margin-top:8px">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-consulta-expediente"><svg class="ic"><use href="#i-file"/></svg>Guardar consulta completa en Expediente</button>
             <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-nota-expediente"><svg class="ic gold"><use href="#i-file"/></svg>Enviar al Expediente (Recetario)</button>
           </div>
           <div id="ra-study-host" class="no-print" style="margin-top:8px"></div>
@@ -1337,7 +1338,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>ORL Assist v1.23</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>ORL Assist v1.24</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1411,7 +1412,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.23</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · ORL Assist v1.24</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1451,8 +1452,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (100 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (100)</button>
+        <h4>Autodiagnóstico determinístico (101 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (101)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1567,7 +1568,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → ORL ASSIST)
       ======================================================= */
-      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.23", prefix: "ra_v1_" };
+      const APP_META = { id: "orl-assist", name: "ORL Assist", specialty: "otorrinolaringologia", version: "1.24", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2525,7 +2526,7 @@
         let rnd = "";
         try { const a = new Uint8Array(8); crypto.getRandomValues(a); rnd = Array.from(a, (x) => (x % 36).toString(36)).join(""); } catch (_) { rnd = Date.now().toString(36); }
         const now = Date.now();
-        return {
+        const borr = {
           formato: "ra-receta-borrador", version: "1.0.0", id: "b_" + rnd,
           creado: new Date(now).toISOString(), expira: new Date(now + RA_INBOX_TTL).toISOString(),
           origen: { app: "orl", nombre: "ORL Assist", version: APP_META.version, protocolo: s.proto || activeProto },
@@ -2542,6 +2543,8 @@
           items: items, indicaciones: String(s.indic !== undefined ? s.indic : rxState.indic || ""),
           alertasOrigen: validateReceta(st.items, ctx)
         };
+        if (px && px.rxPacienteId) borr.paciente.pacienteId = String(px.rxPacienteId); /* v1.24: el mismo paciente del Expediente */
+        return borr;
       }
       function raSendToRecetario() {
         const b = raBuildBorrador();
@@ -2592,7 +2595,7 @@
         const tipo = tMap[activeNotaTipo] || "Consulta externa";
         const now = Date.now(), rb = new Uint8Array(6);
         try { crypto.getRandomValues(rb); } catch (_) { rb.forEach((_, i) => { rb[i] = Math.floor(Math.random() * 256); }); }
-        return {
+        const nb = {
           formato: "ra-nota-borrador",
           version: "1.0.0",
           id: "nb_" + Array.from(rb, (b) => b.toString(36).padStart(2, "0")).join("").slice(0, 10),
@@ -2622,6 +2625,8 @@
             }
           }
         };
+        if (f && f.rxPacienteId) nb.paciente.pacienteId = String(f.rxPacienteId); /* v1.24: el mismo paciente del Expediente */
+        return nb;
       }
       function raSendNotaToExpediente() {
         const b = raBuildNotaInboxPayload();
@@ -2654,6 +2659,109 @@
         m.classList.add("open");
       }
       $("btn-nota-expediente").addEventListener("click", raSendNotaToExpediente);
+
+      /* v1.24 · Bloque 5: viaje redondo con el Expediente del Recetario (docs/PLAN-VIAJE-REDONDO.md). «Atender en ORL» deja
+         los datos mínimos del paciente en sessionStorage (ra-atender 1.0.0, 10 min) y abre #atender: aquí se leen una sola vez,
+         se borran y se crea o elige su ficha. La nota y la receta regresan con el mismo pacienteId. */
+      const RA_ATENDER_KEY = "ra_v1_receta_atender";
+      const RA_ALERGIA_TXT = { betalactamico_penicilina: "Penicilinas", betalactamico_cefalosporina: "Cefalosporinas", sulfonamida: "Sulfonamidas", aine: "AINE",
+        salicilato: "Salicilatos", pirazolona: "Metamizol (pirazolonas)", opioide: "Opioides", macrolido: "Macrólidos", fluoroquinolona: "Fluoroquinolonas", tetraciclina: "Tetraciclinas" };
+      function raLeerAtender(raw, nowMs) {
+        const now = Number.isFinite(nowMs) ? nowMs : Date.now();
+        const fail = (motivo) => ({ ok: false, motivo });
+        let o = null;
+        try { o = typeof raw === "string" ? (raw.length > 8192 ? null : JSON.parse(raw)) : raw; } catch (_) { o = null; }
+        if (!o || typeof o !== "object" || Array.isArray(o) || o.formato !== "ra-atender") return fail("Los datos del Expediente no se reconocen.");
+        if (typeof o.version !== "string" || !/^1\.\d{1,3}\.\d{1,3}$/.test(o.version)) return fail("Versión de datos del Expediente no compatible.");
+        if (o.destino !== "orl") return fail("Estos datos eran para otra especialidad.");
+        const creado = Date.parse(o.creado), expira = Date.parse(o.expira);
+        if (!Number.isFinite(creado) || !Number.isFinite(expira) || expira <= now || expira - now > RA_INBOX_TTL + 60000) return fail("Los datos del Expediente caducaron (duran 10 minutos). Vuelve a tocar «Atender en ORL».");
+        const P = o.paciente && typeof o.paciente === "object" ? o.paciente : {};
+        const txt = (s, max) => (typeof s === "string" ? s.replace(/[\u0000-\u001F\u007F-\u009F]/g, " ").trim().slice(0, max) : "");
+        const pos = (v, max) => (typeof v === "number" && Number.isFinite(v) && v > 0 && v <= max ? v : null);
+        const pid = typeof P.pacienteId === "string" && /^[A-Za-z0-9_-]{2,64}$/.test(P.pacienteId) ? P.pacienteId : "";
+        const nombre = txt(P.nombre, 120);
+        if (!pid || !nombre) return fail("Faltan datos del paciente.");
+        const A = P.alergias && typeof P.alergias === "object" ? P.alergias : {};
+        const clases = Array.isArray(A.clases) ? A.clases.filter((c) => typeof c === "string" && /^[a-z_]{2,40}$/.test(c)).slice(0, 12) : [];
+        const C = o.contexto && typeof o.contexto === "object" ? o.contexto : {};
+        const dx = Array.isArray(C.diagnosticos) ? C.diagnosticos.map((x) => txt(x, 120)).filter(Boolean) : [];
+        return { ok: true, p: {
+          pacienteId: pid, nombre, edad: pos(P.edad, 120), sexo: P.sexo === "F" || P.sexo === "M" ? P.sexo : "", pesoKg: pos(P.pesoKg, 500), tallaCm: pos(P.tallaCm, 300),
+          alergiasTexto: txt(A.texto, 300), clases, alergiaBL: clases.some((c) => /^betalactamico/.test(c)),
+          embarazo: P.embarazo === true, lactancia: P.lactancia === true, hepatopatia: P.hepatopatia === true, dx: dx[0] || ""
+        } };
+      }
+      /* Pura: la ficha que se usará (la misma persona por pacienteId o nombre; si no, una nueva). Lo del Expediente completa lo
+         que falte y no borra lo que la ficha ya tenía. */
+      function raFichaDesdeAtender(p, lista, ahoraMs) {
+        const now = Number.isFinite(ahoraMs) ? ahoraMs : Date.now();
+        const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+        const L = Array.isArray(lista) ? lista : [];
+        const prev = L.find((f) => f && f.rxPacienteId === p.pacienteId) || L.find((f) => f && norm(f.nombre) === norm(p.nombre)) || null;
+        const f = prev ? Object.assign({}, prev) : { id: "px_" + now, nombre: p.nombre, fnac: "", edad: "", sexo: "", folio: "", peso: "", talla: "", dx: "", cr: "", embarazo: "no", alergias: "", alergiaBL: false, hepato: false, gastritis: false };
+        const alergias = p.alergiasTexto || p.clases.map((c) => RA_ALERGIA_TXT[c] || c).join(", ");
+        if (!f.edad && p.edad) f.edad = p.edad;
+        if (!f.sexo && p.sexo) f.sexo = p.sexo;
+        if (!f.peso && p.pesoKg) f.peso = p.pesoKg;
+        if (!f.talla && p.tallaCm) f.talla = p.tallaCm;
+        if (!f.dx && p.dx) f.dx = p.dx;
+        if (!f.alergias && alergias) f.alergias = alergias;
+        if (p.alergiaBL) f.alergiaBL = true;
+        if (p.hepatopatia) f.hepato = true;
+        if ((!f.embarazo || f.embarazo === "no") && (p.embarazo || p.lactancia)) f.embarazo = p.embarazo ? "embarazo" : "lactancia";
+        f.rxPacienteId = p.pacienteId;
+        f.expiresAt = now + 24 * 3600000;
+        return { ficha: f, nueva: !prev };
+      }
+      function raAtenderDesdeExpediente() {
+        let raw = null;
+        try { raw = sessionStorage.getItem(RA_ATENDER_KEY); sessionStorage.removeItem(RA_ATENDER_KEY); } catch (_) {}
+        if (!raw) { showToast("No llegaron datos del Expediente (duran 10 minutos). Vuelve a tocar «Atender en ORL»."); return false; }
+        const v = raLeerAtender(raw, Date.now());
+        if (!v.ok) { showToast(v.motivo); return false; }
+        const r = raFichaDesdeAtender(v.p, fichas, Date.now());
+        if (activeFichaId && activeFichaId !== r.ficha.id) { raScribePurge(); raNotaReset(); }
+        const idx = fichas.findIndex((x) => x.id === r.ficha.id);
+        if (idx >= 0) fichas[idx] = r.ficha; else fichas.unshift(r.ficha);
+        activeFichaId = r.ficha.id;
+        saveFichas(); syncFichaToApp(r.ficha);
+        showToast((r.nueva ? "Ficha creada desde tu Expediente: " : "Atendiendo desde tu Expediente: ") + r.ficha.nombre + ".");
+        return true;
+      }
+      function raAtenderHash() {
+        if (location.hash !== "#atender") return;
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+        raAtenderDesdeExpediente();
+      }
+      /* v1.24 · Consulta completa: nota y, si el médico la marca, receta en un solo viaje; el Recetario guarda la nota y en
+         seguida abre la receta para el mismo paciente. La receta que sugiere el protocolo sin tocar va desmarcada. */
+      function raGuardarConsultaCompleta() {
+        const nota = raBuildNotaInboxPayload();
+        if (!nota) { showToast("Escribe la nota (evolución, diagnóstico o plan) antes de guardar la consulta."); return; }
+        const receta = raBuildBorrador();
+        const sugerida = !!receta && !rxState.edited;
+        const P = nota.paciente, li = (k, w) => "<li><strong>" + escapeHtml(k) + ":</strong> " + escapeHtml(w) + "</li>";
+        let h = '<p class="cfg-help">Se envía solo a tu Recetario, en este mismo teléfono, y caduca en 10 minutos. Sin IA. Primero revisas la nota; al guardarla se abre la receta para el mismo paciente.</p>';
+        h += '<ul class="ai-prev-list">' + li("Paciente", P.nombre || "(lo eliges en el Recetario)") + (P.pacienteId ? li("Expediente", "el mismo paciente que abriste desde el Recetario") : "") +
+          li("Nota", nota.nota.tipo + " · " + (nota.nota.diagnostico || "sin diagnóstico")) + (receta ? "" : li("Receta", "sin receta")) + "</ul>";
+        if (receta) h += '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="cc-incluir-rx"' + (sugerida ? "" : " checked") + ' /> <span>Incluir la receta: ' +
+          escapeHtml(receta.items.map((i) => i.gen).join(", ")) + (sugerida ? " <em>(sugerida por el protocolo; márcala solo si es la que quieres)</em>" : "") + "</span></label>";
+        $("receta-envio-body").innerHTML = h;
+        const m = $("modal-receta-envio"), send = $("btn-receta-envio-send"), cancel = $("btn-receta-envio-cancel"), x = $("btn-close-receta-envio");
+        const done = () => { m.classList.remove("open"); send.onclick = null; cancel.onclick = null; x.onclick = null; };
+        send.onclick = () => {
+          try {
+            sessionStorage.setItem(RA_NOTA_INBOX_KEY, JSON.stringify(nota));
+            if (receta && $("cc-incluir-rx") && $("cc-incluir-rx").checked) sessionStorage.setItem(RA_INBOX_KEY, JSON.stringify(receta));
+          } catch (_) { done(); showToast("Este navegador no permite preparar el envío al Recetario."); return; }
+          done();
+          location.href = "../receta/#importar-nota";
+        };
+        cancel.onclick = done; x.onclick = done;
+        m.classList.add("open");
+      }
+      $("btn-consulta-expediente").addEventListener("click", raGuardarConsultaCompleta);
 
       let raStudyLink = null;
       if (window.RAStudyLink && typeof window.RAStudyLink.mount === "function" && $("ra-study-host")) {
@@ -3411,6 +3519,7 @@
         };
         const idx = fichas.findIndex((x) => x.id === obj.id);
         if (idx >= 0 && Array.isArray(fichas[idx].pendientes)) obj.pendientes = fichas[idx].pendientes; /* v1.11: pendientes del Escriba */
+        if (idx >= 0 && fichas[idx].rxPacienteId) obj.rxPacienteId = fichas[idx].rxPacienteId; /* v1.24: viaje redondo con el Expediente */
         if (idx >= 0) fichas[idx] = obj; else fichas.unshift(obj);
         if (activeFichaId !== obj.id) { raScribePurge(); if (activeFichaId) raNotaReset(); }
         activeFichaId = obj.id;
@@ -3905,6 +4014,8 @@
           get "raBridgeText"() { return raBridgeText; },
           get "raBuildBorrador"() { return raBuildBorrador; },
           get "raBuildNotaInboxPayload"() { return raBuildNotaInboxPayload; },
+          get "raLeerAtender"() { return raLeerAtender; },
+          get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
           get "raHc"() { return raHc; },
           get "raIsOwn"() { return raIsOwn; },
           get "raIsShared"() { return raIsShared; },
@@ -3988,6 +4099,8 @@
       renderProtocol();
       const fInit = getActiveFicha();
       if (fInit) syncFichaToApp(fInit);
+      raAtenderHash(); /* v1.24 · «Atender en ORL» desde el Expediente del Recetario */
+      window.addEventListener("hashchange", raAtenderHash);
     })();
   </script>
 <script>

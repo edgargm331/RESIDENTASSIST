@@ -1859,6 +1859,19 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             mt.tipo === "id" && mt.lista[0].id === "px_vr1" && mtNo.tipo === "unico" && ATENDER_KEY === "ra_v1_receta_atender" && !!document.getElementById("btn-exp-atender");
         });
 
+        t("157. v1.49 «Atender en …» también ORL, Derma y Oftalmo: selector en el Expediente y preferida desde el Hub o el Perfil", () => {
+          const px = normalizePaciente({ id: "px_vr2", nombres: "Luis", apellidos: "Prueba", edad: 50, sexo: "M" });
+          const destinos = ["mg", "orl", "derma", "oftalmo"].map((k) => { const b = buildAtenderPayload(px, k); return b ? b.destino : ""; }).join(",");
+          const k = "ra_v1_hub_escriba_app", prev = localStorage.getItem(k);
+          let pref = "", prefNo = "";
+          try {
+            localStorage.setItem(k, "derma"); pref = atenderAppPreferida();
+            localStorage.setItem(k, "psiq"); prefNo = atenderAppPreferida();
+          } finally { if (prev === null) localStorage.removeItem(k); else localStorage.setItem(k, prev); }
+          return Object.keys(ATENDER_APPS).join(",") === "mg,orl,derma,oftalmo" && destinos === "mg,orl,derma,oftalmo" && buildAtenderPayload(px, "psiq") === null &&
+            pref === "derma" && Object.prototype.hasOwnProperty.call(ATENDER_APPS, prefNo) && !!document.getElementById("exp-atender-app");
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

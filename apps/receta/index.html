@@ -477,6 +477,8 @@
     .cl-dia { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-2); color: var(--muted); font-size: 13px; font-weight: 650; cursor: pointer; user-select: none; }
     .cl-dia input { margin: 0; accent-color: var(--gold); }
     .cl-dia:has(input:checked) { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); }
+    /* v1.49 · selector de especialidad para «Atender en …» */
+    .exp-atender-app { width: auto; min-height: 34px; padding: 4px 28px 4px 10px; font-size: 12.5px; border-radius: 9px; }
     /* v1.47 · Código QR del enlace de citas */
     .cl-qr { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
     .cl-qr svg { width: 200px; height: 200px; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; }
@@ -624,7 +626,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.48</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.49</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1137,7 +1139,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (156 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (157 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -1530,6 +1532,7 @@
       <div class="exp-actions">
         <button type="button" class="btn btn-primary btn-sm" id="btn-exp-nota"><svg class="ic"><use href="#i-plus"/></svg> Nueva consulta</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-atender">Atender en MG</button>
+        <select id="exp-atender-app" class="exp-atender-app" aria-label="Especialidad donde atender a este paciente"></select>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-hc">Historia clínica</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-rx"><svg class="ic"><use href="#i-rx"/></svg> Receta</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-est">Estudios</button>
@@ -6518,7 +6521,27 @@
          mínimos del paciente en sessionStorage (contrato ra-atender 1.0.0, 10 minutos, la especialidad lo borra al leerlo) y
          abre ../mg/#atender. Nunca folio, CURP, teléfono ni fecha de nacimiento. Solo apps que ya entienden #atender. */
       const ATENDER_KEY = "ra_v1_receta_atender";
-      const ATENDER_APPS = { mg: "MG" };
+      const ATENDER_APPS = { mg: "MG", orl: "ORL", derma: "Derma", oftalmo: "Oftalmo" }; /* v1.49: fase C */
+      /* v1.49 · por defecto: donde «Grabar consulta» abre el Escriba (Hub), si no la especialidad del Perfil, si no MG */
+      function atenderAppPreferida() {
+        let pref = "";
+        try { pref = String(localStorage.getItem("ra_v1_hub_escriba_app") || ""); } catch (_) {}
+        if (Object.prototype.hasOwnProperty.call(ATENDER_APPS, pref)) return pref;
+        const esp = String((readMedico() || {}).especialidad || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        if (/otorrino/.test(esp)) return "orl";
+        if (/dermat/.test(esp)) return "derma";
+        if (/oftalm/.test(esp)) return "oftalmo";
+        return "mg";
+      }
+      function renderAtenderUi() {
+        const sel = $("exp-atender-app"), btn = $("btn-exp-atender");
+        if (!sel || !btn) return;
+        if (!sel.options.length) {
+          Object.keys(ATENDER_APPS).forEach((k) => { const o = document.createElement("option"); o.value = k; o.textContent = ATENDER_APPS[k]; sel.appendChild(o); });
+          sel.value = atenderAppPreferida();
+        }
+        btn.textContent = "Atender en " + (ATENDER_APPS[sel.value] || "MG");
+      }
       function buildAtenderPayload(px, destino, ahoraMs) {
         if (!px || !px.id || !Object.prototype.hasOwnProperty.call(ATENDER_APPS, destino)) return null;
         const now = Number.isFinite(ahoraMs) ? ahoraMs : Date.now();
@@ -6543,12 +6566,14 @@
       }
       $("btn-exp-atender").addEventListener("click", () => {
         const px = statePacientes.find((p) => p.id === expPxId) || null;
-        const b = buildAtenderPayload(px, "mg");
+        const destino = $("exp-atender-app") && $("exp-atender-app").value ? $("exp-atender-app").value : "mg"; /* v1.49 */
+        const b = buildAtenderPayload(px, destino);
         if (!b) { showToast("Abre primero el expediente de un paciente."); return; }
         try { sessionStorage.setItem(ATENDER_KEY, JSON.stringify(b)); }
         catch (_) { showToast("Este navegador no permite pasar el paciente a la especialidad."); return; }
-        window.location.assign("../mg/#atender");
+        window.location.assign("../" + destino + "/#atender");
       });
+      $("exp-atender-app").addEventListener("change", renderAtenderUi);
       function openExpediente(pxId) {
         if (!docUiReady()) return;
         const pid = pxId && statePacientes.some((p) => p.id === pxId) ? pxId : (activePxId && statePacientes.some((p) => p.id === activePxId) ? activePxId : statePacientes[0].id);
@@ -6558,6 +6583,7 @@
         renderAll();
         $("modal-expediente").classList.add("open");
         renderExpediente(); /* v1.37 · la ficha se pinta al abrir (antes salía vacía hasta el siguiente renderAll) */
+        renderAtenderUi(); /* v1.49 */
       }
 
       function refreshNotaImcPill() {
@@ -9115,6 +9141,8 @@
           get "proximaCitaTexto"() { return proximaCitaTexto; },
           get "nombreParaPacientes"() { return nombreParaPacientes; },
           get "buildAtenderPayload"() { return buildAtenderPayload; },
+          get "ATENDER_APPS"() { return ATENDER_APPS; },
+          get "atenderAppPreferida"() { return atenderAppPreferida; },
           get "ATENDER_KEY"() { return ATENDER_KEY; },
           get "clEnlacePublico"() { return clEnlacePublico; },
           get "buildCartelQrPdf"() { return buildCartelQrPdf; },

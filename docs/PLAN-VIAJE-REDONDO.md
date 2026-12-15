@@ -51,7 +51,8 @@ La bóveda única es el Recetario (cifrado AES-GCM con PIN). Las especialidades 
 | Fase | Versiones | Qué |
 |---|---|---|
 | A + B (piloto) | Recetario `v1.48` + MG `v1.20` | Ida y vuelta con `pacienteId`, consulta completa (nota + receta) y «Volver a MG». |
-| C | Las otras 14 apps, una versión por app | Receptor `#atender`, `rxPacienteId` en la ficha, `pacienteId` en los borradores y el botón de consulta completa. Orden sugerido por plantilla: A (gyo, mi, pedi, cx, orl, oftalmo, derma, uci, radio), B (psiq), C (urg, ES5), D (geri), E (anest) y TyO. Al publicar cada una se agrega a `ATENDER_APPS` del Recetario. |
+| C (1/3, hecho) | ORL `v1.24`, Derma `v1.16`, Oftalmo `v1.23` + Recetario `v1.49` (selector «Atender en …») | Mismo cambio que MG con `patch_viaje_redondo_a.py`. |
+| C (2/3 y 3/3) | Las otras 10 apps, una versión por app | Receptor `#atender`, `rxPacienteId` en la ficha, `pacienteId` en los borradores y el botón de consulta completa. Orden sugerido por plantilla: A (gyo, mi, pedi, cx, orl, oftalmo, derma, uci, radio), B (psiq), C (urg, ES5), D (geri), E (anest) y TyO. Al publicar cada una se agrega a `ATENDER_APPS` del Recetario. |
 | D | Recetario + apps | `ra-hc-borrador`: HC NOM-004 de la especialidad hacia `ra_v1_receta_hc`. |
 
 ## 4. Privacidad (LFPDPPP)
