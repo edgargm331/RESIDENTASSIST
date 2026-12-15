@@ -2041,6 +2041,25 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             vacio.estado === "no interrogado" && hcAlergiaNegada("Sin alergias conocidas") && hcAlergiaNegada("NINGUNA") && hcAlergiaNegada("Ninguna conocida") && hcAlergiaNegada("Negadas") &&
             !hcAlergiaNegada("Ninguna a penicilina, sí a sulfas") && !hcAlergiaNegada("Sulfas") && !hcAlergiaNegada("AINE");
         });
+        t("168. v1.60 La HC muestra el apartado de la especialidad (etiquetas de RAHCUi) en el PDF y en el Expediente («Desde Pedi Assist», «Con el apartado de …»)", () => {
+          if (!window.RAHC || !window.RAHCUi || !window.jspdf) return false;
+          const m = { nombre: "Dra. Elena Ruiz", tituloProf: "Médica Cirujana", cedula: "11223344", especialidad: "Pediatría", cedulaEsp: "", titulo: "UNAM", unidad: "Consultorio", domicilio: "Centro", tel: "4450000000" };
+          const px = { id: "px_v160", nombres: "Leo", apellidos: "Prueba", edad: 2, sexo: "M", identificacion: { iniciales: "LP" } };
+          const base = window.RAHC.nuevo({ ahoraMs: Date.now(), app: "receta", appVersion: VERSION, fichaId: "px_v160", nombre: "Leo Prueba", iniciales: "LP", edad: 2, sexo: "M", folio: "HC-000001", medico: m });
+          base.estadoSecciones.padecimientoActual = "positivo"; base.padecimientoActual.texto = "Tos de 3 días";
+          const conExt = JSON.parse(JSON.stringify(base));
+          conExt.extensiones.pedi = { peso_nac: "3100", sdg_nac: "39", vacunas: "Esquema completo para la edad" };
+          conExt.extensiones.contacto = { tel: "4450000000" };
+          conExt.extra = { integradoDesde: { app: "pedi", version: "1.35", fecha: "2026-12-15T10:00:00", modo: "nueva" } };
+          const filas = hcEspecialidadFilas(conExt);
+          const pdfSin = buildHcPdfDoc(base, px, null, "marino", {}), pdfCon = buildHcPdfDoc(conExt, px, null, "marino", {});
+          const tl = buildPatientTimeline("px_v160", "todo", { hc: { px_v160: conExt }, notas: [], recetas: [], estudios: [], refs: [], agenda: [], consents: [], resultados: [] });
+          const ev = tl.find((e) => e.tipoEv === "hc");
+          return filas.length === 1 && filas[0].app === "pedi" && filas[0].appNombre === "Pedi Assist" && /perinatal/i.test(filas[0].titulo) &&
+            filas[0].filas.some(([l, v]) => /Peso al nacer/.test(l) && v === "3100") && hcEspecialidadFilas(base).length === 0 && hcEspecialidadFilas(null).length === 0 &&
+            !!pdfCon && pdfCon.output("arraybuffer").byteLength > pdfSin.output("arraybuffer").byteLength &&
+            !!ev && /Desde Pedi Assist/.test(ev.resumen) && /Con el apartado de Pedi Assist/.test(ev.resumen);
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
