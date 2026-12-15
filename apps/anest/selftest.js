@@ -10,7 +10,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.23'", ANEST_CFG.cacheName === "anest-assist-v1.23");
+    t("01. CACHE_NAME === 'anest-assist-v1.24'", ANEST_CFG.cacheName === "anest-assist-v1.24");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -103,7 +103,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.23");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.24");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -611,6 +611,27 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     t("92. v1.23 Autodiagnóstico en archivo aparte: selftest.js se carga solo al abrir «Pruebas» y las pruebas ya no viven en index.html",
       !!window.RA_SELFTEST && typeof window.RA_SELFTEST.anest === "function" &&
       ![...document.scripts].some((s) => !s.src && s.textContent.indexOf('t("91. v1.22') >= 0));
+    t("93. v1.24 Nota segura: al cambiar de paciente la nota se limpia y se puede recuperar; Fin de guardia no deja copia; de «sin paciente» al primero no se borra nada",
+      (() => {
+        const sF = lsGet("fichas_v1", "[]"), sA = lsGet("ficha_active_id", ""), ed = $("nota-editor"), prevTxt = ed.value, sPrev = raNotaPrev;
+        try {
+          const base = { sala: "Qx", edad: 40, sexo: "M", peso: 70, talla: 170, cr: 0.9, asa: "II", cx: "Prueba", alergias: "" };
+          lsSet("fichas_v1", JSON.stringify([Object.assign({ id: "ns_a", ini: "AA" }, base), Object.assign({ id: "ns_b", ini: "BB" }, base)]));
+          lsSet("ficha_active_id", "ns_a"); updatePatientStrip();
+          ed.value = "Nota del paciente A";
+          lsSet("ficha_active_id", "ns_b"); updatePatientStrip();
+          const limpio = ed.value === "" && !!raNotaPrev && raNotaPrev.px === "AA" && !!$("btn-nota-recuperar");
+          $("btn-nota-recuperar").click();
+          const recuperada = ed.value === "Nota del paciente A" && raNotaPrev === null && !$("btn-nota-recuperar");
+          lsSet("ficha_active_id", "ns_a"); updatePatientStrip();
+          raNotaPurgar();
+          const purga = raNotaPrev === null && ed.value === "" && !!$("nota-origen");
+          return limpio && recuperada && purga;
+        } finally {
+          ed.value = ""; lsSet("fichas_v1", sF); lsSet("ficha_active_id", sA); updatePatientStrip();
+          ed.value = prevTxt; raNotaPrev = sPrev; updatePatientStrip();
+        }
+      })());
     return res;
   };
   }

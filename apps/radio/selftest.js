@@ -383,6 +383,24 @@ window.RA_SELFTEST["radio"] = function (__raAmbito) {
           ["v1.16 Autodiagnóstico en archivo aparte: selftest.js se carga solo al pulsar «Ejecutar pruebas» y el arreglo de pruebas ya no vive en index.html", () => {
             const enLinea = [...document.scripts].some((s) => !s.src && s.textContent.indexOf("const tests = [") >= 0);
             return !!window.RA_SELFTEST && typeof window.RA_SELFTEST["radio"] === "function" && !enLinea;
+          }],
+          ["v1.17 Nota segura: al cambiar de paciente el informe se limpia y se puede recuperar; Fin de guardia no deja copia; de «sin paciente» al primero no se borra nada", () => {
+            const sF = fichas, sA = activeFichaId, ed = $("radio-informe-input"), prevTxt = ed.value, sPrev = raNotaPrev;
+            try {
+              fichas = [{ id: "ns_a", nombre: "Ana Prueba", alergias: "" }, { id: "ns_b", nombre: "Beto Prueba", alergias: "" }];
+              activeFichaId = "ns_a"; updatePxIndicators();
+              ed.value = "Hallazgos del paciente A";
+              activeFichaId = "ns_b"; updatePxIndicators();
+              const limpio = ed.value === "" && !!raNotaPrev && raNotaPrev.px === "AP" && !!$("btn-informe-recuperar");
+              $("btn-informe-recuperar").click();
+              const recuperado = ed.value === "Hallazgos del paciente A" && raNotaPrev === null && !$("btn-informe-recuperar");
+              raNotaPurgar();
+              const purga = raNotaPrev === null && ed.value === "" && !!$("informe-origen");
+              return limpio && recuperado && purga;
+            } finally {
+              ed.value = ""; fichas = sF; activeFichaId = sA; updatePxIndicators();
+              ed.value = prevTxt; raNotaPrev = sPrev; updatePxIndicators();
+            }
           }]
         ];
         return tests;

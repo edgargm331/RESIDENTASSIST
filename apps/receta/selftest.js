@@ -1613,6 +1613,18 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           !!window.RA_SELFTEST && typeof window.RA_SELFTEST.receta === "function" &&
           ![...document.scripts].some((s) => !s.src && s.textContent.indexOf('t("138. v1.31') >= 0));
 
+        t("140. v1.35 Hojas modales en iPhone: RASheet 1.0 sigue al teclado (--ra-vvh, --ra-kb-inset) y cierra al deslizar, sin tocar localStorage", () => {
+          const R = window.RASheet;
+          if (!R || R.version !== "1.0.0") return false;
+          const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
+          return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
+        });
+
+        t("141. v1.35 Inicio minimalista: compactación < 860 px activa en el panel con sesión abierta (sin relleno en Documentos clínicos)", () => {
+          const regla = [...document.styleSheets].some((sh) => { try { return [...sh.cssRules].some((r) => r.media && /859\.98/.test(r.media.mediaText) && /#vault-open-dash \.card:has\(#kpi-docs-row\)/.test(r.cssText)); } catch (_) { return false; } });
+          return regla && !!document.getElementById("kpi-docs-row") && !!document.getElementById("btn-go-receta") && !!document.getElementById("agenda-card");
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

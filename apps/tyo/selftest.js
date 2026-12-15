@@ -158,7 +158,7 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
         applyModules();
         switchTab("tab-hist");
         const histBlocked = !$("tab-hist").classList.contains("active");
-        const histNavHidden = document.querySelector('.nav-btn[data-tab="tab-hist"]').classList.contains("mod-off");
+        const histNavHidden = document.querySelector('[data-more-go="tab-hist"]').classList.contains("mod-off");
         moduleOverrides = savedOverrides;
         applyModules();
         if (isTabOn(tabBefore)) switchTab(tabBefore);
@@ -948,7 +948,7 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
           const fin = rolFinLibre(D, "2026-11-29") && !rolFinLibre(D, "2026-12-05") && !rolFinLibre(D, "2026-12-26");
           const limpio = rolNormalize({ guardias: [{ n: 9, inicio: "2026-12-01" }, { n: 2, inicio: "mal" }, { n: 3, inicio: "2026-12-01", color: "rojo", ent: "25:00" }] });
           const norm = limpio.guardias.length === 1 && limpio.guardias[0].color === "oro" && limpio.guardias[0].ent === "07:00" && limpio.guardias[0].nombre === "Guardia A-C" && rolNormalize(null).ajustes.primerDia === 1;
-          const ui = !!$("tab-rol") && !!document.querySelector('.nav-btn[data-tab="tab-rol"]') && TAB_LABELS["tab-rol"] === "Rol de guardias" && MODULE_IDS.includes("tab-rol") && document.querySelectorAll("#rol-subnav button").length === 3 && rolDefs().key === "tyo_rol_v60" && bkEligibleKey("tyo_rol_v60") && !pxStores().some((x) => x.key === "tyo_rol_v60");
+          const ui = !!$("tab-rol") && !!document.querySelector('[data-more-go="tab-rol"]') && TAB_LABELS["tab-rol"] === "Rol de guardias" && MODULE_IDS.includes("tab-rol") && document.querySelectorAll("#rol-subnav button").length === 3 && rolDefs().key === "tyo_rol_v60" && bkEligibleKey("tyo_rol_v60") && !pxStores().some((x) => x.key === "tyo_rol_v60");
           ok75 = tipos && fechas && rot && dias && cuenta && prox && grid && fin && norm && ui;
           det75 = "tipos " + tipos + " · fechas " + fechas + " · rotación " + rot + " · días " + dias + " · conteo " + cuenta + " · próxima " + prox + " · mes " + grid + " · fines libres " + fin + " · limpieza " + norm + " · pestaña " + ui;
         } catch (e) { det75 = "Error: " + e.message; }
@@ -1454,6 +1454,29 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
         addTest("104. v76 Autodiagnóstico en archivo aparte: selftest.js se carga solo al pulsar «Ejecutar pruebas» y las pruebas ya no viven en index.html",
           !!window.RA_SELFTEST && typeof window.RA_SELFTEST.tyo === "function" &&
           !Array.from(document.scripts).some((s) => !s.src && s.textContent.indexOf('addTest("103. v75 Study Link') >= 0), "");
+
+        addTest("105. v77 Barra inferior de 5 pestañas: Estudios, Historial y Rol viven en «Más» y «Más» queda activa en las tres",
+          (() => {
+            const prev = document.querySelector(".tab-panel.active"), prevId = prev ? prev.id : "tab-calc";
+            const cinco = document.querySelectorAll(".bottom-nav .nav-btn").length === 5 && !!document.querySelector('.nav-btn[data-tab="tab-mas"]') && !document.querySelector('.nav-btn[data-tab="tab-hist"]');
+            const accesos = ["tab-estudios", "tab-hist", "tab-rol"].every((id) => !!document.querySelector('#mas-lista [data-more-go="' + id + '"]') && !!document.querySelector("#" + id + ' [data-more-go="tab-mas"]'));
+            let activa = true;
+            ["tab-estudios", "tab-hist", "tab-rol"].forEach((id) => { switchTab(id); activa = activa && $(id).classList.contains("active") && document.querySelector('.nav-btn[data-tab="tab-mas"]').classList.contains("active"); });
+            switchTab(prevId);
+            return cinco && accesos && activa;
+          })(), "");
+        addTest("106. v77 Inicio minimalista: compactación < 860 px activa conservando nota, ficha y 3 accesos rápidos",
+          (() => {
+            const regla = [...document.styleSheets].some((sh) => { try { return [...sh.cssRules].some((r) => r.media && /859\.98/.test(r.media.mediaText) && /#tab-calc \.hero-desc/.test(r.cssText)); } catch (_) { return false; } });
+            return regla && !!$("hero-banner-nota") && !!$("kpi-card-px") && document.querySelectorAll("#tab-calc .quick-3 .q3").length === 3;
+          })(), "");
+        addTest("107. v77 Hojas modales en iPhone: RASheet 1.0 sigue al teclado (--ra-vvh, --ra-kb-inset) y cierra al deslizar, sin tocar localStorage",
+          (() => {
+            const R = window.RASheet;
+            if (!R || R.version !== "1.0.0") return false;
+            const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
+            return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
+          })(), "");
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;

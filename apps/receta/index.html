@@ -545,6 +545,17 @@
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hc-sist-row { grid-template-columns: 1fr; gap: 4px; }
     }
+    /* ---------- v1.35 · Inicio minimalista en teléfono (< 860 px) ---------- */
+    @media (max-width: 859.98px) {
+      #vault-open-dash { gap: 10px; }
+      #vault-open-dash .card { padding: 12px 14px; }
+      #vault-open-dash .sec-head { margin-bottom: 6px; }
+      #vault-open-dash .card:has(#kpi-docs-row) > p.muted { display: none; }
+      #vault-open-dash .kpi { padding: 9px 11px; }
+      #vault-open-dash .kpi .v { font-size: clamp(17px, 5vw, 22px); }
+      #vault-open-dash .kpi .l { font-size: 11px; margin-top: 1px; }
+      #vault-open-dash .btn-duo .btn { min-height: 42px; font-size: 13.5px; }
+    }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -573,7 +584,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.34</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.35</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1058,7 +1069,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (139 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (141 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -1821,6 +1832,7 @@
   <div class="print-sheet" id="print-sheet"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="../../core/ra-sheet-1.0.js"></script>
   <script src="../../core/ra-core-1.1.js"></script>
   <script src="../../core/ra-cie10-1.0.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>

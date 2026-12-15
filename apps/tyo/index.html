@@ -1574,6 +1574,30 @@
       text-align: center; font-size: 13.5px; color: var(--muted);
     }
 
+    /* ---------- v77 · Pestaña Más ---------- */
+    .more-back { padding: 10px 16px 0; }
+    /* ---------- v77 · Inicio minimalista en teléfono (< 860 px) ---------- */
+    @media (max-width: 859.98px) {
+      #tab-calc > .pad { padding-top: 12px; padding-bottom: 14px; }
+      #tab-calc .kpi-grid { gap: 8px; margin-top: 10px; }
+      #tab-calc .kpi-card { min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: center; padding: 10px 12px; }
+      #tab-calc .kpi-ico { grid-row: span 2; width: 30px; height: 30px; border-radius: 9px; }
+      #tab-calc .kpi-watermark { display: none; }
+      #tab-calc .kpi-num { margin-top: 0; font-size: 18px; line-height: 1.15; }
+      #tab-calc .kpi-lbl { margin-top: 1px; font-size: 11px; line-height: 1.25; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      #tab-calc .hero-card { margin-top: 10px; padding: 13px 16px; }
+      #tab-calc .hero-card .tag { height: 22px; padding: 0 9px; font-size: 10.5px; }
+      #tab-calc .hero-title { margin: 8px 0 0; font-size: 18px; }
+      #tab-calc .hero-desc { display: none; }
+      #tab-calc .hero-mic { width: 46px; height: 46px; border-radius: 14px; }
+      #tab-calc .hero-mic > .ic { width: 20px; height: 20px; }
+      #tab-calc .quick-3 { gap: 8px; margin-top: 10px; }
+      #tab-calc .q3 { flex-direction: row; justify-content: center; gap: 8px; padding: 9px 6px; font-size: 13px; }
+      #tab-calc .q3-ico { width: 28px; height: 28px; border-radius: 9px; }
+      #tab-calc .q3-ico .ic { width: 15px; height: 15px; }
+      #tab-calc .info-card { margin-top: 10px; padding: 10px 12px; gap: 10px; font-size: 12.5px; line-height: 1.4; }
+      #tab-calc .info-ico { width: 30px; height: 30px; }
+    }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
 </head>
@@ -3264,9 +3288,33 @@
     </section>
 
     <!-- =========================================================
+         TAB MÁS (v77): Estudios, Historial y Rol de guardias
+    ========================================================== -->
+    <section id="tab-mas" class="tab-panel" aria-label="Más: Estudios, Historial y Rol de guardias">
+      <div class="band band-alt">
+        <div class="section-hdr no-print"><h2>Más</h2></div>
+        <div class="tile-list no-print" id="mas-lista">
+          <button type="button" class="tile" data-more-go="tab-estudios" data-mod="tab-estudios">
+            <span class="tile-ico"><svg class="ic"><use href="#i-scan"/></svg></span>
+            <span class="tile-body"><span class="tile-title">Estudios</span><span class="tile-sub">Laboratorios críticos y Vision IA</span></span>
+          </button>
+          <button type="button" class="tile" data-more-go="tab-hist" data-mod="tab-hist">
+            <span class="tile-ico"><svg class="ic"><use href="#i-clock"/></svg></span>
+            <span class="tile-body"><span class="tile-title">Historial</span><span class="tile-sub">Notas y recetas guardadas · Fin de guardia</span></span>
+          </button>
+          <button type="button" class="tile" data-more-go="tab-rol" data-mod="tab-rol">
+            <span class="tile-ico"><svg class="ic"><use href="#i-calendar"/></svg></span>
+            <span class="tile-body"><span class="tile-title">Rol de guardias</span><span class="tile-sub">Guardias, vacaciones y cambios</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          TAB 4: ESTUDIOS (LABS OFFLINE · VISION IA)
     ========================================================== -->
     <section id="tab-estudios" class="tab-panel">
+      <div class="more-back no-print"><button type="button" class="btn btn-ghost-gold btn-sm" data-more-go="tab-mas">‹ Más</button></div>
       <div class="band band-hero">
         <span class="tag tag-gold tag-badge"><svg class="ic"><use href="#i-shield"/></svg>Labs offline · Vision IA</span>
         <h2 class="page-title">Estudios,<br /><span class="gold-text">alertas al instante</span></h2>
@@ -3349,6 +3397,7 @@
          TAB 5: HISTORIAL PRIVADO LOCAL
     ========================================================== -->
     <section id="tab-hist" class="tab-panel">
+      <div class="more-back no-print"><button type="button" class="btn btn-ghost-gold btn-sm" data-more-go="tab-mas">‹ Más</button></div>
       <div class="band band-hero">
         <span class="tag tag-gold tag-badge"><svg class="ic"><use href="#i-shield"/></svg>LFPDPPP · Datos locales</span>
         <h2 class="page-title">Historial <span class="gold-text">de guardia</span></h2>
@@ -3383,6 +3432,7 @@
 
     <!-- PESTAÑA ROL DE GUARDIAS (v60) -->
     <section id="tab-rol" class="tab-panel" data-mod="tab-rol">
+      <div class="more-back no-print"><button type="button" class="btn btn-ghost-gold btn-sm" data-more-go="tab-mas">‹ Más</button></div>
       <div class="band band-hero">
         <span class="tag tag-gold tag-badge"><svg class="ic"><use href="#i-shield"/></svg>Solo en este teléfono</span>
         <h2 class="page-title">Rol <span class="gold-text">de guardias</span></h2>
@@ -3490,7 +3540,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v76 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v77 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3514,9 +3564,7 @@
       <button type="button" class="nav-btn" data-tab="tab-urg" data-mod="tab-urg" data-mod-any="calc-compart calc-cadera calc-infx calc-mess calc-ottawa calc-cervical calc-supra calc-lux rx-expuesta"><span class="ico"><svg class="ic"><use href="#i-siren"/></svg><span class="nav-dot hidden" id="urg-nav-dot"></span></span><span>Urgencias</span></button>
       <button type="button" class="nav-btn" data-tab="tab-rx" data-mod="tab-rx"><span class="ico"><svg class="ic"><use href="#i-pill"/></svg></span><span>Recetas</span></button>
       <button type="button" class="nav-btn" data-tab="tab-notas" data-mod="tab-notas"><span class="ico"><svg class="ic"><use href="#i-file"/></svg></span><span>Notas</span></button>
-      <button type="button" class="nav-btn" data-tab="tab-estudios" data-mod="tab-estudios"><span class="ico"><svg class="ic"><use href="#i-scan"/></svg></span><span>Estudios</span></button>
-      <button type="button" class="nav-btn" data-tab="tab-hist" data-mod="tab-hist"><span class="ico"><svg class="ic"><use href="#i-clock"/></svg></span><span>Historial</span></button>
-      <button type="button" class="nav-btn" data-tab="tab-rol" data-mod="tab-rol"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span><span>Rol</span></button>
+      <button type="button" class="nav-btn" data-tab="tab-mas" data-mod-any="tab-estudios tab-hist tab-rol"><span class="ico"><svg class="ic"><use href="#i-grid"/></svg></span><span>Más</span></button>
     </div>
   </nav>
 
@@ -3541,7 +3589,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v76</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v77</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3671,9 +3719,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (104 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (107 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (104)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (107)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3874,6 +3922,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
+  <script src="../../core/ra-sheet-1.0.js"></script>
   <script src="../../core/ra-study-link-1.0.js"></script>
   <script>
     /* =======================================================
@@ -3884,8 +3933,8 @@
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "76",
-      versionLabel: "v76 Intuitiva",
+      version: "77",
+      versionLabel: "v77 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -4011,7 +4060,8 @@
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
         const target = $(tabId);
         if (target) target.classList.add("active");
-        const btn = document.querySelector('.nav-btn[data-tab="' + tabId + '"]');
+        const navId = (tabId === "tab-estudios" || tabId === "tab-hist" || tabId === "tab-rol") ? "tab-mas" : tabId; /* v77: «Más» agrupa estas tres */
+        const btn = document.querySelector('.nav-btn[data-tab="' + navId + '"]');
         if (btn) btn.classList.add("active");
         syncThumbDockVisibility(tabId);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -4050,6 +4100,11 @@
       ======================================================= */
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.addEventListener("click", (e) => {
+        const go = e.target.closest && e.target.closest("[data-more-go]");
+        if (go) switchTab(go.dataset.moreGo);
       });
 
       document.querySelectorAll("#calc-subnav button").forEach((btn) => {

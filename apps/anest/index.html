@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../core/ra-scribe-1.1.css" />
   <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
-  <title>Anest Assist v1.23 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.24 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -28,7 +28,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.23 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.24 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -127,6 +127,14 @@
     }
     .hero h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
     .hero p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    /* ---------- v1.24 · Nota segura y portada compacta en teléfono ---------- */
+    .nota-origen { margin: 0 0 12px; padding: 11px 13px; border-radius: 14px; border: 1px dashed var(--gold-line, rgba(214, 165, 64, 0.42)); background: var(--gold-soft, rgba(214, 165, 64, 0.10)); font-size: 13px; color: var(--text-2, var(--text)); display: grid; gap: 7px; }
+    .nota-origen strong { color: var(--text); }
+    .nota-origen .btn { justify-self: start; }
+    @media (max-width: 859.98px) {
+      .hero { padding: 10px 14px; margin-bottom: 8px; }
+      .hero p { display: none; }
+    }
     .subnav { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .subnav::-webkit-scrollbar { display: none; }
     .chip-btn {
@@ -346,7 +354,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.23</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.24</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -428,6 +436,7 @@
         <p>8 formatos de anestesiología con dictado es-MX, glosario mexicano, detector local PII (LFPDPPP) y Pulir con IA.</p>
       </div>
       <div class="card">
+        <div id="nota-origen" class="nota-origen no-print" role="status" aria-live="polite"></div>
         <div class="grid-2">
           <div class="field">
             <label for="nota-tipo">Tipo de nota (8 formatos)</label>
@@ -475,7 +484,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (92 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (93 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -483,13 +492,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (92)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (93)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.23 · Anestesiología (México) · Caché <code>anest-assist-v1.23</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.24 · Anestesiología (México) · Caché <code>anest-assist-v1.24</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -667,6 +676,7 @@
   <script src="../../core/ra-core-1.2.js"></script>
   <script src="../../core/ra-scribe-1.1.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
+  <script src="../../core/ra-sheet-1.0.js"></script>
   <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script>
@@ -675,10 +685,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.23",
+    version: "1.24",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.23",
+    cacheName: "anest-assist-v1.24",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -2175,7 +2185,7 @@
     m.classList.add("open");
   }
   function finDeGuardiaPurge() {
-    raScribePurge();
+    raScribePurge(); raNotaPurgar();
     lsDel("hc");
     lsSet("fichas_v1", "[]");
     lsDel("ficha_active_id");
@@ -2191,7 +2201,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.23//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.24//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2410,6 +2420,9 @@
           get "lsDel"() { return lsDel; },
           get "lsGet"() { return lsGet; },
           get "lsSet"() { return lsSet; },
+          get "raNotaPrev"() { return raNotaPrev; }, set "raNotaPrev"(v) { raNotaPrev = v; },
+          get "raNotaPurgar"() { return raNotaPurgar; },
+          get "updatePatientStrip"() { return updatePatientStrip; },
           get "normalizeAnestJargon"() { return normalizeAnestJargon; },
           get "numeroALetras"() { return numeroALetras; },
           get "openFinGuardiaSheet"() { return openFinGuardiaSheet; },
@@ -2633,6 +2646,40 @@
   function openModal(id) { const m = $(id); if (m) m.classList.add("open"); }
   function closeModal(id) { const m = $(id); if (m) m.classList.remove("open"); }
 
+  /* v1.24 · Nota segura: al cambiar de paciente la nota se limpia; la anterior queda solo en memoria (esta sesión) para «Recuperar». */
+  var raNotaUltimoPx = "", raNotaUltimoIni = "", raNotaPrev = null; /* var: updatePatientStrip puede correr antes de esta línea */
+  function raNotaOrigenRender() {
+    var box = $("nota-origen"); if (!box) return;
+    var px = getActivePatient();
+    var out = [px.isDemo
+      ? "<div><strong>Sin paciente activo.</strong> La nota usa solo lo que escribas aquí.</div>"
+      : "<div><strong>Paciente activo:</strong> " + esc(px.ini) + " · <strong>Alergias:</strong> " + esc(px.alergias || "sin capturar") + "</div>"];
+    if (raNotaPrev) out.push('<button type="button" class="btn sm" id="btn-nota-recuperar">Recuperar nota anterior (' + esc(raNotaPrev.px) + ")</button>");
+    box.innerHTML = out.join("");
+  }
+  function raNotaReset(guardar) {
+    var ed = $("nota-editor"), txt = ed ? ed.value : "", tipo = $("nota-tipo");
+    raNotaPrev = guardar !== false && txt.trim() ? { px: raNotaUltimoIni || "anterior", texto: txt, tipo: tipo ? tipo.value : "" } : null;
+    if (ed) ed.value = "";
+    var pii = $("nota-pii-box"); if (pii) { pii.className = "res-box hidden"; pii.textContent = ""; }
+  }
+  /* Fin de guardia: se limpia sin dejar copia para recuperar (LFPDPPP). */
+  function raNotaPurgar() { raNotaReset(false); raNotaOrigenRender(); }
+  function raNotaPxCambio() {
+    var px = getActivePatient(), id = px.isDemo ? "" : px.id;
+    if (raNotaUltimoPx && raNotaUltimoPx !== id) raNotaReset(); /* de «sin paciente» al primero no se borra nada */
+    raNotaUltimoPx = id; raNotaUltimoIni = px.isDemo ? "" : px.ini;
+    raNotaOrigenRender();
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("#btn-nota-recuperar") || !raNotaPrev) return;
+    var ed = $("nota-editor"), tipo = $("nota-tipo");
+    if (ed) ed.value = raNotaPrev.texto;
+    if (tipo && raNotaPrev.tipo) tipo.value = raNotaPrev.tipo;
+    raNotaPrev = null; raNotaOrigenRender();
+    showToast("Nota anterior recuperada. Revisa que sea del paciente correcto.");
+  });
+
   function updatePatientStrip() {
     let list = [];
     try { list = JSON.parse(lsGet("fichas_v1", "[]")); } catch (_) { list = []; }
@@ -2640,6 +2687,7 @@
     $("px-pill-name").textContent = px.isDemo ? "Sin paciente activo · Toca para cargar ficha" : `${px.ini} · ${px.sala} · ${px.cx}`;
     $("px-pill-meta").textContent = `Peso ${px.peso} kg · ${px.talla} cm · ${px.sexo==="M"?"H":"M"} · ${px.edad}a · ASA ${px.asa}${px.alergias?" · Alerg: "+px.alergias:""}`;
     $("px-pill-count").textContent = `${list.length} ficha${list.length===1?"":"s"}`;
+    raNotaPxCambio();
     raHcRefresh();
   }
 

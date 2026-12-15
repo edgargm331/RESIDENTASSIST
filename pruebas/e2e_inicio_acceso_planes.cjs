@@ -407,9 +407,9 @@ async function sendStripeWebhook(event) {
     const anTestsTitle = await pAn.textContent("#guardia-stage .card-title");
     await ctxDiag.close();
     ok(
-      "/inicio/ oculta el Pase Temporada $899 (fila 123), las tarjetas no enlazan interval=season y Anest difiere jsPDF con 92/92 pruebas",
+      "/inicio/ oculta el Pase Temporada $899 (fila 123), las tarjetas no enlazan interval=season y Anest difiere jsPDF con 93/93 pruebas",
       seasonOculto && !/899/.test(enarmCardInfo.txt) && !/interval=season/.test(enarmCardInfo.href) &&
-        anBootNoPdf && /92\/92/.test(anTestsTitle),
+        anBootNoPdf && /93\/93/.test(anTestsTitle),
       JSON.stringify({ seasonOculto, enarmCardInfo: enarmCardInfo.href, anBootNoPdf, anTestsTitle })
     );
 
