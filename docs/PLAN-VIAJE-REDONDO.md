@@ -55,7 +55,7 @@ La bóveda única es el Recetario (cifrado AES-GCM con PIN). Las especialidades 
 | C (2/3, hecho) | GyO `v1.29`, MI `v1.29`, Pedi `v1.33`, Cx `v1.29` + Recetario `v1.50` | `patch_viaje_redondo_b.py`: ficha nueva con los campos de cada app. |
 | C (3/3, parte 1, hecho) | UCI `v1.17`, Radio `v1.19` + Recetario `v1.51` | `patch_viaje_redondo_c.py`: solo ida y nota/informe de vuelta (no hacen receta). |
 | C (3/3, parte 2) | Psiq `v1.25` + Recetario `v1.52` y Urg `v1.24` + Recetario `v1.53` (hecho; a Psiq y Urg solo iniciales, búsqueda por `pacienteId`). Geri `v1.26` + Recetario `v1.54` y Anest `v1.27` + Recetario `v1.55` (hecho, solo iniciales). TyO `v79` + Recetario `v1.56` (hecho, §5). **Fase C completa: 15 de 15** | Receptor `#atender`, `rxPacienteId` en la ficha, `pacienteId` en los borradores y el botón de consulta completa. Orden sugerido por plantilla: A (gyo, mi, pedi, cx, orl, oftalmo, derma, uci, radio), B (psiq), C (urg, ES5), D (geri), E (anest) y TyO. Al publicar cada una se agrega a `ATENDER_APPS` del Recetario. |
-| D (piloto + tanda 1, hecho) | Recetario `v1.57` + MG `v1.22`; tanda 1 con `core/ra-hc-envio-1.0.js`: ORL, Derma, Oftalmo, GyO, MI, Pedi, Cx, UCI y Radio; después Psiq, Urg, Geri y Anest | `ra-hc-borrador`: HC NOM-004 de la especialidad hacia `ra_v1_receta_hc` (detalle en §6). |
+| D (hecho) | Recetario `v1.57` + MG `v1.22`; tanda 1 con `core/ra-hc-envio-1.0.js`: ORL, Derma, Oftalmo, GyO, MI, Pedi, Cx, UCI y Radio; tanda 2 solo con iniciales: Psiq, Urg, Geri y Anest | `ra-hc-borrador`: HC NOM-004 de la especialidad hacia `ra_v1_receta_hc` (detalle en §6). |
 
 ## 5. TyO (hecho en `v79`; se dejan los cuidados como referencia)
 

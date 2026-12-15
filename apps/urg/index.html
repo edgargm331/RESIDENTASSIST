@@ -1697,7 +1697,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.25 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.26 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2835,7 +2835,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.25</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.26</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2927,7 +2927,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.25</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.26</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -3008,7 +3008,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (89 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (90 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3117,6 +3117,7 @@
   <script src="../../core/ra-hc-1.0.js"></script>
   <script src="../../core/ra-study-link-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
+  <script src="../../core/ra-hc-envio-1.0.js"></script>
   <script>
 (function () {
   "use strict";
@@ -5116,6 +5117,12 @@
     try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
     raAtenderDesdeExpediente();
   }
+  /* v1.26 · Fase D del viaje redondo (docs/PLAN-VIAJE-REDONDO.md §6): la Historia clínica NOM-004 del paciente activo viaja al
+     Expediente con la consulta completa, SOLO con iniciales (RAHCEnvio 1.0, «ra-hc-borrador», sessionStorage, 10 min). El Recetario pregunta qué hacer. */
+  function raHcBorrador(nota, ficha) {
+    var f = ficha || getActivePatient();
+    return window.RAHCEnvio && nota && f && f.id ? window.RAHCEnvio.borrador(nota, { hcKey: KEYS.hc, fichaId: f.id, soloIniciales: true }) : null;
+  }
   /* v1.24 · Consulta completa: nota y, si hay receta armada, receta (marcada; se puede desmarcar) en un solo viaje. */
   function raGuardarConsultaCompleta() {
     var nota = raBuildNotaInboxPayload();
@@ -5123,7 +5130,8 @@
     var receta = raBuildBorrador();
     var P = nota.paciente;
     function li(k, w) { return "<li><strong>" + esc(k) + ":</strong> " + esc(w) + "</li>"; }
-    var h = '<p class="cfg-help">Se envía solo a tu Recetario, en este mismo teléfono, y caduca en 10 minutos. Sin IA. Primero revisas la nota; al guardarla se abre la receta para el mismo paciente.</p>';
+    var hcb = raHcBorrador(nota); /* v1.26 · fase D */
+    var h = '<p class="cfg-help">Se envía solo a tu Recetario, en este mismo teléfono, y caduca en 10 minutos. Sin IA. Primero revisas la nota; al guardarla se abre la receta' + (hcb ? " y después la Historia clínica" : "") + ' para el mismo paciente.</p>';
     h += '<ul class="ai-prev-list">' + li("Paciente (iniciales)", P.nombre || "(lo eliges en el Recetario)") + (P.pacienteId ? li("Expediente", "el mismo paciente que abriste desde el Recetario") : "") +
       li("Nota", nota.nota.tipo + " · " + (nota.nota.diagnostico || "sin diagnóstico")) + (receta ? "" : li("Receta", "sin receta")) + "</ul>";
     if (receta) {
@@ -5131,6 +5139,7 @@
       for (var i = 0; i < receta.items.length; i++) gens.push(receta.items[i].gen);
       h += '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:8px"><input type="checkbox" id="cc-incluir-rx" checked /> <span>Incluir la receta: ' + esc(gens.join(", ")) + "</span></label>";
     }
+    if (hcb) h += window.RAHCEnvio.casilla(hcb); /* v1.26 · fase D */
     $("receta-envio-body").innerHTML = h;
     var m = $("modal-receta-envio"), send = $("btn-receta-envio-send"), cancel = $("btn-receta-envio-cancel"), x = $("btn-close-receta-envio"), ttl = $("receta-envio-title");
     var prevTtl = ttl ? ttl.innerHTML : "", prevSend = send ? send.textContent : "";
@@ -5146,6 +5155,7 @@
       try {
         sessionStorage.setItem(RA_NOTA_INBOX_KEY, JSON.stringify(nota));
         if (receta && $("cc-incluir-rx") && $("cc-incluir-rx").checked) sessionStorage.setItem(RA_INBOX_KEY, JSON.stringify(receta));
+        if (window.RAHCEnvio) window.RAHCEnvio.guardar(hcb, !!(hcb && $("cc-incluir-hc") && $("cc-incluir-hc").checked)); /* v1.26 · fase D */
       } catch (e) { done(); showToast("Este navegador no permite preparar el envío al Recetario."); return; }
       done();
       location.href = "../receta/#importar-nota";
@@ -5928,6 +5938,8 @@
           get "raLeerAtender"() { return raLeerAtender; },
           get "raFichaDesdeAtender"() { return raFichaDesdeAtender; },
           get "raPasos"() { return raPasos; },
+          get "raHcBorrador"() { return raHcBorrador; },
+          get "raGuardarConsultaCompleta"() { return raGuardarConsultaCompleta; },
           get "switchTab"() { return switchTab; },
           get "raIniciales"() { return raIniciales; },
           get "raDoctorGet"() { return raDoctorGet; },

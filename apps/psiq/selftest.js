@@ -614,6 +614,23 @@ window.RA_SELFTEST["psiq"] = function (__raAmbito) {
               switchTab(tabPrev);
             }
             return sinPx && inicio && medio && fin && abrioHc === 2;
+          }],
+          ["v1.27 Fase D: la Historia clínica NOM-004 viaja al Expediente con la consulta completa, solo con iniciales (RAHCEnvio 1.0, «ra-hc-borrador» con su pacienteId)", () => {
+            if (!window.RAHCEnvio || RAHCEnvio.version !== "1.0.0" || !RAHCEnvio.selfTest().every((x) => x.ok) || !window.RAHC) return false;
+            const key = STORAGE_KEYS.hc, prev = localStorage.getItem(key), src = String(raGuardarConsultaCompleta);
+            const nota = { formato: "ra-nota-borrador", origen: { app: "psiq", nombre: "Psiq Assist", version: "1.27" }, paciente: { nombre: "J.P.", edad: 34, sexo: "M", pacienteId: "px_vrfd" } };
+            let sin = "x", b = null;
+            try {
+              const m0 = JSON.parse(prev || "{}"); delete m0.px_hcfd; localStorage.setItem(key, JSON.stringify(m0));
+              sin = raHcBorrador(nota, { id: "px_hcfd" });
+              const doc = RAHC.nuevo({ app: "psiq", fichaId: "px_hcfd", nombre: "J.P.", sexo: "M", edad: 34, caducaMs: Date.now() + 36e5 });
+              doc.estadoSecciones.padecimientoActual = "positivo"; doc.padecimientoActual.texto = "Insomnio de 3 semanas";
+              const m1 = JSON.parse(localStorage.getItem(key) || "{}"); m1.px_hcfd = doc; localStorage.setItem(key, JSON.stringify(m1));
+              b = raHcBorrador(nota, { id: "px_hcfd" });
+            } finally { if (prev === null) localStorage.removeItem(key); else localStorage.setItem(key, prev); }
+            return sin === null && !!b && b.formato === "ra-hc-borrador" && b.origen.app === "psiq" && b.paciente.pacienteId === "px_vrfd" && b.paciente.nombre === "" && b.paciente.iniciales === "J.P." &&
+              b.hc.identificacion.nombre === "" && b.hc.padecimientoActual.texto === "Insomnio de 3 semanas" && b.hc.identificacion.extendida === null && b.hc.caduca === null &&
+              src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
           }]
       ];
         return tests;

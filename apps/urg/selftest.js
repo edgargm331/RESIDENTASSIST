@@ -797,6 +797,24 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
       return sinPx && inicio && medio && fin && abrioHc === 1;
     })(), "");
 
+    check("90. v1.26 Fase D: la Historia clínica NOM-004 viaja al Expediente con la consulta completa, solo con iniciales (RAHCEnvio 1.0, «ra-hc-borrador» con su pacienteId)", (function () {
+      if (!window.RAHCEnvio || RAHCEnvio.version !== "1.0.0" || !RAHCEnvio.selfTest().every(function (x) { return x.ok; }) || !window.RAHC) return false;
+      var key = KEYS.hc, prev = localStorage.getItem(key), src = String(raGuardarConsultaCompleta);
+      var nota = { formato: "ra-nota-borrador", origen: { app: "urg", nombre: "Urg Assist", version: "1.26" }, paciente: { nombre: "J.P.", edad: 34, sexo: "M", pacienteId: "px_vrfd" } };
+      var sin = "x", b = null;
+      try {
+        var m0 = JSON.parse(prev || "{}"); delete m0.px_hcfd; localStorage.setItem(key, JSON.stringify(m0));
+        sin = raHcBorrador(nota, { id: "px_hcfd" });
+        var doc = RAHC.nuevo({ app: "urg", fichaId: "px_hcfd", nombre: "J.P.", sexo: "M", edad: 34, caducaMs: Date.now() + 36e5 });
+        doc.estadoSecciones.padecimientoActual = "positivo"; doc.padecimientoActual.texto = "Dolor torácico de 2 horas";
+        var m1 = JSON.parse(localStorage.getItem(key) || "{}"); m1.px_hcfd = doc; localStorage.setItem(key, JSON.stringify(m1));
+        b = raHcBorrador(nota, { id: "px_hcfd" });
+      } finally { if (prev === null) localStorage.removeItem(key); else localStorage.setItem(key, prev); }
+      return sin === null && !!b && b.formato === "ra-hc-borrador" && b.origen.app === "urg" && b.paciente.pacienteId === "px_vrfd" && b.paciente.nombre === "" && b.paciente.iniciales === "J.P." &&
+        b.hc.identificacion.nombre === "" && b.hc.padecimientoActual.texto === "Dolor torácico de 2 horas" && b.hc.identificacion.extendida === null && b.hc.caduca === null &&
+        src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
+    })(), "");
+
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");

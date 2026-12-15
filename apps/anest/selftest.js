@@ -10,7 +10,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.28'", ANEST_CFG.cacheName === "anest-assist-v1.28");
+    t("01. CACHE_NAME === 'anest-assist-v1.29'", ANEST_CFG.cacheName === "anest-assist-v1.29");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -103,7 +103,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.28");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.29");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -691,6 +691,24 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
         switchTab(tabPrev);
       }
       return sinPx && inicio && medio && fin && abrioHc === 1;
+    })());
+    t("98. v1.29 Fase D: la Historia clínica NOM-004 viaja al Expediente con la nota, solo con iniciales y nunca con la ficha DEMO (RAHCEnvio 1.0, «ra-hc-borrador»)", (function () {
+      if (!window.RAHCEnvio || RAHCEnvio.version !== "1.0.0" || !RAHCEnvio.selfTest().every((x) => x.ok) || !window.RAHC) return false;
+      const key = ANEST_CFG.prefix + "hc", prev = localStorage.getItem(key), src = String(raSendNotaToExpediente);
+      const nota = { formato: "ra-nota-borrador", origen: { app: "anest", nombre: "Anest Assist", version: ANEST_CFG.version }, paciente: { nombre: "J.P.", edad: 34, sexo: "M", pacienteId: "px_vrfd" } };
+      let sin = "x", b = null, demo = "x";
+      try {
+        const m0 = JSON.parse(prev || "{}"); delete m0.px_hcfd; localStorage.setItem(key, JSON.stringify(m0));
+        sin = raHcBorrador(nota, { id: "px_hcfd" });
+        const doc = RAHC.nuevo({ app: "anest", fichaId: "px_hcfd", nombre: "J.P.", sexo: "M", edad: 34, caducaMs: Date.now() + 36e5 });
+        doc.estadoSecciones.padecimientoActual = "positivo"; doc.padecimientoActual.texto = "Colecistectomía programada";
+        const m1 = JSON.parse(localStorage.getItem(key) || "{}"); m1.px_hcfd = doc; localStorage.setItem(key, JSON.stringify(m1));
+        b = raHcBorrador(nota, { id: "px_hcfd" });
+        demo = raHcBorrador(nota, { id: "px_hcfd", isDemo: true });
+      } finally { if (prev === null) localStorage.removeItem(key); else localStorage.setItem(key, prev); }
+      return sin === null && demo === null && !!b && b.formato === "ra-hc-borrador" && b.origen.app === "anest" && b.paciente.pacienteId === "px_vrfd" && b.paciente.nombre === "" &&
+        b.paciente.iniciales === "J.P." && b.hc.identificacion.nombre === "" && b.hc.padecimientoActual.texto === "Colecistectomía programada" && b.hc.identificacion.extendida === null &&
+        b.hc.caduca === null && src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
     })());
     return res;
   };
