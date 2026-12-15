@@ -1637,6 +1637,23 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           return parse && lista && corre && accionHashPending === "";
         });
 
+        t("143. v1.37 Ficha del paciente: medicamentos activos por duración de recetas emitidas (sin anuladas, vencidas ni de otro paciente)", () => {
+          const sR = stateRecetas;
+          try {
+            stateRecetas = { nextFolio: 9, items: [
+              { estado: "emitida", fecha: "2026-12-10", paciente: { id: "px-t143" }, folio: "R-000003", items: [{ gen: "Losartán", dosis: "50 mg", freqH: 24, dias: 30 }, { gen: "Paracetamol", dosis: "500 mg", freqH: 8, dias: 3 }] },
+              { estado: "anulada", fecha: "2026-12-12", paciente: { id: "px-t143" }, folio: "R-000004", items: [{ gen: "Amoxicilina", dosis: "500 mg", freqH: 8, dias: 7 }] },
+              { estado: "emitida", fecha: "2026-12-12", paciente: { id: "otro" }, folio: "R-000005", items: [{ gen: "Metformina", dosis: "850 mg", freqH: 12, dias: 30 }] }
+            ] };
+            const hoy = medsActivosPx("px-t143", "2026-12-14").map((m) => m.gen);
+            const ultimoDia = medsActivosPx("px-t143", "2027-01-08").map((m) => m.gen);
+            const vencido = medsActivosPx("px-t143", "2027-01-09").length;
+            const enCurso = medsActivosPx("px-t143", "2026-12-12").map((m) => m.gen);
+            return JSON.stringify(hoy) === JSON.stringify(["Losartán"]) && JSON.stringify(ultimoDia) === JSON.stringify(["Losartán"]) && vencido === 0 &&
+              JSON.stringify(enCurso) === JSON.stringify(["Losartán", "Paracetamol"]) && !!document.getElementById("exp-summary");
+          } finally { stateRecetas = sR; }
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

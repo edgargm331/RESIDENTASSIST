@@ -470,6 +470,19 @@
       padding: 12px; display: flex; flex-direction: column; gap: 7px;
     }
     .exp-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    /* v1.37 · Plan Consultorio paso 3: ficha del paciente con alergias y medicamentos activos arriba */
+    .exp-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .exp-top-card { background: var(--inset, var(--card)); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .exp-top-card.is-alerta { border-color: var(--danger-line); background: var(--danger-bg); }
+    .exp-mini { font-size: 11.5px; color: var(--muted); }
+    .exp-rows { display: flex; flex-direction: column; }
+    .exp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; row-gap: 1px; padding: 7px 0; border-top: 1px solid var(--line); }
+    .exp-row:first-child { border-top: 0; }
+    .exp-row strong { grid-column: 1; font-size: 13px; }
+    .exp-row span { grid-column: 1; color: var(--text-2); min-width: 0; overflow-wrap: anywhere; font-size: 12.5px; }
+    .exp-row-acts { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
+    .exp-row-acts .btn { min-height: 34px; padding: 0 10px; }
+    @media (max-width: 420px) { .exp-top { grid-template-columns: 1fr; } }
     .exp-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .exp-actions .btn { flex: 1 1 auto; min-width: 96px; }
     .exp-tl { display: flex; flex-direction: column; gap: 9px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
@@ -584,7 +597,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.36</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.37</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1069,7 +1082,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (142 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (143 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -5861,6 +5874,33 @@
       });
 
       /* v1.24 · UI Expediente por paciente, Nota SOAP y Adendas */
+      /* v1.37 · Medicamentos activos = renglones de recetas emitidas (no anuladas) del paciente cuyo tratamiento sigue
+         en curso: fecha de la receta + días de tratamiento ≥ hoy. La receta más reciente manda (sin duplicar el genérico). */
+      function medsActivosPx(pxId, hoyIso) {
+        const out = [], vistos = {};
+        const hoy = Date.parse(String(hoyIso || new Date().toISOString().slice(0, 10)).slice(0, 10) + "T00:00:00Z");
+        ((stateRecetas && stateRecetas.items) || []).forEach((r) => {
+          if (!r || r.estado === "anulada" || !r.paciente || r.paciente.id !== pxId || !r.fecha) return;
+          const ini = Date.parse(String(r.fecha).slice(0, 10) + "T00:00:00Z");
+          if (!isFinite(ini)) return;
+          (r.items || []).forEach((it) => {
+            const dias = Number(it && it.dias) || 0;
+            if (!it || !it.gen || dias <= 0) return;
+            const fin = ini + (dias - 1) * 86400000;
+            if (fin < hoy) return;
+            const k = String(it.gen).toLowerCase();
+            if (vistos[k]) return;
+            vistos[k] = 1;
+            out.push({
+              gen: String(it.gen), folio: r.folio || "",
+              det: [it.dosis, Number(it.freqH) > 0 ? "c/" + it.freqH + " h" : "", dias + " día(s) desde " + String(r.fecha).slice(0, 10)].filter(Boolean).join(" · "),
+              hasta: new Date(fin).toISOString().slice(0, 10)
+            });
+          });
+        });
+        return out.slice(0, 12);
+      }
+
       function renderExpediente() {
         const px = statePacientes.find((p) => p.id === expPxId);
         if (!px) return;
@@ -5886,11 +5926,36 @@
           const dx = e.raw && e.raw.diagnostico ? e.raw.diagnostico + (e.raw.cie10 ? " (" + e.raw.cie10 + ")" : "") : "";
           if (dx && dxs.length < 3 && !dxs.includes(dx)) dxs.push(dx);
         });
+        /* v1.37 · Plan Consultorio paso 3: arriba alergias y medicamentos activos; luego condiciones, estudios, consentimientos y consultas */
+        const alList = allergyDisplay(px.alergiasClases || [], px.alergiasTexto || "");
+        const medsAct = medsActivosPx(px.id, new Date().toISOString().slice(0, 10));
+        const conds = [];
+        if (hcPx && Array.isArray(hcPx.diagnosticos)) hcPx.diagnosticos.forEach((dg) => {
+          const t = dg && dg.texto ? dg.texto + (dg.cie10 && dg.cie10.codigo ? " (" + dg.cie10.codigo + ")" : "") : "";
+          if (t && !conds.includes(t) && conds.length < 5) conds.push(t);
+        });
+        dxs.forEach((x) => { if (!conds.includes(x) && conds.length < 5) conds.push(x); });
+        const vivos = (tipo) => todasEv.filter((e) => e.tipoEv === tipo && e.estado !== "anulada");
+        const resEv = vivos("resultado"), estEv = vivos("estudio"), ciEv = vivos("consent"), notaEv = vivos("nota");
         $("exp-summary").innerHTML =
           `<div class="exp-chips">${chips.join("")}</div>` +
-          `<div class="muted"><strong>Alergias:</strong> ${esc(alTxt)}</div>` +
-          (dxs.length ? `<div class="muted"><strong>Diagnósticos recientes:</strong> ${esc(dxs.join(" · "))}</div>` : "") +
-          (vitLast ? `<div class="muted"><strong>Últimos vitales (${esc(lastNota.fecha)}):</strong> ${esc(vitLast)}</div>` : "");
+          `<div class="exp-top">` +
+            `<div class="exp-top-card${alList.length ? " is-alerta" : ""}" data-exp-alergias><span class="mini-label" style="margin:0">Alergias</span>` +
+              (alList.length ? `<div class="exp-chips">${alList.map((a) => `<span class="badge danger">${esc(a)}</span>`).join("")}</div>` : `<div class="muted">Ninguna registrada</div>`) +
+            `</div>` +
+            `<div class="exp-top-card" data-exp-meds><span class="mini-label" style="margin:0">Medicamentos activos</span>` +
+              (medsAct.length
+                ? `<div class="exp-chips">${medsAct.map((m) => `<span class="badge gold" title="${esc(m.det + " · hasta " + m.hasta)}">${esc(m.gen)}</span>`).join("")}</div><div class="exp-mini">Según la duración de las recetas emitidas aquí.</div>`
+                : `<div class="muted">Sin recetas vigentes</div>`) +
+            `</div>` +
+          `</div>` +
+          `<div class="exp-rows">` +
+            `<div class="exp-row"><strong>Condiciones</strong><span>${conds.length ? esc(conds.join(" · ")) : "Sin diagnósticos registrados"}</span></div>` +
+            `<div class="exp-row"><strong>Estudios</strong><span>${resEv.length} resultado(s)${resEv[0] ? " · último " + esc(resEv[0].fecha) + (resEv[0].estado === "urgente" ? " (con alteraciones)" : "") : ""} · ${estEv.length} solicitud(es)</span><div class="exp-row-acts"><button type="button" class="btn btn-secondary btn-sm" data-exp-ver="resultado">Ver</button></div></div>` +
+            `<div class="exp-row"><strong>Consentimientos</strong><span>${ciEv.length}${ciEv[0] ? " · último " + esc(ciEv[0].fecha) : ""}</span><div class="exp-row-acts"><button type="button" class="btn btn-secondary btn-sm" data-exp-ver="consent">Ver</button><button type="button" class="btn btn-secondary btn-sm" data-exp-firma>Solicitar firma</button></div></div>` +
+            `<div class="exp-row"><strong>Consultas</strong><span>${notaEv.length} nota(s)${notaEv[0] ? " · última " + esc(notaEv[0].fecha) : ""}</span><div class="exp-row-acts"><button type="button" class="btn btn-secondary btn-sm" data-exp-ver="nota">Ver</button></div></div>` +
+            (vitLast ? `<div class="exp-row"><strong>Últimos vitales</strong><span>${esc(lastNota.fecha)} · ${esc(vitLast)}</span></div>` : "") +
+          `</div>`;
 
         const vSeries = extractVitalSeries(px.id);
         const vChart = renderVitalChartSvg(expChartMetric, vSeries);
@@ -5990,6 +6055,7 @@
         expFilter = "todo";
         renderAll();
         $("modal-expediente").classList.add("open");
+        renderExpediente(); /* v1.37 · la ficha se pinta al abrir (antes salía vacía hasta el siguiente renderAll) */
       }
 
       function refreshNotaImcPill() {
@@ -6646,6 +6712,18 @@
 
       if ($("btn-go-consent")) $("btn-go-consent").addEventListener("click", () => openConsent(null, null));
       if ($("btn-exp-consent")) $("btn-exp-consent").addEventListener("click", () => openConsent(null, expPxId));
+      /* v1.37 · accesos del resumen del expediente: «Ver» filtra la línea de tiempo y «Solicitar firma» abre el consentimiento */
+      if ($("exp-summary")) $("exp-summary").addEventListener("click", (e) => {
+        const ver = e.target.closest && e.target.closest("[data-exp-ver]");
+        if (ver) {
+          expFilter = ver.dataset.expVer;
+          renderExpediente();
+          const tl = $("exp-timeline");
+          if (tl && typeof tl.scrollIntoView === "function") tl.scrollIntoView({ block: "nearest" });
+          return;
+        }
+        if (e.target.closest && e.target.closest("[data-exp-firma]")) openConsent(null, expPxId);
+      });
       $("btn-ci-close").addEventListener("click", () => $("modal-consent").classList.remove("open"));
       $("btn-ci-cancel").addEventListener("click", () => $("modal-consent").classList.remove("open"));
       $("ci-tpl").addEventListener("change", () => applyConsentTemplate($("ci-tpl").value));
@@ -8274,6 +8352,7 @@
           get "addDaysStr"() { return addDaysStr; },
           get "addNotaAdenda"() { return addNotaAdenda; },
           get "allergyDisplay"() { return allergyDisplay; },
+          get "medsActivosPx"() { return medsActivosPx; },
           get "anularNotaState"() { return anularNotaState; },
           get "anularReceta"() { return anularReceta; },
           get "applyNotaBorrador"() { return applyNotaBorrador; },
