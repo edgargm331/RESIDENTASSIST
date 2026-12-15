@@ -350,6 +350,7 @@
     @media(min-width:700px) { .atlas-lesson { grid-template-columns:1fr 1fr; align-items:center; gap:24px; } }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
+  <link rel="stylesheet" href="./lectura.css" />
 </head>
 <body class="dark">
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -380,12 +381,22 @@
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
   </svg>
 
+  <dialog id="visor" aria-label="Ilustración ampliada" aria-describedby="visor-caption">
+    <div class="figure-actions">
+      <button type="button" id="visor-menos" aria-label="Reducir imagen">−</button>
+      <span id="visor-zoom" aria-live="polite"></span>
+      <button type="button" id="visor-mas" aria-label="Aumentar imagen">+</button>
+      <button type="button" id="visor-cerrar" autofocus>Cerrar</button>
+    </div>
+    <div class="figure-canvas" tabindex="0" role="region" aria-label="Desplazar imagen"><img alt="" id="visor-imagen"></div>
+    <p id="visor-caption"></p>
+  </dialog>
   <header class="app-header">
     <div class="app-header-in">
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.12.1</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.13</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -408,32 +419,42 @@
     <!-- Temario -->
     <section class="tab-panel" id="tab-temario">
       <div class="pad">
-        <h2 class="page-title">Temario</h2>
+        <h2 class="page-title">Galería de estudio</h2>
         <p class="page-sub" id="temario-sub">Organizado por unidad y año de residencia.</p>
         <div class="ra-seg2" id="atlas-tabs" role="group" aria-label="Vista del temario" hidden>
           <button type="button" data-vista="resumenes">Resúmenes</button>
-          <button type="button" data-vista="compendio">Compendio</button>
+          <button type="button" data-vista="compendio">Temario completo</button>
         </div>
         <div class="field" style="margin-top:14px"><input type="search" id="temario-q" placeholder="Busca tema o evidencia aprobada…" autocomplete="off" aria-label="Buscar tema o evidencia aprobada" /></div>
         <div class="chips" id="temario-anios"></div>
-        <section class="card evidence-card" aria-labelledby="evidence-title">
+        <div class="gallery-filters">
+          <select id="galeria-anio" class="reader-select" aria-label="Año de residencia" hidden></select>
+        <select id="galeria-filtro" class="reader-select" aria-label="Elegir bloque de estudio" hidden></select>
+        </div>
+        <div id="atlas-status" role="status" aria-atomic="true" class="cfg-help"></div>
+        <div id="temario-list"></div>
+        <section class="card evidence-card" hidden aria-labelledby="evidence-title">
           <h3 id="evidence-title">Coincidencias en contenido aprobado</h3>
           <p class="cfg-help">Búsqueda local en los resúmenes aprobados de 15 especialidades. Muestra citas y fuentes; no envía la consulta ni genera recomendaciones con IA.</p>
           <div id="evidence-status" class="ref-text" role="status" aria-live="polite">Escribe al menos dos términos para buscar.</div>
           <div id="evidence-results" class="evidence-list"></div>
         </section>
-        <div id="atlas-status" role="status" aria-atomic="true" class="cfg-help"></div>
-        <div id="temario-list"></div>
       </div>
     </section>
 
     <!-- Tema -->
     <section class="tab-panel" id="tab-tema">
       <div class="pad">
-        <button type="button" class="back ra-hide-foco" id="tema-back"><svg class="ic"><use href="#i-left"/></svg>Temario</button>
-        <h2 class="page-title ra-hide-foco" id="tema-title">Tema</h2>
+        <div class="reader-nav ra-hide-foco"><button type="button" class="back" id="tema-back"><svg class="ic"><use href="#i-left"/></svg>Galería</button>
+          <div class="reader-zoom" role="group" aria-label="Tamaño del texto">
+            <button type="button" id="lector-menos" aria-label="Reducir letra">A−</button>
+            <output id="lector-tamano" aria-live="polite"></output>
+            <button type="button" id="lector-mas" aria-label="Aumentar letra">A+</button>
+          </div>
+        </div>
+        <h2 class="page-title ra-hide-foco" id="tema-title" tabindex="-1">Tema</h2>
         <div class="tags ra-hide-foco" id="tema-tags"></div>
-        <div class="seg ra-hide-foco" id="tema-seg" role="tablist">
+        <div class="seg ra-hide-foco" id="tema-seg" role="group" aria-label="Actividad del tema">
           <button type="button" data-modo="resumen" class="on">Resumen</button>
           <button type="button" data-modo="tarjetas">Tarjetas</button>
           <button type="button" data-modo="preguntas">Preguntas</button>
@@ -517,19 +538,19 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.12.1</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.13</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.12.1 · Offline · 120 temas aprobados · Compendio ilustrado</div>
+    <div class="app-foot">Resident Study v1.13 · Offline · 120 temas aprobados · Compendio ilustrado</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
     <div class="bottom-nav-in">
       <button type="button" class="nav-btn active" data-tab="inicio"><span class="ico"><svg class="ic"><use href="#i-home"/></svg></span>Inicio</button>
-      <button type="button" class="nav-btn" data-tab="temario"><span class="ico"><svg class="ic"><use href="#i-book"/></svg></span>Temario</button>
+      <button type="button" class="nav-btn" data-tab="temario"><span class="ico"><svg class="ic"><use href="#i-book"/></svg></span>Galería</button>
       <button type="button" class="nav-btn" data-tab="repaso"><span class="ico"><svg class="ic"><use href="#i-layers"/></svg><span class="nav-count hidden" id="nav-due"></span></span>Practicar</button>
       <button type="button" class="nav-btn" data-tab="plan"><span class="ico"><svg class="ic"><use href="#i-calendar"/></svg></span>Plan</button>
       <button type="button" class="nav-btn" data-tab="ajustes"><span class="ico"><svg class="ic"><use href="#i-settings"/></svg></span>Más</button>
@@ -655,7 +676,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.12.1", cacheName: "study-v1.12.1", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.13", cacheName: "study-v1.13", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 65, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -860,6 +881,7 @@
       psiq: [], geri: [], uci: [], oftalmo: [], orl: [], radio: []
     };
     async function cargarGaleria(id) {
+      filtroGaleria = ""; origenGaleria = null;
       Object.assign(atlas, { vista: "resumenes", bloques: [], lecciones: [], error: false });
       if (!catalogo[id]) return;
       try {
@@ -958,6 +980,13 @@
       const p = prog(slug); const est = p.estado || "";
       const lbl = { visto: "Visto", repasar: "Por repasar", dominado: "Dominado" }[est] || "Nuevo";
       const q = p.q && p.q.n ? " · " + pct(p.q.ok, p.q.n) + " % aciertos" : "";
+      if (t.ilustracion && safeSlugToken(slug)) {
+        return '<button type="button" class="topic" data-slug="' + esc(slug) + '">' +
+          '<img class="topic-art" loading="lazy" width="420" height="268" alt="" src="./galeria/' + esc(slug) + '.svg">' +
+          '<span class="topic-main"><span class="topic-title">' + esc(t.titulo) + '</span><span class="topic-sub">' +
+          '<span class="topic-duration">' + iconoClase + 'Clase ' + relojClase(t.video?.segundos) + '</span>' +
+          '<span>' + esc(lbl) + q + '</span></span></span></button>';
+      }
       return '<button type="button" class="topic" data-slug="' + esc(slug) + '"><span class="dot ' + esc(est) + '" aria-hidden="true"></span><span class="topic-main"><span class="topic-title">' + esc(t.titulo) + '</span><span class="topic-sub">' + esc(t.anio) + (t.estado === "educativo" ? " · Video" : "") + " · " + esc(lbl) + " · " + t.tarjetas.length + " tarjetas · " + t.preguntas.length + " preguntas" + q + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
     }
     function renderInicio() {
@@ -967,6 +996,9 @@
       $("home-mod-tag").textContent = S.mod.nombre;
       $("home-title").textContent = pf.modo === "especialista" ? "Actualización y recertificación" : "Tu estudio de " + pf.anio;
       if (S.errores.length) body.push('<div class="alert danger"><b>Contenido con problemas:</b><ul>' + S.errores.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>");
+      body.push('<button class="topic" id="abrir-galeria" type="button"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span class="topic-main"><span class="topic-title">' +
+        (atlas.lecciones.length ? 'Resúmenes y videoclases' : 'Galería de resúmenes') + '</span><span class="topic-sub">' +
+        (atlas.lecciones.length ? atlas.lecciones.length + ' clases ilustradas · ' : '') + temasCargados().length + ' temas del banco</span></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>');
       const hechas = hechasHoy(), rch = rachaStudy(), ses = leerSesion();
       body.push('<div class="ra-meta"><div class="ra-top-txt"><span>Hoy: ' + hechas + " de " + STUDY_CFG.metaDiaria + '</span><span>' + (rch ? "Racha: " + plural(rch, "día", "días") : "Empieza tu racha hoy") + '</span></div><div class="ra-bar" role="progressbar" aria-label="Meta del día" aria-valuemin="0" aria-valuemax="' + STUDY_CFG.metaDiaria + '" aria-valuenow="' + Math.min(hechas, STUDY_CFG.metaDiaria) + '"><i style="width:' + Math.min(100, pct(hechas, STUDY_CFG.metaDiaria)) + '%"></i></div></div>');
       body.push('<button type="button" class="ra-start" id="btn-estudiar"><b>Estudiar ahora</b><span>' + (st.pendientes ? plural(st.pendientes, "tarjeta pendiente", "tarjetas pendientes") + " de tu repaso" : "10 preguntas " + (pf.modo === "residente" && temasCargados().some((x) => S.temas[x].anio === pf.anio) ? "de tus temas de " + esc(pf.anio) : "de todo el temario")) + "</span></button>");
@@ -1024,7 +1056,8 @@
         const { anio, bloque } = grupo[0];
         const b = atlas.bloques.find((item) => item.anio === anio && item.bloque === bloque);
         return '<div class="unit-h"><h3>' + esc(b.titulo) + '</h3><span>' + esc(anio) + ' · B' + bloque + '</span></div>' +
-          (grupo.length === b.temas.length ? accionesBloque(b) : "") + grupo.map((t) => topicRow(t.slug)).join("");
+          '<div class="atlas-grid">' + grupo.map((t) => topicRow(t.slug)).join("") + '</div>' +
+          (grupo.length === b.temas.length ? accionesBloque(b) : "");
       }).join("");
     }
     const normalizar = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -1050,9 +1083,31 @@
       $("atlas-status").textContent = plural(total, "tema del compendio", "temas del compendio") + " · Abre cada bloque para ver su contenido." + (atlas.error ? " Faltan materiales por cargar." : "");
       $("temario-list").innerHTML = html || '<div class="alert">Sin resultados. Prueba otro año o término.</div>';
     }
+    let filtroGaleria = "", origenGaleria = null;
+    function bloquesDisponibles(compendio) {
+      const opciones = $("galeria-filtro");
+      const anios = $("galeria-anio");
+      anios.hidden = compendio || !atlas.lecciones.length;
+      $("temario-anios").hidden = !anios.hidden;
+      if (!anios.hidden) {
+        anios.innerHTML = '<option value="todos">Todos los años</option>' + ["R1","R2","R3","R4"].map((anio) =>
+          '<option value="' + anio + '">' + anio + '</option>').join("");
+        anios.value = S.anioFiltro;
+      }
+      const bloques = atlas.bloques.filter((b) =>
+        (S.anioFiltro === "todos" || b.anio === S.anioFiltro) &&
+        atlas.lecciones.some((t) => t.anio === b.anio && t.bloque === b.bloque));
+      opciones.hidden = compendio || !atlas.lecciones.length;
+      opciones.innerHTML = '<option value="">Todos los temas</option>' +
+        '<option value="clases">Solo temas con videoclase</option><option value="banco">Solo banco aprobado</option>' +
+        bloques.map((b) => '<option value="' + esc(b.anio + "-" + b.bloque) + '">' +
+          esc(b.anio) + ' · Bloque ' + b.bloque + ' · ' + esc(b.titulo) + '</option>').join("");
+      if (opciones.hidden || !Array.from(opciones.options).some((o) => o.value === filtroGaleria)) filtroGaleria = "";
+      opciones.value = filtroGaleria;
+    }
     function renderTemario() {
       if (!S.temario) return;
-      $("temario-sub").textContent = S.mod.nombre + " · " + plural(temasCargados().length, "tema", "temas") + " aprobados" + (atlas.lecciones.length ? " · " + plural(atlas.lecciones.length, "lección ilustrada", "lecciones ilustradas") : "");
+      $("temario-sub").textContent = S.mod.nombre + " · " + (atlas.lecciones.length ? atlas.lecciones.length + " clases y " : "") + plural(temasCargados().length, "resumen aprobado", "resúmenes aprobados");
       const compendio = atlas.vista === "compendio" && atlas.bloques.length > 0;
       $("atlas-tabs").hidden = !atlas.bloques.length;
       $("atlas-tabs").querySelectorAll("button").forEach((btn) => {
@@ -1060,21 +1115,25 @@
         btn.setAttribute("aria-pressed", String(btn.dataset.vista === atlas.vista));
       });
       const field = $("temario-q");
-      field.placeholder = compendio ? "Busca un tema, bloque o concepto…" : "Busca tema o evidencia aprobada…";
+      field.placeholder = compendio ? "Buscar en el temario…" : "Buscar por tema o concepto…";
       field.setAttribute("aria-label", field.placeholder);
-      document.querySelector(".evidence-card").hidden = !!compendio;
+      document.querySelector(".evidence-card").hidden = compendio || !field.value.trim();
       if (compendio) $("temario-sub").textContent = S.mod.nombre + " · " + atlas.bloques.length + " bloques del compendio";
       const anios = compendio ? ["todos", ...new Set(atlas.bloques.map((b) => b.anio))] : ["todos", "R1", "R2", "R3", "R4"];
       if (!anios.includes(S.anioFiltro)) S.anioFiltro = "todos";
       $("temario-anios").innerHTML = anios.map((a) => '<button type="button" class="chip' + (S.anioFiltro === a ? " on" : "") + '" data-anio="' + a + '">' + (a === "todos" ? "Todos" : a) + "</button>").join("");
       const q = normalizar($("temario-q").value.trim());
+      bloquesDisponibles(compendio);
       if (compendio) return renderCompendio(q);
-      const ilustrados = atlas.lecciones.filter((t) => (S.anioFiltro === "todos" || t.anio === S.anioFiltro) &&
-        (!q || normalizar([t.titulo, t.resumen.intro, t.preguntaInicial, ...t.resumen.secciones.flatMap((sec) => [sec.titulo, ...sec.puntos])].join(" ")).includes(q)));
+      const ilustrados = atlas.lecciones.filter((t) =>
+        (!filtroGaleria || filtroGaleria === "clases" || t.anio + "-" + t.bloque === filtroGaleria) &&
+        (S.anioFiltro === "todos" || t.anio === S.anioFiltro) &&
+        (!q || normalizar([t.titulo, t.resumen.intro, t.preguntaInicial, ...t.resumen.secciones.flatMap((sec) =>
+          [sec.titulo, ...sec.puntos, sec.figura?.descripcion || ""])].join(" ")).includes(q)));
       $("atlas-status").textContent = atlas.error ? "No se pudo cargar todo el compendio." : "";
-      const nuevos = ilustrados.length ? '<div class="atlas-head"><h3>Resúmenes ilustrados</h3><span class="tag tag-gold">Compendio</span></div><p class="cfg-help">Cada tema incluye una videoclase, un caso y tarjetas para Anki.</p>' + filasIlustradas(ilustrados) +
+      const nuevos = ilustrados.length ? filasIlustradas(ilustrados) +
         (ilustrados.length === atlas.lecciones.length ? '<button type="button" class="btn btn-secondary btn-sm" id="anki-lote">Descargar ' + ilustrados.reduce((n, t) => n + t.tarjetas.length, 0) + ' tarjetas para Anki</button>' : "") : "";
-      const html = S.temario.unidades.map((u) => {
+      const html = filtroGaleria && filtroGaleria !== "banco" ? "" : S.temario.unidades.map((u) => {
         const items = u.temas.filter((slug) => {
           const t = S.temas[slug]; if (!t) return false;
           if (S.anioFiltro !== "todos" && t.anio !== S.anioFiltro) return false;
@@ -1084,26 +1143,32 @@
         if (!items.length) return "";
         return '<div class="unit-h"><h3>' + esc(u.titulo) + "</h3><span>" + esc(u.anios || "") + "</span></div>" + items.map(topicRow).join("");
       }).join("");
-      $("temario-list").innerHTML = (nuevos + html) || '<div class="alert">Sin resultados.</div>';
+      $("temario-list").innerHTML = (nuevos + (html && atlas.lecciones.length ? '<div class="atlas-head"><h3>Banco aprobado</h3></div>' : '') + html) ||
+        '<div class="alert">No hay temas con estos filtros. <button class="back" id="limpiar-filtros" type="button">Ver todos</button></div>';
       scheduleEvidenceSearch(q);
     }
 
     /* ================= Tema ================= */
     function abrirTema(slug, modo) {
       if (!tieneTema(slug)) { toast("Ese tema no está disponible."); return; }
-      detenerAudio();
+      detenerAudio(); pausarVideo();
+      if (S.tab !== "tema") origenGaleria = S.tab === "temario" ? { y: window.scrollY, slug,
+        abiertos: Array.from(document.querySelectorAll(".atlas-block")).map((x) => x.open) } : null;
       const t = S.temas[slug];
       S.tema = slug; S.modo = modo || "resumen"; S.run = null;
       lsSet(KS("ultimo"), { mod: S.mod.id, slug });
       setProg(slug, (p) => { if (!p.estado) p.estado = "visto"; p.ultimo = hoy(); return p; });
       $("tema-title").textContent = t.titulo;
-      $("tema-tags").innerHTML = '<span class="tag">' + esc(t.anio) + "</span>" + (t.minutos ? '<span class="tag"><svg class="ic" style="width:13px;height:13px"><use href="#i-clock"/></svg>' + esc(t.minutos) + " min</span>" : "") + etiquetaEstado(t);
-      go("tema"); renderModo();
+      $("tema-tags").innerHTML = '<span class="tag">' + esc(t.anio) + "</span>" + (t.minutos ? '<span class="tag"><svg class="ic" style="width:13px;height:13px"><use href="#i-clock"/></svg>' + esc(t.minutos) + " min de lectura</span>" : "") + etiquetaEstado(t);
+      go("tema"); renderModo(); $("tema-title").focus({ preventScroll: true });
     }
     function renderModo() {
       pausarVideo();
       if (S.modo !== "resumen") detenerAudio();
-      document.querySelectorAll("#tema-seg button").forEach((b) => b.classList.toggle("on", b.dataset.modo === S.modo));
+      document.querySelectorAll("#tema-seg button").forEach((b) => {
+        b.classList.toggle("on", b.dataset.modo === S.modo);
+        b.setAttribute("aria-pressed", String(b.dataset.modo === S.modo));
+      });
       const t = S.temas[S.tema]; const box = $("tema-body");
       if (S.modo === "resumen") return renderResumen(t, box);
       if (S.modo === "tarjetas") return startTarjetas(t, box);
@@ -1252,13 +1317,135 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     }
     function pausarVideo() { $("atlas-video")?.pause(); }
+    const iconoClase = '<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 2.8q0-1 1-.4l11 7q1 .6 0 1.2l-11 7q-1 .6-1-.4z"/></svg>';
+    function relojClase(segundos) {
+      const s = Math.max(0, Math.floor(segundos || 0));
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+    function figuraEstudio(file, descripcion) {
+      if (!safeSlugToken(file) || !descripcion) return "";
+      return '<figure class="study-figure"><button type="button" data-ampliar aria-label="Ampliar ilustración">' +
+        '<img src="./galeria/' + esc(file) + '.svg" alt="' + esc(descripcion) + '" width="840" height="536">' +
+        '<span class="zoom-prompt" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span></button>' +
+        '<figcaption>' + esc(descripcion) + '</figcaption></figure>';
+    }
     function materialVisual(t) {
       if (!t.ilustracion || !safeSlugToken(t.slug)) return "";
       const ruta = "./galeria/" + t.slug;
-      return '<div class="atlas-lesson"><figure><img src="' + ruta + '.svg" alt="' + esc(t.ilustracion) + '"></figure>' +
-        '<div><span class="cfg-help">Material educativo sin revisión clínica independiente</span><h3>' + esc(t.preguntaInicial) + '</h3>' +
-        '<details><summary>Ver videoclase · Voz sintética</summary><video id="atlas-video" controls playsinline preload="none" aria-label="' + esc(t.titulo) + '" src="' + ruta + '.mp4">' +
-        '<track default kind="captions" label="Español" srclang="es" src="' + ruta + '.vtt"></video></details></div></div>';
+      const duracion = t.video?.segundos || 0;
+      const capitulos = t.video?.capitulos || [];
+      const tiempo = Number(lsGet(KS("video_" + t.slug), 0));
+      const retomar = tiempo > 4 && tiempo < duracion - 5;
+      return '<div class="atlas-lesson"><details class="video-main no-print"><summary>' + iconoClase + 'Ver videoclase<span>' + (duracion ? relojClase(duracion) : "") + '</span></summary>' +
+        '<video id="atlas-video" controls playsinline preload="none" poster="' + ruta + '.svg" aria-label="Videoclase de ' + esc(t.titulo) + '" src="' + ruta + '.mp4">' +
+        '<track default kind="captions" label="Español" srclang="es" src="' + ruta + '.vtt"></video>' +
+        (retomar ? '<button type="button" class="btn btn-secondary btn-sm" id="video-seguir">Continuar desde ' + relojClase(tiempo) + '</button>' : '') +
+        (capitulos.length ? '<select class="reader-select" id="video-capitulo" aria-label="Ir a un capítulo de la videoclase"><option value="">Capítulos de la clase</option>' +
+          capitulos.map((c) => '<option value="' + Number(c.inicio) + '">' + relojClase(c.inicio) + ' · ' + esc(c.titulo) + '</option>').join("") + '</select>' : '') +
+        '<small class="reader-note">Narración con voz sintética en español · Subtítulos disponibles</small></details>' +
+        '<div class="reader-text"><div><h3 class="lead-question">' + esc(t.preguntaInicial) + '</h3><p class="intro">' + rich(t.resumen.intro) +
+        '</p></div>' + figuraEstudio(t.slug, t.ilustracion) + '</div>' +
+        '<small class="reader-note">Material educativo sin revisión clínica independiente.</small></div>';
+    }
+    function activarClase(t, video) {
+      if (!video) return;
+      const key = KS("video_" + t.slug);
+      let guardado = Number(lsGet(key, 0));
+      function guardar() {
+        if (video.currentTime < 1 || !Number.isFinite(video.duration)) return;
+        guardado = video.ended || video.duration - video.currentTime < 5 ? 0 : Math.floor(video.currentTime);
+        lsSet(key, guardado);
+      }
+      function comenzar(s) {
+        if (!Number.isFinite(s) || s < 0) return;
+        video.currentTime = s;
+        video.play().catch(() => toast("Pulsa reproducir en el video para continuar."));
+        video.scrollIntoView({ block: "nearest" });
+      }
+      video.addEventListener("play", () => detenerAudio());
+      video.addEventListener("pause", guardar);
+      video.addEventListener("ended", guardar);
+      video.addEventListener("timeupdate", () => {
+        if (Math.abs(video.currentTime - guardado) > 10 && video.duration - video.currentTime > 5) guardar();
+      });
+      video.parentElement.addEventListener("toggle", () => { if (!video.parentElement.open) video.pause(); });
+      $("video-seguir")?.addEventListener("click", (event) => { comenzar(guardado); event.currentTarget.hidden = true; });
+      $("video-capitulo")?.addEventListener("change", (event) => {
+        if (event.target.value !== "") comenzar(Number(event.target.value));
+        event.target.value = "";
+      });
+    }
+    function seccionLectura(s, i) {
+      const puntos = s.puntos.map((x) => "<li>" + rich(x) + "</li>").join("");
+      const lista = s.pasos ? "<ol>" + puntos + "</ol>" : "<ul>" + puntos + "</ul>";
+      return '<section id="lectura-' + i + '" tabindex="-1" class="card sum-sec"><h4>' + esc(s.titulo) + '</h4>' +
+        (s.figura ? figuraEstudio(s.figura.archivo, s.figura.descripcion) : "") + lista +
+        (s.ejercicio ? '<details class="reader-practice"><summary>' + esc(s.ejercicio.pregunta) +
+          '</summary><p>' + rich(s.ejercicio.respuesta) + '</p></details>' : '') + '</section>';
+    }
+    function herramientasLectura(t) {
+      return '<div class="reader-tools no-print"><select class="reader-select" id="lector-indice" aria-label="Ir a una sección del resumen">' +
+        '<option value="">Ir a una sección…</option>' + t.resumen.secciones.map((s, i) =>
+          '<option value="lectura-' + i + '">' + (i + 1) + '. ' + esc(s.titulo) + '</option>').join("") +
+        '<option value="lectura-fuentes">Fuentes de referencia</option></select>' +
+        '<button type="button" class="btn btn-secondary btn-sm" id="anki-export">Descargar Anki</button></div>';
+    }
+    function pieLectura(t) {
+      const i = atlas.lecciones.indexOf(t);
+      const siguiente = i >= 0 && atlas.lecciones[i + 1];
+      return '<div class="reader-bottom no-print"><button type="button" class="back" id="lector-arriba">Volver al inicio del tema</button>' +
+        (siguiente ? '<button type="button" class="btn btn-secondary" data-siguiente="' + esc(siguiente.slug) +
+        '">Siguiente · ' + esc(siguiente.titulo) + '<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>' : '') + '</div>';
+    }
+    function configurarLector() {
+      const tamanos = [17, 19, 21, 24, 28];
+      let indice = tamanos.indexOf(lsGet(KS("lectura_px"), 19));
+      if (indice < 0) indice = 1;
+      function ajustar(delta) {
+        indice = Math.min(tamanos.length - 1, Math.max(0, indice + delta));
+        document.body.style.setProperty("--lectura", tamanos[indice] / 16 + "rem");
+        $("lector-tamano").value = tamanos[indice] + " px";
+        $("lector-menos").disabled = !indice;
+        $("lector-mas").disabled = indice === tamanos.length - 1;
+        if (delta) lsSet(KS("lectura_px"), tamanos[indice]);
+      }
+      ajustar(0);
+      $("lector-menos").addEventListener("click", () => ajustar(-1));
+      $("lector-mas").addEventListener("click", () => ajustar(1));
+      const visor = $("visor"), imagen = $("visor-imagen");
+      let escala = 1;
+      function ampliar(factor) {
+        escala = factor;
+        imagen.style.width = escala * 100 + "%";
+        $("visor-menos").disabled = escala <= 1;
+        $("visor-mas").disabled = escala >= 3;
+        $("visor-zoom").textContent = Math.round(100 * escala) + "%";
+      }
+      $("visor-menos").addEventListener("click", () => ampliar(Math.max(1, escala - .5)));
+      $("visor-mas").addEventListener("click", () => ampliar(Math.min(3, escala + .5)));
+      $("visor-cerrar").addEventListener("click", () => visor.close());
+      visor.addEventListener("click", (ev) => { if (ev.target === visor) visor.close(); });
+      $("tema-body").addEventListener("click", (ev) => {
+        const foto = ev.target.closest("[data-ampliar]")?.querySelector("img");
+        if (foto) {
+          imagen.src = foto.src;
+          imagen.alt = foto.alt;
+          $("visor-caption").textContent = foto.alt;
+          ampliar(1);
+          visor.showModal();
+          imagen.parentElement.scrollTo(0, 0);
+        }
+        if (ev.target.closest("#lector-arriba")) { $("tema-title").focus({ preventScroll: true }); window.scrollTo(0, 0); }
+        const siguiente = ev.target.closest("[data-siguiente]");
+        if (siguiente) abrirTema(siguiente.dataset.siguiente);
+      });
+      $("tema-body").addEventListener("change", (ev) => {
+        if (ev.target.id !== "lector-indice" || !ev.target.value) return;
+        const destino = $(ev.target.value);
+        destino?.focus({ preventScroll: true });
+        destino?.scrollIntoView({ block: "start" });
+        ev.target.value = "";
+      });
     }
     function fuentePermitida(url) {
       return /^https:\/\/(?:(?:www|pmc|pubmed)\.ncbi\.nlm\.nih\.gov|dof\.gob\.mx|www\.nice\.org\.uk|ota\.org|www\.msdmanuals\.com|www\.radiologyinfo\.org|(?:int|surgeryreference)\.aofoundation\.org|(?:orthoinfo|www)\.aaos\.org|www\.aafp\.org|www\.rch\.org\.au|www\.facs\.org|www\.boa\.ac\.uk|www\.cdc\.gov)\//.test(url || "");
@@ -1288,10 +1475,13 @@
         backApp +
         '<span class="study-audio-st" id="audio-status">Sin reproducir · 100 % offline</span>' +
       "</div>";
-      h = materialVisual(t) + aclaracionesGaleria(t) + h;
-      h += '<div class="no-print"><button type="button" class="btn btn-secondary btn-sm" id="anki-export">Descargar para Anki · ' + t.tarjetas.length + ' tarjetas</button><p class="cfg-help">Importa el archivo de texto en Anki con la plantilla Básico. Los campos son anverso, reverso y etiquetas.</p></div>';
-      h += '<div class="card"><p class="intro">' + rich(r.intro) + "</p></div>";
-      h += r.secciones.map((s) => '<div class="card sum-sec"><h4>' + esc(s.titulo) + "</h4><ul>" + s.puntos.map((x) => "<li>" + rich(x) + "</li>").join("") + "</ul></div>").join("");
+      const audio = h;
+      h = materialVisual(t) + aclaracionesGaleria(t) + herramientasLectura(t);
+      if (!t.ilustracion) h += '<div class="card reader-intro"><p class="intro">' + rich(r.intro) + "</p></div>";
+      h += '<details class="reader-aux no-print"><summary>Escuchar resumen y ayuda de Anki</summary>' + audio +
+        '<p class="cfg-help">El archivo de Anki contiene ' + t.tarjetas.length +
+        ' tarjetas. Al importarlo elige el tipo Básico y asigna los campos a anverso, reverso y etiquetas.</p></details>';
+      h += r.secciones.map(seccionLectura).join("");
       if (r.tabla_rapida && Array.isArray(r.tabla_rapida.columnas) && Array.isArray(r.tabla_rapida.filas)) {
         h += '<div class="card sum-sec"><h4>' + esc(r.tabla_rapida.titulo || "Tabla rápida") + '</h4><div class="tabla-wrap"><table class="tabla-rapida"><thead><tr>' + r.tabla_rapida.columnas.map((col) => "<th>" + esc(col) + "</th>").join("") + "</tr></thead><tbody>" + r.tabla_rapida.filas.map((fila) => "<tr>" + fila.map((cel) => "<td>" + rich(cel) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div></div>";
       }
@@ -1300,15 +1490,11 @@
       if (t.novedades && t.novedades.length) h += '<div class="alert"><b>Qué cambió</b><ul>' + t.novedades.map((n) => "<li><b>" + esc(n.anio) + ":</b> " + rich(n.texto) + "</li>").join("") + "</ul></div>";
       const enlaces = (Array.isArray(t.enlaces_assist) ? t.enlaces_assist : []).filter((el) => el && el.etiqueta && hrefSeguro(el.href));
       if (enlaces.length) h += '<div class="mini-label">En Resident Assist</div><div class="assist-links">' + enlaces.map((el) => '<a class="assist-link" href="' + esc(el.href) + '"><span>' + esc(el.etiqueta) + '</span><svg class="ic gold"><use href="#i-arrow"/></svg></a>').join("") + "</div>";
-      h += '<div class="mini-label">Fuentes de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + (fuentePermitida(g.url) ? '<a class="link-gold" target="_blank" rel="noopener noreferrer" href="' + esc(g.url) + '">' + rich(g.nombre) + '</a>' : rich(g.nombre)) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
+      h += '<div class="mini-label" tabindex="-1" id="lectura-fuentes">Fuentes de referencia</div><ul class="guides">' + t.guias.map((g) => "<li>" + (fuentePermitida(g.url) ? '<a class="link-gold" target="_blank" rel="noopener noreferrer" href="' + esc(g.url) + '">' + rich(g.nombre) + '</a>' : rich(g.nombre)) + " (" + rich(g.anio) + ")</li>").join("") + "</ul>";
       h += '<div class="mini-label">¿Cómo vas con este tema?</div><div class="chips" id="estado-chips">' + [["visto", "Visto"], ["repasar", "Por repasar"], ["dominado", "Dominado"]].map(([k, l]) => '<button type="button" class="chip' + (p.estado === k ? " on" : "") + '" data-estado="' + k + '">' + l + "</button>").join("") + "</div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-primary" data-ir="tarjetas">Tarjetas</button><button type="button" class="btn btn-secondary" data-ir="preguntas">Preguntas</button></div>';
-      box.innerHTML = h;
-      const video = $("atlas-video");
-      if (video) {
-        video.addEventListener("play", () => detenerAudio());
-        video.parentElement.addEventListener("toggle", () => { if (!video.parentElement.open) video.pause(); });
-      }
+      box.innerHTML = h + pieLectura(t);
+      activarClase(t, $("atlas-video"));
     }
 
     /* ---------- Tarjetas (sesión compartida por Tema y Repaso) ---------- */
@@ -1826,19 +2012,35 @@
 
     /* ================= Eventos ================= */
     function bind() {
+      configurarLector();
+      $("galeria-anio").addEventListener("change", (event) => { S.anioFiltro = event.target.value; filtroGaleria = ""; renderTemario(); });
+      $("galeria-filtro").addEventListener("change", (event) => { filtroGaleria = event.target.value; renderTemario(); });
+      document.addEventListener("click", (event) => {
+        if (event.target.closest("#abrir-galeria, #limpiar-filtros")) {
+          atlas.vista = "resumenes"; filtroGaleria = ""; S.anioFiltro = "todos"; $("temario-q").value = ""; go("temario");
+        }
+      });
       document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { S.run = null; go(b.dataset.tab); }));
       $("btn-theme").addEventListener("click", toggleTheme);
       $("btn-modulo").addEventListener("click", abrirSelectorModulo);
       $("sheet-x").addEventListener("click", closeSheet);
       $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
-      $("tema-back").addEventListener("click", () => { S.run = null; go("temario"); });
-      $("tema-seg").addEventListener("click", (e) => { const b = e.target.closest("button[data-modo]"); if (!b) return; S.modo = b.dataset.modo; S.run = null; renderModo(); });
+      $("tema-back").addEventListener("click", () => {
+        S.run = null; go("temario");
+        if (origenGaleria) {
+          document.querySelectorAll(".atlas-block").forEach((x, i) => { x.open = !!origenGaleria.abiertos[i]; });
+          const origen = Array.from($("temario-list").querySelectorAll("[data-slug]")).find((x) => x.dataset.slug === origenGaleria.slug);
+          origen?.focus({ preventScroll: true });
+          window.scrollTo(0, origenGaleria.y);
+        }
+      });
+      $("tema-seg").addEventListener("click", (e) => { const b = e.target.closest("button[data-modo]"); if (!b) return; S.modo = b.dataset.modo; S.run = null; renderModo(); window.scrollTo(0, 0); });
       $("atlas-tabs").addEventListener("click", (e) => {
         const b = e.target.closest("[data-vista]");
         if (b) { atlas.vista = b.dataset.vista; renderTemario(); }
       });
       $("temario-q").addEventListener("input", renderTemario);
-      $("temario-anios").addEventListener("click", (e) => { const b = e.target.closest("[data-anio]"); if (b) { S.anioFiltro = b.dataset.anio; renderTemario(); } });
+      $("temario-anios").addEventListener("click", (e) => { const b = e.target.closest("[data-anio]"); if (b) { S.anioFiltro = b.dataset.anio; filtroGaleria = ""; renderTemario(); } });
       document.addEventListener("click", (e) => {
         if (e.target.closest("#abrir-atlas")) {
           atlas.vista = "compendio"; S.anioFiltro = "todos"; $("temario-q").value = ""; go("temario"); return;
@@ -1881,7 +2083,7 @@
         const fu = e.target.closest("[data-fuente]"); if (fu) { PR.fuente = fu.dataset.fuente; renderPractica(); return; }
         const nn = e.target.closest("[data-n]"); if (nn) { PR.n = Number(nn.dataset.n); renderPractica(); return; }
         const ps = e.target.closest("[data-plan-slug]"); if (ps) { abrirTema(ps.dataset.planSlug); return; }
-        if (e.target.closest("#btn-audio-play")) { toggleAudioResumen(); return; }
+        if (e.target.closest("#btn-audio-play")) { pausarVideo(); toggleAudioResumen(); return; }
         if (e.target.closest("#btn-audio-stop")) { detenerAudio(); return; }
         if (e.target.closest("[data-plan-repaso]")) { go("repaso"); return; }
       });

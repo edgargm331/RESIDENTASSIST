@@ -1,0 +1,77 @@
+// Ejecutar con BASE apuntando a la raíz de Resident Assist.
+const { launch } = require('./_pw.cjs');
+const assert = require('node:assert/strict');
+const base = process.env.BASE || 'http://127.0.0.1:8111';
+(async () => {
+  const browser = await launch();
+  const errors = [];
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(11000);
+    page.on('pageerror', e => errors.push(e.message));
+    const screen = async (nombre) => {
+      if (process.env.STUDY_CAPTURAS) await page.screenshot({ animations: 'disabled', path: process.env.STUDY_CAPTURAS + '/' + nombre + '.png' });
+      const width = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      assert(width[0] <= width[1], nombre + ' ' + width);
+    };
+    await page.goto(base + '/apps/study/');
+    await page.waitForSelector('#abrir-galeria');
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+    await ctx.setOffline(true);
+    await page.click('#abrir-galeria');
+    await screen('galeria');
+    await page.selectOption('#galeria-filtro', 'R1-3');
+    assert.equal(await page.locator('#temario-list .topic').count(), 5);
+    await page.click('#temario-list [data-slug="ao-yesos-ferulas"]');
+    await screen('lectura');
+    const size = () => page.locator('#tema-body .intro').evaluate(x => parseFloat(getComputedStyle(x).fontSize));
+    assert.equal(await size(), 19);
+    await page.click('#lector-mas');
+    assert.equal(await size(), 21);
+    await page.locator('#tema-body [data-ampliar]').first().click();
+    await page.click('#visor-mas');
+    assert.equal(await page.locator('#visor-zoom').textContent(), '150%');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#visor').isVisible(), false);
+    await page.selectOption('#lector-indice', 'lectura-1');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'lectura-1');
+    assert(await page.evaluate(() => document.querySelector('#lectura-1').getBoundingClientRect().top >= document.querySelector('#tema-seg').getBoundingClientRect().bottom - 1));
+    await page.click('#tema-back');
+    assert.equal(await page.inputValue('#galeria-filtro'), 'R1-3');
+    await page.click('#temario-list [data-slug="ao-yesos-ferulas"]');
+    assert.equal(await size(), 21);
+    await page.click('#lector-mas');
+    await page.click('#lector-mas');
+    assert.equal(await size(), 28);
+    await page.click('.video-main summary');
+    await page.click('#btn-theme');
+    for (const [width, height] of [[320,620],[390,844],[768,1024],[860,390],[1280,800]]) {
+      await page.setViewportSize({ width, height });
+      const v = await page.locator('video').boundingBox();
+      assert(v.width >= Math.min(width - 60, 730), JSON.stringify(v));
+      await screen('lectura-' + width);
+    }
+    await page.evaluate(() => { document.querySelector('video').currentTime = 37; return document.querySelector('video').play(); });
+    await page.waitForFunction(() => document.querySelector('video').currentTime >= 37.2);
+    await page.click('.video-main summary');
+    await page.waitForFunction(() => document.querySelector('video').paused);
+    await page.click('#tema-back');
+    await page.click('#temario-list [data-slug="ao-yesos-ferulas"]');
+    await page.click('.video-main summary');
+    await page.click('#video-seguir');
+    await page.waitForFunction(() => document.querySelector('video').currentTime >= 37);
+    await page.click('#tema-back');
+    await page.selectOption('#galeria-filtro', 'banco');
+    assert.equal(await page.locator('#temario-list .topic').count(), 20);
+    await page.locator('#temario-list .topic').first().click();
+    await page.setViewportSize({ width: 320, height: 650 });
+    await screen('lectura-banco');
+    await page.reload();
+    await page.click('#abrir-galeria');
+    await page.locator('#temario-list .topic').first().click();
+    assert.equal(await size(), 28);
+    assert.deepEqual(errors, []);
+    console.log('Galería offline, filtros, índice, zoom, cinco anchos, temas y reanudación verificados');
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });
