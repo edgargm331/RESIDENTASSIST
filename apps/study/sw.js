@@ -1,7 +1,8 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.21";
+const CACHE_NAME = "study-v1.22";
+const VIDEO_CACHE = "study-videos-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -26,7 +27,6 @@ const CORE_ASSETS = [
   "./galeria/ao-externa-material.svg",
   "./galeria/ao-externa-plan.svg",
   "./galeria/ao-externa-visitas.svg",
-  "./galeria/ao-fijacion-externa.mp4",
   "./galeria/ao-fijacion-externa.svg",
   "./galeria/ao-fijacion-externa.vtt",
   "./galeria/ao-implantes-barrera.svg",
@@ -36,7 +36,6 @@ const CORE_ASSETS = [
   "./galeria/ao-implantes-funcion.svg",
   "./galeria/ao-implantes-mesa.svg",
   "./galeria/ao-implantes-ruta.svg",
-  "./galeria/ao-implantes.mp4",
   "./galeria/ao-implantes.svg",
   "./galeria/ao-implantes.vtt",
   "./galeria/ao-principios-deformacion.svg",
@@ -46,7 +45,6 @@ const CORE_ASSETS = [
   "./galeria/ao-principios-puente.svg",
   "./galeria/ao-principios-reduccion.svg",
   "./galeria/ao-principios-seguimiento.svg",
-  "./galeria/ao-principios.mp4",
   "./galeria/ao-principios.svg",
   "./galeria/ao-principios.vtt",
   "./galeria/ao-traccion-alerta.svg",
@@ -56,7 +54,6 @@ const CORE_ASSETS = [
   "./galeria/ao-traccion-ronda.svg",
   "./galeria/ao-traccion-sitios.svg",
   "./galeria/ao-traccion-vector.svg",
-  "./galeria/ao-traccion.mp4",
   "./galeria/ao-traccion.svg",
   "./galeria/ao-traccion.vtt",
   "./galeria/ao-yesos-algoritmo.svg",
@@ -67,7 +64,6 @@ const CORE_ASSETS = [
   "./galeria/ao-yesos-cubital.svg",
   "./galeria/ao-yesos-espica.svg",
   "./galeria/ao-yesos-estribo.svg",
-  "./galeria/ao-yesos-ferulas.mp4",
   "./galeria/ao-yesos-ferulas.svg",
   "./galeria/ao-yesos-ferulas.vtt",
   "./galeria/ao-yesos-material.png",
@@ -77,7 +73,6 @@ const CORE_ASSETS = [
   "./galeria/asepsia-nb3-campo-esteril.png",
   "./galeria/asepsia-nb3-torniquete.png",
   "./galeria/asepsia-nb3-vestido-quirurgico.png",
-  "./galeria/asepsia-torniquete-cirugia-segura.mp4",
   "./galeria/asepsia-torniquete-cirugia-segura.svg",
   "./galeria/asepsia-torniquete-cirugia-segura.vtt",
   "./galeria/bases-bio-barras.svg",
@@ -85,10 +80,8 @@ const CORE_ASSETS = [
   "./galeria/bases-bio-ciclos.svg",
   "./galeria/bases-bio-curva.svg",
   "./galeria/bases-bio-protesis.svg",
-  "./galeria/bases-biomecanica.mp4",
   "./galeria/bases-biomecanica.svg",
   "./galeria/bases-biomecanica.vtt",
-  "./galeria/bases-consolidacion.mp4",
   "./galeria/bases-consolidacion.svg",
   "./galeria/bases-consolidacion.vtt",
   "./galeria/bases-inferior-anillo.svg",
@@ -97,10 +90,8 @@ const CORE_ASSETS = [
   "./galeria/bases-inferior-mortaja.svg",
   "./galeria/bases-inferior-piecaido.svg",
   "./galeria/bases-inferior-rodilla.svg",
-  "./galeria/bases-miembro-inferior.mp4",
   "./galeria/bases-miembro-inferior.svg",
   "./galeria/bases-miembro-inferior.vtt",
-  "./galeria/bases-miembro-superior.mp4",
   "./galeria/bases-miembro-superior.svg",
   "./galeria/bases-miembro-superior.vtt",
   "./galeria/bases-nb3-abordaje-tobillo.png",
@@ -132,7 +123,6 @@ const CORE_ASSETS = [
   "./galeria/bases-tejido-defecto.svg",
   "./galeria/bases-tejido-fibras.svg",
   "./galeria/bases-tejido-tiempo.svg",
-  "./galeria/bases-tejidos.mp4",
   "./galeria/bases-tejidos.svg",
   "./galeria/bases-tejidos.vtt",
   "./galeria/bases-union-brecha.svg",
@@ -141,12 +131,10 @@ const CORE_ASSETS = [
   "./galeria/bases-union-duda.svg",
   "./galeria/bases-union-placa.svg",
   "./galeria/bases-union-secuencia.svg",
-  "./galeria/bioetica-consentimiento-mbe.mp4",
   "./galeria/bioetica-consentimiento-mbe.svg",
   "./galeria/bioetica-consentimiento-mbe.vtt",
   "./galeria/bioetica-nb3-piramide-mbe.png",
   "./galeria/cx.json",
-  "./galeria/evaluacion-exploracion-regional.mp4",
   "./galeria/evaluacion-exploracion-regional.svg",
   "./galeria/evaluacion-exploracion-regional.vtt",
   "./galeria/evaluacion-historia-crono.svg",
@@ -155,10 +143,8 @@ const CORE_ASSETS = [
   "./galeria/evaluacion-historia-fuerza.svg",
   "./galeria/evaluacion-historia-gonio.svg",
   "./galeria/evaluacion-historia-norma.svg",
-  "./galeria/evaluacion-historia-ortopedica.mp4",
   "./galeria/evaluacion-historia-ortopedica.svg",
   "./galeria/evaluacion-historia-ortopedica.vtt",
-  "./galeria/evaluacion-imagen-musculoesqueletica.mp4",
   "./galeria/evaluacion-imagen-musculoesqueletica.svg",
   "./galeria/evaluacion-imagen-musculoesqueletica.vtt",
   "./galeria/evaluacion-img-dinamica.svg",
@@ -174,7 +160,6 @@ const CORE_ASSETS = [
   "./galeria/evaluacion-pre-lista.svg",
   "./galeria/evaluacion-pre-sangre.svg",
   "./galeria/evaluacion-pre-tiempo.svg",
-  "./galeria/evaluacion-radiologia-fracturas.mp4",
   "./galeria/evaluacion-radiologia-fracturas.svg",
   "./galeria/evaluacion-radiologia-fracturas.vtt",
   "./galeria/evaluacion-region-cadera.svg",
@@ -189,7 +174,6 @@ const CORE_ASSETS = [
   "./galeria/evaluacion-rx-ortogonal.svg",
   "./galeria/evaluacion-rx-tibia.png",
   "./galeria/evaluacion-rx-trazos.svg",
-  "./galeria/evaluacion-valoracion-preoperatoria.mp4",
   "./galeria/evaluacion-valoracion-preoperatoria.svg",
   "./galeria/evaluacion-valoracion-preoperatoria.vtt",
   "./galeria/geri.json",
@@ -210,25 +194,18 @@ const CORE_ASSETS = [
   "./galeria/infec-nb3-fascitis.png",
   "./galeria/infec-nb3-kanavel.png",
   "./galeria/infec-nb3-osteomielitis.png",
-  "./galeria/infecciones-artritis-osteomielitis.mp4",
   "./galeria/infecciones-artritis-osteomielitis.svg",
   "./galeria/infecciones-artritis-osteomielitis.vtt",
-  "./galeria/infecciones-tejidos-blandos-mano.mp4",
   "./galeria/infecciones-tejidos-blandos-mano.svg",
   "./galeria/infecciones-tejidos-blandos-mano.vtt",
-  "./galeria/inferior-cadera-adulto-mayor.mp4",
   "./galeria/inferior-cadera-adulto-mayor.svg",
   "./galeria/inferior-cadera-adulto-mayor.vtt",
-  "./galeria/inferior-femur-rotula.mp4",
   "./galeria/inferior-femur-rotula.svg",
   "./galeria/inferior-femur-rotula.vtt",
-  "./galeria/inferior-pie.mp4",
   "./galeria/inferior-pie.svg",
   "./galeria/inferior-pie.vtt",
-  "./galeria/inferior-tibia-perone.mp4",
   "./galeria/inferior-tibia-perone.svg",
   "./galeria/inferior-tibia-perone.vtt",
-  "./galeria/inferior-tobillo.mp4",
   "./galeria/inferior-tobillo.svg",
   "./galeria/inferior-tobillo.vtt",
   "./galeria/mi.json",
@@ -239,10 +216,120 @@ const CORE_ASSETS = [
   "./galeria/proc-nb3-fijador-tibia.png",
   "./galeria/proc-nb3-infiltracion-hombro.png",
   "./galeria/proc-nb3-suturas-donati.png",
-  "./galeria/procedimientos-consultorio-quirofano-r1.mp4",
   "./galeria/procedimientos-consultorio-quirofano-r1.svg",
   "./galeria/procedimientos-consultorio-quirofano-r1.vtt",
   "./galeria/psiq.json",
+  "./galeria/r2-col-abordajes-clasicos.svg",
+  "./galeria/r2-col-abordajes-clasicos.vtt",
+  "./galeria/r2-col-abordajes.svg",
+  "./galeria/r2-col-cierre-r2.svg",
+  "./galeria/r2-col-evaluacion-columna.svg",
+  "./galeria/r2-col-evaluacion-columna.vtt",
+  "./galeria/r2-col-exploracion.svg",
+  "./galeria/r2-col-metabolismo-oseo.svg",
+  "./galeria/r2-col-metabolismo-oseo.vtt",
+  "./galeria/r2-col-metabolismo.svg",
+  "./galeria/r2-col-metodologia-tesis.svg",
+  "./galeria/r2-col-metodologia-tesis.vtt",
+  "./galeria/r2-col-metodologia.svg",
+  "./galeria/r2-col-trauma-asia.svg",
+  "./galeria/r2-col-trauma-raquimedular.svg",
+  "./galeria/r2-col-trauma-raquimedular.vtt",
+  "./galeria/r2-comp-cierny-mader.svg",
+  "./galeria/r2-comp-cora-discrepancia.svg",
+  "./galeria/r2-comp-fri-algoritmo.svg",
+  "./galeria/r2-comp-fri.svg",
+  "./galeria/r2-comp-fri.vtt",
+  "./galeria/r2-comp-masquelet.svg",
+  "./galeria/r2-comp-osteomielitis-cierny.svg",
+  "./galeria/r2-comp-osteomielitis-cierny.vtt",
+  "./galeria/r2-comp-pseudoartrosis.svg",
+  "./galeria/r2-comp-pseudoartrosis.vtt",
+  "./galeria/r2-comp-sdrc-oh.svg",
+  "./galeria/r2-comp-sdrc-oh.vtt",
+  "./galeria/r2-comp-viciosa-discrepancia.svg",
+  "./galeria/r2-comp-viciosa-discrepancia.vtt",
+  "./galeria/r2-dep-artroscopia-portales.svg",
+  "./galeria/r2-dep-artroscopia-principios.svg",
+  "./galeria/r2-dep-artroscopia-principios.vtt",
+  "./galeria/r2-dep-hombro-manguito.svg",
+  "./galeria/r2-dep-manguito-inestabilidad.svg",
+  "./galeria/r2-dep-manguito-inestabilidad.vtt",
+  "./galeria/r2-dep-menisco-lca.svg",
+  "./galeria/r2-dep-menisco-lca.vtt",
+  "./galeria/r2-dep-patelofemoral-condral.svg",
+  "./galeria/r2-dep-patelofemoral-condral.vtt",
+  "./galeria/r2-dep-patelofemoral.svg",
+  "./galeria/r2-dep-retorno-deporte.svg",
+  "./galeria/r2-dep-tendinopatias-musculo.svg",
+  "./galeria/r2-dep-tendinopatias-musculo.vtt",
+  "./galeria/r2-dep-tendinopatias.svg",
+  "./galeria/r2-inf-calcaneo-astragalo.svg",
+  "./galeria/r2-inf-calcaneo-astragalo.vtt",
+  "./galeria/r2-inf-femur-extremos.svg",
+  "./galeria/r2-inf-ligamentos-rodilla-pie.svg",
+  "./galeria/r2-inf-ligamentos-rodilla-pie.vtt",
+  "./galeria/r2-inf-meseta-schatzker.svg",
+  "./galeria/r2-inf-meseta-tibial.svg",
+  "./galeria/r2-inf-meseta-tibial.vtt",
+  "./galeria/r2-inf-pilon-etapas.svg",
+  "./galeria/r2-inf-pilon-tibial.svg",
+  "./galeria/r2-inf-pilon-tibial.vtt",
+  "./galeria/r2-inf-retropie-complejo.svg",
+  "./galeria/r2-inf-rodilla-chopart.svg",
+  "./galeria/r2-inf-subtrocanterica-femur-distal.svg",
+  "./galeria/r2-inf-subtrocanterica-femur-distal.vtt",
+  "./galeria/r2-ped1-cadera-dolorosa.svg",
+  "./galeria/r2-ped1-codo-gartland.svg",
+  "./galeria/r2-ped1-codo-pediatrico.svg",
+  "./galeria/r2-ped1-codo-pediatrico.vtt",
+  "./galeria/r2-ped1-ddc-graf.svg",
+  "./galeria/r2-ped1-ddc.svg",
+  "./galeria/r2-ped1-ddc.vtt",
+  "./galeria/r2-ped1-diafisis-maltrato.svg",
+  "./galeria/r2-ped1-diafisis-maltrato.vtt",
+  "./galeria/r2-ped1-femur-maltrato.svg",
+  "./galeria/r2-ped1-hueso-inmaduro-fisis.svg",
+  "./galeria/r2-ped1-hueso-inmaduro-fisis.vtt",
+  "./galeria/r2-ped1-perthes-epifisiolistesis.svg",
+  "./galeria/r2-ped1-perthes-epifisiolistesis.vtt",
+  "./galeria/r2-ped1-remodelacion.svg",
+  "./galeria/r2-ped1-salter-harris.svg",
+  "./galeria/r2-ped2-algoritmo-marcha.svg",
+  "./galeria/r2-ped2-displasias-oi.svg",
+  "./galeria/r2-ped2-displasias-oi.vtt",
+  "./galeria/r2-ped2-paralisis-cerebral.svg",
+  "./galeria/r2-ped2-paralisis-cerebral.vtt",
+  "./galeria/r2-ped2-pci-ortopedia.svg",
+  "./galeria/r2-ped2-pevac-ponseti.svg",
+  "./galeria/r2-ped2-pevac.svg",
+  "./galeria/r2-ped2-pevac.vtt",
+  "./galeria/r2-ped2-pie-plano-coalicion.svg",
+  "./galeria/r2-ped2-pie-plano-coaliciones.svg",
+  "./galeria/r2-ped2-pie-plano-coaliciones.vtt",
+  "./galeria/r2-ped2-rotacion-blount.svg",
+  "./galeria/r2-ped2-torsion-angular.svg",
+  "./galeria/r2-ped2-torsion-angular.vtt",
+  "./galeria/r2-sup-amputaciones-cobertura.svg",
+  "./galeria/r2-sup-amputaciones-cobertura.vtt",
+  "./galeria/r2-sup-codo-columnas.svg",
+  "./galeria/r2-sup-escapula-criterios.svg",
+  "./galeria/r2-sup-hombro-algoritmo.svg",
+  "./galeria/r2-sup-humero-distal-triada.svg",
+  "./galeria/r2-sup-humero-distal-triada.vtt",
+  "./galeria/r2-sup-humero-escapula.svg",
+  "./galeria/r2-sup-humero-escapula.vtt",
+  "./galeria/r2-sup-nb3-escapula.png",
+  "./galeria/r2-sup-nb3-hombro-placa.png",
+  "./galeria/r2-sup-nb3-humero-distal.png",
+  "./galeria/r2-sup-nb3-triada-codo.png",
+  "./galeria/r2-sup-nervios-sunderland.svg",
+  "./galeria/r2-sup-perilunar-mayfield.svg",
+  "./galeria/r2-sup-radio-carpo-complejo.svg",
+  "./galeria/r2-sup-radio-carpo-complejo.vtt",
+  "./galeria/r2-sup-reimplante-colgajos.svg",
+  "./galeria/r2-sup-tendones-nervios.svg",
+  "./galeria/r2-sup-tendones-nervios.vtt",
   "./galeria/radio.json",
   "./galeria/sup-nb3-acromioclavicular.png",
   "./galeria/sup-nb3-boxeador.png",
@@ -256,19 +343,14 @@ const CORE_ASSETS = [
   "./galeria/sup-nb3-monteggia.png",
   "./galeria/sup-nb3-radio-distal.png",
   "./galeria/sup-nb3-sarmiento.png",
-  "./galeria/superior-clavicula-ac.mp4",
   "./galeria/superior-clavicula-ac.svg",
   "./galeria/superior-clavicula-ac.vtt",
-  "./galeria/superior-codo-antebrazo.mp4",
   "./galeria/superior-codo-antebrazo.svg",
   "./galeria/superior-codo-antebrazo.vtt",
-  "./galeria/superior-humero-proximal-diafisis.mp4",
   "./galeria/superior-humero-proximal-diafisis.svg",
   "./galeria/superior-humero-proximal-diafisis.vtt",
-  "./galeria/superior-mano-muneca.mp4",
   "./galeria/superior-mano-muneca.svg",
   "./galeria/superior-mano-muneca.vtt",
-  "./galeria/superior-radio-distal.mp4",
   "./galeria/superior-radio-distal.svg",
   "./galeria/superior-radio-distal.vtt",
   "./galeria/trauma-abierta-antibiotico.svg",
@@ -281,10 +363,8 @@ const CORE_ASSETS = [
   "./galeria/trauma-comp-equipo.svg",
   "./galeria/trauma-comp-presion.svg",
   "./galeria/trauma-comp-vigila.svg",
-  "./galeria/trauma-compartimental.mp4",
   "./galeria/trauma-compartimental.svg",
   "./galeria/trauma-compartimental.vtt",
-  "./galeria/trauma-embolia-vascular.mp4",
   "./galeria/trauma-embolia-vascular.svg",
   "./galeria/trauma-embolia-vascular.vtt",
   "./galeria/trauma-ev-arteria.svg",
@@ -292,7 +372,6 @@ const CORE_ASSETS = [
   "./galeria/trauma-ev-indice.svg",
   "./galeria/trauma-ev-patron.svg",
   "./galeria/trauma-ev-soporte.svg",
-  "./galeria/trauma-expuestas.mp4",
   "./galeria/trauma-expuestas.svg",
   "./galeria/trauma-expuestas.vtt",
   "./galeria/trauma-lux-cadera.svg",
@@ -301,7 +380,6 @@ const CORE_ASSETS = [
   "./galeria/trauma-lux-escapula.svg",
   "./galeria/trauma-lux-rodilla.svg",
   "./galeria/trauma-lux-tobillo.svg",
-  "./galeria/trauma-luxaciones.mp4",
   "./galeria/trauma-luxaciones.svg",
   "./galeria/trauma-luxaciones.vtt",
   "./galeria/trauma-poli-imagen.svg",
@@ -309,7 +387,6 @@ const CORE_ASSETS = [
   "./galeria/trauma-poli-pelvis.svg",
   "./galeria/trauma-poli-primaria.svg",
   "./galeria/trauma-poli-ronda.svg",
-  "./galeria/trauma-politrauma.mp4",
   "./galeria/trauma-politrauma.svg",
   "./galeria/trauma-politrauma.vtt",
   "./galeria/tyo-r1-b1.json",
@@ -319,6 +396,13 @@ const CORE_ASSETS = [
   "./galeria/tyo-r1-b5.json",
   "./galeria/tyo-r1-b6.json",
   "./galeria/tyo-r1-b7.json",
+  "./galeria/tyo-r2-b1.json",
+  "./galeria/tyo-r2-b2.json",
+  "./galeria/tyo-r2-b3.json",
+  "./galeria/tyo-r2-b4.json",
+  "./galeria/tyo-r2-b5.json",
+  "./galeria/tyo-r2-b6.json",
+  "./galeria/tyo-r2-b7.json",
   "./galeria/tyo.json",
   "./galeria/uci.json",
   "./galeria/urg.json",
@@ -462,20 +546,10 @@ const CORE_ASSETS = [
 
 // Las clases largas se reutilizan al actualizar si coinciden byte a byte.
 const HUELLAS_MULTIMEDIA = {
-  "./galeria/ao-fijacion-externa.mp4": "c9109ffe4e3d3eb7885786a91556b2cb4839c63626065a83ba8ef4bf9a68f6a9",
-  "./galeria/ao-implantes.mp4": "781f198b0610dd866540504985b8db4e206efc308864de0cf8751ec4ca0df526",
-  "./galeria/ao-principios.mp4": "52267e499ebd8c03e7bf20f341da82ec2e4a7556ac7e4b85f1f6cd0284762b14",
-  "./galeria/ao-traccion.mp4": "536fc51aae7bbe97b71899449c40e275644fe7696b91d7829d98c36d0d4b2e4b",
-  "./galeria/ao-yesos-ferulas.mp4": "d98e046dea596ac439a3bbec623f0af758903b2db46af25f189d2cc2b328bd61",
   "./galeria/ao-yesos-material.png": "fb45f4a5cbbad6448ed8e597323dcd61f25e08e9328234c13d3eb62f7f68beba",
   "./galeria/asepsia-nb3-campo-esteril.png": "4c558d832aa7b867e5e01417f9f4a3503845a8abf4f7f88668e5c28f5d3a3257",
   "./galeria/asepsia-nb3-torniquete.png": "ef04a49010e500305664ee3ffc6b2debf6936fd4ae0d87551158234faef6eb9b",
   "./galeria/asepsia-nb3-vestido-quirurgico.png": "4b7cac6692b3328bcd200d8510e4b9ed982439f7f240558f237fa83bdee06dfe",
-  "./galeria/asepsia-torniquete-cirugia-segura.mp4": "cc31e2068ebcca9e742b97bc60eebdc321c7d22803e35e487d3f25c4cb943ad1",
-  "./galeria/bases-biomecanica.mp4": "bdc01ca0c238396dfadec0ab98b6ed766c953a22fc79ab3c29567ff8c69fd2b0",
-  "./galeria/bases-consolidacion.mp4": "18ad39d9c85a88f9c5746c91cd7b1784f2067cde75fc3ba12b7ebc6175d32f7e",
-  "./galeria/bases-miembro-inferior.mp4": "1b432168af9ea4e60db11ed6541c95b16bbe9ec4f78a7bcd4a8eb1aa52b1d3f3",
-  "./galeria/bases-miembro-superior.mp4": "d800f66df13a48a59ae099bb0ac9d8b6a204d6cb7012b4aa34269780eefdf27d",
   "./galeria/bases-nb3-abordaje-tobillo.png": "d24fc0007caa92422971caf16abdca633f6e4c92e20b49ab9f65785c1fd4967a",
   "./galeria/bases-nb3-artroscopia-rodilla.png": "5186c51e75d6fde4460a633a728b123fcc790406fe83683ce7b6db03cfd746de",
   "./galeria/bases-nb3-biomateriales.png": "a55a15c6af31e28e5de1073b64d09ebc120585ae114f89ead1f7973ed7d952c9",
@@ -488,21 +562,14 @@ const HUELLAS_MULTIMEDIA = {
   "./galeria/bases-nb3-plexo-braquial.png": "1ad153e2cc463d04a64a06ec0a932c29ed238d858d100b4cd3e6fb9cccc8593e",
   "./galeria/bases-nb3-remodelacion.png": "c0a90373dfacc1750a12a7dccb3b5ff7029b56432ae16398b1174be7135a0984",
   "./galeria/bases-nb3-tendon-entesis.png": "3c768b92f1f4b7b1abeea68051cce1d0b5722ad09ccb175adbdacc78a01d78e5",
-  "./galeria/bases-tejidos.mp4": "b8710837d5fb9c6ef841ff89a94d7503a1cde053667982c8618bbe2e4bb88d58",
-  "./galeria/bioetica-consentimiento-mbe.mp4": "fb107d44db08d863e114e9025bea63cd00c0f2570e54a4b5d663845ec65c82e0",
   "./galeria/bioetica-nb3-piramide-mbe.png": "593792716a26323e8649c77c73b3c38c70a9d6849382cd7be046e96a2701bd4f",
-  "./galeria/evaluacion-exploracion-regional.mp4": "c0a79fffe1e9110d3c5df7f8671e79cfed812a6386d75d2cbda62f2af958201d",
-  "./galeria/evaluacion-historia-ortopedica.mp4": "5df07517bf7f875859496cda006203e043c2db83c3371efaafb20e53f2a662a1",
-  "./galeria/evaluacion-imagen-musculoesqueletica.mp4": "20c2acf21b35b506ea8f2d30fceaf4f4c7397fe5caf284298f3fdf159a0ed65e",
   "./galeria/evaluacion-img-dp.jpg": "8bf3776f60414d2b91c3e4a8d504ce7fa7ac29dc04e1a9e69754ca1e5cf81e44",
   "./galeria/evaluacion-img-eco-corto.jpg": "c2dded6c88a28db983e376f37d1b0265e1bf7b02e02a434864068847d226d53d",
   "./galeria/evaluacion-img-eco-largo.jpg": "6109841d06cdee7918c8213e189189b1ff6213fcd6516af110004d96a574cca2",
   "./galeria/evaluacion-img-lateral.jpg": "42e010c9dbc211dbfd08079adc69d2f1dea962b816f537fc089a81bcfd3e1f0e",
   "./galeria/evaluacion-img-t1.jpg": "9e8e9edeb8ae6937f55ad09d2e6afe1d7a5ce92f9c06a8a3d4260f5d1d8da1eb",
   "./galeria/evaluacion-img-tc.jpg": "94d6e9ca475df3e497ececce4d914281d4d173c6e8f23f61a8cb413eed3a0e10",
-  "./galeria/evaluacion-radiologia-fracturas.mp4": "fe56cfa4c9aeef90a5b671d011245eb7aa75e11321be13610ed7a6dac307e6fa",
   "./galeria/evaluacion-rx-tibia.png": "348663201aec20e90e115301b7e1654f9836931fc5f21800c80d45ecf7579c16",
-  "./galeria/evaluacion-valoracion-preoperatoria.mp4": "5a79a4a594e265614d2be79f2174e0c6c35113b6406476a44633a7e311a0c44c",
   "./galeria/inf-nb3-astragalo-vascular.png": "f0a1fb283c1e218212f77c9a7643714825601e1a6397a6ab967e8f1b54ff465e",
   "./galeria/inf-nb3-cadera-fracturas.png": "4a3af606d4ed41996b13b5a8aa224f374c75f0d3676a84775286231d543899a4",
   "./galeria/inf-nb3-cadera-implantes.png": "6409de7ee282e0e7151723578817ac6db9842849c8492561230e4e12619322c3",
@@ -519,18 +586,14 @@ const HUELLAS_MULTIMEDIA = {
   "./galeria/infec-nb3-fascitis.png": "28bbb5fbba3f92ac90f9dbd2ce3a9fcf2a33002a454aae711a54c58291927b6e",
   "./galeria/infec-nb3-kanavel.png": "812076392cde41509b935001df9bc7bdee86ec335376d51a377ba4f0fe0353bc",
   "./galeria/infec-nb3-osteomielitis.png": "99189b729b83b82f66086ee855f2c2ac540700eeccbd02a4cec308bd7924acfc",
-  "./galeria/infecciones-artritis-osteomielitis.mp4": "5461adbeebd4848c3088f220a91b1ce38fbefe3ecd576fec4ddcdecf82da0096",
-  "./galeria/infecciones-tejidos-blandos-mano.mp4": "f8672639a66de041ed4c7a3de3cae2211049db058e91781c85b83d577186c70a",
-  "./galeria/inferior-cadera-adulto-mayor.mp4": "173aa5dc1a6fb5293fa5ed58e56d4e88ec585b1576ae0982d2df4083162c8419",
-  "./galeria/inferior-femur-rotula.mp4": "c8277c869a7bdc61efa641aed8a66a1154a2f949636181b6f1da10c236c53dd8",
-  "./galeria/inferior-pie.mp4": "478f117566a7232b6580eaf2a3c568c35040b6866d4926b1a08597ac71241594",
-  "./galeria/inferior-tibia-perone.mp4": "64764c6b7d8b0f1ea68aee7c08e33b1206c55c2c5108f8a73a808dba213fffd2",
-  "./galeria/inferior-tobillo.mp4": "ea9fa42d510744884ee2efcfc10c7d9d43e1f1122519dd9ac0d9cc4bcef372e9",
   "./galeria/proc-nb3-artrocentesis-rodilla.png": "ea421e6ebea223250296eee7b2b2bdd1fd80c33a6251d375f15b295b0dc412de",
   "./galeria/proc-nb3-fijador-tibia.png": "f18088c661c91b4a25e15a9f278d51e51e3d17b6e2889fc8c1d9c4b15a33b8b8",
   "./galeria/proc-nb3-infiltracion-hombro.png": "6b2118e1179ad33e6f80db74fe1d12c483212883297b24b3b6d26ae00feb0647",
   "./galeria/proc-nb3-suturas-donati.png": "6ac945b9e3adc5dd4638c51f70b3ebd9efe42cef188f475c856dee3c212d8d6f",
-  "./galeria/procedimientos-consultorio-quirofano-r1.mp4": "fd573ae6a1e082e535ec7f1b88593e38c7f8b4bfff4d53da35d42e25a5695109",
+  "./galeria/r2-sup-nb3-escapula.png": "abc9f172ae3ccee0c32ac7d6eae6fe64d5e4ad8fb9ab578601b8af5101a3fb4d",
+  "./galeria/r2-sup-nb3-hombro-placa.png": "8701f9ec37cd9d78e2eedf38a925adfbf3a0a73492d3ef3580dc9050e1b4db5c",
+  "./galeria/r2-sup-nb3-humero-distal.png": "32bb9321313c4eacc685c5ca5705a34c43ed476d15fd3e08a42b0b3dfbc09108",
+  "./galeria/r2-sup-nb3-triada-codo.png": "21aecbbccf50b99d22086092c086772f1eba76ac630fd7c6cba767adac001cd8",
   "./galeria/sup-nb3-acromioclavicular.png": "87752097498ef8962fcd56d59ff75305fb9628aed0608df937d3365085bc85cc",
   "./galeria/sup-nb3-boxeador.png": "4bd155f127d6f655a506c16a16dfe71e0957aae75a18428231aaf43756d41c33",
   "./galeria/sup-nb3-clavicula.png": "310b929deb4d909cbbada8dd9e5084a8ead13505e58da4303d8f625ccc06cbf8",
@@ -542,7 +605,69 @@ const HUELLAS_MULTIMEDIA = {
   "./galeria/sup-nb3-humero-radial.png": "3ecde1a7c2c3f372004379df8490ed7e279cd426eba9f18fbf390d2121aa144b",
   "./galeria/sup-nb3-monteggia.png": "c4bf82c674c1d0dee93d6a9da670c82dc47f2271b9b19a2af2665bf470132488",
   "./galeria/sup-nb3-radio-distal.png": "074ffd658e274b8fc251365ab53ad964fb0e581b1825987bb9f98efafe81b6af",
-  "./galeria/sup-nb3-sarmiento.png": "c1f85d6955fea7273ebd0d09de649a5e0b8d27b7122a22650622428d16b154e0",
+  "./galeria/sup-nb3-sarmiento.png": "c1f85d6955fea7273ebd0d09de649a5e0b8d27b7122a22650622428d16b154e0"
+};
+const HUELLAS_VIDEO = {
+  "./galeria/ao-fijacion-externa.mp4": "c9109ffe4e3d3eb7885786a91556b2cb4839c63626065a83ba8ef4bf9a68f6a9",
+  "./galeria/ao-implantes.mp4": "781f198b0610dd866540504985b8db4e206efc308864de0cf8751ec4ca0df526",
+  "./galeria/ao-principios.mp4": "52267e499ebd8c03e7bf20f341da82ec2e4a7556ac7e4b85f1f6cd0284762b14",
+  "./galeria/ao-traccion.mp4": "536fc51aae7bbe97b71899449c40e275644fe7696b91d7829d98c36d0d4b2e4b",
+  "./galeria/ao-yesos-ferulas.mp4": "d98e046dea596ac439a3bbec623f0af758903b2db46af25f189d2cc2b328bd61",
+  "./galeria/asepsia-torniquete-cirugia-segura.mp4": "cc31e2068ebcca9e742b97bc60eebdc321c7d22803e35e487d3f25c4cb943ad1",
+  "./galeria/bases-biomecanica.mp4": "bdc01ca0c238396dfadec0ab98b6ed766c953a22fc79ab3c29567ff8c69fd2b0",
+  "./galeria/bases-consolidacion.mp4": "18ad39d9c85a88f9c5746c91cd7b1784f2067cde75fc3ba12b7ebc6175d32f7e",
+  "./galeria/bases-miembro-inferior.mp4": "1b432168af9ea4e60db11ed6541c95b16bbe9ec4f78a7bcd4a8eb1aa52b1d3f3",
+  "./galeria/bases-miembro-superior.mp4": "d800f66df13a48a59ae099bb0ac9d8b6a204d6cb7012b4aa34269780eefdf27d",
+  "./galeria/bases-tejidos.mp4": "b8710837d5fb9c6ef841ff89a94d7503a1cde053667982c8618bbe2e4bb88d58",
+  "./galeria/bioetica-consentimiento-mbe.mp4": "fb107d44db08d863e114e9025bea63cd00c0f2570e54a4b5d663845ec65c82e0",
+  "./galeria/evaluacion-exploracion-regional.mp4": "c0a79fffe1e9110d3c5df7f8671e79cfed812a6386d75d2cbda62f2af958201d",
+  "./galeria/evaluacion-historia-ortopedica.mp4": "5df07517bf7f875859496cda006203e043c2db83c3371efaafb20e53f2a662a1",
+  "./galeria/evaluacion-imagen-musculoesqueletica.mp4": "20c2acf21b35b506ea8f2d30fceaf4f4c7397fe5caf284298f3fdf159a0ed65e",
+  "./galeria/evaluacion-radiologia-fracturas.mp4": "fe56cfa4c9aeef90a5b671d011245eb7aa75e11321be13610ed7a6dac307e6fa",
+  "./galeria/evaluacion-valoracion-preoperatoria.mp4": "5a79a4a594e265614d2be79f2174e0c6c35113b6406476a44633a7e311a0c44c",
+  "./galeria/infecciones-artritis-osteomielitis.mp4": "5461adbeebd4848c3088f220a91b1ce38fbefe3ecd576fec4ddcdecf82da0096",
+  "./galeria/infecciones-tejidos-blandos-mano.mp4": "f8672639a66de041ed4c7a3de3cae2211049db058e91781c85b83d577186c70a",
+  "./galeria/inferior-cadera-adulto-mayor.mp4": "173aa5dc1a6fb5293fa5ed58e56d4e88ec585b1576ae0982d2df4083162c8419",
+  "./galeria/inferior-femur-rotula.mp4": "c8277c869a7bdc61efa641aed8a66a1154a2f949636181b6f1da10c236c53dd8",
+  "./galeria/inferior-pie.mp4": "478f117566a7232b6580eaf2a3c568c35040b6866d4926b1a08597ac71241594",
+  "./galeria/inferior-tibia-perone.mp4": "64764c6b7d8b0f1ea68aee7c08e33b1206c55c2c5108f8a73a808dba213fffd2",
+  "./galeria/inferior-tobillo.mp4": "ea9fa42d510744884ee2efcfc10c7d9d43e1f1122519dd9ac0d9cc4bcef372e9",
+  "./galeria/procedimientos-consultorio-quirofano-r1.mp4": "fd573ae6a1e082e535ec7f1b88593e38c7f8b4bfff4d53da35d42e25a5695109",
+  "./galeria/r2-col-abordajes-clasicos.mp4": "cdd2156a41b8e3f18fa8300285cc95853fe775f91ef12d8ce5a95eb3402d322f",
+  "./galeria/r2-col-evaluacion-columna.mp4": "ad104529a8d8a0a2bbc303a896c06db860737541570720f41e7c1e2b8a2f5d1a",
+  "./galeria/r2-col-metabolismo-oseo.mp4": "b374edea70501d18d533c5bba382e8dffe1484c091236464cf4a947ef0037b5b",
+  "./galeria/r2-col-metodologia-tesis.mp4": "5b3706b0a81ee741a31c9066e1fd39f10f3829e2f30a294f0b7ca72a993dccd5",
+  "./galeria/r2-col-trauma-raquimedular.mp4": "c06bfcb85ba952639ef0c82fc953f9e2669aef8bed512ffdebca0bf664a768ff",
+  "./galeria/r2-comp-fri.mp4": "a8eb01eeaf535f614faab421a2977a6f8d78cc2bf1a7c7bdaaa25e789f767d78",
+  "./galeria/r2-comp-osteomielitis-cierny.mp4": "911514f0ab72633cf3f74d425f46486133f50c5b02304d2fb5f8407a42d243e0",
+  "./galeria/r2-comp-pseudoartrosis.mp4": "d03de26ab79690bd547332afe93604558ea8721ae9b80acf1df3d611be640053",
+  "./galeria/r2-comp-sdrc-oh.mp4": "06a3200067533e25891872b947f1927bbef6ddebe89d1999cf61a337ab2672fa",
+  "./galeria/r2-comp-viciosa-discrepancia.mp4": "734fa6e65de5ab77dacd5bcb6c664dbc07d5fa0200e37228124d8a275dd62cf4",
+  "./galeria/r2-dep-artroscopia-principios.mp4": "5bdf3e75618c6e6091ac5596d3e7c77102e53126cd9d954dd7f84525c8a4dc18",
+  "./galeria/r2-dep-manguito-inestabilidad.mp4": "3eb5ed31d704d622c6b4516e33781aa6063a5c96d7963d3815d7b915a8d89215",
+  "./galeria/r2-dep-menisco-lca.mp4": "bd4f39d22adaf2c57931b0baee432bff0167a759fa48d2909590c4c1298d29b8",
+  "./galeria/r2-dep-patelofemoral-condral.mp4": "09c78fbc61b99933baddde9cedfd68ae2b106607fff7a1572c1df8ebc2730832",
+  "./galeria/r2-dep-tendinopatias-musculo.mp4": "9be34d2600cc4037ce84160635e76b964e8c6b48b32ec70bd1a144544d500ecc",
+  "./galeria/r2-inf-calcaneo-astragalo.mp4": "e1b4f7a78b454b12ec4a83b055c1c5b6bad422262e2f2af5c53c4a9b40900087",
+  "./galeria/r2-inf-ligamentos-rodilla-pie.mp4": "15dbcc6d3b270ec2e015d6ca53a86653cdadd9ac308189f7d3215c7597bd1495",
+  "./galeria/r2-inf-meseta-tibial.mp4": "f800bd56827b366506a90e29da7f7769910a7681cc4342b8a51cdbc5608582d0",
+  "./galeria/r2-inf-pilon-tibial.mp4": "fbbbbef995cc5584986c7c9bed308df9af225b9d102cd5abed4599b2011b9b27",
+  "./galeria/r2-inf-subtrocanterica-femur-distal.mp4": "8d9feb6eadca2520d94b97b406fdfdcf3449eb57f9214de1332b3fad1ef3b388",
+  "./galeria/r2-ped1-codo-pediatrico.mp4": "cec9bb593d5229318a60679f4ef795f3da5115f703e446a301cf0256349f879b",
+  "./galeria/r2-ped1-ddc.mp4": "f67b0713c23d76b0e91fd097a402143df636ee4b664a881f6db85fb4fe9ed412",
+  "./galeria/r2-ped1-diafisis-maltrato.mp4": "c2dc598e1ea2ef895e8faf84e0263f730621498fe82f2c968142bfbca296f9ab",
+  "./galeria/r2-ped1-hueso-inmaduro-fisis.mp4": "690bff4d0e6128d29c44892f9c9848662f5ffdb2d3cefdf4dcf4d47ccdfb60fe",
+  "./galeria/r2-ped1-perthes-epifisiolistesis.mp4": "38fd4f5396df1868b91d0738dc6e20874abde3cb462b4fb04c0f237d8e442468",
+  "./galeria/r2-ped2-displasias-oi.mp4": "8014191d8334894a06deed59a9a1fcf7975b347885db9c0d198a6819502b3e75",
+  "./galeria/r2-ped2-paralisis-cerebral.mp4": "05fc84daf209d8dd2b8be3d75dc1ec291aefaad315c9e00e327deffbb13564a3",
+  "./galeria/r2-ped2-pevac.mp4": "e49210ecb6d1bdc7190fd76523db9f2a4541a9b436a49af4e1242d60fc020ac9",
+  "./galeria/r2-ped2-pie-plano-coaliciones.mp4": "2b81f07797d26f48e9fefafa005c1323461d369c5d2f6fdfa1ae1a03fe4d20d8",
+  "./galeria/r2-ped2-torsion-angular.mp4": "a7bcdabd801b31eba1145af43a210779081f7d58147f90a2082bef42f516e0d3",
+  "./galeria/r2-sup-amputaciones-cobertura.mp4": "5c8bf957d6521267a589e66dc536d8be326099edd91c609be23d35a31a9ca8d5",
+  "./galeria/r2-sup-humero-distal-triada.mp4": "333a2cd7500789bfd613bb607948b652da83c726c435239847c926e1b44a8378",
+  "./galeria/r2-sup-humero-escapula.mp4": "eb37b1207d72834098b685b0aaab16755d3be2f9894926e4010dffc2fa1482bd",
+  "./galeria/r2-sup-radio-carpo-complejo.mp4": "2a0d41cd86feeab49ff1afe9bc938ea63c934ebfc435f047eabdcc130c1a10bc",
+  "./galeria/r2-sup-tendones-nervios.mp4": "730e8dcd46a25603b89e1ad0268ad540e06029f8431b727e4a82b557c49ab074",
   "./galeria/superior-clavicula-ac.mp4": "154f4ae390f75e689cb8f29dacb64b0f249a85e8ae6d03e64a8998bbc5f38d30",
   "./galeria/superior-codo-antebrazo.mp4": "a956ab4eebbd4e10f21cb979ff200b9855991d1556e5574559495ee4b7673f08",
   "./galeria/superior-humero-proximal-diafisis.mp4": "327f93d042041f18a6d1c5216ac05a6b4b46c9a0625012a0eb0cf7320522d450",
@@ -554,6 +679,7 @@ const HUELLAS_MULTIMEDIA = {
   "./galeria/trauma-luxaciones.mp4": "430b25e76942a4df053c5b5b6e393b5d91ccd3b9a1aec1bef6f1bd776c971d51",
   "./galeria/trauma-politrauma.mp4": "5b303d73420fcebd4299b4a219d4ed8434d12afddaefd547ce644b676de98880"
 };
+const VIDEOS_EN_CURSO = new Map();
 async function coincideArchivo(res, esperado) {
   if (!res || res.status !== 200 || res.redirected) return false;
   const digest = await crypto.subtle.digest("SHA-256", await res.clone().arrayBuffer());
@@ -561,7 +687,7 @@ async function coincideArchivo(res, esperado) {
 }
 
 async function instalarContenido(cache) {
-  const anteriores = (await caches.keys()).filter(k => k.startsWith("study-v") && k !== CACHE_NAME);
+  const anteriores = (await caches.keys()).filter(k => k.startsWith("study-v") && k !== CACHE_NAME && k !== VIDEO_CACHE);
   await cache.addAll(CORE_ASSETS.filter(ruta => !HUELLAS_MULTIMEDIA[ruta]));
   const tareas = Object.entries(HUELLAS_MULTIMEDIA);
   // Limitar las copias simultáneas reduce la memoria transitoria en teléfonos.
@@ -585,6 +711,42 @@ async function instalarContenido(cache) {
   await Promise.all([siguiente(), siguiente(), siguiente()]);
 }
 
+async function limpiarVideosObsoletos() {
+  try {
+    const vcache = await caches.open(VIDEO_CACHE);
+    const keys = await vcache.keys();
+    for (const req of keys) {
+      const pathname = new URL(req.url).pathname;
+      const idx = pathname.indexOf("/galeria/");
+      const rel = idx >= 0 ? "." + pathname.slice(idx) : "";
+      const esperado = HUELLAS_VIDEO[rel];
+      if (!esperado) {
+        await vcache.delete(req);
+      } else {
+        const hit = await vcache.match(req);
+        if (!await coincideArchivo(hit, esperado)) await vcache.delete(req);
+      }
+    }
+  } catch (_) {}
+}
+
+async function cachearVideoVerificado(rel, urlHref) {
+  const esperado = HUELLAS_VIDEO[rel];
+  if (!esperado) return fetch(urlHref);
+  if (VIDEOS_EN_CURSO.has(rel)) return VIDEOS_EN_CURSO.get(rel).then((r) => r.clone());
+  const prom = (async () => {
+    const res = await fetch(urlHref, { cache: "reload" });
+    if (!await coincideArchivo(res, esperado)) throw new Error("Video incompleto " + rel);
+    try {
+      const vcache = await caches.open(VIDEO_CACHE);
+      await vcache.put(urlHref, res.clone());
+    } catch (_) { /* Si el dispositivo no tiene cuota suficiente, reproduce sin romper. */ }
+    return res;
+  })().finally(() => { VIDEOS_EN_CURSO.delete(rel); });
+  VIDEOS_EN_CURSO.set(rel, prom);
+  return prom.then((r) => r.clone());
+}
+
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then(instalarContenido).catch(async (err) => {
     await caches.delete(CACHE_NAME);
@@ -595,7 +757,8 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k.startsWith("study-") && k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k.startsWith("study-") && k !== CACHE_NAME && k !== VIDEO_CACHE).map((k) => caches.delete(k))))
+      .then(limpiarVideosObsoletos)
       .then(() => self.clients.claim())
   );
 });
@@ -623,12 +786,25 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.endsWith(".mp4") && url.pathname.indexOf("/galeria/") !== -1) {
+    const rel = "." + url.pathname.slice(url.pathname.indexOf("/galeria/"));
+    e.respondWith((async () => {
+      const vcache = await caches.open(VIDEO_CACHE);
+      const hit = (await vcache.match(url.href, { ignoreSearch: true })) || (await caches.match(url.href, { cacheName: CACHE_NAME, ignoreSearch: true }));
+      if (hit) {
+        return e.request.headers.has("Range") ? videoParcial(hit, e.request.headers.get("Range")) : hit;
+      }
+      if (e.request.headers.has("Range")) {
+        e.waitUntil(cachearVideoVerificado(rel, url.href).catch(() => {}));
+        return fetch(e.request);
+      }
+      return cachearVideoVerificado(rel, url.href);
+    })());
+    return;
+  }
   e.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const hit = await cache.match(e.request, { ignoreSearch: true });
-      if (hit && url.pathname.endsWith(".mp4") && e.request.headers.has("Range")) {
-        return videoParcial(hit, e.request.headers.get("Range"));
-      }
       if (hit) return hit;
       try {
         const res = await fetch(e.request);

@@ -135,7 +135,7 @@
     ]
   ];
   function miniatura(tema) {
-    if (tema.anio !== "R1" || tema.estado !== "educativo" || !Number.isInteger(tema.numero)) return "";
+    if (!/^R[1-4]$/.test(tema.anio || "") || tema.estado !== "educativo" || !Number.isInteger(tema.numero)) return "";
     const icono = trazos[tema.bloque - 1]?.[tema.numero - 1];
     if (!icono) return "";
     return '<svg aria-hidden="true" class="simbolo-tema color-' + tema.numero + '" viewBox="-9 -9 74 74" fill="none">' +

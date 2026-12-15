@@ -8,7 +8,7 @@ import textwrap
 GALERIA = pathlib.Path(__file__).resolve().parents[2] / "apps" / "study" / "galeria"
 
 
-def write_poster(slug: str, titulo: str, bloque: int, numero: int, subtitulo: str) -> pathlib.Path:
+def write_poster(slug: str, titulo: str, bloque: int, numero: int, subtitulo: str, anio: str = "R1") -> pathlib.Path:
     lines = textwrap.wrap(titulo, width=28)[:3]
     sub_lines = textwrap.wrap(subtitulo, width=50)[:2]
     y0 = 225 - (len(lines) - 1) * 26
@@ -32,7 +32,7 @@ def write_poster(slug: str, titulo: str, bloque: int, numero: int, subtitulo: st
   <rect width="840" height="540" fill="url(#bg)"/>
   <rect x="34" y="34" width="772" height="472" rx="22" fill="none" stroke="#2a5564" stroke-width="2"/>
   <rect x="64" y="80" width="236" height="36" rx="18" fill="#17444b" stroke="#6cd0b2" stroke-width="1.5"/>
-  <text x="182" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="1.6" fill="#82dac3">TYO · R1 · BLOQUE {bloque} · {numero}/5</text>
+  <text x="182" y="104" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="1.6" fill="#82dac3">TYO · {html.escape(anio)} · BLOQUE {bloque} · {numero}/5</text>
 {t_svg}
 {s_svg}
   <line x1="64" y1="448" x2="776" y2="448" stroke="#2c5360" stroke-width="2"/>

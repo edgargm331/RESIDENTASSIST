@@ -38,27 +38,34 @@ test('Compendio conserva 46 años, 322 bloques y 1610 temarios con sus enlaces l
   assert.equal(links, 108);
 });
 
-test('Lecciones educativas de TyO R1, separadas del banco clínico y disponibles offline', () => {
+test('Lecciones educativas de TyO R1–R4, separadas del banco clínico y disponibles offline', () => {
   const blocks = json('galeria/tyo.json');
-  const publishedBlocks = [1, 2, 3, 4, 5, 6, 7].filter(n => fs.existsSync(path.join(root, 'galeria', 'tyo-r1-b' + n + '.json')));
-  const lessons = publishedBlocks.flatMap(n => json('galeria/tyo-r1-b' + n + '.json'));
+  const published = [];
+  for (let yr = 1; yr <= 4; yr++) {
+    for (let b = 1; b <= 7; b++) {
+      const f = 'galeria/tyo-r' + yr + '-b' + b + '.json';
+      if (fs.existsSync(path.join(root, f))) published.push({ yr, b, f });
+    }
+  }
+  const lessons = published.flatMap(({ f }) => json(f));
   const approved = json('contenido/tyo/temario.json').unidades.flatMap(u => u.temas);
   const sw = read('sw.js');
   for (const file of fs.readdirSync(path.join(root, 'galeria'))) {
     assert(sw.includes('"./galeria/' + file + '"'), file);
   }
-  assert.equal(lessons.length, publishedBlocks.length * 5);
+  assert.equal(lessons.length, published.length * 5);
   assert.equal(new Set(lessons.map(t => t.slug)).size, lessons.length);
   assert.equal(new Set(lessons.flatMap(t => t.tarjetas.map(c => c.f))).size, lessons.length * 12);
   lessons.forEach((t, i) => {
-    assert.equal(t.bloque, Math.floor(i / 5) + 1);
-    assert.equal(t.anio, 'R1');
+    const meta = published[Math.floor(i / 5)];
+    assert.equal(t.bloque, meta.b);
+    assert.equal(t.anio, 'R' + meta.yr);
     assert(t.guias.length >= 2 && t.guias.every(g => new URL(g.url).protocol === 'https:'));
     for (const node of Object.values(t.caso.nodos).filter(n => !n.fin)) {
       assert.equal(node.opciones.filter(o => o.ok).length, 1);
       assert(node.opciones.every(o => o.fb && t.caso.nodos[o.ir]));
     }
-    assert.equal(t.titulo, blocks[Math.floor(i / 5)].temas[i % 5].split(':')[0]);
+    assert.equal(t.titulo, blocks[(meta.yr - 1) * 7 + (meta.b - 1)].temas[i % 5].split(':')[0]);
     assert.equal(t.numero, i % 5 + 1);
     assert.equal(t.estado, 'educativo');
     assert.equal(t.aprobado, null);

@@ -396,7 +396,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.21</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.22</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -562,13 +562,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.21</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.22</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.21 · Offline · 120 temas aprobados · 35 videoclases TyO R1</div>
+    <div class="app-foot">Resident Study v1.22 · Offline · 120 temas aprobados · 70 videoclases TyO R1–R2</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -702,7 +702,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.21", cacheName: "study-v1.21", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 66, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.22", cacheName: "study-v1.22", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 66, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -1138,9 +1138,13 @@
       $("filtros-toggle").setAttribute("aria-expanded", String(si));
     }
     function bloqueCorto(b) {
-      const nombres = ["Anatomía y biomecánica", "Exploración e imagen", "Principios AO e inmovilización",
-        "Urgencias y politrauma", "Miembro superior", "Miembro inferior", "Infecciones y procedimientos"];
-      return S.mod.id === "tyo" && b.anio === "R1" ? nombres[b.bloque - 1] || b.titulo : b.titulo;
+      const porAnio = {
+        R1: ["Anatomía y biomecánica", "Exploración e imagen", "Principios AO e inmovilización",
+          "Urgencias y politrauma", "Miembro superior", "Miembro inferior", "Infecciones y procedimientos"],
+        R2: ["M. superior complejo", "M. inferior complejo", "Pediatría I · Trauma y cadera",
+          "Pediatría II · Deformidades", "Infecciones y complicaciones", "Deportiva y artroscopía", "Columna, metabolismo y tesis"]
+      };
+      return S.mod.id === "tyo" && porAnio[b.anio] ? porAnio[b.anio][b.bloque - 1] || b.titulo : b.titulo;
     }
     function chipsRapidos(compendio, q) {
       const bar = $("chips-rapidos");
@@ -1148,11 +1152,19 @@
       bar.hidden = !!q || !atlas.bloques.length;
       if (bar.hidden) { bar.replaceChildren(); return; }
       const chip = (attrs, texto, activo) => '<button type="button" class="chip-rapida' + (activo ? ' on' : '') + '" ' + attrs + ' aria-pressed="' + (!!activo) + '">' + esc(texto) + '</button>';
+      const aniosConClases = [...new Set(atlas.lecciones.map((t) => t.anio))];
+      const multiAnio = aniosConClases.length > 1;
       const grupos = atlas.bloques.filter((b) => (S.anioFiltro === "todos" || S.anioFiltro === b.anio) &&
         atlas.lecciones.some((t) => t.anio === b.anio && t.bloque === b.bloque));
-      const corto = (b) => ({ 1: "1 · Bases", 2: "2 · Evaluación", 3: "3 · AO", 4: "4 · Urgencias", 5: "5 · M. Sup.", 6: "6 · M. Inf.", 7: "7 · Infecc." }[b.bloque] || (b.bloque + " · " + bloqueCorto(b)));
+      const cortoR1 = { 1: "1 · Bases", 2: "2 · Evaluación", 3: "3 · AO", 4: "4 · Urgencias", 5: "5 · M. Sup.", 6: "6 · M. Inf.", 7: "7 · Infecc." };
+      const cortoR2 = { 1: "1 · Sup. Comp.", 2: "2 · Inf. Comp.", 3: "3 · Ped. I", 4: "4 · Ped. II", 5: "5 · Compl.", 6: "6 · Artrosc.", 7: "7 · Columna" };
+      const corto = (b) => {
+        const base = (b.anio === "R1" ? cortoR1[b.bloque] : b.anio === "R2" ? cortoR2[b.bloque] : null) || (b.bloque + " · " + bloqueCorto(b));
+        return multiAnio && S.anioFiltro === "todos" ? b.anio + " · " + base : base;
+      };
       bar.innerHTML = [
-        chip('data-chip-filtro=""', "Todo", !compendio && !filtroGaleria),
+        chip('data-chip-filtro=""', "Todo", !compendio && !filtroGaleria && S.anioFiltro === "todos"),
+        ...(multiAnio ? aniosConClases.map((a) => chip('data-chip-anio="' + esc(a) + '"', a, !compendio && S.anioFiltro === a && !filtroGaleria)) : []),
         atlas.lecciones.length ? chip('data-chip-filtro="clases"', "Videoclases", !compendio && filtroGaleria === "clases") : "",
         ...grupos.map((b) => chip('data-chip-filtro="' + esc(b.anio + "-" + b.bloque) + '"', corto(b), !compendio && filtroGaleria === b.anio + "-" + b.bloque)),
         chip('data-chip-filtro="banco"', "Banco aprobado", !compendio && filtroGaleria === "banco"),
@@ -1165,10 +1177,11 @@
       if (nav.hidden) { nav.replaceChildren(); return; }
       const btn = (clave, nombre) => '<button type="button" data-indice-bloque="' + esc(clave) + '" aria-pressed="' +
         (clave === filtroGaleria) + '">' + esc(nombre) + '</button>';
+      const multiAnio = new Set(atlas.lecciones.map((t) => t.anio)).size > 1 && S.anioFiltro === "todos";
       const grupos = atlas.bloques.filter(b => (S.anioFiltro === "todos" || S.anioFiltro === b.anio) &&
         atlas.lecciones.some(t => t.anio === b.anio && t.bloque === b.bloque));
       nav.innerHTML = '<h3>Explorar</h3>' + btn("", "Todos los temas") + grupos.map(b =>
-        btn(b.anio + "-" + b.bloque, b.bloque + ". " + bloqueCorto(b))).join("") + btn("banco", "Banco aprobado") +
+        btn(b.anio + "-" + b.bloque, (multiAnio ? b.anio + " · " : "") + b.bloque + ". " + bloqueCorto(b))).join("") + btn("banco", "Banco aprobado") +
         '<button type="button" data-abrir-temario>Temario completo</button>';
     }
     function renderTemario() {
@@ -2237,9 +2250,18 @@
         if (primero) { e.preventDefault(); buscar.blur(); primero.click(); }
       });
       $("chips-rapidos").addEventListener("click", (e) => {
+        const ca = e.target.closest("[data-chip-anio]");
+        if (ca) {
+          atlas.vista = "resumenes";
+          S.anioFiltro = ca.dataset.chipAnio;
+          filtroGaleria = "";
+          renderTemario();
+          return;
+        }
         const cf = e.target.closest("[data-chip-filtro]");
         if (cf) {
           atlas.vista = "resumenes";
+          if (cf.dataset.chipFiltro === "") S.anioFiltro = "todos";
           filtroGaleria = cf.dataset.chipFiltro;
           renderTemario();
           return;

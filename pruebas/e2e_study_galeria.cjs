@@ -14,19 +14,23 @@ const base = process.env.BASE || 'http://localhost:8111';
     page.setDefaultTimeout(12000);
     await page.goto(base + '/apps/study/');
     await page.waitForSelector('#tab-temario.active #temario-list .topic');
-    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 60000 });
     const tests = await page.evaluate(() => window.STUDY_SELF_TEST_RUN());
     assert.deepEqual(tests.filter(x => !x.pass), []);
     console.log('Autodiagnóstico e integridad', tests.length);
+    const offlineSamples = ['bases-consolidacion', 'trauma-politrauma', 'r2-sup-humero-escapula', 'r2-col-metodologia-tesis'];
+    for (const sl of offlineSamples) {
+      await page.evaluate(s => fetch('./galeria/' + s + '.mp4').then(r => r.arrayBuffer()), sl);
+    }
     await ctx.setOffline(true);
     await page.reload();
     await page.click('.nav-btn[data-tab="temario"]');
     await page.waitForSelector('#temario-list .topic');
-    assert.equal(await page.locator('#temario-list .topic').count(), 55);
+    assert.equal(await page.locator('#temario-list .topic').count(), 90);
     const batch = page.waitForEvent('download');
     await page.click('#anki-lote');
     const batchPath = await (await batch).path();
-    assert.equal(fs.readFileSync(batchPath, 'utf8').trim().split('\n').length, 423);
+    assert.equal(fs.readFileSync(batchPath, 'utf8').trim().split('\n').length, 843);
     const groupDownload = page.waitForEvent('download');
     await page.click('details.acciones-bloque:has([data-anki-bloque="R1-4"]) summary');
     await page.click('[data-anki-bloque="R1-4"]');
@@ -62,10 +66,16 @@ const base = process.env.BASE || 'http://localhost:8111';
     assert.equal(rows.length, 15);
     assert(rows.slice(3).every(row => row.split('\t').length === 3 && row.endsWith('::educativo')));
     console.log('Filtros y descarga Anki correctos');
-    for (const [idx, lesson] of [1, 2, 3, 4, 5, 6, 7].flatMap(n => require('../apps/study/galeria/tyo-r1-b' + n + '.json')).entries()) {
-      if (idx) {
+    const allLessons = [
+      ...[1, 2, 3, 4, 5, 6, 7].flatMap(n => require('../apps/study/galeria/tyo-r1-b' + n + '.json')),
+      ...[1, 2, 3, 4, 5, 6, 7].flatMap(n => require('../apps/study/galeria/tyo-r2-b' + n + '.json')),
+    ];
+    const checkLessonVideo = async (lesson, firstOpen) => {
+      if (!firstOpen) {
         await page.click('#tema-back');
         await page.fill('#temario-q', '');
+        const qf = page.locator('#quitar-filtro');
+        if (await qf.isVisible()) await qf.click();
         await page.click('#temario-list [data-slug="' + lesson.slug + '"]');
       }
       assert((await page.locator('#tema-body .guides a').count()) === lesson.guias.length);
@@ -84,8 +94,24 @@ const base = process.env.BASE || 'http://localhost:8111';
       await page.waitForFunction(() => document.querySelector('video').currentTime > 60.1);
       await page.click('.atlas-lesson summary');
       await page.waitForFunction(() => document.querySelector('video').paused);
-      console.log('Video sin conexión', lesson.slug, info[0]);
+      return info[0];
+    };
+    const bySlug = Object.fromEntries(allLessons.map(l => [l.slug, l]));
+    for (const [i, sl] of offlineSamples.entries()) {
+      const dur = await checkLessonVideo(bySlug[sl], i === 0);
+      console.log('Video sin conexión verificado', sl, dur);
     }
+    await ctx.setOffline(false);
+    let checked = offlineSamples.length;
+    for (const lesson of allLessons) {
+      if (offlineSamples.includes(lesson.slug)) continue;
+      if (checked % 5 === 0) await page.evaluate(() => caches.delete('study-videos-v1'));
+      await page.evaluate(s => fetch('./galeria/' + s + '.mp4').then(r => r.arrayBuffer()), lesson.slug);
+      const dur = await checkLessonVideo(lesson, false);
+      checked++;
+      console.log('Video HD verificado (' + checked + '/' + allLessons.length + ')', lesson.slug, dur);
+    }
+    await ctx.setOffline(true);
     await page.click('[data-modo="preguntas"]');
     await page.locator('#tema-body [data-op]').first().click();
     assert.equal(await page.locator('#tema-body .opt-e').count(), 4);
