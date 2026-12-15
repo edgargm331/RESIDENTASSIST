@@ -89,7 +89,14 @@ const base = process.env.BASE || 'http://localhost:8111';
     await page.locator('#tema-body [data-op]').first().click();
     assert.equal(await page.locator('#tema-body .opt-e').count(), 4);
     await page.click('#tema-body [data-salir]');
+    for (const slug of ['trauma-expuestas', 'fracturas-expuestas']) {
+      await page.goto(base + '/apps/study/#mod=tyo&tema=' + slug);
+      await page.waitForSelector('.atlas-nota');
+      assert.match(await page.locator('.atlas-nota').innerText(), /cinco años o más/);
+      assert.equal(await page.locator('.atlas-nota a').getAttribute('href'), 'https://www.cdc.gov/tetanus/hcp/clinical-guidance/');
+    }
     await page.goto(base + '/apps/study/#mod=tyo&tema=bases-tejidos');
+    await page.waitForSelector('.atlas-nota', { state: 'detached' });
     await page.waitForSelector('#atlas-video', { state: 'attached' });
     await page.click('[data-modo="caso"]');
     for (const n of [0, 1]) {
