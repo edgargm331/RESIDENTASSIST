@@ -1,7 +1,7 @@
 /* Resident Study · Service Worker
    Precaché atómico del motor y de todo el contenido publicado (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.14";
+const CACHE_NAME = "study-v1.15";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -17,15 +17,43 @@ const CORE_ASSETS = [
   "../../fonts/commissioner.woff2",
   "../../herramientas/rag/corpus-study-approved-v1.json",
   "./galeria/anest.json",
+  "./galeria/ao-externa-armado.svg",
+  "./galeria/ao-externa-control.svg",
+  "./galeria/ao-externa-distancia.svg",
+  "./galeria/ao-externa-mapa.svg",
+  "./galeria/ao-externa-material.svg",
+  "./galeria/ao-externa-plan.svg",
+  "./galeria/ao-externa-visitas.svg",
   "./galeria/ao-fijacion-externa.mp4",
   "./galeria/ao-fijacion-externa.svg",
   "./galeria/ao-fijacion-externa.vtt",
+  "./galeria/ao-implantes-barrera.svg",
+  "./galeria/ao-implantes-bloqueo.svg",
+  "./galeria/ao-implantes-clavo.svg",
+  "./galeria/ao-implantes-compresion.svg",
+  "./galeria/ao-implantes-funcion.svg",
+  "./galeria/ao-implantes-mesa.svg",
+  "./galeria/ao-implantes-ruta.svg",
   "./galeria/ao-implantes.mp4",
   "./galeria/ao-implantes.svg",
   "./galeria/ao-implantes.vtt",
+  "./galeria/ao-principios-deformacion.svg",
+  "./galeria/ao-principios-mapa.svg",
+  "./galeria/ao-principios-movimiento.svg",
+  "./galeria/ao-principios-planos.svg",
+  "./galeria/ao-principios-puente.svg",
+  "./galeria/ao-principios-reduccion.svg",
+  "./galeria/ao-principios-seguimiento.svg",
   "./galeria/ao-principios.mp4",
   "./galeria/ao-principios.svg",
   "./galeria/ao-principios.vtt",
+  "./galeria/ao-traccion-alerta.svg",
+  "./galeria/ao-traccion-cutanea.svg",
+  "./galeria/ao-traccion-equipo.svg",
+  "./galeria/ao-traccion-indica.svg",
+  "./galeria/ao-traccion-ronda.svg",
+  "./galeria/ao-traccion-sitios.svg",
+  "./galeria/ao-traccion-vector.svg",
   "./galeria/ao-traccion.mp4",
   "./galeria/ao-traccion.svg",
   "./galeria/ao-traccion.vtt",
@@ -243,8 +271,63 @@ const CORE_ASSETS = [
   "./contenido/pedi/neumonia-adquirida-comunidad-pediatrica.json"
 ];
 
+// Las clases largas se reutilizan al actualizar si coinciden byte a byte.
+const HUELLAS_MULTIMEDIA = {
+  "./galeria/ao-fijacion-externa.mp4": "fa78e1ba467830c578032f0e993aed704b20b5fbab1d8103da24bf951c4e5b14",
+  "./galeria/ao-implantes.mp4": "bf0dac72ee8cfdacdedb23a3b4528caf59b7b8b5f69ad18c417419b63d5a7f7f",
+  "./galeria/ao-principios.mp4": "16da8c3bce715d2c64bf513622a0571f1e901a465ac935ca7da6c70d8b49d552",
+  "./galeria/ao-traccion.mp4": "7291697b006959bb5160d15ecfb416484507b9fc2fe2298b26cc9a7a6baae692",
+  "./galeria/ao-yesos-ferulas.mp4": "909ca90d6186f953adca110775e34305cc309805c7ff722101d1e9f26059bc8d",
+  "./galeria/ao-yesos-material.png": "eee7ca3d662019b04b5527b393ad504afedc7fb0fe960eaf2b60714c98d40662",
+  "./galeria/bases-biomecanica.mp4": "1bbedfa7264ac5484ce32b4b9e6cda31fd37780a60060876d42f19a25d18b493",
+  "./galeria/bases-consolidacion.mp4": "3d55d24c7da525834f88701696e1c089c6e51d797924afc0aab149c89a8e95b7",
+  "./galeria/bases-miembro-inferior.mp4": "bcfc681d45f9e8b796893f5188370de1cda887dd174af2f8c00d72dadc17c10c",
+  "./galeria/bases-miembro-superior.mp4": "1e2bcc275ed197e486d31109abe46252ef76bc3cc5008d8adec10f0a104c017f",
+  "./galeria/bases-tejidos.mp4": "f231ca88761e6a7f90e1150ebbc55a91b39a3cdf1c25c82a7f0f9a44fc48a12b",
+  "./galeria/evaluacion-exploracion-regional.mp4": "bbba41bdf3627759aa63d971d0fb3621b6aa2e0beb42035b8d962cf0efbb69c1",
+  "./galeria/evaluacion-historia-ortopedica.mp4": "191a189ed7ce984bde374512af2dfe3ec570f1eab800f54661042adba1a9280a",
+  "./galeria/evaluacion-imagen-musculoesqueletica.mp4": "32e072cdc4ab06a974279f2f4f0ee075975bdc1c80b6d3dec4d04765ec9a5199",
+  "./galeria/evaluacion-radiologia-fracturas.mp4": "60b795614db7677fb7966508d7df6f3b98bca2fe3afebbf22977c5b4dac75003",
+  "./galeria/evaluacion-valoracion-preoperatoria.mp4": "507f8c5c68afac62d598f96abd9cfe9a68a02f92dd33528e9aec83506ff57b5a",
+  "./galeria/trauma-compartimental.mp4": "9b8f13361fbddc98d6ad4a791d04439ba86e8c8fcad4bd424b037ac4ab1e3e93",
+  "./galeria/trauma-embolia-vascular.mp4": "1820d0340e1953d80ad492ed454f624ff8a7ad0291923a974be0ee8d81ceabb1",
+  "./galeria/trauma-expuestas.mp4": "5065a399feef9f41c1ea04411df94b4a98a6de3cae146dfc438c52045e9c5247",
+  "./galeria/trauma-luxaciones.mp4": "514e1c4f10502c0e6cc7c8476f98fad3c1d98d6806d55f0d7845b710be771e6a",
+  "./galeria/trauma-politrauma.mp4": "5092362114d5e6124c31a6e9f6a6a23cbd7d7ea0c46f4f424fee3db40b9b4a2a"
+};
+async function coincideArchivo(res, esperado) {
+  if (!res || res.status !== 200 || res.redirected) return false;
+  const digest = await crypto.subtle.digest("SHA-256", await res.clone().arrayBuffer());
+  return Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("") === esperado;
+}
+
+async function instalarContenido(cache) {
+  const anteriores = (await caches.keys()).filter(k => k.startsWith("study-v") && k !== CACHE_NAME);
+  await cache.addAll(CORE_ASSETS.filter(ruta => !HUELLAS_MULTIMEDIA[ruta]));
+  const tareas = Object.entries(HUELLAS_MULTIMEDIA);
+  // Limitar las copias simultáneas reduce la memoria transitoria en teléfonos.
+  async function siguiente() {
+    while (tareas.length) {
+      const [ruta, huella] = tareas.shift();
+      let copia;
+      for (const id of anteriores) {
+        try {
+          const previa = await caches.match(ruta, { cacheName: id });
+          if (await coincideArchivo(previa, huella)) { copia = previa; break; }
+        } catch (_) { /* Una caché antigua ilegible se recupera desde el origen. */ }
+      }
+      if (!copia) {
+        copia = await fetch(ruta, { cache: "reload" });
+        if (!await coincideArchivo(copia, huella)) throw new Error("Multimedia incompleta " + ruta);
+      }
+      await cache.put(ruta, copia);
+    }
+  }
+  await Promise.all([siguiente(), siguiente(), siguiente()]);
+}
+
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS)).catch(async (err) => {
+  e.waitUntil(caches.open(CACHE_NAME).then(instalarContenido).catch(async (err) => {
     await caches.delete(CACHE_NAME);
     throw err;
   }));
