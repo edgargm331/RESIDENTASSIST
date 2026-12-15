@@ -488,6 +488,22 @@
     .exp-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .exp-actions .btn { flex: 1 1 auto; min-width: 96px; }
     .exp-tl { display: flex; flex-direction: column; gap: 9px; max-height: 46vh; overflow-y: auto; padding-right: 2px; }
+    /* v1.40 · Bloque 5: Expediente a pantalla completa (vista amplia para leer en consulta) */
+    #modal-expediente.modal-backdrop { padding: 0; align-items: stretch; }
+    #modal-expediente .modal {
+      max-width: none; width: 100%; height: 100dvh; max-height: none; border-radius: 0; border: 0;
+      padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    #modal-expediente .modal-head {
+      position: sticky; top: 0; z-index: 3; background: var(--modal-bg); margin: 0 -16px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--line);
+    }
+    #modal-expediente .exp-tl { max-height: none; overflow: visible; }
+    @media (min-width: 960px) {
+      #modal-expediente.modal-backdrop { padding: 24px; align-items: center; }
+      #modal-expediente .modal { max-width: 1040px; height: calc(100dvh - 48px); border-radius: 22px; border: 1px solid var(--line-2); padding: 0 26px 24px; }
+      #modal-expediente .modal-head { margin: 0 -26px; padding: 18px 26px 12px; }
+    }
     .exp-ev {
       background: var(--inset); border: 1px solid var(--line); border-left: 3px solid var(--gold);
       border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;
@@ -599,7 +615,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.39</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.40</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1103,7 +1119,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (146 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (147 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -1465,7 +1481,7 @@
       </div>
       <div id="exp-summary" class="exp-summary"></div>
       <div class="exp-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="btn-exp-nota"><svg class="ic"><use href="#i-plus"/></svg> Nota SOAP</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-exp-nota"><svg class="ic"><use href="#i-plus"/></svg> Nueva consulta</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-hc">Historia clínica</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-rx"><svg class="ic"><use href="#i-rx"/></svg> Receta</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-exp-est">Estudios</button>

@@ -1692,6 +1692,14 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           } finally { if (prev === null) localStorage.removeItem(k); else localStorage.setItem(k, prev); }
         });
 
+        t("147. v1.40 Expediente a pantalla completa: hoja de 100 % de alto, encabezado fijo y línea de tiempo sin tope; botón «Nueva consulta»", () => {
+          const reglas = [];
+          [...document.styleSheets].forEach((sh) => { try { [...sh.cssRules].forEach((r) => reglas.push(r.cssText)); } catch (_) {} });
+          const css = reglas.join("\n");
+          return /#modal-expediente \.modal \{[^}]*height: 100dvh/.test(css) && /#modal-expediente \.modal-head \{[^}]*position: sticky/.test(css) &&
+            /#modal-expediente \.exp-tl \{[^}]*max-height: none/.test(css) && /Nueva consulta/.test(($("btn-exp-nota") || {}).textContent || "");
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
