@@ -470,6 +470,8 @@
       padding: 12px; display: flex; flex-direction: column; gap: 7px;
     }
     .exp-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    /* v1.38 · la confirmación propia (#modal-confirm) siempre queda encima de la hoja que la abrió (p. ej. «Anular cobro») */
+    #modal-confirm.modal-backdrop { z-index: 95; }
     /* v1.37 · Plan Consultorio paso 3: ficha del paciente con alergias y medicamentos activos arriba */
     .exp-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .exp-top-card { background: var(--inset, var(--card)); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -597,7 +599,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.37</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.38</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -716,6 +718,18 @@
           <div class="btn-duo">
             <button type="button" class="btn btn-primary" id="btn-ag-new"><svg class="ic"><use href="#i-plus"/></svg> Nueva cita</button>
             <button type="button" class="btn btn-secondary" id="btn-ag-open"><svg class="ic"><use href="#i-cal"/></svg> Ver agenda</button>
+          </div>
+        </div>
+
+        <div class="card" id="caja-card">
+          <div class="sec-head">
+            <h3><svg class="ic gold"><use href="#i-hist"/></svg> Caja de hoy</h3>
+            <span class="badge gold tabular" id="caja-hoy-badge">$0.00</span>
+          </div>
+          <p class="muted" id="caja-hoy-sub">Sin cobros registrados hoy.</p>
+          <div class="btn-duo">
+            <button type="button" class="btn btn-primary" id="btn-caja-cobro"><svg class="ic"><use href="#i-plus"/></svg> Registrar cobro</button>
+            <button type="button" class="btn btn-secondary" id="btn-caja-open"><svg class="ic"><use href="#i-hist"/></svg> Ver caja</button>
           </div>
         </div>
 
@@ -1082,7 +1096,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (143 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (145 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -1483,6 +1497,50 @@
       </div>
       <div id="exp-timeline" class="exp-tl"></div>
       <button type="button" class="btn btn-secondary" id="btn-exp-cerrar">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- MODAL v1.38: CAJA DEL CONSULTORIO (Plan Consultorio paso 6, fase 1: cobros cifrados, sin facturación) -->
+  <div class="modal-backdrop" id="modal-caja">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="caja-title">
+      <div class="modal-head">
+        <h3 id="caja-title">Caja del consultorio</h3>
+        <button type="button" class="icon-round" id="btn-caja-close" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <p class="muted">Cobros cifrados con tu PIN, solo en este teléfono. No es una factura: la facturación CFDI 4.0 llegará cuando conectes tu proveedor (PAC) y lo revise el abogado.</p>
+      <div class="grid-2">
+        <div><label class="mini-label" for="caja-fecha">Día</label><input type="date" id="caja-fecha" /></div>
+        <div><label class="mini-label" for="btn-caja-hoy">&nbsp;</label><button type="button" class="btn btn-secondary" id="btn-caja-hoy" style="width:100%">Hoy</button></div>
+      </div>
+      <div class="kpi-row" id="caja-kpis"></div>
+      <details class="hc-acc" id="caja-form-acc">
+        <summary><span>Registrar cobro</span><span class="badge gold" id="caja-precio-badge"></span></summary>
+        <div class="hc-acc-body" style="display:flex;flex-direction:column;gap:10px">
+          <div class="grid-2">
+            <div><label class="mini-label" for="caja-concepto">Concepto</label><select id="caja-concepto"><option>Consulta</option><option>Consulta subsecuente</option><option>Procedimiento</option><option>Certificado médico</option><option>Otro</option></select></div>
+            <div><label class="mini-label" for="caja-monto">Monto (MXN)</label><input type="number" id="caja-monto" inputmode="decimal" min="0" step="0.01" placeholder="0.00" /></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="mini-label" for="caja-metodo">Forma de pago</label><select id="caja-metodo"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select></div>
+            <div><label class="mini-label" for="caja-px">Paciente (opcional)</label><select id="caja-px"></select></div>
+          </div>
+          <input type="text" id="caja-nota" maxlength="80" placeholder="Detalle (opcional, sin diagnósticos)" />
+          <button type="button" class="btn btn-primary" id="btn-caja-guardar">Guardar cobro</button>
+        </div>
+      </details>
+      <div class="sec-head"><span class="mini-label" style="margin:0">Movimientos del día</span><span class="badge" id="caja-count">0</span></div>
+      <div id="caja-list" style="display:flex;flex-direction:column;gap:8px"></div>
+      <details class="hc-acc" id="caja-ajustes-acc">
+        <summary><span>Precio de consulta y exportar</span></summary>
+        <div class="hc-acc-body" style="display:flex;flex-direction:column;gap:10px">
+          <div class="grid-2">
+            <div><label class="mini-label" for="caja-precio">Precio de consulta (MXN)</label><input type="number" id="caja-precio" inputmode="decimal" min="0" step="1" placeholder="Ej. 500" /></div>
+            <div><label class="mini-label" for="btn-caja-precio">&nbsp;</label><button type="button" class="btn btn-secondary" id="btn-caja-precio" style="width:100%">Guardar precio</button></div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-caja-csv">Exportar el mes (CSV, solo iniciales)</button>
+        </div>
+      </details>
+      <button type="button" class="btn btn-secondary" id="btn-caja-cerrar">Cerrar</button>
     </div>
   </div>
 
@@ -2066,6 +2124,7 @@
       let stateHc = { nextFolio: 1, items: {} }; // v1.25 · ra_v1_receta_hc (cifrada, NOM-004)
       let stateConsent = { nextFolio: 1, items: [] }; // v1.26 · ra_v1_receta_consent (cifrada)
       let stateResultados = { nextFolio: 1, items: [] }; // v1.27 · ra_v1_receta_resultados (cifrada)
+      let stateCaja = { ajustes: { precioConsulta: 0 }, items: [] }; // v1.38 · ra_v1_receta_caja (cifrada)
       let stateAgenda = { items: [] }; // v1.4 · ra_v1_receta_agenda (cifrada)
       let statePlantillas = { items: [] }; // v1.6 · ra_v1_receta_plantillas (cifrada): plantillas propias del médico
       let estDraft = [];
@@ -2092,7 +2151,7 @@
         receta: "Nueva receta", estudios: "Solicitud de estudios", cita: "Nueva cita", agenda: "Agenda",
         nota: "Nueva nota clínica", informe: "Informe médico (resumen clínico)", referencia: "Hoja de referencia",
         paciente: "Nuevo paciente", pacientes: "Pacientes", expediente: "Expediente clínico",
-        hc: "Historia clínica", consentimiento: "Consentimiento informado"
+        hc: "Historia clínica", consentimiento: "Consentimiento informado", caja: "Caja del consultorio"
       };
       let accionHashPending = "";
       function parseAccionHash(h) {
@@ -2122,7 +2181,7 @@
       }
 
       function vaultKeyList() {
-        return [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs"), RK("estudios"), RK("referencias"), RK("agenda"), RK("plantillas"), RK("notas"), RK("hc"), RK("consent"), RK("resultados")];
+        return [RK("boveda"), RK("pacientes"), RK("recetas"), RK("firma"), RK("imgs"), RK("estudios"), RK("referencias"), RK("agenda"), RK("plantillas"), RK("notas"), RK("hc"), RK("consent"), RK("resultados"), RK("caja")];
       }
 
       function aadFor(section, vId) {
@@ -2446,7 +2505,7 @@
         const vId = "v_" + randomId(12);
         const recRaw = randomId(24);
         const rawDek = crypto.getRandomValues(new Uint8Array(32));
-        let wrapPass, wrapRec, dek, encPx, encRx, encSig, encImgs, encEst, encRef, encAg, encTpl, encNotas, encHc, encConsent, pinTok = null;
+        let wrapPass, wrapRec, dek, encPx, encRx, encSig, encImgs, encEst, encRef, encAg, encTpl, encNotas, encHc, encConsent, encRes, encCaja, pinTok = null;
         try {
           wrapPass = hasPass ? await wrapDekWithSecret(rawDek, pass, vId, iter) : undefined;
           wrapRec = await wrapDekWithSecret(rawDek, recRaw, vId, iter);
@@ -2463,6 +2522,9 @@
           encNotas = await encryptSection("notas", { nextFolio: 1, items: [] }, dek, vId);
           encHc = await encryptSection("hc", { nextFolio: 1, items: {} }, dek, vId);
           encConsent = await encryptSection("consent", { nextFolio: 1, items: [] }, dek, vId);
+          /* v1.38 · cuenta nueva = secciones nuevas: resultados y caja también arrancan vacíos (una sección de una bóveda anterior no se descifra con la llave nueva) */
+          encRes = await encryptSection("resultados", { nextFolio: 1, items: [] }, dek, vId);
+          encCaja = await encryptSection("caja", { ajustes: { precioConsulta: 0 }, items: [] }, dek, vId);
         } finally {
           rawDek.fill(0);
         }
@@ -2481,6 +2543,8 @@
           safeSet(RK("notas"), encNotas);
           safeSet(RK("hc"), encHc);
           safeSet(RK("consent"), encConsent);
+          safeSet(RK("resultados"), encRes);
+          safeSet(RK("caja"), encCaja);
           if (pinTok) safeSet(RK(UNLOCK_PIN_KEY), JSON.stringify(pinTok));
         } catch (err) {
           snap.forEach(([k, v]) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (_) {} });
@@ -2536,6 +2600,7 @@
         const hcRaw = await decryptSection("hc", localStorage.getItem(RK("hc")), dek, meta.vaultId, { nextFolio: 1, items: {} });
         const consentRaw = await decryptSection("consent", localStorage.getItem(RK("consent")), dek, meta.vaultId, { nextFolio: 1, items: [] });
         const resRaw = await decryptSection("resultados", localStorage.getItem(RK("resultados")), dek, meta.vaultId, { nextFolio: 1, items: [] });
+        const cajaRaw = await decryptSection("caja", localStorage.getItem(RK("caja")), dek, meta.vaultId, { ajustes: { precioConsulta: 0 }, items: [] });
         vaultDek = dek;
         vaultId = meta.vaultId;
         statePacientes = Array.isArray(px) ? px : [];
@@ -2548,6 +2613,7 @@
         stateHc = normalizeHcState(hcRaw);
         stateConsent = normalizeDocState(consentRaw);
         stateResultados = normalizeDocState(resRaw);
+        stateCaja = normalizeCaja(cajaRaw);
         stateFirma = typeof sig === "string" ? sig : null;
         stateImgs = {
           logo: imgs && typeof imgs.logo === "string" ? imgs.logo : null,
@@ -2592,7 +2658,7 @@
         stateRefs = { nextFolio: 1, items: [] };
         stateAgenda = { items: [] };
         statePlantillas = { items: [] }; tplSel = null;
-        stateNotas = { nextFolio: 1, items: [] }; stateHc = { nextFolio: 1, items: {} }; stateConsent = { nextFolio: 1, items: [] }; stateResultados = { nextFolio: 1, items: [] }; expPxId = null; expFilter = "todo"; expChartMetric = "ta"; adendaFolio = null;
+        stateNotas = { nextFolio: 1, items: [] }; stateHc = { nextFolio: 1, items: {} }; stateConsent = { nextFolio: 1, items: [] }; stateResultados = { nextFolio: 1, items: [] }; stateCaja = { ajustes: { precioConsulta: 0 }, items: [] }; expPxId = null; expFilter = "todo"; expChartMetric = "ta"; adendaFolio = null;
         agSel = null; ctEditId = null;
         estDraft = [];
         ["modal-estudios", "modal-referencia", "modal-agenda", "modal-cita-acc", "modal-cita", "modal-expediente", "modal-nota", "modal-nota-adenda", "modal-hc", "modal-consent", "modal-resultado"].forEach((id) => { const m = $(id); if (m) m.classList.remove("open"); });
@@ -4369,6 +4435,7 @@
         renderHistorial();
         renderAgenda();
         if ($("modal-expediente") && $("modal-expediente").classList.contains("open")) renderExpediente();
+        if (vaultDek) renderCajaCard(); /* v1.38 · Caja de hoy */
         renderInboxUi();
       }
 
@@ -4506,6 +4573,7 @@
           $("rec-confirm-4").value = "";
         }
         $("modal-recovery").classList.remove("open");
+        if (accionHashPending) renderInboxUi(); /* v1.38 · la acción directa (#accion=) corre al terminar el alta */
       }
       $("btn-rec-close").addEventListener("click", recTryClose);
       $("btn-rec-ack").addEventListener("click", recTryClose);
@@ -5874,6 +5942,157 @@
       });
 
       /* v1.24 · UI Expediente por paciente, Nota SOAP y Adendas */
+      /* v1.38 · Plan Consultorio paso 6 (fase 1): Caja del consultorio cifrada en ra_v1_receta_caja.
+         No es facturación (CFDI 4.0 requiere proveedor PAC y revisión legal). Los cobros se anulan, nunca se borran. */
+      const CAJA_METODOS = { efectivo: "Efectivo", tarjeta: "Tarjeta", transferencia: "Transferencia" };
+      let cajaFecha = "";
+      function cajaHoy() {
+        const d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function cajaRed(n) { return Math.round(Number(n) * 100) / 100; }
+      function normalizeCaja(raw) {
+        const r = raw && typeof raw === "object" ? raw : {};
+        const aj = r.ajustes && typeof r.ajustes === "object" ? r.ajustes : {};
+        const items = (Array.isArray(r.items) ? r.items : [])
+          .filter((x) => x && typeof x === "object" && Number(x.monto) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(x.fecha || "")))
+          .slice(0, 5000)
+          .map((x) => ({
+            id: String(x.id || ""), fecha: String(x.fecha), hora: String(x.hora || "").slice(0, 5), monto: cajaRed(x.monto),
+            metodo: Object.prototype.hasOwnProperty.call(CAJA_METODOS, x.metodo) ? x.metodo : "efectivo",
+            concepto: String(x.concepto || "Consulta").slice(0, 60), nota: String(x.nota || "").slice(0, 80),
+            pacienteId: String(x.pacienteId || ""), pacienteIni: String(x.pacienteIni || "").slice(0, 12),
+            estado: x.estado === "anulado" ? "anulado" : "registrado", motivo: String(x.motivo || "").slice(0, 120)
+          }));
+        return { ajustes: { precioConsulta: Math.max(0, cajaRed(Number(aj.precioConsulta) || 0)) }, items };
+      }
+      function cajaResumen(items, fecha) {
+        const out = { total: 0, n: 0, anulados: 0, porMetodo: { efectivo: 0, tarjeta: 0, transferencia: 0 } };
+        (items || []).forEach((x) => {
+          if (!x || x.fecha !== fecha) return;
+          if (x.estado === "anulado") { out.anulados++; return; }
+          out.n++;
+          out.total = cajaRed(out.total + Number(x.monto));
+          if (Object.prototype.hasOwnProperty.call(out.porMetodo, x.metodo)) out.porMetodo[x.metodo] = cajaRed(out.porMetodo[x.metodo] + Number(x.monto));
+        });
+        return out;
+      }
+      function cajaCsv(items, mes) {
+        const q = (v) => '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"';
+        const rows = [["fecha", "hora", "concepto", "forma_de_pago", "monto_mxn", "paciente_iniciales", "estado"].join(",")];
+        (items || []).filter((x) => x && String(x.fecha).slice(0, 7) === mes)
+          .sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora))
+          .forEach((x) => rows.push([q(x.fecha), q(x.hora), q(x.concepto), q(CAJA_METODOS[x.metodo] || x.metodo), q(Number(x.monto).toFixed(2)), q(x.pacienteIni || ""), q(x.estado)].join(",")));
+        return rows.join("\n");
+      }
+      function fmtMxn(n) { return "$" + Number(n || 0).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      function pxIniciales(px) {
+        if (!px) return "";
+        const ini = px.identificacion && px.identificacion.iniciales;
+        if (ini) return String(ini).slice(0, 12);
+        return ((px.nombres || "") + " " + (px.apellidos || "")).trim().split(/\s+/).filter(Boolean).map((w) => w.charAt(0).toUpperCase() + ".").join("").slice(0, 12);
+      }
+      function renderCajaCard() {
+        if (!$("caja-card")) return;
+        const r = cajaResumen(stateCaja.items, cajaHoy());
+        $("caja-hoy-badge").textContent = fmtMxn(r.total);
+        $("caja-hoy-sub").textContent = r.n
+          ? r.n + (r.n === 1 ? " cobro" : " cobros") + " hoy · Efectivo " + fmtMxn(r.porMetodo.efectivo) + " · Tarjeta " + fmtMxn(r.porMetodo.tarjeta) + " · Transferencia " + fmtMxn(r.porMetodo.transferencia)
+          : "Sin cobros registrados hoy.";
+      }
+      function renderCaja() {
+        const f = /^\d{4}-\d{2}-\d{2}$/.test(cajaFecha) ? cajaFecha : cajaHoy();
+        $("caja-fecha").value = f;
+        const r = cajaResumen(stateCaja.items, f);
+        $("caja-kpis").innerHTML =
+          `<div class="kpi"><div class="v tabular">${esc(fmtMxn(r.total))}</div><div class="l">Total del día</div></div>` +
+          `<div class="kpi"><div class="v tabular">${r.n}</div><div class="l">Cobros${r.anulados ? " · " + r.anulados + " anulado(s)" : ""}</div></div>` +
+          `<div class="kpi"><div class="v tabular">${esc(fmtMxn(r.porMetodo.efectivo))}</div><div class="l">Efectivo · Tarjeta ${esc(fmtMxn(r.porMetodo.tarjeta))} · Transf. ${esc(fmtMxn(r.porMetodo.transferencia))}</div></div>`;
+        $("caja-precio-badge").textContent = stateCaja.ajustes.precioConsulta ? "Consulta " + fmtMxn(stateCaja.ajustes.precioConsulta) : "";
+        $("caja-precio").value = stateCaja.ajustes.precioConsulta ? String(stateCaja.ajustes.precioConsulta) : "";
+        const sel = $("caja-px"), prevPx = sel.value;
+        sel.innerHTML = "";
+        const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Sin paciente"; sel.appendChild(o0);
+        statePacientes.forEach((p) => { const o = document.createElement("option"); o.value = p.id; o.textContent = (p.nombres + " " + p.apellidos).trim(); sel.appendChild(o); });
+        sel.value = statePacientes.some((p) => p.id === prevPx) ? prevPx : "";
+        const delDia = stateCaja.items.filter((x) => x.fecha === f).sort((a, b) => b.hora.localeCompare(a.hora));
+        $("caja-count").textContent = String(delDia.length);
+        const host = $("caja-list");
+        host.innerHTML = "";
+        if (!delDia.length) { host.innerHTML = '<p class="muted">Sin movimientos este día.</p>'; return; }
+        delDia.forEach((x) => {
+          const el = document.createElement("div");
+          el.className = "list-item";
+          const anulado = x.estado === "anulado";
+          el.innerHTML =
+            `<div class="sec-head"><strong>${esc(x.hora || "--:--")} · ${esc(x.concepto)}</strong><span class="badge ${anulado ? "danger" : "ok"}">${anulado ? "Anulado" : esc(fmtMxn(x.monto))}</span></div>` +
+            `<div class="muted">${esc(CAJA_METODOS[x.metodo] || x.metodo)}${anulado ? " · " + esc(fmtMxn(x.monto)) : ""}${x.pacienteIni ? " · " + esc(x.pacienteIni) : ""}${x.nota ? " · " + esc(x.nota) : ""}${anulado && x.motivo ? " · " + esc(x.motivo) : ""}</div>` +
+            (anulado ? "" : `<div class="btn-row"><button type="button" class="btn btn-secondary btn-sm" data-caja-anular="${esc(x.id)}">Anular</button></div>`);
+          host.appendChild(el);
+        });
+      }
+      function openCaja() {
+        if (!vaultDek) { showToast("Inicia sesión primero."); setTab("inicio"); return; }
+        cajaFecha = cajaHoy();
+        renderCaja();
+        const c = $("caja-concepto").value;
+        if (stateCaja.ajustes.precioConsulta && !$("caja-monto").value && /^Consulta/.test(c)) $("caja-monto").value = String(stateCaja.ajustes.precioConsulta);
+        $("caja-form-acc").open = true;
+        $("modal-caja").classList.add("open");
+      }
+      async function guardarCobro() {
+        if (!vaultDek) { showToast("Inicia sesión primero."); return; }
+        const monto = cajaRed($("caja-monto").value);
+        if (!(monto > 0) || monto > 1000000) { showToast("Escribe un monto válido."); try { $("caja-monto").focus(); } catch (_) {} return; }
+        const px = statePacientes.find((p) => p.id === $("caja-px").value) || null;
+        const ahora = new Date();
+        const f = /^\d{4}-\d{2}-\d{2}$/.test($("caja-fecha").value) ? $("caja-fecha").value : cajaHoy();
+        const item = {
+          id: "cj_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), fecha: f,
+          hora: String(ahora.getHours()).padStart(2, "0") + ":" + String(ahora.getMinutes()).padStart(2, "0"),
+          monto, metodo: $("caja-metodo").value, concepto: $("caja-concepto").value, nota: $("caja-nota").value.trim().slice(0, 80),
+          pacienteId: px ? px.id : "", pacienteIni: px ? pxIniciales(px) : "", estado: "registrado", motivo: ""
+        };
+        const next = normalizeCaja({ ajustes: stateCaja.ajustes, items: [item].concat(stateCaja.items) });
+        try { await persistSection("caja", next); } catch (e) { showToast(e && e.message ? e.message : "No se pudo guardar el cobro."); return; }
+        stateCaja = next;
+        $("caja-monto").value = ""; $("caja-nota").value = "";
+        renderCaja(); renderCajaCard();
+        showToast("Cobro guardado: " + fmtMxn(monto) + ".");
+      }
+      async function anularCobro(id) {
+        const it = stateCaja.items.find((x) => x.id === id && x.estado !== "anulado");
+        if (!it) return;
+        const ok = await appConfirm("Anular cobro", "El cobro de " + fmtMxn(it.monto) + " queda en el registro como anulado (no se borra). ¿Continuar?");
+        if (!ok) return;
+        const next = normalizeCaja({ ajustes: stateCaja.ajustes, items: stateCaja.items.map((x) => (x.id === id ? Object.assign({}, x, { estado: "anulado", motivo: "Anulado " + cajaHoy() }) : x)) });
+        try { await persistSection("caja", next); } catch (e) { showToast(e && e.message ? e.message : "No se pudo anular."); return; }
+        stateCaja = next;
+        renderCaja(); renderCajaCard();
+        showToast("Cobro anulado.");
+      }
+      async function guardarPrecioConsulta() {
+        const v = cajaRed($("caja-precio").value || 0);
+        if (!(v >= 0) || v > 1000000) { showToast("Escribe un precio válido."); return; }
+        const next = normalizeCaja({ ajustes: { precioConsulta: v }, items: stateCaja.items });
+        try { await persistSection("caja", next); } catch (e) { showToast(e && e.message ? e.message : "No se pudo guardar el precio."); return; }
+        stateCaja = next;
+        renderCaja();
+        showToast(v ? "Precio de consulta: " + fmtMxn(v) + "." : "Precio de consulta borrado.");
+      }
+      function exportarCajaCsv() {
+        const f = /^\d{4}-\d{2}-\d{2}$/.test($("caja-fecha").value) ? $("caja-fecha").value : cajaHoy();
+        const mes = f.slice(0, 7);
+        const csv = cajaCsv(stateCaja.items, mes);
+        const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "caja-" + mes + ".csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Caja de " + mes + " exportada (solo iniciales).");
+      }
+
       /* v1.37 · Medicamentos activos = renglones de recetas emitidas (no anuladas) del paciente cuyo tratamiento sigue
          en curso: fecha de la receta + días de tratamiento ≥ hoy. La receta más reciente manda (sin duplicar el genérico). */
       function medsActivosPx(pxId, hoyIso) {
@@ -7277,6 +7496,23 @@
         $("modal-agenda").classList.add("open");
       }
       $("btn-ag-open").addEventListener("click", openAgenda);
+      /* v1.38 · Caja del consultorio */
+      $("btn-caja-cobro").addEventListener("click", openCaja);
+      $("btn-caja-open").addEventListener("click", () => { openCaja(); $("caja-form-acc").open = false; });
+      $("btn-caja-close").addEventListener("click", () => $("modal-caja").classList.remove("open"));
+      $("btn-caja-cerrar").addEventListener("click", () => $("modal-caja").classList.remove("open"));
+      $("btn-caja-guardar").addEventListener("click", guardarCobro);
+      $("btn-caja-precio").addEventListener("click", guardarPrecioConsulta);
+      $("btn-caja-csv").addEventListener("click", exportarCajaCsv);
+      $("btn-caja-hoy").addEventListener("click", () => { cajaFecha = cajaHoy(); renderCaja(); });
+      $("caja-fecha").addEventListener("change", () => { cajaFecha = $("caja-fecha").value; renderCaja(); });
+      $("caja-concepto").addEventListener("change", () => {
+        if (stateCaja.ajustes.precioConsulta && /^Consulta/.test($("caja-concepto").value) && !$("caja-monto").value) $("caja-monto").value = String(stateCaja.ajustes.precioConsulta);
+      });
+      $("caja-list").addEventListener("click", (e) => {
+        const b = e.target.closest && e.target.closest("[data-caja-anular]");
+        if (b) anularCobro(b.dataset.cajaAnular);
+      });
       $("btn-ag-close").addEventListener("click", () => $("modal-agenda").classList.remove("open"));
       $("btn-ag-cerrar").addEventListener("click", () => $("modal-agenda").classList.remove("open"));
       $("btn-ag-new").addEventListener("click", () => openCitaForm(null));
@@ -8240,7 +8476,11 @@
         if (notaHashPending && rdn.ok && unlocked) { notaHashPending = false; openNotaImportSheet(rdn.b); }
         if (importHashPending && rd.ok && unlocked) { importHashPending = false; openImportSheet(); }
         if (accionHashPending) { /* v1.36 · Plan Consultorio */
-          if (unlocked) { const a = accionHashPending; accionHashPending = ""; setTimeout(() => runAccionHash(a), 0); }
+          if (unlocked && !$("modal-recovery").classList.contains("open")) {
+            const a = accionHashPending; accionHashPending = "";
+            /* v1.38 · si al correr ya se abrió el código de recuperación (alta de cuenta), la acción espera a que se anote */
+            setTimeout(() => { if ($("modal-recovery").classList.contains("open")) { accionHashPending = a; return; } runAccionHash(a); }, 0);
+          }
           else if (!$("inbox-aviso-unlock").innerHTML) $("inbox-aviso-unlock").innerHTML = `<div class="alert warn"><strong>Inicia sesión para continuar:</strong> ${esc(RX_ACCIONES[accionHashPending])}.</div>`;
         }
       }
@@ -8267,6 +8507,7 @@
           case "expediente": openExpediente(null); break;
           case "hc": openHc(null); break;
           case "consentimiento": openConsent(null, null); break;
+          case "caja": openCaja(); break;
           default: return false;
         }
         return true;
@@ -8277,7 +8518,7 @@
       function memSnapshot() {
         return {
           dek: vaultDek, id: vaultId, px: statePacientes, rx: stateRecetas, est: stateEstudios, ref: stateRefs, ag: stateAgenda, tp: statePlantillas, tpSel: tplSel,
-          notas: stateNotas, hc: stateHc, consent: stateConsent, resultados: stateResultados, expPxId: expPxId, expFilter: expFilter, expChartMetric: expChartMetric, adendaFolio: adendaFolio, estDraft: estDraft, histKind: histKind, sig: stateFirma, imgs: stateImgs, act: activePxId,
+          notas: stateNotas, hc: stateHc, consent: stateConsent, resultados: stateResultados, caja: stateCaja, expPxId: expPxId, expFilter: expFilter, expChartMetric: expChartMetric, adendaFolio: adendaFolio, estDraft: estDraft, histKind: histKind, sig: stateFirma, imgs: stateImgs, act: activePxId,
           rxDraft: rxDraftItems, pendingEdit: pendingRxEdit, lastAct: lastActivityTs, bgTs: bgHiddenTs,
           inbox: (() => { try { return sessionStorage.getItem(INBOX_KEY); } catch (_) { return null; } })(),
           notaInbox: (() => { try { return sessionStorage.getItem(NOTA_INBOX_KEY); } catch (_) { return null; } })(),
@@ -8287,7 +8528,7 @@
       }
       function memRestore(s) {
         vaultDek = s.dek; vaultId = s.id; statePacientes = s.px; stateRecetas = s.rx; stateEstudios = s.est; stateRefs = s.ref; stateAgenda = s.ag; statePlantillas = s.tp; tplSel = s.tpSel;
-        stateNotas = s.notas || { nextFolio: 1, items: [] }; stateHc = normalizeHcState(s.hc); stateConsent = normalizeDocState(s.consent); stateResultados = normalizeDocState(s.resultados); expPxId = s.expPxId; expFilter = s.expFilter; expChartMetric = s.expChartMetric || "ta"; adendaFolio = s.adendaFolio; estDraft = s.estDraft; histKind = s.histKind; stateFirma = s.sig; stateImgs = s.imgs; activePxId = s.act;
+        stateNotas = s.notas || { nextFolio: 1, items: [] }; stateHc = normalizeHcState(s.hc); stateConsent = normalizeDocState(s.consent); stateResultados = normalizeDocState(s.resultados); stateCaja = normalizeCaja(s.caja); expPxId = s.expPxId; expFilter = s.expFilter; expChartMetric = s.expChartMetric || "ta"; adendaFolio = s.adendaFolio; estDraft = s.estDraft; histKind = s.histKind; stateFirma = s.sig; stateImgs = s.imgs; activePxId = s.act;
         rxDraftItems = s.rxDraft; pendingRxEdit = s.pendingEdit; lastActivityTs = s.lastAct; bgHiddenTs = s.bgTs;
         try { if (s.inbox === null || s.inbox === undefined) sessionStorage.removeItem(INBOX_KEY); else sessionStorage.setItem(INBOX_KEY, s.inbox); } catch (_) {}
         try { if (s.notaInbox === null || s.notaInbox === undefined) sessionStorage.removeItem(NOTA_INBOX_KEY); else sessionStorage.setItem(NOTA_INBOX_KEY, s.notaInbox); } catch (_) {}
@@ -8353,6 +8594,11 @@
           get "addNotaAdenda"() { return addNotaAdenda; },
           get "allergyDisplay"() { return allergyDisplay; },
           get "medsActivosPx"() { return medsActivosPx; },
+          get "stateCaja"() { return stateCaja; }, set "stateCaja"(v) { stateCaja = v; },
+          get "normalizeCaja"() { return normalizeCaja; },
+          get "cajaResumen"() { return cajaResumen; },
+          get "cajaCsv"() { return cajaCsv; },
+          get "openCaja"() { return openCaja; },
           get "anularNotaState"() { return anularNotaState; },
           get "anularReceta"() { return anularReceta; },
           get "applyNotaBorrador"() { return applyNotaBorrador; },

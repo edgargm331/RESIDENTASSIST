@@ -1625,11 +1625,11 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           return regla && !!document.getElementById("kpi-docs-row") && !!document.getElementById("btn-go-receta") && !!document.getElementById("agenda-card");
         });
 
-        t("142. v1.36 Plan Consultorio: #accion=<id> abre la función existente tras el PIN (lista cerrada de 12, sin datos en la URL)", () => {
+        t("142. v1.36 Plan Consultorio: #accion=<id> abre la función existente tras el PIN (lista cerrada de 13, sin datos en la URL)", () => {
           const parse = parseAccionHash("#accion=receta") === "receta" && parseAccionHash("#accion=cita") === "cita" &&
             parseAccionHash("#accion=borrar") === "" && parseAccionHash("#accion=receta&px=Juan") === "" && parseAccionHash("") === "" && parseAccionHash("#importar") === "";
           const ids = Object.keys(RX_ACCIONES);
-          const lista = ids.length === 12 && ["receta", "estudios", "cita", "agenda", "nota", "informe", "referencia", "paciente", "pacientes", "expediente", "hc", "consentimiento"].every((k) => ids.includes(k));
+          const lista = ids.length === 13 && ["receta", "estudios", "cita", "agenda", "nota", "informe", "referencia", "paciente", "pacientes", "expediente", "hc", "consentimiento", "caja"].every((k) => ids.includes(k));
           const act = document.querySelector(".nav-btn.active");
           const prevTab = act ? act.dataset.tab : "inicio";
           const corre = runAccionHash("pacientes") === true && document.getElementById("tab-pacientes").classList.contains("active") && runAccionHash("nada") === false;
@@ -1653,6 +1653,25 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
               JSON.stringify(enCurso) === JSON.stringify(["Losartán", "Paracetamol"]) && !!document.getElementById("exp-summary");
           } finally { stateRecetas = sR; }
         });
+
+        t("144. v1.38 Caja: total del día por forma de pago sin contar anulados; CSV del mes solo con iniciales; datos inválidos fuera", () => {
+          const items = [
+            { id: "a", fecha: "2026-12-14", hora: "10:00", monto: 500, metodo: "efectivo", concepto: "Consulta", pacienteIni: "J.P.", estado: "registrado" },
+            { id: "b", fecha: "2026-12-14", hora: "11:00", monto: 800.5, metodo: "tarjeta", concepto: "Procedimiento", pacienteIni: "", estado: "registrado" },
+            { id: "c", fecha: "2026-12-14", hora: "12:00", monto: 300, metodo: "transferencia", concepto: "Consulta", estado: "anulado" },
+            { id: "d", fecha: "2026-12-13", hora: "09:00", monto: 999, metodo: "efectivo", concepto: "Consulta", estado: "registrado" }
+          ];
+          const r = cajaResumen(items, "2026-12-14");
+          const csv = cajaCsv(items, "2026-12");
+          const norm = normalizeCaja({ ajustes: { precioConsulta: "650" }, items: items.concat([{ fecha: "mal", monto: 5 }, { fecha: "2026-12-14", monto: -3 }]) });
+          return r.total === 1300.5 && r.n === 2 && r.porMetodo.efectivo === 500 && r.porMetodo.tarjeta === 800.5 && r.porMetodo.transferencia === 0 && r.anulados === 1 &&
+            csv.split("\n").length === 5 && /J\.P\./.test(csv) && /anulado/.test(csv) && /"800\.50"/.test(csv) &&
+            norm.ajustes.precioConsulta === 650 && norm.items.length === 4;
+        });
+
+        t("145. v1.38 Caja cifrada en la bóveda: ra_v1_receta_caja en la lista de claves, acción #accion=caja y hoja #modal-caja", () =>
+          vaultKeyList().includes(RK("caja")) && parseAccionHash("#accion=caja") === "caja" && RX_ACCIONES.caja === "Caja del consultorio" &&
+          !!document.getElementById("modal-caja") && !!document.getElementById("caja-card") && typeof openCaja === "function");
 
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
