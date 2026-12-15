@@ -599,7 +599,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.38</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.39</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1039,6 +1039,13 @@
             <option value="carbon">Carbón neutro (#1f242b)</option>
           </select>
         </div>
+        <div>
+          <label class="mini-label" for="p-pdf-entrega">Al generar un PDF en el teléfono</label>
+          <select id="p-pdf-entrega">
+            <option value="compartir">Abrir «Compartir» (WhatsApp, AirPrint, Archivos)</option>
+            <option value="descargar">Descargar siempre</option>
+          </select>
+        </div>
         <button type="button" class="btn btn-primary" id="btn-med-save">Guardar perfil médico</button>
       </div>
       </div>
@@ -1096,7 +1103,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (145 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (146 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -2775,6 +2782,49 @@
         safeSet(RK("pref"), JSON.stringify(cur));
         return cur;
       }
+      /* v1.39 · Bloque 5: en teléfono o tableta, los PDF abren la hoja «Compartir» del sistema (WhatsApp, AirPrint, Archivos)
+         salvo que el médico elija «Descargar siempre». Sin hoja de compartir, en computadora o si falla, se descarga como siempre.
+         Un solo punto para los 20 documentos: jsPDF 4.2.1 define save en cada documento, así que se envuelve su constructor. */
+      function pdfEntrega() {
+        try { return localStorage.getItem(RK("pdf_entrega")) === "descargar" ? "descargar" : "compartir"; } catch (_) { return "compartir"; }
+      }
+      function puedeCompartirPdf(file) {
+        try {
+          const tactil = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+          return tactil && typeof navigator.share === "function" && typeof navigator.canShare === "function" && navigator.canShare({ files: [file] });
+        } catch (_) { return false; }
+      }
+      (function envolverEntregaPdf() {
+        const ns = window.jspdf;
+        if (!ns || typeof ns.jsPDF !== "function" || ns.jsPDF.__raCompartir) return;
+        const Orig = ns.jsPDF;
+        class JsPdfCompartir extends Orig {
+          constructor(...args) {
+            super(...args);
+            const guardar = this.save;
+            if (typeof guardar !== "function") return;
+            this.save = function (nombre, opciones) {
+              const name = String(nombre || "documento.pdf");
+              if (pdfEntrega() === "compartir" && typeof File === "function") {
+                try {
+                  const file = new File([this.output("blob")], name, { type: "application/pdf" });
+                  if (puedeCompartirPdf(file)) {
+                    const yo = this;
+                    navigator.share({ files: [file], title: name.replace(/\.pdf$/i, "") }).catch((e) => {
+                      if (!e || e.name !== "AbortError") guardar.call(yo, name, opciones); /* si el teléfono no deja compartir, se descarga */
+                    });
+                    return this;
+                  }
+                } catch (_) {}
+              }
+              return guardar.call(this, name, opciones);
+            };
+          }
+        }
+        JsPdfCompartir.__raCompartir = true;
+        ns.jsPDF = JsPdfCompartir;
+      })();
+
       function readMembrete() {
         const m = localStorage.getItem(RK("membrete"));
         return MEMBRETES[m] ? m : "marino";
@@ -7015,6 +7065,7 @@
         $("m-esp").value = m.especialidad; $("m-ced-esp").value = m.cedulaEsp;
         $("m-unidad").value = m.unidad; $("m-tel").value = m.tel; $("m-domicilio").value = m.domicilio;
         $("p-membrete").value = readMembrete();
+        $("p-pdf-entrega").value = pdfEntrega(); /* v1.39 */
         $("sep-rev-label").textContent = m.sepRevisadaEl ? "Revisé mi cédula el " + m.sepRevisadaEl : "Sin revisión registrada.";
       }
       loadMedicoUi();
@@ -7031,6 +7082,7 @@
           safeSet(MK("med_tel"), $("m-tel").value.trim());
           safeSet(MK("med_domicilio"), $("m-domicilio").value.trim());
           safeSet(RK("membrete"), $("p-membrete").value);
+          safeSet(RK("pdf_entrega"), $("p-pdf-entrega").value === "descargar" ? "descargar" : "compartir"); /* v1.39 */
           renderAll();
           showToast("Perfil médico guardado.");
         } catch (e) { showToast(e.message); }
@@ -8594,6 +8646,8 @@
           get "addNotaAdenda"() { return addNotaAdenda; },
           get "allergyDisplay"() { return allergyDisplay; },
           get "medsActivosPx"() { return medsActivosPx; },
+          get "pdfEntrega"() { return pdfEntrega; },
+          get "puedeCompartirPdf"() { return puedeCompartirPdf; },
           get "stateCaja"() { return stateCaja; }, set "stateCaja"(v) { stateCaja = v; },
           get "normalizeCaja"() { return normalizeCaja; },
           get "cajaResumen"() { return cajaResumen; },

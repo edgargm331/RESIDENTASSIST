@@ -1673,6 +1673,25 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           vaultKeyList().includes(RK("caja")) && parseAccionHash("#accion=caja") === "caja" && RX_ACCIONES.caja === "Caja del consultorio" &&
           !!document.getElementById("modal-caja") && !!document.getElementById("caja-card") && typeof openCaja === "function");
 
+        t("146. v1.39 Compartir PDF: jsPDF envuelto una sola vez, el documento sigue sirviendo, preferencia «Descargar siempre» y en computadora no se usa la hoja", () => {
+          const J = window.jspdf && window.jspdf.jsPDF;
+          if (!J || J.__raCompartir !== true) return false;
+          const doc = new J({ unit: "pt", format: "letter", orientation: "portrait" });
+          doc.text("Prueba", 40, 40);
+          const blob = doc.output("blob");
+          const k = RK("pdf_entrega"), prev = localStorage.getItem(k);
+          try {
+            localStorage.removeItem(k);
+            const porDefecto = pdfEntrega() === "compartir";
+            localStorage.setItem(k, "descargar");
+            const descargar = pdfEntrega() === "descargar";
+            localStorage.setItem(k, "otra cosa");
+            const raro = pdfEntrega() === "compartir";
+            const enEscritorio = window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? true : puedeCompartirPdf(new File([blob], "x.pdf", { type: "application/pdf" })) === false;
+            return typeof doc.save === "function" && blob && blob.size > 200 && porDefecto && descargar && raro && enEscritorio && !!document.getElementById("p-pdf-entrega");
+          } finally { if (prev === null) localStorage.removeItem(k); else localStorage.setItem(k, prev); }
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
