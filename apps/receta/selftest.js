@@ -1764,6 +1764,21 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             fechaLocalStr(noche) === "2026-12-14" && !src.includes("nowIso.slice(0, 10)");
         });
 
+        t("152. v1.44 Citas en línea: días, horario y pausa del enlace; valida antes de publicar y resume lo que verán los pacientes", () => {
+          const base = { slug: "dr-prueba", nombre: "Dr. Prueba", ubicacion: "Centro", duracion: 30, dias: [6, 1, 3, 3], inicio: "16:00", fin: "20:00", activo: true, especialidad: "" };
+          const bien = clPerfilCitas(base);
+          const sinDias = clPerfilCitas(Object.assign({}, base, { dias: [] }));
+          const alReves = clPerfilCitas(Object.assign({}, base, { inicio: "20:00", fin: "16:00" }));
+          const corto = clPerfilCitas(Object.assign({}, base, { inicio: "16:00", fin: "16:20" }));
+          const mala = clPerfilCitas(Object.assign({}, base, { slug: "Dr García" }));
+          const pausa = clPerfilCitas(Object.assign({}, base, { activo: false }));
+          const esp = clPerfilCitas(Object.assign({}, base, { especialidad: "Pediatría" }));
+          return bien.ok && bien.perfil.workDays.join(",") === "1,3,6" && bien.perfil.startHour === "16:00" && bien.perfil.endHour === "20:00" && bien.perfil.slotMinutes === 30 &&
+            bien.perfil.specialty === "Medicina General" && esp.perfil.specialty === "Pediatría" && bien.perfil.active === true && bien.espacios === 8 && /Lun, Mié, Sáb/.test(bien.resumen) &&
+            !sinDias.ok && !alReves.ok && !corto.ok && !mala.ok && pausa.ok && pausa.perfil.active === false && /pausa/i.test(pausa.resumen) &&
+            document.querySelectorAll("#cl-rec-dias input[data-dia]").length === 7 && !!document.getElementById("cl-rec-activo") && !!document.getElementById("cl-rec-ini");
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

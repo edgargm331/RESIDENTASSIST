@@ -754,11 +754,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), null, { timeout: 60000 }).catch(() => {});
   const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
   const recFase4Ui = await recPage.evaluate(() => !!document.getElementById('modal-resultado') && !!document.getElementById('btn-exp-res') && !!document.querySelector('#exp-filter [data-efilt="resultado"]') && !!document.getElementById('px-anafilaxia-bl'));
-  ok('Recetario v1.43: 65 plantillas, Expediente Fase 1–4 (#modal-resultado) y 151/151 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /151\/151 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
+  ok('Recetario v1.44: 65 plantillas, Expediente Fase 1–4 (#modal-resultado) y 152/152 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /152\/152 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
   await recPage.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready).catch(() => {});
   await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.43')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.44')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: caché receta-assist-v1.34 incluye el módulo FHIR R4 y activos clínicos', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-fhir-r4-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';

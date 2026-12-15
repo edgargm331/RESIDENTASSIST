@@ -472,6 +472,11 @@
     .exp-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     /* v1.38 · la confirmación propia (#modal-confirm) siempre queda encima de la hoja que la abrió (p. ej. «Anular cobro») */
     #modal-confirm.modal-backdrop { z-index: 95; }
+    /* v1.44 · Citas en línea: días de consulta como pastillas */
+    .cl-dias { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cl-dia { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-2); color: var(--muted); font-size: 13px; font-weight: 650; cursor: pointer; user-select: none; }
+    .cl-dia input { margin: 0; accent-color: var(--gold); }
+    .cl-dia:has(input:checked) { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); }
     /* v1.37 · Plan Consultorio paso 3: ficha del paciente con alergias y medicamentos activos arriba */
     .exp-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .exp-top-card { background: var(--inset, var(--card)); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -615,7 +620,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.43</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.44</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1128,7 +1133,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (151 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (152 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -1173,10 +1178,10 @@
         <input type="text" id="cl-rec-url" placeholder="https://residentassist-cloud.tudominio.workers.dev" />
         <div class="grid-2">
           <div><label class="mini-label" for="cl-rec-email">Correo Resident ID</label><input type="text" id="cl-rec-email" placeholder="medico@ejemplo.mx" /></div>
-          <div><label class="mini-label" for="cl-rec-code">Código OTP</label><input type="text" id="cl-rec-code" maxlength="6" placeholder="123456" /></div>
+          <div><label class="mini-label" for="cl-rec-code">Código del correo</label><input type="text" id="cl-rec-code" maxlength="6" placeholder="123456" /></div>
         </div>
         <div class="btn-duo">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-rec-otp">Enviar OTP</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-rec-otp">Enviar código</button>
           <button type="button" class="btn btn-primary btn-sm" id="btn-cl-rec-login">Conectar cuenta</button>
         </div>
         <div class="grid-2">
@@ -1187,6 +1192,24 @@
           <div><label class="mini-label" for="cl-rec-nombre">Nombre visible</label><input type="text" id="cl-rec-nombre" maxlength="80" placeholder="Dr. ..." /></div>
           <div><label class="mini-label" for="cl-rec-ubic">Consultorio / ciudad</label><input type="text" id="cl-rec-ubic" maxlength="120" placeholder="Moroleón, Guanajuato" /></div>
         </div>
+        <div>
+          <span class="mini-label">Días de consulta</span>
+          <div class="cl-dias" id="cl-rec-dias" role="group" aria-label="Días de consulta">
+            <label class="cl-dia"><input type="checkbox" data-dia="1" checked /> Lun</label>
+            <label class="cl-dia"><input type="checkbox" data-dia="2" checked /> Mar</label>
+            <label class="cl-dia"><input type="checkbox" data-dia="3" checked /> Mié</label>
+            <label class="cl-dia"><input type="checkbox" data-dia="4" checked /> Jue</label>
+            <label class="cl-dia"><input type="checkbox" data-dia="5" checked /> Vie</label>
+            <label class="cl-dia"><input type="checkbox" data-dia="6" /> Sáb</label>
+            <label class="cl-dia"><input type="checkbox" data-dia="0" /> Dom</label>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div><label class="mini-label" for="cl-rec-ini">Abre a las</label><input type="time" id="cl-rec-ini" value="09:00" step="900" /></div>
+          <div><label class="mini-label" for="cl-rec-fin">Cierra a las</label><input type="time" id="cl-rec-fin" value="18:00" step="900" /></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="cl-rec-activo" checked /> Recibir citas en línea (desmárcalo para pausar el enlace sin borrarlo)</label>
+        <p class="muted" id="cl-rec-resumen" style="margin:0" aria-live="polite"></p>
         <div class="btn-duo">
           <button type="button" class="btn btn-primary btn-sm" id="btn-cl-rec-save-prof">Publicar enlace</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-cl-rec-copy-link">Copiar enlace</button>
@@ -7707,6 +7730,70 @@
         cloudRecClient.setBaseUrl(u);
         return u;
       }
+      /* v1.44 · Bloque 5: configurador de citas en línea. Antes se publicaba fijo de lunes a viernes de 09:00 a 18:00 como
+         «Medicina General»; ahora el médico elige días, horario, duración y si recibe citas. Pura: valida y arma lo que va a
+         /v1/consultorio/profile (la nube vuelve a validar). Ningún dato clínico va a la nube. */
+      const CL_DIAS = [[1, "Lun"], [2, "Mar"], [3, "Mié"], [4, "Jue"], [5, "Vie"], [6, "Sáb"], [0, "Dom"]];
+      function clMin(hm) {
+        const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(hm || ""));
+        return m ? Number(m[1]) * 60 + Number(m[2]) : NaN;
+      }
+      function clPerfilCitas(f) {
+        const x = f || {};
+        const slug = String(x.slug || "").trim().toLowerCase();
+        const dias = Array.from(new Set((Array.isArray(x.dias) ? x.dias : []).map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n <= 6)))
+          .sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
+        const dur = Number(x.duracion) || 30;
+        const ini = String(x.inicio || "").slice(0, 5), fin = String(x.fin || "").slice(0, 5);
+        const a = clMin(ini), b = clMin(fin);
+        const perfil = {
+          slug, displayName: String(x.nombre || "").trim().slice(0, 80),
+          specialty: String(x.especialidad || "").trim().slice(0, 60) || "Medicina General",
+          locationText: String(x.ubicacion || "").trim().slice(0, 140),
+          slotMinutes: dur, workDays: dias, startHour: ini, endHour: fin, active: x.activo !== false
+        };
+        const errHorario = [];
+        if (!dias.length) errHorario.push("Elige al menos un día de consulta.");
+        if (![15, 20, 30, 45, 60].includes(dur)) errHorario.push("La duración debe ser de 15, 20, 30, 45 o 60 minutos.");
+        if (!isFinite(a) || !isFinite(b) || a >= b) errHorario.push("La hora de cierre debe ser después de la de apertura.");
+        else if (b - a < dur) errHorario.push("El horario no alcanza para una consulta de " + dur + " minutos.");
+        const errores = [];
+        if (!/^[a-z0-9-]{3,40}$/.test(slug)) errores.push("El enlace público lleva de 3 a 40 letras minúsculas, números o guiones (sin acentos ni espacios).");
+        if (!perfil.displayName) errores.push("Escribe el nombre que verán tus pacientes.");
+        errHorario.forEach((e) => errores.push(e));
+        const espacios = errHorario.length ? 0 : Math.floor((b - a) / dur);
+        const nombresDias = dias.map((n) => (CL_DIAS.find((z) => z[0] === n) || [n, ""])[1]).join(", ");
+        const resumen = !perfil.active ? "Enlace en pausa: tus pacientes no pueden pedir cita hasta que lo vuelvas a activar."
+          : errHorario.length ? errHorario[0]
+          : "Tus pacientes verán: " + nombresDias + " · de " + ini + " a " + fin + " h · citas de " + dur + " min (" + espacios + " por día).";
+        return { ok: errores.length === 0, errores, perfil, resumen, espacios };
+      }
+      function clLeerFormCitas() {
+        return {
+          slug: $("cl-rec-slug").value, nombre: $("cl-rec-nombre").value, ubicacion: $("cl-rec-ubic").value,
+          duracion: Number($("cl-rec-dur").value) || 30,
+          dias: Array.from(document.querySelectorAll("#cl-rec-dias input[data-dia]:checked")).map((i) => Number(i.getAttribute("data-dia"))),
+          inicio: $("cl-rec-ini").value, fin: $("cl-rec-fin").value, activo: $("cl-rec-activo").checked,
+          especialidad: readMedico().especialidad || ""
+        };
+      }
+      function clActualizarResumen() {
+        if ($("cl-rec-resumen")) $("cl-rec-resumen").textContent = clPerfilCitas(clLeerFormCitas()).resumen;
+      }
+      function clPintarFormCitas(p) {
+        if (!p) return;
+        const dias = Array.isArray(p.workDays) ? p.workDays.map(Number) : [1, 2, 3, 4, 5];
+        document.querySelectorAll("#cl-rec-dias input[data-dia]").forEach((i) => { i.checked = dias.includes(Number(i.getAttribute("data-dia"))); });
+        if (clMin(p.startHour) >= 0) $("cl-rec-ini").value = p.startHour;
+        if (clMin(p.endHour) >= 0) $("cl-rec-fin").value = p.endHour;
+        $("cl-rec-activo").checked = p.active !== false;
+        clActualizarResumen();
+      }
+      if ($("cl-rec-dias")) {
+        $("cl-rec-dias").addEventListener("change", clActualizarResumen);
+        ["cl-rec-dur", "cl-rec-ini", "cl-rec-fin", "cl-rec-activo"].forEach((id) => { $(id).addEventListener("change", clActualizarResumen); $(id).addEventListener("input", clActualizarResumen); });
+        clActualizarResumen();
+      }
       function setRecCloudMsg(msg, kind) {
         if (!$("cl-rec-status")) return;
         $("cl-rec-status").innerHTML = msg ? '<div class="alert ' + (kind || "") + '">' + esc(msg) + "</div>" : "";
@@ -7748,7 +7835,7 @@
           try {
             ensureRecCloudUrl();
             await cloudRecClient.loginStart($("cl-rec-email").value.trim());
-            setRecCloudMsg("OTP enviado a " + $("cl-rec-email").value.trim() + ".", "ok");
+            setRecCloudMsg("Código enviado a " + $("cl-rec-email").value.trim() + ". Revisa tu correo.", "ok");
           } catch (e) { setRecCloudMsg(e.message, "danger"); }
         });
       }
@@ -7763,6 +7850,7 @@
               $("cl-rec-nombre").value = pRes.profile.displayName || "";
               $("cl-rec-ubic").value = pRes.profile.locationText || "";
               $("cl-rec-dur").value = String(pRes.profile.slotMinutes || 30);
+              clPintarFormCitas(pRes.profile); /* v1.44 */
             }
             await refreshCloudBookings();
             setRecCloudMsg("Conectado a Consultorio Lite.", "ok");
@@ -7773,18 +7861,12 @@
         $("btn-cl-rec-save-prof").addEventListener("click", async () => {
           try {
             ensureRecCloudUrl();
-            const r = await cloudRecClient.saveConsultorioProfile({
-              slug: $("cl-rec-slug").value.trim().toLowerCase(),
-              displayName: $("cl-rec-nombre").value.trim(),
-              specialty: "Medicina General",
-              locationText: $("cl-rec-ubic").value.trim(),
-              slotMinutes: Number($("cl-rec-dur").value) || 30,
-              workDays: [1, 2, 3, 4, 5],
-              startHour: "09:00",
-              endHour: "18:00",
-              active: true
-            });
-            setRecCloudMsg("Enlace público activo: ?doc=" + r.profile.slug, "ok");
+            const v = clPerfilCitas(clLeerFormCitas()); /* v1.44: días, horario y pausa que eligió el médico */
+            if (!v.ok) { setRecCloudMsg(v.errores.join(" "), "danger"); return; }
+            const r = await cloudRecClient.saveConsultorioProfile(v.perfil);
+            setRecCloudMsg(r.profile && r.profile.active === false
+              ? "Enlace en pausa: ?doc=" + r.profile.slug + " no recibe citas hasta que lo vuelvas a activar."
+              : "Enlace público activo: ?doc=" + r.profile.slug + ". " + v.resumen, "ok");
           } catch (e) { setRecCloudMsg(e.message, "danger"); }
         });
       }
@@ -8846,6 +8928,7 @@
           get "buildRecetaPdfDoc"() { return buildRecetaPdfDoc; },
           get "pdfFormato"() { return pdfFormato; },
           get "fechaLocalStr"() { return fechaLocalStr; },
+          get "clPerfilCitas"() { return clPerfilCitas; },
           get "buildRecetaRecord"() { return buildRecetaRecord; },
           get "buildReferenciaPdfDoc"() { return buildReferenciaPdfDoc; },
           get "buildReferenciaRecord"() { return buildReferenciaRecord; },

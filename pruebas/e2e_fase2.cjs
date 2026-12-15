@@ -131,7 +131,7 @@ async function getLatestOtp(email) {
     await recPage.fill('#cl-rec-url', CLOUD);
     await recPage.fill('#cl-rec-email', email);
     await recPage.click('#btn-cl-rec-otp');
-    await recPage.waitForFunction(() => /OTP enviado/.test((document.getElementById('cl-rec-status') || {}).textContent || ''), null, { timeout: 8000 });
+    await recPage.waitForFunction(() => /Código enviado|OTP enviado/.test((document.getElementById('cl-rec-status') || {}).textContent || ''), null, { timeout: 8000 });
     const otpRec = await getLatestOtp(email);
     await recPage.fill('#cl-rec-code', otpRec);
     await recPage.click('#btn-cl-rec-login');
