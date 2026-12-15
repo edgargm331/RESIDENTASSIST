@@ -1744,6 +1744,26 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             porDefecto && raro && elegido && !!document.getElementById("p-pdf-formato");
         });
 
+        t("151. v1.43 Fecha local: receta, estudios, referencia, nota, consentimiento y resultado llevan la fecha del día en México (no UTC)", () => {
+          const hoy = fechaLocalStr();
+          const px = normalizePaciente({ nombres: "Ana", apellidos: "Prueba" });
+          const med = { nombre: "Dr. Uno", cedula: "1234567", domicilio: "Centro" };
+          const rx = buildRecetaRecord({ folioNum: 11, px, medico: med, diagnostico: "Cefalea",
+            items: [{ catId: "paracetamol", gen: "Paracetamol", pres: "500 mg", via: "oral", dosis: "500 mg", mgToma: 500, freqH: 8, dias: 3, cant: 9, frac: "VI", ab: false }] });
+          const est = buildEstudioRecord({ folioNum: 11, px, medico: med, diagnostico: "Cefalea", estudios: [{ nombre: "Biometría hemática" }] });
+          const ref = buildReferenciaRecord({ folioNum: 11, px, medico: med, envia: "A", recibe: "B", motivo: "M", resumen: "R", diagnostico: "D", terapeutica: "Ninguna" });
+          const nota = buildNotaRecord({ folioNum: 11, px, medico: med, subjetivo: "S", exploracion: "E", diagnostico: "D" });
+          // Cerca de la medianoche local (23:59 y 00:01): con UTC la fecha cambiaba de día al oeste o al este de Greenwich.
+          const noche = new Date(2026, 11, 14, 23, 59), madrugada = new Date(2026, 11, 14, 0, 1);
+          const ci = buildConsentRecord({ folioNum: 1, px, medico: med, diagnostico: "Herida", procedimiento: "Sutura", riesgos: "Sangrado", now: noche });
+          const ci2 = buildConsentRecord({ folioNum: 2, px, medico: med, diagnostico: "Herida", procedimiento: "Sutura", riesgos: "Sangrado", now: madrugada });
+          const rs = buildResultadoRecord({ folioNum: 1, px, medico: med, categoria: "laboratorio", valores: [{ parametro: "Hb", valor: "13" }], now: noche });
+          const src = document.documentElement.innerHTML;
+          return rx.fecha === hoy && est.fecha === hoy && ref.fecha === hoy && nota.fecha === hoy &&
+            ci.fecha === "2026-12-14" && ci2.fecha === "2026-12-14" && rs.fecha === "2026-12-14" && rs.fechaToma === "2026-12-14" &&
+            fechaLocalStr(noche) === "2026-12-14" && !src.includes("nowIso.slice(0, 10)");
+        });
+
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

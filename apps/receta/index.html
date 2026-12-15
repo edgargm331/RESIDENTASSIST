@@ -615,7 +615,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.42</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.43</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1128,7 +1128,7 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (150 pruebas)</h3>
+          <h3>Autodiagnóstico determinístico (151 pruebas)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
         </div>
         <div id="selftest-output"></div>
@@ -3034,7 +3034,7 @@
           formato: "ra-receta",
           version: "1.1.0",
           folio,
-          fecha: nowIso.slice(0, 10),
+          fecha: fechaLocalStr(new Date(nowIso)), /* v1.43: fecha del día en México, no UTC */
           creada: nowIso,
           estado: "emitida",
           motivoAnulacion: "",
@@ -3438,7 +3438,7 @@
           formato: "ra-estudios",
           version: "1.0.0",
           folio: formatFolioE(fn),
-          fecha: nowIso.slice(0, 10),
+          fecha: fechaLocalStr(new Date(nowIso)), /* v1.43: fecha del día en México, no UTC */
           creada: nowIso,
           estado: "emitida",
           medico: Object.assign({}, medico),
@@ -3474,7 +3474,7 @@
           formato: "ra-referencia",
           version: "1.0.0",
           folio: formatFolioRef(fn),
-          fecha: nowIso.slice(0, 10),
+          fecha: fechaLocalStr(new Date(nowIso)), /* v1.43: fecha del día en México, no UTC */
           creada: nowIso,
           estado: "emitida",
           medico: Object.assign({}, medico),
@@ -3730,7 +3730,7 @@
           formato: "ra-nota",
           version: "1.0.0",
           folio: formatFolioN(fn),
-          fecha: nowIso.slice(0, 10),
+          fecha: fechaLocalStr(new Date(nowIso)), /* v1.43: fecha del día en México, no UTC */
           hora,
           creada: nowIso,
           estado: "emitida",
@@ -3774,7 +3774,7 @@
         const clean = String(texto || "").trim();
         if (!clean || !state || !Array.isArray(state.items)) return state;
         const now = new Date();
-        const fecha = now.toISOString().slice(0, 10);
+        const fecha = fechaLocalStr(now);
         const hora = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
         const autor = medico && medico.nombre ? medico.nombre : "";
         return {
@@ -4046,7 +4046,7 @@
           formato: "ra-consent",
           version: "1.0.0",
           folio: formatFolioCi(fn),
-          fecha: nowIso.slice(0, 10),
+          fecha: fechaLocalStr(new Date(nowIso)), /* v1.43: fecha del día en México, no UTC */
           hora,
           creada: nowIso,
           estado: "emitida",
@@ -4265,12 +4265,12 @@
           formato: "ra-resultado",
           version: "1.0.0",
           folio: formatFolioLab(fn),
-          fecha: nowIso.slice(0, 10),
+          fecha: fechaLocalStr(new Date(nowIso)), /* v1.43: fecha del día en México, no UTC */
           hora,
           creada: nowIso,
           estado: "emitida",
           categoria: cat,
-          fechaToma: /^\d{4}-\d{2}-\d{2}$/.test(String(o.fechaToma || "")) ? o.fechaToma : nowIso.slice(0, 10),
+          fechaToma: /^\d{4}-\d{2}-\d{2}$/.test(String(o.fechaToma || "")) ? o.fechaToma : fechaLocalStr(now),
           estudio: String(o.estudio || "").trim().slice(0, 140),
           diagnostico: String(o.diagnostico || "").trim().slice(0, 200),
           cie10: String(o.cie10 || "").trim().slice(0, 20),
@@ -4379,7 +4379,7 @@
           consents: stateConsent.items,
           resultados: stateResultados.items
         };
-        const today = new Date().toISOString().slice(0, 10);
+        const today = fechaLocalStr();
         const pseudoRec = { folio: "RES-" + today.replace(/-/g, ""), fecha: today, medico: readMedico(), paciente: docPacienteCopy(px) };
         const ctx = pdfDocBegin(pseudoRec, "RESUMEN CLÍNICO DEL EXPEDIENTE", membreteId, imgs);
         pdfPatientBlock(ctx);
@@ -4888,7 +4888,7 @@
 
       $("btn-px-new").addEventListener("click", () => fillPxForm(null));
       $("px-aviso-ok").addEventListener("change", () => {
-        $("px-aviso-fecha").textContent = $("px-aviso-ok").checked ? "Aceptado hoy (" + new Date().toISOString().slice(0, 10) + ")" : "Sin fecha de aceptación registrada.";
+        $("px-aviso-fecha").textContent = $("px-aviso-ok").checked ? "Aceptado hoy (" + fechaLocalStr() + ")" : "Sin fecha de aceptación registrada.";
       });
       $("btn-open-aviso").addEventListener("click", () => {
         const m = readMedico();
@@ -4898,7 +4898,7 @@
       $("btn-aviso-close").addEventListener("click", () => $("modal-aviso").classList.remove("open"));
       $("btn-aviso-accept").addEventListener("click", () => {
         $("px-aviso-ok").checked = true;
-        $("px-aviso-fecha").textContent = "Aceptado el " + new Date().toISOString().slice(0, 10);
+        $("px-aviso-fecha").textContent = "Aceptado el " + fechaLocalStr();
         $("modal-aviso").classList.remove("open");
       });
 
@@ -4914,7 +4914,7 @@
           tfg: $("px-tfg").value, hepatopatia: $("px-hepato").checked,
           embarazo: $("px-embarazo").checked, lactancia: $("px-lactancia").checked, anafilaxiaBL: $("px-anafilaxia-bl").checked,
           alergiasClases, alergiasTexto: $("px-alergia-txt").value,
-          avisoPrivacidadFecha: $("px-aviso-ok").checked ? new Date().toISOString().slice(0, 10) : ""
+          avisoPrivacidadFecha: $("px-aviso-ok").checked ? fechaLocalStr() : ""
         });
         const nextList = statePacientes.some((p) => p.id === rec.id)
           ? statePacientes.map((p) => p.id === rec.id ? rec : p)
@@ -5737,7 +5737,7 @@
         if (!px) { showToast("Selecciona un paciente primero."); return; }
         const m = readMedico();
         const diag = $("rx-diag").value.trim();
-        const today = new Date().toISOString().slice(0, 10);
+        const today = fechaLocalStr();
         const missing = validateRisArt29({ pacienteNombre: (px.nombres + " " + px.apellidos).trim(), diagnostico: diag, fecha: today }, m, rxDraftItems);
         if (missing.length) {
           showToast("Falta (RIS Art. 29–30): " + missing.join(", "));
@@ -6266,7 +6266,7 @@
          en curso: fecha de la receta + días de tratamiento ≥ hoy. La receta más reciente manda (sin duplicar el genérico). */
       function medsActivosPx(pxId, hoyIso) {
         const out = [], vistos = {};
-        const hoy = Date.parse(String(hoyIso || new Date().toISOString().slice(0, 10)).slice(0, 10) + "T00:00:00Z");
+        const hoy = Date.parse(String(hoyIso || fechaLocalStr()).slice(0, 10) + "T00:00:00Z");
         ((stateRecetas && stateRecetas.items) || []).forEach((r) => {
           if (!r || r.estado === "anulada" || !r.paciente || r.paciente.id !== pxId || !r.fecha) return;
           const ini = Date.parse(String(r.fecha).slice(0, 10) + "T00:00:00Z");
@@ -6316,7 +6316,7 @@
         });
         /* v1.37 · Plan Consultorio paso 3: arriba alergias y medicamentos activos; luego condiciones, estudios, consentimientos y consultas */
         const alList = allergyDisplay(px.alergiasClases || [], px.alergiasTexto || "");
-        const medsAct = medsActivosPx(px.id, new Date().toISOString().slice(0, 10));
+        const medsAct = medsActivosPx(px.id, fechaLocalStr());
         const conds = [];
         if (hcPx && Array.isArray(hcPx.diagnosticos)) hcPx.diagnosticos.forEach((dg) => {
           const t = dg && dg.texto ? dg.texto + (dg.cie10 && dg.cie10.codigo ? " (" + dg.cie10.codigo + ")" : "") : "";
@@ -6824,7 +6824,7 @@
         const exReg = v("hc-ex-reg"), exHab = v("hc-ex-hab");
         const exHas = Boolean(taRaw || num("hc-ex-fc") || num("hc-ex-fr") || num("hc-ex-temp") || num("hc-ex-sat") || num("hc-ex-glu") || pesoKg || tallaCm || exHab || exReg);
 
-        const resLab = v("hc-res-lab"), resImg = v("hc-res-img"), todayStr = new Date().toISOString().slice(0, 10);
+        const resLab = v("hc-res-lab"), resImg = v("hc-res-img"), todayStr = fechaLocalStr();
         const resArr = [];
         if (resLab) resArr.push({ fecha: todayStr, estudio: "Laboratorio", resultado: resLab });
         if (resImg) resArr.push({ fecha: todayStr, estudio: "Gabinete e imagen", resultado: resImg });
@@ -6981,7 +6981,7 @@
         if (!docUiReady()) return;
         const pid = dupRec && dupRec.paciente ? dupRec.paciente.id : (preferPxId || activePxId);
         fillPxSelect($("res-px"), pid);
-        const today = new Date().toISOString().slice(0, 10);
+        const today = fechaLocalStr();
         $("res-cat").value = dupRec && dupRec.categoria ? dupRec.categoria : "laboratorio";
         $("res-fecha").value = dupRec && dupRec.fechaToma ? dupRec.fechaToma : today;
         $("res-estudio").value = dupRec ? dupRec.estudio || "" : "";
@@ -7156,7 +7156,7 @@
         if (!px) return;
         try {
           const pdf = buildResumenClinicoPdfDoc(px, null, stateFirma, readMembrete(), stateImgs);
-          pdf.save("RES-" + (px.identificacion && px.identificacion.iniciales ? px.identificacion.iniciales : "PX") + "-" + new Date().toISOString().slice(0, 10) + ".pdf");
+          pdf.save("RES-" + (px.identificacion && px.identificacion.iniciales ? px.identificacion.iniciales : "PX") + "-" + fechaLocalStr() + ".pdf");
           showToast("Resumen clínico PDF descargado.");
         } catch (e) {
           showToast(e.message || "No se pudo generar el resumen.");
@@ -7209,7 +7209,7 @@
         } catch (e) { showToast(e.message); }
       });
       $("btn-sep-mark").addEventListener("click", () => {
-        const d = new Date().toISOString().slice(0, 10);
+        const d = fechaLocalStr();
         writePrefs({ sepRevisadaEl: d });
         $("sep-rev-label").textContent = "Revisé mi cédula el " + d;
         showToast("Revisión registrada.");
@@ -7417,7 +7417,7 @@
           const blob = new Blob([JSON.stringify(env, null, 2)], { type: "application/json" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
-          a.href = url; a.download = "recetario-respaldo-" + new Date().toISOString().slice(0, 10) + ".json";
+          a.href = url; a.download = "recetario-respaldo-" + fechaLocalStr() + ".json";
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
           showToast("Respaldo cifrado descargado.");
@@ -8845,6 +8845,7 @@
           get "buildPrintHtml"() { return buildPrintHtml; },
           get "buildRecetaPdfDoc"() { return buildRecetaPdfDoc; },
           get "pdfFormato"() { return pdfFormato; },
+          get "fechaLocalStr"() { return fechaLocalStr; },
           get "buildRecetaRecord"() { return buildRecetaRecord; },
           get "buildReferenciaPdfDoc"() { return buildReferenciaPdfDoc; },
           get "buildReferenciaRecord"() { return buildReferenciaRecord; },
