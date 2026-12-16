@@ -1,0 +1,958 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.212
+Un proveedor propone sustituir tu sistema de prótesis de cadera con
+
+00:00:04.212 --> 00:00:08.047
+15 años de supervivencia &gt;95 % en registros nacionales por un
+
+00:00:08.047 --> 00:00:12.134
+vástago novedoso con solo 1 año de seguimiento en 60 casos de los
+
+00:00:12.134 --> 00:00:16.157
+diseñadores: ¿qué criterios epidemiológicos de registros aplicas
+
+00:00:16.157 --> 00:00:20.181
+para decidir y cómo respalda la trazabilidad UDI ante una alerta
+
+00:00:20.181 --> 00:00:23.827
+sanitaria? Llegamos al cuarto tema del bloque tecnológico:
+
+00:00:23.827 --> 00:00:27.788
+inteligencia artificial y registros nacionales de artroplastia.
+
+00:00:27.788 --> 00:00:31.812
+En la práctica moderna, los datos a gran escala y los algoritmos
+
+00:00:31.812 --> 00:00:35.710
+predictivos son tu mejor defensa contra las modas pasajeras de
+
+00:00:35.710 --> 00:00:37.847
+implantes y los errores evitables.
+
+00:00:37.847 --> 00:00:40.173
+Vamos a revisarlos con rigor clínico.
+
+00:00:40.753 --> 00:00:44.232
+Primero aterrizaremos qué hace hoy la inteligencia artificial en
+
+00:00:44.232 --> 00:00:47.602
+ortopedia: desde detectar fracturas ocultas en urgencias hasta
+
+00:00:47.602 --> 00:00:50.972
+identificar la marca de una prótesis vieja en una radiografía.
+
+00:00:51.392 --> 00:00:55.596
+La inteligencia artificial engloba técnicas computacionales capaces
+
+00:00:55.596 --> 00:00:58.607
+de reconocer patrones complejos; dentro de ella,
+
+00:00:58.607 --> 00:01:02.559
+el aprendizaje automático (machine learning) aprende relaciones
+
+00:01:02.559 --> 00:01:06.261
+estadísticas a partir de datos sin reglas fijas programadas
+
+00:01:06.261 --> 00:01:10.464
+manualmente, y el aprendizaje profundo (deep learning) emplea redes
+
+00:01:10.464 --> 00:01:13.538
+neuronales multicapa (como redes convolucionales,
+
+00:01:13.538 --> 00:01:16.675
+CNN) especialmente eficaces para imágenes médicas.
+
+00:01:17.115 --> 00:01:20.453
+Las aplicaciones de visión por computadora ya alcanzan
+
+00:01:20.453 --> 00:01:24.224
+sensibilidades comparables a especialistas en la detección de
+
+00:01:24.224 --> 00:01:28.303
+fracturas sutiles (cadera no desplazada, escafoides, radio distal,
+
+00:01:28.303 --> 00:01:32.012
+columna cervical) actuando como &#x27;segundo lector&#x27; en guardias
+
+00:01:32.012 --> 00:01:35.412
+nocturnas de urgencias para disminuir falsos negativos.
+
+00:01:35.852 --> 00:01:39.940
+Una aplicación de altísimo valor práctico en cirugía de revisión es
+
+00:01:39.940 --> 00:01:43.540
+la identificación automática del fabricante y modelo de una
+
+00:01:43.540 --> 00:01:47.263
+prótesis implantada años atrás a partir de una radiografía AP
+
+00:01:47.263 --> 00:01:49.032
+simple, evitando sorpresas al
+
+00:01:49.032 --> 00:01:52.266
+solicitar extractores o cabezas/insertos compatibles.
+
+00:01:52.706 --> 00:01:56.893
+Los modelos de visión también automatizan mediciones radiográficas
+
+00:01:56.893 --> 00:02:01.017
+repetitivas —ángulo cadera-rodilla-tobillo (HKA), ángulo de Cobb,
+
+00:02:01.017 --> 00:02:05.268
+inclinación pélvica, estadio de Kellgren-Lawrence o índice cortical
+
+00:02:05.268 --> 00:02:08.757
+femoral— mejorando la reproducibilidad interobservador.
+
+00:02:09.197 --> 00:02:13.085
+Sin embargo, los modelos de IA son frágiles ante cambios de dominio
+
+00:02:13.085 --> 00:02:16.915
+(&#x27;domain shift&#x27;): un algoritmo entrenado en radiografías digitales
+
+00:02:16.915 --> 00:02:20.280
+de un solo hospital europeo puede degradar su desempeño al
+
+00:02:20.280 --> 00:02:23.530
+enfrentarse a equipos portátiles, proyecciones rotadas o
+
+00:02:23.530 --> 00:02:26.431
+poblaciones con diferente índice de masa corporal.
+
+00:02:26.871 --> 00:02:30.806
+Evaluar el desempeño de un clasificador radiográfico exige revisar
+
+00:02:30.806 --> 00:02:34.681
+sensibilidad, especificidad, valor predictivo positivo y negativo
+
+00:02:34.681 --> 00:02:38.496
+según la prevalencia real del servicio: una herramienta con alta
+
+00:02:38.496 --> 00:02:42.312
+sensibilidad sirve como tamizaje rápido para no omitir fracturas
+
+00:02:42.312 --> 00:02:44.399
+ocultas, pero requiere verificación
+
+00:02:44.399 --> 00:02:46.605
+experta para evitar sobrediagnóstico.
+
+00:02:47.045 --> 00:02:50.080
+Después veremos cómo funcionan los modelos predictivos de
+
+00:02:50.080 --> 00:02:53.647
+complicaciones y por qué el AUROC por sí solo no basta si el modelo
+
+00:02:53.647 --> 00:02:56.256
+carece de buena calibración y validación externa.
+
+00:02:56.676 --> 00:03:00.291
+Los algoritmos predictivos integran variables demográficas,
+
+00:03:00.291 --> 00:03:04.028
+comorbilidades, laboratorios y datos quirúrgicos para estimar
+
+00:03:04.028 --> 00:03:07.582
+probabilidades individualizadas de complicaciones mayores:
+
+00:03:07.582 --> 00:03:10.400
+infección periprotésica, tromboembolia venosa,
+
+00:03:10.400 --> 00:03:13.095
+transfusión sanguínea, reingreso a 30 días o
+
+00:03:13.095 --> 00:03:15.546
+necesidad de estancia en rehabilitación.
+
+00:03:15.986 --> 00:03:20.195
+La calidad de un modelo predictivo nunca debe juzgarse solo por su
+
+00:03:20.195 --> 00:03:24.148
+discriminación (área bajo la curva ROC o AUROC): un modelo con
+
+00:03:24.148 --> 00:03:27.783
+AUROC 0.85 pero mala calibración (sobreestima o subestima
+
+00:03:27.783 --> 00:03:31.927
+sistemáticamente el riesgo absoluto en tu hospital) puede inducir
+
+00:03:31.927 --> 00:03:33.777
+decisiones clínicas erróneas.
+
+00:03:34.217 --> 00:03:38.112
+El estándar mínimo para adoptar una calculadora de riesgo basada en
+
+00:03:38.112 --> 00:03:41.892
+IA es la validación externa (probada en una cohorte independiente
+
+00:03:41.892 --> 00:03:44.160
+de otro hospital o país) y, idealmente,
+
+00:03:44.160 --> 00:03:47.940
+estudios de impacto clínico prospectivo que demuestren que usarla
+
+00:03:47.940 --> 00:03:49.975
+mejora los desenlaces del paciente.
+
+00:03:50.415 --> 00:03:53.631
+En la toma de decisiones compartida preoperatoria,
+
+00:03:53.631 --> 00:03:57.876
+los modelos calibrados ayudan a mostrar a un paciente con obesidad
+
+00:03:57.876 --> 00:04:01.799
+mórbida, HbA1c &gt;8.5 % y tabaquismo cómo modificar cada factor
+
+00:04:01.799 --> 00:04:05.723
+reduce cuantitativamente su riesgo real de infección antes de
+
+00:04:05.723 --> 00:04:08.039
+programar una artroplastia electiva.
+
+00:04:08.479 --> 00:04:12.276
+Los modelos de lenguaje natural (NLP) también están automatizando
+
+00:04:12.276 --> 00:04:15.782
+la extracción de eventos adversos desde notas quirúrgicas no
+
+00:04:15.782 --> 00:04:19.229
+estructuradas hacia bases de datos de calidad hospitalaria,
+
+00:04:19.229 --> 00:04:22.442
+reduciendo la carga administrativa del personal médico.
+
+00:04:22.882 --> 00:04:26.430
+La guía TRIPOD-AI establece los estándares internacionales de
+
+00:04:26.430 --> 00:04:30.327
+reporte para modelos predictivos basados en aprendizaje automático:
+
+00:04:30.327 --> 00:04:32.827
+exige transparencia en los datos faltantes,
+
+00:04:32.827 --> 00:04:35.677
+partición temporal o geográfica de la validación,
+
+00:04:35.677 --> 00:04:39.109
+curvas de calibración y evaluación de utilidad clínica neta
+
+00:04:39.109 --> 00:04:40.737
+mediante curvas de decisión.
+
+00:04:41.177 --> 00:04:45.147
+Pasaremos al corazón epidemiológico de la ortopedia moderna: los
+
+00:04:45.147 --> 00:04:49.302
+registros nacionales de artroplastia, sus requisitos de cobertura y
+
+00:04:49.302 --> 00:04:52.155
+las métricas de supervivencia y PROMs que todo
+
+00:04:52.155 --> 00:04:53.768
+R4 debe saber interpretar.
+
+00:04:54.188 --> 00:04:57.759
+Un registro nacional de artroplastia es un sistema observacional
+
+00:04:57.759 --> 00:05:01.441
+prospectivo continuo que captura todas las prótesis primarias y de
+
+00:05:01.441 --> 00:05:05.179
+revisión implantadas en un país, vinculando cada dispositivo con la
+
+00:05:05.179 --> 00:05:07.689
+evolución del paciente a lo largo de décadas.
+
+00:05:08.129 --> 00:05:12.261
+Para ser epidemiológicamente confiable, un registro debe cumplir
+
+00:05:12.261 --> 00:05:16.521
+cuatro pilares: cobertura casi universal (&gt;90–95 % de hospitales y
+
+00:05:16.521 --> 00:05:19.233
+cirujanos para evitar sesgo de selección),
+
+00:05:19.233 --> 00:05:23.493
+identificación única del dispositivo (UDI/código de barras de cada
+
+00:05:23.493 --> 00:05:27.367
+componente), enlace longitudinal con revisiones en cualquier
+
+00:05:27.367 --> 00:05:29.303
+hospital del país y enlace con
+
+00:05:29.303 --> 00:05:31.756
+estadísticas nacionales de mortalidad.
+
+00:05:32.196 --> 00:05:36.909
+Los referentes mundiales incluyen el Registro Sueco (SAR,
+
+00:05:36.909 --> 00:05:40.878
+pionero desde 1975 en rodilla y 1979 en cadera),
+
+00:05:40.878 --> 00:05:44.351
+el Registro Nacional del Reino Unido (NJR,
+
+00:05:44.351 --> 00:05:49.808
+el mayor por volumen acumulado), el Registro Australiano (AOANJRR,
+
+00:05:49.808 --> 00:05:54.356
+líder en alertas tempranas automatizadas) y el Registro
+
+00:05:54.356 --> 00:05:57.084
+Estadounidense (AJRR de la AAOS).
+
+00:05:57.524 --> 00:06:01.333
+Las métricas fundamentales son la tasa acumulada porcentual de
+
+00:06:01.333 --> 00:06:04.835
+revisión (Cumulative Percent Revision, CPR) calculada por
+
+00:06:04.835 --> 00:06:07.907
+Kaplan-Meier o riesgo competitivo (Aalen-Johansen,
+
+00:06:07.907 --> 00:06:11.224
+que corrige el sesgo por muerte del paciente anciano),
+
+00:06:11.224 --> 00:06:14.849
+y la tasa de revisiones por 100 años-componente observados.
+
+00:06:15.289 --> 00:06:19.957
+Actualmente los registros de nueva generación incorporan desenlaces
+
+00:06:19.957 --> 00:06:24.556
+reportados por el paciente (PROMs: Oxford Hip/Knee Score, HOOS-JR,
+
+00:06:24.556 --> 00:06:28.876
+KOOS-JR, EQ-5D), porque una prótesis dolorosa pero no revisada
+
+00:06:28.876 --> 00:06:32.150
+representa una falla funcional que las tasas de
+
+00:06:32.150 --> 00:06:34.240
+revisión por sí solas ocultan.
+
+00:06:34.680 --> 00:06:38.418
+La introducción escalonada de nuevos implantes (&#x27;introducción
+
+00:06:38.418 --> 00:06:42.217
+controlada por fases&#x27; o modelo IDEAL) propone probar cualquier
+
+00:06:42.217 --> 00:06:45.954
+prótesis innovadora primero mediante radioestereometría (RSA,
+
+00:06:45.954 --> 00:06:49.447
+que detecta micromigración temprana en 2 años) y cohortes
+
+00:06:49.447 --> 00:06:52.449
+controladas antes de permitir su comercialización
+
+00:06:52.449 --> 00:06:54.348
+masiva en la población general.
+
+00:06:54.788 --> 00:06:58.527
+Repasaremos las lecciones históricas más poderosas que nos han dado
+
+00:06:58.527 --> 00:07:02.210
+estos registros, desde el retiro de las prótesis metal-metal hasta
+
+00:07:02.210 --> 00:07:05.223
+la fijación cementada en pacientes mayores de 70 años.
+
+00:07:05.643 --> 00:07:09.595
+El mayor triunfo de salud pública de los registros nacionales fue
+
+00:07:09.595 --> 00:07:13.546
+la detección temprana del fracaso catastrófico de las prótesis de
+
+00:07:13.546 --> 00:07:17.497
+cadera metal-metal (MoM) de gran diámetro (como ASR): el registro
+
+00:07:17.497 --> 00:07:21.326
+australiano (AOANJRR) y el británico (NJR) emitieron alertas de
+
+00:07:21.326 --> 00:07:25.399
+tasas de revisión anómalamente altas años antes de que los pequeños
+
+00:07:25.399 --> 00:07:28.195
+estudios clínicos unicéntricos lo advirtieran,
+
+00:07:28.195 --> 00:07:29.836
+logrando su retiro mundial.
+
+00:07:30.276 --> 00:07:33.620
+Los registros demostraron a escala de millones de caderas la
+
+00:07:33.620 --> 00:07:37.130
+reducción masiva de revisiones por osteólisis y desgaste con el
+
+00:07:37.130 --> 00:07:40.696
+polietileno altamente entrecruzado (HXLPE) frente al polietileno
+
+00:07:40.696 --> 00:07:44.374
+convencional, consolidando la combinación cerámica o cromo-cobalto
+
+00:07:44.374 --> 00:07:46.213
+sobre HXLPE como estándar de oro.
+
+00:07:46.653 --> 00:07:50.736
+En pacientes mayores de 70–75 años con artroplastia de cadera,
+
+00:07:50.736 --> 00:07:52.975
+múltiples registros (NJR, AOANJRR,
+
+00:07:52.975 --> 00:07:56.993
+SAR) evidenciaron consistentemente una menor tasa de fractura
+
+00:07:56.993 --> 00:08:00.879
+periprotésica temprana y menor revisión global con vástagos
+
+00:08:00.879 --> 00:08:04.830
+femorales cementados o fijación híbrida frente a vástagos no
+
+00:08:04.830 --> 00:08:08.519
+cementados, modificando guías clínicas en todo el mundo.
+
+00:08:08.959 --> 00:08:12.779
+De manera similar, los registros han cuantificado la &#x27;paradoja del
+
+00:08:12.779 --> 00:08:16.368
+volumen&#x27;: cirujanos y hospitales con volumen anual muy bajo de
+
+00:08:16.368 --> 00:08:20.015
+artroplastias unicompartimentales o revisiones exhiben tasas de
+
+00:08:20.015 --> 00:08:23.372
+revisión significativamente mayores que centros dedicados.
+
+00:08:23.812 --> 00:08:28.245
+Gracias a las evaluaciones de registros (como el sistema ODEP en
+
+00:08:28.245 --> 00:08:31.293
+Reino Unido, que otorga calificaciones 10A*,
+
+00:08:31.293 --> 00:08:35.448
+15A* según supervivencia comprobada), hoy resulta éticamente
+
+00:08:35.448 --> 00:08:39.950
+difícil justificar la implantación masiva de prótesis &#x27;novedosas&#x27;
+
+00:08:39.950 --> 00:08:44.452
+sin evidencia de seguimiento frente a implantes con supervivencia
+
+00:08:44.452 --> 00:08:46.530
+demostrada &gt;95 % a 10–15 años.
+
+00:08:46.970 --> 00:08:50.362
+Asimismo, los datos de registros sobre la durabilidad del
+
+00:08:50.362 --> 00:08:54.110
+polietileno altamente entrecruzado y las cabezas cerámicas o de
+
+00:08:54.110 --> 00:08:58.038
+aleación avanzada han reducido drásticamente el temor histórico al
+
+00:08:58.038 --> 00:09:00.953
+desgaste en pacientes activos menores de 60 años,
+
+00:09:00.953 --> 00:09:03.452
+afinando las indicaciones de artroplastia.
+
+00:09:03.892 --> 00:09:07.519
+También abordaremos la cara ética y legal de la IA: sesgos
+
+00:09:07.519 --> 00:09:11.522
+algorítmicos, mapas de explicabilidad, sesgo de automatización y
+
+00:09:11.522 --> 00:09:13.710
+responsabilidad médica indelegable.
+
+00:09:14.130 --> 00:09:17.482
+Todo algoritmo hereda los sesgos de los datos con los que fue
+
+00:09:17.482 --> 00:09:21.163
+entrenado: si un modelo se entrena con bases de datos donde ciertos
+
+00:09:21.163 --> 00:09:24.680
+grupos socioeconómicos tienen menor acceso a consulta o cirugía,
+
+00:09:24.680 --> 00:09:28.361
+el algoritmo puede subestimar sistemáticamente su necesidad clínica
+
+00:09:28.361 --> 00:09:30.944
+real (&#x27;sesgo de representación y de etiqueta&#x27;).
+
+00:09:31.384 --> 00:09:35.330
+El problema de la &#x27;caja negra&#x27; ocurre cuando una red profunda emite
+
+00:09:35.330 --> 00:09:39.158
+una predicción sin explicar qué hallazgos la sustentan; en imagen
+
+00:09:39.158 --> 00:09:42.868
+médica se exigen mapas de saliencia o explicabilidad (Grad-CAM)
+
+00:09:42.868 --> 00:09:46.697
+para que el ortopedista verifique que el algoritmo miró realmente
+
+00:09:46.697 --> 00:09:49.347
+la fractura y no una marca metálica o el tipo
+
+00:09:49.347 --> 00:09:51.055
+de camilla (&#x27;atajo espurio&#x27;).
+
+00:09:51.495 --> 00:09:55.452
+El fenómeno de &#x27;sesgo de automatización&#x27; describe el riesgo de que
+
+00:09:55.452 --> 00:09:59.470
+un médico cansado confíe acríticamente en un resultado normal de la
+
+00:09:59.470 --> 00:10:03.487
+IA y pase por alto una fractura obvia o un signo clínico de alarma.
+
+00:10:03.927 --> 00:10:08.018
+Desde el punto de vista ético y médico-legal actual (OMS, FDA,
+
+00:10:08.018 --> 00:10:12.043
+normativa sanitaria), el software de IA autorizado opera como
+
+00:10:12.043 --> 00:10:15.540
+dispositivo de apoyo a la decisión clínica (SaMD); la
+
+00:10:15.540 --> 00:10:19.895
+responsabilidad final del diagnóstico, de la indicación quirúrgica
+
+00:10:19.895 --> 00:10:22.666
+y de la comunicación con el paciente recae
+
+00:10:22.666 --> 00:10:24.381
+íntegramente en el médico.
+
+00:10:24.821 --> 00:10:28.408
+Los datos clínicos utilizados para entrenar o alimentar algoritmos
+
+00:10:28.408 --> 00:10:31.885
+requieren anonimización robusta, evaluación de comité de ética y
+
+00:10:31.885 --> 00:10:33.896
+cumplimiento estricto de las leyes de
+
+00:10:33.896 --> 00:10:36.123
+protección de datos personales sensibles.
+
+00:10:36.563 --> 00:10:39.474
+Los organismos reguladores exigen vigilancia continua
+
+00:10:39.474 --> 00:10:43.100
+posimplementación (&#x27;drift monitoring&#x27;) porque un algoritmo clínico
+
+00:10:43.100 --> 00:10:46.395
+puede perder precisión con el paso del tiempo si cambian los
+
+00:10:46.395 --> 00:10:49.471
+protocolos de imagen, los tipos de implantes o el perfil
+
+00:10:49.471 --> 00:10:51.613
+demográfico de los pacientes atendidos.
+
+00:10:52.053 --> 00:10:55.240
+Y cerraremos con pasos concretos para implementar un registro
+
+00:10:55.240 --> 00:10:57.905
+institucional útil y trazable en cualquier hospital
+
+00:10:57.905 --> 00:10:59.263
+de México o Latinoamérica.
+
+00:10:59.683 --> 00:11:02.890
+Aunque México y diversos países latinoamericanos avanzan
+
+00:11:02.890 --> 00:11:05.810
+gradualmente hacia registros nacionales integrados,
+
+00:11:05.810 --> 00:11:09.646
+todo servicio de Traumatología y Ortopedia puede y debe mantener un
+
+00:11:09.646 --> 00:11:13.482
+registro institucional prospectivo de artroplastias y osteosíntesis
+
+00:11:13.482 --> 00:11:14.341
+de alto riesgo.
+
+00:11:14.781 --> 00:11:19.249
+El conjunto mínimo de datos debe ser breve para garantizar
+
+00:11:19.249 --> 00:11:24.026
+adherencia real: edad, sexo, IMC, ASA, diagnóstico etiológico,
+
+00:11:24.026 --> 00:11:28.725
+lateralidad, abordaje, marca/modelo/lote (UDI) exacto de cada
+
+00:11:28.725 --> 00:11:31.807
+componente implantado, tipo de fijación,
+
+00:11:31.807 --> 00:11:36.969
+profilaxis antibiótica y antitrombótica, y contacto de seguimiento.
+
+00:11:37.409 --> 00:11:42.035
+Incluir una verificación rápida de complicaciones a 30 y 90 días
+
+00:11:42.035 --> 00:11:46.806
+(infección superficial/profunda, luxación, fractura periprotésica,
+
+00:11:46.806 --> 00:11:51.505
+trombosis, reingreso) y un PROM corto (HOOS-JR o KOOS-JR) basal y
+
+00:11:51.505 --> 00:11:55.770
+al año transforma la auditoría clínica en aprendizaje real.
+
+00:11:56.210 --> 00:12:00.197
+Registrar sistemáticamente la etiqueta de lote y fabricante de cada
+
+00:12:00.197 --> 00:12:04.184
+implante en la hoja quirúrgica y en la base local permite contactar
+
+00:12:04.184 --> 00:12:08.111
+de inmediato a los pacientes afectados ante una alerta sanitaria o
+
+00:12:08.111 --> 00:12:10.789
+retiro voluntario (recall) de COFEPRIS o FDA.
+
+00:12:11.229 --> 00:12:14.788
+Como R4 y futuro adscrito, impulsar una cultura de medición
+
+00:12:14.788 --> 00:12:18.406
+transparente —sin carácter punitivo sino orientado a mejorar
+
+00:12:18.406 --> 00:12:21.603
+resultados— es la herramienta más potente para elevar
+
+00:12:21.603 --> 00:12:23.171
+la calidad de tu servicio.
+
+00:12:23.611 --> 00:12:26.596
+Participar en iniciativas multicéntricas nacionales y
+
+00:12:26.596 --> 00:12:30.200
+latinoamericanas de registro de artroplastias y trauma de cadera
+
+00:12:30.200 --> 00:12:33.297
+permite además generar evidencia epidemiológica propia,
+
+00:12:33.297 --> 00:12:36.845
+corrigiendo la dependencia exclusiva de estadísticas europeas o
+
+00:12:36.845 --> 00:12:39.943
+norteamericanas con perfiles de comorbilidad distintos.
+
+00:12:40.383 --> 00:12:42.826
+Vamos a ponerlo a prueba en un caso.
+
+00:12:42.826 --> 00:12:45.677
+Auditoría de un implante nuevo y alerta de
+
+00:12:45.677 --> 00:12:47.848
+registro en comité hospitalario.
+
+00:12:48.268 --> 00:12:52.726
+Como R4 participas en la sesión del comité de compras de implantes
+
+00:12:52.726 --> 00:12:56.982
+de tu hospital. Un representante comercial propone sustituir el
+
+00:12:56.982 --> 00:13:00.967
+sistema de prótesis total de cadera híbrida (con 15 años de
+
+00:13:00.967 --> 00:13:05.290
+supervivencia &gt;95 % en el NJR y AOANJRR) por un vástago corto no
+
+00:13:05.290 --> 00:13:09.680
+cementado recién lanzado hace 18 meses, respaldado por un folleto
+
+00:13:09.680 --> 00:13:13.800
+con resultados a 1 año de 60 casos realizados por los propios
+
+00:13:13.800 --> 00:13:17.583
+diseñadores. ¿Qué postura basada en evidencia defiendes?
+
+00:13:18.283 --> 00:13:22.664
+Primera opción. Mantener el sistema con supervivencia comprobada a
+
+00:13:22.664 --> 00:13:26.580
+largo plazo en registros nacionales y exigir para cualquier
+
+00:13:26.580 --> 00:13:31.027
+implante nuevo evidencia independiente de seguimiento mediano/largo
+
+00:13:31.027 --> 00:13:34.943
+plazo y calificación ODEP/registro antes de adopción masiva
+
+00:13:35.363 --> 00:13:39.503
+Segunda opción. Aprobar el cambio inmediato para el 100 % de los
+
+00:13:39.503 --> 00:13:42.673
+pacientes porque lo más nuevo siempre es superior
+
+00:13:43.093 --> 00:13:47.902
+Opción 3. Rechazar el implante únicamente por su diseño sin evaluar
+
+00:13:47.902 --> 00:13:50.343
+evidencia ni proponer un protocolo
+
+00:13:52.593 --> 00:13:55.378
+Me quedo con la primera opción. Correcto.
+
+00:13:55.378 --> 00:13:59.795
+La adopción masiva sin datos de registros independientes expone a
+
+00:13:59.795 --> 00:14:02.649
+los pacientes a fallas tempranas evitables
+
+00:14:02.649 --> 00:14:05.570
+(lección histórica de implantes retirados).
+
+00:14:05.930 --> 00:14:09.968
+Error histórico en ortopedia: múltiples implantes innovadores con
+
+00:14:09.968 --> 00:14:14.130
+buenos datos iniciales de los diseñadores fracasaron a los 3–5 años
+
+00:14:14.130 --> 00:14:15.870
+en registros independientes.
+
+00:14:16.310 --> 00:14:20.466
+El argumento debe ser estrictamente científico y epidemiológico:
+
+00:14:20.466 --> 00:14:22.675
+ausencia de datos independientes a
+
+00:14:22.675 --> 00:14:24.818
+mediano/largo plazo en registros.
+
+00:14:25.258 --> 00:14:29.477
+Meses después, el fabricante de un inserto de polietileno utilizado
+
+00:14:29.477 --> 00:14:33.445
+en el hospital dos años atrás emite una alerta de seguridad por
+
+00:14:33.445 --> 00:14:36.783
+empaque defectuoso con riesgo de oxidación acelerada.
+
+00:14:36.783 --> 00:14:40.624
+El jefe de servicio te pide identificar a todos los pacientes
+
+00:14:40.624 --> 00:14:44.528
+afectados en menos de 48 horas. ¿Qué elemento de la gestión de
+
+00:14:44.528 --> 00:14:48.433
+datos hace posible resolver esta contingencia de forma segura?
+
+00:14:49.133 --> 00:14:53.224
+Primera opción. El registro institucional estructurado con
+
+00:14:53.224 --> 00:14:57.597
+trazabilidad UDI/número de lote de cada componente implantado,
+
+00:14:57.597 --> 00:15:00.277
+permitiendo localizar a los pacientes,
+
+00:15:00.277 --> 00:15:02.957
+evaluar clínicamente/radiográficamente
+
+00:15:02.957 --> 00:15:05.003
+y notificar a tecnovigilancia
+
+00:15:05.423 --> 00:15:09.396
+Segunda opción. Revisar manualmente las notas de evolución sin
+
+00:15:09.396 --> 00:15:13.496
+buscar números de lote porque todos los polietilenos son iguales
+
+00:15:13.916 --> 00:15:18.418
+Opción 3. No avisar a los pacientes para evitar generar ansiedad y
+
+00:15:18.418 --> 00:15:20.941
+esperar a que acudan si sienten dolor
+
+00:15:23.191 --> 00:15:26.311
+Me quedo con la primera opción. Excelente.
+
+00:15:26.311 --> 00:15:30.841
+La trazabilidad sistemática por lote/UDI convierte una crisis
+
+00:15:30.841 --> 00:15:35.446
+potencial en un seguimiento ordenado, transparente y oportuno.
+
+00:15:35.806 --> 00:15:39.703
+Ineficaz: sin el número de lote/UDI es imposible saber qué
+
+00:15:39.703 --> 00:15:43.062
+pacientes recibieron el lote afectado y cuáles no.
+
+00:15:43.502 --> 00:15:47.261
+Falla ética y regulatoria grave: las alertas de tecnovigilancia
+
+00:15:47.261 --> 00:15:50.365
+exigen comunicación transparente y vigilancia activa
+
+00:15:50.365 --> 00:15:51.856
+según el nivel de riesgo.
+
+00:15:52.296 --> 00:15:54.966
+Decisión clínica y epidemiológica impecable.
+
+00:15:54.966 --> 00:15:58.849
+Protegiste a tus pacientes aplicando el estándar de evidencia de
+
+00:15:58.849 --> 00:16:01.458
+registros nacionales y demostraste el valor
+
+00:16:01.458 --> 00:16:03.400
+práctico de la trazabilidad UDI.
+
+00:16:03.760 --> 00:16:07.928
+Un proveedor te presenta una calculadora basada en machine learning
+
+00:16:07.928 --> 00:16:11.786
+que predice infección periprotésica con un AUROC de 0.88 en su
+
+00:16:11.786 --> 00:16:15.457
+hospital de origen, pero no muestra datos de calibración ni
+
+00:16:15.457 --> 00:16:19.376
+validación fuera de ese centro. ¿Cuál es tu evaluación crítica?
+
+00:16:21.626 --> 00:16:25.850
+Es incompleta: sin validación externa ni curva de calibración en tu
+
+00:16:25.850 --> 00:16:30.074
+población, el modelo puede sobreestimar o subestimar severamente el
+
+00:16:30.074 --> 00:16:33.982
+riesgo real. La discriminación interna suele ser optimista; la
+
+00:16:33.982 --> 00:16:37.071
+utilidad clínica exige validación externa y buena
+
+00:16:37.071 --> 00:16:39.403
+calibración en la población objetivo.
+
+00:16:39.763 --> 00:16:42.976
+¿Qué evento histórico demostró de forma contundente el valor
+
+00:16:42.976 --> 00:16:46.510
+irreemplazable de los registros nacionales de artroplastia para la
+
+00:16:46.510 --> 00:16:47.741
+seguridad del paciente?
+
+00:16:49.991 --> 00:16:54.202
+La detección temprana del fracaso acelerado de prótesis metal-metal
+
+00:16:54.202 --> 00:16:58.035
+de gran diámetro en Australia y Reino Unido años antes de los
+
+00:16:58.035 --> 00:17:02.120
+ensayos tradicionales. Los registros nacionales con captura &gt;90 %
+
+00:17:02.120 --> 00:17:06.268
+detectaron el exceso de revisiones de prótesis MoM tempranamente y
+
+00:17:06.268 --> 00:17:08.594
+motivaron alertas y retiros globales.
+
+00:17:08.954 --> 00:17:13.495
+En una guardia nocturna de urgencias, el software de IA de cribado
+
+00:17:13.495 --> 00:17:18.036
+radiográfico marca como &#x27;sin fractura&#x27; la radiografía AP de cadera
+
+00:17:18.036 --> 00:17:20.376
+de una mujer de 82 años con caída,
+
+00:17:20.376 --> 00:17:23.197
+acortamiento y dolor intenso en la ingle.
+
+00:17:23.197 --> 00:17:25.261
+¿Cuál es la conducta correcta?
+
+00:17:27.511 --> 00:17:31.706
+Explorar cuidadosamente, revisar proyecciones adicionales y
+
+00:17:31.706 --> 00:17:35.617
+solicitar TC o RM de cadera ante alta sospecha clínica,
+
+00:17:35.617 --> 00:17:40.167
+evitando el sesgo de automatización. La IA es un segundo lector;
+
+00:17:40.167 --> 00:17:43.438
+jamás debe anular un cuadro clínico clásico de
+
+00:17:43.438 --> 00:17:45.286
+fractura oculta de cadera.
+
+00:17:45.646 --> 00:17:49.334
+¿Cuál de las siguientes variables es obligatoria en un registro
+
+00:17:49.334 --> 00:17:53.140
+institucional de artroplastia para responder eficazmente ante una
+
+00:17:53.140 --> 00:17:55.540
+alerta sanitaria (recall) de un implante?
+
+00:17:57.790 --> 00:18:02.002
+El identificador único (UDI), marca, modelo y número de lote de
+
+00:18:02.002 --> 00:18:05.411
+cada componente implantado vinculado al expediente.
+
+00:18:05.411 --> 00:18:09.824
+La trazabilidad exacta por UDI/lote permite identificar en minutos
+
+00:18:09.824 --> 00:18:12.565
+qué pacientes portan un componente sujeto
+
+00:18:12.565 --> 00:18:14.436
+a alerta de tecnovigilancia.
+
+00:18:14.796 --> 00:18:18.729
+Según los grandes registros nacionales (NJR, AOANJRR, SAR),
+
+00:18:18.729 --> 00:18:22.929
+¿qué hallazgo ha modificado la selección de fijación femoral en
+
+00:18:22.929 --> 00:18:26.995
+artroplastia total de cadera en pacientes mayores de 75 años?
+
+00:18:29.245 --> 00:18:32.723
+Los vástagos cementados muestran menor riesgo de fractura
+
+00:18:32.723 --> 00:18:36.505
+periprotésica temprana y menor tasa global de revisión en este
+
+00:18:36.505 --> 00:18:39.251
+grupo etario. En hueso osteoporótico anciano,
+
+00:18:39.251 --> 00:18:42.789
+la fijación cementada distribuye mejor las cargas y reduce
+
+00:18:42.789 --> 00:18:46.328
+significativamente las fracturas periprotésicas tempranas.
+
+00:18:46.688 --> 00:18:50.414
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:18:50.834 --> 00:18:54.249
+La inteligencia artificial no reemplaza al ortopedista,
+
+00:18:54.249 --> 00:18:58.224
+pero el ortopedista que sabe auditar datos y leer registros toma
+
+00:18:58.224 --> 00:19:02.136
+decisiones infinitamente más seguras que quien se guía solo por
+
+00:19:02.136 --> 00:19:06.297
+folletos comerciales. Mide tus resultados, exige trazabilidad UDI y
+
+00:19:06.297 --> 00:19:08.408
+valida siempre con juicio clínico.

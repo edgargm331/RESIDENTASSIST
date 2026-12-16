@@ -1,0 +1,967 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.755
+Un ECA financiado por el fabricante declara &#x27;superioridad
+
+00:00:03.755 --> 00:00:07.906
+significativa&#x27; de una placa costosa, pero su desenlace primario
+
+00:00:07.906 --> 00:00:12.254
+tuvo p = 0.34, destacó un subgrupo secundario inferior a la MCID y
+
+00:00:12.254 --> 00:00:16.668
+perdió 21 % de los pacientes: ¿cómo diseccionas este artículo y qué
+
+00:00:16.668 --> 00:00:21.082
+exige un metaanálisis en red confiable? Arrancamos el último bloque
+
+00:00:21.082 --> 00:00:25.496
+de tu residencia de cuarto año, dedicado a investigación, docencia,
+
+00:00:25.496 --> 00:00:29.448
+liderazgo y certificación. En este primer tema afilaremos tu
+
+00:00:29.448 --> 00:00:33.731
+lectura crítica y bioestadística avanzada para que nunca te dejes
+
+00:00:33.731 --> 00:00:36.761
+engañar por un valor de p atractivo ni por una
+
+00:00:36.761 --> 00:00:38.672
+cohorte sesgada de implantes.
+
+00:00:39.252 --> 00:00:42.830
+Comencemos por los ensayos clínicos aleatorizados en cirugía: por
+
+00:00:42.830 --> 00:00:46.023
+qué el cegamiento y la curva de aprendizaje exigen diseños
+
+00:00:46.023 --> 00:00:49.547
+especiales como los ensayos basados en pericia y el análisis por
+
+00:00:49.547 --> 00:00:50.648
+intención de tratar.
+
+00:00:51.068 --> 00:00:54.840
+Aunque el ensayo clínico aleatorizado (ECA) es el estándar de oro
+
+00:00:54.840 --> 00:00:58.381
+para inferencia causal porque equilibra factores de confusión
+
+00:00:58.381 --> 00:01:00.586
+conocidos y desconocidos entre grupos,
+
+00:01:00.586 --> 00:01:03.430
+los ECA quirúrgicos enfrentan desafíos únicos que
+
+00:01:03.430 --> 00:01:05.577
+no existen en ensayos farmacológicos.
+
+00:01:06.017 --> 00:01:09.794
+Primero, el cegamiento del cirujano casi nunca es posible; no
+
+00:01:09.794 --> 00:01:13.942
+obstante, los ensayos quirúrgicos de alta calidad SÍ pueden y deben
+
+00:01:13.942 --> 00:01:16.852
+cegar al evaluador independiente de desenlaces,
+
+00:01:16.852 --> 00:01:20.629
+al estadístico y —en cirugías artroscópicas seleccionadas— al
+
+00:01:20.629 --> 00:01:23.353
+paciente mediante protocolos estandarizados.
+
+00:01:23.793 --> 00:01:27.474
+Segundo, la &#x27;curva de aprendizaje diferencial&#x27;: si un ensayo
+
+00:01:27.474 --> 00:01:31.401
+compara una técnica clásica que todos dominan contra una técnica
+
+00:01:31.401 --> 00:01:34.408
+nueva que los cirujanos apenas están aprendiendo,
+
+00:01:34.408 --> 00:01:38.274
+los resultados sesgan injustamente contra la técnica nueva; los
+
+00:01:38.274 --> 00:01:41.464
+ensayos &#x27;basados en pericia&#x27; (expertise-based RCTs),
+
+00:01:41.464 --> 00:01:45.391
+donde cada paciente es operado por un especialista experto en el
+
+00:01:45.391 --> 00:01:47.662
+brazo asignado, resuelven este sesgo.
+
+00:01:48.102 --> 00:01:51.186
+Tercero, los cruces entre brazos (crossover, p. ej.
+
+00:01:51.186 --> 00:01:54.997
+pacientes aleatorizados a manejo conservador de hernia discal o
+
+00:01:54.997 --> 00:01:58.686
+rotura de manguito que finalmente piden cirugía): el análisis
+
+00:01:58.686 --> 00:02:02.315
+primario obligatorio debe ser por Intención de Tratar (ITT),
+
+00:02:02.315 --> 00:02:06.367
+manteniendo a cada paciente en su grupo asignado originalmente para
+
+00:02:06.367 --> 00:02:08.907
+preservar la aleatorización, complementado
+
+00:02:08.907 --> 00:02:10.661
+con análisis de sensibilidad.
+
+00:02:11.101 --> 00:02:15.286
+Un ECA quirúrgico bien ejecutado (como los estudios FAITH, HEALTH,
+
+00:02:15.286 --> 00:02:18.584
+PROFHER o DRAFFT) define un único desenlace primario
+
+00:02:18.584 --> 00:02:22.768
+preespecificado en su protocolo público (ClinicalTrials.gov) antes
+
+00:02:22.768 --> 00:02:24.734
+de reclutar al primer paciente,
+
+00:02:24.734 --> 00:02:27.841
+evitando la &#x27;pesca de significancia&#x27; (p-hacking).
+
+00:02:28.281 --> 00:02:31.817
+También es fundamental revisar el ocultamiento de la asignación
+
+00:02:31.817 --> 00:02:34.117
+aleatoria (allocation concealment, p. ej.
+
+00:02:34.117 --> 00:02:37.765
+sistema web centralizado en vez de sobres no opacos o alternancia
+
+00:02:37.765 --> 00:02:40.291
+por día de la semana): sin ocultamiento real,
+
+00:02:40.291 --> 00:02:43.658
+los investigadores pueden sesgar quién entra en cada grupo y
+
+00:02:43.658 --> 00:02:46.632
+sobreestimar el efecto del tratamiento hasta en 30 %.
+
+00:02:47.072 --> 00:02:50.495
+Pasemos a los sesgos más frecuentes en cohortes de implantes
+
+00:02:50.495 --> 00:02:54.089
+ortopédicos: confusión por indicación, pérdida de seguimiento y
+
+00:02:54.089 --> 00:02:56.713
+riesgo competitivo en curvas de supervivencia.
+
+00:02:57.133 --> 00:03:00.567
+La mayor parte de la literatura ortopédica está compuesta por
+
+00:03:00.567 --> 00:03:04.057
+series de casos y cohortes observacionales de implantes; saber
+
+00:03:04.057 --> 00:03:05.914
+detectar sus sesgos estructurales
+
+00:03:05.914 --> 00:03:07.997
+evita aceptar conclusiones engañosas.
+
+00:03:08.437 --> 00:03:12.319
+El &#x27;sesgo de confusión por indicación&#x27; (confounding by indication)
+
+00:03:12.319 --> 00:03:15.908
+ocurre cuando los cirujanos asignan los casos más sencillos o
+
+00:03:15.908 --> 00:03:19.437
+pacientes más sanos al implante nuevo y reservan el implante
+
+00:03:19.437 --> 00:03:23.379
+convencional para pacientes complejos u osteoporóticos; los métodos
+
+00:03:23.379 --> 00:03:27.261
+como el emparejamiento por puntaje de propensión (propensity score
+
+00:03:27.261 --> 00:03:29.203
+matching) atenúan sesgos medidos,
+
+00:03:29.203 --> 00:03:31.673
+pero nunca eliminan confusores no medidos.
+
+00:03:32.113 --> 00:03:35.838
+El sesgo de desgaste o pérdida de seguimiento (attrition bias)
+
+00:03:35.838 --> 00:03:39.622
+invalida las series ortopédicas cuando se pierde &gt;15–20 % de la
+
+00:03:39.622 --> 00:03:43.466
+cohorte: los pacientes que no regresan a consulta con frecuencia
+
+00:03:43.466 --> 00:03:47.431
+son precisamente quienes tuvieron peor evolución o se revisaron en
+
+00:03:47.431 --> 00:03:50.014
+otro hospital (&#x27;regla del peor escenario&#x27;).
+
+00:03:50.454 --> 00:03:54.136
+El sesgo de tiempo inmortal (immortal time bias) y el sesgo de
+
+00:03:54.136 --> 00:03:57.640
+selección por diseño (estudios realizados únicamente por el
+
+00:03:57.640 --> 00:04:01.560
+cirujano inventor de la prótesis) sobreestiman sistemáticamente la
+
+00:04:01.560 --> 00:04:04.648
+supervivencia real frente a la práctica comunitaria.
+
+00:04:05.088 --> 00:04:08.466
+En el análisis de supervivencia de artroplastias en adultos
+
+00:04:08.466 --> 00:04:12.302
+mayores, el estimador de Kaplan-Meier asume censura no informativa;
+
+00:04:12.302 --> 00:04:15.280
+cuando una proporción importante muere sin revisión,
+
+00:04:15.280 --> 00:04:19.059
+debe reportarse la función de incidencia acumulada mediante riesgo
+
+00:04:19.059 --> 00:04:22.723
+competitivo (Aalen-Johansen) junto con el número de pacientes en
+
+00:04:22.723 --> 00:04:24.212
+riesgo al pie de la curva.
+
+00:04:24.652 --> 00:04:28.243
+En estudios que analizan caderas o rodillas bilaterales del mismo
+
+00:04:28.243 --> 00:04:31.944
+paciente, tratar ambas extremidades como observaciones estadísticas
+
+00:04:31.944 --> 00:04:35.259
+independientes viola el supuesto de independencia y estrecha
+
+00:04:35.259 --> 00:04:38.850
+artificialmente los intervalos de confianza; se requieren modelos
+
+00:04:38.850 --> 00:04:41.999
+mixtos o análisis ajustados por conglomerado de paciente.
+
+00:04:42.439 --> 00:04:46.290
+Ahora abordemos la distinción más importante de la medicina basada
+
+00:04:46.290 --> 00:04:50.199
+en evidencia moderna: significancia estadística frente a relevancia
+
+00:04:50.199 --> 00:04:53.466
+clínica real mediante MCID, PASS e Índice de Fragilidad.
+
+00:04:53.886 --> 00:04:58.390
+Un error ubicuo al leer literatura ortopédica es equiparar una p
+
+00:04:58.390 --> 00:05:02.964
+&lt;0.05 con un resultado clínicamente importante: en bases de datos
+
+00:05:02.964 --> 00:05:05.849
+masivas de decenas de miles de pacientes,
+
+00:05:05.849 --> 00:05:10.352
+diferencias diminutas e imperceptibles (como 1.5° de flexión o 2
+
+00:05:10.352 --> 00:05:14.926
+puntos en una escala de 100) alcanzan p &lt;0.001 sin aportar ningún
+
+00:05:14.926 --> 00:05:17.460
+beneficio percibido por el paciente.
+
+00:05:17.900 --> 00:05:21.645
+Para evaluar la relevancia clínica real se utilizan umbrales
+
+00:05:21.645 --> 00:05:25.328
+centrados en el paciente: la Diferencia Mínima Clínicamente
+
+00:05:25.328 --> 00:05:29.511
+Importante (MCID, cambio mínimo que el paciente nota como mejoría),
+
+00:05:29.511 --> 00:05:33.319
+el Beneficio Clínico Sustancial (SCB) y el Estado Sintomático
+
+00:05:33.319 --> 00:05:37.502
+Aceptable para el Paciente (PASS, umbral absoluto de satisfacción).
+
+00:05:37.942 --> 00:05:42.479
+Evaluar siempre el Intervalo de Confianza del 95 % (IC 95 %) en
+
+00:05:42.479 --> 00:05:47.161
+lugar de mirar únicamente el valor de p: el IC 95 % muestra tanto
+
+00:05:47.161 --> 00:05:51.483
+la magnitud del efecto como la precisión (o imprecisión) del
+
+00:05:51.483 --> 00:05:56.093
+estimado y permite ver si todo el intervalo supera o no la MCID.
+
+00:05:56.533 --> 00:05:59.186
+El Índice de Fragilidad (Fragility Index,
+
+00:05:59.186 --> 00:06:03.392
+FI) cuantifica cuántos pacientes del grupo con mejores resultados
+
+00:06:03.392 --> 00:06:07.469
+tendrían que cambiar de estado (de &#x27;sin evento&#x27; a &#x27;con evento&#x27;)
+
+00:06:07.469 --> 00:06:11.480
+para que una diferencia estadísticamente significativa deje de
+
+00:06:11.480 --> 00:06:15.751
+serlo (p &gt;=0.05); en ensayos ortopédicos publicados en revistas de
+
+00:06:15.751 --> 00:06:19.439
+alto impacto, la mediana del FI es sorprendentemente baja
+
+00:06:19.439 --> 00:06:23.581
+(frecuentemente 2 a 4 pacientes), incluso menor que el número de
+
+00:06:23.581 --> 00:06:25.975
+pacientes perdidos en el seguimiento.
+
+00:06:26.415 --> 00:06:31.306
+El Índice de Fragilidad Inverso (RFI) aplica el mismo concepto a
+
+00:06:31.306 --> 00:06:35.816
+ensayos &#x27;negativos&#x27; (p &gt;=0.05), recordando que &#x27;ausencia de
+
+00:06:35.816 --> 00:06:40.861
+evidencia de diferencia&#x27; por bajo poder estadístico (error tipo II
+
+00:06:40.861 --> 00:06:44.682
+o beta) no equivale a &#x27;evidencia de equivalencia&#x27;.
+
+00:06:45.122 --> 00:06:47.777
+Al comparar estudios que utilizan escalas
+
+00:06:47.777 --> 00:06:49.654
+funcionales distintas (p. ej.
+
+00:06:49.854 --> 00:06:53.818
+KOOS, Oxford, WOMAC o Lysholm), conocer si la herramienta tiene
+
+00:06:53.818 --> 00:06:57.844
+efecto techo (muchos pacientes alcanzan el puntaje máximo pese a
+
+00:06:57.844 --> 00:07:01.430
+diferencias finas en deporte) evita malinterpretar falsas
+
+00:07:01.430 --> 00:07:03.066
+igualdades entre técnicas.
+
+00:07:03.506 --> 00:07:06.702
+Revisemos también cómo auditar ensayos de no inferioridad,
+
+00:07:06.702 --> 00:07:09.897
+el margen delta y las reglas de los modelos multivariados.
+
+00:07:10.317 --> 00:07:14.110
+Muchos ensayos ortopédicos modernos (como comparar profilaxis con
+
+00:07:14.110 --> 00:07:17.787
+aspirina frente a anticoagulantes o telerehabilitación frente a
+
+00:07:17.787 --> 00:07:21.580
+terapia presencial) son ensayos de NO INFERIORIDAD: buscan probar
+
+00:07:21.580 --> 00:07:25.315
+que una intervención más segura, sencilla o económica no es peor
+
+00:07:25.315 --> 00:07:27.416
+que el estándar por más de un margen
+
+00:07:27.416 --> 00:07:29.458
+clínico predefinido (margen delta).
+
+00:07:29.898 --> 00:07:33.606
+Al leer un ensayo de no inferioridad, el punto más crítico a
+
+00:07:33.606 --> 00:07:37.251
+auditar es el margen delta: si los autores eligen un margen
+
+00:07:37.251 --> 00:07:41.144
+absurdamente amplio (p. ej. aceptar hasta 10 % más de infección
+
+00:07:41.144 --> 00:07:45.036
+profunda como &#x27;no inferior&#x27;), el ensayo declarará falsamente no
+
+00:07:45.036 --> 00:07:48.002
+inferioridad pese a un daño inaceptable; además,
+
+00:07:48.002 --> 00:07:52.018
+en no inferioridad deben reportarse tanto el análisis ITT como el
+
+00:07:52.018 --> 00:07:53.748
+análisis por protocolo (PP).
+
+00:07:54.188 --> 00:07:58.784
+El cálculo previo del tamaño muestral requiere definir el error
+
+00:07:58.784 --> 00:08:03.599
+tipo I (alfa, habitualmente 0.05), el poder estadístico (1 - beta,
+
+00:08:03.599 --> 00:08:08.341
+mínimo 80 % o 90 %) y la diferencia mínima clínicamente relevante
+
+00:08:08.341 --> 00:08:11.041
+esperada; los estudios subpotenciados
+
+00:08:11.041 --> 00:08:13.740
+producen falsos negativos frecuentes.
+
+00:08:14.180 --> 00:08:18.156
+En modelos de regresión multivariada (logística para desenlaces
+
+00:08:18.156 --> 00:08:22.194
+binarios como infección -&gt; Odds Ratio; riesgos proporcionales de
+
+00:08:22.194 --> 00:08:24.908
+Cox para tiempo al evento -&gt; Hazard Ratio),
+
+00:08:24.908 --> 00:08:29.073
+debe verificarse la regla de eventos por variable (idealmente &gt;=10
+
+00:08:29.073 --> 00:08:31.534
+eventos por cada predictor introducido)
+
+00:08:31.534 --> 00:08:33.932
+para evitar sobreajuste (overfitting).
+
+00:08:34.372 --> 00:08:38.603
+Recuerda además que el Odds Ratio (OR) solo aproxima al Riesgo
+
+00:08:38.603 --> 00:08:43.176
+Relativo (RR) cuando el evento es raro (&lt;10 %); cuando un desenlace
+
+00:08:43.176 --> 00:08:45.770
+es frecuente (p. ej. 40 % de rigidez),
+
+00:08:45.770 --> 00:08:49.524
+interpretar el OR como si fuera riesgo relativo exagera
+
+00:08:49.524 --> 00:08:52.527
+dramáticamente la magnitud de la asociación.
+
+00:08:52.967 --> 00:08:56.793
+Asimismo, probar decenas de comparaciones secundarias sin
+
+00:08:56.793 --> 00:09:01.157
+corrección por multiplicidad (como ajuste de Bonferroni o tasa de
+
+00:09:01.157 --> 00:09:05.520
+falsos descubrimientos) garantiza que al menos una de cada veinte
+
+00:09:05.520 --> 00:09:09.884
+pruebas resulte falsamente significativa (p &lt;0.05) por puro azar.
+
+00:09:10.324 --> 00:09:13.891
+Después exploraremos los metaanálisis tradicionales y los
+
+00:09:13.891 --> 00:09:17.897
+metaanálisis en red o NMA, aprendiendo a revisar heterogeneidad,
+
+00:09:17.897 --> 00:09:19.775
+transitividad y certeza GRADE.
+
+00:09:20.195 --> 00:09:23.747
+Un metaanálisis no convierte mágicamente estudios primarios
+
+00:09:23.747 --> 00:09:26.697
+sesgados en verdad científica (&#x27;basura que entra,
+
+00:09:26.697 --> 00:09:30.431
+basura que sale&#x27;): siempre debe evaluarse primero el riesgo de
+
+00:09:30.431 --> 00:09:34.103
+sesgo de los estudios incluidos (herramienta RoB 2 para ECA o
+
+00:09:34.103 --> 00:09:36.572
+ROBINS-I para estudios no aleatorizados).
+
+00:09:37.012 --> 00:09:40.017
+Al leer un gráfico de bosque (forest plot),
+
+00:09:40.017 --> 00:09:44.001
+revisa la heterogeneidad estadística (I²: &gt;50–75 % indica
+
+00:09:44.001 --> 00:09:48.473
+heterogeneidad sustancial que exige investigar causas clínicas y
+
+00:09:48.473 --> 00:09:52.946
+usar modelos de efectos aleatorios en vez de efectos fijos) y el
+
+00:09:52.946 --> 00:09:55.462
+gráfico en embudo (funnel plot) para
+
+00:09:55.462 --> 00:09:57.628
+sospechar sesgo de publicación.
+
+00:09:58.068 --> 00:10:01.013
+El Metaanálisis en Red (Network Meta-Analysis,
+
+00:10:01.013 --> 00:10:05.174
+NMA) permite comparar simultáneamente tres o más tratamientos (p.
+
+00:10:05.174 --> 00:10:09.207
+ej. placa bloqueada vs clavo endomedular vs hemiartroplastia vs
+
+00:10:09.207 --> 00:10:12.984
+prótesis reversa en fractura de húmero proximal) combinando
+
+00:10:12.984 --> 00:10:15.352
+comparaciones directas e indirectas a
+
+00:10:15.352 --> 00:10:17.337
+través de comparadores comunes.
+
+00:10:17.777 --> 00:10:21.845
+La validez de un NMA depende estrictamente de dos supuestos: 1)
+
+00:10:21.845 --> 00:10:26.171
+Transitividad (las poblaciones y gravedad clínica de los estudios A
+
+00:10:26.171 --> 00:10:29.981
+vs B y B vs C deben ser comparables); y 2) Consistencia (la
+
+00:10:29.981 --> 00:10:33.081
+evidencia directa e indirecta en bucles cerrados
+
+00:10:33.081 --> 00:10:35.986
+debe concordar sin incoherencia estadística).
+
+00:10:36.426 --> 00:10:40.372
+Cuidado con las clasificaciones probabilísticas SUCRA de los NMA:
+
+00:10:40.372 --> 00:10:44.318
+un tratamiento puede aparecer &#x27;en primer lugar del ranking SUCRA&#x27;
+
+00:10:44.318 --> 00:10:48.386
+basado en un solo estudio pequeño con certeza GRADE muy baja; jamás
+
+00:10:48.386 --> 00:10:51.785
+leas el ranking sin verificar el nivel de certeza GRADE.
+
+00:10:52.225 --> 00:10:55.725
+Otra señal de calidad en revisiones sistemáticas ortopédicas es
+
+00:10:55.725 --> 00:10:59.281
+revisar si la búsqueda se registró prospectivamente en PROSPERO,
+
+00:10:59.281 --> 00:11:02.893
+si dos revisores extrajeron los datos de forma independiente y si
+
+00:11:02.893 --> 00:11:05.726
+los análisis de sensibilidad excluyeron los ensayos
+
+00:11:05.726 --> 00:11:07.115
+con alto riesgo de sesgo.
+
+00:11:07.555 --> 00:11:10.719
+Y cerraremos con un método estructurado de cinco pasos para
+
+00:11:10.719 --> 00:11:14.152
+diseccionar cualquier artículo ortopédico en cinco minutos en tu
+
+00:11:14.152 --> 00:11:16.029
+sesión bibliográfica o consultorio.
+
+00:11:16.449 --> 00:11:19.840
+Paso 1 (Relevancia y conflicto de interés): lee el título,
+
+00:11:19.840 --> 00:11:23.641
+la pregunta PICO exacta y la sección de financiamiento/conflictos
+
+00:11:23.641 --> 00:11:26.330
+de interés al final antes de dejarte persuadir
+
+00:11:26.330 --> 00:11:28.318
+por las conclusiones del abstract.
+
+00:11:28.758 --> 00:11:32.920
+Paso 2 (Validez interna en Métodos): verifica diseño,
+
+00:11:32.920 --> 00:11:36.767
+aleatorización oculta, cegamiento de evaluadores,
+
+00:11:36.767 --> 00:11:42.028
+registro previo del desenlace primario, tasa de seguimiento (&gt;80–85
+
+00:11:42.028 --> 00:11:44.227
+%) y manejo de cruces (ITT).
+
+00:11:44.667 --> 00:11:49.476
+Paso 3 (Magnitud y fragilidad en Resultados): mira el desenlace
+
+00:11:49.476 --> 00:11:53.826
+primario, el tamaño real del efecto en unidades clínicas,
+
+00:11:53.826 --> 00:11:57.413
+el IC 95 %, el NNT (número necesario a tratar),
+
+00:11:57.413 --> 00:12:01.764
+el NNH (número necesario para dañar) y si supera la MCID.
+
+00:12:02.204 --> 00:12:06.288
+Paso 4 (Cuidado con los subgrupos y el &#x27;spin&#x27;): desconfía de
+
+00:12:06.288 --> 00:12:10.507
+artículos cuyo desenlace primario fue negativo pero el resumen
+
+00:12:10.507 --> 00:12:14.863
+enfatiza un análisis de subgrupo secundario no preespecificado o
+
+00:12:14.863 --> 00:12:17.926
+usa frases engañosas como &#x27;tendencia hacia la
+
+00:12:17.926 --> 00:12:19.695
+significancia&#x27; (p = 0.08).
+
+00:12:20.135 --> 00:12:24.403
+Paso 5 (Validez externa / aplicabilidad): pregúntate si tu paciente
+
+00:12:24.403 --> 00:12:26.950
+en México comparte edad, comorbilidades,
+
+00:12:26.950 --> 00:12:30.963
+disponibilidad de implantes y volumen quirúrgico del centro del
+
+00:12:30.963 --> 00:12:33.829
+estudio antes de cambiar tu conducta clínica.
+
+00:12:34.269 --> 00:12:38.073
+Practicar este esquema de 5 pasos en cada sesión bibliográfica del
+
+00:12:38.073 --> 00:12:41.763
+servicio convierte a los residentes en consumidores exigentes de
+
+00:12:41.763 --> 00:12:45.509
+evidencia, inmunes al mercadeo disfrazado de ciencia y capaces de
+
+00:12:45.509 --> 00:12:47.642
+defender decisiones clínicas sólidas.
+
+00:12:48.082 --> 00:12:50.731
+Vamos a ponerlo a prueba en un caso.
+
+00:12:50.731 --> 00:12:54.262
+Sesión bibliográfica R4: diseccionando un ensayo
+
+00:12:54.262 --> 00:12:56.984
+sobre una técnica quirúrgica costosa.
+
+00:12:57.404 --> 00:13:01.391
+Diriges la sesión bibliográfica semanal del servicio.
+
+00:13:01.391 --> 00:13:06.206
+Un residente presenta un ECA recién publicado (financiado por el
+
+00:13:06.206 --> 00:13:11.171
+fabricante) que compara una placa bloqueada especial de alto costo
+
+00:13:11.171 --> 00:13:15.759
+frente a un clavo intramedular estándar en fracturas de tibia
+
+00:13:15.759 --> 00:13:20.499
+distal (n = 84 pacientes). El resumen concluye: &#x27;La nueva placa
+
+00:13:20.499 --> 00:13:25.163
+demostró superioridad funcional significativa&#x27;. Al revisar los
+
+00:13:25.163 --> 00:13:29.601
+métodos y resultados observas que: 1) el desenlace primario
+
+00:13:29.601 --> 00:13:34.491
+(puntaje funcional a 12 meses) tuvo p = 0.34 (sin diferencia); 2)
+
+00:13:34.491 --> 00:13:39.531
+un subgrupo secundario no preespecificado mostró 3 puntos más con p
+
+00:13:39.531 --> 00:13:44.496
+= 0.04 (MCID = 12 puntos); y 3) hubo 18 pacientes perdidos al año.
+
+00:13:44.496 --> 00:13:47.129
+¿Cuál es tu veredicto metodológico?
+
+00:13:47.829 --> 00:13:52.792
+Primera opción. Señalar que el ensayo es NEGATIVO en su desenlace
+
+00:13:52.792 --> 00:13:57.450
+primario (p = 0.34), presenta &#x27;spin&#x27; editorial al destacar un
+
+00:13:57.450 --> 00:14:02.183
+subgrupo secundario irrelevante (&lt;MCID), sufre alta pérdida de
+
+00:14:02.183 --> 00:14:06.993
+seguimiento (&gt;21 %) y tiene conflicto de interés financiero: NO
+
+00:14:06.993 --> 00:14:09.208
+justifica cambiar el estándar
+
+00:14:09.628 --> 00:14:14.871
+Segunda opción. Adoptar inmediatamente la nueva placa porque el
+
+00:14:14.871 --> 00:14:19.699
+resumen dice &#x27;superioridad significativa&#x27; y tiene p = 0.04
+
+00:14:20.119 --> 00:14:24.298
+Opción 3. Concluir que el clavo intramedular es superior solo
+
+00:14:24.298 --> 00:14:27.175
+porque el ensayo tuvo conflicto de interés
+
+00:14:29.425 --> 00:14:33.957
+Me quedo con la primera opción. Lectura crítica de nivel
+
+00:14:33.957 --> 00:14:38.975
+especialista. Identificaste desenlace primario negativo, spin,
+
+00:14:38.975 --> 00:14:43.587
+irrelevancia clínica (&lt;MCID) y sesgo de desgaste (&gt;20 %).
+
+00:14:43.947 --> 00:14:47.705
+Caíste en la trampa del &#x27;spin&#x27;: jamás decidas por el abstract sin
+
+00:14:47.705 --> 00:14:50.132
+comprobar el desenlace primario y la MCID.
+
+00:14:50.572 --> 00:14:53.533
+El conflicto de interés exige escrutinio estricto,
+
+00:14:53.533 --> 00:14:57.026
+pero un ensayo negativo con alta pérdida indica ausencia de
+
+00:14:57.026 --> 00:15:00.579
+superioridad demostrada, no superioridad inversa automática.
+
+00:15:01.019 --> 00:15:04.948
+Un adscrito te pregunta cómo evaluarías mejor si existe ventaja
+
+00:15:04.948 --> 00:15:07.754
+real entre tres opciones (placa convencional,
+
+00:15:07.754 --> 00:15:11.745
+clavo intramedular y fijación externa híbrida) combinando varios
+
+00:15:11.745 --> 00:15:15.736
+ECA publicados. ¿Qué herramienta metodológica propones y qué dos
+
+00:15:15.736 --> 00:15:18.729
+supuestos debes verificar obligatoriamente antes
+
+00:15:18.729 --> 00:15:19.976
+de creer su ranking?
+
+00:15:20.676 --> 00:15:25.220
+Primera opción. Un Metaanálisis en Red (NMA) de ECA con evaluación
+
+00:15:25.220 --> 00:15:29.696
+RoB 2 y certeza GRADE, verificando estrictamente los supuestos de
+
+00:15:29.696 --> 00:15:34.033
+transitividad (poblaciones comparables) y consistencia (acuerdo
+
+00:15:34.033 --> 00:15:36.512
+entre evidencia directa e indirecta)
+
+00:15:36.932 --> 00:15:40.661
+Segunda opción. Un metaanálisis simple sumando solo series
+
+00:15:40.661 --> 00:15:44.968
+retrospectivas sin grupo control y ordenando por año de publicación
+
+00:15:45.388 --> 00:15:50.331
+Opción 3. Un NMA guiándote únicamente por el porcentaje SUCRA sin
+
+00:15:50.331 --> 00:15:53.449
+revisar riesgo de sesgo ni heterogeneidad
+
+00:15:55.699 --> 00:15:59.277
+Me quedo con la primera opción. Respuesta brillante.
+
+00:15:59.277 --> 00:16:03.681
+Integras el método adecuado para múltiples comparaciones con sus
+
+00:16:03.681 --> 00:16:06.503
+criterios reales de validez metodológica.
+
+00:16:06.863 --> 00:16:10.518
+Incorrecto: combinar series sin control multiplica sesgos y no
+
+00:16:10.518 --> 00:16:13.642
+permite comparar tres intervenciones simultáneamente.
+
+00:16:14.082 --> 00:16:17.387
+Peligroso: el ranking SUCRA sin evaluar certeza GRADE,
+
+00:16:17.387 --> 00:16:20.876
+transitividad ni consistencia puede posicionar primero un
+
+00:16:20.876 --> 00:16:22.529
+tratamiento mal respaldado.
+
+00:16:22.969 --> 00:16:28.162
+Sesión bibliográfica magistral. Desenmascaraste el spin editorial,
+
+00:16:28.162 --> 00:16:33.041
+diferenciaste p &lt;0.05 de relevancia clínica (MCID) y aplicaste
+
+00:16:33.041 --> 00:16:36.267
+rigor metodológico a metaanálisis en red.
+
+00:16:36.627 --> 00:16:41.238
+Un ensayo clínico multicéntrico de 4,000 pacientes compara dos
+
+00:16:41.238 --> 00:16:46.221
+diseños de vástago femoral y reporta a 2 años una diferencia de 1.8
+
+00:16:46.221 --> 00:16:49.567
+puntos en el puntaje de Harris (escala 0–100,
+
+00:16:49.567 --> 00:16:54.178
+MCID = 10 puntos) con p = 0.002 a favor del implante nuevo que
+
+00:16:54.178 --> 00:16:58.119
+cuesta el doble. ¿Cuál es la interpretación correcta?
+
+00:17:00.369 --> 00:17:04.583
+El resultado es estadísticamente significativo por el gran tamaño
+
+00:17:04.583 --> 00:17:08.927
+muestral, pero NO es clínicamente relevante al estar muy por debajo
+
+00:17:08.927 --> 00:17:11.261
+de la MCID. En muestras muy grandes,
+
+00:17:11.261 --> 00:17:15.474
+diferencias clínicamente triviales alcanzan p &lt;0.01; siempre debe
+
+00:17:15.474 --> 00:17:18.521
+compararse el tamaño del efecto contra la MCID.
+
+00:17:18.881 --> 00:17:23.251
+Un ECA publicado sobre reparación de tendón de Aquiles encuentra
+
+00:17:23.251 --> 00:17:27.074
+menos rerroturas con la técnica quirúrgica A (p = 0.03),
+
+00:17:27.074 --> 00:17:31.307
+con un Índice de Fragilidad de 2 y 14 pacientes perdidos en el
+
+00:17:31.307 --> 00:17:35.608
+seguimiento. ¿Qué concluyes sobre la robustez de este hallazgo?
+
+00:17:37.858 --> 00:17:41.735
+Es un resultado estadísticamente muy frágil: bastarían 2 eventos
+
+00:17:41.735 --> 00:17:45.067
+distintos entre los 14 pacientes perdidos para revertir
+
+00:17:45.067 --> 00:17:49.004
+completamente la significancia. Cuando el Índice de Fragilidad es
+
+00:17:49.004 --> 00:17:51.488
+menor que las pérdidas en el seguimiento,
+
+00:17:51.488 --> 00:17:55.486
+el hallazgo depende de muy pocos casos y tiene alta incertidumbre.
+
+00:17:55.846 --> 00:18:00.701
+Un metaanálisis en red (NMA) compara cinco métodos de fijación en
+
+00:18:00.701 --> 00:18:05.257
+fractura de húmero proximal y ubica al método X como #1 en el
+
+00:18:05.257 --> 00:18:10.261
+ranking SUCRA (82 %), pero la tabla GRADE indica &#x27;certeza muy baja&#x27;
+
+00:18:10.261 --> 00:18:13.248
+por alto riesgo de sesgo e incoherencia.
+
+00:18:13.248 --> 00:18:16.012
+¿Cuál es la lectura crítica correcta?
+
+00:18:18.262 --> 00:18:22.211
+Tratar el ranking con máxima cautela: un SUCRA alto con certeza
+
+00:18:22.211 --> 00:18:25.721
+GRADE muy baja NO justifica cambiar la práctica clínica.
+
+00:18:25.721 --> 00:18:29.858
+SUCRA ordena probabilidades relativas sin incorporar la calidad de
+
+00:18:29.858 --> 00:18:32.742
+los estudios; siempre debe interpretarse junto
+
+00:18:32.742 --> 00:18:34.058
+con la certeza GRADE.
+
+00:18:34.418 --> 00:18:38.903
+Un ensayo de no inferioridad evalúa un protocolo antibiótico corto
+
+00:18:38.903 --> 00:18:42.844
+en fracturas expuestas fijando un margen delta de +12 % de
+
+00:18:42.844 --> 00:18:45.155
+infección profunda como aceptable.
+
+00:18:45.155 --> 00:18:48.280
+¿Qué defecto metodológico crítico identificas?
+
+00:18:50.530 --> 00:18:54.682
+El margen de no inferioridad delta es clínicamente demasiado amplio
+
+00:18:54.682 --> 00:18:58.834
+e inaceptable, lo que podría declarar falsamente &#x27;no inferior&#x27; a un
+
+00:18:58.834 --> 00:19:02.986
+esquema peligroso. Elegir un margen delta demasiado permisivo es la
+
+00:19:02.986 --> 00:19:06.084
+trampa clásica que invalida la utilidad clínica de
+
+00:19:06.084 --> 00:19:08.005
+los ensayos de no inferioridad.
+
+00:19:08.365 --> 00:19:13.382
+Si un tratamiento reduce el riesgo de trombosis venosa sintomática
+
+00:19:13.382 --> 00:19:18.398
+de 2 % a 1 % (reducción relativa de 50 % y reducción absoluta de 1
+
+00:19:18.398 --> 00:19:21.971
+%), ¿cuál es el Número Necesario a Tratar (NNT)
+
+00:19:21.971 --> 00:19:23.643
+para evitar un evento?
+
+00:19:25.893 --> 00:19:32.372
+NNT = 100 pacientes. NNT = 1 / Reducción Absoluta de Riesgo = 1 /
+
+00:19:32.372 --> 00:19:35.761
+0.01 = 100 pacientes tratados para
+
+00:19:35.761 --> 00:19:39.250
+prevenir una trombosis sintomática.
+
+00:19:39.610 --> 00:19:43.337
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:19:43.757 --> 00:19:47.645
+Leer críticamente es una destreza clínica tan importante como
+
+00:19:47.645 --> 00:19:51.151
+operar bien. Pregúntate siempre por la validez interna,
+
+00:19:51.151 --> 00:19:54.912
+el tamaño real del efecto, la fragilidad del resultado y si
+
+00:19:54.912 --> 00:19:58.227
+realmente beneficia al paciente que tienes enfrente.

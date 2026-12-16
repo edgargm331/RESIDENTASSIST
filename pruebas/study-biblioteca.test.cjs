@@ -4,7 +4,8 @@ const { buscar, coincide, miniatura } = require('../apps/study/biblioteca.js');
 const temasR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-r1-b' + n + '.json'));
 const temasR2 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-r2-b' + n + '.json'));
 const temasR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-r3-b' + n + '.json'));
-const temas = [...temasR1, ...temasR2, ...temasR3];
+const temasR4 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-r4-b' + n + '.json'));
+const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4];
 
 test('Biblioteca ordena por relevancia y busca cada término de forma independiente', () => {
   assert.equal(buscar(temas, 'ORTOPEDICA  historia')[0].tema.slug, 'evaluacion-historia-ortopedica');
@@ -14,6 +15,10 @@ test('Biblioteca ordena por relevancia y busca cada término de forma independie
   assert.equal(buscar(temas, 'Judet-Letournel')[0].tema.slug, 'r3-pel-acetabulo-clasificacion');
   assert.equal(buscar(temas, 'Mirels')[0].tema.slug, 'r3-onc-partes-blandas-metastasis');
   assert.equal(buscar(temas, 'Kaplan-Meier')[0].tema.slug, 'r3-ges-investigacion-bioestadistica');
+  assert.equal(buscar(temas, 'Paprosky')[0].tema.slug, 'r4-rev-cadera-defectos');
+  assert.equal(buscar(temas, 'hexapodos')[0].tema.slug, 'r4-rec-ilizarov-hexapodos');
+  assert.equal(buscar(temas, 'tecnovigilancia')[0].tema.slug, 'r4-ges-regulacion-cofepris');
+  assert.equal(buscar(temas, 'CMOT')[0].tema.slug, 'r4-lid-certificacion-bienestar');
   assert.deepEqual(buscar(temas, '¿?()'), []);
   assert.deepEqual(buscar(temas, 'Sinsentidoxzy'), []);
   assert(coincide('Trauma básico de extremidad superior', 'superior trauma'));
@@ -40,8 +45,8 @@ test('Biblioteca abre los apartados relevantes incluso mediante abreviaturas', (
   }
 });
 
-test('Cada tema educativo de R1, R2 y R3 tiene una miniatura sin texto reducido', () => {
-  for (const anio of ['R1', 'R2', 'R3']) {
+test('Cada tema educativo de R1, R2, R3 y R4 tiene una miniatura sin texto reducido', () => {
+  for (const anio of ['R1', 'R2', 'R3', 'R4']) {
     const dibujos = new Set();
     for (let bloque = 1; bloque <= 7; bloque++) {
       for (let numero = 1; numero <= 5; numero++) {
