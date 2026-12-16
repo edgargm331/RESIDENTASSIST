@@ -282,6 +282,34 @@ async function casoCompletarReemplazar(b) {
     r.final && r.final.folio === 'HC-000001' && r.final.pron === 'Bueno para la vida' && r.final.app !== 'HTA desde 2020' && errs.length === 0, r.error || (errs.join(' ; ') || JSON.stringify(r)));
 }
 
+// Privacidad: con una HC pendiente, «Cerrar sesión» la borra de sessionStorage (no se queda esperando con la bóveda cerrada)
+async function casoBloquear(b) {
+  const { ctx, p, errs } = await nuevoContexto(b, false);
+  const r = {};
+  try {
+    await recetarioConPaciente(p);
+    if (!(await p.evaluate(() => !!window.RAHC))) await p.addScriptTag({ url: BASE + '/core/ra-hc-1.0.js' });
+    await p.evaluate(() => {
+      const now = Date.now();
+      const d = RAHC.nuevo({ app: 'gyo', fichaId: 'f1', nombre: 'Ana Ruiz Prueba', edad: 40, sexo: 'F' });
+      d.ahf.estado = 'positivo'; d.ahf.texto = 'Madre con DM2';
+      sessionStorage.setItem('ra_v1_receta_hc_inbox', JSON.stringify({ formato: 'ra-hc-borrador', version: '1.0.0', id: 'hcb_e2ebloqueo', creado: new Date(now).toISOString(), expira: new Date(now + 9 * 60000).toISOString(),
+        origen: { app: 'gyo', nombre: 'GyO Assist', version: '1.0' }, paciente: { pacienteId: '', nombre: 'Ana Ruiz Prueba', iniciales: 'ARP', edad: 40, sexo: 'F' }, hc: d }));
+    });
+    await p.reload();
+    await desbloquear(p);
+    await p.waitForTimeout(800);
+    r.tarjeta = await p.isVisible('#btn-hc-inbox-revisar');
+    await p.click('#btn-lock-now');
+    await p.waitForTimeout(600);
+    r.inbox = await p.evaluate(() => sessionStorage.getItem('ra_v1_receta_hc_inbox'));
+    r.aviso = await p.evaluate(() => /historia clínica de/i.test((document.getElementById('inbox-aviso-unlock') || {}).textContent || ''));
+  } catch (e) { r.error = e.message.split('\n')[0]; }
+  await ctx.close();
+  ok('Recetario v1.57: con una HC pendiente, «Cerrar sesión» la borra (sessionStorage vacío y sin aviso de HC esperando)',
+    !r.error && r.tarjeta === true && r.inbox === null && r.aviso === false && errs.length === 0, r.error || (errs.join(' ; ') || JSON.stringify(r)));
+}
+
 // Consulta completa con receta: nota → receta → (después de emitir la receta) la HC de la misma especialidad
 async function casoConReceta(b) {
   const { ctx, p, errs } = await nuevoContexto(b, true);
@@ -349,6 +377,7 @@ async function casoConReceta(b) {
   for (const app of apps) await casoEspecialidad(b, app);
   await casoConReceta(b);
   await casoCompletarReemplazar(b);
+  await casoBloquear(b);
   await casoEditar(b);
   await casoAlergias(b);
   await casoApartado(b);
