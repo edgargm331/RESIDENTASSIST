@@ -230,11 +230,72 @@ async function casoApartado(b) {
     !err && esp.visible && esp.pill && esp.badge === 'Pedi Assist' && /Peso al nacer \(g\): 3100/.test(esp.txt || '') && esp.ancho <= 390 && errs.length === 0, err || errs.join(' ; '));
 }
 
+// Consulta completa con receta: nota → receta → (después de emitir la receta) la HC de la misma especialidad
+async function casoConReceta(b) {
+  const { ctx, p, errs } = await nuevoContexto(b, true);
+  const r = {};
+  try {
+    await recetarioConPaciente(p);
+    await p.evaluate(() => document.getElementById('btn-run-selftest').click());
+    await p.waitForFunction(() => !!window.__amb, null, { timeout: 8000 });
+    const pid = await p.evaluate(() => window.__amb.statePacientes[0].id);
+    if (!(await p.evaluate(() => !!window.RAHC))) await p.addScriptTag({ url: BASE + '/core/ra-hc-1.0.js' });
+    await p.evaluate((pid) => {
+      const now = Date.now(), iso = (ms) => new Date(ms).toISOString(), exp = iso(now + 9 * 60000);
+      const pac = { nombre: 'Ana Ruiz Prueba', edad: 40, sexo: 'F', pacienteId: pid };
+      sessionStorage.setItem('ra_v1_receta_nota_inbox', JSON.stringify({ formato: 'ra-nota-borrador', version: '1.0.0', id: 'nb_e2efased1', creado: iso(now), expira: exp,
+        origen: { app: 'mg', nombre: 'MG Assist', version: '1.22' }, paciente: pac,
+        nota: { tipo: 'Consulta externa', motivo: '', subjetivo: 'Odinofagia de 2 días.', exploracion: 'Faringe hiperémica.', diagnostico: 'Faringitis aguda', cie10: 'J02.9', plan: 'Antibiótico y vigilancia.', signos: { ta: '120/80', fc: '80', fr: '16', temp: '37.8' } } }));
+      sessionStorage.setItem('ra_v1_receta_inbox', JSON.stringify({ formato: 'ra-receta-borrador', version: '1.0.0', id: 'b_E2EFASED1', creado: iso(now), expira: exp,
+        origen: { app: 'mg', nombre: 'MG Assist', version: '1.22', protocolo: 'faringo' },
+        paciente: { nombre: 'Ana Ruiz Prueba', edad: 40, edadMeses: null, sexo: 'F', pesoKg: 60, tallaCm: 160, tfg: 90, embarazo: false, lactancia: false, hepatopatia: false, alergias: { clases: [], texto: '' }, pacienteId: pid },
+        diagnostico: { texto: 'Faringitis aguda', cie10: 'J02.9' }, signos: { ta: '', fc: '', temp: '' },
+        items: [{ origenKey: 'amoxicilina', catId: 'amoxicilina', gen: 'Amoxicilina', pres: 'cápsulas de 500 mg', via: 'oral', dosis: '1 cápsula (500 mg)', mgToma: 500, freqH: 12, dias: 10, cant: 20, unidad: 'cápsulas', ind: '', sig: '1 cápsula cada 12 h por 10 días', grupoOrigen: '' }],
+        indicaciones: 'Abundantes líquidos', alertasOrigen: [] }));
+      const d = RAHC.nuevo({ app: 'mg', fichaId: 'f1', nombre: 'Ana Ruiz Prueba', edad: 40, sexo: 'F' });
+      d.ahf.estado = 'positivo'; d.ahf.texto = 'Madre con DM2';
+      sessionStorage.setItem('ra_v1_receta_hc_inbox', JSON.stringify({ formato: 'ra-hc-borrador', version: '1.0.0', id: 'hcb_e2ereceta', creado: iso(now), expira: exp,
+        origen: { app: 'mg', nombre: 'MG Assist', version: '1.22' }, paciente: { pacienteId: pid, nombre: 'Ana Ruiz Prueba', iniciales: 'ARP', edad: 40, sexo: 'F' }, hc: d }));
+    }, pid);
+    /* como llega desde la especialidad: carga nueva del Recetario (un cambio de hash solo no recarga ni bloquea la bóveda) */
+    await p.goto('about:blank');
+    r.paso = 'desbloquear';
+    await p.goto(BASE + '/apps/receta/#importar-nota');
+    await desbloquear(p);
+    r.paso = 'hoja de la nota';
+    await p.waitForSelector('#modal-nota-import.open', { timeout: 10000 });
+    await p.click('#btn-imp-nota-apply');
+    await p.waitForSelector('#modal-nota.open', { timeout: 5000 });
+    await p.click('#btn-nota-emit');
+    r.paso = 'hoja de la receta';
+    await p.waitForSelector('#modal-importar.open', { timeout: 10000 });
+    r.hcAntesDeReceta = await p.isVisible('#modal-hc-import.open');
+    await p.click('#btn-imp-ok');
+    await p.waitForTimeout(600);
+    if (await p.isVisible('#btn-px-save')) { await p.click('#btn-px-save'); await p.waitForTimeout(400); }
+    await p.click('[data-tab="receta"]').catch(() => {});
+    await p.waitForTimeout(300);
+    await Promise.all([p.waitForEvent('download', { timeout: 15000 }).catch(() => null), p.click('#btn-rx-emit-pdf')]);
+    r.paso = 'hoja de la HC tras la receta';
+    await p.waitForSelector('#modal-hc-import.open', { timeout: 10000 });
+    r.aviso = await p.evaluate(() => document.getElementById('imp-hc-match').textContent.trim().slice(0, 70));
+    await p.click('#btn-imp-hc-apply');
+    await p.waitForTimeout(800);
+    r.guardada = await toast(p);
+    r.recetas = await p.evaluate(() => (document.getElementById('kpi-rx') || {}).textContent || '');
+  } catch (e) { r.error = (r.paso ? '[' + r.paso + '] ' : '') + e.message.split('\n')[0]; r.toast = await toast(p).catch(() => ''); r.ss = await p.evaluate(() => Object.keys(sessionStorage).join(',')).catch(() => ''); }
+  await ctx.close();
+  ok('Recetario v1.57: con receta, la HC se abre DESPUÉS de emitir la receta (nota → receta → HC) y se guarda para el mismo paciente',
+    !r.error && r.hcAntesDeReceta === false && /Es el mismo paciente del Expediente/.test(r.aviso || '') && /HC-000001 guardada desde MG Assist/.test(r.guardada || '') && errs.length === 0,
+    r.error ? r.error + ' · ' + JSON.stringify({ toast: r.toast, ss: r.ss }) : (errs.join(' ; ') || JSON.stringify(r)));
+}
+
 (async () => {
   if (OUT) fs.mkdirSync(OUT, { recursive: true });
   const apps = process.argv.slice(2).length ? process.argv.slice(2) : TODAS;
   const b = await launch();
   for (const app of apps) await casoEspecialidad(b, app);
+  await casoConReceta(b);
   await casoEditar(b);
   await casoAlergias(b);
   await casoApartado(b);
