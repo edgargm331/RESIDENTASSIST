@@ -1,0 +1,2120 @@
+"""Generador de Medicina Interna R1 Bloque 7: Neurología Básica, Procedimientos del R1 y Normativa.
+Produce apps/study/galeria/mi-r1-b7.json, 5 láminas SVG clínicas dedicadas,
+5 pósteres SVG y registra el lote en mi.json (1,850–2,150 palabras/tema).
+"""
+from __future__ import annotations
+
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from mi_helpers import card, fig_png, fig_svg, preg, save_mi_block, write_clinical_svg
+
+
+def build_svgs() -> None:
+    write_clinical_svg(
+        "mi-r1-b7-svg-evc",
+        "Código Cerebro: EVC isquémico y hemorragia intracerebral",
+        "Glucosa + TC <25 min · Trombólisis <=4.5 h · Trombectomía <=24 h · Metas de TA",
+        [
+            (
+                "0–25 min",
+                "Glucosa capilar + TC simple sin contraste",
+                "Descarta hipoglucemia imitadora y hemorragia antes de cualquier decisión; calcula NIHSS y hora exacta de última vez visto bien.",
+            ),
+            (
+                "Trombólisis IV",
+                "Alteplasa 0.9 mg/kg (máx 90) o TNK 0.25 mg/kg",
+                "Ventana <=4.5 h; exige TA <185/110 mmHg pre-bolo y <180/105 mmHg por 24 h. No retrasar por esperar trombectomía.",
+            ),
+            (
+                "No trombolizado",
+                "Hipertensión permisiva <220/120 mmHg",
+                "No bajar la TA salvo >=220/120 mmHg (reducir máx 15 % en 24 h); evaluar angio-TC para oclusión de gran vaso hasta 24 h.",
+            ),
+            (
+                "HIC aguda",
+                "Descenso controlado PAS ~140 mmHg + reversión",
+                "Revertir warfarina (CCP 4F + vit K), dabigatrán (idarucizumab) o anti-Xa de inmediato; vigilar hemorragia cerebelosa >3 cm.",
+            ),
+        ],
+        nota="En EVC agudo: glucosa capilar antes que todo, TC simple <25 min y metas estrictas de presión arterial según escenario.",
+    )
+    write_clinical_svg(
+        "mi-r1-b7-svg-estatus-delirium",
+        "Estatus epiléptico, banderas rojas SNOOP10 y delirium hospitalario",
+        "Algoritmo por tiempos t1=5 min · Cefaleas secundarias · CAM y manejo no farmacológico",
+        [
+            (
+                "0–5 min ABC",
+                "Estabilización, glucosa y tiamina IV",
+                "Asegura vía aérea, O2 y acceso IV; descarta hipoglucemia y administra tiamina 100–500 mg IV si etilismo o desnutrición.",
+            ),
+            (
+                "5–20 / 20–40 min",
+                "Benzodiacepina plena -> 2.ª línea -> UCI",
+                "1.ª línea: lorazepam 4 mg IV o midazolam 10 mg IM; 2.ª línea: levetiracetam 60 mg/kg, valproato 40 mg/kg o fosfenitoína 20 mg PE/kg.",
+            ),
+            (
+                "Cefalea SNOOP10",
+                "Trueno (HSA), fiebre, >50 años (ACG), papiledema",
+                "Cefalea en trueno -> TC <6 h y PL si negativa; >50 años con claudicación mandibular -> esteroide inmediato sin esperar biopsia.",
+            ),
+            (
+                "Delirium (CAM)",
+                "Agudo/fluctuante + inatención -> buscar causa",
+                "Tratar infecciones, fármacos anticolinérgicos/BZD y retención; medidas no farmacológicas primero y haloperidol dosis bajas solo si riesgo físico.",
+            ),
+        ],
+        nota="Nunca infradosifiques la benzodiacepina inicial en estatus epiléptico ni sedes un delirium sin descartar hipoxia, infección o globo vesical.",
+    )
+    write_clinical_svg(
+        "mi-r1-b7-svg-infecciones-snc",
+        "Infecciones del sistema nervioso central: abordaje y terapia empírica",
+        "Criterios IDSA pre-PL · Dexametasona + antibióticos sin demora · LCR · Encefalitis VHS-1",
+        [
+            (
+                "TC pre-PL (IDSA)",
+                "Inmunocompromiso, SNC previo, crisis, papiledema, focalización, Glasgow",
+                "Si existe >=1 criterio, toma hemocultivos e inicia dexametasona + antibióticos ANTES de enviar al paciente a la tomografía.",
+            ),
+            (
+                "Empírico bacteriano",
+                "Dexametasona + Ceftriaxona 2 g c/12 h + Vancomicina",
+                "Dexametasona 0.15 mg/kg IV antes o con primera dosis; AÑADIR ampicilina 2 g c/4 h si >50 años, embarazo o inmunocompromiso (Listeria).",
+            ),
+            (
+                "Perfil de LCR",
+                "Bacteriana (PMN, glu <40) vs Viral/TB/Criptococo",
+                "Bacteriana: >1,000 PMN, relación glucosa LCR/suero <0.4; TB/criptococo: linfocitos, hipoglucorraquia y presión de apertura alta.",
+            ),
+            (
+                "VHS-1 y VIH",
+                "Aciclovir 10 mg/kg c/8 h · CrAg + PL evacuadora",
+                "Sospecha encefalitis VHS-1 ante fiebre + conducta/crisis temporal; en VIH CD4 <100 medir presión de apertura y solicitar CrAg.",
+            ),
+        ],
+        nota="Regla de oro en meningitis bacteriana: jamás retrases los antibióticos ni la dexametasona esperando una tomografía o una punción lumbar.",
+    )
+    write_clinical_svg(
+        "mi-r1-b7-svg-procedimientos",
+        "Procedimientos invasivos básicos del R1 y RCP avanzado (ACLS)",
+        "Time-out y clorhexidina 2 % · Paracentesis · Toracocentesis · PL · CVC USG · ACLS",
+        [
+            (
+                "Paracentesis / Toraco",
+                "CII técnica en Z · Borde superior costilla <=1.5 L",
+                "En cirrosis NO corregir INR rutinariamente; usar USG en toracocentesis y reponer albúmina si se extraen >5 L de ascitis.",
+            ),
+            (
+                "PL y Gasometría",
+                "Línea de Tuffier L3–L4/L4–L5 · Radial 30–45°",
+                "Medir presión de apertura en decúbito lateral con aguja atraumática; prueba de Allen modificada y compresión radial >=5 min.",
+            ),
+            (
+                "CVC con USG",
+                "Yugular interna derecha en tiempo real (Seldinger)",
+                "Vena compresible vs arteria pulsátil; nunca soltar la guía metálica y confirmar punta en unión cavoatrial con radiografía.",
+            ),
+            (
+                "ACLS Código Azul",
+                "100–120/min, 5–6 cm · FV/TV descarga vs AESP epi",
+                "Desfibrilación precoz en FV/TV sin pulso; epinefrina 1 mg c/3–5 min y búsqueda activa de causas reversibles (5 Hs y 5 Ts).",
+            ),
+        ],
+        nota="Todo procedimiento del R1 comienza con indicación clara, consentimiento informado, pausa de seguridad (time-out) y guía ecográfica cuando aplica.",
+    )
+    write_clinical_svg(
+        "mi-r1-b7-svg-bioetica-mbe",
+        "Bioética clínica, protocolo SPIKES, NOM-004 y medicina basada en evidencia",
+        "Beauchamp-Childress · Malas noticias · Consentimiento y expediente · PICO, NNT y Sn/Sp",
+        [
+            (
+                "4 Principios",
+                "Autonomía · Beneficencia · No maleficencia · Justicia",
+                "Respetar decisiones informadas del paciente capaz, evitar intervenciones fútiles y distribuir recursos escasos con equidad.",
+            ),
+            (
+                "Protocolo SPIKES",
+                "Setting · Perception · Invitation · Knowledge · Emotions · Strategy",
+                "Explora qué sabe el paciente, comunica sin jerga en bloques cortos, valida emociones con empatía y acuerda un plan claro.",
+            ),
+            (
+                "NOM-004 / LFPDPPP",
+                "Consentimiento válido + expediente trazable y confidencial",
+                "Validez exige capacidad, información comprensible y voluntariedad; notas con fecha, hora, firma y cédula sin divulgar datos sensibles.",
+            ),
+            (
+                "MBE para el R1",
+                "PICO · RAR y NNT (1/RAR) · SnNout / SpPin · IC 95 %",
+                "No te guíes solo por riesgo relativo ni p <0.05: calcula NNT/NNH, verifica IC 95 % y aplica sensibilidad/especificidad al pretest.",
+            ),
+        ],
+        nota="La excelencia del internista combina rigor científico basado en evidencia, comunicación compasiva y cumplimiento ético-legal irrestricto.",
+    )
+
+
+def build_lessons() -> list[dict]:
+    return [
+        # ==================== TEMA 1 ====================
+        {
+            "esquema": 1,
+            "slug": "mi-r1-b7-evc-isquemico-hemorragico",
+            "numero": 1,
+            "anio": "R1",
+            "bloque": 7,
+            "titulo": "Evento vascular cerebral (EVC) isquémico y hemorrágico",
+            "subtitulo": "Código Cerebro, escala NIHSS, trombólisis IV, trombectomía mecánica, metas de presión arterial y prevención secundaria",
+            "minutos": 18,
+            "repasoClase": [1, 2, 4, 6, 8],
+            "ilustracion": "Código Cerebro (<25 min TC), NIHSS, trombólisis <=4.5 h, trombectomía <=24 h, HIC y prevención secundaria",
+            "preguntaInicial": "Un varón de 68 años llega a urgencias 95 minutos después de iniciar hemiparesia derecha y afasia motora súbitas, con TA 198/112 mmHg y glucosa capilar de 134 mg/dL: ¿qué estudio manda antes de cualquier fármaco, cuál es el límite exacto de TA para trombólisis IV y cómo cambiaría tu meta tensional si la tomografía mostrara hemorragia parenquimatosa?",
+            "resumen": {
+                "intro": "El evento vascular cerebral (EVC) es una urgencia tiempo-dependiente clave en Medicina Interna: cada minuto de isquemia no tratada destruye ~1.9 millones de neuronas. Cerca del 85 % de los eventos son isquémicos y el 15 % hemorrágicos, pero la exploración neurológica por sí sola jamás distingue con seguridad ambos mecanismos. Dominarás aquí el protocolo Código Cerebro desde el minuto uno, la escala NIHSS y los territorios del polígono de Willis, la trombólisis intravenosa, la trombectomía mecánica, las metas diferenciadas de presión arterial en isquemia frente a hemorragia intracerebral y los pilares de prevención secundaria.",
+                "secciones": [
+                    {
+                        "titulo": "Código Cerebro: evaluación inmediata, imitadores y tomografía en menos de 25 minutos",
+                        "rotulos": [
+                            "Hora de última vez visto bien",
+                            "Glucosa capilar inmediata",
+                            "Imitadores frecuentes de EVC",
+                            "Estabilización ABC sin demoras",
+                            "TC simple en menos de 25 minutos",
+                            "Coordinación del equipo de ictus",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-evc-poligono-willis",
+                            "Polígono de Willis y territorios vasculares cerebrales que orientan la activación inmediata del Código Cerebro.",
+                        ),
+                        "puntos": [
+                            "Al activar Código Cerebro establece primero la hora exacta de última vez visto bien (last known well). En el EVC del despertar el reloj corre desde la última hora despierto y asintomático, salvo selección avanzada con mismatch DWI-FLAIR o perfusión.",
+                            "Antes de trasladar al tomógrafo mide una glucosa capilar a la cabecera: la hipoglucemia grave (<60 mg/dL) es el imitador más peligroso y reversible de un EVC focal y se corrige de inmediato con dextrosa IV.",
+                            "Otros imitadores clásicos (stroke mimics) incluyen parálisis posictal de Todd, migraña con aura compleja, hiponatremia severa, encefalopatía hipertensiva, lesiones ocupativas y trastornos funcionales; ante duda en ventana terapéutica siempre prioriza el protocolo agudo.",
+                            "Asegura vía aérea, administra oxígeno solo si SpO2 <94 % (evitando hiperoxia vasoconstrictora), coloca dos vías periféricas y extrae biometría, tiempos y química. Nunca retrases la TC esperando laboratorios salvo uso de anticoagulantes o sospecha fuerte de coagulopatía.",
+                            "La TC de cráneo simple sin contraste es el estudio inicial obligatorio (<25 min puerta-TC, interpretada <45 min) para descartar hemorragia intracerebral. En isquemia hiperaguda puede verse normal, aunque signos tempranos como ACM hiperdensa o borramiento insular permiten calcular ASPECTS.",
+                            "Avisa simultáneamente a radiología, neurología y enfermería con el peso estimado del paciente, la hora exacta de inicio y la lista de medicamentos (en especial anticoagulantes); tener los fármacos trombolíticos junto al tomógrafo reduce drásticamente el tiempo puerta-aguja y preserva millones de neuronas en penumbra.",
+                        ],
+                    },
+                    {
+                        "titulo": "Escala NIHSS y localización neurovascular en el polígono de Willis",
+                        "rotulos": [
+                            "Estructura clínica del NIHSS",
+                            "Territorio de arteria cerebral media",
+                            "Territorio de arteria cerebral anterior",
+                            "Arteria cerebral posterior y tallo",
+                            "Síndromes lacunares clásicos",
+                            "Limitaciones del NIHSS en fosa posterior",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-evc-poligono-willis",
+                            "Correlación clínica entre ramas del polígono de Willis (ACM, ACA, ACP y circulación vertebrobasilar) y hallazgos del NIHSS.",
+                        ),
+                        "puntos": [
+                            "La escala NIHSS (0–42 puntos en 11 dominios: conciencia, mirada, campos visuales, cara, fuerza en brazos y piernas, ataxia, sensibilidad, lenguaje, disartria y negligencia) cuantifica objetivamente la gravedad, guía la elegibilidad reperfusora y permite vigilar evolución horaria.",
+                            "La oclusión de la arteria cerebral media (ACM) causa hemiparesia y hemihipoestesia contralaterales de predominio faciobraquial, hemianopsia homónima y desviación oculocefálica hacia la lesión. En el hemisferio dominante genera afasia; en el no dominante, heminegligencia espacial izquierda y anosognosia.",
+                            "La isquemia de la arteria cerebral anterior (ACA) produce debilidad y pérdida sensitiva contralaterales de predominio crural, acompañadas de abulia, apatía frontal, incontinencia urinaria y reflejos de liberación frontal.",
+                            "La arteria cerebral posterior (ACP) cursa con hemianopsia homónima contralateral con respeto macular o alexia sin agrafia. La circulación posterior vertebrobasilar puede subestimarse en el NIHSS: produce vértigo central, diplopía, disartria, disfagia, ataxia ('5 D') y síndromes alternos de tallo.",
+                            "Los infartos lacunares por lipohialinosis de perforantes (hipertensión/diabetes) en cápsula interna, tálamo o puente carecen de signos corticales y se presentan como hemiparesia motora pura, síndrome sensitivo puro, hemiparesia atáxica o disartria-mano torpe.",
+                            "Recuerda dos sesgos prácticos del NIHSS: los infartos del hemisferio izquierdo puntúan más alto que lesiones equivalentes derechas por el peso del lenguaje, y un infarto cerebeloso o de tallo cerebral puede causar incapacidad grave para deambular o deglutir con un NIHSS engañosamente bajo de 2 a 4 puntos; explora siempre marcha, nistagmo y disfagia.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Un paciente ingresa con debilidad severa del brazo derecho y hemicara inferior derecha, incapacidad para articular palabras coherentes y desviación de la mirada hacia la izquierda. ¿Qué vaso cerebral está ocluido con mayor probabilidad?",
+                            "respuesta": "La arteria cerebral media izquierda (hemisferio dominante): explica la hemiparesia faciobraquial derecha contralateral, la afasia y la desviación conjugada de la mirada hacia el lado de la lesión cortical izquierda.",
+                        },
+                    },
+                    {
+                        "titulo": "Trombólisis intravenosa: ventana terapéutica, dosis y control estricto de presión arterial",
+                        "rotulos": [
+                            "Ventana y selección clínica",
+                            "Alteplasa frente a tenecteplasa",
+                            "Requisitos de presión arterial",
+                            "Contraindicaciones mayores",
+                            "Vigilancia y complicaciones agudas",
+                            "Manejo de angioedema y sangrado",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-evc",
+                            "Algoritmo operativo de trombólisis intravenosa en ventana de 4.5 horas y metas hemodinámicas estrictas.",
+                        ),
+                        "puntos": [
+                            "Descartada hemorragia en TC simple, todo EVC isquémico discapacitante dentro de <=4.5 horas desde la última vez visto bien es candidato a trombólisis IV (meta puerta-aguja <60 min, ideal <45 min). En EVC del despertar puede seleccionarse mediante mismatch DWI-FLAIR o perfusión.",
+                            "Los trombolíticos estándar son alteplasa 0.9 mg/kg (máx 90 mg: 10 % bolo IV en 1 min y 90 % en infusión de 60 min) o tenecteplasa 0.25 mg/kg (máx 25 mg) en bolo IV único de 5–10 segundos, que agiliza logística y traslado a trombectomía.",
+                            "El control tensional es obligatorio: antes del bolo la TA debe estar <185/110 mmHg titulando labetalol IV (10–20 mg) o nicardipino en infusión; durante la infusión y las siguientes 24 horas debe mantenerse estrictamente <180/105 mmHg.",
+                            "Contraindicaciones mayores: hemorragia intracraneal previa, neurocirugía o TCE grave en los últimos 3 meses, sospecha de disección aórtica o endocarditis, sangrado gastrointestinal reciente, plaquetas <100,000/µL, INR >1.7 con warfarina, TTPa prolongado o consumo de ACOD en las últimas 48 horas con función renal normal sin pruebas negativas.",
+                            "No des antiagregantes ni anticoagulantes por 24 horas hasta obtener TC de control sin sangrado, y vigila NIHSS y TA cada 15 min x 2 h y cada 30 min x 6 h. Ante deterioro neurológico (>=4 puntos), cefalea súbita o vómito, suspende la infusión, pide TC urgente y prepara crioprecipitados; vigila también angioedema orolingual.",
+                            "Ante hemorragia sintomática post-trombólisis el objetivo es restaurar fibrinógeno >150–200 mg/dL con crioprecipitados (10 unidades IV) más ácido tranexámico 1 g IV en 10 minutos; si aparece angioedema orolingual (más común en usuarios de IECA), suspende el trombolítico, protege vía aérea y administra metilprednisolona, difenhidramina y famotidina IV.",
+                        ],
+                    },
+                    {
+                        "titulo": "Trombectomía mecánica y control permisivo de presión arterial en isquemia",
+                        "rotulos": [
+                            "Oclusión de gran vaso en angio-TC",
+                            "Ventanas de 6 y hasta 24 horas",
+                            "Sinergia con trombólisis IV",
+                            "Hipertensión permisiva en no trombolizados",
+                            "Protección de la penumbra isquémica",
+                            "Edema maligno de ACM",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-evc-poligono-willis",
+                            "Localización de oclusiones de gran vaso (carótida interna terminal, segmento M1 y basilar) candidatas a trombectomía mecánica.",
+                        ),
+                        "puntos": [
+                            "La trombectomía mecánica recanaliza oclusiones proximales de gran vaso (carótida interna terminal, segmento M1 de ACM y arteria basilar). Por ello, ante NIHSS >=6 o signos corticales marcados se solicita angio-TC inmediatamente junto con la TC simple.",
+                            "Dentro de las primeras 6 horas con oclusión de gran vaso y ASPECTS favorable se indica trombectomía directa. Entre 6 y 24 horas, los ensayos DAWN y DEFUSE-3 demostraron gran beneficio en pacientes con penumbra rescatable por mismatch clínico-radiológico o perfusión por TC/RM.",
+                            "Jamás retrases ni omitas la trombólisis intravenosa en un paciente elegible dentro de 4.5 horas por esperar hemodinamia o traslado a trombectomía: ambas terapias se potencian y definen la independencia funcional a 90 días.",
+                            "En el EVC isquémico NO trombolizado, la hipertensión reactiva sostiene el flujo colateral hacia la penumbra isquémica donde la autorregulación está perdida; por ello rige la hipertensión permisiva.",
+                            "Bajo hipertensión permisiva NO bajes la TA durante las primeras 24–48 horas salvo si es >=220/120 mmHg o existe otra emergencia (disección aórtica, SCA, edema pulmonar). Si supera 220/120 mmHg reduce máximo 15 % en 24 horas, evitando siempre nifedipino sublingual.",
+                            "Vigila estrechamente en las primeras 48 a 72 horas a todo paciente con infarto hemisférico extenso de ACM por riesgo de edema cerebral maligno con herniación transtentorial: la somnolencia progresiva o anisocoria obliga a cabecera a 30°, terapia hiperosmolar (solución salina hipertónica o manitol) e interconsulta urgente a neurocirugía para craniectomía descompresiva en menores de 60 años.",
+                        ],
+                    },
+                    {
+                        "titulo": "Hemorragia intracerebral espontánea: metas tensionales y reversión urgente",
+                        "rotulos": [
+                            "Localización y etiología probable",
+                            "Descenso controlado de PAS a 140 mmHg",
+                            "Reversión inmediata de warfarina",
+                            "Reversión de ACOD y heparina",
+                            "Criterios de neurocirugía urgente",
+                            "Escala ICH y profilaxis de crisis",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-evc",
+                            "Manejo de urgencia de la hemorragia intracerebral: descenso controlado de PAS hacia 140 mmHg y reversión anticoagulante.",
+                        ),
+                        "puntos": [
+                            "La hemorragia intracerebral (HIC) tiene alta mortalidad temprana por expansión del hematoma en las primeras 3–6 horas. Los sangrados profundos (putamen, tálamo, puente, cerebelo) sugieren microangiopatía hipertensiva; los lobares en ancianos orientan a angiopatía amiloide, y en jóvenes obliga a descartar malformación vascular o aneurisma.",
+                            "En HIC aguda con PAS de 150–220 mmHg se indica descenso controlado y sostenido hacia una meta cercana a 140 mmHg (rango 130–150 mmHg) con nicardipino o labetalol IV, evitando caídas bruscas >60 mmHg o PAS <130 mmHg que inducen isquemia y lesión renal.",
+                            "La anticoagulación activa exige reversión inmediata sin demoras. Con warfarina (INR >=1.4–2.0) administra concentrado de complejo protrombínico de 4 factores (CCP 4F) IV más vitamina K 10 mg IV lenta; usa plasma fresco congelado solo si no existe CCP.",
+                            "Ante dabigatrán administra idarucizumab (5 g IV); frente a inhibidores Xa (apixabán, rivaroxabán) usa andexanet alfa o CCP 4F (25–50 UI/kg); la heparina no fraccionada se revierte con protamina. No transfundas plaquetas de rutina por uso de antiagregantes sin cirugía (ensayo PATCH).",
+                            "Solicita valoración neuroquirúrgica precoz y vigilancia en UCI manteniendo euglucemia (140–180 mg/dL), normotermia y cabecera a 30°. Existe indicación quirúrgica urgente en hemorragia cerebelosa >3 cm, compresión de tallo o hidrocefalia obstructiva aguda.",
+                            "Estima la gravedad inicial con el puntaje ICH (Glasgow, volumen >=30 mL por fórmula ABC/2, extensión intraventricular, origen infratentorial y edad >=80 años), pero evita decisiones prematuras de limitación terapéutica durante las primeras 24 a 48 horas; además, NO indiques antiepilépticos profilácticos en HIC salvo que existan crisis clínicas o electrográficas confirmadas.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Una mujer de 74 años anticoagulada con warfarina por fibrilación auricular llega con hemiparesia izquierda súbita, somnolencia, TA 192/106 mmHg, INR 3.6 y TC simple que muestra hematoma talámico derecho. ¿Cuáles son tus dos intervenciones farmacológicas prioritarias inmediatas?",
+                            "respuesta": "1) Reversión inmediata de la anticoagulación con concentrado de complejo protrombínico de 4 factores (CCP 4F) más vitamina K 10 mg IV lenta; y 2) Descenso controlado y titulado de la presión arterial sistólica hacia una meta cercana a 140 mmHg con nicardipino o labetalol intravenoso.",
+                        },
+                    },
+                    {
+                        "titulo": "Prevención secundaria, cuidados generales de piso y rehabilitación temprana",
+                        "rotulos": [
+                            "Estudio etiológico dirigido TOAST",
+                            "Antiagregación simple y dual corta",
+                            "Estatinas y control metabólico",
+                            "Anticoagulación diferida en FA",
+                            "Disfagia, profilaxis TVP y rehabilitación",
+                            "Metas metabólicas y control de fiebre",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-evc",
+                            "Pilares de prevención secundaria y cuidados hospitalarios tras un evento vascular cerebral.",
+                        ),
+                        "puntos": [
+                            "Clasifica siempre la etiología (TOAST: gran vaso, cardioembolismo, pequeño vaso, otras o criptogénico) con ECG, telemetría/Holter para FA oculta, ecocardiograma, Doppler o angio-TC carotídeo, perfil lipídico y HbA1c.",
+                            "En EVC isquémico no cardioembólico inicia aspirina 160–325 mg en 24–48 h (o a las 24 h post-trombólisis tras TC limpia). En EVC menor (NIHSS <=3) o AIT de alto riesgo (ABCD2 >=4) no trombolizados, indica doble antiagregación aspirina + clopidogrel exactamente por 21 días y luego monoterapia.",
+                            "Inicia estatina de alta intensidad (atorvastatina 40–80 mg o rosuvastatina 20–40 mg, meta LDL <70 o <55 mg/dL), control antihipertensivo ambulatorio (<130/80 mmHg) y cese del tabaquismo. Si hay estenosis carotídea ipsilateral sintomática del 70–99 %, gestiona endarterectomía en <2 semanas.",
+                            "En fibrilación auricular no valvular, la anticoagulación con ACOD se difiere según el tamaño del infarto (regla orientativa 1-3-6-12 y ensayo ELAN): 24–48 horas en AIT o infarto pequeño, 3–6 días en moderado y 6–12 días tras repetir imagen en infartos extensos.",
+                            "En piso exige ayuno hasta realizar tamizaje formal de disfagia (previene neumonía por aspiración), indica compresión neumática intermitente desde el día 1 para profilaxis de TVP, evita sondas vesicales innecesarias e inicia rehabilitación temprana.",
+                            "Durante la hospitalización evita tanto la hiperglucemia persistente (>180 mg/dL, que agrava la acidosis láctica y el daño isquémico) como la hipoglucemia (<70 mg/dL) manteniendo metas entre 140 y 180 mg/dL; trata agresivamente cualquier fiebre >38 °C buscando su foco infeccioso y educa al paciente y su familia sobre signos de alarma FAST para prevenir recurrencias.",
+                        ],
+                    },
+                ],
+                "tabla_rapida": {
+                    "titulo": "Metas de presión arterial y conductas críticas por escenario de EVC",
+                    "columnas": ["Escenario clínico", "Meta de presión arterial", "Intervención clave inmediata"],
+                    "filas": [
+                        ["EVC isquémico candidato a trombólisis IV", "<185/110 mmHg pre-bolo; <180/105 mmHg x 24 h", "Alteplasa 0.9 mg/kg o tenecteplasa 0.25 mg/kg en <=4.5 h"],
+                        ["EVC isquémico NO trombolizado", "Hipertensión permisiva <220/120 mmHg", "No bajar salvo >=220/120 (máx -15 % en 24 h); evaluar angio-TC"],
+                        ["Oclusión de gran vaso (ACI/M1/basilar)", "Mantener perfusión; evitar hipotensión", "Trombectomía mecánica <=6 h o 6–24 h con mismatch/perfusión"],
+                        ["Hemorragia intracerebral aguda", "Descenso controlado de PAS hacia ~140 mmHg", "Reversión inmediata de anticoagulantes (CCP 4F + vit K / antídoto)"],
+                        ["EVC menor (NIHSS <=3) o AIT ABCD2 >=4", "Control progresivo tras fase aguda", "Doble antiagregación aspirina + clopidogrel por 21 días + estatina alta"],
+                    ],
+                },
+                "banderas_rojas": [
+                    "Omitir la medición inmediata de glucosa capilar al llegar un paciente con focalización neurológica aguda, arriesgando trombolizar una hipoglucemia imitadora.",
+                    "Reducir agresivamente la presión arterial en un EVC isquémico no trombolizado con TA 185/100 mmHg, lo cual colapsa el flujo colateral y extiende el infarto.",
+                    "Retrasar la trombólisis intravenosa en ventana <=4.5 horas esperando laboratorios innecesarios (sin antecedente de anticoagulación) o la confirmación de sala para trombectomía.",
+                    "Dejar sin reversión inmediata a un paciente con hemorragia intracerebral que consume warfarina o ACOD, o permitir vía oral antes del tamizaje formal de disfagia.",
+                ],
+                "perlas": [
+                    "La primera prueba en Código Cerebro es la glucosa capilar y el primer estudio de imagen es la TC de cráneo simple en menos de 25 minutos para descartar sangre.",
+                    "En EVC isquémico trombolizado la regla tensional es 185/110 antes y 180/105 después; en no trombolizado es hipertensión permisiva hasta 220/120; en HIC la meta sistólica es ~140 mmHg.",
+                    "La doble antiagregación (aspirina + clopidogrel) en EVC menor o AIT de alto riesgo se mantiene solo 21 días; prolongarla indefinidamente eleva sangrado mayor sin beneficio neto.",
+                    "Una hemorragia cerebelosa >3 cm o con deterioro del estado de alerta constituye una urgencia neuroquirúrgica inmediata por riesgo de compresión del tallo e hidrocefalia.",
+                ],
+            },
+            "guion": {
+                "entrada": "Arrancamos el último bloque de tu primer año en Medicina Interna, dedicado a neurología básica, procedimientos invasivos esenciales y normativa clínica. En esta primera videoclase enfrentaremos la urgencia neurológica por excelencia: el evento vascular cerebral isquémico y hemorrágico.",
+                "puentes": [
+                    "Empecemos por los primeros veinticinco minutos del Código Cerebro: cómo fijar la hora de inicio real, descartar hipoglucemia e imitadores y obtener una tomografía simple sin demoras.",
+                    "Ahora conectemos la exploración neurológica con la anatomía del polígono de Willis mediante la escala NIHSS para localizar con precisión infartos de ACM, ACA, ACP y circulación posterior.",
+                    "Pasemos al tratamiento reperfusor intravenoso: ventana de cuatro horas y media, dosis exactas de alteplasa y tenecteplasa, y el estricto control tensional que exige la seguridad trombolítica.",
+                    "A continuación veremos cuándo activar trombectomía mecánica hasta las veinticuatro horas y por qué en el EVC isquémico no trombolizado defendemos la hipertensión permisiva.",
+                    "Cambiemos de escenario hacia la hemorragia intracerebral aguda, donde el tiempo corre para llevar la presión sistólica hacia ciento cuarenta y revertir cualquier anticoagulante de inmediato.",
+                    "Y cerraremos con los pilares que protegen al paciente en el piso y al alta: prevención secundaria, doble antiagregación corta, anticoagulación diferida en fibrilación auricular y cuidados de soporte.",
+                ],
+                "cierre": "Recuerda en tu próxima guardia de Código Cerebro: glucosa capilar en el minuto uno, tomografía simple en menos de veinticinco minutos, metas claras de presión arterial y trabajo coordinado para rescatar cerebro viable.",
+            },
+            "tarjetas": [
+                card("¿Cuál es la primera prueba inmediata a la cabecera al activar Código Cerebro y por qué?", "Glucosa capilar inmediata, para descartar hipoglucemia grave (<60 mg/dL), el imitador más peligroso y rápidamente reversible de un EVC focal."),
+                card("¿Cuál es el objetivo de tiempo puerta-TC simple y su finalidad principal en Código Cerebro?", "Realizar la TC de cráneo simple sin contraste en <25 minutos (interpretada <45 min) para descartar hemorragia intracerebral."),
+                card("¿Qué cuadro clínico caracteriza a la oclusión de la arteria cerebral media del hemisferio dominante?", "Hemiparesia y hemihipoestesia contralaterales de predominio faciobraquial, afasia, hemianopsia homónima y desviación oculocefálica hacia el lado lesionado."),
+                card("¿Qué territorio vascular sospechas ante paresia de predominio crural contralateral y abulia?", "Arteria cerebral anterior (ACA) contralateral, frecuentemente acompañada de apatía frontal e incontinencia urinaria."),
+                card("¿Cuáles son las dosis estándar y ventana de alteplasa y tenecteplasa en EVC isquémico?", "Ventana <=4.5 horas: alteplasa 0.9 mg/kg (máx 90 mg; 10 % bolo y 90 % en 60 min) o tenecteplasa 0.25 mg/kg (máx 25 mg) en bolo único IV."),
+                card("¿Cuáles son los umbrales exactos de TA antes y durante las 24 h posteriores a trombólisis IV?", "Antes del bolo: <185/110 mmHg; durante la infusión y las primeras 24 horas posteriores: mantener <180/105 mmHg."),
+                card("¿Cuál es la regla de hipertensión permisiva en el EVC isquémico NO trombolizado?", "No reducir la presión arterial en las primeras 24–48 h salvo si es >=220/120 mmHg (o hay otra emergencia hipertensiva), y en tal caso bajar máximo 15 % en 24 h."),
+                card("¿Hasta cuántas horas puede indicarse trombectomía mecánica en oclusión de gran vaso?", "Hasta 6 horas de forma estándar y entre 6 y 24 horas en pacientes seleccionados con tejido rescatable (mismatch clínico-radiológico o perfusión)."),
+                card("¿Cuál es la meta de presión arterial sistólica en la hemorragia intracerebral aguda con PAS 150–220 mmHg?", "Descenso controlado y precoz hacia ~140 mmHg (rango 130–150 mmHg), evitando caídas bruscas >60 mmHg o PAS <130 mmHg."),
+                card("¿Cómo se revierte de urgencia la warfarina en un paciente con hemorragia intracerebral aguda?", "Concentrado de complejo protrombínico de 4 factores (CCP 4F) intravenoso más vitamina K 10 mg IV lenta de forma inmediata."),
+                card("¿Qué pacientes con EVC isquémico o AIT reciben doble antiagregación corta y por cuántos días?", "EVC isquémico menor no cardioembólico (NIHSS <=3) o AIT de alto riesgo (ABCD2 >=4) no trombolizados: aspirina + clopidogrel durante 21 días."),
+                card("¿Qué hemorragia intracerebral requiere evacuación neuroquirúrgica urgente por su localización y tamaño?", "Hemorragia cerebelosa >3 cm de diámetro o con compresión del tronco encefálico e hidrocefalia obstructiva aguda."),
+            ],
+            "preguntas": [
+                preg(
+                    "Un varón de 64 años llega a urgencias 70 minutos después de presentar hemiplejía izquierda y heminegligencia súbitas. Su TA es 176/98 mmHg y su saturación 97 %. ¿Cuál es la primera determinación inmediata que debes obtener antes de trasladarlo al tomógrafo?",
+                    [
+                        "Dímero D sérico y troponina de alta sensibilidad",
+                        "Glucosa capilar inmediata a la cabecera para descartar hipoglucemia imitadora",
+                        "Punción lumbar diagnóstica para descartar meningitis",
+                        "Electroencefalograma urgente de 30 minutos",
+                    ],
+                    1,
+                    "La glucosa capilar es el único laboratorio indispensable antes de activar decisiones agudas, pues la hipoglucemia imita un EVC focal y se corrige al instante.",
+                ),
+                preg(
+                    "Una mujer de 71 años consulta por debilidad súbita de la pierna derecha con fuerza casi conservada en el brazo y la cara, además de marcada abulia y apatía. ¿Qué arteria cerebral explica este síndrome?",
+                    [
+                        "Arteria cerebral media izquierda",
+                        "Arteria cerebral posterior izquierda",
+                        "Arteria cerebral anterior izquierda",
+                        "Arteria cerebelosa posteroinferior derecha",
+                    ],
+                    2,
+                    "La arteria cerebral anterior irriga la corteza medial motora y sensitiva correspondiente a la extremidad inferior y el lóbulo frontal medial.",
+                ),
+                preg(
+                    "Un paciente de 62 años llega a las 2.5 horas de iniciar afasia y hemiparesia derecha (NIHSS 11). La TC simple descarta hemorragia, sus laboratorios son normales y su TA persistente es 196/114 mmHg. ¿Cuál es la conducta correcta?",
+                    [
+                        "Reducir la TA de forma controlada con labetalol o nicardipino IV por debajo de 185/110 mmHg e iniciar trombólisis IV inmediatamente",
+                        "Administrar nifedipino sublingual para bajar la TA a 120/70 mmHg antes del bolo",
+                        "Descartar definitivamente la trombólisis porque la TA inicial supera 185/110 mmHg",
+                        "Iniciar alteplasa de inmediato sin modificar la TA para no perder tiempo",
+                    ],
+                    0,
+                    "Una TA >185/110 mmHg es una contraindicación modificable: se titula labetalol o nicardipino IV para mantenerla <185/110 mmHg pre-bolo y <180/105 mmHg por 24 h.",
+                ),
+                preg(
+                    "Un varón de 76 años con EVC isquémico de 9 horas de evolución (fuera de ventana para trombólisis IV y sin oclusión de gran vaso en angio-TC) presenta TA de 194/104 mmHg sin dolor torácico ni edema pulmonar. ¿Qué manejo tensional es apropiado?",
+                    [
+                        "Iniciar nitroprusiato IV para llevar la TA a 130/80 mmHg en la primera hora",
+                        "Administrar captopril 50 mg VO y furosemida IV de inmediato",
+                        "Llevar la PAS a 140 mmHg igual que en hemorragia intracerebral",
+                        "Mantener hipertensión permisiva sin bajar la TA, pues está por debajo de 220/120 mmHg",
+                    ],
+                    3,
+                    "En EVC isquémico no trombolizado no se reduce la TA en las primeras 24–48 h salvo si es >=220/120 mmHg o existe otra emergencia hipertensiva.",
+                ),
+                preg(
+                    "Un hombre de 59 años despierta con hemiplejía izquierda (NIHSS 16); fue visto bien hace 11 horas. La TC simple muestra ASPECTS 9 sin sangre y la angio-TC confirma oclusión del segmento M1 derecho con gran penumbra rescatable en TC de perfusión. ¿Qué tratamiento cambia radicalmente su pronóstico?",
+                    [
+                        "Únicamente aspirina 100 mg diarios por estar fuera de 4.5 horas",
+                        "Trombectomía mecánica endovascular urgente en ventana extendida (6–24 horas)",
+                        "Heparina no fraccionada en infusión terapéutica inmediata",
+                        "Craniectomía descompresiva profiláctica sin angiografía",
+                    ],
+                    1,
+                    "Los ensayos DAWN y DEFUSE-3 demostraron beneficio contundente de la trombectomía mecánica hasta 24 horas en oclusión de gran vaso con penumbra viable.",
+                ),
+                preg(
+                    "Un paciente de 70 años que toma warfarina presenta cefalea súbita, hemiparesia derecha y TC simple con hematoma putaminal izquierdo de 25 mL; su TA es 198/108 mmHg y su INR 3.4. ¿Cuál es el manejo agudo correcto?",
+                    [
+                        "Mantener hipertensión permisiva <220/120 mmHg y suspender warfarina sin antídoto",
+                        "Administrar únicamente vitamina K oral y esperar 24 horas",
+                        "Administrar CCP de 4 factores + vitamina K 10 mg IV y descender controladamente la PAS hacia ~140 mmHg",
+                        "Transfundir concentrados plaquetarios y administrar ácido tranexámico exclusivamente",
+                    ],
+                    2,
+                    "La HIC asociada a warfarina requiere reversión inmediata con CCP 4F + vitamina K IV y descenso titulado de la PAS hacia ~140 mmHg.",
+                ),
+                preg(
+                    "Una mujer de 67 años sufre un EVC isquémico menor no cardioembólico (NIHSS 2, sin indicación de trombólisis) por aterosclerosis de pequeño vaso. ¿Qué esquema antiagregante basado en evidencia debes indicar al ingreso?",
+                    [
+                        "Doble antiagregación con aspirina más ticagrelor de por vida",
+                        "Anticoagulación oral con apixabán sin fibrilación auricular",
+                        "Ningún antiagregante hasta cumplir 30 días del evento",
+                        "Doble antiagregación con aspirina más clopidogrel durante 21 días, seguida de monoterapia indefinida",
+                    ],
+                    3,
+                    "En EVC menor (NIHSS <=3) o AIT de alto riesgo (ABCD2 >=4) no cardioembólico, la doble antiagregación por 21 días reduce recurrencia temprana sin exceso de sangrado tardío.",
+                ),
+                preg(
+                    "¿Cuál de las siguientes medidas generales en piso de Medicina Interna es OBLIGATORIA antes de indicar cualquier alimento o medicamento por vía oral en un paciente con EVC agudo?",
+                    [
+                        "Realizar una prueba estructurada de cribado de disfagia",
+                        "Colocar una sonda urinaria permanente a todos los pacientes",
+                        "Iniciar oxígeno a 6 L/min aunque la saturación sea 98 %",
+                        "Mantener ayuno absoluto obligatorio por 7 días aunque degluta normal",
+                    ],
+                    0,
+                    "El cribado sistemático de disfagia antes de cualquier ingesta oral previene neumonía por aspiración, una de las principales causas de mortalidad hospitalaria post-EVC.",
+                ),
+            ],
+            "caso": {
+                "titulo": "Código Cerebro en la guardia nocturna: de la llegada a la reperfusión",
+                "inicio": "n1",
+                "nodos": {
+                    "n1": {
+                        "texto": "A las 22:15 h ingresa a urgencias un varón de 66 años hipertenso que a las 21:00 h (hace 75 minutos) presentó súbitamente incapacidad para hablar y caída del brazo derecho. Está alerta pero con afasia global, parálisis facial central derecha, hemiplejía braquiocrural derecha y mirada desviada a la izquierda (NIHSS 15). Signos vitales: TA 192/106 mmHg, FC 84 lpm, SpO2 96 %, T 36.7 °C. ¿Cuál es tu secuencia inicial inmediata?",
+                        "opciones": [
+                            {
+                                "t": "Medir glucosa capilar inmediata (128 mg/dL), asegurar dos vías periféricas, activar Código Cerebro y trasladar al tomógrafo en <25 min para TC de cráneo simple + angio-TC",
+                                "ok": True,
+                                "ir": "n2",
+                                "fb": "Ejecución impecable de Código Cerebro: descartaste hipoglucemia al minuto uno y priorizaste TC simple <25 min junto con angio-TC ante NIHSS alto sugestivo de oclusión de gran vaso.",
+                            },
+                            {
+                                "t": "Administrar aspirina 300 mg y esperar 60 minutos los resultados de laboratorio completo antes de llevarlo a tomografía",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Error crítico: jamás des antiagregantes antes de descartar hemorragia en TC ni retrases la imagen esperando laboratorios sin antecedente de anticoagulación.",
+                            },
+                            {
+                                "t": "Bajar la presión arterial a 130/80 mmHg con nifedipino sublingual antes de pedir imagen",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Peligroso: el nifedipino sublingual produce hipotensión impredecible que agrava la isquemia cerebral, y las metas de TA dependen de confirmar si el EVC es isquémico o hemorrágico.",
+                            },
+                        ],
+                    },
+                    "n2": {
+                        "texto": "A los 18 minutos de su ingreso, la TC simple descarta hemorragia (ASPECTS 9) y la angio-TC revela oclusión proximal del segmento M1 de la arteria cerebral media izquierda. No usa anticoagulantes ni tiene contraindicaciones trombolíticas. Su TA actual es 190/108 mmHg. El equipo de neurointervencionismo informa que la sala estará lista en 35 minutos. ¿Cómo procedes?",
+                        "opciones": [
+                            {
+                                "t": "Omitir la trombólisis IV para llevarlo directamente a trombectomía dentro de 35 minutos y evitar riesgo de sangrado",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "Incorrecto: en pacientes elegibles dentro de 4.5 horas nunca se debe omitir ni retrasar la trombólisis IV por esperar la trombectomía mecánica.",
+                            },
+                            {
+                                "t": "Titular labetalol IV hasta TA <185/110 mmHg, iniciar de inmediato tenecteplasa 0.25 mg/kg bolo IV (o alteplasa 0.9 mg/kg) manteniendo TA <180/105 mmHg y trasladar a trombectomía mecánica",
+                                "ok": True,
+                                "ir": "n3",
+                                "fb": "Conducta de estándar internacional: bajaste la TA de forma segura bajo el umbral de 185/110 mmHg, iniciaste trombólisis sin demora y coordinaste el puente directo a trombectomía.",
+                            },
+                            {
+                                "t": "Dejar la TA en 190/108 mmHg bajo el criterio de hipertensión permisiva e iniciar el trombolítico de inmediato",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "Riesgoso: la hipertensión permisiva (<220/120) aplica solo a pacientes NO trombolizados; para trombolizar es obligatorio descender la TA por debajo de 185/110 mmHg.",
+                            },
+                        ],
+                    },
+                    "n3": {
+                        "texto": "La trombectomía logra recanalización completa (TICI 3) y a las 24 horas el paciente recuperó casi por completo el lenguaje y la fuerza (NIHSS 3). La TC de control descarta transformación hemorrágica, pero el monitoreo telemetrico detecta episodios repetidos de fibrilación auricular paroxística no conocida. El infarto residual en RM es pequeño. ¿Cuál es el plan más adecuado?",
+                        "opciones": [
+                            {
+                                "t": "Indicar aspirina 100 mg únicamente porque la fibrilación auricular fue paroxística",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Insuficiente: la FA paroxística confiere el mismo riesgo embólico que la permanente y la aspirina ofrece protección muy inferior frente a la anticoagulación.",
+                            },
+                            {
+                                "t": "Realizar tamizaje de disfagia antes de vía oral, iniciar estatina de alta intensidad y programar inicio temprano de anticoagulación con ACOD (24–72 horas en infarto pequeño sin sangrado) junto con rehabilitación",
+                                "ok": True,
+                                "ir": "fin",
+                                "fb": "Excelente integración hospitalaria: garantizaste deglución segura, prevención secundaria cardioembólica con ACOD en momento apropiado y rehabilitación temprana.",
+                            },
+                            {
+                                "t": "Iniciar warfarina con puente de heparina terapéutica a las 6 horas de la trombólisis antes de la TC de control",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Contraindicado: no se administran antitrombóticos durante las primeras 24 horas post-trombólisis ni antes de descartar hemorragia en TC de control.",
+                            },
+                        ],
+                    },
+                    "fin": {
+                        "fin": True,
+                        "texto": "Código Cerebro resuelto con excelencia. Rescataste un territorio extenso de ACM izquierda mediante detección rápida, trombólisis segura, trombectomía oportuna y prevención secundaria dirigida a fibrilación auricular.",
+                    },
+                },
+            },
+            "guias": [
+                {"nombre": "AHA/ASA — Guidelines for the Early Management of Patients With Acute Ischemic Stroke", "anio": 2019, "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000211"},
+                {"nombre": "AHA/ASA — Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage", "anio": 2022, "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000407"},
+                {"nombre": "AHA/ASA — Guideline for the Prevention of Stroke in Patients With Stroke and Transient Ischemic Attack", "anio": 2021, "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000375"},
+                {"nombre": "NEJM — Early versus Later Anticoagulation for Stroke with Atrial Fibrillation (ELAN Trial)", "anio": 2023, "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2303048"},
+            ],
+            "estado": "educativo",
+            "aprobado": None,
+        },
+        # ==================== TEMA 2 ====================
+        {
+            "esquema": 1,
+            "slug": "mi-r1-b7-convulsiones-cefalea-delirium",
+            "numero": 2,
+            "anio": "R1",
+            "bloque": 7,
+            "titulo": "Crisis convulsivas, cefaleas y síndrome confusional agudo",
+            "subtitulo": "Algoritmo de estatus epiléptico por tiempos, banderas rojas SNOOP10 en cefalea y protocolo CAM de delirium hospitalario",
+            "minutos": 18,
+            "repasoClase": [1, 2, 4, 6, 8],
+            "ilustracion": "Estatus epiléptico (t1=5 min, 1.ª/2.ª línea/UCI), cefalea SNOOP10 (HSA/ACG) y delirium CAM hospitalario",
+            "preguntaInicial": "Un varón de 54 años con antecedente de etilismo crónico lleva 7 minutos en crisis tonicoclónica generalizada continua sin vía periférica todavía: ¿qué benzodiacepina y vía eliges de inmediato, qué cofactor metabólico no puedes omitir y cuál es la segunda línea si persiste a los 20 minutos?",
+            "resumen": {
+                "intro": "Tres emergencias neurológicas dominan las llamadas nocturnas del R1: una crisis convulsiva que no cede, una cefalea intensa en urgencias y un adulto mayor confuso en piso. Improvisar aquí cuesta caro: infradosificar benzodiacepinas en estatus epiléptico, egresar una hemorragia subaracnoidea o arteritis de células gigantes, o sedar un delirium sin tratar su causa. En esta lección dominarás algoritmos precisos para los tres escenarios.",
+                "secciones": [
+                    {
+                        "titulo": "Crisis convulsiva aguda y definición operacional del estatus epiléptico",
+                        "rotulos": [
+                            "Definición operacional t1 y t2",
+                            "Crisis provocadas vs epilepsia",
+                            "Imitadores de crisis convulsivas",
+                            "Fase de estabilización 0–5 minutos",
+                            "Glucosa y tiamina obligatorias",
+                            "Abordaje posictal y primera crisis",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-estatus-delirium",
+                            "Línea de tiempo terapéutica del estatus epiléptico convulsivo desde el minuto cero hasta el estatus refractario.",
+                        ),
+                        "puntos": [
+                            "La ILAE define el estatus epiléptico convulsivo con dos umbrales: t1 = 5 minutos, momento de iniciar tratamiento agresivo porque la crisis difícilmente cederá sola, y t2 = 30 minutos, límite a partir del cual existe alto riesgo de daño neuronal irreversible y farmacorresistencia. También lo definen dos o más crisis sin recuperación basal de conciencia entre ellas.",
+                            "Distingue siempre una crisis sintomática aguda provocada (hipoglucemia, hiponatremia, hipocalcemia, abstinencia alcohólica, uremia, fármacos como cefepime o tramadol, o lesión del SNC) de una crisis no provocada por epilepsia previa: corregir el detonante reversible es tan vital como frenar la descarga.",
+                            "Reconoce los imitadores clave: el síncope convulsivo (pérdida breve del tono con sacudidas mioclónicas escasas y recuperación rápida sin confusión prolongada) y las crisis funcionales disociativas (movimientos pélvicos asincrónicos, ojos cerrados con resistencia a la apertura y saturación conservada).",
+                            "En los primeros 0 a 5 minutos prioriza el ABC: protege al paciente sin introducir objetos en la boca, lateraliza si es posible, aspira secreciones, administra oxígeno, monitoriza ritmo y oximetría, canaliza acceso IV y extrae electrolitos, calcio, magnesio y niveles antiepilépticos.",
+                            "Mide glucosa capilar de inmediato; ante hipoglucemia (<60 mg/dL) o imposibilidad de medirla administra 50 mL de dextrosa al 50 % IV. Si existe etilismo crónico o desnutrición, administra tiamina 100–500 mg IV antes o junto con la glucosa para prevenir encefalopatía de Wernicke.",
+                            "En una primera crisis única no provocada en un adulto con recuperación neurológica completa y estudios básicos normales, no siempre se inicia antiepiléptico crónico de inmediato salvo lesión estructural en RM, EEG epileptiforme o alto riesgo de recurrencia; en cambio, se prohíbe conducir temporalmente y se solicita neuroimagen y EEG.",
+                        ],
+                    },
+                    {
+                        "titulo": "Algoritmo terapéutico por tiempos en el estatus epiléptico convulsivo",
+                        "rotulos": [
+                            "Primera línea (5–20 min): benzodiacepinas",
+                            "Error frecuente: infradosificación",
+                            "Segunda línea (20–40 min): estudio ESETT",
+                            "Precauciones de cada anticrisis",
+                            "Estatus refractario (>40 min) en UCI",
+                            "Sospecha de estatus no convulsivo",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-estatus-delirium",
+                            "Dosis plenas de primera y segunda línea en estatus epiléptico según guías de la American Epilepsy Society y ensayo ESETT.",
+                        ),
+                        "puntos": [
+                            "Entre los minutos 5 y 20 la primera línea indiscutible son las benzodiacepinas a dosis plena: lorazepam IV 0.1 mg/kg (máx 4 mg/dosis, repetible una vez a los 5 min), midazolam IM 10 mg dosis única en adultos >40 kg (elección preferente sin acceso IV según el ensayo RAMPART) o diazepam IV 10 mg (repetible una vez).",
+                            "El error más frecuente en urgencias es infradosificar benzodiacepinas por temor a depresión respiratoria: una crisis prolongada causa mucha mayor hipoventilación e hipoxemia que una dosis plena y precipita refractariedad por internalización de receptores GABA-A.",
+                            "Si la crisis persiste entre los minutos 20 y 40 (estatus establecido), administra carga IV completa de segunda línea. El ensayo ESETT demostró eficacia equivalente (~45–47 %) entre levetiracetam (60 mg/kg, máx 4,500 mg), valproato sódico (40 mg/kg, máx 3,000 mg) y fosfenitoína (20 mg PE/kg, máx 1,500 mg PE).",
+                            "Individualiza la segunda línea: levetiracetam ofrece mínimas interacciones y excelente estabilidad hemodinámica; evita valproato en embarazo, hepatopatía severa o enfermedad mitocondrial; fosfenitoína o fenitoína (infusión <=50 mg/min en salina pura) exigen monitoreo cardiaco por riesgo de bradicardia, bloqueo AV e hipotensión.",
+                            "Más allá de los 40 minutos pese a primera y segunda línea se define estatus epiléptico refractario: exige intubación orotraqueal, traslado a UCI e infusión anestésica continua con midazolam, propofol o ketamina bajo monitoreo EEG continuo.",
+                            "Vigila siempre la recuperación tras el cese de los movimientos: si el paciente no despierta progresivamente dentro de los 20 a 30 minutos posteriores o presenta sacudidas sutiles oculares o peribucales, sospecha estatus epiléptico no convulsivo (sutil) y solicita electroencefalograma urgente, además de investigar rabdomiólisis y acidosis láctica.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Un adulto de 70 kg continúa convulsionando tras dos dosis plenas de lorazepam 4 mg IV. Tiene cirrosis hepática Child-Pugh C y bloqueo AV de primer grado. ¿Qué fármaco de segunda línea y a qué dosis total es la opción más segura?",
+                            "respuesta": "Levetiracetam intravenoso a dosis de 60 mg/kg (4,200 mg, dentro del tope de 4,500 mg) en infusión de 10–15 minutos: evita la hepatotoxicidad/hiperamonemia del valproato en cirrosis y la cardiotoxicidad/arritmias de fenitoína o fosfenitoína.",
+                        },
+                    },
+                    {
+                        "titulo": "Cefaleas secundarias de alto riesgo y nemotecnia sistemática SNOOP10",
+                        "rotulos": [
+                            "Primarias frente a secundarias",
+                            "S-N-O-O-P iniciales de alarma",
+                            "Las banderas P restantes",
+                            "Cuándo pedir neuroimagen urgente",
+                            "Papel selectivo de la punción lumbar",
+                            "Manejo agudo de cefalea primaria",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-evc-poligono-willis",
+                            "Banderas rojas vasculares y estructurales en el abordaje de cefalea aguda en urgencias.",
+                        ),
+                        "puntos": [
+                            "Aunque >90 % de las cefaleas ambulatorias son primarias (tensional, migraña, en racimos), la misión del R1 en urgencias es detectar el pequeño grupo de cefaleas secundarias potencialmente letales mediante la nemotecnia validada SNOOP10.",
+                            "Las cinco alertas iniciales son: S de síntomas sistémicos (fiebre, cáncer activo, VIH/inmunocompromiso); N de signos neurológicos focales o alteración mental; O de inicio súbito en trueno (Onset thunderclap, pico <1 minuto); O de edad >50 años con cefalea nueva (Older); y P de cambio de patrón o curso progresivo.",
+                            "Las banderas restantes comprenden: cefalea posicional (hipotensión o hipertensión intracraneal), precipitada por Valsalva o tos (lesión de fosa posterior), papiledema en fondo de ojo, embarazo o puerperio (preeclampsia, trombosis venosa cerebral), ojo doloroso autonómico (glaucoma agudo) y antecedente postraumático o uso de anticoagulantes.",
+                            "Toda bandera roja SNOOP10 exige estudio dirigido urgente, comenzando casi siempre con TC de cráneo simple para excluir hemorragia, hidrocefalia o efecto de masa. En cambio, una migraña típica idéntica a episodios previos con exploración normal no requiere TC rutinaria.",
+                            "Cuando se sospecha hemorragia subaracnoidea con TC tardía normal, meningitis o hipertensión intracraneal idiopática tras descartar masa en imagen, la punción lumbar con presión de apertura completa la evaluación.",
+                            "Una vez descartadas causas secundarias, recuerda no usar opioides en el ataque agudo de migraña (inducen rebote y dependencia): emplea AINE IV como ketorolaco, antieméticos antidopaminérgicos (metoclopramida o proclorperazina IV), triptanes si no hay enfermedad vascular y dexametasona IV para reducir recurrencia en 24–72 horas; en cefalea en racimos usa oxígeno al 100 % a alto flujo.",
+                        ],
+                    },
+                    {
+                        "titulo": "Urgencias cefálicas críticas: HSA, arteritis de células gigantes y trombosis venosa",
+                        "rotulos": [
+                            "Cefalea en trueno y HSA",
+                            "Algoritmo TC <6 h vs punción lumbar",
+                            "Arteritis de células gigantes (>50 años)",
+                            "Esteroide inmediato sin esperar biopsia",
+                            "Trombosis de senos venosos cerebrales",
+                            "Disección arterial y glaucoma agudo",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-puncion-lumbar-snc",
+                            "Estudio de líquido cefalorraquídeo para confirmar hemorragia subaracnoidea (xantocromía) o procesos meníngeos ante cefalea con banderas rojas.",
+                        ),
+                        "puntos": [
+                            "La cefalea en trueno ('la peor de la vida' en segundos) obliga a descartar hemorragia subaracnoidea (HSA) por ruptura aneurismática del polígono de Willis, con mortalidad >40 % sin manejo oportuno; hasta un tercio de los pacientes alerta tienen exploración neurológica normal.",
+                            "Una TC simple multicorte realizada en las primeras 6 horas e interpretada como normal por experto tiene sensibilidad >98 % para descartar HSA. Si consulta después de 6 horas y la TC es negativa, realiza punción lumbar buscando xantocromía y persistencia de eritrocitos del tubo 1 al 4; confirmada la HSA, indica angio-TC, PAS <160 mmHg, nimodipino 60 mg VO c/4 h y neurocirugía.",
+                            "En todo paciente >50 años con cefalea temporal nueva, dolor del cuero cabelludo, claudicación mandibular, polimialgia o pérdida visual transitoria sospecha arteritis de células gigantes (ACG) y solicita VSG y PCR de urgencia.",
+                            "Ante sospecha clínica fuerte de ACG inicia corticoesteroides sistémicos INMEDIATAMENTE (prednisona 40–60 mg/día VO, o pulsos de metilprednisolona 500–1,000 mg/día IV x 3 días si hay compromiso visual) SIN esperar biopsia de arteria temporal ni Doppler para evitar ceguera irreversible.",
+                            "En embarazo, puerperio o trombofilia con cefalea progresiva, papiledema, crisis o focalización fluctuante sospecha trombosis de senos venosos cerebrales: confirma con venografía por RM o TC e inicia anticoagulación terapéutica con heparina aun con transformación hemorrágica venosa.",
+                            "No olvides otras dos urgencias cefálicas engañosas: la disección carotídea o vertebral (dolor cervical unilateral súbito con síndrome de Horner —ptosis y miosis— que exige angio-TC urgente) y el glaucoma agudo de ángulo cerrado (cefalea frontal intensa con ojo rojo, pupila semimidriática fija y halos visuales que demanda oftalmología inmediata).",
+                        ],
+                    },
+                    {
+                        "titulo": "Síndrome confusional agudo (delirium) hospitalario: criterios CAM y causas precipitantes",
+                        "rotulos": [
+                            "Concepto y subtipos clínicos",
+                            "Algoritmo diagnóstico CAM",
+                            "Diferencia con demencia y depresión",
+                            "Factores predisponentes vs precipitantes",
+                            "Escrutinio etiológico sistemático",
+                            "Cuándo pedir imagen en delirium",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-estatus-delirium",
+                            "Diagnóstico del delirium con criterios CAM y búsqueda estructurada de factores precipitantes hospitalarios.",
+                        ),
+                        "puntos": [
+                            "El delirium es una disfunción cerebral aguda, fluctuante y reversible con afección primordial de la atención que afecta al 30–50 % de los adultos mayores hospitalizados. Tiene tres subtipos: hiperactivo (agitación), hipoactivo (somnolencia y apatía —el más común, menos diagnosticado y de mayor mortalidad—) y mixto.",
+                            "El método CAM exige los criterios 1 y 2 más al menos uno entre el 3 y el 4: 1) inicio agudo y curso fluctuante; 2) inatención (p. ej. incapacidad para decir los meses hacia atrás); 3) pensamiento desorganizado; y 4) nivel de conciencia alterado.",
+                            "A diferencia de la demencia (curso crónico de meses a años con atención inicial conservada), el delirium surge en horas a días y fluctúa marcadamente. Pregunta siempre a la familia el estado basal previo al ingreso, pues la demencia es el principal factor predisponente.",
+                            "El delirium nace del choque entre vulnerabilidad basal (edad avanzada, demencia, déficit sensorial, polifarmacia) y precipitantes agudos: en un anciano frágil basta una sola dosis de antihistamínico o una noche sin sueño para detonarlo.",
+                            "Ejecuta un rastreo etiológico metódico: signos vitales y oximetría (hipoxemia, fiebre), glucosa, biometría, electrolitos (hiponatremia, hipercalcemia), función renal/hepática, EGO y placa de tórax; busca globo vesical, impactación fecal o dolor mal controlado, y depura fármacos deliriogénicos (anticolinérgicos, benzodiacepinas, opioides y esteroides).",
+                            "No solicites tomografía de cráneo rutinaria a todo paciente con delirium cuando existe una causa infecciosa o metabólica clara y exploración neurológica sin focalización; resérvala para antecedente de caída o trauma craneal, anticoagulación activa, déficit neurológico focal nuevo o falta de mejoría pese a corregir precipitantes.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Una paciente de 82 años operada de cadera ayer amanece somnolienta, incapaz de recitar los días de la semana hacia atrás y con discurso incoherente que empeoró por la tarde; su familia confirma que en casa era lúcida. ¿Cumple criterios CAM de delirium y qué subtipo presenta?",
+                            "respuesta": "Sí cumple CAM: tiene criterio 1 (inicio agudo fluctuante), criterio 2 (inatención) y criterios 3 y 4 (pensamiento desorganizado y somnolencia). Corresponde a delirium hipoactivo, que requiere búsqueda urgente de hipoxemia, infección, retención urinaria, dolor o fármacos culpables.",
+                        },
+                    },
+                    {
+                        "titulo": "Prevención y manejo del delirium: medidas no farmacológicas primero y antipsicóticos seguros",
+                        "rotulos": [
+                            "Intervenciones multicomponente HELP",
+                            "Retiro de dispositivos y fármacos",
+                            "Cuándo evitar antipsicóticos",
+                            "Haloperidol dosis bajas y QTc",
+                            "Excepciones: Parkinson y abstinencia",
+                            "Comunicación y seguimiento al alta",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-estatus-delirium",
+                            "Protocolo terapéutico escalonado del delirium hospitalario: prevención no farmacológica primero y seguridad del QTc.",
+                        ),
+                        "puntos": [
+                            "La primera línea terapéutica y preventiva es el paquete no farmacológico multicomponente tipo HELP (reduce incidencia 30–40 %): reorientación verbal frecuente, lentes y auxiliares auditivos puestos, luz natural de día y sueño nocturno protegido, hidratación y movilización temprana.",
+                            "Evita ataduras físicas (agravan agitación y lesiones), retira precozmente sondas vesicales y catéteres innecesarios, facilita la presencia de un familiar y suspende difenhidramina, metoclopramida, anticolinérgicos y benzodiacepinas innecesarias.",
+                            "Los antipsicóticos NO acortan el delirium, NO reducen mortalidad ni están indicados en delirium hipoactivo o insomnio simple; su abuso incrementa caídas, aspiración y eventos cerebrovasculares en ancianos con demencia.",
+                            "Reserva el tratamiento farmacológico ÚNICAMENTE para agitación severa o alucinaciones con riesgo físico inminente que no ceden a medidas verbales: haloperidol a dosis mínima efectiva (0.5–1 mg VO/IM/IV), verificando siempre ECG basal con QTc <500 ms y corrigiendo potasio y magnesio.",
+                            "Memoriza dos excepciones absolutas: 1) en enfermedad de Parkinson o cuerpos de Lewy está contraindicado el haloperidol (usar quetiapina 12.5–25 mg si urge sedar); y 2) en abstinencia alcohólica (delirium tremens) la primera línea SÍ son benzodiacepinas tituladas por CIWA-Ar más tiamina IV.",
+                            "Explica siempre a la familia que el delirium es una complicación aguda médica y no 'locura permanente', aunque puede tardar semanas en resolverse por completo; revisa la receta de egreso para suspender cualquier antipsicótico iniciado de forma transitoria en hospitalización y documenta el episodio para futuras valoraciones geriátricas.",
+                        ],
+                    },
+                ],
+                "tabla_rapida": {
+                    "titulo": "Algoritmo rápido de guardia: estatus epiléptico, cefalea y delirium",
+                    "columnas": ["Urgencia neurológica", "Criterio / Bandera clave", "Conducta inmediata de primera línea"],
+                    "filas": [
+                        ["Estatus epiléptico (5–20 min)", "Crisis >=5 min (t1) o >=2 sin recuperación", "Lorazepam 4 mg IV, midazolam 10 mg IM (sin vía) o diazepam 10 mg IV + glucosa/tiamina"],
+                        ["Estatus establecido (20–40 min)", "Persiste tras benzodiacepina plena", "Levetiracetam 60 mg/kg, valproato 40 mg/kg o fosfenitoína 20 mg PE/kg IV"],
+                        ["Cefalea en trueno", "Máxima intensidad <1 min (HSA)", "TC simple urgente (<6 h); si >6 h y TC normal -> punción lumbar (xantocromía)"],
+                        ["Cefalea nueva >50 años", "Claudicación mandibular / VSG-PCR altas", "Sospechar ACG -> iniciar esteroide sistémico SIN esperar biopsia temporal"],
+                        ["Delirium hospitalario", "CAM (+): agudo fluctuante + inatención", "Tratar causa precipitante + medidas HELP; haloperidol 0.5–1 mg solo si riesgo físico (vigilar QTc)"],
+                    ],
+                },
+                "banderas_rojas": [
+                    "Administrar dosis bajas e ineficaces de benzodiacepina en un estatus epiléptico convulsivo o demorar la segunda línea más allá de los 20 minutos.",
+                    "Dar de alta a un paciente con cefalea en trueno que consultó después de 6 horas con base únicamente en una TC simple negativa, sin realizar punción lumbar.",
+                    "Esperar el resultado de la biopsia de arteria temporal para iniciar esteroides en una sospecha clínica clara de arteritis de células gigantes con síntomas visuales.",
+                    "Prescribir haloperidol en un paciente con enfermedad de Parkinson o demencia con cuerpos de Lewy, o usar benzodiacepinas para tratar delirium senil no debido a abstinencia.",
+                ],
+                "perlas": [
+                    "Si no tienes acceso intravenoso en el minuto 5 de un estatus epiléptico, el midazolam 10 mg intramuscular es tan rápido y eficaz como el lorazepam IV.",
+                    "En el ensayo ESETT, levetiracetam (60 mg/kg), valproato (40 mg/kg) y fosfenitoína (20 mg PE/kg) lograron eficacia equivalente en segunda línea; elige según comorbilidades.",
+                    "La ausencia de fiebre o rigidez no descarta HSA ni arteritis de células gigantes: aplica siempre SNOOP10 completo en cada cefalea aguda.",
+                    "El delirium hipoactivo es el subtipo más frecuente y el que más mata porque pasa inadvertido como 'paciente tranquilo'; haz pruebas activas de atención con el CAM.",
+                ],
+            },
+            "guion": {
+                "entrada": "En esta segunda clase del bloque siete abordaremos tres urgencias neurológicas cotidianas en el piso y en urgencias: el estatus epiléptico convulsivo, las cefaleas con signos de alarma y el delirium hospitalario.",
+                "puentes": [
+                    "Comencemos por la crisis convulsiva aguda y la definición operacional del estatus epiléptico: por qué el minuto cinco marca el inicio obligado del tratamiento y qué no debes omitir en los primeros minutos.",
+                    "Ahora repasemos el algoritmo por tiempos del estatus epiléptico, desde benzodiacepinas a dosis plena hasta la segunda línea basada en el estudio ESETT y la inducción anestésica en estatus refractario.",
+                    "Cambiemos hacia la cefalea en urgencias aplicando sistemáticamente la nemotecnia SNOOP10 para separar migrañas benignas de patologías secundarias letales.",
+                    "Profundicemos en tres diagnósticos que jamás debes dejar escapar: la hemorragia subaracnoidea, la arteritis de células gigantes en mayores de cincuenta años y la trombosis de senos venosos.",
+                    "Pasemos ahora al síndrome confusional agudo o delirium en el paciente hospitalizado: cómo confirmarlo con el método CAM y cómo rastrear de manera metódica sus causas precipitantes.",
+                    "Y terminaremos con el manejo moderno del delirium, donde las medidas no farmacológicas son el tratamiento principal y los antipsicóticos a dosis bajas se reservan con vigilancia estricta del QTc.",
+                ],
+                "cierre": "Actúa por reloj en el estatus epiléptico, pregunta SNOOP10 en cada cefalea nueva y trata la causa subyacente antes que el síntoma en cada episodio de delirium hospitalario.",
+            },
+            "tarjetas": [
+                card("¿Qué significan t1 = 5 minutos y t2 = 30 minutos en la definición ILAE de estatus epiléptico convulsivo?", "t1 (5 min) es el momento para iniciar tratamiento agresivo porque la crisis rara vez cede sola; t2 (30 min) marca el riesgo alto de daño neuronal irreversible."),
+                card("¿Qué dos medidas metabólicas urgentes se evalúan en los primeros 0–5 minutos de una crisis convulsiva?", "Glucosa capilar inmediata (dextrosa IV si hipoglucemia) y tiamina 100–500 mg IV antes o junto a la glucosa en etilismo o desnutrición."),
+                card("¿Cuáles son las benzodiacepinas de primera línea (5–20 min) y su dosis en estatus epiléptico adulto?", "Lorazepam 4 mg IV (repetible una vez), midazolam 10 mg IM (si no hay acceso IV) o diazepam 10 mg IV."),
+                card("¿Qué tres antiepilépticos de segunda línea (20–40 min) demostraron eficacia equivalente en el estudio ESETT?", "Levetiracetam 60 mg/kg (máx 4,500 mg), valproato sódico 40 mg/kg (máx 3,000 mg) y fosfenitoína 20 mg PE/kg (máx 1,500 mg PE)."),
+                card("¿Cuándo debe evitarse el valproato y cuándo vigilar arritmias con fosfenitoína en estatus epiléptico?", "Evitar valproato en embarazo, hepatopatía severa o mitocondriopatía; vigilar bradicardia, bloqueo AV e hipotensión durante infusión de fosfenitoína/fenitoína."),
+                card("¿Cuál es la conducta ante estatus epiléptico refractario (>40 min tras benzodiacepina y segunda línea)?", "Intubación orotraqueal, traslado a UCI e infusión anestésica continua (midazolam, propofol o ketamina) idealmente con monitoreo EEG continuo."),
+                card("¿Qué significan las primeras cinco letras de la nemotecnia SNOOP10 en cefalea?", "Síntomas sistémicos (fiebre/cáncer/VIH), signos Neurológicos focales, Onset súbito en trueno, Older (>50 años) y cambio de Patrón/progresiva."),
+                card("¿Qué estudio realizas si una cefalea en trueno consulta 10 horas después del inicio y la TC simple resulta normal?", "Punción lumbar diagnóstica para buscar xantocromía y persistencia de eritrocitos en tubos secuenciales, descartando hemorragia subaracnoidea."),
+                card("¿Cuál es la regla de oro terapéutica ante sospecha clínica fuerte de arteritis de células gigantes?", "Iniciar corticoesteroides sistémicos de inmediato (prednisona VO o pulsos de metilprednisolona IV si hay síntomas visuales) SIN esperar la biopsia de arteria temporal."),
+                card("¿Qué combinación de criterios del método CAM confirma el diagnóstico de delirium?", "Criterio 1 (inicio agudo y curso fluctuante) + Criterio 2 (inatención) + [Criterio 3 (pensamiento desorganizado) O Criterio 4 (nivel de conciencia alterado)]."),
+                card("¿Cuál es la primera línea terapéutica en el delirium hospitalario y cuándo se justifica haloperidol?", "Primera línea: tratar precipitantes + medidas no farmacológicas (HELP). Haloperidol 0.5–1 mg solo ante agitación severa con riesgo físico vigilando QTc <500 ms."),
+                card("¿En qué dos escenarios clínicos cambia radicalmente la regla farmacológica del delirium?", "En Parkinson/cuerpos de Lewy está contraindicado haloperidol (usar quetiapina dosis bajas si urge); en abstinencia alcohólica la primera línea son benzodiacepinas."),
+            ],
+            "preguntas": [
+                preg(
+                    "Un varón de 46 años con antecedente de consumo crónico de alcohol lleva 6 minutos en crisis tonicoclónica continua en sala de choque; enfermería aún no logra canalizar una vena periférica. ¿Cuál es la intervención anticonvulsiva inicial más eficaz?",
+                    [
+                        "Esperar otros 10 minutos hasta canalizar un acceso venoso central",
+                        "Administrar fenitoína 1,000 mg por vía intramuscular",
+                        "Administrar midazolam 10 mg por vía intramuscular de inmediato mientras se asegura vía y glucosa/tiamina",
+                        "Administrar levetiracetam 500 mg por sonda nasogástrica",
+                    ],
+                    2,
+                    "El ensayo RAMPART demostró que midazolam 10 mg IM es tan efectivo y más rápido que lorazepam IV cuando aún no existe acceso venoso.",
+                ),
+                preg(
+                    "Una mujer de 29 años embarazada de 24 semanas persiste en estatus epiléptico a los 22 minutos pese a dos dosis de lorazepam 4 mg IV. ¿Cuál es el fármaco de segunda línea preferible considerando seguridad fetal y materna?",
+                    [
+                        "Levetiracetam 60 mg/kg IV (máximo 4,500 mg)",
+                        "Valproato sódico 40 mg/kg IV como primera opción",
+                        "Repetir indefinidamente dosis de 1 mg de lorazepam cada 15 minutos",
+                        "Suspender fármacos y observar durante una hora",
+                    ],
+                    0,
+                    "Levetiracetam tiene eficacia equivalente en el estudio ESETT y evita la alta teratogenicidad del valproato durante el embarazo.",
+                ),
+                preg(
+                    "Un paciente de 51 años sin antecedentes relevantes acude a urgencias 14 horas después de haber sentido una cefalea súbita explosiva ('como un golpe') mientras cargaba una caja. Su exploración neurológica es normal y la TC simple no muestra sangre. ¿Cuál es el paso diagnóstico obligatorio?",
+                    [
+                        "Egresarlo con analgésicos orales porque la TC simple excluye totalmente una HSA",
+                        "Realizar punción lumbar para investigar xantocromía y conteo eritrocitario secuencial",
+                        "Indicar sumatriptán subcutáneo y revalorar en una semana",
+                        "Solicitar únicamente electroencefalograma ambulatorio",
+                    ],
+                    1,
+                    "Después de 6 horas del inicio de una cefalea en trueno, la sensibilidad de la TC simple cae; una TC negativa obliga a realizar punción lumbar para descartar HSA.",
+                ),
+                preg(
+                    "Una mujer de 69 años refiere cefalea temporal izquierda de 2 semanas, dolor al masticar carne, malestar general y dos episodios breves de visión borrosa en el ojo izquierdo hoy por la mañana; su VSG es 92 mm/h. ¿Qué conducta debes tomar hoy mismo?",
+                    [
+                        "Diferir todo tratamiento hasta contar con el reporte histopatológico de biopsia temporal",
+                        "Prescribir AINE oral y cita en reumatología en 3 semanas",
+                        "Solicitar únicamente resonancia cervical por sospecha de cefalea cervicogénica",
+                        "Iniciar pulsos de metilprednisolona IV de inmediato por sospecha de arteritis de células gigantes con compromiso visual y programar biopsia después",
+                    ],
+                    3,
+                    "Ante arteritis de células gigantes con amenaza visual se inician esteroides IV inmediatamente sin esperar la biopsia para evitar ceguera irreversible.",
+                ),
+                preg(
+                    "Un varón de 79 años hospitalizado por neumonía adquirida en la comunidad está muy callado, somnoliento y 'no molesta'; al evaluarlo hoy no logra mantener la atención ni decir los meses hacia atrás, cuando ayer respondía normalmente. ¿Qué diagnóstico debes establecer?",
+                    [
+                        "Demencia tipo Alzheimer de inicio en las últimas 24 horas",
+                        "Delirium hipoactivo (CAM positivo), que requiere búsqueda urgente de hipoxemia, sepsis progresiva o fármacos precipitantes",
+                        "Evolución esperada del reposo hospitalario sin trascendencia clínica",
+                        "Depresión mayor aguda que requiere antidepresivos tricíclicos hoy mismo",
+                    ],
+                    1,
+                    "El inicio agudo fluctuante con inatención y somnolencia cumple criterios CAM para delirium hipoactivo, el subtipo más frecuente y de peor pronóstico si no se identifica.",
+                ),
+                preg(
+                    "Un paciente de 84 años con delirium hiperactivo leve intenta levantarse para ir al baño, pero se calma cuando su hija le habla. Su QTc es 485 ms y su palpación suprapúbica detecta globo vesical doloroso. ¿Cuál es la conducta terapéutica correcta?",
+                    [
+                        "Descompresión vesical, medidas no farmacológicas de reorientación con su familia y revisión de fármacos anticolinérgicos, SIN administrar haloperidol",
+                        "Indicar haloperidol 5 mg IV más lorazepam 2 mg IV de inmediato",
+                        "Colocar sujeción mecánica de cuatro extremidades durante toda la noche",
+                        "Administrar difenhidramina 50 mg IV para que duerma profundamente",
+                    ],
+                    0,
+                    "La retención urinaria es un precipitante clásico del delirium; además, la agitación se controla verbalmente y la difenhidramina o benzodiacepinas empeoran el delirium.",
+                ),
+                preg(
+                    "Un paciente de 76 años con enfermedad de Parkinson avanzada desarrolla delirium hiperactivo severo tras una infección urinaria y golpea peligrosamente al personal sin ceder con desescalada verbal. ¿Qué antipsicótico está CONTRAINDICADO y cuál sería preferible a dosis mínima?",
+                    [
+                        "Está contraindicado el haloperidol por bloqueo dopaminérgico severo; se prefiere quetiapina a dosis bajas vigilando QTc",
+                        "Está contraindicada la quetiapina; se prefiere haloperidol 5 mg IM cada 4 horas",
+                        "Se prefiere metoclopramida IV por su perfil seguro en Parkinson",
+                        "Se prefiere clorpromazina a dosis altas por vía intravenosa",
+                    ],
+                    0,
+                    "En enfermedad de Parkinson y demencia con cuerpos de Lewy los antagonistas D2 potentes como haloperidol producen parkinsonismo severo; si se requiere fármaco se usa quetiapina a dosis baja.",
+                ),
+                preg(
+                    "¿Cuál de los siguientes hallazgos en una paciente puérpera de 27 años con cefalea progresiva y una crisis convulsiva orienta prioritariamente a trombosis de senos venosos cerebrales?",
+                    [
+                        "Dolor hemicraneal pulsátil idéntico a sus migrañas de adolescencia",
+                        "Papiledema bilateral, estado protrombótico del puerperio y déficit focal fluctuante, que exige venografía por RM o TC y anticoagulación",
+                        "Dolor leve bilateral vespertino que cede con paracetamol",
+                        "Hipotensión ortostática sin déficit neurológico",
+                    ],
+                    1,
+                    "El puerperio es una bandera roja SNOOP10 clave para trombosis de senos venosos cerebrales y preeclampsia; la venografía por RM/TC confirma el diagnóstico.",
+                ),
+            ],
+            "caso": {
+                "titulo": "Guardia agitada: crisis prolongada en urgencias y confusión nocturna en piso",
+                "inicio": "n1",
+                "nodos": {
+                    "n1": {
+                        "texto": "Te llaman a sala de reanimación por un hombre de 58 años con antecedente de hipertensión y etilismo intenso que comenzó con crisis tonicoclónica generalizada hace 6 minutos y continúa convulsionando. Aún no tiene acceso venoso periférico; SpO2 91 % con mascarilla, FC 128 lpm. ¿Qué indicas de inmediato?",
+                        "opciones": [
+                            {
+                                "t": "Asegurar vía aérea/oxígeno, administrar midazolam 10 mg IM de inmediato mientras se canaliza vía IV, medir glucosa capilar y administrar tiamina IV (antes o con dextrosa si hay hipoglucemia)",
+                                "ok": True,
+                                "ir": "n2",
+                                "fb": "Perfecto manejo del estatus epiléptico en minutos 5–20: no retrasaste la benzodiacepina por falta de vía IV y protegiste al paciente contra hipoglucemia y encefalopatía de Wernicke.",
+                            },
+                            {
+                                "t": "Esperar 10 minutos a que la crisis ceda espontáneamente para evitar depresión respiratoria por benzodiacepinas",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Error peligroso: al superar los 5 minutos (t1) ya es estatus epiléptico y retrasar la benzodiacepina aumenta la hipoxemia y la farmacorresistencia.",
+                            },
+                            {
+                                "t": "Administrar solo 2 mg de diazepam oral cuando logre abrir la boca",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Totalmente inseguro e ineficaz: nunca des vía oral durante una crisis y jamás infradosifiques la benzodiacepina inicial.",
+                            },
+                        ],
+                    },
+                    "n2": {
+                        "texto": "La glucosa capilar resultó en 112 mg/dL, ya tiene acceso IV permeable con tiamina administrada y recibió una segunda dosis de benzodiacepina, pero al minuto 22 continúa con sacudidas tonicoclónicas generalizadas. Sus electrolitos muestran sodio 136 mEq/L, potasio 3.8 mEq/L y transaminasas elevadas 4 veces lo normal. ¿Qué fármaco de segunda línea eliges?",
+                        "opciones": [
+                            {
+                                "t": "Valproato sódico 40 mg/kg IV por ser el único fármaco aprobado en hepatopatía",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "Evítalo aquí: la elevación importante de transaminasas por probable hepatopatía alcohólica contraindica relativamente el valproato por riesgo de hepatotoxicidad e hiperamonemia.",
+                            },
+                            {
+                                "t": "Levetiracetam 60 mg/kg IV (máx 4,500 mg) en infusión rápida de 10–15 minutos, preparando soporte de vía aérea y traslado a UCI si no cede",
+                                "ok": True,
+                                "ir": "n3",
+                                "fb": "Excelente elección basada en ESETT: levetiracetam a dosis plena ofrece máxima seguridad hepática y hemodinámica en estatus establecido.",
+                            },
+                            {
+                                "t": "Administrar haloperidol 5 mg IV para detener las sacudidas musculares",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "Error grave: los antipsicóticos no tratan el estatus epiléptico y de hecho pueden disminuir el umbral convulsivo.",
+                            },
+                        ],
+                    },
+                    "n3": {
+                        "texto": "La crisis cede por completo tras la carga de levetiracetam y la TC de cráneo descarta sangrado agudo. Dos noches después en piso, otro paciente tuyo de 81 años hospitalizado por pielonefritis comienza súbitamente a las 02:00 h a quitarse la venoclisis, no logra fijar la atención y refiere ver personas en la pared. Su SpO2 es 95 %, glucosa 145 mg/dL, QTc 440 ms, sin globo vesical y la enfermera pide 'algo fuerte para dormirlo'. ¿Cuál es tu conducta?",
+                        "opciones": [
+                            {
+                                "t": "Indicar lorazepam 2 mg IV cada 6 horas y sujeción mecánica preventiva",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Contraproducente: las benzodiacepinas y la sujeción mecánica empeoran y prolongan el delirium senil fuera de abstinencia alcohólica.",
+                            },
+                            {
+                                "t": "Confirmar delirium (CAM positivo), verificar signos vitales, fármacos deliriogénicos y evolución infecciosa, aplicar medidas no farmacológicas (reorientación, acompañante, iluminación suave) y reservar haloperidol 0.5 mg solo si persiste riesgo físico inminente vigilando QTc",
+                                "ok": True,
+                                "ir": "fin",
+                                "fb": "Manejo ejemplar de delirium hospitalario: priorizaste seguridad, causa subyacente y medidas no farmacológicas antes de cualquier antipsicótico.",
+                            },
+                            {
+                                "t": "Prescribir difenhidramina 50 mg IV porque es un sedante suave sin efectos neurológicos",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Error frecuente: la difenhidramina tiene fuerte efecto anticolinérgico central y es uno de los principales detonantes de delirium en adultos mayores.",
+                            },
+                        ],
+                    },
+                    "fin": {
+                        "fin": True,
+                        "texto": "Excelente desempeño en la guardia neurológica. Controlaste el estatus epiléptico siguiendo el reloj con dosis plenas y resolviste el delirium hospitalario sin iatrogenia farmacológica.",
+                    },
+                },
+            },
+            "guias": [
+                {"nombre": "American Epilepsy Society — Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus", "anio": 2016, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/"},
+                {"nombre": "NEJM — Randomized Trial of Three Anticonvulsant Medications for Status Epilepticus (ESETT)", "anio": 2019, "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1905795"},
+                {"nombre": "Neurology — Red and Orange Flags for Secondary Headaches in Clinical Practice: SNNOOP10 List", "anio": 2019, "url": "https://pubmed.ncbi.nlm.nih.gov/30587518/"},
+                {"nombre": "NICE — Delirium: Prevention, Diagnosis and Management in Hospital and Long-Term Care (CG103)", "anio": 2023, "url": "https://www.nice.org.uk/guidance/cg103"},
+            ],
+            "estado": "educativo",
+            "aprobado": None,
+        },
+        # ==================== TEMA 3 ====================
+        {
+            "esquema": 1,
+            "slug": "mi-r1-b7-infecciones-snc",
+            "numero": 3,
+            "anio": "R1",
+            "bloque": 7,
+            "titulo": "Infecciones del sistema nervioso central",
+            "subtitulo": "Meningitis bacteriana aguda, criterios IDSA pre-PL, terapia empírica, encefalitis VHS-1, criptococosis e interpretación de LCR",
+            "minutos": 18,
+            "repasoClase": [1, 2, 4, 6, 8],
+            "ilustracion": "Meningitis bacteriana (IDSA pre-PL, dexametasona + antibióticos), encefalitis VHS-1, criptococo VIH y perfil LCR",
+            "preguntaInicial": "Un paciente de 62 años llega con fiebre de 39.2 °C, confusión progresiva y una crisis convulsiva reciente: ¿necesita TC de cráneo antes de la punción lumbar, cuándo administras dexametasona y antibióticos empíricos, y qué antibiótico adicional resulta obligatorio por su edad?",
+            "resumen": {
+                "intro": "Las infecciones del sistema nervioso central —encabezadas por la meningitis bacteriana aguda, la encefalitis viral por virus herpes simple y las meningitis subagudas en huéspedes inmunocomprometidos— representan verdaderas emergencias médicas donde cada hora de demora terapéutica eleva directamente la mortalidad y las secuelas neurológicas permanentes. En esta lección el residente de primer año dominará cuatro decisiones críticas: sospechar precozmente el cuadro sin esperar la tríada clásica completa, aplicar con rigor los criterios IDSA de tomografía previa sin retrasar jamás antibióticos ni dexametasona, seleccionar el esquema empírico según edad y factores de riesgo, e interpretar sistemáticamente el líquido cefalorraquídeo.",
+                "secciones": [
+                    {
+                        "titulo": "Sospecha clínica de meningitis bacteriana y valor real de los signos meníngeos",
+                        "rotulos": [
+                            "Etiología bacteriana por edad",
+                            "Limitación de la tríada clásica",
+                            "Signos de Kernig y Brudzinski",
+                            "Pistas físicas de alto rendimiento",
+                            "Aislamiento precoz por gotas",
+                            "Signo de sacudida cefálica y ancianos",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-infecciones-snc",
+                            "Sospecha clínica, criterios IDSA y prioridades inmediatas en meningitis bacteriana aguda.",
+                        ),
+                        "puntos": [
+                            "En adultos inmunocompetentes de 18 a 50 años predominan Streptococcus pneumoniae y Neisseria meningitidis. A partir de los 50 años, en embarazo, etilismo o inmunocompromiso celular, se suma Listeria monocytogenes, bacilo grampositivo resistente a las cefalosporinas.",
+                            "La tríada clásica (fiebre, rigidez de nuca y alteración del estado mental) coincide simultáneamente en menos del 45–50 % de los casos; sin embargo, al menos dos de los cuatro datos cardinales (incluyendo cefalea) aparecen en ~95 % de los pacientes.",
+                            "Los signos de Kernig y Brudzinski tienen especificidad alta (>90 %) pero sensibilidad baja (5–30 %). Encontrarlos apoya fuertemente el diagnóstico, pero su ausencia jamás descarta meningitis bacteriana.",
+                            "Busca pistas etiológicas clave: un exantema petequial o purpúrico progresivo sugiere meningococemia fulminante; otitis media, sinusitis o fístula de LCR orientan a neumococo; y lesiones embólicas o soplos nuevos obligan a descartar Staphylococcus aureus.",
+                            "Desde la sospecha inicial indica precauciones de aislamiento por gotas (mascarilla quirúrgica y protección ocular) durante las primeras 24 horas de antibiótico efectivo para proteger al equipo frente a Neisseria meningitidis.",
+                            "En adultos mayores y pacientes inmunocomprometidos la presentación suele ser atípica: pueden consultar únicamente con confusión subaguda, letargia o caídas sin fiebre alta ni cefalea intensa, mientras que la rigidez cervical puede confundirse con artrosis; mantén siempre un umbral bajo de sospecha y evalúa también la acentuación cefálica por sacudida (jolt accentuation) en pacientes alertas.",
+                        ],
+                    },
+                    {
+                        "titulo": "Criterios IDSA de tomografía previa a punción lumbar y regla de oro del tiempo",
+                        "rotulos": [
+                            "Riesgo de herniación cerebral",
+                            "Los 6 criterios IDSA de TC pre-PL",
+                            "Cuándo hacer PL directa sin TC",
+                            "Antibiótico y esteroide ANTES de la TC",
+                            "Impacto real sobre los cultivos",
+                            "Otras contraindicaciones de PL",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-puncion-lumbar-snc",
+                            "Relación anatómica de la punción lumbar y evaluación previa de contraindicaciones por hipertensión intracraneal con efecto de masa.",
+                        ),
+                        "puntos": [
+                            "La razón de solicitar TC antes de una punción lumbar es evitar herniación cerebral cuando existe una lesión ocupativa con efecto de masa; no obstante, pedir TC sin indicación retrasa innecesariamente el diagnóstico.",
+                            "Los seis criterios estrictos de la IDSA para realizar TC simple ANTES de la PL son: 1) inmunocompromiso; 2) antecedente de enfermedad del SNC; 3) crisis convulsiva nueva en la última semana; 4) papiledema; 5) alteración del nivel de conciencia (Glasgow alterado); y 6) déficit neurológico focal.",
+                            "Si un adulto inmunocompetente está alerta (Glasgow 15), sin focalización, crisis reciente, papiledema ni antecedente del SNC, NO necesita TC previa: realiza punción lumbar directa tras hemocultivos e inicia tratamiento al instante.",
+                            "Regla de oro inquebrantable: cuando exista >=1 criterio IDSA (o cualquier retraso técnico de la PL), toma dos hemocultivos y administra dexametasona IV + antibióticos empíricos INMEDIATAMENTE ANTES de llevar al paciente a la tomografía.",
+                            "No temas 'esterilizar' el diagnóstico: la celularidad, glucosa, proteínas del LCR, los paneles PCR multiplex y los hemocultivos previos siguen siendo altamente diagnósticos durante horas, mientras que retrasar el antibiótico mata al paciente.",
+                            "Verifica también otras contraindicaciones absolutas de punción lumbar antes de preparar el campo: infección cutánea o absceso epidural en la región lumbar, coagulopatía severa (INR >1.5, trombocitopenia <50,000/µL o anticoagulación terapéutica reciente no revertida) e inestabilidad hemodinámica o respiratoria grave; en todos esos casos inicia terapia empírica inmediata sin demora.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Ingresa una mujer de 42 años con fiebre de 39 °C, cefalea intensa, rigidez de nuca y confusión marcada (Glasgow 12), sin focalización motora. ¿Cuál es la secuencia exacta correcta entre hemocultivos, dexametasona, antibióticos, TC de cráneo y punción lumbar?",
+                            "respuesta": "Al tener estado de conciencia alterado (criterio IDSA), requiere TC antes de la PL; la secuencia exacta es: 1) hemocultivos periféricos inmediatos; 2) dexametasona IV + antibióticos empíricos al instante; 3) TC de cráneo simple; y 4) punción lumbar si la TC descarta efecto de masa.",
+                        },
+                    },
+                    {
+                        "titulo": "Tratamiento empírico estratificado de la meningitis bacteriana y dexametasona",
+                        "rotulos": [
+                            "Dexametasona antes o con primera dosis",
+                            "Esquema adulto 18–50 años",
+                            "Cobertura obligatoria de Listeria",
+                            "Meningitis nosocomial o postquirúrgica",
+                            "Quimioprofilaxis de contactos",
+                            "Desescalamiento y duración terapéutica",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-infecciones-snc",
+                            "Esquemas empíricos intravenosos según edad y factores de riesgo en meningitis bacteriana aguda.",
+                        ),
+                        "puntos": [
+                            "Administra dexametasona 0.15 mg/kg IV cada 6 horas por 4 días (usualmente 10 mg c/6 h) 10–20 minutos ANTES o junto con la primera dosis de antibiótico: frena la inflamación subaracnoidea y reduce mortalidad y secuelas en meningitis neumocócica (suspéndela si se descarta neumococo).",
+                            "En adultos de 18 a 50 años inmunocompetentes con meningitis bacteriana adquirida en la comunidad, el régimen empírico a dosis meníngeas plenas combina ceftriaxona 2 g IV cada 12 horas (o cefotaxima 2 g cada 4 a 6 horas) más vancomicina 15–20 mg/kg IV cada 8 a 12 horas (con dosis de carga de 25–30 mg/kg en sepsis grave) para garantizar cobertura frente a Streptococcus pneumoniae resistente a betalactámicos.",
+                            "En mayores de 50 años, embarazadas, personas con etilismo crónico, cirrosis o inmunocompromiso celular es OBLIGATORIO añadir ampicilina 2 g IV cada 4 horas (o trimetoprim-sulfametoxazol IV en alergia severa a penicilinas) para cubrir Listeria monocytogenes, patógeno naturalmente resistente a todas las cefalosporinas.",
+                            "En meningitis post-neurocirugía, traumatismo craneal penetrante, derivación ventricular o nosocomial se cubren SARM y Pseudomonas aeruginosa con vancomicina más cefepime (2 g c/8 h) o meropenem (2 g c/8 h).",
+                            "Ante meningococo confirmado o muy sospechado, indica quimioprofilaxis en <24 h a contactos domiciliarios y personal expuesto sin protección a secreciones orales con ciprofloxacino 500 mg VO dosis única, rifampicina o ceftriaxona 250 mg IM (elección en embarazo).",
+                            "Una vez identificado el germen y su antibiograma debes desescalar el espectro y respetar la duración recomendada: 7 días para Neisseria meningitidis o Haemophilus influenzae, 10 a 14 días para Streptococcus pneumoniae, y al menos 21 días para Listeria monocytogenes o bacilos gramnegativos entéricos, vigilando niveles valle o AUC/MIC de vancomicina para evitar nefrotoxicidad.",
+                        ],
+                    },
+                    {
+                        "titulo": "Interpretación sistemática del líquido cefalorraquídeo (LCR)",
+                        "rotulos": [
+                            "Presión de apertura y aspecto",
+                            "Celularidad y predominio diferencial",
+                            "Glucosa, relación LCR/suero y proteínas",
+                            "Lactato, Gram, cultivo y PCR",
+                            "Corrección en punción traumática",
+                            "Meningitis parcialmente tratada y aséptica",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-puncion-lumbar-snc",
+                            "Recolección secuencial en cuatro tubos de LCR y claves bioquímicas y citológicas para diferenciar etiologías.",
+                        ),
+                        "puntos": [
+                            "Mide siempre la presión de apertura en decúbito lateral (normal 10–20 cmH2O): suele elevarse moderadamente (20–35 cmH2O) en meningitis bacteriana o tuberculosa y de forma extrema (>30–40 cmH2O) en criptococosis. El LCR turbio sugiere pleocitosis intensa, pero un líquido claro no descarta infección.",
+                            "La meningitis bacteriana típica presenta >1,000 leucocitos/µL con predominio polimorfonuclear (>80 % PMN). La viral, tuberculosa y fúngica muestran predominio linfocítico (10–500 células/µL), aunque tanto la viral muy temprana (<24 h) como la TB inicial pueden cursar transitoriamente con PMN.",
+                            "Toma glucemia sérica simultánea para calcular la relación LCR/suero (normal >=0.6): hipoglucorraquia (<40 mg/dL o relación <0.4) con hiperproteinorraquia (>100–250 mg/dL) caracteriza a meningitis bacteriana, tuberculosa y fúngica; en cambio, la meningitis viral mantiene glucosa normal y proteínas <100 mg/dL.",
+                            "Un lactato en LCR >3.5–4.0 mmol/L diferencia con alta precisión meningitis bacteriana de viral. Complementa siempre con tinción de Gram (rápida en <1 h), cultivo con antibiograma y paneles PCR multiplex (útiles incluso tras antibiótico previo).",
+                            "En punción traumática (eritrocitos decrecientes del tubo 1 al 4), una regla orientativa resta ~1 leucocito por cada 500–1,000 eritrocitos/µL y 1 mg/dL de proteínas por cada 1,000 eritrocitos/µL, sin descartar nunca meningitis si persiste sospecha o hipoglucorraquia.",
+                            "Ten presente dos escenarios frecuentes de confusión: en la meningitis bacteriana parcialmente tratada con antibióticos orales previos, el Gram y cultivo pueden negativizarse pero la pleocitosis y la hipoglucorraquia suelen persistir; asimismo, un patrón linfocítico con cultivo negativo (meningitis aséptica) obliga a pensar en enterovirus, VHS-2, sífilis, fármacos (AINE, trimetoprim, inmunoglobulina IV) y carcinomatosis meníngea.",
+                        ],
+                    },
+                    {
+                        "titulo": "Encefalitis viral aguda por VHS-1: reconocimiento y aciclovir empírico inmediato",
+                        "rotulos": [
+                            "Meningitis frente a encefalitis",
+                            "Cuadro clínico clásico de VHS-1",
+                            "Hallazgos en LCR, RM y EEG",
+                            "Aciclovir IV inmediato e hidratación",
+                            "Falso negativo precoz de PCR",
+                            "Diagnóstico diferencial autoinmune y viral",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-infecciones-snc",
+                            "Diferenciación entre meningitis y encefalitis viral por VHS-1 y manejo empírico urgente con aciclovir IV.",
+                        ),
+                        "puntos": [
+                            "Mientras la meningitis irrita las meninges conservando la función cortical, la encefalitis compromete el parénquima cerebral y produce alteración sostenida del estado mental (>24 h), cambios conductuales o psicóticos, crisis focales, afasia o déficits motores.",
+                            "El virus herpes simple tipo 1 (VHS-1) es la causa esporádica más frecuente de encefalitis viral grave tratable y muestra tropismo por el lóbulo temporal medial y corteza frontobasal; sin tratamiento su mortalidad supera el 70 %.",
+                            "Su LCR suele mostrar pleocitosis linfocítica moderada, glucosa normal y eritrocitos por necrosis hemorrágica temporal. La RM cerebral (muy superior a la TC) exhibe hiperintensidad T2/FLAIR en lóbulo temporal medial, y el EEG muestra descargas periódicas lateralizadas temporales.",
+                            "Ante sospecha clínica inicia aciclovir IV empírico INMEDIATO a dosis de 10 mg/kg cada 8 horas por 14–21 días (ajustado a función renal), acompañado de hidratación intravenosa generosa para prevenir nefropatía por cristales.",
+                            "La PCR para VHS en LCR tiene sensibilidad >95 %, pero puede ser falsamente negativa en las primeras 48–72 horas: si persiste alta sospecha clínica o RM temporal típica, NO suspendas el aciclovir y repite la PL en 3–7 días.",
+                            "Cuando el estudio infeccioso de VHS, virus varicela-zóster, enterovirus y arbovirus resulta negativo en un cuadro subagudo con síntomas psiquiátricos prominentes, discinesias orofaciales, inestabilidad autonómica o crisis refractarias, considera encefalitis autoinmune (como anti-receptor NMDA) solicitando panel de anticuerpos neuronales en LCR y suero y descartando neoplasias ocultas.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Un varón de 38 años sano ingresa por 2 días de fiebre de 38.4 °C, conducta agresiva inusual, afasia fluente y una crisis focal motora derecha. Su LCR tiene 85 leucocitos/µL (92 % linfocitos), 420 eritrocitos/µL, glucosa 64 mg/dL (sérica 102) y proteínas 78 mg/dL. ¿Cuál es el diagnóstico principal y qué fármaco inicias de inmediato?",
+                            "respuesta": "Encefalitis viral aguda por VHS-1 (disfunción cortical temporal izquierda + LCR linfocítico normoglucémico con eritrocitos). Se inicia de inmediato aciclovir IV 10 mg/kg cada 8 horas con buena hidratación IV, sin esperar la confirmación de PCR ni la RM.",
+                        },
+                    },
+                    {
+                        "titulo": "Infecciones subagudas del SNC: meningitis tuberculosa, criptocócica y absceso cerebral",
+                        "rotulos": [
+                            "Meningitis tuberculosa subaguda",
+                            "Meningitis criptocócica en VIH",
+                            "Control agresivo de presión intracraneal",
+                            "Inicio diferido de TAR (SIRI)",
+                            "Absceso cerebral y contraindicación de PL",
+                            "Toxoplasmosis cerebral y neurocisticercosis",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-puncion-lumbar-snc",
+                            "Papel terapéutico de la punción lumbar evacuadora seriada en hipertensión intracraneal por meningitis criptocócica y análisis específico de LCR.",
+                        ),
+                        "puntos": [
+                            "La meningitis tuberculosa evoluciona en 1–3 semanas con fiebre, confusión progresiva, parálisis de pares craneales basales (VI, III, IV) e hiponatremia. Su LCR tiene linfocitos, hipoglucorraquia marcada y proteínas muy elevadas (>150–500 mg/dL); confirma con GeneXpert MTB/RIF Ultra/cultivo y trata con antifímicos más dexametasona.",
+                            "En VIH avanzado (CD4 <100/µL), la meningitis criptocócica (Cryptococcus neoformans) cursa subagudamente con cefalea intensa, poca rigidez de nuca y LCR casi acelular. La prueba más sensible (>95 %) es el antígeno criptocócico (CrAg) en LCR y suero, junto con tinta china y cultivo.",
+                            "La hipertensión intracraneal severa (>25–30 cmH2O) por obstrucción de las granulaciones aracnoideas es la mayor causa de muerte temprana en criptococosis: exige medir siempre la presión de apertura y realizar punciones lumbares evacuadoras diarias (reduciendo la presión en 50 % o hasta <20 cmH2O) hasta normalizarla, junto con inducción antifúngica mediante anfotericina B liposomal más flucitosina (o fluconazol a dosis altas si no hay flucitosina).",
+                            "En VIH sin tratamiento previo, el inicio de terapia antirretroviral (TAR) debe DIFERIRSE 4 a 6 semanas tras comenzar los antifúngicos (ensayo COAT) para evitar un síndrome inflamatorio de reconstitución inmune (SIRI) cerebral letal.",
+                            "El absceso cerebral (cefalea, fiebre, focalización, lesión con realce en anillo en TC/RM contrastada) CONTRAINDICA la punción lumbar por riesgo de herniación; requiere cobertura empírica con ceftriaxona + metronidazol + vancomicina IV y valoración neuroquirúrgica para drenaje.",
+                            "En el contexto epidemiológico de México recuerda además dos lesiones focales clave: la toxoplasmosis cerebral en VIH con CD4 <100/µL (múltiples lesiones en anillo en ganglios basales tratadas empíricamente con trimetoprim-sulfametoxazol o pirimetamina-sulfadiazina) y la neurocisticercosis (Taenia solium), causa muy frecuente de crisis convulsivas de inicio tardío cuya terapia antiparasitaria siempre se acompaña de esteroides para modular la inflamación periquística.",
+                        ],
+                    },
+                ],
+                "tabla_rapida": {
+                    "titulo": "Interpretación comparativa del líquido cefalorraquídeo en infecciones del SNC",
+                    "columnas": ["Parámetro LCR", "Bacteriana aguda", "Viral (enterovirus / VHS)", "Tuberculosa / Criptocócica"],
+                    "filas": [
+                        ["Presión de apertura", "Elevada (20–35 cmH2O)", "Normal o leve (<25 cmH2O)", "Alta; muy alta (>30 cmH2O) en criptococo"],
+                        ["Leucocitos y predominio", ">1,000/µL (>80 % PMN)", "10–500/µL (linfocitos; PMN <24 h)", "50–500/µL linfocitos (baja en VIH/criptococo)"],
+                        ["Glucosa (relación LCR/suero)", "Baja (<40 mg/dL; <0.4)", "Normal (>45 mg/dL; >0.6)", "Muy baja (<40 mg/dL; <0.4)"],
+                        ["Proteínas", "Muy elevadas (>100–250 mg/dL)", "Normales o leves (<100 mg/dL)", "Muy elevadas (150–500 mg/dL en TB)"],
+                        ["Pruebas específicas clave", "Gram, cultivo, PCR multiplex, lactato >3.5", "PCR VHS-1/2, enterovirus, RM temporal", "GeneXpert Ultra (TB) / CrAg y tinta china (VIH)"],
+                    ],
+                },
+                "banderas_rojas": [
+                    "Retrasar la administración de dexametasona y antibióticos empíricos por esperar la realización o lectura de una TC de cráneo previa a la punción lumbar.",
+                    "Omitir ampicilina 2 g IV cada 4 horas en pacientes >50 años, embarazadas o inmunocomprometidos con meningitis bacteriana (las cefalosporinas no cubren Listeria).",
+                    "Suspender aciclovir empírico ante una primera PCR para VHS negativa tomada en las primeras 48 horas cuando persiste cuadro clínico o RM sugestiva de encefalitis temporal.",
+                    "Realizar una punción lumbar diagnóstica en un paciente con sospecha o confirmación de absceso cerebral con efecto de masa, o iniciar TAR de inmediato durante una meningitis criptocócica aguda.",
+                ],
+                "perlas": [
+                    "La ausencia de signos de Kernig y Brudzinski o de la tríada clásica NO descarta meningitis bacteriana; la sospecha clínica manda.",
+                    "Recuerda los 6 criterios IDSA de TC pre-PL: inmunocompromiso, antecedente del SNC, crisis nueva, papiledema, estado de conciencia alterado y déficit focal.",
+                    "En meningitis criptocócica asociada a VIH, controlar la hipertensión intracraneal con PL evacuadoras seriadas salva tantas vidas como los antifúngicos.",
+                    "La dexametasona (0.15 mg/kg IV) se administra antes o junto con la primera dosis de antibiótico para frenar la inflamación subaracnoidea neumocócica.",
+                ],
+            },
+            "guion": {
+                "entrada": "En esta tercera clase abordaremos una de las áreas donde la rapidez diagnóstica y el orden de las decisiones más impacto tienen sobre la supervivencia: las infecciones del sistema nervioso central.",
+                "puentes": [
+                    "Empecemos por reconocer la meningitis bacteriana aguda sin caer en la trampa de esperar la tríada clásica completa ni signos meníngeos siempre positivos.",
+                    "Ahora repasemos los seis criterios estrictos de la IDSA para solicitar tomografía antes de la punción lumbar, grabando a fuego la regla de oro de jamás retrasar antibióticos ni dexametasona.",
+                    "Pasemos a los esquemas antibióticos empíricos estratificados por edad y factores de riesgo, destacando por qué la ampicilina es vital en mayores de cincuenta años e inmunocomprometidos.",
+                    "A continuación aprenderemos a interpretar el líquido cefalorraquídeo de manera sistemática para distinguir infecciones bacterianas, virales, tuberculosas y fúngicas.",
+                    "Después analizaremos la encefalitis viral por VHS-1, su tropismo por el lóbulo temporal y la necesidad de iniciar aciclovir intravenoso empírico sin demora.",
+                    "Y concluiremos con las infecciones subagudas y del huésped inmunocomprometido: meningitis tuberculosa, criptococosis con hipertensión intracraneal en VIH y absceso cerebral.",
+                ],
+                "cierre": "Cuando sospeches infección del sistema nervioso central, piensa en equipo y en minutos: hemocultivos, dexametasona y antibiótico o aciclovir a tiempo antes que cualquier trámite burocrático o traslado innecesario.",
+            },
+            "tarjetas": [
+                card("¿Con qué frecuencia aparece completa la tríada clásica (fiebre, rigidez de nuca, alteración mental) en meningitis bacteriana?", "En menos del 45–50 % de los casos; sin embargo, >=2 de 4 síntomas (incluyendo cefalea) están presentes en ~95 %."),
+                card("¿Qué sensibilidad y especificidad tienen los signos de Kernig y Brudzinski en meningitis?", "Especificidad alta (>90 %) pero sensibilidad muy baja (5–30 %); su ausencia nunca descarta meningitis."),
+                card("¿Cuáles son los 6 criterios IDSA que indican TC de cráneo ANTES de una punción lumbar?", "Inmunocompromiso, antecedente de patología del SNC, crisis convulsiva nueva (<1 semana), papiledema, alteración del nivel de conciencia y déficit neurológico focal."),
+                card("¿Qué debes hacer inmediatamente si un paciente con sospecha de meningitis cumple criterios para TC antes de la PL?", "Tomar hemocultivos y administrar dexametasona IV + antibióticos empíricos INMEDIATAMENTE antes de trasladarlo al tomógrafo."),
+                card("¿Cuál es la dosis y el momento exacto de administración de la dexametasona en meningitis bacteriana?", "0.15 mg/kg IV cada 6 horas por 4 días, iniciada 10–20 minutos ANTES o de manera simultánea con la primera dosis de antibiótico."),
+                card("¿Cuál es el esquema antibiótico empírico en meningitis bacteriana adquirida en la comunidad en adultos de 18–50 años inmunocompetentes?", "Ceftriaxona 2 g IV cada 12 horas (o cefotaxima) más vancomicina 15–20 mg/kg IV cada 8–12 horas."),
+                card("¿En qué pacientes es obligatorio añadir ampicilina 2 g IV c/4 h y qué bacteria cubre?", "En >50 años, embarazo, etilismo crónico o inmunocompromiso, para cubrir Listeria monocytogenes (resistente a cefalosporinas)."),
+                card("¿Cuál es el perfil típico del LCR en meningitis bacteriana aguda frente a meningitis viral?", "Bacteriana: >1,000 PMN/µL, relación glucosa LCR/suero <0.4, proteínas >100–200 mg/dL, lactato >3.5; Viral: linfocitos, glucosa normal (>0.6), proteínas <100."),
+                card("¿Qué región anatómica afecta clásicamente la encefalitis por VHS-1 y cuál es el tratamiento empírico?", "Lóbulos temporales mediales y corteza frontobasal; tratamiento inmediato con aciclovir IV 10 mg/kg cada 8 horas + hidratación IV para prevenir cristaluria."),
+                card("¿Por qué no debes suspender aciclovir tras una primera PCR negativa para VHS tomada a las 24 horas de síntomas?", "Porque la PCR puede ser falsamente negativa en las primeras 48–72 horas; ante clínica o RM sugerente se continúa aciclovir y se repite la PL."),
+                card("¿Cuáles son las dos medidas críticas iniciales en meningitis criptocócica en VIH con presión de apertura de 36 cmH2O?", "Antifúngicos de inducción (anfotericina B liposomal + flucitosina) y punciones lumbares evacuadoras diarias para controlar la hipertensión intracraneal (y diferir TAR 4–6 semanas)."),
+                card("¿Por qué está contraindicada la punción lumbar en el absceso cerebral y qué cobertura empírica se usa?", "Por alto riesgo de herniación cerebral por efecto de masa; se cubre con ceftriaxona + metronidazol + vancomicina y se valora aspiración neuroquirúrgica."),
+            ],
+            "preguntas": [
+                preg(
+                    "Un varón de 32 años sano consulta por 18 horas de fiebre de 39.4 °C, cefalea intensa y rigidez de nuca. Está completamente alerta (Glasgow 15), sin focalización, sin papiledema, sin crisis y sin antecedentes neurológicos. ¿Cuál es la conducta diagnóstica y terapéutica óptima?",
+                    [
+                        "Solicitar primero una resonancia magnética contrastada antes de cualquier antibiótico",
+                        "Tomar hemocultivos, realizar punción lumbar directa sin esperar TC e iniciar de inmediato dexametasona IV + ceftriaxona 2 g c/12 h + vancomicina",
+                        "Descartar meningitis porque tiene signos de Kernig y Brudzinski negativos",
+                        "Administrar únicamente ceftriaxona 1 g diario y observar evolución",
+                    ],
+                    1,
+                    "Sin ninguno de los 6 criterios IDSA no se requiere TC previa; se hace PL directa y se inicia dexametasona + ceftriaxona a dosis meníngea + vancomicina.",
+                ),
+                preg(
+                    "Un hombre de 67 años diabético acude con fiebre, rigidez cervical y desorientación aguda (Glasgow 13). ¿Qué antibiótico debe añadirse obligatoriamente a ceftriaxona y vancomicina en su esquema empírico inicial?",
+                    [
+                        "Ampicilina 2 g IV cada 4 horas para cubrir Listeria monocytogenes",
+                        "Azitromicina 500 mg IV cada 24 horas para gérmenes atípicos",
+                        "Clindamicina 600 mg IV cada 8 horas para anaerobios",
+                        "Fluconazol 400 mg IV como cobertura rutinaria",
+                    ],
+                    0,
+                    "A partir de los 50 años y en inmunocompromiso aumenta el riesgo de Listeria monocytogenes, que es intrínsecamente resistente a las cefalosporinas.",
+                ),
+                preg(
+                    "Un paciente de 55 años con fiebre, cefalea y hemiparesia izquierda leve cumple criterios IDSA para TC antes de la punción lumbar, pero el tomógrafo estará ocupado durante 50 minutos. ¿Qué haces en este instante?",
+                    [
+                        "Esperar los 50 minutos sin antibióticos para no alterar el cultivo del LCR",
+                        "Administrar solo antipiréticos y realizar la punción lumbar sin TC",
+                        "Tomar hemocultivos periféricos y administrar dexametasona IV + ceftriaxona + vancomicina + ampicilina INMEDIATAMENTE antes de la TC",
+                        "Administrar dexametasona sola y dejar los antibióticos para después de la PL",
+                    ],
+                    2,
+                    "Jamás se retrasan antibióticos ni dexametasona esperando una tomografía; cada hora de demora incrementa la mortalidad en meningitis bacteriana.",
+                ),
+                preg(
+                    "Analizas el LCR de un paciente con fiebre y cefalea de 24 horas: aspecto turbio, presión de apertura 28 cmH2O, leucocitos 2,400/µL (91 % PMN), glucosa 22 mg/dL (glucosa sérica 110 mg/dL, relación 0.20), proteínas 240 mg/dL y lactato 6.4 mmol/L. ¿Cuál es el perfil etiológico más probable?",
+                    [
+                        "Meningitis viral por enterovirus",
+                        "Meningitis bacteriana aguda",
+                        "Líquido cefalorraquídeo normal de punción traumática",
+                        "Cefalea tensional primaria",
+                    ],
+                    1,
+                    "Pleocitosis >1,000/µL con predominio PMN, hipoglucorraquia marcada (<0.4), hiperproteinorraquia y lactato >3.5 mmol/L son diagnósticos de meningitis bacteriana aguda.",
+                ),
+                preg(
+                    "Una mujer de 45 años previamente sana desarrolla en 48 horas fiebre de 38.6 °C, alucinaciones olfatorias, conducta bizarra, afasia y una crisis focal. La RM muestra hiperintensidad FLAIR en el lóbulo temporal medial izquierdo. ¿Cuál es el tratamiento empírico de urgencia?",
+                    [
+                        "Aciclovir 10 mg/kg IV cada 8 horas con hidratación intravenosa adecuada",
+                        "Oseltamivir 75 mg VO cada 12 horas",
+                        "Dexametasona en monoterapia sin antivirales",
+                        "Suspender fármacos hasta que la PCR de LCR reporte positiva en 3 días",
+                    ],
+                    0,
+                    "La encefalitis por VHS-1 afecta clásicamente el lóbulo temporal medial y exige inicio inmediato de aciclovir IV 10 mg/kg c/8 h para evitar mortalidad >70 %.",
+                ),
+                preg(
+                    "Un varón de 34 años con VIH recién diagnosticado (CD4 38 células/µL, sin TAR) consulta por 10 días de cefalea intensa y diplopía. El LCR tiene presión de apertura de 38 cmH2O, 15 linfocitos/µL, glucosa 34 mg/dL y antígeno criptocócico (CrAg) positivo. ¿Cuál es la combinación terapéutica más acertada?",
+                    [
+                        "Iniciar TAR hoy mismo junto con fluconazol oral 200 mg y no repetir PL",
+                        "Inducción con anfotericina B liposomal + flucitosina, punciones lumbares evacuadoras seriadas para controlar la presión intracraneal y diferir el inicio de TAR 4–6 semanas",
+                        "Ceftriaxona + vancomicina + dexametasona por 14 días",
+                        "Aciclovir IV más acetazolamida como única medida contra la hipertensión intracraneal",
+                    ],
+                    1,
+                    "En meningitis criptocócica las PL evacuadoras seriadas controlan la hipertensión intracraneal letal y diferir el TAR 4–6 semanas evita el SIRI cerebral grave.",
+                ),
+                preg(
+                    "Un hombre de 49 años con otitis media crónica presenta 10 días de cefalea progresiva, febrícula y debilidad del hemicuerpo derecho. La TC contrastada muestra una lesión temporal izquierda de 3.5 cm con realce en anillo y desviación de línea media de 6 mm. ¿Qué acción está estrictamente CONTRAINDICADA?",
+                    [
+                        "Iniciar ceftriaxona + metronidazol + vancomicina IV",
+                        "Solicitar valoración urgente por neurocirugía para aspiración estereotáxica",
+                        "Tomar dos sets de hemocultivos periféricos",
+                        "Realizar una punción lumbar diagnóstica para obtener cultivo del LCR",
+                    ],
+                    3,
+                    "En el absceso cerebral con efecto de masa y desviación de línea media, la punción lumbar conlleva alto riesgo de herniación cerebral y tiene bajo rendimiento diagnóstico.",
+                ),
+                preg(
+                    "Un residente participó en la intubación de urgencia sin protección ocular ni mascarilla de un paciente en quien hoy se confirma meningitis por Neisseria meningitidis. ¿Qué medida profiláctica le corresponde?",
+                    [
+                        "Ninguna medida si está asintomático",
+                        "Quimioprofilaxis inmediata con ciprofloxacino 500 mg VO dosis única (o rifampicina / ceftriaxona)",
+                        "Esquema completo de ceftriaxona 2 g IV cada 12 horas por 7 días",
+                        "Vacunación únicamente sin antibiótico profiláctico",
+                    ],
+                    1,
+                    "El personal expuesto directamente a secreciones orales de un caso de meningococo requiere quimioprofilaxis antibiótica inmediata (<24 h).",
+                ),
+            ],
+            "caso": {
+                "titulo": "Fiebre, confusión y decisión en minutos: meningitis bacteriana frente a encefalitis",
+                "inicio": "n1",
+                "nodos": {
+                    "n1": {
+                        "texto": "Ingresa a urgencias un varón de 61 años hipertenso con 14 horas de fiebre de 39.3 °C, cefalea intensa, vómito y somnolencia progresiva. A la exploración presenta Glasgow 12 (O3 V4 M5), rigidez de nuca dudosa, sin papiledema ni hemiparesia, TA 112/68 mmHg, FC 114 lpm. ¿Cuál es tu decisión inmediata?",
+                        "opciones": [
+                            {
+                                "t": "Realizar la punción lumbar de inmediato sin TC porque no tiene hemiparesia",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Riesgoso: la alteración del estado de conciencia (Glasgow 12) es uno de los 6 criterios IDSA que indican TC simple previa a la PL.",
+                            },
+                            {
+                                "t": "Indicar aislamiento por gotas, tomar dos hemocultivos, administrar de inmediato dexametasona 10 mg IV + ceftriaxona 2 g IV + vancomicina + ampicilina 2 g IV y llevarlo a TC de cráneo simple",
+                                "ok": True,
+                                "ir": "n2",
+                                "fb": "Conducta impecable: reconociste el criterio IDSA para TC previa, no retrasaste ni un minuto la dexametasona ni los antibióticos y añadiste ampicilina por edad >50 años.",
+                            },
+                            {
+                                "t": "Enviarlo primero a TC simple y esperar el resultado del LCR antes de elegir antibióticos",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Error mortal en meningitis: jamás demores los antibióticos ni la dexametasona esperando una tomografía o una punción lumbar.",
+                            },
+                        ],
+                    },
+                    "n2": {
+                        "texto": "La TC de cráneo simple descarta efecto de masa, hemorragia o hidrocefalia. Realizas la punción lumbar en decúbito lateral y obtienes presión de apertura de 26 cmH2O, líquido ligeramente turbio, 1,650 leucocitos/µL (88 % polimorfonucleares), glucosa 24 mg/dL (glucosa sérica 120 mg/dL), proteínas 215 mg/dL y tinción de Gram con diplococos grampositivos lanceolados. ¿Cómo interpretas y ajustas el manejo?",
+                        "opciones": [
+                            {
+                                "t": "Confirmas meningitis bacteriana por Streptococcus pneumoniae: mantienes dexametasona cada 6 horas por 4 días junto con ceftriaxona + vancomicina hasta antibiograma (y puedes suspender ampicilina al descartarse Listeria)",
+                                "ok": True,
+                                "ir": "n3",
+                                "fb": "Excelente lectura del LCR y del Gram: en meningitis neumocócica la dexametasona completa 4 días y vancomicina se mantiene hasta confirmar sensibilidad a cefalosporinas.",
+                            },
+                            {
+                                "t": "Suspendes de inmediato la dexametasona y la vancomicina porque el Gram mostró cocos grampositivos",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "Incorrecto: el neumococo es precisamente el patógeno que más se beneficia de completar 4 días de dexametasona, y la vancomicina se conserva hasta conocer la susceptibilidad en el cultivo.",
+                            },
+                            {
+                                "t": "Cambias todo el esquema a aciclovir en monoterapia pensando en encefalitis herpética",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "El LCR con >1,000 PMN, hipoglucorraquia severa y diplococos grampositivos es diagnóstico de meningitis neumocócica, no de encefalitis viral.",
+                            },
+                        ],
+                    },
+                    "n3": {
+                        "texto": "Dos días después, recibes en interconsulta a otro paciente de 40 años inmunocompetente con 3 días de fiebre de 38.5 °C, agitación extraña, incapacidad para reconocer objetos y una crisis focal derecha. Su TC simple es normal, el LCR tiene 90 linfocitos/µL, glucosa normal (68/104 mg/dL), proteínas 75 mg/dL, 280 eritrocitos/µL y Gram negativo; la PCR para VHS aún tardará 24 horas. ¿Cuál es tu indicación inmediata?",
+                        "opciones": [
+                            {
+                                "t": "Observarlo sin antivirales hasta tener el resultado positivo de la PCR en 24 horas",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Error grave: retrasar aciclovir en encefalitis herpética incrementa drásticamente la mortalidad y las secuelas cognitivas.",
+                            },
+                            {
+                                "t": "Iniciar aciclovir 10 mg/kg IV cada 8 horas de inmediato con hidratación adecuada y solicitar RM de encéfalo y EEG",
+                                "ok": True,
+                                "ir": "fin",
+                                "fb": "Decisión de libro: reconociste disfunción parenquimatosa temporal con LCR linfocítico hemorrágico e iniciaste aciclovir empírico inmediato sin esperar PCR.",
+                            },
+                            {
+                                "t": "Darle de alta con diagnóstico de meningitis viral benigna por enterovirus",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Peligroso: la presencia de afasia/agnosia, cambios conductuales y crisis focal indica encefalitis parenquimatosa, no meningitis viral benigna.",
+                            },
+                        ],
+                    },
+                    "fin": {
+                        "fin": True,
+                        "texto": "Dominio completo de infecciones del SNC. Aplicaste los criterios IDSA sin retrasar antibióticos, interpretaste con precisión el LCR y diferenciaste meningitis bacteriana de encefalitis herpética.",
+                    },
+                },
+            },
+            "guias": [
+                {"nombre": "IDSA — Practice Guidelines for the Management of Bacterial Meningitis", "anio": 2004, "url": "https://academic.oup.com/cid/article/39/9/1267/402080"},
+                {"nombre": "ESCMID — Guideline: Diagnosis and Treatment of Acute Bacterial Meningitis", "anio": 2016, "url": "https://www.clinicalmicrobiologyandinfection.com/article/S1198-743X(16)00020-3/fulltext"},
+                {"nombre": "IDSA — The Management of Encephalitis: Clinical Practice Guidelines", "anio": 2008, "url": "https://academic.oup.com/cid/article/47/3/303/313455"},
+                {"nombre": "WHO — Guidelines for Diagnosing, Preventing and Managing Cryptococcal Disease Among Adults Living with HIV", "anio": 2022, "url": "https://www.who.int/publications/i/item/9789240052178"},
+            ],
+            "estado": "educativo",
+            "aprobado": None,
+        },
+        # ==================== TEMA 4 ====================
+        {
+            "esquema": 1,
+            "slug": "mi-r1-b7-procedimientos-invasivos-r1",
+            "numero": 4,
+            "anio": "R1",
+            "bloque": 7,
+            "titulo": "Procedimientos invasivos básicos del R1",
+            "subtitulo": "Seguridad clínica, paracentesis, toracocentesis, punción lumbar, gasometría arterial, CVC guiado por USG y ACLS",
+            "minutos": 18,
+            "repasoClase": [1, 2, 4, 6, 8],
+            "ilustracion": "Time-out, paracentesis (Z), toracocentesis USG (<=1.5 L), PL (Tuffier), gasometría, CVC Seldinger y ACLS",
+            "preguntaInicial": "Debes realizar una paracentesis diagnóstica en un cirrótico con INR 2.4 y plaquetas de 62,000/µL, y minutos después te llaman a colocar un acceso venoso central yugular interno derecho guiado por ultrasonido: ¿necesitas transfundir plasma antes de la paracentesis, qué referencias anatómicas protegen vasos críticos y qué error técnico jamás puedes cometer durante Seldinger?",
+            "resumen": {
+                "intro": "El primer año de Medicina Interna exige pasar del conocimiento teórico a la destreza procedimental segura y sistemática al pie de la cama del paciente. Ejecutar con rigor una paracentesis, una toracocentesis guiada por ultrasonido, una punción lumbar diagnóstica, una gasometría arterial radial, un acceso venoso central guiado en tiempo real y liderar los primeros minutos de una reanimación cardiopulmonar avanzada (ACLS) salva vidas y previene complicaciones iatrogénicas graves. En esta lección integrarás los principios universales de seguridad procedimental y la técnica paso a paso de los seis procedimientos esenciales del R1.",
+                "secciones": [
+                    {
+                        "titulo": "Cultura de seguridad, consentimiento informado y pausa de seguridad (time-out)",
+                        "rotulos": [
+                            "Indicación y contraindicaciones",
+                            "Consentimiento informado comprensible",
+                            "Pausa de seguridad (time-out)",
+                            "Asepsia y barreras estériles máximas",
+                            "Ultrasonido y nota de procedimiento",
+                            "Manejo de exposición punzocortante",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-procedimientos",
+                            "Lista universal de seguridad previa a los seis procedimientos invasivos esenciales del residente de primer año.",
+                        ),
+                        "puntos": [
+                            "Todo procedimiento comienza confirmando una indicación clara y descartando contraindicaciones corregibles (infección cutánea local, coagulopatía grave no cirrótica, anticoagulación terapéutica reciente o agitación sin control). Solicita supervisión directa siempre que estés en fase inicial de aprendizaje.",
+                            "Salvo urgencia vital con paciente inconsciente sin representante, obtén consentimiento informado conforme a la NOM-004-SSA3-2012 explicando en lenguaje claro el objetivo, pasos principales, complicaciones frecuentes y graves (sangrado, infección, neumotórax, cefalea) y alternativas.",
+                            "Antes de la asepsia ejecuta siempre una pausa de seguridad (time-out) con enfermería: dos identificadores del paciente, procedimiento exacto, lateralidad marcada, alergias, coagulación y verificación del material completo sobre mesa estéril.",
+                            "Usa clorhexidina al 2 % en alcohol al 70 % con secado completo al aire (jamás soplar ni secar con gasa). En accesos venosos centrales aplica barreras estériles máximas (gorro, cubrebocas, bata, guantes y campo corporal total) y desecha punzocortantes sin reencapuchar.",
+                            "El ultrasonido a la cabecera es estándar de seguridad para acceso central, toracocentesis y paracentesis difíciles. Cierra siempre con una nota estructurada que documente indicación, técnica, intentos, volumen o profundidad de fijación y vigilancia post-procedimiento.",
+                            "Si sufres una punción accidental con aguja contaminada o salpicadura en mucosas, detén con seguridad la maniobra cediendo el relevo, lava abundantemente con agua y jabón sin exprimir la herida y acude de inmediato a Epidemiología o Urgencias para evaluación de profilaxis posexposición (PEP para VIH idealmente dentro de las primeras 2 horas) y verificación de serologías.",
+                        ],
+                    },
+                    {
+                        "titulo": "Paracentesis diagnóstica y terapéutica: anatomía, técnica en Z y mitos de coagulación",
+                        "rotulos": [
+                            "Indicaciones obligatorias en cirrosis",
+                            "Sitio anatómico y arterias epigástricas",
+                            "Técnica de tracción cutánea en Z",
+                            "No corregir INR rutinariamente",
+                            "Reposición de albúmina y análisis",
+                            "Manejo de fuga y complicaciones",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-procedimientos",
+                            "Referencia segura en cuadrante inferior izquierdo, técnica en Z y reglas de albúmina en paracentesis.",
+                        ),
+                        "puntos": [
+                            "La paracentesis diagnóstica es obligatoria al ingreso en todo cirrótico con ascitis nueva o descompensación (fiebre, dolor, encefalopatía, LRA o hemorragia) para descartar peritonitis bacteriana espontánea (PBE). La evacuadora alivia ascitis a tensión o refractaria.",
+                            "El sitio de elección es el cuadrante inferior izquierdo, 2–3 cm cefálico y medial a la espina ilíaca anterosuperior, siempre LATERAL al borde del músculo recto abdominal (protegiendo las arterias epigástricas inferiores) y lejos de cicatrices; el USG confirma bolsillo libre sin asas ni vejiga.",
+                            "Tras infiltrar anestesia hasta peritoneo, aplica la técnica en Z: tracciona la piel ~2 cm hacia caudal con tu mano no dominante mientras puncionas perpendicularmente aspirando. Al retirar el catéter, la piel regresa a su sitio sellando el trayecto y previniendo fuga persistente.",
+                            "En cirrosis estable NO se debe corregir rutinariamente un INR elevado ni trombocitopenia leve-moderada (incluso INR >2.0 o plaquetas >50,000/µL) con plasma o plaquetas antes de una paracentesis; solo la CID clínica o fibrinólisis activa contraindican el procedimiento.",
+                            "Solicita conteo celular diferencial (PBE: >=250 PMN/µL), albúmina y proteínas simultáneas con suero (GASA >=1.1 g/dL confirma hipertensión portal) e inocula >=10 mL en frascos de hemocultivo a la cabecera. Si evacúas >5 litros, repón 6–8 g de albúmina humana IV por cada litro total extraído.",
+                            "Si tras retirar el catéter aparece fuga persistente de ascitis, recuesta al paciente sobre el lado contralateral al sitio de punción por 2 horas y coloca una bolsa de ostomía limpia si es abundante; ante sospecha de hemoperitoneo tardío o dolor abdominal intenso vigila hemoglobina seriada y solicita TC contrastada o valoración por radiología intervencionista.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Un varón cirrótico ingresa con ascitis a tensión, INR 2.3 y plaquetas de 68,000/µL; planeas evacuar 6.5 litros de líquido ascítico. ¿Transfundes plasma fresco congelado antes del procedimiento y cuántos gramos aproximados de albúmina IV debes indicar?",
+                            "respuesta": "NO transfundes plasma ni plaquetas de rutina en coagulopatía cirrótica estable sin CID; al extraer >5 L (6.5 L totales), administras 6–8 g de albúmina IV por cada litro extraído (~40–50 g de albúmina total) para prevenir disfunción circulatoria posparacentesis.",
+                        },
+                    },
+                    {
+                        "titulo": "Toracocentesis guiada por ultrasonido: técnica segura y prevención de complicaciones",
+                        "rotulos": [
+                            "Guía ecográfica obligatoria",
+                            "Posición y borde superior costal",
+                            "Muestras y criterios de Light",
+                            "Límite seguro <=1.5 litros",
+                            "Vigilancia de neumotórax y reexpansión",
+                            "Derrame paraneumónico complicado y empiema",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-procedimientos",
+                            "Punción estricta sobre el borde superior de la costilla inferior y prevención del edema pulmonar por reexpansión.",
+                        ),
+                        "puntos": [
+                            "La guía ecográfica pleural es obligatoria y reduce >60 % el neumotórax y lesiones de órganos sólidos al delimitar hemidiafragma, hígado/bazo, profundidad del bolsillo (>=1.5–2 cm en espiración) y septaciones.",
+                            "Con el paciente sentado e inclinado hacia adelante sobre una mesa, punciona entre el 7.º y 9.º espacio intercostal posterior estrictamente sobre el BORDE SUPERIOR de la costilla inferior, evitando el paquete vasculonervioso intercostal del surco subcostal superior.",
+                            "Anestesia hasta pleura parietal, avanza el catéter ocluyendo el orificio en espiración para impedir entrada de aire y envía muestras simultáneas con suero para criterios de Light (proteínas y DHL), pH en jeringa heparinizada, glucosa, citología, Gram y cultivos.",
+                            "Limita el drenaje a <=1.5 litros por sesión (salvo manometría pleural disponible) y detén de INMEDIATO el procedimiento si aparece tos persistente, dolor torácico opresivo o disnea súbita para prevenir edema pulmonar por reexpansión.",
+                            "Tras una punción limpia en un intento en un paciente asintomático no es obligatoria una radiografía rutinaria; solicítala (o realiza USG pulmonar) de inmediato si hay dolor pleurítico, hipoxemia, taquicardia o aspiración de aire.",
+                            "Recuerda reconocer de inmediato los criterios de drenaje con sonda endopleural (toracostomía) al interpretar el líquido: pus franca (empiema), tinción de Gram o cultivo positivo, pH pleural <7.20 (medido en gasómetro, evitando contaminación con lidocaína) o glucosa <60 mg/dL en el contexto de neumonía, pues una toracocentesis simple resulta insuficiente.",
+                        ],
+                    },
+                    {
+                        "titulo": "Punción lumbar diagnóstica y gasometría arterial radial",
+                        "rotulos": [
+                            "Posición y línea de Tuffier",
+                            "Aguja atraumática y presión apertura",
+                            "Prevención de cefalea postpunción",
+                            "Gasometría: prueba de Allen",
+                            "Técnica radial y hemostasia",
+                            "Errores preanalíticos en gasometría",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-puncion-lumbar-snc",
+                            "Anatomía de la punción lumbar en L3–L4/L4–L5 por debajo del cono medular y planos atravesados hasta el espacio subaracnoideo.",
+                        ),
+                        "puntos": [
+                            "Coloca al paciente en decúbito lateral izquierdo en posición fetal (indispensable para medir presión de apertura fiable). Traza la línea intercrestal de Tuffier (cruza L4) y punciona los espacios L3–L4 o L4–L5, por debajo del cono medular adulto (L1–L2).",
+                            "Usa preferentemente aguja espinal atraumática punta de lápiz 22G dirigida suavemente hacia el ombligo atravesando ligamento supraespinoso, interespinoso, ligamento amarillo y duramadre; con aguja cortante orienta el bisel paralelo al eje vertebral para separar fibras durales.",
+                            "Mide la presión de apertura con manómetro (normal 10–20 cmH2O), recolecta 1–2 mL en cuatro tubos secuenciales y reinserta el estilete antes de retirar la aguja. La aguja atraumática —y no el reposo prolongado en cama— es lo que previene la cefalea postpunción.",
+                            "Antes de una gasometría arterial radial verifica circulación colateral cubital con la prueba de Allen modificada: comprime ambas arterias, libera solo la cubital y confirma retorno del llenado palmar en <5–10 segundos.",
+                            "Con jeringa heparinizada y muñeca extendida a 30°, punciona la arteria radial a 30–45° con el bisel hacia arriba hasta llenado pulsátil espontáneo. Al retirar aplica compresión firme continua >=5 minutos (10 min si anticoagulado), purga burbujas y procesa en <10–15 minutos.",
+                            "Evita los tres errores preanalíticos que falsifican la gasometría: dejar burbujas de aire en la jeringa (elevan falsamente la PaO2 y reducen la PaCO2), usar exceso de heparina líquida (acidifica y diluye el bicarbonato) o demorar el procesamiento a temperatura ambiente (el consumo metabólico leucocitario baja el pH y la PaO2, efecto extremo en hiperleucocitosis).",
+                        ],
+                    },
+                    {
+                        "titulo": "Acceso venoso central guiado por ultrasonido en tiempo real (técnica de Seldinger)",
+                        "rotulos": [
+                            "Selección del sitio anatómico",
+                            "Identificación ecográfica vena vs arteria",
+                            "Punción dinámica en tiempo real",
+                            "Pasos críticos de Seldinger",
+                            "Confirmación de punta y complicaciones",
+                            "Prevención diaria de CLABSI y retiro",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-acceso-venoso-usg",
+                            "Guía ecográfica en tiempo real de la vena yugular interna derecha y técnica de Seldinger con confirmación en unión cavoatrial.",
+                        ),
+                        "puntos": [
+                            "Indicado para vasopresores, nutrición parenteral o falta de acceso periférico. La vena yugular interna derecha es de primera elección para el R1 con USG por trayecto recto a vena cava superior y menor neumotórax que la subclavia.",
+                            "Coloca al paciente en Trendelenburg ligero (10–15°) con rotación cervical <30°. Con transductor lineal y funda estéril distingue la vena yugular (pared fina, fácilmente compresible, crece con Valsalva) de la arteria carótida (redonda, pulsátil, no compresible).",
+                            "Punciona bajo ultrasonido dinámico EN TIEMPO REAL en eje corto (siguiendo la punta de la aguja paso a paso) o eje largo (en plano) hasta observar la perforación de la pared venosa anterior y retorno oscuro no pulsátil.",
+                            "En la técnica de Seldinger avanza la guía metálica en J SIN resistencia vigilando extrasístoles en monitor, nunca sueltes su extremo externo, confirma la guía intravenosa en dos planos con USG antes de dilatar solo piel/subcutáneo, desliza el catéter, retira la guía completa y verifica retorno en todos los lúmenes.",
+                            "Confirma la punta en la unión cavoatrial (~2 cm debajo de la carina) con radiografía de tórax. Ante punción arterial con aguja fina retira y comprime 10–15 min; si se dilató la carótida NO retires el catéter y llama a cirugía vascular. Vigila neumotórax, embolismo aéreo e infección (CLABSI).",
+                            "La medida más poderosa contra la bacteriemia asociada a catéter venoso central (CLABSI) es cuestionar cada mañana en el pase de visita si el catéter sigue siendo indispensable y retirarlo en cuanto deje de necesitarse; al retirarlo coloca al paciente en decúbito supino o Trendelenburg ligero pidiendo espiración o maniobra de Valsalva y aplica apósito oclusivo para evitar embolismo aéreo.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Durante la colocación de un CVC yugular interno derecho bajo ultrasonido en eje corto, obtienes retorno sanguíneo, pero el flujo es rojo brillante y pulsátil. ¿Cuál es la acción inmediata correcta antes de pasar cualquier dilatador?",
+                            "respuesta": "Sospechar punción accidental de la arteria carótida: retirar de inmediato la aguja (sin insertar guía ni dilatador), aplicar compresión digital firme y continua durante al menos 10 a 15 minutos y vigilar hematoma cervical y vía aérea antes de revalorar otro acceso.",
+                        },
+                    },
+                    {
+                        "titulo": "Reanimación cardiopulmonar avanzada (ACLS) para el R1 en código azul",
+                        "rotulos": [
+                            "Compresiones de alta calidad",
+                            "Ritmos desfibrilables (FV / TVSP)",
+                            "Ritmos no desfibrilables (AESP / Asistolia)",
+                            "Causas reversibles: 5 Hs y 5 Ts",
+                            "Cuidados posparo tras RCE",
+                            "Dinámica de equipo y capnografía",
+                        ],
+                        "figura": fig_png(
+                            "mi-r1-nb3-b7-acls-reanimacion",
+                            "Algoritmo integrado de soporte vital cardiovascular avanzado (ACLS): compresiones de alta calidad, desfibrilación y 5 Hs / 5 Ts.",
+                        ),
+                        "puntos": [
+                            "Ante paciente inconsciente sin respiración normal verifica pulso carotídeo en <=10 segundos, activa Código Azul e inicia compresiones de alta calidad: 100–120/min, 5–6 cm de profundidad, expansión completa, pausas <10 s, relevo cada 2 minutos y 10 ventilaciones/min con vía avanzada (sin hiperventilar).",
+                            "Ritmos DESFIBRILABLES (fibrilación ventricular y taquicardia ventricular sin pulso): desfibrilación bifásica precoz inmediata (120–200 J) seguida sin pausa por 2 minutos de RCP; administra epinefrina 1 mg IV/IO c/3–5 min tras la segunda descarga y amiodarona 300 mg (o lidocaína) si persiste tras la tercera.",
+                            "Ritmos NO DESFIBRILABLES (asistolia —verifica cables y dos derivaciones— y AESP): JAMÁS desfibriles; mantén RCP de alta calidad continua, administra epinefrina 1 mg IV/IO lo más pronto posible cada 3–5 minutos y trata la causa subyacente.",
+                            "Repasa en voz alta las 5 Hs (Hipovolemia, Hipoxia, Hidrogeniones/acidosis, Hipo/Hiperkalemia, Hipotermia) y 5 Ts (neumotórax a Tensión, Taponamiento cardiaco, Tóxicos, Trombosis pulmonar, Trombosis coronaria), apoyándote en gasometría rápida y POCUS en pausas <10 s.",
+                            "Al lograr retorno a circulación espontánea (RCE): titula SpO2 a 92–98 %, mantén normocapnia (PaCO2 35–45 mmHg) y PAM >=65 mmHg, toma ECG de 12 derivaciones inmediato (angioplastia si IAMCEST), previene fiebre con control de temperatura (32–37.5 °C) y traslada a UCI.",
+                            "La eficacia de un código azul depende de la dinámica de equipo con roles claros (líder, compresores, vía aérea, fármacos, monitor/desfibrilador y cronometrista) y comunicación en asa cerrada. Utiliza capnografía cuantitativa (PETCO2): un valor <10 mmHg obliga a mejorar de inmediato la calidad de compresiones, mientras que un ascenso súbito >=40 mmHg suele anunciar retorno a la circulación espontánea.",
+                        ],
+                    },
+                ],
+                "tabla_rapida": {
+                    "titulo": "Referencias técnicas críticas de los 6 procedimientos esenciales del R1",
+                    "columnas": ["Procedimiento", "Referencia anatómica / Regla técnica", "Umbral de seguridad clave"],
+                    "filas": [
+                        ["Paracentesis", "Cuadrante inferior izquierdo, lateral al recto, técnica en Z", "No corregir INR rutinariamente en cirrosis; albúmina 6–8 g/L si >5 L"],
+                        ["Toracocentesis", "Guía USG, borde superior de la costilla inferior", "Límite <=1.5 L (parar si tos/dolor opresivo por edema de reexpansión)"],
+                        ["Punción lumbar", "Decúbito lateral, línea de Tuffier (L3–L4 / L4–L5)", "Aguja atraumática 22G; medir presión de apertura (normal 10–20 cmH2O)"],
+                        ["Gasometría arterial", "Arteria radial 30–45° previa prueba de Allen", "Compresión continua >=5 min (10 min si anticoagulado), sin burbujas"],
+                        ["CVC con USG", "Yugular interna derecha en tiempo real (Seldinger)", "No soltar guía metálica; confirmar punta en unión cavoatrial en Rx"],
+                        ["RCP avanzado (ACLS)", "100–120/min, 5–6 cm, pausas <10 s, 10 vent/min", "Desfibrilar precoz FV/TVSP; epinefrina pronta en AESP/asistolia + 5Hs/5Ts"],
+                    ],
+                },
+                "banderas_rojas": [
+                    "Puncionar el borde inferior de la costilla en una toracocentesis (lesión directa del paquete vasculonervioso intercostal) o evacuar >1.5 litros ignorando tos opresiva.",
+                    "Transfundir plasma fresco congelado de rutina antes de una paracentesis en un paciente cirrótico estable sin sangrado ni CID.",
+                    "Avanzar el dilatador de un acceso venoso central sin confirmar antes por ultrasonido que la guía está dentro de la vena (y jamás soltar la guía metálica).",
+                    "Desfibrilar una asistolia o actividad eléctrica sin pulso, o prolongar pausas >10 segundos en las compresiones torácicas durante un código azul.",
+                ],
+                "perlas": [
+                    "La pausa de seguridad (time-out), la clorhexidina al 2 % con secado completo y la guía por ultrasonido previenen la inmensa mayoría de complicaciones procedimentales.",
+                    "En paracentesis la técnica en Z evita fuga de ascitis y la albúmina IV tras extracciones >5 litros previene insuficiencia renal posparacentesis.",
+                    "En punción lumbar, cambiar a aguja atraumática punta de lápiz reduce drásticamente la cefalea postpunción sin comprometer el éxito técnico.",
+                    "En ACLS, compresiones ininterrumpidas de alta calidad y desfibrilación temprana en FV/TV sin pulso son las dos medidas con mayor impacto real en supervivencia neurológica.",
+                ],
+            },
+            "guion": {
+                "entrada": "En esta cuarta videoclase nos enfocaremos en la destreza técnica y la seguridad clínica de los seis procedimientos invasivos que todo residente de primer año de Medicina Interna debe dominar con confianza y rigor.",
+                "puentes": [
+                    "Comencemos por la base común que protege tanto al paciente como al médico: consentimiento informado, pausa de seguridad, asepsia con clorhexidina al dos por ciento y uso de ultrasonido.",
+                    "Pasemos ahora a la paracentesis diagnóstica y terapéutica: cómo evitar las arterias epigástricas, aplicar la técnica en Z, respetar los mitos de coagulación en cirrosis y reponer albúmina.",
+                    "Continuemos con la toracocentesis guiada por ultrasonido, recordando el borde superior de la costilla inferior y el límite de seguridad de un litro y medio para evitar edema por reexpansión.",
+                    "En la cuarta sección revisaremos dos procedimientos frecuentes de piso y urgencias: la punción lumbar en la línea de Tuffier con aguja atraumática y la gasometría arterial radial.",
+                    "Después detallaremos paso a paso el acceso venoso central guiado por ultrasonido en tiempo real mediante técnica de Seldinger y la verificación de punta en la unión cavoatrial.",
+                    "Y cerraremos con la reanimación cardiopulmonar avanzada ACLS: compresiones de alta calidad, desfibrilación precoz frente a ritmos no desfibrilables y la búsqueda sistemática de las cinco Hs y cinco Ts.",
+                ],
+                "cierre": "Un buen procedimiento nunca se mide por la prisa, sino por la preparación, la anatomía limpia y la prevención de complicaciones. Haz tu time-out siempre y respeta cada paso de seguridad.",
+            },
+            "tarjetas": [
+                card("¿Qué elementos verifica obligatoriamente la pausa de seguridad (time-out) antes de un procedimiento invasivo?", "Identidad del paciente (2 identificadores), procedimiento y lateralidad correctos, consentimiento informado, alergias, coagulación y material completo."),
+                card("¿Qué antiséptico y qué barreras son obligatorias al colocar un acceso venoso central?", "Clorhexidina al 2 % en alcohol al 70 % con secado completo, más barreras estériles máximas (gorro, cubrebocas, bata, guantes y campo corporal total)."),
+                card("¿Cuál es el sitio anatómico más seguro para la paracentesis y qué vasos evita?", "Cuadrante inferior izquierdo (2–3 cm cefálico/medial a espina ilíaca anterosuperior), lateral al músculo recto abdominal para evitar las arterias epigástricas inferiores."),
+                card("¿Debe corregirse rutinariamente un INR de 2.2 con plasma fresco congelado antes de una paracentesis en cirrosis estable?", "No; las guías contraindican la transfusión profiláctica rutinaria de plasma o plaquetas en cirrosis estable sin CID ni sangrado activo."),
+                card("¿Cuándo y a qué dosis se administra albúmina IV tras una paracentesis evacuadora?", "Cuando se extraen más de 5 litros: administrar 6 a 8 g de albúmina humana IV por cada litro total extraído."),
+                card("¿Por qué borde costal debe entrar la aguja en una toracocentesis y cuál es el volumen máximo seguro por sesión?", "Estrictamente por el borde SUPERIOR de la costilla inferior (evitando el paquete intercostal); límite seguro <=1.5 litros o parar ante tos/dolor opresivo."),
+                card("¿Qué referencia anatómica define el sitio de punción lumbar en adultos y qué aguja reduce la cefalea postpunción?", "Línea intercrestal de Tuffier (L4) para puncionar L3–L4 o L4–L5 (bajo el cono medular en L1–L2), empleando aguja atraumática punta de lápiz 22G."),
+                card("¿Qué evalúa la prueba de Allen modificada antes de una gasometría radial y cuánto tiempo debes comprimir tras puncionar?", "Evalúa la permeabilidad de la circulación colateral cubital (<5–10 s); comprimir firmemente >=5 minutos (10 minutos si anticoagulado)."),
+                card("¿Cómo diferencias ecográficamente la vena yugular interna de la arteria carótida antes de puncionar un CVC?", "La vena yugular es fácilmente compresible, de pared fina, no pulsátil y crece con Valsalva; la carótida es redonda, pulsátil y no compresible."),
+                card("¿Dónde debe confirmarse la punta de un catéter venoso central yugular en la radiografía de tórax?", "En la unión cavoatrial (aproximadamente 2 cm por debajo de la carina traqueal), evitando quedar dentro de la aurícula derecha."),
+                card("¿Cuáles son los parámetros de compresiones torácicas de alta calidad en ACLS adulto?", "Frecuencia 100–120/min, profundidad 5–6 cm, retroceso torácico completo, interrupciones <10 s, relevo cada 2 min y 10 ventilaciones/min con vía avanzada."),
+                card("¿Cuál es la diferencia fundamental en el manejo inmediato de FV/TV sin pulso frente a AESP/asistolia?", "FV/TV sin pulso requiere desfibrilación precoz inmediata (y amiodarona si refractaria); AESP/asistolia NUNCA se desfibrila y prioriza RCP + epinefrina pronta + 5Hs/5Ts."),
+            ],
+            "preguntas": [
+                preg(
+                    "Un paciente de 59 años con cirrosis hepática Child-Pugh C ingresa por ascitis a tensión y fiebre; tiene INR 2.4, plaquetas 64,000/µL y sin evidencia de CID. Vas a realizar paracentesis diagnóstica y evacuadora de 6 litros. ¿Cuál es la conducta correcta?",
+                    [
+                        "Transfundir 4 unidades de plasma fresco congelado antes de la punción",
+                        "Realizar paracentesis en cuadrante inferior izquierdo lateral al recto con técnica en Z SIN transfundir plasma, y administrar 6–8 g de albúmina IV por cada litro extraído",
+                        "Puncionar justo en la línea media supraumbilical sin anestesia",
+                        "Evitar la paracentesis porque el INR supera 1.5",
+                    ],
+                    1,
+                    "En cirrosis estable no se corrige rutinariamente el INR antes de paracentesis; se usa técnica en Z en CII lateral al recto y albúmina IV al superar 5 litros.",
+                ),
+                preg(
+                    "Durante una toracocentesis guiada por ultrasonido en un derrame pleural derecho masivo, al llevar 1,100 mL drenados el paciente inicia tos persistente y sensación opresiva retroesternal. ¿Qué debes hacer inmediatamente?",
+                    [
+                        "Continuar drenando rápido hasta completar 2.5 litros para aliviar la disnea",
+                        "Administrar un antitusígeno oral y mantener la aspiración",
+                        "Detener de inmediato el drenaje y retirar el catéter por sospecha de presión pleural excesivamente negativa y riesgo de edema pulmonar por reexpansión",
+                        "Avanzar el catéter 3 cm más profundamente hacia el parénquima",
+                    ],
+                    2,
+                    "La tos incoercible o dolor torácico opresivo obligan a suspender de inmediato la toracocentesis aunque no se haya alcanzado el límite de 1.5 L.",
+                ),
+                preg(
+                    "Al realizar una punción lumbar en un paciente con sospecha de meningitis criptocócica en quien necesitas medir con exactitud la presión de apertura del LCR, ¿qué posición y calibre de aguja son preferibles?",
+                    [
+                        "Decúbito lateral en posición fetal con aguja atraumática punta de lápiz 22G",
+                        "Sentado inclinado hacia adelante para medir la presión de apertura en manómetro",
+                        "Decúbito prono con aguja cortante calibre 16G",
+                        "Decúbito supino con aguja de gasometría arterial",
+                    ],
+                    0,
+                    "La presión de apertura solo es fiable en decúbito lateral y la aguja atraumática punta de lápiz reduce significativamente la cefalea postpunción.",
+                ),
+                preg(
+                    "Antes de tomar una gasometría arterial en la muñeca derecha, realizas la prueba de Allen modificada y observas que al liberar la arteria cubital la palma permanece pálida más de 15 segundos. ¿Qué indica este hallazgo?",
+                    [
+                        "Circulación colateral cubital excelente y sitio ideal para punción",
+                        "Circulación colateral cubital inadecuada; debes evitar la arteria radial derecha y evaluar la muñeca contralateral",
+                        "Es normal si el paciente tiene hipertensión arterial",
+                        "Debes puncionar la arteria radial derecha con aguja de mayor calibre",
+                    ],
+                    1,
+                    "Una prueba de Allen anormal (>10–15 s sin llenado palmar) advierte circulación colateral insuficiente y contraindica puncionar esa radial por riesgo isquémico.",
+                ),
+                preg(
+                    "Mientras colocas un catéter venoso central yugular interno derecho guiado por ultrasonido e introduces la guía metálica con punta en J, aparecen súbitamente múltiples extrasístoles ventriculares en el monitor cardiaco. ¿Cuál es la acción correcta?",
+                    [
+                        "Retirar la guía unos centímetros inmediatamente hasta que cese la irritación endocárdica sin soltar jamás su extremo externo",
+                        "Empujar la guía 10 cm más para cruzar la válvula tricúspide",
+                        "Administrar amiodarona 300 mg IV y continuar avanzando el dilatador",
+                        "Soltar la guía para revisar el electrocardiograma de 12 derivaciones",
+                    ],
+                    0,
+                    "Las arritmias durante el paso de la guía indican contacto con la aurícula o ventrículo derecho; basta retirar suavemente unos centímetros la guía sin soltarla nunca.",
+                ),
+                preg(
+                    "En la radiografía de tórax de control tras colocar un catéter venoso central yugular interno derecho, ¿cuál es la posición anatómica óptima de la punta?",
+                    [
+                        "En el tercio superior de la vena yugular interna",
+                        "En el ventrículo derecho pasando la válvula tricúspide",
+                        "En la unión cavoatrial (aproximadamente 2 cm por debajo de la carina traqueal)",
+                        "En la vena subclavia contralateral",
+                    ],
+                    2,
+                    "La unión cavoatrial optimiza el flujo sanguíneo y minimiza tanto la trombosis venosa (punta alta) como la perforación o arritmias (punta intraauricular).",
+                ),
+                preg(
+                    "Lideras un código azul en piso. El paciente está inconsciente y sin pulso carotídeo; colocan parches y el monitor muestra un trazo caótico sin complejos QRS definidos (fibrilación ventricular). ¿Cuál es la intervención prioritaria inmediata?",
+                    [
+                        "Administrar atropina 1 mg IV antes de tocar el desfibrilador",
+                        "Realizar desfibrilación bifásica inmediata (120–200 J) y reanudar compresiones torácicas de alta calidad sin pausa para checar pulso",
+                        "Intubar primero durante 90 segundos antes de aplicar cualquier descarga",
+                        "Iniciar infusión de amiodarona sin desfibrilar",
+                    ],
+                    1,
+                    "En FV/TV sin pulso la desfibrilación precoz acompañada de RCP inmediata sin pausas prolongadas es la intervención decisiva para la supervivencia.",
+                ),
+                preg(
+                    "Un paciente de 68 años con insuficiencia renal crónica estadio 5 pierde el pulso en piso y el monitor muestra un ritmo lento con complejos QRS muy anchos sin pulso palpable (AESP). ¿Cuál es la secuencia correcta?",
+                    [
+                        "Aplicar tres descargas consecutivas de 200 J en modo no sincronizado",
+                        "Esperar 5 minutos para ver si recupera pulso espontáneo",
+                        "Suspender compresiones hasta recibir resultados de potasio del laboratorio",
+                        "Iniciar RCP de alta calidad continua, administrar epinefrina 1 mg IV lo antes posible y tratar causas reversibles probables (como hiperkalemia severa con calcio IV dentro de las 5 Hs)",
+                    ],
+                    3,
+                    "La AESP es un ritmo NO desfibrilable: exige RCP continua, epinefrina precoz y tratamiento empírico dirigido a la causa reversible más probable (hiperkalemia en ERC).",
+                ),
+            ],
+            "caso": {
+                "titulo": "Tarde de procedimientos del R1: del derrame pleural al código azul",
+                "inicio": "n1",
+                "nodos": {
+                    "n1": {
+                        "texto": "Te solicitan realizar una toracocentesis diagnóstica y terapéutica en un varón de 64 años con derrame pleural izquierdo moderado-grande y disnea. Tras obtener consentimiento informado y hacer tu pausa de seguridad (time-out), colocas al paciente sentado. ¿Cómo aseguras una técnica libre de lesiones vasculares y pulmonares?",
+                        "opciones": [
+                            {
+                                "t": "Guiar el sitio con ultrasonido pleural identificando diafragma y bazo, preparar piel con clorhexidina al 2 % e insertar la aguja estrictamente sobre el BORDE SUPERIOR de la costilla inferior, limitando el drenaje a <=1.5 L",
+                                "ok": True,
+                                "ir": "n2",
+                                "fb": "Técnica impecable: la guía ecográfica, el borde superior costal y el tope de 1.5 L (o detener ante tos opresiva) minimizan neumotórax, hemotórax y edema por reexpansión.",
+                            },
+                            {
+                                "t": "Guiarte solo por percusión ciega y puncionar pegado al borde inferior de la costilla superior para entrar más recto",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Error anatómico grave: en el borde inferior costal corre el paquete vasculonervioso intercostal y la punción ciega multiplica el riesgo de neumotórax o lesión esplénica.",
+                            },
+                            {
+                                "t": "Drenar los 2.8 litros completos en una sola sesión aunque el paciente empiece con tos intensa para evitar una segunda punción",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Peligroso: exceder 1.5 L o ignorar tos opresiva precipita edema pulmonar por reexpansión potencialmente letal.",
+                            },
+                        ],
+                    },
+                    "n2": {
+                        "texto": "La toracocentesis resulta limpia (1.2 L de líquido citrino, paciente muy aliviado). Más tarde ingresan a un paciente en choque séptico que requiere norepinefrina urgente; decides colocar un CVC yugular interno derecho bajo ultrasonido en tiempo real. Identificas dos vasos en el cuello: uno lateral que se colapsa totalmente al presionar suave con el transductor y otro medial redondo y pulsátil. ¿Cómo ejecutas la técnica de Seldinger con máxima seguridad?",
+                        "opciones": [
+                            {
+                                "t": "Puncionar el vaso medial pulsátil porque tiene mayor flujo",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "Error crítico: el vaso medial pulsátil y no compresible es la arteria carótida.",
+                            },
+                            {
+                                "t": "Con barreras estériles máximas, puncionar en tiempo real el vaso lateral compresible (vena yugular interna), avanzar la guía metálica sin resistencia sin soltarla nunca, confirmar la guía intravenosa con USG antes de dilatar y verificar punta en unión cavoatrial con Rx",
+                                "ok": True,
+                                "ir": "n3",
+                                "fb": "Ejecución de libro: diferenciaste vena de arteria, cumpliste barreras máximas, confirmaste la guía antes de dilatar y verificaste la posición final en unión cavoatrial.",
+                            },
+                            {
+                                "t": "Marcar con pluma en la piel donde se vio la vena, guardar el ultrasonido y puncionar a ciegas avanzando el dilatador aunque haya ligera resistencia en la guía",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "Dos errores serios: el ultrasonido debe guiar en tiempo real y jamás debe forzarse una guía ni un dilatador contra resistencia.",
+                            },
+                        ],
+                    },
+                    "n3": {
+                        "texto": "Durante la madrugada se activa Código Azul en el piso: un hombre de 61 años con antecedente de cardiopatía isquémica colapsa, no responde y carece de pulso carotídeo. Inicias compresiones de alta calidad (100–120/min, 5–6 cm). Llegan los parches del desfibrilador y el monitor muestra taquicardia ventricular monomórfica rápida sin pulso. ¿Cuál es tu orden inmediata como líder?",
+                        "opciones": [
+                            {
+                                "t": "Administrar epinefrina 1 mg IV y esperar 3 minutos antes de desfibrilar",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Incorrecto: en TV sin pulso la desfibrilación precoz tiene prioridad absoluta sobre cualquier fármaco.",
+                            },
+                            {
+                                "t": "Despejar al equipo, aplicar descarga bifásica inmediata (120–200 J), reanudar compresiones de inmediato por 2 minutos sin buscar pulso, administrar epinefrina tras la segunda descarga y amiodarona 300 mg si persiste tras la tercera, buscando activamente 5 Hs y 5 Ts",
+                                "ok": True,
+                                "ir": "fin",
+                                "fb": "Liderazgo ACLS impecable: priorizaste desfibrilación precoz, minimizaste pausas en las compresiones y seguiste el algoritmo exacto de ritmos desfibrilables.",
+                            },
+                            {
+                                "t": "Suspender compresiones durante 45 segundos para confirmar la taquicardia con un ECG de 12 derivaciones",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Error grave: las interrupciones mayores de 10 segundos desploman la presión de perfusión coronaria y cerebral.",
+                            },
+                        ],
+                    },
+                    "fin": {
+                        "fin": True,
+                        "texto": "Jornada procedimental superada con seguridad total. Dominaste toracocentesis ecoguiada, acceso venoso central con técnica de Seldinger y reanimación avanzada ACLS.",
+                    },
+                },
+            },
+            "guias": [
+                {"nombre": "AASLD — Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome", "anio": 2021, "url": "https://pubmed.ncbi.nlm.nih.gov/33942342/"},
+                {"nombre": "BTS — Clinical Statement on Pleural Procedures", "anio": 2023, "url": "https://thorax.bmj.com/content/78/Suppl_3/s43"},
+                {"nombre": "ASA — Practice Guidelines for Central Venous Access 2020", "anio": 2020, "url": "https://pubs.asahq.org/anesthesiology/article/132/1/8/108838/Practice-Guidelines-for-Central-Venous-Access-2020"},
+                {"nombre": "AHA — Highlights of the 2020 American Heart Association Guidelines for CPR and ECC (ACLS)", "anio": 2020, "url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000000916"},
+            ],
+            "estado": "educativo",
+            "aprobado": None,
+        },
+        # ==================== TEMA 5 ====================
+        {
+            "esquema": 1,
+            "slug": "mi-r1-b7-bioetica-comunicacion-mbe",
+            "numero": 5,
+            "anio": "R1",
+            "bloque": 7,
+            "titulo": "Bioética, comunicación clínica y lectura crítica",
+            "subtitulo": "Principios de Beauchamp y Childress, protocolo SPIKES, consentimiento informado, NOM-004, LFPDPPP y bases de MBE",
+            "minutos": 18,
+            "repasoClase": [1, 2, 4, 6, 8],
+            "ilustracion": "Principios bioéticos, protocolo SPIKES, consentimiento NOM-004, LFPDPPP, pregunta PICO, NNT/NNH y Sn/Sp",
+            "preguntaInicial": "Un ensayo clínico proclama una 'reducción del 50 % en mortalidad' al bajar el riesgo absoluto de 2 % a 1 % (NNT = 100), mientras en tu piso debes comunicar un diagnóstico oncológico avanzado a un paciente cuya familia pide ocultarle la verdad: ¿cómo resuelves el conflicto bioético, cómo aplicas SPIKES y cómo lees críticamente la evidencia?",
+            "resumen": {
+                "intro": "El médico internista sobresaliente sostiene cada decisión clínica sobre tres columnas igual de firmes: el juicio bioético centrado en la dignidad de la persona, la comunicación empática respaldada por el cumplimiento estricto de la normativa sanitaria mexicana (NOM-004-SSA3-2012 y LFPDPPP) y la lectura crítica basada en evidencia para separar beneficios reales de cifras promocionales. En este cierre del primer año integrarás los principios de Beauchamp y Childress, el protocolo SPIKES para malas noticias, el consentimiento informado válido, la elaboración rigurosa del expediente clínico y las herramientas cuantitativas esenciales de la medicina basada en evidencia.",
+                "secciones": [
+                    {
+                        "titulo": "Principios bioéticos de Beauchamp y Childress en la práctica hospitalaria del R1",
+                        "rotulos": [
+                            "Autonomía y capacidad decisoria",
+                            "Beneficencia frente a paternalismo",
+                            "No maleficencia y futilidad",
+                            "Justicia distributiva en hospital",
+                            "Resolución de conflictos bioéticos",
+                            "Adecuación del esfuerzo terapéutico",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-bioetica-mbe",
+                            "Los cuatro principios bioéticos de Beauchamp y Childress aplicados a dilemas clínicos cotidianos de Medicina Interna.",
+                        ),
+                        "puntos": [
+                            "El principialismo de Beauchamp y Childress guía los dilemas clínicos mediante cuatro pilares. La Autonomía reconoce el derecho del paciente capaz a gobernar su propio cuerpo, recibir información veraz, participar en decisiones terapéuticas y rechazar tratamientos (incluso soporte vital o transfusiones) o emitir voluntad anticipada.",
+                            "La Beneficencia exige actuar buscando el mayor bien clínico del paciente con conocimiento actualizado, pero rechaza el paternalismo autoritario: jamás se debe imponer un tratamiento contra la voluntad libre e informada de un adulto competente.",
+                            "La No Maleficencia (primum non nocere) obliga a no causar daño ni exponer al paciente a riesgos desproporcionados, evitando estudios invasivos innecesarios, polifarmacia iatrogénica y obstinación terapéutica en enfermedad terminal irreversible.",
+                            "La Justicia demanda equidad y distribución imparcial, transparente y basada en necesidad clínica de recursos hospitalarios finitos (camas de UCI, diálisis, hemoderivados o tiempo médico), sin discriminación de ningún tipo.",
+                            "Cuando chocan principios —como una familia que pide ocultar un cáncer ('conspiración de silencio') frente a la autonomía del paciente— explora el miedo protector familiar, recuerda que el titular de la información es el propio enfermo capaz y consulta al Comité Hospitalario de Bioética ante conflictos complejos.",
+                            "La adecuación del esfuerzo terapéutico (no iniciar o retirar medidas desproporcionadas como ventilación mecánica o RCP en enfermedad irreversible terminal) NO equivale a abandono ni a eutanasia: exige deliberación consensuada con el paciente o su familia, registro claro en el expediente e intensificación simultánea del control de dolor, disnea y acompañamiento paliativo.",
+                        ],
+                    },
+                    {
+                        "titulo": "Comunicación clínica y entrega de malas noticias mediante el protocolo SPIKES",
+                        "rotulos": [
+                            "S (Setting): preparar el entorno",
+                            "P (Perception): explorar qué sabe",
+                            "I (Invitation): permiso e intensidad",
+                            "K (Knowledge): claridad sin jerga",
+                            "E y S: empatía (NURSE) y plan",
+                            "Lenguaje no verbal y verificación teach-back",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-bioetica-mbe",
+                            "Los seis pasos estructurados del protocolo SPIKES para entregar malas noticias con claridad y empatía.",
+                        ),
+                        "puntos": [
+                            "El protocolo SPIKES estructura la entrega de malas noticias en seis pasos. S (Setting): prepara el expediente sin errores, busca un espacio privado (nunca un pasillo), siéntate a la altura del paciente, silencia distractores y pregunta si desea acompañantes.",
+                            "P (Perception): antes de hablar, pregunta qué entiende el paciente hasta ese momento ('¿Qué le han explicado sobre estos estudios?') para ajustar tu explicación a su nivel de comprensión y expectativas.",
+                            "I (Invitation): pide permiso explícito para compartir resultados y calibra cuánto detalle desea conocer hoy ('¿Le gustaría que revisemos juntos los resultados de la biopsia?').",
+                            "K (Knowledge): da un disparo de advertencia ('Me temo que los resultados no son los esperados') y comunica la información con lenguaje claro, sin jerga médica y en bloques cortos con pausas. Jamás digas 'ya no hay nada que hacer', pues siempre hay cuidado y alivio de síntomas.",
+                            "E (Emotions): valida la emoción con la guía NURSE (Nombrar, Entender, Respetar, Apoyar, Explorar) tolerando silencios sin prisa. S (Strategy/Summary): resume acuerdos y traza un plan concreto de seguimiento para que el paciente nunca se sienta abandonado.",
+                            "Cuida siempre tu comunicación no verbal —contacto visual cálido, postura abierta sin cruzar brazos y ritmo pausado— y utiliza la técnica de verificación 'teach-back' pidiendo al paciente o familiar que repita con sus propias palabras los próximos pasos clave, asegurándote de que comprendió realmente el plan sin sentirse examinado.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Estás por informar a un hombre de 58 años que su biopsia hepática confirmó colangiocarcinoma avanzado. Te sientas en un cuarto privado con su esposa. Antes de pronunciar el diagnóstico, ¿qué paso del protocolo SPIKES corresponde ejecutar y qué pregunta concreta harías?",
+                            "respuesta": "Corresponden los pasos P (Perception) e I (Invitation): preguntar primero '¿Qué le han explicado hasta ahora sobre lo que encontramos en su hígado?' y después '¿Le parece bien si revisamos hoy con calma los resultados de su biopsia?'.",
+                        },
+                    },
+                    {
+                        "titulo": "Consentimiento informado válido y marco legal en México (NOM-004-SSA3-2012 §10.1)",
+                        "rotulos": [
+                            "Proceso dialógico, no mero formato",
+                            "Los tres pilares de validez",
+                            "Requisitos de NOM-004 §10.1",
+                            "Cuándo es obligatorio por escrito",
+                            "Excepción de urgencia vital",
+                            "Evaluación clínica de capacidad y alta voluntaria",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-procedimientos",
+                            "Elementos éticos y normativos del consentimiento bajo información (NOM-004-SSA3-2012 §10.1) antes de actos médicos e invasivos.",
+                        ),
+                        "puntos": [
+                            "El consentimiento informado materializa la autonomía como un diálogo clínico continuo, nunca como un trámite burocrático apresurado cinco minutos antes de un procedimiento.",
+                            "Su validez ética y jurídica exige tres pilares simultáneos e indispensables: 1) Capacidad decisoria intacta (entender la información relevante, apreciar sus consecuencias personales, razonar entre opciones y comunicar una elección estable); 2) Información suficiente y comprensible en lenguaje claro (diagnóstico, beneficios esperados, riesgos más frecuentes y más graves, y alternativas razonables incluyendo no intervenir); y 3) Voluntariedad libre de cualquier coacción familiar o institucional.",
+                            "En México, la Norma Oficial Mexicana NOM-004-SSA3-2012 (§10.1) establece que la carta de consentimiento informado escrita debe señalar institución, título del documento, lugar y fecha, acto médico autorizado, riesgos y beneficios esperados, autorización para atender contingencias y urgencias derivadas, así como nombre completo y firma del paciente (o representante legal si está incapacitado), del médico informante y de dos testigos.",
+                            "Es obligatoria por escrito en hospitalización, cirugía mayor, anestesia, procedimientos invasivos de riesgo (CVC, toracocentesis, paracentesis, biopsias, transfusiones), investigación clínica y necropsia; el paciente puede revocarla en cualquier momento.",
+                            "En urgencia vital con paciente inconsciente sin representante presente, el médico debe actuar de inmediato para preservar vida o función, dejando constancia detallada en el expediente respaldada idealmente por dos médicos.",
+                            "Recuerda que la capacidad decisoria es específica para cada decisión y puede fluctuar (por ejemplo, en delirium o hipoxemia): antes de aceptar un rechazo de tratamiento o un alta voluntaria, verifica que el paciente entiende claramente los riesgos reales de retirarse, explora causas remediables (como dolor o miedo), ofrece el mejor plan seguro de seguimiento y documenta la conversación completa con firma del paciente y testigos.",
+                        ],
+                    },
+                    {
+                        "titulo": "Expediente clínico (NOM-004-SSA3-2012), secreto profesional y LFPDPPP",
+                        "rotulos": [
+                            "Propiedad y valor médico-legal",
+                            "Requisitos formales de las notas",
+                            "Estructura clínica y formato SOAP",
+                            "Correcciones sin tachaduras",
+                            "Confidencialidad y LFPDPPP",
+                            "Entrega de guardia segura (I-PASS / SBAR)",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-bioetica-mbe",
+                            "Estándares de calidad del expediente clínico según NOM-004-SSA3-2012 y protección de datos personales sensibles bajo la LFPDPPP.",
+                        ),
+                        "puntos": [
+                            "Bajo la NOM-004-SSA3-2012, el expediente clínico es propiedad de la institución (que debe conservarlo mínimo 5 años), pero la información pertenece al paciente, quien tiene derecho a resúmenes y copias.",
+                            "Toda nota médica (ingreso, evolución, interconsulta, procedimiento, egreso) requiere fecha y hora exactas, signos vitales, redacción clara sin abreviaturas confusas, nombre completo, firma autógrafa o electrónica y cédula profesional: lo no documentado se presume no hecho.",
+                            "La nota de evolución diaria sigue el formato SOAP: Subjetivo (síntomas), Objetivo (exploración, vitales y estudios), Análisis (juicio diferencial y evolución) y Plan (indicaciones, metas y educación).",
+                            "Están estrictamente prohibidas las tachaduras, corrector líquido, borraduras o alteraciones retrospectivas. Todo error se corrige mediante una nota aclaratoria posterior con fecha y hora actuales.",
+                            "La LFPDPPP y leyes de protección de datos clasifican la salud como dato personal sensible de máxima protección: queda prohibido comentar casos identificables en elevadores o fotografiar expedientes/pacientes para chats no seguros o redes sociales.",
+                            "Además de redactar notas impecables, protege la continuidad asistencial evitando copiar y pegar evoluciones antiguas sin actualizarlas ('copy-paste' peligroso) y estructurando cada entrega de guardia o interconsulta con formatos estandarizados como SBAR (Situación, Antecedentes, Evaluación y Recomendación) o I-PASS, reduciendo drásticamente errores de comunicación entre turnos.",
+                        ],
+                    },
+                    {
+                        "titulo": "Medicina basada en evidencia (MBE) para el R1: PICO, jerarquía y medidas de efecto",
+                        "rotulos": [
+                            "Los 5 pasos y pregunta PICO",
+                            "Jerarquía de la evidencia clínica",
+                            "Riesgo relativo vs reducción absoluta",
+                            "Cálculo práctico de NNT y NNH",
+                            "Equilibrio beneficio frente a daño",
+                            "Desenlaces clínicos frente a subrogados",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-bioetica-mbe",
+                            "De la pregunta clínica PICO al cálculo de reducción absoluta del riesgo (RAR), NNT y NNH en la lectura crítica diaria.",
+                        ),
+                        "puntos": [
+                            "La MBE integra la mejor evidencia, la experiencia clínica y los valores del paciente en cinco pasos. Formula siempre tu pregunta clínica con formato PICO: Paciente/Población (P), Intervención (I), Comparador (C) y Outcome o desenlace relevante (O).",
+                            "La jerarquía terapéutica asciende desde opinión de expertos, reportes de caso, casos-controles y cohortes hasta ensayos clínicos aleatorizados (ECA) y revisiones sistemáticas/metaanálisis; el sistema GRADE ajusta la certeza según riesgo de sesgo, inconsistencia e imprecisión.",
+                            "No te dejes seducir solo por el Riesgo Relativo (RR) o la Reducción del Riesgo Relativo (RRR = 1 - RR): bajar un evento de 2 % a 1 % da una RRR llamativa del 50 %, pero una Reducción Absoluta del Riesgo (RAR = riesgo control - riesgo intervención) de apenas 1 % (0.01).",
+                            "Traduce la RAR al Número Necesario a Tratar: NNT = 1 / RAR (aquí 1 / 0.01 = 100 pacientes tratados para evitar un evento). Igualmente, el Número Necesario para Dañar (NNH = 1 / Incremento Absoluto del Riesgo) cuantifica la frecuencia de eventos adversos.",
+                            "Compara siempre el NNT frente al NNH considerando la gravedad de cada desenlace y el riesgo basal de tu paciente antes de adoptar un tratamiento nuevo.",
+                            "Distingue siempre entre desenlaces clínicamente relevantes orientados al paciente (mortalidad, infarto, EVC, hospitalización, calidad de vida) y desenlaces meramente subrogados de laboratorio (descenso aislado de un biomarcador o milímetros de mercurio), así como los desenlaces compuestos donde un componente leve puede impulsar artificialmente una significancia aparente.",
+                        ],
+                        "ejercicio": {
+                            "pregunta": "Un ensayo a 3 años sobre un nuevo hipolipemiante muestra que la incidencia de infarto bajó de 6 % en placebo a 4 % en el grupo tratado, mientras las mialgias graves subieron de 1 % a 2 %. ¿Cuáles son la RRR, la RAR, el NNT y el NNH?",
+                            "respuesta": "RRR = (6 % - 4 %) / 6 % = 33.3 %; RAR = 6 % - 4 % = 2 % (0.02); NNT = 1 / 0.02 = 50 pacientes tratados por 3 años para evitar un infarto; IAR de mialgia = 1 % (0.01), por lo que NNH = 1 / 0.01 = 100 pacientes.",
+                        },
+                    },
+                    {
+                        "titulo": "Lectura crítica de pruebas diagnósticas e intervalos de confianza en la guardia",
+                        "rotulos": [
+                            "Sensibilidad (SnNout) y especificidad",
+                            "Dependencia de prevalencia: VPP y VPN",
+                            "Razones de verosimilitud (LR+ y LR-)",
+                            "Intervalo de confianza 95 % vs p",
+                            "Validez interna y aplicabilidad clínica",
+                            "Sesgos frecuentes y conflicto de interés",
+                        ],
+                        "figura": fig_svg(
+                            "mi-r1-b7-svg-bioetica-mbe",
+                            "Interpretación práctica de sensibilidad, especificidad, valores predictivos, razones de verosimilitud e intervalos de confianza.",
+                        ),
+                        "puntos": [
+                            "La Sensibilidad (Sn) es la proporción de enfermos con prueba positiva: alta Sn sirve para DESCARTAR cuando sale negativa (SnNout, p. ej. dímero D en baja probabilidad de TEP). La Especificidad (Sp) es la proporción de sanos con prueba negativa: alta Sp sirve para CONFIRMAR cuando sale positiva (SpPin).",
+                            "El Valor Predictivo Positivo (VPP) y Negativo (VPN) dependen directamente de la probabilidad pretest o prevalencia: si pides pruebas en pacientes con probabilidad casi nula, la mayoría de los positivos serán falsos positivos aunque la especificidad sea alta.",
+                            "Las razones de verosimilitud combinan Sn y Sp sin depender de prevalencia: LR+ = Sn / (1 - Sp) (>10 apoya fuertemente confirmar) y LR- = (1 - Sn) / Sp (<0.1 apoya fuertemente descartar) para actualizar la probabilidad pretest a postest.",
+                            "Revisa siempre el Intervalo de Confianza del 95 % (IC 95 %) antes que la p aislada: muestra magnitud y precisión. Si el IC 95 % cruza el valor nulo (1.0 en RR/OR o 0 en diferencias de medias), NO hay significancia estadística (p >=0.05).",
+                            "Antes de cambiar tu práctica revisa tres filtros: validez interna (aleatorización oculta, cegamiento, intención de tratar, seguimiento >80 %), relevancia clínica real (NNT/NNH frente a desenlaces duros) y validez externa en tu población de Medicina Interna.",
+                            "Por último, detecta siempre sesgos estructurales en la lectura de sesiones bibliográficas: sesgo de selección, sesgo de publicación, pérdida excesiva de seguimiento (>15–20 %), sesgo de confusión en estudios observacionales y financiamiento con conflictos de interés no mitigados; leer con escepticismo constructivo protege a tus pacientes frente a modas terapéuticas pasajeras.",
+                        ],
+                    },
+                ],
+                "tabla_rapida": {
+                    "titulo": "Resumen operativo de bioética, normativa mexicana y MBE para el R1",
+                    "columnas": ["Herramienta / Norma", "Componentes esenciales", "Aplicación práctica inmediata"],
+                    "filas": [
+                        ["Beauchamp y Childress", "Autonomía, beneficencia, no maleficencia, justicia", "Deliberación clínica ante rechazo terapéutico o futilidad"],
+                        ["Protocolo SPIKES", "Setting, Perception, Invitation, Knowledge, Emotions, Strategy", "Entrega estructurada y empática de malas noticias"],
+                        ["NOM-004-SSA3-2012", "Consentimiento §10.1 + notas con fecha, hora, firma, cédula", "Expediente legible, sin tachaduras; urgencia documentada"],
+                        ["Medidas de efecto", "RAR = Rc - Ri · NNT = 1 / RAR · NNH = 1 / IAR", "Evaluar beneficio absoluto real frente a daño terapéutico"],
+                        ["Pruebas diagnósticas", "SnNout (descarta) · SpPin (confirma) · VPP/VPN", "Pedir estudios solo según probabilidad pretest; usar LR+ y LR-"],
+                    ],
+                },
+                "banderas_rojas": [
+                    "Ocultar el diagnóstico a un paciente adulto competente por petición familiar ('conspiración de silencio') sin explorar el conflicto ni respetar su derecho a decidir.",
+                    "Obtener la firma de un consentimiento informado sin explicar riesgos graves ni alternativas, o alterar/tachar retrospectivamente notas del expediente clínico.",
+                    "Compartir fotografías de expedientes, estudios con nombre del paciente o detalles identificables en chats no seguros o redes sociales (violación de LFPDPPP).",
+                    "Cambiar tu prescripción guiándote solo por una reducción de riesgo relativo llamativa o una p <0.05 sin revisar la RAR, el NNT, el NNH y el intervalo de confianza del 95 %.",
+                ],
+                "perlas": [
+                    "En SPIKES, preguntar qué sabe el paciente (Perception) antes de hablar y validar su emoción (Emotions) evita choques innecesarios y fortalece la confianza.",
+                    "La validez de un consentimiento informado exige tres elementos: capacidad, información comprensible y voluntariedad; sin los tres, el papel firmado carece de sustento ético.",
+                    "Un valor de p <0.05 no mide la magnitud del beneficio: calcula siempre el NNT (1 / RAR) y verifica si el IC 95 % cruza el valor nulo (1 en RR/OR, 0 en diferencias).",
+                    "Alta sensibilidad descarta cuando sale negativa (SnNout), alta especificidad confirma cuando sale positiva (SpPin) y el VPP se desploma si pides pruebas con probabilidad pretest muy baja.",
+                ],
+            },
+            "guion": {
+                "entrada": "Llegamos al tema final del primer año de Medicina Interna. Hoy reuniremos las herramientas que definen al verdadero médico internista más allá de los algoritmos biológicos: bioética clínica, comunicación compasiva, marco normativo en México y lectura crítica basada en evidencia.",
+                "puentes": [
+                    "Comencemos por los cuatro principios bioéticos de Beauchamp y Childress y cómo resolver los dilemas cotidianos entre autonomía, beneficencia, no maleficencia y justicia en el hospital.",
+                    "Ahora entrenaremos una de las habilidades más recordadas por los pacientes y sus familias: entregar malas noticias con serenidad y estructura siguiendo los seis pasos del protocolo SPIKES.",
+                    "Pasemos al consentimiento informado bajo la norma mexicana NOM-004: qué lo hace éticamente válido, cuándo debe constar por escrito y cómo actuar en una urgencia vital sin familiares.",
+                    "A continuación revisaremos las reglas indispensables del expediente clínico y la confidencialidad de datos personales sensibles bajo la LFPDPPP.",
+                    "Entremos después a los fundamentos prácticos de la medicina basada en evidencia: cómo construir una pregunta PICO, interpretar la jerarquía científica y calcular RAR, NNT y NNH.",
+                    "Y cerraremos con la lectura crítica de pruebas diagnósticas e intervalos de confianza para pedir estudios con criterio y evaluar artículos sin dejarte confundir por porcentajes engañosos.",
+                ],
+                "cierre": "Felicidades por completar el primer año de Medicina Interna. Aplica ciencia rigurosa, comunica con humanidad, documenta con integridad y nunca pierdas de vista a la persona detrás de cada expediente.",
+            },
+            "tarjetas": [
+                card("¿Cuáles son los cuatro principios bioéticos clásicos de Beauchamp y Childress?", "Autonomía, Beneficencia, No Maleficencia y Justicia."),
+                card("¿Qué significa cada letra del protocolo SPIKES para entregar malas noticias?", "Setting (entorno), Perception (percepción), Invitation (invitación), Knowledge (conocimiento), Emotions (emociones) y Strategy/Summary (estrategia)."),
+                card("¿Qué guía ayuda a responder empáticamente a las emociones en el paso E de SPIKES?", "La nemotecnia NURSE: Nombrar la emoción, Entender (Understand), Respetar, Apoyar (Support) y Explorar."),
+                card("¿Cuáles son los tres pilares ético-jurídicos de un consentimiento informado válido?", "Capacidad decisoria del paciente, información suficiente y comprensible (riesgos, beneficios y alternativas) y voluntariedad libre de coacción."),
+                card("¿Qué norma mexicana regula el expediente clínico y el numeral específico de las cartas de consentimiento informado?", "La NOM-004-SSA3-2012, específicamente en su numeral 10.1 para las Cartas de Consentimiento Informado."),
+                card("¿Cómo debe corregirse un error de redacción en una nota del expediente clínico según la NOM-004?", "Nunca tachar, borrar ni usar corrector; se redacta una nota aclaratoria posterior con fecha y hora actuales explicando la precisión."),
+                card("¿Qué ley protege los datos de salud como datos personales sensibles en México y qué práctica hospitalaria viola frecuentemente?", "La LFPDPPP; se viola al fotografiar expedientes/pacientes identificables para chats no seguros, redes sociales o comentar casos en pasillos."),
+                card("¿Qué representa cada letra de la pregunta clínica estructurada PICO?", "P: Paciente/Población, I: Intervención, C: Comparador y O: Outcome (desenlace clínico relevante)."),
+                card("¿Cómo se calculan la Reducción Absoluta del Riesgo (RAR) y el Número Necesario a Tratar (NNT)?", "RAR = Riesgo en grupo control - Riesgo en intervención; NNT = 1 / RAR (en decimal)."),
+                card("¿Qué significan las reglas mnemotécnicas SnNout y SpPin en pruebas diagnósticas?", "SnNout: alta Sensibilidad + resultado Negativo descarta (rule out); SpPin: alta Especificidad + resultado Positivo confirma (rule in)."),
+                card("¿Qué parámetros de una prueba diagnóstica cambian drásticamente según la prevalencia (probabilidad pretest)?", "El Valor Predictivo Positivo (VPP) y el Valor Predictivo Negativo (VPN); en cambio, sensibilidad, especificidad y LR son intrínsecos de la prueba."),
+                card("¿Cuándo indica un Intervalo de Confianza del 95 % que un Riesgo Relativo (RR) NO es estadísticamente significativo?", "Cuando el IC 95 % cruza o incluye el valor nulo 1.0 (por ejemplo, RR 0.85, IC 95 % 0.68–1.08), equivalente a p >=0.05."),
+            ],
+            "preguntas": [
+                preg(
+                    "Un paciente de 63 años plenamente lúcido y con capacidad decisoria intacta, diagnosticado con enfermedad renal crónica terminal, rechaza iniciar hemodiálisis crónica tras recibir explicación amplia de riesgos, beneficios y pronóstico sin tratamiento. ¿Qué principio bioético fundamenta respetar su decisión?",
+                    [
+                        "Principio de Autonomía (respeto a la autodeterminación informada del adulto capaz)",
+                        "Paternalismo médico obligatorio",
+                        "Principio de Justicia distributiva exclusivamente",
+                        "Obligación legal de dializar contra su voluntad",
+                    ],
+                    0,
+                    "Un adulto competente y adecuadamente informado tiene derecho autónomo a rechazar tratamientos, incluso vitales, debiendo ofrecerse cuidados paliativos integrales.",
+                ),
+                preg(
+                    "Al comunicar un diagnóstico nuevo de linfoma agresivo usando el protocolo SPIKES, después de asegurar un cuarto privado y sentarte a su altura, ¿cuál es el siguiente paso inmediato antes de pronunciar la palabra 'cáncer'?",
+                    [
+                        "Recitar todos los esquemas de quimioterapia durante 15 minutos",
+                        "Explorar la percepción previa del paciente ('¿Qué le han explicado hasta ahora?') y pedir invitación para compartir resultados",
+                        "Entregar el reporte impreso de patología sin comentarios",
+                        "Informar primero exclusivamente a los hijos y ocultárselo al paciente",
+                    ],
+                    1,
+                    "Los pasos P (Perception) e I (Invitation) preceden a K (Knowledge) para adaptar la noticia al entendimiento y ritmo emocional del paciente.",
+                ),
+                preg(
+                    "Un paciente de 52 años llega inconsciente a urgencias por hemorragia digestiva masiva en choque hipovolémico sin acompañantes ni familiares localizables y requiere acceso venoso central y endoscopia de urgencia para salvar su vida. Conforme a la NOM-004-SSA3-2012, ¿cómo procedes?",
+                    [
+                        "Esperar sin intervenir hasta localizar a un familiar que firme la carta de consentimiento",
+                        "Actuar de inmediato para preservar la vida del paciente y documentar detalladamente la urgencia vital en el expediente clínico (idealmente con respaldo de dos médicos)",
+                        "Pedir a un camillero que firme como representante legal del paciente",
+                        "Omitir cualquier nota clínica para evitar responsabilidad legal",
+                    ],
+                    1,
+                    "En urgencia vital con paciente incapacitado y sin representante presente, el médico debe actuar en beneficio inmediato dejando constancia formal documentada.",
+                ),
+                preg(
+                    "Al revisar tu nota de evolución matutina te percatas de que escribiste por error 'potasio 6.1 mEq/L' cuando el resultado real de laboratorio fue 4.1 mEq/L. ¿Cuál es la forma normativa correcta de enmendar el expediente clínico?",
+                    [
+                        "Aplicar corrector líquido sobre el número 6 y escribir un 4 encima",
+                        "Arrancar la hoja y reescribir toda la evolución con la hora original",
+                        "Dejar el error sin mencionar para no llamar la atención",
+                        "Redactar una nota aclaratoria posterior con fecha y hora actuales precisando el dato correcto con nombre, firma y cédula",
+                    ],
+                    3,
+                    "La NOM-004 prohíbe tachaduras, enmendaduras o destrucción de hojas; las correcciones siempre se hacen transparentemente mediante nota aclaratoria posterior.",
+                ),
+                preg(
+                    "Un residente toma una fotografía con su teléfono personal de una radiografía donde se distingue el nombre completo del paciente y la comparte en un grupo abierto de mensajería para comentarla. ¿Qué normativa se vulnera directamente?",
+                    [
+                        "Ninguna si el paciente ya fue dado de alta",
+                        "La protección de datos personales sensibles de salud (LFPDPPP) y el deber de confidencialidad del expediente clínico (NOM-004)",
+                        "Únicamente las reglas de redacción de la pregunta PICO",
+                        "Solo aplica si el paciente es menor de edad",
+                    ],
+                    1,
+                    "Los datos de salud son datos personales sensibles de máxima protección legal; jamás deben divulgarse imágenes o datos identificables en medios no autorizados.",
+                ),
+                preg(
+                    "Un ensayo clínico aleatorizado evalúa un nuevo anticoagulante en pacientes hospitalizados: la trombosis venosa sintomática ocurrió en 4 % del grupo control y en 2 % del grupo con el fármaco nuevo (RRR = 50 %). ¿Cuál es el Número Necesario a Tratar (NNT) para prevenir un evento?",
+                    [
+                        "NNT = 2 pacientes",
+                        "NNT = 20 pacientes",
+                        "NNT = 50 pacientes",
+                        "NNT = 100 pacientes",
+                    ],
+                    2,
+                    "RAR = 4 % - 2 % = 2 % (0.02); NNT = 1 / 0.02 = 50 pacientes tratados para prevenir una trombosis sintomática.",
+                ),
+                preg(
+                    "En un paciente joven sano con dolor torácico musculoesquelético claro (probabilidad pretest de TEP muy baja, <5 %), solicitas innecesariamente un dímero D (sensibilidad 96 %, especificidad 45 %) que resulta discretamente positivo. ¿Cómo interpretas su Valor Predictivo Positivo (VPP)?",
+                    [
+                        "El VPP es muy bajo debido a la baja prevalencia pretest y baja especificidad, por lo que existe alta probabilidad de que sea un falso positivo",
+                        "El VPP es 96 % porque equivale a la sensibilidad de la prueba",
+                        "Confirma definitivamente tromboembolia pulmonar por la regla SpPin",
+                        "El VPP nunca depende de la probabilidad pretest",
+                    ],
+                    0,
+                    "Cuando la probabilidad pretest es muy baja y la especificidad es modesta, el VPP cae drásticamente; el dímero D sirve para descartar (SnNout), nunca para confirmar.",
+                ),
+                preg(
+                    "Un ensayo clínico reporta que el fármaco X redujo las hospitalizaciones con un Riesgo Relativo (RR) de 0.82 y un Intervalo de Confianza del 95 % de 0.65 a 1.04. ¿Cuál es la lectura estadística correcta?",
+                    [
+                        "Es estadísticamente significativo porque el RR es menor de 1.0",
+                        "NO alcanza significancia estadística (p >=0.05) porque el IC 95 % incluye el valor nulo 1.0",
+                        "Demuestra que el fármaco X aumenta las hospitalizaciones en 4 %",
+                        "El intervalo de confianza no sirve para evaluar significancia",
+                    ],
+                    1,
+                    "Para medidas relativas (RR, OR, HR), un IC 95 % que cruza el valor 1.0 indica ausencia de significancia estadística al nivel alfa 0.05.",
+                ),
+            ],
+            "caso": {
+                "titulo": "Ética, comunicación y lectura crítica en el pase de visita de Medicina Interna",
+                "inicio": "n1",
+                "nodos": {
+                    "n1": {
+                        "texto": "En tu piso de Medicina Interna ingresó un varón de 67 años completamente lúcido cuyo estudio de biopsia confirmó adenocarcinoma pancreático metastásico. Antes de entrar a la habitación, sus dos hijos te detienen en el pasillo y te piden con angustia: 'Doctor, por favor no le diga que tiene cáncer porque se va a deprimir; dígale que solo es una inflamación'. ¿Cuál es tu manejo bioético y comunicacional adecuado?",
+                        "opciones": [
+                            {
+                                "t": "Aceptar inmediatamente mentirle al paciente para evitar incomodar a los hijos",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Vulneración de la autonomía: mentir a un adulto competente rompe la confianza clínica y niega su derecho a tomar decisiones sobre su tratamiento y su vida.",
+                            },
+                            {
+                                "t": "Validar empáticamente el miedo protector de los hijos, explicar que el paciente competente tiene derecho a decidir cuánta información desea conocer y usar el protocolo SPIKES explorando directamente con el paciente qué sabe y qué desea saber",
+                                "ok": True,
+                                "ir": "n2",
+                                "fb": "Resolución bioética y comunicacional ejemplar: aliaste a la familia desde la empatía sin caer en conspiración de silencio ni paternalismo.",
+                            },
+                            {
+                                "t": "Regañar duramente a los hijos en el pasillo y entrar solo a darle al paciente todos los detalles crudos de sobrevida sin preguntar qué desea saber",
+                                "ok": False,
+                                "ir": "n1",
+                                "fb": "Comunicación abrupta y dañina: el respeto a la autonomía no justifica una verdad sin tacto ni saltar los pasos de percepción e invitación de SPIKES.",
+                            },
+                        ],
+                    },
+                    "n2": {
+                        "texto": "Tras conversar con serenidad, el paciente te pide conocer su diagnóstico con claridad, agradece tu honestidad y decide iniciar quimioterapia paliativa junto con cuidados paliativos tempranos. Al día siguiente requiere colocación de un catéter puerto y una paracentesis; además, un compañero te sugiere fotografiar la tomografía con el nombre visible del paciente para enviarla a un chat externo de amigos médicos. ¿Cómo actúas conforme a NOM-004 y LFPDPPP?",
+                        "opciones": [
+                            {
+                                "t": "Obtener consentimiento informado válido (NOM-004 §10.1) explicando riesgos, beneficios y alternativas con firma del paciente y dos testigos, documentar en expediente con fecha/hora/firma y rechazar compartir imágenes con datos identificables por respeto a la LFPDPPP",
+                                "ok": True,
+                                "ir": "n3",
+                                "fb": "Integridad normativa y profesional impecable: garantizaste consentimiento válido, trazabilidad en expediente y protección estricta de datos personales sensibles.",
+                            },
+                            {
+                                "t": "Pedirle que firme una hoja en blanco del consentimiento para ahorrar tiempo y mandar la foto de la tomografía prometiendo borrarla mañana",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "Doble falta grave: un consentimiento sin información carece de validez ética/legal y enviar datos de salud identificables a chats externos viola la LFPDPPP.",
+                            },
+                            {
+                                "t": "Evitar el consentimiento por escrito porque ya autorizó su ingreso hospitalario días antes",
+                                "ok": False,
+                                "ir": "n2",
+                                "fb": "Incorrecto: la NOM-004 §10.1 exige carta de consentimiento específica para cada procedimiento invasivo de riesgo, independiente del ingreso.",
+                            },
+                        ],
+                    },
+                    "n3": {
+                        "texto": "En la sesión bibliográfica de la tarde presentan un ensayo sobre un fármaco costoso de soporte que afirma en su resumen: 'Reducción relativa del 40 % en eventos adversos menores' (bajó de 2.5 % a 1.5 %, RAR = 1 %, RR 0.60, IC 95 % 0.35–1.03), mientras aumentó el riesgo de hipotensión sintomática de 2 % a 6 % (IAR = 4 %). ¿Cuál es tu veredicto basado en evidencia?",
+                        "opciones": [
+                            {
+                                "t": "Adoptarlo de inmediato porque una reducción relativa del 40 % es espectacular",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Trampa clásica de la RRR: no revisaste la significancia del IC 95 %, el NNT ni el balance frente al NNH.",
+                            },
+                            {
+                                "t": "Rechazar su adopción rutinaria: el IC 95 % cruza el 1.0 (no significativo), la RAR es mínima (NNT = 100 para un evento menor) y el daño es mucho más frecuente (NNH = 25 para hipotensión sintomática)",
+                                "ok": True,
+                                "ir": "fin",
+                                "fb": "Lectura crítica sobresaliente: integraste intervalo de confianza, NNT (100) y NNH (25) para proteger al paciente de una intervención sin valor clínico neto.",
+                            },
+                            {
+                                "t": "Concluir que el NNT es 40 y el NNH es 6 sin hacer cálculos adicionales",
+                                "ok": False,
+                                "ir": "n3",
+                                "fb": "Error de cálculo: NNT = 1 / RAR (1 / 0.01 = 100) y NNH = 1 / IAR (1 / 0.04 = 25).",
+                            },
+                        ],
+                    },
+                    "fin": {
+                        "fin": True,
+                        "texto": "Cierre magistral del Bloque 7 y del primer año de Medicina Interna. Uniste bioética clínica, comunicación empática SPIKES, apego a NOM-004/LFPDPPP y lectura crítica cuantitativa.",
+                    },
+                },
+            },
+            "guias": [
+                {"nombre": "DOF México — Norma Oficial Mexicana NOM-004-SSA3-2012, Del expediente clínico", "anio": 2012, "url": "https://dof.gob.mx/nota_detalle_popup.php?codigo=5272787"},
+                {"nombre": "The Oncologist — SPIKES: A Six-Step Protocol for Delivering Bad News", "anio": 2000, "url": "https://pubmed.ncbi.nlm.nih.gov/10964998/"},
+                {"nombre": "Cámara de Diputados México — Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)", "anio": 2025, "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf"},
+                {"nombre": "BMJ — GRADE: An Emerging Consensus on Rating Quality of Evidence and Strength of Recommendations", "anio": 2008, "url": "https://www.bmj.com/content/336/7650/924"},
+            ],
+            "estado": "educativo",
+            "aprobado": None,
+        },
+    ]
+
+
+if __name__ == "__main__":
+    build_svgs()
+    save_mi_block(7, build_lessons(), anio="R1")

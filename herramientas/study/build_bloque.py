@@ -81,12 +81,40 @@ def _anio_norm(anio_arg: str) -> str:
     return f"R{m.group(1)}"
 
 
-def _json_path(bnum: int, anio: str = "R1") -> pathlib.Path:
-    return GALERIA / f"tyo-{anio.lower()}-b{bnum}.json"
+def _esp_norm(esp_arg: str) -> str:
+    e = esp_arg.strip().lower()
+    if not re.fullmatch(r"[a-z]{2,10}", e):
+        raise SystemExit(f"Especialidad inválida: {esp_arg!r}")
+    return e
 
 
-def _downloads_dir(anio: str = "R1") -> pathlib.Path:
-    return pathlib.Path.home() / "Downloads" / f"Resident-Study-TyO-{anio}"
+_ESP_LABELS = {
+    "tyo": "TyO",
+    "mi": "MI",
+    "cx": "Cx",
+    "gyo": "GyO",
+    "pedi": "Pedi",
+    "urg": "Urg",
+    "anest": "Anest",
+    "psiq": "Psiq",
+    "geri": "Geri",
+    "uci": "UCI",
+    "oftalmo": "Oftalmo",
+    "orl": "ORL",
+    "radio": "Radio",
+}
+
+
+def _esp_label(esp: str) -> str:
+    return _ESP_LABELS.get(esp, esp.upper())
+
+
+def _json_path(bnum: int, anio: str = "R1", esp: str = "tyo") -> pathlib.Path:
+    return GALERIA / f"{esp}-{anio.lower()}-b{bnum}.json"
+
+
+def _downloads_dir(anio: str = "R1", esp: str = "tyo") -> pathlib.Path:
+    return pathlib.Path.home() / "Downloads" / f"Resident-Study-{_esp_label(esp)}-{anio}"
 
 
 def _resumen_words(t: dict) -> int:
@@ -118,19 +146,25 @@ def _mp4_duration(mp4_path: pathlib.Path) -> float | None:
     return dur / scale if scale else None
 
 
-def cmd_validate(bnum: int, slugs: list[str] | None = None, strict_words: bool = False, anio: str = "R1") -> int:
-    jf = _json_path(bnum, anio)
+def cmd_validate(
+    bnum: int,
+    slugs: list[str] | None = None,
+    strict_words: bool = False,
+    anio: str = "R1",
+    esp: str = "tyo",
+) -> int:
+    jf = _json_path(bnum, anio, esp)
     if not jf.exists():
         print(f"[ERROR] No existe {jf}")
         return 1
-    bloques = json.loads((GALERIA / "tyo.json").read_text(encoding="utf-8"))
+    bloques = json.loads((GALERIA / f"{esp}.json").read_text(encoding="utf-8"))
     anio_idx = int(anio[1]) - 1
     bmeta = bloques[anio_idx * 7 + (bnum - 1)]
     data = json.loads(jf.read_text(encoding="utf-8"))
     errors: list[str] = []
     warnings: list[str] = []
 
-    print(f"=== VALIDACIÓN TyO {anio} B{bnum}: {bmeta['titulo']} ({len(data)} temas) ===")
+    print(f"=== VALIDACIÓN {_esp_label(esp)} {anio} B{bnum}: {bmeta['titulo']} ({len(data)} temas) ===")
     if len(data) != 5:
         errors.append(f"Se esperan 5 temas en {anio} B{bnum}, hallados {len(data)}")
 
@@ -296,7 +330,7 @@ def _save_optimized_png(im, dst: pathlib.Path, max_width: int = 960, max_kb: int
     return dst.stat().st_size
 
 
-def cmd_crop(bnum: int, anio: str = "R1") -> int:
+def cmd_crop(bnum: int, anio: str = "R1", esp: str = "tyo") -> int:
     import numpy as np
     from PIL import Image
 
@@ -304,8 +338,11 @@ def cmd_crop(bnum: int, anio: str = "R1") -> int:
         print(f"[ERROR] No existe {MANIFEST_NB3}")
         return 1
     manifest = json.loads(MANIFEST_NB3.read_text(encoding="utf-8"))
-    bkey = f"b{bnum}" if anio == "R1" else f"{anio.lower()}-b{bnum}"
-    nb3_dir = _downloads_dir(anio) / "fuentes-nb3"
+    if esp == "tyo":
+        bkey = f"b{bnum}" if anio == "R1" else f"{anio.lower()}-b{bnum}"
+    else:
+        bkey = f"{esp}-{anio.lower()}-b{bnum}"
+    nb3_dir = _downloads_dir(anio, esp) / "fuentes-nb3"
     entries = manifest.get(bkey, [])
     if not entries:
         print(f"[WARN] Sin entradas para {bkey} en {MANIFEST_NB3.name}")
@@ -347,14 +384,20 @@ def cmd_crop(bnum: int, anio: str = "R1") -> int:
     return 0
 
 
-def cmd_audio(bnum: int, slugs: list[str] | None = None, voice: str = "es-MX-DaliaNeural", anio: str = "R1") -> int:
+def cmd_audio(
+    bnum: int,
+    slugs: list[str] | None = None,
+    voice: str = "es-MX-DaliaNeural",
+    anio: str = "R1",
+    esp: str = "tyo",
+) -> int:
     import motor_voz
 
     motor_voz.p = GALERIA
-    jf = _json_path(bnum, anio)
+    jf = _json_path(bnum, anio, esp)
     data = json.loads(jf.read_text(encoding="utf-8"))
     targets = [t["slug"] for t in data if not slugs or t["slug"] in slugs]
-    print(f"=== AUDIO v4 ({voice}) {anio} B{bnum}: {len(targets)} temas ===")
+    print(f"=== AUDIO v4 ({voice}) {_esp_label(esp)} {anio} B{bnum}: {len(targets)} temas ===")
     motor_voz.voz(targets, precargar=False, voice=voice)
     return 0
 
@@ -597,17 +640,17 @@ def _compose_video(slug: str, page, audio_dir: pathlib.Path, creditos: dict) -> 
     return measured, sz / 1e6
 
 
-def cmd_video(bnum: int, slugs: list[str] | None = None, anio: str = "R1") -> int:
+def cmd_video(bnum: int, slugs: list[str] | None = None, anio: str = "R1", esp: str = "tyo") -> int:
     from playwright.sync_api import sync_playwright
     import motor_voz
 
-    jf = _json_path(bnum, anio)
+    jf = _json_path(bnum, anio, esp)
     data = json.loads(jf.read_text(encoding="utf-8"))
     targets = [t["slug"] for t in data if not slugs or t["slug"] in slugs]
     creditos_f = TEMP_DIR / "creditos.json"
     creditos = json.loads(creditos_f.read_text(encoding="utf-8")) if creditos_f.exists() else {}
 
-    print(f"=== VIDEO HD {anio} B{bnum}: {len(targets)} temas ===")
+    print(f"=== VIDEO HD {_esp_label(esp)} {anio} B{bnum}: {len(targets)} temas ===")
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=CHROME_EXE)
         page = browser.new_page(viewport={"width": 1280, "height": 720})
@@ -656,15 +699,16 @@ def cmd_sync_sw(version: str | None = None) -> int:
     return 0
 
 
-def cmd_package(bnum: int, anio: str = "R1") -> int:
+def cmd_package(bnum: int, anio: str = "R1", esp: str = "tyo") -> int:
     """Genera Anki TSV, Cuaderno PDF ilustrado y paquete ZIP offline en Downloads."""
     from playwright.sync_api import sync_playwright
 
-    jf = _json_path(bnum, anio)
+    jf = _json_path(bnum, anio, esp)
     data = json.loads(jf.read_text(encoding="utf-8"))
-    dl_dir = _downloads_dir(anio)
+    dl_dir = _downloads_dir(anio, esp)
     dl_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"TyO-{anio}-B{bnum}-Ilustrado"
+    elabel = _esp_label(esp)
+    stem = f"{elabel}-{anio}-B{bnum}-Ilustrado"
 
     # 1. Anki TSV
     buf = io.StringIO()
@@ -672,7 +716,7 @@ def cmd_package(bnum: int, anio: str = "R1") -> int:
     tsv = csv.writer(buf, delimiter="\t", lineterminator="\n")
     for t in data:
         for c in t["tarjetas"]:
-            tsv.writerow([c["f"], c.get("r", c.get("b", "")), f"TyO::{anio}::B{bnum}::{t['slug']}"])
+            tsv.writerow([c["f"], c.get("r", c.get("b", "")), f"{elabel}::{anio}::B{bnum}::{t['slug']}"])
     anki_path = dl_dir / f"{stem}-Anki.txt"
     _persist(anki_path, buf.getvalue().encode("utf-8"))
 
@@ -747,8 +791,9 @@ def cmd_package(bnum: int, anio: str = "R1") -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Orquestador determinístico de bloques TyO R1-R4")
+    ap = argparse.ArgumentParser(description="Orquestador determinístico de bloques Resident Study R1-R4")
     ap.add_argument("bloque", help="b1..b7 (o 1..7)")
+    ap.add_argument("--esp", default="tyo", help="Especialidad: tyo, mi, cx, gyo, pedi... (default tyo)")
     ap.add_argument("--anio", default="r1", help="r1..r4 (default r1)")
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("--strict-words", action="store_true")
@@ -765,24 +810,25 @@ def main() -> int:
 
     bnum = _bloque_num(args.bloque)
     anio = _anio_norm(args.anio)
+    esp = _esp_norm(args.esp)
     if not any((args.validate, args.crop, args.audio, args.video, args.sync_sw, args.package, args.all)):
         args.validate = True
 
     rc = 0
     if args.crop or args.all:
-        rc = cmd_crop(bnum, anio=anio)
+        rc = cmd_crop(bnum, anio=anio, esp=esp)
         if rc:
             return rc
     if args.validate or args.all:
-        rc = cmd_validate(bnum, args.slugs, strict_words=args.strict_words, anio=anio)
+        rc = cmd_validate(bnum, args.slugs, strict_words=args.strict_words, anio=anio, esp=esp)
         if rc and not args.audio and not args.video:
             return rc
     if args.audio or args.all:
-        rc = cmd_audio(bnum, args.slugs, voice=args.voice, anio=anio)
+        rc = cmd_audio(bnum, args.slugs, voice=args.voice, anio=anio, esp=esp)
         if rc:
             return rc
     if args.video or args.all:
-        rc = cmd_video(bnum, args.slugs, anio=anio)
+        rc = cmd_video(bnum, args.slugs, anio=anio, esp=esp)
         if rc:
             return rc
     if args.sync_sw or args.all:
@@ -790,7 +836,7 @@ def main() -> int:
         if rc:
             return rc
     if args.package or args.all:
-        rc = cmd_package(bnum, anio=anio)
+        rc = cmd_package(bnum, anio=anio, esp=esp)
         if rc:
             return rc
     return rc

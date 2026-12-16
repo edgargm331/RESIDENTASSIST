@@ -295,6 +295,12 @@ window.RA_SELFTEST["study"] = function (__raAmbito) {
             return !!bar && bar.querySelectorAll("[data-chip-filtro]").length >= 4 && leerVideoRate() === 1.5 && Number(lsGet(KS("video_rate"), 0)) === 1.5;
           } finally { setVideoRate(prev); }
         });
+        await t("67. v1.25 Medicina Interna R1: 35 lecciones educativas B1–B7 con voz neuronal en galeria/mi.json", async () => {
+          const bloques = await fetch("./galeria/mi.json", { cache: "no-store" }).then((r) => r.json());
+          const lotes = bloques.slice(0, 7).map((b) => b.lote).filter(Boolean);
+          const temas = (await Promise.all(lotes.map((l) => fetch("./galeria/" + l + ".json", { cache: "no-store" }).then((r) => r.json())))).flat();
+          return lotes.length === 7 && temas.length === 35 && new Set(temas.map((x) => x.slug)).size === 35 && temas.every((x) => x.anio === "R1" && x.estado === "educativo" && x.video && x.video.narracion === "neuronal");
+        });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {
         detenerAudio();

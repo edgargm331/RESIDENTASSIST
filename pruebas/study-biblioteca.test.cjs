@@ -5,7 +5,8 @@ const temasR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-
 const temasR2 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-r2-b' + n + '.json'));
 const temasR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-r3-b' + n + '.json'));
 const temasR4 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-r4-b' + n + '.json'));
-const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4];
+const temasMiR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r1-b' + n + '.json'));
+const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1];
 
 test('Biblioteca ordena por relevancia y busca cada término de forma independiente', () => {
   assert.equal(buscar(temas, 'ORTOPEDICA  historia')[0].tema.slug, 'evaluacion-historia-ortopedica');
@@ -19,6 +20,11 @@ test('Biblioteca ordena por relevancia y busca cada término de forma independie
   assert.equal(buscar(temas, 'hexapodos')[0].tema.slug, 'r4-rec-ilizarov-hexapodos');
   assert.equal(buscar(temas, 'tecnovigilancia')[0].tema.slug, 'r4-ges-regulacion-cofepris');
   assert.equal(buscar(temas, 'CMOT')[0].tema.slug, 'r4-lid-certificacion-bienestar');
+  assert.equal(buscar(temas, 'Padua Braden')[0].tema.slug, 'mi-r1-b1-seguridad-hospitalizado');
+  assert.equal(buscar(temas, 'CURB-65')[0].tema.slug, 'mi-r1-b3-neumonia-nac-nosocomial');
+  assert.equal(buscar(temas, 'Burch-Wartofsky')[0].tema.slug, 'mi-r1-b4-patologia-tiroidea');
+  assert.equal(buscar(temas, 'WATERFALL pancreatitis')[0].tema.slug, 'mi-r1-b5-pancreatitis-aguda');
+  assert.equal(buscar(temas, 'tenecteplasa NIHSS')[0].tema.slug, 'mi-r1-b7-evc-isquemico-hemorragico');
   assert.deepEqual(buscar(temas, '¿?()'), []);
   assert.deepEqual(buscar(temas, 'Sinsentidoxzy'), []);
   assert(coincide('Trauma básico de extremidad superior', 'superior trauma'));
