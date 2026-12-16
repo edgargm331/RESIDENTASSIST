@@ -159,18 +159,32 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   const tyo = await page('/apps/tyo/');
   const t = await tyo.evaluate(() => ({ title: document.title, proxy: localStorage.getItem('tyo_proxy_url'), med: localStorage.getItem('tyo_medico') }));
   ok('TyO v69 abre en apps/tyo/ y ve el perfil y puente que dejó el Hub (tyo_*)', /TyO Assist/.test(t.title) && t.proxy === PUENTE && t.med === 'Dr. Prueba Hub', JSON.stringify(t));
-  // TyO v69: clasificación de fracturas con esquema anatómico SVG, zoom modal y envío a nota
+  // TyO v81: clasificación de fracturas con Atlas Anatómico Neurovascular HD (Nano Banana 3), comparativa, SVG, zoom modal y envío a nota
   await tyo.click('[data-qact="calc-clasif"]');
-  await tyo.waitForSelector('#calc-clasif.active #clf-svg-wrap svg[viewBox="0 0 360 220"]', { timeout: 6000 });
+  await tyo.waitForSelector('#calc-clasif.active #clf-svg-wrap img.clf-nb-img', { timeout: 6000 });
   await tyo.fill('#clf-search', 'schatzker');
   await tyo.waitForSelector('#clf-list button[data-clfid="schatzker"]', { timeout: 4000 });
   await tyo.click('#clf-list button[data-clfid="schatzker"]');
   await tyo.click('#clf-subtypes button[data-subidx="1"]');
+  await tyo.waitForFunction(() => {
+    const img = document.querySelector('#clf-svg-wrap img.clf-nb-img');
+    return !!img && img.complete && img.naturalWidth > 200 && /schatzker-2\.webp$/.test(img.getAttribute('src') || '');
+  }, { timeout: 5000 });
+  const clfHdOk = await tyo.evaluate(() => {
+    const img = document.querySelector('#clf-svg-wrap img.clf-nb-img');
+    const nv = (document.getElementById('clf-neurovasc') || {}).textContent || '';
+    return !!img && img.complete && img.naturalWidth > 200 && /schatzker-2\.webp$/.test(img.getAttribute('src') || '') && /poplítea/i.test(nv) && /peroneo/i.test(nv);
+  });
+  await tyo.click('#clf-view-tabs button[data-clf-view="grid"]');
+  await tyo.waitForSelector('#clf-svg-wrap .clf-grid-cell', { timeout: 4000 });
+  await tyo.click('#clf-view-tabs button[data-clf-view="svg"]');
+  await tyo.waitForSelector('#clf-svg-wrap svg[viewBox="0 0 360 220"]', { timeout: 4000 });
+  await tyo.click('#clf-view-tabs button[data-clf-view="hd"]');
   await tyo.click('#btn-clf-zoom');
-  await tyo.waitForSelector('#modal-clf-zoom.open #clf-zoom-svg-wrap svg', { timeout: 4000 });
+  await tyo.waitForSelector('#modal-clf-zoom.open #clf-zoom-svg-wrap img.clf-nb-img', { timeout: 4000 });
   await tyo.click('#btn-close-clf-zoom');
   const clfNotaLen = await tyo.evaluate(() => { document.getElementById('btn-clf-note').click(); return document.getElementById('nota-input').value; });
-  ok('TyO v69: Clasificación de fracturas abre, filtra, dibuja SVG 360x220, amplía modal y envía a nota', /CLASIFICACIÓN DE FRACTURA/.test(clfNotaLen) && /Schatzker/.test(clfNotaLen));
+  ok('TyO v81: Clasificación de fracturas abre Atlas HD (vasos/nervios), compara subtipos, alterna SVG 360x220, amplía modal y envía a nota', clfHdOk && /CLASIFICACIÓN DE FRACTURA/.test(clfNotaLen) && /Schatzker/.test(clfNotaLen));
 
   // Hub v0.18 + Ritmo v1.1: barra #hub-ritmo-bar, widget #btn-ra-ritmo en MG y flujo completo con Ritmo
   const hubRitmoOk = await hub.evaluate(() => !!document.getElementById('hub-ritmo-bar') && !!document.getElementById('btn-hub-ritmo-add') && typeof window.RARitmo === 'object');
@@ -221,9 +235,9 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.36', 'mg-assist-v1.22', 'urg-assist-v1.26', 'geri-assist-v1.28', 'anest-assist-v1.29', 'tyo-assist-v80', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
-  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v80')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('TyO v76: la caché tyo-assist-v76 contiene RACore, Escriba 1.2 y RAStudyLink 1.0 (.js y .css)', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.36', 'mg-assist-v1.22', 'urg-assist-v1.26', 'geri-assist-v1.28', 'anest-assist-v1.29', 'tyo-assist-v81', 'ritmo-v1.1'].every((k) => keys.includes(k)), keys.join(', '));
+  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v81')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('TyO v81: la caché tyo-assist-v81 contiene RACore, Escriba 1.2, RAStudyLink 1.0 y láminas del Atlas HD', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/tyo/atlas/garden-1.webp'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.length + ' entradas');
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.36')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.36 contiene RAPlans, diagnostico, CIE-10, Ritmo, Metrics, RAE2EE, RAVaultIDB, RACloud, RASync, RAClinic, RADGIS, RAFhirR4, RANom151, RARagSearch y RARagCalc', ['/core/ra-plans-1.0.js', '/diagnostico/', '/core/ra-cie10-1.0.js', '/core/ra-ritmo-1.0.js', '/core/ra-metrics-1.0.js', '/core/ra-e2ee-1.0.js', '/core/ra-vault-idb-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-sync-1.0.js', '/core/ra-clinic-1.0.js', '/core/ra-dgis-1.0.js', '/core/ra-fhir-r4-1.0.js', '/core/ra-nom151-1.0.js', '/core/ra-rag-search-1.0.js', '/core/ra-rag-calc-1.0.js'].every((p) => hubCieCache.includes(p)), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo

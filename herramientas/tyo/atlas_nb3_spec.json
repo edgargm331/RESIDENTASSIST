@@ -1,0 +1,615 @@
+{
+  "version": "1.0",
+  "styleHeader": "Classic Frank Netter / Sobotta orthopedic surgical anatomy textbook illustration style: finely hand-painted gouache and crisp anatomical ink rendering of warm ivory-cream cortical bone with visible cancellous trabeculae at fracture faces, pearlescent bluish-white hyaline articular cartilage, silvery-white fibrous ligaments and periosteum, rich arterial crimson-red arteries, deep cobalt-blue veins, and bright golden-yellow peripheral nerves and spinal cord. Solid uniform deep dark obsidian-slate clinical background (#0d1418) across the entire canvas. STRICT symmetrical equal-sized grid panels separated ONLY by clean uniform #0d1418 dark margin space — NO grid lines, NO boxes, NO borders, NO frames. ABSOLUTELY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LABELS, ZERO ARROWS, ZERO CALLOUT LINES, ZERO WATERMARKS anywhere in the image.",
+  "outputDir": "apps/tyo/atlas",
+  "rawDir": "herramientas/tyo/fuentes-nb3",
+  "format": "webp",
+  "panelMaxWidth": 680,
+  "fullMaxWidth": 1120,
+  "webpQuality": 86,
+  "classifications": [
+    {
+      "id": "ao-ota",
+      "name": "Sistema AO/OTA (principio general)",
+      "region": "general",
+      "grid": "1x3",
+      "rows": 1,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["ao-a", "ao-b", "ao-c"],
+      "subtypeCaptions": [
+        "Tipo A · Trazo simple (2 fragm.)",
+        "Tipo B · En cuña / ala de mariposa",
+        "Tipo C · Segmentaria / conminuta"
+      ],
+      "anatomy": {
+        "view": "Vista longitudinal de diáfisis de hueso largo (cortical, canal medular y paquete neurovascular vecino)",
+        "boneLandmarks": "Cortical diafisaria medial y lateral, canal endomedular, periostio circunferencial y zona de contacto cortical tras reducción.",
+        "ligaments": "Envoltura perióstica (bisagra biológica), membrana interósea y tabiques intermusculares contiguos.",
+        "vessels": "Arteria nutricia endóstica (ingresa por el agujero nutricio), red arterial perióstica circunferencial y arteria/vena principales del compartimento adyacente.",
+        "nerves": "Tronco nervioso periférico adyacente al segmento diafisario (radial en húmero, peroneo profundo/tibial en tibia) vulnerable a tracción o atrapamiento.",
+        "pearl": "En Tipo C (segmentaria/conminuta) se interrumpe la arteria nutricia y el fragmento intermedio depende 100 % de la irrigación perióstica: preservar partes blandas con fijación biológica."
+      },
+      "prompt": "STRICT 1x3 horizontal three-panel medical atlas plate (3 equal side-by-side panels separated by clean #0d1418 dark margins) illustrating the AO/OTA General Principle of Long Bone Diaphyseal Fractures with detailed vascular and neural anatomy. Each panel depicts a longitudinal cutaway of a long tubular bone (tibia/femur shaft) showing ivory cortical bone, medullary canal with endosteal nutrient artery (bright crimson red) entering the nutrient foramen, delicate periosteal arterial network hugging the cortex, an adjacent main neurovascular bundle running parallel to the shaft (large crimson artery, deep blue vein, and bright golden-yellow peripheral nerve), and thin fibrous periosteum. LEFT panel (Type A — Simple fracture): single clean oblique/spiral two-part fracture line across the diaphysis with minimal periosteal stripping, intact adjacent neurovascular bundle and preserved periosteal vessels. CENTER panel (Type B — Wedge / butterfly fragment): diaphyseal fracture with a distinct triangular wedge fragment maintaining partial cortical contact between main fragments, moderate focal hematoma, localized periosteal detachment, adjacent artery/vein/nerve intact nearby. RIGHT panel (Type C — Complex multifragmentary / segmental): high-energy comminuted segmental diaphyseal fracture with zero cortical contact between proximal and distal main fragments, disrupted endosteal nutrient artery, extensive periosteal stripping, darker devascularized intermediate fragments, large fracture hematoma bowing and threatening the adjacent crimson artery, blue vein, and golden-yellow nerve."
+    },
+    {
+      "id": "gustilo",
+      "name": "Gustilo-Anderson (fracturas expuestas)",
+      "region": "general",
+      "grid": "2x3",
+      "rows": 2,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["gustilo-1", "gustilo-2", "gustilo-3a", "gustilo-3b", "gustilo-3c", "gustilo-ref"],
+      "subtypeCaptions": [
+        "Tipo I · Herida < 1 cm",
+        "Tipo II · Herida 1–10 cm",
+        "Tipo IIIA · > 10 cm con cobertura",
+        "Tipo IIIB · Sin cobertura / periostio",
+        "Tipo IIIC · Lesión arterial mayor",
+        "Referencia neurovascular íntegra"
+      ],
+      "anatomy": {
+        "view": "Corte anatómico anteromedial-oblicuo de pierna (piel, fascia, compartimentos, tibia/peroné y paquetes tibiales)",
+        "boneLandmarks": "Borde anterior y cara anteromedial subcutánea de la tibia (sin cobertura muscular directa), peroné y periostio tibial.",
+        "ligaments": "Piel, tejido celular subcutáneo, fascia crural profunda, membrana interósea y compartimentos musculares anterior y posterior.",
+        "vessels": "Arterias tibiales anterior y posterior, arteria peronea, venas comitantes, vena safena magna y red perióstica tibial.",
+        "nerves": "Nervio tibial posterior (sensibilidad plantar/flexión dedos), nervio peroneo profundo (1.er espacio interdigital/dorsiflexión) y nervio peroneo superficial.",
+        "pearl": "Gustilo IIIC se define por cualquier lesión arterial que requiere reparación para salvar la extremidad; explorar pulsos, llenado capilar e índice tobillo-brazo (< 0.9) desde el ingreso."
+      },
+      "prompt": "STRICT 2x3 six-panel medical atlas plate (2 rows x 3 equal columns separated by clean #0d1418 dark margins) illustrating the Gustilo-Anderson Open Fracture Classification on an oblique anatomical cutaway of the lower leg (tibia, fibula, skin, subcutaneous tissue, skeletal muscle compartments, crimson anterior and posterior tibial arteries, deep blue accompanying veins, and bright golden-yellow tibial and deep peroneal nerves). TOP-LEFT (Type I): simple low-energy oblique tibial shaft fracture with a tiny <1 cm inside-out puncture wound in the skin, minimal muscle bruising, completely intact arteries, veins, and nerves. TOP-CENTER (Type II): moderate 1-10 cm skin laceration exposing part of the tibial shaft fracture with mild-to-moderate muscle contusion, intact periosteum around most fragments, intact crimson tibial arteries and yellow nerves. TOP-RIGHT (Type IIIA): large >10 cm high-energy comminuted tibial fracture with extensive soft-tissue laceration and contamination, yet viable muscle bellies still able to cover the bone; major arteries and nerves stretched but continuous. BOTTOM-LEFT (Type IIIB): massive soft-tissue loss with wide gaping wound, severely stripped periosteum, exposed dry bare comminuted tibial bone lacking muscle or skin coverage, intact main deep vessels underneath. BOTTOM-CENTER (Type IIIC): catastrophic open high-energy comminuted fracture with COMPLETE TRANSECTION and severed bleeding ends of the crimson posterior tibial artery (ischemic pallor distally), torn vein, and severely bruised/stretched golden-yellow tibial nerve. BOTTOM-RIGHT (Intact Neurovascular Reference): completely normal unfractured anatomical cutaway of the lower leg clearly showing intact skin, muscle compartments, tibia and fibula, intact crimson anterior and posterior tibial arteries, blue veins, and golden-yellow tibial and peroneal nerves."
+    },
+    {
+      "id": "tscherne",
+      "name": "Tscherne-Oestern (fracturas cerradas)",
+      "region": "general",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["tscherne-0", "tscherne-1", "tscherne-2", "tscherne-3"],
+      "subtypeCaptions": [
+        "C0 · Lesión blanda mínima",
+        "C1 · Abrasión / contusión leve",
+        "C2 · Contusión profunda / flictenas",
+        "C3 · Aplastamiento / compartimental"
+      ],
+      "anatomy": {
+        "view": "Corte anatómico transversal-oblicuo de pierna (piel, dermis, fascia, 4 compartimentos y paquete tibial)",
+        "boneLandmarks": "Diáfisis tibial y peronea, bordes cortantes de fragmentos óseos que comprimen la dermis desde el interior.",
+        "ligaments": "Epidermis/dermis (zona de flictenas serosas o hemorrágicas), fascia profunda inextensible y tabiques intermusculares (4 compartimentos).",
+        "vessels": "Plexo vascular subdérmico (isquemia cutánea), arterias tibiales anterior y posterior, arteria peronea y venas profundas.",
+        "nerves": "Nervio peroneo profundo (compartimento anterior — hipoestesia en 1.er espacio interdigital), nervio peroneo superficial y nervio tibial posterior.",
+        "pearl": "En C2–C3 el edema dentro de los compartimentos cerrados y las flictenas hemorrágicas obligan a vigilancia horaria de síndrome compartimental y fijación temporal («span-scan-plan»)."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Tscherne-Oestern Soft-Tissue Injury Classification in Closed Fractures via an oblique anatomical cross-section of the lower leg showing intact skin envelope, dermal layer, tight white crural fascia, four muscle compartments, tibia and fibula, crimson anterior/posterior tibial arteries, blue veins, and golden-yellow deep peroneal and tibial nerves. TOP-LEFT (Grade C0): simple spiral low-energy closed tibial fracture with completely healthy intact skin, normal pink muscle compartments, zero edema, and uncompromised crimson arteries, blue veins, and yellow nerves. TOP-RIGHT (Grade C1): closed tibial fracture with a sharp bone edge tenting slightly against the inner soft tissue causing a small focal superficial skin abrasion and mild subcutaneous bruising/edema; deep muscle and neurovascular bundles remain healthy. BOTTOM-LEFT (Grade C2): high-energy comminuted closed tibial fracture with deep dark hemorrhagic muscle contusion, prominent serous and blood-filled hemorrhagic fracture blisters (bullae) lifting the epidermis, visibly swollen tense muscle compartments pressing on the crural fascia, vessels and nerves moderately crowded. BOTTOM-RIGHT (Grade C3): severe crushing closed fracture with extensive closed subcutaneous degloving pocket filled with hematoma (Morel-Lavallée lesion), severely swollen pale-dusky necrotic muscle bulging tightly inside intact fascia (acute compartment syndrome), flattened/thrombosed crimson tibial artery and tightly compressed golden-yellow deep peroneal and tibial nerves."
+    },
+    {
+      "id": "neer",
+      "name": "Neer (húmero proximal)",
+      "region": "msup",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["neer-1", "neer-2", "neer-3", "neer-4"],
+      "subtypeCaptions": [
+        "1 parte · Mínimo desplazamiento",
+        "2 partes · 1 segmento desplazado",
+        "3 partes · Cuello + tuberosidad",
+        "4 partes / Fx-luxación"
+      ],
+      "anatomy": {
+        "view": "Vista anterior del hombro (húmero proximal en 4 segmentos, manguito rotador y vasos/nervios axilares)",
+        "boneLandmarks": "4 segmentos de Neer: cabeza humeral (cuello anatómico), troquíter, troquín y diáfisis (cuello quirúrgico); calcar medial y corredera bicipital.",
+        "ligaments": "Tendones del manguito rotador (supraespinoso tracciona el troquíter en superior-posterior; subescapular tracciona el troquín medialmente; pectoral mayor medializa la diáfisis).",
+        "vessels": "Arteria axilar → arteria circunfleja humeral posterior (principal irrigación de la cabeza humeral) y arteria circunfleja humeral anterior (rama ascendente/arqueada); vena axilar.",
+        "nerves": "Nervio axilar (rodea el cuello quirúrgico por el espacio cuadrangular — explorar sensibilidad del parche deltoideo y abducción) y plexo braquial/musculocutáneo.",
+        "pearl": "Un calcar medial intacto (> 8 mm de bisagra) y la preservación de la arteria circunfleja humeral posterior determinan la viabilidad cefálica frente al alto riesgo de necrosis avascular en Neer 4 partes."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Neer Classification of Proximal Humerus Fractures in anterior view of the right shoulder joint showing glenoid, humeral head with pearlescent articular cartilage, greater and lesser tuberosities, surgical neck, humeral shaft, rotator cuff tendon insertions (supraspinatus pulling greater tuberosity, subscapularis pulling lesser tuberosity, pectoralis major on shaft), large crimson axillary artery branching into anterior and posterior humeral circumflex arteries wrapping around the surgical neck, blue axillary vein, and bright golden-yellow axillary nerve looping closely around the surgical neck plus brachial plexus cords medially. TOP-LEFT (1-Part): hairline fracture lines across surgical neck and tuberosities with ZERO displacement (<1 cm, <45 deg); rotator cuff aligned, circumflex arteries and golden axillary nerve completely intact. TOP-RIGHT (2-Part): clearly displaced fracture of the surgical neck (shaft pulled medially by pectoralis major) and/or displaced greater tuberosity pulled superiorly by supraspinatus; golden-yellow axillary nerve stretched close to the displaced surgical neck edge, circumflex arteries intact. BOTTOM-LEFT (3-Part): displaced surgical neck fracture PLUS markedly displaced greater tuberosity pulled posterosuperiorly while humeral head rotates internally under subscapularis pull; stretched anterior circumflex artery and threatened axillary nerve. BOTTOM-RIGHT (4-Part / Fracture-Dislocation): all four segments widely separated (humeral head isolated and displaced/dislocated out of glenoid, greater tuberosity retracted superiorly, lesser tuberosity pulled medially, shaft medialized); severed torn anterior and posterior humeral circumflex arteries with bleeding stumps, pale avascular ischemic humeral head, and golden-yellow axillary nerve plus crimson axillary artery directly impinged."
+    },
+    {
+      "id": "mason",
+      "name": "Mason-Johnston (cabeza radial)",
+      "region": "msup",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["mason-1", "mason-2", "mason-3", "mason-4"],
+      "subtypeCaptions": [
+        "Tipo I · Marginal no desplazada",
+        "Tipo II · Marginal desplazada >= 2 mm",
+        "Tipo III · Conminuta total",
+        "Tipo IV · Con luxación de codo"
+      ],
+      "anatomy": {
+        "view": "Vista anterolateral del codo (articulación radiocapitelar, ulnohumeral, ligamento anular y nervio interóseo posterior)",
+        "boneLandmarks": "Cúpula y cuello radial, zona de seguridad lateral (90°–110° sin contacto radiocubital proximal), capitellum y apófisis coronoides cubital.",
+        "ligaments": "Ligamento anular, complejo ligamentario colateral lateral (LUCL), colateral medial (LCM) y membrana interósea (descartar Essex-Lopresti en Mason III).",
+        "vessels": "Arteria braquial (fosa antecubital) bifurcándose en arteria radial y arteria cubital, arteria recurrente radial y venas braquiales/radiales.",
+        "nerves": "Nervio radial dividiéndose frente al cuello radial en nervio interóseo posterior (NIP — cruza la arcada de Frohse en el supinador; explorar extensión de dedos/pulgar) y rama sensitiva radial; nervio mediano medial.",
+        "pearl": "El NIP corre a escasos milímetros anterior-lateral al cuello radial: la pronación del antebrazo lo aleja del campo en el abordaje lateral (Kocher/Kaplan). En Mason IV buscar tríada terrible."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Mason-Johnston Classification of Radial Head Fractures in anterolateral view of the right elbow joint showing distal humerus (capitellum and trochlea with pearlescent cartilage), proximal ulna with coronoid process, radial head and neck, white fibrous annular ligament and lateral ulnar collateral ligament, proximal interosseous membrane, crimson brachial artery bifurcating into radial and ulnar arteries with radial recurrent branch, deep blue brachial vein, and bright golden-yellow radial nerve dividing directly over the radial neck into the posterior interosseous nerve (diving distally around the radial neck) and superficial radial branch. TOP-LEFT (Type I): small non-displaced hairline marginal crack (<2 mm) on the lateral rim of the radial head; annular ligament, joint congruency, radial artery, and posterior interosseous nerve completely intact. TOP-RIGHT (Type II): distinct partial marginal radial head wedge fragment displaced >=2 mm and tilted with visible articular step-off beneath the capitellum; annular ligament slightly stretched, vessels and posterior interosseous nerve intact nearby. BOTTOM-LEFT (Type III): completely shattered, severely comminuted radial head and neck broken into multiple displaced fragments with torn annular ligament, frayed proximal interosseous membrane, and bone fragments lying dangerously close to the golden-yellow posterior interosseous nerve. BOTTOM-RIGHT (Type IV): displaced comminuted radial head fracture COMBINED with acute posterior ulnohumeral elbow dislocation and small coronoid tip fracture (terrible triad), torn lateral collateral ligament, and severely stretched crimson brachial artery and golden-yellow radial/posterior interosseous nerve draped over the dislocated joint."
+    },
+    {
+      "id": "fernandez",
+      "name": "Fernández (radio distal)",
+      "region": "msup",
+      "grid": "2x3",
+      "rows": 2,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["fernandez-1", "fernandez-2", "fernandez-3", "fernandez-4", "fernandez-5", "fernandez-ref"],
+      "subtypeCaptions": [
+        "Tipo I · Flexión metafisaria (Colles)",
+        "Tipo II · Cizallamiento (Barton)",
+        "Tipo III · Compresión (Die-punch)",
+        "Tipo IV · Avulsión / fx-luxación",
+        "Tipo V · Alta energía combinada",
+        "Referencia neurovascular íntegra"
+      ],
+      "anatomy": {
+        "view": "Vista volar-oblicua de muñeca (radio distal, cúbito distal, carpo proximal, túnel carpiano, vasos y nervio mediano)",
+        "boneLandmarks": "Estiloides radial, fosas escafoidea y semilunar del radio distal, escotadura sigmoidea (ARCD), tubérculo de Lister dorsal y estiloides cubital.",
+        "ligaments": "Ligamentos radiocarpianos volares (radiolunar largo/corto, radioescafocapitado), complejo fibrocartílago triangular (FCT) y retináculo flexor.",
+        "vessels": "Arteria radial (canal del pulso → tabaquera anatómica), arteria cubital (canal de Guyon), arco palmar y venas comitantes.",
+        "nerves": "Nervio mediano (túnel del carpo — vigilar síndrome agudo del túnel carpiano), nervio cubital (canal de Guyon) y rama sensitiva superficial del nervio radial (dorso-radial).",
+        "pearl": "En Fernández II (Barton volar) y V (alta energía), el desplazamiento palmar o edema agudo comprime directamente el nervio mediano: documentar discriminación de 2 puntos y oposición del pulgar antes de reducir."
+      },
+      "prompt": "STRICT 2x3 six-panel medical atlas plate (2 rows x 3 equal columns separated by clean #0d1418 dark margins) illustrating the Fernandez Mechanism Classification of Distal Radius Fractures in volar-oblique anatomical view of the right wrist showing distal radius, distal ulna, proximal carpal row (scaphoid, lunate, triquetrum) with hyaline cartilage, volar radiocarpal ligaments, crimson radial artery laterally, crimson ulnar artery medially, blue accompanying veins, and bright golden-yellow median nerve coursing centrally across the volar distal radius into the carpal tunnel plus ulnar nerve medially. TOP-LEFT (Type I — Metaphyseal bending / Colles): extra-articular metaphyseal fracture of the distal radius with dorsal angulation/shortening and dorsal cortical comminution, intact articular surface, median nerve lightly tented volarly. TOP-CENTER (Type II — Articular shearing / Volar Barton): oblique partial intra-articular shear fracture of the volar rim of the distal radius with the carpal row subluxating palmarly with the fragment, directly compressing the golden-yellow median nerve. TOP-RIGHT (Type III — Articular compression / Die-punch): axial impaction fracturing and depressing the central lunate facet of the distal radius articular surface into comminuted subchondral fragments, intact ulnar alignment. BOTTOM-LEFT (Type IV — Avulsion / Radiocarpal fracture-dislocation): avulsion fractures of both radial and ulnar styloids with torn volar radiocarpal ligaments and frank dislocation of the carpal row off the distal radius, stretching the median nerve and radial artery. BOTTOM-CENTER (Type V — High-energy combined): severe multifragmentary intra-articular and metaphyseal-diaphyseal comminution of the distal radius with soft-tissue swelling/hematoma severely compressing the golden-yellow median nerve and bowing the crimson radial artery. BOTTOM-RIGHT (Intact Neurovascular Reference): completely normal unfractured volar wrist anatomy clearly depicting distal radius, ulna, triangular fibrocartilage, proximal carpal row, volar radiocarpal ligaments, crimson radial and ulnar arteries, blue veins, and golden-yellow median and ulnar nerves."
+    },
+    {
+      "id": "herbert",
+      "name": "Herbert y Fisher (escafoides)",
+      "region": "msup",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["herbert-a", "herbert-b", "herbert-c", "herbert-d"],
+      "subtypeCaptions": [
+        "Tipo A · Aguda estable",
+        "Tipo B · Aguda inestable (riesgo NAV)",
+        "Tipo C · Retardo de consolidación",
+        "Tipo D · Seudoartrosis / joroba"
+      ],
+      "anatomy": {
+        "view": "Vista dorsorradial del carpo (escafoides, tabaquera anatómica y vascularización arterial retrógrada)",
+        "boneLandmarks": "Polo proximal (80 % cubierto de cartílago), cintura del escafoides, polo distal, tubérculo escafoideo, semilunar y radio distal.",
+        "ligaments": "Ligamento escafolunar (estabilizador clave; su lesión o fractura inestable induce deformidad DISI) y ligamentos radioescafocapitado/palmares.",
+        "vessels": "Arteria radial en la tabaquera anatómica → rama carpiana dorsal que ingresa por la cresta dorsal (aporta 70–80 % del flujo RETRÓGRADO al polo proximal) y rama palmar al polo distal.",
+        "nerves": "Rama sensitiva superficial del nervio radial (cruza superficialmente la tabaquera anatómica — alto riesgo de neuroma en abordaje dorsorradial) y rama palmar cutánea del mediano.",
+        "pearl": "Al ser la irrigación del polo proximal estrictamente retrógrada desde la cresta dorsal, toda fractura proximal o desplazada (Herbert B2–B3) conlleva altísimo riesgo de seudoartrosis y necrosis avascular."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Herbert and Fisher Classification of Scaphoid Fractures in magnified dorsoradial view of the right wrist/carpus showing the scaphoid prominently (proximal pole, waist, distal pole/tubercle with pearlescent articular cartilage), adjacent lunate, capitate, trapezium, radial styloid, scapholunate ligament, crimson radial artery coursing through the anatomical snuffbox giving off the crucial dorsal carpal branch entering the dorsal ridge of the scaphoid with retrograde intraosseous red vessels feeding backward into the proximal pole, blue dorsal venous branch, and golden-yellow superficial radial nerve crossing the snuffbox. TOP-LEFT (Type A — Acute stable): clean non-displaced hairline fracture through the distal tubercle or incomplete waist crack; dorsal ridge artery and retrograde blood supply to the proximal pole remain completely intact and rosy-perfused. TOP-RIGHT (Type B — Acute unstable): complete displaced fracture through the scaphoid waist / proximal pole (>1 mm step-off/angulation) directly severing the retrograde intraosseous crimson vessels, leaving the proximal pole visibly pale and avascular/ischemic. BOTTOM-LEFT (Type C — Delayed union): persistent widened fracture gap at the scaphoid waist with scalloped bone resorption edges and small subchondral cystic cavities, diminished vascularity in the proximal pole. BOTTOM-RIGHT (Type D — Established non-union): chronic sclerotic white ivory fracture margins with fibrous gap, volar collapse creating classic humpback flexion deformity of the scaphoid, dorsal tilt of the lunate (DISI), and a pale necrotic collapsed proximal pole."
+    },
+    {
+      "id": "tile",
+      "name": "Tile / Young-Burgess (anillo pélvico)",
+      "region": "cadera",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["tile-a", "tile-b1", "tile-b2", "tile-c"],
+      "subtypeCaptions": [
+        "Tile A · Estable (anillo íntegro)",
+        "Tile B1 · Libro abierto (APC II)",
+        "Tile B2–B3 · Compresión lateral (LC)",
+        "Tile C · Inestable vertical (VS)"
+      ],
+      "anatomy": {
+        "view": "Vista anteroposterior del anillo pélvico (complejo sacroilíaco, sínfisis, vasos ilíacos y plexo lumbosacro)",
+        "boneLandmarks": "Sínfisis del pubis, ramas ilio e isquiopúbicas, alas ilíacas, articulaciones sacroilíacas, alas y forámenes del sacro.",
+        "ligaments": "Complejo ligamentario sacroilíaco posterior (máximo estabilizador vertical), sacroilíacos anteriores, sacroespinoso, sacrotuberoso y piso pélvico.",
+        "vessels": "Plexo venoso presacro y perivesical (~80 % del sangrado pélvico), arteria/vena ilíacas internas, arteria glútea superior (escotadura ciática mayor), pudenda interna y anastomosis corona mortis (sobre rama púbica superior).",
+        "nerves": "Tronco lumbosacro (L4–L5 sobre ala sacra anterior), plexo sacro (S1–S4), nervio ciático y nervio obturador (en riesgo por ramas púbicas desplazadas).",
+        "pearl": "En Tile B1 (libro abierto) y Tile C (cizallamiento vertical), el aumento del volumen pélvico y la ruptura del plexo venoso presacro / arteria glútea superior causan choque hemorrágico letal: colocar faja pélvica sobre trocánteres mayores."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Tile / Young-Burgess Pelvic Ring Fracture Classification in anterior anatomical view of the human pelvis showing iliac wings, sacrum, pubic rami, pubic symphysis, sacroiliac and sacrospinous/sacrotuberous ligaments, detailed crimson internal/external iliac arteries (highlighting superior gluteal artery at greater sciatic notch and corona mortis anastomosis over superior pubic ramus), extensive deep blue presacral and perivesical venous plexus, and bright golden-yellow lumbosacral trunk (L4-L5), sacral nerve roots (S1-S4), and sciatic/obturator nerves. TOP-LEFT (Tile A — Stable): intact posterior pelvic ring and sacroiliac complex with only a peripheral iliac wing fracture or isolated unilateral pubic ramus crack; presacral venous plexus, iliac arteries, and lumbosacral nerves completely undisturbed. TOP-RIGHT (Tile B1 — Open Book / APC II): wide pubic symphysis diastasis (>2.5 cm) flaring both hemipelvises outward with torn anterior sacroiliac and sacrospinous ligaments while posterior SI ligaments hinge intact; stretched corona mortis vessels and bleeding anterior venous plexus. BOTTOM-LEFT (Tile B2/B3 — Lateral Compression): internal rotation collapse of one hemipelvis with sacral ala impaction fracture and overlapping ipsilateral/contralateral pubic rami fractures pressing close to the golden-yellow obturator nerve and internal iliac branches. BOTTOM-RIGHT (Tile C — Vertically & Rotationally Unstable / Vertical Shear): complete anterior disruption plus total rupture of both anterior and posterior sacroiliac complexes with marked cranial vertical migration (>1 cm) of the hemipelvis; torn hemorrhagic presacral venous plexus and bleeding superior gluteal artery with retroperitoneal hematoma, plus severe stretching of the golden-yellow lumbosacral trunk and sciatic nerve."
+    },
+    {
+      "id": "garden",
+      "name": "Garden (cuello femoral)",
+      "region": "cadera",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["garden-1", "garden-2", "garden-3", "garden-4"],
+      "subtypeCaptions": [
+        "Garden I · Incompleta / valgo",
+        "Garden II · Completa no desplazada",
+        "Garden III · Parcial en varo",
+        "Garden IV · Desplazada completa"
+      ],
+      "anatomy": {
+        "view": "Vista coronal anterior de cadera derecha con cápsula abierta y trabéculas cefalocervicales",
+        "boneLandmarks": "Cabeza femoral, cuello femoral subcapital, trabéculas mediales primarias de compresión (ángulo normal ~160°), calcar medial, trocánter mayor y menor.",
+        "ligaments": "Cápsula articular anterior/posterior (intracapsular — taponamiento por hemartrosis), retináculo de Weitbrecht y ligamento redondo.",
+        "vessels": "Arteria circunfleja femoral medial (ACFM) → vasos retinaculares posterosuperiores (arteria epifisaria lateral: aporta >80 % de la cabeza femoral), arteria del ligamento redondo (foveal), arteria y vena femorales.",
+        "nerves": "Nervio ciático (posterior al acetábulo/isquion), nervio femoral (anterior-medial) y nervio obturador.",
+        "pearl": "La disrupción de los vasos retinaculares posterosuperiores en Garden III–IV eleva el riesgo de necrosis avascular (>20–50 %) y seudoartrosis; define RAFI urgente en joven vs artroplastia en adulto mayor."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Garden Classification of Intracapsular Femoral Neck Fractures in anterior coronal view of the right hip joint with anterior joint capsule incised and reflected to expose acetabular and femoral head pearlescent hyaline cartilage, subtle cutaway trabeculae, crimson medial femoral circumflex artery branching into posterosuperior retinacular arteries ascending along the femoral neck into the head, tiny foveal artery in ligamentum teres, medial crimson femoral artery and deep blue femoral vein, and golden-yellow sciatic nerve visible posteriorly behind the ischium plus femoral nerve medially. TOP-LEFT (Garden I — Incomplete / valgus impacted): incomplete fracture line along the superior-lateral subcapital femoral neck with slight valgus impaction (>160 deg trabeculae); posterosuperior retinacular vessels completely intact and perfusing the head. TOP-RIGHT (Garden II — Complete non-displaced): complete jagged subcapital fracture traversing the full width of the femoral neck with zero displacement and aligned trabeculae; retinacular arteries intact and continuous across the crack. BOTTOM-LEFT (Garden III — Complete partially displaced in varus): complete subcapital fracture tilted into varus (<160 deg) while keeping partial posterior cortical hinge contact; superior retinacular vessels stretched and partially torn with focal red bleeding points and mild superior head duskiness. BOTTOM-RIGHT (Garden IV — Complete fully displaced): complete subcapital fracture with total loss of cortical contact, proximal femoral shaft migrated superiorly and externally rotated, femoral head dissociated inside acetabulum; completely severed bleeding stumps of the posterosuperior retinacular vessels and a pale avascular ischemic femoral head relying only on the thin foveal artery."
+    },
+    {
+      "id": "pauwels",
+      "name": "Pauwels (ángulo del cuello femoral)",
+      "region": "cadera",
+      "grid": "1x3",
+      "rows": 1,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["pauwels-1", "pauwels-2", "pauwels-3"],
+      "subtypeCaptions": [
+        "Tipo I · Ángulo < 30° (compresión)",
+        "Tipo II · Ángulo 30°–50° (mixto)",
+        "Tipo III · Ángulo > 50° (cizallamiento)"
+      ],
+      "anatomy": {
+        "view": "Vista coronal anterior de fémur proximal (orientación biomecánica del trazo cervical y aporte vascular)",
+        "boneLandmarks": "Línea horizontal de referencia, cuello femoral medio/basicervical, cortical inferior (calcar medial) y cabeza femoral.",
+        "ligaments": "Cápsula articular anterior y posterior, retináculo posterosuperior (bisagra vascular).",
+        "vessels": "Arteria circunfleja femoral medial (ACFM) y sus ramas retinaculares posterosuperiores/inferiores, arteria del ligamento redondo, arteria y vena femorales.",
+        "nerves": "Nervio femoral (medial) y nervio ciático (posterior al isquion).",
+        "pearl": "En Pauwels III (>50°, típico de alta energía en jóvenes), las fuerzas verticales de cizallamiento rompen el retináculo posterosuperior y hacen fallar los tornillos canulados aislados: considerar DHS + antirrotacional o placa de sostén medial."
+      },
+      "prompt": "STRICT 1x3 horizontal three-panel medical atlas plate (3 equal side-by-side panels separated by clean #0d1418 dark margins) illustrating the Pauwels Biomechanical Angle Classification of Femoral Neck Fractures in anterior coronal view of the right hip joint with reflected anterior capsule, femoral head cartilage, neck, greater/lesser trochanters, crimson medial femoral circumflex artery and ascending posterosuperior retinacular vessels, medial crimson femoral artery and deep blue femoral vein, and golden-yellow femoral and posterior sciatic nerves. LEFT panel (Pauwels Type I — <30 degrees): nearly horizontal fracture line (<30 deg from horizontal) across the femoral neck experiencing stable compressive loading; intact retinacular arteries and well-perfused femoral head. CENTER panel (Pauwels Type II — 30 to 50 degrees): moderately oblique diagonal fracture line (around 40 deg) across the mid-femoral neck showing mixed shear and compression forces with slight cortical step and taut stretched retinacular vessels. RIGHT panel (Pauwels Type III — >50 degrees vertical): steep nearly vertical fracture line (>60 deg from horizontal) splitting down toward the medial calcar with pronounced vertical shear slip and varus collapse tendency; torn posterosuperior retinacular vessels with focal hematoma and ischemic pale-tinted femoral head."
+    },
+    {
+      "id": "ao31a",
+      "name": "AO/OTA 31A / Tronzo (trocantéreas)",
+      "region": "cadera",
+      "grid": "1x3",
+      "rows": 1,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["ao31a-1", "ao31a-2", "ao31a-3"],
+      "subtypeCaptions": [
+        "31A1 · Pertrocantérea simple",
+        "31A2 · Multifragmentaria (calcar)",
+        "31A3 · Oblicuidad inversa (pared lat.)"
+      ],
+      "anatomy": {
+        "view": "Vista anterior de región trocantérea extracapsular (calcar medial, pared lateral y ramas de femoral profunda)",
+        "boneLandmarks": "Trocánter mayor, cresta del vasto externo (pared lateral >20.5 mm crítica), trocánter menor (soporte posteromedial/calcar) y región subtrocantérea.",
+        "ligaments": "Cápsula articular íntegra (fractura extracapsular), tendón del psoas-ilíaco (desplaza el trocánter menor medial-proximal) y glúteo medio (abduce el trocánter mayor).",
+        "vessels": "Arteria femoral profunda → arterias circunflejas femorales lateral y medial y 1.ª arteria perforante (alto riesgo de pseudoaneurisma por espícula del trocánter menor o brocado); arteria y vena femorales.",
+        "nerves": "Nervio femoral (anterior-medial) y nervio ciático (posterior).",
+        "pearl": "Al ser extracapsular, la irrigación cefálica suele conservarse (baja NAV), pero la pared lateral <20.5 mm (31A2) o rota (31A3 oblicuidad inversa) contraindica DHS aislado: requiere clavo cefalomedular."
+      },
+      "prompt": "STRICT 1x3 horizontal three-panel medical atlas plate (3 equal side-by-side panels separated by clean #0d1418 dark margins) illustrating the AO/OTA 31A (Tronzo) Extracapsular Intertrochanteric Hip Fracture Classification in anterior view of the right proximal femur and hip joint with intact joint capsule (showing fracture is extracapsular), iliopsoas tendon inserting on the lesser trochanter, gluteus medius on greater trochanter, crimson femoral and profunda femoris arteries giving off lateral and medial femoral circumflex arteries and first perforating branch near the lesser trochanter, blue femoral vein, and golden-yellow femoral nerve medially and sciatic nerve posteriorly. LEFT panel (31A1 — Simple pertrochanteric): clean two-part oblique fracture line running from the greater trochanter down to the lesser trochanter with thick intact lateral femoral wall (>20.5 mm) and intact medial calcar; vessels undisturbed. CENTER panel (31A2 — Multifragmentary pertrochanteric): comminuted intertrochanteric fracture with detached lesser trochanter pulled medially/proximally by the iliopsoas tendon, posteromedial calcar comminution, thinned lateral wall, and sharp lesser trochanteric spike lying close to the crimson profunda femoris / medial circumflex branch. RIGHT panel (31A3 — Reverse obliquity / transverse intertrochanteric): highly unstable reverse-oblique fracture line running superomedial-to-inferolateral exiting below the vastus ridge with complete disruption of the lateral femoral cortex, medial shaft displacement, varus deformity, hematoma, and direct proximity/threat to the lateral circumflex and first perforating arteries."
+    },
+    {
+      "id": "pipkin",
+      "name": "Pipkin (cabeza femoral)",
+      "region": "cadera",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["pipkin-1", "pipkin-2", "pipkin-3", "pipkin-4"],
+      "subtypeCaptions": [
+        "Tipo I · Inferior a la fóvea",
+        "Tipo II · Superior a la fóvea (carga)",
+        "Tipo III · Cabeza + cuello femoral",
+        "Tipo IV · Cabeza + pared acetabular"
+      ],
+      "anatomy": {
+        "view": "Vista posterior-oblicua de cadera con luxación posterior, cabeza femoral, fóvea y nervio ciático",
+        "boneLandmarks": "Cabeza femoral, fóvea capitis (inserción del ligamento redondo), zona superior de carga, cuello femoral y pared/ceja posterior acetabular.",
+        "ligaments": "Ligamento redondo (roto en luxación), cápsula posterior desgarrada y músculos rotadores externos cortos.",
+        "vessels": "Rama profunda de la arteria circunfleja femoral medial (ACFM, cruza posterior al obturador externo), arteria del ligamento redondo (seccionada) y arteria glútea inferior.",
+        "nerves": "Nervio ciático (desciende inmediatamente posterior a la pared acetabular — lesionado en 10–20 % de luxaciones posteriores; explorar división peronea común: dorsiflexión del tobillo/hallux).",
+        "pearl": "Reducción urgente (<6 h) para reducir NAV; en Pipkin III evitar maniobras cerradas bruscas por riesgo de desplazar el cuello. Siempre documentar exploración del nervio ciático antes y después de reducir."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Pipkin Classification of Femoral Head Fractures associated with Posterior Hip Dislocation in posterior-oblique anatomical view of the right hip showing acetabulum and posterior acetabular wall, posteriorly dislocated femoral head with visible pearlescent cartilage and fovea capitis, torn ligamentum teres, femoral neck and trochanters, crimson deep branch of medial femoral circumflex artery and inferior gluteal artery, deep blue gluteal vein, and the thick bright golden-yellow sciatic nerve descending directly behind the posterior acetabular rim right beside the dislocated femoral head. TOP-LEFT (Pipkin Type I): femoral head dislocated posteriorly with a clean fracture fragment sheared off INFERIOR to the fovea capitis (non-weight-bearing zone) remaining near the acetabulum; golden-yellow sciatic nerve bowed posteriorly by the head. TOP-RIGHT (Pipkin Type II): larger femoral head fracture extending SUPERIOR to the fovea capitis involving the weight-bearing dome, torn ligamentum teres, sciatic nerve compressed nearby. BOTTOM-LEFT (Pipkin Type III): femoral head fracture COMBINED with an ipsilateral displaced fracture of the femoral neck; complete rupture of the deep medial femoral circumflex / retinacular vessels with bleeding stumps and pale ischemic avascular femoral head. BOTTOM-RIGHT (Pipkin Type IV): femoral head fracture COMBINED with a displaced fracture of the posterior acetabular wall/rim, with the sharp posterior acetabular fragment directly encroaching upon and compressing the bright golden-yellow sciatic nerve and inferior gluteal vessels."
+    },
+    {
+      "id": "schatzker",
+      "name": "Schatzker (meseta tibial)",
+      "region": "rodilla",
+      "grid": "2x3",
+      "rows": 2,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["schatzker-1", "schatzker-2", "schatzker-3", "schatzker-4", "schatzker-5", "schatzker-6"],
+      "subtypeCaptions": [
+        "Tipo I · Split lateral puro",
+        "Tipo II · Split + hundimiento lat.",
+        "Tipo III · Hundimiento central lat.",
+        "Tipo IV · Platillo medial (alta energía)",
+        "Tipo V · Bicondílea",
+        "Tipo VI · Disociación metafisodiafisaria"
+      ],
+      "anatomy": {
+        "view": "Vista anterior de rodilla y tibia proximal (platillos tibiales, cabeza del peroné, arteria poplítea y nervio peroneo común)",
+        "boneLandmarks": "Platillo tibial lateral (convexo), platillo tibial medial (cóncavo, mayor soporte de carga), eminencia intercondílea (espinas), tuberosidad tibial anterior y cabeza del peroné.",
+        "ligaments": "Meniscos lateral y medial (frecuente atrapamiento meniscal en tipos I–II), ligamentos colaterales LCM/LCL, LCA/LCP y cápsula articular.",
+        "vessels": "Arteria y vena poplíteas bifurcándose en tronco tibioperoneo y arteria tibial anterior (perfora la membrana interósea fija bajo la metáfisis — máximo riesgo de lesión/oclusión en Schatzker IV–VI).",
+        "nerves": "Nervio peroneo común (rodea el cuello del peroné — riesgo de pie caído e hipoestesia dorsal) y nervio tibial posterior (junto al paquete poplíteo).",
+        "pearl": "Schatzker IV (platillo medial) suele representar una luxación de rodilla reducida espontáneamente: obliga a descartar lesión de arteria poplítea (ITB/angioTAC), nervio peroneo y síndrome compartimental."
+      },
+      "prompt": "STRICT 2x3 six-panel medical atlas plate (2 rows x 3 equal columns separated by clean #0d1418 dark margins) illustrating all six types of the Schatzker Tibial Plateau Fracture Classification in anterior view of the right proximal tibia, fibular head, knee joint cartilage, lateral and medial menisci, collateral ligaments, visible posterior crimson popliteal artery bifurcating into anterior tibial artery (passing through the proximal interosseous membrane) and tibioperoneal trunk, deep blue popliteal vein, and bright golden-yellow common peroneal nerve wrapping closely around the fibular neck plus tibial nerve posteriorly. TOP-LEFT (Type I): pure vertical split wedge fracture of the lateral tibial plateau with intact articular depression, lateral meniscus near the split, neurovascular structures intact. TOP-CENTER (Type II): lateral plateau split wedge COMBINED with depressed impacted subchondral osteochondral articular fragments beneath the lateral meniscus. TOP-RIGHT (Type III): pure central articular depression of the lateral tibial plateau with completely intact lateral cortical wall. BOTTOM-LEFT (Type IV): high-energy medial tibial plateau split/depression fracture extending toward the intercondylar tibial spines with medial subluxation; visibly stretched/threatened crimson popliteal artery and golden-yellow common peroneal nerve. BOTTOM-CENTER (Type V): bicondylar inverted-Y fracture splitting BOTH medial and lateral tibial plateaus while keeping partial central continuity between metaphysis and tibial shaft; soft-tissue swelling around popliteal vessels. BOTTOM-RIGHT (Type VI): severe high-energy bicondylar tibial plateau fracture with complete transverse/comminuted dissociation separating the entire articular block from the tibial shaft plus fibular neck fracture; extensive hematoma compressing the crimson popliteal/anterior tibial arteries and directly endangering the golden-yellow common peroneal nerve at the fibular neck."
+    },
+    {
+      "id": "ao33",
+      "name": "AO/OTA 33 (fémur distal)",
+      "region": "rodilla",
+      "grid": "1x3",
+      "rows": 1,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["ao33-a", "ao33-b", "ao33-c"],
+      "subtypeCaptions": [
+        "33A · Extraarticular (supracondílea)",
+        "33B · Articular parcial / Hoffa",
+        "33C · Articular completa (T / Y)"
+      ],
+      "anatomy": {
+        "view": "Vista anterolateral-oblicua de fémur distal y fosa poplítea (cóndilos, inserción de gastrocnemios y paquete poplíteo)",
+        "boneLandmarks": "Metáfisis supracondílea, cóndilos femorales medial y lateral, tróclea femoral, escotadura intercondílea y tubérculo del aductor.",
+        "ligaments": "Origen de las cabezas medial y lateral del gastrocnemio (flexionan el fragmento distal en recurvatum), ligamentos cruzados (LCA/LCP) y colaterales.",
+        "vessels": "Arteria femoral superficial saliendo por el hiato aductor → arteria y vena poplíteas aplicadas a la cortical posterior femoral (y arterias geniculares superiores) — alto riesgo de lesión por desplazamiento en recurvatum.",
+        "nerves": "Nervio ciático dividiéndose en nervio tibial y nervio peroneo común en el hueco poplíteo.",
+        "pearl": "La tracción posterior del gastrocnemio flexiona el fragmento distal hacia la arteria poplítea; en 33B3 (fractura coronal de Hoffa) la TAC es indispensable porque puede ocultarse en la AP simple."
+      },
+      "prompt": "STRICT 1x3 horizontal three-panel medical atlas plate (3 equal side-by-side panels separated by clean #0d1418 dark margins) illustrating the AO/OTA 33 Distal Femur Fracture Classification in anterolateral-oblique anatomical view of the right distal femur and knee joint showing femoral shaft, medial and lateral condyles with pearlescent hyaline articular cartilage, gastrocnemius muscle heads pulling posteriorly on the distal condyles, crimson superficial femoral artery emerging from the adductor hiatus into the popliteal artery with superior genicular branches hugging the posterior femur, deep blue popliteal vein, and bright golden-yellow sciatic nerve bifurcating into tibial and common peroneal nerves behind the joint. LEFT panel (33A — Extra-articular supracondylar): metaphyseal fracture above the intact condyles with classic posterior apex/flexion tilt of the distal fragment pulled by gastrocnemius, bringing the sharp bone edge dangerously close to the posterior crimson popliteal artery. CENTER panel (33B — Partial articular / unicondylar & coronal Hoffa): unicondylar fracture splitting off the posterior-lateral femoral condyle in the coronal/sagittal plane (Hoffa pattern) with visible intra-articular cartilage step-off and fragment displacing posteriorly toward the popliteal vessels and nerves. RIGHT panel (33C — Complete articular supra- and intercondylar): severe high-energy T/Y-shaped fracture splitting the two condyles apart from each other AND detaching them from the comminuted metaphysis, with fracture hematoma directly crowding the crimson popliteal artery, blue popliteal vein, and golden-yellow tibial/peroneal nerves."
+    },
+    {
+      "id": "ruedi",
+      "name": "Rüedi-Allgöwer (pilón tibial)",
+      "region": "rodilla",
+      "grid": "1x3",
+      "rows": 1,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["ruedi-1", "ruedi-2", "ruedi-3"],
+      "subtypeCaptions": [
+        "Tipo I · Fisura sin desplazamiento",
+        "Tipo II · Desplazada sin conminución",
+        "Tipo III · Conminución e impactación"
+      ],
+      "anatomy": {
+        "view": "Vista anterior de tibia distal y mortaja (plafond tibial, fragmentos clásicos y paquete tibial anterior)",
+        "boneLandmarks": "Plafond tibial distal, 3 fragmentos clásicos (Chaput anterolateral, Volkmann posterolateral y maléolo medial), tubérculo de Tillaux y peroné distal.",
+        "ligaments": "Envoltura cutánea anteromedial delgada (alto riesgo de necrosis/infección), sindesmosis tibioperonea distal (AITFL/PITFL) y retináculo extensor.",
+        "vessels": "Arteria tibial anterior → arteria pedia (cruza directamente sobre la cara anterior del pilón tibial), arteria tibial posterior (posteromedial), rama perforante de la arteria peronea y vena safena magna.",
+        "nerves": "Nervio peroneo profundo (acompaña a la arteria tibial anterior frente al pilón), nervio peroneo superficial (anterolateral — riesgo quirúrgico) y nervio tibial posterior.",
+        "pearl": "La piel sobre el pilón tibial no tolera cirugía precoz con edema/flictenas: priorizar fijación externa en delta y esperar el signo de la arruga cutánea (~7–21 días) con planeación por TAC."
+      },
+      "prompt": "STRICT 1x3 horizontal three-panel medical atlas plate (3 equal side-by-side panels separated by clean #0d1418 dark margins) illustrating the Ruedi-Allgower Tibial Pilon (Plafond) Fracture Classification in anterior anatomical view of the right distal tibia, distal fibula, talar dome with pearlescent articular cartilage, anterior syndesmotic ligaments, crimson anterior tibial artery continuing as dorsalis pedis right across the anterior plafond, crimson posterior tibial artery medially, blue accompanying veins, and bright golden-yellow deep peroneal nerve running alongside the anterior tibial artery plus superficial peroneal nerve anterolaterally and tibial nerve posteromedially. LEFT panel (Type I): clean cleavage fracture extending into the distal tibial plafond with minimal or no articular displacement; joint congruent and anterior neurovascular bundle undisturbed. CENTER panel (Type II): intra-articular tibial plafond fracture with clearly displaced major articular fragments (anterolateral Chaput and medial fragments) creating a distinct joint step-off without severe central pulverization; anterior tibial artery and deep peroneal nerve lightly displaced by anterior swelling. RIGHT panel (Type III): catastrophic high-energy axial-load plafond fracture with severe metaphyseal comminution, central osteochondral impaction crushed upward into the tibial metaphysis, associated distal fibula fracture, severe soft-tissue hematoma crowding and bowing the crimson anterior tibial artery and golden-yellow deep and superficial peroneal nerves."
+    },
+    {
+      "id": "weber",
+      "name": "Danis-Weber (tobillo)",
+      "region": "tobillo",
+      "grid": "1x3",
+      "rows": 1,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["weber-a", "weber-b", "weber-c"],
+      "subtypeCaptions": [
+        "Weber A · Infrasindesmal",
+        "Weber B · Transindesmal",
+        "Weber C · Suprasindesmal"
+      ],
+      "anatomy": {
+        "view": "Vista anterior de mortaja tibioperonea (nivel del peroné respecto a la sindesmosis y nervios perimaleolares)",
+        "boneLandmarks": "Plafond tibial, maléolo lateral (peroné distal), maléolo medial, espacio claro medial (<4 mm normal), tubérculo de Wagstaffe/Chaput y peroné proximal (Maisonneuve en C3).",
+        "ligaments": "Complejo sindesmal (AITFL anterior, membrana interósea, PITFL posterior), ligamento deltoideo (capas superficial y profunda) y ligamento peroneoastragalino anterior (LPAA).",
+        "vessels": "Rama perforante de la arteria peronea (cruza justo sobre la sindesmosis anterior), arteria tibial anterior (anterior a la mortaja), arteria tibial posterior (detrás del maléolo medial) y vena safena menor.",
+        "nerves": "Nervio peroneo superficial (cruza anterolateralmente sobre el tercio distal del peroné — principal nervio en riesgo en abordaje lateral), nervio sural (posterolateral), nervio tibial posterior y nervio peroneo común (proximal en Maisonneuve).",
+        "pearl": "En Weber C (y ante dolor medial sin trazo distal) siempre palpar y radiografiar el peroné proximal (Maisonneuve) y valorar la estabilidad del espacio claro medial y la sindesmosis."
+      },
+      "prompt": "STRICT 1x3 horizontal three-panel medical atlas plate (3 equal side-by-side panels separated by clean #0d1418 dark margins) illustrating the Danis-Weber Ankle Fracture Classification in anterior view of the right ankle mortise showing distal tibia, fibula, talar dome with pearlescent hyaline cartilage, white fibrous anterior inferior tibiofibular syndesmotic ligament (AITFL), interosseous membrane, medial deltoid ligament, crimson anterior tibial artery anteriorly, perforating peroneal artery just above the syndesmosis, posterior tibial artery behind medial malleolus, blue veins, and bright golden-yellow superficial peroneal nerve crossing anterolaterally over the distal fibula plus deep peroneal nerve anteriorly and tibial nerve medially. LEFT panel (Weber A — Infrasyndesmotic): transverse avulsion fracture of the lateral malleolus strictly BELOW the level of the tibial plafond and syndesmosis; AITFL syndesmosis, interosseous membrane, and medial deltoid ligament completely intact. CENTER panel (Weber B — Transsyndesmotic): oblique spiral fracture of the distal fibula right AT the level of the tibial plafond and syndesmosis with partially frayed AITFL, intact interosseous membrane above, and golden-yellow superficial peroneal nerve passing close across the anterior aspect of the fibular fracture. RIGHT panel (Weber C — Suprasyndesmotic): high fibular shaft fracture clearly ABOVE the syndesmosis with complete rupture of the AITFL, extensive vertical tearing of the interosseous membrane, ruptured medial deltoid ligament (or medial malleolus fracture) with widened medial clear space and lateral talar shift, jeopardizing the perforating peroneal artery and adjacent superficial peroneal nerve."
+    },
+    {
+      "id": "lauge",
+      "name": "Lauge-Hansen (mecanismo de tobillo)",
+      "region": "tobillo",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["lauge-ser", "lauge-sad", "lauge-per", "lauge-pab"],
+      "subtypeCaptions": [
+        "SER · Supinación-Rot. Externa",
+        "SAD · Supinación-Aducción",
+        "PER · Pronación-Rot. Externa",
+        "PAB · Pronación-Abducción"
+      ],
+      "anatomy": {
+        "view": "Vista anterior-oblicua de tobillo mostrando secuencia de fallas óseas/ligamentarias por mecanismo y vasos/nervios",
+        "boneLandmarks": "Mortaja tibioperonea, maléolo lateral, maléolo medial (trazo vertical en SAD II vs transverso avulsivo en PER/PAB), maléolo posterior (Volkmann) y plafond medial.",
+        "ligaments": "Ligamentos tibioperoneos anteriores/posteriores (AITFL/PITFL), ligamento deltoideo (falla primero en pronación) y complejo lateral LPAA/LCL (falla en SAD I).",
+        "vessels": "Arteria tibial posterior (túnel del tarso detrás del maléolo medial), arteria tibial anterior (anterior a la mortaja) y rama perforante de la arteria peronea.",
+        "nerves": "Nervio tibial posterior (medial — vigilar compresión por luxofractura), nervio peroneo superficial (anterolateral) y nervio peroneo profundo (anterior).",
+        "pearl": "La diferencia crítica en guardia entre SER II (estable) y SER IV (equivalente bimaleolar inestable) radica en la integridad del complejo medial (dolor/equimosis medial o prueba de estrés gravitacional)."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Lauge-Hansen Ankle Fracture Mechanism Classification in anterior view of the right ankle showing distal tibia, fibula, talus with articular cartilage, syndesmotic AITFL, interosseous membrane, medial deltoid ligament, lateral collateral ligament, crimson anterior and posterior tibial arteries, perforating peroneal branch, blue veins, and bright golden-yellow superficial peroneal, deep peroneal, and posterior tibial nerves. TOP-LEFT (SER — Supination-External Rotation): torn anterior syndesmotic AITFL, classic spiral oblique transsyndesmotic fibular fracture running anteroinferior to posterosuperior, posterior malleolar hint, and torn medial deltoid / medial malleolar avulsion (SER IV unstable equivalence) with posterior tibial neurovascular bundle closely adjacent medially. TOP-RIGHT (SAD — Supination-Adduction): transverse infrasyndesmotic avulsion fracture of the lateral malleolus (or torn LCL) combined with a characteristic steep VERTICAL shear fracture of the medial malleolus with slight osteochondral impaction at the medial tibial plafond corner; syndesmosis intact. BOTTOM-LEFT (PER — Pronation-External Rotation): ruptured medial deltoid ligament / transverse medial malleolar avulsion FIRST, torn AITFL, extensively torn interosseous membrane, and high suprasyndesmotic fibular fracture with lateral talar subluxation straining the perforating peroneal artery and superficial peroneal nerve. BOTTOM-RIGHT (PAB — Pronation-Abduction): transverse medial malleolar avulsion fracture, ruptured anterior/posterior syndesmosis, and characteristic transverse or laterally comminuted valgus-bending fracture of the distal fibula with lateral displacement threatening the superficial peroneal nerve."
+    },
+    {
+      "id": "sanders",
+      "name": "Sanders (calcáneo en TC)",
+      "region": "tobillo",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["sanders-1", "sanders-2", "sanders-3", "sanders-4"],
+      "subtypeCaptions": [
+        "Tipo I · No desplazada (< 2 mm)",
+        "Tipo II · 2 fragmentos (1 trazo)",
+        "Tipo III · 3 fragmentos (2 trazos)",
+        "Tipo IV · >= 4 fragmentos (conminuta)"
+      ],
+      "anatomy": {
+        "view": "Corte anatómico coronal del retropié a nivel del sustentaculum tali (carilla subastragalina posterior y túnel del tarso)",
+        "boneLandmarks": "Carilla subastragalina posterior del calcáneo, sustentaculum tali (fragmento constante medial), pared lateral del calcáneo, cuerpo del astrágalo y maléolo lateral.",
+        "ligaments": "Ligamento interóseo talocalcáneo (sostiene el fragmento constante), tendones peroneos (largo y corto — atrapados lateralmente), retináculo flexor medial y tendón del flexor largo del hallux (FHL).",
+        "vessels": "Arteria tibial posterior dividiéndose en arterias plantares medial y lateral (bajo el sustentaculum tali) y arteria calcánea lateral (rama de la arteria peronea — vital para el colgajo lateral).",
+        "nerves": "Nervio tibial posterior y nervios plantares medial/lateral (lado medial en túnel tarsal) y nervio sural (lado lateral junto a tendones peroneos — principal riesgo en abordaje lateral/seno del tarso).",
+        "pearl": "El sustentaculum tali suele permanecer anclado al astrágalo (fragmento constante); el ensanchamiento lateral del calcáneo pinza los tendones peroneos y el nervio sural bajo el peroné."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Sanders CT Coronal Calcaneal Fracture Classification via a detailed coronal anatomical cross-section of the right hindfoot at the widest point of the sustentaculum tali, showing the talus above with pearlescent subtalar articular cartilage, posterior facet of the calcaneus, constant medial sustentaculum tali anchored by the talocalcaneal interosseous ligament, distal fibular tip laterally with peroneal tendons, medial tarsal tunnel containing the crimson posterior tibial artery (branching into medial/lateral plantar arteries), deep blue veins, and bright golden-yellow posterior tibial nerve, plus lateral crimson lateral calcaneal artery and golden-yellow sural nerve next to the peroneal tendons. TOP-LEFT (Type I): hairline intra-articular fracture lines across the posterior calcaneal facet with <2 mm displacement and completely smooth congruent subtalar joint; lateral wall and neurovascular bundles undisturbed. TOP-RIGHT (Type II): single primary displaced (>=2 mm) intra-articular fracture line dividing the posterior facet into 2 distinct articular fragments with moderate lateral wall bulging toward the peroneal tendons and sural nerve while the sustentaculum remains constant. BOTTOM-LEFT (Type III): two displaced intra-articular fracture lines dividing the posterior facet into 3 fragments with a classic depressed central articular fragment sunken into the calcaneal body and prominent lateral wall blowout crowding the peroneal tendons and golden-yellow sural nerve. BOTTOM-RIGHT (Type IV): severe comminution with three or more fracture lines (>=4 displaced shattered articular fragments), collapsed hindfoot height, widened calcaneus impinging heavily on the lateral peroneal tendons/sural nerve and causing medial swelling near the posterior tibial artery and nerve."
+    },
+    {
+      "id": "hawkins",
+      "name": "Hawkins / Canale-Kelly (cuello de astrágalo)",
+      "region": "tobillo",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["hawkins-1", "hawkins-2", "hawkins-3", "hawkins-4"],
+      "subtypeCaptions": [
+        "Tipo I · No desplazada (NAV 0–13 %)",
+        "Tipo II · Lux. subtalar (NAV 20–50 %)",
+        "Tipo III · Subtalar + tibiotalar (70–100 %)",
+        "Tipo IV · + Talonavicular (~100 %)"
+      ],
+      "anatomy": {
+        "view": "Vista medial-sagital del tobillo y retropié (cuello astragalino y vascularización arterial retrógrada)",
+        "boneLandmarks": "Cabeza, cuello y cuerpo/cúpula del astrágalo (60–70 % cubierto de cartílago sin inserciones musculares), plafond tibial, calcáneo (subtalar) y escafoides/navicular.",
+        "ligaments": "Ligamento deltoideo profundo (vehiculiza la rama arterial deltoidea), ligamento interóseo del seno del tarso y cápsula talonavicular.",
+        "vessels": "Arteria tibial posterior → arteria del canal del tarso (fuente PRINCIPAL del cuerpo astragalino) y rama deltoidea (única preservada en Tipo II); arteria dorsal del pie (cuello) y arteria del seno del tarso.",
+        "nerves": "Nervio tibial posterior (posteromedial — atrapado/comprimido por el cuerpo astragalino luxado en Tipos III–IV) y nervio peroneo profundo (dorsal).",
+        "pearl": "La reducción de Tipos II–IV es emergencia ortopédica para descomprimir piel y arteria/nervio tibiales posteriores. El signo de Hawkins (radiolucencia subcondral a las 6–8 sem) indica revascularización viable."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Hawkins / Canale-Kelly Talar Neck Fracture Classification in medial-sagittal anatomical view of the right ankle and hindfoot showing distal tibia, talus (dome/body, neck, head with extensive pearlescent cartilage), calcaneus, navicular, deep deltoid ligament, crimson posterior tibial artery descending posteromedially and branching into the artery of the tarsal canal (main retrograde supply entering beneath the talar neck) and the deltoid branch (entering medial talar body), crimson dorsalis pedis artery anteriorly over the talar neck, blue veins, and bright golden-yellow posterior tibial nerve running right beside the posterior tibial artery plus deep peroneal nerve anteriorly. TOP-LEFT (Type I): clean vertical non-displaced fracture of the talar neck; both tibiotalar and subtalar joints congruent; artery of tarsal canal and deltoid branch intact, talar body rosy-perfused. TOP-RIGHT (Type II): displaced talar neck fracture with frank subluxation/dislocation of the subtalar joint while the tibiotalar joint stays reduced; severed artery of the tarsal canal with small bleed while the medial deltoid arterial branch still partially perfuses the talar body. BOTTOM-LEFT (Type III): displaced talar neck fracture with COMPLETE dislocation of BOTH subtalar and tibiotalar joints — the pale avascular talar body is extruded posteromedially out of the mortise, tearing the tarsal canal and deltoid vessels and directly crushing/bowing the crimson posterior tibial artery and golden-yellow posterior tibial nerve. BOTTOM-RIGHT (Type IV — Canale-Kelly): same complete tibiotalar and subtalar dislocation of the pale ischemic talar body PLUS complete dislocation of the talar head out of the talonavicular joint anteriorly, total vascular disruption and severe neurovascular impingement."
+    },
+    {
+      "id": "myerson",
+      "name": "Myerson / Quenu-Küss (Lisfranc)",
+      "region": "tobillo",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["lisfranc-a", "lisfranc-b1", "lisfranc-b2", "lisfranc-c"],
+      "subtypeCaptions": [
+        "Tipo A · Incongruencia total",
+        "Tipo B1 · Parcial medial (1.er MTT)",
+        "Tipo B2 · Parcial lateral (2.º–5.º)",
+        "Tipo C1–C2 · Divergente"
+      ],
+      "anatomy": {
+        "view": "Vista dorsal del mediopié (articulación tarsometatarsiana, ligamento de Lisfranc y arteria pedia/plantar profunda)",
+        "boneLandmarks": "Base del 2.º metatarsiano (piedra angular encajada entre las 3 cuñas), 1.er–5.º metatarsianos, cuñas medial/intermedia/lateral, cuboides y signo de «fleck» (avulsión ósea en 2.º MTT).",
+        "ligaments": "Ligamento de Lisfranc (interóseo oblicuo desde cara plantar-lateral de cuña medial hasta base medial del 2.º MTT — no existe ligamento intermetatarsiano entre 1.º y 2.º MTT) y ligamentos plantares/dorsales.",
+        "vessels": "Arteria dorsal del pie (pedia) → rama plantar profunda que desciende exactamente entre la base del 1.er y 2.º metatarsiano hacia el arco plantar profundo (alto riesgo de ruptura, hemorragia y compartimental del pie).",
+        "nerves": "Nervio peroneo profundo (acompaña a la arteria pedia hacia el 1.er espacio interdigital) y ramas dorsales del nervio peroneo superficial.",
+        "pearl": "Una diástasis >2 mm entre 1.er y 2.º MTT o el signo de «fleck» exigen descartar lesión inestable de Lisfranc; la lesión de la arteria plantar profunda puede detonar síndrome compartimental del pie."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the Myerson / Quenu-Kuss Lisfranc Tarsometatarsal Injury Classification in dorsal anatomical view of the right midfoot showing medial, middle, and lateral cuneiforms, cuboid, bases and shafts of metatarsals 1 through 5 with pearlescent joint cartilage, the prominent white fibrous Lisfranc ligament stretching obliquely from medial cuneiform to base of 2nd metatarsal, crimson dorsalis pedis artery running distally and diving directly between the 1st and 2nd metatarsal bases as the deep plantar artery (with arcuate branch), deep blue dorsal veins, and bright golden-yellow deep peroneal nerve accompanying the dorsalis pedis artery plus superficial peroneal dorsal cutaneous branches. TOP-LEFT (Type A — Total homolateral incongruity): torn Lisfranc ligament and all five metatarsals (1st through 5th) displaced laterally in one unified block off the tarsal row, stretching the crimson dorsalis pedis / deep plantar artery and golden-yellow deep peroneal nerve across the widened joint. TOP-RIGHT (Type B1 — Partial medial incongruity): isolated medial displacement of the 1st metatarsal off the medial cuneiform with torn Lisfranc ligament and a small avulsed bone flake (fleck sign) at the base of the 2nd metatarsal; 2nd-5th metatarsals remain aligned. BOTTOM-LEFT (Type B2 — Partial lateral incongruity): 1st metatarsal remains aligned on the medial cuneiform while the 2nd through 5th metatarsals displace laterally as a group with torn Lisfranc ligament and focal bleeding at the stretched deep plantar artery. BOTTOM-RIGHT (Type C1/C2 — Divergent): severe high-energy split where the 1st metatarsal displaces medially while the 2nd through 5th metatarsals displace widely laterally, completely rupturing the Lisfranc ligament and tearing/compressing the crimson deep plantar artery and golden-yellow deep peroneal nerve with midfoot hematoma."
+    },
+    {
+      "id": "salter",
+      "name": "Salter-Harris (fisis pediátrica · SALTR)",
+      "region": "pedia",
+      "grid": "2x3",
+      "rows": 2,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["salter-1", "salter-2", "salter-3", "salter-4", "salter-5", "salter-ref"],
+      "subtypeCaptions": [
+        "Tipo I · S (a través de fisis)",
+        "Tipo II · A (fisis + metáfisis)",
+        "Tipo III · L (fisis + epífisis)",
+        "Tipo IV · T (metáfisis-fisis-epífisis)",
+        "Tipo V · R (aplastamiento fisario)",
+        "Referencia fisaria y vascular íntegra"
+      ],
+      "anatomy": {
+        "view": "Corte coronal de extremo distal de hueso largo pediátrico (metáfisis, placa fisaria, epífisis y microcirculación)",
+        "boneLandmarks": "Metáfisis (signo triangular de Thurston-Holland en Tipo II), placa fisaria cartilaginosa (zona germinal, proliferativa e hipertrófica — plano más débil), epífisis y superficie articular.",
+        "ligaments": "Periostio pediátrico grueso (bisagra estable en el lado del fragmento de Thurston-Holland), anillo pericondral de LaCroix y surco de Ranvier.",
+        "vessels": "Arterias epifisarias (nutren la capa germinal de la fisis — su daño genera barra fisaria), asas capilares metafisarias terminales, vasos pericondrales y arteria/vena periféricas adyacentes.",
+        "nerves": "Tronco nervioso periférico adyacente al segmento metafisoepifisario (p. ej. tibial/peroneo en tobillo o mediano/radial en radio distal).",
+        "pearl": "Los Tipos III y IV son intraarticulares y requieren reducción anatómica (<1–2 mm) con implantes paralelos que NO crucen la fisis; el Tipo V destruye la capa germinal con altísimo riesgo de epifisiodesis prematura."
+      },
+      "prompt": "STRICT 2x3 six-panel medical atlas plate (2 rows x 3 equal columns separated by clean #0d1418 dark margins) illustrating the Salter-Harris Pediatric Physeal Fracture Classification (SALTR) via a detailed coronal cutaway of a growing pediatric distal long bone showing metaphysis, translucent pearlescent blue-white cartilaginous growth plate (physis), epiphysis with articular cartilage, thick fibrous pediatric periosteum, crimson epiphyseal arteries supplying the germinal layer of the physis, crimson metaphyseal vascular loops below the physis, plus an adjacent longitudinal crimson artery, blue vein, and golden-yellow peripheral nerve alongside the bone. TOP-LEFT (Type I — Straight across): pure shear separation directly through the hypertrophic layer of the cartilaginous physis with slight epiphyseal shift; epiphyseal arteries and germinal zone preserved, thick periosteum mostly intact. TOP-CENTER (Type II — Above): fracture passing across the physis and exiting obliquely upward into the metaphysis creating the classic triangular Thurston-Holland metaphyseal wedge fragment with an intact periosteal hinge on the wedge side; epiphyseal vessels preserved. TOP-RIGHT (Type III — Lower): intra-articular fracture traveling through the physis and turning vertically downward through the epiphysis into the joint space with a clear articular step-off, disrupting local epiphyseal crimson vessels. BOTTOM-LEFT (Type IV — Through everything): steep vertical fracture traversing straight across the metaphysis, through the full thickness of the growth plate, and across the epiphysis into the joint space, severing both metaphyseal and epiphyseal vessels with high risk of physeal bone bar. BOTTOM-CENTER (Type V — Rammed / Crush): axial compressive crushing of the cartilaginous growth plate showing visibly narrowed/flattened damaged blue-white physis, destroyed germinal layer, and crushed micro-vessels across the compressed zone. BOTTOM-RIGHT (Intact Pediatric Physis Reference): completely normal growing pediatric distal bone cutaway showing intact metaphysis, pristine cartilaginous physis, epiphysis, periosteal ring of LaCroix, intact epiphyseal and metaphyseal crimson vessels, blue vein, and golden-yellow peripheral nerve."
+    },
+    {
+      "id": "gartland",
+      "name": "Gartland (supracondílea pediátrica)",
+      "region": "pedia",
+      "grid": "2x3",
+      "rows": 2,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["gartland-1", "gartland-2a", "gartland-2b", "gartland-3", "gartland-4", "gartland-ref"],
+      "subtypeCaptions": [
+        "Tipo I · No desplazada",
+        "Tipo IIA · Despl. sin rotación",
+        "Tipo IIB · Despl. + rotación",
+        "Tipo III · Desplazamiento completo",
+        "Tipo IV · Inestable multidireccional",
+        "Referencia neurovascular del codo"
+      ],
+      "anatomy": {
+        "view": "Vista lateral-oblicua de codo pediátrico (húmero distal, fisis del capitellum, arteria braquial y nervios del codo)",
+        "boneLandmarks": "Fosa olecraniana y coronoidea (zona metafisaria delgada), línea humeral anterior (debe cruzar tercio medio del capitellum), ángulo de Baumann y epitróclea.",
+        "ligaments": "Bisagra perióstica posterior (íntegra en IIA–IIB; rota completamente en III y de forma circunferencial en IV) y músculo braquial anterior (signo del hoyuelo cutáneo al perforarse).",
+        "vessels": "Arteria braquial y venas braquiales (inmediatamente anteriores a la espícula metafisaria proximal — alto riesgo de atrapamiento, espasmo o laceración en Gartland III–IV).",
+        "nerves": "Nervio mediano y nervio interóseo anterior (NIA: el MÁS lesionado en extensión — explorar signo del «OK»), nervio radial (desplazamiento posteromedial) y nervio cubital (surco epitroclear — riesgo en flexión y clavillo medial).",
+        "pearl": "Explorar SIEMPRE pulso radial, temperatura/coloración de la mano («rosada y tibia» vs «pálida y fría») y función motora de NIA (OK), radial (pulgar arriba) y cubital (abducción de dedos) antes y después de reducir."
+      },
+      "prompt": "STRICT 2x3 six-panel medical atlas plate (2 rows x 3 equal columns separated by clean #0d1418 dark margins) illustrating the Gartland Classification of Pediatric Supracondylar Humerus Fractures in anterolateral-oblique view of a child's elbow showing distal humerus with pediatric cartilaginous capitellum physis, proximal ulna and radius, posterior periosteal hinge, prominent crimson brachial artery and blue brachial vein coursing right across the anterior supracondylar region, bright golden-yellow median nerve (giving off anterior interosseous nerve) running right alongside the brachial artery, golden-yellow radial nerve laterally, and ulnar nerve curving posteriorly behind the medial epicondyle. TOP-LEFT (Type I): non-displaced hairline supracondylar fracture line above the capitellum; periosteum, brachial artery, and all three nerves completely undisturbed. TOP-CENTER (Type IIA): posterior extension angulation of the distal humeral fragment with completely intact posterior cortical and periosteal hinge and zero rotational deformity; anterior brachial artery and median nerve slightly tented. TOP-RIGHT (Type IIB): posterior extension displacement with intact posterior periosteal hinge PLUS clear rotational/translational malalignment of the distal condyles; proximal metaphyseal edge approaching the brachial artery and median/AIN nerve. BOTTOM-LEFT (Type III): complete displacement with total loss of cortical contact between proximal shaft and distal fragment; sharp proximal anterior metaphyseal spike piercing anteriorly and directly kinking/impinging the crimson brachial artery and golden-yellow median/anterior interosseous nerve (with focal hematoma). BOTTOM-CENTER (Type IV — Leitch): complete circumferential tearing of BOTH anterior and posterior periosteum leaving the distal fragment totally unstable in both flexion and extension, with severe surrounding swelling endangering the brachial artery, median/AIN, radial, and ulnar nerves. BOTTOM-RIGHT (Intact Pediatric Elbow Neurovascular Reference): completely normal child elbow anatomy clearly displaying distal humerus, capitellar physis, crimson brachial artery, blue vein, and bright golden-yellow median/AIN, radial, and ulnar nerves."
+    },
+    {
+      "id": "aospine",
+      "name": "AO Spine (columna toracolumbar)",
+      "region": "columna",
+      "grid": "2x2",
+      "rows": 2,
+      "cols": 2,
+      "aspect": "4:3",
+      "panels": ["spine-a1", "spine-a4", "spine-b", "spine-c"],
+      "subtypeCaptions": [
+        "A0–A1 · Compresión / acuñamiento",
+        "A2–A4 · Estallido (muro posterior)",
+        "Tipo B · Banda de tensión (Chance)",
+        "Tipo C · Traslación / luxofractura"
+      ],
+      "anatomy": {
+        "view": "Vista sagital-oblicua cutaway de segmento toracolumbar (cuerpos vertebrales, muro posterior, canal medular y PLC)",
+        "boneLandmarks": "Platillos vertebrales superior/inferior, muro posterior vertebral (clave entre A1 y A3–A4), pedículos, láminas, apófisis espinosas y canal vertebral.",
+        "ligaments": "Complejo ligamentario posterior (PLC: supraespinoso, interespinoso, ligamento amarillo y cápsulas facetarias — pilar de estabilidad), LLA y LLP.",
+        "vessels": "Arteria espinal anterior, arterias segmentarias y radiculomedular magna (arteria de Adamkiewicz, T8–L2 izq.), plexo venoso epidural de Batson y aorta abdominal anterior.",
+        "nerves": "Médula espinal distal, cono medular (nivel L1), cola de caballo (cauda equina) y raíces nerviosas emergiendo por los forámenes intervertebrales.",
+        "pearl": "Evaluar SIEMPRE el muro posterior en TAC (retropulsión en A3–A4), la integridad del PLC en RM (B2) y la exploración neurológica completa con escala ASIA (incluyendo sensibilidad perianal y tono esfinteriano)."
+      },
+      "prompt": "STRICT 2x2 four-panel medical atlas plate (2 rows x 2 equal columns separated by clean #0d1418 dark margins) illustrating the AO Spine Thoracolumbar Injury Classification in lateral-sagittal cutaway view of three adjacent thoracolumbar vertebrae showing vertebral bodies, intervertebral discs, posterior vertebral wall, pedicles, spinous processes, white fibrous anterior/posterior longitudinal ligaments and posterior ligamentous complex (PLC: supraspinous, interspinous, ligamentum flavum), bright golden-yellow spinal cord / conus medullaris / cauda equina and exiting nerve roots inside the spinal canal, crimson anterior spinal artery and radicular segmental artery (Adamkiewicz), and deep blue epidural venous plexus. TOP-LEFT (A0–A1 — Minor compression / wedge): anterior wedge compression of the superior endplate of the middle vertebral body with completely intact posterior vertebral wall, intact PLC, and wide unobstructed canal with healthy golden spinal cord. TOP-RIGHT (A2–A4 — Burst fracture): comminuted burst fracture of BOTH superior and inferior endplates with sharp bone fragments of the posterior vertebral wall retropulsed directly backward into the spinal canal, indenting and compressing the golden-yellow conus medullaris/cauda equina and epidural venous plexus while the posterior PLC remains intact. BOTTOM-LEFT (Type B — Tension band / Chance): horizontal flexion-distraction disruption tearing straight across the posterior ligamentous complex (ruptured supraspinous, interspinous, and ligamentum flavum) and posterior bony arch with widening of the interspinous space and stretching of the spinal cord and segmental vessels. BOTTOM-RIGHT (Type C — Translation / Fracture-Dislocation): catastrophic 3-plane anterior and posterior disruption with severe forward-lateral shear translation/offset of the upper vertebra over the lower vertebra, ruptured anterior and posterior ligaments, severe shearing compression of the golden-yellow spinal cord, and disrupted epidural/spinal crimson and blue vessels with canal hematoma."
+    },
+    {
+      "id": "anderson",
+      "name": "Anderson y D'Alonzo (odontoides C2)",
+      "region": "columna",
+      "grid": "1x3",
+      "rows": 1,
+      "cols": 3,
+      "aspect": "16:9",
+      "panels": ["odont-1", "odont-2", "odont-3"],
+      "subtypeCaptions": [
+        "Tipo I · Punta (ligamento alar)",
+        "Tipo II · Base / cuello (hipovascular)",
+        "Tipo III · Cuerpo de C2 (esponjoso)"
+      ],
+      "anatomy": {
+        "view": "Vista anterior-oblicua cutaway del complejo occipitocervical C1–C2 (odontoides, ligamentos, arterias vertebrales y médula)",
+        "boneLandmarks": "Apófisis odontoides (punta, cuello/base y cuerpo de C2), masas laterales del atlas (C1), facetas articulares superiores de C2 y forámenes transversos.",
+        "ligaments": "Ligamentos alares (insertados en la punta de la odontoides — avulsión en Tipo I), ligamento transverso del atlas (mantiene estable la articulación atloaxoidea) y membrana tectoria.",
+        "vessels": "Arterias vertebrales bilaterales ascendiendo por los forámenes transversos de C2 y curvándose en C1 (riesgo de disección) y arterias ascendentes de la odontoides (zona divisoria hipovascular en la base = Tipo II).",
+        "nerves": "Médula espinal cervical alta / unión bulbomedular (inmediatamente posterior a la odontoides y ligamento transverso) y raíces nerviosas C2 (nervio occipital mayor).",
+        "pearl": "El Tipo II es el más frecuente (~60 %) y con mayor tasa de seudoartrosis por ubicarse en la zona divisoria hipovascular del cuello odontoideo; el Tipo I obliga a descartar inestabilidad occipitoatloidea."
+      },
+      "prompt": "STRICT 1x3 horizontal three-panel medical atlas plate (3 equal side-by-side panels separated by clean #0d1418 dark margins) illustrating the Anderson and D'Alonzo Odontoid (C2 Axis) Fracture Classification in anterior-oblique anatomical cutaway view of the C1 atlas and C2 axis complex showing the odontoid process (tip, waist/base, and cancellous C2 body), C1 lateral masses cutaway to reveal the white fibrous alar ligaments at the odontoid tip and transverse ligament behind the dens, paired crimson vertebral arteries ascending through the C2 transverse foramina and curving above C1, fine crimson ascending odontoid arterial supply showing a watershed hypovascular zone at the odontoid base, deep blue vertebral venous plexus, and the thick bright golden-yellow upper cervical spinal cord directly behind the odontoid plus exiting C2 nerve roots. LEFT panel (Type I — Tip avulsion): small oblique avulsion fracture through the superior tip of the odontoid at the alar ligament attachment; odontoid base, vertebral arteries, and cervical spinal cord intact. CENTER panel (Type II — Base / waist fracture): transverse fracture right across the narrow hypovascular waist/base of the odontoid (junction with C2 body) with slight posterior displacement toward the transverse ligament and golden-yellow cervical spinal cord, interrupted small odontoid vessels showing poor healing vascular watershed. RIGHT panel (Type III — C2 body fracture): oblique fracture line extending deep into the broad well-vascularized cancellous body of the C2 axis and reaching the superior articular facet near the C2 transverse foramen and adjacent crimson vertebral artery."
+    }
+  ]
+}

@@ -1573,6 +1573,132 @@
       padding: 16px; border-radius: 14px; border: 1px dashed var(--line-2);
       text-align: center; font-size: 13.5px; color: var(--muted);
     }
+    /* ---------- v81: Atlas Anatómico Neurovascular HD (Nano Banana 3) ---------- */
+    .clf-svg-head {
+      flex-wrap: wrap;
+    }
+    .clf-head-acts {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .clf-vtabs {
+      display: inline-flex; padding: 2px; border-radius: 999px;
+      background: var(--tint-2); border: 1px solid var(--line);
+    }
+    .clf-vtab {
+      min-height: 28px; padding: 0 10px; border: 0; border-radius: 999px;
+      background: transparent; color: var(--muted);
+      font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .clf-vtab.active {
+      background: var(--gold-soft); color: var(--gold-text);
+      box-shadow: 0 0 0 1px var(--gold-line) inset;
+    }
+    .clf-nb-stage {
+      position: relative; width: 100%; max-width: 560px; margin: 0 auto;
+      border-radius: 14px; overflow: hidden;
+      background: #0d1418; border: 1px solid rgba(214, 165, 64, 0.24);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .clf-zoom-stage .clf-nb-stage { max-width: 640px; }
+    .clf-nb-img {
+      display: block; width: 100%; height: auto;
+      background: #0d1418; cursor: zoom-in;
+    }
+    .clf-zoom-stage .clf-nb-img { cursor: default; }
+    .clf-nb-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 7px 11px; background: rgba(13, 20, 24, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px; color: #d7dde1;
+    }
+    .clf-nb-view {
+      color: #b7c4cc; line-height: 1.3; flex: 1 1 180px; min-width: 0;
+    }
+    .clf-nb-code {
+      flex: none; padding: 2px 8px; border-radius: 999px;
+      background: rgba(214, 165, 64, 0.16); border: 1px solid rgba(214, 165, 64, 0.4);
+      color: #f3d284; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .clf-ref-toggle {
+      margin-top: 8px; width: 100%; justify-content: center; font-size: 12px !important;
+    }
+    .clf-grid-stage {
+      position: relative; width: 100%; max-width: 640px; margin: 0 auto;
+      border-radius: 14px; overflow: hidden;
+      background: #0d1418; border: 1px solid rgba(214, 165, 64, 0.24);
+    }
+    .clf-grid-img {
+      display: block; width: 100%; height: auto; background: #0d1418;
+    }
+    .clf-grid-overlay {
+      position: absolute; inset: 0; display: grid;
+      grid-template-rows: repeat(var(--clf-rows, 2), minmax(0, 1fr));
+      grid-template-columns: repeat(var(--clf-cols, 2), minmax(0, 1fr));
+    }
+    .clf-grid-cell {
+      position: relative; display: flex; align-items: flex-end; justify-content: center;
+      padding: 5px; border: 1px solid rgba(255, 255, 255, 0.07);
+      background: transparent; cursor: pointer; text-align: center;
+      transition: background 0.14s, box-shadow 0.14s;
+    }
+    .clf-grid-cell:hover {
+      background: rgba(214, 165, 64, 0.08);
+    }
+    .clf-grid-cell.active {
+      box-shadow: inset 0 0 0 2px rgba(214, 165, 64, 0.92);
+      background: rgba(214, 165, 64, 0.07);
+    }
+    .clf-grid-pill {
+      display: inline-block; max-width: 100%; padding: 2px 7px; border-radius: 999px;
+      background: rgba(11, 16, 20, 0.86); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f3f1ee; font-size: 10.5px; font-weight: 700; line-height: 1.25;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .clf-grid-cell.active .clf-grid-pill {
+      background: rgba(214, 165, 64, 0.94); border-color: #f3d284; color: #16130e;
+    }
+    .clf-sw.art { background: #e03131; }
+    .clf-sw.vein { background: #2f74d0; }
+    .clf-sw.nerv { background: #facc15; }
+    .clf-nv-wrap {
+      margin-top: 10px; padding: 11px 12px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--line);
+    }
+    .clf-nv-title {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--gold-text); margin-bottom: 8px;
+    }
+    .clf-nv-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px;
+    }
+    @media (min-width: 540px) {
+      .clf-nv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .clf-nv-card {
+      padding: 8px 10px; border-radius: 11px;
+      background: var(--inset); border: 1px solid var(--line);
+      border-left: 3px solid var(--line-2);
+      font-size: 12.5px; line-height: 1.42; color: var(--text-2);
+    }
+    .clf-nv-card.bone { border-left-color: var(--text-2); }
+    .clf-nv-card.lig { border-left-color: var(--blue); }
+    .clf-nv-card.art { border-left-color: #e03131; }
+    .clf-nv-card.nerv { border-left-color: #eab308; }
+    .clf-nv-lbl {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text); margin-bottom: 3px;
+    }
+    .clf-nv-pearl {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: var(--gold-soft); border: 1px solid var(--gold-line);
+      font-size: 12.5px; line-height: 1.42; color: var(--text);
+    }
+    .clf-nv-pearl strong { color: var(--gold-text); }
+    .clf-zoom-nv {
+      margin: 10px 0;
+    }
 
     /* ---------- v77 · Pestaña Más ---------- */
     .more-back { padding: 10px 16px 0; }
@@ -1989,7 +2115,7 @@
               </div>
               <span class="badge" id="clf-count">24 escalas</span>
             </div>
-            <p class="card-sub">Esquemas SVG offline, equivalencia AO/OTA, criterios radiográficos, orientación clínica y envío directo a nota NOM-004.</p>
+            <p class="card-sub">Atlas anatómico HD offline (hueso, cartílago, ligamentos, arterias, venas y nervios), comparativa de subtipos, equivalencia AO/OTA, criterios radiográficos y envío directo a nota NOM-004.</p>
 
             <div class="clf-search-row">
               <div class="input-ico">
@@ -2036,16 +2162,26 @@
 
               <div class="clf-svg-box">
                 <div class="clf-svg-head">
-                  <span class="clf-svg-cap" id="clf-svg-cap">Atlas anatómico offline</span>
-                  <button type="button" class="btn btn-secondary btn-sm clf-zoom-btn" id="btn-clf-zoom" aria-label="Ampliar esquema anatómico"><svg class="ic"><use href="#i-scan"/></svg>Ampliar</button>
+                  <span class="clf-svg-cap" id="clf-svg-cap">Atlas anatómico HD offline</span>
+                  <div class="clf-head-acts">
+                    <div class="clf-vtabs" id="clf-view-tabs" role="group" aria-label="Modo de visualización del atlas">
+                      <button type="button" class="clf-vtab active" data-clf-view="hd" aria-pressed="true">Lámina HD</button>
+                      <button type="button" class="clf-vtab" data-clf-view="grid" aria-pressed="false">Comparar</button>
+                      <button type="button" class="clf-vtab" data-clf-view="svg" aria-pressed="false">SVG</button>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm clf-zoom-btn" id="btn-clf-zoom" aria-label="Ampliar esquema anatómico"><svg class="ic"><use href="#i-scan"/></svg>Ampliar</button>
+                  </div>
                 </div>
                 <div id="clf-svg-wrap"></div>
                 <div class="clf-legend" id="clf-legend">
                   <span class="clf-lg"><span class="clf-sw bone"></span>Hueso / cortical</span>
-                  <span class="clf-lg"><span class="clf-sw cart"></span>Cartílago / articulación</span>
+                  <span class="clf-lg"><span class="clf-sw cart"></span>Cartílago / fisis</span>
                   <span class="clf-lg"><span class="clf-sw fx"></span>Trazo / lesión</span>
-                  <span class="clf-lg"><span class="clf-sw ref"></span>Referencia / ligamento</span>
+                  <span class="clf-lg"><span class="clf-sw art"></span>Arterias</span>
+                  <span class="clf-lg"><span class="clf-sw vein"></span>Venas</span>
+                  <span class="clf-lg"><span class="clf-sw nerv"></span>Nervios</span>
                 </div>
+                <div id="clf-neurovasc"></div>
               </div>
 
               <div class="clf-meta-grid">
@@ -3541,7 +3677,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v80 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v81 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3590,7 +3726,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v80</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v81</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3720,9 +3856,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (110 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (111 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (110)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (111)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -3905,17 +4041,25 @@
       <div class="clf-zoom-meta">
         <span class="clf-ao" id="clf-zoom-ao">--</span>
         <span class="clf-zoom-sub" id="clf-zoom-sub-lbl">--</span>
+        <div class="clf-vtabs" id="clf-zoom-view-tabs" role="group" aria-label="Modo de visualización ampliado" style="margin-left:auto">
+          <button type="button" class="clf-vtab active" data-clf-view="hd" aria-pressed="true">Lámina HD</button>
+          <button type="button" class="clf-vtab" data-clf-view="grid" aria-pressed="false">Comparar</button>
+          <button type="button" class="clf-vtab" data-clf-view="svg" aria-pressed="false">SVG</button>
+        </div>
       </div>
       <div class="clf-zoom-stage">
         <div id="clf-zoom-svg-wrap"></div>
         <div class="clf-legend">
           <span class="clf-lg"><span class="clf-sw bone"></span>Hueso / cortical</span>
-          <span class="clf-lg"><span class="clf-sw cart"></span>Cartílago / articulación</span>
+          <span class="clf-lg"><span class="clf-sw cart"></span>Cartílago / fisis</span>
           <span class="clf-lg"><span class="clf-sw fx"></span>Trazo / lesión</span>
-          <span class="clf-lg"><span class="clf-sw ref"></span>Referencia / ligamento</span>
+          <span class="clf-lg"><span class="clf-sw art"></span>Arterias</span>
+          <span class="clf-lg"><span class="clf-sw vein"></span>Venas</span>
+          <span class="clf-lg"><span class="clf-sw nerv"></span>Nervios</span>
         </div>
       </div>
       <div class="clf-zoom-subs" id="clf-zoom-subtypes" role="tablist" aria-label="Comparar subtipos"></div>
+      <div id="clf-zoom-neurovasc"></div>
       <div class="clf-box"><strong>Criterios clave:</strong> <span id="clf-zoom-crit">--</span></div>
     </div>
   </div>
@@ -3935,8 +4079,8 @@
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "80",
-      versionLabel: "v80 Intuitiva",
+      version: "81",
+      versionLabel: "v81 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",
@@ -17645,7 +17789,12 @@
           get "capNoteText"() { return capNoteText; },
           get "clfFilter"() { return clfFilter; },
           get "clfNoteText"() { return clfNoteText; },
+          get "CLF_ANATOMY"() { return CLF_ANATOMY; },
+          get "clfAtlasSrc"() { return clfAtlasSrc; },
+          get "clfRender"() { return clfRender; },
+          get "clfRenderNeurovasc"() { return clfRenderNeurovasc; },
           get "clfRenderSvg"() { return clfRenderSvg; },
+          get "clfRenderVisual"() { return clfRenderVisual; },
           get "clfSelect"() { return clfSelect; },
           get "clfState"() { return clfState; },
           get "collectAnonymizedClinicalPayload"() { return collectAnonymizedClinicalPayload; },
@@ -19059,7 +19208,99 @@
         return `<svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" class="clf-svg" role="img" aria-label="${aria}">${defs}${body}</svg>`;
       }
 
-      const clfState = { region: "all", query: "", id: "garden", subIdx: 0, lat: "" };
+      const CLF_ANATOMY = {"ao-ota":{"grid":"1x3","rows":1,"cols":3,"panels":["ao-a","ao-b","ao-c"],"captions":["Tipo A · Trazo simple (2 fragm.)","Tipo B · En cuña / ala de mariposa","Tipo C · Segmentaria / conminuta"],"hasRef":false,"view":"Vista longitudinal de diáfisis de hueso largo (cortical, canal medular y paquete neurovascular vecino)","bone":"Cortical diafisaria medial y lateral, canal endomedular, periostio circunferencial y zona de contacto cortical tras reducción.","lig":"Envoltura perióstica (bisagra biológica), membrana interósea y tabiques intermusculares contiguos.","vessels":"Arteria nutricia endóstica (ingresa por el agujero nutricio), red arterial perióstica circunferencial y arteria/vena principales del compartimento adyacente.","nerves":"Tronco nervioso periférico adyacente al segmento diafisario (radial en húmero, peroneo profundo/tibial en tibia) vulnerable a tracción o atrapamiento.","pearl":"En Tipo C (segmentaria/conminuta) se interrumpe la arteria nutricia y el fragmento intermedio depende 100 % de la irrigación perióstica: preservar partes blandas con fijación biológica."},"gustilo":{"grid":"2x3","rows":2,"cols":3,"panels":["gustilo-1","gustilo-2","gustilo-3a","gustilo-3b","gustilo-3c","gustilo-ref"],"captions":["Tipo I · Herida < 1 cm","Tipo II · Herida 1–10 cm","Tipo IIIA · > 10 cm con cobertura","Tipo IIIB · Sin cobertura / periostio","Tipo IIIC · Lesión arterial mayor","Referencia neurovascular íntegra"],"hasRef":true,"view":"Corte anatómico anteromedial-oblicuo de pierna (piel, fascia, compartimentos, tibia/peroné y paquetes tibiales)","bone":"Borde anterior y cara anteromedial subcutánea de la tibia (sin cobertura muscular directa), peroné y periostio tibial.","lig":"Piel, tejido celular subcutáneo, fascia crural profunda, membrana interósea y compartimentos musculares anterior y posterior.","vessels":"Arterias tibiales anterior y posterior, arteria peronea, venas comitantes, vena safena magna y red perióstica tibial.","nerves":"Nervio tibial posterior (sensibilidad plantar/flexión dedos), nervio peroneo profundo (1.er espacio interdigital/dorsiflexión) y nervio peroneo superficial.","pearl":"Gustilo IIIC se define por cualquier lesión arterial que requiere reparación para salvar la extremidad; explorar pulsos, llenado capilar e índice tobillo-brazo (< 0.9) desde el ingreso."},"tscherne":{"grid":"2x2","rows":2,"cols":2,"panels":["tscherne-0","tscherne-1","tscherne-2","tscherne-3"],"captions":["C0 · Lesión blanda mínima","C1 · Abrasión / contusión leve","C2 · Contusión profunda / flictenas","C3 · Aplastamiento / compartimental"],"hasRef":false,"view":"Corte anatómico transversal-oblicuo de pierna (piel, dermis, fascia, 4 compartimentos y paquete tibial)","bone":"Diáfisis tibial y peronea, bordes cortantes de fragmentos óseos que comprimen la dermis desde el interior.","lig":"Epidermis/dermis (zona de flictenas serosas o hemorrágicas), fascia profunda inextensible y tabiques intermusculares (4 compartimentos).","vessels":"Plexo vascular subdérmico (isquemia cutánea), arterias tibiales anterior y posterior, arteria peronea y venas profundas.","nerves":"Nervio peroneo profundo (compartimento anterior — hipoestesia en 1.er espacio interdigital), nervio peroneo superficial y nervio tibial posterior.","pearl":"En C2–C3 el edema dentro de los compartimentos cerrados y las flictenas hemorrágicas obligan a vigilancia horaria de síndrome compartimental y fijación temporal («span-scan-plan»)."},"neer":{"grid":"2x2","rows":2,"cols":2,"panels":["neer-1","neer-2","neer-3","neer-4"],"captions":["1 parte · Mínimo desplazamiento","2 partes · 1 segmento desplazado","3 partes · Cuello + tuberosidad","4 partes / Fx-luxación"],"hasRef":false,"view":"Vista anterior del hombro (húmero proximal en 4 segmentos, manguito rotador y vasos/nervios axilares)","bone":"4 segmentos de Neer: cabeza humeral (cuello anatómico), troquíter, troquín y diáfisis (cuello quirúrgico); calcar medial y corredera bicipital.","lig":"Tendones del manguito rotador (supraespinoso tracciona el troquíter en superior-posterior; subescapular tracciona el troquín medialmente; pectoral mayor medializa la diáfisis).","vessels":"Arteria axilar → arteria circunfleja humeral posterior (principal irrigación de la cabeza humeral) y arteria circunfleja humeral anterior (rama ascendente/arqueada); vena axilar.","nerves":"Nervio axilar (rodea el cuello quirúrgico por el espacio cuadrangular — explorar sensibilidad del parche deltoideo y abducción) y plexo braquial/musculocutáneo.","pearl":"Un calcar medial intacto (> 8 mm de bisagra) y la preservación de la arteria circunfleja humeral posterior determinan la viabilidad cefálica frente al alto riesgo de necrosis avascular en Neer 4 partes."},"mason":{"grid":"2x2","rows":2,"cols":2,"panels":["mason-1","mason-2","mason-3","mason-4"],"captions":["Tipo I · Marginal no desplazada","Tipo II · Marginal desplazada >= 2 mm","Tipo III · Conminuta total","Tipo IV · Con luxación de codo"],"hasRef":false,"view":"Vista anterolateral del codo (articulación radiocapitelar, ulnohumeral, ligamento anular y nervio interóseo posterior)","bone":"Cúpula y cuello radial, zona de seguridad lateral (90°–110° sin contacto radiocubital proximal), capitellum y apófisis coronoides cubital.","lig":"Ligamento anular, complejo ligamentario colateral lateral (LUCL), colateral medial (LCM) y membrana interósea (descartar Essex-Lopresti en Mason III).","vessels":"Arteria braquial (fosa antecubital) bifurcándose en arteria radial y arteria cubital, arteria recurrente radial y venas braquiales/radiales.","nerves":"Nervio radial dividiéndose frente al cuello radial en nervio interóseo posterior (NIP — cruza la arcada de Frohse en el supinador; explorar extensión de dedos/pulgar) y rama sensitiva radial; nervio mediano medial.","pearl":"El NIP corre a escasos milímetros anterior-lateral al cuello radial: la pronación del antebrazo lo aleja del campo en el abordaje lateral (Kocher/Kaplan). En Mason IV buscar tríada terrible."},"fernandez":{"grid":"2x3","rows":2,"cols":3,"panels":["fernandez-1","fernandez-2","fernandez-3","fernandez-4","fernandez-5","fernandez-ref"],"captions":["Tipo I · Flexión metafisaria (Colles)","Tipo II · Cizallamiento (Barton)","Tipo III · Compresión (Die-punch)","Tipo IV · Avulsión / fx-luxación","Tipo V · Alta energía combinada","Referencia neurovascular íntegra"],"hasRef":true,"view":"Vista volar-oblicua de muñeca (radio distal, cúbito distal, carpo proximal, túnel carpiano, vasos y nervio mediano)","bone":"Estiloides radial, fosas escafoidea y semilunar del radio distal, escotadura sigmoidea (ARCD), tubérculo de Lister dorsal y estiloides cubital.","lig":"Ligamentos radiocarpianos volares (radiolunar largo/corto, radioescafocapitado), complejo fibrocartílago triangular (FCT) y retináculo flexor.","vessels":"Arteria radial (canal del pulso → tabaquera anatómica), arteria cubital (canal de Guyon), arco palmar y venas comitantes.","nerves":"Nervio mediano (túnel del carpo — vigilar síndrome agudo del túnel carpiano), nervio cubital (canal de Guyon) y rama sensitiva superficial del nervio radial (dorso-radial).","pearl":"En Fernández II (Barton volar) y V (alta energía), el desplazamiento palmar o edema agudo comprime directamente el nervio mediano: documentar discriminación de 2 puntos y oposición del pulgar antes de reducir."},"herbert":{"grid":"2x2","rows":2,"cols":2,"panels":["herbert-a","herbert-b","herbert-c","herbert-d"],"captions":["Tipo A · Aguda estable","Tipo B · Aguda inestable (riesgo NAV)","Tipo C · Retardo de consolidación","Tipo D · Seudoartrosis / joroba"],"hasRef":false,"view":"Vista dorsorradial del carpo (escafoides, tabaquera anatómica y vascularización arterial retrógrada)","bone":"Polo proximal (80 % cubierto de cartílago), cintura del escafoides, polo distal, tubérculo escafoideo, semilunar y radio distal.","lig":"Ligamento escafolunar (estabilizador clave; su lesión o fractura inestable induce deformidad DISI) y ligamentos radioescafocapitado/palmares.","vessels":"Arteria radial en la tabaquera anatómica → rama carpiana dorsal que ingresa por la cresta dorsal (aporta 70–80 % del flujo RETRÓGRADO al polo proximal) y rama palmar al polo distal.","nerves":"Rama sensitiva superficial del nervio radial (cruza superficialmente la tabaquera anatómica — alto riesgo de neuroma en abordaje dorsorradial) y rama palmar cutánea del mediano.","pearl":"Al ser la irrigación del polo proximal estrictamente retrógrada desde la cresta dorsal, toda fractura proximal o desplazada (Herbert B2–B3) conlleva altísimo riesgo de seudoartrosis y necrosis avascular."},"tile":{"grid":"2x2","rows":2,"cols":2,"panels":["tile-a","tile-b1","tile-b2","tile-c"],"captions":["Tile A · Estable (anillo íntegro)","Tile B1 · Libro abierto (APC II)","Tile B2–B3 · Compresión lateral (LC)","Tile C · Inestable vertical (VS)"],"hasRef":false,"view":"Vista anteroposterior del anillo pélvico (complejo sacroilíaco, sínfisis, vasos ilíacos y plexo lumbosacro)","bone":"Sínfisis del pubis, ramas ilio e isquiopúbicas, alas ilíacas, articulaciones sacroilíacas, alas y forámenes del sacro.","lig":"Complejo ligamentario sacroilíaco posterior (máximo estabilizador vertical), sacroilíacos anteriores, sacroespinoso, sacrotuberoso y piso pélvico.","vessels":"Plexo venoso presacro y perivesical (~80 % del sangrado pélvico), arteria/vena ilíacas internas, arteria glútea superior (escotadura ciática mayor), pudenda interna y anastomosis corona mortis (sobre rama púbica superior).","nerves":"Tronco lumbosacro (L4–L5 sobre ala sacra anterior), plexo sacro (S1–S4), nervio ciático y nervio obturador (en riesgo por ramas púbicas desplazadas).","pearl":"En Tile B1 (libro abierto) y Tile C (cizallamiento vertical), el aumento del volumen pélvico y la ruptura del plexo venoso presacro / arteria glútea superior causan choque hemorrágico letal: colocar faja pélvica sobre trocánteres mayores."},"garden":{"grid":"2x2","rows":2,"cols":2,"panels":["garden-1","garden-2","garden-3","garden-4"],"captions":["Garden I · Incompleta / valgo","Garden II · Completa no desplazada","Garden III · Parcial en varo","Garden IV · Desplazada completa"],"hasRef":false,"view":"Vista coronal anterior de cadera derecha con cápsula abierta y trabéculas cefalocervicales","bone":"Cabeza femoral, cuello femoral subcapital, trabéculas mediales primarias de compresión (ángulo normal ~160°), calcar medial, trocánter mayor y menor.","lig":"Cápsula articular anterior/posterior (intracapsular — taponamiento por hemartrosis), retináculo de Weitbrecht y ligamento redondo.","vessels":"Arteria circunfleja femoral medial (ACFM) → vasos retinaculares posterosuperiores (arteria epifisaria lateral: aporta >80 % de la cabeza femoral), arteria del ligamento redondo (foveal), arteria y vena femorales.","nerves":"Nervio ciático (posterior al acetábulo/isquion), nervio femoral (anterior-medial) y nervio obturador.","pearl":"La disrupción de los vasos retinaculares posterosuperiores en Garden III–IV eleva el riesgo de necrosis avascular (>20–50 %) y seudoartrosis; define RAFI urgente en joven vs artroplastia en adulto mayor."},"pauwels":{"grid":"1x3","rows":1,"cols":3,"panels":["pauwels-1","pauwels-2","pauwels-3"],"captions":["Tipo I · Ángulo < 30° (compresión)","Tipo II · Ángulo 30°–50° (mixto)","Tipo III · Ángulo > 50° (cizallamiento)"],"hasRef":false,"view":"Vista coronal anterior de fémur proximal (orientación biomecánica del trazo cervical y aporte vascular)","bone":"Línea horizontal de referencia, cuello femoral medio/basicervical, cortical inferior (calcar medial) y cabeza femoral.","lig":"Cápsula articular anterior y posterior, retináculo posterosuperior (bisagra vascular).","vessels":"Arteria circunfleja femoral medial (ACFM) y sus ramas retinaculares posterosuperiores/inferiores, arteria del ligamento redondo, arteria y vena femorales.","nerves":"Nervio femoral (medial) y nervio ciático (posterior al isquion).","pearl":"En Pauwels III (>50°, típico de alta energía en jóvenes), las fuerzas verticales de cizallamiento rompen el retináculo posterosuperior y hacen fallar los tornillos canulados aislados: considerar DHS + antirrotacional o placa de sostén medial."},"ao31a":{"grid":"1x3","rows":1,"cols":3,"panels":["ao31a-1","ao31a-2","ao31a-3"],"captions":["31A1 · Pertrocantérea simple","31A2 · Multifragmentaria (calcar)","31A3 · Oblicuidad inversa (pared lat.)"],"hasRef":false,"view":"Vista anterior de región trocantérea extracapsular (calcar medial, pared lateral y ramas de femoral profunda)","bone":"Trocánter mayor, cresta del vasto externo (pared lateral >20.5 mm crítica), trocánter menor (soporte posteromedial/calcar) y región subtrocantérea.","lig":"Cápsula articular íntegra (fractura extracapsular), tendón del psoas-ilíaco (desplaza el trocánter menor medial-proximal) y glúteo medio (abduce el trocánter mayor).","vessels":"Arteria femoral profunda → arterias circunflejas femorales lateral y medial y 1.ª arteria perforante (alto riesgo de pseudoaneurisma por espícula del trocánter menor o brocado); arteria y vena femorales.","nerves":"Nervio femoral (anterior-medial) y nervio ciático (posterior).","pearl":"Al ser extracapsular, la irrigación cefálica suele conservarse (baja NAV), pero la pared lateral <20.5 mm (31A2) o rota (31A3 oblicuidad inversa) contraindica DHS aislado: requiere clavo cefalomedular."},"pipkin":{"grid":"2x2","rows":2,"cols":2,"panels":["pipkin-1","pipkin-2","pipkin-3","pipkin-4"],"captions":["Tipo I · Inferior a la fóvea","Tipo II · Superior a la fóvea (carga)","Tipo III · Cabeza + cuello femoral","Tipo IV · Cabeza + pared acetabular"],"hasRef":false,"view":"Vista posterior-oblicua de cadera con luxación posterior, cabeza femoral, fóvea y nervio ciático","bone":"Cabeza femoral, fóvea capitis (inserción del ligamento redondo), zona superior de carga, cuello femoral y pared/ceja posterior acetabular.","lig":"Ligamento redondo (roto en luxación), cápsula posterior desgarrada y músculos rotadores externos cortos.","vessels":"Rama profunda de la arteria circunfleja femoral medial (ACFM, cruza posterior al obturador externo), arteria del ligamento redondo (seccionada) y arteria glútea inferior.","nerves":"Nervio ciático (desciende inmediatamente posterior a la pared acetabular — lesionado en 10–20 % de luxaciones posteriores; explorar división peronea común: dorsiflexión del tobillo/hallux).","pearl":"Reducción urgente (<6 h) para reducir NAV; en Pipkin III evitar maniobras cerradas bruscas por riesgo de desplazar el cuello. Siempre documentar exploración del nervio ciático antes y después de reducir."},"schatzker":{"grid":"2x3","rows":2,"cols":3,"panels":["schatzker-1","schatzker-2","schatzker-3","schatzker-4","schatzker-5","schatzker-6"],"captions":["Tipo I · Split lateral puro","Tipo II · Split + hundimiento lat.","Tipo III · Hundimiento central lat.","Tipo IV · Platillo medial (alta energía)","Tipo V · Bicondílea","Tipo VI · Disociación metafisodiafisaria"],"hasRef":false,"view":"Vista anterior de rodilla y tibia proximal (platillos tibiales, cabeza del peroné, arteria poplítea y nervio peroneo común)","bone":"Platillo tibial lateral (convexo), platillo tibial medial (cóncavo, mayor soporte de carga), eminencia intercondílea (espinas), tuberosidad tibial anterior y cabeza del peroné.","lig":"Meniscos lateral y medial (frecuente atrapamiento meniscal en tipos I–II), ligamentos colaterales LCM/LCL, LCA/LCP y cápsula articular.","vessels":"Arteria y vena poplíteas bifurcándose en tronco tibioperoneo y arteria tibial anterior (perfora la membrana interósea fija bajo la metáfisis — máximo riesgo de lesión/oclusión en Schatzker IV–VI).","nerves":"Nervio peroneo común (rodea el cuello del peroné — riesgo de pie caído e hipoestesia dorsal) y nervio tibial posterior (junto al paquete poplíteo).","pearl":"Schatzker IV (platillo medial) suele representar una luxación de rodilla reducida espontáneamente: obliga a descartar lesión de arteria poplítea (ITB/angioTAC), nervio peroneo y síndrome compartimental."},"ao33":{"grid":"1x3","rows":1,"cols":3,"panels":["ao33-a","ao33-b","ao33-c"],"captions":["33A · Extraarticular (supracondílea)","33B · Articular parcial / Hoffa","33C · Articular completa (T / Y)"],"hasRef":false,"view":"Vista anterolateral-oblicua de fémur distal y fosa poplítea (cóndilos, inserción de gastrocnemios y paquete poplíteo)","bone":"Metáfisis supracondílea, cóndilos femorales medial y lateral, tróclea femoral, escotadura intercondílea y tubérculo del aductor.","lig":"Origen de las cabezas medial y lateral del gastrocnemio (flexionan el fragmento distal en recurvatum), ligamentos cruzados (LCA/LCP) y colaterales.","vessels":"Arteria femoral superficial saliendo por el hiato aductor → arteria y vena poplíteas aplicadas a la cortical posterior femoral (y arterias geniculares superiores) — alto riesgo de lesión por desplazamiento en recurvatum.","nerves":"Nervio ciático dividiéndose en nervio tibial y nervio peroneo común en el hueco poplíteo.","pearl":"La tracción posterior del gastrocnemio flexiona el fragmento distal hacia la arteria poplítea; en 33B3 (fractura coronal de Hoffa) la TAC es indispensable porque puede ocultarse en la AP simple."},"ruedi":{"grid":"1x3","rows":1,"cols":3,"panels":["ruedi-1","ruedi-2","ruedi-3"],"captions":["Tipo I · Fisura sin desplazamiento","Tipo II · Desplazada sin conminución","Tipo III · Conminución e impactación"],"hasRef":false,"view":"Vista anterior de tibia distal y mortaja (plafond tibial, fragmentos clásicos y paquete tibial anterior)","bone":"Plafond tibial distal, 3 fragmentos clásicos (Chaput anterolateral, Volkmann posterolateral y maléolo medial), tubérculo de Tillaux y peroné distal.","lig":"Envoltura cutánea anteromedial delgada (alto riesgo de necrosis/infección), sindesmosis tibioperonea distal (AITFL/PITFL) y retináculo extensor.","vessels":"Arteria tibial anterior → arteria pedia (cruza directamente sobre la cara anterior del pilón tibial), arteria tibial posterior (posteromedial), rama perforante de la arteria peronea y vena safena magna.","nerves":"Nervio peroneo profundo (acompaña a la arteria tibial anterior frente al pilón), nervio peroneo superficial (anterolateral — riesgo quirúrgico) y nervio tibial posterior.","pearl":"La piel sobre el pilón tibial no tolera cirugía precoz con edema/flictenas: priorizar fijación externa en delta y esperar el signo de la arruga cutánea (~7–21 días) con planeación por TAC."},"weber":{"grid":"1x3","rows":1,"cols":3,"panels":["weber-a","weber-b","weber-c"],"captions":["Weber A · Infrasindesmal","Weber B · Transindesmal","Weber C · Suprasindesmal"],"hasRef":false,"view":"Vista anterior de mortaja tibioperonea (nivel del peroné respecto a la sindesmosis y nervios perimaleolares)","bone":"Plafond tibial, maléolo lateral (peroné distal), maléolo medial, espacio claro medial (<4 mm normal), tubérculo de Wagstaffe/Chaput y peroné proximal (Maisonneuve en C3).","lig":"Complejo sindesmal (AITFL anterior, membrana interósea, PITFL posterior), ligamento deltoideo (capas superficial y profunda) y ligamento peroneoastragalino anterior (LPAA).","vessels":"Rama perforante de la arteria peronea (cruza justo sobre la sindesmosis anterior), arteria tibial anterior (anterior a la mortaja), arteria tibial posterior (detrás del maléolo medial) y vena safena menor.","nerves":"Nervio peroneo superficial (cruza anterolateralmente sobre el tercio distal del peroné — principal nervio en riesgo en abordaje lateral), nervio sural (posterolateral), nervio tibial posterior y nervio peroneo común (proximal en Maisonneuve).","pearl":"En Weber C (y ante dolor medial sin trazo distal) siempre palpar y radiografiar el peroné proximal (Maisonneuve) y valorar la estabilidad del espacio claro medial y la sindesmosis."},"lauge":{"grid":"2x2","rows":2,"cols":2,"panels":["lauge-ser","lauge-sad","lauge-per","lauge-pab"],"captions":["SER · Supinación-Rot. Externa","SAD · Supinación-Aducción","PER · Pronación-Rot. Externa","PAB · Pronación-Abducción"],"hasRef":false,"view":"Vista anterior-oblicua de tobillo mostrando secuencia de fallas óseas/ligamentarias por mecanismo y vasos/nervios","bone":"Mortaja tibioperonea, maléolo lateral, maléolo medial (trazo vertical en SAD II vs transverso avulsivo en PER/PAB), maléolo posterior (Volkmann) y plafond medial.","lig":"Ligamentos tibioperoneos anteriores/posteriores (AITFL/PITFL), ligamento deltoideo (falla primero en pronación) y complejo lateral LPAA/LCL (falla en SAD I).","vessels":"Arteria tibial posterior (túnel del tarso detrás del maléolo medial), arteria tibial anterior (anterior a la mortaja) y rama perforante de la arteria peronea.","nerves":"Nervio tibial posterior (medial — vigilar compresión por luxofractura), nervio peroneo superficial (anterolateral) y nervio peroneo profundo (anterior).","pearl":"La diferencia crítica en guardia entre SER II (estable) y SER IV (equivalente bimaleolar inestable) radica en la integridad del complejo medial (dolor/equimosis medial o prueba de estrés gravitacional)."},"sanders":{"grid":"2x2","rows":2,"cols":2,"panels":["sanders-1","sanders-2","sanders-3","sanders-4"],"captions":["Tipo I · No desplazada (< 2 mm)","Tipo II · 2 fragmentos (1 trazo)","Tipo III · 3 fragmentos (2 trazos)","Tipo IV · >= 4 fragmentos (conminuta)"],"hasRef":false,"view":"Corte anatómico coronal del retropié a nivel del sustentaculum tali (carilla subastragalina posterior y túnel del tarso)","bone":"Carilla subastragalina posterior del calcáneo, sustentaculum tali (fragmento constante medial), pared lateral del calcáneo, cuerpo del astrágalo y maléolo lateral.","lig":"Ligamento interóseo talocalcáneo (sostiene el fragmento constante), tendones peroneos (largo y corto — atrapados lateralmente), retináculo flexor medial y tendón del flexor largo del hallux (FHL).","vessels":"Arteria tibial posterior dividiéndose en arterias plantares medial y lateral (bajo el sustentaculum tali) y arteria calcánea lateral (rama de la arteria peronea — vital para el colgajo lateral).","nerves":"Nervio tibial posterior y nervios plantares medial/lateral (lado medial en túnel tarsal) y nervio sural (lado lateral junto a tendones peroneos — principal riesgo en abordaje lateral/seno del tarso).","pearl":"El sustentaculum tali suele permanecer anclado al astrágalo (fragmento constante); el ensanchamiento lateral del calcáneo pinza los tendones peroneos y el nervio sural bajo el peroné."},"hawkins":{"grid":"2x2","rows":2,"cols":2,"panels":["hawkins-1","hawkins-2","hawkins-3","hawkins-4"],"captions":["Tipo I · No desplazada (NAV 0–13 %)","Tipo II · Lux. subtalar (NAV 20–50 %)","Tipo III · Subtalar + tibiotalar (70–100 %)","Tipo IV · + Talonavicular (~100 %)"],"hasRef":false,"view":"Vista medial-sagital del tobillo y retropié (cuello astragalino y vascularización arterial retrógrada)","bone":"Cabeza, cuello y cuerpo/cúpula del astrágalo (60–70 % cubierto de cartílago sin inserciones musculares), plafond tibial, calcáneo (subtalar) y escafoides/navicular.","lig":"Ligamento deltoideo profundo (vehiculiza la rama arterial deltoidea), ligamento interóseo del seno del tarso y cápsula talonavicular.","vessels":"Arteria tibial posterior → arteria del canal del tarso (fuente PRINCIPAL del cuerpo astragalino) y rama deltoidea (única preservada en Tipo II); arteria dorsal del pie (cuello) y arteria del seno del tarso.","nerves":"Nervio tibial posterior (posteromedial — atrapado/comprimido por el cuerpo astragalino luxado en Tipos III–IV) y nervio peroneo profundo (dorsal).","pearl":"La reducción de Tipos II–IV es emergencia ortopédica para descomprimir piel y arteria/nervio tibiales posteriores. El signo de Hawkins (radiolucencia subcondral a las 6–8 sem) indica revascularización viable."},"myerson":{"grid":"2x2","rows":2,"cols":2,"panels":["lisfranc-a","lisfranc-b1","lisfranc-b2","lisfranc-c"],"captions":["Tipo A · Incongruencia total","Tipo B1 · Parcial medial (1.er MTT)","Tipo B2 · Parcial lateral (2.º–5.º)","Tipo C1–C2 · Divergente"],"hasRef":false,"view":"Vista dorsal del mediopié (articulación tarsometatarsiana, ligamento de Lisfranc y arteria pedia/plantar profunda)","bone":"Base del 2.º metatarsiano (piedra angular encajada entre las 3 cuñas), 1.er–5.º metatarsianos, cuñas medial/intermedia/lateral, cuboides y signo de «fleck» (avulsión ósea en 2.º MTT).","lig":"Ligamento de Lisfranc (interóseo oblicuo desde cara plantar-lateral de cuña medial hasta base medial del 2.º MTT — no existe ligamento intermetatarsiano entre 1.º y 2.º MTT) y ligamentos plantares/dorsales.","vessels":"Arteria dorsal del pie (pedia) → rama plantar profunda que desciende exactamente entre la base del 1.er y 2.º metatarsiano hacia el arco plantar profundo (alto riesgo de ruptura, hemorragia y compartimental del pie).","nerves":"Nervio peroneo profundo (acompaña a la arteria pedia hacia el 1.er espacio interdigital) y ramas dorsales del nervio peroneo superficial.","pearl":"Una diástasis >2 mm entre 1.er y 2.º MTT o el signo de «fleck» exigen descartar lesión inestable de Lisfranc; la lesión de la arteria plantar profunda puede detonar síndrome compartimental del pie."},"salter":{"grid":"2x3","rows":2,"cols":3,"panels":["salter-1","salter-2","salter-3","salter-4","salter-5","salter-ref"],"captions":["Tipo I · S (a través de fisis)","Tipo II · A (fisis + metáfisis)","Tipo III · L (fisis + epífisis)","Tipo IV · T (metáfisis-fisis-epífisis)","Tipo V · R (aplastamiento fisario)","Referencia fisaria y vascular íntegra"],"hasRef":true,"view":"Corte coronal de extremo distal de hueso largo pediátrico (metáfisis, placa fisaria, epífisis y microcirculación)","bone":"Metáfisis (signo triangular de Thurston-Holland en Tipo II), placa fisaria cartilaginosa (zona germinal, proliferativa e hipertrófica — plano más débil), epífisis y superficie articular.","lig":"Periostio pediátrico grueso (bisagra estable en el lado del fragmento de Thurston-Holland), anillo pericondral de LaCroix y surco de Ranvier.","vessels":"Arterias epifisarias (nutren la capa germinal de la fisis — su daño genera barra fisaria), asas capilares metafisarias terminales, vasos pericondrales y arteria/vena periféricas adyacentes.","nerves":"Tronco nervioso periférico adyacente al segmento metafisoepifisario (p. ej. tibial/peroneo en tobillo o mediano/radial en radio distal).","pearl":"Los Tipos III y IV son intraarticulares y requieren reducción anatómica (<1–2 mm) con implantes paralelos que NO crucen la fisis; el Tipo V destruye la capa germinal con altísimo riesgo de epifisiodesis prematura."},"gartland":{"grid":"2x3","rows":2,"cols":3,"panels":["gartland-1","gartland-2a","gartland-2b","gartland-3","gartland-4","gartland-ref"],"captions":["Tipo I · No desplazada","Tipo IIA · Despl. sin rotación","Tipo IIB · Despl. + rotación","Tipo III · Desplazamiento completo","Tipo IV · Inestable multidireccional","Referencia neurovascular del codo"],"hasRef":true,"view":"Vista lateral-oblicua de codo pediátrico (húmero distal, fisis del capitellum, arteria braquial y nervios del codo)","bone":"Fosa olecraniana y coronoidea (zona metafisaria delgada), línea humeral anterior (debe cruzar tercio medio del capitellum), ángulo de Baumann y epitróclea.","lig":"Bisagra perióstica posterior (íntegra en IIA–IIB; rota completamente en III y de forma circunferencial en IV) y músculo braquial anterior (signo del hoyuelo cutáneo al perforarse).","vessels":"Arteria braquial y venas braquiales (inmediatamente anteriores a la espícula metafisaria proximal — alto riesgo de atrapamiento, espasmo o laceración en Gartland III–IV).","nerves":"Nervio mediano y nervio interóseo anterior (NIA: el MÁS lesionado en extensión — explorar signo del «OK»), nervio radial (desplazamiento posteromedial) y nervio cubital (surco epitroclear — riesgo en flexión y clavillo medial).","pearl":"Explorar SIEMPRE pulso radial, temperatura/coloración de la mano («rosada y tibia» vs «pálida y fría») y función motora de NIA (OK), radial (pulgar arriba) y cubital (abducción de dedos) antes y después de reducir."},"aospine":{"grid":"2x2","rows":2,"cols":2,"panels":["spine-a1","spine-a4","spine-b","spine-c"],"captions":["A0–A1 · Compresión / acuñamiento","A2–A4 · Estallido (muro posterior)","Tipo B · Banda de tensión (Chance)","Tipo C · Traslación / luxofractura"],"hasRef":false,"view":"Vista sagital-oblicua cutaway de segmento toracolumbar (cuerpos vertebrales, muro posterior, canal medular y PLC)","bone":"Platillos vertebrales superior/inferior, muro posterior vertebral (clave entre A1 y A3–A4), pedículos, láminas, apófisis espinosas y canal vertebral.","lig":"Complejo ligamentario posterior (PLC: supraespinoso, interespinoso, ligamento amarillo y cápsulas facetarias — pilar de estabilidad), LLA y LLP.","vessels":"Arteria espinal anterior, arterias segmentarias y radiculomedular magna (arteria de Adamkiewicz, T8–L2 izq.), plexo venoso epidural de Batson y aorta abdominal anterior.","nerves":"Médula espinal distal, cono medular (nivel L1), cola de caballo (cauda equina) y raíces nerviosas emergiendo por los forámenes intervertebrales.","pearl":"Evaluar SIEMPRE el muro posterior en TAC (retropulsión en A3–A4), la integridad del PLC en RM (B2) y la exploración neurológica completa con escala ASIA (incluyendo sensibilidad perianal y tono esfinteriano)."},"anderson":{"grid":"1x3","rows":1,"cols":3,"panels":["odont-1","odont-2","odont-3"],"captions":["Tipo I · Punta (ligamento alar)","Tipo II · Base / cuello (hipovascular)","Tipo III · Cuerpo de C2 (esponjoso)"],"hasRef":false,"view":"Vista anterior-oblicua cutaway del complejo occipitocervical C1–C2 (odontoides, ligamentos, arterias vertebrales y médula)","bone":"Apófisis odontoides (punta, cuello/base y cuerpo de C2), masas laterales del atlas (C1), facetas articulares superiores de C2 y forámenes transversos.","lig":"Ligamentos alares (insertados en la punta de la odontoides — avulsión en Tipo I), ligamento transverso del atlas (mantiene estable la articulación atloaxoidea) y membrana tectoria.","vessels":"Arterias vertebrales bilaterales ascendiendo por los forámenes transversos de C2 y curvándose en C1 (riesgo de disección) y arterias ascendentes de la odontoides (zona divisoria hipovascular en la base = Tipo II).","nerves":"Médula espinal cervical alta / unión bulbomedular (inmediatamente posterior a la odontoides y ligamento transverso) y raíces nerviosas C2 (nervio occipital mayor).","pearl":"El Tipo II es el más frecuente (~60 %) y con mayor tasa de seudoartrosis por ubicarse en la zona divisoria hipovascular del cuello odontoideo; el Tipo I obliga a descartar inestabilidad occipitoatloidea."}};
+
+      const clfState = { region: "all", query: "", id: "garden", subIdx: 0, lat: "", view: "hd", showRef: false };
+
+      function clfGetAnatomy(clsId) {
+        return CLF_ANATOMY[clsId] || null;
+      }
+
+      function clfAtlasSrc(cls, sub, opts) {
+        const o = opts || {};
+        const anat = clfGetAnatomy(cls.id);
+        if (!anat) return "";
+        if (o.full) return "./atlas/" + cls.id + "-full.webp";
+        if (o.ref && anat.hasRef) return "./atlas/" + cls.id + "-ref.webp";
+        const key = (sub && sub.svgKey) || anat.panels[0] || "";
+        return key ? "./atlas/" + key + ".webp" : "";
+      }
+
+      function clfRenderNeurovasc(cls, compact) {
+        const a = clfGetAnatomy(cls && cls.id);
+        if (!a) return "";
+        if (compact) {
+          return '<div class="clf-nv-wrap clf-zoom-nv">' +
+            '<div class="clf-nv-title">Referencias anatómicas · vasos y nervios</div>' +
+            '<div class="clf-nv-grid">' +
+              '<div class="clf-nv-card art"><div class="clf-nv-lbl"><span class="clf-sw art"></span>Vasos en riesgo</div>' + escapeHtml(a.vessels) + '</div>' +
+              '<div class="clf-nv-card nerv"><div class="clf-nv-lbl"><span class="clf-sw nerv"></span>Nervios en riesgo</div>' + escapeHtml(a.nerves) + '</div>' +
+            '</div>' +
+            '<div class="clf-nv-pearl"><strong>Perla anatómica:</strong> ' + escapeHtml(a.pearl) + '</div>' +
+          '</div>';
+        }
+        return '<div class="clf-nv-wrap">' +
+          '<div class="clf-nv-title">Referencias anatómicas · vasos y nervios en riesgo</div>' +
+          '<div class="clf-nv-grid">' +
+            '<div class="clf-nv-card bone"><div class="clf-nv-lbl"><span class="clf-sw bone"></span>Reparos óseos</div>' + escapeHtml(a.bone) + '</div>' +
+            '<div class="clf-nv-card lig"><div class="clf-nv-lbl"><span class="clf-sw cart"></span>Ligamentos y partes blandas</div>' + escapeHtml(a.lig) + '</div>' +
+            '<div class="clf-nv-card art"><div class="clf-nv-lbl"><span class="clf-sw art"></span>Vascularización en riesgo</div>' + escapeHtml(a.vessels) + '</div>' +
+            '<div class="clf-nv-card nerv"><div class="clf-nv-lbl"><span class="clf-sw nerv"></span>Nervios en riesgo</div>' + escapeHtml(a.nerves) + '</div>' +
+          '</div>' +
+          '<div class="clf-nv-pearl"><strong>Perla anatómica en guardia:</strong> ' + escapeHtml(a.pearl) + '</div>' +
+        '</div>';
+      }
+
+      function clfRenderVisual(cls, sub, pfx) {
+        const mode = clfState.view || "hd";
+        const anat = clfGetAnatomy(cls && cls.id);
+        if (mode === "svg" || !anat) {
+          return clfRenderSvg(cls, sub, pfx);
+        }
+        if (mode === "grid") {
+          const src = clfAtlasSrc(cls, sub, { full: true });
+          const cells = anat.panels.map((pk, idx) => {
+            const isRef = anat.hasRef && idx === anat.panels.length - 1;
+            const isActive = isRef ? !!clfState.showRef : (!clfState.showRef && idx === clfState.subIdx);
+            const cap = anat.captions[idx] || pk;
+            const attr = isRef ? 'data-grid-ref="1"' : 'data-grid-sub="' + idx + '"';
+            return '<button type="button" class="clf-grid-cell' + (isActive ? ' active' : '') + '" ' + attr + ' aria-label="' + escapeHtml(cap) + '"><span class="clf-grid-pill">' + escapeHtml(cap) + '</span></button>';
+          }).join("");
+          return '<div class="clf-grid-stage" data-clf-fallback="' + escapeHtml(pfx) + '">' +
+            '<img class="clf-grid-img" src="' + escapeHtml(src) + '" alt="' + escapeHtml(cls.name + " — comparativa anatómica completa") + '" decoding="async" />' +
+            '<div class="clf-grid-overlay" style="--clf-rows:' + anat.rows + ';--clf-cols:' + anat.cols + '">' + cells + '</div>' +
+          '</div>' +
+          '<div class="clf-nb-bar" style="max-width:640px;margin:0 auto;border-radius:0 0 12px 12px">' +
+            '<span class="clf-nb-view">' + escapeHtml(anat.view) + ' · Toca cualquier panel para seleccionarlo</span>' +
+            '<span class="clf-nb-code">' + escapeHtml(anat.grid) + '</span>' +
+          '</div>';
+        }
+        const showRef = !!(clfState.showRef && anat.hasRef);
+        const src = clfAtlasSrc(cls, sub, { ref: showRef });
+        const badgeTxt = showRef ? "Anatomía íntegra" : (sub ? sub.code : "");
+        const altTxt = cls.name + " — " + (showRef ? "referencia neurovascular íntegra" : (sub ? sub.label : ""));
+        const refBtn = anat.hasRef
+          ? '<button type="button" class="btn btn-secondary btn-sm clf-ref-toggle" data-clf-reftoggle="1">' +
+              (showRef ? "Volver al trazo de fractura (" + escapeHtml(sub.code) + ")" : "Ver anatomía neurovascular íntegra de referencia") +
+            '</button>'
+          : "";
+        return '<div class="clf-nb-stage" data-clf-fallback="' + escapeHtml(pfx) + '">' +
+          '<img class="clf-nb-img" src="' + escapeHtml(src) + '" alt="' + escapeHtml(altTxt) + '" decoding="async" data-clf-openzoom="' + (pfx === "m" ? "1" : "0") + '" />' +
+          '<div class="clf-nb-bar">' +
+            '<span class="clf-nb-view">' + escapeHtml(anat.view) + '</span>' +
+            '<span class="clf-nb-code">' + escapeHtml(badgeTxt) + '</span>' +
+          '</div>' +
+        '</div>' + refBtn;
+      }
+
+      function clfSyncViewTabs() {
+        const mode = clfState.view || "hd";
+        document.querySelectorAll("[data-clf-view]").forEach((b) => {
+          const on = b.dataset.clfView === mode;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
 
       function clfGetById(id) {
         return FRACTURE_CLASSIFICATIONS.find((c) => c.id === id) || FRACTURE_CLASSIFICATIONS[0];
@@ -19088,7 +19329,9 @@
         if ($("clf-zoom-ao")) $("clf-zoom-ao").textContent = sub.ao;
         if ($("clf-zoom-sub-lbl")) $("clf-zoom-sub-lbl").textContent = sub.label;
         if ($("clf-zoom-crit")) $("clf-zoom-crit").textContent = sub.criteria;
-        if ($("clf-zoom-svg-wrap")) $("clf-zoom-svg-wrap").innerHTML = clfRenderSvg(cls, sub, "z");
+        if ($("clf-zoom-svg-wrap")) $("clf-zoom-svg-wrap").innerHTML = clfRenderVisual(cls, sub, "z");
+        if ($("clf-zoom-neurovasc")) $("clf-zoom-neurovasc").innerHTML = clfRenderNeurovasc(cls, true);
+        clfSyncViewTabs();
         if ($("clf-zoom-subtypes")) {
           $("clf-zoom-subtypes").innerHTML = cls.subtypes.map((s, idx) =>
             '<button type="button" class="clf-st-btn' + (idx === clfState.subIdx ? " active" : "") + '" data-subidx="' + idx + '">' + escapeHtml(s.code) + '</button>'
@@ -19100,6 +19343,7 @@
         const cls = clfGetById(clsId);
         clfState.id = cls.id;
         clfState.subIdx = Math.max(0, Math.min(cls.subtypes.length - 1, subIdx || 0));
+        clfState.showRef = false;
         clfRender();
       }
 
@@ -19147,8 +19391,10 @@
           ).join("");
         }
 
-        if ($("clf-svg-wrap")) $("clf-svg-wrap").innerHTML = clfRenderSvg(cls, sub, "m");
+        if ($("clf-svg-wrap")) $("clf-svg-wrap").innerHTML = clfRenderVisual(cls, sub, "m");
         if ($("clf-svg-cap")) $("clf-svg-cap").textContent = cls.bone + " · " + sub.code;
+        if ($("clf-neurovasc")) $("clf-neurovasc").innerHTML = clfRenderNeurovasc(cls, false);
+        clfSyncViewTabs();
         clfSyncZoomModal(cls, sub);
         if ($("clf-sub-ao")) $("clf-sub-ao").textContent = sub.ao;
         if ($("clf-sub-risk")) $("clf-sub-risk").textContent = sub.riskText;
@@ -19215,9 +19461,56 @@
             const b = e.target.closest("button[data-subidx]");
             if (!b) return;
             clfState.subIdx = parseInt(b.dataset.subidx, 10) || 0;
+            clfState.showRef = false;
             clfRender();
           });
         }
+        ["clf-view-tabs", "clf-zoom-view-tabs"].forEach((tid) => {
+          const el = $(tid);
+          if (!el) return;
+          el.addEventListener("click", (e) => {
+            const b = e.target.closest("button[data-clf-view]");
+            if (!b) return;
+            clfState.view = b.dataset.clfView || "hd";
+            if (clfState.view !== "hd") clfState.showRef = false;
+            clfRender();
+          });
+        });
+        ["clf-svg-wrap", "clf-zoom-svg-wrap"].forEach((wid) => {
+          const w = $(wid);
+          if (!w) return;
+          w.addEventListener("click", (e) => {
+            const gSub = e.target.closest("button[data-grid-sub]");
+            if (gSub) {
+              clfState.subIdx = parseInt(gSub.dataset.gridSub, 10) || 0;
+              clfState.showRef = false;
+              clfState.view = "hd";
+              clfRender();
+              return;
+            }
+            if (e.target.closest("button[data-grid-ref]")) {
+              clfState.showRef = true;
+              clfState.view = "hd";
+              clfRender();
+              return;
+            }
+            if (e.target.closest("button[data-clf-reftoggle]")) {
+              clfState.showRef = !clfState.showRef;
+              clfRender();
+              return;
+            }
+            const img = e.target.closest('img[data-clf-openzoom="1"]');
+            if (img && $("btn-clf-zoom")) $("btn-clf-zoom").click();
+          });
+          w.addEventListener("error", (e) => {
+            if (!e.target || e.target.tagName !== "IMG") return;
+            const stage = e.target.closest("[data-clf-fallback]");
+            const pfx = (stage && stage.dataset.clfFallback) || (wid.indexOf("zoom") !== -1 ? "z" : "m");
+            const cls = clfGetById(clfState.id);
+            const sub = cls.subtypes[Math.max(0, Math.min(cls.subtypes.length - 1, clfState.subIdx))];
+            w.innerHTML = clfRenderSvg(cls, sub, pfx);
+          }, true);
+        });
         if ($("clf-lat")) {
           $("clf-lat").addEventListener("click", (e) => {
             const b = e.target.closest("button[data-lat]");
@@ -19270,6 +19563,7 @@
             const b = e.target.closest("button[data-subidx]");
             if (!b) return;
             clfState.subIdx = parseInt(b.dataset.subidx, 10) || 0;
+            clfState.showRef = false;
             clfRender();
           });
         }
@@ -19371,7 +19665,7 @@
           { title: "Función Renal (Cockcroft-Gault / CKD-EPI)", mod: "calc-renal", cat: "Calculadora", keys: "renal creatinina tfg crcl kdigo cockcroft ckd", run: () => { switchTab("tab-calc"); switchCalcPanel("renal"); } },
           { title: "Escala de Caprini (Riesgo ETV)", mod: "calc-caprini", cat: "Calculadora", keys: "caprini etv tvp tep trombosis tromboprofilaxis profilaxis sangrado heparina", run: () => { switchTab("tab-calc"); switchCalcPanel("caprini"); } },
           { title: "Índice Punta-Ápice (TAD — Cadera)", mod: "calc-tad", cat: "Calculadora", keys: "tad cadera dhs pfn clavo cut out baumgaertner", run: () => { switchTab("tab-calc"); switchCalcPanel("tad"); } },
-          { title: "Clasificación de fracturas (Atlas SVG · 24 escalas AO/OTA)", mod: "calc-clasif", cat: "Atlas TyO", keys: "clasificacion fracturas atlas ao ota esquema radiografia hueso eponimo", run: () => { switchTab("tab-calc"); switchCalcPanel("clasif"); clfRender(); quickGoTo($("calc-clasif")); } },
+          { title: "Clasificación de fracturas (Atlas Anatómico HD · 24 escalas AO/OTA)", mod: "calc-clasif", cat: "Atlas TyO", keys: "clasificacion fracturas atlas ao ota esquema radiografia hueso eponimo", run: () => { switchTab("tab-calc"); switchCalcPanel("clasif"); clfRender(); quickGoTo($("calc-clasif")); } },
           { title: "Síndrome compartimental (vigilancia · ΔP)", mod: "calc-compart", cat: "Urgencias", keys: "sindrome compartimental fasciotomia presion compartimental delta perfusion pierna antebrazo vigilancia horaria", run: () => { switchTab("tab-urg"); switchCalcPanel("compart"); scRender(); } },
           { title: "Entrega de guardia (todos tus pacientes)", mod: "tab-urg", cat: "Urgencias", keys: "entrega de guardia turno pendientes pacientes whatsapp relevo pase de visita", run: () => { switchTab("tab-urg"); openEntrega(); } },
           { title: "Fractura de cadera del adulto mayor (reloj, Nottingham, 4AT)", mod: "calc-cadera", cat: "Urgencias", keys: "fractura cadera adulto mayor femur cuello intertrocanterica subtrocanterica nottingham 4at delirium anticoagulante apixaban warfarina acenocumarol", run: () => { switchTab("tab-urg"); switchCalcPanel("cadera"); cadRender(); } },

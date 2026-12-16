@@ -1185,18 +1185,20 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
         try {
           const nt86 = clfNoteText("garden", 2, "izquierda");
           const safe86 = /^CLASIFICACIÓN DE FRACTURA\n/.test(nt86) && /Garden/.test(nt86) && /izquierda/.test(nt86) && /31B/.test(nt86) && pdfSafeText(nt86) === nt86;
-          const dom86 = !!$("calc-clasif") && !!document.querySelector('#calc-subnav button[data-calc="clasif"]') && !!document.querySelector('#clf-svg-wrap svg') && isModuleOn("calc-clasif") === true;
+          const dom86 = !!$("calc-clasif") && !!document.querySelector('#calc-subnav button[data-calc="clasif"]') && !!(document.querySelector('#clf-svg-wrap img.clf-nb-img') || document.querySelector('#clf-svg-wrap svg')) && !!document.querySelector('#clf-neurovasc .clf-nv-wrap') && isModuleOn("calc-clasif") === true;
           ok86 = safe86 && dom86;
-          det86 = "nota limpia PDF " + safe86 + " · panel y SVG montados " + dom86;
+          det86 = "nota limpia PDF " + safe86 + " · panel, lámina HD y neurovascular montados " + dom86;
         } catch (e) { det86 = "Error: " + e.message; }
         addTest("86. v68: nota clínica limpia (pdfSafeText) y montaje DOM de Clasificación de fracturas", ok86, det86);
 
         // 87. v69: modal interactivo de ampliación anatómica (#modal-clf-zoom) sin colisión de IDs SVG
         let ok87 = false, det87 = "";
         try {
-          const prevId87 = clfState.id, prevSub87 = clfState.subIdx;
+          const prevId87 = clfState.id, prevSub87 = clfState.subIdx, prevView87 = clfState.view;
           const btnZ = $("btn-clf-zoom"), modZ = $("modal-clf-zoom"), btnCZ = $("btn-close-clf-zoom");
           if (btnZ && modZ && btnCZ) {
+            clfState.view = "svg";
+            clfRender();
             btnZ.click();
             const opened87 = modZ.classList.contains("open");
             const zSvg = document.querySelector("#clf-zoom-svg-wrap svg");
@@ -1206,6 +1208,7 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
             const switched87 = clfState.subIdx === (subBtns87.length > 1 ? 1 : 0);
             btnCZ.click();
             const closed87 = !modZ.classList.contains("open");
+            clfState.view = prevView87;
             clfSelect(prevId87, prevSub87);
             ok87 = opened87 && !!zSvg && hasZDefs && switched87 && closed87;
             det87 = "abre " + opened87 + " · IDs SVG aislados " + hasZDefs + " · cambio subtipo " + switched87 + " · cierra " + closed87;
@@ -1531,6 +1534,33 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
             }
             return sinPx && inicio && medio && fin;
           })(), "");
+        addTest("111. v81 Atlas Anatómico Neurovascular HD (Nano Banana 3: 24 escalas / 95 subtipos, vasos y nervios, 3 modos HD/Comparar/SVG)",
+          (() => {
+            const prevId = clfState.id, prevSub = clfState.subIdx, prevView = clfState.view, prevRef = clfState.showRef;
+            try {
+              const allMeta = FRACTURE_CLASSIFICATIONS.every((c) => {
+                const a = CLF_ANATOMY[c.id];
+                if (!a || !a.view || !a.bone || !a.lig || !a.vessels || !a.nerves || !a.pearl) return false;
+                if (a.panels.length !== a.rows * a.cols || a.captions.length !== a.panels.length) return false;
+                return c.subtypes.every((sub, i) => a.panels[i] === sub.svgKey && /^\.\/atlas\/[a-z0-9-]+\.webp$/.test(clfAtlasSrc(c, sub)));
+              });
+              clfState.view = "hd"; clfState.showRef = false;
+              clfSelect("garden", 2);
+              const hdImg = document.querySelector("#clf-svg-wrap img.clf-nb-img");
+              const hdOk = !!hdImg && /atlas\/garden-3\.webp$/.test(hdImg.getAttribute("src") || "") && /circunfleja femoral medial/i.test($("clf-neurovasc").textContent) && /ciático/i.test($("clf-neurovasc").textContent);
+              clfState.view = "grid"; clfRender();
+              const gridCells = document.querySelectorAll("#clf-svg-wrap .clf-grid-cell");
+              const gridImg = document.querySelector("#clf-svg-wrap img.clf-grid-img");
+              const gridOk = !!gridImg && /atlas\/garden-full\.webp$/.test(gridImg.getAttribute("src") || "") && gridCells.length === 4;
+              clfSelect("gustilo", 4); clfState.view = "hd"; clfState.showRef = true; clfRender();
+              const refImg = document.querySelector("#clf-svg-wrap img.clf-nb-img");
+              const refOk = !!refImg && /atlas\/gustilo-ref\.webp$/.test(refImg.getAttribute("src") || "");
+              return allMeta && hdOk && gridOk && refOk;
+            } finally {
+              clfState.view = prevView; clfState.showRef = prevRef;
+              clfSelect(prevId, prevSub);
+            }
+          })(), "24 escalas con láminas WebP HD, comparativa y referencias de vasos/nervios");
 
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
