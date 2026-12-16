@@ -1246,7 +1246,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   {
     const stDl = await page('/apps/study/#mod=mi&tema=cetoacidosis-diabetica');
     await stDl.addLocatorHandler(stDl.locator('#sheet.open #sheet-actions button', { hasText: 'Más tarde' }), async (b) => { await b.click(); await stDl.waitForTimeout(200); });
-    await stDl.waitForSelector('#study-audio-bar', { timeout: 6000 });
+    await stDl.waitForSelector('#study-audio-bar', { timeout: 6000 }).catch(() => {}); /* si no aparece, lo marca la prueba de abajo y la corrida sigue hasta el final */
     const stV10 = await stDl.evaluate(async () => {
       const chip = (document.getElementById('mod-chip') || {}).textContent || '';
       const back = document.querySelector('#tema-body a[href="../mi/"]');
