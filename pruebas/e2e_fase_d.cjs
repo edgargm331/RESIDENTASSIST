@@ -230,6 +230,58 @@ async function casoApartado(b) {
     !err && esp.visible && esp.pill && esp.badge === 'Pedi Assist' && /Peso al nacer \(g\): 3100/.test(esp.txt || '') && esp.ancho <= 390 && errs.length === 0, err || errs.join(' ; '));
 }
 
+// Paciente que ya tiene HC: «Completar solo lo que falta» (predeterminado) no pisa nada; «Reemplazar» pide confirmar en la hoja propia
+async function casoCompletarReemplazar(b) {
+  const { ctx, p, errs } = await nuevoContexto(b, true);
+  const r = {};
+  try {
+    await recetarioConPaciente(p);
+    r.primera = await importarHc(p, 'mg', 'MG Assist', {
+      ahf: { estado: 'positivo', texto: 'Madre con DM2' },
+      app: { estado: 'positivo', texto: 'HTA desde 2020' }
+    });
+    r.segunda = await importarHc(p, 'orl', 'ORL Assist', {
+      app: { estado: 'negado', texto: 'ESTO NO DEBE PISAR LO DEL EXPEDIENTE' },
+      estadoSecciones: { plan: 'positivo' },
+      plan: { texto: 'Control en 7 días' }
+    }).catch((e) => 'error: ' + e.message);
+    const hc1 = await hcGuardada(p);
+    r.completada = hc1 ? { app: hc1.app.texto, plan: hc1.plan.texto, folio: hc1.folio, modo: hc1.extra && hc1.extra.integradoDesde && hc1.extra.integradoDesde.modo } : null;
+    // Tercera: reemplazar (con confirmación propia, sin diálogo nativo)
+    if (!(await p.evaluate(() => !!window.RAHC))) await p.addScriptTag({ url: BASE + '/core/ra-hc-1.0.js' });
+    await p.evaluate(() => {
+      const now = Date.now();
+      const d = RAHC.nuevo({ app: 'cx', fichaId: 'f1', nombre: 'Ana Ruiz Prueba', edad: 40, sexo: 'F' });
+      d.estadoSecciones.pronostico = 'positivo'; d.pronostico.texto = 'Bueno para la vida';
+      sessionStorage.setItem('ra_v1_receta_hc_inbox', JSON.stringify({ formato: 'ra-hc-borrador', version: '1.0.0', id: 'hcb_e2ereempl', creado: new Date(now).toISOString(), expira: new Date(now + 9 * 60000).toISOString(),
+        origen: { app: 'cx', nombre: 'Cx Assist', version: '1.0' }, paciente: { pacienteId: '', nombre: 'Ana Ruiz Prueba', iniciales: 'ARP', edad: 40, sexo: 'F' }, hc: d }));
+    });
+    await p.reload();
+    await desbloquear(p);
+    await p.waitForTimeout(800);
+    await p.click('#btn-hc-inbox-revisar');
+    await p.waitForSelector('#modal-hc-import.open', { timeout: 5000 });
+    r.selectorInicial = await p.evaluate(() => (document.getElementById('imp-hc-modo-sel') || {}).value || 'sin selector');
+    await p.selectOption('#imp-hc-modo-sel', 'reemplazar');
+    await p.click('#btn-imp-hc-apply');
+    await p.waitForSelector('#modal-confirm.open', { timeout: 5000 });
+    r.confirmar = (await p.textContent('#confirm-msg') || '').slice(0, 90);
+    await p.click('#btn-confirm-ok');
+    await p.waitForTimeout(800);
+    r.reemplazada = await toast(p);
+    const hc2 = await hcGuardada(p); /* la página se recargó: hay que volver a pedir el puente de pruebas */
+    r.final = hc2 ? { folio: hc2.folio, pron: hc2.pronostico.texto, app: hc2.app.texto } : null;
+  } catch (e) { r.error = e.message.split('\n')[0]; }
+  await ctx.close();
+  const c = r.completada || {};
+  ok('Recetario v1.57: con HC previa, «Completar solo lo que falta» (predeterminado) llena el plan y NO pisa lo que ya había',
+    !r.error && /HC-000001 guardada desde MG Assist/.test(r.primera || '') && /HC-000001 completada \(1 apartado\) desde ORL Assist/.test(r.segunda || '') &&
+    c.app === 'HTA desde 2020' && c.plan === 'Control en 7 días' && c.folio === 'HC-000001' && c.modo === 'completar', r.error || JSON.stringify({ segunda: r.segunda, c }));
+  ok('Recetario v1.57: «Reemplazar» pide confirmar en la hoja propia (sin diálogo nativo) y conserva el folio HC-000001',
+    !r.error && r.selectorInicial === 'completar' && /Reemplazar la Historia clínica HC-000001/.test(r.confirmar || '') && /HC-000001 reemplazada desde Cx Assist/.test(r.reemplazada || '') &&
+    r.final && r.final.folio === 'HC-000001' && r.final.pron === 'Bueno para la vida' && r.final.app !== 'HTA desde 2020' && errs.length === 0, r.error || (errs.join(' ; ') || JSON.stringify(r)));
+}
+
 // Consulta completa con receta: nota → receta → (después de emitir la receta) la HC de la misma especialidad
 async function casoConReceta(b) {
   const { ctx, p, errs } = await nuevoContexto(b, true);
@@ -296,6 +348,7 @@ async function casoConReceta(b) {
   const b = await launch();
   for (const app of apps) await casoEspecialidad(b, app);
   await casoConReceta(b);
+  await casoCompletarReemplazar(b);
   await casoEditar(b);
   await casoAlergias(b);
   await casoApartado(b);
