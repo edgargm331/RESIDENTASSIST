@@ -666,36 +666,48 @@ def cmd_sync_sw(version: str | None = None) -> int:
     sw_path = STUDY / "sw.js"
     txt = sw_path.read_text(encoding="utf-8")
 
-    # 1. Mantener activos base y de contenido, regenerar entradas ./galeria/* ordenadas
+    # 1. Mantener activos base y de contenido, regenerar entradas ./galeria/* ordenadas (sin .mp4, que van en HUELLAS_VIDEO bajo demanda)
     m_core = re.search(r"const CORE_ASSETS = \[\n(.*?)\n\];", txt, re.S)
     assert m_core, "No se halló CORE_ASSETS en sw.js"
     existing = re.findall(r'"([^"]+)"', m_core.group(1))
     prefix_assets = [a for a in existing if not a.startswith("./galeria/") and not a.startswith("./contenido/")]
     contenido_assets = [a for a in existing if a.startswith("./contenido/")]
-    galeria_assets = [f"./galeria/{p.name}" for p in sorted(GALERIA.iterdir(), key=lambda x: x.name) if p.is_file()]
+    galeria_assets = [
+        f"./galeria/{p.name}"
+        for p in sorted(GALERIA.iterdir(), key=lambda x: x.name)
+        if p.is_file() and p.suffix.lower() != ".mp4"
+    ]
     new_core = prefix_assets + galeria_assets + contenido_assets
     core_block = "const CORE_ASSETS = [\n" + ",\n".join(f'  "{a}"' for a in new_core) + "\n];"
     txt = txt[: m_core.start()] + core_block + txt[m_core.end() :]
 
-    # 2. Recalcular HUELLAS_MULTIMEDIA para todos los .mp4, .png, .jpg en galeria/
+    # 2. Recalcular HUELLAS_MULTIMEDIA para todos los .png y .jpg en galeria/
     m_hash = re.search(r"const HUELLAS_MULTIMEDIA = \{\n(.*?)\n\};", txt, re.S)
     assert m_hash, "No se halló HUELLAS_MULTIMEDIA en sw.js"
-    media_files = sorted(
-        (p for p in GALERIA.iterdir() if p.is_file() and p.suffix.lower() in (".mp4", ".png", ".jpg")),
+    img_files = sorted(
+        (p for p in GALERIA.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".jpg")),
         key=lambda x: x.name,
     )
-    entries = []
-    for p in media_files:
-        h = hashlib.sha256(p.read_bytes()).hexdigest()
-        entries.append(f'  "./galeria/{p.name}": "{h}"')
-    hash_block = "const HUELLAS_MULTIMEDIA = {\n" + ",\n".join(entries) + "\n};"
+    img_entries = [f'  "./galeria/{p.name}": "{hashlib.sha256(p.read_bytes()).hexdigest()}"' for p in img_files]
+    hash_block = "const HUELLAS_MULTIMEDIA = {\n" + ",\n".join(img_entries) + "\n};"
     txt = txt[: m_hash.start()] + hash_block + txt[m_hash.end() :]
+
+    # 3. Recalcular HUELLAS_VIDEO para todos los .mp4 en galeria/
+    m_vid = re.search(r"const HUELLAS_VIDEO = \{\n(.*?)\n\};", txt, re.S)
+    assert m_vid, "No se halló HUELLAS_VIDEO en sw.js"
+    vid_files = sorted(
+        (p for p in GALERIA.iterdir() if p.is_file() and p.suffix.lower() == ".mp4"),
+        key=lambda x: x.name,
+    )
+    vid_entries = [f'  "./galeria/{p.name}": "{hashlib.sha256(p.read_bytes()).hexdigest()}"' for p in vid_files]
+    vid_block = "const HUELLAS_VIDEO = {\n" + ",\n".join(vid_entries) + "\n};"
+    txt = txt[: m_vid.start()] + vid_block + txt[m_vid.end() :]
 
     if version:
         txt = re.sub(r'const CACHE_NAME = "study-v[^"]+";', f'const CACHE_NAME = "study-v{version}";', txt, count=1)
 
     _persist(sw_path, txt.encode("utf-8"))
-    print(f"OK: sw.js sincronizado ({len(new_core)} CORE_ASSETS, {len(entries)} HUELLAS_MULTIMEDIA).")
+    print(f"OK: sw.js sincronizado ({len(new_core)} CORE_ASSETS, {len(img_entries)} HUELLAS_MULTIMEDIA, {len(vid_entries)} HUELLAS_VIDEO).")
     return 0
 
 
