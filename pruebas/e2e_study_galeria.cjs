@@ -18,7 +18,7 @@ const base = process.env.BASE || 'http://localhost:8111';
     const tests = await page.evaluate(() => window.STUDY_SELF_TEST_RUN());
     assert.deepEqual(tests.filter(x => !x.pass), []);
     console.log('Autodiagnóstico e integridad', tests.length);
-    const offlineSamples = ['bases-consolidacion', 'trauma-politrauma', 'r2-sup-humero-escapula', 'r2-col-metodologia-tesis'];
+    const offlineSamples = ['bases-consolidacion', 'trauma-politrauma', 'r2-sup-humero-escapula', 'r2-col-metodologia-tesis', 'r3-pel-anillo-urgencia', 'r3-ges-bioetica-comunicacion'];
     for (const sl of offlineSamples) {
       await page.evaluate(s => fetch('./galeria/' + s + '.mp4').then(r => r.arrayBuffer()), sl);
     }
@@ -26,11 +26,11 @@ const base = process.env.BASE || 'http://localhost:8111';
     await page.reload();
     await page.click('.nav-btn[data-tab="temario"]');
     await page.waitForSelector('#temario-list .topic');
-    assert.equal(await page.locator('#temario-list .topic').count(), 90);
+    assert.equal(await page.locator('#temario-list .topic').count(), 125);
     const batch = page.waitForEvent('download');
     await page.click('#anki-lote');
     const batchPath = await (await batch).path();
-    assert.equal(fs.readFileSync(batchPath, 'utf8').trim().split('\n').length, 843);
+    assert.equal(fs.readFileSync(batchPath, 'utf8').trim().split('\n').length, 1263);
     const groupDownload = page.waitForEvent('download');
     await page.click('details.acciones-bloque:has([data-anki-bloque="R1-4"]) summary');
     await page.click('[data-anki-bloque="R1-4"]');
@@ -56,6 +56,8 @@ const base = process.env.BASE || 'http://localhost:8111';
     assert.equal(await page.locator('.atlas-block article').count(), 140);
     await page.click('[data-anio="R2"]');
     assert.equal(await page.locator('.atlas-block article').count(), 35);
+    await page.click('[data-anio="R3"]');
+    assert.equal(await page.locator('.atlas-block article').count(), 35);
     await page.click('[data-anio="R1"]');
     await page.fill('#temario-q', 'biologia osea');
     assert.equal(await page.locator('.atlas-block article').count(), 1);
@@ -69,6 +71,7 @@ const base = process.env.BASE || 'http://localhost:8111';
     const allLessons = [
       ...[1, 2, 3, 4, 5, 6, 7].flatMap(n => require('../apps/study/galeria/tyo-r1-b' + n + '.json')),
       ...[1, 2, 3, 4, 5, 6, 7].flatMap(n => require('../apps/study/galeria/tyo-r2-b' + n + '.json')),
+      ...[1, 2, 3, 4, 5, 6, 7].flatMap(n => require('../apps/study/galeria/tyo-r3-b' + n + '.json')),
     ];
     const checkLessonVideo = async (lesson, firstOpen) => {
       if (!firstOpen) {
