@@ -100,3 +100,13 @@ TyO no arma `ra-receta-borrador`; por eso la vuelta es solo la nota con `pacient
   - **Y al abrirla en el Recetario** (Recetario `v1.61`): «Historia clínica» muestra al final «13. De la especialidad (solo lectura)» con esas mismas filas; se corrige en la especialidad y se vuelve a mandar.
 - **Privacidad:** igual que la nota: mismo teléfono y origen, `sessionStorage`, 10 minutos, se borra al leer, sin nube ni IA. En Psiq, Urg, Geri y Anest la HC lleva solo iniciales en la identificación.
 - **Orden:** Recetario `v1.57` (receptor) + MG `v1.22` (emisor piloto); después las apps con `RAHCUi` por tandas (plantilla A; luego Psiq, Urg, Geri y Anest). El emisor de las 12 apps con `RAHCUi` es el núcleo compartido `core/ra-hc-envio-1.0.js` (RAHCEnvio 1.0: `borrador`, `casilla`, `guardar`, `apartados`; `soloIniciales` en Psiq, Urg, Geri y Anest); MG conserva su emisor propio.
+
+## 7. Propuesta (pendiente de decisión del médico): Fase E — la HC del Expediente precarga la de la especialidad
+
+**Para qué:** hoy, al tocar «Atender en …», la especialidad recibe solo los datos mínimos del paciente (`ra-atender 1.0.0`). Si el paciente ya tiene Historia clínica en el Expediente, el médico la vuelve a llenar en la especialidad. Con la fase E, la HC del Expediente llegaría como punto de partida y, al terminar, la fase D la regresaría actualizada.
+
+- **Contrato propuesto:** `sessionStorage["ra_v1_receta_hc_atender"]` con el mismo formato `ra-hc-borrador 1.0.0` (origen `receta`, 10 min, ≤ 64 KB, se borra al leer), escrito junto con `ra_v1_receta_atender` y con el mismo `pacienteId`. Hacia Psiq, Urg, Geri y Anest, sin nombre (solo iniciales), igual que hoy.
+- **En la especialidad:** al procesar `#atender`, si la ficha no tiene HC, se guarda la del Expediente en su `RAHCUi` (normalizada, con la caducidad de la ficha y, si existía, el apartado de esa especialidad) y se avisa «Historia clínica del Expediente cargada (n de 11 apartados)». Si la ficha ya tenía HC, no se toca.
+- **Al volver (fase D):** el Recetario reconocería que esa HC salió de la suya (`extra.desdeExpediente = { folio, actualizada }`) y propondría «Actualizar la del Expediente» (reemplazar, con confirmación propia) en lugar de «Completar solo lo que falta», para que los cambios hechos en la especialidad no se pierdan.
+- **Tamaño:** Recetario + 13 apps, con el núcleo compartido (`RAHCEnvio` 1.1 con `recibir`) y por tandas, igual que la fase D.
+- **Decisión que falta (una sola):** ¿quieres que la HC del Expediente se precargue en la especialidad al «Atender en …» (fase E), o prefieres que la Historia clínica se edite solo en el Expediente?
