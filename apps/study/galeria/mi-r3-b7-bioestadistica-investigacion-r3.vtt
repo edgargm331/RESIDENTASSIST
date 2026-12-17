@@ -1,0 +1,1111 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.920
+Al analizar los datos de tu tesis de R3 sobre predictores de
+
+00:00:03.920 --> 00:00:07.709
+mortalidad intrahospitalaria en 240 pacientes con cirrosis
+
+00:00:07.709 --> 00:00:11.955
+descompensada (38 fallecimientos), el programa estadístico ofrece
+
+00:00:11.955 --> 00:00:16.266
+una regresión logística con 12 variables mediante stepwise y un HR
+
+00:00:16.266 --> 00:00:20.121
+de Cox que varía entre la semana 1 y el mes 3: ¿qué errores
+
+00:00:20.121 --> 00:00:24.040
+metodológicos detectas y cómo los corriges antes de redactar
+
+00:00:24.040 --> 00:00:28.417
+resultados? Bienvenido al tercer tema del bloque: metodología de la
+
+00:00:28.417 --> 00:00:32.467
+investigación y bioestadística avanzada para el internista R3.
+
+00:00:32.467 --> 00:00:36.256
+Hoy llevarás tu criterio analítico al nivel de publicación
+
+00:00:36.256 --> 00:00:39.392
+científica, dominando el modelado multivariable,
+
+00:00:39.392 --> 00:00:43.704
+regresión logística y de Cox, revisiones sistemáticas PRISMA 2020,
+
+00:00:43.704 --> 00:00:46.774
+metaanálisis y ejecución impecable de tu tesis.
+
+00:00:47.354 --> 00:00:51.113
+Arranquemos por la arquitectura del análisis multivariable: cómo
+
+00:00:51.113 --> 00:00:53.756
+usar gráficos DAG para distinguir confusores,
+
+00:00:53.756 --> 00:00:56.810
+mediadores y colisionadores sin caer en sobreajuste.
+
+00:00:57.230 --> 00:01:00.338
+El análisis multivariable permite estimar la asociación
+
+00:01:00.338 --> 00:01:03.673
+independiente entre una exposición y un desenlace ajustando
+
+00:01:03.673 --> 00:01:06.046
+simultáneamente por múltiples covariables.
+
+00:01:06.246 --> 00:01:10.220
+Para decidir qué variables introducir sin sesgar el modelo conviene
+
+00:01:10.220 --> 00:01:13.898
+trazar un Gráfico Acíclico Dirigido (DAG): se debe ajustar por
+
+00:01:13.898 --> 00:01:17.100
+confusores (causas comunes de exposición y desenlace),
+
+00:01:17.100 --> 00:01:20.541
+pero nunca por mediadores ubicados en la vía causal ni por
+
+00:01:20.541 --> 00:01:23.032
+colisionadores (efectos comunes de ambos),
+
+00:01:23.032 --> 00:01:26.116
+cuyo ajuste introduce sesgo de selección artificial.
+
+00:01:26.556 --> 00:01:28.577
+Es crucial distinguir confusión de
+
+00:01:28.577 --> 00:01:30.777
+modificación de efecto (interacción).
+
+00:01:30.977 --> 00:01:34.645
+La confusión es un sesgo que distorsiona la asociación real y se
+
+00:01:34.645 --> 00:01:38.485
+elimina mediante ajuste multivariable; la modificación de efecto es
+
+00:01:38.485 --> 00:01:42.268
+un fenómeno biológico verdadero donde la magnitud del efecto varía
+
+00:01:42.268 --> 00:01:44.561
+según una tercera variable (por ejemplo,
+
+00:01:44.561 --> 00:01:47.828
+beneficio diferencial de un fármaco según estadio renal),
+
+00:01:47.828 --> 00:01:51.382
+por lo que no se &#x27;corrige&#x27;, sino que se evalúa con términos de
+
+00:01:51.382 --> 00:01:53.617
+interacción y se reporta estratificada.
+
+00:01:54.057 --> 00:01:58.215
+La selección automática de variables paso a paso (stepwise) guiada
+
+00:01:58.215 --> 00:02:01.807
+solo por valores p bivariados produce modelos inestables,
+
+00:02:01.807 --> 00:02:05.650
+coeficientes inflados y falsos positivos; las variables deben
+
+00:02:05.650 --> 00:02:07.477
+elegirse prioritariamente por
+
+00:02:07.477 --> 00:02:10.375
+plausibilidad biológica y conocimiento previo.
+
+00:02:10.575 --> 00:02:14.791
+Además, siempre debe verificarse la ausencia de multicolinealidad
+
+00:02:14.791 --> 00:02:19.136
+entre predictores altamente correlacionados (como creatinina sérica
+
+00:02:19.136 --> 00:02:22.963
+y tasa de filtrado glomerular juntas) mediante el Factor de
+
+00:02:22.963 --> 00:02:24.973
+Inflación de la Varianza (VIF),
+
+00:02:24.973 --> 00:02:28.281
+considerando problemáticos valores mayores de 5–10.
+
+00:02:28.721 --> 00:02:32.007
+Uno de los errores más comunes en tesis de residencia es el
+
+00:02:32.007 --> 00:02:35.683
+sobreajuste (overfitting): incluir demasiados predictores respecto
+
+00:02:35.683 --> 00:02:39.303
+al número de desenlaces observados hace que el modelo memorice el
+
+00:02:39.303 --> 00:02:41.809
+ruido muestral y fracase en pacientes nuevos.
+
+00:02:42.009 --> 00:02:45.630
+Como regla clásica mínima, los modelos logísticos y de Cox
+
+00:02:45.630 --> 00:02:49.563
+requieren al menos 10 a 15 eventos observados (no participantes
+
+00:02:49.563 --> 00:02:51.748
+totales) por cada grado de libertad
+
+00:02:51.748 --> 00:02:53.871
+o variable independiente incluida.
+
+00:02:54.311 --> 00:02:58.166
+Ahora profundicemos en la regresión logística binaria: lectura
+
+00:02:58.166 --> 00:03:01.959
+exacta de Odds Ratios ajustados, discriminación por AUC-ROC y
+
+00:03:01.959 --> 00:03:03.576
+evaluación de calibración.
+
+00:03:03.996 --> 00:03:07.654
+La regresión logística binaria modela la probabilidad de un
+
+00:03:07.654 --> 00:03:11.499
+desenlace dicotómico (ej. mortalidad a 30 días o desarrollo de
+
+00:03:11.499 --> 00:03:14.475
+lesión renal aguda) transformándola al logaritmo
+
+00:03:14.475 --> 00:03:15.840
+de los momios (logit).
+
+00:03:16.040 --> 00:03:21.126
+Exponenciar el coeficiente beta de cada predictor entrega el Odds
+
+00:03:21.126 --> 00:03:26.368
+Ratio ajustado (ORa) con su intervalo de confianza del 95 %: un ORa
+
+00:03:26.368 --> 00:03:31.611
+de 2.4 (IC 95 % 1.3–4.4) indica que la exposición aumenta 2.4 veces
+
+00:03:31.611 --> 00:03:34.428
+los momios del desenlace manteniendo
+
+00:03:34.428 --> 00:03:37.010
+constantes las demás covariables.
+
+00:03:37.450 --> 00:03:40.796
+Un error frecuente al redactar tesis y leer artículos es
+
+00:03:40.796 --> 00:03:44.621
+interpretar el Odds Ratio como si fuera un Riesgo Relativo (RR).
+
+00:03:44.821 --> 00:03:49.130
+Aunque OR y RR son numéricamente similares cuando el evento es raro
+
+00:03:49.130 --> 00:03:53.440
+(incidencia &lt;10 %), en eventos frecuentes dentro de hospitalización
+
+00:03:53.440 --> 00:03:56.978
+(25–50 %), el OR siempre se aleja más de 1 y sobrestima
+
+00:03:56.978 --> 00:04:00.837
+notablemente la razón de riesgos; en cohortes con desenlaces
+
+00:04:00.837 --> 00:04:04.760
+comunes conviene utilizar regresión de Poisson modificada con
+
+00:04:04.760 --> 00:04:09.070
+varianza robusta o log-binomial para estimar RR ajustados directos.
+
+00:04:09.510 --> 00:04:12.918
+Cuando el propósito del modelo logístico es predecir riesgo
+
+00:04:12.918 --> 00:04:15.228
+individual, su desempeño exige evaluarse
+
+00:04:15.228 --> 00:04:17.250
+en dos dimensiones complementarias.
+
+00:04:17.450 --> 00:04:22.891
+La discriminación mide la capacidad de asignar mayor probabilidad a
+
+00:04:22.891 --> 00:04:27.357
+quien presenta el evento frente a quien no lo presenta,
+
+00:04:27.357 --> 00:04:32.555
+cuantificada mediante el área bajo la curva ROC (estadístico C):
+
+00:04:32.555 --> 00:04:36.209
+0.5 equivale al azar, 0.70–0.79 es aceptable,
+
+00:04:36.209 --> 00:04:39.052
+0.80–0.89 bueno y &gt;=0.90 excelente.
+
+00:04:39.492 --> 00:04:43.670
+La segunda dimensión —a menudo omitida en tesis— es la calibración,
+
+00:04:43.670 --> 00:04:47.288
+que verifica la concordancia entre probabilidad predicha y
+
+00:04:47.288 --> 00:04:51.405
+frecuencia observada real por deciles de riesgo mediante curvas de
+
+00:04:51.405 --> 00:04:55.521
+calibración (pendiente ideal = 1, intercepto = 0) y complemento de
+
+00:04:55.521 --> 00:04:58.016
+la prueba de Hosmer-Lemeshow (que pierde
+
+00:04:58.016 --> 00:04:59.950
+potencia en muestras pequeñas).
+
+00:05:00.150 --> 00:05:03.554
+Todo modelo predictivo requiere además validación interna
+
+00:05:03.554 --> 00:05:05.704
+(bootstrapping o validación cruzada)
+
+00:05:05.704 --> 00:05:07.854
+antes de generalizarse externamente.
+
+00:05:08.294 --> 00:05:12.987
+En tu tesis de cohorte con 240 pacientes cirróticos ocurren 38
+
+00:05:12.987 --> 00:05:17.453
+defunciones hospitalarias. El análisis bivariado muestra 10
+
+00:05:17.453 --> 00:05:22.525
+variables con p &lt; 0.15 y el software ajusta un modelo logístico con
+
+00:05:22.525 --> 00:05:26.082
+las 10 variables obteniendo un AUC-ROC de 0.91.
+
+00:05:26.082 --> 00:05:30.548
+¿Por qué ese modelo es metodológicamente inválido y cuántas
+
+00:05:30.548 --> 00:05:32.516
+variables máximas soporta?
+
+00:05:34.766 --> 00:05:39.003
+Con solo 38 eventos (defunciones), la regla de &gt;=10 eventos por
+
+00:05:39.003 --> 00:05:43.509
+variable permite incluir como máximo 3 a 4 predictores en el modelo
+
+00:05:43.509 --> 00:05:47.679
+multivariable. Incluir 10 variables genera sobreajuste severo,
+
+00:05:47.679 --> 00:05:51.513
+intervalos de confianza amplios e inestables y un AUC-ROC
+
+00:05:51.513 --> 00:05:55.077
+artificialmente optimista que colapsará al validarse.
+
+00:05:55.437 --> 00:05:58.665
+Pasemos al análisis de supervivencia con Kaplan-Meier,
+
+00:05:58.665 --> 00:06:02.610
+regresión de Cox, verificación de riesgos proporcionales y modelos
+
+00:06:02.610 --> 00:06:04.044
+de riesgos competitivos.
+
+00:06:04.464 --> 00:06:08.015
+A diferencia de la regresión logística que ignora cuándo ocurre el
+
+00:06:08.015 --> 00:06:11.028
+desenlace, el análisis de supervivencia modela el tiempo
+
+00:06:11.028 --> 00:06:13.234
+transcurrido hasta el evento aprovechando
+
+00:06:13.234 --> 00:06:15.655
+sujetos seguidos durante periodos desiguales.
+
+00:06:15.855 --> 00:06:19.654
+Su eje central es la censura a la derecha (pacientes que concluyen
+
+00:06:19.654 --> 00:06:23.339
+sin evento o se pierden en el seguimiento): los métodos clásicos
+
+00:06:23.339 --> 00:06:26.736
+exigen censura no informativa, es decir, que la pérdida sea
+
+00:06:26.736 --> 00:06:29.441
+independiente del pronóstico real del paciente.
+
+00:06:29.881 --> 00:06:33.313
+La curva de Kaplan-Meier estima de forma no paramétrica la
+
+00:06:33.313 --> 00:06:36.922
+probabilidad acumulada de supervivencia a lo largo del tiempo
+
+00:06:36.922 --> 00:06:40.826
+(escalones en cada evento y marcas en censuras) y permite calcular
+
+00:06:40.826 --> 00:06:42.483
+la mediana de supervivencia.
+
+00:06:42.683 --> 00:06:46.111
+Para comparar crudamente dos o más curvas se emplea la prueba
+
+00:06:46.111 --> 00:06:49.652
+log-rank, que pondera igual todos los momentos del seguimiento,
+
+00:06:49.652 --> 00:06:52.744
+pero no permite ajustar simultáneamente por confusores.
+
+00:06:53.184 --> 00:06:57.402
+La regresión semiparamétrica de Cox modela la tasa instantánea de
+
+00:06:57.402 --> 00:07:01.361
+evento (hazard) ajustando múltiples covariables para entregar
+
+00:07:01.361 --> 00:07:03.307
+Hazard Ratios ajustados (HRa).
+
+00:07:03.507 --> 00:07:07.562
+Su supuesto fundamental es la proporcionalidad de riesgos (HR
+
+00:07:07.562 --> 00:07:11.948
+constante durante el seguimiento), verificada gráficamente (curvas
+
+00:07:11.948 --> 00:07:16.268
+log-menos-log paralelas) y mediante residuos de Schoenfeld; si se
+
+00:07:16.268 --> 00:07:20.190
+viola (cruce de curvas), se emplean modelos estratificados,
+
+00:07:20.190 --> 00:07:22.848
+covariables tiempo-dependientes o tiempo
+
+00:07:22.848 --> 00:07:25.640
+medio restringido de supervivencia (RMST).
+
+00:07:26.080 --> 00:07:29.851
+En Medicina Interna los pacientes crónicos presentan frecuentemente
+
+00:07:29.851 --> 00:07:33.173
+riesgos competitivos: eventos que impiden la ocurrencia del
+
+00:07:33.173 --> 00:07:36.776
+desenlace de interés (como morir por sepsis antes de una recaída
+
+00:07:36.776 --> 00:07:40.041
+tumoral o trasplante renal antes de fallecer en diálisis).
+
+00:07:40.241 --> 00:07:43.358
+Censurar el evento competitivo en Kaplan-Meier sobrestima
+
+00:07:43.358 --> 00:07:46.966
+artificialmente la incidencia acumulada; en estos escenarios deben
+
+00:07:46.966 --> 00:07:50.138
+emplearse funciones de incidencia acumulada y el modelo de
+
+00:07:50.138 --> 00:07:51.723
+subdistribución de Fine-Gray.
+
+00:07:52.163 --> 00:07:56.146
+Revisemos cómo diseñar y auditar una revisión sistemática moderna
+
+00:07:56.146 --> 00:07:59.088
+desde el registro en PROSPERO hasta PRISMA 2020,
+
+00:07:59.088 --> 00:08:00.436
+RoB 2 y certeza GRADE.
+
+00:08:00.856 --> 00:08:04.368
+Una revisión sistemática se distingue de una narrativa porque
+
+00:08:04.368 --> 00:08:08.225
+responde una pregunta PICO enfocada mediante metodología explícita,
+
+00:08:08.225 --> 00:08:11.680
+reproducible y auditable que minimiza el sesgo de selección.
+
+00:08:11.880 --> 00:08:15.583
+Debe iniciar con un protocolo redactado a priori y registrado
+
+00:08:15.583 --> 00:08:18.862
+públicamente en PROSPERO u OSF antes de extraer datos,
+
+00:08:18.862 --> 00:08:22.263
+impidiendo modificar desenlaces o criterios de inclusión
+
+00:08:22.263 --> 00:08:24.813
+oportunistamente tras observar resultados.
+
+00:08:25.253 --> 00:08:29.474
+El estándar PRISMA 2020 exige búsqueda reproducible en al menos dos
+
+00:08:29.474 --> 00:08:33.129
+o tres bases electrónicas mayores (MEDLINE/PubMed, Embase,
+
+00:08:33.129 --> 00:08:35.397
+Cochrane CENTRAL y literatura gris),
+
+00:08:35.397 --> 00:08:38.233
+selección independiente y pareada de títulos,
+
+00:08:38.233 --> 00:08:42.265
+resúmenes y textos completos por dos revisores con resolución de
+
+00:08:42.265 --> 00:08:45.794
+discrepancias por un tercero, y registro transparente de
+
+00:08:45.794 --> 00:08:49.259
+exclusiones en el diagrama de flujo PRISMA actualizado.
+
+00:08:49.699 --> 00:08:53.228
+La validez de una síntesis depende enteramente de la calidad
+
+00:08:53.228 --> 00:08:55.462
+metodológica de los estudios primarios
+
+00:08:55.462 --> 00:08:57.814
+incluidos (&#x27;basura entra, basura sale&#x27;).
+
+00:08:58.014 --> 00:09:01.845
+Para ensayos clínicos aleatorizados se emplea Cochrane RoB 2
+
+00:09:01.845 --> 00:09:04.846
+(aleatorización, desviaciones, datos faltantes,
+
+00:09:04.846 --> 00:09:08.550
+medición del desenlace y reporte selectivo); para estudios
+
+00:09:08.550 --> 00:09:12.508
+observacionales de intervenciones ROBINS-I o Newcastle-Ottawa,
+
+00:09:12.508 --> 00:09:14.871
+y para pruebas diagnósticas QUADAS-2.
+
+00:09:15.311 --> 00:09:19.316
+El sistema GRADE clasifica la certeza de la evidencia por desenlace
+
+00:09:19.316 --> 00:09:21.886
+crítico en alta, moderada, baja o muy baja.
+
+00:09:22.086 --> 00:09:26.044
+Los ensayos aleatorizados inician en certeza alta y descienden por
+
+00:09:26.044 --> 00:09:28.923
+cinco dominios (riesgo de sesgo, inconsistencia,
+
+00:09:28.923 --> 00:09:32.581
+evidencia indirecta, imprecisión y sesgo de publicación); los
+
+00:09:32.581 --> 00:09:36.598
+observacionales inician en baja pero pueden ascender por efecto muy
+
+00:09:36.598 --> 00:09:38.577
+grande, gradiente dosis-respuesta
+
+00:09:38.577 --> 00:09:40.616
+o confusión residual conservadora.
+
+00:09:41.056 --> 00:09:45.202
+Desglosemos la lectura crítica de un metaanálisis: interpretación
+
+00:09:45.202 --> 00:09:48.455
+de forest plots, efectos fijos frente a aleatorios,
+
+00:09:48.455 --> 00:09:51.070
+heterogeneidad I2 y sesgo de publicación.
+
+00:09:51.490 --> 00:09:55.068
+El metaanálisis combina cuantitativamente estimaciones de estudios
+
+00:09:55.068 --> 00:09:58.484
+suficientemente homogéneos ponderándolos según la inversa de su
+
+00:09:58.484 --> 00:10:01.845
+varianza (estudios más grandes y precisos reciben mayor peso).
+
+00:10:02.045 --> 00:10:06.335
+En el forest plot, cada estudio aparece como un cuadrado
+
+00:10:06.335 --> 00:10:09.246
+proporcional a su peso con su IC 95 %,
+
+00:10:09.246 --> 00:10:14.225
+la línea vertical de no efecto (1 en OR/RR/HR; 0 en diferencia de
+
+00:10:14.225 --> 00:10:18.208
+medias) y el diamante inferior del efecto combinado.
+
+00:10:18.648 --> 00:10:22.801
+Elegir entre modelo de efectos fijos y modelo de efectos aleatorios
+
+00:10:22.801 --> 00:10:26.457
+(DerSimonian-Laird o máxima verosimilitud restringida REML)
+
+00:10:26.457 --> 00:10:28.440
+responde a supuestos biológicos.
+
+00:10:28.640 --> 00:10:32.530
+Efectos fijos asume un único efecto verdadero idéntico en todos los
+
+00:10:32.530 --> 00:10:36.246
+estudios que solo difiere por error muestral; efectos aleatorios
+
+00:10:36.246 --> 00:10:40.078
+asume que el efecto real varía entre poblaciones o dosis y resulta
+
+00:10:40.078 --> 00:10:42.864
+más conservador y apropiado en Medicina Interna.
+
+00:10:43.304 --> 00:10:48.732
+La variabilidad entre estudios más allá del azar es heterogeneidad
+
+00:10:48.732 --> 00:10:54.077
+estadística, evaluada con Q de Cochran y cuantificada mediante I2
+
+00:10:54.077 --> 00:10:59.586
+(&lt;25 % baja, 25–50 % moderada, &gt;50–75 % sustancial o considerable).
+
+00:10:59.786 --> 00:11:03.811
+Ante I2 elevada no basta usar efectos aleatorios: debe explorarse
+
+00:11:03.811 --> 00:11:06.659
+su origen mediante subgrupos preespecificados,
+
+00:11:06.659 --> 00:11:10.808
+análisis de sensibilidad, metarregresión e intervalo de predicción.
+
+00:11:11.248 --> 00:11:14.497
+El sesgo de publicación ocurre porque estudios pequeños con
+
+00:11:14.497 --> 00:11:17.636
+resultados negativos o nulos tienen menor probabilidad de
+
+00:11:17.636 --> 00:11:19.894
+publicarse, inflando el efecto combinado.
+
+00:11:20.094 --> 00:11:23.854
+Se explora visualmente mediante el funnel plot (tamaño del efecto
+
+00:11:23.854 --> 00:11:27.381
+frente a error estándar), donde una asimetría marcada sugiere
+
+00:11:27.381 --> 00:11:31.025
+estudios faltantes, complementado con la prueba de Egger cuando
+
+00:11:31.025 --> 00:11:33.281
+existen al menos 10 estudios incluidos.
+
+00:11:33.721 --> 00:11:39.447
+Un metaanálisis de 12 ensayos sobre un biomarcador en sepsis
+
+00:11:39.447 --> 00:11:45.556
+reporta RR combinado de 0.78 (IC 95 % 0.64–0.95), I2 = 76 % y un
+
+00:11:45.556 --> 00:11:51.664
+funnel plot francamente asimétrico con prueba de Egger p = 0.01.
+
+00:11:51.664 --> 00:11:57.391
+¿Puedes aceptar el beneficio como evidencia de alta certeza?
+
+00:11:59.641 --> 00:12:03.996
+No. Aunque el RR combinado alcanza significancia estadística
+
+00:12:03.996 --> 00:12:08.133
+nominal, presenta heterogeneidad considerable (I2 = 76 %,
+
+00:12:08.133 --> 00:12:12.996
+inconsistencia) y fuerte evidencia de sesgo de publicación (Egger p
+
+00:12:12.996 --> 00:12:17.786
+= 0.01), ambos criterios que degradan la certeza GRADE y obligan a
+
+00:12:17.786 --> 00:12:20.327
+interpretar el efecto con cautela y
+
+00:12:20.327 --> 00:12:22.722
+explorar fuentes de variabilidad.
+
+00:12:23.082 --> 00:12:27.329
+Cerremos con las decisiones prácticas que definen una gran tesis de
+
+00:12:27.329 --> 00:12:30.436
+R3: poder estadístico, manejo de datos faltantes,
+
+00:12:30.436 --> 00:12:32.845
+guías EQUATOR e integridad científica.
+
+00:12:33.265 --> 00:12:37.301
+Durante el R3 la tesis entra en fase crítica de recolección,
+
+00:12:37.301 --> 00:12:38.646
+limpieza y análisis.
+
+00:12:38.846 --> 00:12:43.480
+El cálculo de tamaño muestral a priori asegura poder estadístico
+
+00:12:43.480 --> 00:12:48.115
+suficiente (80–90 %, beta 0.10–0.20) para detectar la diferencia
+
+00:12:48.115 --> 00:12:52.893
+mínima clínicamente importante con alfa bilateral 0.05; un estudio
+
+00:12:52.893 --> 00:12:57.310
+subpotenciado produce resultados inconcluyentes que confunden
+
+00:12:57.310 --> 00:13:00.786
+ausencia de evidencia con evidencia de ausencia.
+
+00:13:01.226 --> 00:13:05.502
+Eliminar automáticamente casos incompletos (casos completos) reduce
+
+00:13:05.502 --> 00:13:08.309
+poder e introduce sesgos si la pérdida no es
+
+00:13:08.309 --> 00:13:10.160
+completamente al azar (MCAR).
+
+00:13:10.360 --> 00:13:14.324
+Ante datos faltantes condicionados a variables observadas (MAR —por
+
+00:13:14.324 --> 00:13:17.815
+ejemplo, menos laboratorios en jóvenes con cuadros leves—),
+
+00:13:17.815 --> 00:13:21.720
+la imputación múltiple conserva la incertidumbre estadística mucho
+
+00:13:21.720 --> 00:13:24.323
+mejor que imputar por la media; bajo MNAR se
+
+00:13:24.323 --> 00:13:26.217
+exigen análisis de sensibilidad.
+
+00:13:26.657 --> 00:13:30.365
+Una base de datos auditable requiere diccionario de variables
+
+00:13:30.365 --> 00:13:34.438
+estricto, codificación numérica consistente, verificación de rangos
+
+00:13:34.438 --> 00:13:37.781
+biológicos plausibles para detectar errores de captura,
+
+00:13:37.781 --> 00:13:41.247
+anonimización completa con identificador único y respaldo
+
+00:13:41.247 --> 00:13:44.225
+versionado con código reproducible (scripts en R,
+
+00:13:44.225 --> 00:13:48.177
+Stata o Python) en lugar de ediciones manuales irreproducibles en
+
+00:13:48.177 --> 00:13:49.210
+hojas de cálculo.
+
+00:13:49.650 --> 00:13:53.702
+La integridad científica exige transparencia total siguiendo listas
+
+00:13:53.702 --> 00:13:56.545
+de la red EQUATOR (STROBE para observacionales,
+
+00:13:56.545 --> 00:13:59.327
+CONSORT para ensayos, PRISMA para revisiones y
+
+00:13:59.327 --> 00:14:01.323
+TRIPOD para modelos predictivos).
+
+00:14:01.523 --> 00:14:06.212
+El R3 debe erradicar el p-hacking (probar múltiples comparaciones
+
+00:14:06.212 --> 00:14:10.974
+hasta cazar p &lt; 0.05) y el HARKing (presentar hipótesis formuladas
+
+00:14:10.974 --> 00:14:13.571
+post hoc como si fueran originales).
+
+00:14:14.011 --> 00:14:16.579
+Vamos a ponerlo a prueba en un caso.
+
+00:14:16.579 --> 00:14:20.145
+Auditoría metodológica de tu tesis de especialidad
+
+00:14:20.145 --> 00:14:21.571
+antes del jurado R3.
+
+00:14:21.991 --> 00:14:26.370
+Estás finalizando tu tesis de R3: una cohorte prospectiva de 260
+
+00:14:26.370 --> 00:14:30.818
+pacientes hospitalizados con insuficiencia cardiaca descompensada
+
+00:14:30.818 --> 00:14:35.265
+seguidos a 90 días para evaluar predictores de reingreso o muerte
+
+00:14:35.265 --> 00:14:39.849
+(ocurren 42 eventos compuestos). Tu asesor externo sugiere meter 11
+
+00:14:39.849 --> 00:14:44.228
+variables en una regresión logística usando selección automática
+
+00:14:44.228 --> 00:14:48.538
+stepwise para &#x27;quedarse con lo significativo&#x27;. ¿Cómo respondes?
+
+00:14:49.238 --> 00:14:53.466
+Primera opción. Aceptar stepwise con las 11 variables porque
+
+00:14:53.466 --> 00:14:57.622
+automatiza el análisis y suele producir un AUC-ROC más alto
+
+00:14:58.042 --> 00:15:01.934
+Segunda opción. Proponer seleccionar 3 a 4 predictores
+
+00:15:01.934 --> 00:15:06.474
+prespecificados por plausibilidad clínica y DAG (respetando EPV
+
+00:15:06.474 --> 00:15:11.086
+&gt;=10) y preferir un modelo de supervivencia de Cox al contar con
+
+00:15:11.086 --> 00:15:12.743
+tiempo exacto al evento
+
+00:15:13.163 --> 00:15:16.934
+Opción 3. Dividir el estudio en 15 pruebas bivariadas de
+
+00:15:16.934 --> 00:15:21.446
+Chi-cuadrada y evitar por completo cualquier análisis multivariable
+
+00:15:23.696 --> 00:15:26.073
+La segunda opción es la más adecuada.
+
+00:15:26.073 --> 00:15:29.543
+Excelente criterio bioestadístico: evitas sobreajuste,
+
+00:15:29.543 --> 00:15:33.785
+respetas la estructura causal y aprovechas la información temporal
+
+00:15:33.785 --> 00:15:34.684
+de tu cohorte.
+
+00:15:35.044 --> 00:15:39.486
+Con 42 eventos, 11 predictores violan la regla EPV (&gt;=10) y
+
+00:15:39.486 --> 00:15:44.228
+stepwise infla coeficientes y falsos positivos por sobreajuste.
+
+00:15:44.668 --> 00:15:48.188
+Renunciar al análisis multivariable deja el estudio vulnerable a
+
+00:15:48.188 --> 00:15:50.773
+confusión y múltiples comparaciones sin ajuste.
+
+00:15:51.213 --> 00:15:56.443
+Al correr el modelo de Cox con 4 variables clínicas (NT-proBNP,
+
+00:15:56.443 --> 00:16:01.838
+creatinina, sodio y VExUS &gt;=2), compruebas que la variable &#x27;sodio
+
+00:16:01.838 --> 00:16:06.985
+&lt;135 mEq/L&#x27; tiene una prueba de residuos de Schoenfeld con p =
+
+00:16:06.985 --> 00:16:12.546
+0.008 (impacto muy fuerte en los primeros 30 días y nulo después) y
+
+00:16:12.546 --> 00:16:17.942
+además falta NT-proBNP en 14 % de los pacientes con estancias más
+
+00:16:17.942 --> 00:16:22.092
+cortas (MAR). ¿Qué ajustes metodológicos realizas?
+
+00:16:22.792 --> 00:16:27.270
+Primera opción. Ignorar el resultado de Schoenfeld y reemplazar los
+
+00:16:27.270 --> 00:16:30.478
+NT-proBNP faltantes con la mediana de la cohorte
+
+00:16:30.898 --> 00:16:35.035
+Segunda opción. Aplicar imputación múltiple para los datos MAR de
+
+00:16:35.035 --> 00:16:38.918
+NT-proBNP y manejar la no proporcionalidad del sodio mediante
+
+00:16:38.918 --> 00:16:42.419
+estratificación en Cox o término dependiente del tiempo
+
+00:16:42.839 --> 00:16:47.281
+Opción 3. Eliminar de la base a los pacientes sin NT-proBNP y
+
+00:16:47.281 --> 00:16:51.359
+excluir el sodio del estudio aunque es un confusor clave
+
+00:16:53.609 --> 00:16:55.986
+La segunda opción es la más adecuada.
+
+00:16:55.986 --> 00:17:00.161
+Solución de nivel publicación: preservas validez inferencial ante
+
+00:17:00.161 --> 00:17:02.859
+datos faltantes MAR y modelas fielmente la
+
+00:17:02.859 --> 00:17:04.721
+dinámica temporal del riesgo.
+
+00:17:05.081 --> 00:17:08.754
+Ignorar la violación de riesgos proporcionales sesga el HR de
+
+00:17:08.754 --> 00:17:11.222
+sodio, y la imputación simple por mediana
+
+00:17:11.222 --> 00:17:13.089
+subestima los errores estándar.
+
+00:17:13.529 --> 00:17:17.509
+Eliminar casos MAR reduce poder e introduce sesgo de selección,
+
+00:17:17.509 --> 00:17:20.794
+y omitir un confusor clave distorsiona los demás HR.
+
+00:17:21.234 --> 00:17:27.136
+Al revisar los resultados finales, el desenlace primario tiene p =
+
+00:17:27.136 --> 00:17:30.266
+0.07 (HRa 1.65, IC 95 % 0.96–2.84),
+
+00:17:30.266 --> 00:17:35.721
+pero explorando 8 subgrupos post hoc descubres que en mujeres
+
+00:17:35.721 --> 00:17:39.119
+mayores de 75 años el valor p es 0.03.
+
+00:17:39.119 --> 00:17:44.932
+Un colega sugiere reescribir la hipótesis de la tesis centrada en
+
+00:17:44.932 --> 00:17:49.940
+mujeres mayores de 75 años para que sea &#x27;significativa&#x27;.
+
+00:17:49.940 --> 00:17:53.964
+¿Cuál es la conducta científicamente íntegra?
+
+00:17:54.664 --> 00:17:59.098
+Primera opción. Cambiar el objetivo primario retrospectivamente a
+
+00:17:59.098 --> 00:18:03.326
+mujeres mayores de 75 años para asegurar aprobación del jurado
+
+00:18:03.746 --> 00:18:08.019
+Segunda opción. Reportar con transparencia el resultado primario
+
+00:18:08.019 --> 00:18:11.692
+con su tamaño de efecto e IC 95 % según la guía STROBE,
+
+00:18:11.692 --> 00:18:16.031
+discutir el poder estadístico y mencionar el hallazgo de subgrupo
+
+00:18:16.031 --> 00:18:19.436
+únicamente como exploratorio generador de hipótesis
+
+00:18:19.856 --> 00:18:25.386
+Opción 3. Ocultar el intervalo de confianza y reportar únicamente
+
+00:18:25.386 --> 00:18:30.065
+el HR de 1.65 como &#x27;tendencia claramente significativa&#x27;
+
+00:18:32.315 --> 00:18:34.722
+La segunda opción es la más adecuada.
+
+00:18:34.722 --> 00:18:38.365
+Integridad científica ejemplar: priorizas transparencia,
+
+00:18:38.365 --> 00:18:42.397
+estimación del efecto con precisión y apego estricto a STROBE.
+
+00:18:42.757 --> 00:18:46.854
+Eso constituye HARKing y p-hacking, faltas graves a la integridad
+
+00:18:46.854 --> 00:18:49.311
+científica que invalidan la inferencia.
+
+00:18:49.751 --> 00:18:54.827
+Ocultar la precisión (IC 95 %) y forzar significancia inexistente
+
+00:18:54.827 --> 00:18:59.434
+(&#x27;spin&#x27;) viola los estándares éticos de reporte científico.
+
+00:18:59.874 --> 00:19:02.768
+Tesis defendida con solvencia metodológica.
+
+00:19:02.768 --> 00:19:06.604
+Controlaste el sobreajuste, verificaste supuestos de Cox,
+
+00:19:06.604 --> 00:19:10.776
+manejaste datos faltantes con imputación múltiple y sostuviste
+
+00:19:10.776 --> 00:19:13.065
+integridad científica bajo STROBE.
+
+00:19:13.425 --> 00:19:18.697
+En una cohorte prospectiva de 300 pacientes hospitalizados por
+
+00:19:18.697 --> 00:19:23.035
+neumonía grave, 45 % desarrolla lesión renal aguda.
+
+00:19:23.035 --> 00:19:28.478
+Al ajustar un modelo logístico se obtiene un ORa de 3.2 (IC 95 %
+
+00:19:28.478 --> 00:19:33.921
+1.8–5.6) para el uso de piperacilina-tazobactam con vancomicina.
+
+00:19:33.921 --> 00:19:38.683
+¿Cuál es la interpretación metodológicamente más exacta?
+
+00:19:40.933 --> 00:19:44.654
+Los momios ajustados de LRA son 3.2 veces mayores,
+
+00:19:44.654 --> 00:19:49.416
+pero dada la alta incidencia (45 %) este OR sobrestima el riesgo
+
+00:19:49.416 --> 00:19:53.806
+relativo real. Cuando la incidencia del evento supera 10 %,
+
+00:19:53.806 --> 00:19:58.792
+el OR siempre es más extremo que el RR y no debe leerse como &#x27;veces
+
+00:19:58.792 --> 00:20:03.331
+más riesgo&#x27;; conviene estimar RR directo con Poisson robusta.
+
+00:20:03.691 --> 00:20:07.470
+Un residente construye un modelo de regresión de Cox para
+
+00:20:07.470 --> 00:20:11.911
+mortalidad a 1 año en insuficiencia cardiaca; al revisar las curvas
+
+00:20:11.911 --> 00:20:16.220
+de Kaplan-Meier nota que la supervivencia del grupo A es superior
+
+00:20:16.220 --> 00:20:20.463
+en los primeros 60 días pero se cruza y resulta inferior después
+
+00:20:20.463 --> 00:20:24.241
+del día 120 (prueba de residuos de Schoenfeld p = 0.004).
+
+00:20:24.241 --> 00:20:26.628
+¿Qué conclusión técnica corresponde?
+
+00:20:28.878 --> 00:20:32.258
+Se viola el supuesto de riesgos proporcionales,
+
+00:20:32.258 --> 00:20:36.644
+por lo que reportar un único HR constante para todo el año es
+
+00:20:36.644 --> 00:20:41.246
+engañoso. Una prueba de Schoenfeld significativa (p &lt; 0.05) y el
+
+00:20:41.246 --> 00:20:45.920
+cruce de curvas confirman violación de riesgos proporcionales; se
+
+00:20:45.920 --> 00:20:47.502
+requieren análisis por
+
+00:20:47.502 --> 00:20:51.170
+intervalos, covariables tiempo-dependientes o RMST.
+
+00:20:51.530 --> 00:20:55.842
+Un estudio evalúa la incidencia acumulada a 5 años de fractura de
+
+00:20:55.842 --> 00:20:59.888
+cadera en pacientes de 80 años con ERC avanzada; sin embargo,
+
+00:20:59.888 --> 00:21:03.935
+42 % de la cohorte muere por causas cardiovasculares antes de
+
+00:21:03.935 --> 00:21:08.313
+sufrir una fractura. ¿Qué enfoque estadístico evita sobrestimar la
+
+00:21:08.313 --> 00:21:10.503
+incidencia acumulada de fractura?
+
+00:21:12.753 --> 00:21:16.209
+Aplicar un análisis de riesgos competitivos con función de
+
+00:21:16.209 --> 00:21:18.771
+incidencia acumulada y modelo de Fine-Gray.
+
+00:21:18.771 --> 00:21:22.525
+La muerte impide definitivamente que ocurra la fractura (riesgo
+
+00:21:22.525 --> 00:21:26.399
+competitivo); censurarla en Kaplan-Meier infla artificialmente el
+
+00:21:26.399 --> 00:21:29.378
+riesgo estimado, por lo que se requiere Fine-Gray.
+
+00:21:29.738 --> 00:21:33.405
+En la revisión de un modelo predictivo de mortalidad por
+
+00:21:33.405 --> 00:21:36.287
+pancreatitis aguda publicado en una revista,
+
+00:21:36.287 --> 00:21:39.954
+los autores reportan un AUC-ROC de 0.86 en su cohorte de
+
+00:21:39.954 --> 00:21:44.145
+derivación, pero no presentan curva de calibración ni validación
+
+00:21:44.145 --> 00:21:47.354
+interna/externa. ¿Cuál es la principal limitación
+
+00:21:47.354 --> 00:21:49.318
+para aplicarlo en tu hospital?
+
+00:21:51.568 --> 00:21:54.800
+Aunque discrimina bien dentro de la muestra original,
+
+00:21:54.800 --> 00:21:58.459
+sin calibración ni validación puede sobrestimar o subestimar
+
+00:21:58.459 --> 00:22:02.301
+severamente las probabilidades absolutas de muerte en pacientes
+
+00:22:02.301 --> 00:22:05.349
+nuevos. Discriminación no garantiza calibración ni
+
+00:22:05.349 --> 00:22:09.008
+transportabilidad; sin validación interna/externa y curva de
+
+00:22:09.008 --> 00:22:11.569
+calibración el riesgo predicho puede estar
+
+00:22:11.569 --> 00:22:13.155
+sesgado en otra población.
+
+00:22:13.515 --> 00:22:17.220
+Al realizar una revisión sistemática bajo PRISMA 2020 de ensayos
+
+00:22:17.220 --> 00:22:20.405
+clínicos que evalúan un esquema antibiótico acortado en
+
+00:22:20.405 --> 00:22:24.226
+bacteriemia, ¿qué combinación de prácticas metodológicas cumple el
+
+00:22:24.226 --> 00:22:25.558
+estándar de excelencia?
+
+00:22:27.808 --> 00:22:32.208
+Registrar protocolo a priori en PROSPERO, buscar en múltiples bases
+
+00:22:32.208 --> 00:22:36.214
+con tamizaje independiente pareado, evaluar sesgo con RoB 2 y
+
+00:22:36.214 --> 00:22:40.221
+calificar certeza con GRADE. Registro prospectivo (PROSPERO),
+
+00:22:40.221 --> 00:22:44.293
+búsqueda exhaustiva pareada, evaluación con RoB 2 y graduación
+
+00:22:44.293 --> 00:22:47.708
+GRADE constituyen el estándar dorado de PRISMA 2020.
+
+00:22:48.068 --> 00:22:51.794
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:22:52.214 --> 00:22:55.616
+Dominar estas herramientas bioestadísticas te permite leer la
+
+00:22:55.616 --> 00:22:59.075
+literatura médica sin dejarte engañar por valores p aislados y
+
+00:22:59.075 --> 00:23:02.588
+culminar una tesis de especialidad con rigor metodológico real.

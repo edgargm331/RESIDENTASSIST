@@ -81,10 +81,14 @@ def _merge_shared_file(name: str, before: str, current: str, old: str, new: str)
                 return "ls"
             if "ok('Study v" in line and "stInfo.topics" in line:
                 return "count"
+            if "ok('Study v" in line and "cambia a MI" in line:
+                return "mi_count"
             if "const stCache =" in line:
                 return "cache"
             if "ok('Study: caché study-" in line:
                 return "cachetest"
+            if "ok('Study v" in line and "deep-link #mod=mi" in line:
+                return "deeplink"
         return ""
 
     options = {getkind(l): l for l in current.splitlines() if getkind(l)}
