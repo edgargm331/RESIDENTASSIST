@@ -21,9 +21,10 @@ Hoja generada desde el contenido publicado con `node herramientas/enarm/revision
 | `vol3-enarm.json` [Volumen 3 — Alta Complejidad, Críticos y Cirugía](vol3-enarm.md) | Aprobado 2026-12-14 | 91 | 280 | F/M/D 112/153/15 (18 inglés) | 0 |
 | `vol4-enarm.json` [Volumen 4 — Especialidades Avanzadas y Normativa MX](vol4-enarm.md) | Aprobado 2026-12-14 | 90 | 288 | F/M/D 30/156/102 (16 inglés) | 0 |
 | `vol5-enarm.json` [Volumen 5 — Integración Clínica y Urgencias ENARM](vol5-enarm.md) | Aprobado 2026-12-14 | 90 | 288 | F/M/D 51/147/90 (16 inglés) | 0 |
+| `vol6-enarm.json` [Volumen 6 — Decisiones clínicas en consulta y urgencias](vol6-enarm.md) | Borrador | 32 | 96 | F/M/D 26/53/17 (24 inglés) | 0 |
 | `srs-perlas-mx.json` [Perlas ENARM México — mazos de repaso espaciado](srs-perlas-mx.md) | Aprobado 2026-12-09 | 0 | 0 | 66 perlas (6 mazos) | 0 |
 | `srs-perlas-vol1-5.json` [Perlas ENARM Volúmenes 1–5 — Repaso Espaciado](srs-perlas-vol1-5.md) | Aprobado 2026-12-14 | 0 | 0 | 1080 perlas (6 mazos) | 0 |
-| **Total** | — | **547** | **1708** | **F/M/D 506/903/299 · 118 inglés · 1146 perlas** | **0** |
+| **Total** | — | **579** | **1804** | **F/M/D 532/956/316 · 142 inglés · 1146 perlas** | **0** |
 
 ## Todo lo marcado «POR PRECISAR» (0)
 

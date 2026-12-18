@@ -352,7 +352,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('Study con /core/** bloqueado: abre sin RACore ni errores de JS', stNoCore);
     await ctxStBlk.close();
   }
-  // ENARM Assist v1.2: tarjeta en Hub, abre sin errores, autodiagnóstico 51/51, caché enarm-v1.2 (index, esquema, núcleo y 7 JSON), sin red y solo ra_v1_enarm_*
+  // ENARM Assist v1.20, banco, autodiagnóstico y práctica sin conexión.
   ok('Hub muestra la tarjeta de ENARM Assist', /ENARM Assist/i.test(nuevas) && /Preparación ENARM/i.test(nuevas));
   {
     const enPage = await page('/apps/enarm/');
@@ -366,7 +366,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enDifCount = await enPage.evaluate(() => document.querySelectorAll('#f-dif [data-fd]').length);
     const enVolCount = await enPage.evaluate(() => document.querySelectorAll('#f-vol [data-fv]').length);
     const enHasQ = await enPage.evaluate(() => !!document.getElementById('f-q'));
-    ok('ENARM v1.19: autodiagnóstico 79/79 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '80/80' && enDifCount === 4 && enVolCount === 7 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
+    ok('ENARM v1.20: autodiagnóstico 80/80 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '81/81' && enDifCount === 4 && enVolCount === 8 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
     const enFoco = await enPage.evaluate(async () => {
       document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
       document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
@@ -385,11 +385,24 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.19')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM v1.19: caché enarm-v1.19 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds y 12 JSON (base + Vol. 1–5)', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json', '/apps/enarm/data/vol1-enarm.json', '/apps/enarm/data/vol2-enarm.json', '/apps/enarm/data/vol3-enarm.json', '/apps/enarm/data/vol4-enarm.json', '/apps/enarm/data/vol5-enarm.json', '/apps/enarm/data/srs-perlas-vol1-5.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.20')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('ENARM v1.20: caché enarm-v1.20 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds y 13 JSON (base + Vol. 1–6 y perlas)', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json', '/apps/enarm/data/vol1-enarm.json', '/apps/enarm/data/vol2-enarm.json', '/apps/enarm/data/vol3-enarm.json', '/apps/enarm/data/vol4-enarm.json', '/apps/enarm/data/vol5-enarm.json', '/apps/enarm/data/vol6-enarm.json', '/apps/enarm/data/srs-perlas-vol1-5.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }
+    await enPage.click('.nav-btn[data-tab="casos"]');
+    await enPage.click('#f-vol [data-fv="vol6"]');
+    const volumen = await enPage.textContent('#casos-body [data-practicar]');
+    await enPage.fill('#f-q', 'colestasis');
+    await enPage.click('[data-caso="enarm_volseis_c017"]');
+    await enPage.click('#run-body [data-eop="0"]');
+    const revision = await enPage.evaluate(() => ({
+      estado: document.querySelector('#run-body .vineta')?.textContent.includes('En revisión'),
+      descartes: document.querySelectorAll('#run-body .fb li').length,
+      guia: document.querySelector('#run-body .fb a[href^="https://publications.smfm.org/"]')?.hostname
+    }));
+    ok('ENARM permite filtrar y resolver el volumen 6 sin red con explicaciones y referencias',
+      /32 casos.*96 reactivos/.test(volumen) && revision.estado && revision.descartes === 3 && revision.guia === 'publications.smfm.org', JSON.stringify(revision));
     await ctx.setOffline(false);
     ok('ENARM sin red: recarga desde la caché', /ENARM Assist/.test(enOff), enOff);
     const enSucias = await enPage.evaluate(() => Object.keys(localStorage).filter((k) => /enarm/.test(k) && !k.startsWith('ra_v1_enarm_')));

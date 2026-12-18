@@ -1,6 +1,6 @@
 # Índice consolidado de marcas `POR PRECISAR`
 
-> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-14. No editar a mano.
+> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-17. No editar a mano.
 > Propósito: ofrecer al Dr. Garduño un tablero único de todos los pendientes clínicos y de citas antes de aprobar módulos (`docs/DECISIONES-MEDICO.md`).
 
 ## Resumen global
@@ -9,7 +9,7 @@
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 498 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
 | Resident Study | 15 módulos (120 temas) | 0 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
-| Bancos de preguntas (ENARM / USMLE / MIR) | 26 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
+| Bancos de preguntas (ENARM / USMLE / MIR) | 27 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
 | **Total plataforma** | — | **498** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
@@ -50,6 +50,7 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | enarm | `vol3-enarm.json` | casos | aprobado | 0 | [vol3-enarm.md](revision-enarm/vol3-enarm.md) |
 | enarm | `vol4-enarm.json` | casos | aprobado | 0 | [vol4-enarm.md](revision-enarm/vol4-enarm.md) |
 | enarm | `vol5-enarm.json` | casos | aprobado | 0 | [vol5-enarm.md](revision-enarm/vol5-enarm.md) |
+| enarm | `vol6-enarm.json` | casos | borrador | 0 | [vol6-enarm.md](revision-enarm/vol6-enarm.md) |
 | enarm | `srs-perlas-mx.json` | perlas | aprobado | 0 | [srs-perlas-mx.md](revision-enarm/srs-perlas-mx.md) |
 | enarm | `srs-perlas-vol1-5.json` | perlas | aprobado | 0 | [srs-perlas-vol1-5.md](revision-enarm/srs-perlas-vol1-5.md) |
 | usmle | `med.json` | casos | borrador | 0 | [med.md](revision-usmle/med.md) |

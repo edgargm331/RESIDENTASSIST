@@ -164,10 +164,10 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           const bMal = clonar(b11); bMal.casos_seriados[0].reactivos[0].dificultad = "extrema";
           return SCH.VERSION === "1.1" && SCH.validarBanco(b11).length === 0 && SCH.validarBanco(bSin).length > 0 && SCH.validarBanco(bMal).length > 0;
         });
-        await t("65. Bancos v1.12: los 1,708 reactivos tienen dificultad calibrada (F/M/D: 506/903/299)", () => {
+        await t("65. Los 1,804 reactivos tienen dificultad asignada (F/M/D 532/956/316)", () => {
           if (!S.D || typeof SCH.distribucionDificultad !== "function") return false;
           const d = SCH.distribucionDificultad(S.D.bancos);
-          return d.total === 1708 && d.sin_etiqueta === 0 && d.facil === 506 && d.media === 903 && d.dificil === 299;
+          return d.total === 1804 && d.sin_etiqueta === 0 && d.facil === 532 && d.media === 956 && d.dificil === 316;
         });
         await t("66. Filtros y analítica v1.6: filtrarCasos por dificultad y calificar desglosa porDif", () => {
           if (!S.D) return false;
@@ -210,11 +210,11 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
             !!cadk && /3\.5 mEq\/L/.test(cadk.r.opciones[cadk.r.correcta]) &&
             !!pp && /CONTRAINDICADO realizar tacto vaginal/.test(pp.r.opciones[pp.r.correcta]);
         });
-        await t("71. Bancos v1.18 (fila 124): 12 JSON (base + Vol. 1–5 + perlas) 100 % aprobados, sin sesgo ni POR PRECISAR y anclas clínicas", () => {
+        await t("71. La base, los volúmenes 1–5 y las perlas conservan la aprobación clínica y las respuestas de referencia", () => {
           if (!S.D) return false;
-          const sg = SCH.sesgoCorrectas(S.D.bancos);
+          const sg = SCH.sesgoCorrectas(S.D.bancos.filter((b) => b.estado === "aprobado"));
           const baseCasos = S.D.bancos.filter((b) => !VOL_MOD[b.modulo]);
-          const volCasos = S.D.bancos.filter((b) => !!VOL_MOD[b.modulo]);
+          const volCasos = S.D.bancos.filter((b) => /^vol[1-5]$/.test(VOL_MOD[b.modulo]));
           const pBase = (S.D.perlasBancos || []).find((p) => (p.perlas || []).length === 66);
           const pVol = (S.D.perlasBancos || []).find((p) => (p.perlas || []).length > 66);
           const baseOk = baseCasos.length === 5 && baseCasos.every((b) => b.estado === "aprobado" && b.aprobado === "2026-12-09" && !/POR PRECISAR/.test(JSON.stringify(b))) &&
@@ -222,15 +222,15 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           const volAprobados = volCasos.length === 5 && volCasos.every((b) => b.estado === "aprobado" && b.aprobado === "2026-12-14" && !/POR PRECISAR/.test(JSON.stringify(b))) &&
             !!pVol && pVol.estado === "aprobado" && pVol.aprobado === "2026-12-14" && !/POR PRECISAR/.test(JSON.stringify(pVol));
           const acg = S.D.rx.enarm_mi_c025_r2, pcm = S.D.rx.enarm_pedi_c020_r3, sep = S.D.rx.enarm_gyo_c019_r2;
-          return S.D.casos.length === 547 && sg.total === 1708 && S.D.perlas.length === 1146 && baseOk && volAprobados && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
+          return S.D.casos.length === 579 && sg.total === 1708 && S.D.perlas.length === 1146 && baseOk && volAprobados && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
             !!acg && /1 mg\/kg\/día.*60 mg\/día/.test(acg.r.opciones[acg.r.correcta]) &&
             !!pcm && /15 mg\/kg por toma.*1,000 mg por toma/.test(pcm.r.opciones[pcm.r.correcta]) &&
             !!sep && /1 a 2 L IV/.test(sep.r.opciones[sep.r.correcta]);
         });
-        await t("72. Volúmenes 1–5 integrados, enlaces válidos, sin Markdown ** y armonización clínica", () => {
+        await t("72. Volúmenes 1–6 integrados, enlaces válidos, sin Markdown ** y armonización clínica", () => {
           if (!S.D) return false;
-          const volsOk = S.D.bancos.length === 10 && ["vol1", "vol2", "vol3", "vol4", "vol5"].every((v) => S.D.casos.some((c) => S.D.volDe[c.id] === v)) &&
-            S.D.casos.filter((c) => /^vol/.test(S.D.volDe[c.id])).length === 453;
+          const volsOk = S.D.bancos.length === 11 && ["vol1", "vol2", "vol3", "vol4", "vol5", "vol6"].every((v) => S.D.casos.some((c) => S.D.volDe[c.id] === v)) &&
+            S.D.casos.filter((c) => /^vol/.test(S.D.volDe[c.id])).length === 485;
           const sinMd = S.D.casos.every((c) => ![c.subtema, c.vineta, ...c.reactivos.flatMap((r) => [r.pregunta, r.explicacion, ...r.opciones, ...r.descarte_distractores])].some((x) => /\*\*/.test(x || ""))) &&
             S.D.perlas.every((p) => !/\*\*/.test((p.f || "") + (p.r || "")));
           const enlacesOk = S.D.casos.every((c) => c.enlace_assist === "" || SCH.ENLACE_RE.test(c.enlace_assist));
@@ -256,25 +256,26 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           const dm = indexar([bMi], [perlasP, pExtra]);
           return v1.length === 91 && busq.length >= 2 && dm.perlas.length === 31 && dm.mazos.length === 2;
         });
-        await t("74. Fila 124: ENARM v1.18 completo aprobado activo al abrir (547 casos / 1,708 reactivos / 1,146 perlas)", () => {
+        await t("74. Al abrir, los bloques rápidos usan los 547 casos aprobados (1,708 reactivos)", () => {
           if (!S.D) return false;
           const activos = casosActivosHoy(S.D);
           const rxN = activos.reduce((a, c) => a + c.reactivos.length, 0);
           const v1Case = S.D.casos.find((c) => S.D.volDe[c.id] === "vol1");
           const baseCase = S.D.casos.find((c) => S.D.volDe[c.id] === "base");
-          return S.fV === "todos" && activos.length === 547 && rxN === 1708 && S.D.perlas.length === 1146 && !!v1Case && !esBorradorBeta(S.D, v1Case) && !!baseCase && !esBorradorBeta(S.D, baseCase);
+          return activos.length === 547 && rxN === 1708 && S.D.perlas.length === 1146 && !!v1Case && !esBorradorBeta(S.D, v1Case) && !!baseCase && !esBorradorBeta(S.D, baseCase);
         });
         await t("75. v1.16 Autodiagnóstico en archivo aparte: selftest.js se carga solo al pulsar «Ejecutar pruebas» y las pruebas ya no viven en index.html", () =>
           !!window.RA_SELFTEST && typeof window.RA_SELFTEST["enarm"] === "function" &&
           !Array.from(document.scripts).some((s) => !s.src && s.textContent.indexOf('await t("01. Configuración: prefijo ra_v1_enarm_') >= 0));
-        await t("76. v1.18 Pie de página alineado con fila 124: muestra 547 casos, 1,708 reactivos y 1,146 perlas aprobadas", () => {
+        await t("76. El pie muestra el total de casos y distingue los reactivos en revisión", () => {
           const pie = (document.querySelector(".app-foot") || {}).textContent || "";
-          return /v1\.19/.test(pie) && /547 casos/.test(pie) && /1,708 reactivos/.test(pie) && /1,146 perlas aprobadas/.test(pie);
+          return /v1\.20/.test(pie) && /579 casos/.test(pie) && /1,804 reactivos \(96 en revisión\)/.test(pie) && /1,146 perlas aprobadas/.test(pie);
         });
-        await t("77. v1.18 Hoy muestra el banco completo aprobado (547 casos / 1,708 reactivos / 1,146 perlas) sin interruptor de borrador beta", () => {
+        await t("77. Hoy separa el banco aprobado del volumen 6 opcional", () => {
           renderHoy();
           const txt = (document.getElementById("hoy-body") || {}).textContent || "";
-          return !document.getElementById("en-beta-toggle") && /Banco ENARM completo aprobado clínicamente:.*547 casos, 1708 reactivos y 1146 perlas/.test(txt);
+          const toggle = document.getElementById("en-beta-toggle");
+          return toggle && !toggle.checked && /547 casos, 1708 reactivos y 1146 perlas/.test(txt) && /32 casos y 96 reactivos/.test(txt);
         });
         await t("78. v1.19 Hojas modales en iPhone: RASheet 1.0 sigue al teclado (--ra-vvh, --ra-kb-inset) y cierra al deslizar, sin tocar localStorage", () => {
           const R = window.RASheet;
@@ -282,13 +283,24 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
           return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
         });
-        await t("79. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("79. Los 32 casos del volumen 6 se filtran y entran en simulacros solo al activarlos", () => {
+          const casos = filtrarCasos(S.D, { vol: "vol6" }, {});
+          const ingles = () => armarSimulacro(S.D, "ingles", 200, mulberry32(6));
+          if (casos.length !== 32 || !casos.every((c) => esBorradorBeta(S.D, c) && c.reactivos.length === 3)) return false;
+          if (ingles().length !== 118 || armarSimulacro(S.D, "completo", 280, mulberry32(6)).some((it) => S.D.volDe[it.c] === "vol6")) return false;
+          lsSet(KE("incluir_beta_vol6"), true);
+          try {
+            return casosActivosHoy(S.D).length === 579 && ingles().filter((it) => S.D.volDe[it.c] === "vol6").length === 24;
+          } finally { store.removeItem(KE("incluir_beta_vol6")); }
+        });
+        await t("80. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;
         });
       } finally {
         store = realStore; S.run = realRun; S.sim = realSim;
+        if (S.D) renderHoy();
         runSelfTest.busy = false; $("btn-run-selftest").disabled = false;
       }
       const despues = JSON.stringify(bkCollect(window.localStorage));

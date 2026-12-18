@@ -1,4 +1,4 @@
-// Pruebas editoriales y de integridad de revisión clínica para ENARM v1.12 y Study Fase 1-B.
+// Pruebas editoriales y de integridad de revisión clínica para ENARM v1.20 y Study Fase 1-B.
 // Correr: node --test pruebas/enarm-editorial.test.cjs
 const test = require("node:test");
 const assert = require("node:assert");
@@ -30,7 +30,7 @@ function collectStrings(node, trail, out) {
   }
 }
 
-test("ENARM v1.12: esquema válido, 547 casos / 1,708 reactivos (118 inglés), 1,146 perlas, F/M/D 506/903/299 y sin sesgo A/B/C/D", () => {
+test("ENARM v1.20: esquema válido, 579 casos / 1,804 reactivos (142 inglés), 1,146 perlas, F/M/D 532/956/316 y sin sesgo A/B/C/D", () => {
   const ix = loadJson(path.join(DATA_DIR, "manifest-index.json"));
   assert.deepStrictEqual(S.validarIndice(ix), []);
 
@@ -60,22 +60,51 @@ test("ENARM v1.12: esquema válido, 547 casos / 1,708 reactivos (118 inglés), 1
 
   assert.deepStrictEqual(S.validarConjunto(bancosCasos), []);
   assert.deepStrictEqual(S.validarConjuntoPerlas(bancosPerlas), []);
-  assert.strictEqual(nCasos, 547);
-  assert.strictEqual(nReactivos, 1708);
-  assert.strictEqual(nIngles, 118);
+  assert.strictEqual(nCasos, 579);
+  assert.strictEqual(nReactivos, 1804);
+  assert.strictEqual(nIngles, 142);
   assert.strictEqual(nPerlas, 1146);
 
   const dif = S.distribucionDificultad(bancosCasos);
-  assert.strictEqual(dif.facil, 506);
-  assert.strictEqual(dif.media, 903);
-  assert.strictEqual(dif.dificil, 299);
+  assert.strictEqual(dif.facil, 532);
+  assert.strictEqual(dif.media, 956);
+  assert.strictEqual(dif.dificil, 316);
 
   const sesgo = S.sesgoCorrectas(bancosCasos);
   assert.strictEqual(sesgo.sesgo, false);
-  assert.deepStrictEqual(sesgo.conteo, [441, 459, 424, 384]);
+  assert.deepStrictEqual(sesgo.conteo, [465, 483, 448, 408]);
 });
 
-test("ENARM v1.12: calidad editorial (sin muletillas de IA, Markdown **, marcadores rotos, dominios prohibidos ni PII fuerte)", () => {
+test("Volumen 6 aporta casos originales en las cuatro troncales con fuentes y claves equilibradas", () => {
+  const ix = loadJson(path.join(DATA_DIR, "manifest-index.json"));
+  const bancos = ix.bancos.filter(b => b.tipo === "casos").map(b => loadJson(path.join(DATA_DIR, b.archivo)));
+  const v6 = bancos.find(b => b.modulo === "volseis");
+  const anteriores = bancos.filter(b => b !== v6).flatMap(b => b.casos_seriados);
+  const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+  const vinetas = new Set(anteriores.map(c => normalizar(c.vineta)));
+  const preguntas = new Set();
+  for (const t of ["mi", "pedi", "gyo", "cx"]) {
+    const casos = v6.casos_seriados.filter(c => c.troncal === t);
+    assert.strictEqual(casos.length, 8);
+    assert.strictEqual(casos.filter(c => c.idioma === "en").length, 2);
+  }
+  assert.deepStrictEqual(S.sesgoCorrectas([v6]).conteo, [24, 24, 24, 24]);
+  for (const c of v6.casos_seriados) {
+    const vineta = normalizar(c.vineta);
+    assert.ok(!vinetas.has(vineta), c.id);
+    vinetas.add(vineta);
+    assert.ok(c.fuentes.length && c.fuentes.every(url => new URL(url).protocol === "https:"), c.id);
+    assert.strictEqual(c.reactivos.length, 3);
+    for (const r of c.reactivos) {
+      const pregunta = normalizar(r.pregunta);
+      assert.ok(!preguntas.has(pregunta), r.id);
+      preguntas.add(pregunta);
+      assert.strictEqual(new Set(r.descarte_distractores).size, 3, r.id);
+    }
+  }
+});
+
+test("ENARM v1.20: calidad editorial (sin muletillas de IA, Markdown **, marcadores rotos, dominios prohibidos ni PII fuerte)", () => {
   const ix = loadJson(path.join(DATA_DIR, "manifest-index.json"));
   const checks = [
     { nombre: "muletilla IA", re: /\b(es importante destacar|cabe mencionar|en resumen|en conclusi[oó]n|vale la pena señalar)\b/i },
@@ -111,8 +140,8 @@ test("Hojas de revisión clínica Fase 1-B presentes y sincronizadas (ENARM, USM
   assert.ok(fs.existsSync(enarmLeemePath), "falta docs/revision-enarm/LEEME.md");
 
   const enarmLeeme = fs.readFileSync(enarmLeemePath, "utf8");
-  assert.match(enarmLeeme, /\b547\b/, "LEEME.md debe reportar 547 casos");
-  assert.match(enarmLeeme, /\b1708\b/, "LEEME.md debe reportar 1708 reactivos");
+  assert.match(enarmLeeme, /\b579\b/, "LEEME.md debe reportar 579 casos");
+  assert.match(enarmLeeme, /\b1804\b/, "LEEME.md debe reportar 1804 reactivos");
 
   for (const b of ix.bancos) {
     const slug = b.archivo.replace(/\.json$/, "");
