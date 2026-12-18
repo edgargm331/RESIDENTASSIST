@@ -509,9 +509,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (79 pruebas)</h4>
+              <h4>Autodiagnóstico (80 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la calificación y la curva de fatiga, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (79)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (80)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -519,9 +519,9 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.19</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.20</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
-            <p class="cfg-help">Contenido educativo original alineado a Guías de Práctica Clínica (CENETEC) y Normas Oficiales Mexicanas vigentes, citadas en cada caso. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
+            <p class="cfg-help">Contenido educativo original con referencias a guías nacionales e internacionales y, cuando corresponde, a normas mexicanas. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los casos marcados «En revisión» están pendientes de aprobación clínica.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
             <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
           </div>
@@ -533,7 +533,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.19 · Offline · 547 casos · 1,708 reactivos · 1,146 perlas aprobadas</div>
+    <div class="app-foot">ENARM Assist v1.20 · Offline · 579 casos · 1,804 reactivos (96 en revisión) · 1,146 perlas aprobadas</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -666,7 +666,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.19", cacheName: "enarm-v1.19", prefix: "ra_v1_enarm_", tests: 79, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.20", cacheName: "enarm-v1.20", prefix: "ra_v1_enarm_", tests: 80, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -713,7 +713,7 @@
     function intervaloTxt(st, q, dia) { const n = sm2(st, q, dia).int; return n === 0 ? "hoy" : n === 1 ? "1 d" : n < 31 ? n + " d" : Math.round(n / 30) + " m"; }
 
     /* ================= Datos ================= */
-    const VOL_MOD = { voluno: "vol1", voldos: "vol2", voltres: "vol3", volcuatro: "vol4", volcinco: "vol5" };
+    const VOL_MOD = { voluno: "vol1", voldos: "vol2", voltres: "vol3", volcuatro: "vol4", volcinco: "vol5", volseis: "vol6" };
     const S = { tab: "hoy", D: null, run: null, sim: null, timer: null, last: 0, fV: "todos", fQ: "", cLim: 60, fT: "todas", fD: "todas", fE: {}, mazo: "todos", dseg: "brecha", review: "incorrectas" };
     function esBorradorBeta(D, c) {
       if (!D || !c || !Array.isArray(D.bancos)) return false;
@@ -721,7 +721,7 @@
       if (!vol || vol === "base") return false;
       return !D.bancos.some((b) => VOL_MOD[b.modulo] === vol && b.estado === "aprobado");
     }
-    function incluirBeta() { return !!lsGet(KE("incluir_beta"), false); }
+    function incluirBeta() { return !!lsGet(KE("incluir_beta_vol6"), false); }
     function casosActivosHoy(D) {
       if (!D || !Array.isArray(D.casos)) return [];
       return incluirBeta() ? D.casos : D.casos.filter((c) => !esBorradorBeta(D, c));
@@ -860,17 +860,22 @@
       gpc: { titulo: "Especial: solo GPC/NOM", n: 50, min: 54, bloques: 1, f: { gpc: true } },
       urg: { titulo: "Especial: solo Urgencias", n: 50, min: 54, bloques: 1, f: { urg: true } }
     };
+    function casosSimulacro(D, modo) {
+      const casos = casosActivosHoy(D), filtro = MODOS[modo].f;
+      return filtro ? filtrarCasos({ ...D, casos }, filtro, {}) : casos;
+    }
     function armarSimulacro(D, modo, n, rnd) {
+      const casos = casosSimulacro(D, modo);
       const M = MODOS[modo]; rnd = rnd || Math.random; n = n || M.n;
       let grupos = [];
-      if (M.f) grupos = tomar(filtrarCasos(D, M.f, {}), n, rnd);
+      if (M.f) grupos = tomar(casos, n, rnd);
       else {
         const en = Math.round(n * 0.13), metas = cuotas(n - en, DIST);
-        grupos = grupos.concat(tomar(D.casos.filter((c) => c.idioma === "en"), en, rnd));
-        Object.keys(DIST).forEach((t) => { grupos = grupos.concat(tomar(D.casos.filter((c) => c.idioma !== "en" && c.troncal === t), metas[t], rnd)); });
+        grupos = grupos.concat(tomar(casos.filter((c) => c.idioma === "en"), en, rnd));
+        Object.keys(DIST).forEach((t) => { grupos = grupos.concat(tomar(casos.filter((c) => c.idioma !== "en" && c.troncal === t), metas[t], rnd)); });
         // Si alguna troncal no alcanzó su cuota (banco chico), se completa con casos no usados de cualquier troncal.
         const usados = new Set(grupos.map((g) => g[0].c)), falta = n - grupos.reduce((a, g) => a + g.length, 0);
-        if (falta > 0) grupos = grupos.concat(tomar(D.casos.filter((c) => !usados.has(c.id)), falta, rnd));
+        if (falta > 0) grupos = grupos.concat(tomar(casos.filter((c) => !usados.has(c.id)), falta, rnd));
       }
       return barajar(grupos, rnd).reduce((a, g) => a.concat(g), []).slice(0, n);
     }
@@ -882,7 +887,7 @@
       frac.sort((a, b) => b[1] - a[1]).slice(0, n - usado).forEach(([k]) => { base[k]++; });
       return base;
     }
-    function disponibles(D, modo) { const M = MODOS[modo]; return (M.f ? filtrarCasos(D, M.f, {}) : D.casos).reduce((a, c) => a + c.reactivos.length, 0); }
+    function disponibles(D, modo) { return casosSimulacro(D, modo).reduce((a, c) => a + c.reactivos.length, 0); }
 
     /* ================= Calificación de simulacro ================= */
     function calificar(sim, D) {
@@ -1170,15 +1175,19 @@
         const u = sims[sims.length - 1];
         h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>Último simulacro</h3><span class="badge ' + (u.score >= p.objMin ? "ok" : "warn") + '">' + u.score + ' / 100</span></div><p class="cfg-help">' + esc(u.titulo) + " · " + u.fecha + " · " + plural(u.total, "reactivo", "reactivos") + '</p></div>';
       }
-      const bBase = D.bancos.filter((b) => !VOL_MOD[b.modulo]);
-      const pBaseOk = (D.perlasBancos || []).some((pf) => (pf.perlas || []).length === 66 && pf.estado === "aprobado");
-      const baseAprobada = bBase.length === 5 && bBase.every((b) => b.estado === "aprobado") && pBaseOk;
-      const rxBase = bBase.reduce((a, b) => a + b.casos_seriados.reduce((s, c) => s + c.reactivos.length, 0), 0);
-      const rxBeta = Object.keys(D.rx).length - rxBase;
-      const todosAprobados = D.bancos.length >= 10 && D.bancos.every((b) => b.estado === "aprobado") && (D.perlasBancos || []).every((pf) => pf.estado === "aprobado");
-      h += todosAprobados
-        ? '<div class="alert ok" style="margin-top:14px"><b>Banco ENARM completo aprobado clínicamente:</b> ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " reactivos y " + D.perlas.length + " perlas SM-2 listas para estudiar (0 pendientes).</div>"
-        : (baseAprobada ? '<div class="alert ok" style="margin-top:14px"><b>Banco base aprobado clínicamente:</b> ' + rxBase + " reactivos y 66 perlas listas para estudiar. <br/><label style=\"display:flex;align-items:flex-start;gap:8px;margin-top:8px;cursor:pointer\"><input type=\"checkbox\" id=\"en-beta-toggle\"" + (incluirBeta() ? " checked" : "") + " style=\"width:18px;height:18px;margin-top:2px;accent-color:var(--gold)\" /><span>Incluir <b>Volúmenes 1–5 (Borrador Beta)</b> en bloques rápidos (" + rxBeta + " reactivos pendientes de aprobación)</span></label></div>" : '<div class="alert info" style="margin-top:14px">Contenido en <b>borrador</b>: ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " reactivos y " + D.perlas.length + " perlas pendientes de aprobación del autor.</div>");
+      const aprobados = D.casos.filter((c) => !esBorradorBeta(D, c));
+      const rxAprobados = aprobados.reduce((n, c) => n + c.reactivos.length, 0);
+      const perlasAprobadas = D.perlasBancos.reduce((n, b) => n + (b.estado === "aprobado" ? b.perlas.length : 0), 0);
+      const pendientes = D.casos.length - aprobados.length;
+      h += '<div class="alert ok" style="margin-top:14px"><b>Banco con aprobación clínica</b> · ' +
+        aprobados.length + " casos, " + rxAprobados + " reactivos y " + perlasAprobadas + " perlas.</div>";
+      if (pendientes) {
+        h += '<div class="alert info" style="margin-top:10px"><b>Vol. 6 en revisión</b> · ' + pendientes + " casos y " +
+          (Object.keys(D.rx).length - rxAprobados) + ' reactivos disponibles en Casos.' +
+          '<label style="display:flex;align-items:flex-start;gap:8px;margin-top:8px;cursor:pointer"><input type="checkbox" id="en-beta-toggle"' +
+          (incluirBeta() ? " checked" : "") + ' style="width:18px;height:18px;margin-top:2px;accent-color:var(--gold)">' +
+          '<span>Incluirlos en los bloques rápidos y simulacros nuevos</span></label></div>';
+      }
       $("hoy-body").innerHTML = h;
     }
 
@@ -1192,7 +1201,7 @@
     }
     function itemsDeCasos(casos) { return casos.reduce((a, c) => a.concat(c.reactivos.map((r) => ({ c: c.id, rid: r.id }))), []); }
     function vinetaHtml(c, extra) {
-      const betaTag = esBorradorBeta(S.D, c) ? '<span class="tag" style="background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-line)">Borrador Beta</span>' : "";
+      const betaTag = esBorradorBeta(S.D, c) ? '<span class="tag" style="background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-line)">En revisión</span>' : "";
       return '<div class="vineta"><div class="tags"><span class="tag tag-gold">' + esc(BCORTO[bucketDe(c)]) + '</span><span class="tag">' + esc(c.subtema) + "</span>" + (c.idioma === "en" ? '<span class="tag">EN</span>' : "") + betaTag + (extra || "") + "</div>" + esc(c.vineta) + "</div>";
     }
     function drawEstudio() {
@@ -1224,6 +1233,11 @@
       h += "<h4>Descarte de distractores</h4><ul>";
       let k = 0; r.opciones.forEach((o, j) => { if (j === r.correcta) return; h += "<li><b>" + LETRAS[j] + ")</b> " + rich(r.descarte_distractores[k++]) + "</li>"; });
       h += "</ul><h4>Referencia</h4><p>" + rich(c.gpc_ref) + (c.nom_ref ? "<br>" + rich(c.nom_ref) : "") + "</p>";
+      for (const url of c.fuentes || []) {
+        if (/^https:\/\/[a-z0-9.-]+\//i.test(url)) {
+          h += '<a class="assist-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Consultar ' + esc(new URL(url).hostname) + '</a>';
+        }
+      }
       h += '<div class="btn-stack"><button type="button" class="btn btn-ghost-gold" data-perla="' + esc(r.id) + '"><svg class="ic"><use href="#i-plus"/></svg>Agregar perla a mi mazo</button>';
       const m = /^\/apps\/([a-z]+)\/$/.exec(c.enlace_assist || "");
       if (m) h += '<a class="assist-link" href="../' + m[1] + '/">Abrir ' + esc(ASSIST_NOM[m[1]] || m[1]) + ' <svg class="ic"><use href="#i-arrow"/></svg></a>';
@@ -1279,7 +1293,10 @@
     function estudiarAhora() {
       const D = S.D; if (!D) return;
       if (vencidas(D, hoy())) { S.mazo = "todos"; startTarjetas(); return; }
-      startEstudio(itemsDeCasos(barajar(casosActivosHoy(D))).slice(0, 10), incluirBeta() ? "Bloque rápido (inc. Beta)" : "Bloque rápido (Base aprobada)", "hoy");
+      iniciarBloqueRapido(D);
+    }
+    function iniciarBloqueRapido(D) {
+      startEstudio(itemsDeCasos(barajar(casosActivosHoy(D))).slice(0, 10), incluirBeta() ? "Bloque rápido (incluye casos en revisión)" : "Bloque rápido (banco aprobado)", "hoy");
     }
 
     /* ================= Simulacro (modo examen) ================= */
@@ -1433,12 +1450,20 @@
 
     /* ================= Pestaña Casos ================= */
     const ETQ = [["gpc", "Solo GPC/NOM"], ["ingles", "Solo Inglés Médico"], ["alto", "Alto rendimiento"], ["errores", "Solo mis errores"], ["noResueltos", "No resueltos"]];
-    const VOL_CHIPS = [["todos", "Todos (547)"], ["base", "Base (94)"], ["vol1", "Vol. 1 (91)"], ["vol2", "Vol. 2 (91)"], ["vol3", "Vol. 3 (91)"], ["vol4", "Vol. 4 (90)"], ["vol5", "Vol. 5 (90)"]];
+    function chipsVolumen(D) {
+      const conteos = { base: 0 };
+      for (const v of Object.values(D.volDe)) conteos[v] = (conteos[v] || 0) + 1;
+      const chips = [["todos", "Todos (" + D.casos.length + ")"], ["base", "Base (" + conteos.base + ")"]];
+      for (const v of Object.values(VOL_MOD)) {
+        if (conteos[v]) chips.push([v, "Vol. " + v.slice(3) + " (" + conteos[v] + ")"]);
+      }
+      return chips;
+    }
     function renderCasos() {
       const D = S.D; if (!D) return;
       const R = resp();
       if ($("f-q") && $("f-q").value !== S.fQ) $("f-q").value = S.fQ;
-      $("f-vol").innerHTML = VOL_CHIPS.map(([k, l]) => '<button type="button" class="chip' + (S.fV === k ? " on" : "") + '" data-fv="' + k + '">' + l + "</button>").join("");
+      $("f-vol").innerHTML = chipsVolumen(D).map(([k, l]) => '<button type="button" class="chip' + (S.fV === k ? " on" : "") + '" data-fv="' + k + '">' + l + "</button>").join("");
       $("f-troncal").innerHTML = [["todas", "Todas"], ["mi", "MI"], ["pedi", "Pedi"], ["gyo", "GyO"], ["cx", "Cx"]].map(([k, l]) => '<button type="button" class="chip' + (S.fT === k ? " on" : "") + '" data-ft="' + k + '">' + l + "</button>").join("");
       $("f-dif").innerHTML = [["todas", "Todas"], ["facil", "Fácil"], ["media", "Media"], ["dificil", "Difícil"]].map(([k, l]) => '<button type="button" class="chip' + (S.fD === k ? " on" : "") + '" data-fd="' + k + '">' + l + "</button>").join("");
       $("f-etq").innerHTML = ETQ.map(([k, l]) => '<button type="button" class="chip' + (S.fE[k] ? " on" : "") + '" data-fe="' + k + '" aria-pressed="' + !!S.fE[k] + '">' + l + "</button>").join("");
@@ -1450,7 +1475,7 @@
       h += '<div style="margin-top:12px">' + mostrados.map((c) => {
         const hechos = c.reactivos.filter((r) => R[r.id]).length, malos = c.reactivos.filter((r) => R[r.id] && R[r.id].uok === false).length;
         const dot = !hechos ? "" : malos ? (malos === hechos ? " mal" : " parcial") : hechos === c.reactivos.length ? " ok" : " parcial";
-        return '<button type="button" class="topic" data-caso="' + esc(c.id) + '"><span class="dot' + dot + '"></span><span class="topic-main"><span class="topic-title">' + esc(c.subtema) + '</span><span class="topic-sub">' + esc(BCORTO[bucketDe(c)]) + " · " + plural(c.reactivos.length, "pregunta", "preguntas") + (hechos ? " · " + hechos + " resueltas" : "") + (esGpcNom(c) ? " · GPC/NOM" : "") + (esBorradorBeta(D, c) ? " · Borrador Beta" : "") + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
+        return '<button type="button" class="topic" data-caso="' + esc(c.id) + '"><span class="dot' + dot + '"></span><span class="topic-main"><span class="topic-title">' + esc(c.subtema) + '</span><span class="topic-sub">' + esc(BCORTO[bucketDe(c)]) + " · " + plural(c.reactivos.length, "pregunta", "preguntas") + (hechos ? " · " + hechos + " resueltas" : "") + (esGpcNom(c) ? " · GPC/NOM" : "") + (esBorradorBeta(D, c) ? " · En revisión" : "") + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
       }).join("") + "</div>";
       if (casos.length > mostrados.length) h += '<button type="button" class="btn btn-secondary btn-block" data-mas-casos="1" style="margin-top:10px">Mostrar más casos (' + (casos.length - mostrados.length) + " restantes)</button>";
       $("casos-body").innerHTML = h;
@@ -1606,7 +1631,7 @@
     function bind() {
       document.querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => go(b.dataset.tab)));
       $("btn-theme").addEventListener("click", toggleTheme);
-      $("hoy-body").addEventListener("change", (e) => { if (e.target && e.target.id === "en-beta-toggle") { lsSet(KE("incluir_beta"), !!e.target.checked); renderHoy(); } });
+      $("hoy-body").addEventListener("change", (e) => { if (e.target && e.target.id === "en-beta-toggle") { lsSet(KE("incluir_beta_vol6"), !!e.target.checked); renderHoy(); } });
       $("btn-cuenta").addEventListener("click", () => { S.dseg = "ajustes"; go("diag"); });
       $("sheet-x").addEventListener("click", closeSheet);
       $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) closeSheet(); });
@@ -1623,7 +1648,7 @@
         if ((el = t("[data-reanudar]"))) { reanudar(); return; }
         if ((el = t("[data-accion]"))) {
           const a = el.dataset.accion, D = S.D;
-          if (a === "bloque") { const allOk = D.bancos.length >= 10 && D.bancos.every((b) => b.estado === "aprobado"); startEstudio(itemsDeCasos(barajar(casosActivosHoy(D))).slice(0, 10), allOk ? "Bloque rápido (Banco aprobado)" : (incluirBeta() ? "Bloque rápido (inc. Beta)" : "Bloque rápido (Base aprobada)"), "hoy"); }
+          if (a === "bloque") iniciarBloqueRapido(D);
           else if (a === "srs") { S.mazo = "todos"; go("perlas"); }
           else if (a === "debil") {
             const d = puntoDebil(agregar(D, resp())); if (!d) return;

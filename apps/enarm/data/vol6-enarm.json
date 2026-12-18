@@ -1,0 +1,2453 @@
+{
+  "schema_version": "1.1",
+  "modulo": "volseis",
+  "titulo": "Volumen 6 — Decisiones clínicas en consulta y urgencias",
+  "autor_responsable": "Equipo editorial de ENARM Assist",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos_seriados": [
+    {
+      "id": "enarm_volseis_c001",
+      "troncal": "mi",
+      "subtema": "Edema unilateral tras cirugía de rodilla",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "GPC IMSS-425-18, enfermedad tromboembólica venosa (2018) y NICE NG158 (2023), 1.1.3–1.1.7",
+      "fuentes": [
+        "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/425GER.pdf",
+        "https://www.nice.org.uk/guidance/NG158/chapter/recommendations",
+        "https://www.ncbi.nlm.nih.gov/books/NBK556698/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "vineta": "Mujer de 58 años, diez días después de una artroplastia de rodilla, presenta dolor en el trayecto venoso profundo y edema con fóvea limitado a la pierna operada. La pantorrilla mide 4 cm más que la contralateral. Tiene 4 puntos en la escala de Wells para trombosis venosa profunda. Niega disnea o dolor torácico.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c001_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "¿Cómo se interpreta este puntaje en el modelo de dos niveles?",
+          "opciones": [
+            "Trombosis venosa profunda probable",
+            "Trombosis confirmada",
+            "Trombosis poco probable",
+            "Embolia pulmonar de alto riesgo"
+          ],
+          "correcta": 0,
+          "explicacion": "Con 2 puntos o más, la probabilidad clínica justifica iniciar el estudio por imagen. La cirugía y la asimetría de las pantorrillas contribuyen al puntaje.",
+          "descarte_distractores": [
+            "La escala estima probabilidad y requiere corroboración objetiva.",
+            "Esta categoría corresponde a 1 punto o menos.",
+            "El puntaje usado evalúa trombosis de la extremidad."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c001_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Hay acceso inmediato al laboratorio y a imagen. ¿Qué estudio se solicita primero?",
+          "opciones": [
+            "Dímero D como única prueba",
+            "Ultrasonido venoso proximal con compresión",
+            "Índice tobillo-brazo",
+            "Venografía convencional con contraste"
+          ],
+          "correcta": 1,
+          "explicacion": "Se busca un segmento venoso que no colapse al comprimirlo. En esta categoría de Wells se prioriza la ecografía si está disponible de inmediato.",
+          "descarte_distractores": [
+            "La cirugía reciente puede elevarlo y el resultado aislado es insuficiente en esta vía.",
+            "Estima la perfusión arterial de la extremidad.",
+            "Es invasiva y se reserva para situaciones seleccionadas."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c001_r3",
+          "enfoque": "estudio_inicial",
+          "dificultad": "dificil",
+          "pregunta": "El ultrasonido proximal es negativo, el dímero D es positivo y la paciente sigue estable. Según NICE NG158, ¿cómo continúa el estudio?",
+          "opciones": [
+            "Cerrar el estudio tras la primera imagen",
+            "Confirmar trombosis por el dímero D",
+            "Repetir el ultrasonido proximal en 6 a 8 días",
+            "Repetir solo el dímero D en un mes"
+          ],
+          "correcta": 2,
+          "explicacion": "Una trombosis distal puede extenderse al segmento proximal. La repetición permite detectarla. Ante disnea o empeoramiento se requiere reevaluación inmediata.",
+          "descarte_distractores": [
+            "Un solo estudio proximal negativo deja riesgo residual en esta combinación.",
+            "Un valor alto también ocurre después de la cirugía.",
+            "La tendencia del marcador no demuestra la extensión del trombo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c002",
+      "troncal": "mi",
+      "subtema": "Pleuritic pain in an older adult",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG158 (2023), suspected pulmonary embolism and age-adjusted D-dimer. ACEP pulmonary embolism pathway",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/NG158/chapter/recommendations",
+        "https://www.acep.org/siteassets/uploads/uploaded-files/acep/advocacy/federal-issues/equal/pe-pathway-ema-final.pdf",
+        "https://www.ncbi.nlm.nih.gov/books/NBK556698/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 74-year-old woman presents with pleuritic chest pain. Her heart rate is 86/min, oxygen saturation is 97% on room air, and blood pressure is normal. She has no leg swelling or hemoptysis. Her two-level Wells score for pulmonary embolism is 0. The hospital uses a high-sensitivity D-dimer assay with a standard cutoff of 500 ng/mL FEU.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c002_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Which test is appropriate next in the two-level Wells pathway?",
+          "opciones": [
+            "CT pulmonary angiography",
+            "Transthoracic echocardiography",
+            "Arterial blood gas analysis",
+            "Plasma D-dimer"
+          ],
+          "correcta": 3,
+          "explicacion": "A score of 4 or less places her in the PE-unlikely group. A sensitive negative D-dimer can end the workup for embolism.",
+          "descarte_distractores": [
+            "Immediate angiography is usually reserved for likely PE or a positive screening test.",
+            "Normal right ventricular findings cannot exclude PE in a stable patient.",
+            "Normal gas exchange can occur with pulmonary embolism."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c002_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "dificil",
+          "pregunta": "Which age-adjusted threshold applies to this assay?",
+          "opciones": [
+            "370 ng/mL FEU",
+            "500 ng/mL FEU",
+            "740 ng/mL FEU",
+            "1,000 ng/mL FEU"
+          ],
+          "correcta": 2,
+          "explicacion": "For adults over 50 using this FEU assay, multiply age in years by 10. At age 74 the cutoff is 740 ng/mL FEU.",
+          "descarte_distractores": [
+            "The age-times-five rule applies to assays reporting D-dimer units, a different scale.",
+            "This is the laboratory's fixed threshold before age adjustment.",
+            "That threshold belongs to other probability-based strategies."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c002_r3",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "The result is 620 ng/mL FEU. How should it guide management using the age-adjusted pathway?",
+          "opciones": [
+            "Obtain angiography because the value exceeds 500",
+            "Start therapeutic anticoagulation for proven PE",
+            "Repeat the assay until it falls below 500",
+            "End the PE workup and assess other causes of pain"
+          ],
+          "correcta": 3,
+          "explicacion": "With low clinical probability, a result below 740 ng/mL FEU rules out PE in this pathway. Her chest pain still warrants evaluation and return precautions.",
+          "descarte_distractores": [
+            "This applies the fixed cutoff despite the selected age-adjusted protocol.",
+            "D-dimer alone cannot establish the diagnosis.",
+            "Serial testing adds no diagnostic value after this negative result."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c003",
+      "troncal": "mi",
+      "subtema": "Pie caliente con piel íntegra y neuropatía",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG19, Diabetic foot problems (2019), artropatía de Charcot",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng19/chapter/recommendations",
+        "https://www.ncbi.nlm.nih.gov/books/NBK553608/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Hombre de 59 años con diabetes de larga evolución y pérdida de sensibilidad al monofilamento. Desde hace cinco días nota que el zapato izquierdo ya no le queda. El mediopié está rojo, caliente y edematoso, pero apenas duele. Tiene pulsos palpables, piel íntegra, temperatura corporal normal y ninguna herida previa.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c003_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué diagnóstico debe sospecharse de forma prioritaria?",
+          "opciones": [
+            "Neuroartropatía de Charcot activa",
+            "Isquemia arterial aguda",
+            "Osteomielitis por extensión de una úlcera",
+            "Fascitis plantar mecánica"
+          ],
+          "correcta": 0,
+          "explicacion": "La neuropatía permite lesiones óseas y articulares con escaso dolor. El calor y el edema unilateral pueden preceder a la deformidad o al colapso del arco.",
+          "descarte_distractores": [
+            "La extremidad está caliente y conserva los pulsos.",
+            "Falta el antecedente de una solución de continuidad sobre el hueso.",
+            "Suele dar dolor en el talón al iniciar la marcha, sin esta inflamación difusa."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c003_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Mientras se organiza la valoración especializada urgente, ¿qué indicación protege mejor el pie?",
+          "opciones": [
+            "Mantener caminatas breves según el dolor",
+            "Usar solo una plantilla blanda al caminar",
+            "Inmovilizar y evitar el apoyo en el pie afectado",
+            "Iniciar ejercicios de impacto progresivo"
+          ],
+          "correcta": 2,
+          "explicacion": "La carga repetida sobre articulaciones inflamadas favorece el colapso. Se indica descarga inmediata y referencia al equipo de pie diabético en un día hábil.",
+          "descarte_distractores": [
+            "La pérdida de sensibilidad impide usar el dolor como límite seguro.",
+            "Una plantilla aislada permite carga y movimiento durante la fase activa.",
+            "El impacto puede agravar las microfracturas."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c003_r3",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Las radiografías iniciales de pie y tobillo son normales. Persiste la sospecha. ¿Qué estudio sigue?",
+          "opciones": [
+            "Resonancia magnética de pie y tobillo",
+            "Densitometría de columna lumbar",
+            "Doppler arterial de la extremidad",
+            "Electromiografía de ambas piernas"
+          ],
+          "correcta": 0,
+          "explicacion": "Puede detectar edema medular y lesiones subcondrales antes de que se vean cambios en la radiografía simple.",
+          "descarte_distractores": [
+            "Mide densidad mineral sistémica y no localiza la lesión aguda.",
+            "Estudia perfusión, sin caracterizar las lesiones óseas tempranas.",
+            "Documenta alteración nerviosa, pero no la extensión del daño articular."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c004",
+      "troncal": "mi",
+      "subtema": "Vesículas faciales y fotofobia",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Manual MSD profesional, Herpes zoster ophthalmicus (2026). College of Optometrists, urgencia de referencia ocular",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/eye-disorders/corneal-disorders/herpes-zoster-ophthalmicus",
+        "https://www.college-optometrists.org/clinical-guidance/guidance/guidance-annexes/annex-4-urgency-of-referrals-table"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/oftalmo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Mujer de 67 años con dolor urente en la frente derecha desde ayer. Hoy aparecen vesículas agrupadas en el cuero cabelludo frontal, párpado superior y punta nasal del mismo lado, sin cruzar la línea media. Refiere ojo rojo, fotofobia y visión borrosa. No hay lesiones en el oído ni debilidad facial.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c004_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "¿Qué territorio nervioso corresponde a esta distribución del herpes zóster?",
+          "opciones": [
+            "Rama maxilar del trigémino",
+            "Rama oftálmica del trigémino",
+            "Rama mandibular del trigémino",
+            "Rama temporal del facial"
+          ],
+          "correcta": 1,
+          "explicacion": "La primera división del trigémino, V1, recoge la sensibilidad de la frente y del párpado superior. La erupción unilateral sigue su dermatoma.",
+          "descarte_distractores": [
+            "V2 aporta sensibilidad a la mejilla y al labio superior.",
+            "V3 cubre el mentón y la región mandibular.",
+            "Su función principal en la frente es motora."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c004_r2",
+          "enfoque": "complicacion",
+          "dificultad": "dificil",
+          "pregunta": "¿Qué indica la lesión en la punta de la nariz?",
+          "opciones": [
+            "Parálisis facial periférica inminente",
+            "Afectación nasociliar con mayor riesgo ocular",
+            "Infección bacteriana de la órbita ya confirmada",
+            "Lesión aislada del nervio infraorbitario"
+          ],
+          "correcta": 1,
+          "explicacion": "El signo de Hutchinson sugiere compromiso de una rama que también inerva el ojo. Su ausencia tampoco excluye queratitis o uveítis.",
+          "descarte_distractores": [
+            "La distribución cutánea señala V1 y la movilidad facial está conservada.",
+            "La distribución vesicular aporta información sobre el dermatoma, no sobre infección bacteriana profunda.",
+            "El territorio infraorbitario corresponde sobre todo a V2."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c004_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "¿Qué conducta está indicada hoy ante la disminución visual?",
+          "opciones": [
+            "Indicar antibiótico tópico y citar en una semana",
+            "Iniciar antiviral sistémico y solicitar valoración oftalmológica urgente",
+            "Usar esteroide ocular como monoterapia",
+            "Esperar la formación de costras para tratar"
+          ],
+          "correcta": 1,
+          "explicacion": "El tratamiento antiviral temprano reduce complicaciones. La fotofobia y la visión borrosa requieren buscar afectación corneal o intraocular el mismo día.",
+          "descarte_distractores": [
+            "No trata la reactivación viral y retrasa la evaluación ocular.",
+            "Los corticoides oculares requieren indicación oftalmológica y cobertura antiviral cuando corresponda.",
+            "La espera pierde la oportunidad de iniciar el antiviral temprano."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c005",
+      "troncal": "mi",
+      "subtema": "Parestesias y alteración de la marcha en un adulto joven",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG239, déficit de vitamina B12 por uso de óxido nitroso (2024)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng239/chapter/recommendations",
+        "https://www.ncbi.nlm.nih.gov/books/NBK603366/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [],
+      "vineta": "Joven de 23 años con parestesias simétricas en pies y manos, inestabilidad al cerrar los ojos y menor sensibilidad vibratoria en ambos tobillos. Refiere inhalar óxido nitroso de forma recreativa varias veces por semana. La hemoglobina, el volumen corpuscular medio, la creatinina y la concentración sérica total de vitamina B12 están dentro del intervalo de referencia.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c005_r1",
+          "enfoque": "fisiopatologia",
+          "dificultad": "dificil",
+          "pregunta": "¿Qué mecanismo concilia la exposición y los síntomas con la B12 total normal?",
+          "opciones": [
+            "Bloqueo de la absorción de hierro",
+            "Destrucción de las células parietales gástricas",
+            "Inactivación funcional de la cobalamina",
+            "Pérdida urinaria de proteínas plasmáticas"
+          ],
+          "correcta": 2,
+          "explicacion": "El óxido nitroso inactiva la vitamina B12. La medición de la cantidad total puede resultar normal aunque fallen reacciones que dependen de la vitamina.",
+          "descarte_distractores": [
+            "La ferropenia no explica esta pérdida de propiocepción tras la exposición.",
+            "Es un mecanismo autoinmunitario de malabsorción sin relación directa con el gas.",
+            "No hay indicios de síndrome nefrótico que expliquen el patrón neurológico."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c005_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué prueba inicial puede detectar esta alteración metabólica?",
+          "opciones": [
+            "Recuento aislado de reticulocitos",
+            "Anticuerpos contra factor intrínseco",
+            "Ácido metilmalónico sérico",
+            "Repetición aislada de B12 total"
+          ],
+          "correcta": 2,
+          "explicacion": "La elevación del ácido metilmalónico apoya deficiencia funcional de B12. También puede medirse homocisteína plasmática. Conviene tomar muestras antes de reponer, sin retrasar la atención neurológica.",
+          "descarte_distractores": [
+            "Refleja producción eritroide y puede ser normal pese al daño neurológico.",
+            "Exploran una causa autoinmunitaria y no cuantifican la función celular de B12.",
+            "Puede seguir normal pese a la inactivación de la vitamina."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c005_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "Se confirma la deficiencia funcional. ¿Cuál es la intervención causal indicada junto con el seguimiento neurológico?",
+          "opciones": [
+            "Dar ácido fólico como único suplemento",
+            "Indicar hierro oral hasta que aumente el volumen corpuscular",
+            "Suspender la exposición y reponer vitamina B12",
+            "Esperar a que aparezca anemia para iniciar reposición"
+          ],
+          "correcta": 2,
+          "explicacion": "Interrumpir el consumo evita la inactivación persistente. La vía de reposición se elige según la gravedad clínica y las circunstancias del paciente.",
+          "descarte_distractores": [
+            "El folato aislado no corrige el defecto neurológico por cobalamina.",
+            "No hay datos de ferropenia ni de microcitosis.",
+            "La neuropatía puede progresar en ausencia de anemia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c006",
+      "troncal": "mi",
+      "subtema": "Hipotensión tras suspender glucocorticoides",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESE y Endocrine Society, Glucocorticoid-Induced Adrenal Insufficiency (2024), R2.2 y R3.1–3.2",
+      "fuentes": [
+        "https://www.endocrine.org/clinical-practice-guidelines/glucocorticoid-induced-adrenal-insufficiency"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Mujer de 48 años que tomó prednisona a dosis altas durante cuatro meses por una enfermedad inflamatoria. La suspendió de golpe hace tres días. Tras iniciar con vómitos y diarrea presenta debilidad intensa, presión de 78/46 mmHg, glucosa de 54 mg/dL, sodio de 127 mmol/L y potasio de 4.2 mmol/L. Se inicia reanimación y corrección de la hipoglucemia.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c006_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "Además de las pérdidas digestivas, ¿qué complicación explica mejor el deterioro?",
+          "opciones": [
+            "Síndrome de secreción inadecuada de ADH",
+            "Cetoacidosis por glucocorticoides",
+            "Hiperaldosteronismo primario",
+            "Crisis suprarrenal por retirada de glucocorticoides"
+          ],
+          "correcta": 3,
+          "explicacion": "La exposición prolongada disminuye la producción endógena de cortisol. La suspensión brusca y el estrés intercurrente pueden precipitar hipotensión e hipoglucemia aun con potasio normal.",
+          "descarte_distractores": [
+            "La hiponatremia aislada por este mecanismo suele cursar con euvolemia clínica.",
+            "La hipoglucemia y la retirada del fármaco no apoyan esta explicación.",
+            "El exceso de aldosterona se manifiesta típicamente con hipertensión."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c006_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Qué tratamiento específico debe iniciarse sin esperar la confirmación hormonal?",
+          "opciones": [
+            "Hidrocortisona parenteral y cristaloide isotónico",
+            "Prednisona oral y observación de la tolerancia",
+            "Fludrocortisona como único reemplazo",
+            "Restricción hídrica y medición seriada de sodio"
+          ],
+          "correcta": 0,
+          "explicacion": "Ante sospecha de crisis se administra glucocorticoide parenteral y se restaura el volumen circulante mientras se investiga y trata el desencadenante.",
+          "descarte_distractores": [
+            "Los vómitos y el choque vuelven insegura la absorción oral.",
+            "El mineralocorticoide aislado no cubre la necesidad aguda de cortisol.",
+            "Restringir líquidos agravaría la hipoperfusión."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c006_r3",
+          "enfoque": "prevencion",
+          "dificultad": "dificil",
+          "pregunta": "Una vez estable, ¿qué plan reduce el riesgo de recurrencia mientras se desconoce si el eje se recuperó?",
+          "opciones": [
+            "Suspensión inmediata en cuanto se normalice el sodio",
+            "Tomar solo mineralocorticoide durante los episodios febriles",
+            "Mantener indefinidamente la dosis antiinflamatoria inicial",
+            "Retiro supervisado y plan de cobertura para enfermedades intercurrentes"
+          ],
+          "correcta": 3,
+          "explicacion": "El descenso se individualiza al controlar la enfermedad de base. Hasta demostrar recuperación debe conocer las medidas de estrés y buscar atención si vomita y no retiene el medicamento.",
+          "descarte_distractores": [
+            "La corrección del sodio no demuestra recuperación del eje.",
+            "La necesidad principal durante el estrés es el aporte de glucocorticoide.",
+            "La dosis original puede exceder por mucho las necesidades fisiológicas y prolongar la supresión."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c007",
+      "troncal": "mi",
+      "subtema": "Chronic diarrhea and iron deficiency",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG20, Coeliac disease (2015), sections 1.1–1.3",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng20/chapter/Recommendations",
+        "https://www.ncbi.nlm.nih.gov/books/NBK618156/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [],
+      "vineta": "A 32-year-old woman has bloating, loose stools, weight loss and iron deficiency despite oral iron. Her sister has celiac disease. She eats wheat bread daily. A previous laboratory report lists a negative IgA anti-tissue transglutaminase test, but her total serum IgA is undetectable.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c007_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "Why does the previous result fail to exclude celiac disease?",
+          "opciones": [
+            "Eating wheat suppresses the antibody response",
+            "Iron therapy eliminates gluten antibodies",
+            "An affected sibling reduces pretest probability",
+            "She may not produce measurable IgA antibodies"
+          ],
+          "correcta": 3,
+          "explicacion": "Profound IgA deficiency can yield a negative IgA-based assay despite intestinal disease. Her symptoms and family history warrant further testing.",
+          "descarte_distractores": [
+            "Gluten exposure helps maintain the response needed for testing.",
+            "Replacing iron does not treat the immune reaction to gluten.",
+            "First-degree relatives have a higher likelihood of celiac disease."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c007_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Which serologic test is most appropriate in this setting?",
+          "opciones": [
+            "IgA anti-endomysial antibodies",
+            "IgG antibodies to deamidated gliadin peptides",
+            "IgE antibodies to wheat",
+            "Repeat IgA anti-tissue transglutaminase alone"
+          ],
+          "correcta": 1,
+          "explicacion": "An IgG-based assay bypasses the IgA deficiency. IgG anti-tissue transglutaminase is another option in this setting.",
+          "descarte_distractores": [
+            "This assay also depends on the missing immunoglobulin class.",
+            "This assesses immediate allergy rather than gluten-sensitive enteropathy.",
+            "Repeating the same assay leaves the IgA deficiency unresolved."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c007_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "The IgG test is positive. Under NICE NG20, what should she do next?",
+          "opciones": [
+            "Stop gluten and cancel specialist evaluation",
+            "Continue gluten pending assessment for biopsy",
+            "Replace wheat with barley as definitive therapy",
+            "Request a colonoscopy as the confirmatory test"
+          ],
+          "correcta": 1,
+          "explicacion": "Removing gluten prematurely can reduce diagnostic yield. In adults with positive serology, the guideline recommends gastroenterology assessment for endoscopic biopsy.",
+          "descarte_distractores": [
+            "Symptomatic improvement on a diet alone does not confirm the diagnosis.",
+            "Barley also contains gluten.",
+            "Diagnostic samples for this disease come from the small bowel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c008",
+      "troncal": "mi",
+      "subtema": "Estudio de un contacto domiciliario de tuberculosis",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC, BCG y pruebas de tuberculosis (2024) e infección tuberculosa inactiva (2025)",
+      "fuentes": [
+        "https://www.cdc.gov/tb/hcp/vaccines/index.html",
+        "https://www.cdc.gov/tb/about/inactive-tuberculosis.html"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [
+        "salud_publica"
+      ],
+      "vineta": "Hombre de 35 años, vacunado con BCG al nacer, convivió con un familiar con tuberculosis pulmonar confirmada. La última exposición fue hace tres meses. No tiene tos, fiebre, sudoración nocturna ni pérdida de peso. Acude a la unidad de salud para completar el estudio de contactos. El centro dispone tanto de pruebas cutáneas como de pruebas en sangre.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c008_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Qué prueba de infección es preferible para evitar interferencia por la BCG?",
+          "opciones": [
+            "Ensayo de liberación de interferón gamma (IGRA)",
+            "Prueba cutánea con tuberculina",
+            "Baciloscopia de saliva",
+            "Serología de anticuerpos contra micobacterias"
+          ],
+          "correcta": 0,
+          "explicacion": "Los antígenos usados en el IGRA permiten evaluar infección sin que la vacunación previa con BCG cause positividad.",
+          "descarte_distractores": [
+            "Es útil en otros contextos, pero la BCG puede contribuir a una reacción positiva.",
+            "Busca bacilos en una muestra inadecuada y no identifica infección latente.",
+            "No es la prueba recomendada para estudiar infección tuberculosa."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c008_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "El IGRA resulta positivo. ¿Qué conclusión permite ese dato por sí solo?",
+          "opciones": [
+            "Hay tuberculosis pulmonar contagiosa confirmada",
+            "La BCG explica el resultado positivo",
+            "La infección es necesariamente latente",
+            "Infección de actividad aún no determinada"
+          ],
+          "correcta": 3,
+          "explicacion": "El ensayo detecta respuesta inmunitaria frente a antígenos de tuberculosis. Se requiere evaluación clínica, radiografía de tórax y estudios adicionales si están indicados.",
+          "descarte_distractores": [
+            "El IGRA no mide eliminación respiratoria de bacilos.",
+            "La vacunación no induce esta respuesta específica del IGRA.",
+            "Incluso sin síntomas debe completarse la evaluación para excluir enfermedad activa."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c008_r3",
+          "enfoque": "salud_publica",
+          "dificultad": "media",
+          "pregunta": "La radiografía es normal y la evaluación médica descarta tuberculosis activa. ¿Qué orientación corresponde?",
+          "opciones": [
+            "Explicar que no contagia y valorar tratamiento preventivo",
+            "Mantener aislamiento respiratorio hasta negativizar el IGRA",
+            "Revacunar con BCG para eliminar la infección",
+            "Repetir el IGRA cada semana como control de curación"
+          ],
+          "correcta": 0,
+          "explicacion": "La infección latente puede progresar a enfermedad. Tras excluir actividad se valoran profilaxis, susceptibilidad del caso índice, interacciones y seguimiento en el programa de tuberculosis.",
+          "descarte_distractores": [
+            "La infección latente no se transmite y el IGRA puede permanecer positivo.",
+            "La vacuna no erradica una infección ya establecida.",
+            "La respuesta inmunitaria no es un marcador de curación."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c009",
+      "troncal": "pedi",
+      "subtema": "Disfagia súbita junto a un control remoto",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Royal Children’s Hospital, Foreign body ingestion (2024). National Capital Poison Center, guía de pilas de botón",
+      "fuentes": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_body_ingestion/",
+        "https://www.poison.org/battery/guideline"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Lactante de 10 meses con babeo y rechazo a la alimentación desde hace 40 minutos. Su cuidadora lo encontró jugando con un control remoto abierto al que le falta la pila. Respira sin estridor. La radiografía frontal muestra un disco con doble contorno en el esófago superior. En la lateral se observa un escalón en el borde.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c009_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "¿Qué objeto sugieren los dos signos radiográficos?",
+          "opciones": [
+            "Moneda única",
+            "Fragmento de plástico",
+            "Pila de botón",
+            "Espina de pescado"
+          ],
+          "correcta": 2,
+          "explicacion": "El halo en la proyección frontal y el desnivel lateral orientan a una pila de botón. El antecedente del control remoto refuerza la sospecha.",
+          "descarte_distractores": [
+            "Una moneda suele mostrar borde uniforme y grosor regular.",
+            "El plástico habitual no produce un disco metálico de doble borde.",
+            "Una espina tendría una morfología lineal o puntiaguda."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c009_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "¿Qué acción tiene prioridad tras evaluar la vía aérea?",
+          "opciones": [
+            "Repetir la placa en seis horas para ver si avanza",
+            "Esperar a que complete el ayuno preoperatorio habitual",
+            "Vigilar en casa la expulsión en heces",
+            "Activar extracción endoscópica de emergencia"
+          ],
+          "correcta": 3,
+          "explicacion": "Una pila esofágica puede producir una quemadura profunda en pocas horas. Debe extraerse de inmediato, con meta de hacerlo dentro de las primeras dos horas de la ingesta.",
+          "descarte_distractores": [
+            "La lesión puede establecerse antes de la radiografía de control.",
+            "El riesgo de lesión esofágica obliga a proceder como emergencia.",
+            "La pila sigue impactada en el esófago."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c009_r3",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "La familia pregunta si puede darle miel mientras se prepara la extracción. ¿Qué dato de este paciente lo impide por sí mismo?",
+          "opciones": [
+            "Edad de 10 meses",
+            "Han transcurrido menos de dos horas",
+            "El objeto se encuentra en el esófago",
+            "Respira sin estridor"
+          ],
+          "correcta": 0,
+          "explicacion": "La miel se evita antes del año por riesgo de botulismo infantil. En niños mayores elegibles, ninguna medida de mitigación debe retrasar la extracción.",
+          "descarte_distractores": [
+            "Un intervalo corto desde la ingesta no excluye por sí mismo su uso en niños elegibles.",
+            "La mitigación transitoria se plantea precisamente ante posible contacto esofágico.",
+            "La ausencia de estridor no constituye una contraindicación para la miel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c010",
+      "troncal": "pedi",
+      "subtema": "Ingesta de piezas de un juego de construcción",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Royal Children’s Hospital, Foreign body ingestion (2024). ESPGHAN, Pediatric Magnet Ingestion (2023)",
+      "fuentes": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_body_ingestion/",
+        "https://pubmed.ncbi.nlm.nih.gov/36947000/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Niña de 5 años que refiere haber tragado una esfera imantada antes de comer y otra al terminar. Faltan dos piezas del juego. No tiene dolor ni vómito y el abdomen está blando. En la radiografía frontal se ve una sola imagen metálica redondeada por debajo del diafragma.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c010_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cómo debe interpretarse la diferencia entre la historia y la imagen?",
+          "opciones": [
+            "Dos imanes superpuestos pueden aparentar uno solo",
+            "La imagen frontal demuestra que ingirió una sola pieza",
+            "La ausencia de dolor descarta más de un imán",
+            "El segundo imán necesariamente fue expulsado"
+          ],
+          "correcta": 0,
+          "explicacion": "Una única opacidad en una proyección no establece el número de piezas. Se conserva la sospecha de ingesta múltiple y se revisan proyecciones adicionales.",
+          "descarte_distractores": [
+            "La superposición puede ocultar el segundo objeto.",
+            "Puede existir un intervalo asintomático antes de que aparezca lesión.",
+            "El corto intervalo y la placa no permiten asegurar su eliminación."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c010_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el mecanismo de la complicación intestinal más característica?",
+          "opciones": [
+            "Liberación de álcali por una corriente eléctrica",
+            "Toxicidad sistémica aguda por hierro disuelto",
+            "Expansión por absorción de líquido intestinal",
+            "Compresión de paredes de asas distintas entre los imanes"
+          ],
+          "correcta": 3,
+          "explicacion": "La atracción a través de asas adyacentes puede cortar la perfusión local y originar necrosis, fístula o perforación.",
+          "descarte_distractores": [
+            "Es el mecanismo característico de una pila de botón en contacto con mucosa húmeda.",
+            "El peligro inmediato de varios imanes es la fuerza que ejercen sobre la pared.",
+            "Es propia de las esferas de polímero superabsorbente."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c010_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "La proyección lateral confirma dos piezas. ¿Cuál es la conducta apropiada aunque esté asintomática?",
+          "opciones": [
+            "Egresar con dieta alta en fibra y revisión semanal",
+            "Pedir resonancia magnética para contar las piezas",
+            "Pedir valoración especializada urgente",
+            "Reservar la interconsulta para cuando aparezca peritonismo"
+          ],
+          "correcta": 2,
+          "explicacion": "El número, la localización, el tiempo y la progresión en imágenes guían la extracción o vigilancia especializada. Varios imanes requieren evaluación urgente.",
+          "descarte_distractores": [
+            "Se perdería la oportunidad de detectar daño temprano por compresión.",
+            "La presencia de imanes hace inseguro este estudio.",
+            "Los signos peritoneales pueden indicar una perforación ya establecida."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c011",
+      "troncal": "pedi",
+      "subtema": "Manchado fecal durante el entrenamiento para ir al baño",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE CG99, estreñimiento en menores de 18 años (2017), tablas 1–3 y apartado 1.4",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
+        "https://www.ncbi.nlm.nih.gov/books/NBK554924/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [],
+      "vineta": "Niño de 4 años que desde una evacuación dolorosa retiene las heces, cruza las piernas y evacua bolos grandes y duros cada seis días. Ahora mancha la ropa interior con pequeñas cantidades de heces líquidas malolientes. Se palpa una masa fecal en fosa iliaca izquierda. Crece bien, expulsó meconio el primer día y no tiene fiebre ni vómito.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c011_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "¿Qué explica mejor las manchas líquidas?",
+          "opciones": [
+            "Gastroenteritis viral aguda",
+            "Diarrea secretora persistente",
+            "Escape por rebosamiento alrededor de una impactación fecal",
+            "Incontinencia fecal funcional no retentiva"
+          ],
+          "correcta": 2,
+          "explicacion": "La retención prolongada permite que material blando se filtre alrededor de la masa endurecida. La frecuencia de las manchas puede confundirse con diarrea.",
+          "descarte_distractores": [
+            "La retención previa, las heces voluminosas y la masa fecal explican mejor la evolución.",
+            "Esperaríamos mayor volumen de pérdidas y escasa relación con la retención voluntaria.",
+            "La masa palpable demuestra que existe retención."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c011_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Sin signos de alarma, ¿qué estrategia farmacológica corresponde primero según NICE?",
+          "opciones": [
+            "Desimpactar con polietilenglicol oral con electrolitos",
+            "Iniciar un antidiarreico para evitar los escapes",
+            "Usar un enema de fosfato como primera medida en casa",
+            "Indicar únicamente fibra hasta que la masa desaparezca"
+          ],
+          "correcta": 0,
+          "explicacion": "El macrogol con electrolitos en pauta ascendente es la primera opción de desimpactación. Al resolverse, se inicia mantenimiento y se refuerza una rutina de evacuación.",
+          "descarte_distractores": [
+            "Puede agravar la retención que causa el manchado.",
+            "Se reserva para situaciones seleccionadas bajo supervisión especializada.",
+            "Las medidas dietéticas aisladas son insuficientes ante una impactación establecida."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c011_r3",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué antecedente cambiaría el abordaje y obligaría a investigar una causa orgánica?",
+          "opciones": [
+            "Inicio durante el retiro del pañal",
+            "Expulsión de meconio hasta las 72 horas en un recién nacido de término",
+            "Posturas de retención durante el día",
+            "Dolor que mejora después de evacuar"
+          ],
+          "correcta": 1,
+          "explicacion": "Un retraso mayor de 48 horas en un neonato de término orienta a una alteración como la enfermedad de Hirschsprung y requiere evaluación dirigida.",
+          "descarte_distractores": [
+            "Es un desencadenante habitual del estreñimiento funcional.",
+            "Cruzar las piernas y ponerse rígido son conductas retentivas comunes.",
+            "Es compatible con distensión por acumulación de heces."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c012",
+      "troncal": "pedi",
+      "subtema": "Bedwetting before a school trip",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE CG111, Bedwetting in under 19s (2010), sections 1.8 and 1.10",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/cg111/chapter/Recommendations",
+        "https://www.ncbi.nlm.nih.gov/books/NBK610616/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [],
+      "vineta": "An 8-year-old boy wets the bed five nights a week and has never been dry for six consecutive months. He has no daytime urgency, excessive thirst, constipation or dysuria. Regular daytime fluids, scheduled voiding and rewards for completing his bedtime routine have not helped. His family can help him wake at night and wants a lasting response.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c012_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "Which treatment best matches the family's long-term goal?",
+          "opciones": [
+            "A bedwetting alarm",
+            "Routine nightly antibiotics",
+            "Oxybutynin alone",
+            "Parent-initiated waking at fixed times indefinitely"
+          ],
+          "correcta": 0,
+          "explicacion": "Frequent wetting and family support favor an alarm after basic measures fail. The child learns to respond to the alarm and finish voiding in the toilet.",
+          "descarte_distractores": [
+            "He has no symptoms suggesting a urinary tract infection.",
+            "Anticholinergic monotherapy is unsuitable for isolated nighttime wetting without daytime symptoms.",
+            "Scheduled lifting may keep a bed dry temporarily but does not promote sustained dryness."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c012_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "He is leaving for camp in five days and asks for short-term control. Which medication fits this goal?",
+          "opciones": [
+            "Oral furosemide at bedtime",
+            "Oral imipramine as first-line treatment",
+            "Oral desmopressin",
+            "Oral amoxicillin before the trip"
+          ],
+          "correcta": 2,
+          "explicacion": "Desmopressin can reduce nighttime urine production quickly in children over seven who need a rapid or short-term response and can follow fluid precautions.",
+          "descarte_distractores": [
+            "This increases urine production during the night.",
+            "Tricyclics are reserved for selected refractory cases under specialist care.",
+            "Antibiotics do not address isolated bedwetting."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c012_r3",
+          "enfoque": "prevencion",
+          "dificultad": "dificil",
+          "pregunta": "Which fluid restriction interval should the family follow when he uses desmopressin?",
+          "opciones": [
+            "From 1 hour before until 8 hours after the dose",
+            "Only for the first hour after the dose",
+            "From breakfast until the evening meal",
+            "Only for 30 minutes before the dose"
+          ],
+          "correcta": 0,
+          "explicacion": "Restricting fluids during the antidiuretic effect reduces water retention and dilutional hyponatremia. Maintain normal daytime hydration.",
+          "descarte_distractores": [
+            "The antidiuretic effect lasts longer than an hour.",
+            "Daytime restriction misses the relevant window and risks dehydration.",
+            "This leaves the entire period of drug action unprotected."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c013",
+      "troncal": "pedi",
+      "subtema": "Ictericia persistente y cambio de color de las heces",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAP, detección de atresia biliar entre las 2 y 4 semanas (2025). NICE CG98, ictericia neonatal (2023), 1.7",
+      "fuentes": [
+        "https://publications.aap.org/pediatrics/article/doi/10.1542/peds.2024-070077/201020/Guidance-for-the-Primary-Care-Provider-in",
+        "https://pubmed.ncbi.nlm.nih.gov/39961332/",
+        "https://www.nice.org.uk/guidance/CG98/chapter/recommendations",
+        "https://www.ncbi.nlm.nih.gov/books/NBK553311/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Recién nacida de término de 23 días, alimentada al seno y con ganancia de peso adecuada. Las escleras siguen amarillas. Su madre muestra fotografías de evacuaciones cada vez más pálidas, casi blancas, y comenta que la orina deja una mancha oscura en el pañal. La niña está afebril y succiona bien.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c013_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Qué medición permite distinguir una causa colestásica de una hiperbilirrubinemia indirecta?",
+          "opciones": [
+            "Bilirrubina transcutánea exclusivamente",
+            "Bilirrubina sérica total y directa",
+            "Prueba de antiglobulina directa aislada",
+            "Hemoglobina y recuento de reticulocitos"
+          ],
+          "correcta": 1,
+          "explicacion": "La ictericia prolongada con heces claras exige fraccionar la bilirrubina. La fracción directa permite identificar colestasis aunque la lactante se vea sana.",
+          "descarte_distractores": [
+            "Estima bilirrubina total sin diferenciar sus fracciones.",
+            "Evalúa hemólisis inmunitaria, sin establecer si hay colestasis.",
+            "Sirven para investigar hemólisis, pero no miden la bilirrubina conjugada."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c013_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "La bilirrubina total es 7.2 mg/dL y la directa 3.4 mg/dL. ¿Qué causa se debe descartar con urgencia?",
+          "opciones": [
+            "Ictericia por leche materna",
+            "Atresia de vías biliares",
+            "Incompatibilidad ABO aislada",
+            "Ictericia fisiológica del recién nacido"
+          ],
+          "correcta": 1,
+          "explicacion": "La elevación de bilirrubina directa y la pérdida de pigmento fecal sugieren obstrucción del flujo biliar. La atresia es una causa dependiente del tiempo.",
+          "descarte_distractores": [
+            "En este cuadro predomina la fracción indirecta y se mantiene el pigmento fecal.",
+            "La hemólisis eleva sobre todo la bilirrubina no conjugada.",
+            "La magnitud de la fracción directa y la acolia son patológicas."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c013_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cómo se procede ante estos resultados en el primer nivel de atención?",
+          "opciones": [
+            "Repetir las fracciones al cumplir dos meses",
+            "Referencia urgente a gastroenterología pediátrica",
+            "Suspender la lactancia como prueba diagnóstica",
+            "Iniciar fototerapia domiciliaria como único manejo"
+          ],
+          "correcta": 1,
+          "explicacion": "A las 2 a 4 semanas, una bilirrubina directa de al menos 1 mg/dL amerita consulta urgente según la AAP. Demorar la evaluación puede reducir la oportunidad de tratamiento quirúrgico temprano.",
+          "descarte_distractores": [
+            "La demora puede perjudicar el resultado de una intervención temprana.",
+            "El patrón colestásico requiere investigación aunque reciba leche materna.",
+            "La fototerapia no restablece el flujo biliar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c014",
+      "troncal": "pedi",
+      "subtema": "Fiebre, odinofagia y exantema áspero",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC, guía clínica de escarlatina (2026) y faringitis por estreptococo del grupo A (2025)",
+      "fuentes": [
+        "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/scarlet-fever.html",
+        "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/pedi/",
+      "etiquetas": [
+        "salud_publica"
+      ],
+      "vineta": "Escolar de 7 años con fiebre, dolor al deglutir y adenopatías cervicales anteriores dolorosas. Al segundo día aparece un exantema rojo que palidece al presionarlo, áspero al tacto, más intenso en pliegues y con palidez alrededor de la boca. Tiene lengua aframbuesada, sin tos ni conjuntivitis. No refiere alergias.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c014_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "¿Qué enfermedad explica mejor la combinación de faringitis y exantema?",
+          "opciones": [
+            "Sarampión",
+            "Escarlatina",
+            "Eritema infeccioso",
+            "Exantema súbito"
+          ],
+          "correcta": 1,
+          "explicacion": "La faringitis por estreptococo del grupo A puede acompañarse de un exantema por exotoxinas. La textura de lija y el refuerzo en pliegues son característicos.",
+          "descarte_distractores": [
+            "Suele acompañarse de tos, coriza y conjuntivitis antes del exantema.",
+            "Son más típicos el eritema intenso de las mejillas y el exantema reticulado.",
+            "Predomina en lactantes y la erupción suele aparecer al ceder la fiebre."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c014_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "La prueba rápida de antígeno estreptocócico es negativa. ¿Qué sigue en este escolar sintomático?",
+          "opciones": [
+            "Obtener cultivo faríngeo de respaldo",
+            "Excluir la infección por el resultado rápido",
+            "Medir antiestreptolisinas para decidir hoy",
+            "Solicitar coprocultivo para demostrar producción de toxina"
+          ],
+          "correcta": 0,
+          "explicacion": "La sensibilidad de la prueba rápida es variable. En niños sintomáticos mayores de tres años se confirma un resultado negativo con cultivo y se asegura el contacto con la familia.",
+          "descarte_distractores": [
+            "Un resultado negativo puede ser falso en un escolar con clínica compatible.",
+            "Los anticuerpos aumentan con retraso y reflejan exposición previa.",
+            "El foco clínico que debe muestrearse es la faringe."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c014_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "El cultivo confirma Streptococcus pyogenes. ¿Qué antibiótico oral es de primera elección?",
+          "opciones": [
+            "Azitromicina",
+            "Ciprofloxacino",
+            "Amoxicilina",
+            "Trimetoprim con sulfametoxazol"
+          ],
+          "correcta": 2,
+          "explicacion": "La penicilina o la amoxicilina son de elección en ausencia de alergia. El tratamiento adecuado de la faringitis estreptocócica disminuye el riesgo de fiebre reumática.",
+          "descarte_distractores": [
+            "Es una alternativa en determinados casos de alergia y puede haber resistencia.",
+            "No es un esquema recomendado para faringitis estreptocócica.",
+            "No consigue erradicación faríngea fiable del estreptococo del grupo A."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c015",
+      "troncal": "pedi",
+      "subtema": "Sudden refusal to use an arm",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Royal Children’s Hospital, Pulled elbow (2023)",
+      "fuentes": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Pulled_Elbow/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/tyo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 2-year-old girl stops using her right arm after her father catches her by the hand as she steps off a curb. She did not hit the ground. She holds her elbow extended and forearm pronated. Supination makes her cry. There is no swelling, bruising, deformity or focal bony tenderness. The hand is warm and well perfused.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c015_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "Which injury is most likely?",
+          "opciones": [
+            "Supracondylar humeral fracture",
+            "Clavicle fracture",
+            "Posterior elbow dislocation",
+            "Radial head subluxation"
+          ],
+          "correcta": 3,
+          "explicacion": "Sudden traction on a young child's hand followed by refusal to supinate is typical of a pulled elbow. The lack of focal tenderness supports the clinical diagnosis.",
+          "descarte_distractores": [
+            "A fall onto the hand, swelling and distal humeral tenderness would be more typical.",
+            "Pain would be more prominent over the clavicle or with shoulder motion.",
+            "A traumatic dislocation usually causes marked swelling and deformity."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c015_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "What is the next step after examining the entire limb in this typical presentation?",
+          "opciones": [
+            "Obtain routine elbow MRI before treatment",
+            "Apply a long arm cast for three weeks",
+            "Refer directly for open reduction",
+            "Attempt a gentle reduction by hyperpronation"
+          ],
+          "correcta": 3,
+          "explicacion": "A trained clinician can reduce a classic pulled elbow without routine radiographs. Spontaneous use of the arm usually returns within minutes.",
+          "descarte_distractores": [
+            "MRI is unnecessary for this typical traction injury.",
+            "Immobilization alone leaves the subluxation unreduced.",
+            "Surgery is rarely needed for this clinical presentation."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c015_r3",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "She still refuses to move the arm after two appropriate attempts and reassessment. What should be considered next?",
+          "opciones": [
+            "Repeated forceful manipulation",
+            "Routine nerve conduction studies",
+            "Discharge without further examination",
+            "Plain radiographs of the elbow"
+          ],
+          "correcta": 3,
+          "explicacion": "Failure to regain function after reduction attempts warrants reconsidering the diagnosis and looking for a bony injury.",
+          "descarte_distractores": [
+            "This may aggravate an unrecognized fracture.",
+            "They do not address the main alternative diagnosis after an acute injury.",
+            "Persistent nonuse leaves the diagnosis and safety of discharge unresolved."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c016",
+      "troncal": "pedi",
+      "subtema": "Tos súbita y sibilancia localizada durante la comida",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Royal Children’s Hospital, Foreign body inhalation (2026)",
+      "fuentes": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_bodies_inhaled.aspx"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/orl/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Niño de 2 años previamente sano que empezó a toser bruscamente mientras comía cacahuates. Horas después sigue con tos y una sibilancia fija en el hemitórax derecho, donde se escucha menor entrada de aire. Está alerta, sin estridor ni dificultad respiratoria grave, con saturación de 97%. La radiografía inicial se informa normal.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c016_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué diagnóstico sigue siendo prioritario pese a la placa normal?",
+          "opciones": [
+            "Bronquiolitis viral",
+            "Laringotraqueítis viral",
+            "Primer episodio de asma como causa más probable",
+            "Aspiración de un cuerpo extraño bronquial"
+          ],
+          "correcta": 3,
+          "explicacion": "El atragantamiento seguido de signos focales persistentes orienta a aspiración. Los alimentos suelen ser radiolúcidos y una radiografía normal no excluye el diagnóstico.",
+          "descarte_distractores": [
+            "Suele haber pródromo respiratorio y hallazgos bilaterales.",
+            "Predominan tos perruna, disfonía y estridor inspiratorio.",
+            "La obstrucción unilateral fija tras el atragantamiento orienta primero a una causa mecánica."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c016_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "dificil",
+          "pregunta": "Una imagen en espiración muestra hiperinsuflación derecha. ¿Qué fenómeno la explica?",
+          "opciones": [
+            "Oclusión completa con reabsorción del gas distal",
+            "Acumulación de líquido en la pleura",
+            "Entrada de aire en inspiración con salida limitada en espiración",
+            "Llenado de los alvéolos por exudado"
+          ],
+          "correcta": 2,
+          "explicacion": "La obstrucción parcial actúa como válvula y atrapa aire distalmente. El pulmón afectado conserva volumen durante la espiración.",
+          "descarte_distractores": [
+            "Esto favorece atelectasia y pérdida de volumen.",
+            "Un derrame aumenta la opacidad y comprime el pulmón adyacente.",
+            "La consolidación aumenta la densidad del parénquima."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c016_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Permanece estable pero persisten los signos focales. ¿Qué conducta evita retrasar el tratamiento definitivo?",
+          "opciones": [
+            "Dar alta con salbutamol si mejora parcialmente",
+            "Vigilancia y valoración urgente para broncoscopia",
+            "Esperar a que aparezca fiebre para hacer referencia",
+            "Realizar un barrido digital a ciegas"
+          ],
+          "correcta": 1,
+          "explicacion": "La sospecha clínica alta justifica intervención del equipo de vía aérea. La broncoscopia permite localizar y extraer el objeto. Estudios adicionales no deben demorarla.",
+          "descarte_distractores": [
+            "La respuesta parcial a broncodilatador puede coexistir con un objeto retenido.",
+            "La fiebre puede indicar una complicación infecciosa tardía.",
+            "No alcanza el bronquio y puede desplazar el objeto o lesionar tejidos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c017",
+      "troncal": "gyo",
+      "subtema": "Prurito nocturno en el tercer trimestre",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "SMFM Consult Series 53, colestasis intrahepática del embarazo (2021), recomendaciones 1, 2 y 4",
+      "fuentes": [
+        "https://publications.smfm.org/publications/374-society-for-maternal-fetal-medicine-consult-series-53/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [],
+      "vineta": "Primigesta de 32 semanas con prurito intenso en palmas y plantas, peor por la noche, que interrumpe el sueño. Solo se observan excoriaciones por rascado. No hay lesiones primarias, dolor en hipocondrio derecho ni fiebre. Presión de 112/68 mmHg, plaquetas normales y movimientos fetales conservados. El embarazo es único.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c017_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Qué estudios maternos orientan directamente la evaluación de la principal sospecha?",
+          "opciones": [
+            "Fosfatasa alcalina aislada y calcio",
+            "Amilasa y lipasa séricas",
+            "IgE total y recuento de eosinófilos",
+            "Ácidos biliares totales y transaminasas séricas"
+          ],
+          "correcta": 3,
+          "explicacion": "El prurito palmoplantar sin erupción primaria obliga a buscar colestasis intrahepática del embarazo. Los ácidos biliares también sirven para estimar el riesgo fetal.",
+          "descarte_distractores": [
+            "La producción placentaria limita el valor de la fosfatasa alcalina aislada.",
+            "Evalúan lesión pancreática y falta el dolor abdominal típico.",
+            "No documentan retención de ácidos biliares."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c017_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Se confirma colestasis y se descartan otras hepatopatías. ¿Cuál es la primera opción para aliviar los síntomas maternos según SMFM?",
+          "opciones": [
+            "Colestiramina",
+            "Ácido ursodesoxicólico",
+            "Dexametasona oral continua",
+            "Hidroxicina como única terapia de la colestasis"
+          ],
+          "correcta": 1,
+          "explicacion": "Es la primera opción recomendada por SMFM para tratar el prurito materno. El alivio sintomático no elimina la necesidad de planear la vigilancia y el nacimiento.",
+          "descarte_distractores": [
+            "Tiene eficacia limitada y puede alterar la absorción de vitaminas liposolubles.",
+            "Los corticoides para maduración pulmonar tienen otra indicación obstétrica.",
+            "Puede favorecer el sueño, pero no es el tratamiento de primera elección de la colestasis."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c017_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "dificil",
+          "pregunta": "El valor máximo de ácidos biliares es 118 µmol/L. Si el embarazo sigue estable y no surge otra indicación, ¿cuándo propone SMFM ofrecer el nacimiento?",
+          "opciones": [
+            "Inmediatamente a las 32 semanas",
+            "Al cumplir 39 semanas",
+            "A las 36 semanas exactas",
+            "Después de las 40 semanas"
+          ],
+          "correcta": 2,
+          "explicacion": "Con concentraciones de al menos 100 µmol/L aumenta el riesgo de muerte fetal alrededor de la semana 36. SMFM recomienda ofrecer el nacimiento a las 36 semanas cumplidas.",
+          "descarte_distractores": [
+            "Sin deterioro adicional, la cifra por sí sola no exige interrumpir a esta edad.",
+            "Ese extremo del intervalo corresponde a concentraciones menores de 100 µmol/L.",
+            "Prolongar el embarazo aumenta la exposición al riesgo fetal de la forma grave."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c018",
+      "troncal": "gyo",
+      "subtema": "Positive prenatal screening test",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC STI Treatment Guidelines, Chlamydial Infections (2021), pregnancy and follow-up",
+      "fuentes": [
+        "https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "salud_publica"
+      ],
+      "vineta": "A 21-year-old woman at 24 weeks of gestation has a positive vaginal nucleic acid amplification test for Chlamydia trachomatis. She has no pelvic pain, fever or discharge. Testing for gonorrhea is negative. She has no medication allergies. Her partner has not been evaluated yet.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c018_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "Which oral antibiotic is the CDC-recommended first choice in this pregnancy?",
+          "opciones": [
+            "Azithromycin",
+            "Doxycycline",
+            "Metronidazole",
+            "Amoxicillin"
+          ],
+          "correcta": 0,
+          "explicacion": "Azithromycin is the recommended regimen for chlamydial infection in pregnancy. Asymptomatic infection also warrants treatment and partner management.",
+          "descarte_distractores": [
+            "It is contraindicated for this indication in the second and third trimesters.",
+            "It treats conditions such as trichomoniasis but does not eradicate chlamydia.",
+            "The CDC lists it as an alternative during pregnancy rather than the preferred regimen."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c018_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "When should a nucleic acid test of cure be performed after treatment in this patient?",
+          "opciones": [
+            "The next day",
+            "About 4 weeks after treatment",
+            "At 7 days",
+            "Only if pelvic symptoms develop"
+          ],
+          "correcta": 1,
+          "explicacion": "Pregnancy warrants a test of cure to document eradication. Testing too early can detect residual nucleic acids from nonviable organisms.",
+          "descarte_distractores": [
+            "Residual material makes immediate molecular testing unreliable.",
+            "One week is still too early for a reliable molecular test of cure.",
+            "Persistent infection may be asymptomatic and can affect the newborn."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c018_r3",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "Her test of cure is negative and her partner has received treatment. When should she be retested to detect reinfection under the routine post-treatment schedule?",
+          "opciones": [
+            "One week after the negative test",
+            "At her next annual examination only",
+            "Only during her next pregnancy",
+            "About 3 months after treatment"
+          ],
+          "correcta": 3,
+          "explicacion": "The separate three-month retest looks for reinfection. Pregnancy also warrants reassessment in the third trimester or at delivery according to risk and timing.",
+          "descarte_distractores": [
+            "Another immediate test adds little without a new exposure.",
+            "Waiting a year misses the recommended early retest.",
+            "A negative test of cure does not confer immunity."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c019",
+      "troncal": "gyo",
+      "subtema": "Úlceras genitales dolorosas y planificación del parto",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC, STI Treatment Guidelines, herpes genital en el embarazo (2021)",
+      "fuentes": [
+        "https://www.cdc.gov/std/treatment-guidelines/herpes.htm"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [],
+      "vineta": "Embarazada de 30 años y 33 semanas de gestación con ardor vulvar y pequeñas vesículas agrupadas que se ulceraron en las últimas 24 horas. Recuerda tres episodios similares desde antes del embarazo, nunca estudiados. No hay fiebre, contracciones ni pérdida de líquido. Se cuenta con diagnóstico molecular en la unidad.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c019_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Cómo se confirma mejor la etiología de las lesiones activas?",
+          "opciones": [
+            "IgM sérica contra herpes simple",
+            "PCR de sangre para herpes simple localizado",
+            "PCR para VHS en la lesión",
+            "Citología cervical convencional"
+          ],
+          "correcta": 2,
+          "explicacion": "La muestra de una vesícula o úlcera reciente permite detectar y tipificar el virus del herpes simple con alta sensibilidad.",
+          "descarte_distractores": [
+            "Su especificidad para distinguir tipos y episodios es insuficiente.",
+            "Se reserva para situaciones como sospecha de enfermedad diseminada.",
+            "Carece de sensibilidad y especificidad adecuadas para confirmar herpes genital."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c019_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Se confirma herpes genital recurrente y se trata el episodio. ¿Desde cuándo se ofrece supresión antiviral para disminuir las recurrencias al parto según los CDC?",
+          "opciones": [
+            "Desde el primer día del puerperio",
+            "Solo al romperse las membranas",
+            "Únicamente después de detectar viremia materna",
+            "Desde la semana 36"
+          ],
+          "correcta": 3,
+          "explicacion": "La supresión con aciclovir o valaciclovir desde las 36 semanas reduce recurrencias al término y cesáreas por lesiones activas. La evaluación al iniciar el trabajo de parto sigue siendo necesaria.",
+          "descarte_distractores": [
+            "Ya habría pasado el periodo de exposición intraparto.",
+            "El objetivo es disminuir la probabilidad de recurrencia antes del trabajo de parto.",
+            "La indicación de supresión se basa en la historia de herpes genital recurrente."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c019_r3",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "A las 39 semanas inicia trabajo de parto con vesículas genitales activas y membranas íntegras. ¿Qué vía de nacimiento reduce el riesgo de transmisión?",
+          "opciones": [
+            "Cesárea",
+            "Parto vaginal tras cubrir las lesiones",
+            "Parto vaginal después de una dosis de antiviral",
+            "Parto instrumentado para abreviar el expulsivo"
+          ],
+          "correcta": 0,
+          "explicacion": "Ante lesiones genitales herpéticas al inicio del trabajo de parto se recomienda cesárea. Reduce la exposición neonatal aunque persiste cierto riesgo de transmisión.",
+          "descarte_distractores": [
+            "Cubrir lesiones genitales no evita la exposición al virus en el canal del parto.",
+            "Una dosis intraparto no garantiza el cese de la excreción viral.",
+            "La instrumentación puede lesionar la piel del recién nacido y no evita el contacto."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c020",
+      "troncal": "gyo",
+      "subtema": "Consulta al cuarto día de una falla del preservativo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "OMS, Anticoncepción de urgencia (2021), DIU de cobre y píldoras de urgencia",
+      "fuentes": [
+        "https://www.who.int/es/news-room/fact-sheets/detail/emergency-contraception"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [
+        "salud_publica"
+      ],
+      "vineta": "Mujer de 26 años acude 96 horas después de la rotura del preservativo en la única relación sexual de este ciclo. Su última menstruación fue normal. No usa otro método ni tiene datos de infección pélvica o contraindicaciones para un dispositivo intrauterino. Desea evitar el embarazo y continuar con anticoncepción eficaz.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c020_r1",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "Según la OMS, ¿qué opción disponible hoy ofrece la mayor eficacia de urgencia y protección continua?",
+          "opciones": [
+            "Acetato de ulipristal oral",
+            "Inserción de DIU de cobre",
+            "Levonorgestrel oral de urgencia",
+            "Inicio de parche combinado convencional"
+          ],
+          "correcta": 1,
+          "explicacion": "Dentro de las 120 horas posteriores al coito, el DIU de cobre tiene eficacia superior al 99% como anticoncepción de urgencia y puede mantenerse como método regular.",
+          "descarte_distractores": [
+            "Es eficaz por vía oral, pero no proporciona anticoncepción continua.",
+            "Su eficacia disminuye con el tiempo y requiere un método posterior.",
+            "El esquema habitual del parche no protege retroactivamente."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c020_r2",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "Si rechaza el dispositivo, ¿qué píldora de urgencia tiene ventaja de eficacia a las 96 horas?",
+          "opciones": [
+            "Levonorgestrel de urgencia",
+            "Anticonceptivos combinados en pauta de Yuzpe",
+            "Acetato de ulipristal",
+            "Píldora diaria de progestágeno a dosis habitual"
+          ],
+          "correcta": 2,
+          "explicacion": "Entre las 72 y las 120 horas el ulipristal es más eficaz que las otras pautas orales de urgencia recogidas por la OMS. Debe administrarse cuanto antes.",
+          "descarte_distractores": [
+            "En esta ventana tardía presenta menor eficacia relativa.",
+            "La pauta combinada es menos eficaz y ocasiona más náuseas.",
+            "La pauta diaria convencional no equivale al esquema de urgencia."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c020_r3",
+          "enfoque": "prevencion",
+          "dificultad": "dificil",
+          "pregunta": "Tras elegir ulipristal, quiere empezar una píldora diaria con progestágeno. ¿Cuándo debe iniciarla según la OMS?",
+          "opciones": [
+            "Al mismo tiempo que el ulipristal",
+            "Al cumplirse 48 horas",
+            "El sexto día tras tomar ulipristal",
+            "Hasta la siguiente menstruación en todos los casos"
+          ],
+          "correcta": 2,
+          "explicacion": "Se dejan transcurrir cinco días completos para evitar que el progestágeno reduzca el efecto del ulipristal. Debe usar preservativo o abstenerse hasta que el método regular sea eficaz.",
+          "descarte_distractores": [
+            "La administración simultánea puede interferir con su acción sobre el receptor de progesterona.",
+            "Dos días son insuficientes para evitar la interacción recomendada.",
+            "Esperar a la menstruación puede prolongar innecesariamente el intervalo sin protección."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c021",
+      "troncal": "gyo",
+      "subtema": "Elección anticonceptiva en una paciente con síntomas visuales",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC, U.S. Medical Eligibility Criteria for Contraceptive Use (2024), apéndices D y K",
+      "fuentes": [
+        "https://www.cdc.gov/contraception/hcp/usmec/summary-contraceptive.html",
+        "https://www.cdc.gov/contraception/hcp/usmec/combined-hormonal-contraceptives.html"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "salud_publica"
+      ],
+      "vineta": "Mujer de 27 años con diagnóstico neurológico de migraña con aura visual. Antes de cada crisis percibe líneas brillantes que se expanden durante 20 minutos y desaparecen por completo. No fuma, tiene presión normal y no desea embarazo en los próximos tres años. Pregunta por la píldora, el parche y otras opciones reversibles.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c021_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "Según los criterios de elegibilidad de los CDC, ¿qué categoría corresponde a un anticonceptivo hormonal combinado en esta paciente?",
+          "opciones": [
+            "Categoría 4",
+            "Categoría 1",
+            "Categoría 2",
+            "Categoría 3"
+          ],
+          "correcta": 0,
+          "explicacion": "La migraña con aura implica un riesgo inaceptable para el uso de anticonceptivos hormonales combinados, incluso en mujeres jóvenes que no fuman.",
+          "descarte_distractores": [
+            "Significaría ausencia de restricción para este método.",
+            "Se aplica a la migraña sin aura en ausencia de otros factores de riesgo de evento vascular cerebral.",
+            "Indicaría que los riesgos suelen superar los beneficios, una clasificación menos restrictiva que la aplicable."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c021_r2",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál de estas opciones reversibles es de categoría 1 para su migraña?",
+          "opciones": [
+            "Parche combinado semanal",
+            "Anillo vaginal combinado",
+            "Píldora combinada de baja dosis",
+            "Dispositivo intrauterino con levonorgestrel"
+          ],
+          "correcta": 3,
+          "explicacion": "La migraña con aura no restringe el uso del DIU con levonorgestrel. El dispositivo permite anticoncepción prolongada sin estrógeno.",
+          "descarte_distractores": [
+            "La vía transdérmica mantiene la exposición a estrógeno del método combinado.",
+            "Comparte la restricción de los demás combinados.",
+            "Reducir el contenido estrogénico no modifica la categoría de elegibilidad."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c021_r3",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "¿Qué desenlace vascular fundamenta especialmente esta restricción en presencia de aura?",
+          "opciones": [
+            "Hemorragia subaracnoidea aneurismática",
+            "Evento vascular cerebral isquémico",
+            "Insuficiencia venosa superficial",
+            "Disección espontánea de aorta"
+          ],
+          "correcta": 1,
+          "explicacion": "La migraña con aura se asocia con mayor riesgo de isquemia cerebral. Ese riesgo se considera al valorar la exposición a anticonceptivos combinados.",
+          "descarte_distractores": [
+            "La categoría por aura se fundamenta principalmente en el riesgo isquémico.",
+            "Las várices simples no explican esta contraindicación.",
+            "No es el desenlace que fundamenta la clasificación por migraña."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c022",
+      "troncal": "gyo",
+      "subtema": "Manchado temprano con ultrasonido transvaginal no concluyente",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG126, embarazo ectópico y aborto (actualización 2026), embarazo de localización desconocida",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037",
+        "https://www.ncbi.nlm.nih.gov/books/NBK544906/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Mujer de 29 años con cinco semanas de amenorrea, prueba de embarazo positiva y manchado escaso. Está estable, sin dolor abdominal ni signos peritoneales. La ecografía transvaginal no identifica saco intrauterino ni masa anexial y no hay líquido libre. La concentración inicial de β-hCG es de 800 UI/L. Desea continuar el embarazo.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c022_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "¿Qué denominación describe con precisión la situación actual?",
+          "opciones": [
+            "Embarazo de localización desconocida",
+            "Embarazo ectópico confirmado",
+            "Aborto completo confirmado",
+            "Embarazo anembriónico"
+          ],
+          "correcta": 0,
+          "explicacion": "Existe evidencia bioquímica de embarazo y la ecografía aún no establece su localización. Puede tratarse de una gestación intrauterina temprana, una pérdida o un ectópico.",
+          "descarte_distractores": [
+            "Una cavidad uterina vacía en esta etapa no demuestra implantación extrauterina.",
+            "No hay documentación previa de gestación intrauterina ni evolución que confirme la pérdida.",
+            "Para aplicar criterios de saco vacío se necesita identificar un saco intrauterino."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c022_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Además de explicar los signos de alarma, ¿qué medición orienta el siguiente paso si sigue estable?",
+          "opciones": [
+            "Progesterona sérica aislada al día siguiente",
+            "Nueva β-hCG a las dos horas",
+            "Prueba cualitativa de orina en cuatro semanas como único control",
+            "Nueva β-hCG sérica a las 48 horas"
+          ],
+          "correcta": 3,
+          "explicacion": "NICE utiliza dos determinaciones separadas unas 48 horas para orientar el seguimiento. Ningún valor aislado establece la localización.",
+          "descarte_distractores": [
+            "No permite distinguir de forma fiable una gestación intrauterina de una ectópica.",
+            "Ese intervalo es demasiado corto para aplicar el algoritmo de variación seriada.",
+            "Pospone la evaluación de un posible embarazo ectópico."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c022_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "dificil",
+          "pregunta": "A las 48 horas la β-hCG es de 1,040 UI/L y sigue sin dolor. Según NICE NG126, ¿qué corresponde?",
+          "opciones": [
+            "Revisión especializada en las próximas 24 horas",
+            "Dar por confirmada la viabilidad al observar cualquier ascenso",
+            "Administrar metotrexato solo por la variación de la hormona",
+            "Posponer la siguiente valoración hasta el ultrasonido del segundo trimestre"
+          ],
+          "correcta": 0,
+          "explicacion": "El aumento es del 30%, inferior al 63% del algoritmo NICE. Requiere nueva valoración sin presumir la localización. Dolor nuevo, síncope o deterioro exigen atención inmediata.",
+          "descarte_distractores": [
+            "Una curva ascendente también puede presentarse en un ectópico.",
+            "La curva por sí sola no confirma ectópico ni excluye una gestación intrauterina viable.",
+            "La localización sigue sin definirse y el riesgo persiste."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c023",
+      "troncal": "gyo",
+      "subtema": "Menstruaciones abundantes desde la menarquia y epistaxis",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG88, sangrado menstrual abundante (2021), 1.2.6–1.2.10. CDC, diagnóstico de enfermedad de von Willebrand (2024)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng88/chapter/recommendations",
+        "https://www.cdc.gov/von-willebrand/diagnosis/index.html",
+        "https://www.ncbi.nlm.nih.gov/books/NBK493300/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [],
+      "vineta": "Mujer de 19 años con menstruaciones regulares de ocho a nueve días desde la menarquia, con cambios de toalla cada hora en los primeros días. Refiere epistaxis recurrente y sangrado prolongado tras una extracción dental. Su madre tuvo hemorragia posparto y menstruaciones muy abundantes. Está estable, con prueba de embarazo negativa y sin dolor pélvico.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c023_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué diagnóstico unifica mejor el patrón personal y familiar de sangrado?",
+          "opciones": [
+            "Mioma submucoso",
+            "Síndrome de ovario poliquístico",
+            "Enfermedad de von Willebrand",
+            "Adenomiosis"
+          ],
+          "correcta": 2,
+          "explicacion": "El sangrado mucocutáneo desde edades tempranas, la hemorragia tras procedimientos y los antecedentes familiares orientan a un defecto hereditario de la hemostasia primaria.",
+          "descarte_distractores": [
+            "Puede causar sangrado uterino, pero no explica epistaxis ni hemorragia dental.",
+            "Suele acompañarse de disfunción ovulatoria y no explica el sangrado en otros sitios.",
+            "Es más sugerente con dismenorrea y alteraciones uterinas, sin el patrón mucocutáneo."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c023_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "Además del estudio de coagulación dirigido, ¿qué prueba se indica en toda paciente con sangrado menstrual abundante para valorar su repercusión?",
+          "opciones": [
+            "Biometría hemática completa",
+            "Perfil de gonadotropinas",
+            "TSH y tiroxina libre",
+            "CA-125 sérico"
+          ],
+          "correcta": 0,
+          "explicacion": "La biometría cuantifica la anemia y el número de plaquetas. Se solicita en paralelo al abordaje de la causa y al tratamiento.",
+          "descarte_distractores": [
+            "No se recomienda de rutina en el sangrado menstrual abundante aislado.",
+            "Se solicitan si existen manifestaciones que sugieran enfermedad tiroidea.",
+            "No mide la repercusión hematológica del sangrado."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c023_r3",
+          "enfoque": "estudio_inicial",
+          "dificultad": "dificil",
+          "pregunta": "Las plaquetas, el tiempo de protrombina y el tiempo parcial de tromboplastina son normales. ¿Qué panel investiga la sospecha principal?",
+          "opciones": [
+            "Proteínas C y S y actividad de antitrombina",
+            "Anticardiolipina y anticoagulante lúpico",
+            "Dímero D y productos de degradación de fibrina",
+            "Antígeno y actividad del factor de von Willebrand y actividad del factor VIII"
+          ],
+          "correcta": 3,
+          "explicacion": "Las pruebas globales pueden ser normales en formas leves. Se cuantifica el factor de von Willebrand, se estudia su función y se mide el factor VIII, al que estabiliza.",
+          "descarte_distractores": [
+            "Evalúan deficiencias asociadas principalmente a trombosis.",
+            "Se usan para investigar síndrome antifosfolípido en el contexto apropiado.",
+            "Reflejan formación y degradación de fibrina, sin caracterizar el defecto hereditario sospechado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c024",
+      "troncal": "gyo",
+      "subtema": "Urinary leakage on the way to the bathroom",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "IMSS-056-08, Incontinencia urinaria en la mujer. NICE NG123 (2019), initial assessment and bladder training",
+      "fuentes": [
+        "https://imss.gob.mx/sites/all/statics/guiasclinicas/056GRR.pdf",
+        "https://www.nice.org.uk/guidance/ng123/chapter/recommendations",
+        "https://www.ncbi.nlm.nih.gov/books/NBK542416/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/gyo/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "vineta": "A 55-year-old woman reports sudden compelling urges to void followed by leakage before reaching the bathroom. She has no leakage with coughing or exercise, no weak stream and no sensation of incomplete emptying. Urine dipstick testing is negative for blood, glucose, nitrites and leukocytes. She drinks six cups of coffee a day.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c024_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "Which pattern of urinary incontinence best fits her symptoms?",
+          "opciones": [
+            "Stress urinary incontinence",
+            "Overflow incontinence",
+            "Urgency urinary incontinence",
+            "Continuous leakage from a urinary fistula"
+          ],
+          "correcta": 2,
+          "explicacion": "Leakage immediately after an intense urge is characteristic. The absence of exertional leakage makes a mixed pattern less likely.",
+          "descarte_distractores": [
+            "Stress leakage occurs with coughing, lifting or exertion.",
+            "Poor emptying and persistent dribbling would support retention.",
+            "Fistula-related leakage is often continuous and unrelated to urgency."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c024_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "What should she record to establish a baseline before treatment according to NICE?",
+          "opciones": [
+            "A single fasting urine specimen each week",
+            "A bladder diary for at least three days",
+            "A one-hour pad weight test as the only baseline",
+            "A list limited to nighttime awakenings"
+          ],
+          "correcta": 1,
+          "explicacion": "Recording voids, intake and leakage across days with different activities helps identify triggers and assess response to treatment.",
+          "descarte_distractores": [
+            "Spot samples do not show the timing of urgency and leaks.",
+            "Routine pad testing is unnecessary and misses typical daily triggers.",
+            "This misses daytime voids and the relationship to fluid intake."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c024_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Along with a trial of caffeine reduction, which first-line intervention is appropriate?",
+          "opciones": [
+            "Immediate midurethral sling placement",
+            "Bladder training for at least six weeks",
+            "Routine intermittent catheterization",
+            "Long-term antibiotic prophylaxis"
+          ],
+          "correcta": 1,
+          "explicacion": "Bladder training helps her gradually extend voiding intervals and manage urgency. A minimum six-week trial is recommended before assessing the response.",
+          "descarte_distractores": [
+            "A sling targets stress leakage, which she denies.",
+            "There is no evidence of clinically important retention.",
+            "She has no history suggesting recurrent bacterial infection."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c025",
+      "troncal": "cx",
+      "subtema": "Hematuria visible y fractura del anillo pélvico",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "EAU, Guidelines on Urological Trauma (2026), traumatismo vesical",
+      "fuentes": [
+        "https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Mujer de 42 años tras colisión vehicular. Después de la evaluación primaria está hemodinámicamente estable. Tiene fractura del anillo pélvico, dolor suprapúbico y hematuria macroscópica. No se identificaron datos de lesión uretral. La tomografía abdominal con contraste intravenoso muestra líquido pélvico, pero la vejiga estaba poco distendida.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c025_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué estudio permite evaluar específicamente la integridad de la vejiga?",
+          "opciones": [
+            "Otra fase tardía tras contraste intravenoso sin llenado retrógrado",
+            "Ultrasonido FAST repetido",
+            "Cistografía por tomografía con llenado retrógrado",
+            "Urografía excretora como prueba única"
+          ],
+          "correcta": 2,
+          "explicacion": "La hematuria visible asociada a fractura pélvica obliga a buscar rotura vesical. La distensión retrógrada con contraste permite identificar fugas que el llenado pasivo puede pasar por alto.",
+          "descarte_distractores": [
+            "La distensión pasiva puede ser insuficiente para demostrar una rotura.",
+            "Detecta líquido libre sin identificar con precisión el sitio de fuga urinaria.",
+            "Está dirigida a la vía urinaria superior y no garantiza distensión adecuada de la vejiga."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c025_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "dificil",
+          "pregunta": "El contraste se distribuye por el abdomen y dibuja los contornos de asas intestinales. ¿Qué lesión demuestra?",
+          "opciones": [
+            "Rotura vesical intraperitoneal",
+            "Rotura vesical extraperitoneal aislada",
+            "Contusión vesical sin rotura",
+            "Lesión uretral anterior aislada"
+          ],
+          "correcta": 0,
+          "explicacion": "El contraste alrededor de asas implica comunicación de la vejiga con la cavidad peritoneal. La localización de la fuga determina el manejo.",
+          "descarte_distractores": [
+            "El contraste se limitaría a tejidos perivesicales y espacios extraperitoneales.",
+            "Una contusión aislada no permite salida de contraste.",
+            "No genera opacificación de la cavidad peritoneal durante el llenado vesical."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c025_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Tras este traumatismo cerrado, ¿qué tratamiento requiere la lesión demostrada?",
+          "opciones": [
+            "Reparación quirúrgica vesical y drenaje urinario",
+            "Sonda vesical como único tratamiento",
+            "Catéter ureteral unilateral",
+            "Observación hasta que desaparezca la hematuria"
+          ],
+          "correcta": 0,
+          "explicacion": "La fuga intraperitoneal traumática requiere reparación por el riesgo de peritonitis y sepsis. El drenaje mantiene la vejiga descomprimida durante la cicatrización.",
+          "descarte_distractores": [
+            "Suele bastar en roturas extraperitoneales no complicadas.",
+            "No cierra la comunicación entre la vejiga y el peritoneo.",
+            "El color de la orina no establece si se cerró la rotura."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c026",
+      "troncal": "cx",
+      "subtema": "Retención urinaria y sangrado por el meato tras un accidente",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "EAU, Guidelines on Urological Trauma (2026), lesión uretral. AUA, Urotrauma Guideline (2020), enunciados 19–23",
+      "fuentes": [
+        "https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines",
+        "https://www.auanet.org/Documents/education/clinical-guidance/Urotrauma.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Hombre de 34 años con fractura pélvica después de un accidente en motocicleta. Ya está estable y se descartaron lesiones que requieren intervención vital inmediata. No logra orinar, tiene distensión suprapúbica y se observa sangre en el meato uretral. No se ha intentado colocar una sonda.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c026_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es el estudio inicial indicado antes de intentar un sondaje uretral a ciegas?",
+          "opciones": [
+            "Cistografía miccional de inicio",
+            "Uretrografía retrógrada",
+            "Ecografía renal bilateral",
+            "Tomografía simple de abdomen"
+          ],
+          "correcta": 1,
+          "explicacion": "La sangre en el meato tras un traumatismo pélvico obliga a sospechar lesión uretral. La uretrografía retrógrada permite valorar la continuidad en el varón estable.",
+          "descarte_distractores": [
+            "Requiere llenar la vejiga y no es la primera prueba para evaluar esta lesión aguda.",
+            "No muestra adecuadamente la continuidad uretral.",
+            "Puede mostrar la fractura sin delinear la luz uretral."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c026_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué hallazgo en el estudio confirma lesión de la uretra?",
+          "opciones": [
+            "Desplazamiento de la vejiga por un hematoma",
+            "Globo vesical sin fuga visible",
+            "Dilatación aislada de la pelvis renal",
+            "Extravasación del contraste fuera de la luz uretral"
+          ],
+          "correcta": 3,
+          "explicacion": "La salida de contraste a tejidos vecinos demuestra pérdida de integridad. Distinguir una rotura parcial de una completa puede requerir evaluación adicional.",
+          "descarte_distractores": [
+            "Indica efecto de masa pélvico sin demostrar rotura de la uretra.",
+            "La retención tiene múltiples causas y no localiza el defecto.",
+            "Es un hallazgo de la vía urinaria superior."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c026_r3",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "Se establece drenaje urinario y seguimiento urológico. Meses después desarrolla chorro cada vez más delgado. ¿Qué secuela debe investigarse?",
+          "opciones": [
+            "Fístula arteriovenosa renal",
+            "Estenosis uretral postraumática",
+            "Hidrocele comunicante",
+            "Insuficiencia del esfínter urinario"
+          ],
+          "correcta": 1,
+          "explicacion": "La cicatrización puede estrechar la luz y producir obstrucción progresiva. La AUA aconseja vigilar las complicaciones al menos un año después de la lesión.",
+          "descarte_distractores": [
+            "Se relaciona con lesión vascular renal y puede causar hematuria, sin obstrucción uretral progresiva.",
+            "Produce aumento de volumen escrotal, no una reducción progresiva del calibre del chorro.",
+            "Suele manifestarse por escapes de orina más que por obstrucción progresiva."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c027",
+      "troncal": "cx",
+      "subtema": "Flank trauma after rapid deceleration",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "EAU, Guidelines on Urological Trauma (2026), renal injury and follow-up",
+      "fuentes": [
+        "https://uroweb.org/guidelines/urological-trauma/chapter/urogenital-trauma-guidelines"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 28-year-old man develops gross hematuria and left flank pain after a high-speed collision. He has extensive flank bruising and lower rib fractures. He remains hemodynamically stable after initial assessment. There are no peritoneal signs, and no other injury requires emergency surgery. Interventional radiology is available.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c027_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Which study is best for staging the suspected renal injury?",
+          "opciones": [
+            "Noncontrast stone-protocol CT",
+            "Bedside FAST examination alone",
+            "Multiphase contrast-enhanced CT",
+            "Standard retrograde cystography"
+          ],
+          "correcta": 2,
+          "explicacion": "Arterial and nephrographic images assess vascular and parenchymal injury. Delayed images help detect urinary leakage from the collecting system.",
+          "descarte_distractores": [
+            "It cannot reliably show active contrast extravasation or collecting system injury.",
+            "A negative FAST examination can miss significant retroperitoneal injury.",
+            "It evaluates the bladder instead of the renal parenchyma."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c027_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "dificil",
+          "pregunta": "CT shows a deep renal laceration with active segmental arterial bleeding. He remains stable. Which intervention best controls hemorrhage while preserving renal tissue?",
+          "opciones": [
+            "Immediate total nephrectomy",
+            "Selective renal angioembolization",
+            "Ureteral stent placement alone",
+            "Percutaneous drainage of the hematoma alone"
+          ],
+          "correcta": 1,
+          "explicacion": "Selective embolization can control active arterial bleeding in stable patients without another indication for immediate exploration. It limits loss of functional parenchyma.",
+          "descarte_distractores": [
+            "Removing the kidney is disproportionate when selective hemostasis is feasible.",
+            "A stent may address urine leakage but cannot occlude an injured artery.",
+            "Drainage does not control the source of active bleeding."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c027_r3",
+          "enfoque": "prevencion",
+          "dificultad": "dificil",
+          "pregunta": "After recovery and initial follow-up for this major injury, which annual measurement screens for a delayed renovascular complication?",
+          "opciones": [
+            "Serum prostate-specific antigen",
+            "Postvoid residual volume",
+            "Blood pressure",
+            "Urinary calcium excretion"
+          ],
+          "correcta": 2,
+          "explicacion": "Renal vascular injury or compression can lead to secondary hypertension. The EAU recommends annual blood pressure monitoring after major renal trauma.",
+          "descarte_distractores": [
+            "This is a prostate marker and does not detect renovascular hypertension.",
+            "This assesses bladder emptying rather than renal vascular consequences.",
+            "This is relevant to selected stone evaluations, not post-traumatic hypertension."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c028",
+      "troncal": "cx",
+      "subtema": "Úlcera plantar profunda y sospecha de infección ósea",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "IWGDF/IDSA, infecciones del pie relacionadas con diabetes (2023), recomendaciones 7, 8 y 10",
+      "fuentes": [
+        "https://www.idsociety.org/practice-guideline/diabetic-foot-infections/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "vineta": "Mujer de 63 años con diabetes, neuropatía y una úlcera plantar bajo el primer metatarsiano que persiste desde hace ocho semanas a pesar de la descarga. El lecho es profundo y se observa secreción purulenta con eritema circundante. Está estable y sin datos de sepsis, isquemia grave ni absceso profundo. Se inicia atención de la infección y se investiga extensión al hueso.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c028_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué combinación se recomienda para la evaluación inicial de osteomielitis según IWGDF/IDSA?",
+          "opciones": [
+            "Sondeo a hueso, placa simple y VSG",
+            "Hisopo superficial, glucosa capilar y hemoglobina glucosilada",
+            "Índice tobillo-brazo, presión digital y Doppler arterial",
+            "Monofilamento, diapasón y reflejo aquíleo"
+          ],
+          "correcta": 0,
+          "explicacion": "La exploración con sonda estéril, las radiografías y la velocidad de sedimentación globular (VSG) se interpretan en conjunto. Ninguna de estas pruebas aislada excluye todas las infecciones óseas.",
+          "descarte_distractores": [
+            "La glucemia y la flora superficial no determinan la profundidad de la infección.",
+            "Son útiles para evaluar perfusión, pero no establecen infección ósea.",
+            "Evalúan neuropatía sin identificar extensión al hueso."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c028_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "El examen inicial y la radiografía dejan dudas sobre la extensión. ¿Qué imagen se recomienda a continuación si está disponible?",
+          "opciones": [
+            "Radiografía simple repetida al día siguiente",
+            "Resonancia magnética del pie",
+            "Densitometría ósea periférica",
+            "Ultrasonido Doppler venoso"
+          ],
+          "correcta": 1,
+          "explicacion": "La resonancia permite valorar médula ósea, partes blandas y posibles colecciones cuando persiste incertidumbre tras la evaluación inicial.",
+          "descarte_distractores": [
+            "Los cambios óseos radiográficos pueden tardar semanas en aparecer.",
+            "La densidad mineral no delimita la infección ni las colecciones.",
+            "Evalúa permeabilidad venosa y no caracteriza la médula ósea."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c028_r3",
+          "enfoque": "estandar_oro",
+          "dificultad": "dificil",
+          "pregunta": "Si se busca identificar con precisión el microorganismo responsable de la osteomielitis, ¿qué muestra se prefiere para cultivo?",
+          "opciones": [
+            "Exudado recogido del apósito usado",
+            "Biopsia ósea obtenida de forma aséptica",
+            "Hisopo de la piel junto a la úlcera",
+            "Tejido blando del lecho como sustituto sistemático del hueso"
+          ],
+          "correcta": 1,
+          "explicacion": "El cultivo óseo identifica directamente el agente de la infección del hueso. Puede diferir de los microorganismos recuperados en la superficie de la úlcera.",
+          "descarte_distractores": [
+            "El apósito acumula microorganismos ambientales y de la superficie.",
+            "Refleja colonización cutánea y tiene escasa correlación con el patógeno óseo.",
+            "Es útil en la infección de tejidos blandos, pero su cultivo puede discrepar del óseo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c029",
+      "troncal": "cx",
+      "subtema": "Quemadura por escaldadura en un adulto",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "American Burn Association, Guidelines for Burn Patient Referral (2022), profundidad y regla de los nueves",
+      "fuentes": [
+        "https://www.ameriburn.org/storyblok-asset/x/b7f8f5d4e8/one-page-guidelines-for-burn-patient-referral-1.pdf",
+        "https://www.ameriburn.org/burn-care-team/resources/guidelines-for-burn-patient-referral"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Hombre de 36 años valorado tras una escaldadura. Toda la superficie anterior del tronco y la totalidad de la extremidad superior derecha presentan ampollas, lecho húmedo rosado que blanquea a la presión y dolor intenso. En la espalda solo hay eritema seco sin ampollas. No hay lesión por inhalación. Se ha iniciado la atención primaria del trauma.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c029_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "¿Qué profundidad predomina en las zonas con ampollas?",
+          "opciones": [
+            "Superficial limitada a epidermis",
+            "Espesor parcial profundo",
+            "Espesor total",
+            "Espesor parcial superficial"
+          ],
+          "correcta": 3,
+          "explicacion": "La humedad, el dolor marcado y el blanqueamiento conservado indican dermis superficial viable. La presencia de ampollas distingue estas áreas del eritema epidérmico.",
+          "descarte_distractores": [
+            "Corresponde mejor al eritema seco de la espalda.",
+            "Suele presentar menor blanqueamiento y menor sensibilidad.",
+            "Es más característica la superficie seca y coriácea con pérdida de sensibilidad."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c029_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué porcentaje de superficie corporal quemada se contabiliza con la regla de los nueves del adulto?",
+          "opciones": [
+            "18%",
+            "22.5%",
+            "45%",
+            "27%"
+          ],
+          "correcta": 3,
+          "explicacion": "Se suman 18% del tronco anterior y 9% de toda la extremidad superior derecha. El eritema exclusivamente superficial de la espalda se excluye.",
+          "descarte_distractores": [
+            "Omite toda la extremidad superior afectada.",
+            "Solo contabiliza una cara de la extremidad superior.",
+            "Incluye incorrectamente el eritema superficial de la espalda."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c029_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Según la American Burn Association, ¿qué nivel de atención se debe gestionar desde el hospital inicial?",
+          "opciones": [
+            "Curaciones ambulatorias y revisión en siete días",
+            "Interconsulta solo si aparece infección de la herida",
+            "Consulta inmediata a quemados para valorar traslado",
+            "Referencia únicamente si se demuestra espesor total"
+          ],
+          "correcta": 2,
+          "explicacion": "Las quemaduras de espesor parcial que afectan al menos 10% de la superficie corporal cumplen criterio de consulta inmediata y consideración de traslado, en paralelo con la estabilización.",
+          "descarte_distractores": [
+            "La extensión de la lesión supera el umbral de atención especializada inmediata.",
+            "El criterio de extensión se cumple desde la valoración inicial.",
+            "El espesor parcial extenso también requiere consulta inmediata."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c030",
+      "troncal": "cx",
+      "subtema": "A small wound over the knuckle after a fight",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG184, Human and animal bites (2020), sections 1.1 and 1.2",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng184/chapter/Recommendations",
+        "https://www.covwarkformulary.nhs.uk/docs/chapter05/CG005-CW%20Primary%20Care%20Adult%20Antibiotic%20Guidelines.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A healthy 24-year-old man punched another person in the mouth two hours ago. A tooth broke the skin over his third metacarpophalangeal joint and the wound bled. He is afebrile with no cellulitis or purulent drainage. His tetanus vaccination is current, he can take oral medication and he has no drug allergies.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c030_r1",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "Beyond irrigation, wound exploration and exposure assessment, what is indicated for this human bite?",
+          "opciones": [
+            "Offer antibiotic prophylaxis",
+            "Wait for fever before prescribing antibiotics",
+            "Use a topical antibiotic as the only prophylaxis",
+            "Withhold prophylaxis because the injury is recent"
+          ],
+          "correcta": 0,
+          "explicacion": "A human bite that penetrates skin and draws blood warrants prophylaxis even before infection develops. A small opening over a knuckle may conceal a deeper injury.",
+          "descarte_distractores": [
+            "This misses the opportunity for prophylaxis after a blood-drawing human bite.",
+            "Topical treatment does not provide adequate coverage for deep inoculation.",
+            "Early presentation is an opportunity to prevent infection."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c030_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "If careful evaluation excludes a deep injury, which oral agent is first choice for this adult under NICE NG184?",
+          "opciones": [
+            "Metronidazole alone",
+            "Doxycycline alone",
+            "Amoxicillin with clavulanate",
+            "Flucloxacillin alone"
+          ],
+          "correcta": 2,
+          "explicacion": "This combination covers the mixed aerobic and anaerobic flora expected after a human bite. It is the preferred oral choice in adults without penicillin allergy.",
+          "descarte_distractores": [
+            "It lacks adequate coverage of aerobic oral bacteria.",
+            "NICE pairs doxycycline with anaerobic coverage when the first choice is unsuitable.",
+            "Coverage aimed mainly at staphylococci is too narrow for human oral flora."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c030_r3",
+          "enfoque": "complicacion",
+          "dificultad": "facil",
+          "pregunta": "Which finding on exploration requires hospital referral for specialist management?",
+          "opciones": [
+            "Penetration of the joint capsule",
+            "A superficial abrasion on an adjacent finger",
+            "A history of brief bleeding that stopped",
+            "Mild skin tenderness confined to the wound edge"
+          ],
+          "correcta": 0,
+          "explicacion": "Joint inoculation risks septic arthritis and loss of function. Penetrating joint injuries require urgent hospital assessment even if the wound looks clean.",
+          "descarte_distractores": [
+            "An isolated abrasion does not establish deep penetration.",
+            "Bleeding supports prophylaxis but alone does not establish joint injury.",
+            "Local tenderness immediately after injury is less specific than direct evidence of joint penetration."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c031",
+      "troncal": "cx",
+      "subtema": "Várices y herida persistente en el tobillo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE CG168, Varicose veins (2013), 1.2–1.3, referencia y tratamiento del reflujo troncular",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/cg168/resources/varicose-veins-diagnosis-and-management-35109698485957",
+        "https://www.ncbi.nlm.nih.gov/books/NBK612076/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "vineta": "Mujer de 57 años que trabaja de pie, con várices, edema vespertino e hiperpigmentación alrededor del maléolo medial. Tiene una úlcera superficial de bordes irregulares en esa zona, sin cicatrizar desde hace cuatro semanas. El índice tobillo-brazo es 1.03. No hay fiebre, celulitis, hemorragia activa ni dolor de reposo.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c031_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Además de los cuidados locales y el manejo compresivo apropiado, ¿qué conducta corresponde según NICE?",
+          "opciones": [
+            "Esperar seis meses de curaciones antes de referir",
+            "Diferir la valoración hasta que cierre la herida",
+            "Referir ahora al servicio vascular por la úlcera venosa",
+            "Indicar antibiótico sistémico como requisito de referencia"
+          ],
+          "correcta": 2,
+          "explicacion": "Una úlcera venosa por debajo de la rodilla que no cicatriza en dos semanas ya amerita evaluación vascular. La paciente lleva cuatro semanas de evolución.",
+          "descarte_distractores": [
+            "La persistencia actual ya cumple el criterio de referencia.",
+            "La presencia de una úlcera activa justifica estudiar el reflujo.",
+            "Sin signos de infección no se requiere ese tratamiento para solicitar valoración."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c031_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Qué estudio confirma y cartografía el reflujo antes de intervenir?",
+          "opciones": [
+            "Angiotomografía arterial",
+            "Nueva medición aislada del índice tobillo-brazo",
+            "Linfogammagrafía",
+            "Ultrasonido dúplex venoso"
+          ],
+          "correcta": 3,
+          "explicacion": "El dúplex permite documentar el sentido del flujo, localizar segmentos incompetentes y planear la intervención en el sistema superficial.",
+          "descarte_distractores": [
+            "Define anatomía arterial y no caracteriza el reflujo valvular venoso.",
+            "Ayuda a evaluar perfusión arterial, sin identificar la vena incompetente.",
+            "Estudia drenaje linfático y se reserva para preguntas diagnósticas diferentes."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c031_r3",
+          "enfoque": "tratamiento",
+          "dificultad": "dificil",
+          "pregunta": "Se demuestra reflujo troncular de la safena mayor y la anatomía admite todas las opciones. ¿Qué intervención prioriza NICE CG168?",
+          "opciones": [
+            "Escleroterapia con espuma guiada por ultrasonido",
+            "Ligadura y extracción quirúrgica de la safena",
+            "Compresión indefinida como única intervención",
+            "Ablación endotérmica endovenosa"
+          ],
+          "correcta": 3,
+          "explicacion": "El algoritmo ofrece primero ablación por radiofrecuencia o láser endovenoso. La selección depende también de la anatomía, los recursos y las preferencias de la paciente.",
+          "descarte_distractores": [
+            "Es la siguiente opción si la ablación endotérmica resulta inadecuada.",
+            "Se plantea si las alternativas endovenosas anteriores son inadecuadas.",
+            "La compresión ayuda a tratar la úlcera, pero aquí es factible tratar también el reflujo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volseis_c032",
+      "troncal": "cx",
+      "subtema": "Herida punzante contaminada durante trabajo de campo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC, Clinical Guidance for Wound Management to Prevent Tetanus (2026)",
+      "fuentes": [
+        "https://www.cdc.gov/tetanus/hcp/clinical-guidance/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias",
+        "salud_publica"
+      ],
+      "vineta": "Trabajador agrícola de 41 años con herida profunda por un clavo cubierto de tierra. Desconoce su historial de vacunación antitetánica y no hay registros disponibles. Está estable, sin fiebre ni datos de infección. Se irriga la herida, se retiran los restos de tierra y se valora la necesidad de desbridamiento.",
+      "reactivos": [
+        {
+          "id": "enarm_volseis_c032_r1",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "¿Qué profilaxis antitetánica corresponde hoy según los CDC?",
+          "opciones": [
+            "Vacuna con toxoide tetánico únicamente",
+            "Vacuna con toxoide tetánico e inmunoglobulina antitetánica",
+            "Inmunoglobulina antitetánica únicamente",
+            "Antibiótico oral como única profilaxis antitetánica"
+          ],
+          "correcta": 1,
+          "explicacion": "La punción con tierra es una herida de riesgo. Con esquema desconocido se aporta protección pasiva inmediata y se inicia o completa la vacunación para protección duradera.",
+          "descarte_distractores": [
+            "El historial desconocido y la contaminación también justifican inmunoglobulina.",
+            "Proporciona protección transitoria sin inducir memoria inmunitaria.",
+            "Los antibióticos no se indican para prevenir tétanos tras una herida."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c032_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué función cumple la inmunoglobulina en esta situación?",
+          "opciones": [
+            "Neutralizar la toxina libre en circulación",
+            "Eliminar las esporas presentes en la herida",
+            "Inducir memoria inmunitaria durante años",
+            "Desplazar la toxina ya fijada al tejido nervioso"
+          ],
+          "correcta": 0,
+          "explicacion": "Los anticuerpos administrados proporcionan defensa pasiva frente a toxina libre. Una vez unida a las terminaciones nerviosas, la toxina ya no puede ser neutralizada por la inmunoglobulina.",
+          "descarte_distractores": [
+            "La limpieza y el desbridamiento reducen material contaminante y tejido desvitalizado.",
+            "La memoria depende de la vacunación activa con toxoide.",
+            "La inmunoglobulina no revierte la fijación neuronal."
+          ]
+        },
+        {
+          "id": "enarm_volseis_c032_r3",
+          "enfoque": "prevencion",
+          "dificultad": "dificil",
+          "pregunta": "En otro trabajador inmunocompetente con una herida idéntica, se documenta esquema primario completo y última dosis hace seis años. ¿Qué requiere?",
+          "opciones": [
+            "Ninguna intervención hasta cumplir diez años",
+            "Inmunoglobulina sin refuerzo vacunal",
+            "Reiniciar toda la serie y dar inmunoglobulina",
+            "Solo refuerzo con toxoide"
+          ],
+          "correcta": 3,
+          "explicacion": "En una herida sucia se indica refuerzo si han pasado cinco años o más desde la última dosis. El esquema completo y la inmunocompetencia hacen innecesaria la inmunoglobulina.",
+          "descarte_distractores": [
+            "El umbral de diez años corresponde a heridas limpias y menores.",
+            "El esquema completo evita la indicación habitual de inmunoglobulina, pero ya corresponde el refuerzo.",
+            "Se conserva la validez de las dosis documentadas."
+          ]
+        }
+      ]
+    }
+  ]
+}
