@@ -1,0 +1,1099 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.823
+Tu hospital desea activar una alerta comercial de inteligencia
+
+00:00:03.823 --> 00:00:07.646
+artificial para &#x27;predicción temprana de sepsis&#x27; que anuncia un
+
+00:00:07.646 --> 00:00:11.653
+AUROC de 0.91 en otro país, pero en piso la prevalencia de sepsis
+
+00:00:11.653 --> 00:00:15.415
+es del 4 % y la tasa de alertas por turno empieza a abrumar a
+
+00:00:15.415 --> 00:00:19.546
+enfermería: ¿cómo auditas su calibración, sesgos y utilidad clínica
+
+00:00:19.546 --> 00:00:22.320
+real antes de confiar en sus recomendaciones?
+
+00:00:22.320 --> 00:00:26.390
+En este segundo tema abordarás la inteligencia artificial aplicada
+
+00:00:26.390 --> 00:00:30.336
+a la Medicina Interna con ojo crítico de R4: qué distingue a los
+
+00:00:30.336 --> 00:00:33.727
+CDSS modernos, por qué fallan muchas alertas de sepsis,
+
+00:00:33.727 --> 00:00:37.797
+cómo detectar sesgos algorítmicos y qué marcos de validación debes
+
+00:00:37.797 --> 00:00:40.016
+exigir antes de desplegar un modelo.
+
+00:00:40.596 --> 00:00:43.680
+Empecemos diferenciando los sistemas basados en reglas,
+
+00:00:43.680 --> 00:00:47.267
+el aprendizaje automático y los modelos generativos de lenguaje.
+
+00:00:47.687 --> 00:00:51.377
+Los sistemas de apoyo a la decisión clínica basados en reglas
+
+00:00:51.377 --> 00:00:55.370
+(deterministas) codifican guías explícitas del tipo &#x27;si-entonces&#x27;,
+
+00:00:55.370 --> 00:00:58.757
+como ajustes de dosis según tasa de filtrado glomerular,
+
+00:00:58.757 --> 00:01:01.298
+alertas de interacción medicamentosa grave
+
+00:01:01.298 --> 00:01:04.020
+o recordatorios de profilaxis antitrombótica.
+
+00:01:04.220 --> 00:01:07.446
+Su gran fortaleza es la transparencia total y trazabilidad
+
+00:01:07.446 --> 00:01:10.895
+auditada; su debilidad radica en la rigidez frente a pacientes
+
+00:01:10.895 --> 00:01:14.066
+multimórbidos donde múltiples reglas colisionan y generan
+
+00:01:14.066 --> 00:01:17.126
+recomendaciones repetitivas de escaso valor contextual.
+
+00:01:17.566 --> 00:01:21.010
+Los modelos de aprendizaje automático (machine learning)
+
+00:01:21.010 --> 00:01:24.577
+supervisado y aprendizaje profundo (deep learning) estiman
+
+00:01:24.577 --> 00:01:28.390
+probabilidades de riesgo a partir de relaciones complejas y no
+
+00:01:28.390 --> 00:01:32.080
+lineales en variables tabulares, series temporales de signos
+
+00:01:32.080 --> 00:01:33.679
+vitales, notas o imágenes.
+
+00:01:33.879 --> 00:01:37.961
+En Medicina Interna destacan modelos de estratificación de sepsis,
+
+00:01:37.961 --> 00:01:40.806
+lesión renal aguda, deterioro clínico en piso,
+
+00:01:40.806 --> 00:01:44.331
+tromboembolia y lectura asistida de electrocardiogramas o
+
+00:01:44.331 --> 00:01:48.104
+radiografías torácicas, aunque suelen comportarse como &#x27;cajas
+
+00:01:48.104 --> 00:01:51.258
+negras&#x27; que requieren evaluación empírica rigurosa.
+
+00:01:51.698 --> 00:01:56.037
+Los modelos de lenguaje de gran tamaño (LLM) introducen capacidades
+
+00:01:56.037 --> 00:01:59.469
+generativas útiles para resumir expedientes extensos,
+
+00:01:59.469 --> 00:02:03.484
+extraer estructuras clínicas de texto libre y apoyar redacción
+
+00:02:03.484 --> 00:02:06.269
+preliminar de notas (escribas ambientales).
+
+00:02:06.469 --> 00:02:10.164
+No obstante, presentan riesgos específicos de &#x27;alucinación&#x27;
+
+00:02:10.164 --> 00:02:14.109
+(afirmaciones verosímiles pero falsas), sensibilidad extrema al
+
+00:02:14.109 --> 00:02:18.305
+enunciado (prompt), falta de determinismo y exposición potencial de
+
+00:02:18.305 --> 00:02:22.501
+datos protegidos si se utilizan servidores externos sin contrato de
+
+00:02:22.501 --> 00:02:25.257
+confidencialidad ni certificación sanitaria.
+
+00:02:25.697 --> 00:02:28.707
+Independientemente de su sofisticación algorítmica,
+
+00:02:28.707 --> 00:02:32.484
+un CDSS solo mejora desenlaces cuando cumple los cinco correctos
+
+00:02:32.484 --> 00:02:36.025
+clásicos de la informática clínica: la información correcta,
+
+00:02:36.025 --> 00:02:39.862
+para la persona correcta, en el formato de intervención adecuado,
+
+00:02:39.862 --> 00:02:42.576
+por el canal apropiado y en el momento preciso
+
+00:02:42.576 --> 00:02:43.816
+del flujo de trabajo.
+
+00:02:44.016 --> 00:02:47.535
+Un modelo brillante incrustado en una pestaña oculta o activado
+
+00:02:47.535 --> 00:02:51.166
+cuando el médico ya tomó la decisión carece de impacto real sobre
+
+00:02:51.166 --> 00:02:52.674
+la mortalidad hospitalaria.
+
+00:02:53.114 --> 00:02:57.025
+Analicemos la realidad de la predicción temprana de sepsis y lesión
+
+00:02:57.025 --> 00:02:58.835
+renal aguda en salas generales.
+
+00:02:59.255 --> 00:03:03.154
+Las herramientas de predicción temprana de sepsis y deterioro en
+
+00:03:03.154 --> 00:03:07.235
+salas generales combinan tendencias sutiles de frecuencia cardiaca,
+
+00:03:07.235 --> 00:03:11.317
+presión arterial, frecuencia respiratoria, temperatura, saturación,
+
+00:03:11.317 --> 00:03:14.485
+leucocitos, lactato y frecuencia de órdenes médicas.
+
+00:03:14.685 --> 00:03:18.178
+A diferencia de escalas lineales clásicas como NEWS2 o qSOFA,
+
+00:03:18.178 --> 00:03:21.270
+los modelos secuenciales buscan capturar pendientes de
+
+00:03:21.270 --> 00:03:24.705
+empeoramiento antes de que ocurra la hipotensión franca o la
+
+00:03:24.705 --> 00:03:26.480
+disfunción orgánica manifiesta.
+
+00:03:26.920 --> 00:03:30.408
+El valor clínico de una alerta temprana depende del equilibrio
+
+00:03:30.408 --> 00:03:34.176
+entre la ventana de antelación (lead time) y la accionabilidad: una
+
+00:03:34.176 --> 00:03:37.889
+alerta que suena cuando el médico ya ordenó antibióticos y lactato
+
+00:03:37.889 --> 00:03:41.657
+solo genera redundancia, mientras que una predicción con seis horas
+
+00:03:41.657 --> 00:03:45.032
+de adelanto pero sin pistas fisiológicas claras ni protocolo
+
+00:03:45.032 --> 00:03:46.719
+asociado desorienta al equipo.
+
+00:03:46.919 --> 00:03:50.192
+Estudios multicéntricos independientes demostraron que algunos
+
+00:03:50.192 --> 00:03:53.676
+modelos comerciales de sepsis perdieron drásticamente sensibilidad
+
+00:03:53.676 --> 00:03:56.843
+y dispararon cargas excesivas de falsas alarmas al salir del
+
+00:03:56.843 --> 00:03:58.532
+entorno donde fueron entrenados.
+
+00:03:58.972 --> 00:04:02.269
+Los modelos predictivos de lesión renal aguda (LRA) en
+
+00:04:02.269 --> 00:04:06.299
+hospitalización ejemplifican el salto necesario entre &#x27;predecir&#x27; y
+
+00:04:06.299 --> 00:04:09.901
+&#x27;mejorar&#x27;: la detección algorítmica de pequeños ascensos de
+
+00:04:09.901 --> 00:04:13.504
+creatinina puede alertar oportunamente, pero varios ensayos
+
+00:04:13.504 --> 00:04:17.167
+aleatorizados demostraron que mostrar simplemente una alerta
+
+00:04:17.167 --> 00:04:21.014
+electrónica sin un paquete obligatorio de acción (suspensión de
+
+00:04:21.014 --> 00:04:24.861
+nefrotóxicos, ajuste hemodinámico y reevaluación de volumen) no
+
+00:04:24.861 --> 00:04:28.585
+reduce por sí sola la necesidad de diálisis ni la mortalidad.
+
+00:04:29.025 --> 00:04:32.873
+Por ello, la adopción responsable en Medicina Interna exige ensayos
+
+00:04:32.873 --> 00:04:36.606
+pragmáticos de impacto o implementaciones piloto en modo &#x27;sombra&#x27;
+
+00:04:36.606 --> 00:04:40.110
+(silent mode) donde el modelo corre sin interrumpir al equipo
+
+00:04:40.110 --> 00:04:42.637
+durante meses para medir su precisión local,
+
+00:04:42.637 --> 00:04:46.485
+su tasa de falsos positivos por cada cien camas-día y la viabilidad
+
+00:04:46.485 --> 00:04:49.529
+operativa de responder a las alertas antes de activar
+
+00:04:49.529 --> 00:04:51.310
+interrupciones clínicas reales.
+
+00:04:51.750 --> 00:04:56.081
+Tu servicio prueba en modo sombra un detector de sepsis con
+
+00:04:56.081 --> 00:05:00.779
+sensibilidad de 80 % y especificidad de 85 % en un piso donde la
+
+00:05:00.779 --> 00:05:03.568
+prevalencia real de sepsis es del 3 %.
+
+00:05:03.568 --> 00:05:06.725
+¿Cuál es su valor predictivo positivo (VPP)
+
+00:05:06.725 --> 00:05:09.661
+aproximado y qué implica operativamente?
+
+00:05:11.911 --> 00:05:18.696
+De cada 1,000 ingresos, 30 tienen sepsis (24 verdaderos positivos)
+
+00:05:18.696 --> 00:05:25.276
+y 970 no (146 falsos positivos). VPP = 24 / (24 + 146) ≈ 14.1 %.
+
+00:05:25.276 --> 00:05:31.136
+Aproximadamente 6 de cada 7 alertas serán falsas alarmas,
+
+00:05:31.136 --> 00:05:37.819
+obligando a recalibrar el umbral o usar un triage secundario para
+
+00:05:37.819 --> 00:05:40.081
+evitar fatiga clínica.
+
+00:05:40.441 --> 00:05:44.522
+Revisemos las métricas estadísticas correctas más allá del AUROC:
+
+00:05:44.522 --> 00:05:46.719
+AUPRC, calibración y utilidad neta.
+
+00:05:47.139 --> 00:05:51.100
+El área bajo la curva ROC (AUROC) evalúa la discriminación global
+
+00:05:51.100 --> 00:05:55.121
+—probabilidad de asignar mayor puntaje a un enfermo que a un sano—
+
+00:05:55.121 --> 00:05:58.655
+pero es insensible al desbalance de clases en eventos poco
+
+00:05:58.655 --> 00:06:01.579
+frecuentes como sepsis o paro intrahospitalario.
+
+00:06:01.779 --> 00:06:05.414
+Un modelo puede exhibir AUROC de 0.90 manteniendo una tasa
+
+00:06:05.414 --> 00:06:09.550
+inaceptable de falsas alarmas; por ello es indispensable exigir el
+
+00:06:09.550 --> 00:06:12.746
+área bajo la curva precisión-exhaustividad (AUPRC),
+
+00:06:12.746 --> 00:06:16.945
+el valor predictivo positivo (VPP) y el número necesario de alertas
+
+00:06:16.945 --> 00:06:20.517
+para detectar un caso verdadero (number needed to alert).
+
+00:06:20.957 --> 00:06:24.863
+La calibración mide si la probabilidad predicha coincide con la
+
+00:06:24.863 --> 00:06:28.892
+frecuencia real observada: si un algoritmo anuncia 30 % de riesgo
+
+00:06:28.892 --> 00:06:32.798
+de mortalidad, aproximadamente 30 de cada 100 pacientes con ese
+
+00:06:32.798 --> 00:06:34.224
+puntaje deben fallecer.
+
+00:06:34.424 --> 00:06:38.505
+Se evalúa mediante gráficos de calibración (pendiente e intercepto)
+
+00:06:38.505 --> 00:06:42.160
+y el puntaje de Brier; un modelo bien discriminador pero mal
+
+00:06:42.160 --> 00:06:46.242
+calibrado induce sobretratamiento peligroso o falsa tranquilidad al
+
+00:06:46.242 --> 00:06:48.008
+cruzar umbrales terapéuticos.
+
+00:06:48.448 --> 00:06:52.081
+El análisis de curva de decisión (Decision Curve Analysis,
+
+00:06:52.081 --> 00:06:56.089
+DCA) supera las métricas puramente matemáticas al cuantificar el
+
+00:06:56.089 --> 00:07:00.160
+&#x27;beneficio neto&#x27; clínico en función de la probabilidad umbral que
+
+00:07:00.160 --> 00:07:03.604
+el internista está dispuesto a aceptar para intervenir.
+
+00:07:03.804 --> 00:07:07.353
+Compara explícitamente usar el algoritmo frente a tratar a todos o
+
+00:07:07.353 --> 00:07:10.955
+tratar a nadie, permitiendo demostrar si el modelo realmente aporta
+
+00:07:10.955 --> 00:07:14.396
+ventaja práctica dentro del rango de decisión relevante en sala.
+
+00:07:14.836 --> 00:07:18.755
+La validación interna (como validación cruzada o split aleatorio
+
+00:07:18.755 --> 00:07:22.428
+del mismo hospital) suele sobreestimar el desempeño real por
+
+00:07:22.428 --> 00:07:25.305
+similitud en población, equipos y codificación.
+
+00:07:25.505 --> 00:07:29.053
+Antes de confiar en un predictor se debe exigir validación externa
+
+00:07:29.053 --> 00:07:32.332
+temporal y geográfica en cohortes independientes con distinta
+
+00:07:32.332 --> 00:07:35.826
+prevalencia, infraestructura y patrones de documentación clínica.
+
+00:07:36.266 --> 00:07:40.300
+Ahora identifiquemos sesgos de representación, variables proxy,
+
+00:07:40.300 --> 00:07:42.476
+atajos espurios y deriva temporal.
+
+00:07:42.896 --> 00:07:46.669
+El sesgo de representación y muestreo aparece cuando las cohortes
+
+00:07:46.669 --> 00:07:50.035
+de entrenamiento subrepresentan mujeres, minorías étnicas,
+
+00:07:50.035 --> 00:07:53.807
+adultos mayores frágiles o poblaciones latinoamericanas atendidas
+
+00:07:53.807 --> 00:07:55.026
+en sistemas públicos.
+
+00:07:55.226 --> 00:07:59.024
+Un modelo entrenado primordialmente con datos de centros terciarios
+
+00:07:59.024 --> 00:08:02.652
+privados norteamericanos puede mostrar menor sensibilidad o peor
+
+00:08:02.652 --> 00:08:06.054
+calibración al aplicarse en un hospital general mexicano con
+
+00:08:06.054 --> 00:08:09.115
+diferente carga de comorbilidades y acceso a estudios.
+
+00:08:09.555 --> 00:08:13.190
+El sesgo de etiqueta o variable proxy ocurre cuando se entrena al
+
+00:08:13.190 --> 00:08:15.819
+algoritmo usando un sustituto administrativo en
+
+00:08:15.819 --> 00:08:17.776
+lugar del desenlace biológico real.
+
+00:08:17.976 --> 00:08:21.757
+El ejemplo paradigmático documentado en Science mostró un algoritmo
+
+00:08:21.757 --> 00:08:25.480
+de asignación de recursos que usaba el gasto sanitario previo como
+
+00:08:25.480 --> 00:08:28.640
+proxy de necesidad médica: como poblaciones minoritarias
+
+00:08:28.640 --> 00:08:31.800
+enfrentaban barreras históricas de acceso y menor gasto,
+
+00:08:31.800 --> 00:08:35.524
+el modelo les asignó sistemáticamente puntajes de riesgo más bajos
+
+00:08:35.524 --> 00:08:37.837
+pese a presentar mayor gravedad objetiva.
+
+00:08:38.277 --> 00:08:41.988
+El aprendizaje de atajos (shortcut learning) se presenta cuando
+
+00:08:41.988 --> 00:08:45.699
+redes profundas detectan correlaciones accidentales en lugar de
+
+00:08:45.699 --> 00:08:49.586
+fisiopatología: por ejemplo, clasificar &#x27;neumonía grave&#x27; porque la
+
+00:08:49.586 --> 00:08:53.180
+radiografía fue tomada con equipo portátil en urgencias o con
+
+00:08:53.180 --> 00:08:57.008
+marcadores laterales propios de UCI, o predecir sepsis únicamente
+
+00:08:57.008 --> 00:08:59.247
+porque el médico ya ordenó un lactato.
+
+00:08:59.447 --> 00:09:02.830
+Este fenómeno provoca desplomes catastróficos de precisión al
+
+00:09:02.830 --> 00:09:05.271
+cambiar de equipo o protocolo institucional.
+
+00:09:05.711 --> 00:09:09.662
+Todo modelo desplegado sufre deriva (drift) con el tiempo: el data
+
+00:09:09.662 --> 00:09:13.554
+drift refleja cambios en distribución de pacientes o instrumentos
+
+00:09:13.554 --> 00:09:16.967
+(por ejemplo, una nueva ola epidémica o actualización del
+
+00:09:16.967 --> 00:09:20.979
+analizador de troponina) y el concept drift ocurre cuando cambia la
+
+00:09:20.979 --> 00:09:24.392
+relación real entre predictores y desenlace (por ejemplo,
+
+00:09:24.392 --> 00:09:27.864
+aparición de nuevas terapias que modifican la mortalidad).
+
+00:09:28.064 --> 00:09:31.667
+La vigilancia continua auditada trimestralmente y la recalibración
+
+00:09:31.667 --> 00:09:34.178
+periódica son obligatorias tras el despliegue.
+
+00:09:34.618 --> 00:09:39.315
+Un algoritmo de IA para detectar neumonía grave obtiene AUROC de
+
+00:09:39.315 --> 00:09:43.425
+0.94 en validación interna usando radiografías de tórax,
+
+00:09:43.425 --> 00:09:47.462
+pero al aplicarlo en otra sede hospitalaria cae a 0.62.
+
+00:09:47.462 --> 00:09:50.692
+¿Cuál es la explicación técnica más probable
+
+00:09:50.692 --> 00:09:52.453
+y cómo lo investigarías?
+
+00:09:54.703 --> 00:09:59.218
+Probable aprendizaje de atajos (shortcut learning) o data drift por
+
+00:09:59.218 --> 00:10:01.778
+diferencias en equipos de adquisición,
+
+00:10:01.778 --> 00:10:05.956
+proyecciones portátiles frente a PA o marcadores metálicos del
+
+00:10:05.956 --> 00:10:10.067
+sitio original. Se investiga con mapas de saliencia (saliency
+
+00:10:10.067 --> 00:10:14.447
+maps/Grad-CAM), auditoría estratificada por tipo de equipo/sede y
+
+00:10:14.447 --> 00:10:16.131
+nueva validación externa.
+
+00:10:16.491 --> 00:10:20.294
+Examinemos la interacción humano-IA, el sesgo de automatización y
+
+00:10:20.294 --> 00:10:22.927
+las cautelas ante la explicabilidad post-hoc.
+
+00:10:23.347 --> 00:10:26.726
+El principio de &#x27;humano en el circuito&#x27; (human-in-the-loop)
+
+00:10:26.726 --> 00:10:30.507
+establece que los sistemas de IA en Medicina Interna deben asistir
+
+00:10:30.507 --> 00:10:34.058
+y amplificar el juicio del médico, nunca sustituirlo de manera
+
+00:10:34.058 --> 00:10:37.895
+autónoma en decisiones de alto riesgo como retiro de soporte vital,
+
+00:10:37.895 --> 00:10:41.275
+inicio de vasopresores o selección de esquemas oncológicos.
+
+00:10:41.475 --> 00:10:44.791
+El internista conserva la obligación de contrastar cualquier
+
+00:10:44.791 --> 00:10:47.775
+recomendación algorítmica con la clínica del paciente,
+
+00:10:47.775 --> 00:10:50.373
+su contexto biológico y sus valores personales.
+
+00:10:50.813 --> 00:10:54.742
+Paradójicamente, incluso herramientas de apoyo precisas introducen
+
+00:10:54.742 --> 00:10:58.731
+el sesgo de automatización: la tendencia cognitiva humana a aceptar
+
+00:10:58.731 --> 00:11:02.303
+acríticamente una sugerencia generada por computadora pese a
+
+00:11:02.303 --> 00:11:06.232
+existir signos clínicos contradictorios, especialmente bajo fatiga
+
+00:11:06.232 --> 00:11:07.542
+en guardias nocturnas.
+
+00:11:07.742 --> 00:11:11.701
+En el extremo opuesto, la &#x27;aversión algorítmica&#x27; lleva a ignorar
+
+00:11:11.701 --> 00:11:14.485
+por completo alertas útiles tras experimentar
+
+00:11:14.485 --> 00:11:17.022
+unas cuantas falsas alarmas consecutivas.
+
+00:11:17.462 --> 00:11:20.853
+Los métodos de explicabilidad post-hoc (como valores SHAP,
+
+00:11:20.853 --> 00:11:24.478
+LIME o mapas de calor en imagen) pueden orientar qué variables
+
+00:11:24.478 --> 00:11:28.103
+empujaron una puntuación, pero tienen limitaciones matemáticas
+
+00:11:28.103 --> 00:11:30.675
+conocidas y no prueban causalidad biológica.
+
+00:11:30.875 --> 00:11:34.223
+La verdadera confianza clínica proviene menos de explicaciones
+
+00:11:34.223 --> 00:11:37.679
+visuales llamativas y más de la validación prospectiva rigurosa,
+
+00:11:37.679 --> 00:11:40.649
+la calibración auditada por subgrupos y el conocimiento
+
+00:11:40.649 --> 00:11:43.457
+transparente de cuándo NO debe utilizarse el modelo.
+
+00:11:43.897 --> 00:11:47.791
+Cuando un modelo de lenguaje generativo participa en el resumen de
+
+00:11:47.791 --> 00:11:50.682
+historias clínicas o generación de diferenciales,
+
+00:11:50.682 --> 00:11:54.340
+debe tratarse como un borrador sujeto a verificación línea por
+
+00:11:54.340 --> 00:11:58.174
+línea contra el expediente fuente: los LLM pueden inventar dosis,
+
+00:11:58.174 --> 00:11:59.708
+omitir alergias críticas o
+
+00:11:59.708 --> 00:12:02.245
+fabricar citas bibliográficas inexistentes.
+
+00:12:02.445 --> 00:12:05.535
+Jamás debe pegarse en una nota oficial texto generado
+
+00:12:05.535 --> 00:12:07.926
+automáticamente sin revisión y validación
+
+00:12:07.926 --> 00:12:09.558
+directa del médico firmante.
+
+00:12:09.998 --> 00:12:13.408
+Cerraremos con las guías TRIPOD+AI, DECIDE-AI,
+
+00:12:13.408 --> 00:12:17.559
+CONSORT-AI y el modelo de gobernanza institucional SaMD.
+
+00:12:17.979 --> 00:12:21.784
+Para leer críticamente un estudio de IA en salud existen guías
+
+00:12:21.784 --> 00:12:25.834
+internacionales específicas según la fase de desarrollo: TRIPOD+AI
+
+00:12:25.834 --> 00:12:29.516
+estandariza el reporte de desarrollo y validación de modelos
+
+00:12:29.516 --> 00:12:33.014
+predictivos con aprendizaje automático; DECIDE-AI guía la
+
+00:12:33.014 --> 00:12:36.880
+evaluación clínica temprana de sistemas en flujo real a pequeña
+
+00:12:36.880 --> 00:12:40.561
+escala; y CONSORT-AI exige transparencia completa en ensayos
+
+00:12:40.561 --> 00:12:44.427
+clínicos aleatorizados que prueban intervenciones asistidas por
+
+00:12:44.427 --> 00:12:46.636
+algoritmos (versión, manejo de datos
+
+00:12:46.636 --> 00:12:48.784
+faltantes e interacción humano-IA).
+
+00:12:49.224 --> 00:12:53.170
+Las agencias regulatorias clasifican la mayoría de los algoritmos
+
+00:12:53.170 --> 00:12:55.659
+diagnósticos o terapéuticos como Software
+
+00:12:55.659 --> 00:12:57.541
+como Dispositivo Médico (SaMD).
+
+00:12:57.741 --> 00:13:01.423
+El marco IMDRF, la FDA y autoridades sanitarias como COFEPRIS
+
+00:13:01.423 --> 00:13:05.345
+evalúan riesgo clínico, evidencia analítica y clínica y planes de
+
+00:13:05.345 --> 00:13:08.846
+control de cambios predeterminados (PCCP) para modelos que
+
+00:13:08.846 --> 00:13:12.829
+requieren actualizaciones controladas sin comprometer la seguridad
+
+00:13:12.829 --> 00:13:15.243
+demostrada antes de su comercialización.
+
+00:13:15.683 --> 00:13:19.190
+Cada hospital que adopta IA debería contar con un comité
+
+00:13:19.190 --> 00:13:22.885
+multidisciplinario de gobernanza integrado por internistas,
+
+00:13:22.885 --> 00:13:26.016
+informática biomédica, bioética, ciencia de datos,
+
+00:13:26.016 --> 00:13:28.458
+jurídico y representación de pacientes.
+
+00:13:28.658 --> 00:13:32.424
+Su función abarca aprobar inventarios de algoritmos activos,
+
+00:13:32.424 --> 00:13:35.312
+exigir pruebas de equidad por sexo/edad/etnia,
+
+00:13:35.312 --> 00:13:39.392
+auditar contratos con proveedores respecto a propiedad de datos y
+
+00:13:39.392 --> 00:13:43.535
+detener de inmediato cualquier sistema cuya calibración se degrade
+
+00:13:43.535 --> 00:13:45.104
+o cause eventos adversos.
+
+00:13:45.544 --> 00:13:48.939
+Finalmente, la transparencia hacia el paciente fortalece la
+
+00:13:48.939 --> 00:13:52.335
+relación médico-paciente: cuando un sistema de inteligencia
+
+00:13:52.335 --> 00:13:55.673
+artificial contribuye de manera sustancial al diagnóstico,
+
+00:13:55.673 --> 00:13:58.090
+priorización o documentación (por ejemplo,
+
+00:13:58.090 --> 00:14:01.888
+escribas ambientales de audio), debe informarse claramente su rol,
+
+00:14:01.888 --> 00:14:05.629
+asegurar protección de datos sensibles y respetar la decisión del
+
+00:14:05.629 --> 00:14:09.254
+paciente de declinar grabación o evaluación automatizada cuando
+
+00:14:09.254 --> 00:14:11.729
+existan alternativas clínicas equivalentes.
+
+00:14:12.169 --> 00:14:14.665
+Vamos a ponerlo a prueba en un caso.
+
+00:14:14.665 --> 00:14:17.855
+Comité de IA: evaluando un predictor de sepsis
+
+00:14:17.855 --> 00:14:19.450
+antes de su despliegue.
+
+00:14:19.870 --> 00:14:24.502
+Como jefe de residentes R4 participas en el comité hospitalario que
+
+00:14:24.502 --> 00:14:28.511
+evalúa activar una alerta comercial de sepsis integrada al
+
+00:14:28.511 --> 00:14:32.867
+expediente electrónico. El folleto destaca &#x27;AUROC de 0.92 en un
+
+00:14:32.867 --> 00:14:37.429
+centro estadounidense&#x27;. En tu hospital la prevalencia de sepsis en
+
+00:14:37.429 --> 00:14:41.646
+piso es de 3 % y enfermería ya reporta saturación por alertas
+
+00:14:41.646 --> 00:14:44.619
+previas. ¿Cuál es tu recomendación inicial?
+
+00:14:45.319 --> 00:14:50.097
+Primera opción. Aprobar la activación inmediata en todas las salas
+
+00:14:50.097 --> 00:14:54.369
+con bloqueo duro obligatorio porque AUROC 0.92 es excelente
+
+00:14:54.789 --> 00:14:58.881
+Segunda opción. Exigir datos de AUPRC/calibración externa y
+
+00:14:58.881 --> 00:15:03.390
+ejecutar primero un piloto en modo sombra local para estimar VPP,
+
+00:15:03.390 --> 00:15:05.956
+tasa de alertas por turno y subgrupos
+
+00:15:05.956 --> 00:15:08.106
+antes de activar interrupciones
+
+00:15:08.526 --> 00:15:13.295
+Opción 3. Descartar toda herramienta de IA permanentemente porque
+
+00:15:13.295 --> 00:15:16.596
+los algoritmos nunca aportan utilidad clínica
+
+00:15:18.846 --> 00:15:21.420
+La segunda opción es la más adecuada.
+
+00:15:21.420 --> 00:15:25.943
+Criterio de excelencia R4: evaluarás desempeño real sin perturbar
+
+00:15:25.943 --> 00:15:29.074
+el flujo ni arriesgar seguridad del paciente.
+
+00:15:29.434 --> 00:15:33.827
+Riesgo alto de fatiga de alertas y fallos de calibración: el AUROC
+
+00:15:33.827 --> 00:15:37.887
+externo no garantiza buen VPP en tu prevalencia local de 3 %.
+
+00:15:38.327 --> 00:15:42.145
+Postura rígida: el rechazo sin auditoría empírica impide aprovechar
+
+00:15:42.145 --> 00:15:45.848
+herramientas potencialmente útiles si se validan y calibran bien.
+
+00:15:46.288 --> 00:15:50.480
+Tras dos meses en modo sombra, el reporte muestra que en adultos
+
+00:15:50.480 --> 00:15:54.737
+mayores de 75 años y en pacientes con enfermedad renal crónica el
+
+00:15:54.737 --> 00:15:58.666
+modelo tiene sensibilidad aceptable, pero en mujeres jóvenes
+
+00:15:58.666 --> 00:16:02.727
+presenta calibración deficiente y subestima el riesgo; además,
+
+00:16:02.727 --> 00:16:07.049
+85 % de las alertas ocurren en pacientes donde el médico ya ordenó
+
+00:16:07.049 --> 00:16:09.735
+lactato 20 minutos antes. ¿Qué concluyes?
+
+00:16:10.435 --> 00:16:14.714
+Primera opción. Activar el sistema igual pero ocultando el reporte
+
+00:16:14.714 --> 00:16:17.373
+por subgrupos para no atrasar el proyecto
+
+00:16:17.793 --> 00:16:20.922
+Segunda opción. Retrasar el despliegue general,
+
+00:16:20.922 --> 00:16:25.383
+exigir recalibración/auditoría de sesgo en subgrupos y rediseñar el
+
+00:16:25.383 --> 00:16:29.577
+disparo para suprimir alertas redundantes cuando ya hay órdenes
+
+00:16:29.577 --> 00:16:30.709
+activas de sepsis
+
+00:16:31.129 --> 00:16:37.396
+Opción 3. Aumentar la sensibilidad al 99 % aunque genere 120 falsas
+
+00:16:37.396 --> 00:16:38.986
+alarmas por turno
+
+00:16:41.236 --> 00:16:43.834
+La segunda opción es la más adecuada.
+
+00:16:43.834 --> 00:16:48.047
+Diagnóstico técnico impecable: abordaste equidad algorítmica
+
+00:16:48.047 --> 00:16:50.855
+(calibración por subgrupo) y oportunidad
+
+00:16:50.855 --> 00:16:53.523
+temporal (evitar alertas post-acción).
+
+00:16:53.883 --> 00:16:57.860
+Inaceptable ética y clínicamente: ocultar sesgos de calibración y
+
+00:16:57.860 --> 00:17:00.919
+redundancia daña a pacientes y satura al personal.
+
+00:17:01.359 --> 00:17:04.707
+Empeoraría drásticamente el VPP y dispararía fatiga
+
+00:17:04.707 --> 00:17:06.940
+de alertas y aversión algorítmica.
+
+00:17:07.380 --> 00:17:11.367
+Meses después, el modelo recalibrado entra en operación junto con
+
+00:17:11.367 --> 00:17:14.680
+un paquete estructurado de respuesta a sepsis en piso.
+
+00:17:14.680 --> 00:17:18.299
+Un residente observa a un paciente febril con taquicardia e
+
+00:17:18.299 --> 00:17:22.347
+hipotensión leve pero se resiste a escalarlo porque &#x27;el puntaje de
+
+00:17:22.347 --> 00:17:25.660
+IA está en verde&#x27;. ¿Cuál es tu intervención inmediata?
+
+00:17:26.360 --> 00:17:30.744
+Primera opción. Reiterar el principio human-in-the-loop: priorizar
+
+00:17:30.744 --> 00:17:32.870
+el juicio clínico a la cabecera,
+
+00:17:32.870 --> 00:17:36.855
+evaluar sepsis/escalamiento de inmediato y reportar el falso
+
+00:17:36.855 --> 00:17:40.110
+negativo al comité de IA para vigilancia de drift
+
+00:17:40.530 --> 00:17:44.391
+Segunda opción. Dar la razón al residente y esperar a que la
+
+00:17:44.391 --> 00:17:47.351
+computadora cambie de color para tomar lactato
+
+00:17:47.771 --> 00:17:50.603
+Opción 3. Apagar definitivamente el
+
+00:17:50.603 --> 00:17:54.001
+servidor del expediente electrónico entero
+
+00:17:56.251 --> 00:18:00.141
+Me quedo con la primera opción. Manejo clínico y de gobernanza
+
+00:18:00.141 --> 00:18:04.282
+perfecto: proteges al paciente frente al sesgo de automatización y
+
+00:18:04.282 --> 00:18:06.666
+retroalimentas el ciclo de vigilancia.
+
+00:18:07.026 --> 00:18:10.284
+Grave error de seguridad por sesgo de automatización.
+
+00:18:10.724 --> 00:18:14.510
+Desproporcionado; basta corregir el manejo del paciente y auditar
+
+00:18:14.510 --> 00:18:15.791
+ese caso en el comité.
+
+00:18:16.231 --> 00:18:18.733
+Caso resuelto con rigor de líder clínico.
+
+00:18:18.733 --> 00:18:21.845
+Protegiste a tu hospital de un despliegue acrítico,
+
+00:18:21.845 --> 00:18:25.628
+exigiste calibración por subgrupos y neutralizaste el sesgo de
+
+00:18:25.628 --> 00:18:28.801
+automatización manteniendo vigilancia posdespliegue.
+
+00:18:29.161 --> 00:18:33.225
+Un proveedor comercial ofrece a tu hospital un algoritmo de
+
+00:18:33.225 --> 00:18:37.565
+predicción de sepsis en piso con &#x27;AUROC de 0.90&#x27; validado en un
+
+00:18:37.565 --> 00:18:41.768
+centro terciario extranjero. En tu servicio la prevalencia de
+
+00:18:41.768 --> 00:18:45.901
+sepsis es del 2 %. ¿Cuál es la primera pregunta metodológica
+
+00:18:45.901 --> 00:18:48.312
+crítica antes de aprobar su compra?
+
+00:18:50.562 --> 00:18:54.926
+¿Cuál es su AUPRC, calibración y VPP en nuestra prevalencia local
+
+00:18:54.926 --> 00:18:58.216
+tras validación externa y piloto en modo sombra?.
+
+00:18:58.216 --> 00:19:02.178
+En baja prevalencia el AUROC oculta enormes tasas de falsos
+
+00:19:02.178 --> 00:19:06.207
+positivos; se requiere validar externamente AUPRC, VPP real,
+
+00:19:06.207 --> 00:19:08.825
+calibración y desempeño en modo sombra.
+
+00:19:09.185 --> 00:19:14.028
+Un predictor de lesión renal aguda (LRA) detecta ascensos de 0.3
+
+00:19:14.028 --> 00:19:18.190
+mg/dL en creatinina 24 horas antes del equipo tratante,
+
+00:19:18.190 --> 00:19:22.882
+pero en un ensayo pragmático no reduce diálisis ni mortalidad.
+
+00:19:22.882 --> 00:19:27.801
+¿Cuál es la explicación más probable respaldada por la evidencia?
+
+00:19:30.051 --> 00:19:33.395
+Mostrar únicamente una alerta sin un paquete terapéutico
+
+00:19:33.395 --> 00:19:37.158
+estandarizado ni acciones vinculadas rara vez cambia desenlaces
+
+00:19:37.158 --> 00:19:41.040
+clínicos duros. Predecir no equivale a tratar: el impacto clínico
+
+00:19:41.040 --> 00:19:44.444
+requiere emparejar el aviso con un conjunto accionable de
+
+00:19:44.444 --> 00:19:46.893
+intervenciones y seguimiento verificable.
+
+00:19:47.253 --> 00:19:51.103
+Dos años después de desplegar un excelente modelo de predicción de
+
+00:19:51.103 --> 00:19:54.894
+mortalidad intrahospitalaria, su calibración empeora notablemente
+
+00:19:54.894 --> 00:19:58.394
+tras la introducción de un nuevo antivírico y cambios en los
+
+00:19:58.394 --> 00:20:02.244
+criterios de admisión a terapia intermedia. ¿Cómo se denomina este
+
+00:20:02.244 --> 00:20:03.994
+fenómeno y qué acción procede?
+
+00:20:06.243 --> 00:20:09.480
+Concept/data drift; requiere auditoría continua,
+
+00:20:09.480 --> 00:20:13.392
+recalibración o reentrenamiento controlado bajo gobernanza
+
+00:20:13.392 --> 00:20:16.359
+institucional. Los cambios en epidemiología,
+
+00:20:16.359 --> 00:20:20.607
+tratamientos o flujos degradan modelos estáticos; la vigilancia
+
+00:20:20.607 --> 00:20:24.451
+posdespliegue y recalibración periódica son obligatorias.
+
+00:20:24.811 --> 00:20:30.049
+Un residente agotado a las 03:00 h recibe una alerta de un CDSS que
+
+00:20:30.049 --> 00:20:35.052
+clasifica como &#x27;muy bajo riesgo de TEP&#x27; a un paciente con FC 124
+
+00:20:35.052 --> 00:20:40.212
+lpm, SpO2 87 %, hemoptisis e inmovilización reciente (porque faltó
+
+00:20:40.212 --> 00:20:45.137
+introducir el antecedente quirúrgico en el campo estructurado).
+
+00:20:45.137 --> 00:20:49.984
+Si el residente cancela la angio-TC confiando ciegamente en la
+
+00:20:49.984 --> 00:20:52.173
+máquina, ¿qué error ocurrió?
+
+00:20:54.423 --> 00:20:58.531
+Sesgo de automatización agravado por datos faltantes en el modelo.
+
+00:20:58.531 --> 00:21:02.141
+El sesgo de automatización lleva a ignorar signos clínicos
+
+00:21:02.141 --> 00:21:04.755
+evidentes por deferencia excesiva hacia un
+
+00:21:04.755 --> 00:21:06.560
+puntaje incompleto o erróneo.
+
+00:21:06.920 --> 00:21:10.945
+¿Cuál es la práctica clínicamente y éticamente CORRECTA al emplear
+
+00:21:10.945 --> 00:21:14.909
+un modelo de lenguaje de gran tamaño (LLM) como escriba ambiental
+
+00:21:14.909 --> 00:21:18.141
+para redactar notas de evolución en Medicina Interna?
+
+00:21:20.391 --> 00:21:23.775
+Informar al paciente cuando se utilice grabación/IA,
+
+00:21:23.775 --> 00:21:28.136
+usar plataforma institucional protegida (sin fugar datos sensibles)
+
+00:21:28.136 --> 00:21:32.237
+y verificar manualmente cada hallazgo, dosis y alergia antes de
+
+00:21:32.237 --> 00:21:35.296
+firmar. Requiere transparencia con el paciente,
+
+00:21:35.296 --> 00:21:39.462
+seguridad de datos bajo contrato institucional y revisión humana
+
+00:21:39.462 --> 00:21:42.456
+rigurosa contra alucinaciones antes de firmar.
+
+00:21:42.816 --> 00:21:46.543
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:21:46.963 --> 00:21:50.561
+Dominar la inteligencia artificial no es confiar ciegamente en
+
+00:21:50.561 --> 00:21:53.811
+puntajes automáticos, sino saber auditar su estadística,
+
+00:21:53.811 --> 00:21:56.480
+su equidad y su seguridad real para ponerla al
+
+00:21:56.480 --> 00:21:58.105
+servicio del juicio clínico.

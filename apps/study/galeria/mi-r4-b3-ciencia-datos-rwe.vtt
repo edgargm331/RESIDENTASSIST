@@ -1,0 +1,1045 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.907
+Un estudio retrospectivo basado en 850,000 expedientes electrónicos
+
+00:00:04.907 --> 00:00:09.522
+concluye que iniciar cierto hipolipemiante reduce la mortalidad
+
+00:00:09.522 --> 00:00:12.671
+total en 42 % (HR 0.58, IC 95 % 0.55–0.61),
+
+00:00:12.671 --> 00:00:17.505
+un efecto casi tres veces mayor que el hallado en ensayos clínicos
+
+00:00:17.505 --> 00:00:22.193
+aleatorizados: ¿cómo detectas si esa cifra extraordinaria oculta
+
+00:00:22.193 --> 00:00:26.221
+sesgo de tiempo inmortal, confusión residual o usuarios
+
+00:00:26.221 --> 00:00:30.616
+prevalentes? En este cuarto tema aprenderás a leer y evaluar
+
+00:00:30.616 --> 00:00:35.376
+estudios de ciencia de datos y evidencia del mundo real (RWE) con
+
+00:00:35.376 --> 00:00:39.624
+rigor de R4, distinguiendo hallazgos genuinos de ilusiones
+
+00:00:39.624 --> 00:00:43.067
+estadísticas fabricadas por sesgos de registro.
+
+00:00:43.647 --> 00:00:48.334
+Empecemos delimitando RWD, RWE y el papel complementario frente a
+
+00:00:48.334 --> 00:00:50.858
+los ensayos clínicos aleatorizados.
+
+00:00:51.278 --> 00:00:55.408
+Los datos del mundo real (RWD) comprenden información generada
+
+00:00:55.408 --> 00:00:59.138
+rutinariamente fuera de ensayos controlados: expedientes
+
+00:00:59.138 --> 00:01:02.735
+electrónicos, registros de enfermedades o trasplantes,
+
+00:01:02.735 --> 00:01:05.332
+bases de reclamaciones administrativas,
+
+00:01:05.332 --> 00:01:07.730
+farmacias y dispositivos portátiles.
+
+00:01:07.930 --> 00:01:12.201
+La evidencia del mundo real (RWE) no es sinónimo de dato crudo,
+
+00:01:12.201 --> 00:01:16.064
+sino la evidencia clínica derivada del análisis riguroso,
+
+00:01:16.064 --> 00:01:20.538
+reproducible y metodológicamente sólido de esos RWD para responder
+
+00:01:20.538 --> 00:01:24.265
+preguntas concretas sobre uso, efectividad o seguridad.
+
+00:01:24.705 --> 00:01:28.485
+El ensayo clínico aleatorizado (ECA) permanece como el estándar de
+
+00:01:28.485 --> 00:01:31.806
+referencia para inferencia causal porque la aleatorización
+
+00:01:31.806 --> 00:01:35.414
+equilibra en promedio tanto los factores de confusión conocidos
+
+00:01:35.414 --> 00:01:38.564
+como los desconocidos, logrando máxima validez interna.
+
+00:01:38.764 --> 00:01:42.302
+Sin embargo, los ECA suelen excluir adultos mayores frágiles,
+
+00:01:42.302 --> 00:01:45.956
+mujeres embarazadas o pacientes con enfermedad renal avanzada y
+
+00:01:45.956 --> 00:01:49.669
+tienen seguimiento relativamente corto, lo que limita su validez
+
+00:01:49.669 --> 00:01:53.555
+externa frente al paciente multimórbido típico de Medicina Interna.
+
+00:01:53.995 --> 00:01:57.886
+La RWE resulta irremplazable cuando los ensayos aleatorizados son
+
+00:01:57.886 --> 00:02:01.538
+éticamente inviables, demasiado costosos o lentos: vigilancia
+
+00:02:01.538 --> 00:02:05.548
+poscomercialización de eventos adversos graves e infrecuentes (como
+
+00:02:05.548 --> 00:02:08.541
+hepatitis fulminante o miocarditis medicamentosa),
+
+00:02:08.541 --> 00:02:10.876
+historia natural de enfermedades raras,
+
+00:02:10.876 --> 00:02:14.347
+evaluación de efectividad en poblaciones subrepresentadas,
+
+00:02:14.347 --> 00:02:17.640
+comparación de múltiples esquemas terapéuticos reales y
+
+00:02:17.640 --> 00:02:20.274
+caracterización de adherencia real fuera del
+
+00:02:20.274 --> 00:02:22.069
+estricto entorno de protocolo.
+
+00:02:22.509 --> 00:02:26.425
+Lejos de competir entre sí, ECA y RWE son complementarios a lo
+
+00:02:26.425 --> 00:02:30.215
+largo del ciclo de evidencia: la FDA y agencias regulatorias
+
+00:02:30.215 --> 00:02:33.626
+emplean cada vez más RWE de alta calidad para expandir
+
+00:02:33.626 --> 00:02:37.479
+indicaciones, diseñar brazos de control externo en patologías
+
+00:02:37.479 --> 00:02:40.952
+ultrarraras y confirmar seguridad en práctica habitual.
+
+00:02:41.152 --> 00:02:44.949
+No obstante, el tamaño masivo de una base jamás suple la ausencia
+
+00:02:44.949 --> 00:02:46.526
+de aleatorización cuando se
+
+00:02:46.526 --> 00:02:49.038
+evalúan beneficios terapéuticos marginales.
+
+00:02:49.478 --> 00:02:53.133
+Ahora estudiaremos la emulación de ensayo objetivo y cómo detectar
+
+00:02:53.133 --> 00:02:54.684
+el sesgo de tiempo inmortal.
+
+00:02:55.104 --> 00:02:58.853
+La herramienta metodológica más poderosa para reducir sesgos de
+
+00:02:58.853 --> 00:03:02.601
+diseño en estudios observacionales de registros es la emulación
+
+00:03:02.601 --> 00:03:05.992
+explícita de un ensayo objetivo (target trial emulation),
+
+00:03:05.992 --> 00:03:07.956
+popularizada por Hernán y Robins.
+
+00:03:08.156 --> 00:03:12.271
+Consiste en redactar primero el protocolo de un ensayo aleatorizado
+
+00:03:12.271 --> 00:03:14.973
+hipotético ideal —criterios de elegibilidad,
+
+00:03:14.973 --> 00:03:18.780
+estrategias de tratamiento, asignación, inicio del seguimiento
+
+00:03:18.780 --> 00:03:22.834
+(tiempo cero), desenlace y plan de análisis— y luego replicar cada
+
+00:03:22.834 --> 00:03:26.089
+componente con los datos observacionales disponibles.
+
+00:03:26.529 --> 00:03:30.231
+La regla de oro es alinear simultáneamente tres momentos en el
+
+00:03:30.231 --> 00:03:33.038
+tiempo cero (T0): verificación de elegibilidad,
+
+00:03:33.038 --> 00:03:35.725
+asignación de estrategia terapéutica e inicio
+
+00:03:35.725 --> 00:03:37.278
+del conteo de seguimiento.
+
+00:03:37.478 --> 00:03:41.087
+Desalinear estos puntos es la causa número uno de conclusiones
+
+00:03:41.087 --> 00:03:44.753
+exageradas y falsas en la literatura observacional publicada en
+
+00:03:44.753 --> 00:03:48.537
+grandes bases de datos médicas, incluso cuando se aplican ajustes
+
+00:03:48.537 --> 00:03:50.574
+estadísticos complejos posteriores.
+
+00:03:51.014 --> 00:03:54.658
+El sesgo de tiempo inmortal (immortal time bias) ocurre cuando los
+
+00:03:54.658 --> 00:03:58.025
+pacientes del grupo tratado deben obligatoriamente sobrevivir
+
+00:03:58.025 --> 00:04:01.614
+libres de evento entre el tiempo cero y el momento en que reciben
+
+00:04:01.614 --> 00:04:04.651
+la prescripción para ser clasificados como &#x27;expuestos&#x27;.
+
+00:04:04.851 --> 00:04:08.865
+Ese intervalo inicial se cuenta erróneamente a favor del fármaco
+
+00:04:08.865 --> 00:04:12.503
+como tiempo protegido, fabricando reducciones ilusorias de
+
+00:04:12.503 --> 00:04:16.518
+mortalidad de 30 a 50 %; se evita mediante emulación secuencial,
+
+00:04:16.518 --> 00:04:18.462
+análisis dependiente del tiempo
+
+00:04:18.462 --> 00:04:21.097
+o método de clonación-censura-ponderación.
+
+00:04:21.537 --> 00:04:25.997
+Asimismo, comparar &#x27;usuarios prevalentes&#x27; (pacientes que ya toleran
+
+00:04:25.997 --> 00:04:30.124
+el fármaco hace meses o años) frente a &#x27;no usuarios&#x27; introduce
+
+00:04:30.124 --> 00:04:33.453
+sesgo de depleción de susceptibles y usuario sano.
+
+00:04:33.653 --> 00:04:36.910
+El diseño de &#x27;nuevo usuario con comparador activo&#x27;
+
+00:04:36.910 --> 00:04:40.883
+(active-comparator, new-user design) mitiga fuertemente ambos
+
+00:04:40.883 --> 00:04:44.987
+problemas al comparar pacientes que inician simultáneamente dos
+
+00:04:44.987 --> 00:04:49.222
+tratamientos alternativos indicados para el mismo estadio clínico
+
+00:04:49.222 --> 00:04:52.349
+(por ejemplo, iSGLT2 frente a inhibidor de DPP-4
+
+00:04:52.349 --> 00:04:53.651
+en diabetes tipo 2).
+
+00:04:54.091 --> 00:04:57.723
+Una cohorte hospitalaria compara pacientes con COVID-19 que
+
+00:04:57.723 --> 00:05:01.417
+recibieron estatina en algún momento de su estancia frente a
+
+00:05:01.417 --> 00:05:05.356
+quienes nunca la recibieron, contando mortalidad desde el día de
+
+00:05:05.356 --> 00:05:09.481
+ingreso. ¿Qué sesgo fatal invalida la conclusión y cómo se corrige?
+
+00:05:11.731 --> 00:05:15.662
+Sesgo de tiempo inmortal: quienes murieron en los primeros días no
+
+00:05:15.662 --> 00:05:19.356
+alcanzaron a recibir estatina y quedaron clasificados como &#x27;no
+
+00:05:19.356 --> 00:05:23.108
+expuestos&#x27;, inflando artificialmente la supervivencia del grupo
+
+00:05:23.108 --> 00:05:26.623
+tratado. Se corrige alineando tiempo cero con la exposición
+
+00:05:26.623 --> 00:05:30.614
+mediante diseño de ensayo objetivo (clonación-censura-ponderación o
+
+00:05:30.614 --> 00:05:32.699
+covariable dependiente del tiempo).
+
+00:05:33.059 --> 00:05:36.051
+Revisemos la confusión por indicación, los DAG,
+
+00:05:36.051 --> 00:05:39.488
+puntajes de propensión, controles negativos y valor E.
+
+00:05:39.908 --> 00:05:43.450
+La confusión por indicación constituye el talón de Aquiles de la
+
+00:05:43.450 --> 00:05:47.157
+farmacoepidemiología observacional: en la práctica real los médicos
+
+00:05:47.157 --> 00:05:50.810
+no prescriben al azar, sino que reservan ciertos tratamientos para
+
+00:05:50.810 --> 00:05:52.636
+pacientes más graves o más sanos.
+
+00:05:52.836 --> 00:05:56.439
+Por ejemplo, el &#x27;sesgo del usuario sano&#x27; (healthy user bias)
+
+00:05:56.439 --> 00:06:00.222
+explica por qué quienes toman adherencia estricta a vitaminas o
+
+00:06:00.222 --> 00:06:04.186
+estatinas también hacen ejercicio, acuden a cribado y tienen mejor
+
+00:06:04.186 --> 00:06:08.089
+situación socioeconómica, generando aparentes beneficios espurios
+
+00:06:08.089 --> 00:06:09.890
+en desenlaces no relacionados.
+
+00:06:10.330 --> 00:06:14.524
+Antes de ejecutar cualquier modelo de regresión conviene dibujar un
+
+00:06:14.524 --> 00:06:17.779
+grafo acíclico dirigido (DAG) basado en conocimiento
+
+00:06:17.779 --> 00:06:21.660
+fisiopatológico para identificar confusores reales (que causan
+
+00:06:21.660 --> 00:06:25.729
+tanto exposición como desenlace), mediadores (ubicados en la ruta
+
+00:06:25.729 --> 00:06:28.608
+causal) y colisionadores (causados por ambos).
+
+00:06:28.808 --> 00:06:32.449
+Ajustar equivocadamente por un mediador oculta el efecto real del
+
+00:06:32.449 --> 00:06:36.145
+tratamiento, mientras que ajustar por un colisionador introduce un
+
+00:06:36.145 --> 00:06:38.889
+sesgo artificial inexistente en los datos crudos.
+
+00:06:39.329 --> 00:06:42.865
+Los puntajes de propensión (propensity score) estiman la
+
+00:06:42.865 --> 00:06:46.906
+probabilidad de recibir el tratamiento dadas las características
+
+00:06:46.906 --> 00:06:50.442
+basales observadas y permiten equilibrar grupos mediante
+
+00:06:50.442 --> 00:06:54.356
+emparejamiento (PSM) o ponderación inversa por probabilidad de
+
+00:06:54.356 --> 00:06:58.523
+tratamiento (IPTW), verificando siempre el balance con diferencias
+
+00:06:58.523 --> 00:07:00.859
+medias estandarizadas menores a 0.10.
+
+00:07:01.059 --> 00:07:04.356
+Cuando existen factores no medidos importantes,
+
+00:07:04.356 --> 00:07:08.003
+pueden explorarse variables instrumentales o diseños
+
+00:07:08.003 --> 00:07:10.809
+autocontrolados, recordando que PSM/IPTW
+
+00:07:10.809 --> 00:07:13.965
+solo ajustan variables efectivamente medidas.
+
+00:07:14.405 --> 00:07:16.850
+Para auditar confusión residual no medida,
+
+00:07:16.850 --> 00:07:20.402
+los estudios rigurosos emplean desenlaces de control negativo
+
+00:07:20.402 --> 00:07:24.303
+(eventos que biológicamente no deberían modificarse por el fármaco,
+
+00:07:24.303 --> 00:07:28.088
+como fractura accidental al evaluar un antihipertensivo reciente;
+
+00:07:28.088 --> 00:07:31.930
+si aparece asociación fuerte, existe sesgo residual) y calculan el
+
+00:07:31.930 --> 00:07:35.599
+valor E (E-value), que cuantifica qué tan fuerte debería ser un
+
+00:07:35.599 --> 00:07:37.578
+confusor no medido para anular por
+
+00:07:37.578 --> 00:07:39.500
+completo la asociación observada.
+
+00:07:39.940 --> 00:07:44.279
+Examinemos los desafíos ocultos de los datos rutinarios: fenotipos
+
+00:07:44.279 --> 00:07:47.173
+computables, codificación y datos faltantes.
+
+00:07:47.593 --> 00:07:51.042
+A diferencia de un cuaderno de ensayo clínico monitorizado por
+
+00:07:51.042 --> 00:07:54.269
+especialistas, los registros administrativos y expedientes
+
+00:07:54.269 --> 00:07:56.995
+electrónicos fueron creados para atención clínica
+
+00:07:56.995 --> 00:07:59.054
+o facturación, no para investigación.
+
+00:07:59.254 --> 00:08:02.714
+Presentan errores de codificación, sesgo de diagnóstico por
+
+00:08:02.714 --> 00:08:06.291
+incentivo económico (upcoding), falta de diferenciación entre
+
+00:08:06.291 --> 00:08:10.103
+antecedente crónico y evento agudo, y variabilidad drástica entre
+
+00:08:10.103 --> 00:08:12.448
+hospitales según sus hábitos de captura.
+
+00:08:12.888 --> 00:08:17.229
+Por ello, definir una enfermedad en big data exige validar
+
+00:08:17.229 --> 00:08:21.868
+&#x27;fenotipos computables&#x27;: algoritmos reproducibles que combinan
+
+00:08:21.868 --> 00:08:25.461
+códigos diagnósticos, resultados de laboratorio,
+
+00:08:25.461 --> 00:08:30.026
+fármacos y notas clínicas (por ejemplo, no confiar solo en un
+
+00:08:30.026 --> 00:08:33.767
+código CIE aislado de insuficiencia renal crónica,
+
+00:08:33.767 --> 00:08:37.808
+sino cruzar TFG sostenida menor de 60 mL/min/1.73 m2).
+
+00:08:38.008 --> 00:08:41.328
+Un buen estudio reporta la sensibilidad y el valor predictivo
+
+00:08:41.328 --> 00:08:43.504
+positivo del algoritmo de cohorte contra
+
+00:08:43.504 --> 00:08:45.191
+revisión manual de expedientes.
+
+00:08:45.631 --> 00:08:49.781
+Los datos faltantes en registros rara vez ocurren completamente al
+
+00:08:49.781 --> 00:08:53.994
+azar (MCAR): por ejemplo, en piso hospitalario solo se mide lactato
+
+00:08:53.994 --> 00:08:57.578
+o troponina cuando el clínico sospecha gravedad (faltante
+
+00:08:57.578 --> 00:08:59.087
+informativo o MNAR/MAR).
+
+00:08:59.287 --> 00:09:02.792
+Excluir simplemente a los pacientes sin laboratorio completo
+
+00:09:02.792 --> 00:09:06.238
+(&#x27;análisis de casos completos&#x27;) distorsiona la muestra; las
+
+00:09:06.238 --> 00:09:10.034
+técnicas apropiadas comprenden imputación múltiple bajo supuestos
+
+00:09:10.034 --> 00:09:13.713
+explícitos y análisis de sensibilidad para escenarios extremos.
+
+00:09:14.153 --> 00:09:17.610
+Al combinar registros de distintas fuentes (hospitales,
+
+00:09:17.610 --> 00:09:21.633
+defunciones civiles y farmacias), el enlace de registros (record
+
+00:09:21.633 --> 00:09:25.718
+linkage) exige auditar tasas de falsas coincidencias y omisiones,
+
+00:09:25.718 --> 00:09:27.729
+especialmente en poblaciones sin
+
+00:09:27.729 --> 00:09:30.306
+identificador único nacional consistente.
+
+00:09:30.506 --> 00:09:33.438
+La pérdida diferencial de seguimiento —por ejemplo,
+
+00:09:33.438 --> 00:09:37.002
+muertes ocurridas fuera del hospital no vinculadas al registro
+
+00:09:37.002 --> 00:09:40.624
+nacional— sesga gravemente las curvas de supervivencia si no se
+
+00:09:40.624 --> 00:09:41.773
+documenta y corrige.
+
+00:09:42.213 --> 00:09:45.227
+Analicemos la paradoja del tamaño muestral gigante,
+
+00:09:45.227 --> 00:09:47.945
+el p-hacking y las reglas de reproducibilidad.
+
+00:09:48.365 --> 00:09:52.161
+La paradoja del tamaño muestral gigante (big data paradox)
+
+00:09:52.161 --> 00:09:56.284
+establece que con cientos de miles o millones de registros casi
+
+00:09:56.284 --> 00:10:00.669
+cualquier diferencia trivial alcanza significancia estadística (p &lt;
+
+00:10:00.669 --> 00:10:05.054
+0.001), aunque sea clínicamente irrelevante o fruto puro del sesgo.
+
+00:10:05.254 --> 00:10:08.766
+Al leer estos trabajos debes priorizar la magnitud del efecto
+
+00:10:08.766 --> 00:10:12.105
+(reducción absoluta de riesgo, número necesario a tratar),
+
+00:10:12.105 --> 00:10:15.272
+su plausibilidad biológica y la congruencia con ensayos
+
+00:10:15.272 --> 00:10:18.150
+aleatorizados previos antes que mirar el número de
+
+00:10:18.150 --> 00:10:19.302
+ceros en el valor p.
+
+00:10:19.742 --> 00:10:23.618
+La facilidad para explorar miles de variables en bases masivas
+
+00:10:23.618 --> 00:10:27.745
+favorece prácticas cuestionables como p-hacking (probar docenas de
+
+00:10:27.745 --> 00:10:31.622
+subgrupos, cortes o ajustes hasta hallar una p menor a 0.05) y
+
+00:10:31.622 --> 00:10:35.748
+HARKing (formular la hipótesis después de conocer los resultados).
+
+00:10:35.948 --> 00:10:39.325
+Cuando se prueban veinte comparaciones independientes sin
+
+00:10:39.325 --> 00:10:42.346
+corrección estadística por comparaciones múltiples,
+
+00:10:42.346 --> 00:10:45.545
+la probabilidad de fabricar al menos un falso positivo
+
+00:10:45.545 --> 00:10:46.434
+supera el 64 %.
+
+00:10:46.874 --> 00:10:49.873
+Para frenar esta crisis de reproducibilidad,
+
+00:10:49.873 --> 00:10:53.622
+las mejores cohortes de RWE prerregistran su protocolo,
+
+00:10:53.622 --> 00:10:58.189
+plan estadístico y lista de análisis de sensibilidad en plataformas
+
+00:10:58.189 --> 00:11:01.666
+públicas (como OSF o ENCEnPP/EU PAS Register) antes
+
+00:11:01.666 --> 00:11:03.506
+de observar los desenlaces.
+
+00:11:03.706 --> 00:11:08.284
+Publicar el código analítico completo y las definiciones exactas de
+
+00:11:08.284 --> 00:11:12.658
+códigos CIE/LOINC/RxNorm permite que otros grupos independientes
+
+00:11:12.658 --> 00:11:14.707
+auditen y repliquen cada paso.
+
+00:11:15.147 --> 00:11:19.243
+Como internista R4, cuando un hallazgo llamativo de un estudio de
+
+00:11:19.243 --> 00:11:23.149
+big data contradice de frente la biología conocida o múltiples
+
+00:11:23.149 --> 00:11:26.362
+ensayos aleatorizados bien ejecutados (por ejemplo,
+
+00:11:26.362 --> 00:11:30.521
+atribuir un 45 % de reducción de mortalidad total a un fármaco sin
+
+00:11:30.521 --> 00:11:34.679
+efecto en ensayos previos), debes activar escepticismo inmediato y
+
+00:11:34.679 --> 00:11:37.766
+buscar sistemáticamente sesgo de tiempo inmortal,
+
+00:11:37.766 --> 00:11:39.908
+confusión residual o usuario sano.
+
+00:11:40.348 --> 00:11:47.165
+Un estudio retrospectivo con 1.2 millones de pacientes reporta que
+
+00:11:47.165 --> 00:11:53.052
+el consumo de suplemento X se asocia con HR 0.96 (IC 95 %
+
+00:11:53.052 --> 00:11:56.976
+0.94–0.98, p &lt; 0.0001) para mortalidad
+
+00:11:56.976 --> 00:12:02.140
+cardiovascular. ¿Cómo lo interpretas críticamente?
+
+00:12:04.390 --> 00:12:08.226
+Pese a la p &lt; 0.0001 producida por la enorme muestra,
+
+00:12:08.226 --> 00:12:13.076
+el efecto relativo es minúsculo (4 %) y muy susceptible a confusión
+
+00:12:13.076 --> 00:12:17.708
+residual por usuario sano no medida (un pequeño E-value bastaría
+
+00:12:17.708 --> 00:12:22.051
+para anularlo). No justifica cambiar la práctica clínica sin
+
+00:12:22.051 --> 00:12:24.512
+respaldo de ensayos aleatorizados.
+
+00:12:24.872 --> 00:12:27.697
+Cerraremos con las herramientas prácticas STROBE,
+
+00:12:27.697 --> 00:12:31.213
+RECORD y ROBINS-I para auditar estudios en tu pase de visita.
+
+00:12:31.633 --> 00:12:35.384
+Las guías de reporte garantizan transparencia mínima: STROBE
+
+00:12:35.384 --> 00:12:38.761
+orienta estudios observacionales en general (cohortes,
+
+00:12:38.761 --> 00:12:42.700
+casos y controles, transversales), mientras que RECORD extiende
+
+00:12:42.700 --> 00:12:46.890
+STROBE específicamente para estudios basados en datos rutinarios de
+
+00:12:46.890 --> 00:12:49.829
+salud (registros, ECE y bases administrativas),
+
+00:12:49.829 --> 00:12:53.893
+exigiendo listar todos los códigos usados para definir población,
+
+00:12:53.893 --> 00:12:57.895
+exposiciones y desenlaces, además de describir cómo se validó la
+
+00:12:57.895 --> 00:12:59.958
+calidad del enlace entre fuentes.
+
+00:13:00.398 --> 00:13:03.920
+Para juzgar riesgo de sesgo en estudios no aleatorizados de
+
+00:13:03.920 --> 00:13:07.741
+intervenciones, la herramienta ROBINS-I de Cochrane audita siete
+
+00:13:07.741 --> 00:13:11.741
+dominios estructurados: confusión basal, selección de participantes
+
+00:13:11.741 --> 00:13:15.622
+(donde vive el tiempo inmortal), clasificación de intervenciones,
+
+00:13:15.622 --> 00:13:19.084
+desviaciones de la intervención prevista, datos faltantes,
+
+00:13:19.084 --> 00:13:22.607
+medición del desenlace y selección del resultado reportado.
+
+00:13:22.807 --> 00:13:26.677
+Un solo dominio con riesgo crítico compromete la validez causal de
+
+00:13:26.677 --> 00:13:27.616
+todo el estudio.
+
+00:13:28.056 --> 00:13:31.960
+Un paso práctico indispensable consiste en triangular la evidencia
+
+00:13:31.960 --> 00:13:35.805
+(triangulation): comparar resultados de RWE con distintos diseños
+
+00:13:35.805 --> 00:13:39.768
+(por ejemplo, nuevo usuario con comparador activo frente a variable
+
+00:13:39.768 --> 00:13:43.436
+instrumental), distintas bases de datos de diferentes países y
+
+00:13:43.436 --> 00:13:46.748
+resultados de ensayos clínicos aleatorizados existentes.
+
+00:13:46.948 --> 00:13:50.501
+Si múltiples aproximaciones con diferentes estructuras de sesgo
+
+00:13:50.501 --> 00:13:52.305
+convergen hacia el mismo efecto,
+
+00:13:52.305 --> 00:13:54.786
+la confianza causal crece considerablemente.
+
+00:13:55.226 --> 00:13:58.996
+Al llevar la evidencia basada en registros a tu paciente en piso,
+
+00:13:58.996 --> 00:14:02.766
+evalúa siempre aplicabilidad clínica: ¿coinciden los criterios de
+
+00:14:02.766 --> 00:14:06.362
+elegibilidad, el nivel socioeconómico, las comorbilidades y el
+
+00:14:06.362 --> 00:14:09.203
+estándar de cuidado del registro con tu hospital?
+
+00:14:09.403 --> 00:14:13.071
+La ciencia de datos en salud alcanza su máximo valor cuando ilumina
+
+00:14:13.071 --> 00:14:16.685
+vacíos reales de conocimiento y personaliza decisiones manteniendo
+
+00:14:16.685 --> 00:14:20.243
+intacto el rigor metodológico de la medicina basada en evidencia.
+
+00:14:20.683 --> 00:14:23.359
+Vamos a ponerlo a prueba en un caso.
+
+00:14:23.359 --> 00:14:27.521
+Club de revistas R4: desmontando un estudio de big data.
+
+00:14:27.941 --> 00:14:34.061
+Durante el club de revistas, un residente propone prescribir
+
+00:14:34.061 --> 00:14:40.283
+sistemáticamente un fármaco X en piso basándose en un estudio
+
+00:14:40.283 --> 00:14:46.913
+retrospectivo de 420,000 expedientes que muestra HR 0.56 (IC 95 %
+
+00:14:46.913 --> 00:14:52.216
+0.52–0.60, p &lt; 0.0001) para mortalidad hospitalaria.
+
+00:14:52.216 --> 00:14:58.948
+Un metaanálisis previo de tres ECA había encontrado HR 0.96 (IC 95
+
+00:14:58.948 --> 00:15:03.844
+% 0.88–1.05). ¿Cuál es tu primer paso analítico?
+
+00:15:04.544 --> 00:15:09.226
+Primera opción. Aceptar el estudio de big data sobre los ECA porque
+
+00:15:09.226 --> 00:15:13.908
+420,000 pacientes siempre superan a tres ensayos de 3,000 pacientes
+
+00:15:14.328 --> 00:15:18.737
+Segunda opción. Inspeccionar primero si se alinearon elegibilidad,
+
+00:15:18.737 --> 00:15:23.012
+asignación y tiempo cero (emulación de ensayo objetivo) buscando
+
+00:15:23.012 --> 00:15:26.419
+sesgo de tiempo inmortal y confusión por indicación
+
+00:15:26.839 --> 00:15:29.567
+Opción 3. Ignorar ambos estudios y
+
+00:15:29.567 --> 00:15:32.376
+prescribir según intuición personal
+
+00:15:34.626 --> 00:15:37.100
+La segunda opción es la más adecuada.
+
+00:15:37.100 --> 00:15:41.581
+Análisis metodológico certero: una discrepancia tan enorme frente a
+
+00:15:41.581 --> 00:15:45.058
+ECA exige auditar inmediatamente el diseño temporal.
+
+00:15:45.418 --> 00:15:49.255
+Caíste en la paradoja del big data: una muestra enorme no corrige
+
+00:15:49.255 --> 00:15:51.558
+sesgos de diseño ni confusión residual.
+
+00:15:51.998 --> 00:15:54.825
+No corresponde a la medicina basada en evidencia.
+
+00:15:55.265 --> 00:15:59.468
+Al revisar la sección de Métodos confirmas que el estudio asignó
+
+00:15:59.468 --> 00:16:03.672
+como &#x27;usuarios de fármaco X&#x27; a cualquiera que lo recibiera antes
+
+00:16:03.672 --> 00:16:07.678
+del egreso, pero contó la mortalidad desde el minuto cero del
+
+00:16:07.678 --> 00:16:10.305
+ingreso; además, usó un grupo comparador
+
+00:16:10.305 --> 00:16:12.276
+&#x27;sin fármaco&#x27;. ¿Qué concluyes?
+
+00:16:12.976 --> 00:16:17.311
+Primera opción. Que la metodología es sólida porque al menos tiene
+
+00:16:17.311 --> 00:16:19.610
+muchos pacientes y valor p diminuto
+
+00:16:20.030 --> 00:16:24.123
+Segunda opción. Que existe un sesgo crítico de tiempo inmortal
+
+00:16:24.123 --> 00:16:27.952
+combinado con confusión por indicación (dominio crítico en
+
+00:16:27.952 --> 00:16:31.187
+ROBINS-I) que invalida el efecto causal reportado
+
+00:16:31.607 --> 00:16:35.948
+Opción 3. Que basta agregar un gráfico de barras en color para
+
+00:16:35.948 --> 00:16:38.048
+publicarlo en una guía clínica
+
+00:16:40.298 --> 00:16:42.808
+La segunda opción es la más adecuada.
+
+00:16:42.808 --> 00:16:47.218
+Diagnóstico exacto: los métodos del estudio no resisten auditoría
+
+00:16:47.218 --> 00:16:50.340
+bajo emulación de ensayo objetivo ni ROBINS-I.
+
+00:16:50.700 --> 00:16:54.202
+Incorrecto: el sesgo de tiempo inmortal infla falsamente la
+
+00:16:54.202 --> 00:16:56.932
+supervivencia sin importar el tamaño muestral.
+
+00:16:57.372 --> 00:16:58.776
+Totalmente erróneo.
+
+00:16:59.216 --> 00:17:03.368
+Tu residente pregunta entonces cómo diseñaría correctamente un
+
+00:17:03.368 --> 00:17:07.119
+estudio con esos mismos registros para aportar RWE útil.
+
+00:17:07.119 --> 00:17:08.860
+¿Qué recomendación le das?
+
+00:17:09.560 --> 00:17:14.217
+Primera opción. Aplicar emulación de ensayo objetivo con nuevo
+
+00:17:14.217 --> 00:17:18.047
+usuario y comparador activo, dibujar un DAG previo,
+
+00:17:18.047 --> 00:17:21.577
+usar IPTW/clonación-censura, validar fenotipos,
+
+00:17:21.577 --> 00:17:25.407
+incluir controles negativos y reportar según RECORD
+
+00:17:25.827 --> 00:17:30.021
+Segunda opción. Eliminar al azar a la mitad de los fallecidos del
+
+00:17:30.021 --> 00:17:32.730
+grupo tratado hasta que cuadre con los ECA
+
+00:17:33.150 --> 00:17:38.660
+Opción 3. Probar 50 subgrupos distintos hasta encontrar una p &lt;
+
+00:17:38.660 --> 00:17:41.547
+0.05 y reportar solo ese hallazgo
+
+00:17:43.797 --> 00:17:47.727
+Me quedo con la primera opción. Diseño de investigación de alto
+
+00:17:47.727 --> 00:17:50.471
+nivel listo para generar evidencia del mundo
+
+00:17:50.471 --> 00:17:52.218
+real robusta y reproducible.
+
+00:17:52.578 --> 00:17:55.618
+Eso constituiría fraude científico inaceptable.
+
+00:17:56.058 --> 00:17:59.619
+Eso es p-hacking y destruye la reproducibilidad científica.
+
+00:18:00.059 --> 00:18:04.468
+Club de revistas resuelto con maestría. Desarmaste un sesgo de
+
+00:18:04.468 --> 00:18:08.878
+tiempo inmortal escondido tras 420,000 registros y trazaste la
+
+00:18:08.878 --> 00:18:12.149
+arquitectura real de un estudio RWE confiable.
+
+00:18:12.509 --> 00:18:16.673
+Un estudio retrospectivo en 600,000 pacientes hospitalizados
+
+00:18:16.673 --> 00:18:21.323
+clasifica en el grupo &#x27;tratado&#x27; a quienes recibieron anticoagulante
+
+00:18:21.323 --> 00:18:24.099
+oral en cualquier día posterior al alta,
+
+00:18:24.099 --> 00:18:27.361
+midiendo supervivencia desde el día de ingreso.
+
+00:18:27.361 --> 00:18:30.415
+Reporta una reducción de mortalidad de 48 %.
+
+00:18:30.415 --> 00:18:33.885
+¿Qué sesgo explica fundamentalmente ese resultado?
+
+00:18:36.135 --> 00:18:39.871
+Sesgo de tiempo inmortal por desalineación del tiempo cero y la
+
+00:18:39.871 --> 00:18:43.786
+asignación al tratamiento. Quienes fallecieron antes de iniciar el
+
+00:18:43.786 --> 00:18:46.514
+fármaco fueron asignados al grupo no expuesto,
+
+00:18:46.514 --> 00:18:48.590
+regalando tiempo libre de evento al
+
+00:18:48.590 --> 00:18:50.488
+grupo tratado (tiempo inmortal).
+
+00:18:50.848 --> 00:18:54.517
+¿Cuál diseño observacional en farmacoepidemiología ofrece el mejor
+
+00:18:54.517 --> 00:18:58.186
+control estructural contra el sesgo de usuario sano y la depleción
+
+00:18:58.186 --> 00:19:00.799
+de susceptibles al comparar dos antidiabéticos?
+
+00:19:03.049 --> 00:19:06.700
+Diseño de nuevo usuario con comparador activo (ej.
+
+00:19:06.700 --> 00:19:10.790
+inicio de iSGLT2 vs iDPP-4 en el mismo estadio clínico).
+
+00:19:10.790 --> 00:19:15.610
+El diseño active-comparator, new-user alinea el inicio terapéutico
+
+00:19:15.610 --> 00:19:18.240
+y compara pacientes con indicaciones
+
+00:19:18.240 --> 00:19:20.504
+y pronóstico basales similares.
+
+00:19:20.864 --> 00:19:25.307
+Un registro observacional afirma que un suplemento reduce 28 % el
+
+00:19:25.307 --> 00:19:29.545
+riesgo de demencia, pero el mismo análisis muestra que también
+
+00:19:29.545 --> 00:19:34.057
+reduce 26 % las fracturas accidentales por colisión de vehículo en
+
+00:19:34.057 --> 00:19:38.568
+los primeros 3 meses (desenlace control negativo). ¿Qué concluyes?
+
+00:19:40.818 --> 00:19:44.809
+Que existe severa confusión residual (probable sesgo de usuario
+
+00:19:44.809 --> 00:19:47.596
+sano) que invalida la interpretación causal.
+
+00:19:47.596 --> 00:19:51.397
+Una asociación casi idéntica con un desenlace biológicamente
+
+00:19:51.397 --> 00:19:54.881
+implausible demuestra confusión residual no controlada.
+
+00:19:55.241 --> 00:19:57.876
+En una base de datos de hospitalización,
+
+00:19:57.876 --> 00:20:02.291
+los valores de lactato faltan en el 70 % de los ingresos porque los
+
+00:20:02.291 --> 00:20:05.322
+médicos solo lo solicitan en pacientes graves.
+
+00:20:05.322 --> 00:20:09.539
+Si el estudio aplica &#x27;análisis de casos completos&#x27; descartando a
+
+00:20:09.539 --> 00:20:12.108
+quienes no tienen lactato, ¿qué ocurre?
+
+00:20:14.358 --> 00:20:18.717
+Se induce sesgo de selección severo al tratarse de datos faltantes
+
+00:20:18.717 --> 00:20:23.142
+informativos (no aleatorios). El faltante en clínica es informativo
+
+00:20:23.142 --> 00:20:27.302
+(MNAR/MAR): restringir a pacientes con lactato sobrerrepresenta
+
+00:20:27.302 --> 00:20:29.680
+gravedad clínica y sesga la cohorte.
+
+00:20:30.040 --> 00:20:33.854
+Al auditar un estudio observacional basado en bases administrativas
+
+00:20:33.854 --> 00:20:37.156
+nacionales y expedientes electrónicos, ¿qué combinación de
+
+00:20:37.156 --> 00:20:40.857
+herramientas guía tu reporte transparente y evaluación del riesgo
+
+00:20:40.857 --> 00:20:41.768
+de sesgo causal?
+
+00:20:44.018 --> 00:20:48.638
+RECORD (extensión de STROBE para datos rutinarios) y ROBINS-I.
+
+00:20:48.638 --> 00:20:53.033
+RECORD asegura transparencia específica en datos rutinarios
+
+00:20:53.033 --> 00:20:57.057
+(códigos, enlace y validación) y ROBINS-I evalúa rigor
+
+00:20:57.057 --> 00:20:58.621
+causal en 7 dominios.
+
+00:20:58.981 --> 00:21:02.708
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:21:03.128 --> 00:21:07.042
+Cuando sabes alinear el tiempo cero, detectar confusión residual y
+
+00:21:07.042 --> 00:21:10.956
+triangular registros con ensayos clínicos, el big data pasa de ser
+
+00:21:10.956 --> 00:21:13.922
+ruido seductor a verdadera evidencia clínica útil.

@@ -1,0 +1,1072 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.049
+Tras actualizar el expediente clínico electrónico de tu hospital,
+
+00:00:04.049 --> 00:00:07.725
+la tasa de anulación de alertas farmacológicas sube a 91 %,
+
+00:00:07.725 --> 00:00:11.587
+dos clínicas no logran intercambiar laboratorios codificados y
+
+00:00:11.587 --> 00:00:15.450
+ocurre una sospecha de acceso indebido a datos de un paciente:
+
+00:00:15.450 --> 00:00:18.502
+¿cómo diagnosticas la falla de interoperabilidad,
+
+00:00:18.502 --> 00:00:22.676
+rediseñas las alertas sin fatiga y ejecutas el protocolo legal bajo
+
+00:00:22.676 --> 00:00:26.414
+LFPDPPP? En este tercer tema estudiarás la columna vertebral
+
+00:00:26.414 --> 00:00:30.588
+invisible del hospital moderno: la interoperabilidad del expediente
+
+00:00:30.588 --> 00:00:34.637
+clínico electrónico, el diseño inteligente de alertas sin fatiga,
+
+00:00:34.637 --> 00:00:38.811
+la ciberseguridad clínica y el cumplimiento estricto de la LFPDPPP.
+
+00:00:39.391 --> 00:00:43.338
+Comencemos diferenciando la interoperabilidad sintáctica de HL7
+
+00:00:43.338 --> 00:00:46.095
+FHIR y las ontologías semánticas esenciales.
+
+00:00:46.515 --> 00:00:50.231
+La interoperabilidad efectiva opera en capas complementarias: la
+
+00:00:50.231 --> 00:00:54.063
+interoperabilidad técnica permite conectividad segura entre redes;
+
+00:00:54.063 --> 00:00:57.953
+la sintáctica o estructural estandariza el formato del mensaje para
+
+00:00:57.953 --> 00:01:01.727
+que dos sistemas puedan parsearlo sin error; la semántica asegura
+
+00:01:01.727 --> 00:01:05.443
+que ambos entiendan exactamente el mismo significado clínico del
+
+00:01:05.443 --> 00:01:09.217
+término intercambiado; y la organizacional alinea marcos legales,
+
+00:01:09.217 --> 00:01:12.468
+gobernanza y procesos entre instituciones para compartir
+
+00:01:12.468 --> 00:01:13.862
+información con fluidez.
+
+00:01:14.302 --> 00:01:18.746
+Mientras el estándar tradicional HL7 v2 sostiene gran parte de la
+
+00:01:18.746 --> 00:01:22.917
+mensajería hospitalaria intradepartamental mediante segmentos
+
+00:01:22.917 --> 00:01:26.746
+delimitados por caracteres, HL7 FHIR R4 (Fast Healthcare
+
+00:01:26.746 --> 00:01:30.985
+Interoperability Resources) representa la arquitectura moderna
+
+00:01:30.985 --> 00:01:34.951
+basada en la web mediante API RESTful y formatos JSON/XML.
+
+00:01:35.151 --> 00:01:39.154
+Modela la información en recursos modulares reutilizables —como
+
+00:01:39.154 --> 00:01:41.887
+Patient, Encounter, Observation, Condition,
+
+00:01:41.887 --> 00:01:45.827
+MedicationRequest y DiagnosticReport— facilitando aplicaciones
+
+00:01:45.827 --> 00:01:49.704
+integradas al expediente y portales seguros para el paciente.
+
+00:01:50.144 --> 00:01:54.032
+Sin vocabularios estandarizados, la interoperabilidad sintáctica
+
+00:01:54.032 --> 00:01:57.921
+solo traslada texto ambiguo: por ello la capa semántica articula
+
+00:01:57.921 --> 00:02:00.412
+ontologías específicas para cada dominio.
+
+00:02:00.612 --> 00:02:04.646
+SNOMED CT aporta terminología clínica granular para problemas y
+
+00:02:04.646 --> 00:02:08.872
+hallazgos; CIE-10 y CIE-11 estandarizan codificación diagnóstica y
+
+00:02:08.872 --> 00:02:12.906
+epidemiológica; LOINC identifica de forma inequívoca pruebas de
+
+00:02:12.906 --> 00:02:16.876
+laboratorio y observaciones clínicas (distinguiendo glucosa en
+
+00:02:16.876 --> 00:02:20.782
+suero frente a sangre capilar); y RxNorm normaliza principios
+
+00:02:20.782 --> 00:02:23.727
+activos, dosis y presentaciones farmacéuticas.
+
+00:02:24.167 --> 00:02:28.104
+En el entorno mexicano, la NOM-024-SSA3-2012 establece los
+
+00:02:28.104 --> 00:02:32.585
+requisitos obligatorios de los Sistemas de Información de Registro
+
+00:02:32.585 --> 00:02:37.065
+Electrónico para la Salud (SIRES), promoviendo el uso de catálogos
+
+00:02:37.065 --> 00:02:41.137
+oficiales de la Secretaría de Salud, identificadores únicos,
+
+00:02:41.137 --> 00:02:43.513
+auditoría de accesos y capacidad de
+
+00:02:43.513 --> 00:02:46.364
+intercambio seguro entre unidades médicas.
+
+00:02:46.564 --> 00:02:50.122
+La ausencia de interoperabilidad obliga a repetir tomografías o
+
+00:02:50.122 --> 00:02:53.398
+laboratorios, retrasa transferencias críticas y degrada la
+
+00:02:53.398 --> 00:02:56.617
+continuidad del cuidado en pacientes con multimorbilidad.
+
+00:02:57.057 --> 00:03:00.672
+Ahora analicemos cómo erradicar la fatiga de alertas mediante
+
+00:03:00.672 --> 00:03:03.160
+jerarquía escalonada y auditoría continua.
+
+00:03:03.580 --> 00:03:06.998
+La fatiga de alertas ocurre cuando la exposición repetida a
+
+00:03:06.998 --> 00:03:10.705
+notificaciones de baja especificidad o escasa relevancia clínica
+
+00:03:10.705 --> 00:03:14.586
+desensibiliza al médico y eleva dramáticamente el riesgo de ignorar
+
+00:03:14.586 --> 00:03:16.729
+una advertencia verdaderamente letal.
+
+00:03:16.929 --> 00:03:21.000
+Una métrica clásica de alarma institucional es observar tasas de
+
+00:03:21.000 --> 00:03:25.262
+anulación (override rates) superiores al 80 o 90 % en interacciones
+
+00:03:25.262 --> 00:03:29.524
+medicamentosas: cuando casi todo se cancela con un clic automático,
+
+00:03:29.524 --> 00:03:33.340
+el filtro de seguridad ha perdido por completo su propósito.
+
+00:03:33.780 --> 00:03:37.480
+La solución consiste en estratificar las alertas por severidad y
+
+00:03:37.480 --> 00:03:39.619
+probabilidad de daño grave (tiering).
+
+00:03:39.819 --> 00:03:43.707
+Solo las alertas críticas de altísimo riesgo con daño inmediato
+
+00:03:43.707 --> 00:03:47.719
+irreversible —como alergia anafiláctica documentada o duplicación
+
+00:03:47.719 --> 00:03:51.855
+peligrosa de anticoagulantes/quimioterápicos— ameritan interrupción
+
+00:03:51.855 --> 00:03:55.990
+obligatoria con bloqueo duro (hard stop) y justificación explícita;
+
+00:03:55.990 --> 00:04:00.064
+las de riesgo moderado deben mostrarse como sugerencias pasivas en
+
+00:04:00.064 --> 00:04:03.644
+línea (non-interruptive), y las triviales o teóricas deben
+
+00:04:03.644 --> 00:04:05.372
+suprimirse del flujo activo.
+
+00:04:05.812 --> 00:04:09.700
+Una gobernanza madura de alertas combina factores humanos con
+
+00:04:09.700 --> 00:04:13.716
+auditoría periódica: un comité farmacoterapéutico e informático
+
+00:04:13.716 --> 00:04:17.477
+revisa cada trimestre las diez alertas más disparadas y más
+
+00:04:17.477 --> 00:04:20.792
+anuladas, ajusta umbrales contextuales (por ejemplo,
+
+00:04:20.792 --> 00:04:25.000
+no disparar alerta de hiperkalemia leve por IECA cuando el potasio
+
+00:04:25.000 --> 00:04:29.079
+es 4.1 mEq/L ni alertar alergia a cefalosporina por intolerancia
+
+00:04:29.079 --> 00:04:32.649
+digestiva previa) y sustituye advertencias genéricas por
+
+00:04:32.649 --> 00:04:35.454
+recomendaciones accionables en un solo clic.
+
+00:04:35.894 --> 00:04:39.447
+Otro riesgo grave derivado de interfaces deficientes es la
+
+00:04:39.447 --> 00:04:43.367
+propagación de errores mediante copiar y pegar (copy-forward) de
+
+00:04:43.367 --> 00:04:46.491
+notas previas, que perpetúa diagnósticos obsoletos,
+
+00:04:46.491 --> 00:04:50.595
+resultados de días anteriores y signos vitales falsamente estables.
+
+00:04:50.795 --> 00:04:54.236
+Las buenas prácticas obligan a resaltar visualmente el texto
+
+00:04:54.236 --> 00:04:57.677
+reutilizado, exigir verificación activa de cambios diarios y
+
+00:04:57.677 --> 00:05:01.290
+privilegiar notas concisas orientadas por problemas en lugar de
+
+00:05:01.290 --> 00:05:04.215
+volcados automáticos interminables de laboratorios.
+
+00:05:04.655 --> 00:05:09.286
+En tu hospital, la alerta de interacción &#x27;warfarina + ibuprofeno&#x27;
+
+00:05:09.286 --> 00:05:13.703
+se dispara igual que la alerta de &#x27;potencial interacción menor
+
+00:05:13.703 --> 00:05:18.476
+entre dos fármacos de baja relevancia&#x27;, y el 88 % de los residentes
+
+00:05:18.476 --> 00:05:21.540
+pulsa &#x27;ignorar&#x27; sin leer. ¿Qué tres medidas
+
+00:05:21.540 --> 00:05:23.891
+aplicas para restaurar seguridad?
+
+00:05:26.141 --> 00:05:30.187
+1) Implementar jerarquía escalonada (tiering): reclasificar las
+
+00:05:30.187 --> 00:05:33.784
+alertas menores como pasivas o suprimirlas; 2) conservar
+
+00:05:33.784 --> 00:05:37.958
+interrupción activa con justificación solo para alto riesgo (como
+
+00:05:37.958 --> 00:05:42.005
+warfarina + AINE, ofreciendo alternativa segura en un clic); 3)
+
+00:05:42.005 --> 00:05:46.308
+auditar trimestralmente tasas de override y eventos adversos reales
+
+00:05:46.308 --> 00:05:48.877
+con el comité de informática y farmacia.
+
+00:05:49.237 --> 00:05:52.682
+Revisemos cómo blindar el hospital frente a ransomware y ejecutar
+
+00:05:52.682 --> 00:05:54.803
+con seguridad un procedimiento de caída.
+
+00:05:55.223 --> 00:05:58.437
+La ciberseguridad en el hospital es un problema directo de
+
+00:05:58.437 --> 00:06:00.709
+seguridad del paciente, no una mera tarea
+
+00:06:00.709 --> 00:06:02.482
+del departamento de informática.
+
+00:06:02.682 --> 00:06:06.271
+El principio de menor privilegio y control de acceso basado en
+
+00:06:06.271 --> 00:06:09.975
+roles (RBAC) asegura que cada trabajador acceda exclusivamente a
+
+00:06:09.975 --> 00:06:13.333
+los registros de los pacientes bajo su atención activa; se
+
+00:06:13.333 --> 00:06:16.111
+complementa con autenticación multifactor (MFA),
+
+00:06:16.111 --> 00:06:19.873
+cierre automático de sesiones inactivas y prohibición estricta de
+
+00:06:19.873 --> 00:06:23.288
+compartir contraseñas o credenciales en estaciones de piso.
+
+00:06:23.728 --> 00:06:27.793
+La protección técnica de los datos en tránsito y en reposo se
+
+00:06:27.793 --> 00:06:32.124
+fundamenta en cifrado robusto (como TLS 1.3 para comunicaciones y
+
+00:06:32.124 --> 00:06:35.788
+AES-256 para bases de datos y dispositivos portátiles),
+
+00:06:35.788 --> 00:06:40.252
+segmentación de redes médicas (aislando equipos biomédicos antiguos
+
+00:06:40.252 --> 00:06:44.250
+de Internet abierto) y parcheo oportuno de vulnerabilidades.
+
+00:06:44.450 --> 00:06:48.734
+Además, los respaldos deben seguir la regla 3-2-1 con copias
+
+00:06:48.734 --> 00:06:53.018
+inmutables desconectadas (offline/air-gapped) que impidan su
+
+00:06:53.018 --> 00:06:55.588
+cifrado durante un ataque malicioso.
+
+00:06:56.028 --> 00:07:00.012
+Los ataques de ransomware pueden paralizar en minutos el expediente
+
+00:07:00.012 --> 00:07:03.700
+electrónico, sistemas de laboratorio, imagenología y bombas de
+
+00:07:03.700 --> 00:07:07.387
+infusión conectadas, obligando incluso a desviar ambulancias y
+
+00:07:07.387 --> 00:07:09.171
+retrasar tratamientos vitales.
+
+00:07:09.371 --> 00:07:12.912
+El entrenamiento preventivo contra phishing (principal vector de
+
+00:07:12.912 --> 00:07:16.563
+entrada mediante correos engañosos), la monitorización continua de
+
+00:07:16.563 --> 00:07:20.214
+anomalías y los simulacros periódicos de respuesta ante incidentes
+
+00:07:20.214 --> 00:07:23.700
+resultan críticos para reducir el tiempo de afectación clínica.
+
+00:07:24.140 --> 00:07:28.033
+Todo servicio de Medicina Interna debe contar con un procedimiento
+
+00:07:28.033 --> 00:07:31.984
+operativo de continuidad en papel (downtime procedure) practicado y
+
+00:07:31.984 --> 00:07:35.877
+accesible en formato físico: formatos de órdenes de medicamentos y
+
+00:07:35.877 --> 00:07:39.770
+laboratorio, listado periódico de pacientes activos con alergias y
+
+00:07:39.770 --> 00:07:43.191
+dosis críticas, y protocolo estructurado de reconciliación
+
+00:07:43.191 --> 00:07:46.730
+posterior para migrar fielmente al ECE toda acción realizada
+
+00:07:46.730 --> 00:07:49.148
+durante la caída del sistema sin duplicar
+
+00:07:49.148 --> 00:07:50.917
+fármacos ni perder resultados.
+
+00:07:51.357 --> 00:07:56.001
+Detallaremos tus obligaciones concretas bajo la LFPDPPP para datos
+
+00:07:56.001 --> 00:07:58.464
+sensibles, derechos ARCO y brechas.
+
+00:07:58.884 --> 00:08:02.966
+Bajo la Ley Federal de Protección de Datos Personales en Posesión
+
+00:08:02.966 --> 00:08:06.923
+de los Particulares (LFPDPPP) vigente en México para hospitales
+
+00:08:06.923 --> 00:08:11.131
+privados, clínicas y consultorios, toda información sobre estado de
+
+00:08:11.131 --> 00:08:14.899
+salud presente o futuro, información genética y diagnósticos
+
+00:08:14.899 --> 00:08:17.286
+constituye datos personales sensibles.
+
+00:08:17.486 --> 00:08:20.757
+Su tratamiento exige un nivel reforzado de protección y,
+
+00:08:20.757 --> 00:08:24.262
+como regla general, consentimiento expreso y por escrito del
+
+00:08:24.262 --> 00:08:27.942
+titular mediante firma autógrafa, firma electrónica o mecanismo
+
+00:08:27.942 --> 00:08:29.637
+equivalente de autenticación.
+
+00:08:30.077 --> 00:08:34.734
+La ley impone principios obligatorios de licitud, consentimiento,
+
+00:08:34.734 --> 00:08:37.027
+información, calidad, finalidad,
+
+00:08:37.027 --> 00:08:40.180
+lealtad, proporcionalidad y responsabilidad.
+
+00:08:40.380 --> 00:08:44.077
+En términos prácticos para el internista esto significa recopilar
+
+00:08:44.077 --> 00:08:47.376
+únicamente los datos clínicos necesarios para la finalidad
+
+00:08:47.376 --> 00:08:50.675
+asistencial declarada, evitar accesos por curiosidad hacia
+
+00:08:50.675 --> 00:08:53.917
+expedientes de colegas o personajes públicos (&#x27;snooping&#x27;,
+
+00:08:53.917 --> 00:08:57.728
+que constituye falta grave auditada por registros de acceso o audit
+
+00:08:57.728 --> 00:09:01.198
+logs) y mantener exactitud y actualización de la información.
+
+00:09:01.638 --> 00:09:05.573
+Toda institución debe poner a disposición un aviso de privacidad
+
+00:09:05.573 --> 00:09:08.217
+claro detallando identidad del responsable,
+
+00:09:08.217 --> 00:09:11.475
+finalidades primarias (atención médica) y secundarias
+
+00:09:11.475 --> 00:09:15.472
+(investigación o docencia anonimizada, que requieren mecanismo de
+
+00:09:15.472 --> 00:09:19.592
+negativa), transferencias de datos y procedimiento para ejercer los
+
+00:09:19.592 --> 00:09:23.404
+derechos ARCO: Acceso, Rectificación, Cancelación y Oposición.
+
+00:09:23.604 --> 00:09:28.052
+En salud, la cancelación no permite destruir el expediente clínico
+
+00:09:28.052 --> 00:09:32.096
+obligatorio antes de los cinco años exigidos por la NOM-004,
+
+00:09:32.096 --> 00:09:35.466
+aplicándose en su lugar bloqueo conforme a la ley.
+
+00:09:35.906 --> 00:09:39.723
+Ante una vulneración de seguridad que afecte significativamente los
+
+00:09:39.723 --> 00:09:43.540
+derechos patrimoniales o morales de los pacientes —como robo de una
+
+00:09:43.540 --> 00:09:47.129
+laptop sin cifrar, filtración de base de datos o acceso ilícito
+
+00:09:47.129 --> 00:09:50.605
+masivo—, el responsable debe informar sin dilación al titular
+
+00:09:50.605 --> 00:09:53.168
+afectado para que adopte medidas protectoras,
+
+00:09:53.168 --> 00:09:56.815
+además de documentar el incidente, contener la brecha y ejecutar
+
+00:09:56.815 --> 00:09:59.492
+medidas correctivas técnicas y administrativas.
+
+00:09:59.932 --> 00:10:03.847
+Un paciente solicita por escrito ejercer su derecho ARCO de
+
+00:10:03.847 --> 00:10:08.028
+&#x27;Cancelación&#x27; para que el hospital borre inmediatamente todo su
+
+00:10:08.028 --> 00:10:12.075
+expediente clínico seis meses después de una hospitalización.
+
+00:10:12.075 --> 00:10:15.791
+¿Cómo debe responder legalmente el área médica/jurídica?
+
+00:10:18.041 --> 00:10:22.557
+Explicar de forma fundada que los datos de salud en el expediente
+
+00:10:22.557 --> 00:10:27.211
+clínico están sujetos a una obligación legal de conservación mínima
+
+00:10:27.211 --> 00:10:31.310
+de cinco años (NOM-004-SSA3-2012), por lo que no procede la
+
+00:10:31.310 --> 00:10:35.548
+eliminación inmediata; en su lugar se procede al bloqueo para
+
+00:10:35.548 --> 00:10:40.202
+limitar su tratamiento exclusivamente a fines legales/asistenciales
+
+00:10:40.202 --> 00:10:42.494
+hasta cumplir el plazo normativo.
+
+00:10:42.854 --> 00:10:45.663
+Exploremos el valor de los registros de auditoría,
+
+00:10:45.663 --> 00:10:49.032
+la conciliación medicamentosa y los portales interoperables.
+
+00:10:49.452 --> 00:10:54.152
+Todo ECE que cumpla con la NOM-024 mantiene bitácoras inalterables
+
+00:10:54.152 --> 00:10:58.354
+(audit trails) que registran quién accedió a cada pantalla,
+
+00:10:58.354 --> 00:11:02.769
+desde qué terminal, en qué fecha y hora, y qué datos consultó,
+
+00:11:02.769 --> 00:11:04.193
+modificó o imprimió.
+
+00:11:04.393 --> 00:11:07.852
+Estas bitácoras son la herramienta forense indispensable para
+
+00:11:07.852 --> 00:11:11.594
+investigar filtraciones internas, auditar calidad de documentación
+
+00:11:11.594 --> 00:11:15.223
+clínica y respaldar legalmente la secuencia exacta de decisiones
+
+00:11:15.223 --> 00:11:17.377
+ante complicaciones o inconformidades.
+
+00:11:17.817 --> 00:11:21.846
+El momento de mayor vulnerabilidad informática durante la estancia
+
+00:11:21.846 --> 00:11:24.166
+es la transición de cuidados (ingreso,
+
+00:11:24.166 --> 00:11:26.364
+traslado a UCI o alta hospitalaria).
+
+00:11:26.564 --> 00:11:30.231
+Los módulos de conciliación medicamentosa estructurados permiten
+
+00:11:30.231 --> 00:11:34.070
+contrastar el tratamiento crónico real del paciente con las órdenes
+
+00:11:34.070 --> 00:11:36.419
+intrahospitalarias y la receta de egreso,
+
+00:11:36.419 --> 00:11:40.259
+reduciendo duplicidades terapéuticas, omisiones de fármacos vitales
+
+00:11:40.259 --> 00:11:43.811
+(como anticoagulantes o insulina) y reingresos prevenibles por
+
+00:11:43.811 --> 00:11:45.186
+errores de prescripción.
+
+00:11:45.626 --> 00:11:49.389
+Los portales interoperables que otorgan al paciente acceso oportuno
+
+00:11:49.389 --> 00:11:52.927
+a sus notas resumidas, alergias, inmunizaciones y resultados de
+
+00:11:52.927 --> 00:11:56.689
+laboratorio han demostrado mejorar la comprensión de su enfermedad,
+
+00:11:56.689 --> 00:12:00.171
+la adherencia farmacológica y la detección temprana de errores
+
+00:12:00.171 --> 00:12:02.418
+administrativos en el propio expediente.
+
+00:12:02.618 --> 00:12:06.372
+No obstante, requieren acompañamiento comunicativo sensible al
+
+00:12:06.372 --> 00:12:10.370
+liberar resultados críticos como diagnósticos oncológicos nuevos o
+
+00:12:10.370 --> 00:12:11.278
+pruebas de VIH.
+
+00:12:11.718 --> 00:12:14.878
+Cuando los datos del ECE se reutilizan para docencia,
+
+00:12:14.878 --> 00:12:18.097
+sesiones anatomoclínicas o proyectos de investigación,
+
+00:12:18.097 --> 00:12:22.031
+debe aplicarse anonimización o seudonimización robusta que elimine
+
+00:12:22.031 --> 00:12:25.072
+no solo nombre y CURP, sino también fechas exactas,
+
+00:12:25.072 --> 00:12:28.828
+números de expediente, fotografías con tatuajes o combinaciones
+
+00:12:28.828 --> 00:12:32.583
+raras de edad-patología-localidad que permitan reidentificar al
+
+00:12:32.583 --> 00:12:34.372
+paciente en cohortes pequeñas.
+
+00:12:34.812 --> 00:12:38.792
+Cerraremos abordando usabilidad, carga administrativa del ECE y
+
+00:12:38.792 --> 00:12:41.066
+prevención de burnout en residentes.
+
+00:12:41.486 --> 00:12:44.985
+Múltiples estudios de informática médica vinculan el tiempo
+
+00:12:44.985 --> 00:12:48.662
+excesivo de documentación fuera de horario laboral (&#x27;tiempo de
+
+00:12:48.662 --> 00:12:52.339
+pijama&#x27; o pajama time) con agotamiento profesional (burnout) e
+
+00:12:52.339 --> 00:12:55.305
+intención de abandono en residentes e internistas.
+
+00:12:55.505 --> 00:12:58.716
+La solución no es culpar al clínico por teclear lento,
+
+00:12:58.716 --> 00:13:02.641
+sino medir la carga real de clics por orden y optimizar plantillas
+
+00:13:02.641 --> 00:13:06.567
+inteligentes, órdenes agrupadas por síndrome (order sets) y flujos
+
+00:13:06.567 --> 00:13:07.816
+de equipo compartido.
+
+00:13:08.256 --> 00:13:11.808
+Los equipos de alta eficiencia emplean modelos de documentación
+
+00:13:11.808 --> 00:13:15.360
+basada en colaboración interprofesional: enfermería, nutrición,
+
+00:13:15.360 --> 00:13:19.082
+farmacia clínica y trabajo social capturan sus datos estructurados
+
+00:13:19.082 --> 00:13:22.804
+en campos interoperables compartidos, liberando al internista para
+
+00:13:22.804 --> 00:13:25.059
+concentrarse en la síntesis diagnóstica,
+
+00:13:25.059 --> 00:13:28.499
+el plan terapéutico razonado y la conversación directa con el
+
+00:13:28.499 --> 00:13:31.431
+paciente en lugar de transcribir cifras manualmente.
+
+00:13:31.871 --> 00:13:34.375
+Al seleccionar o actualizar módulos de ECE,
+
+00:13:34.375 --> 00:13:37.985
+los médicos deben participar desde la etapa de diseño probando
+
+00:13:37.985 --> 00:13:40.488
+tareas reales en escenarios simulados antes
+
+00:13:40.488 --> 00:13:42.701
+del despliegue (prueba de usabilidad).
+
+00:13:42.901 --> 00:13:46.515
+Evaluar el tiempo requerido para prescribir una infusión compleja,
+
+00:13:46.515 --> 00:13:49.966
+verificar tendencias de creatinina o conciliar medicación evita
+
+00:13:49.966 --> 00:13:53.471
+adquirir interfaces visualmente atractivas pero peligrosas en la
+
+00:13:53.471 --> 00:13:54.785
+urgencia de las 02:00 h.
+
+00:13:55.225 --> 00:13:59.127
+Finalmente, el liderazgo digital hospitalario audita métricas
+
+00:13:59.127 --> 00:14:03.220
+equilibradas de desempeño del ECE: tiempo medio de resolución de
+
+00:14:03.220 --> 00:14:06.290
+órdenes críticas, tasas de anulación de alertas,
+
+00:14:06.290 --> 00:14:09.360
+incidentes de seguridad atribuidos a usabilidad,
+
+00:14:09.360 --> 00:14:13.645
+disponibilidad del sistema (uptime) y satisfacción de los clínicos.
+
+00:14:13.845 --> 00:14:17.288
+Un buen expediente electrónico debe ser casi invisible cuando las
+
+00:14:17.288 --> 00:14:19.937
+cosas marchan bien y extraordinariamente protector
+
+00:14:19.937 --> 00:14:21.420
+cuando surge un riesgo real.
+
+00:14:21.860 --> 00:14:24.622
+Vamos a ponerlo a prueba en un caso.
+
+00:14:24.622 --> 00:14:28.150
+Crisis informática en piso: alertas saturadas,
+
+00:14:28.150 --> 00:14:30.221
+privacidad y caída del ECE.
+
+00:14:30.641 --> 00:14:34.922
+Como R4 encargado del turno matutino detectas que un interno anuló
+
+00:14:34.922 --> 00:14:38.361
+una alerta de &#x27;alergia grave a penicilina&#x27; al indicar
+
+00:14:38.361 --> 00:14:42.513
+piperacilina-tazobactam porque se confundió entre cinco ventanas
+
+00:14:42.513 --> 00:14:45.886
+emergentes consecutivas sobre interacciones menores.
+
+00:14:45.886 --> 00:14:49.778
+Afortunadamente enfermería lo detuvo antes de administrarlo.
+
+00:14:49.778 --> 00:14:53.346
+¿Qué medida estructural propones a informática clínica?
+
+00:14:54.046 --> 00:14:57.671
+Primera opción. Sancionar únicamente al interno y mantener
+
+00:14:57.671 --> 00:15:01.859
+exactamente igual la configuración de alertas para todo el hospital
+
+00:15:02.279 --> 00:15:06.558
+Segunda opción. Reportar el cuasi-evento como falla de factores
+
+00:15:06.558 --> 00:15:11.109
+humanos, revisar override rates y promover tiering estricto dejando
+
+00:15:11.109 --> 00:15:14.845
+bloqueo duro solo para alergias/riesgos críticos reales
+
+00:15:15.265 --> 00:15:20.037
+Opción 3. Desactivar las alertas de alergia para que nadie pierda
+
+00:15:20.037 --> 00:15:21.799
+tiempo cerrando ventanas
+
+00:15:24.049 --> 00:15:26.541
+La segunda opción es la más adecuada.
+
+00:15:26.541 --> 00:15:30.717
+Excelente cultura de seguridad e informática clínica: ataca la
+
+00:15:30.717 --> 00:15:33.343
+causa raíz estructural eliminando ruido
+
+00:15:33.343 --> 00:15:35.498
+y preservando barreras críticas.
+
+00:15:35.858 --> 00:15:39.558
+Enfoque punitivo ineficaz: el error humano fue propiciado por
+
+00:15:39.558 --> 00:15:42.590
+fatiga sistémica de alertas de baja especificidad.
+
+00:15:43.030 --> 00:15:45.570
+Peligroso: eliminaría una barrera vital
+
+00:15:45.570 --> 00:15:48.305
+frente a anafilaxia potencialmente mortal.
+
+00:15:48.745 --> 00:15:52.698
+Ese mismo mediodía el sistema electrónico colapsa abruptamente por
+
+00:15:52.698 --> 00:15:56.351
+sospecha de ransomware y las pantallas muestran un mensaje de
+
+00:15:56.351 --> 00:15:59.225
+rescate. ¿Cuál es la primera acción operativa en
+
+00:15:59.225 --> 00:16:00.902
+el piso de Medicina Interna?
+
+00:16:01.602 --> 00:16:05.239
+Primera opción. Desconectar las terminales afectadas según
+
+00:16:05.239 --> 00:16:08.938
+instrucción de TI, activar de inmediato el procedimiento de
+
+00:16:08.938 --> 00:16:13.075
+continuidad en papel (downtime) verificando dosis y alergias en la
+
+00:16:13.075 --> 00:16:16.649
+lista impresa más reciente y priorizar pacientes críticos
+
+00:16:17.069 --> 00:16:21.091
+Segunda opción. Suspender la administración de antibióticos e
+
+00:16:21.091 --> 00:16:24.519
+insulina hasta que TI pague o arregle los servidores
+
+00:16:24.939 --> 00:16:29.155
+Opción 3. Pedir a los residentes que guarden todas las órdenes en
+
+00:16:29.155 --> 00:16:33.435
+sus notas privadas de teléfonos personales sin aviso institucional
+
+00:16:35.685 --> 00:16:39.755
+Me quedo con la primera opción. Respuesta correcta: protege la
+
+00:16:39.755 --> 00:16:42.512
+continuidad segura del cuidado y limita la
+
+00:16:42.512 --> 00:16:44.547
+propagación técnica del ataque.
+
+00:16:44.907 --> 00:16:48.532
+Inaceptable: detendría tratamientos vitales poniendo en riesgo
+
+00:16:48.532 --> 00:16:51.456
+inmediato la vida de los pacientes hospitalizados.
+
+00:16:51.896 --> 00:16:55.664
+Genera fragmentación del registro y fuga masiva de datos sensibles
+
+00:16:55.664 --> 00:16:57.948
+fuera de formatos oficiales controlados.
+
+00:16:58.388 --> 00:17:02.487
+Dos días después el ECE se restaura desde respaldos inmutables
+
+00:17:02.487 --> 00:17:06.322
+3-2-1 y TI confirma que un subconjunto de datos personales
+
+00:17:06.322 --> 00:17:10.619
+identificables quedó expuesto antes del bloqueo. ¿Cuál es el paso
+
+00:17:10.619 --> 00:17:14.653
+obligatorio respecto a los registros en papel y los pacientes
+
+00:17:14.653 --> 00:17:16.173
+afectados bajo LFPDPPP?
+
+00:17:16.873 --> 00:17:19.964
+Primera opción. Desechar las hojas de papel
+
+00:17:19.964 --> 00:17:22.479
+sin capturarlas para ahorrar tiempo
+
+00:17:22.899 --> 00:17:27.170
+Segunda opción. Conciliar y transcribir cronológicamente al ECE
+
+00:17:27.170 --> 00:17:31.508
+todas las órdenes/notas del downtime evitando duplicar fármacos,
+
+00:17:31.508 --> 00:17:35.643
+y activar la notificación formal de la brecha a los titulares
+
+00:17:35.643 --> 00:17:37.880
+afectados con medidas correctivas
+
+00:17:38.300 --> 00:17:41.929
+Opción 3. Ocultar la exposición de datos para no
+
+00:17:41.929 --> 00:17:44.046
+dañar la imagen del hospital
+
+00:17:46.296 --> 00:17:48.960
+La segunda opción es la más adecuada.
+
+00:17:48.960 --> 00:17:53.425
+Cierre ejemplar: garantizas integridad del expediente clínico,
+
+00:17:53.425 --> 00:17:57.890
+seguridad farmacológica y cumplimiento estricto de la LFPDPPP.
+
+00:17:58.250 --> 00:18:02.640
+Grave falta médica y legal: se perdería trazabilidad de
+
+00:18:02.640 --> 00:18:06.632
+medicamentos administrados y cumplimiento NOM-004.
+
+00:18:07.072 --> 00:18:09.804
+Incumplimiento directo de la obligación legal y
+
+00:18:09.804 --> 00:18:12.595
+ética de notificar vulneraciones significativas.
+
+00:18:13.035 --> 00:18:17.455
+Caso resuelto con dominio integral. Rediseñaste alertas contra la
+
+00:18:17.455 --> 00:18:21.806
+fatiga, lideraste la continuidad clínica durante un incidente de
+
+00:18:21.806 --> 00:18:25.274
+ransomware y aseguraste conciliación y cumplimiento
+
+00:18:25.274 --> 00:18:26.634
+cabal de la LFPDPPP.
+
+00:18:26.994 --> 00:18:31.347
+Dos hospitales utilizan el estándar HL7 FHIR R4 para enviarse
+
+00:18:31.347 --> 00:18:35.628
+resultados de laboratorio, pero el sistema receptor no logra
+
+00:18:35.628 --> 00:18:39.980
+distinguir si un valor de &#x27;glucosa 180&#x27; corresponde a muestra
+
+00:18:39.980 --> 00:18:44.761
+sérica venosa, LCR o sangre capilar. ¿Qué capa de interoperabilidad
+
+00:18:44.761 --> 00:18:47.686
+está fallando y qué estándar la resuelve?
+
+00:18:49.936 --> 00:18:54.371
+Falla la interoperabilidad semántica; se resuelve codificando con
+
+00:18:54.371 --> 00:18:58.396
+LOINC. LOINC asigna códigos inequívocos para cada prueba de
+
+00:18:58.396 --> 00:19:02.558
+laboratorio especificando analito, matriz/espécimen y método,
+
+00:19:02.558 --> 00:19:05.491
+resolviendo la interoperabilidad semántica.
+
+00:19:05.851 --> 00:19:09.514
+Un comité detecta que el 93 % de las alertas emergentes de
+
+00:19:09.514 --> 00:19:13.745
+interacción farmacológica en piso se cierran con clic inmediato sin
+
+00:19:13.745 --> 00:19:17.975
+lectura. ¿Qué intervención basada en factores humanos reduce más la
+
+00:19:17.975 --> 00:19:20.249
+fatiga sin comprometer la seguridad?
+
+00:19:22.499 --> 00:19:26.128
+Aplicar tiering por severidad: suprimir alertas triviales,
+
+00:19:26.128 --> 00:19:30.070
+volver pasivas las moderadas y reservar interrupción activa con
+
+00:19:30.070 --> 00:19:32.885
+alternativa accionable solo para alto riesgo.
+
+00:19:32.885 --> 00:19:37.077
+Estratificar por riesgo real elimina el ruido crónico y restaura la
+
+00:19:37.077 --> 00:19:41.144
+atención del clínico sobre las alertas verdaderamente peligrosas.
+
+00:19:41.504 --> 00:19:45.778
+Un hospital privado en México sufre un ataque de ransomware que
+
+00:19:45.778 --> 00:19:49.441
+cifra el servidor del ECE y expone temporalmente datos
+
+00:19:49.441 --> 00:19:53.917
+identificables de pacientes. Conforme a la LFPDPPP y principios de
+
+00:19:53.917 --> 00:19:57.445
+continuidad clínica, ¿qué acciones son prioritarias?
+
+00:19:59.695 --> 00:20:03.816
+Activar el protocolo de downtime en papel para continuidad segura,
+
+00:20:03.816 --> 00:20:07.813
+contener la brecha, restaurar desde respaldos inmutables 3-2-1 y
+
+00:20:07.813 --> 00:20:10.872
+notificar sin dilación a los titulares afectados.
+
+00:20:10.872 --> 00:20:15.056
+La respuesta adecuada protege primero la continuidad asistencial en
+
+00:20:15.056 --> 00:20:18.928
+papel, contiene técnicamente con respaldos offline y cumple la
+
+00:20:18.928 --> 00:20:21.176
+notificación obligatoria de brechas.
+
+00:20:21.536 --> 00:20:26.565
+En una auditoría de notas de evolución en Medicina Interna detectas
+
+00:20:26.565 --> 00:20:31.445
+que tres días seguidos aparece textualmente &#x27;paciente sin fiebre,
+
+00:20:31.445 --> 00:20:36.474
+SO2 96 %, sin edema&#x27; pese a que en la hoja de enfermería hay fiebre
+
+00:20:36.474 --> 00:20:40.979
+de 38.9 °C y edema grado II. ¿Qué vicio informático ocurrió?
+
+00:20:43.228 --> 00:20:47.363
+Propagación de errores clínicos por uso acrítico de copy-forward
+
+00:20:47.363 --> 00:20:50.011
+(copiar y pegar) sin verificación activa.
+
+00:20:50.011 --> 00:20:53.435
+El copy-forward ciego arrastra información obsoleta o
+
+00:20:53.435 --> 00:20:57.762
+contradictoria y compromete el diagnóstico diario; debe auditarse y
+
+00:20:57.762 --> 00:20:59.830
+exigirse verificación explícita.
+
+00:21:00.190 --> 00:21:03.885
+¿Qué práctica técnica del personal de piso reduce más el riesgo de
+
+00:21:03.885 --> 00:21:05.957
+acceso no autorizado a expedientes en
+
+00:21:05.957 --> 00:21:08.421
+computadoras compartidas de hospitalización?
+
+00:21:10.671 --> 00:21:15.055
+Utilizar autenticación multifactor, control de acceso basado en
+
+00:21:15.055 --> 00:21:19.579
+roles (RBAC) y cierre de sesión automático/manual al retirarse de
+
+00:21:19.579 --> 00:21:23.129
+la terminal. RBAC, cuentas individuales auditables,
+
+00:21:23.129 --> 00:21:27.583
+MFA y bloqueo de sesión previenen accesos indebidos y garantizan
+
+00:21:27.583 --> 00:21:29.671
+trazabilidad legal individual.
+
+00:21:30.031 --> 00:21:33.757
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:21:34.177 --> 00:21:36.867
+Un expediente clínico electrónico interoperable,
+
+00:21:36.867 --> 00:21:40.118
+seguro y centrado en el usuario multiplica la inteligencia
+
+00:21:40.118 --> 00:21:43.817
+colectiva del hospital y protege tanto al paciente como al médico.

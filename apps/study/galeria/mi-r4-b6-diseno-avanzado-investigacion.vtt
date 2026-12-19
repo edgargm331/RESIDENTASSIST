@@ -1,0 +1,1102 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.979
+Un ensayo abierto multicéntrico evalúa si un esquema corto de
+
+00:00:03.979 --> 00:00:07.762
+antibióticos es no inferior al estándar en bacteriemia por
+
+00:00:07.762 --> 00:00:11.415
+gramnegativos, con margen delta de 10 % y 18 % de cruces
+
+00:00:11.415 --> 00:00:15.524
+terapéuticos: ¿cómo juzgas si el estudio demuestra realmente no
+
+00:00:15.524 --> 00:00:18.524
+inferioridad y qué sesgos amenazan su validez?
+
+00:00:18.524 --> 00:00:21.786
+Bienvenido al sexto bloque de Medicina Interna R4.
+
+00:00:21.786 --> 00:00:26.090
+En esta primera lección pasarás de leer ensayos clínicos a dominar
+
+00:00:26.090 --> 00:00:30.134
+su ingeniería profunda: estimandos, arquitecturas adaptativas,
+
+00:00:30.134 --> 00:00:34.179
+no inferioridad, emulación de ensayos diana y grafos causales.
+
+00:00:34.759 --> 00:00:39.229
+Comencemos por la precisión conceptual de los estimandos ICH E9(R1)
+
+00:00:39.229 --> 00:00:42.766
+y la arquitectura de cegamiento en ensayos complejos.
+
+00:00:43.186 --> 00:00:47.535
+La adenda ICH E9(R1) transformó el diseño de ensayos clínicos al
+
+00:00:47.535 --> 00:00:50.729
+exigir definir con precisión el estimando antes
+
+00:00:50.729 --> 00:00:52.835
+de elegir pruebas estadísticas.
+
+00:00:53.035 --> 00:00:57.124
+Un estimando especifica cinco atributos: tratamiento de interés,
+
+00:00:57.124 --> 00:00:59.807
+población objetivo, variable de desenlace,
+
+00:00:59.807 --> 00:01:04.024
+medida resumen poblacional y manejo de eventos intercurrentes como
+
+00:01:04.024 --> 00:01:07.474
+abandono, rescate terapéutico o muerte no relacionada.
+
+00:01:07.674 --> 00:01:11.371
+Sin esta claridad conceptual, dos equipos podrían analizar los
+
+00:01:11.371 --> 00:01:15.366
+mismos datos y responder preguntas causales radicalmente distintas.
+
+00:01:15.806 --> 00:01:19.445
+Frente a los eventos intercurrentes existen cinco estrategias
+
+00:01:19.445 --> 00:01:23.382
+analíticas formalizadas: política de tratamiento (equivalente a la
+
+00:01:23.382 --> 00:01:27.259
+intención de tratar pragmática), estrategia compuesta (incorporar
+
+00:01:27.259 --> 00:01:30.958
+el evento como falla), hipotética (estimar qué ocurriría si el
+
+00:01:30.958 --> 00:01:34.895
+evento no existiera), estrato principal (evaluar en subpoblaciones
+
+00:01:34.895 --> 00:01:38.414
+que no sufrirían el evento) y mientras esté en tratamiento.
+
+00:01:38.614 --> 00:01:42.060
+Elegir una estrategia inadecuada introduce interpretaciones
+
+00:01:42.060 --> 00:01:43.811
+clínicas artificiales y oculta
+
+00:01:43.811 --> 00:01:46.089
+la verdadera tolerabilidad terapéutica.
+
+00:01:46.529 --> 00:01:50.024
+En ensayos multicéntricos con heterogeneidad basal relevante,
+
+00:01:50.024 --> 00:01:53.863
+la aleatorización en bloques permutados estratificados por centro y
+
+00:01:53.863 --> 00:01:57.358
+factor pronóstico mayor evita desequilibrios accidentales que
+
+00:01:57.358 --> 00:01:59.364
+comprometan comparabilidad y poder.
+
+00:01:59.564 --> 00:02:02.760
+El ocultamiento de la asignación debe centralizarse mediante
+
+00:02:02.760 --> 00:02:06.275
+sistemas interactivos automatizados con tamaño de bloque variable,
+
+00:02:06.275 --> 00:02:09.791
+impidiendo que los investigadores predigan la siguiente asignación
+
+00:02:09.791 --> 00:02:13.200
+e introduzcan sesgo de selección desde el reclutamiento inicial.
+
+00:02:13.640 --> 00:02:16.850
+Cuando el doble cegamiento resulta inviable —por ejemplo,
+
+00:02:16.850 --> 00:02:20.568
+en intervenciones quirúrgicas, dispositivos o ajustes dinámicos de
+
+00:02:20.568 --> 00:02:24.004
+insulina—, se debe implementar un diseño PROBE con desenlaces
+
+00:02:24.004 --> 00:02:26.764
+objetivos adjudicados por un comité independiente
+
+00:02:26.764 --> 00:02:28.059
+cegado a la asignación.
+
+00:02:28.259 --> 00:02:31.668
+Esta medida atenúa el sesgo de detección y de desempeño sin
+
+00:02:31.668 --> 00:02:34.730
+sacrificar viabilidad operativa en hospitales reales,
+
+00:02:34.730 --> 00:02:36.752
+especialmente cuando se combina con
+
+00:02:36.752 --> 00:02:39.525
+definiciones estandarizadas de eventos clínicos.
+
+00:02:39.965 --> 00:02:43.791
+Exploremos diseños innovadores para escenarios hospitalarios
+
+00:02:43.791 --> 00:02:46.150
+reales: conglomerados, stepped-wedge,
+
+00:02:46.150 --> 00:02:49.019
+plataformas adaptativas y enfoque pragmático.
+
+00:02:49.439 --> 00:02:53.425
+Los ensayos aleatorizados por conglomerados (cluster RCT) asignan
+
+00:02:53.425 --> 00:02:57.473
+hospitales, salas o médicos completos cuando existe alto riesgo de
+
+00:02:57.473 --> 00:03:01.520
+contaminación entre pacientes individuales, como en intervenciones
+
+00:03:01.520 --> 00:03:04.157
+de higiene de manos o protocolos de sepsis.
+
+00:03:04.357 --> 00:03:07.735
+Como los pacientes dentro de una misma sede comparten
+
+00:03:07.735 --> 00:03:11.941
+características y prácticas, el tamaño muestral debe multiplicarse
+
+00:03:11.941 --> 00:03:14.682
+por el efecto de diseño: 1 + (m − 1) × ICC,
+
+00:03:14.682 --> 00:03:17.804
+donde m es el tamaño medio del conglomerado e ICC
+
+00:03:17.804 --> 00:03:20.417
+el coeficiente de correlación intraclase.
+
+00:03:20.857 --> 00:03:24.330
+El diseño escalonado o stepped-wedge introduce una intervención
+
+00:03:24.330 --> 00:03:27.693
+logística de manera progresiva hasta que todos los centros la
+
+00:03:27.693 --> 00:03:31.056
+reciben, lo que resulta útil cuando existe reticencia ética a
+
+00:03:31.056 --> 00:03:33.095
+mantener un brazo control permanente.
+
+00:03:33.295 --> 00:03:37.124
+Sin embargo, su vulnerabilidad principal es el sesgo por tendencia
+
+00:03:37.124 --> 00:03:41.010
+temporal secular: si la mortalidad hospitalaria cae globalmente con
+
+00:03:41.010 --> 00:03:44.316
+el tiempo, una intervención introducida al final parecerá
+
+00:03:44.316 --> 00:03:47.332
+falsamente superior sin ajuste estricto por periodo.
+
+00:03:47.772 --> 00:03:51.784
+Los ensayos de plataforma adaptativa —como RECOVERY en COVID-19 o
+
+00:03:51.784 --> 00:03:55.425
+REMAP-CAP en sepsis comunitaria— evalúan múltiples terapias
+
+00:03:55.425 --> 00:03:59.128
+simultáneas frente a un control compartido bajo un protocolo
+
+00:03:59.128 --> 00:04:03.140
+maestro, permitiendo añadir ramas nuevas y descartar temprano las
+
+00:04:03.140 --> 00:04:06.411
+inútiles mediante reglas bayesianas preespecificadas.
+
+00:04:06.611 --> 00:04:09.267
+Esta arquitectura reduce duplicación operativa,
+
+00:04:09.267 --> 00:04:12.657
+acelera respuestas en emergencias sanitarias y exige cuidado
+
+00:04:12.657 --> 00:04:16.218
+extremo para evitar comparaciones con controles no concurrentes
+
+00:04:16.218 --> 00:04:18.139
+sesgados por olas epidemiológicas.
+
+00:04:18.579 --> 00:04:22.702
+La herramienta PRECIS-2 ubica cada ensayo en un continuo entre
+
+00:04:22.702 --> 00:04:25.361
+diseño explicativo (condiciones ideales,
+
+00:04:25.361 --> 00:04:29.484
+pacientes altamente seleccionados, alta eficacia) y pragmático
+
+00:04:29.484 --> 00:04:31.679
+(hospitales habituales, criterios
+
+00:04:31.679 --> 00:04:34.006
+amplios, alta efectividad externa).
+
+00:04:34.206 --> 00:04:37.709
+En Medicina Interna, un ensayo excesivamente explicativo suele
+
+00:04:37.709 --> 00:04:41.099
+excluir adultos mayores con enfermedad renal o polifarmacia,
+
+00:04:41.099 --> 00:04:44.375
+generando una brecha considerable cuando sus resultados se
+
+00:04:44.375 --> 00:04:47.991
+trasladan directamente a pacientes complejos de hospitalización.
+
+00:04:48.431 --> 00:04:51.966
+Ahora analicemos con lupa las reglas matemáticas y trampas clínicas
+
+00:04:51.966 --> 00:04:55.184
+de los estudios de no inferioridad y el fenómeno de biocreep.
+
+00:04:55.604 --> 00:04:59.603
+Un ensayo de no inferioridad busca demostrar que una intervención
+
+00:04:59.603 --> 00:05:03.601
+nueva —generalmente más segura, barata, oral o de curso corto— no
+
+00:05:03.601 --> 00:05:07.477
+resulta inaceptablemente peor que un comparador activo probado.
+
+00:05:07.677 --> 00:05:11.791
+La hipótesis nula afirma inferioridad (diferencia igual o mayor al
+
+00:05:11.791 --> 00:05:15.656
+margen delta), y la no inferioridad solo se concluye cuando el
+
+00:05:15.656 --> 00:05:19.645
+límite superior del intervalo de confianza del 95 % para daño (o
+
+00:05:19.645 --> 00:05:22.076
+límite inferior para beneficio) excluye
+
+00:05:22.076 --> 00:05:24.881
+íntegramente el margen delta preespecificado.
+
+00:05:25.321 --> 00:05:27.641
+Conforme a la guía reguladora de la FDA,
+
+00:05:27.641 --> 00:05:30.308
+el margen no puede fijarse por conveniencia ni
+
+00:05:30.308 --> 00:05:32.105
+por tamaño muestral disponible.
+
+00:05:32.305 --> 00:05:36.105
+Primero se determina M1, que representa la magnitud conservadora
+
+00:05:36.105 --> 00:05:38.539
+del efecto del comparador activo frente a
+
+00:05:38.539 --> 00:05:41.151
+placebo derivada de metaanálisis históricos.
+
+00:05:41.351 --> 00:05:45.217
+Después se define M2, la fracción de M1 que es clínicamente
+
+00:05:45.217 --> 00:05:49.542
+aceptable ceder —habitualmente reteniendo al menos 50 % del efecto
+
+00:05:49.542 --> 00:05:52.688
+probado—, bajo el supuesto crítico de constancia
+
+00:05:52.688 --> 00:05:54.392
+y sensibilidad del ensayo.
+
+00:05:54.832 --> 00:05:57.387
+A diferencia de los ensayos de superioridad,
+
+00:05:57.387 --> 00:06:00.697
+donde el análisis por intención de tratar (ITT) suele ser
+
+00:06:00.697 --> 00:06:03.659
+conservador, en no inferioridad la baja adherencia,
+
+00:06:03.659 --> 00:06:07.201
+los cruces terapéuticos y la dilución de efectos sesgan ambos
+
+00:06:07.201 --> 00:06:09.931
+grupos hacia la similitud y pueden fabricar una
+
+00:06:09.931 --> 00:06:12.021
+falsa conclusión de no inferioridad.
+
+00:06:12.221 --> 00:06:15.732
+Por ello se exige presentar en paralelo análisis ITT y por
+
+00:06:15.732 --> 00:06:18.638
+protocolo (PP) con verificación de concordancia,
+
+00:06:18.638 --> 00:06:22.513
+idealmente complementados con estimandos causales de adherencia.
+
+00:06:22.953 --> 00:06:26.522
+Un riesgo sistémico grave es el fenómeno de biocreep: aceptar
+
+00:06:26.522 --> 00:06:30.208
+sucesivamente fármacos ligeramente inferiores usando cada nuevo
+
+00:06:30.208 --> 00:06:32.841
+ganador como comparador del siguiente ensayo,
+
+00:06:32.841 --> 00:06:36.235
+erosionando progresivamente la eficacia clínica real hasta
+
+00:06:36.235 --> 00:06:37.581
+aproximarse al placebo.
+
+00:06:37.781 --> 00:06:41.355
+Asimismo, si un ensayo de no inferioridad muestra que un fármaco
+
+00:06:41.355 --> 00:06:44.985
+tiene un intervalo de confianza que excluye completamente el cero
+
+00:06:44.985 --> 00:06:48.168
+en dirección favorable, puede declararse superioridad sin
+
+00:06:48.168 --> 00:06:51.574
+penalización alfa si la jerarquía de prueba se preespecificó.
+
+00:06:52.014 --> 00:06:58.667
+Un antibiótico nuevo evalúa falla clínica a 30 días frente al
+
+00:06:58.667 --> 00:07:04.338
+estándar con margen de no inferioridad delta = +8 %.
+
+00:07:04.338 --> 00:07:11.537
+En el análisis ITT la diferencia es +2.5 % (IC 95 %: −2.1 % a +7.1
+
+00:07:11.537 --> 00:07:18.735
+%), pero en el análisis por protocolo es +3.4 % (IC 95 %: −1.8 % a
+
+00:07:18.735 --> 00:07:25.388
++9.2 %) con 20 % de cruces. ¿Puedes declarar no inferioridad?
+
+00:07:27.638 --> 00:07:33.255
+No. Aunque el análisis ITT excluye el +8 % en su límite superior
+
+00:07:33.255 --> 00:07:39.136
+(+7.1 %), el análisis por protocolo cruza el margen (+9.2 % &gt; +8 %)
+
+00:07:39.136 --> 00:07:44.491
+en un contexto de alta tasa de cruces que diluye diferencias.
+
+00:07:44.491 --> 00:07:50.196
+La discordancia ITT/PP impide demostrar no inferioridad de manera
+
+00:07:50.196 --> 00:07:55.287
+robusta y exige cautela o un estudio con mayor adherencia.
+
+00:07:55.647 --> 00:07:59.012
+Revisemos cómo elevar la credibilidad causal de una cohorte
+
+00:07:59.012 --> 00:08:02.719
+multicéntrica mediante emulación formal del ensayo clínico diana.
+
+00:08:03.139 --> 00:08:06.592
+Los estudios de cohortes multicéntricos capturan poblaciones
+
+00:08:06.592 --> 00:08:10.218
+subrepresentadas, eventos raros y seguridad a largo plazo en la
+
+00:08:10.218 --> 00:08:12.347
+práctica real, además de potenciar la
+
+00:08:12.347 --> 00:08:15.052
+validez externa mediante diversidad geográfica.
+
+00:08:15.252 --> 00:08:18.990
+No obstante, su diseño requiere armonizar definiciones operativas
+
+00:08:18.990 --> 00:08:22.842
+de exposición, desenlaces adjudicados y protocolos de captura entre
+
+00:08:22.842 --> 00:08:26.637
+hospitales para evitar sesgo diferencial de medición entre centros
+
+00:08:26.637 --> 00:08:28.707
+con distinta intensidad diagnóstica.
+
+00:08:29.147 --> 00:08:33.065
+El marco de emulación del ensayo clínico diana (Target Trial
+
+00:08:33.065 --> 00:08:36.068
+Emulation), sistematizado por Hernán y Robins,
+
+00:08:36.068 --> 00:08:40.116
+obliga a redactar primero el protocolo de un ensayo hipotético
+
+00:08:40.116 --> 00:08:44.491
+ideal y luego replicar fielmente sus siete componentes usando datos
+
+00:08:44.491 --> 00:08:47.298
+observacionales: criterios de elegibilidad,
+
+00:08:47.298 --> 00:08:51.020
+estrategias de tratamiento, asignación, tiempo cero (T0),
+
+00:08:51.020 --> 00:08:53.697
+seguimiento, desenlace y análisis causal.
+
+00:08:53.897 --> 00:08:57.006
+Muchos resultados paradójicos de estudios observacionales
+
+00:08:57.006 --> 00:08:59.134
+desaparecen al aplicar esta disciplina.
+
+00:08:59.574 --> 00:09:03.141
+La causa más frecuente de sesgo severo en farmacoepidemiología es
+
+00:09:03.141 --> 00:09:06.433
+la desalineación del tiempo cero, donde la elegibilidad o el
+
+00:09:06.433 --> 00:09:10.110
+seguimiento comienzan antes o después de la asignación terapéutica.
+
+00:09:10.310 --> 00:09:14.231
+Adoptar un diseño de nuevos usuarios con comparador activo (active
+
+00:09:14.231 --> 00:09:18.092
+comparator, new user) reduce simultáneamente el sesgo de usuarios
+
+00:09:18.092 --> 00:09:22.013
+prevalentes —quienes ya sobrevivieron y toleraron la terapia— y la
+
+00:09:22.013 --> 00:09:24.687
+confusión por indicación, haciendo los grupos
+
+00:09:24.687 --> 00:09:26.469
+comparables desde el arranque.
+
+00:09:26.909 --> 00:09:30.510
+En cohortes multicéntricas de alta calidad conviene incluir efectos
+
+00:09:30.510 --> 00:09:33.574
+aleatorios o estratificación por hospital para modelar el
+
+00:09:33.574 --> 00:09:36.961
+agrupamiento intrasitio, evaluar el desempeño temporal por años
+
+00:09:36.961 --> 00:09:39.863
+calendario ante cambios en guías clínicas y documentar
+
+00:09:39.863 --> 00:09:43.411
+exhaustivamente la tasa y los motivos de pérdida en el seguimiento
+
+00:09:43.411 --> 00:09:46.959
+mediante análisis comparativos entre sujetos retenidos y perdidos.
+
+00:09:47.399 --> 00:09:51.031
+Identifiquemos los tres sesgos que más falsean la literatura
+
+00:09:51.031 --> 00:09:53.512
+observacional: colisionadores, mediadores
+
+00:09:53.512 --> 00:09:55.207
+indebidos y tiempo inmortal.
+
+00:09:55.627 --> 00:09:59.936
+Los grafos acíclicos dirigidos (DAGs) explicitan gráficamente el
+
+00:09:59.936 --> 00:10:04.447
+conocimiento causal previo sobre exposición, desenlace, confusores,
+
+00:10:04.447 --> 00:10:06.870
+mediadores y colisionadores antes de
+
+00:10:06.870 --> 00:10:09.496
+construir cualquier modelo estadístico.
+
+00:10:09.696 --> 00:10:13.513
+A diferencia de la selección mecánica de covariables por valor de p
+
+00:10:13.513 --> 00:10:17.329
+bivariado, un DAG determina con rigor qué variables deben ajustarse
+
+00:10:17.329 --> 00:10:21.146
+para bloquear rutas traseras (backdoor paths) y qué variables jamás
+
+00:10:21.146 --> 00:10:23.994
+deben incluirse para no fabricar sesgo artificial.
+
+00:10:24.434 --> 00:10:28.126
+Un colisionador es una variable causada simultáneamente por dos
+
+00:10:28.126 --> 00:10:31.876
+factores independientes, por ejemplo hospitalización causada por
+
+00:10:31.876 --> 00:10:33.283
+tabaquismo y por sepsis.
+
+00:10:33.483 --> 00:10:37.353
+Ajustar o restringir el análisis a pacientes hospitalizados induce
+
+00:10:37.353 --> 00:10:40.285
+una asociación espuria entre factores —paradoja de
+
+00:10:40.285 --> 00:10:42.220
+Berkson o sesgo de colisionador—.
+
+00:10:42.420 --> 00:10:46.310
+De forma análoga, ajustar por un mediador intermedio situado en la
+
+00:10:46.310 --> 00:10:48.726
+vía causal atenúa indebidamente el efecto
+
+00:10:48.726 --> 00:10:50.848
+total real del tratamiento evaluado.
+
+00:10:51.288 --> 00:10:54.668
+El sesgo de tiempo inmortal surge cuando el periodo comprendido
+
+00:10:54.668 --> 00:10:57.941
+entre el inicio del seguimiento y la recepción efectiva de un
+
+00:10:57.941 --> 00:11:01.106
+tratamiento se clasifica erróneamente como tiempo expuesto,
+
+00:11:01.106 --> 00:11:04.325
+cuando por definición el paciente debía permanecer vivo para
+
+00:11:04.325 --> 00:11:05.827
+alcanzar dicha intervención.
+
+00:11:06.027 --> 00:11:09.769
+Este artificio otorga falsas reducciones masivas de mortalidad y se
+
+00:11:09.769 --> 00:11:12.952
+corrige con modelos de exposición dependiente del tiempo,
+
+00:11:12.952 --> 00:11:15.745
+análisis landmark o clonación-censura-ponderación.
+
+00:11:16.185 --> 00:11:19.869
+La confusión por indicación ocurre cuando el médico prescribe una
+
+00:11:19.869 --> 00:11:23.498
+terapia según gravedad clínica no completamente registrada en el
+
+00:11:23.498 --> 00:11:25.482
+expediente, como fragilidad, estado
+
+00:11:25.482 --> 00:11:27.296
+funcional o deterioro subjetivo.
+
+00:11:27.496 --> 00:11:31.094
+Ni siquiera grandes bases administrativas con decenas de códigos
+
+00:11:31.094 --> 00:11:34.806
+CIE-10 eliminan por completo este sesgo, por lo que debe evaluarse
+
+00:11:34.806 --> 00:11:38.404
+su magnitud posible mediante triangulación de diseños y análisis
+
+00:11:38.404 --> 00:11:40.091
+cuantitativos de sensibilidad.
+
+00:11:40.531 --> 00:11:44.966
+Una cohorte retrospectiva concluye que iniciar estatinas durante la
+
+00:11:44.966 --> 00:11:48.409
+hospitalización por sepsis reduce 45 % la mortalidad
+
+00:11:48.409 --> 00:11:52.513
+intrahospitalaria. Quienes recibieron estatina la iniciaron en
+
+00:11:52.513 --> 00:11:56.948
+promedio al día 4 de estancia, pero el seguimiento comenzó al día 1
+
+00:11:56.948 --> 00:12:01.383
+en ambos grupos. ¿Qué sesgo domina este hallazgo y cómo se corrige?
+
+00:12:03.633 --> 00:12:07.479
+Predomina el sesgo de tiempo inmortal: los pacientes que murieron
+
+00:12:07.479 --> 00:12:11.088
+en los días 1 a 3 nunca pudieron recibir la estatina y fueron
+
+00:12:11.088 --> 00:12:14.284
+clasificados como no expuestos, inflando falsamente la
+
+00:12:14.284 --> 00:12:18.130
+supervivencia del grupo tratado. Se corrige modelando la estatina
+
+00:12:18.130 --> 00:12:21.799
+como covariable dependiente del tiempo, fijando un tiempo cero
+
+00:12:21.799 --> 00:12:24.816
+landmark o aplicando clonación-censura-ponderación.
+
+00:12:25.176 --> 00:12:30.492
+Cerremos integrando auditoría estructurada con RoB 2 y ROBINS-I,
+
+00:12:30.492 --> 00:12:35.973
+control de multiplicidad y el marco regulatorio NOM-012-SSA3-2012.
+
+00:12:36.393 --> 00:12:40.065
+La evaluación crítica contemporánea abandona las escalas globales
+
+00:12:40.065 --> 00:12:43.850
+aditivas como Jadad y utiliza herramientas orientadas por dominios.
+
+00:12:44.050 --> 00:12:47.236
+RoB 2 audita ensayos aleatorizados en cinco dominios
+
+00:12:47.236 --> 00:12:51.279
+—aleatorización, desviaciones de la intervención, datos faltantes,
+
+00:12:51.279 --> 00:12:53.974
+medición del desenlace y reporte selectivo—,
+
+00:12:53.974 --> 00:12:58.079
+mientras que ROBINS-I compara estudios no aleatorizados frente a un
+
+00:12:58.079 --> 00:13:00.652
+ensayo diana hipotético en siete dominios,
+
+00:13:00.652 --> 00:13:02.980
+reservando calificación de bajo riesgo
+
+00:13:02.980 --> 00:13:04.817
+solo a estudios excepcionales.
+
+00:13:05.257 --> 00:13:09.238
+Todo cálculo de tamaño muestral debe reflejar la diferencia mínima
+
+00:13:09.238 --> 00:13:12.916
+clínicamente importante (MCID) y no una expectativa optimista
+
+00:13:12.916 --> 00:13:14.786
+inflada del efecto terapéutico.
+
+00:13:14.986 --> 00:13:18.363
+En diseños con análisis interinos de eficacia o futilidad se
+
+00:13:18.363 --> 00:13:21.965
+requiere ajustar el error tipo I acumulado mediante funciones de
+
+00:13:21.965 --> 00:13:24.949
+gasto alfa como O&#x27;Brien-Fleming, que imponen umbrales
+
+00:13:24.949 --> 00:13:28.438
+extremadamente estrictos al inicio y preservan casi intacto el
+
+00:13:28.438 --> 00:13:30.240
+nivel alfa en el análisis final.
+
+00:13:30.680 --> 00:13:34.323
+Cuando se evalúan múltiples desenlaces primarios o subgrupos sin
+
+00:13:34.323 --> 00:13:36.827
+control de multiplicidad, el riesgo de falso
+
+00:13:36.827 --> 00:13:38.649
+positivo se dispara rápidamente.
+
+00:13:38.849 --> 00:13:42.434
+Los ensayos de alto nivel protegen el error global familiar
+
+00:13:42.434 --> 00:13:45.837
+mediante pruebas jerárquicas secuenciales o ajustes como
+
+00:13:45.837 --> 00:13:49.848
+Holm-Bonferroni, bajo la supervisión independiente de un Comité de
+
+00:13:49.848 --> 00:13:53.312
+Monitorización de Datos y Seguridad (DSMB) facultado para
+
+00:13:53.312 --> 00:13:55.743
+recomendar detención ética por beneficio
+
+00:13:55.743 --> 00:13:57.444
+abrumador, daño o futilidad.
+
+00:13:57.884 --> 00:14:02.674
+En México, la ejecución de investigación en seres humanos se rige
+
+00:14:02.674 --> 00:14:06.800
+por la Ley General de Salud, su Reglamento en Materia de
+
+00:14:06.800 --> 00:14:11.737
+Investigación y la NOM-012-SSA3-2012, en armonía con la Declaración
+
+00:14:11.737 --> 00:14:14.095
+de Helsinki actualizada en 2024.
+
+00:14:14.295 --> 00:14:17.933
+Todo protocolo exige aprobación previa por comités de ética,
+
+00:14:17.933 --> 00:14:20.420
+investigación y, si aplica, bioseguridad,
+
+00:14:20.420 --> 00:14:24.240
+registro prospectivo público en ClinicalTrials.gov o plataforma
+
+00:14:24.240 --> 00:14:28.061
+equivalente, consentimiento informado comprensible y protección
+
+00:14:28.061 --> 00:14:29.819
+estricta de datos personales.
+
+00:14:30.259 --> 00:14:32.877
+Vamos a ponerlo a prueba en un caso.
+
+00:14:32.877 --> 00:14:36.222
+Comité académico R4: auditoría de un ensayo de
+
+00:14:36.222 --> 00:14:39.130
+no inferioridad y cohorte multicéntrica.
+
+00:14:39.550 --> 00:14:43.850
+Participas en la revisión de un protocolo de investigación de tu
+
+00:14:43.850 --> 00:14:48.218
+hospital que propone evaluar 5 días versus 10 días de antibiótico
+
+00:14:48.218 --> 00:14:52.316
+en pielonefritis complicada. El investigador propone fijar el
+
+00:14:52.316 --> 00:14:56.482
+margen de no inferioridad en +15 % porque &#x27;con ese margen solo
+
+00:14:56.482 --> 00:14:58.901
+necesitamos 180 pacientes&#x27;. ¿Cuál es
+
+00:14:58.901 --> 00:15:01.118
+tu dictamen metodológico inicial?
+
+00:15:01.818 --> 00:15:06.741
+Primera opción. Aprobar el margen de +15 % porque la factibilidad
+
+00:15:06.741 --> 00:15:10.528
+financiera siempre determina el margen estadístico
+
+00:15:10.948 --> 00:15:15.914
+Segunda opción. Rechazar la justificación de conveniencia y exigir
+
+00:15:15.914 --> 00:15:20.279
+derivar M1 (efecto del estándar vs placebo) y M2 (fracción
+
+00:15:20.279 --> 00:15:23.891
+preservada clínicamente aceptable), además de un
+
+00:15:23.891 --> 00:15:25.546
+análisis dual ITT y PP
+
+00:15:25.966 --> 00:15:28.830
+Opción 3. Sustituir el ensayo por una
+
+00:15:28.830 --> 00:15:32.003
+encuesta transversal sin grupo comparador
+
+00:15:34.253 --> 00:15:36.822
+La segunda opción es la más adecuada.
+
+00:15:36.822 --> 00:15:41.336
+Correcto: aplicaste las reglas FDA/EMA para proteger la seguridad
+
+00:15:41.336 --> 00:15:45.711
+del paciente y prevenir conclusiones falsas de no inferioridad.
+
+00:15:46.071 --> 00:15:50.445
+Incorrecto: el margen delta nunca debe elegirse por conveniencia
+
+00:15:50.445 --> 00:15:54.546
+muestral; debe derivarse de M1 y M2 clínicamente aceptables.
+
+00:15:54.986 --> 00:15:58.619
+Una encuesta transversal no puede responder una hipótesis causal
+
+00:15:58.619 --> 00:16:00.662
+comparativa de eficacia terapéutica.
+
+00:16:01.102 --> 00:16:04.934
+Al revisar una cohorte multicéntrica complementaria enviada por
+
+00:16:04.934 --> 00:16:08.766
+otro servicio, notas que se evalúa el uso de albúmina en choque
+
+00:16:08.766 --> 00:16:12.841
+séptico ajustando por &#x27;administración de vasopresor a las 48 horas&#x27;
+
+00:16:12.841 --> 00:16:15.943
+y midiendo mortalidad desde el ingreso a urgencias,
+
+00:16:15.943 --> 00:16:19.227
+aunque muchos recibieron albúmina hasta el tercer día.
+
+00:16:19.227 --> 00:16:21.599
+¿Qué dos fallas críticas debes señalar?
+
+00:16:22.299 --> 00:16:26.859
+Primera opción. Falta de doble cegamiento y ausencia de gráfico
+
+00:16:26.859 --> 00:16:28.451
+circular en la tabla 1
+
+00:16:28.871 --> 00:16:33.467
+Segunda opción. Sesgo de tiempo inmortal por desalineación de T0 y
+
+00:16:33.467 --> 00:16:38.063
+posible sesgo de mediador/colisionador al ajustar por una variable
+
+00:16:38.063 --> 00:16:39.735
+posterior al tratamiento
+
+00:16:40.155 --> 00:16:43.897
+Opción 3. Tamaño muestral demasiado grande que
+
+00:16:43.897 --> 00:16:45.850
+anula la validez externa
+
+00:16:48.100 --> 00:16:50.598
+La segunda opción es la más adecuada.
+
+00:16:50.598 --> 00:16:54.987
+Exacto: identificaste simultáneamente la desalineación del tiempo
+
+00:16:54.987 --> 00:16:58.903
+cero y el ajuste indebido por una variable pos-exposición.
+
+00:16:59.263 --> 00:17:02.568
+El doble cegamiento no aplica a cohortes observacionales,
+
+00:17:02.568 --> 00:17:05.931
+y el problema de fondo es de causalidad temporal y ajuste.
+
+00:17:06.371 --> 00:17:10.157
+Un tamaño muestral grande aumenta la precisión estadística; no
+
+00:17:10.157 --> 00:17:11.744
+genera sesgo por sí mismo.
+
+00:17:12.184 --> 00:17:15.865
+Para resolver ambos defectos en la cohorte multicéntrica y preparar
+
+00:17:15.865 --> 00:17:17.843
+el protocolo ante el comité de ética
+
+00:17:17.843 --> 00:17:20.810
+institucional, ¿qué propuesta integradora recomiendas?
+
+00:17:21.510 --> 00:17:26.606
+Primera opción. Aplicar emulación formal del ensayo diana con
+
+00:17:26.606 --> 00:17:30.699
+alineación de T0, construir un DAG causal previo,
+
+00:17:30.699 --> 00:17:35.043
+evaluar riesgo con ROBINS-I y tramitar dictamen bajo
+
+00:17:35.043 --> 00:17:37.967
+NOM-012-SSA3-2012 antes de reclutar
+
+00:17:38.387 --> 00:17:42.491
+Segunda opción. Excluir a los pacientes que fallecieron antes del
+
+00:17:42.491 --> 00:17:46.152
+tercer día y conservar el ajuste por variables posteriores
+
+00:17:46.572 --> 00:17:51.110
+Opción 3. Publicar primero los resultados preliminares y solicitar
+
+00:17:51.110 --> 00:17:55.235
+aprobación ética después si los hallazgos son significativos
+
+00:17:57.484 --> 00:17:59.691
+Me quedo con la primera opción.
+
+00:17:59.691 --> 00:18:04.316
+Impecable: alineaste validez causal, transparencia metodológica y
+
+00:18:04.316 --> 00:18:06.736
+cumplimiento regulatorio mexicano.
+
+00:18:07.096 --> 00:18:10.734
+Excluir fallecimientos tempranos empeora gravemente el sesgo de
+
+00:18:10.734 --> 00:18:12.986
+selección y destruye la validez causal.
+
+00:18:13.426 --> 00:18:19.215
+Grave violación ética y regulatoria: la NOM-012-SSA3-2012 exige
+
+00:18:19.215 --> 00:18:22.982
+aprobación previa obligatoria del comité.
+
+00:18:23.422 --> 00:18:26.699
+Dictamen concluido con rigor de investigador clínico.
+
+00:18:26.699 --> 00:18:29.728
+Previniste un margen de no inferioridad inseguro,
+
+00:18:29.728 --> 00:18:33.623
+detectaste sesgos causales ocultos y estructuraste el protocolo
+
+00:18:33.623 --> 00:18:37.271
+conforme a estándares internacionales y normativa mexicana.
+
+00:18:37.631 --> 00:18:41.352
+Un ensayo multicéntrico abierto compara una estrategia corta de
+
+00:18:41.352 --> 00:18:45.073
+tratamiento contra el esquema estándar y utiliza mortalidad por
+
+00:18:45.073 --> 00:18:49.030
+todas las causas adjudicada por un comité independiente cegado a la
+
+00:18:49.030 --> 00:18:52.632
+asignación. ¿Qué arquitectura describe mejor esta estrategia?
+
+00:18:54.882 --> 00:18:58.100
+Diseño PROBE (prospectivo, aleatorizado, abierto,
+
+00:18:58.100 --> 00:19:02.106
+con evaluación cegada de desenlaces). El diseño PROBE permite
+
+00:19:02.106 --> 00:19:05.915
+realizar ensayos pragmáticos cuando el doble cegamiento es
+
+00:19:05.915 --> 00:19:08.082
+inviable, minimizando el sesgo de
+
+00:19:08.082 --> 00:19:11.562
+detección mediante adjudicación cegada independiente.
+
+00:19:11.922 --> 00:19:19.061
+En un ensayo de no inferioridad que compara un anticoagulante nuevo
+
+00:19:19.061 --> 00:19:25.560
+frente a warfarina en prevención de evento vascular cerebral,
+
+00:19:25.560 --> 00:19:32.273
+el margen delta preespecificado es HR &lt;= 1.38 (derivado de M2).
+
+00:19:32.273 --> 00:19:39.092
+Si el resultado es HR 1.12 (IC 95 %: 0.96–1.31) en ITT y HR 1.10
+
+00:19:39.092 --> 00:19:43.993
+(IC 95 %: 0.94–1.29) en PP con &lt;3 % de cruces,
+
+00:19:43.993 --> 00:19:47.829
+¿cuál es la interpretación correcta?
+
+00:19:50.079 --> 00:19:54.782
+Se demuestra no inferioridad de manera consistente porque ambos
+
+00:19:54.782 --> 00:19:57.992
+límites superiores excluyen el margen 1.38.
+
+00:19:57.992 --> 00:20:02.844
+Incluir 1.00 descarta superioridad, no inferioridad: si tanto ITT
+
+00:20:02.844 --> 00:20:07.472
+como PP excluyen completamente el margen delta (1.38) con alta
+
+00:20:07.472 --> 00:20:10.458
+adherencia, se confirma no inferioridad.
+
+00:20:10.818 --> 00:20:15.074
+En un DAG causal se estudia el efecto de un fármaco (X) sobre
+
+00:20:15.074 --> 00:20:19.749
+mortalidad (Y). La variable Z reduce la presión arterial por acción
+
+00:20:19.749 --> 00:20:22.121
+directa del fármaco (X -&gt; Z -&gt; Y),
+
+00:20:22.121 --> 00:20:26.238
+mientras que W es consecuencia tanto del fármaco como de la
+
+00:20:26.238 --> 00:20:29.727
+gravedad tumoral independiente (X -&gt; W &lt;- G -&gt; Y).
+
+00:20:29.727 --> 00:20:34.122
+¿Qué ajuste es estadísticamente correcto para estimar el efecto
+
+00:20:34.122 --> 00:20:35.448
+total de X sobre Y?
+
+00:20:37.698 --> 00:20:41.348
+No ajustar ni por el mediador Z ni por el colisionador W.
+
+00:20:41.348 --> 00:20:45.638
+Ajustar por el mediador Z bloquea parte del efecto causal real de X
+
+00:20:45.638 --> 00:20:49.608
+sobre Y, y ajustar por el colisionador W abre una ruta espuria
+
+00:20:49.608 --> 00:20:51.529
+hacia G y sesga la estimación.
+
+00:20:51.889 --> 00:20:55.700
+Según la herramienta PRECIS-2, ¿cuál de los siguientes rasgos
+
+00:20:55.700 --> 00:20:58.762
+aproxima un ensayo clínico al extremo pragmático?
+
+00:21:01.012 --> 00:21:04.663
+Incluir pacientes representativos de la práctica habitual con
+
+00:21:04.663 --> 00:21:08.614
+criterios amplios y seguimiento integrado a la atención rutinaria.
+
+00:21:08.614 --> 00:21:11.966
+PRECIS-2 define los ensayos pragmáticos por criterios de
+
+00:21:11.966 --> 00:21:15.078
+elegibilidad amplios, entorno asistencial cotidiano,
+
+00:21:15.078 --> 00:21:19.029
+flexibilidad terapéutica y desenlaces relevantes para el paciente.
+
+00:21:19.389 --> 00:21:22.786
+Un ensayo de plataforma adaptativa evalúa tres fármacos
+
+00:21:22.786 --> 00:21:26.801
+simultáneamente frente a un brazo control estándar y desea añadir
+
+00:21:26.801 --> 00:21:30.631
+un cuarto fármaco un año después. ¿Qué recaudo metodológico es
+
+00:21:30.631 --> 00:21:34.398
+indispensable al comparar el nuevo fármaco contra el control?
+
+00:21:36.648 --> 00:21:40.321
+Usar exclusivamente pacientes concurrentes aleatorizados en el
+
+00:21:40.321 --> 00:21:43.875
+mismo periodo para evitar sesgo por cambios temporales en el
+
+00:21:43.875 --> 00:21:46.541
+cuidado estándar. En plataformas adaptativas,
+
+00:21:46.541 --> 00:21:50.273
+la comparación primaria debe privilegiar controles concurrentes
+
+00:21:50.273 --> 00:21:52.347
+para evitar confusión por evolución
+
+00:21:52.347 --> 00:21:54.361
+temporal del estándar terapéutico.
+
+00:21:54.721 --> 00:21:58.447
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:21:58.867 --> 00:22:02.509
+Dominar el diseño avanzado te blinda contra conclusiones infladas
+
+00:22:02.509 --> 00:22:06.096
+en la literatura y te capacita para concebir protocolos clínicos
+
+00:22:06.096 --> 00:22:08.729
+con verdadera validez causal y ética impecable.

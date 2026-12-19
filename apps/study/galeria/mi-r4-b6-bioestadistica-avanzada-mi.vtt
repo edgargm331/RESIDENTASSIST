@@ -1,0 +1,1084 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.020
+Un estudio de cohorte reporta un HR ajustado de 0.72 mediante
+
+00:00:04.020 --> 00:00:07.974
+ponderación IPTW, pero no muestra diferencias estandarizadas
+
+00:00:07.974 --> 00:00:11.533
+posponderación ni analiza confusión no medida; además,
+
+00:00:11.533 --> 00:00:15.882
+un metaanálisis en red corona a un fármaco con SUCRA de 92 %: ¿qué
+
+00:00:15.882 --> 00:00:20.100
+verificaciones técnicas exiges antes de cambiar tu prescripción?
+
+00:00:20.100 --> 00:00:23.988
+En esta segunda lección de Medicina Interna R4 dominarás la
+
+00:00:23.988 --> 00:00:28.074
+bioestadística avanzada que hoy sostiene las revistas de mayor
+
+00:00:28.074 --> 00:00:32.292
+impacto: modelado multivariable moderno, puntajes de propensión,
+
+00:00:32.292 --> 00:00:35.389
+análisis de sensibilidad y metaanálisis en red.
+
+00:00:35.969 --> 00:00:39.699
+Empecemos perfeccionando los modelos de regresión con splines
+
+00:00:39.699 --> 00:00:43.735
+cúbicos, diagnóstico VIF, penalización y validación por bootstrap.
+
+00:00:44.155 --> 00:00:48.078
+Dicotomizar variables continuas como edad, creatinina o HbA1c en
+
+00:00:48.078 --> 00:00:51.632
+puntos de corte arbitrarios destruye hasta un tercio de la
+
+00:00:51.632 --> 00:00:55.738
+información estadística y crea saltos biológicamente inverosímiles.
+
+00:00:55.938 --> 00:00:59.562
+La práctica recomendada es conservarlas continuas y modelar
+
+00:00:59.562 --> 00:01:03.246
+relaciones no lineales mediante splines cúbicos restringidos
+
+00:01:03.246 --> 00:01:06.809
+(generalmente 3 a 5 nodos), lo que captura curvas en U o J
+
+00:01:06.809 --> 00:01:09.265
+frecuentes en cardiología, metabolismo y
+
+00:01:09.265 --> 00:01:12.643
+nefrología sin multiplicar parámetros innecesariamente.
+
+00:01:13.083 --> 00:01:15.589
+La multicolinealidad severa —por ejemplo,
+
+00:01:15.589 --> 00:01:19.196
+incluir simultáneamente creatinina sérica, tasa de filtrado
+
+00:01:19.196 --> 00:01:22.925
+glomerular estimada y estadio de enfermedad renal en la misma
+
+00:01:22.925 --> 00:01:26.715
+ecuación— infla dramáticamente los errores estándar e invierte
+
+00:01:26.715 --> 00:01:28.977
+incluso el signo de los coeficientes.
+
+00:01:29.177 --> 00:01:33.052
+Debe diagnosticarse con el factor de inflación de varianza (VIF):
+
+00:01:33.052 --> 00:01:36.986
+valores mayores a 5 sugieren alerta moderada y mayores a 10 exigen
+
+00:01:36.986 --> 00:01:39.550
+eliminar o combinar covariables redundantes
+
+00:01:39.550 --> 00:01:41.577
+antes de interpretar estimaciones.
+
+00:01:42.017 --> 00:01:45.585
+Cuando el número de predictores candidatos es elevado respecto a
+
+00:01:45.585 --> 00:01:49.265
+los eventos disponibles, los modelos clásicos sufren sobreajuste y
+
+00:01:49.265 --> 00:01:51.551
+optimismo exagerado en muestras externas.
+
+00:01:51.751 --> 00:01:54.941
+La regresión penalizada —ridge (contracción L2),
+
+00:01:54.941 --> 00:01:58.862
+LASSO (selección L1) o elastic net— encoge los coeficientes
+
+00:01:58.862 --> 00:02:03.115
+extremos hacia cero para mejorar la predicción fuera de muestra.
+
+00:02:03.315 --> 00:02:06.365
+En eventos binarios muy raros con separación completa,
+
+00:02:06.365 --> 00:02:09.810
+la regresión logística penalizada de Firth evita estimaciones
+
+00:02:09.810 --> 00:02:11.448
+infinitas de razón de momios.
+
+00:02:11.888 --> 00:02:15.211
+La selección automática paso a paso (stepwise) guiada
+
+00:02:15.211 --> 00:02:19.285
+exclusivamente por valores de p es obsoleta porque infla el error
+
+00:02:19.285 --> 00:02:21.542
+tipo I y produce modelos inestables.
+
+00:02:21.742 --> 00:02:25.650
+En su lugar, la especificación debe guiarse por conocimiento
+
+00:02:25.650 --> 00:02:29.883
+clínico previo (DAGs para inferencia causal) o validación interna
+
+00:02:29.883 --> 00:02:34.246
+mediante bootstrap (200 a 1,000 réplicas) reportando discriminación
+
+00:02:34.246 --> 00:02:37.307
+corregida por optimismo y curvas de calibración
+
+00:02:37.307 --> 00:02:39.456
+flexibles bajo la guía TRIPOD+AI.
+
+00:02:39.896 --> 00:02:43.801
+Después revisaremos los tres supuestos causales de los puntajes de
+
+00:02:43.801 --> 00:02:46.760
+propensión y cómo auditar el balance real mediante
+
+00:02:46.760 --> 00:02:48.299
+SMD y pesos estabilizados.
+
+00:02:48.719 --> 00:02:52.828
+El puntaje de propensión (PS) resume la probabilidad condicional de
+
+00:02:52.828 --> 00:02:55.527
+recibir el tratamiento dada una constelación
+
+00:02:55.527 --> 00:02:57.428
+de covariables basales medidas.
+
+00:02:57.628 --> 00:03:01.599
+Su validez causal exige tres supuestos formales: intercambiabilidad
+
+00:03:01.599 --> 00:03:05.511
+(ausencia de confusión no medida), consistencia de la intervención
+
+00:03:05.511 --> 00:03:09.482
+y positividad (todo paciente tiene probabilidad estrictamente mayor
+
+00:03:09.482 --> 00:03:12.209
+que cero y menor que uno de recibir cualquiera
+
+00:03:12.209 --> 00:03:13.691
+de los dos tratamientos).
+
+00:03:13.891 --> 00:03:18.153
+El PS jamás equilibra confusores desconocidos o no registrados.
+
+00:03:18.593 --> 00:03:22.874
+El emparejamiento por PS (frecuentemente 1:1 con calibre de 0.2
+
+00:03:22.874 --> 00:03:27.155
+desviaciones estándar del logit del PS) estima habitualmente el
+
+00:03:27.155 --> 00:03:30.756
+efecto promedio en los tratados (ATT) y es intuitivo,
+
+00:03:30.756 --> 00:03:34.833
+pero descarta pacientes sin pareja y reduce tamaño muestral.
+
+00:03:35.033 --> 00:03:38.739
+La ponderación por el inverso de la probabilidad de tratamiento
+
+00:03:38.739 --> 00:03:42.444
+(IPTW) conserva toda la cohorte para estimar el efecto promedio
+
+00:03:42.444 --> 00:03:46.149
+poblacional (ATE), siendo preferible cuando existen suficientes
+
+00:03:46.149 --> 00:03:48.384
+sujetos en la región de soporte común.
+
+00:03:48.824 --> 00:03:52.556
+En IPTW, pacientes que recibieron un tratamiento muy improbable
+
+00:03:52.556 --> 00:03:56.347
+según sus características obtienen pesos extremos que dominan la
+
+00:03:56.347 --> 00:03:58.657
+varianza y desestabilizan el resultado.
+
+00:03:58.857 --> 00:04:02.974
+Para mitigarlo deben utilizarse pesos estabilizados (multiplicando
+
+00:04:02.974 --> 00:04:05.843
+por la probabilidad marginal del tratamiento),
+
+00:04:05.843 --> 00:04:09.836
+inspeccionar visualmente el solapamiento de curvas de densidad y
+
+00:04:09.836 --> 00:04:13.703
+aplicar recorte (trimming) o truncamiento en percentiles 1–99,
+
+00:04:13.703 --> 00:04:17.383
+además de calcular errores estándar robustos tipo sándwich.
+
+00:04:17.823 --> 00:04:21.525
+Jamás debes evaluar el éxito del balance con pruebas de hipótesis
+
+00:04:21.525 --> 00:04:23.632
+(valores de p), ya que estas dependen
+
+00:04:23.632 --> 00:04:25.682
+artificialmente del tamaño muestral.
+
+00:04:25.882 --> 00:04:29.530
+El estándar de Austin y Stuart exige reportar diferencias
+
+00:04:29.530 --> 00:04:33.435
+estandarizadas de medias (SMD) antes y después de emparejar o
+
+00:04:33.435 --> 00:04:37.723
+ponderar en un Love plot: un SMD absoluto menor a 0.10 en todas las
+
+00:04:37.723 --> 00:04:41.756
+covariables basales —y opcionalmente sus momentos cuadráticos o
+
+00:04:41.756 --> 00:04:44.444
+interacciones— confirma balance aceptable.
+
+00:04:44.884 --> 00:04:50.894
+Una cohorte usa IPTW para comparar dos esquemas antidiabéticos.
+
+00:04:50.894 --> 00:04:56.713
+Tras ponderar, la edad media pasa de SMD = 0.42 a SMD = 0.06,
+
+00:04:56.713 --> 00:05:02.818
+pero la proporción de insuficiencia cardiaca mantiene SMD = 0.24
+
+00:05:02.818 --> 00:05:08.255
+con pesos máximos de 38. ¿Es válida la estimación causal?
+
+00:05:10.505 --> 00:05:15.230
+No. Un SMD de 0.24 supera el umbral de 0.10 (confusión residual
+
+00:05:15.230 --> 00:05:20.105
+relevante) y un peso máximo de 38 evidencia violación práctica de
+
+00:05:20.105 --> 00:05:24.680
+positividad. Debes reespecificar el modelo de PS (términos no
+
+00:05:24.680 --> 00:05:29.630
+lineales o interacciones), evaluar pesos estabilizados/truncados o
+
+00:05:29.630 --> 00:05:33.680
+aplicar ponderación de solapamiento (overlap weights).
+
+00:05:34.040 --> 00:05:37.740
+Abordemos qué hacer cuando se rompen los supuestos clásicos de
+
+00:05:37.740 --> 00:05:40.306
+supervivencia o independencia mediante RMST
+
+00:05:40.306 --> 00:05:41.978
+y modelos mixtos multinivel.
+
+00:05:42.398 --> 00:05:46.314
+Cuando las curvas de Kaplan-Meier se cruzan o el efecto terapéutico
+
+00:05:46.314 --> 00:05:49.645
+tarda meses en aparecer —patrón típico de inmunoterapia o
+
+00:05:49.645 --> 00:05:53.094
+prevención cardiovascular—, se viola el supuesto de riesgos
+
+00:05:53.094 --> 00:05:55.374
+proporcionales de Cox y un único hazard
+
+00:05:55.374 --> 00:05:58.062
+ratio resume engañosamente efectos cambiantes.
+
+00:05:58.262 --> 00:06:01.542
+Las alternativas robustas incluyen Cox estratificado,
+
+00:06:01.542 --> 00:06:05.689
+partición por intervalos temporales o la diferencia en tiempo medio
+
+00:06:05.689 --> 00:06:09.712
+restringido de supervivencia (RMST), que entrega meses ganados de
+
+00:06:09.712 --> 00:06:12.001
+vida fáciles de explicar al paciente.
+
+00:06:12.441 --> 00:06:16.168
+En estudios hospitalarios con exposiciones que cambian durante el
+
+00:06:16.168 --> 00:06:18.289
+ingreso —como inicio de hemodiálisis,
+
+00:06:18.289 --> 00:06:22.129
+vasopresores o esteroides— resulta erróneo usar la exposición final
+
+00:06:22.129 --> 00:06:24.652
+como si estuviera presente desde el día uno.
+
+00:06:24.852 --> 00:06:28.368
+Incorporar covariables dependientes del tiempo en modelos de Cox
+
+00:06:28.368 --> 00:06:31.719
+extendidos o modelos estructurales marginales con ponderación
+
+00:06:31.719 --> 00:06:35.016
+inversa corrige tanto la dinámica temporal como la confusión
+
+00:06:35.016 --> 00:06:38.147
+dependiente del tiempo afectada por tratamientos previos.
+
+00:06:38.587 --> 00:06:42.584
+En datos longitudinales con múltiples mediciones por paciente
+
+00:06:42.584 --> 00:06:46.843
+(HbA1c trimestral, tasa de filtrado glomerular anual) o pacientes
+
+00:06:46.843 --> 00:06:48.808
+anidados en varios hospitales,
+
+00:06:48.808 --> 00:06:51.429
+las observaciones no son independientes.
+
+00:06:51.629 --> 00:06:55.276
+Ignorar esta correlación subestima artificialmente los errores
+
+00:06:55.276 --> 00:06:57.276
+estándar e infla falsos positivos.
+
+00:06:57.476 --> 00:07:01.007
+Los modelos lineales mixtos (o modelos generalizados mixtos)
+
+00:07:01.007 --> 00:07:04.714
+incorporan interceptos y pendientes aleatorias para separar con
+
+00:07:04.714 --> 00:07:07.186
+elegancia la variabilidad intrapaciente de
+
+00:07:07.186 --> 00:07:09.128
+la variabilidad entre individuos.
+
+00:07:09.568 --> 00:07:13.124
+Para cuantificar cuánta varianza del desenlace pertenece realmente
+
+00:07:13.124 --> 00:07:16.358
+al nivel hospitalario en estudios multicéntricos binarios se
+
+00:07:16.358 --> 00:07:19.807
+calcula el coeficiente de partición de varianza o la mediana del
+
+00:07:19.807 --> 00:07:20.723
+odds ratio (MOR).
+
+00:07:20.923 --> 00:07:24.630
+Un MOR elevado indica diferencias institucionales sustanciales más
+
+00:07:24.630 --> 00:07:26.932
+allá del perfil clínico de los pacientes,
+
+00:07:26.932 --> 00:07:30.302
+abriendo la puerta a intervenciones específicas de mejora de
+
+00:07:30.302 --> 00:07:32.043
+calidad en las sedes rezagadas.
+
+00:07:32.483 --> 00:07:36.445
+Ahora cuantifiquemos la vulnerabilidad frente a sesgos invisibles
+
+00:07:36.445 --> 00:07:38.640
+usando E-value, imputación múltiple,
+
+00:07:38.640 --> 00:07:40.834
+tipping-point y controles negativos.
+
+00:07:41.254 --> 00:07:45.196
+En investigación observacional, el riesgo de confusión residual no
+
+00:07:45.196 --> 00:07:46.450
+medida nunca es cero.
+
+00:07:46.650 --> 00:07:49.266
+El E-value, propuesto por VanderWeele y Ding,
+
+00:07:49.266 --> 00:07:52.987
+cuantifica la fuerza mínima de asociación —en escala de razón de
+
+00:07:52.987 --> 00:07:56.823
+riesgos— que un confusor no medido tendría que poseer tanto con la
+
+00:07:56.823 --> 00:07:59.497
+exposición como con el desenlace para explicar
+
+00:07:59.497 --> 00:08:01.416
+por completo el efecto observado.
+
+00:08:01.616 --> 00:08:05.124
+Debe reportarse siempre para la estimación puntual y para el límite
+
+00:08:05.124 --> 00:08:07.584
+del intervalo de confianza más cercano al nulo.
+
+00:08:08.024 --> 00:08:11.774
+El análisis de casos completos sesga severamente los resultados si
+
+00:08:11.774 --> 00:08:14.558
+los datos no faltan completamente al azar (MCAR).
+
+00:08:14.758 --> 00:08:18.675
+La imputación múltiple por ecuaciones encadenadas (MICE) asume un
+
+00:08:18.675 --> 00:08:22.049
+mecanismo MAR (faltante al azar condicionado a variables
+
+00:08:22.049 --> 00:08:25.846
+observadas) y combina estimaciones mediante las reglas de Rubin
+
+00:08:25.846 --> 00:08:28.075
+para preservar la incertidumbre real.
+
+00:08:28.275 --> 00:08:31.908
+Es fundamental incluir tanto el desenlace como posibles variables
+
+00:08:31.908 --> 00:08:34.031
+auxiliares en el modelo de imputación.
+
+00:08:34.471 --> 00:08:38.335
+Dado que ningún algoritmo estadístico puede verificar directamente
+
+00:08:38.335 --> 00:08:41.906
+si los datos faltan al azar o no al azar (MNAR) —por ejemplo,
+
+00:08:41.906 --> 00:08:44.892
+pacientes más graves que abandonan el seguimiento—,
+
+00:08:44.892 --> 00:08:48.522
+se requiere un análisis de punto de inflexión (tipping-point).
+
+00:08:48.722 --> 00:08:52.192
+Este desplaza gradualmente el desenlace imputado en el grupo con
+
+00:08:52.192 --> 00:08:55.499
+pérdidas hasta identificar qué tan extremo tendría que ser el
+
+00:08:55.499 --> 00:08:59.023
+escenario adverso para anular la conclusión estadística primaria.
+
+00:08:59.463 --> 00:09:03.259
+Los controles negativos añaden una verificación empírica elegante
+
+00:09:03.259 --> 00:09:06.762
+de sesgos sistémicos: un desenlace de control negativo (como
+
+00:09:06.762 --> 00:09:10.674
+fractura traumática al estudiar una vacuna respiratoria) no debería
+
+00:09:10.674 --> 00:09:13.827
+mostrar asociación causal alguna si el ajuste controló
+
+00:09:13.827 --> 00:09:16.863
+adecuadamente la confusión y el efecto usuario sano.
+
+00:09:17.063 --> 00:09:20.328
+Cualquier señal significativa en un control negativo delata
+
+00:09:20.328 --> 00:09:22.762
+inmediatamente confusión residual o sesgo de
+
+00:09:22.762 --> 00:09:24.477
+medición pendiente de resolver.
+
+00:09:24.917 --> 00:09:31.318
+Un estudio de cohorte encuentra RR = 0.80 (IC 95 %: 0.68–0.94)
+
+00:09:31.318 --> 00:09:37.410
+entre un fármaco y mortalidad. El E-value calculado para la
+
+00:09:37.410 --> 00:09:44.017
+estimación puntual es 1.81 y para el límite superior del IC 95 %
+
+00:09:44.017 --> 00:09:48.973
+(0.94) es 1.32. ¿Qué tan robusta es la evidencia
+
+00:09:48.973 --> 00:09:51.967
+frente a confusión no medida?
+
+00:09:54.217 --> 00:09:58.327
+Es frágil: bastaría un confusor no medido (como fragilidad
+
+00:09:58.327 --> 00:10:02.790
+funcional o adherencia global) asociado con RR &gt;= 1.32 tanto al
+
+00:10:02.790 --> 00:10:06.971
+fármaco como a la mortalidad para desplazar el intervalo de
+
+00:10:06.971 --> 00:10:09.663
+confianza hasta el valor nulo (1.00) y
+
+00:10:09.663 --> 00:10:12.356
+eliminar la significancia estadística.
+
+00:10:12.716 --> 00:10:16.030
+Exploremos la lógica geométrica del metaanálisis en red:
+
+00:10:16.030 --> 00:10:18.872
+transitividad clínica, detección de incoherencia
+
+00:10:18.872 --> 00:10:20.470
+y lectura honesta de SUCRA.
+
+00:10:20.890 --> 00:10:25.199
+El metaanálisis en red (NMA) permite comparar simultáneamente tres
+
+00:10:25.199 --> 00:10:29.573
+o más intervenciones combinando evidencia directa (ensayos cabeza a
+
+00:10:29.573 --> 00:10:31.858
+cabeza) e indirecta (mediada por un
+
+00:10:31.858 --> 00:10:33.947
+comparador común, como placebo).
+
+00:10:34.147 --> 00:10:37.613
+El gráfico de red muestra el tamaño de los nodos proporcional al
+
+00:10:37.613 --> 00:10:41.078
+número de pacientes y el grosor de las aristas proporcional a la
+
+00:10:41.078 --> 00:10:44.327
+cantidad de ensayos, revelando de inmediato qué tratamientos
+
+00:10:44.327 --> 00:10:46.709
+cuentan con respaldo directo sólido y cuáles
+
+00:10:46.709 --> 00:10:48.333
+descansan en puentes frágiles.
+
+00:10:48.773 --> 00:10:52.933
+La piedra angular del NMA es el supuesto clínico de transitividad:
+
+00:10:52.933 --> 00:10:56.840
+las distribuciones de modificadores de efecto (gravedad basal,
+
+00:10:56.840 --> 00:10:59.550
+año del ensayo, dosis del comparador común,
+
+00:10:59.550 --> 00:11:03.457
+riesgo de sesgo) deben ser suficientemente similares entre las
+
+00:11:03.457 --> 00:11:05.663
+distintas comparaciones indirectas.
+
+00:11:05.863 --> 00:11:09.373
+Si el fármaco A se probó frente a placebo en pacientes de alto
+
+00:11:09.373 --> 00:11:11.468
+riesgo y el fármaco B en bajo riesgo,
+
+00:11:11.468 --> 00:11:14.808
+la comparación indirecta A vs B resulta epidemiológicamente
+
+00:11:14.808 --> 00:11:16.959
+inválida aunque la red esté conectada.
+
+00:11:17.399 --> 00:11:21.135
+En presencia de bucles cerrados (comparaciones con evidencia tanto
+
+00:11:21.135 --> 00:11:24.814
+directa como indirecta), la consistencia o coherencia estadística
+
+00:11:24.814 --> 00:11:26.739
+evalúa si ambas fuentes coinciden.
+
+00:11:26.939 --> 00:11:30.975
+Debe auditarse globalmente (prueba de diseño por tratamiento) y
+
+00:11:30.975 --> 00:11:34.435
+localmente mediante división de nodos (node-splitting)
+
+00:11:34.435 --> 00:11:36.036
+o método de lado partido.
+
+00:11:36.236 --> 00:11:39.851
+Una incoherencia significativa con p baja indica heterogeneidad
+
+00:11:39.851 --> 00:11:42.376
+metodológica o clínica grave que invalida el
+
+00:11:42.376 --> 00:11:44.442
+efecto combinado del bucle afectado.
+
+00:11:44.882 --> 00:11:49.174
+Los rankings probabilísticos como SUCRA (en marcos bayesianos) o
+
+00:11:49.174 --> 00:11:52.930
+P-score (frecuentista) resumen la probabilidad de que un
+
+00:11:52.930 --> 00:11:57.021
+tratamiento figure entre los mejores, oscilando de 0 a 100 %.
+
+00:11:57.221 --> 00:12:01.134
+El error de interpretación más frecuente es tratar un SUCRA de 90 %
+
+00:12:01.134 --> 00:12:04.814
+como certeza clínica absoluta: una terapia evaluada en un único
+
+00:12:04.814 --> 00:12:08.611
+ensayo pequeño con amplio intervalo de confianza y alto riesgo de
+
+00:12:08.611 --> 00:12:11.356
+sesgo puede liderar artificialmente el ranking.
+
+00:12:11.796 --> 00:12:15.355
+Cerraremos aplicando los seis dominios de CINeMA para evitar caer
+
+00:12:15.355 --> 00:12:17.600
+en falacias ecológicas y traducir efectos
+
+00:12:17.600 --> 00:12:19.188
+relativos en riesgo absoluto.
+
+00:12:19.608 --> 00:12:22.992
+El marco CINeMA (Confidence in Network Meta-Analysis)
+
+00:12:22.992 --> 00:12:27.142
+operacionaliza los principios GRADE en seis dominios específicos:
+
+00:12:27.142 --> 00:12:30.143
+sesgo intrínseco del estudio, sesgo de reporte,
+
+00:12:30.143 --> 00:12:34.229
+evidencia indirecta, imprecisión, heterogeneidad e incoherencia.
+
+00:12:34.429 --> 00:12:38.087
+Su innovación central es la matriz de contribución porcentual,
+
+00:12:38.087 --> 00:12:41.804
+que calcula cuánto peso aporta cada ensayo directo individual a
+
+00:12:41.804 --> 00:12:45.639
+cada contraste relativo de la red, calificando la confianza final
+
+00:12:45.639 --> 00:12:47.822
+como alta, moderada, baja o muy baja.
+
+00:12:48.262 --> 00:12:50.764
+Para explorar heterogeneidad entre ensayos,
+
+00:12:50.764 --> 00:12:54.372
+la metarregresión evalúa si características a nivel de estudio
+
+00:12:54.372 --> 00:12:57.165
+—como duración del seguimiento o dosis— explican
+
+00:12:57.165 --> 00:12:58.620
+la dispersión de efectos.
+
+00:12:58.820 --> 00:13:02.275
+Sin embargo, interpretar conclusiones sobre características
+
+00:13:02.275 --> 00:13:06.023
+individuales (como edad promedio del ensayo) expone a la falacia
+
+00:13:06.023 --> 00:13:09.595
+ecológica, pues la relación entre promedios grupales rara vez
+
+00:13:09.595 --> 00:13:11.879
+refleja fielmente la interacción dentro
+
+00:13:11.879 --> 00:13:13.519
+de cada paciente individual.
+
+00:13:13.959 --> 00:13:17.169
+Los estudios con muestra pequeña tienden a producir efectos
+
+00:13:17.169 --> 00:13:20.760
+sobrestimados y pueden detectarse en el gráfico de embudo ajustado
+
+00:13:20.760 --> 00:13:23.480
+por comparación (comparison-adjusted funnel plot).
+
+00:13:23.680 --> 00:13:27.529
+A la par, debe vigilarse que los investigadores no agrupen dosis
+
+00:13:27.529 --> 00:13:31.439
+subóptimas con dosis plenas en un mismo nodo (&#x27;lumping&#x27; excesivo)
+
+00:13:31.439 --> 00:13:34.687
+ni dividan artificialmente intervenciones equivalentes
+
+00:13:34.687 --> 00:13:38.597
+(&#x27;splitting&#x27;), ya que ambas decisiones deforman la geometría y la
+
+00:13:38.597 --> 00:13:40.521
+interpretación del metaanálisis.
+
+00:13:40.961 --> 00:13:44.890
+Al traducir un metaanálisis en red hacia la toma de decisiones
+
+00:13:44.890 --> 00:13:49.072
+hospitalarias, los efectos relativos (OR, RR, HR) y el orden SUCRA
+
+00:13:49.072 --> 00:13:53.190
+deben acompañarse siempre de efectos absolutos estimados según el
+
+00:13:53.190 --> 00:13:57.309
+riesgo basal del paciente local (eventos por 1,000 tratados) y la
+
+00:13:57.309 --> 00:13:58.893
+clasificación de certeza.
+
+00:13:59.093 --> 00:14:02.787
+Solo así el clínico distingue entre un fármaco de primer lugar con
+
+00:14:02.787 --> 00:14:06.313
+certeza alta y uno provisionalmente bien posicionado por azar o
+
+00:14:06.313 --> 00:14:07.712
+escasez de comparaciones.
+
+00:14:08.152 --> 00:14:11.295
+Vamos a ponerlo a prueba en un caso.
+
+00:14:11.295 --> 00:14:15.748
+Sesión metodológica R4: rescatando un análisis IPTW
+
+00:14:15.748 --> 00:14:17.407
+y evaluando un NMA.
+
+00:14:17.827 --> 00:14:23.538
+Un residente presenta un borrador que evalúa corticoides tempranos
+
+00:14:23.538 --> 00:14:28.297
+en neumonía grave mediante IPTW. En la tabla ponderada,
+
+00:14:28.297 --> 00:14:34.007
+el choque séptico tiene SMD = 0.28 y dos pacientes tienen pesos de
+
+00:14:34.007 --> 00:14:39.631
+52 y 46. El autor asegura que &#x27;todo está listo porque la p del HR
+
+00:14:39.631 --> 00:14:42.660
+es 0.018&#x27;. ¿Qué le indicas primero?
+
+00:14:43.360 --> 00:14:48.760
+Primera opción. Que la p = 0.018 valida automáticamente el balance
+
+00:14:48.760 --> 00:14:51.051
+y puede enviar el manuscrito
+
+00:14:51.471 --> 00:14:55.046
+Segunda opción. Detener la interpretación causal,
+
+00:14:55.046 --> 00:14:59.788
+reespecificar el modelo de PS hasta lograr SMD &lt;0.10 en todas las
+
+00:14:59.788 --> 00:15:02.852
+covariables y evaluar pesos estabilizados,
+
+00:15:02.852 --> 00:15:05.113
+soporte común o overlap weights
+
+00:15:05.533 --> 00:15:10.776
+Opción 3. Eliminar la covariable de choque séptico del modelo para
+
+00:15:10.776 --> 00:15:12.920
+que desaparezca el SMD alto
+
+00:15:15.170 --> 00:15:17.648
+La segunda opción es la más adecuada.
+
+00:15:17.648 --> 00:15:22.134
+Correcto: exigiste cumplimiento real de balance y positividad antes
+
+00:15:22.134 --> 00:15:23.941
+de leer el efecto estimado.
+
+00:15:24.301 --> 00:15:28.307
+Incorrecto: un valor de p significativo no corrige desequilibrios
+
+00:15:28.307 --> 00:15:30.525
+residuales graves ni pesos extremos.
+
+00:15:30.965 --> 00:15:34.075
+Omitir un confusor crítico como choque séptico empeora
+
+00:15:34.075 --> 00:15:36.320
+dramáticamente el sesgo por indicación.
+
+00:15:36.760 --> 00:15:43.204
+Tras corregir el modelo se logra SMD máximo de 0.07 y se obtiene RR
+
+00:15:43.204 --> 00:15:48.783
+= 0.82 (IC 95 %: 0.70–0.96). Además, 18 % de los pacientes
+
+00:15:48.783 --> 00:15:55.226
+perdieron seguimiento en forma diferencial. ¿Qué par de análisis de
+
+00:15:55.226 --> 00:16:00.516
+sensibilidad solicitas para fortalecer la credibilidad?
+
+00:16:01.216 --> 00:16:05.753
+Primera opción. Calcular el E-value (puntual y del límite 0.96)
+
+00:16:05.753 --> 00:16:10.002
+para confusión no medida y realizar imputación múltiple con
+
+00:16:10.002 --> 00:16:12.811
+tipping-point para datos faltantes MNAR
+
+00:16:13.231 --> 00:16:18.061
+Segunda opción. Reemplazar el RR por un gráfico de barras y repetir
+
+00:16:18.061 --> 00:16:19.720
+una prueba t de Student
+
+00:16:20.140 --> 00:16:25.040
+Opción 3. Hacer análisis stepwise con 30 variables de laboratorio
+
+00:16:25.040 --> 00:16:26.925
+hasta bajar el valor de p
+
+00:16:29.175 --> 00:16:31.256
+Me quedo con la primera opción.
+
+00:16:31.256 --> 00:16:35.618
+Excelente: cuantificas simultáneamente vulnerabilidad a confusión
+
+00:16:35.618 --> 00:16:38.638
+oculta y pérdida de seguimiento no aleatoria.
+
+00:16:38.998 --> 00:16:41.767
+Una prueba t simplifica en exceso y no evalúa
+
+00:16:41.767 --> 00:16:43.981
+confusión oculta ni datos faltantes.
+
+00:16:44.421 --> 00:16:47.241
+El p-hacking con stepwise degrada la validez y no
+
+00:16:47.241 --> 00:16:49.082
+aborda los sesgos estructurales.
+
+00:16:49.522 --> 00:16:53.778
+Finalmente, el jefe de servicio pregunta si adoptar una terapia
+
+00:16:53.778 --> 00:16:58.305
+nueva que lidera un metaanálisis en red publicado con SUCRA = 91 %,
+
+00:16:58.305 --> 00:17:01.210
+pero con un único ensayo pequeño indirecto,
+
+00:17:01.210 --> 00:17:05.331
+intervalo de confianza muy amplio y certeza &#x27;baja&#x27; en CINeMA.
+
+00:17:05.331 --> 00:17:07.088
+¿Cuál es tu recomendación?
+
+00:17:07.788 --> 00:17:12.707
+Primera opción. Adoptarla de inmediato porque cualquier SUCRA mayor
+
+00:17:12.707 --> 00:17:15.351
+a 90 % demuestra eficacia definitiva
+
+00:17:15.771 --> 00:17:19.856
+Segunda opción. Explicar que el SUCRA sin respaldo de precisión ni
+
+00:17:19.856 --> 00:17:24.003
+certeza CINeMA es inestable, presentar riesgos absolutos y mantener
+
+00:17:24.003 --> 00:17:26.417
+el comparador con certeza moderada-alta
+
+00:17:26.417 --> 00:17:28.212
+hasta nueva evidencia directa
+
+00:17:28.632 --> 00:17:33.143
+Opción 3. Prohibir los metaanálisis en red en el hospital porque
+
+00:17:33.143 --> 00:17:35.046
+siempre carecen de utilidad
+
+00:17:37.296 --> 00:17:39.825
+La segunda opción es la más adecuada.
+
+00:17:39.825 --> 00:17:43.993
+Razonamiento experto de R4: integraste jerarquía estadística,
+
+00:17:43.993 --> 00:17:48.367
+incertidumbre real y traducción prudente a la cama del paciente.
+
+00:17:48.727 --> 00:17:52.286
+Error clásico: SUCRA alto sin certeza alta puede reflejar
+
+00:17:52.286 --> 00:17:55.220
+imprecisión y sesgo de un solo estudio pequeño.
+
+00:17:55.660 --> 00:17:59.395
+El NMA bien ejecutado y auditado con CINeMA es una herramienta
+
+00:17:59.395 --> 00:18:02.528
+valiosa; lo incorrecto es malinterpretar su ranking.
+
+00:18:02.968 --> 00:18:06.935
+Análisis bioestadístico concluido con nivel de especialidad
+
+00:18:06.935 --> 00:18:09.692
+superior. Auditaste balance real en IPTW,
+
+00:18:09.692 --> 00:18:13.928
+protegiste el estudio frente a sesgos no medidos y evitaste una
+
+00:18:13.928 --> 00:18:17.223
+decisión clínica prematura guiada solo por SUCRA.
+
+00:18:17.583 --> 00:18:21.933
+En un modelo de regresión para mortalidad hospitalaria incluyes
+
+00:18:21.933 --> 00:18:25.731
+simultáneamente creatinina sérica, TFG estimada y urea,
+
+00:18:25.731 --> 00:18:29.805
+obteniendo un VIF de 14.2 para creatinina y cambio de signo
+
+00:18:29.805 --> 00:18:31.946
+respecto al análisis bivariado.
+
+00:18:31.946 --> 00:18:34.846
+¿Cuál es la conducta estadística adecuada?
+
+00:18:37.096 --> 00:18:41.240
+Resolver la multicolinealidad conservando una sola medida renal
+
+00:18:41.240 --> 00:18:44.529
+clínicamente óptima o combinándolas adecuadamente.
+
+00:18:44.529 --> 00:18:48.937
+Un VIF &gt;10 revela multicolinealidad severa que distorsiona signos y
+
+00:18:48.937 --> 00:18:51.437
+errores estándar; eliminar redundancia
+
+00:18:51.437 --> 00:18:53.607
+fisiológica estabiliza el modelo.
+
+00:18:53.967 --> 00:18:58.446
+Un investigador reporta haber balanceado dos cohortes con puntaje
+
+00:18:58.446 --> 00:19:02.855
+de propensión afirmando que &#x27;ninguna variable basal tuvo p &lt;0.05
+
+00:19:02.855 --> 00:19:05.129
+tras el emparejamiento&#x27;. ¿Por qué
+
+00:19:05.129 --> 00:19:08.504
+este argumento es metodológicamente insuficiente?
+
+00:19:10.754 --> 00:19:15.416
+Porque las pruebas de p dependen del tamaño muestral reducido tras
+
+00:19:15.416 --> 00:19:19.725
+emparejar y no miden la magnitud real del desequilibrio (debe
+
+00:19:19.725 --> 00:19:24.104
+usarse SMD &lt;0.10). El valor de p evalúa una hipótesis muestral
+
+00:19:24.104 --> 00:19:28.412
+dependiente de N; la diferencia estandarizada de medias (SMD)
+
+00:19:28.412 --> 00:19:32.085
+evalúa magnitud del balance independientemente de N.
+
+00:19:32.445 --> 00:19:36.153
+En un ensayo de inmunoterapia frente a quimioterapia,
+
+00:19:36.153 --> 00:19:40.841
+las curvas de Kaplan-Meier permanecen juntas los primeros 4 meses y
+
+00:19:40.841 --> 00:19:45.179
+luego divergen ampliamente, arrojando una prueba de Schoenfeld
+
+00:19:45.179 --> 00:19:49.377
+significativa (p = 0.003). ¿Qué medida es más apropiada para
+
+00:19:49.377 --> 00:19:51.686
+reportar el beneficio a 24 meses?
+
+00:19:53.936 --> 00:19:58.732
+Calcular y reportar la diferencia en tiempo medio restringido de
+
+00:19:58.732 --> 00:20:02.929
+supervivencia (RMST) a 24 meses. La violación de riesgos
+
+00:20:02.929 --> 00:20:07.951
+proporcionales invalida un HR único; el RMST resume directamente el
+
+00:20:07.951 --> 00:20:11.548
+área entre curvas sin requerir proporcionalidad.
+
+00:20:11.908 --> 00:20:15.107
+Para explorar la eficacia de un fármaco,
+
+00:20:15.107 --> 00:20:20.386
+una revisión evalúa un control negativo de desenlace (fractura por
+
+00:20:20.386 --> 00:20:25.745
+accidente vehicular) dentro de la misma cohorte ajustada y descubre
+
+00:20:25.745 --> 00:20:29.904
+un HR protector de 0.74 (p = 0.002). ¿Qué concluyes?
+
+00:20:32.154 --> 00:20:36.423
+Existe evidencia empírica de confusión residual severa (como efecto
+
+00:20:36.423 --> 00:20:39.482
+usuario sano) o sesgo de medición no controlado.
+
+00:20:39.482 --> 00:20:43.688
+Los controles negativos sin plausibilidad biológica deben resultar
+
+00:20:43.688 --> 00:20:47.957
+nulos; un efecto protector significativo denuncia sesgos residuales
+
+00:20:47.957 --> 00:20:49.296
+activos en el diseño.
+
+00:20:49.656 --> 00:20:53.914
+Una metarregresión observa que los ensayos donde la edad promedio
+
+00:20:53.914 --> 00:20:57.977
+era mayor a 70 años tuvieron menor eficacia de un fármaco y el
+
+00:20:57.977 --> 00:21:02.301
+autor concluye que &#x27;el fármaco no funciona en pacientes mayores de
+
+00:21:02.301 --> 00:21:04.594
+70 años&#x27;. ¿Qué error lógico comete?
+
+00:21:06.844 --> 00:21:10.775
+Falacia ecológica al inferir efectos a nivel individual a partir de
+
+00:21:10.775 --> 00:21:14.529
+promedios agregados de estudio. La relación entre el promedio de
+
+00:21:14.529 --> 00:21:18.342
+edad de un estudio y el tamaño de efecto global puede confundirse
+
+00:21:18.342 --> 00:21:21.745
+con otras variables a nivel de ensayo (falacia ecológica).
+
+00:21:22.105 --> 00:21:25.831
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:21:26.251 --> 00:21:30.035
+La estadística avanzada no es una caja negra mágica: es un conjunto
+
+00:21:30.035 --> 00:21:33.593
+de herramientas precisas que solo ofrecen respuestas confiables
+
+00:21:33.593 --> 00:21:35.343
+cuando sus supuestos clínicos y
+
+00:21:35.343 --> 00:21:37.602
+matemáticos son rigurosamente auditados.

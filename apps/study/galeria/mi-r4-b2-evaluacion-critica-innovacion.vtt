@@ -1,0 +1,1069 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.507
+Un nuevo fármaco de alto costo afirma en el congreso &#x27;reducir 40 %
+
+00:00:04.507 --> 00:00:08.672
+la mortalidad relativa&#x27; en un ensayo abierto aprobado por vía
+
+00:00:08.672 --> 00:00:13.111
+acelerada con un desenlace compuesto subrogado: ¿cómo calculas el
+
+00:00:13.111 --> 00:00:15.911
+beneficio absoluto (RRA, NNT, NNH y LHH),
+
+00:00:15.911 --> 00:00:20.418
+calificas la certeza GRADE y evalúas el costo-oportunidad antes de
+
+00:00:20.418 --> 00:00:24.856
+incorporarlo al cuadro básico hospitalario? Cerramos el bloque de
+
+00:00:24.856 --> 00:00:29.432
+medicina de precisión en Medicina Interna R4 con la competencia que
+
+00:00:29.432 --> 00:00:34.007
+protege al paciente y al sistema de salud: la evaluación crítica de
+
+00:00:34.007 --> 00:00:37.080
+la innovación terapéutica, del cálculo de NNT
+
+00:00:37.080 --> 00:00:38.923
+y NNH al costo-oportunidad.
+
+00:00:39.503 --> 00:00:42.737
+Iniciemos revisando la arquitectura de ensayos pivote,
+
+00:00:42.737 --> 00:00:46.329
+los desenlaces subrogados, las aprobaciones aceleradas y los
+
+00:00:46.329 --> 00:00:47.766
+dominios de sesgo RoB 2.
+
+00:00:48.186 --> 00:00:52.077
+El primer filtro crítico ante cualquier terapia innovadora consiste
+
+00:00:52.077 --> 00:00:55.852
+en verificar si el desenlace primario representa algo que importa
+
+00:00:55.852 --> 00:00:59.627
+al paciente (&#x27;sentir, funcionar o sobrevivir&#x27;) o solo un marcador
+
+00:00:59.627 --> 00:01:02.124
+subrogado como un parámetro de laboratorio,
+
+00:01:02.124 --> 00:01:05.318
+tamaño radiológico o supervivencia libre de progresión.
+
+00:01:05.518 --> 00:01:09.174
+La historia médica registra fármacos que mejoraron brillantemente
+
+00:01:09.174 --> 00:01:12.829
+subrogados pero aumentaron mortalidad global; un biomarcador solo
+
+00:01:12.829 --> 00:01:14.348
+resulta confiable cuando se
+
+00:01:14.348 --> 00:01:17.103
+valida longitudinalmente contra desenlaces duros.
+
+00:01:17.543 --> 00:01:20.642
+Las vías regulatorias de aprobación acelerada permiten
+
+00:01:20.642 --> 00:01:24.429
+comercializar medicamentos para patologías graves con necesidad no
+
+00:01:24.429 --> 00:01:27.700
+cubierta usando datos preliminares de fase 2 o desenlaces
+
+00:01:27.700 --> 00:01:31.315
+subrogados, condicionados a ensayos confirmatorios posteriores.
+
+00:01:31.515 --> 00:01:35.010
+El internista debe advertir con transparencia al paciente y al
+
+00:01:35.010 --> 00:01:38.674
+comité terapéutico cuando un fármaco porta esta etiqueta: implica
+
+00:01:38.674 --> 00:01:42.056
+mayor incertidumbre sobre beneficio neto y seguridad tardía,
+
+00:01:42.056 --> 00:01:45.212
+pues varios fallan después en confirmar ventaja clínica.
+
+00:01:45.652 --> 00:01:49.531
+La herramienta Cochrane RoB 2 (2019) audita sistemáticamente el
+
+00:01:49.531 --> 00:01:53.348
+riesgo de sesgo en cinco dominios: proceso de aleatorización y
+
+00:01:53.348 --> 00:01:57.412
+ocultamiento, desviaciones respecto a las intervenciones previstas
+
+00:01:57.412 --> 00:02:01.168
+(incluyendo falta de enmascaramiento y análisis por protocolo
+
+00:02:01.168 --> 00:02:05.293
+inadecuado), datos de desenlace faltantes, medición del desenlace y
+
+00:02:05.293 --> 00:02:07.263
+reporte selectivo de resultados.
+
+00:02:07.463 --> 00:02:11.375
+También exige revisar la calidad del grupo control: comparar contra
+
+00:02:11.375 --> 00:02:13.477
+placebo o un estándar inferior infla
+
+00:02:13.477 --> 00:02:15.463
+artificialmente el valor aparente.
+
+00:02:15.903 --> 00:02:19.255
+Los desenlaces compuestos requieren escrutinio estricto cuando
+
+00:02:19.255 --> 00:02:21.473
+mezclan eventos de gravedad muy desigual,
+
+00:02:21.473 --> 00:02:25.042
+como muerte cardiovascular junto con hospitalización leve decidida
+
+00:02:25.042 --> 00:02:26.123
+por el investigador.
+
+00:02:26.323 --> 00:02:30.202
+Inspecciona siempre cada componente individual: frecuentemente el
+
+00:02:30.202 --> 00:02:33.723
+éxito global descansa únicamente en el criterio más blando.
+
+00:02:33.923 --> 00:02:37.741
+Detecta asimismo el &#x27;spin&#x27; editorial en resúmenes y anuncios,
+
+00:02:37.741 --> 00:02:41.308
+donde se destacan subgrupos exploratorios o tendencias no
+
+00:02:41.308 --> 00:02:45.126
+significativas para maquillar un ensayo globalmente negativo.
+
+00:02:45.566 --> 00:02:50.616
+Ahora desmontemos la trampa del riesgo relativo calculando RRA,
+
+00:02:50.616 --> 00:02:55.666
+NNT, NNH, razón LHH y su estrecha dependencia del riesgo basal.
+
+00:02:56.086 --> 00:03:00.207
+Comunicar exclusivamente la reducción de riesgo relativo (RRR)
+
+00:03:00.207 --> 00:03:04.328
+distorsiona sistemáticamente la percepción clínica en médicos,
+
+00:03:04.328 --> 00:03:05.857
+pacientes y directivos.
+
+00:03:06.057 --> 00:03:11.424
+Una RRR de 50 % suena idéntica cuando el evento desciende de 40 % a
+
+00:03:11.424 --> 00:03:14.468
+20 % que cuando baja de 0.4 % a 0.2 %,
+
+00:03:14.468 --> 00:03:19.034
+aunque el impacto práctico difiera por un factor de cien.
+
+00:03:19.234 --> 00:03:23.408
+La reducción de riesgo absoluto (RRA = incidencia en control menos
+
+00:03:23.408 --> 00:03:26.950
+incidencia en intervención) devuelve la proporción real.
+
+00:03:27.390 --> 00:03:30.854
+El número necesario a tratar (NNT = 1 / RRA,
+
+00:03:30.854 --> 00:03:35.656
+o 100 / RRA en porcentaje) traduce intuitivamente la magnitud
+
+00:03:35.656 --> 00:03:40.301
+clínica del beneficio, pero exige siempre tres acompañantes
+
+00:03:40.301 --> 00:03:43.686
+inseparables: el desenlace exacto evaluado,
+
+00:03:43.686 --> 00:03:48.804
+el horizonte temporal (un NNT de 20 a 1 año difiere totalmente de
+
+00:03:48.804 --> 00:03:52.819
+20 a 10 años) y su intervalo de confianza del 95 %.
+
+00:03:53.019 --> 00:03:56.422
+Si el IC 95 % de la RRA incluye cero,
+
+00:03:56.422 --> 00:03:59.734
+no procede reportar un NNT efectivo.
+
+00:04:00.174 --> 00:04:05.021
+Ninguna evaluación responsable omite el reverso de la balanza: el
+
+00:04:05.021 --> 00:04:09.869
+aumento de riesgo absoluto (ARI) y el número necesario para dañar
+
+00:04:09.869 --> 00:04:11.062
+(NNH = 1 / ARI).
+
+00:04:11.262 --> 00:04:15.852
+Compararlos mediante la razón de probabilidad beneficio-daño (LHH =
+
+00:04:15.852 --> 00:04:20.442
+NNH / NNT, idealmente ponderada por la gravedad relativa del evento
+
+00:04:20.442 --> 00:04:25.031
+evitado frente al evento adverso) permite deliberar si el beneficio
+
+00:04:25.031 --> 00:04:28.662
+neto justifica la exposición en un paciente concreto.
+
+00:04:29.102 --> 00:04:33.814
+Una propiedad cardinal del NNT es su dependencia directa del riesgo
+
+00:04:33.814 --> 00:04:38.315
+basal: ante una misma RRR constante, el NNT cae drásticamente en
+
+00:04:38.315 --> 00:04:41.129
+alto riesgo y se dispara en bajo riesgo.
+
+00:04:41.329 --> 00:04:49.047
+Con RRR de 25 %, en prevención secundaria (riesgo anual 12 %) la
+
+00:04:49.047 --> 00:04:57.126
+RRA es 3 % (NNT = 33), mientras que en prevención primaria (1 %) la
+
+00:04:57.126 --> 00:05:00.262
+RRA es 0.25 % (NNT = 400).
+
+00:05:00.462 --> 00:05:03.062
+Focalizar terapias costosas en alto riesgo
+
+00:05:03.062 --> 00:05:05.167
+basal multiplica el valor clínico.
+
+00:05:05.607 --> 00:05:12.419
+En un ensayo de 3 años, un fármaco nuevo reduce eventos mayores de
+
+00:05:12.419 --> 00:05:17.477
+10 % en control a 8 % en intervención (RRR 20 %),
+
+00:05:17.477 --> 00:05:24.290
+pero aumenta hemorragia grave de 1 % a 2 %. Calcula RRA, NNT, ARI,
+
+00:05:24.290 --> 00:05:25.322
+NNH y LHH.
+
+00:05:27.572 --> 00:05:34.583
+RRA = 10 % - 8 % = 2 % (NNT = 100 / 2 = 50 a 3 años).
+
+00:05:34.583 --> 00:05:41.594
+ARI = 2 % - 1 % = 1 % (NNH = 100 / 1 = 100 a 3 años).
+
+00:05:41.594 --> 00:05:45.695
+LHH = NNH / NNT = 100 / 50 = 2.
+
+00:05:45.695 --> 00:05:53.764
+Por cada sangrado grave inducido se evitan 2 eventos mayores,
+
+00:05:53.764 --> 00:06:01.701
+siempre ponderando la gravedad relativa de ambos desenlaces.
+
+00:06:02.061 --> 00:06:05.848
+Califiquemos la solidez de los hallazgos mediante certeza GRADE,
+
+00:06:05.848 --> 00:06:08.037
+diferencia clínica mínima importante,
+
+00:06:08.037 --> 00:06:10.581
+índice de fragilidad y reglas de subgrupos.
+
+00:06:11.001 --> 00:06:15.538
+La significancia estadística (p &lt; 0.05) solo descarta azar
+
+00:06:15.538 --> 00:06:19.840
+superficial; nunca cuantifica certeza ni valor clínico.
+
+00:06:20.040 --> 00:06:24.373
+El enfoque GRADE (actualizado en la serie Core GRADE de The BMJ
+
+00:06:24.373 --> 00:06:28.705
+2025) inicia los ensayos aleatorizados en certeza alta y evalúa
+
+00:06:28.705 --> 00:06:32.006
+cinco motivos para descenderla: riesgo de sesgo,
+
+00:06:32.006 --> 00:06:36.338
+inconsistencia entre estudios, evidencia indirecta (población o
+
+00:06:36.338 --> 00:06:40.327
+desenlace distintos), imprecisión (IC 95 % amplio cruzando
+
+00:06:40.327 --> 00:06:42.596
+umbrales) y sesgo de publicación.
+
+00:06:43.036 --> 00:06:46.733
+Distinguir significancia estadística de importancia clínica exige
+
+00:06:46.733 --> 00:06:50.089
+comparar el efecto contra la diferencia mínima clínicamente
+
+00:06:50.089 --> 00:06:53.729
+importante (MCID): el cambio más pequeño que el paciente percibe
+
+00:06:53.729 --> 00:06:56.573
+como valioso en síntomas, función o supervivencia.
+
+00:06:56.773 --> 00:07:00.841
+Ensayos enormes detectan diferencias de 1 punto estadísticamente
+
+00:07:00.841 --> 00:07:03.828
+significativas pero irrelevantes. En oncología,
+
+00:07:03.828 --> 00:07:08.087
+marcos como ESMO-MCBS formalizan este rigor premiando supervivencia
+
+00:07:08.087 --> 00:07:11.583
+global y calidad de vida frente a ganancias marginales.
+
+00:07:12.023 --> 00:07:16.322
+El índice de fragilidad (Fragility Index) indica cuántos pacientes
+
+00:07:16.322 --> 00:07:20.686
+del grupo con menos eventos necesitarían cambiar de estado para que
+
+00:07:20.686 --> 00:07:23.291
+un hallazgo positivo pierda su p &lt; 0.05.
+
+00:07:23.491 --> 00:07:27.062
+Un estudio con índice de fragilidad de 1 o 2 —más aún cuando
+
+00:07:27.062 --> 00:07:30.751
+presenta decenas de pérdidas de seguimiento— resulta sumamente
+
+00:07:30.751 --> 00:07:33.310
+inestable y exige replicación independiente
+
+00:07:33.310 --> 00:07:35.631
+antes de modificar guías hospitalarias.
+
+00:07:36.071 --> 00:07:39.964
+Auditar análisis de subgrupos protege contra la pesca de datos: una
+
+00:07:39.964 --> 00:07:43.799
+afirmación de efecto diferencial únicamente resulta creíble cuando
+
+00:07:43.799 --> 00:07:47.343
+el subgrupo fue preespecificado antes del desenmascaramiento,
+
+00:07:47.343 --> 00:07:50.771
+se analizaron pocos subgrupos, existe prueba de interacción
+
+00:07:50.771 --> 00:07:54.664
+estadísticamente significativa, plausibilidad biológica consistente
+
+00:07:54.664 --> 00:07:55.943
+y replicación externa.
+
+00:07:56.143 --> 00:07:59.891
+De otro modo, la mejor estimación continúa siendo el resultado
+
+00:07:59.891 --> 00:08:00.980
+global del ensayo.
+
+00:08:01.420 --> 00:08:05.917
+Pasemos a la farmacoeconomía esencial: análisis costo-utilidad,
+
+00:08:05.917 --> 00:08:09.915
+QALY, cálculo del ICER y transparencia bajo CHEERS 2022.
+
+00:08:10.335 --> 00:08:13.787
+La evaluación económica comparativa busca maximizar la salud
+
+00:08:13.787 --> 00:08:16.146
+obtenida por cada peso invertido midiendo
+
+00:08:16.146 --> 00:08:18.390
+simultáneamente costos y consecuencias.
+
+00:08:18.590 --> 00:08:22.887
+El internista reconoce cuatro diseños básicos: minimización de
+
+00:08:22.887 --> 00:08:27.392
+costos (eficacia y seguridad equivalentes, útil en biosimilares),
+
+00:08:27.392 --> 00:08:31.967
+costo-efectividad (ACE, unidades naturales como eventos evitados),
+
+00:08:31.967 --> 00:08:35.917
+costo-utilidad (ACU, expresado en QALY) y costo-beneficio
+
+00:08:35.917 --> 00:08:37.442
+(expresado en moneda).
+
+00:08:37.882 --> 00:08:41.902
+El QALY (año de vida ajustado por calidad) integra cantidad y
+
+00:08:41.902 --> 00:08:46.121
+calidad de vida multiplicando años vividos por un coeficiente de
+
+00:08:46.121 --> 00:08:49.218
+utilidad entre 0 (muerte) y 1 (salud perfecta).
+
+00:08:49.418 --> 00:08:53.845
+Así, dos años vividos con utilidad de 0.5 equivalen a 1.0 QALY,
+
+00:08:53.845 --> 00:08:57.991
+permitiendo a agencias como NICE comparar vacunas, cirugía,
+
+00:08:57.991 --> 00:09:01.012
+antibióticos o terapias biológicas crónicas
+
+00:09:01.012 --> 00:09:02.839
+bajo un denominador común.
+
+00:09:03.279 --> 00:09:07.937
+La razón costo-efectividad incremental (RCEI o ICER) se obtiene
+
+00:09:07.937 --> 00:09:12.151
+dividiendo la diferencia de costos entre la diferencia de
+
+00:09:12.151 --> 00:09:15.996
+efectividad: ICER = (Costo nuevo − Costo estándar) /
+
+00:09:15.996 --> 00:09:18.141
+(QALY nuevo − QALY estándar).
+
+00:09:18.341 --> 00:09:22.037
+Para juzgar su valor relativo, el ICER se contrasta con el umbral
+
+00:09:22.037 --> 00:09:25.506
+local de disponibilidad a pagar, vinculado a la productividad
+
+00:09:25.506 --> 00:09:28.349
+marginal real de los recursos sanitarios del país.
+
+00:09:28.789 --> 00:09:32.491
+La guía CHEERS 2022 exige transparentar en estos modelos la
+
+00:09:32.491 --> 00:09:35.816
+perspectiva (sistema público, asegurador o sociedad),
+
+00:09:35.816 --> 00:09:39.769
+el horizonte temporal (preferentemente de por vida en patología
+
+00:09:39.769 --> 00:09:43.910
+crónica), la tasa de descuento, la estructura Markov y el análisis
+
+00:09:43.910 --> 00:09:45.855
+de sensibilidad probabilístico.
+
+00:09:46.055 --> 00:09:49.767
+Omitir costos de manejo de toxicidades o asumir eficacia eterna
+
+00:09:49.767 --> 00:09:52.595
+tras pocos meses de ensayo infla artificialmente
+
+00:09:52.595 --> 00:09:53.891
+el atractivo del ICER.
+
+00:09:54.331 --> 00:09:59.461
+Una terapia biológica innovadora cuesta $180,000 MXN adicionales
+
+00:09:59.461 --> 00:10:04.511
+por paciente/año respecto al estándar y aporta en promedio 0.15
+
+00:10:04.511 --> 00:10:09.721
+QALYs adicionales en ese horizonte. ¿Cuál es el ICER resultante y
+
+00:10:09.721 --> 00:10:12.206
+qué significa para el hospital?
+
+00:10:14.456 --> 00:10:18.625
+ICER = $180,000 / 0.15 = $1,200,000 MXN por QALY ganado.
+
+00:10:18.625 --> 00:10:23.538
+Debe contrastarse contra el umbral local de disponibilidad a pagar
+
+00:10:23.538 --> 00:10:28.303
+y evaluar el impacto presupuestario total: si supera ampliamente
+
+00:10:28.303 --> 00:10:32.844
+dicho umbral, financiarlo desplazará intervenciones mucho más
+
+00:10:32.844 --> 00:10:35.524
+costo-efectivas dentro del hospital.
+
+00:10:35.884 --> 00:10:38.438
+Analicemos luego el costo-oportunidad real,
+
+00:10:38.438 --> 00:10:42.002
+la diferencia entre ICER e impacto presupuestario y la ética
+
+00:10:42.002 --> 00:10:43.962
+distributiva en sistemas finitos.
+
+00:10:44.382 --> 00:10:48.400
+El costo-oportunidad es el principio económico más olvidado al pie
+
+00:10:48.400 --> 00:10:50.957
+de cama: en un presupuesto público finito,
+
+00:10:50.957 --> 00:10:54.976
+cada peso comprometido en una innovación de valor marginal deja de
+
+00:10:54.976 --> 00:10:58.628
+financiar enfermería, antibióticos esenciales, hemodiálisis,
+
+00:10:58.628 --> 00:10:59.846
+vacunas o estatinas.
+
+00:11:00.046 --> 00:11:03.231
+El costo real de una terapia no es su factura en pesos,
+
+00:11:03.231 --> 00:11:06.533
+sino la salud que dejamos de producir en otros pacientes.
+
+00:11:06.973 --> 00:11:10.383
+Un medicamento puede exhibir un ICER aparentemente aceptable a
+
+00:11:10.383 --> 00:11:13.793
+nivel individual y resultar fiscalmente insostenible si abarca
+
+00:11:13.793 --> 00:11:15.938
+millones de candidatos simultáneamente.
+
+00:11:16.138 --> 00:11:20.342
+Por ello, los comités separan evaluación económica y análisis de
+
+00:11:20.342 --> 00:11:24.744
+impacto presupuestario (BIA), que proyecta el gasto acumulado a 1–5
+
+00:11:24.744 --> 00:11:29.146
+años orientando compras consolidadas, acuerdos de riesgo compartido
+
+00:11:29.146 --> 00:11:31.249
+o priorización por riesgo basal.
+
+00:11:31.689 --> 00:11:34.979
+Abrir espacio financiero para innovaciones genuinamente
+
+00:11:34.979 --> 00:11:38.986
+transformadoras exige valentía para desinvertir en cuidados de bajo
+
+00:11:38.986 --> 00:11:42.097
+valor: eliminar laboratorios rutinarios redundantes,
+
+00:11:42.097 --> 00:11:45.208
+frenar antibióticos de amplio espectro innecesarios,
+
+00:11:45.208 --> 00:11:49.096
+preferir biosimilares acreditados y evitar moléculas &#x27;me-too&#x27; con
+
+00:11:49.096 --> 00:11:52.805
+precio multiplicado sin ventaja clínica adicional demostrable.
+
+00:11:53.245 --> 00:11:57.033
+Desde la bioética distributiva, la equidad no equivale a otorgar la
+
+00:11:57.033 --> 00:12:00.709
+molécula más costosa a todo solicitante al margen de su beneficio
+
+00:12:00.709 --> 00:12:04.328
+esperado, sino a aplicar criterios transparentes y consistentes.
+
+00:12:04.528 --> 00:12:08.169
+Priorizar fármacos caros hacia los subgrupos de mayor riesgo
+
+00:12:08.169 --> 00:12:12.052
+absoluto (menor NNT) protege simultáneamente a los pacientes más
+
+00:12:12.052 --> 00:12:15.085
+graves y la supervivencia financiera del hospital.
+
+00:12:15.525 --> 00:12:19.203
+Finalicemos con conflictos de interés, gobernanza del Comité de
+
+00:12:19.203 --> 00:12:21.362
+Farmacia y Terapéutica y comunicación
+
+00:12:21.362 --> 00:12:23.522
+clara mediante frecuencias naturales.
+
+00:12:23.942 --> 00:12:27.457
+La evidencia empírica demuestra consistentemente que los ensayos
+
+00:12:27.457 --> 00:12:31.137
+financiados por la industria farmacéutica tienen mayor probabilidad
+
+00:12:31.137 --> 00:12:34.817
+de reportar conclusiones favorables y resultados más optimistas que
+
+00:12:34.817 --> 00:12:37.123
+los ensayos independientes, incluso cuando
+
+00:12:37.123 --> 00:12:38.991
+ambos presentan diseños similares.
+
+00:12:39.191 --> 00:12:42.713
+Esta asimetría emerge de decisiones sutiles en la selección del
+
+00:12:42.713 --> 00:12:45.453
+comparador, la definición del desenlace primario,
+
+00:12:45.453 --> 00:12:47.745
+la duración del seguimiento y el sesgo de
+
+00:12:47.745 --> 00:12:49.646
+publicación de estudios negativos.
+
+00:12:49.846 --> 00:12:53.052
+Auditar la declaración de conflictos de interés (COI),
+
+00:12:53.052 --> 00:12:56.852
+los protocolos prerregistrados en ClinicalTrials.gov y el acceso
+
+00:12:56.852 --> 00:12:59.524
+independiente a datos brutos constituye deber
+
+00:12:59.524 --> 00:13:01.068
+básico de lectura crítica.
+
+00:13:01.508 --> 00:13:05.623
+Como miembro del Comité de Farmacia y Terapéutica hospitalario,
+
+00:13:05.623 --> 00:13:09.739
+el internista evalúa cada solicitud de inclusión con una matriz
+
+00:13:09.739 --> 00:13:13.201
+disciplinada: ¿cubre una necesidad no atendida real?,
+
+00:13:13.201 --> 00:13:16.729
+¿supera al mejor estándar actual en desenlaces duros?,
+
+00:13:16.729 --> 00:13:19.211
+¿cuál es su NNT, NNH y certeza GRADE?,
+
+00:13:19.211 --> 00:13:22.869
+¿cuenta con precio sostenible o alternativa biosimilar?,
+
+00:13:22.869 --> 00:13:27.181
+y ¿qué subgrupo específico tiene autorización de uso con criterios
+
+00:13:27.181 --> 00:13:29.532
+claros de suspensión si no responde?
+
+00:13:29.732 --> 00:13:33.509
+Esta gobernanza evita que la prescripción dependa de mercadotecnia
+
+00:13:33.509 --> 00:13:35.455
+o presiones individuales aisladas.
+
+00:13:35.895 --> 00:13:39.572
+Al pie de cama, trasladar el análisis crítico al paciente exige
+
+00:13:39.572 --> 00:13:43.015
+comunicación transparente y libre de manipulación numérica.
+
+00:13:43.215 --> 00:13:46.685
+Utilizar frecuencias naturales con el mismo denominador —por
+
+00:13:46.685 --> 00:13:50.560
+ejemplo, &#x27;de cada 100 pacientes como usted, 10 sufren el evento sin
+
+00:13:50.560 --> 00:13:52.295
+el fármaco y 8 con el fármaco,
+
+00:13:52.295 --> 00:13:56.170
+mientras 1 adicional presenta sangrado grave&#x27;— apoyadas en arreglos
+
+00:13:56.170 --> 00:13:59.756
+visuales de íconos duplica la comprensión frente a porcentajes
+
+00:13:59.756 --> 00:14:03.631
+relativos abstractos y facilita una toma de decisiones genuinamente
+
+00:14:03.631 --> 00:14:07.159
+compartida acorde con los valores y presupuesto del paciente.
+
+00:14:07.599 --> 00:14:10.853
+Dominar este último bloque te convierte en un internista de
+
+00:14:10.853 --> 00:14:13.721
+referencia capaz de combinar innovación y prudencia.
+
+00:14:13.921 --> 00:14:17.330
+No se trata de rechazar el progreso científico ni de abrazar
+
+00:14:17.330 --> 00:14:21.023
+acríticamente cada lanzamiento: el estándar R4 consiste en acoger
+
+00:14:21.023 --> 00:14:24.716
+con entusiasmo las terapias que demuestran valor clínico agregado
+
+00:14:24.716 --> 00:14:28.409
+contundente, mantener escepticismo constructivo ante subrogados e
+
+00:14:28.409 --> 00:14:31.761
+incierto beneficio neto y defender activamente la equidad y
+
+00:14:31.761 --> 00:14:33.806
+sostenibilidad del sistema de salud.
+
+00:14:34.246 --> 00:14:36.898
+Vamos a ponerlo a prueba en un caso.
+
+00:14:36.898 --> 00:14:39.550
+Comité de Farmacia y Terapéutica R4:
+
+00:14:39.550 --> 00:14:42.203
+auditando una innovación millonaria.
+
+00:14:42.623 --> 00:14:47.768
+Participas en el Comité de Farmacia y Terapéutica de tu hospital
+
+00:14:47.768 --> 00:14:52.431
+público para decidir si se incorpora un fármaco nuevo para
+
+00:14:52.431 --> 00:14:56.531
+insuficiencia cardiaca ($140,000 MXN/paciente/año).
+
+00:14:56.531 --> 00:15:01.355
+El folleto promocional presume &#x27;reducción de 33 % del riesgo
+
+00:15:01.355 --> 00:15:06.742
+relativo de hospitalización o muerte&#x27;. Al leer el artículo original
+
+00:15:06.742 --> 00:15:12.048
+(ensayo abierto, aprobado vía acelerada), notas eventos en 6 % con
+
+00:15:12.048 --> 00:15:16.068
+placebo vs 4 % con fármaco a 2 años, con p = 0.04,
+
+00:15:16.068 --> 00:15:20.410
+índice de fragilidad = 1 y 35 pérdidas en seguimiento,
+
+00:15:20.410 --> 00:15:24.510
+además de 2 % vs 1 % en evento adverso renal grave.
+
+00:15:24.510 --> 00:15:27.485
+¿Cuál es tu primer análisis numérico?
+
+00:15:28.185 --> 00:15:33.122
+Primera opción. Aprobarlo de inmediato porque una RRR de 33 %
+
+00:15:33.122 --> 00:15:37.574
+garantiza impacto revolucionario en todos los pacientes
+
+00:15:37.994 --> 00:15:44.329
+Segunda opción. Calcular RRA = 2 % (NNT = 50 a 2 años),
+
+00:15:44.329 --> 00:15:48.014
+ARI = 1 % (NNH = 100) y LHH = 2,
+
+00:15:48.014 --> 00:15:52.736
+señalando fragilidad estadística extrema,
+
+00:15:52.736 --> 00:15:56.421
+diseño abierto y riesgo de sesgo
+
+00:15:56.841 --> 00:16:03.838
+Opción 3. Reportar un NNT de 3 porque 100 / 33 = 3
+
+00:16:06.088 --> 00:16:08.554
+La segunda opción es la más adecuada.
+
+00:16:08.554 --> 00:16:12.952
+Lectura crítica sobresaliente: tradujiste el titular promocional a
+
+00:16:12.952 --> 00:16:17.218
+medidas absolutas y detectaste vulnerabilidad metodológica real.
+
+00:16:17.578 --> 00:16:23.105
+Caíste en la trampa de la RRR: nunca se aprueba un medicamento sin
+
+00:16:23.105 --> 00:16:27.209
+calcular RRA, NNT, NNH y revisar riesgo de sesgo.
+
+00:16:27.649 --> 00:16:33.611
+Error aritmético grave: el NNT se calcula como 100 / RRA (%),
+
+00:16:33.611 --> 00:16:36.543
+jamás dividiendo entre la RRR.
+
+00:16:36.983 --> 00:16:40.659
+El representante farmacéutico entrega un modelo económico
+
+00:16:40.659 --> 00:16:44.658
+patrocinado afirmando que el fármaco &#x27;vale la pena&#x27; usando una
+
+00:16:44.658 --> 00:16:48.593
+perspectiva social optimista y proyectando eficacia constante
+
+00:16:48.593 --> 00:16:52.398
+durante 20 años a partir de solo 2 años de estudio abierto.
+
+00:16:52.398 --> 00:16:54.978
+Con base en CHEERS 2022 y economía de la
+
+00:16:54.978 --> 00:16:56.977
+salud, ¿qué objeción presentas?
+
+00:16:57.677 --> 00:17:01.894
+Primera opción. Cuestionar el supuesto no probado de eficacia
+
+00:17:01.894 --> 00:17:05.627
+sostenida por 20 años, exigir análisis de sensibilidad
+
+00:17:05.627 --> 00:17:10.189
+probabilístico, verificar costos de eventos adversos y calcular el
+
+00:17:10.189 --> 00:17:13.922
+impacto presupuestario total (BIA) y costo-oportunidad
+
+00:17:14.342 --> 00:17:18.502
+Segunda opción. Aceptar cualquier modelo económico financiado por
+
+00:17:18.502 --> 00:17:22.021
+la industria porque los supuestos nunca cambian el ICER
+
+00:17:22.441 --> 00:17:26.776
+Opción 3. Solicitar que eliminen el denominador QALY y evalúen
+
+00:17:26.776 --> 00:17:31.111
+únicamente cuántas visitas médicas ahorra en la primera semana
+
+00:17:33.361 --> 00:17:37.727
+Me quedo con la primera opción. Evaluación farmacoeconómica de alto
+
+00:17:37.727 --> 00:17:42.093
+nivel: identifica los supuestos críticos que inflan artificialmente
+
+00:17:42.093 --> 00:17:43.266
+el QALY y el ICER.
+
+00:17:43.626 --> 00:17:47.426
+Ingenuo e incorrecto: variar el horizonte temporal o extrapolar
+
+00:17:47.426 --> 00:17:51.466
+eficacia sin sustento puede alterar el ICER por un factor de 3 a 5.
+
+00:17:51.906 --> 00:17:55.769
+Insuficiente: recortar el horizonte a una semana distorsiona por
+
+00:17:55.769 --> 00:17:59.029
+completo costos y desenlaces en enfermedades crónicas.
+
+00:17:59.469 --> 00:18:04.025
+Al revisar el presupuesto hospitalario confirmas que financiar este
+
+00:18:04.025 --> 00:18:07.970
+fármaco para toda la cohorte reduciría fondos para terapia
+
+00:18:07.970 --> 00:18:11.847
+fundacional (iSGLT2, ARNI, betabloqueadores) y enfermería
+
+00:18:11.847 --> 00:18:15.792
+especializada. El análisis por subgrupos preespecificado e
+
+00:18:15.792 --> 00:18:20.348
+interacción sólida sugiere mayor riesgo basal en pacientes en clase
+
+00:18:20.348 --> 00:18:23.137
+NYHA III con hospitalizaciones repetidas.
+
+00:18:23.137 --> 00:18:26.402
+¿Qué recomendación equilibrada emites al comité?
+
+00:18:27.102 --> 00:18:31.224
+Primera opción. Rechazar su uso masivo universal para proteger la
+
+00:18:31.224 --> 00:18:35.093
+terapia fundacional y, solo si se negocia precio o acuerdo de
+
+00:18:35.093 --> 00:18:39.280
+valor, restringirlo a un subgrupo piloto de máximo riesgo absoluto
+
+00:18:39.280 --> 00:18:43.149
+con reevaluación estricta y evidencia confirmatoria pendiente
+
+00:18:43.569 --> 00:18:48.314
+Segunda opción. Cortar el suministro de betabloqueadores e iSGLT2
+
+00:18:48.314 --> 00:18:52.841
+básicos para financiar el fármaco nuevo en todos los pacientes
+
+00:18:53.261 --> 00:18:57.618
+Opción 3. Prescribirlo libremente sin criterio ni seguimiento y
+
+00:18:57.618 --> 00:19:00.868
+declarar la deuda al final del ejercicio fiscal
+
+00:19:03.118 --> 00:19:06.831
+Me quedo con la primera opción. Decisión madura de justicia
+
+00:19:06.831 --> 00:19:10.796
+distributiva: protege el costo-oportunidad, prioriza la terapia
+
+00:19:10.796 --> 00:19:13.692
+fundacional y condiciona la innovación a valor
+
+00:19:13.692 --> 00:19:15.769
+clínico real y precio sostenible.
+
+00:19:16.129 --> 00:19:19.971
+Desastroso costo-oportunidad: retirar terapias fundacionales de
+
+00:19:19.971 --> 00:19:21.739
+altísimo beneficio comprobado
+
+00:19:21.739 --> 00:19:24.057
+aumentaría la mortalidad hospitalaria.
+
+00:19:24.497 --> 00:19:28.005
+Inviable financieramente e irresponsable ante los pacientes que
+
+00:19:28.005 --> 00:19:30.065
+dependen de los recursos compartidos.
+
+00:19:30.505 --> 00:19:35.966
+Dictamen ejemplar de nivel R4. Desmontaste la trampa de la RRR,
+
+00:19:35.966 --> 00:19:40.907
+calculaste NNT/NNH/LHH, auditaste supuestos CHEERS 2022 y
+
+00:19:40.907 --> 00:19:46.629
+defendiste el costo-oportunidad institucional sin cerrar la puerta
+
+00:19:46.629 --> 00:19:50.183
+a futuras negociaciones basadas en valor.
+
+00:19:50.543 --> 00:19:56.509
+Un fármaco experimental reduce la tasa de mortalidad a 5 años de
+
+00:19:56.509 --> 00:20:01.916
+2.0 % en placebo a 1.5 % en intervención. ¿Cuál es la RRR,
+
+00:20:01.916 --> 00:20:05.272
+la RRA y el NNT aproximado a 5 años?
+
+00:20:07.521 --> 00:20:18.870
+RRR 25 %, RRA 0.5 %, NNT 200. RRR = (2.0 - 1.5)/2.0 = 25 %; RRA =
+
+00:20:18.870 --> 00:20:29.870
+2.0 % - 1.5 % = 0.5 %; NNT = 100 / 0.5 = 200 pacientes tratados
+
+00:20:29.870 --> 00:20:36.505
+durante 5 años para evitar una muerte.
+
+00:20:36.865 --> 00:20:42.326
+Un medicamento evita 1 evento trombótico por cada 40 pacientes
+
+00:20:42.326 --> 00:20:47.699
+tratados (NNT = 40) pero causa 1 hemorragia mayor por cada 20
+
+00:20:47.699 --> 00:20:51.223
+pacientes tratados (NNH = 20) en 2 años.
+
+00:20:51.223 --> 00:20:55.275
+¿Cuál es el LHH y su interpretación cautelosa?
+
+00:20:57.525 --> 00:21:02.992
+LHH = 0.5; produce aproximadamente 2 hemorragias mayores por cada
+
+00:21:02.992 --> 00:21:07.871
+trombosis evitada, requiriendo ponderar gravedad clínica y
+
+00:21:07.871 --> 00:21:13.338
+generalmente desaconsejando su uso masivo. LHH = NNH / NNT = 20 /
+
+00:21:13.338 --> 00:21:18.553
+40 = 0.5, reflejando mayor frecuencia de daño que de beneficio
+
+00:21:18.553 --> 00:21:24.189
+salvo que la trombosis evitada sea mucho más grave que el sangrado.
+
+00:21:24.549 --> 00:21:29.002
+¿Cuál de las siguientes afirmaciones describe correctamente el
+
+00:21:29.002 --> 00:21:33.024
+&#x27;índice de fragilidad&#x27; en un ensayo clínico aleatorizado
+
+00:21:33.024 --> 00:21:33.958
+con p = 0.04?
+
+00:21:36.208 --> 00:21:40.217
+Un índice de fragilidad de 1 con 40 pérdidas de seguimiento revela
+
+00:21:40.217 --> 00:21:44.287
+que el resultado significativo es sumamente inestable y sensible al
+
+00:21:44.287 --> 00:21:48.296
+azar. Un Fragility Index muy bajo junto con abundantes pérdidas de
+
+00:21:48.296 --> 00:21:50.786
+seguimiento evidencia gran vulnerabilidad
+
+00:21:50.786 --> 00:21:53.338
+de la significancia estadística reportada.
+
+00:21:53.698 --> 00:21:58.401
+Un nuevo fármaco oncológico logra ganancia media de 0.25 QALY
+
+00:21:58.401 --> 00:22:03.259
+frente al estándar con un costo incremental de $500,000 MXN por
+
+00:22:03.259 --> 00:22:05.341
+paciente. ¿Cuál es su ICER?
+
+00:22:07.591 --> 00:22:13.565
+$2,000,000 MXN por QALY ganado. ICER = $500,000 / 0.25 = $2,000,000
+
+00:22:13.565 --> 00:22:19.361
+MXN por QALY ganado, cifra que exige escrutinio estricto frente a
+
+00:22:19.361 --> 00:22:23.195
+umbrales locales de disponibilidad a pagar.
+
+00:22:23.555 --> 00:22:26.999
+¿Cuál es la forma más transparente y comprensible de explicar el
+
+00:22:26.999 --> 00:22:29.366
+beneficio y riesgo de un tratamiento nuevo a
+
+00:22:29.366 --> 00:22:31.250
+un paciente en consulta compartida?
+
+00:22:33.500 --> 00:22:36.848
+Usar frecuencias naturales con igual denominador (ej.
+
+00:22:36.848 --> 00:22:40.953
+&#x27;de 100 pacientes como usted, 10 sufren el evento sin fármaco y 8
+
+00:22:40.953 --> 00:22:44.049
+con fármaco, y 1 sufre un efecto adverso grave&#x27;).
+
+00:22:44.049 --> 00:22:48.028
+Las frecuencias naturales con denominador idéntico maximizan la
+
+00:22:48.028 --> 00:22:51.755
+comprensión real del riesgo absoluto y facilitan decisiones
+
+00:22:51.755 --> 00:22:53.839
+alineadas a valores del paciente.
+
+00:22:54.199 --> 00:22:57.926
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:22:58.346 --> 00:23:02.532
+Innovación sin evaluación crítica es mercadotecnia; evaluación
+
+00:23:02.532 --> 00:23:06.515
+crítica sin apertura a los verdaderos avances es parálisis.
+
+00:23:06.515 --> 00:23:10.836
+Como internista R4, tu juicio equilibrado es el mayor garante de
+
+00:23:10.836 --> 00:23:13.200
+valor clínico, seguridad y equidad.

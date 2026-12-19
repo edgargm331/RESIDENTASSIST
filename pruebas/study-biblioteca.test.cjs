@@ -8,7 +8,8 @@ const temasR4 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/tyo-
 const temasMiR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r1-b' + n + '.json'));
 const temasMiR2 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r2-b' + n + '.json'));
 const temasMiR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r3-b' + n + '.json'));
-const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3];
+const temasMiR4 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r4-b' + n + '.json'));
+const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4];
 
 test('Biblioteca ordena por relevancia y busca cada término de forma independiente', () => {
   assert.equal(buscar(temas, 'ORTOPEDICA  historia')[0].tema.slug, 'evaluacion-historia-ortopedica');
@@ -37,6 +38,12 @@ test('Biblioteca ordena por relevancia y busca cada término de forma independie
   assert.equal(buscar(temas, 'hemofagocitica HLH Still')[0].tema.slug, 'mi-r3-b3-autoinflamatorias-hlh-igg4');
   assert.equal(buscar(temas, 'SCORTEN DRESS Stevens-Johnson')[0].tema.slug, 'mi-r3-b4-dermatologia-medicina-interna');
   assert.equal(buscar(temas, 'Choosing Wisely reingresos')[0].tema.slug, 'mi-r3-b7-calidad-medicina-valor');
+  assert.equal(buscar(temas, 'cardiorrenal hepatopulmonar')[0].tema.slug, 'mi-r4-b1-complicaciones-multisistemicas-cronicas');
+  assert.equal(buscar(temas, 'farmacogenomica BRCA')[0].tema.slug, 'mi-r4-b2-genetica-farmacogenomica');
+  assert.equal(buscar(temas, 'HL7 FHIR interoperabilidad')[0].tema.slug, 'mi-r4-b3-informatica-medica-ece');
+  assert.equal(buscar(temas, 'AMFE ACR causa-raiz')[0].tema.slug, 'mi-r4-b4-seguridad-gestion-riesgos');
+  assert.equal(buscar(temas, 'CONAMED arbitraje peritaje')[0].tema.slug, 'mi-r4-b5-marco-medico-legal-conamed');
+  assert.equal(buscar(temas, 'Mini-CEX mentoria')[0].tema.slug, 'mi-r4-b7-docencia-medica-estructurada');
   assert.deepEqual(buscar(temas, '¿?()'), []);
   assert.deepEqual(buscar(temas, 'Sinsentidoxzy'), []);
   assert(coincide('Trauma básico de extremidad superior', 'superior trauma'));
