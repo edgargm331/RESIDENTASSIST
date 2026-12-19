@@ -96,6 +96,9 @@ for (const b of ix.bancos || []) {
         " · **Enlace Assist:** " + (c.enlace_assist || "—") +
         " · **Etiquetas:** " + ((c.etiquetas && c.etiquetas.length) ? c.etiquetas.join(", ") : "—")
       );
+      if (c.origen) {
+        L.push("", "Viñeta y primer reactivo adaptados de [Resident Study · " + c.origen.pregunta + "](../../" + c.origen.ruta + ").");
+      }
       if (c.fuentes?.length) {
         L.push("", c.fuentes.map((url) => "[" + new URL(url).hostname + "](" + url + ")").join(" · "));
       }
