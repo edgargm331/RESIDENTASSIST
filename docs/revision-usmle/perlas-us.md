@@ -1,6 +1,6 @@
 # USMLE high-yield pearls (US guidelines)
 
-**Módulo:** srs · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/perlas-us.json` · **Perlas:** 50 · **Mazos:** 6
+**Módulo:** srs · **Estado:** Borrador · **Archivo:** `apps/usmle/data/perlas-us.json` · **Perlas:** 50 · **Mazos:** 6
 
 [← Volver al índice](LEEME.md)
 

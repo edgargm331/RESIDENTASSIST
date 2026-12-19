@@ -9,7 +9,7 @@
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 498 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
 | Resident Study | 15 módulos (120 temas) | 0 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
-| Bancos de preguntas (ENARM / USMLE / MIR) | 31 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
+| Bancos de preguntas (ENARM / USMLE / MIR) | 37 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
 | **Total plataforma** | — | **498** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
@@ -63,6 +63,12 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | usmle | `psych.json` | casos | borrador | 0 | [psych.md](revision-usmle/psych.md) |
 | usmle | `surg.json` | casos | borrador | 0 | [surg.md](revision-usmle/surg.md) |
 | usmle | `step1.json` | casos | borrador | 0 | [step1.md](revision-usmle/step1.md) |
+| usmle | `stepcardio.json` | casos | borrador | 0 | [stepcardio.md](revision-usmle/stepcardio.md) |
+| usmle | `stepvisceral.json` | casos | borrador | 0 | [stepvisceral.md](revision-usmle/stepvisceral.md) |
+| usmle | `stepdefense.json` | casos | borrador | 0 | [stepdefense.md](revision-usmle/stepdefense.md) |
+| usmle | `stepneuro.json` | casos | borrador | 0 | [stepneuro.md](revision-usmle/stepneuro.md) |
+| usmle | `stephormones.json` | casos | borrador | 0 | [stephormones.md](revision-usmle/stephormones.md) |
+| usmle | `stepfoundations.json` | casos | borrador | 0 | [stepfoundations.md](revision-usmle/stepfoundations.md) |
 | usmle | `perlas-us.json` | perlas | borrador | 0 | [perlas-us.md](revision-usmle/perlas-us.md) |
 | mir | `med.json` | casos | borrador | 0 | [med.md](revision-mir/med.md) |
 | mir | `cx.json` | casos | borrador | 0 | [cx.md](revision-mir/cx.md) |

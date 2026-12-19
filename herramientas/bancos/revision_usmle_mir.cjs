@@ -76,6 +76,9 @@ for (const b of ix.bancos || []) {
         " · **Guía:** " + (c.guia_ref || "—") +
         " · **Etiquetas:** " + ((c.etiquetas && c.etiquetas.length) ? c.etiquetas.join(", ") : "—")
       );
+      if (app === "usmle" && c.fuentes?.length) {
+        L.push("", c.fuentes.map((url) => "[" + new URL(url).hostname + "](" + url + ")").join(" · "));
+      }
       anota(c.id + " · guia_ref", c.guia_ref);
       anota(c.id + " · viñeta", c.vineta);
       L.push("");

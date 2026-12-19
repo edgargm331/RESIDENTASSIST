@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.7</span></h1>
+        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.8</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para tu examen">—</button>
@@ -504,9 +504,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (75 pruebas)</h4>
+              <h4>Autodiagnóstico (77 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, los bloques con candado, la bolsa de descanso, la calificación, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (75)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (77)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -514,9 +514,9 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.7</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.8</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
-            <p class="cfg-help">Contenido educativo original basado en guías vigentes de EE. UU. (ACC/AHA, ADA, USPSTF, CDC/ACIP, ACOG, AAP, IDSA y otras), citadas en cada pregunta, con nombres de medicamentos USAN. No sustituye el juicio clínico. No está afiliado ni avalado por la FSMB ni el NBME (USMLE® es marca registrada de ambos). Las preguntas son originales: no provienen del examen real ni de bancos comerciales. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
+            <p class="cfg-help">Contenido educativo original en inglés con referencias de ciencias básicas y guías clínicas de EE. UU. No sustituye el juicio clínico. No está afiliado ni avalado por la FSMB ni el NBME (USMLE® es marca registrada de ambos). Las preguntas son originales: no provienen del examen real ni de bancos comerciales. Los bancos se encuentran en revisión clínica. Las referencias externas requieren conexión.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
             <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
           </div>
@@ -528,7 +528,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">USMLE Assist v1.7 · Offline · Contenido aprobado</div>
+    <div class="app-foot">USMLE Assist v1.8 · Offline · Bancos en revisión clínica</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -661,7 +661,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const USMLE_CFG = { id: "usmle", version: "1.7", cacheName: "usmle-v1.7", prefix: "ra_v1_usmle_", tests: 75, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
+    const USMLE_CFG = { id: "usmle", version: "1.8", cacheName: "usmle-v1.8", prefix: "ra_v1_usmle_", tests: 77, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
     window.USMLE_CFG = USMLE_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.USMLESchema || null;
@@ -818,8 +818,7 @@
     function esMecanismo(c) { return c.reactivos.some((r) => r.enfoque === "mechanism" || r.enfoque === "pharmacotherapy"); }
     function casosStep(D, step) {
       const st = step || stepActivo();
-      const xs = (D && D.casos || []).filter((c) => c.step === st);
-      return xs.length ? xs : (D && D.casos || []);
+      return (D && D.casos || []).filter((c) => c.step === st);
     }
     function filtrarCasos(D, f, R) {
       return D.casos.filter((c) => {
@@ -848,7 +847,29 @@
     /* Reparto por disciplina: punto medio de los rangos oficiales del Step 2 CK (usmle.org: Medicine 55–65 %, Pediatrics 17–27 %,
        OB/GYN 10–20 %, Psychiatry 10–15 %, Surgery 5–15 %), normalizado a 100 %. */
     const DIST = { med: 0.50, peds: 0.19, obgyn: 0.13, psych: 0.10, surg: 0.08 };
-    const DIST_S1 = { cardiovascular: 0.12, respiratory: 0.10, renal_urinary: 0.10, gastrointestinal: 0.10, endocrine: 0.08, blood_lymph: 0.08, immune: 0.10, nervous: 0.09, multisystem: 0.06, musculoskeletal: 0.04, skin: 0.03, human_development: 0.03, male_repro: 0.02, behavioral: 0.02, biostat_epi: 0.02, social_sciences: 0.01 };
+    /* Step 1 tiene casos de una o dos preguntas. Emparejar los individuales permite
+       barajar sin separar viñetas ni rebasar el límite de 20 en los cortes de bloque. */
+    function simulacroStep1(pool, n, rnd) {
+      const pares = [], sueltos = [];
+      for (const c of barajar(pool, rnd)) {
+        const items = itemsDeCasos([c]);
+        if (items.length === 1) sueltos.push(items[0]);
+        else pares.push(items);
+      }
+      while (sueltos.length >= 2) pares.push(sueltos.splice(-2));
+      // Muestreo estratificado por el sistema del primer reactivo, con peso según el banco disponible.
+      const sistema = new Map(pool.map((c) => [c.id, c.sistema]));
+      pares.sort((a, b) => sistema.get(a[0].c).localeCompare(sistema.get(b[0].c)));
+      const cantidad = Math.min(Math.floor(n / 2), pares.length), elegidos = [];
+      for (let i = 0; i < cantidad; i++) {
+        const desde = Math.floor(i * pares.length / cantidad);
+        const hasta = Math.floor((i + 1) * pares.length / cantidad);
+        elegidos.push(pares[desde + Math.floor(rnd() * (hasta - desde))]);
+      }
+      const items = barajar(elegidos, rnd).flat();
+      if (items.length < n && sueltos.length) items.push(sueltos[0]);
+      return items;
+    }
     /* Formato USMLE 2026 (usmle.org):
        - Step 1 (desde 14 may 2026): 14 bloques de 30 min, hasta 20 preguntas/bloque, 280 preguntas, descanso mínimo 55 min, Pass/Fail.
        - Step 2 CK (desde 7 may 2026): 16 bloques de 30 min, hasta 20 preguntas/bloque, ~316 preguntas, descanso mínimo 55 min. */
@@ -858,15 +879,18 @@
       completo: { titulo: "Step 2 CK completo", step: "2ck", n: 316, bloques: 16, descanso: 55, dist: true, f: { step: "2ck" } },
       etica: { titulo: "Especial: ética y bioestadística", step: "2ck", n: 20, bloques: 1, descanso: 0, f: { step: "2ck", etica: true } },
       urg: { titulo: "Especial: urgencias", step: "2ck", n: 20, bloques: 1, descanso: 0, f: { step: "2ck", urg: true } },
-      s1_bloque: { titulo: "Bloque Step 1", step: "1", n: 20, bloques: 1, descanso: 0, distSis: true, f: { step: "1" } },
-      s1_medio: { titulo: "Medio día Step 1", step: "1", n: 140, bloques: 7, descanso: 25, distSis: true, f: { step: "1" } },
-      s1_completo: { titulo: "Step 1 completo", step: "1", n: 280, bloques: 14, descanso: 55, distSis: true, f: { step: "1" } },
+      s1_bloque: { titulo: "Bloque Step 1", step: "1", n: 20, bloques: 1, descanso: 0, f: { step: "1" } },
+      s1_medio: { titulo: "Medio día Step 1", step: "1", n: 140, bloques: 7, descanso: 25, f: { step: "1" } },
+      s1_completo: { titulo: "Step 1 completo", step: "1", n: 280, bloques: 14, descanso: 55, f: { step: "1" } },
       s1_mecanismo: { titulo: "Especial Step 1: mecanismos y fármaco", step: "1", n: 20, bloques: 1, descanso: 0, f: { step: "1", mecanismo: true } },
       s1_etica: { titulo: "Especial Step 1: bioestadística y ética", step: "1", n: 20, bloques: 1, descanso: 0, f: { step: "1", etica: true } }
     };
     function armarSimulacro(D, modo, n, rnd) {
       const M = MODOS[modo]; rnd = rnd || Math.random; n = n || M.n;
       const pool = filtrarCasos(D, M.f, {});
+      if (M.step === "1" && n % 2 === 0 && pool.every((c) => c.reactivos.length <= 2)) {
+        return simulacroStep1(pool, n, rnd);
+      }
       let grupos = [];
       const completarFalta = () => {
         const porCaso = {};
@@ -890,10 +914,6 @@
       if (M.dist) {
         const metas = cuotas(n, DIST);
         Object.keys(DIST).forEach((t) => { grupos = grupos.concat(tomar(pool.filter((c) => c.disciplina === t), metas[t], rnd)); });
-        completarFalta();
-      } else if (M.distSis) {
-        const metas = cuotas(n, DIST_S1);
-        Object.keys(DIST_S1).forEach((si) => { grupos = grupos.concat(tomar(pool.filter((c) => c.sistema === si), metas[si], rnd)); });
         completarFalta();
       } else {
         grupos = tomar(pool, n, rnd);
@@ -1225,7 +1245,7 @@
       }
       const c1 = D.casos.filter((c) => c.step === "1"), q1 = c1.reduce((a, c) => a + c.reactivos.length, 0);
       const c2 = D.casos.filter((c) => c.step === "2ck"), q2 = c2.reduce((a, c) => a + c.reactivos.length, 0);
-      h += '<div class="alert info" style="margin-top:14px">Contenido <b>aprobado</b> (9 dic 2026): Step 1 (' + c1.length + ' casos / ' + q1 + ' preguntas) · Step 2 CK (' + c2.length + ' casos / ' + q2 + ' preguntas) · ' + D.perlas.length + ' perlas.</div>';
+      h += '<div class="alert info" style="margin-top:14px">Bancos <b>en revisión clínica</b> · Step 1 (' + c1.length + ' casos / ' + q1 + ' preguntas) · Step 2 CK (' + c2.length + ' casos / ' + q2 + ' preguntas) · ' + D.perlas.length + ' perlas.</div>';
       $("hoy-body").innerHTML = h;
     }
 
@@ -1270,6 +1290,11 @@
       h += '<h4>Descarte de distractores</h4><ul lang="en">';
       let k = 0; r.opciones.forEach((o, j) => { if (j === r.correcta) return; h += "<li><b>" + LETRAS[j] + ")</b> " + rich(r.descarte_distractores[k++]) + "</li>"; });
       h += "</ul><h4>Referencia</h4><p>" + rich(c.guia_ref) + "</p>";
+      for (const url of c.fuentes || []) {
+        if (/^https:\/\/[a-z0-9.-]+\//i.test(url)) {
+          h += '<p><a class="assist-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Consultar ' + esc(new URL(url).hostname) + '</a></p>';
+        }
+      }
       h += '<div class="btn-stack"><button type="button" class="btn btn-ghost-gold" data-perla="' + esc(r.id) + '"><svg class="ic"><use href="#i-plus"/></svg>Agregar perla a mi mazo</button>';
       return h + "</div></div>";
     }
@@ -1517,7 +1542,7 @@
       const R = resp(), st = stepActivo(), isS1 = st === "1";
       $("casos-step-seg").innerHTML = stepSegHtml();
       $("casos-sub").textContent = isS1
-        ? "Viñetas de ciencias básicas integradas (Step 1) por sistema y mecanismo. Retroalimentación inmediata."
+        ? "Step 1 · 156 casos y 280 preguntas en revisión clínica. Filtra por sistema y consulta las explicaciones al responder."
         : "Viñetas clínicas en inglés (Step 2 CK), con explicación de cada opción y guía de EE. UU. citada.";
       $("f-prim-lbl").textContent = isS1 ? "Sistema" : "Disciplina";
       if (isS1) {

@@ -51,6 +51,12 @@
 | usmle | `perlas-us.json` | borrador | 0 | 0 | 56 |
 | usmle | `psych.json` | borrador | 4 | 4 | 0 |
 | usmle | `step1.json` | borrador | 36 | 40 | 0 |
+| usmle | `stepcardio.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepdefense.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepfoundations.json` | borrador | 20 | 40 | 0 |
+| usmle | `stephormones.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepneuro.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepvisceral.json` | borrador | 20 | 40 | 0 |
 | usmle | `surg.json` | borrador | 3 | 3 | 0 |
 | mir | `cx.json` | borrador | 4 | 4 | 0 |
 | mir | `gyo.json` | borrador | 4 | 4 | 0 |

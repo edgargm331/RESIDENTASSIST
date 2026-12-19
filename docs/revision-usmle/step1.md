@@ -1,6 +1,6 @@
 # Step 1 · Foundational Sciences & Organ Systems
 
-**Módulo:** stepone · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/step1.json` · **Casos:** 36 · **Preguntas:** 40
+**Módulo:** stepone · **Estado:** Borrador · **Archivo:** `apps/usmle/data/step1.json` · **Casos:** 36 · **Preguntas:** 40
 
 [← Volver al índice](LEEME.md)
 

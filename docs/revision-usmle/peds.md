@@ -1,6 +1,6 @@
 # Step 2 CK · Pediatrics
 
-**Módulo:** peds · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/peds.json` · **Casos:** 7 · **Preguntas:** 8
+**Módulo:** peds · **Estado:** Borrador · **Archivo:** `apps/usmle/data/peds.json` · **Casos:** 7 · **Preguntas:** 8
 
 [← Volver al índice](LEEME.md)
 

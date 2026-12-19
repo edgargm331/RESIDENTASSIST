@@ -1,6 +1,6 @@
 # Step 2 CK · Medicine (incl. biostatistics and ethics)
 
-**Módulo:** med · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/med.json` · **Casos:** 18 · **Preguntas:** 20
+**Módulo:** med · **Estado:** Borrador · **Archivo:** `apps/usmle/data/med.json` · **Casos:** 18 · **Preguntas:** 20
 
 [← Volver al índice](LEEME.md)
 

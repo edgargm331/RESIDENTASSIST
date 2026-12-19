@@ -1,6 +1,6 @@
 # Step 2 CK · Psychiatry
 
-**Módulo:** psych · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/usmle/data/psych.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** psych · **Estado:** Borrador · **Archivo:** `apps/usmle/data/psych.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 
