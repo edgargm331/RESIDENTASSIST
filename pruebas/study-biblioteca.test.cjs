@@ -9,7 +9,8 @@ const temasMiR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi
 const temasMiR2 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r2-b' + n + '.json'));
 const temasMiR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r3-b' + n + '.json'));
 const temasMiR4 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r4-b' + n + '.json'));
-const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4];
+const temasCxR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r1-b' + n + '.json'));
+const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4, ...temasCxR1];
 
 test('Biblioteca ordena por relevancia y busca cada término de forma independiente', () => {
   assert.equal(buscar(temas, 'ORTOPEDICA  historia')[0].tema.slug, 'evaluacion-historia-ortopedica');
@@ -44,6 +45,10 @@ test('Biblioteca ordena por relevancia y busca cada término de forma independie
   assert.equal(buscar(temas, 'AMFE ACR causa-raiz')[0].tema.slug, 'mi-r4-b4-seguridad-gestion-riesgos');
   assert.equal(buscar(temas, 'CONAMED arbitraje peritaje')[0].tema.slug, 'mi-r4-b5-marco-medico-legal-conamed');
   assert.equal(buscar(temas, 'Mini-CEX mentoria')[0].tema.slug, 'mi-r4-b7-docencia-medica-estructurada');
+  assert.equal(buscar(temas, 'ebb flow trauma')[0].tema.slug, 'cx-r1-b1-respuesta-metabolica-trauma');
+  assert.equal(buscar(temas, 'Strasberg vision critica')[0].tema.slug, 'cx-r1-b3-patologia-biliar-benigna');
+  assert.equal(buscar(temas, 'Lichtenstein hernia')[0].tema.slug, 'cx-r1-b4-hernia-inguinal-femoral');
+  assert.equal(buscar(temas, 'Parkland escarotomia')[0].tema.slug, 'cx-r1-b5-quemaduras-parkland-r1');
   assert.deepEqual(buscar(temas, '¿?()'), []);
   assert.deepEqual(buscar(temas, 'Sinsentidoxzy'), []);
   assert(coincide('Trauma básico de extremidad superior', 'superior trauma'));

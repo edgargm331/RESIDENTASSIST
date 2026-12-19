@@ -396,7 +396,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.28</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.29</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -552,9 +552,9 @@
 
         <div class="card">
           <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-            <h4>Autodiagnóstico (70 pruebas)</h4>
+            <h4>Autodiagnóstico (71 pruebas)</h4>
             <p class="cfg-help">Revisa el motor, el repaso espaciado, el respaldo y que cada tema cumpla el esquema. No toca tu avance real.</p>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (70)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (71)</button>
             <div id="selftest-summary" class="alert hidden"></div>
             <div id="selftest-output"></div>
           </div>
@@ -562,13 +562,13 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.28</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.29</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.28 · Offline · 120 temas aprobados · 280 videoclases (TyO R1–R4 · MI R1–R4)</div>
+    <div class="app-foot">Resident Study v1.29 · Offline · 120 temas aprobados · 315 videoclases (TyO R1–R4 · MI R1–R4 · Cx R1)</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -702,7 +702,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.28", cacheName: "study-v1.28", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 70, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.29", cacheName: "study-v1.29", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 71, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
