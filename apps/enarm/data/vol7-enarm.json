@@ -1,0 +1,2978 @@
+{
+  "schema_version": "1.1",
+  "modulo": "volsiete",
+  "titulo": "Volumen 7 — Medicina Interna y primer contacto",
+  "autor_responsable": "Equipo editorial de ENARM Assist",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos_seriados": [
+    {
+      "id": "enarm_volsiete_c001",
+      "troncal": "mi",
+      "subtema": "Inmovilidad tras caer en casa",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "World Guidelines for Falls Prevention and Management for Older Adults (Montero-Odasso et al.) (2022) · USPSTF Interventions to Prevent Falls in Community-Dwelling Older Adults (actualización) (2024)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/nephrology/acute-kidney-injury/rhabdomyolysis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/geri/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/geri/caidas-fractura-prevencion-geriatria.json",
+        "pregunta": "p3"
+      },
+      "vineta": "Hombre de 84 años encontrado en el piso de su departamento tras sufrir una caída unas 6 horas antes sin poder levantarse solo. Llega deshidratado, con dolor muscular generalizado en muslos y orina oscura.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c001_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué complicación metabólica y renal debe buscarse de inmediato?",
+          "opciones": [
+            "Iniciar alendronato en urgencias.",
+            "Únicamente darle paracetamol oral y mandarlo a casa.",
+            "Restringir líquidos por completo.",
+            "Rabdomiólisis (medir CPK sérica, creatinina y potasio) e hidratación IV cuidadosa guiada por estado cardiopulmonar."
+          ],
+          "correcta": 3,
+          "explicacion": "La compresión muscular prolongada en el suelo provoca necrosis muscular, mioglobinuria, hiperkalemia y lesión renal aguda.",
+          "descarte_distractores": [
+            "No es manejo agudo y está contraindicado si cae la función renal.",
+            "Ignora una rabdomiólisis con lesión renal aguda en curso.",
+            "Empeora el daño tubular renal por mioglobina."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c001_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "Mientras llegan los resultados, ¿qué trastorno por liberación del contenido muscular puede provocar arritmias tempranas?",
+          "opciones": [
+            "Hipofosfatemia",
+            "Hipopotasemia",
+            "Hiperpotasemia",
+            "Hipercalcemia"
+          ],
+          "correcta": 2,
+          "explicacion": "La rotura de miocitos libera potasio intracelular. Se vigilan potasio, función renal y ECG.",
+          "descarte_distractores": [
+            "También se libera fosfato de las células dañadas.",
+            "La destrucción muscular libera potasio al plasma.",
+            "En la fase inicial el calcio puede disminuir por depósito en el músculo lesionado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c002",
+      "troncal": "mi",
+      "subtema": "Caídas recurrentes en la comunidad",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "World Guidelines for Falls Prevention and Management for Older Adults (Montero-Odasso et al.) (2022) · USPSTF Interventions to Prevent Falls in Community-Dwelling Older Adults (actualización) (2024)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng249/chapter/Recommendations/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/geri/",
+      "etiquetas": [
+        "salud_publica"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/geri/caidas-fractura-prevencion-geriatria.json",
+        "pregunta": "p4"
+      },
+      "vineta": "Mujer de 76 años en consulta con dos caídas en los últimos 6 meses sin lesión grave, marcha lenta y miedo intenso a volver a caer. No tiene deficiencia de vitamina D ni enfermedad cardiaca activa.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c002_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es la medida preventiva con mayor evidencia para disminuir nuevas caídas?",
+          "opciones": [
+            "Prescribir alprazolam para quitarle el miedo a caer.",
+            "Dar vitamina D en megadosis mensual como única medida.",
+            "Recomendarle que no salga nunca de su sillón para evitar tropiezos.",
+            "Programa supervisado de ejercicio enfocado en equilibrio y fortalecimiento funcional (como programa Otago o Tai Chi), junto con revisión de fármacos y entorno."
+          ],
+          "correcta": 3,
+          "explicacion": "El ejercicio específico de equilibrio y fuerza es el pilar preventivo respaldado por todas las guías vigentes.",
+          "descarte_distractores": [
+            "Las benzodiacepinas son una causa directa de caídas y fracturas de cadera.",
+            "USPSTF 2024 no recomienda vitamina D sola sin deficiencia para prevenir caídas.",
+            "El sedentarismo por miedo a caer empeora la debilidad y multiplica el riesgo futuro."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c002_r2",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "Durante la visita domiciliaria se encuentran tapetes sueltos en el trayecto al baño. ¿Qué intervención complementa el programa físico?",
+          "opciones": [
+            "Prohibir que salga del domicilio",
+            "Indicar reposo la mayor parte del día",
+            "Retirarlos y mejorar la iluminación nocturna",
+            "Entregar calzado de suela lisa"
+          ],
+          "correcta": 2,
+          "explicacion": "Corregir obstáculos en las rutas habituales reduce exposiciones evitables y favorece la movilidad segura.",
+          "descarte_distractores": [
+            "El riesgo identificado está también dentro de casa.",
+            "La inactividad acelera la pérdida de fuerza.",
+            "Una suela con poco agarre favorece resbalones."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c003",
+      "troncal": "mi",
+      "subtema": "Mareo al levantarse",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "World Guidelines for Falls Prevention and Management for Older Adults (Montero-Odasso et al.) (2022) · USPSTF Interventions to Prevent Falls in Community-Dwelling Older Adults (actualización) (2024)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng249/chapter/Recommendations/",
+        "https://www.nice.org.uk/guidance/ng136/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/geri/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/geri/caidas-fractura-prevencion-geriatria.json",
+        "pregunta": "p6"
+      },
+      "vineta": "Hombre de 75 años cuya presión arterial en decúbito es de 138/82 mmHg y al minuto de ponerse de pie desciende a 108/66 mmHg acompañado de sensación de mareo.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c003_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cómo se interpreta esta medición?",
+          "opciones": [
+            "Respuesta fisiológica completamente normal.",
+            "Indicación de agregar furosemida 40 mg diarios.",
+            "Hipotensión ortostática positiva (caída >=20 mmHg sistólica y >=10 mmHg diastólica); revisar medicamentos, hidratación y maniobras de incorporación lenta.",
+            "Crisis hipertensiva."
+          ],
+          "correcta": 2,
+          "explicacion": "Cumple ambos umbrales diagnósticos de hipotensión ortostática y explica riesgo alto de caída.",
+          "descarte_distractores": [
+            "Un descenso de 30/16 mmHg con síntomas es claramente patológico.",
+            "La depleción de volumen empeoraría drásticamente el ortostatismo.",
+            "Es hipotensión postural."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c003_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Si requiere ajustar antihipertensivos, ¿qué medición debe guiar la meta por la caída sintomática observada?",
+          "opciones": [
+            "Presión supina exclusivamente",
+            "Presión arterial de pie",
+            "Presión tomada tras ejercicio intenso",
+            "Frecuencia cardiaca en reposo"
+          ],
+          "correcta": 1,
+          "explicacion": "Ante una caída postural significativa, NICE recomienda guiar el tratamiento por la presión en bipedestación para reducir la hipoperfusión sintomática.",
+          "descarte_distractores": [
+            "Pasaría por alto la caída de presión con los cambios de posición.",
+            "La respuesta al esfuerzo no reproduce la prueba ortostática.",
+            "Aporta información sobre el pulso pero no cuantifica la presión al levantarse."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c004",
+      "troncal": "mi",
+      "subtema": "Insomnio y tratamiento crónico",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "American Geriatrics Society (AGS) Updated Beers Criteria for Potentially Inappropriate Medication Use in Older Adults (2023) · STOPP/START criteria version 3 for potentially inappropriate prescribing in older people (O'Mahony et al.) (2023)",
+      "fuentes": [
+        "https://www.healthinaging.org/tools-and-tips/learn-more-alternatives-medications-listed-ags-beers-criteriar-potentially"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/geri/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/geri/polifarmacia-criterios-beers-stopp.json",
+        "pregunta": "p4"
+      },
+      "vineta": "Mujer de 81 años que ha tomado alprazolam 1 mg todas las noches durante 6 años para dormir. Está convencida de querer dejarlo tras leer sobre caídas.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c004_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cómo debe realizarse la suspensión segura del alprazolam?",
+          "opciones": [
+            "Suspenderlo de golpe hoy mismo sin seguimiento.",
+            "Sustituirlo por diazepam 10 mg cada 8 horas.",
+            "Reducción gradual escalonada a lo largo de semanas (por ejemplo disminuir 10–25 % cada 1–2 semanas) acompañada de medidas conductuales para insomnio y vigilancia.",
+            "Sustituirlo por difenhidramina 50 mg diarios."
+          ],
+          "correcta": 2,
+          "explicacion": "Suspender abruptamente una benzodiacepina usada por años provoca abstinencia grave, ansiedad de rebote, delirium o convulsiones.",
+          "descarte_distractores": [
+            "Riesgo alto de síndrome de abstinencia.",
+            "El diazepam tiene vida media larguísima en ancianos y aún mayor acumulación.",
+            "La difenhidramina también es fuertemente inapropiada según Beers."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c004_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "Si deja el fármaco de manera abrupta y presenta temblor e inquietud, ¿qué complicación grave debe vigilarse?",
+          "opciones": [
+            "Depresión respiratoria por acumulación",
+            "Rigidez por bloqueo dopaminérgico",
+            "Crisis colinérgica",
+            "Convulsiones por abstinencia"
+          ],
+          "correcta": 3,
+          "explicacion": "Tras uso prolongado, el retiro brusco de una benzodiacepina puede desencadenar hiperexcitabilidad grave.",
+          "descarte_distractores": [
+            "Sugiere exceso de sedante y suele acompañarse de somnolencia.",
+            "El alprazolam no es antagonista D2.",
+            "Se acompañaría de miosis y secreciones abundantes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c005",
+      "troncal": "mi",
+      "subtema": "Rigidez de aparición reciente",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "American Geriatrics Society (AGS) Updated Beers Criteria for Potentially Inappropriate Medication Use in Older Adults (2023) · STOPP/START criteria version 3 for potentially inappropriate prescribing in older people (O'Mahony et al.) (2023)",
+      "fuentes": [
+        "https://www.healthinaging.org/tools-and-tips/learn-more-alternatives-medications-listed-ags-beers-criteriar-potentially"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/geri/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/geri/polifarmacia-criterios-beers-stopp.json",
+        "pregunta": "p7"
+      },
+      "vineta": "Hombre de 77 años que consulta por rigidez simétrica de brazos, marcha a pasos cortos y temblor leve desde hace 6 semanas. Lleva 2 meses tomando metoclopramida 10 mg cada 8 horas por dispepsia.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c005_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la causa más probable y el primer paso terapéutico?",
+          "opciones": [
+            "Parkinsonismo inducido por metoclopramida; suspender metoclopramida y reevaluar evolución antes de iniciar fármacos antiparkinsonianos (evitar cascada de prescripción).",
+            "Agregar levodopa-carbidopa sin suspender metoclopramida.",
+            "Subir metoclopramida a 20 mg cada 6 horas.",
+            "Agregar haloperidol para el temblor."
+          ],
+          "correcta": 0,
+          "explicacion": "La metoclopramida bloquea receptores D2 centrales y produce parkinsonismo reversible tras su retiro (aunque la discinesia tardía puede persistir).",
+          "descarte_distractores": [
+            "Es el ejemplo clásico de cascada de prescripción.",
+            "Agrava los síntomas extrapiramidales.",
+            "Empeora intensamente el bloqueo dopaminérgico."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c005_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué acción farmacológica explica el cuadro motor?",
+          "opciones": [
+            "Activación de receptores opioides mu",
+            "Agonismo dopaminérgico directo",
+            "Inhibición de la acetilcolinesterasa",
+            "Antagonismo de receptores D2"
+          ],
+          "correcta": 3,
+          "explicacion": "Al bloquear receptores dopaminérgicos en la vía nigroestriada, la metoclopramida puede producir síntomas extrapiramidales.",
+          "descarte_distractores": [
+            "Se asocia sobre todo con analgesia, miosis y sedación.",
+            "Tiende a mejorar la bradicinesia por déficit dopaminérgico.",
+            "Aumenta el tono colinérgico por otro mecanismo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c006",
+      "troncal": "mi",
+      "subtema": "Prurito tratado sin receta",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "American Geriatrics Society (AGS) Updated Beers Criteria for Potentially Inappropriate Medication Use in Older Adults (2023) · STOPP/START criteria version 3 for potentially inappropriate prescribing in older people (O'Mahony et al.) (2023)",
+      "fuentes": [
+        "https://www.healthinaging.org/tools-and-tips/learn-more-alternatives-medications-listed-ags-beers-criteriar-potentially"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/geri/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/geri/polifarmacia-criterios-beers-stopp.json",
+        "pregunta": "p8"
+      },
+      "vineta": "Mujer de 83 años con prurito leve estacional en piernas que compró clorfenamina en farmacia y desde hace 3 días presenta boca seca, confusión nocturna y dificultad para orinar.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c006_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "¿Qué propiedad farmacológica explica este cuadro agudo?",
+          "opciones": [
+            "Déficit de dopamina por antihistamínico de segunda generación.",
+            "Toxicidad por vitamina C.",
+            "Efecto betabloqueador selectivo.",
+            "Efecto anticolinérgico potente de los antihistamínicos de primera generación (clorfenamina); suspenderlo y usar emolientes o antihistamínico de segunda generación no sedante si se requiere."
+          ],
+          "correcta": 3,
+          "explicacion": "Los criterios de Beers prohíben antihistamínicos de primera generación en adultos mayores por toxicidad anticolinérgica central y periférica.",
+          "descarte_distractores": [
+            "Los de segunda generación casi no cruzan barrera hematoencefálica.",
+            "Sin relación.",
+            "La clorfenamina no es betabloqueador."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c006_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "¿Qué hallazgo adicional concuerda con el mecanismo de los síntomas?",
+          "opciones": [
+            "Diarrea acuosa",
+            "Sialorrea intensa",
+            "Globo vesical",
+            "Miosis bilateral"
+          ],
+          "correcta": 2,
+          "explicacion": "El bloqueo muscarínico reduce la contracción del detrusor y favorece la retención urinaria.",
+          "descarte_distractores": [
+            "El bloqueo muscarínico reduce la motilidad intestinal.",
+            "La secreción salival suele disminuir.",
+            "La inhibición parasimpática ocular favorece midriasis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c007",
+      "troncal": "mi",
+      "subtema": "Antecedentes de ánimo elevado",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG222 Depression in adults: treatment and management (2022) · ACP Clinical Guidelines: Nonpharmacologic and Pharmacologic Treatments of Adults in the Acute Phase of Major Depressive Disorder (2023)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/NG222/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/depresion-ansiedad-primer-contacto.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Hombre de 28 años que consulta por episodio depresivo actual. Al interrogar antecedentes refiere que hace un año pasó dos semanas durmiendo 2 horas al día, sintiéndose «invencible», gastando todos sus ahorros y hablando sin parar antes de caer nuevamente en depresión.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c007_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Por qué es crítico ese antecedente antes de recetar fluoxetina sola?",
+          "opciones": [
+            "No tiene ninguna importancia porque fue hace un año.",
+            "Indica que necesita doble dosis de fluoxetina 80 mg/día desde hoy.",
+            "Debe tratarse solo con alprazolam diario.",
+            "Sugiere trastorno bipolar; iniciar un antidepresivo en monoterapia puede desencadenar viraje maníaco o episodio mixto, por lo que requiere valoración psiquiátrica y estabilizador del ánimo."
+          ],
+          "correcta": 3,
+          "explicacion": "El tamizaje de hipomanía/manía previa antes de dar un ISRS es una regla de oro en primer contacto.",
+          "descarte_distractores": [
+            "Un episodio previo de manía/hipomanía establece diagnóstico de trastorno bipolar.",
+            "Agravaría gravemente el riesgo de manía aguda.",
+            "Inadecuado e ineficaz para estabilizar trastorno bipolar."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c007_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Antes de decidir el lugar de atención durante la fase depresiva, ¿qué debe preguntarse directamente?",
+          "opciones": [
+            "Preferencia de horario para la consulta",
+            "Antecedente familiar de insomnio aislado",
+            "Lateralidad de la cefalea previa",
+            "Ideas de muerte, intención y plan suicida"
+          ],
+          "correcta": 3,
+          "explicacion": "La evaluación del riesgo actual permite organizar protección y referencia urgente ante peligro inmediato.",
+          "descarte_distractores": [
+            "Ayuda a programar citas sin estimar seguridad inmediata.",
+            "El riesgo inmediato exige explorar la situación personal actual.",
+            "Carece de relación directa con el riesgo conductual actual."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c008",
+      "troncal": "mi",
+      "subtema": "Síntomas tras interrumpir un antidepresivo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG222 Depression in adults: treatment and management (2022) · ACP Clinical Guidelines: Nonpharmacologic and Pharmacologic Treatments of Adults in the Acute Phase of Major Depressive Disorder (2023)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/NG222/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/depresion-ansiedad-primer-contacto.json",
+        "pregunta": "p5"
+      },
+      "vineta": "Mujer de 46 años con antecedente de depresión tratada con venlafaxina 150 mg/día. A los 4 meses se siente bien y decide suspenderla abruptamente el fin de semana; hoy acude con mareo intenso, sensación de «toques eléctricos» en cabeza, náusea e irritabilidad.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c008_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué presenta la paciente y cómo se maneja?",
+          "opciones": [
+            "Recaída instantánea de esquizofrenia.",
+            "Alergia tardía a la venlafaxina; prohibirla para siempre.",
+            "Dar haloperidol IV.",
+            "Síndrome de discontinuación por suspensión brusca de venlafaxina; reintroducir y planear descenso lento y gradual tras completar el tiempo de mantenimiento recomendado."
+          ],
+          "correcta": 3,
+          "explicacion": "La venlafaxina (junto con paroxetina) tiene vida media corta y produce síndrome de discontinuación intenso si no se reduce gradualmente; además 4 meses es poco tiempo para suspender.",
+          "descarte_distractores": [
+            "Las descargas tipo eléctricas, mareo y náusea tras suspender venlafaxina son típicas de discontinuación.",
+            "No es alergia sino síntoma por retiro brusco.",
+            "Totalmente injustificado."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c008_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "dificil",
+          "pregunta": "Si la retirada causa síntomas intensos y se han descartado otras causas, ¿qué opción contempla NICE?",
+          "opciones": [
+            "Reintroducir el medicamento y después reducirlo más lentamente",
+            "Tomar dosis dobles en días alternos",
+            "Añadir de inmediato un segundo antidepresivo",
+            "Reiniciar y volver a interrumpir al día siguiente"
+          ],
+          "correcta": 0,
+          "explicacion": "En retirada intensa puede retomarse la dosis previa bajo vigilancia. Una vez resueltos los síntomas se ensayan reducciones menores.",
+          "descarte_distractores": [
+            "Las fluctuaciones favorecen síntomas con venlafaxina.",
+            "No corrige de manera predecible la retirada y añade interacciones.",
+            "Repetir el descenso brusco puede reproducir los síntomas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c009",
+      "troncal": "mi",
+      "subtema": "Ánimo bajo tras una mudanza",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG222 Depression in adults: treatment and management (2022) · ACP Clinical Guidelines: Nonpharmacologic and Pharmacologic Treatments of Adults in the Acute Phase of Major Depressive Disorder (2023)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/NG222/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/depresion-ansiedad-primer-contacto.json",
+        "pregunta": "p8"
+      },
+      "vineta": "Hombre de 29 años que cumple criterios de depresión leve tras cambio de ciudad hace 3 semanas (PHQ-9 de 10 puntos), sin ideación suicida, sin incapacidad laboral grave y con buena red de apoyo.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c009_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es la opción inicial preferida según NICE NG222 (2022) y ACP (2023)?",
+          "opciones": [
+            "Internamiento psiquiátrico involuntario.",
+            "No volver a citarlo nunca.",
+            "Combinación de venlafaxina + quetiapina + clonazepam.",
+            "Terapia psicológica basada en evidencia (cognitivo-conductual o activación conductual), ejercicio físico regular y seguimiento cercano antes de iniciar fármacos de rutina."
+          ],
+          "correcta": 3,
+          "explicacion": "En depresión leve las guías priorizan intervenciones psicosociales y psicoterapia, reservando fármacos si no mejora o prefiere farmacoterapia tras decisión compartida.",
+          "descarte_distractores": [
+            "Sin riesgo grave ni inminente está completamente injustificado.",
+            "Debe vigilarse evolución por si progresa a depresión moderada.",
+            "Sobretratamiento grave para un cuadro leve."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c009_r2",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "Si prefiere vigilancia activa, sin señales de alarma, ¿cuándo conviene reevaluarlo según NICE?",
+          "opciones": [
+            "Solo al perder la capacidad de trabajar",
+            "Dentro de 2 a 4 semanas",
+            "Una vez al año",
+            "En seis meses"
+          ],
+          "correcta": 1,
+          "explicacion": "Se acuerdan una revisión cercana y vías de contacto si los síntomas empeoran antes.",
+          "descarte_distractores": [
+            "La progresión puede detectarse antes de la incapacidad.",
+            "Es insuficiente para vigilar un episodio activo.",
+            "Difiere demasiado la detección de deterioro."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c010",
+      "troncal": "mi",
+      "subtema": "Hiperglucemia en estudios de rutina",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "American Diabetes Association (ADA): Standards of Care in Diabetes (2025) · KDIGO Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease (2022)",
+      "fuentes": [
+        "https://diabetesjournals.org/care/article-split/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/diabetes-mellitus-tipo-2-control.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 51 años asintomática que acude con laboratorio de rutina: glucosa en ayuno de 132 mg/dL y HbA1c de 6.8 % en la misma muestra.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c010_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la conclusión diagnóstica correcta?",
+          "opciones": [
+            "Debe iniciarse insulina intravenosa urgente.",
+            "Es prediabetes porque la glucosa no supera 200 mg/dL.",
+            "Se confirma diagnóstico de diabetes mellitus tipo 2 porque dos pruebas diferentes están por encima del umbral en la muestra.",
+            "Descartar diabetes y repetir en 5 años."
+          ],
+          "correcta": 2,
+          "explicacion": "Cuando dos pruebas distintas (ayuno ≥126 mg/dL y HbA1c ≥6.5 %) superan el umbral diagnóstico, se confirma diabetes sin necesidad de demorar el diagnóstico.",
+          "descarte_distractores": [
+            "Está asintomática y con hiperglucemia leve.",
+            "El umbral de ayuno es ≥126 mg/dL y el de HbA1c es ≥6.5 %; 200 mg/dL aplica para poscarga o causal con síntomas.",
+            "Retrasaría el tratamiento de una diabetes ya confirmada."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c010_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "dificil",
+          "pregunta": "Si después se identifica hemólisis crónica, ¿qué prueba es más fiable para verificar la clasificación glucémica?",
+          "opciones": [
+            "Glucosa plasmática en ayuno repetida",
+            "Insulina basal aislada",
+            "Otra HbA1c por el mismo método",
+            "Glucosuria cualitativa"
+          ],
+          "correcta": 0,
+          "explicacion": "La menor supervivencia eritrocitaria puede reducir artificialmente la HbA1c. Conviene utilizar criterios de glucosa plasmática.",
+          "descarte_distractores": [
+            "No tiene un punto de corte diagnóstico para diabetes.",
+            "La interferencia proviene de la vida del eritrocito.",
+            "Depende del umbral renal y del estado de hidratación."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c011",
+      "troncal": "mi",
+      "subtema": "Parestesias durante el seguimiento de diabetes",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "American Diabetes Association (ADA): Standards of Care in Diabetes (2025) · KDIGO Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease (2022)",
+      "fuentes": [
+        "https://www.gov.uk/drug-safety-update/metformin-and-reduced-vitamin-b12-levels-new-advice-for-monitoring-patients-at-risk"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/diabetes-mellitus-tipo-2-control.json",
+        "pregunta": "p7"
+      },
+      "vineta": "Mujer de 53 años con diabetes tipo 2 de 7 años de evolución en tratamiento con metformina 2,000 mg/día desde hace 6 años. Refiere parestesias simétricas en ambos pies desde hace meses y su biometría hemática muestra hemoglobina de 10.8 g/dL con VCM de 106 fL.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c011_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué deficiencia nutricional relacionada con su fármaco debe descartarse antes de atribuir todo a neuropatía diabética?",
+          "opciones": [
+            "Deficiencia de vitamina K.",
+            "Deficiencia de vitamina B12 asociada al uso prolongado de metformina.",
+            "Intoxicación por hierro.",
+            "Deficiencia de vitamina C."
+          ],
+          "correcta": 1,
+          "explicacion": "La metformina reduce la absorción ileal de vitamina B12; la anemia macrocítica y las parestesias obligan a medirla y reponerla.",
+          "descarte_distractores": [
+            "No causa anemia macrocítica ni neuropatía periférica.",
+            "No es efecto de la metformina.",
+            "No explica la macrocitosis inducida por metformina."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c011_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué hallazgo neurológico apoya compromiso de cordones posteriores por esta carencia?",
+          "opciones": [
+            "Pérdida de vibración y sentido de posición",
+            "Parálisis facial periférica aislada",
+            "Hemianopsia homónima",
+            "Afasia motora aislada"
+          ],
+          "correcta": 0,
+          "explicacion": "La deficiencia de cobalamina puede afectar la propiocepción y causar ataxia sensitiva incluso sin anemia marcada.",
+          "descarte_distractores": [
+            "Localiza al séptimo par craneal.",
+            "Orienta a la vía visual retroquiasmática.",
+            "Sugiere una lesión cortical del hemisferio dominante."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c012",
+      "troncal": "mi",
+      "subtema": "Acidosis con glucemia moderada",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "American Diabetes Association (ADA): Standards of Care in Diabetes (2025) · KDIGO Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease (2022)",
+      "fuentes": [
+        "https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/diabetes-mellitus-tipo-2-control.json",
+        "pregunta": "p9"
+      },
+      "vineta": "Mujer de 50 años con diabetes tipo 2 que toma dapagliflozina 10 mg/día y metformina 1,000 mg cada 12 horas. Acude a urgencias por pielonefritis con fiebre, intolerancia a la vía oral durante 36 horas y glucosa capilar de 162 mg/dL, pero con bicarbonato bajo y cetonemia elevada.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c012_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué complicación asociada a iSGLT2 debe sospecharse pese a la glucosa moderada?",
+          "opciones": [
+            "Cetoacidosis diabética euglucémica; suspender dapagliflozina y metformina, hidratar con solución IV, administrar insulina IV y tratar la infección.",
+            "Descartar cetoacidosis porque la glucosa es menor de 250 mg/dL.",
+            "Dar solo glucosa oral sin hidratación ni insulina.",
+            "Duplicar la dosis de dapagliflozina."
+          ],
+          "correcta": 0,
+          "explicacion": "Los iSGLT2 pueden enmascarar la hiperglucemia extrema durante una cetoacidosis desencadenada por infección o ayuno.",
+          "descarte_distractores": [
+            "Justo ese es el error clásico en la cetoacidosis euglucémica por iSGLT2.",
+            "La cetoacidosis requiere insulina e hidratación intravenosa.",
+            "Agravaría la cetogénesis y la deshidratación."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c012_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué medición permite seguir directamente la desaparición de la cetosis?",
+          "opciones": [
+            "Beta-hidroxibutirato en sangre",
+            "Cetonas urinarias semicuantitativas",
+            "Hemoglobina glucosilada",
+            "Glucosa capilar aislada"
+          ],
+          "correcta": 0,
+          "explicacion": "Es el principal cetoácido circulante en la fase aguda. Su descenso, junto con la corrección de la acidosis, permite evaluar resolución.",
+          "descarte_distractores": [
+            "Detectan acetoacetato y pueden seguir positivas durante la recuperación.",
+            "Refleja semanas de exposición glucémica.",
+            "Puede estar cerca del rango normal aun con cetosis significativa."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c013",
+      "troncal": "mi",
+      "subtema": "Tamiz renal en diabetes",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (2024)",
+      "fuentes": [
+        "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf",
+        "https://platiica.economia.gob.mx/normalizacion/nom-015-ssa2-2010/",
+        "https://platiica.economia.gob.mx/normalizacion/nom-030-ssa2-2009/"
+      ],
+      "nom_ref": "NOM-015-SSA2-2010 / NOM-030-SSA2-2009 (marco mexicano de detección renal en diabetes e hipertensión) (2010)",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [
+        "gpc_nom"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/enfermedad-renal-cronica-tamizaje-primer-contacto.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 54 años con diabetes tipo 2 e hipertensión arterial de 8 años de evolución. Su médico solo le pide creatinina sérica anual (hoy 0.85 mg/dL, TFGe 82 mL/min) y un examen general de orina con tira negativa para proteínas.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c013_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Qué prueba falta para un tamizaje renal correcto?",
+          "opciones": [
+            "Biopsia renal percutánea de rutina.",
+            "Ninguna, con creatinina de 0.85 mg/dL se descarta daño renal.",
+            "Relación albúmina/creatinina en muestra aislada de orina (RAC), ya que la tira ordinaria no detecta albuminuria moderada temprana (30–300 mg/g).",
+            "Tomografía con contraste IV cada año."
+          ],
+          "correcta": 2,
+          "explicacion": "La albuminuria A2 es frecuentemente el primer marcador de nefropatía diabética cuando la TFGe aún es normal.",
+          "descarte_distractores": [
+            "No está indicada en tamizaje.",
+            "Error clásico que retrasa la nefroprotección.",
+            "Exposición innecesaria a radiación y contraste."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c013_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "El índice solicitado es de 185 mg/g en dos muestras válidas. ¿A qué categoría KDIGO corresponde?",
+          "opciones": [
+            "A3",
+            "A1",
+            "G3a",
+            "A2"
+          ],
+          "correcta": 3,
+          "explicacion": "La albuminuria moderadamente aumentada se sitúa entre 30 y 300 mg/g.",
+          "descarte_distractores": [
+            "Requiere albuminuria por encima de 300 mg/g.",
+            "Corresponde a valores menores de 30 mg/g.",
+            "La categoría G depende de la filtración glomerular."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c014",
+      "troncal": "mi",
+      "subtema": "Filtración reducida tras diarrea",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (2024)",
+      "fuentes": [
+        "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/enfermedad-renal-cronica-tamizaje-primer-contacto.json",
+        "pregunta": "p3"
+      },
+      "vineta": "Mujer de 58 años sin síntomas urinarios a quien se le detecta por primera vez en consulta una TFGe de 55 mL/min/1.73 m² después de un cuadro de gastroenteritis leve con deshidratación, sin estudios previos.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c014_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Puede diagnosticarse ya enfermedad renal crónica definitiva hoy mismo?",
+          "opciones": [
+            "No repetir jamás el estudio.",
+            "No todavía; se debe hidratar/recuperar volemia, evitar nefrotóxicos y repetir TFGe y RAC para confirmar si la alteración persiste más de 3 meses.",
+            "Prescribir metformina 2,550 mg y ketorolaco.",
+            "Sí, enviar de inmediato a colocación de catéter de hemodiálisis mañana."
+          ],
+          "correcta": 1,
+          "explicacion": "Un descenso agudo transitorio por depleción de volumen puede ser lesión prerrenal reversible; la ERC exige cronicidad >3 meses.",
+          "descarte_distractores": [
+            "Debe verificarse recuperación o confirmación a los 3 meses.",
+            "El ketorolaco empeoraría la lesión prerrenal.",
+            "TFGe de 55 no requiere diálisis ni está confirmada cronicidad."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c014_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Tras corregir la deshidratación se repiten los estudios. Sin otros antecedentes, ¿qué evolución documentaría cronicidad?",
+          "opciones": [
+            "Normalización completa en una semana",
+            "La misma cifra a las seis horas",
+            "Un episodio aislado de orina concentrada",
+            "TFGe menor de 60 persistente durante al menos tres meses"
+          ],
+          "correcta": 3,
+          "explicacion": "KDIGO exige persistencia de la alteración funcional o estructural para establecer enfermedad renal crónica.",
+          "descarte_distractores": [
+            "Favorece un componente reversible.",
+            "Documenta persistencia breve, compatible con un proceso agudo.",
+            "Puede deberse al déficit de agua."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c015",
+      "troncal": "mi",
+      "subtema": "Edema facial y hematuria",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (2024)",
+      "fuentes": [
+        "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/enfermedad-renal-cronica-tamizaje-primer-contacto.json",
+        "pregunta": "p6"
+      },
+      "vineta": "Mujer de 48 años previamente sana que acude por edema palpebral y de piernas de 10 días de evolución, TA 164/98 mmHg, orina oscura («agua de lavado de carne»), creatinina que subió de 0.7 a 2.1 mg/dL y examen general de orina con eritrocitos dismórficos y cilindros eritrocitarios.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c015_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué cuadro sospecha y cuál es la conducta?",
+          "opciones": [
+            "Cistitis simple; dar nitrofurantoína y citar en 3 meses.",
+            "Síndrome nefrítico / posible glomerulonefritis rápidamente progresiva; referencia urgente a nefrología hospitalaria.",
+            "Edema por amlodipino sin estudios.",
+            "Repetir estudio dentro de 1 año."
+          ],
+          "correcta": 1,
+          "explicacion": "Hematuria glomerular con cilindros eritrocitarios, hipertensión nueva y deterioro renal rápido obligan a estudio urgente y probable biopsia renal.",
+          "descarte_distractores": [
+            "Ignora el deterioro renal agudo y los cilindros eritrocitarios.",
+            "Presenta hematuria glomerular y elevación grave de creatinina.",
+            "Puede perder la función renal irreversiblemente en semanas."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c015_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué hallazgo del sedimento localiza mejor el sangrado en el glomérulo?",
+          "opciones": [
+            "Bacterias sin cilindros",
+            "Células escamosas abundantes",
+            "Cilindros eritrocitarios",
+            "Cristales de oxalato"
+          ],
+          "correcta": 2,
+          "explicacion": "Se forman en la nefrona al incorporarse eritrocitos a la matriz tubular. Apoyan inflamación glomerular.",
+          "descarte_distractores": [
+            "No localizan el sangrado a nivel glomerular.",
+            "Sugieren contaminación durante la toma.",
+            "Pueden aparecer en litiasis o en orina normal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c016",
+      "troncal": "mi",
+      "subtema": "Dolor articular con función renal reducida",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (2024)",
+      "fuentes": [
+        "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/enfermedad-renal-cronica-tamizaje-primer-contacto.json",
+        "pregunta": "p9"
+      },
+      "vineta": "Mujer de 60 años con ERC G3b A2 (TFGe 40 mL/min, RAC 120 mg/g) que refiere dolor articular ocasional y pregunta qué analgésico comprar en la farmacia.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c016_r1",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "¿Qué orientación de seguridad renal es indispensable?",
+          "opciones": [
+            "Evitar estrictamente automedicarse con AINE orales o inyectados (ibuprofeno, naproxeno, diclofenaco, ketorolaco) y preferir medidas físicas, AINE tópico o paracetamol dentro de límites seguros.",
+            "Combinar diclofenaco + meloxicam.",
+            "Tomar ketorolaco sublingual cada vez que tenga molestia.",
+            "No hace falta ninguna precaución con analgésicos de venta libre."
+          ],
+          "correcta": 0,
+          "explicacion": "Los AINE disminuyen el flujo sanguíneo aferente glomerular y precipitan lesión renal aguda sobre crónica.",
+          "descarte_distractores": [
+            "Duplicidad nefrotóxica grave.",
+            "El ketorolaco es de los AINE más nefrotóxicos.",
+            "La venta libre de AINE es una causa frecuente de deterioro renal agudo."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c016_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Cómo puede un AINE reducir la filtración si además aparece depleción de volumen?",
+          "opciones": [
+            "Aumento de prostaglandinas renales",
+            "Vasoconstricción arteriolar aferente",
+            "Obstrucción mecánica del uréter",
+            "Dilatación selectiva de la eferente"
+          ],
+          "correcta": 1,
+          "explicacion": "La inhibición de prostaglandinas limita la vasodilatación aferente compensadora y reduce la presión de filtración.",
+          "descarte_distractores": [
+            "Los AINE inhiben su síntesis.",
+            "No explica el efecto hemodinámico del fármaco.",
+            "Es el efecto clásico del bloqueo de angiotensina II."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c017",
+      "troncal": "mi",
+      "subtema": "Presión elevada al llegar a consulta",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the management of elevated blood pressure and hypertension (2024) · ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults (2017)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng136/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/hipertension-arterial-primer-contacto.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Hombre de 48 años que acude a revisión rutinaria asintomático. Tras llegar corriendo de la calle se le toma la presión inmediatamente con piernas cruzadas y resulta en 148/92 mmHg.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c017_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es la conducta diagnóstica correcta en esta consulta?",
+          "opciones": [
+            "Descartar hipertensión para siempre si la segunda toma baja a 136/86 mmHg.",
+            "Administrar captopril y nifedipino sublinguales en consultorio.",
+            "Diagnosticar hipertensión estadio 2 e iniciar triple terapia oral ese mismo día.",
+            "Permitir reposo de 5 minutos con técnica correcta, repetir al menos dos mediciones y solicitar registro domiciliario o MAPA para confirmar diagnóstico."
+          ],
+          "correcta": 3,
+          "explicacion": "La medición sin reposo y con postura inadecuada sobrestima la presión; además, el diagnóstico requiere confirmación repetida o fuera de consultorio.",
+          "descarte_distractores": [
+            "Cifras en rango elevado merecen seguimiento, cambios en estilo de vida y confirmación ambulatoria.",
+            "No hay emergencia hipertensiva ni indicación de descenso agudo.",
+            "Una toma aislada con técnica incorrecta no establece el diagnóstico ni justifica iniciar tres fármacos."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c017_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Las siguientes mediciones bien tomadas promedian 150/92 mmHg. ¿Qué prueba recomienda NICE para confirmar hipertensión si está disponible?",
+          "opciones": [
+            "Ecocardiograma en reposo",
+            "Prueba de esfuerzo",
+            "Electrocardiograma aislado",
+            "Monitoreo ambulatorio de presión arterial"
+          ],
+          "correcta": 3,
+          "explicacion": "El promedio diurno permite confirmar elevación sostenida e identificar el efecto de bata blanca.",
+          "descarte_distractores": [
+            "Puede mostrar repercusión, sin confirmar la presión fuera del consultorio.",
+            "La presión durante ejercicio no establece el promedio ambulatorio.",
+            "Evalúa ritmo e hipertrofia, no la presión habitual."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c018",
+      "troncal": "mi",
+      "subtema": "Hipertensión persistente y alteración del potasio",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the management of elevated blood pressure and hypertension (2024) · ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults (2017)",
+      "fuentes": [
+        "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism-2"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/hipertension-arterial-primer-contacto.json",
+        "pregunta": "p5"
+      },
+      "vineta": "Hombre de 39 años con hipertensión de difícil control pese a amlodipino 10 mg, losartán 100 mg e hidroclorotiazida 25 mg al día con buena adherencia verificada. Su potasio sérico basal era 3.1 mEq/L antes de iniciar la tiazida y hoy persiste en 2.9 mEq/L.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c018_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué causa secundaria de hipertensión debe investigarse prioritariamente?",
+          "opciones": [
+            "Enfermedad por reflujo gastroesofágico.",
+            "Hipotiroidismo subclínico leve.",
+            "Hipertensión de bata blanca únicamente.",
+            "Hiperaldosteronismo primario (solicitar relación aldosterona/actividad de renina plasmática tras preparar fármacos)."
+          ],
+          "correcta": 3,
+          "explicacion": "La tríada de hipertensión resistente, edad relativamente joven e hipokalemia espontánea o marcada sugiere fuertemente hiperaldosteronismo primario.",
+          "descarte_distractores": [
+            "No causa hipertensión resistente ni hipokalemia.",
+            "No explica la hipokalemia persistente ni la resistencia grave con este perfil.",
+            "No explica la hipokalemia basal."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c018_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "dificil",
+          "pregunta": "Si el potasio es 2.9 mmol/L, ¿cómo puede afectar la interpretación del tamiz hormonal?",
+          "opciones": [
+            "Confirmar por sí sola el diagnóstico",
+            "Volver innecesaria la medición de renina",
+            "Disminuir la aldosterona y ocultar un resultado positivo",
+            "Elevar siempre la aldosterona"
+          ],
+          "correcta": 2,
+          "explicacion": "La hipopotasemia inhibe la secreción de aldosterona. Se corrige y se reevalúa un resultado negativo cuando la sospecha persiste.",
+          "descarte_distractores": [
+            "También puede deberse al diurético.",
+            "La supresión de renina es central para la interpretación.",
+            "La secreción se estimula al aumentar el potasio."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c019",
+      "troncal": "mi",
+      "subtema": "Edema facial tras iniciar antihipertensivo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the management of elevated blood pressure and hypertension (2024) · ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults (2017)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/immunology-allergic-disorders/allergic-autoimmune-and-other-hypersensitivity-disorders/angioedema"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/hipertension-arterial-primer-contacto.json",
+        "pregunta": "p6"
+      },
+      "vineta": "Mujer de 68 años con hipertensión y diabetes tipo 2 que inició enalapril 10 mg cada 12 horas hace 2 semanas. Hoy trae laboratorios de control: creatinina pasó de 0.9 a 1.6 mg/dL (aumento >75 %) y potasio sérico de 5.8 mEq/L.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c019_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la conducta adecuada?",
+          "opciones": [
+            "Suspender el enalapril, tratar/vigilar la hiperkalemia según electrocardiograma y estudiar posible estenosis bilateral de arteria renal o depleción de volumen.",
+            "Agregar losartán 50 mg cada 24 horas y espironolactona.",
+            "Subir enalapril a 20 mg cada 12 horas para proteger más el riñón.",
+            "Ignorar el resultado porque cualquier subida de creatinina con IECA es benigna."
+          ],
+          "correcta": 0,
+          "explicacion": "Un incremento de creatinina >30 % junto con hiperkalemia ≥5.5 mEq/L obliga a suspender el IECA y descartar nefropatía isquémica o lesión renal aguda.",
+          "descarte_distractores": [
+            "Potenciaría gravemente la hiperkalemia.",
+            "Empeoraría la falla renal aguda y el riesgo de arritmia letal por hiperkalemia.",
+            "Solo se toleran elevaciones discretas menores del 30 % sin hiperkalemia."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c019_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué mediador se acumula al inhibir su degradación con este fármaco?",
+          "opciones": [
+            "Angiotensina II",
+            "Serotonina",
+            "Bradicinina",
+            "Aldosterona"
+          ],
+          "correcta": 2,
+          "explicacion": "La enzima convertidora degrada bradicinina. Su inhibición puede aumentar la permeabilidad vascular.",
+          "descarte_distractores": [
+            "La formación de este péptido disminuye con enalapril.",
+            "El cuadro no implica inhibir su recaptura.",
+            "El bloqueo del eje tiende a reducir su producción."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c020",
+      "troncal": "mi",
+      "subtema": "Tos persistente durante el control tensional",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the management of elevated blood pressure and hypertension (2024) · ACC/AHA Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults (2017)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng136/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mg/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mg/hipertension-arterial-primer-contacto.json",
+        "pregunta": "p8"
+      },
+      "vineta": "Mujer de 58 años en tratamiento con enalapril 20 mg al día con buen control tensional, pero desarrolla tos seca persistente nocturna que le impide dormir sin signos de infección ni insuficiencia cardiaca.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c020_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es el cambio terapéutico indicado?",
+          "opciones": [
+            "Cambiar enalapril por captopril.",
+            "Agregar codeína diaria y mantener el enalapril.",
+            "Suspender todo tratamiento antihipertensivo definitivamente.",
+            "Suspender enalapril y cambiar a un ARA-II como losartán (50 a 100 mg/día, máximo 100 mg/día) o telmisartán."
+          ],
+          "correcta": 3,
+          "explicacion": "La tos por acumulación de bradicinina es un efecto de clase de los IECA; el cambio a ARA-II resuelve la tos manteniendo el bloqueo del eje.",
+          "descarte_distractores": [
+            "Sigue siendo un IECA y reproducirá la tos.",
+            "Tratar un efecto adverso evitable con opioides es incorrecto.",
+            "Dejaría a la paciente descontrolada."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c020_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Antes de iniciar un antagonista del receptor de angiotensina, ¿qué parámetros conviene documentar para vigilar seguridad?",
+          "opciones": [
+            "Ferritina y transferrina",
+            "Bilirrubina y amilasa",
+            "TSH y tiroxina libre",
+            "Creatinina y potasio"
+          ],
+          "correcta": 3,
+          "explicacion": "El bloqueo del eje renina-angiotensina puede cambiar la filtración y elevar el potasio. Se comparan con los valores posteriores al inicio.",
+          "descarte_distractores": [
+            "Evalúan reservas de hierro.",
+            "No detectan las complicaciones renales esperadas.",
+            "Investigan disfunción tiroidea."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c021",
+      "troncal": "mi",
+      "subtema": "Cirrosis y cambio del estado mental",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AASLD Practice Guidance: Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome (2021) · AASLD Practice Guidance: Risk Stratification and Management of Portal Hypertension and Varices in Cirrhosis (2024)",
+      "fuentes": [
+        "https://www.aasld.org/liver-fellow-network/core-series/why-series/why-timing-matters-paracentesis-admission-cirrhosis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/cirrosis-descompensada-encefalopatia.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Hombre de 58 años con cirrosis hepática por alcohol y ascitis moderada ingresa a urgencias por somnolencia, asterixis franca y desorientación temporal de 12 horas (encefalopatía West Haven grado II). Está afebril, abdomen blando sin irritación peritoneal, INR 1.8 y plaquetas 58,000/mm³.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c021_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Además de iniciar lactulosa y revisar electrolitos, ¿qué procedimiento diagnóstico es obligatorio desde el ingreso?",
+          "opciones": [
+            "Paracentesis diagnóstica inmediata sin transfundir plasma fresco de rutina para descartar peritonitis bacteriana espontánea.",
+            "Transfundir 4 plasmas frescos congelados y 2 aféresis plaquetarias antes de cualquier punción.",
+            "Evitar la paracentesis porque el INR de 1.8 y la ausencia de fiebre descartan peritonitis.",
+            "Solicitar amonio sérico y suspender todas las proteínas de la dieta durante 7 días."
+          ],
+          "correcta": 0,
+          "explicacion": "La PBE puede presentarse únicamente con encefalopatía o deterioro clínico sin fiebre ni dolor abdominal; el INR de 1.8 no contraindica la punción.",
+          "descarte_distractores": [
+            "Las guías AASLD desaconsejan transfusión profiláctica de plasma o plaquetas antes de paracentesis en cirrosis.",
+            "Hasta un tercio de los pacientes con PBE no tienen fiebre ni dolor abdominal al inicio.",
+            "El amonio no guía tratamiento y la restricción proteica empeora la sarcopenia y la evolución."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c021_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "El líquido ascítico contiene 420 neutrófilos/mm³, sin foco quirúrgico. El cultivo sigue negativo. ¿Cómo se interpreta?",
+          "opciones": [
+            "Ascitis neutrocítica que requiere tratamiento como peritonitis bacteriana espontánea",
+            "Bacteriascitis monomicrobiana no neutrocítica",
+            "Ascitis estéril sin indicación de tratamiento",
+            "Perforación intestinal confirmada"
+          ],
+          "correcta": 0,
+          "explicacion": "El umbral es de 250 neutrófilos/mm³. Un cultivo negativo no excluye la infección ni justifica demorar la terapia.",
+          "descarte_distractores": [
+            "Requiere cultivo positivo y menos de 250 neutrófilos/mm³.",
+            "El recuento supera el umbral terapéutico.",
+            "El recuento aislado no demuestra un foco secundario."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c022",
+      "troncal": "mi",
+      "subtema": "Alteración profunda de conciencia en hepatopatía",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AASLD Practice Guidance: Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome (2021) · AASLD Practice Guidance: Risk Stratification and Management of Portal Hypertension and Varices in Cirrhosis (2024)",
+      "fuentes": [
+        "https://www.aasld.org/liver-fellow-network/core-series/back-basics/back-basics-outpatient-management-cirrhosis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/cirrosis-descompensada-encefalopatia.json",
+        "pregunta": "p8"
+      },
+      "vineta": "Mujer de 57 años con cirrosis y ascitis tratada en urgencias por encefalopatía grado IV (coma que responde solo a estímulo doloroso intenso) e íleo paralítico leve, sin tolerar la vía oral y sin vía aérea protegida todavía.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c022_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Qué error de seguridad debe evitarse al administrar lactulosa en este momento?",
+          "opciones": [
+            "Administrar 100 mL de lactulosa con jeringa directamente en la boca acostada en supino.",
+            "Evitar administrar lactulosa forzada por boca mientras no proteja vía aérea o tenga íleo; proteger vía aérea si procede y preferir enema de lactulosa (300 mL en 700 mL de agua).",
+            "Administrar lactulosa intravenosa diluida en solución salina.",
+            "Aplicar flumazenil en infusión continua indefinida como única medida."
+          ],
+          "correcta": 1,
+          "explicacion": "Dar líquidos orales en coma grado IV causa neumonía por broncoaspiración; el enema de lactulosa actúa en colon sin riesgo aspirativo.",
+          "descarte_distractores": [
+            "Riesgo altísimo de broncoaspiración fatal.",
+            "La lactulosa NO existe ni debe aplicarse por vía intravenosa.",
+            "El flumazenil no es tratamiento estándar ni resuelve la encefalopatía hepática no benzodiacepínica."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c022_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Tras estabilizar la vía aérea, ¿qué factor reversible debe investigarse incluso sin fiebre?",
+          "opciones": [
+            "Colelitiasis asintomática",
+            "Esteatosis incidental",
+            "Síndrome de Gilbert",
+            "Infección del líquido ascítico"
+          ],
+          "correcta": 3,
+          "explicacion": "La peritonitis bacteriana espontánea puede precipitar encefalopatía y manifestarse sin fiebre ni irritación peritoneal.",
+          "descarte_distractores": [
+            "No explica por sí sola el deterioro neurológico.",
+            "Es un hallazgo crónico, sin relación temporal suficiente.",
+            "Causa hiperbilirrubinemia indirecta leve, sin coma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c023",
+      "troncal": "mi",
+      "subtema": "Interpretación del líquido ascítico",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AASLD Practice Guidance: Diagnosis, Evaluation, and Management of Ascites, Spontaneous Bacterial Peritonitis and Hepatorenal Syndrome (2021) · AASLD Practice Guidance: Risk Stratification and Management of Portal Hypertension and Varices in Cirrhosis (2024)",
+      "fuentes": [
+        "https://www.aasld.org/liver-fellow-network/core-series/why-series/why-timing-matters-paracentesis-admission-cirrhosis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/cirrosis-descompensada-encefalopatia.json",
+        "pregunta": "p9"
+      },
+      "vineta": "Hombre de 52 años con ascitis de inicio reciente en estudio ambulatorio. Se realiza paracentesis diagnóstica con albúmina sérica de 3.0 g/dL y albúmina en líquido ascítico de 1.1 g/dL.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c023_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el gradiente de albúmina suero-ascitis (GASA) y hacia qué etiología orienta?",
+          "opciones": [
+            "GASA de 0.36 g/dL (< 1.1 g/dL), indicativo de carcinomatosis peritoneal.",
+            "GASA de 4.1 g/dL indicativo de tuberculosis peritoneal.",
+            "GASA de 1.9 g/dL (>= 1.1 g/dL), indicativo de hipertensión portal (cirrosis, insuficiencia cardiaca o síndrome de Budd-Chiari).",
+            "GASA no interpretable por albúmina sérica de 3.0 g/dL."
+          ],
+          "correcta": 2,
+          "explicacion": "GASA = 3.0 - 1.1 = 1.9 g/dL; todo valor ≥ 1.1 g/dL orienta con alta precisión a hipertensión portal.",
+          "descarte_distractores": [
+            "El GASA se resta (suero menos ascitis), no se divide.",
+            "La tuberculosis peritoneal suele dar GASA < 1.1 g/dL y el cálculo es resta, no suma.",
+            "Precisamente la resta compensa niveles bajos de albúmina sérica."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c023_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "dificil",
+          "pregunta": "Si la proteína ascítica es de 3.5 g/dL y hay ingurgitación yugular, ¿qué origen adquiere mayor peso?",
+          "opciones": [
+            "Tuberculosis peritoneal aislada",
+            "Congestión por insuficiencia cardiaca derecha",
+            "Fuga pancreática",
+            "Carcinomatosis peritoneal aislada"
+          ],
+          "correcta": 1,
+          "explicacion": "Un gradiente alto combinado con proteína ascítica de al menos 2.5 g/dL y congestión venosa favorece ascitis cardiaca.",
+          "descarte_distractores": [
+            "Suele asociarse con gradiente bajo y predominio linfocítico.",
+            "Orienta a gradiente bajo y amilasa ascítica elevada.",
+            "Suele producir gradiente bajo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c024",
+      "troncal": "mi",
+      "subtema": "Disnea súbita con hipertensión",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (con actualización enfocada 2023) (2023) · AHA/ACC/HFSA Guideline for the Management of Heart Failure (2022)",
+      "fuentes": [
+        "https://professional.heart.org/en/science-news/-/media/Files/Professional/Quality-Improvement/Get-With-the-Guidelines/Get-With-The-Guidelines-HF/HF-Awareness-Week-2023/2023New-Heart-Failure-Guidelines-Impact-on-the-Patient-Journey-The-Healthcare-Professional-Perspecti.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/insuficiencia-cardiaca-aguda.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Mujer de 74 años con hipertensión arterial de larga evolución llega a urgencias con disnea súbita intensa hace 45 minutos, incapacidad para acostarse, estertores húmedos hasta campos medios, saturación de oxígeno de 82 %, frecuencia respiratoria de 34 rpm y presión arterial de 210/118 mmHg.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c024_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Qué combinación terapéutica inmediata tiene mayor impacto para revertir este cuadro?",
+          "opciones": [
+            "Morfina 10 mg IV en bolo y oxígeno por puntas nasales a 2 L/min exclusivamente.",
+            "Administrar 1000 mL de solución Ringer lactato antes del diurético.",
+            "Iniciar carvedilol 25 mg vía oral en urgencias.",
+            "Ventilación mecánica no invasiva (CPAP/BiPAP), nitroglicerina intravenosa titulada (PAS > 110 mmHg) y furosemida IV."
+          ],
+          "correcta": 3,
+          "explicacion": "En el edema agudo pulmonar hipertensivo predomina redistribución vascular por poscarga alta; la VMNI y los vasodilatadores IV alivian rápidamente el cuadro.",
+          "descarte_distractores": [
+            "La morfina aumenta el riesgo de intubación y las puntas nasales son insuficientes para edema agudo pulmonar grave.",
+            "Agravaría el edema pulmonar agudo.",
+            "Iniciar dosis altas de betabloqueador durante edema pulmonar agudo descompensado precipita choque."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c024_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "Durante el soporte no invasivo cae el nivel de conciencia y pierde los reflejos protectores. ¿Qué conducta procede?",
+          "opciones": [
+            "Administrar sedación profunda manteniendo la mascarilla",
+            "Aumentar solo la presión de la mascarilla",
+            "Preparar intubación y ventilación invasiva",
+            "Cambiar a oxígeno nasal y observar"
+          ],
+          "correcta": 2,
+          "explicacion": "La incapacidad para proteger la vía aérea aumenta el riesgo de aspiración y hace insegura la mascarilla.",
+          "descarte_distractores": [
+            "Puede empeorar la pérdida de protección.",
+            "No recupera los reflejos protectores.",
+            "Deja sin resolver la amenaza a la vía aérea."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c025",
+      "troncal": "mi",
+      "subtema": "Soplo nuevo después de dolor torácico",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (con actualización enfocada 2023) (2023) · AHA/ACC/HFSA Guideline for the Management of Heart Failure (2022)",
+      "fuentes": [
+        "https://professional.heart.org/en/science-news/mechanical-complications-of-acute-myocardial-infarction"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/insuficiencia-cardiaca-aguda.json",
+        "pregunta": "p7"
+      },
+      "vineta": "Hombre de 60 años acude por disnea de inicio súbito tras 2 días de dolor torácico opresivo que no consultó. En urgencias tiene presión arterial 88/56 mmHg, estertores hasta campos medios y un soplo holosistólico rudo nuevo en foco mitral con frémito.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c025_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué parámetro de la regla CHAMPIT exige ecocardiograma y cirugía/hemodinamia urgente?",
+          "opciones": [
+            "Bradicardia sinusal fisiológica del deportista.",
+            "Manejar exclusivamente con diurético oral y cita en 1 mes.",
+            "Descompensación leve por exceso de sal en la dieta.",
+            "Complicación mecánica aguda posinfarto (rotura de músculo papilar con insuficiencia mitral aguda o rotura de septum interventricular)."
+          ],
+          "correcta": 3,
+          "explicacion": "Un soplo holosistólico nuevo con edema pulmonar y choque tras infarto reciente indica complicación mecánica que requiere reparación quirúrgica/intervencionista urgente.",
+          "descarte_distractores": [
+            "Incompatible con el cuadro clínico.",
+            "Mortal sin valoración ecocardiográfica y quirúrgica inmediata.",
+            "No explica el soplo nuevo con choque ni el infarto reciente."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c025_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "dificil",
+          "pregunta": "El eco confirma insuficiencia mitral aguda por rotura del músculo papilar posteromedial. ¿Qué característica favorece esta lesión?",
+          "opciones": [
+            "Ausencia de cuerdas tendinosas",
+            "Irrigación habitualmente dependiente de la descendente posterior",
+            "Inserción directa en el tabique interauricular",
+            "Doble aporte de diagonal y circunfleja"
+          ],
+          "correcta": 1,
+          "explicacion": "El aporte arterial único vuelve vulnerable al músculo posteromedial durante un infarto inferior.",
+          "descarte_distractores": [
+            "Las cuerdas transmiten la tensión del músculo a los velos.",
+            "Los músculos papilares se originan en la pared ventricular.",
+            "Protege con mayor frecuencia al músculo anterolateral."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c026",
+      "troncal": "mi",
+      "subtema": "Control de frecuencia con disfunción ventricular",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure (con actualización enfocada 2023) (2023) · AHA/ACC/HFSA Guideline for the Management of Heart Failure (2022)",
+      "fuentes": [
+        "https://professional.heart.org/en/science-news/-/media/Files/Professional/Quality-Improvement/Get-With-the-Guidelines/Get-With-The-Guidelines-HF/HF-Awareness-Week-2023/2023New-Heart-Failure-Guidelines-Impact-on-the-Patient-Journey-The-Healthcare-Professional-Perspecti.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/insuficiencia-cardiaca-aguda.json",
+        "pregunta": "p8"
+      },
+      "vineta": "Mujer de 65 años con fibrilación auricular crónica que ingresa por insuficiencia cardiaca aguda caliente y húmeda. Su presión arterial es 130/80 mmHg, frecuencia cardíaca de 148 lpm y el ecocardiograma previo reportaba FEVI del 32 %.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c026_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Qué fármaco para control de frecuencia ventricular está contraindicado en presencia de FEVI reducida (32 %)?",
+          "opciones": [
+            "Furosemida IV para reducir precarga auricular.",
+            "Calcioantagonistas no dihidropiridínicos (diltiazem o verapamilo) por su efecto inotrópico negativo marcado.",
+            "Oxígeno suplementario si saturación < 90 %.",
+            "Digoxina intravenosa en dosis cuidadosa."
+          ],
+          "correcta": 1,
+          "explicacion": "Diltiazem y verapamilo deprimen la contractilidad miocárdica y precipitan choque cardiogénico en FEVI < 40 %; se prefieren digoxina, amiodarona o betabloqueador cuidadoso tras descongestión.",
+          "descarte_distractores": [
+            "Está indicada para la congestión.",
+            "Medida segura y recomendada cuando hay hipoxemia.",
+            "La digoxina es inotrópico positivo leve y útil en FEVI reducida con fibrilación auricular rápida."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c026_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué efecto de verapamilo y diltiazem puede agravar la falla sistólica?",
+          "opciones": [
+            "Estimulación betaadrenérgica",
+            "Retención de potasio por bloqueo de aldosterona",
+            "Aceleración de la conducción nodal",
+            "Disminución de la contractilidad"
+          ],
+          "correcta": 3,
+          "explicacion": "El bloqueo de canales de calcio tipo L reduce el inotropismo en un ventrículo con reserva limitada.",
+          "descarte_distractores": [
+            "Estos fármacos no son agonistas beta.",
+            "Corresponde a otra clase farmacológica.",
+            "Ambos enlentecen la conducción auriculoventricular."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c027",
+      "troncal": "mi",
+      "subtema": "Poliuria durante la corrección de sodio",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESE/ESICM/ERA-EDTA Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia (2014) · KDIGO Controversies Conference: Potassium Management in Kidney Disease (2020)",
+      "fuentes": [
+        "https://www.ese-hormones.org/media/nfca3mga/hyponatraemia-joint-guideline-draft-for-review.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/trastornos-sodio-potasio-guardia.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Hombre de 54 años con antecedente de enolismo crónico y desnutrición ingresa con sodio sérico de 109 mEq/L y potasio de 2.8 mEq/L, sin convulsiones ni coma. Se inicia reposición cuidadosa de sodio y potasio. A las 14 horas del ingreso presenta poliuria acuosa intensa y el sodio de control ya subió a 120 mEq/L (+11 mEq/L).",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c027_r1",
+          "enfoque": "complicacion",
+          "dificultad": "dificil",
+          "pregunta": "¿Qué complicación amenaza al paciente y cómo debe actuarse de inmediato?",
+          "opciones": [
+            "Administrar bolo adicional de solución salina al 3 %.",
+            "Administrar furosemida 40 mg IV sin reponer agua.",
+            "Continuar igual porque mientras más rápido se acerque a 135 mEq/L es mejor.",
+            "Sobrecorrección peligrosa con alto riesgo de desmielinización osmótica; detener líquidos con sodio, administrar agua libre (dextrosa al 5 %) y desmopresina 1 a 2 mcg IV/SC para re-descender bajo el límite."
+          ],
+          "correcta": 3,
+          "explicacion": "En alcoholismo/desnutrición/hipokalemia/Na < 110 el riesgo de mielinólisis pontina es altísimo al superar 8 mEq/L/24 h; la acuaresis se frena con desmopresina y agua libre.",
+          "descarte_distractores": [
+            "Dispararía aún más la sobrecorrección.",
+            "Incrementará más la pérdida de agua libre y subirá aún más el sodio.",
+            "Superar 8–10 mEq/L en 24 h en paciente de alto riesgo causa daño neurológico irreversible a los 2 a 6 días."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c027_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué vigilancia permite detectar que continúa el ascenso acelerado?",
+          "opciones": [
+            "Glucosa capilar cada turno",
+            "Osmolalidad urinaria al alta",
+            "Diuresis horaria y sodio plasmático frecuente",
+            "Peso corporal semanal"
+          ],
+          "correcta": 2,
+          "explicacion": "La aparición de diuresis acuosa puede acelerar la corrección. El control estrecho permite ajustar la intervención.",
+          "descarte_distractores": [
+            "No cuantifica la velocidad de corrección del sodio.",
+            "Se obtendría demasiado tarde para intervenir.",
+            "No detecta cambios en pocas horas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c028",
+      "troncal": "mi",
+      "subtema": "Hiperglucemia y sodio medido bajo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESE/ESICM/ERA-EDTA Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia (2014) · KDIGO Controversies Conference: Potassium Management in Kidney Disease (2020)",
+      "fuentes": [
+        "https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/trastornos-sodio-potasio-guardia.json",
+        "pregunta": "p8"
+      },
+      "vineta": "Mujer de 64 años con diabetes tipo 2 ingresa con hiperglucemia de 600 mg/dL, sodio sérico reportado en 126 mEq/L y ausencia de síntomas neurológicos graves.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c028_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "dificil",
+          "pregunta": "¿Cuál es el sodio corregido aproximado y qué ocurriría al tratar únicamente con insulina y salina isotónica?",
+          "opciones": [
+            "Sodio corregido de 118 mEq/L; restringir toda solución intravenosa.",
+            "Sodio corregido ~134 a 138 mEq/L (usando factor 1.6 a 2.4 por cada 100 mg/dL arriba de 100); al bajar la glucosa con insulina, el agua regresa a las células y el sodio medido sube naturalmente sin requerir solución al 3 %.",
+            "El sodio bajará a 110 mEq/L al aplicar insulina.",
+            "Hiponatremia hipotónica real grave que requiere 3 bolos de solución salina al 3 %."
+          ],
+          "correcta": 1,
+          "explicacion": "126 + (5 x 1.6) = 134 mEq/L (o ~138 con factor 2.4 sobre 400 mg/dL); es pseudohiponatremia dilucional osmótica.",
+          "descarte_distractores": [
+            "La hiperglucemia diluye el sodio medido, por lo que el valor corregido es mayor, no menor.",
+            "Al bajar la glucosa, el agua sale del espacio extracelular y el sodio medido sube.",
+            "Aplicar salina al 3 % en hiperglucemia causará hipernatremia severa al bajar la glucosa."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c028_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Por qué disminuye el sodio medido antes de tratar la hiperglucemia?",
+          "opciones": [
+            "Salida de agua desde las células al espacio extracelular",
+            "Error analítico por exceso de lípidos",
+            "Entrada de agua libre a las células",
+            "Retención aislada de sodio"
+          ],
+          "correcta": 0,
+          "explicacion": "La glucosa extracelular aumenta la tonicidad y atrae agua, que diluye el sodio plasmático.",
+          "descarte_distractores": [
+            "La hiperglucemia produce una redistribución real del agua.",
+            "La hipertonía extracelular genera el movimiento opuesto.",
+            "Elevaría su concentración si no cambiara el agua."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c029",
+      "troncal": "mi",
+      "subtema": "Deterioro ventricular derecho y embolia",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC/ERS Guidelines for the Diagnosis and Management of Acute Pulmonary Embolism (2019) · CHEST Guideline: Antithrombotic Therapy for VTE Disease (2nd Update) (2021)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/NG158/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Varón de 58 años ingresado con tromboembolia pulmonar confirmada. PA 108/68 mmHg, sPESI 2, troponina I elevada y relación VD/VI 1.25 en angiotomografía.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c029_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cómo se clasifica su riesgo temprano y qué conducta procede?",
+          "opciones": [
+            "Riesgo intermedio-alto; anticoagulación terapéutica y monitorización estrecha por riesgo de descompensación.",
+            "Riesgo bajo; alta inmediata con seguimiento ambulatorio.",
+            "Riesgo intermedio-bajo; suspender anticoagulación y vigilar con troponina seriada.",
+            "Riesgo alto; fibrinólisis sistémica obligatoria inmediata pese a normotensión."
+          ],
+          "correcta": 0,
+          "explicacion": "Normotenso con sPESI ≥ 1 + disfunción VD + troponina positiva define riesgo intermedio-alto; requiere monitoreo continuo para trombólisis de rescate solo si se inestabiliza.",
+          "descarte_distractores": [
+            "Tiene sPESI ≥ 1, disfunción ventricular derecha y troponina positiva.",
+            "Ambos marcadores (imagen y laboratorio) están positivos y suspender anticoagulación es peligroso.",
+            "La evidencia (PEITHO) mostró mayor sangrado intracraneal sin beneficio neto en mortalidad usando trombólisis rutinaria en normotensos."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c029_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "A pesar del tratamiento inicial desarrolla choque obstructivo persistente. Sin contraindicaciones hemorrágicas, ¿qué opción de reperfusión sistémica debe valorarse de inmediato?",
+          "opciones": [
+            "Trombólisis de rescate",
+            "Filtro de vena cava aislado",
+            "Antiagregación dual",
+            "Anticoagulación oral como única medida"
+          ],
+          "correcta": 0,
+          "explicacion": "La inestabilidad hemodinámica cambia el balance entre el riesgo de sangrado y la necesidad de aliviar la obstrucción pulmonar.",
+          "descarte_distractores": [
+            "No disuelve el trombo pulmonar existente.",
+            "Es propia de ciertas intervenciones arteriales, sin utilidad para reperfundir esta embolia.",
+            "No ofrece reperfusión inmediata ante el choque."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c030",
+      "troncal": "mi",
+      "subtema": "Trombosis y hemorragia digestiva activa",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC/ERS Guidelines for the Diagnosis and Management of Acute Pulmonary Embolism (2019) · CHEST Guideline: Antithrombotic Therapy for VTE Disease (2nd Update) (2021)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/NG158/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json",
+        "pregunta": "p6"
+      },
+      "vineta": "Paciente con diagnóstico confirmado de tromboembolia pulmonar aguda y antecedente reciente de hemorragia digestiva alta activa con descenso de hemoglobina de 3 g/dL.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c030_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la medida indicada ante contraindicación absoluta de anticoagulación?",
+          "opciones": [
+            "Alta a domicilio solo con medias de compresión graduada.",
+            "Colocación temporal de filtro de vena cava inferior y tratar el foco hemorrágico para iniciar anticoagulación en cuanto sea seguro.",
+            "Iniciar warfarina sin heparina desde el primer día.",
+            "Trombólisis sistémica a media dosis."
+          ],
+          "correcta": 1,
+          "explicacion": "El filtro temporal previene nueva embolización mientras se controla la hemorragia.",
+          "descarte_distractores": [
+            "Sin protección mecánica o anticoagulación el riesgo de nueva embolia fatal es alto.",
+            "Cualquier anticoagulante está contraindicado durante sangrado activo grave.",
+            "El sangrado activo grave es contraindicación absoluta para trombólisis y anticoagulación."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c030_r2",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "El sangrado está controlado y ya tolera anticoagulación terapéutica. ¿Cómo debe manejarse el filtro recuperable?",
+          "opciones": [
+            "Organizar su retiro cuando la anticoagulación esté establecida",
+            "Mantenerlo indefinidamente por rutina",
+            "Suspender anticoagulación por tener el filtro",
+            "Colocar otro filtro por encima"
+          ],
+          "correcta": 0,
+          "explicacion": "Al desaparecer la contraindicación debe ejecutarse el plan de recuperación para limitar complicaciones del dispositivo.",
+          "descarte_distractores": [
+            "La permanencia prolongada aumenta el riesgo de complicaciones.",
+            "El filtro no trata la trombosis de origen.",
+            "Aumenta la carga de dispositivos sin indicación."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c031",
+      "troncal": "mi",
+      "subtema": "Patrón electrocardiográfico en dolor pleurítico",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ESC/ERS Guidelines for the Diagnosis and Management of Acute Pulmonary Embolism (2019) · CHEST Guideline: Antithrombotic Therapy for VTE Disease (2nd Update) (2021)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/NG158/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/mi/tromboembolia-pulmonar-aguda.json",
+        "pregunta": "p8"
+      },
+      "vineta": "En el electrocardiograma de un paciente con dolor torácico pleurítico e hipoxemia súbita se observa taquicardia sinusal de 124 lpm e inversión de ondas T en V1–V4.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c031_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué refleja con mayor probabilidad la inversión de T precordial derecha en este contexto?",
+          "opciones": [
+            "Descarta por completo tromboembolia pulmonar porque sugiere pericarditis.",
+            "Indica hiperkalemia grave > 7.5 mmol/L.",
+            "Sobrecarga aguda del ventrículo derecho asociada a embolia pulmonar.",
+            "Es un hallazgo exclusivo de tromboembolia de riesgo bajo."
+          ],
+          "correcta": 2,
+          "explicacion": "La inversión de T en V1–V4 indica distensión/isquemia ventricular derecha aguda y suele correlacionar con gravedad.",
+          "descarte_distractores": [
+            "La pericarditis da elevación difusa cóncava del ST y descenso del PR, no sobrecarga aislada de V1–V4.",
+            "La hiperkalemia produce ondas T picudas y simétricas, no inversión aislada por sobrecarga del VD.",
+            "Se asocia frecuentemente a disfunción del VD y mayor riesgo de complicaciones."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c031_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Permanece estable, con probabilidad clínica alta de embolia y sin contraindicación a contraste. ¿Qué estudio confirma la obstrucción vascular?",
+          "opciones": [
+            "ECG seriado",
+            "Angiotomografía de arterias pulmonares",
+            "Radiografía de tórax",
+            "Dímero D aislado"
+          ],
+          "correcta": 1,
+          "explicacion": "Permite visualizar defectos de llenado en el árbol arterial pulmonar.",
+          "descarte_distractores": [
+            "Los signos de sobrecarga son inespecíficos.",
+            "Ayuda a buscar otras causas sin demostrar el trombo.",
+            "La probabilidad alta requiere imagen directa."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c032",
+      "troncal": "mi",
+      "subtema": "Cambio brusco de conducta",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG10 Violence and aggression: short-term management in mental health, health and community settings (2015)",
+      "fuentes": [
+        "https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/psiq/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/psiq/agitacion-psicomotriz-psicosis.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Hombre de 56 años sin antecedentes psiquiátricos previos traído por agitación súbita, sudoración fría, lenguaje incoherente y temblor desde hace 40 minutos. Tiene diabetes tipo 2 tratada con insulina.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c032_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es la primera acción antes de indicar cualquier psicofármaco?",
+          "opciones": [
+            "Diagnosticar primer brote de esquizofrenia de inicio tardío.",
+            "Administrar haloperidol 10 mg IM de inmediato.",
+            "Medir glucosa capilar de inmediato junto con oximetría de pulso y signos vitales completos.",
+            "Aplicar contención mecánica de 4 puntos sin tomar signos vitales."
+          ],
+          "correcta": 2,
+          "explicacion": "La hipoglucemia grave y la hipoxemia causan agitación aguda y conducta psicótica; dar haloperidol sin medir glucosa sería un error potencialmente letal.",
+          "descarte_distractores": [
+            "A los 56 años y con diabetes en insulina debe descartarse primero causa orgánica.",
+            "Seda sin corregir la posible hipoglucemia mortal.",
+            "Ignora una urgencia médica metabólica."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c032_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "La glucosa es de 34 mg/dL. Está obnubilado, no deglute y cuenta con acceso venoso. ¿Qué intervención corrige la causa inmediata?",
+          "opciones": [
+            "Jugo por vía oral",
+            "Glucosa intravenosa con nueva medición",
+            "Antipsicótico intramuscular",
+            "Insulina intravenosa"
+          ],
+          "correcta": 1,
+          "explicacion": "La neuroglucopenia requiere corrección rápida y verificación de la respuesta. La vía oral es insegura por el deterioro de conciencia.",
+          "descarte_distractores": [
+            "La deglución alterada favorece aspiración.",
+            "Puede ocultar síntomas sin corregir la hipoglucemia.",
+            "Agravaría la caída de la glucemia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c033",
+      "troncal": "mi",
+      "subtema": "Agitación y ruptura del tratamiento",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE NG10 Violence and aggression: short-term management in mental health, health and community settings (2015)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng10/chapter/Recommendations",
+        "https://platiica.economia.gob.mx/normalizacion/nom-025-ssa2-2014/"
+      ],
+      "nom_ref": "NOM-025-SSA2-2014 para la prestación de servicios de salud en unidades de atención integral hospitalaria médico-psiquiátrica (2014)",
+      "enlace_assist": "/apps/psiq/",
+      "etiquetas": [
+        "urgencias",
+        "gpc_nom"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/psiq/agitacion-psicomotriz-psicosis.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Hombre de 24 años con antecedente de esquizofrenia que suspendió su tratamiento hace 3 semanas. Llega inquieto, hablando en voz alta sobre persecución, pero se sienta si se le pide y acepta conversar con el médico.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c033_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es el abordaje terapéutico inicial recomendado?",
+          "opciones": [
+            "Confrontarlo diciéndole que sus ideas son absurdas hasta que entre en razón.",
+            "Desescalada verbal en espacio tranquilo y ofrecer medicación oral como risperidona 2 mg VO (o haloperidol/olanzapina VO) antes de considerar vía intramuscular.",
+            "Inmovilizarlo entre cinco guardias e inyectarle haloperidol IM sin hablarle.",
+            "Combinar olanzapina 10 mg IM con lorazepam 2 mg IM en la misma jeringa."
+          ],
+          "correcta": 1,
+          "explicacion": "Las guías priorizan siempre desescalada verbal y vía oral cuando el paciente coopera.",
+          "descarte_distractores": [
+            "Discutir o invalidar delirios aumenta la agitación.",
+            "Escala innecesariamente la violencia y viola estándares éticos y clínicos.",
+            "Combinación peligrosa asociada a colapso cardiorrespiratorio."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c033_r2",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "¿Cómo debe organizarse el equipo durante el contacto verbal inicial?",
+          "opciones": [
+            "El líder discute cada idea delirante",
+            "Una persona dirige el diálogo y guarda distancia segura",
+            "Varias personas dan órdenes simultáneas",
+            "El personal rodea al paciente sin salida"
+          ],
+          "correcta": 1,
+          "explicacion": "Un interlocutor reduce estímulos contradictorios y permite establecer límites claros sin acorralar al paciente.",
+          "descarte_distractores": [
+            "Confrontar de forma insistente dificulta recuperar la calma.",
+            "El exceso de estímulos puede intensificar la agitación.",
+            "La sensación de amenaza aumenta la confrontación."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c034",
+      "troncal": "mi",
+      "subtema": "Confusión nocturna tras fractura",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE CG103 Delirium: prevention, diagnosis and management in hospital and long-term care (actualización) (2023)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/psiq/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/psiq/delirium-urgencias-psiquiatria.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 81 años hospitalizada hace 2 días por fractura de cadera. Anoche estuvo despierta jalándose la venoclisis y hoy por la mañana está somnolienta y no logra decir los meses del año hacia atrás; hace 3 días vivía independiente sin fallas cognitivas.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c034_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es el diagnóstico sindromático más probable?",
+          "opciones": [
+            "Delirium (síndrome confusional agudo), probablemente multifactorial por dolor, cirugía y fármacos.",
+            "Demencia tipo Alzheimer de inicio ayer.",
+            "Esquizofrenia tardía.",
+            "Simulación posoperatoria."
+          ],
+          "correcta": 0,
+          "explicacion": "Cumple inicio agudo, curso fluctuante, inatención y alteración de conciencia en paciente previamente independiente.",
+          "descarte_distractores": [
+            "La demencia es crónica e insidiosa en meses/años, nunca aguda de un día a otro.",
+            "En mayores de 80 años en contexto posquirúrgico con fluctuación de atención es delirium hasta demostrar lo contrario.",
+            "La fluctuación e inatención objetiva reflejan disfunción cerebral aguda."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c034_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "En una sala general, ¿qué herramienta recomienda NICE ante estos cambios agudos?",
+          "opciones": [
+            "Índice de Barthel",
+            "Escala de Braden",
+            "4AT",
+            "Escala de depresión geriátrica"
+          ],
+          "correcta": 2,
+          "explicacion": "Explora alerta, orientación, atención y cambio agudo o fluctuante. Un resultado sugestivo requiere valoración clínica.",
+          "descarte_distractores": [
+            "Mide actividades básicas de la vida diaria.",
+            "Estima riesgo de lesión por presión.",
+            "Explora síntomas afectivos, sin valorar adecuadamente la fluctuación aguda."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c035",
+      "troncal": "mi",
+      "subtema": "Paciente hospitalizada que deja de participar",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE CG103 Delirium: prevention, diagnosis and management in hospital and long-term care (actualización) (2023)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/psiq/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/psiq/delirium-urgencias-psiquiatria.json",
+        "pregunta": "p3"
+      },
+      "vineta": "Mujer de 84 años ingresada por infección respiratoria que permanece muy quieta, mirando al techo, apenas responde preguntas y falla pruebas de atención. No está agitada ni agresiva.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c035_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cómo se clasifica y si requiere antipsicóticos?",
+          "opciones": [
+            "Delirium hipoactivo; NO requiere antipsicóticos, se trata la infección/hipoxemia y se aplican medidas no farmacológicas.",
+            "Delirium hiperactivo; iniciar haloperidol 5 mg cada 8 horas.",
+            "Estado normal por la edad avanzada.",
+            "Iniciar lorazepam 2 mg IV para activarla."
+          ],
+          "correcta": 0,
+          "explicacion": "El delirium hipoactivo no se beneficia de antipsicóticos y empeora con sedación.",
+          "descarte_distractores": [
+            "Está quieta e hipoalerta, es subtipo hipoactivo y el haloperidol está contraindicado.",
+            "La inatención aguda nunca es envejecimiento normal y predice alta mortalidad.",
+            "Aumenta la somnolencia y riesgo de broncoaspiración."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c035_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué dato aportado por la familia apoya un proceso confusional sobre una demencia de evolución habitual?",
+          "opciones": [
+            "Olvidos progresivos por cinco años",
+            "Atención normal ayer y fluctuaciones durante el día",
+            "Necesidad antigua de ayuda para trámites",
+            "Pérdida auditiva estable de años"
+          ],
+          "correcta": 1,
+          "explicacion": "El inicio en horas y la variación de la atención orientan a delirium incluso sin agitación.",
+          "descarte_distractores": [
+            "Sugieren un trastorno neurocognitivo crónico.",
+            "Describe la función basal.",
+            "Predispone a desorientación pero no define un cambio agudo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c036",
+      "troncal": "mi",
+      "subtema": "Recuperación tras neumonía",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE CG103 Delirium: prevention, diagnosis and management in hospital and long-term care (actualización) (2023)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/psiq/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/psiq/delirium-urgencias-psiquiatria.json",
+        "pregunta": "p6"
+      },
+      "vineta": "Mujer de 80 años en piso de medicina interna con delirium leve tras neumonía en resolución. Su hija permanece a su lado, usa sus lentes y aparato auditivo, tiene reloj visible y luz natural.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c036_r1",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "¿Qué efecto tiene esta estrategia no farmacológica?",
+          "opciones": [
+            "Debe sustituirse por sujeción mecánica preventiva.",
+            "Es la intervención de primera línea más eficaz para acortar la duración del delirium, evitar complicaciones y reducir la necesidad de fármacos.",
+            "Aumenta la agitación porque requiere retirar la luz nocturna.",
+            "Es un placebo sin impacto clínico real."
+          ],
+          "correcta": 1,
+          "explicacion": "Las medidas multicomponente de reorientación, apoyo sensorial e hidratación tienen el mayor respaldo en guías NICE.",
+          "descarte_distractores": [
+            "Las sujeciones empeoran el delirium y causan lesiones.",
+            "Respetar el ciclo luz-oscuridad protege el ritmo circadiano.",
+            "Reduce significativamente incidencia y duración del delirium."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c036_r2",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "¿Qué cambio nocturno de la sala protege el ritmo sueño-vigilia?",
+          "opciones": [
+            "Agrupar los cuidados no urgentes para evitar despertares",
+            "Indicar hipnótico sedante a todos los pacientes",
+            "Trasladar a la paciente de cama cada turno",
+            "Mantener iluminación intensa toda la noche"
+          ],
+          "correcta": 0,
+          "explicacion": "Reducir ruido y procedimientos innecesarios por la noche favorece sueño consolidado y orientación diurna.",
+          "descarte_distractores": [
+            "El beneficio no justifica el riesgo de empeorar la confusión.",
+            "Incrementa la desorientación en un entorno desconocido.",
+            "Elimina señales ambientales de descanso."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c037",
+      "troncal": "mi",
+      "subtema": "Gasometría en una urgencia metabólica",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NEJM Clinical Practice / Review: Physiological Approach to Assessment of Acid-Base Disturbances (Berend, de Vries, Gans) (2014) · Surviving Sepsis Campaign: Guidelines for Management of Sepsis and Septic Shock (manejo de acidemia metabólica) (2021)",
+      "fuentes": [
+        "https://diabetesjournals.org/care/article/doi/10.2337/dci24-0032/156808/Hyperglycemic-Crises-in-Adults-With-Diabetes-A",
+        "https://www.msdmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/metabolic-acidosis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/uci/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/uci/trastornos-acido-base-gasometria.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 28 años con cetoacidosis diabética que ingresa con pH arterial de 7.18, PaCO2 de 24 mmHg y HCO3 de 10 mEq/L. Sodio 138 mEq/L, cloro 102 mEq/L y albúmina de 4.0 g/dL.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c037_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "dificil",
+          "pregunta": "Aplicando la fórmula de Winter, ¿cómo se interpreta su estado ácido-base?",
+          "opciones": [
+            "Acidosis metabólica hiperclorémica pura de brecha normal.",
+            "Alcalosis respiratoria primaria con compensación renal.",
+            "Acidosis metabólica con brecha aniónica elevada (AG 26) y compensación respiratoria adecuada (Winter espera 21 a 25 mmHg).",
+            "Acidosis metabólica más acidosis respiratoria grave por hipoventilación."
+          ],
+          "correcta": 2,
+          "explicacion": "(1.5 x 10) + 8 = 23 +/- 2 mmHg (21 a 25 mmHg); su PaCO2 de 24 mmHg coincide exactamente con compensación pura.",
+          "descarte_distractores": [
+            "AG = 138 - (102 + 10) = 26 mEq/L, francamente elevada.",
+            "El pH es ácido (7.18) y el HCO3 bajó primariamente; la caída de PaCO2 es compensatoria.",
+            "La PaCO2 está adecuadamente descendida a 24 mmHg según Winter."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c037_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "Tras recibir abundante solución salina, desaparece la cetonemia y se normaliza la brecha, pero persiste bicarbonato bajo. ¿Qué lo explica?",
+          "opciones": [
+            "Acidosis hiperclorémica",
+            "Acumulación progresiva de cetoácidos",
+            "Acidosis láctica grave en progresión",
+            "Pérdidas gástricas por vómito"
+          ],
+          "correcta": 0,
+          "explicacion": "El aporte de cloruro y la pérdida urinaria de aniones cetónicos pueden mantener acidosis con brecha normal durante la recuperación.",
+          "descarte_distractores": [
+            "Aumentaría la brecha y la cetonemia.",
+            "Habitualmente eleva la brecha aniónica.",
+            "Favorecen alcalosis metabólica."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c038",
+      "troncal": "mi",
+      "subtema": "Diarrea y bicarbonato bajo",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NEJM Clinical Practice / Review: Physiological Approach to Assessment of Acid-Base Disturbances (Berend, de Vries, Gans) (2014) · Surviving Sepsis Campaign: Guidelines for Management of Sepsis and Septic Shock (manejo de acidemia metabólica) (2021)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/nephrology/acid-base-regulation-and-disorders/metabolic-acidosis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/uci/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/uci/trastornos-acido-base-gasometria.json",
+        "pregunta": "p8"
+      },
+      "vineta": "Mujer de 55 años con diarrea aguda de alto gasto tratada con 4 litros de solución salina al 0.9 % en 12 horas. Gasometría actual: pH 7.28, PaCO2 31 mmHg, HCO3 14 mEq/L, sodio 141 mEq/L, cloro 117 mEq/L y albúmina 4.0 g/dL.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c038_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué tipo de trastorno ácido-base presenta y qué ajuste de soluciones ayuda a resolverlo?",
+          "opciones": [
+            "Alcalosis metabólica sensible a cloro; pasar más solución salina al 0.9 %.",
+            "Acidosis metabólica con brecha aniónica elevada por cetoacidosis; iniciar insulina IV.",
+            "Acidosis metabólica hiperclorémica (brecha aniónica normal de 10 mEq/L); cambiar de solución salina al 0.9 % a cristaloides balanceados (o bicarbonato según pérdida y función renal).",
+            "Acidosis respiratoria pura."
+          ],
+          "correcta": 2,
+          "explicacion": "AG = 141 - (117 + 14) = 10 mEq/L con cloro de 117 mEq/L; tanto la diarrea como la salina al 0.9 % generan hipercloremia.",
+          "descarte_distractores": [
+            "El pH es ácido (7.28) y el cloro ya está muy alto (117 mEq/L).",
+            "La brecha aniónica es normal (10 mEq/L).",
+            "La PaCO2 está baja (31 mmHg) compensando el bicarbonato de 14 mEq/L."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c038_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "dificil",
+          "pregunta": "Se investiga si el riñón conserva la respuesta a las pérdidas intestinales. Sin aniones urinarios no medidos relevantes, ¿qué dato apoya excreción alta de amonio?",
+          "opciones": [
+            "Brecha urinaria marcadamente positiva",
+            "Brecha aniónica urinaria negativa",
+            "Proteinuria de bajo grado",
+            "Glucosuria aislada"
+          ],
+          "correcta": 1,
+          "explicacion": "La excreción de amonio acompañado de cloruro eleva el cloro urinario respecto a la suma de sodio y potasio.",
+          "descarte_distractores": [
+            "Sugiere menor excreción de cloruro de amonio en este contexto.",
+            "No estima la respuesta de amonio a la acidosis.",
+            "Refleja la carga o el manejo tubular de glucosa."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c039",
+      "troncal": "mi",
+      "subtema": "Déficit focal de inicio reciente",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AHA/ASA Guidelines for the Early Management of Patients With Acute Ischemic Stroke (2019) · ESO (European Stroke Organisation) Guidelines on Intravenous Thrombolysis for Acute Ischaemic Stroke (2021)",
+      "fuentes": [
+        "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/emergency-department-evaluation-and-management",
+        "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/6-swallowing-nutrition-and-oral-care"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/urg/evento-vascular-cerebral-isquemico.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 65 años traída por sus familiares tras presentar de forma súbita hace 65 minutos incapacidad para hablar y debilidad del hemicuerpo derecho. Presión arterial 172/94 mmHg, frecuencia cardíaca 84 lpm, saturación 96 %. Aún no tiene estudios realizados.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c039_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es la primera prueba diagnóstica inmediata al recibirla en urgencias antes de trasladar a imagen?",
+          "opciones": [
+            "Glucemia capilar inmediata junto con escala NIHSS y activación de código EVC hacia tomografía simple de cráneo.",
+            "Solicitar electroencefalograma y resonancia magnética diferida para mañana.",
+            "Administrar ácido acetilsalicílico 300 mg vía oral antes de la tomografía.",
+            "Bajar la presión arterial de 172/94 a 120/70 mmHg antes de tomar la tomografía."
+          ],
+          "correcta": 0,
+          "explicacion": "La glucemia capilar descarta en segundos hipoglucemia imitadora, mientras se cuantifica el déficit y se realiza TAC en ≤ 20 min.",
+          "descarte_distractores": [
+            "Retrasar la neuroimagen hace perder la ventana terapéutica de 4.5 horas.",
+            "Nunca se da antiagregante antes de descartar hemorragia intracraneal en la tomografía ni sin valorar disfagia.",
+            "172/94 mmHg está por debajo de 185/110 mmHg; bajarla bruscamente daña la penumbra isquémica."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c039_r2",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "Antes de darle agua, comida o medicamentos por boca, ¿qué medida reduce el riesgo de aspiración?",
+          "opciones": [
+            "Ofrecer alimentos sólidos sin evaluación",
+            "Tamiz de deglución por personal capacitado",
+            "Comprobar que mueve las extremidades",
+            "Confirmar únicamente saturación normal"
+          ],
+          "correcta": 1,
+          "explicacion": "La disfagia puede pasar inadvertida tras un evento cerebral. La vía oral se mantiene suspendida hasta demostrar seguridad.",
+          "descarte_distractores": [
+            "Expone a obstrucción o aspiración.",
+            "No determina la coordinación de la deglución.",
+            "Una saturación normal no excluye disfagia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c040",
+      "troncal": "mi",
+      "subtema": "Déficit neurológico al despertar",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AHA/ASA Guidelines for the Early Management of Patients With Acute Ischemic Stroke (2019) · ESO (European Stroke Organisation) Guidelines on Intravenous Thrombolysis for Acute Ischaemic Stroke (2021)",
+      "fuentes": [
+        "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/emergency-department-evaluation-and-management"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/urg/evento-vascular-cerebral-isquemico.json",
+        "pregunta": "p6"
+      },
+      "vineta": "Hombre de 74 años encontrado por su esposa a las 07:00 horas con hemiparesia izquierda al intentar levantarse de la cama. Se acostó completamente normal a las 23:00 horas y nadie lo vio durante la noche. Llega a urgencias a las 07:45 horas.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c040_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cómo se calcula su tiempo de evolución para decidir trombólisis estándar?",
+          "opciones": [
+            "La última vez visto bien fue a las 23:00 horas (8 horas y 45 minutos), por lo que queda fuera de la ventana estándar de 4.5 horas y requiere valorar neuroimagen avanzada para posible trombectomía o protocolo de despertar.",
+            "Se descarta cualquier estudio de imagen porque ya no tiene tratamiento posible.",
+            "Lleva 45 minutos porque despertó a las 07:00 horas.",
+            "Se calcula el punto medio entre las 23:00 y las 07:00 horas (03:00 horas)."
+          ],
+          "correcta": 0,
+          "explicacion": "En eventos del despertar la hora cero es la última vez visto bien (23:00 h), lo que obliga a imagen avanzada (angiotomografía/perfusión o resonancia) en lugar de alteplasa ciega.",
+          "descarte_distractores": [
+            "Hasta las 24 horas puede ser candidato a trombectomía mecánica si tiene oclusión de gran vaso y tejido salvable en imagen de perfusión.",
+            "No se toma la hora del despertar sino la última vez visto asintomático.",
+            "El criterio clínico legal y de seguridad siempre es la última hora confirmada sin déficit."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c040_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "dificil",
+          "pregunta": "Se sospecha oclusión de gran vaso. ¿Qué estudio permite localizarla rápidamente junto con la imagen cerebral inicial?",
+          "opciones": [
+            "Angiotomografía de cabeza y cuello",
+            "Electroencefalograma",
+            "Doppler carotídeo aislado",
+            "Radiografía de cráneo"
+          ],
+          "correcta": 0,
+          "explicacion": "Delimita la circulación intracraneal y cervical y orienta la selección para tratamiento endovascular. Puede requerirse imagen adicional según la ventana.",
+          "descarte_distractores": [
+            "Evalúa actividad eléctrica cerebral.",
+            "No estudia de forma completa la circulación intracraneal.",
+            "No muestra permeabilidad vascular."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c041",
+      "troncal": "mi",
+      "subtema": "Headaches during a power outage",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC Clinical Guidance for Carbon Monoxide Poisoning",
+      "fuentes": [
+        "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Two adults develop headache and nausea while a generator runs in their garage. Outside, both are alert with pulse oximetry readings of 99%.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c041_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Which test best documents the suspected exposure?",
+          "opciones": [
+            "Arterial oxygen tension alone",
+            "Repeat standard pulse oximetry",
+            "Blood carboxyhemoglobin by CO-oximetry",
+            "Serum bicarbonate"
+          ],
+          "correcta": 2,
+          "explicacion": "It measures the fraction of hemoglobin bound to carbon monoxide.",
+          "descarte_distractores": [
+            "Dissolved oxygen may be normal.",
+            "It can misread carboxyhemoglobin.",
+            "Acidosis is nonspecific."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c041_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "What treatment should begin while results are pending?",
+          "opciones": [
+            "100% oxygen by a nonrebreather mask",
+            "Intravenous methylene blue",
+            "Nebulized albuterol",
+            "Low-flow oxygen only if saturation falls"
+          ],
+          "correcta": 0,
+          "explicacion": "High inspired oxygen speeds carbon monoxide elimination.",
+          "descarte_distractores": [
+            "This treats methemoglobinemia.",
+            "Bronchospasm is not the main problem.",
+            "The saturation reading is unreliable."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c042",
+      "troncal": "mi",
+      "subtema": "An expanding patch after a hike",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC Clinical Testing and Diagnosis for Lyme Disease",
+      "fuentes": [
+        "https://www.cdc.gov/lyme/diagnosis-testing/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [],
+      "vineta": "Ten days after hiking in Connecticut, a woman develops fatigue and an enlarging, painless 14-cm red patch at a tick bite site. There is no scaling.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c042_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "Which diagnosis is most likely?",
+          "opciones": [
+            "Allergic contact dermatitis",
+            "Tinea corporis",
+            "Early Lyme disease",
+            "Local bite reaction"
+          ],
+          "correcta": 2,
+          "explicacion": "Delayed, progressive expansion in an endemic area suggests erythema migrans.",
+          "descarte_distractores": [
+            "Intense itching and vesicles are more typical.",
+            "A scaly advancing edge is typical.",
+            "Usually small and immediate."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c042_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Why could an early antibody test be negative in this patient?",
+          "opciones": [
+            "The rash clears all circulating antibodies",
+            "Tick saliva permanently blocks seroconversion",
+            "Antibodies may take several weeks to develop",
+            "The organism never induces antibodies"
+          ],
+          "correcta": 2,
+          "explicacion": "Early infection may precede detectable seroconversion.",
+          "descarte_distractores": [
+            "Skin inflammation does not remove them.",
+            "There is no such permanent effect.",
+            "A humoral response usually develops."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c043",
+      "troncal": "mi",
+      "subtema": "Painful blisters over the ribs",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC Clinical Features of Shingles",
+      "fuentes": [
+        "https://www.cdc.gov/shingles/hcp/clinical-signs/index.html"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [],
+      "vineta": "A 72-year-old man reports burning pain followed by grouped vesicles in a narrow band over his left chest. The eruption stops at the midline.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c043_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "Which diagnosis fits best?",
+          "opciones": [
+            "Impetigo",
+            "Herpes zoster",
+            "Urticaria",
+            "Varicella"
+          ],
+          "correcta": 1,
+          "explicacion": "Pain preceding unilateral dermatomal vesicles is typical of zoster.",
+          "descarte_distractores": [
+            "Honey-colored crusts are more typical.",
+            "Produces transient wheals.",
+            "Usually produces widespread crops of lesions."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c043_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "Four months after rash onset, the skin has healed but light touch still hurts there. What is this complication?",
+          "opciones": [
+            "Distal symmetric neuropathy",
+            "Cellulitis",
+            "Recurrent vesicular eruption",
+            "Postherpetic neuralgia"
+          ],
+          "correcta": 3,
+          "explicacion": "Pain in the involved dermatome beyond 90 days is characteristic.",
+          "descarte_distractores": [
+            "The pain follows one thoracic dermatome.",
+            "Redness and warmth would be expected.",
+            "There are no new lesions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c044",
+      "troncal": "mi",
+      "subtema": "Confusion at a construction site",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC/NIOSH Heat-related Illnesses",
+      "fuentes": [
+        "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "After hours of heavy labor in the heat, a worker is confused and unsteady. His rectal temperature is 41.1 °C and his clothes are soaked in sweat.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c044_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "What is the most likely diagnosis?",
+          "opciones": [
+            "Heat syncope",
+            "Exertional heat stroke",
+            "Heat cramps",
+            "Uncomplicated heat exhaustion"
+          ],
+          "correcta": 1,
+          "explicacion": "Severe hyperthermia with brain dysfunction is diagnostic in this setting. Sweating may persist.",
+          "descarte_distractores": [
+            "A brief faint resolves with rest.",
+            "These cause painful muscle spasms.",
+            "Profound neurologic dysfunction suggests heat stroke."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c044_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "Emergency services are on the way. A trained team and a tub are available. What should they start immediately?",
+          "opciones": [
+            "Gradual cooling after transport",
+            "Acetaminophen and observation",
+            "Oral rehydration alone",
+            "Cold-water immersion with airway support and monitoring"
+          ],
+          "correcta": 3,
+          "explicacion": "Rapid cooling limits heat-related organ injury.",
+          "descarte_distractores": [
+            "Delay prolongs thermal injury.",
+            "This is not a raised hypothalamic set point.",
+            "Confusion makes swallowing unsafe."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c045",
+      "troncal": "mi",
+      "subtema": "An asymmetric smile",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "MSD Manual Professional, Facial Nerve Palsy",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/neurologic-disorders/neuro-ophthalmologic-and-cranial-nerve-disorders/facial-nerve-palsy"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [],
+      "vineta": "A woman wakes with left facial weakness involving her forehead, eyelid and mouth. Examination shows normal limb strength, speech and eye movements. Her left eye will not close fully.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c045_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "Which localization best fits the weakness?",
+          "opciones": [
+            "Left trigeminal sensory root",
+            "Left oculomotor nerve",
+            "Left peripheral facial nerve",
+            "Right motor cortex"
+          ],
+          "correcta": 2,
+          "explicacion": "An ipsilateral lower motor neuron lesion affects the upper and lower face.",
+          "descarte_distractores": [
+            "This carries facial sensation.",
+            "It raises the lid and controls eye movements.",
+            "Forehead movement is often preserved."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c045_r2",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "Which measure helps prevent corneal injury while weakness persists?",
+          "opciones": [
+            "Pupil dilation at night",
+            "Daily topical anesthetic",
+            "Artificial tears by day and lubricating ointment with eyelid closure at night",
+            "Antibiotic drops alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Incomplete blinking leaves the cornea exposed to drying.",
+          "descarte_distractores": [
+            "This does not close the lid.",
+            "Repeated use can damage the cornea.",
+            "These do not restore lubrication."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c046",
+      "troncal": "mi",
+      "subtema": "A missed meal after insulin",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ADA Standards of Care in Diabetes 2026, section 6",
+      "fuentes": [
+        "https://diabetesjournals.org/care/article/49/Supplement_1/S132/163927/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A man using mealtime insulin skips lunch. His partner finds him unconscious but breathing normally. His glucose is 38 mg/dL. No intravenous access is available.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c046_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "How is this event classified by the ADA?",
+          "opciones": [
+            "Level 1 hypoglycemia",
+            "Relative hypoglycemia",
+            "Level 3 hypoglycemia",
+            "Level 2 without severe impairment"
+          ],
+          "correcta": 2,
+          "explicacion": "Altered function requiring another person to provide treatment defines a severe event.",
+          "descarte_distractores": [
+            "This denotes glucose from 54 to below 70 mg/dL.",
+            "Glucose is objectively very low.",
+            "He cannot treat himself."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c046_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "His partner calls emergency services. What should the partner administer now?",
+          "opciones": [
+            "Ready-to-use intranasal glucagon",
+            "A glass of fruit juice",
+            "Rapid-acting insulin",
+            "Oral glucose gel"
+          ],
+          "correcta": 0,
+          "explicacion": "Glucagon can raise glucose without requiring swallowing or venous access.",
+          "descarte_distractores": [
+            "Swallowing is unsafe.",
+            "It would lower glucose further.",
+            "An unconscious patient may aspirate."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c047",
+      "troncal": "mi",
+      "subtema": "Numb feet and anemia",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "MHRA Drug Safety Update, Metformin and reduced vitamin B12 levels, 2022",
+      "fuentes": [
+        "https://www.gov.uk/drug-safety-update/metformin-and-reduced-vitamin-b12-levels-new-advice-for-monitoring-patients-at-risk"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [],
+      "vineta": "A man taking high-dose metformin for eight years develops symmetric foot numbness, glossitis and anemia. His mean corpuscular volume is 112 fL.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c047_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "Which deficiency can account for all three findings?",
+          "opciones": [
+            "Iron",
+            "Vitamin K",
+            "Folate",
+            "Vitamin B12"
+          ],
+          "correcta": 3,
+          "explicacion": "Long-term metformin exposure can lower B12, causing macrocytosis and neuropathy.",
+          "descarte_distractores": [
+            "It usually causes microcytosis.",
+            "It mainly affects coagulation.",
+            "It can cause macrocytosis but rarely this neuropathy."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c047_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Which initial blood test most directly investigates this suspected drug effect?",
+          "opciones": [
+            "Serum cobalamin",
+            "Ferritin",
+            "Serum creatine kinase",
+            "Glycated hemoglobin"
+          ],
+          "correcta": 0,
+          "explicacion": "Measuring B12 is indicated when anemia or new neuropathy suggests deficiency.",
+          "descarte_distractores": [
+            "It measures iron stores.",
+            "It assesses muscle injury.",
+            "It estimates average glycemia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c048",
+      "troncal": "mi",
+      "subtema": "Hypertension with low potassium",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Endocrine Society Clinical Practice Guideline on Primary Aldosteronism, 2025",
+      "fuentes": [
+        "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism-2"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [],
+      "vineta": "A 43-year-old woman has persistent hypertension and spontaneous hypokalemia. Her clinician suspects autonomous adrenal mineralocorticoid production.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c048_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "After reviewing her medications, which pair of tests should be used for screening?",
+          "opciones": [
+            "TSH and free thyroxine",
+            "Plasma aldosterone and renin",
+            "Plasma and urine metanephrines",
+            "Cortisol and ACTH"
+          ],
+          "correcta": 1,
+          "explicacion": "Inappropriate aldosterone production suppresses renin, increasing their ratio.",
+          "descarte_distractores": [
+            "These assess thyroid function.",
+            "These assess catecholamine excess.",
+            "These evaluate the glucocorticoid axis."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c048_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "dificil",
+          "pregunta": "Why should hypokalemia be corrected before repeating a negative screen?",
+          "opciones": [
+            "Correction eliminates all medication effects",
+            "Hypokalemia always raises aldosterone",
+            "Potassium directly destroys renin in the tube",
+            "Low potassium may suppress aldosterone secretion"
+          ],
+          "correcta": 3,
+          "explicacion": "A falsely low aldosterone value can mask autonomous production.",
+          "descarte_distractores": [
+            "Drug interference requires separate assessment.",
+            "Potassium stimulates secretion when elevated.",
+            "This is not the relevant mechanism."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c049",
+      "troncal": "mi",
+      "subtema": "Progressive tongue swelling",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "MSD Manual Professional, Angioedema",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/immunology-allergic-disorders/allergic-autoimmune-and-other-hypersensitivity-disorders/angioedema"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 61-year-old man taking lisinopril develops lip and tongue swelling without hives or itching. He now has stridor and trouble handling secretions.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c049_r1",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "Which mediator is most likely accumulating?",
+          "opciones": [
+            "Bradykinin",
+            "Dopamine",
+            "Insulin",
+            "Histamine"
+          ],
+          "correcta": 0,
+          "explicacion": "ACE inhibition reduces bradykinin degradation, promoting edema without urticaria.",
+          "descarte_distractores": [
+            "It is not the mediator of ACE inhibitor edema.",
+            "This presentation does not reflect hypoglycemia.",
+            "Itching and wheals would favor this pathway."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c049_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "What takes priority now?",
+          "opciones": [
+            "Outpatient antihistamines",
+            "Urgent airway protection with expert support",
+            "Complement testing before intervention",
+            "Stopping lisinopril and observing at home"
+          ],
+          "correcta": 1,
+          "explicacion": "Stridor and pooling secretions suggest impending airway obstruction.",
+          "descarte_distractores": [
+            "The airway is already threatened.",
+            "Laboratory work must not delay airway management.",
+            "Withdrawal alone is inadequate with stridor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_volsiete_c050",
+      "troncal": "mi",
+      "subtema": "First meal on the stroke unit",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Canadian Stroke Best Practices, Swallowing and Nutrition",
+      "fuentes": [
+        "https://www.strokebestpractices.ca/recommendations/acute-stroke-management/emergency-department-evaluation-and-management",
+        "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/6-swallowing-nutrition-and-oral-care"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/mi/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A woman admitted after an ischemic stroke is awake and asks for water. Facial weakness and slurred speech persist. No swallowing assessment is documented.",
+      "reactivos": [
+        {
+          "id": "enarm_volsiete_c050_r1",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "What should happen before oral medications or fluids are given?",
+          "opciones": [
+            "Crushing tablets in applesauce",
+            "An unrestricted water bottle at bedside",
+            "A validated swallowing screen by trained staff",
+            "A routine chest radiograph"
+          ],
+          "correcta": 2,
+          "explicacion": "Stroke can impair swallowing even in a fully alert patient.",
+          "descarte_distractores": [
+            "A modified texture still requires assessment.",
+            "Unsupervised drinking can cause aspiration.",
+            "This cannot establish swallowing safety."
+          ]
+        },
+        {
+          "id": "enarm_volsiete_c050_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "She fails screening but never coughs. Which risk remains important?",
+          "opciones": [
+            "Mechanical bowel obstruction",
+            "Silent aspiration",
+            "Esophageal rupture",
+            "Gastric outlet obstruction"
+          ],
+          "correcta": 1,
+          "explicacion": "Material can enter the airway without triggering a protective cough.",
+          "descarte_distractores": [
+            "A failed swallow screen does not suggest this.",
+            "There is no vomiting or chest pain.",
+            "This would impair gastric emptying."
+          ]
+        }
+      ]
+    }
+  ]
+}

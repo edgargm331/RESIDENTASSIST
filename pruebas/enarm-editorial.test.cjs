@@ -1,4 +1,4 @@
-// Pruebas editoriales y de integridad de revisión clínica para ENARM v1.20 y Study Fase 1-B.
+// Pruebas editoriales y de integridad de revisión clínica para ENARM v1.21 y Study Fase 1-B.
 // Correr: node --test pruebas/enarm-editorial.test.cjs
 const test = require("node:test");
 const assert = require("node:assert");
@@ -30,7 +30,7 @@ function collectStrings(node, trail, out) {
   }
 }
 
-test("ENARM v1.20: esquema válido, 579 casos / 1,804 reactivos (142 inglés), 1,146 perlas, F/M/D 532/956/316 y sin sesgo A/B/C/D", () => {
+test("ENARM v1.21: esquema válido, 779 casos / 2,204 reactivos (222 inglés), 1,146 perlas, F/M/D 605/1254/345 y sin sesgo A/B/C/D", () => {
   const ix = loadJson(path.join(DATA_DIR, "manifest-index.json"));
   assert.deepStrictEqual(S.validarIndice(ix), []);
 
@@ -60,19 +60,19 @@ test("ENARM v1.20: esquema válido, 579 casos / 1,804 reactivos (142 inglés), 1
 
   assert.deepStrictEqual(S.validarConjunto(bancosCasos), []);
   assert.deepStrictEqual(S.validarConjuntoPerlas(bancosPerlas), []);
-  assert.strictEqual(nCasos, 579);
-  assert.strictEqual(nReactivos, 1804);
-  assert.strictEqual(nIngles, 142);
+  assert.strictEqual(nCasos, 779);
+  assert.strictEqual(nReactivos, 2204);
+  assert.strictEqual(nIngles, 222);
   assert.strictEqual(nPerlas, 1146);
 
   const dif = S.distribucionDificultad(bancosCasos);
-  assert.strictEqual(dif.facil, 532);
-  assert.strictEqual(dif.media, 956);
-  assert.strictEqual(dif.dificil, 316);
+  assert.strictEqual(dif.facil, 605);
+  assert.strictEqual(dif.media, 1254);
+  assert.strictEqual(dif.dificil, 345);
 
   const sesgo = S.sesgoCorrectas(bancosCasos);
   assert.strictEqual(sesgo.sesgo, false);
-  assert.deepStrictEqual(sesgo.conteo, [465, 483, 448, 408]);
+  assert.deepStrictEqual(sesgo.conteo, [565, 583, 548, 508]);
 });
 
 test("Volumen 6 aporta casos originales en las cuatro troncales con fuentes y claves equilibradas", () => {
@@ -104,7 +104,47 @@ test("Volumen 6 aporta casos originales en las cuatro troncales con fuentes y cl
   }
 });
 
-test("ENARM v1.20: calidad editorial (sin muletillas de IA, Markdown **, marcadores rotos, dominios prohibidos ni PII fuerte)", () => {
+test("Volúmenes 7–10 con 200 viñetas distintas, adaptaciones trazables y 400 reactivos", () => {
+  const ix = loadJson(path.join(DATA_DIR, "manifest-index.json"));
+  const nuevos = ["vol7-enarm.json", "vol8-enarm.json", "vol9-enarm.json", "vol10-enarm.json"];
+  const normalizar = s => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+  const previos = ix.bancos.filter(b => b.tipo === "casos" && !nuevos.includes(b.archivo));
+  const vinetas = new Set(previos.flatMap(b => loadJson(path.join(DATA_DIR, b.archivo)).casos_seriados.map(c => normalizar(c.vineta))));
+  const preguntas = new Set(), origenes = new Set();
+  for (const [i, archivo] of nuevos.entries()) {
+    const banco = loadJson(path.join(DATA_DIR, archivo));
+    assert.ok(ix.bancos.some(b => b.tipo === "casos" && b.archivo === archivo && b.modulo === banco.modulo));
+    assert.strictEqual(banco.casos_seriados.length, 50);
+    assert.strictEqual(banco.casos_seriados.filter(c => c.idioma === "en").length, 10);
+    assert.deepStrictEqual(S.sesgoCorrectas([banco]).conteo, [25, 25, 25, 25]);
+    for (const c of banco.casos_seriados) {
+      assert.strictEqual(c.troncal, ["mi", "pedi", "gyo", "cx"][i]);
+      const vineta = normalizar(c.vineta);
+      assert.ok(!vinetas.has(vineta), c.id);
+      vinetas.add(vineta);
+      assert.ok(c.fuentes.length && c.fuentes.every(url => new URL(url).protocol === "https:"), c.id);
+      if (c.idioma === "es") {
+        const { ruta, pregunta } = c.origen;
+        assert.match(ruta, /^apps\/study\/contenido\/[a-z]+\/[\w-]+\.json$/);
+        assert.ok(loadJson(path.join(ROOT, ruta)).preguntas.some(p => p.id === pregunta), c.id);
+        assert.ok(!origenes.has(ruta + "#" + pregunta), c.id);
+        origenes.add(ruta + "#" + pregunta);
+      }
+      assert.strictEqual(c.reactivos.length, 2);
+      for (const r of c.reactivos) {
+        const pregunta = normalizar(r.pregunta);
+        assert.ok(!preguntas.has(pregunta), r.id);
+        preguntas.add(pregunta);
+        assert.strictEqual(new Set(r.opciones.map(normalizar)).size, 4, r.id);
+        assert.strictEqual(new Set(r.descarte_distractores).size, 3, r.id);
+      }
+    }
+  }
+  assert.strictEqual(origenes.size, 160);
+  assert.strictEqual(preguntas.size, 400);
+});
+
+test("ENARM v1.21: calidad editorial (sin muletillas de IA, Markdown **, marcadores rotos, dominios prohibidos ni PII fuerte)", () => {
   const ix = loadJson(path.join(DATA_DIR, "manifest-index.json"));
   const checks = [
     { nombre: "muletilla IA", re: /\b(es importante destacar|cabe mencionar|en resumen|en conclusi[oó]n|vale la pena señalar)\b/i },
@@ -140,8 +180,8 @@ test("Hojas de revisión clínica Fase 1-B presentes y sincronizadas (ENARM, USM
   assert.ok(fs.existsSync(enarmLeemePath), "falta docs/revision-enarm/LEEME.md");
 
   const enarmLeeme = fs.readFileSync(enarmLeemePath, "utf8");
-  assert.match(enarmLeeme, /\b579\b/, "LEEME.md debe reportar 579 casos");
-  assert.match(enarmLeeme, /\b1804\b/, "LEEME.md debe reportar 1804 reactivos");
+  assert.match(enarmLeeme, /\b779\b/, "LEEME.md debe reportar 779 casos");
+  assert.match(enarmLeeme, /\b2204\b/, "LEEME.md debe reportar 2204 reactivos");
 
   for (const b of ix.bancos) {
     const slug = b.archivo.replace(/\.json$/, "");

@@ -1,0 +1,3003 @@
+{
+  "schema_version": "1.1",
+  "modulo": "voldiez",
+  "titulo": "Volumen 10 — Cirugía y trauma",
+  "autor_responsable": "Equipo editorial de ENARM Assist",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos_seriados": [
+    {
+      "id": "enarm_voldiez_c001",
+      "troncal": "cx",
+      "subtema": "Dolor en fosa iliaca derecha en edad fértil",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Jerusalem Guidelines: Diagnosis and treatment of acute appendicitis (actualización) (2020) · SIS / WSES Recomendaciones de duración antibiótica tras control del foco intraabdominal (ensayo STOP-IT) (2015)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/track/pdf/10.1186/s13017-020-00306-3",
+        "https://www.nice.org.uk/guidance/ng126/resources/ectopic-pregnancy-and-miscarriage-diagnosis-and-initial-management-pdf-66141662244037"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/apendicitis-aguda.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Mujer de 24 años con dolor en fosa iliaca derecha de 10 horas de evolución, náusea, retraso menstrual de 2 semanas y presión arterial de 98/64 mmHg con frecuencia cardiaca de 108 latidos por minuto.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c001_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "facil",
+          "pregunta": "¿Qué estudio debe solicitarse de forma prioritaria antes de definir tomografía o abordaje quirúrgico apendicular?",
+          "opciones": [
+            "Colonoscopia diagnóstica de urgencia.",
+            "Radiografía simple de abdomen en decúbito.",
+            "Prueba inmunológica de embarazo y ultrasonido pélvico/abdominal.",
+            "Tomografía computarizada abdominal simple y contrastada de urgencia."
+          ],
+          "correcta": 2,
+          "explicacion": "La amenorrea con taquicardia y presión limítrofe obliga a descartar embarazo ectópico roto de inmediato mediante prueba de embarazo y ultrasonido.",
+          "descarte_distractores": [
+            "No tiene indicación en abdomen agudo de fosa iliaca derecha y conlleva riesgo en embarazo o inflamación apendicular.",
+            "Tiene sensibilidad y especificidad muy bajas tanto para apendicitis como para embarazo ectópico.",
+            "No debe exponerse a radiación ionizante a una mujer en edad fértil con retraso menstrual e inestabilidad incipiente sin prueba de embarazo y ultrasonido previo."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c001_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "La prueba es positiva y se observa una masa anexial separada del ovario con saco vitelino. ¿Qué diagnóstico explica el hallazgo?",
+          "opciones": [
+            "Quiste hemorrágico",
+            "Apendicitis",
+            "Cuerpo lúteo",
+            "Embarazo ectópico tubárico"
+          ],
+          "correcta": 3,
+          "explicacion": "Una estructura gestacional con saco vitelino fuera del útero y separada del ovario identifica una gestación tubárica.",
+          "descarte_distractores": [
+            "Puede contener coágulos pero no saco vitelino.",
+            "No produce estructuras embrionarias.",
+            "Es ovárico y no contiene saco vitelino."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c002",
+      "troncal": "cx",
+      "subtema": "Dolor abdominal a las 22 semanas de gestación",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Jerusalem Guidelines: Diagnosis and treatment of acute appendicitis (actualización) (2020) · SIS / WSES Recomendaciones de duración antibiótica tras control del foco intraabdominal (ensayo STOP-IT) (2015)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/track/pdf/10.1186/s13017-020-00306-3"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/apendicitis-aguda.json",
+        "pregunta": "p3"
+      },
+      "vineta": "Mujer embarazada de 22 semanas de gestación con dolor en flanco derecho y náusea de 12 horas, fiebre de 37.8 °C y leucocitosis de 13,800/mm³. Se realiza ultrasonido abdominal que resulta no concluyente por interposición de gas y útero grávido.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c002_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el estudio de imagen de elección para continuar el abordaje diagnóstico?",
+          "opciones": [
+            "Serie esofagogastroduodenal con bario.",
+            "Centellografía con tecnecio-99m.",
+            "Tomografía computarizada de abdomen con doble contraste.",
+            "Resonancia magnética abdominal sin gadolinio."
+          ],
+          "correcta": 3,
+          "explicacion": "Cuando el ultrasonido no es concluyente en la paciente embarazada, la resonancia magnética sin contraste con gadolinio ofrece alta precisión diagnóstica sin radiación ionizante.",
+          "descarte_distractores": [
+            "No evalúa el apéndice y utiliza radiación sin utilidad en este cuadro.",
+            "No es estudio de elección en apendicitis aguda durante el embarazo.",
+            "Se evita como segunda línea si hay disponibilidad de resonancia magnética debido a la exposición fetal a radiación ionizante."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c002_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "La imagen confirma apendicitis y aparece irritación peritoneal generalizada. ¿Qué manejo corresponde?",
+          "opciones": [
+            "Observación ambulatoria",
+            "Reanimación, antibióticos y cirugía urgente",
+            "Inducir el parto antes de tratar",
+            "Diferir la cirugía al puerperio"
+          ],
+          "correcta": 1,
+          "explicacion": "La peritonitis exige control del foco. La edad gestacional no justifica demorar una intervención necesaria.",
+          "descarte_distractores": [
+            "No es segura ante peritonitis.",
+            "No resuelve el foco apendicular.",
+            "Permitiría progresión de la infección."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c003",
+      "troncal": "cx",
+      "subtema": "Evolución tras apendicectomía no complicada",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Jerusalem Guidelines: Diagnosis and treatment of acute appendicitis (actualización) (2020) · SIS / WSES Recomendaciones de duración antibiótica tras control del foco intraabdominal (ensayo STOP-IT) (2015)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/track/pdf/10.1186/s13017-020-00306-3"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/apendicitis-aguda.json",
+        "pregunta": "p4"
+      },
+      "vineta": "Hombre de 30 años sometido a apendicectomía laparoscópica por apendicitis aguda supurada no perforada. Recibió dosis profiláctica de ceftriaxona 2 g IV y metronidazol 500 mg IV 40 minutos antes de la incisión. No hay líquido purulento libre ni necrosis de base.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c003_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la conducta correcta respecto a los antibióticos en el posoperatorio?",
+          "opciones": [
+            "Cambiar a vancomicina y meropenem por 7 días para prevenir absceso residual.",
+            "Suspender los antibióticos tras la cirugía, pues la dosis profiláctica preoperatoria fue suficiente.",
+            "Indicar ciprofloxacino oral por 10 días al egreso.",
+            "Continuar ceftriaxona y metronidazol intravenosos por 5 días en hospitalización."
+          ],
+          "correcta": 1,
+          "explicacion": "Las guías WSES 2020 y protocolos quirúrgicos vigentes indican que en apendicitis no complicada basta una sola dosis profiláctica preoperatoria.",
+          "descarte_distractores": [
+            "Cobertura innecesariamente amplia y prolongada sin indicación clínica.",
+            "No se requieren antibióticos orales tras apendicectomía por cuadro no complicado.",
+            "Prolongar antibióticos en apendicitis no complicada aumenta toxicidad, costos y selección de cepas resistentes sin reducir infección."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c003_r2",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "Al quinto día vuelve con fiebre, eritema y pus por un puerto laparoscópico. ¿Qué sospecha orienta la revisión de la herida?",
+          "opciones": [
+            "Hematoma estéril",
+            "Seroma simple",
+            "Cicatrización habitual",
+            "Infección incisional"
+          ],
+          "correcta": 3,
+          "explicacion": "El drenaje purulento y los cambios locales requieren valorar profundidad, drenaje y extensión sistémica.",
+          "descarte_distractores": [
+            "Predominan equimosis y sangre acumulada.",
+            "El líquido suele ser claro.",
+            "La supuración con fiebre es anormal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c004",
+      "troncal": "cx",
+      "subtema": "Ictericia, fiebre y deterioro sistémico",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Tokyo Guidelines 2018 (TG18): Diagnostic Criteria and Severity Grading of Acute Cholangitis (2018) · ASGE Guideline on the Role of Endoscopy in the Evaluation and Management of Choledocholithiasis (2019)",
+      "fuentes": [
+        "https://www.asge.org/home/resources/publications/guidelines/asge-guideline-on-the-management-of-cholangitis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/colangitis-aguda-coledocolitiasis.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 76 años ingresa con T 39.1 °C, escalofríos, dolor en hipocondrio derecho, PA 78/46 mmHg pese a 1.5 L de solución, confusión, BT 6.2 mg/dL, creatinina 2.4 mg/dL y colédoco de 12 mm con lito distal en ultrasonido.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c004_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es su clasificación TG18 y conducta prioritaria?",
+          "opciones": [
+            "Colangiorresonancia programada para la siguiente semana.",
+            "Colangitis Grado III (grave); reanimación con norepinefrina, antibióticos IV amplios (p. ej. piperacilina-tazobactam o meropenem) y drenaje biliar urgente por CPRE (<= 12–24 h).",
+            "Colecistectomía abierta inmediata sin drenar el colédoco.",
+            "Colangitis Grado I; esperar 72 h con antibiótico antes de evaluar drenaje."
+          ],
+          "correcta": 1,
+          "explicacion": "El choque séptico biliar exige descompresión mecánica urgente de la vía biliar.",
+          "descarte_distractores": [
+            "Ya cumple criterios altos y tiene colangitis grave.",
+            "No resuelve la obstrucción del colédoco y tiene altísima mortalidad en choque.",
+            "Tiene disfunción renal, hipotensión y neurodeterioro."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c004_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Además del soporte orgánico y antibióticos, ¿qué intervención consigue control del foco obstructivo?",
+          "opciones": [
+            "Colecistectomía simple aislada",
+            "Drenaje biliar urgente por CPRE",
+            "Litotricia renal",
+            "Biopsia hepática"
+          ],
+          "correcta": 1,
+          "explicacion": "La vía obstruida mantiene la infección. La descompresión endoscópica se prioriza cuando es factible tras iniciar estabilización.",
+          "descarte_distractores": [
+            "No asegura liberar el colédoco distal.",
+            "Actúa sobre otra vía excretora.",
+            "Obtiene tejido sin aliviar la obstrucción."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c005",
+      "troncal": "cx",
+      "subtema": "Drenaje biliar con coagulopatía",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Tokyo Guidelines 2018 (TG18): Diagnostic Criteria and Severity Grading of Acute Cholangitis (2018) · ASGE Guideline on the Role of Endoscopy in the Evaluation and Management of Choledocholithiasis (2019)",
+      "fuentes": [
+        "https://www.asge.org/home/resources/publications/guidelines/asge-guideline-on-the-management-of-cholangitis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/colangitis-aguda-coledocolitiasis.json",
+        "pregunta": "p3"
+      },
+      "vineta": "Durante una CPRE urgente en paciente con colangitis Grado III, plaquetas de 62,000/µL e INR de 1.9, se logra canular el colédoco y sale pus espeso.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c005_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "dificil",
+          "pregunta": "¿Cuál es la técnica endoscópica más segura en ese momento?",
+          "opciones": [
+            "Realizar esfinterotomía amplia inmediata y barrido agresivo con canastilla.",
+            "Aplicar alcohol absoluto dentro del colédoco.",
+            "Colocar una prótesis biliar plástica temporal para drenar el pus y diferir la extracción definitiva del lito hasta estabilizar.",
+            "Retirar el endoscopio sin drenar hasta corregir plaquetas 3 días."
+          ],
+          "correcta": 2,
+          "explicacion": "Prioriza descompresión rápida con mínimo trauma y riesgo hemorrágico.",
+          "descarte_distractores": [
+            "La esfinterotomía en coagulopatía grave tiene altísimo riesgo de hemorragia digestiva masiva.",
+            "Contraindicado.",
+            "Dejar la vía biliar obstruida mantiene el choque séptico."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c005_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué riesgo se limita al diferir la esfinterotomía durante esta fase?",
+          "opciones": [
+            "Lesión del conducto cístico por tracción",
+            "Hipoglucemia por ayuno",
+            "Hemorragia de la papila",
+            "Trombosis de la vena porta"
+          ],
+          "correcta": 2,
+          "explicacion": "Evitar el corte de la papila reduce la exposición a sangrado en un paciente con coagulación alterada y permite priorizar el drenaje.",
+          "descarte_distractores": [
+            "Es un riesgo de la disección quirúrgica vesicular.",
+            "No depende del corte de la papila.",
+            "No es el riesgo directo del corte endoscópico."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c006",
+      "troncal": "cx",
+      "subtema": "Fiebre y colestasis sin dolor marcado",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Tokyo Guidelines 2018 (TG18): Diagnostic Criteria and Severity Grading of Acute Cholangitis (2018) · ASGE Guideline on the Role of Endoscopy in the Evaluation and Management of Choledocholithiasis (2019)",
+      "fuentes": [
+        "https://www.asge.org/home/resources/publications/guidelines/asge-guideline-on-the-management-of-cholangitis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/colangitis-aguda-coledocolitiasis.json",
+        "pregunta": "p4"
+      },
+      "vineta": "Un residente piensa descartar colangitis aguda porque el paciente solo tiene fiebre (38.8 °C) e ictericia leve (BT 2.8 mg/dL), sin dolor abdominal marcado ni hipotensión.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c006_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué señalan las Guías de Tokio 2018 (TG18)?",
+          "opciones": [
+            "Que la colangitis no eleva la fosfatasa alcalina.",
+            "Que sin pentada de Reynolds no se justifica iniciar antibióticos.",
+            "Que la triada de Charcot tiene sensibilidad baja y se diagnostica colangitis sin necesitar los tres signos si hay inflamación, colestasis e imagen obstructiva.",
+            "Que el ultrasonido siempre visualiza el cálculo del colédoco distal en el 100 % de casos."
+          ],
+          "correcta": 2,
+          "explicacion": "Los criterios TG18 evitan pasar por alto colangitis oligosintomáticas.",
+          "descarte_distractores": [
+            "La colestasis eleva FA, GGT y bilirrubina directa.",
+            "Esperar a Reynolds implica dejar que el paciente entre en choque y fallo multiorgánico.",
+            "El gas duodenal oculta frecuentemente el colédoco distal en USG (~50 % sensibilidad para lito)."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c006_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué estudio inicial accesible busca dilatación de la vía biliar y litiasis?",
+          "opciones": [
+            "Ultrasonido hepatobiliar",
+            "Gammagrafía de vaciamiento gástrico",
+            "Radiografía de abdomen",
+            "Endoscopia digestiva convencional"
+          ],
+          "correcta": 0,
+          "explicacion": "Permite valorar vesícula y calibre ductal. Un resultado negativo no excluye obstrucción distal si la sospecha sigue alta.",
+          "descarte_distractores": [
+            "Estudia motilidad gástrica.",
+            "Muchos cálculos son radiolúcidos.",
+            "No muestra el árbol biliar completo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c007",
+      "troncal": "cx",
+      "subtema": "Gas en la pared vesicular",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Tokyo Guidelines 2018 (TG18): Diagnostic criteria and severity grading of acute cholecystitis (2018) · Tokyo Guidelines 2018 (TG18): Flowchart for the management of acute cholecystitis (2018)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/counter/pdf/10.1186/s13017-020-00336-x.pdf",
+        "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/gallbladder-and-bile-duct-disorders/acute-cholecystitis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/colecistitis-aguda-litiasica.json",
+        "pregunta": "p4"
+      },
+      "vineta": "Hombre de 64 años con diabetes mellitus tipo 2 mal controlada que acude por dolor abdominal intenso en cuadrante superior derecho y fiebre de 38.9 °C. Una radiografía y tomografía muestran gas en la pared de la vesícula biliar.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c007_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el diagnóstico específico y su implicación clínica?",
+          "opciones": [
+            "Colecistitis crónica litiásica programable para cirugía electiva en 3 meses.",
+            "Colecistitis enfisematosa; tiene alto riesgo de gangrena y perforación, por lo que requiere antibiótico IV con cobertura anaerobia y resolución quirúrgica urgente.",
+            "Aerobilia fisiológica secundaria a gastritis crónica.",
+            "Íleo biliar benigno que se resuelve con sonda nasogástrica."
+          ],
+          "correcta": 1,
+          "explicacion": "El gas en la pared vesicular define la colecistitis enfisematosa, típica en hombres diabéticos y con mortalidad elevada por perforación rápida.",
+          "descarte_distractores": [
+            "Es una urgencia quirúrgica absoluta.",
+            "La gastritis no produce gas en la pared de la vesícula biliar.",
+            "El íleo biliar muestra obstrucción intestinal con neumobilia y lito ectópico, no gas intramural vesicular."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c007_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "¿Qué complicación local explica la necesidad de valoración quirúrgica urgente?",
+          "opciones": [
+            "Estenosis pilórica hipertrófica",
+            "Gangrena y perforación de la vesícula",
+            "Pólipo de colesterol",
+            "Divertículo esofágico"
+          ],
+          "correcta": 1,
+          "explicacion": "El gas intramural sugiere infección sobre tejido isquémico con riesgo de necrosis, rotura y sepsis.",
+          "descarte_distractores": [
+            "Es una obstrucción propia del lactante.",
+            "Es una lesión mucosa habitualmente incidental.",
+            "No guarda relación con la necrosis vesicular."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c008",
+      "troncal": "cx",
+      "subtema": "Colestasis y dilatación del colédoco",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Tokyo Guidelines 2018 (TG18): Diagnostic criteria and severity grading of acute cholecystitis (2018) · Tokyo Guidelines 2018 (TG18): Flowchart for the management of acute cholecystitis (2018)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/counter/pdf/10.1186/s13017-020-00336-x.pdf",
+        "https://www.nice.org.uk/guidance/cg188/resources/gallstone-disease-diagnosis-and-management-pdf-35109819418309"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/colecistitis-aguda-litiasica.json",
+        "pregunta": "p5"
+      },
+      "vineta": "Mujer de 50 años con diagnóstico de colecistitis aguda litiásica en el ultrasonido, quien además presenta ictericia escleral, bilirrubina total de 4.8 mg/dL (directa 3.9 mg/dL), fosfatasa alcalina de 420 U/L y colédoco de 10 mm en el ultrasonido.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c008_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué sospecha diagnóstica debe integrarse antes de realizar solo una colecistectomía?",
+          "opciones": [
+            "Coledocolitiasis concomitante (o síndrome de Mirizzi); requiere evaluación y resolución de la vía biliar (por ejemplo CPRE o colangiografía y exploración).",
+            "Síndrome de Gilbert coincidente sin relevancia quirúrgica.",
+            "Hepatitis viral aguda que contraindica todo procedimiento biliar.",
+            "Colecistitis Grado I pura que se resuelve sin estudiar el colédoco."
+          ],
+          "correcta": 0,
+          "explicacion": "Bilirrubina >4 mg/dL y colédoco >6 mm son predictores fuertes de coledocolitiasis según criterios ASGE.",
+          "descarte_distractores": [
+            "El síndrome de Gilbert causa hiperbilirrubinemia indirecta leve sin dilatación del colédoco ni elevación de fosfatasa alcalina.",
+            "El patrón es claramente colestásico obstructivo con dilatación ductal.",
+            "Omitir la vía biliar principal deja obstrucción residual y riesgo de fuga del muñón cístico o colangitis."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c008_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Se estabiliza y la probabilidad de cálculo residual es intermedia. Sin colangitis, ¿qué estudio no invasivo puede aclararlo?",
+          "opciones": [
+            "Gastroscopia",
+            "Radiografía simple",
+            "CPRE de rutina",
+            "Colangiorresonancia"
+          ],
+          "correcta": 3,
+          "explicacion": "Delimita la vía y detecta defectos de llenado sin los riesgos de una CPRE exclusivamente diagnóstica.",
+          "descarte_distractores": [
+            "No visualiza la luz del colédoco.",
+            "Tiene baja sensibilidad para cálculos ductales.",
+            "Es invasiva y se reserva principalmente para intervención."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c009",
+      "troncal": "cx",
+      "subtema": "Sepsis sin foco evidente en cuidados intensivos",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Tokyo Guidelines 2018 (TG18): Diagnostic criteria and severity grading of acute cholecystitis (2018) · Tokyo Guidelines 2018 (TG18): Flowchart for the management of acute cholecystitis (2018)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/gallbladder-and-bile-duct-disorders/acute-cholecystitis"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/colecistitis-aguda-litiasica.json",
+        "pregunta": "p8"
+      },
+      "vineta": "Paciente en unidad de cuidados intensivos con ventilación mecánica tras politraumatismo grave hace 12 días, con nutrición parenteral total. Presenta fiebre sin foco pulmonar y elevación de bilirrubina y fosfatasa alcalina. El ultrasonido muestra vesícula muy distendida con pared de 5 mm, lodo biliar y líquido pericolecístico, sin litos.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c009_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué entidad explica este cuadro y cuál es su riesgo principal?",
+          "opciones": [
+            "Discinesia biliar funcional ambulatoria.",
+            "Quiste hepático simple asintomático.",
+            "Colecistitis aguda alitiásica por estasis e isquemia vesicular; conlleva alto riesgo de gangrena y perforación rápida.",
+            "Litiasis residual poscolecistectomía."
+          ],
+          "correcta": 2,
+          "explicacion": "Ocurre en pacientes críticos con ayuno prolongado o choque; requiere diagnóstico temprano y colecistostomía percutánea o cirugía urgente.",
+          "descarte_distractores": [
+            "La discinesia es un trastorno funcional crónico en pacientes ambulatorios sin fiebre ni líquido pericolecístico.",
+            "No explica el engrosamiento parietal vesicular con líquido pericolecístico y fiebre.",
+            "No tiene colecistectomía previa y no hay litos."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c009_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué combinación favorece esta complicación vesicular durante enfermedad crítica?",
+          "opciones": [
+            "Exceso de contracción vesicular y perfusión alta",
+            "Estasis biliar e hipoperfusión",
+            "Ausencia total de producción de bilis",
+            "Hipersecreción aislada de ácido gástrico"
+          ],
+          "correcta": 1,
+          "explicacion": "El ayuno y la hipomotilidad concentran bilis. La isquemia de pared facilita inflamación aun sin cálculos.",
+          "descarte_distractores": [
+            "No describe el contexto de estasis.",
+            "La vesícula puede contener bilis y lodo.",
+            "Predispone a lesión gastroduodenal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c010",
+      "troncal": "cx",
+      "subtema": "Dolor en fosa iliaca izquierda sin colección",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Guidelines for the Management of Acute Left-Sided Colonic Diverticulitis (2020) · ASCRS Clinical Practice Guidelines for the Treatment of Left-Sided Colonic Diverticulitis (2020)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng147/chapter/Recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/diverticulitis-aguda-complicada.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 52 años previamente sana llega con dolor en fosa ilíaca izquierda de 24 horas, T 37.5 °C, signos vitales normales, tolerando vía oral y TC que muestra diverticulitis sigmoidea sin absceso ni aire libre (Hinchey Ia).",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c010_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "¿Cuál es el manejo respaldado por WSES/ASCRS 2020?",
+          "opciones": [
+            "Laparotomía exploradora y procedimiento de Hartmann de inmediato.",
+            "Piperacilina-tazobactam IV por 14 días en hospitalización.",
+            "Manejo sintomático ambulatorio con paracetamol, hidratación y datos de alarma sin antibióticos obligatorios.",
+            "Colonoscopia diagnóstica en urgencias esa misma tarde."
+          ],
+          "correcta": 2,
+          "explicacion": "En inmunocompetentes estables con Hinchey Ia la omisión de antibióticos no incrementa complicaciones.",
+          "descarte_distractores": [
+            "Sobretratamiento innecesario con altísima morbilidad.",
+            "No está indicada en cuadro leve sin respuesta inflamatoria sistémica.",
+            "Está contraindicada en fase aguda por riesgo de perforación."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c010_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "¿Qué cambio obliga a suspender el seguimiento ambulatorio y reevaluar urgentemente?",
+          "opciones": [
+            "Dolor generalizado con rigidez e hipotensión",
+            "Recuperación del apetito",
+            "Disminución progresiva del dolor",
+            "Tolerancia a líquidos"
+          ],
+          "correcta": 0,
+          "explicacion": "Sugiere perforación con peritonitis y compromiso hemodinámico. Requiere reanimación y valoración quirúrgica.",
+          "descarte_distractores": [
+            "Es compatible con mejoría.",
+            "Es una respuesta favorable.",
+            "Permite hidratación oral."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c011",
+      "troncal": "cx",
+      "subtema": "Absceso asociado a inflamación sigmoidea",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Guidelines for the Management of Acute Left-Sided Colonic Diverticulitis (2020) · ASCRS Clinical Practice Guidelines for the Treatment of Left-Sided Colonic Diverticulitis (2020)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng147/chapter/Recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/diverticulitis-aguda-complicada.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Varón de 66 años tiene dolor intenso en hemiabdomen inferior y fiebre de 38.8 °C. La TC muestra un absceso pélvico bien delimitado de 5.5 cm por diverticulitis (Hinchey II), sin aire libre ni líquido difuso.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c011_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la intervención inicial preferida?",
+          "opciones": [
+            "Drenaje mediante colonoscopia urgente.",
+            "Observación domiciliaria solo con analgésicos.",
+            "Sigmoidectomía de urgencia como primera maniobra antes de intentar drenaje percutáneo.",
+            "Antibióticos IV dirigidos a gramnegativos/anaerobios + drenaje percutáneo guiado por tomografía o ultrasonido."
+          ],
+          "correcta": 3,
+          "explicacion": "Los abscesos ≥ 4 cm requieren drenaje percutáneo más antibióticos para controlar el foco sin cirugía urgente de alto riesgo.",
+          "descarte_distractores": [
+            "Riesgo severo de perforación.",
+            "Un absceso de 5.5 cm sin drenar progresará a sepsis o ruptura.",
+            "El drenaje percutáneo permite enfriar el cuadro y optar luego por cirugía electiva en 1 tiempo si procede."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c011_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "dificil",
+          "pregunta": "El paciente sigue febril y empeora después del drenaje. Permanece estable. ¿Cómo buscar una colección residual?",
+          "opciones": [
+            "Sangre oculta en heces",
+            "Colonoscopia inmediata de rutina",
+            "Repetir tomografía abdominopélvica",
+            "Radiografía simple aislada"
+          ],
+          "correcta": 2,
+          "explicacion": "Permite revisar la posición del drenaje, colecciones persistentes y otras complicaciones cuando falla la respuesta.",
+          "descarte_distractores": [
+            "No localiza colecciones.",
+            "La insuflación durante la inflamación aguda implica riesgo.",
+            "Delimita mal los abscesos pélvicos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c012",
+      "troncal": "cx",
+      "subtema": "Infecciones urinarias tras episodios de diverticulitis",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Guidelines for the Management of Acute Left-Sided Colonic Diverticulitis (2020) · ASCRS Clinical Practice Guidelines for the Treatment of Left-Sided Colonic Diverticulitis (2020)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng147/chapter/Recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/diverticulitis-aguda-complicada.json",
+        "pregunta": "p7"
+      },
+      "vineta": "Varón de 70 años que tuvo 3 cuadros previos de diverticulitis acude refiriendo burbujas de aire al orinar (neumaturia) y ardor miccional con urocultivos mixtos recurrentes.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c012_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el diagnóstico más probable y su confirmación?",
+          "opciones": [
+            "Fístula colovesical secundaria a diverticulitis; evaluar con TC con contraste oral/rectal (o prueba de carbón/semillas de amapola) y cistoscopia.",
+            "Prostatitis bacteriana crónica aislada.",
+            "Litiasis renal bilateral no complicada.",
+            "Cistitis enfisematosa sin relación con colon."
+          ],
+          "correcta": 0,
+          "explicacion": "La neumaturia y fecaluria son casi patognomónicas de fístula enterovesical/colovesical.",
+          "descarte_distractores": [
+            "No explica paso de gas fecal hacia la vejiga.",
+            "No produce neumaturia ni infección por flora anaerobia intestinal.",
+            "Aunque produce gas en pared vesical, el antecedente de diverticulitis y fecaluria apuntan a fístula colovesical."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c012_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué síntoma adicional apoya una comunicación entre colon y vejiga?",
+          "opciones": [
+            "Fecaluria",
+            "Hematuria tras ejercicio",
+            "Coluria",
+            "Incontinencia al toser"
+          ],
+          "correcta": 0,
+          "explicacion": "La presencia de material fecal en la orina apunta a una fístula enterovesical y explica los cultivos polimicrobianos.",
+          "descarte_distractores": [
+            "No demuestra comunicación intestinal.",
+            "Se debe a bilirrubina conjugada.",
+            "Sugiere incontinencia de esfuerzo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c013",
+      "troncal": "cx",
+      "subtema": "Masa inguinal dolorosa con alteraciones sistémicas",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "HerniaSurge Group: International guidelines for groin hernia management (2018) · WSES Guidelines for emergency repair of complicated abdominal wall hernias (2017)",
+      "fuentes": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10588975/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/hernia-inguinal-estrangulada.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 74 años sin cirugías abdominales previas acude por dolor abdominal cólico, vómito bilioso y masa dolorosa irreductible de 3 cm ubicada por debajo del ligamento inguinal derecho desde hace 18 horas. La piel suprayacente está eritematosa y caliente; FC 112 lpm, temperatura 38.1 °C, lactato 3.6 mmol/L.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c013_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el diagnóstico anatómico más probable y la conducta correcta?",
+          "opciones": [
+            "Adenitis inguinal; egresar con amoxicilina oral y compresas calientes.",
+            "Hernia femoral (crural) estrangulada; PROHIBIDA la taxia, reanimar con cristaloides, iniciar antibiótico IV amplio espectro y operar de urgencia.",
+            "Hernia umbilical; observar 48 horas con sonda nasogástrica.",
+            "Hernia inguinal directa benigna; administrar analgesia y realizar taxia enérgica bajo sedación."
+          ],
+          "correcta": 1,
+          "explicacion": "Masa debajo del ligamento inguinal con >18 h, eritema, fiebre, taquicardia y lactato elevado confirma estrangulación; intentar reducción reintroduciría un asa isquémica.",
+          "descarte_distractores": [
+            "En una mujer mayor con vómito y masa crural irreductible dolorosa es hernia femoral estrangulada hasta demostrar lo contrario.",
+            "La observación en hernia estrangulada provoca necrosis, perforación y sepsis mortal.",
+            "Está debajo del ligamento inguinal (femoral) y presenta signos claros de estrangulación que prohíben taxia."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c013_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Ante datos de estrangulación, ¿qué maniobra debe evitarse?",
+          "opciones": [
+            "Mantener ayuno",
+            "Canalizar accesos venosos",
+            "Administrar analgesia",
+            "Reducción manual forzada"
+          ],
+          "correcta": 3,
+          "explicacion": "Puede introducir intestino isquémico en el abdomen y ocultar la lesión. Se requiere exploración quirúrgica urgente.",
+          "descarte_distractores": [
+            "Prepara para la cirugía.",
+            "Permite reanimar al paciente.",
+            "Es parte del manejo inicial."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c014",
+      "troncal": "cx",
+      "subtema": "Masa dolorosa sin obstrucción completa",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "HerniaSurge Group: International guidelines for groin hernia management (2018) · WSES Guidelines for emergency repair of complicated abdominal wall hernias (2017)",
+      "fuentes": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10588975/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/hernia-inguinal-estrangulada.json",
+        "pregunta": "p3"
+      },
+      "vineta": "Mujer de 66 años acude por dolor intenso en región femoral derecha de 24 horas y fiebre de 38.4 °C. Refiere que ha canalizado gases normalmente y evacuó hace 4 horas, sin distensión abdominal importante. Al explorar presenta nódulo duro muy doloroso con eritema bajo el ligamento inguinal.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c014_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "dificil",
+          "pregunta": "¿Qué variante herniaria explica necrosis focal sin cuadro completo de oclusión intestinal?",
+          "opciones": [
+            "Hernia directa amplia sin anillo constrictor.",
+            "Hernia de Amyand.",
+            "Hernia de Richter (estrangulación parcial del borde antimesentérico del intestino).",
+            "Hernia por deslizamiento benigna sin riesgo vascular."
+          ],
+          "correcta": 2,
+          "explicacion": "Al no obstruirse toda la circunferencia de la luz intestinal, el tránsito puede continuar mientras la porción pellizcada se necrosa y perfora.",
+          "descarte_distractores": [
+            "Las hernias directas amplias casi nunca se estrangulan.",
+            "Es un apéndice dentro de hernia inguinal, no femoral con pinzamiento parcial.",
+            "No explica la estrangulación dolorosa con fiebre y eritema."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c014_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Por qué puede persistir el paso de gases pese al daño intestinal?",
+          "opciones": [
+            "Solo queda atrapada parte de la circunferencia intestinal",
+            "Se comprime únicamente el epiplón",
+            "El defecto siempre se reduce solo",
+            "La mucosa duplica la luz intestinal"
+          ],
+          "correcta": 0,
+          "explicacion": "En una hernia de Richter puede estrangularse el borde antimesentérico sin ocluir por completo la luz.",
+          "descarte_distractores": [
+            "No explicaría el sufrimiento de la pared intestinal atrapada.",
+            "La persistencia de dolor y eritema obliga a sospechar incarceración.",
+            "No existe ese mecanismo compensador."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c015",
+      "troncal": "cx",
+      "subtema": "Fiebre y colección tras cirugía abdominal",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Surviving Sepsis Campaign (SSC): International Guidelines for Management of Sepsis and Septic Shock (2021) · WSES / SIS Guidelines for Management of Intra-abdominal Infections (2017)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng125/chapter/Recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/infeccion-sitio-quirurgico-sepsis-abdominal.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Hombre de 61 años en el día 6 posoperatorio de hemicolectomía derecha por cáncer de colon. Presenta fiebre de 38.9 °C, frecuencia cardiaca de 116 lpm, dolor abdominal progresivo e intolerancia a la vía oral con distensión. La herida cutánea está limpia. La tomografía contrastada muestra una colección bien delimitada de 6 cm con realce en anillo en fosa iliaca derecha sin líquido libre difuso.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c015_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el diagnóstico y la estrategia de control del foco indicada?",
+          "opciones": [
+            "ISQ de órgano/espacio (absceso intraabdominal posoperatorio); drenaje percutáneo guiado por ultrasonido o TAC, toma de cultivo y antibiótico IV amplio espectro (ajustado tras cultivo por 3–5 días tras drenaje).",
+            "Fiebre por atelectasia; únicamente fisioterapia pulmonar sin drenaje.",
+            "Meropenem por 21 días sin drenar la colección.",
+            "Egreso a domicilio con amoxicilina oral."
+          ],
+          "correcta": 0,
+          "explicacion": "Una colección delimitada sin peritonitis difusa se trata idealmente con drenaje percutáneo guiado por imagen y antibiótico de amplio espectro acotado.",
+          "descarte_distractores": [
+            "La fiebre al día 6 con colección de 6 cm en TAC descarta atelectasia.",
+            "Los antibióticos sin drenaje de un absceso de 6 cm tienen altísima tasa de fracaso.",
+            "Un absceso intraabdominal taquicárdico y febril requiere drenaje y terapia IV."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c015_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Está estable y la colección es grande, localizada y accesible. ¿Cómo conseguir control del foco sin laparotomía inicial?",
+          "opciones": [
+            "Drenaje percutáneo guiado por imagen",
+            "Aumentar únicamente los antipiréticos",
+            "Cerrar nuevamente la herida cutánea",
+            "Abrir solo la piel de la incisión"
+          ],
+          "correcta": 0,
+          "explicacion": "Permite evacuar pus y obtener cultivo junto con cobertura antibiótica en un paciente seleccionado.",
+          "descarte_distractores": [
+            "No controla el origen de la fiebre.",
+            "No evacúa el material infectado.",
+            "No llega a la colección profunda."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c016",
+      "troncal": "cx",
+      "subtema": "Dolor intenso de herida con toxicidad sistémica",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Surviving Sepsis Campaign (SSC): International Guidelines for Management of Sepsis and Septic Shock (2021) · WSES / SIS Guidelines for Management of Intra-abdominal Infections (2017)",
+      "fuentes": [
+        "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/infeccion-sitio-quirurgico-sepsis-abdominal.json",
+        "pregunta": "p3"
+      },
+      "vineta": "Mujer de 58 años en el día 2 posoperatorio de hernioplastia incisional presenta dolor súbito insoportable en la herida, taquicardia de 128 lpm, TA 88/54 mmHg, fiebre de 39.2 °C, piel tensa violácea con flictenas hemorrágicas, crepitación subcutánea y salida de líquido grisáceo fétido («en agua de lavar carne»).",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c016_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el diagnóstico urgente y la conducta inmediata salvadora?",
+          "opciones": [
+            "Solicitar resonancia magnética electiva para el día siguiente antes de operar.",
+            "Hematoma simple de herida; colocar bolsa de hielo y observar 24 horas.",
+            "Alergia a las suturas; retirar un punto y administrar antihistamínico.",
+            "Fascitis necrosante de pared abdominal; reanimación séptica inmediata, antibióticos IV amplio espectro (incluyendo clindamicina por efecto antitoxina + cobertura polimicrobiana) y desbridamiento quirúrgico emergente."
+          ],
+          "correcta": 3,
+          "explicacion": "El dolor desproporcionado, toxicidad sistémica, crepitación y exudado en agua de lavar carne definen fascitis necrosante, cuya supervivencia depende de desbridamiento quirúrgico inmediato.",
+          "descarte_distractores": [
+            "El diagnóstico es clínico y el traslado a quirófano no debe retrasarse por imagen.",
+            "Esperar 24 horas en fascitis necrosante resulta casi invariablemente fatal.",
+            "Tiene choque séptico, flictenas y crepitación."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c016_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "¿Qué conducta no debe diferirse para esperar una resonancia confirmatoria?",
+          "opciones": [
+            "Alta con curaciones locales",
+            "Cierre primario de los bordes",
+            "Injerto cutáneo definitivo",
+            "Exploración y desbridamiento quirúrgico urgente"
+          ],
+          "correcta": 3,
+          "explicacion": "La sospecha de infección necrosante obliga a valoración inmediata y control quirúrgico junto con antibióticos y reanimación.",
+          "descarte_distractores": [
+            "Es insegura ante toxicidad sistémica.",
+            "Retendría tejido infectado.",
+            "Se considera después de controlar la infección."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c017",
+      "troncal": "cx",
+      "subtema": "Preparación de la piel antes de cirugía",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Surviving Sepsis Campaign (SSC): International Guidelines for Management of Sepsis and Septic Shock (2021) · WSES / SIS Guidelines for Management of Intra-abdominal Infections (2017)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng125/chapter/Recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "salud_publica"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/infeccion-sitio-quirurgico-sepsis-abdominal.json",
+        "pregunta": "p6"
+      },
+      "vineta": "Paciente en preparación preoperatoria para laparotomía programada de colon. El residente pregunta cuál es la forma correcta de preparar el vello del sitio quirúrgico y la piel para prevenir infección según las guías OMS 2018.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c017_r1",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "¿Qué medida está recomendada por la OMS?",
+          "opciones": [
+            "Usar únicamente agua estéril sin antiséptico en la piel.",
+            "No retirar el vello si no estorba (o usar recortadora eléctrica justo antes de la cirugía, nunca rastrillo/navaja) y realizar antisepsia cutánea con gluconato de clorhexidina alcohólica.",
+            "Rasurar con rastrillo de navaja la noche anterior en piso.",
+            "Administrar profilaxis antibiótica oral durante 7 días previos y continuar 10 días después."
+          ],
+          "correcta": 1,
+          "explicacion": "La navaja provoca microcortes que colonizan bacterias; la recortadora eléctrica y la clorhexidina alcohólica reducen significativamente las ISQ.",
+          "descarte_distractores": [
+            "Se requiere preparación cutánea antiséptica basada en alcohol y clorhexidina.",
+            "El rasurado con navaja la noche previa multiplica el riesgo de ISQ.",
+            "Prolongar profilaxis posoperatoria no reduce ISQ y aumenta resistencia y colitis por C. difficile."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c017_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Por qué se evita rasurar la zona con una hoja?",
+          "opciones": [
+            "Produce microabrasiones que favorecen la infección",
+            "Inactiva todos los antisépticos",
+            "Impide el efecto de la anestesia",
+            "Aumenta el pH de la sangre"
+          ],
+          "correcta": 0,
+          "explicacion": "Las pequeñas lesiones cutáneas alteran la barrera y facilitan la colonización de la herida.",
+          "descarte_distractores": [
+            "El problema es el daño físico de la piel.",
+            "No altera su acción farmacológica.",
+            "No tiene efecto ácido-base sistémico."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c018",
+      "troncal": "cx",
+      "subtema": "Dolor abdominal desproporcionado y arritmia",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Guidelines: Acute Mesenteric Ischemia (Update) (2022) · ESVS Clinical Practice Guidelines on Management of the Diseases of Mesenteric Arteries and Veins (2017)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/counter/pdf/10.1186/s13017-022-00443-x"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/isquemia-mesenterica-aguda.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Varón de 75 años con fibrilación auricular crónica que suspendió anticoagulación llega con dolor periumbilical súbito y agonizante de 2 horas. Abdomen blando, sin rebote ni resistencia muscular, RHA disminuidos y lactato 1.8 mmol/L.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c018_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la conducta inmediata correcta?",
+          "opciones": [
+            "Solicitar angiotomografía abdominal urgente (fase arterial y venosa, sin contraste oral) mientras se hidrata y se valora anticoagulación IV.",
+            "Administrar morfina IV, dar butilhioscina y reevaluar en 6 horas.",
+            "Solicitar tomografía simple con contraste oral de bario.",
+            "Descartar isquemia mesentérica porque el abdomen está blando y el lactato es normal."
+          ],
+          "correcta": 0,
+          "explicacion": "El dolor desproporcionado en FA obliga a descartar embolia de AMS de inmediato.",
+          "descarte_distractores": [
+            "Enmascara la progresión hacia infarto transmural irreversible.",
+            "Sin fase IV arterial no se ven trombos vasculares y el contraste oral dificulta valorar realce mucoso.",
+            "Tanto el lactato normal como el abdomen blando sin rebote son típicos de la fase temprana rescatable."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c018_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Por qué un lactato inicial cercano a lo normal no permite descartar isquemia?",
+          "opciones": [
+            "La fibrilación auricular impide producir lactato",
+            "La hipoperfusión intestinal inicial puede no elevar el lactato sistémico",
+            "El intestino carece de metabolismo anaerobio",
+            "El lactato siempre es normal con necrosis"
+          ],
+          "correcta": 1,
+          "explicacion": "Un biomarcador aislado no excluye enfermedad temprana. La sospecha clínica debe impulsar la imagen vascular inmediata.",
+          "descarte_distractores": [
+            "La arritmia aporta riesgo embólico.",
+            "El tejido hipóxico sí puede generar lactato.",
+            "Puede elevarse al avanzar el daño."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c019",
+      "troncal": "cx",
+      "subtema": "Hipoperfusión intestinal posoperatoria",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Guidelines: Acute Mesenteric Ischemia (Update) (2022) · ESVS Clinical Practice Guidelines on Management of the Diseases of Mesenteric Arteries and Veins (2017)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/counter/pdf/10.1186/s13017-022-00443-x"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/isquemia-mesenterica-aguda.json",
+        "pregunta": "p5"
+      },
+      "vineta": "Hombre de 70 años posoperado de cirugía cardíaca, en choque cardiogénico con dosis altas de norepinefrina y digoxina, desarrolla distensión y dolor abdominal; la angio-TC muestra vasos mesentéricos permeables pero filiformes por vasoespasmo difuso sin trombos.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c019_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "dificil",
+          "pregunta": "¿Qué entidad presenta y cómo se trata?",
+          "opciones": [
+            "Isquemia mesentérica no oclusiva (NOMI); optimizar gasto cardíaco y perfusión, corregir volumen y reducir vasoconstrictores.",
+            "Embolia aguda; embolectomía abierta de tronco celíaco.",
+            "Agregar epinefrina en dosis altas como manejo inicial.",
+            "Vólvulo sigmoideo."
+          ],
+          "correcta": 0,
+          "explicacion": "El vasoespasmo esplácnico severo requiere mejorar flujo sistémico y evitar agentes vasoconstrictores innecesarios.",
+          "descarte_distractores": [
+            "Los vasos están permeables sin oclusión embólica.",
+            "Incrementa aún más la vasoconstricción mesentérica.",
+            "Diagnóstico mecánico no visto en TC."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c019_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Además de descartar intestino necrótico, ¿qué objetivo trata el mecanismo predominante?",
+          "opciones": [
+            "Indicar laxantes estimulantes",
+            "Aumentar vasoconstricción sin revisar perfusión",
+            "Realizar embolectomía de rutina",
+            "Optimizar el gasto cardiaco y reducir vasoconstrictores cuando sea posible"
+          ],
+          "correcta": 3,
+          "explicacion": "La isquemia no oclusiva responde a corregir bajo flujo y vasoconstricción manteniendo presión de perfusión adecuada.",
+          "descarte_distractores": [
+            "No corrigen la hipoperfusión.",
+            "Puede agravar el bajo flujo esplácnico.",
+            "No se ha identificado un émbolo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c020",
+      "troncal": "cx",
+      "subtema": "Sospecha vascular con función renal alterada",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Guidelines: Acute Mesenteric Ischemia (Update) (2022) · ESVS Clinical Practice Guidelines on Management of the Diseases of Mesenteric Arteries and Veins (2017)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/counter/pdf/10.1186/s13017-022-00443-x"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/isquemia-mesenterica-aguda.json",
+        "pregunta": "p8"
+      },
+      "vineta": "En un paciente con sospecha alta de isquemia mesentérica sin datos de peritonitis y creatinina sérica de 1.7 mg/dL en urgencias.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c020_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Debe omitirse el contraste IV en la tomografía?",
+          "opciones": [
+            "Sí, pedir únicamente ultrasonido renal.",
+            "Realizar arteriografía visceral sin contraste.",
+            "Sí, esperar a que la creatinina normalice tras 48 h de hidratación.",
+            "No; la falta de diagnóstico temprano en isquemia mesentérica conlleva mortalidad extrema, por lo que está justificada la angiotomografía IV hidratando al paciente."
+          ],
+          "correcta": 3,
+          "explicacion": "Sin contraste arterial la sensibilidad diagnóstica cae dramáticamente.",
+          "descarte_distractores": [
+            "Desperdicia tiempo crítico.",
+            "Sin contraste intravascular no es posible identificar trombos u oclusiones arteriales.",
+            "En 48 horas el intestino estará completamente necrosado."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c020_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "Durante la evaluación aparece rigidez abdominal generalizada. ¿Qué implica?",
+          "opciones": [
+            "Contraindicación absoluta para operar",
+            "Fase reversible que permite vigilancia domiciliaria",
+            "Resolución del episodio isquémico",
+            "Posible infarto transmural que exige exploración quirúrgica inmediata"
+          ],
+          "correcta": 3,
+          "explicacion": "Los signos peritoneales sugieren necrosis avanzada y modifican la prioridad del manejo.",
+          "descarte_distractores": [
+            "La amenaza intestinal hace necesaria la cirugía.",
+            "La irritación peritoneal indica alto riesgo.",
+            "La aparición de defensa indica deterioro."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c021",
+      "troncal": "cx",
+      "subtema": "Oclusión tras cirugía previa sin datos de isquemia",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Bologna Guidelines for diagnosis and management of adhesive small bowel obstruction (ASBO) (2018) · WSES Guidelines on Colon and Rectal Cancer Emergencies (2018)",
+      "fuentes": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6006983/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/oclusion-intestinal.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Hombre de 49 años con antecedente de apendicectomía hace 8 años que ingresa por dolor abdominal cólico, distensión, vómitos y ausencia de gases de 18 horas. Signos vitales normales, abdomen distendido sin datos de irritación peritoneal, hernias ausentes, lactato normal. La tomografía muestra dilatación de asas delgadas con punto de transición por probable brida, sin líquido libre ni signos de isquemia.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c021_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el manejo inicial más apropiado según las guías WSES de Bolonia?",
+          "opciones": [
+            "Egreso a domicilio con dieta líquida y cita en 48 horas.",
+            "Ayuno, sonda nasogástrica a derivación, hidratación intravenosa y prueba con medio de contraste hidrosoluble, con revaloración seriada.",
+            "Metoclopramida 10 mg IV cada 8 horas y enema evacuante para estimular el tránsito.",
+            "Laparotomía exploradora inmediata en la primera hora sin intentar descompresión."
+          ],
+          "correcta": 1,
+          "explicacion": "Es el estándar en obstrucción adhesiva simple: descomprimir, hidratar y realizar prueba con contraste hidrosoluble vigilando evolución en 24 a 72 horas.",
+          "descarte_distractores": [
+            "Requiere hospitalización, reposición hidroelectrolítica y vigilancia quirúrgica continua.",
+            "Los procinéticos y enemas están contraindicados en obstrucción mecánica.",
+            "En ausencia de peritonitis, asa cerrada o isquemia, el manejo conservador inicial resuelve la mayoría de las obstrucciones por bridas."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c021_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "En un protocolo con contraste hidrosoluble, ¿qué hallazgo a las 24 horas favorece resolución sin cirugía?",
+          "opciones": [
+            "Contraste retenido solo en intestino delgado",
+            "Ausencia de realce de la pared",
+            "Contraste visible en el colon",
+            "Aire libre subdiafragmático"
+          ],
+          "correcta": 2,
+          "explicacion": "Su paso al colon indica tránsito a través del punto obstructivo. Siempre se interpreta con la evolución clínica.",
+          "descarte_distractores": [
+            "Sugiere fracaso del manejo no operatorio.",
+            "Sugiere compromiso vascular.",
+            "Obliga a descartar perforación."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c022",
+      "troncal": "cx",
+      "subtema": "Distensión cecal en obstrucción distal",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Bologna Guidelines for diagnosis and management of adhesive small bowel obstruction (ASBO) (2018) · WSES Guidelines on Colon and Rectal Cancer Emergencies (2018)",
+      "fuentes": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6006983/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/oclusion-intestinal.json",
+        "pregunta": "p5"
+      },
+      "vineta": "Hombre de 67 años con antecedente de pérdida de peso y hematoquecia intermitente que ingresa por oclusión colónica secundaria a tumor estenosante en colon descendente. En la radiografía el ciego mide 11 cm de diámetro, no hay gas en intestino delgado y el paciente refiere dolor intenso progresivo en fosa iliaca derecha.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c022_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "dificil",
+          "pregunta": "¿Qué fenómeno explica el riesgo inmediato en fosa iliaca derecha?",
+          "opciones": [
+            "Efecto protector de la válvula ileocecal que permite esperar 5 días.",
+            "Obstrucción en asa cerrada por válvula ileocecal competente con distensión crítica del ciego y riesgo inminente de perforación (ley de Laplace).",
+            "Apendicitis aguda incidental sin relación con el tumor.",
+            "Seudoobstrucción benigna que se resuelve solo con enema jabonoso."
+          ],
+          "correcta": 1,
+          "explicacion": "Cuando la válvula ileocecal impide el reflujo hacia el íleon, el ciego soporta la máxima tensión parietal y puede perforarse si supera 9 a 12 cm.",
+          "descarte_distractores": [
+            "Al contrario, la válvula competente acelera la perforación cecal al impedir la descompresión retrógrada.",
+            "El dolor en fosa iliaca derecha con ciego de 11 cm en obstrucción distal se debe a distensión cecal.",
+            "Tiene un tumor estenosante mecánico confirmado con riesgo de perforación cecal."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c022_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "A igual presión intraluminal, ¿qué característica explica la mayor tensión de pared en el ciego?",
+          "opciones": [
+            "Falta fisiológica de serosa en todo el ciego",
+            "Mayor radio luminal",
+            "Menor diámetro luminal",
+            "Ausencia de irrigación arterial"
+          ],
+          "correcta": 1,
+          "explicacion": "La ley de Laplace relaciona la tensión con el radio y la presión. La dilatación cecal favorece isquemia y perforación.",
+          "descarte_distractores": [
+            "No explica la relación entre radio y tensión.",
+            "Reduciría la tensión a igual presión.",
+            "El ciego recibe ramas ileocólicas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c023",
+      "troncal": "cx",
+      "subtema": "Oclusión distal con aire en la vía biliar",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Bologna Guidelines for diagnosis and management of adhesive small bowel obstruction (ASBO) (2018) · WSES Guidelines on Colon and Rectal Cancer Emergencies (2018)",
+      "fuentes": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6735931/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/oclusion-intestinal.json",
+        "pregunta": "p8"
+      },
+      "vineta": "Mujer de 79 años con dolor abdominal cólico, vómito y estreñimiento. En la tomografía se identifica neumobilia (aire en la vía biliar), distensión de asas delgadas y una imagen cálcica redondeada de 3.5 cm impactada en el íleon terminal.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c023_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es esta entidad clásica y sus componentes diagnósticos?",
+          "opciones": [
+            "Íleo biliar (tríada de Rigler: obstrucción intestinal, neumobilia y lito biliar ectópico), causado por fístula bilioentérica.",
+            "Colangitis enfisematosa por Clostridium.",
+            "Divertículo de Meckel perforado.",
+            "Síndrome de Ogilvie secundario a colelitiasis."
+          ],
+          "correcta": 0,
+          "explicacion": "Un lito grande migra a través de una fístula colecistoduodenal y se impacta generalmente en el íleon distal; el tratamiento inicial urgente es enterolitotomía para resolver la obstrucción.",
+          "descarte_distractores": [
+            "No explica el lito de 3.5 cm impactado en íleon terminal.",
+            "No produce neumobilia ni lito biliar ectópico.",
+            "El síndrome de Ogilvie afecta al colon sin obstrucción mecánica."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c023_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué comunicación permite con mayor frecuencia que un cálculo grande alcance el intestino?",
+          "opciones": [
+            "Fístula pancreatopleural",
+            "Fístula perianal",
+            "Fístula colecistoduodenal",
+            "Fístula colovesical"
+          ],
+          "correcta": 2,
+          "explicacion": "La inflamación crónica puede erosionar las paredes contiguas y permitir el paso del cálculo hacia la luz digestiva.",
+          "descarte_distractores": [
+            "Comunica el páncreas con la pleura.",
+            "No comunica la vesícula con el intestino.",
+            "Conecta colon y vejiga urinaria."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c024",
+      "troncal": "cx",
+      "subtema": "Dolor irradiado a la espalda y elevación de ALT",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Clasificación Revisada de Atlanta para Pancreatitis Aguda (2012) · IAP/APA Evidence-Based Guidelines for the Management of Acute Pancreatitis (2013)",
+      "fuentes": [
+        "https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/pancreatitis-aguda.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 39 años con dolor epigástrico intenso irradiado a la espalda de 6 horas de evolución, acompañado de náusea y vómitos. Lipasa sérica en 1,850 U/L (límite superior normal 60 U/L), amilasa 940 U/L, ALT 210 U/L y bilirrubina total 1.5 mg/dL. Signos vitales estables.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c024_r1",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué estudio de imagen está indicado en este momento al ingreso?",
+          "opciones": [
+            "CPRE diagnóstica de urgencia dentro de las primeras 6 horas.",
+            "Tomografía computarizada abdominal contrastada inmediata para confirmar el diagnóstico y estadificar necrosis.",
+            "Ultrasonido de hígado y vías biliares para evaluar etiología litiásica y calibre del colédoco.",
+            "Colangiorresonancia magnética y gammagrafía biliar simultáneas de urgencia."
+          ],
+          "correcta": 2,
+          "explicacion": "Con diagnóstico ya confirmado por clínica y lipasa, el estudio inicial indicado es el ultrasonido biliar, especialmente con ALT elevada que orienta a causa litiásica.",
+          "descarte_distractores": [
+            "No presenta colangitis ni obstrucción biliar grave documentada.",
+            "Ya cumple 2 criterios de Atlanta (dolor típico y lipasa >3x); además la necrosis tarda 48 a 72 horas en delimitarse en la tomografía.",
+            "No son primera línea frente al ultrasonido biliar inicial."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c024_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "A las 24 horas mejora, tiene hambre y ya no vomita. Si el episodio es leve, ¿cómo reiniciar la alimentación?",
+          "opciones": [
+            "Dieta sólida baja en grasa según tolerancia",
+            "Sonda pospilórica obligatoria",
+            "Nutrición parenteral inmediata",
+            "Ayuno hasta normalizar la lipasa"
+          ],
+          "correcta": 0,
+          "explicacion": "En cuadros leves se favorece la vía oral temprana, sin exigir la normalización de enzimas.",
+          "descarte_distractores": [
+            "Tolera la alimentación oral.",
+            "La vía digestiva está disponible.",
+            "La lipasa puede seguir alta tras la mejoría clínica."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c025",
+      "troncal": "cx",
+      "subtema": "Cambios pancreáticos en la tomografía de control",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Clasificación Revisada de Atlanta para Pancreatitis Aguda (2012) · IAP/APA Evidence-Based Guidelines for the Management of Acute Pancreatitis (2013)",
+      "fuentes": [
+        "https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/pancreatitis-aguda.json",
+        "pregunta": "p5"
+      },
+      "vineta": "Hombre de 57 años con pancreatitis aguda moderadamente grave por necrosis del 35 % en tomografía realizada al día 4. Está afebril, normotenso, sin leucocitosis en ascenso y sin gas en la necrosis ni foco infeccioso extrapancreático.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c025_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la conducta respecto a los antibióticos?",
+          "opciones": [
+            "No iniciar antibióticos, pues la necrosis estéril no requiere profilaxis antimicrobiana.",
+            "Iniciar ciprofloxacino más metronidazol profilácticos por 10 días.",
+            "Realizar necrosectomía abierta inmediata para evitar infección futura.",
+            "Iniciar meropenem 1 g IV cada 8 h durante 14 días de manera profiláctica."
+          ],
+          "correcta": 0,
+          "explicacion": "Las guías IAP/APA y WSES contraindican los antibióticos profilácticos en necrosis pancreática estéril porque no reducen infección ni mortalidad y seleccionan hongos y bacterias resistentes.",
+          "descarte_distractores": [
+            "Tampoco se recomienda profilaxis antibiótica en necrosis estéril.",
+            "La intervención temprana sobre necrosis estéril aumenta drásticamente la mortalidad.",
+            "Sin infección demostrada o sospecha clínica sólida de necrosis infectada, la profilaxis con carbapenémicos no está indicada."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c025_r2",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "Si no ha habido instrumentación ni fístulas, ¿qué hallazgo posterior apoya con más fuerza infección de la colección?",
+          "opciones": [
+            "Burbujas de gas dentro de la necrosis y sepsis",
+            "Hiperglucemia aislada",
+            "Persistencia de lipasa elevada",
+            "Derrame pleural pequeño"
+          ],
+          "correcta": 0,
+          "explicacion": "El gas intralesional sin otra fuente, junto con deterioro sistémico, sugiere necrosis infectada.",
+          "descarte_distractores": [
+            "También ocurre por estrés metabólico.",
+            "Refleja daño pancreático.",
+            "Puede acompañar a la inflamación estéril."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c026",
+      "troncal": "cx",
+      "subtema": "Recuperación tras dolor abdominal de origen biliar",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Clasificación Revisada de Atlanta para Pancreatitis Aguda (2012) · IAP/APA Evidence-Based Guidelines for the Management of Acute Pancreatitis (2013)",
+      "fuentes": [
+        "https://webfiles.gi.org/links/journals/AJG-Clinical-Guidelines-Highlights-Acute-Pancreatitis-2024-FINAL.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/pancreatitis-aguda.json",
+        "pregunta": "p6"
+      },
+      "vineta": "Mujer de 62 años con pancreatitis aguda biliar leve recuperada al día 4 de hospitalización, ya tolerando dieta normal y con pruebas hepáticas en descenso. Ultrasonido mostró colelitiasis múltiple sin dilatación del colédoco.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c026_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuándo debe realizarse la colecistectomía laparoscópica?",
+          "opciones": [
+            "No requiere cirugía si las enzimas pancreáticas ya normalizaron.",
+            "Realizar CPRE con esfinterotomía y omitir la colecistectomía permanentemente en pacientes jóvenes/estables.",
+            "Durante esta misma hospitalización antes del alta.",
+            "Esperar obligatoriamente 12 semanas después del alta."
+          ],
+          "correcta": 2,
+          "explicacion": "Las guías recomiendan colecistectomía en el mismo internamiento en pancreatitis biliar leve para prevenir recurrencias frecuentes y potencialmente graves.",
+          "descarte_distractores": [
+            "La causa litiásica persiste mientras la vesícula tenga cálculos.",
+            "Si es apta para cirugía, la colecistectomía sigue siendo el tratamiento definitivo para prevenir nuevos eventos biliares.",
+            "Diferirla conlleva un alto riesgo de reingreso por pancreatitis recurrente o colecistitis."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c026_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "dificil",
+          "pregunta": "¿Qué cambio clínico justificaría realizar una CPRE urgente antes de la cirugía?",
+          "opciones": [
+            "Amilasa todavía elevada",
+            "Resolución del dolor",
+            "Microlitiasis limitada a la vesícula",
+            "Fiebre, ictericia y obstrucción del colédoco compatibles con colangitis"
+          ],
+          "correcta": 3,
+          "explicacion": "El drenaje biliar temprano es prioritario en la colangitis asociada.",
+          "descarte_distractores": [
+            "No indica por sí sola drenaje biliar.",
+            "Es un signo de recuperación.",
+            "No demuestra obstrucción ductal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c027",
+      "troncal": "cx",
+      "subtema": "Hipotensión persistente tras choque frontal",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ATLS (Advanced Trauma Life Support), 10.ª edición — American College of Surgeons (2018) · WSES Guidelines on blunt and penetrating abdominal trauma (manejo de trauma hepático y esplénico) (2020)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/track/pdf/10.1186/s13017-020-00302-7",
+        "https://www.nice.org.uk/guidance/ng39/resources/major-trauma-assessment-and-initial-management-pdf-1837400761285"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/trauma-abdominal-cerrado-penetrante.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Hombre de 27 años que hace 35 minutos sufrió choque frontal en motocicleta llega con dolor abdominal difuso, diaforesis, presión arterial de 76/48 mmHg y frecuencia cardiaca de 132 lpm. Tras 1 litro de solución Hartmann tibia continúa hipotenso. El ultrasonido eFAST en sala de choque muestra abundante líquido libre en el espacio de Morrison y pelvis.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c027_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Ante estos hallazgos del eFAST y la respuesta al primer bolo, ¿cuál es la prioridad?",
+          "opciones": [
+            "Infundir 4 litros adicionales de solución salina 0.9 % antes de decidir cirugía.",
+            "Activar el protocolo de hemorragia masiva, iniciar ácido tranexámico y pasar de inmediato a laparotomía sin demorar el control del sangrado por una tomografía.",
+            "Trasladar primero a tomografía abdominal con contraste para graduar lesión esplénica según AAST.",
+            "Iniciar manejo no operatorio en piso de cirugía general."
+          ],
+          "correcta": 1,
+          "explicacion": "La hipotensión persistente y el eFAST positivo indican hemorragia intraabdominal con inestabilidad. La reanimación con hemoderivados y el control quirúrgico deben realizarse en paralelo.",
+          "descarte_distractores": [
+            "El exceso de cristaloides provoca hipotermia, acidosis hiperclorémica y coagulopatía dilucional (ATLS 10 limita cristaloides iniciales a ~1 L).",
+            "Nunca se traslada a tomografía a un paciente inestable.",
+            "El manejo no operatorio requiere estabilidad hemodinámica estricta."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c027_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué explica principalmente la caída del gasto cardiaco en este paciente?",
+          "opciones": [
+            "Obstrucción al llenado por taponamiento",
+            "Vasodilatación por lesión medular aislada",
+            "Falla primaria de la contractilidad",
+            "Menor retorno venoso por pérdida de volumen circulante"
+          ],
+          "correcta": 3,
+          "explicacion": "La hemorragia reduce el llenado ventricular y el volumen sistólico.",
+          "descarte_distractores": [
+            "Se esperaría líquido pericárdico y datos de congestión venosa.",
+            "No explica el abundante líquido abdominal.",
+            "El foco hemorrágico explica mejor la presentación."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c028",
+      "troncal": "cx",
+      "subtema": "Lesión esplénica después de una caída",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ATLS (Advanced Trauma Life Support), 10.ª edición — American College of Surgeons (2018) · WSES Guidelines on blunt and penetrating abdominal trauma (manejo de trauma hepático y esplénico) (2020)",
+      "fuentes": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5562999/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/trauma-abdominal-cerrado-penetrante.json",
+        "pregunta": "p5"
+      },
+      "vineta": "Hombre de 22 años estable tras trauma abdominal cerrado por caída en bicicleta (TA 124/76 mmHg, FC 80 lpm, sin peritonitis). La TAC contrastada muestra laceración esplénica grado III con mínimo hemoperitoneo periesplénico y sin extravasación activa de contraste ni otras lesiones.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c028_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el manejo indicado actualmente?",
+          "opciones": [
+            "Manejo no operatorio (hospitalización con monitoreo continuo, reposo, hemoglobinas seriadas y disponibilidad quirúrgica/angiográfica inmediata).",
+            "Iniciar enoxaparina a dosis terapéutica plena hoy mismo.",
+            "Esplenectomía abierta urgente obligatoria en toda lesión grado III.",
+            "Alta domiciliaria inmediata con cita en 1 semana."
+          ],
+          "correcta": 0,
+          "explicacion": "En trauma esplénico o hepático cerrado hemodinámicamente estable y sin peritonitis ni otra lesión quirúrgica, el manejo no operatorio preserva el bazo con alto éxito.",
+          "descarte_distractores": [
+            "Contraindicada en hemoperitoneo agudo activo.",
+            "La graduación anatómica AAST por sí sola sin inestabilidad ya no obliga a esplenectomía.",
+            "Requiere vigilancia hospitalaria estrecha por riesgo de resangrado tardío."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c028_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Qué cambio obliga a abandonar la vigilancia y procurar control quirúrgico inmediato del sangrado?",
+          "opciones": [
+            "Persistencia de una pequeña lámina de líquido sin deterioro",
+            "Dolor local en disminución",
+            "Hipotensión persistente pese a reanimación con sangre y aumento del hemoperitoneo",
+            "Hemoglobina estable en dos controles"
+          ],
+          "correcta": 2,
+          "explicacion": "La inestabilidad que no responde a la reanimación indica fracaso del manejo conservador.",
+          "descarte_distractores": [
+            "Por sí sola no demuestra hemorragia en curso.",
+            "Es compatible con evolución favorable.",
+            "Permite continuar la vigilancia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c029",
+      "troncal": "cx",
+      "subtema": "Dolor epigástrico que alcanza la fosa ilíaca derecha",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Guidelines for Perforated and Bleeding Peptic Ulcer (2020) · Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock (2021)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/track/pdf/10.1186/s13017-019-0283-9"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/ulcera-peptica-perforada-peritonitis.json",
+        "pregunta": "p7"
+      },
+      "vineta": "Un hombre de 44 años presenta dolor abdominal que comenzó en el epigastrio y se extendió a la fosa ilíaca derecha. Hay defensa involuntaria y dolor a la descompresión. Se plantea apendicitis o perforación gastroduodenal.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c029_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué dato al interrogar sobre el comienzo del cuadro favorece la segunda posibilidad?",
+          "opciones": [
+            "La úlcera perforada cursa sin dolor epigástrico.",
+            "La apendicitis siempre causa neumoperitoneo masivo subdiafragmático.",
+            "Dolor máximo desde el primer instante, con rápida aparición de signos peritoneales.",
+            "En úlcera perforada la amilasa siempre es 10 veces mayor."
+          ],
+          "correcta": 2,
+          "explicacion": "El derrame de contenido gastroduodenal irrita el peritoneo y puede alcanzar la fosa ilíaca derecha. El dolor de la apendicitis típica aumenta progresivamente.",
+          "descarte_distractores": [
+            "Suele iniciar intensamente en epigastrio.",
+            "La apendicitis perforada rara vez (< 2–5 %) produce aire libre franco en placa de tórax.",
+            "Puede elevarse levemente (< 3×), no es exclusivo ni diagnóstico."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c029_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "Con estabilidad hemodinámica y acceso inmediato a imagen, ¿qué estudio permite detectar aire libre y localizar la perforación?",
+          "opciones": [
+            "Radiografía simple de pie",
+            "Ultrasonido de vías biliares",
+            "Endoscopia alta con insuflación",
+            "Tomografía abdominopélvica"
+          ],
+          "correcta": 3,
+          "explicacion": "Identifica pequeñas cantidades de gas extraluminal y orienta sobre el sitio de la fuga.",
+          "descarte_distractores": [
+            "Puede revelar neumoperitoneo, pero localiza mal el defecto.",
+            "Su objetivo principal es la vía biliar.",
+            "Puede agravar la fuga de contenido gástrico."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c030",
+      "troncal": "cx",
+      "subtema": "Seguimiento después de un parche de Graham",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "WSES Guidelines for Perforated and Bleeding Peptic Ulcer (2020) · Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock (2021)",
+      "fuentes": [
+        "https://wjes.biomedcentral.com/track/pdf/10.1186/s13017-019-0283-9",
+        "https://mediacdn.gi.org/giorgcdn/wp-content/uploads/2025/01/ACG-Hpylori-Guidelines-Highlights-2024-FINAL.pdf.pdf"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/cx/ulcera-peptica-perforada-peritonitis.json",
+        "pregunta": "p6"
+      },
+      "vineta": "Joven de 27 años operado exitosamente de úlcera duodenal perforada por parche de Graham, quien niega ingesta de AINEs.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c030_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la medida clave antes o después del egreso para prevenir una nueva perforación?",
+          "opciones": [
+            "Colocar sonda nasogástrica permanente por 3 meses.",
+            "Indicar paracetamol + ketorolaco por 30 días.",
+            "Suspender IBP en el día 2 posoperatorio para siempre.",
+            "Confirmar presencia y dar esquema de erradicación completo de Helicobacter pylori junto con prueba de curación."
+          ],
+          "correcta": 3,
+          "explicacion": "H. pylori explica la mayoría de úlceras duodenales sin exposición a AINEs.",
+          "descarte_distractores": [
+            "No tiene justificación.",
+            "Los AINEs precipitan recurrencia o hemorragia.",
+            "Debe recibir IBP 4–8 semanas para cicatrización mucosa."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c030_r2",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "Terminó el tratamiento contra H. pylori. ¿Cómo confirmar la erradicación sin otra indicación de endoscopia?",
+          "opciones": [
+            "Desaparición de los síntomas",
+            "Antígeno fecal al día siguiente de la última dosis",
+            "Prueba de aliento al menos cuatro semanas después de los antibióticos y dos sin inhibidor de bomba de protones",
+            "IgG sérica a los tres meses"
+          ],
+          "correcta": 2,
+          "explicacion": "Este intervalo reduce los falsos negativos por supresión transitoria del microorganismo.",
+          "descarte_distractores": [
+            "La infección persistente puede ser asintomática.",
+            "La supresión reciente favorece falsos negativos.",
+            "Puede seguir positiva tras la curación."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c031",
+      "troncal": "cx",
+      "subtema": "Halos y dolor unilateral después del cine",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAO Preferred Practice Pattern: Primary Angle-Closure Disease (2020)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/eye-disorders/glaucoma/angle-closure-glaucoma"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/oftalmo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/oftalmo/glaucoma-agudo-angulo-cerrado.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Mujer de 63 años hipermétrope acude a las 23:00 h por dolor frontal y ocular derecho muy intenso de 4 horas de evolución tras salir del cine, acompañado de tres vómitos y visión de halos de colores. A la exploración tiene inyección ciliar derecha, córnea opaca, pupila derecha de 5 mm fija no reactiva y globo ocular derecho duro a la palpación suave.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c031_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el diagnóstico y el tratamiento inicial en urgencias?",
+          "opciones": [
+            "Glaucoma agudo de ángulo cerrado; administrar acetazolamida 500 mg IV/VO (descartando contraindicaciones), antiemético, colirios hipotensores (timolol, brimonidina/dorzolamida) y referir urgente a oftalmología para iridotomía láser.",
+            "Uveítis anterior aguda; indicar atropina tópica cada 6 horas y egresar.",
+            "Migraña con aura; administrar sumatriptán y gotas de tropicamida para revisar fondo de ojo.",
+            "Gastroenteritis aguda y conjuntivitis; metoclopramida y cloranfenicol tópico."
+          ],
+          "correcta": 0,
+          "explicacion": "Cuadro clásico desencadenado por midriasis en penumbra (cine). Exige reducir de inmediato la PIO y realizar iridotomía definitiva.",
+          "descarte_distractores": [
+            "La atropina induce midriasis prolongada que agrava el bloqueo angular.",
+            "Dilatar la pupila con tropicamida empeoraría de forma catastrófica el cierre angular.",
+            "Ignora la emergencia ocular detrás de los vómitos reflejos y conduce a ceguera."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c031_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Una vez reducida la presión y aclarada la córnea, ¿qué procedimiento resuelve el bloqueo pupilar primario?",
+          "opciones": [
+            "Fotocoagulación panretiniana",
+            "Iridotomía periférica con láser",
+            "Trabeculoplastia selectiva",
+            "Capsulotomía posterior"
+          ],
+          "correcta": 1,
+          "explicacion": "Crea un paso alterno para el humor acuoso entre ambas cámaras.",
+          "descarte_distractores": [
+            "Se utiliza en isquemia retiniana con neovascularización.",
+            "Necesita acceso al ángulo trabecular.",
+            "Trata opacidad capsular tras cirugía de catarata."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c032",
+      "troncal": "cx",
+      "subtema": "Evaluación del segundo ojo tras una crisis unilateral",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "AAO Preferred Practice Pattern: Primary Angle-Closure Disease (2020)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/eye-disorders/glaucoma/angle-closure-glaucoma"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/oftalmo/",
+      "etiquetas": [],
+      "origen": {
+        "ruta": "apps/study/contenido/oftalmo/glaucoma-agudo-angulo-cerrado.json",
+        "pregunta": "p4"
+      },
+      "vineta": "Se controla médicamente una crisis de glaucoma agudo en ojo derecho de una mujer de 59 años. La córnea aclara, la PIO baja a 16 mmHg y oftalmología realiza exitosamente una iridotomía periférica con láser en el ojo derecho. El ojo izquierdo tiene PIO de 15 mmHg y está asintomático, pero con cámara anterior muy estrecha.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c032_r1",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la conducta obligatoria con el ojo izquierdo?",
+          "opciones": [
+            "Mantener acetazolamida 1 g/día de por vida.",
+            "No hacer nada porque la PIO actual del ojo izquierdo es normal.",
+            "Dejar sin procedimiento y recomendar gotas de fenilefrina en caso de visión borrosa.",
+            "Realizar iridotomía periférica profiláctica con láser en el ojo izquierdo."
+          ],
+          "correcta": 3,
+          "explicacion": "El cierre angular primario suele ser anatómico y bilateral; sin iridotomía profiláctica casi la mitad de los ojos contralaterales sufrirán un ataque agudo.",
+          "descarte_distractores": [
+            "La acetazolamida oral crónica causa acidosis metabólica, litiasis renal y discrasias, y no sustituye a la iridotomía.",
+            "La PIO basal suele ser normal entre crisis hasta que ocurre el bloqueo pupilar agudo.",
+            "La fenilefrina dilata la pupila y precipitaría el ataque agudo en el ojo sano."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c032_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "¿Qué exploración permite evaluar directamente la amplitud del ángulo iridocorneal?",
+          "opciones": [
+            "Paquimetría",
+            "Gonioscopia",
+            "Tonometría",
+            "Campimetría"
+          ],
+          "correcta": 1,
+          "explicacion": "Una lente especial permite visualizar las estructuras del ángulo y valorar su cierre.",
+          "descarte_distractores": [
+            "Mide el espesor de la córnea.",
+            "Mide la presión, que puede ser normal entre episodios.",
+            "Evalúa pérdida funcional del campo visual."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c033",
+      "troncal": "cx",
+      "subtema": "Verificación del pH tras exposición ocular",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Birmingham Eye Trauma Terminology (BETT) y Ocular Trauma Score (OTS) para trauma ocular (2002)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/eye-disorders/how-to-do-eye-procedures/how-to-irrigate-the-eye-and-do-eyelid-eversion"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/oftalmo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/oftalmo/trauma-ocular-quemadura-quimica.json",
+        "pregunta": "p2"
+      },
+      "vineta": "Tras 35 minutos de lavado con solución salina por quemadura con sosa cáustica, se suspende momentáneamente la irrigación y se mide el pH en el fondo de saco inferior con tira reactiva a los 5 minutos, marcando pH de 9.0.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c033_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la conducta correcta?",
+          "opciones": [
+            "Reiniciar de inmediato la irrigación continua y revisar de nuevo los fondos de saco en busca de restos retenidos hasta obtener pH entre 7.0 y 7.4.",
+            "Medir la presión intraocular presionando con tonómetro de indentación.",
+            "Detener el lavado porque ya pasaron más de 30 minutos y aplicar parche.",
+            "Aplicar únicamente dexametasona tópica y dar de alta."
+          ],
+          "correcta": 0,
+          "explicacion": "Un pH de 9.0 confirma persistencia de álcali activo en el tejido o partículas retenidas; la irrigación solo se detiene al sostener pH neutro.",
+          "descarte_distractores": [
+            "Primero debe normalizarse el pH ocular.",
+            "El criterio de término del lavado es el pH neutro (7.0–7.4), no un tiempo fijo arbitrario.",
+            "Sin pH neutro continúa la necrosis química progresiva."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c033_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Qué criterio permite dar por terminado el lavado y continuar con la evaluación oftalmológica urgente?",
+          "opciones": [
+            "Ausencia de edema palpebral",
+            "Disminución del dolor después del anestésico",
+            "Administración de un litro de solución",
+            "pH fisiológico que permanece estable tras una pausa y retiro de partículas"
+          ],
+          "correcta": 3,
+          "explicacion": "Comprobar el pH después de detener el flujo evita confundir dilución momentánea con descontaminación.",
+          "descarte_distractores": [
+            "No mide la alcalinidad residual.",
+            "El alivio no indica neutralización.",
+            "El volumen necesario depende de la exposición."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c034",
+      "troncal": "cx",
+      "subtema": "Lesión con alambre en el taller",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Birmingham Eye Trauma Terminology (BETT) y Ocular Trauma Score (OTS) para trauma ocular (2002)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/eye-trauma/globe-injury"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/oftalmo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/oftalmo/trauma-ocular-quemadura-quimica.json",
+        "pregunta": "p3"
+      },
+      "vineta": "Hombre de 27 años que sufrió impacto directo con un alambre metálico en el ojo izquierdo en el taller. Presenta agudeza visual de percepción de luz, herida corneal paracentral de 4 mm, cámara anterior plana y pupila deformada «en gota» apuntando hacia la herida.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c034_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es el diagnóstico y el paquete de manejo inicial correcto?",
+          "opciones": [
+            "Trauma a globo abierto; colocar escudo rígido sin presión, dejar en ayuno, elevar cabecera 30°, dar antiemético IV, analgesia sin AINEs, profilaxis antitetánica y antibiótico IV de amplio espectro para envío urgente a cierre quirúrgico.",
+            "Aplicar ungüento de cloranfenicol con dexametasona dentro de la herida y colocar parche compresivo apretado.",
+            "Solicitar resonancia magnética de órbita de urgencia para localizar el alambre.",
+            "Medir presión intraocular con tonómetro de Schiotz y lavar vigorosamente con jeringa a presión."
+          ],
+          "correcta": 0,
+          "explicacion": "La pupila en gota y cámara plana confirman globo abierto; exige protección rígida, evitar Valsalva y profilaxis contra endoftalmitis antes del cierre <24 h.",
+          "descarte_distractores": [
+            "Los parches compresivos y ungüentos intraoculares están contraindicados en globo abierto.",
+            "La resonancia magnética puede movilizar un cuerpo extraño metálico y destruir estructuras oculares.",
+            "Comprimir o irrigar un globo abierto provoca extrusión de iris, cristalino o retina."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c034_r2",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "¿Qué maniobra debe evitarse por el riesgo de expulsar contenido intraocular?",
+          "opciones": [
+            "Valorar agudeza visual sin contacto",
+            "Tonometría de aplanación",
+            "Interrogar sobre vacunación antitetánica",
+            "Examinar el ojo contralateral"
+          ],
+          "correcta": 1,
+          "explicacion": "La presión sobre un globo perforado puede provocar extrusión de sus estructuras.",
+          "descarte_distractores": [
+            "Es útil si no retrasa la atención.",
+            "Orienta la profilaxis de la herida.",
+            "Permite documentar su estado sin comprimir el lesionado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c035",
+      "troncal": "cx",
+      "subtema": "Herida con exposición ósea en motociclista",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "BOA/BAPRAS BOAST: Open Fractures (estándar de manejo conjunto de ortopedia y cirugía plástica del Reino Unido) (2017) · EAST Practice Management Guideline: Antibiotic Prophylaxis in Open Fractures (2011)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng37/chapter/recommendations",
+        "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/tyo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/tyo/fracturas-expuestas.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Hombre de 28 años que llega en ambulancia tras un choque en motocicleta, con deformidad de la pierna derecha y una herida de 4 cm con hueso visible. Signos vitales estables. Han pasado 40 minutos de la lesión.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c035_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Además de la valoración primaria, ¿cuál es la acción más importante para disminuir el riesgo de infección?",
+          "opciones": [
+            "Irrigar la herida a alta presión con jabón en la sala de urgencias.",
+            "Pedir radiografías y tomografía y dar el antibiótico hasta tener el resultado.",
+            "Explorar la herida con el dedo para ver qué tan profunda es.",
+            "Administrar un antibiótico intravenoso de inmediato, cubrir la herida con gasa estéril húmeda y colocar una férula."
+          ],
+          "correcta": 3,
+          "explicacion": "La administración temprana (de preferencia en la primera hora) y la cobertura estéril son las medidas con mayor efecto en urgencias.",
+          "descarte_distractores": [
+            "La alta presión no mejora resultados y la irrigación formal se hace en quirófano con solución salina a baja presión.",
+            "El antibiótico no debe esperar a la imagen; el retraso aumenta el riesgo de infección.",
+            "La exploración digital introduce bacterias y no cambia la conducta; la clasificación se hace en quirófano."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c035_r2",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "Completó la serie primaria antitetánica y recibió la última dosis hace siete años. Está inmunocompetente. ¿Qué profilaxis corresponde por la herida?",
+          "opciones": [
+            "Solo inmunoglobulina",
+            "Esperar a que transcurran diez años",
+            "Refuerzo de vacuna con toxoide tetánico sin inmunoglobulina",
+            "Vacuna e inmunoglobulina"
+          ],
+          "correcta": 2,
+          "explicacion": "Una fractura expuesta es una herida mayor. Con serie completa se indica refuerzo si han pasado al menos cinco años.",
+          "descarte_distractores": [
+            "Tiene serie primaria documentada y defensas conservadas.",
+            "Ese intervalo corresponde a heridas limpias menores.",
+            "La inmunización pasiva no está indicada en estas condiciones."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c036",
+      "troncal": "cx",
+      "subtema": "Revaloración de tejidos en quirófano",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "BOA/BAPRAS BOAST: Open Fractures (estándar de manejo conjunto de ortopedia y cirugía plástica del Reino Unido) (2017) · EAST Practice Management Guideline: Antibiotic Prophylaxis in Open Fractures (2011)",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/ng37/chapter/recommendations"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/tyo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/tyo/fracturas-expuestas.json",
+        "pregunta": "p10"
+      },
+      "vineta": "En urgencias, una herida de tibia de 3 cm sin contaminación aparente se clasifica como tipo II. En quirófano, tras el desbridamiento se encuentra desinserción muscular extensa y desvitalización de 12 cm de tejido.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c036_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué se hace con la clasificación?",
+          "opciones": [
+            "Se reclasifica según la lesión de la piel y no del músculo.",
+            "Se reclasifica como tipo III tras el desbridamiento y se ajusta el antibiótico.",
+            "Se descarta la clasificación porque no se puede asignar.",
+            "Se mantiene como tipo II porque así se registró en urgencias."
+          ],
+          "correcta": 1,
+          "explicacion": "La clasificación definitiva es intraoperatoria; el daño extenso corresponde a tipo III y obliga a añadir cobertura gramnegativa.",
+          "descarte_distractores": [
+            "El daño de tejidos blandos y la contaminación pesan más que el tamaño de la piel.",
+            "Siempre se asigna, solo que al terminar el desbridamiento.",
+            "La clasificación de urgencias es provisional y debe corregirse."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c036_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "dificil",
+          "pregunta": "Si el centro no puede lograr cobertura definitiva durante el desbridamiento, ¿qué plan concuerda con NICE NG37?",
+          "opciones": [
+            "Esperar cultivos negativos seriados como requisito",
+            "Esperar dos semanas a que se forme tejido de granulación",
+            "Coordinar fijación y cobertura con el equipo ortoplástico dentro de las primeras 72 horas desde la lesión",
+            "Cerrar la piel a tensión al terminar el aseo"
+          ],
+          "correcta": 2,
+          "explicacion": "La guía prioriza la cobertura definitiva temprana cuando no se consigue en la cirugía inicial.",
+          "descarte_distractores": [
+            "Puede demorar el tratamiento definitivo sin necesidad.",
+            "Retrasa la cobertura sin una indicación clínica.",
+            "Compromete la perfusión de los bordes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c037",
+      "troncal": "cx",
+      "subtema": "Dolor creciente bajo un yeso circular",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "BOA BOAST Diagnosis and Management of Compartment Syndrome of the Extremities (revisión julio 2025; BOAST 10 original 2014) (2025)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/compartment-syndrome"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/tyo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/tyo/sindrome-compartimental.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Hombre de 22 años con fractura cerrada de tibia, con yeso circular colocado hace 5 horas. Refiere dolor que va en aumento y no cede con tres dosis de analgésico; los dedos del pie son sensibles pero con mucho dolor al moverlos pasivamente. Pulso pedio palpable.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c037_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la conducta inmediata más adecuada?",
+          "opciones": [
+            "Solicitar un Doppler y repetir el estudio mañana.",
+            "Aumentar el opioide y elevar la pierna por encima del corazón.",
+            "Esperar a que desaparezca el pulso para confirmar el diagnóstico.",
+            "Abrir el yeso y los vendajes hasta la piel, mantener la pierna a la altura del corazón y reevaluar con intención de fasciotomía si persiste."
+          ],
+          "correcta": 3,
+          "explicacion": "Retirar todo lo que comprime y reevaluar pronto es el primer paso; si persiste, fasciotomía.",
+          "descarte_distractores": [
+            "Un Doppler normal no descarta el síndrome y el retraso es dañino.",
+            "Elevar por encima del corazón reduce la perfusión y el opioide enmascara el cuadro.",
+            "La ausencia de pulso es un signo tardío; no se espera."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c037_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Por qué la presencia de pulso distal no descarta la complicación sospechada?",
+          "opciones": [
+            "La isquemia aparece solo al perder el pulso",
+            "La microcirculación puede colapsar mientras la arteria principal mantiene flujo",
+            "El músculo depende exclusivamente del drenaje linfático",
+            "El yeso produce una oclusión arterial proximal completa"
+          ],
+          "correcta": 1,
+          "explicacion": "La presión tisular afecta la perfusión capilar antes de superar la presión arterial sistólica.",
+          "descarte_distractores": [
+            "La ausencia de pulso es un signo tardío.",
+            "Necesita aporte de oxígeno por los capilares.",
+            "Una oclusión completa no explica el pulso conservado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c038",
+      "troncal": "cx",
+      "subtema": "Presiones en una pierna tensa tras politrauma",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "BOA BOAST Diagnosis and Management of Compartment Syndrome of the Extremities (revisión julio 2025; BOAST 10 original 2014) (2025)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/compartment-syndrome"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/tyo/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/tyo/sindrome-compartimental.json",
+        "pregunta": "p4"
+      },
+      "vineta": "Hombre de 40 años, intubado en terapia intensiva tras un accidente, con pierna tensa y fractura de tibia. La presión diastólica es 70 mmHg y la presión medida en el compartimento anterior es 45 mmHg.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c038_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la interpretación y la conducta?",
+          "opciones": [
+            "ΔP de 115 mmHg; no hay problema.",
+            "ΔP de 25 mmHg, menor de 30; con la clínica sugiere fasciotomía urgente.",
+            "Repetir la medición en 24 horas.",
+            "ΔP de 25 mmHg; es normal y se puede observar."
+          ],
+          "correcta": 1,
+          "explicacion": "70 menos 45 es 25: por debajo de 30 mmHg apoya la fasciotomía, interpretada con el paciente inconsciente.",
+          "descarte_distractores": [
+            "Se resta, no se suma; ΔP es 25.",
+            "Con ΔP bajo la espera aumenta el daño muscular.",
+            "25 mmHg es menor de 30; no es normal."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c038_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Con el diagnóstico establecido, ¿cómo se restituye la perfusión muscular de manera definitiva?",
+          "opciones": [
+            "Administrar un diurético de asa",
+            "Elevar la extremidad muy por encima del corazón",
+            "Esperar a que despierte para valorar el dolor",
+            "Fasciotomía urgente de los compartimentos comprometidos"
+          ],
+          "correcta": 3,
+          "explicacion": "Abrir la fascia reduce la presión y limita la necrosis muscular y el daño neural.",
+          "descarte_distractores": [
+            "No libera la restricción impuesta por la fascia.",
+            "Puede disminuir la presión de perfusión.",
+            "La demora favorece lesión irreversible."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c039",
+      "troncal": "cx",
+      "subtema": "Choque con asimetría de la ventilación",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ACS ATLS: Soporte Vital Avanzado en Trauma (10ª edición, capítulo Trauma Torácico) (2018) · EAST Practice Management Guidelines: Management of Hemothorax and Occult Pneumothorax / Pulmonary Contusion (2012)",
+      "fuentes": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522690/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/urg/trauma-toracico-urgencias.json",
+        "pregunta": "p1"
+      },
+      "vineta": "Hombre de 28 años víctima de accidente en motocicleta que llega con dificultad respiratoria extrema, cianosis, presión arterial de 72/40 mmHg, frecuencia cardíaca 138 lpm, venas yugulares distendidas, timpanismo y abolición total de ruidos respiratorios en hemitórax derecho.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c039_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "¿Cuál es la acción inmediata que salva la vida del paciente y en qué sitio anatómico recomienda realizarla ATLS 10ª edición?",
+          "opciones": [
+            "Solicitar radiografía portátil de tórax y tomografía antes de intervenir el tórax.",
+            "Intubar de inmediato y conectar a ventilación con PEEP de 14 cmH2O sin descomprimir el tórax.",
+            "Descompresión torácica inmediata (con aguja 14G o toracostomía con dedo) en el 4º o 5º espacio intercostal justo anterior a la línea axilar media derecha, sin esperar radiografía.",
+            "Puncionar debajo del reborde costal izquierdo en el 9º espacio intercostal."
+          ],
+          "correcta": 2,
+          "explicacion": "El neumotórax a tensión es diagnóstico clínico y requiere descompresión inmediata; ATLS 10ª ed. sitúa la punción adulta en 4º–5º EIC anterior a la línea axilar media.",
+          "descarte_distractores": [
+            "Esperar estudios de imagen en neumotórax a tensión provoca paro por actividad eléctrica sin pulso.",
+            "La presión positiva agrava bruscamente el colapso mediastinal y acelera la muerte.",
+            "Es el hemitórax sano y demasiado inferior (riesgo de lesión esplénica/diafragmática)."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c039_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "¿Qué mecanismo explica la hipotensión y la distensión yugular simultáneas?",
+          "opciones": [
+            "Vasoplejía por lesión medular",
+            "Pérdida aislada de volumen por hemorragia externa",
+            "Depresión miocárdica por contusión aislada",
+            "La presión intratorácica elevada reduce el retorno venoso al corazón"
+          ],
+          "correcta": 3,
+          "explicacion": "El aire a tensión comprime las estructuras venosas y limita el llenado cardiaco, lo que produce choque obstructivo.",
+          "descarte_distractores": [
+            "No explica el timpanismo unilateral.",
+            "Se esperaría menor llenado yugular.",
+            "No explica la ausencia unilateral de ruidos respiratorios."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c040",
+      "troncal": "cx",
+      "subtema": "Fuga continua tras colocar drenaje pleural",
+      "idioma": "es",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "ACS ATLS: Soporte Vital Avanzado en Trauma (10ª edición, capítulo Trauma Torácico) (2018) · EAST Practice Management Guidelines: Management of Hemothorax and Occult Pneumothorax / Pulmonary Contusion (2012)",
+      "fuentes": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522690/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/urg/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "origen": {
+        "ruta": "apps/study/contenido/urg/trauma-toracico-urgencias.json",
+        "pregunta": "p7"
+      },
+      "vineta": "Hombre de 33 años politraumatizado tras volcadura con choque en hemitórax derecho al que se le coloca sonda endopleural por neumotórax y hemotórax moderado. Al conectar el sello de agua, persiste un burbujeo masivo continuo en ambas fases respiratorias, enfisema subcutáneo cervical rápidamente progresivo y el pulmón no se reexpande en la placa. Se comprueba la posición y permeabilidad de la sonda y se descartan fugas en el circuito.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c040_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "¿Qué lesión específica debe sospecharse de inmediato?",
+          "opciones": [
+            "Lesión mayor del árbol traqueobronquial.",
+            "Pinzar inmediatamente la sonda pleural para detener el burbujeo.",
+            "Hematoma hepático subcapsular aislado.",
+            "Neumotórax simple resuelto normalmente."
+          ],
+          "correcta": 0,
+          "explicacion": "Una fuga masiva con falta de expansión pulmonar a pesar de un tubo pleural permeable y bien colocado obliga a sospechar rotura de la vía aérea y solicitar apoyo quirúrgico inmediato.",
+          "descarte_distractores": [
+            "Pinzar la sonda ante fuga aérea masiva provoca neumotórax a tensión y enfisema mediastinal mortal en minutos.",
+            "No produce fuga aérea masiva por la sonda pleural.",
+            "En neumotórax simple la fuga disminuye pronto y el pulmón se reexpande."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c040_r2",
+          "enfoque": "estandar_oro",
+          "dificultad": "dificil",
+          "pregunta": "Con la vía aérea y la circulación aseguradas, ¿qué estudio permite visualizar y delimitar directamente el defecto sospechado?",
+          "opciones": [
+            "Radiografía portátil",
+            "Broncoscopia",
+            "Esofagograma",
+            "Ultrasonido pulmonar"
+          ],
+          "correcta": 1,
+          "explicacion": "Permite identificar la localización y la extensión de la rotura para planear la reparación.",
+          "descarte_distractores": [
+            "Muestra signos indirectos sin delimitar el desgarro.",
+            "Explora una posible lesión del tubo digestivo.",
+            "Detecta aire pleural, pero no inspecciona la luz bronquial."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c041",
+      "troncal": "cx",
+      "subtema": "Fever with an obstructing stone",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "EAU Guidelines on Urolithiasis, Management of Sepsis in an Obstructed Kidney",
+      "fuentes": [
+        "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 55-year-old woman has fever, hypotension and flank pain. CT shows hydronephrosis above an 8-mm ureteral stone. Resuscitation, cultures and intravenous antibiotics are underway.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c041_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Which procedure is needed urgently for source control?",
+          "opciones": [
+            "Urinary drainage by ureteral stent or nephrostomy",
+            "Bladder catheterization alone",
+            "Medical expulsive therapy alone",
+            "Elective shock wave lithotripsy"
+          ],
+          "correcta": 0,
+          "explicacion": "An infected obstructed collecting system must be decompressed promptly.",
+          "descarte_distractores": [
+            "It does not bypass a ureteral obstruction.",
+            "Waiting risks progression of sepsis.",
+            "It cannot substitute for emergency drainage."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c041_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "When should definitive stone removal ordinarily occur?",
+          "opciones": [
+            "Before starting antibiotics",
+            "During persistent septic shock",
+            "Only after another septic episode",
+            "After sepsis resolves and infection has been treated"
+          ],
+          "correcta": 3,
+          "explicacion": "Deferring stone manipulation limits infectious complications during active sepsis.",
+          "descarte_distractores": [
+            "Antibiotics should begin immediately.",
+            "Stabilization and drainage take priority.",
+            "A second infection is not required."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c042",
+      "troncal": "cx",
+      "subtema": "Sudden scrotal pain in a teenager",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Royal Children’s Hospital Clinical Practice Guideline, Acute Scrotal Pain or Swelling",
+      "fuentes": [
+        "https://www.rch.org.au/clinicalguide/guideline_index/Acute_scrotal_pain_or_swelling/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 14-year-old boy wakes with severe left scrotal pain and vomiting. The left testis lies high and horizontal with an absent cremasteric reflex. Symptoms began an hour ago.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c042_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "Which diagnosis best explains the pain and abnormal position of the testis?",
+          "opciones": [
+            "Varicocele",
+            "Epididymitis",
+            "Testicular torsion",
+            "Hydrocele"
+          ],
+          "correcta": 2,
+          "explicacion": "Abrupt pain, vomiting and abnormal testicular lie strongly suggest twisting of the cord.",
+          "descarte_distractores": [
+            "It more often causes dull discomfort with standing.",
+            "Urinary symptoms and a gradual onset are more typical.",
+            "It usually causes painless swelling."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c042_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "What should happen immediately when clinical suspicion is high?",
+          "opciones": [
+            "Start oral antibiotics and review in two days",
+            "Emergency surgical assessment for exploration",
+            "Wait for a scheduled Doppler study tomorrow",
+            "Discharge if an analgesic reduces pain"
+          ],
+          "correcta": 1,
+          "explicacion": "Any delay can reduce the chance of salvaging the testis.",
+          "descarte_distractores": [
+            "Antibiotics cannot untwist the cord.",
+            "This risks irreversible ischemia.",
+            "Pain relief does not establish viability."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c043",
+      "troncal": "cx",
+      "subtema": "A cold foot in a patient with atrial fibrillation",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "MSD Manual Professional, Acute Peripheral Arterial Occlusion",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/peripheral-artery-disorders/acute-limb-ischemia"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 74-year-old woman with untreated atrial fibrillation suddenly develops a painful, pale, cold right foot. Pedal pulses are absent on the right and normal on the left.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c043_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "Which mechanism is most likely?",
+          "opciones": [
+            "Chronic venous insufficiency",
+            "Deep venous thrombosis",
+            "Peripheral neuropathy",
+            "Acute arterial embolism"
+          ],
+          "correcta": 3,
+          "explicacion": "A sudden unilateral perfusion deficit with a cardiac embolic source favors arterial embolism.",
+          "descarte_distractores": [
+            "Symptoms evolve gradually with stasis changes.",
+            "Swelling and warmth are more typical.",
+            "It does not abolish arterial pulses."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c043_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "During emergency vascular assessment, which new finding particularly suggests a threatened limb?",
+          "opciones": [
+            "An old callus on the heel",
+            "Longstanding bilateral ankle pigmentation",
+            "Loss of active toe movement",
+            "Stable varicose veins"
+          ],
+          "correcta": 2,
+          "explicacion": "Motor deficit indicates advanced ischemia and an immediate threat to limb function.",
+          "descarte_distractores": [
+            "This does not indicate acute motor compromise.",
+            "This suggests chronic venous disease.",
+            "These do not measure arterial viability."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c044",
+      "troncal": "cx",
+      "subtema": "A contaminated puncture wound",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "CDC Clinical Guidance for Wound Management to Prevent Tetanus",
+      "fuentes": [
+        "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A farm worker steps on a soil-covered nail. The deep puncture is cleaned and devitalized tissue removed. He has no records and cannot recall receiving any tetanus vaccines.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c044_r1",
+          "enfoque": "prevencion",
+          "dificultad": "media",
+          "pregunta": "Which prophylaxis is indicated?",
+          "opciones": [
+            "Immune globulin alone",
+            "Vaccine alone",
+            "Antibiotics alone",
+            "Tetanus-containing vaccine plus tetanus immune globulin"
+          ],
+          "correcta": 3,
+          "explicacion": "A contaminated puncture with unknown immunization history requires active and passive protection.",
+          "descarte_distractores": [
+            "It cannot establish durable immunity.",
+            "Passive protection is also indicated for this dirty wound.",
+            "Antibiotics are not tetanus immunization."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c044_r2",
+          "enfoque": "fisiopatologia",
+          "dificultad": "media",
+          "pregunta": "What is the immediate role of the immune globulin?",
+          "opciones": [
+            "Reversing toxin already bound to neurons",
+            "Sterilizing the puncture tract",
+            "Neutralizing circulating toxin that has not yet bound to nerves",
+            "Creating long-term immune memory"
+          ],
+          "correcta": 2,
+          "explicacion": "Passive antibodies can bind free toxin before it reaches nerve endings.",
+          "descarte_distractores": [
+            "Bound toxin is inaccessible to the antibodies.",
+            "Wound care removes contaminants.",
+            "Active vaccination provides that benefit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c045",
+      "troncal": "cx",
+      "subtema": "An unexpected ultrasound finding",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NICE CG188, Gallstone Disease",
+      "fuentes": [
+        "https://www.nice.org.uk/guidance/cg188/resources/gallstone-disease-diagnosis-and-management-pdf-35109819418309"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "vineta": "An ultrasound for an unrelated problem shows gallbladder stones in a healthy 47-year-old. The gallbladder wall and biliary tree are normal. She has never experienced biliary symptoms.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c045_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "What management is appropriate now?",
+          "opciones": [
+            "Long-term antibiotics",
+            "Urgent cholecystectomy",
+            "Routine endoscopic sphincterotomy",
+            "Reassurance and advice to return if symptoms develop"
+          ],
+          "correcta": 3,
+          "explicacion": "Incidental asymptomatic stones in an otherwise normal gallbladder and biliary tree generally need no treatment.",
+          "descarte_distractores": [
+            "There is no infection.",
+            "There is no acute complication.",
+            "There is no ductal stone or obstruction."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c045_r2",
+          "enfoque": "estudio_inicial",
+          "dificultad": "media",
+          "pregunta": "A year later she develops biliary pain. Ultrasound shows a dilated common duct without a visible duct stone. What noninvasive test should be considered next?",
+          "opciones": [
+            "Plain abdominal radiography",
+            "Upper endoscopy",
+            "Magnetic resonance cholangiopancreatography",
+            "Colonoscopy"
+          ],
+          "correcta": 2,
+          "explicacion": "It can detect an occult duct stone when ultrasound shows duct dilation.",
+          "descarte_distractores": [
+            "Many stones are radiolucent.",
+            "It does not map the bile ducts.",
+            "It evaluates the large bowel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c046",
+      "troncal": "cx",
+      "subtema": "Persistent pain after an injection",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "MSD Manual Professional, Priapism",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/genitourinary-disorders/symptoms-of-genitourinary-disorders/priapism"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "A 45-year-old man has a painful erection lasting six hours after an intracavernosal medication. The corpora are fully rigid but the glans is soft.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c046_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "media",
+          "pregunta": "Which condition is most likely?",
+          "opciones": [
+            "Paraphimosis",
+            "Ischemic priapism",
+            "Peyronie disease",
+            "High-flow priapism"
+          ],
+          "correcta": 1,
+          "explicacion": "Painful rigidity lasting over four hours suggests impaired outflow and corporal ischemia.",
+          "descarte_distractores": [
+            "A trapped retracted foreskin is expected.",
+            "It causes curvature from fibrous plaques.",
+            "It is often painless and partially rigid after trauma."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c046_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Which intervention is appropriate with urgent urologic care?",
+          "opciones": [
+            "Observation until the next day",
+            "Selective arterial embolization as first treatment",
+            "Corporal aspiration and intracavernosal phenylephrine with cardiovascular monitoring",
+            "Oral antibiotics alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Drainage and alpha-adrenergic therapy restore outflow and limit ischemic injury.",
+          "descarte_distractores": [
+            "Delay risks permanent erectile dysfunction.",
+            "That approach is usually for persistent high-flow disease.",
+            "This is not an infection."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c047",
+      "troncal": "cx",
+      "subtema": "A nosebleed at soccer practice",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "Royal Children’s Hospital Kids Health Info, Nosebleeds",
+      "fuentes": [
+        "https://www.rch.org.au/kidsinfo/fact_sheets/Nosebleeds/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "vineta": "A healthy 11-year-old has mild bleeding from the front of one nostril after picking his nose. He is alert, breathing normally and has no facial trauma.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c047_r1",
+          "enfoque": "tratamiento",
+          "dificultad": "facil",
+          "pregunta": "Which first aid technique is most appropriate?",
+          "opciones": [
+            "Release pressure every few seconds",
+            "Tilt the head backward",
+            "Sit forward and pinch the soft part of the nose continuously for ten minutes",
+            "Squeeze the bony bridge"
+          ],
+          "correcta": 2,
+          "explicacion": "Direct pressure compresses the usual anterior bleeding site while forward positioning limits swallowing blood.",
+          "descarte_distractores": [
+            "Frequent checks interrupt clot formation.",
+            "Blood may run down the throat.",
+            "This misses the usual anterior source."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c047_r2",
+          "enfoque": "prevencion",
+          "dificultad": "facil",
+          "pregunta": "After bleeding stops, what advice helps avoid early recurrence?",
+          "opciones": [
+            "Avoid nose picking and forceful blowing for the next day",
+            "Blow hard to clear the clot",
+            "Scrub the nostril with a cotton swab",
+            "Resume vigorous exercise immediately"
+          ],
+          "correcta": 0,
+          "explicacion": "Mechanical disturbance can reopen the fragile clot.",
+          "descarte_distractores": [
+            "This may restart bleeding.",
+            "Friction can damage the mucosa.",
+            "Exertion may provoke another bleed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c048",
+      "troncal": "cx",
+      "subtema": "Pain beside a fingernail",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "American Family Physician, Acute Hand Infections, 2019",
+      "fuentes": [
+        "https://www.aafp.org/afp/2019/0215/p228"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "vineta": "A healthy adult has a tender red lateral nail fold after pulling a hangnail. A small localized pus collection is visible. The finger pad is soft and there are no grouped vesicles.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c048_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "Which infection is centered in the affected tissue?",
+          "opciones": [
+            "Acute paronychia",
+            "Herpetic whitlow",
+            "Felon",
+            "Flexor tenosynovitis"
+          ],
+          "correcta": 0,
+          "explicacion": "Inflammation and pus confined to a nail fold identify paronychia.",
+          "descarte_distractores": [
+            "Grouped clear vesicles are more characteristic.",
+            "A tense painful finger pad would be typical.",
+            "Tenderness would track along the tendon sheath."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c048_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "The collection persists despite warm soaks. What is the next step?",
+          "opciones": [
+            "Drain the localized abscess",
+            "Start oral acyclovir",
+            "Incise the normal finger pad",
+            "Apply a topical steroid alone"
+          ],
+          "correcta": 0,
+          "explicacion": "Established pus that persists after conservative care requires drainage.",
+          "descarte_distractores": [
+            "The findings favor a bacterial abscess.",
+            "That is not the affected compartment.",
+            "It cannot evacuate pus."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c049",
+      "troncal": "cx",
+      "subtema": "A throbbing thumbnail after a door injury",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "MSD Manual Professional, How to Do Nail Trephination",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/dermatologic-disorders/nail-disorders/nail-trauma",
+        "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-skin-soft-tissue-and-minor-surgical-procedures/how-to-do-nail-trephination"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [],
+      "vineta": "Two hours after a door crushes his thumb, a man has intense throbbing pain and a dark collection beneath 70% of the nail. Nail folds and plate are intact. Radiographs show no fracture.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c049_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "What explains the acute discoloration?",
+          "opciones": [
+            "Acute paronychia",
+            "Subungual hematoma",
+            "Nail melanoma",
+            "Onychomycosis"
+          ],
+          "correcta": 1,
+          "explicacion": "Blood trapped under an intact nail after trauma causes pressure and pain.",
+          "descarte_distractores": [
+            "It affects the nail fold.",
+            "It does not typically appear within hours of trauma.",
+            "It produces gradual nail changes."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c049_r2",
+          "enfoque": "tratamiento",
+          "dificultad": "media",
+          "pregunta": "Which procedure provides prompt pain relief in this setting?",
+          "opciones": [
+            "Routine total nail removal",
+            "Nail trephination",
+            "Lateral nail fold drainage",
+            "Nail matrix ablation"
+          ],
+          "correcta": 1,
+          "explicacion": "A small opening drains fresh blood and relieves pressure under the intact plate.",
+          "descarte_distractores": [
+            "The nail and folds remain intact.",
+            "There is no fold abscess.",
+            "This would permanently impair nail growth."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enarm_voldiez_c050",
+      "troncal": "cx",
+      "subtema": "Unilateral swelling after hip surgery",
+      "idioma": "en",
+      "enarm_alto_rendimiento": true,
+      "gpc_ref": "NHS Deep Vein Thrombosis",
+      "fuentes": [
+        "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/"
+      ],
+      "nom_ref": "",
+      "enlace_assist": "/apps/cx/",
+      "etiquetas": [
+        "urgencias"
+      ],
+      "vineta": "Eight days after hip surgery, a 68-year-old man with reduced mobility develops new left calf pain, warmth and swelling. The incision is clean and both feet have palpable pulses.",
+      "reactivos": [
+        {
+          "id": "enarm_voldiez_c050_r1",
+          "enfoque": "diagnostico",
+          "dificultad": "facil",
+          "pregunta": "Which diagnosis requires urgent exclusion?",
+          "opciones": [
+            "Deep vein thrombosis",
+            "Heart failure",
+            "Chronic osteoarthritis",
+            "Acute arterial embolism"
+          ],
+          "correcta": 0,
+          "explicacion": "Recent surgery, immobility and unilateral calf swelling suggest venous thrombosis.",
+          "descarte_distractores": [
+            "Edema is usually bilateral.",
+            "It does not explain the acute calf swelling.",
+            "A cold pulseless limb is more typical."
+          ]
+        },
+        {
+          "id": "enarm_voldiez_c050_r2",
+          "enfoque": "complicacion",
+          "dificultad": "media",
+          "pregunta": "While awaiting assessment he develops sudden dyspnea and pleuritic chest pain. Which emergency is most concerning?",
+          "opciones": [
+            "Superficial wound infection",
+            "Stable exertional angina",
+            "Pulmonary embolism",
+            "Chronic venous stasis"
+          ],
+          "correcta": 2,
+          "explicacion": "A venous clot can travel to the lungs and obstruct pulmonary circulation.",
+          "descarte_distractores": [
+            "The wound is clean and the acute chest symptoms are unexplained.",
+            "Abrupt pleuritic pain is less typical.",
+            "This does not explain sudden respiratory symptoms."
+          ]
+        }
+      ]
+    }
+  ]
+}

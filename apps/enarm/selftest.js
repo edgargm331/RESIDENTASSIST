@@ -164,10 +164,10 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           const bMal = clonar(b11); bMal.casos_seriados[0].reactivos[0].dificultad = "extrema";
           return SCH.VERSION === "1.1" && SCH.validarBanco(b11).length === 0 && SCH.validarBanco(bSin).length > 0 && SCH.validarBanco(bMal).length > 0;
         });
-        await t("65. Los 1,804 reactivos tienen dificultad asignada (F/M/D 532/956/316)", () => {
+        await t("65. Los 2,204 reactivos tienen dificultad asignada (F/M/D 605/1254/345)", () => {
           if (!S.D || typeof SCH.distribucionDificultad !== "function") return false;
           const d = SCH.distribucionDificultad(S.D.bancos);
-          return d.total === 1804 && d.sin_etiqueta === 0 && d.facil === 532 && d.media === 956 && d.dificil === 316;
+          return d.total === 2204 && d.sin_etiqueta === 0 && d.facil === 605 && d.media === 1254 && d.dificil === 345;
         });
         await t("66. Filtros y analítica v1.6: filtrarCasos por dificultad y calificar desglosa porDif", () => {
           if (!S.D) return false;
@@ -222,15 +222,15 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           const volAprobados = volCasos.length === 5 && volCasos.every((b) => b.estado === "aprobado" && b.aprobado === "2026-12-14" && !/POR PRECISAR/.test(JSON.stringify(b))) &&
             !!pVol && pVol.estado === "aprobado" && pVol.aprobado === "2026-12-14" && !/POR PRECISAR/.test(JSON.stringify(pVol));
           const acg = S.D.rx.enarm_mi_c025_r2, pcm = S.D.rx.enarm_pedi_c020_r3, sep = S.D.rx.enarm_gyo_c019_r2;
-          return S.D.casos.length === 579 && sg.total === 1708 && S.D.perlas.length === 1146 && baseOk && volAprobados && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
+          return S.D.casos.length === 779 && sg.total === 1708 && S.D.perlas.length === 1146 && baseOk && volAprobados && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
             !!acg && /1 mg\/kg\/día.*60 mg\/día/.test(acg.r.opciones[acg.r.correcta]) &&
             !!pcm && /15 mg\/kg por toma.*1,000 mg por toma/.test(pcm.r.opciones[pcm.r.correcta]) &&
             !!sep && /1 a 2 L IV/.test(sep.r.opciones[sep.r.correcta]);
         });
-        await t("72. Volúmenes 1–6 integrados, enlaces válidos, sin Markdown ** y armonización clínica", () => {
+        await t("72. Volúmenes 1–10 integrados, enlaces válidos, sin Markdown ** y armonización clínica", () => {
           if (!S.D) return false;
-          const volsOk = S.D.bancos.length === 11 && ["vol1", "vol2", "vol3", "vol4", "vol5", "vol6"].every((v) => S.D.casos.some((c) => S.D.volDe[c.id] === v)) &&
-            S.D.casos.filter((c) => /^vol/.test(S.D.volDe[c.id])).length === 485;
+          const volsOk = S.D.bancos.length === 15 && Array.from({ length: 10 }, (_, i) => "vol" + (i + 1)).every((v) => S.D.casos.some((c) => S.D.volDe[c.id] === v)) &&
+            S.D.casos.filter((c) => /^vol/.test(S.D.volDe[c.id])).length === 685;
           const sinMd = S.D.casos.every((c) => ![c.subtema, c.vineta, ...c.reactivos.flatMap((r) => [r.pregunta, r.explicacion, ...r.opciones, ...r.descarte_distractores])].some((x) => /\*\*/.test(x || ""))) &&
             S.D.perlas.every((p) => !/\*\*/.test((p.f || "") + (p.r || "")));
           const enlacesOk = S.D.casos.every((c) => c.enlace_assist === "" || SCH.ENLACE_RE.test(c.enlace_assist));
@@ -269,13 +269,13 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           !Array.from(document.scripts).some((s) => !s.src && s.textContent.indexOf('await t("01. Configuración: prefijo ra_v1_enarm_') >= 0));
         await t("76. El pie muestra el total de casos y distingue los reactivos en revisión", () => {
           const pie = (document.querySelector(".app-foot") || {}).textContent || "";
-          return /v1\.20/.test(pie) && /579 casos/.test(pie) && /1,804 reactivos \(96 en revisión\)/.test(pie) && /1,146 perlas aprobadas/.test(pie);
+          return /v1\.21/.test(pie) && /779 casos/.test(pie) && /2,204 reactivos \(496 en revisión\)/.test(pie) && /1,146 perlas aprobadas/.test(pie);
         });
-        await t("77. Hoy separa el banco aprobado del volumen 6 opcional", () => {
+        await t("77. Hoy separa el banco aprobado de los volúmenes 6–10 opcionales", () => {
           renderHoy();
           const txt = (document.getElementById("hoy-body") || {}).textContent || "";
           const toggle = document.getElementById("en-beta-toggle");
-          return toggle && !toggle.checked && /547 casos, 1708 reactivos y 1146 perlas/.test(txt) && /32 casos y 96 reactivos/.test(txt);
+          return toggle && !toggle.checked && /547 casos, 1708 reactivos y 1146 perlas/.test(txt) && /232 casos y 496 reactivos/.test(txt);
         });
         await t("78. v1.19 Hojas modales en iPhone: RASheet 1.0 sigue al teclado (--ra-vvh, --ra-kb-inset) y cierra al deslizar, sin tocar localStorage", () => {
           const R = window.RASheet;
@@ -285,15 +285,30 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
         });
         await t("79. Los 32 casos del volumen 6 se filtran y entran en simulacros solo al activarlos", () => {
           const casos = filtrarCasos(S.D, { vol: "vol6" }, {});
-          const ingles = () => armarSimulacro(S.D, "ingles", 200, mulberry32(6));
+          const ingles = () => armarSimulacro(S.D, "ingles", 300, mulberry32(6));
           if (casos.length !== 32 || !casos.every((c) => esBorradorBeta(S.D, c) && c.reactivos.length === 3)) return false;
           if (ingles().length !== 118 || armarSimulacro(S.D, "completo", 280, mulberry32(6)).some((it) => S.D.volDe[it.c] === "vol6")) return false;
-          lsSet(KE("incluir_beta_vol6"), true);
+          lsSet(KE("incluir_beta_vol6_10"), true);
           try {
-            return casosActivosHoy(S.D).length === 579 && ingles().filter((it) => S.D.volDe[it.c] === "vol6").length === 24;
-          } finally { store.removeItem(KE("incluir_beta_vol6")); }
+            return casosActivosHoy(S.D).length === 779 && ingles().filter((it) => S.D.volDe[it.c] === "vol6").length === 24;
+          } finally { store.removeItem(KE("incluir_beta_vol6_10")); }
         });
-        await t("80. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("80. Volúmenes 7–10 con 50 casos por troncal, 10 en inglés y participación opcional", () => {
+          if (casosActivosHoy(S.D).length !== 547) return false;
+          const troncales = ["mi", "pedi", "gyo", "cx"];
+          const completos = troncales.every((troncal, i) => {
+            const cs = filtrarCasos(S.D, { vol: "vol" + (7 + i) }, {});
+            return cs.length === 50 && cs.filter((c) => c.idioma === "en").length === 10 &&
+              cs.every((c) => c.troncal === troncal && esBorradorBeta(S.D, c) && c.reactivos.length === 2);
+          });
+          lsSet(KE("incluir_beta_vol6_10"), true);
+          try {
+            const items = armarSimulacro(S.D, "ingles", 300, mulberry32(10));
+            return completos && items.length === 222 &&
+              troncales.every((_, i) => items.filter((it) => S.D.volDe[it.c] === "vol" + (7 + i)).length === 20);
+          } finally { store.removeItem(KE("incluir_beta_vol6_10")); }
+        });
+        await t("81. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;

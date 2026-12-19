@@ -396,7 +396,7 @@ test("auditar_por_precisar.mjs, docs/INDICE-POR-PRECISAR.md, docs/GUIA-PILOTO.md
     const ix = JSON.parse(fs.readFileSync(path.join(dataDir, "manifest-index.json"), "utf8"));
     for (const b of ix.bancos) {
       const j = JSON.parse(fs.readFileSync(path.join(dataDir, b.archivo), "utf8"));
-      if (bankApp === "enarm" && b.archivo === "vol6-enarm.json") {
+      if (bankApp === "enarm" && /^vol(?:[6-9]|10)-enarm\.json$/.test(b.archivo)) {
         assert.strictEqual(j.estado, "borrador");
         assert.strictEqual(j.aprobado, null);
       } else if (bankApp === "enarm") {
