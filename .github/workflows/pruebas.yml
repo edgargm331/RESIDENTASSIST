@@ -46,7 +46,7 @@ jobs:
           repository: edgargm331/residentassist-cloud
           token: ${{ secrets.CLOUD_REPO_TOKEN }}
           path: residentassist-cloud
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Pruebas unitarias
@@ -67,7 +67,7 @@ jobs:
         with:
           filter: blob:none
           sparse-checkout: herramientas
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Árbol del commit desde la API de GitHub
@@ -90,7 +90,7 @@ jobs:
             /herramientas/
             /fonts/
             /apps/*/jspdf.umd.min.js
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Revisar copias y avisos de seguridad
