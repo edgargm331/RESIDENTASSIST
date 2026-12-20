@@ -10,7 +10,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.30'", ANEST_CFG.cacheName === "anest-assist-v1.30");
+    t("01. CACHE_NAME === 'anest-assist-v1.31'", ANEST_CFG.cacheName === "anest-assist-v1.31");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -103,7 +103,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.30");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.31");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -726,6 +726,11 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
         });
       } finally { if (previo) previo.click(); }
       return chips.length > 5 && malas === 0 && pesos;
+    })());
+    t("100. v1.31 Una sola corrida a la vez: volver a Guardia con «Pruebas» abierta ya no relanza el autodiagnóstico sin fin (trababa la página)", (function () {
+      /* Sin volver a llamarla aquí: si faltara el candado, eso mismo provocaría la cadena sin fin que se corrige. */
+      const src = String(runDeterministicTests);
+      return pruebasEnCurso !== null && typeof pruebasEnCurso.then === "function" && src.indexOf("if (pruebasEnCurso) return pruebasEnCurso;") !== -1;
     })());
     return res;
   };

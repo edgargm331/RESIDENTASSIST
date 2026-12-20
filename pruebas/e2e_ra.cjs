@@ -235,7 +235,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.37', 'mg-assist-v1.23', 'urg-assist-v1.27', 'geri-assist-v1.29', 'anest-assist-v1.30', 'tyo-assist-v82', 'ritmo-v1.2'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.37', 'mg-assist-v1.23', 'urg-assist-v1.27', 'geri-assist-v1.29', 'anest-assist-v1.31', 'tyo-assist-v82', 'ritmo-v1.2'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v82')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v81: la caché tyo-assist-v81 contiene RACore, Escriba 1.2, RAStudyLink 1.0 y láminas del Atlas HD', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/tyo/atlas/garden-1.webp'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.length + ' entradas');
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.37')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -569,7 +569,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ['psiq', 'psiq-assist-v1.28', /Psiq Assist/],
     ['urg', 'urg-assist-v1.27', /Urg Assist/],
     ['geri', 'geri-assist-v1.29', /Geri Assist/],
-    ['anest', 'anest-assist-v1.30', /Anest Assist/]
+    ['anest', 'anest-assist-v1.31', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
@@ -1346,7 +1346,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
       ['uci', 'uci-assist-v1.20', pagesA.uci],
       ['psiq', 'psiq-assist-v1.28', pages5.psiq],
       ['geri', 'geri-assist-v1.29', pages5.geri],
-      ['anest', 'anest-assist-v1.30', pages5.anest],
+      ['anest', 'anest-assist-v1.31', pages5.anest],
       ['urg', 'urg-assist-v1.27', pages5.urg]
     ];
     const studyRestMounted = {};

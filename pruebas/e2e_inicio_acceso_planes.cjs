@@ -403,13 +403,13 @@ async function sendStripeWebhook(event) {
     const anBootNoPdf = await pAn.evaluate(() => typeof window.jspdf === "undefined");
     await pAn.click('.nav-btn[data-tab="tab-guardia"]');
     await pAn.click('#guardia-subnav [data-gview="tests"]');
-    await pAn.waitForSelector("#guardia-stage .card-title", { timeout: 5000 });
+    await pAn.waitForSelector("#guardia-stage .card-title", { timeout: 30000 }); // el autodiagnóstico completo tarda más de 5 s
     const anTestsTitle = await pAn.textContent("#guardia-stage .card-title");
     await ctxDiag.close();
     ok(
-      "/inicio/ oculta el Pase Temporada $899 (fila 123), las tarjetas no enlazan interval=season y Anest difiere jsPDF con 94/94 pruebas",
+      "/inicio/ oculta el Pase Temporada $899 (fila 123), las tarjetas no enlazan interval=season y Anest difiere jsPDF y aprueba todo su autodiagnóstico",
       seasonOculto && !/899/.test(enarmCardInfo.txt) && !/interval=season/.test(enarmCardInfo.href) &&
-        anBootNoPdf && /94\/94/.test(anTestsTitle),
+        anBootNoPdf && ((m) => !!m && m[1] === m[2] && Number(m[2]) > 0)(/\((\d+)\/(\d+)\)/.exec(anTestsTitle)),
       JSON.stringify({ seasonOculto, enarmCardInfo: enarmCardInfo.href, anBootNoPdf, anTestsTitle })
     );
 
