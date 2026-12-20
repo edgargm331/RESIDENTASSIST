@@ -40,6 +40,7 @@ Todo lote antes de `git push origin main` debe verificar **cero fallos** en:
    - Los scripts de `core/ra-scribe-1.0.js`, `core/ra-scribe-1.0.css` y `apps/enarm/enarm-schema-1.0.js` mantienen integridad de versiones congeladas salvo autorización explícita.
 7. **Trazabilidad documental:** actualización de `docs/TABLERO-CONTENIDO.md`, `docs/DECISIONES-MEDICO.md`, `docs/ROADMAP.md`, `docs/TRASPASO.md` y registro del hash final.
 8. **Límites de publicación y librerías de terceros:** `node herramientas/limites_publicacion.cjs` sin `FALLA` (Cloudflare rechaza archivos de más de 25 MiB y despliegues de más de 20,000 archivos; los `AVISO` marcan lo que pasa del 80 %) y `node herramientas/auditar_dependencias.mjs` en verde. Antes de actualizar jsPDF o agregar código de terceros: declararlo en `herramientas/dependencias.json` y correr `--en-linea`.
+9. **Safari, accesibilidad y velocidad (apps modificadas):** `RA_BROWSER=webkit node pruebas/st_apps.cjs …` al 100 %; `node pruebas/accesibilidad.cjs` y `node pruebas/rendimiento.cjs` sin empeorar contra su línea base (`pruebas/LEEME.md`).
 
 ---
 
