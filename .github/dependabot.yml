@@ -1,0 +1,10 @@
+# Mantiene al día las acciones de GitHub que usan las pruebas automáticas (.github/workflows).
+# Las librerías incluidas en el repo (jsPDF) se revisan con herramientas/auditar_dependencias.mjs.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "CI"

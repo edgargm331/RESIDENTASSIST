@@ -1,0 +1,99 @@
+# Pruebas automáticas en cada push a main (residentassist.app se publica desde main).
+# - unitarias: node --test sin navegador (los videos de Study no se bajan; sus 3 pruebas de medios corren en la PC).
+# - limites: tamaños de Cloudflare con el árbol de la API de GitHub, sin bajar los 5 GB de videos.
+# - dependencias: librerías de terceros contra la base de avisos de seguridad de GitHub (también cada lunes).
+# La nube (repo privado) solo se prueba aquí si existe el secreto CLOUD_REPO_TOKEN; sin él, sus 2 pruebas se saltan.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unitarias:
+    name: Pruebas unitarias (sin navegador)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUD_TOKEN: ${{ secrets.CLOUD_REPO_TOKEN }}
+    steps:
+      - name: Bajar el repo sin los videos de Study
+        uses: actions/checkout@v4
+        with:
+          path: residentassist
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/apps/study/galeria/*.mp4
+      - name: Bajar la nube (repo privado, opcional)
+        if: env.CLOUD_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          repository: edgargm331/residentassist-cloud
+          token: ${{ secrets.CLOUD_REPO_TOKEN }}
+          path: residentassist-cloud
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pruebas unitarias
+        working-directory: residentassist
+        run: |
+          node --test $(ls pruebas/*.test.cjs | grep -v -E '^pruebas/study-(galeria|biblioteca|offline)\.test\.cjs$') herramientas/hc/ra-hc.test.cjs
+      - name: Validador ENARM y caché
+        working-directory: residentassist
+        run: node apps/enarm/scripts/validate-enarm.mjs --check-sw
+
+  limites:
+    name: Límites de publicación en Cloudflare
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: herramientas
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Árbol del commit desde la API de GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/${{ github.repository }}/git/trees/${{ github.sha }}?recursive=1" > "$RUNNER_TEMP/arbol.json"
+      - name: Ningún archivo de más de 25 MiB ni más de 20,000 archivos
+        run: node herramientas/limites_publicacion.cjs --arbol "$RUNNER_TEMP/arbol.json"
+
+  dependencias:
+    name: Librerías de terceros contra avisos de seguridad
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /herramientas/
+            /fonts/
+            /apps/*/jspdf.umd.min.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Revisar copias y avisos de seguridad
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node herramientas/auditar_dependencias.mjs --en-linea

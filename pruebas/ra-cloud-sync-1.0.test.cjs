@@ -14,6 +14,8 @@ const CLINIC_SRC = fs.readFileSync(path.join(ROOT, "core", "ra-clinic-1.0.js"), 
 const CLOUD_SRC = fs.readFileSync(path.join(ROOT, "core", "ra-cloud-1.0.js"), "utf8");
 const SYNC_SRC = fs.readFileSync(path.join(ROOT, "core", "ra-sync-1.0.js"), "utf8");
 const CLOUD_REPO = path.resolve(ROOT, "..", "residentassist-cloud");
+// En GitHub Actions el repo privado de la nube solo está si existe el secreto CLOUD_REPO_TOKEN; sin él, las pruebas 3 y 4 se saltan.
+const SIN_NUBE = fs.existsSync(CLOUD_REPO) ? false : "sin el repo hermano residentassist-cloud (privado)";
 
 function loadAll({ fetchImpl } = {}) {
   const store = new Map();
@@ -119,7 +121,7 @@ test("2. candado LFPDPPP de RACloud.createPublicBooking bloquea datos clínicos 
   assert.equal(networkHit, false);
 });
 
-test("3. integración real E2EE multi-dispositivo (2 dispositivos, código 24 chars, conflicto 409 resuelto y R2 opaco)", async () => {
+test("3. integración real E2EE multi-dispositivo (2 dispositivos, código 24 chars, conflicto 409 resuelto y R2 opaco)", { skip: SIN_NUBE }, async () => {
   assert.ok(fs.existsSync(CLOUD_REPO), "Falta repositorio hermano residentassist-cloud");
   const { default: worker } = await import(pathToFileURL(path.join(CLOUD_REPO, "src", "index.js")).href);
   const { createCloudEnv } = await import(pathToFileURL(path.join(CLOUD_REPO, "test", "mock_env.js")).href);
@@ -210,7 +212,7 @@ test("3. integración real E2EE multi-dispositivo (2 dispositivos, código 24 ch
   assert.equal(finalOpened.payload.entries.ra_v1_receta_estudios, "EstudioB");
 });
 
-test("4. integración Fase 3: Clínica E2EE (titular/asociado/recepción), ARCO y CFDI 4.0 contra residentassist-cloud", async () => {
+test("4. integración Fase 3: Clínica E2EE (titular/asociado/recepción), ARCO y CFDI 4.0 contra residentassist-cloud", { skip: SIN_NUBE }, async () => {
   const { default: worker } = await import(pathToFileURL(path.join(CLOUD_REPO, "src", "index.js")).href);
   const { createCloudEnv } = await import(pathToFileURL(path.join(CLOUD_REPO, "test", "mock_env.js")).href);
   const { env, sentOtps } = createCloudEnv({ RP_ID: "residentassist.app", VAULT_R2: undefined });

@@ -1,0 +1,32 @@
+{
+  "_nota": "Código de terceros incluido en el repo (sin CDN). Toda librería o fuente nueva se declara aquí: pruebas/dependencias.test.cjs lo exige y herramientas/auditar_dependencias.mjs --en-linea la revisa contra la base de avisos de seguridad de GitHub.",
+  "librerias": [
+    {
+      "nombre": "jspdf",
+      "ecosistema": "npm",
+      "version": "4.2.1",
+      "licencia": "MIT",
+      "sha256": "822d41ab6f0924bd26b76abd6d77fb99df6dd9cec24859773a6926063f8eb330",
+      "archivos": [
+        "apps/anest/jspdf.umd.min.js",
+        "apps/receta/jspdf.umd.min.js",
+        "apps/tyo/jspdf.umd.min.js"
+      ],
+      "uso": "Generar en el teléfono los PDF de recetas, notas, estudios y documentos"
+    }
+  ],
+  "fuentes": [
+    {
+      "nombre": "Crimson Pro",
+      "licencia": "OFL-1.1",
+      "archivos": ["fonts/crimson-pro.woff2"],
+      "licenciaArchivo": "fonts/OFL-crimson-pro.txt"
+    },
+    {
+      "nombre": "Commissioner",
+      "licencia": "OFL-1.1",
+      "archivos": ["fonts/commissioner.woff2"],
+      "licenciaArchivo": "fonts/OFL-commissioner.txt"
+    }
+  ]
+}

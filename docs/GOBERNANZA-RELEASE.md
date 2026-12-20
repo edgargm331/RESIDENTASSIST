@@ -39,13 +39,26 @@ Todo lote antes de `git push origin main` debe verificar **cero fallos** en:
    - Ningún nombre completo, CURP, teléfono ni folio real sale en solicitudes IA (`RAC.pii.prepareForAi` perfil `ra-estricto`).
    - Los scripts de `core/ra-scribe-1.0.js`, `core/ra-scribe-1.0.css` y `apps/enarm/enarm-schema-1.0.js` mantienen integridad de versiones congeladas salvo autorización explícita.
 7. **Trazabilidad documental:** actualización de `docs/TABLERO-CONTENIDO.md`, `docs/DECISIONES-MEDICO.md`, `docs/ROADMAP.md`, `docs/TRASPASO.md` y registro del hash final.
+8. **Límites de publicación y librerías de terceros:** `node herramientas/limites_publicacion.cjs` sin `FALLA` (Cloudflare rechaza archivos de más de 25 MiB y despliegues de más de 20,000 archivos; los `AVISO` marcan lo que pasa del 80 %) y `node herramientas/auditar_dependencias.mjs` en verde. Antes de actualizar jsPDF o agregar código de terceros: declararlo en `herramientas/dependencias.json` y correr `--en-linea`.
 
 ---
 
 ## 4. Procedimiento de reversión (Rollback)
 
-Si tras publicar en GitHub Pages aparece regresión en producción (falla de Service Worker, error de carga en móvil o bug funcional):
+Si tras publicar en residentassist.app (Cloudflare publica directo desde `main`) aparece regresión en producción (falla de Service Worker, error de carga en móvil o bug funcional):
 
 1. Identificar el último commit estable verificable en `main` (`git log -n 10 --oneline`).
 2. Si la falla proviene de una app puntual, revertir su commit (`git revert <hash>`) generando una versión superior de `CACHE_NAME` en su `sw.js` (nunca reutilizar un `CACHE_NAME` previo, para forzar renovación automática en los clientes PWA).
 3. Ejecutar la batería de verificación del punto 3 antes de empujar el revert a `origin/main` y documentar el incidente en `docs/TRASPASO.md`.
+
+---
+
+## 5. Pruebas automáticas en GitHub (Actions)
+
+`.github/workflows/pruebas.yml` corre solo en cada push o PR a `main` (y cada lunes a las 7:00, hora del centro de México, la revisión de librerías):
+
+1. **Pruebas unitarias sin navegador:** `node --test pruebas/*.test.cjs herramientas/hc/ra-hc.test.cjs` y el validador ENARM. El checkout baja el repo **sin** los videos de Study; las 3 pruebas de medios de Study (`study-galeria`, `study-biblioteca`, `study-offline`) siguen en la lista de la PC (punto 3.1).
+2. **Límites de Cloudflare:** revisa tamaños con el árbol de la API de GitHub, sin bajar los 5 GB de videos.
+3. **Librerías de terceros:** `herramientas/auditar_dependencias.mjs --en-linea` contra la base de avisos de seguridad de GitHub. Si aparece un aviso para la versión incluida, la corrida falla y GitHub manda correo.
+4. **Nube (repo privado):** las pruebas 3 y 4 de `pruebas/ra-cloud-sync-1.0.test.cjs` corren en Actions solo si existe el secreto `CLOUD_REPO_TOKEN` (token de solo lectura de `residentassist-cloud`). Sin él se saltan; en la PC corren siempre. `residentassist-cloud` tiene su propio `npm test` en Actions.
+5. Una corrida en rojo **no** detiene la publicación (Cloudflare publica `main` igual): se corrige con un commit nuevo, como indica el punto 4.
