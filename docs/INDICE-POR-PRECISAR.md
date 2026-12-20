@@ -1,6 +1,6 @@
 # Índice consolidado de marcas `POR PRECISAR`
 
-> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-18. No editar a mano.
+> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-19. No editar a mano.
 > Propósito: ofrecer al Dr. Garduño un tablero único de todos los pendientes clínicos y de citas antes de aprobar módulos (`docs/DECISIONES-MEDICO.md`).
 
 ## Resumen global
@@ -9,7 +9,7 @@
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 498 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
 | Resident Study | 15 módulos (120 temas) | 0 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
-| Bancos de preguntas (ENARM / USMLE / MIR) | 37 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
+| Bancos de preguntas (ENARM / USMLE / MIR) | 44 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
 | **Total plataforma** | — | **498** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
@@ -69,6 +69,13 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | usmle | `stepneuro.json` | casos | borrador | 0 | [stepneuro.md](revision-usmle/stepneuro.md) |
 | usmle | `stephormones.json` | casos | borrador | 0 | [stephormones.md](revision-usmle/stephormones.md) |
 | usmle | `stepfoundations.json` | casos | borrador | 0 | [stepfoundations.md](revision-usmle/stepfoundations.md) |
+| usmle | `stepvascular.json` | casos | borrador | 0 | [stepvascular.md](revision-usmle/stepvascular.md) |
+| usmle | `stepdigestion.json` | casos | borrador | 0 | [stepdigestion.md](revision-usmle/stepdigestion.md) |
+| usmle | `stepimmunity.json` | casos | borrador | 0 | [stepimmunity.md](revision-usmle/stepimmunity.md) |
+| usmle | `stepbrain.json` | casos | borrador | 0 | [stepbrain.md](revision-usmle/stepbrain.md) |
+| usmle | `stepstructure.json` | casos | borrador | 0 | [stepstructure.md](revision-usmle/stepstructure.md) |
+| usmle | `stepgrowth.json` | casos | borrador | 0 | [stepgrowth.md](revision-usmle/stepgrowth.md) |
+| usmle | `stepcommunity.json` | casos | borrador | 0 | [stepcommunity.md](revision-usmle/stepcommunity.md) |
 | usmle | `perlas-us.json` | perlas | borrador | 0 | [perlas-us.md](revision-usmle/perlas-us.md) |
 | mir | `med.json` | casos | borrador | 0 | [med.md](revision-mir/med.md) |
 | mir | `cx.json` | casos | borrador | 0 | [cx.md](revision-mir/cx.md) |

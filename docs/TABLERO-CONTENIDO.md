@@ -1,6 +1,6 @@
 # Tablero de revisión de contenido
 
-> Generado con `python herramientas/tablero_contenido.py` el 2026-12-18. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
+> Generado con `python herramientas/tablero_contenido.py` el 2026-12-19. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
 > Definición de terminado: `docs/PLAN-MAESTRO.md` b). Solo el médico aprueba.
 
 ## Resident Study (temas por especialidad)
@@ -51,11 +51,18 @@
 | usmle | `perlas-us.json` | borrador | 0 | 0 | 56 |
 | usmle | `psych.json` | borrador | 4 | 4 | 0 |
 | usmle | `step1.json` | borrador | 36 | 40 | 0 |
+| usmle | `stepbrain.json` | borrador | 20 | 40 | 0 |
 | usmle | `stepcardio.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepcommunity.json` | borrador | 20 | 40 | 0 |
 | usmle | `stepdefense.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepdigestion.json` | borrador | 20 | 40 | 0 |
 | usmle | `stepfoundations.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepgrowth.json` | borrador | 20 | 40 | 0 |
 | usmle | `stephormones.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepimmunity.json` | borrador | 20 | 40 | 0 |
 | usmle | `stepneuro.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepstructure.json` | borrador | 20 | 40 | 0 |
+| usmle | `stepvascular.json` | borrador | 20 | 40 | 0 |
 | usmle | `stepvisceral.json` | borrador | 20 | 40 | 0 |
 | usmle | `surg.json` | borrador | 3 | 3 | 0 |
 | mir | `cx.json` | borrador | 4 | 4 | 0 |

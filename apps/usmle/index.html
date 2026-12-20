@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.8</span></h1>
+        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.9</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para tu examen">—</button>
@@ -504,9 +504,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (77 pruebas)</h4>
+              <h4>Autodiagnóstico (79 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, los bloques con candado, la bolsa de descanso, la calificación, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (77)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (79)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -514,7 +514,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.8</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.9</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original en inglés con referencias de ciencias básicas y guías clínicas de EE. UU. No sustituye el juicio clínico. No está afiliado ni avalado por la FSMB ni el NBME (USMLE® es marca registrada de ambos). Las preguntas son originales: no provienen del examen real ni de bancos comerciales. Los bancos se encuentran en revisión clínica. Las referencias externas requieren conexión.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -528,7 +528,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">USMLE Assist v1.8 · Offline · Bancos en revisión clínica</div>
+    <div class="app-foot">USMLE Assist v1.9 · Offline · Bancos en revisión clínica</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -661,7 +661,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const USMLE_CFG = { id: "usmle", version: "1.8", cacheName: "usmle-v1.8", prefix: "ra_v1_usmle_", tests: 77, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
+    const USMLE_CFG = { id: "usmle", version: "1.9", cacheName: "usmle-v1.9", prefix: "ra_v1_usmle_", tests: 79, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
     window.USMLE_CFG = USMLE_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.USMLESchema || null;
@@ -823,6 +823,8 @@
     function filtrarCasos(D, f, R) {
       return D.casos.filter((c) => {
         if (f.step && c.step !== f.step) return false;
+        // Los bancos de Step 1 anteriores a v1.9 forman el examen A.
+        if (f.formulario && (c.formulario || "A") !== f.formulario) return false;
         if (f.troncal && f.troncal !== "todas" && c.disciplina !== f.troncal) return false;
         if (f.sistema && f.sistema !== "todos" && c.sistema !== f.sistema) return false;
         if (f.alto && !c.alto_rendimiento) return false;
@@ -881,7 +883,9 @@
       urg: { titulo: "Especial: urgencias", step: "2ck", n: 20, bloques: 1, descanso: 0, f: { step: "2ck", urg: true } },
       s1_bloque: { titulo: "Bloque Step 1", step: "1", n: 20, bloques: 1, descanso: 0, f: { step: "1" } },
       s1_medio: { titulo: "Medio día Step 1", step: "1", n: 140, bloques: 7, descanso: 25, f: { step: "1" } },
-      s1_completo: { titulo: "Step 1 completo", step: "1", n: 280, bloques: 14, descanso: 55, f: { step: "1" } },
+      s1_a: { titulo: "Step 1 · Simulacro A", step: "1", n: 280, bloques: 14, descanso: 55, f: { step: "1", formulario: "A" } },
+      s1_b: { titulo: "Step 1 · Simulacro B", step: "1", n: 280, bloques: 14, descanso: 55, f: { step: "1", formulario: "B" } },
+      s1_completo: { titulo: "Step 1 · Simulacro mixto", step: "1", n: 280, bloques: 14, descanso: 55, f: { step: "1" } },
       s1_mecanismo: { titulo: "Especial Step 1: mecanismos y fármaco", step: "1", n: 20, bloques: 1, descanso: 0, f: { step: "1", mecanismo: true } },
       s1_etica: { titulo: "Especial Step 1: bioestadística y ética", step: "1", n: 20, bloques: 1, descanso: 0, f: { step: "1", etica: true } }
     };
@@ -1359,7 +1363,12 @@
       if (activo) h += '<button type="button" class="hero-card" data-reanudar="1" style="margin-top:8px"><span class="tag tag-gold">En pausa</span><span class="hero-title">Reanudar: ' + esc(activo.titulo) + '</span><span class="hero-desc">' + Object.keys(activo.resp).length + " de " + activo.items.length + " respondidas · bloque " + activo.bloque + "/" + activo.bloques + " · quedan " + reloj(restante(activo)) + "</span></button>";
       const card = (modo, desc) => { const M = MODOS[modo], disp = disponibles(D, modo); return '<button type="button" class="action" data-modo="' + modo + '"' + (disp ? "" : " disabled") + '><span class="a-ico"><svg class="ic"><use href="#i-' + ((M.dist || M.distSis) ? "clock" : "target") + '"/></svg></span><span class="a-main"><span class="a-title">' + esc(M.titulo) + '</span><span class="a-sub">' + esc(desc) + " · banco: " + Math.min(disp, M.n) + " de " + M.n + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>'; };
       if (isS1) {
-        h += '<div class="mini-label">Formato Step 1 (usmle.org, may 2026 · Pass/Fail)</div>' + card("s1_bloque", "1 bloque · hasta 20 preguntas · 30 min") + card("s1_medio", "7 bloques de 30 min · 140 preguntas · descanso 25 min") + card("s1_completo", "14 bloques de 30 min · 280 preguntas · descanso 55 min");
+        h += '<div class="mini-label">Formato Step 1 (usmle.org, may 2026 · Pass/Fail)</div>' + card("s1_bloque", "1 bloque · hasta 20 preguntas · 30 min") + card("s1_medio", "7 bloques de 30 min · 140 preguntas · descanso 25 min");
+        h += '<div class="mini-label">Simulacros completos</div>' +
+          '<p class="ref-text">A y B no comparten preguntas. Cada uno tiene 14 bloques de 30 min y 55 min de descanso.</p>' +
+          card("s1_a", "156 casos del banco inicial") +
+          card("s1_b", "140 casos nuevos con dos preguntas cada uno") +
+          card("s1_completo", "Selección de ambos bancos. Puede repetir preguntas de A y B.");
         h += '<div class="mini-label">Especiales Step 1</div>' + card("s1_mecanismo", "Mecanismos fisiopatológicos y farmacología USAN") + card("s1_etica", "Bioestadística, epidemiología y ética médica");
         h += '<p class="ref-text" style="margin-top:10px">Step 1 usa bloques cronometrados de 30 min (≤ 20 preguntas/bloque) y calificación oficial Pass/Fail. Step 3 llegará en una versión siguiente.</p>';
       } else {
@@ -1542,7 +1551,7 @@
       const R = resp(), st = stepActivo(), isS1 = st === "1";
       $("casos-step-seg").innerHTML = stepSegHtml();
       $("casos-sub").textContent = isS1
-        ? "Step 1 · 156 casos y 280 preguntas en revisión clínica. Filtra por sistema y consulta las explicaciones al responder."
+        ? "Step 1 · 296 casos y 560 preguntas en revisión clínica. Filtra por sistema y consulta las explicaciones al responder."
         : "Viñetas clínicas en inglés (Step 2 CK), con explicación de cada opción y guía de EE. UU. citada.";
       $("f-prim-lbl").textContent = isS1 ? "Sistema" : "Disciplina";
       if (isS1) {

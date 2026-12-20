@@ -439,18 +439,18 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE v1.0 abre en apps/usmle/', /USMLE Assist/.test(usInfo.title), JSON.stringify(usInfo));
     await usPage.addLocatorHandler(usPage.locator('#sheet.open #sheet-x'), async (b) => { await b.click(); await usPage.waitForTimeout(200); });
     const usSelf = await usPage.evaluate(async () => { try { const r = await window.USMLE_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('USMLE v1.8: autodiagnóstico 77/77 + integridad', usSelf === '78/78', String(usSelf));
+    ok('USMLE v1.9: autodiagnóstico 79/79 + integridad', usSelf === '80/80', String(usSelf));
     await usPage.evaluate(() => { const sx = document.getElementById('sheet-x'); const s = document.getElementById('sheet'); if (s && s.classList.contains('open') && sx) sx.click(); });
     await usPage.click('#tab-hoy [data-set-step="1"]');
     await usPage.waitForTimeout(200);
     await usPage.click('.nav-btn[data-tab="sim"]');
     await usPage.waitForSelector('#tab-sim.active [data-modo="s1_completo"]', { timeout: 4000 });
-    const s1SimOk = await usPage.evaluate(() => !!document.querySelector('[data-modo="s1_bloque"]') && !!document.querySelector('[data-modo="s1_completo"]') && /Step 1/.test(document.getElementById('sim-body').textContent));
+    const s1SimOk = await usPage.evaluate(() => ['s1_bloque', 's1_medio', 's1_a', 's1_b'].every(m => document.querySelector('[data-modo="' + m + '"]')) && !!document.querySelector('[data-modo="s1_completo"]') && /Step 1/.test(document.getElementById('sim-body').textContent));
     ok('USMLE v1.4: selector Step 1 activa simulacros oficiales (14 bloques / 280 q Pass/Fail)', s1SimOk);
     await usPage.click('.nav-btn[data-tab="casos"]');
     await usPage.waitForSelector('#tab-casos.active [data-caso^="usmle_stepone_"]', { timeout: 4000 });
     const s1CasosCount = await usPage.evaluate(() => document.querySelectorAll('#casos-body .topic[data-caso^="usmle_step"]').length);
-    ok('USMLE v1.8: Casos Step 1 carga las 156 viñetas de ciencias básicas', s1CasosCount === 156, String(s1CasosCount));
+    ok('USMLE v1.9: Casos Step 1 carga las 296 viñetas de ciencias básicas', s1CasosCount === 296, String(s1CasosCount));
     await usPage.click('#tab-casos [data-set-step="2ck"]');
     await usPage.click('.nav-btn[data-tab="hoy"]');
     const usFoco = await usPage.evaluate(async () => {
@@ -471,8 +471,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await usPage.reload(); await usPage.waitForTimeout(800);
     await usPage.evaluate(() => navigator.serviceWorker.ready);
     await usPage.waitForTimeout(600);
-    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.8')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('USMLE: caché usmle-v1.8 con index, esquema, núcleo, ra-ritmo, ra-ds (escritorio), step1.json y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/step1.json', '/apps/usmle/data/stepcardio.json', '/apps/usmle/data/stepvisceral.json', '/apps/usmle/data/stepdefense.json', '/apps/usmle/data/stepneuro.json', '/apps/usmle/data/stephormones.json', '/apps/usmle/data/stepfoundations.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
+    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.9')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('USMLE: caché usmle-v1.9 con index, esquema, núcleo, ra-ritmo, ra-ds (escritorio), step1.json y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/step1.json', '/apps/usmle/data/stepcardio.json', '/apps/usmle/data/stepvisceral.json', '/apps/usmle/data/stepdefense.json', '/apps/usmle/data/stepneuro.json', '/apps/usmle/data/stephormones.json', '/apps/usmle/data/stepfoundations.json', '/apps/usmle/data/stepvascular.json', '/apps/usmle/data/stepdigestion.json', '/apps/usmle/data/stepimmunity.json', '/apps/usmle/data/stepbrain.json', '/apps/usmle/data/stepstructure.json', '/apps/usmle/data/stepgrowth.json', '/apps/usmle/data/stepcommunity.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
     await ctx.setOffline(true);
     let usOff = 'sin datos';
     try { await usPage.reload(); await usPage.waitForTimeout(800); usOff = await usPage.evaluate(() => document.title); } catch (x) { usOff = 'error: ' + x.message; }
@@ -480,11 +480,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await usPage.click('#tab-casos [data-set-step="1"]');
     await usPage.click('#f-troncal [data-fsis="pregnancy"]');
     const usPreg = await usPage.textContent('#casos-body [data-practicar]');
-    await usPage.click('[data-caso="usmle_stephormones_c012"]');
+    await usPage.click('[data-caso="usmle_stepgrowth_c015"]');
     await usPage.click('#run-body [data-eop="0"]');
     const usFeedback = await usPage.evaluate(() => document.querySelectorAll('#run-body .fb li').length === 3 &&
       !!document.querySelector('#run-body .fb a[href^="https://www.ncbi.nlm.nih.gov/"]'));
-    ok('Step 1 permite filtrar y resolver las preguntas de embarazo sin conexión', /5 casos.*10 preguntas/.test(usPreg) && usFeedback, usPreg);
+    ok('Step 1 permite filtrar y resolver las preguntas de embarazo sin conexión', /9 casos.*18 preguntas/.test(usPreg) && usFeedback, usPreg);
     await ctx.setOffline(false);
     ok('USMLE sin red: recarga desde la caché', /USMLE Assist/.test(usOff), usOff);
     const usSucias = await usPage.evaluate(() => Object.keys(localStorage).filter((k) => /usmle/.test(k) && !k.startsWith('ra_v1_usmle_')));

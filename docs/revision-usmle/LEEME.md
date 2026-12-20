@@ -23,8 +23,15 @@ Hoja generada desde el contenido publicado con `node herramientas/bancos/revisio
 | `stepneuro.json` [Step 1 · Neuroscience, Behavior, Skin & Movement](stepneuro.md) | Borrador | 20 | 40 | — | 0 |
 | `stephormones.json` [Step 1 · Endocrinology, Reproduction & Development](stephormones.md) | Borrador | 20 | 40 | — | 0 |
 | `stepfoundations.json` [Step 1 · Multisystem Disease, Biostatistics & Communication](stepfoundations.md) | Borrador | 20 | 40 | — | 0 |
+| `stepvascular.json` [Step 1 · Cardiopulmonary physiology and pathology](stepvascular.md) | Borrador | 20 | 40 | — | 0 |
+| `stepdigestion.json` [Step 1 · Kidney, metabolism and digestion](stepdigestion.md) | Borrador | 20 | 40 | — | 0 |
+| `stepimmunity.json` [Step 1 · Blood, immune responses and infection](stepimmunity.md) | Borrador | 20 | 40 | — | 0 |
+| `stepbrain.json` [Step 1 · Neural pathways and behavior](stepbrain.md) | Borrador | 20 | 40 | — | 0 |
+| `stepstructure.json` [Step 1 · Anatomy, development and connective tissue](stepstructure.md) | Borrador | 20 | 40 | — | 0 |
+| `stepgrowth.json` [Step 1 · Hormones and reproduction](stepgrowth.md) | Borrador | 20 | 40 | — | 0 |
+| `stepcommunity.json` [Step 1 · Integrated mechanisms, evidence and communication](stepcommunity.md) | Borrador | 20 | 40 | — | 0 |
 | `perlas-us.json` [USMLE high-yield pearls (US guidelines)](perlas-us.md) | Borrador | 0 | 0 | 50 perlas (6 mazos) | 0 |
-| **Total** | — | **193** | **320** | **50** | **0** |
+| **Total** | — | **333** | **600** | **50** | **0** |
 
 ## Todo lo marcado «POR PRECISAR» (0)
 

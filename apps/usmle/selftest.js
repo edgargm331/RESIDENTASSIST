@@ -157,10 +157,10 @@ window.RA_SELFTEST["usmle"] = function (__raAmbito) {
           const css = Array.from(document.querySelectorAll("style")).map((x) => x.textContent).join("\n");
           return !!link && /body\.ra-foco:has\(\.bottom-nav\) \{ padding-left: 0 !important; \}/.test(css);
         });
-        await t("67. Banco real Step 1: 156 casos, 280 preguntas (step 1), ≥ 50 perlas y sin sesgo", () => {
+        await t("67. Banco real Step 1: 296 casos, 560 preguntas (step 1), ≥ 50 perlas y sin sesgo", () => {
           const c1 = S.D ? S.D.casos.filter((c) => c.step === "1") : [], q1 = c1.reduce((a, c) => a + c.reactivos.length, 0);
           const sg = SCH.sesgoCorrectas(S.D ? S.D.bancos : []);
-          return c1.length === 156 && q1 === 280 && S.D.perlas.length >= 50 && !sg.sesgo;
+          return c1.length === 296 && q1 === 560 && S.D.perlas.length >= 50 && !sg.sesgo;
         });
         await t("68. Modos Step 1: 14 bloques × 30 min (280 q), descanso 55 min y solo preguntas step 1", () => {
           const l = limitesBloques(fila(280), 14, 20), tam = l.slice(1).map((v, k) => v - l[k]);
@@ -216,7 +216,7 @@ window.RA_SELFTEST["usmle"] = function (__raAmbito) {
             disponibles(S.D, "s1_etica") >= 20 && disponibles(S.D, "s1_mecanismo") >= 20;
         });
         await t("76. Step 1 real arma bloques de 20 sin duplicar preguntas ni separar viñetas", () => {
-          return ["s1_bloque", "s1_medio", "s1_completo", "s1_etica", "s1_mecanismo"].every((modo) => {
+          return ["s1_bloque", "s1_medio", "s1_a", "s1_b", "s1_completo", "s1_etica", "s1_mecanismo"].every((modo) => {
             const m = MODOS[modo], items = armarSimulacro(S.D, modo, m.n, mulberry32(18));
             const lim = limitesBloques(items, m.bloques, 20);
             return items.length === m.n && new Set(items.map((it) => it.rid)).size === m.n &&
@@ -228,7 +228,22 @@ window.RA_SELFTEST["usmle"] = function (__raAmbito) {
               });
           });
         });
-        await t("77. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("77. Los exámenes A y B cubren Step 1 sin compartir preguntas", () => {
+          const a = armarSimulacro(S.D, "s1_a", 280, mulberry32(12));
+          const b = armarSimulacro(S.D, "s1_b", 280, mulberry32(13));
+          const ids = new Set(a.concat(b).map((it) => it.rid));
+          return a.length === 280 && b.length === 280 && ids.size === 560 &&
+            a.every((it) => S.D.rx[it.rid].c.formulario == null) &&
+            b.every((it) => S.D.rx[it.rid].c.formulario === "B") &&
+            S.D.casos.filter((c) => c.step === "1").every((c) => c.reactivos.every((r) => ids.has(r.id)));
+        });
+        await t("78. El examen mixto usa las dos fuentes y mantiene los 18 sistemas disponibles", () => {
+          const items = armarSimulacro(S.D, "s1_completo", 280, mulberry32(19));
+          return disponibles(S.D, "s1_completo") === 560 && disponibles(S.D, "s1_a") === 280 &&
+            disponibles(S.D, "s1_b") === 280 && new Set(items.map((it) => S.D.rx[it.rid].c.formulario || "A")).size === 2 &&
+            new Set(S.D.casos.filter((c) => c.formulario === "B").map((c) => c.sistema)).size === 18;
+        });
+        await t("79. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === USMLE_CFG.tests && Number(h) === USMLE_CFG.tests && out.length + 1 === USMLE_CFG.tests;

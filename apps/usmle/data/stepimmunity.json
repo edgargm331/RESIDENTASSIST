@@ -1,0 +1,1074 @@
+{
+  "schema_version": "1.0",
+  "modulo": "stepimmunity",
+  "titulo": "Step 1 · Blood, immune responses and infection",
+  "autor_responsable": "USMLE Assist editorial team",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos": [
+    {
+      "id": "usmle_stepimmunity_c001",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "blood_lymph",
+      "subtema": "Low serum iron during chronic inflammation",
+      "alto_rendimiento": true,
+      "guia_ref": "Anemia of Chronic Disease - Hematology - MSD Manual Professional Edition (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hematology/anemias-caused-by-deficient-erythropoiesis/anemia-of-chronic-disease"
+      ],
+      "etiquetas": [],
+      "vineta": "A patient with active rheumatoid arthritis has mild normocytic anemia, low serum iron and abundant marrow iron. There is no apparent blood loss.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c001_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which hepatic product limits iron availability?",
+          "opciones": [
+            "Transferrin",
+            "Hepcidin",
+            "Albumin",
+            "Erythropoietin"
+          ],
+          "correcta": 1,
+          "explicacion": "Inflammatory signaling increases hepcidin, driving internalization of ferroportin and trapping iron in macrophages.",
+          "descarte_distractores": [
+            "This transports circulating iron.",
+            "This maintains plasma oncotic pressure.",
+            "This stimulates erythroid production."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c001_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which serum pattern best supports inflammatory iron restriction alone?",
+          "opciones": [
+            "Low ferritin and high TIBC",
+            "High saturation and high ferritin",
+            "Low ferritin and high saturation",
+            "High ferritin and low TIBC"
+          ],
+          "correcta": 3,
+          "explicacion": "Ferritin rises with inflammation while transferrin production falls.",
+          "descarte_distractores": [
+            "This favors depleted stores.",
+            "This suggests iron overload.",
+            "This does not fit iron sequestration."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c002",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "peds",
+      "sistema": "blood_lymph",
+      "subtema": "Microcytosis with normal iron stores",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Alpha-Thalassemia (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK1435/"
+      ],
+      "etiquetas": [],
+      "vineta": "A child has chronic microcytic hemolytic anemia and splenomegaly. Genetic analysis shows inactivation of three of the four alpha globin genes.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c002_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which tetramers form the abnormal hemoglobin after infancy?",
+          "opciones": [
+            "Four beta chains",
+            "Two alpha and two gamma chains",
+            "Two alpha and two delta chains",
+            "Four gamma chains"
+          ],
+          "correcta": 0,
+          "explicacion": "Excess beta chains aggregate as hemoglobin H when alpha synthesis is severely reduced.",
+          "descarte_distractores": [
+            "This is fetal hemoglobin.",
+            "This is hemoglobin A2.",
+            "These form hemoglobin Bart in fetal life."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c002_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "What oxygen transport problem accompanies this variant?",
+          "opciones": [
+            "Rapid oxygen unloading from low affinity",
+            "Complete absence of heme iron",
+            "Failure to bind any oxygen",
+            "Poor oxygen release to tissues"
+          ],
+          "correcta": 3,
+          "explicacion": "Hemoglobin H has high oxygen affinity and delivers oxygen inefficiently.",
+          "descarte_distractores": [
+            "Affinity is increased.",
+            "The variant contains heme.",
+            "Oxygen binding is preserved."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c003",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "blood_lymph",
+      "subtema": "Dark urine and abdominal vein thrombosis",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Paroxysmal nocturnal hemoglobinuria (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK22166/"
+      ],
+      "etiquetas": [],
+      "vineta": "A man with intermittent hemoglobinuria, cytopenias and hepatic vein thrombosis has a negative direct antiglobulin test.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c003_r1",
+          "enfoque": "mechanism",
+          "pregunta": "What acquired defect makes his red cells sensitive to complement?",
+          "opciones": [
+            "Loss of ankyrin binding",
+            "Deficient heme synthesis",
+            "Loss of GPI anchors",
+            "Reduced beta globin synthesis"
+          ],
+          "correcta": 2,
+          "explicacion": "A somatic PIGA defect prevents attachment of complement regulators to hematopoietic cells.",
+          "descarte_distractores": [
+            "This produces hereditary spherocytosis.",
+            "This impairs hemoglobin production.",
+            "This suggests thalassemia."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c003_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which paired surface markers are reduced on affected red cells?",
+          "opciones": [
+            "CD55 and CD59",
+            "CD41 and CD61",
+            "CD19 and CD20",
+            "CD4 and CD8"
+          ],
+          "correcta": 0,
+          "explicacion": "These GPI-anchored regulators limit complement activation and membrane attack.",
+          "descarte_distractores": [
+            "These form a platelet integrin.",
+            "These mark B cells.",
+            "These identify T-cell subsets."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c004",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "blood_lymph",
+      "subtema": "Anemia in a patient with autoimmunity",
+      "alto_rendimiento": true,
+      "guia_ref": "Autoimmune Hemolytic Anemia - Hematology - MSD Manual Professional Edition (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hematology/anemias-caused-by-hemolysis/autoimmune-hemolytic-anemia"
+      ],
+      "etiquetas": [],
+      "vineta": "A patient with lupus develops jaundice, reticulocytosis and spherocytes. Red cells react with IgG at body temperature.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c004_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which test directly demonstrates antibodies coating the patient's erythrocytes?",
+          "opciones": [
+            "Osmotic fragility test",
+            "Direct antiglobulin test",
+            "Hemoglobin electrophoresis",
+            "Indirect antiglobulin test"
+          ],
+          "correcta": 1,
+          "explicacion": "Antihuman globulin detects immunoglobulin already bound to red cells.",
+          "descarte_distractores": [
+            "This measures susceptibility to hypotonic lysis.",
+            "This separates hemoglobin variants.",
+            "This detects unbound serum antibodies."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c004_r2",
+          "enfoque": "mechanism",
+          "pregunta": "How are the spherocytes generated?",
+          "opciones": [
+            "Mechanical shearing by fibrin strands",
+            "Oxidants precipitate hemoglobin",
+            "Low iron limits globin assembly",
+            "Partial splenic phagocytosis"
+          ],
+          "correcta": 3,
+          "explicacion": "Partial phagocytosis of IgG-coated cells reduces surface area relative to volume.",
+          "descarte_distractores": [
+            "This produces schistocytes.",
+            "This produces Heinz bodies.",
+            "Iron deficiency produces hypochromic cells."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c005",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "peds",
+      "sistema": "blood_lymph",
+      "subtema": "Recurrent joint swelling",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Hemophilia A (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK22260/"
+      ],
+      "etiquetas": [],
+      "vineta": "A boy develops a painful swollen knee after minor trauma. A maternal uncle had similar episodes. Platelets and PT are normal, but aPTT is prolonged and corrects on mixing.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c005_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which assay distinguishes hemophilia A from hemophilia B?",
+          "opciones": [
+            "Bleeding time",
+            "Fibrinogen concentration",
+            "D-dimer concentration",
+            "Factor VIII activity"
+          ],
+          "correcta": 3,
+          "explicacion": "Low factor VIII identifies hemophilia A whereas factor IX deficiency causes hemophilia B.",
+          "descarte_distractores": [
+            "Platelet adhesion is generally preserved in both.",
+            "This is usually normal in both.",
+            "This measures breakdown of cross-linked fibrin."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c005_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Why did adding normal plasma correct the prolonged time?",
+          "opciones": [
+            "It increased platelet adhesion",
+            "It activated fibrinolysis",
+            "It supplied a missing clotting factor",
+            "It removed all autoantibodies"
+          ],
+          "correcta": 2,
+          "explicacion": "Correction supports deficiency of an intrinsic pathway component without a significant inhibitor.",
+          "descarte_distractores": [
+            "The assay uses platelet-poor plasma.",
+            "This would break down clot.",
+            "Mixing does not selectively remove antibodies."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c006",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "blood_lymph",
+      "subtema": "Thrombosis after a long flight",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Factor V Leiden Thrombophilia (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK1368/"
+      ],
+      "etiquetas": [],
+      "vineta": "A woman has a proximal deep vein thrombosis after prolonged travel. Several relatives have venous clots. Her factor V remains active despite normal activated protein C concentrations.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c006_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which change explains the inherited tendency?",
+          "opciones": [
+            "Impaired factor Va cleavage",
+            "Reduced thrombin formation",
+            "Reduced factor V synthesis",
+            "Accelerated factor Va inactivation"
+          ],
+          "correcta": 0,
+          "explicacion": "Factor V Leiden makes activated factor V resistant to proteolytic inactivation by activated protein C.",
+          "descarte_distractores": [
+            "This would limit clotting.",
+            "This favors bleeding.",
+            "This is the opposite phenotype."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c006_r2",
+          "enfoque": "mechanism",
+          "pregunta": "Which reaction is prolonged by persistence of Va activity?",
+          "opciones": [
+            "Factor XII contact activation",
+            "Fibrin degradation by plasmin",
+            "Prothrombin conversion to thrombin",
+            "Factor XIII cross-linking of fibrin"
+          ],
+          "correcta": 2,
+          "explicacion": "Factor Va acts with Xa in the prothrombinase complex.",
+          "descarte_distractores": [
+            "This is an initiating intrinsic pathway event.",
+            "This is fibrinolysis.",
+            "This occurs downstream of thrombin."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c007",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "peds",
+      "sistema": "blood_lymph",
+      "subtema": "Rapidly enlarging jaw mass",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Burkitt lymphoma (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK22257/"
+      ],
+      "etiquetas": [],
+      "vineta": "A child from equatorial Africa develops a fast-growing jaw mass. Biopsy reveals uniform B cells with many mitoses and pale macrophages scattered among them.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c007_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which genetic event drives this proliferation?",
+          "opciones": [
+            "MYC translocation to IGH",
+            "BCR fusion with ABL1",
+            "CCND1 translocation to IGH",
+            "BCL2 translocation to IGH"
+          ],
+          "correcta": 0,
+          "explicacion": "The classic t(8,14) rearrangement juxtaposes MYC and an immunoglobulin enhancer, promoting MYC expression.",
+          "descarte_distractores": [
+            "This favors chronic myeloid leukemia.",
+            "This favors mantle cell lymphoma.",
+            "This favors follicular lymphoma."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c007_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "What accounts for the pale cells in the starry-sky pattern?",
+          "opciones": [
+            "Reed-Sternberg cells",
+            "Multinucleated osteoclasts",
+            "Monoclonal plasma cells",
+            "Debris-laden macrophages"
+          ],
+          "correcta": 3,
+          "explicacion": "Rapid turnover produces abundant nuclear fragments for phagocytosis.",
+          "descarte_distractores": [
+            "These suggest classic Hodgkin lymphoma.",
+            "These resorb bone surfaces.",
+            "These have eccentric nuclei and basophilic cytoplasm."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c008",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "blood_lymph",
+      "subtema": "Painless cervical lymphadenopathy",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Hodgkin Lymphoma (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK499969/"
+      ],
+      "etiquetas": [],
+      "vineta": "A young adult has drenching sweats and a mediastinal mass. An excised cervical node contains rare giant binucleate cells with prominent eosinophilic nucleoli in a mixed inflammatory background.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c008_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which immunophenotype supports classic Hodgkin lymphoma?",
+          "opciones": [
+            "CD15 and CD30 expression",
+            "CD3 and CD8 expression",
+            "CD10 and strong BCL6 alone",
+            "CD5 and cyclin D1 expression"
+          ],
+          "correcta": 0,
+          "explicacion": "Classic Reed-Sternberg cells commonly express both markers with weak PAX5.",
+          "descarte_distractores": [
+            "These favor a T-cell lineage.",
+            "These suggest a germinal center B-cell phenotype.",
+            "These suggest mantle cell lymphoma."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c008_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "What is the usual precursor of the malignant cell?",
+          "opciones": [
+            "Follicular dendritic cell",
+            "Germinal center B lymphocyte",
+            "Thymic epithelial cell",
+            "Myeloid blast"
+          ],
+          "correcta": 1,
+          "explicacion": "Clonal immunoglobulin gene rearrangements establish B-cell origin despite loss of many B-cell markers.",
+          "descarte_distractores": [
+            "This is a supporting stromal cell.",
+            "This produces thymoma.",
+            "This is a precursor in acute myeloid leukemia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c009",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "peds",
+      "sistema": "immune",
+      "subtema": "Pale hair and recurrent skin infections",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Chediak-Higashi Syndrome (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK5188/"
+      ],
+      "etiquetas": [],
+      "vineta": "A child has partial albinism, recurrent pyogenic infections and easy bruising. Blood smear shows unusually large granules within neutrophils.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c009_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which cellular function is defective?",
+          "opciones": [
+            "Lysosomal vesicle trafficking",
+            "Thymic epithelial development",
+            "Purine salvage by HGPRT",
+            "Integrin-mediated attachment"
+          ],
+          "correcta": 0,
+          "explicacion": "LYST dysfunction impairs granule handling in Chediak-Higashi syndrome.",
+          "descarte_distractores": [
+            "This suggests DiGeorge syndrome.",
+            "This suggests Lesch-Nyhan syndrome.",
+            "This suggests leukocyte adhesion deficiency."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c009_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which organelles link the trafficking defect to hypopigmentation?",
+          "opciones": [
+            "Ribosomes",
+            "Centrioles",
+            "Peroxisomes",
+            "Melanosomes"
+          ],
+          "correcta": 3,
+          "explicacion": "These lysosome-related organelles distribute pigment abnormally in affected melanocytes.",
+          "descarte_distractores": [
+            "These synthesize proteins.",
+            "These organize microtubules.",
+            "These participate in fatty acid metabolism."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c010",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "peds",
+      "sistema": "immune",
+      "subtema": "Petechiae and difficult eczema",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Wiskott-Aldrich Syndrome (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK539838/"
+      ],
+      "etiquetas": [],
+      "vineta": "An infant boy has bloody stools, persistent eczema and recurrent ear infections. Platelet count is markedly low and the platelets are unusually small.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c010_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which molecular function is disrupted?",
+          "opciones": [
+            "Immunoglobulin heavy chain recombination alone",
+            "Complement pore formation",
+            "Actin cytoskeleton remodeling",
+            "Adenosine deamination"
+          ],
+          "correcta": 2,
+          "explicacion": "WAS protein coordinates actin assembly in hematopoietic cells, affecting platelets and immune synapses.",
+          "descarte_distractores": [
+            "This does not explain microthrombocytopenia.",
+            "This predisposes to Neisseria infections.",
+            "This causes a severe combined immunodeficiency phenotype."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c010_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which immunoglobulin pattern is typical?",
+          "opciones": [
+            "Increased IgM with low IgG and IgA",
+            "Absent levels of all classes with absent B cells",
+            "Low IgM with increased IgA and IgE",
+            "Isolated absent IgA"
+          ],
+          "correcta": 2,
+          "explicacion": "Wiskott-Aldrich syndrome commonly produces this uneven antibody profile.",
+          "descarte_distractores": [
+            "This suggests defective class switching.",
+            "This suggests agammaglobulinemia.",
+            "This suggests selective IgA deficiency."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c011",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "peds",
+      "sistema": "immune",
+      "subtema": "Pneumonia with preserved circulating B cells",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · CD40 Ligand Deficiency (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK1402/"
+      ],
+      "etiquetas": [],
+      "vineta": "A boy with recurrent respiratory infections and Pneumocystis pneumonia has very low IgG and IgA but increased IgM. Activated CD4 cells lack CD40 ligand.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c011_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which B-cell process fails most directly?",
+          "opciones": [
+            "Heavy chain class switching",
+            "Release of all immunoglobulins",
+            "Light chain translation",
+            "Initial VDJ rearrangement"
+          ],
+          "correcta": 0,
+          "explicacion": "CD40 engagement provides essential T-cell help for switching from IgM to other antibody classes.",
+          "descarte_distractores": [
+            "IgM is abundant.",
+            "Intact IgM requires light chains.",
+            "IgM production requires successful rearrangement."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c011_r2",
+          "enfoque": "mechanism",
+          "pregunta": "Why are germinal centers poorly developed?",
+          "opciones": [
+            "Complete loss of circulating B cells",
+            "Absent neutrophil migration",
+            "Excessive complement-mediated hemolysis",
+            "Defective helper T-cell signaling to B cells"
+          ],
+          "correcta": 3,
+          "explicacion": "CD40 ligand normally supports follicular B-cell activation and germinal center organization.",
+          "descarte_distractores": [
+            "The B-cell count is preserved.",
+            "Neutrophils do not supply the missing cognate signal.",
+            "This does not explain failed follicular activation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c012",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "immune",
+      "subtema": "Recurrent bacterial pneumonia in adulthood",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Common Variable Immunodeficiency (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK549787/"
+      ],
+      "etiquetas": [],
+      "vineta": "A 27-year-old has repeated sinus infections and bronchiectasis. Serum IgG and IgA are persistently low despite measurable B cells. Medications and protein loss have been excluded.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c012_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which disorder best fits this pattern?",
+          "opciones": [
+            "Terminal complement deficiency",
+            "Common variable immunodeficiency",
+            "X-linked agammaglobulinemia",
+            "Selective IgA deficiency"
+          ],
+          "correcta": 1,
+          "explicacion": "Defective antibody production can appear in adulthood despite the presence of circulating B cells.",
+          "descarte_distractores": [
+            "This does not lower immunoglobulin levels.",
+            "B cells are usually nearly absent.",
+            "IgG should be preserved."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c012_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which functional abnormality supports the diagnosis?",
+          "opciones": [
+            "Poor antibody response to vaccine antigens",
+            "Isolated low C4 during swelling",
+            "Absent oxidative burst",
+            "Absent CD18 expression"
+          ],
+          "correcta": 0,
+          "explicacion": "Impaired specific antibody production supports a humoral immune defect.",
+          "descarte_distractores": [
+            "This suggests C1 inhibitor deficiency.",
+            "This suggests chronic granulomatous disease.",
+            "This suggests deficient leukocyte adhesion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c013",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "peds",
+      "sistema": "immune",
+      "subtema": "Severe diarrhea with early diabetes",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · IPEX Syndrome (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK1118/"
+      ],
+      "etiquetas": [],
+      "vineta": "A male infant develops persistent watery diarrhea, eczema and insulin-dependent diabetes. Testing reveals a pathogenic FOXP3 variant.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c013_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which lymphocyte population is most affected?",
+          "opciones": [
+            "Neutrophil precursors",
+            "Cytotoxic NK cells",
+            "Regulatory T cells",
+            "Follicular B cells"
+          ],
+          "correcta": 2,
+          "explicacion": "FOXP3 supports regulatory T-cell differentiation and function in IPEX syndrome.",
+          "descarte_distractores": [
+            "They belong to the myeloid lineage.",
+            "These do not depend primarily on FOXP3.",
+            "The principal defect is in suppressive T cells."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c013_r2",
+          "enfoque": "mechanism",
+          "pregunta": "Which immune safeguard is lost most directly?",
+          "opciones": [
+            "Assembly of complement pores",
+            "Neutrophil oxidative killing",
+            "Peripheral suppression of autoreactive clones",
+            "Antibody transfer across the placenta"
+          ],
+          "correcta": 2,
+          "explicacion": "Defective regulatory cells allow effector cells to attack multiple host tissues.",
+          "descarte_distractores": [
+            "This requires C5 through C9.",
+            "This depends on NADPH oxidase.",
+            "This depends on Fc receptors."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c014",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "immune",
+      "subtema": "Fever and back pain during transfusion",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Transfusion Reactions (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK482202/"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "Minutes after packed red cell transfusion begins, a patient develops fever, lumbar pain, hypotension and dark urine. Review identifies an ABO mismatch.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c014_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which interaction initiates the acute reaction?",
+          "opciones": [
+            "Recipient IgE binds donor plasma proteins",
+            "Recipient antibodies bind donor erythrocytes",
+            "Recipient T cells reject donor marrow",
+            "Donor T cells attack recipient skin"
+          ],
+          "correcta": 1,
+          "explicacion": "Preexisting anti-A or anti-B antibodies activate complement and cause rapid intravascular hemolysis.",
+          "descarte_distractores": [
+            "This could cause an allergic reaction but does not explain intravascular hemolysis.",
+            "No marrow was transplanted.",
+            "This causes delayed graft-versus-host disease."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c014_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which plasma pattern is expected immediately after substantial hemolysis?",
+          "opciones": [
+            "High haptoglobin with absent hemoglobinemia",
+            "High free hemoglobin and low haptoglobin",
+            "Low LDH with low free hemoglobin",
+            "Low indirect bilirubin as the defining change"
+          ],
+          "correcta": 1,
+          "explicacion": "Released hemoglobin consumes circulating haptoglobin as complexes form and are cleared.",
+          "descarte_distractores": [
+            "This argues against brisk intravascular lysis.",
+            "Cell lysis increases both markers.",
+            "Heme catabolism raises bilirubin."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c015",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "surg",
+      "sistema": "blood_lymph",
+      "subtema": "Blood smear after abdominal trauma",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Asplenia · NCBI Bookshelf · Histology, Howell-Jolly Bodies (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK538171/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK557489/"
+      ],
+      "etiquetas": [],
+      "vineta": "A patient who previously underwent splenectomy has small round, intensely basophilic inclusions in circulating erythrocytes.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c015_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "What are these inclusions?",
+          "opciones": [
+            "Clusters of storage iron",
+            "Aggregated ribosomal RNA",
+            "Precipitated globin",
+            "Residual nuclear DNA"
+          ],
+          "correcta": 3,
+          "explicacion": "Howell-Jolly bodies persist when splenic macrophages cannot remove nuclear remnants.",
+          "descarte_distractores": [
+            "These form Pappenheimer bodies.",
+            "This produces basophilic stippling.",
+            "This forms Heinz bodies."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c015_r2",
+          "enfoque": "mechanism",
+          "pregunta": "Which defense is particularly impaired after the operation?",
+          "opciones": [
+            "Development of all thymocytes",
+            "Complement synthesis by hepatocytes",
+            "Clearance of opsonized encapsulated bacteria",
+            "Secretion of airway mucosal IgA"
+          ],
+          "correcta": 2,
+          "explicacion": "Splenic macrophages help remove bloodborne organisms such as pneumococci.",
+          "descarte_distractores": [
+            "This occurs in the thymus.",
+            "The liver remains the chief source of circulating complement.",
+            "Local plasma cells supply mucosal antibody."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c016",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "immune",
+      "subtema": "Granulomas with central necrosis",
+      "alto_rendimiento": true,
+      "guia_ref": "Tuberculosis (TB) - Infectious Disease - MSD Manual Professional Edition (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/infectious-diseases/mycobacteria/tuberculosis-tb"
+      ],
+      "etiquetas": [],
+      "vineta": "A patient with chronic cough and weight loss has confirmed pulmonary tuberculosis. Histology shows collections of epithelioid macrophages around central necrosis.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c016_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which helper T-cell cytokine strongly activates the macrophages?",
+          "opciones": [
+            "Interferon gamma",
+            "Interleukin 5",
+            "Interleukin 4",
+            "Interleukin 10"
+          ],
+          "correcta": 0,
+          "explicacion": "Th1-derived interferon gamma enhances macrophage activity against intracellular pathogens.",
+          "descarte_distractores": [
+            "This supports eosinophils.",
+            "This favors type 2 responses.",
+            "This generally limits macrophage activation."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c016_r2",
+          "enfoque": "mechanism",
+          "pregunta": "Why does TNF blockade increase reactivation risk?",
+          "opciones": [
+            "It increases neutrophil oxidative killing",
+            "It removes all circulating antibodies",
+            "It blocks hemoglobin synthesis",
+            "It disrupts granuloma maintenance"
+          ],
+          "correcta": 3,
+          "explicacion": "TNF supports recruitment and organization of cells containing latent infection.",
+          "descarte_distractores": [
+            "This would not explain failed granuloma control.",
+            "TNF inhibition does not directly deplete immunoglobulins.",
+            "Anemia is not the containment mechanism."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c017",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "respiratory",
+      "subtema": "Progressive hypoxemia with a dry cough",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Pneumocystis jirovecii Pneumonia (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK482370/"
+      ],
+      "etiquetas": [],
+      "vineta": "A man with untreated HIV and a CD4 count of 52 cells/µL develops subacute dyspnea, fever and diffuse ground-glass opacities. Bronchoalveolar lavage confirms Pneumocystis.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c017_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which alveolar finding is expected?",
+          "opciones": [
+            "Isolated lobar neutrophilic consolidation",
+            "Foamy proteinaceous exudate",
+            "Large keratin pearls",
+            "Ferruginous bodies"
+          ],
+          "correcta": 1,
+          "explicacion": "Organisms and protein-rich material fill alveoli and interfere with oxygenation.",
+          "descarte_distractores": [
+            "This favors typical bacterial pneumonia.",
+            "These suggest squamous carcinoma.",
+            "These suggest asbestos exposure."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c017_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which gas exchange measurement usually rises in significant disease?",
+          "opciones": [
+            "Diffusion capacity",
+            "Alveolar-arterial oxygen gradient",
+            "Mixed venous oxygen saturation from hypoxemia alone",
+            "Arterial oxygen tension on room air"
+          ],
+          "correcta": 1,
+          "explicacion": "Impaired gas exchange lowers arterial oxygen relative to alveolar oxygen.",
+          "descarte_distractores": [
+            "Pulmonary gas transfer is impaired.",
+            "Reduced oxygen delivery tends to lower venous saturation.",
+            "This usually decreases."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c018",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "peds",
+      "sistema": "immune",
+      "subtema": "Fever with nonpurulent conjunctivitis",
+      "alto_rendimiento": true,
+      "guia_ref": "Kawasaki Disease (accessed 2026)",
+      "fuentes": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7176211/"
+      ],
+      "etiquetas": [],
+      "vineta": "A 3-year-old has six days of fever, cracked lips, red palms, a polymorphous rash, bilateral nonexudative conjunctivitis and an enlarged cervical node.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c018_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which vascular disorder best fits?",
+          "opciones": [
+            "IgA vasculitis",
+            "Kawasaki disease",
+            "Giant cell arteritis",
+            "Takayasu arteritis"
+          ],
+          "correcta": 1,
+          "explicacion": "The mucocutaneous findings with prolonged fever suggest a childhood medium-vessel vasculitis.",
+          "descarte_distractores": [
+            "Dependent purpura and abdominal pain are typical.",
+            "This occurs in older adults.",
+            "This mainly involves large arteries."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c018_r2",
+          "enfoque": "prognosis",
+          "pregunta": "Which late vascular change most directly threatens myocardial perfusion?",
+          "opciones": [
+            "Renal artery aneurysm alone",
+            "Isolated venous reflux",
+            "Coronary aneurysm with thrombosis",
+            "Pulmonary vein stenosis"
+          ],
+          "correcta": 2,
+          "explicacion": "Inflamed coronary walls can dilate and promote local clot formation or later stenosis.",
+          "descarte_distractores": [
+            "This does not obstruct coronary flow.",
+            "This causes peripheral edema.",
+            "This impairs pulmonary venous return."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c019",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "peds",
+      "sistema": "blood_lymph",
+      "subtema": "Sudden pallor during a school outbreak",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Parvoviruses (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK7715/"
+      ],
+      "etiquetas": [],
+      "vineta": "A child with hereditary hemolytic anemia becomes profoundly pale after contact with classmates who had a slapped-cheek rash. Hemoglobin falls abruptly without increased jaundice.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c019_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which marrow cells are preferentially injured by the suspected virus?",
+          "opciones": [
+            "Mature neutrophils",
+            "Erythroid precursors",
+            "Megakaryocytes",
+            "Plasma cells"
+          ],
+          "correcta": 1,
+          "explicacion": "Parvovirus B19 transiently suppresses erythropoiesis and can precipitate an aplastic crisis.",
+          "descarte_distractores": [
+            "Their loss does not directly halt red cell production.",
+            "Their loss chiefly lowers platelets.",
+            "These produce antibodies."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c019_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "What distinguishes this crisis from accelerated peripheral hemolysis?",
+          "opciones": [
+            "Decreased haptoglobin alone",
+            "Brisk reticulocytosis",
+            "Marked reticulocytopenia",
+            "Increased indirect bilirubin alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Marrow production stops despite an increased need for replacement red cells.",
+          "descarte_distractores": [
+            "Underlying hemolysis may already lower it.",
+            "This favors compensation for hemolysis.",
+            "This favors increased heme breakdown."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_stepimmunity_c020",
+      "step": "1",
+      "formulario": "B",
+      "disciplina": "med",
+      "sistema": "immune",
+      "subtema": "Sore throat with posterior cervical nodes",
+      "alto_rendimiento": true,
+      "guia_ref": "NCBI Bookshelf · Epstein-Barr virus · CD8 lymphocytes during Epstein Barr virus (EBV) infection: A CD29 positive population is expanded in acute infectious mononucleosis. (accessed 2026)",
+      "fuentes": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK385500/",
+        "https://pubmed.ncbi.nlm.nih.gov/1722959/"
+      ],
+      "etiquetas": [],
+      "vineta": "A college student reports fatigue, fever and exudative pharyngitis. The spleen is enlarged and a heterophile antibody test is positive.",
+      "reactivos": [
+        {
+          "id": "usmle_stepimmunity_c020_r1",
+          "enfoque": "mechanism",
+          "pregunta": "Which lymphocyte population is the primary target of the associated virus through CD21?",
+          "opciones": [
+            "Natural killer cells",
+            "Neutrophils",
+            "CD8 T lymphocytes",
+            "B lymphocytes"
+          ],
+          "correcta": 3,
+          "explicacion": "Epstein-Barr virus binds complement receptor 2 on B cells.",
+          "descarte_distractores": [
+            "They contribute to antiviral defense.",
+            "They are not the principal lymphoid target.",
+            "They expand in response to infected cells."
+          ]
+        },
+        {
+          "id": "usmle_stepimmunity_c020_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "What are most of the atypical large lymphocytes seen on the smear?",
+          "opciones": [
+            "Reactive cytotoxic T cells",
+            "Circulating myeloid blasts",
+            "Malignant plasma cells",
+            "Mature tissue macrophages"
+          ],
+          "correcta": 0,
+          "explicacion": "Activated CD8 cells proliferate to control the infected B-cell population.",
+          "descarte_distractores": [
+            "These suggest acute leukemia.",
+            "The presentation is an acute infection.",
+            "These are not the characteristic circulating cells."
+          ]
+        }
+      ]
+    }
+  ]
+}

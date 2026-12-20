@@ -16,8 +16,8 @@ test("Step 1 cubre 18 sistemas sin duplicar viñetas ni alterar la cantidad de p
   assert.deepEqual(schema.validarIndice(ix), []);
   for (const b of bancos) assert.deepEqual(schema.validarBanco(b), []);
   assert.deepEqual(schema.validarConjunto(bancos), []);
-  assert.equal(step1.length, 156);
-  assert.equal(step1.flatMap(c => c.reactivos).length, 280);
+  assert.equal(step1.length, 296);
+  assert.equal(step1.flatMap(c => c.reactivos).length, 560);
   assert.equal(new Set(step1.map(c => normalizar(c.vineta))).size, step1.length);
   assert.deepEqual(new Set(step1.map(c => c.sistema)), new Set(schema.SISTEMAS));
   const ck = casos.filter(c => c.step === "2ck");
@@ -26,7 +26,7 @@ test("Step 1 cubre 18 sistemas sin duplicar viñetas ni alterar la cantidad de p
 });
 
 test("Cada banco nuevo tiene 20 casos, 40 preguntas con descartes, claves equilibradas y referencias en la hoja de revisión", () => {
-  assert.equal(nuevos.length, 6);
+  assert.equal(nuevos.length, 13);
   const preguntas = new Set();
   for (const b of nuevos) {
     const hoja = fs.readFileSync(path.resolve(app, "../../docs/revision-usmle", b.modulo + ".md"), "utf8");
@@ -50,5 +50,21 @@ test("Cada banco nuevo tiene 20 casos, 40 preguntas con descartes, claves equili
       }
     }
   }
-  assert.equal(preguntas.size, 240);
+  assert.equal(preguntas.size, 520);
+});
+
+test("Los simulacros de Step 1 contienen dos conjuntos disjuntos de 280 preguntas", () => {
+  const a = step1.filter(c => !c.formulario);
+  const b = step1.filter(c => c.formulario === "B");
+  assert.equal(a.length, 156);
+  assert.equal(b.length, 140);
+  for (const casos of [a, b]) {
+    assert.equal(casos.flatMap(c => c.reactivos).length, 280);
+    assert.deepEqual(new Set(casos.map(c => c.sistema)), new Set(schema.SISTEMAS));
+  }
+  const ids = new Set(a.flatMap(c => c.reactivos.map(r => r.id)));
+  for (const c of b) {
+    assert.equal(c.reactivos.length, 2);
+    for (const r of c.reactivos) assert.ok(!ids.has(r.id), r.id);
+  }
 });
