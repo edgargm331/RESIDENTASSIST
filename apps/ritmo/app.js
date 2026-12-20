@@ -1,7 +1,7 @@
-// Ritmo v1.1 — integrado a Resident Assist (residentassist.app/apps/ritmo/), diseño propio
+// Ritmo v1.2 — integrado a Resident Assist (residentassist.app/apps/ritmo/), diseño propio
 const $ = s => document.querySelector(s);
 
-const RITMO_CFG = { version: '1.1', cacheName: 'ritmo-v1.1' };
+const RITMO_CFG = { version: '1.2', cacheName: 'ritmo-v1.2' };
 const RAR = (window.RARitmo && /^1\./.test(window.RARitmo.version)) ? window.RARitmo : null;
 window.RITMO_CFG = RITMO_CFG;
 
@@ -1446,12 +1446,12 @@ function tick() {
   }
 }
 
-// ---------- Autodiagnóstico determinístico (18 pruebas) ----------
+// ---------- Autodiagnóstico determinístico (19 pruebas) ----------
 async function runSelfTests() {
   const tests = [];
   const t = (name, fn) => tests.push([name, fn]);
 
-  t('01. RITMO_CFG.cacheName === "ritmo-v1.1"', () => RITMO_CFG.cacheName === 'ritmo-v1.1' && RITMO_CFG.version === '1.1');
+  t('01. RITMO_CFG.cacheName === "ritmo-v1.2"', () => RITMO_CFG.cacheName === 'ritmo-v1.2' && RITMO_CFG.version === '1.2');
 
   t('02. store usa el prefijo compartido ra_v1_ritmo_', () => {
     const probe = '__selftest_' + Date.now();
@@ -1586,6 +1586,13 @@ async function runSelfTests() {
     const badKeys = Object.keys(localStorage).filter(k => k.startsWith('ritmo.') || k === 'ritmo-theme');
     return /href="\.\.\/study\/"/.test(cardHtml) && /🔔 -15m/.test(cardHtml) && badKeys.length === 0;
   });
+
+  t('19. v1.2 Accesibilidad: las 5 hojas (dialog) tienen nombre para lector de pantalla (aria-labelledby a su título)', () =>
+    ['actDialog', 'routineDialog', 'sceneDialog', 'confirmDialog', 'monthDialog'].every((id) => {
+      const d = document.getElementById(id);
+      const h = d && document.getElementById(d.getAttribute('aria-labelledby') || '');
+      return !!h && d.contains(h) && h.textContent.trim().length > 0;
+    }));
 
   const results = [];
   for (const [name, fn] of tests) {

@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../core/ra-scribe-1.2.css" />
   <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
-  <title>Anest Assist v1.29 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.30 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -28,7 +28,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.29 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.30 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -356,7 +356,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.29</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.30</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -486,7 +486,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (98 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (99 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -494,13 +494,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (98)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (99)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.29 · Anestesiología (México) · Caché <code>anest-assist-v1.29</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.30 · Anestesiología (México) · Caché <code>anest-assist-v1.30</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -524,17 +524,17 @@
         Se guarda únicamente en este dispositivo (<code>anest_fichas_v1</code>). Ningún nombre o expediente viaja a la IA; las entregas SBAR utilizan solo <strong>iniciales</strong>.
       </div>
       <div class="grid-2">
-        <div class="field"><label>Iniciales / Alias (ej. J.G.M.)</label><input id="f-ini" placeholder="J.G.M." maxlength="12" /></div>
-        <div class="field"><label>Cama / Sala Qx</label><input id="f-sala" placeholder="Qx 2 / UCPA 4" /></div>
-        <div class="field"><label>Edad (años)</label><input id="f-edad" type="number" min="0" max="120" value="45" /></div>
-        <div class="field"><label>Sexo</label><select id="f-sexo"><option value="M">Hombre</option><option value="F">Mujer</option></select></div>
-        <div class="field"><label>Peso real (kg)</label><input id="f-peso" type="number" step="0.1" min="2" max="300" value="75" /></div>
-        <div class="field"><label>Talla (cm)</label><input id="f-talla" type="number" step="1" min="40" max="230" value="170" /></div>
-        <div class="field"><label>Creatinina (mg/dL)</label><input id="f-cr" type="number" step="0.01" min="0.1" max="25" value="0.9" /></div>
-        <div class="field"><label>ASA</label><select id="f-asa"><option>I</option><option selected>II</option><option>III</option><option>IV</option><option>V</option><option>II E</option><option>III E</option><option>IV E</option></select></div>
+        <div class="field"><label for="f-ini">Iniciales / Alias (ej. J.G.M.)</label><input id="f-ini" placeholder="J.G.M." maxlength="12" /></div>
+        <div class="field"><label for="f-sala">Cama / Sala Qx</label><input id="f-sala" placeholder="Qx 2 / UCPA 4" /></div>
+        <div class="field"><label for="f-edad">Edad (años)</label><input id="f-edad" type="number" min="0" max="120" value="45" /></div>
+        <div class="field"><label for="f-sexo">Sexo</label><select id="f-sexo"><option value="M">Hombre</option><option value="F">Mujer</option></select></div>
+        <div class="field"><label for="f-peso">Peso real (kg)</label><input id="f-peso" type="number" step="0.1" min="2" max="300" value="75" /></div>
+        <div class="field"><label for="f-talla">Talla (cm)</label><input id="f-talla" type="number" step="1" min="40" max="230" value="170" /></div>
+        <div class="field"><label for="f-cr">Creatinina (mg/dL)</label><input id="f-cr" type="number" step="0.01" min="0.1" max="25" value="0.9" /></div>
+        <div class="field"><label for="f-asa">ASA</label><select id="f-asa"><option>I</option><option selected>II</option><option>III</option><option>IV</option><option>V</option><option>II E</option><option>III E</option><option>IV E</option></select></div>
       </div>
-      <div class="field"><label>Cirugía / Diagnóstico</label><input id="f-cx" placeholder="Colecistectomía laparoscópica" /></div>
-      <div class="field"><label>Alergias conocidas (separadas por coma)</label><input id="f-alergias" placeholder="Ninguna / Penicilina, AINEs, Látex..." /></div>
+      <div class="field"><label for="f-cx">Cirugía / Diagnóstico</label><input id="f-cx" placeholder="Colecistectomía laparoscópica" /></div>
+      <div class="field"><label for="f-alergias">Alergias conocidas (separadas por coma)</label><input id="f-alergias" placeholder="Ninguna / Penicilina, AINEs, Látex..." /></div>
       <div class="grid-2">
         <label class="check-row"><input type="checkbox" id="f-emb" /> Embarazo / Lactancia</label>
         <label class="check-row"><input type="checkbox" id="f-anticoag" /> Anticoagulación activa</label>
@@ -556,17 +556,17 @@
       </div>
       <h3 style="font-size:14px;margin-bottom:8px;color:var(--accent)">1. Datos del médico (Receta Art. 29–30 RIS y PDF)</h3>
       <div class="grid-2">
-        <div class="field"><label>Nombre completo</label><input id="s-medico" placeholder="Dr. Nombre Apellido" /></div>
-        <div class="field"><label>Cédula profesional</label><input id="s-ced" placeholder="12345678" /></div>
-        <div class="field"><label>Cédula especialidad</label><input id="s-cedesp" placeholder="Opcional" /></div>
-        <div class="field"><label>Institución título</label><input id="s-inst" placeholder="UNAM / UG / IPN..." /></div>
-        <div class="field"><label>Hospital / Unidad</label><input id="s-unidad" placeholder="Hospital General / Quirófano" /></div>
-        <div class="field"><label>Domicilio / Teléfono</label><input id="s-dom" placeholder="Dirección y teléfono" /></div>
+        <div class="field"><label for="s-medico">Nombre completo</label><input id="s-medico" placeholder="Dr. Nombre Apellido" /></div>
+        <div class="field"><label for="s-ced">Cédula profesional</label><input id="s-ced" placeholder="12345678" /></div>
+        <div class="field"><label for="s-cedesp">Cédula especialidad</label><input id="s-cedesp" placeholder="Opcional" /></div>
+        <div class="field"><label for="s-inst">Institución título</label><input id="s-inst" placeholder="UNAM / UG / IPN..." /></div>
+        <div class="field"><label for="s-unidad">Hospital / Unidad</label><input id="s-unidad" placeholder="Hospital General / Quirófano" /></div>
+        <div class="field"><label for="s-dom">Domicilio / Teléfono</label><input id="s-dom" placeholder="Dirección y teléfono" /></div>
       </div>
       <hr style="border:none;border-top:1px solid var(--line);margin:12px 0" />
       <h3 style="font-size:14px;margin-bottom:8px;color:var(--accent)">2. Conexión al Puente IA (worker specialty: "anest")</h3>
-      <div class="field"><label>URL del Puente Cloudflare (HTTPS)</label><input id="s-proxy-url" placeholder="https://tu-puente.workers.dev" /></div>
-      <div class="field"><label>Token de acceso (X-TyO-Token)</label><input id="s-proxy-token" type="password" placeholder="Solo se guarda local; nunca en respaldo" /></div>
+      <div class="field"><label for="s-proxy-url">URL del Puente Cloudflare (HTTPS)</label><input id="s-proxy-url" placeholder="https://tu-puente.workers.dev" /></div>
+      <div class="field"><label for="s-proxy-token">Token de acceso (X-TyO-Token)</label><input id="s-proxy-token" type="password" placeholder="Solo se guarda local; nunca en respaldo" /></div>
       <div class="btn-row" style="margin-bottom:12px">
         <button class="btn sm primary" id="btn-save-settings" type="button">Guardar ajustes</button>
         <button class="btn sm" id="btn-test-proxy" type="button">Probar conexión</button>
@@ -575,7 +575,7 @@
       <hr style="border:none;border-top:1px solid var(--line);margin:12px 0" />
       <h3 style="font-size:14px;margin-bottom:8px;color:var(--gold)">3. Respaldo cifrado (AES-GCM · PBKDF2 600,000 iter.)</h3>
       <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Exporta todas las claves <code>anest_*</code> excepto tokens/claves. Solo se restaura en <code>anest-assist</code>.</p>
-      <div class="field"><label>Contraseña del respaldo (mín. 8 caracteres)</label><input id="s-bk-pass" type="password" placeholder="Contraseña para cifrar o descifrar" /></div>
+      <div class="field"><label for="s-bk-pass">Contraseña del respaldo (mín. 8 caracteres)</label><input id="s-bk-pass" type="password" placeholder="Contraseña para cifrar o descifrar" /></div>
       <div class="btn-row">
         <button class="btn sm gold" id="btn-bk-export" type="button">Descargar respaldo .json</button>
         <label class="btn sm" style="cursor:pointer">Restaurar respaldo<input id="s-bk-file" type="file" accept=".json" class="hidden" /></label>
@@ -689,10 +689,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.29",
+    version: "1.30",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.29",
+    cacheName: "anest-assist-v1.30",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1028,10 +1028,10 @@
     if (activeCalc === "c-pesos") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">1. Pesos Clínicos y Dosis de Inducción / BNM</div><div class="card-sub">Devine (IBW) · ABW 40% · Janmahasatian (LBW) · SOBA / Miller's</div></div><span class="badge accent">Offline</span></div>
         <div class="grid-2">
-          <div class="field"><label>Sexo</label><select id="cp-sexo"><option value="M" ${px.sexo==="M"?"selected":""}>Hombre</option><option value="F" ${px.sexo==="F"?"selected":""}>Mujer</option></select></div>
-          <div class="field"><label>Edad (años)</label><input id="cp-edad" type="number" value="${px.edad}" min="1" max="120"/></div>
-          <div class="field"><label>Peso real (kg)</label><input id="cp-peso" type="number" step="0.1" value="${px.peso}" min="5" max="300"/></div>
-          <div class="field"><label>Talla (cm)</label><input id="cp-talla" type="number" value="${px.talla}" min="80" max="230"/></div>
+          <div class="field"><label for="cp-sexo">Sexo</label><select id="cp-sexo"><option value="M" ${px.sexo==="M"?"selected":""}>Hombre</option><option value="F" ${px.sexo==="F"?"selected":""}>Mujer</option></select></div>
+          <div class="field"><label for="cp-edad">Edad (años)</label><input id="cp-edad" type="number" value="${px.edad}" min="1" max="120"/></div>
+          <div class="field"><label for="cp-peso">Peso real (kg)</label><input id="cp-peso" type="number" step="0.1" value="${px.peso}" min="5" max="300"/></div>
+          <div class="field"><label for="cp-talla">Talla (cm)</label><input id="cp-talla" type="number" value="${px.talla}" min="80" max="230"/></div>
         </div><div id="cp-out"></div><div class="source-line">Fuentes: Devine 1974; Janmahasatian 2005; SOBA UK 2015; Miller's Anesthesia 9ª ed.</div></div>`;
       const upd = () => {
         const r = calcPesosInduccion({ sexo: $("cp-sexo").value, edad: $("cp-edad").value, peso: $("cp-peso").value, talla: $("cp-talla").value });
@@ -1048,12 +1048,12 @@
     } else if (activeCalc === "c-tiva") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">2. Bombas TIVA y Vasoactivos (Bidireccional)</div><div class="card-sub">Conversión exacta mcg/kg/min o mcg/kg/h ↔ mL/h</div></div><span class="badge accent">7 fármacos</span></div>
         <div class="grid-2">
-          <div class="field"><label>Fármaco</label><select id="ct-drug">${Object.entries(TIVA_DRUGS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
-          <div class="field"><label>Dirección</label><select id="ct-mode"><option value="dose_to_ml">Dosis → mL/h</option><option value="ml_to_dose">mL/h → Dosis</option></select></div>
-          <div class="field"><label id="ct-peso-lbl">Peso de cálculo (kg)</label><input id="ct-peso" type="number" step="0.1" value="${px.peso}"/></div>
-          <div class="field"><label>Concentración (mcg/mL)</label><input id="ct-conc" type="number" step="1" value="10000"/></div>
+          <div class="field"><label for="ct-drug">Fármaco</label><select id="ct-drug">${Object.entries(TIVA_DRUGS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label for="ct-mode">Dirección</label><select id="ct-mode"><option value="dose_to_ml">Dosis → mL/h</option><option value="ml_to_dose">mL/h → Dosis</option></select></div>
+          <div class="field"><label id="ct-peso-lbl" for="ct-peso">Peso de cálculo (kg)</label><input id="ct-peso" type="number" step="0.1" value="${px.peso}"/></div>
+          <div class="field"><label for="ct-conc">Concentración (mcg/mL)</label><input id="ct-conc" type="number" step="1" value="10000"/></div>
         </div>
-        <div class="field"><label id="ct-val-lbl">Dosis objetivo (mcg/kg/min)</label><input id="ct-val" type="number" step="0.01" value="100"/></div>
+        <div class="field"><label id="ct-val-lbl" for="ct-val">Dosis objetivo (mcg/kg/min)</label><input id="ct-val" type="number" step="0.01" value="100"/></div>
         <div id="ct-out"></div><div class="source-line">Fuentes: Guías TIVA SIVA/AAGBI 2019; NOM-006-SSA3-2011.</div></div>`;
       const ibwPx = () => { const r = calcPesosInduccion({ sexo: px.sexo, peso: px.peso, talla: px.talla, edad: px.edad }); return (Number(px.talla) > 0 && r.ibw > 0) ? r.ibw : null; };
       const syncDrug = () => {
@@ -1082,12 +1082,12 @@
     } else if (activeCalc === "c-al") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">3. Dosis Máxima Anestésicos Locales + Intralipid 20%</div><div class="card-sub">Seguridad en bloqueos y rescate LAST (ASRA 2020)</div></div><span class="badge warn">LAST</span></div>
         <div class="grid-2">
-          <div class="field"><label>Peso clínico seguro (kg)</label><input id="cal-peso" type="number" step="0.1" value="${px.peso}"/></div>
-          <div class="field"><label>Anestésico local 1</label><select id="cal-d1">${Object.entries(AL_LIMITS).map(([k,v])=>`<option value="${k}" ${k==="bupi_sin"?"selected":""}>${esc(v.nombre)}</option>`).join("")}</select></div>
-          <div class="field"><label>Concentración (%)</label><select id="cal-c1"><option value="0.25">0.25% (2.5 mg/mL)</option><option value="0.5" selected>0.5% (5 mg/mL)</option><option value="0.75">0.75% (7.5 mg/mL)</option><option value="1">1% (10 mg/mL)</option><option value="2">2% (20 mg/mL)</option></select></div>
-          <div class="field"><label>Dosis planeada AL 1 (mg, opc.)</label><input id="cal-m1" type="number" value="0" min="0"/></div>
-          <div class="field"><label>Mezcla AL 2 (opcional)</label><select id="cal-d2"><option value="">Ninguno</option>${Object.entries(AL_LIMITS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
-          <div class="field"><label>Dosis planeada AL 2 (mg, opc.)</label><input id="cal-m2" type="number" value="0" min="0"/></div>
+          <div class="field"><label for="cal-peso">Peso clínico seguro (kg)</label><input id="cal-peso" type="number" step="0.1" value="${px.peso}"/></div>
+          <div class="field"><label for="cal-d1">Anestésico local 1</label><select id="cal-d1">${Object.entries(AL_LIMITS).map(([k,v])=>`<option value="${k}" ${k==="bupi_sin"?"selected":""}>${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label for="cal-c1">Concentración (%)</label><select id="cal-c1"><option value="0.25">0.25% (2.5 mg/mL)</option><option value="0.5" selected>0.5% (5 mg/mL)</option><option value="0.75">0.75% (7.5 mg/mL)</option><option value="1">1% (10 mg/mL)</option><option value="2">2% (20 mg/mL)</option></select></div>
+          <div class="field"><label for="cal-m1">Dosis planeada AL 1 (mg, opc.)</label><input id="cal-m1" type="number" value="0" min="0"/></div>
+          <div class="field"><label for="cal-d2">Mezcla AL 2 (opcional)</label><select id="cal-d2"><option value="">Ninguno</option>${Object.entries(AL_LIMITS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label for="cal-m2">Dosis planeada AL 2 (mg, opc.)</label><input id="cal-m2" type="number" value="0" min="0"/></div>
         </div><div id="cal-out"></div><div class="source-line">Fuentes: ASRA Practice Advisory on LAST (Neal et al. 2020).</div></div>`;
       const upd = () => {
         const r = calcAnestLocal({ peso: $("cal-peso").value, drug1: $("cal-d1").value, conc1Pct: $("cal-c1").value, mgUsed1: $("cal-m1").value, drug2: $("cal-d2").value, mgUsed2: $("cal-m2").value });
@@ -1102,11 +1102,11 @@
     } else if (activeCalc === "c-va") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">4. Predictores de Vía Aérea Difícil y STOP-BANG</div><div class="card-sub">Mallampati · Patil-Aldreti · Bellhouse-Dore · Apertura oral · Cormack-Lehane</div></div></div>
         <div class="grid-2">
-          <div class="field"><label>Mallampati modificado</label><select id="va-mal"><option value="1">I — Paladar, úvula, pilares</option><option value="2">II — Paladar y úvula</option><option value="3">III — Solo base de úvula</option><option value="4">IV — Solo paladar duro</option></select></div>
-          <div class="field"><label>Patil-Aldreti</label><select id="va-pat"><option value="1">I — &gt; 6.5 cm</option><option value="2">II — 6.0–6.5 cm</option><option value="3">III — &lt; 6.0 cm</option></select></div>
-          <div class="field"><label>Bellhouse-Dore</label><select id="va-bel"><option value="1">I — Normal (35°)</option><option value="2">II — Reducción 1/3</option><option value="3">III — Reducción 2/3</option><option value="4">IV — Nula</option></select></div>
-          <div class="field"><label>Apertura oral</label><select id="va-ape"><option value="1">I — ≥ 3.0 cm</option><option value="2">II — 2.6–2.9 cm</option><option value="3">III — 2.0–2.5 cm</option><option value="4">IV — &lt; 2.0 cm</option></select></div>
-          <div class="field"><label>Cormack-Lehane</label><select id="va-cor"><option value="1">I — Glotis completa</option><option value="2">II — Comisura posterior</option><option value="3">III — Solo epiglotis</option><option value="4">IV — No se ve epiglotis</option></select></div>
+          <div class="field"><label for="va-mal">Mallampati modificado</label><select id="va-mal"><option value="1">I — Paladar, úvula, pilares</option><option value="2">II — Paladar y úvula</option><option value="3">III — Solo base de úvula</option><option value="4">IV — Solo paladar duro</option></select></div>
+          <div class="field"><label for="va-pat">Patil-Aldreti</label><select id="va-pat"><option value="1">I — &gt; 6.5 cm</option><option value="2">II — 6.0–6.5 cm</option><option value="3">III — &lt; 6.0 cm</option></select></div>
+          <div class="field"><label for="va-bel">Bellhouse-Dore</label><select id="va-bel"><option value="1">I — Normal (35°)</option><option value="2">II — Reducción 1/3</option><option value="3">III — Reducción 2/3</option><option value="4">IV — Nula</option></select></div>
+          <div class="field"><label for="va-ape">Apertura oral</label><select id="va-ape"><option value="1">I — ≥ 3.0 cm</option><option value="2">II — 2.6–2.9 cm</option><option value="3">III — 2.0–2.5 cm</option><option value="4">IV — &lt; 2.0 cm</option></select></div>
+          <div class="field"><label for="va-cor">Cormack-Lehane</label><select id="va-cor"><option value="1">I — Glotis completa</option><option value="2">II — Comisura posterior</option><option value="3">III — Solo epiglotis</option><option value="4">IV — No se ve epiglotis</option></select></div>
         </div>
         <div style="font-size:12.5px;font-weight:700;color:var(--accent);margin:6px 0">STOP-BANG (SAOS)</div>
         <div class="grid-2">
@@ -1133,7 +1133,7 @@
       document.querySelectorAll(".sb-chk").forEach((el) => el.addEventListener("change", upd)); upd();
     } else if (activeCalc === "c-riesgo") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">5. Riesgo Anestésico-Quirúrgico</div><div class="card-sub">ASA · Lee RCRI · Apfel NVPO · Caprini ETV</div></div></div>
-        <div class="field"><label>Estado Físico ASA</label><select id="rq-asa">
+        <div class="field"><label for="rq-asa">Estado Físico ASA</label><select id="rq-asa">
           <option value="I" ${px.asa==="I"?"selected":""}>ASA I — Paciente sano</option>
           <option value="II" ${px.asa.startsWith("II")?"selected":""}>ASA II — Enfermedad sistémica leve controlada</option>
           <option value="III" ${px.asa.startsWith("III")?"selected":""}>ASA III — Enfermedad sistémica grave con limitación</option>
@@ -1180,14 +1180,14 @@
     } else if (activeCalc === "c-vent") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">6. Ventilación Mecánica Protectora Intraoperatoria</div><div class="card-sub">PBW · Vt 6–8 mL/kg · PEEP · Driving Pressure (ΔP) · FGF</div></div></div>
         <div class="grid-2">
-          <div class="field"><label>Sexo</label><select id="vt-sexo"><option value="M" ${px.sexo==="M"?"selected":""}>Hombre</option><option value="F" ${px.sexo==="F"?"selected":""}>Mujer</option></select></div>
-          <div class="field"><label>Talla (cm)</label><input id="vt-talla" type="number" value="${px.talla}"/></div>
-          <div class="field"><label>Vt (mL/kg PBW)</label><select id="vt-mlkg"><option value="6">6 mL/kg</option><option value="7" selected>7 mL/kg</option><option value="8">8 mL/kg</option></select></div>
-          <div class="field"><label>FR (rpm)</label><input id="vt-fr" type="number" value="12"/></div>
-          <div class="field"><label>PEEP (cmH2O)</label><input id="vt-peep" type="number" value="5"/></div>
-          <div class="field"><label>Pplat (cmH2O)</label><input id="vt-pplat" type="number" value="18"/></div>
+          <div class="field"><label for="vt-sexo">Sexo</label><select id="vt-sexo"><option value="M" ${px.sexo==="M"?"selected":""}>Hombre</option><option value="F" ${px.sexo==="F"?"selected":""}>Mujer</option></select></div>
+          <div class="field"><label for="vt-talla">Talla (cm)</label><input id="vt-talla" type="number" value="${px.talla}"/></div>
+          <div class="field"><label for="vt-mlkg">Vt (mL/kg PBW)</label><select id="vt-mlkg"><option value="6">6 mL/kg</option><option value="7" selected>7 mL/kg</option><option value="8">8 mL/kg</option></select></div>
+          <div class="field"><label for="vt-fr">FR (rpm)</label><input id="vt-fr" type="number" value="12"/></div>
+          <div class="field"><label for="vt-peep">PEEP (cmH2O)</label><input id="vt-peep" type="number" value="5"/></div>
+          <div class="field"><label for="vt-pplat">Pplat (cmH2O)</label><input id="vt-pplat" type="number" value="18"/></div>
         </div>
-        <div class="field"><label>Flujo de Gas Fresco — FGF (L/min)</label><input id="vt-fgf" type="number" step="0.1" value="1.0"/></div>
+        <div class="field"><label for="vt-fgf">Flujo de Gas Fresco — FGF (L/min)</label><input id="vt-fgf" type="number" step="0.1" value="1.0"/></div>
         <div id="vt-out"></div><div class="source-line">Fuentes: Young CC et al. Br J Anaesth 2019; Neto AS et al. Lancet Respir Med 2016.</div></div>`;
       const upd = () => {
         const r = calcVentilacion({ sexo: $("vt-sexo").value, talla: $("vt-talla").value, edad: px.edad, peso: px.peso, vtMlKg: $("vt-mlkg").value, fr: $("vt-fr").value, peep: $("vt-peep").value, pplat: $("vt-pplat").value, fgf: $("vt-fgf").value });
@@ -1200,13 +1200,13 @@
     } else if (activeCalc === "c-fluid") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">7. Reposición Hídrica Perioperatoria · EBV y ABL</div><div class="card-sub">Regla 4-2-1 · Pérdidas Qx · Pérdida Sanguínea Permisible</div></div></div>
         <div class="grid-2">
-          <div class="field"><label>Peso (kg)</label><input id="fl-peso" type="number" step="0.1" value="${px.peso}"/></div>
-          <div class="field"><label>Horas de ayuno</label><input id="fl-ayuno" type="number" value="6"/></div>
-          <div class="field"><label>Líquidos claros hasta 2 h antes</label><select id="fl-claros"><option value="0" selected>No</option><option value="1">Sí (sin reposición de ayuno)</option></select></div>
-          <div class="field"><label>Trauma quirúrgico</label><select id="fl-cx"><option value="minima">Mínimo (2 mL/kg/h)</option><option value="moderada" selected>Moderado (4 mL/kg/h)</option><option value="mayor">Mayor (6 mL/kg/h)</option></select></div>
-          <div class="field"><label>Perfil EBV</label><select id="fl-ebv"><option value="hombre" ${px.sexo==="M"?"selected":""}>Hombre (70 mL/kg)</option><option value="mujer" ${px.sexo==="F"?"selected":""}>Mujer (65 mL/kg)</option><option value="obeso">Obeso (60 mL/kg)</option><option value="nino">Niño (75 mL/kg)</option><option value="lactante">Lactante (80 mL/kg)</option><option value="rn">RN (85 mL/kg)</option><option value="prematuro">Prematuro (95 mL/kg)</option></select></div>
-          <div class="field"><label>Hb inicial (g/dL)</label><input id="fl-hbi" type="number" step="0.1" value="13.5"/></div>
-          <div class="field"><label>Hb mínima permisible</label><input id="fl-hbf" type="number" step="0.1" value="8.0"/></div>
+          <div class="field"><label for="fl-peso">Peso (kg)</label><input id="fl-peso" type="number" step="0.1" value="${px.peso}"/></div>
+          <div class="field"><label for="fl-ayuno">Horas de ayuno</label><input id="fl-ayuno" type="number" value="6"/></div>
+          <div class="field"><label for="fl-claros">Líquidos claros hasta 2 h antes</label><select id="fl-claros"><option value="0" selected>No</option><option value="1">Sí (sin reposición de ayuno)</option></select></div>
+          <div class="field"><label for="fl-cx">Trauma quirúrgico</label><select id="fl-cx"><option value="minima">Mínimo (2 mL/kg/h)</option><option value="moderada" selected>Moderado (4 mL/kg/h)</option><option value="mayor">Mayor (6 mL/kg/h)</option></select></div>
+          <div class="field"><label for="fl-ebv">Perfil EBV</label><select id="fl-ebv"><option value="hombre" ${px.sexo==="M"?"selected":""}>Hombre (70 mL/kg)</option><option value="mujer" ${px.sexo==="F"?"selected":""}>Mujer (65 mL/kg)</option><option value="obeso">Obeso (60 mL/kg)</option><option value="nino">Niño (75 mL/kg)</option><option value="lactante">Lactante (80 mL/kg)</option><option value="rn">RN (85 mL/kg)</option><option value="prematuro">Prematuro (95 mL/kg)</option></select></div>
+          <div class="field"><label for="fl-hbi">Hb inicial (g/dL)</label><input id="fl-hbi" type="number" step="0.1" value="13.5"/></div>
+          <div class="field"><label for="fl-hbf">Hb mínima permisible</label><input id="fl-hbf" type="number" step="0.1" value="8.0"/></div>
         </div><div id="fl-out"></div><div class="source-line">Fuentes: Holliday-Segar 1957; Gross JB Anesthesiology 1983; ERAS / ASA Fasting 2023.</div></div>`;
       const upd = () => {
         const r = calcLiquidosABL({ peso: $("fl-peso").value, horasAyuno: $("fl-ayuno").value, tipoCx: $("fl-cx").value, perfilEBV: $("fl-ebv").value, hbIni: $("fl-hbi").value, hbMin: $("fl-hbf").value, clarosHasta2h: $("fl-claros").value === "1" });
@@ -1221,10 +1221,10 @@
     } else if (activeCalc === "c-bnm") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">8. Reversión de BNM (TOF) + Ventanas ASRA Neuroaxial</div><div class="card-sub">Sugammadex 2/4/16 mg/kg · Neostigmina + Atropina · Anticoagulantes ASRA</div></div></div>
         <div class="grid-2">
-          <div class="field"><label>Peso (kg)</label><input id="bn-peso" type="number" step="0.1" value="${px.peso}"/></div>
-          <div class="field"><label>Relajante</label><select id="bn-drug"><option value="rocuronio">Rocuronio</option><option value="vecuronio">Vecuronio</option><option value="cisatracurio">Cisatracurio</option></select></div>
+          <div class="field"><label for="bn-peso">Peso (kg)</label><input id="bn-peso" type="number" step="0.1" value="${px.peso}"/></div>
+          <div class="field"><label for="bn-drug">Relajante</label><select id="bn-drug"><option value="rocuronio">Rocuronio</option><option value="vecuronio">Vecuronio</option><option value="cisatracurio">Cisatracurio</option></select></div>
         </div>
-        <div class="field"><label>Profundidad TOF / PTC</label><select id="bn-tof">
+        <div class="field"><label for="bn-tof">Profundidad TOF / PTC</label><select id="bn-tof">
           <option value="moderado">Moderado (TOF ≥ 2 respuestas)</option>
           <option value="profundo">Profundo (TOF = 0, PTC ≥ 1–2)</option>
           <option value="rescate16">Rescate inmediato (3 min post rocuronio 1.2 mg/kg / CICO)</option>
@@ -1232,7 +1232,7 @@
         </select></div><div id="bn-out"></div>
         <hr style="border:none;border-top:1px solid var(--line);margin:14px 0"/>
         <div style="font-size:14px;font-weight:800;margin-bottom:6px;color:var(--gold)">Ventanas ASRA para Bloqueo Neuroaxial</div>
-        <div class="field"><label>Anticoagulante / Antiagregante</label><select id="asra-drug">${Object.entries(ASRA_DRUGS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
+        <div class="field"><label for="asra-drug">Anticoagulante / Antiagregante</label><select id="asra-drug">${Object.entries(ASRA_DRUGS).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
         <div id="asra-out"></div><div class="source-line">Fuentes: ASA Neuromuscular Blockade 2023; ASRA Antithrombotic Guidelines: filas de apixabán, rivaroxabán y edoxabán según ASRA 5.ª ed. (Kopp, RAPM 2025) — cifras de resúmenes secundarios; verificar en el original (PMID 39880411); las demás filas, ASRA 2018 (Horlocker, RAPM 2018).</div></div>`;
       const upd = () => {
         const r = calcReversionBNM({ peso: $("bn-peso").value, bnm: $("bn-drug").value, estadoTOF: $("bn-tof").value });
@@ -1369,10 +1369,10 @@
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">7. Analgesia Multimodal y Equianalgesia Opioide (MME)</div><div class="card-sub">Reducción obligatoria 25–50% por tolerancia cruzada</div></div></div>
         <div class="res-box" style="margin-top:0;font-size:12.5px"><strong>Multimodal:</strong> Paracetamol 1 g c/6–8 h (máx. 4 g/d) + AINE/COX-2 (si TFG ≥50) + Dexametasona 4–8 mg + Bloqueo regional + Rescate opioide titulado.</div>
         <div class="grid-2" style="margin-top:10px">
-          <div class="field"><label>Opioide actual</label><select id="eq-from">${Object.entries(OPIOID_TABLE).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
-          <div class="field"><label>Dosis total 24 h</label><input id="eq-dose" type="number" step="0.5" value="10"/></div>
-          <div class="field"><label>Opioide destino</label><select id="eq-to">${Object.entries(OPIOID_TABLE).map(([k,v])=>`<option value="${k}" ${k==="oxicodona_vo"?"selected":""}>${esc(v.nombre)}</option>`).join("")}</select></div>
-          <div class="field"><label>Reducción tolerancia cruzada (%)</label><input id="eq-red" type="number" value="30" min="0" max="75"/></div>
+          <div class="field"><label for="eq-from">Opioide actual</label><select id="eq-from">${Object.entries(OPIOID_TABLE).map(([k,v])=>`<option value="${k}">${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label for="eq-dose">Dosis total 24 h</label><input id="eq-dose" type="number" step="0.5" value="10"/></div>
+          <div class="field"><label for="eq-to">Opioide destino</label><select id="eq-to">${Object.entries(OPIOID_TABLE).map(([k,v])=>`<option value="${k}" ${k==="oxicodona_vo"?"selected":""}>${esc(v.nombre)}</option>`).join("")}</select></div>
+          <div class="field"><label for="eq-red">Reducción tolerancia cruzada (%)</label><input id="eq-red" type="number" value="30" min="0" max="75"/></div>
         </div><div id="eq-out"></div><div class="source-line">Fuentes: APS/ASA Postoperative Pain 2016; CDC MME 2022. Metadona excluida de conversión lineal. ${esc(EQ_NOTA_EXCLUIDOS)}</div></div>`;
       const upd = () => {
         const r = calcEquianalgesia({ fromKey: $("eq-from").value, dose24h: $("eq-dose").value, toKey: $("eq-to").value, reductionPct: $("eq-red").value });
@@ -1385,12 +1385,12 @@
     } else if (activeCrisis === "cr-ucpa") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">8. Recuperación UCPA (Aldrete Modificado + Bromage)</div><div class="card-sub">Criterios de egreso NOM-006-SSA3-2011 Numeral 11</div></div></div>
         <div class="grid-2">
-          <div class="field"><label>Actividad</label><select id="uc-act"><option value="2">2 — 4 extremidades</option><option value="1">1 — 2 extremidades</option><option value="0">0 — Sin movimiento</option></select></div>
-          <div class="field"><label>Respiración</label><select id="uc-resp"><option value="2">2 — Respira profundo/tose</option><option value="1">1 — Disnea/limitada</option><option value="0">0 — Apnea</option></select></div>
-          <div class="field"><label>Circulación</label><select id="uc-circ"><option value="2">2 — TA ±20% basal</option><option value="1">1 — TA ±20–49%</option><option value="0">0 — TA ±50%</option></select></div>
-          <div class="field"><label>Conciencia</label><select id="uc-conc"><option value="2">2 — Despierto</option><option value="1">1 — Despierta al llamado</option><option value="0">0 — No responde</option></select></div>
-          <div class="field"><label>SpO2</label><select id="uc-spo2"><option value="2">2 — &gt;92% aire ambiente</option><option value="1">1 — Requiere O2 &gt;90%</option><option value="0">0 — &lt;90% con O2</option></select></div>
-          <div class="field"><label>Bromage (neuroaxial)</label><select id="uc-bro"><option value="0">0 — Sin bloqueo</option><option value="1">1 — Parcial (flexiona rodillas)</option><option value="2">2 — Solo mueve pies</option><option value="3">3 — Completo</option></select></div>
+          <div class="field"><label for="uc-act">Actividad</label><select id="uc-act"><option value="2">2 — 4 extremidades</option><option value="1">1 — 2 extremidades</option><option value="0">0 — Sin movimiento</option></select></div>
+          <div class="field"><label for="uc-resp">Respiración</label><select id="uc-resp"><option value="2">2 — Respira profundo/tose</option><option value="1">1 — Disnea/limitada</option><option value="0">0 — Apnea</option></select></div>
+          <div class="field"><label for="uc-circ">Circulación</label><select id="uc-circ"><option value="2">2 — TA ±20% basal</option><option value="1">1 — TA ±20–49%</option><option value="0">0 — TA ±50%</option></select></div>
+          <div class="field"><label for="uc-conc">Conciencia</label><select id="uc-conc"><option value="2">2 — Despierto</option><option value="1">1 — Despierta al llamado</option><option value="0">0 — No responde</option></select></div>
+          <div class="field"><label for="uc-spo2">SpO2</label><select id="uc-spo2"><option value="2">2 — &gt;92% aire ambiente</option><option value="1">1 — Requiere O2 &gt;90%</option><option value="0">0 — &lt;90% con O2</option></select></div>
+          <div class="field"><label for="uc-bro">Bromage (neuroaxial)</label><select id="uc-bro"><option value="0">0 — Sin bloqueo</option><option value="1">1 — Parcial (flexiona rodillas)</option><option value="2">2 — Solo mueve pies</option><option value="3">3 — Completo</option></select></div>
         </div><div id="uc-out"></div>
         <label class="check-row"><input type="checkbox" checked/> EVA ≤ 3/10 · Sin NVPO · Sin sangrado · T ≥ 36.0 °C</label>
         <div class="source-line">Fuentes: Aldrete JA 1995; Bromage PR 1965; NOM-006-SSA3-2011.</div></div>`;
@@ -1567,8 +1567,8 @@
         <div><div class="card-title">Receta Médica Art. 29–30 RIS (México)</div><div class="card-sub">Paciente: ${esc(px.ini)} · ${px.edad}a · ${px.peso} kg · TFG ${gfr ?? "N/D"} mL/min · Alergias: ${esc(px.alergias || "Negadas")}</div></div>
         <span class="badge gold">RIS 29–30</span></div>
         <div class="grid-2">
-          <div class="field"><label>Nombre paciente (solo PDF local)</label><input id="rx-px-name" placeholder="Nombre completo (NO viaja a IA)"/></div>
-          <div class="field"><label>Diagnóstico</label><input id="rx-dx" value="${esc(px.cx || 'Dolor agudo postoperatorio')}"/></div>
+          <div class="field"><label for="rx-px-name">Nombre paciente (solo PDF local)</label><input id="rx-px-name" placeholder="Nombre completo (NO viaja a IA)"/></div>
+          <div class="field"><label for="rx-dx">Diagnóstico</label><input id="rx-dx" value="${esc(px.cx || 'Dolor agudo postoperatorio')}"/></div>
         </div>
         <div id="rx-meds-list">${RX_CATALOG.map((m) => {
           const sel = rxSelectedState[m.id] || { checked: false, qty: 1 };
@@ -2288,7 +2288,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.29//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.30//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2580,20 +2580,20 @@
     if (activeGView === "labs") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">Laboratorios Preoperatorios y Gasometría Crítica</div><div class="card-sub">Alertas neuroaxiales ASRA · K+/Succinilcolina · Ácido-Base (Winter, AG, Kirby)</div></div><span class="badge accent">Offline</span></div>
         <div class="grid-3">
-          <div class="field"><label>Hb (g/dL)</label><input id="lg-hb" type="number" step="0.1" value="13.2"/></div>
-          <div class="field"><label>Plaquetas (/uL)</label><input id="lg-plq" type="number" step="1000" value="220000"/></div>
-          <div class="field"><label>INR</label><input id="lg-inr" type="number" step="0.05" value="1.05"/></div>
-          <div class="field"><label>K+ (mEq/L)</label><input id="lg-k" type="number" step="0.1" value="4.2"/></div>
-          <div class="field"><label>Na+ (mEq/L)</label><input id="lg-na" type="number" value="140"/></div>
-          <div class="field"><label>Cl- (mEq/L)</label><input id="lg-cl" type="number" value="104"/></div>
-          <div class="field"><label>Glucosa (mg/dL)</label><input id="lg-glu" type="number" value="98"/></div>
-          <div class="field"><label>Albúmina (g/dL)</label><input id="lg-alb" type="number" step="0.1" value="4.0"/></div>
-          <div class="field"><label>Lactato (mmol/L)</label><input id="lg-lac" type="number" step="0.1" value="1.2"/></div>
-          <div class="field"><label>pH</label><input id="lg-ph" type="number" step="0.01" value="7.40"/></div>
-          <div class="field"><label>PaCO2 (mmHg)</label><input id="lg-pco2" type="number" step="0.5" value="40"/></div>
-          <div class="field"><label>HCO3- (mEq/L)</label><input id="lg-hco3" type="number" step="0.5" value="24"/></div>
-          <div class="field"><label>PaO2 (mmHg)</label><input id="lg-po2" type="number" value="95"/></div>
-          <div class="field"><label>FiO2 (0.21–1.0)</label><input id="lg-fio2" type="number" step="0.05" value="0.21"/></div>
+          <div class="field"><label for="lg-hb">Hb (g/dL)</label><input id="lg-hb" type="number" step="0.1" value="13.2"/></div>
+          <div class="field"><label for="lg-plq">Plaquetas (/uL)</label><input id="lg-plq" type="number" step="1000" value="220000"/></div>
+          <div class="field"><label for="lg-inr">INR</label><input id="lg-inr" type="number" step="0.05" value="1.05"/></div>
+          <div class="field"><label for="lg-k">K+ (mEq/L)</label><input id="lg-k" type="number" step="0.1" value="4.2"/></div>
+          <div class="field"><label for="lg-na">Na+ (mEq/L)</label><input id="lg-na" type="number" value="140"/></div>
+          <div class="field"><label for="lg-cl">Cl- (mEq/L)</label><input id="lg-cl" type="number" value="104"/></div>
+          <div class="field"><label for="lg-glu">Glucosa (mg/dL)</label><input id="lg-glu" type="number" value="98"/></div>
+          <div class="field"><label for="lg-alb">Albúmina (g/dL)</label><input id="lg-alb" type="number" step="0.1" value="4.0"/></div>
+          <div class="field"><label for="lg-lac">Lactato (mmol/L)</label><input id="lg-lac" type="number" step="0.1" value="1.2"/></div>
+          <div class="field"><label for="lg-ph">pH</label><input id="lg-ph" type="number" step="0.01" value="7.40"/></div>
+          <div class="field"><label for="lg-pco2">PaCO2 (mmHg)</label><input id="lg-pco2" type="number" step="0.5" value="40"/></div>
+          <div class="field"><label for="lg-hco3">HCO3- (mEq/L)</label><input id="lg-hco3" type="number" step="0.5" value="24"/></div>
+          <div class="field"><label for="lg-po2">PaO2 (mmHg)</label><input id="lg-po2" type="number" value="95"/></div>
+          <div class="field"><label for="lg-fio2">FiO2 (0.21–1.0)</label><input id="lg-fio2" type="number" step="0.05" value="0.21"/></div>
         </div><div id="lg-out"></div></div>`;
       const upd = () => {
         const r = analyzeLabsGaso({
@@ -2618,10 +2618,10 @@
           <option value="monitor">Curvas de Monitor / Capnografía / Espirometría</option>
           <option value="rx">Radiografía de Tórax (posición TET/CVC, neumotórax, congestión)</option>
         </select></div>
-        <div class="field"><label>Foto del estudio</label><input id="vis-file" type="file" accept="image/*" capture="environment"/></div>
+        <div class="field"><label for="vis-file">Foto del estudio</label><input id="vis-file" type="file" accept="image/*" capture="environment"/></div>
         <div id="vis-prev-wrap" class="hidden" style="margin-bottom:10px"><img id="vis-prev" alt="Vista previa del recorte" style="max-width:150px;max-height:170px;border-radius:12px;border:1px solid var(--line);display:block;margin-bottom:8px"/><button class="btn sm" id="btn-vis-clear" type="button">Quitar imagen</button></div>
         <label class="check-row"><input type="checkbox" id="vis-pii"/> Confirmo que la foto NO muestra datos personales del paciente (LFPDPPP)</label>
-        <div class="field"><label>Contexto clínico anonimizado (opcional)</label><input id="vis-ctx" placeholder="Ej. Preoperatorio ASA III, o post-intubación TET #7.5"/></div>
+        <div class="field"><label for="vis-ctx">Contexto clínico anonimizado (opcional)</label><input id="vis-ctx" placeholder="Ej. Preoperatorio ASA III, o post-intubación TET #7.5"/></div>
         <div class="btn-row"><button class="btn primary" id="btn-vis-run" type="button" disabled="disabled">Analizar con Vision IA</button></div>
         <div id="vis-out" class="res-box hidden" style="white-space:pre-wrap;font-size:13px"></div></div>`;
       clearVisionImage(); /* vista nueva: sin foto previa y con el candado desmarcado */
@@ -2654,14 +2654,14 @@
     } else if (activeGView === "sbar") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">Entrega SBAR Quirófano → UCPA (Solo Iniciales)</div><div class="card-sub">Cumplimiento LFPDPPP · Sin nombre completo ni expediente</div></div><span class="badge ok">Iniciales</span></div>
         <div class="grid-2">
-          <div class="field"><label>Iniciales</label><input id="sb-ini" value="${esc(px.ini)}"/></div>
-          <div class="field"><label>Sala / Cama UCPA</label><input id="sb-sala" value="${esc(px.sala)}"/></div>
-          <div class="field"><label>Técnica anestésica</label><input id="sb-tec" value="AGB balanceada (Sevoflurano / Fentanilo)"/></div>
-          <div class="field"><label>Vía aérea / Cormack</label><input id="sb-va" value="TET #7.5, Cormack I, extubado TOFR ≥0.9"/></div>
-          <div class="field"><label>Balance / Sangrado</label><input id="sb-bal" value="Hartmann 1000 mL, sangrado 150 mL, uresis 120 mL"/></div>
-          <div class="field"><label>Analgesia / Antieméticos</label><input id="sb-ana" value="Paracetamol 1 g, Dexametasona 4 mg, Ondansetrón 4 mg"/></div>
+          <div class="field"><label for="sb-ini">Iniciales</label><input id="sb-ini" value="${esc(px.ini)}"/></div>
+          <div class="field"><label for="sb-sala">Sala / Cama UCPA</label><input id="sb-sala" value="${esc(px.sala)}"/></div>
+          <div class="field"><label for="sb-tec">Técnica anestésica</label><input id="sb-tec" value="AGB balanceada (Sevoflurano / Fentanilo)"/></div>
+          <div class="field"><label for="sb-va">Vía aérea / Cormack</label><input id="sb-va" value="TET #7.5, Cormack I, extubado TOFR ≥0.9"/></div>
+          <div class="field"><label for="sb-bal">Balance / Sangrado</label><input id="sb-bal" value="Hartmann 1000 mL, sangrado 150 mL, uresis 120 mL"/></div>
+          <div class="field"><label for="sb-ana">Analgesia / Antieméticos</label><input id="sb-ana" value="Paracetamol 1 g, Dexametasona 4 mg, Ondansetrón 4 mg"/></div>
         </div>
-        <div class="field"><label>Pendientes / Alertas UCPA</label><input id="sb-pen" value="${esc(Array.isArray(px.pendientes) && px.pendientes.length ? px.pendientes.join(' · ') : 'Vigilar EVA, NVPO y sangrado de herida; alta con Aldrete ≥9')}"/></div>
+        <div class="field"><label for="sb-pen">Pendientes / Alertas UCPA</label><input id="sb-pen" value="${esc(Array.isArray(px.pendientes) && px.pendientes.length ? px.pendientes.join(' · ') : 'Vigilar EVA, NVPO y sangrado de herida; alta con Aldrete ≥9')}"/></div>
         <div id="sb-out" class="pre-box"></div>
         <div class="btn-row">
           <button class="btn primary sm" id="btn-sb-copy" type="button">Copiar SBAR</button>

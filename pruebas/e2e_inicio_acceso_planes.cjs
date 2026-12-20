@@ -93,7 +93,7 @@ async function sendStripeWebhook(event) {
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "/acceso/ offline entra a Hub v0.36 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
+      "/acceso/ offline entra a Hub v0.37 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
       cloudAccBoot === 0 && lsAccBoot.length === 0 && offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
         /ENARM Pro/.test(lockMsg) && recCount === 6,
@@ -310,7 +310,7 @@ async function sendStripeWebhook(event) {
     const cieLazyTxt = await pHub.textContent("#cie10-results");
     await pHub.click("#btn-close-cie10");
     ok(
-      "Hub v0.36 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
+      "Hub v0.37 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
       !coldLazy.hasCieBoot && coldLazy.hasWedgeBar && coldLazy.cardsAll === 21 &&
         nEnarmWedge === 3 && nGuardiaWedge === 9 && nAllWedge === 21 && /E11\.9/.test(cieLazyTxt),
       JSON.stringify({ coldLazy, nEnarmWedge, nGuardiaWedge, nAllWedge })
@@ -469,7 +469,7 @@ async function sendStripeWebhook(event) {
     const clearTxt = await pIdb.textContent("#cl-idb-status");
     await ctxIdb.close();
     ok(
-      "Hub v0.36 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
+      "Hub v0.37 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
       coldCheck.ver === "1.0.0" &&
         !coldCheck.hasIdbOnBoot &&
         coldCheck.lsVaultLeak === 0 &&
@@ -509,7 +509,7 @@ async function sendStripeWebhook(event) {
         }
       }
     }
-    ok("/inicio/, /acceso/, /diagnostico/ y / v0.36 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
+    ok("/inicio/, /acceso/, /diagnostico/ y / v0.37 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
 
     // 7. Bloque 1: /inicio/ y /acceso/ en español médico claro (0 jerga técnica) + aviso amable si 503
     const ctxJerga = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });

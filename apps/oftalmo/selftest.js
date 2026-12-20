@@ -223,7 +223,7 @@ window.RA_SELFTEST["oftalmo"] = function (__raAmbito) {
             const x = new XMLHttpRequest(); x.open("GET", "./sw.js", false); x.send();
             return x.status === 200 && x.responseText.indexOf('const CACHE_NAME = "oftalmo-assist-v' + APP_META.version + '";') !== -1 && x.responseText.indexOf('k.startsWith("oftalmo-assist-")') !== -1 && x.responseText.indexOf('startsWith("mg-assist-")') === -1;
           }],
-          ["Versión 1.25 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.25" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.25") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.25") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
+          ["Versión 1.26 y contador de pruebas coherente en título, botón, encabezado y ajustes", () => { const n = String(tests.length); return APP_META.version === "1.26" && APP_META.id === "oftalmo-assist" && KA("x") === "ra_v1_oftalmo_x" && $("btn-run-selftest").textContent.indexOf("(" + n + ")") !== -1 && $("selftest-title").textContent.indexOf("(" + n + " pruebas)") !== -1 && $("cfg-title").textContent.indexOf("v1.26") !== -1 && document.querySelector(".spec-pill").textContent.indexOf("v1.26") !== -1 && document.title.indexOf("Oftalmo Assist") === 0; }],
           ["Ficha: al cargar, el chip de paciente muestra las iniciales de la ficha activa", () => {
             const kf = KA("fichas"), ka = KA("active_ficha");
             const oldF = localStorage.getItem(kf), oldA = localStorage.getItem(ka);
@@ -597,6 +597,10 @@ window.RA_SELFTEST["oftalmo"] = function (__raAmbito) {
             return sin === null && !!b && b.formato === "ra-hc-borrador" && b.origen.app === "oftalmo" && b.paciente.pacienteId === "px_vrfd" && b.paciente.nombre === "Ana Ruiz Prueba" &&
               b.hc.ahf.texto === "Madre con DM2" && b.hc.identificacion.extendida === null && b.hc.caduca === null && RAHCEnvio.apartados(b.hc) === 1 &&
               src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
+          }],
+          ["v1.26 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
+            const q = document.getElementById("quick-jump-input");
+            return !!q && q.getAttribute("aria-label") === "Buscar tema, escala, dosis o nota" && !!q.getAttribute("placeholder");
           }]
         ];
         return tests;

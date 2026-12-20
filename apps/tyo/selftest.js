@@ -1562,6 +1562,10 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
             }
           })(), "24 escalas con láminas WebP HD, comparativa y referencias de vasos/nervios");
 
+        addTest("112. v82 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla",
+          (() => { const q = $("quick-jump-input"); return !!q && q.getAttribute("aria-label") === "Buscar función, dosis, escala o nota" && !!q.getAttribute("placeholder"); })(),
+          "aria-label en #quick-jump-input");
+
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
         const rows = tests.map((t) => (t.ok ? "✅ " : "❌ ") + "<strong>" + escapeHtml(t.name) + "</strong>: " + escapeHtml(t.detail)).join("<br>");

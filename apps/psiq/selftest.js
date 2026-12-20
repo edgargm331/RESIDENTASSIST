@@ -631,6 +631,10 @@ window.RA_SELFTEST["psiq"] = function (__raAmbito) {
             return sin === null && !!b && b.formato === "ra-hc-borrador" && b.origen.app === "psiq" && b.paciente.pacienteId === "px_vrfd" && b.paciente.nombre === "" && b.paciente.iniciales === "J.P." &&
               b.hc.identificacion.nombre === "" && b.hc.padecimientoActual.texto === "Insomnio de 3 semanas" && b.hc.identificacion.extendida === null && b.hc.caduca === null &&
               src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
+          }],
+          ["v1.28 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
+            const q = document.getElementById("quick-jump-input");
+            return !!q && q.getAttribute("aria-label") === "Buscar escala, urgencia, fármaco o protocolo" && !!q.getAttribute("placeholder");
           }]
       ];
         return tests;

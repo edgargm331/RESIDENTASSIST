@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       GyO Assist v1.31 · Tema "Base44" (Núcleo Resident Assist)
+       GyO Assist v1.32 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -669,7 +669,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Tococirugía y GyO</span>
-        <h1>GyO Assist <span class="spec-pill">GyO · v1.31</span></h1>
+        <h1>GyO Assist <span class="spec-pill">GyO · v1.32</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha obstétrica / ginecológica"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -704,7 +704,7 @@
         <div class="quick-search-wrap no-print">
           <div class="quick-search-box">
             <svg class="ic" style="color:var(--muted)"><use href="#i-search"/></svg>
-            <input type="text" id="quick-jump-input" placeholder="Buscar escala, protocolo o nota (ej. SDG, Bishop, HELLP, Mater, Apgar)..." autocomplete="off" />
+            <input type="text" id="quick-jump-input" aria-label="Buscar escala, protocolo o nota" placeholder="Buscar escala, protocolo o nota (ej. SDG, Bishop, HELLP, Mater, Apgar)..." autocomplete="off" />
             <button type="button" id="quick-jump-clear" class="hidden icon-round" style="width:30px;height:30px" aria-label="Limpiar"><svg class="ic"><use href="#i-x"/></svg></button>
           </div>
           <div id="quick-jump-menu" class="quick-jump-menu hidden"></div>
@@ -1571,7 +1571,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>GyO Assist v1.31</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
+        <strong>GyO Assist v1.32</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
         Herramienta de apoyo clínico obstétrico/ginecológico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1654,7 +1654,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.31</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.32</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1694,8 +1694,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (94 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (94)</button>
+        <h4>Autodiagnóstico determinístico (95 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (95)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1812,7 +1812,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → GyO ASSIST)
       ======================================================= */
-      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.31", prefix: "ra_v1_" };
+      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.32", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }

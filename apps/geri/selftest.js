@@ -644,6 +644,10 @@ window.RA_SELFTEST["geri"] = function (__raAmbito) {
             return sin === null && !!b && b.formato === "ra-hc-borrador" && b.origen.app === "geri" && b.paciente.pacienteId === "px_vrfd" && b.paciente.nombre === "" && b.paciente.iniciales === "J.P." &&
               b.hc.identificacion.nombre === "" && b.hc.padecimientoActual.texto === "Caídas de repetición en 6 meses" && b.hc.identificacion.extendida === null && b.hc.caduca === null &&
               src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
+          }],
+          ["v1.29 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
+            const q = document.getElementById("quick-jump-input");
+            return !!q && q.getAttribute("aria-label") === "Buscar escala, síndrome, fármaco Beers o nota" && !!q.getAttribute("placeholder");
           }]
       ];
         return tests;

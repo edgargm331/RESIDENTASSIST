@@ -736,6 +736,10 @@ window.RA_SELFTEST["derma"] = function (__raAmbito) {
             return sin === null && !!b && b.formato === "ra-hc-borrador" && b.origen.app === "derma" && b.paciente.pacienteId === "px_vrfd" && b.paciente.nombre === "Ana Ruiz Prueba" &&
               b.hc.ahf.texto === "Madre con DM2" && b.hc.identificacion.extendida === null && b.hc.caduca === null && RAHCEnvio.apartados(b.hc) === 1 &&
               src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
+          }],
+          ["v1.19 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
+            const q = document.getElementById("quick-jump-input");
+            return !!q && q.getAttribute("aria-label") === "Buscar escala, tema, dosis o nota" && !!q.getAttribute("placeholder");
           }]
         ];
         return tests;

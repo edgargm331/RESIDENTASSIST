@@ -1388,6 +1388,10 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
             return sinHc === null && !!b && b.formato === "ra-hc-borrador" && b.version === "1.0.0" && b.origen.app === "mg" && b.paciente.pacienteId === "px_vr22" &&
               b.paciente.nombre === "Ana Ruiz Prueba" && b.hc.formato === "ra-hc" && b.hc.identificacion.extendida === null && b.hc.caduca === null && b.hc.ahf.texto === "Madre con DM2" &&
               Date.parse(b.expira) - Date.parse(b.creado) === 600000 && JSON.stringify(b).length < 65536 && raHcApartados(b.hc) >= 1;
+          }],
+          ["v1.23 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
+            const q = document.getElementById("quick-jump-input");
+            return !!q && q.getAttribute("aria-label") === "Buscar escala, protocolo, dosis o nota" && !!q.getAttribute("placeholder");
           }]
         ];
         return tests;

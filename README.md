@@ -1,4 +1,4 @@
-# Resident Assist (`residentassist.app`) — v0.36
+# Resident Assist (`residentassist.app`) — v0.37
 
 Plataforma de apps de guardia offline-first para residentes y médicos en México. Una app por especialidad con la interfaz Base44, publicadas juntas en GitHub Pages bajo `residentassist.app`.
 
@@ -10,7 +10,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
 ├── inicio/index.html      Página de inicio comercial sin conexión (`v0.30`, ENARM + Guardia con 1,708 reactivos aprobados en lenguaje médico claro; Pase $899 oculto hasta opinión legal), planes MXN, #sec-proximamente y enlaces Registro/Acceso/Offline
 ├── diagnostico/index.html Embudo gratuito sin registro: 5 preguntas clínicas del banco ENARM aprobado, brechas por área y enlace directo a Study / cuenta gratuita
 ├── acceso/index.html      Portal dedicado de Iniciar sesión y Crear cuenta (código por correo / Face ID / huella sin jerga técnica, entrega cookie HttpOnly sin tokens y aviso amable en pausa de correo)
-├── index.html             Hub v0.36 («Guardia primero» móvil + bienvenida médica en 30 s, panel por plan `#plan-session-bar` y `#sec-plan-workspace`, bóveda IndexedDB `RAVaultIDB`, CSP cerrada en 21 apps, `#wedge-focus-bar`, CIE-10 bajo demanda, telemetría opt-in y Fase 4)
+├── index.html             Hub v0.37 («Guardia primero» móvil + bienvenida médica en 30 s, panel por plan `#plan-session-bar` y `#sec-plan-workspace`, bóveda IndexedDB `RAVaultIDB`, CSP cerrada en 21 apps, `#wedge-focus-bar`, CIE-10 bajo demanda, telemetría opt-in y Fase 4)
 ├── citas/index.html   Consultorio Lite: página pública de reservas sin PII clínica + recordatorio .ics RFC 5545 + enlace nube oficial
 ├── manifest.json · sw.js · icon.svg · img/tyo.svg
 ├── 404.html           Regresa al Hub (sin bucle en carpetas inexistentes)

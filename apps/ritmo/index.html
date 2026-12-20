@@ -138,8 +138,8 @@
         <div class="surface settings-list">
           <div class="settings-row">
             <div class="settings-copy">
-              <b>Ritmo v1.1</b>
-              <small id="selftestCount">Autodiagnóstico (18 pruebas)</small>
+              <b>Ritmo v1.2</b>
+              <small id="selftestCount">Autodiagnóstico (19 pruebas)</small>
             </div>
             <button id="btn-run-selftest" class="btn-soft sm" type="button">Ejecutar</button>
           </div>
@@ -214,7 +214,7 @@
 </div>
 
 <!-- Dialog: Actividad -->
-<dialog id="actDialog" class="modal">
+<dialog id="actDialog" class="modal" aria-labelledby="actDialogTitle">
   <form id="actForm" method="dialog" class="modal-form">
     <div class="modal-handle" aria-hidden="true"></div>
     <div class="modal-head">
@@ -329,11 +329,11 @@
 </dialog>
 
 <!-- Dialog: Guardar rutina -->
-<dialog id="routineDialog" class="modal">
+<dialog id="routineDialog" class="modal" aria-labelledby="routineDialogTitle">
   <form id="routineForm" method="dialog" class="modal-form">
     <div class="modal-handle" aria-hidden="true"></div>
     <div class="modal-head">
-      <h3>Guardar día como rutina</h3>
+      <h3 id="routineDialogTitle">Guardar día como rutina</h3>
       <button type="button" id="cancelRoutine" class="icon-circle sm" aria-label="Cerrar">
         <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
@@ -352,7 +352,7 @@
 </dialog>
 
 <!-- Dialog: Escena -->
-<dialog id="sceneDialog" class="modal">
+<dialog id="sceneDialog" class="modal" aria-labelledby="sceneDialogTitle">
   <form id="sceneForm" method="dialog" class="modal-form">
     <div class="modal-handle" aria-hidden="true"></div>
     <div class="modal-head">
@@ -429,7 +429,7 @@
 </div>
 
 <!-- Dialog: Confirmacion (reemplaza el dialogo nativo del navegador; CLAUDE.md pide cero nativos) -->
-<dialog id="confirmDialog" class="modal">
+<dialog id="confirmDialog" class="modal" aria-labelledby="confirmTitle">
   <div class="modal-form">
     <div class="modal-handle" aria-hidden="true"></div>
     <div class="modal-head">
@@ -448,11 +448,11 @@
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- Dialog: Calendario mensual (v1.1) -->
-<dialog id="monthDialog" class="modal">
+<dialog id="monthDialog" class="modal" aria-labelledby="monthDialogTitle">
   <div class="modal-form">
     <div class="modal-handle" aria-hidden="true"></div>
     <div class="modal-head">
-      <h3>Calendario mensual</h3>
+      <h3 id="monthDialogTitle">Calendario mensual</h3>
       <button type="button" id="closeMonth" class="icon-circle sm" aria-label="Cerrar">
         <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>

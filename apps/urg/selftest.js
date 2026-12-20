@@ -815,6 +815,10 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
         src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
     })(), "");
 
+    check("91. v1.27 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", (function () {
+      var q = document.getElementById("quick-jump-input");
+      return !!q && q.getAttribute("aria-label") === "Buscar vasoactivo, SRI, ATLS, ACLS, antídoto, protocolo o nota" && !!q.getAttribute("placeholder");
+    })());
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");

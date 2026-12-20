@@ -10,7 +10,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.29'", ANEST_CFG.cacheName === "anest-assist-v1.29");
+    t("01. CACHE_NAME === 'anest-assist-v1.30'", ANEST_CFG.cacheName === "anest-assist-v1.30");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -103,7 +103,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.29");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.30");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -709,6 +709,23 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
       return sin === null && demo === null && !!b && b.formato === "ra-hc-borrador" && b.origen.app === "anest" && b.paciente.pacienteId === "px_vrfd" && b.paciente.nombre === "" &&
         b.paciente.iniciales === "J.P." && b.hc.identificacion.nombre === "" && b.hc.padecimientoActual.texto === "Colecistectomía programada" && b.hc.identificacion.extendida === null &&
         b.hc.caduca === null && src.indexOf("RAHCEnvio.casilla(hcb)") > 0 && src.indexOf("RAHCEnvio.guardar(hcb") > 0 && raHcBorrador(null, { id: "px_hcfd" }) === null;
+    })());
+    t("99. v1.30 Accesibilidad: en la ficha, los ajustes y todas las calculadoras cada etiqueta visible está enlazada a su campo para lector de pantalla", (function () {
+      const sueltas = () => [...document.querySelectorAll(".field > label:not([for])")].filter((l) => l.nextElementSibling && /^(INPUT|SELECT|TEXTAREA)$/.test(l.nextElementSibling.tagName)).length;
+      const chips = [...document.querySelectorAll("#motor-subnav .chip-btn")];
+      const previo = document.querySelector("#motor-subnav .chip-btn.active");
+      let malas = sueltas(), pesos = false;
+      try {
+        chips.forEach((c) => {
+          c.click();
+          malas += sueltas();
+          if (c.dataset.calc === "c-pesos") pesos = ["cp-sexo", "cp-edad", "cp-peso", "cp-talla"].every((id) => {
+            const l = document.querySelector('label[for="' + id + '"]');
+            return !!l && !!$(id) && l.textContent.trim().length > 1;
+          });
+        });
+      } finally { if (previo) previo.click(); }
+      return chips.length > 5 && malas === 0 && pesos;
     })());
     return res;
   };
