@@ -10,7 +10,8 @@ const temasMiR2 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi
 const temasMiR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r3-b' + n + '.json'));
 const temasMiR4 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r4-b' + n + '.json'));
 const temasCxR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r1-b' + n + '.json'));
-const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4, ...temasCxR1];
+const temasCxR2 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r2-b' + n + '.json'));
+const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4, ...temasCxR1, ...temasCxR2];
 
 test('Biblioteca ordena por relevancia y busca cada término de forma independiente', () => {
   assert.equal(buscar(temas, 'ORTOPEDICA  historia')[0].tema.slug, 'evaluacion-historia-ortopedica');
@@ -49,6 +50,13 @@ test('Biblioteca ordena por relevancia y busca cada término de forma independie
   assert.equal(buscar(temas, 'Strasberg vision critica')[0].tema.slug, 'cx-r1-b3-patologia-biliar-benigna');
   assert.equal(buscar(temas, 'Lichtenstein hernia')[0].tema.slug, 'cx-r1-b4-hernia-inguinal-femoral');
   assert.equal(buscar(temas, 'Parkland escarotomia')[0].tema.slug, 'cx-r1-b5-quemaduras-parkland-r1');
+  assert.equal(buscar(temas, 'ERGE hiatal')[0].tema.slug, 'cx-r2-b1-erge-hernia-hiatal');
+  assert.equal(buscar(temas, 'colecistectomia dificil')[0].tema.slug, 'cx-r2-b2-colecistectomia-dificil-lvb');
+  assert.equal(buscar(temas, 'enfermedad inflamatoria intestinal')[0].tema.slug, 'cx-r2-b3-eii-quirurgica');
+  assert.equal(buscar(temas, 'SOWATS fistulas')[0].tema.slug, 'cx-r2-b4-fistulas-enterocutaneas');
+  assert.equal(buscar(temas, 'Sestamibi hiperparatiroidismo')[0].tema.slug, 'cx-r2-b5-hiperparatiroidismo');
+  assert.equal(buscar(temas, 'CCD control danos')[0].tema.slug, 'cx-r2-b6-cirugia-control-danos');
+  assert.equal(buscar(temas, 'infeccion intraabdominal')[0].tema.slug, 'cx-r2-b7-infeccion-intraabdominal-complicada');
   assert.deepEqual(buscar(temas, '¿?()'), []);
   assert.deepEqual(buscar(temas, 'Sinsentidoxzy'), []);
   assert(coincide('Trauma básico de extremidad superior', 'superior trauma'));
