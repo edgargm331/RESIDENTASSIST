@@ -1,7 +1,7 @@
-// sw.js — Service Worker Offline-First para Recetario v1.61 (residentassist.app/apps/receta/)
+// sw.js — Service Worker Offline-First para Recetario v1.62 (residentassist.app/apps/receta/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen por GET; CERO caché de API o POST.
 
-const CACHE_NAME = "receta-assist-v1.61";
+const CACHE_NAME = "receta-assist-v1.62";
 const CACHE_PREFIX = "receta-assist-";
 const CORE_ASSETS = [
   "./",
@@ -10,11 +10,12 @@ const CORE_ASSETS = [
   "./plantillas.js",
   "./jspdf.umd.min.js",
   "../../core/ra-core-1.1.js",
+  "../../core/ra-cie10-1.0.js",
   "../../core/ra-hc-1.0.js",
   "../../core/ra-hc-ui-1.0.js",
   "../../core/ra-fhir-r4-1.0.js"
 ];
-const OPTIONAL_ASSETS = ["./selftest.js", "./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-sheet-1.0.js", "../../core/ra-ritmo-1.0.js", "../../core/ra-cie10-1.0.js", "../../core/ra-cloud-1.0.js", "../../core/ra-qr-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
+const OPTIONAL_ASSETS = ["./selftest.js", "./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-sheet-1.0.js", "../../core/ra-ritmo-1.0.js", "../../core/ra-cloud-1.0.js", "../../core/ra-qr-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;

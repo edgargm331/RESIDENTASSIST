@@ -2077,6 +2077,18 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           return con.oculto === false && con.pill === false && con.badge === "Pedi Assist" && /Peso al nacer \(g\):/.test(con.txt) && /3100/.test(con.txt) &&
             con.html.indexOf("<b>Parto</b>") === -1 && con.html.indexOf("&lt;b&gt;Parto&lt;/b&gt;") !== -1 && sin.oculto === true && sin.pill === true && sin.vacio;
         });
+        await ta("170. v1.62 Arranque rápido: CIE-10 y jsPDF no frenan la primera pantalla; se cargan una sola vez, del mismo origen, y el PDF sale en el mismo toque", async () => {
+          await Promise.all([cargarJsPdf(), cargarJsPdf(), cargarCie10(), cargarCie10()]);
+          const pdfS = [...document.querySelectorAll('script[src$="jspdf.umd.min.js"]')];
+          const cieS = [...document.querySelectorAll('script[src$="ra-cie10-1.0.js"]')];
+          const propios = [...pdfS, ...cieS].every((x) => x.dataset.raBajoDemanda === "1" && new URL(x.src).origin === location.origin);
+          let mismoToque = false;
+          conPdf(() => { mismoToque = true; });
+          const sinEspera = (await listoParaPdf()) === true;
+          const enganchados = CIE10_CAMPOS.every(([dx, cod]) => $(dx).dataset.cie10Attached === "1" && $(cod).dataset.cie10Attached === "1");
+          return pdfS.length === 1 && cieS.length === 1 && propios && jsPdfListo() && window.jspdf.jsPDF.__raCompartir === true &&
+            mismoToque && sinEspera && enganchados && window.RACIE10.count() >= 13000;
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

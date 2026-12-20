@@ -626,7 +626,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.61</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.62</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1139,8 +1139,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (169 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (135)</button>
+          <h3>Autodiagnóstico determinístico (170 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (170)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -2007,7 +2007,6 @@
 
   <script src="../../core/ra-sheet-1.0.js"></script>
   <script src="../../core/ra-core-1.1.js"></script>
-  <script src="../../core/ra-cie10-1.0.js"></script>
   <script src="../../core/ra-hc-1.0.js"></script>
   <script src="../../core/ra-hc-ui-1.0.js"></script>
   <script src="../../core/ra-cloud-1.0.js"></script>
@@ -2015,7 +2014,7 @@
   <script src="../../core/ra-qr-1.0.js"></script>
   <script src="./catalogo.js"></script>
   <script src="./plantillas.js"></script>
-  <script src="./jspdf.umd.min.js"></script>
+  <!-- v1.62: ../../core/ra-cie10-1.0.js y ./jspdf.umd.min.js se cargan bajo demanda (cargarCie10 / cargarJsPdf) -->
   <script>
     (function () {
       "use strict";
@@ -2677,6 +2676,7 @@
         if (opts && opts.pin) credCtxSet("pin", opts.pin); else credCtxSet("pass", pass);
         touchActivity();
         renderAll();
+        precargarJsPdf(); /* v1.62 · el PDF queda listo mientras eliges paciente */
         return formatRecCode(recRaw);
       }
 
@@ -2733,6 +2733,7 @@
         if (statePacientes.length && !statePacientes.some((p) => p.id === activePxId)) activePxId = statePacientes[0].id;
         touchActivity();
         renderAll();
+        precargarJsPdf(); /* v1.62 · el PDF queda listo mientras eliges paciente */
       }
 
       /* v1.15 · con opts.pin pide PIN nuevo y la frase es opcional; sin opts.pin se conserva la regla anterior (frase de 10+). */
@@ -2898,7 +2899,7 @@
           return tactil && typeof navigator.share === "function" && typeof navigator.canShare === "function" && navigator.canShare({ files: [file] });
         } catch (_) { return false; }
       }
-      (function envolverEntregaPdf() {
+      function envolverEntregaPdf() {
         const ns = window.jspdf;
         if (!ns || typeof ns.jsPDF !== "function" || ns.jsPDF.__raCompartir) return;
         const Orig = ns.jsPDF;
@@ -2927,7 +2928,72 @@
         }
         JsPdfCompartir.__raCompartir = true;
         ns.jsPDF = JsPdfCompartir;
-      })();
+      }
+
+      /* v1.62 · Arranque rápido: jsPDF (411 KB) y la lista CIE-10 (960 KB) ya no detienen la primera pantalla.
+         Se piden una sola vez y solo cuando hacen falta, del mismo origen: sin conexión salen de la caché del sw.js. */
+      const RX_CARGAS = {};
+      function cargarScriptRx(src) {
+        if (RX_CARGAS[src]) return RX_CARGAS[src];
+        RX_CARGAS[src] = new Promise((listo, falla) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.dataset.raBajoDemanda = "1";
+          s.onload = () => listo();
+          s.onerror = () => {
+            delete RX_CARGAS[src]; /* el siguiente intento lo vuelve a pedir */
+            if (s.parentNode) s.parentNode.removeChild(s);
+            falla(new Error("No se pudo cargar " + src));
+          };
+          document.head.appendChild(s);
+        });
+        return RX_CARGAS[src];
+      }
+      const JSPDF_SRC = "./jspdf.umd.min.js";
+      const PDF_SIN_HERRAMIENTA = "No se pudo preparar el PDF. Abre el Recetario una vez con internet para guardarlo sin conexión.";
+      function jsPdfListo() { return !!(window.jspdf && typeof window.jspdf.jsPDF === "function"); }
+      function cargarJsPdf() {
+        if (jsPdfListo()) { envolverEntregaPdf(); return Promise.resolve(); }
+        return cargarScriptRx(JSPDF_SRC).then(() => {
+          if (!jsPdfListo()) { delete RX_CARGAS[JSPDF_SRC]; throw new Error(PDF_SIN_HERRAMIENTA); }
+          envolverEntregaPdf();
+        }, () => { throw new Error(PDF_SIN_HERRAMIENTA); });
+      }
+      /* Si jsPDF ya está (lo normal: se precarga al entrar con el PIN) sigue de inmediato. Si no, avisa «Preparando el PDF…»
+         y lo espera con tope de 20 s; un segundo toque mientras tanto no hace nada (los flujos que guardan la llaman antes de
+         tomar el folio, así no se duplica). Nunca lanza: si no se pudo, avisa y devuelve false. */
+      let pdfEsperando = false;
+      async function listoParaPdf() {
+        if (jsPdfListo()) { envolverEntregaPdf(); return true; }
+        if (pdfEsperando) { showToast("Preparando el PDF…"); return false; }
+        pdfEsperando = true;
+        showToast("Preparando el PDF…");
+        let reloj = null;
+        const tope = new Promise((_, no) => { reloj = setTimeout(() => no(new Error(PDF_SIN_HERRAMIENTA)), 20000); });
+        try {
+          await Promise.race([cargarJsPdf(), tope]);
+          return true;
+        } catch (e) {
+          showToast((e && e.message) || PDF_SIN_HERRAMIENTA);
+          return false;
+        } finally { clearTimeout(reloj); pdfEsperando = false; }
+      }
+      /* Botones de PDF: si jsPDF ya está, el PDF sale en el mismo toque, igual que antes, y la hoja «Compartir» del teléfono
+         abre sin esperar; si todavía no, espera con listoParaPdf() y luego sigue. */
+      function conPdf(hacer, alFallar) {
+        const fallo = (e) => {
+          const msj = (e && e.message) || (typeof alFallar === "string" ? alFallar : "No se pudo generar el PDF.");
+          if (typeof alFallar === "function") alFallar(msj); else showToast(msj);
+        };
+        const correr = () => { try { hacer(); } catch (e) { fallo(e); } };
+        if (jsPdfListo()) { envolverEntregaPdf(); correr(); return; }
+        listoParaPdf().then((ok) => { if (ok) correr(); });
+      }
+      function precargarJsPdf() {
+        if (jsPdfListo() || RX_CARGAS[JSPDF_SRC]) return;
+        setTimeout(() => { cargarJsPdf().catch(() => {}); }, 600);
+      }
 
       function readMembrete() {
         const m = localStorage.getItem(RK("membrete"));
@@ -5872,6 +5938,7 @@
 
       async function handleEmit(usePrintFallback) {
         if (!vaultDek) { showToast("Inicia sesión primero."); return; }
+        if (!usePrintFallback && !(await listoParaPdf())) return; /* v1.62 · jsPDF antes de tomar el folio */
         const px = statePacientes.find((p) => p.id === activePxId);
         if (!px) { showToast("Selecciona un paciente primero."); return; }
         const m = readMedico();
@@ -5955,7 +6022,7 @@
               ${r.estado === "emitida" ? '<button type="button" class="btn btn-danger btn-sm js-h-anu">Anular</button>' : ""}
             </div>`;
           el.querySelector(".js-h-pdf").onclick = () => {
-            try { buildRecetaPdfDoc(r, stateFirma, readMembrete(), stateImgs).save(r.folio + ".pdf"); } catch (e) { showToast(e.message); }
+            conPdf(() => buildRecetaPdfDoc(r, stateFirma, readMembrete(), stateImgs).save(r.folio + ".pdf"));
           };
           el.querySelector(".js-h-dup").onclick = () => {
             rxDraftItems = r.items.map((x) => Object.assign({}, x));
@@ -6034,7 +6101,7 @@
                 <button type="button" class="btn btn-primary btn-sm js-h-pdf">PDF</button>
                 <button type="button" class="btn btn-secondary btn-sm js-h-edit">Abrir / Editar</button>
               </div>`;
-            el.querySelector(".js-h-pdf").onclick = () => { try { buildHcPdfDoc(doc, px, stateFirma, readMembrete(), stateImgs).save((doc.folio || "HC-000001") + ".pdf"); } catch (e) { showToast(e.message); } };
+            el.querySelector(".js-h-pdf").onclick = () => conPdf(() => buildHcPdfDoc(doc, px, stateFirma, readMembrete(), stateImgs).save((doc.folio || "HC-000001") + ".pdf"));
             el.querySelector(".js-h-edit").onclick = () => openHc(pid);
             host.appendChild(el);
           });
@@ -6058,7 +6125,7 @@
                 <button type="button" class="btn btn-secondary btn-sm js-h-dup">Duplicar</button>
                 ${r.estado !== "anulada" ? '<button type="button" class="btn btn-danger btn-sm js-h-anu">Anular</button>' : ""}
               </div>`;
-            el.querySelector(".js-h-pdf").onclick = () => { try { buildNotaPdfDoc(r, stateFirma, readMembrete(), stateImgs).save(r.folio + ".pdf"); } catch (e) { showToast(e.message); } };
+            el.querySelector(".js-h-pdf").onclick = () => conPdf(() => buildNotaPdfDoc(r, stateFirma, readMembrete(), stateImgs).save(r.folio + ".pdf"));
             const fhirBtn = el.querySelector(".js-h-fhir");
             if (fhirBtn) fhirBtn.onclick = () => downloadNotaFhir(r);
             const adB = el.querySelector(".js-h-ad");
@@ -6083,12 +6150,10 @@
                 <button type="button" class="btn btn-primary btn-sm js-h-pdf">PDF</button>
                 <button type="button" class="btn btn-secondary btn-sm js-h-dup">Duplicar</button>
               </div>`;
-            el.querySelector(".js-h-pdf").onclick = () => {
-              try {
-                const d = isCi ? buildConsentPdfDoc(r, stateFirma, readMembrete(), stateImgs) : (isE ? buildEstudiosPdfDoc(r, stateFirma, readMembrete(), stateImgs) : buildReferenciaPdfDoc(r, stateFirma, readMembrete(), stateImgs));
-                d.save(r.folio + ".pdf");
-              } catch (e) { showToast(e.message); }
-            };
+            el.querySelector(".js-h-pdf").onclick = () => conPdf(() => {
+              const d = isCi ? buildConsentPdfDoc(r, stateFirma, readMembrete(), stateImgs) : (isE ? buildEstudiosPdfDoc(r, stateFirma, readMembrete(), stateImgs) : buildReferenciaPdfDoc(r, stateFirma, readMembrete(), stateImgs));
+              d.save(r.folio + ".pdf");
+            });
             el.querySelector(".js-h-dup").onclick = () => { if (isCi) openConsent(r, r.paciente.id); else if (isE) openEstudios(r); else openReferencia(r); showToast(`${r.folio} duplicado en borrador.`); };
           }
           host.appendChild(el);
@@ -6175,6 +6240,7 @@
       });
       $("btn-est-emit").addEventListener("click", async () => {
         if (!vaultDek) { showToast("Inicia sesión primero."); return; }
+        if (!(await listoParaPdf())) return; /* v1.62 · jsPDF antes de tomar el folio */
         const px = statePacientes.find((p) => p.id === $("est-px").value);
         const m = readMedico();
         const missing = validateEstudio({ pacienteNombre: px ? (px.nombres + " " + px.apellidos).trim() : "", diagnostico: $("est-diag").value.trim(), estudios: estDraft }, m);
@@ -6227,6 +6293,7 @@
       });
       $("btn-ref-emit").addEventListener("click", async () => {
         if (!vaultDek) { showToast("Inicia sesión primero."); return; }
+        if (!(await listoParaPdf())) return; /* v1.62 · jsPDF antes de tomar el folio */
         const px = statePacientes.find((p) => p.id === $("ref-px").value);
         const m = readMedico();
         const v = (id) => $(id).value.trim();
@@ -6518,13 +6585,13 @@
           const act = el.querySelector("[data-ev-act]");
           if (ev.tipoEv === "hc") {
             const bPdf = document.createElement("button"); bPdf.type = "button"; bPdf.className = "btn btn-primary btn-sm"; bPdf.textContent = "PDF";
-            bPdf.onclick = () => { try { buildHcPdfDoc(ev.raw, px, stateFirma, readMembrete(), stateImgs).save((ev.folio || "HC-000001") + ".pdf"); } catch (e) { showToast(e.message); } };
+            bPdf.onclick = () => conPdf(() => buildHcPdfDoc(ev.raw, px, stateFirma, readMembrete(), stateImgs).save((ev.folio || "HC-000001") + ".pdf"));
             const bEd = document.createElement("button"); bEd.type = "button"; bEd.className = "btn btn-secondary btn-sm"; bEd.textContent = "Editar HC";
             bEd.onclick = () => openHc(px.id);
             act.appendChild(bPdf); act.appendChild(bEd);
           } else if (ev.tipoEv === "nota") {
             const bPdf = document.createElement("button"); bPdf.type = "button"; bPdf.className = "btn btn-primary btn-sm"; bPdf.textContent = "PDF";
-            bPdf.onclick = () => { try { buildNotaPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"); } catch (e) { showToast(e.message); } };
+            bPdf.onclick = () => conPdf(() => buildNotaPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"));
             act.appendChild(bPdf);
             if (ev.estado !== "anulada") {
               const bAd = document.createElement("button"); bAd.type = "button"; bAd.className = "btn btn-secondary btn-sm"; bAd.textContent = "Adenda";
@@ -6543,7 +6610,7 @@
             }
           } else if (ev.tipoEv === "receta") {
             const bPdf = document.createElement("button"); bPdf.type = "button"; bPdf.className = "btn btn-primary btn-sm"; bPdf.textContent = "PDF";
-            bPdf.onclick = () => { try { buildRecetaPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"); } catch (e) { showToast(e.message); } };
+            bPdf.onclick = () => conPdf(() => buildRecetaPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"));
             const bDup = document.createElement("button"); bDup.type = "button"; bDup.className = "btn btn-secondary btn-sm"; bDup.textContent = "Repetir";
             bDup.onclick = () => {
               rxDraftItems = (ev.raw.items || []).map((x) => Object.assign({}, x));
@@ -6554,21 +6621,21 @@
             act.appendChild(bPdf); act.appendChild(bDup);
           } else if (ev.tipoEv === "estudio") {
             const bPdf = document.createElement("button"); bPdf.type = "button"; bPdf.className = "btn btn-primary btn-sm"; bPdf.textContent = "PDF";
-            bPdf.onclick = () => { try { buildEstudiosPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"); } catch (e) { showToast(e.message); } };
+            bPdf.onclick = () => conPdf(() => buildEstudiosPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"));
             act.appendChild(bPdf);
           } else if (ev.tipoEv === "consent") {
             const bPdf = document.createElement("button"); bPdf.type = "button"; bPdf.className = "btn btn-primary btn-sm"; bPdf.textContent = "PDF";
-            bPdf.onclick = () => { try { buildConsentPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"); } catch (e) { showToast(e.message); } };
+            bPdf.onclick = () => conPdf(() => buildConsentPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"));
             const bDup = document.createElement("button"); bDup.type = "button"; bDup.className = "btn btn-secondary btn-sm"; bDup.textContent = "Duplicar";
             bDup.onclick = () => openConsent(ev.raw, px.id);
             act.appendChild(bPdf); act.appendChild(bDup);
           } else if (ev.tipoEv === "referencia") {
             const bPdf = document.createElement("button"); bPdf.type = "button"; bPdf.className = "btn btn-primary btn-sm"; bPdf.textContent = "PDF";
-            bPdf.onclick = () => { try { buildReferenciaPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"); } catch (e) { showToast(e.message); } };
+            bPdf.onclick = () => conPdf(() => buildReferenciaPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"));
             act.appendChild(bPdf);
           } else if (ev.tipoEv === "resultado") {
             const bPdf = document.createElement("button"); bPdf.type = "button"; bPdf.className = "btn btn-primary btn-sm"; bPdf.textContent = "PDF";
-            bPdf.onclick = () => { try { buildResultadoPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"); } catch (e) { showToast(e.message); } };
+            bPdf.onclick = () => conPdf(() => buildResultadoPdfDoc(ev.raw, stateFirma, readMembrete(), stateImgs).save(ev.folio + ".pdf"));
             const bDup = document.createElement("button"); bDup.type = "button"; bDup.className = "btn btn-secondary btn-sm"; bDup.textContent = "Nuevo similar";
             bDup.onclick = () => openResultado(ev.raw, px.id);
             act.appendChild(bPdf); act.appendChild(bDup);
@@ -6734,6 +6801,7 @@
 
       async function handleEmitNota(goReceta) {
         if (!vaultDek) { showToast("Inicia sesión primero."); return; }
+        if (!(await listoParaPdf())) return; /* v1.62 · jsPDF antes de tomar el folio */
         const px = statePacientes.find((p) => p.id === $("nota-px").value);
         const m = readMedico();
         const v = (id) => $(id).value.trim();
@@ -7198,6 +7266,7 @@
 
       async function handleSaveHc(emitPdf) {
         if (!vaultDek) { showToast("Inicia sesión primero."); return; }
+        if (emitPdf && !(await listoParaPdf())) return; /* v1.62 · antes de guardar */
         const px = statePacientes.find((p) => p.id === $("hc-px").value);
         if (!px) { showToast("Selecciona un paciente."); return; }
         const payload = readHcForm();
@@ -7279,6 +7348,7 @@
 
       $("btn-res-emit").addEventListener("click", async () => {
         if (!vaultDek) { showToast("Inicia sesión primero."); return; }
+        if (!(await listoParaPdf())) return; /* v1.62 · jsPDF antes de tomar el folio */
         const px = statePacientes.find((p) => p.id === $("res-px").value);
         const m = readMedico();
         const pExtra = $("res-param").value.trim(), vExtra = $("res-valor").value.trim();
@@ -7379,6 +7449,7 @@
 
       $("btn-ci-emit").addEventListener("click", async () => {
         if (!vaultDek) { showToast("Inicia sesión primero."); return; }
+        if (!(await listoParaPdf())) return; /* v1.62 · jsPDF antes de tomar el folio */
         const px = statePacientes.find((p) => p.id === $("ci-px").value);
         const m = readMedico();
         const v = (id) => $(id).value.trim();
@@ -7415,13 +7486,11 @@
       if ($("btn-exp-resumen")) $("btn-exp-resumen").addEventListener("click", () => {
         const px = statePacientes.find((p) => p.id === expPxId);
         if (!px) return;
-        try {
+        conPdf(() => {
           const pdf = buildResumenClinicoPdfDoc(px, null, stateFirma, readMembrete(), stateImgs);
           pdf.save("RES-" + (px.identificacion && px.identificacion.iniciales ? px.identificacion.iniciales : "PX") + "-" + fechaLocalStr() + ".pdf");
           showToast("Resumen clínico PDF descargado.");
-        } catch (e) {
-          showToast(e.message || "No se pudo generar el resumen.");
-        }
+        }, "No se pudo generar el resumen.");
       });
       $("btn-adenda-save").addEventListener("click", async () => {
         if (!vaultDek || !adendaFolio) return;
@@ -8194,8 +8263,7 @@
         $("btn-cl-rec-qr-pdf").addEventListener("click", () => {
           const slug = clSlugActual(), url = clEnlacePublico(slug);
           if (!url) { setRecCloudMsg("Escribe primero tu enlace público (3 a 40 letras minúsculas, números o guiones).", "danger"); return; }
-          try { buildCartelQrPdf(url, readMedico(), readMembrete()).save("cartel-citas-" + slug + ".pdf"); }
-          catch (e) { setRecCloudMsg(e.message, "danger"); }
+          conPdf(() => buildCartelQrPdf(url, readMedico(), readMembrete()).save("cartel-citas-" + slug + ".pdf"), (msj) => setRecCloudMsg(msj, "danger"));
         });
       }
       if ($("btn-cl-rec-refresh")) {
@@ -8349,11 +8417,11 @@
         if (c.estado !== "programada") { showToast("El comprobante es solo para citas programadas."); return; }
         const m = readMedico();
         if (!m.nombre) { showToast("Falta tu nombre en la pestaña Perfil."); return; }
-        try {
+        conPdf(() => {
           const doc = buildCitaPdfDoc(c, nombreCita(c, statePacientes), m, stateFirma, readMembrete(), stateImgs);
           doc.save("cita-" + c.fecha + "-" + c.hora.replace(":", "") + ".pdf");
           showToast("Comprobante de cita generado.");
-        } catch (e) { showToast(e.message || "No se pudo generar el comprobante."); }
+        }, "No se pudo generar el comprobante.");
       });
       $("btn-ca-del").addEventListener("click", async () => {
         const c = citaSel();
@@ -9632,7 +9700,13 @@
           get "vaultId"() { return vaultId; }, set "vaultId"(v) { vaultId = v; },
           get "vaultKeyList"() { return vaultKeyList; },
           get "volverCtx"() { return volverCtx; }, set "volverCtx"(v) { volverCtx = v; },
-          get "volverUrl"() { return volverUrl; }
+          get "volverUrl"() { return volverUrl; },
+          get "cargarJsPdf"() { return cargarJsPdf; },
+          get "cargarCie10"() { return cargarCie10; },
+          get "conPdf"() { return conPdf; },
+          get "jsPdfListo"() { return jsPdfListo; },
+          get "listoParaPdf"() { return listoParaPdf; },
+          get "CIE10_CAMPOS"() { return CIE10_CAMPOS; }
         };
       }
       function raCargarPruebas() {
@@ -9653,6 +9727,7 @@
 
       async function runSelfTestsCore() {
         await raCargarPruebas();
+        await Promise.all([cargarJsPdf().catch(() => {}), cargarCie10().catch(() => {})]); /* v1.62 · bajo demanda: las pruebas de PDF y CIE-10 las necesitan */
         return window.RA_SELFTEST["receta"](raPruebasAmbito()).apply(this, arguments);
       }
       $("btn-run-selftest").addEventListener("click", runSelfTests);
@@ -9684,15 +9759,31 @@
         try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
         renderAll();
       });
-      if (window.RACIE10 && typeof window.RACIE10.attach === "function") {
-        window.RACIE10.attach({ diagInput: $("rx-diag"), codeInput: $("rx-cie10") });
-        window.RACIE10.attach({ diagInput: $("est-diag"), codeInput: $("est-cie10") });
-        window.RACIE10.attach({ diagInput: $("ref-diag"), codeInput: $("ref-cie10") });
-        window.RACIE10.attach({ diagInput: $("nota-diag"), codeInput: $("nota-cie10") });
-        window.RACIE10.attach({ diagInput: $("hc-dx-input"), codeInput: $("hc-dx-cie10") });
-        window.RACIE10.attach({ diagInput: $("ci-diag"), codeInput: $("ci-cie10") });
-        window.RACIE10.attach({ diagInput: $("res-diag"), codeInput: $("res-cie10") });
+      /* v1.62 · CIE-10 bajo demanda: la lista (960 KB) se carga la primera vez que tocas un campo de diagnóstico o de código,
+         se engancha a los 7 formularios y, si escribiste algo mientras llegaba, muestra las sugerencias en cuanto llega. */
+      const CIE10_SRC = "../../core/ra-cie10-1.0.js";
+      const CIE10_CAMPOS = [["rx-diag", "rx-cie10"], ["est-diag", "est-cie10"], ["ref-diag", "ref-cie10"], ["nota-diag", "nota-cie10"], ["hc-dx-input", "hc-dx-cie10"], ["ci-diag", "ci-cie10"], ["res-diag", "res-cie10"]];
+      const CIE10_IDS = new Set([].concat(...CIE10_CAMPOS));
+      let cie10AlTocar = null; /* campo y texto que tenía cuando pidió la lista */
+      function enlazarCie10() {
+        if (!window.RACIE10 || typeof window.RACIE10.attach !== "function") return false;
+        CIE10_CAMPOS.forEach(([dx, cod]) => window.RACIE10.attach({ diagInput: $(dx), codeInput: $(cod) }));
+        return true;
       }
+      function cargarCie10() {
+        if (enlazarCie10()) return Promise.resolve();
+        return cargarScriptRx(CIE10_SRC).then(() => {
+          if (!enlazarCie10()) { delete RX_CARGAS[CIE10_SRC]; throw new Error("No se pudo cargar la lista CIE-10."); }
+          const a = document.activeElement, t = cie10AlTocar;
+          if (a && CIE10_IDS.has(a.id) && a.value && !(t && t.el === a && t.valor === a.value)) a.dispatchEvent(new Event("input")); /* lo que escribió mientras llegaba */
+        });
+      }
+      document.addEventListener("focusin", (e) => {
+        if (e.target && CIE10_IDS.has(e.target.id) && !window.RACIE10) {
+          cie10AlTocar = { el: e.target, valor: e.target.value };
+          cargarCie10().catch(() => {});
+        }
+      });
       renderAll();
     })();
   </script>
