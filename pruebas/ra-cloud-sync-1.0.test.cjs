@@ -333,3 +333,32 @@ test("6. sendTelemetryEvent bloquea datos clinicos en cliente sin lanzar llamada
   );
   assert.equal(netCalls, 0);
 });
+
+test("7. listBookings junta todas las páginas de la nube v1.4.0 y sigue funcionando con una nube anterior", async () => {
+  const calls = [];
+  let pages = {
+    "": { ok: true, bookings: [{ id: "bk_1" }, { id: "bk_2" }], hasMore: true, nextCursor: "c1" },
+    c1: { ok: true, bookings: [{ id: "bk_3" }], hasMore: false, nextCursor: null }
+  };
+  const fetchImpl = async (url) => {
+    calls.push(String(url));
+    const m = String(url).match(/[?&]cursor=([^&]+)/);
+    const key = m ? decodeURIComponent(m[1]) : "";
+    return new Response(JSON.stringify(pages[key]), { status: 200 });
+  };
+  const ctx = loadAll({ fetchImpl });
+  const cli = ctx.RACloud.createClient({ baseUrl: "http://localhost:8789" });
+  cli.setSession("tok_sintetico", { id: "usr_1", email: "u@residentassist.app" });
+  const r = await cli.listBookings();
+  assert.deepEqual(JSON.parse(JSON.stringify(r.bookings.map((b) => b.id))), ["bk_1", "bk_2", "bk_3"]);
+  assert.equal(r.hasMore, false);
+  assert.equal(calls.length, 2);
+  assert.ok(calls[1].includes("cursor=c1"));
+
+  // Nube anterior a v1.4.0: sin hasMore ni nextCursor, una sola llamada.
+  calls.length = 0;
+  pages = { "": { ok: true, bookings: [{ id: "bk_viejo" }] } };
+  const r2 = await cli.listBookings();
+  assert.deepEqual(JSON.parse(JSON.stringify(r2.bookings.map((b) => b.id))), ["bk_viejo"]);
+  assert.equal(calls.length, 1);
+});

@@ -308,7 +308,31 @@
 
     function getConsultorioProfile() { return rawRequest("GET", "/v1/consultorio/profile"); }
     function saveConsultorioProfile(profile) { return rawRequest("PUT", "/v1/consultorio/profile", profile); }
-    function listBookings() { return rawRequest("GET", "/v1/consultorio/bookings"); }
+    // Nube v1.4.0: la lista de citas llega por páginas (hasMore / nextCursor); aquí se juntan todas.
+    // Con una nube anterior llega completa en una sola respuesta y se entrega igual.
+    function listBookings() {
+      var all = [];
+      var MAX_PAGES = 20;
+      function page(cursor, n) {
+        var q = cursor ? "?cursor=" + encodeURIComponent(cursor) : "";
+        return rawRequest("GET", "/v1/consultorio/bookings" + q).then(function (r) {
+          var items = (r && r.bookings) || [];
+          var i;
+          for (i = 0; i < items.length; i++) all.push(items[i]);
+          if (r && r.hasMore && r.nextCursor && n < MAX_PAGES) return page(r.nextCursor, n + 1);
+          var out = {};
+          var k;
+          for (k in r) {
+            if (Object.prototype.hasOwnProperty.call(r, k)) out[k] = r[k];
+          }
+          out.bookings = all;
+          out.hasMore = !!(r && r.hasMore);
+          out.nextCursor = null;
+          return out;
+        });
+      }
+      return page("", 1);
+    }
     function updateBookingStatus(id, status) { return rawRequest("PATCH", "/v1/consultorio/bookings/" + encodeURIComponent(id), { status: status }); }
     function purgeBookings() { return rawRequest("POST", "/v1/consultorio/bookings/purge", {}); }
 
