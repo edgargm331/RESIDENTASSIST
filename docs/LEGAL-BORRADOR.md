@@ -46,6 +46,25 @@ Antes de activar cuentas en la nube, agenda pública con recordatorios o cobro c
 3. Clasificación COFEPRIS de software médico y compatibilidad de almacenamiento zero-knowledge E2EE con auditorías NOM-024 (consulta previa en Fase 2).
 4. Régimen fiscal para cobro comercial (Persona Física con Actividad Empresarial al arranque vs. Persona Moral + CFDI en Fase 3–4) y seguro de responsabilidad civil.
 
+## 4. BORRADOR pendiente de aprobación — agenda en línea y cuenta Resident ID (19 dic 2026)
+> **No publicado.** Requiere la aprobación escrita del médico (`docs/DECISIONES-MEDICO.md`) y la revisión del abogado (punto 1 de las notas de arriba) **antes de activar el correo de la nube o anunciar la agenda en línea**.
+> **Por qué hace falta:** el aviso publicado (punto 1) dice que los datos de pacientes se guardan solo en el teléfono. Es cierto para fichas, notas y recetas. Pero la agenda en línea (`/citas/`) guarda en el servidor de Resident Assist (Cloudflare) el **nombre o alias y el medio de contacto** que escribe el paciente, y la página de citas no enlaza ningún aviso. Verificado en el código: `residentassist-cloud/src/consultorio.js` (tabla `public_bookings`) y `citas/index.html`.
+
+### 4.1 Cambio propuesto al punto 1 («Datos que se tratan»)
+Agregar después de «De sus pacientes»:
+- **Agenda en línea (solo si el médico la activa):** para pedir una cita, el paciente escribe su nombre o un alias y un correo o teléfono. Esos datos se guardan en el servidor de Resident Assist (Cloudflare) únicamente para confirmar y recordar la cita, y el médico puede borrarlos desde el Recetario. **Nunca se piden ni se aceptan datos clínicos** (el servidor rechaza diagnósticos, síntomas, medicamentos, CURP o NSS).
+- **Cuenta Resident ID (solo si el usuario la crea):** correo, sesiones activas y, si sincroniza, sobres cifrados que el servidor **no puede leer** (la llave nunca sale de sus dispositivos). Puede borrar la cuenta completa desde la app; si tiene una suscripción, primero se cancela el cobro.
+
+Y en «Transferencias»: Cloudflare (alojamiento y base de datos) y, solo si el médico los activa, Resend (correo de recordatorio) y Meta WhatsApp, como proveedores que tratan los datos por cuenta del responsable.
+
+### 4.2 Aviso de privacidad simplificado para la página de citas (`/citas/`)
+> «**Aviso de privacidad simplificado.** [Nombre del médico titular del consultorio] es responsable de los datos que escribes aquí; Resident Assist los guarda por su cuenta en servidores de Cloudflare. Solo pedimos tu nombre o un alias y un correo o teléfono, y solo los usamos para confirmar y recordarte esta cita; no los usamos para publicidad ni los vendemos. No escribas diagnósticos, síntomas ni medicamentos. Puedes pedir que se corrijan o se borren escribiendo a [correo del consultorio]. Aviso completo: residentassist.app (Más → Aviso legal).»
+
+**POR PRECISAR con el abogado:**
+1. Quién es el responsable de los datos de la agenda: ¿cada médico que publica su agenda (y Resident Assist como encargado) o Resident Assist directamente? El texto de arriba supone lo primero.
+2. Plazo de conservación. Hoy cada cita queda marcada para borrado 7 días después de su fecha, pero el borrado lo hace el médico desde el Recetario («Purgar»). Se propone borrado automático a los 7 días en una versión de la nube.
+3. Si el consentimiento con casilla («Autorizo el tratamiento operativo mínimo…») es suficiente para datos que no son sensibles, o si conviene firma o confirmación por correo.
+
 ## Fuentes normativas de referencia
 - [LFPDPPP — texto vigente de la Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf) (nueva ley DOF 20-03-2025; el PDF consultado señala última reforma DOF 14-11-2025).
 - [Decreto de expedición publicado en el DOF el 20-03-2025](https://www.dof.gob.mx/nota_detalle.php?codigo=5752569&fecha=20/03/2025).
