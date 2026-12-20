@@ -31,9 +31,10 @@ jobs:
       CLOUD_TOKEN: ${{ secrets.CLOUD_REPO_TOKEN }}
     steps:
       - name: Bajar el repo sin los videos de Study
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           path: residentassist
+          fetch-depth: 0
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -41,18 +42,23 @@ jobs:
             !/apps/study/galeria/*.mp4
       - name: Bajar la nube (repo privado, opcional)
         if: env.CLOUD_TOKEN != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: edgargm331/residentassist-cloud
           token: ${{ secrets.CLOUD_REPO_TOKEN }}
           path: residentassist-cloud
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # Fuera de Actions (corren en la PC, punto 3.1 de docs/GOBERNANZA-RELEASE.md):
+      # - study-galeria, study-biblioteca y study-offline necesitan los videos.
+      # - rag-study-corpus: el corpus versionado guarda huellas de las fuentes calculadas con saltos de línea
+      #   de Windows (CRLF); en Linux (LF) no coinciden. Pendiente: normalizar en herramientas/rag y regenerar
+      #   el corpus junto con la huella fija de Study (ragCorpusSha256) en una versión de Study.
       - name: Pruebas unitarias
         working-directory: residentassist
         run: |
-          node --test $(ls pruebas/*.test.cjs | grep -v -E '^pruebas/study-(galeria|biblioteca|offline)\.test\.cjs$') herramientas/hc/ra-hc.test.cjs
+          node --test $(ls pruebas/*.test.cjs | grep -v -E '^pruebas/(study-(galeria|biblioteca|offline)|rag-study-corpus)\.test\.cjs$') herramientas/hc/ra-hc.test.cjs
       - name: Validador ENARM y caché
         working-directory: residentassist
         run: node apps/enarm/scripts/validate-enarm.mjs --check-sw
@@ -63,11 +69,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           filter: blob:none
           sparse-checkout: herramientas
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - name: Árbol del commit desde la API de GitHub
@@ -82,7 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -90,7 +96,7 @@ jobs:
             /herramientas/
             /fonts/
             /apps/*/jspdf.umd.min.js
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - name: Revisar copias y avisos de seguridad

@@ -1,12 +1,12 @@
 {
-  "_nota": "Código de terceros incluido en el repo (sin CDN). Toda librería o fuente nueva se declara aquí: pruebas/dependencias.test.cjs lo exige y herramientas/auditar_dependencias.mjs --en-linea la revisa contra la base de avisos de seguridad de GitHub.",
+  "_nota": "sha256 del archivo tal como se publica (saltos de línea LF; en Windows la copia de trabajo puede tener CRLF y se normaliza antes de comparar). Código de terceros incluido en el repo (sin CDN). Toda librería o fuente nueva se declara aquí: pruebas/dependencias.test.cjs lo exige y herramientas/auditar_dependencias.mjs --en-linea la revisa contra la base de avisos de seguridad de GitHub.",
   "librerias": [
     {
       "nombre": "jspdf",
       "ecosistema": "npm",
       "version": "4.2.1",
       "licencia": "MIT",
-      "sha256": "822d41ab6f0924bd26b76abd6d77fb99df6dd9cec24859773a6926063f8eb330",
+      "sha256": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54",
       "archivos": [
         "apps/anest/jspdf.umd.min.js",
         "apps/receta/jspdf.umd.min.js",

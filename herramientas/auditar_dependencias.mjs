@@ -25,7 +25,9 @@ for (const lib of inventario.librerias) {
       problemas.push(`${lib.nombre}: falta ${rel}`);
       continue;
     }
-    const sha = createHash("sha256").update(buf).digest("hex");
+    // Se compara el archivo tal como se publica (LF); en Windows la copia de trabajo puede traer CRLF.
+    const publicado = Buffer.from(buf.toString("latin1").replace(/\r\n/g, "\n"), "latin1");
+    const sha = createHash("sha256").update(publicado).digest("hex");
     if (sha !== lib.sha256) problemas.push(`${lib.nombre}: ${rel} no coincide con la copia declarada (sha256 ${sha.slice(0, 12)}…)`);
     const cabecera = buf.subarray(0, 4096).toString("utf8");
     if (!cabecera.includes(`Version ${lib.version}`) && !buf.toString("utf8").includes(`version="${lib.version}"`)) {

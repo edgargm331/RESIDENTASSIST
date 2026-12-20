@@ -18,7 +18,9 @@ test("cada librería declarada existe, coincide con su sha256 y declara su versi
     assert.ok(lib.archivos.length > 0, `${lib.nombre} sin archivos`);
     for (const rel of lib.archivos) {
       const buf = fs.readFileSync(path.join(ROOT, rel));
-      const sha = crypto.createHash("sha256").update(buf).digest("hex");
+      // Se compara el archivo tal como se publica (LF); en Windows la copia de trabajo puede traer CRLF.
+      const publicado = Buffer.from(buf.toString("latin1").replace(/\r\n/g, "\n"), "latin1");
+      const sha = crypto.createHash("sha256").update(publicado).digest("hex");
       assert.equal(sha, lib.sha256, `${rel} no es la copia declarada de ${lib.nombre} ${lib.version}`);
       assert.ok(buf.toString("utf8").includes(`version="${lib.version}"`), `${rel} no declara la versión ${lib.version}`);
     }
