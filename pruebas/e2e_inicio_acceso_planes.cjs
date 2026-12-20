@@ -125,6 +125,8 @@ async function sendStripeWebhook(event) {
       page.click("#btn-reg-verify")
     ]);
     await page.waitForFunction((mail) => ((document.getElementById("hub-session-lbl") || {}).textContent || "").includes(mail), email, { timeout: 10000 });
+    // El aviso «Elegiste Plan Residente» llega después de consultar la nube (entitlements): se espera, no se adivina.
+    await page.waitForFunction(() => /Plan Residente/.test((document.getElementById("plan-upgrade-msg") || {}).textContent || ""), null, { timeout: 10000 }).catch(() => {});
 
     const postAuth = await page.evaluate(() => {
       const lsKeys = Object.keys(localStorage);
@@ -151,10 +153,11 @@ async function sendStripeWebhook(event) {
     );
 
     // 4. Transiciones en vivo por Webhook Stripe firmado: enarm (3/6) -> residente (4/6) -> consultorio (6/6) -> past_due (2/6 fail-closed)
+    //    Desde la nube v1.5.0 el plan solo se activa con el pago confirmado: los avisos llevan mode y payment_status como los de Stripe.
     await sendStripeWebhook({
       id: `evt_plan_enarm_${RUN_ID}`,
       type: "checkout.session.completed",
-      data: { object: { client_reference_id: postAuth.userId, customer: `cus_${RUN_ID}`, subscription: `sub_${RUN_ID}`, metadata: { userId: postAuth.userId, planId: "enarm" } } }
+      data: { object: { client_reference_id: postAuth.userId, mode: "subscription", payment_status: "paid", customer: `cus_${RUN_ID}`, subscription: `sub_${RUN_ID}`, metadata: { userId: postAuth.userId, planId: "enarm" } } }
     });
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForFunction(() => /ENARM Pro/.test((document.getElementById("hub-plan-pill") || {}).textContent || ""), null, { timeout: 10000 });
@@ -173,7 +176,7 @@ async function sendStripeWebhook(event) {
     await sendStripeWebhook({
       id: `evt_plan_residente_${RUN_ID}`,
       type: "checkout.session.completed",
-      data: { object: { client_reference_id: postAuth.userId, customer: `cus_${RUN_ID}`, subscription: `sub_${RUN_ID}`, metadata: { userId: postAuth.userId, planId: "residente" } } }
+      data: { object: { client_reference_id: postAuth.userId, mode: "subscription", payment_status: "paid", customer: `cus_${RUN_ID}`, subscription: `sub_${RUN_ID}`, metadata: { userId: postAuth.userId, planId: "residente" } } }
     });
     await irA(page, 'mas');
     await page.click("#btn-hub-plans");
@@ -196,7 +199,7 @@ async function sendStripeWebhook(event) {
     await sendStripeWebhook({
       id: `evt_plan_consultorio_${RUN_ID}`,
       type: "checkout.session.completed",
-      data: { object: { client_reference_id: postAuth.userId, customer: `cus_${RUN_ID}`, subscription: `sub_${RUN_ID}`, metadata: { userId: postAuth.userId, planId: "consultorio" } } }
+      data: { object: { client_reference_id: postAuth.userId, mode: "subscription", payment_status: "paid", customer: `cus_${RUN_ID}`, subscription: `sub_${RUN_ID}`, metadata: { userId: postAuth.userId, planId: "consultorio" } } }
     });
     await irA(page, 'mas');
     await page.click("#btn-hub-plans");
