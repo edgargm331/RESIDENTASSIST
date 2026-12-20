@@ -31,7 +31,7 @@ jobs:
       CLOUD_TOKEN: ${{ secrets.CLOUD_REPO_TOKEN }}
     steps:
       - name: Bajar el repo sin los videos de Study
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: residentassist
           filter: blob:none
@@ -41,7 +41,7 @@ jobs:
             !/apps/study/galeria/*.mp4
       - name: Bajar la nube (repo privado, opcional)
         if: env.CLOUD_TOKEN != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: edgargm331/residentassist-cloud
           token: ${{ secrets.CLOUD_REPO_TOKEN }}
@@ -63,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           filter: blob:none
           sparse-checkout: herramientas
@@ -82,7 +82,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           filter: blob:none
           sparse-checkout-cone-mode: false
