@@ -69,7 +69,7 @@ const HOLGURA = 1.25;
     for (const [id, m] of Object.entries(medidas)) {
       paginas[id] = { kb: Math.ceil(m.kb * HOLGURA), lcpMs: Math.ceil((m.lcpMs * HOLGURA) / 100) * 100, tbtMs: Math.ceil((Math.max(m.tbtMs, 200) * HOLGURA) / 100) * 100 };
     }
-    fs.writeFileSync(PRESUPUESTO, JSON.stringify({ _nota: 'Presupuesto de pruebas/rendimiento.cjs: medición del día + 25 %. Celular simulado: 390 px, 1.6 Mbps, 150 ms, CPU 4x. Solo se sube con una razón escrita en el commit.', fecha: new Date().toISOString().slice(0, 10), medido: medidas, paginas }, null, 2) + '\n');
+    fs.writeFileSync(PRESUPUESTO, JSON.stringify({ _nota: 'Presupuesto de pruebas/rendimiento.cjs: medición del día + 25 %. Celular simulado: 390 px, 1.6 Mbps, 150 ms, CPU 4x. Solo se sube con una razón escrita en el commit.', fecha: new Date().toISOString().slice(0, 10), medido: { ...(pres.medido || {}), ...medidas }, paginas }, null, 2) + '\n'); // con SOLO= conserva lo medido de las demás páginas
     console.log(`Presupuesto guardado en ${path.relative(process.cwd(), PRESUPUESTO)}.`);
     process.exit(0);
   }
