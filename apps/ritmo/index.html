@@ -138,8 +138,8 @@
         <div class="surface settings-list">
           <div class="settings-row">
             <div class="settings-copy">
-              <b>Ritmo v1.2</b>
-              <small id="selftestCount">Autodiagnóstico (19 pruebas)</small>
+              <b>Ritmo v1.3</b>
+              <small id="selftestCount">Autodiagnóstico (20 pruebas)</small>
             </div>
             <button id="btn-run-selftest" class="btn-soft sm" type="button">Ejecutar</button>
           </div>
@@ -226,7 +226,7 @@
 
     <div class="title-row">
       <input id="fEmoji" class="emoji-box" maxlength="4" value="✨" aria-label="Emoji">
-      <input id="fTitle" class="input-field" placeholder="¿Qué vas a hacer?" required autocomplete="off">
+      <input id="fTitle" aria-label="Nombre de la actividad" class="input-field" placeholder="¿Qué vas a hacer?" required autocomplete="off">
     </div>
     <div id="emojiQuick" class="emoji-quick" aria-label="Emojis rápidos"></div>
 
@@ -341,7 +341,7 @@
     <p id="routineDialogDesc" class="modal-desc"></p>
     <div class="title-row">
       <input id="rEmoji" class="emoji-box" maxlength="4" value="📌" aria-label="Emoji">
-      <input id="rName" class="input-field" placeholder="Ej. Día de guardia, Fin de semana..." required>
+      <input id="rName" aria-label="Nombre de la rutina" class="input-field" placeholder="Ej. Día de guardia, Fin de semana..." required>
     </div>
     <div class="modal-foot">
       <span class="spacer"></span>
@@ -363,7 +363,7 @@
     </div>
     <div class="title-row">
       <input id="sEmoji" class="emoji-box" maxlength="4" value="💡" aria-label="Emoji">
-      <input id="sName" class="input-field" placeholder="Nombre (ej. Modo estudio)" required>
+      <input id="sName" aria-label="Nombre de la escena" class="input-field" placeholder="Nombre (ej. Modo estudio)" required>
     </div>
     <label class="field">
       <span>URL del webhook (HTTPS)</span>

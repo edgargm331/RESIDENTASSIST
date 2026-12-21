@@ -636,6 +636,10 @@ window.RA_SELFTEST["uci"] = function (__raAmbito) {
           ["v1.20 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
             const q = document.getElementById("quick-jump-input");
             return !!q && q.getAttribute("aria-label") === "Buscar escala, tema, infusión o nota" && !!q.getAttribute("placeholder");
+          }],
+          ["v1.21 Accesibilidad: la nota y la propuesta de la IA tienen nombre para lector de pantalla (no se ven al abrir)", () => {
+            const esperado = {"nota-output": "Nota clínica generada", "ai-diff-proposed": "Propuesta de la IA"};
+            return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
           }]
         ];
         return tests;

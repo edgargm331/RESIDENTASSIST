@@ -473,6 +473,10 @@ window.RA_SELFTEST["radio"] = function (__raAmbito) {
           ["v1.22 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
             const q = document.getElementById("quick-jump-input");
             return !!q && q.getAttribute("aria-label") === "Buscar RADS, contraste, Fleischner o Rx" && !!q.getAttribute("placeholder");
+          }],
+          ["v1.23 Accesibilidad: el borrador del informe tiene nombre para lector de pantalla (no se ve al abrir)", () => {
+            const esperado = {"radio-informe-input": "Borrador del informe radiológico"};
+            return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
           }]
         ];
         return tests;

@@ -648,6 +648,10 @@ window.RA_SELFTEST["geri"] = function (__raAmbito) {
           ["v1.29 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
             const q = document.getElementById("quick-jump-input");
             return !!q && q.getAttribute("aria-label") === "Buscar escala, síndrome, fármaco Beers o nota" && !!q.getAttribute("placeholder");
+          }],
+          ["v1.30 Accesibilidad: la nota tiene nombre para lector de pantalla (no se ve al abrir)", () => {
+            const esperado = {"nota-output": "Nota clínica generada"};
+            return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
           }]
       ];
         return tests;

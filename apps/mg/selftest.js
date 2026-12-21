@@ -1392,6 +1392,10 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
           ["v1.23 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
             const q = document.getElementById("quick-jump-input");
             return !!q && q.getAttribute("aria-label") === "Buscar escala, protocolo, dosis o nota" && !!q.getAttribute("placeholder");
+          }],
+          ["v1.24 Accesibilidad: la nota, la propuesta de la IA y el buscador de plantillas tienen nombre para lector de pantalla (no se ven al abrir)", () => {
+            const esperado = {"nota-output": "Nota clínica generada", "ai-diff-proposed": "Propuesta de la IA", "mg-tpl-q": "Buscar plantilla por padecimiento, fármaco o CIE-10"};
+            return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
           }]
         ];
         return tests;

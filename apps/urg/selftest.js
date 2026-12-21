@@ -819,6 +819,10 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
       var q = document.getElementById("quick-jump-input");
       return !!q && q.getAttribute("aria-label") === "Buscar vasoactivo, SRI, ATLS, ACLS, antídoto, protocolo o nota" && !!q.getAttribute("placeholder");
     })());
+    check("92. v1.28 Accesibilidad: la nota NOM-004, la entrega SBAR, el historial, el selector de ficha y su botón de borrar tienen nombre para lector de pantalla (no se ven al abrir)", (function () {
+      var esperado = {"note-final-text": "Nota NOM-004 completa", "sbar-output": "Entrega de guardia SBAR", "hist-search": "Filtrar historial por tipo o diagnóstico", "hist-filter": "Tipo de registro del historial", "ficha-select": "Ficha activa", "btn-ficha-del": "Eliminar ficha"};
+      return Object.keys(esperado).every(function (id) { var el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
+    })());
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");

@@ -1697,7 +1697,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.27 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.28 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -2659,7 +2659,7 @@
             </div>
             <div id="pii-alert-box"></div>
             <div class="nota-origen no-print" id="nota-origen" aria-live="polite"></div>
-            <textarea id="note-final-text" rows="16" style="font-family:var(--mono); font-size:12.5px; line-height:1.5;" placeholder="Pulsa «Generar NOM-004» para ensamblar la nota completa conforme a NOM-004-SSA3-2012..."></textarea>
+            <textarea id="note-final-text" aria-label="Nota NOM-004 completa" rows="16" style="font-family:var(--mono); font-size:12.5px; line-height:1.5;" placeholder="Pulsa «Generar NOM-004» para ensamblar la nota completa conforme a NOM-004-SSA3-2012..."></textarea>
             <div class="btn-row">
               <button type="button" class="btn btn-primary btn-sm" id="btn-note-build">Generar NOM-004</button>
               <button type="button" class="btn btn-ghost-gold btn-sm" id="btn-note-pii-clean">Anonimizar PII</button>
@@ -2765,7 +2765,7 @@
           </div>
           <div id="sbar-px-list"></div>
           <p class="mini-label" style="margin-top:16px;">Entrega de Guardia SBAR (100% anonimizada con iniciales)</p>
-          <textarea id="sbar-output" rows="10" style="font-family:var(--mono); font-size:12.5px;"></textarea>
+          <textarea id="sbar-output" aria-label="Entrega de guardia SBAR" rows="10" style="font-family:var(--mono); font-size:12.5px;"></textarea>
           <div class="btn-row">
             <button type="button" class="btn btn-primary btn-sm" id="btn-sbar-build">Actualizar SBAR</button>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-sbar-copy"><svg class="ic"><use href="#i-copy"/></svg> Copiar SBAR</button>
@@ -2781,9 +2781,9 @@
           </div>
           <p class="cfg-help" id="hist-purge-info">Auto-purga activa cada 48 h. El botón «Fin de guardia» purga fichas de pacientes, labs, borradores e historial local del turno.</p>
           <div class="grid-2" style="margin-top:10px;">
-            <input type="text" id="hist-search" placeholder="Filtrar historial por tipo o diagnóstico..." />
+            <input type="text" id="hist-search" aria-label="Filtrar historial por tipo o diagnóstico" placeholder="Filtrar historial por tipo o diagnóstico..." />
             <span class="select-wrap">
-              <select id="hist-filter">
+              <select id="hist-filter" aria-label="Tipo de registro del historial">
                 <option value="all">Todos los registros</option>
                 <option value="nota">Notas NOM-004</option>
                 <option value="receta">Recetas RIS</option>
@@ -2835,7 +2835,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.27</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.28</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2867,9 +2867,9 @@
       <p class="modal-intro">Usa <strong>iniciales y cama</strong>. Al guardar, el peso, alergias, TFG y embarazo se sincronizan en calculadoras, receta y notas.</p>
 
       <div class="btn-row">
-        <span class="select-wrap" style="flex:1;"><select id="ficha-select"></select><svg class="ic"><use href="#i-chevron"/></svg></span>
+        <span class="select-wrap" style="flex:1;"><select id="ficha-select" aria-label="Ficha activa"></select><svg class="ic"><use href="#i-chevron"/></svg></span>
         <button type="button" class="btn btn-secondary btn-sm" id="btn-ficha-add"><svg class="ic"><use href="#i-plus"/></svg> Nuevo</button>
-        <button type="button" class="btn btn-danger btn-sm" id="btn-ficha-del"><svg class="ic"><use href="#i-trash"/></svg></button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-ficha-del" aria-label="Eliminar ficha"><svg class="ic"><use href="#i-trash"/></svg></button>
       </div>
 
       <div class="grid-2" style="margin-top:12px;">
@@ -2927,7 +2927,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.27</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.28</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -3008,7 +3008,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (91 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (92 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>

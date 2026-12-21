@@ -1,4 +1,4 @@
-const CACHE = 'ritmo-v1.2';
+const CACHE = 'ritmo-v1.3';
 const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', '../../core/ra-ds-1.0.css', '../../fonts/crimson-pro.woff2', '../../fonts/commissioner.woff2', '../../core/ra-ritmo-1.0.js'];
 
 self.addEventListener('install', e => {

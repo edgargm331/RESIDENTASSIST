@@ -1566,6 +1566,10 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
           (() => { const q = $("quick-jump-input"); return !!q && q.getAttribute("aria-label") === "Buscar función, dosis, escala o nota" && !!q.getAttribute("placeholder"); })(),
           "aria-label en #quick-jump-input");
 
+        addTest("113. v83 Accesibilidad: el buscador de clasificaciones y la nota tienen nombre para lector de pantalla (no se ven al abrir)",
+          (() => { const esperado = {"clf-search": "Buscar clasificación por hueso, epónimo o AO/OTA", "nota-output": "Nota NOM-004 generada"}; return Object.keys(esperado).every((id) => { const el = $(id); return !!el && el.getAttribute("aria-label") === esperado[id]; }); })(),
+          "aria-label en #clf-search y #nota-output");
+
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
         const rows = tests.map((t) => (t.ok ? "✅ " : "❌ ") + "<strong>" + escapeHtml(t.name) + "</strong>: " + escapeHtml(t.detail)).join("<br>");

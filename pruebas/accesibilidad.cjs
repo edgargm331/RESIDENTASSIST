@@ -1,6 +1,10 @@
 // Accesibilidad básica del Hub, las 21 apps y las páginas públicas, a 390 px, sin librerías externas.
 // Revisa lo que está en pantalla al abrir: idioma, zoom permitido, botones y enlaces sin nombre para lector de pantalla,
 // campos sin etiqueta, imágenes sin alt, ids repetidos y diálogos sin nombre.
+// Desde el lote 2 (20 dic 2026) también cuenta los campos sin etiqueta que ya están en la página pero NO se ven al abrir
+// (otras pestañas, hojas y modales): camposOcultosSinEtiqueta. No cuenta lo que está oculto a propósito para el lector
+// (dentro de aria-hidden="true" y fuera del teclado, p. ej. el selector detrás de los botones M/F) ni un campo de archivo
+// escondido por sí mismo, que se abre con su botón visible (y ese botón sí se revisa).
 // Compara contra pruebas/fixtures/accesibilidad-linea-base.json y falla si algo EMPEORA (las mejoras se celebran).
 // Uso:
 //   python -m http.server 8111            (en la raíz del repo)
@@ -15,7 +19,7 @@ const BASE = (process.env.BASE || 'http://localhost:8111').replace(/\/$/, '');
 const LINEA_BASE = path.join(__dirname, 'fixtures', 'accesibilidad-linea-base.json');
 const APPS = ['mg', 'gyo', 'mi', 'pedi', 'cx', 'psiq', 'urg', 'geri', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'anest', 'ritmo', 'study', 'enarm', 'usmle', 'mir', 'tyo'];
 const PAGINAS = [['hub', '/'], ['inicio', '/inicio/'], ['diagnostico', '/diagnostico/'], ['acceso', '/acceso/'], ['citas', '/citas/'], ...APPS.map((id) => [id, `/apps/${id}/`])];
-const METRICAS = ['sinLang', 'zoomBloqueado', 'controlesSinNombre', 'camposSinEtiqueta', 'imagenesSinAlt', 'idsDuplicados', 'dialogosSinNombre'];
+const METRICAS = ['sinLang', 'zoomBloqueado', 'controlesSinNombre', 'camposSinEtiqueta', 'camposOcultosSinEtiqueta', 'imagenesSinAlt', 'idsDuplicados', 'dialogosSinNombre'];
 
 function auditar() {
   const visible = (el) => {
@@ -48,8 +52,13 @@ function auditar() {
   const desc = (el) => (el.id ? `#${el.id}` : `${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : ''}`);
   const controles = [...document.querySelectorAll('button, a[href], [role="button"], input[type="button"], input[type="submit"]')].filter(visible);
   const sinNombre = controles.filter((el) => !nombre(el));
-  const campos = [...document.querySelectorAll('input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]), select, textarea')].filter(visible);
+  // Fuera del lector a propósito: dentro de aria-hidden="true" y además fuera del teclado (tabindex -1) o sin verse, o un campo de
+  // archivo escondido por sí mismo (se abre con su botón). Un campo visible y enfocable dentro de aria-hidden SÍ cuenta: es un error.
+  const fueraDelLector = (el) => (!!el.closest('[aria-hidden="true"]') && (el.tabIndex < 0 || !visible(el))) || (el.type === 'file' && getComputedStyle(el).display === 'none');
+  const todosLosCampos = [...document.querySelectorAll('input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]), select, textarea')].filter((el) => !fueraDelLector(el));
+  const campos = todosLosCampos.filter(visible);
   const sinEtiqueta = campos.filter((el) => !etiquetado(el));
+  const ocultosSinEtiqueta = todosLosCampos.filter((el) => !visible(el) && !etiquetado(el));
   const conteo = {};
   for (const el of document.querySelectorAll('[id]')) conteo[el.id] = (conteo[el.id] || 0) + 1;
   const repetidos = Object.keys(conteo).filter((k) => conteo[k] > 1);
@@ -61,12 +70,14 @@ function auditar() {
     zoomBloqueado: /user-scalable\s*=\s*(no|0)\b|maximum-scale\s*=\s*1(\.0+)?\b/i.test(vp) ? 1 : 0,
     controlesSinNombre: sinNombre.length,
     camposSinEtiqueta: sinEtiqueta.length,
+    camposOcultosSinEtiqueta: ocultosSinEtiqueta.length,
     imagenesSinAlt: [...document.querySelectorAll('img')].filter((i) => !i.hasAttribute('alt')).length,
     idsDuplicados: repetidos.length,
     dialogosSinNombre: dialogosSinNombre.length,
     ejemplos: {
       controlesSinNombre: sinNombre.slice(0, 4).map(desc),
       camposSinEtiqueta: sinEtiqueta.slice(0, 4).map(desc),
+      camposOcultosSinEtiqueta: ocultosSinEtiqueta.slice(0, 4).map(desc),
       idsDuplicados: repetidos.slice(0, 4),
       dialogosSinNombre: dialogosSinNombre.slice(0, 4).map(desc)
     }
@@ -91,6 +102,7 @@ function auditar() {
       const cambios = [];
       for (const m of METRICAS) {
         if (!antes) continue;
+        if (antes[m] === undefined) { cambios.push(`nueva métrica ${m}=${r[m]} (guárdala con --actualizar)`); continue; }
         if (r[m] > antes[m]) { cambios.push(`EMPEORÓ ${m} ${antes[m]}→${r[m]}`); peor++; }
         else if (r[m] < antes[m]) cambios.push(`mejoró ${m} ${antes[m]}→${r[m]}`);
       }

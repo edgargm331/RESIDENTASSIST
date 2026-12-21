@@ -2120,7 +2120,7 @@
             <div class="clf-search-row">
               <div class="input-ico">
                 <svg class="ic"><use href="#i-search"/></svg>
-                <input type="text" id="clf-search" placeholder="Buscar hueso, epónimo o AO/OTA (ej. Garden, Weber, 31B)..." autocomplete="off" />
+                <input type="text" id="clf-search" aria-label="Buscar clasificación por hueso, epónimo o AO/OTA" placeholder="Buscar hueso, epónimo o AO/OTA (ej. Garden, Weber, 31B)..." autocomplete="off" />
               </div>
               <button type="button" class="btn btn-secondary btn-sm hidden" id="clf-search-clear" aria-label="Limpiar filtro">Limpiar</button>
             </div>
@@ -3397,7 +3397,7 @@
           </div>
           <div id="nota-audit"></div>
           <div class="empty-box" id="nota-empty"><svg class="ic gold"><use href="#i-clock"/></svg><span>Aún no hay nota. Dicta o escribe y toca "Estructurar NOM-004".</span></div>
-          <textarea id="nota-output" class="nota-output hidden" placeholder="Tu nota NOM-004 aparecerá aquí lista para copiar o imprimir..."></textarea>
+          <textarea id="nota-output" aria-label="Nota NOM-004 generada" class="nota-output hidden" placeholder="Tu nota NOM-004 aparecerá aquí lista para copiar o imprimir..."></textarea>
           <div class="btn-grid no-print">
             <button type="button" class="btn btn-primary btn-lg" id="btn-nota-copy"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button>
             <button type="button" class="btn btn-secondary btn-lg" id="btn-nota-next-nr" title="Ir al siguiente dato [NO REFERIDO] de la nota"><svg class="ic"><use href="#i-send"/></svg>Siguiente pendiente</button>
@@ -3677,7 +3677,7 @@
     <footer class="app-foot no-print">
       <div class="foot-card">
         <div class="foot-badges"><span><svg class="ic gold"><use href="#i-shield"/></svg>LFPDPPP · NOM-004</span><span><svg class="ic gold"><use href="#i-wifi-off"/></svg>100% offline</span></div>
-        <div class="foot-name">TyO Assist · <span id="foot-version">v82 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
+        <div class="foot-name">TyO Assist · <span id="foot-version">v83 Intuitiva</span> · Guardia Traumatología y Ortopedia</div>
         <div class="foot-note">Herramienta de apoyo clínico. No sustituye el juicio médico.</div>
       </div>
     </footer>
@@ -3726,7 +3726,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">v82</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">v83</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Calculadoras, recetas, alertas críticas, NOM-004 local y filtro LFPDPPP funcionan <strong>100% offline</strong>. Para IA, Vision y Audio usa tu <strong>Puente Backend (Cloudflare/Vercel)</strong> para mantener la API Key oculta en el servidor.</p>
@@ -3856,9 +3856,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (112 pruebas)</h4>
+        <h4>Autodiagnóstico determinístico (113 pruebas)</h4>
         <div class="btn-row">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (112)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (113)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -4079,8 +4079,8 @@
        estos valores predeterminados (se guarda solo en su dispositivo).
     ======================================================= */
     window.TYO_CONFIG = {
-      version: "82",
-      versionLabel: "v82 Intuitiva",
+      version: "83",
+      versionLabel: "v83 Intuitiva",
 
       // Pestaña que se abre al iniciar: tab-calc | tab-urg | tab-rx | tab-notas | tab-estudios | tab-hist | tab-rol
       defaultTab: "tab-calc",

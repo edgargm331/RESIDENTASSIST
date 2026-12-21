@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MI Assist v1.32 · Tema "Base44" (Núcleo Resident Assist)
+       MI Assist v1.33 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -547,7 +547,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina Interna</span>
-        <h1>MI Assist <span class="spec-pill">MI · v1.32</span></h1>
+        <h1>MI Assist <span class="spec-pill">MI · v1.33</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente en piso"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1344,7 +1344,7 @@
 
         <div class="card" style="margin-top:14px">
           <div class="card-head"><h3 class="h-sm">Vista previa y auditoría</h3><span class="badge" id="nota-audit-badge">Sin generar</span></div>
-          <textarea id="nota-output" class="nota-output" placeholder="Tu nota de Medicina Interna aparecerá aquí..."></textarea>
+          <textarea id="nota-output" aria-label="Nota clínica generada" class="nota-output" placeholder="Tu nota de Medicina Interna aparecerá aquí..."></textarea>
           <div class="btn-duo no-print">
             <button type="button" class="btn btn-primary" id="btn-nota-copy"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button>
             <button type="button" class="btn btn-secondary" id="btn-nota-next-nr">Siguiente pendiente</button>
@@ -1464,7 +1464,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MI Assist v1.32</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>MI Assist v1.33</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico para Medicina Interna. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1532,7 +1532,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.32</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.33</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1568,8 +1568,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (96 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (96)</button>
+        <h4>Autodiagnóstico determinístico (97 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (97)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1603,7 +1603,7 @@
       <div class="modal-head"><h3 id="ai-diff-title">Revisa la propuesta de la IA</h3><button type="button" class="icon-round" id="btn-close-ai-diff" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <p class="cfg-help">Verifica que cifras de gasometría, electrolitos, insulinas y dosis sigan exactas antes de aplicar.</p>
       <div class="mini-label">Propuesta IA</div>
-      <textarea id="ai-diff-proposed" class="nota-output" style="min-height:220px"></textarea>
+      <textarea id="ai-diff-proposed" aria-label="Propuesta de la IA" class="nota-output" style="min-height:220px"></textarea>
       <div class="btn-duo">
         <button type="button" class="btn btn-secondary" id="btn-ai-diff-discard">Descartar</button>
         <button type="button" class="btn btn-primary" id="btn-ai-diff-apply">Aplicar a la nota</button>
@@ -1683,7 +1683,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MI ASSIST)
       ======================================================= */
-      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.32", prefix: "ra_v1_" };
+      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.33", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }

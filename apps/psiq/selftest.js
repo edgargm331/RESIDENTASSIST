@@ -635,6 +635,12 @@ window.RA_SELFTEST["psiq"] = function (__raAmbito) {
           ["v1.28 Accesibilidad: el buscador rápido (#quick-jump-input) tiene nombre para lector de pantalla", () => {
             const q = document.getElementById("quick-jump-input");
             return !!q && q.getAttribute("aria-label") === "Buscar escala, urgencia, fármaco o protocolo" && !!q.getAttribute("placeholder");
+          }],
+          ["v1.29 Accesibilidad: los 21 reactivos de CIWA-Ar y COWS (el nombre del reactivo, no solo el puntaje) y la nota tienen nombre para lector de pantalla (no se ven al abrir)", () => {
+            const nombrado = (sel) => { const fila = sel.closest(".scale-row"); const q = fila && fila.querySelector(".scale-q"); return !!q && q.textContent.trim().length > 2 && sel.getAttribute("aria-label") === q.textContent; };
+            const ciwa = [...document.querySelectorAll("#ciwa-items select")], cows = [...document.querySelectorAll("#cows-items select")];
+            const nota = document.getElementById("nota-output");
+            return ciwa.length === 10 && cows.length === 11 && ciwa.every(nombrado) && cows.every(nombrado) && !!nota && nota.getAttribute("aria-label") === "Nota clínica generada";
           }]
       ];
         return tests;
