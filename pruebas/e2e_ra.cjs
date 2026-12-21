@@ -430,7 +430,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const mirSucias = await mirPage.evaluate(() => Object.keys(localStorage).filter((k) => /(^|_)mir_/.test(k) && !k.startsWith('ra_v1_mir_')));
     ok('MIR no escribe claves fuera de ra_v1_mir_*', mirSucias.length === 0, mirSucias.join(', '));
   }
-  // USMLE Assist v1.0: tarjeta en Hub, autodiagnóstico 54/54, caché usmle-v1.0 (index, esquema, núcleo y 7 JSON), sin red y solo ra_v1_usmle_*
+  // USMLE Assist v1.10, tarjeta en Hub, autodiagnóstico y caché de ambos pasos, sin red y solo ra_v1_usmle_*
   ok('Hub muestra la tarjeta de USMLE Assist', /USMLE Assist/i.test(nuevas) && /Preparación USMLE/i.test(nuevas));
   {
     const usPage = await page('/apps/usmle/');
@@ -439,7 +439,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE v1.0 abre en apps/usmle/', /USMLE Assist/.test(usInfo.title), JSON.stringify(usInfo));
     await usPage.addLocatorHandler(usPage.locator('#sheet.open #sheet-x'), async (b) => { await b.click(); await usPage.waitForTimeout(200); });
     const usSelf = await usPage.evaluate(async () => { try { const r = await window.USMLE_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('USMLE v1.9: autodiagnóstico 79/79 + integridad', usSelf === '80/80', String(usSelf));
+    ok('USMLE v1.10 · autodiagnóstico 81/81 + integridad', usSelf === '82/82', String(usSelf));
     await usPage.evaluate(() => { const sx = document.getElementById('sheet-x'); const s = document.getElementById('sheet'); if (s && s.classList.contains('open') && sx) sx.click(); });
     await usPage.click('#tab-hoy [data-set-step="1"]');
     await usPage.waitForTimeout(200);
@@ -452,6 +452,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const s1CasosCount = await usPage.evaluate(() => document.querySelectorAll('#casos-body .topic[data-caso^="usmle_step"]').length);
     ok('USMLE v1.9: Casos Step 1 carga las 296 viñetas de ciencias básicas', s1CasosCount === 296, String(s1CasosCount));
     await usPage.click('#tab-casos [data-set-step="2ck"]');
+    const ckPractica = await usPage.textContent('#casos-body [data-practicar]');
+    ok('Step 2 CK carga los 175 casos y 316 preguntas', /175 casos.*316 preguntas/.test(ckPractica), ckPractica);
     await usPage.click('.nav-btn[data-tab="hoy"]');
     const usFoco = await usPage.evaluate(async () => {
       document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
@@ -471,12 +473,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await usPage.reload(); await usPage.waitForTimeout(800);
     await usPage.evaluate(() => navigator.serviceWorker.ready);
     await usPage.waitForTimeout(600);
-    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.9')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('USMLE: caché usmle-v1.9 con index, esquema, núcleo, ra-ritmo, ra-ds (escritorio), step1.json y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/step1.json', '/apps/usmle/data/stepcardio.json', '/apps/usmle/data/stepvisceral.json', '/apps/usmle/data/stepdefense.json', '/apps/usmle/data/stepneuro.json', '/apps/usmle/data/stephormones.json', '/apps/usmle/data/stepfoundations.json', '/apps/usmle/data/stepvascular.json', '/apps/usmle/data/stepdigestion.json', '/apps/usmle/data/stepimmunity.json', '/apps/usmle/data/stepbrain.json', '/apps/usmle/data/stepstructure.json', '/apps/usmle/data/stepgrowth.json', '/apps/usmle/data/stepcommunity.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
+    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.10')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('USMLE: caché usmle-v1.10 con index, esquema, núcleo, ra-ritmo, ra-ds (escritorio), step1.json y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/ckacute.json', '/apps/usmle/data/ckmedicine.json', '/apps/usmle/data/ckclinic.json', '/apps/usmle/data/ckpediatrics.json', '/apps/usmle/data/ckobstetrics.json', '/apps/usmle/data/ckpsychiatry.json', '/apps/usmle/data/cksurgery.json', '/apps/usmle/data/step1.json', '/apps/usmle/data/stepcardio.json', '/apps/usmle/data/stepvisceral.json', '/apps/usmle/data/stepdefense.json', '/apps/usmle/data/stepneuro.json', '/apps/usmle/data/stephormones.json', '/apps/usmle/data/stepfoundations.json', '/apps/usmle/data/stepvascular.json', '/apps/usmle/data/stepdigestion.json', '/apps/usmle/data/stepimmunity.json', '/apps/usmle/data/stepbrain.json', '/apps/usmle/data/stepstructure.json', '/apps/usmle/data/stepgrowth.json', '/apps/usmle/data/stepcommunity.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
     await ctx.setOffline(true);
     let usOff = 'sin datos';
     try { await usPage.reload(); await usPage.waitForTimeout(800); usOff = await usPage.evaluate(() => document.title); } catch (x) { usOff = 'error: ' + x.message; }
     await usPage.click('.nav-btn[data-tab="casos"]');
+    await usPage.click('#tab-casos [data-set-step="2ck"]');
+    await usPage.click('#f-troncal [data-ft="peds"]');
+    const ckPediatria = await usPage.textContent('#casos-body [data-practicar]');
+    ok('Step 2 CK filtra pediatría sin conexión', /33 casos.*60 preguntas/.test(ckPediatria) &&
+      await usPage.locator('#casos-body [data-caso^="usmle_ckpediatrics_"]').count() === 26, ckPediatria);
     await usPage.click('#tab-casos [data-set-step="1"]');
     await usPage.click('#f-troncal [data-fsis="pregnancy"]');
     const usPreg = await usPage.textContent('#casos-body [data-practicar]');

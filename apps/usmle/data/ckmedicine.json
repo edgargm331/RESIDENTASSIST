@@ -1,0 +1,1209 @@
+{
+  "schema_version": "1.0",
+  "modulo": "ckmedicine",
+  "titulo": "Step 2 CK · Internal Medicine",
+  "autor_responsable": "USMLE Assist editorial team",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos": [
+    {
+      "id": "usmle_ckmedicine_c001",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "cardiovascular",
+      "subtema": "Positional chest pain",
+      "alto_rendimiento": true,
+      "guia_ref": "Pericarditis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/myocarditis-and-pericarditis/pericarditis"
+      ],
+      "etiquetas": [],
+      "vineta": "A previously healthy 28-year-old has sharp chest pain relieved by leaning forward after a viral illness. ECG shows diffuse concave ST elevation and PR depression. Troponin is normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c001_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis best fits the ECG distribution?",
+          "opciones": [
+            "Pulmonary embolism",
+            "Costochondritis",
+            "Anterior infarction",
+            "Acute pericarditis"
+          ],
+          "correcta": 3,
+          "explicacion": "Positional pain and diffuse PR depression indicate pericardial inflammation.",
+          "descarte_distractores": [
+            "Right heart strain is more typical.",
+            "Chest wall pain does not alter the ECG.",
+            "Changes would follow a coronary territory."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c001_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "In an uncomplicated first episode without contraindications, what should accompany ibuprofen to reduce recurrence?",
+          "opciones": [
+            "Colchicine",
+            "Warfarin",
+            "Prednisone routinely",
+            "Amoxicillin"
+          ],
+          "correcta": 0,
+          "explicacion": "Adding colchicine decreases the risk of subsequent episodes.",
+          "descarte_distractores": [
+            "There is no thrombotic indication.",
+            "Steroids can increase recurrence risk.",
+            "A viral prodrome does not warrant antibiotics."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c002",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "cardiovascular",
+      "subtema": "Exertional collapse",
+      "alto_rendimiento": true,
+      "guia_ref": "Aortic Stenosis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/valvular-disorders/aortic-stenosis"
+      ],
+      "etiquetas": [],
+      "vineta": "A 76-year-old faints while climbing stairs. A late-peaking systolic murmur radiates to both carotids. Carotid upstroke is weak and delayed.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c002_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which test best quantifies the suspected obstruction?",
+          "opciones": [
+            "Carotid duplex",
+            "Holter monitoring",
+            "Chest radiography",
+            "Doppler echocardiography"
+          ],
+          "correcta": 3,
+          "explicacion": "Jet velocity and gradient quantify aortic valve obstruction.",
+          "descarte_distractores": [
+            "The murmur originates upstream.",
+            "This detects intermittent arrhythmias.",
+            "Calcification alone cannot grade severity."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c002_r2",
+          "enfoque": "management",
+          "pregunta": "Echo confirms severe symptomatic calcific stenosis. Which intervention improves survival in an eligible patient?",
+          "opciones": [
+            "Long-term nitrates alone",
+            "Coronary stenting alone",
+            "Aortic valve replacement",
+            "Annual imaging alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Definitive valve intervention relieves fixed obstruction and improves prognosis.",
+          "descarte_distractores": [
+            "They cannot relieve fixed obstruction.",
+            "It leaves the valve unchanged.",
+            "Symptoms warrant intervention."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c003",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "cardiovascular",
+      "subtema": "Weeks of fever after valve repair",
+      "alto_rendimiento": true,
+      "guia_ref": "Infective Endocarditis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/endocarditis/infective-endocarditis"
+      ],
+      "etiquetas": [],
+      "vineta": "A stable man with a prosthetic mitral valve has three weeks of fevers, splinter hemorrhages and a new regurgitant murmur. He has received no antibiotics.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c003_r1",
+          "enfoque": "next_step",
+          "pregunta": "What specimen should be obtained before empiric treatment?",
+          "opciones": [
+            "Urine microscopy and quantitative culture",
+            "Valve biopsy first",
+            "Single throat swab",
+            "Separate sets of blood cultures"
+          ],
+          "correcta": 3,
+          "explicacion": "Sustained bacteremia supports endocarditis and guides targeted therapy.",
+          "descarte_distractores": [
+            "It cannot establish persistent bacteremia.",
+            "Invasive sampling should not delay cultures.",
+            "It samples colonizing flora."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c003_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Transthoracic imaging is inconclusive despite persistent bacteremia. What is the next cardiac study?",
+          "opciones": [
+            "Dobutamine stress echocardiography",
+            "Coronary calcium score",
+            "Exercise ECG",
+            "Transesophageal echocardiography"
+          ],
+          "correcta": 3,
+          "explicacion": "Proximity to the mitral prosthesis improves detection of vegetations and abscesses.",
+          "descarte_distractores": [
+            "It evaluates inducible ischemia.",
+            "This measures plaque burden.",
+            "It cannot visualize vegetations."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c004",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "cardiovascular",
+      "subtema": "Family history in a young athlete",
+      "alto_rendimiento": true,
+      "guia_ref": "Hypertrophic Cardiomyopathy (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/cardiomyopathies/hypertrophic-cardiomyopathy"
+      ],
+      "etiquetas": [],
+      "vineta": "A 19-year-old has exertional presyncope and a systolic murmur that grows louder on standing and softer with squatting. His father died suddenly at 32.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c004_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which condition best explains the changing murmur?",
+          "opciones": [
+            "Severe fixed calcific aortic valve stenosis",
+            "Mitral stenosis",
+            "Obstructive hypertrophic cardiomyopathy",
+            "Atrial septal defect"
+          ],
+          "correcta": 2,
+          "explicacion": "Reduced filling on standing accentuates dynamic outflow obstruction.",
+          "descarte_distractores": [
+            "Lower flow usually softens this murmur.",
+            "Its murmur is diastolic.",
+            "Fixed splitting of S2 is characteristic."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c004_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which echocardiographic feature would support this diagnosis?",
+          "opciones": [
+            "Diastolic doming of the mitral valve",
+            "Severe right ventricular volume overload",
+            "Systolic anterior motion of the mitral leaflet",
+            "Calcified immobile aortic cusps"
+          ],
+          "correcta": 2,
+          "explicacion": "The anterior leaflet approaches the thickened septum during systole.",
+          "descarte_distractores": [
+            "This suggests mitral stenosis.",
+            "This suggests a shunt or regurgitation.",
+            "These suggest fixed stenosis."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c005",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "respiratory",
+      "subtema": "Drowsiness during meetings",
+      "alto_rendimiento": true,
+      "guia_ref": "Obstructive Sleep Apnea (OSA) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pulmonary-disorders/sleep-apnea/obstructive-sleep-apnea-osa"
+      ],
+      "etiquetas": [],
+      "vineta": "A 49-year-old with obesity and resistant hypertension has loud snoring, witnessed breathing pauses and morning headaches. He falls asleep while reading.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c005_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which study can document both airflow cessation and continuing respiratory effort during sleep?",
+          "opciones": [
+            "Multiple sleep latency test alone",
+            "Overnight polysomnography",
+            "Pulse oximetry alone",
+            "Resting spirometry"
+          ],
+          "correcta": 1,
+          "explicacion": "Airflow and effort channels distinguish obstructive events from central pauses.",
+          "descarte_distractores": [
+            "It measures daytime sleep propensity.",
+            "It lacks effort measurements.",
+            "Daytime mechanics miss sleep events."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c005_r2",
+          "enfoque": "management",
+          "pregunta": "Testing shows 38 obstructive events per hour. Which nightly treatment directly prevents airway collapse?",
+          "opciones": [
+            "Bedtime benzodiazepine",
+            "Supplemental oxygen alone",
+            "Nocturnal CPAP",
+            "Morning modafinil alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Positive pressure splints the pharynx during sleep.",
+          "descarte_distractores": [
+            "Sedation may worsen obstruction.",
+            "It does not open the airway.",
+            "Alertness treatment leaves obstruction untreated."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c006",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "respiratory",
+      "subtema": "Persistent fever during pneumonia therapy",
+      "alto_rendimiento": true,
+      "guia_ref": "Pleural Effusion (MSD Manual Professional) · How To Do Tube and Catheter Thoracostomy (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pulmonary-disorders/mediastinal-and-pleural-disorders/pleural-effusion",
+        "https://www.msdmanuals.com/professional/pulmonary-disorders/how-to-do-pulmonary-procedures/how-to-do-tube-and-catheter-thoracostomy"
+      ],
+      "etiquetas": [],
+      "vineta": "After four days of antibiotics a patient has persistent fever, pleuritic pain and a loculated pleural collection. Thoracentesis returns thick pus.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c006_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "How should this collection be classified?",
+          "opciones": [
+            "Empyema",
+            "Chylothorax",
+            "Uncomplicated parapneumonic effusion",
+            "Cardiac transudate"
+          ],
+          "correcta": 0,
+          "explicacion": "Frank pus establishes infection within the pleural space.",
+          "descarte_distractores": [
+            "Chyle contains triglyceride-rich lymph.",
+            "This fluid is nonpurulent.",
+            "Hydrostatic fluid does not contain frank pus."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c006_r2",
+          "enfoque": "management",
+          "pregunta": "Which initial source-control measure should accompany appropriate antibiotics?",
+          "opciones": [
+            "Bronchodilator nebulization",
+            "Image-guided chest tube drainage",
+            "Diuresis alone",
+            "Pleurodesis alone"
+          ],
+          "correcta": 1,
+          "explicacion": "Purulent pleural material requires evacuation, with escalation if drainage fails.",
+          "descarte_distractores": [
+            "This acts within airways.",
+            "Volume removal cannot clear pus.",
+            "Obliterating the space does not drain infection."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c007",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "respiratory",
+      "subtema": "Years of morning sputum",
+      "alto_rendimiento": true,
+      "guia_ref": "Bronchiectasis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pulmonary-disorders/bronchiectasis-and-atelectasis/bronchiectasis"
+      ],
+      "etiquetas": [],
+      "vineta": "A 56-year-old has daily copious purulent sputum, recurrent bacterial respiratory infections and coarse crackles. Chest x-ray shows parallel linear opacities.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c007_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which imaging study best confirms permanent airway dilation?",
+          "opciones": [
+            "Ventilation-perfusion scan",
+            "Pleural ultrasound",
+            "Sinus CT",
+            "Thin-section chest CT"
+          ],
+          "correcta": 3,
+          "explicacion": "Enlarged bronchi relative to accompanying arteries and absent tapering support bronchiectasis.",
+          "descarte_distractores": [
+            "This assesses regional flow.",
+            "This best detects fluid.",
+            "It misses intrathoracic bronchi."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c007_r2",
+          "enfoque": "management",
+          "pregunta": "Which daily nonpharmacologic intervention helps mobilize retained secretions?",
+          "opciones": [
+            "Airway clearance exercises",
+            "Fluid restriction",
+            "Voluntary cough suppression",
+            "Continuous bed rest"
+          ],
+          "correcta": 0,
+          "explicacion": "Directed huff coughing and oscillatory techniques improve mucus clearance.",
+          "descarte_distractores": [
+            "Dehydration can thicken mucus.",
+            "It promotes secretion retention.",
+            "Immobility impairs clearance."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c008",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "respiratory",
+      "subtema": "Bilateral hilar enlargement",
+      "alto_rendimiento": true,
+      "guia_ref": "Sarcoidosis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pulmonary-disorders/sarcoidosis/sarcoidosis"
+      ],
+      "etiquetas": [],
+      "vineta": "A 37-year-old has dry cough, anterior uveitis and bilateral hilar lymphadenopathy with perilymphatic nodules. No relevant occupational exposure is identified.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c008_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which systemic disease is most likely?",
+          "opciones": [
+            "Sarcoidosis",
+            "Allergic asthma",
+            "Idiopathic pulmonary fibrosis",
+            "Asbestosis"
+          ],
+          "correcta": 0,
+          "explicacion": "Ocular inflammation and symmetric hilar nodes suggest granulomatous multisystem disease.",
+          "descarte_distractores": [
+            "It does not explain hilar nodes.",
+            "Basilar honeycombing is more typical.",
+            "Pleural plaques and basal fibrosis are typical."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c008_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "What biopsy pattern supports this impression after excluding fungi and mycobacteria?",
+          "opciones": [
+            "Nonnecrotizing granulomas",
+            "Eosinophilic mucus plugs",
+            "Ferruginous bodies",
+            "Reed-Sternberg cells"
+          ],
+          "correcta": 0,
+          "explicacion": "Organized epithelioid granulomas without central necrosis are characteristic in this setting.",
+          "descarte_distractores": [
+            "These favor allergic airway disease.",
+            "These suggest asbestos exposure.",
+            "These suggest Hodgkin lymphoma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c009",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "gastrointestinal",
+      "subtema": "Iron deficiency with bloating",
+      "alto_rendimiento": true,
+      "guia_ref": "Celiac Disease (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/gastrointestinal-disorders/malabsorption-syndromes/celiac-disease"
+      ],
+      "etiquetas": [],
+      "vineta": "A 32-year-old has chronic bulky stools, bloating and low ferritin despite oral iron. She eats wheat daily and has normal total IgA.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c009_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which serologic test is most appropriate initially?",
+          "opciones": [
+            "Intrinsic factor blocking antibody",
+            "Tissue transglutaminase IgA",
+            "Antimitochondrial antibody",
+            "Heterophile antibody"
+          ],
+          "correcta": 1,
+          "explicacion": "This is a sensitive celiac screen during gluten intake when IgA is sufficient.",
+          "descarte_distractores": [
+            "This investigates pernicious anemia.",
+            "This targets biliary autoimmunity.",
+            "This screens for mononucleosis."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c009_r2",
+          "enfoque": "next_step",
+          "pregunta": "The result is moderately positive. Which procedure generally confirms the diagnosis in this adult before dietary restriction?",
+          "opciones": [
+            "Lactose breath test",
+            "Colonoscopy alone",
+            "Duodenal biopsies by endoscopy",
+            "Small bowel video capsule endoscopy"
+          ],
+          "correcta": 2,
+          "explicacion": "Villous injury and intraepithelial lymphocytes support celiac disease while gluten is consumed.",
+          "descarte_distractores": [
+            "It evaluates carbohydrate malabsorption.",
+            "The proximal small intestine is missed.",
+            "It provides no histology."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c010",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "gastrointestinal",
+      "subtema": "Difficulty swallowing water and bread",
+      "alto_rendimiento": true,
+      "guia_ref": "Achalasia (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/gastrointestinal-disorders/esophageal-and-swallowing-disorders/achalasia"
+      ],
+      "etiquetas": [],
+      "vineta": "A 39-year-old has progressive dysphagia to solids and liquids from onset and nocturnal regurgitation of undigested food. Endoscopy excludes a mass or stricture. Barium tapers smoothly distally.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c010_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which disorder best explains this pattern?",
+          "opciones": [
+            "Pharyngeal diverticulum",
+            "Achalasia",
+            "Esophageal web",
+            "Peptic stricture"
+          ],
+          "correcta": 1,
+          "explicacion": "Impaired junctional relaxation obstructs both liquid and solid transit.",
+          "descarte_distractores": [
+            "This produces a proximal pouch.",
+            "A structural shelf would be visible.",
+            "Solids usually become difficult first."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c010_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which study definitively characterizes the motor abnormality?",
+          "opciones": [
+            "Endoscopic biopsy alone",
+            "Gastric emptying scan",
+            "Ambulatory pH monitoring",
+            "Esophageal manometry"
+          ],
+          "correcta": 3,
+          "explicacion": "Manometry demonstrates impaired junctional relaxation and absent normal peristalsis.",
+          "descarte_distractores": [
+            "Histology cannot measure relaxation.",
+            "It evaluates gastric transit.",
+            "It quantifies acid exposure."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c011",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "gastrointestinal",
+      "subtema": "Pruritus without a rash",
+      "alto_rendimiento": true,
+      "guia_ref": "Primary Biliary Cholangitis (PBC) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/fibrosis-and-cirrhosis/primary-biliary-cholangitis-pbc"
+      ],
+      "etiquetas": [],
+      "vineta": "A 52-year-old has fatigue, pruritus and markedly elevated alkaline phosphatase of hepatic origin. Ultrasound shows no ductal dilation. Bilirubin is normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c011_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which antibody strongly supports an autoimmune small-duct cholangiopathy?",
+          "opciones": [
+            "Antimitochondrial antibody",
+            "Anti-GBM",
+            "Anti-Smith nuclear antigen antibody",
+            "Anti-CCP"
+          ],
+          "correcta": 0,
+          "explicacion": "Cholestasis with this antibody strongly suggests primary biliary cholangitis.",
+          "descarte_distractores": [
+            "It suggests pulmonary-renal disease.",
+            "It supports systemic lupus.",
+            "It supports rheumatoid arthritis."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c011_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which first-line medication can slow disease progression?",
+          "opciones": [
+            "Spironolactone",
+            "Lactulose",
+            "Ursodeoxycholic acid",
+            "Cholestyramine alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Early bile acid therapy improves biochemical markers and transplant-free survival.",
+          "descarte_distractores": [
+            "It treats fluid retention.",
+            "It treats encephalopathy.",
+            "It primarily relieves itching."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c012",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "gastrointestinal",
+      "subtema": "Fever with increasing abdominal girth",
+      "alto_rendimiento": true,
+      "guia_ref": "Spontaneous Bacterial Peritonitis (SBP) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/approach-to-the-patient-with-liver-disease/spontaneous-bacterial-peritonitis-sbp"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A man with cirrhosis develops diffuse tenderness and fever at home. Ascites contains 720 leukocytes/mm³ with 60% neutrophils. Imaging shows no surgical source.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c012_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which fluid result drives immediate treatment?",
+          "opciones": [
+            "A pending culture alone",
+            "432 neutrophils/mm³",
+            "A high albumin gradient alone",
+            "Clear fluid appearance"
+          ],
+          "correcta": 1,
+          "explicacion": "The calculated neutrophil count exceeds the 250/mm³ threshold for spontaneous bacterial peritonitis.",
+          "descarte_distractores": [
+            "Therapy need not await culture growth.",
+            "This suggests portal hypertension.",
+            "Appearance does not exclude infection."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c012_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "He has no recent admissions, antibiotic exposure or resistance risk. Which initial IV antibiotic is appropriate where local susceptibility is high?",
+          "opciones": [
+            "Vancomycin alone",
+            "Cefotaxime",
+            "Metronidazole alone",
+            "Azithromycin alone"
+          ],
+          "correcta": 1,
+          "explicacion": "A third-generation cephalosporin covers typical susceptible community-acquired enteric organisms.",
+          "descarte_distractores": [
+            "It misses enteric gram-negative rods.",
+            "It omits common aerobic pathogens.",
+            "It provides unreliable enteric coverage."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c013",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "gastrointestinal",
+      "subtema": "Bloody diarrhea and urgency",
+      "alto_rendimiento": true,
+      "guia_ref": "Ulcerative Colitis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/gastrointestinal-disorders/inflammatory-bowel-disease-ibd/ulcerative-colitis"
+      ],
+      "etiquetas": [],
+      "vineta": "A 31-year-old has several weeks of bloody stools and tenesmus. Stool infection testing is negative. Endoscopy shows continuous friable mucosa from the rectum through the sigmoid.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c013_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which disease best explains this distribution?",
+          "opciones": [
+            "Crohn disease",
+            "Microscopic colitis",
+            "Irritable bowel syndrome",
+            "Ulcerative colitis"
+          ],
+          "correcta": 3,
+          "explicacion": "Continuous distal mucosal inflammation beginning in the rectum is typical.",
+          "descarte_distractores": [
+            "Skip lesions and deeper ulcers are more typical.",
+            "This usually produces watery diarrhea with normal gross mucosa.",
+            "It does not cause mucosal bleeding."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c013_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which topical agent is appropriate first-line treatment for mild disease of this extent?",
+          "opciones": [
+            "Lidocaine gel",
+            "Mesalamine enema",
+            "Glycerin suppository",
+            "Vancomycin enema"
+          ],
+          "correcta": 1,
+          "explicacion": "Rectal 5-ASA delivers anti-inflammatory treatment to the rectum and sigmoid.",
+          "descarte_distractores": [
+            "Anesthesia does not control inflammation.",
+            "This stimulates evacuation without treating colitis.",
+            "There is no evidence of C difficile infection."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c014",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "renal_urinary",
+      "subtema": "Swelling and foamy urine",
+      "alto_rendimiento": true,
+      "guia_ref": "Overview of Nephrotic Syndrome (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/nephrology/glomerular-disorders/overview-of-nephrotic-syndrome"
+      ],
+      "etiquetas": [],
+      "vineta": "A 44-year-old has pitting edema, albumin 2.0 g/dL, cholesterol 325 mg/dL and urine protein 7 g/day. Sediment contains oval fat bodies without cellular casts.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c014_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which syndrome accounts for the laboratory pattern?",
+          "opciones": [
+            "Acute nephritic syndrome",
+            "Lower urinary infection",
+            "Obstructive uropathy",
+            "Nephrotic syndrome"
+          ],
+          "correcta": 3,
+          "explicacion": "Massive protein loss, hypoalbuminemia and lipiduria indicate glomerular protein leakage.",
+          "descarte_distractores": [
+            "Hematuria and red cell casts would support this.",
+            "Pyuria and dysuria are expected.",
+            "Obstruction rarely causes this degree of proteinuria."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c014_r2",
+          "enfoque": "prognosis",
+          "pregunta": "New flank pain and hematuria develop. Which vascular complication is particularly associated with the underlying disorder?",
+          "opciones": [
+            "Renal vein thrombosis",
+            "Aortic coarctation",
+            "Renal artery aneurysm",
+            "Renal artery stenosis"
+          ],
+          "correcta": 0,
+          "explicacion": "Urinary loss of anticoagulant proteins promotes venous thrombosis, including in renal veins.",
+          "descarte_distractores": [
+            "This is congenital.",
+            "Protein loss does not predispose to aneurysms.",
+            "It usually presents with hypertension."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c015",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "renal_urinary",
+      "subtema": "Rising creatinine after antibiotics",
+      "alto_rendimiento": true,
+      "guia_ref": "Tubulointerstitial Nephritis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/nephrology/tubulointerstitial-diseases/tubulointerstitial-nephritis"
+      ],
+      "etiquetas": [],
+      "vineta": "Ten days after starting a beta-lactam, a patient develops fever, diffuse rash, eosinophilia and acute kidney injury. Urine contains white cell casts and cultures are sterile.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c015_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which lesion is most likely?",
+          "opciones": [
+            "Ureteral stone",
+            "Acute tubular necrosis",
+            "Minimal change disease",
+            "Acute interstitial nephritis"
+          ],
+          "correcta": 3,
+          "explicacion": "A hypersensitivity reaction can produce tubulointerstitial inflammation with sterile pyuria.",
+          "descarte_distractores": [
+            "Colicky pain and hematuria are more likely.",
+            "Muddy brown casts are typical.",
+            "Heavy proteinuria predominates."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c015_r2",
+          "enfoque": "next_step",
+          "pregunta": "The original infection has resolved. Which action directly addresses the suspected cause?",
+          "opciones": [
+            "Begin long-term dialysis routinely",
+            "Stop the implicated antibiotic",
+            "Restrict dietary protein alone",
+            "Double the antibiotic dose"
+          ],
+          "correcta": 1,
+          "explicacion": "Early withdrawal of the offending drug promotes renal recovery.",
+          "descarte_distractores": [
+            "No urgent dialysis indication is described.",
+            "This does not remove the trigger.",
+            "More exposure can worsen injury."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c016",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "renal_urinary",
+      "subtema": "Recurrent calcium phosphate stones",
+      "alto_rendimiento": true,
+      "guia_ref": "Renal Tubular Acidosis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/nephrology/renal-transport-abnormalities/renal-tubular-acidosis"
+      ],
+      "etiquetas": [],
+      "vineta": "A woman with Sjögren syndrome has recurrent stones, potassium 3.0, chloride 114, sodium 140 and bicarbonate 16 mEq/L. Urine pH is 6.6 despite systemic acidosis. Culture is negative.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c016_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which acid-base disorder is most likely?",
+          "opciones": [
+            "Lactic acidosis",
+            "Distal renal tubular acidosis",
+            "Chronic vomiting",
+            "Type 4 renal tubular acidosis"
+          ],
+          "correcta": 1,
+          "explicacion": "Inability to acidify urine during normal-gap acidosis favors distal RTA and promotes stones.",
+          "descarte_distractores": [
+            "The anion gap is normal at 10.",
+            "Gastric acid loss produces alkalosis.",
+            "Potassium usually rises."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c016_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "With preserved filtration, which oral therapy addresses both acidosis and stone risk?",
+          "opciones": [
+            "Potassium chloride alone",
+            "Ammonium chloride",
+            "Potassium citrate",
+            "Acetazolamide"
+          ],
+          "correcta": 2,
+          "explicacion": "Citrate supplies alkali, corrects potassium depletion and inhibits calcium crystallization.",
+          "descarte_distractores": [
+            "It provides no alkali.",
+            "It adds an acid load.",
+            "It increases bicarbonate wasting."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c017",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "blood_lymph",
+      "subtema": "Jaundice and spherocytes",
+      "alto_rendimiento": true,
+      "guia_ref": "Autoimmune Hemolytic Anemia (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hematology/anemias-caused-by-hemolysis/autoimmune-hemolytic-anemia"
+      ],
+      "etiquetas": [],
+      "vineta": "A 56-year-old with lupus has fatigue, indirect hyperbilirubinemia, reticulocytosis and low haptoglobin. Smear shows spherocytes without fragments.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c017_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which test distinguishes immune hemolysis from hereditary spherocytosis?",
+          "opciones": [
+            "Serum ferritin",
+            "Hemoglobin electrophoresis",
+            "Reticulocyte count alone",
+            "Direct antiglobulin test"
+          ],
+          "correcta": 3,
+          "explicacion": "The test detects immunoglobulin or complement bound to circulating red cells.",
+          "descarte_distractores": [
+            "It reflects iron stores.",
+            "It detects hemoglobin variants.",
+            "Both disorders stimulate production."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c017_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Her cells are coated with IgG active at body temperature. Which initial disease-directed therapy is appropriate for symptomatic anemia?",
+          "opciones": [
+            "Oral iron alone",
+            "Vitamin K",
+            "Prednisone",
+            "Cold avoidance alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Glucocorticoids reduce immune clearance in warm antibody hemolysis.",
+          "descarte_distractores": [
+            "Iron deficiency is not established.",
+            "It affects clotting factor synthesis.",
+            "That strategy targets cold agglutinins."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c018",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "blood_lymph",
+      "subtema": "Back pain with a protein gap",
+      "alto_rendimiento": true,
+      "guia_ref": "Multiple Myeloma (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hematology/plasma-cell-disorders/multiple-myeloma"
+      ],
+      "etiquetas": [],
+      "vineta": "A 69-year-old has persistent back pain, normocytic anemia, renal impairment, calcium 12 mg/dL, high total protein and several lytic lesions.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c018_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which blood studies best evaluate the suspected secretory process?",
+          "opciones": [
+            "CEA and CA 19-9",
+            "Electrophoresis, immunofixation and free light chains",
+            "Parathyroid hormone alone",
+            "Serum iron, transferrin saturation and total iron binding capacity"
+          ],
+          "correcta": 1,
+          "explicacion": "These identify and characterize monoclonal proteins including light-chain disease.",
+          "descarte_distractores": [
+            "These lack specificity for plasma cell disease.",
+            "This misses a clonal protein disorder.",
+            "These assess iron availability."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c018_r2",
+          "enfoque": "next_step",
+          "pregunta": "A monoclonal spike is detected. Which specimen best quantifies the clonal plasma cell burden?",
+          "opciones": [
+            "Urine sediment",
+            "Lumbar CSF sample",
+            "Peripheral blood smear alone",
+            "Bone marrow aspirate and biopsy"
+          ],
+          "correcta": 3,
+          "explicacion": "Marrow evaluation measures plasma cell infiltration and permits cytogenetic analysis.",
+          "descarte_distractores": [
+            "It cannot quantify marrow infiltration.",
+            "CNS disease is not suggested.",
+            "Plasma cells may remain in marrow."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c019",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "blood_lymph",
+      "subtema": "Gait instability with macrocytosis",
+      "alto_rendimiento": true,
+      "guia_ref": "Vitamin B12 Deficiency (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-b12-deficiency"
+      ],
+      "etiquetas": [],
+      "vineta": "A vegan patient without supplementation has glossitis, MCV 112 fL, hypersegmented neutrophils, impaired vibration sense and borderline low serum cobalamin. Renal function is normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c019_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which elevated metabolite favors cobalamin deficiency over isolated folate deficiency?",
+          "opciones": [
+            "Methylmalonic acid",
+            "Indirect bilirubin",
+            "Homocysteine",
+            "Lactate dehydrogenase"
+          ],
+          "correcta": 0,
+          "explicacion": "Cobalamin deficiency impairs methylmalonyl-CoA metabolism. Folate deficiency spares this pathway.",
+          "descarte_distractores": [
+            "Both can cause ineffective erythropoiesis.",
+            "Both deficiencies raise it.",
+            "Both may elevate LDH."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c019_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which treatment should begin promptly given the neurologic findings?",
+          "opciones": [
+            "Folic acid alone",
+            "Pyridoxine alone",
+            "Parenteral vitamin B12",
+            "Ferrous sulfate"
+          ],
+          "correcta": 2,
+          "explicacion": "Prompt reliable replacement reduces the risk of permanent cord injury.",
+          "descarte_distractores": [
+            "Anemia may improve while neurologic injury progresses.",
+            "It does not restore cobalamin-dependent reactions.",
+            "It treats iron deficiency."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c020",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "musculoskeletal",
+      "subtema": "Morning stiffness in both hands",
+      "alto_rendimiento": true,
+      "guia_ref": "Rheumatoid Arthritis (RA) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/joint-disorders/rheumatoid-arthritis-ra"
+      ],
+      "etiquetas": [],
+      "vineta": "A 43-year-old has four months of symmetric swollen MCP and PIP joints, two hours of morning stiffness and elevated CRP. Distal finger joints are spared.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c020_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which antibody most specifically supports the leading diagnosis?",
+          "opciones": [
+            "Anti-CCP",
+            "Anti-centromere",
+            "Rheumatoid factor",
+            "ANA"
+          ],
+          "correcta": 0,
+          "explicacion": "Citrullinated peptide antibodies are highly specific for rheumatoid arthritis in this setting.",
+          "descarte_distractores": [
+            "It suggests limited systemic sclerosis.",
+            "It also occurs in infections and other conditions.",
+            "It occurs across many autoimmune disorders."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c020_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Disease activity is high. Pregnancy and contraindications are excluded. Which initial conventional agent can prevent joint damage?",
+          "opciones": [
+            "Naproxen",
+            "Acetaminophen",
+            "Methotrexate",
+            "Colchicine"
+          ],
+          "correcta": 2,
+          "explicacion": "Methotrexate is an anchor disease-modifying drug for active rheumatoid arthritis.",
+          "descarte_distractores": [
+            "Symptom control alone does not prevent erosions.",
+            "It provides analgesia alone.",
+            "It is primarily used for crystal inflammation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c021",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "musculoskeletal",
+      "subtema": "Recurrent great toe swelling",
+      "alto_rendimiento": true,
+      "guia_ref": "Gout (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/crystal-induced-arthritides/gout"
+      ],
+      "etiquetas": [],
+      "vineta": "A 52-year-old has a fourth acute attack of first MTP pain in one year. Aspirated fluid is sterile on culture and contains intracellular crystals.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c021_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which microscopy pattern is characteristic of the leading diagnosis?",
+          "opciones": [
+            "Needles with strong negative birefringence",
+            "Flat plates with notched corners",
+            "Envelopes with positive birefringence",
+            "Rhomboids with weak positive birefringence"
+          ],
+          "correcta": 0,
+          "explicacion": "Monosodium urate crystals are needle-shaped and negatively birefringent.",
+          "descarte_distractores": [
+            "These suggest cholesterol.",
+            "These favor calcium oxalate.",
+            "These indicate calcium pyrophosphate."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c021_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which long-term agent lowers serum urate production to prevent further attacks?",
+          "opciones": [
+            "Colchicine",
+            "Allopurinol",
+            "Probenecid",
+            "Indomethacin"
+          ],
+          "correcta": 1,
+          "explicacion": "Xanthine oxidase inhibition reduces urate synthesis in recurrent gout.",
+          "descarte_distractores": [
+            "It suppresses inflammation without lowering urate.",
+            "It increases urinary urate excretion.",
+            "It relieves acute inflammation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c022",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "nervous",
+      "subtema": "Double vision late in the day",
+      "alto_rendimiento": true,
+      "guia_ref": "Myasthenia Gravis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/myasthenia-gravis"
+      ],
+      "etiquetas": [],
+      "vineta": "A 30-year-old develops ptosis after sustained upgaze and jaw fatigue during dinner. Symptoms improve with rest. Pupils, sensation and reflexes are normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c022_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which serum test is appropriate first for this pattern of weakness?",
+          "opciones": [
+            "Aquaporin-4 antibodies",
+            "Anti-Jo-1 antibodies",
+            "Acetylcholine receptor antibodies",
+            "P/Q calcium channel antibodies"
+          ],
+          "correcta": 2,
+          "explicacion": "Fatigable ocular and bulbar weakness suggests autoimmune myasthenia gravis.",
+          "descarte_distractores": [
+            "These suggest optic neuritis or myelitis.",
+            "Inflammatory myopathy usually spares ocular muscles.",
+            "These favor proximal weakness with reduced reflexes and facilitation."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c022_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which oral drug provides rapid symptomatic improvement in stable disease without respiratory compromise?",
+          "opciones": [
+            "Baclofen",
+            "Azathioprine",
+            "Levodopa",
+            "Pyridostigmine"
+          ],
+          "correcta": 3,
+          "explicacion": "Reversible cholinesterase inhibition improves transmission at the neuromuscular junction.",
+          "descarte_distractores": [
+            "It reduces spasticity.",
+            "Its immunosuppressive benefit is delayed.",
+            "It targets dopamine deficiency."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckmedicine_c023",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "nervous",
+      "subtema": "Trouble initiating steps",
+      "alto_rendimiento": true,
+      "guia_ref": "Normal Pressure Hydrocephalus (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/neurologic-disorders/delirium-and-dementia/normal-pressure-hydrocephalus"
+      ],
+      "etiquetas": [],
+      "vineta": "A 74-year-old has progressive difficulty initiating gait followed by urinary urgency and executive dysfunction. MRI shows enlarged ventricles disproportionate to cortical atrophy without a mass.",
+      "reactivos": [
+        {
+          "id": "usmle_ckmedicine_c023_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which procedure can help predict benefit from CSF diversion?",
+          "opciones": [
+            "CSF tap test with gait assessment",
+            "Nerve conduction studies",
+            "Carotid angiography",
+            "Continuous video electroencephalography"
+          ],
+          "correcta": 0,
+          "explicacion": "Short-term gait improvement after CSF removal supports potential shunt responsiveness.",
+          "descarte_distractores": [
+            "These test peripheral nerve function.",
+            "It evaluates arterial narrowing.",
+            "It detects seizure activity."
+          ]
+        },
+        {
+          "id": "usmle_ckmedicine_c023_r2",
+          "enfoque": "management",
+          "pregunta": "Gait improves substantially after drainage. Which treatment offers sustained CSF diversion?",
+          "opciones": [
+            "Levodopa therapy",
+            "Carotid endarterectomy",
+            "Ventriculoperitoneal shunt",
+            "Oxybutynin alone"
+          ],
+          "correcta": 2,
+          "explicacion": "A shunt provides ongoing drainage for selected patients with normal pressure hydrocephalus.",
+          "descarte_distractores": [
+            "It targets parkinsonian dopaminergic deficits.",
+            "It cannot alter CSF flow.",
+            "It addresses bladder symptoms only."
+          ]
+        }
+      ]
+    }
+  ]
+}

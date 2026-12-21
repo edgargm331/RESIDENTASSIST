@@ -1,6 +1,6 @@
 # Índice consolidado de marcas `POR PRECISAR`
 
-> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-19. No editar a mano.
+> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-20. No editar a mano.
 > Propósito: ofrecer al Dr. Garduño un tablero único de todos los pendientes clínicos y de citas antes de aprobar módulos (`docs/DECISIONES-MEDICO.md`).
 
 ## Resumen global
@@ -9,7 +9,7 @@
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 498 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
 | Resident Study | 15 módulos (120 temas) | 0 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
-| Bancos de preguntas (ENARM / USMLE / MIR) | 44 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
+| Bancos de preguntas (ENARM / USMLE / MIR) | 51 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
 | **Total plataforma** | — | **498** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
@@ -62,6 +62,13 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | usmle | `obgyn.json` | casos | borrador | 0 | [obgyn.md](revision-usmle/obgyn.md) |
 | usmle | `psych.json` | casos | borrador | 0 | [psych.md](revision-usmle/psych.md) |
 | usmle | `surg.json` | casos | borrador | 0 | [surg.md](revision-usmle/surg.md) |
+| usmle | `ckacute.json` | casos | borrador | 0 | [ckacute.md](revision-usmle/ckacute.md) |
+| usmle | `ckmedicine.json` | casos | borrador | 0 | [ckmedicine.md](revision-usmle/ckmedicine.md) |
+| usmle | `ckclinic.json` | casos | borrador | 0 | [ckclinic.md](revision-usmle/ckclinic.md) |
+| usmle | `ckpediatrics.json` | casos | borrador | 0 | [ckpediatrics.md](revision-usmle/ckpediatrics.md) |
+| usmle | `ckobstetrics.json` | casos | borrador | 0 | [ckobstetrics.md](revision-usmle/ckobstetrics.md) |
+| usmle | `ckpsychiatry.json` | casos | borrador | 0 | [ckpsychiatry.md](revision-usmle/ckpsychiatry.md) |
+| usmle | `cksurgery.json` | casos | borrador | 0 | [cksurgery.md](revision-usmle/cksurgery.md) |
 | usmle | `step1.json` | casos | borrador | 0 | [step1.md](revision-usmle/step1.md) |
 | usmle | `stepcardio.json` | casos | borrador | 0 | [stepcardio.md](revision-usmle/stepcardio.md) |
 | usmle | `stepvisceral.json` | casos | borrador | 0 | [stepvisceral.md](revision-usmle/stepvisceral.md) |

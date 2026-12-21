@@ -208,11 +208,11 @@ window.RA_SELFTEST["usmle"] = function (__raAmbito) {
           const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
           return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
         });
-        await t("75. Step 1 real cubre los 18 sistemas y conserva los 40 reactivos de Step 2 CK aparte", () => {
+        await t("75. Step 1 real cubre los 18 sistemas y mantiene los 316 reactivos de Step 2 CK aparte", () => {
           const cs = S.D.casos.filter((c) => c.step === "1");
           return new Set(cs.map((c) => c.sistema)).size === 18 &&
             cs.every((c) => c.reactivos.length <= 2) &&
-            S.D.casos.filter((c) => c.step === "2ck").reduce((n, c) => n + c.reactivos.length, 0) === 40 &&
+            S.D.casos.filter((c) => c.step === "2ck").reduce((n, c) => n + c.reactivos.length, 0) === 316 &&
             disponibles(S.D, "s1_etica") >= 20 && disponibles(S.D, "s1_mecanismo") >= 20;
         });
         await t("76. Step 1 real arma bloques de 20 sin duplicar preguntas ni separar viñetas", () => {
@@ -243,7 +243,23 @@ window.RA_SELFTEST["usmle"] = function (__raAmbito) {
             disponibles(S.D, "s1_b") === 280 && new Set(items.map((it) => S.D.rx[it.rid].c.formulario || "A")).size === 2 &&
             new Set(S.D.casos.filter((c) => c.formulario === "B").map((c) => c.sistema)).size === 18;
         });
-        await t("79. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("79. Step 2 CK incluye 175 casos y 316 preguntas en 16 bloques de 19 o 20", () => {
+          const items = armarSimulacro(S.D, "completo", 316, mulberry32(33));
+          const lim = limitesBloques(items, 16, 20);
+          return items.length === 316 && new Set(items.map((x) => x.rid)).size === 316 &&
+            new Set(items.map((x) => x.c)).size === 175 && lim.length === 17 &&
+            lim.slice(1).every((b, i) => [19, 20].includes(b - lim[i])) &&
+            items.every((x) => S.D.rx[x.rid].c.step === "2ck");
+        });
+        await t("80. Step 2 CK completa el medio día, el bloque y los especiales sin repetir ni cortar casos", () => {
+          return ["medio", "bloque", "etica", "urg"].every((modo) => {
+            const items = armarSimulacro(S.D, modo, MODOS[modo].n, mulberry32(7));
+            return items.length === MODOS[modo].n && new Set(items.map((x) => x.rid)).size === items.length &&
+              items.every((x, i) => S.D.caso[x.c].reactivos.length === 1 ||
+                (items[i - 1] && items[i - 1].c === x.c) || (items[i + 1] && items[i + 1].c === x.c));
+          });
+        });
+        await t("81. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === USMLE_CFG.tests && Number(h) === USMLE_CFG.tests && out.length + 1 === USMLE_CFG.tests;

@@ -12,7 +12,7 @@ const step1 = casos.filter(c => c.step === "1");
 const nuevos = bancos.filter(b => b.modulo.startsWith("step") && b.modulo !== "stepone");
 const normalizar = s => s.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
 
-test("Step 1 cubre 18 sistemas sin duplicar viñetas ni alterar la cantidad de preguntas de Step 2 CK", () => {
+test("Step 1 cubre 18 sistemas sin duplicar viñetas y conserva los bancos originales de Step 2 CK", () => {
   assert.deepEqual(schema.validarIndice(ix), []);
   for (const b of bancos) assert.deepEqual(schema.validarBanco(b), []);
   assert.deepEqual(schema.validarConjunto(bancos), []);
@@ -20,7 +20,8 @@ test("Step 1 cubre 18 sistemas sin duplicar viñetas ni alterar la cantidad de p
   assert.equal(step1.flatMap(c => c.reactivos).length, 560);
   assert.equal(new Set(step1.map(c => normalizar(c.vineta))).size, step1.length);
   assert.deepEqual(new Set(step1.map(c => c.sistema)), new Set(schema.SISTEMAS));
-  const ck = casos.filter(c => c.step === "2ck");
+  const ck = bancos.filter(b => ["med", "peds", "obgyn", "psych", "surg"].includes(b.modulo)).flatMap(b => b.casos);
+  assert.ok(ck.every(c => c.step === "2ck"));
   assert.equal(ck.length, 37);
   assert.equal(ck.flatMap(c => c.reactivos).length, 40);
 });

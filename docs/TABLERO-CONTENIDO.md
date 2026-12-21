@@ -1,6 +1,6 @@
 # Tablero de revisión de contenido
 
-> Generado con `python herramientas/tablero_contenido.py` el 2026-12-19. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
+> Generado con `python herramientas/tablero_contenido.py` el 2026-12-20. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
 > Definición de terminado: `docs/PLAN-MAESTRO.md` b). Solo el médico aprueba.
 
 ## Resident Study (temas por especialidad)
@@ -45,6 +45,13 @@
 | enarm | `vol7-enarm.json` | borrador | 50 | 100 | 0 |
 | enarm | `vol8-enarm.json` | borrador | 50 | 100 | 0 |
 | enarm | `vol9-enarm.json` | borrador | 50 | 100 | 0 |
+| usmle | `ckacute.json` | borrador | 23 | 46 | 0 |
+| usmle | `ckclinic.json` | borrador | 23 | 46 | 0 |
+| usmle | `ckmedicine.json` | borrador | 23 | 46 | 0 |
+| usmle | `ckobstetrics.json` | borrador | 18 | 36 | 0 |
+| usmle | `ckpediatrics.json` | borrador | 26 | 52 | 0 |
+| usmle | `ckpsychiatry.json` | borrador | 14 | 28 | 0 |
+| usmle | `cksurgery.json` | borrador | 11 | 22 | 0 |
 | usmle | `med.json` | borrador | 18 | 20 | 0 |
 | usmle | `obgyn.json` | borrador | 5 | 5 | 0 |
 | usmle | `peds.json` | borrador | 7 | 8 | 0 |

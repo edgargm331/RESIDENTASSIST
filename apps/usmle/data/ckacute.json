@@ -1,0 +1,1253 @@
+{
+  "schema_version": "1.0",
+  "modulo": "ckacute",
+  "titulo": "Step 2 CK · Acute Care",
+  "autor_responsable": "USMLE Assist editorial team",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos": [
+    {
+      "id": "usmle_ckacute_c001",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "cardiovascular",
+      "subtema": "Abrupt pain between the shoulders",
+      "alto_rendimiento": true,
+      "guia_ref": "Aortic Dissection (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/diseases-of-the-aorta-and-its-branches/aortic-dissection"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 61-year-old with hypertension has chest pain maximal at onset, a weaker left radial pulse and a widened mediastinum. BP is 196/94 mm Hg and pulse is 108/min. He is stable for transport.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c001_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which study best maps the extent of the suspected lesion?",
+          "opciones": [
+            "CT angiography of the aorta",
+            "Coronary angiography",
+            "Ventilation-perfusion scan",
+            "Exercise ECG"
+          ],
+          "correcta": 0,
+          "explicacion": "Pulse asymmetry and mediastinal widening suggest dissection. CTA delineates the flap and branch involvement.",
+          "descarte_distractores": [
+            "This targets coronary lumens.",
+            "Embolism would not explain the pulse deficit.",
+            "Stress could worsen aortic injury."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c001_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which IV agent should precede vasodilator therapy if there are no contraindications?",
+          "opciones": [
+            "Esmolol",
+            "Dobutamine",
+            "Hydralazine",
+            "Nitroprusside alone"
+          ],
+          "correcta": 0,
+          "explicacion": "Short-acting beta blockade lowers heart rate and aortic shear while surgery is arranged.",
+          "descarte_distractores": [
+            "Increased contractility raises wall stress.",
+            "Reflex tachycardia increases shear.",
+            "Unopposed vasodilation can accelerate the pulse."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c002",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "cardiovascular",
+      "subtema": "Collapse after an invasive procedure",
+      "alto_rendimiento": true,
+      "guia_ref": "Cardiac Tamponade (MSD Manual Professional) · Pericarditis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/thoracic-trauma/cardiac-tamponade",
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/myocarditis-and-pericarditis/pericarditis"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "Soon after a cardiac procedure, a woman becomes dyspneic. BP is 72/50 mm Hg. Neck veins are distended, lungs are clear bilaterally and heart sounds are distant.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c002_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which bedside finding would most strongly support the suspected cause of shock?",
+          "opciones": [
+            "Effusion with diastolic RV collapse",
+            "Diffuse bilateral B-lines on lung ultrasound",
+            "A markedly collapsible inferior vena cava",
+            "Isolated right ventricular dilation"
+          ],
+          "correcta": 0,
+          "explicacion": "High pericardial pressure impairs filling of the low-pressure right heart.",
+          "descarte_distractores": [
+            "These suggest interstitial edema.",
+            "This favors low filling pressure.",
+            "This favors acute pulmonary vascular overload."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c002_r2",
+          "enfoque": "next_step",
+          "pregunta": "Echo confirms a compressive effusion. Which intervention directly restores filling?",
+          "opciones": [
+            "Pleural decompression",
+            "Urgent pericardial drainage",
+            "IV furosemide",
+            "Fluid restriction"
+          ],
+          "correcta": 1,
+          "explicacion": "Removing fluid relieves external compression and improves stroke volume.",
+          "descarte_distractores": [
+            "The collection surrounds the heart.",
+            "Preload would fall further.",
+            "Reduced venous return worsens shock."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c003",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "cardiovascular",
+      "subtema": "Palpitations at the office",
+      "alto_rendimiento": true,
+      "guia_ref": "Reentrant (Paroxysmal) Supraventricular Tachycardias (PSVT) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/reentrant-paroxysmal-supraventricular-tachycardias-psvt"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 26-year-old has abrupt palpitations and a regular narrow-complex rhythm at 184/min with no visible preceding P waves. BP is 124/76 mm Hg. She has no chest pain or dyspnea.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c003_r1",
+          "enfoque": "next_step",
+          "pregunta": "Which bedside maneuver should be tried first?",
+          "opciones": [
+            "Brisk walking",
+            "Synchronized shock",
+            "Precordial thump",
+            "Modified Valsalva"
+          ],
+          "correcta": 3,
+          "explicacion": "Increased vagal tone can interrupt an AV node-dependent reentry circuit in a stable patient.",
+          "descarte_distractores": [
+            "Sympathetic activation may sustain tachycardia.",
+            "Reserve urgent shock for instability.",
+            "This is inappropriate for a stable perfusing rhythm."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c003_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "The rhythm persists. Which rapid IV bolus can terminate this circuit?",
+          "opciones": [
+            "Digoxin",
+            "Atropine",
+            "Lidocaine",
+            "Adenosine"
+          ],
+          "correcta": 3,
+          "explicacion": "Transient AV nodal block interrupts common reentrant SVTs.",
+          "descarte_distractores": [
+            "Its onset is too slow for immediate conversion.",
+            "Vagal inhibition promotes conduction.",
+            "It primarily targets ventricular arrhythmias."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c004",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "cardiovascular",
+      "subtema": "Sudden dizziness during rehabilitation",
+      "alto_rendimiento": true,
+      "guia_ref": "Ventricular Tachycardia (VT) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/ventricular-tachycardia-vt"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A man with a remote anterior infarct becomes confused. BP is 68/42 mm Hg with a palpable pulse. Monitoring shows a regular wide-complex rhythm at 190/min, independent P waves and occasional capture beats.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c004_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which rhythm best accounts for the capture beats?",
+          "opciones": [
+            "Atrial flutter with aberrancy",
+            "Torsades de pointes",
+            "Ventricular fibrillation",
+            "Monomorphic ventricular tachycardia"
+          ],
+          "correcta": 3,
+          "explicacion": "A ventricular focus independent of atrial activity permits occasional conducted beats.",
+          "descarte_distractores": [
+            "This usually retains an atrioventricular relationship.",
+            "QRS morphology would vary cyclically.",
+            "There would be no organized pulse."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c004_r2",
+          "enfoque": "management",
+          "pregunta": "Which immediate intervention is indicated while the pulse persists?",
+          "opciones": [
+            "Oral metoprolol",
+            "Chest compressions alone",
+            "Synchronized cardioversion",
+            "Amiodarone infusion alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Hypotension and encephalopathy require prompt synchronized shock for organized monomorphic tachycardia.",
+          "descarte_distractores": [
+            "Absorption is too slow in shock.",
+            "The patient still has a pulse.",
+            "Drug infusion would delay electrical conversion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c005",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "cardiovascular",
+      "subtema": "Recurrent fainting at rest",
+      "alto_rendimiento": true,
+      "guia_ref": "Atrioventricular Block (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/specific-cardiac-arrhythmias/atrioventricular-block"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 77-year-old has recurrent syncope. ECG shows regular P waves at 85/min and regular QRS complexes at 32/min with no consistent PR interval. Electrolytes and troponin are normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c005_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which conduction disturbance is present?",
+          "opciones": [
+            "Mobitz I block",
+            "Complete AV block",
+            "First-degree AV block",
+            "Sinus arrest"
+          ],
+          "correcta": 1,
+          "explicacion": "Independent atrial and slower ventricular rhythms indicate failure of AV conduction.",
+          "descarte_distractores": [
+            "Progressive PR prolongation precedes a dropped beat.",
+            "Each P wave would conduct.",
+            "Atrial impulses would pause."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c005_r2",
+          "enfoque": "management",
+          "pregunta": "After temporary stabilization, no reversible cause is found. What prevents recurrent bradycardic syncope?",
+          "opciones": [
+            "Daily verapamil",
+            "Atrial flutter ablation",
+            "Long-term atropine",
+            "Permanent pacemaker"
+          ],
+          "correcta": 3,
+          "explicacion": "Persistent acquired complete block requires a reliable ventricular rate.",
+          "descarte_distractores": [
+            "AV conduction could deteriorate.",
+            "There is no flutter circuit.",
+            "Its effect is brief and unreliable in distal block."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c006",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "respiratory",
+      "subtema": "Deterioration on a ventilator",
+      "alto_rendimiento": true,
+      "guia_ref": "Tension Pneumothorax (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/thoracic-trauma/tension-pneumothorax"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "After subclavian catheter placement, a ventilated patient suddenly becomes hypotensive and hypoxemic. Airway pressures rise, the left chest is hyperresonant and breath sounds are absent on that side.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c006_r1",
+          "enfoque": "next_step",
+          "pregunta": "Which action takes priority if a needle kit is immediately available and a chest tube is being prepared?",
+          "opciones": [
+            "Pericardiocentesis",
+            "Immediate portable chest radiograph",
+            "Increase PEEP",
+            "Left needle decompression"
+          ],
+          "correcta": 3,
+          "explicacion": "A pressurized pleural air collection obstructs venous return. Waiting for imaging risks arrest.",
+          "descarte_distractores": [
+            "Cardiac compression alone cannot explain unilateral hyperresonance.",
+            "Confirmation would delay pressure relief.",
+            "Positive pressure can expand trapped air."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c006_r2",
+          "enfoque": "next_step",
+          "pregunta": "Blood pressure improves after air escapes. What should follow to maintain decompression?",
+          "opciones": [
+            "Immediate extubation",
+            "Tube thoracostomy",
+            "Remove the central line alone",
+            "Bronchoscopic suction"
+          ],
+          "correcta": 1,
+          "explicacion": "Continuous pleural drainage prevents recurrent tension during positive-pressure ventilation.",
+          "descarte_distractores": [
+            "An ongoing pleural leak can persist.",
+            "Removal does not evacuate pleural air.",
+            "The air is outside the bronchial tree."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c007",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "respiratory",
+      "subtema": "Wheezing after a cold",
+      "alto_rendimiento": true,
+      "guia_ref": "Treatment of Acute Asthma Exacerbations (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pulmonary-disorders/asthma-and-related-disorders/treatment-of-acute-asthma-exacerbations"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 22-year-old with asthma speaks in short phrases after two days of worsening wheeze. Peak flow is 38% of her personal best. Oxygen and monitoring have begun.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c007_r1",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which inhaled drug provides rapid relief during this severe attack?",
+          "opciones": [
+            "Fluticasone alone",
+            "Albuterol",
+            "Salmeterol alone",
+            "Tiotropium alone"
+          ],
+          "correcta": 1,
+          "explicacion": "Short-acting beta agonism rapidly reverses bronchial smooth muscle constriction.",
+          "descarte_distractores": [
+            "Steroid effects are delayed.",
+            "This maintenance agent has slow onset.",
+            "This long-acting controller is unsuitable for rescue."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c007_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "She still wheezes after repeated bronchodilators and can swallow. Which early addition reduces relapse?",
+          "opciones": [
+            "Oral codeine",
+            "Oral theophylline",
+            "Oral prednisone",
+            "Oral azithromycin"
+          ],
+          "correcta": 2,
+          "explicacion": "Systemic corticosteroids suppress ongoing airway inflammation after a severe exacerbation.",
+          "descarte_distractores": [
+            "Respiratory suppression is hazardous.",
+            "Toxicity limits its role in acute care.",
+            "A viral trigger does not justify routine antibiotics."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c008",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "respiratory",
+      "subtema": "Worsening dyspnea despite nebulizers",
+      "alto_rendimiento": true,
+      "guia_ref": "Treatment of Acute COPD Exacerbation (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pulmonary-disorders/chronic-obstructive-pulmonary-disease-and-related-disorders/treatment-of-acute-copd-exacerbation"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 68-year-old with COPD remains tachypneic after initial treatment. He is alert, cooperative and clearing secretions. BP is stable. Arterial pH is 7.27, PaCO2 68 mm Hg and bicarbonate 30 mEq/L.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c008_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which primary abnormality explains the acidemia?",
+          "opciones": [
+            "Respiratory alkalosis",
+            "Respiratory acidosis",
+            "Metabolic alkalosis",
+            "Metabolic acidosis"
+          ],
+          "correcta": 1,
+          "explicacion": "Retained carbon dioxide lowers pH despite partial bicarbonate compensation.",
+          "descarte_distractores": [
+            "Carbon dioxide would be low.",
+            "A primary bicarbonate rise would raise pH.",
+            "Bicarbonate would fall primarily."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c008_r2",
+          "enfoque": "management",
+          "pregunta": "Which ventilatory strategy is most appropriate now under close monitoring?",
+          "opciones": [
+            "Bilevel noninvasive ventilation",
+            "Immediate tracheostomy",
+            "High-flow oxygen alone",
+            "Sedation without ventilation"
+          ],
+          "correcta": 0,
+          "explicacion": "Inspiratory support improves alveolar ventilation in cooperative patients with hypercapnic acidosis.",
+          "descarte_distractores": [
+            "A surgical airway is unnecessary here.",
+            "Oxygen alone does not correct inadequate ventilation.",
+            "Depressed respiratory drive worsens retention."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c009",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "immune",
+      "subtema": "Collapse at a reception",
+      "alto_rendimiento": true,
+      "guia_ref": "Anaphylaxis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/immunology-allergic-disorders/allergic-autoimmune-and-other-hypersensitivity-disorders/anaphylaxis"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "Minutes after eating shrimp, a 42-year-old develops hives, hoarseness, wheezing and hypotension. She has a pulse. Emergency services have been called.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c009_r1",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which drug and route should be used first?",
+          "opciones": [
+            "IM epinephrine in the lateral thigh",
+            "Oral prednisone",
+            "IV diphenhydramine through a peripheral line",
+            "Inhaled albuterol alone"
+          ],
+          "correcta": 0,
+          "explicacion": "Epinephrine promptly treats vasodilation, airway edema and bronchospasm.",
+          "descarte_distractores": [
+            "Its anti-inflammatory effect is delayed.",
+            "It helps itching but cannot reverse shock.",
+            "This does not treat hypotension."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c009_r2",
+          "enfoque": "management",
+          "pregunta": "After stabilization and observation, which discharge plan best addresses another exposure?",
+          "opciones": [
+            "Try shrimp again at home",
+            "Carry an antihistamine alone",
+            "Daily inhaled corticosteroid before meals",
+            "Autoinjector training and allergy referral"
+          ],
+          "correcta": 3,
+          "explicacion": "Recurrence can be rapid. Teach recognition, immediate self-treatment and avoidance.",
+          "descarte_distractores": [
+            "Unsupervised exposure risks another severe reaction.",
+            "It will not reverse airway compromise.",
+            "This does not prevent systemic allergic reactions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c010",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "multisystem",
+      "subtema": "Headache in two housemates",
+      "alto_rendimiento": true,
+      "guia_ref": "Carbon Monoxide Poisoning (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/carbon-monoxide-poisoning"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "Two tenants wake with nausea and headache during a furnace malfunction. One briefly felt confused. Standard pulse oximetry reads 99% and neither has fever.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c010_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which blood test best identifies the shared exposure?",
+          "opciones": [
+            "Serum cholinesterase",
+            "Arterial oxygen tension alone",
+            "Serum ethanol",
+            "Carboxyhemoglobin by co-oximetry"
+          ],
+          "correcta": 3,
+          "explicacion": "Standard oximeters can misread carbon monoxide-bound hemoglobin as oxygenated blood.",
+          "descarte_distractores": [
+            "Inhibition typically produces prominent secretions.",
+            "Dissolved oxygen may remain normal.",
+            "It would not readily explain the furnace association."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c010_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "What should be given immediately on removal from the building while testing proceeds?",
+          "opciones": [
+            "Low-flow oxygen only if saturation drops",
+            "Nebulized ipratropium",
+            "IV methylene blue",
+            "100% oxygen by nonrebreather mask"
+          ],
+          "correcta": 3,
+          "explicacion": "High inspired oxygen accelerates carbon monoxide elimination while severity is assessed.",
+          "descarte_distractores": [
+            "The displayed saturation is unreliable.",
+            "Airflow obstruction is not the primary problem.",
+            "This treats methemoglobinemia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c011",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "multisystem",
+      "subtema": "Confusion near the finish line",
+      "alto_rendimiento": true,
+      "guia_ref": "Heatstroke (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/heat-illness/heatstroke"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A runner collapses during a summer race. He is sweating profusely, disoriented and combative. Rectal temperature is 41.3°C and bedside glucose is normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c011_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis accounts for the neurologic dysfunction?",
+          "opciones": [
+            "Heat exhaustion",
+            "Exertional heatstroke",
+            "Heat cramps",
+            "Exercise-associated syncope"
+          ],
+          "correcta": 1,
+          "explicacion": "Severe core hyperthermia with altered mentation defines heatstroke even when sweating persists.",
+          "descarte_distractores": [
+            "Persistent encephalopathy suggests more severe heat injury.",
+            "These cause localized muscle pain.",
+            "Simple syncope resolves quickly when supine."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c011_r2",
+          "enfoque": "management",
+          "pregunta": "With airway protection and a trained team available, which intervention lowers temperature most rapidly?",
+          "opciones": [
+            "Cold-water immersion",
+            "Rest in shade alone",
+            "Oral acetaminophen",
+            "IV antibiotics"
+          ],
+          "correcta": 0,
+          "explicacion": "Rapid conductive cooling limits the duration of thermal organ injury.",
+          "descarte_distractores": [
+            "Passive cooling is too slow.",
+            "The hypothalamic set point is unchanged.",
+            "These do not reverse exertional heat production."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c012",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "nervous",
+      "subtema": "Slow breathing at home",
+      "alto_rendimiento": true,
+      "guia_ref": "Opioid Toxicity and Withdrawal (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/psychiatric-disorders/opioid-use-disorder/opioid-toxicity-and-withdrawal"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A patient taking extended-release morphine is unresponsive with pinpoint pupils, a pulse and four breaths per minute. Bag-mask ventilation has started.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c012_r1",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which antidote should be given now?",
+          "opciones": [
+            "Atropine",
+            "Naloxone",
+            "Physostigmine",
+            "Flumazenil"
+          ],
+          "correcta": 1,
+          "explicacion": "Opioid receptor antagonism reverses the respiratory depression.",
+          "descarte_distractores": [
+            "There are no excess secretions.",
+            "Antimuscarinic poisoning typically dilates pupils.",
+            "It targets benzodiazepines."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c012_r2",
+          "enfoque": "management",
+          "pregunta": "Breathing normalizes but repeatedly slows as each bolus wears off. What is appropriate alongside airway support?",
+          "opciones": [
+            "Home observation with family",
+            "IV naloxone infusion",
+            "IV diazepam",
+            "Gastric lavage"
+          ],
+          "correcta": 1,
+          "explicacion": "Long-acting opioids can outlast repeated antagonist doses.",
+          "descarte_distractores": [
+            "Recurrent apnea is life-threatening.",
+            "Sedation worsens hypoventilation.",
+            "This cannot reverse absorbed drug."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c013",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "gastrointestinal",
+      "subtema": "A single analgesic ingestion",
+      "alto_rendimiento": true,
+      "guia_ref": "Acetaminophen Poisoning (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/acetaminophen-poisoning"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A teenager presents two hours after a witnessed, potentially toxic ingestion of immediate-release acetaminophen alone. She feels well and rapid drug testing is available.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c013_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "When is the earliest useful serum sample for the treatment nomogram?",
+          "opciones": [
+            "On arrival at two hours",
+            "Four hours after ingestion",
+            "Only after jaundice appears",
+            "At three hours"
+          ],
+          "correcta": 1,
+          "explicacion": "Earlier levels may precede complete absorption and underestimate risk.",
+          "descarte_distractores": [
+            "Absorption may be incomplete.",
+            "Liver injury can be clinically silent initially.",
+            "This precedes the validated window."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c013_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "The timed level is above the treatment line with normal aminotransferases. Which drug is indicated?",
+          "opciones": [
+            "Deferoxamine",
+            "Vitamin K alone",
+            "N-acetylcysteine",
+            "Fomepizole alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Early glutathione replenishment prevents hepatic injury before enzyme elevation.",
+          "descarte_distractores": [
+            "It chelates iron.",
+            "It does not detoxify the reactive metabolite.",
+            "This is not standard monotherapy for this ingestion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c014",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "multisystem",
+      "subtema": "Ringing ears and rapid breathing",
+      "alto_rendimiento": true,
+      "guia_ref": "Aspirin and Other Salicylate Poisoning (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/aspirin-and-other-salicylate-poisoning"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 40-year-old has vomiting and tinnitus after taking many aspirin tablets. Arterial pH is 7.46, PaCO2 19 mm Hg and bicarbonate 13 mEq/L. Anion gap is 24.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c014_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which combination best explains these results?",
+          "opciones": [
+            "Pure metabolic acidosis",
+            "Respiratory acidosis and metabolic alkalosis",
+            "Respiratory alkalosis and metabolic acidosis",
+            "Pure metabolic alkalosis"
+          ],
+          "correcta": 2,
+          "explicacion": "Expected compensatory PaCO2 is about 28. The lower value shows additional respiratory stimulation.",
+          "descarte_distractores": [
+            "Compensation alone cannot explain the low PaCO2.",
+            "Both changes would raise bicarbonate.",
+            "Bicarbonate is reduced."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c014_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "With preserved renal function, which infusion promotes urinary elimination of this drug?",
+          "opciones": [
+            "Dextrose alone",
+            "Mannitol",
+            "Ammonium chloride",
+            "Sodium bicarbonate"
+          ],
+          "correcta": 3,
+          "explicacion": "Alkaline urine traps ionized salicylate in the tubule. Potassium must be monitored.",
+          "descarte_distractores": [
+            "It supports glucose needs without alkalinizing urine.",
+            "Forced diuresis alone is ineffective.",
+            "Acidification promotes tissue penetration."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c015",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "endocrine",
+      "subtema": "Vomiting and skin changes",
+      "alto_rendimiento": true,
+      "guia_ref": "Primary Adrenal Insufficiency (Addison Disease) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/adrenal-disorders/primary-adrenal-insufficiency-addison-disease"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A woman with autoimmune thyroid disease has weight loss, dark palmar creases and vomiting. BP is 76/44 mm Hg. Sodium is 122, potassium 5.9 mEq/L and glucose 48 mg/dL.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c015_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which endocrine disorder unifies these findings?",
+          "opciones": [
+            "Primary adrenal insufficiency",
+            "SIADH",
+            "Hyperthyroidism",
+            "Secondary adrenal insufficiency"
+          ],
+          "correcta": 0,
+          "explicacion": "Pigmentation, salt loss and hyperkalemia indicate combined cortisol and aldosterone deficiency.",
+          "descarte_distractores": [
+            "This usually causes euvolemic hyponatremia.",
+            "It cannot explain this mineralocorticoid pattern.",
+            "Aldosterone is usually preserved."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c015_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which treatment should accompany IV saline and dextrose without waiting for hormone results?",
+          "opciones": [
+            "IV hydrocortisone",
+            "IV insulin alone",
+            "Fluid restriction",
+            "Oral fludrocortisone alone"
+          ],
+          "correcta": 0,
+          "explicacion": "Shock from suspected adrenal crisis warrants immediate stress-dose glucocorticoid replacement.",
+          "descarte_distractores": [
+            "This worsens hypoglycemia.",
+            "It aggravates circulatory collapse.",
+            "It provides inadequate glucocorticoid activity."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c016",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "endocrine",
+      "subtema": "Somnolence during a cold spell",
+      "alto_rendimiento": true,
+      "guia_ref": "Hypothyroidism (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/endocrine-and-metabolic-disorders/thyroid-disorders/hypothyroidism"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 74-year-old stopped thyroid replacement months ago. She is obtunded with dry coarse skin, temperature 33°C, pulse 40/min, hypoventilation and delayed reflex relaxation.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c016_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which syndrome most likely explains this presentation?",
+          "opciones": [
+            "Thyroid storm",
+            "Malignant hyperthermia",
+            "Myxedema coma",
+            "Serotonin syndrome"
+          ],
+          "correcta": 2,
+          "explicacion": "Profound thyroid hormone deficiency slows thermoregulation, ventilation and reflexes.",
+          "descarte_distractores": [
+            "Fever and tachycardia are expected.",
+            "There is no anesthetic trigger.",
+            "Clonus and hyperreflexia are typical."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c016_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "After respiratory support and empiric hydrocortisone, what replacement is indicated?",
+          "opciones": [
+            "IV iodine alone",
+            "Oral propranolol",
+            "IV levothyroxine",
+            "Oral methimazole"
+          ],
+          "correcta": 2,
+          "explicacion": "Severe decompensation requires prompt thyroid replacement with reliable absorption.",
+          "descarte_distractores": [
+            "It does not restore circulating thyroid hormone.",
+            "It would worsen bradycardia.",
+            "This blocks hormone production."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c017",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "nervous",
+      "subtema": "Persistent convulsions",
+      "alto_rendimiento": true,
+      "guia_ref": "Seizure Disorders (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/neurologic-disorders/seizure-disorders/seizure-disorders"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 34-year-old has continuous generalized tonic-clonic movements for eight minutes. Glucose is normal. Airway support, monitoring and IV access are established.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c017_r1",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which IV agent is appropriate first to abort this episode?",
+          "opciones": [
+            "Haloperidol",
+            "Mannitol",
+            "Lorazepam",
+            "Ethosuximide"
+          ],
+          "correcta": 2,
+          "explicacion": "Convulsions beyond five minutes require rapid benzodiazepine therapy.",
+          "descarte_distractores": [
+            "It can lower seizure threshold.",
+            "There is no evidence of herniation.",
+            "It targets absence seizures."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c017_r2",
+          "enfoque": "next_step",
+          "pregunta": "Adequate initial benzodiazepine therapy fails. Which IV loading agent is appropriate next?",
+          "opciones": [
+            "IV flumazenil",
+            "Levetiracetam",
+            "Oral lamotrigine",
+            "Oral gabapentin"
+          ],
+          "correcta": 1,
+          "explicacion": "An IV antiseizure load is indicated for persistent convulsive status after benzodiazepines.",
+          "descarte_distractores": [
+            "It reverses the anticonvulsant effect.",
+            "It needs slow titration.",
+            "Oral absorption is too slow."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c018",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "nervous",
+      "subtema": "Headache while lifting",
+      "alto_rendimiento": true,
+      "guia_ref": "Subarachnoid Hemorrhage (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/neurologic-disorders/stroke/subarachnoid-hemorrhage"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 51-year-old develops maximal headache within seconds during exercise. She vomits, briefly loses consciousness and has neck stiffness 45 minutes later.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c018_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which study should be obtained immediately to look for acute intracranial blood?",
+          "opciones": [
+            "Carotid ultrasound",
+            "Noncontrast head CT",
+            "Elective cervical MRI",
+            "EEG"
+          ],
+          "correcta": 1,
+          "explicacion": "Early CT rapidly detects subarachnoid blood after thunderclap headache.",
+          "descarte_distractores": [
+            "This cannot visualize cisternal blood.",
+            "The abrupt headache suggests an intracranial event.",
+            "It evaluates electrical activity."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c018_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "An aneurysm is secured after blood is found in the basal cisterns. Which enteral medication improves neurologic outcomes by reducing delayed ischemic injury?",
+          "opciones": [
+            "Alteplase",
+            "Warfarin",
+            "Nimodipine",
+            "Dexamethasone"
+          ],
+          "correcta": 2,
+          "explicacion": "Early enteral nimodipine reduces poor outcomes after aneurysmal subarachnoid hemorrhage.",
+          "descarte_distractores": [
+            "Systemic fibrinolysis is dangerous after hemorrhage.",
+            "Anticoagulation increases bleeding risk.",
+            "Routine steroids lack this benefit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c019",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "nervous",
+      "subtema": "Fever with painful neck flexion",
+      "alto_rendimiento": true,
+      "guia_ref": "Acute Bacterial Meningitis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/neurologic-disorders/meningitis/acute-bacterial-meningitis"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 72-year-old has fever, severe headache, photophobia and nuchal rigidity. Blood cultures have been drawn for suspected community-acquired bacterial meningitis. He has no drug allergies.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c019_r1",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which addition to vancomycin and ceftriaxone covers the important age-related gap?",
+          "opciones": [
+            "Metronidazole",
+            "Ampicillin",
+            "Azithromycin",
+            "Acyclovir"
+          ],
+          "correcta": 1,
+          "explicacion": "Older adults need empiric Listeria coverage because cephalosporins lack activity against it.",
+          "descarte_distractores": [
+            "It targets anaerobes.",
+            "It does not reliably cover CNS listeriosis.",
+            "It targets herpesviruses."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c019_r2",
+          "enfoque": "next_step",
+          "pregunta": "A new focal deficit prompts brain imaging before lumbar puncture. When should antibiotics begin?",
+          "opciones": [
+            "Immediately before transport to CT",
+            "After overnight observation",
+            "After CSF culture results",
+            "After the scan only"
+          ],
+          "correcta": 0,
+          "explicacion": "Obtain blood cultures promptly and avoid delaying treatment for imaging or CSF sampling.",
+          "descarte_distractores": [
+            "Neurologic injury can progress rapidly.",
+            "Culture may take days.",
+            "Transport adds avoidable delay."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c020",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "nervous",
+      "subtema": "Back pain with new urinary symptoms",
+      "alto_rendimiento": true,
+      "guia_ref": "Cauda Equina Syndrome (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/cauda-equina-syndrome"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A patient with lumbar disk disease has new bilateral sciatica, perineal numbness and urinary retention with a residual volume of 760 mL.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c020_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which urgent study best identifies the cause?",
+          "opciones": [
+            "Lumbar MRI",
+            "Plain lumbar radiographs",
+            "Elective electromyography",
+            "Urodynamic testing"
+          ],
+          "correcta": 0,
+          "explicacion": "Saddle sensory loss and retention suggest compressive injury to lumbosacral roots.",
+          "descarte_distractores": [
+            "These poorly show nerve compression.",
+            "Acute structural compression needs immediate assessment.",
+            "This would delay spinal imaging."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c020_r2",
+          "enfoque": "management",
+          "pregunta": "MRI reveals a large central disk extrusion compressing the cauda equina. Which plan best preserves function?",
+          "opciones": [
+            "Catheter drainage alone",
+            "Bed rest with analgesia for six weeks",
+            "Urgent decompression",
+            "Epidural analgesia alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Rapid relief of root compression limits permanent bowel and bladder deficits.",
+          "descarte_distractores": [
+            "It relieves retention without treating compression.",
+            "Delay risks permanent deficits.",
+            "Pain relief does not restore neural function."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c021",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "nervous",
+      "subtema": "Halos after an evening movie",
+      "alto_rendimiento": true,
+      "guia_ref": "Angle-Closure Glaucoma (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/eye-disorders/glaucoma/angle-closure-glaucoma"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 65-year-old reports sudden unilateral eye pain, nausea and colored halos. The cornea is cloudy and the pupil is mid-dilated and poorly reactive. There was no trauma.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c021_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which measurement most directly supports the suspected emergency?",
+          "opciones": [
+            "High intraocular pressure",
+            "Reduced tear production",
+            "Elevated ESR alone",
+            "Severe systemic hypotension"
+          ],
+          "correcta": 0,
+          "explicacion": "Obstructed aqueous outflow causes rapid pressure elevation and corneal edema.",
+          "descarte_distractores": [
+            "Dry eye rarely causes a fixed pupil.",
+            "Arteritis usually causes painless visual loss.",
+            "It does not explain the red painful eye."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c021_r2",
+          "enfoque": "management",
+          "pregunta": "After pressure is reduced in primary pupillary block, which procedure provides definitive relief?",
+          "opciones": [
+            "Vitrectomy",
+            "Corneal transplantation",
+            "Laser peripheral iridotomy",
+            "Retinal photocoagulation"
+          ],
+          "correcta": 2,
+          "explicacion": "An iris opening bypasses the block and equalizes pressure across the iris.",
+          "descarte_distractores": [
+            "The obstruction is anterior.",
+            "It does not relieve pupillary block.",
+            "This targets retinal disease."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c022",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "musculoskeletal",
+      "subtema": "A rapidly swollen knee",
+      "alto_rendimiento": true,
+      "guia_ref": "Acute Infectious Arthritis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/infections-of-joints-and-bones/acute-infectious-arthritis"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 63-year-old with diabetes has fever and severe pain with passive movement of a hot native knee. He is hemodynamically stable and aspiration is available immediately.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c022_r1",
+          "enfoque": "next_step",
+          "pregunta": "Which procedure is most important before antibiotics when it causes no delay?",
+          "opciones": [
+            "Synovial fluid analysis and culture",
+            "Contrast-enhanced MRI of the affected knee",
+            "Synovial steroid injection",
+            "Serum urate alone"
+          ],
+          "correcta": 0,
+          "explicacion": "Joint fluid identifies infection and can reveal coexisting crystal disease.",
+          "descarte_distractores": [
+            "Imaging delays microbiologic sampling.",
+            "Steroids could worsen infection.",
+            "It cannot exclude infection."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c022_r2",
+          "enfoque": "management",
+          "pregunta": "Fluid is purulent with gram-positive cocci. What should accompany immediate IV antibiotics?",
+          "opciones": [
+            "Intra-articular glucocorticoids",
+            "Compression dressing alone",
+            "Prompt joint drainage",
+            "Allopurinol loading"
+          ],
+          "correcta": 2,
+          "explicacion": "Removing infected fluid reduces bacterial burden and joint damage.",
+          "descarte_distractores": [
+            "Local immunosuppression is harmful.",
+            "It leaves infected material in place.",
+            "This does not treat bacteria."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckacute_c023",
+      "step": "2ck",
+      "disciplina": "med",
+      "sistema": "blood_lymph",
+      "subtema": "Bruising and fluctuating speech",
+      "alto_rendimiento": true,
+      "guia_ref": "Thrombotic Thrombocytopenic Purpura (TTP) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hematology/thrombocytopenia-and-platelet-dysfunction/thrombotic-thrombocytopenic-purpura-ttp"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A woman has transient aphasia, platelets of 14,000/µL, schistocytes, high LDH and low haptoglobin. PT and aPTT are normal. Creatinine is 1.3 mg/dL and she has no diarrhea.",
+      "reactivos": [
+        {
+          "id": "usmle_ckacute_c023_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which disorder most likely links the hemolysis and neurologic symptoms?",
+          "opciones": [
+            "Warm autoimmune hemolysis",
+            "Immune thrombocytopenia",
+            "Disseminated intravascular coagulation",
+            "Immune thrombotic thrombocytopenic purpura"
+          ],
+          "correcta": 3,
+          "explicacion": "Severe thrombocytopenia with fragmentation hemolysis and prominent neurologic changes suggests TTP.",
+          "descarte_distractores": [
+            "Spherocytes predominate over fragments.",
+            "Isolated platelet destruction cannot explain schistocytes.",
+            "Clotting times are usually prolonged."
+          ]
+        },
+        {
+          "id": "usmle_ckacute_c023_r2",
+          "enfoque": "next_step",
+          "pregunta": "After drawing ADAMTS13 testing, which intervention must begin urgently alongside immunosuppression?",
+          "opciones": [
+            "Routine platelet transfusion",
+            "Splenectomy first",
+            "Iron supplementation",
+            "Therapeutic plasma exchange"
+          ],
+          "correcta": 3,
+          "explicacion": "Exchange removes inhibitor and supplies ADAMTS13. Waiting for confirmation risks fatal thrombosis.",
+          "descarte_distractores": [
+            "Added platelets can fuel thrombosis without major bleeding.",
+            "This delays lifesaving exchange.",
+            "Iron deficiency does not explain microangiopathy."
+          ]
+        }
+      ]
+    }
+  ]
+}

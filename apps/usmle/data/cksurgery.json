@@ -1,0 +1,603 @@
+{
+  "schema_version": "1.0",
+  "modulo": "cksurgery",
+  "titulo": "Step 2 CK · Surgery",
+  "autor_responsable": "USMLE Assist editorial team",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos": [
+    {
+      "id": "usmle_cksurgery_c001",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "gastrointestinal",
+      "subtema": "Migrating abdominal pain",
+      "alto_rendimiento": true,
+      "guia_ref": "Appendicitis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/appendicitis"
+      ],
+      "etiquetas": [],
+      "vineta": "A nonpregnant 35-year-old has periumbilical pain migrating to the right lower quadrant, anorexia, low fever and focal guarding. Ultrasound is nondiagnostic. He is stable with normal renal function.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c001_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which study best clarifies the diagnosis and possible complications now?",
+          "opciones": [
+            "Contrast CT of abdomen and pelvis",
+            "Upper GI endoscopy",
+            "Upright and supine abdominal radiographs",
+            "Barium enema"
+          ],
+          "correcta": 0,
+          "explicacion": "CT evaluates appendiceal inflammation, perforation and alternative causes after equivocal ultrasound in an adult.",
+          "descarte_distractores": [
+            "This misses the right lower quadrant.",
+            "Sensitivity for appendicitis is low.",
+            "It is inappropriate with possible perforation."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c001_r2",
+          "enfoque": "management",
+          "pregunta": "He develops diffuse peritonitis with free perforation. Alongside resuscitation and broad antibiotics, what is indicated?",
+          "opciones": [
+            "Interval appendectomy alone in weeks",
+            "Urgent operative source control",
+            "Oral antibiotics at home",
+            "Drain a localized abscess only"
+          ],
+          "correcta": 1,
+          "explicacion": "Diffuse contamination requires prompt surgical management of the perforated appendix.",
+          "descarte_distractores": [
+            "Delay leaves diffuse contamination untreated.",
+            "Peritonitis requires inpatient emergency treatment.",
+            "The process is diffuse."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c002",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "gastrointestinal",
+      "subtema": "Fever with jaundice and confusion",
+      "alto_rendimiento": true,
+      "guia_ref": "Choledocholithiasis and Cholangitis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hepatic-and-biliary-disorders/gallbladder-and-bile-duct-disorders/choledocholithiasis-and-cholangitis"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 70-year-old has fever, right upper quadrant pain, jaundice, hypotension and confusion. Ultrasound shows a dilated common bile duct containing a stone.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c002_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis best integrates the systemic and biliary findings?",
+          "opciones": [
+            "Acute ascending cholangitis",
+            "Isolated cystic duct obstruction",
+            "Uncomplicated biliary colic",
+            "Viral hepatitis"
+          ],
+          "correcta": 0,
+          "explicacion": "Infected ductal obstruction can progress to shock and encephalopathy.",
+          "descarte_distractores": [
+            "Common duct dilation and jaundice suggest more distal obstruction.",
+            "It does not cause sepsis.",
+            "A ductal stone better explains obstructive sepsis."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c002_r2",
+          "enfoque": "next_step",
+          "pregunta": "Resuscitation and IV antibiotics have begun. Which procedure is preferred for urgent decompression when available?",
+          "opciones": [
+            "Diagnostic MRCP alone",
+            "ERCP with biliary drainage",
+            "Elective gallbladder removal alone",
+            "Liver biopsy"
+          ],
+          "correcta": 1,
+          "explicacion": "Endoscopic drainage relieves infected obstruction and allows stone treatment when feasible.",
+          "descarte_distractores": [
+            "It supplies images without decompressing the duct.",
+            "It does not reliably drain the obstructed common duct.",
+            "It cannot relieve obstruction."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c003",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "gastrointestinal",
+      "subtema": "Vomiting after prior laparotomy",
+      "alto_rendimiento": true,
+      "guia_ref": "Intestinal Obstruction (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/intestinal-obstruction"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 59-year-old with a remote laparotomy has colicky pain, vomiting, distention and obstipation. CT shows dilated small bowel with a single transition point, no mass or hernia and initially preserved enhancement.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c003_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which cause is most likely?",
+          "opciones": [
+            "Gastric outlet obstruction",
+            "Toxic megacolon",
+            "Paralytic ileus",
+            "Postoperative adhesions"
+          ],
+          "correcta": 3,
+          "explicacion": "Prior abdominal surgery and a discrete transition without a visible lesion suggest an adhesive obstruction.",
+          "descarte_distractores": [
+            "The small bowel would be decompressed.",
+            "Colonic dilation and colitis would predominate.",
+            "Dilation is usually diffuse without a transition point."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c003_r2",
+          "enfoque": "management",
+          "pregunta": "Pain becomes constant with guarding, rising lactate and reduced mural enhancement. Which action is now required?",
+          "opciones": [
+            "Begin oral laxatives",
+            "Continue observation for another day",
+            "Emergency surgical exploration",
+            "Schedule outpatient colonoscopy"
+          ],
+          "correcta": 2,
+          "explicacion": "Suspected strangulation or ischemia ends a trial of nonoperative management.",
+          "descarte_distractores": [
+            "They cannot relieve a strangulated segment.",
+            "Delay risks necrosis.",
+            "It misses the threatened small bowel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c004",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "gastrointestinal",
+      "subtema": "Severe pain with a soft abdomen",
+      "alto_rendimiento": true,
+      "guia_ref": "Acute Mesenteric Ischemia (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/acute-mesenteric-ischemia"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 78-year-old with atrial fibrillation off anticoagulation develops sudden severe diffuse abdominal pain. Examination shows only mild tenderness. Initial lactate is normal and the patient is stable.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c004_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which diagnostic test is most urgent?",
+          "opciones": [
+            "Repeat lactate tomorrow",
+            "Elective colonoscopy",
+            "Right upper quadrant ultrasound",
+            "CT angiography of mesenteric vessels"
+          ],
+          "correcta": 3,
+          "explicacion": "Embolic risk and pain out of proportion demand rapid vascular imaging. Early lactate may be normal.",
+          "descarte_distractores": [
+            "Waiting may allow bowel infarction.",
+            "It delays vascular evaluation.",
+            "It does not adequately evaluate mesenteric perfusion."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c004_r2",
+          "enfoque": "next_step",
+          "pregunta": "Imaging confirms a proximal superior mesenteric artery embolus with potentially viable bowel. Which immediate objective is critical?",
+          "opciones": [
+            "Transition to long-term oral anticoagulation alone",
+            "Revascularize and assess bowel viability",
+            "Bowel preparation before intervention",
+            "Observation until peritonitis appears"
+          ],
+          "correcta": 1,
+          "explicacion": "Restoring arterial flow can salvage intestine before irreversible necrosis.",
+          "descarte_distractores": [
+            "This does not promptly restore perfusion.",
+            "Delay increases ischemic injury.",
+            "Peritonitis may indicate established infarction."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c005",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "cardiovascular",
+      "subtema": "Collapse with severe back pain",
+      "alto_rendimiento": true,
+      "guia_ref": "Abdominal Aortic Aneurysms (AAA) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/diseases-of-the-aorta-and-its-branches/abdominal-aortic-aneurysms-aaa"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 73-year-old former smoker has abrupt abdominal and back pain, syncope, a pulsatile abdominal mass and BP 74/48 mm Hg. He is too unstable for transport to CT.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c005_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "While activating vascular surgery, which bedside study can rapidly identify a dilated abdominal aorta?",
+          "opciones": [
+            "Formal MRI angiography",
+            "Plain lumbar films",
+            "Focused abdominal ultrasound",
+            "Transcranial Doppler"
+          ],
+          "correcta": 2,
+          "explicacion": "Bedside ultrasound can demonstrate an aneurysm during resuscitation, although it cannot reliably exclude rupture.",
+          "descarte_distractores": [
+            "Transport and scan time are unsafe.",
+            "They cannot reliably determine aortic caliber.",
+            "It assesses cerebral flow."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c005_r2",
+          "enfoque": "next_step",
+          "pregunta": "An 8-cm aneurysm is visualized and hypotension persists. What is the next priority?",
+          "opciones": [
+            "Repeat ultrasound in six months",
+            "Immediate transfer for emergency repair",
+            "Routine outpatient vascular referral",
+            "Wait for hemoglobin to fall"
+          ],
+          "correcta": 1,
+          "explicacion": "Shock with a large symptomatic aneurysm warrants presumed rupture management without delaying for routine imaging.",
+          "descarte_distractores": [
+            "Surveillance applies to selected asymptomatic aneurysms.",
+            "This is an immediate threat to life.",
+            "Acute hemorrhage may initially leave hemoglobin unchanged."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c006",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "male_repro",
+      "subtema": "Sudden pain on awakening",
+      "alto_rendimiento": true,
+      "guia_ref": "Testicular Torsion (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/genitourinary-disorders/penile-and-scrotal-disorders/testicular-torsion"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 15-year-old awakens with severe unilateral scrotal pain and vomiting. The affected testis lies high and horizontal with an absent cremasteric reflex. Doppler imaging would delay care by two hours.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c006_r1",
+          "enfoque": "next_step",
+          "pregunta": "What is the immediate next step?",
+          "opciones": [
+            "Empiric antibiotics and discharge",
+            "Scrotal elevation and observation",
+            "Wait for delayed Doppler imaging",
+            "Emergency urologic exploration"
+          ],
+          "correcta": 3,
+          "explicacion": "A classic torsion presentation warrants immediate exploration because viability falls with ischemic time.",
+          "descarte_distractores": [
+            "Epididymitis is less likely with this lie and abrupt onset.",
+            "Pain relief cannot establish adequate perfusion.",
+            "The clinical probability is high and delay risks testicular loss."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c006_r2",
+          "enfoque": "management",
+          "pregunta": "The testis reperfuses after detorsion and remains viable. What should the surgeon generally perform?",
+          "opciones": [
+            "Contralateral orchiectomy",
+            "Orchiectomy of the viable testis",
+            "Detorsion without fixation",
+            "Bilateral orchiopexy"
+          ],
+          "correcta": 3,
+          "explicacion": "Fixation prevents recurrence and protects the opposite testis, which can share the anatomic predisposition.",
+          "descarte_distractores": [
+            "There is no indication to remove healthy tissue.",
+            "Viable tissue should be preserved.",
+            "The testis can twist again."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c007",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "skin",
+      "subtema": "Rapidly progressive leg pain",
+      "alto_rendimiento": true,
+      "guia_ref": "Necrotizing Soft-Tissue Infection (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/infectious-diseases/bacterial-skin-infections/necrotizing-soft-tissue-infection"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A patient with diabetes has rapidly spreading thigh erythema, pain far beyond the visible margin, dusky bullae, skin anesthesia centrally and hypotension.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c007_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which process is most likely?",
+          "opciones": [
+            "Superficial thrombophlebitis",
+            "Uncomplicated cellulitis",
+            "Contact dermatitis",
+            "Necrotizing soft-tissue infection"
+          ],
+          "correcta": 3,
+          "explicacion": "Disproportionate pain, evolving sensory loss and systemic toxicity suggest deep fascial destruction.",
+          "descarte_distractores": [
+            "A tender venous cord is more typical.",
+            "It rarely produces rapidly progressive anesthesia and shock.",
+            "Itching usually predominates over deep pain."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c007_r2",
+          "enfoque": "next_step",
+          "pregunta": "During resuscitation and broad IV antibiotic administration, which step is essential?",
+          "opciones": [
+            "Wait for MRI confirmation",
+            "Percutaneous needle aspiration alone",
+            "Urgent operative debridement",
+            "Reassess after 48 hours of antibiotics"
+          ],
+          "correcta": 2,
+          "explicacion": "Necrotic tissue requires urgent removal. Imaging must not delay surgery when suspicion is high.",
+          "descarte_distractores": [
+            "Time lost allows further tissue destruction.",
+            "It cannot remove devitalized fascia.",
+            "Drug penetration into necrotic tissue is inadequate."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c008",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "nervous",
+      "subtema": "Declining consciousness after a fall",
+      "alto_rendimiento": true,
+      "guia_ref": "Traumatic Brain Injury (TBI) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/traumatic-brain-injury-tbi/traumatic-brain-injury-tbi"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "After a temporal impact a young adult briefly loses consciousness, speaks normally and then deteriorates with a dilated ipsilateral pupil. CT shows a large lens-shaped hyperdense collection with midline shift.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c008_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which lesion matches the CT morphology?",
+          "opciones": [
+            "Subarachnoid hemorrhage",
+            "Acute subdural hematoma",
+            "Epidural hematoma",
+            "Diffuse axonal injury"
+          ],
+          "correcta": 2,
+          "explicacion": "A biconvex collection limited by cranial sutures after temporal trauma suggests epidural bleeding.",
+          "descarte_distractores": [
+            "Blood outlines sulci and cisterns.",
+            "It usually has a crescent shape.",
+            "A single large extra-axial lens is not typical."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c008_r2",
+          "enfoque": "management",
+          "pregunta": "Once airway and circulation are supported, what is the definitive priority?",
+          "opciones": [
+            "Emergency neurosurgical evacuation",
+            "Observation with outpatient CT",
+            "Lumbar puncture",
+            "Corticosteroids alone"
+          ],
+          "correcta": 0,
+          "explicacion": "Neurologic decline and mass effect demand immediate decompression to prevent herniation.",
+          "descarte_distractores": [
+            "Clinical deterioration precludes observation.",
+            "Mass effect creates a herniation risk.",
+            "They do not remove the hematoma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c009",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "respiratory",
+      "subtema": "Hoarseness after an apartment fire",
+      "alto_rendimiento": true,
+      "guia_ref": "Smoke Inhalation (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/injuries-poisoning/burns/smoke-inhalation"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A burn patient rescued from an enclosed room has soot in the mouth, progressive hoarseness, facial swelling and inspiratory stridor. High-concentration oxygen has begun.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c009_r1",
+          "enfoque": "next_step",
+          "pregunta": "Which airway intervention is indicated before swelling progresses?",
+          "opciones": [
+            "Early endotracheal intubation",
+            "Observe until oxygen saturation falls",
+            "Noninvasive pressure support alone",
+            "Trial oral hydration"
+          ],
+          "correcta": 0,
+          "explicacion": "Progressive upper airway edema can rapidly make definitive airway placement difficult.",
+          "descarte_distractores": [
+            "Desaturation may occur late.",
+            "A mask cannot secure an obstructing upper airway.",
+            "This does not protect a narrowing airway."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c009_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "After stabilization, which procedure directly visualizes lower airway soot and mucosal injury?",
+          "opciones": [
+            "Chest radiograph alone",
+            "Arterial blood gas alone",
+            "Flexible bronchoscopy",
+            "Esophagoscopy"
+          ],
+          "correcta": 2,
+          "explicacion": "Bronchoscopy assesses tracheobronchial injury and can help clear debris.",
+          "descarte_distractores": [
+            "Early films may appear normal.",
+            "Gas exchange does not show mucosal injury.",
+            "It evaluates the digestive tract."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c010",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "cardiovascular",
+      "subtema": "A suddenly cold foot",
+      "alto_rendimiento": true,
+      "guia_ref": "Acute Limb Ischemia (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/cardiovascular-disorders/peripheral-artery-disorders/acute-limb-ischemia"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 68-year-old with atrial fibrillation develops abrupt foot pain, pallor, absent distal pulses, numbness and new weakness. The opposite foot is warm. There is no bleeding or contraindication to anticoagulation.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c010_r1",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which medication should be started while emergency vascular care is activated?",
+          "opciones": [
+            "IV furosemide",
+            "IV unfractionated heparin",
+            "Aspirin alone",
+            "Oral warfarin alone"
+          ],
+          "correcta": 1,
+          "explicacion": "Immediate systemic anticoagulation limits propagation of an acute arterial thrombus during planning for reperfusion.",
+          "descarte_distractores": [
+            "It cannot reopen an artery.",
+            "Platelet inhibition alone is insufficient for acute occlusion.",
+            "Its onset is too slow."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c010_r2",
+          "enfoque": "next_step",
+          "pregunta": "What does the new motor deficit imply for management of a potentially salvageable limb?",
+          "opciones": [
+            "Schedule outpatient ankle-brachial testing",
+            "Observe overnight on heparin alone",
+            "Immediate revascularization is required",
+            "Begin a supervised walking program"
+          ],
+          "correcta": 2,
+          "explicacion": "Motor weakness indicates a limb immediately threatened by ischemia. Delayed reperfusion risks permanent loss.",
+          "descarte_distractores": [
+            "This is unsuitable for acute neurologic deficits.",
+            "Progressive ischemia can become irreversible.",
+            "This treats stable claudication."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_cksurgery_c011",
+      "step": "2ck",
+      "disciplina": "surg",
+      "sistema": "social_sciences",
+      "subtema": "A discrepancy before incision",
+      "alto_rendimiento": true,
+      "guia_ref": "Universal Protocol - Pre procedure Verification · The Universal Protocol for Preventing (accessed 2026)",
+      "fuentes": [
+        "https://www.jointcommission.org/en-us/knowledge-library/support-center/standards-interpretation/standards-faqs/000001458",
+        "https://digitalassets.jointcommission.org/api/public/content/a5ef58bd300d4c23917325695665cd48"
+      ],
+      "etiquetas": [
+        "ethics"
+      ],
+      "vineta": "The consent form and patient identify the left knee for surgery, but the operating schedule lists the right. The surgeon is available and no sedative has been given.",
+      "reactivos": [
+        {
+          "id": "usmle_cksurgery_c011_r1",
+          "enfoque": "ethics_communication",
+          "pregunta": "What should the team do about the discrepancy?",
+          "opciones": [
+            "Accept the surgeon's recall without checking records",
+            "Mark both knees and decide later",
+            "Use the schedule as the sole authority",
+            "Reconcile the site with the team and patient"
+          ],
+          "correcta": 3,
+          "explicacion": "Resolve inconsistencies before proceeding and mark the verified site according to protocol.",
+          "descarte_distractores": [
+            "Memory alone is not adequate verification.",
+            "Ambiguous marking creates preventable risk.",
+            "It may contain a transcription error."
+          ]
+        },
+        {
+          "id": "usmle_cksurgery_c011_r2",
+          "enfoque": "ethics_communication",
+          "pregunta": "After reconciliation and site marking, which safety step immediately precedes incision?",
+          "opciones": [
+            "Team time-out for patient, procedure and site",
+            "Use the earlier consent discussion as final verification",
+            "Postoperative verification during handoff",
+            "Silent chart review by one nurse"
+          ],
+          "correcta": 0,
+          "explicacion": "The final time-out requires shared agreement by the immediate procedural team before starting.",
+          "descarte_distractores": [
+            "It cannot replace the final team check.",
+            "This occurs after the opportunity for prevention.",
+            "It does not establish team agreement."
+          ]
+        }
+      ]
+    }
+  ]
+}

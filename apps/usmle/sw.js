@@ -1,7 +1,7 @@
 /* USMLE Assist · Service Worker
    Precaché atómico del motor y de todos los bancos JSON (funciona sin internet desde la primera visita).
    Su limpieza solo borra cachés de su propio prefijo ("usmle-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "usmle-v1.9";
+const CACHE_NAME = "usmle-v1.10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -21,6 +21,13 @@ const CORE_ASSETS = [
   "./data/obgyn.json",
   "./data/psych.json",
   "./data/surg.json",
+  "./data/ckacute.json",
+  "./data/ckmedicine.json",
+  "./data/ckclinic.json",
+  "./data/ckpediatrics.json",
+  "./data/ckobstetrics.json",
+  "./data/ckpsychiatry.json",
+  "./data/cksurgery.json",
   "./data/step1.json",
   "./data/stepcardio.json",
   "./data/stepvisceral.json",

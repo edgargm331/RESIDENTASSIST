@@ -1,0 +1,1390 @@
+{
+  "schema_version": "1.0",
+  "modulo": "ckpediatrics",
+  "titulo": "Step 2 CK · Pediatrics",
+  "autor_responsable": "USMLE Assist editorial team",
+  "estado": "borrador",
+  "aprobado": null,
+  "casos": [
+    {
+      "id": "usmle_ckpediatrics_c001",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "respiratory",
+      "subtema": "Barking cough at night",
+      "alto_rendimiento": true,
+      "guia_ref": "Croup (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/respiratory-disorders-in-young-children/croup"
+      ],
+      "etiquetas": [],
+      "vineta": "A 2-year-old with rhinorrhea wakes with a barking cough and hoarseness. Inspiratory stridor occurs only when crying. He drinks readily and has no retractions at rest.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c001_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis is most likely in this toddler?",
+          "opciones": [
+            "Bronchiolitis",
+            "Epiglottitis",
+            "Viral croup",
+            "Foreign body aspiration"
+          ],
+          "correcta": 2,
+          "explicacion": "A viral prodrome followed by barking cough and intermittent stridor indicates subglottic inflammation.",
+          "descarte_distractores": [
+            "Wheezing and crackles predominate.",
+            "Drooling and a toxic appearance are more typical.",
+            "Abrupt onset while eating is more typical."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c001_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Which medication improves symptoms even in this mild presentation?",
+          "opciones": [
+            "Nebulized epinephrine as sole routine therapy",
+            "Oral dexamethasone",
+            "Oral amoxicillin",
+            "Inhaled albuterol"
+          ],
+          "correcta": 1,
+          "explicacion": "A single corticosteroid dose reduces airway inflammation and return visits.",
+          "descarte_distractores": [
+            "Rapid temporary relief is reserved for more significant obstruction.",
+            "Typical croup is viral.",
+            "It targets bronchial smooth muscle."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c002",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "respiratory",
+      "subtema": "Drooling in the emergency department",
+      "alto_rendimiento": true,
+      "guia_ref": "Epiglottitis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/oral-and-pharyngeal-disorders/epiglottitis"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A poorly immunized 4-year-old sits leaning forward with fever of 40°C, drooling, a muffled voice and increasing inspiratory distress. There is little cough.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c002_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which condition is most concerning?",
+          "opciones": [
+            "Mild croup",
+            "Asthma",
+            "Viral rhinitis",
+            "Acute epiglottitis"
+          ],
+          "correcta": 3,
+          "explicacion": "Drooling, tripod posture and high fever suggest impending supraglottic obstruction.",
+          "descarte_distractores": [
+            "Barking cough and hoarseness predominate.",
+            "Lower airway narrowing causes expiratory wheezing.",
+            "It does not impair handling of secretions."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c002_r2",
+          "enfoque": "next_step",
+          "pregunta": "What should the clinician do immediately?",
+          "opciones": [
+            "Force the child supine for IV placement",
+            "Keep calm and activate the airway team",
+            "Inspect the pharynx with a tongue depressor",
+            "Send the child alone for neck radiography"
+          ],
+          "correcta": 1,
+          "explicacion": "Controlled airway management with surgical backup takes priority. Agitation can precipitate obstruction.",
+          "descarte_distractores": [
+            "Distress can worsen obstruction.",
+            "Stimulation can provoke complete obstruction.",
+            "Unmonitored transport is unsafe."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c003",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "respiratory",
+      "subtema": "Coughing spells in a household",
+      "alto_rendimiento": true,
+      "guia_ref": "Best Practices for Use of Polymerase Chain Reaction for Diagnosing Pertussis | Whooping Cough | CDC · Postexposure Antimicrobial Prophylaxis | Whooping Cough | CDC (accessed 2026)",
+      "fuentes": [
+        "https://www.cdc.gov/pertussis/php/pcr-bestpractices/",
+        "https://www.cdc.gov/pertussis/php/postexposure-prophylaxis/"
+      ],
+      "etiquetas": [
+        "prevention"
+      ],
+      "vineta": "An 8-year-old has 12 days of coughing fits followed by vomiting and a gasping inspiration. A 3-week-old sibling lives in the home. The child is afebrile between spells.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c003_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which sample is most appropriate for diagnostic PCR at this stage?",
+          "opciones": [
+            "Serum sample",
+            "Throat swab",
+            "Nasopharyngeal swab",
+            "Anterior nasal swab"
+          ],
+          "correcta": 2,
+          "explicacion": "Pertussis PCR performs best early in the cough illness with a properly collected nasopharyngeal specimen.",
+          "descarte_distractores": [
+            "Respiratory material is needed for this PCR.",
+            "Throat sampling has poor yield.",
+            "The anterior nares yield insufficient material."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c003_r2",
+          "enfoque": "prevention",
+          "pregunta": "The diagnosis is confirmed today. What is appropriate for the asymptomatic newborn contact?",
+          "opciones": [
+            "Observe until the infant whoops",
+            "Wait for a positive infant PCR",
+            "Give only a routine vaccine today",
+            "Antibiotic prophylaxis now"
+          ],
+          "correcta": 3,
+          "explicacion": "Household contacts within 21 days of cough onset warrant prophylaxis, especially vulnerable infants.",
+          "descarte_distractores": [
+            "Infants may first present with apnea.",
+            "Asymptomatic contact testing should not delay prophylaxis.",
+            "Immunization alone cannot protect against this exposure."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c004",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "respiratory",
+      "subtema": "Poor growth despite a good appetite",
+      "alto_rendimiento": true,
+      "guia_ref": "Cystic Fibrosis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/cystic-fibrosis-cf/cystic-fibrosis"
+      ],
+      "etiquetas": [],
+      "vineta": "A 3-year-old has recurrent lower respiratory infections, chronic cough, bulky greasy stools and poor weight gain. The family recently moved from abroad and newborn screening records are unavailable.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c004_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which study directly assesses the suspected epithelial transport defect?",
+          "opciones": [
+            "Serum lipase",
+            "Celiac serology",
+            "Fecal occult blood",
+            "Sweat chloride"
+          ],
+          "correcta": 3,
+          "explicacion": "Pulmonary disease with fat malabsorption suggests cystic fibrosis. Sweat chloride tests CFTR function.",
+          "descarte_distractores": [
+            "It detects acute pancreatic injury.",
+            "It does not assess chloride transport.",
+            "It screens for intestinal bleeding."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c004_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Stool elastase is very low. What should accompany meals and snacks?",
+          "opciones": [
+            "Proton pump inhibitor alone",
+            "A bile acid sequestrant",
+            "Pancreatic enzyme replacement",
+            "Lactase alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Exocrine pancreatic insufficiency impairs fat and protein digestion. Enzymes improve nutrient absorption.",
+          "descarte_distractores": [
+            "It cannot replace missing enzymes.",
+            "This may worsen fat absorption.",
+            "It targets lactose digestion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c005",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "respiratory",
+      "subtema": "Wheezing after a snack",
+      "alto_rendimiento": true,
+      "guia_ref": "Foreign Body Aspiration | Children's Hospital of Philadelphia (accessed 2026)",
+      "fuentes": [
+        "https://www.chop.edu/conditions-diseases/foreign-body-aspiration"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "An 18-month-old suddenly coughs while eating peanuts. He now breathes comfortably but has persistent right-sided wheeze and diminished air entry. Plain chest films are normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c005_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis remains most likely?",
+          "opciones": [
+            "Bronchial foreign body",
+            "Croup",
+            "Viral bronchiolitis",
+            "Asthma"
+          ],
+          "correcta": 0,
+          "explicacion": "Witnessed choking with focal wheeze strongly suggests aspiration even with normal radiographs.",
+          "descarte_distractores": [
+            "Inspiratory stridor would predominate.",
+            "A prodrome and bilateral findings are expected.",
+            "Isolated fixed unilateral findings are atypical."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c005_r2",
+          "enfoque": "next_step",
+          "pregunta": "Which procedure can confirm and treat this problem in a child?",
+          "opciones": [
+            "Repeat radiographs in a month",
+            "Upper endoscopy",
+            "Blind finger sweep",
+            "Rigid bronchoscopy"
+          ],
+          "correcta": 3,
+          "explicacion": "Bronchoscopic inspection permits removal of a radiolucent airway object.",
+          "descarte_distractores": [
+            "Delay risks postobstructive infection.",
+            "It evaluates the esophagus.",
+            "This can push material farther in."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c006",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "immune",
+      "subtema": "Sore throat without cough",
+      "alto_rendimiento": true,
+      "guia_ref": "Clinical Guidance for Group A Streptococcal Pharyngitis | Group A Strep | CDC (accessed 2026)",
+      "fuentes": [
+        "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+      ],
+      "etiquetas": [],
+      "vineta": "A 9-year-old has fever, tonsillar exudates and tender anterior cervical nodes without rhinorrhea or cough. A rapid streptococcal antigen test is negative.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c006_r1",
+          "enfoque": "next_step",
+          "pregunta": "Which next test is recommended in this age group?",
+          "opciones": [
+            "Blood cultures routinely",
+            "Backup throat culture",
+            "Antistreptolysin O titer",
+            "Repeat antigen test in a month"
+          ],
+          "correcta": 1,
+          "explicacion": "A negative rapid antigen result in a symptomatic child older than three needs culture confirmation.",
+          "descarte_distractores": [
+            "Uncomplicated pharyngitis rarely requires these.",
+            "Titers reflect a prior immune response.",
+            "This misses the acute treatment window."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c006_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "Culture grows group A streptococcus. With no drug allergy, which oral treatment reduces rheumatic fever risk?",
+          "opciones": [
+            "Oseltamivir",
+            "Ibuprofen alone",
+            "Amoxicillin",
+            "Doxycycline"
+          ],
+          "correcta": 2,
+          "explicacion": "Penicillin or amoxicillin eradicates susceptible group A streptococci and reduces acute rheumatic fever risk.",
+          "descarte_distractores": [
+            "It targets influenza.",
+            "Analgesia does not eradicate streptococci.",
+            "Resistance limits reliability."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c007",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "gastrointestinal",
+      "subtema": "Progressive vomiting after feeds",
+      "alto_rendimiento": true,
+      "guia_ref": "Hypertrophic Pyloric Stenosis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/gastrointestinal-disorders-in-neonates-and-infants/hypertrophic-pyloric-stenosis"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A hungry 5-week-old boy has increasingly forceful nonbilious vomiting, weight loss and a palpable epigastric olive. Chloride is 86 mEq/L and bicarbonate is 36 mEq/L.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c007_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which study is preferred to confirm the suspected outlet obstruction?",
+          "opciones": [
+            "Abdominal ultrasound",
+            "Hepatobiliary scan",
+            "Esophageal pH monitoring",
+            "Contrast enema"
+          ],
+          "correcta": 0,
+          "explicacion": "It measures pyloric muscle thickness and canal length without radiation.",
+          "descarte_distractores": [
+            "There is no cholestasis.",
+            "Reflux does not explain a palpable olive.",
+            "It examines distal bowel."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c007_r2",
+          "enfoque": "next_step",
+          "pregunta": "After confirmation, what must precede pyloromyotomy?",
+          "opciones": [
+            "Give sodium bicarbonate",
+            "Correct volume and electrolyte deficits",
+            "Proceed immediately despite alkalosis",
+            "Begin frequent small feeds of thickened formula"
+          ],
+          "correcta": 1,
+          "explicacion": "Gastric losses cause chloride depletion and alkalosis that increase anesthetic risk.",
+          "descarte_distractores": [
+            "It worsens alkalosis.",
+            "This increases perioperative respiratory risk.",
+            "Fluid cannot pass the obstruction reliably."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c008",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "gastrointestinal",
+      "subtema": "Green emesis on day three",
+      "alto_rendimiento": true,
+      "guia_ref": "Malrotation of the Bowel (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/congenital-gastrointestinal-anomalies/malrotation-of-the-bowel"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A term newborn develops bilious vomiting and irritability. Perfusion is preserved, there are no peritoneal signs and plain films are nondiagnostic. Pediatric surgery is already involved and expert ultrasound is unavailable.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c008_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which urgent study should evaluate intestinal rotation in this stable infant?",
+          "opciones": [
+            "Esophageal pH study",
+            "Upper GI contrast series",
+            "Delayed transit study",
+            "Pyloric measurements alone"
+          ],
+          "correcta": 1,
+          "explicacion": "It defines the duodenojejunal junction and may reveal a twisted duodenum.",
+          "descarte_distractores": [
+            "This delays assessment of obstruction.",
+            "Ischemia may progress rapidly.",
+            "Pyloric stenosis produces nonbilious emesis."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c008_r2",
+          "enfoque": "next_step",
+          "pregunta": "Imaging shows corkscrewing of the proximal small bowel. Which intervention is indicated?",
+          "opciones": [
+            "Air enema reduction",
+            "Emergency operative detorsion",
+            "Observation with repeat feeds",
+            "Elective pyloromyotomy"
+          ],
+          "correcta": 1,
+          "explicacion": "Midgut volvulus threatens mesenteric perfusion and requires urgent surgical correction.",
+          "descarte_distractores": [
+            "This treats ileocolic intussusception.",
+            "Delay can lead to bowel necrosis.",
+            "The obstruction is distal to the pylorus."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c009",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "gastrointestinal",
+      "subtema": "Distention and delayed first stool",
+      "alto_rendimiento": true,
+      "guia_ref": "Hirschsprung Disease (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/congenital-gastrointestinal-anomalies/hirschsprung-disease"
+      ],
+      "etiquetas": [],
+      "vineta": "A term infant has not passed meconium in 60 hours. His abdomen is distended and an explosive stool follows withdrawal of the examining finger from an empty rectum.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c009_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which condition best fits the history and examination?",
+          "opciones": [
+            "Physiologic reflux",
+            "Infant dyschezia",
+            "Hirschsprung disease",
+            "Pyloric stenosis"
+          ],
+          "correcta": 2,
+          "explicacion": "Distal aganglionosis produces functional obstruction with retained stool proximally.",
+          "descarte_distractores": [
+            "It cannot explain delayed meconium passage.",
+            "This involves straining with otherwise soft stools in a healthy infant.",
+            "It usually appears later with nonbilious emesis."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c009_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which finding confirms the diagnosis?",
+          "opciones": [
+            "Elevated sweat chloride",
+            "Positive stool occult blood",
+            "Multiple dilated small bowel loops on x-ray",
+            "Rectal biopsy without ganglion cells"
+          ],
+          "correcta": 3,
+          "explicacion": "Sampling above the physiologic anal transition zone demonstrates distal aganglionosis.",
+          "descarte_distractores": [
+            "This supports cystic fibrosis.",
+            "It is nonspecific.",
+            "Several obstructive disorders cause dilation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c010",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "gastrointestinal",
+      "subtema": "Feeding intolerance in the NICU",
+      "alto_rendimiento": true,
+      "guia_ref": "Necrotizing Enterocolitis (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/gastrointestinal-disorders-in-neonates-and-infants/necrotizing-enterocolitis"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 29-week infant develops abdominal distention, bloody stools and apnea after enteral feeds. Radiography shows gas in the bowel wall without free intraperitoneal air.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c010_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which neonatal disorder is most likely?",
+          "opciones": [
+            "Necrotizing enterocolitis",
+            "Simple reflux",
+            "Milk protein proctocolitis",
+            "Meconium plug"
+          ],
+          "correcta": 0,
+          "explicacion": "Prematurity, systemic instability and pneumatosis intestinalis are characteristic.",
+          "descarte_distractores": [
+            "It cannot account for bowel wall gas.",
+            "Affected infants are usually well without pneumatosis.",
+            "This presents as early distal obstruction."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c010_r2",
+          "enfoque": "management",
+          "pregunta": "Alongside stabilization and surgical consultation, which initial plan is appropriate?",
+          "opciones": [
+            "Oral rehydration alone",
+            "Continue enteral feeds with a thickening agent",
+            "Stop feeds, decompress and give IV antibiotics",
+            "Routine air enema"
+          ],
+          "correcta": 2,
+          "explicacion": "Stop feeds, decompress and treat suspected intestinal infection while monitoring for perforation.",
+          "descarte_distractores": [
+            "Systemic illness needs IV support.",
+            "Enteral feeding stresses injured bowel.",
+            "Insufflation risks perforation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c011",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "renal_urinary",
+      "subtema": "Pallor after bloody diarrhea",
+      "alto_rendimiento": true,
+      "guia_ref": "Signs of Hemolytic Uremic Syndrome | E. coli infection | CDC · Treatment of E. coli Infection | E. coli infection | CDC (accessed 2026)",
+      "fuentes": [
+        "https://www.cdc.gov/ecoli/signs-symptoms/hus.html",
+        "https://www.cdc.gov/ecoli/treatment/index.html"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 5-year-old becomes pale and oliguric a week after bloody diarrhea following a picnic. Hemoglobin is 7.8 g/dL, platelets 58,000/µL and creatinine 2.4 mg/dL. Smear shows fragments.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c011_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which complication explains the triad?",
+          "opciones": [
+            "Iron deficiency",
+            "IgA nephropathy",
+            "Hemolytic uremic syndrome",
+            "Immune thrombocytopenia"
+          ],
+          "correcta": 2,
+          "explicacion": "Microangiopathic anemia, thrombocytopenia and acute kidney injury after enteritis strongly suggest HUS.",
+          "descarte_distractores": [
+            "It does not cause abrupt renal failure.",
+            "It does not typically cause fragmentation hemolysis.",
+            "It does not explain fragmented red cells."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c011_r2",
+          "enfoque": "prevention",
+          "pregunta": "A sibling has uncomplicated diarrhea with confirmed Shiga toxin-producing E coli. Which plan minimizes medication-related risk?",
+          "opciones": [
+            "Rehydration plus empiric ciprofloxacin",
+            "Loperamide for bloody stools",
+            "Fluid restriction despite dehydration",
+            "Oral rehydration and close follow-up"
+          ],
+          "correcta": 3,
+          "explicacion": "Both drug classes can increase complication risk in STEC infection. Monitor urine output and hydration.",
+          "descarte_distractores": [
+            "Antibiotics may raise HUS risk.",
+            "Slowed transit can increase complications.",
+            "Dehydration can worsen renal injury."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c012",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "renal_urinary",
+      "subtema": "Dark urine after impetigo",
+      "alto_rendimiento": true,
+      "guia_ref": "Postinfectious Glomerulonephritis (PIGN) (MSD Manual Professional) · Clinical Guidelines for Post-Streptococcal Glomerulonephritis | Group A Strep | CDC (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/nephrology/glomerular-disorders/postinfectious-glomerulonephritis-pign",
+        "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/post-streptococcal-glomerulonephritis.html"
+      ],
+      "etiquetas": [],
+      "vineta": "A 7-year-old develops eyelid swelling, hypertension and cola-colored urine three weeks after crusted skin lesions. Urinalysis reveals red cell casts.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c012_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis best explains this timing?",
+          "opciones": [
+            "Cystitis",
+            "Minimal change disease",
+            "IgA nephropathy",
+            "Poststreptococcal glomerulonephritis"
+          ],
+          "correcta": 3,
+          "explicacion": "A latent interval after skin infection followed by nephritic sediment suggests immune-mediated glomerular injury.",
+          "descarte_distractores": [
+            "It does not cause red cell casts.",
+            "Heavy proteinuria with bland sediment predominates.",
+            "Hematuria often coincides with a mucosal illness."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c012_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which complement pattern is expected during uncomplicated recovery?",
+          "opciones": [
+            "Persistently absent C3 for years",
+            "Progressively rising C3 above normal from onset",
+            "Isolated C4 depletion with normal C3",
+            "Initially low C3 that normalizes within weeks"
+          ],
+          "correcta": 3,
+          "explicacion": "Transient complement consumption is typical. Persistent depression warrants further evaluation.",
+          "descarte_distractores": [
+            "This suggests another complement disorder.",
+            "Early C3 consumption is expected.",
+            "This is not the characteristic pattern."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c013",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "renal_urinary",
+      "subtema": "Puffy eyes and normal blood pressure",
+      "alto_rendimiento": true,
+      "guia_ref": "Minimal Change Disease (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/nephrology/glomerular-disorders/minimal-change-disease"
+      ],
+      "etiquetas": [],
+      "vineta": "A 4-year-old develops diffuse edema with 4+ proteinuria, albumin 1.8 g/dL, normal creatinine, normal complement and no hematuria, hypertension or systemic features.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c013_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which underlying lesion is most likely?",
+          "opciones": [
+            "Alport syndrome",
+            "Minimal change disease",
+            "Postinfectious nephritis",
+            "Crescentic nephritis"
+          ],
+          "correcta": 1,
+          "explicacion": "Typical nephrotic syndrome at preschool age most commonly reflects podocyte foot process effacement.",
+          "descarte_distractores": [
+            "Persistent hematuria is common.",
+            "Hematuria and low C3 are more likely.",
+            "Renal function usually deteriorates rapidly."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c013_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "After evaluation excludes secondary causes, which initial disease-directed therapy is standard for this typical presentation?",
+          "opciones": [
+            "Oral glucocorticoids",
+            "Immediate cyclophosphamide",
+            "Antibiotics alone",
+            "Albumin infusion alone"
+          ],
+          "correcta": 0,
+          "explicacion": "Most children with typical idiopathic nephrotic syndrome respond to an initial steroid course.",
+          "descarte_distractores": [
+            "It is reserved for selected difficult courses.",
+            "There is no evidence of bacterial nephritis.",
+            "Temporary volume support does not induce remission."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c014",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "immune",
+      "subtema": "Leg rash with cramping pain",
+      "alto_rendimiento": true,
+      "guia_ref": "Immunoglobulin A–Associated Vasculitis (IgAV) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/vasculitis/immunoglobulin-a-associated-vasculitis-igav"
+      ],
+      "etiquetas": [],
+      "vineta": "An 8-year-old develops palpable nonblanching lesions on the buttocks and legs, ankle pain and intermittent abdominal cramps after a cold. Platelets are normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c014_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which disorder unifies these findings?",
+          "opciones": [
+            "IgA vasculitis",
+            "Kawasaki disease",
+            "Urticaria",
+            "Immune thrombocytopenia"
+          ],
+          "correcta": 0,
+          "explicacion": "Dependent palpable purpura with joint and bowel involvement suggests small-vessel IgA deposition.",
+          "descarte_distractores": [
+            "Persistent fever and mucosal findings are absent.",
+            "Wheals usually blanch.",
+            "The platelet count is normal."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c014_r2",
+          "enfoque": "management",
+          "pregunta": "Even if initial urine testing is normal, what should be monitored during follow-up?",
+          "opciones": [
+            "Serial platelet transfusion response",
+            "Routine EEG recordings",
+            "Weekly chest radiographs",
+            "Blood pressure and urinalysis"
+          ],
+          "correcta": 3,
+          "explicacion": "Renal involvement may appear after skin and joint symptoms improve.",
+          "descarte_distractores": [
+            "Platelet loss is not the issue.",
+            "There are no seizures.",
+            "Pulmonary disease is uncommon."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c015",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "blood_lymph",
+      "subtema": "Bruising after a viral illness",
+      "alto_rendimiento": true,
+      "guia_ref": "Immune Thrombocytopenia (ITP) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hematology/thrombocytopenia-and-platelet-dysfunction/immune-thrombocytopenia-itp"
+      ],
+      "etiquetas": [],
+      "vineta": "A playful 6-year-old has petechiae and small bruises two weeks after a cold. Platelets are 38,000/µL. Hemoglobin, leukocytes and smear morphology are otherwise normal. There is no mucosal bleeding or organ enlargement.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c015_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis is most likely in this well child?",
+          "opciones": [
+            "Hemophilia A",
+            "Immune thrombocytopenia",
+            "Acute leukemia",
+            "Hemolytic uremic syndrome"
+          ],
+          "correcta": 1,
+          "explicacion": "Isolated acquired thrombocytopenia after infection with an otherwise normal examination supports ITP.",
+          "descarte_distractores": [
+            "Factor deficiency does not lower platelet counts.",
+            "Other cytopenias, blasts or systemic findings would increase suspicion.",
+            "There is no hemolysis."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c015_r2",
+          "enfoque": "management",
+          "pregunta": "Follow-up is reliable. Which initial approach is preferred for skin findings alone?",
+          "opciones": [
+            "Observation with early follow-up",
+            "Prophylactic platelet transfusions",
+            "Immediate splenectomy",
+            "Routine high-dose IV immunoglobulin"
+          ],
+          "correcta": 0,
+          "explicacion": "Mild skin-only bleeding usually permits monitoring without drug treatment in childhood ITP.",
+          "descarte_distractores": [
+            "These are reserved for critical bleeding.",
+            "Most children recover without surgery.",
+            "Rapid platelet elevation is unnecessary here."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c016",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "blood_lymph",
+      "subtema": "Repeated painful joint swelling",
+      "alto_rendimiento": true,
+      "guia_ref": "Hemophilia (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/hematology/coagulation-disorders/hemophilia"
+      ],
+      "etiquetas": [],
+      "vineta": "A 7-year-old boy has recurrent hemarthroses and an affected maternal uncle. PT and platelets are normal. Prolonged aPTT corrects on mixing. Factor VIII activity is 1%, with normal factor IX and von Willebrand studies.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c016_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which defect is established by these results?",
+          "opciones": [
+            "Glanzmann thrombasthenia",
+            "Hemophilia A",
+            "Hemophilia B",
+            "Vitamin K deficiency"
+          ],
+          "correcta": 1,
+          "explicacion": "Low factor VIII with correction on mixing indicates deficiency rather than an inhibitor.",
+          "descarte_distractores": [
+            "A platelet aggregation defect does not prolong aPTT.",
+            "Factor IX would be low.",
+            "PT typically becomes prolonged."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c016_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "He has a new painful elbow bleed and no inhibitor. Which replacement directly controls the deficiency?",
+          "opciones": [
+            "Platelet concentrate",
+            "Factor VIII concentrate",
+            "Factor IX concentrate",
+            "Vitamin K"
+          ],
+          "correcta": 1,
+          "explicacion": "Prompt replacement restores the missing clotting activity and limits joint damage.",
+          "descarte_distractores": [
+            "The defect is in coagulation proteins.",
+            "Factor IX activity is normal.",
+            "Factor VIII synthesis is not vitamin K dependent."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c017",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "human_development",
+      "subtema": "Screening after a move",
+      "alto_rendimiento": true,
+      "guia_ref": "Recommended Actions Based on Blood Lead Level | Childhood Lead Poisoning Prevention | CDC (accessed 2026)",
+      "fuentes": [
+        "https://www.cdc.gov/lead-prevention/hcp/clinical-guidance/index.html"
+      ],
+      "etiquetas": [
+        "prevention"
+      ],
+      "vineta": "A well 2-year-old living in a pre-1960 home has a capillary blood lead result of 12 µg/dL. Windows are being sanded and paint dust is visible.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c017_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which test should confirm this screening result?",
+          "opciones": [
+            "Hair mineral testing",
+            "Repeat capillary testing alone",
+            "Venous blood lead level",
+            "Abdominal CT"
+          ],
+          "correcta": 2,
+          "explicacion": "Capillary samples may be contaminated by surface dust. A venous sample confirms exposure.",
+          "descarte_distractores": [
+            "Hair contamination makes interpretation unreliable.",
+            "It retains the same contamination risk.",
+            "Imaging cannot quantify blood lead."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c017_r2",
+          "enfoque": "prevention",
+          "pregunta": "The venous result is also 12 µg/dL. Which intervention is appropriate now alongside reporting and follow-up?",
+          "opciones": [
+            "Repeat testing only after symptoms develop",
+            "Begin immediate IV chelation",
+            "Lead hazard control and iron assessment",
+            "Prescribe a vitamin alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Source control, iron assessment, developmental surveillance and repeat levels are priorities at this concentration.",
+          "descarte_distractores": [
+            "Developmental injury can be silent.",
+            "The level is below chelation thresholds.",
+            "Supplements cannot remove the exposure."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c018",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "musculoskeletal",
+      "subtema": "A persistent limp in first grade",
+      "alto_rendimiento": true,
+      "guia_ref": "Legg-Calvé-Perthes Disease (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/bone-disorders-in-children/legg-calv%C3%A9-perthes-disease"
+      ],
+      "etiquetas": [],
+      "vineta": "A 6-year-old boy has a gradually worsening limp and intermittent knee pain for two months. He is afebrile with limited hip abduction and internal rotation. Knee examination and inflammatory markers are normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c018_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which hip disorder is most likely at this age?",
+          "opciones": [
+            "Legg-Calvé-Perthes disease",
+            "Septic arthritis",
+            "Transient synovitis",
+            "Slipped capital femoral epiphysis"
+          ],
+          "correcta": 0,
+          "explicacion": "Idiopathic femoral head osteonecrosis produces a chronic limp and referred knee pain in young children.",
+          "descarte_distractores": [
+            "Systemic illness and marked pain are more typical.",
+            "Symptoms usually resolve within days to weeks.",
+            "This is more typical during adolescence."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c018_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which established radiographic finding supports the diagnosis?",
+          "opciones": [
+            "Isolated tibial tubercle fragmentation",
+            "Fragmented, flattened femoral head",
+            "Posterior epiphyseal displacement at the physis",
+            "Distal femoral periosteal sunburst"
+          ],
+          "correcta": 1,
+          "explicacion": "Ischemic epiphyseal injury can cause sclerosis, collapse and fragmentation.",
+          "descarte_distractores": [
+            "This suggests traction apophysitis.",
+            "This describes an epiphyseal slip.",
+            "This raises concern for bone malignancy."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c019",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "musculoskeletal",
+      "subtema": "Knee pain in a teenager",
+      "alto_rendimiento": true,
+      "guia_ref": "Slipped Capital Femoral Epiphysis (SCFE) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/bone-disorders-in-children/slipped-capital-femoral-epiphysis-scfe"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 13-year-old boy with obesity has a limp, groin pain radiating to the knee and obligatory external rotation during hip flexion. He can still walk.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c019_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis must be suspected before allowing further activity?",
+          "opciones": [
+            "Slipped capital femoral epiphysis",
+            "Patellofemoral syndrome",
+            "Osgood-Schlatter disease",
+            "Ankle sprain"
+          ],
+          "correcta": 0,
+          "explicacion": "Adolescent hip disease with loss of internal rotation and obligatory external rotation suggests a physeal slip.",
+          "descarte_distractores": [
+            "It does not restrict hip rotation.",
+            "Pain localizes to the tibial tubercle.",
+            "The abnormal findings are proximal."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c019_r2",
+          "enfoque": "next_step",
+          "pregunta": "Which disposition is appropriate while urgent imaging is arranged?",
+          "opciones": [
+            "Reassess after the sports season",
+            "Non-weight-bearing with urgent orthopedic referral",
+            "Protected weight bearing and a trial of oral analgesia",
+            "Start resisted hip exercises"
+          ],
+          "correcta": 1,
+          "explicacion": "Weight bearing can worsen displacement. Fixation is generally required once confirmed.",
+          "descarte_distractores": [
+            "Delay increases deformity risk.",
+            "Continued loading risks progression.",
+            "Manipulation may worsen the slip."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c020",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "musculoskeletal",
+      "subtema": "Uneven hip movement at six weeks",
+      "alto_rendimiento": true,
+      "guia_ref": "Developmental Dysplasia of the Hip (DDH) (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/congenital-musculoskeletal-anomalies/developmental-dysplasia-of-the-hip-ddh"
+      ],
+      "etiquetas": [],
+      "vineta": "A 6-week-old girl born breech has a palpable clunk as the left hip reduces during gentle abduction. Pediatric orthopedic referral has been made.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c020_r1",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which imaging method best evaluates hip anatomy at this age?",
+          "opciones": [
+            "Hip ultrasonography",
+            "Routine AP radiograph alone",
+            "Pelvic CT",
+            "Bone scintigraphy"
+          ],
+          "correcta": 0,
+          "explicacion": "Ultrasound visualizes the largely cartilaginous femoral head and its dynamic relationship to the socket.",
+          "descarte_distractores": [
+            "Incomplete ossification limits early visualization.",
+            "Radiation and limited cartilage assessment make it unsuitable.",
+            "Perfusion imaging does not assess stability."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c020_r2",
+          "enfoque": "management",
+          "pregunta": "An unstable but reducible hip is confirmed. Which treatment is generally used first?",
+          "opciones": [
+            "Double diapering alone",
+            "Immediate pelvic osteotomy",
+            "Pavlik harness",
+            "Tight swaddling with straight legs"
+          ],
+          "correcta": 2,
+          "explicacion": "Supervised flexion and abduction maintain reduction while the acetabulum develops.",
+          "descarte_distractores": [
+            "It does not reliably maintain reduction.",
+            "This is rarely first-line in a young infant.",
+            "Extension and adduction can worsen instability."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c021",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "nervous",
+      "subtema": "A brief convulsion during fever",
+      "alto_rendimiento": true,
+      "guia_ref": "Febrile Seizures (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/neurologic-disorders-in-children/febrile-seizures"
+      ],
+      "etiquetas": [],
+      "vineta": "A normally developing 18-month-old has a single generalized three-minute seizure during a febrile viral illness and returns to baseline. Vaccinations are current and there are no meningeal signs or prior afebrile seizures.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c021_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "How should this event be classified?",
+          "opciones": [
+            "Simple febrile seizure",
+            "Established epilepsy",
+            "Complex febrile seizure",
+            "Absence seizure"
+          ],
+          "correcta": 0,
+          "explicacion": "A brief generalized seizure occurring once in 24 hours in this age group meets simple criteria.",
+          "descarte_distractores": [
+            "An isolated fever-associated seizure does not establish epilepsy.",
+            "Focality, recurrence or prolonged duration is absent.",
+            "These cause brief staring without generalized convulsions."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c021_r2",
+          "enfoque": "management",
+          "pregunta": "Which evaluation is appropriate after full recovery in this well child?",
+          "opciones": [
+            "Lumbar puncture solely because of age",
+            "Urgent head CT for every event",
+            "Emergency EEG monitoring to estimate recurrence risk",
+            "Assess fever source and counsel caregivers"
+          ],
+          "correcta": 3,
+          "explicacion": "A reassuring simple febrile seizure does not by itself warrant routine neurologic testing.",
+          "descarte_distractores": [
+            "Clinical suspicion of CNS infection is absent.",
+            "There are no focal findings or trauma.",
+            "It does not reliably predict recurrence."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c022",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "musculoskeletal",
+      "subtema": "Difficulty rising from the floor",
+      "alto_rendimiento": true,
+      "guia_ref": "Duchenne Muscular Dystrophy and Becker Muscular Dystrophy (MSD Manual Professional) (accessed 2026)",
+      "fuentes": [
+        "https://www.msdmanuals.com/professional/pediatrics/inherited-muscular-disorders/duchenne-muscular-dystrophy-and-becker-muscular-dystrophy"
+      ],
+      "etiquetas": [],
+      "vineta": "A 4-year-old boy falls often, has enlarged calves and uses his hands to climb up his thighs when standing. Creatine kinase is more than 30 times normal.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c022_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which condition is most likely given the early progressive weakness?",
+          "opciones": [
+            "Duchenne muscular dystrophy",
+            "Myasthenia gravis",
+            "Cerebral palsy",
+            "Guillain-Barré syndrome"
+          ],
+          "correcta": 0,
+          "explicacion": "Marked CK elevation, proximal weakness and calf pseudohypertrophy in early childhood suggest a severe dystrophinopathy.",
+          "descarte_distractores": [
+            "Fluctuating weakness usually occurs with normal CK.",
+            "It is nonprogressive and usually does not markedly elevate CK.",
+            "The course is typically acute."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c022_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which test should establish the molecular diagnosis?",
+          "opciones": [
+            "Serum acetylcholine receptor antibodies",
+            "Motor and sensory nerve conduction velocity testing",
+            "Spinal MRI",
+            "DMD gene deletion, duplication and sequence testing"
+          ],
+          "correcta": 3,
+          "explicacion": "Identifying the dystrophin variant confirms the diagnosis and guides counseling and therapy eligibility.",
+          "descarte_distractores": [
+            "They assess neuromuscular junction disease.",
+            "They cannot identify a dystrophin variant.",
+            "The findings localize to muscle."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c023",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "immune",
+      "subtema": "A spreading rash in the waiting room",
+      "alto_rendimiento": true,
+      "guia_ref": "Clinical Overview of Measles | Measles (Rubeola) | CDC (accessed 2026)",
+      "fuentes": [
+        "https://www.cdc.gov/measles/hcp/clinical-overview/index.html"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "An unvaccinated child recently returned from travel with fever, cough, coryza, conjunctivitis, white buccal spots and a rash spreading downward from the hairline.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c023_r1",
+          "enfoque": "next_step",
+          "pregunta": "Which precaution is required immediately while notifying public health authorities?",
+          "opciones": [
+            "Airborne isolation",
+            "Standard waiting room placement",
+            "Contact precautions alone",
+            "Droplet precautions alone"
+          ],
+          "correcta": 0,
+          "explicacion": "Suspected measles requires prompt separation and an airborne infection isolation room when available.",
+          "descarte_distractores": [
+            "This exposes susceptible patients.",
+            "Airborne spread remains possible.",
+            "Small airborne particles can remain suspended."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c023_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which specimens support recommended laboratory confirmation?",
+          "opciones": [
+            "Skin scrapings for microscopy",
+            "Respiratory RT-PCR and serum IgM",
+            "Stool ova and parasite examination",
+            "Aerobic and anaerobic blood cultures"
+          ],
+          "correcta": 1,
+          "explicacion": "Early respiratory sampling and serology provide complementary evidence of acute measles.",
+          "descarte_distractores": [
+            "They are used for superficial infestations or fungi.",
+            "It does not evaluate this viral exanthem.",
+            "This detects bacterial bloodstream infection."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c024",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "social_sciences",
+      "subtema": "An injury in a nonmobile infant",
+      "alto_rendimiento": true,
+      "guia_ref": "Evaluating Young Children With Fractures for Child Abuse: Report From the AAP · Child Abuse | AAFP (accessed 2026)",
+      "fuentes": [
+        "https://www.aafp.org/afp/2026/0500/practice-guidelines-children-fractures-child-abuse",
+        "https://www.aafp.org/about/policies/child-abuse"
+      ],
+      "etiquetas": [
+        "ethics"
+      ],
+      "vineta": "A 5-month-old who cannot roll has unexplained bruising of the ear and a humeral fracture. The caregiver gives changing accounts. The infant is medically stabilized in a US emergency department.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c024_r1",
+          "enfoque": "ethics_communication",
+          "pregunta": "What action is required when the team reasonably suspects inflicted injury?",
+          "opciones": [
+            "Discharge with a verbal promise",
+            "Delay reporting until a caregiver admits causing injury",
+            "Ensure safety and report to child protection now",
+            "Ask the family to investigate privately"
+          ],
+          "correcta": 2,
+          "explicacion": "Clinicians report reasonable suspicion under local law while arranging safe care. Investigators determine responsibility.",
+          "descarte_distractores": [
+            "This does not establish a safe environment.",
+            "Proof is not a prerequisite for reporting suspicion.",
+            "This bypasses mandated safeguards."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c024_r2",
+          "enfoque": "lab_imaging",
+          "pregunta": "Which study evaluates additional occult skeletal injuries at this age?",
+          "opciones": [
+            "Single whole-body radiograph",
+            "Bone density screening alone",
+            "Complete skeletal survey",
+            "Repeat humeral films alone"
+          ],
+          "correcta": 2,
+          "explicacion": "Dedicated views of the skeleton can identify unsuspected fractures in children under two with suspected abuse.",
+          "descarte_distractores": [
+            "It lacks adequate detail.",
+            "This cannot identify the distribution of injuries.",
+            "Other sites remain unexamined."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c025",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "nervous",
+      "subtema": "Weak cry and poor feeding",
+      "alto_rendimiento": true,
+      "guia_ref": "Clinical Overview of Infant Botulism | Botulism | CDC (accessed 2026)",
+      "fuentes": [
+        "https://www.cdc.gov/botulism/hcp/clinical-overview/infant-botulism.html"
+      ],
+      "etiquetas": [
+        "emergency"
+      ],
+      "vineta": "A 4-month-old develops constipation followed by weak suck, ptosis, a weak cry and symmetric descending flaccid weakness. The infant is alert and afebrile.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c025_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis best explains this progression?",
+          "opciones": [
+            "Bacterial meningitis",
+            "Spinal muscular atrophy",
+            "Guillain-Barré syndrome",
+            "Infant botulism"
+          ],
+          "correcta": 3,
+          "explicacion": "Early constipation with cranial nerve dysfunction and descending weakness suggests intestinal toxin production.",
+          "descarte_distractores": [
+            "Meningeal or systemic illness would be more likely.",
+            "The abrupt cranial and autonomic progression is atypical.",
+            "Weakness usually ascends."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c025_r2",
+          "enfoque": "next_step",
+          "pregunta": "Alongside respiratory monitoring and support, what should the team arrange promptly in the US?",
+          "opciones": [
+            "Urgent consultation for human botulism immune globulin",
+            "Wait for final toxin results before consultation",
+            "Oral laxatives alone",
+            "Routine aminoglycoside therapy"
+          ],
+          "correcta": 0,
+          "explicacion": "Treatment should be based on clinical suspicion without awaiting stool confirmation.",
+          "descarte_distractores": [
+            "Delay allows further toxin binding.",
+            "These cannot reverse neuromuscular dysfunction.",
+            "This may worsen neuromuscular blockade."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usmle_ckpediatrics_c026",
+      "step": "2ck",
+      "disciplina": "peds",
+      "sistema": "immune",
+      "subtema": "Ear pain after congestion",
+      "alto_rendimiento": true,
+      "guia_ref": "Otitis Media: Rapid Evidence Review (accessed 2026)",
+      "fuentes": [
+        "https://www.aafp.org/afp/2019/0915/p350"
+      ],
+      "etiquetas": [],
+      "vineta": "A 16-month-old has two days of severe ear pain, fever of 39.4°C and a moderately bulging opaque tympanic membrane with impaired mobility. No conjunctivitis, recent antibiotic use or drug allergy is reported.",
+      "reactivos": [
+        {
+          "id": "usmle_ckpediatrics_c026_r1",
+          "enfoque": "diagnosis",
+          "pregunta": "Which diagnosis best fits the otoscopic examination?",
+          "opciones": [
+            "Otitis externa",
+            "Otitis media with effusion alone",
+            "Acute otitis media",
+            "Cerumen impaction"
+          ],
+          "correcta": 2,
+          "explicacion": "Acute pain with a bulging tympanic membrane and effusion indicates middle ear infection.",
+          "descarte_distractores": [
+            "Canal tenderness and edema predominate.",
+            "Acute inflammation and substantial bulging argue against isolated effusion.",
+            "The tympanic membrane is visible."
+          ]
+        },
+        {
+          "id": "usmle_ckpediatrics_c026_r2",
+          "enfoque": "pharmacotherapy",
+          "pregunta": "In addition to analgesia, which initial oral treatment is preferred?",
+          "opciones": [
+            "Azithromycin routinely",
+            "Observation alone for three days",
+            "Amoxicillin-clavulanate routinely",
+            "High-dose amoxicillin"
+          ],
+          "correcta": 3,
+          "explicacion": "Severe symptoms warrant antibiotics. Amoxicillin is preferred without recent use, purulent conjunctivitis or allergy.",
+          "descarte_distractores": [
+            "Resistance limits empiric effectiveness.",
+            "High fever and severe pain favor immediate treatment.",
+            "Broader coverage is generally reserved for additional risk factors."
+          ]
+        }
+      ]
+    }
+  ]
+}

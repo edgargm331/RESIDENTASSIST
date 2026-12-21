@@ -33,7 +33,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── receta/ Recetario v1.33     (138 pruebas, Consultorio Lite citas en línea sin PII + citaRef, expediente NOM-004 cifrado, notas SOAP con adenda, descarga local HL7 FHIR R4 de notas emitidas vía `core/ra-fhir-r4-1.0.js` sin envío al backend; interoperabilidad técnica R4, no implica perfil DGIS ni certificación NOM-024)
     ├── study/ Resident Study v1.9 (65 pruebas, buscador RAG local trazable `RARagSearch 1.0.1` sobre 120 temas aprobados, audio offline `speechSynthesis`, enlace directo `#mod=&tema=`, compendio ilustrado R1–R4 + 5 lecciones en borrador offline, motor SM-2, Plan + Ritmo)
     ├── enarm/ ENARM Assist v1.21 (81 pruebas, esquema 1.1, 779 casos / 2,204 reactivos, 1,146 perlas. Volúmenes 6–10 en revisión con 232 casos y 496 reactivos. Filtros por volumen, dificultad y búsqueda, Plan + Ritmo)
-    ├── usmle/ USMLE Assist v1.9 (79 pruebas, Step 1 con 296 casos y 560 preguntas, Step 2 CK con 37 casos y 40 preguntas, 50 perlas SM-2. Bancos en revisión clínica)
+    ├── usmle/ USMLE Assist v1.10 (81 pruebas, Step 1 con 296 casos y 560 preguntas, Step 2 CK con 175 casos y 316 preguntas en 16 bloques, 50 perlas SM-2. Bancos en revisión clínica)
     ├── mir/   MIR Assist v1.2    (71 pruebas, convocatoria 2026 [210 q / 270 min / +3/−1], Plan + Ritmo y perlas SM-2; contenido aprobado fila 118, 0 POR PRECISAR)
     └── tyo/   TyO Assist v75    (103 pruebas · Escriba 1.1 audio · puente v31 · nota a Expediente · «Estudiar este tema»)
 ```

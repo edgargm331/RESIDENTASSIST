@@ -16,6 +16,13 @@ Hoja generada desde el contenido publicado con `node herramientas/bancos/revisio
 | `obgyn.json` [Step 2 CK · Obstetrics and Gynecology](obgyn.md) | Borrador | 5 | 5 | — | 0 |
 | `psych.json` [Step 2 CK · Psychiatry](psych.md) | Borrador | 4 | 4 | — | 0 |
 | `surg.json` [Step 2 CK · Surgery](surg.md) | Borrador | 3 | 3 | — | 0 |
+| `ckacute.json` [Step 2 CK · Acute Care](ckacute.md) | Borrador | 23 | 46 | — | 0 |
+| `ckmedicine.json` [Step 2 CK · Internal Medicine](ckmedicine.md) | Borrador | 23 | 46 | — | 0 |
+| `ckclinic.json` [Step 2 CK · Ambulatory Care and Evidence](ckclinic.md) | Borrador | 23 | 46 | — | 0 |
+| `ckpediatrics.json` [Step 2 CK · Pediatrics](ckpediatrics.md) | Borrador | 26 | 52 | — | 0 |
+| `ckobstetrics.json` [Step 2 CK · Obstetrics and Gynecology](ckobstetrics.md) | Borrador | 18 | 36 | — | 0 |
+| `ckpsychiatry.json` [Step 2 CK · Psychiatry](ckpsychiatry.md) | Borrador | 14 | 28 | — | 0 |
+| `cksurgery.json` [Step 2 CK · Surgery](cksurgery.md) | Borrador | 11 | 22 | — | 0 |
 | `step1.json` [Step 1 · Foundational Sciences & Organ Systems](step1.md) | Borrador | 36 | 40 | — | 0 |
 | `stepcardio.json` [Step 1 · Cardiovascular & Respiratory](stepcardio.md) | Borrador | 20 | 40 | — | 0 |
 | `stepvisceral.json` [Step 1 · Renal & Gastrointestinal](stepvisceral.md) | Borrador | 20 | 40 | — | 0 |
@@ -31,7 +38,7 @@ Hoja generada desde el contenido publicado con `node herramientas/bancos/revisio
 | `stepgrowth.json` [Step 1 · Hormones and reproduction](stepgrowth.md) | Borrador | 20 | 40 | — | 0 |
 | `stepcommunity.json` [Step 1 · Integrated mechanisms, evidence and communication](stepcommunity.md) | Borrador | 20 | 40 | — | 0 |
 | `perlas-us.json` [USMLE high-yield pearls (US guidelines)](perlas-us.md) | Borrador | 0 | 0 | 50 perlas (6 mazos) | 0 |
-| **Total** | — | **333** | **600** | **50** | **0** |
+| **Total** | — | **471** | **876** | **50** | **0** |
 
 ## Todo lo marcado «POR PRECISAR» (0)
 
