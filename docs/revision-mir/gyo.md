@@ -1,6 +1,6 @@
 # MIR · Ginecología y Obstetricia
 
-**Módulo:** gyo · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/mir/data/gyo.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** gyo · **Estado:** Borrador · **Archivo:** `apps/mir/data/gyo.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 

@@ -1,0 +1,519 @@
+{
+ "schema_version": "1.0",
+ "modulo": "especialidades",
+ "titulo": "MIR · Urología, oftalmología y otorrinolaringología",
+ "autor_responsable": "Equipo editorial de MIR Assist",
+ "estado": "borrador",
+ "aprobado": null,
+ "casos": [
+  {
+   "id": "mir_especialidades_c001",
+   "area": "cx",
+   "asignatura": "urologia",
+   "subtema": "Dolor escrotal al despertar",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Torsión testicular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-urogenitales/trastornos-peneanos-y-escrotales/torsi%C3%B3n-testicular"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Adolescente con dos horas de dolor testicular súbito, vómitos, testículo elevado y horizontalizado y reflejo cremastérico ausente. El Doppler tardaría tres horas.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c001_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Cuál es la actuación prioritaria?",
+     "opciones": [
+      "Antibioterapia oral y revisión en 48 horas",
+      "Esperar al Doppler antes de avisar a urología",
+      "Reposo y elevación del escroto",
+      "Exploración quirúrgica inmediata"
+     ],
+     "correcta": 3,
+     "explicacion": "La sospecha de torsión es alta y la viabilidad testicular disminuye con el tiempo de isquemia.",
+     "descarte_distractores": [
+      "La clínica no sugiere epididimitis.",
+      "La demora amenaza la viabilidad.",
+      "No corrigen la torsión."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c002",
+   "area": "cx",
+   "asignatura": "urologia",
+   "subtema": "Imposibilidad para orinar",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Hiperplasia prostática benigna (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-urogenitales/enfermedad-prost%C3%A1tica-benigna/hiperplasia-prost%C3%A1tica-benigna-hpb"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Varón de 72 años con chorro débil y nicturia de años de evolución. Lleva doce horas sin orinar y presenta globo vesical doloroso. No hay traumatismo ni signos de lesión uretral.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c002_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Cómo aliviaría de inmediato la retención aguda?",
+     "opciones": [
+      "Tamsulosina como única medida",
+      "Resección transuretral sin drenaje previo",
+      "Finasterida por vía oral",
+      "Sondaje vesical por vía uretral"
+     ],
+     "correcta": 3,
+     "explicacion": "La descompresión vesical es prioritaria cuando no hay contraindicación uretral.",
+     "descarte_distractores": [
+      "Puede facilitar la retirada posterior de la sonda, pero no garantiza vaciado inmediato.",
+      "Primero se resuelve la retención.",
+      "Su efecto tarda meses."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c003",
+   "area": "cx",
+   "asignatura": "urologia",
+   "subtema": "Hematuria sin dolor",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Cáncer de vejiga (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/oncolog%C3%ADa/c%C3%A1nceres-genitourinarios/c%C3%A1ncer-de-vejiga"
+   ],
+   "etiquetas": [],
+   "vineta": "Un fumador de 66 años presenta hematuria macroscópica intermitente con coágulos y urocultivo negativo. La ecografía no demuestra lesiones.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c003_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué exploración permite inspeccionar directamente la mucosa vesical y obtener tejido de una lesión sospechosa?",
+     "opciones": [
+      "Cistoscopia con biopsia",
+      "Citología urinaria",
+      "Flujometría miccional",
+      "Uro-TC con contraste"
+     ],
+     "correcta": 0,
+     "explicacion": "La hematuria visible exige descartar tumor urotelial. Una ecografía normal no excluye lesiones pequeñas o planas.",
+     "descarte_distractores": [
+      "Puede detectar células malignas sin aportar arquitectura tisular.",
+      "Mide el flujo urinario.",
+      "Valora la vía urinaria superior sin obtener tejido."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c004",
+   "area": "cx",
+   "asignatura": "urologia",
+   "subtema": "Masa intratesticular",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Cáncer testicular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/oncolog%C3%ADa/c%C3%A1nceres-genitourinarios/c%C3%A1ncer-testicular"
+   ],
+   "etiquetas": [],
+   "vineta": "Varón de 29 años con nódulo testicular duro e indoloro. La ecografía confirma una masa sólida intratesticular sugestiva de malignidad. El testículo contralateral es normal y se han extraído marcadores.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c004_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué abordaje diagnóstico y terapéutico es el habitual?",
+     "opciones": [
+      "Orquiectomía radical por vía inguinal",
+      "Punción transescrotal con aguja fina",
+      "Control ecográfico al cabo de un año",
+      "Biopsia abierta transescrotal"
+     ],
+     "correcta": 0,
+     "explicacion": "La vía inguinal permite controlar el cordón y evita alterar el drenaje linfático escrotal.",
+     "descarte_distractores": [
+      "No es la vía habitual ante sospecha de tumor germinal.",
+      "Demoraría el diagnóstico oncológico.",
+      "Puede contaminar el campo escrotal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c005",
+   "area": "cx",
+   "asignatura": "urologia",
+   "subtema": "Litiasis y sepsis",
+   "alto_rendimiento": true,
+   "guia_ref": "European Association of Urology · Urolitiasis, obstrucción y sepsis (consulta de 2026)",
+   "fuentes": [
+    "https://uroweb.org/guidelines/urolithiasis/chapter/guidelines"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Una paciente con fiebre, hipotensión y dolor lumbar tiene hidronefrosis por cálculo ureteral. Ya recibe reanimación y antibioterapia intravenosa.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c005_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué intervención urológica debe realizarse primero?",
+     "opciones": [
+      "Descompresión con catéter doble J o nefrostomía",
+      "Tratamiento expulsivo con alfabloqueante y observación",
+      "Ureteroscopia prolongada con fragmentación completa inicial",
+      "Litotricia extracorpórea inmediata sin drenaje"
+     ],
+     "correcta": 0,
+     "explicacion": "La vía urinaria infectada y obstruida precisa drenaje urgente. El tratamiento definitivo del cálculo se difiere hasta controlar la sepsis.",
+     "descarte_distractores": [
+      "Es insuficiente en la sepsis obstructiva.",
+      "La manipulación definitiva se difiere durante la sepsis.",
+      "No asegura descompresión rápida del sistema infectado."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c006",
+   "area": "cx",
+   "asignatura": "oftalmologia",
+   "subtema": "Halos alrededor de las luces",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Glaucoma por cierre angular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-oft%C3%A1lmicos/glaucoma/glaucoma-por-cierre-angular"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Mujer con dolor ocular intenso, náuseas, córnea turbia, pupila en midriasis media y presión intraocular de 52 mmHg. Se controla la presión y se confirma bloqueo pupilar primario.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c006_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué procedimiento elimina el bloqueo al comunicar ambas cámaras a través del iris?",
+     "opciones": [
+      "Fotocoagulación panretiniana",
+      "Iridotomía periférica láser",
+      "Capsulotomía posterior láser",
+      "Vitrectomía posterior"
+     ],
+     "correcta": 1,
+     "explicacion": "La apertura del iris iguala presiones y permite liberar el cierre angular por bloqueo pupilar.",
+     "descarte_distractores": [
+      "Trata isquemia retiniana.",
+      "Trata opacificación capsular tras cirugía de catarata.",
+      "No es el tratamiento habitual del bloqueo pupilar primario."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c007",
+   "area": "cx",
+   "asignatura": "oftalmologia",
+   "subtema": "Destellos y pérdida de campo visual",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Desprendimiento de retina (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-oft%C3%A1lmicos/enfermedades-retinianas/desprendimiento-de-retina"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Un miope alto refiere aparición brusca de moscas volantes y fotopsias, seguidas de una cortina oscura periférica que progresa sin dolor.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c007_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Qué valoración requiere este paciente?",
+     "opciones": [
+      "Refracción programada",
+      "Fondo de ojo dilatado urgente",
+      "Revisión ordinaria en tres meses",
+      "Tonometría aislada en atención primaria"
+     ],
+     "correcta": 1,
+     "explicacion": "Una cortina progresiva tras fotopsias sugiere desprendimiento de retina y obliga a explorar la periferia retiniana.",
+     "descarte_distractores": [
+      "Un defecto refractivo no produce una cortina progresiva.",
+      "La afectación macular puede progresar.",
+      "La presión normal no excluye desprendimiento."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c008",
+   "area": "cx",
+   "asignatura": "oftalmologia",
+   "subtema": "Amaurosis brusca",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Oclusión de la arteria central de la retinay oclusión de una rama de la arteria retiniana (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-oft%C3%A1lmicos/enfermedades-retinianas/oclusi%C3%B3n-de-la-arteria-central-de-la-retinay-oclusi%C3%B3n-de-una-rama-de-la-arteria-retiniana"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Paciente de 70 años con pérdida visual monocular intensa, instantánea e indolora. Presenta defecto pupilar aferente y retina blanquecina con mancha rojo cereza en la mácula.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c008_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué lesión vascular debe sospecharse?",
+     "opciones": [
+      "Oclusión de la vena central de la retina",
+      "Oclusión de la arteria central de la retina",
+      "Hemorragia vítrea",
+      "Neuropatía óptica inflamatoria"
+     ],
+     "correcta": 1,
+     "explicacion": "La isquemia retiniana aguda blanquea la retina interna y respeta el color de la fóvea. Precisa valoración urgente.",
+     "descarte_distractores": [
+      "Predominan hemorragias difusas y congestión venosa.",
+      "Puede impedir visualizar el fondo.",
+      "Suele asociar dolor con movimientos oculares."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c009",
+   "area": "cx",
+   "asignatura": "oftalmologia",
+   "subtema": "Líneas que se ven torcidas",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Degeneración macular asociada con la edad (DMAE) (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-oft%C3%A1lmicos/enfermedades-retinianas/degeneraci%C3%B3n-macular-asociada-con-la-edad-dmae"
+   ],
+   "etiquetas": [],
+   "vineta": "Mujer de 79 años con metamorfopsias recientes. La OCT muestra líquido subretiniano y la angiografía confirma neovascularización macular asociada a la edad.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c009_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué tratamiento frena directamente la neovascularización activa?",
+     "opciones": [
+      "Lágrimas artificiales",
+      "Análogos tópicos de prostaglandinas",
+      "Suplementos antioxidantes aislados",
+      "Anti-VEGF intravítreo"
+     ],
+     "correcta": 3,
+     "explicacion": "El bloqueo del factor de crecimiento endotelial reduce la actividad neovascular y la exudación.",
+     "descarte_distractores": [
+      "Actúan en la superficie ocular.",
+      "Disminuyen la presión intraocular.",
+      "No controlan una membrana neovascular activa."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c010",
+   "area": "cx",
+   "asignatura": "oftalmologia",
+   "subtema": "Ojo rojo con fotofobia",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Generalidades sobre la uveítis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-oft%C3%A1lmicos/uve%C3%ADtis-y-trastornos-relacionados/generalidades-sobre-la-uve%C3%ADtis"
+   ],
+   "etiquetas": [],
+   "vineta": "Varón con espondiloartritis, dolor ocular, inyección ciliar y miosis. La lámpara de hendidura muestra células y proteínas en cámara anterior.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c010_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué proceso explica estos hallazgos?",
+     "opciones": [
+      "Glaucoma agudo por cierre angular",
+      "Hemorragia subconjuntival",
+      "Uveítis anterior",
+      "Conjuntivitis vírica"
+     ],
+     "correcta": 2,
+     "explicacion": "La presencia de células y efecto Tyndall en cámara anterior identifica inflamación del iris y cuerpo ciliar.",
+     "descarte_distractores": [
+      "Es típica la pupila en midriasis media con presión muy elevada.",
+      "Suele ser indolora y bien delimitada.",
+      "Predomina secreción acuosa sin reacción intraocular típica."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c011",
+   "area": "cx",
+   "asignatura": "otorrinolaringologia",
+   "subtema": "Vértigo al girarse en la cama",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Vértigo posicional paroxístico benigno (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-otorrinolaringol%C3%B3gicos/trastornos-del-o%C3%ADdo-interno/v%C3%A9rtigo-posicional-parox%C3%ADstico-benigno"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer presenta vértigo de 20 segundos al girar a la derecha en la cama. La maniobra de Dix-Hallpike derecha provoca nistagmo torsional y vertical superior fatigable.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c011_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué maniobra terapéutica elegiría para el canal posterior afectado?",
+     "opciones": [
+      "Prueba de impulso cefálico",
+      "Maniobra de Epley",
+      "Maniobra de Weber",
+      "Maniobra de Valsalva"
+     ],
+     "correcta": 1,
+     "explicacion": "La secuencia de posiciones desplaza las otoconias del canal posterior hacia el utrículo.",
+     "descarte_distractores": [
+      "Explora el reflejo vestibuloocular.",
+      "Valora la lateralización del sonido.",
+      "Modifica presiones sin reposicionar otoconias."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c012",
+   "area": "cx",
+   "asignatura": "otorrinolaringologia",
+   "subtema": "Episodios de vértigo e hipoacusia",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Enfermedad de Ménierè (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-otorrinolaringol%C3%B3gicos/trastornos-del-o%C3%ADdo-interno/enfermedad-de-m%C3%A9nier%C3%A8"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente tiene episodios espontáneos de vértigo rotatorio de una a tres horas, acúfenos y plenitud ótica unilateral. La audiometría documenta hipoacusia neurosensorial fluctuante de tonos graves.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c012_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Cuál es el diagnóstico más probable en ausencia de otra causa?",
+     "opciones": [
+      "Vértigo posicional benigno",
+      "Otosclerosis",
+      "Enfermedad de Ménière",
+      "Neuritis vestibular"
+     ],
+     "correcta": 2,
+     "explicacion": "La combinación de crisis de minutos a horas y síntomas auditivos fluctuantes es característica.",
+     "descarte_distractores": [
+      "Las crisis duran segundos y se desencadenan con posiciones.",
+      "Suele producir hipoacusia de transmisión progresiva.",
+      "Produce vértigo prolongado sin pérdida auditiva típica."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c013",
+   "area": "cx",
+   "asignatura": "otorrinolaringologia",
+   "subtema": "Interpretación de diapasones",
+   "alto_rendimiento": false,
+   "guia_ref": "Manual MSD profesional · Hipoacusia (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-otorrinolaringol%C3%B3gicos/hipoacusia/hipoacusia"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer consulta por disminución auditiva. El Weber lateraliza a la derecha y el Rinne es negativo a la derecha y positivo a la izquierda.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c013_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué patrón explica mejor ambos resultados en una pérdida unilateral?",
+     "opciones": [
+      "Hipoacusia de transmisión izquierda",
+      "Hipoacusia neurosensorial derecha",
+      "Hipoacusia neurosensorial izquierda",
+      "Hipoacusia de transmisión derecha"
+     ],
+     "correcta": 3,
+     "explicacion": "El oído con defecto conductivo percibe mejor por vía ósea que aérea y lateraliza el Weber hacia él.",
+     "descarte_distractores": [
+      "El Rinne negativo se esperaría a la izquierda.",
+      "El Weber se dirigiría al oído izquierdo.",
+      "Puede lateralizar a la derecha, pero no explica el Rinne negativo derecho."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c014",
+   "area": "cx",
+   "asignatura": "otorrinolaringologia",
+   "subtema": "Odinofagia unilateral y trismo",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Absceso y celulitis periamigdalinos (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-otorrinolaringol%C3%B3gicos/trastornos-bucales-y-far%C3%ADngeos/absceso-y-celulitis-periamigdalinos"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Un joven presenta fiebre, voz apagada, trismo y dificultad para deglutir. El paladar blando derecho está abombado y desplaza la úvula a la izquierda.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c014_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué complicación supurativa es más probable?",
+     "opciones": [
+      "Absceso periamigdalino izquierdo",
+      "Epiglotitis aguda",
+      "Absceso periamigdalino derecho",
+      "Parotiditis bacteriana"
+     ],
+     "correcta": 2,
+     "explicacion": "El abombamiento unilateral con desplazamiento contralateral de la úvula y trismo localiza la colección.",
+     "descarte_distractores": [
+      "Desplazaría la úvula hacia la derecha.",
+      "No suele producir abombamiento unilateral del paladar.",
+      "La tumefacción sería principalmente preauricular."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_especialidades_c015",
+   "area": "cx",
+   "asignatura": "otorrinolaringologia",
+   "subtema": "Epistaxis en consulta",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Cómo tratar la epistaxis anterior con taponamiento nasal (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-otorrinolaringol%C3%B3gicos/c%C3%B3mo-hacer-procedimientos-en-la-nariz/c%C3%B3mo-tratar-la-epistaxis-anterior-con-taponamiento-nasal"
+   ],
+   "etiquetas": [],
+   "vineta": "Un adulto estable presenta sangrado anterior de escasa cuantía por una fosa nasal después de sonarse. No toma anticoagulantes y no hay traumatismo facial.",
+   "reactivos": [
+    {
+     "id": "mir_especialidades_c015_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué medida inicial debe indicarse?",
+     "opciones": [
+      "Inclinarse hacia delante y comprimir la parte blanda nasal de forma continua",
+      "Realizar taponamiento posterior como primera medida",
+      "Extender el cuello hacia atrás y comprimir el puente óseo",
+      "Sonarse repetidamente para comprobar si persiste el sangrado"
+     ],
+     "correcta": 0,
+     "explicacion": "La presión sobre las alas comprime el tabique anterior y la inclinación evita tragar sangre.",
+     "descarte_distractores": [
+      "Se reserva para situaciones seleccionadas de mayor gravedad.",
+      "Favorece la deglución de sangre y no comprime el foco anterior.",
+      "Puede desprender el coágulo en formación."
+     ]
+    }
+   ]
+  }
+ ]
+}

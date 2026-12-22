@@ -1,0 +1,525 @@
+{
+ "schema_version": "1.0",
+ "modulo": "quirurgicas",
+ "titulo": "MIR · Cirugía general, traumatología y vascular",
+ "autor_responsable": "Equipo editorial de MIR Assist",
+ "estado": "borrador",
+ "aprobado": null,
+ "casos": [
+  {
+   "id": "mir_quirurgicas_c001",
+   "area": "cx",
+   "asignatura": "cirugia_general",
+   "subtema": "Dolor abdominal migratorio",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Apendicitis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-gastrointestinales/abdomen-agudo-y-gastroenterolog%C3%ADa-quir%C3%BArgica/apendicitis"
+   ],
+   "etiquetas": [],
+   "vineta": "Un varón de 23 años consulta por anorexia y dolor que comenzó en la región periumbilical y se localiza ahora en fosa ilíaca derecha. Tiene febrícula y defensa focal.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c001_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué diagnóstico es más probable por la evolución del dolor?",
+     "opciones": [
+      "Cólico ureteral",
+      "Pancreatitis aguda",
+      "Apendicitis aguda",
+      "Colecistitis aguda"
+     ],
+     "correcta": 2,
+     "explicacion": "El dolor visceral inicial se localiza al irritarse el peritoneo parietal contiguo al apéndice.",
+     "descarte_distractores": [
+      "Suele irradiarse desde el flanco a la ingle.",
+      "Predomina el dolor epigástrico irradiado a la espalda.",
+      "Suele localizarse en hipocondrio derecho."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c002",
+   "area": "cx",
+   "asignatura": "cirugia_general",
+   "subtema": "Cambio en un dolor cólico",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Obstrucción intestinal (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-gastrointestinales/abdomen-agudo-y-gastroenterolog%C3%ADa-quir%C3%BArgica/obstrucci%C3%B3n-intestinal"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Una mujer con laparotomía previa ingresa por obstrucción de intestino delgado. El dolor se hace continuo, aparece defensa y la TC muestra disminución del realce parietal de un asa cerrada.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c002_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Qué conducta exige este cambio?",
+     "opciones": [
+      "Colonoscopia descompresiva",
+      "Administrar laxantes osmóticos",
+      "Exploración quirúrgica urgente",
+      "Mantener aspiración gástrica otras 24 horas"
+     ],
+     "correcta": 2,
+     "explicacion": "El dolor continuo y la hipoperfusión del asa sugieren estrangulación con riesgo de necrosis.",
+     "descarte_distractores": [
+      "No trata el asa del intestino delgado.",
+      "Están contraindicados ante obstrucción mecánica.",
+      "La descompresión aislada no resuelve la isquemia."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c003",
+   "area": "cx",
+   "asignatura": "cirugia_general",
+   "subtema": "Dolor intenso con escasos signos",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Isquemia mesentérica aguda (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-gastrointestinales/abdomen-agudo-y-gastroenterolog%C3%ADa-quir%C3%BArgica/isquemia-mesent%C3%A9rica-aguda"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Paciente de 78 años con fibrilación auricular sin anticoagulación y dolor abdominal súbito de gran intensidad. Apenas presenta dolor a la palpación y el lactato inicial es normal. Está estable.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c003_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué prueba solicitaría con carácter urgente?",
+     "opciones": [
+      "Angio-TC mesentérica",
+      "Colonoscopia programada",
+      "Ecografía hepatobiliar",
+      "Radiografía simple de abdomen"
+     ],
+     "correcta": 0,
+     "explicacion": "La discordancia entre dolor y exploración sugiere isquemia mesentérica embólica. El lactato normal inicial no la excluye.",
+     "descarte_distractores": [
+      "Retrasa la valoración arterial.",
+      "No caracteriza la perfusión mesentérica.",
+      "Puede ser normal en la fase precoz."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c004",
+   "area": "cx",
+   "asignatura": "cirugia_general",
+   "subtema": "Fiebre, ictericia e hipotensión",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Coledocolitiasis y colangitis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-hep%C3%A1ticos-y-biliares/trastornos-de-la-ves%C3%ADcula-biliar-y-los-conductos-biliares/coledocolitiasis-y-colangitis"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Una mujer con dolor en hipocondrio derecho, ictericia y shock tiene el colédoco dilatado con un cálculo enclavado. Se han iniciado reanimación y antibióticos intravenosos.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c004_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué procedimiento permite controlar con urgencia el foco si está disponible?",
+     "opciones": [
+      "Colecistectomía aislada",
+      "Colangiorresonancia",
+      "CPRE con drenaje biliar",
+      "Biopsia hepática transyugular"
+     ],
+     "correcta": 2,
+     "explicacion": "La colangitis grave requiere descomprimir la vía biliar infectada, preferentemente por vía endoscópica.",
+     "descarte_distractores": [
+      "No garantiza la desobstrucción del colédoco.",
+      "Visualiza la vía sin drenarla.",
+      "No corrige la obstrucción."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c005",
+   "area": "cx",
+   "asignatura": "cirugia_general",
+   "subtema": "Divertículos y colección pélvica",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Diverticulitis colónica (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-gastrointestinales/enfermedad-diverticular/diverticulitis-col%C3%B3nica"
+   ],
+   "etiquetas": [],
+   "vineta": "Un hombre estable con diverticulitis sigmoidea presenta un absceso de 7 cm accesible por vía percutánea. No hay peritonitis difusa ni aire libre distante.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c005_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué medida añadiría inicialmente a los antibióticos?",
+     "opciones": [
+      "Laxantes y dieta rica en residuos",
+      "Drenaje percutáneo guiado por imagen",
+      "Colonoscopia con biopsia durante la fase aguda",
+      "Colectomía total de entrada"
+     ],
+     "correcta": 1,
+     "explicacion": "Una colección grande y accesible se beneficia del drenaje para controlar el foco sin cirugía urgente en un paciente estable.",
+     "descarte_distractores": [
+      "No evacúan el absceso.",
+      "Aumenta el riesgo de perforación.",
+      "Es desproporcionada para una colección localizada."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c006",
+   "area": "cx",
+   "asignatura": "cirugia_general",
+   "subtema": "Masa inguinal dolorosa",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Hernia inguinal (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-gastrointestinales/abdomen-agudo-y-gastroenterolog%C3%ADa-quir%C3%BArgica/hernia-inguinal"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Una hernia inguinal antes reductible se vuelve irreductible y muy dolorosa. El paciente presenta vómitos, fiebre y eritema de la piel suprayacente.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c006_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué actuación es adecuada ante la posibilidad de estrangulación?",
+     "opciones": [
+      "Valoración y reparación quirúrgica urgente",
+      "Observación tras analgesia hasta el día siguiente",
+      "Braguero y revisión ambulatoria preferente",
+      "Reducción manual enérgica bajo sedación"
+     ],
+     "correcta": 0,
+     "explicacion": "La inflamación local y la afectación sistémica hacen sospechar compromiso vascular del contenido herniario.",
+     "descarte_distractores": [
+      "La demora favorece necrosis.",
+      "No protege frente a la isquemia en curso.",
+      "Puede devolver un asa necrótica al abdomen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c007",
+   "area": "cx",
+   "asignatura": "cirugia_general",
+   "subtema": "Abdomen en tabla",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Enfermedad ulcerosa péptica (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-gastrointestinales/gastritis-y-enfermedad-ulcerosa-p%C3%A9ptica/enfermedad-ulcerosa-p%C3%A9ptica"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Un paciente en tratamiento prolongado con AINE presenta dolor epigástrico súbito y defensa generalizada. La radiografía de tórax en bipedestación muestra aire subdiafragmático libre. No se ha operado recientemente.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c007_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué complicación de una úlcera péptica explica la imagen?",
+     "opciones": [
+      "Penetración contenida en páncreas",
+      "Sangrado intraluminal",
+      "Estenosis pilórica",
+      "Perforación libre"
+     ],
+     "correcta": 3,
+     "explicacion": "La comunicación con la cavidad peritoneal causa neumoperitoneo y peritonitis química inicial.",
+     "descarte_distractores": [
+      "Puede causar dolor dorsal sin aire libre.",
+      "Produce hematemesis o melenas.",
+      "Provoca retención gástrica y vómitos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c008",
+   "area": "cx",
+   "asignatura": "traumatologia",
+   "subtema": "Hipoxemia tras fractura femoral",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Generalidades sobre las fracturas (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/lesiones-y-envenenamientos/fracturas/generalidades-sobre-las-fracturas"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "A las 36 horas de una fractura diafisaria de fémur aparecen hipoxemia, confusión, infiltrados pulmonares bilaterales y petequias conjuntivales y axilares.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c008_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué complicación es más probable?",
+     "opciones": [
+      "Síndrome de embolia grasa",
+      "Tromboembolia pulmonar aislada",
+      "Neumotórax simple",
+      "Contusión cerebral aislada"
+     ],
+     "correcta": 0,
+     "explicacion": "La tríada respiratoria, neurológica y petequial tras fractura de un hueso largo es característica.",
+     "descarte_distractores": [
+      "No explica bien el exantema petequial típico.",
+      "No causa infiltrados bilaterales ni petequias.",
+      "No integra el patrón pulmonar y cutáneo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c009",
+   "area": "cx",
+   "asignatura": "traumatologia",
+   "subtema": "Dolor desproporcionado bajo el yeso",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Síndrome compartimental (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/lesiones-y-envenenamientos/fracturas/s%C3%ADndrome-compartimental"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Tras una fractura tibial persiste dolor progresivo pese a analgesia y apertura del yeso. La pierna está tensa y el estiramiento pasivo de los dedos exacerba el dolor. Hay pulso pedio.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c009_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué tratamiento definitivo requiere un síndrome compartimental clínicamente establecido?",
+     "opciones": [
+      "Analgesia y reevaluación al día siguiente",
+      "Fasciotomía urgente",
+      "Inmovilización con un nuevo yeso circular",
+      "Elevación máxima del miembro"
+     ],
+     "correcta": 1,
+     "explicacion": "La apertura de los compartimentos comprometidos restablece la perfusión. Los pulsos pueden conservarse inicialmente.",
+     "descarte_distractores": [
+      "El retraso expone a daño muscular irreversible.",
+      "Puede aumentar la presión local.",
+      "Puede reducir la presión de perfusión."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c010",
+   "area": "cx",
+   "asignatura": "traumatologia",
+   "subtema": "Dolor en la tabaquera anatómica",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Fracturas del escafoides (navicular) (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/lesiones-y-envenenamientos/fracturas/fracturas-del-escafoides-navicular"
+   ],
+   "etiquetas": [],
+   "vineta": "Un joven cae con la mano extendida. Presenta dolor selectivo en la tabaquera anatómica y sobre el tubérculo del escafoides. Las radiografías iniciales son normales y se inmoviliza la muñeca.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c010_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué prueba disponible hoy detecta con gran sensibilidad una fractura oculta y el edema óseo asociado?",
+     "opciones": [
+      "Electromiografía",
+      "Densitometría de antebrazo",
+      "Ecografía de tendones extensores",
+      "RM de muñeca"
+     ],
+     "correcta": 3,
+     "explicacion": "Permite demostrar lesión trabecular y edema antes de que la fractura sea visible en radiografías.",
+     "descarte_distractores": [
+      "Estudia función neuromuscular.",
+      "Mide densidad mineral.",
+      "No descarta una fractura intraósea."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c011",
+   "area": "cx",
+   "asignatura": "traumatologia",
+   "subtema": "Déficit sensitivo tras una caída",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Luxaciónes del hombro (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/lesiones-y-envenenamientos/luxaciones/luxaci%C3%B3nes-del-hombro"
+   ],
+   "etiquetas": [],
+   "vineta": "Tras reducir una luxación anterior de hombro persisten hipoestesia en la cara lateral proximal del brazo y debilidad del deltoides.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c011_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué nervio está lesionado con mayor probabilidad?",
+     "opciones": [
+      "Radial",
+      "Supraescapular",
+      "Axilar",
+      "Musculocutáneo"
+     ],
+     "correcta": 2,
+     "explicacion": "Rodea el cuello quirúrgico del húmero e inerva el deltoides y la piel sobre su cara lateral.",
+     "descarte_distractores": [
+      "Es típica la debilidad extensora de muñeca.",
+      "No aporta la sensibilidad cutánea descrita.",
+      "Afectaría la flexión del codo y la sensibilidad lateral del antebrazo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c012",
+   "area": "cx",
+   "asignatura": "traumatologia",
+   "subtema": "Lumbociática con retención",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Síndrome de la cola de caballo (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/trastornos-de-la-m%C3%A9dula-espinal/s%C3%ADndrome-de-la-cola-de-caballo"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Un varón con hernia discal lumbar desarrolla ciática bilateral, anestesia perineal y retención aguda con residuo de 800 ml.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c012_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué exploración debe realizarse urgentemente para localizar la compresión?",
+     "opciones": [
+      "RM lumbar",
+      "Radiografía lumbosacra",
+      "Estudio urodinámico",
+      "Electromiografía diferida"
+     ],
+     "correcta": 0,
+     "explicacion": "El déficit en silla de montar y la disfunción vesical sugieren síndrome de cola de caballo con indicación de valoración quirúrgica inmediata.",
+     "descarte_distractores": [
+      "No muestra bien las raíces.",
+      "Caracteriza la vejiga, pero demora el diagnóstico causal.",
+      "No permite resolver la urgencia compresiva."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c013",
+   "area": "cx",
+   "asignatura": "vascular",
+   "subtema": "Dolor lumbar e inestabilidad",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Aneurismas de la aorta Abdominal (AAA) (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/enfermedades-de-la-aorta-y-sus-ramas/aneurismas-de-la-aorta-abdominal-aaa"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Exfumador de 74 años con síncope, dolor abdominal irradiado a la espalda y TA de 72/40 mmHg. La ecografía a pie de cama muestra un aneurisma aórtico abdominal de 8 cm. Persiste el shock y el traslado a TC es inseguro.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c013_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Qué actuación debe priorizarse durante la reanimación?",
+     "opciones": [
+      "Realizar una ecografía reglada al día siguiente",
+      "Confirmar siempre con TC antes de avisar a cirugía",
+      "Esperar una caída de la hemoglobina",
+      "Activar reparación vascular inmediata"
+     ],
+     "correcta": 3,
+     "explicacion": "La combinación de dolor, aneurisma grande y shock obliga a presumir rotura y evitar demoras diagnósticas peligrosas.",
+     "descarte_distractores": [
+      "La vigilancia no es válida ante posible rotura.",
+      "El traslado es inseguro y retrasaría el control hemorrágico.",
+      "La cifra inicial puede ser normal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c014",
+   "area": "cx",
+   "asignatura": "vascular",
+   "subtema": "Pie frío de comienzo súbito",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Isquemia aguda de las extremidades (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/enfermedades-arteriales-perif%C3%A9ricas/isquemia-aguda-de-las-extremidades"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Paciente con dolor brusco en una pierna, palidez, ausencia de pulsos, hipoestesia y debilidad reciente del pie. Se activa revascularización urgente. No hay sangrado ni contraindicaciones.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c014_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué fármaco debe iniciarse para limitar la propagación del trombo?",
+     "opciones": [
+      "Acenocumarol oral aislado",
+      "Heparina no fraccionada intravenosa",
+      "Ácido acetilsalicílico aislado",
+      "Cilostazol por vía oral"
+     ],
+     "correcta": 1,
+     "explicacion": "La anticoagulación inmediata limita la extensión mientras se restaura el flujo en una extremidad amenazada.",
+     "descarte_distractores": [
+      "El inicio de acción es lento.",
+      "La antiagregación no sustituye la anticoagulación inicial.",
+      "Se emplea en la claudicación crónica."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_quirurgicas_c015",
+   "area": "cx",
+   "asignatura": "vascular",
+   "subtema": "Edema unilateral tras cirugía",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Trombosis venosa profunda (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/enfermedades-de-las-venas-perif%C3%A9ricas/trombosis-venosa-profunda-tvp"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer recién intervenida de una neoplasia presenta aumento del perímetro de una pantorrilla y dolor sobre el trayecto venoso profundo. La probabilidad clínica de trombosis es alta.",
+   "reactivos": [
+    {
+     "id": "mir_quirurgicas_c015_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué prueba inicial permite demostrar la falta de compresibilidad venosa?",
+     "opciones": [
+      "Dímero D plasmático",
+      "Ecografía venosa de compresión",
+      "Índice tobillo-brazo",
+      "Angiografía arterial del miembro"
+     ],
+     "correcta": 1,
+     "explicacion": "La imposibilidad de colapsar una vena profunda con el transductor es un signo de trombosis.",
+     "descarte_distractores": [
+      "No localiza el trombo y puede elevarse tras cirugía.",
+      "Evalúa la circulación arterial.",
+      "Opacifica el territorio arterial."
+     ]
+    }
+   ]
+  }
+ ]
+}

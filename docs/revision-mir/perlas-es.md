@@ -1,6 +1,6 @@
 # Perlas MIR (guías españolas y europeas)
 
-**Módulo:** srs · **Estado:** Aprobado 2026-12-09 · **Archivo:** `apps/mir/data/perlas-es.json` · **Perlas:** 24 · **Mazos:** 6
+**Módulo:** srs · **Estado:** Borrador · **Archivo:** `apps/mir/data/perlas-es.json` · **Perlas:** 24 · **Mazos:** 6
 
 [← Volver al índice](LEEME.md)
 

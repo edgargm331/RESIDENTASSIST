@@ -1,0 +1,719 @@
+{
+ "schema_version": "1.0",
+ "modulo": "cardiopulmonar",
+ "titulo": "MIR · Cardiología, neumología y urgencias",
+ "autor_responsable": "Equipo editorial de MIR Assist",
+ "estado": "borrador",
+ "aprobado": null,
+ "casos": [
+  {
+   "id": "mir_cardiopulmonar_c001",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Síncope al subir una cuesta",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Estenosis aórtica (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/enfermedades-valvulares/estenosis-a%C3%B3rtica"
+   ],
+   "etiquetas": [],
+   "vineta": "Varón de 76 años con disnea y síncope de esfuerzo. Se ausculta un soplo sistólico eyectivo irradiado a carótidas y el pulso carotídeo es tardío.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c001_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué prueba permite cuantificar mejor la obstrucción sospechada?",
+     "opciones": [
+      "Ecocardiograma Doppler",
+      "Ergometría convencional",
+      "Eco-Doppler carotídeo",
+      "Holter de 24 horas"
+     ],
+     "correcta": 0,
+     "explicacion": "La velocidad del chorro y el gradiente transvalvular permiten graduar la estenosis aórtica.",
+     "descarte_distractores": [
+      "Es inadecuada ante una posible estenosis grave sintomática.",
+      "El soplo se transmite desde el corazón.",
+      "Detecta arritmias, pero no mide gradientes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c002",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Dolor al tumbarse",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Pericarditis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/miocarditis-y-pericarditis/pericarditis"
+   ],
+   "etiquetas": [],
+   "vineta": "Tras un catarro, una joven presenta dolor que cede al inclinarse hacia delante, roce precordial y elevación difusa del ST. No hay criterios de alto riesgo.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c002_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué fármaco añadido al ibuprofeno reduce las recidivas en un primer episodio idiopático?",
+     "opciones": [
+      "Amoxicilina",
+      "Colchicina",
+      "Acenocumarol",
+      "Prednisona de rutina"
+     ],
+     "correcta": 1,
+     "explicacion": "Su acción antiinflamatoria reduce las recurrencias de la pericarditis aguda.",
+     "descarte_distractores": [
+      "No hay indicios de infección bacteriana.",
+      "La anticoagulación no trata la inflamación pericárdica.",
+      "El uso inicial de corticoides favorece recidivas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c003",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Fiebre en portador de prótesis",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Endocarditis infecciosa (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/endocarditis/endocarditis-infecciosa"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente con prótesis mitral presenta fiebre persistente y varios hemocultivos positivos para S. aureus. El ecocardiograma transtorácico no permite valorar bien la prótesis.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c003_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Qué exploración solicitaría a continuación para buscar complicaciones locales?",
+     "opciones": [
+      "Ecocardiografía transesofágica",
+      "Gammagrafía de perfusión miocárdica",
+      "Coronariografía",
+      "Ecocardiografía de estrés"
+     ],
+     "correcta": 0,
+     "explicacion": "Su proximidad a la válvula facilita detectar vegetaciones y abscesos periprotésicos.",
+     "descarte_distractores": [
+      "No delimita bien el anillo protésico.",
+      "Estudia la luz de las coronarias.",
+      "Valora isquemia inducible."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c004",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Dolor torácico de inicio máximo",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Disección aórtica (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/enfermedades-de-la-aorta-y-sus-ramas/disecci%C3%B3n-a%C3%B3rtica"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Varón hipertenso con dolor súbito irradiado a la espalda y pulsos radiales asimétricos. La angio-TC muestra un colgajo intimal que comienza en la aorta ascendente.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c004_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué tratamiento definitivo procede junto al control intravenoso de la presión y la frecuencia?",
+     "opciones": [
+      "Fibrinólisis sistémica",
+      "Control médico como único tratamiento",
+      "Endoprótesis distal electiva",
+      "Cirugía aórtica urgente"
+     ],
+     "correcta": 3,
+     "explicacion": "La afectación de la aorta ascendente define una disección tipo A con riesgo de rotura y taponamiento.",
+     "descarte_distractores": [
+      "Aumentaría el riesgo de hemorragia fatal.",
+      "Es habitual en el tipo B no complicado.",
+      "Dejaría sin resolver la lesión proximal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c005",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Hipotensión tras un procedimiento",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Taponamiento cardíaco (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/lesiones-y-envenenamientos/traumatismo-tor%C3%A1cico/taponamiento-card%C3%ADaco"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Tras una punción cardiaca, una mujer presenta hipotensión, ingurgitación yugular y pulmones limpios. La ecografía muestra derrame pericárdico y colapso diastólico del ventrículo derecho.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c005_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Qué intervención revierte directamente el mecanismo del shock?",
+     "opciones": [
+      "Ventilación con presión positiva alta",
+      "Drenaje pleural derecho",
+      "Diurético de asa intravenoso",
+      "Drenaje pericárdico urgente"
+     ],
+     "correcta": 3,
+     "explicacion": "Al disminuir la presión pericárdica se recupera el llenado ventricular comprometido.",
+     "descarte_distractores": [
+      "Puede disminuir aún más el retorno venoso.",
+      "El líquido rodea al corazón.",
+      "Reduciría más la precarga."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c006",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Palpitaciones de inicio brusco",
+   "alto_rendimiento": true,
+   "guia_ref": "ESC 2019 · Taquicardias supraventriculares (consulta de 2026)",
+   "fuentes": [
+    "https://www.cardioaragon.com/wp-content/uploads/A-ESC-Guidelines-for-Management-Supraventricular-Tachyc..EurHeartJ.2019.pdf"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Mujer de 28 años sin asma ni cardiopatía con taquicardia regular de QRS estrecho a 185 lpm. Está estable y persiste la arritmia tras un Valsalva modificado.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c006_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué fármaco en bolo intravenoso rápido puede interrumpir una reentrada dependiente del nodo AV?",
+     "opciones": [
+      "Atropina",
+      "Adenosina",
+      "Lidocaína",
+      "Digoxina"
+     ],
+     "correcta": 1,
+     "explicacion": "El bloqueo transitorio del nodo AV interrumpe el circuito de reentrada.",
+     "descarte_distractores": [
+      "Facilita la conducción nodal.",
+      "Su acción es fundamentalmente ventricular.",
+      "Su inicio es demasiado lento para la conversión inmediata."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c007",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Síncopes sin pródromos",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Bloqueo auriculoventricular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/bloqueo-auriculoventricular"
+   ],
+   "etiquetas": [],
+   "vineta": "Un anciano presenta síncopes. El ECG registra ondas P regulares a 84 lpm y complejos QRS regulares a 32 lpm sin relación fija entre ambos. No hay causa reversible.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c007_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué medida está indicada tras la estabilización?",
+     "opciones": [
+      "Cardioversión eléctrica programada",
+      "Verapamilo por vía oral",
+      "Marcapasos permanente",
+      "Ablación del nodo AV"
+     ],
+     "correcta": 2,
+     "explicacion": "La disociación AV con escape lento y sintomático indica bloqueo completo que precisa estimulación estable.",
+     "descarte_distractores": [
+      "No corrige el defecto de conducción.",
+      "Puede agravar el bloqueo.",
+      "Suprimiría aún más la conducción."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c008",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Soplo en un deportista",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Miocardiopatía hipertrófica (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/miocardiopat%C3%ADas/miocardiopat%C3%ADa-hipertr%C3%B3fica"
+   ],
+   "etiquetas": [],
+   "vineta": "Un estudiante con presíncope de esfuerzo tiene un soplo sistólico que aumenta al ponerse de pie y disminuye en cuclillas. Su padre murió súbitamente a los 36 años.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c008_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué cardiopatía explica mejor la variación del soplo?",
+     "opciones": [
+      "Comunicación interauricular tipo ostium secundum",
+      "Estenosis aórtica valvular fija",
+      "Miocardiopatía hipertrófica obstructiva",
+      "Estenosis mitral de origen reumático"
+     ],
+     "correcta": 2,
+     "explicacion": "Al disminuir la precarga se estrecha el tracto de salida y aumenta la obstrucción dinámica.",
+     "descarte_distractores": [
+      "Destacaría el desdoblamiento fijo del segundo ruido.",
+      "El descenso del flujo suele atenuar su soplo.",
+      "Produce un retumbo diastólico."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c009",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Deterioro tras un infarto",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Complicaciones de los síndromes coronarios agudos (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/enfermedad-coronaria/complicaciones-de-los-s%C3%ADndromes-coronarios-agudos"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "A los cuatro días de un infarto inferior aparece edema pulmonar brusco y soplo apical nuevo. El eco muestra una valva mitral evertida hacia la aurícula y regurgitación grave.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c009_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué complicación mecánica es más probable?",
+     "opciones": [
+      "Rotura del músculo papilar posteromedial",
+      "Rotura del tabique interventricular",
+      "Rotura de la pared libre ventricular",
+      "Aneurisma ventricular crónico"
+     ],
+     "correcta": 0,
+     "explicacion": "Su irrigación habitualmente única lo hace vulnerable a la isquemia inferior y su rotura causa insuficiencia mitral aguda.",
+     "descarte_distractores": [
+      "Produciría un cortocircuito entre ventrículos.",
+      "Suele provocar hemopericardio y taponamiento.",
+      "No explica la pérdida aguda de soporte valvular."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c010",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Cifras discordantes de presión",
+   "alto_rendimiento": false,
+   "guia_ref": "Manual MSD profesional · Hipertensión (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/hipertensi%C3%B3n/hipertensi%C3%B3n"
+   ],
+   "etiquetas": [],
+   "vineta": "Un hombre sin tratamiento tiene cifras repetidas en consulta de 124/76 mmHg. En la monitorización ambulatoria la media diurna es de 148/92 mmHg.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c010_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Cómo se clasifica este patrón tensional?",
+     "opciones": [
+      "Normotensión mantenida",
+      "Hipertensión de bata blanca",
+      "Hipertensión enmascarada",
+      "Hipertensión resistente"
+     ],
+     "correcta": 2,
+     "explicacion": "La presión es normal en consulta y elevada fuera de ella, por lo que se infravalora el riesgo si solo se mide en consulta.",
+     "descarte_distractores": [
+      "La media diurna está elevada.",
+      "Las cifras elevadas aparecerían en consulta.",
+      "Exige persistencia pese a tratamiento adecuado."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c011",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Tos y sibilancias variables",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Asma (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/asma-y-trastornos-relacionados/asma"
+   ],
+   "etiquetas": [],
+   "vineta": "Una paciente de 22 años refiere tos nocturna y sibilancias al correr, con periodos asintomáticos. La exploración en consulta es normal.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c011_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué prueba inicial permite documentar una limitación reversible al flujo aéreo?",
+     "opciones": [
+      "Determinación de IgE total",
+      "Radiografía en espiración",
+      "Difusión pulmonar de CO",
+      "Espirometría con broncodilatador"
+     ],
+     "correcta": 3,
+     "explicacion": "El aumento significativo del FEV1 tras broncodilatación apoya el diagnóstico de asma.",
+     "descarte_distractores": [
+      "La atopia no demuestra obstrucción variable.",
+      "No cuantifica la reversibilidad del flujo.",
+      "Mide transferencia gaseosa."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c012",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Líquido pleural unilateral",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Criterios para identificar derrames pleurales exudativos-Manual MSD versión para profesionales (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/criterios-para-identificar-derrames-pleurales-exudativos"
+   ],
+   "etiquetas": [],
+   "vineta": "En una toracocentesis se obtienen proteínas de 3,9 g/dl y LDH de 140 U/l. En suero son de 6,0 g/dl y 300 U/l, con límite superior normal de LDH de 270 U/l.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c012_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué dato permite clasificar el derrame como exudado según Light?",
+     "opciones": [
+      "Cociente de LDH de 0,47",
+      "LDH pleural de 140 U/l",
+      "Proteínas séricas de 6,0 g/dl",
+      "Cociente de proteínas de 0,65"
+     ],
+     "correcta": 3,
+     "explicacion": "El cociente pleura/suero de proteínas supera 0,5. Basta cumplir uno de los tres criterios.",
+     "descarte_distractores": [
+      "No supera 0,6.",
+      "No supera dos tercios de 270 U/l.",
+      "La cifra sérica aislada no es criterio."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c013",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Disnea tras inmovilización",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Embolia pulmonar (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/embolia-pulmonar/embolia-pulmonar-ep"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Mujer de 55 años con disnea súbita, dolor pleurítico y signos de trombosis en una pierna tras una fractura. La probabilidad clínica de embolia pulmonar es alta. Está estable y la función renal es normal.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c013_r1",
+     "enfoque": "siguiente_paso",
+     "pregunta": "¿Qué prueba de imagen elegiría para confirmar el diagnóstico pulmonar si no hay alergia a contrastes?",
+     "opciones": [
+      "Radiografía de tórax",
+      "TC torácica sin contraste",
+      "Angio-TC pulmonar",
+      "Ecocardiografía transtorácica"
+     ],
+     "correcta": 2,
+     "explicacion": "Con probabilidad clínica alta se pasa directamente a imagen para visualizar defectos de repleción arterial.",
+     "descarte_distractores": [
+      "Puede ser normal pese a la embolia.",
+      "No caracteriza adecuadamente la luz arterial.",
+      "La ausencia de sobrecarga derecha no la excluye."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c014",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Expectoración diaria",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Bronquiectasias (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/bronquiectasias-y-atelectasias/bronquiectasias"
+   ],
+   "etiquetas": [],
+   "vineta": "Varón con infecciones respiratorias recurrentes desde hace años, abundante esputo purulento matutino y crepitantes gruesos persistentes.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c014_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué exploración confirma una dilatación bronquial permanente?",
+     "opciones": [
+      "TC torácica de alta resolución",
+      "Broncoscopia flexible",
+      "Espirometría forzada",
+      "Radiografía de tórax en dos proyecciones"
+     ],
+     "correcta": 0,
+     "explicacion": "Identifica bronquios más anchos que su arteria acompañante y pérdida del afilamiento distal.",
+     "descarte_distractores": [
+      "Ayuda a buscar obstrucciones focales, pero no cartografía la dilatación distal.",
+      "Define la repercusión funcional.",
+      "Puede pasar por alto bronquiectasias leves."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c015",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Somnolencia al volante",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Apnea obstructiva del sueño (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/apnea-del-sue%C3%B1o/apnea-obstructiva-del-sue%C3%B1o"
+   ],
+   "etiquetas": [],
+   "vineta": "Un hombre de 52 años con obesidad e hipertensión de difícil control se duerme en reuniones. Su pareja describe ronquidos y pausas respiratorias.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c015_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué estudio permite registrar simultáneamente flujo aéreo, esfuerzo torácico y fases del sueño?",
+     "opciones": [
+      "Poligrafía respiratoria convencional",
+      "Polisomnografía nocturna",
+      "Test de latencias múltiples",
+      "Pulsioximetría nocturna"
+     ],
+     "correcta": 1,
+     "explicacion": "La combinación de señales respiratorias y electroencefalográficas caracteriza los episodios durante el sueño real.",
+     "descarte_distractores": [
+      "Habitualmente carece de registro electroencefalográfico.",
+      "Mide la propensión al sueño diurno.",
+      "No registra esfuerzo ni fases del sueño."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c016",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Disnea progresiva y crepitantes secos",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Fibrosis pulmonar idiopática (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/enfermedades-pulmonares-intersticiales/fibrosis-pulmonar-idiop%C3%A1tica"
+   ],
+   "etiquetas": [],
+   "vineta": "Varón de 71 años con tos seca, restricción y crepitantes bibasales. La TC muestra reticulación subpleural basal, bronquiectasias de tracción y panalización sin datos de otra entidad.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c016_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué patrón radiológico sugieren estos hallazgos?",
+     "opciones": [
+      "Neumonía organizada",
+      "Neumonía intersticial no específica",
+      "Enfisema centrolobulillar",
+      "Neumonía intersticial usual"
+     ],
+     "correcta": 3,
+     "explicacion": "La panalización periférica de predominio basal con distorsión de la arquitectura caracteriza este patrón.",
+     "descarte_distractores": [
+      "Predominan consolidaciones parcheadas.",
+      "Es más habitual el vidrio deslustrado con escasa panalización.",
+      "Predominan áreas de baja atenuación en lóbulos superiores."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c017",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Nódulos dolorosos en las piernas",
+   "alto_rendimiento": false,
+   "guia_ref": "Manual MSD profesional · Sarcoidosis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/sarcoidosis/sarcoidosis"
+   ],
+   "etiquetas": [],
+   "vineta": "Mujer de 33 años con febrícula, artritis de ambos tobillos y nódulos pretibiales dolorosos. La radiografía muestra adenopatías hiliares bilaterales simétricas.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c017_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué enfermedad integra la tríada del síndrome de Löfgren?",
+     "opciones": [
+      "Sarcoidosis",
+      "Granulomatosis con poliangeítis",
+      "Artritis reumatoide",
+      "Esclerosis sistémica"
+     ],
+     "correcta": 0,
+     "explicacion": "La combinación de eritema nudoso, afectación de tobillos y adenopatías hiliares es una presentación aguda característica.",
+     "descarte_distractores": [
+      "Orientarían más la sinusitis destructiva y la afectación renal.",
+      "Suele comenzar en pequeñas articulaciones de las manos.",
+      "Predominan Raynaud y engrosamiento cutáneo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c018",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Neumonía tras un congreso",
+   "alto_rendimiento": false,
+   "guia_ref": "Manual MSD profesional · Infecciones por Legionella (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/enfermedades-infecciosas/bacilos-gramnegativos/infecciones-por-legionella"
+   ],
+   "etiquetas": [],
+   "vineta": "Varios huéspedes de un hotel desarrollan neumonía. Un afectado presenta fiebre alta, diarrea, confusión e hiponatremia. Se sospecha un origen común en el sistema de agua.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c018_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué prueba rápida detecta principalmente L. pneumophila del serogrupo 1?",
+     "opciones": [
+      "Tinción de Gram del esputo",
+      "Antigenuria de Legionella",
+      "Hemocultivo convencional",
+      "Serología aislada durante el primer día"
+     ],
+     "correcta": 1,
+     "explicacion": "El antígeno urinario permite una identificación rápida de ese serogrupo. Un resultado negativo no excluye los demás.",
+     "descarte_distractores": [
+      "El microorganismo se visualiza mal con esta tinción.",
+      "Su rendimiento para este agente es muy bajo.",
+      "Puede ser negativa al inicio."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c019",
+   "area": "med",
+   "asignatura": "urgencias",
+   "subtema": "Cefalea en una vivienda",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Envenenamiento con monóxido de carbono (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/lesiones-y-envenenamientos/intoxicaci%C3%B3n/envenenamiento-con-mon%C3%B3xido-de-carbono"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Dos convivientes presentan mareo y cefalea con una estufa defectuosa. Tras salir de la vivienda uno sigue confuso pese a saturación convencional del 99 %.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c019_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué tratamiento debe iniciarse mientras se determina la carboxihemoglobina?",
+     "opciones": [
+      "Oxígeno al 100 % con reservorio",
+      "Salbutamol nebulizado",
+      "Oxígeno solo si la saturación baja del 90 %",
+      "Azul de metileno intravenoso"
+     ],
+     "correcta": 0,
+     "explicacion": "La pulsioximetría convencional puede resultar engañosa. El oxígeno acelera la eliminación del monóxido de carbono.",
+     "descarte_distractores": [
+      "No desplaza el monóxido de la hemoglobina.",
+      "Esperar a la desaturación retrasa el tratamiento.",
+      "Se utiliza en la metahemoglobinemia."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c020",
+   "area": "med",
+   "asignatura": "urgencias",
+   "subtema": "Confusión en una carrera",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Golpe de calor (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/lesiones-y-envenenamientos/enfermedades-por-calor/golpe-de-calor"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Un corredor se desploma cerca de la meta. Está desorientado, sigue sudando y tiene temperatura rectal de 41,2 °C. La glucemia es normal y el equipo puede vigilar la vía aérea.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c020_r1",
+     "enfoque": "manejo",
+     "pregunta": "¿Qué medida reduce más rápidamente la carga térmica en este contexto?",
+     "opciones": [
+      "Antibióticos de amplio espectro",
+      "Reposo a la sombra sin enfriamiento activo",
+      "Inmersión en agua fría",
+      "Paracetamol intravenoso"
+     ],
+     "correcta": 2,
+     "explicacion": "El golpe de calor por esfuerzo exige enfriamiento inmediato para limitar la lesión orgánica.",
+     "descarte_distractores": [
+      "No hay datos de infección como causa.",
+      "El descenso de temperatura sería demasiado lento.",
+      "El punto de ajuste hipotalámico no se ha elevado."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_cardiopulmonar_c021",
+   "area": "med",
+   "asignatura": "urgencias",
+   "subtema": "Reacción tras una picadura",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Anafilaxia (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/inmunolog%C3%ADa-y-trastornos-al%C3%A9rgicos/enfermedades-al%C3%A9rgicas-autoinmunitarias-y-otros-trastornos-por-hipersensibilidad/anafilaxia"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Minutos después de una picadura de avispa aparecen urticaria generalizada, disfonía, sibilancias y presión arterial de 78/46 mmHg. El paciente conserva pulso.",
+   "reactivos": [
+    {
+     "id": "mir_cardiopulmonar_c021_r1",
+     "enfoque": "tratamiento",
+     "pregunta": "¿Qué medicamento y vía tienen prioridad?",
+     "opciones": [
+      "Hidrocortisona intravenosa en bolo",
+      "Adrenalina intramuscular en el muslo",
+      "Salbutamol nebulizado con oxígeno",
+      "Antihistamínico H1 por vía intravenosa"
+     ],
+     "correcta": 1,
+     "explicacion": "La adrenalina contrarresta el edema, el broncoespasmo y la vasodilatación de la anafilaxia.",
+     "descarte_distractores": [
+      "Su efecto es demasiado tardío.",
+      "Puede complementar el tratamiento del broncoespasmo sin corregir la hipotensión.",
+      "Alivia la urticaria, pero no revierte el shock."
+     ]
+    }
+   ]
+  }
+ ]
+}

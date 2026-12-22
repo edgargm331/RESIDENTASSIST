@@ -11,14 +11,25 @@ Hoja generada desde el contenido publicado con `node herramientas/bancos/revisio
 
 | Archivo | Estado | Casos | Preguntas | Perlas | POR PRECISAR |
 |---|---|---|---|---|---|
-| `med.json` [MIR · Medicina (cardiología, neumología, digestivo, nefrología, endocrino, infecciosas, hematología, neurología, reumatología)](med.md) | Aprobado 2026-12-09 | 12 | 13 | — | 0 |
-| `cx.json` [MIR · Cirugía general, traumatología, urología y urgencias quirúrgicas](cx.md) | Aprobado 2026-12-09 | 4 | 4 | — | 0 |
-| `pedi.json` [MIR · Pediatría](pedi.md) | Aprobado 2026-12-09 | 4 | 4 | — | 0 |
-| `gyo.json` [MIR · Ginecología y Obstetricia](gyo.md) | Aprobado 2026-12-09 | 4 | 4 | — | 0 |
-| `psiq.json` [MIR · Psiquiatría](psiq.md) | Aprobado 2026-12-09 | 2 | 2 | — | 0 |
-| `prev.json` [MIR · Preventiva, bioestadística, ética y legislación](prev.md) | Aprobado 2026-12-09 | 4 | 4 | — | 0 |
-| `perlas-es.json` [Perlas MIR (guías españolas y europeas)](perlas-es.md) | Aprobado 2026-12-09 | 0 | 0 | 24 perlas (6 mazos) | 0 |
-| **Total** | — | **30** | **31** | **24** | **0** |
+| `med.json` [MIR · Medicina (cardiología, neumología, digestivo, nefrología, endocrino, infecciosas, hematología, neurología, reumatología)](med.md) | Borrador | 12 | 13 | — | 0 |
+| `cx.json` [MIR · Cirugía general, traumatología, urología y urgencias quirúrgicas](cx.md) | Borrador | 4 | 4 | — | 0 |
+| `pedi.json` [MIR · Pediatría](pedi.md) | Borrador | 4 | 4 | — | 0 |
+| `gyo.json` [MIR · Ginecología y Obstetricia](gyo.md) | Borrador | 4 | 4 | — | 0 |
+| `psiq.json` [MIR · Psiquiatría](psiq.md) | Borrador | 2 | 2 | — | 0 |
+| `prev.json` [MIR · Preventiva, bioestadística, ética y legislación](prev.md) | Borrador | 4 | 4 | — | 0 |
+| `cardiopulmonar.json` [MIR · Cardiología, neumología y urgencias](cardiopulmonar.md) | Borrador | 21 | 21 | — | 0 |
+| `digestivometabolico.json` [MIR · Digestivo, nefrología y endocrinología](digestivometabolico.md) | Borrador | 21 | 21 | — | 0 |
+| `sistemicas.json` [MIR · Infecciosas, hematología, reumatología e inmunología](sistemicas.md) | Borrador | 21 | 21 | — | 0 |
+| `clinicamedica.json` [MIR · Neurología, oncología, piel, geriatría, fármacos y genética](clinicamedica.md) | Borrador | 21 | 21 | — | 0 |
+| `quirurgicas.json` [MIR · Cirugía general, traumatología y vascular](quirurgicas.md) | Borrador | 15 | 15 | — | 0 |
+| `especialidades.json` [MIR · Urología, oftalmología y otorrinolaringología](especialidades.md) | Borrador | 15 | 15 | — | 0 |
+| `infancia.json` [MIR · Pediatría y adolescencia](infancia.md) | Borrador | 18 | 18 | — | 0 |
+| `mujer.json` [MIR · Obstetricia y ginecología](mujer.md) | Borrador | 18 | 18 | — | 0 |
+| `saludmental.json` [MIR · Psiquiatría clínica](saludmental.md) | Borrador | 12 | 12 | — | 0 |
+| `epidemiologia.json` [MIR · Epidemiología y bioestadística](epidemiologia.md) | Borrador | 24 | 24 | — | 0 |
+| `saludpublica.json` [MIR · Prevención, legislación y gestión sanitaria](saludpublica.md) | Borrador | 24 | 24 | — | 0 |
+| `perlas-es.json` [Perlas MIR (guías españolas y europeas)](perlas-es.md) | Borrador | 0 | 0 | 24 perlas (6 mazos) | 0 |
+| **Total** | — | **240** | **241** | **24** | **0** |
 
 ## Todo lo marcado «POR PRECISAR» (0)
 

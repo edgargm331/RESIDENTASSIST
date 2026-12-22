@@ -408,7 +408,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enSucias = await enPage.evaluate(() => Object.keys(localStorage).filter((k) => /enarm/.test(k) && !k.startsWith('ra_v1_enarm_')));
     ok('ENARM no escribe claves fuera de ra_v1_enarm_*', enSucias.length === 0, enSucias.join(', '));
   }
-  // MIR Assist v1.2: tarjeta en Hub, autodiagnóstico 71/71, caché mir-v1.4 (index, esquema, núcleo y bancos), sin red y solo ra_v1_mir_*
+  // MIR Assist v1.5, tarjeta en Hub, autodiagnóstico y caché mir-v1.5 (index, esquema, núcleo y bancos), sin red y solo ra_v1_mir_*
   ok('Hub muestra la tarjeta de MIR Assist', /MIR Assist/i.test(nuevas) && /Preparación MIR/i.test(nuevas));
   {
     const mirPage = await page('/apps/mir/');
@@ -416,15 +416,26 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const mirInfo = await mirPage.evaluate(() => ({ title: document.title }));
     ok('MIR v1.2 abre en apps/mir/', /MIR Assist/.test(mirInfo.title), JSON.stringify(mirInfo));
     const mirSelf = await mirPage.evaluate(async () => { try { const r = await window.MIR_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('MIR v1.4: autodiagnóstico 73/73 + integridad', mirSelf === '74/74', String(mirSelf));
+    ok('MIR v1.5 · autodiagnóstico 76/76 + integridad', mirSelf === '77/77', String(mirSelf));
     await mirPage.reload(); await mirPage.waitForTimeout(800);
     await mirPage.evaluate(() => navigator.serviceWorker.ready);
     await mirPage.waitForTimeout(600);
-    const mirCache = await mirPage.evaluate(async () => { try { return (await (await caches.open('mir-v1.4')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('MIR: caché mir-v1.4 con index, esquema, núcleo, ra-ds (escritorio) y bancos', ['/apps/mir/', '/apps/mir/mir-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ds-1.0.css', '/apps/mir/data/manifest-index.json', '/apps/mir/data/med.json', '/apps/mir/data/perlas-es.json'].every((x) => mirCache.includes(x) || mirCache.includes(x + 'index.html')), mirCache.join(', '));
+    const mirCache = await mirPage.evaluate(async () => { try { return (await (await caches.open('mir-v1.5')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('MIR: caché mir-v1.5 con index, esquema, núcleo, ra-ds (escritorio) y bancos', ['/apps/mir/', '/apps/mir/mir-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ds-1.0.css', '/apps/mir/data/manifest-index.json', '/apps/mir/data/med.json', '/apps/mir/data/cardiopulmonar.json', '/apps/mir/data/digestivometabolico.json', '/apps/mir/data/sistemicas.json', '/apps/mir/data/clinicamedica.json', '/apps/mir/data/quirurgicas.json', '/apps/mir/data/especialidades.json', '/apps/mir/data/infancia.json', '/apps/mir/data/mujer.json', '/apps/mir/data/saludmental.json', '/apps/mir/data/epidemiologia.json', '/apps/mir/data/saludpublica.json', '/apps/mir/data/perlas-es.json'].every((x) => mirCache.includes(x) || mirCache.includes(x + 'index.html')), mirCache.join(', '));
     await ctx.setOffline(true);
     let mirOff = 'sin datos';
     try { await mirPage.reload(); await mirPage.waitForTimeout(800); mirOff = await mirPage.evaluate(() => document.title); } catch (x) { mirOff = 'error: ' + x.message; }
+    await mirPage.click('.nav-btn[data-tab="casos"]');
+    const mirTodo = await mirPage.textContent('#casos-body [data-practicar]');
+    ok('MIR sin red carga 240 casos en 30 asignaturas', /240 casos.*241 preguntas/.test(mirTodo) &&
+      await mirPage.locator('#f-asignatura option').count() === 31, mirTodo);
+    await mirPage.selectOption('#f-asignatura', 'genetica');
+    const mirGen = await mirPage.textContent('#casos-body [data-practicar]');
+    await mirPage.click('[data-caso="mir_clinicamedica_c020"]');
+    await mirPage.click('#run-body [data-eop="0"]');
+    const mirFicha = await mirPage.evaluate(() => document.querySelectorAll('#run-body .fb li').length === 3 &&
+      !!document.querySelector('#run-body .fb a[href^="https://www.msdmanuals.com/"]'));
+    ok('MIR filtra y explica los casos de genética sin conexión', /2 casos.*2 preguntas/.test(mirGen) && mirFicha, mirGen);
     await ctx.setOffline(false);
     ok('MIR sin red: recarga desde la caché', /MIR Assist/.test(mirOff), mirOff);
     const mirSucias = await mirPage.evaluate(() => Object.keys(localStorage).filter((k) => /(^|_)mir_/.test(k) && !k.startsWith('ra_v1_mir_')));

@@ -72,13 +72,24 @@
 | usmle | `stepvascular.json` | borrador | 20 | 40 | 0 |
 | usmle | `stepvisceral.json` | borrador | 20 | 40 | 0 |
 | usmle | `surg.json` | borrador | 3 | 3 | 0 |
+| mir | `cardiopulmonar.json` | borrador | 21 | 21 | 0 |
+| mir | `clinicamedica.json` | borrador | 21 | 21 | 0 |
 | mir | `cx.json` | borrador | 4 | 4 | 0 |
+| mir | `digestivometabolico.json` | borrador | 21 | 21 | 0 |
+| mir | `epidemiologia.json` | borrador | 24 | 24 | 0 |
+| mir | `especialidades.json` | borrador | 15 | 15 | 0 |
 | mir | `gyo.json` | borrador | 4 | 4 | 0 |
+| mir | `infancia.json` | borrador | 18 | 18 | 0 |
 | mir | `med.json` | borrador | 12 | 13 | 0 |
+| mir | `mujer.json` | borrador | 18 | 18 | 0 |
 | mir | `pedi.json` | borrador | 4 | 4 | 0 |
 | mir | `perlas-es.json` | borrador | 0 | 0 | 30 |
 | mir | `prev.json` | borrador | 4 | 4 | 0 |
 | mir | `psiq.json` | borrador | 2 | 2 | 0 |
+| mir | `quirurgicas.json` | borrador | 15 | 15 | 0 |
+| mir | `saludmental.json` | borrador | 12 | 12 | 0 |
+| mir | `saludpublica.json` | borrador | 24 | 24 | 0 |
+| mir | `sistemicas.json` | borrador | 21 | 21 | 0 |
 
 ## Meta de la Fase 1
 

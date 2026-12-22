@@ -1,0 +1,851 @@
+{
+ "schema_version": "1.0",
+ "modulo": "epidemiologia",
+ "titulo": "MIR · Epidemiología y bioestadística",
+ "autor_responsable": "Equipo editorial de MIR Assist",
+ "estado": "borrador",
+ "aprobado": null,
+ "casos": [
+  {
+   "id": "mir_epidemiologia_c001",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Rendimiento en personas enfermas",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Pruebas diagnósticas, sensibilidad y especificidad (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/pruebas-diagnosticas-sensibilidad-especificidad/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "En un estudio de precisión diagnóstica se confirman 120 pacientes enfermos y 180 sanos. La nueva prueba resulta positiva en 108 enfermos y 36 sanos.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c001_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es la sensibilidad de la prueba?",
+     "opciones": [
+      "80 %",
+      "90 %",
+      "75 %",
+      "10 %"
+     ],
+     "correcta": 1,
+     "explicacion": "Se identifican 108 de los 120 enfermos. La sensibilidad es 108/120.",
+     "descarte_distractores": [
+      "Es la especificidad, 144 de 180 sanos.",
+      "Es el valor predictivo positivo, 108 de 144 positivos.",
+      "Es la proporción de falsos negativos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c002",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Resultados en sujetos sanos",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Pruebas diagnósticas, sensibilidad y especificidad (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/pruebas-diagnosticas-sensibilidad-especificidad/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Una prueba de cribado se realiza a 500 personas. El patrón de referencia descarta la enfermedad en 400, de las que 60 tienen una prueba positiva.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c002_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué especificidad tiene la prueba de cribado?",
+     "opciones": [
+      "85 %",
+      "15 %",
+      "80 %",
+      "68 %"
+     ],
+     "correcta": 0,
+     "explicacion": "Hay 340 verdaderos negativos entre 400 personas sanas. La especificidad es 340/400.",
+     "descarte_distractores": [
+      "Es la tasa de falsos positivos.",
+      "Es la proporción de personas sanas en la muestra.",
+      "Divide los verdaderos negativos por la muestra completa."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c003",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Resultado negativo en urgencias",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Pruebas diagnósticas, sensibilidad y especificidad (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/pruebas-diagnosticas-sensibilidad-especificidad/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "En una serie consecutiva, 180 pacientes presentan un resultado negativo en una prueba rápida. La prueba de referencia, aplicada a todos, confirma enfermedad en 9 de esos 180.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c003_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es el valor predictivo negativo en esta serie?",
+     "opciones": [
+      "No puede calcularse sin los positivos",
+      "5 %",
+      "95 %",
+      "90 %"
+     ],
+     "correcta": 2,
+     "explicacion": "De los 180 resultados negativos, 171 son verdaderos negativos. La probabilidad de no estar enfermo tras el negativo es 171/180.",
+     "descarte_distractores": [
+      "El denominador incluye solo las pruebas negativas.",
+      "Es el riesgo residual de enfermedad tras el negativo.",
+      "Implicaría 18 falsos negativos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c004",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Razón de verosimilitud positiva",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Pruebas diagnósticas, sensibilidad y especificidad (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/pruebas-diagnosticas-sensibilidad-especificidad/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Un test para detectar una infección tiene sensibilidad del 80 % y especificidad del 90 %. Se desea saber cuánto multiplica un resultado positivo las odds previas.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c004_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué cociente de probabilidad positivo se debe utilizar?",
+     "opciones": [
+      "4,5",
+      "8",
+      "0,89",
+      "0,22"
+     ],
+     "correcta": 1,
+     "explicacion": "Se divide la sensibilidad entre uno menos la especificidad. El resultado es 0,80/0,10.",
+     "descarte_distractores": [
+      "Se ha dividido la especificidad entre uno menos la sensibilidad.",
+      "Es el cociente directo entre sensibilidad y especificidad.",
+      "Corresponde al cociente de probabilidad negativo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c005",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Del riesgo previo al posterior",
+   "alto_rendimiento": false,
+   "guia_ref": "Fisterra · Pruebas diagnósticas, sensibilidad y especificidad (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/pruebas-diagnosticas-sensibilidad-especificidad/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Antes de una prueba, la probabilidad estimada de enfermedad es del 20 %. El resultado es positivo y el cociente de probabilidad positivo vale 4.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c005_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es la probabilidad posterior aproximada?",
+     "opciones": [
+      "80 %",
+      "100 %",
+      "25 %",
+      "50 %"
+     ],
+     "correcta": 3,
+     "explicacion": "Las odds previas son 0,20/0,80 o 0,25. Al multiplicarlas por 4 resultan odds de 1, equivalentes a una probabilidad del 50 %.",
+     "descarte_distractores": [
+      "Multiplica directamente la probabilidad en vez de las odds.",
+      "Unas odds de 1 representan igual probabilidad de ambos estados.",
+      "Confunde las odds previas con una probabilidad posterior."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c006",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Umbral de una prueba cuantitativa",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Curvas ROC (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/curvas-roc/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Una prueba considera positivo cualquier valor igual o superior al punto de corte. Para reducir los casos omitidos se baja ese umbral en la misma población.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c006_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué cambio cabe esperar si hay sanos y enfermos entre ambos umbrales?",
+     "opciones": [
+      "Disminuye la sensibilidad y aumenta la especificidad",
+      "Aumenta la sensibilidad y disminuye la especificidad",
+      "Aumentan ambas medidas",
+      "Disminuyen ambas medidas"
+     ],
+     "correcta": 1,
+     "explicacion": "Se recuperan enfermos previamente negativos y también se clasifican más sanos como positivos.",
+     "descarte_distractores": [
+      "Es el efecto de elevar el umbral.",
+      "Los sanos reclasificados generan falsos positivos.",
+      "Se detectan más enfermos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c007",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Comparación de modelos predictivos",
+   "alto_rendimiento": false,
+   "guia_ref": "Fisterra · Curvas ROC (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/curvas-roc/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Se aplica una escala de gravedad a pacientes hospitalizados. El área bajo la curva ROC para mortalidad a 30 días es 0,82. No hay empates.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c007_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cómo se interpreta el valor obtenido?",
+     "opciones": [
+      "El riesgo pronosticado coincide con el observado en el 82 % de los casos",
+      "La sensibilidad es del 82 % para cualquier umbral",
+      "En el 82 % de parejas fallecido-superviviente puntúa más alto el fallecido",
+      "El 82 % de los clasificados como graves fallece antes de un mes"
+     ],
+     "correcta": 2,
+     "explicacion": "El área ROC estima la capacidad de ordenar un par elegido al azar según el desenlace.",
+     "descarte_distractores": [
+      "La calibración es diferente de la discriminación.",
+      "Cada umbral produce una sensibilidad distinta.",
+      "Eso describiría un valor predictivo concreto."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c008",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Casos presentes en una zona básica",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Medidas de frecuencia de enfermedad (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/mbe/investiga/medidas_frecuencia/med_frec2.pdf"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "El 1 de enero hay 240 personas con diabetes entre 6.000 residentes de una zona básica de salud. Durante el año anterior se diagnosticaron 36 de esos casos.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c008_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es la prevalencia puntual de diabetes el 1 de enero?",
+     "opciones": [
+      "4 %",
+      "3,4 %",
+      "4,6 %",
+      "0,6 %"
+     ],
+     "correcta": 0,
+     "explicacion": "Se incluyen los 240 casos existentes en esa fecha sobre 6.000 residentes, incluidos los diagnosticados recientemente.",
+     "descarte_distractores": [
+      "Excluye indebidamente los casos recientes.",
+      "Cuenta dos veces los casos nuevos.",
+      "Usa solo los 36 diagnósticos recientes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c009",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Riesgo en una cohorte cerrada",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Medidas de frecuencia de enfermedad (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/mbe/investiga/medidas_frecuencia/med_frec2.pdf"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Al inicio de un año hay 1.000 trabajadores, de los que 100 ya padecen dermatitis. Entre quienes no la padecían aparecen 45 casos durante el año, sin pérdidas.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c009_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es la incidencia acumulada anual?",
+     "opciones": [
+      "10 %",
+      "4,5 %",
+      "5 %",
+      "14,5 %"
+     ],
+     "correcta": 2,
+     "explicacion": "El denominador es la población inicialmente libre de enfermedad. Se divide 45 entre 900.",
+     "descarte_distractores": [
+      "Es la prevalencia inicial.",
+      "Incluye en el denominador a los casos previos.",
+      "Suma casos previos y nuevos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c010",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Seguimientos de distinta duración",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Medidas de frecuencia de enfermedad (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/mbe/investiga/medidas_frecuencia/med_frec2.pdf"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "En una cohorte abierta de pacientes con catéter se registran 18 primeras infecciones durante 4.500 días de catéter en riesgo. Cada paciente deja de aportar tiempo al infectarse.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c010_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es la densidad de incidencia por 1.000 días de catéter?",
+     "opciones": [
+      "0,004",
+      "250",
+      "0,4",
+      "4"
+     ],
+     "correcta": 3,
+     "explicacion": "Se divide el número de eventos entre el tiempo acumulado en riesgo y se multiplica por 1.000. El resultado es 18/4.500 × 1.000.",
+     "descarte_distractores": [
+      "Es el valor por un día de catéter.",
+      "Es el número medio de días en riesgo por evento.",
+      "Se ha expresado por 100 días."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c011",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Riesgo entre personas expuestas",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Determinación de los factores de riesgo (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/determinacion-factores-riesgo/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "De 200 trabajadores expuestos a un irritante, 40 desarrollan dermatitis durante un año. En 300 no expuestos aparecen 15 casos. No se pierde ningún participante.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c011_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es el riesgo relativo de los expuestos frente a los no expuestos?",
+     "opciones": [
+      "0,25",
+      "4",
+      "0,15",
+      "2,67"
+     ],
+     "correcta": 1,
+     "explicacion": "Los riesgos son 40/200 y 15/300. Su cociente es 0,20/0,05, igual a 4.",
+     "descarte_distractores": [
+      "Invierte la comparación.",
+      "Es la diferencia absoluta de riesgos.",
+      "Divide casos sin considerar los tamaños de los grupos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c012",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Impacto absoluto de una intervención",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Determinación de los factores de riesgo (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/determinacion-factores-riesgo/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Un ensayo con seguimiento completo registra recaídas en el 15 % de los controles y en el 9 % de quienes reciben el tratamiento durante seis meses.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c012_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es la reducción absoluta del riesgo a los seis meses?",
+     "opciones": [
+      "6 puntos porcentuales",
+      "40 puntos porcentuales",
+      "9 puntos porcentuales",
+      "60 puntos porcentuales"
+     ],
+     "correcta": 0,
+     "explicacion": "La diferencia entre los riesgos es 15 % menos 9 %, equivalente a 0,06.",
+     "descarte_distractores": [
+      "El 40 % es la reducción relativa.",
+      "Es el riesgo observado bajo tratamiento.",
+      "El cociente 0,60 es el riesgo relativo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c013",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Comunicación del efecto relativo",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Determinación de los factores de riesgo (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/determinacion-factores-riesgo/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "En un ensayo aleatorizado, el riesgo anual de reingreso es del 8 % con la atención habitual y del 6 % con un programa de seguimiento telefónico.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c013_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué reducción relativa del riesgo debe comunicarse?",
+     "opciones": [
+      "2 %",
+      "75 %",
+      "25 %",
+      "33,3 %"
+     ],
+     "correcta": 2,
+     "explicacion": "La diferencia de dos puntos se divide por el riesgo basal del 8 %. Así, 2/8 equivale a 0,25.",
+     "descarte_distractores": [
+      "Expresa la diferencia absoluta en puntos.",
+      "Es el riesgo relativo expresado como porcentaje.",
+      "Utiliza el riesgo del grupo intervenido como denominador."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c014",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Exposición previa en una enfermedad rara",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Determinación de los factores de riesgo · Fisterra · Tipos de estudios epidemiológicos (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/determinacion-factores-riesgo/",
+    "https://www.fisterra.com/mbe/investiga/6tipos_estudios/6tipos_estudios2.pdf"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Se seleccionan 100 casos y 100 controles. La exposición a un fármaco se documenta en 60 casos y 30 controles.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c014_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es la odds ratio de exposición en casos frente a controles?",
+     "opciones": [
+      "3,5",
+      "0,29",
+      "2",
+      "1,5"
+     ],
+     "correcta": 0,
+     "explicacion": "Las odds de exposición son 60/40 y 30/70. El cociente equivale a 60 × 70 dividido entre 40 × 30.",
+     "descarte_distractores": [
+      "Aproxima la odds ratio inversa.",
+      "Es el cociente de proporciones de expuestos.",
+      "Es la odds de exposición solo entre casos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c015",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Diseño a partir de historias antiguas",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Tipos de estudios epidemiológicos (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/mbe/investiga/6tipos_estudios/6tipos_estudios2.pdf"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Un hospital identifica en registros de 2015 a personas con y sin exposición laboral a sílice que entonces no tenían enfermedad pulmonar. Revisa sus diagnósticos hasta 2025 y compara incidencias.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c015_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué diseño se ha utilizado?",
+     "opciones": [
+      "Ensayo clínico aleatorizado",
+      "Estudio transversal",
+      "Casos y controles",
+      "Cohorte retrospectiva"
+     ],
+     "correcta": 3,
+     "explicacion": "La selección parte de la exposición y se reconstruye el seguimiento con datos ya registrados.",
+     "descarte_distractores": [
+      "Nadie asignó la exposición.",
+      "No habría seguimiento temporal de incidencia.",
+      "Se partiría de la presencia o ausencia del desenlace."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c016",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Datos agregados por provincias",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Tipos de estudios epidemiológicos (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/mbe/investiga/6tipos_estudios/6tipos_estudios2.pdf"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Se compara el consumo medio de sal de cada provincia con su tasa de ictus. No se dispone de datos individuales de consumo ni de enfermedad vinculados entre sí.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c016_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué error supone afirmar a partir de esta correlación que los individuos que más sal consumen son quienes sufrieron los ictus?",
+     "opciones": [
+      "Error de transcripción",
+      "Sesgo de adelanto diagnóstico",
+      "Falacia ecológica",
+      "Sesgo de memoria"
+     ],
+     "correcta": 2,
+     "explicacion": "Una asociación entre promedios de grupos no establece una asociación equivalente entre individuos.",
+     "descarte_distractores": [
+      "No se describe una copia incorrecta de datos.",
+      "No se compara supervivencia tras un cribado.",
+      "No se recogen recuerdos individuales."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c017",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Estancias con valores extremos",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Estadística descriptiva de los datos (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/estadistica-descriptiva-datos/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "En una unidad se registran estancias de 2, 2, 3, 3, 4, 5 y 65 días. Se quiere presentar un valor central poco sensible a la estancia excepcionalmente larga.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c017_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué medida y valor elegiría?",
+     "opciones": [
+      "Mediana de 3 días",
+      "Media de 12 días",
+      "Moda única de 2 días",
+      "Rango de 63 días"
+     ],
+     "correcta": 0,
+     "explicacion": "En siete observaciones ordenadas el cuarto valor es 3. Un extremo elevado apenas altera esta posición.",
+     "descarte_distractores": [
+      "Aunque es la media aritmética, queda muy desplazada por el extremo.",
+      "El 3 también se repite dos veces.",
+      "Mide dispersión, no tendencia central."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c018",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Potencia de un ensayo",
+   "alto_rendimiento": true,
+   "guia_ref": "Fisterra · Cálculo del poder estadístico de un estudio (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/calculo-poder-estadistico-estudio/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Un ensayo se diseña para detectar una diferencia clínicamente importante. Si esa diferencia existe, la probabilidad de no rechazar la hipótesis nula se estima en 0,15.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c018_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cuál es la potencia prevista para esa diferencia?",
+     "opciones": [
+      "15 %",
+      "95 %",
+      "5 %",
+      "85 %"
+     ],
+     "correcta": 3,
+     "explicacion": "La probabilidad de error de tipo II es beta. La potencia es 1 menos beta, en este caso 0,85.",
+     "descarte_distractores": [
+      "Es el error de tipo II.",
+      "Confunde potencia con un nivel de confianza habitual.",
+      "Es un valor frecuente de alfa, que no se especifica."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c019",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Precisión de una encuesta",
+   "alto_rendimiento": false,
+   "guia_ref": "Fisterra · Determinación del tamaño muestral (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/determinacion-tamano-muestral/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Un equipo calcula una muestra para estimar una proporción en una población muy grande por muestreo aleatorio simple. Mantiene la prevalencia esperada y el nivel de confianza, pero reduce el margen de error de cuatro a dos puntos.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c019_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cómo cambia aproximadamente el tamaño muestral necesario?",
+     "opciones": [
+      "Se cuadruplica",
+      "Se reduce a la mitad",
+      "Permanece constante",
+      "Se duplica"
+     ],
+     "correcta": 0,
+     "explicacion": "El tamaño es inversamente proporcional al cuadrado del margen de error. Reducirlo a la mitad exige cuatro veces más participantes.",
+     "descarte_distractores": [
+      "Más precisión requiere más observaciones.",
+      "La precisión interviene en el cálculo.",
+      "La dependencia no es lineal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c020",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Asignación en un ensayo multicéntrico",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual Cochrane · Cap. 8, riesgo de sesgo en ensayos aleatorizados (consulta de 2026)",
+   "fuentes": [
+    "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Un investigador conoce la siguiente asignación antes de decidir si incluye a cada candidato y podría retrasar la inclusión de los más graves.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c020_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué medida evita específicamente esta manipulación de la selección?",
+     "opciones": [
+      "Enmascarar al evaluador del desenlace",
+      "Publicar la lista de asignaciones por anticipado",
+      "Aumentar el tamaño muestral",
+      "Asignación central oculta hasta completar la inclusión"
+     ],
+     "correcta": 3,
+     "explicacion": "La ocultación impide conocer el grupo futuro al decidir quién entra en el ensayo.",
+     "descarte_distractores": [
+      "Reduce sesgo de medición posterior.",
+      "Facilita que se prediga el próximo grupo.",
+      "Mejora precisión sin impedir la selección."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c021",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Cambios de tratamiento tras aleatorizar",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual Cochrane · Cap. 8, riesgo de sesgo en ensayos aleatorizados (consulta de 2026)",
+   "fuentes": [
+    "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Un ensayo compara dos estrategias y consigue conocer el desenlace de todos los participantes. El 12 % de los asignados a la intervención pasa al grupo de tratamiento habitual.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c021_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cómo se realiza el análisis por intención de tratar?",
+     "opciones": [
+      "Excluir a quienes cambiaron de grupo",
+      "Excluir el mismo porcentaje de ambos grupos",
+      "Reclasificar según el tratamiento recibido",
+      "Analizar a cada participante en el grupo que se le asignó"
+     ],
+     "correcta": 3,
+     "explicacion": "Mantener la asignación original conserva la comparación aleatorizada del efecto de ofrecer cada estrategia.",
+     "descarte_distractores": [
+      "Seleccionaría según adherencia posterior.",
+      "Descarta resultados disponibles sin justificación.",
+      "Pierde la protección de la aleatorización."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c022",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Seguimiento de supervivencia",
+   "alto_rendimiento": false,
+   "guia_ref": "Fisterra · Análisis de supervivencia (consulta de 2026)",
+   "fuentes": [
+    "https://www.fisterra.com/formacion/metodologia-investigacion/analisis-supervivencia/"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "En un análisis de tiempo hasta la muerte, una participante se pierde al mes 14, fecha en que se sabe que estaba viva. No hay datos posteriores.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c022_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Cómo se incorpora en la estimación de Kaplan-Meier con censura no informativa?",
+     "opciones": [
+      "Se considera viva hasta el cierre del estudio",
+      "Aporta tiempo hasta el mes 14 y entonces se censura",
+      "Se registra como fallecida al mes 14",
+      "Se excluye desde el comienzo"
+     ],
+     "correcta": 1,
+     "explicacion": "La censura por la derecha utiliza el periodo conocido sin imputar una muerte ni prolongar artificialmente el seguimiento.",
+     "descarte_distractores": [
+      "Se desconoce su evolución posterior.",
+      "No se ha observado el evento.",
+      "Desperdicia tiempo de seguimiento válido."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c023",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Variabilidad en un metanálisis",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual Cochrane · Cap. 10, análisis de datos y metanálisis (consulta de 2026)",
+   "fuentes": [
+    "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "Un metanálisis de ensayos encuentra efectos muy diferentes entre estudios y un estadístico I² del 78 %. Se revisan diferencias de población y de dosis.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c023_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué expresa principalmente este estadístico?",
+     "opciones": [
+      "Probabilidad de que la intervención beneficie a un paciente concreto",
+      "Proporción de variabilidad observada atribuible a heterogeneidad entre estudios",
+      "Proporción de estudios no publicados por resultados negativos",
+      "Porcentaje de ensayos con resultado estadísticamente significativo"
+     ],
+     "correcta": 1,
+     "explicacion": "I² estima qué fracción de la variación de las estimaciones excede la esperable por error de muestreo.",
+     "descarte_distractores": [
+      "No es una probabilidad individual.",
+      "No cuantifica estudios ausentes.",
+      "No se obtiene contando valores de p."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_epidemiologia_c024",
+   "area": "prev",
+   "asignatura": "bioestadistica",
+   "subtema": "Asimetría en una revisión sistemática",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual Cochrane · Cap. 13, sesgo por resultados no disponibles (consulta de 2026)",
+   "fuentes": [
+    "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13"
+   ],
+   "etiquetas": [
+    "bioestadistica"
+   ],
+   "vineta": "En una revisión de 26 ensayos, los estudios pequeños muestran beneficios mayores que los grandes y el gráfico en embudo es asimétrico.",
+   "reactivos": [
+    {
+     "id": "mir_epidemiologia_c024_r1",
+     "enfoque": "bioestadistica",
+     "pregunta": "¿Qué conclusión está justificada por esta observación?",
+     "opciones": [
+      "Se puede descartar heterogeneidad entre las intervenciones",
+      "Queda demostrado que se ocultaron ensayos negativos",
+      "Hay efectos de estudios pequeños que requieren investigar sus causas",
+      "Debe excluirse automáticamente todo estudio pequeño"
+     ],
+     "correcta": 2,
+     "explicacion": "La publicación selectiva es una posibilidad, junto con heterogeneidad clínica, diferencias metodológicas o azar.",
+     "descarte_distractores": [
+      "Las diferencias clínicas pueden contribuir a la asimetría.",
+      "El gráfico no identifica una causa única.",
+      "El tamaño aislado no justifica la exclusión."
+     ]
+    }
+   ]
+  }
+ ]
+}

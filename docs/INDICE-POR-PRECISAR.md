@@ -9,7 +9,7 @@
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 498 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
 | Resident Study | 15 módulos (120 temas) | 0 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
-| Bancos de preguntas (ENARM / USMLE / MIR) | 51 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
+| Bancos de preguntas (ENARM / USMLE / MIR) | 62 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
 | **Total plataforma** | — | **498** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
@@ -90,6 +90,17 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | mir | `gyo.json` | casos | borrador | 0 | [gyo.md](revision-mir/gyo.md) |
 | mir | `psiq.json` | casos | borrador | 0 | [psiq.md](revision-mir/psiq.md) |
 | mir | `prev.json` | casos | borrador | 0 | [prev.md](revision-mir/prev.md) |
+| mir | `cardiopulmonar.json` | casos | borrador | 0 | [cardiopulmonar.md](revision-mir/cardiopulmonar.md) |
+| mir | `digestivometabolico.json` | casos | borrador | 0 | [digestivometabolico.md](revision-mir/digestivometabolico.md) |
+| mir | `sistemicas.json` | casos | borrador | 0 | [sistemicas.md](revision-mir/sistemicas.md) |
+| mir | `clinicamedica.json` | casos | borrador | 0 | [clinicamedica.md](revision-mir/clinicamedica.md) |
+| mir | `quirurgicas.json` | casos | borrador | 0 | [quirurgicas.md](revision-mir/quirurgicas.md) |
+| mir | `especialidades.json` | casos | borrador | 0 | [especialidades.md](revision-mir/especialidades.md) |
+| mir | `infancia.json` | casos | borrador | 0 | [infancia.md](revision-mir/infancia.md) |
+| mir | `mujer.json` | casos | borrador | 0 | [mujer.md](revision-mir/mujer.md) |
+| mir | `saludmental.json` | casos | borrador | 0 | [saludmental.md](revision-mir/saludmental.md) |
+| mir | `epidemiologia.json` | casos | borrador | 0 | [epidemiologia.md](revision-mir/epidemiologia.md) |
+| mir | `saludpublica.json` | casos | borrador | 0 | [saludpublica.md](revision-mir/saludpublica.md) |
 | mir | `perlas-es.json` | perlas | borrador | 0 | [perlas-es.md](revision-mir/perlas-es.md) |
 
 ## 4. Apps asistenciales (15) y Recetario (conteo por app)
