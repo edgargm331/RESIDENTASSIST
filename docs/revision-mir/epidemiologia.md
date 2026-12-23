@@ -1,6 +1,6 @@
 # MIR · Epidemiología y bioestadística
 
-**Módulo:** epidemiologia · **Estado:** Borrador · **Archivo:** `apps/mir/data/epidemiologia.json` · **Casos:** 24 · **Preguntas:** 24
+**Módulo:** epidemiologia · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/epidemiologia.json` · **Casos:** 24 · **Preguntas:** 24
 
 [← Volver al índice](LEEME.md)
 

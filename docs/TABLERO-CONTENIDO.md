@@ -1,6 +1,6 @@
 # Tablero de revisión de contenido
 
-> Generado con `python herramientas/tablero_contenido.py` el 2026-12-20. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
+> Generado con `python herramientas/tablero_contenido.py` el 2026-12-22. No editar a mano. Rumbo: `docs/ROADMAP.md` Fase 1-B.
 > Definición de terminado: `docs/PLAN-MAESTRO.md` b). Solo el médico aprueba.
 
 ## Resident Study (temas por especialidad)
@@ -72,24 +72,36 @@
 | usmle | `stepvascular.json` | borrador | 20 | 40 | 0 |
 | usmle | `stepvisceral.json` | borrador | 20 | 40 | 0 |
 | usmle | `surg.json` | borrador | 3 | 3 | 0 |
-| mir | `cardiopulmonar.json` | borrador | 21 | 21 | 0 |
-| mir | `clinicamedica.json` | borrador | 21 | 21 | 0 |
-| mir | `cx.json` | borrador | 4 | 4 | 0 |
-| mir | `digestivometabolico.json` | borrador | 21 | 21 | 0 |
-| mir | `epidemiologia.json` | borrador | 24 | 24 | 0 |
-| mir | `especialidades.json` | borrador | 15 | 15 | 0 |
-| mir | `gyo.json` | borrador | 4 | 4 | 0 |
-| mir | `infancia.json` | borrador | 18 | 18 | 0 |
-| mir | `med.json` | borrador | 12 | 13 | 0 |
-| mir | `mujer.json` | borrador | 18 | 18 | 0 |
-| mir | `pedi.json` | borrador | 4 | 4 | 0 |
-| mir | `perlas-es.json` | borrador | 0 | 0 | 30 |
-| mir | `prev.json` | borrador | 4 | 4 | 0 |
-| mir | `psiq.json` | borrador | 2 | 2 | 0 |
-| mir | `quirurgicas.json` | borrador | 15 | 15 | 0 |
-| mir | `saludmental.json` | borrador | 12 | 12 | 0 |
-| mir | `saludpublica.json` | borrador | 24 | 24 | 0 |
-| mir | `sistemicas.json` | borrador | 21 | 21 | 0 |
+| mir | `analitica.json` | aprobado | 18 | 18 | 0 |
+| mir | `bases.json` | aprobado | 10 | 10 | 0 |
+| mir | `cardiopulmonar.json` | aprobado | 21 | 21 | 0 |
+| mir | `cirugia.json` | aprobado | 15 | 15 | 0 |
+| mir | `clinicamedica.json` | aprobado | 21 | 21 | 0 |
+| mir | `conducta.json` | aprobado | 6 | 6 | 0 |
+| mir | `consultas.json` | aprobado | 18 | 18 | 0 |
+| mir | `crecimiento.json` | aprobado | 20 | 20 | 0 |
+| mir | `cx.json` | aprobado | 4 | 4 | 0 |
+| mir | `digestivometabolico.json` | aprobado | 21 | 21 | 0 |
+| mir | `epidemiologia.json` | aprobado | 24 | 24 | 0 |
+| mir | `especialidades.json` | aprobado | 15 | 15 | 0 |
+| mir | `exploracion.json` | aprobado | 18 | 18 | 0 |
+| mir | `guardiamedica.json` | aprobado | 18 | 18 | 0 |
+| mir | `gyo.json` | aprobado | 4 | 4 | 0 |
+| mir | `infancia.json` | aprobado | 18 | 18 | 0 |
+| mir | `med.json` | aprobado | 12 | 13 | 0 |
+| mir | `metodos.json` | aprobado | 10 | 10 | 0 |
+| mir | `mujer.json` | aprobado | 18 | 18 | 0 |
+| mir | `pedi.json` | aprobado | 4 | 4 | 0 |
+| mir | `perlas-es.json` | aprobado | 0 | 0 | 30 |
+| mir | `prev.json` | aprobado | 4 | 4 | 0 |
+| mir | `psiq.json` | aprobado | 2 | 2 | 0 |
+| mir | `quirurgicas.json` | aprobado | 15 | 15 | 0 |
+| mir | `reproductiva.json` | aprobado | 20 | 20 | 0 |
+| mir | `ritmos.json` | aprobado | 12 | 12 | 0 |
+| mir | `saludmental.json` | aprobado | 12 | 12 | 0 |
+| mir | `saludpublica.json` | aprobado | 24 | 24 | 0 |
+| mir | `sentidos.json` | aprobado | 15 | 15 | 0 |
+| mir | `sistemicas.json` | aprobado | 21 | 21 | 0 |
 
 ## Meta de la Fase 1
 

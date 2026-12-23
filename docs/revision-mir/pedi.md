@@ -1,6 +1,6 @@
 # MIR · Pediatría
 
-**Módulo:** pedi · **Estado:** Borrador · **Archivo:** `apps/mir/data/pedi.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** pedi · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/pedi.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 

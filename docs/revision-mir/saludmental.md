@@ -1,6 +1,6 @@
 # MIR · Psiquiatría clínica
 
-**Módulo:** saludmental · **Estado:** Borrador · **Archivo:** `apps/mir/data/saludmental.json` · **Casos:** 12 · **Preguntas:** 12
+**Módulo:** saludmental · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/saludmental.json` · **Casos:** 12 · **Preguntas:** 12
 
 [← Volver al índice](LEEME.md)
 

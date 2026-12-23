@@ -1,6 +1,6 @@
 # MIR · Obstetricia y ginecología
 
-**Módulo:** mujer · **Estado:** Borrador · **Archivo:** `apps/mir/data/mujer.json` · **Casos:** 18 · **Preguntas:** 18
+**Módulo:** mujer · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/mujer.json` · **Casos:** 18 · **Preguntas:** 18
 
 [← Volver al índice](LEEME.md)
 

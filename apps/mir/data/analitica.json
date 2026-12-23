@@ -1,0 +1,616 @@
+{
+ "schema_version": "1.0",
+ "modulo": "analitica",
+ "titulo": "MIR · Serología, equilibrio ácido-base y tiroides",
+ "autor_responsable": "Equipo editorial de MIR Assist",
+ "estado": "aprobado",
+ "aprobado": "2026-12-22",
+ "casos": [
+  {
+   "id": "mir_analitica_c001",
+   "area": "med",
+   "asignatura": "digestivo",
+   "subtema": "Control tras una pauta completa",
+   "alto_rendimiento": true,
+   "guia_ref": "CDC · Cribado y diagnóstico del VHB, MMWR 2023, tabla 1 (consulta de 2026)",
+   "fuentes": [
+    "https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm",
+    "https://www.msdmanuals.com/professional/multimedia/table/hepatitis-b-serology"
+   ],
+   "etiquetas": [],
+   "vineta": "Una residente termina la pauta de vacunación contra la hepatitis B. Al mes tiene anti-HBs de 185 mUI/ml, HBsAg negativo y anti-HBc total negativo.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c001_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Cómo se interpreta la respuesta serológica de la residente?",
+     "opciones": [
+      "Infección crónica",
+      "Infección pasada resuelta",
+      "Inmunidad por vacunación",
+      "Susceptibilidad a la infección"
+     ],
+     "correcta": 2,
+     "explicacion": "El anti-HBs supera el umbral de respuesta posvacunal. La ausencia de anti-HBc concuerda con inmunización sin infección natural.",
+     "descarte_distractores": [
+      "La persistencia del HBsAg durante al menos seis meses establece cronicidad.",
+      "Se conservan anticuerpos contra el núcleo y la superficie tras perder el HBsAg.",
+      "En una persona sin vacunar ni exposición previa faltan los tres marcadores del panel."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c002",
+   "area": "med",
+   "asignatura": "digestivo",
+   "subtema": "Serología antes de un inmunosupresor",
+   "alto_rendimiento": true,
+   "guia_ref": "CDC · Cribado y diagnóstico del VHB, MMWR 2023, tabla 1 (consulta de 2026)",
+   "fuentes": [
+    "https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm",
+    "https://www.msdmanuals.com/professional/multimedia/table/hepatitis-b-serology"
+   ],
+   "etiquetas": [],
+   "vineta": "Un hombre sin antecedentes conocidos de hepatitis presenta HBsAg negativo, anti-HBc total positivo, IgM anti-HBc negativa y anti-HBs positivo antes de recibir rituximab.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c002_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué antecedente revela el perfil previo al tratamiento?",
+     "opciones": [
+      "Inmunidad por vacunación",
+      "Infección crónica",
+      "Infección pasada resuelta",
+      "Susceptibilidad a la infección"
+     ],
+     "correcta": 2,
+     "explicacion": "El contacto natural deja anti-HBc. Aunque el antígeno de superficie ha desaparecido, hay que valorar el riesgo de reactivación con rituximab.",
+     "descarte_distractores": [
+      "La vacuna induce anti-HBs sin producir anti-HBc.",
+      "La persistencia del HBsAg durante al menos seis meses establece cronicidad.",
+      "En una persona sin vacunar ni exposición previa faltan los tres marcadores del panel."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c003",
+   "area": "med",
+   "asignatura": "digestivo",
+   "subtema": "Ictericia y cambio serológico",
+   "alto_rendimiento": true,
+   "guia_ref": "CDC · Cribado y diagnóstico del VHB, MMWR 2023, tabla 1 (consulta de 2026)",
+   "fuentes": [
+    "https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm",
+    "https://www.msdmanuals.com/professional/multimedia/table/hepatitis-b-serology"
+   ],
+   "etiquetas": [],
+   "vineta": "Una paciente presenta ictericia y ALT de 1.300 U/l. Tres meses antes el panel del VHB era completamente negativo. Ahora se detectan HBsAg y anti-HBc de clase IgM, sin anti-HBs.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c003_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué fase concuerda con la seroconversión documentada?",
+     "opciones": [
+      "Periodo ventana de la infección aguda",
+      "Infección aguda reciente",
+      "Infección pasada resuelta",
+      "Infección crónica"
+     ],
+     "correcta": 1,
+     "explicacion": "La aparición de antígeno de superficie e IgM tras un panel negativo reciente permite fechar la infección y descartar una simple exacerbación crónica.",
+     "descarte_distractores": [
+      "Ya se ha perdido el HBsAg y aún no aparece anti-HBs, pero persiste IgM anti-HBc.",
+      "Se conservan anticuerpos contra el núcleo y la superficie tras perder el HBsAg.",
+      "La persistencia del HBsAg durante al menos seis meses establece cronicidad."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c004",
+   "area": "med",
+   "asignatura": "digestivo",
+   "subtema": "Hallazgo persistente en dos revisiones",
+   "alto_rendimiento": true,
+   "guia_ref": "CDC · Cribado y diagnóstico del VHB, MMWR 2023, tabla 1 (consulta de 2026)",
+   "fuentes": [
+    "https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm",
+    "https://www.msdmanuals.com/professional/multimedia/table/hepatitis-b-serology"
+   ],
+   "etiquetas": [],
+   "vineta": "En dos extracciones separadas por nueve meses un varón tiene HBsAg positivo, anti-HBc total positivo y anti-HBs negativo. La IgM anti-HBc es negativa y la ALT actual es normal.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c004_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué diagnóstico establece la evolución del antígeno de superficie?",
+     "opciones": [
+      "Infección aguda reciente",
+      "Infección pasada resuelta",
+      "Infección crónica",
+      "Inmunidad por vacunación"
+     ],
+     "correcta": 2,
+     "explicacion": "La persistencia del antígeno durante nueve meses establece la cronicidad incluso con transaminasas normales.",
+     "descarte_distractores": [
+      "La IgM contra el núcleo y el HBsAg suelen coexistir al comienzo del cuadro clínico.",
+      "Se conservan anticuerpos contra el núcleo y la superficie tras perder el HBsAg.",
+      "La vacuna induce anti-HBs sin producir anti-HBc."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c005",
+   "area": "med",
+   "asignatura": "digestivo",
+   "subtema": "Consulta previa a un viaje",
+   "alto_rendimiento": true,
+   "guia_ref": "CDC · Cribado y diagnóstico del VHB, MMWR 2023, tabla 1 (consulta de 2026)",
+   "fuentes": [
+    "https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm",
+    "https://www.msdmanuals.com/professional/multimedia/table/hepatitis-b-serology"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer sin vacunación frente al VHB ni exposición reciente presenta HBsAg, anti-HBs y anti-HBc total negativos. No tiene inmunodeficiencia ni antecedentes de hepatitis.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c005_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué situación refleja el panel triple de la viajera?",
+     "opciones": [
+      "Infección pasada resuelta",
+      "Susceptibilidad a la infección",
+      "Inmunidad por vacunación",
+      "Periodo ventana de la infección aguda"
+     ],
+     "correcta": 1,
+     "explicacion": "Sin vacunación documentada, el panel negativo indica que no se ha demostrado protección ni contacto previo con el virus.",
+     "descarte_distractores": [
+      "Se conservan anticuerpos contra el núcleo y la superficie tras perder el HBsAg.",
+      "La vacuna induce anti-HBs sin producir anti-HBc.",
+      "Ya se ha perdido el HBsAg y aún no aparece anti-HBs, pero persiste IgM anti-HBc."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c006",
+   "area": "med",
+   "asignatura": "digestivo",
+   "subtema": "Evolución de una hepatitis reciente",
+   "alto_rendimiento": true,
+   "guia_ref": "CDC · Cribado y diagnóstico del VHB, MMWR 2023, tabla 1 (consulta de 2026)",
+   "fuentes": [
+    "https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm",
+    "https://www.msdmanuals.com/professional/multimedia/table/hepatitis-b-serology"
+   ],
+   "etiquetas": [],
+   "vineta": "Un mes después de una hepatitis B aguda confirmada, el HBsAg se ha negativizado. Persiste la IgM anti-HBc y todavía no se detecta anti-HBs. La ALT está descendiendo.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c006_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Cómo se denomina este intervalo entre marcadores de superficie?",
+     "opciones": [
+      "Infección aguda reciente",
+      "Periodo ventana de la infección aguda",
+      "Infección pasada resuelta",
+      "Inmunidad por vacunación"
+     ],
+     "correcta": 1,
+     "explicacion": "La pérdida del antígeno precede en ocasiones a la aparición del anticuerpo de superficie. Durante ese intervalo la IgM frente al núcleo ayuda al diagnóstico.",
+     "descarte_distractores": [
+      "La IgM contra el núcleo y el HBsAg suelen coexistir al comienzo del cuadro clínico.",
+      "Se conservan anticuerpos contra el núcleo y la superficie tras perder el HBsAg.",
+      "La vacuna induce anti-HBs sin producir anti-HBc."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c007",
+   "area": "med",
+   "asignatura": "nefrologia",
+   "subtema": "Pérdidas por ileostomía",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Compensación en los trastornos del equilibrio ácido-base (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/cambios-primarios-y-compensaciones-en-los-trastornos-del-equilibrio-%C3%A1cido-base"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente con alto débito por la ileostomía respira profundamente. El pH arterial es 7,29, el bicarbonato 12 mmol/l y la PaCO₂ 26 mmHg.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c007_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Cómo clasifica la respuesta respiratoria a las pérdidas intestinales?",
+     "opciones": [
+      "Acidosis metabólica y alcalosis respiratoria",
+      "Acidosis metabólica y acidosis respiratoria",
+      "Acidosis metabólica con compensación adecuada",
+      "Acidosis respiratoria aguda simple"
+     ],
+     "correcta": 2,
+     "explicacion": "La PaCO₂ prevista es 1,5 × 12 + 8 = 26 mmHg. El valor medido coincide con la compensación esperada.",
+     "descarte_distractores": [
+      "La PaCO₂ queda por debajo del intervalo calculado por la fórmula de Winter.",
+      "La PaCO₂ supera la prevista para el descenso del bicarbonato.",
+      "Por cada 10 mmHg de aumento de la PaCO₂ el bicarbonato sube alrededor de 1 o 2 mmol/l."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c008",
+   "area": "med",
+   "asignatura": "nefrologia",
+   "subtema": "Somnolencia y deterioro renal",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Compensación en los trastornos del equilibrio ácido-base (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/cambios-primarios-y-compensaciones-en-los-trastornos-del-equilibrio-%C3%A1cido-base"
+   ],
+   "etiquetas": [],
+   "vineta": "Una paciente urémica se vuelve somnolienta e hipoventila tras recibir sedación. La gasometría muestra pH 7,10, bicarbonato 12 mmol/l y PaCO₂ 40 mmHg.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c008_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué trastorno se oculta tras una PaCO₂ aparentemente normal?",
+     "opciones": [
+      "Acidosis metabólica y alcalosis respiratoria",
+      "Acidosis metabólica con compensación adecuada",
+      "Acidosis metabólica y acidosis respiratoria",
+      "Acidosis respiratoria aguda simple"
+     ],
+     "correcta": 2,
+     "explicacion": "El bicarbonato bajo exige una PaCO₂ de 24 a 28 mmHg. Una cifra de 40 indica fracaso ventilatorio añadido a la acidosis metabólica.",
+     "descarte_distractores": [
+      "La PaCO₂ queda por debajo del intervalo calculado por la fórmula de Winter.",
+      "La PaCO₂ esperada es 1,5 veces el bicarbonato más 8, con un margen de 2 mmHg.",
+      "Por cada 10 mmHg de aumento de la PaCO₂ el bicarbonato sube alrededor de 1 o 2 mmol/l."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c009",
+   "area": "med",
+   "asignatura": "nefrologia",
+   "subtema": "Taquipnea en una infección grave",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Compensación en los trastornos del equilibrio ácido-base (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/cambios-primarios-y-compensaciones-en-los-trastornos-del-equilibrio-%C3%A1cido-base"
+   ],
+   "etiquetas": [],
+   "vineta": "Un adulto con sepsis y lactato elevado presenta pH de 7,40, bicarbonato de 12 mmol/l y PaCO₂ de 20 mmHg. La muestra es arterial.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c009_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué combinación puede normalizar el pH pese a la hiperlactatemia?",
+     "opciones": [
+      "Acidosis metabólica y acidosis respiratoria",
+      "Acidosis metabólica con compensación adecuada",
+      "Alcalosis metabólica con compensación adecuada",
+      "Acidosis metabólica y alcalosis respiratoria"
+     ],
+     "correcta": 3,
+     "explicacion": "La PaCO₂ es inferior al límite esperado de 24 mmHg. La hiperventilación excede la compensación y contrarresta la acidemia.",
+     "descarte_distractores": [
+      "La PaCO₂ supera la prevista para el descenso del bicarbonato.",
+      "La PaCO₂ esperada es 1,5 veces el bicarbonato más 8, con un margen de 2 mmHg.",
+      "El bicarbonato alto produce una elevación secundaria moderada de la PaCO₂."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c010",
+   "area": "med",
+   "asignatura": "nefrologia",
+   "subtema": "Aspiración por sonda nasogástrica",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Compensación en los trastornos del equilibrio ácido-base (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/cambios-primarios-y-compensaciones-en-los-trastornos-del-equilibrio-%C3%A1cido-base"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente lleva tres días con aspiración gástrica. Presenta hipocloremia, pH de 7,48, bicarbonato de 36 mmol/l y PaCO₂ de 50 mmHg.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c010_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué alteración explica la alcalemia tras la aspiración?",
+     "opciones": [
+      "Alcalosis metabólica con compensación adecuada",
+      "Acidosis respiratoria crónica compensada",
+      "Acidosis respiratoria aguda simple",
+      "Acidosis metabólica con compensación adecuada"
+     ],
+     "correcta": 0,
+     "explicacion": "La pérdida de ácido gástrico eleva el bicarbonato. La PaCO₂ aumenta en una magnitud próxima a la prevista para la compensación.",
+     "descarte_distractores": [
+      "El riñón retiene alrededor de 3 a 4 mmol/l de bicarbonato por cada 10 mmHg de aumento mantenido de la PaCO₂.",
+      "Por cada 10 mmHg de aumento de la PaCO₂ el bicarbonato sube alrededor de 1 o 2 mmol/l.",
+      "La PaCO₂ esperada es 1,5 veces el bicarbonato más 8, con un margen de 2 mmHg."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c011",
+   "area": "med",
+   "asignatura": "nefrologia",
+   "subtema": "Hipoventilación en reanimación",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Compensación en los trastornos del equilibrio ácido-base (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/cambios-primarios-y-compensaciones-en-los-trastornos-del-equilibrio-%C3%A1cido-base"
+   ],
+   "etiquetas": [],
+   "vineta": "Tras la anestesia un paciente previamente sano pasa en pocos minutos de una gasometría normal a pH 7,26, PaCO₂ 60 mmHg y bicarbonato 26 mmol/l.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c011_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué trastorno concuerda con la rapidez del cambio posanestésico?",
+     "opciones": [
+      "Acidosis respiratoria crónica compensada",
+      "Acidosis metabólica con compensación adecuada",
+      "Acidosis metabólica y acidosis respiratoria",
+      "Acidosis respiratoria aguda simple"
+     ],
+     "correcta": 3,
+     "explicacion": "La retención brusca de CO₂ eleva el bicarbonato solo 2 mmol/l. Todavía no ha habido tiempo para una compensación renal sostenida.",
+     "descarte_distractores": [
+      "El riñón retiene alrededor de 3 a 4 mmol/l de bicarbonato por cada 10 mmHg de aumento mantenido de la PaCO₂.",
+      "La PaCO₂ esperada es 1,5 veces el bicarbonato más 8, con un margen de 2 mmHg.",
+      "La PaCO₂ supera la prevista para el descenso del bicarbonato."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c012",
+   "area": "med",
+   "asignatura": "nefrologia",
+   "subtema": "Gasometría en situación basal",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Compensación en los trastornos del equilibrio ácido-base (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/cambios-primarios-y-compensaciones-en-los-trastornos-del-equilibrio-%C3%A1cido-base"
+   ],
+   "etiquetas": [],
+   "vineta": "En dos controles separados por meses un paciente con EPOC estable tiene pH 7,35, PaCO₂ de 60 mmHg y bicarbonato de 32 mmol/l. No usa diuréticos ni presenta vómitos.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c012_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué proceso explica la adaptación observada en los controles?",
+     "opciones": [
+      "Acidosis metabólica y acidosis respiratoria",
+      "Alcalosis metabólica con compensación adecuada",
+      "Acidosis respiratoria aguda simple",
+      "Acidosis respiratoria crónica compensada"
+     ],
+     "correcta": 3,
+     "explicacion": "La elevación persistente de 20 mmHg de la PaCO₂ se acompaña de un aumento renal de unos 8 mmol/l de bicarbonato.",
+     "descarte_distractores": [
+      "La PaCO₂ supera la prevista para el descenso del bicarbonato.",
+      "El bicarbonato alto produce una elevación secundaria moderada de la PaCO₂.",
+      "Por cada 10 mmHg de aumento de la PaCO₂ el bicarbonato sube alrededor de 1 o 2 mmol/l."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c013",
+   "area": "med",
+   "asignatura": "endocrinologia",
+   "subtema": "Bradicardia e intolerancia al frío",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Interpretación de la función tiroidea (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/resultados-de-las-pruebas-que-eval%C3%BAan-la-funci%C3%B3n-tiroidea-en-diversas-situaciones-cl%C3%ADnicas",
+    "https://www.msdmanuals.com/es/professional/trastornos-endocrinol%C3%B3gicos-y-metab%C3%B3licos/trastornos-tiroideos/generalidades-sobre-la-funci%C3%B3n-tiroidea"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer con estreñimiento, piel seca y reflejos de relajación lenta presenta TSH de 36 mUI/l y T4 libre claramente inferior al límite normal.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c013_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Dónde se localiza la alteración que explica el perfil de esta mujer?",
+     "opciones": [
+      "Hipotiroidismo subclínico",
+      "Hipotiroidismo primario manifiesto",
+      "Hipotiroidismo central",
+      "Síndrome del enfermo eutiroideo"
+     ],
+     "correcta": 1,
+     "explicacion": "La hipófisis responde al déficit hormonal aumentando la TSH. El tiroides es incapaz de mantener la T4 libre.",
+     "descarte_distractores": [
+      "La elevación persistente de la TSH coexiste con T4 libre normal.",
+      "La T4 libre disminuye sin la respuesta apropiada de la TSH.",
+      "Una enfermedad sistémica grave reduce sobre todo la T3 sin una respuesta tirotrópica primaria."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c014",
+   "area": "med",
+   "asignatura": "endocrinologia",
+   "subtema": "Astenia tras radioterapia craneal",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Interpretación de la función tiroidea (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/resultados-de-las-pruebas-que-eval%C3%BAan-la-funci%C3%B3n-tiroidea-en-diversas-situaciones-cl%C3%ADnicas",
+    "https://www.msdmanuals.com/es/professional/trastornos-endocrinol%C3%B3gicos-y-metab%C3%B3licos/trastornos-tiroideos/generalidades-sobre-la-funci%C3%B3n-tiroidea"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente tratado por un macroadenoma hipofisario tiene intolerancia al frío y T4 libre baja en dos controles. La TSH es de 1,6 mUI/l y no hay enfermedad aguda.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c014_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué diagnóstico evita pasar por alto una TSH dentro del intervalo de referencia?",
+     "opciones": [
+      "Hipotiroidismo central",
+      "Hipotiroidismo primario manifiesto",
+      "Aumento de globulina transportadora de tiroxina",
+      "Hipotiroidismo subclínico"
+     ],
+     "correcta": 0,
+     "explicacion": "La TSH es inadecuadamente normal para una T4 libre baja. El antecedente de irradiación sitúa la lesión en el eje hipotálamo-hipofisario.",
+     "descarte_distractores": [
+      "El déficit glandular reduce la T4 libre y eleva la TSH.",
+      "Eleva la T4 total sin modificar de forma sostenida la fracción libre ni la TSH.",
+      "La elevación persistente de la TSH coexiste con T4 libre normal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c015",
+   "area": "med",
+   "asignatura": "endocrinologia",
+   "subtema": "Dos controles tras el parto",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Interpretación de la función tiroidea (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/resultados-de-las-pruebas-que-eval%C3%BAan-la-funci%C3%B3n-tiroidea-en-diversas-situaciones-cl%C3%ADnicas",
+    "https://www.msdmanuals.com/es/professional/trastornos-endocrinol%C3%B3gicos-y-metab%C3%B3licos/trastornos-tiroideos/generalidades-sobre-la-funci%C3%B3n-tiroidea"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer clínicamente estable, dos años después del parto, tiene TSH de 7,8 y 8,1 mUI/l en dos análisis separados por tres meses. La T4 libre es normal en ambos.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c015_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Cómo se clasifica esta alteración persistente de la función tiroidea?",
+     "opciones": [
+      "Hipotiroidismo primario manifiesto",
+      "Hipotiroidismo central",
+      "Hipotiroidismo subclínico",
+      "Tirotoxicosis por T3"
+     ],
+     "correcta": 2,
+     "explicacion": "La elevación mantenida de TSH conserva la producción de T4 dentro del intervalo normal, lo que define la fase subclínica.",
+     "descarte_distractores": [
+      "El déficit glandular reduce la T4 libre y eleva la TSH.",
+      "La T4 libre disminuye sin la respuesta apropiada de la TSH.",
+      "La T3 se eleva a pesar de una T4 libre normal y suprime la TSH."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c016",
+   "area": "med",
+   "asignatura": "endocrinologia",
+   "subtema": "Temblor con tiroxina normal",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Interpretación de la función tiroidea (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/resultados-de-las-pruebas-que-eval%C3%BAan-la-funci%C3%B3n-tiroidea-en-diversas-situaciones-cl%C3%ADnicas",
+    "https://www.msdmanuals.com/es/professional/trastornos-endocrinol%C3%B3gicos-y-metab%C3%B3licos/trastornos-tiroideos/generalidades-sobre-la-funci%C3%B3n-tiroidea"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer con bocio nodular refiere temblor, palpitaciones y pérdida de peso. La TSH es indetectable, la T4 libre normal y la T3 está por encima del límite superior.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c016_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué variante bioquímica explica los síntomas adrenérgicos?",
+     "opciones": [
+      "Hipotiroidismo subclínico",
+      "Tirotoxicosis por T3",
+      "Hipotiroidismo primario manifiesto",
+      "Aumento de globulina transportadora de tiroxina"
+     ],
+     "correcta": 1,
+     "explicacion": "El exceso aislado de T3 suprime la TSH. Medir solo T4 libre habría llevado a clasificar erróneamente el cuadro como subclínico.",
+     "descarte_distractores": [
+      "La elevación persistente de la TSH coexiste con T4 libre normal.",
+      "El déficit glandular reduce la T4 libre y eleva la TSH.",
+      "Eleva la T4 total sin modificar de forma sostenida la fracción libre ni la TSH."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c017",
+   "area": "med",
+   "asignatura": "endocrinologia",
+   "subtema": "Hallazgo tras iniciar anticoncepción",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Interpretación de la función tiroidea (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/resultados-de-las-pruebas-que-eval%C3%BAan-la-funci%C3%B3n-tiroidea-en-diversas-situaciones-cl%C3%ADnicas",
+    "https://www.msdmanuals.com/es/professional/trastornos-endocrinol%C3%B3gicos-y-metab%C3%B3licos/trastornos-tiroideos/generalidades-sobre-la-funci%C3%B3n-tiroidea"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer asintomática inicia un anticonceptivo con estrógenos por vía oral. Tres meses después presenta T4 total alta con T4 libre y TSH normales.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c017_r1",
+     "enfoque": "mecanismo",
+     "pregunta": "¿Qué mecanismo explica la discordancia entre tiroxina total y libre?",
+     "opciones": [
+      "Aumento de globulina transportadora de tiroxina",
+      "Tirotoxicosis por T3",
+      "Hipotiroidismo central",
+      "Hipotiroidismo primario manifiesto"
+     ],
+     "correcta": 0,
+     "explicacion": "Los estrógenos elevan la proteína transportadora. Aumenta la reserva unida y se mantiene la concentración libre biológicamente activa.",
+     "descarte_distractores": [
+      "La T3 se eleva a pesar de una T4 libre normal y suprime la TSH.",
+      "La T4 libre disminuye sin la respuesta apropiada de la TSH.",
+      "El déficit glandular reduce la T4 libre y eleva la TSH."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_analitica_c018",
+   "area": "med",
+   "asignatura": "endocrinologia",
+   "subtema": "Analítica durante una estancia en UCI",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Interpretación de la función tiroidea (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/resultados-de-las-pruebas-que-eval%C3%BAan-la-funci%C3%B3n-tiroidea-en-diversas-situaciones-cl%C3%ADnicas",
+    "https://www.msdmanuals.com/es/professional/trastornos-endocrinol%C3%B3gicos-y-metab%C3%B3licos/trastornos-tiroideos/generalidades-sobre-la-funci%C3%B3n-tiroidea"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente sin antecedentes tiroideos tiene una neumonía grave. Durante la fase crítica presenta T3 baja, T4 libre normal y TSH en el límite inferior. El perfil se normaliza al recuperarse.",
+   "reactivos": [
+    {
+     "id": "mir_analitica_c018_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué interpretación corresponde al descenso transitorio de T3?",
+     "opciones": [
+      "Hipotiroidismo subclínico",
+      "Tirotoxicosis por T3",
+      "Síndrome del enfermo eutiroideo",
+      "Hipotiroidismo central"
+     ],
+     "correcta": 2,
+     "explicacion": "La enfermedad grave altera el metabolismo periférico de las hormonas tiroideas. La recuperación espontánea respalda su carácter transitorio.",
+     "descarte_distractores": [
+      "La elevación persistente de la TSH coexiste con T4 libre normal.",
+      "La T3 se eleva a pesar de una T4 libre normal y suprime la TSH.",
+      "La T4 libre disminuye sin la respuesta apropiada de la TSH."
+     ]
+    }
+   ]
+  }
+ ]
+}

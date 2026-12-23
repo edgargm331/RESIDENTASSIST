@@ -1,0 +1,652 @@
+{
+ "schema_version": "1.0",
+ "modulo": "consultas",
+ "titulo": "MIR · Infecciones, hematología y autoinmunidad",
+ "autor_responsable": "Equipo editorial de MIR Assist",
+ "estado": "aprobado",
+ "aprobado": "2026-12-22",
+ "casos": [
+  {
+   "id": "mir_consultas_c001",
+   "area": "med",
+   "asignatura": "infecciosas",
+   "subtema": "Fiebre y rigidez de nuca de horas de evolución",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Líquido cefalorraquídeo en meningitis y encefalitis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/hallazgos-del-l%C3%ADquido-cefalorraqu%C3%ADdeo-en-la-meningitis",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/meningitis/meningitis-subaguda-y-cr%C3%B3nica",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/infecciones-cerebrales/encefalitis"
+   ],
+   "etiquetas": [],
+   "vineta": "En un adulto con fiebre de inicio brusco, el LCR contiene 3.800 leucocitos/µl, 95 % neutrófilos, glucosa de 18 mg/dl con glucemia de 102 y proteínas elevadas. Ya recibe tratamiento empírico.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c001_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué estudio convencional del LCR debe priorizarse para orientar la etiología y obtener sensibilidad antibiótica?",
+     "opciones": [
+      "Tinción de Gram y cultivo bacteriano",
+      "PCR de enterovirus",
+      "Prueba molecular y cultivo de micobacterias",
+      "Antígeno de Cryptococcus"
+     ],
+     "correcta": 0,
+     "explicacion": "El perfil purulento sugiere infección bacteriana. La tinción orienta de inmediato y el cultivo permite obtener un antibiograma.",
+     "descarte_distractores": [
+      "Tiene especial utilidad en la meningitis aséptica aguda con glucosa conservada.",
+      "Se dirigen a una meningitis de evolución subaguda, con hipoglucorraquia y afectación basal.",
+      "Identifica la cápsula del hongo y es clave en la meningitis con inmunodepresión celular avanzada."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c002",
+   "area": "med",
+   "asignatura": "infecciosas",
+   "subtema": "Cefalea tras un brote estival",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Líquido cefalorraquídeo en meningitis y encefalitis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/hallazgos-del-l%C3%ADquido-cefalorraqu%C3%ADdeo-en-la-meningitis",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/meningitis/meningitis-subaguda-y-cr%C3%B3nica",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/infecciones-cerebrales/encefalitis"
+   ],
+   "etiquetas": [],
+   "vineta": "En agosto varios jóvenes de una residencia presentan fiebre, vómitos y meningismo sin alteración de conciencia. En uno de ellos el LCR tiene 190 células/µl de predominio linfocitario y glucosa normal.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c002_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué prueba molecular dirigida al agente más probable pediría en este brote?",
+     "opciones": [
+      "PCR de enterovirus",
+      "Tinción de Gram y cultivo bacteriano",
+      "PCR de herpes simple",
+      "Prueba molecular y cultivo de micobacterias"
+     ],
+     "correcta": 0,
+     "explicacion": "Los enterovirus causan brotes estivales de meningitis aséptica con pleocitosis y glucosa generalmente conservada.",
+     "descarte_distractores": [
+      "Detectan bacterias habituales en la meningitis piógena.",
+      "Es prioritaria ante encefalitis con crisis y afectación temporal.",
+      "Se dirigen a una meningitis de evolución subaguda, con hipoglucorraquia y afectación basal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c003",
+   "area": "med",
+   "asignatura": "infecciosas",
+   "subtema": "Cefalea progresiva con pocos leucocitos",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Líquido cefalorraquídeo en meningitis y encefalitis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/hallazgos-del-l%C3%ADquido-cefalorraqu%C3%ADdeo-en-la-meningitis",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/meningitis/meningitis-subaguda-y-cr%C3%B3nica",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/infecciones-cerebrales/encefalitis"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente con VIH y 24 CD4/µl refiere tres semanas de cefalea. La presión de apertura es de 36 cm de agua y hay escasas células. La tinta china muestra levaduras encapsuladas.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c003_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué prueba rápida en LCR confirmaría mejor la sospecha micológica?",
+     "opciones": [
+      "Cultivo de hongos",
+      "Antígeno de Cryptococcus",
+      "Tinción de Gram y cultivo bacteriano",
+      "Prueba molecular y cultivo de micobacterias"
+     ],
+     "correcta": 1,
+     "explicacion": "El antígeno capsular es una prueba rápida y sensible para criptococosis meníngea. Debe complementarse con cultivo.",
+     "descarte_distractores": [
+      "Puede identificar hongos viables y precisar la especie, pero requiere tiempo.",
+      "Detectan bacterias habituales en la meningitis piógena.",
+      "Se dirigen a una meningitis de evolución subaguda, con hipoglucorraquia y afectación basal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c004",
+   "area": "med",
+   "asignatura": "infecciosas",
+   "subtema": "Diplopía y fiebre prolongada",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Líquido cefalorraquídeo en meningitis y encefalitis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/hallazgos-del-l%C3%ADquido-cefalorraqu%C3%ADdeo-en-la-meningitis",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/meningitis/meningitis-subaguda-y-cr%C3%B3nica",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/infecciones-cerebrales/encefalitis"
+   ],
+   "etiquetas": [],
+   "vineta": "Un conviviente de un enfermo bacilífero desarrolla fiebre, cefalea y paresia del VI par durante un mes. Hay realce meníngeo basal, linfocitosis, proteínas altas y glucosa baja en LCR.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c004_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué estudios específicos solicitaría aunque la tinción de Ziehl-Neelsen resulte negativa?",
+     "opciones": [
+      "PCR de enterovirus",
+      "PCR de herpes simple",
+      "Prueba molecular y cultivo de micobacterias",
+      "Antígeno de Cryptococcus"
+     ],
+     "correcta": 2,
+     "explicacion": "La afectación basal subaguda sugiere tuberculosis. La escasa carga bacilar limita la sensibilidad de la tinción y una prueba molecular negativa tampoco la excluye.",
+     "descarte_distractores": [
+      "Tiene especial utilidad en la meningitis aséptica aguda con glucosa conservada.",
+      "Es prioritaria ante encefalitis con crisis y afectación temporal.",
+      "Identifica la cápsula del hongo y es clave en la meningitis con inmunodepresión celular avanzada."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c005",
+   "area": "med",
+   "asignatura": "infecciosas",
+   "subtema": "Cambio de conducta con crisis focales",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Líquido cefalorraquídeo en meningitis y encefalitis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/hallazgos-del-l%C3%ADquido-cefalorraqu%C3%ADdeo-en-la-meningitis",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/meningitis/meningitis-subaguda-y-cr%C3%B3nica",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/infecciones-cerebrales/encefalitis"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer presenta fiebre, confusión, afasia y crisis focales. La resonancia muestra edema temporal medial asimétrico. Se ha iniciado aciclovir empírico.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c005_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué prueba del LCR puede confirmar la etiología sugerida por la resonancia?",
+     "opciones": [
+      "Tinción de Gram y cultivo bacteriano",
+      "PCR de herpes simple",
+      "PCR de enterovirus",
+      "Antígeno de Cryptococcus"
+     ],
+     "correcta": 1,
+     "explicacion": "La inflamación temporal con crisis sugiere encefalitis herpética. La PCR puede ser negativa en fases muy precoces.",
+     "descarte_distractores": [
+      "Detectan bacterias habituales en la meningitis piógena.",
+      "Tiene especial utilidad en la meningitis aséptica aguda con glucosa conservada.",
+      "Identifica la cápsula del hongo y es clave en la meningitis con inmunodepresión celular avanzada."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c006",
+   "area": "med",
+   "asignatura": "infecciosas",
+   "subtema": "Persistencia de síntomas durante el tratamiento",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Líquido cefalorraquídeo en meningitis y encefalitis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/multimedia/table/hallazgos-del-l%C3%ADquido-cefalorraqu%C3%ADdeo-en-la-meningitis",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/meningitis/meningitis-subaguda-y-cr%C3%B3nica",
+    "https://www.msdmanuals.com/es/professional/trastornos-neurol%C3%B3gicos/infecciones-cerebrales/encefalitis"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente tratado por meningitis criptocócica empeora. La presión del LCR sigue alta y el antígeno criptocócico permanece positivo. Se necesita saber si aún hay microorganismos viables.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c006_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué estudio del LCR permite documentar la persistencia de levaduras vivas?",
+     "opciones": [
+      "Antígeno de Cryptococcus",
+      "Cultivo de hongos",
+      "PCR de enterovirus",
+      "Prueba molecular y cultivo de micobacterias"
+     ],
+     "correcta": 1,
+     "explicacion": "El crecimiento en cultivo demuestra viabilidad. El antígeno puede seguir detectándose después de eliminar la infección.",
+     "descarte_distractores": [
+      "Identifica la cápsula del hongo y es clave en la meningitis con inmunodepresión celular avanzada.",
+      "Tiene especial utilidad en la meningitis aséptica aguda con glucosa conservada.",
+      "Se dirigen a una meningitis de evolución subaguda, con hipoglucorraquia y afectación basal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c007",
+   "area": "med",
+   "asignatura": "hematologia",
+   "subtema": "Cansancio y menstruaciones prolongadas",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Estudio de la anemia, perfiles de hierro y aplasia medular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/abordaje-del-paciente-con-anemia/evaluaci%C3%B3n-de-la-anemia",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/diagn%C3%B3sticos-diferenciales-de-anemia-microc%C3%ADtica-por-disminuci%C3%B3n-de-la-producci%C3%B3n-de-eritrocitos",
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/anemias-causadas-por-deficiencia-de-la-eritropoyesis/anemia-apl%C3%A1sica"
+   ],
+   "etiquetas": [],
+   "vineta": "Una donante habitual con menstruaciones abundantes presenta pica, Hb de 9 g/dl, VCM de 71 fl, ferritina de 5 ng/ml y capacidad de fijación de hierro elevada.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c007_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué alteración de los depósitos explica la microcitosis de esta donante?",
+     "opciones": [
+      "Anemia inflamatoria",
+      "Anemia megaloblástica",
+      "Anemia sideroblástica",
+      "Ferropenia absoluta"
+     ],
+     "correcta": 3,
+     "explicacion": "La ferritina muy baja demuestra agotamiento de reservas. Aumenta la transferrina disponible para captar hierro.",
+     "descarte_distractores": [
+      "El hierro circulante cae con transferrina baja y ferritina conservada o alta.",
+      "El defecto de síntesis de ADN se asocia a macroovalocitos y neutrófilos hipersegmentados.",
+      "El hierro se acumula en las mitocondrias de los precursores eritroides."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c008",
+   "area": "med",
+   "asignatura": "hematologia",
+   "subtema": "Anemia con artritis activa",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Estudio de la anemia, perfiles de hierro y aplasia medular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/abordaje-del-paciente-con-anemia/evaluaci%C3%B3n-de-la-anemia",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/diagn%C3%B3sticos-diferenciales-de-anemia-microc%C3%ADtica-por-disminuci%C3%B3n-de-la-producci%C3%B3n-de-eritrocitos",
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/anemias-causadas-por-deficiencia-de-la-eritropoyesis/anemia-apl%C3%A1sica"
+   ],
+   "etiquetas": [],
+   "vineta": "Un varón con poliartritis inflamatoria mal controlada tiene Hb de 10 g/dl, VCM normal, hierro y transferrina bajos, ferritina de 480 ng/ml y proteína C reactiva alta.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c008_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué causa predomina en este patrón de secuestro de hierro?",
+     "opciones": [
+      "Anemia sideroblástica",
+      "Aplasia medular",
+      "Anemia inflamatoria",
+      "Ferropenia absoluta"
+     ],
+     "correcta": 2,
+     "explicacion": "La inflamación eleva la hepcidina, reduce la liberación del hierro almacenado y dificulta su utilización por la médula.",
+     "descarte_distractores": [
+      "El hierro se acumula en las mitocondrias de los precursores eritroides.",
+      "La médula hipocelular produce un déficit de varias líneas celulares.",
+      "Agota la ferritina y eleva la capacidad de fijación de hierro."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c009",
+   "area": "med",
+   "asignatura": "hematologia",
+   "subtema": "Población eritrocitaria doble",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Estudio de la anemia, perfiles de hierro y aplasia medular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/abordaje-del-paciente-con-anemia/evaluaci%C3%B3n-de-la-anemia",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/diagn%C3%B3sticos-diferenciales-de-anemia-microc%C3%ADtica-por-disminuci%C3%B3n-de-la-producci%C3%B3n-de-eritrocitos",
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/anemias-causadas-por-deficiencia-de-la-eritropoyesis/anemia-apl%C3%A1sica"
+   ],
+   "etiquetas": [],
+   "vineta": "El frotis muestra hematíes de dos tamaños. La saturación de transferrina está elevada y la tinción de Perls identifica gránulos de hierro rodeando el núcleo de muchos eritroblastos.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c009_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué diagnóstico sugiere la distribución perinuclear del hierro?",
+     "opciones": [
+      "Ferropenia absoluta",
+      "Anemia sideroblástica",
+      "Anemia inflamatoria",
+      "Hemólisis periférica"
+     ],
+     "correcta": 1,
+     "explicacion": "La tinción revela sideroblastos en anillo por utilización defectuosa del hierro en la síntesis de hemo.",
+     "descarte_distractores": [
+      "Agota la ferritina y eleva la capacidad de fijación de hierro.",
+      "El hierro circulante cae con transferrina baja y ferritina conservada o alta.",
+      "La destrucción de hematíes suele aumentar la bilirrubina indirecta y los reticulocitos."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c010",
+   "area": "med",
+   "asignatura": "hematologia",
+   "subtema": "Orina oscura tras una intervención valvular",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Estudio de la anemia, perfiles de hierro y aplasia medular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/abordaje-del-paciente-con-anemia/evaluaci%C3%B3n-de-la-anemia",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/diagn%C3%B3sticos-diferenciales-de-anemia-microc%C3%ADtica-por-disminuci%C3%B3n-de-la-producci%C3%B3n-de-eritrocitos",
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/anemias-causadas-por-deficiencia-de-la-eritropoyesis/anemia-apl%C3%A1sica"
+   ],
+   "etiquetas": [],
+   "vineta": "Un portador de prótesis mecánica con fuga paravalvular presenta anemia, esquistocitos, LDH alta, haptoglobina indetectable y reticulocitosis. El Coombs directo es negativo.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c010_r1",
+     "enfoque": "mecanismo",
+     "pregunta": "¿Qué mecanismo de anemia concuerda con la fuga protésica?",
+     "opciones": [
+      "Anemia inflamatoria",
+      "Anemia megaloblástica",
+      "Hemólisis periférica",
+      "Aplasia medular"
+     ],
+     "correcta": 2,
+     "explicacion": "El flujo turbulento fragmenta hematíes. La liberación de hemoglobina consume haptoglobina y estimula la respuesta medular.",
+     "descarte_distractores": [
+      "El hierro circulante cae con transferrina baja y ferritina conservada o alta.",
+      "El defecto de síntesis de ADN se asocia a macroovalocitos y neutrófilos hipersegmentados.",
+      "La médula hipocelular produce un déficit de varias líneas celulares."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c011",
+   "area": "med",
+   "asignatura": "hematologia",
+   "subtema": "Petequias, infecciones y astenia",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Estudio de la anemia, perfiles de hierro y aplasia medular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/abordaje-del-paciente-con-anemia/evaluaci%C3%B3n-de-la-anemia",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/diagn%C3%B3sticos-diferenciales-de-anemia-microc%C3%ADtica-por-disminuci%C3%B3n-de-la-producci%C3%B3n-de-eritrocitos",
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/anemias-causadas-por-deficiencia-de-la-eritropoyesis/anemia-apl%C3%A1sica"
+   ],
+   "etiquetas": [],
+   "vineta": "Un adulto joven presenta pancitopenia y reticulocitos casi ausentes. La biopsia de médula muestra sustitución extensa por grasa, sin infiltración, fibrosis ni displasia relevante.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c011_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué diagnóstico integra el fallo de las tres líneas hematopoyéticas?",
+     "opciones": [
+      "Anemia megaloblástica",
+      "Hemólisis periférica",
+      "Aplasia medular",
+      "Anemia sideroblástica"
+     ],
+     "correcta": 2,
+     "explicacion": "La pérdida de progenitores explica la hipocelularidad, la reticulocitopenia y las citopenias periféricas simultáneas.",
+     "descarte_distractores": [
+      "El defecto de síntesis de ADN se asocia a macroovalocitos y neutrófilos hipersegmentados.",
+      "La destrucción de hematíes suele aumentar la bilirrubina indirecta y los reticulocitos.",
+      "El hierro se acumula en las mitocondrias de los precursores eritroides."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c012",
+   "area": "med",
+   "asignatura": "hematologia",
+   "subtema": "Macrocitosis tras una dieta muy restrictiva",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Estudio de la anemia, perfiles de hierro y aplasia medular (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/abordaje-del-paciente-con-anemia/evaluaci%C3%B3n-de-la-anemia",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/diagn%C3%B3sticos-diferenciales-de-anemia-microc%C3%ADtica-por-disminuci%C3%B3n-de-la-producci%C3%B3n-de-eritrocitos",
+    "https://www.msdmanuals.com/es/professional/hematolog%C3%ADa/anemias-causadas-por-deficiencia-de-la-eritropoyesis/anemia-apl%C3%A1sica"
+   ],
+   "etiquetas": [],
+   "vineta": "La Hb es de 8,7 g/dl y el VCM de 119 fl. Hay macroovalocitos, neutrófilos hipersegmentados y LDH alta con índice reticulocitario bajo. Se ha confirmado un déficit de folato.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c012_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué tipo de eritropoyesis explica la LDH elevada sin respuesta reticulocitaria?",
+     "opciones": [
+      "Ferropenia absoluta",
+      "Hemólisis periférica",
+      "Aplasia medular",
+      "Anemia megaloblástica"
+     ],
+     "correcta": 3,
+     "explicacion": "La síntesis defectuosa de ADN impide la maduración normal. Muchos precursores se destruyen dentro de la médula.",
+     "descarte_distractores": [
+      "Agota la ferritina y eleva la capacidad de fijación de hierro.",
+      "La destrucción de hematíes suele aumentar la bilirrubina indirecta y los reticulocitos.",
+      "La médula hipocelular produce un déficit de varias líneas celulares."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c013",
+   "area": "med",
+   "asignatura": "reumatologia",
+   "subtema": "Sedimento activo tras fotosensibilidad",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Autoanticuerpos en conectivopatías, miopatías y artritis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/lupus-eritematoso-sist%C3%A9mico",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/esclerosis-sist%C3%A9mica",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/autoanticuerpos-espec%C3%ADficos-contra-miositis-y-asociados",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/s%C3%ADndrome-de-sj%C3%B6gren",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer con úlceras orales, eritema malar, artritis y ANA positivos desarrolla cilindros hemáticos y proteinuria. Descienden C3 y C4.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c013_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué autoanticuerpo sería más útil para seguir la actividad renal junto al complemento?",
+     "opciones": [
+      "Antipéptido citrulinado cíclico",
+      "Anti-topoisomerasa I (Scl-70)",
+      "Anticentrómero",
+      "Anti-ADN de doble cadena"
+     ],
+     "correcta": 3,
+     "explicacion": "Los títulos de anti-ADN bicatenario pueden variar con la actividad de la nefritis lúpica. Se interpretan junto a la función renal y el sedimento.",
+     "descarte_distractores": [
+      "Tiene especial valor en la artritis reumatoide, incluso con factor reumatoide negativo.",
+      "Orienta a esclerosis sistémica, en especial difusa y con fibrosis pulmonar.",
+      "Se asocia sobre todo al fenotipo cutáneo limitado de la esclerosis sistémica."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c014",
+   "area": "med",
+   "asignatura": "reumatologia",
+   "subtema": "Calcinosis y telangiectasias",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Autoanticuerpos en conectivopatías, miopatías y artritis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/lupus-eritematoso-sist%C3%A9mico",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/esclerosis-sist%C3%A9mica",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/autoanticuerpos-espec%C3%ADficos-contra-miositis-y-asociados",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/s%C3%ADndrome-de-sj%C3%B6gren",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares"
+   ],
+   "etiquetas": [],
+   "vineta": "Tras años de Raynaud aparecen calcinosis, reflujo y telangiectasias. La induración cutánea afecta solo a cara y dedos. La capilaroscopia muestra megacapilares.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c014_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué marcador es más característico de esta distribución cutánea?",
+     "opciones": [
+      "Anti-ADN de doble cadena",
+      "Anti-topoisomerasa I (Scl-70)",
+      "Anti-Jo-1",
+      "Anticentrómero"
+     ],
+     "correcta": 3,
+     "explicacion": "El conjunto orienta a esclerosis sistémica limitada, fenotipo clásicamente asociado al patrón centromérico.",
+     "descarte_distractores": [
+      "Es especialmente útil en lupus, sobre todo al valorar afectación renal.",
+      "Orienta a esclerosis sistémica, en especial difusa y con fibrosis pulmonar.",
+      "Identifica una aminoacil-ARNt sintetasa y se asocia a miositis y neumopatía intersticial."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c015",
+   "area": "med",
+   "asignatura": "reumatologia",
+   "subtema": "Endurecimiento cutáneo proximal",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Autoanticuerpos en conectivopatías, miopatías y artritis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/lupus-eritematoso-sist%C3%A9mico",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/esclerosis-sist%C3%A9mica",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/autoanticuerpos-espec%C3%ADficos-contra-miositis-y-asociados",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/s%C3%ADndrome-de-sj%C3%B6gren",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente con Raynaud desarrolla engrosamiento rápido de la piel del tronco y los brazos. La TC muestra fibrosis pulmonar basal y la creatincinasa es normal.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c015_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué anticuerpo se vincula más estrechamente a esta combinación de fibrosis y esclerosis cutánea difusa?",
+     "opciones": [
+      "Anticentrómero",
+      "Anti-topoisomerasa I (Scl-70)",
+      "Anti-Ro (SSA)",
+      "Anti-Jo-1"
+     ],
+     "correcta": 1,
+     "explicacion": "La afectación proximal y la enfermedad intersticial son rasgos típicos del fenotipo asociado a topoisomerasa I.",
+     "descarte_distractores": [
+      "Se asocia sobre todo al fenotipo cutáneo limitado de la esclerosis sistémica.",
+      "Apoya el diagnóstico de Sjögren con sequedad ocular y bucal objetivas.",
+      "Identifica una aminoacil-ARNt sintetasa y se asocia a miositis y neumopatía intersticial."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c016",
+   "area": "med",
+   "asignatura": "reumatologia",
+   "subtema": "Fisuras en los bordes de los dedos",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Autoanticuerpos en conectivopatías, miopatías y artritis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/lupus-eritematoso-sist%C3%A9mico",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/esclerosis-sist%C3%A9mica",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/autoanticuerpos-espec%C3%ADficos-contra-miositis-y-asociados",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/s%C3%ADndrome-de-sj%C3%B6gren",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares"
+   ],
+   "etiquetas": [],
+   "vineta": "Un mecánico consulta por debilidad proximal, manos hiperqueratósicas, artritis y disnea. La creatincinasa está muy elevada y la TC muestra neumopatía intersticial.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c016_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué marcador orientaría al síndrome que reúne las manifestaciones musculares y pulmonares?",
+     "opciones": [
+      "Anti-Jo-1",
+      "Antipéptido citrulinado cíclico",
+      "Anti-topoisomerasa I (Scl-70)",
+      "Anti-Ro (SSA)"
+     ],
+     "correcta": 0,
+     "explicacion": "La tríada de miositis, artritis y neumopatía con manos de mecánico orienta al síndrome antisintetasa.",
+     "descarte_distractores": [
+      "Tiene especial valor en la artritis reumatoide, incluso con factor reumatoide negativo.",
+      "Orienta a esclerosis sistémica, en especial difusa y con fibrosis pulmonar.",
+      "Apoya el diagnóstico de Sjögren con sequedad ocular y bucal objetivas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c017",
+   "area": "med",
+   "asignatura": "reumatologia",
+   "subtema": "Necesidad de agua para tragar galletas",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Autoanticuerpos en conectivopatías, miopatías y artritis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/lupus-eritematoso-sist%C3%A9mico",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/esclerosis-sist%C3%A9mica",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/autoanticuerpos-espec%C3%ADficos-contra-miositis-y-asociados",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/s%C3%ADndrome-de-sj%C3%B6gren",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares"
+   ],
+   "etiquetas": [],
+   "vineta": "Una paciente refiere arenilla ocular y caries frecuentes. Se confirma escasa producción de saliva y un test de Schirmer de 3 mm en cinco minutos. No toma anticolinérgicos.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c017_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué autoanticuerpo tiene mayor peso en la clasificación de este síndrome seco?",
+     "opciones": [
+      "Anti-topoisomerasa I (Scl-70)",
+      "Anti-Ro (SSA)",
+      "Anticentrómero",
+      "Anti-ADN de doble cadena"
+     ],
+     "correcta": 1,
+     "explicacion": "El anti-SSA es el marcador serológico incluido en los criterios de clasificación del síndrome de Sjögren primario.",
+     "descarte_distractores": [
+      "Orienta a esclerosis sistémica, en especial difusa y con fibrosis pulmonar.",
+      "Se asocia sobre todo al fenotipo cutáneo limitado de la esclerosis sistémica.",
+      "Es especialmente útil en lupus, sobre todo al valorar afectación renal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_consultas_c018",
+   "area": "med",
+   "asignatura": "reumatologia",
+   "subtema": "Sinovitis con factor reumatoide negativo",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Autoanticuerpos en conectivopatías, miopatías y artritis (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/lupus-eritematoso-sist%C3%A9mico",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/esclerosis-sist%C3%A9mica",
+    "https://www.msdmanuals.com/es/professional/multimedia/table/autoanticuerpos-espec%C3%ADficos-contra-miositis-y-asociados",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/enfermedades-reum%C3%A1ticas-sist%C3%A9micas/s%C3%ADndrome-de-sj%C3%B6gren",
+    "https://www.msdmanuals.com/es/professional/trastornos-de-los-tejidos-musculoesquel%C3%A9tico-y-conectivo/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares/evaluaci%C3%B3n-del-paciente-con-s%C3%ADntomas-articulares"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer presenta diez semanas de sinovitis simétrica de muñecas, metacarpofalángicas e interfalángicas proximales con rigidez matinal de dos horas. El factor reumatoide es negativo.",
+   "reactivos": [
+    {
+     "id": "mir_consultas_c018_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué determinación aportaría mayor especificidad ante esta poliartritis persistente?",
+     "opciones": [
+      "Anti-ADN de doble cadena",
+      "Antipéptido citrulinado cíclico",
+      "Anti-Jo-1",
+      "Anti-Ro (SSA)"
+     ],
+     "correcta": 1,
+     "explicacion": "Los anticuerpos frente a péptidos citrulinados apoyan la artritis reumatoide y pueden detectarse con factor reumatoide negativo.",
+     "descarte_distractores": [
+      "Es especialmente útil en lupus, sobre todo al valorar afectación renal.",
+      "Identifica una aminoacil-ARNt sintetasa y se asocia a miositis y neumopatía intersticial.",
+      "Apoya el diagnóstico de Sjögren con sequedad ocular y bucal objetivas."
+     ]
+    }
+   ]
+  }
+ ]
+}

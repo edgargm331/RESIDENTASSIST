@@ -1,6 +1,6 @@
 # Índice consolidado de marcas `POR PRECISAR`
 
-> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-20. No editar a mano.
+> Generado con `node herramientas/auditar_por_precisar.mjs` el 2026-12-22. No editar a mano.
 > Propósito: ofrecer al Dr. Garduño un tablero único de todos los pendientes clínicos y de citas antes de aprobar módulos (`docs/DECISIONES-MEDICO.md`).
 
 ## Resumen global
@@ -9,7 +9,7 @@
 |---|---:|---:|---|
 | Apps asistenciales + Recetario | 16 apps | 498 | [DOSIS-CANONICAS.md](DOSIS-CANONICAS.md) |
 | Resident Study | 15 módulos (120 temas) | 0 | [TABLERO-CONTENIDO.md](TABLERO-CONTENIDO.md) |
-| Bancos de preguntas (ENARM / USMLE / MIR) | 62 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
+| Bancos de preguntas (ENARM / USMLE / MIR) | 74 archivos | 0 | [revision-enarm/LEEME.md](revision-enarm/LEEME.md) |
 | **Total plataforma** | — | **498** | — |
 
 ## 1. Temas de Resident Study en revisión clínica
@@ -84,24 +84,36 @@ No hay temas en estado `en_revision`. El siguiente bloque sugerido es Medicina I
 | usmle | `stepgrowth.json` | casos | borrador | 0 | [stepgrowth.md](revision-usmle/stepgrowth.md) |
 | usmle | `stepcommunity.json` | casos | borrador | 0 | [stepcommunity.md](revision-usmle/stepcommunity.md) |
 | usmle | `perlas-us.json` | perlas | borrador | 0 | [perlas-us.md](revision-usmle/perlas-us.md) |
-| mir | `med.json` | casos | borrador | 0 | [med.md](revision-mir/med.md) |
-| mir | `cx.json` | casos | borrador | 0 | [cx.md](revision-mir/cx.md) |
-| mir | `pedi.json` | casos | borrador | 0 | [pedi.md](revision-mir/pedi.md) |
-| mir | `gyo.json` | casos | borrador | 0 | [gyo.md](revision-mir/gyo.md) |
-| mir | `psiq.json` | casos | borrador | 0 | [psiq.md](revision-mir/psiq.md) |
-| mir | `prev.json` | casos | borrador | 0 | [prev.md](revision-mir/prev.md) |
-| mir | `cardiopulmonar.json` | casos | borrador | 0 | [cardiopulmonar.md](revision-mir/cardiopulmonar.md) |
-| mir | `digestivometabolico.json` | casos | borrador | 0 | [digestivometabolico.md](revision-mir/digestivometabolico.md) |
-| mir | `sistemicas.json` | casos | borrador | 0 | [sistemicas.md](revision-mir/sistemicas.md) |
-| mir | `clinicamedica.json` | casos | borrador | 0 | [clinicamedica.md](revision-mir/clinicamedica.md) |
-| mir | `quirurgicas.json` | casos | borrador | 0 | [quirurgicas.md](revision-mir/quirurgicas.md) |
-| mir | `especialidades.json` | casos | borrador | 0 | [especialidades.md](revision-mir/especialidades.md) |
-| mir | `infancia.json` | casos | borrador | 0 | [infancia.md](revision-mir/infancia.md) |
-| mir | `mujer.json` | casos | borrador | 0 | [mujer.md](revision-mir/mujer.md) |
-| mir | `saludmental.json` | casos | borrador | 0 | [saludmental.md](revision-mir/saludmental.md) |
-| mir | `epidemiologia.json` | casos | borrador | 0 | [epidemiologia.md](revision-mir/epidemiologia.md) |
-| mir | `saludpublica.json` | casos | borrador | 0 | [saludpublica.md](revision-mir/saludpublica.md) |
-| mir | `perlas-es.json` | perlas | borrador | 0 | [perlas-es.md](revision-mir/perlas-es.md) |
+| mir | `med.json` | casos | aprobado | 0 | [med.md](revision-mir/med.md) |
+| mir | `cx.json` | casos | aprobado | 0 | [cx.md](revision-mir/cx.md) |
+| mir | `pedi.json` | casos | aprobado | 0 | [pedi.md](revision-mir/pedi.md) |
+| mir | `gyo.json` | casos | aprobado | 0 | [gyo.md](revision-mir/gyo.md) |
+| mir | `psiq.json` | casos | aprobado | 0 | [psiq.md](revision-mir/psiq.md) |
+| mir | `prev.json` | casos | aprobado | 0 | [prev.md](revision-mir/prev.md) |
+| mir | `cardiopulmonar.json` | casos | aprobado | 0 | [cardiopulmonar.md](revision-mir/cardiopulmonar.md) |
+| mir | `digestivometabolico.json` | casos | aprobado | 0 | [digestivometabolico.md](revision-mir/digestivometabolico.md) |
+| mir | `sistemicas.json` | casos | aprobado | 0 | [sistemicas.md](revision-mir/sistemicas.md) |
+| mir | `clinicamedica.json` | casos | aprobado | 0 | [clinicamedica.md](revision-mir/clinicamedica.md) |
+| mir | `quirurgicas.json` | casos | aprobado | 0 | [quirurgicas.md](revision-mir/quirurgicas.md) |
+| mir | `especialidades.json` | casos | aprobado | 0 | [especialidades.md](revision-mir/especialidades.md) |
+| mir | `infancia.json` | casos | aprobado | 0 | [infancia.md](revision-mir/infancia.md) |
+| mir | `mujer.json` | casos | aprobado | 0 | [mujer.md](revision-mir/mujer.md) |
+| mir | `saludmental.json` | casos | aprobado | 0 | [saludmental.md](revision-mir/saludmental.md) |
+| mir | `epidemiologia.json` | casos | aprobado | 0 | [epidemiologia.md](revision-mir/epidemiologia.md) |
+| mir | `saludpublica.json` | casos | aprobado | 0 | [saludpublica.md](revision-mir/saludpublica.md) |
+| mir | `ritmos.json` | casos | aprobado | 0 | [ritmos.md](revision-mir/ritmos.md) |
+| mir | `analitica.json` | casos | aprobado | 0 | [analitica.md](revision-mir/analitica.md) |
+| mir | `consultas.json` | casos | aprobado | 0 | [consultas.md](revision-mir/consultas.md) |
+| mir | `exploracion.json` | casos | aprobado | 0 | [exploracion.md](revision-mir/exploracion.md) |
+| mir | `guardiamedica.json` | casos | aprobado | 0 | [guardiamedica.md](revision-mir/guardiamedica.md) |
+| mir | `bases.json` | casos | aprobado | 0 | [bases.md](revision-mir/bases.md) |
+| mir | `cirugia.json` | casos | aprobado | 0 | [cirugia.md](revision-mir/cirugia.md) |
+| mir | `sentidos.json` | casos | aprobado | 0 | [sentidos.md](revision-mir/sentidos.md) |
+| mir | `crecimiento.json` | casos | aprobado | 0 | [crecimiento.md](revision-mir/crecimiento.md) |
+| mir | `reproductiva.json` | casos | aprobado | 0 | [reproductiva.md](revision-mir/reproductiva.md) |
+| mir | `conducta.json` | casos | aprobado | 0 | [conducta.md](revision-mir/conducta.md) |
+| mir | `metodos.json` | casos | aprobado | 0 | [metodos.md](revision-mir/metodos.md) |
+| mir | `perlas-es.json` | perlas | aprobado | 0 | [perlas-es.md](revision-mir/perlas-es.md) |
 
 ## 4. Apps asistenciales (15) y Recetario (conteo por app)
 

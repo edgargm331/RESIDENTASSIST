@@ -1,6 +1,6 @@
 # MIR · Urología, oftalmología y otorrinolaringología
 
-**Módulo:** especialidades · **Estado:** Borrador · **Archivo:** `apps/mir/data/especialidades.json` · **Casos:** 15 · **Preguntas:** 15
+**Módulo:** especialidades · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/especialidades.json` · **Casos:** 15 · **Preguntas:** 15
 
 [← Volver al índice](LEEME.md)
 

@@ -193,9 +193,9 @@ window.RA_SELFTEST["mir"] = function (__raAmbito) {
           const sin = R.computeViewport(800, 800, 0), con = R.computeViewport(800, 480, 0);
           return sin.kbOpen === false && con.kbOpen === true && con.kbInset === 320 && R.shouldDismiss(90, 500) === true && R.shouldDismiss(10, 500) === false && document.documentElement.style.getPropertyValue("--ra-vvh") !== "";
         });
-        await t("73. Banco real de 240 casos, 241 preguntas y 30 asignaturas con filtros combinables", () => {
+        await t("73. Banco real de 420 casos, 421 preguntas y 30 asignaturas con filtros combinables", () => {
           const med = filtrarCasos(S.D, { area: "med", asignatura: "cardiologia" }, {});
-          return S.D.casos.length === 240 && Object.keys(S.D.rx).length === 241 &&
+          return S.D.casos.length === 420 && Object.keys(S.D.rx).length === 421 &&
             new Set(S.D.casos.map((c) => c.asignatura)).size === 30 && med.length >= 10 &&
             med.every((c) => c.area === "med" && c.asignatura === "cardiologia");
         });
@@ -214,7 +214,16 @@ window.RA_SELFTEST["mir"] = function (__raAmbito) {
             prev.every((x) => S.D.rx[x.rid].c.area === "prev") &&
             armarSimulacro(S.D, "medio").length === 105 && armarSimulacro(S.D, "mini").length === 50;
         });
-        await t("76. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("76. Los modelos A y B incluyen reservas y no comparten casos", () => {
+          const a = armarSimulacro(S.D, "completo", 210, null, "A");
+          const b = armarSimulacro(S.D, "completo", 210, null, "B");
+          const usados = new Set(a.map((x) => x.c));
+          return a.length === 210 && b.length === 210 && b.every((x) => !usados.has(x.c)) &&
+            new Set(a.concat(b).map((x) => x.rid)).size === 420;
+        });
+        await t("77. Edición clínica completa con 29 bancos de casos y 24 perlas", () =>
+          S.D.aprobado && S.D.bancos.length === 29 && S.D.perlas.length === 24);
+        await t("78. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === MIR_CFG.tests && Number(h) === MIR_CFG.tests && out.length + 1 === MIR_CFG.tests;

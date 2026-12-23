@@ -1,6 +1,6 @@
 # MIR · Cirugía general, traumatología y vascular
 
-**Módulo:** quirurgicas · **Estado:** Borrador · **Archivo:** `apps/mir/data/quirurgicas.json` · **Casos:** 15 · **Preguntas:** 15
+**Módulo:** quirurgicas · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/quirurgicas.json` · **Casos:** 15 · **Preguntas:** 15
 
 [← Volver al índice](LEEME.md)
 

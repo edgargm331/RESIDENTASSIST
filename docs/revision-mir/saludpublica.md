@@ -1,6 +1,6 @@
 # MIR · Prevención, legislación y gestión sanitaria
 
-**Módulo:** saludpublica · **Estado:** Borrador · **Archivo:** `apps/mir/data/saludpublica.json` · **Casos:** 24 · **Preguntas:** 24
+**Módulo:** saludpublica · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/saludpublica.json` · **Casos:** 24 · **Preguntas:** 24
 
 [← Volver al índice](LEEME.md)
 

@@ -1,6 +1,6 @@
 # MIR · Neurología, oncología, piel, geriatría, fármacos y genética
 
-**Módulo:** clinicamedica · **Estado:** Borrador · **Archivo:** `apps/mir/data/clinicamedica.json` · **Casos:** 21 · **Preguntas:** 21
+**Módulo:** clinicamedica · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/clinicamedica.json` · **Casos:** 21 · **Preguntas:** 21
 
 [← Volver al índice](LEEME.md)
 

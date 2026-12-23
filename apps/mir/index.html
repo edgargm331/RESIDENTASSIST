@@ -382,7 +382,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>MIR Assist <span class="spec-pill" id="ver-pill">v1.5</span></h1>
+        <h1>MIR Assist <span class="spec-pill" id="ver-pill">v1.6</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el MIR">—</button>
@@ -508,9 +508,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (76 pruebas)</h4>
+              <h4>Autodiagnóstico (78 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la puntuación del MIR (+3, −1, 0), las netas, la reserva, el análisis de riesgo, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (76)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (78)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -518,9 +518,9 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>MIR Assist <span id="about-ver">v1.5</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>MIR Assist <span id="about-ver">v1.6</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
-            <p class="cfg-help">Contenido educativo original basado en guías españolas y europeas (SEC/ESC, semFYC, SEMI, SEEN, SEGO, AEP, SEPAR, ERC, KDIGO y otras) y en fichas técnicas de la AEMPS (CIMA), citadas en cada pregunta. No sustituye el juicio clínico. No pertenece ni está avalado por el Ministerio de Sanidad. Las preguntas son originales «estilo MIR»: no son del examen real ni de academias. Los bancos marcados «Borrador» están pendientes de aprobación del autor; lo marcado «POR PRECISAR» falta verificar.</p>
+            <p class="cfg-help">Contenido educativo original basado en guías españolas y europeas (SEC/ESC, semFYC, SEMI, SEEN, SEGO, AEP, SEPAR, ERC, KDIGO y otras) y en fichas técnicas de la AEMPS (CIMA), citadas en cada pregunta. No sustituye el juicio clínico. No pertenece ni está avalado por el Ministerio de Sanidad. Las preguntas son originales «estilo MIR»: no son del examen real ni de academias. La aprobación clínica de esta edición se registró por conjunto el 22 de diciembre de 2026.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
             <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
           </div>
@@ -532,7 +532,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">MIR Assist v1.5 · Offline · Bancos en revisión clínica</div>
+    <div class="app-foot">MIR Assist v1.6 · Offline · Material de estudio</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -665,7 +665,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const MIR_CFG = { id: "mir", version: "1.5", cacheName: "mir-v1.5", prefix: "ra_v1_mir_", tests: 76, nuevasPorDia: 15, segPorReactivo: 270 * 60 / 210 };
+    const MIR_CFG = { id: "mir", version: "1.6", cacheName: "mir-v1.6", prefix: "ra_v1_mir_", tests: 78, nuevasPorDia: 15, segPorReactivo: 270 * 60 / 210 };
     window.MIR_CFG = MIR_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.MIRSchema || null;
@@ -742,6 +742,8 @@
       }
       SCH.validarConjunto(bancos).forEach((e) => errores.push(e));
       const D = indexar(bancos, perlas); D.errores = errores;
+      D.aprobado = !errores.length && !!perlas && bancos.length > 0 &&
+        bancos.concat(perlas).every((b) => b.estado === "aprobado" && !!b.aprobado);
       return D;
     }
 
@@ -852,8 +854,19 @@
       errores: { titulo: "Especial: solo mis errores", n: 50, min: 64, bloques: 1, f: { errores: true } },
       prev: { titulo: "Especial: preventiva y bioestadística", n: 50, min: 64, bloques: 1, f: { area: "prev" } }
     };
-    function armarSimulacro(D, modo, n, rnd) {
+    function armarSimulacro(D, modo, n, rnd, modelo) {
       const M = MODOS[modo]; rnd = rnd || Math.random; n = n || M.n;
+      // A y B usan el mismo motor que el examen aleatorio. Un caso se reserva entero
+      // para una sola forma, incluidas las diez preguntas finales de cada una.
+      if (modo === "completo" && (modelo === "A" || modelo === "B")) {
+        if (n !== M.n || D.errores.length) return [];
+        const a = armarSimulacro(D, modo, n, mulberry32(1601));
+        const usados = new Set(a.map((x) => x.c));
+        const resto = D.casos.filter((c) => !usados.has(c.id));
+        const b = armarSimulacro({ casos: resto }, modo, n, mulberry32(1602));
+        if (a.length !== n || b.length !== n) return [];
+        return modelo === "A" ? a : b;
+      }
       // Las 200 puntuables y las 10 de reserva se sortean por separado.
       // Si falta un banco, se mantiene el reparto flexible de los simulacros parciales.
       if (modo === "completo" && n === M.n) {
@@ -1206,7 +1219,7 @@
         const u = sims[sims.length - 1];
         h += '<div class="card" style="margin-top:14px"><div class="card-head"><h3>Último simulacro</h3><span class="badge ' + (valorMeta(u, p) >= p.objMin ? "ok" : "warn") + '">' + u.netas + ' netas</span></div><p class="cfg-help">' + esc(u.titulo) + " · " + u.fecha + " · " + plural(u.total, "pregunta", "preguntas") + " · " + u.score + " % de aciertos</p></div>";
       }
-      h += '<div class="alert info" style="margin-top:14px">Contenido <b>en revisión clínica</b> · ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " preguntas y " + D.perlas.length + " perlas.</div>";
+      h += '<div class="alert info" style="margin-top:14px">Contenido <b>' + (D.aprobado ? "con aprobación clínica por conjunto" : "sin aprobación completa verificada") + '</b> · ' + D.casos.length + " casos, " + Object.keys(D.rx).length + " preguntas y " + D.perlas.length + " perlas.</div>";
       $("hoy-body").innerHTML = h;
     }
 
@@ -1319,7 +1332,7 @@
       let h = "";
       if (activo) h += '<button type="button" class="hero-card" data-reanudar="1" style="margin-top:0"><span class="tag tag-gold">En pausa</span><span class="hero-title">Reanudar: ' + esc(activo.titulo) + '</span><span class="hero-desc">' + Object.keys(activo.resp).length + " de " + activo.items.length + " respondidas · quedan " + reloj(activo.durMs - activo.usadoMs) + "</span></button>";
       const card = (modo, desc) => { const M = MODOS[modo], disp = disponibles(D, modo); return '<button type="button" class="action" data-modo="' + modo + '"' + (disp ? "" : " disabled") + '><span class="a-ico"><svg class="ic"><use href="#i-' + (M.f ? "target" : "clock") + '"/></svg></span><span class="a-main"><span class="a-title">' + esc(M.titulo) + '</span><span class="a-sub">' + esc(desc) + " · banco: " + Math.min(disp, M.n) + " de " + M.n + '</span></span><svg class="ic"><use href="#i-right"/></svg></button>'; };
-      h += '<div class="mini-label">Modos de examen</div>' + card("completo", "210 preguntas (200 + 10 de reserva) · 4 h 30 min · ~45 % Med, 15 % Cx, 15 % Prev, 10 % Pedi, 10 % GyO, 5 % Psiq") + card("medio", "105 preguntas · 2 h 15 min") + card("mini", "50 preguntas · 64 min");
+      h += '<div class="mini-label">Modos de examen</div>' + card("completo", "Modelos A, B o aleatorio · 210 preguntas (200 + 10 de reserva) · 4 h 30 min · ~45 % Med, 15 % Cx, 15 % Prev, 10 % Pedi, 10 % GyO, 5 % Psiq") + card("medio", "105 preguntas · 2 h 15 min") + card("mini", "50 preguntas · 64 min");
       h += '<div class="mini-label">Especiales</div>' + card("errores", "Solo las preguntas que fallaste") + card("prev", "Solo el área de preventiva y bioestadística");
       h += '<div class="alert info">Puntuación del MIR: acierto +3, error −1, en blanco 0. Netas = aciertos − errores/3. Con 4 opciones, contestar al azar vale 0 en promedio; si logras descartar una opción, ya conviene arriesgar.</div>';
       const sims = lsGet(KE("sims"), []);
@@ -1335,14 +1348,20 @@
       const D = S.D, M = MODOS[modo];
       if (simGuardado()) { openSheet("Ya tienes un simulacro en pausa", '<p class="cfg-help">Termínalo o descártalo antes de iniciar otro.</p>', [{ label: "Reanudar el simulacro", cls: "btn-primary", fn: reanudar }, { label: "Descartar el simulacro en pausa", cls: "btn-danger", fn: () => { store.removeItem(KE("sim_activo")); renderSim(); toast("Simulacro descartado."); } }, { label: "Cancelar", cls: "btn-secondary" }]); return; }
       const disp = Math.min(disponibles(D, modo), M.n), minDef = Math.max(5, Math.round((disp * MIR_CFG.segPorReactivo) / 60));
+      const modelos = modo === "completo" && armarSimulacro(D, modo, disp, null, "A").length
+        ? '<label class="field" style="margin-top:12px">Modelo<select id="sim-modelo"><option value="">Aleatorio</option><option value="A">Modelo A</option><option value="B">Modelo B</option></select></label>' +
+          '<p class="cfg-help">A y B son fijos y no comparten casos, ni siquiera en la reserva. El aleatorio mezcla todo el banco.</p>' : "";
       openSheet(M.titulo, (disp < M.n ? '<div class="alert warn" style="margin-top:0">El banco actual tiene ' + disp + " preguntas para este modo (de " + M.n + "). El simulacro usará las " + disp + " disponibles con el mismo ritmo de ~77 s por pregunta.</div>" : "") +
-        '<label class="field" style="margin-top:12px">Tiempo total (minutos)<input type="number" id="sim-min" min="5" max="600" step="5" value="' + minDef + '" inputmode="numeric" /></label>' +
+        modelos + '<label class="field" style="margin-top:12px">Tiempo total (minutos)<input type="number" id="sim-min" min="5" max="600" step="5" value="' + minDef + '" inputmode="numeric" /></label>' +
         '<p class="cfg-help" style="margin-top:8px">Sin retroalimentación hasta terminar. Acierto +3, error −1, en blanco 0: puedes «Dejar en blanco» una pregunta y marcar «Duda» para ver al final si te convino arriesgar. Puedes pausar y volver después: el reloj solo corre con la app abierta.' + (modo === "completo" && disp > RESERVA_DESDE ? " Las preguntas 201–210 son de reserva y no cuentan." : "") + "</p>",
         [{ label: "Iniciar simulacro", cls: "btn-primary", fn: () => {
           const v = Number(($("sim-min") || {}).value); const minutos = Number.isFinite(v) && v >= 5 && v <= 600 ? v : minDef;
-          const items = armarSimulacro(D, modo, disp);
+          const modelo = $("sim-modelo")?.value || "";
+          const items = armarSimulacro(D, modo, disp, null, modelo);
           if (!items.length) { toast("No hay preguntas para este modo."); return; }
-          S.sim = nuevoSim(modo, items, minutos); guardarSim(); abrirSim();
+          S.sim = nuevoSim(modo, items, minutos);
+          if (modelo) S.sim.titulo += " · Modelo " + modelo;
+          guardarSim(); abrirSim();
         } }, { label: "Cancelar", cls: "btn-secondary" }]);
     }
     function reanudar() { const s = simGuardado(); if (!s) { toast("No hay simulacro en pausa."); return; } s.pausa = false; S.sim = s; abrirSim(); }

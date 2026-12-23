@@ -12,17 +12,17 @@ const originales = bancos.filter(b => SCH.AREAS.includes(b.modulo));
 const nuevos = bancos.filter(b => !originales.includes(b));
 const normalizar = s => s.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
 
-test("Los seis bancos originales y los once nuevos tienen casos distintos y cubren las 30 asignaturas", () => {
+test("Los seis bancos originales y los veintitrés adicionales tienen casos distintos y cubren las 30 asignaturas", () => {
   assert.deepEqual(SCH.validarIndice(indice), []);
   assert.deepEqual(SCH.validarConjunto(bancos), []);
   assert.equal(originales.length, 6);
   assert.equal(originales.flatMap(b => b.casos).flatMap(c => c.reactivos).length, 31);
-  assert.equal(nuevos.length, 11);
+  assert.equal(nuevos.length, 23);
   const casos = bancos.flatMap(b => b.casos);
-  assert.equal(casos.length, 240);
+  assert.equal(casos.length, 420);
   assert.equal(new Set(casos.map(c => normalizar(c.vineta))).size, casos.length);
   assert.deepEqual(new Set(casos.map(c => c.asignatura)), new Set(SCH.ASIGNATURAS));
-  assert.equal(casos.flatMap(c => c.reactivos).length, 241);
+  assert.equal(casos.flatMap(c => c.reactivos).length, 421);
 });
 
 test("Cada caso nuevo tiene una pregunta propia, cuatro opciones, descartes y fuentes en su hoja de revisión", () => {
@@ -40,7 +40,7 @@ test("Cada caso nuevo tiene una pregunta propia, cuatro opciones, descartes y fu
       enunciados.add(normalizar(r.pregunta));
     }
   }
-  assert.equal(enunciados.size, 210);
+  assert.equal(enunciados.size, 390);
   const claves = SCH.sesgoCorrectas(nuevos).conteo;
   assert.equal(Math.max(...claves) - Math.min(...claves), 1);
 });
@@ -87,6 +87,35 @@ for (const [modo, n] of [["completo", 210], ["medio", 105], ["mini", 50], ["prev
     assert.ok(primeros.size > 1);
   });
 }
+
+test("Los modelos A y B se reproducen sin cruces, con casos completos y reservas independientes", () => {
+  const vistos = new Set(), preguntas = new Set();
+  const modelo = (d, nombre, seed) => motor.armarSimulacro(d, "completo", 210, motor.mulberry32(seed), nombre);
+  for (const nombre of ["A", "B"]) {
+    const items = modelo(D, nombre, 1);
+    assert.equal(items.length, 210);
+    assert.deepEqual(items, modelo(D, nombre, 10));
+    assert.equal(modelo(motor.indexar(originales), nombre, 5).length, 0);
+    assert.equal(modelo({ ...D, errores: ["archivo ausente"] }, nombre, 2).length, 0);
+    for (const bloque of [items.slice(0, 200), items.slice(200)]) {
+      const areas = {};
+      for (let i = 0; i < bloque.length;) {
+        const caso = D.caso[bloque[i].c];
+        assert.ok(!vistos.has(caso.id), caso.id);
+        vistos.add(caso.id);
+        for (const r of caso.reactivos) {
+          assert.equal(bloque[i++].rid, r.id);
+          preguntas.add(r.id);
+          areas[caso.area] = (areas[caso.area] || 0) + 1;
+        }
+      }
+      assert.deepEqual(areas, bloque.length === 200
+        ? { med: 90, cx: 30, pedi: 20, gyo: 20, psiq: 10, prev: 30 }
+        : { med: 5, cx: 2, pedi: 1, gyo: 1, prev: 1 });
+    }
+  }
+  assert.equal(preguntas.size, 420);
+});
 
 test("El examen de 270 minutos mantiene los blancos y puntúa la reserva aparte", () => {
   const items = motor.armarSimulacro(D, "completo", 210, motor.mulberry32(73));

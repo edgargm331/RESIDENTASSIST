@@ -1,6 +1,6 @@
 # MIR · Preventiva, bioestadística, ética y legislación
 
-**Módulo:** prev · **Estado:** Borrador · **Archivo:** `apps/mir/data/prev.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** prev · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/prev.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 

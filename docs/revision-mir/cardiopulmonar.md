@@ -1,6 +1,6 @@
 # MIR · Cardiología, neumología y urgencias
 
-**Módulo:** cardiopulmonar · **Estado:** Borrador · **Archivo:** `apps/mir/data/cardiopulmonar.json` · **Casos:** 21 · **Preguntas:** 21
+**Módulo:** cardiopulmonar · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/cardiopulmonar.json` · **Casos:** 21 · **Preguntas:** 21
 
 [← Volver al índice](LEEME.md)
 

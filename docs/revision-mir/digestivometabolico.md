@@ -1,6 +1,6 @@
 # MIR · Digestivo, nefrología y endocrinología
 
-**Módulo:** digestivometabolico · **Estado:** Borrador · **Archivo:** `apps/mir/data/digestivometabolico.json` · **Casos:** 21 · **Preguntas:** 21
+**Módulo:** digestivometabolico · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/digestivometabolico.json` · **Casos:** 21 · **Preguntas:** 21
 
 [← Volver al índice](LEEME.md)
 

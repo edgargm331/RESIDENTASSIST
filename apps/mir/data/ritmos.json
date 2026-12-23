@@ -1,0 +1,432 @@
+{
+ "schema_version": "1.0",
+ "modulo": "ritmos",
+ "titulo": "MIR · Electrocardiografía y función pulmonar",
+ "autor_responsable": "Equipo editorial de MIR Assist",
+ "estado": "aprobado",
+ "aprobado": "2026-12-22",
+ "casos": [
+  {
+   "id": "mir_ritmos_c001",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Electrocardiograma de un corredor",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Bloqueos auriculoventriculares y diagnóstico electrocardiográfico de las taquicardias (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/bloqueo-auriculoventricular",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/generalidades-sobre-la-conducci%C3%B3n-card%C3%ADaca/generalidades-sobre-las-arritmias",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/taquicardia-ventricular-tv",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/aleteo-auricular"
+   ],
+   "etiquetas": [],
+   "vineta": "Un corredor asintomático tiene ritmo sinusal a 54 lpm, QRS estrecho y un intervalo PR constante de 248 ms. Cada P va seguida de un QRS.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c001_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Cómo se clasifica el retraso de conducción del deportista?",
+     "opciones": [
+      "Bloqueo AV de segundo grado Mobitz I",
+      "Bloqueo AV de segundo grado Mobitz II",
+      "Bloqueo AV completo",
+      "Bloqueo AV de primer grado"
+     ],
+     "correcta": 3,
+     "explicacion": "La conducción auriculoventricular es lenta, con PR mayor de 200 ms, pero se conserva la relación 1 a 1.",
+     "descarte_distractores": [
+      "El PR suele prolongarse en cada ciclo hasta la pausa.",
+      "Se pierde un QRS sin alargamiento progresivo del PR previo.",
+      "Las aurículas y los ventrículos siguen ritmos independientes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c002",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Pausas durante el sueño",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Bloqueos auriculoventriculares y diagnóstico electrocardiográfico de las taquicardias (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/bloqueo-auriculoventricular",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/generalidades-sobre-la-conducci%C3%B3n-card%C3%ADaca/generalidades-sobre-las-arritmias",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/taquicardia-ventricular-tv",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/aleteo-auricular"
+   ],
+   "etiquetas": [],
+   "vineta": "En la telemetría nocturna se repiten grupos con PR de 170, 210 y 260 ms. Tras una P sin QRS, el siguiente PR vuelve a medir 170 ms.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c002_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué fenómeno da lugar a los latidos agrupados?",
+     "opciones": [
+      "Bloqueo AV de primer grado",
+      "Bloqueo AV de segundo grado Mobitz II",
+      "Bloqueo AV de segundo grado Mobitz I",
+      "Bloqueo AV completo"
+     ],
+     "correcta": 2,
+     "explicacion": "La prolongación gradual del PR y su reinicio después de la pausa identifican el fenómeno de Wenckebach.",
+     "descarte_distractores": [
+      "Se conducen todas las ondas P con un PR prolongado.",
+      "Se pierde un QRS sin alargamiento progresivo del PR previo.",
+      "Las aurículas y los ventrículos siguen ritmos independientes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c003",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Mareo y bloqueo de rama",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Bloqueos auriculoventriculares y diagnóstico electrocardiográfico de las taquicardias (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/bloqueo-auriculoventricular",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/generalidades-sobre-la-conducci%C3%B3n-card%C3%ADaca/generalidades-sobre-las-arritmias",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/taquicardia-ventricular-tv",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/aleteo-auricular"
+   ],
+   "etiquetas": [],
+   "vineta": "Un hombre de 72 años con bloqueo de rama presenta presíncope. Con PP regulares, cada cuarta P sinusal queda bloqueada. Los otros tres PR son idénticos, también tras la pausa.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c003_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué bloqueo sugiere la pérdida súbita de conducción con PR fijo?",
+     "opciones": [
+      "Bloqueo AV de primer grado",
+      "Bloqueo AV de segundo grado Mobitz I",
+      "Bloqueo AV completo",
+      "Bloqueo AV de segundo grado Mobitz II"
+     ],
+     "correcta": 3,
+     "explicacion": "La interrupción inesperada sin enlentecimiento sinusal ni alargamiento previo del PR apunta a Mobitz II. El QRS ancho apoya una lesión distal.",
+     "descarte_distractores": [
+      "Se conducen todas las ondas P con un PR prolongado.",
+      "El PR suele prolongarse en cada ciclo hasta la pausa.",
+      "Las aurículas y los ventrículos siguen ritmos independientes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c004",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Palpitaciones durante una agudización",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Bloqueos auriculoventriculares y diagnóstico electrocardiográfico de las taquicardias (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/bloqueo-auriculoventricular",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/generalidades-sobre-la-conducci%C3%B3n-card%C3%ADaca/generalidades-sobre-las-arritmias",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/taquicardia-ventricular-tv",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/aleteo-auricular"
+   ],
+   "etiquetas": [],
+   "vineta": "Una mujer con enfermedad pulmonar avanzada tiene un pulso irregular a 122 lpm. El ECG muestra QRS estrechos y cuatro tipos de onda P con línea isoeléctrica entre ellas e intervalos PP variables.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c004_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué arritmia explica la diversidad de ondas auriculares?",
+     "opciones": [
+      "Taquicardia auricular multifocal",
+      "Aleteo auricular",
+      "Taquicardia ventricular",
+      "Fibrilación auricular"
+     ],
+     "correcta": 0,
+     "explicacion": "Los focos auriculares múltiples producen ondas P reconocibles de distinta forma. La frecuencia superior a 100 lpm distingue la taquicardia del marcapasos migratorio.",
+     "descarte_distractores": [
+      "La activación auricular es rápida, organizada y repetitiva.",
+      "Un ritmo de QRS ancho con latidos de captura orienta a un origen ventricular.",
+      "Faltan ondas P diferenciadas y la respuesta ventricular suele ser irregular."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c005",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Taquicardia a 150 por minuto",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Bloqueos auriculoventriculares y diagnóstico electrocardiográfico de las taquicardias (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/bloqueo-auriculoventricular",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/generalidades-sobre-la-conducci%C3%B3n-card%C3%ADaca/generalidades-sobre-las-arritmias",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/taquicardia-ventricular-tv",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/aleteo-auricular"
+   ],
+   "etiquetas": [],
+   "vineta": "Un paciente consulta por palpitaciones regulares. El QRS es estrecho. En II, III y aVF se aprecian deflexiones continuas en dientes de sierra a 300 por minuto con dos por cada QRS.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c005_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué actividad auricular explica esta respuesta ventricular?",
+     "opciones": [
+      "Taquicardia auricular multifocal",
+      "Aleteo auricular",
+      "Fibrilación auricular",
+      "Taquicardia ventricular"
+     ],
+     "correcta": 1,
+     "explicacion": "El circuito auricular genera ondas F regulares. La conducción 2 a 1 reduce la frecuencia ventricular a la mitad.",
+     "descarte_distractores": [
+      "Hay al menos tres morfologías de P y los intervalos PP son irregulares.",
+      "Faltan ondas P diferenciadas y la respuesta ventricular suele ser irregular.",
+      "Un ritmo de QRS ancho con latidos de captura orienta a un origen ventricular."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c006",
+   "area": "med",
+   "asignatura": "cardiologia",
+   "subtema": "Complejos anchos en un paciente con cicatriz",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Bloqueos auriculoventriculares y diagnóstico electrocardiográfico de las taquicardias (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/bloqueo-auriculoventricular",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/generalidades-sobre-la-conducci%C3%B3n-card%C3%ADaca/generalidades-sobre-las-arritmias",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/taquicardia-ventricular-tv",
+    "https://www.msdmanuals.com/es/professional/trastornos-cardiovasculares/arritmias-card%C3%ADacas-espec%C3%ADficas/aleteo-auricular"
+   ],
+   "etiquetas": [
+    "urgencias"
+   ],
+   "vineta": "Un hombre con infarto previo presenta taquicardia regular a 175 lpm y QRS de 168 ms. Las ondas P son independientes. Se observan un latido de captura y otro de fusión.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c006_r1",
+     "enfoque": "diagnostico",
+     "pregunta": "¿Qué diagnóstico respaldan los latidos de captura y fusión?",
+     "opciones": [
+      "Taquicardia auricular multifocal",
+      "Aleteo auricular",
+      "Fibrilación auricular",
+      "Taquicardia ventricular"
+     ],
+     "correcta": 3,
+     "explicacion": "El ventrículo se activa al margen del ritmo auricular. Un impulso sinusal ocasional consigue despolarizarlo en parte o por completo.",
+     "descarte_distractores": [
+      "Hay al menos tres morfologías de P y los intervalos PP son irregulares.",
+      "La activación auricular es rápida, organizada y repetitiva.",
+      "Faltan ondas P diferenciadas y la respuesta ventricular suele ser irregular."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c007",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Volumen residual elevado",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Volúmenes pulmonares y curvas de flujo y volumen (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/pruebas-de-la-funci%C3%B3n-pulmonar-pfp/flujo-de-aire-vol%C3%BAmenes-pulmonares-y-curva-de-flujo-volumen",
+    "https://www.msdmanuals.com/professional/multimedia/image/flow-volume-loops"
+   ],
+   "etiquetas": [],
+   "vineta": "Un fumador con disnea tiene FEV1/CVF de 0,48, CVF del 68 % del predicho, capacidad pulmonar total elevada y volumen residual muy alto. Las maniobras son válidas.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c007_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué patrón explica la CVF reducida pese al elevado volumen pulmonar total?",
+     "opciones": [
+      "Defecto ventilatorio obstructivo aislado",
+      "Defecto ventilatorio mixto",
+      "Espirometría y volúmenes normales",
+      "Defecto ventilatorio restrictivo aislado"
+     ],
+     "correcta": 0,
+     "explicacion": "El atrapamiento de aire impide vaciar los pulmones. La CVF baja puede simular restricción, pero la pletismografía la descarta.",
+     "descarte_distractores": [
+      "Tanto el cociente FEV1/CVF como la capacidad pulmonar total están disminuidos.",
+      "Los índices principales deben permanecer dentro del intervalo de referencia.",
+      "Exige una capacidad pulmonar total baja con cociente conservado o alto."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c008",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Seguimiento tras una neumonitis",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Volúmenes pulmonares y curvas de flujo y volumen (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/pruebas-de-la-funci%C3%B3n-pulmonar-pfp/flujo-de-aire-vol%C3%BAmenes-pulmonares-y-curva-de-flujo-volumen",
+    "https://www.msdmanuals.com/professional/multimedia/image/flow-volume-loops"
+   ],
+   "etiquetas": [],
+   "vineta": "En una paciente con disnea, la capacidad pulmonar total y la CVF están por debajo del límite inferior de la normalidad. El FEV1/CVF es de 0,89, normal para su edad.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c008_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Cuál es la interpretación funcional del estudio tras la neumonitis?",
+     "opciones": [
+      "Defecto ventilatorio mixto",
+      "Defecto ventilatorio restrictivo aislado",
+      "Espirometría y volúmenes normales",
+      "Defecto ventilatorio obstructivo aislado"
+     ],
+     "correcta": 1,
+     "explicacion": "La capacidad pulmonar total confirma la pérdida de volumen. El cociente conservado indica que no hay un componente obstructivo demostrable.",
+     "descarte_distractores": [
+      "Tanto el cociente FEV1/CVF como la capacidad pulmonar total están disminuidos.",
+      "Los índices principales deben permanecer dentro del intervalo de referencia.",
+      "El cociente FEV1/CVF desciende y la capacidad pulmonar total se conserva o aumenta."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c009",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Espirometría después de una lobectomía",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Volúmenes pulmonares y curvas de flujo y volumen (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/pruebas-de-la-funci%C3%B3n-pulmonar-pfp/flujo-de-aire-vol%C3%BAmenes-pulmonares-y-curva-de-flujo-volumen",
+    "https://www.msdmanuals.com/professional/multimedia/image/flow-volume-loops"
+   ],
+   "etiquetas": [],
+   "vineta": "Un hombre con bronquitis crónica operado de cáncer pulmonar presenta una CVF baja. Tanto el cociente FEV1/CVF como la capacidad pulmonar total por pletismografía tienen puntuaciones z inferiores a −2.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c009_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué alteración refleja la caída simultánea de ambos índices?",
+     "opciones": [
+      "Defecto ventilatorio mixto",
+      "Espirometría y volúmenes normales",
+      "Defecto ventilatorio obstructivo aislado",
+      "Defecto ventilatorio restrictivo aislado"
+     ],
+     "correcta": 0,
+     "explicacion": "A la limitación del flujo espiratorio se suma una reducción real del volumen pulmonar tras la resección.",
+     "descarte_distractores": [
+      "Los índices principales deben permanecer dentro del intervalo de referencia.",
+      "El cociente FEV1/CVF desciende y la capacidad pulmonar total se conserva o aumenta.",
+      "Exige una capacidad pulmonar total baja con cociente conservado o alto."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c010",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Estridor tras ventilación prolongada",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Volúmenes pulmonares y curvas de flujo y volumen (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/pruebas-de-la-funci%C3%B3n-pulmonar-pfp/flujo-de-aire-vol%C3%BAmenes-pulmonares-y-curva-de-flujo-volumen",
+    "https://www.msdmanuals.com/professional/multimedia/image/flow-volume-loops"
+   ],
+   "etiquetas": [],
+   "vineta": "Semanas después de una intubación prolongada aparece disnea progresiva con estridor. Varias curvas de flujo y volumen muestran mesetas reproducibles al inspirar y al espirar.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c010_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Qué tipo de limitación produce una curva de contorno rectangular?",
+     "opciones": [
+      "Obstrucción fija de la vía aérea central",
+      "Restricción parenquimatosa",
+      "Obstrucción variable intratorácica",
+      "Obstrucción variable extratorácica"
+     ],
+     "correcta": 0,
+     "explicacion": "Una estenosis cicatricial traqueal mantiene un calibre reducido con independencia de la dirección del flujo.",
+     "descarte_distractores": [
+      "Reduce los volúmenes sin la meseta selectiva de una rama.",
+      "La compresión dinámica intratorácica predomina al espirar.",
+      "La caída de presión al inspirar estrecha la vía aérea por encima del tórax."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c011",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Ruido inspiratorio durante el ejercicio",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Volúmenes pulmonares y curvas de flujo y volumen (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/pruebas-de-la-funci%C3%B3n-pulmonar-pfp/flujo-de-aire-vol%C3%BAmenes-pulmonares-y-curva-de-flujo-volumen",
+    "https://www.msdmanuals.com/professional/multimedia/image/flow-volume-loops"
+   ],
+   "etiquetas": [],
+   "vineta": "Una atleta nota cierre de la garganta al esprintar. En una prueba durante los síntomas se aplana solo la rama inspiratoria y el flujo espiratorio máximo es normal.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c011_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Dónde localizaría la limitación dinámica de esta deportista?",
+     "opciones": [
+      "Restricción parenquimatosa",
+      "Obstrucción fija de la vía aérea central",
+      "Obstrucción variable intratorácica",
+      "Obstrucción variable extratorácica"
+     ],
+     "correcta": 3,
+     "explicacion": "Durante la inspiración cae la presión en la vía aérea cervical. El patrón orienta a obstrucción laríngea inducida por el ejercicio.",
+     "descarte_distractores": [
+      "Reduce los volúmenes sin la meseta selectiva de una rama.",
+      "Limita el flujo en ambas fases y aplana las dos ramas.",
+      "La compresión dinámica intratorácica predomina al espirar."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mir_ritmos_c012",
+   "area": "med",
+   "asignatura": "neumologia",
+   "subtema": "Tos y disnea al soplar",
+   "alto_rendimiento": true,
+   "guia_ref": "Manual MSD profesional · Volúmenes pulmonares y curvas de flujo y volumen (consulta de 2026)",
+   "fuentes": [
+    "https://www.msdmanuals.com/es/professional/trastornos-pulmonares/pruebas-de-la-funci%C3%B3n-pulmonar-pfp/flujo-de-aire-vol%C3%BAmenes-pulmonares-y-curva-de-flujo-volumen",
+    "https://www.msdmanuals.com/professional/multimedia/image/flow-volume-loops"
+   ],
+   "etiquetas": [],
+   "vineta": "En un adulto con tos metálica se reproduce una meseta espiratoria en varias maniobras correctas. La rama inspiratoria es normal y la TC dinámica muestra colapso traqueal dentro del tórax al espirar.",
+   "reactivos": [
+    {
+     "id": "mir_ritmos_c012_r1",
+     "enfoque": "prueba",
+     "pregunta": "¿Cómo clasificaría el patrón observado en esta traqueomalacia?",
+     "opciones": [
+      "Obstrucción fija de la vía aérea central",
+      "Restricción parenquimatosa",
+      "Obstrucción variable extratorácica",
+      "Obstrucción variable intratorácica"
+     ],
+     "correcta": 3,
+     "explicacion": "La presión pleural positiva de la espiración forzada comprime el segmento traqueal debilitado. La inspiración recupera su calibre.",
+     "descarte_distractores": [
+      "Limita el flujo en ambas fases y aplana las dos ramas.",
+      "Reduce los volúmenes sin la meseta selectiva de una rama.",
+      "La caída de presión al inspirar estrecha la vía aérea por encima del tórax."
+     ]
+    }
+   ]
+  }
+ ]
+}

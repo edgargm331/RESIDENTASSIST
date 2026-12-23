@@ -1,6 +1,6 @@
 # MIR · Psiquiatría
 
-**Módulo:** psiq · **Estado:** Borrador · **Archivo:** `apps/mir/data/psiq.json` · **Casos:** 2 · **Preguntas:** 2
+**Módulo:** psiq · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/psiq.json` · **Casos:** 2 · **Preguntas:** 2
 
 [← Volver al índice](LEEME.md)
 

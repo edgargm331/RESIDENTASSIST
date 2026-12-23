@@ -1,6 +1,6 @@
 # MIR · Pediatría y adolescencia
 
-**Módulo:** infancia · **Estado:** Borrador · **Archivo:** `apps/mir/data/infancia.json` · **Casos:** 18 · **Preguntas:** 18
+**Módulo:** infancia · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/infancia.json` · **Casos:** 18 · **Preguntas:** 18
 
 [← Volver al índice](LEEME.md)
 

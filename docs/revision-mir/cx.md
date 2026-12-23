@@ -1,6 +1,6 @@
 # MIR · Cirugía general, traumatología, urología y urgencias quirúrgicas
 
-**Módulo:** cx · **Estado:** Borrador · **Archivo:** `apps/mir/data/cx.json` · **Casos:** 4 · **Preguntas:** 4
+**Módulo:** cx · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/cx.json` · **Casos:** 4 · **Preguntas:** 4
 
 [← Volver al índice](LEEME.md)
 

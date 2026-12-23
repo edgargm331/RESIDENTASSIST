@@ -1,6 +1,6 @@
 # MIR · Infecciosas, hematología, reumatología e inmunología
 
-**Módulo:** sistemicas · **Estado:** Borrador · **Archivo:** `apps/mir/data/sistemicas.json` · **Casos:** 21 · **Preguntas:** 21
+**Módulo:** sistemicas · **Estado:** Aprobado 2026-12-22 · **Archivo:** `apps/mir/data/sistemicas.json` · **Casos:** 21 · **Preguntas:** 21
 
 [← Volver al índice](LEEME.md)
 
