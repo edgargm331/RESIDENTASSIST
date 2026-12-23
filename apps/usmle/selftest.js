@@ -269,7 +269,16 @@ window.RA_SELFTEST["usmle"] = function (__raAmbito) {
             return b.length > 7 && b.every(nombre) && flechas && nombre(sx("next")) === "Cerrar bloque" && !sx("next").hasAttribute("aria-label");
           } finally { S.sim = null; box.innerHTML = previo; }
         });
-        await t("82. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("82. El plan de estudio lee tu rol completo: el de TyO, con vacaciones y cambios de un día (RARitmo 1.0.1)", () => {
+          store.removeItem(K("rol"));
+          store.setItem("tyo_rol_v60", JSON.stringify({ v: 1, guardias: [{ id: "g1", nombre: "Guardia A-D", n: 4, inicio: "2026-12-22", ent: "07:00", sal: "07:00" }], vacaciones: [{ id: "v1", desde: "2026-12-30", hasta: "2026-12-31", nota: "" }], cambios: [{ id: "c1", fecha: "2026-12-26", gid: "g1", tipo: "quitar" }] }));
+          try {
+            const p = generarPlanUsmle(DT, { bloques: 2, hora: "20:00", remindMin: 15, simDia: 6, respetarRol: true }, "2026-12-22");
+            const dia = (d) => (p.find((x) => x.date === d) || {}).guardia;
+            return p.length === 14 && dia("2026-12-22") === "guardia" && dia("2026-12-23") === "posguardia" && dia("2026-12-26") === "libre" && dia("2026-12-27") === "libre" && dia("2026-12-30") === "libre" && dia("2027-01-03") === "guardia";
+          } finally { store.removeItem("tyo_rol_v60"); }
+        });
+        await t("83. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === USMLE_CFG.tests && Number(h) === USMLE_CFG.tests && out.length + 1 === USMLE_CFG.tests;

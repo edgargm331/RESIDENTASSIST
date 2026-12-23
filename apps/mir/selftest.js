@@ -223,7 +223,16 @@ window.RA_SELFTEST["mir"] = function (__raAmbito) {
         });
         await t("77. Edición clínica completa con 29 bancos de casos y 24 perlas", () =>
           S.D.aprobado && S.D.bancos.length === 29 && S.D.perlas.length === 24);
-        await t("78. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("78. El plan de estudio lee tu rol completo: el de TyO, con vacaciones y cambios de un día (RARitmo 1.0.1)", () => {
+          store.removeItem(K("rol"));
+          store.setItem("tyo_rol_v60", JSON.stringify({ v: 1, guardias: [{ id: "g1", nombre: "Guardia A-D", n: 4, inicio: "2026-12-22", ent: "07:00", sal: "07:00" }], vacaciones: [{ id: "v1", desde: "2026-12-30", hasta: "2026-12-31", nota: "" }], cambios: [{ id: "c1", fecha: "2026-12-26", gid: "g1", tipo: "quitar" }] }));
+          try {
+            const p = generarPlanMir(DT, { minutos: 60, hora: "20:00", remindMin: 15, simDia: 6, respetarRol: true }, "2026-12-22");
+            const dia = (d) => (p.find((x) => x.date === d) || {}).guardia;
+            return p.length === 14 && dia("2026-12-22") === "guardia" && dia("2026-12-23") === "posguardia" && dia("2026-12-26") === "libre" && dia("2026-12-27") === "libre" && dia("2026-12-30") === "libre" && dia("2027-01-03") === "guardia";
+          } finally { store.removeItem("tyo_rol_v60"); }
+        });
+        await t("79. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === MIR_CFG.tests && Number(h) === MIR_CFG.tests && out.length + 1 === MIR_CFG.tests;
