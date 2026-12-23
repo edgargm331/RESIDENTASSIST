@@ -11,7 +11,8 @@ const temasMiR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi
 const temasMiR4 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/mi-r4-b' + n + '.json'));
 const temasCxR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r1-b' + n + '.json'));
 const temasCxR2 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r2-b' + n + '.json'));
-const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4, ...temasCxR1, ...temasCxR2];
+const temasCxR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r3-b' + n + '.json'));
+const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4, ...temasCxR1, ...temasCxR2, ...temasCxR3];
 
 test('Biblioteca ordena por relevancia y busca cada término de forma independiente', () => {
   assert.equal(buscar(temas, 'ORTOPEDICA  historia')[0].tema.slug, 'evaluacion-historia-ortopedica');
@@ -57,6 +58,13 @@ test('Biblioteca ordena por relevancia y busca cada término de forma independie
   assert.equal(buscar(temas, 'Sestamibi hiperparatiroidismo')[0].tema.slug, 'cx-r2-b5-hiperparatiroidismo');
   assert.equal(buscar(temas, 'CCD control danos')[0].tema.slug, 'cx-r2-b6-cirugia-control-danos');
   assert.equal(buscar(temas, 'infeccion intraabdominal')[0].tema.slug, 'cx-r2-b7-infeccion-intraabdominal-complicada');
+  assert.equal(buscar(temas, 'Ivor Lewis McKeown')[0].tema.slug, 'cx-r3-b1-cancer-esofago-ueg');
+  assert.equal(buscar(temas, 'Couinaud Pringle hepatectomia')[0].tema.slug, 'cx-r3-b2-anatomia-resecciones-hepaticas');
+  assert.equal(buscar(temas, 'Watch-and-Wait mesorrecto')[0].tema.slug, 'cx-r3-b3-cancer-recto-tnt-tme');
+  assert.equal(buscar(temas, 'Tanaka Goñi Moreno')[0].tema.slug, 'cx-r3-b4-hernias-gigantes-perdida-dominio');
+  assert.equal(buscar(temas, 'Breslow MSLT-II')[0].tema.slug, 'cx-r3-b5-melanoma-epidermoide-avanzado');
+  assert.equal(buscar(temas, 'Cattell-Braasch Mattox')[0].tema.slug, 'cx-r3-b6-trauma-vascular-retroperitoneal');
+  assert.equal(buscar(temas, 'ISGLS poshepatectomia ECMO')[0].tema.slug, 'cx-r3-b7-soporte-critico-ecmo-phlf');
   assert.deepEqual(buscar(temas, '¿?()'), []);
   assert.deepEqual(buscar(temas, 'Sinsentidoxzy'), []);
   assert(coincide('Trauma básico de extremidad superior', 'superior trauma'));

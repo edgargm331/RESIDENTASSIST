@@ -1,0 +1,1006 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.805
+Al cierre de tu tercer año revisas la cohorte retrospectiva de tu
+
+00:00:03.805 --> 00:00:07.259
+tesis comparando abordaje laparoscópico frente a abierto en
+
+00:00:07.259 --> 00:00:10.888
+resección colónica: notas que los casos más complejos fueron a
+
+00:00:10.888 --> 00:00:14.810
+cirugía abierta, que los primeros casos laparoscópicos tuvieron más
+
+00:00:14.810 --> 00:00:18.088
+fugas y que tu muestra aún no alcanza el poder planeado.
+
+00:00:18.088 --> 00:00:21.718
+¿Cómo corriges el diseño, el análisis estadístico y el reporte
+
+00:00:21.718 --> 00:00:25.289
+científico? En este tercer tema aterrizamos la metodología de
+
+00:00:25.289 --> 00:00:29.094
+investigación directamente a tu realidad como residente de tercer
+
+00:00:29.094 --> 00:00:32.606
+año: cómo avanzar tu tesis sin llegar saturado a cuarto año,
+
+00:00:32.606 --> 00:00:35.064
+elegir las pruebas estadísticas correctas,
+
+00:00:35.064 --> 00:00:38.928
+controlar los sesgos propios del quirófano y cumplir con rigor las
+
+00:00:38.928 --> 00:00:40.626
+guías de publicación y ética.
+
+00:00:41.206 --> 00:00:44.891
+Comencemos trazando un cronograma trimestral realista en R tres con
+
+00:00:44.891 --> 00:00:46.816
+depuración periódica de variables y
+
+00:00:46.816 --> 00:00:48.630
+control activo del reclutamiento.
+
+00:00:49.050 --> 00:00:52.910
+El mayor riesgo de la tesis de especialidad es postergar la captura
+
+00:00:52.910 --> 00:00:55.502
+de pacientes hasta el segundo semestre de R4,
+
+00:00:55.502 --> 00:00:58.844
+produciendo análisis apresurados y muestras insuficientes.
+
+00:00:59.044 --> 00:01:02.805
+El tercer año debe dedicarse a ejecutar la recolección aprobada,
+
+00:01:02.805 --> 00:01:05.921
+cerrar al menos dos terceras partes de los registros,
+
+00:01:05.921 --> 00:01:09.447
+depurar inconsistencias trimestralmente y sostener reuniones
+
+00:01:09.447 --> 00:01:12.739
+formales con el asesor metodológico y el asesor clínico.
+
+00:01:13.179 --> 00:01:16.828
+Un cronograma realista divide el trabajo en hitos verificables:
+
+00:01:16.828 --> 00:01:20.593
+primer trimestre para validar el diccionario de variables con una
+
+00:01:20.593 --> 00:01:24.127
+prueba piloto de diez casos; segundo y tercer trimestres para
+
+00:01:24.127 --> 00:01:27.950
+captura activa y monitoreo de reclutamiento; cuarto trimestre para
+
+00:01:27.950 --> 00:01:31.773
+cierre preliminar de base, limpieza estadística y borrador inicial
+
+00:01:31.773 --> 00:01:35.480
+de resultados y métodos listos para afinarse y defenderse en R4.
+
+00:01:35.920 --> 00:01:39.681
+La depuración sistemática consiste en verificar rangos biológicos
+
+00:01:39.681 --> 00:01:42.632
+plausibles, fechas coherentes entre cirugía y alta,
+
+00:01:42.632 --> 00:01:45.467
+duplicados y proporción exacta de datos faltantes
+
+00:01:45.467 --> 00:01:47.376
+antes de correr cualquier prueba.
+
+00:01:47.576 --> 00:01:51.516
+Si más de 10 a 15 % de una variable clave falta en el expediente,
+
+00:01:51.516 --> 00:01:55.456
+debe declararse abiertamente y evaluar análisis de sensibilidad o
+
+00:01:55.456 --> 00:01:59.274
+imputación múltiple en lugar de eliminar casos arbitrariamente.
+
+00:01:59.714 --> 00:02:03.196
+Cuando el reclutamiento real avanza más lento de lo proyectado
+
+00:02:03.196 --> 00:02:06.565
+conviene actuar de inmediato: revisar criterios de exclusión
+
+00:02:06.565 --> 00:02:10.327
+innecesariamente rígidos, ampliar el periodo retrospectivo mediante
+
+00:02:10.327 --> 00:02:12.517
+enmienda formal al comité o plantear un
+
+00:02:12.517 --> 00:02:14.820
+diseño multicéntrico con hospitales sede.
+
+00:02:15.020 --> 00:02:18.449
+Nunca se añaden pacientes ni se modifican desenlaces después de
+
+00:02:18.449 --> 00:02:20.190
+observar resultados preliminares
+
+00:02:20.190 --> 00:02:22.259
+para forzar significancia estadística.
+
+00:02:22.699 --> 00:02:25.369
+Revisemos ahora el cálculo del tamaño muestral,
+
+00:02:25.369 --> 00:02:29.005
+el poder estadístico y la forma segura de custodiar y anonimizar
+
+00:02:29.005 --> 00:02:30.483
+una base de datos clínica.
+
+00:02:30.903 --> 00:02:34.466
+El cálculo previo del tamaño muestral previene dos fracasos
+
+00:02:34.466 --> 00:02:38.513
+costosos: realizar estudios tan pequeños que no detectan beneficios
+
+00:02:38.513 --> 00:02:42.560
+reales (error tipo II o beta) y derrochar recursos reclutando miles
+
+00:02:42.560 --> 00:02:45.460
+de sujetos para hallar diferencias irrelevantes.
+
+00:02:45.660 --> 00:02:50.097
+Sus cuatro insumos esenciales son nivel de significancia alfa
+
+00:02:50.097 --> 00:02:54.606
+(habitualmente 0.05 bilateral), poder estadístico (80 a 90 %),
+
+00:02:54.606 --> 00:02:57.007
+varianza esperada y tamaño mínimo
+
+00:02:57.007 --> 00:02:59.698
+de efecto clínicamente significativo.
+
+00:03:00.138 --> 00:03:03.797
+En cirugía conviene siempre añadir entre 10 y 20 % adicional al
+
+00:03:03.797 --> 00:03:07.457
+número calculado para compensar pérdidas durante el seguimiento
+
+00:03:07.457 --> 00:03:11.349
+posoperatorio, conversiones no previstas o expedientes incompletos.
+
+00:03:11.549 --> 00:03:15.368
+Asimismo, la hipótesis primaria debe quedar fijada antes de iniciar
+
+00:03:15.368 --> 00:03:18.731
+la captura, diferenciando claramente desenlaces secundarios
+
+00:03:18.731 --> 00:03:21.125
+exploratorios de la pregunta principal que
+
+00:03:21.125 --> 00:03:22.835
+sustenta el poder estadístico.
+
+00:03:23.275 --> 00:03:26.923
+Las hojas de cálculo informales sin control de versiones favorecen
+
+00:03:26.923 --> 00:03:29.135
+errores catastróficos al copiar fórmulas
+
+00:03:29.135 --> 00:03:30.683
+o filtrar columnas aisladas.
+
+00:03:30.883 --> 00:03:34.552
+Es preferible emplear plataformas estructuradas como REDCap o
+
+00:03:34.552 --> 00:03:38.161
+formularios codificados con validación automática de rangos,
+
+00:03:38.161 --> 00:03:42.192
+diccionario de variables explícito donde cada número tenga etiqueta
+
+00:03:42.192 --> 00:03:45.259
+clara y doble verificación aleatoria de al menos 10
+
+00:03:45.259 --> 00:03:47.064
+% de los registros capturados.
+
+00:03:47.504 --> 00:03:51.468
+La confidencialidad exige separar la tabla de identidad (nombre,
+
+00:03:51.468 --> 00:03:55.431
+número de expediente o fecha exacta de nacimiento) de la base de
+
+00:03:55.431 --> 00:03:59.395
+análisis, asignando un folio alfanumérico único a cada paciente.
+
+00:03:59.595 --> 00:04:02.893
+La llave de decodificación se resguarda cifrada con acceso
+
+00:04:02.893 --> 00:04:06.702
+restringido al investigador principal, prohibiendo compartir listas
+
+00:04:06.702 --> 00:04:10.284
+con datos personales por mensajería móvil o correos personales.
+
+00:04:10.724 --> 00:04:14.634
+Pasemos al corazón analítico: distinguir pruebas paramétricas y no
+
+00:04:14.634 --> 00:04:18.425
+paramétricas, regresión logística y modelos de supervivencia con
+
+00:04:18.425 --> 00:04:20.142
+curvas de Kaplan-Meier y Cox.
+
+00:04:20.562 --> 00:04:22.915
+La selección bivariada parte del tipo de
+
+00:04:22.915 --> 00:04:24.502
+variable y su distribución.
+
+00:04:24.702 --> 00:04:28.589
+En continuas con distribución normal (evaluada con histogramas y
+
+00:04:28.589 --> 00:04:32.354
+pruebas como Shapiro-Wilk) se usan media, desviación estándar,
+
+00:04:32.354 --> 00:04:36.301
+t de Student o ANOVA; en distribuciones asimétricas como estancia
+
+00:04:36.301 --> 00:04:39.702
+hospitalaria o sangrado operatorio corresponden mediana,
+
+00:04:39.702 --> 00:04:43.224
+rango intercuartílico, U de Mann-Whitney o Kruskal-Wallis.
+
+00:04:43.424 --> 00:04:46.942
+En variables categóricas se emplea chi cuadrada o exacta de Fisher
+
+00:04:46.942 --> 00:04:49.607
+cuando hay frecuencias esperadas menores de cinco.
+
+00:04:50.047 --> 00:04:53.824
+Como la mayoría de las cohortes quirúrgicas incluyen variables
+
+00:04:53.824 --> 00:04:56.992
+confusoras como edad, puntaje ASA o estadio tumoral,
+
+00:04:56.992 --> 00:04:59.733
+el análisis bivariado aislado rara vez basta.
+
+00:04:59.933 --> 00:05:02.614
+Para desenlaces binarios (fuga anastomótica,
+
+00:05:02.614 --> 00:05:06.331
+infección de sitio quirúrgico o mortalidad a treinta días) se
+
+00:05:06.331 --> 00:05:10.414
+aplica regresión logística multivariable reportando razón de momios
+
+00:05:10.414 --> 00:05:14.436
+ajustada (OR), respetando la regla orientativa de diez eventos por
+
+00:05:14.436 --> 00:05:16.812
+cada predictor para evitar sobreajuste.
+
+00:05:17.252 --> 00:05:20.602
+Cuando el interés radica en el tiempo hasta un evento —como
+
+00:05:20.602 --> 00:05:24.350
+recurrencia tumoral, estenosis o muerte con seguimiento desigual y
+
+00:05:24.350 --> 00:05:27.701
+pacientes censurados— las curvas de Kaplan-Meier comparadas
+
+00:05:27.701 --> 00:05:30.710
+mediante prueba log-rank visualizan la supervivencia.
+
+00:05:30.910 --> 00:05:34.802
+La regresión de riesgos proporcionales de Cox permite ajustar por
+
+00:05:34.802 --> 00:05:38.514
+múltiples factores simultáneamente generando razones de riesgo
+
+00:05:38.514 --> 00:05:40.370
+instantáneo (hazard ratio, HR),
+
+00:05:40.370 --> 00:05:43.543
+previa verificación del supuesto de proporcionalidad.
+
+00:05:43.983 --> 00:05:48.124
+Un valor de p menor de 0.05 únicamente indica improbabilidad del
+
+00:05:48.124 --> 00:05:52.265
+hallazgo bajo la hipótesis nula, nunca la magnitud clínica ni la
+
+00:05:52.265 --> 00:05:53.429
+ausencia de sesgo.
+
+00:05:53.629 --> 00:05:57.344
+En tesis y artículos se deben reportar siempre estimadores de
+
+00:05:57.344 --> 00:06:00.936
+efecto acompañados de sus intervalos de confianza del 95 %,
+
+00:06:00.936 --> 00:06:03.311
+permitiendo al lector juzgar precisión,
+
+00:06:03.311 --> 00:06:06.295
+relevancia práctica y compatibilidad con ausencia
+
+00:06:06.295 --> 00:06:07.817
+de beneficio o daño real.
+
+00:06:08.257 --> 00:06:12.564
+En tu tesis comparas días de estancia hospitalaria (distribución
+
+00:06:12.564 --> 00:06:16.870
+muy sesgada a la derecha) entre dos técnicas de hernia ventral y
+
+00:06:16.870 --> 00:06:21.109
+mortalidad a 5 años con distintos tiempos de seguimiento en 140
+
+00:06:21.109 --> 00:06:23.532
+pacientes. ¿Qué pruebas seleccionas?
+
+00:06:25.782 --> 00:06:29.827
+Para estancia hospitalaria asimétrica corresponde U de Mann-Whitney
+
+00:06:29.827 --> 00:06:33.873
+reportando mediana y rango intercuartílico (o Kruskal-Wallis si son
+
+00:06:33.873 --> 00:06:37.858
+tres grupos). Para mortalidad a cinco años con datos censurados se
+
+00:06:37.858 --> 00:06:41.662
+utilizan curvas de Kaplan-Meier con log-rank y regresión de Cox
+
+00:06:41.662 --> 00:06:43.111
+ajustada por confusores.
+
+00:06:43.471 --> 00:06:47.500
+Entremos después a los sesgos únicos de la investigación quirúrgica
+
+00:06:47.500 --> 00:06:51.348
+—curva de aprendizaje, volumen y confusión por indicación— junto
+
+00:06:51.348 --> 00:06:52.731
+con el marco I D E A L.
+
+00:06:53.151 --> 00:06:55.897
+Las intervenciones quirúrgicas introducen sesgos
+
+00:06:55.897 --> 00:06:58.300
+poco frecuentes en ensayos farmacológicos.
+
+00:06:58.500 --> 00:07:01.995
+El más característico es la curva de aprendizaje: comparar una
+
+00:07:01.995 --> 00:07:05.548
+técnica nueva durante sus primeros casos frente a una operación
+
+00:07:05.548 --> 00:07:08.085
+madura penaliza injustamente la innovación en
+
+00:07:08.085 --> 00:07:10.002
+sangrado, tiempo o complicaciones.
+
+00:07:10.202 --> 00:07:14.042
+Para mitigarlo conviene documentar la experiencia previa del equipo
+
+00:07:14.042 --> 00:07:17.195
+o diseñar ensayos basados en pericia (expertise-based).
+
+00:07:17.635 --> 00:07:20.989
+El efecto volumen del hospital y del cirujano distorsiona los
+
+00:07:20.989 --> 00:07:24.068
+desenlaces en resecciones complejas como esofagectomía o
+
+00:07:24.068 --> 00:07:27.697
+pancreatoduodenectomía, por lo que no se deben extrapolar tasas de
+
+00:07:27.697 --> 00:07:29.676
+centros de alto volumen sin ajustar.
+
+00:07:29.876 --> 00:07:33.670
+Asimismo, en cohortes retrospectivas la confusión por indicación
+
+00:07:33.670 --> 00:07:37.522
+resulta devastadora: los pacientes más frágiles o con tumores más
+
+00:07:37.522 --> 00:07:40.071
+grandes suelen asignarse a cirugía abierta,
+
+00:07:40.071 --> 00:07:43.272
+inflando falsamente la aparente ventaja laparoscópica.
+
+00:07:43.712 --> 00:07:47.293
+El cegamiento del cirujano operador es técnicamente imposible,
+
+00:07:47.293 --> 00:07:50.990
+generando sesgo de realización y de detección si quien evalúa el
+
+00:07:50.990 --> 00:07:52.665
+desenlace conoce el abordaje.
+
+00:07:52.865 --> 00:07:56.174
+Este problema se atenúa usando evaluadores independientes
+
+00:07:56.174 --> 00:07:59.656
+enmascarados, apósitos opacos idénticos cuando es éticamente
+
+00:07:59.656 --> 00:08:03.545
+aceptable, desenlaces objetivos duros como reoperación o mortalidad
+
+00:08:03.545 --> 00:08:06.215
+y controles frente al sesgo de tiempo inmortal
+
+00:08:06.215 --> 00:08:08.537
+en análisis de exposición posoperatoria.
+
+00:08:08.977 --> 00:08:12.861
+El marco internacional IDEAL propone evaluar la innovación
+
+00:08:12.861 --> 00:08:16.745
+quirúrgica en etapas progresivas y seguras: Etapa 1 (Idea,
+
+00:08:16.745 --> 00:08:20.897
+primer caso reportado), Etapa 2a (Desarrollo técnico iterativo
+
+00:08:20.897 --> 00:08:25.383
+transparente), Etapa 2b (Exploración mediante cohortes prospectivas
+
+00:08:25.383 --> 00:08:28.531
+estandarizando técnica y curva de aprendizaje),
+
+00:08:28.531 --> 00:08:33.017
+Etapa 3 (Evaluación formal mediante ensayo controlado aleatorizado)
+
+00:08:33.017 --> 00:08:37.370
+y Etapa 4 (Seguimiento a largo plazo en registros poblacionales).
+
+00:08:37.810 --> 00:08:41.313
+Una cohorte retrospectiva reporta que la colecistectomía
+
+00:08:41.313 --> 00:08:45.441
+laparoscópica tiene tres veces menos mortalidad que la abierta sin
+
+00:08:45.441 --> 00:08:48.131
+ajustar por edad, choque ni gravedad Tokio.
+
+00:08:48.131 --> 00:08:50.132
+¿Qué sesgo domina este hallazgo?
+
+00:08:52.382 --> 00:08:56.261
+Confusión por indicación (y sesgo de selección): los pacientes con
+
+00:08:56.261 --> 00:09:00.140
+inestabilidad hemodinámica, sepsis severa o anatomía hostil suelen
+
+00:09:00.140 --> 00:09:02.902
+ser elegidos directamente para cirugía abierta,
+
+00:09:02.902 --> 00:09:06.722
+explicando gran parte del exceso de mortalidad independientemente
+
+00:09:06.722 --> 00:09:07.898
+de la vía de acceso.
+
+00:09:08.258 --> 00:09:11.860
+Veamos cómo estructurar un manuscrito bajo formato I M R y D
+
+00:09:11.860 --> 00:09:15.582
+apoyado en las listas internacionales de reporte para estudios
+
+00:09:15.582 --> 00:09:17.563
+observacionales, ensayos y casos.
+
+00:09:17.983 --> 00:09:22.269
+El manuscrito científico y la tesis clínica se articulan bajo el
+
+00:09:22.269 --> 00:09:26.421
+formato IMRyD: Introducción (brecha de conocimiento y objetivo
+
+00:09:26.421 --> 00:09:30.104
+exacto), Métodos (diseño, población, variables, sesgos,
+
+00:09:30.104 --> 00:09:33.386
+tamaño muestral y plan estadístico reproducible),
+
+00:09:33.386 --> 00:09:37.538
+Resultados (flujo de pacientes sin repeticiones redundantes en
+
+00:09:37.538 --> 00:09:40.752
+texto y tablas) y Discusión (hallazgo principal,
+
+00:09:40.752 --> 00:09:45.239
+comparación crítica, fortalezas, limitaciones y conclusión sobria).
+
+00:09:45.679 --> 00:09:49.695
+Antes de redactar o someter cualquier trabajo conviene consultar la
+
+00:09:49.695 --> 00:09:53.712
+red EQUATOR para seguir la lista de verificación exacta del diseño:
+
+00:09:53.712 --> 00:09:57.668
+STROBE para estudios observacionales (cohortes, casos y controles,
+
+00:09:57.668 --> 00:10:01.265
+transversales) y CONSORT para ensayos clínicos aleatorizados
+
+00:10:01.265 --> 00:10:04.022
+incluyendo diagrama de flujo de reclutamiento,
+
+00:10:04.022 --> 00:10:06.660
+pérdidas y análisis por intención de tratar.
+
+00:10:07.100 --> 00:10:11.044
+En cirugía existen extensiones validadas específicas que mejoran la
+
+00:10:11.044 --> 00:10:14.989
+transparencia técnica: SCARE guía la redacción rigurosa de reportes
+
+00:10:14.989 --> 00:10:17.638
+de caso quirúrgico (cronología, intervención,
+
+00:10:17.638 --> 00:10:20.228
+perlas técnicas y perspectiva del paciente),
+
+00:10:20.228 --> 00:10:23.525
+mientras STROCSS adapta STROBE para estudios de cohortes
+
+00:10:23.525 --> 00:10:26.822
+quirúrgicas exigiendo detallar experiencia del cirujano,
+
+00:10:26.822 --> 00:10:30.590
+curva de aprendizaje, estandarización anestésica y clasificación
+
+00:10:30.590 --> 00:10:32.474
+Clavien-Dindo de complicaciones.
+
+00:10:32.914 --> 00:10:36.622
+Una discusión madura evita dos tropiezos habituales del residente:
+
+00:10:36.622 --> 00:10:39.938
+sobreinterpretar asociaciones observacionales usando verbos
+
+00:10:39.938 --> 00:10:42.579
+causales y ocultar las debilidades del estudio.
+
+00:10:42.779 --> 00:10:45.609
+Declarar con transparencia los sesgos residuales,
+
+00:10:45.609 --> 00:10:49.016
+el poder alcanzado y la aplicabilidad externa incrementa la
+
+00:10:49.016 --> 00:10:51.153
+credibilidad del autor ante jurados y
+
+00:10:51.153 --> 00:10:53.001
+revisores de revistas indexadas.
+
+00:10:53.441 --> 00:10:57.103
+Cerremos con la ética en investigación, la Declaración de Helsinki
+
+00:10:57.103 --> 00:11:00.710
+actualizada, el registro previo de ensayos y los cuatro criterios
+
+00:11:00.710 --> 00:11:01.930
+de autoría científica.
+
+00:11:02.350 --> 00:11:05.835
+Todo proyecto con seres humanos o sus datos clínicos —incluso
+
+00:11:05.835 --> 00:11:09.091
+revisiones retrospectivas de expedientes— debe contar con
+
+00:11:09.091 --> 00:11:12.747
+aprobación escrita previa del Comité de Ética en Investigación y
+
+00:11:12.747 --> 00:11:15.147
+del Comité de Investigación institucional.
+
+00:11:15.347 --> 00:11:19.381
+La Declaración de Helsinki actualizada en 2024 protege la dignidad,
+
+00:11:19.381 --> 00:11:23.356
+minimiza riesgos, exige consentimiento informado voluntario y solo
+
+00:11:23.356 --> 00:11:26.728
+admite dispensa de consentimiento en retrospectivos bajo
+
+00:11:26.728 --> 00:11:29.257
+condiciones estrictas de confidencialidad.
+
+00:11:29.697 --> 00:11:33.317
+Los ensayos clínicos que comparan prospectivamente intervenciones
+
+00:11:33.317 --> 00:11:36.993
+quirúrgicas deben registrarse antes de reclutar al primer paciente
+
+00:11:36.993 --> 00:11:40.502
+en plataformas públicas como ClinicalTrials.gov para impedir el
+
+00:11:40.502 --> 00:11:42.896
+reporte selectivo de desenlaces favorables.
+
+00:11:43.096 --> 00:11:46.664
+Además, en México el resguardo de expedientes y bases anonimizadas
+
+00:11:46.664 --> 00:11:49.800
+debe ajustarse a las leyes vigentes de protección de datos
+
+00:11:49.800 --> 00:11:53.367
+personales y a los lineamientos de la COFEPRIS cuando corresponda.
+
+00:11:53.807 --> 00:11:57.557
+La autoría académica conlleva mérito y responsabilidad legal.
+
+00:11:57.757 --> 00:12:01.518
+El Comité Internacional de Editores de Revistas Médicas (ICMJE)
+
+00:12:01.518 --> 00:12:05.100
+exige cumplir simultáneamente cuatro criterios: contribución
+
+00:12:05.100 --> 00:12:07.548
+sustancial al diseño o análisis de datos,
+
+00:12:07.548 --> 00:12:11.488
+redacción o revisión crítica intelectual, aprobación de la versión
+
+00:12:11.488 --> 00:12:15.308
+final y compromiso de responder por la exactitud e integridad de
+
+00:12:15.308 --> 00:12:16.263
+todo el trabajo.
+
+00:12:16.463 --> 00:12:20.158
+El prestigio o la jefatura no justifican autoría honoraria.
+
+00:12:20.598 --> 00:12:23.927
+La integridad científica rechaza sin matices el plagio,
+
+00:12:23.927 --> 00:12:27.921
+el autoplagio, la publicación fragmentada, la fabricación de datos
+
+00:12:27.921 --> 00:12:31.250
+y la búsqueda selectiva de valores de p significativos.
+
+00:12:31.450 --> 00:12:35.218
+Citar fuentes primarias reales, conservar trazabilidad de código y
+
+00:12:35.218 --> 00:12:38.815
+archivos originales durante varios años y declarar abiertamente
+
+00:12:38.815 --> 00:12:42.640
+cualquier conflicto de interés financiero o institucional cimientan
+
+00:12:42.640 --> 00:12:45.380
+la reputación académica del futuro especialista.
+
+00:12:45.820 --> 00:12:48.595
+Vamos a ponerlo a prueba en un caso.
+
+00:12:48.595 --> 00:12:52.526
+Rescate metodológico de una tesis quirúrgica en R3.
+
+00:12:52.946 --> 00:12:57.164
+A mitad de R3 revisas tu base de datos comparando colecistectomía
+
+00:12:57.164 --> 00:13:01.188
+laparoscópica temprana frente a tardía en pancreatitis biliar.
+
+00:13:01.188 --> 00:13:05.146
+Descubres que tu archivo de Excel contiene nombres completos,
+
+00:13:05.146 --> 00:13:09.105
+18 % de valores faltantes en índice de masa corporal y que el
+
+00:13:09.105 --> 00:13:13.388
+comité de ética aún no emite dictamen porque &#x27;empezaste a capturar
+
+00:13:13.388 --> 00:13:15.530
+para ganar tiempo&#x27;. ¿Qué decides?
+
+00:13:16.230 --> 00:13:20.437
+Primera opción. Seguir capturando en secreto y mandar el Excel por
+
+00:13:20.437 --> 00:13:23.815
+grupo de mensajería para pedir ayuda con las fórmulas
+
+00:13:24.235 --> 00:13:27.405
+Segunda opción. Detener la captura de inmediato,
+
+00:13:27.405 --> 00:13:31.367
+someter el protocolo al comité de ética antes de usar datos,
+
+00:13:31.367 --> 00:13:34.075
+anonimizar con folios y migrar a una base
+
+00:13:34.075 --> 00:13:36.518
+validada con diccionario de variables
+
+00:13:36.938 --> 00:13:41.784
+Opción 3. Inventar los datos faltantes de IMC usando el promedio
+
+00:13:41.784 --> 00:13:44.434
+nacional para no reportar ausencias
+
+00:13:46.684 --> 00:13:49.143
+La segunda opción es la más adecuada.
+
+00:13:49.143 --> 00:13:53.197
+Actitud profesional ejemplar: proteges la legalidad ética del
+
+00:13:53.197 --> 00:13:57.384
+estudio y aseguras trazabilidad y calidad técnica de los datos.
+
+00:13:57.744 --> 00:14:01.985
+Falta ética y de confidencialidad severa: expone datos personales y
+
+00:14:01.985 --> 00:14:04.074
+carece de respaldo institucional.
+
+00:14:04.514 --> 00:14:08.568
+Fabricación de datos: falta científica gravísima sancionable con
+
+00:14:08.568 --> 00:14:10.342
+anulación de tesis y título.
+
+00:14:10.782 --> 00:14:13.485
+Con dictamen ético aprobado y captura limpia,
+
+00:14:13.485 --> 00:14:17.210
+notas que estancia hospitalaria tiene distribución fuertemente
+
+00:14:17.210 --> 00:14:20.816
+asimétrica y que los pacientes con pancreatitis más grave se
+
+00:14:20.816 --> 00:14:23.399
+asignaron preferentemente a cirugía tardía.
+
+00:14:23.399 --> 00:14:24.961
+¿Cómo manejas el análisis?
+
+00:14:25.661 --> 00:14:30.034
+Primera opción. Usar t de Student en estancia hospitalaria y omitir
+
+00:14:30.034 --> 00:14:33.232
+ajustar por gravedad porque baja la significancia
+
+00:14:33.652 --> 00:14:37.601
+Segunda opción. Aplicar U de Mann-Whitney (mediana y RIC) en
+
+00:14:37.601 --> 00:14:42.010
+estancia, regresión logística o ajuste multivariable por gravedad y
+
+00:14:42.010 --> 00:14:44.839
+declarar confusión residual como limitación
+
+00:14:45.259 --> 00:14:49.634
+Opción 3. Eliminar manualmente los 10 pacientes más graves de la
+
+00:14:49.634 --> 00:14:53.599
+base para lograr diferencia estadísticamente significativa
+
+00:14:55.849 --> 00:14:58.236
+La segunda opción es la más adecuada.
+
+00:14:58.236 --> 00:15:02.363
+Excelente rigor bioestadístico: seleccionas pruebas acordes a la
+
+00:15:02.363 --> 00:15:06.362
+distribución y controlas transparentemente el sesgo principal.
+
+00:15:06.722 --> 00:15:10.574
+Distorsiona la estadística e ignora la confusión por indicación.
+
+00:15:11.014 --> 00:15:15.666
+Manipulación inaceptable de datos (p-hacking) que destruye validez
+
+00:15:15.666 --> 00:15:16.793
+interna y ética.
+
+00:15:17.233 --> 00:15:21.149
+Tus resultados finales están listos para redactar el artículo de
+
+00:15:21.149 --> 00:15:24.820
+tesis en formato IMRyD y tu asesor te sugiere enviarlo a una
+
+00:15:24.820 --> 00:15:28.185
+revista quirúrgica indexada. ¿Qué paso garantiza máxima
+
+00:15:28.185 --> 00:15:30.326
+transparencia de reporte y autoría?
+
+00:15:31.026 --> 00:15:35.912
+Primera opción. Completar la lista de verificación STROCSS/STROBE,
+
+00:15:35.912 --> 00:15:40.576
+incluir intervalos de confianza 95 % y confirmar que cada autor
+
+00:15:40.576 --> 00:15:43.019
+cumpla los cuatro criterios ICMJE
+
+00:15:43.439 --> 00:15:47.270
+Segunda opción. Usar la lista CONSORT aunque no sea ensayo
+
+00:15:47.270 --> 00:15:50.771
+aleatorizado y agregar como autores a toda la guardia
+
+00:15:51.191 --> 00:15:56.046
+Opción 3. Publicar solo el valor de p en el resumen sin mencionar
+
+00:15:56.046 --> 00:15:58.286
+limitaciones ni dictamen ético
+
+00:16:00.536 --> 00:16:04.799
+Me quedo con la primera opción. Impecable cierre metodológico: tu
+
+00:16:04.799 --> 00:16:07.618
+trabajo resiste cualquier jurado de tesis o
+
+00:16:07.618 --> 00:16:09.783
+revisión por pares internacional.
+
+00:16:10.143 --> 00:16:12.596
+Guía incorrecta para diseño observacional y
+
+00:16:12.596 --> 00:16:14.822
+práctica indebida de autoría honoraria.
+
+00:16:15.262 --> 00:16:17.343
+Reporte incompleto y poco confiable
+
+00:16:17.343 --> 00:16:19.484
+que incumple estándares editoriales.
+
+00:16:19.924 --> 00:16:23.802
+Caso completado con éxito. Integraste gobernanza ética,
+
+00:16:23.802 --> 00:16:27.256
+calidad de base de datos, estadística quirúrgica,
+
+00:16:27.256 --> 00:16:29.159
+control de sesgos y reporte
+
+00:16:29.159 --> 00:16:31.979
+transparente bajo guías internacionales.
+
+00:16:32.339 --> 00:16:36.333
+En tu tesis evalúas tiempo de sangrado intraoperatorio (mL) con
+
+00:16:36.333 --> 00:16:40.389
+distribución marcadamente asimétrica en 28 pacientes sometidos a
+
+00:16:40.389 --> 00:16:42.100
+técnica A y 30 a técnica B.
+
+00:16:42.100 --> 00:16:46.220
+¿Qué estadísticos descriptivos y prueba comparativa corresponden?
+
+00:16:48.470 --> 00:16:52.235
+Mediana con rango intercuartílico y prueba U de Mann-Whitney.
+
+00:16:52.235 --> 00:16:56.369
+Las variables continuas no normales entre dos grupos independientes
+
+00:16:56.369 --> 00:17:00.380
+se describen con mediana/RIC y se comparan con U de Mann-Whitney.
+
+00:17:00.740 --> 00:17:04.789
+Un residente presenta un estudio retrospectivo de 200 resecciones
+
+00:17:04.789 --> 00:17:08.525
+hepáticas con solo 18 eventos de fuga biliar y construye una
+
+00:17:08.525 --> 00:17:12.075
+regresión logística multivariable incluyendo 10 variables
+
+00:17:12.075 --> 00:17:16.123
+predictoras simultáneas. ¿Qué problema metodológico grave comete?
+
+00:17:18.373 --> 00:17:22.470
+Sobreajuste (overfitting) por incluir demasiados predictores
+
+00:17:22.470 --> 00:17:26.225
+respecto al número real de eventos. Con solo 18 eventos
+
+00:17:26.225 --> 00:17:30.526
+(aproximadamente 1.8 por predictor frente a la regla de ~10 por
+
+00:17:30.526 --> 00:17:33.326
+predictor), los coeficientes e intervalos
+
+00:17:33.326 --> 00:17:35.715
+serán inestables e irreproducibles.
+
+00:17:36.075 --> 00:17:39.224
+Una publicación compara sus primeros 25 casos de
+
+00:17:39.224 --> 00:17:43.095
+pancreatoduodenectomía laparoscópica con 300 procedimientos
+
+00:17:43.095 --> 00:17:47.293
+abiertos históricos realizados por cirujanos expertos y concluye
+
+00:17:47.293 --> 00:17:50.442
+que la vía laparoscópica tiene mayor mortalidad.
+
+00:17:50.442 --> 00:17:53.722
+¿Qué par de sesgos comprometen la validez interna?
+
+00:17:55.972 --> 00:18:00.169
+Curva de aprendizaje de la nueva técnica y confusión/diferencia de
+
+00:18:00.169 --> 00:18:04.112
+periodos históricos. Evaluar la fase inicial técnica contra un
+
+00:18:04.112 --> 00:18:07.800
+estándar consolidado penaliza injustamente la intervención
+
+00:18:07.800 --> 00:18:11.234
+innovadora y mezcla diferencias temporales de soporte.
+
+00:18:11.594 --> 00:18:15.100
+¿Cuál guía internacional de la red EQUATOR deberías completar antes
+
+00:18:15.100 --> 00:18:18.554
+de enviar un estudio de cohorte quirúrgica que analiza factores de
+
+00:18:18.554 --> 00:18:20.229
+riesgo de fístula enterocutánea?
+
+00:18:22.479 --> 00:18:26.324
+STROCSS (y su base STROBE) para estudios observacionales de
+
+00:18:26.324 --> 00:18:30.496
+cohortes quirúrgicas. STROCSS extiende STROBE añadiendo detalles
+
+00:18:30.496 --> 00:18:34.667
+operatorios críticos como experiencia, estandarización técnica y
+
+00:18:34.667 --> 00:18:36.753
+clasificación de complicaciones.
+
+00:18:37.113 --> 00:18:40.276
+Al finalizar tu artículo derivado de la tesis,
+
+00:18:40.276 --> 00:18:44.127
+el jefe de servicio que no participó en diseño, captura,
+
+00:18:44.127 --> 00:18:48.391
+análisis ni redacción solicita aparecer como primer autor &#x27;por
+
+00:18:48.391 --> 00:18:52.517
+cortesía académica&#x27;. Según el ICMJE, ¿qué corresponde hacer?
+
+00:18:54.767 --> 00:18:59.054
+Explicar respetuosamente los cuatro criterios ICMJE; sin cumplirlos
+
+00:18:59.054 --> 00:19:03.277
+simultáneamente puede incluirse en agradecimientos, no como autor.
+
+00:19:03.277 --> 00:19:07.116
+Solo quien cumple contribución sustancial, revisión crítica,
+
+00:19:07.116 --> 00:19:11.211
+aprobación final y responsabilidad integral califica como autor.
+
+00:19:11.571 --> 00:19:15.298
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:19:15.718 --> 00:19:19.460
+Una tesis rigurosa no solo sirve para titularte: te entrena para
+
+00:19:19.460 --> 00:19:21.272
+leer artículos con ojo crítico,
+
+00:19:21.272 --> 00:19:25.072
+detectar promesas quirúrgicas infladas por sesgos y ofrecer a tus
+
+00:19:25.072 --> 00:19:28.347
+pacientes decisiones sustentadas en verdadera evidencia.
