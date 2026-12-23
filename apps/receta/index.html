@@ -626,7 +626,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.62</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.63</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1139,8 +1139,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (170 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (170)</button>
+          <h3>Autodiagnóstico determinístico (171 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (171)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -4153,7 +4153,7 @@
         };
         const pseudoRec = {
           folio: hcDoc.folio || "HC-000001",
-          fecha: String(hcDoc.actualizada || hcDoc.creada || new Date().toISOString()).slice(0, 10),
+          fecha: fechaHoraLocal(hcDoc.actualizada || hcDoc.creada || new Date().toISOString()).fecha, /* v1.63: fecha del día en México, no UTC */
           medico: m,
           paciente: pxCopy
         };
@@ -4333,7 +4333,7 @@
         const hcDoc = d.hc && typeof d.hc === "object" ? d.hc[pxId] : null;
         if (hcDoc && hcDoc.exploracion && hcDoc.exploracion.signos) {
           const hs = hcDoc.exploracion.signos;
-          const hIso = String(hcDoc.actualizada || hcDoc.creada || "");
+          const hIso = String(hcDoc.actualizada || hcDoc.creada || ""), hLoc = fechaHoraLocal(hIso);
           const ta = parseTaPair(hcDoc.extensiones && hcDoc.extensiones.taTexto, hs.taS, hs.taD);
           const peso = hs.peso_kg != null && Number(hs.peso_kg) > 0 ? Number(hs.peso_kg) : null;
           const imc = hs.imc != null && Number(hs.imc) > 0
@@ -4343,8 +4343,8 @@
           if (ta || imc || peso || glu != null) {
             pts.push({
               fuente: hcDoc.folio || "HC",
-              fecha: hIso.slice(0, 10),
-              ts: evTsFrom({ creada: hIso }, hIso.slice(0, 10), hIso.slice(11, 16)),
+              fecha: hLoc.fecha,
+              ts: evTsFrom({ creada: hIso }, hLoc.fecha, hLoc.hora),
               taS: ta ? ta.taS : null,
               taD: ta ? ta.taD : null,
               peso,
@@ -4668,7 +4668,7 @@
         const hcDoc = d.hc && typeof d.hc === "object" ? d.hc[pxId] : null;
         if (hcDoc) {
           const hIso = String(hcDoc.actualizada || hcDoc.creada || "");
-          const hF = hIso.slice(0, 10), hH = hIso.slice(11, 16);
+          const { fecha: hF, hora: hH } = fechaHoraLocal(hIso); /* v1.63 */
           const st = hcCompletionStats(hcDoc);
           const dx1 = Array.isArray(hcDoc.diagnosticos) && hcDoc.diagnosticos[0] ? hcDoc.diagnosticos[0].texto + (hcDoc.diagnosticos[0].cie10 && hcDoc.diagnosticos[0].cie10.codigo ? " (" + hcDoc.diagnosticos[0].cie10.codigo + ")" : "") : "";
           const hSg = hcDoc.exploracion && hcDoc.exploracion.signos;
@@ -6096,7 +6096,7 @@
             const el = document.createElement("div");
             el.className = "list-item";
             el.innerHTML = `<div class="sec-head"><strong>${esc(doc.folio || "HC-000001")} · ${esc(nom)}</strong><span class="badge ok">${st.respondidas}/${st.total} secciones</span></div>
-              <div class="muted">${esc(String(doc.actualizada || doc.creada || "").slice(0, 10))} · ${esc(dx)}</div>
+              <div class="muted">${esc(fechaHoraLocal(doc.actualizada || doc.creada).fecha)} · ${esc(dx)}</div>
               <div class="btn-row">
                 <button type="button" class="btn btn-primary btn-sm js-h-pdf">PDF</button>
                 <button type="button" class="btn btn-secondary btn-sm js-h-edit">Abrir / Editar</button>
@@ -7784,6 +7784,13 @@
       }
       function isHoraOk(h) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(h || "")); }
       function fechaLocalStr(d) { const x = d || new Date(); return x.getFullYear() + "-" + pad2(x.getMonth() + 1) + "-" + pad2(x.getDate()); }
+      /* v1.63 · La Historia clínica guarda su instante exacto (ISO en UTC): aquí se pasa a la fecha y la hora de donde está el médico.
+         Cortar el texto adelantaba el día después de las 18:00 en México. Un texto con solo la fecha se queda igual. */
+      function fechaHoraLocal(iso) {
+        const txt = String(iso || ""), x = /T/.test(txt) ? new Date(txt) : null;
+        if (!x || isNaN(x.getTime())) return { fecha: txt.slice(0, 10), hora: "" };
+        return { fecha: fechaLocalStr(x), hora: pad2(x.getHours()) + ":" + pad2(x.getMinutes()) };
+      }
       function addDaysStr(f, n) { const d = new Date(f + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
       function diaSemana(f) { return new Date(f + "T00:00:00Z").getUTCDay(); }
       // Semana de lunes a domingo que contiene la fecha.
@@ -9528,6 +9535,7 @@
           get "buildRecetaPdfDoc"() { return buildRecetaPdfDoc; },
           get "pdfFormato"() { return pdfFormato; },
           get "fechaLocalStr"() { return fechaLocalStr; },
+          get "fechaHoraLocal"() { return fechaHoraLocal; },
           get "clPerfilCitas"() { return clPerfilCitas; },
           get "proximaCitaPx"() { return proximaCitaPx; },
           get "proximaCitaTexto"() { return proximaCitaTexto; },

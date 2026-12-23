@@ -2089,6 +2089,24 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           return pdfS.length === 1 && cieS.length === 1 && propios && jsPdfListo() && window.jspdf.jsPDF.__raCompartir === true &&
             mismoToque && sinEspera && enganchados && window.RACIE10.count() >= 13000;
         });
+        t("171. v1.63 Historia clínica: el Expediente, la gráfica y el PDF usan la fecha y la hora del médico, no las de Greenwich (después de las 6 p. m. salía el día siguiente)", () => {
+          if (!window.RAHC || !window.jspdf) return false;
+          // El texto dice «2026-12-20», pero ese instante cae el 18 o el 19 en cualquier zona horaria: quien corte el texto se equivoca siempre.
+          const iso = "2026-12-20T00:30:00+23:59", x = new Date(iso), dos = (n) => String(n).padStart(2, "0");
+          const fecha = fechaLocalStr(x), hora = dos(x.getHours()) + ":" + dos(x.getMinutes());
+          const noche = new Date(2026, 11, 22, 19, 30), loc = fechaHoraLocal(noche.toISOString());
+          const px = { id: "px_v163", nombres: "Eva", apellidos: "Prueba", edad: 40, sexo: "F", identificacion: { iniciales: "EP" } };
+          const hc = window.RAHC.nuevo({ app: "receta", fichaId: "px_v163", nombre: "Eva Prueba", edad: 40, sexo: "F", folio: "HC-000063", medico: { nombre: "Dr. Uno", cedula: "1234567", domicilio: "Centro" } });
+          hc.folio = "HC-000063"; hc.creada = iso; hc.actualizada = iso;
+          hc.exploracion.signos.peso_kg = 70; hc.exploracion.signos.talla_cm = 170;
+          const src = { hc: { px_v163: hc }, notas: [], recetas: [], estudios: [], refs: [], agenda: [], consents: [], resultados: [] };
+          const ev = buildPatientTimeline("px_v163", "todo", src).find((e) => e.tipoEv === "hc"), pt = extractVitalSeries("px_v163", src)[0];
+          const pdf = buildHcPdfDoc(hc, px, null, "marino", {}).output();
+          return fecha !== "2026-12-20" && loc.fecha === "2026-12-22" && loc.hora === "19:30" &&
+            !!ev && ev.fecha === fecha && ev.hora === hora && ev.ts === x.getTime() && !!pt && pt.fecha === fecha && pt.ts === x.getTime() &&
+            pdf.includes("Fecha: " + fecha) && !pdf.includes("Fecha: 2026-12-20") &&
+            fechaHoraLocal("2026-12-22").fecha === "2026-12-22" && fechaHoraLocal("2026-12-22").hora === "" && fechaHoraLocal("").fecha === "" && fechaHoraLocal(null).fecha === "";
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
