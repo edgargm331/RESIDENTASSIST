@@ -6,7 +6,9 @@
   <meta name="description" content="Iniciar sesión o crear tu cuenta médica en Resident Assist — Privacidad protegida sin guardar contraseñas en el navegador." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png" />
   <title>Resident Assist — Iniciar sesión y Crear cuenta</title>
   <script>
     (function () {
@@ -41,18 +43,17 @@
       --inset: #f3f0ea;
       --text: #1b1814;
       --text-2: #3b352d;
-      --muted: #6f685e;
+      --muted: #665f55;
       --line: rgba(40, 30, 15, 0.10);
       --line-2: rgba(40, 30, 15, 0.17);
       --tint-1: rgba(40, 30, 15, 0.03);
       --tint-2: rgba(40, 30, 15, 0.06);
-      --gold: #b7862c;
-      --gold-2: #d4a74e;
+      --gold: #d6a540;
+      --gold-2: #d6a540;
       --gold-text: #7f5c12;
       --gold-ink: #1a1408;
       --gold-soft: rgba(183, 134, 44, 0.11);
       --gold-line: rgba(183, 134, 44, 0.42);
-      --glow: rgba(214, 165, 64, 0.13);
       --header-bg: rgba(246, 243, 238, 0.88);
       --ok-bg: rgba(34, 139, 94, 0.10);
       --ok-line: rgba(34, 139, 94, 0.28);
@@ -63,11 +64,13 @@
       --shadow: 0 12px 30px rgba(60, 45, 20, 0.07);
       --font: "Commissioner", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --font-display: "Crimson Pro", Georgia, serif;
-      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --mono: var(--font); /* Marca 2.0: solo dos tipografías */
+      --marca-vara: #141312; --marca-serp: #b07e22;
       --gutter: max(16px, calc((100% - 1120px) / 2));
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     body.dark {
+      --marca-vara: #f3efe6; --marca-serp: #d6a540;
       --bg: #0b0b0c;
       --bg-alt: #100f10;
       --card: #141314;
@@ -81,12 +84,11 @@
       --tint-1: rgba(255, 255, 255, 0.03);
       --tint-2: rgba(255, 255, 255, 0.06);
       --gold: #d6a540;
-      --gold-2: #e3b862;
+      --gold-2: #d6a540;
       --gold-text: #d6a540;
       --gold-ink: #1a1408;
       --gold-soft: rgba(214, 165, 64, 0.12);
       --gold-line: rgba(214, 165, 64, 0.42);
-      --glow: rgba(214, 165, 64, 0.10);
       --header-bg: rgba(11, 11, 12, 0.86);
       --ok-bg: rgba(63, 191, 143, 0.10);
       --ok-line: rgba(63, 191, 143, 0.28);
@@ -102,19 +104,13 @@
       margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
       font: 14.5px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(62% 38% at 14% 12%, var(--glow), transparent 72%),
-        radial-gradient(48% 32% at 86% 86%, var(--glow), transparent 74%);
-    }
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; color: inherit; }
     button { cursor: pointer; touch-action: manipulation; }
     h1, h2, h3, h4, p { margin: 0; }
     .hidden { display: none !important; }
     .ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
 
     .top-hd {
       position: sticky; top: 0; z-index: 40;
@@ -125,9 +121,9 @@
       padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px;
     }
     .top-hd-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { width: 32px; height: 32px; border-radius: 9px; flex: none; box-shadow: 0 0 0 1px var(--gold-line); }
-    .brand-name { font-family: var(--font-display); font-size: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand { display: flex; align-items: center; gap: 10px; flex: none; }
+    .brand-sym { width: 26px; height: 35px; flex: none; }
+    .brand-name { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.016em; white-space: nowrap; }
     .hd-actions { display: flex; align-items: center; gap: 6px; flex: none; }
     .hbtn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -137,7 +133,9 @@
     .hbtn:hover { border-color: var(--gold-line); }
     .hbtn-round { width: 36px; padding: 0; }
     @media (max-width: 480px) {
-      .brand-name { font-size: 16.5px; }
+      .brand-name { font-size: 19.5px; }
+      .brand-sym { width: 23px; height: 31px; }
+      .hbtn.solo-ancho { display: none; }
       .hbtn { min-height: 34px; padding: 0 9px; font-size: 11.5px; }
       .hbtn-round { width: 34px; padding: 0; }
     }
@@ -152,7 +150,7 @@
       background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 22px; box-shadow: var(--shadow);
       min-width: 0;
     }
-    .kicker { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold-text); font-weight: 700; }
+    .kicker { display: block; font-size: 13.5px; color: var(--gold-text); font-weight: 600; }
     h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 38px); font-weight: 600; line-height: 1.04; margin-top: 6px; letter-spacing: -0.02em; }
     .muted { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin-top: 8px; }
 
@@ -216,6 +214,7 @@
 </head>
 <body class="dark">
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="ra-simbolo" viewBox="0 0 245.05 328"><path style="fill:var(--marca-vara)" d="M55 118L55 22A22 22 0 0 1 99 22L99 118ZM55 188L55 298A22 22 0 0 0 99 298L99 188Z"/><path style="fill:var(--marca-serp)" d="M112 19L150 19A78 78 0 0 1 150 175L42 175L42 231.28A50.5 50.5 0 0 1 50.5 131L150 131A34 34 0 0 0 150 63L112 63ZM112 189.29A126 126 0 0 1 190.52 233.01L239.9 291.86A22 22 0 0 1 206.2 320.14L156.82 261.29A82 82 0 0 0 112 234Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
   </svg>
@@ -223,13 +222,12 @@
   <header class="top-hd">
     <div class="top-hd-in">
       <a class="brand" href="../inicio/">
-        <img src="../icon.svg" alt="Resident Assist" />
-        <span class="brand-name">Resident Assist · Tu cuenta médica</span>
+        <svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg><span class="brand-name">Resident Assist</span>
       </a>
       <div class="hd-actions">
-        <a class="hbtn" href="../inicio/">Inicio</a>
-        <a class="hbtn" href="../diagnostico/">Diagnóstico ENARM</a>
-        <a class="hbtn" href="../">Panel</a>
+        <a class="hbtn solo-ancho" href="../inicio/">Inicio</a>
+        <a class="hbtn solo-ancho" href="../diagnostico/">Las 5</a>
+        <a class="hbtn" href="../">Abrir las apps</a>
         <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
       </div>
     </div>
@@ -237,8 +235,8 @@
 
   <main>
     <section class="card" id="auth-context-card">
-      <span class="kicker">Cuenta médica · Privacidad protegida</span>
-      <h1>Tu espacio se adapta a tu plan</h1>
+      <span class="kicker">Tu cuenta médica</span>
+      <h1>Tu avance, en todos tus equipos</h1>
       <p class="muted">Entra con un código enviado a tu correo o con Face ID / huella para respaldar tu avance entre teléfono y computadora o activar Consultorio Lite. Tu sesión queda protegida sin guardar contraseñas en el navegador.</p>
 
       <div class="preview-box" id="auth-plan-preview"></div>
@@ -421,7 +419,7 @@
           '</div>' +
           '<p class="muted" style="margin-top:6px">' + esc(plan.tagline) + '</p>' +
           '<ul class="cap-list">' + caps.map(function (c) {
-            return '<li><span class="cap-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.56") + '">' + esc(c.title) + '</span></li>';
+            return '<li><span class="cap-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.8") + '">' + esc(c.title) + '</span></li>';
           }).join("") + '</ul>';
       }
 

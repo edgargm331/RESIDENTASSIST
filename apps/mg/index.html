@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="MG Assist" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <title>MG Assist — Medicina General &amp; Primer Contacto</title>
   <script>
     (function () {
@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.25 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.26 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -726,10 +726,9 @@
   <!-- Sprite SVG -->
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <defs>
-      <linearGradient id="mgBg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#27231c"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
-      <linearGradient id="mgAu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf80"/><stop offset="1" stop-color="#b98a2e"/></linearGradient>
+      <linearGradient id="mgBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1917"/><stop offset="1" stop-color="#0C0C0D"/></linearGradient>
     </defs>
-    <symbol id="i-brand" viewBox="0 0 512 512"><g stroke="none"><rect width="512" height="512" rx="112" fill="url(#mgBg)"/></g><g fill="none" stroke="#f6f1e6" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M168 136v92a88 88 0 0 0 176 0v-92"/><path d="M148 136h40M324 136h40"/><path d="M256 316v42a52 52 0 0 0 104 0v-46"/><circle cx="360" cy="284" r="26" fill="url(#mgAu)" stroke="none"/></g><path d="M108 264h64l24-56 36 108 32-74 22 22h50" fill="none" stroke="url(#mgAu)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-brand" viewBox="0 0 512 512"><g stroke="none"><rect width="512" height="512" rx="112" fill="url(#mgBg)"/><path fill="#F3EFE6" d="M164.5 140L160.1 140L160.1 198.7Q160.1 208.7 164 217.8Q167.7 226.6 174.5 233.4Q181.3 240.2 190.1 243.9Q199.2 247.7 209.2 247.7Q219.1 247.7 228.2 243.9Q237 240.2 243.8 233.4Q250.6 226.6 254.3 217.8Q258.2 208.7 258.2 198.7L258.2 140L253.8 140Q252.1 140 250.5 139.7Q248.9 139.3 247.3 138.7Q245.8 138.1 244.4 137.1Q243 136.2 241.8 135Q240.6 133.8 239.7 132.4Q238.8 131.1 238.1 129.5Q237.5 128 237.1 126.3Q236.8 124.7 236.8 123Q236.8 121.3 237.1 119.7Q237.5 118 238.1 116.5Q238.8 114.9 239.7 113.6Q240.6 112.2 241.8 111Q243 109.8 244.4 108.9Q245.8 107.9 247.3 107.3Q248.9 106.7 250.5 106.3Q252.1 106 253.8 106L275.2 106Q276.9 106 278.5 106.3Q280.1 106.7 281.7 107.3Q283.2 107.9 284.6 108.9Q286 109.8 287.2 111Q288.4 112.2 289.3 113.6Q290.2 114.9 290.9 116.5Q291.5 118 291.9 119.7Q292.2 121.3 292.2 123L292.2 198.7Q292.2 215.6 285.6 231Q279.3 245.9 267.9 257.4Q256.4 268.9 241.5 275.2Q234 278.4 226.2 280L226.2 319.1Q226.2 329.9 230.3 339.7Q234.3 349.2 241.7 356.5Q249 363.8 258.5 367.9Q268.3 372 279.1 372Q289.8 372 299.6 367.9Q309.1 363.8 316.5 356.5Q323.8 349.2 327.8 339.7Q332 329.9 332 319.1L332 309.4Q332 307.7 332.3 306.1Q332.6 304.4 333.3 302.9Q333.9 301.3 334.8 299.9Q335.8 298.6 336.9 297.4Q338.1 296.2 339.5 295.3Q340.9 294.3 342.5 293.7Q344 293 345.6 292.7Q347.3 292.4 349 292.4Q350.6 292.4 352.3 292.7Q353.9 293 355.5 293.7Q357 294.3 358.4 295.3Q359.8 296.2 361 297.4Q362.2 298.6 363.1 299.9Q364 301.3 364.7 302.9Q365.3 304.4 365.6 306.1Q366 307.7 366 309.4L366 319.1Q366 336.8 359.1 352.9Q352.5 368.5 340.5 380.5Q328.5 392.6 312.9 399.2Q296.7 406 279.1 406Q261.4 406 245.2 399.2Q229.6 392.6 217.6 380.5Q205.6 368.5 199 352.9Q192.2 336.8 192.2 319.1L192.2 280Q184.3 278.4 176.8 275.2Q161.9 268.9 150.5 257.4Q139 245.9 132.7 231Q126.1 215.6 126.1 198.7L126.1 123Q126.1 121.3 126.5 119.7Q126.8 118 127.4 116.5Q128.1 114.9 129 113.6Q129.9 112.2 131.1 111Q132.3 109.8 133.7 108.9Q135.1 107.9 136.6 107.3Q138.2 106.7 139.8 106.3Q141.5 106 143.1 106L164.5 106Q166.2 106 167.8 106.3Q169.5 106.7 171 107.3Q172.6 107.9 174 108.9Q175.3 109.8 176.5 111Q177.7 112.2 178.6 113.6Q179.6 114.9 180.2 116.5Q180.9 118 181.2 119.7Q181.5 121.3 181.5 123Q181.5 124.7 181.2 126.3Q180.9 128 180.2 129.5Q179.6 131.1 178.6 132.4Q177.7 133.8 176.5 135Q175.3 136.2 174 137.1Q172.6 138.1 171 138.7Q169.5 139.3 167.8 139.7Q166.2 140 164.5 140Z"/><path fill="#D6A540" d="M312.1 245.3C312.1 224.9 328.6 208.4 349 208.4C369.3 208.4 385.9 224.9 385.9 245.3C385.9 265.7 369.3 282.2 349 282.2C328.6 282.2 312.1 265.7 312.1 245.3Z"/></g></symbol>
     <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14v4M8 18h.01M12 18h.01"/></symbol>
     <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1M2 12h1M12 2v1M12 12v6"/></symbol>
     <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
@@ -770,7 +769,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.25</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.26</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -2321,7 +2320,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.25</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.26</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -2397,7 +2396,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.25</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.26</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -2437,8 +2436,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (161 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (161)</button>
+        <h4>Autodiagnóstico determinístico (162 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (162)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -2630,7 +2629,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.25", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.26", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;

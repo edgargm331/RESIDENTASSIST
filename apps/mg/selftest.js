@@ -698,14 +698,14 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
             return !!m && m.cant === 3 && m.freq === 6 && m.dias === 3 && fx.dailyMg === 6000 && MG_DRUGS.metocarbamol.max === 6000 &&
               !warns.some((x) => /Metocarbamol/.test(x) && /⛔/.test(x));
           }],
-          ["Estilo «Suave»: tarjetas redondeadas, barra inferior flotante y botones en píldora sin cambiar la paleta (v1.5.10)", () => {
+          ["Estilo «Suave»: tarjetas redondeadas, barra inferior flotante y botones en píldora con el oro único de la Marca 2.0 (v1.5.10)", () => {
             const cs = (sel) => { const el = document.querySelector(sel); return el ? getComputedStyle(el) : null; };
             const card = cs(".card"), nav = cs(".bottom-nav"), btn = cs(".btn");
             const gold = getComputedStyle(document.body).getPropertyValue("--gold").trim();
             const wide = window.innerWidth >= 1080;
             return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!btn && parseFloat(btn.borderTopLeftRadius) >= 20 &&
               (wide || (!!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10)) &&
-              gold === (document.body.classList.contains("dark") ? "#d6a540" : "#b7862c");
+              gold === "#d6a540";
           }],
           ["v1.6 DM2: metformina por TFG 45 habitual, 44 reducida (1 tableta), 30 reducida y 29 suspender", () => {
             const a = computeMetforminaTfg(45), b = computeMetforminaTfg(44), c = computeMetforminaTfg(30), d = computeMetforminaTfg(29), e = computeMetforminaTfg(NaN);
@@ -1433,7 +1433,8 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
               fichas = sF; activeFichaId = sA;
               if (rawHc === null) localStorage.removeItem(HC_KEY); else localStorage.setItem(HC_KEY, rawHc);
             }
-          }]
+          }],
+          ["v1.26 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const s = document.getElementById("i-brand"); const marca = !!s && s.querySelectorAll("path").length === 2 && !!document.querySelector('svg.brand-mark use[href="#i-brand"]'); const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; }]
         ];
         return tests;
   }

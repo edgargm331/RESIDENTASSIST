@@ -21,13 +21,13 @@
       currency: "MXN",
       monthlyMxn: 0,
       annualMxn: 0,
-      badge: "100 % Local",
-      tagline: "Todo el trabajo clinico y de estudio en tu dispositivo, sin conexion ni cuenta obligatoria.",
+      badge: "Para empezar",
+      tagline: "Las 21 apps completas en tu teléfono, sin internet y sin cuenta.",
       features: [
-        "21 modulos 100 % sin conexion",
+        "21 apps que funcionan sin internet",
         "Expediente local cifrado",
         "Respaldos cifrados descargables",
-        "Buscador clinico con fuentes, calculadoras y exportacion estandar"
+        "Buscador clínico con fuentes, calculadoras y exportación estándar"
       ],
       entitlements: { syncStudy: false, syncClinical: false, consultorioLite: false },
       recommendedApps: ["mg", "tyo", "urg", "receta", "study", "ritmo"]
@@ -41,11 +41,11 @@
       annualMxn: 1790,
       seasonMxn: 899,
       seasonDays: 180,
-      badge: "Estudio y Examen",
-      tagline: "Sincroniza tu avance de estudio, tarjetas SM-2 y simulacros entre telefono y computadora.",
+      badge: "Para tu examen",
+      tagline: "Tu avance, tus tarjetas de repaso y tus simulacros, iguales en el teléfono y la computadora.",
       features: [
-        "Resident ID + sincronizacion Study/ENARM/USMLE/MIR",
-        "Tarjetas SM-2 entre dispositivos",
+        "Tu cuenta y sincronización de Study, ENARM, USMLE y MIR",
+        "Tarjetas de repaso en todos tus equipos",
         "Todo lo incluido en Gratis Offline"
       ],
       entitlements: { syncStudy: true, syncClinical: false, consultorioLite: false },
@@ -58,12 +58,12 @@
       currency: "MXN",
       monthlyMxn: 299,
       annualMxn: 2690,
-      badge: "Guardia Hospitalaria",
-      tagline: "Sincronizacion privada (solo tu puedes leer tus datos) para tus 15 apps de guardia e Historia Clinica NOM-004.",
+      badge: "Para tu residencia",
+      tagline: "Sincronización privada de tus 15 apps de guardia y tus historias clínicas NOM-004. Solo tú puedes leerlas.",
       features: [
         "Todo ENARM Pro",
-        "Sincronizacion privada de las 15 apps clinicas e Historia Clinica NOM-004",
-        "Respaldo donde solo tu abres tus expedientes y huella digital de notas"
+        "Sincronización privada de las 15 apps clínicas y la Historia Clínica NOM-004",
+        "Respaldo donde solo tú abres tus expedientes y huella digital de notas"
       ],
       entitlements: { syncStudy: true, syncClinical: true, consultorioLite: false },
       recommendedApps: ["tyo", "mi", "cx", "gyo", "urg", "pedi", "uci", "anest"]
@@ -75,12 +75,12 @@
       currency: "MXN",
       monthlyMxn: 499,
       annualMxn: 4490,
-      badge: "Practica Privada",
-      tagline: "Agenda publica /citas/ sin datos clinicos del paciente, consultorio compartido privado, derechos ARCO y vista previa CFDI 4.0 (timbrado y WhatsApp en activacion).",
+      badge: "Para tu consulta",
+      tagline: "Citas en línea, consultorio compartido y derechos ARCO. CFDI 4.0 en vista previa: el timbrado y WhatsApp aún no están activos.",
       features: [
         "Todo Plan Residente",
-        "Agenda publica sin datos clinicos + calendario .ics e importacion cifrada",
-        "Consultorio compartido privado y vista previa CFDI 4.0 (timbrado en activacion)"
+        "Citas en línea sin datos clínicos, con calendario e importación cifrada",
+        "Consultorio compartido privado y vista previa CFDI 4.0 (timbrado aún no activo)"
       ],
       entitlements: { syncStudy: true, syncClinical: true, consultorioLite: true },
       recommendedApps: ["receta", "mg", "ritmo", "tyo", "gyo", "pedi"]
@@ -93,48 +93,48 @@
       minPlan: "free",
       entitlementKey: "",
       actionKind: "scroll_apps",
-      title: "21 modulos clinicos y estudio offline",
-      desc: "Calculadoras auditadas, escalas, CIE-10, DGIS y notas NOM-004 funcionando 100 % en el dispositivo."
+      title: "Las 21 apps clínicas y de estudio, sin internet",
+      desc: "Calculadoras, escalas, CIE-10, catálogos DGIS y notas NOM-004 dentro de tu equipo."
     },
     {
       id: "rag_fhir_local",
       minPlan: "free",
       entitlementKey: "",
       actionKind: "open_fase4",
-      title: "Buscador clinico, calculadoras y exportacion estandar",
-      desc: "Busqueda con citas en 120 temas, calculadoras exactas, exportacion estandar local y huella digital de notas."
+      title: "Buscador clínico, calculadoras y exportación",
+      desc: "Búsqueda con fuentes en 120 temas, exportación estándar y huella digital de tus notas."
     },
     {
       id: "sync_study",
       minPlan: "enarm",
       entitlementKey: "syncStudy",
       actionKind: "open_vault",
-      title: "Sincronizacion Estudio SM-2 (ENARM / USMLE / MIR)",
-      desc: "Respalda y sincroniza tu progreso de Study, ENARM, USMLE y MIR con Resident ID entre dispositivos."
+      title: "Sincronización de estudio (ENARM, USMLE y MIR)",
+      desc: "Respalda y lleva tu avance de Study, ENARM, USMLE y MIR a todos tus equipos."
     },
     {
       id: "sync_clinical",
       minPlan: "residente",
       entitlementKey: "syncClinical",
       actionKind: "open_vault",
-      title: "Sincronizacion Clinica Privada + Huella Digital",
-      desc: "Respaldo cifrado que solo tu puedes abrir para las 15 apps clinicas, Historia Clinica NOM-004 y huella digital de notas (constancia oficial en preparacion)."
+      title: "Sincronización clínica privada",
+      desc: "Respaldo cifrado que solo tú puedes abrir, para las 15 apps clínicas y la Historia Clínica NOM-004, con huella digital de notas (constancia oficial en preparación)."
     },
     {
       id: "consultorio_lite",
       minPlan: "consultorio",
       entitlementKey: "consultorioLite",
       actionKind: "open_citas",
-      title: "Agenda publica /citas/ (.ics) + Importacion",
-      desc: "Enlace publico para pacientes sin datos clinicos, descarga de calendario .ics e importacion directa en Recetario."
+      title: "Citas en línea para tus pacientes",
+      desc: "Un enlace para que reserven sin dar datos clínicos, con calendario y entrada directa al Recetario."
     },
     {
       id: "clinica_cfdi_arco",
       minPlan: "consultorio",
       entitlementKey: "consultorioLite",
       actionKind: "open_fase3",
-      title: "Consultorio Compartido + Derechos ARCO + Vista Previa CFDI",
-      desc: "Accesos compartidos donde Recepcion no ve expedientes clinicos, bitacora NOM-024, ARCO y vista previa CFDI 4.0 (timbrado en activacion)."
+      title: "Consultorio compartido, derechos ARCO y vista previa CFDI",
+      desc: "Recepción trabaja sin ver expedientes. Bitácora NOM-024, ARCO y vista previa CFDI 4.0 (el timbrado aún no está activo)."
     }
   ];
 

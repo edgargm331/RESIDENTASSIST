@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Resident Assist — Plataforma médica 100 % sin conexión en México: 21 módulos gratuitos en tu dispositivo, preparación ENARM, apps de guardia y Consultorio Lite." />
+  <meta name="description" content="Resident Assist. Tu compañero de estudio y guardia: 15 especialidades, ENARM, recetas y expediente en tu teléfono. Gratis y funciona sin internet." />
   <link rel="canonical" href="https://residentassist.app/inicio/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Resident Assist" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:url" content="https://residentassist.app/inicio/" />
-  <meta property="og:title" content="Resident Assist — Plataforma Clínica por Especialidades" />
-  <meta property="og:description" content="Resident Assist — Plataforma médica 100 % sin conexión en México: 21 módulos gratuitos en tu dispositivo, preparación ENARM, apps de guardia y Consultorio Lite." />
+  <meta property="og:title" content="Resident Assist · Tu compañero de estudio y guardia" />
+  <meta property="og:description" content="Tu compañero de estudio y guardia: 15 especialidades, ENARM, recetas y expediente en tu teléfono. Gratis y funciona sin internet." />
   <meta property="og:image" content="https://residentassist.app/img/og-residentassist.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Resident Assist: apps de guardia y consultorio para médicos en México que funcionan sin internet" />
+  <meta property="og:image:alt" content="Resident Assist, tu compañero de estudio y guardia" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="../icon.svg" />
-  <title>Resident Assist — Plataforma Clínica por Especialidades · Inicio</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png" />
+  <title>Resident Assist · Tu compañero de estudio y guardia</title>
   <script>
     (function () {
       try {
@@ -31,233 +33,152 @@
     })();
   </script>
   <style>
-    @font-face {
-      font-family: "Crimson Pro";
-      src: url("../fonts/crimson-pro.woff2") format("woff2");
-      font-weight: 500 700;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Commissioner";
-      src: url("../fonts/commissioner.woff2") format("woff2");
-      font-weight: 400 700;
-      font-style: normal;
-      font-display: swap;
-    }
+    /* Inicio · Marca 2.0 (docs/MARCA.md): una promesa, una acción principal y el producto a la vista */
+    @font-face { font-family: "Crimson Pro"; src: url("../fonts/crimson-pro.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Commissioner"; src: url("../fonts/commissioner.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
     :root {
-      --bg: #f6f3ee;
-      --bg-alt: #efeae2;
-      --card: #ffffff;
-      --card-2: #f3efe8;
-      --inset: #f3f0ea;
-      --text: #1b1814;
-      --text-2: #3b352d;
-      --muted: #6f685e;
-      --line: rgba(40, 30, 15, 0.10);
-      --line-2: rgba(40, 30, 15, 0.17);
-      --tint-1: rgba(40, 30, 15, 0.03);
-      --tint-2: rgba(40, 30, 15, 0.06);
-      --gold: #b7862c;
-      --gold-2: #d4a74e;
-      --gold-text: #7f5c12;
-      --gold-ink: #1a1408;
-      --gold-soft: rgba(183, 134, 44, 0.11);
-      --gold-line: rgba(183, 134, 44, 0.42);
-      --glow: rgba(214, 165, 64, 0.13);
-      --header-bg: rgba(246, 243, 238, 0.88);
-      --ok-bg: rgba(34, 139, 94, 0.10);
-      --ok-line: rgba(34, 139, 94, 0.28);
-      --ok-ink: #1f6b47;
-      --shadow: 0 12px 30px rgba(60, 45, 20, 0.07);
+      --bg: #f6f3ee; --bg-2: #efeae1; --card: #ffffff; --text: #1b1814; --text-2: #4a4338; --muted: #665f55;
+      --line: rgba(40, 30, 15, 0.11); --line-2: rgba(40, 30, 15, 0.19); --tint: rgba(40, 30, 15, 0.045);
+      --gold: #d6a540; --gold-hi: #e0b355; --gold-text: #7a5710; --gold-ink: #1a1408; --gold-soft: rgba(183, 134, 44, 0.13); --gold-line: rgba(183, 134, 44, 0.5);
+      --ok: #1f6b47; --header-bg: rgba(246, 243, 238, 0.9);
+      --marca-vara: #141312; --marca-serp: #b07e22; --marco: #1b1a18; --sombra: 0 30px 60px -24px rgba(60, 45, 20, 0.42);
       --font: "Commissioner", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --font-display: "Crimson Pro", Georgia, serif;
-      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-      --gutter: max(16px, calc((100% - 1160px) / 2));
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --gutter: max(20px, calc((100% - 1160px) / 2)); --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     body.dark {
-      --bg: #0b0b0c;
-      --bg-alt: #100f10;
-      --card: #141314;
-      --card-2: #1b1a1a;
-      --inset: #0b0a0c;
-      --text: #f3f1ee;
-      --text-2: #d9d4cc;
-      --muted: #9a948c;
-      --line: rgba(255, 255, 255, 0.08);
-      --line-2: rgba(255, 255, 255, 0.14);
-      --tint-1: rgba(255, 255, 255, 0.03);
-      --tint-2: rgba(255, 255, 255, 0.06);
-      --gold: #d6a540;
-      --gold-2: #e3b862;
-      --gold-text: #d6a540;
-      --gold-ink: #1a1408;
-      --gold-soft: rgba(214, 165, 64, 0.12);
-      --gold-line: rgba(214, 165, 64, 0.42);
-      --glow: rgba(214, 165, 64, 0.10);
-      --header-bg: rgba(11, 11, 12, 0.86);
-      --ok-bg: rgba(63, 191, 143, 0.10);
-      --ok-line: rgba(63, 191, 143, 0.28);
-      --ok-ink: #9fe3c4;
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+      --bg: #0b0b0c; --bg-2: #111011; --card: #161515; --text: #f3f1ee; --text-2: #cfc9bf; --muted: #a09a90;
+      --line: rgba(255, 255, 255, 0.085); --line-2: rgba(255, 255, 255, 0.16); --tint: rgba(255, 255, 255, 0.04);
+      --gold-text: #d6a540; --gold-soft: rgba(214, 165, 64, 0.13); --gold-line: rgba(214, 165, 64, 0.48);
+      --ok: #9fe3c4; --header-bg: rgba(11, 11, 12, 0.88);
+      --marca-vara: #f3efe6; --marca-serp: #d6a540; --marco: #2a2825; --sombra: 0 34px 70px -26px rgba(0, 0, 0, 0.9);
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
-      font: 14.5px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(62% 38% at 14% 12%, var(--glow), transparent 72%),
-        radial-gradient(48% 32% at 86% 86%, var(--glow), transparent 74%);
-    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
-    h1, h2, h3, h4, p { margin: 0; }
-    .ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    h1, h2, h3, p, ul { margin: 0; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
+    .oro { color: var(--gold-text); }
+    .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    :focus-visible { outline: 2px solid var(--gold-text); outline-offset: 3px; border-radius: 6px; }
 
-    /* Header */
-    .top-hd {
-      position: sticky; top: 0; z-index: 40;
-      background: var(--header-bg);
-      -webkit-backdrop-filter: saturate(170%) blur(18px);
-      backdrop-filter: saturate(170%) blur(18px);
-      border-bottom: 1px solid var(--line);
-      padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px;
-    }
-    .top-hd-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { width: 34px; height: 34px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px var(--gold-line); }
-    .brand-copy { min-width: 0; }
-    .domain-lbl { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .brand-name { font-family: var(--font-display); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ver-pill { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); flex: none; }
-    .hd-nav { display: none; align-items: center; gap: 22px; font-size: 13px; font-weight: 600; color: var(--text-2); }
-    @media (min-width: 860px) { .hd-nav { display: flex; } }
-    .hd-nav a:hover { color: var(--gold-text); }
-    .hd-actions { display: flex; align-items: center; gap: 6px; flex: none; }
-    .hbtn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2);
-      background: var(--tint-1); color: var(--text); font-size: 12.5px; font-weight: 600; white-space: nowrap;
-      transition: transform 0.16s var(--ease), border-color 0.18s var(--ease);
-    }
+    .top-hd { position: sticky; top: 0; z-index: 40; background: var(--header-bg); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px); border-bottom: 1px solid var(--line); padding: calc(env(safe-area-inset-top) + 11px) var(--gutter) 11px; }
+    .top-hd-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; flex: none; }
+    .brand-sym { width: 27px; height: 36px; flex: none; }
+    .brand-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.016em; line-height: 1.1; white-space: nowrap; }
+    .hd-nav { display: none; align-items: center; gap: 26px; font-size: 14.5px; font-weight: 500; color: var(--text-2); }
+    @media (min-width: 940px) { .hd-nav { display: flex; } }
+    .hd-nav a:hover, .foot-links a:hover { color: var(--gold-text); }
+    .hd-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+    .hbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--text); font-size: 14px; font-weight: 600; white-space: nowrap; transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease); }
     .hbtn:hover { border-color: var(--gold-line); }
-    .hbtn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); border-color: transparent; font-weight: 700; }
-    .hbtn-round { width: 38px; padding: 0; }
-    @media (max-width: 520px) {
-      .domain-lbl, .ver-pill { display: none; }
-      .brand img { width: 30px; height: 30px; border-radius: 8px; }
-      .brand-name { font-size: 16.5px; }
-      .hbtn { min-height: 34px; padding: 0 10px; font-size: 11.5px; }
-      .hbtn-round { width: 34px; padding: 0; }
+    .hbtn-round { width: 40px; padding: 0; }
+    @media (max-width: 620px) {
+      .brand-name { font-size: 20px; } .brand-sym { width: 24px; height: 32px; } .brand { gap: 9px; }
+      #nav-register-btn { display: none; } .hbtn { padding: 0 13px; font-size: 13.5px; } .hbtn-round { padding: 0; }
     }
 
-    main { position: relative; z-index: 1; padding-bottom: 44px; }
-    .sec { padding: 30px var(--gutter) 12px; }
-    .kicker { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-text); font-weight: 700; }
-
-    /* Hero */
-    .hero { padding: 28px var(--gutter) 20px; border-bottom: 1px solid var(--line); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
-    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.3fr 0.7fr; } }
-    .hero h1 {
-      font-family: var(--font-display); font-size: clamp(34px, 5.4vw, 60px); font-weight: 600;
-      letter-spacing: -0.025em; line-height: 0.99; margin-top: 10px; max-width: 17ch;
-    }
-    .hero-it { font-style: italic; font-weight: 500; }
-    .hero-sub { font-size: 15.5px; color: var(--text-2); max-width: 56ch; margin-top: 14px; line-height: 1.55; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 46px; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--line-2);
-      background: var(--card); color: var(--text); font-size: 13.5px; font-weight: 700;
-      transition: transform 0.16s var(--ease), border-color 0.18s var(--ease);
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 12px 26px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--text); font-size: 16px; font-weight: 600; line-height: 1.2; text-align: center; transition: transform 0.16s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease); }
     .btn:hover { border-color: var(--gold-line); }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: linear-gradient(90deg, var(--gold-2), var(--gold)); border-color: transparent; color: var(--gold-ink); box-shadow: 0 8px 20px rgba(183, 134, 44, 0.25); }
-    .btn-ghost { background: transparent; border-style: dashed; color: var(--text-2); }
-    .btn-sm { min-height: 38px; padding: 7px 15px; font-size: 12.5px; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--gold); border-color: transparent; color: var(--gold-ink); }
+    .btn-primary:hover { background: var(--gold-hi); }
+    .btn-sm { min-height: 44px; padding: 8px 18px; font-size: 14.5px; }
 
-    .proof-card {
-      background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 20px; box-shadow: var(--shadow);
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
-    }
-    .proof-item { padding: 12px; border-radius: 16px; background: var(--tint-1); border: 1px solid var(--line); }
-    .proof-item b { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--gold-text); line-height: 1.05; }
-    .proof-item span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+    .hero { padding: clamp(34px, 6vw, 78px) var(--gutter) 0; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; align-items: center; }
+    @media (min-width: 940px) { .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 56px; } }
+    .hero h1 { font-size: clamp(42px, 6.1vw, 76px); line-height: 0.98; letter-spacing: -0.028em; max-width: 11ch; }
+    .hero-sub { margin-top: 20px; max-width: 46ch; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.5; color: var(--text-2); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .cta-nota { margin-top: 18px; font-size: 14.5px; color: var(--muted); }
+    .cta-nota a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold-line); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+    .cta-nota a:hover { text-decoration-color: var(--gold); }
+    @media (max-width: 480px) { .cta-row .btn { width: 100%; } }
 
-    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
-    .sec-head h2 { font-family: var(--font-display); font-size: clamp(26px, 3.8vw, 38px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.06; margin-top: 4px; }
+    /* Teléfonos: capturas reales de la app */
+    .tels { position: relative; display: flex; justify-content: center; gap: 0; height: clamp(400px, 43vw, 560px); }
+    .tel { width: clamp(214px, 23vw, 288px); aspect-ratio: 390 / 844; border-radius: 40px; padding: 8px; background: var(--marco); box-shadow: var(--sombra), 0 0 0 1px var(--line-2); flex: none; }
+    .tel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 32px; }
+    .tel-b { margin: 54px 0 0 -46px; }
+    .tel .solo-claro { display: none; } body:not(.dark) .tel .solo-claro { display: block; } body:not(.dark) .tel .solo-oscuro { display: none; }
 
-    /* Pillars */
-    .pillars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    @media (min-width: 760px) { .pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .pillar {
-      background: var(--card); border: 1px solid var(--line-2); border-radius: 24px; padding: 20px;
-      display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
-    }
-    .pillar-num { font-family: var(--mono); font-size: 11px; color: var(--gold-text); font-weight: 700; }
-    .pillar h3 { font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.1; }
-    .pillar p { font-size: 13.5px; color: var(--text-2); line-height: 1.5; }
-    .pillar-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-    .mini-tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--tint-1); border: 1px solid var(--line); color: var(--muted); }
+    .cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); padding: 0 var(--gutter); position: relative; z-index: 1; }
+    .cifras div { padding: 22px 14px 22px 0; }
+    .cifras b { display: block; font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+    .cifras span { display: block; margin-top: 7px; font-size: 14px; line-height: 1.35; color: var(--muted); max-width: 22ch; }
+    @media (min-width: 760px) { .cifras { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cifras div { padding: 30px 20px 30px 0; } }
 
-    /* Billing toggle & Plan cards */
-    .bill-switch {
-      display: inline-flex; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--line-2); gap: 4px; max-width: 100%;
-    }
-    .pill {
-      min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid transparent;
-      background: transparent; color: var(--text-2); font-size: 12.5px; font-weight: 600;
-    }
-    .pill.active { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); font-weight: 700; }
+    .sec { padding: clamp(56px, 7.5vw, 104px) var(--gutter) 0; }
+    .sec-head { max-width: 640px; margin-bottom: 34px; }
+    .sec-head h2 { font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.022em; line-height: 1.04; }
+    .sec-head p { margin-top: 14px; font-size: 17px; color: var(--text-2); }
 
+    .fam { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 40px; padding: 28px 0; border-top: 1px solid var(--line); }
+    @media (min-width: 860px) { .fam { grid-template-columns: 250px minmax(0, 1fr); padding: 34px 0; } }
+    .fam h3 { font-size: 28px; letter-spacing: -0.016em; line-height: 1.1; }
+    .fam > div:first-child p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--text-2); max-width: 40ch; }
+    .aps { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 20px 14px; }
+    @media (max-width: 480px) { .aps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; } }
+    .ap { display: block; }
+    .ap img { display: block; width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2); transition: transform 0.18s var(--ease); }
+    .ap:hover img { transform: translateY(-2px); }
+    .ap span { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; line-height: 1.2; }
+    .ap small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; }
+
+    .cinco { margin: clamp(56px, 7.5vw, 104px) var(--gutter) 0; padding: clamp(30px, 5vw, 60px); border-radius: 32px; background: var(--gold); color: var(--gold-ink); display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: end; }
+    @media (min-width: 860px) { .cinco { grid-template-columns: minmax(0, 1fr) auto; } }
+    .cinco h2 { font-size: clamp(38px, 5.2vw, 64px); letter-spacing: -0.026em; line-height: 0.98; }
+    .cinco p { margin-top: 14px; max-width: 48ch; font-size: 17px; line-height: 1.5; }
+    .cinco .btn { background: #141312; color: #f3efe6; border-color: transparent; }
+    .cinco .btn:hover { background: #2a2723; }
+    .cinco :focus-visible { outline-color: #141312; }
+
+    .bill-switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); gap: 2px; max-width: 100%; margin-top: 20px; }
+    .pill { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 0; background: transparent; color: var(--text-2); font-size: 14px; font-weight: 600; }
+    .pill.active { background: var(--text); color: var(--bg); }
     .plans-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
     @media (min-width: 680px) { .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1080px) { .plans-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .p-card {
-      background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 20px;
-      display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow);
-    }
-    .p-card.featured { border-color: var(--gold-line); background-image: radial-gradient(95% 45% at 50% 0%, var(--gold-soft), transparent 70%); }
-    .p-badge { align-self: flex-start; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); }
-    .p-card h3 { font-family: var(--font-display); font-size: 25px; font-weight: 600; line-height: 1.08; }
-    .p-price { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--gold-text); }
-    .p-tag { font-size: 12.8px; color: var(--text-2); line-height: 1.45; }
-    .p-list { list-style: none; padding: 10px 0 0; margin: 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: var(--text-2); }
-    .p-list li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.38; }
-    .p-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok-ink); }
-    .p-dot.lock { background: var(--tint-2); border-color: var(--line); color: var(--muted); }
-    .p-foot { margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .p-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px 22px 22px; display: flex; flex-direction: column; }
+    .p-card.featured { border-color: var(--gold-line); }
+    .p-badge { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .p-card.featured .p-badge { color: var(--gold-text); }
+    .p-card h3 { margin-top: 4px; font-size: 27px; letter-spacing: -0.016em; line-height: 1.1; }
+    .p-price { margin-top: 12px; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .p-tag { margin-top: 10px; font-size: 14.5px; color: var(--text-2); line-height: 1.5; }
+    .p-list { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-2); line-height: 1.4; }
+    .p-list li { display: flex; align-items: flex-start; gap: 9px; }
+    .p-dot { flex: none; width: 16px; text-align: center; font-weight: 700; color: var(--ok); }
+    .p-dot.lock { color: var(--muted); }
+    .p-foot { margin-top: auto; padding-top: 22px; display: flex; flex-direction: column; gap: 8px; }
     .p-foot .btn { width: 100%; }
+    .p-card:not(.featured) .p-foot .btn-primary { background: transparent; border-color: var(--line-2); color: var(--text); }
+    .p-card:not(.featured) .p-foot .btn-primary:hover { border-color: var(--gold-line); }
 
-    /* Privacy block */
-    .priv-card {
-      background: var(--card); border: 1px solid var(--line-2); border-radius: 26px; padding: 22px;
-      display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; box-shadow: var(--shadow);
-    }
-    @media (min-width: 820px) { .priv-card { grid-template-columns: 1.1fr 0.9fr; } }
-    .priv-list { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: var(--text-2); }
-    .priv-box { padding: 16px; border-radius: 18px; background: var(--tint-1); border: 1px solid var(--line); font-size: 12.8px; color: var(--text-2); line-height: 1.55; }
+    .priv { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 48px; border-top: 1px solid var(--line); }
+    @media (min-width: 860px) { .priv { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .priv article { padding: 26px 0; border-bottom: 1px solid var(--line); }
+    .priv h3 { font-size: 23px; letter-spacing: -0.012em; line-height: 1.15; }
+    .priv p { margin-top: 9px; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+    .legal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px 48px; padding: 34px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+    @media (min-width: 860px) { .legal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .legal strong { color: var(--text); font-weight: 600; }
+    .legal ul { padding-left: 18px; margin-top: 6px; }
 
-    footer {
-      border-top: 1px solid var(--line); background: var(--bg-alt);
-      padding: 26px var(--gutter) calc(34px + env(safe-area-inset-bottom));
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 12.5px; color: var(--muted);
-    }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 600; color: var(--text-2); }
-    .foot-links a:hover { color: var(--gold-text); }
+    footer { margin-top: clamp(56px, 7.5vw, 104px); border-top: 1px solid var(--line); background: var(--bg-2); padding: 40px var(--gutter) calc(44px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 26px 48px; font-size: 14px; color: var(--muted); }
+    footer p { margin-top: 12px; max-width: 46ch; }
+    .foot-links { display: grid; grid-template-columns: repeat(2, auto); gap: 10px 34px; font-weight: 500; color: var(--text-2); }
+    .ver-pill { color: var(--muted); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
   </style>
 </head>
 <body class="dark">
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="ra-simbolo" viewBox="0 0 245.05 328"><path style="fill:var(--marca-vara)" d="M55 118L55 22A22 22 0 0 1 99 22L99 118ZM55 188L55 298A22 22 0 0 0 99 298L99 188Z"/><path style="fill:var(--marca-serp)" d="M112 19L150 19A78 78 0 0 1 150 175L42 175L42 231.28A50.5 50.5 0 0 1 50.5 131L150 131A34 34 0 0 0 150 63L112 63ZM112 189.29A126 126 0 0 1 190.52 233.01L239.9 291.86A22 22 0 0 1 206.2 320.14L156.82 261.29A82 82 0 0 0 112 234Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
@@ -265,25 +186,16 @@
 
   <header class="top-hd">
     <div class="top-hd-in">
-      <a class="brand" href="./">
-        <img src="../icon.svg" alt="Resident Assist" />
-        <div class="brand-copy">
-          <span class="domain-lbl">residentassist.app · México</span>
-          <div class="brand-row"><span class="brand-name">Resident Assist</span><span class="ver-pill">v0.30</span></div>
-        </div>
-      </a>
-      <nav class="header-nav" aria-label="Navegación de inicio" style="display:none">
-      </nav>
+      <a class="brand" href="./"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg><span class="brand-name">Resident Assist</span></a>
       <nav class="hd-nav" aria-label="Navegación de inicio">
-        <a href="#sec-pilares">Módulos</a>
-        <a href="../diagnostico/">Diagnóstico ENARM</a>
-        <a href="#sec-planes">Planes MXN</a>
+        <a href="#sec-pilares">Apps</a>
+        <a href="../diagnostico/">Las 5</a>
+        <a href="#sec-planes">Planes</a>
         <a href="#sec-privacidad">Privacidad</a>
-        <a href="../">Panel Clínico</a>
       </nav>
       <div class="hd-actions">
-        <a class="hbtn" href="../acceso/?modo=login" id="nav-login-btn">Iniciar sesión</a>
-        <a class="hbtn hbtn-primary" href="../acceso/?modo=registro" id="nav-register-btn">Crear cuenta</a>
+        <a class="hbtn" href="../acceso/?modo=login" id="nav-login-btn">Entrar</a>
+        <a class="hbtn" href="../acceso/?modo=registro" id="nav-register-btn">Crear cuenta</a>
         <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
       </div>
     </div>
@@ -293,60 +205,59 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <span class="kicker">01 · ENARM + Guardia Clínica · 100 % sin conexión</span>
-          <h1>Estudia el ENARM y resuelve tu guardia <span class="gold-text hero-it">sin conexión.</span></h1>
-          <p class="hero-sub">Empieza gratis hoy con 21 módulos clínicos y de estudio funcionando en tu teléfono sin internet: <strong>120 temas de especialidad</strong>, <strong>1,708 reactivos ENARM aprobados</strong> y calculadoras de guardia en 15 especialidades. Crea tu cuenta médica solo si deseas respaldar tu avance entre dispositivos.</p>
+          <h1>Tu compañero de estudio y <span class="oro">guardia.</span></h1>
+          <p class="hero-sub">15 especialidades, preparación para el ENARM, recetas y expediente en tu teléfono. Ábrelo una vez con internet y sigue funcionando cuando el hospital se queda sin señal.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" id="cta-hero-diag" href="../diagnostico/">Mini-diagnóstico ENARM · 5 preg. <svg class="ic"><use href="#i-arrow"/></svg></a>
-            <a class="btn" id="cta-hero-register" href="../acceso/?modo=registro">Crear cuenta gratis</a>
-            <a class="btn" id="cta-hero-login" href="../acceso/?modo=login">Iniciar sesión</a>
-            <a class="btn btn-ghost" id="cta-hero-offline" href="../">Entrar sin cuenta (Offline)</a>
+            <a class="btn btn-primary" id="cta-hero-diag" href="../diagnostico/">Haz las 5 de hoy <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn" id="cta-hero-offline" href="../">Abrir las apps</a>
           </div>
+          <p class="cta-nota">Gratis y sin registro. ¿Quieres guardar tu avance? <a id="cta-hero-register" href="../acceso/?modo=registro">Crea tu cuenta</a> o <a id="cta-hero-login" href="../acceso/?modo=login">inicia sesión</a>.</p>
         </div>
-        <div class="proof-card" aria-label="Resumen de capacidades">
-          <div class="proof-item"><b>120</b><span>Temas de especialidad en Study</span></div>
-          <div class="proof-item"><b>1,708</b><span>Reactivos ENARM aprobados</span></div>
-          <div class="proof-item"><b>21</b><span>Módulos activos sin internet</span></div>
-          <div class="proof-item"><b>Privado</b><span>Solo tú abres tus expedientes</span></div>
+        <div class="tels">
+          <div class="tel"><img class="solo-oscuro" src="../img/pantallas/hub-oscuro.webp" alt="Pantalla de inicio de Resident Assist con tus apps" width="390" height="844" /><img class="solo-claro" src="../img/pantallas/hub-claro.webp" alt="Pantalla de inicio de Resident Assist con tus apps" width="390" height="844" loading="lazy" /></div>
+          <div class="tel tel-b"><img class="solo-oscuro" src="../img/pantallas/mg-oscuro.webp" alt="MG Assist con sus escalas de consulta" width="390" height="844" /><img class="solo-claro" src="../img/pantallas/mg-claro.webp" alt="MG Assist con sus escalas de consulta" width="390" height="844" loading="lazy" /></div>
         </div>
       </div>
+    </section>
+
+    <section class="cifras" aria-label="Resident Assist en cifras">
+      <div><b>15</b><span>especialidades con escalas, dosis y notas</span></div>
+      <div><b>1,708</b><span>reactivos ENARM aprobados, con explicación</span></div>
+      <div><b>120</b><span>temas de especialidad con fuentes citadas</span></div>
+      <div><b>$0</b><span>para usar las 21 apps en tu teléfono</span></div>
     </section>
 
     <section class="sec" id="sec-pilares">
       <div class="sec-head">
-        <div>
-          <span class="kicker">02 · Propuesta verificable hoy</span>
-          <h2>Diseñado primero para ENARM y guardias sin señal</h2>
-        </div>
+        <h2>Una app para cada momento de tu día</h2>
+        <p>Por el color sabes para qué es: negro para la guardia, papel para estudiar y dorado para tu consultorio.</p>
       </div>
-      <div class="pillars">
-        <article class="pillar">
-          <span class="pillar-num">PILAR 01 · ENARM Y RESIDENT STUDY</span>
-          <h3>Contenido auditado y repaso SM-2</h3>
-          <p>120 temas de especialidad en Study con buscador clínico con fuentes citadas y 1,708 reactivos ENARM aprobados (547 casos clínicos) + 1,146 perlas de repaso inteligente.</p>
-          <div class="pillar-tags"><span class="mini-tag">120 temas Study</span><span class="mini-tag">1,708 reactivos aprobados</span><span class="mini-tag">1,146 perlas aprobadas</span></div>
-        </article>
-        <article class="pillar">
-          <span class="pillar-num">PILAR 02 · GUARDIA HOSPITALARIA</span>
-          <h3>15 especialidades siempre offline</h3>
-          <p>Dosis pediátricas mg/kg → mL, infusiones críticas, gasometría, trauma, obstetricia y primer contacto con escalas determinísticas, CIE-10 OMS, DGIS y notas NOM-004.</p>
-          <div class="pillar-tags"><span class="mini-tag">Sin internet en piso</span><span class="mini-tag">Anonimizado IA</span><span class="mini-tag">Escriba 1.1</span></div>
-        </article>
-        <article class="pillar">
-          <span class="pillar-num">PILAR 03 · RECETARIO Y CONSULTORIO PRIVADO</span>
-          <h3>Expediente cifrado y agenda en línea</h3>
-          <p>Recetario sin internet con 403 genéricos, 65 plantillas Art. 29–30 RIS, exportación de notas estándar, agenda en /citas/ con recordatorio de calendario sin datos clínicos del paciente y consultorio compartido seguro.</p>
-          <div class="pillar-tags"><span class="mini-tag">Expediente protegido</span><span class="mini-tag">Agenda sin datos clínicos</span><span class="mini-tag">Derechos ARCO</span></div>
-        </article>
+      <div class="fam">
+        <div><h3>Guardia</h3><p>Escalas, dosis con tope, infusiones, recetas y notas NOM-004 de tu especialidad.</p></div>
+        <div class="aps"><a class="ap" href="../apps/mg/"><img src="../apps/mg/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>MG</span><small>Medicina General</small></a><a class="ap" href="../apps/mi/"><img src="../apps/mi/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>MI</span><small>Medicina Interna</small></a><a class="ap" href="../apps/pedi/"><img src="../apps/pedi/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Pedi</span><small>Pediatría</small></a><a class="ap" href="../apps/gyo/"><img src="../apps/gyo/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>GyO</span><small>Ginecología y Obstetricia</small></a><a class="ap" href="../apps/cx/"><img src="../apps/cx/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Cx</span><small>Cirugía General</small></a><a class="ap" href="../apps/tyo/"><img src="../apps/tyo/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>TyO</span><small>Traumatología</small></a><a class="ap" href="../apps/urg/"><img src="../apps/urg/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Urg</span><small>Urgencias</small></a><a class="ap" href="../apps/anest/"><img src="../apps/anest/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Anest</span><small>Anestesiología</small></a><a class="ap" href="../apps/uci/"><img src="../apps/uci/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>UCI</span><small>Medicina Crítica</small></a><a class="ap" href="../apps/psiq/"><img src="../apps/psiq/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Psiq</span><small>Psiquiatría</small></a><a class="ap" href="../apps/geri/"><img src="../apps/geri/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Geri</span><small>Geriatría</small></a><a class="ap" href="../apps/orl/"><img src="../apps/orl/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>ORL</span><small>Otorrinolaringología</small></a><a class="ap" href="../apps/oftalmo/"><img src="../apps/oftalmo/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Oftalmo</span><small>Oftalmología</small></a><a class="ap" href="../apps/radio/"><img src="../apps/radio/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Radio</span><small>Radiología</small></a><a class="ap" href="../apps/derma/"><img src="../apps/derma/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Derma</span><small>Dermatología</small></a></div>
       </div>
+      <div class="fam">
+        <div><h3>Estudio</h3><p>Casos seriados, simulacros y repaso espaciado para tu residencia y tu examen.</p></div>
+        <div class="aps"><a class="ap" href="../apps/study/"><img src="../apps/study/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Study</span><small>Temas y videoclases R1–R4</small></a><a class="ap" href="../apps/enarm/"><img src="../apps/enarm/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>ENARM</span><small>1,708 reactivos aprobados</small></a><a class="ap" href="../apps/usmle/"><img src="../apps/usmle/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>USMLE</span><small>Step 1 y Step 2 CK</small></a><a class="ap" href="../apps/mir/"><img src="../apps/mir/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>MIR</span><small>Convocatoria 2026</small></a></div>
+      </div>
+      <div class="fam">
+        <div><h3>Consultorio</h3><p>Recetas en PDF, expediente protegido con tu PIN, agenda y tu rol de guardias.</p></div>
+        <div class="aps"><a class="ap" href="../apps/receta/"><img src="../apps/receta/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Recetario</span><small>Recetas, expediente y agenda</small></a><a class="ap" href="../apps/ritmo/"><img src="../apps/ritmo/icon.svg" alt="" width="52" height="52" loading="lazy" /><span>Ritmo</span><small>Guardias, semana y rutinas</small></a></div>
+      </div>
+    </section>
+
+    <section class="cinco">
+      <div>
+        <h2>¿Hacemos las 5?</h2>
+        <p>Cinco preguntas tipo ENARM al día, con explicación y referencia. Elige tu área y rétate con un colega.</p>
+      </div>
+      <a class="btn" href="../diagnostico/">Empezar <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
 
     <section class="sec" id="sec-planes">
       <div class="sec-head">
-        <div>
-          <span class="kicker">03 · Planes en pesos mexicanos (MXN)</span>
-          <h2>Comienza gratis offline; activa nube cuando la necesites</h2>
-        </div>
+        <h2>Empieza gratis. Paga solo por la nube.</h2>
+        <p>Las 21 apps son gratis en tu teléfono. Los planes agregan sincronización entre equipos y herramientas de consultorio.</p>
         <div class="bill-switch" role="group" aria-label="Periodo de facturación">
           <button type="button" class="pill active" id="btn-bill-month">Mensual</button>
           <button type="button" class="pill" id="btn-bill-year">Anual (ahorra ~25 %)</button>
@@ -357,48 +268,37 @@
     </section>
 
     <section class="sec" id="sec-privacidad">
-      <div class="sec-head">
-        <div>
-          <span class="kicker">04 · Privacidad LFPDPPP y transparencia regulatoria</span>
-          <h2>Diseñado para proteger al médico y al paciente</h2>
-        </div>
+      <div class="sec-head"><h2>Tus pacientes son tuyos</h2></div>
+      <div class="priv">
+        <article><h3>Nadie más los lee</h3><p>Los expedientes se protegen con tu clave en tu equipo antes de respaldarse. Ni siquiera el servidor puede abrirlos.</p></article>
+        <article><h3>Recepción sin acceso clínico</h3><p>En consultorios compartidos, recepción mueve horarios y citas sin ver diagnósticos, recetas ni notas.</p></article>
+        <article><h3>Claridad normativa</h3><p>La exportación y la huella digital de tus notas trabajan en tu equipo. No sustituyen una certificación NOM-024 ni una constancia oficial.</p></article>
       </div>
-      <div class="priv-card">
-        <div>
-          <h3 style="font-family:var(--font-display);font-size:24px;font-weight:600">Privacidad clínica blindada</h3>
-          <ul class="priv-list">
-            <li><strong>Cero expedientes legibles en servidor:</strong> tus pacientes y notas se protegen con tu llave personal en tu dispositivo antes de respaldarse; ni siquiera el servidor puede leerlos.</li>
-            <li><strong>Recepción sin acceso clínico:</strong> en consultorios compartidos, recepción administra horarios y citas sin ver diagnósticos, recetas ni notas médicas.</li>
-            <li><strong>Transparencia normativa:</strong> la exportación estándar y la huella digital de tus notas operan en tu equipo y no sustituyen certificación NOM-024 ni constancia oficial ante autoridad mientras no se integre un tercero acreditado.</li>
+      <div class="legal">
+        <div id="sec-proximamente"><strong>Próximamente (en preparación, aún no activo)</strong>
+          <ul>
+            <li>Facturación CFDI 4.0 timbrada. Hoy es solo vista previa en tu equipo.</li>
+            <li>Recordatorios automáticos por WhatsApp. Hoy descargas la cita a tu calendario.</li>
+            <li>Constancia oficial con proveedor acreditado NOM-151. Hoy es huella digital en tu equipo.</li>
           </ul>
-          <div class="priv-box" id="sec-proximamente" style="margin-top:14px">
-            <strong>Próximamente (en preparación — aún no activo):</strong>
-            <ul class="priv-list" style="margin-top:6px">
-              <li>Facturación CFDI 4.0 timbrada (hoy solo vista previa en tu equipo).</li>
-              <li>Recordatorios automáticos por WhatsApp (hoy descarga calendario `.ics`).</li>
-              <li>Constancia oficial con proveedor acreditado NOM-151 (hoy huella digital local).</li>
-            </ul>
-          </div>
         </div>
-        <div class="priv-box">
-          <strong>Responsable legal (LFPDPPP):</strong><br/>
-          Dr. Edgar Leonardo Garduño Martínez<br/>
-          Calle Álvaro Obregón 366, Moroleón, Guanajuato, México<br/>
-          Contacto ARCO: <strong>edgargm331@gmail.com</strong> · Tel. <strong>442 506 2370</strong><br/><br/>
-          Herramienta de apoyo documental y educativo. No sustituye el juicio clínico ni constituye dispositivo médico.
-        </div>
+        <div><strong>Responsable de los datos (LFPDPPP)</strong><br/>Dr. Edgar Leonardo Garduño Martínez<br/>Calle Álvaro Obregón 366, Moroleón, Guanajuato, México<br/>Derechos ARCO: <strong>edgargm331@gmail.com</strong> · Tel. <strong>442 506 2370</strong><br/><br/>Herramienta de apoyo documental y educativo. No sustituye el juicio clínico ni constituye dispositivo médico.</div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div>Resident Assist · v0.30 · Hecho en México · Uso 100 % offline gratuito en un dispositivo</div>
+    <div>
+      <a class="brand" href="./"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg><span class="brand-name">Resident Assist</span></a>
+      <p>Hecho en México por un médico, para médicos. <span class="ver-pill">v0.31</span></p>
+    </div>
     <div class="foot-links">
-      <a href="../diagnostico/">Mini-diagnóstico ENARM</a>
-      <a href="../">Abrir Panel Clínico</a>
+      <a href="../diagnostico/">Las 5 de hoy</a>
+      <a href="../">Abrir las apps</a>
       <a href="../acceso/?modo=login">Iniciar sesión</a>
       <a href="../acceso/?modo=registro">Crear cuenta</a>
-      <a href="../citas/">Portal público de citas</a>
+      <a href="../citas/">Citas en línea</a>
+      <a href="#sec-privacidad">Privacidad</a>
     </div>
   </footer>
 
@@ -447,7 +347,7 @@
             ? '<a class="btn btn-primary btn-sm" href="../acceso/?modo=registro&plan=free" data-plan-cta="free">Crear cuenta gratis</a><a class="btn btn-sm" href="../">Entrar sin cuenta</a>'
             : '<a class="btn btn-primary btn-sm" href="' + ctaHref + '" data-plan-cta="' + esc(p.id) + '">' + (interval === "season" && p.seasonMxn ? "Elegir Pase Temporada ($899)" : ("Elegir " + esc(p.name))) + '</a>';
           var capItems = caps.map(function (c) {
-            return '<li><span class="p-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.58") + '">' + esc(c.title) + '</span></li>';
+            return '<li><span class="p-dot' + (c.unlocked ? "" : " lock") + '">' + (c.unlocked ? "✓" : "·") + '</span><span style="' + (c.unlocked ? "" : "opacity:0.8") + '">' + esc(c.title) + '</span></li>';
           }).join("");
           return '<article class="p-card' + featured + '" data-landing-plan="' + esc(p.id) + '">' +
             '<span class="p-badge">' + esc(p.badge) + '</span>' +

@@ -269,7 +269,7 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           !Array.from(document.scripts).some((s) => !s.src && s.textContent.indexOf('await t("01. Configuración: prefijo ra_v1_enarm_') >= 0));
         await t("76. El pie muestra el total de casos y distingue los reactivos en revisión", () => {
           const pie = (document.querySelector(".app-foot") || {}).textContent || "";
-          return /v1\.23/.test(pie) && /779 casos/.test(pie) && /2,204 reactivos \(496 en revisión\)/.test(pie) && /1,146 perlas aprobadas/.test(pie);
+          return /v1\.24/.test(pie) && /779 casos/.test(pie) && /2,204 reactivos \(496 en revisión\)/.test(pie) && /1,146 perlas aprobadas/.test(pie);
         });
         await t("77. Hoy separa el banco aprobado de los volúmenes 6–10 opcionales", () => {
           renderHoy();
@@ -327,7 +327,8 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
             return p.length === 14 && dia("2026-12-22") === "guardia" && dia("2026-12-23") === "posguardia" && dia("2026-12-26") === "libre" && dia("2026-12-27") === "libre" && dia("2026-12-30") === "libre" && dia("2027-01-03") === "guardia";
           } finally { store.removeItem("tyo_rol_v60"); }
         });
-        await t("83. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("83. v1.24 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const s = document.getElementById("i-brand"); const marca = !!s && s.querySelectorAll("path").length === 2 && !!document.querySelector('svg.brand-mark use[href="#i-brand"]'); const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; });
+        await t("84. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;

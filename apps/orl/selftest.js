@@ -501,14 +501,14 @@ window.RA_SELFTEST["orl"] = function (__raAmbito) {
               raBuildBorrador({ ficha: null, items: its, ctx: ctx, blocked: true }) === null && raBuildBorrador({ ficha: null, items: [], ctx: ctx, blocked: false }) === null &&
               raRecetarioEnabled({ items: its, blocked: false }) === true && raRecetarioEnabled({ items: its, blocked: true }) === false && raRecetarioEnabled({ items: [], blocked: false }) === false;
           }],
-          ["Estilo «Suave»: tarjetas redondeadas, barra inferior flotante y botones en píldora sin cambiar la paleta (v1.5)", () => {
+          ["Estilo «Suave»: tarjetas redondeadas, barra inferior flotante y botones en píldora con el oro único de la Marca 2.0 (v1.5)", () => {
             const cs = (sel) => { const el = document.querySelector(sel); return el ? getComputedStyle(el) : null; };
             const card = cs(".card"), nav = cs(".bottom-nav"), btn = cs(".btn");
             const gold = getComputedStyle(document.body).getPropertyValue("--gold").trim();
             const wide = window.innerWidth >= 1080;
             return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!btn && parseFloat(btn.borderTopLeftRadius) >= 20 &&
               (wide || (!!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10)) &&
-              gold === (document.body.classList.contains("dark") ? "#d6a540" : "#b7862c");
+              gold === "#d6a540";
           }],
           ["Dosis pediátricas canónicas: amoxicilina OMA tope 2,000 mg por toma y paracetamol tope 1,000 mg por toma (v1.6)", () => {
             return pediDose(30, 45, 2000) === 1350 && pediDose(50, 45, 2000) === 2000 &&
@@ -690,7 +690,8 @@ window.RA_SELFTEST["orl"] = function (__raAmbito) {
           ["v1.28 Accesibilidad: la nota y la propuesta de la IA tienen nombre para lector de pantalla (no se ven al abrir)", () => {
             const esperado = {"nota-output": "Nota clínica generada", "ai-diff-proposed": "Propuesta de la IA"};
             return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
-          }]
+          }],
+          ["v1.29 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const s = document.getElementById("i-brand"); const marca = !!s && s.querySelectorAll("path").length === 2 && !!document.querySelector('svg.brand-mark use[href="#i-brand"]'); const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; }]
         ];
         return tests;
   }

@@ -7,9 +7,9 @@
   --border: rgba(40, 30, 15, 0.11);
   --primary-h: 39;
   --primary-s: 61%;
-  --primary-l: 45%;
-  --primary: #b7862c;
-  --primary-dark: #9c7021;
+  --primary-l: 55%;
+  --primary: #d6a540;
+  --primary-dark: #d6a540;
   --primary-fg: #1a1408;
   --accent: rgba(183, 134, 44, 0.12);
   --accent-fg: #7f5c12;
@@ -18,8 +18,8 @@
   --destructive-soft: rgba(200, 50, 50, 0.10);
   --shadow-surface: 0 1px 2px rgba(60, 45, 20, 0.04), 0 10px 26px -14px rgba(60, 45, 20, 0.10);
   --shadow-dock: 0 12px 36px -14px rgba(40, 30, 15, 0.22);
-  --shadow-fab: 0 16px 32px -10px rgba(183, 134, 44, 0.45);
-  --shadow-now: 0 20px 44px -18px rgba(183, 134, 44, 0.34);
+  --shadow-fab: 0 10px 24px -10px rgba(40, 30, 15, 0.38);
+  --shadow-now: 0 18px 38px -20px rgba(40, 30, 15, 0.34);
   --font-display: "Crimson Pro", Georgia, "Times New Roman", serif;
   --font-sans: "Commissioner", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -34,15 +34,15 @@
   --border: rgba(255, 255, 255, 0.08);
   --primary-l: 55%;
   --primary: #d6a540;
-  --primary-dark: #e3b862;
+  --primary-dark: #d6a540;
   --accent: rgba(214, 165, 64, 0.13);
   --accent-fg: #d6a540;
   --destructive: #e5484d;
   --destructive-soft: rgba(229, 72, 77, 0.14);
   --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.28), 0 14px 32px -14px rgba(0, 0, 0, 0.48);
   --shadow-dock: 0 16px 40px -12px rgba(0, 0, 0, 0.72);
-  --shadow-fab: 0 16px 32px -10px rgba(214, 165, 64, 0.42);
-  --shadow-now: 0 22px 44px -18px rgba(214, 165, 64, 0.32);
+  --shadow-fab: 0 12px 26px -10px rgba(0, 0, 0, 0.72);
+  --shadow-now: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -52,10 +52,6 @@ html.dark { color-scheme: dark; }
 body {
   font-family: var(--font-sans);
   background-color: var(--bg);
-  background-image:
-    radial-gradient(640px 360px at 88% -8%, rgba(214, 165, 64, 0.11), transparent 65%),
-    radial-gradient(520px 320px at 8% 4%, rgba(214, 165, 64, 0.06), transparent 60%);
-  background-attachment: fixed;
   color: var(--fg);
   min-height: 100dvh;
   -webkit-tap-highlight-color: transparent;
@@ -1962,3 +1958,12 @@ input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-dat
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* v2.1 · Marca 2.0 (docs/MARCA.md): la letra del logotipo es para títulos; botones, pestañas, etiquetas y datos van en Commissioner */
+.eyebrow, .today-pill, .now-badge, .act-title, .dashed-btn, .routine-name, .apply-pill, .scene-name, .dock-tab,
+.btn-primary, .btn-soft, .btn-ghost, .btn-danger-ghost, .btn-outline-pill, .btn-focus-main, .btn-focus-done, .month-cal-btn {
+  font-family: var(--font-sans);
+}
+.eyebrow { letter-spacing: 0.08em; }
+.dock-tab { font-size: 10.5px; letter-spacing: 0; }
+:root:not(.dark) .act-check:hover { color: var(--accent-fg); }

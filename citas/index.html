@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Reservar cita · Consultorio Lite · Resident Assist</title>
+  <title>Reservar cita · Resident Assist</title>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" />
-  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png" />
   <script>
     (function () {
       try {
@@ -29,7 +31,7 @@
       --text-2: #4b4338;
       --muted: #6f6659;
       --line: rgba(45, 34, 15, 0.12);
-      --gold: #b7862c;
+      --gold: #d6a540;
       --gold-text: #8a6016;
       --gold-soft: rgba(183, 134, 44, 0.14);
       --gold-line: rgba(183, 134, 44, 0.42);
@@ -41,9 +43,11 @@
       --danger-ink: #a32c2c;
       --font-display: "Crimson Pro", Georgia, serif;
       --font-sans: "Commissioner", system-ui, -apple-system, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --mono: var(--font-sans); /* Marca 2.0: solo dos tipografías */
+      --marca-vara: #141312; --marca-serp: #b07e22;
     }
     body.dark {
+      --marca-vara: #f3efe6; --marca-serp: #d6a540;
       --bg: #0b0b0c;
       --bg-alt: #111114;
       --card: #141314;
@@ -68,11 +72,11 @@
     .top { border-bottom: 1px solid var(--line); background: var(--bg-alt); padding: 14px 16px; }
     .top-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+    .brand-sym { width: 24px; height: 32px; flex: none; }
     .brand-t { font-family: var(--font-display); font-size: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
-    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-text); font-weight: 700; }
+    .kicker { display: block; font-size: 13.5px; color: var(--gold-text); font-weight: 600; }
     h1 { font-family: var(--font-display); font-size: clamp(24px, 4vw, 32px); margin: 4px 0 6px; line-height: 1.1; }
     .muted { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 0; }
     .slots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
@@ -100,34 +104,34 @@
   </style>
 </head>
 <body class="dark">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="ra-simbolo" viewBox="0 0 245.05 328"><path style="fill:var(--marca-vara)" d="M55 118L55 22A22 22 0 0 1 99 22L99 118ZM55 188L55 298A22 22 0 0 0 99 298L99 188Z"/><path style="fill:var(--marca-serp)" d="M112 19L150 19A78 78 0 0 1 150 175L42 175L42 231.28A50.5 50.5 0 0 1 50.5 131L150 131A34 34 0 0 0 150 63L112 63ZM112 189.29A126 126 0 0 1 190.52 233.01L239.9 291.86A22 22 0 0 1 206.2 320.14L156.82 261.29A82 82 0 0 0 112 234Z"/></symbol></svg>
   <header class="top">
     <div class="top-in">
       <div class="brand">
-        <img src="../icon.svg" alt="Resident Assist" />
-        <span class="brand-t">Consultorio Lite · Citas</span>
+        <svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg><span class="brand-t">Citas en línea</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <button type="button" class="btn" id="btn-citas-theme" style="min-height:36px;padding:6px 12px;font-size:12.5px">Tema</button>
-        <a href="../" class="btn" style="min-height:36px;padding:6px 12px;font-size:12.5px">Hub</a>
+        <a href="../" class="btn" style="min-height:36px;padding:6px 12px;font-size:12.5px">Soy médico</a>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="card">
-      <span class="kicker">Agenda pública · LFPDPPP</span>
+      <span class="kicker">Reserva tu cita</span>
       <h1 id="doc-name">Consultorio médico</h1>
       <p class="muted" id="doc-meta">Cargando disponibilidad...</p>
       <div id="citas-alert"></div>
     </section>
 
     <section class="card" id="sec-booking-form">
-      <span class="kicker">1 · Elige fecha y horario</span>
+      <span class="kicker">1. Elige fecha y horario</span>
       <label class="field">Fecha de cita<input type="date" id="citas-date" /></label>
       <div class="slots-grid" id="citas-slots"></div>
 
       <div style="margin-top:16px">
-        <span class="kicker">2 · Datos mínimos de contacto</span>
+        <span class="kicker">2. Tus datos de contacto</span>
         <div class="alert" style="margin-top:8px">
           <strong>Privacidad LFPDPPP:</strong> Por tu seguridad, <strong>no escribas diagnósticos, síntomas, medicamentos ni datos clínicos</strong> aquí. Solo se envía tu nombre/alias y contacto operativo.
         </div>
@@ -235,8 +239,8 @@
       function sinCliente() {
         if (!slug || !client) {
           $("doc-meta").textContent = slug
-            ? "Usa el enlace público oficial compartido por tu médico (?doc=...)."
-            : "Abre esta página desde el enlace público compartido por tu médico (?doc=...).";
+            ? "Usa el enlace que te compartió tu médico."
+            : "Abre esta página desde el enlace que te compartió tu médico.";
           $("sec-booking-form").classList.add("hidden");
           return true;
         }

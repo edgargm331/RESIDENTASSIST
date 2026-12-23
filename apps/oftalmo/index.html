@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="Oftalmo Assist" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <title>Oftalmo Assist — Oftalmología &amp; Urgencias Oculares</title>
   <script>
     (function () {
@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Oftalmo Assist v1.27 · Tema "Base44" (Núcleo Resident Assist)
+       Oftalmo Assist v1.28 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -628,10 +628,9 @@
   <!-- Sprite SVG -->
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <defs>
-      <linearGradient id="ofBg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#27231c"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
-      <linearGradient id="ofAu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf80"/><stop offset="1" stop-color="#b98a2e"/></linearGradient>
+      <linearGradient id="ofBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1917"/><stop offset="1" stop-color="#0C0C0D"/></linearGradient>
     </defs>
-    <symbol id="i-brand" viewBox="0 0 512 512"><g stroke="none"><rect width="512" height="512" rx="112" fill="url(#ofBg)"/></g><g fill="none" stroke="#f6f1e6" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M64 256s72-120 192-120 192 120 192 120-72 120-192 120S64 256 64 256Z"/></g><circle cx="256" cy="256" r="72" fill="url(#ofAu)"/><circle cx="256" cy="256" r="28" fill="#0b0b0c"/></symbol>
+    <symbol id="i-brand" viewBox="0 0 512 512"><g stroke="none"><rect width="512" height="512" rx="112" fill="url(#ofBg)"/><path fill="#F3EFE6" d="M108.2 247.6Q136.1 198.1 174.9 173.4Q193.6 161.4 214.4 155.5Q234.4 149.8 256 149.8Q277.6 149.8 297.6 155.5Q318.4 161.4 337.1 173.4Q375.9 198.1 403.8 247.6Q404.9 249.6 405.4 251.7Q406 253.8 406 256Q406 258.2 405.4 260.3Q404.9 262.4 403.8 264.4Q375.9 313.9 337.1 338.6Q318.4 350.6 297.6 356.5Q277.6 362.2 256 362.2Q234.4 362.2 214.4 356.5Q193.6 350.6 174.9 338.6Q136.1 313.9 108.2 264.4Q107.1 262.4 106.6 260.3Q106 258.2 106 256Q106 253.8 106.6 251.7Q107.1 249.6 108.2 247.6ZM142.7 256Q164.8 291.8 193.2 310Q221.6 328.2 256 328.2Q290.4 328.2 318.8 310Q347.2 291.8 369.3 256Q347.2 220.2 318.8 202Q290.4 183.8 256 183.8Q221.6 183.8 193.2 202Q164.8 220.2 142.7 256Z"/><path fill="#D6A540" d="M209 256C209 230 230 209 256 209C282 209 303 230 303 256C303 282 282 303 256 303C230 303 209 282 209 256ZM239 256C239 265.4 246.6 273 256 273C265.4 273 273 265.4 273 256C273 246.6 265.4 239 256 239C246.6 239 239 246.6 239 256Z"/></g></symbol>
     <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14v4M8 18h.01M12 18h.01"/></symbol>
     <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1M2 12h1M12 2v1M12 12v6"/></symbol>
     <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
@@ -673,7 +672,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Oftalmología</span>
-        <h1>Oftalmo Assist <span class="spec-pill">v1.27</span></h1>
+        <h1>Oftalmo Assist <span class="spec-pill">v1.28</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1344,7 +1343,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Oftalmo Assist v1.27</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Oftalmo Assist v1.28</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1424,7 +1423,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.27</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.28</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1464,8 +1463,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="selftest-title">Autodiagnóstico determinístico (102 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (102)</button>
+        <h4 id="selftest-title">Autodiagnóstico determinístico (103 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (103)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1582,7 +1581,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → OFTALMO ASSIST)
       ======================================================= */
-      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.27", prefix: "ra_v1_" };
+      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.28", prefix: "ra_v1_" };
       const BRIDGE_SPECIALTY = "oftalmologia";
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";

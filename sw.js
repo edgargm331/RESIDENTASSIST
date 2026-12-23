@@ -1,10 +1,10 @@
 // sw.js — Service Worker Offline-First para Resident Assist (residentassist.app)
-const CACHE_NAME = "resident-assist-hub-v0.39";
+const CACHE_NAME = "resident-assist-hub-v0.40";
 // La página obligatoria es "./": Cloudflare redirige "./index.html" y una página redirigida no abre desde la caché.
 const CORE_ASSETS = ["./"];
 // Los íconos que pinta el Hub (los de /apps/ no se guardaban y sin internet salían rotos)
 const ICONOS = ["anest", "cx", "derma", "enarm", "geri", "gyo", "mg", "mi", "mir", "oftalmo", "orl", "pedi", "psiq", "radio", "receta", "ritmo", "study", "uci", "urg", "usmle"].map((id) => "./apps/" + id + "/icon.svg");
-const OPTIONAL_ASSETS = [...ICONOS, "./index.html", "./manifest.json", "./icon.svg", "./img/tyo.svg", "./fonts/crimson-pro.woff2", "./fonts/commissioner.woff2", "./core/ra-ds-1.0.css", "./core/ra-sheet-1.0.js", "./core/ra-core-1.2.js", "./core/ra-copiloto-1.0.js", "./core/ra-plans-1.0.js", "./core/ra-cie10-1.0.js", "./core/ra-ritmo-1.0.js", "./core/ra-metrics-1.0.js", "./core/ra-e2ee-1.0.js", "./core/ra-vault-idb-1.0.js", "./core/ra-cloud-1.0.js", "./core/ra-sync-1.0.js", "./core/ra-clinic-1.0.js", "./core/ra-dgis-1.0.js", "./core/ra-fhir-r4-1.0.js", "./core/ra-nom151-1.0.js", "./core/ra-rag-search-1.0.js", "./core/ra-rag-calc-1.0.js", "./herramientas/rag/corpus-study-approved-v1.json", "./inicio/", "./inicio/index.html", "./acceso/", "./acceso/index.html", "./diagnostico/", "./diagnostico/index.html"];
+const OPTIONAL_ASSETS = [...ICONOS, "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "./favicon.ico", "./img/tyo.svg", "./img/pantallas/hub-oscuro.webp", "./img/pantallas/hub-claro.webp", "./img/pantallas/mg-oscuro.webp", "./img/pantallas/mg-claro.webp", "./fonts/crimson-pro.woff2", "./fonts/commissioner.woff2", "./core/ra-ds-1.0.css", "./core/ra-sheet-1.0.js", "./core/ra-core-1.2.js", "./core/ra-copiloto-1.0.js", "./core/ra-plans-1.0.js", "./core/ra-cie10-1.0.js", "./core/ra-ritmo-1.0.js", "./core/ra-metrics-1.0.js", "./core/ra-e2ee-1.0.js", "./core/ra-vault-idb-1.0.js", "./core/ra-cloud-1.0.js", "./core/ra-sync-1.0.js", "./core/ra-clinic-1.0.js", "./core/ra-dgis-1.0.js", "./core/ra-fhir-r4-1.0.js", "./core/ra-nom151-1.0.js", "./core/ra-rag-search-1.0.js", "./core/ra-rag-calc-1.0.js", "./herramientas/rag/corpus-study-approved-v1.json", "./inicio/", "./inicio/index.html", "./acceso/", "./acceso/index.html", "./diagnostico/", "./diagnostico/index.html"];
 
 function shouldHandle(request) {
   if (!request || request.method !== "GET") return false;

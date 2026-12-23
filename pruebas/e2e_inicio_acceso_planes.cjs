@@ -93,7 +93,7 @@ async function sendStripeWebhook(event) {
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "/acceso/ offline entra a Hub v0.39 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
+      "/acceso/ offline entra a Hub v0.40 (2/6 desbloqueadas, vista previa no omite candado, filtro Para mi plan funciona)",
       cloudAccBoot === 0 && lsAccBoot.length === 0 && offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 && unlockedAfterPreview === 2 &&
         /ENARM Pro/.test(lockMsg) && recCount === 6,
@@ -237,7 +237,7 @@ async function sendStripeWebhook(event) {
     // 5. Cierre de sesion desde Hub limpia hint e interfaz
     await irA(page, 'mas');
     await page.click("#btn-hub-logout");
-    await page.waitForFunction(() => /Modo offline local/.test((document.getElementById("hub-session-lbl") || {}).textContent || ""), null, { timeout: 6000 });
+    await page.waitForFunction(() => /Sin cuenta/.test((document.getElementById("hub-session-lbl") || {}).textContent || ""), null, { timeout: 6000 });
     const loggedOutHint = await page.evaluate(() => sessionStorage.getItem("ra_v1_auth_hint"));
     ok("Cerrar sesion desde barra del Hub limpia ra_v1_auth_hint y vuelve a Modo offline local", loggedOutHint === null);
 
@@ -313,7 +313,7 @@ async function sendStripeWebhook(event) {
     const cieLazyTxt = await pHub.textContent("#cie10-results");
     await pHub.click("#btn-close-cie10");
     ok(
-      "Hub v0.39 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
+      "Hub v0.40 carga sin parsear RACIE10, aplica filtros #wedge-focus-bar (3/9/21) y carga CIE-10 bajo demanda",
       !coldLazy.hasCieBoot && coldLazy.hasWedgeBar && coldLazy.cardsAll === 21 &&
         nEnarmWedge === 3 && nGuardiaWedge === 9 && nAllWedge === 21 && /E11\.9/.test(cieLazyTxt),
       JSON.stringify({ coldLazy, nEnarmWedge, nGuardiaWedge, nAllWedge })
@@ -340,7 +340,7 @@ async function sendStripeWebhook(event) {
       `ls=${citasColdLs}, evil=${JSON.stringify(citasEvilCheck)}`
     );
 
-    // 5D. ENARM Assist v1.23, banco aprobado y volúmenes 6–10 en revisión
+    // 5D. ENARM Assist v1.24, banco aprobado y volúmenes 6–10 en revisión
     const pEn = await ctx3.newPage();
     pEn.on("pageerror", (e) => errs.push("enarmV121: " + e.message));
     await pEn.goto(BASE + "/apps/enarm/", { waitUntil: "networkidle" });
@@ -351,7 +351,7 @@ async function sendStripeWebhook(event) {
     await pEn.waitForSelector('#f-vol [data-fv="todos"].on', { timeout: 4000 });
     const enPracticarTxt = await pEn.textContent("#casos-body [data-practicar]");
     ok(
-      "ENARM v1.23 mantiene 547 casos aprobados y ofrece 232 adicionales en Casos",
+      "ENARM v1.24 mantiene 547 casos aprobados y ofrece 232 adicionales en Casos",
       !enBetaToggle &&
         /547 casos, 1708 reactivos y 1146 perlas/.test(enHoyTxt) && /779 casos.*2204 reactivos/.test(enPracticarTxt),
       `betaToggle=${enBetaToggle}, hoy=${enHoyTxt}, btn=${enPracticarTxt}`
@@ -472,7 +472,7 @@ async function sendStripeWebhook(event) {
     const clearTxt = await pIdb.textContent("#cl-idb-status");
     await ctxIdb.close();
     ok(
-      "Hub v0.39 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
+      "Hub v0.40 RAVaultIDB 1.0 cifra en IndexedDB (AES-GCM + AAD, excluye tokens, 0 escrituras en arranque y purga limpia)",
       coldCheck.ver === "1.0.0" &&
         !coldCheck.hasIdbOnBoot &&
         coldCheck.lsVaultLeak === 0 &&
@@ -512,7 +512,7 @@ async function sendStripeWebhook(event) {
         }
       }
     }
-    ok("/inicio/, /acceso/, /diagnostico/ y / v0.39 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
+    ok("/inicio/, /acceso/, /diagnostico/ y / v0.40 sin desbordamiento (0 px) y fuentes cargadas en 390x844 y 1440x900 oscuro/claro", respOk, respDetails.join(" ; "));
 
     // 7. Bloque 1: /inicio/ y /acceso/ en español médico claro (0 jerga técnica) + aviso amable si 503
     const ctxJerga = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });

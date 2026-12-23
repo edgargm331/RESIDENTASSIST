@@ -362,14 +362,14 @@ window.RA_SELFTEST["derma"] = function (__raAmbito) {
               kk.forEach((k, i) => { if (oldK[i] === null) localStorage.removeItem(k); else localStorage.setItem(k, oldK[i]); });
             }
           }],
-          ["Estilo «Suave»: tarjetas redondeadas, barra inferior flotante y botones en píldora sin cambiar la paleta (v1.5)", () => {
+          ["Estilo «Suave»: tarjetas redondeadas, barra inferior flotante y botones en píldora con el oro único de la Marca 2.0 (v1.5)", () => {
             const cs = (sel) => { const el = document.querySelector(sel); return el ? getComputedStyle(el) : null; };
             const card = cs(".card"), nav = cs(".bottom-nav"), btn = cs(".btn");
             const gold = getComputedStyle(document.body).getPropertyValue("--gold").trim();
             const wide = window.innerWidth >= 1080;
             return !!card && parseFloat(card.borderTopLeftRadius) >= 24 && !!btn && parseFloat(btn.borderTopLeftRadius) >= 20 &&
               (wide || (!!nav && parseFloat(nav.borderTopLeftRadius) >= 24 && parseFloat(nav.bottom) >= 10)) &&
-              gold === (document.body.classList.contains("dark") ? "#d6a540" : "#b7862c");
+              gold === "#d6a540";
           }],
           ["Puente: specialty dermatologia, mismo formato que MG y sin datos del paciente", () => {
             const b = buildBridgeBody({ task: "texto", prompt: "p", systemInstruction: "s" });
@@ -744,7 +744,8 @@ window.RA_SELFTEST["derma"] = function (__raAmbito) {
           ["v1.20 Accesibilidad: la nota y la propuesta de la IA tienen nombre para lector de pantalla (no se ven al abrir)", () => {
             const esperado = {"nota-output": "Nota clínica generada", "ai-diff-proposed": "Propuesta de la IA"};
             return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
-          }]
+          }],
+          ["v1.21 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const s = document.getElementById("i-brand"); const marca = !!s && s.querySelectorAll("path").length === 2 && !!document.querySelector('svg.brand-mark use[href="#i-brand"]'); const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; }]
         ];
         return tests;
   }

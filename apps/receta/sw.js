@@ -1,13 +1,13 @@
-// sw.js — Service Worker Offline-First para Recetario v1.64 (residentassist.app/apps/receta/)
+// sw.js — Service Worker Offline-First para Recetario v1.65 (residentassist.app/apps/receta/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen por GET; CERO caché de API o POST.
 // La página se guarda como "./" y nunca como "./index.html": Cloudflare lo redirige y la instalación completa fallaba (v1.0 a v1.63).
 // Lo propio que cambia con cada versión se pide con ?v=<versión>: con internet, página y catálogo son siempre de la misma versión;
 // sin internet se abre el juego completo que quedó instalado. Al subir de versión cambian CACHE_NAME, V y los ?v= de index.html.
 
-const CACHE_NAME = "receta-assist-v1.64";
-const V = "?v=1.64";
+const CACHE_NAME = "receta-assist-v1.65";
+const V = "?v=1.65";
 // Huella de esos archivos (la revisa pruebas/sw-sin-internet.test.cjs). Si uno cambia, sube la versión: con la misma, el teléfono ya no lo pide.
-// catalogo.js c28ceeb6383e · plantillas.js 6cc670f3014e · selftest.js 2e7458edbee3
+// catalogo.js c28ceeb6383e · plantillas.js 6cc670f3014e · selftest.js 35b93f03e1bc
 const CACHE_PREFIX = "receta-assist-";
 const CORE_ASSETS = [
   "./",
@@ -25,7 +25,7 @@ const CORE_ASSETS = [
   "../../core/ra-cloud-1.0.js",
   "../../core/ra-qr-1.0.js"
 ];
-const OPTIONAL_ASSETS = ["./selftest.js" + V, "./manifest.json", "./icon.svg", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
+const OPTIONAL_ASSETS = ["./selftest.js" + V, "./manifest.json", "./icon.svg", "./icon-180.png", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;

@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="GyO Assist" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <title>GyO Assist — Ginecología, Obstetricia &amp; Tococirugía</title>
   <script>
     (function () {
@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       GyO Assist v1.33 · Tema "Base44" (Núcleo Resident Assist)
+       GyO Assist v1.34 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -624,11 +624,9 @@
   <!-- Sprite SVG -->
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <defs>
-      <linearGradient id="gyBg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#27231c"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
-      <linearGradient id="gyAu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d388"/><stop offset="1" stop-color="#b98a2e"/></linearGradient>
-      <linearGradient id="gyCr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e6"/><stop offset="1" stop-color="#e0d4be"/></linearGradient>
+      <linearGradient id="gyBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1917"/><stop offset="1" stop-color="#0C0C0D"/></linearGradient>
     </defs>
-    <symbol id="i-brand" viewBox="0 0 512 512"><g stroke="none"><rect width="512" height="512" rx="112" fill="url(#gyBg)"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="256" cy="204" r="78" stroke="url(#gyCr)" stroke-width="24"/><path d="M256 282v106M208 338h96" stroke="url(#gyCr)" stroke-width="24"/><path d="M196 204h26l16-36 22 70 18-44 12 10h26" stroke="url(#gyAu)" stroke-width="16"/><path d="M142 152c-22 24-22 76 6 106M370 152c22 24 22 76-6 106" stroke="url(#gyAu)" stroke-width="14" opacity="0.85"/></g></symbol>
+    <symbol id="i-brand" viewBox="0 0 512 512"><g stroke="none"><rect width="512" height="512" rx="112" fill="url(#gyBg)"/><path fill="#F3EFE6" d="M198.7 141.3L313.3 141.3Q329.9 141.3 344.1 146.8Q359.1 152.7 370 164Q381.1 175.5 386.9 191.6Q392.6 207.7 392.6 227.4Q392.6 229 392.3 230.7Q392 232.3 391.3 233.9Q390.7 235.4 389.8 236.8Q388.8 238.2 387.6 239.4Q386.5 240.6 385.1 241.5Q383.7 242.4 382.1 243.1Q380.6 243.7 378.9 244Q377.3 244.4 375.6 244.4Q373.9 244.4 372.3 244Q370.7 243.7 369.1 243.1Q367.6 242.4 366.2 241.5Q364.8 240.6 363.6 239.4Q362.4 238.2 361.5 236.8Q360.6 235.4 359.9 233.9Q359.3 232.3 359 230.7Q358.6 229 358.6 227.4Q358.6 213.6 354.9 203.1Q351.5 193.8 345.5 187.6Q339.8 181.6 331.8 178.5Q330.2 177.9 328.7 177.4Q326.8 190.3 322.9 203.3Q320.3 212 316.3 222.2Q314 228.2 309.2 239.5Q304.7 250.3 302.7 255.6Q299.4 264.1 297.3 271.1Q292.4 287.7 292.4 303.2L292.4 353.7Q292.4 355.4 292 357Q291.7 358.7 291.1 360.2Q290.4 361.8 289.5 363.2Q288.6 364.6 287.4 365.7Q286.2 366.9 284.8 367.9Q283.4 368.8 281.9 369.4Q280.3 370.1 278.7 370.4Q277.1 370.7 275.4 370.7L236.6 370.7Q234.9 370.7 233.3 370.4Q231.7 370.1 230.1 369.4Q228.6 368.8 227.2 367.9Q225.8 366.9 224.6 365.7Q223.4 364.6 222.5 363.2Q221.6 361.8 220.9 360.2Q220.3 358.7 220 357Q219.6 355.4 219.6 353.7L219.6 303.2Q219.6 287.7 214.7 271.1Q212.6 264.1 209.3 255.6Q207.3 250.3 202.8 239.5Q198 228.2 195.7 222.2Q191.7 212 189.1 203.3Q185.2 190.3 183.3 177.4Q181.8 177.9 180.2 178.5Q172.2 181.6 166.5 187.6Q160.5 193.8 157.1 203.1Q153.4 213.6 153.4 227.4Q153.4 229 153 230.7Q152.7 232.3 152.1 233.9Q151.4 235.4 150.5 236.8Q149.6 238.2 148.4 239.4Q147.2 240.6 145.8 241.5Q144.4 242.4 142.9 243.1Q141.3 243.7 139.7 244Q138.1 244.4 136.4 244.4Q134.7 244.4 133.1 244Q131.4 243.7 129.9 243.1Q128.3 242.4 126.9 241.5Q125.5 240.6 124.4 239.4Q123.2 238.2 122.2 236.8Q121.3 235.4 120.7 233.9Q120 232.3 119.7 230.7Q119.4 229 119.4 227.4Q119.4 207.7 125.1 191.6Q130.9 175.5 142 164Q152.9 152.7 167.9 146.8Q182.1 141.3 198.7 141.3ZM218.9 182.1Q217.6 182.1 216.4 182.6Q215.3 183.1 214.3 184Q213.4 184.9 212.9 186.1Q212.4 187.3 212.4 188.6Q212.4 189.9 212.9 191.1Q213.4 192.3 214.3 193.2Q215.3 194.1 216.4 194.6Q217.6 195.1 218.9 195.1L249.5 195.1L249.5 323.4Q249.5 324.7 250 325.9Q250.5 327.1 251.4 328Q252.3 328.9 253.5 329.4Q254.7 329.9 256 329.9Q257.3 329.9 258.5 329.4Q259.7 328.9 260.6 328Q261.5 327.1 262 325.9Q262.5 324.7 262.5 323.4L262.5 195.1L293.1 195.1Q294.4 195.1 295.6 194.6Q296.7 194.1 297.7 193.2Q298.6 192.3 299.1 191.1Q299.6 189.9 299.6 188.6Q299.6 187.3 299.1 186.1Q298.6 184.9 297.7 184Q296.7 183.1 295.6 182.6Q294.4 182.1 293.1 182.1Z"/><path fill="#D6A540" d="M106 284.6C106 267.9 119.6 254.3 136.4 254.3C153.1 254.3 166.7 267.9 166.7 284.6C166.7 301.4 153.1 315 136.4 315C119.6 315 106 301.4 106 284.6ZM345.3 284.6C345.3 267.9 358.9 254.3 375.6 254.3C392.4 254.3 406 267.9 406 284.6C406 301.4 392.4 315 375.6 315C358.9 315 345.3 301.4 345.3 284.6Z"/></g></symbol>
     <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14v4M8 18h.01M12 18h.01"/></symbol>
     <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1M2 12h1M12 2v1M12 12v6"/></symbol>
     <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
@@ -669,7 +667,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Tococirugía y GyO</span>
-        <h1>GyO Assist <span class="spec-pill">GyO · v1.33</span></h1>
+        <h1>GyO Assist <span class="spec-pill">GyO · v1.34</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha obstétrica / ginecológica"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1571,7 +1569,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>GyO Assist v1.33</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
+        <strong>GyO Assist v1.34</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
         Herramienta de apoyo clínico obstétrico/ginecológico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1654,7 +1652,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.33</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.34</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1694,8 +1692,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (96 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (96)</button>
+        <h4>Autodiagnóstico determinístico (97 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (97)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1812,7 +1810,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → GyO ASSIST)
       ======================================================= */
-      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.33", prefix: "ra_v1_" };
+      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.34", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }

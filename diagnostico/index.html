@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Mini-diagnóstico ENARM gratuito de 5 preguntas clínicas aprobadas sin registro — Resident Assist." />
+  <meta name="description" content="Las 5 de Resident Assist. Cinco preguntas tipo ENARM con explicación y referencia. Gratis, sin registro y desde tu teléfono." />
   <link rel="canonical" href="https://residentassist.app/diagnostico/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Resident Assist" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:url" content="https://residentassist.app/diagnostico/" />
-  <meta property="og:title" content="Mini-diagnóstico ENARM (5 preguntas) · Resident Assist" />
-  <meta property="og:description" content="Mini-diagnóstico ENARM gratuito de 5 preguntas clínicas aprobadas sin registro — Resident Assist." />
-  <meta property="og:image" content="https://residentassist.app/img/og-residentassist.png" />
+  <meta property="og:title" content="¿Hacemos las 5? · Resident Assist" />
+  <meta property="og:description" content="Cinco preguntas tipo ENARM con explicación y referencia. Gratis, sin registro y desde tu teléfono." />
+  <meta property="og:image" content="https://residentassist.app/img/og-las-5.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Resident Assist: apps de guardia y consultorio para médicos en México que funcionan sin internet" />
+  <meta property="og:image:alt" content="¿Hacemos las 5? Cinco preguntas tipo ENARM, gratis y sin registro" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="../icon.svg" />
-  <title>Mini-diagnóstico ENARM (5 preguntas) · Resident Assist</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png" />
+  <title>Las 5 de Resident Assist · Preguntas tipo ENARM</title>
   <script>
     (function () {
       try {
@@ -52,18 +54,17 @@
       --inset: #f3f0ea;
       --text: #1b1814;
       --text-2: #3b352d;
-      --muted: #6f685e;
+      --muted: #665f55;
       --line: rgba(40, 30, 15, 0.10);
       --line-2: rgba(40, 30, 15, 0.17);
       --tint-1: rgba(40, 30, 15, 0.03);
       --tint-2: rgba(40, 30, 15, 0.06);
-      --gold: #b7862c;
-      --gold-2: #d4a74e;
+      --gold: #d6a540;
+      --gold-2: #d6a540;
       --gold-text: #7f5c12;
       --gold-ink: #1a1408;
       --gold-soft: rgba(183, 134, 44, 0.11);
       --gold-line: rgba(183, 134, 44, 0.42);
-      --glow: rgba(214, 165, 64, 0.12);
       --header-bg: rgba(246, 243, 238, 0.88);
       --ok-bg: rgba(34, 139, 94, 0.10);
       --ok-line: rgba(34, 139, 94, 0.34);
@@ -74,11 +75,13 @@
       --shadow: 0 12px 30px rgba(60, 45, 20, 0.07);
       --font: "Commissioner", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --font-display: "Crimson Pro", Georgia, serif;
-      --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --mono: var(--font); /* Marca 2.0: solo dos tipografías */
+      --marca-vara: #141312; --marca-serp: #b07e22;
       --gutter: max(16px, calc((100% - 860px) / 2));
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     body.dark {
+      --marca-vara: #f3efe6; --marca-serp: #d6a540;
       --bg: #0b0b0c;
       --bg-alt: #100f10;
       --card: #141314;
@@ -91,12 +94,11 @@
       --tint-1: rgba(255, 255, 255, 0.03);
       --tint-2: rgba(255, 255, 255, 0.06);
       --gold: #d6a540;
-      --gold-2: #e3b862;
+      --gold-2: #d6a540;
       --gold-text: #d6a540;
       --gold-ink: #1a1408;
       --gold-soft: rgba(214, 165, 64, 0.12);
       --gold-line: rgba(214, 165, 64, 0.42);
-      --glow: rgba(214, 165, 64, 0.10);
       --header-bg: rgba(11, 11, 12, 0.86);
       --ok-bg: rgba(63, 191, 143, 0.12);
       --ok-line: rgba(63, 191, 143, 0.36);
@@ -112,17 +114,11 @@
       margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
       font: 14.5px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(62% 38% at 14% 12%, var(--glow), transparent 72%),
-        radial-gradient(48% 32% at 86% 86%, var(--glow), transparent 74%);
-    }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
     h1, h2, h3, h4, p { margin: 0; }
     .ic { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--gold-text); outline-offset: 2px; }
     .hidden { display: none !important; }
 
     .top-hd {
@@ -134,13 +130,9 @@
       padding: calc(env(safe-area-inset-top) + 10px) var(--gutter) 10px;
     }
     .top-hd-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { width: 32px; height: 32px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px var(--gold-line); }
-    .brand-copy { min-width: 0; }
-    .domain-lbl { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .brand-name { font-family: var(--font-display); font-size: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ver-pill { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-text); flex: none; }
+    .brand { display: flex; align-items: center; gap: 10px; flex: none; }
+    .brand-sym { width: 26px; height: 35px; flex: none; }
+    .brand-name { font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -0.016em; white-space: nowrap; }
     .hd-actions { display: flex; align-items: center; gap: 6px; flex: none; }
     .hbtn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -150,22 +142,23 @@
     .hbtn:hover { border-color: var(--gold-line); }
     .hbtn-round { width: 36px; padding: 0; }
     @media (max-width: 520px) {
-      .domain-lbl, .ver-pill { display: none; }
-      .brand-name { font-size: 16.5px; }
+      .brand-name { font-size: 19.5px; }
+      .brand-sym { width: 23px; height: 31px; }
+      .hbtn.solo-ancho { display: none; }
       .hbtn { min-height: 34px; padding: 0 10px; font-size: 11.5px; }
       .hbtn-round { width: 34px; }
     }
 
     main { position: relative; z-index: 1; padding: 22px var(--gutter) 44px; display: flex; flex-direction: column; gap: 16px; }
-    .kicker { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--gold-text); font-weight: 700; }
-    h1 { font-family: var(--font-display); font-size: clamp(28px, 4.8vw, 44px); font-weight: 600; line-height: 1.04; letter-spacing: -0.02em; margin-top: 6px; }
-    .hero-sub { color: var(--text-2); font-size: 14px; max-width: 62ch; margin-top: 8px; }
+    .kicker { display: block; font-size: 14px; color: var(--gold-text); font-weight: 600; }
+    h1 { font-family: var(--font-display); font-size: clamp(40px, 7vw, 64px); font-weight: 600; line-height: 0.98; letter-spacing: -0.027em; margin-top: 4px; }
+    .hero-sub { color: var(--text-2); font-size: 16px; line-height: 1.5; max-width: 54ch; margin-top: 12px; }
 
     .controls-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .area-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
-      min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2);
-      background: var(--card); color: var(--text-2); font-size: 12px; font-weight: 600;
+      min-height: 40px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line-2);
+      background: var(--card); color: var(--text-2); font-size: 14px; font-weight: 600;
     }
     .pill.active { background: linear-gradient(90deg, var(--gold-2), var(--gold)); color: var(--gold-ink); border-color: transparent; font-weight: 700; }
 
@@ -175,7 +168,7 @@
     }
     .q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
     .q-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag { font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--tint-1); border: 1px solid var(--line); color: var(--text-2); }
+    .tag { font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: var(--tint-1); border: 1px solid var(--line); color: var(--text-2); }
     .tag-gold { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-text); }
 
     .progress-bar { height: 7px; border-radius: 999px; background: var(--tint-2); overflow: hidden; }
@@ -193,7 +186,7 @@
     .opt:disabled { cursor: default; }
     .opt b {
       width: 24px; height: 24px; border-radius: 999px; flex: none; display: inline-flex;
-      align-items: center; justify-content: center; font-family: var(--mono); font-size: 11.5px;
+      align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
       background: var(--tint-2); border: 1px solid var(--line);
     }
     .opt.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
@@ -227,7 +220,9 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .area-card.weak { border-color: var(--gold-line); background: var(--gold-soft); }
-    .status-note { font-size: 12.5px; color: var(--gold-text); min-height: 18px; }
+    .status-note { font-size: 14px; font-weight: 600; color: var(--gold-text); }
+    .status-note:empty { display: none; }
+    .sigue { padding-top: 16px; border-top: 1px solid var(--line); }
 
     footer {
       border-top: 1px solid var(--line); background: var(--bg-alt);
@@ -241,6 +236,7 @@
 </head>
 <body class="dark">
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="ra-simbolo" viewBox="0 0 245.05 328"><path style="fill:var(--marca-vara)" d="M55 118L55 22A22 22 0 0 1 99 22L99 118ZM55 188L55 298A22 22 0 0 0 99 298L99 188Z"/><path style="fill:var(--marca-serp)" d="M112 19L150 19A78 78 0 0 1 150 175L42 175L42 231.28A50.5 50.5 0 0 1 50.5 131L150 131A34 34 0 0 0 150 63L112 63ZM112 189.29A126 126 0 0 1 190.52 233.01L239.9 291.86A22 22 0 0 1 206.2 320.14L156.82 261.29A82 82 0 0 0 112 234Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
@@ -249,14 +245,10 @@
   <header class="top-hd">
     <div class="top-hd-in">
       <a class="brand" href="../inicio/">
-        <img src="../icon.svg" alt="Resident Assist" />
-        <div class="brand-copy">
-          <span class="domain-lbl">residentassist.app · Diagnóstico ENARM</span>
-          <div class="brand-row"><span class="brand-name">Resident Assist</span><span class="ver-pill">Base Aprobada</span></div>
-        </div>
+        <svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg><span class="brand-name">Resident Assist</span>
       </a>
       <div class="hd-actions">
-        <a class="hbtn" href="../inicio/">Inicio</a>
+        <a class="hbtn solo-ancho" href="../inicio/">Conoce Resident Assist</a>
         <a class="hbtn" href="../apps/enarm/">ENARM Assist</a>
         <button type="button" class="hbtn hbtn-round" id="btn-theme" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
       </div>
@@ -265,33 +257,32 @@
 
   <main>
     <section>
-      <span class="kicker">Mini-diagnóstico ENARM · Sin registro previo</span>
-      <h1>5 preguntas clínicas reales de nuestro banco aprobado.</h1>
-      <p class="hero-sub">Evalúa tu nivel en menos de 3 minutos con casos seriados de medicina basada en GPC/NOM, identifica tu área de mejora y enlaza directo al resumen correspondiente.</p>
+      <span class="kicker">Gratis y sin registro</span>
+      <h1>Las 5 de hoy</h1>
+      <p class="hero-sub">Cinco preguntas tipo ENARM con explicación y referencia. Elige tu área, respóndelas y compara con un colega: hoy les tocan las mismas.</p>
     </section>
 
     <div class="controls-row">
-      <div class="area-pills" id="diag-area-pills" role="group" aria-label="Área del mini-diagnóstico">
-        <button type="button" class="pill active" data-diag-area="mixto">Mixto (5 áreas)</button>
-        <button type="button" class="pill" data-diag-area="mi">MI</button>
-        <button type="button" class="pill" data-diag-area="pedi">Pedi</button>
+      <div class="area-pills" id="diag-area-pills" role="group" aria-label="Área de las 5">
+        <button type="button" class="pill active" data-diag-area="mixto">Mixto</button>
+        <button type="button" class="pill" data-diag-area="mi">Medicina Interna</button>
+        <button type="button" class="pill" data-diag-area="pedi">Pediatría</button>
         <button type="button" class="pill" data-diag-area="gyo">GyO</button>
-        <button type="button" class="pill" data-diag-area="cx">Cx</button>
-        <button type="button" class="pill" data-diag-area="en">Inglés</button>
+        <button type="button" class="pill" data-diag-area="cx">Cirugía</button>
+        <button type="button" class="pill" data-diag-area="en">Inglés médico</button>
       </div>
-      <button type="button" class="btn btn-sm" id="btn-diag-other">Otro reto de 5 preguntas</button>
+      <button type="button" class="btn btn-sm" id="btn-diag-other">Otras 5</button>
     </div>
 
     <section class="card" id="diag-stage" aria-live="polite">
-      <div class="q-tags"><span class="tag tag-gold">Cargando banco aprobado…</span></div>
-      <p class="hero-sub">Preparando reactivos auditados de Medicina Interna, Pediatría, Ginecología, Cirugía e Inglés Médico.</p>
+      <div class="q-tags"><span class="tag tag-gold">Preparando tus 5…</span></div>
     </section>
 
     <section class="card hidden" id="diag-result" aria-live="polite"></section>
   </main>
 
   <footer>
-    <div>Resident Assist · Banco aprobado ENARM (1,708 reactivos en ENARM Assist) · Funciona en tu dispositivo sin enviar datos externos</div>
+    <div>Resident Assist · Casos del banco aprobado de ENARM Assist. Tus respuestas no salen de tu equipo.</div>
     <div class="foot-links">
       <a href="../inicio/">Inicio</a>
       <a href="../acceso/?modo=registro">Crear cuenta gratis</a>
@@ -438,8 +429,7 @@
         h += '    <span class="tag">' + esc(item.areaLabel) + '</span>';
         h += '    <span class="tag">' + esc(item.caso.subtema) + '</span>';
         h += '  </div>';
-        h += '  <span class="tag">Banco base aprobado</span>';
-        h += '</div>';
+                h += '</div>';
         h += '<div class="progress-bar"><i style="width:' + pctDone + '%"></i></div>';
         h += '<div class="vineta">' + esc(item.caso.vineta) + '</div>';
         h += '<div class="q-ask">' + esc(item.rx.pregunta) + '</div>';
@@ -471,7 +461,7 @@
           }
           h += '  <div class="fb-ref">Referencia: ' + esc(item.caso.gpc_ref || "") + (item.caso.nom_ref ? " · " + esc(item.caso.nom_ref) : "") + '</div>';
           h += '</div>';
-          h += '<div class="btn-row"><button type="button" class="btn btn-primary" id="btn-diag-next">' + (state.idx + 1 < total ? "Siguiente pregunta" : "Ver diagnóstico de brechas") + ' <svg class="ic"><use href="#i-arrow"/></svg></button></div>';
+          h += '<div class="btn-row"><button type="button" class="btn btn-primary" id="btn-diag-next">' + (state.idx + 1 < total ? "Siguiente pregunta" : "Ver mi resultado") + ' <svg class="ic"><use href="#i-arrow"/></svg></button></div>';
         }
         stage.innerHTML = h;
       }
@@ -516,27 +506,30 @@
 
         resBox.innerHTML =
           '<div class="score-hero">' +
-          '  <div><span class="kicker">Resultado del mini-diagnóstico</span><h2 style="font-family:var(--font-display);font-size:28px;margin-top:4px">' + okCount + ' de ' + total + ' respuestas correctas</h2></div>' +
+          '  <div><span class="kicker">Las 5 de hoy</span><h2 style="font-family:var(--font-display);font-size:28px;margin-top:4px">' + okCount + ' de ' + total + ' respuestas correctas</h2></div>' +
           '  <div class="score-big">' + pctScore + '%</div>' +
           '</div>' +
           '<p style="color:var(--text-2);font-size:13.8px">' +
           (okCount === total
-            ? 'Excelente desempeño en el bloque base aprobado. El área sugerida para mantener ritmo es <strong>' + esc(weakest.label) + '</strong>.'
-            : 'Tu prioridad inmediata de estudio está en <strong>' + esc(weakest.label) + '</strong> (' + weakest.ok + '/' + weakest.n + '). Repasa sus guías aprobadas en Resident Study o sigue con simulacros completos offline.') +
+            ? 'Todas bien. Para mantener el ritmo, sigue con <strong>' + esc(weakest.label) + '</strong>.'
+            : 'Lo que más te conviene repasar hoy es <strong>' + esc(weakest.label) + '</strong> (' + weakest.ok + ' de ' + weakest.n + '). Ábrelo en Resident Study o sigue con un simulacro completo.') +
           '</p>' +
           '<div class="breakdown" id="diag-breakdown">' + breakdownHtml + '</div>' +
           '<div class="btn-row">' +
-          '  <a class="btn btn-primary" id="cta-diag-season" href="../acceso/?modo=registro">Guardar mi progreso con cuenta gratis <svg class="ic"><use href="#i-arrow"/></svg></a>' +
-          '  <a class="btn" id="cta-diag-study" href="' + weakStudyHref + '">Estudiar ' + esc(weakest.label) + '</a>' +
-          '  <a class="btn" id="cta-diag-enarm" href="../apps/enarm/">Seguir gratis sin cuenta</a>' +
+          '  <button type="button" class="btn btn-primary" id="btn-diag-share">Retar a un colega <svg class="ic"><use href="#i-arrow"/></svg></button>' +
+          '  <button type="button" class="btn" id="btn-diag-retry">Hacer otras 5</button>' +
           '</div>' +
-          '<div class="btn-row">' +
-          '  <button type="button" class="btn btn-sm" id="btn-diag-share">Compartir resultado (sin PII)</button>' +
-          '  <button type="button" class="btn btn-sm" id="btn-diag-retry">Intentar otras 5 preguntas</button>' +
-          '</div>' +
-          '<div class="status-note" id="diag-share-status"></div>';
+          '<div class="status-note" id="diag-share-status" role="status"></div>' +
+          '<div class="btn-row sigue">' +
+          '  <a class="btn btn-sm" id="cta-diag-study" href="' + weakStudyHref + '">Estudiar ' + esc(weakest.label) + '</a>' +
+          '  <a class="btn btn-sm" id="cta-diag-enarm" href="../apps/enarm/">Hacer un simulacro</a>' +
+          '  <a class="btn btn-sm" id="cta-diag-season" href="../acceso/?modo=registro">Guardar mi avance</a>' +
+          '</div>';
 
-        resBox.dataset.scoreText = "Saqué " + okCount + "/" + total + " (" + pctScore + "%) en el mini-diagnóstico ENARM de hoy en https://residentassist.app/diagnostico/";
+        /* La invitación lleva el nombre de la marca y abre la MISMA área (el mismo día salen las mismas 5) */
+        var def = BANK_DEFS.filter(function (b) { return b.key === state.area; })[0];
+        resBox.dataset.scoreText = "Hice las 5 de " + (def ? def.label : "hoy") + " en Resident Assist: " + okCount + " de " + total + ". ¿Las haces?";
+        resBox.dataset.scoreUrl = "https://residentassist.app/diagnostico/" + (def ? "?area=" + def.key : "");
       }
 
       document.addEventListener("click", function (e) {
@@ -560,6 +553,7 @@
         var areaBtn = e.target.closest("[data-diag-area]");
         if (areaBtn) {
           state.area = areaBtn.getAttribute("data-diag-area") || "mixto";
+          try { history.replaceState(null, "", state.area === "mixto" ? location.pathname : location.pathname + "?area=" + state.area); } catch (_) {}
           syncAreaPills();
           pickFiveItems();
           renderQuestion();
@@ -572,17 +566,19 @@
           return;
         }
         if (e.target.closest("#btn-diag-share")) {
-          var msg = ($("diag-result") && $("diag-result").dataset.scoreText) || "Mini-diagnóstico ENARM en https://residentassist.app/diagnostico/";
-          var stEl = $("diag-share-status");
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-            navigator.clipboard.writeText(msg).then(function () {
-              if (stEl) stEl.textContent = "Resumen copiado al portapapeles (sin datos personales).";
-            }).catch(function () {
-              if (stEl) stEl.textContent = msg;
-            });
-          } else if (stEl) {
-            stEl.textContent = msg;
-          }
+          var caja = $("diag-result"), stEl = $("diag-share-status");
+          var txt = (caja && caja.dataset.scoreText) || "¿Hacemos las 5 de Resident Assist?", url = (caja && caja.dataset.scoreUrl) || "https://residentassist.app/diagnostico/";
+          var copiar = function () {
+            var todo = txt + " " + url;
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+              navigator.clipboard.writeText(todo).then(function () {
+                if (stEl) stEl.textContent = "Invitación copiada. Pégala en tu grupo.";
+              }).catch(function () { if (stEl) stEl.textContent = todo; });
+            } else if (stEl) stEl.textContent = todo;
+          };
+          if (typeof navigator.share === "function") {
+            navigator.share({ title: "Las 5 de Resident Assist", text: txt, url: url }).catch(function (err) { if (!err || err.name !== "AbortError") copiar(); });
+          } else copiar();
         }
       });
 

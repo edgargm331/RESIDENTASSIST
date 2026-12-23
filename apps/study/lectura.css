@@ -1,6 +1,6 @@
 /* Galería y lectura de Resident Study */
-body { --lectura: 1.1875rem; --tinta-lectura:#116253; --papel-lectura:#e5f2ee; --borde-lectura:#a4cfc4; --bajo-cabecera:calc(66px + env(safe-area-inset-top)); }
-body.dark { --tinta-lectura:#8bdac7; --papel-lectura:#122d29; --borde-lectura:#2f6256; }
+body { --lectura: 1.1875rem; --tinta-lectura:#7a5710; --papel-lectura:#f7edd8; --borde-lectura:#dcc391; --bajo-cabecera:calc(66px + env(safe-area-inset-top)); }
+body.dark { --tinta-lectura:#e3b862; --papel-lectura:#262013; --borde-lectura:#5d4a22; }
 html { scroll-padding-block: calc(134px + env(safe-area-inset-top)) calc(96px + env(safe-area-inset-bottom)); }
 body :is(button,select,summary,a,input):focus-visible { outline: 3px solid var(--tinta-lectura); outline-offset: 3px; }
 #tab-tema, #tab-temario, #home-body { overflow-wrap:anywhere; }
@@ -106,11 +106,11 @@ body .topic:active { background:var(--gold-soft); }
   .par-estudio .study-figure img { height:auto; max-height:10cm; }
 }
 .study-figure figcaption { font-size:.91em; line-height:1.52; margin:9px 0 5px; color:var(--text-2); }
-.zoom-prompt { position:absolute; right:8px; bottom:8px; border-radius:8px; display:grid; place-items:center; background:#0c191e; border:1px solid #638483; color:white; width:38px; height:38px; }
+.zoom-prompt { position:absolute; right:8px; bottom:8px; border-radius:8px; display:grid; place-items:center; background:#141312; border:1px solid #6b6459; color:white; width:38px; height:38px; }
 .zoom-prompt .ic { width:21px; height:21px; }
 #visor { background:var(--card); color:var(--text); margin:auto; border:1px solid var(--line-2); border-radius:20px; padding:0; width:min(97vw,1180px); max-width:100%; max-height:96dvh; overflow:auto; }
 #visor[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
-#visor::backdrop { background:rgba(3,11,15,.85); }
+#visor::backdrop { background:rgba(8,8,9,.86); }
 body:has(#visor[open]) { overflow:hidden; }
 .figure-actions { padding:6px 10px; gap:2px; }
 .figure-actions span { font-size:1rem; }
@@ -184,12 +184,12 @@ body:has(#visor[open]) { overflow:hidden; }
 .study-lab .lab-choice button { flex:1 1 min(120px,100%); }
 .study-lab button[aria-pressed="true"], .study-lab .lab-next { color:var(--card); background:var(--tinta-lectura); }
 .study-lab .lab-fb:not(:empty), .study-lab .lab-razon { border-left:4px solid var(--tinta-lectura); padding-left:.7em; }
-.study-lab .lab-display { background:#102630; color:#fff9e9; border-radius:12px; padding:10px; }
+.study-lab .lab-display { background:#1a1917; color:#fff9e9; border-radius:12px; padding:10px; }
 .study-lab svg { display:block; width:100%; max-height:155px; fill:#fff9e9; font-size:24px; text-anchor:middle; font-weight:600; }
 .study-lab dl { margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,max(140px,6.5em)),1fr)); gap:12px; padding:.4em; line-height:1.4; }
-.study-lab dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 9px; align-items:baseline; border-top:1px solid #395661; padding-top:8px; }
+.study-lab dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 9px; align-items:baseline; border-top:1px solid #46413a; padding-top:8px; }
 .study-lab dt { font-size:max(1rem,.84em); }
-.study-lab dd { margin:0; font-size:1em; font-weight:730; color:#73e1c5; }
+.study-lab dd { margin:0; font-size:1em; font-weight:730; color:#e3b862; }
 .study-lab .lab-control { display:flex; justify-content:space-between; gap:0 10px; flex-wrap:wrap; line-height:1.3; margin-top:.8em; }
 .study-lab .lab-control b { color:var(--tinta-lectura); }
 .study-lab :is(dl, .lab-control) { font-variant-numeric:tabular-nums; }
@@ -202,8 +202,8 @@ body:has(#visor[open]) { overflow:hidden; }
 }
 
 /* Biblioteca y lectura continua */
-body { --hoja:#fdfcf8; --tinta-lectura:#095f55; --altura-busqueda:68px; }
-body.dark { --hoja:#101416; --tinta-lectura:#83dcc6; }
+body { --hoja:#fdfcf8; --tinta-lectura:#7a5710; --altura-busqueda:68px; }
+body.dark { --hoja:#0f0f10; --tinta-lectura:#e3b862; }
 body:has(:is(#tab-temario,#tab-tema).active) { background:var(--hoja); }
 body:has(:is(#tab-temario,#tab-tema).active)::before { display:none; }
 body #header-greeting, body #ver-pill { display:none; }

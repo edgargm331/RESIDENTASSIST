@@ -23,8 +23,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Resident Assist" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <title>Resident Assist — Plataforma Clínica por Especialidades</title>
   <script>
     (function () {
@@ -64,8 +65,8 @@
       --inset: #f3f0ea;
       --text: #1b1814;
       --text-2: #3b352d;
-      --muted: #6f685e;
-      --muted-2: #7c756a;
+      --muted: #665f55;
+      --muted-2: #665f55;
       --line: rgba(40, 30, 15, 0.09);
       --line-2: rgba(40, 30, 15, 0.16);
       --tint-1: rgba(40, 30, 15, 0.03);
@@ -228,19 +229,6 @@
       display: none; position: relative; min-height: 152px; align-items: center; justify-content: flex-end;
     }
     @media (min-width: 860px) { .hero-orbit { display: flex; } }
-    .orbit-disc {
-      position: relative; width: 152px; height: 152px; border-radius: 50%;
-      border: 1px solid var(--gold-line);
-      background: radial-gradient(circle at 38% 35%, var(--gold-soft), transparent 72%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px;
-    }
-    .orbit-disc::before {
-      content: ""; position: absolute; inset: -14px; border-radius: 50%;
-      border: 1px dashed var(--line-2); pointer-events: none;
-    }
-    .orbit-num { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1; color: var(--gold-text); }
-    .orbit-lbl { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 6px; line-height: 1.35; }
-
     /* Architectural Split Band (C.S. hairline style) */
     .split-band {
       display: grid; grid-template-columns: minmax(0,1fr); border-bottom: 1px solid var(--line);
@@ -450,12 +438,6 @@
       border-top: 1px solid var(--line); background: var(--bg-alt);
       padding: 28px var(--gutter) calc(38px + env(safe-area-inset-bottom));
     }
-    .foot-watermark {
-      position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%);
-      font-family: var(--font-display); font-size: clamp(54px, 12vw, 148px); font-weight: 600;
-      letter-spacing: -0.03em; line-height: 0.9; white-space: nowrap; color: var(--text);
-      opacity: 0.045; pointer-events: none; user-select: none;
-    }
     .foot-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; align-items: center; }
     @media (min-width: 760px) { .foot-grid { grid-template-columns: 1.4fr 1fr auto; gap: 28px; } }
     .foot-brand { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
@@ -463,8 +445,6 @@
     .foot-links { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-2); }
     .foot-links a, .foot-links button { background: none; border: none; padding: 2px 0; text-align: left; color: inherit; }
     .foot-links a:hover, .foot-links button:hover { color: var(--gold-text); }
-    .foot-seal { justify-self: start; color: var(--gold-text); }
-    @media (min-width: 760px) { .foot-seal { justify-self: end; } }
 
     .toast {
       position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 200;
@@ -785,7 +765,6 @@
       body.ra-tabs .core-cell-num { display: none; }
       body.ra-tabs #sec-plan-workspace .sec-head { border-bottom: 0; }
       body.ra-tabs .site-foot { padding-top: 6px; }
-      body.ra-tabs .foot-watermark, body.ra-tabs .foot-seal,
       body.ra-tabs #foot-open-dgis, body.ra-tabs #foot-open-fase4, body.ra-tabs #foot-open-settings, body.ra-tabs #foot-open-cloud,
       body.ra-tabs .foot-links a[href="#sec-especialidades"], body.ra-tabs .foot-links a[href="#sec-nucleo"], body.ra-tabs .foot-links a[href="./acceso/"] { display: none; }
     }
@@ -873,11 +852,72 @@
     .cop-pre { margin: 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 13.5px/1.5 var(--font); border-radius: 12px; border: 1px solid var(--line); background: var(--inset, var(--card)); color: var(--text); max-height: 40vh; overflow-y: auto; }
     .cop-aviso { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--gold-line); background: var(--gold-soft); color: var(--gold-text); font-size: 12.5px; font-weight: 650; }
     .cop-step { display: flex; flex-direction: column; gap: 10px; }
+    /* =======================================================
+       Marca 2.0 (docs/MARCA.md): símbolo «R de Esculapio», oro liso, fondo limpio y dos tipografías.
+       Una sola cosa dorada por pantalla: la acción o el dato que importa.
+    ======================================================= */
+    body, body.dark { --gold: #d6a540; --gold-2: #d6a540; }
+    body { --marca-vara: #141312; --marca-serp: #b07e22; }
+    body.dark { --marca-vara: #f3efe6; --marca-serp: #d6a540; }
+    body::before { background: none; }
+    body.dark::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.026), rgba(255, 255, 255, 0) 320px); }
+    body:not(.dark) :focus-visible { outline-color: var(--gold-text); }
+    .brand { gap: 11px; }
+    .brand-sym { width: 27px; height: 36px; flex: none; display: block; overflow: visible; }
+    .brand-name { font-size: 21.5px; letter-spacing: -0.016em; line-height: 1.15; }
+    .app-header h1 { line-height: 1.15; }
+    /* Etiquetas en Commissioner, sin mayúsculas forzadas */
+    .domain-lbl, .ver-pill, .hero-kicker, .hero-index, .search-kbd, .quick-lbl, .quick-chip small, .sec-kicker, .sc-sub, .cie-meta, .search-sep,
+    .plan-price, .plan-pill, .cap-badge, .wedge-lbl, #ra-greet-date, body.ra-tabs .ra-group-lbl, .cons-grupo-lbl, .w-step-lbl {
+      font-family: var(--font); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums;
+    }
+    .domain-lbl { font-size: 11.5px; font-weight: 500; }
+    .ver-pill { background: none; border: 0; padding: 0; color: var(--muted); font-size: 11.5px; font-weight: 600; }
+    .hero-kicker, .sec-kicker { font-size: 13px; font-weight: 600; }
+    .hero-index, .wedge-lbl { font-size: 12.5px; font-weight: 500; }
+    .quick-lbl, body.ra-tabs .ra-group-lbl, .cons-grupo-lbl { font-size: 12.5px; font-weight: 600; }
+    .sc-sub { font-size: 12px; font-weight: 600; color: var(--muted); }
+    #ra-greet-date { font-size: 13px; }
+    /* Superficies planas */
+    .btn-primary { background: var(--gold); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.18); }
+    .resume-bar { background-image: none; }
+    .spec-card { background: var(--card); }
+    .ra-plus-bubble { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34); }
+    .hero-sym { width: 138px; height: 184px; display: block; }
+    .hero-mast { align-items: center; }
+    /* Directorio: la ficha manda, sin numeración */
+    .sc-num, .core-cell-num { display: none; }
+    .sc-brand { gap: 13px; }
+    .sc-ico { width: 48px; height: 48px; border-radius: 13px; border: 0; background: none; box-shadow: 0 0 0 1px var(--line-2); }
+    .quick-chip img, body.ra-tabs .quick-chip img { border: 0; background: none; box-shadow: 0 0 0 1px var(--line-2); }
+    .quick-chip img { border-radius: 8px; }
+    .ra-row img { border: 0; box-shadow: 0 0 0 1px var(--line-2); }
+    /* Pie */
+    .foot-brand { display: flex; align-items: center; gap: 10px; }
+    .foot-brand .brand-sym { width: 22px; height: 30px; }
+    .foot-ver { font-family: var(--font); font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    @media (min-width: 760px) {
+      .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: start; gap: 44px; }
+      .foot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
+      .foot-links a, .foot-links button { padding: 5px 0; }
+    }
+    @media (max-width: 480px) {
+      .brand-sym { width: 23px; height: 31px; }
+      .brand-name { font-size: 18.5px; }
+      .hero-kicker { font-size: 12px; letter-spacing: 0; }
+      .ver-pill { font-size: 11px; padding: 0; }
+    }
+    @media (max-width: 859.98px) {
+      .domain-lbl { display: none; }
+      body.ra-tabs #hub-ritmo-bar .btn-sm { white-space: nowrap; padding: 6px 12px; font-size: 12.5px; }
+      body.ra-tabs #hub-ritmo-bar > div:last-child { gap: 6px !important; }
+    }
   </style>
 </head>
 <body class="dark">
   <!-- Sprite SVG -->
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="ra-simbolo" viewBox="0 0 245.05 328"><path style="fill:var(--marca-vara)" d="M55 118L55 22A22 22 0 0 1 99 22L99 118ZM55 188L55 298A22 22 0 0 0 99 298L99 188Z"/><path style="fill:var(--marca-serp)" d="M112 19L150 19A78 78 0 0 1 150 175L42 175L42 231.28A50.5 50.5 0 0 1 50.5 131L150 131A34 34 0 0 0 150 63L112 63ZM112 189.29A126 126 0 0 1 190.52 233.01L239.9 291.86A22 22 0 0 1 206.2 320.14L156.82 261.29A82 82 0 0 0 112 234Z"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
@@ -912,10 +952,10 @@
   <header class="app-header">
     <div class="app-header-in">
       <div class="brand">
-        <img class="brand-mark" src="./icon.svg" alt="Resident Assist" />
+        <svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>
         <div class="brand-copy">
-          <span class="domain-lbl" id="header-sub">residentassist.app · Guardias México</span>
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.39</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.40</span></h1>
+          <span class="domain-lbl" id="header-sub">Tu compañero de estudio y guardia</span>
         </div>
       </div>
       <nav class="header-nav" aria-label="Secciones principales">
@@ -939,8 +979,8 @@
   <main>
     <section class="hero">
       <div class="hero-rail">
-        <span class="hero-kicker">01 · Plataforma Clínica Offline · LFPDPPP · NOM-004</span>
-        <span class="hero-index">MÉXICO · 21 MÓDULOS EN VIVO</span>
+        <span class="hero-kicker">Plataforma clínica que funciona sin internet</span>
+        <span class="hero-index">Hecho en México</span>
       </div>
       <div class="ra-greet" id="ra-greet">
         <h2 class="ra-greet-h" id="ra-greet-h">Hola</h2>
@@ -956,7 +996,7 @@
       <div class="plan-session-bar" id="plan-session-bar">
         <div class="psb-info">
           <span class="plan-pill" id="hub-plan-pill">Gratis Offline</span>
-          <span class="psb-lbl" id="hub-session-lbl">Modo offline local · 21 módulos gratuitos</span>
+          <span class="psb-lbl" id="hub-session-lbl">Sin cuenta · las 21 apps funcionan gratis en este equipo</span>
         </div>
         <div class="psb-actions" id="hub-session-actions">
           <a class="btn btn-primary btn-sm" href="./acceso/?modo=registro" id="btn-hub-signup">Crear cuenta</a>
@@ -970,18 +1010,15 @@
           <h2>Precisión clínica.<br/>Guardia <span class="gold-text hero-it">sin fricción.</span></h2>
         </div>
         <div class="hero-orbit" aria-hidden="true">
-          <div class="orbit-disc">
-            <span class="orbit-num">21</span>
-            <span class="orbit-lbl">Especialidades<br/>100 % Local</span>
-          </div>
+          <svg class="hero-sym"><use href="#ra-simbolo"/></svg>
         </div>
       </div>
 
       <div class="split-band">
         <div class="band-cell">
-          <p class="hero-sub">Escalas determinísticas, protocolos auditados, recetas Art. 29–30 RIS y notas NOM-004 sincronizadas en todo <strong>residentassist.app</strong>.</p>
+          <p class="hero-sub">Escalas, dosis con tope, protocolos, recetas (RIS art. 29–30) y notas NOM-004 en un solo lugar.</p>
           <div class="meta-strip">
-            <div class="meta-item"><b id="stat-live">21</b><span>Especialidades activas</span></div>
+            <div class="meta-item"><b id="stat-live">21</b><span>Apps activas</span></div>
             <div class="meta-item"><b>60+</b><span>Escalas validadas</span></div>
             <div class="meta-item"><b id="stat-med-ok">Local</b><span>Perfil médico</span></div>
           </div>
@@ -1074,7 +1111,7 @@
     <section class="sec" id="sec-plan-workspace">
       <div class="sec-head">
         <div>
-          <span class="sec-kicker" id="pw-kicker">01B · Espacio según tu Plan</span>
+          <span class="sec-kicker" id="pw-kicker">Espacio según tu plan</span>
           <h3 id="pw-title">Capacidades activas · Gratis Offline</h3>
           <p class="hero-sub" id="pw-sub" style="margin-top:6px">Trabaja 100 % sin conexión gratis o inicia sesión para habilitar sincronización en la nube y Consultorio Lite.</p>
         </div>
@@ -1097,7 +1134,7 @@
       <div class="sec-head">
         <div>
           <div class="cons-cie-slot" id="ra-cie-slot"></div>
-          <span class="sec-kicker">02 · Directorio clínico</span>
+          <span class="sec-kicker">Directorio clínico</span>
           <h3>Especialidades y servicios</h3>
         </div>
         <div class="pills" id="filter-pills" role="tablist">
@@ -1136,7 +1173,7 @@
       <div class="core-card">
         <div class="core-lead">
           <div>
-            <span class="sec-kicker">03 · Núcleo Compartido</span>
+            <span class="sec-kicker">Núcleo compartido</span>
             <h3>Configura una vez, úsalo en todo tu turno</h3>
             <p class="core-sub">Perfil médico, puente IA privado y respaldo AES-GCM 256 compartidos en el mismo origen sin almacenar datos de pacientes en la nube.</p>
           </div>
@@ -1194,10 +1231,9 @@
   </nav>
 
   <footer class="site-foot">
-    <div class="foot-watermark" aria-hidden="true">Resident Assist</div>
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Resident Assist · <span style="font-family:var(--mono);font-size:13px;color:var(--gold-text)">v0.39</span></div>
+        <div class="foot-brand"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>Resident Assist <span class="foot-ver">v0.40</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -1212,17 +1248,6 @@
         <button type="button" id="foot-open-settings">Ajustes globales y respaldo</button>
         <button type="button" id="foot-open-cloud">Cuenta y Nube E2EE</button>
         <button type="button" id="foot-open-legal">Aviso de Privacidad y Términos</button>
-      </div>
-      <div class="foot-seal" aria-hidden="true">
-        <svg width="88" height="88" viewBox="0 0 100 100" role="img">
-          <defs><path id="sealPath" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
-          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
-          <circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
-          <path d="M50 35v30" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M44 59c3 0 11-3 11-7s-10-4-10-8 10-4 10-8c0-2-2-3-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <text font-size="8.2" font-family="Commissioner,sans-serif" font-weight="700" letter-spacing="2.2" fill="currentColor" opacity="0.88">
-            <textPath href="#sealPath">OFFLINE · NOM-004 · MÉXICO · </textPath>
-          </text>
-        </svg>
       </div>
     </div>
   </footer>
@@ -2021,221 +2046,221 @@
           id: "tyo",
           name: "Traumatología y Ortopedia",
           appName: "TyO Assist",
-          version: "v84",
+          version: "v85",
           status: "live",
           group: "live",
           href: "./apps/tyo/",
           icon: "./img/tyo.svg",
           desc: "Guardia ortopédica completa: clasificación de fracturas con atlas anatómico HD neurovascular, compartimental, cadera adulto mayor, infección ósea, Ottawa, cervical, supracondílea, luxaciones, TAD, MESS, Caprini, Gustilo y recetas PDF.",
-          tags: ["Clasif. fracturas", "Fractura expuesta", "Compartimental", "114 pruebas"],
+          tags: ["Clasif. fracturas", "Fractura expuesta", "Compartimental", "115 pruebas"],
           keywords: ["traumatologia", "ortopedia", "gustilo", "tad", "mess", "ottawa", "compartimental", "cadera", "supracondilea", "luxacion", "cervical", "caprini", "fractura", "clasificacion", "garden", "weber", "schatzker", "salter", "neer", "ao", "ota", "gartland"]
         },
         {
           id: "mg",
           name: "Medicina General",
           appName: "MG Assist",
-          version: "v1.25",
+          version: "v1.26",
           status: "live",
           group: "live",
           href: "./apps/mg/",
           icon: "./apps/mg/icon.svg",
           desc: "Primer contacto y consulta externa: 16 escalas clínicas, 3 de crónicos, Salud mental (5), Prevención (3), Materno-infantil (NOM-007 prenatal y NOM-031/CENSIA niño sano), Documentos clínicos NOM-004 (certificado, constancia, incapacidad y referencia) y Protocolos ambulatorios (Obesidad NOM-008, Adulto mayor STEADI/Beers y Respiratorio). Historia clínica NOM-004 con CIE-10.",
-          tags: ["16 escalas · 3 crónicos", "Salud mental · Prevención · Mat-Inf", "Docs NOM-004 · Obesidad · Adulto mayor", "65 plantillas · 11 esp.", "Art. 29-30 RIS", "CIE-10 offline", "161 pruebas"],
+          tags: ["16 escalas · 3 crónicos", "Salud mental · Prevención · Mat-Inf", "Docs NOM-004 · Obesidad · Adulto mayor", "65 plantillas · 11 esp.", "Art. 29-30 RIS", "CIE-10 offline", "162 pruebas"],
           keywords: ["medicina general", "news2", "curb65", "qsofa", "heart", "centor", "findrisc", "wells", "glasgow", "evc", "cincinnati", "crisis hta", "ivu", "faringoamigdalitis", "schwartz", "diabetes", "dm2", "metformina", "insulina basal", "colesterol", "estatina", "lipidos", "ascvd"]
         },
         {
           id: "cx",
           name: "Cirugía General",
           appName: "Cx Assist",
-          version: "v1.33",
+          version: "v1.34",
           status: "live",
           group: "live",
           href: "./apps/cx/",
           icon: "./apps/cx/icon.svg",
           desc: "Piso y urgencias quirúrgicas: Alvarado, Tokio TG18 (colecistitis/colangitis), BISAP, Hinchey, Child-Pugh/MELD-Na, Blatchford, Bologna, ATLS, Parkland, Clavien-Dindo, notas Preop/Postqx 8.8 e Historia clínica NOM-004.",
-          tags: ["16 escalas", "Preop 8.5 / Postqx 8.8", "Historia clínica NOM-004", "90 pruebas"],
+          tags: ["16 escalas", "Preop 8.5 / Postqx 8.8", "Historia clínica NOM-004", "91 pruebas"],
           keywords: ["cirugia general", "alvarado", "apendicitis", "tokio", "tg18", "colecistitis", "colangitis", "bisap", "pancreatitis", "hinchey", "diverticulitis", "meld", "child", "blatchford", "parkland", "clavien", "atls", "bologna"]
         },
         {
           id: "gyo",
           name: "Ginecología y Obstetricia",
           appName: "GyO Assist",
-          version: "v1.33",
+          version: "v1.34",
           status: "live",
           group: "live",
           href: "./apps/gyo/",
           icon: "./apps/gyo/icon.svg",
           desc: "Tococirugía, prenatal y ginecología: SDG/FPP (Naegele/USG), Bishop, Preeclampsia/HELLP/Zuspan, Código Mater (HPP), Parto Pretérmino, RPM, RCTG, CTOG 75 g, Apgar/Silverman y candados por trimestre.",
-          tags: ["16 escalas", "Código Mater", "Candado 3T", "96 pruebas"],
+          tags: ["16 escalas", "Código Mater", "Candado 3T", "97 pruebas"],
           keywords: ["ginecologia", "obstetricia", "tococirugia", "sdg", "fpp", "naegele", "bishop", "preeclampsia", "hellp", "eclampsia", "codigo mater", "hpp", "parto pretermino", "rpm", "rctg", "apgar", "silverman", "ctog", "ectopico", "rmi"]
         },
         {
           id: "mi",
           name: "Medicina Interna",
           appName: "MI Assist",
-          version: "v1.33",
+          version: "v1.34",
           status: "live",
           group: "troncal",
           href: "./apps/mi/",
           icon: "./apps/mi/icon.svg",
           desc: "Motor metabólico y piso hospitalario: gasometría completa (Anion Gap, Winter, Δ/Δ), reposición de Na⁺/K⁺/Ca²⁺, CAD/EHH, esquemas de insulina basal-bolo, SOFA e Historia clínica NOM-004.",
-          tags: ["Gasometría", "Electrolitos", "CAD / Insulina", "Historia clínica NOM-004", "97 pruebas"],
+          tags: ["Gasometría", "Electrolitos", "CAD / Insulina", "Historia clínica NOM-004", "98 pruebas"],
           keywords: ["medicina interna", "gasometria", "anion gap", "winter", "sodio", "potasio", "insulina", "cetoacidosis", "sofa"]
         },
         {
           id: "pedi",
           name: "Pediatría",
           appName: "Pedi Assist",
-          version: "v1.37",
+          version: "v1.38",
           status: "live",
           group: "troncal",
           href: "./apps/pedi/",
           icon: "./apps/pedi/icon.svg",
           desc: "Conversor exacto mg/kg/dosis → mL por presentación comercial con tope adulto, líquidos y déficit, signos vitales por edad, Westley, Wood-Downes y vacunación.",
-          tags: ["mg/kg → mL", "Signos por edad", "Crup / Asma", "99 pruebas"],
+          tags: ["mg/kg → mL", "Signos por edad", "Crup / Asma", "100 pruebas"],
           keywords: ["pediatria", "dosis", "jarabe", "suspension", "westley", "wood downes", "neonatologia"]
         },
         {
           id: "urg",
           name: "Urgencias Médico-Quirúrgicas",
           appName: "Urg Assist",
-          version: "v1.28",
+          version: "v1.29",
           status: "live",
           group: "troncal",
           href: "./apps/urg/",
           icon: "./apps/urg/icon.svg",
           desc: "Bombas de infusión y vasoactivos (mcg/kg/min ↔ mL/h), secuencia rápida de intubación (SRI), ACLS/PALS, toxicología/antídotos y triage.",
-          tags: ["Infusiones mL/h", "SRI / Vía aérea", "ACLS · Tox", "92 pruebas"],
+          tags: ["Infusiones mL/h", "SRI / Vía aérea", "ACLS · Tox", "93 pruebas"],
           keywords: ["urgencias", "sri", "intubacion", "vasopresores", "infusiones", "acls", "toxicologia"]
         },
         {
           id: "anest",
           name: "Anestesiología",
           appName: "Anest Assist",
-          version: "v1.32",
+          version: "v1.33",
           status: "live",
           group: "troncal",
           href: "./apps/anest/",
           icon: "./apps/anest/icon.svg",
           desc: "Valoración preanestésica NOM-006 (Mallampati, Apfel, STOP-BANG), dosis por peso real/ideal/ajustado y dosis tóxicas máximas de anestésicos locales.",
-          tags: ["NOM-006", "3 Pesos", "Anestésicos locales", "101 pruebas"],
+          tags: ["NOM-006", "3 Pesos", "Anestésicos locales", "102 pruebas"],
           keywords: ["anestesiologia", "mallampati", "apfel", "stop bang", "anestesicos locales", "nom 006"]
         },
         {
           id: "psiq",
           name: "Psiquiatría",
           appName: "Psiq Assist",
-          version: "v1.29",
+          version: "v1.30",
           status: "live",
           group: "spec",
           href: "./apps/psiq/",
           icon: "./apps/psiq/icon.svg",
           desc: "PHQ-9, GAD-7, SAD PERSONS, CIWA-Ar, COWS, YMRS, Mini-Mental, interacciones psicofarmacológicas y recetas controladas Grupo II/III.",
-          tags: ["PHQ-9 · GAD-7", "CIWA-Ar · COWS", "85 pruebas"],
+          tags: ["PHQ-9 · GAD-7", "CIWA-Ar · COWS", "86 pruebas"],
           keywords: ["psiquiatria", "phq9", "gad7", "ciwa", "depresion", "ansiedad"]
         },
         {
           id: "geri",
           name: "Geriatría",
           appName: "Geri Assist",
-          version: "v1.30",
+          version: "v1.31",
           status: "live",
           group: "spec",
           href: "./apps/geri/",
           icon: "./apps/geri/icon.svg",
           desc: "Valoración geriátrica integral: Barthel, Lawton-Brody, Katz, 4AT/CAM, Frail, MNA y criterios de Beers / STOPP-START para deprescripción.",
-          tags: ["Barthel · Katz", "Beers / STOPP", "89 pruebas"],
+          tags: ["Barthel · Katz", "Beers / STOPP", "90 pruebas"],
           keywords: ["geriatria", "barthel", "katz", "beers", "fragilidad", "delirium"]
         },
         {
           id: "ritmo",
           name: "Ritmo",
           appName: "Ritmo",
-          version: "v2.0",
+          version: "v2.1",
           status: "live",
           group: "spec",
           href: "./apps/ritmo/",
           icon: "./apps/ritmo/icon.svg",
           desc: "El planificador de guardia: tu día escrito o dictado, tu semana, tu rol con vacaciones y cambios (también el de TyO), rutinas que se ponen solas, avances y enfoque; sin datos clínicos.",
-          tags: ["Guardias · Semana", "Rutinas · Avances", "48 pruebas"],
+          tags: ["Guardias · Semana", "Rutinas · Avances", "49 pruebas"],
           keywords: ["ritmo", "planificador", "agenda", "semana", "rutina", "habitos", "calendario", "ics", "recordatorio", "notificacion", "guardia", "rol", "vacaciones", "cambio de guardia", "enfoque", "pomodoro", "atajos", "checklist"]
         },
         {
           id: "orl",
           name: "Otorrinolaringología",
           appName: "ORL Assist",
-          version: "v1.28",
+          version: "v1.29",
           status: "live",
           group: "spec",
           href: "./apps/orl/",
           icon: "./apps/orl/icon.svg",
           desc: "Guardia de ORL: HINTS en vértigo agudo, hipoacusia súbita, epistaxis, parálisis de Bell (House-Brackmann), Centor/McIsaac, absceso periamigdalino y audiometría rápida.",
-          tags: ["HINTS · Vértigo", "Epistaxis", "Bell · House-Brackmann", "105 pruebas"],
+          tags: ["HINTS · Vértigo", "Epistaxis", "Bell · House-Brackmann", "106 pruebas"],
           keywords: ["orl", "otorrinolaringologia", "otorrino", "hints", "vertigo", "epistaxis", "hipoacusia", "bell", "house-brackmann", "centor", "absceso periamigdalino", "audiometria", "oido", "nariz", "garganta"]
         },
         {
           id: "oftalmo",
           name: "Oftalmología",
           appName: "Oftalmo Assist",
-          version: "v1.27",
+          version: "v1.28",
           status: "live",
           group: "spec",
           href: "./apps/oftalmo/",
           icon: "./apps/oftalmo/icon.svg",
           desc: "Urgencias oculares: agudeza visual, ojo rojo con banderas rojas, glaucoma agudo, Ocular Trauma Score, quemadura química, conjuntivitis, pérdida visual súbita y arteritis de células gigantes.",
-          tags: ["Glaucoma agudo", "OTS · Trauma", "Ojo rojo", "102 pruebas"],
+          tags: ["Glaucoma agudo", "OTS · Trauma", "Ojo rojo", "103 pruebas"],
           keywords: ["oftalmologia", "oftalmo", "ojo", "glaucoma", "conjuntivitis", "trauma ocular", "ots", "quemadura quimica", "ojo rojo", "arteritis", "agudeza visual", "perdida visual"]
         },
         {
           id: "radio",
           name: "Radiología e Imagen",
           appName: "Radio Assist",
-          version: "v1.23",
+          version: "v1.24",
           status: "live",
           group: "spec",
           href: "./apps/radio/",
           icon: "./apps/radio/icon.svg",
           desc: "Imagen e informes: BI-RADS, TI-RADS, Lung-RADS, PI-RADS, LI-RADS, O-RADS, Bosniak, Fleischner, contraste yodado y gadolinio, premedicación, embarazo y radiación, y lectura orientativa con Vision IA.",
-          tags: ["BI-RADS · TI-RADS", "Lung-RADS · PI-RADS", "Contraste · Premedicación", "84 pruebas"],
+          tags: ["BI-RADS · TI-RADS", "Lung-RADS · PI-RADS", "Contraste · Premedicación", "85 pruebas"],
           keywords: ["radiologia", "radio", "imagen", "imagenologia", "birads", "tirads", "lung-rads", "pirads", "lirads", "orads", "bosniak", "fleischner", "contraste", "gadolinio", "premedicacion", "rx"]
         },
         {
           id: "receta",
           name: "Recetario",
           appName: "Recetario",
-          version: "v1.64",
+          version: "v1.65",
           status: "live",
           group: "spec",
           href: "./apps/receta/",
           icon: "./apps/receta/icon.svg",
           desc: "Recetario médico offline con inicio de sesión por PIN o Face ID/huella (todo cifrado en el teléfono), firma, logo, sello y marca de agua cifrados, exportación local HL7 FHIR R4 (Bundle/document), catálogo de 403 genéricos (sin dosis sugeridas), 65 plantillas por padecimiento en 11 especialidades (adulto y pediatría por peso), autocompletado CIE-10 OMS, alertas RIS art. 29–30 / R1 / PDE5 / doble anticoagulante, solicitud de estudios, hoja de referencia (NOM-004), resultados cifrados (LAB), agenda cifrada y PDF en el dispositivo. Sin IA.",
-          tags: ["HL7 FHIR R4 local", "Expediente Fase 1–4", "Consultorio Lite", "Alertas R1 · PDE5 · Anticoag.", "403 genéricos", "65 plantillas · 11 esp.", "CIE-10 offline", "172 pruebas"],
+          tags: ["HL7 FHIR R4 local", "Expediente Fase 1–4", "Consultorio Lite", "Alertas R1 · PDE5 · Anticoag.", "403 genéricos", "65 plantillas · 11 esp.", "CIE-10 offline", "173 pruebas"],
           keywords: ["recetario", "expediente", "historia clinica", "nota evolucion", "soap", "nom-004", "receta", "prescripcion", "plantillas", "especialidades", "medicamentos", "cofepris", "controlados", "pdf", "ris", "alergias"]
         },
         {
           id: "uci",
           name: "UCI Assist · Medicina Crítica",
           appName: "UCI Assist",
-          version: "v1.21",
+          version: "v1.22",
           status: "live",
           group: "spec",
           href: "./apps/uci/",
           icon: "./apps/uci/icon.svg",
           desc: "Medicina crítica: ventilación mecánica protectora (PBW, driving pressure, PaO₂/FiO₂), APACHE II, SOFA diario, RASS/CPOT, sepsis, perfusiones críticas con diluciones editables e Historia clínica NOM-004.",
-          tags: ["Ventilación PBW", "APACHE II · SOFA", "Infusiones", "Historia clínica NOM-004", "107 pruebas"],
+          tags: ["Ventilación PBW", "APACHE II · SOFA", "Infusiones", "Historia clínica NOM-004", "108 pruebas"],
           keywords: ["uci", "terapia intensiva", "medicina critica", "ventilacion", "apache", "rass", "cpot", "sofa", "sdra", "sepsis", "noradrenalina", "infusiones", "perfusiones"]
         },
         {
           id: "derma",
           name: "Dermatología",
           appName: "Derma Assist",
-          version: "v1.20",
+          version: "v1.21",
           status: "live",
           group: "spec",
           href: "./apps/derma/",
           icon: "./apps/derma/icon.svg",
           desc: "Guardia de Dermatología: SCORTEN en SJS/NET, DRESS, urticaria, escabiosis, acné, regla de la palma y unidades de la punta del dedo (FTU), PASI, potencia de corticoides e Historia clínica NOM-004.",
-          tags: ["SCORTEN · SJS/NET", "FTU · PASI", "Historia clínica NOM-004", "107 pruebas"],
+          tags: ["SCORTEN · SJS/NET", "FTU · PASI", "Historia clínica NOM-004", "108 pruebas"],
           keywords: ["dermatologia", "derma", "piel", "scorten", "urticaria", "escabiosis", "acne", "corticoide", "ftu", "pasi", "psoriasis", "sjs", "dress"]
         },
         {
@@ -2255,39 +2280,39 @@
           id: "enarm",
           name: "Preparación ENARM",
           appName: "ENARM Assist",
-          version: "v1.23",
+          version: "v1.24",
           status: "live",
           group: "spec",
           href: "./apps/enarm/",
           icon: "./apps/enarm/icon.svg",
           desc: "Preparación offline para el ENARM: 1,708 reactivos aprobados en 547 casos seriados y 1,146 perlas SM-2 aprobadas. Volúmenes 6–10 con 232 casos adicionales en revisión. Plan de estudio de 14 días sincronizado con Ritmo, simulacros de 280/140/50 reactivos con pausa, búsqueda, filtros por volumen/dificultad/GPC-NOM y diagnóstico de brecha. No pertenece a la CIFRHS.",
-          tags: ["1,708 reactivos aprobados", "Plan · Simulacros · SRS", "83 pruebas"],
+          tags: ["1,708 reactivos aprobados", "Plan · Simulacros · SRS", "84 pruebas"],
           keywords: ["enarm", "examen", "nacional", "aspirantes", "residencias", "simulacro", "casos", "seriados", "perlas", "srs", "gpc", "nom", "cifrhs"]
         },
         {
           id: "usmle",
           name: "Preparación USMLE (EE. UU.)",
           appName: "USMLE Assist",
-          version: "v1.12",
+          version: "v1.13",
           status: "live",
           group: "spec",
           href: "./apps/usmle/",
           icon: "./apps/usmle/icon.svg",
           desc: "Preparación offline para USMLE Step 1 (296 casos, 560 preguntas, dos simulacros completos sin preguntas en común) y Step 2 CK (175 casos, 316 preguntas en 16 bloques de 30 min). Plan de estudio de 14 días sincronizado con Ritmo, bloques con candado, bolsa de descanso, perlas SM-2 y diagnóstico por sistema y disciplina. Bancos en revisión clínica. Sin afiliación a la FSMB ni al NBME.",
-          tags: ["Step 1 · Step 2 CK", "Bloques 30 min · SRS", "83 pruebas"],
+          tags: ["Step 1 · Step 2 CK", "Bloques 30 min · SRS", "84 pruebas"],
           keywords: ["usmle", "step", "step 1", "step 2", "ck", "pass fail", "basicas", "nbme", "fsmb", "ecfmg", "eeuu", "estados unidos", "ingles", "simulacro", "bloques", "perlas", "srs", "match"]
         },
         {
           id: "mir",
           name: "Preparación MIR (España)",
           appName: "MIR Assist",
-          version: "v1.8",
+          version: "v1.9",
           status: "live",
           group: "spec",
           href: "./apps/mir/",
           icon: "./apps/mir/icon.svg",
           desc: "Preparación offline para el MIR con 420 casos, 421 preguntas en 30 asignaturas y 24 perlas. Dos simulacros sin casos en común y uno aleatorio. Cada examen completo tiene 200 preguntas y 10 de reserva en 4 h 30 min, con puntuación +3/−1. Aprobación clínica por conjunto. Sin afiliación al Ministerio de Sanidad.",
-          tags: ["210 · 4 h 30 · −1/3", "Simulacros · SRS", "80 pruebas"],
+          tags: ["210 · 4 h 30 · −1/3", "Simulacros · SRS", "81 pruebas"],
           keywords: ["mir", "espana", "españa", "ministerio", "sanidad", "residencia", "netas", "simulacro", "penalizacion", "perlas", "srs", "semfyc", "sego", "aep"]
         }
       ];
@@ -2688,7 +2713,7 @@
         if ($("hub-session-lbl")) {
           $("hub-session-lbl").textContent = hubPlanState.authenticated
             ? hubPlanState.email + " · Sesión Resident ID activa"
-            : "Modo offline local · 21 módulos gratuitos";
+            : "Sin cuenta · las 21 apps funcionan gratis en este equipo";
         }
         if ($("hub-session-actions")) {
           if (hubPlanState.authenticated) {
@@ -2705,8 +2730,8 @@
         }
         if ($("pw-kicker")) {
           $("pw-kicker").textContent = isPreview
-            ? "01B · Vista previa: " + dispPlan.name + " · Plan activo real: " + effPlan.name
-            : "01B · Espacio según tu Plan";
+            ? "Vista previa: " + dispPlan.name + " · Plan activo real: " + effPlan.name
+            : "Espacio según tu plan";
         }
         if ($("pw-title")) {
           $("pw-title").textContent = isPreview

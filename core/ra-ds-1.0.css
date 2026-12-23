@@ -465,3 +465,97 @@ textarea {
     bottom: 26px;
   }
 }
+
+/* =====================================================================
+   Marca 2.0 · «Lo importante, en dorado» (23 dic 2026 · docs/MARCA.md)
+   Una sola cosa dorada por pantalla: la acción o el dato que importa. Fondos limpios, oro liso y dos tipografías.
+   Solo presentación: no cambia textos, ids, dosis ni criterios.
+   ===================================================================== */
+/* Un solo oro para superficies, en claro y en oscuro: los degradados oro-oro quedan lisos. El texto sigue en --gold-text. */
+body,
+body.dark {
+  --gold: #d6a540;
+  --gold-2: #d6a540;
+  --gold-ink: #1a1408;
+}
+/* Texto en claro: el oro de letra y el gris pasan 4.5:1 sobre todas las superficies de papel (antes 4.1–4.4 en algunas) */
+body.dark { --gold-text: #d6a540; }
+body:not(.dark):not(.ra-ritmo) { /* Ritmo usa sus propias variables y pone el tema en <html> */
+  --gold-text: #7a5710;
+  --muted: #665f55;
+  --muted-2: #665f55;
+}
+::selection { background: rgba(214, 165, 64, 0.34); }
+body:not(.dark):not(.ra-ritmo) :focus-visible { outline-color: var(--gold-text); }
+body:not(.dark):not(.ra-ritmo) :is(.badge.gold, .chip-btn.active, .fb a, .ras-audio-btn:not(.primary), [style*="color:var(--gold)"]) { color: var(--gold-text) !important; }
+
+/* Fondo limpio: se retiran los halos dorados; en oscuro queda una luz tenue desde arriba */
+body::before { background: none; }
+body.dark::before { background: linear-gradient(180deg, rgba(255, 255, 255, 0.026), rgba(255, 255, 255, 0) 300px); }
+.band-hero,
+body .band-hero { background: none; }
+
+/* Botones, tarjetas y ficha activa: planos, sin resplandor */
+.btn-primary,
+.btn.primary,
+.btn.gold,
+.hbtn-primary {
+  background: var(--gold);
+  color: var(--gold-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.tile.active,
+.hero-card { background: var(--card); }
+.hero-mic,
+.fab { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled),
+  .btn.gold:hover:not(:disabled),
+  .hbtn-primary:hover:not(:disabled) {
+    background: #e0b355;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.22);
+  }
+}
+
+/* Encabezado: la ficha de la app y su nombre mandan; la versión acompaña en voz baja */
+.brand-mark,
+body:not(.dark) .brand-mark { box-shadow: 0 0 0 1px var(--line-2); }
+.nav-brand { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10); }
+.app-header .spec-pill,
+.app-header .ver-chip,
+.topbar .brand-title .badge {
+  background: none;
+  border-color: transparent;
+  margin-left: 0;
+  padding: 0;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Jerarquía: los títulos de sección hablan con la misma letra que el logotipo */
+.section-hdr h2,
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.section-hdr h2 { font-size: 20px; line-height: 1.15; }
+.hero-title { font-size: 21px; line-height: 1.15; }
+.hero-card .tag { letter-spacing: 0.05em; font-weight: 600; }
+
+@media (min-width: 1080px) {
+  body:has(.bottom-nav) .bottom-nav:has(.nav-brand)::before,
+  body:has(.bottom-nav) .bottom-nav:not(:has(.nav-brand))::before {
+    content: "Resident Assist";
+    font-family: var(--font-display);
+    font-size: 17.5px;
+    font-weight: 600;
+    letter-spacing: -0.014em;
+    color: #f3efe6;
+  }
+  body:has(.bottom-nav) .bottom-nav:has(.nav-brand)::before { top: 28px; }
+}

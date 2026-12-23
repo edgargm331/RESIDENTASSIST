@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="Geri Assist" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="stylesheet" href="../../core/ra-scribe-1.2.css" />
   <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
@@ -48,7 +48,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.30 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.31 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -1680,25 +1680,11 @@
   <header class="app-header">
     <div class="app-header-in">
       <div class="brand-left">
-        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true">
-          <defs>
-            <linearGradient id="bm-bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#262119"/><stop offset="100%" stop-color="#0b0b0c"/></linearGradient>
-            <linearGradient id="bm-au" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0ce7f"/><stop offset="100%" stop-color="#b5852a"/></linearGradient>
-          </defs>
-          <rect width="512" height="512" rx="112" fill="url(#bm-bg)"/>
-          <g fill="none" stroke="url(#bm-au)" stroke-width="14" stroke-linecap="round">
-            <path d="M118 190A152 152 0 0 1 190 118"/><path d="M322 118A152 152 0 0 1 394 190"/>
-            <path d="M394 322A152 152 0 0 1 322 394"/><path d="M190 394A152 152 0 0 1 118 322"/>
-          </g>
-          <path d="M256 320C214 294 152 260 146 202c-4-40 28-66 66-56 22 6 34 24 44 50 10-26 22-44 44-50 38-10 70 16 66 56-6 58-68 92-110 118z" fill="#f3ede0"/>
-          <path d="M256 306c0 28-2 52-14 72" fill="none" stroke="url(#bm-au)" stroke-width="16" stroke-linecap="round"/>
-          <circle cx="256" cy="296" r="34" fill="#141311" stroke="url(#bm-au)" stroke-width="7"/>
-          <rect x="249" y="276" width="14" height="40" rx="4" fill="url(#bm-au)"/>
-          <rect x="236" y="289" width="40" height="14" rx="4" fill="url(#bm-au)"/>
+        <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="bm-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1917"/><stop offset="1" stop-color="#0C0C0D"/></linearGradient></defs><g stroke="none"><rect width="512" height="512" rx="112" fill="url(#bm-bg)"/><path fill="#F3EFE6" d="M134.6 227.4Q134.6 202.7 144.2 180.1Q153.4 158.3 170.2 141.6Q187 124.8 208.7 115.5Q231.3 106 256 106Q280.7 106 303.3 115.5Q325 124.8 341.8 141.6Q358.6 158.3 367.8 180.1Q377.4 202.7 377.4 227.4Q377.4 252.1 367.8 274.6Q358.6 296.4 341.8 313.2Q325 330 303.3 339.2Q294.8 342.8 286 345L286 309.5Q288 308.7 290 307.9Q305.7 301.3 317.8 289.2Q329.9 277.1 336.5 261.4Q343.4 245.2 343.4 227.4Q343.4 209.6 336.5 193.4Q329.9 177.7 317.8 165.6Q305.7 153.5 290 146.9Q273.8 140 256 140Q238.2 140 222 146.9Q206.3 153.5 194.2 165.6Q182.1 177.7 175.5 193.4Q168.6 209.6 168.6 227.4Q168.6 245.2 175.5 261.4Q182.1 277.1 194.2 289.2Q206.3 301.3 222 307.9Q223.2 308.4 224.3 308.9L226 310.5L226 345Q217.2 342.8 208.7 339.2Q187 330 170.2 313.2Q153.4 296.4 144.2 274.6Q134.6 252.1 134.6 227.4Z"/><path fill="#D6A540" d="M273 202.1L273 221.7L286.1 208.6Q287.3 207.4 288.6 206.5Q290 205.6 291.6 204.9Q293.1 204.3 294.8 204Q296.4 203.6 298.1 203.6Q299.8 203.6 301.4 204Q303 204.3 304.6 204.9Q306.1 205.6 307.5 206.5Q308.9 207.4 310.1 208.6Q311.3 209.8 312.2 211.2Q313.2 212.6 313.8 214.1Q314.4 215.7 314.8 217.3Q315.1 219 315.1 220.6Q315.1 222.3 314.8 224Q314.4 225.6 313.8 227.2Q313.2 228.7 312.2 230.1Q311.3 231.5 310.1 232.7L273 269.8L273 389Q273 390.7 272.7 392.3Q272.3 394 271.7 395.5Q271.1 397.1 270.1 398.4Q269.2 399.8 268 401Q266.8 402.2 265.4 403.1Q264.1 404.1 262.5 404.7Q261 405.3 259.3 405.7Q257.7 406 256 406Q254.3 406 252.7 405.7Q251 405.3 249.5 404.7Q247.9 404.1 246.6 403.1Q245.2 402.2 244 401Q242.8 399.8 241.9 398.4Q240.9 397.1 240.3 395.5Q239.7 394 239.3 392.3Q239 390.7 239 389L239 305.1L193.5 259.6Q192.3 258.4 191.4 257Q190.4 255.6 189.8 254.1Q189.1 252.5 188.8 250.9Q188.5 249.3 188.5 247.6Q188.5 245.9 188.8 244.3Q189.1 242.6 189.8 241.1Q190.4 239.5 191.4 238.1Q192.3 236.7 193.5 235.6Q194.7 234.4 196 233.4Q197.4 232.5 199 231.9Q200.5 231.2 202.2 230.9Q203.8 230.6 205.5 230.6Q207.2 230.6 208.8 230.9Q210.5 231.2 212 231.9Q213.5 232.5 214.9 233.4Q216.3 234.4 217.5 235.6L239 257L239 202.1Q239 200.5 239.3 198.8Q239.7 197.2 240.3 195.6Q240.9 194.1 241.9 192.7Q242.8 191.3 244 190.1Q245.2 188.9 246.6 188Q247.9 187.1 249.5 186.4Q251 185.8 252.7 185.5Q254.3 185.1 256 185.1Q257.7 185.1 259.3 185.5Q261 185.8 262.5 186.4Q264.1 187.1 265.4 188Q266.8 188.9 268 190.1Q269.2 191.3 270.1 192.7Q271.1 194.1 271.7 195.6Q272.3 197.2 272.7 198.8Q273 200.5 273 202.1Z"/></g>
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.30</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.31</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2908,23 +2894,14 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.30 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.31 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
 
   <!-- Navegación fija inferior (5 pestañas) / lateral izquierda en escritorio -->
   <nav class="bottom-nav" aria-label="Navegación principal">
-    <svg class="nav-brand" viewBox="0 0 512 512" aria-hidden="true">
-      <rect width="512" height="512" rx="112" fill="#141311"/>
-      <g fill="none" stroke="#d6a540" stroke-width="15" stroke-linecap="round">
-        <path d="M118 190A152 152 0 0 1 190 118"/><path d="M322 118A152 152 0 0 1 394 190"/>
-        <path d="M394 322A152 152 0 0 1 322 394"/><path d="M190 394A152 152 0 0 1 118 322"/>
-      </g>
-      <path d="M256 320C214 294 152 260 146 202c-4-40 28-66 66-56 22 6 34 24 44 50 10-26 22-44 44-50 38-10 70 16 66 56-6 58-68 92-110 118z" fill="#f3ede0"/>
-      <circle cx="256" cy="296" r="34" fill="#141311" stroke="#d6a540" stroke-width="7"/>
-      <rect x="249" y="276" width="14" height="40" rx="4" fill="#d6a540"/>
-      <rect x="236" y="289" width="40" height="14" rx="4" fill="#d6a540"/>
+    <svg class="nav-brand" viewBox="0 0 512 512" aria-hidden="true"><g stroke="none"><rect width="512" height="512" rx="112" fill="#141312"/><path fill="#F3EFE6" d="M134.6 227.4Q134.6 202.7 144.2 180.1Q153.4 158.3 170.2 141.6Q187 124.8 208.7 115.5Q231.3 106 256 106Q280.7 106 303.3 115.5Q325 124.8 341.8 141.6Q358.6 158.3 367.8 180.1Q377.4 202.7 377.4 227.4Q377.4 252.1 367.8 274.6Q358.6 296.4 341.8 313.2Q325 330 303.3 339.2Q294.8 342.8 286 345L286 309.5Q288 308.7 290 307.9Q305.7 301.3 317.8 289.2Q329.9 277.1 336.5 261.4Q343.4 245.2 343.4 227.4Q343.4 209.6 336.5 193.4Q329.9 177.7 317.8 165.6Q305.7 153.5 290 146.9Q273.8 140 256 140Q238.2 140 222 146.9Q206.3 153.5 194.2 165.6Q182.1 177.7 175.5 193.4Q168.6 209.6 168.6 227.4Q168.6 245.2 175.5 261.4Q182.1 277.1 194.2 289.2Q206.3 301.3 222 307.9Q223.2 308.4 224.3 308.9L226 310.5L226 345Q217.2 342.8 208.7 339.2Q187 330 170.2 313.2Q153.4 296.4 144.2 274.6Q134.6 252.1 134.6 227.4Z"/><path fill="#D6A540" d="M273 202.1L273 221.7L286.1 208.6Q287.3 207.4 288.6 206.5Q290 205.6 291.6 204.9Q293.1 204.3 294.8 204Q296.4 203.6 298.1 203.6Q299.8 203.6 301.4 204Q303 204.3 304.6 204.9Q306.1 205.6 307.5 206.5Q308.9 207.4 310.1 208.6Q311.3 209.8 312.2 211.2Q313.2 212.6 313.8 214.1Q314.4 215.7 314.8 217.3Q315.1 219 315.1 220.6Q315.1 222.3 314.8 224Q314.4 225.6 313.8 227.2Q313.2 228.7 312.2 230.1Q311.3 231.5 310.1 232.7L273 269.8L273 389Q273 390.7 272.7 392.3Q272.3 394 271.7 395.5Q271.1 397.1 270.1 398.4Q269.2 399.8 268 401Q266.8 402.2 265.4 403.1Q264.1 404.1 262.5 404.7Q261 405.3 259.3 405.7Q257.7 406 256 406Q254.3 406 252.7 405.7Q251 405.3 249.5 404.7Q247.9 404.1 246.6 403.1Q245.2 402.2 244 401Q242.8 399.8 241.9 398.4Q240.9 397.1 240.3 395.5Q239.7 394 239.3 392.3Q239 390.7 239 389L239 305.1L193.5 259.6Q192.3 258.4 191.4 257Q190.4 255.6 189.8 254.1Q189.1 252.5 188.8 250.9Q188.5 249.3 188.5 247.6Q188.5 245.9 188.8 244.3Q189.1 242.6 189.8 241.1Q190.4 239.5 191.4 238.1Q192.3 236.7 193.5 235.6Q194.7 234.4 196 233.4Q197.4 232.5 199 231.9Q200.5 231.2 202.2 230.9Q203.8 230.6 205.5 230.6Q207.2 230.6 208.8 230.9Q210.5 231.2 212 231.9Q213.5 232.5 214.9 233.4Q216.3 234.4 217.5 235.6L239 257L239 202.1Q239 200.5 239.3 198.8Q239.7 197.2 240.3 195.6Q240.9 194.1 241.9 192.7Q242.8 191.3 244 190.1Q245.2 188.9 246.6 188Q247.9 187.1 249.5 186.4Q251 185.8 252.7 185.5Q254.3 185.1 256 185.1Q257.7 185.1 259.3 185.5Q261 185.8 262.5 186.4Q264.1 187.1 265.4 188Q266.8 188.9 268 190.1Q269.2 191.3 270.1 192.7Q271.1 194.1 271.7 195.6Q272.3 197.2 272.7 198.8Q273 200.5 273 202.1Z"/></g>
     </svg>
     <div class="bottom-nav-in">
       <button type="button" class="nav-btn active" data-tab="vgi">
@@ -3064,9 +3041,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (89 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (90 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 89 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 90 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>

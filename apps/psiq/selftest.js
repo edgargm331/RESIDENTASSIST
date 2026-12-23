@@ -641,7 +641,8 @@ window.RA_SELFTEST["psiq"] = function (__raAmbito) {
             const ciwa = [...document.querySelectorAll("#ciwa-items select")], cows = [...document.querySelectorAll("#cows-items select")];
             const nota = document.getElementById("nota-output");
             return ciwa.length === 10 && cows.length === 11 && ciwa.every(nombrado) && cows.every(nombrado) && !!nota && nota.getAttribute("aria-label") === "Nota clínica generada";
-          }]
+          }],
+          ["v1.30 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const s = document.querySelector("img.brand-mark"); const marca = !!s && s.getAttribute("src") === "./icon.svg"; const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; }]
       ];
         return tests;
   }

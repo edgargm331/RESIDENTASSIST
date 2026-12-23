@@ -652,7 +652,8 @@ window.RA_SELFTEST["geri"] = function (__raAmbito) {
           ["v1.30 Accesibilidad: la nota tiene nombre para lector de pantalla (no se ve al abrir)", () => {
             const esperado = {"nota-output": "Nota clínica generada"};
             return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
-          }]
+          }],
+          ["v1.31 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const marca = ["brand-mark", "nav-brand"].every((c) => document.querySelectorAll("svg." + c + " path").length === 2); const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; }]
       ];
         return tests;
   }
