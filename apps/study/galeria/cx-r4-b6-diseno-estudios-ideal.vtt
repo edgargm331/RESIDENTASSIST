@@ -1,0 +1,1051 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.596
+Tu servicio desea introducir una nueva anastomosis robótica
+
+00:00:03.596 --> 00:00:07.497
+esofagogástrica y propone compararla de inmediato con la técnica
+
+00:00:07.497 --> 00:00:11.581
+abierta en un ensayo aleatorizado de dos años con solo 60 pacientes
+
+00:00:11.581 --> 00:00:15.421
+por brazo: ¿qué etapa IDEAL omitieron, cómo controlas el efecto
+
+00:00:15.421 --> 00:00:19.383
+cirujano y qué alternativa metodológica resulta éticamente válida
+
+00:00:19.383 --> 00:00:23.223
+antes del ensayo definitivo? Abrimos el bloque de investigación
+
+00:00:23.223 --> 00:00:27.002
+quirúrgica avanzada en R4 analizando cómo diseñar estudios que
+
+00:00:27.002 --> 00:00:30.842
+resistan el escrutinio internacional. Veremos por qué operar no
+
+00:00:30.842 --> 00:00:34.865
+equivale a administrar un fármaco y cómo alinear ECA, marco IDEAL,
+
+00:00:34.865 --> 00:00:38.157
+registros prospectivos y emulación de ensayo objetivo.
+
+00:00:38.737 --> 00:00:42.821
+Iniciemos con los cuatro desafíos clásicos del ensayo quirúrgico:
+
+00:00:42.821 --> 00:00:46.780
+cegamiento limitado, efecto cirujano, estandarización técnica y
+
+00:00:46.780 --> 00:00:48.791
+auditoría de calidad operatoria.
+
+00:00:49.211 --> 00:00:52.513
+El cegamiento completo es excepcional en quirófano porque el
+
+00:00:52.513 --> 00:00:55.099
+cirujano conoce siempre la técnica que ejecuta.
+
+00:00:55.299 --> 00:00:58.652
+Cuando el paciente tampoco puede cegarse mediante incisiones
+
+00:00:58.652 --> 00:01:02.060
+idénticas o procedimientos simulados éticamente justificados,
+
+00:01:02.060 --> 00:01:05.245
+persiste alto riesgo de sesgo de realización y detección.
+
+00:01:05.445 --> 00:01:09.359
+Para mitigarlo se emplean desenlaces objetivos duros (mortalidad,
+
+00:01:09.359 --> 00:01:13.334
+reoperación, fuga radiológica confirmada) y adjudicadores externos
+
+00:01:13.334 --> 00:01:16.405
+cegados que revisan reportes operatorios redactados
+
+00:01:16.405 --> 00:01:17.970
+sin revelar la asignación.
+
+00:01:18.410 --> 00:01:22.316
+El efecto cirujano refleja la variación sistemática de resultados
+
+00:01:22.316 --> 00:01:24.839
+entre operadores por volumen hospitalario,
+
+00:01:24.839 --> 00:01:27.543
+destreza, anestesia y cuidado perioperatorio.
+
+00:01:27.743 --> 00:01:31.291
+Comparar una técnica todavía en fase ascendente de su curva de
+
+00:01:31.291 --> 00:01:35.068
+aprendizaje frente a un estándar dominado durante décadas penaliza
+
+00:01:35.068 --> 00:01:38.845
+injustamente a la innovación; conviene exigir credenciales mínimas
+
+00:01:38.845 --> 00:01:42.680
+documentadas, número previo de casos y análisis multinivel ajustado
+
+00:01:42.680 --> 00:01:43.939
+por centro y operador.
+
+00:01:44.379 --> 00:01:48.636
+Una operación no es una dosis farmacológica idéntica: comprende
+
+00:01:48.636 --> 00:01:50.934
+preparación, energía, extensión de
+
+00:01:50.934 --> 00:01:54.313
+linfadenectomía, sutura y cuidados posoperatorios.
+
+00:01:54.513 --> 00:01:58.204
+Sin un manual técnico detallado que fije pasos obligatorios,
+
+00:01:58.204 --> 00:02:02.081
+opcionales y prohibidos, la heterogeneidad diluye o confunde el
+
+00:02:02.081 --> 00:02:05.834
+efecto real; también deben uniformarse analgesia multimodal y
+
+00:02:05.834 --> 00:02:08.910
+protocolos de recuperación acelerada entre brazos.
+
+00:02:09.350 --> 00:02:12.373
+El control de calidad quirúrgico verifica adherencia
+
+00:02:12.373 --> 00:02:15.977
+intraoperatoria real mediante fotografías estandarizadas de la
+
+00:02:15.977 --> 00:02:19.407
+pieza fresca, auditoría independiente de videos y listas de
+
+00:02:19.407 --> 00:02:22.313
+verificación operatorias antes de incluir centros.
+
+00:02:22.513 --> 00:02:26.058
+Vigilar tasas de conversión, sangrado y ganglios cosechados por
+
+00:02:26.058 --> 00:02:29.435
+institución permite corregir desviaciones tempranas antes de
+
+00:02:29.435 --> 00:02:30.785
+comprometer la potencia.
+
+00:02:31.225 --> 00:02:34.659
+Revisemos ahora las herramientas de aleatorización pensadas para
+
+00:02:34.659 --> 00:02:37.931
+quirófano, desde diseños por experto y conglomerados hasta el
+
+00:02:37.931 --> 00:02:39.970
+momento exacto de asignar al paciente.
+
+00:02:40.390 --> 00:02:44.109
+El diseño basado en experiencia (expertise-based RCT) asigna al
+
+00:02:44.109 --> 00:02:48.064
+paciente a un cirujano que domina exclusivamente el procedimiento A
+
+00:02:48.064 --> 00:02:51.251
+o a otro que domina exclusivamente el procedimiento B,
+
+00:02:51.251 --> 00:02:54.852
+en lugar de forzar a un solo operador a ejecutar técnicas con
+
+00:02:54.852 --> 00:02:56.741
+distinta comodidad o convicción.
+
+00:02:56.941 --> 00:02:59.591
+Así se reduce el efecto cirujano diferencial,
+
+00:02:59.591 --> 00:03:03.006
+disminuye el cruce no planificado entre brazos y mejora el
+
+00:03:03.006 --> 00:03:06.951
+equilibrio ético, aunque complica la logística hospitalaria y exige
+
+00:03:06.951 --> 00:03:08.894
+mayor coordinación institucional.
+
+00:03:09.334 --> 00:03:13.024
+La aleatorización por conglomerados (cluster RCT) asigna
+
+00:03:13.024 --> 00:03:15.989
+hospitales, servicios o guardias completas en
+
+00:03:15.989 --> 00:03:17.966
+vez de pacientes individuales.
+
+00:03:18.166 --> 00:03:21.304
+Resulta especialmente valiosa al evaluar intervenciones
+
+00:03:21.304 --> 00:03:24.498
+organizacionales o culturales —como listas de seguridad,
+
+00:03:24.498 --> 00:03:28.205
+paquetes de prevención de infección de sitio quirúrgico o vías de
+
+00:03:28.205 --> 00:03:30.658
+recuperación acelerada— donde contaminar al
+
+00:03:30.658 --> 00:03:32.483
+paciente contiguo es inevitable.
+
+00:03:32.683 --> 00:03:36.468
+En el formato escalonado (stepped-wedge), todos los centros adoptan
+
+00:03:36.468 --> 00:03:39.293
+finalmente la intervención en secuencia aleatoria,
+
+00:03:39.293 --> 00:03:41.157
+aunque exige corregir correlación
+
+00:03:41.157 --> 00:03:43.529
+intraconglomerado y tendencias temporales.
+
+00:03:43.969 --> 00:03:47.302
+El momento de la aleatorización define qué pacientes entran al
+
+00:03:47.302 --> 00:03:49.237
+denominador por intención de tratar.
+
+00:03:49.437 --> 00:03:52.977
+Aleatorizar en consulta externa incrementa las cancelaciones y
+
+00:03:52.977 --> 00:03:56.689
+cruces preoperatorios si el paciente progresa o rechaza el brazo;
+
+00:03:56.689 --> 00:04:00.515
+aleatorizar en quirófano tras confirmar resecabilidad laparoscópica
+
+00:04:00.515 --> 00:04:04.227
+evita excluir casos inoperables asimétricamente y reduce desgaste
+
+00:04:04.227 --> 00:04:08.052
+posaleatorización, aunque exige consentimiento informado anticipado
+
+00:04:08.052 --> 00:04:11.650
+y logística ágil del equipo investigador en el área quirúrgica.
+
+00:04:12.090 --> 00:04:15.672
+El reclutamiento quirúrgico suele fallar por falta de equilibrio
+
+00:04:15.672 --> 00:04:19.311
+clínico real ante preferencias marcadas de cirujanos y pacientes.
+
+00:04:19.511 --> 00:04:21.989
+Un estudio piloto con entrevista cualitativa,
+
+00:04:21.989 --> 00:04:25.404
+comunicación neutra de la incertidumbre y registro de rechazos
+
+00:04:25.404 --> 00:04:28.544
+sostienen tasas viables de inclusión y representatividad.
+
+00:04:28.984 --> 00:04:32.811
+Ubiquemos toda técnica y dispositivo nuevo en el marco IDEAL 0 a 4
+
+00:04:32.811 --> 00:04:34.957
+y su extensión IDEAL-D para no saltar
+
+00:04:34.957 --> 00:04:37.103
+jamás hacia comparaciones prematuras.
+
+00:04:37.523 --> 00:04:42.097
+La Colaboración IDEAL (Idea, Development, Exploration, Assessment,
+
+00:04:42.097 --> 00:04:46.394
+Long-term study) propuso una ruta escalonada equivalente a las
+
+00:04:46.394 --> 00:04:50.899
+fases farmacológicas, ampliada en 2019 con una etapa preclínica 0
+
+00:04:50.899 --> 00:04:54.018
+en cadáveres, simuladores o modelos animales.
+
+00:04:54.218 --> 00:04:58.331
+La etapa 1 (Idea) describe el primer uso en humanos en uno o pocos
+
+00:04:58.331 --> 00:05:02.195
+casos para demostrar prueba de concepto y seguridad inmediata.
+
+00:05:02.395 --> 00:05:06.748
+La etapa 2a (Desarrollo) incluye series pequeñas consecutivas donde
+
+00:05:06.748 --> 00:05:11.036
+la técnica se modifica de forma iterativa registrando cada ajuste.
+
+00:05:11.476 --> 00:05:15.503
+La etapa 2b (Exploración) constituye el puente decisivo antes de un
+
+00:05:15.503 --> 00:05:19.230
+ensayo definitivo: emplea estudios prospectivos multicéntricos
+
+00:05:19.230 --> 00:05:22.115
+colaborativos para estandarizar la intervención,
+
+00:05:22.115 --> 00:05:26.143
+cuantificar la curva de aprendizaje con gráficos de suma acumulada,
+
+00:05:26.143 --> 00:05:28.247
+definir criterios de elegibilidad y
+
+00:05:28.247 --> 00:05:31.012
+alcanzar consenso sobre desenlaces relevantes.
+
+00:05:31.212 --> 00:05:34.507
+Omitir esta fase explica por qué muchos ensayos quirúrgicos
+
+00:05:34.507 --> 00:05:38.137
+prematuros comparan versiones inestables de una operación nueva y
+
+00:05:38.137 --> 00:05:40.706
+arrojan resultados inconcluyentes o engañosos.
+
+00:05:41.146 --> 00:05:45.121
+La etapa 3 (Evaluación) corresponde al estudio comparativo formal
+
+00:05:45.121 --> 00:05:48.913
+—idealmente un ECA pragmático o multicéntrico bien potenciado,
+
+00:05:48.913 --> 00:05:52.949
+o cuando resulte inviable un diseño cuasiexperimental robusto— que
+
+00:05:52.949 --> 00:05:56.558
+confronta la innovación madura contra la práctica estándar.
+
+00:05:56.758 --> 00:06:00.880
+Finalmente, la etapa 4 (Estudio a largo plazo) recurre a registros
+
+00:06:00.880 --> 00:06:04.814
+poblacionales obligatorios y seguimiento extendido para vigilar
+
+00:06:04.814 --> 00:06:08.062
+complicaciones tardías raras, durabilidad funcional,
+
+00:06:08.062 --> 00:06:10.685
+migración de indicaciones y desempeño real
+
+00:06:10.685 --> 00:06:12.933
+fuera de centros académicos líderes.
+
+00:06:13.373 --> 00:06:17.465
+La extensión IDEAL-D adapta este ciclo al desarrollo regulatorio de
+
+00:06:17.465 --> 00:06:20.458
+dispositivos quirúrgicos como mallas, grapadoras,
+
+00:06:20.458 --> 00:06:23.389
+prótesis endovasculares o plataformas robóticas.
+
+00:06:23.589 --> 00:06:27.011
+Busca sustituir la aprobación binaria basada en equivalencia
+
+00:06:27.011 --> 00:06:30.717
+histórica superficial por vigilancia gradual durante toda la vida
+
+00:06:30.717 --> 00:06:34.025
+útil del producto: trazabilidad única por lote e implante,
+
+00:06:34.025 --> 00:06:37.674
+reporte transparente de fallas mecánicas y acceso condicionado a
+
+00:06:37.674 --> 00:06:41.039
+registro obligatorio cuando la evidencia comparativa aún es
+
+00:06:41.039 --> 00:06:44.004
+inmadura, previniendo desastres poscomercialización.
+
+00:06:44.444 --> 00:06:48.898
+Tres cirujanos acaban de modificar una anastomosis pancreatoyeyunal
+
+00:06:48.898 --> 00:06:53.286
+y planean ejecutar un ECA nacional de 400 pacientes para demostrar
+
+00:06:53.286 --> 00:06:56.810
+menor incidencia de fístula pancreática. Según IDEAL,
+
+00:06:56.810 --> 00:07:00.267
+¿qué paso intermedio falta antes del ensayo etapa 3?
+
+00:07:02.517 --> 00:07:06.539
+Falta completar las etapas 2a (registro prospectivo iterativo de
+
+00:07:06.539 --> 00:07:10.183
+modificaciones técnicas hasta estabilizarla) y 2b (estudio
+
+00:07:10.183 --> 00:07:14.267
+prospectivo multicéntrico de exploración para documentar curva de
+
+00:07:14.267 --> 00:07:18.226
+aprendizaje, seguridad basal, reproducibilidad y consenso sobre
+
+00:07:18.226 --> 00:07:20.425
+criterios de calidad y desenlaces).
+
+00:07:20.785 --> 00:07:24.025
+Veamos el papel complementario de los registros prospectivos
+
+00:07:24.025 --> 00:07:27.534
+multicéntricos de gran escala para detectar daños raros y auditar
+
+00:07:27.534 --> 00:07:29.262
+resultados reales entre centros.
+
+00:07:29.682 --> 00:07:33.493
+Los registros prospectivos multicéntricos de gran escala —como
+
+00:07:33.493 --> 00:07:36.075
+ACS-NSQIP, registros nacionales de hernia,
+
+00:07:36.075 --> 00:07:40.194
+cirugía bariátrica o cáncer colorrectal— complementan al ECA cuando
+
+00:07:40.194 --> 00:07:44.252
+el desenlace es infrecuente, tarda décadas en aparecer o involucra
+
+00:07:44.252 --> 00:07:46.711
+subgrupos excluidos de ensayos clásicos.
+
+00:07:46.911 --> 00:07:49.488
+Permiten detectar señales raras de mortalidad,
+
+00:07:49.488 --> 00:07:52.962
+lesiones vasculares o fallas protésicas con miles de pacientes
+
+00:07:52.962 --> 00:07:54.980
+reales y evaluar equidad y desempeño
+
+00:07:54.980 --> 00:07:57.389
+entre hospitales comunitarios y terciarios.
+
+00:07:57.829 --> 00:08:01.237
+La validez de un registro depende por completo de definiciones
+
+00:08:01.237 --> 00:08:04.645
+operacionales estandarizadas y reproducibles desde el ingreso.
+
+00:08:04.845 --> 00:08:08.724
+Clasificar complicaciones según Clavien-Dindo o el índice integral
+
+00:08:08.724 --> 00:08:12.426
+de complicaciones, emplear consensos internacionales como ISGPS
+
+00:08:12.426 --> 00:08:16.305
+para fístula pancreática y fijar ventanas temporales uniformes (30
+
+00:08:16.305 --> 00:08:19.831
+y 90 días, un año) impide comparaciones distorsionadas entre
+
+00:08:19.831 --> 00:08:23.474
+instituciones que registran únicamente eventos graves frente a
+
+00:08:23.474 --> 00:08:25.884
+quienes documentan toda desviación menor.
+
+00:08:26.324 --> 00:08:29.873
+Los registros de alta calidad emplean gestores independientes
+
+00:08:29.873 --> 00:08:33.656
+entrenados, auditorías aleatorias contra expediente electrónico y
+
+00:08:33.656 --> 00:08:35.576
+ajuste validado por riesgo basal.
+
+00:08:35.776 --> 00:08:40.000
+Con ello producen comparaciones justas entre centros (gráficos de
+
+00:08:40.000 --> 00:08:42.989
+embudo o razones observado/esperado) que guían
+
+00:08:42.989 --> 00:08:45.458
+mejora continua de calidad quirúrgica.
+
+00:08:45.898 --> 00:08:48.362
+Pese a su potencia y validez externa,
+
+00:08:48.362 --> 00:08:52.025
+los registros sufren confusión residual por indicación,
+
+00:08:52.025 --> 00:08:55.488
+variables omitidas —fragilidad, textura pancreática,
+
+00:08:55.488 --> 00:08:58.285
+dificultad operatoria— y pérdidas tardías.
+
+00:08:58.485 --> 00:09:02.658
+Rara vez sustituyen a un ECA causal, pero sostienen la etapa IDEAL
+
+00:09:02.658 --> 00:09:04.428
+4 y la mejora institucional.
+
+00:09:04.868 --> 00:09:08.501
+Cuando el ensayo aleatorizado sea inviable, aprendamos a emular un
+
+00:09:08.501 --> 00:09:12.080
+ensayo objetivo alineando el tiempo cero y neutralizando el sesgo
+
+00:09:12.080 --> 00:09:13.126
+de tiempo inmortal.
+
+00:09:13.546 --> 00:09:15.518
+Cuando un ECA resulta poco ético,
+
+00:09:15.518 --> 00:09:18.925
+prohibitivamente costoso o inviable por urgencia clínica,
+
+00:09:18.925 --> 00:09:22.870
+la emulación de ensayo objetivo (target trial emulation) de Hernán
+
+00:09:22.870 --> 00:09:26.575
+y Robins obliga a redactar primero el protocolo hipotético del
+
+00:09:26.575 --> 00:09:29.803
+ensayo aleatorizado ideal que respondería la pregunta.
+
+00:09:30.003 --> 00:09:34.264
+Dicho protocolo especifica siete componentes explícitos: criterios
+
+00:09:34.264 --> 00:09:37.104
+de elegibilidad, estrategias de tratamiento,
+
+00:09:37.104 --> 00:09:41.300
+mecanismo de asignación, inicio y fin del seguimiento, desenlace,
+
+00:09:41.300 --> 00:09:44.399
+contraste causal y plan de análisis estadístico.
+
+00:09:44.839 --> 00:09:48.292
+El aporte metodológico más transformador de emular un ensayo
+
+00:09:48.292 --> 00:09:52.090
+objetivo es sincronizar exactamente el tiempo cero: el instante en
+
+00:09:52.090 --> 00:09:55.945
+que se verifican criterios de elegibilidad, se asigna la estrategia
+
+00:09:55.945 --> 00:09:59.570
+terapéutica y comienza a medirse el seguimiento debe coincidir.
+
+00:09:59.770 --> 00:10:02.091
+Desalinear estos momentos —por ejemplo,
+
+00:10:02.091 --> 00:10:06.019
+seleccionar pacientes supervivientes hasta cierta semana o evaluar
+
+00:10:06.019 --> 00:10:09.947
+desenlaces antes de confirmar la exposición— induce sesgos severos
+
+00:10:09.947 --> 00:10:13.220
+que ningún ajuste multivariado posterior puede reparar.
+
+00:10:13.660 --> 00:10:16.866
+El sesgo de tiempo inmortal surge cuando un paciente debe
+
+00:10:16.866 --> 00:10:20.523
+permanecer libre del evento (sobrevivir o no recurrir) para poder
+
+00:10:20.523 --> 00:10:23.730
+recibir la intervención diferida, como ocurre al comparar
+
+00:10:23.730 --> 00:10:25.924
+quimioterapia adyuvante poscolectomía o
+
+00:10:25.924 --> 00:10:28.174
+reparación electiva frente a vigilancia.
+
+00:10:28.374 --> 00:10:32.173
+Dicho periodo previo se adjudica erróneamente al grupo tratado,
+
+00:10:32.173 --> 00:10:34.947
+inflando de forma artificial la supervivencia.
+
+00:10:34.947 --> 00:10:37.479
+Se corrige mediante asignación secuencial,
+
+00:10:37.479 --> 00:10:41.218
+clonación-censura-ponderación o modelado de la exposición como
+
+00:10:41.218 --> 00:10:43.268
+covariable dependiente del tiempo.
+
+00:10:43.708 --> 00:10:47.608
+Además, las cohortes prospectivas de calidad deben definir a priori
+
+00:10:47.608 --> 00:10:51.449
+los confusores basales mediante gráficos acíclicos dirigidos (DAG)
+
+00:10:51.449 --> 00:10:54.476
+para evitar ajustar por mediadores o colisionadores,
+
+00:10:54.476 --> 00:10:58.026
+distinguir con claridad el efecto por intención de tratar del
+
+00:10:58.026 --> 00:11:01.518
+efecto por protocolo y ejecutar análisis de sensibilidad con
+
+00:11:01.518 --> 00:11:03.206
+desenlaces control negativos.
+
+00:11:03.406 --> 00:11:06.738
+Cuando un observacional emula fielmente el ensayo objetivo,
+
+00:11:06.738 --> 00:11:09.449
+sus estimaciones se aproximan notablemente a las
+
+00:11:09.449 --> 00:11:11.200
+de ensayos reales equivalentes.
+
+00:11:11.640 --> 00:11:15.230
+Una cohorte compara mortalidad a un año en pacientes con
+
+00:11:15.230 --> 00:11:19.525
+pancreatitis necrotizante sometidos a necrosectomía tardía (después
+
+00:11:19.525 --> 00:11:22.731
+de 4 semanas) frente a manejo conservador inicial,
+
+00:11:22.731 --> 00:11:25.872
+contando el tiempo desde el ingreso en urgencias.
+
+00:11:25.872 --> 00:11:28.629
+¿Qué sesgo crítico invalida la comparación?
+
+00:11:30.879 --> 00:11:34.862
+Sesgo de tiempo inmortal: quienes llegaron a necrosectomía tardía
+
+00:11:34.862 --> 00:11:38.906
+necesariamente sobrevivieron las primeras cuatro semanas sin morir
+
+00:11:38.906 --> 00:11:42.889
+de falla orgánica precoz, otorgando una ventaja artificial enorme
+
+00:11:42.889 --> 00:11:46.995
+al grupo intervenido. Debe emularse un ensayo objetivo alineando el
+
+00:11:46.995 --> 00:11:50.120
+tiempo cero o usando clonación-censura-ponderación.
+
+00:11:50.480 --> 00:11:54.215
+Cerraremos con cálculo realista de potencia, rigor en ensayos de no
+
+00:11:54.215 --> 00:11:57.002
+inferioridad y el registro prospectivo obligatorio
+
+00:11:57.002 --> 00:11:58.451
+antes del primer paciente.
+
+00:11:58.871 --> 00:12:04.465
+Todo estudio comparativo exige calcular muestra a priori con cuatro
+
+00:12:04.465 --> 00:12:07.555
+parámetros: tasa basal en el control,
+
+00:12:07.555 --> 00:12:12.982
+diferencia clínica mínima relevante, error tipo I bilateral (alfa
+
+00:12:12.982 --> 00:12:17.490
+0.05) y poder estadístico de 80–90 % (beta 0.10–0.20).
+
+00:12:17.690 --> 00:12:20.660
+Asumir efectos exageradamente grandes genera estudios
+
+00:12:20.660 --> 00:12:23.125
+subpotenciados que fracasan por imprecisión.
+
+00:12:23.565 --> 00:12:27.698
+En ensayos de no inferioridad —frecuentes al comparar laparoscopía
+
+00:12:27.698 --> 00:12:31.893
+o manejo no operatorio contra cirugía estándar— se fija a priori el
+
+00:12:31.893 --> 00:12:34.398
+margen clínico máximo aceptable (delta),
+
+00:12:34.398 --> 00:12:36.151
+nunca derivado de los datos.
+
+00:12:36.351 --> 00:12:39.873
+Deben reportarse y concordar tanto intención de tratar como por
+
+00:12:39.873 --> 00:12:43.507
+protocolo, pues los cruces diluyen diferencias reales y favorecen
+
+00:12:43.507 --> 00:12:45.519
+falsamente concluir no inferioridad.
+
+00:12:45.959 --> 00:12:49.834
+El cálculo crudo debe inflarse considerando pérdidas anticipadas,
+
+00:12:49.834 --> 00:12:53.709
+cruces entre técnicas, riesgos competitivos y efecto de diseño en
+
+00:12:53.709 --> 00:12:56.630
+conglomerados según correlación intraconglomerado
+
+00:12:56.630 --> 00:12:57.822
+y tamaño por centro.
+
+00:12:58.022 --> 00:13:01.426
+Los análisis interinos exigen reglas formales de paro (como
+
+00:13:01.426 --> 00:13:04.886
+O’Brien-Fleming) supervisadas por un comité independiente de
+
+00:13:04.886 --> 00:13:06.675
+monitoreo de datos y seguridad.
+
+00:13:07.115 --> 00:13:10.428
+El registro prospectivo en plataformas reconocidas como
+
+00:13:10.428 --> 00:13:14.404
+ClinicalTrials.gov, ISRCTN o PROSPERO (en revisiones sistemáticas)
+
+00:13:14.404 --> 00:13:17.658
+debe completarse antes de reclutar al primer paciente.
+
+00:13:17.858 --> 00:13:21.653
+Esto bloquea el reporte selectivo y cambios ocultos del desenlace
+
+00:13:21.653 --> 00:13:24.865
+primario, exigiendo precisar criterios de elegibilidad,
+
+00:13:24.865 --> 00:13:28.194
+marco temporal exacto y plan estadístico preespecificado.
+
+00:13:28.634 --> 00:13:33.136
+Un protocolo quiere demostrar que el drenaje selectivo no es
+
+00:13:33.136 --> 00:13:37.938
+inferior al drenaje sistemático en fístula pancreática grado B/C
+
+00:13:37.938 --> 00:13:42.815
+(tasa basal 15 %), fijando un margen de no inferioridad de +5 % y
+
+00:13:42.815 --> 00:13:44.615
+espera 10 % de pérdidas.
+
+00:13:44.615 --> 00:13:48.892
+¿Qué análisis deben coincidir para aceptar la conclusión?
+
+00:13:51.142 --> 00:13:55.290
+Deben concordar el análisis por intención de tratar y el análisis
+
+00:13:55.290 --> 00:13:59.373
+por protocolo: el límite superior del IC 95 % para la diferencia
+
+00:13:59.373 --> 00:14:01.990
+absoluta no debe rebasar +5 % en ninguno,
+
+00:14:01.990 --> 00:14:04.925
+porque los cruces entre brazos sesgan hacia la
+
+00:14:04.925 --> 00:14:06.775
+hipótesis de no inferioridad.
+
+00:14:07.135 --> 00:14:09.638
+Vamos a ponerlo a prueba en un caso.
+
+00:14:09.638 --> 00:14:14.086
+De la idea innovadora al ensayo multicéntrico sin saltar etapas.
+
+00:14:14.506 --> 00:14:18.260
+Tu jefatura quiere lanzar un ECA nacional comparando una nueva
+
+00:14:18.260 --> 00:14:21.833
+anastomosis robótica esofagogástrica realizada solo por dos
+
+00:14:21.833 --> 00:14:25.284
+cirujanos con 8 casos previos frente a la técnica abierta
+
+00:14:25.284 --> 00:14:27.585
+tradicional. ¿Qué recomiendas primero?
+
+00:14:28.285 --> 00:14:32.617
+Primera opción. Frenar el ECA etapa 3 y ejecutar primero una
+
+00:14:32.617 --> 00:14:36.949
+cohorte prospectiva IDEAL 2a/2b para estabilizar la técnica,
+
+00:14:36.949 --> 00:14:40.488
+medir la curva de aprendizaje y auditar seguridad
+
+00:14:40.908 --> 00:14:45.518
+Segunda opción. Arrancar mañana el ECA con 50 pacientes por brazo
+
+00:14:45.518 --> 00:14:48.497
+sin manual operatorio para publicar rápido
+
+00:14:48.917 --> 00:14:54.082
+Opción 3. Publicar solo los cinco mejores casos exitosos omitiendo
+
+00:14:54.082 --> 00:14:55.569
+las fugas tempranas
+
+00:14:57.819 --> 00:15:02.027
+Me quedo con la primera opción. Criterio metodológico de alto
+
+00:15:02.027 --> 00:15:06.649
+nivel: evitas un ensayo prematuro distorsionado por efecto cirujano
+
+00:15:06.649 --> 00:15:08.304
+e inestabilidad técnica.
+
+00:15:08.664 --> 00:15:11.397
+Doble error: salta IDEAL 2b y carece de
+
+00:15:11.397 --> 00:15:13.849
+potencia y estandarización técnica.
+
+00:15:14.289 --> 00:15:16.811
+Sesgo de reporte inaceptable y falta grave
+
+00:15:16.811 --> 00:15:18.733
+contra la integridad científica.
+
+00:15:19.173 --> 00:15:23.456
+Un año después, con la técnica ya estandarizada en ocho centros y
+
+00:15:23.456 --> 00:15:26.882
+curvas superadas, diseñan el ECA definitivo etapa 3.
+
+00:15:26.882 --> 00:15:29.517
+¿Cómo blindas la calidad quirúrgica y la
+
+00:15:29.517 --> 00:15:31.757
+evaluación del desenlace primario?
+
+00:15:32.457 --> 00:15:36.470
+Primera opción. Permitir que cada centro opere libremente como
+
+00:15:36.470 --> 00:15:40.354
+acostumbre y pedir al mismo cirujano que juzgue si hubo fuga
+
+00:15:40.774 --> 00:15:44.761
+Segunda opción. Establecer manual operatorio obligatorio,
+
+00:15:44.761 --> 00:15:47.489
+auditoría en video de casos aleatorios,
+
+00:15:47.489 --> 00:15:50.217
+adjudicador externo cegado para fugas y
+
+00:15:50.217 --> 00:15:52.805
+registro previo en ClinicalTrials.gov
+
+00:15:53.225 --> 00:15:58.565
+Opción 3. Registrar el ensayo solo cuando se haya completado el 80
+
+00:15:58.565 --> 00:16:00.102
+% del reclutamiento
+
+00:16:02.352 --> 00:16:04.932
+La segunda opción es la más adecuada.
+
+00:16:04.932 --> 00:16:09.117
+Excelente: aseguras fidelidad técnica, evaluación objetiva y
+
+00:16:09.117 --> 00:16:12.325
+transparencia total antes del primer paciente.
+
+00:16:12.685 --> 00:16:15.274
+Introduce heterogeneidad técnica extrema y
+
+00:16:15.274 --> 00:16:16.877
+sesgo severo de detección.
+
+00:16:17.317 --> 00:16:19.407
+Es registro retrospectivo y vulnera
+
+00:16:19.407 --> 00:16:21.975
+los requisitos editoriales internacionales.
+
+00:16:22.415 --> 00:16:26.247
+Mientras el ensayo recluta, te solicitan comparar en un registro
+
+00:16:26.247 --> 00:16:29.839
+nacional si la resección temprana supera a la diferida en un
+
+00:16:29.839 --> 00:16:32.713
+subgrupo inoperable de pacientes de alto riesgo.
+
+00:16:32.713 --> 00:16:35.168
+¿Cómo previenes sesgo de tiempo inmortal?
+
+00:16:35.868 --> 00:16:39.953
+Primera opción. Excluir a los que murieron esperando cirugía y
+
+00:16:39.953 --> 00:16:42.655
+mantener el tiempo cero en el diagnóstico
+
+00:16:43.075 --> 00:16:47.142
+Segunda opción. Comparar solo promedios crudos de estancia
+
+00:16:47.142 --> 00:16:49.245
+hospitalaria sin ajuste alguno
+
+00:16:49.665 --> 00:16:53.936
+Opción 3. Rediseñar el análisis como emulación de ensayo objetivo
+
+00:16:53.936 --> 00:16:57.485
+alineando criterios, asignación y tiempo cero mediante
+
+00:16:57.485 --> 00:17:01.428
+clonación-censura-ponderación y confusores definidos por DAG
+
+00:17:03.678 --> 00:17:06.428
+La respuesta correcta es la opción 3.
+
+00:17:06.428 --> 00:17:09.699
+Rigor R4 completo: controlas sesgo temporal,
+
+00:17:09.699 --> 00:17:14.604
+confusión medida y delimitas explícitamente los alcances causales.
+
+00:17:14.964 --> 00:17:18.916
+Eso genera precisamente sesgo de tiempo inmortal artificial a favor
+
+00:17:18.916 --> 00:17:19.742
+de la cirugía.
+
+00:17:20.182 --> 00:17:23.986
+Ignora confusión basal grave y estructura temporal del seguimiento.
+
+00:17:24.426 --> 00:17:29.109
+Caso concluido con éxito. Dominaste la adaptación del ECA al
+
+00:17:29.109 --> 00:17:32.466
+quirófano, la progresión IDEAL 0–4/IDEAL-D,
+
+00:17:32.466 --> 00:17:36.993
+la auditoría quirúrgica y la emulación de ensayo objetivo.
+
+00:17:37.353 --> 00:17:41.739
+Un equipo quirúrgico diseña un ensayo multicéntrico para comparar
+
+00:17:41.739 --> 00:17:45.384
+esofagectomía mínimamente invasiva frente a abierta en
+
+00:17:45.384 --> 00:17:49.433
+adenocarcinoma distal. Solo dos cirujanos conocen la técnica
+
+00:17:49.433 --> 00:17:52.200
+laparoscópica y llevan 12 casos cada uno.
+
+00:17:52.200 --> 00:17:55.844
+¿Qué riesgo metodológico principal amenaza al estudio?
+
+00:17:58.094 --> 00:18:02.154
+Efecto cirujano por curva de aprendizaje incompleta que penaliza
+
+00:18:02.154 --> 00:18:06.024
+injustamente al brazo innovador. Exacto: comparar una técnica
+
+00:18:06.024 --> 00:18:09.958
+todavía en aprendizaje contra un estándar consolidado viola el
+
+00:18:09.958 --> 00:18:13.701
+equilibrio técnico y debería precederse por etapa IDEAL 2b.
+
+00:18:14.061 --> 00:18:17.979
+Para reducir el cruce de pacientes y la incomodidad técnica de
+
+00:18:17.979 --> 00:18:21.771
+operar abordajes distintos, un protocolo decide asignar cada
+
+00:18:21.771 --> 00:18:25.815
+paciente aleatoriamente a un cirujano experto en vía abierta o a
+
+00:18:25.815 --> 00:18:29.922
+otro experto en vía laparoscópica. ¿Cómo se denomina este diseño?
+
+00:18:32.172 --> 00:18:36.632
+Ensayo aleatorizado basado en experiencia (expertise-based RCT).
+
+00:18:36.632 --> 00:18:41.161
+Correcto: cada operador ejecuta únicamente la técnica que domina,
+
+00:18:41.161 --> 00:18:45.480
+disminuyendo sesgos por preferencia y aprendizaje diferencial.
+
+00:18:45.840 --> 00:18:49.869
+Un hospital planea implementar un nuevo paquete de prevención de
+
+00:18:49.869 --> 00:18:53.331
+infección de sitio quirúrgico en seis pisos de cirugía.
+
+00:18:53.331 --> 00:18:57.359
+Debido a que residentes y enfermeras rotan entre camas del mismo
+
+00:18:57.359 --> 00:19:01.450
+piso, asignar pacientes de forma individual contaminaría el brazo
+
+00:19:01.450 --> 00:19:04.220
+control. ¿Qué diseño resuelve este problema?
+
+00:19:06.469 --> 00:19:10.397
+Aleatorización por conglomerados o diseño stepped-wedge por
+
+00:19:10.397 --> 00:19:14.258
+piso/centro. Correcto: asignar unidades completas minimiza
+
+00:19:14.258 --> 00:19:16.588
+contaminación y permite ajustar por
+
+00:19:16.588 --> 00:19:19.983
+correlación intraconglomerado y tendencia temporal.
+
+00:19:20.343 --> 00:19:24.055
+¿Cuál es el aporte central de aplicar el marco de emulación de
+
+00:19:24.055 --> 00:19:26.451
+ensayo objetivo (target trial emulation)
+
+00:19:26.451 --> 00:19:28.965
+en grandes bases quirúrgicas prospectivas?
+
+00:19:31.215 --> 00:19:35.002
+Obligar a especificar el protocolo hipotético ideal y alinear
+
+00:19:35.002 --> 00:19:38.851
+criterios de elegibilidad, asignación e inicio del seguimiento
+
+00:19:38.851 --> 00:19:42.947
+(tiempo cero). Correcto: esta disciplina previene sesgos evitables
+
+00:19:42.947 --> 00:19:45.865
+de selección y tiempo inmortal desde el diseño.
+
+00:19:46.225 --> 00:19:49.484
+¿Cuándo debe registrarse un ensayo clínico quirúrgico en
+
+00:19:49.484 --> 00:19:52.977
+ClinicalTrials.gov para proteger su transparencia editorial?
+
+00:19:55.227 --> 00:19:59.340
+De manera prospectiva antes de reclutar al primer participante,
+
+00:19:59.340 --> 00:20:02.016
+detallando desenlaces y plan estadístico.
+
+00:20:02.016 --> 00:20:06.325
+Correcto: el registro previo impide cambiar desenlaces primarios y
+
+00:20:06.325 --> 00:20:08.153
+reduce el reporte selectivo.
+
+00:20:08.513 --> 00:20:12.239
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:20:12.659 --> 00:20:16.383
+La próxima vez que leas o propongas un protocolo quirúrgico,
+
+00:20:16.383 --> 00:20:19.610
+revisa tres sellos de calidad: etapa IDEAL correcta,
+
+00:20:19.610 --> 00:20:23.769
+control explícito del efecto cirujano y registro prospectivo previo
+
+00:20:23.769 --> 00:20:25.072
+con potencia honesta.

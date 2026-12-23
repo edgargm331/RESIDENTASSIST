@@ -1,0 +1,1018 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.863
+Un residente R4 inicia su primera disección mesorrectal pélvica
+
+00:00:03.863 --> 00:00:07.971
+asistida por robot en un varón con pelvis estrecha: ¿cómo posiciona
+
+00:00:07.971 --> 00:00:11.159
+los trócares para evitar colisión externa de brazos,
+
+00:00:11.159 --> 00:00:15.145
+qué señales visuales compensan la ausencia de tacto directo y qué
+
+00:00:15.145 --> 00:00:19.253
+secuencia exacta ejecuta el equipo si surge una hemorragia presacra
+
+00:00:19.253 --> 00:00:23.361
+súbita? Arrancamos el segundo bloque de Cirugía General R4 dedicado
+
+00:00:23.361 --> 00:00:26.488
+a cirugía mínimamente invasiva avanzada y robótica.
+
+00:00:26.488 --> 00:00:30.596
+En este primer tema revisaremos los principios reales que gobiernan
+
+00:00:30.596 --> 00:00:33.907
+una plataforma robótica: arquitectura maestro-esclavo,
+
+00:00:33.907 --> 00:00:37.647
+geometría de acoplamiento, compensación visual de la falta de
+
+00:00:37.647 --> 00:00:40.406
+háptica, evidencia actual por subespecialidad
+
+00:00:40.406 --> 00:00:42.369
+y desacoplamiento de emergencia.
+
+00:00:42.949 --> 00:00:46.642
+Empecemos revisando cómo funciona la arquitectura maestro-esclavo,
+
+00:00:46.642 --> 00:00:50.223
+los siete grados de libertad y la ergonomía correcta en consola.
+
+00:00:50.643 --> 00:00:54.159
+Las plataformas telemanipuladas contemporáneas integran tres
+
+00:00:54.159 --> 00:00:57.792
+componentes: la consola del cirujano, el carro de paciente con
+
+00:00:57.792 --> 00:01:01.483
+brazos robóticos y la torre de visión e integración energética.
+
+00:01:01.683 --> 00:01:05.256
+El operador nunca toca directamente los instrumentos; sus
+
+00:01:05.256 --> 00:01:09.330
+movimientos digitales son digitalizados, filtrados y reproducidos
+
+00:01:09.330 --> 00:01:11.524
+en tiempo real en el campo estéril.
+
+00:01:11.724 --> 00:01:15.083
+Asimismo, un embrague de pie permite recentrar las manos sin
+
+00:01:15.083 --> 00:01:18.554
+desplazar las puntas activas ni perder el ángulo de disección.
+
+00:01:18.994 --> 00:01:22.645
+La principal ventaja biomecánica frente a la laparoscopía rígida
+
+00:01:22.645 --> 00:01:26.467
+son los instrumentos articulados de extremo distal con siete grados
+
+00:01:26.467 --> 00:01:29.548
+de libertad (tres de traslación, tres de orientación y
+
+00:01:29.548 --> 00:01:32.914
+apertura/cierre), que eliminan el efecto fulcro en la pared
+
+00:01:32.914 --> 00:01:36.679
+abdominal y replican la pronosupinación e inclinación de la muñeca
+
+00:01:36.679 --> 00:01:38.733
+humana dentro de espacios estrechos.
+
+00:01:38.933 --> 00:01:42.666
+Esto facilita suturas intracorpóreas en techos aponeuróticos,
+
+00:01:42.666 --> 00:01:45.481
+anastomosis biliares finas y disección pélvica
+
+00:01:45.481 --> 00:01:47.990
+profunda con ángulos antes inalcanzables.
+
+00:01:48.430 --> 00:01:52.172
+El sistema añade visión estereoscópica tridimensional de alta
+
+00:01:52.172 --> 00:01:56.099
+definición con cámara estable controlada por el propio cirujano,
+
+00:01:56.099 --> 00:02:00.087
+filtración electrónica del temblor fisiológico y escalamiento del
+
+00:02:00.087 --> 00:02:02.970
+movimiento (por ejemplo, relaciones 3:1 o 5:1).
+
+00:02:03.170 --> 00:02:06.730
+Así, un desplazamiento amplio en consola se traduce en una
+
+00:02:06.730 --> 00:02:10.780
+disección milimétrica junto a vasos mayores o nervios autonómicos.
+
+00:02:10.780 --> 00:02:14.769
+La cámara puede acercarse a pocos milímetros con gran profundidad
+
+00:02:14.769 --> 00:02:16.671
+de foco y mínima fatiga visual.
+
+00:02:17.111 --> 00:02:20.942
+La ergonomía en consola reduce la fatiga osteomuscular crónica
+
+00:02:20.942 --> 00:02:24.896
+frecuente en laparoscopía prolongada si se ajusta correctamente:
+
+00:02:24.896 --> 00:02:27.614
+apoya la frente sin hiperextensión cervical,
+
+00:02:27.614 --> 00:02:30.580
+reposa ambos antebrazos a 90 grados en la barra,
+
+00:02:30.580 --> 00:02:34.225
+nivela los pedales y realiza pausas breves cada 90 minutos.
+
+00:02:34.425 --> 00:02:38.406
+Una mala postura en consola igualmente provoca cervicalgia y dolor
+
+00:02:38.406 --> 00:02:42.145
+lumbar. Conviene verificar también la alineación neutra de las
+
+00:02:42.145 --> 00:02:46.065
+muñecas y el apoyo plantar estable antes de iniciar casos largos.
+
+00:02:46.505 --> 00:02:50.137
+Veamos ahora las reglas geométricas del docking y la separación de
+
+00:02:50.137 --> 00:02:53.603
+trócares para evitar colisiones externas y dolor posoperatorio.
+
+00:02:54.023 --> 00:02:56.987
+Una cirugía robótica fluida se gana o se pierde
+
+00:02:56.987 --> 00:02:58.437
+antes del primer corte.
+
+00:02:58.637 --> 00:03:02.000
+El carro de paciente debe orientarse hacia la anatomía blanco
+
+00:03:02.000 --> 00:03:05.638
+manteniendo una línea directa entre la columna vertebral del brazo
+
+00:03:05.638 --> 00:03:08.395
+óptico, el puerto de cámara y el campo quirúrgico,
+
+00:03:08.395 --> 00:03:12.088
+de modo que las articulaciones externas dispongan de rango completo
+
+00:03:12.088 --> 00:03:14.073
+sin chocar con los hombros o muslos.
+
+00:03:14.273 --> 00:03:18.081
+En plataformas modernas con pluma giratoria superior se facilita el
+
+00:03:18.081 --> 00:03:21.320
+acceso multicuadrante sin recolocar toda la base rodante.
+
+00:03:21.760 --> 00:03:25.856
+Como regla geométrica práctica, los trócares robóticos se colocan
+
+00:03:25.856 --> 00:03:29.511
+separados entre 7 y 8 centímetros (mínimo 6 centímetros en
+
+00:03:29.511 --> 00:03:33.670
+plataformas modernas y hasta 10 en sistemas antiguos) en una línea
+
+00:03:33.670 --> 00:03:36.064
+suave o arco dirigido al órgano diana.
+
+00:03:36.264 --> 00:03:39.994
+Puertos demasiado cercanos causan colisión externa de brazos;
+
+00:03:39.994 --> 00:03:42.929
+puertos muy alejados limitan el alcance interno.
+
+00:03:42.929 --> 00:03:46.721
+En pacientes muy delgados o con abdomen corto resulta prudente
+
+00:03:46.721 --> 00:03:48.922
+medir la distancia tras completar la
+
+00:03:48.922 --> 00:03:51.184
+insuflación total del neumoperitoneo.
+
+00:03:51.624 --> 00:03:54.920
+El punto de pivote denominado centro remoto debe alojarse
+
+00:03:54.920 --> 00:03:58.563
+exactamente en el plano aponeurótico de la pared abdominal para
+
+00:03:58.563 --> 00:04:01.511
+minimizar el torque tisular, el dolor posoperatorio
+
+00:04:01.511 --> 00:04:02.957
+y el enfisema subcutáneo.
+
+00:04:03.157 --> 00:04:06.976
+El cirujano nunca debe reposicionar la mesa quirúrgica mientras los
+
+00:04:06.976 --> 00:04:10.340
+brazos estén acoplados, salvo en sistemas sincronizados con
+
+00:04:10.340 --> 00:04:12.050
+movimiento integrado aprobado.
+
+00:04:12.250 --> 00:04:15.936
+Durante la colocación conviene vigilar con cámara que cada trócar
+
+00:04:15.936 --> 00:04:19.453
+cruce perpendicularmente el peritoneo sin arrastrar epiplón ni
+
+00:04:19.453 --> 00:04:21.041
+perforar vasos epigástricos.
+
+00:04:21.481 --> 00:04:25.117
+El puerto auxiliar laparoscópico de 5 a 12 milímetros se sitúa
+
+00:04:25.117 --> 00:04:29.046
+habitualmente triangulado fuera del eje robótico —por lo general en
+
+00:04:29.046 --> 00:04:32.975
+el lado contrario al carro— para que el asistente introduzca gasas,
+
+00:04:32.975 --> 00:04:36.729
+clips, suturas y aspiración sin quedar atrapado entre los brazos
+
+00:04:36.729 --> 00:04:40.247
+externos ni lesionar su antebrazo durante maniobras rápidas.
+
+00:04:40.687 --> 00:04:44.690
+Durante una colectomía sigmoidea robótica observas choque repetido
+
+00:04:44.690 --> 00:04:48.754
+entre el brazo izquierdo y el brazo de la cámara al descender hacia
+
+00:04:48.754 --> 00:04:51.908
+la pelvis. ¿Cuál es la causa geométrica más probable
+
+00:04:51.908 --> 00:04:53.000
+y cómo se corrige?
+
+00:04:55.250 --> 00:04:59.313
+Suele deberse a una separación insuficiente (&lt;6–7 cm) entre
+
+00:04:59.313 --> 00:05:03.101
+trócares o a una orientación oblicua errónea del carro.
+
+00:05:03.101 --> 00:05:06.201
+Se corrige desacoplando los brazos afectados,
+
+00:05:06.201 --> 00:05:10.678
+verificando el centro remoto, ampliando el abanico externo de los
+
+00:05:10.678 --> 00:05:13.846
+codos y reorientando el carro hacia la pelvis.
+
+00:05:14.206 --> 00:05:17.767
+Abordemos la ausencia de retroalimentación háptica clásica y cómo
+
+00:05:17.767 --> 00:05:21.164
+entrenar la háptica visual en disecciones y suturas delicadas.
+
+00:05:21.584 --> 00:05:25.290
+La mayoría de las plataformas robóticas instaladas carecen aún de
+
+00:05:25.290 --> 00:05:28.939
+retroalimentación háptica real de fuerza, lo que impide percibir
+
+00:05:28.939 --> 00:05:32.760
+directamente la firmeza de un tumor, la resistencia de un nudo o la
+
+00:05:32.760 --> 00:05:34.926
+tensión excesiva sobre un meso frágil.
+
+00:05:35.126 --> 00:05:38.923
+La curva inicial registra con frecuencia rupturas de suturas finas
+
+00:05:38.923 --> 00:05:42.432
+y desgarros inadvertidos. También aumenta el riesgo de lesión
+
+00:05:42.432 --> 00:05:46.055
+térmica o de tracción cuando un brazo estático mantiene presión
+
+00:05:46.055 --> 00:05:48.184
+sostenida fuera de la zona iluminada.
+
+00:05:48.624 --> 00:05:51.955
+La compensación exige entrenar lo que se conoce como háptica
+
+00:05:51.955 --> 00:05:55.619
+visual: la capacidad de inferir fuerza a partir del blanqueamiento
+
+00:05:55.619 --> 00:05:59.062
+capilar, el estiramiento lineal del tejido, la deflexión de la
+
+00:05:59.062 --> 00:06:02.726
+vaina del instrumento, la angulación de la aguja y el cambio en la
+
+00:06:02.726 --> 00:06:04.614
+geometría de un nudo al apretarlo.
+
+00:06:04.814 --> 00:06:08.607
+En cirugía oncológica, esta misma lectura visual permite sospechar
+
+00:06:08.607 --> 00:06:12.285
+infiltración tumoral fija comparando la deformabilidad de planos
+
+00:06:12.285 --> 00:06:13.894
+vecinos bajo tracción suave.
+
+00:06:14.334 --> 00:06:17.397
+Durante el anudado intracorpóreo conviene mantener ambos
+
+00:06:17.397 --> 00:06:20.897
+portaagujas completamente visibles, ejercer tracción simétrica y
+
+00:06:20.897 --> 00:06:24.233
+observar el asentamiento de la lazada hasta que se aplana sin
+
+00:06:24.233 --> 00:06:25.765
+tensar en exceso los bordes.
+
+00:06:25.965 --> 00:06:29.563
+Los materiales monofilamento delgados se fracturan silenciosamente
+
+00:06:29.563 --> 00:06:32.943
+si se sujetan por la zona trabajada con la mandíbula metálica.
+
+00:06:33.143 --> 00:06:36.728
+Utilizar suturas barbadas adecuadamente tensionadas reduce la
+
+00:06:36.728 --> 00:06:38.432
+necesidad de nudos repetidos,
+
+00:06:38.432 --> 00:06:41.253
+pero exige no sobretraccionar el tejido friable.
+
+00:06:41.693 --> 00:06:45.222
+Todo instrumento que sale del campo visual pierde control seguro y
+
+00:06:45.222 --> 00:06:47.734
+puede perforar asas o vasos por tracción ciega.
+
+00:06:47.934 --> 00:06:51.527
+Es regla disciplinaria mantener las puntas activas siempre dentro
+
+00:06:51.527 --> 00:06:55.175
+del monitor tridimensional, retirar accesorios en línea recta bajo
+
+00:06:55.175 --> 00:06:58.823
+visión directa y estacionar los brazos inactivos en postura neutra
+
+00:06:58.823 --> 00:06:59.818
+cerca de la pared.
+
+00:07:00.018 --> 00:07:03.687
+Además, los pedales de corte y coagulación se verifican antes de
+
+00:07:03.687 --> 00:07:06.726
+cada activación para prevenir quemaduras inadvertidas
+
+00:07:06.726 --> 00:07:07.930
+fuera del eje óptico.
+
+00:07:08.370 --> 00:07:11.868
+Revisemos la evidencia clínica real en pared abdominal,
+
+00:07:11.868 --> 00:07:13.967
+colorrectal, bariátrica y HPB sin
+
+00:07:13.967 --> 00:07:17.147
+confundir entusiasmo tecnológico con superioridad.
+
+00:07:17.567 --> 00:07:21.252
+En pared abdominal, la ventaja ergonómica brilla especialmente en
+
+00:07:21.252 --> 00:07:25.051
+la reconstrucción retromuscular compleja (técnica de Rives-Stoppa y
+
+00:07:25.051 --> 00:07:27.716
+liberación lateral del transverso del abdomen),
+
+00:07:27.716 --> 00:07:31.231
+donde suturar ambas vainas aponeuróticas en el techo abdominal
+
+00:07:31.231 --> 00:07:33.159
+resulta agotador por laparoscopía.
+
+00:07:33.359 --> 00:07:37.186
+En cambio, en hernias ventrales pequeñas con malla intraperitoneal,
+
+00:07:37.186 --> 00:07:40.842
+el ensayo PROVE-IT no demostró menos dolor ni mejores desenlaces
+
+00:07:40.842 --> 00:07:42.099
+frente a laparoscopía.
+
+00:07:42.539 --> 00:07:46.353
+En cirugía colorrectal, los resultados en cáncer de recto medio y
+
+00:07:46.353 --> 00:07:49.581
+bajo sugieren beneficios concretos en anatomía difícil.
+
+00:07:49.781 --> 00:07:53.342
+Mientras el ensayo ROLARR no halló diferencia significativa en
+
+00:07:53.342 --> 00:07:57.191
+conversión global, el estudio multicéntrico REAL reportó menor tasa
+
+00:07:57.191 --> 00:08:00.638
+de margen circunferencial positivo, menor conversión y mejor
+
+00:08:00.638 --> 00:08:03.855
+recuperación posoperatoria temprana en centros expertos.
+
+00:08:04.295 --> 00:08:08.068
+En cirugía bariátrica primaria, el robot muestra tasas similares de
+
+00:08:08.068 --> 00:08:11.727
+fuga y mortalidad frente a la laparoscopía pero con mayor costo y
+
+00:08:11.727 --> 00:08:13.472
+tiempo de acoplamiento inicial.
+
+00:08:13.672 --> 00:08:17.505
+Su mayor nicho radica en anastomosis manuales calibradas (bypass
+
+00:08:17.505 --> 00:08:21.338
+gástrico y switch duodeno-ileal) y en reintervenciones complejas
+
+00:08:21.338 --> 00:08:24.153
+con adherencias densas o superobesidad extrema.
+
+00:08:24.593 --> 00:08:28.409
+En cirugía hepato-pancreato-biliar, las disecciones biliares finas,
+
+00:08:28.409 --> 00:08:32.110
+las anastomosis pancreatoyeyunales y hepaticoyeyunales de pequeño
+
+00:08:32.110 --> 00:08:35.925
+calibre y las resecciones de segmentos posterosuperiores aprovechan
+
+00:08:35.925 --> 00:08:38.032
+la estabilidad y articulación distal.
+
+00:08:38.232 --> 00:08:41.896
+Aun así, en series aleatorizadas no se demuestra superioridad
+
+00:08:41.896 --> 00:08:44.658
+automática si el cirujano no domina primero la
+
+00:08:44.658 --> 00:08:46.640
+anatomía abierta y laparoscópica.
+
+00:08:47.080 --> 00:08:51.288
+Tu hospital propone sustituir todas las reparaciones de hernia
+
+00:08:51.288 --> 00:08:55.631
+umbilical e incisional pequeña (&lt;5 cm) con malla intraperitoneal
+
+00:08:55.631 --> 00:09:00.043
+por vía robótica para &#x27;reducir dolor&#x27;. ¿Qué responde la evidencia
+
+00:09:00.043 --> 00:09:01.400
+del ensayo PROVE-IT?
+
+00:09:03.650 --> 00:09:07.805
+PROVE-IT no mostró diferencias en dolor reportado, calidad de vida,
+
+00:09:07.805 --> 00:09:11.960
+estancia ni complicaciones entre abordaje robótico y laparoscópico,
+
+00:09:11.960 --> 00:09:15.867
+pero sí mayor tiempo operatorio y mayor costo con el robot; por
+
+00:09:15.867 --> 00:09:17.356
+ello su uso se justifica
+
+00:09:17.356 --> 00:09:20.146
+selectivamente en reconstrucciones complejas.
+
+00:09:20.506 --> 00:09:24.196
+Analicemos el papel irremplazable del cirujano asistente en mesa y
+
+00:09:24.196 --> 00:09:26.991
+la disciplina de comunicación en circuito cerrado.
+
+00:09:27.411 --> 00:09:31.181
+Debido a que el cirujano titular permanece físicamente separado en
+
+00:09:31.181 --> 00:09:34.895
+la consola no estéril, el asistente en mesa constituye los ojos y
+
+00:09:34.895 --> 00:09:36.609
+manos directas en el paciente.
+
+00:09:36.809 --> 00:09:39.776
+Debe vigilar externamente la excursión de los brazos,
+
+00:09:39.776 --> 00:09:42.408
+alertar ante compresión de extremidades o piel,
+
+00:09:42.408 --> 00:09:45.823
+y confirmar la estabilidad de los trócares durante cada fase.
+
+00:09:46.263 --> 00:09:49.540
+El intercambio de instrumentos robóticos requiere seguridad
+
+00:09:49.540 --> 00:09:52.983
+absoluta: ningún brazo se retira ni avanza si el titular no lo
+
+00:09:52.983 --> 00:09:56.537
+autoriza, y la inserción de pinzas nuevas se realiza bajo visión
+
+00:09:56.537 --> 00:10:00.202
+directa de la cámara o siguiendo la memoria de profundidad guiada,
+
+00:10:00.202 --> 00:10:02.701
+jamás a ciegas sobre un vaso o víscera hueca.
+
+00:10:03.141 --> 00:10:07.127
+La separación espacial exige comunicación en circuito cerrado con
+
+00:10:07.127 --> 00:10:10.683
+órdenes breves, audibles y confirmadas (por ejemplo: &#x27;pido
+
+00:10:10.683 --> 00:10:12.093
+aspiración en cuadrante
+
+00:10:12.093 --> 00:10:14.791
+izquierdo&#x27;, &#x27;recibido, entrando aspirador&#x27;).
+
+00:10:14.991 --> 00:10:18.328
+El silencio prolongado o los comandos ambiguos multiplican el
+
+00:10:18.328 --> 00:10:20.352
+riesgo de activar energía monopolar o
+
+00:10:20.352 --> 00:10:22.486
+disparar engrapadoras fuera de momento.
+
+00:10:22.926 --> 00:10:26.703
+El asistente gestiona además la evacuación de humo quirúrgico,
+
+00:10:26.703 --> 00:10:30.784
+el suministro ordenado de gasas radiopacas —contadas en voz alta al
+
+00:10:30.784 --> 00:10:33.708
+entrar y salir—, la retracción auxiliar y el uso
+
+00:10:33.708 --> 00:10:36.083
+de clips o engrapadoras laparoscópicas.
+
+00:10:36.283 --> 00:10:39.898
+Un asistente experto acorta drásticamente los tiempos muertos y
+
+00:10:39.898 --> 00:10:42.422
+sostiene la seguridad ante eventos críticos.
+
+00:10:42.862 --> 00:10:46.316
+Cerraremos con el protocolo cronometrado de desacoplamiento de
+
+00:10:46.316 --> 00:10:48.712
+emergencia y los simulacros necesarios ante
+
+00:10:48.712 --> 00:10:50.216
+hemorragia o falla técnica.
+
+00:10:50.636 --> 00:10:54.365
+El desacoplamiento de emergencia debe activarse de inmediato ante
+
+00:10:54.365 --> 00:10:57.118
+hemorragia mayor incontrolable por vía robótica,
+
+00:10:57.118 --> 00:11:00.446
+lesión vascular o de vía aérea con deterioro hemodinámico,
+
+00:11:00.446 --> 00:11:02.970
+pérdida de neumoperitoneo con inestabilidad,
+
+00:11:02.970 --> 00:11:06.641
+paro cardiorrespiratorio o falla eléctrica crítica irrecuperable
+
+00:11:06.641 --> 00:11:09.681
+del sistema que impida controlar el campo quirúrgico.
+
+00:11:10.121 --> 00:11:13.482
+La secuencia sigue pasos rígidos: primero, si es seguro,
+
+00:11:13.482 --> 00:11:17.504
+el titular controla el sangrado con pinza o compresión y anuncia en
+
+00:11:17.504 --> 00:11:20.505
+voz alta &#x27;desacoplamiento de emergencia&#x27;; segundo,
+
+00:11:20.505 --> 00:11:24.106
+se abren las mandíbulas de las pinzas y se retiran todos los
+
+00:11:24.106 --> 00:11:28.127
+instrumentos bajo visión antes de desenganchar los brazos; tercero,
+
+00:11:28.127 --> 00:11:31.008
+se liberan los adaptadores y se aparta el carro.
+
+00:11:31.448 --> 00:11:34.897
+Mientras el equipo de enfermería retira la consola auxiliar y
+
+00:11:34.897 --> 00:11:38.290
+prepara instrumental abierto previamente solicitado en sala,
+
+00:11:38.290 --> 00:11:41.853
+el cirujano en consola cambia rápidamente a lavado quirúrgico o
+
+00:11:41.853 --> 00:11:44.228
+releva al asistente quien mantiene presión
+
+00:11:44.228 --> 00:11:46.999
+hemostática directa o taponamiento laparoscópico.
+
+00:11:47.199 --> 00:11:50.650
+La meta operativa en equipos entrenados oscila entre
+
+00:11:50.650 --> 00:11:51.778
+30 y 60 segundos.
+
+00:11:52.218 --> 00:11:55.434
+Ante bloqueos de software o fallas de energía localizadas,
+
+00:11:55.434 --> 00:11:59.148
+existen protocolos de reinicio parcial o liberación mecánica manual
+
+00:11:59.148 --> 00:12:01.810
+con llaves de emergencia integradas en el carro.
+
+00:12:02.010 --> 00:12:05.620
+Ningún programa robótico es seguro si el equipo completo
+
+00:12:05.620 --> 00:12:09.681
+(cirujanos, anestesiología, circulantes y técnicos) no practica
+
+00:12:09.681 --> 00:12:13.549
+simulacros cronometrados periódicos al menos semestralmente.
+
+00:12:13.989 --> 00:12:18.799
+En una pancreatectomía robótica se lesiona la vena porta causando
+
+00:12:18.799 --> 00:12:23.757
+sangrado profuso que oscurece la cámara y la presión arterial cae a
+
+00:12:23.757 --> 00:12:26.865
+72/40 mmHg. ¿Qué error fatal debe evitarse
+
+00:12:26.865 --> 00:12:28.715
+al desacoplar los brazos?
+
+00:12:30.965 --> 00:12:34.911
+Desenganchar o jalar hacia atrás el carro con instrumentos todavía
+
+00:12:34.911 --> 00:12:37.362
+cerrados o insertados dentro del abdomen.
+
+00:12:37.362 --> 00:12:40.471
+Primero debe mantenerse compresión por el asistente,
+
+00:12:40.471 --> 00:12:44.477
+abrir mandíbulas, retirar cada instrumento en eje y luego liberar y
+
+00:12:44.477 --> 00:12:47.167
+retirar el carro para convertir de inmediato.
+
+00:12:47.527 --> 00:12:49.978
+Vamos a ponerlo a prueba en un caso.
+
+00:12:49.978 --> 00:12:52.633
+Planeación de docking y crisis vascular
+
+00:12:52.633 --> 00:12:54.540
+en cirugía robótica pélvica.
+
+00:12:54.960 --> 00:13:00.078
+Vas a realizar una resección anterior baja robótica en un varón de
+
+00:13:00.078 --> 00:13:04.499
+64 años con IMC 33 y tumor rectal a 6 cm del margen anal.
+
+00:13:04.499 --> 00:13:09.308
+Antes de acoplar el carro, observas que dos trócares robóticos
+
+00:13:09.308 --> 00:13:13.652
+quedaron separados apenas 4.5 cm entre sí. ¿Qué decides?
+
+00:13:14.352 --> 00:13:19.250
+Primera opción. Recolocar o redistribuir los puertos asegurando 7–8
+
+00:13:19.250 --> 00:13:23.784
+cm de separación, centro remoto en la aponeurosis y alineación
+
+00:13:23.784 --> 00:13:25.465
+directa hacia la pelvis
+
+00:13:25.885 --> 00:13:30.392
+Segunda opción. Acoplar igual porque los instrumentos articulados
+
+00:13:30.392 --> 00:13:32.472
+corrigen la proximidad externa
+
+00:13:32.892 --> 00:13:36.958
+Opción 3. Dejar el centro remoto 4 cm fuera de la
+
+00:13:36.958 --> 00:13:39.697
+piel para ahorrar espacio interno
+
+00:13:41.947 --> 00:13:43.927
+Me quedo con la primera opción.
+
+00:13:43.927 --> 00:13:47.888
+Excelente disciplina geométrica: previenes colisiones externas
+
+00:13:47.888 --> 00:13:51.593
+durante la parte más profunda de la disección mesorrectal.
+
+00:13:51.953 --> 00:13:55.775
+Error técnico: la muñeca interna no evita que los brazos externos
+
+00:13:55.775 --> 00:13:57.304
+choquen fuera del abdomen.
+
+00:13:57.744 --> 00:14:01.913
+Incorrecto: el centro remoto fuera de la fascia incrementa torque,
+
+00:14:01.913 --> 00:14:03.681
+dolor y enfisema subcutáneo.
+
+00:14:04.121 --> 00:14:09.057
+Ya en el plano pélvico posterior, realizas tracción para exponer la
+
+00:14:09.057 --> 00:14:13.846
+fascia presacra cuando ocurre un sangrado venoso agudo que inunda
+
+00:14:13.846 --> 00:14:16.792
+la pelvis y la presión cae a 70/40 mmHg.
+
+00:14:16.792 --> 00:14:19.444
+No logras controlar el sitio por vía
+
+00:14:19.444 --> 00:14:21.728
+robótica. ¿Qué ordenas primero?
+
+00:14:22.428 --> 00:14:26.242
+Primera opción. Retirar el carro rodante bruscamente
+
+00:14:26.242 --> 00:14:28.515
+sin quitar las pinzas robóticas
+
+00:14:28.935 --> 00:14:32.796
+Segunda opción. Anunciar &#x27;desacoplamiento de emergencia&#x27;,
+
+00:14:32.796 --> 00:14:36.724
+compresión provisional por el asistente, abrir mandíbulas,
+
+00:14:36.724 --> 00:14:41.195
+retirar instrumentos bajo visión, desenganchar brazos y apartar el
+
+00:14:41.195 --> 00:14:42.685
+carro para laparotomía
+
+00:14:43.105 --> 00:14:46.944
+Opción 3. Aumentar la energía monopolar a ciegas
+
+00:14:46.944 --> 00:14:49.103
+dentro del charco de sangre
+
+00:14:51.353 --> 00:14:53.935
+La segunda opción es la más adecuada.
+
+00:14:53.935 --> 00:14:58.122
+Manejo ejemplar: ejecutas una conversión segura y coordinada
+
+00:14:58.122 --> 00:15:00.355
+protegiendo la anatomía pélvica.
+
+00:15:00.715 --> 00:15:04.680
+Error crítico: jalar el carro con instrumentos cerrados dentro del
+
+00:15:04.680 --> 00:15:07.023
+paciente puede desgarrar vasos ilíacos.
+
+00:15:07.463 --> 00:15:11.438
+Peligroso e ineficaz: aumenta el riesgo de lesión ureteral,
+
+00:15:11.438 --> 00:15:13.593
+nerviosa y quemadura intestinal.
+
+00:15:14.033 --> 00:15:17.970
+Tras controlar la hemorragia con éxito y completar la resección con
+
+00:15:17.970 --> 00:15:21.084
+margen libre, el jefe de servicio pregunta qué mejora
+
+00:15:21.084 --> 00:15:24.962
+implementarías en el programa. ¿Cuál recomendación se alinea mejor
+
+00:15:24.962 --> 00:15:25.960
+con la evidencia?
+
+00:15:26.660 --> 00:15:31.281
+Primera opción. Prohibir definitivamente la laparoscopía y usar el
+
+00:15:31.281 --> 00:15:34.362
+robot incluso en hernias umbilicales simples
+
+00:15:34.782 --> 00:15:38.433
+Segunda opción. Eliminar la presencia del asistente
+
+00:15:38.433 --> 00:15:40.508
+en mesa para ahorrar personal
+
+00:15:40.928 --> 00:15:44.922
+Opción 3. Instaurar simulacros semestrales cronometrados de
+
+00:15:44.922 --> 00:15:49.457
+desacoplamiento, comunicación en circuito cerrado y priorización de
+
+00:15:49.457 --> 00:15:53.180
+casos complejos (pelvis estrecha y pared retromuscular)
+
+00:15:55.430 --> 00:15:58.070
+La respuesta correcta es la opción 3.
+
+00:15:58.070 --> 00:16:01.852
+Conclusión de nivel R4: integras seguridad operativa,
+
+00:16:01.852 --> 00:16:05.420
+trabajo en equipo y selección basada en evidencia.
+
+00:16:05.780 --> 00:16:08.258
+Desproporcionado y contrario a la evidencia
+
+00:16:08.258 --> 00:16:10.160
+de costo-beneficio como PROVE-IT.
+
+00:16:10.600 --> 00:16:14.721
+Inseguro: el asistente en mesa es indispensable para el intercambio
+
+00:16:14.721 --> 00:16:16.075
+y el manejo de crisis.
+
+00:16:16.515 --> 00:16:20.349
+Tema completado. Dominas arquitectura maestro-esclavo,
+
+00:16:20.349 --> 00:16:24.113
+docking seguro, háptica visual, evidencia clínica por
+
+00:16:24.113 --> 00:16:27.521
+subespecialidad y desacoplamiento de emergencia.
+
+00:16:27.881 --> 00:16:31.573
+Durante el acoplamiento de un sistema robótico para una
+
+00:16:31.573 --> 00:16:36.004
+gastrectomía, notas que los trócares 2 y 3 quedaron a 4 cm uno del
+
+00:16:36.004 --> 00:16:39.964
+otro y que el centro remoto está 3 cm por fuera de la piel.
+
+00:16:39.964 --> 00:16:43.321
+¿Qué complicación intraoperatoria es más probable?
+
+00:16:45.571 --> 00:16:49.594
+Colisión externa constante de brazos y aumento del torque sobre la
+
+00:16:49.594 --> 00:16:53.008
+pared abdominal con dolor y posible enfisema subcutáneo.
+
+00:16:53.008 --> 00:16:56.788
+Exacto: la separación insuficiente provoca choque externo y un
+
+00:16:56.788 --> 00:16:59.836
+centro remoto externo transmite fuerzas de palanca
+
+00:16:59.836 --> 00:17:00.994
+lesivas a la pared.
+
+00:17:01.354 --> 00:17:05.717
+Un cirujano en consola intenta anudar una sutura monofilamento 4-0
+
+00:17:05.717 --> 00:17:10.013
+en una anastomosis pancreatoyeyunal y rompe repetidamente el hilo
+
+00:17:10.013 --> 00:17:13.780
+sin sentir resistencia. ¿Qué concepto explica el problema
+
+00:17:13.780 --> 00:17:15.036
+y cómo se previene?
+
+00:17:17.286 --> 00:17:20.879
+Ausencia de retroalimentación háptica clásica; se compensa
+
+00:17:20.879 --> 00:17:24.905
+observando la deformación tisular, la tensión del hilo y evitando
+
+00:17:24.905 --> 00:17:28.622
+pinzar el segmento trabajado. Correcto: en ausencia de tacto
+
+00:17:28.622 --> 00:17:32.772
+directo, las claves visuales de deformación y tensión sustituyen la
+
+00:17:32.772 --> 00:17:34.073
+percepción de fuerza.
+
+00:17:34.433 --> 00:17:36.696
+A mitad de una colectomía robótica,
+
+00:17:36.696 --> 00:17:40.769
+el anestesiólogo solicita elevar urgentemente la inclinación de
+
+00:17:40.769 --> 00:17:44.778
+Trendelenburg 15 grados más. ¿Cuál es la conducta segura en un
+
+00:17:44.778 --> 00:17:47.687
+sistema sin sincronización integrada de mesa?
+
+00:17:49.937 --> 00:17:53.531
+Pausar la disección, retirar instrumentos bajo visión,
+
+00:17:53.531 --> 00:17:57.723
+desacoplar los brazos, reposicionar la mesa y volver a acoplar.
+
+00:17:57.723 --> 00:18:01.916
+Correcto: solo los sistemas explícitamente sincronizados con la
+
+00:18:01.916 --> 00:18:04.511
+mesa permiten moverla estando acoplada.
+
+00:18:04.871 --> 00:18:08.771
+Respecto al ensayo aleatorizado ROLARR frente al ensayo REAL en
+
+00:18:08.771 --> 00:18:12.794
+cáncer de recto, ¿cuál interpretación crítica es más precisa para
+
+00:18:12.794 --> 00:18:13.785
+un residente R4?
+
+00:18:16.035 --> 00:18:19.685
+ROLARR no halló diferencia significativa en conversión global,
+
+00:18:19.685 --> 00:18:23.571
+mientras REAL mostró menor positividad de margen circunferencial y
+
+00:18:23.571 --> 00:18:27.398
+menor conversión en centros expertos con cirujanos ya entrenados.
+
+00:18:27.398 --> 00:18:31.225
+Correcto: la experiencia del cirujano y el control de la curva de
+
+00:18:31.225 --> 00:18:33.521
+aprendizaje explican en gran medida las
+
+00:18:33.521 --> 00:18:35.405
+diferencias entre ambos ensayos.
+
+00:18:35.765 --> 00:18:39.882
+Un cirujano con experiencia en laparoscopía básica inicia consola
+
+00:18:39.882 --> 00:18:43.871
+robótica y refiere cervicalgia y parestesias en antebrazos tras
+
+00:18:43.871 --> 00:18:47.607
+sesiones de tres horas. ¿Qué ajuste ergonómico es correcto?
+
+00:18:49.857 --> 00:18:53.813
+Alinear altura de visor para mirada neutra sin hiperextensión,
+
+00:18:53.813 --> 00:18:56.875
+apoyar ambos antebrazos en la barra a 90 grados,
+
+00:18:56.875 --> 00:19:00.000
+acercar pedales y realizar micropausas regulares.
+
+00:19:00.000 --> 00:19:03.955
+Correcto: la ergonomía óptima en consola es una de las mayores
+
+00:19:03.955 --> 00:19:07.592
+ventajas de la plataforma cuando se ajusta adecuadamente.
+
+00:19:07.952 --> 00:19:11.678
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:19:12.098 --> 00:19:15.685
+El robot amplifica al cirujano competente pero castiga la
+
+00:19:15.685 --> 00:19:18.644
+improvisación geométrica. Planifica el docking,
+
+00:19:18.644 --> 00:19:22.861
+opera dentro del campo visual, interpreta la tensión con tus ojos y
+
+00:19:22.861 --> 00:19:26.574
+ensaya el desacoplamiento de emergencia con todo tu equipo.

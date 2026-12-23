@@ -1,0 +1,1069 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.746
+Un proveedor ofrece a tu hospital una plataforma de energía
+
+00:00:03.746 --> 00:00:07.873
+inteligente e inteligencia artificial intraoperatoria prometiendo
+
+00:00:07.873 --> 00:00:12.064
+&#x27;cero fugas y menor estancia&#x27; con base en una serie patrocinada de
+
+00:00:12.064 --> 00:00:16.001
+28 casos: ¿en qué fase del marco IDEAL se halla esa evidencia,
+
+00:00:16.001 --> 00:00:19.683
+cómo monitorearías tu curva de aprendizaje mediante CUSUM,
+
+00:00:19.683 --> 00:00:23.556
+qué costos incluirías en el ICER/QALY real y qué obligaciones
+
+00:00:23.556 --> 00:00:27.811
+éticas y regulatorias mexicanas deben cumplirse antes de adoptarla?
+
+00:00:27.811 --> 00:00:31.620
+Concluimos el Bloque 2 de R4 con una competencia transversal
+
+00:00:31.620 --> 00:00:35.303
+indispensable: evaluar críticamente las nuevas tecnologías
+
+00:00:35.303 --> 00:00:38.668
+quirúrgicas. Aprenderemos a auditar curvas con CUSUM,
+
+00:00:38.668 --> 00:00:41.525
+calcular costo-utilidad real con ICER y QALY,
+
+00:00:41.525 --> 00:00:45.526
+aplicar el marco IDEAL, cumplir tecnovigilancia y privacidad en
+
+00:00:45.526 --> 00:00:49.653
+México, y gobernar privilegios hospitalarios sin sesgo comercial.
+
+00:00:50.233 --> 00:00:53.601
+Empecemos midiendo el desempeño a través de las tres fases de la
+
+00:00:53.601 --> 00:00:56.917
+curva de aprendizaje y las gráficas CUSUM ajustadas por riesgo.
+
+00:00:57.337 --> 00:01:01.336
+Toda tecnología quirúrgica nueva introduce una curva de aprendizaje
+
+00:01:01.336 --> 00:01:04.798
+que atraviesa tres fases reconocibles: adquisición inicial
+
+00:01:04.798 --> 00:01:08.737
+(pendiente ascendente con tiempos largos, mayor conversión y mayor
+
+00:01:08.737 --> 00:01:12.318
+variabilidad técnica), competencia (meseta estable donde los
+
+00:01:12.318 --> 00:01:16.198
+desenlaces igualan al estándar) y maestría (capacidad de resolver
+
+00:01:16.198 --> 00:01:18.943
+casos complejos conservando seguridad óptima).
+
+00:01:19.143 --> 00:01:22.808
+La duración real difiere según la experiencia previa del operador,
+
+00:01:22.808 --> 00:01:25.973
+la complejidad anatómica y el volumen mensual del equipo.
+
+00:01:26.413 --> 00:01:30.027
+Evaluar promedios simples por bloques de diez casos oculta picos
+
+00:01:30.027 --> 00:01:31.664
+peligrosos de complicaciones.
+
+00:01:31.864 --> 00:01:35.518
+La gráfica de suma acumulada (CUSUM) grafica caso por caso la
+
+00:01:35.518 --> 00:01:39.411
+diferencia entre el resultado observado y una meta estándar; cada
+
+00:01:39.411 --> 00:01:43.244
+complicación o retraso eleva la curva y cada éxito la desciende,
+
+00:01:43.244 --> 00:01:45.939
+permitiendo detectar precozmente desviaciones
+
+00:01:45.939 --> 00:01:47.856
+anómalas antes de acumular daño.
+
+00:01:48.056 --> 00:01:51.435
+Al definir límites de control estadísticos se activan revisiones
+
+00:01:51.435 --> 00:01:54.233
+oportunas de causa raíz sin esperar el informe anual.
+
+00:01:54.673 --> 00:01:58.181
+Una variante indispensable es el CUSUM ajustado por riesgo
+
+00:01:58.181 --> 00:02:02.233
+(RA-CUSUM), porque evita penalizar injustamente al cirujano experto
+
+00:02:02.233 --> 00:02:05.499
+que asume pacientes de mayor complejidad (por ejemplo,
+
+00:02:05.499 --> 00:02:09.430
+IWATE altos o tumores localmente avanzados) y revela si un exceso
+
+00:02:09.430 --> 00:02:12.333
+de fugas realmente responde a falla técnica y no
+
+00:02:12.333 --> 00:02:13.543
+a la gravedad basal.
+
+00:02:13.743 --> 00:02:17.582
+Resulta igualmente útil para comparar equipos o sedes hospitalarias
+
+00:02:17.582 --> 00:02:19.875
+con perfiles poblacionales heterogéneos.
+
+00:02:20.315 --> 00:02:24.224
+Reducir el impacto de la fase inicial sobre los pacientes requiere
+
+00:02:24.224 --> 00:02:26.949
+simulación estructurada, observación de casos,
+
+00:02:26.949 --> 00:02:29.496
+acompañamiento por un mentor (proctoring) y
+
+00:02:29.496 --> 00:02:31.629
+selección progresiva de complejidad.
+
+00:02:31.829 --> 00:02:35.270
+El consentimiento informado debe transparentar con honestidad la
+
+00:02:35.270 --> 00:02:38.119
+experiencia real del equipo con el nuevo dispositivo.
+
+00:02:38.319 --> 00:02:41.761
+Ocultar que se trata de un caso inicial vulnera la autonomía del
+
+00:02:41.761 --> 00:02:44.019
+paciente y mina la confianza institucional
+
+00:02:44.019 --> 00:02:45.633
+ante cualquier evento adverso.
+
+00:02:46.073 --> 00:02:49.977
+Pasemos a la evaluación económica honesta: qué son QALY e ICER y
+
+00:02:49.977 --> 00:02:52.478
+qué costos ocultos nunca deben olvidarse.
+
+00:02:52.898 --> 00:02:57.075
+Una tecnología clínicamente eficaz no es automáticamente eficiente.
+
+00:02:57.275 --> 00:03:00.940
+El análisis de costo-utilidad mide el beneficio en años de vida
+
+00:03:00.940 --> 00:03:04.662
+ajustados por calidad (QALY), combinando supervivencia y calidad
+
+00:03:04.662 --> 00:03:08.210
+funcional, mientras la razón de costo-efectividad incremental
+
+00:03:08.210 --> 00:03:12.107
+(ICER) divide el costo adicional de la nueva técnica entre los QALY
+
+00:03:12.107 --> 00:03:14.317
+ganados frente al comparador estándar.
+
+00:03:14.517 --> 00:03:18.441
+En cambio, el análisis de costo-efectividad simple suele expresarse
+
+00:03:18.441 --> 00:03:22.247
+en unidades clínicas directas como complicaciones evitadas o años
+
+00:03:22.247 --> 00:03:23.184
+de vida ganados.
+
+00:03:23.624 --> 00:03:27.120
+El error contable más común consiste en comparar únicamente el
+
+00:03:27.120 --> 00:03:28.699
+precio del insumo inmediato.
+
+00:03:28.899 --> 00:03:32.880
+Un análisis riguroso contabiliza el costo de adquisición de capital
+
+00:03:32.880 --> 00:03:34.842
+amortizado por años de vida útil,
+
+00:03:34.842 --> 00:03:38.526
+contratos anuales de mantenimiento, capacitación del personal,
+
+00:03:38.526 --> 00:03:42.508
+consumibles desechables por caso, esterilización y minutos extra de
+
+00:03:42.508 --> 00:03:43.875
+ocupación de quirófano.
+
+00:03:44.075 --> 00:03:47.042
+También incluye costos de infraestructura eléctrica,
+
+00:03:47.042 --> 00:03:49.211
+adecuación arquitectónica y renovación
+
+00:03:49.211 --> 00:03:51.094
+periódica de software licenciado.
+
+00:03:51.534 --> 00:03:55.255
+Estos costos se contraponen a los ahorros reales verificados por
+
+00:03:55.255 --> 00:03:58.976
+evidencia independiente —no por proyecciones comerciales—: menor
+
+00:03:58.976 --> 00:04:02.580
+estancia hospitalaria, menos reingresos, menor uso de cuidados
+
+00:04:02.580 --> 00:04:06.475
+intensivos y menos complicaciones mayores como fugas o infecciones.
+
+00:04:06.675 --> 00:04:10.504
+Si una tecnología cara solo ahorra 15 minutos de piel a piel sin
+
+00:04:10.504 --> 00:04:14.213
+cambiar desenlaces, su ICER suele superar el umbral aceptable.
+
+00:04:14.413 --> 00:04:18.189
+Conviene además realizar análisis de sensibilidad variando volumen
+
+00:04:18.189 --> 00:04:20.478
+anual de casos y precios de consumibles.
+
+00:04:20.918 --> 00:04:24.991
+Además, importa definir la perspectiva económica: para el hospital
+
+00:04:24.991 --> 00:04:28.571
+público importa el presupuesto anual de operación; para el
+
+00:04:28.571 --> 00:04:32.089
+paciente, el gasto de bolsillo; y para el sistema social,
+
+00:04:32.089 --> 00:04:34.310
+el retorno laboral y la incapacidad.
+
+00:04:34.510 --> 00:04:37.664
+Una innovación debe demostrar sostenibilidad local,
+
+00:04:37.664 --> 00:04:40.508
+sobre todo en entornos con recursos limitados.
+
+00:04:40.508 --> 00:04:44.528
+Una tecnología costeable en un hospital de altísimo volumen puede
+
+00:04:44.528 --> 00:04:48.671
+resultar ruinosamente ineficiente en un centro comunitario pequeño.
+
+00:04:49.111 --> 00:04:54.038
+Una plataforma nueva cuesta $50,000 MXN adicionales por paciente
+
+00:04:54.038 --> 00:04:58.812
+respecto a laparoscopía y gana en promedio 0.05 QALY por caso.
+
+00:04:58.812 --> 00:05:02.199
+¿Cuál es su ICER y qué implica críticamente?
+
+00:05:04.449 --> 00:05:08.935
+ICER = $50,000 / 0.05 = $1,000,000 MXN por QALY ganado.
+
+00:05:08.935 --> 00:05:14.074
+Debe contrastarse contra el umbral local de disposición a pagar
+
+00:05:14.074 --> 00:05:19.376
+(habitualmente 1 a 3 PIB per cápita); si lo supera sin beneficios
+
+00:05:19.376 --> 00:05:23.699
+diferenciales adicionales, no resulta costo-efectiva.
+
+00:05:24.059 --> 00:05:27.953
+Analicemos cómo el marco IDEAL separa evidencia sólida de largo
+
+00:05:27.953 --> 00:05:30.611
+plazo del entusiasmo comercial en robótica,
+
+00:05:30.611 --> 00:05:32.280
+energía, engrapadoras e IA.
+
+00:05:32.700 --> 00:05:36.705
+El marco internacional IDEAL (Idea, Desarrollo, Exploración,
+
+00:05:36.705 --> 00:05:41.177
+Evaluación y Largo plazo) nació para frenar la adopción desordenada
+
+00:05:41.177 --> 00:05:43.046
+de innovaciones quirúrgicas.
+
+00:05:43.246 --> 00:05:48.073
+Exige que una técnica recién descrita (etapa 1–2a) se evalúe en
+
+00:05:48.073 --> 00:05:52.977
+registros prospectivos antes de saltar a estudios multicéntricos
+
+00:05:52.977 --> 00:05:57.344
+(etapa 2b), ensayos aleatorizados pragmáticos (etapa 3) y
+
+00:05:57.344 --> 00:05:59.490
+vigilancia tardía (etapa 4).
+
+00:05:59.690 --> 00:06:03.479
+Su actualización de 2019 extendió estos mismos principios a
+
+00:06:03.479 --> 00:06:05.919
+dispositivos implantables, plataformas
+
+00:06:05.919 --> 00:06:07.781
+robóticas y software clínico.
+
+00:06:08.221 --> 00:06:12.244
+Gran parte del bombo comercial se apoya en series retrospectivas
+
+00:06:12.244 --> 00:06:15.386
+pequeñas con desenlaces sustitutos (sangrado de 20
+
+00:06:15.386 --> 00:06:17.398
+mL menos o comodidad subjetiva).
+
+00:06:17.598 --> 00:06:20.828
+Al evaluar energía ultrasónica/bipolar avanzada,
+
+00:06:20.828 --> 00:06:24.598
+engrapadoras motorizadas o nuevas plataformas robóticas,
+
+00:06:24.598 --> 00:06:29.040
+el cirujano debe exigir resultados clínicamente relevantes a largo
+
+00:06:29.040 --> 00:06:33.078
+plazo: recurrencia oncológica, hernia incisional, estenosis,
+
+00:06:33.078 --> 00:06:35.232
+calidad de vida y reoperaciones.
+
+00:06:35.432 --> 00:06:39.347
+Un desenlace sustituto brillante no garantiza mejor supervivencia
+
+00:06:39.347 --> 00:06:41.094
+ni menor dolor meses después.
+
+00:06:41.534 --> 00:06:44.992
+La inteligencia artificial intraoperatoria (por ejemplo,
+
+00:06:44.992 --> 00:06:48.698
+reconocimiento automático de la visión crítica de seguridad)
+
+00:06:48.698 --> 00:06:52.774
+promete reducir lesiones biliares, pero sufre riesgos específicos:
+
+00:06:52.774 --> 00:06:56.912
+sesgo de conjunto de entrenamiento (datos tomados solo en un país o
+
+00:06:56.912 --> 00:07:00.555
+equipo), sobreajuste, opacidad algorítmica y degradación de
+
+00:07:00.555 --> 00:07:04.014
+desempeño en anatomías inflamatorias o sangrado intenso.
+
+00:07:04.214 --> 00:07:07.888
+Ningún algoritmo debe actuar sin supervisión humana competente ni
+
+00:07:07.888 --> 00:07:11.167
+reemplazar la responsabilidad legal del cirujano tratante.
+
+00:07:11.607 --> 00:07:15.147
+Antes de comprar equipos costosos conviene rastrear el sesgo de
+
+00:07:15.147 --> 00:07:18.293
+publicación (las series negativas rara vez se publican),
+
+00:07:18.293 --> 00:07:21.945
+el tamaño muestral real, la independencia del financiamiento y si
+
+00:07:21.945 --> 00:07:25.373
+existe replicación externa en hospitales similares al propio.
+
+00:07:25.573 --> 00:07:28.950
+La innovación genuina soporta escrutinio metodológico
+
+00:07:28.950 --> 00:07:32.646
+independiente. Asimismo, comparar contra el mejor estándar
+
+00:07:32.646 --> 00:07:35.195
+laparoscópico actual evita sesgos frente
+
+00:07:35.195 --> 00:07:37.170
+a controles abiertos obsoletos.
+
+00:07:37.610 --> 00:07:43.481
+Revisemos la seguridad tecnológica, la ciberseguridad en quirófano,
+
+00:07:43.481 --> 00:07:48.739
+la tecnovigilancia NOM-240/COFEPRIS y la privacidad LFPDPPP.
+
+00:07:49.159 --> 00:07:52.877
+Ningún dispositivo complejo está exento de falla: atasco de
+
+00:07:52.877 --> 00:07:56.659
+engrapadoras, quemadura térmica por acoplamiento capacitivo,
+
+00:07:56.659 --> 00:08:00.125
+interrupción de software, pérdida de calibración óptica
+
+00:08:00.125 --> 00:08:01.322
+o falla de batería.
+
+00:08:01.522 --> 00:08:05.370
+Todo quirófano debe contar con planes de contingencia inmediata,
+
+00:08:05.370 --> 00:08:09.158
+respaldo instrumental convencional y verificación preoperatoria
+
+00:08:09.158 --> 00:08:13.186
+documentada. La capacitación técnica debe incluir resolución manual
+
+00:08:13.186 --> 00:08:15.831
+de atascos y desconexión segura bajo estrés.
+
+00:08:16.271 --> 00:08:22.068
+En México, la tecnovigilancia de dispositivos médicos se rige por
+
+00:08:22.068 --> 00:08:26.259
+la NOM-240-SSA1-2012 bajo rectoría de COFEPRIS.
+
+00:08:26.459 --> 00:08:30.163
+Todo incidente adverso o cuasifalla relacionada con un equipo
+
+00:08:30.163 --> 00:08:34.050
+quirúrgico —aunque no haya causado muerte— debe preservarse (sin
+
+00:08:34.050 --> 00:08:38.118
+desechar el insumo defectuoso ni borrar registros) y notificarse al
+
+00:08:38.118 --> 00:08:41.033
+titular del registro y a la autoridad sanitaria.
+
+00:08:41.233 --> 00:08:44.685
+Esta trazabilidad permite alertas tempranas y retiros de lotes
+
+00:08:44.685 --> 00:08:47.135
+defectuosos que protegen a otros hospitales.
+
+00:08:47.575 --> 00:08:51.326
+Los quirófanos conectados a la nube, los sistemas de grabación
+
+00:08:51.326 --> 00:08:55.198
+endoscópica y los asistentes de IA abren una nueva superficie de
+
+00:08:55.198 --> 00:08:58.706
+riesgo: ciberataques tipo secuestro de datos (ransomware),
+
+00:08:58.706 --> 00:09:01.065
+accesos remotos no autorizados y caídas
+
+00:09:01.065 --> 00:09:03.364
+de red durante procedimientos activos.
+
+00:09:03.564 --> 00:09:06.941
+El departamento de ingeniería biomédica y tecnologías de
+
+00:09:06.941 --> 00:09:10.740
+información debe auditar segmentación de red y actualizaciones.
+
+00:09:10.740 --> 00:09:14.780
+Todo quirófano moderno debe poder operar de forma segura incluso si
+
+00:09:14.780 --> 00:09:16.468
+pierde conectividad externa.
+
+00:09:16.908 --> 00:09:19.404
+Adicionalmente, los videos quirúrgicos,
+
+00:09:19.404 --> 00:09:23.180
+imágenes anatómicas identificables y registros electrónicos
+
+00:09:23.180 --> 00:09:27.403
+contienen datos personales sensibles protegidos por la Ley Federal
+
+00:09:27.403 --> 00:09:31.563
+de Protección de Datos Personales en Posesión de los Particulares
+
+00:09:31.563 --> 00:09:34.251
+(LFPDPPP) y normas del expediente clínico.
+
+00:09:34.451 --> 00:09:37.022
+Se exige consentimiento informado expreso,
+
+00:09:37.022 --> 00:09:41.123
+anonimización estricta y prohibición de subir videos de pacientes a
+
+00:09:41.123 --> 00:09:43.510
+servidores personales o redes sociales.
+
+00:09:43.510 --> 00:09:46.999
+El incumplimiento acarrea responsabilidad administrativa,
+
+00:09:46.999 --> 00:09:49.999
+civil y ética grave para el médico y el hospital.
+
+00:09:50.439 --> 00:09:53.165
+Abordemos los conflictos de interés con la industria,
+
+00:09:53.165 --> 00:09:55.685
+el consentimiento informado honesto y los límites
+
+00:09:55.685 --> 00:09:56.919
+éticos de la innovación.
+
+00:09:57.339 --> 00:10:01.179
+Los conflictos de interés financieros (honorarios por consultoría,
+
+00:10:01.179 --> 00:10:04.088
+pagos como conferencista o mentor de la industria,
+
+00:10:04.088 --> 00:10:07.463
+regalías por patentes, acciones o patrocinio de viajes) no
+
+00:10:07.463 --> 00:10:10.954
+invalidan automáticamente un estudio, pero influyen de forma
+
+00:10:10.954 --> 00:10:13.456
+documentada en conclusiones favorables y en
+
+00:10:13.456 --> 00:10:15.666
+la velocidad de adopción hospitalaria.
+
+00:10:15.866 --> 00:10:19.178
+Incluso incentivos indirectos como becas de viaje o préstamos
+
+00:10:19.178 --> 00:10:22.760
+gratuitos de demostración generan sesgos de reciprocidad difíciles
+
+00:10:22.760 --> 00:10:24.823
+de advertir sin transparencia externa.
+
+00:10:25.263 --> 00:10:27.952
+Cualquier cirujano que integre comités de compras,
+
+00:10:27.952 --> 00:10:31.072
+redacta guías o promueve un nuevo equipo ante directivos o
+
+00:10:31.072 --> 00:10:34.353
+residentes debe realizar una declaración escrita y pública de
+
+00:10:34.353 --> 00:10:37.904
+conflictos de interés, absteniéndose de votar en la adquisición de
+
+00:10:37.904 --> 00:10:40.217
+productos comercializados por compañías con
+
+00:10:40.217 --> 00:10:42.153
+las que mantiene relación económica.
+
+00:10:42.353 --> 00:10:44.623
+Cuando la institución carece de esta regla,
+
+00:10:44.623 --> 00:10:47.896
+las decisiones presupuestarias terminan respondiendo a presión
+
+00:10:47.896 --> 00:10:50.377
+comercial antes que a necesidad epidemiológica.
+
+00:10:50.817 --> 00:10:54.895
+El mercadeo directo al público suele crear expectativas irreales
+
+00:10:54.895 --> 00:10:58.081
+(&#x27;cirugía sin dolor, sin cicatriz y sin riesgos&#x27;).
+
+00:10:58.281 --> 00:11:01.785
+El profesional tiene el deber ético de contrarrestar ese sesgo
+
+00:11:01.785 --> 00:11:03.820
+durante el consentimiento informado,
+
+00:11:03.820 --> 00:11:07.437
+explicando alternativas probadas, incertidumbre sobre resultados
+
+00:11:07.437 --> 00:11:10.263
+tardíos y posibles costos adicionales de bolsillo.
+
+00:11:10.463 --> 00:11:13.965
+La confianza clínica se consolida ofreciendo siempre información
+
+00:11:13.965 --> 00:11:15.333
+balanceada y verificable.
+
+00:11:15.773 --> 00:11:19.230
+Asimismo, si un cirujano propone una modificación técnica no
+
+00:11:19.230 --> 00:11:21.707
+estandarizada fuera de indicación aprobada,
+
+00:11:21.707 --> 00:11:25.567
+debe distinguir claramente entre innovación terapéutica excepcional
+
+00:11:25.567 --> 00:11:29.139
+y protocolo de investigación formal, sometiendo el proyecto al
+
+00:11:29.139 --> 00:11:32.134
+comité de ética en investigación con registro previo
+
+00:11:32.134 --> 00:11:33.978
+y monitoreo de eventos adversos.
+
+00:11:34.178 --> 00:11:37.438
+Solo así la innovación beneficia genuinamente al paciente y
+
+00:11:37.438 --> 00:11:40.864
+construye conocimiento reproducible para toda la especialidad.
+
+00:11:41.304 --> 00:11:44.982
+Durante una colectomía falla el disparo de una engrapadora
+
+00:11:44.982 --> 00:11:49.168
+motorizada dejando medio colon abierto y ocasionando contaminación
+
+00:11:49.168 --> 00:11:52.910
+peritoneal. Una vez resuelta la urgencia, ¿qué haces con el
+
+00:11:52.910 --> 00:11:55.320
+cartucho y el dispositivo defectuosos?
+
+00:11:57.570 --> 00:12:02.505
+No desecharlos: resguardar el dispositivo, cartucho y empaque con
+
+00:12:02.505 --> 00:12:06.985
+número de lote, documentar objetivamente el incidente en el
+
+00:12:06.985 --> 00:12:11.768
+expediente y emitir reporte formal de tecnovigilancia interna y
+
+00:12:11.768 --> 00:12:15.260
+ante COFEPRIS conforme a la NOM-240-SSA1-2012.
+
+00:12:15.620 --> 00:12:19.138
+Terminaremos con credencialización, mentoría supervisada,
+
+00:12:19.138 --> 00:12:23.088
+volumen anual mínimo y recredencialización basada en resultados.
+
+00:12:23.508 --> 00:12:27.158
+La licencia médica general o el título de especialista no otorgan
+
+00:12:27.158 --> 00:12:28.955
+automáticamente privilegios para
+
+00:12:28.955 --> 00:12:31.033
+operar cualquier plataforma avanzada.
+
+00:12:31.233 --> 00:12:35.000
+Un programa de credencialización hospitalaria seguro distingue
+
+00:12:35.000 --> 00:12:37.794
+privilegios iniciales (tras curso certificado,
+
+00:12:37.794 --> 00:12:41.318
+simulación y mentoría presencial) de privilegios autónomos
+
+00:12:41.318 --> 00:12:43.444
+sostenidos en resultados auditados.
+
+00:12:43.644 --> 00:12:46.758
+Este filtro protege al paciente y respalda jurídicamente al
+
+00:12:46.758 --> 00:12:49.185
+hospital frente a controversias por impericia.
+
+00:12:49.625 --> 00:12:53.609
+Para mantener privilegios activos en procedimientos complejos como
+
+00:12:53.609 --> 00:12:57.472
+cirugía robótica, TaTME o hepatectomía laparoscópica se exige un
+
+00:12:57.472 --> 00:13:01.334
+volumen anual mínimo documentado, revisión periódica de tasas de
+
+00:13:01.334 --> 00:13:04.292
+conversión, sangrado, reoperaciones y mortalidad,
+
+00:13:04.292 --> 00:13:06.887
+y cumplimiento de educación médica continua
+
+00:13:06.887 --> 00:13:08.396
+libre de sesgo comercial.
+
+00:13:08.596 --> 00:13:12.234
+La recertificación periódica evita la erosión silenciosa de
+
+00:13:12.234 --> 00:13:13.899
+destrezas poco practicadas.
+
+00:13:14.339 --> 00:13:17.783
+Si un cirujano deja de realizar una técnica durante meses o su
+
+00:13:17.783 --> 00:13:20.950
+gráfica CUSUM evidencia deterioro sostenido de seguridad,
+
+00:13:20.950 --> 00:13:24.673
+el comité de credenciales debe suspender temporalmente la autonomía
+
+00:13:24.673 --> 00:13:28.395
+y activar un plan constructivo de acompañamiento o reentrenamiento,
+
+00:13:28.395 --> 00:13:31.451
+priorizando la cultura justa por encima de lo punitivo.
+
+00:13:31.651 --> 00:13:35.598
+Acompañar oportunamente al colega suele recuperar desempeño seguro
+
+00:13:35.598 --> 00:13:37.154
+sin expulsión innecesaria.
+
+00:13:37.594 --> 00:13:41.423
+Al egresar como Cirujano General, adoptar nuevas tecnologías con
+
+00:13:41.423 --> 00:13:45.073
+espíritu crítico significa hacer siempre cinco preguntas: qué
+
+00:13:45.073 --> 00:13:48.962
+evidencia independiente la respalda, dónde estamos en la curva de
+
+00:13:48.962 --> 00:13:52.671
+aprendizaje, cuál es su ICER real, cómo protegemos seguridad y
+
+00:13:52.671 --> 00:13:55.483
+datos, y quién asume los conflictos de interés.
+
+00:13:55.923 --> 00:14:00.167
+Un colega que completó un curso de fin de semana patrocinado por el
+
+00:14:00.167 --> 00:14:04.348
+fabricante solicita privilegios autónomos inmediatos para realizar
+
+00:14:04.348 --> 00:14:07.515
+gastrectomías robóticas. ¿Qué postura debe adoptar
+
+00:14:07.515 --> 00:14:09.162
+el comité de credenciales?
+
+00:14:11.412 --> 00:14:15.058
+Denegar privilegios autónomos inmediatos y exigir un proceso
+
+00:14:15.058 --> 00:14:18.765
+escalonado: formación en simulación, casos guiados por mentor
+
+00:14:18.765 --> 00:14:22.350
+certificado (proctoring), auditoría inicial de resultados y
+
+00:14:22.350 --> 00:14:25.875
+verificación de volumen mínimo antes de otorgar autonomía.
+
+00:14:26.235 --> 00:14:29.095
+Vamos a ponerlo a prueba en un caso.
+
+00:14:29.095 --> 00:14:32.272
+Comité de nuevas tecnologías: evidencia,
+
+00:14:32.272 --> 00:14:34.814
+costo, seguridad y credenciales.
+
+00:14:35.234 --> 00:14:38.472
+Integras el comité quirúrgico de tu hospital.
+
+00:14:38.472 --> 00:14:42.574
+Una empresa promueve una nueva plataforma de energía e IA
+
+00:14:42.574 --> 00:14:47.179
+prometiendo &#x27;cero complicaciones&#x27; apoyada únicamente en 25 casos
+
+00:14:47.179 --> 00:14:50.921
+retrospectivos patrocinados, pidiendo compra urgente
+
+00:14:50.921 --> 00:14:52.864
+este mes. ¿Qué recomiendas?
+
+00:14:53.564 --> 00:14:56.826
+Primera opción. Aprobar compra inmediata porque
+
+00:14:56.826 --> 00:14:59.463
+el folleto promete ahorros millonarios
+
+00:14:59.883 --> 00:15:04.892
+Segunda opción. Solicitar evaluación independiente: etapa IDEAL
+
+00:15:04.892 --> 00:15:09.582
+actual, desenlaces a largo plazo, cálculo real de ICER/QALY
+
+00:15:09.582 --> 00:15:14.432
+incluyendo capital/mantenimiento/desechables y declaración de
+
+00:15:14.432 --> 00:15:16.102
+conflictos de interés
+
+00:15:16.522 --> 00:15:19.937
+Opción 3. Prohibir cualquier estudio piloto
+
+00:15:19.937 --> 00:15:22.161
+incluso bajo protocolo ético
+
+00:15:24.411 --> 00:15:26.989
+La segunda opción es la más adecuada.
+
+00:15:26.989 --> 00:15:31.100
+Postura ejemplar de Cirujano General R4: aplicas escrutinio
+
+00:15:31.100 --> 00:15:34.793
+científico y económico antes de comprometer recursos.
+
+00:15:35.153 --> 00:15:38.047
+Error crítico: compras evidencia etapa IDEAL
+
+00:15:38.047 --> 00:15:40.941
+2a patrocinada sin validación independiente.
+
+00:15:41.381 --> 00:15:44.232
+La postura científica evalúa bajo protocolo
+
+00:15:44.232 --> 00:15:46.353
+controlado, no rechaza a ciegas.
+
+00:15:46.793 --> 00:15:50.118
+Se autoriza un piloto supervisado bajo protocolo.
+
+00:15:50.118 --> 00:15:54.461
+El cirujano líder pregunta cómo vigilar la seguridad temprana de
+
+00:15:54.461 --> 00:15:57.786
+los casos y cuándo otorgar autonomía al resto del
+
+00:15:57.786 --> 00:15:59.686
+equipo. ¿Qué plan instauras?
+
+00:16:00.386 --> 00:16:04.945
+Primera opción. No medir complicaciones hasta cumplir 5 años para
+
+00:16:04.945 --> 00:16:06.558
+evitar estrés al equipo
+
+00:16:06.978 --> 00:16:12.032
+Segunda opción. Dar autonomía a todos tras ver un video comercial
+
+00:16:12.032 --> 00:16:13.042
+de 40 minutos
+
+00:16:13.462 --> 00:16:17.505
+Opción 3. Monitoreo caso a caso mediante curva RA-CUSUM,
+
+00:16:17.505 --> 00:16:22.198
+simulación previa, mentoría presencial (proctoring) y privilegios
+
+00:16:22.198 --> 00:16:25.808
+autónomos solo tras demostrar competencia auditada
+
+00:16:28.058 --> 00:16:30.457
+La respuesta correcta es la opción 3.
+
+00:16:30.457 --> 00:16:34.801
+Excelente gobernanza clínica que protege a los pacientes durante la
+
+00:16:34.801 --> 00:16:36.162
+curva de aprendizaje.
+
+00:16:36.522 --> 00:16:39.676
+Inaceptable: impide detectar daño temprano.
+
+00:16:40.116 --> 00:16:43.681
+Contradice todo estándar de credencialización hospitalaria.
+
+00:16:44.121 --> 00:16:48.036
+En el caso 14 falla un insumo desechable provocando sangrado
+
+00:16:48.036 --> 00:16:52.408
+controlado en el acto; además un becario pregunta si puede subir el
+
+00:16:52.408 --> 00:16:56.649
+video sin anonimizar a una app externa de análisis. ¿Qué indicas?
+
+00:16:57.349 --> 00:17:02.847
+Primera opción. Resguardar el lote defectuoso y notificar bajo
+
+00:17:02.847 --> 00:17:08.257
+NOM-240/COFEPRIS, y prohibir subir el video sin anonimizar ni
+
+00:17:08.257 --> 00:17:11.449
+consentimiento conforme a la LFPDPPP
+
+00:17:11.869 --> 00:17:16.262
+Segunda opción. Desechar el dispositivo defectuoso y compartir el
+
+00:17:16.262 --> 00:17:18.898
+video en un grupo público de mensajería
+
+00:17:19.318 --> 00:17:22.866
+Opción 3. Omitir el reporte porque el sangrado
+
+00:17:22.866 --> 00:17:25.180
+se resolvió durante la cirugía
+
+00:17:27.430 --> 00:17:31.870
+Me quedo con la primera opción. Cierre perfecto del Bloque 2:
+
+00:17:31.870 --> 00:17:34.854
+dominas tecnovigilancia, ciberseguridad y
+
+00:17:34.854 --> 00:17:36.819
+privacidad legal en México.
+
+00:17:37.179 --> 00:17:42.444
+Doble falta grave: incumples tecnovigilancia NOM-240 y vulneras
+
+00:17:42.444 --> 00:17:44.701
+datos personales sensibles.
+
+00:17:45.141 --> 00:17:48.029
+Las fallas de dispositivo deben notificarse aunque
+
+00:17:48.029 --> 00:17:49.588
+el daño haya sido resuelto.
+
+00:17:50.028 --> 00:17:54.427
+Bloque 2 de Cirugía General R4 completado con excelencia.
+
+00:17:54.427 --> 00:17:57.900
+Integraste robótica, órgano sólido y esófago,
+
+00:17:57.900 --> 00:18:02.377
+técnicas transanales/ICG, bariátrica de alta complejidad y
+
+00:18:02.377 --> 00:18:04.769
+evaluación crítica tecnológica.
+
+00:18:05.129 --> 00:18:09.321
+Al monitorear la introducción de la pancreatectomía distal robótica
+
+00:18:09.321 --> 00:18:13.387
+en tu servicio, deseas detectar precozmente si la tasa de fístula
+
+00:18:13.387 --> 00:18:16.890
+supera el estándar del 15 % sin esperar al cierre anual.
+
+00:18:16.890 --> 00:18:19.706
+¿Qué herramienta estadística es más adecuada?
+
+00:18:21.956 --> 00:18:26.646
+Gráfica de suma acumulada ajustada por riesgo (RA-CUSUM) evaluada
+
+00:18:26.646 --> 00:18:31.192
+caso por caso. Exacto: detecta desviaciones tempranas ajustando
+
+00:18:31.192 --> 00:18:34.078
+según la complejidad basal del paciente.
+
+00:18:34.438 --> 00:18:38.958
+Una nueva engrapadora motorizada inteligente cuesta $12,000 MXN
+
+00:18:38.958 --> 00:18:43.479
+adicionales por caso frente al modelo convencional y genera una
+
+00:18:43.479 --> 00:18:47.927
+ganancia promedio de 0.01 QALY por paciente. ¿Cuál es su ICER?
+
+00:18:50.177 --> 00:18:55.647
+$1,200,000 MXN por QALY. Correcto: ICER = 12,000 / 0.01 =
+
+00:18:55.647 --> 00:19:01.884
+$1,200,000 MXN por QALY, cifra que debe contrastarse críticamente
+
+00:19:01.884 --> 00:19:05.722
+contra el umbral de disposición a pagar.
+
+00:19:06.082 --> 00:19:10.862
+Durante una gastrectomía falla el mecanismo de corte de una
+
+00:19:10.862 --> 00:19:16.127
+engrapadora y causa un desgarro gástrico reparado con éxito en el
+
+00:19:16.127 --> 00:19:20.664
+acto. Una vez concluida la cirugía, ¿qué acción exige la
+
+00:19:20.664 --> 00:19:22.932
+NOM-240-SSA1-2012 en México?
+
+00:19:25.182 --> 00:19:28.038
+Preservar el dispositivo, cartucho y lote,
+
+00:19:28.038 --> 00:19:32.390
+documentarlo objetivamente en la nota y notificar al programa de
+
+00:19:32.390 --> 00:19:36.673
+tecnovigilancia/COFEPRIS. Correcto: la tecnovigilancia oportuna
+
+00:19:36.673 --> 00:19:41.161
+identifica lotes defectuosos y evita lesiones en otros hospitales.
+
+00:19:41.521 --> 00:19:45.235
+Un sistema de inteligencia artificial intraoperatoria entrenado
+
+00:19:45.235 --> 00:19:48.890
+exclusivamente con 500 videos de colecistectomías electivas no
+
+00:19:48.890 --> 00:19:52.133
+complicadas falla al identificar el conducto cístico en
+
+00:19:52.133 --> 00:19:55.847
+colecistitis aguda gangrenosa. ¿Cómo se denomina este problema?
+
+00:19:58.097 --> 00:20:02.243
+Sesgo de conjunto de entrenamiento y pobre generalización externa
+
+00:20:02.243 --> 00:20:06.452
+fuera de la distribución original. Exacto: los modelos de IA deben
+
+00:20:06.452 --> 00:20:09.386
+validarse externamente en casos inflamatorios,
+
+00:20:09.386 --> 00:20:12.893
+sangrado y poblaciones diversas antes de uso rutinario.
+
+00:20:13.253 --> 00:20:17.148
+Un cirujano obtiene certificación básica en un taller robótico de
+
+00:20:17.148 --> 00:20:21.102
+dos días organizado por la industria y solicita al director médico
+
+00:20:21.102 --> 00:20:24.697
+permiso para operar pacientes complejos solo desde la semana
+
+00:20:24.697 --> 00:20:27.693
+siguiente. ¿Qué criterio debe aplicar el hospital?
+
+00:20:29.943 --> 00:20:33.888
+Otorgar privilegios supervisados condicionados a simulación,
+
+00:20:33.888 --> 00:20:37.701
+mentoría presencial (proctoring) y auditoría de resultados
+
+00:20:37.701 --> 00:20:41.515
+iniciales antes de autonomía. Exacto: la credencialización
+
+00:20:41.515 --> 00:20:44.144
+estructurada separa certificación básica
+
+00:20:44.144 --> 00:20:46.380
+de privilegios clínicos autónomos.
+
+00:20:46.740 --> 00:20:50.466
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:20:50.886 --> 00:20:54.219
+El mejor cirujano no es quien estrena primero cada aparato,
+
+00:20:54.219 --> 00:20:58.004
+sino quien distingue cuándo una innovación realmente mejora la vida
+
+00:20:58.004 --> 00:20:59.925
+del paciente con evidencia sólida,
+
+00:20:59.925 --> 00:21:02.185
+costos sostenibles y seguridad auditada.

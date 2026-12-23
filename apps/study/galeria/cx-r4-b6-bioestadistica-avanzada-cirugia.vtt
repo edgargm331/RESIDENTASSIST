@@ -1,0 +1,997 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.006
+Un estudio retrospectivo compara gastrectomía robótica frente a
+
+00:00:04.006 --> 00:00:07.693
+laparoscópica en ancianos frágiles reportando HR 0.72 para
+
+00:00:07.693 --> 00:00:11.063
+recurrencia tumoral mediante Cox estándar sin revisar
+
+00:00:11.063 --> 00:00:15.323
+proporcionalidad ni muertes no oncológicas, tras emparejar solo por
+
+00:00:15.323 --> 00:00:19.456
+edad y sexo: ¿qué tres fallas bioestadísticas impiden aceptar ese
+
+00:00:19.456 --> 00:00:23.462
+resultado como causal? En este segundo tema de R4 traducimos la
+
+00:00:23.462 --> 00:00:27.150
+bioestadística avanzada al lenguaje cotidiano del cirujano
+
+00:00:27.150 --> 00:00:30.392
+investigador: supervivencia y riesgos competitivos,
+
+00:00:30.392 --> 00:00:34.462
+regresión multivariada sin sobreajuste, puntajes de propensión y
+
+00:00:34.462 --> 00:00:36.560
+lectura rigurosa de metaanálisis.
+
+00:00:37.140 --> 00:00:40.608
+Arranquemos con los fundamentos del análisis de supervivencia:
+
+00:00:40.608 --> 00:00:44.300
+censura no informativa, tablas de riesgo en Kaplan-Meier y límites
+
+00:00:44.300 --> 00:00:45.530
+de la prueba log-rank.
+
+00:00:45.950 --> 00:00:49.733
+El análisis de supervivencia evalúa no solo si ocurrió el evento
+
+00:00:49.733 --> 00:00:52.274
+—muerte global, recurrencia tumoral o falla
+
+00:00:52.274 --> 00:00:54.461
+de anastomosis—, sino cuándo ocurrió.
+
+00:00:54.661 --> 00:00:58.220
+Su rasgo distintivo es la censura por la derecha: pacientes vivos
+
+00:00:58.220 --> 00:01:01.835
+sin evento al cierre del estudio o perdidos durante el seguimiento
+
+00:01:01.835 --> 00:01:04.956
+aportan tiempo válido hasta su último contacto y no deben
+
+00:01:04.956 --> 00:01:07.585
+eliminarse ni tratarse simplemente como curados.
+
+00:01:08.025 --> 00:01:11.722
+La validez de Kaplan-Meier y log-rank exige censura no informativa:
+
+00:01:11.722 --> 00:01:15.089
+quienes dejan de seguirse deben tener igual riesgo futuro del
+
+00:01:15.089 --> 00:01:17.352
+evento que quienes permanecen observados.
+
+00:01:17.552 --> 00:01:21.217
+Si los pacientes más graves abandonan la consulta porque ingresan a
+
+00:01:21.217 --> 00:01:24.774
+cuidados paliativos en otro hospital, la censura es informativa y
+
+00:01:24.774 --> 00:01:26.908
+las curvas sobreestiman artificialmente
+
+00:01:26.908 --> 00:01:28.713
+la supervivencia oncológica real.
+
+00:01:29.153 --> 00:01:32.813
+El estimador de Kaplan-Meier recalcula la probabilidad acumulada
+
+00:01:32.813 --> 00:01:35.615
+libre de evento en cada instante exacto de falla,
+
+00:01:35.615 --> 00:01:38.875
+trazando escalones con marcas verticales para censurados.
+
+00:01:39.075 --> 00:01:43.147
+Toda figura quirúrgica publicable debe mostrar debajo la tabla de
+
+00:01:43.147 --> 00:01:46.343
+pacientes en riesgo y bandas de confianza del 95 %,
+
+00:01:46.343 --> 00:01:50.102
+evitando sobreinterpretar la cola derecha con pocos sujetos.
+
+00:01:50.542 --> 00:01:54.277
+La prueba log-rank compara globalmente las curvas ponderando igual
+
+00:01:54.277 --> 00:01:57.786
+todo el seguimiento, pero no cuantifica magnitud del efecto ni
+
+00:01:57.786 --> 00:02:01.239
+ajusta confusores como estadio TNM o quimioterapia adyuvante.
+
+00:02:01.439 --> 00:02:05.147
+Además, pierde sensibilidad drásticamente cuando las curvas se
+
+00:02:05.147 --> 00:02:07.719
+cruzan durante el seguimiento —por ejemplo,
+
+00:02:07.719 --> 00:02:11.428
+mayor mortalidad temprana seguida de ventaja tardía— exigiendo
+
+00:02:11.428 --> 00:02:13.940
+tiempo medio restringido de supervivencia.
+
+00:02:14.380 --> 00:02:18.333
+Subamos al modelo de Cox, cómo auditar proporcionalidad de riesgos
+
+00:02:18.333 --> 00:02:21.508
+y cuándo pasar a Fine-Gray ante muertes competitivas.
+
+00:02:21.928 --> 00:02:26.104
+La regresión de riesgos proporcionales de Cox estima el hazard
+
+00:02:26.104 --> 00:02:29.877
+ratio (HR) con intervalo de confianza del 95 % ajustando
+
+00:02:29.877 --> 00:02:31.965
+simultáneamente por covariables
+
+00:02:31.965 --> 00:02:34.390
+pronósticas continuas o categóricas.
+
+00:02:34.590 --> 00:02:38.739
+El HR expresa la razón instantánea de tasas de evento entre dos
+
+00:02:38.739 --> 00:02:43.020
+grupos durante todo el periodo analizado; conviene no confundirlo
+
+00:02:43.020 --> 00:02:46.906
+con un riesgo relativo acumulado, pues un HR de 0.70 indica
+
+00:02:46.906 --> 00:02:49.672
+reducción del 30 % en la tasa instantánea,
+
+00:02:49.672 --> 00:02:53.557
+no necesariamente 30 % más pacientes curados al quinto año.
+
+00:02:53.997 --> 00:02:58.172
+El supuesto central de Cox exige proporcionalidad de riesgos: el HR
+
+00:02:58.172 --> 00:03:02.160
+debe permanecer aproximadamente constante a lo largo del tiempo.
+
+00:03:02.360 --> 00:03:05.646
+En cirugía es común violarlo cuando un abordaje causa más
+
+00:03:05.646 --> 00:03:08.759
+complicaciones tempranas pero reduce recaídas tardías.
+
+00:03:08.959 --> 00:03:12.472
+Debe verificarse siempre mediante gráficos y pruebas sobre
+
+00:03:12.472 --> 00:03:16.229
+residuales de Schoenfeld; si se incumple, se recurre a modelos
+
+00:03:16.229 --> 00:03:19.439
+estratificados, coeficientes dependientes del tiempo,
+
+00:03:19.439 --> 00:03:22.165
+análisis por periodos (landmark) o diferencia
+
+00:03:22.165 --> 00:03:24.528
+en tiempo restringido de supervivencia.
+
+00:03:24.968 --> 00:03:28.051
+En pacientes oncológicos añosos o con alta comorbilidad
+
+00:03:28.051 --> 00:03:31.638
+cardiovascular existen riesgos competitivos: eventos como muerte
+
+00:03:31.638 --> 00:03:35.057
+por infarto que impiden observar ulteriormente la recurrencia
+
+00:03:35.057 --> 00:03:37.131
+locorregional o la muerte por cáncer.
+
+00:03:37.331 --> 00:03:41.119
+Aplicar Kaplan-Meier clásico censurando las muertes competitivas
+
+00:03:41.119 --> 00:03:44.907
+viola la censura no informativa y sobrestima sistemáticamente la
+
+00:03:44.907 --> 00:03:47.866
+probabilidad real acumulada de recaída oncológica,
+
+00:03:47.866 --> 00:03:50.885
+pudiendo inducir tratamientos adyuvantes excesivos.
+
+00:03:51.325 --> 00:03:54.477
+Ante riesgos competitivos conviene reportar dos enfoques
+
+00:03:54.477 --> 00:03:56.841
+complementarios según la pregunta clínica.
+
+00:03:57.041 --> 00:04:00.729
+El modelo de Cox causa-específico estima asociaciones etiológicas
+
+00:04:00.729 --> 00:04:04.416
+(mecanismo biológico de la intervención sobre la tasa instantánea
+
+00:04:04.416 --> 00:04:06.855
+en quienes siguen libres de ambos eventos).
+
+00:04:07.055 --> 00:04:10.847
+En cambio, el modelo de subdistribución de Fine-Gray calcula la
+
+00:04:10.847 --> 00:04:14.760
+función de incidencia acumulada y el subdistribution hazard ratio
+
+00:04:14.760 --> 00:04:18.552
+(SHR), resultando el método idóneo para predicción pronóstica y
+
+00:04:18.552 --> 00:04:20.659
+asesoramiento absoluto al paciente.
+
+00:04:21.099 --> 00:04:24.843
+Revisemos la regresión logística y lineal multivariada cuidando el
+
+00:04:24.843 --> 00:04:26.886
+sobreajuste, la regla de eventos por
+
+00:04:26.886 --> 00:04:28.701
+variable y la multicolinealidad.
+
+00:04:29.121 --> 00:04:32.726
+La regresión multivariada aísla asociaciones independientes
+
+00:04:32.726 --> 00:04:36.758
+manteniendo constantes las demás covariables: lineal múltiple para
+
+00:04:36.758 --> 00:04:40.608
+desenlaces continuos normales (sangrado, función respiratoria),
+
+00:04:40.608 --> 00:04:44.579
+logística binaria para eventos dicotómicos (mortalidad a 30 días,
+
+00:04:44.579 --> 00:04:48.550
+fuga anastomótica, reportando odds ratio), y modelos de Poisson o
+
+00:04:48.550 --> 00:04:52.644
+binomial negativa cuando el desenlace es conteo de complicaciones o
+
+00:04:52.644 --> 00:04:53.682
+días de estancia.
+
+00:04:54.122 --> 00:04:56.743
+Cuando la incidencia quirúrgica supera 10 %,
+
+00:04:56.743 --> 00:05:00.494
+el odds ratio diverge del riesgo relativo y exagera la magnitud
+
+00:05:00.494 --> 00:05:04.008
+aparente; conviene emplear regresión log-binomial o Poisson
+
+00:05:04.008 --> 00:05:05.913
+modificada con varianza robusta.
+
+00:05:06.113 --> 00:05:10.258
+Selecciona covariables con sustento clínico previo y DAG causales,
+
+00:05:10.258 --> 00:05:13.021
+evitando el tamizaje automático stepwise que
+
+00:05:13.021 --> 00:05:15.407
+infla coeficientes y falsos positivos.
+
+00:05:15.847 --> 00:05:19.549
+El sobreajuste (overfitting) aparece al introducir demasiados
+
+00:05:19.549 --> 00:05:23.494
+predictores respecto a los eventos observados: el modelo memoriza
+
+00:05:23.494 --> 00:05:26.952
+ruido muestral y fracasa al aplicarse a nuevos pacientes.
+
+00:05:27.152 --> 00:05:31.143
+Como regla práctica clásica se exigen al menos 10 a 15 eventos por
+
+00:05:31.143 --> 00:05:34.288
+cada grado de libertad en regresión logística y Cox.
+
+00:05:34.728 --> 00:05:39.393
+La multicolinealidad surge cuando dos variables explicativas miden
+
+00:05:39.393 --> 00:05:43.493
+información redundante —peso, talla e IMC simultáneamente,
+
+00:05:43.493 --> 00:05:46.815
+o estadio TNM junto a T, N y M— inestabilizando
+
+00:05:46.815 --> 00:05:49.501
+errores estándar e invirtiendo signos.
+
+00:05:49.701 --> 00:05:54.266
+Se detecta mediante el factor de inflación de varianza (VIF &gt;5–10)
+
+00:05:54.266 --> 00:05:58.347
+y se complementa evaluando linealidad continua con splines.
+
+00:05:58.787 --> 00:06:03.426
+En una serie de 280 pancreatoduodenectomías se presentan 24
+
+00:06:03.426 --> 00:06:08.617
+fístulas pancreáticas grado B/C. El residente planea una regresión
+
+00:06:08.617 --> 00:06:13.886
+logística con 10 variables predictoras seleccionadas por p &lt;0.20 en
+
+00:06:13.886 --> 00:06:18.132
+el bivariado. ¿Cuál es el problema y cómo lo corriges?
+
+00:06:20.382 --> 00:06:24.829
+Sobreajuste severo: con 24 eventos solo se justifican cerca de 2
+
+00:06:24.829 --> 00:06:28.789
+grados de libertad (regla de 10–15 eventos por variable),
+
+00:06:28.789 --> 00:06:33.027
+además de la inestabilidad del tamizaje bivariado automático.
+
+00:06:33.027 --> 00:06:37.682
+Debes restringir el modelo a 2 variables de máximo sustento teórico
+
+00:06:37.682 --> 00:06:42.198
+o aplicar regresión penalizada (LASSO/ridge) e idealmente ampliar
+
+00:06:42.198 --> 00:06:43.935
+la muestra multicéntrica.
+
+00:06:44.295 --> 00:06:48.586
+Entremos a los puntajes de propensión comparando PSM e IPTW,
+
+00:06:48.586 --> 00:06:51.376
+el umbral SMD menor a 0.10 y la amenaza
+
+00:06:51.376 --> 00:06:54.094
+siempre latente de confusión residual.
+
+00:06:54.514 --> 00:06:58.339
+El puntaje de propensión resume en un solo número entre 0 y 1 la
+
+00:06:58.339 --> 00:07:02.224
+probabilidad condicional de recibir el tratamiento estudiado —por
+
+00:07:02.224 --> 00:07:05.750
+ejemplo, cirugía robótica frente a laparoscópica— dadas las
+
+00:07:05.750 --> 00:07:07.603
+covariables basales observadas.
+
+00:07:07.803 --> 00:07:11.115
+Se calcula habitualmente mediante regresión logística usando
+
+00:07:11.115 --> 00:07:14.427
+únicamente características preoperatorias que influyan en la
+
+00:07:14.427 --> 00:07:17.794
+indicación y el desenlace; nunca deben incorporarse variables
+
+00:07:17.794 --> 00:07:21.438
+posoperatorias ni instrumentos que solo predigan la exposición sin
+
+00:07:21.438 --> 00:07:23.094
+relacionarse con el resultado.
+
+00:07:23.534 --> 00:07:28.272
+Las dos estrategias más utilizadas son el emparejamiento (PSM) y la
+
+00:07:28.272 --> 00:07:32.445
+ponderación inversa por probabilidad de tratamiento (IPTW).
+
+00:07:32.645 --> 00:07:36.317
+El emparejamiento típico 1:1 vecino más cercano con calibre
+
+00:07:36.317 --> 00:07:40.237
+(habitualmente 0.2 desviaciones estándar del logit del puntaje)
+
+00:07:40.237 --> 00:07:42.789
+crea grupos muy intuitivos y comparables,
+
+00:07:42.789 --> 00:07:45.465
+aunque suele descartar pacientes sin pareja
+
+00:07:45.465 --> 00:07:47.892
+reduciendo muestra y generalizabilidad.
+
+00:07:48.092 --> 00:07:51.423
+IPTW retiene a toda la cohorte reponderándola como una
+
+00:07:51.423 --> 00:07:54.015
+pseudopoblación, pero requiere estabilizar
+
+00:07:54.015 --> 00:07:55.619
+o recortar pesos extremos.
+
+00:07:56.059 --> 00:08:00.248
+El éxito de un análisis de propensión nunca se juzga por valores p
+
+00:08:00.248 --> 00:08:04.373
+tras emparejar —pues p depende del tamaño muestral reducido— sino
+
+00:08:04.373 --> 00:08:07.483
+mediante diferencias medias estandarizadas (SMD).
+
+00:08:07.683 --> 00:08:11.470
+Un balance adecuado exige SMD &lt;0.10 en absolutamente todas las
+
+00:08:11.470 --> 00:08:15.256
+covariables basales relevantes, representado visualmente en un
+
+00:08:15.256 --> 00:08:19.348
+gráfico Love plot junto con la inspección del área de soporte común
+
+00:08:19.348 --> 00:08:22.829
+o superposición entre las distribuciones de ambos grupos.
+
+00:08:23.269 --> 00:08:27.256
+La limitación fundamental que todo cirujano debe señalar en la
+
+00:08:27.256 --> 00:08:31.501
+discusión es que PSM e IPTW únicamente balancean variables medidas
+
+00:08:31.501 --> 00:08:32.787
+en la base de datos.
+
+00:08:32.987 --> 00:08:36.782
+Si el cirujano eligió vía abierta ante fibrosis tumoral severa,
+
+00:08:36.782 --> 00:08:39.794
+desnutrición oculta o anatomía hostil no capturada
+
+00:08:39.794 --> 00:08:43.588
+electrónicamente, persistirá confusión residual por indicación.
+
+00:08:43.788 --> 00:08:47.617
+Solo análisis de sensibilidad cuantitativos (valor E o límites de
+
+00:08:47.617 --> 00:08:51.563
+Rosenbaum) permiten estimar cuán fuerte tendría que ser un confusor
+
+00:08:51.563 --> 00:08:53.389
+oculto para anular el hallazgo.
+
+00:08:53.829 --> 00:08:58.307
+Tras realizar pareamiento por puntaje de propensión 1:1 entre
+
+00:08:58.307 --> 00:09:03.080
+cirugía abierta y robótica, el artículo reporta que la edad y ASA
+
+00:09:03.080 --> 00:09:07.778
+tienen p = 0.28, pero no muestra SMD y además excluyó al 60 % de
+
+00:09:07.778 --> 00:09:12.257
+los pacientes abiertos. ¿Es suficiente para concluir balance?
+
+00:09:14.507 --> 00:09:18.873
+No. Evaluar balance con valor p es incorrecto porque encoger la
+
+00:09:18.873 --> 00:09:23.169
+muestra artificialmente oculta desequilibrios grandes; se debe
+
+00:09:23.169 --> 00:09:27.674
+exigir SMD &lt;0.10 en todas las variables basales en un Love plot y
+
+00:09:27.674 --> 00:09:31.416
+advertir la pérdida de validez externa al descartar al
+
+00:09:31.416 --> 00:09:32.802
+60 % del comparador.
+
+00:09:33.162 --> 00:09:37.729
+Pasemos ahora al metaanálisis quirúrgico: diferencias entre efectos
+
+00:09:37.729 --> 00:09:41.001
+fijos y aleatorios, qué significa realmente I² y
+
+00:09:41.001 --> 00:09:42.705
+cómo leer un forest plot.
+
+00:09:43.125 --> 00:09:46.648
+Un metaanálisis combina cuantitativamente las estimaciones de
+
+00:09:46.648 --> 00:09:50.113
+varios estudios comparables sobre una misma pregunta clínica
+
+00:09:50.113 --> 00:09:53.463
+asignando mayor peso a aquellos con menor varianza y mayor
+
+00:09:53.463 --> 00:09:56.235
+precisión (típicamente mayor número de eventos).
+
+00:09:56.435 --> 00:10:00.059
+Antes de agrupar cifras es indispensable verificar homogeneidad
+
+00:10:00.059 --> 00:10:03.511
+clínica y metodológica: no tiene sentido promediar un ensayo
+
+00:10:03.511 --> 00:10:06.906
+aleatorizado con una serie retrospectiva de baja calidad ni
+
+00:10:06.906 --> 00:10:09.955
+combinar distintas definiciones de fuga anastomótica.
+
+00:10:10.395 --> 00:10:13.985
+El modelo de efectos fijos asume que todos los estudios estiman
+
+00:10:13.985 --> 00:10:17.347
+exactamente un único efecto verdadero subyacente y que toda
+
+00:10:17.347 --> 00:10:20.196
+variación observada obedece solo al azar muestral.
+
+00:10:20.396 --> 00:10:24.443
+Por el contrario, el modelo de efectos aleatorios reconoce que el
+
+00:10:24.443 --> 00:10:28.615
+efecto verdadero varía entre poblaciones, técnicas y hospitales —lo
+
+00:10:28.615 --> 00:10:32.351
+habitual en cirugía— incorporando la varianza entre estudios
+
+00:10:32.351 --> 00:10:36.086
+(tau²), lo que produce intervalos de confianza más amplios y
+
+00:10:36.086 --> 00:10:38.515
+conservadores cuando existe dispersión.
+
+00:10:38.955 --> 00:10:43.235
+La heterogeneidad estadística se cuantifica mediante la prueba Q de
+
+00:10:43.235 --> 00:10:47.516
+Cochran (baja potencia con pocos estudios), tau² y especialmente el
+
+00:10:47.516 --> 00:10:51.541
+estadístico I², que expresa el porcentaje de variabilidad total
+
+00:10:51.541 --> 00:10:55.374
+atribuible a diferencias reales entre estudios y no al azar.
+
+00:10:55.574 --> 00:11:00.380
+Valores orientativos de 25 %, 50 % y 75 % sugieren heterogeneidad
+
+00:11:00.380 --> 00:11:04.963
+baja, moderada y alta. Ante heterogeneidad sustancial no basta
+
+00:11:04.963 --> 00:11:09.695
+elegir efectos aleatorios: hay que explorarla mediante subgrupos
+
+00:11:09.695 --> 00:11:12.208
+preespecificados o metarregresión.
+
+00:11:12.648 --> 00:11:17.435
+El diagrama de bosque (forest plot) resume visualmente el peso de
+
+00:11:17.435 --> 00:11:20.970
+cada estudio, su estimación puntual con IC 95 %,
+
+00:11:20.970 --> 00:11:25.388
+el diamante global combinado y la línea de no efecto (1 para
+
+00:11:25.388 --> 00:11:29.512
+razones como OR, RR o HR; 0 para diferencias absolutas).
+
+00:11:29.712 --> 00:11:33.437
+Debe revisarse cuidadosamente la dirección de las etiquetas del eje
+
+00:11:33.437 --> 00:11:36.772
+horizontal, la consistencia de los efectos individuales y el
+
+00:11:36.772 --> 00:11:40.330
+intervalo de predicción, que estima dónde caería el efecto de un
+
+00:11:40.330 --> 00:11:42.220
+futuro estudio quirúrgico similar.
+
+00:11:42.660 --> 00:11:46.195
+Cerraremos con sesgo de publicación, límites del funnel plot y
+
+00:11:46.195 --> 00:11:49.501
+pruebas de Egger, y requisitos de los metaanálisis en red.
+
+00:11:49.921 --> 00:11:53.357
+El sesgo de publicación ocurre cuando los estudios pequeños con
+
+00:11:53.357 --> 00:11:56.792
+resultados negativos o neutros quedan sin publicar mientras los
+
+00:11:56.792 --> 00:12:00.173
+positivos se difunden rápidamente en revistas de alto impacto,
+
+00:12:00.173 --> 00:12:03.608
+sobreestimando la eficacia combinada de procedimientos nuevos y
+
+00:12:03.608 --> 00:12:05.462
+distorsionando las guías clínicas.
+
+00:12:05.902 --> 00:12:10.125
+El gráfico en embudo (funnel plot) enfrenta la precisión o inverso
+
+00:12:10.125 --> 00:12:12.877
+del error estándar (eje vertical) contra la
+
+00:12:12.877 --> 00:12:15.245
+magnitud del efecto (eje horizontal).
+
+00:12:15.445 --> 00:12:19.125
+Sin sesgo forma una pirámide invertida simétrica; vacíos en la
+
+00:12:19.125 --> 00:12:22.804
+esquina inferior de efecto nulo sugieren sesgo de publicación,
+
+00:12:22.804 --> 00:12:26.187
+heterogeneidad real o menor calidad en estudios pequeños.
+
+00:12:26.627 --> 00:12:30.393
+Con al menos diez estudios comparables pueden aplicarse pruebas
+
+00:12:30.393 --> 00:12:32.903
+formales de asimetría como la regresión de
+
+00:12:32.903 --> 00:12:34.756
+Egger (o Harbord/Peters en OR).
+
+00:12:34.956 --> 00:12:38.774
+Con menos de diez estudios carecen de potencia confiable; métodos
+
+00:12:38.774 --> 00:12:42.357
+como trim-and-fill solo sirven como análisis de sensibilidad,
+
+00:12:42.357 --> 00:12:43.943
+nunca como verdad empírica.
+
+00:12:44.383 --> 00:12:47.863
+En metaanálisis en red que comparan tres o más abordajes
+
+00:12:47.863 --> 00:12:51.964
+quirúrgicos (abierta, laparoscópica y robótica) mediante evidencia
+
+00:12:51.964 --> 00:12:56.065
+directa e indirecta, debe verificarse transitividad y consistencia
+
+00:12:56.065 --> 00:12:57.308
+entre ambas fuentes.
+
+00:12:57.508 --> 00:13:01.265
+Las clasificaciones probabilísticas como SUCRA jamás sustituyen la
+
+00:13:01.265 --> 00:13:04.111
+certeza global ni la magnitud absoluta del efecto.
+
+00:13:04.551 --> 00:13:09.539
+Un metaanálisis sobre cierre de pared abdominal reúne 7 estudios
+
+00:13:09.539 --> 00:13:14.683
+observacionales con I² de 79 % y aplica prueba de Egger reportando
+
+00:13:14.683 --> 00:13:19.515
+p = 0.42 para concluir ausencia total de sesgo de publicación.
+
+00:13:19.515 --> 00:13:22.867
+¿Qué dos objeciones metodológicas planteas?
+
+00:13:25.117 --> 00:13:29.892
+Primero, la prueba de Egger carece de potencia confiable con menos
+
+00:13:29.892 --> 00:13:33.943
+de 10 estudios, por lo que p = 0.42 no descarta sesgo de
+
+00:13:33.943 --> 00:13:38.790
+publicación. Segundo, con I² de 79 % entre estudios observacionales
+
+00:13:38.790 --> 00:13:43.492
+existe heterogeneidad alta que obliga a explorar fuentes (tipo de
+
+00:13:43.492 --> 00:13:46.964
+malla, técnica, seguimiento) antes de confiar en
+
+00:13:46.964 --> 00:13:49.062
+un estimador único combinado.
+
+00:13:49.422 --> 00:13:51.874
+Vamos a ponerlo a prueba en un caso.
+
+00:13:51.874 --> 00:13:56.164
+Auditoría estadística de un manuscrito de oncología quirúrgica.
+
+00:13:56.584 --> 00:14:00.962
+Revisas un manuscrito retrospectivo de 320 pacientes ancianos con
+
+00:14:00.962 --> 00:14:05.272
+cáncer gástrico que compara vía robótica frente a laparoscópica.
+
+00:14:05.272 --> 00:14:09.717
+El texto reporta recurrencia a 5 años con Kaplan-Meier clásico sin
+
+00:14:09.717 --> 00:14:14.028
+mencionar las 48 muertes cardiovasculares ocurridas sin recaída.
+
+00:14:14.028 --> 00:14:16.452
+¿Cuál es tu observación prioritaria?
+
+00:14:17.152 --> 00:14:21.301
+Primera opción. Señalar que las muertes no oncológicas son riesgos
+
+00:14:21.301 --> 00:14:25.512
+competitivos y solicitar función de incidencia acumulada con modelo
+
+00:14:25.512 --> 00:14:29.158
+de Fine-Gray (y Cox causa-específico si procede etiología)
+
+00:14:29.578 --> 00:14:33.644
+Segunda opción. Pedir que eliminen a los 48 fallecidos
+
+00:14:33.644 --> 00:14:36.355
+cardiovasculares de la base de datos
+
+00:14:36.775 --> 00:14:41.737
+Opción 3. Aceptar Kaplan-Meier clásico porque las muertes cardíacas
+
+00:14:41.737 --> 00:14:44.033
+no guardan relación con cirugía
+
+00:14:46.283 --> 00:14:48.392
+Me quedo con la primera opción.
+
+00:14:48.392 --> 00:14:52.950
+Diagnóstico estadístico preciso: evitas que los autores sobrestimen
+
+00:14:52.950 --> 00:14:55.263
+el riesgo real de recaída tumoral.
+
+00:14:55.623 --> 00:14:59.581
+Excluir desenlaces competitivos produce sesgo grave de selección y
+
+00:14:59.581 --> 00:15:00.841
+falsifica la cohorte.
+
+00:15:01.281 --> 00:15:03.876
+Impiden observar la recurrencia futura; por
+
+00:15:03.876 --> 00:15:06.109
+definición son un riesgo competitivo.
+
+00:15:06.549 --> 00:15:11.057
+En la segunda tabla ajustan por 9 variables clínicas pese a contar
+
+00:15:11.057 --> 00:15:15.018
+solo con 31 recurrencias y además emparejan por propensión
+
+00:15:15.018 --> 00:15:19.185
+reportando balance mediante &#x27;p &gt;0.10 en todas las variables&#x27;.
+
+00:15:19.185 --> 00:15:21.166
+¿Qué dos correcciones exiges?
+
+00:15:21.866 --> 00:15:27.707
+Primera opción. Agregar 5 variables adicionales y bajar el umbral
+
+00:15:27.707 --> 00:15:28.696
+de p a 0.01
+
+00:15:29.116 --> 00:15:34.061
+Segunda opción. Reducir covariables por riesgo de sobreajuste
+
+00:15:34.061 --> 00:15:39.412
+(regla ~10–15 eventos/variable) y exigir SMD &lt;0.10 con Love plot y
+
+00:15:39.412 --> 00:15:42.898
+advertencia de confusión residual no medida
+
+00:15:43.318 --> 00:15:48.420
+Opción 3. Conservar las 9 variables usando stepwise automático para
+
+00:15:48.420 --> 00:15:50.096
+que el software decida
+
+00:15:52.346 --> 00:15:54.813
+La segunda opción es la más adecuada.
+
+00:15:54.813 --> 00:15:59.081
+Correcto: proteges la estabilidad del modelo y exiges la métrica
+
+00:15:59.081 --> 00:16:01.348
+estándar de balance en propensión.
+
+00:16:01.708 --> 00:16:05.723
+Agrava catastróficamente el sobreajuste y perpetúa el uso erróneo
+
+00:16:05.723 --> 00:16:06.835
+de p para balance.
+
+00:16:07.275 --> 00:16:10.307
+Stepwise sobreajusta el modelo e infla falsos
+
+00:16:10.307 --> 00:16:12.126
+positivos sobre 31 eventos.
+
+00:16:12.566 --> 00:16:17.284
+Finalmente añaden un metaanálisis propio de 6 estudios
+
+00:16:17.284 --> 00:16:23.051
+observacionales con I² = 82 % y declaran &#x27;sin sesgo de publicación
+
+00:16:23.051 --> 00:16:26.633
+(Egger p = 0.35)&#x27;. ¿Cuál es tu veredicto?
+
+00:16:27.333 --> 00:16:32.525
+Primera opción. Publicarlo tal cual porque Egger &gt;0.05 garantiza
+
+00:16:32.525 --> 00:16:34.634
+ausencia absoluta de sesgo
+
+00:16:35.054 --> 00:16:40.737
+Segunda opción. Reemplazar efectos aleatorios por fijos para
+
+00:16:40.737 --> 00:16:42.726
+ocultar el I² de 82 %
+
+00:16:43.146 --> 00:16:47.485
+Opción 3. Rechazar la afirmación sobre ausencia de sesgo por baja
+
+00:16:47.485 --> 00:16:51.758
+potencia (&lt;10 estudios) y pedir exploración de la heterogeneidad
+
+00:16:51.758 --> 00:16:54.629
+alta antes de confiar en un estimador único
+
+00:16:56.879 --> 00:16:59.470
+La respuesta correcta es la opción 3.
+
+00:16:59.470 --> 00:17:03.743
+Revisión editorial ejemplar: detectas las trampas clásicas de
+
+00:17:03.743 --> 00:17:06.055
+síntesis cuantitativa quirúrgica.
+
+00:17:06.415 --> 00:17:10.819
+Error conceptual: Egger es poco confiable con menos de 10 estudios.
+
+00:17:11.259 --> 00:17:14.002
+Los efectos fijos no eliminan la heterogeneidad
+
+00:17:14.002 --> 00:17:15.578
+y fabrican falsa precisión.
+
+00:17:16.018 --> 00:17:20.439
+Caso completado. Demostraste dominio R4 en riesgos competitivos,
+
+00:17:20.439 --> 00:17:24.445
+prevención de sobreajuste, diagnóstico real de puntajes de
+
+00:17:24.445 --> 00:17:27.553
+propensión y lectura crítica de metaanálisis.
+
+00:17:27.913 --> 00:17:30.707
+En un estudio de seguimiento posesofagectomía,
+
+00:17:30.707 --> 00:17:34.472
+los pacientes con peor estado funcional dejan de acudir porque
+
+00:17:34.472 --> 00:17:38.055
+ingresan a hospicio externo sin notificarse su muerte y son
+
+00:17:38.055 --> 00:17:40.059
+censurados en su última consulta.
+
+00:17:40.059 --> 00:17:42.549
+¿Qué ocurre con la curva de Kaplan-Meier?
+
+00:17:44.799 --> 00:17:49.014
+Sobreestima falsamente la supervivencia por violar el supuesto de
+
+00:17:49.014 --> 00:17:53.359
+censura no informativa. Exacto: censurar pacientes con mayor riesgo
+
+00:17:53.359 --> 00:17:57.120
+futuro de morir produce curvas artificialmente favorables.
+
+00:17:57.480 --> 00:18:01.583
+Una cohorte de cáncer de colon en octogenarios busca predecir la
+
+00:18:01.583 --> 00:18:05.237
+probabilidad acumulada real de recurrencia local a 5 años
+
+00:18:05.237 --> 00:18:08.955
+considerando que muchos pacientes fallecen por cardiopatía
+
+00:18:08.955 --> 00:18:12.866
+isquémica antes de recaer. ¿Qué modelo resulta más apropiado?
+
+00:18:15.116 --> 00:18:19.034
+Modelo de riesgos competitivos de subdistribución de Fine-Gray
+
+00:18:19.034 --> 00:18:23.079
+(incidencia acumulada). Correcto: Fine-Gray estima la incidencia
+
+00:18:23.079 --> 00:18:25.417
+acumulada real incorporando el riesgo
+
+00:18:25.417 --> 00:18:28.134
+competitivo sin sobrestimar la recurrencia.
+
+00:18:28.494 --> 00:18:33.757
+En una cohorte de 200 pacientes con hernia ventral ocurre infección
+
+00:18:33.757 --> 00:18:38.783
+de sitio quirúrgico en 32 %. El análisis multivariado reporta un
+
+00:18:38.783 --> 00:18:43.260
+odds ratio de 3.8 para tabaco. ¿Cómo debes interpretarlo?
+
+00:18:45.510 --> 00:18:49.528
+Como una razón de momios ajustada que sobreestima la magnitud
+
+00:18:49.528 --> 00:18:53.546
+aparente del riesgo relativo; conviene estimar RR con Poisson
+
+00:18:53.546 --> 00:18:57.630
+robusta. Correcto: con eventos &gt;10 % el OR no aproxima al RR y
+
+00:18:57.630 --> 00:19:00.923
+conviene usar modelos directos de riesgo relativo.
+
+00:19:01.283 --> 00:19:05.682
+En un estudio observacional que compara drenaje percutáneo frente a
+
+00:19:05.682 --> 00:19:08.636
+cirugía en abscesos hepáticos se aplica IPTW.
+
+00:19:08.636 --> 00:19:11.590
+¿Qué criterio confirma balance basal adecuado
+
+00:19:11.590 --> 00:19:13.297
+y qué limitación persiste?
+
+00:19:15.547 --> 00:19:20.321
+Diferencias medias estandarizadas &lt;0.10 en covariables relevantes;
+
+00:19:20.321 --> 00:19:24.733
+persiste posible confusión residual por variables no medidas.
+
+00:19:24.733 --> 00:19:28.132
+Correcto: SMD &lt;0.10 confirma balance observado,
+
+00:19:28.132 --> 00:19:32.472
+pero factores omitidos como fragilidad siguen siendo riesgo.
+
+00:19:32.832 --> 00:19:36.881
+¿Cuál es la utilidad del gráfico en embudo (funnel plot) en un
+
+00:19:36.881 --> 00:19:39.494
+metaanálisis con 15 ensayos quirúrgicos?
+
+00:19:41.744 --> 00:19:45.812
+Explorar visualmente asimetría sugestiva de sesgo de publicación o
+
+00:19:45.812 --> 00:19:49.757
+efectos de estudios pequeños. Correcto: una brecha en la esquina
+
+00:19:49.757 --> 00:19:52.408
+inferior de resultados neutros alerta sobre
+
+00:19:52.408 --> 00:19:54.380
+posible literatura no publicada.
+
+00:19:54.740 --> 00:19:58.466
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:19:58.886 --> 00:20:02.520
+Cada vez que encuentres un modelo estadístico en un congreso o
+
+00:20:02.520 --> 00:20:06.329
+tesis, haz tres preguntas rápidas: ¿se cumplieron los supuestos?,
+
+00:20:06.329 --> 00:20:10.080
+¿cuántos eventos respaldan al modelo? y ¿qué confusores quedaron
+
+00:20:10.080 --> 00:20:11.077
+fuera de la base?

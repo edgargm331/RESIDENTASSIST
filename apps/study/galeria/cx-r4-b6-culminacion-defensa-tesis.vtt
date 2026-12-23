@@ -1,0 +1,1036 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.714
+A tres semanas de tu examen de grado, detectas que 18 % de los
+
+00:00:03.714 --> 00:00:07.188
+valores de albúmina preoperatoria faltan en expedientes de
+
+00:00:07.188 --> 00:00:11.141
+pacientes urgentes, que tu sección de Resultados duplica todas las
+
+00:00:11.141 --> 00:00:15.094
+cifras de las tablas y que tus conclusiones recomiendan cambiar la
+
+00:00:15.094 --> 00:00:18.628
+guía nacional desde una serie unicéntrica de 90 casos: ¿qué
+
+00:00:18.628 --> 00:00:22.581
+decisiones urgentes salvan el rigor de tu tesis y tu defensa oral?
+
+00:00:22.581 --> 00:00:26.534
+La culminación y defensa de la tesis marcan el cierre formal de tu
+
+00:00:26.534 --> 00:00:30.547
+especialidad. En este tema transformamos el trabajo acumulado en un
+
+00:00:30.547 --> 00:00:33.422
+documento reproducible, coherente y convincente,
+
+00:00:33.422 --> 00:00:36.956
+listo para resistir las preguntas más incisivas del jurado.
+
+00:00:37.536 --> 00:00:41.460
+Empecemos blindando el cierre de la base de datos: auditoría de
+
+00:00:41.460 --> 00:00:44.201
+rangos imposibles, diccionario de variables,
+
+00:00:44.201 --> 00:00:47.190
+archivo maestro bloqueado y código reproducible.
+
+00:00:47.610 --> 00:00:52.230
+Antes de correr la estadística definitiva se debe ejecutar una
+
+00:00:52.230 --> 00:00:57.147
+auditoría formal de calidad sobre toda la base: detectar registros
+
+00:00:57.147 --> 00:01:01.319
+duplicados, fechas invertidas (egreso previo a cirugía o
+
+00:01:01.319 --> 00:01:06.237
+recurrencia previa al procedimiento), unidades mezcladas y valores
+
+00:01:06.237 --> 00:01:10.335
+fisiológicamente imposibles como hemoglobina de 92 g/dL
+
+00:01:10.335 --> 00:01:11.750
+o IMC de 4.2 kg/m².
+
+00:01:11.950 --> 00:01:15.323
+Cada corrección exige cotejo directo con la fuente primaria
+
+00:01:15.323 --> 00:01:19.096
+electrónica o el expediente físico y nunca eliminación silenciosa.
+
+00:01:19.536 --> 00:01:23.745
+Un diccionario de variables impecable define para cada columna su
+
+00:01:23.745 --> 00:01:27.566
+nombre corto sin espacios ni acentos, etiqueta descriptiva,
+
+00:01:27.566 --> 00:01:30.286
+tipo (continua, ordinal, nominal o fecha),
+
+00:01:30.286 --> 00:01:34.366
+unidades métricas exactas, codificación numérica de categorías,
+
+00:01:34.366 --> 00:01:37.409
+regla de valor faltante y fuente de extracción.
+
+00:01:37.609 --> 00:01:42.056
+Esta pieza evita que un mismo código signifique &#x27;no&#x27; en una hoja y
+
+00:01:42.056 --> 00:01:46.165
+&#x27;no evaluado&#x27; en otra, y resulta vital si un asesor o coautor
+
+00:01:46.165 --> 00:01:48.388
+audita el análisis meses después.
+
+00:01:48.828 --> 00:01:52.568
+El archivo maestro crudo debe congelarse en modo solo lectura con
+
+00:01:52.568 --> 00:01:55.502
+respaldo fechado y nunca sobrescribirse manualmente
+
+00:01:55.502 --> 00:01:56.883
+con cálculos ni filtros.
+
+00:01:57.083 --> 00:02:01.358
+Toda limpieza, recodificación y tabla debe ejecutarse mediante
+
+00:02:01.358 --> 00:02:04.255
+código reproducible (scripts en R, Python,
+
+00:02:04.255 --> 00:02:08.323
+Stata o sintaxis guardada de SPSS) que transforme los datos
+
+00:02:08.323 --> 00:02:12.461
+originales en resultados finales sin pasos manuales ocultos.
+
+00:02:12.661 --> 00:02:16.587
+Además, los identificadores personales se disocian mediante folios
+
+00:02:16.587 --> 00:02:20.216
+anónimos protegidos conforme al dictamen del comité de ética.
+
+00:02:20.656 --> 00:02:24.722
+Documentar exactamente cuántos pacientes fueron identificados,
+
+00:02:24.722 --> 00:02:29.050
+evaluados, excluidos —separando cada motivo específico: expediente
+
+00:02:29.050 --> 00:02:32.263
+incompleto, cirugía no programada, menor de edad,
+
+00:02:32.263 --> 00:02:36.394
+pérdida temprana— y finalmente analizados constituye la columna
+
+00:02:36.394 --> 00:02:38.492
+vertebral del diagrama de flujo.
+
+00:02:38.692 --> 00:02:42.607
+Esta contabilidad transparente protege la coherencia numérica entre
+
+00:02:42.607 --> 00:02:46.464
+resumen, texto, tablas y figuras, y permite a los sinodales juzgar
+
+00:02:46.464 --> 00:02:49.035
+de inmediato el potencial sesgo de selección
+
+00:02:49.035 --> 00:02:50.554
+desde la primera revisión.
+
+00:02:50.994 --> 00:02:54.440
+Abordemos ahora qué hacer con los datos faltantes distinguiendo
+
+00:02:54.440 --> 00:02:56.628
+MCAR, MAR y MNAR para elegir entre casos
+
+00:02:56.628 --> 00:02:58.378
+completos e imputación múltiple.
+
+00:02:58.798 --> 00:03:02.295
+Los datos faltantes rara vez ocurren por pura mala suerte.
+
+00:03:02.495 --> 00:03:05.309
+Se clasifican en completamente al azar (MCAR),
+
+00:03:05.309 --> 00:03:08.613
+al azar condicional a otras variables observadas (MAR,
+
+00:03:08.613 --> 00:03:12.712
+por ejemplo falta albúmina con más frecuencia en cirugías nocturnas
+
+00:03:12.712 --> 00:03:16.567
+de urgencia) y no al azar (MNAR, cuando la ausencia depende del
+
+00:03:16.567 --> 00:03:18.035
+propio valor no medido).
+
+00:03:18.235 --> 00:03:21.845
+Identificar el mecanismo probable analizando la tabla comparativa
+
+00:03:21.845 --> 00:03:25.121
+entre pacientes con y sin dato guía la estrategia correcta.
+
+00:03:25.561 --> 00:03:28.664
+El análisis por casos completos (listwise deletion),
+
+00:03:28.664 --> 00:03:31.648
+opción predeterminada de casi todos los programas,
+
+00:03:31.648 --> 00:03:35.527
+reduce innecesariamente el tamaño muestral y produce estimaciones
+
+00:03:35.527 --> 00:03:37.795
+sesgadas cuando los datos no son MCAR.
+
+00:03:37.995 --> 00:03:41.704
+Por ejemplo, si faltan valores de laboratorio principalmente en
+
+00:03:41.704 --> 00:03:44.235
+casos menos graves o en urgencias extremas,
+
+00:03:44.235 --> 00:03:48.121
+excluirlos mutila precisamente el espectro clínico que el cirujano
+
+00:03:48.121 --> 00:03:51.418
+necesita describir y distorsiona la mortalidad ajustada.
+
+00:03:51.858 --> 00:03:55.594
+Cuando el porcentaje faltante en covariables relevantes es moderado
+
+00:03:55.594 --> 00:03:59.164
+y resulta plausible el mecanismo MAR, la imputación múltiple por
+
+00:03:59.164 --> 00:04:02.622
+ecuaciones encadenadas (MICE) genera múltiples bases completas
+
+00:04:02.622 --> 00:04:06.359
+incorporando la incertidumbre propia de cada dato faltante antes de
+
+00:04:06.359 --> 00:04:08.813
+combinar resultados con las reglas de Rubin.
+
+00:04:09.013 --> 00:04:12.420
+Nunca debe usarse imputación por la media o mediana simple,
+
+00:04:12.420 --> 00:04:14.788
+pues reduce artificialmente la varianza y
+
+00:04:14.788 --> 00:04:16.867
+fabrica falsa precisión estadística.
+
+00:04:17.307 --> 00:04:20.981
+Toda tesis rigurosa debe reportar en una tabla o párrafo inicial el
+
+00:04:20.981 --> 00:04:24.490
+porcentaje faltante por variable, justificar el método elegido y
+
+00:04:24.490 --> 00:04:27.725
+presentar como análisis de sensibilidad si las conclusiones
+
+00:04:27.725 --> 00:04:30.303
+principales cambian al comparar casos completos
+
+00:04:30.303 --> 00:04:31.893
+frente a imputación múltiple.
+
+00:04:32.093 --> 00:04:35.608
+Asimismo, si una variable supera 40 a 50 % de pérdida
+
+00:04:35.608 --> 00:04:39.654
+irrecuperable, habitualmente resulta más honesto omitirla del
+
+00:04:39.654 --> 00:04:43.567
+ajuste multivariable que construir predicciones inestables.
+
+00:04:44.007 --> 00:04:47.803
+En tu base de colecistectomías falta el valor de proteína C
+
+00:04:47.803 --> 00:04:49.991
+reactiva en 22 % de los pacientes,
+
+00:04:49.991 --> 00:04:53.336
+predominantemente en casos electivos no complicados.
+
+00:04:53.336 --> 00:04:57.518
+¿Conviene reemplazar todos los faltantes con el promedio global o
+
+00:04:57.518 --> 00:04:59.126
+qué estrategia defiendes?
+
+00:05:01.376 --> 00:05:05.248
+Nunca uses el promedio global porque aplasta la varianza e
+
+00:05:05.248 --> 00:05:09.654
+introduce sesgo hacia casos complicados. El patrón sugiere pérdida
+
+00:05:09.654 --> 00:05:13.860
+al azar condicional a urgencia/complicación (MAR); documenta el
+
+00:05:13.860 --> 00:05:17.933
+porcentaje faltante, compara características basales y emplea
+
+00:05:17.933 --> 00:05:20.737
+imputación múltiple (MICE) más análisis de
+
+00:05:20.737 --> 00:05:23.273
+sensibilidad frente a casos completos.
+
+00:05:23.633 --> 00:05:26.464
+Pasemos a redactar Resultados limpios y ágiles,
+
+00:05:26.464 --> 00:05:29.355
+con intervalos de confianza y valores p exactos,
+
+00:05:29.355 --> 00:05:32.066
+sin repetir tablas ni colar interpretaciones.
+
+00:05:32.486 --> 00:05:36.083
+La sección de Resultados sigue una secuencia cronológica e
+
+00:05:36.083 --> 00:05:40.237
+inequívoca: primero el flujo de elegibilidad y exclusiones; segundo
+
+00:05:40.237 --> 00:05:44.330
+las características basales clínicas, quirúrgicas y patológicas de
+
+00:05:44.330 --> 00:05:48.237
+los grupos (tabla 1); tercero el desenlace primario; cuarto los
+
+00:05:48.237 --> 00:05:51.028
+desenlaces secundarios; y quinto los análisis
+
+00:05:51.028 --> 00:05:53.818
+de subgrupos o sensibilidad preespecificados.
+
+00:05:54.018 --> 00:05:57.613
+Toda tabla o figura citada en el texto debe aparecer numerada en
+
+00:05:57.613 --> 00:06:00.758
+orden estricto y entenderse por sí sola mediante títulos
+
+00:06:00.758 --> 00:06:01.600
+y notas al pie.
+
+00:06:02.040 --> 00:06:05.741
+El vicio estilístico más común en tesis médicas es leer en voz alta
+
+00:06:05.741 --> 00:06:09.332
+la tabla dentro de un párrafo interminable de cifras redundantes.
+
+00:06:09.532 --> 00:06:13.223
+El texto debe destacar únicamente los hallazgos sobresalientes,
+
+00:06:13.223 --> 00:06:16.681
+tendencias, diferencias clínicamente relevantes o anomalías
+
+00:06:16.681 --> 00:06:19.083
+notables, remitiendo al lector a la tabla
+
+00:06:19.083 --> 00:06:20.724
+para el desglose exhaustivo.
+
+00:06:20.924 --> 00:06:24.257
+Repetir idénticamente veinte porcentajes agota al sinodal y
+
+00:06:24.257 --> 00:06:26.517
+oscurece la señal principal del estudio.
+
+00:06:26.957 --> 00:06:32.485
+Cada comparación analítica relevante debe acompañarse de magnitud
+
+00:06:32.485 --> 00:06:36.057
+absoluta o relativa (diferencia de medias,
+
+00:06:36.057 --> 00:06:41.500
+diferencia de proporciones, riesgo relativo, odds ratio o hazard
+
+00:06:41.500 --> 00:06:46.688
+ratio), intervalo de confianza del 95 % y valor p exacto —por
+
+00:06:46.688 --> 00:06:52.301
+ejemplo p = 0.032 o p &lt;0.001, jamás &#x27;p = 0.000&#x27; ni &#x27;p = NS&#x27;— junto
+
+00:06:52.301 --> 00:06:55.958
+con el denominador real de cada porcentaje.
+
+00:06:56.158 --> 00:06:58.533
+Esto permite evaluar precisión clínica
+
+00:06:58.533 --> 00:07:00.534
+y facilita futuros metaanálisis.
+
+00:07:00.974 --> 00:07:04.840
+En Resultados rige una regla estricta de neutralidad: prohibido
+
+00:07:04.840 --> 00:07:08.890
+citar literatura previa, proponer explicaciones fisiopatológicas o
+
+00:07:08.890 --> 00:07:11.037
+adelantar recomendaciones clínicas.
+
+00:07:11.237 --> 00:07:14.956
+Si el texto dice &#x27;demostrando que la malla biológica es superior
+
+00:07:14.956 --> 00:07:18.616
+porque induce menos adherencias&#x27;, está invadiendo la Discusión.
+
+00:07:18.816 --> 00:07:22.397
+Mantener los hechos puros separados de su interpretación fortalece
+
+00:07:22.397 --> 00:07:25.979
+la objetividad del informe y refleja disciplina científica madura.
+
+00:07:26.419 --> 00:07:29.917
+Revisemos la arquitectura de cinco movimientos de una Discusión
+
+00:07:29.917 --> 00:07:32.305
+metodológica de alto nivel con limitaciones
+
+00:07:32.305 --> 00:07:34.026
+honestas y dirección del sesgo.
+
+00:07:34.446 --> 00:07:38.391
+Una Discusión convincente suele estructurarse en cinco movimientos
+
+00:07:38.391 --> 00:07:42.395
+ordenados. El primer párrafo sintetiza sin repetir cifras crudas el
+
+00:07:42.395 --> 00:07:45.741
+hallazgo principal en respuesta directa a la pregunta de
+
+00:07:45.741 --> 00:07:49.327
+investigación, declarando si confirmó o refutó la hipótesis.
+
+00:07:49.527 --> 00:07:52.507
+No debe abrirse con párrafos históricos genéricos sobre la
+
+00:07:52.507 --> 00:07:55.847
+antigüedad de la enfermedad ni definiciones de libro de texto que
+
+00:07:55.847 --> 00:07:57.492
+ya pertenecen a la Introducción.
+
+00:07:57.932 --> 00:08:01.786
+El segundo y tercer movimiento contrastan el hallazgo con estudios
+
+00:08:01.786 --> 00:08:05.464
+comparables recientes —explicando con rigor por qué coinciden o
+
+00:08:05.464 --> 00:08:08.559
+difieren según población, definición de complicación,
+
+00:08:08.559 --> 00:08:12.004
+técnica quirúrgica, volumen del centro o periodo— y ofrecen
+
+00:08:12.004 --> 00:08:15.683
+mecanismos fisiopatológicos o técnicos plausibles sin presentar
+
+00:08:15.683 --> 00:08:17.376
+especulaciones como certezas.
+
+00:08:17.576 --> 00:08:20.113
+Si una teoría alternativa explica los datos,
+
+00:08:20.113 --> 00:08:22.650
+mencionarla demuestra equilibrio intelectual
+
+00:08:22.650 --> 00:08:23.976
+frente a los sinodales.
+
+00:08:24.416 --> 00:08:26.745
+El cuarto movimiento evalúa fortalezas
+
+00:08:26.745 --> 00:08:29.685
+genuinas y limitaciones metodológicas concretas.
+
+00:08:29.885 --> 00:08:34.142
+Escribir frases vacías como &#x27;la limitación fue el tamaño muestral
+
+00:08:34.142 --> 00:08:38.399
+pequeño&#x27; resulta pobre; el cirujano R4 especifica el sesgo exacto
+
+00:08:38.399 --> 00:08:42.786
+(selección, información, clasificación errónea, confusión no medida
+
+00:08:42.786 --> 00:08:47.174
+por fragilidad o tiempo inmortal), su dirección probable (si acercó
+
+00:08:47.174 --> 00:08:49.728
+o alejó el efecto del valor nulo) y qué
+
+00:08:49.728 --> 00:08:51.758
+medidas ejecutó para mitigarlo.
+
+00:08:52.198 --> 00:08:55.934
+El cierre aborda la validez externa —a qué hospitales y perfiles de
+
+00:08:55.934 --> 00:08:59.502
+pacientes resultan extrapolables los resultados y a cuáles no— y
+
+00:08:59.502 --> 00:09:02.903
+plantea implicaciones proporcionadas para la práctica local y
+
+00:09:02.903 --> 00:09:05.189
+líneas realistas de investigación futura,
+
+00:09:05.189 --> 00:09:07.587
+como un estudio prospectivo multicéntrico o
+
+00:09:07.587 --> 00:09:09.483
+la estandarización de un registro.
+
+00:09:09.683 --> 00:09:13.368
+Jamás termina pidiendo cambios universales en guías internacionales
+
+00:09:13.368 --> 00:09:16.063
+cuando el diseño fue unicéntrico u observacional.
+
+00:09:16.503 --> 00:09:20.707
+Tu tesis retrospectiva de 110 casos halló menor infección de herida
+
+00:09:20.707 --> 00:09:23.782
+con cierre subcuticular continuo frente a grapas,
+
+00:09:23.782 --> 00:09:27.924
+pero los cirujanos tendieron a usar grapas en abdomen contaminado.
+
+00:09:27.924 --> 00:09:30.622
+¿Cómo redactas esa limitación en Discusión?
+
+00:09:32.872 --> 00:09:36.012
+Declaras explícitamente riesgo de sesgo de confusión por
+
+00:09:36.012 --> 00:09:39.545
+indicación: la asignación dependió del cirujano y las grapas se
+
+00:09:39.545 --> 00:09:42.461
+usaron con mayor frecuencia en heridas contaminadas,
+
+00:09:42.461 --> 00:09:45.938
+lo que probablemente sesga el efecto en contra de las grapas y
+
+00:09:45.938 --> 00:09:49.695
+sobrestima la ventaja aparente del cierre continuo; además explicas
+
+00:09:49.695 --> 00:09:52.387
+qué ajustes realizaste y qué variables faltaron.
+
+00:09:52.747 --> 00:09:56.685
+Alineemos cada conclusión exactamente con su objetivo respetando el
+
+00:09:56.685 --> 00:10:00.622
+alcance causal del diseño y ejecutando auditoría cruzada de cifras.
+
+00:10:01.042 --> 00:10:04.537
+Las conclusiones deben funcionar como un espejo exacto de los
+
+00:10:04.537 --> 00:10:08.204
+objetivos general y específicos redactados en el protocolo: cada
+
+00:10:08.204 --> 00:10:10.381
+objetivo tiene una conclusión concisa,
+
+00:10:10.381 --> 00:10:12.787
+directa y respaldada estrictamente por los
+
+00:10:12.787 --> 00:10:14.506
+datos mostrados en Resultados.
+
+00:10:14.706 --> 00:10:18.458
+No se permiten hallazgos sorpresa no planteados como objetivos ni
+
+00:10:18.458 --> 00:10:22.210
+comentarios vagos de relleno como &#x27;se requieren más estudios&#x27; sin
+
+00:10:22.210 --> 00:10:24.693
+precisar qué diseño o pregunta resolverían.
+
+00:10:25.133 --> 00:10:29.344
+El lenguaje debe respetar rigurosamente la jerarquía de evidencia.
+
+00:10:29.344 --> 00:10:33.235
+Un estudio observacional retrospectivo o transversal describe
+
+00:10:33.235 --> 00:10:37.255
+asociaciones independientes, factores pronósticos o frecuencias
+
+00:10:37.255 --> 00:10:40.891
+locales; no permite afirmar que una intervención &#x27;causa&#x27;,
+
+00:10:40.891 --> 00:10:43.699
+&#x27;garantiza&#x27; o &#x27;demuestra eficacia curativa&#x27;.
+
+00:10:43.899 --> 00:10:47.767
+Sustituir verbos causales exagerados por fórmulas calibradas (&#x27;se
+
+00:10:47.767 --> 00:10:49.910
+asoció con&#x27;, &#x27;en nuestra población&#x27;,
+
+00:10:49.910 --> 00:10:53.540
+&#x27;sugiere menor incidencia ajustada&#x27;) blinda la tesis frente a
+
+00:10:53.540 --> 00:10:55.385
+críticas inmediatas del jurado.
+
+00:10:55.825 --> 00:10:59.589
+Antes de encuadernar o enviar el archivo final conviene ejecutar
+
+00:10:59.589 --> 00:11:03.235
+una auditoría de coherencia cruzada completa: comprobar que el
+
+00:11:03.235 --> 00:11:06.822
+tamaño muestral final coincide en resumen, diagrama de flujo,
+
+00:11:06.822 --> 00:11:10.468
+tabla 1 y texto; que la suma de porcentajes y subgrupos cuadra
+
+00:11:10.468 --> 00:11:14.349
+exactamente; que las referencias citadas existen y corresponden al
+
+00:11:14.349 --> 00:11:17.407
+enunciado exacto; y que el título refleja el diseño,
+
+00:11:17.407 --> 00:11:20.641
+población y periodo reales sin adjetivos promocionales.
+
+00:11:21.081 --> 00:11:25.223
+Asimismo, la tesis debe verificar aspectos éticos y administrativos
+
+00:11:25.223 --> 00:11:28.685
+finales: número de registro institucional ante comité de
+
+00:11:28.685 --> 00:11:32.703
+investigación y ética, cumplimiento de consentimiento informado o
+
+00:11:32.703 --> 00:11:36.659
+dispensa debidamente justificada, ausencia de datos sensibles en
+
+00:11:36.659 --> 00:11:40.307
+capturas o figuras clínicas (rostros, fechas exactas raras,
+
+00:11:40.307 --> 00:11:43.459
+iniciales) y declaración transparente de conflictos
+
+00:11:43.459 --> 00:11:45.747
+de interés o financiamiento recibido.
+
+00:11:46.187 --> 00:11:49.837
+Concluimos preparando la sustentación oral: estructura visual,
+
+00:11:49.837 --> 00:11:52.250
+diapositivas ocultas de respaldo y temple
+
+00:11:52.250 --> 00:11:54.193
+sereno ante objeciones difíciles.
+
+00:11:54.613 --> 00:11:58.842
+Una presentación de grado de 15 a 20 minutos suele funcionar de
+
+00:11:58.842 --> 00:12:02.602
+manera óptima con 14 a 18 diapositivas visuales: título,
+
+00:12:02.602 --> 00:12:06.697
+problema breve, objetivo, diseño y flujo, dos o tres gráficas
+
+00:12:06.697 --> 00:12:10.792
+claras de resultados, tabla resumida de ajuste multivariable,
+
+00:12:10.792 --> 00:12:13.142
+discusión sintetizada, limitaciones
+
+00:12:13.142 --> 00:12:15.290
+honestas y conclusiones exactas.
+
+00:12:15.490 --> 00:12:19.456
+Deben evitarse muros de texto diminuto, tablas gigantes ilegibles y
+
+00:12:19.456 --> 00:12:22.356
+exceso de diapositivas introductorias que devoran
+
+00:12:22.356 --> 00:12:24.368
+el tiempo de defensa metodológica.
+
+00:12:24.808 --> 00:12:29.114
+Prepara un apéndice de diapositivas ocultas (backup slides) tras la
+
+00:12:29.114 --> 00:12:32.971
+conclusión con respuestas gráficas listas para las preguntas
+
+00:12:32.971 --> 00:12:37.084
+previsibles: cálculo de tamaño muestral, tabla completa de datos
+
+00:12:37.084 --> 00:12:41.390
+faltantes, verificación de supuestos estadísticos (Schoenfeld, VIF,
+
+00:12:41.390 --> 00:12:43.832
+Love plot), definiciones operacionales
+
+00:12:43.832 --> 00:12:45.889
+exactas y subgrupos secundarios.
+
+00:12:46.089 --> 00:12:49.754
+Mostrar una gráfica de respaldo en tres segundos proyecta dominio
+
+00:12:49.754 --> 00:12:52.404
+total de la base de datos y rigor investigador.
+
+00:12:52.844 --> 00:12:56.317
+Anticipa las preguntas difíciles habituales de los sinodales
+
+00:12:56.317 --> 00:12:59.270
+quirúrgicos: por qué elegiste ese diseño y no otro,
+
+00:12:59.270 --> 00:13:02.164
+cómo definiste operacionalmente cada complicación,
+
+00:13:02.164 --> 00:13:05.580
+qué sesgo consideras más grave y en qué dirección altera tu
+
+00:13:05.580 --> 00:13:09.400
+estimador, por qué usaste cierta prueba estadística en vez de otra
+
+00:13:09.400 --> 00:13:12.121
+y qué cambiarías si iniciaras hoy el protocolo.
+
+00:13:12.321 --> 00:13:16.026
+Ensayar en voz alta cronometrando y recibiendo crítica real de tu
+
+00:13:16.026 --> 00:13:18.249
+tutor elimina muletillas e inseguridad.
+
+00:13:18.689 --> 00:13:22.357
+Durante la ronda de preguntas escucha completo el señalamiento sin
+
+00:13:22.357 --> 00:13:24.635
+interrumpir ni adoptar postura defensiva.
+
+00:13:24.835 --> 00:13:28.376
+Si el sinodal tiene razón en una limitación o mejora futura,
+
+00:13:28.376 --> 00:13:32.095
+reconócelo con serenidad (&#x27;efectivamente, es una limitación que
+
+00:13:32.095 --> 00:13:35.990
+impacta la validez externa y la abordamos en...&#x27;); si cuestiona un
+
+00:13:35.990 --> 00:13:39.826
+dato preciso, responde primero directo al punto y luego aporta la
+
+00:13:39.826 --> 00:13:41.892
+evidencia que sostiene tu decisión.
+
+00:13:42.092 --> 00:13:45.389
+Nunca inventes cifras ni cites referencias que no dominas.
+
+00:13:45.829 --> 00:13:49.700
+Durante tu sustentación, un sinodal te dice: &#x27;Su estudio
+
+00:13:49.700 --> 00:13:54.124
+retrospectivo tuvo pérdidas del 12 % y carece de aleatorización;
+
+00:13:54.124 --> 00:13:56.128
+entonces no sirve para nada&#x27;.
+
+00:13:56.128 --> 00:13:59.239
+¿Cuál es la respuesta profesional más sólida?
+
+00:14:01.489 --> 00:14:05.299
+Agradecer la observación con calma, delimitar que un observacional
+
+00:14:05.299 --> 00:14:08.704
+no busca reemplazar un ECA sino aportar estimación local de
+
+00:14:08.704 --> 00:14:12.514
+referencia y generación de hipótesis, señalar cómo documentaste el
+
+00:14:12.514 --> 00:14:16.150
+flujo, cuantificaste las pérdidas y ajustaste confusores clave,
+
+00:14:16.150 --> 00:14:19.729
+y reconocer explícitamente la dirección probable de los sesgos
+
+00:14:19.729 --> 00:14:23.596
+residuales y el paso siguiente (cohorte prospectiva multicéntrica).
+
+00:14:23.956 --> 00:14:26.424
+Vamos a ponerlo a prueba en un caso.
+
+00:14:26.424 --> 00:14:30.263
+Rescate metodológico a tres semanas del examen de grado.
+
+00:14:30.683 --> 00:14:34.530
+Tu tutor revisa el borrador de tu tesis sobre complicaciones
+
+00:14:34.530 --> 00:14:38.505
+poscolectomía y señala que falta albúmina en 18 % de los casos
+
+00:14:38.505 --> 00:14:41.519
+urgentes y que dos tablas no coinciden con la n
+
+00:14:41.519 --> 00:14:43.571
+del resumen. ¿Qué haces primero?
+
+00:14:44.271 --> 00:14:47.290
+Primera opción. Congelar el archivo maestro,
+
+00:14:47.290 --> 00:14:51.886
+ejecutar auditoría por script para reconciliar el diagrama de flujo
+
+00:14:51.886 --> 00:14:56.140
+y aplicar imputación múltiple (MICE) documentando sensibilidad
+
+00:14:56.560 --> 00:15:00.617
+Segunda opción. Rellenar la albúmina faltante con el promedio
+
+00:15:00.617 --> 00:15:03.011
+general y corregir el resumen a mano
+
+00:15:03.431 --> 00:15:07.050
+Opción 3. Borrar toda la columna de albúmina
+
+00:15:07.050 --> 00:15:09.189
+sin mencionarlo en Métodos
+
+00:15:11.439 --> 00:15:15.662
+Me quedo con la primera opción. Primer paso impecable: restauras
+
+00:15:15.662 --> 00:15:20.016
+integridad numérica y manejas los faltantes sin destruir varianza.
+
+00:15:20.376 --> 00:15:24.100
+Sesga la varianza y mantiene incongruencia de raíz en las tablas.
+
+00:15:24.540 --> 00:15:28.461
+Oculta pérdidas relevantes y reduce transparencia metodológica.
+
+00:15:28.901 --> 00:15:32.837
+Corregida la base, tu sección de Resultados ocupa seis páginas
+
+00:15:32.837 --> 00:15:36.900
+repitiendo cada porcentaje de las tablas e interpretando por qué
+
+00:15:36.900 --> 00:15:39.313
+falló la vía abierta. ¿Cómo la editas?
+
+00:15:40.013 --> 00:15:44.602
+Primera opción. Agregar aún más citas bibliográficas para reforzar
+
+00:15:44.602 --> 00:15:46.479
+las opiniones en Resultados
+
+00:15:46.899 --> 00:15:51.744
+Segunda opción. Sintetizar únicamente hallazgos clave con IC 95 % y
+
+00:15:51.744 --> 00:15:54.491
+valores p exactos sin duplicar tablas,
+
+00:15:54.491 --> 00:15:58.540
+trasladando toda interpretación y literatura a Discusión
+
+00:15:58.960 --> 00:16:04.718
+Opción 3. Sustituir las tablas por párrafos corridos aún más largos
+
+00:16:06.968 --> 00:16:09.477
+La segunda opción es la más adecuada.
+
+00:16:09.477 --> 00:16:13.885
+Excelente edición: separas evidencia pura de interpretación y das
+
+00:16:13.885 --> 00:16:16.258
+agilidad profesional al manuscrito.
+
+00:16:16.618 --> 00:16:20.078
+Empeora la confusión estructural entre Resultados y Discusión.
+
+00:16:20.518 --> 00:16:23.309
+Dificulta enormemente la auditoría rápida por
+
+00:16:23.309 --> 00:16:24.736
+parte de los sinodales.
+
+00:16:25.176 --> 00:16:29.375
+Llega el día de la defensa oral. Un sinodal te pregunta por el
+
+00:16:29.375 --> 00:16:33.709
+mayor sesgo de tu cohorte retrospectiva y te pide justificar por
+
+00:16:33.709 --> 00:16:36.824
+qué no concluiste causalidad. ¿Cómo respondes?
+
+00:16:37.524 --> 00:16:43.012
+Primera opción. Decir con enojo que la tesis sí demostró causalidad
+
+00:16:43.012 --> 00:16:44.404
+porque p fue 0.01
+
+00:16:44.824 --> 00:16:49.220
+Segunda opción. Admitir que todo el estudio estuvo mal hecho y
+
+00:16:49.220 --> 00:16:50.284
+carece de valor
+
+00:16:50.704 --> 00:16:54.623
+Opción 3. Identificar con serenidad el sesgo de confusión por
+
+00:16:54.623 --> 00:16:58.670
+indicación y su dirección probable, mostrar el backup slide del
+
+00:16:58.670 --> 00:17:01.112
+ajuste y explicar que las conclusiones
+
+00:17:01.112 --> 00:17:03.039
+respetan el alcance asociativo
+
+00:17:05.289 --> 00:17:08.042
+La respuesta correcta es la opción 3.
+
+00:17:08.042 --> 00:17:12.356
+Defensa de grado sobresaliente: proyectas madurez crítica,
+
+00:17:12.356 --> 00:17:15.108
+dominio analítico y ética científica.
+
+00:17:15.468 --> 00:17:19.148
+Error conceptual y actitud defensiva que comprometen la aprobación.
+
+00:17:19.588 --> 00:17:22.563
+Tampoco procede descalificar innecesariamente un
+
+00:17:22.563 --> 00:17:23.989
+trabajo honesto y útil.
+
+00:17:24.429 --> 00:17:27.541
+Sustentación aprobada con mención metodológica.
+
+00:17:27.541 --> 00:17:30.455
+Dominaste el cierre reproducible de la base,
+
+00:17:30.455 --> 00:17:34.891
+el manejo de faltantes, la escritura IMRyD y la defensa serena ante
+
+00:17:34.891 --> 00:17:36.149
+el comité tutorial.
+
+00:17:36.509 --> 00:17:40.402
+A dos semanas de entregar tu tesis descubres que eliminaste 14
+
+00:17:40.402 --> 00:17:44.232
+expedientes manualmente dentro del archivo Excel original sin
+
+00:17:44.232 --> 00:17:46.493
+guardar copia ni anotar los motivos.
+
+00:17:46.493 --> 00:17:48.879
+¿Qué principio fundamental se vulneró?
+
+00:17:51.129 --> 00:17:55.446
+Reproducibilidad, trazabilidad de archivo maestro y transparencia
+
+00:17:55.446 --> 00:17:59.829
+en el diagrama de flujo de exclusiones. Exacto: jamás se altera el
+
+00:17:59.829 --> 00:18:02.353
+archivo crudo ni se excluye sin motivo
+
+00:18:02.353 --> 00:18:04.611
+documentado y script reproducible.
+
+00:18:04.971 --> 00:18:08.642
+En tu cohorte de apendicitis complicada falta albúmina
+
+00:18:08.642 --> 00:18:13.060
+preoperatoria en 19 % de los pacientes, sobre todo en operados de
+
+00:18:13.060 --> 00:18:16.935
+noche por urgencia. ¿Cuál es la mejor conducta analítica?
+
+00:18:19.185 --> 00:18:21.612
+Documentar el patrón (probable MAR),
+
+00:18:21.612 --> 00:18:25.994
+aplicar imputación múltiple (MICE) y comparar con casos completos
+
+00:18:25.994 --> 00:18:30.443
+en análisis de sensibilidad. Correcto: preserva potencia y refleja
+
+00:18:30.443 --> 00:18:34.084
+honestamente la incertidumbre de los valores ausentes.
+
+00:18:34.444 --> 00:18:37.970
+¿Cómo debe abrir idealmente el primer párrafo de la sección de
+
+00:18:37.970 --> 00:18:39.904
+Discusión en una tesis quirúrgica?
+
+00:18:42.154 --> 00:18:45.833
+Sintetizando el hallazgo principal en respuesta directa a la
+
+00:18:45.833 --> 00:18:49.880
+pregunta y objetivo del estudio. Correcto: orienta de inmediato al
+
+00:18:49.880 --> 00:18:53.928
+lector o sinodal antes de contrastar literatura y discutir sesgos.
+
+00:18:54.288 --> 00:18:58.386
+Tu objetivo específico fue &#x27;determinar factores asociados a
+
+00:18:58.386 --> 00:19:02.345
+reintervención en hernia incisional&#x27; mediante una cohorte
+
+00:19:02.345 --> 00:19:05.054
+unicéntrica retrospectiva de 140 casos.
+
+00:19:05.054 --> 00:19:08.110
+¿Qué conclusión es metodológicamente válida?
+
+00:19:10.360 --> 00:19:15.062
+En nuestra cohorte, IMC &gt;=35 kg/m² y antecedente de infección se
+
+00:19:15.062 --> 00:19:19.983
+asociaron de forma independiente con mayor probabilidad ajustada de
+
+00:19:19.983 --> 00:19:24.538
+reintervención. Correcto: responde exactamente al objetivo con
+
+00:19:24.538 --> 00:19:27.843
+lenguaje asociativo calibrado a la evidencia.
+
+00:19:28.203 --> 00:19:33.315
+Durante la revisión final de tu manuscrito detectas que el resumen
+
+00:19:33.315 --> 00:19:38.504
+reporta 186 pacientes, el diagrama de flujo indica 184 y la tabla 1
+
+00:19:38.504 --> 00:19:42.764
+suma 185. ¿Qué acción es obligatoria antes de entregar?
+
+00:19:45.014 --> 00:19:49.216
+Auditar el script y los criterios de exclusión hasta reconciliar el
+
+00:19:49.216 --> 00:19:53.293
+conteo exacto y replicar tablas, texto y resumen desde el archivo
+
+00:19:53.293 --> 00:19:57.118
+maestro. Correcto: la coherencia numérica exacta es requisito
+
+00:19:57.118 --> 00:19:59.251
+básico de credibilidad científica.
+
+00:19:59.611 --> 00:20:03.337
+Antes de cerrar, trata de explicarlo con tus propias palabras.
+
+00:20:03.757 --> 00:20:07.656
+Una tesis sobresaliente no es la que carece de limitaciones —toda
+
+00:20:07.656 --> 00:20:11.675
+investigación real las tiene—, sino la que audita con transparencia
+
+00:20:11.675 --> 00:20:15.334
+sus datos, reconoce sus sesgos y defiende cada conclusión con
+
+00:20:15.334 --> 00:20:16.653
+serenidad y evidencia.
