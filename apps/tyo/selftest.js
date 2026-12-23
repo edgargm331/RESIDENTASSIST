@@ -1570,6 +1570,14 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
           (() => { const esperado = {"clf-search": "Buscar clasificación por hueso, epónimo o AO/OTA", "nota-output": "Nota NOM-004 generada"}; return Object.keys(esperado).every((id) => { const el = $(id); return !!el && el.getAttribute("aria-label") === esperado[id]; }); })(),
           "aria-label en #clf-search y #nota-output");
 
+        addTest("114. v84 Atlas: Garden I abre la lámina del trazo incompleto y Garden II la del trazo completo, con el mismo rótulo en «Comparar»",
+          (() => {
+            const c = FRACTURE_CLASSIFICATIONS.find((x) => x.id === "garden"), a = CLF_ANATOMY.garden;
+            const par = (i, archivo, rotulo) => a.panels[i] === archivo && c.subtypes[i].svgKey === archivo && rotulo.test(a.captions[i]) && rotulo.test(c.subtypes[i].label) && clfAtlasSrc(c, c.subtypes[i]) === "./atlas/" + archivo + ".webp";
+            return par(0, "garden-1", /^(Garden )?I · Incompleta/) && par(1, "garden-2", /^(Garden )?II · Completa/);
+          })(),
+          "I = garden-1 (incompleta) · II = garden-2 (completa)");
+
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
         const rows = tests.map((t) => (t.ok ? "✅ " : "❌ ") + "<strong>" + escapeHtml(t.name) + "</strong>: " + escapeHtml(t.detail)).join("<br>");
