@@ -15,7 +15,8 @@ const temasCxR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx
 const temasCxR4 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r4-b' + n + '.json'));
 const temasGyoR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/gyo-r1-b' + n + '.json'));
 const temasGyoR2 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/gyo-r2-b' + n + '.json'));
-const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4, ...temasCxR1, ...temasCxR2, ...temasCxR3, ...temasCxR4, ...temasGyoR1, ...temasGyoR2];
+const temasGyoR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/gyo-r3-b' + n + '.json'));
+const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4, ...temasCxR1, ...temasCxR2, ...temasCxR3, ...temasCxR4, ...temasGyoR1, ...temasGyoR2, ...temasGyoR3];
 
 test('Biblioteca ordena por relevancia y busca cada término de forma independiente', () => {
   assert.equal(buscar(temas, 'ORTOPEDICA  historia')[0].tema.slug, 'evaluacion-historia-ortopedica');
@@ -89,6 +90,13 @@ test('Biblioteca ordena por relevancia y busca cada término de forma independie
   assert.equal(buscar(temas, 'IFCPC colposcopia zona transformacion')[0].tema.slug, 'gyo-r2-b5-colposcopia-ifcpc');
   assert.equal(buscar(temas, 'POP-Q prolapso organos pelvicos')[0].tema.slug, 'gyo-r2-b6-prolapso-organos-pelvicos-popq');
   assert.equal(buscar(temas, 'ILE interrupcion legal objecion conciencia')[0].tema.slug, 'gyo-r2-b7-bioetica-reproduccion-ile');
+  assert.equal(buscar(temas, 'NIPT translucencia nucal ADN fetal')[0].tema.slug, 'gyo-r3-b1-tamizaje-1t-nipt');
+  assert.equal(buscar(temas, 'Querleu-Morrow traquelectomia')[0].tema.slug, 'gyo-r3-b2-cancer-cervicouterino');
+  assert.equal(buscar(temas, 'Lasmar Asherman resectoscopia')[0].tema.slug, 'gyo-r3-b3-histeroscopia-operatoria-avanzada');
+  assert.equal(buscar(temas, 'Latzko fistula vesicovaginal Martius')[0].tema.slug, 'gyo-r3-b4-fistulas-genitourinarias-rectovaginales');
+  assert.equal(buscar(temas, 'SHO hiperestimulacion heterotopico')[0].tema.slug, 'gyo-r3-b5-complicaciones-reproduccion-sho');
+  assert.equal(buscar(temas, 'B-Lynch Hayman Cho hemorragia refractaria')[0].tema.slug, 'gyo-r3-b6-hemorragia-masiva-refractaria');
+  assert.equal(buscar(temas, 'WPATH diversidad genero afirmacion testosterona')[0].tema.slug, 'gyo-r3-b7-salud-sexual-diversidad-inclusiva');
   assert.deepEqual(buscar(temas, '¿?()'), []);
   assert.deepEqual(buscar(temas, 'Sinsentidoxzy'), []);
   assert(coincide('Trauma básico de extremidad superior', 'superior trauma'));
