@@ -29,7 +29,7 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       launches: document.querySelectorAll('#spec-grid [data-launch]').length,
       ls: Object.keys(localStorage).filter((k) => !/^(ra_v1_theme|tyo_theme_v2|tyo_dark)$/.test(k)).length
     }));
-    ok('Hub v0.38 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.38' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
+    ok('Hub v0.39 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.39' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
     ok('Hub v0.37: el buscador #global-search tiene nombre para lector de pantalla', await p.evaluate(() => { const g = document.getElementById('global-search'); return !!g && g.getAttribute('aria-label') === 'Buscar especialidad, escala o diagnóstico CIE-10'; }));
     ok('Hub v0.38: los buscadores de CIE-10, CIE-9-MC, CNIS y evidencia tienen nombre para lector de pantalla', await p.evaluate((esperado) => Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute('aria-label') === esperado[id]; }), {"cie10-search": "Buscar diagnóstico CIE-10 por nombre, código o sigla", "dgis-cie9-q": "Buscar procedimiento CIE-9-MC por nombre o código", "dgis-cnis-q": "Buscar medicamento del CNIS por principio activo o clave", "f4-rag-q": "Buscar evidencia en los temas aprobados de Study"}));
     ok('Hub v0.38 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));

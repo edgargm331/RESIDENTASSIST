@@ -382,7 +382,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>MIR Assist <span class="spec-pill" id="ver-pill">v1.7</span></h1>
+        <h1>MIR Assist <span class="spec-pill" id="ver-pill">v1.8</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el MIR">—</button>
@@ -508,9 +508,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (79 pruebas)</h4>
+              <h4>Autodiagnóstico (80 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la puntuación del MIR (+3, −1, 0), las netas, la reserva, el análisis de riesgo, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (79)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (80)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -518,7 +518,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>MIR Assist <span id="about-ver">v1.7</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>MIR Assist <span id="about-ver">v1.8</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original basado en guías españolas y europeas (SEC/ESC, semFYC, SEMI, SEEN, SEGO, AEP, SEPAR, ERC, KDIGO y otras) y en fichas técnicas de la AEMPS (CIMA), citadas en cada pregunta. No sustituye el juicio clínico. No pertenece ni está avalado por el Ministerio de Sanidad. Las preguntas son originales «estilo MIR»: no son del examen real ni de academias. La aprobación clínica de esta edición se registró por conjunto el 22 de diciembre de 2026.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -532,7 +532,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">MIR Assist v1.7 · Offline · Material de estudio</div>
+    <div class="app-foot">MIR Assist v1.8 · Offline · Material de estudio</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -665,7 +665,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const MIR_CFG = { id: "mir", version: "1.7", cacheName: "mir-v1.7", prefix: "ra_v1_mir_", tests: 79, nuevasPorDia: 15, segPorReactivo: 270 * 60 / 210 };
+    const MIR_CFG = { id: "mir", version: "1.8", cacheName: "mir-v1.8", prefix: "ra_v1_mir_", tests: 80, nuevasPorDia: 15, segPorReactivo: 270 * 60 / 210 };
     window.MIR_CFG = MIR_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.MIRSchema || null;

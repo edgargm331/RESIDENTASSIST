@@ -43,7 +43,7 @@ async function recetarioConPaciente(p) {
 async function nuevoContexto(b, conPuente) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', acceptDownloads: true });
   // El autodiagnóstico del Recetario se cambia por uno que solo entrega su puente de pruebas (leer la HC ya descifrada)
-  if (conPuente) await ctx.route('**/apps/receta/selftest.js', (r) => r.fulfill({ contentType: 'application/javascript', body: 'window.RA_SELFTEST = window.RA_SELFTEST || {}; window.RA_SELFTEST.receta = function (a) { window.__amb = a; return async function () { return []; }; };' }));
+  if (conPuente) await ctx.route('**/apps/receta/selftest.js*', (r) => r.fulfill({ contentType: 'application/javascript', body: 'window.RA_SELFTEST = window.RA_SELFTEST || {}; window.RA_SELFTEST.receta = function (a) { window.__amb = a; return async function () { return []; }; };' }));
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(p.url().split('/apps/')[1] + ': ' + e.message));
   p.on('dialog', (d) => { errs.push('diálogo nativo: ' + d.message()); d.dismiss(); });

@@ -2107,6 +2107,14 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             pdf.includes("Fecha: " + fecha) && !pdf.includes("Fecha: 2026-12-20") &&
             fechaHoraLocal("2026-12-22").fecha === "2026-12-22" && fechaHoraLocal("2026-12-22").hora === "" && fechaHoraLocal("").fecha === "" && fechaHoraLocal(null).fecha === "";
         });
+        t("172. v1.64 Sin internet: la página, el catálogo, las plantillas y estas pruebas son de la misma versión (nunca una página nueva con un catálogo viejo)", () => {
+          const v = document.querySelector("h1 .spec-pill").textContent.trim().replace(/^v/, "");
+          const pedidos = Array.from(document.scripts).map((x) => x.getAttribute("src") || "");
+          return /^\d+\.\d+$/.test(v) && ["catalogo.js", "plantillas.js", "selftest.js"].every((f) => {
+            const suyos = pedidos.filter((x) => x.indexOf("./" + f) === 0);
+            return suyos.length >= 1 && suyos.every((x) => x === "./" + f + "?v=" + v);
+          });
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

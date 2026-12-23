@@ -1,21 +1,31 @@
-// sw.js — Service Worker Offline-First para Recetario v1.63 (residentassist.app/apps/receta/)
+// sw.js — Service Worker Offline-First para Recetario v1.64 (residentassist.app/apps/receta/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen por GET; CERO caché de API o POST.
+// La página se guarda como "./" y nunca como "./index.html": Cloudflare lo redirige y la instalación completa fallaba (v1.0 a v1.63).
+// Lo propio que cambia con cada versión se pide con ?v=<versión>: con internet, página y catálogo son siempre de la misma versión;
+// sin internet se abre el juego completo que quedó instalado. Al subir de versión cambian CACHE_NAME, V y los ?v= de index.html.
 
-const CACHE_NAME = "receta-assist-v1.63";
+const CACHE_NAME = "receta-assist-v1.64";
+const V = "?v=1.64";
+// Huella de esos archivos (la revisa pruebas/sw-sin-internet.test.cjs). Si uno cambia, sube la versión: con la misma, el teléfono ya no lo pide.
+// catalogo.js c28ceeb6383e · plantillas.js 6cc670f3014e · selftest.js 2e7458edbee3
 const CACHE_PREFIX = "receta-assist-";
 const CORE_ASSETS = [
   "./",
-  "./index.html",
-  "./catalogo.js",
-  "./plantillas.js",
+  "./catalogo.js" + V,
+  "./plantillas.js" + V,
   "./jspdf.umd.min.js",
   "../../core/ra-core-1.1.js",
   "../../core/ra-cie10-1.0.js",
   "../../core/ra-hc-1.0.js",
   "../../core/ra-hc-ui-1.0.js",
-  "../../core/ra-fhir-r4-1.0.js"
+  "../../core/ra-fhir-r4-1.0.js",
+  "../../core/ra-ds-1.0.css",
+  "../../core/ra-sheet-1.0.js",
+  "../../core/ra-ritmo-1.0.js",
+  "../../core/ra-cloud-1.0.js",
+  "../../core/ra-qr-1.0.js"
 ];
-const OPTIONAL_ASSETS = ["./selftest.js", "./manifest.json", "./icon.svg", "../../core/ra-ds-1.0.css", "../../core/ra-sheet-1.0.js", "../../core/ra-ritmo-1.0.js", "../../core/ra-cloud-1.0.js", "../../core/ra-qr-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
+const OPTIONAL_ASSETS = ["./selftest.js" + V, "./manifest.json", "./icon.svg", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;
@@ -28,6 +38,7 @@ function shouldCacheRequest(request) {
   if (url.protocol !== "https:" && url.protocol !== "http:") return false;
   if (url.origin !== self.location.origin) return false;
   if (url.pathname.startsWith("/api/") || url.pathname.includes("/api/")) return false;
+  if (url.pathname.startsWith("/cdn-cgi/")) return false; // lo que Cloudflare agrega por su cuenta no es de la app
   return true;
 }
 
@@ -54,16 +65,16 @@ function fetchWithTimeout(req, ms = 2500) {
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
-      const coreEntries = [];
-      for (const asset of CORE_ASSETS) {
+      // Todos a la vez, y nada se guarda hasta tener el juego completo
+      const coreEntries = await Promise.all(CORE_ASSETS.map(async (asset) => {
         const resp = await fetch(asset, { cache: "no-cache" });
         const isHtml = asset.endsWith("/") || asset.endsWith(".html");
         if (!isCacheable(asset, resp, isHtml)) {
           throw new Error("Falta activo esencial (" + asset + "): se conserva la versión guardada.");
         }
         const buf = await resp.arrayBuffer();
-        coreEntries.push([asset, new Response(buf, { status: resp.status, statusText: resp.statusText, headers: resp.headers })]);
-      }
+        return [asset, new Response(buf, { status: resp.status, statusText: resp.statusText, headers: resp.headers })];
+      }));
       const cache = await caches.open(CACHE_NAME);
       for (const [asset, resp] of coreEntries) {
         await cache.put(asset, resp);
@@ -91,53 +102,62 @@ self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
+// La página: primero la red, sin esperar más de 2.5 s con mala señal. No se guarda suelta: sin internet abre el juego completo instalado.
+async function abrirPagina(req) {
+  let net = null;
+  try {
+    net = await fetchWithTimeout(req, 2500);
+    if (net.type === "opaqueredirect" || isCacheable(req.url, net, true)) return net;
+  } catch {
+    // Modo offline o señal lenta
+  }
+  const cache = await caches.open(CACHE_NAME);
+  return (
+    (await cache.match("./")) ||
+    net ||
+    new Response("Recetario sin conexión. Ábrelo una vez con internet para completar el caché.", {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8" }
+    })
+  );
+}
+
+// Los archivos: de la caché si es exactamente ese (con su versión); si no está, de la red; y si no hay red o el servidor contesta
+// con error, el guardado de otra versión antes que nada.
+async function traerArchivo(event, req) {
+  const cache = await caches.open(CACHE_NAME);
+  const { search, searchParams } = new URL(req.url);
+  const conVersion = searchParams.has("v");
+  const cached = await cache.match(req);
+  if (cached) {
+    if (!conVersion) event.waitUntil(refrescar(cache, req));
+    return cached;
+  }
+  let net = null;
+  try {
+    net = await fetch(req);
+  } catch {
+    // Modo offline
+  }
+  if (net && net.ok) {
+    // Los de otra versión no se guardan aquí: cada caché lleva un solo juego
+    if ((!conVersion || search === V) && isCacheable(req.url, net, false)) event.waitUntil(cache.put(req, net.clone()));
+    return net;
+  }
+  return (await cache.match(req, { ignoreSearch: true })) || net || new Response("", { status: 504 });
+}
+
+async function refrescar(cache, req) {
+  try {
+    const net = await fetchWithTimeout(req, 2500);
+    if (isCacheable(req.url, net, false)) await cache.put(req, net);
+  } catch {
+    // Sin red: se queda lo guardado
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (!shouldCacheRequest(req)) return;
-
-  if (req.mode === "navigate") {
-    event.respondWith(
-      caches.open(CACHE_NAME).then(async (cache) => {
-        try {
-          const netResp = await fetchWithTimeout(req, 2500);
-          if (isCacheable(req.url, netResp, true)) {
-            cache.put(req, netResp.clone());
-            return netResp;
-          }
-        } catch {
-          // Modo offline
-        }
-        return (
-          (await cache.match(req, { ignoreSearch: true })) ||
-          (await cache.match("./index.html")) ||
-          new Response("Recetario sin conexión. Ábrelo una vez con internet para completar el caché.", {
-            status: 503,
-            headers: { "Content-Type": "text/plain; charset=utf-8" }
-          })
-        );
-      })
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(req, { ignoreSearch: true });
-      if (cached) {
-        fetchWithTimeout(req, 2500)
-          .then((net) => {
-            if (isCacheable(req.url, net, false)) cache.put(req, net.clone());
-          })
-          .catch(() => {});
-        return cached;
-      }
-      try {
-        const net = await fetchWithTimeout(req, 4000);
-        if (isCacheable(req.url, net, false)) cache.put(req, net.clone());
-        return net;
-      } catch {
-        return new Response("", { status: 504 });
-      }
-    })
-  );
+  event.respondWith(req.mode === "navigate" ? abrirPagina(req) : traerArchivo(event, req));
 });

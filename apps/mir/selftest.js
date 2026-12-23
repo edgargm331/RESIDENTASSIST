@@ -101,7 +101,14 @@ window.RA_SELFTEST["mir"] = function (__raAmbito) {
           S.sim = null; $("run-body").innerHTML = "";
           return antes === true && otra === false && res.blanco === 2 && res.correctas === 1 && res.errores === 0 && habil && ok2;
         }));
-        await t("55. ra-ds-1.0.css enlazado y sin dependencias externas", () => !!document.querySelector('link[rel="stylesheet"][href$="core/ra-ds-1.0.css"]') && Array.from(document.querySelectorAll("script[src], link[href]")).every((el) => !/^https?:/i.test(el.getAttribute("src") || el.getAttribute("href") || "")));
+        /* v1.8 · Al publicar, Cloudflare agrega su medidor de visitas (data-cf-beacon), que la política de la app bloquea: no es una dependencia de la app */
+        const externos = (doc) => Array.from(doc.querySelectorAll("script[src], link[href]")).filter((el) => {
+          const url = (el.getAttribute("src") || el.getAttribute("href") || "").trim();
+          if (!/^(?:https?:)?\/\//i.test(url)) return false;
+          const medidor = el.matches("script[data-cf-beacon]") && /^https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js(?:\/[a-z0-9]+)?$/i.test(url);
+          return !medidor;
+        }).length;
+        await t("55. ra-ds-1.0.css enlazado y sin dependencias externas", () => !!document.querySelector('link[rel="stylesheet"][href$="core/ra-ds-1.0.css"]') && externos(document) === 0);
         await t("56. Ninguna clave fuera de ra_v1_mir_*: ni en la memoria de prueba ni en el código", () => {
           const claves = Array.from({ length: store.length }, (_, i) => store.key(i));
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), re = new RegExp("ls" + "Set\\(", "g"); let m, malas = 0;
@@ -232,7 +239,15 @@ window.RA_SELFTEST["mir"] = function (__raAmbito) {
             return p.length === 14 && dia("2026-12-22") === "guardia" && dia("2026-12-23") === "posguardia" && dia("2026-12-26") === "libre" && dia("2026-12-27") === "libre" && dia("2026-12-30") === "libre" && dia("2027-01-03") === "guardia";
           } finally { store.removeItem("tyo_rol_v60"); }
         });
-        await t("79. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("79. Lo que Cloudflare agrega al publicar no cuenta como dependencia de la app; cualquier otro archivo externo, sí", () => {
+          const pagina = (x) => new DOMParser().parseFromString("<head>" + x + "</head>", "text/html"), guion = (a) => "<scr" + "ipt " + a + "></scr" + "ipt>";
+          const deCloudflare = guion('src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{}"');
+          const otro = guion('src="https://ejemplo.com/x.js" data-cf-beacon="{}"');
+          return externos(pagina(guion('src="./app.js"') + deCloudflare + deCloudflare.replace("min.js", "min.js/v123"))) === 0 &&
+            externos(pagina(deCloudflare + otro + guion('src="//ejemplo.com/x.js"'))) === 2 &&
+            externos(pagina('<link rel="stylesheet" href="https://ejemplo.com/x.css">')) === 1;
+        });
+        await t("80. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === MIR_CFG.tests && Number(h) === MIR_CFG.tests && out.length + 1 === MIR_CFG.tests;
