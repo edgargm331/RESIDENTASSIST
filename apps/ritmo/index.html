@@ -9,11 +9,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Ritmo</title>
+<script>(function () { try { var t = localStorage.getItem("ra_v1_theme"); document.documentElement.classList.toggle("dark", t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) {} })();</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="../../core/ra-ds-1.0.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2.0">
 </head>
 <body class="ra-ritmo">
 
@@ -22,13 +23,14 @@
   <header class="top-header">
     <div class="header-inner">
       <div class="header-row">
+        <a id="hubLink" class="icon-circle" href="../../" aria-label="Volver a Resident Assist" title="Volver a Resident Assist">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
         <div class="header-copy">
           <div id="headerEyebrow" class="eyebrow">Ritmo</div>
           <div class="heading-row">
             <h1 id="headerTitle">Hoy</h1>
-            <button id="todayBtn" class="today-pill hidden" type="button">Volver a hoy</button>
           </div>
-          <p id="headerSubtitle" class="header-subtitle hidden"></p>
         </div>
 
         <div class="header-actions">
@@ -39,29 +41,30 @@
             </svg>
             <span id="dayProgressText" class="pr-label">0/0</span>
           </div>
+          <button id="ajustesBtn" class="icon-circle" type="button" aria-label="Ajustes" title="Ajustes">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+          </button>
           <button id="themeBtn" class="icon-circle" type="button" aria-label="Cambiar tema" title="Cambiar tema"></button>
         </div>
       </div>
+      <p id="headerSubtitle" class="header-subtitle hidden"></p>
 
-      <!-- Tira semanal (visible en Mi día) -->
+      <!-- Tira semanal (visible en Hoy) -->
       <div id="weekBar" class="week-bar">
         <button id="prevWeek" class="week-chevron" type="button" aria-label="Semana anterior">
           <svg viewBox="0 0 24 24" class="ic"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <div id="weekStrip" class="week-strip" role="tablist" aria-label="Días de la semana"></div>
+        <div id="weekStrip" class="week-strip" role="group" aria-label="Días de la semana"></div>
         <button id="nextWeek" class="week-chevron" type="button" aria-label="Semana siguiente">
           <svg viewBox="0 0 24 24" class="ic"><path d="M9 18l6-6-6-6"/></svg>
         </button>
-        <button id="monthCalBtn" class="month-cal-btn" type="button" aria-label="Calendario mensual">
-          <svg viewBox="0 0 24 24" class="ic"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span>Mes</span>
-        </button>
+        <button id="todayBtn" class="today-pill hidden" type="button" aria-label="Volver a hoy">Hoy</button>
       </div>
     </div>
   </header>
 
   <main class="main-wrap">
-    <!-- TAB 1: MI DÍA -->
+    <!-- TAB 1: HOY -->
     <section id="viewDay" class="view active">
       <div id="guardiaBanner" class="guardia-banner hidden"></div>
       <div id="nowCard" class="now-card hidden"></div>
@@ -75,16 +78,59 @@
             <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
           </svg>
         </div>
-        <h2>Tu día está en blanco</h2>
-        <p>Toca <b>+</b> para crear una actividad o aplica una rutina desde la pestaña <b>Rutinas</b>.</p>
+        <h2 id="emptyTitle">Tu día está en blanco</h2>
+        <p id="emptyText">Toca <b>+</b> y escribe o dicta: «Estudiar sepsis 8 pm 45 min».</p>
         <div class="empty-actions">
+          <button id="emptyBienvBtn" class="btn-primary sm hidden" type="button">Armar mi semana</button>
           <button id="emptyAddBtn" class="btn-primary sm" type="button">Nueva actividad</button>
           <button id="emptyTplBtn" class="btn-soft sm" type="button">Ver rutinas</button>
+          <button id="emptyDemoBtn" class="btn-soft sm hidden" type="button">Ver un ejemplo</button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: RUTINAS -->
+    <!-- TAB 2: SEMANA -->
+    <section id="viewSemana" class="view">
+      <div class="sem-nav">
+        <button id="semPrev" class="week-chevron" type="button" aria-label="Semana anterior">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="sem-centro">
+          <div id="semTitulo" class="month-title" aria-live="polite">--</div>
+          <button id="semHoy" class="today-pill hidden" type="button">Esta semana</button>
+        </div>
+        <button id="semNext" class="week-chevron" type="button" aria-label="Semana siguiente">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div id="semDias" class="sem-dias"></div>
+      <div id="semResumen" class="surface horas-card"></div>
+    </section>
+
+    <!-- TAB 3: GUARDIAS -->
+    <section id="viewGuardias" class="view">
+      <div id="rolProxima"></div>
+      <div class="surface mes-card">
+        <div class="month-nav">
+          <button type="button" id="prevMonthBtn" class="week-chevron" aria-label="Mes anterior">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div id="monthTitle" class="month-title" aria-live="polite">--</div>
+          <button type="button" id="nextMonthBtn" class="week-chevron" aria-label="Mes siguiente">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="month-grid-head" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div id="monthGrid" class="month-grid"></div>
+        <div id="monthLegend" class="mes-leyenda" aria-hidden="true">
+          <span><i class="ley-g"></i>Guardia</span><span><i class="ley-p"></i>Posguardia</span><span><i class="ley-v"></i>Vacaciones</span><span><i class="ley-a"></i>Actividades</span>
+        </div>
+        <p id="monthCuenta" class="mes-cuenta"></p>
+      </div>
+      <div id="rolLista" class="rol-lista"></div>
+    </section>
+
+    <!-- TAB 4: RUTINAS -->
     <section id="viewRutinas" class="view">
       <div class="surface target-card">
         <div class="eyebrow">Aplicar al día</div>
@@ -97,19 +143,40 @@
         </div>
       </div>
 
-      <button id="saveDayRoutineBtn" class="dashed-btn" type="button">
-        <svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg>
-        <span>Guardar día actual como rutina</span>
-      </button>
+      <div class="rutina-altas">
+        <button id="newRoutineBtn" class="dashed-btn" type="button">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Nueva rutina</span>
+        </button>
+        <button id="saveDayRoutineBtn" class="dashed-btn" type="button">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Guardar este día</span>
+        </button>
+      </div>
 
       <div id="routinesList" class="routines-list"></div>
     </section>
 
-    <!-- TAB 3: HISTORIAL -->
+    <!-- TAB 5: AVANCES -->
     <section id="viewHistorial" class="view">
       <div id="statsGrid" class="stats-grid"></div>
 
       <div class="surface chart-card">
+        <div class="eyebrow">Lo que se repite · 4 semanas</div>
+        <div id="habitosList" class="habitos-list"></div>
+      </div>
+
+      <div class="surface chart-card">
+        <div class="eyebrow">12 semanas</div>
+        <div id="calorTooltip" class="chart-tooltip" aria-live="polite">Toca un día para ver el detalle</div>
+        <div id="calorMapa" class="calor-mapa" role="group" aria-label="Lo cumplido cada día en las últimas 12 semanas"></div>
+        <div class="calor-leyenda" aria-hidden="true"><span>Menos</span><i class="n0"></i><i class="n1"></i><i class="n2"></i><i class="n3"></i><i class="n4"></i><span>Más</span><span class="cal-gua"><i></i>Guardia</span></div>
+      </div>
+
+      <div id="horasHechas" class="surface chart-card horas-card"></div>
+
+      <details class="surface chart-card detalle-dias">
+        <summary>Detalle por día</summary>
         <div class="chart-head">
           <div class="eyebrow">Últimos 14 días</div>
           <div id="chartLegend" class="chart-legend">
@@ -118,70 +185,10 @@
           </div>
         </div>
         <div id="chartTooltip" class="chart-tooltip">Toca una barra para ver el detalle</div>
-        <div id="historyChart" class="history-chart" role="img" aria-label="Gráfica de constancia de los últimos 14 días"></div>
-      </div>
-
-      <div class="surface recent-card">
-        <div class="eyebrow" style="margin-bottom:8px;">Última semana</div>
+        <div id="historyChart" class="history-chart" role="group" aria-label="Constancia de los últimos 14 días"></div>
+        <div class="eyebrow" style="margin:16px 0 4px;">Última semana</div>
         <div id="recentList" class="recent-list"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: CASA -->
-    <section id="viewCasa" class="view">
-      <div id="scenesList" class="scenes-list"></div>
-      <p id="scenesHint" class="scenes-hint hidden">Toca una escena para activarla o enlázala al crear una actividad.</p>
-
-      <div class="casa-block">
-        <div class="eyebrow">Avisos y respaldo</div>
-        <div id="selftest-output" class="selftest-output"></div>
-        <div class="surface settings-list">
-          <div class="settings-row">
-            <div class="settings-copy">
-              <b>Ritmo v1.4</b>
-              <small id="selftestCount">Autodiagnóstico (21 pruebas)</small>
-            </div>
-            <button id="btn-run-selftest" class="btn-soft sm" type="button">Ejecutar</button>
-          </div>
-          <div class="settings-row">
-            <div class="settings-copy">
-              <b>Notificaciones del navegador</b>
-              <small id="notifStatusText">Te avisa antes y al iniciar cada bloque</small>
-            </div>
-            <div class="backup-btns">
-              <button id="notifBtn" class="btn-soft sm" type="button">Activar</button>
-              <button id="notifTestBtn" class="btn-soft sm" type="button">Probar aviso</button>
-            </div>
-          </div>
-          <div class="settings-row">
-            <div class="settings-copy">
-              <b>Calendario Resident Assist y Guardias</b>
-              <small id="raBridgeMeta">Sincroniza tu Rol de guardias, planes de estudio o exporta a Apple/Google Calendar (.ics).</small>
-            </div>
-            <div class="backup-btns">
-              <button id="syncRolBtn" class="btn-soft sm" type="button">Sincronizar Rol (30 d)</button>
-              <button id="exportIcsBtn" class="btn-soft sm" type="button">Exportar .ics</button>
-            </div>
-          </div>
-          <div class="settings-row">
-            <div class="settings-copy">
-              <b>Respaldo local (JSON)</b>
-              <small>Exporta tus actividades, rutinas y escenas o restaura un archivo. No incluye las URLs de los webhooks: reconéctalas en Casa.</small>
-            </div>
-            <div class="backup-btns">
-              <button id="exportBtn" class="btn-soft sm" type="button">
-                <svg viewBox="0 0 24 24" class="ic"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Exportar
-              </button>
-              <label class="btn-soft sm file-btn">
-                <svg viewBox="0 0 24 24" class="ic"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Importar
-                <input id="importFile" type="file" accept="application/json" hidden>
-              </label>
-            </div>
-          </div>
-        </div>
-      </div>
+      </details>
     </section>
   </main>
 
@@ -190,12 +197,20 @@
     <svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg>
   </button>
 
-  <!-- Floating Pill Bottom Navigation (4 tabs exactas de Base44) -->
+  <!-- Navegación inferior: 5 pestañas, como las demás apps -->
   <nav class="dock-nav" aria-label="Navegación principal">
     <div class="dock-pill">
       <button data-view="viewDay" class="dock-tab active" type="button">
         <svg viewBox="0 0 24 24" class="ic"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
-        <span>Mi día</span>
+        <span>Hoy</span>
+      </button>
+      <button data-view="viewSemana" class="dock-tab" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M4 5h16M4 5v0"/><rect x="3" y="4" width="18" height="4" rx="1.6"/><rect x="3" y="10" width="12" height="4" rx="1.6"/><rect x="3" y="16" width="16" height="4" rx="1.6"/></svg>
+        <span>Semana</span>
+      </button>
+      <button data-view="viewGuardias" class="dock-tab" type="button">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M7 17v-5a5 5 0 0 1 10 0v5"/><rect x="4" y="17" width="16" height="4" rx="1.4"/><path d="M12 2.5v1.8M4.6 5.6l1.2 1.2M19.4 5.6l-1.2 1.2"/></svg>
+        <span>Guardias</span>
       </button>
       <button data-view="viewRutinas" class="dock-tab" type="button">
         <svg viewBox="0 0 24 24" class="ic"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
@@ -203,17 +218,13 @@
       </button>
       <button data-view="viewHistorial" class="dock-tab" type="button">
         <svg viewBox="0 0 24 24" class="ic"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
-        <span>Historial</span>
-      </button>
-      <button data-view="viewCasa" class="dock-tab" type="button">
-        <svg viewBox="0 0 24 24" class="ic"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-        <span>Casa</span>
+        <span>Avances</span>
       </button>
     </div>
   </nav>
 </div>
 
-<!-- Dialog: Actividad -->
+<!-- Hoja: Actividad -->
 <dialog id="actDialog" class="modal" aria-labelledby="actDialogTitle">
   <form id="actForm" method="dialog" class="modal-form">
     <div class="modal-handle" aria-hidden="true"></div>
@@ -226,9 +237,62 @@
 
     <div class="title-row">
       <input id="fEmoji" class="emoji-box" maxlength="4" value="✨" aria-label="Emoji">
-      <input id="fTitle" aria-label="Nombre de la actividad" class="input-field" placeholder="¿Qué vas a hacer?" required autocomplete="off">
+      <input id="fTitle" aria-label="Nombre de la actividad" class="input-field" placeholder="Estudiar mañana 8 pm 45 min" required autocomplete="off" enterkeyhint="done">
     </div>
-    <div id="emojiQuick" class="emoji-quick" aria-label="Emojis rápidos"></div>
+    <p id="fEntendi" class="entendi" aria-live="polite"></p>
+
+    <div id="fCats" class="chips-row cats" role="group" aria-label="Categoría"></div>
+
+    <div class="field-row">
+      <label class="field sin-rutina">
+        <span>Día</span>
+        <input id="fDate" class="input-field" type="date" required>
+      </label>
+      <label id="startWrap" class="field">
+        <span>Inicio</span>
+        <input id="fStart" class="input-field" type="time" required>
+      </label>
+    </div>
+
+    <div class="field-row">
+      <label class="field">
+        <span>Duración (min)</span>
+        <input id="fDur" class="input-field" type="number" inputmode="numeric" min="5" step="5" value="30" required>
+      </label>
+      <label class="field sin-rutina">
+        <span>Repetir</span>
+        <select id="fRepeat" class="input-field">
+          <option value="none">Solo este día</option>
+          <option value="daily">Todos los días</option>
+          <option value="weekdays">Lunes a viernes</option>
+          <option value="dias">Elegir días</option>
+          <option value="weekly">Cada semana</option>
+          <option value="mensual">Cada mes</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="durChips" class="chips-row" role="group" aria-label="Duraciones comunes">
+      <button type="button" class="chip-btn" data-dur="15">15m</button>
+      <button type="button" class="chip-btn" data-dur="30">30m</button>
+      <button type="button" class="chip-btn" data-dur="45">45m</button>
+      <button type="button" class="chip-btn" data-dur="60">1h</button>
+      <button type="button" class="chip-btn" data-dur="90">1.5h</button>
+      <button type="button" class="chip-btn" data-dur="120">2h</button>
+    </div>
+
+    <div id="fDiasWrap" class="field hidden sin-rutina">
+      <span id="fDiasLbl">Días de la semana</span>
+      <div id="fDias" class="dias-row" role="group" aria-labelledby="fDiasLbl"></div>
+    </div>
+    <div id="fSoloWrap" class="field hidden sin-rutina">
+      <span id="fSoloLbl">Según tu rol, aparece</span>
+      <div id="fSolo" class="chips-row" role="group" aria-labelledby="fSoloLbl">
+        <button type="button" class="chip-btn" data-solo="guardia">En guardia</button>
+        <button type="button" class="chip-btn" data-solo="posguardia">En posguardia</button>
+        <button type="button" class="chip-btn" data-solo="libre">Sin guardia</button>
+      </div>
+    </div>
 
     <div class="switch-row">
       <div>
@@ -241,77 +305,46 @@
       </label>
     </div>
 
-    <div class="field-row">
-      <label id="startWrap" class="field">
-        <span>Inicio</span>
-        <input id="fStart" class="input-field" type="time" required>
-      </label>
-      <label class="field">
-        <span>Duración (min)</span>
-        <input id="fDur" class="input-field" type="number" min="5" step="5" value="30" required>
-      </label>
-    </div>
-
-    <div id="durChips" class="chips-row">
-      <button type="button" class="chip-btn" data-dur="15">15m</button>
-      <button type="button" class="chip-btn" data-dur="30">30m</button>
-      <button type="button" class="chip-btn" data-dur="45">45m</button>
-      <button type="button" class="chip-btn" data-dur="60">1h</button>
-      <button type="button" class="chip-btn" data-dur="90">1.5h</button>
-      <button type="button" class="chip-btn" data-dur="120">2h</button>
-    </div>
-
-    <div class="field">
-      <span>Color</span>
-      <div id="fColors" class="palette-row"></div>
-    </div>
-
-    <div class="field-row">
-      <label class="field">
-        <span>Repetir</span>
-        <select id="fRepeat" class="input-field">
-          <option value="none">Solo este día</option>
-          <option value="daily">Todos los días</option>
-          <option value="weekdays">Lunes a viernes</option>
-          <option value="weekly">Cada semana</option>
-        </select>
-      </label>
-      <label class="field">
-        <span>Recordatorio</span>
-        <select id="fRemind" class="input-field">
-          <option value="0">Al iniciar</option>
-          <option value="5">5 min antes</option>
-          <option value="15" selected>15 min antes</option>
-          <option value="30">30 min antes</option>
-          <option value="60">1 hora antes</option>
-        </select>
-      </label>
-    </div>
-    <div class="field-row">
-      <label class="field">
-        <span>Escena al empezar</span>
-        <select id="fScene" class="input-field"><option value="">Ninguna</option></select>
-      </label>
-      <label class="field">
-        <span>Abrir app al tocar</span>
-        <select id="fAppLink" class="input-field">
-          <option value="">Ninguna</option>
-          <option value="study">Resident Study</option>
-          <option value="enarm">ENARM Assist</option>
-          <option value="usmle">USMLE Assist</option>
-          <option value="tyo">TyO Assist</option>
-          <option value="mg">MG Assist</option>
-          <option value="urg">Urg Assist</option>
-          <option value="receta">Recetario</option>
-          <option value="hub">Resident Assist (Hub)</option>
-        </select>
-      </label>
-    </div>
-
-    <label class="field">
-      <span>Pasos (uno por línea)</span>
-      <textarea id="fSteps" class="input-field" rows="3" placeholder="Agua&#10;Ducha&#10;Desayunar"></textarea>
-    </label>
+    <details id="fMas" class="mas-opciones">
+      <summary>Más opciones <small id="fMasResumen"></small></summary>
+      <div class="mas-cuerpo">
+        <label class="field">
+          <span>Pasos (uno por línea)</span>
+          <textarea id="fSteps" class="input-field" rows="3" placeholder="Agua&#10;Ducha&#10;Desayunar"></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Recordatorio</span>
+            <select id="fRemind" class="input-field">
+              <option value="0">Al iniciar</option>
+              <option value="5">5 min antes</option>
+              <option value="15" selected>15 min antes</option>
+              <option value="30">30 min antes</option>
+              <option value="60">1 hora antes</option>
+            </select>
+          </label>
+          <label id="fHastaWrap" class="field hidden sin-rutina">
+            <span>Se repite hasta (opcional)</span>
+            <input id="fHasta" class="input-field" type="date">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field sin-rutina">
+            <span>Abrir app al tocar</span>
+            <select id="fAppLink" class="input-field"><option value="">Ninguna</option></select>
+          </label>
+          <label class="field">
+            <span>Atajo del iPhone</span>
+            <select id="fScene" class="input-field"><option value="">Ninguno</option></select>
+          </label>
+        </div>
+        <div class="field">
+          <span id="fColorLbl">Color</span>
+          <div id="fColors" class="palette-row" role="group" aria-labelledby="fColorLbl"></div>
+        </div>
+        <div id="emojiQuick" class="emoji-quick" role="group" aria-label="Emojis rápidos"></div>
+      </div>
+    </details>
 
     <div id="editQuickBar" class="quick-actions hidden">
       <button type="button" id="postponeAct" class="chip-btn hidden">Mover a mañana →</button>
@@ -328,7 +361,144 @@
   </form>
 </dialog>
 
-<!-- Dialog: Guardar rutina -->
+<!-- Hoja: Mover una actividad de hoy -->
+<dialog id="moverDialog" class="modal" aria-labelledby="moverDialogTitle">
+  <div class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="moverDialogTitle">Mover</h3>
+      <button type="button" class="icon-circle sm" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="moverOpciones" class="opciones-lista"></div>
+  </div>
+</dialog>
+
+<!-- Hoja: Acomodar lo que se pasó -->
+<dialog id="acomodarDialog" class="modal" aria-labelledby="acomodarDialogTitle">
+  <div class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="acomodarDialogTitle">Acomodar mi día</h3>
+      <button type="button" class="icon-circle sm" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p id="acomodarDesc" class="modal-desc"></p>
+    <div id="acomodarLista" class="acomodar-lista"></div>
+    <div class="modal-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn-ghost" data-cerrar>Cancelar</button>
+      <button type="button" id="acomodarOk" class="btn-primary">Acomodar</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Hoja: Rol de guardias -->
+<dialog id="rolDialog" class="modal" aria-labelledby="rolDialogTitle">
+  <form id="rolForm" method="dialog" class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="rolDialogTitle">Tu rol de guardias</h3>
+      <button type="button" class="icon-circle sm" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p id="rolDesc" class="modal-desc"></p>
+    <div class="field">
+      <span id="rolCadaLbl">¿Cada cuánto te toca?</span>
+      <div id="rolCadaChips" class="chips-row" role="group" aria-labelledby="rolCadaLbl">
+        <button type="button" class="chip-btn" data-cada="2">AB</button>
+        <button type="button" class="chip-btn" data-cada="3">ABC</button>
+        <button type="button" class="chip-btn" data-cada="4">ABCD</button>
+        <button type="button" class="chip-btn" data-cada="5">A–E</button>
+        <button type="button" class="chip-btn" data-cada="6">A–F</button>
+        <button type="button" class="chip-btn" data-cada="7">Una por semana</button>
+      </div>
+    </div>
+    <div class="field-row">
+      <label class="field">
+        <span>Cada (días)</span>
+        <input id="rolCada" class="input-field" type="number" inputmode="numeric" min="2" max="30" value="4" required>
+      </label>
+      <label class="field">
+        <span>Próxima guardia de tu rol</span>
+        <input id="rolInicio" class="input-field" type="date" required>
+      </label>
+    </div>
+    <div class="field">
+      <span id="rolHorLbl">Horario</span>
+      <div id="rolHorarios" class="chips-row" role="group" aria-labelledby="rolHorLbl">
+        <button type="button" class="chip-btn" data-ent="07:00" data-sal="07:00" data-sig="1">24 h</button>
+        <button type="button" class="chip-btn" data-ent="07:00" data-sal="15:00" data-sig="1">32 h</button>
+        <button type="button" class="chip-btn" data-ent="07:00" data-sal="15:00" data-sig="0">Matutina</button>
+        <button type="button" class="chip-btn" data-ent="14:00" data-sal="21:00" data-sig="0">Vespertina</button>
+        <button type="button" class="chip-btn" data-ent="19:00" data-sal="07:00" data-sig="1">Nocturna</button>
+      </div>
+    </div>
+    <div class="field-row">
+      <label class="field"><span>Entrada</span><input id="rolEnt" class="input-field" type="time" value="07:00" required></label>
+      <label class="field"><span>Salida</span><input id="rolSal" class="input-field" type="time" value="07:00" required></label>
+    </div>
+    <label id="rolSigWrap" class="switch-row hidden">
+      <span><span class="switch-title">Salgo al día siguiente</span><span id="rolSigSub" class="switch-sub"></span></span>
+      <span class="switch"><input id="rolSig" type="checkbox"><span class="switch-track"></span></span>
+    </label>
+    <label class="field">
+      <span>Nombre (opcional)</span>
+      <input id="rolNombre" class="input-field" maxlength="60" autocomplete="off" placeholder="Guardia ABCD">
+    </label>
+    <p id="rolVista" class="entendi" aria-live="polite"></p>
+    <div class="modal-foot">
+      <button type="button" id="rolQuitar" class="btn-danger-ghost hidden">Quitar</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn-ghost" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn-primary">Guardar rol</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Hoja: Un día del calendario de guardias -->
+<dialog id="diaDialog" class="modal" aria-labelledby="diaDialogTitle">
+  <div class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="diaDialogTitle">Día</h3>
+      <button type="button" class="icon-circle sm" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p id="diaDesc" class="modal-desc"></p>
+    <div id="diaOpciones" class="opciones-lista"></div>
+  </div>
+</dialog>
+
+<!-- Hoja: Vacaciones -->
+<dialog id="vacDialog" class="modal" aria-labelledby="vacDialogTitle">
+  <form id="vacForm" method="dialog" class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="vacDialogTitle">Vacaciones o permiso</h3>
+      <button type="button" class="icon-circle sm" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <p class="modal-desc">Esos días no cuentan guardias ni aparecen tus actividades de hospital que se repiten.</p>
+    <div class="field-row">
+      <label class="field"><span>Desde</span><input id="vacDesde" class="input-field" type="date" required></label>
+      <label class="field"><span>Hasta</span><input id="vacHasta" class="input-field" type="date" required></label>
+    </div>
+    <label class="field"><span>Nota (opcional)</span><input id="vacNota" class="input-field" maxlength="80" autocomplete="off" placeholder="Vacaciones de verano"></label>
+    <div class="modal-foot">
+      <span class="spacer"></span>
+      <button type="button" class="btn-ghost" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn-primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Hoja: Guardar el día como rutina -->
 <dialog id="routineDialog" class="modal" aria-labelledby="routineDialogTitle">
   <form id="routineForm" method="dialog" class="modal-form">
     <div class="modal-handle" aria-hidden="true"></div>
@@ -351,12 +521,155 @@
   </form>
 </dialog>
 
-<!-- Dialog: Escena -->
+<!-- Hoja: Crear o editar una rutina -->
+<dialog id="rutinaDialog" class="modal" aria-labelledby="rutinaDialogTitle">
+  <form id="rutinaForm" method="dialog" class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="rutinaDialogTitle">Editar rutina</h3>
+      <button type="button" class="icon-circle sm" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="title-row">
+      <input id="tEmoji" class="emoji-box" maxlength="4" value="📌" aria-label="Emoji de la rutina">
+      <input id="tName" aria-label="Nombre de la rutina" class="input-field" placeholder="Ej. Día de consulta" required autocomplete="off">
+    </div>
+    <div class="field">
+      <span id="tAutoLbl">¿Cuándo se pone?</span>
+      <div id="tAuto" class="chips-row" role="group" aria-labelledby="tAutoLbl">
+        <button type="button" class="chip-btn" data-auto="">Yo la aplico</button>
+        <button type="button" class="chip-btn" data-auto="guardia">Sola en mis guardias</button>
+        <button type="button" class="chip-btn" data-auto="posguardia">Sola en posguardia</button>
+        <button type="button" class="chip-btn" data-auto="libre">Sola sin guardia</button>
+      </div>
+    </div>
+    <div id="tItems" class="rut-items"></div>
+    <button type="button" id="tAdd" class="dashed-btn">
+      <svg viewBox="0 0 24 24" class="ic"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Agregar actividad</span>
+    </button>
+    <div class="modal-foot">
+      <button type="button" id="tBorrar" class="btn-danger-ghost hidden">Borrar</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn-ghost" data-cerrar>Cancelar</button>
+      <button type="submit" class="btn-primary">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Hoja: Armar mi semana (bienvenida en 3 pasos) -->
+<dialog id="bienvDialog" class="modal" aria-labelledby="bienvDialogTitle">
+  <div class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="bienvDialogTitle">Armar mi semana</h3>
+      <button type="button" class="icon-circle sm" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="bienvPasos" class="bienv-pasos" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="bienvCuerpo" class="bienv-cuerpo"></div>
+    <div class="modal-foot">
+      <button type="button" id="bienvAtras" class="btn-ghost">Atrás</button>
+      <span class="spacer"></span>
+      <button type="button" id="bienvSig" class="btn-primary">Siguiente</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Hoja: Ajustes -->
+<dialog id="ajustesDialog" class="modal" aria-labelledby="ajustesDialogTitle">
+  <div class="modal-form">
+    <div class="modal-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h3 id="ajustesDialogTitle">Ajustes de Ritmo</h3>
+      <button type="button" class="icon-circle sm" data-cerrar aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="settings-list ajustes-lista">
+      <div class="settings-row">
+        <div class="settings-copy">
+          <b>Mi día va de</b>
+          <small>Para calcular tus ratos libres y acomodar pendientes</small>
+        </div>
+        <div class="horario-dia">
+          <input id="ajDespertar" class="date-pill-input" type="time" aria-label="Hora en que empieza mi día">
+          <span aria-hidden="true">a</span>
+          <input id="ajDormir" class="date-pill-input" type="time" aria-label="Hora en que termina mi día">
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-copy">
+          <b>Armar mi semana</b>
+          <small>Rol, hospital, estudio, ejercicio y descanso en 3 pasos</small>
+        </div>
+        <button id="ajBienvBtn" class="btn-soft sm" type="button">Empezar</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-copy">
+          <b>Avisos</b>
+          <small id="notifStatusText">Te avisa antes y al iniciar cada bloque</small>
+        </div>
+        <div class="backup-btns">
+          <button id="notifBtn" class="btn-soft sm" type="button">Activar</button>
+          <button id="notifTestBtn" class="btn-soft sm" type="button">Probar aviso</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-copy">
+          <b>Pasar a mi calendario (.ics)</b>
+          <small>Los avisos de Ritmo suenan con la app abierta. Para que tu teléfono te avise siempre, pásalo a Apple o Google Calendar.</small>
+          <small id="raBridgeMeta" class="aj-meta"></small>
+        </div>
+        <button id="exportIcsBtn" class="btn-soft sm" type="button">Exportar</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-copy">
+          <b>Respaldo de Ritmo</b>
+          <small>Actividades, rutinas, guardias y avances en un archivo de este teléfono</small>
+        </div>
+        <div class="backup-btns">
+          <button id="exportBtn" class="btn-soft sm" type="button">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Exportar
+          </button>
+          <label class="btn-soft sm file-btn">
+            <svg viewBox="0 0 24 24" class="ic"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Importar
+            <input id="importFile" type="file" accept="application/json" hidden>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="ajustes-grupo">
+      <div class="section-head"><h4 class="eyebrow">Atajos del iPhone</h4><button id="newSceneBtn" class="btn-soft sm" type="button">Nuevo</button></div>
+      <p class="modal-desc">Un toque corre un atajo tuyo de la app Atajos: No molestar, luces, playlist… También puedes ligarlo a una actividad.</p>
+      <div id="scenesList" class="scenes-list"></div>
+    </div>
+
+    <div class="settings-list ajustes-lista">
+      <div class="settings-row">
+        <div class="settings-copy">
+          <b>Ritmo v2.0</b>
+          <small id="selftestCount">Autodiagnóstico (48 pruebas)</small>
+        </div>
+        <button id="btn-run-selftest" class="btn-soft sm" type="button">Ejecutar</button>
+      </div>
+    </div>
+    <div id="selftest-output" class="selftest-output" role="status"></div>
+  </div>
+</dialog>
+
+<!-- Hoja: Atajo del iPhone (escena) -->
 <dialog id="sceneDialog" class="modal" aria-labelledby="sceneDialogTitle">
   <form id="sceneForm" method="dialog" class="modal-form">
     <div class="modal-handle" aria-hidden="true"></div>
     <div class="modal-head">
-      <h3 id="sceneDialogTitle">Nueva escena</h3>
+      <h3 id="sceneDialogTitle">Nuevo atajo</h3>
       <button type="button" id="cancelScene" class="icon-circle sm" aria-label="Cerrar">
         <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
@@ -366,13 +679,10 @@
       <input id="sName" aria-label="Nombre de la escena" class="input-field" placeholder="Nombre (ej. Modo estudio)" required>
     </div>
     <label class="field">
-      <span>URL del webhook (HTTPS)</span>
-      <input id="sUrl" class="input-field" type="url" placeholder="https://tu-casa.ui.nabu.casa/api/webhook/modo_estudio">
+      <span>Nombre exacto en la app Atajos</span>
+      <input id="sAtajo" class="input-field" maxlength="80" autocomplete="off" placeholder="Modo estudio">
     </label>
-    <label class="field">
-      <span>Payload JSON (opcional)</span>
-      <textarea id="sBody" class="input-field mono" rows="2" placeholder='{"brillo": 80}'></textarea>
-    </label>
+    <p id="sNota" class="modal-desc">Créalo antes en la app Atajos del iPhone y escribe aquí el mismo nombre.</p>
     <div class="modal-foot">
       <button type="button" id="delScene" class="btn-danger-ghost hidden">Borrar</button>
       <span class="spacer"></span>
@@ -412,6 +722,12 @@
       </div>
     </div>
 
+    <div id="focusModos" class="chips-row focus-modos" role="group" aria-label="Ciclos de enfoque y descanso">
+      <button type="button" class="chip-btn" data-modo="continuo">Continuo</button>
+      <button type="button" class="chip-btn" data-modo="25/5">25 y 5</button>
+      <button type="button" class="chip-btn" data-modo="50/10">50 y 10</button>
+    </div>
+
     <div id="focusSteps" class="focus-steps"></div>
 
     <div class="focus-controls">
@@ -445,34 +761,11 @@
 </dialog>
 
 <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"><span id="toastTxt"></span><button id="toastBtn" type="button" class="toast-btn hidden">Deshacer</button></div>
 
-<!-- Dialog: Calendario mensual (v1.1) -->
-<dialog id="monthDialog" class="modal" aria-labelledby="monthDialogTitle">
-  <div class="modal-form">
-    <div class="modal-handle" aria-hidden="true"></div>
-    <div class="modal-head">
-      <h3 id="monthDialogTitle">Calendario mensual</h3>
-      <button type="button" id="closeMonth" class="icon-circle sm" aria-label="Cerrar">
-        <svg viewBox="0 0 24 24" class="ic"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="month-nav">
-      <button type="button" id="prevMonthBtn" class="btn-soft sm">&larr; Ant.</button>
-      <div id="monthTitle" class="month-title">--</div>
-      <button type="button" id="nextMonthBtn" class="btn-soft sm">Sig. &rarr;</button>
-    </div>
-    <div class="month-grid-head"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-    <div id="monthGrid" class="month-grid"></div>
-    <p id="monthLegend" class="switch-sub">G = Guardia (rol compartido) · punto morado = bloques del día.</p>
-    <div class="modal-foot">
-      <button type="button" id="monthSyncRolBtn" class="btn-soft sm">Sincronizar Rol</button>
-      <button type="button" id="monthIcsBtn" class="btn-primary sm">Exportar mes (.ics)</button>
-    </div>
-  </div>
-</dialog>
-
-<script src="../../core/ra-ritmo-1.0.js"></script>
-<script src="app.js"></script>
+<script src="../../core/ra-ritmo-1.0.js?v=1.0.1"></script>
+<script src="motor.js?v=2.0"></script>
+<script src="app.js?v=2.0"></script>
+<script src="vistas.js?v=2.0"></script>
 </body>
 </html>

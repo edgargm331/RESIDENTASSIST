@@ -23,7 +23,7 @@ Plataforma de apps de guardia offline-first para residentes y médicos en Méxic
     ├── psiq/  Psiq Assist v1.18  (74 pruebas · HC NOM-004 · Escriba 1.1 audio apagado · SW drain · nota a Expediente · «Estudiar este tema»)
     ├── urg/   Urg Assist v1.17   (81 pruebas · ES5 · HC NOM-004 · Escriba 1.1 audio · SW drain · nota a Expediente · «Estudiar este tema»)
     ├── anest/ Anest Assist v1.22 (91 pruebas, tema Base44 · carga diferida jsPDF · HC NOM-004 · Escriba 1.1 audio · SW drain · nota a Expediente · «Estudiar este tema»)
-    ├── ritmo/ Ritmo v1.1 (18 pruebas, diseño propio; calendario mensual, Rol de guardias, recordatorios, .ics, enlace a apps + escenas de casa vía `core/ra-ritmo-1.0.js`)
+    ├── ritmo/ Ritmo v2.0 (48 pruebas; el planificador de guardia: Hoy con captura escrita o dictada, Semana, Guardias con vacaciones y cambios, Rutinas automáticas, Avances y enfoque; `motor.js`, `app.js`, `vistas.js` y `core/ra-ritmo-1.0.js`)
     ├── geri/  Geri Assist v1.20  (79 pruebas · HC NOM-004 · Escriba 1.1 audio · SW drain · nota a Expediente · «Estudiar este tema»)
     ├── orl/   ORL Assist v1.17   (94 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)
     ├── oftalmo/ Oftalmo Assist v1.16 (91 pruebas · ficha rápida · HC NOM-004 · Escriba 1.1 audio · nota a Expediente · «Estudiar este tema»)

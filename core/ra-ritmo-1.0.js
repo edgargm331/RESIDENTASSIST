@@ -1,10 +1,10 @@
 /* ra-ritmo-1.0.js — Núcleo compartido de calendario, recordatorios, notificaciones e .ics (offline · ES5 puro)
-   Solo escribe bajo el prefijo ra_v1_ritmo_*. Lee ra_v1_rol (y tyo_rol_v60 en solo lectura).
+   Solo escribe bajo el prefijo ra_v1_ritmo_*. Lee ra_v1_rol y tyo_rol_v60 (el rol completo de TyO) en solo lectura.
    No escribe nada al cargar el módulo. Cero PII: nunca almacena nombres de pacientes ni expedientes. */
 (function (root) {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.0.1";
   var PREFIX = "ra_v1_ritmo_";
   var ALLOWED_URL_PROTO = /^https?:\/\//i;
   var APP_CATALOG = [
@@ -15,6 +15,18 @@
     { id: "tyo", label: "TyO Assist", href: "../tyo/" },
     { id: "mg", label: "MG Assist", href: "../mg/" },
     { id: "urg", label: "Urg Assist", href: "../urg/" },
+    { id: "mi", label: "MI Assist", href: "../mi/" },
+    { id: "cx", label: "Cx Assist", href: "../cx/" },
+    { id: "gyo", label: "GyO Assist", href: "../gyo/" },
+    { id: "pedi", label: "Pedi Assist", href: "../pedi/" },
+    { id: "psiq", label: "Psiq Assist", href: "../psiq/" },
+    { id: "geri", label: "Geri Assist", href: "../geri/" },
+    { id: "orl", label: "ORL Assist", href: "../orl/" },
+    { id: "oftalmo", label: "Oftalmo Assist", href: "../oftalmo/" },
+    { id: "radio", label: "Radio Assist", href: "../radio/" },
+    { id: "derma", label: "Derma Assist", href: "../derma/" },
+    { id: "uci", label: "UCI Assist", href: "../uci/" },
+    { id: "anest", label: "Anest Assist", href: "../anest/" },
     { id: "receta", label: "Recetario", href: "../receta/" },
     { id: "hub", label: "Resident Assist", href: "../../" }
   ];
@@ -122,63 +134,168 @@
     return "";
   }
 
-  /* ================= Rol de guardias compartido ================= */
-  function readRol(storage) {
+  /* ================= Rol de guardias (1.0.1: varias guardias, vacaciones y cambios) =================
+     Dos lugares: ra_v1_rol (lo guardan las especialidades y Ritmo) y tyo_rol_v60 (el rol completo de TyO, solo lectura).
+     Lo que agrega Ritmo (otras guardias, vacaciones y cambios de un día) va en ra_v1_ritmo_guardias, con la misma forma que en TyO.
+     Si están los dos manda ra_v1_rol, salvo que el médico elija TyO (ra_v1_ritmo_rol_fuente = "tyo"). */
+  function lista(x) { return Array.isArray(x) ? x : []; }
+
+  function copiar(o) {
+    var c = {}, k;
+    for (k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k]; }
+    return c;
+  }
+
+  function esYmd(s) {
+    return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && toYmd(parseYmd(s)) === s;
+  }
+
+  function horaOk(s, def) {
+    var m = minutesFromTime(s);
+    return m === null ? def : clockFromMinutes(m);
+  }
+
+  function rolCompartido(storage) {
     var raw = lsRead("ra_v1_rol", null, storage);
-    var src = "ra_v1_rol";
-    if (!raw || typeof raw !== "object") {
-      raw = lsRead("tyo_rol_v60", null, storage);
-      src = "tyo_rol_v60";
-    }
     if (!raw || typeof raw !== "object") return null;
     var cada = Number(raw.cada || raw.pattern || raw.freq || 0);
     var inicio = String(raw.inicio || raw.anchor || raw.start || "").trim();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(inicio)) return null;
     if (!(cada >= 2 && cada <= 30)) cada = 4;
-    var nombre = sanitizeText(raw.nombre || raw.name || "Guardia", 60) || "Guardia";
     var horario = sanitizeText(raw.horario || "08:00 - 08:00", 40) || "08:00 - 08:00";
-    var startMatch = /\b(\d{1,2}:\d{2})\b/.exec(horario);
-    var startTime = startMatch && minutesFromTime(startMatch[1]) !== null
-      ? clockFromMinutes(minutesFromTime(startMatch[1]))
-      : "08:00";
+    var horas = horario.match(/\b\d{1,2}:\d{2}\b/g) || [];
+    var ent = horaOk(horas[0], "08:00"), sal = horaOk(horas[1], ent);
     return {
-      cada: cada,
-      inicio: inicio,
-      nombre: nombre,
-      horario: horario,
-      startTime: startTime,
-      source: src
+      id: "ra", nombre: sanitizeText(raw.nombre || raw.name || "Guardia", 60) || "Guardia",
+      n: cada, inicio: inicio, ent: ent, sal: sal, horario: horario,
+      sig: saleAntes(ent, sal) || raw.ritmo_turno !== horario + " +0" // «07:00 – 15:00» es del día siguiente, salvo que se haya dicho que no
     };
   }
 
-  function guardiaState(ymd, storage) {
-    var day = ymd || todayYmd();
-    var rol = readRol(storage);
-    if (!rol) {
-      return { status: "libre", rol: null, nextDate: "", daysUntil: null };
-    }
-    var delta = diffDays(rol.inicio, day);
-    var mod = ((delta % rol.cada) + rol.cada) % rol.cada;
-    var status = "libre";
-    if (delta >= 0) {
-      if (mod === 0) status = "guardia";
-      else if (mod === 1 && rol.cada >= 2) status = "posguardia";
-    }
-    var daysUntil;
-    if (delta <= 0) {
-      daysUntil = -delta;
-    } else if (mod === 0) {
-      daysUntil = 0;
-    } else {
-      daysUntil = rol.cada - mod;
-    }
-    var nextDate = addDays(day, daysUntil);
+  function saleAntes(ent, sal) { return minutesFromTime(sal) <= minutesFromTime(ent); }
+
+  // Limpia un rol con la forma de TyO: { guardias: [{n, inicio, ent, sal…}], vacaciones: [{desde, hasta}], cambios: [{fecha, gid, tipo}] }
+  function limpiarRol(raw) {
+    var out = { guardias: [], vacaciones: [], cambios: [] };
+    raw = raw && typeof raw === "object" ? raw : {};
+    lista(raw.guardias).forEach(function (g) {
+      var n = Number(g && g.n);
+      if (!(n >= 1 && n <= 30 && Math.floor(n) === n) || !esYmd(g.inicio)) return;
+      out.guardias.push({
+        id: sanitizeText(g.id, 24) || "g" + (out.guardias.length + 1), nombre: sanitizeText(g.nombre, 60) || "Guardia",
+        n: n, inicio: g.inicio, ent: horaOk(g.ent, "07:00"), sal: horaOk(g.sal, "07:00")
+      });
+      var u = out.guardias[out.guardias.length - 1];
+      u.sig = saleAntes(u.ent, u.sal) || g.sig === true;
+      if (esYmd(g.hasta)) u.hasta = g.hasta; // guardia de una rotación que ya terminó
+    });
+    lista(raw.vacaciones).forEach(function (v) {
+      if (!v || !esYmd(v.desde) || !esYmd(v.hasta) || v.hasta < v.desde) return;
+      out.vacaciones.push({ id: sanitizeText(v.id, 24) || "v" + (out.vacaciones.length + 1), desde: v.desde, hasta: v.hasta, nota: sanitizeText(v.nota, 80) });
+    });
+    lista(raw.cambios).forEach(function (c) {
+      if (!c || !esYmd(c.fecha) || (c.tipo !== "quitar" && c.tipo !== "agregar")) return;
+      out.cambios.push({ id: sanitizeText(c.id, 24) || "c" + (out.cambios.length + 1), fecha: c.fecha, gid: sanitizeText(c.gid, 24), tipo: c.tipo });
+    });
+    return out;
+  }
+
+  // El rol que manda, ya limpio. Se recuerda mientras no cambie lo guardado: el mes y la semana lo consultan muchas veces.
+  var rolMemo = { clave: null, modelo: null };
+  function rolModelo(storage) {
+    var st = getStorage(storage), hoy = todayYmd(), clave = hoy, modelo;
+    ["ra_v1_rol", "tyo_rol_v60", PREFIX + "guardias", PREFIX + "rol_fuente"].forEach(function (k) {
+      try { clave += "\u0001" + (st ? st.getItem(k) : ""); } catch (_) {}
+    });
+    if (rolMemo.clave === clave) return rolMemo.modelo;
+    var ra = rolCompartido(storage);
+    var propio = limpiarRol(lsRead(PREFIX + "guardias", null, storage));
+    var tyo = limpiarRol(lsRead("tyo_rol_v60", null, storage));
+    var vigente = function (g) { return !g.hasta || g.hasta >= hoy; };
+    var deRitmo = (ra ? [ra] : []).concat(propio.guardias.filter(vigente));
+    var elige = lsRead(PREFIX + "rol_fuente", "", storage);
+    var fuente = elige === "tyo" && tyo.guardias.length ? "tyo" : deRitmo.length ? "ra" : tyo.guardias.length ? "tyo" : "";
+    modelo = fuente === "tyo" ? tyo : { guardias: deRitmo, vacaciones: propio.vacaciones, cambios: propio.cambios };
+    modelo.fuente = fuente;
+    modelo.pasadas = fuente === "tyo" ? [] : propio.guardias.filter(function (g) { return !vigente(g); }); // de rotaciones anteriores
+    modelo.hayRa = deRitmo.length > 0;
+    modelo.hayTyo = tyo.guardias.length > 0;
+    rolMemo = { clave: clave, modelo: modelo };
+    return modelo;
+  }
+
+  function vacacionDe(ymd, storage) {
+    var hit = rolModelo(storage).vacaciones.filter(function (v) { return ymd >= v.desde && ymd <= v.hasta; });
+    return hit.length ? hit[0] : null;
+  }
+
+  // Las guardias que sí tocan ese día: las del rol, menos las cambiadas y las de vacaciones, más las que se cubren.
+  function guardiasDe(ymd, storage) {
+    var m = rolModelo(storage), vac = vacacionDe(ymd, storage);
+    return m.guardias.concat(m.pasadas).filter(function (g) {
+      if (g.hasta && ymd > g.hasta) return false;
+      var rota = ymd >= g.inicio && diffDays(g.inicio, ymd) % g.n === 0, cambio = "";
+      m.cambios.forEach(function (c) { if (!cambio && c.fecha === ymd && c.gid === g.id) cambio = c.tipo; });
+      if (!rota) return cambio === "agregar";
+      return cambio !== "quitar" && !vac;
+    }).sort(function (a, b) { return minutesFromTime(a.ent) - minutesFromTime(b.ent); });
+  }
+
+  // Minutos que dura: 7:00 a 7:00 = 24 h; 7:00 a 15:00 del día siguiente (`sig`) = 32 h; el mismo día = 8 h
+  function durGuardia(g) {
+    return minutesFromTime(g.sal) - minutesFromTime(g.ent) + (g.sig ? 1440 : 0);
+  }
+
+  // "guardia" | "posguardia" (salió hoy de una guardia de ayer) | "libre"
+  function tipoDia(ymd, storage) {
+    if (guardiasDe(ymd, storage).length) return "guardia";
+    return guardiasDe(addDays(ymd, -1), storage).some(function (g) { return g.sig; }) ? "posguardia" : "libre";
+  }
+
+  function rolPublico(g, fuente) {
     return {
-      status: status,
-      rol: rol,
-      nextDate: nextDate,
-      daysUntil: daysUntil
+      cada: g.n, inicio: g.inicio, nombre: g.nombre, horario: g.horario || g.ent + " - " + g.sal,
+      startTime: g.ent, endTime: g.sal, durMin: durGuardia(g), source: fuente === "tyo" ? "tyo_rol_v60" : "ra_v1_rol"
     };
+  }
+
+  function readRol(storage) {
+    var m = rolModelo(storage);
+    return m.guardias.length ? rolPublico(m.guardias[0], m.fuente) : null;
+  }
+
+  function guardiaState(ymd, storage) {
+    var day = ymd || todayYmd(), m = rolModelo(storage), vac = vacacionDe(day, storage), hoy = guardiasDe(day, storage);
+    if (!m.guardias.length) { // sin rol vigente (los días pasados conservan lo suyo)
+      return { status: tipoDia(day, storage), rol: null, nextDate: "", daysUntil: null, vacaciones: vac, guardias: hoy };
+    }
+    var sig = hoy, nextDate = "", daysUntil = null, i, d;
+    for (i = 0; i <= 400 && !nextDate; i++) {
+      d = addDays(day, i);
+      sig = guardiasDe(d, storage);
+      if (sig.length) { nextDate = d; daysUntil = i; }
+    }
+    if (!nextDate) { // el rol empieza dentro de más de un año
+      m.guardias.forEach(function (g) { if (g.inicio > day && (!nextDate || g.inicio < nextDate)) nextDate = g.inicio; });
+      if (nextDate) daysUntil = diffDays(day, nextDate);
+    }
+    return {
+      status: tipoDia(day, storage),
+      rol: rolPublico(sig[0] || m.guardias[0], m.fuente),
+      nextDate: nextDate,
+      daysUntil: daysUntil,
+      vacaciones: vac,
+      guardias: hoy
+    };
+  }
+
+  function tituloGuardia(nombre) { return /^\s*guardia/i.test(nombre) ? nombre : "Guardia · " + nombre; }
+
+  var DIAS_CORTOS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+  var MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function fechaCorta(ymd) {
+    var f = parseYmd(ymd);
+    return DIAS_CORTOS[f.getDay()] + " " + f.getDate() + " " + MESES_CORTOS[f.getMonth()];
   }
 
   /* ================= Actividades, marcas y sincronización ================= */
@@ -214,22 +331,51 @@
     return !!m[k];
   }
 
-  function occursOn(a, ymd) {
-    if (!a || typeof a !== "object") return false;
-    if (a.skipped && Array.isArray(a.skipped) && a.skipped.indexOf(ymd) !== -1) return false;
-    if (!a.repeat || a.repeat === "none") return a.date === ymd;
-    if (!a.date || ymd < a.date) return false;
-    var wd = parseYmd(ymd).getDay();
-    if (a.repeat === "daily") return true;
-    if (a.repeat === "weekdays") return wd >= 1 && wd <= 5;
-    if (a.repeat === "weekly") return parseYmd(a.date).getDay() === wd;
+  /* Cómo se repite. Ritmo guarda con «x-» delante lo que depende del rol o ya terminó: una copia vieja de este archivo (en la caché
+     de una app) no conoce esa palabra y no lo enseña, en vez de avisar de más. */
+  function reglaDe(a) { return String(a.repeat || "none").replace(/^x-/, ""); }
+
+  // ¿La regla cae en ese día? (sin contar omitidos, rol ni vacaciones)
+  function caeEnRegla(a, ymd) {
+    if (!a.date || ymd < a.date || (a.hasta && ymd > a.hasta)) return false;
+    var f = parseYmd(ymd), wd = f.getDay(), regla = reglaDe(a);
+    if (regla === "daily") return true;
+    if (regla === "weekdays") return wd >= 1 && wd <= 5;
+    if (regla === "weekly") return parseYmd(a.date).getDay() === wd;
+    if (regla === "dias") return lista(a.dias).indexOf(wd) !== -1;
+    if (regla === "mensual") { // el 31 cae en el último día de los meses cortos
+      var ultimo = new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate();
+      return f.getDate() === Math.min(parseYmd(a.date).getDate(), ultimo);
+    }
     return false;
   }
 
-  function dayActs(ymd, storage) {
-    var list = getActs(storage), out = [], i;
+  function occursOn(a, ymd, storage) {
+    if (!a || typeof a !== "object") return false;
+    if (a.skipped && Array.isArray(a.skipped) && a.skipped.indexOf(ymd) !== -1) return false;
+    if (reglaDe(a) === "none") return a.date === ymd;
+    if (!caeEnRegla(a, ymd)) return false;
+    if (a.cat === "hospital" && vacacionDe(ymd, storage)) return false; // de vacaciones no hay pase de visita
+    var solo = lista(a.solo);
+    return !solo.length || solo.indexOf(tipoDia(ymd, storage)) !== -1;
+  }
+
+  // La actividad como toca ese día: si se movió solo por hoy, con su hora de hoy (copia; no cambia la guardada).
+  function ocurrencia(a, ymd) {
+    var m = a.mov && typeof a.mov === "object" ? minutesFromTime(a.mov[ymd]) : null;
+    if (m === null) return a;
+    var c = copiar(a);
+    c.start = clockFromMinutes(m);
+    c.anytime = false;
+    c.movida = true;
+    return c;
+  }
+
+  function actsDelDia(list, ymd, storage) {
+    var out = [], i;
+    list = lista(list);
     for (i = 0; i < list.length; i++) {
-      if (occursOn(list[i], ymd)) out.push(list[i]);
+      if (occursOn(list[i], ymd, storage)) out.push(ocurrencia(list[i], ymd));
     }
     out.sort(function (x, y) {
       var xa = !!x.anytime || !x.start;
@@ -239,6 +385,8 @@
     });
     return out;
   }
+
+  function dayActs(ymd, storage) { return actsDelDia(getActs(storage), ymd, storage); }
 
   function normalizeEvent(ev, fallbackDate) {
     ev = ev || {};
@@ -255,13 +403,25 @@
       title: sanitizeText(ev.title || "Actividad", 90) || "Actividad",
       anytime: anytime,
       start: anytime ? "" : (clockFromMinutes(minutesFromTime(ev.start) || 480)),
-      dur: Math.max(5, Math.min(1440, Number(ev.dur) || 30)),
+      dur: Math.max(5, Math.min(2880, Number(ev.dur) || 30)),
       color: /^#[0-9a-f]{6}$/i.test(String(ev.color || "")) ? ev.color : "#7C6FF0",
-      repeat: /^(none|daily|weekdays|weekly)$/.test(String(ev.repeat || "")) ? ev.repeat : "none",
+      repeat: /^(none|daily|weekdays|weekly|dias|mensual)$/.test(reglaDe(ev)) ? reglaDe(ev) : "none",
       remindMin: rm,
       steps: steps,
       scene: sanitizeText(ev.scene || "", 32)
     };
+    if (out.repeat === "dias") {
+      out.dias = lista(ev.dias).map(Number).filter(function (x, i, v) { return x >= 0 && x <= 6 && Math.floor(x) === x && v.indexOf(x) === i; }).sort();
+      if (!out.dias.length) { out.repeat = "weekly"; delete out.dias; }
+    }
+    if (out.repeat !== "none") {
+      var solo = lista(ev.solo).filter(function (x, i, v) { return /^(guardia|posguardia|libre)$/.test(String(x)) && v.indexOf(x) === i; });
+      if (solo.length && solo.length < 3) out.solo = solo;
+      if (esYmd(ev.hasta)) out.hasta = ev.hasta;
+      var fuera = lista(ev.skipped).filter(esYmd);
+      if (fuera.length) out.skipped = fuera;
+    }
+    if (/^[a-z]{3,16}$/.test(String(ev.cat || ""))) out.cat = ev.cat;
     if (ev.sourceApp) out.sourceApp = sanitizeText(ev.sourceApp, 24);
     if (ev.sourceLabel) out.sourceLabel = sanitizeText(ev.sourceLabel, 40);
     if (ev.sourceHref && safeHref(ev.sourceHref)) out.sourceHref = safeHref(ev.sourceHref);
@@ -305,11 +465,12 @@
     var span = Math.max(7, Math.min(90, Number(daysAhead) || 30));
     var startDay = fromDate || todayYmd();
     var list = getActs(storage);
-    // Conserva historial pasado, reemplaza bloques rol: desde startDay en adelante
-    var kept = [], i;
+    // Conserva historial pasado, reemplaza bloques rol: desde startDay en adelante (con su mismo id: no se pierde lo marcado como hecho)
+    var kept = [], ids = {}, i;
     for (i = 0; i < list.length; i++) {
       var a = list[i];
       if (a && typeof a.sourceKey === "string" && a.sourceKey.indexOf("rol:") === 0 && a.date >= startDay) {
+        ids[a.sourceKey] = a.id;
         continue;
       }
       kept.push(a);
@@ -319,26 +480,33 @@
       var ymd = addDays(startDay, i);
       var gs = guardiaState(ymd, storage);
       if (gs.status === "guardia") {
-        kept.push(normalizeEvent({
-          date: ymd,
-          emoji: "🏥",
-          title: "Guardia · " + rol.nombre,
-          anytime: false,
-          start: rol.startTime,
-          dur: 240,
-          color: "#EC6A8C",
-          repeat: "none",
-          remindMin: 60,
-          steps: ["Pase de visita y pendientes", "Revisar ingresos y signos de alarma"],
-          sourceApp: "rol",
-          sourceLabel: "Rol de guardias",
-          sourceKey: "rol:" + ymd + ":guardia"
-        }, ymd));
-        added++;
+        gs.guardias.forEach(function (g, k) { // una por cada guardia de ese día
+          var clave = "rol:" + ymd + ":guardia" + (k ? ":" + g.id : "");
+          kept.push(normalizeEvent({
+            id: ids[clave],
+            date: ymd,
+            emoji: "🏥",
+            title: tituloGuardia(g.nombre),
+            anytime: false,
+            start: g.ent,
+            dur: durGuardia(g),
+            cat: "hospital",
+            color: "#EC6A8C",
+            repeat: "none",
+            remindMin: 60,
+            steps: ["Pase de visita y pendientes", "Revisar ingresos y signos de alarma"],
+            sourceApp: "rol",
+            sourceLabel: "Rol de guardias",
+            sourceKey: clave
+          }, ymd));
+          added++;
+        });
       } else if (gs.status === "posguardia") {
         kept.push(normalizeEvent({
+          id: ids["rol:" + ymd + ":posguardia"],
           date: ymd,
           emoji: "😴",
+          cat: "descanso",
           title: "Posguardia · recuperación",
           anytime: true,
           start: "",
@@ -371,10 +539,11 @@
       }
     }
     var list = getActs(storage);
-    var kept = [];
+    var kept = [], ids = {};
     for (i = 0; i < list.length; i++) {
       var a = list[i];
       if (a && typeof a.sourceKey === "string" && a.sourceKey.indexOf(pfx) === 0 && a.date >= startDay) {
+        ids[a.date + "|" + a.title] = a.id; // el mismo tema el mismo día conserva su marca de hecho
         continue;
       }
       kept.push(a);
@@ -399,6 +568,8 @@
         sourceHref: b.sourceHref || (meta && meta.href) || ("../" + cleanApp + "/"),
         sourceKey: pfx + (b.date || startDay) + ":" + i
       }, startDay);
+      var mismo = ev.date + "|" + ev.title;
+      if (ids[mismo]) { ev.id = ids[mismo]; delete ids[mismo]; }
       kept.push(ev);
       added++;
     }
@@ -460,20 +631,30 @@
       "T" + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + "Z";
     var i;
     for (i = 0; i < list.length; i++) {
-      var ev = normalizeEvent(list[i]);
+      var ev = normalizeEvent(list[i]), diaEntero = ev.anytime || !ev.start, ini = ev.date, k;
+      for (k = 0; ev.repeat !== "none" && k < 7 && !caeEnRegla(ev, ini); k++) ini = addDays(ini, 1); // el primero cae en un día de la regla
       lines.push("BEGIN:VEVENT");
       lines.push("UID:" + icsEscape((ev.sourceKey || ev.id) + "-" + ev.date + "@residentassist.app"));
       lines.push("DTSTAMP:" + stamp);
-      if (ev.anytime || !ev.start) {
-        lines.push("DTSTART;VALUE=DATE:" + ev.date.replace(/-/g, ""));
-        lines.push("DTEND;VALUE=DATE:" + addDays(ev.date, 1).replace(/-/g, ""));
+      if (diaEntero) {
+        lines.push("DTSTART;VALUE=DATE:" + ini.replace(/-/g, ""));
+        lines.push("DTEND;VALUE=DATE:" + addDays(ini, 1).replace(/-/g, ""));
       } else {
-        lines.push("DTSTART:" + fmtIcsDateTime(ev.date, ev.start));
-        lines.push("DTEND:" + addMinutesIcs(ev.date, ev.start, ev.dur));
+        lines.push("DTSTART:" + fmtIcsDateTime(ini, ev.start));
+        lines.push("DTEND:" + addMinutesIcs(ini, ev.start, ev.dur));
       }
-      if (ev.repeat === "daily") lines.push("RRULE:FREQ=DAILY");
-      else if (ev.repeat === "weekdays") lines.push("RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR");
-      else if (ev.repeat === "weekly") lines.push("RRULE:FREQ=WEEKLY");
+      if (ev.repeat !== "none") {
+        var diaMes = parseYmd(ev.date).getDate(), regla = "FREQ=WEEKLY";
+        if (ev.repeat === "daily") regla = "FREQ=DAILY";
+        else if (ev.repeat === "weekdays") regla = "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR";
+        else if (ev.repeat === "dias") regla = "FREQ=WEEKLY;BYDAY=" + ev.dias.map(function (x) { return ["SU", "MO", "TU", "WE", "TH", "FR", "SA"][x]; }).join(",");
+        else if (ev.repeat === "mensual") regla = "FREQ=MONTHLY" + (diaMes > 28 ? ";BYMONTHDAY=" + [28, 29, 30, 31].slice(0, diaMes - 27).join(",") + ";BYSETPOS=-1" : "");
+        if (ev.hasta) regla += ";UNTIL=" + ev.hasta.replace(/-/g, "") + (diaEntero ? "" : "T235959");
+        lines.push("RRULE:" + regla);
+        lista(ev.skipped).forEach(function (f) {
+          lines.push(diaEntero ? "EXDATE;VALUE=DATE:" + f.replace(/-/g, "") : "EXDATE:" + fmtIcsDateTime(f, ev.start));
+        });
+      }
       lines.push("SUMMARY:" + icsEscape((ev.emoji ? ev.emoji + " " : "") + ev.title));
       var desc = [];
       if (ev.sourceLabel) desc.push("Origen: " + ev.sourceLabel);
@@ -490,6 +671,28 @@
     }
     lines.push("END:VCALENDAR");
     return lines.join("\r\n") + "\r\n";
+  }
+
+  /* Lo que se manda al calendario del teléfono desde `desde`: lo que se repite va como regla; lo que depende del rol o de las
+     vacaciones, o cambió de hora un día, va día por día hasta `dias` adelante. */
+  function paraIcs(list, desde, dias, storage) {
+    var out = [];
+    lista(list).forEach(function (a) {
+      if (!a) return;
+      if (reglaDe(a) === "none") { if (a.date >= desde) out.push(ocurrencia(a, a.date)); return; }
+      if (a.hasta && a.hasta < desde) return;
+      var movidas = a.mov && Object.keys(a.mov).some(function (f) { return f >= desde; });
+      if (!lista(a.solo).length && !movidas && !(a.cat === "hospital" && rolModelo(storage).vacaciones.length)) { out.push(a); return; }
+      for (var i = 0; i < dias; i++) {
+        var d = addDays(desde, i);
+        if (!occursOn(a, d, storage)) continue;
+        var o = copiar(ocurrencia(a, d));
+        o.date = d;
+        o.repeat = "none";
+        out.push(o);
+      }
+    });
+    return out;
   }
 
   function downloadICS(events, filename, calName) {
@@ -609,6 +812,29 @@
     return due;
   }
 
+  /* «+10 min» del aviso: mueve solo la de ese día y vuelve a avisar a la nueva hora. Devuelve la hora nueva. */
+  function posponer(actId, ymd, min, storage, nowDate) {
+    var list = getActs(storage), fired = lsRead(PREFIX + "fired", {}, storage), a = null, i;
+    for (i = 0; i < list.length; i++) { if (list[i] && list[i].id === actId) a = list[i]; }
+    if (!a) return "";
+    var now = nowDate instanceof Date ? nowDate : new Date();
+    var ahora = toYmd(now) === ymd ? now.getHours() * 60 + now.getMinutes() : 0;
+    var nueva = clockFromMinutes(Math.min(Math.max(minutesFromTime(ocurrencia(a, ymd).start) || 0, ahora) + (Number(min) || 10), 1435));
+    if (reglaDe(a) !== "none") {
+      if (!a.mov || typeof a.mov !== "object" || Array.isArray(a.mov)) a.mov = {};
+      a.mov[ymd] = nueva;
+    } else {
+      a.start = nueva;
+      a.anytime = false;
+    }
+    saveActs(list, storage);
+    if (!fired || typeof fired !== "object" || Array.isArray(fired)) fired = {};
+    delete fired[actId + "|" + ymd];
+    fired["pre|" + actId + "|" + ymd] = 1; // ya se avisó antes; falta el de la hora nueva
+    lsWrite(PREFIX + "fired", fired, storage);
+    return nueva;
+  }
+
   /* ================= Banner in-app y Bucle de recordatorios ================= */
   var styleInjected = false;
   var loopTimer = null;
@@ -677,13 +903,7 @@
     var snz = root.document.getElementById("ra-r-snooze");
     if (snz && item.act) {
       snz.onclick = function () {
-        var acts = getActs();
-        var cur = clockFromMinutes((minutesFromTime(item.act.start) || (new Date().getHours() * 60 + new Date().getMinutes())) + 10);
-        var i;
-        for (i = 0; i < acts.length; i++) {
-          if (acts[i] && acts[i].id === item.act.id) { acts[i].start = cur; acts[i].remindMin = 0; }
-        }
-        saveActs(acts);
+        posponer(item.act.id, todayYmd(), 10);
         if (div.parentNode) div.parentNode.removeChild(div);
       };
     }
@@ -728,8 +948,10 @@
     var gTxt = "Sin rol configurado";
     if (gs.rol) {
       if (gs.status === "guardia") gTxt = "Hoy guardia · " + gs.rol.nombre + " (" + gs.rol.horario + ")";
+      else if (gs.vacaciones) gTxt = "Vacaciones hasta el " + fechaCorta(gs.vacaciones.hasta);
       else if (gs.status === "posguardia") gTxt = "Hoy posguardia · recuperación";
-      else gTxt = "Próx. guardia: " + gs.nextDate + " (" + (gs.daysUntil === 0 ? "hoy" : "en " + gs.daysUntil + " d") + ")";
+      else if (gs.nextDate) gTxt = "Próx. guardia: " + fechaCorta(gs.nextDate) + " (" + (gs.daysUntil === 1 ? "mañana" : "en " + gs.daysUntil + " d") + ")";
+      else gTxt = "Sin guardias próximas";
     }
     var listHtml = items.length
       ? items.slice(0, 4).map(function (a) {
@@ -796,7 +1018,7 @@
       refreshHeaderDot(opts.btnEl);
     };
     doc.getElementById("ra-r-ics").onclick = function () {
-      var upcoming = getActs().filter(function (a) { return a && a.date >= today; });
+      var upcoming = paraIcs(getActs(), today, 60);
       if (!upcoming.length) { msg("No hay bloques próximos para exportar."); return; }
       downloadICS(upcoming, "resident-assist-agenda.ics", "Resident Assist · Ritmo");
       msg("Calendario .ics descargado (" + upcoming.length + " eventos).");
@@ -901,9 +1123,9 @@
         var evs = [], base = todayYmd(), i;
         for (i = 0; i < 30; i++) {
           var d = addDays(base, i);
-          if (guardiaState(d).status === "guardia") {
-            evs.push({ date: d, start: rol.startTime, dur: 240, emoji: "🏥", title: "Guardia · " + rol.nombre, remindMin: 60, sourceLabel: "Rol de guardias" });
-          }
+          guardiasDe(d).forEach(function (g) {
+            evs.push({ date: d, start: g.ent, dur: durGuardia(g), emoji: "🏥", title: tituloGuardia(g.nombre), remindMin: 60, sourceLabel: "Rol de guardias", sourceKey: "rolics:" + g.id });
+          });
         }
         downloadICS(evs, "rol-guardias.ics", "Rol de guardias");
         if (msgEl) msgEl.textContent = "Descargado .ics (" + evs.length + " guardias).";
@@ -939,6 +1161,13 @@
     clockFromMinutes: clockFromMinutes,
     sanitizeText: sanitizeText,
     readRol: readRol,
+    rolModelo: rolModelo,
+    guardiasDe: guardiasDe,
+    vacacionDe: vacacionDe,
+    tipoDia: tipoDia,
+    durGuardia: durGuardia,
+    tituloGuardia: tituloGuardia,
+    fechaCorta: fechaCorta,
     guardiaState: guardiaState,
     getActs: getActs,
     saveActs: saveActs,
@@ -946,18 +1175,22 @@
     isDone: isDone,
     toggleDone: toggleDone,
     occursOn: occursOn,
+    ocurrencia: ocurrencia,
+    actsDelDia: actsDelDia,
     dayActs: dayActs,
     addEvent: addEvent,
     upsertBySource: upsertBySource,
     syncRolToRitmo: syncRolToRitmo,
     syncStudyPlanToRitmo: syncStudyPlanToRitmo,
     getStudyMeta: getStudyMeta,
+    paraIcs: paraIcs,
     buildICS: buildICS,
     downloadICS: downloadICS,
     notifPermission: notifPermission,
     requestNotifPermission: requestNotifPermission,
     showNotification: showNotification,
     checkDueReminders: checkDueReminders,
+    posponer: posponer,
     startReminderLoop: startReminderLoop,
     openQuickModal: openQuickModal,
     mountAssistWidget: mountAssistWidget

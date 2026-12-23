@@ -199,7 +199,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await mg.waitForTimeout(250);
   await mg.click('#ra-r-sheet-x');
 
-  // Ritmo v1.1: calendario mensual, badge guardia desde ra_v1_rol, enlace a MG y 18/18 pruebas
+  // Ritmo v2.0: rol compartido, enlace a MG, calendario de Guardias y 48/48 pruebas (lo demás, en e2e_ritmo_v20.cjs)
   const ritmo = await page('/apps/ritmo/');
   const r = await ritmo.evaluate(async () => {
     const t = document.title;
@@ -210,10 +210,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const okCount = st.filter((x) => x.pass).length;
     return { title: t, cacheName: cn, gTxt, actsTxt, self: okCount + '/' + st.length };
   });
-  await ritmo.click('#monthCalBtn');
-  await ritmo.waitForSelector('#monthDialog[open] [data-pick-day]', { timeout: 4000 });
-  await ritmo.click('#closeMonth');
-  ok('Ritmo v1.4 abre con caches ritmo-v1.4, lee MG/Rol y pasa 21/21 pruebas', /Ritmo/.test(r.title) && r.cacheName === 'ritmo-v1.4' && r.self === '21/21' && /Repasar/.test(r.actsTxt), JSON.stringify(r));
+  await ritmo.click('.dock-tab[data-view="viewGuardias"]');
+  await ritmo.waitForSelector('#viewGuardias.active #monthGrid [data-pick-day]', { timeout: 4000 });
+  await ritmo.click('.dock-tab[data-view="viewDay"]');
+  ok('Ritmo v2.0 abre con caches ritmo-v2.0, lee MG/Rol y pasa 48/48 pruebas', /Ritmo/.test(r.title) && r.cacheName === 'ritmo-v2.0' && r.self === '48/48' && /Repasar/.test(r.actsTxt), JSON.stringify(r));
 
   const allCalls = JSON.parse(await (await fetch(PUENTE + '/__calls')).text());
   const calls = allCalls.map((c) => c.esp.trim());
@@ -235,7 +235,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.38', 'mg-assist-v1.25', 'urg-assist-v1.28', 'geri-assist-v1.30', 'anest-assist-v1.32', 'tyo-assist-v83', 'ritmo-v1.4'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.38', 'mg-assist-v1.25', 'urg-assist-v1.28', 'geri-assist-v1.30', 'anest-assist-v1.32', 'tyo-assist-v83', 'ritmo-v2.0'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v83')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v81: la caché tyo-assist-v81 contiene RACore, Escriba 1.2, RAStudyLink 1.0 y láminas del Atlas HD', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/tyo/atlas/garden-1.webp'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.length + ' entradas');
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.38')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
