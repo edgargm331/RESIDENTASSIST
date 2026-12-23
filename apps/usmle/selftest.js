@@ -259,7 +259,17 @@ window.RA_SELFTEST["usmle"] = function (__raAmbito) {
                 (items[i - 1] && items[i - 1].c === x.c) || (items[i + 1] && items[i + 1].c === x.c));
           });
         });
-        await t("81. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("81. Accesibilidad: en el simulacro todos los botones tienen nombre para lector de pantalla, también las flechas «Anterior» y «Siguiente»", () => {
+          const box = $("run-body"), previo = box.innerHTML;
+          try {
+            S.sim = nuevoSim("medio", armarSimulacro(S.D, "medio", 40, mulberry32(4)), 30); S.sim.i = 1; drawSim();
+            const nombre = (x) => (x.getAttribute("aria-label") || x.textContent).trim(), sx = (a) => box.querySelector('[data-sx="' + a + '"]');
+            const b = Array.from(box.querySelectorAll("button")), flechas = nombre(sx("prev")) === "Anterior" && nombre(sx("next")) === "Siguiente";
+            S.sim.i = rangoBloque(S.sim)[1] - 1; drawSim();
+            return b.length > 7 && b.every(nombre) && flechas && nombre(sx("next")) === "Cerrar bloque" && !sx("next").hasAttribute("aria-label");
+          } finally { S.sim = null; box.innerHTML = previo; }
+        });
+        await t("82. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === USMLE_CFG.tests && Number(h) === USMLE_CFG.tests && out.length + 1 === USMLE_CFG.tests;

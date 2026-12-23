@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       MG Assist v1.24 · Tema "Base44" (Núcleo Resident Assist)
+       MG Assist v1.25 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -770,7 +770,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina General</span>
-        <h1>MG Assist <span class="spec-pill">MG · v1.24</span></h1>
+        <h1>MG Assist <span class="spec-pill">MG · v1.25</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -2321,7 +2321,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MG Assist v1.24</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>MG Assist v1.25</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -2397,7 +2397,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.24</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MG Assist v1.25</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -2437,8 +2437,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (160 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (160)</button>
+        <h4>Autodiagnóstico determinístico (161 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (161)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -2630,7 +2630,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MG ASSIST)
       ======================================================= */
-      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.24", prefix: "ra_v1_" };
+      const APP_META = { id: "mg-assist", name: "MG Assist", specialty: "mg", version: "1.25", prefix: "ra_v1_" };
       /* v1.5.2: núcleo compartido (core/ra-core-1.0.js). Si no cargó (primera vez sin internet) queda en null:
          lo clínico y las calculadoras siguen; la IA, el respaldo y el rol avisan y no hacen nada. `let` solo para la prueba de modo seguro. */
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
@@ -8108,7 +8108,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       function hcCampo(p, label, tipo, opt) {
         opt = opt || {};
         const v = hcGet(p);
-        const a = 'data-hc="' + p + '" data-t="' + tipo + '"';
+        const a = 'data-hc="' + p + '" data-t="' + tipo + '"' + (opt.aria ? ' aria-label="' + escapeHtml(opt.aria) + '"' : "");
         let inner;
         if (tipo === "area") {
           inner = "<textarea " + a + ' rows="' + (opt.rows || 3) + '">' + escapeHtml(v == null ? "" : v) + "</textarea>";
@@ -8129,27 +8129,30 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
       };
       const HC_SEG_CLS = { "positivo": "is-pos", "negado": "is-neg", "no interrogado": "is-pend", "no aplica": "is-na" };
       const HC_SEG_SHORT = { "positivo": "Positivo", "negado": "Negado", "no interrogado": "Pendiente", "no aplica": "N/A" };
-      function hcEstSegHtml(p, secId, label) {
+      /* v1.25 · Lector de pantalla: `de` es el aparato o la sección. El grupo y cada botón lo dicen, y aria-pressed anuncia cuál está marcado. */
+      function hcEstSegHtml(p, secId, label, de) {
         const cur = String(hcGet(p) || "no interrogado");
         const opts = RAHC.estados.map((e) => [e, RAHC.etiquetaEstado(e, true, secId)]);
         return '<div class="hc-seg-wrap">' +
           (label ? '<span class="hc-seg-lbl">' + escapeHtml(label) + "</span>" : "") +
-          '<div class="hc-seg" role="group"' + (label ? ' aria-label="' + escapeHtml(label) + '"' : "") + ">" +
-          opts.map((o) => '<button type="button" class="hc-seg-btn ' + (HC_SEG_CLS[o[0]] || "") + (o[0] === cur ? " is-active" : "") + '" data-hc-seg-path="' + p + '" data-hc-seg-val="' + o[0] + '" title="' + escapeHtml(o[1]) + '">' + escapeHtml(HC_SEG_SHORT[o[0]] || o[1]) + "</button>").join("") +
+          '<div class="hc-seg" role="group" aria-label="' + escapeHtml(label ? label + ": " + de : de) + '">' +
+          opts.map((o) => '<button type="button" class="hc-seg-btn ' + (HC_SEG_CLS[o[0]] || "") + (o[0] === cur ? " is-active" : "") + '" aria-pressed="' + (o[0] === cur ? "true" : "false") + '" aria-label="' + escapeHtml((HC_SEG_SHORT[o[0]] || o[1]) + ", " + de) + '" data-hc-seg-path="' + p + '" data-hc-seg-val="' + o[0] + '" title="' + escapeHtml(o[1]) + '">' + escapeHtml(HC_SEG_SHORT[o[0]] || o[1]) + "</button>").join("") +
           '</div><select class="hc-sr-sel" tabindex="-1" aria-hidden="true" data-hc="' + p + '" data-t="sel">' +
           opts.map((o) => '<option value="' + escapeHtml(o[0]) + '"' + (o[0] === cur ? " selected" : "") + ">" + escapeHtml(o[1]) + "</option>").join("") +
           "</select></div>";
       }
-      const hcEstSel = (p, secId) => hcEstSegHtml(p, secId, "Estado de esta sección");
+      const hcSecNombre = (id) => (RAHC.secciones.find((s) => s.id === id) || { etiqueta: "" }).etiqueta;
+      const hcEstSel = (p, secId, de) => hcEstSegHtml(p, secId, "Estado de esta sección", de || hcSecNombre(Object.keys(HC_EST_PATH).find((k) => HC_EST_PATH[k] === p)));
       const hcGrid = (arr) => '<div class="grid-2">' + arr.join("") + "</div>";
       function hcLista(p, titulo, campos) {
         const arr = hcGet(p) || [];
         let h = '<div class="mini-label">' + escapeHtml(titulo) + "</div>";
         arr.forEach((it, i) => {
-          h += '<div class="hc-item">' + campos.map((c) => hcCampo(p + "." + i + "." + c.k, c.l, c.t || "txt", c)).join("") +
-            '<button type="button" class="btn btn-ghost-gold btn-sm" data-hc-del="' + p + '" data-i="' + i + '">Quitar</button></div>';
+          const de = titulo + " " + (i + 1); /* v1.25: para lector de pantalla, «Padecimiento, Enfermedades crónicas 1» */
+          h += '<div class="hc-item">' + campos.map((c) => hcCampo(p + "." + i + "." + c.k, c.l, c.t || "txt", Object.assign({}, c, { aria: c.l + ", " + de }))).join("") +
+            '<button type="button" class="btn btn-ghost-gold btn-sm" data-hc-del="' + p + '" data-i="' + i + '" aria-label="' + escapeHtml("Quitar, " + de) + '">Quitar</button></div>';
         });
-        return h + '<button type="button" class="btn btn-secondary btn-sm" data-hc-add="' + p + '"><svg class="ic"><use href="#i-plus"/></svg>Agregar</button>';
+        return h + '<button type="button" class="btn btn-secondary btn-sm" data-hc-add="' + p + '" aria-label="' + escapeHtml("Agregar, " + titulo) + '"><svg class="ic"><use href="#i-plus"/></svg>Agregar</button>';
       }
       const HC_VIVO = [["", "—"], ["true", "Vivo"], ["false", "Finado"]];
       const HC_ANTEC = [{ k: "texto", l: "Descripción" }, { k: "fecha", l: "Fecha o año" }, { k: "detalle", l: "Detalle" }];
@@ -8169,29 +8172,29 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             hcCampo("identificacion.estadoCivil", "Estado civil", "txt"), hcCampo("identificacion.grupoEtnico", "Grupo étnico", "txt"),
             hcCampo("identificacion.lengua", "Lengua", "txt")
           ]) + "</div></details>",
-        ahf: () => hcEstSel("ahf.estado") + hcLista("ahf.items", "Antecedentes familiares", [{ k: "parentesco", l: "Parentesco" }, { k: "padecimiento", l: "Padecimiento" }, { k: "vivo", l: "¿Vive?", t: "bool", opts: HC_VIVO }]) + hcCampo("ahf.texto", "Notas", "area"),
+        ahf: () => hcEstSel("ahf.estado") + hcLista("ahf.items", "Antecedentes familiares", [{ k: "parentesco", l: "Parentesco" }, { k: "padecimiento", l: "Padecimiento" }, { k: "vivo", l: "¿Vive?", t: "bool", opts: HC_VIVO }]) + hcCampo("ahf.texto", "Notas", "area", { aria: "Notas, " + hcSecNombre("ahf") }),
         apnp: () => hcEstSel("apnp.estado") + hcGrid([
           hcCampo("apnp.tabaquismo.estado", "Tabaquismo", "sel", { opts: [["", "--"], ["nunca", "Nunca"], ["exfumador", "Exfumador"], ["actual", "Actual"]] }),
           hcCampo("apnp.tabaquismo.cigDia", "Cigarros por día", "num"), hcCampo("apnp.tabaquismo.anios", "Años fumando", "num"), hcCampo("apnp.tabaquismo.it", "Índice tabáquico", "num"),
           hcCampo("apnp.alcohol.estado", "Alcohol", "sel", { opts: [["", "--"]].concat(RAHC.estados.map((e) => [e, HC_ESTADO_ET[e]])) }), hcCampo("apnp.alcohol.texto", "Alcohol: detalle", "txt"),
           hcCampo("apnp.sustancias.estado", "Otras sustancias", "sel", { opts: [["", "--"]].concat(RAHC.estados.map((e) => [e, HC_ESTADO_ET[e]])) }), hcCampo("apnp.sustancias.texto", "Sustancias: detalle", "txt")
         ]) + hcCampo("apnp.vivienda", "Vivienda y servicios", "txt") + hcCampo("apnp.alimentacion", "Alimentación", "txt") + hcCampo("apnp.actividadFisica", "Actividad física", "txt") +
-          hcCampo("apnp.inmunizaciones", "Inmunizaciones", "txt") + hcCampo("apnp.zoonosis", "Zoonosis", "txt") + hcCampo("apnp.texto", "Notas", "area"),
+          hcCampo("apnp.inmunizaciones", "Inmunizaciones", "txt") + hcCampo("apnp.zoonosis", "Zoonosis", "txt") + hcCampo("apnp.texto", "Notas", "area", { aria: "Notas, " + hcSecNombre("apnp") }),
         app: () => hcEstSel("app.estado") +
           hcLista("app.cronicos", "Enfermedades crónicas", [{ k: "texto", l: "Padecimiento" }, { k: "desde", l: "Desde (año)" }, { k: "tratamiento", l: "Tratamiento" }]) +
           hcLista("app.quirurgicos", "Quirúrgicos", HC_ANTEC) + hcLista("app.traumaticos", "Traumáticos", HC_ANTEC) +
           hcLista("app.transfusionales", "Transfusionales", HC_ANTEC) + hcLista("app.hospitalizaciones", "Hospitalizaciones previas", HC_ANTEC) +
-          '<div class="mini-label">Alergias</div>' + hcEstSel("app.alergias.estado") +
+          '<div class="mini-label">Alergias</div>' + hcEstSel("app.alergias.estado", "", "Alergias") +
           hcLista("app.alergias.items", "Alergias referidas", [{ k: "agente", l: "Agente" }, { k: "reaccion", l: "Reacción" }, { k: "gravedad", l: "Gravedad" }]) +
           hcLista("app.medicamentos", "Medicamentos actuales", [{ k: "nombre", l: "Medicamento" }, { k: "dosis", l: "Dosis" }, { k: "via", l: "Vía" }, { k: "frecuencia", l: "Frecuencia" }]) +
-          hcCampo("app.texto", "Notas", "area"),
+          hcCampo("app.texto", "Notas", "area", { aria: "Notas, " + hcSecNombre("app") }),
         ago: () => {
           if (hcGet("ago.estado") === "no aplica") return hcEstSel("ago.estado") + '<p class="cfg-help">Marcado como «No aplica». Cambia el estado para capturar antecedentes gineco-obstétricos.</p>';
           return hcEstSel("ago.estado") + hcGrid([
             hcCampo("ago.menarca", "Menarca (años)", "num"), hcCampo("ago.ritmo", "Ritmo menstrual", "txt"), hcCampo("ago.fum", "FUM", "date"), hcCampo("ago.ivsa", "IVSA (años)", "num"),
             hcCampo("ago.g", "Gestas", "num"), hcCampo("ago.p", "Partos", "num"), hcCampo("ago.c", "Cesáreas", "num"), hcCampo("ago.a", "Abortos", "num"), hcCampo("ago.e", "Ectópicos", "num"),
             hcCampo("ago.menopausia", "Menopausia (años)", "num")
-          ]) + hcCampo("ago.mpf", "Método de planificación", "txt") + hcCampo("ago.citologia", "Citología cervical", "txt") + hcCampo("ago.mastografia", "Mastografía", "txt") + hcCampo("ago.texto", "Notas", "area");
+          ]) + hcCampo("ago.mpf", "Método de planificación", "txt") + hcCampo("ago.citologia", "Citología cervical", "txt") + hcCampo("ago.mastografia", "Mastografía", "txt") + hcCampo("ago.texto", "Notas", "area", { aria: "Notas, " + hcSecNombre("ago") });
         },
         padecimientoActual: () => hcEstSel("estadoSecciones.padecimientoActual", "padecimientoActual") + hcCampo("padecimientoActual.inicio", "Inicio", "txt") + hcCampo("padecimientoActual.texto", "Descripción", "area", { rows: 5 }),
         sistemas: () => {
@@ -8202,8 +8205,8 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
             RAHC.sistemas.map((s) => {
               const est = hcGet("sistemas." + s[0] + ".estado") || "no interrogado";
               return '<div class="hc-sis' + (est === "positivo" ? " is-pos" : "") + '"><div class="hc-sis-head"><strong>' + escapeHtml(s[1]) + "</strong></div>" +
-                hcEstSegHtml("sistemas." + s[0] + ".estado", "sistemas", "") +
-                hcCampo("sistemas." + s[0] + ".texto", "Detalle", "txt", { ph: "Hallazgos o síntomas..." }) + "</div>";
+                hcEstSegHtml("sistemas." + s[0] + ".estado", "sistemas", "", s[1]) +
+                hcCampo("sistemas." + s[0] + ".texto", "Detalle", "txt", { ph: "Hallazgos o síntomas...", aria: "Detalle, " + s[1] }) + "</div>";
             }).join("");
         },
         exploracion: () => {
@@ -8226,7 +8229,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
           { k: "certeza", l: "Certeza", t: "sel", opts: [["presuntivo", "Presuntivo"], ["confirmado", "Confirmado"]] }
         ]),
         plan: () => hcEstSel("estadoSecciones.plan", "plan") + hcCampo("plan.texto", "Plan", "area") + hcCampo("plan.estudios", "Estudios solicitados", "area", { rows: 2 }) + hcCampo("plan.interconsultas", "Interconsultas", "area", { rows: 2 }) + hcCampo("plan.tratamiento", "Tratamiento", "area"),
-        pronostico: () => hcEstSel("estadoSecciones.pronostico", "pronostico") + hcCampo("pronostico.vida", "Para la vida", "txt") + hcCampo("pronostico.funcion", "Para la función", "txt") + hcCampo("pronostico.texto", "Notas", "area", { rows: 2 }),
+        pronostico: () => hcEstSel("estadoSecciones.pronostico", "pronostico") + hcCampo("pronostico.vida", "Para la vida", "txt") + hcCampo("pronostico.funcion", "Para la función", "txt") + hcCampo("pronostico.texto", "Notas", "area", { rows: 2, aria: "Notas, " + hcSecNombre("pronostico") }),
         firma: () => {
           const m = hcMedicoEfectivo(hcDoc), imp = hcEsFirmaImportada(hcDoc);
           const ayuda = imp
@@ -8374,7 +8377,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = RAHC; }
         const wrap = selEl && selEl.closest ? selEl.closest(".hc-seg-wrap") : null;
         if (!wrap) return;
         const val = selEl.value;
-        wrap.querySelectorAll(".hc-seg-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.hcSegVal === val));
+        wrap.querySelectorAll(".hc-seg-btn").forEach((b) => { const on = b.dataset.hcSegVal === val; b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
         const sis = wrap.closest(".hc-sis");
         if (sis) sis.classList.toggle("is-pos", val === "positivo");
       }

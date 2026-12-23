@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../core/ra-scribe-1.2.css" />
   <link rel="stylesheet" href="../../core/ra-study-link-1.0.css" />
   <link rel="stylesheet" href="../../core/ra-hc-ui-1.0.css" />
-  <title>Anest Assist v1.31 — Guardia de Anestesiología (México)</title>
+  <title>Anest Assist v1.32 — Guardia de Anestesiología (México)</title>
   <script>
     (function () {
       try {
@@ -28,7 +28,7 @@
     })();
   </script>
   <style>
-    /* Anest Assist v1.31 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
+    /* Anest Assist v1.32 · Tema "Base44" (Núcleo Resident Assist), igual que MG, Cx, GyO, MI, Pedi, Psiq, Urg y Geri */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
       --text: #1b1814; --text-2: #3b352d; --muted: #6f685e; --muted-2: #716a5e;
@@ -356,7 +356,7 @@
     <div class="brand">
       <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true">
       <div style="min-width:0">
-        <div class="brand-title">Anest Assist <span class="badge accent">v1.31</span></div>
+        <div class="brand-title">Anest Assist <span class="badge accent">v1.32</span></div>
         <div class="brand-sub" id="top-subtitle">Anestesiología México · 100% Offline</div>
       </div>
     </div>
@@ -486,7 +486,7 @@
     <section id="tab-guardia" class="tab-panel" aria-label="Guardia, Estudios, SBAR, Rol y Pruebas">
       <div class="hero">
         <h1>Guardia Quirúrgica y Diagnóstico</h1>
-        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (100 pruebas).</p>
+        <p>Labs preoperatorios / Gasometría crítica, Vision IA, Historial (+ Fin de guardia), Entrega SBAR con iniciales, Rol de guardias y Autodiagnóstico (101 pruebas).</p>
       </div>
       <div class="subnav" id="guardia-subnav">
         <button class="chip-btn active" data-gview="labs">Labs y Gasometría</button>
@@ -494,13 +494,13 @@
         <button class="chip-btn" data-gview="sbar">SBAR Qx–UCPA</button>
         <button class="chip-btn" data-gview="hist">Historial / Fin guardia</button>
         <button class="chip-btn" data-gview="rol">Rol de guardias</button>
-        <button class="chip-btn" data-gview="tests">Pruebas (100)</button>
+        <button class="chip-btn" data-gview="tests">Pruebas (101)</button>
       </div>
       <div id="guardia-stage"></div>
     </section>
 
     <div class="foot-note">
-      Anest Assist v1.31 · Anestesiología (México) · Caché <code>anest-assist-v1.31</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
+      Anest Assist v1.32 · Anestesiología (México) · Caché <code>anest-assist-v1.32</code> · Worker <code>anest</code> · Validar con adscrito (<code>ANEST-VALIDAR.md</code>) · NOM-004 / NOM-006 / LFPDPPP / RIS Art. 29–30.
     </div>
   </main>
 
@@ -689,10 +689,10 @@
 
   const ANEST_CFG = {
     appId: "anest-assist",
-    version: "1.31",
+    version: "1.32",
     specialty: "anest",
     specialtyName: "Anestesiología (México)",
-    cacheName: "anest-assist-v1.31",
+    cacheName: "anest-assist-v1.32",
     prefix: "anest_",
     route: "apps/anest/"
   };
@@ -1578,7 +1578,7 @@
               <input type="checkbox" class="rx-m-chk" data-mid="${m.id}" ${sel.checked?"checked":""}/>
               <span><strong>${esc(m.nombre)}</strong> ${grpBadge}<br><span style="font-size:11.5px;color:var(--muted)">${esc(m.dosis)}</span></span>
             </label>
-            <input type="number" class="rx-m-qty" data-mid="${m.id}" value="${sel.qty}" min="1" max="10" style="width:56px;min-height:34px;padding:4px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--inset);text-align:center"/>
+            <input type="number" class="rx-m-qty" data-mid="${m.id}" aria-label="Cantidad a surtir de ${esc(m.nombre)}" value="${sel.qty}" min="1" max="10" style="width:56px;min-height:34px;padding:4px 6px;border-radius:8px;border:1px solid var(--line-2);background:var(--inset);text-align:center"/>
           </div>`;
         }).join("")}</div>
         <div id="rx-alerts"></div><div id="rx-preview" class="pre-box" style="margin-top:10px"></div>
@@ -2288,7 +2288,7 @@
     try { return JSON.parse(lsGet("rol_v1", "{}")); } catch (_) { return {}; }
   }
   function exportRolICS(rolObj, year, month) {
-    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.31//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anest Assist v1.32//ES-MX//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Rol Guardias Anestesiologia"];
     Object.entries(rolObj).forEach(([dateKey, tipo]) => {
       if (!tipo) return;
       const dClean = dateKey.replace(/-/g, "");
@@ -2621,7 +2621,7 @@
     } else if (activeGView === "vision") {
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title">Vision IA Anestesiológica (worker specialty: "anest")</div><div class="card-sub">ECG · Gasometría impresa · Curvas de monitor / Capnografía · Rx de tórax</div></div><span class="badge gold">IA Puente</span></div>
         <div class="res-box warn" style="margin-top:0;font-size:12px"><strong>Candado LFPDPPP:</strong> La foto no debe incluir nombre, expediente, CURP, NSS, fecha de nacimiento, teléfono, código de barras o QR. Al elegirla podrás recortarla; se envía solo el recorte (JPEG de máx. 1600 px, sin EXIF/GPS).</div>
-        <div class="field" style="margin-top:10px"><label>Modalidad de estudio</label><select id="vis-mode">
+        <div class="field" style="margin-top:10px"><label for="vis-mode">Modalidad de estudio</label><select id="vis-mode">
           <option value="ecg">ECG 12 derivaciones (ritmo, intervalos PR/QRS/QTc, isquemia)</option>
           <option value="gaso">Ticket de Gasometría (extracción y análisis ácido-base/lactato)</option>
           <option value="monitor">Curvas de Monitor / Capnografía / Espirometría</option>
@@ -2714,7 +2714,7 @@
         cells.push(`<button type="button" class="cal-cell ${cls} ${key===todayKey?'today':''}" data-rday="${key}"><span>${d}</span><strong>${val}</strong></button>`);
       }
       st.innerHTML = `<div class="card"><div class="card-hd"><div><div class="card-title" style="text-transform:capitalize">Rol de Guardias · ${esc(monthName)}</div><div class="card-sub">Toca un día para alternar: Vacío → G (Guardia) → P (Postguardia) → Q (Quirófano)</div></div>
-        <div style="display:flex;gap:4px"><button class="btn sm" id="rol-prev">◀</button><button class="btn sm" id="rol-next">▶</button></div></div>
+        <div style="display:flex;gap:4px"><button class="btn sm" id="rol-prev" aria-label="Mes anterior">◀</button><button class="btn sm" id="rol-next" aria-label="Mes siguiente">▶</button></div></div>
         <div class="kpi-grid"><div class="kpi"><div class="k">Guardias (G)</div><div class="v">${gCount}</div></div><div class="kpi"><div class="k">Post (P) / Qx (Q)</div><div class="v">${pCount} / ${qCount}</div></div></div>
         <div class="cal-grid" style="margin-bottom:4px;text-align:center;font-weight:700;font-size:11px;color:var(--muted)"><div>Do</div><div>Lu</div><div>Ma</div><div>Mi</div><div>Ju</div><div>Vi</div><div>Sa</div></div>
         <div class="cal-grid">${cells.join("")}</div>

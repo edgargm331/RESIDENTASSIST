@@ -269,7 +269,7 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           !Array.from(document.scripts).some((s) => !s.src && s.textContent.indexOf('await t("01. Configuración: prefijo ra_v1_enarm_') >= 0));
         await t("76. El pie muestra el total de casos y distingue los reactivos en revisión", () => {
           const pie = (document.querySelector(".app-foot") || {}).textContent || "";
-          return /v1\.21/.test(pie) && /779 casos/.test(pie) && /2,204 reactivos \(496 en revisión\)/.test(pie) && /1,146 perlas aprobadas/.test(pie);
+          return /v1\.22/.test(pie) && /779 casos/.test(pie) && /2,204 reactivos \(496 en revisión\)/.test(pie) && /1,146 perlas aprobadas/.test(pie);
         });
         await t("77. Hoy separa el banco aprobado de los volúmenes 6–10 opcionales", () => {
           renderHoy();
@@ -308,7 +308,17 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
               troncales.every((_, i) => items.filter((it) => S.D.volDe[it.c] === "vol" + (7 + i)).length === 20);
           } finally { store.removeItem(KE("incluir_beta_vol6_10")); }
         });
-        await t("81. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("81. Accesibilidad: en el simulacro todos los botones tienen nombre para lector de pantalla, también las flechas «Anterior» y «Siguiente»", () => {
+          const box = $("run-body"), previo = box.innerHTML;
+          try {
+            S.sim = nuevoSim("mini", armarSimulacro(S.D, "mini", 50, mulberry32(4)), 54); S.sim.i = 1; drawSim();
+            const nombre = (x) => (x.getAttribute("aria-label") || x.textContent).trim(), sx = (a) => box.querySelector('[data-sx="' + a + '"]');
+            const b = Array.from(box.querySelectorAll("button")), flechas = nombre(sx("prev")) === "Anterior" && nombre(sx("next")) === "Siguiente";
+            S.sim.i = S.sim.items.length - 1; drawSim();
+            return b.length > 7 && b.every(nombre) && flechas && nombre(sx("next")) === "Terminar" && !sx("next").hasAttribute("aria-label");
+          } finally { S.sim = null; box.innerHTML = previo; }
+        });
+        await t("82. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;

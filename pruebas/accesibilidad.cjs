@@ -4,7 +4,8 @@
 // Desde el lote 2 (20 dic 2026) también cuenta los campos sin etiqueta que ya están en la página pero NO se ven al abrir
 // (otras pestañas, hojas y modales): camposOcultosSinEtiqueta. No cuenta lo que está oculto a propósito para el lector
 // (dentro de aria-hidden="true" y fuera del teclado, p. ej. el selector detrás de los botones M/F) ni un campo de archivo
-// escondido por sí mismo, que se abre con su botón visible (y ese botón sí se revisa).
+// escondido por sí mismo, que se abre con su botón visible (y ese botón sí se revisa). Desde el lote 3 (22 dic 2026) una
+// etiqueta vacía o un puro símbolo («◀») ya no cuentan como nombre.
 // Compara contra pruebas/fixtures/accesibilidad-linea-base.json y falla si algo EMPEORA (las mejoras se celebran).
 // Uso:
 //   python -m http.server 8111            (en la raíz del repo)
@@ -44,14 +45,15 @@ function auditar() {
     if (el.tagName === 'INPUT' && el.value) return el.value;
     return '';
   };
-  const etiquetado = (el) => {
-    if (el.getAttribute('aria-label') || (el.getAttribute('aria-labelledby') && textoDe(el.getAttribute('aria-labelledby'))) || el.getAttribute('title')) return true;
-    if (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) return true;
-    return !!el.closest('label');
-  };
+  // Un nombre sirve si trae al menos una letra, un número o un emoji (VoiceOver dice «sol», «píldora»…): «◀» o una etiqueta
+  // vacía no le dicen nada a quien escucha.
+  const seOye = (x) => /[\p{L}\p{N}\p{Emoji_Presentation}\uFE0F]/u.test(x || '');
+  const textoEtiqueta = (l) => { if (!l) return ''; const c = l.cloneNode(true); c.querySelectorAll('input, select, textarea, option').forEach((x) => x.remove()); return c.textContent; };
+  const etiquetado = (el) => seOye(el.getAttribute('aria-label')) || (!!el.getAttribute('aria-labelledby') && seOye(textoDe(el.getAttribute('aria-labelledby')))) || seOye(el.getAttribute('title')) ||
+    (!!el.id && seOye(textoEtiqueta(document.querySelector(`label[for="${CSS.escape(el.id)}"]`)))) || seOye(textoEtiqueta(el.closest('label')));
   const desc = (el) => (el.id ? `#${el.id}` : `${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : ''}`);
   const controles = [...document.querySelectorAll('button, a[href], [role="button"], input[type="button"], input[type="submit"]')].filter(visible);
-  const sinNombre = controles.filter((el) => !nombre(el));
+  const sinNombre = controles.filter((el) => !seOye(nombre(el)));
   // Fuera del lector a propósito: dentro de aria-hidden="true" y además fuera del teclado (tabindex -1) o sin verse, o un campo de
   // archivo escondido por sí mismo (se abre con su botón). Un campo visible y enfocable dentro de aria-hidden SÍ cuenta: es un error.
   const fueraDelLector = (el) => (!!el.closest('[aria-hidden="true"]') && (el.tabIndex < 0 || !visible(el))) || (el.type === 'file' && getComputedStyle(el).display === 'none');

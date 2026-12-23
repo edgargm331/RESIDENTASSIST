@@ -1,7 +1,7 @@
-// Ritmo v1.3 — integrado a Resident Assist (residentassist.app/apps/ritmo/), diseño propio
+// Ritmo v1.4 — integrado a Resident Assist (residentassist.app/apps/ritmo/), diseño propio
 const $ = s => document.querySelector(s);
 
-const RITMO_CFG = { version: '1.3', cacheName: 'ritmo-v1.3' };
+const RITMO_CFG = { version: '1.4', cacheName: 'ritmo-v1.4' };
 const RAR = (window.RARitmo && /^1\./.test(window.RARitmo.version)) ? window.RARitmo : null;
 window.RITMO_CFG = RITMO_CFG;
 
@@ -1446,12 +1446,12 @@ function tick() {
   }
 }
 
-// ---------- Autodiagnóstico determinístico (20 pruebas) ----------
+// ---------- Autodiagnóstico determinístico (21 pruebas) ----------
 async function runSelfTests() {
   const tests = [];
   const t = (name, fn) => tests.push([name, fn]);
 
-  t('01. RITMO_CFG.cacheName === "ritmo-v1.3"', () => RITMO_CFG.cacheName === 'ritmo-v1.3' && RITMO_CFG.version === '1.3');
+  t('01. RITMO_CFG.cacheName === "ritmo-v1.4"', () => RITMO_CFG.cacheName === 'ritmo-v1.4' && RITMO_CFG.version === '1.4');
 
   t('02. store usa el prefijo compartido ra_v1_ritmo_', () => {
     const probe = '__selftest_' + Date.now();
@@ -1597,6 +1597,11 @@ async function runSelfTests() {
   t("20. v1.3 Accesibilidad: los campos de nombre de sus hojas (actividad, rutina y escena) tienen nombre para lector de pantalla (no se ven al abrir)", () => {
     const esperado = {"fTitle": "Nombre de la actividad", "rName": "Nombre de la rutina", "sName": "Nombre de la escena"};
     return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute('aria-label') === esperado[id]; });
+  });
+
+  t("21. v1.4 Accesibilidad: el interruptor «En cualquier momento» de la actividad dice su nombre al lector de pantalla", () => {
+    const el = document.getElementById('fAnytime');
+    return !!el && el.type === 'checkbox' && el.getAttribute('aria-label') === 'En cualquier momento';
   });
 
   const results = [];

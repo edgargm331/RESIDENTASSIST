@@ -10,7 +10,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     const t = (name, cond, detail = "") => res.push({ name, pass: Boolean(cond), detail });
 
     // A. Configuración, Aislamiento y Caché (5)
-    t("01. CACHE_NAME === 'anest-assist-v1.31'", ANEST_CFG.cacheName === "anest-assist-v1.31");
+    t("01. CACHE_NAME === 'anest-assist-v1.32'", ANEST_CFG.cacheName === "anest-assist-v1.32");
     t("02. Worker specialty === 'anest'", ANEST_CFG.specialty === "anest");
     t("03. Prefijo localStorage === 'anest_' (sin colisión tyo_)", ANEST_CFG.prefix === "anest_");
     t("04. Ruta publicada === 'apps/anest/'", ANEST_CFG.route === "apps/anest/");
@@ -103,7 +103,7 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
     t("46. v1.1: perfil, puente y tema compartidos con Resident Assist (ra_v1_*); lo clínico sigue en anest_",
       RA_SHARED_MAP.medico === "ra_v1_med_nombre" && RA_SHARED_MAP.cedula === "ra_v1_med_cedula" && RA_SHARED_MAP.proxy_url === "ra_v1_proxy_url" &&
       RA_SHARED_MAP.theme === "ra_v1_theme" && !RA_SHARED_MAP.fichas_v1 && !RA_SHARED_MAP.history && !RA_SHARED_MAP.rol_v1 && !RA_SHARED_MAP.cedula_esp &&
-      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.31");
+      raPick("Dra. Nueva", "Viejo", "") === "Dra. Nueva" && raPick("", "Viejo", "") === "Viejo" && raPick(null, null, "x") === "x" && ANEST_CFG.version === "1.32");
     t("45. Validador de respaldo rechaza app ajena (app !== 'anest-assist')", validateBackupEnvelope({ app: "tyo-assist", iv: "x", salt: "y", ct: "z" }) === false && validateBackupEnvelope({ app: "anest-assist", iv: "x", salt: "y", ct: "z" }) === true);
     t("47. v1.2: interfaz homologada — nav sin emoji con simbolos existentes, marca sin texto 'An' y SOS presente", (() => {
       const navOk = Array.from(document.querySelectorAll(".bottom-nav .nav-btn .ico")).every((ico) => {
@@ -731,6 +731,29 @@ window.RA_SELFTEST["anest"] = function (__raAmbito) {
       /* Sin volver a llamarla aquí: si faltara el candado, eso mismo provocaría la cadena sin fin que se corrige. */
       const src = String(runDeterministicTests);
       return pruebasEnCurso !== null && typeof pruebasEnCurso.then === "function" && src.indexOf("if (pruebasEnCurso) return pruebasEnCurso;") !== -1;
+    })());
+    t("101. v1.32 Accesibilidad: «Modalidad de estudio» (Vision IA), las flechas del rol y la cantidad a surtir de cada medicamento de la receta tienen nombre para lector de pantalla", (function () {
+      const prevF = lsGet("fichas_v1", null), prevA = lsGet("ficha_active_id", null), prevRx = activeRxView;
+      const vistaPrevia = document.querySelector("#guardia-subnav .chip-btn.active");
+      let vision = false, rol = false, cantidades = false;
+      try {
+        document.querySelector('#guardia-subnav [data-gview="vision"]').click();
+        const l = document.querySelector('label[for="vis-mode"]');
+        vision = !!l && !!$("vis-mode") && l.textContent.trim() === "Modalidad de estudio";
+        document.querySelector('#guardia-subnav [data-gview="rol"]').click();
+        rol = $("rol-prev").getAttribute("aria-label") === "Mes anterior" && $("rol-next").getAttribute("aria-label") === "Mes siguiente";
+        lsSet("fichas_v1", JSON.stringify([{ id: "px_a11y", ini: "A.B.", sala: "Qx-1", edad: 45, sexo: "M", peso: 75, talla: 170, cr: 0.9, isDemo: false }]));
+        lsSet("ficha_active_id", "px_a11y");
+        renderRxTab("receta");
+        const c = [...document.querySelectorAll("#rx-stage .rx-m-qty")].map((x) => x.getAttribute("aria-label") || "");
+        cantidades = c.length === RX_CATALOG.length && c.every((x, i) => x === "Cantidad a surtir de " + RX_CATALOG[i].nombre) && new Set(c).size === c.length;
+      } finally {
+        if (prevF === null) localStorage.removeItem(ANEST_CFG.prefix + "fichas_v1"); else lsSet("fichas_v1", prevF);
+        if (prevA === null) localStorage.removeItem(ANEST_CFG.prefix + "ficha_active_id"); else lsSet("ficha_active_id", prevA);
+        renderRxTab(prevRx);
+        if (vistaPrevia) vistaPrevia.click();
+      }
+      return vision && rol && cantidades;
     })());
     return res;
   };

@@ -1396,6 +1396,43 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
           ["v1.24 Accesibilidad: la nota, la propuesta de la IA y el buscador de plantillas tienen nombre para lector de pantalla (no se ven al abrir)", () => {
             const esperado = {"nota-output": "Nota clínica generada", "ai-diff-proposed": "Propuesta de la IA", "mg-tpl-q": "Buscar plantilla por padecimiento, fármaco o CIE-10"};
             return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
+          }],
+          ["v1.25 Accesibilidad: en la Historia clínica cada estado dice de qué aparato o sección es y cuál está marcado, y ningún campo ni botón repite nombre", () => {
+            const rawHc = localStorage.getItem(HC_KEY), sF = fichas, sA = activeFichaId, sAb = hcAbiertos, hadOpen = $("modal-hc").classList.contains("open");
+            try {
+              fichas = [{ id: "ra-test-lector", nombre: "Ana López", edad: 50, sexo: "F", expiresAt: Date.now() + 3600000 }];
+              hcAbrir("ra-test-lector");
+              const f = $("hc-form"), EST = "sistemas.respiratorio.estado";
+              /* dos renglones en una lista y uno en cada una de las demás */
+              ["app.cronicos"].concat([...f.querySelectorAll("[data-hc-add]")].map((b) => b.dataset.hcAdd)).forEach((l) => f.querySelector('[data-hc-add="' + l + '"]').click());
+              const nombre = (el) => (el.getAttribute("aria-label") || (el.tagName === "BUTTON" ? el.textContent : el.closest("label").firstChild.textContent)).trim();
+              const sinRepetir = (sel) => {
+                const n = [...f.querySelectorAll(sel)].filter((el) => !el.closest('[aria-hidden="true"]')).map(nombre);
+                return n.length > 0 && n.every(Boolean) && new Set(n).size === n.length;
+              };
+              const boton = (v) => f.querySelector('[data-hc-seg-path="' + EST + '"][data-hc-seg-val="' + v + '"]');
+              const marcado = () => [...boton("negado").parentElement.children].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.getAttribute("aria-label")).join();
+              const antes = marcado();
+              boton("positivo").click();
+              const despues = marcado();
+              f.querySelector('[data-hc-sis-all="negado"]').click();
+              const grupos = [...f.querySelectorAll('.hc-seg[role="group"]')].map((g) => g.getAttribute("aria-label"));
+              return antes === "Pendiente, Respiratorio" && despues === "Positivo, Respiratorio" && marcado() === despues &&
+                grupos.length === RAHC.sistemas.length + 11 && grupos.every(Boolean) && new Set(grupos).size === grupos.length &&
+                grupos.includes("Respiratorio") && grupos.includes("Estado de esta sección: Antecedentes heredofamiliares") && grupos.includes("Estado de esta sección: Alergias") &&
+                nombre(f.querySelector('[data-hc="sistemas.respiratorio.texto"]')) === "Detalle, Respiratorio" &&
+                nombre(f.querySelector('[data-hc="app.cronicos.1.texto"]')) === "Padecimiento, Enfermedades crónicas 2" &&
+                nombre(f.querySelector('[data-hc-del="app.cronicos"][data-i="1"]')) === "Quitar, Enfermedades crónicas 2" &&
+                sinRepetir("input, select, textarea") && sinRepetir("button");
+            } finally {
+              clearTimeout(hcTimer);
+              $("modal-hc").classList.toggle("open", hadOpen);
+              hcAbiertos = sAb; hcDoc = null; hcFichaId = null; hcSucio = false; $("hc-form").innerHTML = "";
+              if ($("hc-nav")) $("hc-nav").innerHTML = "";
+              hcMensaje("", "");
+              fichas = sF; activeFichaId = sA;
+              if (rawHc === null) localStorage.removeItem(HC_KEY); else localStorage.setItem(HC_KEY, rawHc);
+            }
           }]
         ];
         return tests;

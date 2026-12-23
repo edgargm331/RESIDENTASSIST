@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.10</span></h1>
+        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.11</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para tu examen">—</button>
@@ -504,9 +504,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (81 pruebas)</h4>
+              <h4>Autodiagnóstico (82 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, los bloques con candado, la bolsa de descanso, la calificación, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (81)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (82)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -514,7 +514,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.10</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.11</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original en inglés con referencias de ciencias básicas y guías clínicas de EE. UU. No sustituye el juicio clínico. No está afiliado ni avalado por la FSMB ni el NBME (USMLE® es marca registrada de ambos). Las preguntas son originales: no provienen del examen real ni de bancos comerciales. Los bancos se encuentran en revisión clínica. Las referencias externas requieren conexión.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -528,7 +528,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">USMLE Assist v1.10 · Offline · Bancos en revisión clínica</div>
+    <div class="app-foot">USMLE Assist v1.11 · Offline · Bancos en revisión clínica</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -661,7 +661,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const USMLE_CFG = { id: "usmle", version: "1.10", cacheName: "usmle-v1.10", prefix: "ra_v1_usmle_", tests: 81, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
+    const USMLE_CFG = { id: "usmle", version: "1.11", cacheName: "usmle-v1.11", prefix: "ra_v1_usmle_", tests: 82, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
     window.USMLE_CFG = USMLE_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.USMLESchema || null;
@@ -1485,7 +1485,7 @@
       const sel = sim.resp[sim.i], ultimo = sim.i + 1 >= fin;
       h += vinetaHtml(e.c) + '<div class="card" style="margin-top:12px">' + (e.c.reactivos.length > 1 ? '<div class="q-meta">PARTE ' + (e.n + 1) + " DE " + e.c.reactivos.length + " DEL CASO</div>" : "") + '<div class="q-ask" lang="en">' + esc(e.r.pregunta) + "</div>";
       e.r.opciones.forEach((o, j) => { h += '<button type="button" class="opt' + (sel === j ? " sel" : "") + '" data-sop="' + j + '"><b>' + LETRAS[j] + '</b><span lang="en">' + esc(o) + "</span></button>"; });
-      h += '</div><div class="btn-trio"><button type="button" class="btn btn-secondary" data-sx="prev"' + (sim.i <= ini ? " disabled" : "") + '><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="btn btn-secondary' + (sim.flags[sim.i] ? " flag-on" : "") + '" data-sx="flag" aria-pressed="' + !!sim.flags[sim.i] + '"><svg class="ic"><use href="#i-flag"/></svg>' + (sim.flags[sim.i] ? "Marcada" : "Marcar") + '</button><button type="button" class="btn btn-primary" data-sx="next">' + (ultimo ? (sim.bloque < sim.bloques ? "Cerrar bloque" : "Terminar") : '<svg class="ic"><use href="#i-right"/></svg>') + "</button></div>";
+      h += '</div><div class="btn-trio"><button type="button" class="btn btn-secondary" data-sx="prev"' + (sim.i <= ini ? " disabled" : "") + ' aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="btn btn-secondary' + (sim.flags[sim.i] ? " flag-on" : "") + '" data-sx="flag" aria-pressed="' + !!sim.flags[sim.i] + '"><svg class="ic"><use href="#i-flag"/></svg>' + (sim.flags[sim.i] ? "Marcada" : "Marcar") + '</button><button type="button" class="btn btn-primary" data-sx="next"' + (ultimo ? (sim.bloque < sim.bloques ? ">Cerrar bloque" : ">Terminar") : ' aria-label="Siguiente"><svg class="ic"><use href="#i-right"/></svg>') + "</button></div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="mapa"><svg class="ic"><use href="#i-grid"/></svg>Mapa del bloque</button><button type="button" class="btn btn-danger" data-sx="terminar">Terminar examen</button></div>';
       let resB = 0; for (let k = ini; k < fin; k++) if (sim.resp[k] != null) resB++;
       h += '<div class="bar"><i style="width:' + pct(resB, fin - ini) + '%"></i></div></div>';
@@ -1897,6 +1897,7 @@
           get "agregar"() { return agregar; },
           get "agregarPerla"() { return agregarPerla; },
           get "armarSimulacro"() { return armarSimulacro; },
+          get "drawSim"() { return drawSim; },
           get "avanzarTiempo"() { return avanzarTiempo; },
           get "bancoPrueba"() { return bancoPrueba; },
           get "barajar"() { return barajar; },

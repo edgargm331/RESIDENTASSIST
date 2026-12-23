@@ -509,9 +509,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (81 pruebas)</h4>
+              <h4>Autodiagnóstico (82 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la calificación y la curva de fatiga, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (81)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (82)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -519,7 +519,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.21</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.22</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original con referencias a guías nacionales e internacionales y, cuando corresponde, a normas mexicanas. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los casos marcados «En revisión» están pendientes de aprobación clínica.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -533,7 +533,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.21 · Offline · 779 casos · 2,204 reactivos (496 en revisión) · 1,146 perlas aprobadas</div>
+    <div class="app-foot">ENARM Assist v1.22 · Offline · 779 casos · 2,204 reactivos (496 en revisión) · 1,146 perlas aprobadas</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -666,7 +666,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.21", cacheName: "enarm-v1.21", prefix: "ra_v1_enarm_", tests: 81, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.22", cacheName: "enarm-v1.22", prefix: "ra_v1_enarm_", tests: 82, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -1366,7 +1366,7 @@
       const [ini, fin] = rangoBloque(sim), sel = sim.resp[sim.i];
       h += vinetaHtml(e.c) + '<div class="card" style="margin-top:12px"><div class="q-meta">PREGUNTA ' + (e.n + 1) + " DE " + e.c.reactivos.length + ' DEL CASO</div><div class="q-ask">' + esc(e.r.pregunta) + "</div>";
       e.r.opciones.forEach((o, j) => { h += '<button type="button" class="opt' + (sel === j ? " sel" : "") + '" data-sop="' + j + '"><b>' + LETRAS[j] + "</b><span>" + esc(o) + "</span></button>"; });
-      h += '</div><div class="btn-trio"><button type="button" class="btn btn-secondary" data-sx="prev"' + (sim.i <= ini ? " disabled" : "") + '><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="btn btn-secondary' + (sim.flags[sim.i] ? " flag-on" : "") + '" data-sx="flag" aria-pressed="' + !!sim.flags[sim.i] + '"><svg class="ic"><use href="#i-flag"/></svg>' + (sim.flags[sim.i] ? "Dudoso" : "Marcar") + '</button><button type="button" class="btn btn-primary" data-sx="next">' + (sim.i + 1 >= fin && (sim.bloques !== 2 || sim.bloque === 2) ? "Terminar" : '<svg class="ic"><use href="#i-right"/></svg>') + "</button></div>";
+      h += '</div><div class="btn-trio"><button type="button" class="btn btn-secondary" data-sx="prev"' + (sim.i <= ini ? " disabled" : "") + ' aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="btn btn-secondary' + (sim.flags[sim.i] ? " flag-on" : "") + '" data-sx="flag" aria-pressed="' + !!sim.flags[sim.i] + '"><svg class="ic"><use href="#i-flag"/></svg>' + (sim.flags[sim.i] ? "Dudoso" : "Marcar") + '</button><button type="button" class="btn btn-primary" data-sx="next"' + (sim.i + 1 >= fin && (sim.bloques !== 2 || sim.bloque === 2) ? ">Terminar" : ' aria-label="Siguiente"><svg class="ic"><use href="#i-right"/></svg>') + "</button></div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="mapa"><svg class="ic"><use href="#i-grid"/></svg>Mapa</button><button type="button" class="btn btn-danger" data-sx="terminar">Terminar</button></div>';
       h += '<div class="bar"><i style="width:' + pct(Object.keys(sim.resp).length, sim.items.length) + '%"></i></div></div>';
       box.innerHTML = h;
@@ -1743,6 +1743,7 @@
           get "agregar"() { return agregar; },
           get "agregarPerla"() { return agregarPerla; },
           get "armarSimulacro"() { return armarSimulacro; },
+          get "drawSim"() { return drawSim; },
           get "avanzarTiempo"() { return avanzarTiempo; },
           get "bancoPrueba"() { return bancoPrueba; },
           get "barajar"() { return barajar; },
