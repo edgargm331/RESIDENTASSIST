@@ -12,6 +12,6 @@ paths:
   - **C (urg):** `KEYS`, `lsGet/lsSet`, `raDoctorGet/Set`, `getAiConfig`, `raRolUrg`; pruebas con `check("NN. …")` en `runDeterministicTests()`.
   - **D (geri):** `KEYS`, `getDocProfile`, `raAiGet`, `raRolGeri`; pruebas en `runSelfTests()`.
   - **E (anest):** `ANEST_CFG`, `lsGet/lsSet` con `RA_SHARED_MAP`; pruebas `t("NN. …")`, expuestas en `window.ANEST_SELF_TEST`.
-  - **tyo:** copia exacta de la TyO publicada en `edgargm331/tyoassist`; no se edita aquí.
+  - **tyo:** la fuente vigente es `apps/tyo/` y se cambia aquí con su parche (`herramientas/parches/patch_tyo_vNN.py`, o el del lote si el cambio toca varias apps), como las demás; la TyO original (`tyoassistx.edgargm331.workers.dev`) queda solo como respaldo del médico. `TYO_CFG`, claves `tyo_*` para siempre (`tyo_fichas_v2`; el puente en `tyo_proxy_url` y `tyo_proxy_token`); sus peticiones de texto van sin especialidad, idénticas al v31, y el Escriba manda `specialty: "tyo"`; pruebas con `addTest(nombre, ok, detalle)` en `selftest.js`.
 - Al subir versión: textos visibles, configuración de la app, `CACHE_NAME` en `sw.js`, contador de pruebas (título, botón y comentarios) y la tarjeta de `SPECIALTIES` en el `index.html` de la raíz.
 - La paleta Base44 se toma de `apps/mg/index.html` (variables de `body` claro y `body.dark`).
