@@ -13,7 +13,8 @@ const temasCxR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx
 const temasCxR2 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r2-b' + n + '.json'));
 const temasCxR3 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r3-b' + n + '.json'));
 const temasCxR4 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/cx-r4-b' + n + '.json'));
-const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4, ...temasCxR1, ...temasCxR2, ...temasCxR3, ...temasCxR4];
+const temasGyoR1 = [1,2,3,4,5,6,7].flatMap(n => require('../apps/study/galeria/gyo-r1-b' + n + '.json'));
+const temas = [...temasR1, ...temasR2, ...temasR3, ...temasR4, ...temasMiR1, ...temasMiR2, ...temasMiR3, ...temasMiR4, ...temasCxR1, ...temasCxR2, ...temasCxR3, ...temasCxR4, ...temasGyoR1];
 
 test('Biblioteca ordena por relevancia y busca cada término de forma independiente', () => {
   assert.equal(buscar(temas, 'ORTOPEDICA  historia')[0].tema.slug, 'evaluacion-historia-ortopedica');
@@ -73,6 +74,13 @@ test('Biblioteca ordena por relevancia y busca cada término de forma independie
   assert.equal(buscar(temas, 'NSQIP Clavien-Dindo CCI')[0].tema.slug, 'cx-r4-b5-indicadores-calidad-nsqip');
   assert.equal(buscar(temas, 'CONSORT-NPT STROCSS SCARE')[0].tema.slug, 'cx-r4-b6-redaccion-publicacion-consort-strocss');
   assert.equal(buscar(temas, 'CMCG certificacion recertificacion')[0].tema.slug, 'cx-r4-b7-certificacion-cmcg-proyeccion');
+  assert.equal(buscar(temas, 'DeLancey Okabayashi Latzko')[0].tema.slug, 'gyo-r1-b1-anatomia-pelvis-perine');
+  assert.equal(buscar(temas, 'Leopold Zhang partograma')[0].tema.slug, 'gyo-r1-b2-mecanica-trabajo-parto');
+  assert.equal(buscar(temas, 'Bakri TANN Codigo Mater')[0].tema.slug, 'gyo-r1-b3-hpp-codigo-mater-r1');
+  assert.equal(buscar(temas, 'PALM-COEIN FIGO sangrado uterino')[0].tema.slug, 'gyo-r1-b4-sangrado-uterino-palm-coein');
+  assert.equal(buscar(temas, 'Hadlock DBP biometria fetal')[0].tema.slug, 'gyo-r1-b5-biometria-fetal-basica');
+  assert.equal(buscar(temas, 'Misgav-Ladach Robson cesarea')[0].tema.slug, 'gyo-r1-b6-operacion-cesarea-primaria');
+  assert.equal(buscar(temas, 'NOM-046 violencia sexual profilaxis')[0].tema.slug, 'gyo-r1-b7-atencion-violencia-sexual-nom046');
   assert.deepEqual(buscar(temas, '¿?()'), []);
   assert.deepEqual(buscar(temas, 'Sinsentidoxzy'), []);
   assert(coincide('Trauma básico de extremidad superior', 'superior trauma'));
