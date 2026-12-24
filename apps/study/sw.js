@@ -3,7 +3,7 @@
    y con la app abierta (mensaje COMPLETAR). En un solo bloque pasaba de los 5 minutos que da el navegador y la versión nueva nunca entraba.
    Mientras falten lecciones se conserva la edición anterior, y sin internet se usa esa.
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.38";
+const CACHE_NAME = "study-v1.39";
 const VIDEO_CACHE = "study-videos-v1";
 const CORE_ASSETS = [
   "./",

@@ -40,6 +40,10 @@ const capitulo = (pg, i, tope = 30000) => pg.evaluate(async ([i, tope]) => {
     ok('Primera visita: el video arranca', r > 0, r + ' s'); const c = await capitulo(pg, 2); ok('Primera visita: el capítulo salta', c.espera >= 0, JSON.stringify(c));
   }
   await pg.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 120000 });
+  if (puede) {
+    const otro = await b.newContext({ viewport: { width: 390, height: 844 } }), p2 = await otro.newPage(); await p2.goto(base + '#mod=tyo&tema=trauma-expuestas'); await abrirClase(p2);
+    const c = await capitulo(p2, 3, 40000); ok('Primera visita: tocar un capítulo sin haber reproducido también salta', c.espera >= 0, JSON.stringify(c)); await otro.close();
+  }
   const tramo = (slug, rango) => pg.evaluate(async ([slug, rango]) => { const t0 = performance.now(), r = await fetch('./galeria/' + slug + '.mp4', { headers: { Range: rango } }), n = (await r.arrayBuffer()).byteLength; return { estado: r.status, n, rango: r.headers.get('Content-Range'), ms: Math.round(performance.now() - t0) }; }, [slug, rango]);
   const s1 = await tramo('r2-dep-menisco-lca', 'bytes=0-1'); ok('El tramo que pide el iPhone llega antes que el video completo', s1.estado === 206 && s1.n === 2 && /^bytes 0-1\/\d+$/.test(s1.rango) && s1.ms < 3000, JSON.stringify(s1));
   await pg.goto(base + '#mod=tyo&tema=r2-ped2-pevac'); await pg.reload(); await abrirClase(pg);

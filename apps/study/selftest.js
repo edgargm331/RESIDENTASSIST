@@ -386,6 +386,18 @@ window.RA_SELFTEST["study"] = function (__raAmbito) {
           return /async function videoPorPartes\(/.test(sw) && /return videoPorPartes\(descarga, /.test(sw) && sw.includes('"Content-Range": "bytes " + desde') &&
             !/waitUntil\(cachearVideoVerificado/.test(sw);
         });
+        await t("81. v1.39 En la primera visita, tocar un capítulo antes de reproducir también salta", async () => {
+          const caja = document.createElement("details"); caja.open = true;
+          caja.innerHTML = '<summary></summary><video></video><button type="button" data-cap-t="90"></button>';
+          const v = caja.querySelector("video"); let cargas = 0, listo = 0;
+          Object.defineProperties(v, { readyState: { get: () => listo }, seekable: { get: () => ({ length: 1, end: () => 0 }) }, isConnected: { get: () => true } });
+          v.load = () => { cargas++; }; v.play = async () => {}; v.scrollIntoView = () => {};
+          activarClase({ slug: "prueba-capitulo", video: { version: 4 } }, v);
+          caja.querySelector("button").click();
+          listo = 1; v.dispatchEvent(new Event("loadedmetadata"));
+          await new Promise((f) => setTimeout(f, 60));
+          return cargas === (navigator.serviceWorker?.controller ? 1 : 0);
+        });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {
         detenerAudio();
