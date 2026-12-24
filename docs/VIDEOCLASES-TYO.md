@@ -1,4 +1,4 @@
-# Videoclases TyO: 100 de 140 en edición nueva
+# Videoclases TyO: 105 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -143,11 +143,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **100.** Artrodesis y artroplastia de tobillo
 
 ### R3 · Bloque 7 · Rehabilitación, Bioética e Investigación (Nivel R3)
-- [ ] **101.** Rehabilitación ortopédica integral y órtesis/prótesis
-- [ ] **102.** Manejo perioperatorio avanzado (ERAS en ortopedia)
-- [ ] **103.** Metodología de la investigación y bioestadística (nivel R3)
-- [ ] **104.** Seguridad del paciente en cirugía ortopédica
-- [ ] **105.** Bioética clínica y comunicación
+- [x] **101.** Rehabilitación ortopédica integral y órtesis/prótesis
+- [x] **102.** Manejo perioperatorio avanzado (ERAS en ortopedia)
+- [x] **103.** Metodología de la investigación y bioestadística (nivel R3)
+- [x] **104.** Seguridad del paciente en cirugía ortopédica
+- [x] **105.** Bioética clínica y comunicación
 
 ### R4 · Bloque 1 · Cirugía de Revisión de Artroplastia de Cadera y Rodilla
 - [ ] **106.** Evaluación de la artroplastia dolorosa

@@ -1,1027 +1,484 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.923
-Lees un artículo de registro de artroplastias que compara dos copas
+00:00:00.700 --> 00:00:05.139
+Este vástago reduce las revisiones, veinticinco por ciento.
 
-00:00:04.923 --> 00:00:09.552
-acetabulares a 10 años con curvas de Kaplan-Meier (Log-Rank p =
+00:00:05.139 --> 00:00:08.161
+La p es de cero punto cero dos.
 
-00:00:09.552 --> 00:00:14.402
-0.03) y un metaanálisis cuyo Forest plot muestra un RR de 0.78 (IC
+00:00:08.161 --> 00:00:13.391
+Y no sirve. Al terminar esta clase, vas a poder explicar por qué,
 
-00:00:14.402 --> 00:00:19.105
-95 %: 0.59–1.04) con heterogeneidad I² = 78 %: ¿qué significa un
+00:00:13.391 --> 00:00:17.707
+con el artículo en la mano. Sin fórmulas, y sin miedo.
 
-00:00:19.105 --> 00:00:23.881
-dato censurado en Kaplan-Meier, es estadísticamente significativo
+00:00:19.967 --> 00:00:22.260
+Investigación, y bioestadística.
 
-00:00:23.881 --> 00:00:27.261
-ese metaanálisis y qué indica una I² tan alta?
+00:00:24.100 --> 00:00:27.313
+Primero, dos gráficas que vas a ver toda tu vida:
 
-00:00:27.261 --> 00:00:31.817
-Un cirujano ortopedista sin lectura crítica queda a merced del
+00:00:27.313 --> 00:00:30.631
+la curva de supervivencia, y el bosque.
 
-00:00:31.817 --> 00:00:35.785
-último folleto comercial que le dejan en el quirófano.
+00:00:30.631 --> 00:00:35.069
+Luego, cómo saber si un resultado le importa a tu paciente.
 
-00:00:35.785 --> 00:00:40.194
-En el R3 necesitas dominar la bioestadística real de nuestra
+00:00:35.069 --> 00:00:38.620
+Y al final, tu tesis, y los trucos de los que venden.
 
-00:00:40.194 --> 00:00:45.044
-especialidad: cómo leer una curva de supervivencia de implantes de
+00:00:40.083 --> 00:00:42.631
+Una curva que baja, escalón por escalón.
 
-00:00:45.044 --> 00:00:49.526
-Kaplan-Meier, cómo descifrar en diez segundos un Forest plot,
+00:00:43.667 --> 00:00:48.383
+Esta es una curva de Kaplan-Meier. Empieza en cien por ciento:
 
-00:00:49.526 --> 00:00:54.302
-por qué un valor p pequeño no siempre implica beneficio clínico y
+00:00:48.383 --> 00:00:51.266
+todas las prótesis, en su lugar.
 
-00:00:54.302 --> 00:00:56.874
-cómo llevar tu tesis a buen puerto.
+00:00:51.266 --> 00:00:53.638
+Cada escalón es una falla.
 
-00:00:57.454 --> 00:01:01.211
-Empecemos por la herramienta insignia de los registros de prótesis:
+00:00:53.638 --> 00:00:57.248
+Cada rayita es un paciente que salió, sin haber fallado:
 
-00:01:01.211 --> 00:01:04.799
-las curvas de Kaplan-Meier, el concepto de datos censurados y la
+00:00:57.248 --> 00:01:01.980
+se mudó, se murió con su prótesis bien, o se acabó el estudio.
 
-00:01:04.799 --> 00:01:06.482
-trampa del riesgo competitivo.
+00:01:01.980 --> 00:01:04.429
+Se llama dato censurado.
 
-00:01:06.902 --> 00:01:10.418
-El análisis de supervivencia evalúa el tiempo transcurrido hasta
+00:01:04.429 --> 00:01:07.235
+Y mira siempre los números de abajo.
 
-00:01:10.418 --> 00:01:13.220
-que ocurre un evento binario definido (por ejemplo,
+00:01:07.235 --> 00:01:10.936
+Si al final quedan catorce, ese pedazo ya no dice mucho.
 
-00:01:13.220 --> 00:01:16.901
-revisión quirúrgica de una artroplastia por aflojamiento o muerte).
+00:01:11.900 --> 00:01:15.679
+Pero tiene una trampa, sobre todo en los mayores.
 
-00:01:17.101 --> 00:01:19.887
-A diferencia de una proporción simple de fracasos,
+00:01:15.679 --> 00:01:19.888
+Si el paciente se muere, su prótesis ya no puede fallar.
 
-00:01:19.887 --> 00:01:23.620
-el método de KAPLAN-MEIER aprovecha la información de pacientes con
+00:01:19.888 --> 00:01:25.143
+Kaplan-Meier hace como que sigue vivo, y por eso, infla las fallas.
 
-00:01:23.620 --> 00:01:25.514
-tiempos de seguimiento desiguales.
+00:01:25.143 --> 00:01:28.345
+La incidencia acumulada sí cuenta la muerte.
 
-00:01:25.954 --> 00:01:29.660
-Concepto clave de DATO CENSURADO (censura por la derecha): ocurre
+00:01:28.345 --> 00:01:30.875
+Los registros grandes ya presentan las dos.
 
-00:01:29.660 --> 00:01:33.422
-cuando un paciente llega al final del estudio sin haber sufrido el
+00:01:31.833 --> 00:01:34.295
+¿Y para comparar dos curvas?
 
-00:01:33.422 --> 00:01:36.899
-evento (implante intacto), se pierde durante el seguimiento o
+00:01:34.295 --> 00:01:37.981
+La prueba de Log-Rank te dice si son distintas.
 
-00:01:36.899 --> 00:01:40.490
-fallece por otra causa sin falla protésica; en la curva aparece
+00:01:37.981 --> 00:01:44.014
+El modelo de Cox hace lo mismo, pero ajusta por la edad, el peso, y lo demás.
 
-00:01:40.490 --> 00:01:44.025
-como una marca vertical (&#x27;tick&#x27;) y sale del denominador en los
+00:01:44.014 --> 00:01:47.934
+Y te da un hazard ratio: cuánto más, o cuánto menos riesgo.
 
-00:01:44.025 --> 00:01:46.818
-intervalos posteriores sin contarse como fracaso.
+00:01:49.250 --> 00:01:51.836
+Muchos estudios, y una sola respuesta.
 
-00:01:47.258 --> 00:01:51.329
-La prueba estadística no paramétrica estándar para comparar dos o
+00:01:52.900 --> 00:01:57.366
+Un metaanálisis junta varios estudios, y los dibuja así.
 
-00:01:51.329 --> 00:01:55.526
-más curvas de Kaplan-Meier es la prueba de LOG-RANK (p &lt;0.05 indica
+00:01:57.366 --> 00:02:02.672
+Cada cuadro es un estudio. Entre más grande, más pesa.
 
-00:01:55.526 --> 00:01:57.781
-diferencia global entre las curvas).
+00:02:02.672 --> 00:02:06.091
+La línea que lo atraviesa es su margen de error.
 
-00:01:57.981 --> 00:02:02.557
-Cuando se requiere ajustar por múltiples covariables confusoras
+00:02:06.091 --> 00:02:10.555
+Esta línea, la del uno, quiere decir: da lo mismo.
 
-00:02:02.557 --> 00:02:07.424
-(edad, IMC, sexo, diagnóstico) se utiliza el modelo de regresión de
+00:02:10.555 --> 00:02:17.315
+Y el rombo es la suma de todos. Si toca la línea del uno, no es significativo.
 
-00:02:07.424 --> 00:02:12.217
-riesgos proporcionales de COX, que arroja un Hazard Ratio (HR) con
+00:02:17.315 --> 00:02:20.217
+Con eso, lees un bosque en diez segundos.
 
-00:02:12.217 --> 00:02:14.542
-intervalo de confianza del 95 %.
+00:02:21.167 --> 00:02:26.782
+Pero antes, ¿se podían sumar? Eso lo dice la I cuadrada.
 
-00:02:14.982 --> 00:02:19.147
-Trampa metodológica crucial en registros ortopédicos (artroplastias
+00:02:26.782 --> 00:02:30.545
+Menos de veinticinco: los estudios se parecen.
 
-00:02:19.147 --> 00:02:22.629
-en ancianos): el método de Kaplan-Meier asume censura no
+00:02:30.545 --> 00:02:34.537
+De veinticinco, a cincuenta: más o menos.
 
-00:02:22.629 --> 00:02:26.670
-informativa y tiende a SOBREESTIMAR la tasa acumulada de revisión
+00:02:34.537 --> 00:02:40.367
+Más de cincuenta, a setenta y cinco: estás sumando peras, con manzanas.
 
-00:02:26.670 --> 00:02:30.773
-en poblaciones añosas donde la muerte del paciente impide observar
+00:02:40.367 --> 00:02:45.588
+Entonces, usan efectos aleatorios, y deben explicar por qué son tan distintos.
 
-00:02:30.773 --> 00:02:33.882
-futuras revisiones (riesgo competitivo); por ello,
+00:02:46.533 --> 00:02:53.255
+Cada punto es un estudio. Si están parejos, a los dos lados del embudo, bien.
 
-00:02:33.882 --> 00:02:36.182
-los registros modernos (NJR, AOANJRR,
+00:02:53.255 --> 00:02:56.431
+Pero si falta una esquina, sospecha.
 
-00:02:36.182 --> 00:02:39.912
-Sueco) complementan Kaplan-Meier con funciones de incidencia
+00:02:56.431 --> 00:02:59.849
+Ahí iban los estudios chicos, que no encontraron nada,
 
-00:02:39.912 --> 00:02:43.145
-acumulada (CIF / modelo de Fine-Gray) que consideran
+00:02:59.849 --> 00:03:04.075
+y se quedaron en un cajón. Se llama sesgo de publicación.
 
-00:02:43.145 --> 00:02:45.259
-la muerte como evento competitivo.
+00:03:05.033 --> 00:03:09.235
+Y cuidado: la palabra metaanálisis no lo hace bueno.
 
-00:02:45.699 --> 00:02:49.397
-Al leer una curva de Kaplan-Meier, verifica siempre la tabla
+00:03:09.235 --> 00:03:13.023
+Si suma estudios malos, el resultado es malo.
 
-00:02:49.397 --> 00:02:53.465
-inferior de &#x27;pacientes en riesgo&#x27; (&#x27;number at risk&#x27;): si al año 10
+00:03:13.023 --> 00:03:17.973
+Busca que esté registrado desde antes, en PROSPERO, y que siga la guía PRISMA.
 
-00:02:53.465 --> 00:02:57.594
-quedan muy pocos pacientes en riesgo (&lt;20–30), el tramo final de la
+00:03:19.483 --> 00:03:21.647
+La p no sabe nada de tu paciente.
 
-00:02:57.594 --> 00:03:01.662
-curva tiene intervalos de confianza amplísimos y escasa precisión.
+00:03:22.700 --> 00:03:28.383
+Cuatro mil pacientes. El robot, contra la cirugía de siempre.
 
-00:03:02.102 --> 00:03:06.041
-Pasemos a las revisiones sistemáticas y metaanálisis: cómo leer el
+00:03:28.383 --> 00:03:31.572
+El robot gana por dos punto cuatro puntos, con una p
 
-00:03:06.041 --> 00:03:09.204
-rombo del Forest plot, la heterogeneidad I cuadrada y
+00:03:31.572 --> 00:03:36.367
+de cero punto cero cero tres. Significativo.
 
-00:03:09.204 --> 00:03:10.457
-el gráfico de embudo.
+00:03:36.367 --> 00:03:40.640
+Pero el paciente empieza a notar algo, a partir de diez.
 
-00:03:10.877 --> 00:03:14.141
-Un metaanálisis combina estadísticamente los resultados de
+00:03:40.640 --> 00:03:45.015
+Con cuatro mil personas, cualquier diferencia, por chiquita que sea,
 
-00:03:14.141 --> 00:03:17.855
-múltiples estudios primarios que responden la misma pregunta PICO,
+00:03:45.015 --> 00:03:46.374
+sale significativa.
 
-00:03:17.855 --> 00:03:21.625
-aumentando el poder estadístico y la precisión del estimador global
+00:03:47.333 --> 00:03:49.697
+Apréndete dos siglas.
 
-00:03:21.625 --> 00:03:25.339
-(Nivel I de evidencia cuando agrupa ensayos clínicos aleatorizados
+00:03:49.697 --> 00:03:53.740
+MCID: lo mínimo que el paciente nota.
 
-00:03:25.339 --> 00:03:28.771
-homogéneos de alta calidad; ¡pero un metaanálisis de estudios
+00:03:53.740 --> 00:03:58.587
+Y PASS: a partir de dónde, él dice, así ya estoy bien.
 
-00:03:28.771 --> 00:03:32.485
-observacionales sesgados sigue teniendo evidencia de baja certeza:
+00:03:58.587 --> 00:04:02.056
+No es lo mismo sentirse un poco mejor, que sentirse bien.
 
-00:03:32.485 --> 00:03:34.623
-&#x27;basura que entra, basura que sale&#x27;!).
+00:04:03.000 --> 00:04:07.557
+El folleto dice: cincuenta por ciento menos infecciones.
 
-00:03:35.063 --> 00:03:39.351
-Lectura rápida y exacta de un FOREST PLOT: cada estudio se grafica
+00:04:07.557 --> 00:04:10.656
+Pregunta, ¿de cuánto, a cuánto?
 
-00:03:39.351 --> 00:03:43.638
-como un cuadrado (cuyo tamaño refleja su peso estadístico) cruzado
+00:04:10.656 --> 00:04:13.475
+De cuatro, a dos por ciento.
 
-00:03:43.638 --> 00:03:47.665
-por una línea horizontal (su intervalo de confianza del 95 %),
+00:04:13.475 --> 00:04:16.460
+Son dos menos, de cada cien.
 
-00:03:47.665 --> 00:03:50.264
-y al pie aparece un ROMBO que representa
+00:04:16.460 --> 00:04:20.975
+Divide uno, entre cero punto cero dos: cincuenta.
 
-00:03:50.264 --> 00:03:52.018
-el efecto combinado global.
+00:04:20.975 --> 00:04:25.580
+Tienes que tratar a cincuenta pacientes, para evitar una infección.
 
-00:03:52.218 --> 00:03:56.839
-La línea vertical central es la línea de NO EFECTO (valor 1.0 para
+00:04:25.580 --> 00:04:27.507
+Ese es el número que importa.
 
-00:03:56.839 --> 00:04:00.270
-Odds Ratio, Riesgo Relativo y Hazard Ratio; valor
+00:04:28.467 --> 00:04:33.092
+Hay dos maneras de equivocarte. Ver una diferencia que no existe:
 
-00:04:00.270 --> 00:04:02.301
-0 para Diferencia de Medias).
+00:04:33.092 --> 00:04:37.123
+es el error alfa, y se acepta un cinco por ciento.
 
-00:04:02.501 --> 00:04:08.067
-Regla de oro: si el IC 95 % del rombo CRUZA la línea de no efecto,
+00:04:37.123 --> 00:04:42.135
+O no ver una que sí existe: es el error beta, y se acepta un veinte.
 
-00:04:08.067 --> 00:04:13.213
-el resultado NO es estadísticamente significativo (p &gt;=0.05).
+00:04:42.135 --> 00:04:46.166
+Casi siempre, pasa por juntar pocos pacientes.
 
-00:04:13.653 --> 00:04:20.042
-La heterogeneidad entre estudios (variabilidad real más allá del
+00:04:46.166 --> 00:04:49.139
+Por eso, se busca un poder de ochenta por ciento.
 
-00:04:20.042 --> 00:04:26.731
-azar) se cuantifica con el estadístico I² de Higgins (0 % a 100 %):
+00:04:50.450 --> 00:04:54.458
+No la escoge el estadístico. La escoge tu variable.
 
-00:04:26.731 --> 00:04:32.222
-&lt;25 % baja, 25–50 % moderada, &gt;50–75 % sustancial/alta.
+00:04:55.500 --> 00:04:57.610
+¿Qué estás comparando?
 
-00:04:32.422 --> 00:04:36.659
-Ante heterogeneidad importante (&gt;50 %) debe emplearse un modelo de
+00:04:57.610 --> 00:05:05.658
+Sí, o no: se infectó, o no. Chi cuadrada. Y si son muy pocos, Fisher.
 
-00:04:36.659 --> 00:04:40.960
-EFECTOS ALEATORIOS (en lugar de efectos fijos) y explorar subgrupos
+00:05:05.658 --> 00:05:10.888
+Un número, con distribución normal, en dos grupos: t de Student.
 
-00:04:40.960 --> 00:04:44.876
-o metarregresión para explicar por qué difieren los estudios.
+00:05:10.888 --> 00:05:16.309
+Un número que no es normal, como casi todas las escalas: U de Mann-Whitney.
 
-00:04:45.316 --> 00:04:48.904
-El sesgo de publicación (tendencia a publicar estudios con
+00:05:16.309 --> 00:05:21.793
+El mismo paciente, antes, y después: t pareada, o Wilcoxon.
 
-00:04:48.904 --> 00:04:52.740
-resultados positivos y engavetar estudios negativos) se evalúa
+00:05:21.793 --> 00:05:25.180
+Y el tiempo, hasta que algo falla: Kaplan-Meier.
 
-00:04:52.740 --> 00:04:56.761
-visualmente mediante el FUNNEL PLOT (gráfico de embudo: efecto vs
+00:05:26.483 --> 00:05:30.952
+A veces, nadie quiso engañarte. Pero el estudio te engaña.
 
-00:04:56.761 --> 00:05:00.906
-precisión/tamaño muestral): un embudo simétrico sugiere bajo sesgo;
+00:05:32.000 --> 00:05:35.152
+Un estudio se tuerce de cuatro maneras.
 
-00:05:00.906 --> 00:05:04.865
-un embudo asimétrico con &#x27;hueco&#x27; en una esquina inferior sugiere
+00:05:35.152 --> 00:05:39.552
+Selección: los casos fáciles, a la técnica nueva.
 
-00:05:04.865 --> 00:05:08.639
-estudios pequeños negativos no publicados (confirmable con la
+00:05:39.552 --> 00:05:45.126
+Medición: el que mide, sabe qué prótesis tiene, y ve lo que quiere ver.
 
-00:05:08.639 --> 00:05:09.690
-prueba de Egger).
+00:05:45.126 --> 00:05:49.820
+Desgaste: se perdió más de veinte por ciento de los pacientes.
 
-00:05:10.130 --> 00:05:14.253
-Toda revisión sistemática y metaanálisis riguroso debe registrarse
+00:05:49.820 --> 00:05:52.511
+¿Y si se fueron los que quedaron mal?
 
-00:05:14.253 --> 00:05:18.127
-prospectivamente en PROSPERO antes de iniciar la extracción de
+00:05:52.511 --> 00:05:57.677
+Y confusión: un tercero escondido. No era la placa.
 
-00:05:18.127 --> 00:05:22.312
-datos y reportarse siguiendo la lista de verificación PRISMA 2020 y
+00:05:57.677 --> 00:06:00.024
+Es que los de la otra placa, fumaban.
 
-00:05:22.312 --> 00:05:25.373
-la evaluación de riesgo de sesgo (RoB 2 para ECA,
+00:06:00.967 --> 00:06:04.226
+Y una regla de oro, en los ensayos.
 
-00:05:25.373 --> 00:05:29.434
-ROBINS-I/Newcastle-Ottawa para observacionales) más certeza de la
+00:06:04.226 --> 00:06:08.384
+Cada paciente se analiza en el grupo que le tocó en el sorteo.
 
-00:05:29.434 --> 00:05:30.684
-evidencia con GRADE.
+00:06:08.384 --> 00:06:12.402
+Aunque a la mitad, haya cambiado, y se haya operado.
 
-00:05:31.124 --> 00:05:34.798
-Ahora resolvamos la confusión más común de la literatura médica:
+00:06:12.402 --> 00:06:17.875
+Si lo mueves, el sorteo ya no sirvió. Eso se llama intención de tratar.
 
-00:05:34.798 --> 00:05:38.530
-significancia estadística frente a diferencia mínima clínicamente
+00:06:19.383 --> 00:06:22.760
+Si llegas a cuarto año sin protocolo, ya vas tarde.
 
-00:05:38.530 --> 00:05:40.769
-importante y número necesario a tratar.
+00:06:23.800 --> 00:06:26.842
+Cinco pasos, y en este orden.
 
-00:05:41.189 --> 00:05:44.901
-Un error frecuente al interpretar artículos ortopédicos es
+00:06:26.842 --> 00:06:30.184
+Una pregunta concreta, que se pueda contestar con los pacientes
 
-00:05:44.901 --> 00:05:48.164
-confundir significancia estadística (valor p &lt;0.05,
+00:06:30.184 --> 00:06:31.830
+de tu hospital.
 
-00:05:48.164 --> 00:05:52.195
-probabilidad de observar ese resultado por azar si la hipótesis
+00:06:31.830 --> 00:06:35.159
+El tamaño de la muestra, antes de empezar.
 
-00:05:52.195 --> 00:05:56.354
-nula fuera cierta) con importancia clínica real para el paciente.
+00:06:35.159 --> 00:06:37.493
+La aprobación del comité.
 
-00:05:56.794 --> 00:06:00.560
-La Diferencia Mínima Clínicamente Importante (MCID,
+00:06:37.493 --> 00:06:42.353
+Una base de datos limpia, con números, y no con texto libre.
 
-00:06:00.560 --> 00:06:05.065
-Minimal Clinically Important Difference) define el cambio más
+00:06:42.353 --> 00:06:47.239
+Y las escalas, validadas en español. No las traduzcas tú.
 
-00:06:05.065 --> 00:06:09.865
-pequeño en una escala reportada por el paciente (PROMs como KOOS,
+00:06:48.200 --> 00:06:54.477
+Y esto te puede costar la carrera. Ni un solo nombre, en tu hoja de cálculo.
 
-00:06:09.865 --> 00:06:14.369
-IKDC, DASH, ODI o EVA) que el paciente percibe realmente como
+00:06:54.477 --> 00:07:01.288
+Ni el expediente, ni el número de afiliación. Un folio de estudio, y nada más.
 
-00:06:14.369 --> 00:06:17.987
-beneficioso (por ejemplo, ~10–15 puntos en DASH o
+00:07:01.288 --> 00:07:06.263
+Y sin la aprobación del comité de ética, no se abre ni un expediente.
 
-00:06:17.987 --> 00:06:19.317
-~1.5–2 cm en EVA).
+00:07:06.263 --> 00:07:07.882
+Aunque sea retrospectivo.
 
-00:06:19.517 --> 00:06:24.039
-Si un estudio enorme con 5,000 pacientes encuentra que una prótesis
+00:07:09.033 --> 00:07:15.554
+¿Y cómo lo escribes? Hay guías que te dicen, punto por punto, qué debe llevar.
 
-00:06:24.039 --> 00:06:27.347
-robótica mejora 2.1 puntos en KOOS con p = 0.001,
+00:07:15.554 --> 00:07:18.806
+CONSORT, para ensayos con sorteo.
 
-00:06:27.347 --> 00:06:31.262
-pero el MCID es 10 puntos, el hallazgo es estadísticamente
+00:07:18.806 --> 00:07:24.929
+STROBE, para los observacionales. Ahí cae casi cualquier tesis.
 
-00:06:31.262 --> 00:06:34.232
-significativo pero CLÍNICAMENTE IRRELEVANTE.
+00:07:24.929 --> 00:07:27.722
+PRISMA, para revisiones.
 
-00:06:34.672 --> 00:06:37.971
-El Estado de Síntomas Aceptable para el Paciente (PASS,
+00:07:27.722 --> 00:07:30.142
+Y CARE, para el reporte de un caso.
 
-00:06:37.971 --> 00:06:41.931
-Patient Acceptable Symptom State) complementa al MCID indicando el
+00:07:31.450 --> 00:07:35.863
+El truco no está en los números. Está en cuáles te enseñan.
 
-00:06:41.931 --> 00:06:45.950
-puntaje absoluto a partir del cual el paciente se siente satisfecho
+00:07:36.900 --> 00:07:38.242
+Así se pesca una p.
 
-00:06:45.950 --> 00:06:49.970
-con su estado actual (&#x27;sentirse bien&#x27; vs &#x27;sentirse un poco mejor&#x27;).
+00:07:38.242 --> 00:07:44.289
+Compara veinte cosas: la sangre, el dolor, el tiempo, los días de hospital.
 
-00:06:50.410 --> 00:06:55.561
-Para traducir riesgos absolutos a la práctica clínica diaria
+00:07:44.289 --> 00:07:48.919
+Por puro azar, una va a salir menor de cero punto cero cinco.
 
-00:06:55.561 --> 00:07:01.228
-utiliza el Número Necesario a Tratar (NNT = 1 / Reducción Absoluta
+00:07:48.919 --> 00:07:52.554
+Y esa es la que publican. Pregunta siempre:
 
-00:07:01.228 --> 00:07:06.980
-de Riesgo [RAR]): si un tratamiento baja las infecciones de 4 % a 2
+00:07:52.554 --> 00:07:55.524
+¿cuál era el desenlace principal, antes de empezar?
 
-00:07:06.980 --> 00:07:12.561
-% (RAR = 2 % = 0.02), el NNT es 1 / 0.02 = 50 (necesitas tratar a
+00:07:56.467 --> 00:07:58.696
+Y tres trucos más.
 
-00:07:12.561 --> 00:07:15.824
-50 pacientes para evitar 1 infección).
+00:07:58.696 --> 00:08:02.471
+Inventar la pregunta, después de ver la respuesta.
 
-00:07:16.024 --> 00:07:20.640
-Compara siempre el NNT frente al Número Necesario para Dañar (NNH)
+00:08:02.471 --> 00:08:06.821
+Escribir que es prometedor, cuando lo principal, no salió.
 
-00:07:20.640 --> 00:07:25.186
-y desconfía cuando un folleto comercial anuncia solo la Reducción
+00:08:06.821 --> 00:08:12.152
+Y el autor de adorno. Para firmar, hay que haber trabajado, revisado,
 
-00:07:25.186 --> 00:07:27.983
-Relativa de Riesgo (&#x27;50 % menos riesgo&#x27;)
+00:08:12.152 --> 00:08:16.228
+aprobado, y responder por el trabajo. Las cuatro.
 
-00:07:27.983 --> 00:07:29.942
-ocultando una RAR minúscula.
+00:08:17.167 --> 00:08:21.237
+Un vendedor, en tu sesión, con un metaanálisis.
 
-00:07:30.382 --> 00:07:34.019
-En el diseño de estudios: el Error Tipo I (alfa,
+00:08:21.237 --> 00:08:26.441
+Veinticinco por ciento menos revisiones. El margen va de cero punto cincuenta
 
-00:07:34.019 --> 00:07:39.021
-usualmente 0.05) es el falso positivo (rechazar una hipótesis nula
+00:08:26.441 --> 00:08:29.630
+y cuatro, a uno punto cero cinco.
 
-00:07:39.021 --> 00:07:43.871
-verdadera); el Error Tipo II (beta, usualmente 0.20) es el falso
+00:08:29.630 --> 00:08:36.058
+La I cuadrada, ochenta y uno. Y suma cuatro series, retrospectivas.
 
-00:07:43.871 --> 00:07:47.281
-negativo (no detectar una diferencia real por
+00:08:36.058 --> 00:08:41.773
+Además, mejora uno punto ocho puntos, con p de cero punto cero dos.
 
-00:07:47.281 --> 00:07:49.252
-falta de tamaño muestral).
+00:08:41.773 --> 00:08:43.713
+Pero se nota, desde diez.
 
-00:07:49.452 --> 00:07:54.322
-El PODER ESTADÍSTICO (1 − beta, meta &gt;=80 %) depende del tamaño de
+00:08:44.667 --> 00:08:48.075
+Tu jefe te pregunta: ¿cambiamos de vástago?
 
-00:07:54.322 --> 00:07:57.791
-la muestra, la magnitud del efecto buscado y la
+00:08:48.075 --> 00:08:51.939
+¿Sí, porque la p es de cero punto cero dos?
 
-00:07:57.791 --> 00:07:59.709
-variabilidad de los datos.
+00:08:51.939 --> 00:08:55.039
+¿Sí, porque es un metaanálisis?
 
-00:08:00.149 --> 00:08:03.356
-Revisemos la tabla rápida para elegir la prueba estadística
+00:08:55.039 --> 00:08:58.053
+¿O no, porque toca el uno, y no se nota?
 
-00:08:03.356 --> 00:08:06.670
-correcta en tu tesis y cómo identificar sesgos de confusión o
+00:09:03.453 --> 00:09:08.819
+La respuesta es la C. El margen toca el uno, los estudios no se parecen,
 
-00:08:06.670 --> 00:08:07.920
-pérdida de seguimiento.
+00:09:08.819 --> 00:09:10.536
+y el paciente no nota nada.
 
-00:08:08.340 --> 00:08:12.955
-La jerarquía clásica de niveles de evidencia (OCEBM / JBJS): Nivel
+00:09:11.800 --> 00:09:16.839
+En tu tesis comparas dos clavos, en ciento sesenta adultos mayores.
 
-00:08:12.955 --> 00:08:17.500
-I (ECA de alta calidad o revisión sistemática de ECA homogéneos),
+00:09:16.839 --> 00:09:22.796
+Treinta y cinco se murieron, con la fractura ya pegada. ¿Cómo los cuentas?
 
-00:08:17.500 --> 00:08:22.184
-Nivel II (estudios de cohorte prospectivos o ECA de menor calidad),
+00:09:22.796 --> 00:09:24.990
+¿Como fallas del clavo?
 
-00:08:22.184 --> 00:08:25.750
-Nivel III (estudios de casos y controles o cohortes
+00:09:24.990 --> 00:09:28.293
+¿Censurados, y con la muerte aparte?
 
-00:08:25.750 --> 00:08:30.155
-retrospectivas), Nivel IV (series de casos sin grupo control) y
+00:09:28.293 --> 00:09:29.280
+¿O los borras?
 
-00:08:30.155 --> 00:08:34.769
-Nivel V (opinión de expertos o estudios biomecánicos/cadavéricos).
+00:09:34.680 --> 00:09:39.266
+La respuesta es la B. Kaplan-Meier, y además, incidencia acumulada,
 
-00:08:35.209 --> 00:08:40.149
-Guía práctica rápida para elegir la prueba estadística en tu tesis:
+00:09:39.266 --> 00:09:40.716
+porque la muerte compite.
 
-00:08:40.149 --> 00:08:45.015
-1) Variables categóricas (ej. infección sí/no entre dos técnicas):
+00:09:41.967 --> 00:09:46.815
+Tres preguntas, para repasar. Un paciente muere de un infarto,
 
-00:08:45.015 --> 00:08:49.955
-Chi-cuadrada (o prueba exacta de Fisher si alguna celda esperada es
+00:09:46.815 --> 00:09:52.925
+a los siete años, con su prótesis perfecta. ¿Qué es, en la curva?
 
-00:08:49.955 --> 00:08:54.674
-&lt;5); 2) Variable continua con distribución NORMAL entre 2 grupos
+00:09:52.925 --> 00:09:55.004
+¿Un dato censurado?
 
-00:08:54.674 --> 00:08:59.467
-independientes: t de Student (o ANOVA si &gt;=3 grupos); 3) Variable
+00:09:55.004 --> 00:09:56.649
+¿Una falla?
 
-00:08:59.467 --> 00:09:04.186
-continua NO normal u ordinal entre 2 grupos independientes: U de
+00:09:56.649 --> 00:09:57.977
+¿O un dato que se borra?
 
-00:09:04.186 --> 00:09:08.683
-Mann-Whitney (o Kruskal-Wallis si &gt;=3 grupos); 4) Comparación
+00:10:03.377 --> 00:10:07.371
+Un dato censurado. Cuenta, hasta el año siete.
 
-00:09:08.683 --> 00:09:13.402
-pareada antes-después en el mismo paciente: t pareada (normal) o
+00:10:08.633 --> 00:10:12.199
+La infección baja de seis, a dos por ciento.
 
-00:09:13.402 --> 00:09:18.194
-Wilcoxon (no normal); y 5) Tiempo hasta un evento: Kaplan-Meier +
+00:10:12.199 --> 00:10:15.758
+¿A cuántos tienes que tratar, para evitar una?
 
-00:09:18.194 --> 00:09:20.259
-Log-Rank / regresión de Cox.
+00:10:15.758 --> 00:10:17.148
+¿A cuatro?
 
-00:09:20.699 --> 00:09:25.248
-Principales sesgos en investigación ortopédica: sesgo de selección
+00:10:17.148 --> 00:10:18.998
+¿A cincuenta?
 
-00:09:25.248 --> 00:09:28.211
-(asignar casos fáciles a la técnica nueva),
+00:10:18.998 --> 00:10:20.051
+¿O a veinticinco?
 
-00:09:28.211 --> 00:09:32.278
-sesgo de detección/medición (evaluador no cegado al tipo de
+00:10:25.451 --> 00:10:29.651
+A veinticinco. Uno, entre cero punto cero cuatro.
 
-00:09:32.278 --> 00:09:36.895
-prótesis), sesgo de desgaste (&#x27;attrition bias&#x27; cuando se pierde &gt;20
+00:10:30.900 --> 00:10:35.372
+Y la última. Una escala, que no tiene distribución normal,
 
-00:09:36.895 --> 00:09:41.375
-% del seguimiento, invalidando conclusiones) y SESGO DE CONFUSIÓN
+00:10:35.372 --> 00:10:39.811
+en dos grupos distintos. ¿Qué prueba usas?
 
-00:09:41.375 --> 00:09:45.510
-(una tercera variable asociada tanto a la exposición como al
+00:10:39.811 --> 00:10:41.558
+¿t de Student?
 
-00:09:45.510 --> 00:09:49.232
-desenlace, ej. edad o tabaquismo; se controla mediante
+00:10:41.558 --> 00:10:43.446
+¿U de Mann-Whitney?
 
-00:09:49.232 --> 00:09:51.920
-aleatorización en el diseño o regresión
+00:10:43.446 --> 00:10:44.565
+¿O chi cuadrada?
 
-00:09:51.920 --> 00:09:56.055
-multivariable/emparejamiento por propensión en el análisis).
+00:10:49.965 --> 00:10:51.090
+U de Mann-Whitney.
 
-00:09:56.495 --> 00:10:00.399
-En ensayos clínicos aleatorizados, el análisis por INTENCIÓN DE
+00:10:52.333 --> 00:10:54.748
+Llévate cinco ideas.
 
-00:10:00.399 --> 00:10:04.117
-TRATAR (ITT: analizar a cada paciente en el grupo al que fue
+00:10:54.748 --> 00:11:00.781
+Cada escalón es una falla. Cada rayita, uno que salió, sin fallar.
 
-00:10:04.117 --> 00:10:07.959
-aleatorizado originalmente, aunque haya cruzado al otro brazo)
+00:11:00.781 --> 00:11:04.672
+Si el rombo toca el uno, no hay diferencia clara.
 
-00:10:07.959 --> 00:10:11.988
-preserva el balance de la aleatorización y refleja la efectividad
+00:11:04.672 --> 00:11:09.672
+Primero pregunta si se nota. Después, mira la p.
 
-00:10:11.988 --> 00:10:15.582
-real en el mundo clínico (un análisis solo &#x27;por protocolo&#x27;
+00:11:09.672 --> 00:11:14.786
+Pregunta de cuánto, a cuánto, y saca el número necesario a tratar.
 
-00:10:15.582 --> 00:10:17.441
-introduce sesgo de selección).
+00:11:14.786 --> 00:11:18.637
+Y tu tesis: nunca sin comité, y nunca con nombres.
 
-00:10:17.881 --> 00:10:22.231
-Conoce las guías internacionales EQUATOR de reporte obligatorio
+00:11:20.033 --> 00:11:25.866
+En la próxima clase, seguridad del paciente: el error que nadie quiso cometer.
 
-00:10:22.231 --> 00:10:25.407
-según diseño: CONSORT (ensayos aleatorizados),
-
-00:10:25.407 --> 00:10:28.376
-STROBE (estudios observacionales: cohortes,
-
-00:10:28.376 --> 00:10:33.003
-casos-controles y transversales), PRISMA (revisiones sistemáticas y
-
-00:10:33.003 --> 00:10:37.284
-metaanálisis), STARD (estudios de pruebas diagnósticas) y CARE
-
-00:10:37.284 --> 00:10:38.595
-(reportes de caso).
-
-00:10:39.035 --> 00:10:43.216
-Bajemos a tierra con tu proyecto de R3: cómo estructurar una
-
-00:10:43.216 --> 00:10:47.815
-pregunta PICO viable, cumplir la NOM-012 ante el comité de ética y
-
-00:10:47.815 --> 00:10:50.045
-proteger la privacidad de datos.
-
-00:10:50.465 --> 00:10:54.217
-El tercer año es el punto de inflexión para la tesis de posgrado:
-
-00:10:54.217 --> 00:10:57.968
-llegar a R4 sin protocolo aprobado ni recolección avanzada genera
-
-00:10:57.968 --> 00:11:00.393
-estrés extremo y trabajos de baja calidad.
-
-00:11:00.593 --> 00:11:05.345
-Todo protocolo sólido arranca con una pregunta estructurada PICO
-
-00:11:05.345 --> 00:11:10.245
-(Población, Intervención/Exposición, Comparador, Desenlace/Outcome
-
-00:11:10.245 --> 00:11:14.998
-y Tiempo) que cumpla los criterios FINER (Factible, Interesante,
-
-00:11:14.998 --> 00:11:17.151
-Novedosa, Ética y Relevante).
-
-00:11:17.591 --> 00:11:21.108
-Errores que bloquean tesis de residentes: elegir una pregunta
-
-00:11:21.108 --> 00:11:24.971
-demasiado ambiciosa para el volumen real de pacientes del hospital,
-
-00:11:24.971 --> 00:11:28.834
-no calcular el tamaño de muestra a priori (resultando en un estudio
-
-00:11:28.834 --> 00:11:32.697
-sin poder estadístico) o recolectar variables desordenadas en texto
-
-00:11:32.697 --> 00:11:36.561
-libre en lugar de una base codificada numéricamente desde el día 1.
-
-00:11:37.001 --> 00:11:41.511
-Requisitos éticos y regulatorios obligatorios en México (Reglamento
-
-00:11:41.511 --> 00:11:45.685
-de la Ley General de Salud en Materia de Investigación para la
-
-00:11:45.685 --> 00:11:50.196
-Salud, NOM-012-SSA3-2012 y Declaración de Helsinki): NINGÚN estudio
-
-00:11:50.196 --> 00:11:54.033
-con pacientes o expedientes puede iniciar recolección sin
-
-00:11:54.033 --> 00:11:58.477
-aprobación formal del Comité de Investigación y Comité de Ética en
-
-00:11:58.477 --> 00:12:00.564
-Investigación (CEI) de la sede,
-
-00:12:00.564 --> 00:12:03.593
-consentimiento informado cuando corresponda y
-
-00:12:03.593 --> 00:12:07.902
-disociación/anonimización estricta de datos personales (LFPDPPP:
-
-00:12:07.902 --> 00:12:12.278
-jamás guardar nombres completos ni números de afiliación en hojas
-
-00:12:12.278 --> 00:12:14.500
-de cálculo personales o la nube).
-
-00:12:14.940 --> 00:12:19.183
-Buenas prácticas en manejo de datos: construir un diccionario de
-
-00:12:19.183 --> 00:12:23.427
-variables cerrado, respaldar periódicamente copias anonimizadas,
-
-00:12:23.427 --> 00:12:27.670
-usar un folio de estudio independiente del expediente y utilizar
-
-00:12:27.670 --> 00:12:32.112
-software reproducible (R, Jamovi, JASP, SPSS o Python) documentando
-
-00:12:32.112 --> 00:12:34.433
-cada paso del análisis estadístico.
-
-00:12:34.873 --> 00:12:39.273
-Si se emplean cuestionarios o escalas funcionales en español (KOOS,
-
-00:12:39.273 --> 00:12:43.672
-ODI, DASH, Constant, AOFAS), utilizar SIEMPRE versiones previamente
-
-00:12:43.672 --> 00:12:47.744
-validadas transculturalmente en español (evitando traducciones
-
-00:12:47.744 --> 00:12:49.517
-improvisadas no validadas).
-
-00:12:49.957 --> 00:12:52.878
-Cerramos abordando la lectura de registros nacionales,
-
-00:12:52.878 --> 00:12:56.178
-las prácticas cuestionables como el p-hacking y los criterios
-
-00:12:56.178 --> 00:12:57.151
-reales de autoría.
-
-00:12:57.571 --> 00:13:02.411
-Los registros nacionales de artroplastias (Reino Unido NJR,
-
-00:13:02.411 --> 00:13:05.200
-Australia AOANJRR, Suecia, EE. UU.
-
-00:13:05.400 --> 00:13:09.547
-AJRR) vigilan cientos de miles de implantes en el mundo real con
-
-00:13:09.547 --> 00:13:13.564
-&gt;95 % de captura, permitiendo detectar tempranamente implantes
-
-00:13:13.564 --> 00:13:17.582
-defectuosos (como ocurrió con las prótesis metal-metal de gran
-
-00:13:17.582 --> 00:13:19.914
-diámetro) mucho antes que las series
-
-00:13:19.914 --> 00:13:22.053
-pequeñas de centros individuales.
-
-00:13:22.493 --> 00:13:26.754
-Prácticas cuestionables de investigación que debes identificar al
-
-00:13:26.754 --> 00:13:31.080
-leer artículos y evitar en tu tesis: el &#x27;p-hacking&#x27; (hacer decenas
-
-00:13:31.080 --> 00:13:35.407
-de comparaciones múltiples sin corrección hasta pescar una p &lt;0.05
-
-00:13:35.407 --> 00:13:39.668
-por azar), el &#x27;HARKing&#x27; (formular la hipótesis después de ver los
-
-00:13:39.668 --> 00:13:43.863
-resultados) y el &#x27;spin&#x27; editorial (concluir en el resumen que un
-
-00:13:43.863 --> 00:13:46.944
-tratamiento es &#x27;prometedor&#x27; cuando el desenlace
-
-00:13:46.944 --> 00:13:48.976
-primario no fue significativo).
-
-00:13:49.416 --> 00:13:53.114
-Los cuatro criterios acumulativos de autoría del ICMJE
-
-00:13:53.114 --> 00:13:57.427
-(International Committee of Medical Journal Editors) exigen que
-
-00:13:57.427 --> 00:14:01.125
-TODO coautor haya: 1) Contribuido sustancialmente a la
-
-00:14:01.125 --> 00:14:05.575
-concepción/diseño o adquisición/análisis de datos; 2) Redactado o
-
-00:14:05.575 --> 00:14:10.094
-revisado críticamente el manuscrito; 3) Aprobado la versión final;
-
-00:14:10.094 --> 00:14:14.682
-y 4) Aceptado responsabilidad pública por la integridad del trabajo
-
-00:14:14.682 --> 00:14:18.380
-(la autoría honorífica o fantasma es una falta ética).
-
-00:14:18.820 --> 00:14:21.830
-Al presentar resultados en un congreso o tesis,
-
-00:14:21.830 --> 00:14:26.058
-reportar intervalos de confianza del 95 % y tamaños del efecto (no
-
-00:14:26.058 --> 00:14:30.286
-solo valores p aislados) y reconocer abiertamente las limitaciones
-
-00:14:30.286 --> 00:14:32.913
-del estudio demuestran madurez académica.
-
-00:14:33.353 --> 00:14:37.042
-La literatura científica es dinámica: contrastar cada recomendación
-
-00:14:37.042 --> 00:14:40.620
-nueva con ensayos aleatorizados replicados y guías independientes
-
-00:14:40.620 --> 00:14:42.877
-blinda tu práctica clínica frente a modas
-
-00:14:42.877 --> 00:14:45.024
-pasajeras financiadas por la industria.
-
-00:14:45.464 --> 00:14:48.062
-Vamos a ponerlo a prueba en un caso.
-
-00:14:48.062 --> 00:14:51.958
-Lectura crítica de un implante nuevo y diseño correcto
-
-00:14:51.958 --> 00:14:53.041
-de tesis de R3.
-
-00:14:53.461 --> 00:14:58.785
-En una sesión bibliográfica, un representante presenta un
-
-00:14:58.785 --> 00:15:05.044
-metaanálisis patrocinado sobre un nuevo vástago femoral que anuncia
-
-00:15:05.044 --> 00:15:09.902
-&#x27;25 % de reducción relativa de revisiones&#x27; (RR 0.75,
-
-00:15:09.902 --> 00:15:15.788
-IC 95 %: 0.54–1.05, I² = 81 %) y una mejora de 1.8 puntos en el
-
-00:15:15.788 --> 00:15:20.085
-Harris Hip Score (p = 0.02, MCID = 10 puntos),
-
-00:15:20.085 --> 00:15:24.849
-basado en 4 series retrospectivas no aleatorizadas.
-
-00:15:24.849 --> 00:15:30.081
-Tu jefe de servicio te pide tu evaluación crítica de R3.
-
-00:15:30.081 --> 00:15:33.444
-¿Cuál es tu conclusión metodológica?
-
-00:15:34.144 --> 00:15:39.344
-Primera opción. Evidencia insuficiente para cambiar de implante: el
-
-00:15:39.344 --> 00:15:42.294
-RR no es significativo (IC cruza 1.0),
-
-00:15:42.294 --> 00:15:47.107
-hay muy alta heterogeneidad (I² 81 %), la mejora en Harris Hip
-
-00:15:47.107 --> 00:15:52.075
-Score es clínicamente irrelevante (&lt;MCID) y proviene de estudios
-
-00:15:52.075 --> 00:15:54.559
-retrospectivos con posible sesgo
-
-00:15:54.979 --> 00:15:59.972
-Segunda opción. Adoptar inmediatamente el vástago porque p = 0.02
-
-00:15:59.972 --> 00:16:02.430
-en el Harris Hip Score y 25 % de
-
-00:16:02.430 --> 00:16:06.272
-reducción relativa demuestran superioridad clínica
-
-00:16:06.692 --> 00:16:11.349
-Opción 3. El estudio es Nivel I de evidencia automática porque
-
-00:16:11.349 --> 00:16:14.654
-tiene la palabra &#x27;metaanálisis&#x27; en el título
-
-00:16:16.904 --> 00:16:19.617
-Me quedo con la primera opción.
-
-00:16:19.617 --> 00:16:25.393
-Lectura crítica magistral: desmontas el &#x27;spin&#x27; comercial aplicando
-
-00:16:25.393 --> 00:16:29.856
-IC 95 %, I², MCID y nivel de evidencia en segundos.
-
-00:16:30.216 --> 00:16:34.157
-Caíste en tres trampas clásicas: un IC que cruza 1.0 no es
-
-00:16:34.157 --> 00:16:38.301
-significativo, 1.8 puntos no alcanzan el MCID y una reducción
-
-00:16:38.301 --> 00:16:41.902
-relativa sin significancia ni riesgo absoluto engaña.
-
-00:16:42.342 --> 00:16:46.472
-Error: un metaanálisis de series retrospectivas no alcanza Nivel I;
-
-00:16:46.472 --> 00:16:49.431
-la certeza de la evidencia depende de la calidad
-
-00:16:49.431 --> 00:16:51.033
-de los estudios primarios.
-
-00:16:51.473 --> 00:16:55.528
-Al terminar la sesión, avanzas en tu propia tesis de R3 comparando
-
-00:16:55.528 --> 00:16:59.584
-la supervivencia a 5 años libre de revisión de dos tipos de clavos
-
-00:16:59.584 --> 00:17:03.639
-cefalomedulares en 160 pacientes con fractura de cadera geriátrica
-
-00:17:03.639 --> 00:17:07.694
-(donde 35 pacientes fallecieron de causas cardiovasculares durante
-
-00:17:07.694 --> 00:17:10.398
-el seguimiento con la fractura consolidada).
-
-00:17:10.398 --> 00:17:13.347
-¿Qué método estadístico y qué pasos éticos debes
-
-00:17:13.347 --> 00:17:14.822
-planear en tu protocolo?
-
-00:17:15.522 --> 00:17:20.288
-Primera opción. Registrar el protocolo y obtener aprobación del
-
-00:17:20.288 --> 00:17:25.357
-Comité de Ética/Investigación (NOM-012), anonimizar los expedientes
-
-00:17:25.357 --> 00:17:29.897
-con folios, y analizar con curvas de Kaplan-Meier + Log-Rank
-
-00:17:29.897 --> 00:17:33.150
-complementadas con riesgo competitivo (CIF)
-
-00:17:33.150 --> 00:17:35.269
-por la mortalidad geriátrica
-
-00:17:35.689 --> 00:17:40.257
-Segunda opción. Contar a los 35 pacientes fallecidos como &#x27;falla
-
-00:17:40.257 --> 00:17:43.684
-del clavo&#x27; y usar una prueba t de Student simple
-
-00:17:43.684 --> 00:17:45.540
-sin registrar el protocolo
-
-00:17:45.960 --> 00:17:50.151
-Opción 3. Usar solo la lista de pacientes que acudieron a los 5
-
-00:17:50.151 --> 00:17:54.541
-años excluyendo a todos los demás y guardando nombres completos en
-
-00:17:54.541 --> 00:17:55.805
-una carpeta pública
-
-00:17:58.055 --> 00:18:02.171
-Me quedo con la primera opción. Diseño de tesis sobresaliente:
-
-00:18:02.171 --> 00:18:06.287
-cumple ética regulatoria, protege privacidad y elige el método
-
-00:18:06.287 --> 00:18:09.805
-exacto para supervivencia con mortalidad competitiva.
-
-00:18:10.165 --> 00:18:13.724
-Triple error: sin comité de ética no es publicable ni legal,
-
-00:18:13.724 --> 00:18:17.343
-contar muertes cardiovasculares como falla del implante sesga
-
-00:18:17.343 --> 00:18:20.071
-totalmente los resultados y la t de Student no
-
-00:18:20.071 --> 00:18:21.554
-analiza tiempo al evento.
-
-00:18:21.994 --> 00:18:26.433
-Genera sesgo severo de desgaste/selección e infringe la protección
-
-00:18:26.433 --> 00:18:27.778
-de datos personales.
-
-00:18:28.218 --> 00:18:32.323
-Tu protocolo es aprobado sin observaciones por el Comité de Ética e
-
-00:18:32.323 --> 00:18:36.367
-Investigación. Al año siguiente presentas un análisis riguroso con
-
-00:18:36.367 --> 00:18:40.166
-curvas de supervivencia e incidencia acumulada siguiendo guías
-
-00:18:40.166 --> 00:18:43.965
-STROBE, listo para titulación oportuna y publicación indexada.
-
-00:18:44.325 --> 00:18:50.857
-Un metaanálisis sobre fijación de fracturas de tobillo presenta un
-
-00:18:50.857 --> 00:18:57.191
-Forest plot con un Odds Ratio combinado de 0.74 (IC 95 %: 0.52 a
-
-00:18:57.191 --> 00:19:00.853
-1.06) y una heterogeneidad I² = 76 %.
-
-00:19:00.853 --> 00:19:04.416
-¿Cuál es la interpretación correcta?
-
-00:19:06.666 --> 00:19:12.646
-La diferencia NO es estadísticamente significativa (el IC 95 %
-
-00:19:12.646 --> 00:19:18.818
-cruza 1.0) y existe heterogeneidad sustancial entre los estudios
-
-00:19:18.818 --> 00:19:24.701
-incluidos. Todo IC 95 % de OR/RR que incluye el 1.0 carece de
-
-00:19:24.701 --> 00:19:29.137
-significancia estadística (p &gt;=0.05), e I² &gt;75
-
-00:19:29.137 --> 00:19:32.030
-% muestra gran heterogeneidad.
-
-00:19:32.390 --> 00:19:36.616
-En una curva de supervivencia de Kaplan-Meier de una prótesis total
-
-00:19:36.616 --> 00:19:40.652
-de cadera a 12 años, un paciente fallece de infarto a los 7 años
-
-00:19:40.652 --> 00:19:44.057
-con su prótesis funcionando perfectamente sin dolor ni
-
-00:19:44.057 --> 00:19:47.841
-aflojamiento. ¿Cómo se maneja este paciente en Kaplan-Meier?
-
-00:19:50.091 --> 00:19:53.955
-Se registra como dato censurado en el año 7 (contribuye hasta el
-
-00:19:53.955 --> 00:19:56.732
-año 7 y no se cuenta como falla del implante).
-
-00:19:56.732 --> 00:20:00.717
-En Kaplan-Meier los pacientes que mueren con el implante intacto o
-
-00:20:00.717 --> 00:20:04.581
-se pierden se censuran en su último tiempo observado (si bien en
-
-00:20:04.581 --> 00:20:08.143
-ancianos conviene analizar muerte como riesgo competitivo).
-
-00:20:08.503 --> 00:20:13.507
-Un protocolo de profilaxis antibiótica reduce la infección profunda
-
-00:20:13.507 --> 00:20:16.269
-en fracturas de tibia del 6 % al 2 %.
-
-00:20:16.269 --> 00:20:19.555
-¿Cuál es el Número Necesario a Tratar (NNT)?
-
-00:20:21.805 --> 00:20:32.504
-25 pacientes. Reducción Absoluta de Riesgo (RAR) = 6 % − 2 % = 4 %
-
-00:20:32.504 --> 00:20:37.043
-(0.04); NNT = 1 / 0.04 = 25.
-
-00:20:37.403 --> 00:20:41.581
-Al evaluar la calidad de un ensayo clínico aleatorizado en trauma
-
-00:20:41.581 --> 00:20:45.759
-ortopédico, observas que 18 % de los pacientes asignados a manejo
-
-00:20:45.759 --> 00:20:50.000
-conservador terminaron operándose, pero los autores los analizaron
-
-00:20:50.000 --> 00:20:52.893
-dentro de su grupo original asignado al azar.
-
-00:20:52.893 --> 00:20:56.170
-¿Cómo se llama este análisis y por qué es deseable?
-
-00:20:58.420 --> 00:21:02.773
-Análisis por intención de tratar (ITT); preserva el balance de la
-
-00:21:02.773 --> 00:21:05.585
-aleatorización y evita sesgo de selección.
-
-00:21:05.585 --> 00:21:10.005
-El análisis por intención de tratar (ITT) es el estándar de oro en
-
-00:21:10.005 --> 00:21:13.085
-ECA porque mantiene la equivalencia pronóstica
-
-00:21:13.085 --> 00:21:15.094
-lograda por la aleatorización.
-
-00:21:15.454 --> 00:21:18.942
-Un residente de R3 quiere iniciar hoy mismo la revisión
-
-00:21:18.942 --> 00:21:22.875
-retrospectiva de 120 expedientes para su tesis y guardar en su
-
-00:21:22.875 --> 00:21:26.300
-laptop personal una hoja de Excel con nombre completo,
-
-00:21:26.300 --> 00:21:29.599
-número de expediente y diagnóstico de cada paciente.
-
-00:21:29.599 --> 00:21:32.644
-¿Qué dos normas fundamentales está infringiendo?
-
-00:21:34.894 --> 00:21:40.336
-Debe obtener primero aprobación del Comité de Ética e Investigación
-
-00:21:40.336 --> 00:21:45.698
-(NOM-012-SSA3-2012) y anonimizar/disociar los datos personales sin
-
-00:21:45.698 --> 00:21:50.897
-guardar identificadores directos (LFPDPPP). Incluso los estudios
-
-00:21:50.897 --> 00:21:56.259
-retrospectivos requieren dictamen de Comité de Ética/Investigación
-
-00:21:56.259 --> 00:21:59.915
-y estricta anonimización de datos personales.
-
-00:22:00.275 --> 00:22:04.001
-Antes de cerrar, trata de explicarlo con tus propias palabras.
-
-00:22:04.421 --> 00:22:08.493
-Llévate esta caja de herramientas metodológicas: revisa siempre el
-
-00:22:08.493 --> 00:22:12.318
-número en riesgo en Kaplan-Meier, comprueba si el intervalo de
-
-00:22:12.318 --> 00:22:15.773
-confianza cruza la línea de no efecto en el Forest plot,
-
-00:22:15.773 --> 00:22:19.598
-exige superar el MCID antes de cambiar tu práctica y blinda tu
-
-00:22:19.598 --> 00:22:22.189
-tesis con comité de ética y anonimización.
-
-00:22:22.189 --> 00:22:24.102
-Resuelve el caso clínico ahora.
+00:11:25.866 --> 00:11:26.989
+Nos vemos ahí.
