@@ -1,4 +1,4 @@
-# Videoclases TyO: 95 de 140 en edición nueva
+# Videoclases TyO: 100 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -136,11 +136,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **95.** Principios de microcirugía y pie diabético reconstructivo
 
 ### R3 · Bloque 6 · Artroscopía Avanzada y Cirugía de Pie y Tobillo
-- [ ] **96.** Cirugía artroscópica avanzada de hombro
-- [ ] **97.** Cirugía artroscópica avanzada de rodilla y cadera
-- [ ] **98.** Deformidades del antepié
-- [ ] **99.** Patología del retropié y tobillo
-- [ ] **100.** Artrodesis y artroplastia de tobillo
+- [x] **96.** Cirugía artroscópica avanzada de hombro
+- [x] **97.** Cirugía artroscópica avanzada de rodilla y cadera
+- [x] **98.** Deformidades del antepié
+- [x] **99.** Patología del retropié y tobillo
+- [x] **100.** Artrodesis y artroplastia de tobillo
 
 ### R3 · Bloque 7 · Rehabilitación, Bioética e Investigación (Nivel R3)
 - [ ] **101.** Rehabilitación ortopédica integral y órtesis/prótesis
