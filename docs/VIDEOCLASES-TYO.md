@@ -1,4 +1,4 @@
-# Videoclases TyO: 85 de 140 en edición nueva
+# Videoclases TyO: 90 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -122,11 +122,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **85.** Trauma vertebral quirúrgico
 
 ### R3 · Bloque 4 · Oncología Ortopédica (Tumores Óseos y de Partes Blandas)
-- [ ] **86.** Principios de evaluación y biopsia en tumores musculoesqueléticos
-- [ ] **87.** Tumores óseos benignos y pseudotumorales
-- [ ] **88.** Tumores óseos malignos primarios
-- [ ] **89.** Sarcomas de partes blandas y enfermedad ósea metastásica
-- [ ] **90.** Reconstrucción oncológica
+- [x] **86.** Principios de evaluación y biopsia en tumores musculoesqueléticos
+- [x] **87.** Tumores óseos benignos y pseudotumorales
+- [x] **88.** Tumores óseos malignos primarios
+- [x] **89.** Sarcomas de partes blandas y enfermedad ósea metastásica
+- [x] **90.** Reconstrucción oncológica
 
 ### R3 · Bloque 5 · Cirugía de Mano, Muñeca y Microcirugía Básica
 - [ ] **91.** Neuropatías compresivas de miembro superior
