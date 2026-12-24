@@ -1,4 +1,4 @@
-# Videoclases TyO: 80 de 140 en edición nueva
+# Videoclases TyO: 85 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -115,11 +115,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **80.** Complicaciones de artroplastia primaria
 
 ### R3 · Bloque 3 · Cirugía de Columna Vertebral (Nivel R3)
-- [ ] **81.** Patología degenerativa lumbar
-- [ ] **82.** Patología degenerativa cervical
-- [ ] **83.** Deformidades de la columna
-- [ ] **84.** Infecciones y tumores de columna
-- [ ] **85.** Trauma vertebral quirúrgico
+- [x] **81.** Patología degenerativa lumbar
+- [x] **82.** Patología degenerativa cervical
+- [x] **83.** Deformidades de la columna
+- [x] **84.** Infecciones y tumores de columna
+- [x] **85.** Trauma vertebral quirúrgico
 
 ### R3 · Bloque 4 · Oncología Ortopédica (Tumores Óseos y de Partes Blandas)
 - [ ] **86.** Principios de evaluación y biopsia en tumores musculoesqueléticos
