@@ -381,6 +381,11 @@ window.RA_SELFTEST["study"] = function (__raAmbito) {
           return temas.length === 70 && temas.every((x) => x.video.version === 4 && x.video.segundos >= 600 && x.video.capitulos.length >= 6 && x.video.capitulos[0].inicio === 0) &&
             materialVisual(una).includes(portada) && !materialVisual({ ...una, video: { ...una.video, version: 3 } }).includes(portada);
         });
+        await t("80. v1.38 Los videos se entregan por tramos: arrancan en iPhone y dejan saltar de capítulo mientras bajan", async () => {
+          const sw = await fetch("./sw.js", { cache: "no-store" }).then((r) => r.text());
+          return /async function videoPorPartes\(/.test(sw) && /return videoPorPartes\(descarga, /.test(sw) && sw.includes('"Content-Range": "bytes " + desde') &&
+            !/waitUntil\(cachearVideoVerificado/.test(sw);
+        });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {
         detenerAudio();

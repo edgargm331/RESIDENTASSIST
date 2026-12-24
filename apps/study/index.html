@@ -396,7 +396,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.37</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.38</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -552,9 +552,9 @@
 
         <div class="card">
           <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-            <h4>Autodiagnóstico (79 pruebas)</h4>
+            <h4>Autodiagnóstico (80 pruebas)</h4>
             <p class="cfg-help">Revisa el motor, el repaso espaciado, el respaldo y que cada tema cumpla el esquema. No toca tu avance real.</p>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (79)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (80)</button>
             <div id="selftest-summary" class="alert hidden"></div>
             <div id="selftest-output"></div>
           </div>
@@ -562,14 +562,14 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.37</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.38</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
           <p class="cfg-help" id="sin-internet" role="status" hidden></p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.37 · Offline · 120 temas aprobados · 525 videoclases (TyO R1–R4 · MI R1–R4 · Cx R1–R4 · GyO R1–R3)</div>
+    <div class="app-foot">Resident Study v1.38 · Offline · 120 temas aprobados · 525 videoclases (TyO R1–R4 · MI R1–R4 · Cx R1–R4 · GyO R1–R3)</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -703,7 +703,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.37", cacheName: "study-v1.37", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 79, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.38", cacheName: "study-v1.38", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 80, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -1532,9 +1532,33 @@
         guardado = video.ended || video.duration - video.currentTime < 5 ? 0 : Math.floor(video.currentTime);
         lsSet(key, guardado);
       }
-      function comenzar(s) {
+      // En la primera visita el video puede pedirse antes de que la app quede instalada, y el sitio no entrega tramos: en iPhone
+      // no arranca y en los demás no deja saltar. Se vuelve a pedir una sola vez, ya con la app lista.
+      let repetido = false;
+      async function volverAPedir(s) {
+        if (repetido || !("serviceWorker" in navigator)) return false;
+        repetido = true;
+        if (!navigator.serviceWorker.controller) await Promise.race([
+          new Promise((f) => navigator.serviceWorker.addEventListener("controllerchange", f, { once: true })),
+          new Promise((f) => setTimeout(f, 15000))]);
+        if (!navigator.serviceWorker.controller || !video.isConnected) return false;
+        video.addEventListener("loadedmetadata", () => { if (s > 0) video.currentTime = s; }, { once: true });
+        video.load();
+        return true;
+      }
+      const admite = (s) => !video.readyState || !video.seekable.length || video.seekable.end(video.seekable.length - 1) >= s;
+      video.addEventListener("error", async () => {
+        if (repetido || navigator.onLine === false || !("caches" in window)) return;
+        const s = video.currentTime || 0;
+        if (navigator.serviceWorker?.controller) { // el navegador no aceptó los tramos: se espera a que la app guarde la clase completa
+          toast("Preparando la videoclase. Empieza sola en unos segundos.");
+          for (let i = 0; i < 90 && video.isConnected && !await caches.match(video.src); i++) await new Promise((f) => setTimeout(f, 1000));
+        }
+        if (await volverAPedir(s)) video.play().catch(() => {});
+      });
+      async function comenzar(s) {
         if (!Number.isFinite(s) || s < 0) return;
-        video.currentTime = s;
+        if (admite(s) || !await volverAPedir(s)) video.currentTime = s;
         video.playbackRate = leerVideoRate();
         video.play().catch((error) => {
           // Cerrar la clase o cambiar de tema puede interrumpir una reproducción pendiente.
@@ -2600,9 +2624,9 @@
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       navigator.serviceWorker.register("./sw.js").then((reg) => {
         reg.addEventListener("updatefound", () => {
-          const nw = reg.installing; if (!nw) return;
+          const nw = reg.installing, habia = !!reg.active; if (!nw) return;
           nw.addEventListener("statechange", () => {
-            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+            if (nw.state === "installed" && habia) {
               openSheet("Nueva versión disponible", '<p class="cfg-help">Hay contenido o mejoras nuevas de Resident Study. Tu avance se conserva.</p>', [
                 { label: "Actualizar ahora", cls: "btn-primary", fn: () => {
                   let ya = false;

@@ -3,7 +3,7 @@
    y con la app abierta (mensaje COMPLETAR). En un solo bloque pasaba de los 5 minutos que da el navegador y la versión nueva nunca entraba.
    Mientras falten lecciones se conserva la edición anterior, y sin internet se usa esa.
    Su limpieza solo borra cachés de su propio prefijo ("study-"): el origen se comparte con el Hub y las demás apps. */
-const CACHE_NAME = "study-v1.37";
+const CACHE_NAME = "study-v1.38";
 const VIDEO_CACHE = "study-videos-v1";
 const CORE_ASSETS = [
   "./",
@@ -2852,7 +2852,6 @@ const HUELLAS_VIDEO = {
   "./galeria/trauma-luxaciones.mp4": "65cc2397b6d211d73b44d1fb3c6a3f840780b2192c6bbbdbfd5594e80867116d",
   "./galeria/trauma-politrauma.mp4": "6c039b6a19b9bcd73b1cea8bff007e04b18eeefab848c9ca4f64eb5f8851e59b"
 };
-const VIDEOS_EN_CURSO = new Map();
 async function coincideArchivo(res, esperado) {
   if (!esperado || !res || res.status !== 200 || res.redirected) return false;
   const digest = await crypto.subtle.digest("SHA-256", await res.clone().arrayBuffer());
@@ -2928,21 +2927,64 @@ async function limpiarVideosObsoletos() {
   } catch (_) {}
 }
 
-async function cachearVideoVerificado(rel, urlHref) {
-  const esperado = HUELLAS_VIDEO[rel];
-  if (!esperado) return fetch(urlHref);
-  if (VIDEOS_EN_CURSO.has(rel)) return VIDEOS_EN_CURSO.get(rel).then((r) => r.clone());
-  const prom = (async () => {
-    const res = await fetch(urlHref, { cache: "reload" });
-    if (!await coincideArchivo(res, esperado)) throw new Error("Video incompleto " + rel);
+/* El sitio publicado (Cloudflare) manda siempre el video completo, aunque se le pida un tramo; el iPhone necesita tramos para
+   reproducir, y todos para saltar de capítulo. El video se baja una sola vez y aquí se reparte: lo recibido se entrega al momento
+   y lo que falta se espera. Al terminar se revisa su huella y se guarda. */
+const DESCARGAS = new Map();
+function descargarVideo(rel, urlHref) {
+  if (DESCARGAS.has(rel)) return DESCARGAS.get(rel);
+  for (const [k, otra] of DESCARGAS) if (otra.fin) DESCARGAS.delete(k); // en memoria solo queda lo que está en uso
+  const d = { partes: [], total: 0, fin: false, error: null, guardado: false, espera: [] };
+  const avisar = () => { for (const f of d.espera.splice(0)) f(); };
+  d.novedad = () => new Promise((f) => { d.espera.push(f); });
+  d.completo = (async () => {
+    const res = await fetch(urlHref, { cache: "no-cache" });
+    if (!res.ok || !res.body) throw new Error("Video no disponible " + rel);
+    d.total = res.headers.get("Content-Encoding") ? 0 : Number(res.headers.get("Content-Length")) || 0;
+    avisar();
+    const lector = res.body.getReader();
+    for (let r = await lector.read(); !r.done; r = await lector.read()) { d.partes.push(r.value); avisar(); }
+    d.total = d.partes.reduce((n, p) => n + p.length, 0); d.fin = true; avisar();
+    const video = new Response(new Blob(d.partes, { type: "video/mp4" }), { headers: { "Content-Type": "video/mp4" } });
+    if (!await coincideArchivo(video, HUELLAS_VIDEO[rel])) throw new Error("Video incompleto " + rel);
     try {
-      const vcache = await caches.open(VIDEO_CACHE);
-      await vcache.put(urlHref, res.clone());
-    } catch (_) { /* Si el dispositivo no tiene cuota suficiente, reproduce sin romper. */ }
-    return res;
-  })().finally(() => { VIDEOS_EN_CURSO.delete(rel); });
-  VIDEOS_EN_CURSO.set(rel, prom);
-  return prom.then((r) => r.clone());
+      await (await caches.open(VIDEO_CACHE)).put(urlHref, video.clone());
+      d.guardado = true;
+    } catch (_) { /* Sin espacio en el dispositivo: se sigue viendo desde la memoria. */ }
+    return video;
+  })().catch((err) => { d.error = err; avisar(); throw err; }).finally(() => { if (d.error || d.guardado) DESCARGAS.delete(rel); });
+  d.completo.catch(() => {});
+  DESCARGAS.set(rel, d);
+  return d;
+}
+
+async function videoPorPartes(d, range) {
+  while (!d.total && !d.fin && !d.error) await d.novedad();
+  if (d.error && !d.fin) throw d.error;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range), size = d.total;
+  const desde = m && m[1] ? Number(m[1]) : m && m[2] ? Math.max(0, size - Number(m[2])) : 0;
+  const hasta = m && m[1] && m[2] ? Math.min(size - 1, Number(m[2])) : size - 1;
+  if (desde > hasta) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + size } });
+  let pos = desde, i = 0, base = 0; // base = primer byte de d.partes[i]
+  const cuerpo = new ReadableStream({
+    async pull(control) {
+      for (;;) {
+        while (i < d.partes.length && base + d.partes[i].length <= pos) base += d.partes[i++].length;
+        if (i < d.partes.length) {
+          const tramo = d.partes[i].slice(pos - base, hasta - base + 1);
+          control.enqueue(tramo); pos += tramo.length;
+          if (pos > hasta) control.close();
+          return;
+        }
+        if (d.fin || d.error) { control.error(d.error || new Error("Video incompleto")); return; }
+        await d.novedad();
+      }
+    }
+  });
+  return new Response(cuerpo, { status: 206, headers: {
+    "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Content-Length": String(hasta - desde + 1),
+    "Content-Range": "bytes " + desde + "-" + hasta + "/" + size
+  } });
 }
 
 self.addEventListener("install", (e) => {
@@ -2993,11 +3035,11 @@ self.addEventListener("fetch", (e) => {
       if (hit) {
         return e.request.headers.has("Range") ? videoParcial(hit, e.request.headers.get("Range")) : hit;
       }
-      if (e.request.headers.has("Range")) {
-        e.waitUntil(cachearVideoVerificado(rel, url.href).catch(() => {}));
-        return fetch(e.request);
-      }
-      return cachearVideoVerificado(rel, url.href);
+      if (!HUELLAS_VIDEO[rel]) return fetch(e.request);
+      const descarga = descargarVideo(rel, url.href);
+      e.waitUntil(descarga.completo.catch(() => {})); // no se apaga a media descarga
+      if (e.request.headers.has("Range")) return videoPorPartes(descarga, e.request.headers.get("Range"));
+      return (await descarga.completo).clone();
     })());
     return;
   }

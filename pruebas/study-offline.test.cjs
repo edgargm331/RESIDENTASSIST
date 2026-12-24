@@ -124,3 +124,68 @@ test('Si falla lo indispensable, la versión nueva no entra y la anterior queda 
   await assert.rejects(n.instalar());
   assert(n.cachés.has('study-v0') && !n.cachés.has(n.nombre));
 });
+
+/** El sitio publicado ignora Range: siempre 200 y el video completo, aquí en trozos y con pausas. */
+function conVideo({ espacio = true, huella = null, cortar = 0, largo = true } = {}) {
+  const N = 600000, video = Buffer.alloc(N, 0).map((_, i) => (i * 31 + (i >> 8) * 7) & 255), oyentes = {}, guardados = new Map(), salud = { pedidos: 0, enviado: 0 }, esperas = [];
+  const fetchSitio = async (url, op) => {
+    salud.pedidos++; assert.equal(op && op.headers, undefined, 'al sitio se le pide el video completo');
+    let pos = 0;
+    return new Response(new ReadableStream({ async pull(c) {
+      await new Promise(f => setTimeout(f, 6));
+      if (cortar && pos >= cortar) return c.error(new Error('se cortó la red'));
+      if (pos >= N) return c.close();
+      c.enqueue(new Uint8Array(video.subarray(pos, pos += 25000))); salud.enviado = Math.min(pos, N);
+    } }), { headers: { 'Content-Type': 'video/mp4', ...(largo ? { 'Content-Length': String(N) } : {}) } });
+  };
+  const cache = { match: async u => (guardados.has(abs(u)) ? new Response(guardados.get(abs(u))) : undefined), delete: async u => guardados.delete(abs(u)), keys: async () => [],
+    put: async (u, res) => { if (!espacio) throw new DOMException('sin espacio', 'QuotaExceededError'); guardados.set(abs(u), Buffer.from(await res.arrayBuffer())); } };
+  const self = { addEventListener: (k, f) => { oyentes[k] = f; }, clients: { claim: async () => {} }, skipWaiting: () => {} };
+  vm.runInNewContext(sw + '\nHUELLAS_VIDEO["./galeria/clase.mp4"] = ' + JSON.stringify(huella || sha(video)) + ';', {
+    self, caches: { open: async () => cache, match: async () => undefined, keys: async () => [], delete: async () => true }, fetch: fetchSitio,
+    Response, ReadableStream, Blob, URL, Map, Set, Uint8Array, crypto: webcrypto, location: new URL(BASE), setTimeout, console });
+  const pedir = range => { let r; oyentes.fetch({ request: { method: 'GET', url: abs('./galeria/clase.mp4'), headers: new Headers(range ? { Range: range } : {}) }, respondWith: p => { r = p; }, waitUntil: p => esperas.push(p) }); return r; };
+  const datos = async res => Buffer.from(await res.arrayBuffer());
+  return { N, video, guardados, salud, pedir, datos, terminar: () => Promise.all(esperas) };
+}
+
+test('Un video sin guardar se entrega por tramos aunque el sitio mande todo: iPhone, reproducción y salto de capítulo', async () => {
+  const n = conVideo();
+  const sonda = await n.pedir('bytes=0-1'); // lo primero que pide Safari
+  assert.equal(sonda.status, 206); assert.equal(sonda.headers.get('Content-Range'), 'bytes 0-1/' + n.N); assert.equal(sonda.headers.get('Accept-Ranges'), 'bytes');
+  assert.deepEqual(await n.datos(sonda), n.video.subarray(0, 2));
+  assert(n.salud.enviado < n.N / 2, 'contesta sin esperar al video completo');
+  const todo = n.pedir('bytes=0-'), salto = await n.pedir('bytes=430000-430099'), final = await n.pedir('bytes=-50');
+  assert.equal(salto.headers.get('Content-Length'), '100');
+  assert.deepEqual(await n.datos(salto), n.video.subarray(430000, 430100));
+  assert.deepEqual(await n.datos(final), n.video.subarray(n.N - 50));
+  assert.deepEqual(await n.datos(await todo), n.video);
+  assert.equal((await n.pedir('bytes=900000-')).status, 416);
+  await n.terminar();
+  assert.equal(n.salud.pedidos, 1, 'se baja una sola vez'); assert.deepEqual(n.guardados.get(abs('./galeria/clase.mp4')), n.video);
+  const guardado = await n.pedir('bytes=10-19');
+  assert.equal(guardado.status, 206); assert.deepEqual(await n.datos(guardado), n.video.subarray(10, 20)); assert.equal(n.salud.pedidos, 1);
+});
+
+test('Sin espacio en el teléfono el video se ve igual y no se vuelve a bajar en cada salto', async () => {
+  const n = conVideo({ espacio: false });
+  assert.deepEqual(await n.datos(await n.pedir('bytes=0-')), n.video); await n.terminar();
+  assert.deepEqual(await n.datos(await n.pedir('bytes=500000-500009')), n.video.subarray(500000, 500010));
+  assert.equal(n.salud.pedidos, 1); assert.equal(n.guardados.size, 0);
+});
+
+test('Un video dañado o cortado no se guarda, y el siguiente intento lo baja de nuevo', async () => {
+  const roto = conVideo({ huella: '0'.repeat(64) });
+  await roto.datos(await roto.pedir('bytes=0-')); await roto.terminar();
+  assert.equal(roto.guardados.size, 0);
+  await assert.rejects(roto.pedir(), /incompleto/); // sin tramo se entrega solo si su huella coincide
+  const corte = conVideo({ cortar: 200000 });
+  assert.deepEqual(await corte.datos(await corte.pedir('bytes=1000-1999')), corte.video.subarray(1000, 2000));
+  await assert.rejects(async () => corte.datos(await corte.pedir('bytes=300000-')));
+  await corte.terminar(); await corte.datos(await corte.pedir('bytes=0-99')); assert.equal(corte.salud.pedidos, 2);
+});
+
+test('Si el sitio no dice cuánto mide el video, espera a terminarlo y entrega el tramo correcto', async () => {
+  const n = conVideo({ largo: false }), r = await n.pedir('bytes=0-1');
+  assert.equal(r.headers.get('Content-Range'), 'bytes 0-1/' + n.N); assert.deepEqual(await n.datos(r), n.video.subarray(0, 2)); await n.terminar();
+});
