@@ -18,6 +18,7 @@ const base = process.env.BASE || 'http://127.0.0.1:8111';
     await page.goto(base + '/apps/study/');
     await page.waitForSelector('#tab-temario.active #temario-list .topic');
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, { timeout: 60000 });
+    await page.waitForFunction(() => document.documentElement.dataset.sinInternet === 'listo', null, { timeout: 300000 }); // lecciones guardadas por partes (v1.36)
     await page.evaluate(() => fetch('./galeria/ao-yesos-ferulas.mp4').then(r => r.arrayBuffer()));
     await ctx.setOffline(true);
     await screen('galeria');

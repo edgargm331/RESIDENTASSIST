@@ -12,6 +12,7 @@ const files = readdirSync(dir, { withFileTypes: true }).filter(d => d.isFile()).
 const coreFiles = [];
 const imgDigests = {};
 const vidDigests = {};
+let txtDigests = '';
 for (const name of files) {
   if (!/^[a-z0-9-]+\.(json|mp4|vtt|svg|png|jpg)$/.test(name)) throw Error('Recurso inesperado ' + name);
   const rel = './galeria/' + name;
@@ -21,6 +22,8 @@ for (const name of files) {
     coreFiles.push(name);
     if (/\.(png|jpg)$/.test(name)) {
       imgDigests[rel] = createHash('sha256').update(readFileSync(join(dir, name))).digest('hex');
+    } else if (!/^[a-z]+\.json$/.test(name)) {
+      txtDigests += createHash('sha256').update(readFileSync(join(dir, name))).digest('hex').slice(0, 12);
     }
   }
 }
@@ -28,8 +31,10 @@ const begin = sw.indexOf('  "./galeria/');
 const end = sw.indexOf('  "./contenido/modulos.json"');
 const hashes = /const HUELLAS_MULTIMEDIA = \{[^;]*\};/;
 const vidHashes = /const HUELLAS_VIDEO = \{[^;]*\};/;
-if (begin < 0 || end <= begin || !hashes.test(sw) || !vidHashes.test(sw)) throw Error('Formato de sw.js no reconocido');
+const txtHashes = /const HUELLAS_TEXTO = "[0-9a-f]*";/;
+if (begin < 0 || end <= begin || !hashes.test(sw) || !vidHashes.test(sw) || !txtHashes.test(sw)) throw Error('Formato de sw.js no reconocido');
 const next = (sw.slice(0, begin) + coreFiles.map(name => '  "./galeria/' + name + '",\n').join('') + sw.slice(end))
+  .replace(txtHashes, 'const HUELLAS_TEXTO = "' + txtDigests + '";')
   .replace(hashes, 'const HUELLAS_MULTIMEDIA = ' + JSON.stringify(imgDigests, null, 2) + ';')
   .replace(vidHashes, 'const HUELLAS_VIDEO = ' + JSON.stringify(vidDigests, null, 2) + ';');
 if (process.argv.includes('--check')) {

@@ -703,6 +703,12 @@ def cmd_sync_sw(version: str | None = None) -> int:
     vid_block = "const HUELLAS_VIDEO = {\n" + ",\n".join(vid_entries) + "\n};"
     txt = txt[: m_vid.start()] + vid_block + txt[m_vid.end() :]
 
+    # 4. Huella corta de cada lección de texto (./galeria/ sin imágenes ni índices), en el orden de CORE_ASSETS
+    txt_ok = [a for a in galeria_assets if not a.endswith((".png", ".jpg")) and not re.fullmatch(r"\./galeria/[a-z]+\.json", a)]
+    huellas = "".join(hashlib.sha256((GALERIA / a.split("/")[-1]).read_bytes()).hexdigest()[:12] for a in txt_ok)
+    txt, n_txt = re.subn(r'const HUELLAS_TEXTO = "[0-9a-f]*";', f'const HUELLAS_TEXTO = "{huellas}";', txt)
+    assert n_txt == 1, "No se halló HUELLAS_TEXTO en sw.js"
+
     if version:
         txt = re.sub(r'const CACHE_NAME = "study-v[^"]+";', f'const CACHE_NAME = "study-v{version}";', txt, count=1)
 

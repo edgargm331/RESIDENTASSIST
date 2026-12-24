@@ -361,6 +361,18 @@ window.RA_SELFTEST["study"] = function (__raAmbito) {
           const temas = (await Promise.all(lotes.map((l) => fetch("./galeria/" + l + ".json", { cache: "no-store" }).then((r) => r.json())))).flat();
           return lotes.length === 7 && temas.length === 35 && new Set(temas.map((x) => x.slug)).size === 35 && temas.every((x) => x.anio === "R3" && x.estado === "educativo" && x.video && x.video.narracion === "neuronal");
         });
+        await t("78. v1.36 Las lecciones se guardan por partes: cada una tiene su huella y la app dice cuánto lleva", async () => {
+          const sw = await fetch("./sw.js", { cache: "no-store" }).then((r) => r.text());
+          const rutas = (sw.match(/const CORE_ASSETS = \[([^\]]*)\]/) || ["", ""])[1].match(/"[^"]+"/g).map((x) => x.slice(1, -1));
+          const texto = rutas.filter((x) => x.startsWith("./galeria/") && !/^\.\/galeria\/[a-z]+\.json$/.test(x) && !/\.(png|jpg)$/.test(x));
+          const huellas = (sw.match(/const HUELLAS_TEXTO = "([0-9a-f]*)"/) || ["", ""])[1];
+          const antes = document.documentElement.dataset.sinInternet, p = $("sin-internet"), previo = [p.hidden, p.textContent];
+          pintarSinInternet({ guardadas: 3, total: 10, listo: false }); const a = p.textContent;
+          pintarSinInternet({ guardadas: 10, total: 10, listo: true }); const b = p.textContent;
+          p.hidden = previo[0]; p.textContent = previo[1];
+          if (antes === undefined) delete document.documentElement.dataset.sinInternet; else document.documentElement.dataset.sinInternet = antes;
+          return texto.length > 1000 && huellas.length === texto.length * 12 && /3 de 10/.test(a) && /sin internet/.test(b);
+        });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {
         detenerAudio();

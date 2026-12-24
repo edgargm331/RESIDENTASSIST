@@ -15,6 +15,7 @@ const base = process.env.BASE || 'http://localhost:8111';
     await page.goto(base + '/apps/study/');
     await page.waitForSelector('#tab-temario.active #temario-list .topic');
     await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 60000 });
+    await page.waitForFunction(() => document.documentElement.dataset.sinInternet === 'listo', null, { timeout: 300000 }); // lecciones guardadas por partes (v1.36)
     const tests = await page.evaluate(() => window.STUDY_SELF_TEST_RUN());
     assert.deepEqual(tests.filter(x => !x.pass), []);
     console.log('Autodiagnóstico e integridad', tests.length);
