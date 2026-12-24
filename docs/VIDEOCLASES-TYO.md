@@ -1,4 +1,4 @@
-# Videoclases TyO: 70 de 140 en edición nueva
+# Videoclases TyO: 75 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -101,11 +101,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] 5. Metodología de la investigación y protocolo de tesis
 
 ### R3 · Bloque 1 · Trauma de Pelvis y Acetábulo
-- [ ] 1. Fracturas del anillo pélvico
-- [ ] 2. Fijación definitiva del anillo pélvico
-- [ ] 3. Fracturas de acetábulo
-- [ ] 4. Abordajes quirúrgicos de acetábulo
-- [ ] 5. Complicaciones en trauma pélvico-acetabular
+- [x] 1. Fracturas del anillo pélvico
+- [x] 2. Fijación definitiva del anillo pélvico
+- [x] 3. Fracturas de acetábulo
+- [x] 4. Abordajes quirúrgicos de acetábulo
+- [x] 5. Complicaciones en trauma pélvico-acetabular
 
 ### R3 · Bloque 2 · Artroplastia Primaria de Cadera y Rodilla
 - [ ] 1. Artroplastia total de cadera (ATC) primaria
