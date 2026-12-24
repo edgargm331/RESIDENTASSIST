@@ -1,4 +1,4 @@
-# Videoclases TyO: 90 de 140 en edición nueva
+# Videoclases TyO: 95 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -129,11 +129,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **90.** Reconstrucción oncológica
 
 ### R3 · Bloque 5 · Cirugía de Mano, Muñeca y Microcirugía Básica
-- [ ] **91.** Neuropatías compresivas de miembro superior
-- [ ] **92.** Artrosis y patología degenerativa de mano y muñeca
-- [ ] **93.** Lesiones complejas de plexo braquial y nervio periférico
-- [ ] **94.** Reconstrucción de defectos de tejidos blandos en extremidades
-- [ ] **95.** Principios de microcirugía y pie diabético reconstructivo
+- [x] **91.** Neuropatías compresivas de miembro superior
+- [x] **92.** Artrosis y patología degenerativa de mano y muñeca
+- [x] **93.** Lesiones complejas de plexo braquial y nervio periférico
+- [x] **94.** Reconstrucción de defectos de tejidos blandos en extremidades
+- [x] **95.** Principios de microcirugía y pie diabético reconstructivo
 
 ### R3 · Bloque 6 · Artroscopía Avanzada y Cirugía de Pie y Tobillo
 - [ ] **96.** Cirugía artroscópica avanzada de hombro
