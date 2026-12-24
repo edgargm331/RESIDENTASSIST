@@ -1,961 +1,517 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.589
-¿Dos barras de titanio tienen siempre la misma rigidez?
+00:00:00.700 --> 00:00:04.461
+Cambias un clavo de ocho milímetros por uno de diez.
 
-00:00:03.589 --> 00:00:07.243
-Dos barras del mismo metal pueden comportarse de maneras
+00:00:04.461 --> 00:00:08.288
+El diámetro aumenta apenas un veinticinco por ciento.
 
-00:00:07.243 --> 00:00:11.092
-completamente distintas si cambias su grosor o su longitud.
+00:00:08.288 --> 00:00:13.747
+Pero la rigidez a la torsión sube a más del doble. ¿Cómo es posible?
 
-00:00:11.092 --> 00:00:15.268
-En ortopedia, cada tornillo, placa, clavo o prótesis obedece las
+00:00:13.747 --> 00:00:18.038
+Hoy vas a entender la física que decide si tu montaje aguanta, o se rompe.
 
-00:00:15.268 --> 00:00:19.379
-mismas leyes físicas. Hoy vamos a traducir la biomecánica y los
+00:00:20.300 --> 00:00:22.925
+Biomecánica ortopédica y biomateriales.
 
-00:00:19.379 --> 00:00:23.359
-biomateriales a decisiones claras que usarás desde tu primera
+00:00:24.767 --> 00:00:28.914
+Primero, dos conceptos básicos, con números.
 
-00:00:23.359 --> 00:00:24.729
-guardia en quirófano.
+00:00:28.914 --> 00:00:33.532
+Después, por qué la forma del implante importa más que el metal.
 
-00:00:25.309 --> 00:00:29.044
-Empecemos ordenando dos conceptos que nunca deben confundirse:
+00:00:33.532 --> 00:00:37.996
+Y al final, cómo elegir material, y por qué toda fijación es una carrera
 
-00:00:29.044 --> 00:00:31.152
-fuerza aplicada y esfuerzo interno.
+00:00:37.996 --> 00:00:38.936
+contra el tiempo.
 
-00:00:31.572 --> 00:00:35.709
-El esfuerzo axial medio es la fuerza dividida entre el área inicial
+00:00:40.383 --> 00:00:43.288
+Hagamos un ensayo sencillo, con unidades.
 
-00:00:35.709 --> 00:00:38.611
-de la sección. Un newton por milímetro cuadrado
+00:00:44.333 --> 00:00:48.620
+Toma una barra recta, y jálala con doscientos newtons.
 
-00:00:38.611 --> 00:00:40.154
-equivale a un megapascal.
+00:00:48.620 --> 00:00:54.410
+Su sección mide veinte milímetros cuadrados, y su longitud, cien milímetros.
 
-00:00:40.594 --> 00:00:45.814
-La deformación unitaria es el cambio de longitud dividido entre la
+00:00:54.410 --> 00:00:58.275
+Al cargar, se alarga una décima de milímetro.
 
-00:00:45.814 --> 00:00:50.244
-longitud inicial. Si una barra de 100 mm se alarga 1 mm,
+00:00:58.275 --> 00:01:00.847
+Con esos cuatro datos puedes calcular todo.
 
-00:00:50.244 --> 00:00:53.644
-su deformación es 0.01, equivalente al 1 %.
+00:01:01.800 --> 00:01:03.897
+Son tres cuentas.
 
-00:00:54.084 --> 00:00:57.649
-Con el esfuerzo claro, pasemos de la pendiente de la curva a la
+00:01:03.897 --> 00:01:06.154
+El esfuerzo es la fuerza entre el área:
 
-00:00:57.649 --> 00:00:59.347
-rigidez real de un constructo.
+00:01:06.154 --> 00:01:09.751
+doscientos entre veinte, diez megapascales.
 
-00:00:59.767 --> 00:01:03.746
-En el tramo elástico lineal, la pendiente de esfuerzo frente a
+00:01:09.751 --> 00:01:13.488
+La deformación es el cambio de longitud entre la longitud inicial:
 
-00:01:03.746 --> 00:01:07.083
-deformación es el módulo de Young. A igual esfuerzo,
+00:01:13.488 --> 00:01:16.703
+una décima entre cien, una milésima.
 
-00:01:07.083 --> 00:01:09.778
-un módulo mayor implica menor deformación.
+00:01:16.703 --> 00:01:22.162
+Y el módulo de Young es el esfuerzo entre la deformación: diez gigapascales.
 
-00:01:10.218 --> 00:01:14.356
-En una barra uniforme bajo tracción axial, la rigidez es el módulo
+00:01:22.162 --> 00:01:26.876
+Usa la fracción, no el porcentaje, o te equivocas por un factor de cien.
 
-00:01:14.356 --> 00:01:18.556
-por el área dividido entre la longitud. Duplicar el área duplica la
+00:01:28.183 --> 00:01:32.597
+Aquí está la confusión más común: el módulo es del material.
 
-00:01:18.556 --> 00:01:21.315
-rigidez si se conservan longitud y material.
+00:01:32.597 --> 00:01:34.264
+La rigidez es de la pieza.
 
-00:01:21.755 --> 00:01:25.454
-Antes de entrar en fórmulas, veamos por qué elegimos materiales
+00:01:35.300 --> 00:01:39.510
+Nuestra barra tiene una rigidez de dos mil newtons por milímetro.
 
-00:01:25.454 --> 00:01:27.451
-distintos según la tarea mecánica.
+00:01:39.510 --> 00:01:44.255
+Si duplicas el área, sin cambiar el metal, sube a cuatro mil.
 
-00:01:27.871 --> 00:01:31.682
-Los aceros inoxidables de uso ortopédico suelen tener un módulo
+00:01:44.255 --> 00:01:46.436
+Se alarga la mitad.
 
-00:01:31.682 --> 00:01:34.525
-mayor que las aleaciones de titanio habituales.
+00:01:46.436 --> 00:01:52.686
+Y si duplicas la longitud, baja a mil. El material es el mismo en las tres.
 
-00:01:34.525 --> 00:01:38.215
-La rigidez del implante completo depende también de su forma.
+00:01:52.686 --> 00:01:54.239
+Lo que cambió es la forma.
 
-00:01:38.655 --> 00:01:42.718
-El polietileno de ultraalto peso molecular se usa en superficies de
+00:01:55.200 --> 00:01:59.803
+Entonces, antes de interpretar una pendiente, lee los ejes.
 
-00:01:42.718 --> 00:01:46.782
-articulación protésica. El desgaste y la respuesta del tejido a las
+00:01:59.803 --> 00:02:03.323
+Fuerza contra desplazamiento describe la pieza.
 
-00:01:46.782 --> 00:01:49.753
-partículas importan al valorar biocompatibilidad.
+00:02:03.323 --> 00:02:06.908
+Esfuerzo contra deformación describe el material.
 
-00:01:50.193 --> 00:01:53.888
-Hagamos ahora un cálculo guiado con unidades reales para que estas
+00:02:06.908 --> 00:02:10.452
+Dos barras de titanio pueden tener rigideces muy distintas.
 
-00:01:53.888 --> 00:01:55.848
-magnitudes dejen de ser abstractas.
+00:02:11.950 --> 00:02:14.793
+Ahora lleva el ensayo hasta que la barra se rompa.
 
-00:01:56.268 --> 00:02:00.521
-Piensa en una barra recta y uniforme con dos fuerzas opuestas a lo
+00:02:15.833 --> 00:02:20.136
+El primer tramo es recto. Ahí el material es elástico:
 
-00:02:00.521 --> 00:02:03.872
-largo de su eje. Al imaginar un corte perpendicular,
+00:02:20.136 --> 00:02:23.452
+si quitas la carga, regresa a su forma.
 
-00:02:03.872 --> 00:02:06.256
-aparece el área que resiste la carga.
+00:02:23.452 --> 00:02:28.019
+Después empieza la deformación plástica, que ya no se recupera.
 
-00:02:06.456 --> 00:02:10.610
-Para calcular el esfuerzo medio utiliza la magnitud de la fuerza
+00:02:28.019 --> 00:02:31.475
+El punto más alto es la resistencia máxima.
 
-00:02:10.610 --> 00:02:13.985
-transmitida. No sumes ambas flechas de los extremos.
+00:02:31.475 --> 00:02:34.205
+Y toda el área bajo la curva es la tenacidad:
 
-00:02:14.375 --> 00:02:18.368
-La barra transmite doscientos newtons y tiene veinte milímetros
+00:02:34.205 --> 00:02:36.712
+la energía que absorbe antes de romperse.
 
-00:02:18.368 --> 00:02:22.487
-cuadrados de sección. Doscientos entre veinte da diez newtons por
+00:02:37.667 --> 00:02:40.128
+Ponle nombre a cada cosa.
 
-00:02:22.487 --> 00:02:25.846
-milímetro cuadrado, equivalentes a diez megapascales.
+00:02:40.128 --> 00:02:43.802
+La pendiente del tramo recto es el módulo de Young.
 
-00:02:26.046 --> 00:02:30.197
-Si el resultado queda en newtons, todavía tienes una fuerza y falta
+00:02:43.802 --> 00:02:48.075
+Donde empieza la deformación permanente está el límite de fluencia.
 
-00:02:30.197 --> 00:02:31.375
-considerar el área.
+00:02:48.075 --> 00:02:51.532
+El punto más alto es la resistencia máxima.
 
-00:02:31.765 --> 00:02:36.325
-Antes de cargar medía cien milímetros. Se alarga una décima de
+00:02:51.532 --> 00:02:54.325
+Y el área total es la tenacidad.
 
-00:02:36.325 --> 00:02:41.179
-milímetro. Divide cero punto uno entre cien y obtendrás cero punto
+00:02:54.325 --> 00:02:57.884
+Un material muy resistente puede romperse con poca deformación,
 
-00:02:41.179 --> 00:02:45.003
-cero cero uno. Expresado en porcentaje corresponde a
+00:02:57.884 --> 00:02:59.603
+y absorber poca energía.
 
-00:02:45.003 --> 00:02:46.916
-cero punto uno por ciento.
+00:03:00.917 --> 00:03:02.808
+Regresemos al clavo del inicio.
 
-00:02:47.116 --> 00:02:49.751
-Usa la razón decimal en la siguiente operación.
+00:03:03.867 --> 00:03:08.783
+Cuando una placa se flexiona, su rigidez crece con el cubo del espesor.
 
-00:02:50.141 --> 00:02:53.789
-En este ejemplo lineal la curva parte del origen.
+00:03:08.783 --> 00:03:12.546
+Si duplicas el grosor, la multiplicas por ocho.
 
-00:02:53.789 --> 00:02:57.959
-Divide diez megapascales entre cero punto cero cero uno.
+00:03:12.546 --> 00:03:17.775
+En un clavo, la rigidez a la torsión crece con la cuarta potencia del radio.
 
-00:02:57.959 --> 00:03:02.129
-El módulo es diez mil megapascales, o diez gigapascales.
+00:03:17.775 --> 00:03:21.742
+De ocho a diez milímetros, sube a más del doble.
 
-00:03:02.329 --> 00:03:05.782
-Si introduces el valor porcentual sin convertirlo a fracción,
+00:03:21.742 --> 00:03:24.235
+Por eso importa el diámetro después de fresar.
 
-00:03:05.782 --> 00:03:08.159
-el resultado cambia por un factor de cien.
+00:03:25.200 --> 00:03:27.993
+El hueso usa la misma ecuación.
 
-00:03:08.549 --> 00:03:11.844
-Si la barra transmite la misma fuerza pero solo tiene diez
+00:03:27.993 --> 00:03:31.450
+Al poner la cortical lejos del centro, en forma de tubo,
 
-00:03:11.844 --> 00:03:15.253
-milímetros cuadrados de sección, ¿cuál es el esfuerzo medio?
+00:03:31.450 --> 00:03:35.295
+resiste flexión y torsión con mucho menos peso que una barra sólida.
 
-00:03:17.503 --> 00:03:22.360
-Veinte megapascales. Al reducir el área a la mitad se duplica el
+00:03:36.783 --> 00:03:42.227
+Ya tienes la física. Ahora, la decisión: ¿quién soporta la carga?
 
-00:03:22.360 --> 00:03:26.762
-esfuerzo. El material es el mismo y su módulo se conserva.
+00:03:43.267 --> 00:03:44.771
+Compara.
 
-00:03:27.122 --> 00:03:30.364
-Separemos de una vez por todas qué depende del material y qué
+00:03:44.771 --> 00:03:47.412
+La placa va por fuera del eje.
 
-00:03:30.364 --> 00:03:32.330
-depende de la geometría del implante.
+00:03:47.412 --> 00:03:52.424
+Si es un puente sobre una fractura conminuta, soporta toda la carga.
 
-00:03:32.750 --> 00:03:36.519
-Regresa a los doscientos newtons y a la décima de milímetro de
+00:03:52.424 --> 00:03:57.029
+El clavo va por dentro. En una fractura transversa y estable,
 
-00:03:36.519 --> 00:03:40.592
-alargamiento. La fuerza dividida entre el desplazamiento da dos mil
+00:03:57.029 --> 00:03:59.618
+comparte la carga con el hueso.
 
-00:03:40.592 --> 00:03:41.929
-newtons por milímetro.
+00:03:59.618 --> 00:04:04.274
+Y mira la cortical opuesta. Si está reducida y en contacto,
 
-00:03:42.129 --> 00:03:45.931
-Esta rigidez corresponde a la barra completa en la condición
+00:04:04.274 --> 00:04:08.407
+la placa trabaja en tensión, y el hueso en compresión.
 
-00:03:45.931 --> 00:03:49.289
-ensayada. Su unidad ya te indica que no es un módulo.
+00:04:08.407 --> 00:04:11.863
+Si ahí hay un defecto, toda la flexión cae sobre la placa,
 
-00:03:49.729 --> 00:03:53.651
-Imagina otra barra del mismo material y longitud con cuarenta
+00:04:11.863 --> 00:04:13.866
+y la lleva a romperse por fatiga.
 
-00:03:53.651 --> 00:03:57.765
-milímetros cuadrados de área. La rigidez axial sube a cuatro mil
+00:04:14.800 --> 00:04:17.793
+Los tornillos tampoco trabajan igual.
 
-00:03:57.765 --> 00:03:59.179
-newtons por milímetro.
+00:04:17.793 --> 00:04:20.535
+El convencional aprieta la placa contra el hueso,
 
-00:03:59.379 --> 00:04:03.533
-Con la misma fuerza, el alargamiento cae a cinco centésimas de
+00:04:20.535 --> 00:04:23.494
+y la estabilidad depende de la fricción.
 
-00:04:03.533 --> 00:04:07.620
-milímetro. La barra se deforma menos sin cambiar de aleación.
+00:04:23.494 --> 00:04:27.512
+En hueso osteoporótico, eso falla con facilidad.
 
-00:04:08.060 --> 00:04:11.956
-Vuelve a la sección inicial y aumenta la longitud a doscientos
+00:04:27.512 --> 00:04:31.517
+El bloqueado se enrosca en la placa, con ángulo fijo.
 
-00:04:11.956 --> 00:04:15.915
-milímetros. Con igual fuerza, cada tramo se deforma en la misma
+00:04:31.517 --> 00:04:35.880
+El conjunto actúa como un fijador interno, resiste el arrancamiento,
 
-00:04:15.915 --> 00:04:18.178
-proporción y ambos cambios se suman.
+00:04:35.880 --> 00:04:37.566
+y no aplasta el periostio.
 
-00:04:18.378 --> 00:04:21.468
-La rigidez cae a mil newtons por milímetro.
+00:04:38.500 --> 00:04:42.358
+En la placa puente, cuida la longitud de trabajo.
 
-00:04:21.468 --> 00:04:25.276
-La elongación total alcanza dos décimas de milímetro.
+00:04:42.358 --> 00:04:46.656
+Es la distancia entre los dos tornillos más cercanos al foco.
 
-00:04:25.716 --> 00:04:28.541
-¿Qué pasa si duplicas al mismo tiempo el área y la
+00:04:46.656 --> 00:04:51.529
+Si es muy corta, el esfuerzo se concentra en un pedacito de placa.
 
-00:04:28.541 --> 00:04:30.236
-longitud de la barra original?
+00:04:51.529 --> 00:04:56.298
+Si la aumentas con moderación, la flexión se reparte, y favoreces el callo.
 
-00:04:32.486 --> 00:04:36.180
-La rigidez axial se mantiene porque el cociente entre área y
+00:04:57.783 --> 00:05:00.622
+¿Y el metal? También importa.
 
-00:04:36.180 --> 00:04:38.827
-longitud sigue igual. Para la misma fuerza,
+00:05:01.667 --> 00:05:04.574
+Compara el módulo de cada material.
 
-00:04:38.827 --> 00:04:41.906
-el desplazamiento total coincide aunque cambien el
+00:05:04.574 --> 00:05:08.834
+El hueso cortical anda cerca de dieciocho gigapascales.
 
-00:04:41.906 --> 00:04:44.061
-esfuerzo y la deformación unitaria.
+00:05:08.834 --> 00:05:12.329
+El titanio, alrededor de ciento diez.
 
-00:04:44.421 --> 00:04:47.767
-Leamos juntos una curva completa de esfuerzo y deformación para
+00:05:12.329 --> 00:05:15.633
+El acero inoxidable, doscientos.
 
-00:04:47.767 --> 00:04:49.839
-ubicar el punto de fluencia y la falla.
+00:05:15.633 --> 00:05:19.268
+Y el cromo-cobalto, más de doscientos veinte.
 
-00:04:50.259 --> 00:04:54.159
-Comprueba que el eje vertical marque esfuerzo y el horizontal
+00:05:19.268 --> 00:05:21.806
+El titanio es el que más se acerca al hueso,
 
-00:04:54.159 --> 00:04:58.186
-deformación unitaria. Escoge dos puntos dentro del tramo recto.
+00:05:21.806 --> 00:05:24.370
+y por eso reduce el blindaje por estrés:
 
-00:04:58.186 --> 00:05:00.744
-La diferencia vertical dividida entre la
+00:05:24.370 --> 00:05:27.017
+el hueso que deja de cargar, se debilita.
 
-00:05:00.744 --> 00:05:03.173
-diferencia horizontal es la pendiente.
+00:05:27.967 --> 00:05:30.061
+Elige con intención.
 
-00:05:03.373 --> 00:05:07.233
-Un valor alto significa que hace falta más esfuerzo para obtener la
+00:05:30.061 --> 00:05:33.977
+El acero es dúctil, económico y se moldea bien.
 
-00:05:07.233 --> 00:05:08.788
-misma deformación elástica.
+00:05:33.977 --> 00:05:38.301
+Pero contiene níquel, y hace más artefacto en la resonancia.
 
-00:05:09.228 --> 00:05:13.553
-En la zona elástica ideal, descargar devuelve la longitud inicial.
+00:05:38.301 --> 00:05:42.880
+El titanio es muy biocompatible, y resiste mejor la fatiga.
 
-00:05:13.553 --> 00:05:16.830
-Si después de retirar la carga queda alargamiento,
+00:05:42.880 --> 00:05:45.763
+Su punto débil son las muescas.
 
-00:05:16.830 --> 00:05:20.696
-hubo deformación plástica. El comienzo de esa transición se
+00:05:45.763 --> 00:05:49.615
+El cromo-cobalto es duro, y se desgasta poco.
 
-00:05:20.696 --> 00:05:23.252
-relaciona con la fluencia del material.
+00:05:49.615 --> 00:05:53.564
+Por eso va en las superficies articulares, y rara vez en placas.
 
-00:05:23.452 --> 00:05:26.881
-En algunas aleaciones se define un límite convencional porque el
+00:05:54.500 --> 00:05:57.408
+Hay casos donde el artefacto decide.
 
-00:05:26.881 --> 00:05:27.846
-cambio es gradual.
+00:05:57.408 --> 00:06:02.051
+El titanio deforma mucho menos la imagen de resonancia que el acero.
 
-00:05:28.286 --> 00:05:32.213
-La resistencia máxima se lee en la mayor altura de la gráfica.
+00:06:02.051 --> 00:06:05.240
+Eso vale oro en cirugía de columna, en tumores,
 
-00:05:32.213 --> 00:05:36.078
-Para valorar la tenacidad considera el área completa hasta la
+00:06:05.240 --> 00:06:08.175
+y en las articulaciones que vas a seguir con resonancia.
 
-00:05:36.078 --> 00:05:40.196
-rotura. Un material puede alcanzar un esfuerzo elevado y romperse
+00:06:09.133 --> 00:06:14.213
+Y un error de quirófano que se paga caro: rayar el titanio con una pinza.
 
-00:05:40.196 --> 00:05:41.526
-con poca deformación.
+00:06:14.213 --> 00:06:17.185
+Esa muesca concentra el esfuerzo, y con cada ciclo
 
-00:05:41.726 --> 00:05:44.763
-Su altura máxima no te dice cuánta energía absorbió.
+00:06:17.185 --> 00:06:19.375
+de carga puede empezar ahí una grieta.
 
-00:05:45.203 --> 00:05:48.769
-En el ensayo de un tendón se habló de fluencia como deformación
+00:06:20.883 --> 00:06:23.720
+Terminemos con lo que pasa después de miles de ciclos.
 
-00:05:48.769 --> 00:05:52.165
-progresiva con esfuerzo constante. En los metales también se
+00:06:24.767 --> 00:06:27.551
+Reconoce primero las piezas.
 
-00:05:52.165 --> 00:05:54.939
-utiliza la expresión límite de fluencia al hablar
+00:06:27.551 --> 00:06:30.395
+La copa se fija a la pelvis.
 
-00:05:54.939 --> 00:05:56.920
-del inicio de deformación plástica.
+00:06:30.395 --> 00:06:33.929
+Dentro de ella va el inserto de polietileno.
 
-00:05:57.120 --> 00:06:00.707
-Identifica la variable controlada y el tipo de gráfica antes de
+00:06:33.929 --> 00:06:38.814
+Contra él se mueve la cabeza. Esas dos, cabeza e inserto,
 
-00:06:00.707 --> 00:06:02.016
-interpretar el término.
+00:06:38.814 --> 00:06:42.870
+forman el par de fricción, y ahí ocurre el desgaste.
 
-00:06:02.456 --> 00:06:06.237
-Pasemos al escenario real de quirófano: cómo responden distintos
+00:06:42.870 --> 00:06:45.450
+Y el vástago baja la carga hacia el fémur.
 
-00:06:06.237 --> 00:06:08.896
-implantes cuando soportan millones de ciclos.
+00:06:46.400 --> 00:06:50.179
+En una prótesis, el polietileno se desgasta.
 
-00:06:09.316 --> 00:06:13.629
-Un ensayo hasta rotura informa sobre la respuesta a una aplicación
+00:06:50.179 --> 00:06:54.311
+Suelta partículas muy pequeñas: por adhesión, por abrasión,
 
-00:06:13.629 --> 00:06:17.942
-de carga. Durante el uso real, un montaje puede cargar y descargar
+00:06:54.311 --> 00:06:58.597
+o por un tercer cuerpo atrapado, como un fragmento de cemento.
 
-00:06:17.942 --> 00:06:18.922
-miles de veces.
+00:06:58.597 --> 00:07:03.253
+Los macrófagos las comen, y liberan señales inflamatorias.
 
-00:06:19.122 --> 00:06:22.510
-Una fisura pequeña puede progresar con los ciclos incluso si la
+00:07:03.253 --> 00:07:07.934
+Esas señales activan a los osteoclastos, por la vía RANK-RANKL.
 
-00:06:22.510 --> 00:06:25.574
-fuerza de cada repetición es menor que la que rompería el
+00:07:07.934 --> 00:07:12.577
+El hueso se pierde, y el implante se afloja, sin infección.
 
-00:06:25.574 --> 00:06:27.134
-componente en un solo ensayo.
+00:07:12.577 --> 00:07:16.072
+El polietileno altamente entrecruzado reduce ese desgaste,
 
-00:06:27.574 --> 00:06:31.697
-Al principio una placa puede soportar una porción importante del
+00:07:16.072 --> 00:07:19.218
+aunque es un poco menos resistente en bordes delgados.
 
-00:06:31.697 --> 00:06:34.402
-esfuerzo. A medida que la fractura se une,
+00:07:20.167 --> 00:07:23.125
+No confundas resistencia con duración.
 
-00:06:34.402 --> 00:06:36.271
-el hueso vuelve a participar.
+00:07:23.125 --> 00:07:27.551
+Un ensayo hasta la rotura te dice cuánto aguanta una sola vez.
 
-00:06:36.471 --> 00:06:40.748
-Si falta continuidad durante mucho tiempo, el implante puede seguir
+00:07:27.551 --> 00:07:32.271
+En la vida real, el implante carga y descarga miles de veces.
 
-00:06:40.748 --> 00:06:45.025
-soportando cargas repetidas. Investiga la evolución del foco cuando
+00:07:32.271 --> 00:07:34.924
+Una fisura pequeña avanza con cada ciclo,
 
-00:06:45.025 --> 00:06:47.004
-observes un fallo del material.
+00:07:34.924 --> 00:07:39.695
+y termina por romperlo con mucha menos fuerza. Eso es la fatiga.
 
-00:06:47.444 --> 00:06:50.926
-El modelo de la barra explica tracción axial uniforme.
+00:07:40.633 --> 00:07:44.736
+Quédate con esta idea, la más importante de la clase.
 
-00:06:50.926 --> 00:06:55.181
-Una placa con orificios puede trabajar también a flexión o torsión
+00:07:44.736 --> 00:07:48.549
+Ningún metal dura para siempre bajo carga repetida.
 
-00:06:55.181 --> 00:06:59.179
-y concentrar esfuerzo en ciertas regiones. No uses la ecuación
+00:07:48.549 --> 00:07:51.419
+Toda osteosíntesis es una carrera.
 
-00:06:59.179 --> 00:07:01.048
-axial para elegir el montaje.
+00:07:51.419 --> 00:07:52.529
+O el hueso une,
 
-00:07:01.248 --> 00:07:04.057
-Revisa el patrón de fractura, la geometría,
+00:07:52.529 --> 00:07:55.654
+o el implante se rompe, o se afloja.
 
-00:07:04.057 --> 00:07:06.017
-la fijación y la calidad ósea.
+00:07:55.654 --> 00:07:59.469
+Si ves una placa rota, pregunta por qué no unió la fractura.
 
-00:07:06.457 --> 00:07:10.753
-Dos placas comparten aleación y una falla antes en un ensayo
+00:08:00.433 --> 00:08:04.105
+Un caso para comprobarlo. Tienes dos barras,
 
-00:07:10.753 --> 00:07:13.116
-cíclico. ¿Qué necesitas comparar?
+00:08:04.105 --> 00:08:07.728
+del mismo titanio, y de la misma longitud.
 
-00:07:15.366 --> 00:07:18.532
-Dimensiones, orificios y condiciones de apoyo,
+00:08:07.728 --> 00:08:10.648
+La segunda tiene el doble de área.
 
-00:07:18.532 --> 00:07:22.112
-además de la dirección, magnitud y número de ciclos.
+00:08:10.648 --> 00:08:12.837
+Y las dos reciben la misma fuerza.
 
-00:07:22.112 --> 00:07:24.521
-La aleación compartida no iguala la
+00:08:13.800 --> 00:08:16.764
+¿Qué pasa con el esfuerzo en la segunda?
 
-00:07:24.521 --> 00:07:26.723
-distribución local de esfuerzos.
+00:08:16.764 --> 00:08:18.499
+¿Se duplica?
 
-00:07:27.083 --> 00:07:30.883
-Observemos una prótesis de cadera pieza por pieza y qué propiedad
+00:08:18.499 --> 00:08:20.731
+¿Se reduce a la mitad?
 
-00:07:30.883 --> 00:07:32.169
-exige cada componente.
+00:08:20.731 --> 00:08:21.599
+¿O no cambia?
 
-00:07:32.589 --> 00:07:37.014
-Localiza el vástago que entra en el fémur y sigue el cuello hasta
+00:08:26.999 --> 00:08:31.871
+La respuesta es la B. El área está en el denominador.
 
-00:07:37.014 --> 00:07:40.962
-la cabeza protésica. El vástago transmite cargas al hueso.
+00:08:31.871 --> 00:08:36.495
+La misma fuerza, repartida en el doble de área, da la mitad de esfuerzo.
 
-00:07:40.962 --> 00:07:44.161
-La cabeza participa en el movimiento articular.
+00:08:37.733 --> 00:08:40.086
+¿Y qué es lo que se duplica?
 
-00:07:44.361 --> 00:07:47.240
-Cada componente tiene exigencias diferentes de
+00:08:40.086 --> 00:08:42.191
+¿La rigidez axial?
 
-00:07:47.240 --> 00:07:49.743
-rigidez, fijación y acabado superficial.
+00:08:42.191 --> 00:08:44.283
+¿El módulo de Young?
 
-00:07:50.133 --> 00:07:54.219
-Identifica la copa que se relaciona con el acetábulo y el inserto
+00:08:44.283 --> 00:08:45.449
+¿O la deformación?
 
-00:07:54.219 --> 00:07:58.242
-que recibe la cabeza. En el modelo, el inserto de polietileno de
+00:08:50.849 --> 00:08:55.682
+La respuesta es la A. La rigidez depende de la forma.
 
-00:07:58.242 --> 00:08:02.202
-ultraalto peso molecular forma una superficie de deslizamiento.
+00:08:55.682 --> 00:08:59.764
+El módulo sigue igual, porque el material es el mismo.
 
-00:08:02.402 --> 00:08:06.017
-Evita atribuir al inserto la función del respaldo metálico.
+00:08:59.764 --> 00:09:01.639
+Y la barra se alarga la mitad.
 
-00:08:06.407 --> 00:08:10.361
-Las aleaciones habituales de titanio tienen un módulo elástico
+00:09:02.900 --> 00:09:07.304
+Repaso. Duplicas el grosor de una placa.
 
-00:08:10.361 --> 00:08:14.634
-menor que muchos aceros inoxidables ortopédicos. Esto no basta para
+00:09:07.304 --> 00:09:10.442
+¿Cuánto aumenta su rigidez a la flexión?
 
-00:08:14.634 --> 00:08:17.377
-predecir la rigidez de un vástago concreto.
+00:09:10.442 --> 00:09:11.998
+¿El doble?
 
-00:08:17.577 --> 00:08:21.591
-El tamaño, la distribución del material, la fijación y el contacto
+00:09:11.998 --> 00:09:13.771
+¿Cuatro veces?
 
-00:08:21.591 --> 00:08:23.416
-con el hueso también influyen.
+00:09:13.771 --> 00:09:14.540
+¿U ocho?
 
-00:08:23.806 --> 00:08:27.528
-El desgaste puede liberar partículas que interactúan con los
+00:09:19.940 --> 00:09:25.295
+Ocho veces. En flexión, la rigidez crece con el cubo del espesor:
 
-00:08:27.528 --> 00:08:31.561
-tejidos. En algunos escenarios la respuesta inflamatoria favorece
+00:09:25.295 --> 00:09:26.722
+dos por dos por dos.
 
-00:08:31.561 --> 00:08:33.919
-pérdida ósea alrededor de la prótesis.
+00:09:27.967 --> 00:09:32.860
+Y la última. ¿Qué fija mejor en hueso osteoporótico?
 
-00:08:34.119 --> 00:08:37.638
-La biocompatibilidad incluye cómo reaccionan los tejidos ante la
+00:09:32.860 --> 00:09:35.168
+¿El tornillo convencional?
 
-00:08:37.638 --> 00:08:40.992
-superficie y los productos de desgaste a lo largo del tiempo.
+00:09:35.168 --> 00:09:37.413
+¿El tornillo bloqueado?
 
-00:08:41.382 --> 00:08:45.106
-En una prótesis con cabeza cerámica e inserto de polietileno,
+00:09:37.413 --> 00:09:38.139
+¿O ninguno?
 
-00:08:45.106 --> 00:08:48.280
-¿qué dos componentes constituyen el par de fricción?
+00:09:43.539 --> 00:09:47.971
+El bloqueado. No depende de la fricción contra un hueso frágil,
 
-00:08:50.530 --> 00:08:54.614
-La cabeza y el inserto. Para describirlos distingue la superficie
+00:09:47.971 --> 00:09:50.090
+sino de su ángulo fijo con la placa.
 
-00:08:54.614 --> 00:08:57.567
-que articula de la copa y del vástago que fijan
+00:09:51.333 --> 00:09:57.246
+Una más. Quitas la carga, y la barra ya no regresa a su longitud.
 
-00:08:57.567 --> 00:08:58.824
-el sistema al hueso.
+00:09:57.246 --> 00:09:59.568
+¿Qué umbral rebasaste?
 
-00:08:59.184 --> 00:09:02.991
-Veamos ahora la ecuación que manda en el quirófano: el momento de
+00:09:59.568 --> 00:10:01.915
+¿La resistencia máxima?
 
-00:09:02.991 --> 00:09:05.686
-inercia y por qué el grosor domina la rigidez.
+00:10:01.915 --> 00:10:04.007
+¿El módulo de Young?
 
-00:09:06.106 --> 00:09:09.920
-Cuando una placa se dobla bajo carga, su resistencia a la flexión
+00:10:04.007 --> 00:10:05.412
+¿O el límite de fluencia?
 
-00:09:09.920 --> 00:09:12.208
-no crece de forma lineal con el grosor,
+00:10:10.812 --> 00:10:15.295
+El límite de fluencia. Ahí empieza la deformación permanente.
 
-00:09:12.208 --> 00:09:14.438
-sino proporcional al cubo del espesor.
+00:10:16.533 --> 00:10:19.433
+Llévate cinco ideas al quirófano.
 
-00:09:14.638 --> 00:09:18.219
-Duplicar el grosor de una placa del mismo material multiplica por
+00:10:19.433 --> 00:10:23.617
+El módulo es del material, y la rigidez es de la pieza.
 
-00:09:18.219 --> 00:09:21.909
-ocho su rigidez a la flexión, lo que explica por qué dos milímetros
+00:10:23.617 --> 00:10:26.895
+En flexión manda el cubo del espesor, y en torsión,
 
-00:09:21.909 --> 00:09:24.994
-extra cambian radicalmente la estabilidad de un montaje.
+00:10:26.895 --> 00:10:29.522
+la cuarta potencia del radio.
 
-00:09:25.434 --> 00:09:27.886
-En un cilindro sometido a torsión o flexión,
+00:10:29.522 --> 00:10:33.336
+Busca siempre apoyo en la cortical opuesta a la placa.
 
-00:09:27.886 --> 00:09:30.618
-como un clavo intramedular o la diáfisis femoral,
+00:10:33.336 --> 00:10:35.683
+No rayes el titanio.
 
-00:09:30.618 --> 00:09:34.297
-el momento polar de inercia crece con la cuarta potencia del radio
+00:10:35.683 --> 00:10:39.382
+Y si el metal se rompió, pregunta por qué no unió el hueso.
 
-00:09:34.297 --> 00:09:37.140
-externo menos la cuarta potencia del radio interno.
+00:10:40.767 --> 00:10:44.195
+Con esto terminas el bloque uno: ya tienes la ciencia básica
 
-00:09:37.340 --> 00:09:40.957
-Aumentar ligeramente el diámetro externo del clavo eleva de forma
+00:10:44.195 --> 00:10:48.278
+que sostiene todo lo demás. En la próxima clase empezamos
 
-00:09:40.957 --> 00:09:44.240
-desproporcionada su resistencia a la torsión y a la fatiga.
+00:10:48.278 --> 00:10:52.959
+con la historia clínica ortopédica, y la exploración sistemática.
 
-00:09:44.680 --> 00:09:48.191
-Este principio tiene aplicación directa en el quirófano: pasar de
-
-00:09:48.191 --> 00:09:51.757
-un clavo de ocho milímetros a uno de diez milímetros representa un
-
-00:09:51.757 --> 00:09:54.783
-incremento de apenas veinticinco por ciento en diámetro,
-
-00:09:54.783 --> 00:09:57.052
-pero más que duplica la rigidez torsional.
-
-00:09:57.252 --> 00:10:00.570
-Por eso elegir el diámetro adecuado tras el fresado protege al
-
-00:10:00.570 --> 00:10:02.711
-implante mientras consolida la fractura.
-
-00:10:03.151 --> 00:10:06.645
-La naturaleza aprovecha la misma ecuación en los huesos largos:
-
-00:10:06.645 --> 00:10:10.306
-distribuir la cortical lejos del eje neutro en forma de tubo hueco
-
-00:10:10.306 --> 00:10:13.856
-proporciona gran resistencia a la flexión y la torsión con mucho
-
-00:10:13.856 --> 00:10:16.685
-menos peso que una barra sólida del mismo diámetro.
-
-00:10:17.125 --> 00:10:20.574
-Si duplicas el espesor de una placa rectangular manteniendo
-
-00:10:20.574 --> 00:10:23.204
-intactos el material, el ancho y la longitud,
-
-00:10:23.204 --> 00:10:26.126
-¿por cuánto se multiplica su rigidez a la flexión?
-
-00:10:28.376 --> 00:10:32.176
-Se multiplica por ocho, porque el momento de inercia de área de una
-
-00:10:32.176 --> 00:10:35.920
-sección rectangular en flexión es proporcional al cubo del espesor
-
-00:10:35.920 --> 00:10:37.451
-(dos al cubo igual a ocho).
-
-00:10:37.811 --> 00:10:41.114
-Comparemos placa lateral frente a clavo intramedular usando el
-
-00:10:41.114 --> 00:10:43.352
-brazo de palanca y la longitud de trabajo.
-
-00:10:43.772 --> 00:10:47.285
-Un implante que soporta toda la carga, llamado load-bearing,
-
-00:10:47.285 --> 00:10:51.032
-absorbe las fuerzas cuando existe conminución o defecto óseo sin
-
-00:10:51.032 --> 00:10:53.901
-contacto cortical; un ejemplo típico es una placa
-
-00:10:53.901 --> 00:10:56.008
-puente sobre una fractura conminuta.
-
-00:10:56.208 --> 00:10:59.863
-En cambio, un clavo intramedular fresado en una fractura transversa
-
-00:10:59.863 --> 00:11:03.354
-estable actúa como dispositivo load-sharing porque el hueso y el
-
-00:11:03.354 --> 00:11:05.209
-implante comparten la carga axial.
-
-00:11:05.649 --> 00:11:08.925
-Al colocar una placa sobre la superficie lateral del fémur,
-
-00:11:08.925 --> 00:11:12.478
-la carga axial del peso corporal genera un momento flexor por el
-
-00:11:12.478 --> 00:11:15.254
-brazo de palanca entre el eje mecánico y la placa.
-
-00:11:15.454 --> 00:11:18.823
-Si la cortical medial está intacta y reducida en contacto,
-
-00:11:18.823 --> 00:11:22.367
-la placa trabaja en tensión y el hueso absorbe compresión; si
-
-00:11:22.367 --> 00:11:26.142
-existe un defecto medial sin soporte, toda la flexión cicla sobre
-
-00:11:26.142 --> 00:11:28.408
-la placa y la lleva a falla por fatiga.
-
-00:11:28.848 --> 00:11:32.184
-En una placa puente, la distancia entre los dos tornillos más
-
-00:11:32.184 --> 00:11:35.520
-cercanos al foco de fractura se denomina longitud de trabajo.
-
-00:11:35.720 --> 00:11:39.394
-Una longitud de trabajo muy corta concentra la deformación en un
-
-00:11:39.394 --> 00:11:42.897
-segmento diminuto de placa y la vuelve excesivamente rígida o
-
-00:11:42.897 --> 00:11:46.743
-propensa a rotura; aumentarla moderadamente distribuye la flexión y
-
-00:11:46.743 --> 00:11:48.523
-estimula la formación de callo.
-
-00:11:48.963 --> 00:11:52.650
-En un tornillo convencional, la estabilidad depende de la fricción
-
-00:11:52.650 --> 00:11:55.052
-entre la placa y el hueso, lo que falla con
-
-00:11:55.052 --> 00:11:56.896
-facilidad en hueso osteoporótico.
-
-00:11:57.096 --> 00:12:00.789
-Un tornillo bloqueado se enrosca directamente en el orificio de la
-
-00:12:00.789 --> 00:12:04.315
-placa formando un ángulo fijo, de modo que el conjunto funciona
-
-00:12:04.315 --> 00:12:07.841
-como un fijador interno que resiste el arrancamiento incluso en
-
-00:12:07.841 --> 00:12:10.079
-hueso frágil sin comprimir el periostio.
-
-00:12:10.519 --> 00:12:14.486
-Contrastemos acero inoxidable, titanio y cromo-cobalto para saber
-
-00:12:14.486 --> 00:12:16.316
-cuándo conviene cada aleación.
-
-00:12:16.736 --> 00:12:20.807
-El hueso cortical tiene un módulo de Young cercano a dieciocho
-
-00:12:20.807 --> 00:12:24.877
-gigapascales. Las aleaciones de titanio rondan los ciento diez
-
-00:12:24.877 --> 00:12:29.210
-gigapascales, mientras el acero inoxidable 316L alcanza doscientos
-
-00:12:29.210 --> 00:12:32.952
-gigapascales y el cromo-cobalto supera doscientos veinte.
-
-00:12:33.152 --> 00:12:36.273
-Como el titanio se acerca más a la elasticidad del hueso,
-
-00:12:36.273 --> 00:12:39.394
-reduce el blindaje por estrés o stress shielding frente a
-
-00:12:39.394 --> 00:12:40.981
-aleaciones mucho más rígidas.
-
-00:12:41.421 --> 00:12:45.126
-El acero inoxidable es dúctil, económico y tolera bien el moldeado
-
-00:12:45.126 --> 00:12:48.269
-intraoperatorio, aunque contiene níquel y presenta menor
-
-00:12:48.269 --> 00:12:50.458
-resistencia a la fatiga que el titanio.
-
-00:12:50.658 --> 00:12:54.514
-El titanio forma una capa pasiva de óxido altamente biocompatible y
-
-00:12:54.514 --> 00:12:58.082
-resistente a la fatiga, pero es sensible a muescas: un rasguño
-
-00:12:58.082 --> 00:13:00.903
-superficial hecho con una pinza puede iniciar una
-
-00:13:00.903 --> 00:13:02.399
-grieta bajo carga cíclica.
-
-00:13:02.839 --> 00:13:06.362
-En estudios de imagen postoperatoria, los implantes de titanio
-
-00:13:06.362 --> 00:13:09.886
-generan mucho menos artefacto de susceptibilidad en resonancia
-
-00:13:09.886 --> 00:13:13.352
-magnética que el acero inoxidable, lo cual resulta valioso en
-
-00:13:13.352 --> 00:13:16.990
-cirugía de columna, tumores musculoesqueléticos o articulaciones
-
-00:13:16.990 --> 00:13:19.376
-que requerirán seguimiento por resonancia.
-
-00:13:19.816 --> 00:13:23.804
-Las aleaciones de cromo-cobalto destacan por su dureza superficial,
-
-00:13:23.804 --> 00:13:26.840
-baja tasa de desgaste y alto módulo de elasticidad.
-
-00:13:27.040 --> 00:13:30.323
-Por esas razones se emplean sobre todo en cabezas femorales y
-
-00:13:30.323 --> 00:13:33.875
-componentes femorales de rodilla que articulan contra polietileno,
-
-00:13:33.875 --> 00:13:35.921
-y rara vez en placas de osteosíntesis.
-
-00:13:36.361 --> 00:13:40.112
-Un cirujano raya accidentalmente una barra de titanio con un
-
-00:13:40.112 --> 00:13:44.239
-instrumento metálico al moldearla. ¿Qué fenómeno mecánico hace que
-
-00:13:44.239 --> 00:13:48.304
-ese rasguño sea más peligroso en titanio que en acero inoxidable?
-
-00:13:50.554 --> 00:13:54.506
-La alta sensibilidad a muescas (notch sensitivity) del titanio: un
-
-00:13:54.506 --> 00:13:58.519
-defecto superficial actúa como concentrador de esfuerzos que reduce
-
-00:13:58.519 --> 00:14:02.112
-marcadamente el número de ciclos necesarios para iniciar una
-
-00:14:02.112 --> 00:14:03.310
-fractura por fatiga.
-
-00:14:03.670 --> 00:14:06.822
-Cerremos con tribología y desgaste del polietileno,
-
-00:14:06.822 --> 00:14:10.840
-y la gran ley de la osteosíntesis: consolidación frente a fatiga.
-
-00:14:11.260 --> 00:14:13.545
-En una artroplastia de cadera o rodilla,
-
-00:14:13.545 --> 00:14:17.259
-la superficie de soporte más utilizada es el polietileno de ultra
-
-00:14:17.259 --> 00:14:18.916
-alto peso molecular altamente
-
-00:14:18.916 --> 00:14:21.487
-entrecruzado mediante irradiación controlada.
-
-00:14:21.687 --> 00:14:25.199
-El entrecruzamiento reduce de forma notable la tasa de desgaste
-
-00:14:25.199 --> 00:14:27.820
-volumétrico frente al polietileno convencional,
-
-00:14:27.820 --> 00:14:30.496
-aunque disminuye ligeramente su resistencia a la
-
-00:14:30.496 --> 00:14:32.280
-fractura en bordes muy delgados.
-
-00:14:32.720 --> 00:14:36.567
-El desgaste en una prótesis ocurre por tres mecanismos principales:
-
-00:14:36.567 --> 00:14:40.357
-desgaste adhesivo entre microasperidades, desgaste abrasivo cuando
-
-00:14:40.357 --> 00:14:43.974
-una superficie dura raya a una más blanda y desgaste por tercer
-
-00:14:43.974 --> 00:14:46.845
-cuerpo cuando partículas de cemento o hueso quedan
-
-00:14:46.845 --> 00:14:48.854
-atrapadas en la interfaz articular.
-
-00:14:49.294 --> 00:14:52.799
-Las partículas submicrométricas de desgaste de polietileno son
-
-00:14:52.799 --> 00:14:56.360
-fagocitadas por macrófagos periprotésicos que liberan citocinas
-
-00:14:56.360 --> 00:14:58.621
-proinflamatorias como factor de necrosis
-
-00:14:58.621 --> 00:15:00.429
-tumoral alfa e interleucina uno.
-
-00:15:00.629 --> 00:15:03.969
-Esta señal activa osteoclastos mediante la vía RANK-RANKL,
-
-00:15:03.969 --> 00:15:05.927
-provocando osteólisis progresiva y
-
-00:15:05.927 --> 00:15:07.942
-aflojamiento aséptico del implante.
-
-00:15:08.382 --> 00:15:11.961
-Para el residente de primer año, la lección más importante de toda
-
-00:15:11.961 --> 00:15:15.377
-la biomecánica es que ningún metal dura para siempre bajo carga
-
-00:15:15.377 --> 00:15:18.902
-cíclica: toda osteosíntesis es una carrera contra el tiempo entre
-
-00:15:18.902 --> 00:15:21.450
-la consolidación biológica del hueso y la falla
-
-00:15:21.450 --> 00:15:22.752
-por fatiga del implante.
-
-00:15:22.952 --> 00:15:26.183
-Si el hueso no une, el implante inevitablemente se
-
-00:15:26.183 --> 00:15:27.604
-romperá o se aflojará.
-
-00:15:28.044 --> 00:15:32.282
-Vamos a ponerlo a prueba en un caso. Las dos barras.
-
-00:15:32.702 --> 00:15:35.954
-Dos barras del mismo titanio miden lo mismo.
-
-00:15:35.954 --> 00:15:40.314
-La segunda tiene el doble de área. Bajo igual fuerza axial,
-
-00:15:40.314 --> 00:15:42.827
-¿qué ocurre con su esfuerzo medio?
-
-00:15:43.527 --> 00:15:46.309
-Primera opción. Se duplica
-
-00:15:46.729 --> 00:15:50.216
-Segunda opción. Se reduce a la mitad
-
-00:15:52.466 --> 00:15:55.232
-La segunda opción es la más adecuada.
-
-00:15:55.232 --> 00:15:57.549
-El área está en el denominador.
-
-00:15:57.909 --> 00:16:00.719
-La carga se distribuye en una sección mayor.
-
-00:16:01.159 --> 00:16:04.774
-En el rango elástico lineal, ¿qué cambia en la segunda barra?
-
-00:16:05.474 --> 00:16:09.226
-Primera opción. Se duplica la rigidez axial
-
-00:16:09.646 --> 00:16:13.453
-Segunda opción. Se duplica el módulo de Young
-
-00:16:15.703 --> 00:16:19.298
-Me quedo con la primera opción. El área se duplica
-
-00:16:19.298 --> 00:16:21.383
-y la longitud permanece fija.
-
-00:16:21.743 --> 00:16:23.767
-El material sigue siendo el mismo.
-
-00:16:24.207 --> 00:16:28.551
-La segunda barra se alarga la mitad. El módulo sigue igual porque
-
-00:16:28.551 --> 00:16:30.489
-ambas son del mismo material.
-
-00:16:30.849 --> 00:16:38.271
-Una barra recibe 200 N en 20 mm². ¿Qué magnitud vale 10 MPa?
-
-00:16:40.521 --> 00:16:46.860
-Esfuerzo. 200 N divididos entre 20 mm² dan 10
-
-00:16:46.860 --> 00:16:50.946
-N/mm², equivalentes a 10 MPa.
-
-00:16:51.306 --> 00:16:55.380
-Se duplica la sección de una barra uniforme con igual material y
-
-00:16:55.380 --> 00:16:58.562
-longitud. ¿Qué propiedad de la pieza se duplica en
-
-00:16:58.562 --> 00:17:00.027
-el modelo axial lineal?
-
-00:17:02.277 --> 00:17:07.003
-Rigidez axial. Es la fuerza por unidad de desplazamiento y depende
-
-00:17:07.003 --> 00:17:08.149
-de la geometría.
-
-00:17:08.509 --> 00:17:12.579
-Se integra toda la curva de esfuerzo frente a deformación hasta
-
-00:17:12.579 --> 00:17:14.711
-rotura. ¿Qué propiedad se estima?
-
-00:17:16.961 --> 00:17:20.487
-Tenacidad. Mide energía absorbida por unidad de
-
-00:17:20.487 --> 00:17:22.288
-volumen hasta la rotura.
-
-00:17:22.648 --> 00:17:26.934
-En una prueba de tracción comienza a quedar deformación permanente
-
-00:17:26.934 --> 00:17:29.467
-tras descargar. ¿Qué umbral se alcanzó?
-
-00:17:31.717 --> 00:17:35.919
-Límite de fluencia. Marca el comienzo de deformación permanente
-
-00:17:35.919 --> 00:17:37.787
-según el criterio de ensayo.
-
-00:17:38.147 --> 00:17:40.606
-¿Cuál es un polímero utilizado como inserto
-
-00:17:40.606 --> 00:17:42.037
-de apoyo en artroplastia?
-
-00:17:44.287 --> 00:17:48.601
-Polietileno de ultraalto peso molecular. Es un polímero de apoyo
-
-00:17:48.601 --> 00:17:51.972
-articular cuyo desgaste puede producir partículas.
-
-00:17:52.332 --> 00:17:56.058
-Antes de cerrar, trata de explicarlo con tus propias palabras.
-
-00:17:56.478 --> 00:18:00.228
-Llévate esta regla al quirófano: la geometría domina la rigidez por
-
-00:18:00.228 --> 00:18:03.811
-potencias de tres y cuatro, los tornillos bloqueados actúan como
-
-00:18:03.811 --> 00:18:07.393
-fijador interno y toda osteosíntesis es una carrera que el hueso
-
-00:18:07.393 --> 00:18:09.855
-debe ganar antes de que el metal se fatigue.
+00:10:52.959 --> 00:10:54.082
+Nos vemos ahí.

@@ -373,6 +373,14 @@ window.RA_SELFTEST["study"] = function (__raAmbito) {
           if (antes === undefined) delete document.documentElement.dataset.sinInternet; else document.documentElement.dataset.sinInternet = antes;
           return texto.length > 1000 && huellas.length === texto.length * 12 && /3 de 10/.test(a) && /sin internet/.test(b);
         });
+        await t("79. v1.37 Videoclases de TyO R1 y R2 en edición nueva: 70 clases de 10 minutos o más, con capítulos y portada propia", async () => {
+          const bloques = await fetch("./galeria/tyo.json", { cache: "no-store" }).then((r) => r.json());
+          const lotes = bloques.slice(0, 14).map((b) => b.lote || "tyo-" + b.anio.toLowerCase() + "-b" + b.bloque);
+          const temas = (await Promise.all(lotes.map((l) => fetch("./galeria/" + l + ".json", { cache: "no-store" }).then((r) => r.json())))).flat();
+          const una = temas[0], portada = una.slug + "-portada.jpg";
+          return temas.length === 70 && temas.every((x) => x.video.version === 4 && x.video.segundos >= 600 && x.video.capitulos.length >= 6 && x.video.capitulos[0].inicio === 0) &&
+            materialVisual(una).includes(portada) && !materialVisual({ ...una, video: { ...una.video, version: 3 } }).includes(portada);
+        });
         await t("38. Contador de pruebas igual en botón, título y configuración", () => { const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1]; const h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1]; return Number(b) === STUDY_CFG.tests && Number(h) === STUDY_CFG.tests && out.length + 1 === STUDY_CFG.tests; });
       } finally {
         detenerAudio();

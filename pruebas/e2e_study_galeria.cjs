@@ -97,7 +97,7 @@ const base = process.env.BASE || 'http://localhost:8111';
         v.currentTime = 60;
         return [v.duration, v.videoWidth, document.documentElement.scrollWidth, document.querySelector('.atlas-lesson img').naturalWidth];
       });
-      assert(info[0] >= 600 && info[1] === 1280 && info[2] <= 375 && info[3] > 0, JSON.stringify(info));
+      assert(info[0] >= 600 && [1280, 1920].includes(info[1]) && info[2] <= 375 && info[3] > 0, JSON.stringify(info));
       await page.waitForFunction(() => document.querySelector('video').currentTime > 60.1);
       await page.click('.atlas-lesson summary');
       await page.waitForFunction(() => document.querySelector('video').paused);

@@ -675,7 +675,7 @@ def cmd_sync_sw(version: str | None = None) -> int:
     galeria_assets = [
         f"./galeria/{p.name}"
         for p in sorted(GALERIA.iterdir(), key=lambda x: x.name)
-        if p.is_file() and p.suffix.lower() != ".mp4"
+        if p.is_file() and p.suffix.lower() != ".mp4" and not p.name.endswith("-portada.jpg")  # la portada se guarda al verla
     ]
     new_core = prefix_assets + galeria_assets + contenido_assets
     core_block = "const CORE_ASSETS = [\n" + ",\n".join(f'  "{a}"' for a in new_core) + "\n];"
@@ -685,7 +685,7 @@ def cmd_sync_sw(version: str | None = None) -> int:
     m_hash = re.search(r"const HUELLAS_MULTIMEDIA = \{\n(.*?)\n\};", txt, re.S)
     assert m_hash, "No se halló HUELLAS_MULTIMEDIA en sw.js"
     img_files = sorted(
-        (p for p in GALERIA.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".jpg")),
+        (p for p in GALERIA.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".jpg") and not p.name.endswith("-portada.jpg")),
         key=lambda x: x.name,
     )
     img_entries = [f'  "./galeria/{p.name}": "{hashlib.sha256(p.read_bytes()).hexdigest()}"' for p in img_files]

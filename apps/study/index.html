@@ -341,6 +341,7 @@
     .atlas-lesson { display:grid; gap:14px; margin:16px 0; }
     .atlas-lesson figure { margin:0; }
     .atlas-lesson img, .atlas-lesson video { display:block; width:100%; border-radius:16px; background:#14232b; }
+    .atlas-lesson video { background:#0b0b0c; }
     .atlas-lesson video { aspect-ratio:16/9; }
     .atlas-lesson details summary { cursor:pointer; font-weight:700; padding:13px 0; color:var(--gold-text); }
     .atlas-lesson h3 { font-size:21px; line-height:1.25; text-wrap:balance; }
@@ -395,7 +396,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.36</span></h1>
+        <h1>Resident Study <span class="spec-pill" id="ver-pill">v1.37</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-modulo" type="button" title="Especialidad" aria-label="Cambiar especialidad"><span id="mod-chip">TyO</span></button>
@@ -551,9 +552,9 @@
 
         <div class="card">
           <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-            <h4>Autodiagnóstico (78 pruebas)</h4>
+            <h4>Autodiagnóstico (79 pruebas)</h4>
             <p class="cfg-help">Revisa el motor, el repaso espaciado, el respaldo y que cada tema cumpla el esquema. No toca tu avance real.</p>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (78)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (79)</button>
             <div id="selftest-summary" class="alert hidden"></div>
             <div id="selftest-output"></div>
           </div>
@@ -561,14 +562,14 @@
 
         <div class="card">
           <div class="card-head"><h3>Acerca de</h3></div>
-          <p class="cfg-help">Resident Study <span id="about-ver">v1.36</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
+          <p class="cfg-help">Resident Study <span id="about-ver">v1.37</span> · Parte de Resident Assist. Contenido educativo original basado en guías citadas en cada tema; no sustituye el juicio clínico. Las lecciones del compendio son materiales de estudio sin revisión clínica independiente.</p>
           <p class="cfg-help" id="sin-internet" role="status" hidden></p>
           <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
           <a class="link-gold" href="../../">Volver a Resident Assist <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
-    <div class="app-foot">Resident Study v1.36 · Offline · 120 temas aprobados · 525 videoclases (TyO R1–R4 · MI R1–R4 · Cx R1–R4 · GyO R1–R3)</div>
+    <div class="app-foot">Resident Study v1.37 · Offline · 120 temas aprobados · 525 videoclases (TyO R1–R4 · MI R1–R4 · Cx R1–R4 · GyO R1–R3)</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -702,7 +703,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const STUDY_CFG = { id: "study", version: "1.36", cacheName: "study-v1.36", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 78, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
+    const STUDY_CFG = { id: "study", version: "1.37", cacheName: "study-v1.37", ragCorpusSha256: "60ab3499b06a9307df06d6232b47c62909487947cd2209e412563fffe90d942a", prefix: "ra_v1_study_", tests: 79, esquema: 1, nuevasPorDia: 10, metaDiaria: 20 };
     window.STUDY_CFG = STUDY_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const K = (k) => "ra_v1_" + k;            // compartido
@@ -1499,11 +1500,12 @@
       const tiempo = Number(lsGet(KS("video_" + t.slug + "_" + (t.video?.version || 1)), 0));
       const retomar = tiempo > 4 && tiempo < duracion - 5;
       const rate = leerVideoRate();
-      const notaVoz = t.video?.narracion === "neuronal"
+      const nueva = t.video?.version === 4; // edición nueva: portada propia y subtítulos del guion de la clase
+      const notaVoz = nueva ? "Edición nueva · Narración en español de México · Subtítulos disponibles" : t.video?.narracion === "neuronal"
         ? "Narración neuronal en español de México · Subtítulos disponibles"
         : "Narración en español · Subtítulos disponibles";
       return '<div class="atlas-lesson"><details class="video-main no-print"><summary>' + iconoClase + 'Ver videoclase<span>' + (duracion ? relojClase(duracion) : "") + '</span></summary>' +
-        '<video id="atlas-video" controls playsinline preload="none" poster="' + ruta + '.svg" aria-label="Videoclase de ' + esc(t.titulo) + '" src="' + ruta + '.mp4">' +
+        '<video id="atlas-video" controls playsinline preload="none" poster="' + ruta + (nueva ? "-portada.jpg" : ".svg") + '" aria-label="Videoclase de ' + esc(t.titulo) + '" src="' + ruta + '.mp4">' +
         '<track default kind="captions" label="Español" srclang="es" src="' + ruta + '.vtt"></video>' +
         '<div class="video-controls">' +
           (retomar ? '<button type="button" class="btn btn-secondary btn-sm" id="video-seguir">Continuar desde ' + relojClase(tiempo) + '</button>' : '') +

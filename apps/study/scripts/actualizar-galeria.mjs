@@ -15,6 +15,7 @@ const vidDigests = {};
 let txtDigests = '';
 for (const name of files) {
   if (!/^[a-z0-9-]+\.(json|mp4|vtt|svg|png|jpg)$/.test(name)) throw Error('Recurso inesperado ' + name);
+  if (name.endsWith('-portada.jpg')) continue; // portada de videoclase: se guarda al verla, igual que el video
   const rel = './galeria/' + name;
   if (name.endsWith('.mp4')) {
     vidDigests[rel] = createHash('sha256').update(readFileSync(join(dir, name))).digest('hex');

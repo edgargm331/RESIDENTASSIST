@@ -84,7 +84,7 @@ const base = process.env.BASE || 'http://127.0.0.1:8111';
     assert.equal(await page.locator('.sum-sec ol').count(), 9);
     assert(await page.locator('.study-figure img').evaluateAll(images => images.every(i => i.complete && i.naturalWidth > 0)));
     const caps = require('../apps/study/galeria/tyo-r1-b3.json')[3].video.capitulos;
-    const tobillo = caps.find(c => c.titulo === 'Estribo de tobillo');
+    const tobillo = caps.find(c => c.titulo === 'Férulas de tobillo');
     await page.selectOption('#video-capitulo', String(tobillo.inicio));
     await page.waitForFunction(t => {
       const v = document.querySelector('video');

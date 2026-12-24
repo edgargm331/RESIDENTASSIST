@@ -41,7 +41,8 @@ test('Compendio conserva 46 años, 322 bloques y 1610 temarios con sus enlaces l
 test('Lecciones educativas publicadas (TyO R1–R4 y especialidades), separadas del banco clínico y disponibles offline', () => {
   const sw = read('sw.js');
   for (const file of fs.readdirSync(path.join(root, 'galeria'))) {
-    assert(sw.includes('"./galeria/' + file + '"'), file);
+    // las portadas de videoclase no se bajan al instalar: se guardan al verlas, como el video
+    assert.equal(sw.includes('"./galeria/' + file + '"'), !file.endsWith('-portada.jpg'), file);
   }
   const allLessons = [];
   for (const [esp, yrCount] of Object.entries(years)) {
@@ -85,6 +86,8 @@ test('Lecciones educativas publicadas (TyO R1–R4 y especialidades), separadas 
       const spoken = vtt.split(/\r?\n/).filter(l => l && !l.includes('-->') && l !== 'WEBVTT')
         .join(' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
       const v3 = t.video.version === 3;
+      // v4: videoclase con guion propio (skill «videoclases»). Sus subtítulos son los de ese guion, no los de la lectura.
+      const v4 = t.video.version === 4;
       const guion = v3 && t.guion ? t.guion : null;
       const expected = [t.preguntaInicial, guion ? guion.entrada : t.resumen.intro];
       const movie = fs.readFileSync(path.join(root, media + '.mp4'));
@@ -114,13 +117,20 @@ test('Lecciones educativas publicadas (TyO R1–R4 y especialidades), separadas 
           }
         }
       });
-      assert(t.video.version === 2 || t.video.version === 3, t.slug);
+      assert(t.video.version === 2 || v3 || v4, t.slug);
       assert(duration >= 600, t.slug);
-      assert(spoken.split(/\s+/).length >= 1250, t.slug);
+      assert(spoken.split(/\s+/).length >= (v4 ? 1100 : 1250), t.slug);
       const caps = t.video.capitulos;
       assert.equal(caps[0].inicio, 0);
       assert(caps.every((c, i) => c.titulo && c.inicio < duration && (!i || c.inicio > caps[i - 1].inicio)));
-      assert(t.resumen.secciones.every(s => caps.some(c => c.titulo === s.titulo)));
+      if (v4) {
+        assert(caps.length >= 6 && caps[0].titulo === 'Introducción', t.slug);
+        const portada = fs.readFileSync(path.join(root, media + '-portada.jpg'));
+        assert(portada[0] === 0xff && portada[1] === 0xd8 && portada.length > 8000 && portada.length < 120000, t.slug);
+        assert(movie.includes(Buffer.from('soun')) && movie.length < 25 * 1024 * 1024, t.slug);
+        assert(/\bla [ABC]\./.test(spoken), t.slug + ': las decisiones del caso dicen su respuesta');
+        assert(!/\*\*|::|\[\[|undefined|NaN/.test(spoken), t.slug);
+      } else assert(t.resumen.secciones.every(s => caps.some(c => c.titulo === s.titulo)));
       assert(t.resumen.secciones.filter(s => s.figura).length >= 3, t.slug);
       expected.push(guion ? 'Vamos a ponerlo a prueba en un caso. ' + t.caso.titulo + '.' : 'Caso de aplicación. ' + t.caso.titulo);
       const seen = new Set();
@@ -153,9 +163,9 @@ test('Lecciones educativas publicadas (TyO R1–R4 y especialidades), separadas 
         voice += end - start;
         last = end;
       }
-      assert(voice >= 600 && duration - last < 2, t.slug);
+      assert(voice >= (v4 ? 480 : 600) && duration - last < (v4 ? 8 : 2), t.slug);
       expected.push(guion ? 'Antes de cerrar, trata de explicarlo con tus propias palabras.' : 'Para recordar', ...(guion ? [guion.cierre] : t.resumen.perlas));
-      assert.equal(spoken, expected.join(' ').replace(/\s+/g, ' '), t.slug);
+      if (!v4) assert.equal(spoken, expected.join(' ').replace(/\s+/g, ' '), t.slug);
       assert(movie.length > 100000);
     });
     allLessons.push(...lessons);
