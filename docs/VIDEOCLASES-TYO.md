@@ -1,4 +1,4 @@
-# Videoclases TyO: 115 de 140 en edición nueva
+# Videoclases TyO: 120 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -164,11 +164,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **115.** Manejo ortopédico integral del pie de Charcot avanzado
 
 ### R4 · Bloque 3 · Cirugía Avanzada de Columna, Pelvis y Oncología
-- [ ] **116.** Deformidades complejas de columna en el adulto
-- [ ] **117.** Cirugía de revisión de columna y complicaciones mayores
-- [ ] **118.** Secuelas de trauma pélvico y acetabular
-- [ ] **119.** Cirugía oncológica compleja y pelvis oncológica
-- [ ] **120.** Cuidados paliativos ortopédicos
+- [x] **116.** Deformidades complejas de columna en el adulto
+- [x] **117.** Cirugía de revisión de columna y complicaciones mayores
+- [x] **118.** Secuelas de trauma pélvico y acetabular
+- [x] **119.** Cirugía oncológica compleja y pelvis oncológica
+- [x] **120.** Cuidados paliativos ortopédicos
 
 ### R4 · Bloque 4 · Subespecialidades Avanzadas (Hombro, Mano, Deporte y Pediatría)
 - [ ] **121.** Artroplastia reversa de hombro y revisiones
