@@ -1000,15 +1000,15 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
               FICHA_ORDEN[0] === "ficha-nombre" && !!$("btn-hc-nota") && !!(hcForm.compareDocumentPosition(acc) & Node.DOCUMENT_POSITION_FOLLOWING) &&
               $("btn-ficha-borrar-todos").closest(".modal-section") !== $("ficha-form");
           }],
-          ["v1.6.12 Plantillas: carga 65 plantillas en 11 especialidades (56 adulto + 9 pediatría), #mg-tpl-esp con 12 opciones (Derma 7, TyO 7) y entradas en JUMP_ITEMS", () => {
+          ["v1.6.12/v1.28 Plantillas: carga 222 plantillas en 15 especialidades (194 adulto + 28 pediatría), #mg-tpl-esp con 16 opciones (Derma 15, TyO 13) y entradas en JUMP_ITEMS", () => {
             const sel = $("mg-tpl-esp");
-            if (!sel || sel.options.length !== 12 || MG_TPL_ESPS.length !== 11 || MG_TPL_ADULTO.length !== 56 || MG_TPL_PED.length !== 9) return false;
+            if (!sel || sel.options.length !== 16 || MG_TPL_ESPS.length !== 15 || MG_TPL_ADULTO.length !== 194 || MG_TPL_PED.length !== 28) return false;
             sel.value = "derma"; mgRenderPlantillas();
             const dermaN = document.querySelectorAll("#mg-tpl-list .mg-tpl-row").length;
             sel.value = "tyo"; mgRenderPlantillas();
             const tyoN = document.querySelectorAll("#mg-tpl-list .mg-tpl-row").length;
             sel.value = "todas"; mgRenderPlantillas();
-            return dermaN === 7 && tyoN === 7 && JUMP_ITEMS.some((x) => /Acné leve a moderado/i.test(x.lbl));
+            return dermaN === 15 && tyoN === 13 && JUMP_ITEMS.some((x) => /Acné leve a moderado/i.test(x.lbl));
           }],
           ["v1.6.12 Plantillas: derma_acne y psiq_tag (clonazepam solo opcional -> Grupo II hoja aparte) y borrador al Recetario válido con catId", () => {
             const prevState = { items: rxState.items.slice(), diag: rxState.diag, indic: rxState.indic, edited: rxState.edited, blocked: rxState.blocked, proto: activeProto };
@@ -1435,7 +1435,18 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
             }
           }],
           ["v1.26 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const s = document.getElementById("i-brand"); const marca = !!s && s.querySelectorAll("path").length === 2 && !!document.querySelector('svg.brand-mark use[href="#i-brand"]'); const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; }],
-          ["v1.27 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas", () => { const s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); }]
+          ["v1.27 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas", () => { const s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); }],
+          ["v1.28 Plantillas ampliadas: #mg-tpl-esp filtra las 4 especialidades nuevas (Urgencias, Gastro, Neuro y Urología) y carga borrador", () => {
+            const sel = $("mg-tpl-esp");
+            if (!sel) return false;
+            const prev = sel.value;
+            try {
+              const cnts = {};
+              ["urg", "gastro", "neuro", "uro"].forEach((e) => { sel.value = e; mgRenderPlantillas(); cnts[e] = document.querySelectorAll("#mg-tpl-list .mg-tpl-row").length; });
+              return cnts.urg === 12 && cnts.gastro === 12 && cnts.neuro === 11 && cnts.uro === 10 &&
+                JUMP_ITEMS.some((x) => /Cólico nefrítico/i.test(x.lbl)) && JUMP_ITEMS.some((x) => /Helicobacter pylori/i.test(x.lbl));
+            } finally { sel.value = prev; mgRenderPlantillas(); }
+          }]
         ];
         return tests;
   }

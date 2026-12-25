@@ -83,7 +83,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await mg.waitForSelector('#modal-mg-tpl.open', { timeout: 4000 });
   await mg.click('#btn-mg-tpl-load'); await mg.waitForTimeout(150);
   const mgTplRes = await mg.evaluate(() => ({ items: document.querySelectorAll('#rx-receta-items .rx-item').length, btnDis: document.getElementById('btn-receta-recetario').disabled, selOpts: document.getElementById('mg-tpl-esp').options.length }));
-  ok('MG v1.6.12: 65 plantillas en 11 especialidades (#mg-tpl-esp Derma 7, TyO 7) y carga a receta con envío al Recetario', mgDermaN === 7 && mgTyoN === 7 && mgTplRes.selOpts === 12 && mgTplRes.items >= 1 && !mgTplRes.btnDis, JSON.stringify({ mgDermaN, mgTyoN, mgTplRes }));
+  ok('MG v1.28: 222 plantillas en 15 especialidades (#mg-tpl-esp Derma 15, TyO 13) y carga a receta con envío al Recetario', mgDermaN === 15 && mgTyoN === 13 && mgTplRes.selOpts === 16 && mgTplRes.items >= 1 && !mgTplRes.btnDis, JSON.stringify({ mgDermaN, mgTyoN, mgTplRes }));
 
   // Urg
   const urg = await page('/apps/urg/');
@@ -235,7 +235,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.41', 'mg-assist-v1.27', 'urg-assist-v1.30', 'geri-assist-v1.32', 'anest-assist-v1.34', 'tyo-assist-v86', 'ritmo-v2.2'].every((k) => keys.includes(k)), keys.join(', '));
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.41', 'mg-assist-v1.28', 'urg-assist-v1.30', 'geri-assist-v1.32', 'anest-assist-v1.34', 'tyo-assist-v86', 'ritmo-v2.2'].every((k) => keys.includes(k)), keys.join(', '));
   const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v86')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v81: la caché tyo-assist-v81 contiene RACore, Escriba 1.2, RAStudyLink 1.0 y láminas del Atlas HD', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/tyo/atlas/garden-1.webp'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.length + ' entradas');
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.41')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
@@ -531,13 +531,13 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.27')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.28')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.2 .js y .css), RAStudyLink 1.0, la barra guiada (ra-pasos-1.0 .js y .css), plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-pasos-1.0.js', '/core/ra-pasos-1.0.css', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
   try { await mg.reload(); await mg.waitForTimeout(800); mgOff = await mg.evaluate(() => typeof window.RACore + ' ' + (window.RACore && window.RACore.version) + ' ' + (window.RECETA_PLANTILLAS && window.RECETA_PLANTILLAS.length) + ' ' + (window.RECETA_PLANTILLAS_PED && window.RECETA_PLANTILLAS_PED.length) + ' ' + document.title); } catch (x) { mgOff = 'error: ' + x.message; }
   await ctx.setOffline(false);
-  ok('MG sin red: recarga con RACore 1.2 y 65 plantillas (56 adulto + 9 pediatría)', /^object 1\..* 56 9 MG Assist/.test(mgOff), mgOff);
+  ok('MG sin red: recarga con RACore 1.2 y 222 plantillas (194 adulto + 28 pediatría)', /^object 1\..* 194 28 MG Assist/.test(mgOff), mgOff);
   const ctxB = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
   const pb = await ctxB.newPage(); const postsB = [];
   pb.on('pageerror', (x) => errs.push('mg-sin-nucleo: ' + x.message));
@@ -831,11 +831,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), null, { timeout: 60000 }).catch(() => {});
   const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
   const recFase4Ui = await recPage.evaluate(() => !!document.getElementById('modal-resultado') && !!document.getElementById('btn-exp-res') && !!document.querySelector('#exp-filter [data-efilt="resultado"]') && !!document.getElementById('px-anafilaxia-bl'));
-  ok('Recetario v1.66: 65 plantillas, Expediente Fase 1–4 (#modal-resultado) y 174/174 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /174\/174 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
+  ok('Recetario v1.67: 222 plantillas en 15 esp., Expediente Fase 1–4 (#modal-resultado) y 175/175 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 15 && tplTyoN.n === 13 && /175\/175 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
   await recPage.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready).catch(() => {});
   await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.66')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.67')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: su caché incluye el módulo FHIR R4 y activos clínicos', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-fhir-r4-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
@@ -851,7 +851,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     });
   } catch (x) { recOff = 'error: ' + x.message; }
   await ctx.setOffline(false);
-  ok('Recetario v1.62 sin red: recarga con RACore 1.1, RAHC 1.0, 403 genéricos y 56 plantillas adulto; abre sin esperar jsPDF ni CIE-10 y ambos cargan sin red desde la caché', /^object 1\.1\..* object 403 56 true true true$/.test(recOff), recOff);
+  ok('Recetario v1.67 sin red: recarga con RACore 1.1, RAHC 1.0, 403 genéricos y 194 plantillas adulto; abre sin esperar jsPDF ni CIE-10 y ambos cargan sin red desde la caché', /^object 1\.1\..* object 403 194 true true true$/.test(recOff), recOff);
   const recFhirOffline = await recPage.evaluate(() => Boolean(window.RAFhirR4 && window.RAFhirR4.VERSION === '1.0.1'));
   ok('Recetario: exportador FHIR R4 está cargado', recFhirOffline);
   const ctxRecSw = await b.newContext({ viewport: { width: 390, height: 844 } });

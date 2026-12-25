@@ -840,7 +840,7 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           const O = RX_PLANTILLAS_PED.find((x) => x.id === "ped_oma");
           if (tplPedMaterializar(O, NaN, 36) !== null || tplPedMaterializar(O, 0, 36) !== null || tplPedMaterializar(O, 151, 36) !== null || tplPedMaterializar(O, 12, 0) !== null || tplPedMaterializar(RX_PLANTILLAS[0], 12, 36) !== null ||
             tplPedMaterializar(O, 12, null) !== null || tplPedMaterializar(O, 12, 5) !== null || tplPedMaterializar(RX_PLANTILLAS_PED.find((x) => x.id === "ped_fiebre"), 12, 2) !== null) return false;
-          return RX_PLANTILLAS_PED.length === 9 && RX_PLANTILLAS_PED.every((P) => {
+          return RX_PLANTILLAS_PED.length === 28 && RX_PLANTILLAS_PED.every((P) => {
             const m = tplPedMaterializar(P, 12, 36), r = m ? tplItems(m) : null;
             return !!m && r.omitidos.length === 0 && m.items.length >= 1 && m.items.every((i) => i.dosis && (i.mgToma > 0 || i.texto)) && r.items.every((i) => i.frac !== "I");
           });
@@ -1077,14 +1077,14 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             d2.querySelectorAll(".tpl-chip").length === 4 && d2.querySelector(".tpl-med-gen").textContent.indexOf("Opcional: ") === 0;
         });
 
-        t("101. v1.23: plantillas.js carga 11 especialidades y 65 plantillas totales (56 adulto + 9 ped) con campo esp válido", () => {
+        t("101. v1.23/v1.67: plantillas.js carga 15 especialidades y 222 plantillas totales (194 adulto + 28 ped) con campo esp válido", () => {
           const todas = RX_PLANTILLAS.concat(RX_PLANTILLAS_PED);
           const ids = new Set(todas.map((x) => x.id));
-          return RX_ESPECIALIDADES.length === 11 && RX_PLANTILLAS.length === 56 && RX_PLANTILLAS_PED.length === 9 &&
-            ids.size === 65 && todas.every((x) => RX_ESP_MAP.has(x.esp));
+          return RX_ESPECIALIDADES.length === 15 && RX_PLANTILLAS.length === 194 && RX_PLANTILLAS_PED.length === 28 &&
+            ids.size === 222 && todas.every((x) => RX_ESP_MAP.has(x.esp));
         });
 
-        t("102. v1.23: selector de especialidad (#rx-tpl-esp) filtra Dermatología, GyO, TyO y Pediatría sin mezclar", () => {
+        t("102. v1.23/v1.67: selector de especialidad (#rx-tpl-esp) filtra Dermatología, TyO, Urgencias, Gastro, Neuro, Uro y Pediatría sin mezclar", () => {
           const prevK = tplKind, prevE = tplEsp, prevQ = $("rx-tpl-q").value;
           try {
             $("rx-tpl-q").value = ""; tplKind = "todas";
@@ -1093,11 +1093,13 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
             const hayHead = $("rx-tpl-list").querySelectorAll(".tpl-esp-head").length;
             tplEsp = "tyo"; renderTplList();
             const nTyo = $("rx-tpl-list").querySelectorAll(".cat-row").length;
+            tplEsp = "urg"; renderTplList();
+            const nUrg = $("rx-tpl-list").querySelectorAll(".cat-row").length;
             tplEsp = "pedi"; tplKind = "ped"; renderTplList();
             const nPed = $("rx-tpl-list").querySelectorAll(".cat-row").length;
             tplEsp = "todas"; tplKind = "todas"; renderTplList();
             const nAllHead = $("rx-tpl-list").querySelectorAll(".tpl-esp-head").length;
-            return nDerma === 7 && hayHead === 0 && nTyo === 7 && nPed === 9 && nAllHead === 11 && $("rx-tpl-esp").options.length === 12;
+            return nDerma === 15 && hayHead === 0 && nTyo === 13 && nUrg === 12 && nPed === 28 && nAllHead === 15 && $("rx-tpl-esp").options.length === 16;
           } finally { $("rx-tpl-q").value = prevQ; tplKind = prevK; tplEsp = prevE; renderTplList(); }
         });
 
@@ -2117,6 +2119,27 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
         });
         t("173. v1.65 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const marca = true; const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; });
         t("174. v1.66 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas", () => { const s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); });
+        t("175. v1.67 Ampliación plantillas: 222 plantillas en 15 especialidades (incluye Urgencias, Gastro, Neuro y Urología) sin alertas rojas en paciente sano", () => {
+          const pxAd = { edad: 40, peso: 70, alergiasClases: [], alergiasTexto: "" };
+          const pxPed = { edad: 3, peso: 12, alergiasClases: [], alergiasTexto: "" };
+          const nuevasEsp = ["urg", "gastro", "neuro", "uro"].every((id) => RX_ESP_MAP.has(id) && RX_PLANTILLAS.filter((x) => x.esp === id).length >= 10);
+          const adSinRojo = RX_PLANTILLAS.every((tp) => {
+            const base = tplItems(tp);
+            if (base.omitidos.length || evalRecetaAlerts(base.items, pxAd).red.length) return false;
+            if (tp.opc && tp.opc.length) {
+              const con = tplItems(tplConOpc(tp, tp.opc.map((_, i) => i)));
+              if (con.omitidos.length || evalRecetaAlerts(con.items, pxAd).red.length) return false;
+            }
+            return true;
+          });
+          const pedSinRojo = RX_PLANTILLAS_PED.every((tp) => {
+            const m = tplPedMaterializar(tp, 12, 36);
+            if (!m) return false;
+            const r = tplItems(m);
+            return r.omitidos.length === 0 && evalRecetaAlerts(r.items, pxPed).red.length === 0;
+          });
+          return nuevasEsp && adSinRojo && pedSinRojo;
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

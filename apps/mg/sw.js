@@ -1,7 +1,7 @@
-// sw.js — Service Worker Offline-First para MG Assist v1.27 (Núcleo Resident Assist)
+// sw.js — Service Worker Offline-First para MG Assist v1.28 (Núcleo Resident Assist)
 // Candado LFPDPPP: solo cachea archivos estáticos del mismo origen; CERO caché de API o POST.
 
-const CACHE_NAME = "mg-assist-v1.27";
+const CACHE_NAME = "mg-assist-v1.28";
 const CORE_ASSETS = ["./", "./index.html", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.2.js", "../../core/ra-scribe-1.2.css", "../../core/ra-study-link-1.0.js", "../../core/ra-study-link-1.0.css"]; // el núcleo va en la instalación atómica
 const OPTIONAL_ASSETS = ["./selftest.js", "./manifest.json", "./icon.svg", "./icon-180.png", "../../core/ra-ds-1.0.css", "../../core/ra-sheet-1.0.js", "../../core/ra-pasos-1.0.js", "../../core/ra-pasos-1.0.css", "../../core/ra-ritmo-1.0.js", "../../core/ra-cie10-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2", "../receta/catalogo.js", "../receta/plantillas.js"];
 

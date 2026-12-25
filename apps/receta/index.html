@@ -626,7 +626,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.66</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.67</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1139,8 +1139,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (174 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (174)</button>
+          <h3>Autodiagnóstico determinístico (175 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (175)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -2012,8 +2012,8 @@
   <script src="../../core/ra-cloud-1.0.js"></script>
   <script src="../../core/ra-fhir-r4-1.0.js"></script>
   <script src="../../core/ra-qr-1.0.js"></script>
-  <script src="./catalogo.js?v=1.66"></script>
-  <script src="./plantillas.js?v=1.66"></script>
+  <script src="./catalogo.js?v=1.67"></script>
+  <script src="./plantillas.js?v=1.67"></script>
   <!-- v1.62: ../../core/ra-cie10-1.0.js y ./jspdf.umd.min.js se cargan bajo demanda (cargarCie10 / cargarJsPdf) -->
   <script>
     (function () {
@@ -9721,7 +9721,7 @@
         return new Promise((listo, falla) => {
           if (raCargarPruebas.listo) { listo(); return; } /* solo lo que cargó este mismo onload */
           const s = document.createElement("script");
-          s.src = "./selftest.js?v=1.66";
+          s.src = "./selftest.js?v=1.67";
           s.onload = () => { raCargarPruebas.listo = true; listo(); };
           s.onerror = () => {
             const msj = "No se pudo cargar el autodiagnóstico (selftest.js). Abre la app con internet una vez para guardarlo sin conexión.";
