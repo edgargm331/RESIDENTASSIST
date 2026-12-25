@@ -11,11 +11,25 @@ Los videos, carteles, textos y el calendario están en la computadora del Dr. Ga
 | `/sin-senal/` | Pasantes de servicio social | Prepara las apps elegidas para abrir sin internet y luego sirve de lanzador |
 | `/r1/` | Quien empieza la residencia | Las 15 especialidades, la noche hora por hora y el rol en Ritmo |
 
-Los códigos QR ya impresos apuntan a estas direcciones con `?de=cartel` o `?de=tarjeta`. **No se borran ni se renombran.** Hoy nadie cuenta ese dato: contarlo es decisión del médico y antes se actualiza el aviso de privacidad.
+Los códigos QR ya impresos apuntan a estas direcciones con `?de=cartel`, `?de=tarjeta` o `?de=vivo` (la última lámina de las sesiones en vivo). El perfil usa `?de=perfil`, los grupos `?de=grupo` y los anuncios `?de=anuncio`. **No se borran ni se renombran.** Hoy nadie cuenta ese dato: contarlo es decisión del médico y antes se actualiza el aviso de privacidad. Cloudflare guarda 30 días de visitas en todos los planes, pero separarlas por dirección pide una clave de solo lectura.
 
 Medicina Interna no tiene dirección corta a propósito: `enarm_mi_c007` (tromboembolia pulmonar) sigue pendiente de revisión clínica.
 
-**Pendiente:** cuando el registro del Recetario esté publicado (`/apps/receta/#registro=residente`), `/r1/` lo pone como botón principal. El cambio se hace en la página; los carteles y anuncios no se tocan.
+**Pendiente:**
+
+- Cuando el registro del Recetario esté publicado (`/apps/receta/#registro=residente`), `/r1/` lo pone como botón principal. El cambio se hace en la página; los carteles y anuncios no se tocan.
+- `sitemap.xml` (lo lleva la sesión de la página principal): sumar `/sin-senal/` y `/r1/`. `/las5/` no, porque es `noindex`.
+
+## Cuándo
+
+| Fechas de 2027 | Ola | A dónde lleva |
+|---|---|---|
+| 4 al 17 de enero | Estudio | `/las5/` |
+| 18 de enero al 14 de febrero | Sin señal (el servicio social empieza el 1 de febrero) | `/sin-senal/` |
+| 15 de febrero al 14 de marzo | Primera guardia (la residencia empieza el 1 de marzo) | `/r1/` |
+| 15 al 28 de marzo | Estudio, otra vez | `/las5/` |
+
+En esas fechas, las tres páginas y las apps que preparan no deben cambiar de dirección ni quedar a medias: se publica los lunes, miércoles y viernes a las 8 de la noche.
 
 ## Cómo prepara las apps `/sin-senal/`
 
