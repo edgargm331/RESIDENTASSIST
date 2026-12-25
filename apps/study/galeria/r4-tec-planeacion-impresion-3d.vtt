@@ -1,952 +1,538 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.059
-Una paciente de 68 años presenta discontinuidad pélvica y defecto
+00:00:00.700 --> 00:00:06.437
+Sesenta y ocho años. La copa de su cadera se metió a la pelvis, y el hueso,
 
-00:00:04.059 --> 00:00:08.056
-acetabular Paprosky IIIB con migración intrapélvica de la copa y
+00:00:06.437 --> 00:00:08.694
+quedó partido en dos.
 
-00:00:08.056 --> 00:00:12.177
-cultivos negativos: ¿qué protocolo de imagen previo es obligatorio
+00:00:08.694 --> 00:00:12.227
+No hay una prótesis de fábrica, que le quede.
 
-00:00:12.177 --> 00:00:15.862
-antes de diseñar un implante triflanged impreso en 3D y qué
+00:00:12.227 --> 00:00:18.133
+¿Y si se la fabricas, a su medida? Hoy vas a operar dos veces.
 
-00:00:15.862 --> 00:00:19.671
-estrategia de fijación y plan de respaldo exige el quirófano?
+00:00:18.133 --> 00:00:22.726
+Primero, en la computadora. Y luego, en el quirófano.
 
-00:00:19.671 --> 00:00:23.230
-Continuamos en el bloque de innovación tecnológica con la
+00:00:24.967 --> 00:00:27.472
+Planeación virtual, e impresión 3D.
 
-00:00:23.230 --> 00:00:26.228
-planeación quirúrgica virtual y la impresión 3D.
+00:00:29.333 --> 00:00:32.878
+Primero, cómo una tomografía se convierte en un hueso,
 
-00:00:26.228 --> 00:00:29.975
-Esta herramienta ha revolucionado la reconstrucción pélvica,
+00:00:32.878 --> 00:00:37.050
+que puedes mover en la pantalla. Luego, para qué sirve:
 
-00:00:29.975 --> 00:00:33.347
-las osteotomías multiplanares y la cirugía oncológica.
+00:00:37.050 --> 00:00:41.412
+para ensayar, para cortar, y para fabricar un implante.
 
-00:00:33.347 --> 00:00:37.531
-Vamos a recorrer paso a paso cómo transformar una tomografía en una
+00:00:41.412 --> 00:00:46.050
+Y al final, lo que casi nadie te cuenta: cuánto tarda, y quién responde.
 
-00:00:37.531 --> 00:00:39.342
-solución segura en quirófano.
+00:00:47.483 --> 00:00:52.029
+Todo empieza con la tomografía. Y la de siempre, no sirve.
 
-00:00:39.922 --> 00:00:42.207
-Todo nace en la calidad de la imagen.
+00:00:53.067 --> 00:00:57.992
+Uno. La tomografía, en cortes muy finos.
 
-00:00:42.207 --> 00:00:44.986
-Revisemos los requisitos del protocolo DICOM,
+00:00:57.992 --> 00:01:02.699
+Dos. La computadora separa el hueso, de todo lo demás,
 
-00:00:44.986 --> 00:00:48.753
-la segmentación ósea y por qué el cirujano jamás debe delegar
+00:01:02.699 --> 00:01:06.015
+y lo convierte en una malla de triángulos.
 
-00:00:48.753 --> 00:00:51.224
-ciegamente la validación de la malla 3D.
+00:01:06.015 --> 00:01:13.240
+Y tres. La impresora lo construye, capa, por capa. En plástico, o en metal.
 
-00:00:51.644 --> 00:00:56.307
-Todo proyecto 3D comienza con la calidad de la imagen: se exige una
+00:01:14.200 --> 00:01:17.770
+Es el mismo hueso, con dos tomografías.
 
-00:00:56.307 --> 00:01:00.691
-tomografía computarizada helicoidal con cortes finos (0.5 a 1.0
+00:01:17.770 --> 00:01:22.094
+Con cortes de cinco milímetros, queda como una escalera.
 
-00:01:00.691 --> 00:01:05.146
-mm), incremento contiguo, sin inclinación del gantry (0° tilt) y
+00:01:22.094 --> 00:01:24.505
+Nada va a encajar ahí.
 
-00:01:05.146 --> 00:01:08.138
-abarcando la articulación proximal y distal
+00:01:24.505 --> 00:01:28.497
+Con un milímetro, o menos, ese sí es el hueso.
 
-00:01:08.138 --> 00:01:11.061
-cuando se planifican correcciones axiales.
+00:01:28.497 --> 00:01:33.104
+Pídela sin inclinar el equipo, y con la articulación de arriba, y la de abajo.
 
-00:01:11.501 --> 00:01:15.513
-En presencia de material de osteosíntesis o prótesis metálicas
+00:01:34.067 --> 00:01:39.531
+Si trae una placa, o una prótesis, pide reducción de artefacto metálico.
 
-00:01:15.513 --> 00:01:19.395
-previas es imprescindible aplicar algoritmos de reducción de
+00:01:39.531 --> 00:01:44.416
+Si no, el metal tapa el hueso, justo donde lo necesitas.
 
-00:01:19.395 --> 00:01:23.600
-artefacto metálico (MAR) y, en oncología, fusionar la TC ósea con
+00:01:44.416 --> 00:01:51.099
+Y si es un tumor, júntala con la resonancia. La tomografía te enseña el hueso.
 
-00:01:23.600 --> 00:01:27.547
-la resonancia magnética (co-registro TC-RM) para delinear con
+00:01:51.099 --> 00:01:53.866
+La resonancia, hasta dónde llegó el tumor.
 
-00:01:27.547 --> 00:01:31.817
-exactitud la extensión intramedular y de partes blandas del tumor.
+00:01:54.800 --> 00:02:00.185
+Y aquí está la primera trampa. La computadora busca lo blanco.
 
-00:01:32.257 --> 00:01:36.311
-La segmentación consiste en separar digitalmente el tejido óseo de
+00:02:00.185 --> 00:02:04.790
+Donde el hueso es muy delgado, o tiene osteoporosis, no lo ve.
 
-00:01:36.311 --> 00:01:40.119
-interés (mediante umbrales de unidades Hounsfield y corrección
+00:02:04.790 --> 00:02:09.765
+Y deja un hoyo, que no existe. Entonces crees que falta hueso,
 
-00:01:40.119 --> 00:01:43.497
-manual de zonas osteoporóticas) para exportar una malla
+00:02:09.765 --> 00:02:11.946
+o la guía no asienta.
 
-00:01:43.497 --> 00:01:46.568
-tridimensional de triángulos en formato STL u OBJ.
+00:02:11.946 --> 00:02:18.604
+Por eso, el modelo lo revisa quien va a operar. Nunca, solo el ingeniero.
 
-00:01:47.008 --> 00:01:50.525
-Un error frecuente en hueso osteoporótico o metafisario es la
+00:02:18.604 --> 00:02:24.842
+Revisas los cortes, los tornillos, y los vasos. Y lo apruebas, por escrito.
 
-00:01:50.525 --> 00:01:53.868
-&#x27;perforación artificial&#x27; de corticales delgadas durante la
+00:02:26.150 --> 00:02:30.002
+¿Y cómo sabes, cómo era ese hueso, antes de romperse?
 
-00:01:53.868 --> 00:01:57.731
-segmentación automática, lo que lleva a sobreestimar defectos óseos
+00:02:31.067 --> 00:02:39.480
+Se lo preguntas, a su otro lado. Esta pierna, pegó chueca. La otra, está sana.
 
-00:01:57.731 --> 00:02:01.017
-o diseñar guías que no asientan sobre la superficie real.
+00:02:39.480 --> 00:02:44.135
+Volteas la sana, como en un espejo, y la pones encima.
 
-00:02:01.457 --> 00:02:05.519
-Antes de autorizar la manufactura, el cirujano responsable —nunca
+00:02:44.135 --> 00:02:50.143
+Y ahí está. Ves cuánto se desvió, cuánto giró, y dónde cortar.
 
-00:02:05.519 --> 00:02:09.707
-únicamente el ingeniero biomédico— debe revisar interactivamente el
+00:02:50.143 --> 00:02:55.666
+Sirve igual, en el antebrazo, el húmero, el fémur, y la pelvis.
 
-00:02:09.707 --> 00:02:12.331
-modelo 3D, comprobar planos de osteotomía,
+00:02:55.666 --> 00:02:59.276
+Por eso, pide la tomografía, de los dos lados.
 
-00:02:12.331 --> 00:02:15.394
-trayectorias de tornillos y margen neurovascular,
+00:03:00.583 --> 00:03:05.898
+Lo más sencillo, y lo más barato, es imprimir el hueso. De su tamaño.
 
-00:02:15.394 --> 00:02:17.581
-y emitir aprobación escrita formal.
+00:03:06.933 --> 00:03:10.667
+La impresora va subiendo, capa, por capa.
 
-00:02:18.021 --> 00:02:22.259
-En deformidades unilaterales de antebrazo, húmero, fémur o pelvis,
+00:03:10.667 --> 00:03:13.920
+Y te entrega un hueso, de tamaño real.
 
-00:02:22.259 --> 00:02:26.111
-adquirir la TC bilateral permite generar un modelo especular
+00:03:13.920 --> 00:03:17.785
+Le das la vuelta, y por fin entiendes la fractura.
 
-00:02:26.111 --> 00:02:29.129
-(&#x27;espejo&#x27;) de la extremidad sana contralateral,
+00:03:17.785 --> 00:03:21.777
+Luego, doblas la placa ahí, sobre el plástico.
 
-00:02:29.129 --> 00:02:32.853
-ofreciendo una plantilla fisiológica exacta para restaurar
+00:03:21.777 --> 00:03:26.344
+La esterilizas, y llega al quirófano, con la forma exacta.
 
-00:02:32.853 --> 00:02:36.384
-longitud, rotación, traslación y congruencia articular.
+00:03:26.344 --> 00:03:29.884
+Nadie se queda doblando una placa, con la pelvis abierta.
 
-00:02:36.824 --> 00:02:40.225
-Antes de pensar en implantes costosos, veamos el escalón más
+00:03:30.833 --> 00:03:35.409
+¿Y de verdad sirve? Esto, sí está probado.
 
-00:02:40.225 --> 00:02:43.683
-rentable y práctico para cualquier servicio de ortopedia: los
+00:03:35.409 --> 00:03:39.695
+De veinte, a cuarenta minutos menos, de cirugía.
 
-00:02:43.683 --> 00:02:45.780
-biomodelos anatómicos a escala real y
+00:03:39.695 --> 00:03:42.895
+Con menos sangrado, y menos disparos de fluoroscopia.
 
-00:02:45.780 --> 00:02:47.991
-el premoldeado preoperatorio de placas.
+00:03:43.833 --> 00:03:49.731
+En una meseta, un pilón, o un calcáneo, pide cada pedazo, de un color.
 
-00:02:48.411 --> 00:02:52.557
-Los biomodelos anatómicos a escala real 1:1 fabricados mediante
+00:03:49.731 --> 00:03:52.690
+Y ya no adivinas, cuál es cuál.
 
-00:02:52.557 --> 00:02:56.703
-modelado por deposición fundida (FDM) o estereolitografía (SLA)
+00:03:52.690 --> 00:03:57.958
+Ves por dónde entrar. El verde está atrás, y adentro.
 
-00:02:56.703 --> 00:03:00.587
-representan el escalón más accesible y costo-efectivo de la
+00:03:57.958 --> 00:04:03.572
+Entonces, entras por ahí. Y ves también, hacia dónde van los tornillos.
 
-00:03:00.587 --> 00:03:04.272
-impresión 3D hospitalaria (&#x27;point-of-care 3D printing&#x27;).
+00:04:04.533 --> 00:04:08.988
+A tu paciente. Con su hueso en la mano, entiende qué tiene,
 
-00:03:04.712 --> 00:03:07.807
-En fracturas complejas del acetábulo (ambas columnas,
+00:04:08.988 --> 00:04:11.449
+y a qué le está diciendo que sí.
 
-00:03:07.807 --> 00:03:10.552
-columna anterior con hemitransversa posterior),
+00:04:11.449 --> 00:04:16.794
+Y a ti. Reduce, y pon la placa, en el plástico.
 
-00:03:10.552 --> 00:03:14.465
-meseta tibial posterior, pilón tibial o maluniones de radio distal,
+00:04:16.794 --> 00:04:19.242
+Si te equivocas ahí, no pasa nada.
 
-00:03:14.465 --> 00:03:18.203
-imprimir la pelvis o el segmento contralateral en espejo permite
+00:04:20.550 --> 00:04:25.625
+Hasta aquí, el plástico era para ver. Ahora, es para cortar.
 
-00:03:18.203 --> 00:03:21.006
-premoldear las placas de reconstrucción antes de
+00:04:26.667 --> 00:04:33.100
+Se hace, al revés del hueso. Donde el hueso sube, la guía tiene un hueco.
 
-00:03:21.006 --> 00:03:22.641
-la cirugía y esterilizarlas.
+00:04:33.100 --> 00:04:38.815
+Si está limpio, solo entra en un lugar, y la sierra baja, por donde planeaste.
 
-00:03:23.081 --> 00:03:27.050
-Diversos ensayos y metaanálisis demuestran que el uso de biomodelos
+00:04:38.815 --> 00:04:43.968
+Nada más, no quites los osteofitos, que la guía usó de tope.
 
-00:03:27.050 --> 00:03:30.782
-3D en trauma pélvico-acetabular y deformidades complejas reduce
+00:04:43.968 --> 00:04:48.827
+Pero si dejaste periostio grueso, o cicatriz, la guía flota.
 
-00:03:30.782 --> 00:03:34.633
-significativamente el tiempo quirúrgico (entre 20 y 40 minutos en
+00:04:48.827 --> 00:04:52.789
+Unos milímetros aquí arriba, y el corte, sale a otro lado.
 
-00:03:34.633 --> 00:03:38.306
-promedio), la pérdida sanguínea intraoperatoria y el número de
+00:04:53.733 --> 00:04:56.596
+Y mira, qué truco tan bonito.
 
-00:03:38.306 --> 00:03:39.787
-disparos de fluoroscopía.
+00:04:56.596 --> 00:05:01.086
+Uno. Fijas la guía, con sus pines.
 
-00:03:40.227 --> 00:03:43.946
-Además de la planeación técnica, los biomodelos son una herramienta
+00:05:01.086 --> 00:05:06.112
+Dos. Haces los agujeros de la placa, antes de cortar.
 
-00:03:43.946 --> 00:03:47.609
-poderosa para el consentimiento informado: mostrar al paciente y a
+00:05:06.112 --> 00:05:12.362
+Tres. Cortas, por la ranura. Que sea de metal, para que la sierra,
 
-00:03:47.609 --> 00:03:51.217
-su familia en la mano la anatomía exacta de su deformidad o tumor
+00:05:12.362 --> 00:05:15.308
+no deje polvo de plástico en la herida.
 
-00:03:51.217 --> 00:03:54.603
-eleva drásticamente la comprensión de riesgos y expectativas.
+00:05:15.308 --> 00:05:21.380
+Y cuatro. Atornillas la placa. Como los agujeros ya estaban planeados,
 
-00:03:55.043 --> 00:03:58.732
-En formación de residentes, practicar la reducción y colocación de
+00:05:21.380 --> 00:05:24.381
+el hueso se endereza solo, en los tres planos.
 
-00:03:58.732 --> 00:04:02.420
-placas sobre un biomodelo plástico antes de la cirugía real acorta
+00:05:25.333 --> 00:05:30.488
+En un tumor de pelvis, donde no hay nada recto para orientarte, corta con dos,
 
-00:04:02.420 --> 00:04:04.544
-la curva de aprendizaje sin exponer al
+00:05:30.488 --> 00:05:35.973
+o tres milímetros de precisión. Eso, puede salvar una raíz.
 
-00:04:04.544 --> 00:04:06.947
-paciente a tiempos anestésicos prolongados.
+00:05:35.973 --> 00:05:39.022
+Y en una rodilla, con el fémur muy torcido,
 
-00:04:07.387 --> 00:04:11.178
-En fracturas complejas de meseta tibial, pilón tibial o calcáneo,
+00:05:39.022 --> 00:05:41.777
+o con el canal tapado por un clavo.
 
-00:04:11.178 --> 00:04:14.969
-dividir el biomodelo en fragmentos codificados por color facilita
+00:05:41.777 --> 00:05:46.241
+Pero en la prótesis de rodilla, de todos los días, no gana.
 
-00:04:14.969 --> 00:04:17.768
-elegir con precisión el abordaje (posteromedial,
+00:05:46.241 --> 00:05:48.727
+Ni alinea mejor, ni camina mejor.
 
-00:04:17.768 --> 00:04:21.617
-posterolateral o combinado) y anticipar la dirección óptima de los
+00:05:50.017 --> 00:05:52.587
+El último escalón, es imprimir en metal.
 
-00:04:21.617 --> 00:04:23.484
-tornillos de soporte subcondral.
+00:05:53.633 --> 00:05:57.854
+Un láser funde polvo de titanio, capa, por capa.
 
-00:04:23.924 --> 00:04:27.574
-En el segundo nivel entran las guías específicas para el paciente o
+00:05:57.854 --> 00:06:02.791
+Y hace, lo que ninguna fresadora puede: una esponja, de metal.
 
-00:04:27.574 --> 00:04:31.061
-PSI: cómo nos permiten ejecutar cortes oncológicos y osteotomías
+00:06:02.791 --> 00:06:07.370
+Los poros miden, de quinientas, a setecientas micras.
 
-00:04:31.061 --> 00:04:34.602
-tridimensionales con precisión milimétrica y cuál es el error más
+00:06:07.370 --> 00:06:12.497
+Por eso, cede casi como el hueso esponjoso, y no le roba la carga.
 
-00:04:34.602 --> 00:04:35.692
-común al colocarlas.
+00:06:12.497 --> 00:06:15.942
+Y con los meses, el hueso crece adentro, y se agarra.
 
-00:04:36.112 --> 00:04:39.780
-Las guías específicas para el paciente (Patient-Specific
+00:06:16.900 --> 00:06:23.890
+Esta es, la que necesita la paciente del principio. Una copa, con tres aletas.
 
-00:04:39.780 --> 00:04:44.037
-Instrumentation, PSI) son plantillas personalizadas fabricadas en
+00:06:23.890 --> 00:06:26.428
+Una se atornilla al ilion.
 
-00:04:44.037 --> 00:04:47.116
-polímeros biocompatibles esterilizables (p. ej.
+00:06:26.428 --> 00:06:28.737
+Otra, al isquion.
 
-00:04:47.116 --> 00:04:50.850
-poliamida PA12 mediante sinterizado láser selectivo, SLS,
+00:06:28.737 --> 00:06:35.089
+Y otra, al pubis. Así brinca el hueco, y une lo que estaba partido.
 
-00:04:50.850 --> 00:04:55.173
-o resinas médicas autoclavables) que encajan como una llave en una
+00:06:35.089 --> 00:06:38.762
+Cada tornillo ya tiene su camino, y su largo.
 
-00:04:55.173 --> 00:04:57.924
-cerradura sobre una superficie ósea única.
+00:06:38.762 --> 00:06:42.096
+Va, hacia el hueso más denso, de la tomografía.
 
-00:04:58.364 --> 00:05:02.350
-En maluniones multiplanares complejas de antebrazo (radio/cúbito),
+00:06:43.033 --> 00:06:47.281
+Al acetábulo, IIIB, con la pelvis partida.
 
-00:05:02.350 --> 00:05:04.946
-húmero distal (cúbito varo), fémur o tibia,
+00:06:47.281 --> 00:06:50.572
+A la pelvis, después de quitar un tumor.
 
-00:05:04.946 --> 00:05:08.993
-la planeación virtual calcula el plano exacto de osteotomía de cuña
+00:06:50.572 --> 00:06:54.628
+Y al tobillo, cuando falló la prótesis, o se curó una infección,
 
-00:05:08.993 --> 00:05:12.495
-de apertura o cierre y la posición de los orificios de los
+00:06:54.628 --> 00:07:00.381
+y quedó un hueco. Ahí va una jaula, rellena de su propio injerto.
 
-00:05:12.495 --> 00:05:16.542
-tornillos ANTES del corte, de modo que al aplicar la placa el hueso
+00:07:00.381 --> 00:07:03.254
+Y pegan, más de ochenta, de cada cien.
 
-00:05:16.542 --> 00:05:19.259
-se alinea automáticamente en los tres planos.
+00:07:04.200 --> 00:07:06.713
+Pero no te enamores de la pieza.
 
-00:05:19.699 --> 00:05:22.175
-En cirugía oncológica de pelvis y sacro,
+00:07:06.713 --> 00:07:11.420
+De diez, a veinticinco, de cada cien, se infectan.
 
-00:05:22.175 --> 00:05:26.260
-donde la anatomía es profunda y no existen referencias geométricas
+00:07:11.420 --> 00:07:16.519
+Es lo más frecuente, y lo peor. Y si no quedó firme, se afloja.
 
-00:05:26.260 --> 00:05:30.221
-simples, las guías PSI permiten ejecutar cortes tridimensionales
+00:07:17.817 --> 00:07:21.537
+Esto, casi nadie te lo dice, cuando te enseña la pieza.
 
-00:05:30.221 --> 00:05:33.873
-con márgenes libres de tumor (R0) de precisión de 2 a 3 mm,
+00:07:22.600 --> 00:07:25.071
+Se diseña, contigo.
 
-00:05:33.873 --> 00:05:36.473
-preservando raíces sacras o articulaciones
+00:07:25.071 --> 00:07:28.081
+Se imprime, y pasa por un horno.
 
-00:05:36.473 --> 00:05:39.010
-vecinas cuando es oncológicamente seguro.
+00:07:28.081 --> 00:07:31.525
+Se limpia, hasta que no quede polvo suelto.
 
-00:05:39.450 --> 00:05:43.312
-El talón de Aquiles de cualquier guía PSI es la interposición de
+00:07:31.525 --> 00:07:37.137
+Y se esteriliza. Suma, de cuatro, a ocho semanas.
 
-00:05:43.312 --> 00:05:45.847
-partes blandas: si queda periostio grueso,
+00:07:37.137 --> 00:07:41.179
+Por eso, el implante a la medida, no es para una fractura de hoy.
 
-00:05:45.847 --> 00:05:48.803
-cápsula o tejido cicatricial en la zona de apoyo,
+00:07:42.133 --> 00:07:45.279
+Ni para un tumor, que crece rápido.
 
-00:05:48.803 --> 00:05:52.605
-la guía &#x27;flota&#x27; unos milímetros y desvía el ángulo de corte; al
+00:07:45.279 --> 00:07:49.705
+Este corte, era perfecto, el día de la tomografía.
 
-00:05:52.605 --> 00:05:56.527
-mismo tiempo, no se deben resecar los osteofitos que el diseñador
+00:07:49.705 --> 00:07:54.909
+Nueve semanas después, el mismo corte, pasa por adentro del tumor.
 
-00:05:56.527 --> 00:05:57.975
-usó como tope anatómico.
+00:07:54.909 --> 00:07:59.016
+Si es agresivo, y ya pasaron más de cuatro, o seis semanas,
 
-00:05:58.415 --> 00:06:01.555
-Por el contrario, en artroplastia primaria de rodilla sin
+00:07:59.016 --> 00:08:02.373
+esa tomografía ya caducó. Repítela.
 
-00:06:01.555 --> 00:06:05.136
-deformidad extraarticular severa, los metaanálisis demuestran que
+00:08:03.333 --> 00:08:06.495
+Y hay otra forma, de perderlo todo.
 
-00:06:05.136 --> 00:06:08.826
-las guías PSI no superan de manera consistente a la instrumentación
+00:08:06.495 --> 00:08:10.589
+El plástico común, el de una impresora de escritorio, se dobla,
 
-00:06:08.826 --> 00:06:11.911
-convencional en alineación ni en resultados funcionales,
+00:08:10.589 --> 00:08:12.936
+desde los sesenta grados.
 
-00:06:11.911 --> 00:06:15.382
-por lo que su indicación selectiva debe reservarse para canales
+00:08:12.936 --> 00:08:16.737
+Y el autoclave, llega a ciento treinta y cuatro.
 
-00:06:15.382 --> 00:06:18.797
-obstruidos, hardware retenido o deformidades extraarticulares.
+00:08:16.737 --> 00:08:20.117
+Una guía deformada, ya no es una guía.
 
-00:06:19.237 --> 00:06:22.901
-Al diseñar una guía PSI para resecciones oncológicas o maluniones,
+00:08:20.117 --> 00:08:25.577
+A unos materiales les toca, peróxido de hidrógeno, u óxido de etileno.
 
-00:06:22.901 --> 00:06:26.399
-incluir mangas metálicas protectoras en las ranuras de sierra y
+00:08:25.577 --> 00:08:27.010
+Pregúntalo antes.
 
-00:06:26.399 --> 00:06:29.730
-orificios de pines evita que la sierra oscilante desgaste el
+00:08:27.967 --> 00:08:34.052
+Un plan B, completo. Copas de revisión, cuñas, e injerto.
 
-00:06:29.730 --> 00:06:33.450
-polímero y libere partículas plásticas dentro del campo quirúrgico.
+00:08:34.052 --> 00:08:37.828
+Por si falta más hueso, o la guía no asienta.
 
-00:06:33.890 --> 00:06:37.706
-Ahora pasemos a la cumbre tecnológica: los implantes metálicos de
+00:08:37.828 --> 00:08:44.243
+El plan, a la vista. Qué pin va primero, y cuánto mide cada tornillo.
 
-00:06:37.706 --> 00:06:41.228
-titanio trabecular impresos en 3D para defectos acetabulares
+00:08:44.243 --> 00:08:50.289
+Una réplica, de plástico. Ensayas con esa, antes de abrir la buena.
 
-00:06:41.228 --> 00:06:43.810
-masivos y reconstrucción pélvica oncológica.
+00:08:50.289 --> 00:08:53.180
+Y su hueso, en plástico, para comparar.
 
-00:06:44.230 --> 00:06:49.044
-La manufactura aditiva metálica construye implantes capa por capa
+00:08:54.483 --> 00:08:58.802
+Última pregunta. Si algo sale mal, ¿quién responde?
 
-00:06:49.044 --> 00:06:53.932
-fundiendo polvo fino de aleación de titanio (Ti-6Al-4V) o tantalio
+00:08:59.867 --> 00:09:03.768
+Huesos, para ver, y para ensayar, sí.
 
-00:06:53.932 --> 00:06:57.784
-mediante láser (DMLS/SLM) o haz de electrones (EBM),
+00:09:03.768 --> 00:09:07.518
+Fuera del campo estéril, y con control de calidad.
 
-00:06:57.784 --> 00:07:00.894
-logrando geometrías internas imposibles de
+00:09:07.518 --> 00:09:11.969
+Pero una guía, que toca el hueso, o un implante, no.
 
-00:07:00.894 --> 00:07:03.412
-mecanizar por fresado tradicional.
+00:09:11.969 --> 00:09:17.237
+No, sin un sistema de calidad certificado, y permiso sanitario.
 
-00:07:03.852 --> 00:07:08.329
-Su mayor ventaja biológica es el diseño de arquitecturas porosas
+00:09:17.237 --> 00:09:20.241
+Es un riesgo, para tu paciente, y para ti.
 
-00:07:08.329 --> 00:07:12.596
-trabeculares controladas (tamaño de poro de 500 a 700 micras,
+00:09:21.200 --> 00:09:27.139
+La decisión final, es de quien opera. No se la dejes, al proveedor.
 
-00:07:12.596 --> 00:07:16.654
-porosidad 60–75 %) que emulan el módulo elástico del hueso
+00:09:27.139 --> 00:09:30.673
+Escribe, la versión del plan que aprobaste.
 
-00:07:16.654 --> 00:07:20.991
-esponjoso, disminuyen el estrés protector (stress shielding) y
+00:09:30.673 --> 00:09:33.415
+El número de serie del implante.
 
-00:07:20.991 --> 00:07:23.719
-promueven la osteointegración profunda.
+00:09:33.415 --> 00:09:40.303
+Y un consentimiento, que diga, que está hecho a la medida. Y luego, síguelo.
 
-00:07:24.159 --> 00:07:28.028
-Las indicaciones de mayor impacto clínico incluyen defectos
+00:09:40.303 --> 00:09:43.828
+A los seis, a los doce, y a los veinticuatro meses.
 
-00:07:28.028 --> 00:07:32.029
-acetabulares masivos Paprosky IIIB con discontinuidad pélvica
+00:09:44.767 --> 00:09:47.651
+Regresa con la paciente del principio.
 
-00:07:32.029 --> 00:07:36.292
-(copas triflanged personalizadas con tornillos dirigidos al hueso
+00:09:47.651 --> 00:09:51.988
+Sesenta y ocho años, con la copa adentro de la pelvis.
 
-00:07:36.292 --> 00:07:38.587
-ilíaco remanente, isquion y pubis),
+00:09:51.988 --> 00:09:57.447
+Le falta casi todo el acetábulo, y la pelvis, está partida en dos.
 
-00:07:38.587 --> 00:07:41.932
-reconstrucciones pélvicas post-resección oncológica
+00:09:57.447 --> 00:10:03.313
+Ya buscaste infección, y no hay. Vas a pedirle, una copa de tres aletas.
 
-00:07:41.932 --> 00:07:44.293
-(Enneking-Dunham II/I+II) y pérdidas
+00:10:04.267 --> 00:10:06.378
+¿Qué estudio mandas?
 
-00:07:44.293 --> 00:07:47.047
-segmentarias masivas de tobillo/astrágalo.
+00:10:06.378 --> 00:10:10.370
+¿La radiografía, y las medidas de la copa vieja?
 
-00:07:47.487 --> 00:07:51.332
-Cada implante metálico a medida debe incorporar trayectorias de
+00:10:10.370 --> 00:10:15.141
+¿Una tomografía fina, sin artefacto, y con los vasos?
 
-00:07:51.332 --> 00:07:55.422
-tornillos planificadas hacia los corredores óseos de mayor densidad
+00:10:15.141 --> 00:10:18.169
+¿O una de cinco milímetros, para que pese menos?
 
-00:07:55.422 --> 00:07:58.717
-en la TC (corredor supraacetabular, columna posterior,
+00:10:23.569 --> 00:10:27.687
+La respuesta es la B. Y el modelo, lo revisas tú.
 
-00:07:58.717 --> 00:08:01.403
-ala sacra) y superficies pulidas en zonas de
+00:10:28.933 --> 00:10:30.663
+Mira por qué.
 
-00:08:01.403 --> 00:08:03.234
-contacto con tendones o vasos.
+00:10:30.663 --> 00:10:35.663
+Esta es la línea de Köhler. La copa, ya la pasó.
 
-00:08:03.674 --> 00:08:07.688
-La principal vulnerabilidad de estas reconstrucciones masivas sigue
+00:10:35.663 --> 00:10:41.314
+La pelvis está partida. La parte de arriba, y la de abajo, se mueven,
 
-00:08:07.688 --> 00:08:11.342
-siendo la infección periprotésica profunda (10–25 % en series
+00:10:41.314 --> 00:10:43.457
+cada una por su lado.
 
-00:08:11.342 --> 00:08:15.236
-oncológicas y revisiones complejas) y el aflojamiento aséptico de
+00:10:43.457 --> 00:10:47.270
+Y junto a la copa, pasan los vasos ilíacos.
 
-00:08:15.236 --> 00:08:17.753
-bridas si no se logra estabilidad primaria
+00:10:47.270 --> 00:10:51.962
+Si están pegados, y no lo sabes, se pueden romper, cuando la sacas.
 
-00:08:17.753 --> 00:08:20.448
-absoluta con múltiples tornillos divergentes.
+00:10:52.900 --> 00:10:58.453
+Seis semanas después, llegó. Pusiste injerto en el hueco, y ya asienta,
 
-00:08:20.888 --> 00:08:24.592
-En defectos segmentarios diafisarios o artrodesis complejas de
+00:10:58.453 --> 00:11:02.547
+igual que en el modelo. ¿Cómo la fijas?
 
-00:08:24.592 --> 00:08:27.818
-tobillo tras falla de prótesis o osteomielitis curada,
+00:11:02.547 --> 00:11:06.285
+¿Con dos tornillos cortos, para acabar pronto?
 
-00:08:27.818 --> 00:08:31.760
-las jaulas trabeculares impresas a medida rellenas con autoinjerto
+00:11:06.285 --> 00:11:09.894
+¿Con todos, hacia adelante, y arriba?
 
-00:08:31.760 --> 00:08:35.643
-esponjoso restauran la longitud de la extremidad y permiten carga
+00:11:09.894 --> 00:11:13.025
+¿O con muchos, largos, a los tres huesos?
 
-00:08:35.643 --> 00:08:39.168
-temprana estable con tasas de fusión superiores al 80–85 %.
+00:11:18.425 --> 00:11:23.510
+La respuesta es la C. Ilion, isquion, y pubis, como lo planeaste.
 
-00:08:39.608 --> 00:08:43.526
-Toda planeación personalizada tiene limitaciones logísticas.
+00:11:23.510 --> 00:11:27.234
+Adelante, y arriba, están los vasos.
 
-00:08:43.526 --> 00:08:47.901
-Analicemos tiempos de fabricación, compatibilidad de esterilización
+00:11:27.234 --> 00:11:31.423
+Y adentro, una copa de doble movilidad, para que no se salga.
 
-00:08:47.901 --> 00:08:50.317
-y la regla de oro del Plan B en sala.
+00:11:32.667 --> 00:11:37.770
+Tres preguntas, para repasar. Un tumor de pelvis.
 
-00:08:50.737 --> 00:08:54.418
-El diseño colaborativo, análisis por elementos finitos,
+00:11:37.770 --> 00:11:43.229
+Pones la guía, y bascula, tres milímetros. ¿Por qué?
 
-00:08:54.418 --> 00:08:58.300
-impresión metálica, tratamiento térmico, limpieza de polvo
+00:11:43.229 --> 00:11:45.844
+¿Quedó periostio, abajo?
 
-00:08:58.300 --> 00:09:02.650
-residual, empaque y esterilización de un implante custom requiere
+00:11:45.844 --> 00:11:47.885
+¿Le faltan pines?
 
-00:09:02.650 --> 00:09:04.591
-típicamente de 4 a 8 semanas.
+00:11:47.885 --> 00:11:49.796
+¿O así viene, de fábrica?
 
-00:09:05.031 --> 00:09:08.694
-Por ese plazo, los implantes metálicos personalizados no son
+00:11:55.196 --> 00:12:00.612
+Quedó periostio. O quitaste un relieve, que servía de tope.
 
-00:09:08.694 --> 00:09:12.174
-viables para fracturas agudas ni para tumores malignos de
+00:12:00.612 --> 00:12:05.163
+Limpia, compárala con el modelo, y no cortes, hasta que asiente.
 
-00:09:12.174 --> 00:09:16.203
-crecimiento acelerado sin control neoadyuvante; si pasa más de 4–6
+00:12:06.400 --> 00:12:11.580
+Imprimieron una guía, en plástico común, y la van a meter al autoclave.
 
-00:09:16.203 --> 00:09:20.233
-semanas en un sarcoma agresivo, la TC original puede haber quedado
+00:12:11.580 --> 00:12:13.340
+¿Qué dices?
 
-00:09:20.233 --> 00:09:22.186
-obsoleta por progresión tumoral.
+00:12:13.340 --> 00:12:15.751
+¿Que le pongan ciclo corto?
 
-00:09:22.626 --> 00:09:26.431
-Es indispensable verificar el método de esterilización validado
+00:12:15.751 --> 00:12:18.736
+¿Que mejor, la laven con alcohol?
 
-00:09:26.431 --> 00:09:30.417
-para cada material: ciertos polímeros fotocurables se deforman con
+00:12:18.736 --> 00:12:20.623
+¿O que esa guía, no se usa?
 
-00:09:30.417 --> 00:09:34.101
-autoclave de vapor a 134 °C y requieren plasma de peróxido de
+00:12:26.023 --> 00:12:31.941
+No se usa. Se deforma, no está hecha para tocar el hueso, y no tiene permiso.
 
-00:09:34.101 --> 00:09:37.966
-hidrógeno o óxido de etileno; deformar una guía en la central de
+00:12:33.200 --> 00:12:37.468
+Y la última. Osteosarcoma de pelvis.
 
-00:09:37.966 --> 00:09:40.442
-esterilización arruina toda la precisión.
+00:12:37.468 --> 00:12:42.761
+La tomografía, tiene nueve semanas, y la quimioterapia no sirvió.
 
-00:09:40.882 --> 00:09:45.064
-Antes de iniciar la cirugía debe existir un &#x27;Plan B&#x27; completo en
+00:12:42.761 --> 00:12:44.611
+¿Usas ese plan?
 
-00:09:45.064 --> 00:09:49.377
-sala (implantes modulares de revisión, conos/aumentos de tantalio,
+00:12:44.611 --> 00:12:47.659
+¿Sí, porque el implante ya llegó?
 
-00:09:49.377 --> 00:09:53.428
-injerto estructural o placas convencionales) por si durante la
+00:12:47.659 --> 00:12:50.593
+¿No, y repites el estudio?
 
-00:09:53.428 --> 00:09:57.610
-exposición la pérdida ósea real supera lo estimado en la TC o la
+00:12:50.593 --> 00:12:52.979
+¿O sí, y cortas un poco más afuera?
 
-00:09:57.610 --> 00:09:58.656
-guía no asienta.
+00:12:58.379 --> 00:13:03.081
+No. Repites el estudio, y vuelves a planear.
 
-00:09:59.096 --> 00:10:02.681
-Guardar una copia impresa estéril (o pantalla visible) de las
+00:13:03.081 --> 00:13:06.160
+Ese corte, ya puede pasar por adentro del tumor.
 
-00:10:02.681 --> 00:10:06.619
-capturas paso a paso de la planeación virtual —indicando qué pin va
+00:13:07.400 --> 00:13:09.815
+Llévate cinco ideas.
 
-00:10:06.619 --> 00:10:10.439
-primero, la longitud exacta de cada tornillo y el orden de corte—
+00:13:09.815 --> 00:13:13.654
+Tomografía, de un milímetro, o menos.
 
-00:10:10.439 --> 00:10:14.319
-evita confusiones durante los momentos críticos del procedimiento.
+00:13:13.654 --> 00:13:17.277
+El modelo, lo revisas, y lo apruebas tú.
 
-00:10:14.759 --> 00:10:18.375
-También es recomendable solicitar junto con el implante definitivo
+00:13:17.277 --> 00:13:22.991
+Si la guía flota, no cortes. Limpia, y vuelve a probar.
 
-00:10:18.375 --> 00:10:22.046
-una réplica de prueba (&#x27;trial&#x27;) impresa en polímero esterilizable y
+00:13:22.991 --> 00:13:28.973
+Lo que es a la medida, tarda semanas. El tumor, no espera.
 
-00:10:22.046 --> 00:10:25.388
-el biomodelo óseo del defecto, permitiendo ensayar el asiento
+00:13:28.973 --> 00:13:31.487
+Y siempre, un plan B, en la sala.
 
-00:10:25.388 --> 00:10:28.785
-exacto y rebajar pequeños osteofitos antes de abrir el costoso
+00:13:32.900 --> 00:13:37.906
+En la próxima clase, vas a operar, por una herida de un centímetro.
 
-00:10:28.785 --> 00:10:30.100
-implante metálico final.
-
-00:10:30.540 --> 00:10:34.034
-Por último, revisemos el marco regulatorio y la responsabilidad
-
-00:10:34.034 --> 00:10:37.528
-médico-legal de la impresión 3D hospitalaria y de los implantes
-
-00:10:37.528 --> 00:10:38.416
-hechos a medida.
-
-00:10:38.836 --> 00:10:42.139
-Los dispositivos médicos impresos en 3D se clasifican
-
-00:10:42.139 --> 00:10:46.004
-regulatoriamente según su contacto e invasividad: un biomodelo
-
-00:10:46.004 --> 00:10:49.806
-anatómico puramente visual fuera del campo estéril tiene bajo
-
-00:10:49.806 --> 00:10:53.546
-riesgo, mientras que una guía PSI en contacto con hueso o un
-
-00:10:53.546 --> 00:10:57.224
-implante metálico permanente exigen estándares estrictos de
-
-00:10:57.224 --> 00:10:59.780
-biocompatibilidad (ISO 10993), validación
-
-00:10:59.780 --> 00:11:01.774
-mecánica y trazabilidad de lote.
-
-00:11:02.214 --> 00:11:06.792
-En el entorno regulatorio mexicano (COFEPRIS y NOM-241-SSA1 de
-
-00:11:06.792 --> 00:11:11.591
-buenas prácticas de fabricación) y bajo criterios internacionales
-
-00:11:11.591 --> 00:11:15.947
-(FDA/MDR), el fabricante del dispositivo personalizado debe
-
-00:11:15.947 --> 00:11:19.859
-documentar la materia prima, el proceso de impresión,
-
-00:11:19.859 --> 00:11:22.591
-la limpieza de partículas metálicas y
-
-00:11:22.591 --> 00:11:24.954
-la validación de esterilización.
-
-00:11:25.394 --> 00:11:28.842
-Cuando un hospital monta un laboratorio propio de impresión 3D
-
-00:11:28.842 --> 00:11:32.179
-(&#x27;point-of-care&#x27;), los biomodelos educativos y de planeación
-
-00:11:32.179 --> 00:11:35.683
-preoperatoria fuera de campo estéril son viables con control de
-
-00:11:35.683 --> 00:11:39.298
-calidad interno, pero fabricar guías intraoperatorias o implantes
-
-00:11:39.298 --> 00:11:42.635
-sin sistema de gestión de calidad certificado y autorización
-
-00:11:42.635 --> 00:11:45.027
-sanitaria expone a graves riesgos legales y
-
-00:11:45.027 --> 00:11:46.473
-de seguridad del paciente.
-
-00:11:46.913 --> 00:11:50.765
-La aprobación final del diseño 3D corresponde legal y éticamente al
-
-00:11:50.765 --> 00:11:54.216
-cirujano tratante: delegar decisiones de margen oncológico o
-
-00:11:54.216 --> 00:11:57.608
-fijación mecánica exclusivamente al proveedor de ingeniería
-
-00:11:57.608 --> 00:12:00.598
-representa una falla de responsabilidad profesional.
-
-00:12:01.038 --> 00:12:04.596
-Documentar en el expediente clínico la versión del plan aprobado,
-
-00:12:04.596 --> 00:12:08.154
-el número de serie del implante personalizado y el consentimiento
-
-00:12:08.154 --> 00:12:11.711
-informado específico que mencione su naturaleza hecha a la medida
-
-00:12:11.711 --> 00:12:14.065
-protege al paciente y al equipo quirúrgico.
-
-00:12:14.505 --> 00:12:18.356
-El seguimiento clínico y radiográfico prospectivo de todos los
-
-00:12:18.356 --> 00:12:22.332
-implantes personalizados mediante un registro institucional (con
-
-00:12:22.332 --> 00:12:26.494
-evaluación de osteointegración a 6, 12 y 24 meses y complicaciones)
-
-00:12:26.494 --> 00:12:30.656
-resulta éticamente obligatorio para auditar su supervivencia real y
-
-00:12:30.656 --> 00:12:31.899
-justificar su costo.
-
-00:12:32.339 --> 00:12:34.904
-Vamos a ponerlo a prueba en un caso.
-
-00:12:34.904 --> 00:12:37.898
-Revisión acetabular Paprosky IIIB con copa
-
-00:12:37.898 --> 00:12:39.679
-triflanged impresa en 3D.
-
-00:12:40.099 --> 00:12:44.780
-Atiendes en consulta de alta especialidad a una mujer de 68 años
-
-00:12:44.780 --> 00:12:49.681
-con aflojamiento aséptico crónico de una revisión previa de cadera,
-
-00:12:49.681 --> 00:12:54.289
-migración intrapélvica de la copa y defecto acetabular Paprosky
-
-00:12:54.289 --> 00:12:58.458
-IIIB con discontinuidad pélvica. Ya descartaste infección
-
-00:12:58.458 --> 00:13:02.628
-periprotésica (VSG, PCR y aspiración sinovial negativas).
-
-00:13:02.628 --> 00:13:07.455
-Planean un implante acetabular triflanged personalizado en titanio
-
-00:13:07.455 --> 00:13:12.210
-trabecular 3D. ¿Qué paso inicial es indispensable antes de enviar
-
-00:13:12.210 --> 00:13:14.038
-el archivo al fabricante?
-
-00:13:14.738 --> 00:13:18.754
-Primera opción. Solicitar TC pélvica con cortes &lt;=1 mm,
-
-00:13:18.754 --> 00:13:22.550
-protocolo de reducción de artefacto metálico (MAR) y
-
-00:13:22.550 --> 00:13:27.003
-angiotomografía si la copa migró medial a la línea de Köhler,
-
-00:13:27.003 --> 00:13:29.997
-revisando personalmente la segmentación y
-
-00:13:29.997 --> 00:13:31.968
-los corredores de tornillos
-
-00:13:32.388 --> 00:13:36.761
-Segunda opción. Enviar únicamente la radiografía AP de pelvis y las
-
-00:13:36.761 --> 00:13:39.307
-medidas de la copa anterior para que el
-
-00:13:39.307 --> 00:13:41.135
-ingeniero diseñe el implante
-
-00:13:41.555 --> 00:13:46.260
-Opción 3. Pedir TC con cortes de 5 mm para reducir
-
-00:13:46.260 --> 00:13:48.801
-el tamaño del archivo DICOM
-
-00:13:51.051 --> 00:13:55.412
-Me quedo con la primera opción. Correcto. La TC fina con MAR
-
-00:13:55.412 --> 00:13:59.918
-permite modelar el hueso real remanente y la angio-TC descarta
-
-00:13:59.918 --> 00:14:04.206
-adherencia de los vasos ilíacos externos a la copa migrada.
-
-00:14:04.566 --> 00:14:08.584
-Imposible: sin TC 3D fina no pueden calcularse la geometría del
-
-00:14:08.584 --> 00:14:11.836
-defecto ni los corredores óseos para los tornillos.
-
-00:14:12.276 --> 00:14:16.274
-Error técnico: cortes de 5 mm destruyen la precisión de superficie
-
-00:14:16.274 --> 00:14:20.210
-y hacen que las bridas del implante no asienten en el hueso real.
-
-00:14:20.650 --> 00:14:24.633
-Seis semanas después llega el implante custom estéril junto con un
-
-00:14:24.633 --> 00:14:27.349
-biomodelo pélvico estéril y guías de fresado.
-
-00:14:27.349 --> 00:14:31.392
-Durante el abordaje posterolateral extendido y tras retirar la copa
-
-00:14:31.392 --> 00:14:35.194
-migrada, descubres que el defecto del borde ilíaco posterior es
-
-00:14:35.194 --> 00:14:38.755
-ligeramente mayor de lo previsto, pero la brida ilíaca y la
-
-00:14:38.755 --> 00:14:42.376
-isquiática asientan bien tras limpiar fibrosis y rellenar la
-
-00:14:42.376 --> 00:14:45.816
-cavidad con aloinjerto morcelizado. ¿Cuál es la prioridad
-
-00:14:45.816 --> 00:14:48.411
-biomecánica al fijar la copa personalizada?
-
-00:14:49.111 --> 00:14:52.496
-Primera opción. Verificar la congruencia exacta contra el
-
-00:14:52.496 --> 00:14:56.120
-biomodelo, lograr estabilidad primaria absoluta con múltiples
-
-00:14:56.120 --> 00:14:59.862
-tornillos divergentes largos hacia el corredor supraacetabular,
-
-00:14:59.862 --> 00:15:03.842
-isquion y pubis según el mapa preoperatorio, y cementar una copa de
-
-00:15:03.842 --> 00:15:06.396
-doble movilidad en la orientación funcional
-
-00:15:06.816 --> 00:15:11.503
-Segunda opción. Colocar solo dos tornillos cortos de 20 mm en la
-
-00:15:11.503 --> 00:15:14.798
-brida superior para ahorrar tiempo quirúrgico
-
-00:15:15.218 --> 00:15:19.400
-Opción 3. Ignorar el plan de trayectorias de tornillos y dirigir
-
-00:15:19.400 --> 00:15:23.779
-todos los tornillos hacia el cuadrante anterosuperior del acetábulo
-
-00:15:26.029 --> 00:15:28.868
-Me quedo con la primera opción. Excelente.
-
-00:15:28.868 --> 00:15:33.128
-La fijación rígida con tornillos largos en hueso sano más doble
-
-00:15:33.128 --> 00:15:37.117
-movilidad maximiza osteointegración y minimiza el riesgo de
-
-00:15:37.117 --> 00:15:39.618
-luxación en reconstrucciones masivas.
-
-00:15:39.978 --> 00:15:43.666
-Falla garantizada: en discontinuidad pélvica el micromovimiento
-
-00:15:43.666 --> 00:15:46.535
-impide la osteointegración del titanio trabecular
-
-00:15:46.535 --> 00:15:48.291
-y provoca fatiga de tornillos.
-
-00:15:48.731 --> 00:15:52.629
-Peligro mortal: el cuadrante anterosuperior es la zona de riesgo
-
-00:15:52.629 --> 00:15:55.979
-vascular directo de la arteria y vena ilíacas externas.
-
-00:15:56.419 --> 00:15:59.838
-Reconstrucción ejecutada con precisión y seguridad.
-
-00:15:59.838 --> 00:16:03.793
-Integraste angio-TC con MAR, revisión activa del diseño 3D,
-
-00:16:03.793 --> 00:16:07.748
-verificación con biomodelo y fijación rígida respetando los
-
-00:16:07.748 --> 00:16:10.027
-cuadrantes seguros de Wasielewski.
-
-00:16:10.387 --> 00:16:14.573
-Para diseñar una guía de corte específica (PSI) para una osteotomía
-
-00:16:14.573 --> 00:16:18.010
-correctiva de malunión tridimensional del radio distal,
-
-00:16:18.010 --> 00:16:20.571
-¿qué protocolo de imagen debes solicitar?
-
-00:16:22.821 --> 00:16:27.434
-TC con cortes finos &lt;=1 mm sin gantry tilt incluyendo todo el
-
-00:16:27.434 --> 00:16:32.500
-antebrazo bilateral (espejo sano). Los cortes finos &lt;=1 mm permiten
-
-00:16:32.500 --> 00:16:37.188
-reconstrucción STL submilimétrica y el antebrazo contralateral
-
-00:16:37.188 --> 00:16:40.439
-sirve como plantilla fisiológica en espejo.
-
-00:16:40.799 --> 00:16:44.365
-Durante una resección oncológica pélvica con guía PSI,
-
-00:16:44.365 --> 00:16:48.658
-el ayudante intenta asentar la guía y nota que bascula 3 mm sobre
-
-00:16:48.658 --> 00:16:51.695
-el hueso ilíaco. ¿Cuál es la causa técnica más
-
-00:16:51.695 --> 00:16:53.940
-frecuente y la solución inmediata?
-
-00:16:56.190 --> 00:17:00.479
-Interposición de periostio/partes blandas en la huella de apoyo (o
-
-00:17:00.479 --> 00:17:04.378
-resección involuntaria de un relieve de referencia); revisar
-
-00:17:04.378 --> 00:17:08.537
-limpieza tisular y cotejar con el biomodelo 1:1 antes de cortar.
-
-00:17:08.537 --> 00:17:12.695
-Cualquier tejido blando interpuesto impide el encaje único de la
-
-00:17:12.695 --> 00:17:15.684
-PSI; si tras limpiar no asienta perfectamente,
-
-00:17:15.684 --> 00:17:17.829
-se debe verificar en el biomodelo
-
-00:17:17.829 --> 00:17:20.688
-o cambiar a navegación/referencias abiertas.
-
-00:17:21.048 --> 00:17:25.270
-¿Por qué los implantes metálicos personalizados impresos por
-
-00:17:25.270 --> 00:17:28.297
-EBM/DMLS incorporan zonas de titanio poroso
-
-00:17:28.297 --> 00:17:30.478
-trabecular en su interfaz ósea?
-
-00:17:32.728 --> 00:17:36.781
-Para disminuir el módulo elástico (menos stress shielding) y
-
-00:17:36.781 --> 00:17:40.091
-favorecer la osteointegración biológica profunda.
-
-00:17:40.091 --> 00:17:44.077
-La estructura trabecular de 500–700 micras permite invasión
-
-00:17:44.077 --> 00:17:48.333
-vascular y ósea, mejorando la fijación biológica a largo plazo.
-
-00:17:48.693 --> 00:17:52.505
-¿Cuál es la complicación posoperatoria más frecuente y devastadora
-
-00:17:52.505 --> 00:17:56.201
-tras una reconstrucción acetabular o pélvica masiva con implante
-
-00:17:56.201 --> 00:17:57.703
-metálico 3D personalizado?
-
-00:17:59.953 --> 00:18:04.330
-Infección periprotésica profunda (10–25 % en revisiones masivas y
-
-00:18:04.330 --> 00:18:08.775
-oncología). Los tiempos prolongados, la gran superficie metálica y
-
-00:18:08.775 --> 00:18:12.613
-los tejidos previamente irradiados o multioperados elevan
-
-00:18:12.613 --> 00:18:15.644
-marcadamente el riesgo de infección profunda.
-
-00:18:16.004 --> 00:18:19.356
-¿En cuál de los siguientes escenarios de ATR tiene mayor
-
-00:18:19.356 --> 00:18:22.827
-justificación técnica el uso de guías PSI o planeación 3D?
-
-00:18:25.077 --> 00:18:28.387
-Deformidad femoral extraarticular severa o presencia de
-
-00:18:28.387 --> 00:18:32.358
-clavo/material retenido que impide introducir la guía intramedular
-
-00:18:32.358 --> 00:18:36.028
-convencional. Cuando el canal femoral está obstruido o existe
-
-00:18:36.028 --> 00:18:40.059
-angulación diafisaria severa, las guías PSI permiten planear cortes
-
-00:18:40.059 --> 00:18:42.105
-sin invadir el canal intramedular.
-
-00:18:42.465 --> 00:18:46.191
-Antes de cerrar, trata de explicarlo con tus propias palabras.
-
-00:18:46.611 --> 00:18:50.812
-La impresión 3D no es para todos los casos: úsala donde la anatomía
-
-00:18:50.812 --> 00:18:54.700
-normal se perdió y donde la geometría tridimensional define el
-
-00:18:54.700 --> 00:18:58.901
-éxito. Con buena imagen, validación quirúrgica estricta y un Plan B
-
-00:18:58.901 --> 00:19:03.039
-listo, es una de las mejores herramientas de la ortopedia moderna.
+00:13:37.906 --> 00:13:43.674
+Vas a ver qué ganas, y qué se complica, cuando casi no ves. Nos vemos ahí.

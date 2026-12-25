@@ -1,4 +1,4 @@
-# Videoclases TyO: 125 de 140 en edición nueva
+# Videoclases TyO: 130 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -178,11 +178,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **125.** Ortobiología y medicina regenerativa basada en evidencia
 
 ### R4 · Bloque 5 · Innovación Tecnológica, Robótica y Cirugía Asistida
-- [ ] **126.** Navegación quirúrgica y cirugía robótica en ortopedia
-- [ ] **127.** Planeación quirúrgica virtual e impresión 3D
-- [ ] **128.** Cirugía mínimamente invasiva y endoscópica avanzada
-- [ ] **129.** Inteligencia artificial y registros nacionales de artroplastia
-- [ ] **130.** Teleortopedia y monitorización remota posoperatoria
+- [x] **126.** Navegación quirúrgica y cirugía robótica en ortopedia
+- [x] **127.** Planeación quirúrgica virtual e impresión 3D
+- [x] **128.** Cirugía mínimamente invasiva y endoscópica avanzada
+- [x] **129.** Inteligencia artificial y registros nacionales de artroplastia
+- [x] **130.** Teleortopedia y monitorización remota posoperatoria
 
 ### R4 · Bloque 6 · Gestión Quirúrgica, Calidad, Economía y Marco Médico-Legal
 - [ ] **131.** Gestión de servicios de Traumatología y Ortopedia
