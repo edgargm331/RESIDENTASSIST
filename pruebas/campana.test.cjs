@@ -40,3 +40,9 @@ test("lo que dicen: gratis, sin prometer de más ni hablar de anuncios o precios
   for (const p of PAGINAS) { const t = texto(lee(p + "index.html")); assert.doesNotMatch(t, /sin anuncios|sin publicidad|\$\s?\d|garantiz|aprobar[áa]s|oficial de la|avalad/i, p); assert.doesNotMatch(t, /\boffline\b|\bservice worker\b|\bPWA\b|\bcach[ée]\b/i, p + ": sin jerga"); }
   for (const p of ["sin-senal/", "r1/"]) assert.match(texto(lee(p + "index.html")), /herramienta de apoyo\. No sustituye tu criterio/);
 });
+
+test("Las 5 de hoy no enseña notas internas: ni filas de decisiones, ni versiones, ni nombres de nuestras apps", () => {
+  const bancos = [...lee("diagnostico/index.html").matchAll(/apps\/enarm\/data\/([a-z-]+\.json)"/g)].map((m) => m[1]); assert.equal(new Set(bancos).size, 5);
+  const interna = /\bfilas? \d|DECISIONES-MEDICO|\b(MG|MI|Cx|GyO|Pedi|Psiq|Urg|Geri|ORL|Oftalmo|Radio|Derma|UCI|Anest|TyO|ENARM|Resident) Assist\b|\bPOR PRECISAR\b/;
+  for (const f of bancos) for (const c of JSON.parse(lee("apps/enarm/data/" + f)).casos_seriados) for (const x of [c.vineta, c.gpc_ref, c.nom_ref, ...c.reactivos.flatMap((r) => [r.pregunta, ...r.opciones, r.explicacion, ...(r.descarte_distractores || [])])]) assert.doesNotMatch(x || "", interna, c.id);
+});

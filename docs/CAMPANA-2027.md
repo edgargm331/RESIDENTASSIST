@@ -31,6 +31,14 @@ Medicina Interna no tiene dirección corta a propósito: `enarm_mi_c007` (trombo
 
 «Gratis», nunca «sin anuncios» (el modelo será gratis con anuncios). «Sin registro» solo para Las 5 de hoy. Sin prometer aprobar, sin avales y sin jerga. Solo funciones que ya existen: ninguna app trae alacranes, serpientes ni rabia. «Herramienta de apoyo. No sustituye tu criterio» va en las dos páginas largas.
 
+## Lo que lee el público en Las 5
+
+Los cinco bancos base traían notas internas en 22 casos («fila 67», «DECISIONES-MEDICO fila 68», «implementada en MI Assist»). Se quitaron el 25 de diciembre de 2026 con `herramientas/parches/patch_banco_notas_internas.py`: 37 textos, sin tocar dosis, criterios, opciones ni respuestas. `pruebas/campana.test.cjs` no deja que regresen. ENARM Assist enseñará el texto corregido con su siguiente versión.
+
+**El ENARM de 2025 fue todo en español.** Las piezas de Inglés dicen «preguntas en inglés, explicadas en español», nunca que el examen las trae.
+
+**Para el médico:** en `enarm_cx_c011` (isquemia de extremidad) la viñeta dice «hipoestesia en dedos» y la pregunta, «déficit sensitivo que excede los dedos». La respuesta no cambia, pero conviene que coincidan.
+
 ## Pruebas
 
 - `node --test pruebas/campana.test.cjs pruebas/ra-prepara-1.0.test.cjs`
