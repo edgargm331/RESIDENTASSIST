@@ -1,4 +1,4 @@
-# Videoclases TyO: 105 de 140 en edición nueva
+# Videoclases TyO: 110 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -150,11 +150,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **105.** Bioética clínica y comunicación
 
 ### R4 · Bloque 1 · Cirugía de Revisión de Artroplastia de Cadera y Rodilla
-- [ ] **106.** Evaluación de la artroplastia dolorosa
-- [ ] **107.** Revisión de cadera (defectos acetabulares y femorales)
-- [ ] **108.** Revisión de rodilla (manejo de defectos óseos y restricción)
-- [ ] **109.** Manejo de infección periprotésica crónica
-- [ ] **110.** Fracturas periprotésicas complejas y salvamento
+- [x] **106.** Evaluación de la artroplastia dolorosa
+- [x] **107.** Revisión de cadera (defectos acetabulares y femorales)
+- [x] **108.** Revisión de rodilla (manejo de defectos óseos y restricción)
+- [x] **109.** Manejo de infección periprotésica crónica
+- [x] **110.** Fracturas periprotésicas complejas y salvamento
 
 ### R4 · Bloque 2 · Reconstrucción Compleja de Extremidades y Alargamiento Óseo
 - [ ] **111.** Planeación avanzada de deformidades multiplanares
