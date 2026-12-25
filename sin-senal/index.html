@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sin señal, pero en buena compañía · Resident Assist</title>
+  <meta name="description" content="Deja listas tus apps médicas antes de irte al servicio social. Se preparan una vez, con Wi-Fi, y abren sin internet. Gratis." />
+  <link rel="canonical" href="https://residentassist.app/sin-senal/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Resident Assist" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:url" content="https://residentassist.app/sin-senal/" />
+  <meta property="og:title" content="Sin señal, pero en buena compañía · Resident Assist" />
+  <meta property="og:description" content="Deja listas tus apps médicas antes de irte al servicio social. Se preparan una vez, con Wi-Fi, y abren sin internet. Gratis." />
+  <meta property="og:image" content="https://residentassist.app/img/campana/sin-senal.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Una clínica de noche con una sola ventana encendida. Sin señal, pero en buena compañía" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-title" content="Resident Assist" />
+  <link rel="preload" as="image" href="../img/campana/sierra.webp" />
+  <script>(function(){try{var d=localStorage.getItem("ra_v1_theme")!=="light";document.documentElement.style.background=d?"#0b0b0c":"#f6f3ee";document.documentElement.dataset.initTheme=d?"dark":"light"}catch(_){}})()</script>
+  <link rel="stylesheet" href="../core/ra-campana-1.0.css" />
+</head>
+<body class="dark">
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="ra-simbolo" viewBox="0 0 245.05 328"><path fill="#f3efe6" d="M55 118L55 22A22 22 0 0 1 99 22L99 118ZM55 188L55 298A22 22 0 0 0 99 298L99 188Z"/><path fill="#d6a540" d="M112 19L150 19A78 78 0 0 1 150 175L42 175L42 231.28A50.5 50.5 0 0 1 50.5 131L150 131A34 34 0 0 0 150 63L112 63ZM112 189.29A126 126 0 0 1 190.52 233.01L239.9 291.86A22 22 0 0 1 206.2 320.14L156.82 261.29A82 82 0 0 0 112 234Z"/></symbol></svg>
+  <header class="escena">
+    <img src="../img/campana/sierra.webp" alt="" width="1290" height="1100" />
+    <div class="barra"><a class="marca" href="../"><svg aria-hidden="true"><use href="#ra-simbolo" /></svg>Resident Assist</a><button type="button" class="redondo" id="btn-tema" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div>
+    <div class="escena-txt">
+      <h1>Sin señal, pero en buena compañía</h1>
+      <p>Deja listas tus apps antes de irte a tu servicio social. Se preparan una vez, con Wi-Fi, y después abren aunque no haya internet.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="s-interno" hidden>
+      <h2>Primero, ábrela en <span id="nav-1">tu navegador</span></h2>
+      <p>Estás dentro de <span id="nav-app">otra app</span> y ahí no se puede guardar nada para usarlo sin señal.</p>
+      <ol class="pasos"><li><span>Copia el enlace.</span></li><li><span>Pégalo en <span id="nav-2">tu navegador</span> y sigue desde ahí.</span></li></ol>
+      <button type="button" class="btn" id="btn-copiar" style="margin-top:18px">Copiar el enlace</button>
+      <p class="aviso-corto" id="copiado" role="status"></p>
+    </section>
+
+    <section id="s-iphone" hidden>
+      <h2>En iPhone, primero ponla en tu inicio</h2>
+      <p>El ícono guarda sus propias apps: lo que prepares en Safari no se pasa.</p>
+      <ol class="pasos">
+        <li><span>Toca Compartir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H5v10h14V11h-2"/></svg> en la barra de tu navegador.</span></li>
+        <li><span>Baja y elige <b>Agregar a inicio</b>.</span></li>
+        <li><span>Ábrela desde el ícono nuevo y prepara ahí tus apps.</span></li>
+      </ol>
+      <button type="button" class="enlace" id="btn-seguir">Prefiero seguir en el navegador</button>
+    </section>
+
+    <section id="s-listas" hidden>
+      <h2 id="t-listas" tabindex="-1">Ya abren sin señal</h2>
+      <p>Haz la prueba: pon tu celular en modo avión y toca una.</p>
+      <div class="lanzador" id="lanzador"></div>
+      <button type="button" class="btn btn-2 btn-fila" id="btn-instalar" hidden>Poner el ícono en mi inicio</button>
+      <a class="btn btn-2 btn-fila" id="btn-compartir" href="https://wa.me/?text=Deja%20listas%20tus%20apps%20antes%20de%20irte%3A%20abren%20sin%20se%C3%B1al%20y%20son%20gratis.%20https%3A%2F%2Fresidentassist.app%2Fsin-senal" rel="noopener">Mandárselo a quien se va conmigo</a>
+    </section>
+
+    <section id="s-apps">
+      <h2 id="t-apps">Elige tus apps</h2>
+      <p>Para empezar te proponemos estas cuatro. Puedes sumar las que quieras.</p>
+      <ul class="apps" id="lista-1"><li><label><img src="../apps/mg/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Medicina General</b><small>Consulta, dosis y protocolos</small></span><span class="fin"><input type="checkbox" value="mg" checked /></span></label></li><li><label><img src="../apps/pedi/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Pediatría</b><small>Dosis por kilo, hidratación y vacunas</small></span><span class="fin"><input type="checkbox" value="pedi" checked /></span></label></li><li><label><img src="../apps/gyo/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Ginecología y Obstetricia</b><small>Semanas, Bishop y preeclampsia</small></span><span class="fin"><input type="checkbox" value="gyo" checked /></span></label></li><li><label><img src="../apps/urg/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Urgencias</b><small>Quemaduras, gasometría y entrega de guardia</small></span><span class="fin"><input type="checkbox" value="urg" checked /></span></label></li></ul>
+      <button type="button" class="enlace" id="btn-mas" aria-expanded="false" aria-controls="lista-2">Ver las demás</button>
+      <ul class="apps" id="lista-2" hidden style="margin-top:4px"><li><label><img src="../apps/mi/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Medicina Interna</b><small>Gasometría, electrolitos e insulina</small></span><span class="fin"><input type="checkbox" value="mi" /></span></label></li><li><label><img src="../apps/cx/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Cirugía General</b><small>Alvarado, guías de Tokio y trauma</small></span><span class="fin"><input type="checkbox" value="cx" /></span></label></li><li><label><img src="../apps/tyo/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Traumatología y Ortopedia</b><small>Clasificación de fracturas y atlas</small></span><span class="fin"><input type="checkbox" value="tyo" /></span></label></li><li><label><img src="../apps/orl/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Otorrino&shy;laringología</b><small>Vértigo, epistaxis y otitis</small></span><span class="fin"><input type="checkbox" value="orl" /></span></label></li><li><label><img src="../apps/oftalmo/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Oftalmología</b><small>Ojo rojo, trauma y glaucoma</small></span><span class="fin"><input type="checkbox" value="oftalmo" /></span></label></li><li><label><img src="../apps/derma/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Dermatología</b><small>Urticaria, SCORTEN y corticoides</small></span><span class="fin"><input type="checkbox" value="derma" /></span></label></li><li><label><img src="../apps/psiq/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Psiquiatría</b><small>PHQ-9, agitación y riesgo suicida</small></span><span class="fin"><input type="checkbox" value="psiq" /></span></label></li><li><label><img src="../apps/geri/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Geriatría</b><small>Barthel, delirium y Beers</small></span><span class="fin"><input type="checkbox" value="geri" /></span></label></li><li><label><img src="../apps/radio/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Radiología</b><small>BI-RADS, TI-RADS e informes</small></span><span class="fin"><input type="checkbox" value="radio" /></span></label></li><li><label><img src="../apps/uci/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Terapia Intensiva</b><small>Ventilación, sepsis y perfusiones</small></span><span class="fin"><input type="checkbox" value="uci" /></span></label></li><li><label><img src="../apps/anest/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Anestesiología</b><small>Valoración preanestésica y dosis</small></span><span class="fin"><input type="checkbox" value="anest" /></span></label></li><li><label><img src="../apps/ritmo/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>Ritmo</b><small>Tu rol de guardias y tu semana</small></span><span class="fin"><input type="checkbox" value="ritmo" /></span></label></li><li><label><img src="../apps/enarm/icon.svg" alt="" width="54" height="54" loading="lazy" /><span><b>ENARM</b><small>Casos, simulacros y plan de estudio</small></span><span class="fin"><input type="checkbox" value="enarm" /></span></label></li></ul>
+      <button type="button" class="btn" id="btn-preparar" style="margin-top:20px">Preparar 4 apps</button>
+      <p class="aviso-corto" id="avance" role="status" aria-live="polite">Con Wi-Fi tarda menos de un minuto.</p>
+    </section>
+
+    <section>
+      <h2>Qué funciona sin señal</h2>
+      <div class="doble">
+        <div><h3>Sí</h3><ul><li>Dosis, calculadoras y escalas</li><li>Notas, historia clínica y entrega de guardia</li><li>Protocolos y referencias</li><li>Lo que ya guardaste en tu celular</li></ul></div>
+        <div><h3>Necesita señal</h3><ul><li>Las 5 de hoy</li><li>El dictado y lo que usa inteligencia artificial</li><li>Citas en línea y respaldo en la nube</li><li>Las videoclases</li></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Resident Assist es una herramienta de apoyo. No sustituye tu criterio ni la supervisión médica.</p>
+    <p>Lo que escribes se guarda en tu celular. <a href="../">Ver todas las apps</a></p>
+  </footer>
+
+  <script src="../core/ra-prepara-1.0.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      function tema(d,g){document.body.classList.toggle("dark",d);document.documentElement.style.background=d?"#0b0b0c":"#f6f3ee";if(g)try{localStorage.setItem("ra_v1_theme",d?"dark":"light")}catch(_){}}tema(document.documentElement.dataset.initTheme!=="light");document.getElementById("btn-tema").addEventListener("click",function(){tema(!document.body.classList.contains("dark"),true)});
+      var $ = function (id) { return document.getElementById(id); }, P = window.RAPrepara, ent = P.entorno(), ocupada = false, invita = null;
+      var filas = [].slice.call(document.querySelectorAll(".apps input")).map(function (i) { return { id: i.value, caja: i, fin: i.parentNode, nombre: i.closest("label").querySelector("b").textContent, lista: false }; });
+      function muestra(id, si) { $(id).hidden = !si; }
+      function pon(f, estado, texto) { var s = f.fin.querySelector(".estado"); if (!s) { s = document.createElement("span"); f.fin.appendChild(s); } s.className = "estado " + estado; s.textContent = texto; f.caja.hidden = true; }
+      function quita(f) { var s = f.fin.querySelector(".estado"); if (s) s.remove(); f.caja.hidden = false; }
+      function elegidas() { return filas.filter(function (f) { return f.caja.checked && !f.lista; }); }
+      function boton() { var n = elegidas().length; $("btn-preparar").disabled = ocupada || !n; $("btn-preparar").textContent = ocupada ? "Preparando…" : n ? "Preparar " + n + (n === 1 ? " app" : " apps") : "Elige al menos una"; }
+      function lanzador() {
+        var L = filas.filter(function (f) { return f.lista; }), z = $("lanzador"); z.textContent = "";
+        L.forEach(function (f) { var a = document.createElement("a"), im = document.createElement("img"), t = document.createElement("span"); a.href = "../apps/" + f.id + "/"; im.src = "../apps/" + f.id + "/icon.svg"; im.alt = ""; im.width = im.height = 72; t.textContent = f.nombre; a.appendChild(im); a.appendChild(t); z.appendChild(a); });
+        muestra("s-listas", L.length > 0); $("t-apps").textContent = L.length ? "Suma otra app" : "Elige tus apps"; $("s-apps").querySelector("p").hidden = L.length > 0;
+      }
+      function avisa(id, que, motivo) { var f = filas.filter(function (x) { return x.id === id; })[0]; if (!f) return; if (que === "lista") f.lista = true; pon(f, que === "espera" ? "" : que, { espera: "En espera", guardando: "Guardando", lista: "Lista", fallo: "No se pudo" }[que]); f.motivo = motivo || ""; }
+      function preparar() {
+        var ids = elegidas().map(function (f) { return f.id; }); if (!ids.length || ocupada) return; ocupada = true; boton(); $("avance").className = "aviso-corto"; $("avance").textContent = "No cierres esta página hasta que termine."; P.conserva();
+        P.preparaVarias(ids, avisa).then(function (r) {
+          ocupada = false; lanzador(); r.fallas.forEach(function (id) { var f = filas.filter(function (x) { return x.id === id; })[0]; setTimeout(function () { quita(f); f.caja.checked = true; boton(); }, 2600); }); boton();
+          if (r.fallas.length) { $("avance").className = "aviso-corto mal"; $("avance").textContent = (r.fallas.length === 1 ? "Una app no quedó guardada. " : r.fallas.length + " apps no quedaron guardadas. ") + (navigator.onLine === false ? "No hay conexión: inténtalo cuando tengas Wi-Fi." : "Revisa tu conexión y vuelve a tocar Preparar."); }
+          else { $("avance").textContent = "Listo. Ya puedes usarlas sin señal."; $("t-listas").focus({ preventScroll: true }); $("s-listas").scrollIntoView({ block: "start" }); }
+          if (r.listas.length) navigator.serviceWorker.register("../sw.js").catch(function () {});
+        });
+      }
+      filas.forEach(function (f) { f.caja.addEventListener("change", boton); });
+      $("btn-preparar").addEventListener("click", preparar);
+      $("btn-mas").addEventListener("click", function () { var a = $("lista-2").hidden; $("lista-2").hidden = !a; this.setAttribute("aria-expanded", String(a)); this.textContent = a ? "Ver menos" : "Ver las demás"; });
+      $("btn-seguir").addEventListener("click", function () { muestra("s-iphone", false); muestra("s-apps", true); $("avance").textContent = "Ojo: si no la abres en una semana, el navegador puede borrar lo guardado."; $("t-apps").scrollIntoView({ block: "start" }); });
+      $("btn-copiar").addEventListener("click", function () {
+        var u = "https://residentassist.app/sin-senal/", ok = function () { $("copiado").textContent = "Copiado. Ahora pégalo en " + $("nav-2").textContent + "."; }, no = function () { $("copiado").textContent = "Escríbelo así: residentassist.app/sin-senal"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, no); else no();
+      });
+      window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invita = e; muestra("btn-instalar", true); });
+      $("btn-instalar").addEventListener("click", function () { if (!invita) return; invita.prompt(); invita.userChoice.then(function () { invita = null; muestra("btn-instalar", false); }); });
+
+      if (ent.tipo === "interno" || ent.tipo === "sin-soporte") { var nav = ent.sistema === "iphone" ? "Safari" : "Chrome"; $("nav-1").textContent = $("nav-2").textContent = nav; $("nav-app").textContent = ent.app || "un navegador limitado"; muestra("s-interno", true); muestra("s-apps", false); }
+      else if (ent.tipo === "iphone-safari") { muestra("s-iphone", true); muestra("s-apps", false); }
+      if (ent.tipo !== "interno" && ent.tipo !== "sin-soporte") {
+        navigator.serviceWorker && navigator.serviceWorker.register("sw.js").catch(function () {});
+        Promise.all(filas.map(function (f) { return P.estaLista(f.id).then(function (si) { if (si) { f.lista = true; pon(f, "lista", "Lista"); } }); })).then(function () { lanzador(); boton(); if (filas.some(function (f) { return f.lista; })) muestra("s-apps", true); });
+      }
+      boton();
+    })();
+  </script>
+</body>
+</html>
