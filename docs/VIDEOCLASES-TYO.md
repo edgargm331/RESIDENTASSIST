@@ -1,4 +1,4 @@
-# Videoclases TyO: 120 de 140 en edición nueva
+# Videoclases TyO: 125 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -171,11 +171,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **120.** Cuidados paliativos ortopédicos
 
 ### R4 · Bloque 4 · Subespecialidades Avanzadas (Hombro, Mano, Deporte y Pediatría)
-- [ ] **121.** Artroplastia reversa de hombro y revisiones
-- [ ] **122.** Reconstrucción compleja de mano y microcirugía avanzada
-- [ ] **123.** Revisión de cirugía ligamentaria y preservación articular
-- [ ] **124.** Ortopedia pediátrica de alta complejidad
-- [ ] **125.** Ortobiología y medicina regenerativa basada en evidencia
+- [x] **121.** Artroplastia reversa de hombro y revisiones
+- [x] **122.** Reconstrucción compleja de mano y microcirugía avanzada
+- [x] **123.** Revisión de cirugía ligamentaria y preservación articular
+- [x] **124.** Ortopedia pediátrica de alta complejidad
+- [x] **125.** Ortobiología y medicina regenerativa basada en evidencia
 
 ### R4 · Bloque 5 · Innovación Tecnológica, Robótica y Cirugía Asistida
 - [ ] **126.** Navegación quirúrgica y cirugía robótica en ortopedia
