@@ -1696,7 +1696,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.29 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.30 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -1784,12 +1784,12 @@
               <label class="field">Peso (kg)
                 <input type="number" id="pump-weight" value="70" min="2" max="250" step="0.5" />
               </label>
-              <label class="field" id="pump-input-label">Dosis objetivo (<span id="pump-unit-lbl">mcg/kg/min</span>)
+              <label class="field" id="pump-input-label"><span>Dosis objetivo (<span id="pump-unit-lbl">mcg/kg/min</span>)</span>
                 <input type="number" id="pump-input-val" value="0.1" min="0" step="0.01" />
               </label>
             </div>
             <div class="grid-2" style="margin-top:12px;">
-              <label class="field">Cantidad en mezcla (<span id="pump-amt-unit">mg</span>)
+              <label class="field"><span>Cantidad en mezcla (<span id="pump-amt-unit">mg</span>)</span>
                 <input type="number" id="pump-amt" value="8" min="0.1" step="0.1" />
               </label>
               <label class="field">Volumen total (mL)
@@ -2834,7 +2834,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.29</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.30</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2926,7 +2926,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.29</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.30</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -3007,7 +3007,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (93 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (94 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3677,7 +3677,7 @@
     var key = $("pump-drug").value;
     var d = PUMP_DRUGS[key];
     $("pump-unit-lbl").textContent = state.pumpMode === "to_ml" ? d.unit : "mL/h";
-    $("pump-input-label").childNodes[0].textContent = state.pumpMode === "to_ml" ? "Dosis objetivo (" : "Velocidad de bomba (";
+    $("pump-input-label").firstElementChild.childNodes[0].textContent = state.pumpMode === "to_ml" ? "Dosis objetivo (" : "Velocidad de bomba (";
     $("pump-amt-unit").textContent = d.amtUnit;
 
     var res = calcPumpPure(key, state.pumpMode, $("pump-weight").value, $("pump-input-val").value, $("pump-amt").value, $("pump-vol").value);

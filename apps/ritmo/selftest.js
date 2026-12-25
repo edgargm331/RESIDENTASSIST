@@ -35,7 +35,7 @@ window.RITMO_PRUEBAS = async function () {
   const TYO = { v: 1, guardias: [{ id: 'g1', nombre: 'Guardia A-D', n: 4, inicio: '2026-12-23', ent: '07:00', sal: '07:00' }], vacaciones: [{ id: 'v', desde: '2026-12-31', hasta: '2027-01-02', nota: '' }], cambios: [{ id: 'c', fecha: '2026-12-27', gid: 'g1', tipo: 'quitar' }], notas: [], ajustes: {} };
   const de = (ds) => dayActs(ds).map(a => a.title);
 
-  t('01. RITMO_CFG.cacheName === "ritmo-v2.1"', () => RITMO_CFG.cacheName === 'ritmo-v2.1' && RITMO_CFG.version === '2.1');
+  t('01. RITMO_CFG.cacheName === "ritmo-v2.2"', () => RITMO_CFG.cacheName === 'ritmo-v2.2' && RITMO_CFG.version === '2.2');
 
   t('02. store usa el prefijo compartido ra_v1_ritmo_', () => {
     const probe = '__selftest_' + Date.now();
@@ -406,7 +406,9 @@ window.RITMO_PRUEBAS = async function () {
 
   t('48. v2.1 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro', () => { const marca = true; const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; });
 
-  t('49. v2.0 Este autodiagnóstico: el número que se anuncia es el que corre', () => new RegExp(`\\(${tests.length} pruebas\\)`).test($('#selftestCount').textContent));
+  t('49. v2.2 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas', () => { const b = document.createElement('button'); document.body.append(b); const f = getComputedStyle(b).fontFamily; b.remove(); return /Commissioner/.test(f) && getComputedStyle(document.querySelector('.eyebrow')).textTransform === 'none'; });
+
+  t('50. v2.0 Este autodiagnóstico: el número que se anuncia es el que corre', () => new RegExp(`\\(${tests.length} pruebas\\)`).test($('#selftestCount').textContent));
 
   const results = [];
   for (const [name, fn] of tests) {

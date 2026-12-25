@@ -63,9 +63,9 @@ test("la versión es una sola y la instalación baja todo lo que pide la página
 test("lo propio sale de la caché sin refrescarse; lo compartido se refresca detrás", async () => {
   const sw = cargarSw({ red: async (u) => resp("red " + u) });
   await sw.instalar();
-  const antes = sw.guardado.get(BASE + "app.js?v=2.1");
+  const antes = sw.guardado.get(BASE + "app.js?v=2.2");
   sw.pedidos.length = 0;
-  assert.equal(await sw.pedir("app.js?v=2.1"), antes);
+  assert.equal(await sw.pedir("app.js?v=2.2"), antes);
   assert.deepEqual(sw.pedidos, [], "ni siquiera pregunta: el servidor ya podría traer la versión siguiente");
   await sw.pedir("../../core/ra-ritmo-1.0.js?v=1.0.1");
   assert.equal(sw.pedidos.length, 1);
@@ -81,5 +81,5 @@ test("una versión nueva a medio bajar no rompe Ritmo sin internet", async () =>
   assert.ok(!sw.guardado.has(BASE + "app.js?v=9.9"), "no guarda piezas de otra versión");
   hayRed = false;
   assert.equal(await sw.pedir("./#guardias", "navigate"), sw.guardado.get(BASE));
-  assert.ok(await sw.pedir("vistas.js?v=2.1"));
+  assert.ok(await sw.pedir("vistas.js?v=2.2"));
 });

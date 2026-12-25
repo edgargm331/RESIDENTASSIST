@@ -172,7 +172,7 @@ const CASOS = {
     if (motor === 'webkit') return null; // Playwright no deja probar el service worker en WebKit
     const { ctx, p, errs } = await telefono(b, { ra_v1_ritmo_acts: ACTS }, { sw: true, relojReal: true });
     await p.evaluate(() => navigator.serviceWorker.ready);
-    await p.waitForFunction(async () => (await (await caches.open('ritmo-v2.1')).keys()).length >= 15);
+    await p.waitForFunction(async () => (await (await caches.open('ritmo-v2.2')).keys()).length >= 15);
     await ctx.setOffline(true);
     await p.reload();
     ok('abre sin red', /Hoy/.test(await txt(p, '#headerTitle')) && (await p.evaluate(() => typeof RitmoMotor === 'object' && typeof renderSemana === 'function')));

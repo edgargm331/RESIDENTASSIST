@@ -1,8 +1,8 @@
-// sw.js — Service Worker de Ritmo v2.1 (residentassist.app/apps/ritmo/)
+// sw.js — Service Worker de Ritmo v2.2 (residentassist.app/apps/ritmo/)
 // Ritmo son varios archivos y nunca debe mezclar uno nuevo con uno viejo: la instalación baja el juego completo (con ?v=<versión>)
 // y lo propio ya no cambia dentro de esa caché. Lo que se ve sin internet es siempre ese juego completo.
-const CACHE = 'ritmo-v2.1';
-const V = '?v=2.1';
+const CACHE = 'ritmo-v2.2';
+const V = '?v=2.2';
 const ASSETS = ['./', 'index.html', 'styles.css' + V, 'motor.js' + V, 'app.js' + V, 'vistas.js' + V, 'selftest.js' + V, 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', '../../core/ra-ds-1.0.css', '../../fonts/crimson-pro.woff2', '../../fonts/commissioner.woff2', '../../core/ra-ritmo-1.0.js?v=1.0.1'];
 
 self.addEventListener('install', e => {

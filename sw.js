@@ -1,5 +1,5 @@
 // sw.js — Service Worker Offline-First para Resident Assist (residentassist.app)
-const CACHE_NAME = "resident-assist-hub-v0.40";
+const CACHE_NAME = "resident-assist-hub-v0.41";
 // La página obligatoria es "./": Cloudflare redirige "./index.html" y una página redirigida no abre desde la caché.
 const CORE_ASSETS = ["./"];
 // Los íconos que pinta el Hub (los de /apps/ no se guardaban y sin internet salían rotos)

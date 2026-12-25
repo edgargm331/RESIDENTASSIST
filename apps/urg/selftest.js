@@ -824,6 +824,7 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
       return Object.keys(esperado).every(function (id) { var el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
     })());
     check("93. v1.29 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", (function () { var s = document.getElementById("i-brand"); var marca = !!s && s.querySelectorAll("path").length === 2 && !!document.querySelector('svg.brand-mark use[href="#i-brand"]'); var t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; })());
+    check("94. v1.30 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas", (function () { var s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); })());
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");

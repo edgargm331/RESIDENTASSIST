@@ -1,6 +1,6 @@
 # Marca 2.0 de Resident Assist
 
-23 dic 2026. Pedido del médico: «hazle un rebrand a los logos y a todo en general, que se vea lo más profesional posible».
+23 dic 2026, con la segunda pasada 2.1 del 24 dic (letra, etiquetas y orden de las pantallas). Pedido del médico: «hazle un rebrand a los logos y a todo en general, que se vea lo más profesional posible».
 
 **Idea central: lo importante, en dorado.** En el logo, en los íconos, en cada pantalla y en cada publicación hay una sola cosa dorada: la que importa. Todo lo demás es tinta, marfil o papel.
 
@@ -39,8 +39,10 @@ El oro va liso: sin degradados, brillos ni halos. Verde, rojo y ámbar quedan so
 Dos familias, las dos libres (OFL) y guardadas en `fonts/`:
 
 - **Crimson Pro 600** para el nombre, los títulos y las cifras grandes. Interletraje de −0.012 a −0.028 em.
-- **Commissioner** para todo lo demás: texto, botones, pestañas, etiquetas y datos (con cifras tabulares).
-- Sin mayúsculas forzadas ni letra de máquina en etiquetas. Contraste mínimo 4.5:1.
+- **Commissioner** para todo lo demás: texto, botones, pestañas, etiquetas, dosis, notas y recetas en pantalla. Cifras tabulares solo en tablas y cronómetros.
+- **Nada de letra de máquina** (en los estilos, `--mono` apunta a Commissioner) **ni mayúsculas forzadas**: una etiqueta se escribe «Acción rápida», no «ACCIÓN RÁPIDA». La única excepción son las alertas clínicas («⛔ ACTIVAR CÓDIGO MATER»), donde la mayúscula es énfasis de seguridad.
+- Las dos traen los símbolos que se usan a diario: ≥ ≤ ≈ → ₂ ⁺ ⁻ Δ β µ ✓. El recorte de Google no los incluye y el teléfono los pintaba con otra letra; se regeneran con `herramientas/marca/fuentes.py` a partir de las fuentes originales.
+- Contraste mínimo 4.5:1.
 
 ## Íconos
 
@@ -74,6 +76,8 @@ La capa compartida está al final de `core/ra-ds-1.0.css` («Marca 2.0»). El Hu
 
 - Un botón dorado por pantalla: la acción principal. Los demás van en contorno.
 - La versión de la app acompaña al nombre en gris, sin cápsula.
+- En una misma fila, las casillas quedan a la misma altura aunque una etiqueta ocupe dos renglones; los botones chicos no se parten.
+- La pestaña activa se marca con fondo tenue y letra dorada, no con un bloque dorado: ese se guarda para la acción principal.
 - Nada que parezca sello o certificación oficial (se retiró el del pie del Hub, que decía «NOM-004»).
 - Capturas reales de la app en lugar de ilustraciones genéricas (`img/pantallas/`).
 
@@ -89,6 +93,7 @@ Le hablamos de tú a un colega ocupado. Frases cortas, una promesa a la vez y na
 | Ícono del Hub y de cada app: `icon.svg`, `icon-180.png` (iPhone), `icon-192/512.png`, `icon-maskable-192/512.png` (Android) | raíz y `apps/<id>/` |
 | Vistas previas al compartir | `img/og-residentassist.png`, `img/og-las-5.png` |
 | Dibujo del símbolo, de los íconos y de los logos | `herramientas/marca/simbolo.py`, `iconos.py`, `logos.py`, `letras.py` |
+| Las dos letras, con sus símbolos clínicos | `fonts/*.woff2`, `herramientas/marca/fuentes.py` |
 
 ```
 pip install fonttools brotli skia-pathops uharfbuzz pillow

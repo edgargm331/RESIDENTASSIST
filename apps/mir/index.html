@@ -381,7 +381,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>MIR Assist <span class="spec-pill" id="ver-pill">v1.9</span></h1>
+        <h1>MIR Assist <span class="spec-pill" id="ver-pill">v1.10</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el MIR">—</button>
@@ -507,9 +507,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (81 pruebas)</h4>
+              <h4>Autodiagnóstico (82 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la puntuación del MIR (+3, −1, 0), las netas, la reserva, el análisis de riesgo, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (81)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (82)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -517,7 +517,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>MIR Assist <span id="about-ver">v1.9</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>MIR Assist <span id="about-ver">v1.10</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original basado en guías españolas y europeas (SEC/ESC, semFYC, SEMI, SEEN, SEGO, AEP, SEPAR, ERC, KDIGO y otras) y en fichas técnicas de la AEMPS (CIMA), citadas en cada pregunta. No sustituye el juicio clínico. No pertenece ni está avalado por el Ministerio de Sanidad. Las preguntas son originales «estilo MIR»: no son del examen real ni de academias. La aprobación clínica de esta edición se registró por conjunto el 22 de diciembre de 2026.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -531,7 +531,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">MIR Assist v1.9 · Offline · Material de estudio</div>
+    <div class="app-foot">MIR Assist v1.10 · Offline · Material de estudio</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -664,7 +664,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const MIR_CFG = { id: "mir", version: "1.9", cacheName: "mir-v1.9", prefix: "ra_v1_mir_", tests: 81, nuevasPorDia: 15, segPorReactivo: 270 * 60 / 210 };
+    const MIR_CFG = { id: "mir", version: "1.10", cacheName: "mir-v1.10", prefix: "ra_v1_mir_", tests: 82, nuevasPorDia: 15, segPorReactivo: 270 * 60 / 210 };
     window.MIR_CFG = MIR_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.MIRSchema || null;
@@ -1206,8 +1206,8 @@
       const ses = leerSesion();
       h += '<button type="button" class="ra-start" id="btn-estudiar"><b>Estudiar ahora</b><span>' + (venc ? plural(venc, "perla vencida", "perlas vencidas") + " por repasar" : "10 preguntas mezcladas con explicación") + "</span></button>";
       if (ses) { const sx = sesionTxt(ses); h += '<button type="button" class="ra-cont" data-continuar="1"><span class="ra-cont-main"><span class="ra-cont-k">Continuar donde me quedé</span><span class="ra-cont-t">' + esc(sx.t) + '</span><span class="ra-cont-s">' + esc(sx.s) + '</span></span><svg class="ic gold"><use href="#i-right"/></svg></button>'; }
-      h += '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">RACHA</span><span class="kpi-num">' + rch + '</span><span class="kpi-lbl">' + (rch === 1 ? "día seguido" : "días seguidos") + '</span></div>' +
-        '<div class="kpi-card" style="width:100%"><span class="q-meta">HOY</span><span class="kpi-num">' + hech + '<small style="font-size:14px;color:var(--muted)"> / ' + p.meta + '</small></span><span class="kpi-lbl">preguntas + tarjetas</span></div></div>' +
+      h += '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">Racha</span><span class="kpi-num">' + rch + '</span><span class="kpi-lbl">' + (rch === 1 ? "día seguido" : "días seguidos") + '</span></div>' +
+        '<div class="kpi-card" style="width:100%"><span class="q-meta">Hoy</span><span class="kpi-num">' + hech + '<small style="font-size:14px;color:var(--muted)"> / ' + p.meta + '</small></span><span class="kpi-lbl">preguntas + tarjetas</span></div></div>' +
         '<div class="bar" aria-label="Avance de la meta diaria"><i style="width:' + Math.min(100, pct(hech, p.meta)) + '%"></i></div>';
       h += '<div class="mini-label">Acciones rápidas</div>';
       h += '<button type="button" class="action" data-accion="bloque"><span class="a-ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="a-main"><span class="a-title">Bloque rápido · 10 preguntas</span><span class="a-sub">Casos clínicos mezclados, con retroalimentación. Ideal en traslados.</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
@@ -1231,8 +1231,13 @@
       drawEstudio(); window.scrollTo(0, 0);
     }
     function itemsDeCasos(casos) { return casos.reduce((a, c) => a.concat(c.reactivos.map((r) => ({ c: c.id, rid: r.id }))), []); }
-    function vinetaHtml(c, extra) {
-      return '<div class="vineta"><div class="tags"><span class="tag tag-gold">' + esc(BCORTO[bucketDe(c)]) + '</span><span class="tag">' + esc(asigNom(c.asignatura)) + '</span><span class="tag">' + esc(c.subtema) + "</span>" + (extra || "") + "</div>" + esc(c.vineta) + "</div>";
+    /** Antes de contestar solo se ve el área («Abdomen agudo»): el tema completo («… · Apendicitis aguda») regalaba la respuesta. */
+    function temaTag(c, abierto) {
+      const area = c.subtema.indexOf(" · ") > 0 ? c.subtema.split(" · ")[0] : "", tema = abierto ? c.subtema : area;
+      return tema ? '<span class="tag">' + esc(tema) + "</span>" : "";
+    }
+    function vinetaHtml(c, extra, abierto) {
+      return '<div class="vineta"><div class="tags"><span class="tag tag-gold">' + esc(BCORTO[bucketDe(c)]) + '</span><span class="tag">' + esc(asigNom(c.asignatura)) + '</span>' + temaTag(c, abierto) + (extra || "") + "</div>" + esc(c.vineta) + "</div>";
     }
     function drawEstudio() {
       const R = S.run, box = $("run-body");
@@ -1244,8 +1249,8 @@
       }
       const it = R.items[R.i], e = S.D.rx[it.rid], c = e.c, r = e.r, resp = R.sel != null;
       let h = RAFlow.top({ i: R.i + (resp ? 1 : 0), n: R.items.length, left: "Pregunta " + (R.i + 1) + " de " + R.items.length, right: esc(R.titulo), exitAttr: 'data-salir="1"' });
-      h += '<div class="q-meta" style="margin:6px 0 8px">PREGUNTA ' + (e.n + 1) + " DE " + c.reactivos.length + " DEL CASO</div>";
-      h += vinetaHtml(c);
+      h += '<div class="q-meta" style="margin:6px 0 8px">Pregunta ' + (e.n + 1) + " de " + c.reactivos.length + " del caso</div>";
+      h += vinetaHtml(c, "", resp);
       h += '<div class="card" style="margin-top:12px"><div class="q-ask">' + esc(r.pregunta) + "</div>";
       r.opciones.forEach((o, j) => {
         const cls = resp ? (j === r.correcta ? " ok" : j === R.sel ? " bad" : "") : "";
@@ -1391,7 +1396,7 @@
       const it = sim.items[sim.i], e = S.D.rx[it.rid];
       if (!e) { box.innerHTML = h + '<div class="alert danger">Esta pregunta ya no existe en el banco. Avanza a la siguiente.</div><div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="prev">Anterior</button><button type="button" class="btn btn-primary" data-sx="next">Siguiente</button></div></div>'; return; }
       const sel = sim.resp[sim.i], duda = !!sim.flags[sim.i];
-      h += vinetaHtml(e.c) + '<div class="card" style="margin-top:12px"><div class="q-meta">PREGUNTA ' + (e.n + 1) + " DE " + e.c.reactivos.length + ' DEL CASO' + (enReserva ? " · RESERVA (NO CUENTA)" : "") + '</div><div class="q-ask">' + esc(e.r.pregunta) + "</div>";
+      h += vinetaHtml(e.c) + '<div class="card" style="margin-top:12px"><div class="q-meta">Pregunta ' + (e.n + 1) + " de " + e.c.reactivos.length + ' del caso' + (enReserva ? " · Reserva (no cuenta)" : "") + '</div><div class="q-ask">' + esc(e.r.pregunta) + "</div>";
       e.r.opciones.forEach((o, j) => { h += '<button type="button" class="opt' + (sel === j ? " sel" : "") + '" data-sop="' + j + '"><b>' + LETRAS[j] + "</b><span>" + esc(o) + "</span></button>"; });
       h += '</div><div class="btn-trio"><button type="button" class="btn btn-secondary" data-sx="prev"' + (sim.i <= 0 ? " disabled" : "") + ' aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="btn btn-secondary' + (duda ? " flag-on" : "") + '" data-sx="flag" aria-pressed="' + duda + '"><svg class="ic"><use href="#i-flag"/></svg>' + "Duda" + '</button><button type="button" class="btn btn-primary" data-sx="next"' + (sim.i + 1 >= total ? "" : ' aria-label="Siguiente"') + '>' + (sim.i + 1 >= total ? "Terminar" : '<svg class="ic"><use href="#i-right"/></svg>') + "</button></div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="blanco"' + (sel == null ? " disabled" : "") + '>Dejar en blanco</button><button type="button" class="btn btn-secondary" data-sx="mapa"><svg class="ic"><use href="#i-grid"/></svg>Mapa</button></div>';
@@ -1467,7 +1472,7 @@
       if (!lista.length) { box.innerHTML = '<p class="cfg-help">Nada que mostrar con este filtro.</p>'; return; }
       box.innerHTML = lista.slice(0, 60).map((x) => {
         const r = x.e.r, s = u.resp[x.k], reserva = u.res && x.k >= u.res.total;
-        return '<div class="card" style="background:var(--tint-1);margin-top:10px"><div class="q-meta">PREGUNTA ' + (x.k + 1) + (reserva ? " · RESERVA (NO CUENTA)" : "") + (u.flags[x.k] ? " · CON DUDA" : "") + (s == null ? " · EN BLANCO" : "") + '</div><details class="vin-det"><summary>Ver viñeta · ' + esc(x.e.c.subtema) + '</summary><p class="cfg-help">' + esc(x.e.c.vineta) + '</p></details><div class="q-ask">' + esc(r.pregunta) + "</div>" +
+        return '<div class="card" style="background:var(--tint-1);margin-top:10px"><div class="q-meta">Pregunta ' + (x.k + 1) + (reserva ? " · Reserva (no cuenta)" : "") + (u.flags[x.k] ? " · Con duda" : "") + (s == null ? " · En blanco" : "") + '</div><details class="vin-det"><summary>Ver viñeta · ' + esc(x.e.c.subtema) + '</summary><p class="cfg-help">' + esc(x.e.c.vineta) + '</p></details><div class="q-ask">' + esc(r.pregunta) + "</div>" +
           r.opciones.map((o, j) => '<div class="opt' + (j === r.correcta ? " ok" : j === s ? " bad" : "") + '"><b>' + LETRAS[j] + "</b><span>" + esc(o) + "</span></div>").join("") + feedbackHtml(x.e.c, r, s) + "</div>";
       }).join("") + (lista.length > 60 ? '<p class="cfg-help">Se muestran las primeras 60.</p>' : "");
     }
@@ -1513,7 +1518,7 @@
       const cola = colaSRS(todas, st, S.mazo, dia, MIR_CFG.nuevasPorDia);
       const venc = cola.filter((p) => st[p.id]).length, nuevas = cola.length - venc;
       const total = todas.filter((p) => S.mazo === "todos" || p.mazo === S.mazo).length, vistas = todas.filter((p) => (S.mazo === "todos" || p.mazo === S.mazo) && st[p.id]).length;
-      let h = '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">VENCIDAS</span><span class="kpi-num">' + venc + '</span><span class="kpi-lbl">para repasar hoy</span></div><div class="kpi-card"><span class="q-meta">NUEVAS</span><span class="kpi-num">' + nuevas + '</span><span class="kpi-lbl">máximo ' + MIR_CFG.nuevasPorDia + " al día</span></div></div>";
+      let h = '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">Vencidas</span><span class="kpi-num">' + venc + '</span><span class="kpi-lbl">para repasar hoy</span></div><div class="kpi-card"><span class="q-meta">Nuevas</span><span class="kpi-num">' + nuevas + '</span><span class="kpi-lbl">máximo ' + MIR_CFG.nuevasPorDia + " al día</span></div></div>";
       h += '<div class="bar"><i style="width:' + pct(vistas, total) + '%"></i></div><p class="cfg-help" style="margin-top:6px">' + vistas + " de " + total + " perlas ya en tu calendario.</p>";
       h += '<div class="btn-stack"><button type="button" class="btn btn-primary" data-srs="1"' + (cola.length ? "" : " disabled") + ">" + (cola.length ? "Empezar repaso (" + cola.length + ")" : "Al día en este mazo") + "</button></div>";
       if (S.mazo === "mias") {

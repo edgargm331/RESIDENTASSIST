@@ -13,7 +13,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
 
   const hub = await page('/');
   const info = await hub.evaluate(() => ({ live: document.getElementById('stat-live').textContent, links: [...document.querySelectorAll('[data-launch]')].map((a) => a.getAttribute('href')), ver: document.querySelector('.ver-pill').textContent }));
-  ok('Hub v0.40 con 21 activas', info.live === '21' && /v0\.40/.test(info.ver), info.live + ' ' + info.ver);
+  ok('Hub v0.41 con 21 activas', info.live === '21' && /v0\.41/.test(info.ver), info.live + ' ' + info.ver);
   for (const id of ['mg', 'cx', 'gyo', 'mi', 'pedi', 'psiq', 'urg', 'anest', 'geri', 'ritmo', 'orl', 'oftalmo', 'radio', 'derma', 'uci', 'receta', 'tyo', 'study', 'enarm', 'usmle', 'mir']) ok('Hub enlaza ./apps/' + id + '/', info.links.includes('./apps/' + id + '/'));
   ok('Ninguna tarjeta del Hub enlaza fuera del origen', info.links.every((h) => h.startsWith('./') || h.startsWith('/')), info.links.join(', '));
   await hub.click('#btn-settings'); await hub.waitForTimeout(300);
@@ -199,7 +199,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await mg.waitForTimeout(250);
   await mg.click('#ra-r-sheet-x');
 
-  // Ritmo v2.1: rol compartido, enlace a MG, calendario de Guardias y 49/49 pruebas (lo demás, en e2e_ritmo_v20.cjs)
+  // Ritmo v2.2: rol compartido, enlace a MG, calendario de Guardias y 50/50 pruebas (lo demás, en e2e_ritmo_v20.cjs)
   const ritmo = await page('/apps/ritmo/');
   const r = await ritmo.evaluate(async () => {
     const t = document.title;
@@ -213,7 +213,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ritmo.click('.dock-tab[data-view="viewGuardias"]');
   await ritmo.waitForSelector('#viewGuardias.active #monthGrid [data-pick-day]', { timeout: 4000 });
   await ritmo.click('.dock-tab[data-view="viewDay"]');
-  ok('Ritmo v2.1 abre con caches ritmo-v2.1, lee MG/Rol y pasa 49/49 pruebas', /Ritmo/.test(r.title) && r.cacheName === 'ritmo-v2.1' && r.self === '49/49' && /Repasar/.test(r.actsTxt), JSON.stringify(r));
+  ok('Ritmo v2.2 abre con caches ritmo-v2.2, lee MG/Rol y pasa 50/50 pruebas', /Ritmo/.test(r.title) && r.cacheName === 'ritmo-v2.2' && r.self === '50/50' && /Repasar/.test(r.actsTxt), JSON.stringify(r));
 
   const allCalls = JSON.parse(await (await fetch(PUENTE + '/__calls')).text());
   const calls = allCalls.map((c) => c.esp.trim());
@@ -235,16 +235,16 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.40', 'mg-assist-v1.26', 'urg-assist-v1.29', 'geri-assist-v1.31', 'anest-assist-v1.33', 'tyo-assist-v85', 'ritmo-v2.1'].every((k) => keys.includes(k)), keys.join(', '));
-  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v85')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.41', 'mg-assist-v1.27', 'urg-assist-v1.30', 'geri-assist-v1.32', 'anest-assist-v1.34', 'tyo-assist-v86', 'ritmo-v2.2'].every((k) => keys.includes(k)), keys.join(', '));
+  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v86')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v81: la caché tyo-assist-v81 contiene RACore, Escriba 1.2, RAStudyLink 1.0 y láminas del Atlas HD', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/tyo/atlas/garden-1.webp'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.length + ' entradas');
-  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.40')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-  ok('Hub: la caché v0.40 contiene RAPlans, diagnostico, CIE-10, Ritmo, Metrics, RAE2EE, RAVaultIDB, RACloud, RASync, RAClinic, RADGIS, RAFhirR4, RANom151, RARagSearch y RARagCalc', ['/core/ra-plans-1.0.js', '/diagnostico/', '/core/ra-cie10-1.0.js', '/core/ra-ritmo-1.0.js', '/core/ra-metrics-1.0.js', '/core/ra-e2ee-1.0.js', '/core/ra-vault-idb-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-sync-1.0.js', '/core/ra-clinic-1.0.js', '/core/ra-dgis-1.0.js', '/core/ra-fhir-r4-1.0.js', '/core/ra-nom151-1.0.js', '/core/ra-rag-search-1.0.js', '/core/ra-rag-calc-1.0.js'].every((p) => hubCieCache.includes(p)), hubCieCache.join(', '));
+  const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.41')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Hub: la caché v0.41 contiene RAPlans, diagnostico, CIE-10, Ritmo, Metrics, RAE2EE, RAVaultIDB, RACloud, RASync, RAClinic, RADGIS, RAFhirR4, RANom151, RARagSearch y RARagCalc', ['/core/ra-plans-1.0.js', '/diagnostico/', '/core/ra-cie10-1.0.js', '/core/ra-ritmo-1.0.js', '/core/ra-metrics-1.0.js', '/core/ra-e2ee-1.0.js', '/core/ra-vault-idb-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-sync-1.0.js', '/core/ra-clinic-1.0.js', '/core/ra-dgis-1.0.js', '/core/ra-fhir-r4-1.0.js', '/core/ra-nom151-1.0.js', '/core/ra-rag-search-1.0.js', '/core/ra-rag-calc-1.0.js'].every((p) => hubCieCache.includes(p)), hubCieCache.join(', '));
   // ORL, Oftalmo y Radio v1.0: tarjetas del Hub, apertura sin errores de JS y claves propias con prefijo
   await irA(hub, 'apps');
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.29', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.28', /Oftalmo Assist/], ['radio', 'radio-assist-v1.24', /Radio Assist/], ['derma', 'derma-assist-v1.21', /Derma Assist/], ['uci', 'uci-assist-v1.22', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.30', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.29', /Oftalmo Assist/], ['radio', 'radio-assist-v1.25', /Radio Assist/], ['derma', 'derma-assist-v1.22', /Derma Assist/], ['uci', 'uci-assist-v1.23', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -353,7 +353,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('Study con /core/** bloqueado: abre sin RACore ni errores de JS', stNoCore);
     await ctxStBlk.close();
   }
-  // ENARM Assist v1.24, banco, autodiagnóstico y práctica sin conexión.
+  // ENARM Assist v1.25, banco, autodiagnóstico y práctica sin conexión.
   ok('Hub muestra la tarjeta de ENARM Assist', /ENARM Assist/i.test(nuevas) && /Preparación ENARM/i.test(nuevas));
   {
     const enPage = await page('/apps/enarm/');
@@ -367,7 +367,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enDifCount = await enPage.evaluate(() => document.querySelectorAll('#f-dif [data-fd]').length);
     const enVolCount = await enPage.evaluate(() => document.querySelectorAll('#f-vol [data-fv]').length);
     const enHasQ = await enPage.evaluate(() => !!document.getElementById('f-q'));
-    ok('ENARM v1.24: autodiagnóstico 84/84 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '85/85' && enDifCount === 4 && enVolCount === 12 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
+    ok('ENARM v1.25: autodiagnóstico 85/85 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '86/86' && enDifCount === 4 && enVolCount === 12 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
     const enFoco = await enPage.evaluate(async () => {
       document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
       document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
@@ -386,8 +386,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.24')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM v1.24: caché enarm-v1.24 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds y 17 JSON (base + Vol. 1–10 y perlas)', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json', '/apps/enarm/data/vol1-enarm.json', '/apps/enarm/data/vol2-enarm.json', '/apps/enarm/data/vol3-enarm.json', '/apps/enarm/data/vol4-enarm.json', '/apps/enarm/data/vol5-enarm.json', '/apps/enarm/data/vol6-enarm.json', '/apps/enarm/data/vol7-enarm.json', '/apps/enarm/data/vol8-enarm.json', '/apps/enarm/data/vol9-enarm.json', '/apps/enarm/data/vol10-enarm.json', '/apps/enarm/data/srs-perlas-vol1-5.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.25')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('ENARM v1.25: caché enarm-v1.25 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds y 17 JSON (base + Vol. 1–10 y perlas)', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json', '/apps/enarm/data/vol1-enarm.json', '/apps/enarm/data/vol2-enarm.json', '/apps/enarm/data/vol3-enarm.json', '/apps/enarm/data/vol4-enarm.json', '/apps/enarm/data/vol5-enarm.json', '/apps/enarm/data/vol6-enarm.json', '/apps/enarm/data/vol7-enarm.json', '/apps/enarm/data/vol8-enarm.json', '/apps/enarm/data/vol9-enarm.json', '/apps/enarm/data/vol10-enarm.json', '/apps/enarm/data/srs-perlas-vol1-5.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }
@@ -409,20 +409,20 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enSucias = await enPage.evaluate(() => Object.keys(localStorage).filter((k) => /enarm/.test(k) && !k.startsWith('ra_v1_enarm_')));
     ok('ENARM no escribe claves fuera de ra_v1_enarm_*', enSucias.length === 0, enSucias.join(', '));
   }
-  // MIR Assist v1.9, tarjeta en Hub, autodiagnóstico y caché mir-v1.9 (index, esquema, núcleo y bancos), sin red y solo ra_v1_mir_*
+  // MIR Assist v1.10, tarjeta en Hub, autodiagnóstico y caché mir-v1.10 (index, esquema, núcleo y bancos), sin red y solo ra_v1_mir_*
   ok('Hub muestra la tarjeta de MIR Assist', /MIR Assist/i.test(nuevas) && /Preparación MIR/i.test(nuevas));
   {
     const mirPage = await page('/apps/mir/');
     await mirPage.waitForSelector('.nav-btn[data-tab="hoy"]', { timeout: 6000 });
     const mirInfo = await mirPage.evaluate(() => ({ title: document.title }));
-    ok('MIR v1.9 abre en apps/mir/', /MIR Assist/.test(mirInfo.title), JSON.stringify(mirInfo));
+    ok('MIR v1.10 abre en apps/mir/', /MIR Assist/.test(mirInfo.title), JSON.stringify(mirInfo));
     const mirSelf = await mirPage.evaluate(async () => { try { const r = await window.MIR_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('MIR v1.9 · autodiagnóstico 81/81 + integridad', mirSelf === '82/82', String(mirSelf));
+    ok('MIR v1.10 · autodiagnóstico 82/82 + integridad', mirSelf === '83/83', String(mirSelf));
     await mirPage.reload(); await mirPage.waitForTimeout(800);
     await mirPage.evaluate(() => navigator.serviceWorker.ready);
     await mirPage.waitForTimeout(600);
-    const mirCache = await mirPage.evaluate(async () => { try { return (await (await caches.open('mir-v1.9')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('MIR: caché mir-v1.9 con index, esquema, núcleo, ra-ds (escritorio) y bancos', ['/apps/mir/', '/apps/mir/mir-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ds-1.0.css', '/apps/mir/data/manifest-index.json', '/apps/mir/data/med.json', '/apps/mir/data/ritmos.json', '/apps/mir/data/analitica.json', '/apps/mir/data/consultas.json', '/apps/mir/data/exploracion.json', '/apps/mir/data/guardiamedica.json', '/apps/mir/data/bases.json', '/apps/mir/data/cirugia.json', '/apps/mir/data/sentidos.json', '/apps/mir/data/crecimiento.json', '/apps/mir/data/reproductiva.json', '/apps/mir/data/conducta.json', '/apps/mir/data/metodos.json', '/apps/mir/data/cardiopulmonar.json', '/apps/mir/data/digestivometabolico.json', '/apps/mir/data/sistemicas.json', '/apps/mir/data/clinicamedica.json', '/apps/mir/data/quirurgicas.json', '/apps/mir/data/especialidades.json', '/apps/mir/data/infancia.json', '/apps/mir/data/mujer.json', '/apps/mir/data/saludmental.json', '/apps/mir/data/epidemiologia.json', '/apps/mir/data/saludpublica.json', '/apps/mir/data/perlas-es.json'].every((x) => mirCache.includes(x) || mirCache.includes(x + 'index.html')), mirCache.join(', '));
+    const mirCache = await mirPage.evaluate(async () => { try { return (await (await caches.open('mir-v1.10')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('MIR: caché mir-v1.10 con index, esquema, núcleo, ra-ds (escritorio) y bancos', ['/apps/mir/', '/apps/mir/mir-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ds-1.0.css', '/apps/mir/data/manifest-index.json', '/apps/mir/data/med.json', '/apps/mir/data/ritmos.json', '/apps/mir/data/analitica.json', '/apps/mir/data/consultas.json', '/apps/mir/data/exploracion.json', '/apps/mir/data/guardiamedica.json', '/apps/mir/data/bases.json', '/apps/mir/data/cirugia.json', '/apps/mir/data/sentidos.json', '/apps/mir/data/crecimiento.json', '/apps/mir/data/reproductiva.json', '/apps/mir/data/conducta.json', '/apps/mir/data/metodos.json', '/apps/mir/data/cardiopulmonar.json', '/apps/mir/data/digestivometabolico.json', '/apps/mir/data/sistemicas.json', '/apps/mir/data/clinicamedica.json', '/apps/mir/data/quirurgicas.json', '/apps/mir/data/especialidades.json', '/apps/mir/data/infancia.json', '/apps/mir/data/mujer.json', '/apps/mir/data/saludmental.json', '/apps/mir/data/epidemiologia.json', '/apps/mir/data/saludpublica.json', '/apps/mir/data/perlas-es.json'].every((x) => mirCache.includes(x) || mirCache.includes(x + 'index.html')), mirCache.join(', '));
     await ctx.setOffline(true);
     let mirOff = 'sin datos';
     try { await mirPage.reload(); await mirPage.waitForTimeout(800); mirOff = await mirPage.evaluate(() => document.title); } catch (x) { mirOff = 'error: ' + x.message; }
@@ -442,7 +442,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const mirSucias = await mirPage.evaluate(() => Object.keys(localStorage).filter((k) => /(^|_)mir_/.test(k) && !k.startsWith('ra_v1_mir_')));
     ok('MIR no escribe claves fuera de ra_v1_mir_*', mirSucias.length === 0, mirSucias.join(', '));
   }
-  // USMLE Assist v1.13, tarjeta en Hub, autodiagnóstico y caché de ambos pasos, sin red y solo ra_v1_usmle_*
+  // USMLE Assist v1.14, tarjeta en Hub, autodiagnóstico y caché de ambos pasos, sin red y solo ra_v1_usmle_*
   ok('Hub muestra la tarjeta de USMLE Assist', /USMLE Assist/i.test(nuevas) && /Preparación USMLE/i.test(nuevas));
   {
     const usPage = await page('/apps/usmle/');
@@ -451,7 +451,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE v1.0 abre en apps/usmle/', /USMLE Assist/.test(usInfo.title), JSON.stringify(usInfo));
     await usPage.addLocatorHandler(usPage.locator('#sheet.open #sheet-x'), async (b) => { await b.click(); await usPage.waitForTimeout(200); });
     const usSelf = await usPage.evaluate(async () => { try { const r = await window.USMLE_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
-    ok('USMLE v1.13 · autodiagnóstico 84/84 + integridad', usSelf === '85/85', String(usSelf));
+    ok('USMLE v1.14 · autodiagnóstico 85/85 + integridad', usSelf === '86/86', String(usSelf));
     await usPage.evaluate(() => { const sx = document.getElementById('sheet-x'); const s = document.getElementById('sheet'); if (s && s.classList.contains('open') && sx) sx.click(); });
     await usPage.click('#tab-hoy [data-set-step="1"]');
     await usPage.waitForTimeout(200);
@@ -485,8 +485,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await usPage.reload(); await usPage.waitForTimeout(800);
     await usPage.evaluate(() => navigator.serviceWorker.ready);
     await usPage.waitForTimeout(600);
-    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.13')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('USMLE: caché usmle-v1.13 con index, esquema, núcleo, ra-ritmo, ra-ds (escritorio), step1.json y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/ckacute.json', '/apps/usmle/data/ckmedicine.json', '/apps/usmle/data/ckclinic.json', '/apps/usmle/data/ckpediatrics.json', '/apps/usmle/data/ckobstetrics.json', '/apps/usmle/data/ckpsychiatry.json', '/apps/usmle/data/cksurgery.json', '/apps/usmle/data/step1.json', '/apps/usmle/data/stepcardio.json', '/apps/usmle/data/stepvisceral.json', '/apps/usmle/data/stepdefense.json', '/apps/usmle/data/stepneuro.json', '/apps/usmle/data/stephormones.json', '/apps/usmle/data/stepfoundations.json', '/apps/usmle/data/stepvascular.json', '/apps/usmle/data/stepdigestion.json', '/apps/usmle/data/stepimmunity.json', '/apps/usmle/data/stepbrain.json', '/apps/usmle/data/stepstructure.json', '/apps/usmle/data/stepgrowth.json', '/apps/usmle/data/stepcommunity.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
+    const usCache = await usPage.evaluate(async () => { try { return (await (await caches.open('usmle-v1.14')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    ok('USMLE: caché usmle-v1.14 con index, esquema, núcleo, ra-ritmo, ra-ds (escritorio), step1.json y bancos', ['/apps/usmle/', '/apps/usmle/usmle-schema-1.0.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/usmle/data/manifest-index.json', '/apps/usmle/data/med.json', '/apps/usmle/data/ckacute.json', '/apps/usmle/data/ckmedicine.json', '/apps/usmle/data/ckclinic.json', '/apps/usmle/data/ckpediatrics.json', '/apps/usmle/data/ckobstetrics.json', '/apps/usmle/data/ckpsychiatry.json', '/apps/usmle/data/cksurgery.json', '/apps/usmle/data/step1.json', '/apps/usmle/data/stepcardio.json', '/apps/usmle/data/stepvisceral.json', '/apps/usmle/data/stepdefense.json', '/apps/usmle/data/stepneuro.json', '/apps/usmle/data/stephormones.json', '/apps/usmle/data/stepfoundations.json', '/apps/usmle/data/stepvascular.json', '/apps/usmle/data/stepdigestion.json', '/apps/usmle/data/stepimmunity.json', '/apps/usmle/data/stepbrain.json', '/apps/usmle/data/stepstructure.json', '/apps/usmle/data/stepgrowth.json', '/apps/usmle/data/stepcommunity.json', '/apps/usmle/data/perlas-us.json'].every((x) => usCache.includes(x) || usCache.includes(x + 'index.html')), usCache.join(', '));
     await ctx.setOffline(true);
     let usOff = 'sin datos';
     try { await usPage.reload(); await usPage.waitForTimeout(800); usOff = await usPage.evaluate(() => document.title); } catch (x) { usOff = 'error: ' + x.message; }
@@ -510,7 +510,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.26')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.27')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.2 .js y .css), RAStudyLink 1.0, la barra guiada (ra-pasos-1.0 .js y .css), plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-pasos-1.0.js', '/core/ra-pasos-1.0.css', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
@@ -541,15 +541,15 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.34', /Cx Assist/, '1.2'],
-    ['gyo', 'gyo-assist-v1.34', /GyO Assist/, '1.2'],
-    ['mi', 'mi-assist-v1.34', /MI Assist/, '1.2'],
-    ['pedi', 'pedi-assist-v1.38', /Pedi Assist/, '1.2'],
-    ['orl', 'orl-assist-v1.29', /ORL Assist/, '1.2'],
-    ['oftalmo', 'oftalmo-assist-v1.28', /Oftalmo Assist/, '1.2'],
-    ['radio', 'radio-assist-v1.24', /Radio Assist/, '1.2'],
-    ['derma', 'derma-assist-v1.21', /Derma Assist/, '1.2'],
-    ['uci', 'uci-assist-v1.22', /UCI Assist/, '1.2']
+    ['cx', 'cx-assist-v1.35', /Cx Assist/, '1.2'],
+    ['gyo', 'gyo-assist-v1.35', /GyO Assist/, '1.2'],
+    ['mi', 'mi-assist-v1.35', /MI Assist/, '1.2'],
+    ['pedi', 'pedi-assist-v1.39', /Pedi Assist/, '1.2'],
+    ['orl', 'orl-assist-v1.30', /ORL Assist/, '1.2'],
+    ['oftalmo', 'oftalmo-assist-v1.29', /Oftalmo Assist/, '1.2'],
+    ['radio', 'radio-assist-v1.25', /Radio Assist/, '1.2'],
+    ['derma', 'derma-assist-v1.22', /Derma Assist/, '1.2'],
+    ['uci', 'uci-assist-v1.23', /UCI Assist/, '1.2']
   ];
   const pagesA = {};
   for (const [id, cache, tit, sv] of extraA) {
@@ -585,10 +585,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.2.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.30', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.29', /Urg Assist/],
-    ['geri', 'geri-assist-v1.31', /Geri Assist/],
-    ['anest', 'anest-assist-v1.33', /Anest Assist/]
+    ['psiq', 'psiq-assist-v1.31', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.30', /Urg Assist/],
+    ['geri', 'geri-assist-v1.32', /Geri Assist/],
+    ['anest', 'anest-assist-v1.34', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
@@ -810,11 +810,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), null, { timeout: 60000 }).catch(() => {});
   const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
   const recFase4Ui = await recPage.evaluate(() => !!document.getElementById('modal-resultado') && !!document.getElementById('btn-exp-res') && !!document.querySelector('#exp-filter [data-efilt="resultado"]') && !!document.getElementById('px-anafilaxia-bl'));
-  ok('Recetario v1.65: 65 plantillas, Expediente Fase 1–4 (#modal-resultado) y 173/173 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /173\/173 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
+  ok('Recetario v1.66: 65 plantillas, Expediente Fase 1–4 (#modal-resultado) y 174/174 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 7 && tplTyoN.n === 7 && /174\/174 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
   await recPage.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready).catch(() => {});
   await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.65')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.66')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: su caché incluye el módulo FHIR R4 y activos clínicos', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-fhir-r4-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
@@ -1276,7 +1276,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     }
     const cacheT3 = await hub.evaluate(async () => {
       const checks = [];
-      for (const cn of ['mi-assist-v1.34', 'cx-assist-v1.34', 'derma-assist-v1.21', 'uci-assist-v1.22']) {
+      for (const cn of ['mi-assist-v1.35', 'cx-assist-v1.35', 'derma-assist-v1.22', 'uci-assist-v1.23']) {
         try {
           const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
           checks.push(['/core/ra-hc-1.0.js', '/core/ra-hc-ui-1.0.js', '/core/ra-hc-ui-1.0.css'].every((a) => ps.includes(a)));
@@ -1335,7 +1335,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
           return ['/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => ps.includes(a));
         } catch (_) { return false; }
       };
-      return (await check('mi-assist-v1.34')) && (await check('cx-assist-v1.34'));
+      return (await check('mi-assist-v1.35')) && (await check('cx-assist-v1.35'));
     });
     await tyo.evaluate(() => {
       const t = document.querySelector('[data-tab="tab-notas"]');
@@ -1356,17 +1356,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.12, MI v1.22 y Cx v1.22; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
 
     const slRestApps = [
-      ['gyo', 'gyo-assist-v1.34', pagesA.gyo],
-      ['pedi', 'pedi-assist-v1.38', pagesA.pedi],
-      ['orl', 'orl-assist-v1.29', pagesA.orl],
-      ['oftalmo', 'oftalmo-assist-v1.28', pagesA.oftalmo],
-      ['radio', 'radio-assist-v1.24', pagesA.radio],
-      ['derma', 'derma-assist-v1.21', pagesA.derma],
-      ['uci', 'uci-assist-v1.22', pagesA.uci],
-      ['psiq', 'psiq-assist-v1.30', pages5.psiq],
-      ['geri', 'geri-assist-v1.31', pages5.geri],
-      ['anest', 'anest-assist-v1.33', pages5.anest],
-      ['urg', 'urg-assist-v1.29', pages5.urg]
+      ['gyo', 'gyo-assist-v1.35', pagesA.gyo],
+      ['pedi', 'pedi-assist-v1.39', pagesA.pedi],
+      ['orl', 'orl-assist-v1.30', pagesA.orl],
+      ['oftalmo', 'oftalmo-assist-v1.29', pagesA.oftalmo],
+      ['radio', 'radio-assist-v1.25', pagesA.radio],
+      ['derma', 'derma-assist-v1.22', pagesA.derma],
+      ['uci', 'uci-assist-v1.23', pagesA.uci],
+      ['psiq', 'psiq-assist-v1.31', pages5.psiq],
+      ['geri', 'geri-assist-v1.32', pages5.geri],
+      ['anest', 'anest-assist-v1.34', pages5.anest],
+      ['urg', 'urg-assist-v1.30', pages5.urg]
     ];
     const studyRestMounted = {};
     for (const [id, , pg] of slRestApps) {

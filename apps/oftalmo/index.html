@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Oftalmo Assist v1.28 · Tema "Base44" (Núcleo Resident Assist)
+       Oftalmo Assist v1.29 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -672,7 +672,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Oftalmología</span>
-        <h1>Oftalmo Assist <span class="spec-pill">v1.28</span></h1>
+        <h1>Oftalmo Assist <span class="spec-pill">v1.29</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -727,7 +727,7 @@
         </div>
 
         <button type="button" class="hero-card no-print" id="hero-banner-nota" data-mod="home-hero">
-          <span class="tag tag-gold">ACCIÓN RÁPIDA</span> <span class="tag">NOM-004</span>
+          <span class="tag tag-gold">Acción rápida</span> <span class="tag">NOM-004</span>
           <span class="hero-title">Nueva nota médica o dictado</span>
           <span class="hero-desc">Consulta externa, urgencias oftalmológicas o referencia con auditoría local y pulido IA opcional.</span>
         </button>
@@ -1042,7 +1042,7 @@
     <section id="tab-rx" class="tab-panel">
       <div class="band band-hero">
         <span class="tag tag-gold tag-badge"><svg class="ic"><use href="#i-shield"/></svg>Protocolos Oftalmo · Art. 29–30 RIS · Offline</span>
-        <h2 class="page-title">Dosis y recetas,<br /><span class="gold-text">con máximo y ajuste</span></h2>
+        <h2 class="page-title">Dosis y recetas, <br /><span class="gold-text">con máximo y ajuste</span></h2>
         <p class="page-sub">Cada fármaco muestra dosis, máximo, ajuste pediátrico y renal. Lo no verificado dice «POR PRECISAR».</p>
       </div>
 
@@ -1084,7 +1084,7 @@
         </div>
 
         <div class="card" style="margin-top:14px">
-          <div class="card-head"><h3 class="h-sm" id="rx-active-title">Conjuntivitis viral</h3><span class="tag tag-gold">PROTOCOLO</span></div>
+          <div class="card-head"><h3 class="h-sm" id="rx-active-title">Conjuntivitis viral</h3><span class="tag tag-gold">Protocolo</span></div>
           <div id="rx-alerts"></div>
           <div class="output-box" id="rx-output"></div>
           <div class="btn-duo no-print">
@@ -1095,7 +1095,7 @@
 
         <!-- RECETA MÉDICA ART. 29-30 RIS -->
         <div class="card" style="margin-top:14px">
-          <div class="card-head"><h3 class="h-sm">2. Receta médica para el paciente</h3><span class="tag">ART. 29–30 RIS</span></div>
+          <div class="card-head"><h3 class="h-sm">2. Receta médica para el paciente</h3><span class="tag">RIS art. 29–30</span></div>
           <p class="cfg-help">Solo fármacos de uso ambulatorio. Los de urgencias (IV, uso en consulta) se indican en la guía, no en la receta.</p>
           <label class="field">Diagnóstico en receta<input type="text" id="rx-receta-diag" placeholder="Ej. Conjuntivitis bacteriana aguda" /></label>
           <div id="rx-receta-alerts"></div>
@@ -1140,7 +1140,7 @@
     <section id="tab-notas" class="tab-panel">
       <div class="band band-hero">
         <span class="tag tag-gold tag-badge"><svg class="ic"><use href="#i-shield"/></svg>NOM-004-SSA3-2012 · LFPDPPP Local</span>
-        <h2 class="page-title">Notas médicas,<br /><span class="gold-text">listas al expediente</span></h2>
+        <h2 class="page-title">Notas médicas, <br /><span class="gold-text">listas al expediente</span></h2>
         <p class="page-sub">Dicta o toca frases rápidas, estructura offline con auditoría de faltantes o pule con tu Puente IA.</p>
       </div>
 
@@ -1255,7 +1255,7 @@
         <!-- 5.1 ESTUDIOS: LABS OFFLINE + VISION IA -->
         <div id="more-panel-estudios">
           <div class="card">
-            <div class="card-head"><h3><svg class="ic gold"><use href="#i-flask"/></svg>Laboratorios (arteritis y esteroide)</h3><span class="tag">OFFLINE</span></div>
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-flask"/></svg>Laboratorios (arteritis y esteroide)</h3><span class="tag">Sin internet</span></div>
             <div class="grid-2">
               <label class="field">Edad (años)<input type="number" id="lab-edad" step="1" placeholder="65" /></label>
               <label class="field">Sexo<span class="select-wrap"><select id="lab-sexo"><option value="">--</option><option value="M">Masculino</option><option value="F">Femenino</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1273,7 +1273,7 @@
           </div>
 
           <div class="card" data-mod="ia-vision">
-            <div class="card-head"><h3><svg class="ic gold"><use href="#i-camera"/></svg>Vision IA (Ojo / Fondo de ojo / Labs)</h3><span class="tag tag-gold">CANDADOS JS</span></div>
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-camera"/></svg>Vision IA (Ojo / Fondo de ojo / Labs)</h3><span class="tag tag-gold">Candados de seguridad</span></div>
             <p class="cfg-help">La foto no debe incluir nombre, expediente, CURP, NSS, fecha de nacimiento, teléfono, código de barras o QR. Al elegirla podrás recortarla; se envía solo el recorte, sin EXIF/GPS.</p>
             <label class="field">Tipo de imagen
               <span class="select-wrap"><select id="vision-mode"><option value="ant">Segmento anterior / ojo rojo (descripción orientativa)</option><option value="fo">Fondo de ojo (descripción orientativa)</option><option value="lab">Hoja de laboratorios (OCR → alertas)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span>
@@ -1343,7 +1343,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Oftalmo Assist v1.28</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Oftalmo Assist v1.29</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1423,7 +1423,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.28</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.29</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1463,8 +1463,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="selftest-title">Autodiagnóstico determinístico (103 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (103)</button>
+        <h4 id="selftest-title">Autodiagnóstico determinístico (104 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (104)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1581,7 +1581,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → OFTALMO ASSIST)
       ======================================================= */
-      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.28", prefix: "ra_v1_" };
+      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.29", prefix: "ra_v1_" };
       const BRIDGE_SPECIALTY = "oftalmologia";
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";

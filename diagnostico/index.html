@@ -404,6 +404,11 @@
         });
       }
 
+      /** Antes de contestar solo se ve el área («Abdomen agudo»): el tema completo («… · Apendicitis aguda») regalaba la respuesta. */
+      function temaTag(c, abierto) {
+        var area = c.subtema.indexOf(" · ") > 0 ? c.subtema.split(" · ")[0] : "", tema = abierto ? c.subtema : area;
+        return tema ? '<span class="tag">' + esc(tema) + "</span>" : "";
+      }
       function renderQuestion() {
         var stage = $("diag-stage");
         var resBox = $("diag-result");
@@ -427,7 +432,7 @@
         h += '  <div class="q-tags">';
         h += '    <span class="tag tag-gold">Pregunta ' + (state.idx + 1) + ' de ' + total + '</span>';
         h += '    <span class="tag">' + esc(item.areaLabel) + '</span>';
-        h += '    <span class="tag">' + esc(item.caso.subtema) + '</span>';
+        h += '    ' + temaTag(item.caso, answered);
         h += '  </div>';
                 h += '</div>';
         h += '<div class="progress-bar"><i style="width:' + pctDone + '%"></i></div>';

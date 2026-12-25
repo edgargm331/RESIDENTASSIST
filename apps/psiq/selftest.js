@@ -642,7 +642,8 @@ window.RA_SELFTEST["psiq"] = function (__raAmbito) {
             const nota = document.getElementById("nota-output");
             return ciwa.length === 10 && cows.length === 11 && ciwa.every(nombrado) && cows.every(nombrado) && !!nota && nota.getAttribute("aria-label") === "Nota clínica generada";
           }],
-          ["v1.30 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const s = document.querySelector("img.brand-mark"); const marca = !!s && s.getAttribute("src") === "./icon.svg"; const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; }]
+          ["v1.30 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const s = document.querySelector("img.brand-mark"); const marca = !!s && s.getAttribute("src") === "./icon.svg"; const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; }],
+          ["v1.31 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas", () => { const s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); }]
       ];
         return tests;
   }

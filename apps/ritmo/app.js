@@ -1,9 +1,9 @@
-// Ritmo v2.1 — el planificador de guardia de Resident Assist (residentassist.app/apps/ritmo/)
+// Ritmo v2.2 — el planificador de guardia de Resident Assist (residentassist.app/apps/ritmo/)
 // motor.js: la lógica sin pantalla · app.js: estado, Hoy, Rutinas y Enfoque · vistas.js: Semana, Guardias, Avances, Ajustes y hojas.
 // app.js pinta Hoy en cuanto llega; vistas.js entra después y termina el arranque (así la primera visita se ve antes).
 const $ = s => document.querySelector(s);
 
-const RITMO_CFG = { version: '2.1', cacheName: 'ritmo-v2.1' };
+const RITMO_CFG = { version: '2.2', cacheName: 'ritmo-v2.2' };
 const RAR = (window.RARitmo && typeof window.RARitmo.actsDelDia === 'function') ? window.RARitmo : null;
 const M = window.RitmoMotor;
 window.RITMO_CFG = RITMO_CFG;

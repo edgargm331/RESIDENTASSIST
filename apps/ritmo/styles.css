@@ -58,10 +58,11 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+button, input, select, textarea { font-family: inherit; } /* sin esto, los números de los botones salían en Arial */
 
 .hidden { display: none !important; }
 .spacer { flex: 1; }
-.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem !important; }
+.mono { font-variant-numeric: tabular-nums; font-size: 0.8rem !important; }
 
 .ic {
   width: 18px;
@@ -1967,3 +1968,19 @@ input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-dat
 .eyebrow { letter-spacing: 0.08em; }
 .dock-tab { font-size: 10.5px; letter-spacing: 0; }
 :root:not(.dark) .act-check:hover { color: var(--accent-fg); }
+
+/* v2.2 · Marca 2.1: una sola voz. Etiquetas sin mayúsculas forzadas, superficies lisas y un solo oro por pantalla (el botón +) */
+.eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.eyebrow::first-letter { text-transform: uppercase; }
+.now-badge { font-size: 11.5px; font-weight: 650; letter-spacing: 0; text-transform: none; }
+.stat-label { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.wd-dow { font-size: 10px; font-weight: 600; letter-spacing: 0; }
+.now-card { background: color-mix(in srgb, var(--nc, #8a6218) 58%, #14110b); box-shadow: none; }
+.now-blob-1, .now-blob-2 { display: none; }
+.btn-primary, .dock-tab.active, .btn-focus-main, .apply-pill, .act-card.done .act-check { box-shadow: none; }
+.dock-tab.active { background: var(--accent); color: var(--accent-fg); }
+.empty-badge { background: var(--accent); }
+.toast { left: 16px; right: 16px; width: fit-content; max-width: min(440px, calc(100vw - 32px)); margin: 0 auto; border-radius: 18px; transform: translateY(10px); }
+.toast.show { transform: none; }
+/* Cifras que alinean solo en cronómetros; en horas y fechas, el espaciado natural */
+.pr-label, .wd-num, .now-time, .now-meta, .act-meta, .act-meta-item, .sem-eje, .sem-fecha span, .sem-total b, .sem-total small, .horas-lista b, .m-cell, .habito-n b, .stat-value { font-variant-numeric: normal; }

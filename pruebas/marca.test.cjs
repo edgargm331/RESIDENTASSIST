@@ -74,3 +74,38 @@ test("vistas previas al compartir de 1200×630 y ligeras", () => {
   for (const f of ["img/og-residentassist.png", "img/og-las-5.png"]) { assert.deepEqual(medida(f).slice(0, 2), [1200, 630], f); assert.ok(fs.statSync(path.join(RAIZ, f)).size < 300 * 1024, f); }
   assert.match(lee("diagnostico/index.html"), /og-las-5\.png/); assert.match(lee("inicio/index.html"), /og-residentassist\.png/);
 });
+
+/* ------------------------------------------------------------------ Marca 2.1 · una sola voz */
+/** Caracteres que trae un woff2, sin librerías: descomprime y lee su tabla cmap (formatos 4 y 12). */
+function letrasDe(f) {
+  const b = fs.readFileSync(path.join(RAIZ, f)); assert.equal(b.toString("latin1", 0, 4), "wOF2", f);
+  let p = 48; const tablas = [], n = b.readUInt16BE(12), base128 = () => { let v = 0, x; do { x = b[p++]; v = v * 128 + (x & 127); } while (x & 128); return v; };
+  for (let i = 0; i < n; i++) { const fl = b[p++], id = fl & 63, ver = fl >> 6; let tag = id === 63 ? b.toString("latin1", p, (p += 4)) : id; const largo = base128(), glifos = tag === 10 || tag === 11; tablas.push([tag, (glifos ? ver === 0 : ver !== 0) ? base128() : largo]); }
+  const d = require("zlib").brotliDecompressSync(b.subarray(p, p + b.readUInt32BE(20))); let o = 0; for (const [tag, l] of tablas) { if (tag === 0) break; o += l; }
+  const c = d.subarray(o), sale = new Set();
+  for (let i = 0; i < c.readUInt16BE(2); i++) {
+    const s = c.subarray(c.readUInt32BE(4 + i * 8 + 4)), fmt = s.readUInt16BE(0);
+    if (fmt === 4) { const k = s.readUInt16BE(6) / 2; for (let j = 0; j < k; j++) { const fin = s.readUInt16BE(14 + j * 2), ini = s.readUInt16BE(16 + k * 2 + j * 2); for (let u = ini; u <= fin && u < 0xffff; u++) sale.add(u); } }
+    else if (fmt === 12) for (let j = 0; j < s.readUInt32BE(12); j++) for (let u = s.readUInt32BE(16 + j * 12); u <= s.readUInt32BE(20 + j * 12); u++) sale.add(u);
+  }
+  return sale;
+}
+
+test("Marca 2.1: la letra de la app trae los símbolos clínicos (≥ sale más de mil veces y antes lo pintaba otra letra)", () => {
+  const texto = letrasDe("fonts/commissioner.woff2"), titulo = letrasDe("fonts/crimson-pro.woff2"), falta = (s, x) => [...x].filter((c) => !s.has(c.codePointAt(0))).join("");
+  assert.equal(falta(texto, "≥≤≈≠±×÷−→←↑↓↔₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁺⁻αβγΔµμ½°✓✗áéíóúüñ¿¡«»–—…"), ""); assert.equal(falta(titulo, "≥≤±×₂₃₄⁺⁻Δ½°✓áéíóúüñ¿¡«»–—"), "");
+  for (const f of ["commissioner", "crimson-pro"]) assert.ok(fs.statSync(path.join(RAIZ, "fonts", f + ".woff2")).size < 60 * 1024, f + " debe seguir ligera");
+});
+
+test("Marca 2.1: ni letra de máquina ni mayúsculas forzadas en la capa común, y Ritmo hereda la letra en sus botones", () => {
+  const ds = lee("core/ra-ds-1.0.css"); assert.match(ds, /body:not\(\.ra-ritmo\) \{ --mono: var\(--font\); \}/); assert.match(ds, /\.mini-label[\s\S]{0,700}text-transform: none;/);
+  const r = lee("apps/ritmo/styles.css"); assert.match(r, /button, input, select, textarea \{ font-family: inherit; \}/); assert.ok(!/monospace/.test(r));
+});
+
+test("Marca 2.1: textos bien escritos en las pantallas (sin «,seguras» pegado ni rótulos técnicos)", () => {
+  for (const id of APPS) {
+    const h = lee("apps/" + id + "/index.html");
+    assert.ok(!/[,;]<br ?\/?><span class="gold-text">/.test(h), id + ": falta un espacio antes del salto (en el teléfono el salto no se ve)");
+    assert.ok(!/>(?:CANDADOS JS|OFFLINE|ACCIÓN RÁPIDA|PROTOCOLO)</.test(h), id);
+  }
+});

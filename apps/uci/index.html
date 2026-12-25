@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       UCI Assist v1.22 · Tema "Base44" (Núcleo Resident Assist)
+       UCI Assist v1.23 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -646,7 +646,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · UCI</span>
-        <h1>UCI Assist <span class="spec-pill">UCI · v1.22</span></h1>
+        <h1>UCI Assist <span class="spec-pill">UCI · v1.23</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -702,7 +702,7 @@
         </div>
 
         <button type="button" class="hero-card no-print" id="hero-banner-nota" data-mod="home-hero">
-          <span class="tag tag-gold">ACCIÓN RÁPIDA</span> <span class="tag">NOM-004</span>
+          <span class="tag tag-gold">Acción rápida</span> <span class="tag">NOM-004</span>
           <span class="hero-title">Nueva nota médica o dictado</span>
           <span class="hero-desc">Evolución de UCI por sistemas, ingreso, interconsulta o traslado con auditoría local y pulido IA opcional.</span>
         </button>
@@ -837,7 +837,7 @@
         <!-- 3. FUNCIÓN RENAL (ajuste de dosis; ADULTO + SCHWARTZ PEDIÁTRICO) -->
         <div id="calc-renal" class="calc-panel">
           <div class="card">
-            <div class="card-head"><h3><svg class="ic gold"><use href="#i-activity"/></svg>Función Renal</h3><span class="tag">ADULTO</span></div>
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-activity"/></svg>Función Renal</h3><span class="tag">Adulto</span></div>
             <div class="inset">
               <div class="grid-2">
                 <label class="field">Edad (años)<input type="number" id="ren-edad" inputmode="decimal" min="0.5" max="110" step="1" placeholder="55" /></label>
@@ -937,7 +937,7 @@
           <label class="field">Fármaco<span class="select-wrap"><select id="inf-drug"></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
           <div class="seg seg-2 no-print" id="inf-mode" style="margin-top:12px"><button type="button" class="active" data-imode="dose">Dosis → mL/h</button><button type="button" data-imode="ml">mL/h → dosis</button></div>
           <div class="inset"><div class="grid-2"><label class="field" id="inf-peso-wrap">Peso real (kg)<input type="number" id="inf-peso" inputmode="decimal" step="0.5" placeholder="70" /></label><label class="field"><span id="inf-val-lbl">Dosis</span><input type="number" id="inf-val" inputmode="decimal" step="any" placeholder="0.1" /></label></div></div>
-          <details class="acc acc-card no-print" open><summary><span><strong>Dilución</strong> <small id="inf-dil-sum" style="color:var(--muted)"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></summary><div class="acc-body"><p class="cfg-help">La dilución es editable y se guarda en este teléfono (sin datos del paciente). Revisa siempre la que usa tu hospital.</p><div class="grid-2"><label class="field">Cantidad (<span id="inf-amt-u">mg</span>)<input type="number" id="inf-amt" inputmode="decimal" step="any" /></label><label class="field">Volumen total (mL)<input type="number" id="inf-vol" inputmode="decimal" step="any" /></label></div><div class="preset-row" id="inf-presets"></div><button type="button" class="btn btn-secondary btn-sm" id="btn-inf-reset"><svg class="ic"><use href="#i-refresh"/></svg>Restablecer dilución</button></div></details>
+          <details class="acc acc-card no-print" open><summary><span><strong>Dilución</strong> <small id="inf-dil-sum" style="color:var(--muted)"></small></span><svg class="ic chev"><use href="#i-chevron"/></svg></summary><div class="acc-body"><p class="cfg-help">La dilución es editable y se guarda en este teléfono (sin datos del paciente). Revisa siempre la que usa tu hospital.</p><div class="grid-2"><label class="field"><span>Cantidad (<span id="inf-amt-u">mg</span>)</span><input type="number" id="inf-amt" inputmode="decimal" step="any" /></label><label class="field">Volumen total (mL)<input type="number" id="inf-vol" inputmode="decimal" step="any" /></label></div><div class="preset-row" id="inf-presets"></div><button type="button" class="btn btn-secondary btn-sm" id="btn-inf-reset"><svg class="ic"><use href="#i-refresh"/></svg>Restablecer dilución</button></div></details>
           <div class="metric-row"><div class="metric-box"><div class="metric-label" id="inf-m1-l">mL/h</div><div class="metric-val" id="inf-m1">--</div><div class="metric-sub" id="inf-m1-s">velocidad de bomba</div></div><div class="metric-box"><div class="metric-label">Concentración</div><div class="metric-val" id="inf-conc" style="font-size:20px">--</div><div class="metric-sub" id="inf-abs">dosis absoluta</div></div></div>
           <div id="inf-res"></div>
           <div class="btn-stack"><button type="button" class="btn btn-primary btn-lg" id="btn-inf-note"><svg class="ic"><use href="#i-clip"/></svg>Copiar a la nota</button></div>
@@ -952,7 +952,7 @@
     <section id="tab-notas" class="tab-panel">
       <div class="band band-hero">
         <span class="tag tag-gold tag-badge"><svg class="ic"><use href="#i-shield"/></svg>NOM-004-SSA3-2012 · NOM-025-SSA3-2013 · LFPDPPP local</span>
-        <h2 class="page-title">Notas médicas,<br /><span class="gold-text">listas al expediente</span></h2>
+        <h2 class="page-title">Notas médicas, <br /><span class="gold-text">listas al expediente</span></h2>
         <p class="page-sub">Dicta o toca frases rápidas, estructura offline con auditoría de faltantes o pule con tu Puente IA.</p>
       </div>
 
@@ -1199,7 +1199,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>UCI Assist v1.22</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>UCI Assist v1.23</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1267,7 +1267,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.22</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.23</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1307,8 +1307,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (108 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (108)</button>
+        <h4>Autodiagnóstico determinístico (109 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (109)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1410,7 +1410,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → UCI ASSIST)
       ======================================================= */
-      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.22", prefix: "ra_v1_" };
+      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.23", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }

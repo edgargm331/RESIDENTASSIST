@@ -26,7 +26,7 @@
   </script>
   <style>
     /* =======================================================
-       Cx Assist v1.34 · Tema "Base44" (Núcleo Resident Assist)
+       Cx Assist v1.35 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -666,7 +666,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Guardia Cirugía General</span>
-        <h1>Cx Assist <span class="spec-pill">CX · v1.34</span></h1>
+        <h1>Cx Assist <span class="spec-pill">CX · v1.35</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -721,7 +721,7 @@
         </div>
 
         <button type="button" class="hero-card no-print" id="hero-banner-nota" data-mod="home-hero">
-          <span class="tag tag-gold">ACCIÓN RÁPIDA</span> <span class="tag">NOM-004</span>
+          <span class="tag tag-gold">Acción rápida</span> <span class="tag">NOM-004</span>
           <span class="hero-title">Nota preop, postqx o evolución</span>
           <span class="hero-desc">Dictado rápido y 8 formatos NOM-004 (incluye conteo de gasas 8.8.7 y piezas a patología 8.8.15).</span>
         </button>
@@ -777,7 +777,7 @@
         <!-- 1. FUNCIÓN RENAL -->
         <div id="calc-renal" class="calc-panel active">
           <div class="card">
-            <div class="card-head"><h3><svg class="ic gold"><use href="#i-activity"/></svg>Función Renal</h3><span class="tag">ADULTO + PED</span></div>
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-activity"/></svg>Función Renal</h3><span class="tag">Adulto + Ped</span></div>
             <div class="inset">
               <div class="grid-2">
                 <label class="field">Edad (años)<input type="number" id="ren-edad" inputmode="decimal" min="0.5" max="110" step="1" placeholder="52" /></label>
@@ -1245,7 +1245,7 @@
     <section id="tab-rx" class="tab-panel">
       <div class="band band-hero">
         <span class="tag tag-gold tag-badge"><svg class="ic"><use href="#i-shield"/></svg>Protocolos Cirugía General · Art. 29–30 RIS</span>
-        <h2 class="page-title">Protocolos y recetas,<br /><span class="gold-text">ajustados al paciente</span></h2>
+        <h2 class="page-title">Protocolos y recetas, <br /><span class="gold-text">ajustados al paciente</span></h2>
         <p class="page-sub">Profilaxis quirúrgica, sepsis abdominal, vía biliar, tromboprofilaxis, ERAS y receta de egreso con candados renales y de alergia.</p>
       </div>
 
@@ -1282,7 +1282,7 @@
         </div>
 
         <div class="card" style="margin-top:14px">
-          <div class="card-head"><h3 class="h-sm" id="rx-active-title">Profilaxis Antibiótica Quirúrgica</h3><span class="tag tag-gold">PROTOCOLO</span></div>
+          <div class="card-head"><h3 class="h-sm" id="rx-active-title">Profilaxis Antibiótica Quirúrgica</h3><span class="tag tag-gold">Protocolo</span></div>
           <div id="rx-extra-prof" class="checks">
             <label class="check-pill"><input type="checkbox" id="rx-prof-colon" /> Cirugía colorrectal / apéndice (añadir Metronidazol)</label>
           </div>
@@ -1302,7 +1302,7 @@
 
         <!-- RECETA MÉDICA ART. 29-30 RIS -->
         <div class="card" style="margin-top:14px">
-          <div class="card-head"><h3 class="h-sm">2. Receta de egreso / consulta</h3><span class="tag">ART. 29–30 RIS</span></div>
+          <div class="card-head"><h3 class="h-sm">2. Receta de egreso / consulta</h3><span class="tag">RIS art. 29–30</span></div>
           <p class="cfg-help">Validación automática de tope diario, duplicidad de AINEs, alergias, TFG, embarazo y separación de controlados Grupo II (tramadol) con cantidad en letra.</p>
           <label class="field">Diagnóstico en receta<input type="text" id="rx-receta-diag" placeholder="Ej. Postoperado de colecistectomía laparoscópica" /></label>
           <div id="rx-receta-alerts"></div>
@@ -1349,7 +1349,7 @@
     <section id="tab-notas" class="tab-panel">
       <div class="band band-hero">
         <span class="tag tag-gold tag-badge"><svg class="ic"><use href="#i-shield"/></svg>NOM-004-SSA3-2012 · Notas Quirúrgicas</span>
-        <h2 class="page-title">Notas quirúrgicas,<br /><span class="gold-text">listas al expediente</span></h2>
+        <h2 class="page-title">Notas quirúrgicas, <br /><span class="gold-text">listas al expediente</span></h2>
         <p class="page-sub">Ingreso, Evolución, Preoperatoria (8.5), Postquirúrgica (8.8 con conteo de gasas), Alta, Interconsulta y Referencia.</p>
       </div>
 
@@ -1521,7 +1521,7 @@
         <!-- 5.1 ESTUDIOS: LABS QUIRÚRGICOS + VISION IA -->
         <div id="more-panel-estudios">
           <div class="card">
-            <div class="card-head"><h3><svg class="ic gold"><use href="#i-flask"/></svg>Laboratorios quirúrgicos</h3><span class="tag">OFFLINE</span></div>
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-flask"/></svg>Laboratorios quirúrgicos</h3><span class="tag">Sin internet</span></div>
             <div class="grid-2">
               <label class="field">Hb (g/dL)<input type="number" id="lab-hb" step="0.1" placeholder="12.8" /></label>
               <label class="field">Plt (×10³/µL)<input type="number" id="lab-plt" step="1" placeholder="210" /></label>
@@ -1544,7 +1544,7 @@
           </div>
 
           <div class="card" data-mod="ia-vision">
-            <div class="card-head"><h3><svg class="ic gold"><use href="#i-camera"/></svg>Vision IA (Labs / Rx Abdomen / TC)</h3><span class="tag tag-gold">CANDADOS JS</span></div>
+            <div class="card-head"><h3><svg class="ic gold"><use href="#i-camera"/></svg>Vision IA (Labs / Rx Abdomen / TC)</h3><span class="tag tag-gold">Candados de seguridad</span></div>
             <p class="cfg-help">La foto no debe incluir nombre, expediente, CURP, NSS, fecha de nacimiento, teléfono, código de barras o QR. Al elegirla podrás recortarla; se envía solo el recorte, sin EXIF/GPS. Distingue aire libre subdiafragmático/neumatosis de gas intraluminal fisiológico.</p>
             <label class="field">Tipo de estudio
               <span class="select-wrap"><select id="vision-mode"><option value="lab">Hoja de laboratorios (OCR → alertas)</option><option value="rx_abd">Rx de abdomen / tórax en pie (niveles, aire libre)</option><option value="tc_abd">Corte de TC abdominal (descripción orientativa)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span>
@@ -1613,7 +1613,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Cx Assist v1.34</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Cx Assist v1.35</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico quirúrgico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1687,7 +1687,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.34</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.35</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1727,8 +1727,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (91 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (91)</button>
+        <h4>Autodiagnóstico determinístico (92 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (92)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1845,7 +1845,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → CX ASSIST)
       ======================================================= */
-      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.34", prefix: "ra_v1_" };
+      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.35", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }

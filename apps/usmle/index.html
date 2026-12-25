@@ -380,7 +380,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.13</span></h1>
+        <h1>USMLE Assist <span class="spec-pill" id="ver-pill">v1.14</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para tu examen">—</button>
@@ -503,9 +503,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (84 pruebas)</h4>
+              <h4>Autodiagnóstico (85 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, los bloques con candado, la bolsa de descanso, la calificación, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (84)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (85)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -513,7 +513,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.13</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>USMLE Assist <span id="about-ver">v1.14</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original en inglés con referencias de ciencias básicas y guías clínicas de EE. UU. No sustituye el juicio clínico. No está afiliado ni avalado por la FSMB ni el NBME (USMLE® es marca registrada de ambos). Las preguntas son originales: no provienen del examen real ni de bancos comerciales. Los bancos se encuentran en revisión clínica. Las referencias externas requieren conexión.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -527,7 +527,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">USMLE Assist v1.13 · Offline · Bancos en revisión clínica</div>
+    <div class="app-foot">USMLE Assist v1.14 · Offline · Bancos en revisión clínica</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -660,7 +660,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const USMLE_CFG = { id: "usmle", version: "1.13", cacheName: "usmle-v1.13", prefix: "ra_v1_usmle_", tests: 84, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
+    const USMLE_CFG = { id: "usmle", version: "1.14", cacheName: "usmle-v1.14", prefix: "ra_v1_usmle_", tests: 85, nuevasPorDia: 15, minPorBloque: 30, porBloque: 20 };
     window.USMLE_CFG = USMLE_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.USMLESchema || null;
@@ -1271,8 +1271,8 @@
       const ses = leerSesion();
       h += '<button type="button" class="ra-start" id="btn-estudiar"><b>Estudiar ahora</b><span>' + (venc ? plural(venc, "perla vencida", "perlas vencidas") + " por repasar" : "10 preguntas mezcladas con explicación") + "</span></button>";
       if (ses) { const sx = sesionTxt(ses); h += '<button type="button" class="ra-cont" data-continuar="1"><span class="ra-cont-main"><span class="ra-cont-k">Continuar donde me quedé</span><span class="ra-cont-t">' + esc(sx.t) + '</span><span class="ra-cont-s">' + esc(sx.s) + '</span></span><svg class="ic gold"><use href="#i-right"/></svg></button>'; }
-      h += '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">RACHA</span><span class="kpi-num">' + rch + '</span><span class="kpi-lbl">' + (rch === 1 ? "día seguido" : "días seguidos") + '</span></div>' +
-        '<div class="kpi-card" style="width:100%"><span class="q-meta">HOY</span><span class="kpi-num">' + hech + '<small style="font-size:14px;color:var(--muted)"> / ' + p.meta + '</small></span><span class="kpi-lbl">preguntas + tarjetas</span></div></div>' +
+      h += '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">Racha</span><span class="kpi-num">' + rch + '</span><span class="kpi-lbl">' + (rch === 1 ? "día seguido" : "días seguidos") + '</span></div>' +
+        '<div class="kpi-card" style="width:100%"><span class="q-meta">Hoy</span><span class="kpi-num">' + hech + '<small style="font-size:14px;color:var(--muted)"> / ' + p.meta + '</small></span><span class="kpi-lbl">preguntas + tarjetas</span></div></div>' +
         '<div class="bar" aria-label="Avance de la meta diaria"><i style="width:' + Math.min(100, pct(hech, p.meta)) + '%"></i></div>';
       h += '<div class="mini-label">Acciones rápidas</div>';
       h += '<button type="button" class="action" data-accion="bloque"><span class="a-ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="a-main"><span class="a-title">Práctica rápida · 10 preguntas</span><span class="a-sub">Preguntas mezcladas con explicación inmediata. Ideal en traslados.</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
@@ -1312,7 +1312,7 @@
       }
       const it = R.items[R.i], e = S.D.rx[it.rid], c = e.c, r = e.r, resp = R.sel != null;
       let h = RAFlow.top({ i: R.i + (resp ? 1 : 0), n: R.items.length, left: "Pregunta " + (R.i + 1) + " de " + R.items.length, right: esc(R.titulo), exitAttr: 'data-salir="1"' });
-      if (c.reactivos.length > 1) h += '<div class="q-meta" style="margin:6px 0 8px">PARTE ' + (e.n + 1) + " DE " + c.reactivos.length + " DEL CASO</div>";
+      if (c.reactivos.length > 1) h += '<div class="q-meta" style="margin:6px 0 8px">Parte ' + (e.n + 1) + " de " + c.reactivos.length + " del caso</div>";
       h += vinetaHtml(c);
       h += '<div class="card" style="margin-top:12px"><div class="q-ask" lang="en">' + esc(r.pregunta) + "</div>";
       r.opciones.forEach((o, j) => {
@@ -1482,7 +1482,7 @@
       const it = sim.items[sim.i], e = S.D.rx[it.rid];
       if (!e) { box.innerHTML = h + '<div class="alert danger">Esta pregunta ya no existe en el banco. Avanza a la siguiente.</div><div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="prev">Anterior</button><button type="button" class="btn btn-primary" data-sx="next">Siguiente</button></div></div>'; return; }
       const sel = sim.resp[sim.i], ultimo = sim.i + 1 >= fin;
-      h += vinetaHtml(e.c) + '<div class="card" style="margin-top:12px">' + (e.c.reactivos.length > 1 ? '<div class="q-meta">PARTE ' + (e.n + 1) + " DE " + e.c.reactivos.length + " DEL CASO</div>" : "") + '<div class="q-ask" lang="en">' + esc(e.r.pregunta) + "</div>";
+      h += vinetaHtml(e.c) + '<div class="card" style="margin-top:12px">' + (e.c.reactivos.length > 1 ? '<div class="q-meta">Parte ' + (e.n + 1) + " de " + e.c.reactivos.length + " del caso</div>" : "") + '<div class="q-ask" lang="en">' + esc(e.r.pregunta) + "</div>";
       e.r.opciones.forEach((o, j) => { h += '<button type="button" class="opt' + (sel === j ? " sel" : "") + '" data-sop="' + j + '"><b>' + LETRAS[j] + '</b><span lang="en">' + esc(o) + "</span></button>"; });
       h += '</div><div class="btn-trio"><button type="button" class="btn btn-secondary" data-sx="prev"' + (sim.i <= ini ? " disabled" : "") + ' aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="btn btn-secondary' + (sim.flags[sim.i] ? " flag-on" : "") + '" data-sx="flag" aria-pressed="' + !!sim.flags[sim.i] + '"><svg class="ic"><use href="#i-flag"/></svg>' + (sim.flags[sim.i] ? "Marcada" : "Marcar") + '</button><button type="button" class="btn btn-primary" data-sx="next"' + (ultimo ? (sim.bloque < sim.bloques ? ">Cerrar bloque" : ">Terminar") : ' aria-label="Siguiente"><svg class="ic"><use href="#i-right"/></svg>') + "</button></div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="mapa"><svg class="ic"><use href="#i-grid"/></svg>Mapa del bloque</button><button type="button" class="btn btn-danger" data-sx="terminar">Terminar examen</button></div>';
@@ -1568,7 +1568,7 @@
       if (!lista.length) { box.innerHTML = '<p class="cfg-help">Nada que mostrar con este filtro.</p>'; return; }
       box.innerHTML = lista.slice(0, 60).map((x) => {
         const r = x.e.r, s = u.resp[x.k];
-        return '<div class="card" style="background:var(--tint-1);margin-top:10px"><div class="q-meta">PREGUNTA ' + (x.k + 1) + (u.flags[x.k] ? " · MARCADA" : "") + '</div><details class="vin-det"><summary>Ver viñeta · <span lang="en">' + esc(x.e.c.subtema) + '</span></summary><p class="cfg-help" lang="en">' + esc(x.e.c.vineta) + '</p></details><div class="q-ask" lang="en">' + esc(r.pregunta) + "</div>" +
+        return '<div class="card" style="background:var(--tint-1);margin-top:10px"><div class="q-meta">Pregunta ' + (x.k + 1) + (u.flags[x.k] ? " · Marcada" : "") + '</div><details class="vin-det"><summary>Ver viñeta · <span lang="en">' + esc(x.e.c.subtema) + '</span></summary><p class="cfg-help" lang="en">' + esc(x.e.c.vineta) + '</p></details><div class="q-ask" lang="en">' + esc(r.pregunta) + "</div>" +
           r.opciones.map((o, j) => '<div class="opt' + (j === r.correcta ? " ok" : j === s ? " bad" : "") + '"><b>' + LETRAS[j] + "</b><span>" + esc(o) + "</span></div>").join("") + feedbackHtml(x.e.c, r, s) + "</div>";
       }).join("") + (lista.length > 60 ? '<p class="cfg-help">Se muestran los primeros 60.</p>' : "");
     }
@@ -1622,7 +1622,7 @@
       const cola = colaSRS(todas, st, S.mazo, dia, USMLE_CFG.nuevasPorDia);
       const venc = cola.filter((p) => st[p.id]).length, nuevas = cola.length - venc;
       const total = todas.filter((p) => S.mazo === "todos" || p.mazo === S.mazo).length, vistas = todas.filter((p) => (S.mazo === "todos" || p.mazo === S.mazo) && st[p.id]).length;
-      let h = '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">VENCIDAS</span><span class="kpi-num">' + venc + '</span><span class="kpi-lbl">para repasar hoy</span></div><div class="kpi-card"><span class="q-meta">NUEVAS</span><span class="kpi-num">' + nuevas + '</span><span class="kpi-lbl">máximo ' + USMLE_CFG.nuevasPorDia + " al día</span></div></div>";
+      let h = '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">Vencidas</span><span class="kpi-num">' + venc + '</span><span class="kpi-lbl">para repasar hoy</span></div><div class="kpi-card"><span class="q-meta">Nuevas</span><span class="kpi-num">' + nuevas + '</span><span class="kpi-lbl">máximo ' + USMLE_CFG.nuevasPorDia + " al día</span></div></div>";
       h += '<div class="bar"><i style="width:' + pct(vistas, total) + '%"></i></div><p class="cfg-help" style="margin-top:6px">' + vistas + " de " + total + " perlas ya en tu calendario.</p>";
       h += '<div class="btn-stack"><button type="button" class="btn btn-primary" data-srs="1"' + (cola.length ? "" : " disabled") + ">" + (cola.length ? "Empezar repaso (" + cola.length + ")" : "Al día en este mazo") + "</button></div>";
       if (S.mazo === "mias") {

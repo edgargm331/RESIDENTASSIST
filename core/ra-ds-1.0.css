@@ -559,3 +559,60 @@ body:not(.dark) .brand-mark { box-shadow: 0 0 0 1px var(--line-2); }
   }
   body:has(.bottom-nav) .bottom-nav:has(.nav-brand)::before { top: 28px; }
 }
+
+/* =====================================================================
+   Marca 2.1 · Una sola voz (24 dic 2026 · docs/MARCA.md)
+   Notas, recetas, dosis y etiquetas en Commissioner: ni letra de máquina ni mayúsculas forzadas.
+   La letra ya trae ≥ ≤ → ₂ ⁺ Δ β ✓ y cifras que alinean en columna (herramientas/marca/fuentes.py).
+   ===================================================================== */
+body:not(.ra-ritmo) { --mono: var(--font); }
+body :is(code, kbd, samp, pre) { font-family: var(--font); }
+/* Cifras tabulares solo donde se comparan en columna o corren (tablas y cronómetros); lo demás, con su espaciado natural */
+body :is(table td, .timer-display, .timer-val, .rec-timer, .exam-bar .clock) { font-variant-numeric: tabular-nums; }
+body :is(.metric-val, .m-val, .kpi-num, .kpi .v, .tile-val, .rol-num, .rol-d, .pv-num, .nr-count, .hc-prog-pill, small.hc-prog, .tabular, .badge, .chip small, .score, .hbtn-px, .tpl-chip, .stepper-wrap input, .heat-cell b, .countdown b, .qmap button, .meta-item b, .hero-index, .cie-code) {
+  font-variant-numeric: normal;
+}
+body :is(.output-box, .nota-output, #nota-output, #note-final-text, #sbar-output, #rx-preview, .ai-prev-text) {
+  font-size: 13.5px !important; /* algunas la llevan escrita en la etiqueta, a 12.5 */
+  line-height: 1.56;
+  letter-spacing: 0;
+}
+body :is(.timer-display, .timer-val) { letter-spacing: -0.01em; }
+
+/* Etiquetas: se leen como texto, no como letrero */
+body :is(.tag, .mini-label, .spec-pill, .metric-label, .m-lbl, .pv-sec, .pv-meta-k, .mini-head, .hc-group, .nota-pdf-lbl, .rol-day-h, .ai-prev-lbl, .ai-split-col h5, .inset .field, .kpi .k, .rol-cell small, .q-meta,
+  .clf-lat-lbl, .clf-svg-cap, .clf-mlbl, .clf-nv-title, .clf-nv-lbl, .mg-tpl-esp-head, .tpl-esp-head, .rasl-sug-lbl, .ra-r-sec h4, table th) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+body [style*="text-transform:uppercase"] { text-transform: none !important; }
+body .tag { font-size: 12px; font-weight: 600; }
+body :is(.mini-label, .hc-group) { font-size: 13.5px; font-weight: 650; }
+body :is(.pv-sec, .nota-pdf-lbl, .mini-head, .rol-day-h, .clf-nv-title, .mg-tpl-esp-head, .tpl-esp-head, .ai-prev-lbl, .ai-split-col h5) { font-size: 13px; font-weight: 650; }
+body :is(.metric-label, .m-lbl, .pv-meta-k, .clf-lat-lbl, .clf-svg-cap, .clf-mlbl, .clf-nv-lbl, table th) { font-size: 12.5px; font-weight: 600; }
+body .rol-cell small { font-size: 10.5px; }
+
+/* Orden: en una misma fila las casillas quedan a la misma altura, aunque una etiqueta ocupe dos renglones */
+body :is(.grid-2, .grid-3, .grid-4, .lab-grid, .field-duo, .rahc-grid) > :is(.field, .rahc-field) { justify-content: flex-end; }
+body .lab-grid { row-gap: 14px; }
+body .lab-grid > .field { margin-top: 0; }
+/* Botones y enlaces chicos en un renglón; los títulos reparten sus palabras */
+body .section-hdr h2 { text-wrap: balance; }
+body .section-hdr > :is(.link-gold, .tag, .badge, .btn),
+body .btn-ghost-gold.btn-sm { flex: none; white-space: nowrap; }
+body .btn-trio:has(> .btn-primary.btn-sm:first-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body .btn-trio > .btn-primary.btn-sm:first-child { grid-column: 1 / -1; }
+body .chips { align-items: center; }
+/* un enlace dentro de una frase no abre un hueco; su zona para tocar sigue siendo de 44 px */
+body .page-sub .link-gold { position: relative; display: inline; min-height: 0 !important; padding: 0; font-size: inherit; line-height: inherit; }
+body .page-sub .link-gold::after { content: ""; position: absolute; inset: -12px -6px; }
+body .quick-search-wrap + div:has(> .btn-primary) { margin-top: 12px !important; }
+body .alert + .section-hdr { margin-top: 18px; }
+body summary:has(> .sum-text) { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+body summary > .sum-text { flex: 1; min-width: 0; }
+body summary > .chev { flex: none; }
+/* Superficies lisas: sin resplandor en el dictado, y la pestaña activa se marca sin gastar el dorado */
+body .rec-card { background: var(--card); }
+body :is(.rec-mic, .hero-mic) { background: var(--gold); }
+body .rec-mic { box-shadow: 0 0 0 7px var(--gold-soft); }
+body .seg button.active { background: var(--tint-2, var(--inset)); color: var(--gold-text); box-shadow: inset 0 0 0 1px var(--line-2); }

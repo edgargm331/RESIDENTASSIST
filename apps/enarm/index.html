@@ -380,7 +380,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días</span>
-        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.24</span></h1>
+        <h1>ENARM Assist <span class="spec-pill" id="ver-pill">v1.25</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-cuenta" type="button" title="Días para el ENARM">—</button>
@@ -508,9 +508,9 @@
 
           <div class="card">
             <div class="modal-section" style="border-top:none;margin-top:0;padding-top:0">
-              <h4>Autodiagnóstico (84 pruebas)</h4>
+              <h4>Autodiagnóstico (85 pruebas)</h4>
               <p class="cfg-help">Revisa el repaso espaciado, la calificación y la curva de fatiga, el cifrado, los filtros, la persistencia y el esquema de todos los bancos. No toca tu avance real.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (84)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (85)</button>
               <div id="selftest-summary" class="alert hidden"></div>
               <div id="selftest-output"></div>
             </div>
@@ -518,7 +518,7 @@
 
           <div class="card">
             <div class="card-head"><h3>Acerca de</h3></div>
-            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.24</span> · Parte de Resident Assist.</b></p>
+            <p class="cfg-help"><b>ENARM Assist <span id="about-ver">v1.25</span> · Parte de Resident Assist.</b></p>
             <p class="cfg-help">Autor y responsable clínico: Dr. Edgar Leonardo Garduño Martínez.</p>
             <p class="cfg-help">Contenido educativo original con referencias a guías nacionales e internacionales y, cuando corresponde, a normas mexicanas. No sustituye el juicio clínico. No pertenece ni está avalado por la CIFRHS; los reactivos no son del examen real. Los casos marcados «En revisión» están pendientes de aprobación clínica.</p>
             <p class="cfg-help">Privacidad: funciona sin internet, no envía datos a ningún servidor, no usa telemetría y no guarda datos de pacientes.</p>
@@ -532,7 +532,7 @@
     <section class="tab-panel" id="tab-run">
       <div class="pad" id="run-body"></div>
     </section>
-    <div class="app-foot">ENARM Assist v1.24 · Offline · 779 casos · 2,204 reactivos (496 en revisión) · 1,146 perlas aprobadas</div>
+    <div class="app-foot">ENARM Assist v1.25 · Offline · 779 casos · 2,204 reactivos (496 en revisión) · 1,146 perlas aprobadas</div>
   </main>
 
   <nav class="bottom-nav" aria-label="Navegación">
@@ -665,7 +665,7 @@
   (function () {
     "use strict";
     /* ================= Configuración ================= */
-    const ENARM_CFG = { id: "enarm", version: "1.24", cacheName: "enarm-v1.24", prefix: "ra_v1_enarm_", tests: 84, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
+    const ENARM_CFG = { id: "enarm", version: "1.25", cacheName: "enarm-v1.25", prefix: "ra_v1_enarm_", tests: 85, nuevasPorDia: 15, segPorReactivo: 300 * 60 / 280 };
     window.ENARM_CFG = ENARM_CFG;
     const RAC = window.RACore && /^1\./.test(window.RACore.version) ? window.RACore : null;
     const SCH = window.ENARMSchema || null;
@@ -1162,8 +1162,8 @@
       const ses = leerSesion();
       h += '<button type="button" class="ra-start" id="btn-estudiar"><b>Estudiar ahora</b><span>' + (venc ? plural(venc, "perla vencida", "perlas vencidas") + " por repasar" : "10 reactivos mezclados con explicación") + "</span></button>";
       if (ses) { const sx = sesionTxt(ses); h += '<button type="button" class="ra-cont" data-continuar="1"><span class="ra-cont-main"><span class="ra-cont-k">Continuar donde me quedé</span><span class="ra-cont-t">' + esc(sx.t) + '</span><span class="ra-cont-s">' + esc(sx.s) + '</span></span><svg class="ic gold"><use href="#i-right"/></svg></button>'; }
-      h += '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">RACHA</span><span class="kpi-num">' + rch + '</span><span class="kpi-lbl">' + (rch === 1 ? "día seguido" : "días seguidos") + '</span></div>' +
-        '<div class="kpi-card" style="width:100%"><span class="q-meta">HOY</span><span class="kpi-num">' + hech + '<small style="font-size:14px;color:var(--muted)"> / ' + p.meta + '</small></span><span class="kpi-lbl">reactivos + tarjetas</span></div></div>' +
+      h += '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">Racha</span><span class="kpi-num">' + rch + '</span><span class="kpi-lbl">' + (rch === 1 ? "día seguido" : "días seguidos") + '</span></div>' +
+        '<div class="kpi-card" style="width:100%"><span class="q-meta">Hoy</span><span class="kpi-num">' + hech + '<small style="font-size:14px;color:var(--muted)"> / ' + p.meta + '</small></span><span class="kpi-lbl">reactivos + tarjetas</span></div></div>' +
         '<div class="bar" aria-label="Avance de la meta diaria"><i style="width:' + Math.min(100, pct(hech, p.meta)) + '%"></i></div>';
       h += '<div class="mini-label">Acciones rápidas</div>';
       h += '<button type="button" class="action" data-accion="bloque"><span class="a-ico"><svg class="ic"><use href="#i-zap"/></svg></span><span class="a-main"><span class="a-title">Bloque rápido · 10 reactivos</span><span class="a-sub">Casos seriados mezclados, con retroalimentación. Ideal en traslados.</span></span><svg class="ic"><use href="#i-right"/></svg></button>';
@@ -1199,9 +1199,14 @@
       drawEstudio(); window.scrollTo(0, 0);
     }
     function itemsDeCasos(casos) { return casos.reduce((a, c) => a.concat(c.reactivos.map((r) => ({ c: c.id, rid: r.id }))), []); }
-    function vinetaHtml(c, extra) {
+    /** Antes de contestar solo se ve el área («Abdomen agudo»): el tema completo («… · Apendicitis aguda») regalaba la respuesta. */
+    function temaTag(c, abierto) {
+      const area = c.subtema.indexOf(" · ") > 0 ? c.subtema.split(" · ")[0] : "", tema = abierto ? c.subtema : area;
+      return tema ? '<span class="tag">' + esc(tema) + "</span>" : "";
+    }
+    function vinetaHtml(c, extra, abierto) {
       const betaTag = esBorradorBeta(S.D, c) ? '<span class="tag" style="background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-line)">En revisión</span>' : "";
-      return '<div class="vineta"><div class="tags"><span class="tag tag-gold">' + esc(BCORTO[bucketDe(c)]) + '</span><span class="tag">' + esc(c.subtema) + "</span>" + (c.idioma === "en" ? '<span class="tag">EN</span>' : "") + betaTag + (extra || "") + "</div>" + esc(c.vineta) + "</div>";
+      return '<div class="vineta"><div class="tags"><span class="tag tag-gold">' + esc(BCORTO[bucketDe(c)]) + '</span>' + temaTag(c, abierto) + (c.idioma === "en" ? '<span class="tag">EN</span>' : "") + betaTag + (extra || "") + "</div>" + esc(c.vineta) + "</div>";
     }
     function drawEstudio() {
       const R = S.run, box = $("run-body");
@@ -1213,8 +1218,8 @@
       }
       const it = R.items[R.i], e = S.D.rx[it.rid], c = e.c, r = e.r, resp = R.sel != null;
       let h = RAFlow.top({ i: R.i + (resp ? 1 : 0), n: R.items.length, left: "Reactivo " + (R.i + 1) + " de " + R.items.length, right: esc(R.titulo), exitAttr: 'data-salir="1"' });
-      h += '<div class="q-meta" style="margin:6px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>PREGUNTA ' + (e.n + 1) + " DE " + c.reactivos.length + " DEL CASO</span>" + difBadge(r.dificultad) + "</div>";
-      h += vinetaHtml(c);
+      h += '<div class="q-meta" style="margin:6px 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Pregunta ' + (e.n + 1) + " de " + c.reactivos.length + " del caso</span>" + difBadge(r.dificultad) + "</div>";
+      h += vinetaHtml(c, "", resp);
       h += '<div class="card" style="margin-top:12px"><div class="q-ask">' + esc(r.pregunta) + "</div>";
       r.opciones.forEach((o, j) => {
         const cls = resp ? (j === r.correcta ? " ok" : j === R.sel ? " bad" : "") : "";
@@ -1363,7 +1368,7 @@
       const it = sim.items[sim.i], e = S.D.rx[it.rid];
       if (!e) { box.innerHTML = h + '<div class="alert danger">Este reactivo ya no existe en el banco. Avanza al siguiente.</div><div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="prev">Anterior</button><button type="button" class="btn btn-primary" data-sx="next">Siguiente</button></div></div>'; return; }
       const [ini, fin] = rangoBloque(sim), sel = sim.resp[sim.i];
-      h += vinetaHtml(e.c) + '<div class="card" style="margin-top:12px"><div class="q-meta">PREGUNTA ' + (e.n + 1) + " DE " + e.c.reactivos.length + ' DEL CASO</div><div class="q-ask">' + esc(e.r.pregunta) + "</div>";
+      h += vinetaHtml(e.c) + '<div class="card" style="margin-top:12px"><div class="q-meta">Pregunta ' + (e.n + 1) + " de " + e.c.reactivos.length + ' del caso</div><div class="q-ask">' + esc(e.r.pregunta) + "</div>";
       e.r.opciones.forEach((o, j) => { h += '<button type="button" class="opt' + (sel === j ? " sel" : "") + '" data-sop="' + j + '"><b>' + LETRAS[j] + "</b><span>" + esc(o) + "</span></button>"; });
       h += '</div><div class="btn-trio"><button type="button" class="btn btn-secondary" data-sx="prev"' + (sim.i <= ini ? " disabled" : "") + ' aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" class="btn btn-secondary' + (sim.flags[sim.i] ? " flag-on" : "") + '" data-sx="flag" aria-pressed="' + !!sim.flags[sim.i] + '"><svg class="ic"><use href="#i-flag"/></svg>' + (sim.flags[sim.i] ? "Dudoso" : "Marcar") + '</button><button type="button" class="btn btn-primary" data-sx="next"' + (sim.i + 1 >= fin && (sim.bloques !== 2 || sim.bloque === 2) ? ">Terminar" : ' aria-label="Siguiente"><svg class="ic"><use href="#i-right"/></svg>') + "</button></div>";
       h += '<div class="btn-duo"><button type="button" class="btn btn-secondary" data-sx="mapa"><svg class="ic"><use href="#i-grid"/></svg>Mapa</button><button type="button" class="btn btn-danger" data-sx="terminar">Terminar</button></div>';
@@ -1435,7 +1440,7 @@
       if (!lista.length) { box.innerHTML = '<p class="cfg-help">Nada que mostrar con este filtro.</p>'; return; }
       box.innerHTML = lista.slice(0, 60).map((x) => {
         const r = x.e.r, s = u.resp[x.k];
-        return '<div class="card" style="background:var(--tint-1);margin-top:10px"><div class="q-meta" style="display:flex;justify-content:space-between;align-items:center"><span>REACTIVO ' + (x.k + 1) + (u.flags[x.k] ? " · MARCADO" : "") + "</span>" + difBadge(r.dificultad) + '</div><details class="vin-det"><summary>Ver viñeta · ' + esc(x.e.c.subtema) + '</summary><p class="cfg-help">' + esc(x.e.c.vineta) + '</p></details><div class="q-ask">' + esc(r.pregunta) + "</div>" +
+        return '<div class="card" style="background:var(--tint-1);margin-top:10px"><div class="q-meta" style="display:flex;justify-content:space-between;align-items:center"><span>Reactivo ' + (x.k + 1) + (u.flags[x.k] ? " · Marcado" : "") + "</span>" + difBadge(r.dificultad) + '</div><details class="vin-det"><summary>Ver viñeta · ' + esc(x.e.c.subtema) + '</summary><p class="cfg-help">' + esc(x.e.c.vineta) + '</p></details><div class="q-ask">' + esc(r.pregunta) + "</div>" +
           r.opciones.map((o, j) => '<div class="opt' + (j === r.correcta ? " ok" : j === s ? " bad" : "") + '"><b>' + LETRAS[j] + "</b><span>" + esc(o) + "</span></div>").join("") + feedbackHtml(x.e.c, r, s) + "</div>";
       }).join("") + (lista.length > 60 ? '<p class="cfg-help">Se muestran los primeros 60.</p>' : "");
     }
@@ -1489,7 +1494,7 @@
       const cola = colaSRS(todas, st, S.mazo, dia, ENARM_CFG.nuevasPorDia);
       const venc = cola.filter((p) => st[p.id]).length, nuevas = cola.length - venc;
       const total = todas.filter((p) => S.mazo === "todos" || p.mazo === S.mazo).length, vistas = todas.filter((p) => (S.mazo === "todos" || p.mazo === S.mazo) && st[p.id]).length;
-      let h = '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">VENCIDAS</span><span class="kpi-num">' + venc + '</span><span class="kpi-lbl">para repasar hoy</span></div><div class="kpi-card"><span class="q-meta">NUEVAS</span><span class="kpi-num">' + nuevas + '</span><span class="kpi-lbl">máximo ' + ENARM_CFG.nuevasPorDia + " al día</span></div></div>";
+      let h = '<div class="kpi-grid"><div class="kpi-card"><span class="q-meta">Vencidas</span><span class="kpi-num">' + venc + '</span><span class="kpi-lbl">para repasar hoy</span></div><div class="kpi-card"><span class="q-meta">Nuevas</span><span class="kpi-num">' + nuevas + '</span><span class="kpi-lbl">máximo ' + ENARM_CFG.nuevasPorDia + " al día</span></div></div>";
       h += '<div class="bar"><i style="width:' + pct(vistas, total) + '%"></i></div><p class="cfg-help" style="margin-top:6px">' + vistas + " de " + total + " perlas ya en tu calendario.</p>";
       h += '<div class="btn-stack"><button type="button" class="btn btn-primary" data-srs="1"' + (cola.length ? "" : " disabled") + ">" + (cola.length ? "Empezar repaso (" + cola.length + ")" : "Al día en este mazo") + "</button></div>";
       if (S.mazo === "mias") {
