@@ -164,10 +164,10 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           const bMal = clonar(b11); bMal.casos_seriados[0].reactivos[0].dificultad = "extrema";
           return SCH.VERSION === "1.1" && SCH.validarBanco(b11).length === 0 && SCH.validarBanco(bSin).length > 0 && SCH.validarBanco(bMal).length > 0;
         });
-        await t("65. Los 2,204 reactivos tienen dificultad asignada (F/M/D 605/1254/345)", () => {
+        await t("65. Los 2,364 reactivos tienen dificultad asignada (F/M/D 653/1334/377)", () => {
           if (!S.D || typeof SCH.distribucionDificultad !== "function") return false;
           const d = SCH.distribucionDificultad(S.D.bancos);
-          return d.total === 2204 && d.sin_etiqueta === 0 && d.facil === 605 && d.media === 1254 && d.dificil === 345;
+          return d.total === 2364 && d.sin_etiqueta === 0 && d.facil === 653 && d.media === 1334 && d.dificil === 377;
         });
         await t("66. Filtros y analítica v1.6: filtrarCasos por dificultad y calificar desglosa porDif", () => {
           if (!S.D) return false;
@@ -222,15 +222,15 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           const volAprobados = volCasos.length === 5 && volCasos.every((b) => b.estado === "aprobado" && b.aprobado === "2026-12-14" && !/POR PRECISAR/.test(JSON.stringify(b))) &&
             !!pVol && pVol.estado === "aprobado" && pVol.aprobado === "2026-12-14" && !/POR PRECISAR/.test(JSON.stringify(pVol));
           const acg = S.D.rx.enarm_mi_c025_r2, pcm = S.D.rx.enarm_pedi_c020_r3, sep = S.D.rx.enarm_gyo_c019_r2;
-          return S.D.casos.length === 779 && sg.total === 1708 && S.D.perlas.length === 1146 && baseOk && volAprobados && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
+          return S.D.casos.length === 859 && sg.total === 1708 && S.D.perlas.length === 1146 && baseOk && volAprobados && sg.sesgo === false && sg.conteo.join("/") === "441/459/424/384" &&
             !!acg && /1 mg\/kg\/día.*60 mg\/día/.test(acg.r.opciones[acg.r.correcta]) &&
             !!pcm && /15 mg\/kg por toma.*1,000 mg por toma/.test(pcm.r.opciones[pcm.r.correcta]) &&
             !!sep && /1 a 2 L IV/.test(sep.r.opciones[sep.r.correcta]);
         });
-        await t("72. Volúmenes 1–10 integrados, enlaces válidos, sin Markdown ** y armonización clínica", () => {
+        await t("72. Volúmenes 1–11 integrados, enlaces válidos, sin Markdown ** y armonización clínica", () => {
           if (!S.D) return false;
-          const volsOk = S.D.bancos.length === 15 && Array.from({ length: 10 }, (_, i) => "vol" + (i + 1)).every((v) => S.D.casos.some((c) => S.D.volDe[c.id] === v)) &&
-            S.D.casos.filter((c) => /^vol/.test(S.D.volDe[c.id])).length === 685;
+          const volsOk = S.D.bancos.length === 16 && Array.from({ length: 11 }, (_, i) => "vol" + (i + 1)).every((v) => S.D.casos.some((c) => S.D.volDe[c.id] === v)) &&
+            S.D.casos.filter((c) => /^vol/.test(S.D.volDe[c.id])).length === 765;
           const sinMd = S.D.casos.every((c) => ![c.subtema, c.vineta, ...c.reactivos.flatMap((r) => [r.pregunta, r.explicacion, ...r.opciones, ...r.descarte_distractores])].some((x) => /\*\*/.test(x || ""))) &&
             S.D.perlas.every((p) => !/\*\*/.test((p.f || "") + (p.r || "")));
           const enlacesOk = S.D.casos.every((c) => c.enlace_assist === "" || SCH.ENLACE_RE.test(c.enlace_assist));
@@ -269,13 +269,13 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           !Array.from(document.scripts).some((s) => !s.src && s.textContent.indexOf('await t("01. Configuración: prefijo ra_v1_enarm_') >= 0));
         await t("76. El pie muestra el total de casos y distingue los reactivos en revisión", () => {
           const pie = (document.querySelector(".app-foot") || {}).textContent || "";
-          return /v1\.25/.test(pie) && /779 casos/.test(pie) && /2,204 reactivos \(496 en revisión\)/.test(pie) && /1,146 perlas aprobadas/.test(pie);
+          return /v1\.26/.test(pie) && /859 casos/.test(pie) && /2,364 reactivos \(656 en revisión\)/.test(pie) && /1,146 perlas aprobadas/.test(pie);
         });
-        await t("77. Hoy separa el banco aprobado de los volúmenes 6–10 opcionales", () => {
+        await t("77. Hoy separa el banco aprobado de los volúmenes 6–11 opcionales", () => {
           renderHoy();
           const txt = (document.getElementById("hoy-body") || {}).textContent || "";
           const toggle = document.getElementById("en-beta-toggle");
-          return toggle && !toggle.checked && /547 casos, 1708 reactivos y 1146 perlas/.test(txt) && /232 casos y 496 reactivos/.test(txt);
+          return toggle && !toggle.checked && /547 casos, 1708 reactivos y 1146 perlas/.test(txt) && /312 casos y 656 reactivos/.test(txt);
         });
         await t("78. v1.19 Hojas modales en iPhone: RASheet 1.0 sigue al teclado (--ra-vvh, --ra-kb-inset) y cierra al deslizar, sin tocar localStorage", () => {
           const R = window.RASheet;
@@ -288,10 +288,10 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
           const ingles = () => armarSimulacro(S.D, "ingles", 300, mulberry32(6));
           if (casos.length !== 32 || !casos.every((c) => esBorradorBeta(S.D, c) && c.reactivos.length === 3)) return false;
           if (ingles().length !== 118 || armarSimulacro(S.D, "completo", 280, mulberry32(6)).some((it) => S.D.volDe[it.c] === "vol6")) return false;
-          lsSet(KE("incluir_beta_vol6_10"), true);
+          lsSet(KE("incluir_beta_vol6_11"), true);
           try {
-            return casosActivosHoy(S.D).length === 779 && ingles().filter((it) => S.D.volDe[it.c] === "vol6").length === 24;
-          } finally { store.removeItem(KE("incluir_beta_vol6_10")); }
+            return casosActivosHoy(S.D).length === 859 && ingles().filter((it) => S.D.volDe[it.c] === "vol6").length === 24;
+          } finally { store.removeItem(KE("incluir_beta_vol6_11")); }
         });
         await t("80. Volúmenes 7–10 con 50 casos por troncal, 10 en inglés y participación opcional", () => {
           if (casosActivosHoy(S.D).length !== 547) return false;
@@ -301,12 +301,12 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
             return cs.length === 50 && cs.filter((c) => c.idioma === "en").length === 10 &&
               cs.every((c) => c.troncal === troncal && esBorradorBeta(S.D, c) && c.reactivos.length === 2);
           });
-          lsSet(KE("incluir_beta_vol6_10"), true);
+          lsSet(KE("incluir_beta_vol6_11"), true);
           try {
             const items = armarSimulacro(S.D, "ingles", 300, mulberry32(10));
-            return completos && items.length === 222 &&
+            return completos && items.length === 246 &&
               troncales.every((_, i) => items.filter((it) => S.D.volDe[it.c] === "vol" + (7 + i)).length === 20);
-          } finally { store.removeItem(KE("incluir_beta_vol6_10")); }
+          } finally { store.removeItem(KE("incluir_beta_vol6_11")); }
         });
         await t("81. Accesibilidad: en el simulacro todos los botones tienen nombre para lector de pantalla, también las flechas «Anterior» y «Siguiente»", () => {
           const box = $("run-body"), previo = box.innerHTML;
@@ -329,7 +329,22 @@ window.RA_SELFTEST["enarm"] = function (__raAmbito) {
         });
         await t("83. v1.24 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const s = document.getElementById("i-brand"); const marca = !!s && s.querySelectorAll("path").length === 2 && !!document.querySelector('svg.brand-mark use[href="#i-brand"]'); const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; });
         await t("84. v1.25 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas", () => { const s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); });
-        await t("85. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
+        await t("85. Volumen 11 con 20 casos por troncal y 24 reactivos en inglés solo tras aceptar el nuevo conjunto", () => {
+          const cs = filtrarCasos(S.D, { vol: "vol11" }, {});
+          if (cs.length !== 80 || !cs.every((c) => esBorradorBeta(S.D, c) && c.reactivos.length === 2)) return false;
+          if (!["mi", "pedi", "gyo", "cx"].every((t) => cs.filter((c) => c.troncal === t).length === 20)) return false;
+          const en = () => armarSimulacro(S.D, "ingles", 300, mulberry32(11)).filter((it) => S.D.volDe[it.c] === "vol11");
+          lsSet(KE("incluir_beta_vol6_10"), true);
+          try {
+            if (casosActivosHoy(S.D).length !== 547 || en().length !== 0) return false;
+            lsSet(KE("incluir_beta_vol6_11"), true);
+            return en().length === 24;
+          } finally {
+            store.removeItem(KE("incluir_beta_vol6_10"));
+            store.removeItem(KE("incluir_beta_vol6_11"));
+          }
+        });
+        await t("86. Sin diálogos nativos y contador de pruebas igual en botón, título y configuración", () => {
           const src = Array.from(document.scripts).map((s) => s.textContent).join("\n"), nat = new RegExp("\\b(?:al" + "ert|con" + "firm|pro" + "mpt)\\s*\\(");
           const b = ($("btn-run-selftest").textContent.match(/\((\d+)\)/) || [])[1], h = ($("btn-run-selftest").closest(".modal-section").querySelector("h4").textContent.match(/\((\d+) pruebas\)/) || [])[1];
           return !nat.test(src) && Number(b) === ENARM_CFG.tests && Number(h) === ENARM_CFG.tests && out.length + 1 === ENARM_CFG.tests;

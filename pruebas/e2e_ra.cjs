@@ -353,13 +353,13 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('Study con /core/** bloqueado: abre sin RACore ni errores de JS', stNoCore);
     await ctxStBlk.close();
   }
-  // ENARM Assist v1.25, banco, autodiagnóstico y práctica sin conexión.
+  // ENARM Assist v1.26, banco, autodiagnóstico y práctica sin conexión.
   ok('Hub muestra la tarjeta de ENARM Assist', /ENARM Assist/i.test(nuevas) && /Preparación ENARM/i.test(nuevas));
   {
     const enPage = await page('/apps/enarm/');
     await enPage.waitForSelector('.nav-btn[data-tab="hoy"]', { timeout: 6000 });
     const enInfo = await enPage.evaluate(() => ({ title: document.title }));
-    ok('ENARM v1.2 abre en apps/enarm/', /ENARM Assist/.test(enInfo.title), JSON.stringify(enInfo));
+    ok('ENARM abre en apps/enarm/', /ENARM Assist/.test(enInfo.title), JSON.stringify(enInfo));
     const enSelf = await enPage.evaluate(async () => { try { const r = await window.ENARM_SELF_TEST_RUN(); return r && (r.filter((x) => x.pass).length + '/' + r.length); } catch (x) { return 'error: ' + x.message; } });
     await enPage.evaluate(() => { const sx = document.getElementById('sheet-x'); const s = document.getElementById('sheet'); if (s && s.classList.contains('open') && sx) sx.click(); });
     await enPage.click('.nav-btn[data-tab="casos"]');
@@ -367,7 +367,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     const enDifCount = await enPage.evaluate(() => document.querySelectorAll('#f-dif [data-fd]').length);
     const enVolCount = await enPage.evaluate(() => document.querySelectorAll('#f-vol [data-fv]').length);
     const enHasQ = await enPage.evaluate(() => !!document.getElementById('f-q'));
-    ok('ENARM v1.25: autodiagnóstico 85/85 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '86/86' && enDifCount === 4 && enVolCount === 12 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
+    ok('ENARM v1.26: autodiagnóstico 86/86 + integridad, chips #f-dif/#f-vol y buscador #f-q', enSelf === '87/87' && enDifCount === 4 && enVolCount === 13 && enHasQ, JSON.stringify({ enSelf, enDifCount, enVolCount, enHasQ }));
     const enFoco = await enPage.evaluate(async () => {
       document.querySelector('.nav-btn[data-tab="hoy"]').click(); await new Promise((r) => setTimeout(r, 300));
       document.getElementById('btn-estudiar').click(); await new Promise((r) => setTimeout(r, 400));
@@ -386,12 +386,33 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     await enPage.reload(); await enPage.waitForTimeout(800);
     await enPage.evaluate(() => navigator.serviceWorker.ready);
     await enPage.waitForTimeout(600);
-    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.25')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
-    ok('ENARM v1.25: caché enarm-v1.25 con index, esquema 1.1, núcleo, ra-ritmo, ra-ds y 17 JSON (base + Vol. 1–10 y perlas)', ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css', '/apps/enarm/data/manifest-index.json', '/apps/enarm/data/srs-perlas-mx.json', '/apps/enarm/data/ingles-medico.json', '/apps/enarm/data/vol1-enarm.json', '/apps/enarm/data/vol2-enarm.json', '/apps/enarm/data/vol3-enarm.json', '/apps/enarm/data/vol4-enarm.json', '/apps/enarm/data/vol5-enarm.json', '/apps/enarm/data/vol6-enarm.json', '/apps/enarm/data/vol7-enarm.json', '/apps/enarm/data/vol8-enarm.json', '/apps/enarm/data/vol9-enarm.json', '/apps/enarm/data/vol10-enarm.json', '/apps/enarm/data/srs-perlas-vol1-5.json'].every((x) => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
+    const enCache = await enPage.evaluate(async () => { try { return (await (await caches.open('enarm-v1.26')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+    const indiceEnarm = require('../apps/enarm/data/manifest-index.json');
+    const datosEnarm = ['manifest-index.json', ...indiceEnarm.bancos.map(b => b.archivo)].map(f => '/apps/enarm/data/' + f);
+    const nucleoEnarm = ['/apps/enarm/', '/apps/enarm/enarm-schema-1.1.js', '/core/ra-core-1.1.js', '/core/ra-ritmo-1.0.js', '/core/ra-ds-1.0.css'];
+    ok('ENARM v1.26: caché con núcleo, índice y todos los bancos de casos y perlas',
+      [...nucleoEnarm, ...datosEnarm].every(x => enCache.includes(x) || enCache.includes(x + 'index.html')), enCache.join(', '));
     await ctx.setOffline(true);
     let enOff = 'sin datos';
     try { await enPage.reload(); await enPage.waitForTimeout(800); enOff = await enPage.evaluate(() => document.title); } catch (x) { enOff = 'error: ' + x.message; }
     await enPage.click('.nav-btn[data-tab="casos"]');
+    await enPage.click('#f-vol [data-fv="vol11"]');
+    const volumen11 = await enPage.textContent('#casos-body [data-practicar]');
+    await enPage.fill('#f-q', 'silice');
+    await enPage.click('[data-caso="enarm_volonce_c076"]');
+    await enPage.click('#run-body [data-eop="0"]');
+    const revision11 = await enPage.evaluate(() => ({
+      estado: document.querySelector('#run-body .vineta')?.textContent.includes('En revisión'),
+      descartes: document.querySelectorAll('#run-body .fb li').length,
+      guia: !!document.querySelector('#run-body .fb a[href^="https://www.imss.gob.mx/"]')
+    }));
+    await enPage.click('#run-body [data-esig]');
+    ok('Volumen 11 sin red: busca sin acento, muestra fuente y descartes y avanza en el caso',
+      /80 casos.*160 reactivos/.test(volumen11) && revision11.estado && revision11.descartes === 3 && revision11.guia &&
+      /Pregunta 2 de 2/.test(await enPage.textContent('#run-body .q-meta')), JSON.stringify(revision11));
+    await enPage.click('#run-body [data-salir]');
+    await enPage.click('.nav-btn[data-tab="casos"]');
+    await enPage.fill('#f-q', '');
     await enPage.click('#f-vol [data-fv="vol6"]');
     const volumen = await enPage.textContent('#casos-body [data-practicar]');
     await enPage.fill('#f-q', 'colestasis');

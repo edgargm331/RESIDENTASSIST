@@ -340,9 +340,9 @@ async function sendStripeWebhook(event) {
       `ls=${citasColdLs}, evil=${JSON.stringify(citasEvilCheck)}`
     );
 
-    // 5D. ENARM Assist v1.25, banco aprobado y volúmenes 6–10 en revisión
+    // 5D. ENARM Assist v1.26, banco aprobado y volúmenes 6–11 en revisión
     const pEn = await ctx3.newPage();
-    pEn.on("pageerror", (e) => errs.push("enarmV121: " + e.message));
+    pEn.on("pageerror", (e) => errs.push("ENARM: " + e.message));
     await pEn.goto(BASE + "/apps/enarm/", { waitUntil: "networkidle" });
     await pEn.waitForSelector("#hoy-body .alert.ok", { timeout: 6000 });
     const enHoyTxt = await pEn.textContent("#hoy-body .alert.ok");
@@ -351,9 +351,9 @@ async function sendStripeWebhook(event) {
     await pEn.waitForSelector('#f-vol [data-fv="todos"].on', { timeout: 4000 });
     const enPracticarTxt = await pEn.textContent("#casos-body [data-practicar]");
     ok(
-      "ENARM v1.25 mantiene 547 casos aprobados y ofrece 232 adicionales en Casos",
+      "ENARM v1.26 mantiene 547 casos aprobados y ofrece 312 adicionales en Casos",
       !enBetaToggle &&
-        /547 casos, 1708 reactivos y 1146 perlas/.test(enHoyTxt) && /779 casos.*2204 reactivos/.test(enPracticarTxt),
+        /547 casos, 1708 reactivos y 1146 perlas/.test(enHoyTxt) && /859 casos.*2364 reactivos/.test(enPracticarTxt),
       `betaToggle=${enBetaToggle}, hoy=${enHoyTxt}, btn=${enPracticarTxt}`
     );
     await ctx3.close();

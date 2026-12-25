@@ -26,9 +26,10 @@ Hoja generada desde el contenido publicado con `node herramientas/enarm/revision
 | `vol8-enarm.json` [Volumen 8 — Pediatría y atención del recién nacido](vol8-enarm.md) | Borrador | 50 | 100 | F/M/D 24/71/5 (20 inglés) | 0 |
 | `vol9-enarm.json` [Volumen 9 — Ginecología y Obstetricia](vol9-enarm.md) | Borrador | 50 | 100 | F/M/D 12/83/5 (20 inglés) | 0 |
 | `vol10-enarm.json` [Volumen 10 — Cirugía y trauma](vol10-enarm.md) | Borrador | 50 | 100 | F/M/D 13/79/8 (20 inglés) | 0 |
+| `vol11-enarm.json` [Volumen 11 — Decisiones clínicas en las cuatro troncales](vol11-enarm.md) | Borrador | 80 | 160 | F/M/D 48/80/32 (24 inglés) | 0 |
 | `srs-perlas-mx.json` [Perlas ENARM México — mazos de repaso espaciado](srs-perlas-mx.md) | Aprobado 2026-12-09 | 0 | 0 | 66 perlas (6 mazos) | 0 |
 | `srs-perlas-vol1-5.json` [Perlas ENARM Volúmenes 1–5 — Repaso Espaciado](srs-perlas-vol1-5.md) | Aprobado 2026-12-14 | 0 | 0 | 1080 perlas (6 mazos) | 0 |
-| **Total** | — | **779** | **2204** | **F/M/D 605/1254/345 · 222 inglés · 1146 perlas** | **0** |
+| **Total** | — | **859** | **2364** | **F/M/D 653/1334/377 · 246 inglés · 1146 perlas** | **0** |
 
 ## Todo lo marcado «POR PRECISAR» (0)
 
