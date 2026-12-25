@@ -1,4 +1,4 @@
-# Videoclases TyO: 110 de 140 en edición nueva
+# Videoclases TyO: 115 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -157,11 +157,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **110.** Fracturas periprotésicas complejas y salvamento
 
 ### R4 · Bloque 2 · Reconstrucción Compleja de Extremidades y Alargamiento Óseo
-- [ ] **111.** Planeación avanzada de deformidades multiplanares
-- [ ] **112.** Fijación externa circular (Ilizarov y hexápodos)
-- [ ] **113.** Manejo de secuelas graves de trauma y pseudoartrosis infectadas
-- [ ] **114.** Cirugía reconstructiva en secuelas neuromusculares y congénitas
-- [ ] **115.** Manejo ortopédico integral del pie de Charcot avanzado
+- [x] **111.** Planeación avanzada de deformidades multiplanares
+- [x] **112.** Fijación externa circular (Ilizarov y hexápodos)
+- [x] **113.** Manejo de secuelas graves de trauma y pseudoartrosis infectadas
+- [x] **114.** Cirugía reconstructiva en secuelas neuromusculares y congénitas
+- [x] **115.** Manejo ortopédico integral del pie de Charcot avanzado
 
 ### R4 · Bloque 3 · Cirugía Avanzada de Columna, Pelvis y Oncología
 - [ ] **116.** Deformidades complejas de columna en el adulto
