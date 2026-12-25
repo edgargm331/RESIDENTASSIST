@@ -1,4 +1,4 @@
-# Videoclases TyO: 130 de 140 en edición nueva
+# Videoclases TyO: 135 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -185,11 +185,11 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **130.** Teleortopedia y monitorización remota posoperatoria
 
 ### R4 · Bloque 6 · Gestión Quirúrgica, Calidad, Economía y Marco Médico-Legal
-- [ ] **131.** Gestión de servicios de Traumatología y Ortopedia
-- [ ] **132.** Economía de la salud y evaluación de implantes
-- [ ] **133.** Seguridad del paciente y manejo de eventos adversos mayores
-- [ ] **134.** Marco médico-legal y peritaje en Traumatología y Ortopedia
-- [ ] **135.** Regulación sanitaria en México
+- [x] **131.** Gestión de servicios de Traumatología y Ortopedia
+- [x] **132.** Economía de la salud y evaluación de implantes
+- [x] **133.** Seguridad del paciente y manejo de eventos adversos mayores
+- [x] **134.** Marco médico-legal y peritaje en Traumatología y Ortopedia
+- [x] **135.** Regulación sanitaria en México
 
 ### R4 · Bloque 7 · Investigación, Docencia, Liderazgo y Certificación
 - [ ] **136.** Bioestadística avanzada y lectura crítica ortopédica
