@@ -1,11 +1,11 @@
-// sw.js — Service Worker Offline-First para Geri Assist v1.32 (apps/geri/)
+// sw.js — Service Worker Offline-First para Geri Assist v1.33 (apps/geri/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen;
 // NUNCA cachea rutas /api/, solicitudes POST ni respuestas externas o redirigidas.
 
-const CACHE_NAME = "geri-assist-v1.32";
+const CACHE_NAME = "geri-assist-v1.33";
 const CACHE_PREFIX = "geri-assist-";
 const CORE_ASSETS = ["./", "../../core/ra-core-1.2.js", "../../core/ra-scribe-1.2.js", "../../core/ra-scribe-1.2.css", "../../core/ra-study-link-1.0.js", "../../core/ra-study-link-1.0.css", "../../core/ra-hc-1.0.js", "../../core/ra-hc-ui-1.0.js", "../../core/ra-hc-envio-1.0.js", "../../core/ra-hc-ui-1.0.css"];
-const OPTIONAL_ASSETS = ["./selftest.js", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "../../core/ra-ds-1.0.css", "../../core/ra-sheet-1.0.js", "../../core/ra-pasos-1.0.js", "../../core/ra-pasos-1.0.css", "../../core/ra-ritmo-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
+const OPTIONAL_ASSETS = ["./selftest.js", "./index.html", "./manifest.json", "./icon.svg", "./icon-180.png", "../../core/ra-ds-1.0.css", "../../core/ra-sheet-1.0.js", "../../core/ra-pasos-1.0.js", "../../core/ra-pasos-1.0.css", "../../core/ra-ritmo-1.0.js", "../../core/ra-captura-1.0.js", "../../fonts/crimson-pro.woff2", "../../fonts/commissioner.woff2"];
 
 function shouldCacheRequest(request) {
   if (!request || request.method !== "GET") return false;

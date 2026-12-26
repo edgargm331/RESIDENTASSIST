@@ -46,7 +46,7 @@
   </script>
   <style>
     /* =======================================================
-       Radio Assist v1.25 · Tema "Base44" (Núcleo Resident Assist)
+       Radio Assist v1.26 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -632,7 +632,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Radiología e Imagen</span>
-        <h1>Radio Assist <span class="spec-pill"><span class="pill-pre">RAD · </span>v1.25</span></h1>
+        <h1>Radio Assist <span class="spec-pill"><span class="pill-pre">RAD · </span>v1.26</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1084,7 +1084,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Radio Assist v1.25</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Radio Assist v1.26</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico ni la interpretación del radiólogo.
       </div>
     </footer>
@@ -1154,7 +1154,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.25</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Radio Assist v1.26</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1194,8 +1194,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (86 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (86)</button>
+        <h4 id="cfg-selftest-title">Autodiagnóstico determinístico (87 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (87)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1261,7 +1261,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → RADIO ASSIST)
       ======================================================= */
-      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.25", prefix: "ra_v1_" };
+      const APP_META = { id: "radio-assist", name: "Radio Assist", specialty: "radiologia", version: "1.26", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -3170,5 +3170,6 @@
     })();
   </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="radio" data-ra-label="Radio Assist" data-ra-href="../radio/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="radio"></script>
 </body>
 </html>

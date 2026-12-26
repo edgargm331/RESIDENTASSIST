@@ -68,7 +68,7 @@
   </script>
   <style>
     /* =======================================================
-       Geri Assist v1.32 · Arquitectura Base44 (Resident Assist)
+       Geri Assist v1.33 · Arquitectura Base44 (Resident Assist)
        Paleta papel (claro) + oscura (body.dark por defecto)
     ======================================================= */
     body {
@@ -775,7 +775,7 @@
       background: transparent;
       padding: 0;
       box-shadow: none;
-      font-size: 15.5px;
+      font-size: 16px;
     }
     #quick-jump-clear {
       width: 30px;
@@ -1704,7 +1704,7 @@
         </svg>
         <div class="brand-copy">
           <span class="greet" id="greet-text">Guardia de Geriatría</span>
-          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.32</span></h1>
+          <h1>Geri Assist <span class="ver-chip"><span class="pill-pre">GERI · </span>v1.33</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2139,7 +2139,7 @@
             <div class="inset">
               <div class="grid-2">
                 <label class="field">Edad (años)<input type="number" id="ren-edad" class="vgi-ren" min="18" max="115" value="78" /></label>
-                <label class="field">Sexo<span class="select-wrap"><select id="ren-sexo" class="vgi-ren"><option value="F">Femenino</option><option value="M">Masculino</option></select><svg class="ic"><use href="#i-chev"/></svg></span></label>
+                <label class="field">Sexo<span class="select-wrap"><select id="ren-sexo" class="vgi-ren"><option value="F">Femenino</option><option value="M">Masculino</option><option value="">Elige…</option></select><svg class="ic"><use href="#i-chev"/></svg></span></label>
                 <label class="field">Creatinina sérica (mg/dL)<input type="number" id="ren-cr" class="vgi-ren" min="0.2" max="20" step="0.05" value="1.0" /></label>
                 <label class="field">Peso (kg)<input type="number" id="ren-peso" class="vgi-ren" min="25" max="180" step="0.5" value="62" /></label>
               </div>
@@ -2342,7 +2342,7 @@
               <div class="grid-2">
                 <label class="field">Na+ sérico actual (mEq/L)<input type="number" id="hna-na" class="ag-hna" min="110" max="195" step="0.5" value="140" /></label>
                 <label class="field">Peso (kg)<input type="number" id="hna-peso" class="ag-hna" min="25" max="160" step="0.5" value="60" /></label>
-                <label class="field">Sexo (ACT geriátrico)<span class="select-wrap"><select id="hna-sexo" class="ag-hna"><option value="M">Hombre adulto mayor (ACT 0.50)</option><option value="F" selected>Mujer adulta mayor (ACT 0.45)</option></select><svg class="ic"><use href="#i-chev"/></svg></span></label>
+                <label class="field">Sexo (ACT geriátrico)<span class="select-wrap"><select id="hna-sexo" class="ag-hna"><option value="M">Hombre adulto mayor (ACT 0.50)</option><option value="F" selected>Mujer adulta mayor (ACT 0.45)</option><option value="">Elige…</option></select><svg class="ic"><use href="#i-chev"/></svg></span></label>
                 <label class="field">Glucosa (mg/dL)<input type="number" id="hna-glu" class="ag-hna" min="30" max="1200" value="100" /></label>
                 <label class="field">BUN (mg/dL)<input type="number" id="hna-bun" class="ag-hna" min="2" max="200" value="18" /></label>
                 <label class="field">Meta corrección 24h (mEq/L)<input type="number" id="hna-meta" class="ag-hna" min="4" max="10" step="1" value="8" /><small>Tope seguro geriátrico: &le;8 mEq/L en 24 h</small></label>
@@ -2519,8 +2519,8 @@
           <div class="acc-body">
             <div class="grid-2">
               <label class="field">Paciente (Iniciales / Nombre)<input type="text" id="rx-px-nombre" placeholder="Ej. M.G.R." /></label>
-              <label class="field">Edad (años)<input type="number" id="rx-px-edad" min="50" max="115" value="78" /></label>
-              <label class="field">Peso (kg)<input type="number" id="rx-px-peso" min="25" max="160" value="62" /></label>
+              <label class="field">Edad (años)<input type="number" id="rx-px-edad" min="50" max="115" placeholder="Años" /></label>
+              <label class="field">Peso (kg)<input type="number" id="rx-px-peso" min="25" max="160" placeholder="kg" /></label>
               <label class="field">TFG estimada (mL/min)<input type="number" id="rx-px-tfg" min="5" max="140" placeholder="Capture la TFG" /></label>
             </div>
             <p class="cfg-help" id="rx-px-tfg-nota" style="display:none;">Verifique la TFG: las fichas creadas antes de v1.11 pudieron guardar un valor de relleno</p>
@@ -2914,7 +2914,7 @@
         <span><svg class="ic"><use href="#i-book"/></svg> NOM-004 · RIS Art. 29–30</span>
         <span><svg class="ic"><use href="#i-pill"/></svg> Beers 2023 · STOPP/START v3 2023</span>
       </div>
-      <p class="foot-name">Geri Assist v1.32 · Resident Assist (residentassist.app)</p>
+      <p class="foot-name">Geri Assist v1.33 · Resident Assist (residentassist.app)</p>
       <p class="foot-note">Herramienta de apoyo clínico determinístico para médicos. No sustituye el juicio clínico ni la valoración presencial del paciente.</p>
     </div>
   </footer>
@@ -2968,15 +2968,15 @@
         <div class="grid-2">
           <label class="field">Iniciales (ej. M.G.R.)<input type="text" id="px-in-ini" maxlength="10" placeholder="M.G.R." /></label>
           <label class="field">Cama / Servicio<input type="text" id="px-in-cama" placeholder="Piso 3 · Cama 12" /></label>
-          <label class="field">Edad (años)<input type="number" id="px-in-edad" min="50" max="115" value="78" /></label>
-          <label class="field">Sexo<span class="select-wrap"><select id="px-in-sexo"><option value="F">Femenino</option><option value="M">Masculino</option></select><svg class="ic"><use href="#i-chev"/></svg></span></label>
-          <label class="field">Peso (kg)<input type="number" id="px-in-peso" min="25" max="160" value="62" /></label>
+          <label class="field">Edad (años)<input type="number" id="px-in-edad" min="50" max="115" placeholder="Años" /></label>
+          <label class="field">Sexo<span class="select-wrap"><select id="px-in-sexo"><option value="">Elige…</option><option value="F">Femenino</option><option value="M">Masculino</option></select><svg class="ic"><use href="#i-chev"/></svg></span></label>
+          <label class="field">Peso (kg)<input type="number" id="px-in-peso" min="25" max="160" placeholder="kg" /></label>
           <label class="field">TFG basal (mL/min)<input type="number" id="px-in-tfg" min="5" max="140" placeholder="Capture la TFG" /></label>
         </div>
         <p class="cfg-help" id="px-in-tfg-nota" style="display:none;">Verifique la TFG: las fichas creadas antes de v1.11 pudieron guardar un valor de relleno</p>
         <div class="grid-2" style="margin-top:10px;">
           <label class="field">Cuidador primario<input type="text" id="px-in-cuidador" placeholder="Ej. Hija (tiempo completo)" /></label>
-          <label class="field">Fragilidad (CFS 1–9)<input type="number" id="px-in-cfs" min="1" max="9" value="4" /></label>
+          <label class="field">Fragilidad (CFS 1–9)<input type="number" id="px-in-cfs" min="1" max="9" placeholder="1–9" /></label>
         </div>
         <label class="field" style="margin-top:10px;">Alergias<input type="text" id="px-in-alergias" placeholder="Negadas / Penicilina..." /></label>
         <label class="field" style="margin-top:10px;">Diagnósticos y pendientes de guardia<textarea id="px-in-dx" rows="2" placeholder="Fx cadera izq, HTA, vigilancia delirium..."></textarea></label>
@@ -3061,9 +3061,9 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (91 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (92 pruebas)</h4>
         <p class="cfg-help">Verifica Barthel, Lawton, FRAIL, MNA-SF, SARC-F, GDS-15, Braden, ACB, 4AT, ortostatismo, hipernatremia, CKD-EPI, candados Beers/Parkinson/TFG y controlados en letra.</p>
-        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 91 pruebas determinísticas</button>
+        <button type="button" class="btn btn-primary btn-block" id="btn-run-tests">Ejecutar 92 pruebas determinísticas</button>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -3672,9 +3672,9 @@
       evalRxSafety(items, px) {
         const alerts = [];
         const tfg = raTfgOk(px.tfg);
-        const peso = Number(px.peso) || 62;
+        const peso = Number(px.peso) > 0 ? Number(px.peso) : null;
         const parkinson = Boolean(px.parkinson);
-        const fragil = Boolean(px.fragil) || peso < 50;
+        const fragil = Boolean(px.fragil) || (peso !== null && peso < 50);
         let totalAcb = 0;
         let blockedCount = 0;
 
@@ -3707,6 +3707,8 @@
           }
           if (it.key === "paracetamol" && fragil) {
             it._warn.push("Fragilidad / bajo peso / hepatopatía: limitar Paracetamol a máximo 2,000 mg/día (500 mg c/6–8 h).");
+          } else if (it.key === "paracetamol" && peso === null) {
+            it._warn.push("Peso sin capturar: verifica si es < 50 kg (en bajo peso o fragilidad limitar Paracetamol a máximo 2,000 mg/día).");
           }
           it._warn.forEach((w) => alerts.push({ lvl: it._blocked ? "danger" : "warn", msg: d.name + " — " + w }));
         });
@@ -4190,36 +4192,52 @@
     }
 
     function updateRenal() {
-      const age = numVal("ren-edad", 78);
-      const sex = $("ren-sexo").value || "F";
-      const cr = numVal("ren-cr", 1.0);
-      const weight = numVal("ren-peso", 62);
+      const age = numVal("ren-edad", NaN);
+      const sex = $("ren-sexo").value;
+      const cr = numVal("ren-cr", NaN);
+      const weight = numVal("ren-peso", NaN);
       const sarc = $("ren-sarc").checked;
+      delete state.lastScores.renal;
+      delete state.lastScores.tfgNum;
+      const faltan = [!(age > 0) ? "la edad" : "", sex !== "F" && sex !== "M" ? "el sexo" : "", !(cr > 0) ? "la creatinina" : ""].filter(Boolean);
+      if (faltan.length) {
+        $("ren-ckdepi").textContent = "--";
+        $("ren-stage").textContent = "mL/min/1.73m²";
+        $("ren-cg").textContent = "--";
+        setBoxLvl("ckdepi-mbox", "warn");
+        setBoxLvl("cg-mbox", "warn");
+        setBadge($("renal-badge"), "Faltan datos", "warn");
+        setTileVal("tv-renal", "--", "");
+        setAlert("renal-alert", "<strong>Falta capturar " + faltan.join(", ") + ".</strong> Escríbelo aquí arriba o en la ficha para calcular la función renal.", "warn");
+        return;
+      }
       const epi = GERI.calcCKDEPI2021(age, sex, cr);
-      const cg = GERI.calcCockcroftGault(age, sex, cr, weight);
+      const tienePeso = weight > 0;
+      const cg = tienePeso ? GERI.calcCockcroftGault(age, sex, cr, weight) : null;
 
       $("ren-ckdepi").textContent = epi.egfr;
       $("ren-stage").textContent = epi.stage + " mL/min/1.73m²";
-      $("ren-cg").textContent = cg;
+      $("ren-cg").textContent = tienePeso ? cg : "--";
       setBoxLvl("ckdepi-mbox", epi.lvl);
-      setBoxLvl("cg-mbox", cg < 30 ? "danger" : (cg < 60 ? "warn" : "ok"));
+      setBoxLvl("cg-mbox", !tienePeso ? "warn" : (cg < 30 ? "danger" : (cg < 60 ? "warn" : "ok")));
       setBadge($("renal-badge"), epi.stage, epi.lvl);
       setTileVal("tv-renal", Math.round(epi.egfr) + " mL", epi.lvl === "ok" ? "" : epi.lvl);
 
-      const msgs = ["<strong>CKD-EPI 2021:</strong> " + epi.egfr + " mL/min/1.73m² (" + epi.stage + ") · <strong>Cockcroft-Gault:</strong> " + cg + " mL/min."];
+      const msgs = ["<strong>CKD-EPI 2021:</strong> " + epi.egfr + " mL/min/1.73m² (" + epi.stage + ")" + (tienePeso ? " · <strong>Cockcroft-Gault:</strong> " + cg + " mL/min." : " · <strong>Cockcroft-Gault:</strong> falta el peso.")];
       let lvl = epi.lvl;
+      if (!tienePeso && lvl === "ok") lvl = "warn";
       if (sarc || cr < 0.6) {
         lvl = lvl === "danger" ? "danger" : "warn";
         msgs.push("<strong>ADVERTENCIA SARCOPENIA / Cr BAJA:</strong> Creatinina sérica (" + cr + " mg/dL) puede estar falsamente baja por pérdida de masa muscular, sobreestimando la TFG real. Confirmar con Cistatina C antes de dosificar fármacos nefrotóxicos o de estrecho margen.");
       }
-      if (epi.egfr < 30 || cg < 30) {
+      if (epi.egfr < 30 || (tienePeso && cg < 30)) {
         msgs.push("<strong>TFG &lt;30 mL/min:</strong> contraindicados Metformina, AINEs y Alendronato; ajustar Enoxaparina, Gabapentina, Memantina y antibióticos.");
-      } else if (epi.egfr < 60 || cg < 60) {
+      } else if (epi.egfr < 60 || (tienePeso && cg < 60)) {
         msgs.push("<strong>TFG 30–59 mL/min:</strong> evitar AINEs, vigilar Metformina si &lt;45 y ajustar Gabapentina/anticoagulantes.");
       }
       setAlert("renal-alert", msgs.join("<br>"), lvl);
-      state.lastScores.renal = "CKD-EPI 2021: " + epi.egfr + " mL/min/1.73m² (" + epi.stage + "), Cockcroft-Gault: " + cg + " mL/min" + (sarc || cr < 0.6 ? " [advertencia sarcopenia/Cr baja]" : "");
-      state.lastScores.tfgNum = Math.round(Math.min(epi.egfr, cg));
+      state.lastScores.renal = "CKD-EPI 2021: " + epi.egfr + " mL/min/1.73m² (" + epi.stage + ")" + (tienePeso ? ", Cockcroft-Gault: " + cg + " mL/min" : "") + (sarc || cr < 0.6 ? " [advertencia sarcopenia/Cr baja]" : "");
+      state.lastScores.tfgNum = tienePeso ? Math.round(Math.min(epi.egfr, cg)) : Math.round(epi.egfr);
     }
 
     // =========================================================================
@@ -4312,11 +4330,28 @@
     }
 
     function updateHiperna() {
-      const na = numVal("hna-na", 140);
+      const na = numVal("hna-na", NaN);
+      const peso = numVal("hna-peso", NaN);
+      const sexo = $("hna-sexo").value;
+      delete state.lastScores.hiperna;
+      const faltan = [!(na > 0) ? "el sodio (Na+)" : "", !(peso > 0) ? "el peso" : "", sexo !== "F" && sexo !== "M" ? "el sexo" : ""].filter(Boolean);
+      if (faltan.length) {
+        $("hna-def").textContent = "--";
+        $("hna-act-sub").textContent = "ACT: --";
+        $("hna-osm").textContent = "-- / --";
+        $("hna-24h").textContent = "--";
+        $("hna-cap-sub").textContent = "Tope <=8 mEq/L/24h";
+        setBoxLvl("hna-def-box", "warn");
+        setBadge($("hna-badge"), "Faltan datos", "warn");
+        setTileVal("tv-hiperna", "--", "");
+        setAlert("hna-alert", "<strong>Falta capturar " + faltan.join(", ") + ".</strong> Escríbelo aquí arriba o en la ficha para calcular el déficit de agua libre.", "warn");
+        refreshGlobalAlerts();
+        return;
+      }
       const r = GERI.calcHipernatremia(
         na,
-        numVal("hna-peso", 60),
-        $("hna-sexo").value,
+        peso,
+        sexo,
         numVal("hna-glu", 100),
         numVal("hna-bun", 18),
         numVal("hna-meta", 8)
@@ -4451,7 +4486,7 @@
       if (numVal("orto-hrs", 14) > 48) list.push({ lvl: "danger", title: "Fractura de cadera >48 h", sub: "Priorizar resolución quirúrgica ortogeriátrica", jump: "agudos:ag-orto" });
       const ort = GERI.calcOrtostatismo(numVal("ort-pas-sup", 136), numVal("ort-pad-sup", 78), numVal("ort-pas-pie", 126), numVal("ort-pad-pie", 74), numVal("ort-meds", 4));
       if (ort.positive) list.push({ lvl: "danger", title: "Hipotensión ortostática positiva", sub: "ΔPAS " + ort.dPas + " / ΔPAD " + ort.dPad + " mmHg", jump: "agudos:ag-ortost" });
-      if (numVal("hna-na", 140) >= 150) list.push({ lvl: "danger", title: "Hipernatremia Na+ " + numVal("hna-na", 140) + " mEq/L", sub: "Corregir <=8 mEq/L en 24 h", jump: "agudos:ag-hiperna" });
+      if (numVal("hna-na", NaN) >= 150) list.push({ lvl: "danger", title: "Hipernatremia Na+ " + numVal("hna-na", NaN) + " mEq/L", sub: "Corregir <=8 mEq/L en 24 h", jump: "agudos:ag-hiperna" });
       const loeb = GERI.calcLoeb({ sonda: $("loeb-sonda").checked, ego: $("loeb-ego").checked, disuria: $("loeb-disuria").checked, fiebre: $("loeb-fiebre").checked, urg: $("loeb-urg").checked, supra: $("loeb-supra").checked, hema: $("loeb-hema").checked, delir: $("loeb-delir").checked, qFr: $("qsofa-fr").checked, qPas: $("qsofa-pas").checked, qMent: $("qsofa-ment").checked });
       if (loeb.qsofa >= 2) list.push({ lvl: "danger", title: "Sepsis probable (qSOFA " + loeb.qsofa + "/3)", sub: "Iniciar paquete de sepsis", jump: "agudos:ag-loeb" });
       else if (loeb.noAbxAlert) list.push({ lvl: "warn", title: "Bacteriuria asintomática (NO ABx)", sub: "EGO alterado sin criterios de Loeb", jump: "agudos:ag-loeb" });
@@ -4503,8 +4538,8 @@
     function getRxProfile() {
       return {
         nombre: ($("rx-px-nombre").value || "").trim() || "[NO REFERIDO]",
-        edad: numVal("rx-px-edad", 78),
-        peso: numVal("rx-px-peso", 62),
+        edad: numVal("rx-px-edad", null),
+        peso: numVal("rx-px-peso", null),
         tfg: numVal("rx-px-tfg", null),
         dx: ($("rx-px-dx").value || "").trim() || "[NO REFERIDO]",
         parkinson: $("rx-px-parkinson").checked,
@@ -4571,7 +4606,7 @@
         "Domicilio / Sede: " + doc.dom,
         "Fecha: " + nowFmt(),
         "----------------------------------------------------------------",
-        "Paciente: " + px.nombre + " | Edad: " + px.edad + " años | Peso: " + px.peso + " kg" + raTfgLinea(px.tfg),
+        "Paciente: " + px.nombre + " | Edad: " + (px.edad > 0 ? px.edad + " años" : "[NO REFERIDO]") + " | Peso: " + (px.peso > 0 ? px.peso + " kg" : "[NO REFERIDO]") + raTfgLinea(px.tfg),
         "Diagnóstico: " + px.dx,
         "================================================================"
       ].join("\n");
@@ -4819,8 +4854,8 @@
       const now = Number.isFinite(ahoraMs) ? ahoraMs : Date.now();
       const L = Array.isArray(lista) ? lista : [];
       const prev = L.find((f) => f && f.rxPacienteId === p.pacienteId) || null;
-      const f = prev ? Object.assign({}, prev) : { id: "px_" + now, ts: now, ini: p.ini, cama: "", edad: p.edad || 78, sexo: p.sexo || "F", peso: p.pesoKg || 62,
-        tfg: p.tfg || null, cuidador: "", cfs: 4, alergias: p.alergias || "", dx: p.dx || "", parkinson: false };
+      const f = prev ? Object.assign({}, prev) : { id: "px_" + now, ts: now, ini: p.ini, cama: "", edad: p.edad || null, sexo: p.sexo || "", peso: p.pesoKg || null,
+        tfg: p.tfg || null, cuidador: "", cfs: null, alergias: p.alergias || "", dx: p.dx || "", parkinson: false };
       f.rxPacienteId = p.pacienteId;
       f.ts = now;
       return { ficha: f, nueva: !prev, faltan: !prev && (!p.edad || !p.pesoKg) };
@@ -4840,7 +4875,7 @@
       localStorage.setItem(KEYS.PX_ACTIVE, r.ficha.id);
       renderPxModal();
       syncActivePxToUI();
-      showToast((r.nueva ? "Ficha creada desde tu Expediente: " : "Atendiendo desde tu Expediente: ") + r.ficha.ini + (r.faltan ? ". Revisa edad y peso: no venían del Expediente." : "."));
+      showToast((r.nueva ? "Ficha creada desde tu Expediente: " : "Atendiendo desde tu Expediente: ") + r.ficha.ini + (r.faltan ? ". Falta capturar edad o peso (no venían del Expediente)." : "."));
       return true;
     }
     function raAtenderHash() {
@@ -4979,6 +5014,10 @@
       const activePx = getActivePx();
       const soc = activePx && activePx.cuidador ? ("Cuidador primario: " + activePx.cuidador + ". Red de apoyo en valoración.") : "";
 
+      if (!clin && !func && !ment && !soc) {
+        showToast("Aún no has capturado escalas VGI para este paciente.");
+        return;
+      }
       if (clin) $("vgi-esf-clinica").value = clin;
       if (func) $("vgi-esf-funcional").value = func;
       if (ment) $("vgi-esf-mental").value = ment;
@@ -4996,7 +5035,7 @@
       };
       const sv = "TA: " + v("n-ta") + " mmHg | FC: " + v("n-fc") + " lpm | FR: " + v("n-fr") + " rpm | Temp: " + v("n-temp") + " °C | SpO2: " + v("n-spo2") + " % | Glucosa: " + v("n-glu") + " mg/dL";
       const pxLine = px
-        ? ("Paciente: " + px.ini + " | Edad: " + px.edad + " años | Sexo: " + px.sexo + " | Cama/Servicio: " + (px.cama || "[NO REFERIDO]") + " | Alergias: " + (px.alergias || "[NO REFERIDO]") + (raTfgOk(px.tfg) === null ? "" : " | TFG basal: " + px.tfg + " mL/min") + (px.parkinson ? " | ALERTA: Parkinson/Cuerpos de Lewy (contraindicado Haloperidol)" : ""))
+        ? ("Paciente: " + px.ini + " | Edad: " + (px.edad ? px.edad + " años" : "[NO REFERIDO]") + " | Sexo: " + (px.sexo || "[NO REFERIDO]") + " | Cama/Servicio: " + (px.cama || "[NO REFERIDO]") + " | Alergias: " + (px.alergias || "[NO REFERIDO]") + (raTfgOk(px.tfg) === null ? "" : " | TFG basal: " + px.tfg + " mL/min") + (px.parkinson ? " | ALERTA: Parkinson/Cuerpos de Lewy (contraindicado Haloperidol)" : ""))
         : "Paciente: [NO REFERIDO] | Edad: [NO REFERIDO] | Sexo: [NO REFERIDO] | Alergias: [NO REFERIDO]";
 
       const extraSection = state.activeNoteType === "alta"
@@ -5610,40 +5649,48 @@
         $("kpi-px-val").textContent = "Sin Px";
         $("kpi-px-lbl").textContent = "Toca para cargar ficha geriátrica y TFG";
         $("urg-sum-pt").textContent = "Sin paciente activo";
+        ["rx-px-nombre", "rx-px-edad", "rx-px-peso", "rx-px-tfg", "rx-px-dx"].forEach((id) => { $(id).value = ""; });
+        $("rx-px-parkinson").checked = false;
+        $("rx-px-fragil").checked = false;
+        raTfgNota("rx-px-tfg-nota", false, "");
+        renderRx();
         raHcRefresh();
         return;
       }
       $("px-chip-lbl").textContent = px.ini;
       btnPx.classList.add("has-ficha");
-      $("kpi-px-val").textContent = px.ini + " · " + px.edad + "a";
-      $("kpi-px-lbl").textContent = "TFG " + raTfgTxt(px.tfg) + " · CFS " + px.cfs + (px.parkinson ? " · PARKINSON/LEWY" : "");
-      $("urg-sum-pt").textContent = px.ini + " (" + px.edad + "a · " + (px.cama || "Piso") + ")";
+      $("kpi-px-val").textContent = px.ini + (px.edad ? " · " + px.edad + "a" : "");
+      $("kpi-px-lbl").textContent = "TFG " + raTfgTxt(px.tfg) + " · CFS " + (px.cfs || "sin capturar") + (px.parkinson ? " · PARKINSON/LEWY" : "");
+      const urgSub = [px.edad ? px.edad + "a" : "", px.cama || ""].filter(Boolean).join(" · ");
+      $("urg-sum-pt").textContent = px.ini + (urgSub ? " (" + urgSub + ")" : "");
 
-      // Sincronizar campos clínicos de forma segura
-      $("ren-edad").value = px.edad;
-      $("ren-sexo").value = px.sexo;
-      $("ren-peso").value = px.peso;
-      $("hna-peso").value = px.peso;
-      $("hna-sexo").value = px.sexo;
-      $("cfs-select").value = String(px.cfs || 4);
+      // Sincronizar campos clínicos de forma segura (vacío queda vacío, nunca valores inventados)
+      $("ren-edad").value = px.edad || "";
+      $("ren-sexo").value = px.sexo || "";
+      $("ren-peso").value = px.peso || "";
+      $("hna-peso").value = px.peso || "";
+      $("hna-sexo").value = px.sexo || "";
+      if (px.cfs) $("cfs-select").value = String(px.cfs);
       $("del-parkinson").checked = Boolean(px.parkinson);
       $("orto-tfg").value = raTfgOk(px.tfg) === null ? "" : px.tfg;
       $("rx-px-nombre").value = px.ini;
-      $("rx-px-edad").value = px.edad;
-      $("rx-px-peso").value = px.peso;
+      $("rx-px-edad").value = px.edad || "";
+      $("rx-px-peso").value = px.peso || "";
       $("rx-px-tfg").value = raTfgOk(px.tfg) === null ? "" : px.tfg;
       raTfgNota("rx-px-tfg-nota", true, px.tfg);
       $("rx-px-dx").value = px.dx || "";
       $("rx-px-parkinson").checked = Boolean(px.parkinson);
-      $("rx-px-fragil").checked = (Number(px.cfs) || 4) >= 5 || (Number(px.peso) || 62) < 50;
-      $("lab-fragil").checked = (Number(px.cfs) || 4) >= 5;
+      $("rx-px-fragil").checked = (px.cfs != null && Number(px.cfs) >= 5) || (px.peso != null && Number(px.peso) > 0 && Number(px.peso) < 50);
+      $("lab-fragil").checked = px.cfs != null ? Number(px.cfs) >= 5 : true;
 
+      const prevScores = Object.assign({}, state.lastScores);
       updateFragil();
       updateRenal();
       updateDelirium();
       updateOrto();
       updateHiperna();
       updateLabs();
+      state.lastScores = prevScores; /* v1.33: sincronizar la ficha no cuenta como escalas capturadas para «Importar VGI» */
       renderRx();
       raHcRefresh();
     }
@@ -5656,7 +5703,7 @@
         list.innerHTML = state.pxList.map((p) =>
           '<button type="button" class="ficha-row' + (p.id === state.pxActiveId ? " active" : "") + '" data-px-sel="' + p.id + '">' +
           '<span class="fr-ini">' + escHtml(p.ini) + "</span>" +
-          '<span class="fr-main"><span class="fr-l1">' + escHtml(p.cama || "Sin cama") + " · " + p.edad + "a (" + p.sexo + ") · TFG " + raTfgTxt(p.tfg) + "</span>" +
+          '<span class="fr-main"><span class="fr-l1">' + escHtml([p.cama || "Sin cama", p.edad ? p.edad + "a" + (p.sexo ? " (" + p.sexo + ")" : "") : (p.sexo || ""), "TFG " + raTfgTxt(p.tfg)].filter(Boolean).join(" · ")) + "</span>" +
           '<span class="fr-l2">' + escHtml((p.parkinson ? "[PARKINSON/LEWY] " : "") + (p.dx || "Sin diagnóstico")) + "</span></span></button>"
         ).join("");
       }
@@ -5664,16 +5711,20 @@
       if (act) {
         $("px-in-ini").value = act.ini || "";
         $("px-in-cama").value = act.cama || "";
-        $("px-in-edad").value = act.edad || 78;
-        $("px-in-sexo").value = act.sexo || "F";
-        $("px-in-peso").value = act.peso || 62;
+        $("px-in-edad").value = act.edad || "";
+        $("px-in-sexo").value = act.sexo || "";
+        $("px-in-peso").value = act.peso || "";
         $("px-in-tfg").value = act.tfg || "";
         $("px-in-cuidador").value = act.cuidador || "";
-        $("px-in-cfs").value = act.cfs || 4;
+        $("px-in-cfs").value = act.cfs || "";
         $("px-in-alergias").value = act.alergias || "";
         $("px-in-dx").value = act.dx || "";
         $("px-in-parkinson").checked = Boolean(act.parkinson);
         raTfgNota("px-in-tfg-nota", true, act.tfg);
+      } else {
+        ["px-in-ini", "px-in-cama", "px-in-edad", "px-in-sexo", "px-in-peso", "px-in-tfg", "px-in-cuidador", "px-in-cfs", "px-in-alergias", "px-in-dx"].forEach((id) => { $(id).value = ""; });
+        $("px-in-parkinson").checked = false;
+        raTfgNota("px-in-tfg-nota", false, "");
       }
     }
 
@@ -5688,8 +5739,8 @@
         lines.push("Sin pacientes activos cargados en Fichas de Guardia.");
       } else {
         state.pxList.forEach((p, i) => {
-          lines.push((i + 1) + ". [" + p.ini + "] · " + (p.cama || "Sin cama") + " · " + p.edad + " años (" + p.sexo + ")");
-          lines.push("   TFG: " + (raTfgOk(p.tfg) === null ? "sin capturar" : p.tfg + " mL/min") + " | CFS: " + p.cfs + " | Alergias: " + (p.alergias || "Negadas") + (p.parkinson ? " | CANDADO: PARKINSON/LEWY (NO HALOPERIDOL)" : ""));
+          lines.push((i + 1) + ". [" + p.ini + "] · " + (p.cama || "Sin cama") + (p.edad ? " · " + p.edad + " años" : "") + (p.sexo ? " (" + p.sexo + ")" : ""));
+          lines.push("   TFG: " + (raTfgOk(p.tfg) === null ? "sin capturar" : p.tfg + " mL/min") + " | CFS: " + (p.cfs || "sin capturar") + " | Alergias: " + (p.alergias || "sin capturar") + (p.parkinson ? " | CANDADO: PARKINSON/LEWY (NO HALOPERIDOL)" : ""));
           lines.push("   Cuidador: " + (p.cuidador || "[NO REFERIDO]"));
           lines.push("   Dx / Pendientes: " + (p.dx || "[NO REFERIDO]"));
           if (Array.isArray(p.pendientes) && p.pendientes.length) lines.push("   Pendientes Escriba: " + p.pendientes.join(" · "));
@@ -6420,13 +6471,13 @@
         state.pxActiveId = null;
         $("px-in-ini").value = "";
         $("px-in-cama").value = "";
-        $("px-in-edad").value = 78;
-        $("px-in-sexo").value = "F";
-        $("px-in-peso").value = 62;
+        $("px-in-edad").value = "";
+        $("px-in-sexo").value = "";
+        $("px-in-peso").value = "";
         $("px-in-tfg").value = "";
         raTfgNota("px-in-tfg-nota", false, "");
         $("px-in-cuidador").value = "";
-        $("px-in-cfs").value = 4;
+        $("px-in-cfs").value = "";
         $("px-in-alergias").value = "";
         $("px-in-dx").value = "";
         $("px-in-parkinson").checked = false;
@@ -6440,12 +6491,12 @@
           ts: Date.now(),
           ini,
           cama: ($("px-in-cama").value || "").trim(),
-          edad: numVal("px-in-edad", 78),
-          sexo: $("px-in-sexo").value || "F",
-          peso: numVal("px-in-peso", 62),
+          edad: numVal("px-in-edad", null),
+          sexo: $("px-in-sexo").value || "",
+          peso: numVal("px-in-peso", null),
           tfg: numVal("px-in-tfg", null),
           cuidador: ($("px-in-cuidador").value || "").trim(),
-          cfs: numVal("px-in-cfs", 4),
+          cfs: numVal("px-in-cfs", null),
           alergias: ($("px-in-alergias").value || "").trim(),
           dx: ($("px-in-dx").value || "").trim(),
           parkinson: $("px-in-parkinson").checked
@@ -6582,6 +6633,7 @@
       updateDisfagia();
       updatePalia();
       updateLabs();
+      state.lastScores = {}; /* v1.33: los ejemplos iniciales no se importan como valoración capturada */
       renderRx();
       syncActivePxToUI();
       if ($("btn-consulta-expediente")) $("btn-consulta-expediente").addEventListener("click", raGuardarConsultaCompleta); /* v1.26 */
@@ -6712,5 +6764,6 @@
   window.RA_PV && window.RA_PV("rx-proto-box", { title: true });
 </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="geri" data-ra-label="Geri Assist" data-ra-href="../geri/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="geri"></script>
 </body>
 </html>

@@ -604,7 +604,7 @@ window.RA_SELFTEST["geri"] = function (__raAmbito) {
             finally { state.pxList = svL; state.pxActiveId = svA; }
             return nueva.ini === "M.G.R." && nueva.edad === 82 && nueva.sexo === "F" && nueva.peso === 58 && nueva.tfg === 45 && nueva.alergias === "AINE" && nueva.dx === "Síndrome de caídas" &&
               nueva.rxPacienteId === "px_vr3" && !r.faltan && conNombre.p.ini === "M.G.R." && JSON.stringify(nueva).indexOf("García") < 0 && mismasIni.nueva === true &&
-              misma.nueva === false && misma.ficha.edad === 83 && sinPeso.faltan === true && sinPeso.ficha.peso === 62 && !!nota && nota.paciente.pacienteId === "px_vr3" &&
+              misma.nueva === false && misma.ficha.edad === 83 && sinPeso.faltan === true && sinPeso.ficha.peso === null && sinPeso.ficha.edad === null && sinPeso.ficha.sexo === "" && sinPeso.ficha.cfs === null && !!nota && nota.paciente.pacienteId === "px_vr3" &&
               !!document.getElementById("btn-consulta-expediente");
           }],
           ["v1.27 Bloque 4: barra guiada del paciente activo, solo iniciales (oculta sin paciente; Ficha → VGI / HC → Nota → Receta y cierre)", () => {
@@ -654,7 +654,8 @@ window.RA_SELFTEST["geri"] = function (__raAmbito) {
             return Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute("aria-label") === esperado[id]; });
           }],
           ["v1.31 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", () => { const marca = ["brand-mark", "nav-brand"].every((c) => document.querySelectorAll("svg." + c + " path").length === 2); const t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; }],
-          ["v1.32 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas", () => { const s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); }]
+          ["v1.32 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas", () => { const s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); }],
+          ["v1.33 Captura rápida y sin datos inventados: botón (+), «Escríbelo todo junto», escalas por paciente y campos sin relleno (RACaptura 1.0)", () => { var C = window.RACaptura; if (!C || C.version !== "1.0.0" || !document.getElementById("ra-cap-t")) return false; var r = C.leer("Rosa Pérez 61 F 58 kg cama 4 alergia penicilina neumonía"); var n = C.leer("Ana 40 F no es alérgica a medicamentos"); if (r.nombre !== "Rosa Pérez" || r.edad !== 61 || r.sexo !== "F" || r.peso !== 58 || !r.betalactamico || n.alergias !== "Negadas" || n.betalactamico) return false; return !!document.getElementById("ra-mas") && document.getElementById("px-in-peso").defaultValue === "" && document.getElementById("px-in-edad").defaultValue === "" && document.getElementById("px-in-cfs").defaultValue === "" && document.getElementById("px-in-sexo").options[0].value === ""; }]
       ];
         return tests;
   }

@@ -46,7 +46,7 @@
   </script>
   <style>
     /* =======================================================
-       Cx Assist v1.35 · Tema "Base44" (Núcleo Resident Assist)
+       Cx Assist v1.36 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -686,7 +686,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Guardia Cirugía General</span>
-        <h1>Cx Assist <span class="spec-pill">CX · v1.35</span></h1>
+        <h1>Cx Assist <span class="spec-pill">CX · v1.36</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1633,7 +1633,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Cx Assist v1.35</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Cx Assist v1.36</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico quirúrgico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1707,7 +1707,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.35</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Cx Assist v1.36</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1747,8 +1747,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (92 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (92)</button>
+        <h4>Autodiagnóstico determinístico (93 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (93)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1865,7 +1865,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → CX ASSIST)
       ======================================================= */
-      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.35", prefix: "ra_v1_" };
+      const APP_META = { id: "cx-assist", name: "Cx Assist", specialty: "cirugia", version: "1.36", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2077,6 +2077,7 @@
         return { valid: true, pediatric: false, crcl, egfr, stage };
       }
       function calcRenal() {
+        delete calcSummaries.renal;
         const age = parseFloat($("ren-edad").value), weight = parseFloat($("ren-peso").value), talla = parseFloat($("ren-talla").value), cr = parseFloat($("ren-cr").value), sex = $("ren-sexo").value;
         const r = computeRenal(age, weight, talla, cr, sex);
         if (!r.valid) {
@@ -2176,11 +2177,12 @@
         return { cp, cpClass, meldNa };
       }
       function calcHepato() {
+        delete calcSummaries.hepato;
         const bil = parseFloat($("hep-bil").value), inr = parseFloat($("hep-inr").value), cr = parseFloat($("hep-cr").value), na = parseFloat($("hep-na").value), alb = parseFloat($("hep-alb").value);
         const asc = $("hep-asc").value, enc = $("hep-enc").value, dial = $("hep-dial").checked;
         const r = computeHepato(bil, inr, cr, na, alb, asc, enc, dial);
         if (!r.cp && !r.meldNa) {
-          $("hep-cp-val").textContent = "--"; $("hep-meld-val").textContent = "--"; $("hep-badge").textContent = "--"; $("tile-hep-val").textContent = "--"; $("hep-res").innerHTML = ""; return;
+          $("hep-cp-val").textContent = "--"; $("hep-cp-sub").textContent = "Mortalidad Qx abd."; $("hep-meld-val").textContent = "--"; $("hep-badge").textContent = "--"; $("tile-hep-val").textContent = "--"; $("hep-res").innerHTML = ""; return;
         }
         $("hep-cp-val").textContent = r.cp ? r.cpClass + " (" + r.cp + ")" : "--";
         $("hep-meld-val").textContent = r.meldNa !== null ? String(r.meldNa) : "--";
@@ -2239,6 +2241,7 @@
         return t;
       }
       function calcLiq() {
+        delete calcSummaries.liq;
         const p = parseFloat($("liq-peso").value), scq = parseFloat($("liq-scq").value) || 0, hrs = parseFloat($("liq-hrs").value) || 0, ya = parseFloat($("liq-ya").value);
         const hs = computeHollidaySegar(p), pk = computeParkland(p, scq, hrs, ya);
         $("liq-hs-val").textContent = hs ? Math.round(hs) : "--";
@@ -2436,6 +2439,7 @@
         return pts;
       }
       function calcGbs() {
+        delete calcSummaries.gbs;
         const sx = $("gbs-sexo").value, hb = parseFloat($("gbs-hb").value), urea = parseFloat($("gbs-urea").value), pas = parseFloat($("gbs-pas").value), fc = parseFloat($("gbs-fc").value);
         if (![hb, urea, pas, fc].every(Number.isFinite)) return;
         const pts = computeGbs(sx, hb, urea, pas, fc, $("gbs-mel").checked, $("gbs-sin").checked, $("gbs-hep").checked, $("gbs-ic").checked);
@@ -2487,6 +2491,7 @@
         return { si, clase, loss, cls, fast, under3h, masiva: si >= 1.4 };
       }
       function calcAtls() {
+        delete calcSummaries.atls;
         const fc = parseFloat($("at-fc").value), pas = parseFloat($("at-pas").value), fr = parseFloat($("at-fr").value), men = Number($("at-men").value);
         if (![fc, pas, fr].every(Number.isFinite) || pas <= 0) return;
         const r = computeAtls(fc, pas, fr, men, $("at-fast").checked, $("at-3h").checked);
@@ -4654,5 +4659,6 @@
   window.RA_PV && window.RA_PV("rx-output");
 </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="cx" data-ra-label="Cx Assist" data-ra-href="../cx/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="cx"></script>
 </body>
 </html>

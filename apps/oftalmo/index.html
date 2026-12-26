@@ -46,7 +46,7 @@
   </script>
   <style>
     /* =======================================================
-       Oftalmo Assist v1.29 · Tema "Base44" (Núcleo Resident Assist)
+       Oftalmo Assist v1.30 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -692,7 +692,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Oftalmología</span>
-        <h1>Oftalmo Assist <span class="spec-pill">v1.29</span></h1>
+        <h1>Oftalmo Assist <span class="spec-pill">v1.30</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1363,7 +1363,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Oftalmo Assist v1.29</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>Oftalmo Assist v1.30</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1443,7 +1443,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.29</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Oftalmo Assist v1.30</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1483,8 +1483,8 @@
       </div>
 
       <div class="modal-section">
-        <h4 id="selftest-title">Autodiagnóstico determinístico (104 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (104)</button>
+        <h4 id="selftest-title">Autodiagnóstico determinístico (105 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (105)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1601,7 +1601,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → OFTALMO ASSIST)
       ======================================================= */
-      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.29", prefix: "ra_v1_" };
+      const APP_META = { id: "oftalmo-assist", name: "Oftalmo Assist", specialty: "oftalmologia", version: "1.30", prefix: "ra_v1_" };
       const BRIDGE_SPECIALTY = "oftalmologia";
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
@@ -1890,6 +1890,7 @@
         }).join("\n") + "\nCD, MM, PL y NPL: 1.85, 2.3, 2.7 y 2.9 logMAR (cita POR PRECISAR)";
       }
       function calcAv() {
+        delete calcSummaries.av;
         const modo = $("av-modo").value;
         $("av-snellen-box").classList.toggle("hidden", modo !== "snellen");
         $("av-dist-box").classList.toggle("hidden", modo !== "cd" && modo !== "mm");
@@ -1947,6 +1948,7 @@
         return { valid: true, raw, cat, prob: OTS_PROB[cat] };
       }
       function calcOts() {
+        delete calcSummaries.ots;
         const o = Object.assign({ va: $("ots-va").value }, flagsOf("ots-in")), r = otsScore(o);
         if (!r.valid) {
           $("ots-raw").textContent = "--"; $("ots-cat").textContent = "--"; $("ots-prob").textContent = "";
@@ -1992,6 +1994,7 @@
         return { ok: true, txt: "pH en meta (7.0–7.4): espera y vuelve a medir antes de suspender (tiempo POR PRECISAR)" };
       }
       function calcQuim() {
+        delete calcSummaries.quim;
         const ph = phStatus($("quim-ph").value), rh = roperHall($("quim-corn").value, $("quim-isq").value), dua = duaGrade($("quim-horas").value, $("quim-conj").value);
         const ag = { alcali: "Álcali: penetra más y suele ser más grave.", acido: "Ácido: suele coagular la superficie y penetrar menos.", desc: "Agente desconocido: irriga igual hasta pH neutro." }[$("quim-agente").value] || "";
         const out = [], sum = [];
@@ -4199,5 +4202,6 @@
   window.RA_PV && window.RA_PV("rx-output");
 </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="oftalmo" data-ra-label="Oftalmo Assist" data-ra-href="../oftalmo/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="oftalmo"></script>
 </body>
 </html>

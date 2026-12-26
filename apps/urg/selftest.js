@@ -441,12 +441,13 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
     })(), "");
 
     check("66. v1.12 Escriba pendientes y purga: addPendientes respeta tope 30 y purge limpia sessionStorage", (function () {
-      var p = getActivePatient();
-      var prevPend = p.pending;
+      var prevList = state.patients, prevAct = state.activePxId, prevActLs = localStorage.getItem(KEYS.activePx);
       var prevPxLs = localStorage.getItem(KEYS.patients);
       var prevSess = null;
+      var p = { id: "px_test66", initials: "T.S.", bed: "Urg 1", pending: "" };
       try { prevSess = sessionStorage.getItem("ra_v1_urg_scribe_pend"); } catch (e) {}
       try {
+        state.patients = [p]; state.activePxId = p.id;
         p.pending = "";
         var arr = [], idx;
         for (idx = 1; idx <= 40; idx++) arr.push("Pendiente urg test " + idx);
@@ -460,9 +461,11 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
       } catch (e) {
         return false;
       } finally {
-        p.pending = prevPend;
+        state.patients = prevList; state.activePxId = prevAct;
         if (prevPxLs === null) localStorage.removeItem(KEYS.patients);
         else localStorage.setItem(KEYS.patients, prevPxLs);
+        if (prevActLs === null) localStorage.removeItem(KEYS.activePx);
+        else localStorage.setItem(KEYS.activePx, prevActLs);
         renderSbarPanel();
         try {
           if (prevSess === null) sessionStorage.removeItem("ra_v1_urg_scribe_pend");
@@ -770,10 +773,10 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
       return nueva.initials === "A.R.P." && nueva.age === 40 && nueva.sex === "F" && nueva.weight === 62 && nueva.egfr === 85 && nueva.allergies === "Penicilinas" &&
         nueva.preg === "t1" && /trimestre/.test(nueva.pending) && nueva.dx === "Dolor abdominal agudo" && nueva.rxPacienteId === "px_vr6" &&
         conNombre.p.ini === "A.R.P." && JSON.stringify(nueva).indexOf("Ruiz") < 0 && mismasIni.nueva === true && misma.nueva === false && misma.ficha.age === 41 &&
-        sinAlg.allergies === "Sin capturar en el Expediente" && /Verificar peso/.test(sinAlg.pending) && !/Verificar peso/.test(nueva.pending) && raIniciales("Ana Ruiz Prueba") === "A.R.P." && !!document.getElementById("btn-consulta-expediente");
+        sinAlg.allergies === "Sin capturar en el Expediente" && /Falta el peso/.test(sinAlg.pending) && sinAlg.weight === null && sinAlg.sex === "" && !/Falta el peso/.test(nueva.pending) && raIniciales("Ana Ruiz Prueba") === "A.R.P." && !!document.getElementById("btn-consulta-expediente");
     })(), "");
 
-    check("89. v1.25 Bloque 4: barra guiada del paciente activo, solo iniciales (sin diagnóstico no se ve; Ficha → Escalas / HC → Nota → Receta y cierre)", (function () {
+    check("89. v1.25 Bloque 4: barra guiada del paciente activo, solo iniciales (sin paciente no se ve; Ficha → Escalas / HC → Nota → Receta y cierre)", (function () {
       if (!window.RAPasos || RAPasos.version !== "1.0.0" || !RAPasos.selfTest().every(function (x) { return x.ok; }) || !raPasos || !raHc || typeof raHc.open !== "function") return false;
       var svP = state.patients, svA = state.activePxId, svOpen = raHc.open;
       var panelActivo = document.querySelector(".tab-panel.active"), tabPrev = panelActivo ? panelActivo.id : "tab-motor";
@@ -781,7 +784,7 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
       var sinPx = false, inicio = false, medio = false, fin = false, abrioHc = 0;
       try {
         raHc.open = function () { abrioHc++; }; /* sin abrir la ventana: confirma que el paso 2 llega a la HC NOM-004 */
-        state.patients = [{ id: "px_pasos0", initials: "P.A.", bed: "Urg 1", age: 45, dx: "" }]; state.activePxId = "px_pasos0";
+        state.patients = []; state.activePxId = "";
         raPasos.refresh(); sinPx = /hidden/.test(raPasos.el.className);
         state.patients = [{ id: "px_pasos", initials: "J.P.", bed: "Urg 2", age: 34, dx: "Dolor torácico" }]; state.activePxId = "px_pasos";
         switchTab("tab-motor");
@@ -825,6 +828,7 @@ window.RA_SELFTEST["urg"] = function (__raAmbito) {
     })());
     check("93. v1.29 Marca 2.0: ícono PNG para la pantalla de inicio del iPhone, dibujo nuevo en el encabezado y un solo oro", (function () { var s = document.getElementById("i-brand"); var marca = !!s && s.querySelectorAll("path").length === 2 && !!document.querySelector('svg.brand-mark use[href="#i-brand"]'); var t = document.querySelector('link[rel="apple-touch-icon"]'); return marca && !!t && t.getAttribute("sizes") === "180x180" && /(^|\/)icon-180\.png$/.test(t.getAttribute("href")) && getComputedStyle(document.body).getPropertyValue("--gold").trim() === "#d6a540"; })());
     check("94. v1.30 Marca 2.1: una sola voz, sin letra de máquina ni mayúsculas forzadas", (function () { var s = getComputedStyle(document.body).getPropertyValue("--mono"), m = document.querySelector(".mini-label, .metric-label, .tag"); return /Commissioner/.test(s) && (!m || getComputedStyle(m).textTransform === "none"); })());
+    check("95. v1.31 Captura rápida y sin datos inventados: botón (+), «Escríbelo todo junto», escalas por paciente y campos sin relleno (RACaptura 1.0)", (function () { var C = window.RACaptura; if (!C || C.version !== "1.0.0" || !document.getElementById("ra-cap-t")) return false; var r = C.leer("Rosa Pérez 61 F 58 kg cama 4 alergia penicilina neumonía"); var n = C.leer("Ana 40 F no es alérgica a medicamentos"); if (r.nombre !== "Rosa Pérez" || r.edad !== 61 || r.sexo !== "F" || r.peso !== 58 || !r.betalactamico || n.alergias !== "Negadas" || n.betalactamico) return false; return !!document.getElementById("ra-mas") && document.getElementById("ficha-weight").defaultValue === "" && document.getElementById("ficha-age").defaultValue === "" && document.getElementById("ficha-sex").options[0].value === ""; })());
     var passed = results.filter(function (r) { return r.pass; }).length;
     var summary = $("selftest-summary");
     summary.className = "alert " + (passed === results.length ? "ok" : "danger");

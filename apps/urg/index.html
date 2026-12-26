@@ -1716,7 +1716,7 @@
 
         <div class="info-card" id="offline-status-card">
           <span class="info-ico"><svg class="ic"><use href="#i-shield"/></svg></span>
-          <div><strong>Urg Assist v1.30 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
+          <div><strong>Urg Assist v1.31 · Motor determinístico offline</strong><br/><span id="net-status-text">Todas las calculadoras, choque, protocolos, receta RIS y notas NOM-004 funcionan sin internet.</span></div>
         </div>
       </div>
 
@@ -1840,7 +1840,7 @@
             </div>
             <div class="grid-2" style="margin-top:12px;">
               <label class="field">Sexo
-                <span class="select-wrap"><select id="sri-sex"><option value="M">Masculino</option><option value="F">Femenino</option></select><svg class="ic"><use href="#i-chevron"/></svg></span>
+                <span class="select-wrap"><select id="sri-sex"><option value="M">Masculino</option><option value="F">Femenino</option><option value="">Elige…</option></select><svg class="ic"><use href="#i-chevron"/></svg></span>
               </label>
               <label class="field">Perfil clínico
                 <span class="select-wrap">
@@ -2516,10 +2516,10 @@
               <p class="mini-label">Candados clínicos del paciente (sincronizados con Ficha)</p>
               <div class="grid-2">
                 <label class="field">Alergias medicamentosas
-                  <input type="text" id="rx-allergies" placeholder="Ej. penicilina, AINEs, sulfa" />
+                  <input type="text" id="rx-allergies" placeholder="Negadas / penicilina, AINEs, sulfa" />
                 </label>
                 <label class="field">TFG estimada (mL/min/1.73m²)
-                  <input type="number" id="rx-egfr" value="90" min="5" max="160" />
+                  <input type="number" id="rx-egfr" min="5" max="160" placeholder="Sin capturar" />
                 </label>
               </div>
               <div class="grid-2" style="margin-top:10px;">
@@ -2854,7 +2854,7 @@
 
     <footer class="app-foot no-print">
       <div class="app-foot-in">
-        <div><strong>Urg Assist v1.30</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
+        <div><strong>Urg Assist v1.31</strong> · Resident Assist · Urgencias Médico-Quirúrgicas (México)</div>
         <div class="foot-note">Herramienta de apoyo clínico determinístico. No sustituye el juicio médico directo.</div>
       </div>
     </footer>
@@ -2896,14 +2896,14 @@
         <label class="field">Cama / Área<input type="text" id="ficha-bed" placeholder="Choque 1 / Obs 4" /></label>
       </div>
       <div class="grid-2" style="margin-top:10px;">
-        <label class="field">Edad (años)<input type="number" id="ficha-age" min="0" max="120" value="45" /></label>
+        <label class="field">Edad (años)<input type="number" id="ficha-age" min="0" max="120" placeholder="Años" /></label>
         <label class="field">Sexo
-          <span class="select-wrap"><select id="ficha-sex"><option value="M">Masculino</option><option value="F">Femenino</option></select><svg class="ic"><use href="#i-chevron"/></svg></span>
+          <span class="select-wrap"><select id="ficha-sex"><option value="">Elige…</option><option value="M">Masculino</option><option value="F">Femenino</option></select><svg class="ic"><use href="#i-chevron"/></svg></span>
         </label>
       </div>
       <div class="grid-2" style="margin-top:10px;">
-        <label class="field">Peso (kg)<input type="number" id="ficha-weight" min="2" max="250" step="0.5" value="70" /></label>
-        <label class="field">TFG estimada (mL/min)<input type="number" id="ficha-egfr" min="5" max="160" value="90" /></label>
+        <label class="field">Peso (kg)<input type="number" id="ficha-weight" min="2" max="250" step="0.5" placeholder="kg" /></label>
+        <label class="field">TFG estimada (mL/min)<input type="number" id="ficha-egfr" min="5" max="160" placeholder="mL/min" /></label>
       </div>
       <div class="grid-2" style="margin-top:10px;">
         <label class="field">Alergias<input type="text" id="ficha-allergies" placeholder="Negadas / Penicilina / AINEs" /></label>
@@ -2946,7 +2946,7 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.30</span></h3>
+        <h3 id="cfg-title">Ajustes <span class="ver-chip">Urg v1.31</span></h3>
         <button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar ajustes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <p class="modal-intro">Prefijo compartido <code>ra_v1_</code> en <code>localStorage</code>. Todo el motor clínico funciona <strong>100% offline</strong>.</p>
@@ -3027,7 +3027,7 @@
 
       <!-- Suite de 67 pruebas determinísticas -->
       <div class="modal-section">
-        <h4>Autodiagnóstico Clínico Determinístico (94 pruebas)</h4>
+        <h4>Autodiagnóstico Clínico Determinístico (95 pruebas)</h4>
         <p class="cfg-help">Verifica fórmulas de vasoactivos, SRI, NEWS2, ATLS, Parkland, Gasometría, EVC, TEP, ACLS, Toxicología, Status, Sepsis/SOFA, Hiperkalemia/CAD, candados RIS, filtro PII y cifrado AES-GCM.</p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary btn-sm" id="btn-run-selftest">Ejecutar suite de pruebas</button>
@@ -3352,23 +3352,32 @@
   /* =========================================================================
    * 3. ESTADO GLOBAL, MULTI-PACIENTE Y AUTO-PURGA LFPDPPP
    * ========================================================================= */
+  /* v1.31 · Sin datos inventados: la ficha nueva nace vacía. Antes nacía como «P.A.», hombre, 45 años, 70 kg, TFG 90 y alergias «Negadas». */
   function defaultPatient() {
-    return {
-      id: "px_" + Date.now(),
-      initials: "P.A.",
-      bed: "Urg 1",
-      age: 45,
-      sex: "M",
-      weight: 70,
-      egfr: 90,
-      allergies: "Negadas",
-      preg: "no",
-      severity: "estable",
-      infusions: "",
-      dx: "",
-      pending: "",
-      updatedAt: nowIso()
-    };
+    return { id: "px_" + Date.now(), initials: "", bed: "", age: null, sex: "", weight: null, egfr: null, allergies: "", preg: "no", severity: "estable", infusions: "", dx: "", pending: "", updatedAt: nowIso() };
+  }
+  /* Sin ningún paciente, las calculadoras enseñan cómo funcionan con un ejemplo. No se guarda ni se imprime. */
+  function pacienteEjemplo() {
+    var p = defaultPatient(); p.id = ""; p.isDemo = true; p.age = 45; p.sex = "M"; p.weight = 70; p.egfr = 90; return p;
+  }
+  /* Las que la app creaba sola y nadie tocó: no son pacientes */
+  function esInventado(p) {
+    return !!p && !p.rxPacienteId && /^P\.(A|\d{1,2})\.$/.test(p.initials || "") && /^Urg \d{1,2}$/.test(p.bed || "") && p.age === 45 && p.sex === "M" && p.weight === 70 && p.egfr === 90 &&
+      p.allergies === "Negadas" && p.preg === "no" && p.severity === "estable" && !p.infusions && !p.dx && !p.pending;
+  }
+  function pacienteReal() { var p = getActivePatient(); return p.isDemo ? null : p; }
+  function pxImprime() { return pacienteReal() || defaultPatient(); } /* notas, recetas y entregas: sin dato sale un hueco, nunca el ejemplo */
+  function oRaya(v, sufijo) { return v ? v + (sufijo || "") : "___"; }
+  function sexoTxt(s) { return s === "F" ? "Femenino" : s === "M" ? "Masculino" : "___"; }
+  function conHuecos(html, que) { /* lo que no se puede calcular queda en «___» y se dice qué falta */
+    if (!/\bNaN\b/.test(html)) return html;
+    return '<div class="alert warn" data-falta><strong>Falta ' + (que || "el peso") + '.</strong> Escríbelo aquí arriba o en la ficha del paciente para ver las dosis.</div>' + html.replace(/\bNaN\b/g, "___");
+  }
+  function faltaPeso(idPeso, idSalida, idChip, chip) { /* las que dependen por completo del peso */
+    if (num($(idPeso).value, 0) > 0) return false;
+    if (idChip) $(idChip).textContent = chip || "Falta el peso";
+    $(idSalida).innerHTML = '<div class="alert warn" data-falta><strong>Falta el peso.</strong> Escríbelo aquí arriba o en la ficha del paciente para ver las dosis.</div>';
+    return true;
   }
 
   var state = {
@@ -3428,15 +3437,14 @@
   }
 
   function loadPatients() {
-    var pts = lsGet(KEYS.patients, []);
-    if (!Array.isArray(pts) || pts.length === 0) {
-      pts = [defaultPatient()];
-      lsSet(KEYS.patients, pts);
-    }
+    var pts = lsGet(KEYS.patients, []), n;
+    if (!Array.isArray(pts)) pts = [];
+    n = pts.length; pts = pts.filter(function (p) { return p && !esInventado(p); });
+    if (pts.length !== n) lsSet(KEYS.patients, pts);
     state.patients = pts;
-    var active = localStorage.getItem(KEYS.activePx) || pts[0].id;
+    var active = localStorage.getItem(KEYS.activePx) || "";
     var found = pts.some(function (p) { return p.id === active; });
-    state.activePxId = found ? active : pts[0].id;
+    state.activePxId = found ? active : (pts[0] ? pts[0].id : "");
     localStorage.setItem(KEYS.activePx, state.activePxId);
   }
 
@@ -3444,7 +3452,7 @@
     for (var i = 0; i < state.patients.length; i++) {
       if (state.patients[i].id === state.activePxId) return state.patients[i];
     }
-    return state.patients[0] || defaultPatient();
+    return pacienteEjemplo();
   }
 
   /* v1.19 · Nota segura: al cambiar de paciente se limpia la nota (recuperable en memoria). */
@@ -3454,7 +3462,7 @@
     var box = $("nota-origen");
     if (!box) return;
     var p = getActivePatient();
-    var out = ["<div><strong>Paciente activo:</strong> " + esc(p.initials || "Px") + " · <strong>Alergias:</strong> " + esc(p.allergies || "sin capturar") + "</div>",
+    var out = ["<div><strong>Paciente activo:</strong> " + esc(p.isDemo ? "ninguno" : p.initials || "Px") + (p.isDemo ? "" : " · <strong>Alergias:</strong> " + esc(p.allergies || "sin capturar")) + "</div>",
       '<div class="nota-origen-sub">Diagnóstico y plan: solo lo que está escrito en los campos de arriba.</div>'];
     if (raNotaPrev) out.push('<button type="button" class="btn btn-secondary btn-sm" id="btn-nota-recuperar">Recuperar nota anterior (' + esc(raNotaPrev.px) + ")</button>");
     box.innerHTML = out.join("");
@@ -3481,24 +3489,26 @@
 
   function syncPatientToUI() {
     var p = getActivePatient();
-    if (raNotaUltimoPx != null && raNotaUltimoPx !== p.id) raNotaReset();
+    if (raNotaUltimoPx && raNotaUltimoPx !== p.id) raNotaReset(); /* de «sin paciente» al primero no se borra nada */
     raNotaUltimoPx = p.id; raNotaUltimoIni = p.initials || "Px";
     $("px-chip-label").textContent = (p.initials || "Px") + (p.bed ? " · " + p.bed : "");
-    $("btn-open-ficha").classList.add("has-ficha");
+    $("btn-open-ficha").classList.toggle("has-ficha", !p.isDemo);
     if (raPasos) raPasos.refresh(); /* v1.25 · barra guiada */
     $("kpi-px-count").textContent = String(state.patients.length);
-    $("kpi-px-sub").textContent = (p.initials || "Px") + " · " + p.weight + " kg · TFG " + p.egfr + " · Alergias: " + (p.allergies || "Negadas");
+    var falta = [p.weight ? "" : "peso", p.egfr ? "" : "TFG", p.allergies ? "" : "alergias"].filter(Boolean);
+    $("kpi-px-sub").textContent = p.isDemo ? "Sin paciente · toca para capturarlo"
+      : [p.initials || "Px", p.weight ? p.weight + " kg" : "", p.egfr ? "TFG " + p.egfr : "", p.allergies ? "Alergias: " + p.allergies : "", falta.length ? "Falta: " + falta.join(", ") : ""].filter(Boolean).join(" · ");
 
     /* Sincronizar pesos y parámetros en calculadoras y receta */
     var weightIds = ["pump-weight", "sri-weight", "tr-weight", "burn-weight", "evc-weight", "tox-weight", "ana-weight", "st-weight", "sca-weight", "sep-weight", "cad-weight"];
     weightIds.forEach(function (wid) {
       var el = $(wid);
-      if (el) el.value = p.weight;
+      if (el) el.value = p.weight || "";
     });
-    if ($("sri-age")) $("sri-age").value = p.age;
-    if ($("sri-sex")) $("sri-sex").value = p.sex;
-    if ($("rx-allergies")) $("rx-allergies").value = p.allergies === "Negadas" ? "" : (p.allergies || "");
-    if ($("rx-egfr")) $("rx-egfr").value = p.egfr;
+    if ($("sri-age")) $("sri-age").value = p.age || "";
+    if ($("sri-sex")) $("sri-sex").value = p.sex || "";
+    if ($("rx-allergies")) $("rx-allergies").value = p.allergies || ""; /* v1.31: «Negadas» se ve; vacío es «sin capturar» */
+    if ($("rx-egfr")) $("rx-egfr").value = p.isDemo ? "" : (p.egfr || "");
     if ($("rx-preg")) $("rx-preg").value = p.preg || "no";
     if ($("rx-dx") && p.dx && !$("rx-dx").value) $("rx-dx").value = p.dx;
     if ($("note-dx") && p.dx && !$("note-dx").value) $("note-dx").value = p.dx;
@@ -3512,17 +3522,21 @@
 
   function populateFichaModal() {
     var sel = $("ficha-select");
-    sel.innerHTML = state.patients.map(function (p) {
-      return '<option value="' + esc(p.id) + '">' + esc((p.initials || "Px") + " — " + (p.bed || "Sin cama") + " (" + p.weight + " kg)") + "</option>";
+    var p = getActivePatient();
+    sel.innerHTML = (p.isDemo ? '<option value="">Paciente nuevo</option>' : "") + state.patients.map(function (x) {
+      return '<option value="' + esc(x.id) + '">' + esc((x.initials || "Px") + " — " + (x.bed || "Sin cama") + (x.weight ? " (" + x.weight + " kg)" : "")) + "</option>";
     }).join("");
     sel.value = state.activePxId;
-    var p = getActivePatient();
+    sel.parentNode.style.display = state.patients.length ? "" : "none";
+    $("btn-ficha-add").classList.toggle("hidden", p.isDemo === true);
+    $("btn-ficha-del").classList.toggle("hidden", p.isDemo === true);
+    if (p.isDemo) p = defaultPatient();
     $("ficha-initials").value = p.initials || "";
     $("ficha-bed").value = p.bed || "";
-    $("ficha-age").value = p.age || 45;
-    $("ficha-sex").value = p.sex || "M";
-    $("ficha-weight").value = p.weight || 70;
-    $("ficha-egfr").value = p.egfr || 90;
+    $("ficha-age").value = p.age || "";
+    $("ficha-sex").value = p.sex || "";
+    $("ficha-weight").value = p.weight || "";
+    $("ficha-egfr").value = p.egfr || "";
     $("ficha-allergies").value = p.allergies || "";
     $("ficha-preg").value = p.preg || "no";
     $("ficha-severity").value = p.severity || "estable";
@@ -3532,20 +3546,24 @@
   }
 
   function saveFichaFromModal() {
-    var p = getActivePatient();
-    p.initials = ($("ficha-initials").value || "P.A.").trim().toUpperCase();
-    p.bed = ($("ficha-bed").value || "Urg").trim();
-    p.age = Math.max(0, Math.min(120, num($("ficha-age").value, 45)));
-    p.sex = $("ficha-sex").value || "M";
-    p.weight = Math.max(2, Math.min(250, num($("ficha-weight").value, 70)));
-    p.egfr = Math.max(5, Math.min(160, num($("ficha-egfr").value, 90)));
-    p.allergies = ($("ficha-allergies").value || "Negadas").trim();
+    var p = pacienteReal(), nuevo = !p, txt = function (id) { return String($(id).value || "").trim(); };
+    var entre = function (id, lo, hi) { var v = num($(id).value, NaN); return v >= 0 ? Math.max(lo, Math.min(hi, v)) : null; }; /* lo que no se escribió queda vacío */
+    if (!txt("ficha-initials") && !txt("ficha-age") && !txt("ficha-bed")) { showToast("Escribe al menos iniciales, edad o cama."); $("ficha-initials").focus(); return; }
+    if (nuevo) p = defaultPatient();
+    p.initials = (txt("ficha-initials") || "Px").toUpperCase();
+    p.bed = txt("ficha-bed");
+    p.age = entre("ficha-age", 0, 120);
+    p.sex = $("ficha-sex").value || "";
+    p.weight = entre("ficha-weight", 2, 250);
+    p.egfr = entre("ficha-egfr", 5, 160);
+    p.allergies = txt("ficha-allergies");
     p.preg = $("ficha-preg").value || "no";
     p.severity = $("ficha-severity").value || "estable";
     p.infusions = ($("ficha-infusions").value || "").trim();
     p.dx = ($("ficha-dx").value || "").trim();
     p.pending = ($("ficha-pending").value || "").trim();
     p.updatedAt = nowIso();
+    if (nuevo) { state.patients.push(p); state.activePxId = p.id; localStorage.setItem(KEYS.activePx, p.id); }
     lsSet(KEYS.patients, state.patients);
     syncPatientToUI();
     closeModal("modal-ficha");
@@ -3557,6 +3575,7 @@
     if (!box) return;
     var clean = String(text || "").trim();
     if (!clean) return;
+    if (/\bNaN\b|undefined/.test(clean)) { showToast("Faltan datos para ese cálculo: complétalos antes de mandarlo a la nota."); return; }
     box.value = box.value.trim() ? (box.value.trim() + "\n\n" + clean) : clean;
     switchTab("tab-notas");
     showToast("Resumen clínico enviado a la Nota NOM-004.");
@@ -3565,8 +3584,8 @@
   /* =========================================================================
    * 4. NAVEGACIÓN DE 5 PESTAÑAS Y BUSCADOR GLOBAL
    * ========================================================================= */
-  /* v1.25 · Bloque 4: barra guiada del paciente activo (RAPasos 1.0), solo con iniciales. En Urg siempre hay una ficha de trabajo
-     («P.A.»): la barra aparece cuando la ficha activa ya tiene diagnóstico o viene del Expediente; si no, las pestañas quedan libres. */
+  /* v1.25 · Bloque 4: barra guiada del paciente activo (RAPasos 1.0), solo con iniciales. Sin paciente no se ve
+     y las pestañas quedan libres. */
   var raPasos = null;
   function raPasosHc() { if (raHc && typeof raHc.open === "function") raHc.open(); else switchTab("tab-notas"); }
   function raPasosMontar() {
@@ -3582,7 +3601,7 @@
         { id: "nota", etiqueta: "Nota", ir: function () { switchTab("tab-notas"); } },
         { id: "receta", etiqueta: "Receta y cierre", ir: function () { switchTab("tab-rx"); } }
       ],
-      paciente: function () { var p = getActivePatient(); return p && (p.dx || p.rxPacienteId) ? (p.initials || "Px") + (p.age ? " · " + p.age + " a" : "") : ""; },
+      paciente: function () { var p = pacienteReal(); return p ? (p.initials || "Px") + (p.age ? " · " + p.age + " a" : "") : ""; },
       actual: function () { var a = document.querySelector(".tab-panel.active"); return (a && mapa[a.id]) || ""; },
       cierre: { etiqueta: "Guardar consulta en Expediente", ir: function () { raGuardarConsultaCompleta(); } }
     });
@@ -3665,7 +3684,7 @@
 
   function calcPumpPure(drugKey, mode, weight, inputVal, amt, vol) {
     var d = PUMP_DRUGS[drugKey] || PUMP_DRUGS.norepi;
-    var w = Math.max(1, num(weight, 70));
+    var w = Math.max(1, num(weight, NaN));
     var a = Math.max(0.01, num(amt, d.stdAmt));
     var v = Math.max(1, num(vol, d.stdVol));
     var val = Math.max(0, num(inputVal, 0));
@@ -3694,6 +3713,7 @@
   }
 
   function renderPump() {
+    if (PUMP_DRUGS[$("pump-drug").value].weightBased && faltaPeso("pump-weight", "pump-output", "tv-bombas")) return null;
     var key = $("pump-drug").value;
     var d = PUMP_DRUGS[key];
     $("pump-unit-lbl").textContent = state.pumpMode === "to_ml" ? d.unit : "mL/h";
@@ -3721,9 +3741,9 @@
 
   /* 5.2 Secuencia Rápida de Intubación (SRI) */
   function calcSriPure(weight, age, sex, profile, contraSux) {
-    var w = Math.max(3, num(weight, 70));
-    var a = Math.max(0, num(age, 45));
-    var tet = a < 16 ? round((a / 4) + 3.5, 1) : (sex === "F" ? 7.5 : 8.0);
+    var w = Math.max(3, num(weight, NaN));
+    var a = Math.max(0, num(age, NaN));
+    var tet = !(a >= 0) || (a >= 16 && sex !== "F" && sex !== "M") ? NaN : a < 16 ? round((a / 4) + 3.5, 1) : (sex === "F" ? 7.5 : 8.0);
     var depth = round(tet * 3, 1);
     var preferredInd = "Etomidato";
     if (profile === "choque") preferredInd = "Ketamina o Etomidato (evitar Propofol)";
@@ -3752,12 +3772,13 @@
   }
 
   function renderSri() {
+    if (faltaPeso("sri-weight", "sri-output", "tv-sri")) return null;
     var r = calcSriPure($("sri-weight").value, $("sri-age").value, $("sri-sex").value, $("sri-profile").value, $("sri-contra-sux").checked);
-    $("tv-sri").textContent = "TET " + r.tet;
+    $("tv-sri").textContent = "TET " + (r.tet || "—");
     var suxAlert = r.contraSux
       ? '<div class="alert danger"><strong>SUCCINILCOLINA CONTRAINDICADA:</strong> Usar <strong>Rocuronio ' + r.rocuroniumMg + ' mg IV</strong> (1.2 mg/kg). Riesgo de hiperkalemia letal.</div>'
       : '<div class="alert ok"><strong>Inductor sugerido:</strong> ' + esc(r.preferredInd) + '</div>';
-    $("sri-output").innerHTML =
+    $("sri-output").innerHTML = conHuecos(
       '<div class="metrics-row">' +
         '<div class="metric-box ok"><div class="m-lbl">TET con globo</div><div class="m-val">' + r.tet + ' mm</div><div class="m-sub">' + esc(r.blade) + '</div></div>' +
         '<div class="metric-box"><div class="m-lbl">Fijación comisura</div><div class="m-val">' + r.depth + ' cm</div><div class="m-sub">3 × diámetro TET</div></div>' +
@@ -3768,7 +3789,7 @@
         '<tr><td><strong>Inducción</strong></td><td>Etomidato (0.3 mg/kg)<br/>Ketamina (1.5 mg/kg)<br/>Propofol (1.5 mg/kg)<br/>Midazolam (0.2 mg/kg)</td><td><code>' + r.etomidateMg + ' mg IV</code><br/><code>' + r.ketamineMg + ' mg IV</code><br/><code>' + r.propofolMg + ' mg IV</code><br/><code>' + r.midazolamMg + ' mg IV</code></td></tr>' +
         '<tr><td><strong>Parálisis</strong></td><td>Rocuronio (1.2 mg/kg)<br/>Succinilcolina (1.5 mg/kg)</td><td><code>' + r.rocuroniumMg + ' mg IV</code><br/><code>' + (r.contraSux ? "CONTRAINDICADA" : (r.succinylMg + " mg IV")) + '</code></td></tr>' +
         '<tr><td><strong>Post-IOT</strong></td><td>Fentanilo + Propofol / Midaz</td><td><code>Fenta ' + r.postFentaMcgH + ' mcg/h · Prop ' + r.postPropMgH + ' mg/h</code></td></tr>' +
-      '</tbody></table>';
+      '</tbody></table>', "la edad o el sexo");
     return r;
   }
 
@@ -3864,7 +3885,7 @@
 
   /* 5.4 Trauma / ATLS */
   function calcTraumaPure(hr, sbp, weight, hours, gcs, bd) {
-    var w = Math.max(10, num(weight, 70));
+    var w = Math.max(10, num(weight, NaN));
     var h = Math.max(1, num(hr, 80));
     var s = Math.max(30, num(sbp, 120));
     var si = round(h / s, 2);
@@ -3899,22 +3920,25 @@
   }
 
   function renderTrauma() {
-    var r = calcTraumaPure($("tr-hr").value, $("tr-sbp").value, $("tr-weight").value, $("tr-hours").value, parseInt($("tr-gcs").value, 10), num($("tr-bd").value, -2));
+    if (!(num($("tr-hr").value, 0) > 0) || !(num($("tr-sbp").value, 0) > 0)) {
+      $("tv-trauma").textContent = "IC —"; $("trauma-output").innerHTML = '<div class="alert warn" data-falta><strong>Faltan la frecuencia cardiaca y la presión sistólica.</strong> Sin ellas no hay índice de choque.</div>'; return null;
+    }
+    var r = calcTraumaPure($("tr-hr").value, $("tr-sbp").value, $("tr-weight").value, $("tr-hours").value, parseInt($("tr-gcs").value, 10), num($("tr-bd").value, NaN));
     $("tv-trauma").textContent = "IC " + r.si.toFixed(2);
     var roman = ["", "I", "II", "III", "IV"][r.hemorrhageClass];
-    $("trauma-output").innerHTML =
+    $("trauma-output").innerHTML = conHuecos(
       '<div class="metrics-row">' +
         '<div class="metric-box ' + (r.si >= 1 ? "danger" : (r.si >= 0.8 ? "warn" : "ok")) + '"><div class="m-lbl">Índice de Choque</div><div class="m-val">' + r.si.toFixed(2) + '</div><div class="m-sub">Normal 0.5–0.7 · Alerta ≥0.9</div></div>' +
         '<div class="metric-box ' + r.level + '"><div class="m-lbl">Hemorragia ATLS</div><div class="m-val">Clase ' + roman + '</div><div class="m-sub">Pérdida ' + r.pct + ' (~' + r.lossMl + ' mL)</div></div>' +
       '</div>' +
       '<div class="alert ' + r.level + '"><strong>Reanimación:</strong> ' + esc(r.fluid) + '</div>' +
-      '<div class="alert ' + (r.txaOk ? "ok" : "danger") + '"><strong>Ácido Tranexámico (TXA):</strong> ' + esc(r.txaMsg) + '</div>';
+      '<div class="alert ' + (r.txaOk ? "ok" : "danger") + '"><strong>Ácido Tranexámico (TXA):</strong> ' + esc(r.txaMsg) + '</div>', "el peso");
     return r;
   }
 
   /* 5.5 Quemados (Regla de los 9 Wallace + Parkland) */
   function calcParklandPure(weight, scq, hoursElapsed, givenMl, burnType) {
-    var w = Math.max(5, num(weight, 70));
+    var w = Math.max(5, num(weight, NaN));
     var pct = Math.max(0, Math.min(100, num(scq, 0)));
     var hrs = Math.max(0, Math.min(24, num(hoursElapsed, 0)));
     var given = Math.max(0, num(givenMl, 0));
@@ -3933,6 +3957,7 @@
   }
 
   function renderBurn() {
+    if (faltaPeso("burn-weight", "burn-output", "tv-quemados")) return null;
     var manual = num($("burn-manual-pct").value, 0);
     var sum = 0;
     qAll(".burn-cb:checked").forEach(function (cb) { sum += num(cb.getAttribute("data-pct"), 0); });
@@ -4024,7 +4049,7 @@
 
   /* 5.7 EVC Isquémico (NIHSS abreviado + Alteplasa / Tenecteplasa) */
   function calcEvcPure(weight, hours, sbp, dbp, gluc, nihss, ctBleed, coag) {
-    var w = Math.max(30, num(weight, 75));
+    var w = Math.max(30, num(weight, NaN));
     var hrs = Math.max(0, num(hours, 2));
     var alteplaseTotal = Math.min(90, round(w * 0.9, 1));
     var alteplaseBolus = round(alteplaseTotal * 0.1, 1);
@@ -4042,6 +4067,8 @@
     if (coag) blocks.push("Coagulopatía / Anticoagulación activa.");
     if (gluc < 50) blocks.push("Hipoglucemia (<50 mg/dL): corregir primero con dextrosa y reevaluar déficit.");
     if (sbp > 185 || dbp > 110) blocks.push("PA > 185/110 mmHg: descender suavemente (Labetalol / Nicardipino) antes de trombolizar.");
+
+    if (!(sbp > 0) || !(dbp > 0) || !(gluc > 0)) blocks.push("Faltan presión arterial o glucosa capilar: captúralas antes de trombolizar.");
 
     var inWindowIv = hrs <= 4.5;
     var inWindowEvt = hrs <= 24;
@@ -4061,18 +4088,18 @@
   function renderEvc() {
     var nihss = 0;
     qAll(".nihss-in").forEach(function (inp) { nihss += Math.max(0, parseInt(inp.value || "0", 10)); });
-    var r = calcEvcPure($("evc-weight").value, $("evc-hours").value, num($("evc-sbp").value, 160), num($("evc-dbp").value, 90), num($("evc-gluc").value, 120), nihss, $("evc-ct-bleed").checked, $("evc-coag").checked);
+    var r = calcEvcPure($("evc-weight").value, $("evc-hours").value, num($("evc-sbp").value, NaN), num($("evc-dbp").value, NaN), num($("evc-gluc").value, NaN), nihss, $("evc-ct-bleed").checked, $("evc-coag").checked);
     $("tv-evc").textContent = "NIHSS " + r.nihss;
     var blocksHtml = r.blocks.length
       ? '<div class="alert danger"><strong>Candados de seguridad:</strong><ul class="step-list">' + r.blocks.map(function (b) { return '<li class="step-item danger">' + esc(b) + '</li>'; }).join("") + '</ul></div>'
       : '<div class="alert ok"><strong>Sin contraindicaciones críticas marcadas.</strong></div>';
-    $("evc-output").innerHTML =
+    $("evc-output").innerHTML = conHuecos(
       '<div class="metrics-row">' +
         '<div class="metric-box ' + (r.nihss >= 6 ? "danger" : "warn") + '"><div class="m-lbl">NIHSS Total</div><div class="m-val">' + r.nihss + ' pts</div><div class="m-sub">' + esc(r.sev) + '</div></div>' +
         '<div class="metric-box ' + r.cls + '"><div class="m-lbl">Alteplasa (tope 90 mg)</div><div class="m-val">' + r.alteplaseTotal + ' mg</div><div class="m-sub">Bolo 10%: ' + r.alteplaseBolus + ' mg · 60m: ' + r.alteplaseInf + ' mg</div></div>' +
       '</div>' +
       '<div class="alert ' + r.cls + '"><strong>' + esc(r.windowMsg) + '</strong><br/>Alternativa <strong>Tenecteplasa (0.25 mg/kg, tope 25 mg):</strong> <code>' + r.tnkDose + ' mg IV bolo único</code>.</div>' +
-      blocksHtml;
+      blocksHtml, "el peso");
     return r;
   }
 
@@ -4192,7 +4219,7 @@
 
   /* 6.3 Toxicología y 8 Antídotos por peso */
   function calcToxPure(agent, weight) {
-    var w = Math.max(5, num(weight, 70));
+    var w = Math.max(5, num(weight, NaN));
     var wCap100 = Math.min(100, w);
     var map = {
       paracetamol: {
@@ -4275,15 +4302,15 @@
   function renderTox() {
     var r = calcToxPure($("tox-agent").value, $("tox-weight").value);
     $("cv-tox").textContent = r.antidote.split(" ")[0];
-    $("tox-output").innerHTML =
+    $("tox-output").innerHTML = conHuecos(
       '<div class="alert ' + r.cls + '"><strong>Antídoto: ' + esc(r.antidote) + '</strong></div>' +
-      '<ul class="step-list">' + r.lines.map(function (l) { return '<li class="step-item">' + esc(l) + '</li>'; }).join("") + '</ul>';
+      '<ul class="step-list">' + r.lines.map(function (l) { return '<li class="step-item">' + esc(l) + '</li>'; }).join("") + '</ul>', "el peso");
     return r;
   }
 
   /* 6.4 Anafilaxia */
   function calcAnaPure(weight, group, onBb, refractory, age) {
-    var w = Math.max(3, num(weight, 70));
+    var w = Math.max(3, num(weight, NaN));
     var isPed = group === "ped" || w < 50;
     var hasAge = age !== undefined && age !== null && String(age).trim() !== "" && isFinite(Number(age)) && Number(age) >= 0;
     /* Tope: 0.3 mg en < 12 años (sin edad: < 30 kg); 0.5 mg en >= 12 años o adultos (WAO 2020; criterio del médico, 5 dic 2026) */
@@ -4308,19 +4335,19 @@
 
   function renderAna() {
     var r = calcAnaPure($("ana-weight").value, $("ana-group").value, $("ana-bb").checked, $("ana-refr").checked, $("ana-age").value);
-    $("cv-ana").textContent = r.epiMg + " mg IM";
-    $("ana-output").innerHTML =
+    $("cv-ana").textContent = r.epiMg ? r.epiMg + " mg IM" : "Falta el peso";
+    $("ana-output").innerHTML = conHuecos(
       '<div class="metrics-row">' +
         '<div class="metric-box danger"><div class="m-lbl">Adrenalina IM (1:1000)</div><div class="m-val">' + r.epiMg + ' mg</div><div class="m-sub">Muslo anterolateral c/5–15 min</div></div>' +
         '<div class="metric-box warn"><div class="m-lbl">Bolo Cristaloides</div><div class="m-val">' + r.fluidBolus + ' mL</div><div class="m-sub">20 mL/kg IV rápido</div></div>' +
       '</div>' +
-      '<ul class="step-list">' + r.steps.map(function (s, idx) { return '<li class="step-item ' + (idx === 0 ? "danger" : "") + '">' + esc(s) + '</li>'; }).join("") + '</ul>';
+      '<ul class="step-list">' + r.steps.map(function (s, idx) { return '<li class="step-item ' + (idx === 0 ? "danger" : "") + '">' + esc(s) + '</li>'; }).join("") + '</ul>', "el peso");
     return r;
   }
 
   /* 6.5 Status Epiléptico (0–5–20–40 min) */
   function calcStatusPure(weight, hasIv) {
-    var w = Math.max(5, num(weight, 70));
+    var w = Math.max(5, num(weight, NaN));
     var midazIm = w >= 40 ? 10 : (w >= 13 ? 5 : round(w * 0.2, 1));
     var lorazIv = Math.min(4, round(w * 0.1, 1));
     var diazIv = Math.min(10, round(w * 0.15, 1));
@@ -4335,8 +4362,8 @@
 
   function renderStatus() {
     var r = calcStatusPure($("st-weight").value, $("st-iv").value === "si");
-    $("cv-status").textContent = r.hasIv ? ("Loraz " + r.lorazIv + "mg") : ("Midaz " + r.midazIm + "mg IM");
-    $("status-output").innerHTML =
+    $("cv-status").textContent = !(r.weight > 0) ? "Falta el peso" : r.hasIv ? ("Loraz " + r.lorazIv + "mg") : ("Midaz " + r.midazIm + "mg IM");
+    $("status-output").innerHTML = conHuecos(
       '<ul class="step-list">' +
         '<li class="step-item ok"><strong>0–5 min (Estabilización):</strong> ABC, O2, monitor, glucometría capilar (si &lt;60 mg/dL: Dextrosa 50% 50 mL IV + Tiamina 100 mg IV).</li>' +
         '<li class="step-item warn"><strong>5–20 min (1ª Línea BZD):</strong> ' +
@@ -4348,14 +4375,14 @@
           '• Ácido Valproico (40 mg/kg, máx 3000 mg): <code>' + r.valpMg + ' mg IV</code> en 10 min (evitar en embarazo/hepatopatía).<br/>' +
           '• Fenitoína / Fosfenitoína (20 mg/kg, máx 1500 mg): <code>' + r.phenyMg + ' mg IV</code> (máx 50 mg/min con monitor ECG).</li>' +
         '<li class="step-item danger"><strong>&gt; 40 min (Status Refractario):</strong> Asegurar vía aérea (IOT) e infusión anestésica continua: Midazolam (bolo 0.2 mg/kg → 0.05–2 mg/kg/h), Propofol o Ketamina + EEG continuo en UCI.</li>' +
-      '</ul>';
+      '</ul>', "el peso");
     return r;
   }
 
   /* 6.6 SCA / Código Infarto (TIMI + Killip) */
   function calcScaPure(type, killip, timiPts, weight) {
-    var w = Math.max(35, num(weight, 75));
-    var tnkMg = w < 60 ? 30 : (w < 70 ? 35 : (w < 80 ? 40 : (w < 90 ? 45 : 50)));
+    var w = Math.max(35, num(weight, NaN));
+    var tnkMg = !(w > 0) ? NaN : w < 60 ? 30 : (w < 70 ? 35 : (w < 80 ? 40 : (w < 90 ? 45 : 50)));
     var killipMort = { I: "~6%", II: "~17%", III: "~38%", IV: "~67–81% (Choque cardiogénico)" };
     var timiRisk = timiPts >= 5 ? "Alto riesgo (≥5)" : (timiPts >= 3 ? "Riesgo intermedio (3–4)" : "Riesgo bajo (0–2)");
     var strategy = type === "cest"
@@ -4371,19 +4398,19 @@
     var r = calcScaPure(type, killip, timi, $("sca-weight").value);
     $("cv-sca").textContent = "TIMI " + r.timiPts + " · K" + killip;
     var cls = (type === "cest" || killip === "III" || killip === "IV" || timi >= 5) ? "danger" : "warn";
-    $("sca-output").innerHTML =
+    $("sca-output").innerHTML = conHuecos(
       '<div class="metrics-row">' +
         '<div class="metric-box ' + cls + '"><div class="m-lbl">TIMI / Killip</div><div class="m-val">' + r.timiPts + '/7 · ' + esc(killip) + '</div><div class="m-sub">Mort. Killip: ' + esc(r.killipMort) + '</div></div>' +
         '<div class="metric-box warn"><div class="m-lbl">TNK por peso</div><div class="m-val">' + r.tnkMg + ' mg</div><div class="m-sub">Bolo IV único (50% si ≥75a)</div></div>' +
       '</div>' +
       '<div class="alert ' + cls + '"><strong>Estrategia:</strong> ' + esc(r.strategy) + '</div>' +
-      '<div class="alert"><strong>Manejo inicial:</strong> AAS 300 mg masticable + Clopidogrel 300–600 mg (o Ticagrelor 180 mg si ICP) + O2 solo si SpO2 &lt; 90% + Nitroglicerina SL/IV si dolor y TAS &gt; 90 sin IAM VD ni PDE5i.</div>';
+      '<div class="alert"><strong>Manejo inicial:</strong> AAS 300 mg masticable + Clopidogrel 300–600 mg (o Ticagrelor 180 mg si ICP) + O2 solo si SpO2 &lt; 90% + Nitroglicerina SL/IV si dolor y TAS &gt; 90 sin IAM VD ni PDE5i.</div>', "el peso");
     return r;
   }
 
   /* 6.7 Sepsis / Choque Séptico (Paquete 1ª Hora + SOFA) */
   function calcSepsisPure(weight, sofaParts, bundleDone) {
-    var w = Math.max(20, num(weight, 70));
+    var w = Math.max(20, num(weight, NaN));
     var bolusMl = Math.round(w * 30);
     var sofa = sofaParts.reduce(function (acc, v) { return acc + num(v, 0); }, 0);
     var cls = sofa >= 6 ? "danger" : (sofa >= 2 ? "warn" : "ok");
@@ -4398,12 +4425,12 @@
     var done = qAll(".sep-bundle:checked").length;
     var r = calcSepsisPure($("sep-weight").value, parts, done);
     $("cv-sepsis").textContent = "SOFA " + r.sofa;
-    $("sepsis-output").innerHTML =
+    $("sepsis-output").innerHTML = conHuecos(
       '<div class="metrics-row">' +
         '<div class="metric-box ' + r.cls + '"><div class="m-lbl">SOFA Total</div><div class="m-val">' + r.sofa + ' / 24</div><div class="m-sub">Sepsis-3 si ΔSOFA ≥ 2</div></div>' +
         '<div class="metric-box warn"><div class="m-lbl">Cristaloides 30 mL/kg</div><div class="m-val">' + r.bolusMl + ' mL</div><div class="m-sub">Paquete 1h: ' + r.bundleDone + '/5</div></div>' +
       '</div>' +
-      '<div class="alert ' + r.cls + '">' + esc(r.msg) + '</div>';
+      '<div class="alert ' + r.cls + '">' + esc(r.msg) + '</div>', "el peso");
     return r;
   }
 
@@ -4431,15 +4458,15 @@
   }
 
   function calcCadEhhPure(weight, gluc, na, k, ph, hco3) {
-    var w = Math.max(15, num(weight, 70));
+    var w = Math.max(15, num(weight, NaN));
     var naCorr = round(na + 0.016 * Math.max(0, gluc - 100), 1);
     var osmEff = round(2 * na + gluc / 18, 1);
     var isEhh = osmEff >= 320 && ph >= 7.30;
     var isCad = ph < 7.30 || hco3 < 18;
     var dx = isCad && osmEff >= 320 ? "Estado Mixto (CAD + EHH)" : (isCad ? "Cetoacidosis Diabética (CAD)" : (isEhh ? "Estado Hiperosmolar Hiperglucémico (EHH)" : "Hiperglucemia severa sin criterios completos de CAD/EHH"));
     var insulinRate = round(w * 0.1, 1);
-    var kLock = k < 3.5;
-    var kPlan = kLock
+    var kLock = k < 3.5; if (!(k > 0)) kLock = true; /* v1.31: sin potasio capturado tampoco se inicia insulina */
+    var kPlan = !(k > 0) ? "FALTA EL K+: captúralo antes de iniciar insulina." : kLock
       ? "CANDADO CRÍTICO (K+ < 3.5 mEq/L): DETENER / NO INICIAR INSULINA. Reponer KCl 20–40 mEq/h hasta K+ ≥ 3.5 mEq/L."
       : (k <= 5.2
         ? "K+ 3.5–5.2 mEq/L: Agregar 20–30 mEq de KCl por cada litro de solución IV (meta K+ 4.0–5.0 mEq/L) e iniciar insulina."
@@ -4457,16 +4484,16 @@
       '<div class="alert ' + hk.cls + '"><strong>K+ ' + hk.k + ' mEq/L' + (hk.urgent ? " — EMERGENCIA ELÉCTRICA" : "") + '</strong></div>' +
       '<ul class="step-list">' + hk.steps.map(function (s, i) { return '<li class="step-item ' + (i === 0 && hk.urgent ? "danger" : "") + '">' + esc(s) + '</li>'; }).join("") + '</ul>';
 
-    var cad = calcCadEhhPure($("cad-weight").value, num($("cad-gluc").value, 450), num($("cad-na").value, 132), num($("cad-k").value, 3.8), num($("cad-ph").value, 7.2), num($("cad-hco3").value, 12));
-    $("cad-output").innerHTML =
+    var cad = calcCadEhhPure($("cad-weight").value, num($("cad-gluc").value, 450), num($("cad-na").value, 132), num($("cad-k").value, NaN), num($("cad-ph").value, 7.2), num($("cad-hco3").value, 12));
+    $("cad-output").innerHTML = conHuecos(
       '<div class="metrics-row">' +
         '<div class="metric-box warn"><div class="m-lbl">Na+ Corregido</div><div class="m-val">' + cad.naCorr + ' mEq/L</div><div class="m-sub">Osm. efectiva: ' + cad.osmEff + ' mOsm/kg</div></div>' +
         '<div class="metric-box ' + (cad.kLock ? "danger" : "ok") + '"><div class="m-lbl">Insulina IV (0.1 UI/kg/h)</div><div class="m-val">' + (cad.kLock ? "BLOQUEADA" : (cad.insulinRate + " UI/h")) + '</div><div class="m-sub">' + esc(cad.dx) + '</div></div>' +
       '</div>' +
       '<div class="alert ' + (cad.kLock ? "danger" : "ok") + '"><strong>Candado de Potasio:</strong> ' + esc(cad.kPlan) + '</div>' +
-      '<div class="alert"><strong>Hidratación:</strong> ' + esc(cad.fluidPlan) + '</div>';
+      '<div class="alert"><strong>Hidratación:</strong> ' + esc(cad.fluidPlan) + '</div>', "el peso");
 
-    $("cv-kgluc").textContent = state.kgSub === "k" ? ("K+ " + hk.k) : (cad.kLock ? "K+ BLOQ" : (cad.insulinRate + " UI/h"));
+    $("cv-kgluc").textContent = state.kgSub === "k" ? ("K+ " + hk.k) : (cad.kLock ? "K+ BLOQ" : cad.insulinRate ? cad.insulinRate + " UI/h" : "Falta el peso");
     return { hk: hk, cad: cad };
   }
 
@@ -4746,7 +4773,7 @@
 
   function buildRxText(items, safety) {
     var doc = raDoctorGet();
-    var px = getActivePatient();
+    var px = pxImprime();
     var dx = ($("rx-dx").value || px.dx || "Por precisar").trim();
     var ind = ($("rx-indications").value || "").trim();
     var dateStr = fmtDateMx(nowIso());
@@ -4760,8 +4787,8 @@
         "ESPECIALIDAD: " + (doc.spec || "Urgencias Médico-Quirúrgicas") + (doc.specCed ? (" | CÉD. ESP.: " + doc.specCed) : ""),
         "INSTITUCIÓN: " + (doc.inst || "[Institución / Hospital]") + " | DOMICILIO: " + (doc.addr || "[Domicilio y Tel.]"),
         "----------------------------------------------------------------",
-        "FECHA: " + dateStr + " | PACIENTE (Iniciales): " + (px.initials || "P.A.") + " | EDAD: " + px.age + " a | PESO: " + px.weight + " kg",
-        "ALERGIAS: " + ($("rx-allergies").value || "Negadas") + " | TFG: " + $("rx-egfr").value + " mL/min | DX: " + dx,
+        "FECHA: " + dateStr + " | PACIENTE (Iniciales): " + (px.initials || "___") + " | EDAD: " + oRaya(px.age, " a") + " | PESO: " + oRaya(px.weight, " kg"),
+        "ALERGIAS: " + ($("rx-allergies").value || "sin capturar") + " | TFG: " + oRaya($("rx-egfr").value, " mL/min") + " | DX: " + dx,
         "----------------------------------------------------------------"
       ].join("\n");
     }
@@ -4806,10 +4833,13 @@
   }
 
   function renderRx() {
-    var safety = evaluateRxSafety(state.rxItems, $("rx-allergies").value, $("rx-egfr").value, $("rx-preg").value);
+    var safety = evaluateRxSafety(state.rxItems, $("rx-allergies").value, $("rx-egfr").value, $("rx-preg").value), sinVer = [];
+    if (state.rxItems.length && !String($("rx-allergies").value || "").trim()) sinVer.push("Alergias sin capturar: pregúntalas (si no tiene, escribe «Negadas»).");
+    if (!(num($("rx-egfr").value, 0) > 0) && state.rxItems.some(function (m) { var t = inferDrugTags(m.name, m.tags); return t.indexOf("renal_30") !== -1 || t.indexOf("renal_50") !== -1 || t.indexOf("aine") !== -1; })) sinVer.push("Función renal sin revisar: falta la TFG.");
+    safety.alerts = sinVer.map(function (m) { return { level: "warn", msg: m }; }).concat(safety.alerts);
     var badge = $("rx-lock-badge");
     badge.className = "badge " + (safety.hasDanger ? "danger" : (safety.alerts.length ? "warn" : "ok"));
-    badge.textContent = safety.hasDanger ? "CANDADO CRÍTICO" : (safety.alerts.length ? "Controlado RIS" : "Sin bloqueos");
+    badge.textContent = safety.hasDanger ? "CANDADO CRÍTICO" : (sinVer.length ? "Faltan datos" : (safety.alerts.length ? "Controlado RIS" : "Sin bloqueos"));
 
     $("rx-alerts").innerHTML = safety.alerts.map(function (a) {
       return '<div class="alert ' + a.level + '">' + esc(a.msg) + '</div>';
@@ -4882,7 +4912,7 @@
     var s = src || {};
     var items = s.items !== undefined ? s.items : state.rxItems;
     if (!raRecetarioEnabled(items)) return null;
-    var px = s.px || getActivePatient();
+    var px = s.px || pxImprime();
     var alg = s.allergies !== undefined ? s.allergies : $("rx-allergies").value;
     var egfr = s.egfr !== undefined ? s.egfr : $("rx-egfr").value;
     var preg = String(s.preg !== undefined ? s.preg : $("rx-preg").value || "no");
@@ -5000,7 +5030,7 @@
     };
   }
   function raBuildNotaInboxPayload() {
-    var px = getActivePatient();
+    var px = pacienteReal();
     function val(id) {
       var el = $(id);
       return el ? String(el.value || "").trim() : "";
@@ -5106,7 +5136,7 @@
       if (p.tfg) f.egfr = p.tfg;
       if (p.embarazo) { f.preg = "t1"; f.pending = "Confirmar trimestre de embarazo (llegó del Expediente sin trimestre)."; }
       else if (p.lactancia) f.preg = "lact";
-      if (!p.pesoKg) f.pending = (f.pending ? f.pending + " " : "") + "Verificar peso: no venía del Expediente (quedó el de la ficha por defecto).";
+      if (!p.pesoKg) f.pending = (f.pending ? f.pending + " " : "") + "Falta el peso: no venía del Expediente.";
     }
     f.rxPacienteId = p.pacienteId;
     f.updatedAt = new Date(now).toISOString();
@@ -5298,14 +5328,14 @@
   function buildNom004Note() {
     var typeKey = $("note-type").value || "inicial";
     var tpl = NOTE_TEMPLATES[typeKey] || NOTE_TEMPLATES.inicial;
-    var px = getActivePatient();
+    var px = pxImprime();
     var doc = raDoctorGet();
     var note = [
       tpl.title,
       "Fecha y hora: " + fmtDateMx(nowIso()),
       "Servicio: Urgencias Médico-Quirúrgicas | Área/Cama: " + (px.bed || "Urgencias"),
-      "Ficha (Iniciales): " + (px.initials || "P.A.") + " | Edad: " + px.age + " años | Sexo: " + (px.sex === "F" ? "Femenino" : "Masculino") + " | Peso: " + px.weight + " kg",
-      "Alergias: " + (px.allergies || "Negadas") + " | TFG est.: " + px.egfr + " mL/min",
+      "Ficha (Iniciales): " + (px.initials || "___") + " | Edad: " + oRaya(px.age, " años") + " | Sexo: " + sexoTxt(px.sex) + " | Peso: " + oRaya(px.weight, " kg"),
+      "Alergias: " + (px.allergies || "sin capturar") + " | TFG est.: " + oRaya(px.egfr, " mL/min"),
       "----------------------------------------------------------------",
       "MOTIVO DE CONSULTA / ATENCIÓN:",
       ($("note-chief").value || "Por precisar").trim(),
@@ -5683,9 +5713,9 @@
     sorted.forEach(function (p, i) {
       var tag = p.severity === "critico" ? "[ROJO/CRÍTICO]" : (p.severity === "urgente" ? "[NARANJA/URGENTE]" : "[ESTABLE]");
       lines.push(
-        (i + 1) + ". " + tag + " " + (p.initials || "P.A.") + " (" + (p.bed || "Sin cama") + ") · " + p.age + "a/" + p.sex + " · " + p.weight + " kg\n" +
+        (i + 1) + ". " + tag + " " + (p.initials || "Px") + " (" + (p.bed || "Sin cama") + ") · " + oRaya(p.age, "a") + "/" + (p.sex || "___") + " · " + oRaya(p.weight, " kg") + "\n" +
         "   S (Situación / Dx): " + (p.dx || "En valoración") + "\n" +
-        "   B (Antecedentes): Alergias: " + (p.allergies || "Negadas") + " | TFG: " + p.egfr + " | Embarazo: " + (p.preg || "no") + "\n" +
+        "   B (Antecedentes): Alergias: " + (p.allergies || "sin capturar") + " | TFG: " + oRaya(p.egfr) + " | Embarazo: " + (p.preg || "no") + "\n" +
         "   A (Vasoactivos / Soporte): " + (p.infusions || "Sin infusiones activas") + "\n" +
         "   R (Pendientes críticos): " + (p.pending || "Vigilancia general")
       );
@@ -5701,7 +5731,7 @@
       var cls = p.severity === "critico" ? "danger" : (p.severity === "urgente" ? "warn" : "ok");
       return '<div class="px-card ' + (isAct ? "active" : "") + '">' +
         '<div class="hist-head">' +
-          '<strong>' + esc(p.initials || "P.A.") + ' · ' + esc(p.bed || "Urg") + ' (' + p.age + 'a/' + esc(p.sex) + ', ' + p.weight + ' kg)</strong>' +
+          '<strong>' + esc(p.initials || "Px") + ' · ' + esc(p.bed || "Sin cama") + ' (' + esc([p.age ? p.age + "a" : "", p.sex || "", p.weight ? p.weight + " kg" : ""].filter(Boolean).join(" · ") || "faltan datos") + ')</strong>' +
           '<span class="badge ' + cls + '">' + esc(p.severity || "estable") + '</span>' +
         '</div>' +
         '<div style="font-size:13px;color:var(--muted);margin-top:6px;">Dx: ' + esc(p.dx || "Sin diagnóstico") + (p.infusions ? (" · Infusión: " + esc(p.infusions)) : "") + '</div>' +
@@ -5740,12 +5770,13 @@
   }
 
   function addHistoryItem(kind, title, content) {
+    if (/\bNaN\b/.test(String(content || ""))) return; /* un cálculo sin peso no se archiva */
     loadHistory();
     state.history.unshift({
       id: "h_" + Date.now(),
       kind: kind,
       title: title,
-      px: getActivePatient().initials || "P.A.",
+      px: pxImprime().initials || "Sin paciente",
       content: String(content || "").trim(),
       ts: nowIso()
     });
@@ -6175,31 +6206,22 @@
     });
     $("btn-ficha-add").addEventListener("click", function () {
       raScribePurge();
-      var np = defaultPatient();
-      np.initials = "P." + (state.patients.length + 1) + ".";
-      np.bed = "Urg " + (state.patients.length + 1);
-      state.patients.push(np);
-      state.activePxId = np.id;
-      lsSet(KEYS.patients, state.patients);
-      localStorage.setItem(KEYS.activePx, state.activePxId);
+      state.activePxId = ""; /* v1.31: formulario en blanco; no se guarda nada hasta «Guardar» */
       populateFichaModal();
       syncPatientToUI();
-      showToast("Nueva ficha creada.");
+      $("ficha-initials").focus();
     });
     $("btn-sbar-new-px").addEventListener("click", function () {
-      $("btn-ficha-add").click();
       openModal("modal-ficha");
+      $("btn-ficha-add").click();
     });
     $("btn-ficha-del").addEventListener("click", async function () {
-      if (state.patients.length <= 1) {
-        showToast("Debe permanecer al menos una ficha activa.");
-        return;
-      }
+      if (!pacienteReal()) { showToast("No hay ninguna ficha activa."); return; }
       var ok = await raConfirm("Eliminar ficha", "¿Eliminar la ficha " + getActivePatient().initials + " de este dispositivo?", "Eliminar");
       if (!ok) return;
       raScribePurge();
       state.patients = state.patients.filter(function (p) { return p.id !== state.activePxId; });
-      state.activePxId = state.patients[0].id;
+      state.activePxId = state.patients[0] ? state.patients[0].id : "";
       lsSet(KEYS.patients, state.patients);
       localStorage.setItem(KEYS.activePx, state.activePxId);
       populateFichaModal();
@@ -6209,11 +6231,16 @@
     $("btn-ficha-save").addEventListener("click", saveFichaFromModal);
 
     /* Eventos Bombas */
+    var pumpLastDrug = $("pump-drug").value;
     $("pump-drug").addEventListener("change", function () {
-      var d = PUMP_DRUGS[$("pump-drug").value];
-      $("pump-amt").value = d.stdAmt;
-      $("pump-vol").value = d.stdVol;
-      $("pump-input-val").value = state.pumpMode === "to_ml" ? d.min : 10;
+      var cur = $("pump-drug").value;
+      if (cur !== pumpLastDrug) {
+        pumpLastDrug = cur;
+        var d = PUMP_DRUGS[cur];
+        $("pump-amt").value = d.stdAmt;
+        $("pump-vol").value = d.stdVol;
+        $("pump-input-val").value = state.pumpMode === "to_ml" ? d.min : 10;
+      }
       renderPump();
     });
     $("pump-mode-to-ml").addEventListener("click", function () {
@@ -6240,6 +6267,7 @@
     });
     $("btn-pump-to-note").addEventListener("click", function () {
       var r = renderPump();
+      if (!r) { showToast("Faltan datos para ese cálculo: complétalos antes de mandarlo a la nota."); return; }
       var txt = "INFUSIÓN " + r.drug.name.toUpperCase() + ": " + $("pump-amt").value + " " + r.drug.amtUnit + " en " + $("pump-vol").value + " mL (" + r.conc + " " + r.drug.unit.split("/")[0] + "/mL) a " + r.mlh + " mL/h = " + r.dose + " " + r.drug.unit + ".";
       addHistoryItem("calculo", "Infusión " + r.drug.name, txt);
       appendToNoteResults(txt);
@@ -6252,6 +6280,7 @@
     });
     $("btn-sri-to-note").addEventListener("click", function () {
       var r = renderSri();
+      if (!r) { showToast("Faltan datos para ese cálculo: complétalos antes de mandarlo a la nota."); return; }
       appendToNoteResults("SRI (" + r.weight + " kg): TET " + r.tet + " mm (fijación " + r.depth + " cm). Fentanilo " + r.fentanylMcg + " mcg, Etomidato " + r.etomidateMg + " mg / Ketamina " + r.ketamineMg + " mg, Rocuronio " + r.rocuroniumMg + " mg IV.");
     });
 
@@ -6272,6 +6301,7 @@
     });
     $("btn-trauma-to-note").addEventListener("click", function () {
       var r = renderTrauma();
+      if (!r) { showToast("Faltan datos para ese cálculo: complétalos antes de mandarlo a la nota."); return; }
       appendToNoteResults("TRAUMA ATLS: Índice de Choque " + r.si.toFixed(2) + ", Hemorragia Clase " + ["", "I", "II", "III", "IV"][r.hemorrhageClass] + " (" + r.pct + "). " + r.fluid + " TXA: " + r.txaMsg);
     });
 
@@ -6283,6 +6313,7 @@
     qAll(".burn-cb").forEach(function (cb) { cb.addEventListener("change", renderBurn); });
     $("btn-burn-to-note").addEventListener("click", function () {
       var r = renderBurn();
+      if (!r) { showToast("Faltan datos para ese cálculo: complétalos antes de mandarlo a la nota."); return; }
       appendToNoteResults("QUEMADOS PARKLAND: " + r.pct + "% SCQ. Total 24h: " + r.total24 + " mL Hartmann (1ras 8h restantes: " + r.rateFirst8 + " mL/h; sig. 16h: " + r.rateNext16 + " mL/h). Meta diuresis ≥ " + r.urineTarget + " mL/h.");
     });
 
@@ -7039,7 +7070,8 @@
   }
   function raScribeAddPend(lines) {
     if (!Array.isArray(lines) || !lines.length) return;
-    var p = getActivePatient();
+    var p = pacienteReal();
+    if (!p) { showToast("Registra al paciente para guardar sus pendientes."); return; }
     var existing = String(p.pending || "").split(/\r?\n/).map(function (x) { return x.trim(); }).filter(function (x) { return !!x; });
     var i, item;
     for (i = 0; i < lines.length; i++) {
@@ -7146,7 +7178,7 @@
         app: "urg",
         appName: "Urg Assist",
         storageKey: KEYS.hc,
-        getPatient: getActivePatient,
+        getPatient: pacienteReal,
         getMedico: function () {
           var d = raDoctorGet();
           return { nombre: d.name || "", cedula: d.ced || "", unidad: d.inst || "", domicilio: d.addr || "", especialidad: d.spec || "" };
@@ -7221,5 +7253,6 @@
 
   </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="urg" data-ra-label="Urg Assist" data-ra-href="../urg/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="urg"></script>
 </body>
 </html>

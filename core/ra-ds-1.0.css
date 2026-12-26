@@ -616,3 +616,30 @@ body .rec-card { background: var(--card); }
 body :is(.rec-mic, .hero-mic) { background: var(--gold); }
 body .rec-mic { box-shadow: 0 0 0 7px var(--gold-soft); }
 body .seg button.active { background: var(--tint-2, var(--inset)); color: var(--gold-text); box-shadow: inset 0 0 0 1px var(--line-2); }
+/* ---------- Captura rápida (core/ra-captura-1.0.js): botón (+) y «Escríbelo todo junto» ---------- */
+body .ra-mas {
+  position: fixed; right: calc(16px + env(safe-area-inset-right)); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 61;
+  display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; min-height: 0; margin: 0; padding: 0;
+  border: 1.5px solid var(--gold); border-radius: 50%; background: var(--card); color: var(--gold-text); cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32); transition: transform 0.12s ease;
+}
+body .ra-mas svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+body .ra-mas:active { transform: scale(0.94); }
+body .ra-mas:focus-visible { outline: 3px solid var(--gold-line); outline-offset: 3px; }
+body .ra-mas.hidden, html.ra-kb-open .ra-mas { display: none; }
+html.ra-con-mas main { padding-bottom: calc(156px + env(safe-area-inset-bottom)); }
+@media (min-width: 1080px) {
+  body .ra-mas { right: 32px; bottom: 32px; }
+  html.ra-con-mas main { padding-bottom: 104px; }
+}
+body .ra-cap { margin: 0 0 14px; padding: 12px; border: 1px solid var(--gold-line); border-radius: 16px; background: var(--gold-soft); text-align: left; }
+body .ra-cap.hidden { display: none; }
+body .ra-cap .ra-cap-l { display: block; margin: 0 0 8px; font-size: 14.5px; font-weight: 650; line-height: 1.3; color: var(--text); }
+body .ra-cap textarea { display: block; width: 100%; min-height: 72px; margin: 0; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--inset); color: var(--text); font: inherit; font-size: 16px; line-height: 1.4; resize: vertical; }
+body .ra-cap .ra-cap-r { margin: 8px 0 0; font-size: 13.5px; font-weight: 400; line-height: 1.45; color: var(--muted); }
+body .ra-cap .ra-cap-r.ya { font-weight: 600; color: var(--text); }
+body .ra-cap .ra-cap-no { display: block; margin-top: 4px; font-weight: 400; color: var(--gold-text); }
+/* En pantalla táctil, una letra menor de 16 px hace que el iPhone acerque la página al tocar el campo */
+@media (pointer: coarse) {
+  body :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea):not(.stepper-wrap input) { font-size: 16px; }
+}

@@ -1422,7 +1422,7 @@
     label.btn.btn-file input[type="file"] { display: none; }
   
     /* =======================================================
-       Psiq Assist v1.31 · Extensiones mínimas compatibles Base44
+       Psiq Assist v1.32 · Extensiones mínimas compatibles Base44
     ======================================================= */
     html.ra-light body.dark {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -1643,7 +1643,7 @@
         <img src="./icon.svg" alt="Psiq Assist" class="brand-mark" width="38" height="38" />
         <div class="brand-copy">
           <span class="greet" id="hdr-greet">Guardia clínica · 100 % offline</span>
-          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.31</span></h1>
+          <h1>Psiq Assist <span class="ver-chip"><span class="pill-pre">PSIQ · </span>v1.32</span></h1>
         </div>
       </div>
       <div class="header-actions">
@@ -2464,7 +2464,7 @@
         <span><svg class="ic"><use href="#i-lock"/></svg>LFPDPPP 24 h</span>
         <span><svg class="ic"><use href="#i-note"/></svg>NOM-004 · NOM-025 · RIS</span>
       </div>
-      <div class="foot-name">Psiq Assist v1.31 · Resident Assist Ecosystem</div>
+      <div class="foot-name">Psiq Assist v1.32 · Resident Assist Ecosystem</div>
       <div class="foot-note">Herramienta de apoyo determinístico para médicos en México. No sustituye el juicio clínico ni la valoración presencial.</div>
     </div>
   </footer>
@@ -2494,7 +2494,7 @@
         <div class="grid-3">
           <label class="field">Iniciales<input type="text" id="ficha-ini" maxlength="8" placeholder="J.P.R." /></label>
           <label class="field">Edad<input type="number" id="ficha-edad" min="5" max="110" placeholder="28" /></label>
-          <label class="field">Sexo<span class="select-wrap"><select id="ficha-sexo"><option value="M">Hombre</option><option value="F">Mujer</option><option value="X">Otro</option></select><svg class="ic"><use href="#i-chev"/></svg></span></label>
+          <label class="field">Sexo<span class="select-wrap"><select id="ficha-sexo"><option value="">Elige…</option><option value="M">Hombre</option><option value="F">Mujer</option><option value="X">Otro</option></select><svg class="ic"><use href="#i-chev"/></svg></span></label>
         </div>
         <div class="grid-2" style="margin-top:10px;">
           <label class="field">Cama / Servicio<input type="text" id="ficha-cama" placeholder="Urg Psiq C-3" /></label>
@@ -2556,9 +2556,9 @@
         <div class="alert" id="cfg-bk-status"></div>
       </div>
       <div class="modal-section">
-        <h4>4. Suite de 87 Pruebas Determinísticas</h4>
+        <h4>4. Suite de 88 Pruebas Determinísticas</h4>
         <p class="muted-copy">Verifica PHQ-9 ítem 9, GAD-7, YMRS, equivalencias BZD/AP, QTc Bazett/Fridericia, CIWA-Ar, COWS, Hunter, SNM, litio, embarazo/Valproato y controlados en letra.</p>
-        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 87 pruebas determinísticas</button></div>
+        <div class="btn-row"><button type="button" class="btn btn-ghost-gold btn-block" id="btn-run-tests">Ejecutar 88 pruebas determinísticas</button></div>
         <div id="selftest-output" style="margin-top:10px;"></div>
       </div>
     </div>
@@ -3375,7 +3375,8 @@
       const liNeuro = Boolean(opts.liNeuro);
       const liRenal = Boolean(opts.liRenal);
       const qrs = opts.qrs === "" || opts.qrs === null || opts.qrs === undefined ? NaN : Number(opts.qrs);
-      const kg = Math.max(20, Number(opts.kg) || 70);
+      const pesoOk = opts.kg !== "" && opts.kg !== null && opts.kg !== undefined && Number.isFinite(Number(opts.kg)) && Number(opts.kg) > 0;
+      const kg = pesoOk ? Math.max(20, Number(opts.kg)) : NaN;
       const atcConv = Boolean(opts.atcConv);
       const atcHpot = Boolean(opts.atcHpot);
 
@@ -3401,17 +3402,19 @@
         }
       }
 
-      let atcOut = "QRS normal", atcLevel = "ok", atcMsg = "";
-      const bicarbMin = Math.round(kg * 1);
-      const bicarbMax = Math.round(kg * 2);
+      let atcOut = pesoOk ? "QRS normal" : "Sin peso", atcLevel = "ok", atcMsg = "";
+      const bicarbMin = pesoOk ? Math.round(kg * 1) : NaN;
+      const bicarbMax = pesoOk ? Math.round(kg * 2) : NaN;
       const needBicarb = (Number.isFinite(qrs) && qrs >= 100) || atcConv || atcHpot;
       if (needBicarb) {
         atcLevel = "danger";
-        atcOut = (Number.isFinite(qrs) ? "QRS " + qrs + " ms · " : "") + "NaHCO₃ " + bicarbMin + "–" + bicarbMax + " mEq IV";
-        atcMsg = "INTOXICACIÓN GRAVE POR ATC: Administrar BICARBONATO DE SODIO IV 1–2 mEq/kg en bolo (" + bicarbMin + "–" + bicarbMax + " mEq para " + kg + " kg), meta pH sérico 7.45–7.55 y estrechamiento del QRS. Evitar antiarrítmicos clase IA/IC y flumazenil.";
+        atcOut = (Number.isFinite(qrs) ? "QRS " + qrs + " ms · " : "") + (pesoOk ? "NaHCO₃ " + bicarbMin + "–" + bicarbMax + " mEq IV" : "Falta el peso (1–2 mEq/kg IV)");
+        atcMsg = "INTOXICACIÓN GRAVE POR ATC: Administrar BICARBONATO DE SODIO IV 1–2 mEq/kg en bolo (" + (pesoOk ? bicarbMin + "–" + bicarbMax + " mEq para " + kg + " kg" : "captura el peso arriba para calcular los mEq") + "), meta pH sérico 7.45–7.55 y estrechamiento del QRS. Evitar antiarrítmicos clase IA/IC y flumazenil.";
       } else if (Number.isFinite(qrs) && qrs > 0) {
         atcOut = "QRS " + qrs + " ms (<100 ms)";
         atcMsg = "QRS <100 ms: continuar monitoreo ECG seriado al menos 6 horas en sospecha de ingesta de ATC.";
+      } else if (!pesoOk && !liMsg) {
+        atcMsg = "Falta el peso estimado para calcular dosis de bicarbonato si QRS ≥ 100 ms.";
       }
 
       const level = liLevel === "danger" || atcLevel === "danger" ? "danger" : (liLevel === "warn" || atcLevel === "warn" ? "warn" : "ok");
@@ -4446,7 +4449,7 @@
       const ptName = $("rx-pt-name").value.trim() || "[NOMBRE / INICIALES DEL PACIENTE]";
       const ptAge = $("rx-pt-age").value.trim();
       const ptDx = $("rx-pt-dx").value.trim() || "[DIAGNÓSTICO]";
-      const ptAlg = $("rx-pt-allergies").value.trim() || "Negadas";
+      const ptAlg = $("rx-pt-allergies").value.trim() || "sin capturar";
       return [
         "====================================================",
         isControlled ? "RECETA MÉDICA INDIVIDUAL · CONTROLADO GRUPO " + ctrlGroup + " (ART. 29–30 RIS)" : "RECETA MÉDICA · PSIQUIATRÍA (ART. 29–30 RIS)",
@@ -4792,7 +4795,8 @@
       $("rx-count-badge").textContent = state.rxItems.length + (state.rxItems.length === 1 ? " fármaco" : " fármacos");
 
       const lockRes = evaluateRxLocks(state.rxItems, flags);
-      $("rx-locks-alert").innerHTML = lockRes.alerts
+      const rxAlerts = (state.rxItems.length && !$("rx-pt-allergies").value.trim() ? [{ level: "warn", text: "Alergias sin capturar: pregúntalas antes de emitir (si no tiene, escribe «Negadas»)." }] : []).concat(lockRes.alerts);
+      $("rx-locks-alert").innerHTML = rxAlerts
         .map((a) => '<div class="alert ' + a.level + '">' + escapeHtml(a.text) + "</div>")
         .join("");
       $("btn-rx-recetario").disabled = !raRecetarioEnabled(state.rxItems, lockRes);
@@ -4971,7 +4975,7 @@
         "====================================================",
         title.toUpperCase(),
         "Fecha y hora: " + formatDateMX(new Date()),
-        "Paciente (iniciales): " + (ficha ? ficha.ini + " (" + (ficha.edad || "?") + " años, " + ficha.sexo + ")" : "[NO REFERIDO]") +
+        "Paciente (iniciales): " + (ficha ? ficha.ini + (ficha.edad || ficha.sexo ? " (" + [ficha.edad ? ficha.edad + " años" : "", ficha.sexo || ""].filter(Boolean).join(", ") + ")" : "") : "[NO REFERIDO]") +
           (ficha && ficha.cama ? " · Servicio/Cama: " + ficha.cama : ""),
         "Alergias: " + (ficha && ficha.alergias ? ficha.alergias : "[NO REFERIDO]"),
         "====================================================",
@@ -5627,6 +5631,8 @@
       RA_NOTA_CAMPOS.forEach((id) => { const el = $(id); if (el) { snap[id] = el.value; if (String(el.value || "").trim()) lleno = true; } });
       raNotaPrev = guardar !== false && lleno ? { px: raNotaUltimoIni || "anterior", campos: snap, rx: state.rxItems } : null;
       RA_NOTA_CAMPOS.forEach((id) => { const el = $(id); if (el) el.value = ""; });
+      ["rx-pt-name", "rx-pt-age", "rx-pt-dx", "rx-pt-allergies"].forEach((id) => { const el = $(id); if (el) el.value = ""; });
+      ["rx-flag-preg", "rx-flag-qtc", "rx-flag-hepatic", "rx-flag-renal"].forEach((id) => { const el = $(id); if (el) el.checked = false; });
       state.rxItems = [];
       renderRx();
       RA_NOTA_ESCALAS.forEach((id) => { const b = $(id); if (b) b.click(); });
@@ -5647,8 +5653,16 @@
       const fichas = getFichas();
       const active = getActiveFicha();
       const raAid = active ? active.id : "";
-      if (raNotaUltimoPx != null && raNotaUltimoPx !== raAid && !raNotaEnPruebas) raNotaReset();
+      const cambioPx = raNotaUltimoPx !== raAid;
+      if (raNotaUltimoPx != null && cambioPx && !raNotaEnPruebas) raNotaReset();
       raNotaUltimoPx = raAid; raNotaUltimoIni = active ? (active.ini || "Px") : "";
+      if (cambioPx && !raNotaEnPruebas) {
+        $("rx-pt-name").value = active ? (active.ini || "") : "";
+        $("rx-pt-age").value = active ? (active.edad || "") : "";
+        $("rx-pt-dx").value = active ? (active.dx || "") : "";
+        $("rx-pt-allergies").value = active ? (active.alergias || "") : "";
+        renderRx();
+      }
       raNotaOrigenRender();
       $("kpi-fichas-num").textContent = String(fichas.length);
       const btnPx = $("btn-px");
@@ -5695,7 +5709,7 @@
       const f = getActiveFicha();
       $("ficha-ini").value = f ? f.ini : "";
       $("ficha-edad").value = f ? f.edad : "";
-      $("ficha-sexo").value = f ? f.sexo : "M";
+      $("ficha-sexo").value = f ? (f.sexo || "") : "";
       $("ficha-cama").value = f ? f.cama : "";
       $("ficha-alergias").value = f ? f.alergias : "";
       $("ficha-dx").value = f ? f.dx : "";
@@ -5721,14 +5735,14 @@
         listEl.innerHTML = fichas
           .map(
             (f) =>
-              '<div class="ent-card"><strong>' + escapeHtml(f.ini) + " (" + escapeHtml(f.edad || "?") + " a · " + escapeHtml(f.sexo) + ") — " + escapeHtml(f.cama || "Urg/Piso") + "</strong>" +
-              '<p class="muted-copy" style="margin-top:4px;">Dx: ' + escapeHtml(f.dx || "Pendiente") + " | Alergias: " + escapeHtml(f.alergias || "Negadas") + "</p>" +
+              '<div class="ent-card"><strong>' + escapeHtml(f.ini) + (f.edad || f.sexo ? " (" + escapeHtml([f.edad ? f.edad + " a" : "", f.sexo || ""].filter(Boolean).join(" · ")) + ")" : "") + " — " + escapeHtml(f.cama || "Urg/Piso") + "</strong>" +
+              '<p class="muted-copy" style="margin-top:4px;">Dx: ' + escapeHtml(f.dx || "Pendiente") + " | Alergias: " + escapeHtml(f.alergias || "sin capturar") + "</p>" +
               '<p class="muted-copy" style="margin-top:4px;">Pendientes: ' + escapeHtml(f.pend || "Ninguno") + "</p></div>"
           )
           .join("");
         fichas.forEach((f, idx) => {
-          lines.push((idx + 1) + ". " + f.ini + " (" + (f.edad || "?") + "a/" + f.sexo + ") · " + (f.cama || "Urgencias"));
-          lines.push("   Dx: " + (f.dx || "[Sin dx]") + " | Alergias: " + (f.alergias || "Negadas"));
+          lines.push((idx + 1) + ". " + f.ini + (f.edad || f.sexo ? " (" + [f.edad ? f.edad + "a" : "", f.sexo || ""].filter(Boolean).join("/") + ")" : "") + " · " + (f.cama || "Urgencias"));
+          lines.push("   Dx: " + (f.dx || "[Sin dx]") + " | Alergias: " + (f.alergias || "sin capturar"));
           lines.push("   Pendientes: " + (f.pend || "Sin pendientes referidos"));
           lines.push("");
         });
@@ -6500,7 +6514,7 @@
         raScribePurge();
         LS.setRaw(STORAGE_KEYS.activeFicha, "");
         ["ficha-ini","ficha-edad","ficha-cama","ficha-alergias","ficha-dx","ficha-pend"].forEach((id) => { $(id).value = ""; });
-        $("ficha-sexo").value = "M";
+        $("ficha-sexo").value = "";
         $("ficha-ini").focus();
       });
       $("btn-ficha-del").addEventListener("click", async () => {
@@ -6738,5 +6752,6 @@
   window.RA_PV && window.RA_PV("rx-proto-out", { title: true });
 </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="psiq" data-ra-label="Psiq Assist" data-ra-href="../psiq/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="psiq"></script>
 </body>
 </html>

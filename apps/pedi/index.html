@@ -46,7 +46,7 @@
   </script>
   <style>
     /* =======================================================
-       Pedi Assist v1.39 · Tema "Base44" (Núcleo Resident Assist)
+       Pedi Assist v1.40 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -570,7 +570,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Pediatría</span>
-        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.39</span></h1>
+        <h1>Pedi Assist <span class="spec-pill"><span class="pill-pre">PEDI · </span>v1.40</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha pediátrica"><svg class="ic"><use href="#i-baby"/></svg><span id="px-chip-label">Px</span></button>
@@ -1436,7 +1436,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>Pedi Assist v1.39</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>Pedi Assist v1.40</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico pediátrico. Verifica siempre dosis y concentraciones del frasco.
       </div>
     </footer>
@@ -1501,7 +1501,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.39</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · Pedi Assist v1.40</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1537,8 +1537,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (101 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (101)</button>
+        <h4>Autodiagnóstico determinístico (102 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (102)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1652,7 +1652,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → PEDI ASSIST)
       ======================================================= */
-      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.39", prefix: "ra_v1_" };
+      const APP_META = { id: "pedi-assist", name: "Pedi Assist", specialty: "pediatria", version: "1.40", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1948,6 +1948,7 @@
       $("dos-med").innerHTML = Object.entries(PEDI_MEDS).filter(([k]) => !["salbutamol_inh", "vso"].includes(k)).map(([k, v]) => '<option value="' + k + '">' + escapeHtml(v.name) + "</option>").join("");
 
       function calcDosis() {
+        delete calcSummaries.dosis;
         const peso = parseFloat($("dos-peso").value);
         const ageM = ageToMonths($("dos-edad").value, $("dos-euni").value);
         const key = $("dos-med").value;
@@ -1967,6 +1968,7 @@
         $("tile-dos-val").textContent = mlTxt;
         $("tile-dos-val").className = "tile-val" + (cls !== "ok" ? " lvl-" + cls : "");
         const lines = ["<strong>" + escapeHtml(r.m.gen) + " (" + escapeHtml(r.m.pres) + "):</strong> administrar <strong>" + mlTxt + "</strong>" + (r.gotas ? " (" + r.gotas + " gotas)" : "") + " [" + Math.round(r.doseMg) + " mg] cada " + r.freq + " horas para " + peso + " kg."];
+        if ($("dos-edad").value === "") lines.push("<strong>⚠️ Falta la edad:</strong> mientras no la escribas se aplican las restricciones de un recién nacido.");
         r.warns.forEach((w) => lines.push(escapeHtml(w)));
         $("dos-res").className = "alert " + cls; $("dos-res").innerHTML = lines.join("<br>");
         calcSummaries.dosis = "Dosis pediátrica (" + peso + " kg): " + r.m.gen + " (" + r.m.pres + ") — " + mlTxt + " (" + Math.round(r.doseMg) + " mg) VO c/" + r.freq + " h.";
@@ -1987,8 +1989,9 @@
         return { grp, fc, fr, pas, hipo, wtEst: round1(wtEst), m, y };
       }
       function calcVitales() {
-        const r = computeVitalesPedi($("vit-edad").value, $("vit-euni").value);
-        if (!r) return;
+        delete calcSummaries.vitales;
+        const r = $("vit-edad").value === "" ? null : computeVitalesPedi($("vit-edad").value, $("vit-euni").value); /* v1.40: sin edad no es un recién nacido */
+        if (!r) { $("vit-badge").textContent = "--"; $("tile-vit-val").textContent = "--"; $("vit-grid").innerHTML = ""; $("vit-res").innerHTML = "<strong>Falta la edad.</strong> Escríbela aquí arriba para ver los rangos normales."; return; }
         $("vit-badge").textContent = r.grp.split(" (")[0];
         $("tile-vit-val").textContent = r.hipo.replace(" mmHg", "");
         $("vit-grid").innerHTML = [
@@ -2011,9 +2014,10 @@
         return 1500 + (peso - 20) * 20;
       }
       function calcLiq() {
+        delete calcSummaries.liq;
         const p = parseFloat($("liq-peso").value), desh = parseFloat($("liq-desh").value) || 0, bolo = parseFloat($("liq-bolo").value) || 0;
         const base = computeHollidaySegar(p);
-        if (!base) { $("liq-base").textContent = "--"; $("liq-def").textContent = "--"; $("liq-tot").textContent = "--"; return; }
+        if (!base) { ["liq-base", "liq-base-h", "liq-def", "liq-tot", "liq-tot-h", "liq-badge", "tile-liq-val"].forEach((id) => { $(id).textContent = "--"; }); $("liq-res").className = "alert warn"; $("liq-res").innerHTML = "<strong>Falta el peso.</strong> Escríbelo aquí arriba para calcular los líquidos."; return; }
         const defBruto = p * desh * 10; // 5% = 50 mL/kg, 10% = 100 mL/kg
         const defNeto = Math.max(0, defBruto - bolo);
         const tot = base + defNeto;
@@ -2033,7 +2037,7 @@
 
       // 4. HIDRATACIÓN OMS & GORELICK
       function calcOms() {
-        const p = parseFloat($("oms-peso").value) || 0;
+        const p = parseFloat($("oms-peso").value) || NaN, ml = (x) => (x > 0 ? String(Math.round(x)) : "___"); /* v1.40: sin peso, los mL quedan en blanco */
         const chks = Array.from(document.querySelectorAll(".oms-chk:checked")).map((e) => e.value);
         const grave = $("oms-cap").checked || $("oms-let").checked || chks.length >= 4;
         const mod = !grave && chks.length >= 2;
@@ -2043,12 +2047,12 @@
         $("tile-oms-val").textContent = "Plan " + plan;
         $("tile-oms-val").className = "tile-val" + (cls !== "ok" ? " lvl-" + cls : "");
         const msg = plan === "C"
-          ? "<strong>⛔ PLAN C (Deshidratación grave / choque):</strong> acceso IV/IO inmediato + bolo isotónico (Hartmann o NaCl 0.9 %) <strong>" + Math.round(p * 20) + " mL</strong> (20 mL/kg) rápido; reevaluar perfusión (repetir si persiste choque) y vigilar glucemia."
+          ? "<strong>⛔ PLAN C (Deshidratación grave / choque):</strong> acceso IV/IO inmediato + bolo isotónico (Hartmann o NaCl 0.9 %) <strong>" + ml(p * 20) + " mL</strong> (20 mL/kg) rápido; reevaluar perfusión (repetir si persiste choque) y vigilar glucemia."
           : plan === "B"
-          ? "<strong>PLAN B (Deshidratación leve-moderada):</strong> Vida Suero Oral 50–100 mL/kg en 4 horas = <strong>" + Math.round(p * 50) + " a " + Math.round(p * 100) + " mL</strong> en tomas fraccionadas c/20–30 min (de " + Math.round((p * 50) / 8) + " a " + Math.round((p * 100) / 8) + " mL por toma cada 30 min). Si vómito persistente valorar Ondansetrón 0.15 mg/kg."
+          ? "<strong>PLAN B (Deshidratación leve-moderada):</strong> Vida Suero Oral 50–100 mL/kg en 4 horas = <strong>" + ml(p * 50) + " a " + ml(p * 100) + " mL</strong> en tomas fraccionadas c/20–30 min (de " + ml((p * 50) / 8) + " a " + ml((p * 100) / 8) + " mL por toma cada 30 min). Si vómito persistente valorar Ondansetrón 0.15 mg/kg."
           : "<strong>PLAN A (Sin deshidratación):</strong> continuar lactancia/alimentación + Vida Suero Oral tras cada evacuación (75 mL si &lt;1 año; 150 mL si &ge;1 año) + Zinc 10–20 mg/día × 10–14 días.";
-        $("oms-res").className = "alert " + cls; $("oms-res").innerHTML = msg;
-        calcSummaries.oms = "Hidratación OMS (" + p + " kg): Plan " + plan + (chks.length ? " (" + chks.join(", ") + ")" : "") + ".";
+        $("oms-res").className = "alert " + cls; $("oms-res").innerHTML = msg + (p > 0 || plan === "A" ? "" : "<br><strong>Falta el peso:</strong> escríbelo aquí arriba para ver los mililitros.");
+        calcSummaries.oms = "Hidratación OMS" + (p > 0 ? " (" + p + " kg)" : "") + ": Plan " + plan + (chks.length ? " (" + chks.join(", ") + ")" : "") + ".";
       }
 
       // 5. RENAL PEDIÁTRICO (SCHWARTZ) & SUPERFICIE CORPORAL
@@ -2062,6 +2066,7 @@
         return { tfg, stage, sc };
       }
       function calcRenal() {
+        delete calcSummaries.renal;
         const r = computeSchwartz(parseFloat($("ren-talla").value), parseFloat($("ren-peso").value), parseFloat($("ren-cr").value));
         $("ren-tfg").textContent = r.tfg !== null ? r.tfg.toFixed(1) : "--";
         $("ren-stage").textContent = r.tfg !== null ? "KDIGO " + r.stage : "mL/min/1.73m²";
@@ -2077,8 +2082,9 @@
 
       // 6. CRECIMIENTO, PESO ESPERADO & KCAL
       function calcCrec() {
+        delete calcSummaries.crec;
         const m = parseFloat($("cre-mes").value), p = parseFloat($("cre-peso").value), t = parseFloat($("cre-talla").value);
-        if (!Number.isFinite(m) || m < 0) { $("cre-pesp").textContent = "--"; $("cre-imc").textContent = "--"; $("cre-kcal").textContent = "--"; $("cre-res").innerHTML = ""; return; }
+        if (!Number.isFinite(m) || m < 0) { $("cre-pesp").textContent = "--"; $("cre-imc").textContent = "--"; $("cre-kcal").textContent = "--"; $("cre-badge").textContent = "--"; $("tile-cre-val").textContent = "--"; $("cre-res").innerHTML = ""; return; }
         const y = m / 12;
         const pEsp = m < 12 ? (m + 9) / 2 : y <= 6 ? (2 * y + 8) : (3 * y + 7);
         const imc = (Number.isFinite(p) && Number.isFinite(t) && t > 30) ? p / Math.pow(t / 100, 2) : null;
@@ -2107,6 +2113,7 @@
       let neoMode = "capurro";
       function computeCapurro(pts) { return (204 + pts) / 7; }
       function calcNeo() {
+        delete calcSummaries.neo;
         if (neoMode === "capurro") {
           const pts = Array.from(document.querySelectorAll(".cap-in")).reduce((a, s) => a + Number(s.value), 0);
           const sdg = computeCapurro(pts);
@@ -2180,8 +2187,9 @@
         return { mg, ml: mg, tope, topado: mg === tope && peso * 0.01 > tope };
       }
       function calcPals() {
+        delete calcSummaries.pals;
         const r = computePals(parseFloat($("pal-peso").value), parseFloat($("pal-edad").value));
-        if (!r) return;
+        if (!r) { $("pal-badge").textContent = "--"; $("tile-pal-val").textContent = "--"; $("pal-grid").innerHTML = '<div class="alert warn"><strong>Falta el peso.</strong> Escríbelo aquí arriba para ver las dosis de reanimación.</div>'; return; } /* v1.40: antes se quedaban las del niño anterior */
         const ana = computeAnaIm(r.peso, parseFloat($("pal-edad").value));
         $("pal-badge").textContent = r.peso + " kg · TET " + r.tetGlobo;
         $("tile-pal-val").textContent = "TET " + r.tetGlobo;
@@ -2218,7 +2226,7 @@
 
       // 11. ASMA PEDIÁTRICA (PULMONARY SCORE)
       function calcAsma() {
-        const u6 = $("as-edad").value === "u6", fr = parseFloat($("as-fr").value) || 0, sib = Number($("as-sib").value), ecm = Number($("as-ecm").value), spo2 = parseFloat($("as-spo2").value) || 98;
+        const u6 = $("as-edad").value === "u6", fr = parseFloat($("as-fr").value) || 0, sib = Number($("as-sib").value), ecm = Number($("as-ecm").value), spo2 = parseFloat($("as-spo2").value), spo2Txt = Number.isFinite(spo2) ? "SpO₂ " + spo2 + "%" : "SpO₂ sin capturar";
         const frPts = u6 ? (fr > 60 ? 3 : fr >= 46 ? 2 : fr >= 31 ? 1 : 0) : (fr > 50 ? 3 : fr >= 36 ? 2 : fr >= 21 ? 1 : 0);
         const pts = frPts + sib + ecm;
         const cls = (pts >= 7 || spo2 < 91) ? "danger" : (pts >= 4 || spo2 <= 94) ? "warn" : "ok";
@@ -2229,8 +2237,8 @@
         $("asm-badge").textContent = pts + "/9 · " + sev; $("asm-badge").className = "badge " + cls;
         $("tile-asm-val").textContent = pts + "/9";
         $("tile-asm-val").className = "tile-val" + (cls !== "ok" ? " lvl-" + cls : "");
-        $("asm-res").className = "alert " + cls; $("asm-res").innerHTML = "<strong>Pulmonary Score: " + pts + "/9 · SpO₂ " + spo2 + "% (" + sev + ")</strong><br>" + rec;
-        calcSummaries.asma = "Crisis asmática pediátrica — Pulmonary Score: " + pts + "/9, SpO₂ " + spo2 + "% (" + sev + ").";
+        $("asm-res").className = "alert " + cls; $("asm-res").innerHTML = "<strong>Pulmonary Score: " + pts + "/9 · " + spo2Txt + " (" + sev + ")</strong><br>" + rec;
+        calcSummaries.asma = "Crisis asmática pediátrica — Pulmonary Score: " + pts + "/9, " + spo2Txt + " (" + sev + ").";
         updateUrgDot();
       }
 
@@ -2252,6 +2260,7 @@
 
       // 13. LACTANTE FEBRIL (<90 DÍAS)
       function calcFiebre() {
+        delete calcSummaries.fiebre;
         const d = parseFloat($("fie-dias").value), temp = parseFloat($("fie-temp").value), mal = $("fie-mal").checked, lab = $("fie-lab").checked;
         if (!Number.isFinite(d)) { $("fie-badge").textContent = "Evaluar"; $("tile-fie-val").textContent = "Evaluar"; $("fie-res").innerHTML = ""; return; }
         let cls = "ok", badge = "Bajo riesgo", msg = "";
@@ -2320,6 +2329,7 @@
 
       // 16. ICTERICIA NEONATAL (KRAMER & ORIENTACIÓN AAP 2022)
       function calcIcter() {
+        delete calcSummaries.icter;
         const hrs = parseFloat($("ict-hrs").value), sdg = parseFloat($("ict-sdg").value) || 39, bil = parseFloat($("ict-bil").value), fr = $("ict-fr").checked;
         const kram = $("ict-kram").value;
         if (!Number.isFinite(hrs) && !Number.isFinite(bil)) { $("ict-badge").textContent = "Kramer " + kram; $("tile-ict-val").textContent = "Kramer " + kram; $("ict-res").innerHTML = ""; return; }
@@ -2420,7 +2430,7 @@
 
       function getRxCtx() {
         return {
-          peso: parseFloat($("rx-peso").value) || 12,
+          peso: parseFloat($("rx-peso").value) || NaN, /* v1.40: sin peso no hay receta; antes suponía 12 kg */
           edadVal: parseFloat($("rx-edad").value),
           euni: $("rx-euni").value,
           ageMonths: ageToMonths($("rx-edad").value, $("rx-euni").value),
@@ -2503,6 +2513,7 @@
 
       function formatRxItem(item, ctx) {
         const r = computePediDose(ctx.peso, item.key, ctx.ageMonths, {});
+        if (!r && !(ctx.peso > 0) && PEDI_MEDS[item.key]) return { title: PEDI_MEDS[item.key].gen.toUpperCase(), line: "Falta el peso para calcular la dosis.", total: "", warns: [] };
         if (!r || r.needsFreq) return { title: "", line: "", total: "", warns: [] };
         if (r.textOnly) {
           return { title: r.m.gen.toUpperCase() + " — " + r.m.pres, line: r.line + (item.nota ? " (" + item.nota + ")" : "") + ".", total: "Durante " + item.dias + (item.dias === 1 ? " día." : " días."), warns: [] };
@@ -2541,7 +2552,7 @@
           (m.unidad ? m.unidad + " · " : "") + (m.domicilio || "[FALTA DOMICILIO]") + (m.tel ? " · Tel. " + m.tel : ""),
           "--------------------------------------------",
           "Fecha: " + formatFechaMx() + " | Paciente: " + (px?.nombre || "[NOMBRE DEL PACIENTE]"),
-          "Edad: " + formatAgeLabel(ctx.edadVal, ctx.euni) + " · Peso: " + ctx.peso + " kg · Alergias: " + (px?.alergias || (ctx.alergiaBL ? "Betalactámicos" : "Sin referir")),
+          "Edad: " + ($("rx-edad").value === "" ? "[FALTA LA EDAD]" : formatAgeLabel(ctx.edadVal, ctx.euni)) + " · Peso: " + (ctx.peso > 0 ? ctx.peso + " kg" : "[FALTA EL PESO]") + " · Alergias: " + (px?.alergias || (ctx.alergiaBL ? "Betalactámicos" : "Sin referir")),
           "Diagnóstico: " + (rxState.diag || "[DIAGNÓSTICO]"),
           "--------------------------------------------",
           "Rp."
@@ -2582,12 +2593,14 @@
       function renderProtocol() {
         const ctx = getRxCtx();
         const data = buildProtocolData(activeProto, ctx);
-        rxState.bloqueo = data.bloqueo || ""; rxState.aviso = data.aviso || "";
+        const sinPeso = !(ctx.peso > 0), sinEdad = $("rx-edad").value === "";
+        rxState.bloqueo = (sinPeso ? "⛔ Falta el peso: escríbelo arriba para calcular la receta. " : "") + (data.bloqueo || "");
+        rxState.aviso = [sinEdad ? "Falta la edad: mientras no la escribas se aplican las restricciones de un recién nacido." : "", data.aviso || ""].filter(Boolean).join(" ");
         $("rx-active-title").textContent = data.title;
-        $("rx-output").textContent = data.guide;
-        $("rx-patient-summary").textContent = ctx.peso + " kg · " + formatAgeLabel(ctx.edadVal, ctx.euni) + (ctx.alergiaBL ? " · Alergia BL" : "");
+        $("rx-output").textContent = data.guide.replace(/\bNaN\b/g, "___");
+        $("rx-patient-summary").textContent = (sinPeso ? "Falta el peso" : ctx.peso + " kg") + " · " + (sinEdad ? "falta la edad" : formatAgeLabel(ctx.edadVal, ctx.euni)) + (ctx.alergiaBL ? " · Alergia BL" : "");
         if (!rxState.edited) {
-          rxState.items = data.items.map((x) => ({ ...x }));
+          rxState.items = sinPeso ? [] : data.items.map((x) => ({ ...x }));
           rxState.diag = (getActiveFicha()?.dx) || data.diag;
           rxState.indic = data.indic;
         }
@@ -3132,7 +3145,7 @@
       /* v1.29 · Nota segura: nada de la ficha ni de la receta entra a la nota sin verse en #nota-origen. */
       var raNotaRx = false, raNotaPrev = null; /* var: renderReceta puede correr antes de esta línea */
       const RA_NOTA_CAMPOS = ["nota-input", "nota-output", "nv-ta", "nv-fc", "nv-fr", "nv-temp", "nv-spo2", "nv-glu", "nota-edadsexo", "nota-folio", "nota-dx", "nota-pron", "nota-ref-envia", "nota-ref-recibe", "nv-peso", "nv-talla", "nv-pc", "rn-apg", "rn-prof", "rn-sdg", "rn-tam", "ref-envia", "ref-recibe"];
-      const RA_NOTA_FICHA = ["dos-peso", "liq-peso", "oms-peso", "ren-peso", "cre-peso", "pal-peso", "rx-peso", "nv-peso", "ren-talla", "cre-talla", "nv-talla", "dos-edad", "vit-edad", "rx-edad"]; /* datos que la ficha alimenta (peso, edad, TFG…): se vacían al cambiar de paciente */
+      const RA_NOTA_FICHA = ["dos-peso", "liq-peso", "oms-peso", "ren-peso", "cre-peso", "pal-peso", "rx-peso", "nv-peso", "ren-talla", "cre-talla", "nv-talla", "dos-edad", "vit-edad", "rx-edad", "cre-mes", "pal-edad", "fie-dias"]; /* datos que la ficha alimenta (peso, edad, TFG…): se vacían al cambiar de paciente */
       const RA_NOTA_CHECKS = "";
       function raNotaRxTitulo(i) { return formatRxItem(i, getRxCtx()).title; }
       function raNotaRxLinea(i) { return (function () { const fx = formatRxItem(i, getRxCtx()); return fx.title + " — " + fx.line; })(); }
@@ -3189,7 +3202,7 @@
         const v = (id) => ($(id).value || "").trim() || "[NO REFERIDO]";
         const somato = "Peso: " + v("nv-peso") + " kg | Talla: " + v("nv-talla") + " cm | PC: " + v("nv-pc") + " cm";
         const vitals = "FC: " + v("nv-fc") + " lpm | FR: " + v("nv-fr") + " rpm | Temp: " + v("nv-temp") + " °C | SpO₂: " + v("nv-spo2") + " % | TA: " + v("nv-ta") + " mmHg";
-        const idTxt = $("nota-edadsexo").value.trim() || (f ? [(f.sexo === "F" ? "Femenino" : "Masculino"), formatAgeLabel(f.edad, f.euni)].filter(Boolean).join(", ") : "") || "[NO REFERIDO]";
+        const idTxt = $("nota-edadsexo").value.trim() || (f ? [f.sexo === "F" ? "Femenino" : f.sexo === "M" ? "Masculino" : "", formatAgeLabel(f.edad, f.euni)].filter(Boolean).join(", ") : "") || "[NO REFERIDO]";
         const dx = $("nota-dx").value.trim() || "[NO REFERIDO]";
         const pron = $("nota-pron").value.trim() || "[NO REFERIDO]";
         const L = [
@@ -3587,6 +3600,7 @@
 
       function syncFichaToApp(f) {
         if (!f) return;
+        RA_NOTA_FICHA.forEach((id) => { const el = $(id); if (el && el.defaultValue && el.value === el.defaultValue) el.value = ""; }); /* v1.40: los números de ejemplo no son de este paciente */
         if (f.peso) { $("dos-peso").value = f.peso; $("liq-peso").value = f.peso; $("oms-peso").value = f.peso; $("ren-peso").value = f.peso; $("cre-peso").value = f.peso; $("pal-peso").value = f.peso; $("rx-peso").value = f.peso; $("nv-peso").value = f.peso; }
         if (f.talla) { $("ren-talla").value = f.talla; $("cre-talla").value = f.talla; $("nv-talla").value = f.talla; }
         if (f.edad !== "" && f.edad != null) {
@@ -3606,7 +3620,7 @@
         if (f.folio && !$("nota-folio").value) $("nota-folio").value = f.folio;
         if (f.dx && !rxState.diag) rxState.diag = f.dx;
         raNotaOrigenRender();
-        $("nota-edadsexo").value = [(f.sexo === "F" ? "Femenino" : "Masculino"), formatAgeLabel(f.edad, f.euni)].filter(Boolean).join(", ");
+        $("nota-edadsexo").value = [f.sexo === "F" ? "Femenino" : f.sexo === "M" ? "Masculino" : "", formatAgeLabel(f.edad, f.euni)].filter(Boolean).join(", ");
         calcDosis(); calcVitales(); calcLiq(); calcOms(); calcRenal(); calcCrec(); calcPals(); calcFiebre(); renderProtocol();
       }
 
@@ -4344,5 +4358,6 @@
   window.RA_PV && window.RA_PV("rx-output");
 </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="pedi" data-ra-label="Pedi Assist" data-ra-href="../pedi/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="pedi"></script>
 </body>
 </html>

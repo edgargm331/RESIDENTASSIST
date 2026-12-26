@@ -235,8 +235,8 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   }
   await hub.waitForTimeout(500);
   const keys = await hub.evaluate(() => caches.keys());
-  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.48', 'mg-assist-v1.28', 'urg-assist-v1.30', 'geri-assist-v1.32', 'anest-assist-v1.34', 'tyo-assist-v87', 'ritmo-v2.2'].every((k) => keys.includes(k)), keys.join(', '));
-  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v87')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  ok('Cachés separados (Hub, MG, Urg, Geri, Anest, TyO, Ritmo)', ['resident-assist-hub-v0.48', 'mg-assist-v1.29', 'urg-assist-v1.31', 'geri-assist-v1.33', 'anest-assist-v1.35', 'tyo-assist-v88', 'ritmo-v2.2'].every((k) => keys.includes(k)), keys.join(', '));
+  const tyoCoreCache = await hub.evaluate(async () => { try { return (await (await caches.open('tyo-assist-v88')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('TyO v81: la caché tyo-assist-v81 contiene RACore, Escriba 1.2, RAStudyLink 1.0 y láminas del Atlas HD', ['/core/ra-core-1.2.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/tyo/atlas/garden-1.webp'].every((a) => tyoCoreCache.includes(a)), tyoCoreCache.length + ' entradas');
   const hubCieCache = await hub.evaluate(async () => { try { return (await (await caches.open('resident-assist-hub-v0.48')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Hub: la caché v0.48 contiene RAPlans, diagnostico, CIE-10, Ritmo, Metrics, RAE2EE, RAVaultIDB, RACloud, RASync, RAClinic, RADGIS, RAFhirR4, RANom151, RARagSearch y RARagCalc', ['/core/ra-plans-1.0.js', '/diagnostico/', '/core/ra-cie10-1.0.js', '/core/ra-ritmo-1.0.js', '/core/ra-metrics-1.0.js', '/core/ra-e2ee-1.0.js', '/core/ra-vault-idb-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-sync-1.0.js', '/core/ra-clinic-1.0.js', '/core/ra-dgis-1.0.js', '/core/ra-fhir-r4-1.0.js', '/core/ra-nom151-1.0.js', '/core/ra-rag-search-1.0.js', '/core/ra-rag-calc-1.0.js'].every((p) => hubCieCache.includes(p)), hubCieCache.join(', '));
@@ -244,7 +244,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await irA(hub, 'apps');
   const nuevas = await hub.evaluate(() => document.body.innerText);
   ok('Hub muestra las tarjetas de ORL, Oftalmo, Radio, Derma y UCI', /Otorrinolaringolog/.test(nuevas) && /Oftalmolog/.test(nuevas) && /Radiolog/.test(nuevas) && /Dermatolog/.test(nuevas) && /UCI Assist/.test(nuevas));
-  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.30', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.29', /Oftalmo Assist/], ['radio', 'radio-assist-v1.25', /Radio Assist/], ['derma', 'derma-assist-v1.22', /Derma Assist/], ['uci', 'uci-assist-v1.23', /UCI Assist/]]) {
+  for (const [id, cache, titulo] of [['orl', 'orl-assist-v1.31', /ORL Assist/], ['oftalmo', 'oftalmo-assist-v1.30', /Oftalmo Assist/], ['radio', 'radio-assist-v1.26', /Radio Assist/], ['derma', 'derma-assist-v1.23', /Derma Assist/], ['uci', 'uci-assist-v1.24', /UCI Assist/]]) {
     const n = await page('/apps/' + id + '/');
     const t = await n.evaluate(() => document.title);
     ok(id + ' v1.0 abre en apps/' + id + '/ (' + t + ')', titulo.test(t));
@@ -531,7 +531,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('USMLE no escribe claves fuera de ra_v1_usmle_*', usSucias.length === 0, usSucias.join(', '));
   }
   // MG v1.5.2: núcleo RACore 1.0 (caché, sin red y con el núcleo bloqueado)
-  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.28')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const mgCore = await hub.evaluate(async () => { try { return (await (await caches.open('mg-assist-v1.29')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('MG: la caché de MG contiene /core/ra-core-1.2.js, ra-cie10, el Escriba (ra-scribe-1.2 .js y .css), RAStudyLink 1.0, la barra guiada (ra-pasos-1.0 .js y .css), plantillas.js y catalogo.js', ['/core/ra-core-1.2.js', '/core/ra-pasos-1.0.js', '/core/ra-pasos-1.0.css', '/core/ra-cie10-1.0.js', '/core/ra-scribe-1.2.js', '/core/ra-scribe-1.2.css', '/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css', '/apps/receta/plantillas.js', '/apps/receta/catalogo.js'].every((p) => mgCore.includes(p)), mgCore.join(', '));
   await ctx.setOffline(true);
   let mgOff = 'sin datos';
@@ -562,15 +562,15 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB.close();
   // Fase 4b: las 7 apps restantes de Plantilla A cargan RACore 1.0, lo cachean en sw.js y abren sin red ni errores con /core/** bloqueado
   const extraA = [
-    ['cx', 'cx-assist-v1.35', /Cx Assist/, '1.2'],
-    ['gyo', 'gyo-assist-v1.35', /GyO Assist/, '1.2'],
-    ['mi', 'mi-assist-v1.35', /MI Assist/, '1.2'],
-    ['pedi', 'pedi-assist-v1.39', /Pedi Assist/, '1.2'],
-    ['orl', 'orl-assist-v1.30', /ORL Assist/, '1.2'],
-    ['oftalmo', 'oftalmo-assist-v1.29', /Oftalmo Assist/, '1.2'],
-    ['radio', 'radio-assist-v1.25', /Radio Assist/, '1.2'],
-    ['derma', 'derma-assist-v1.22', /Derma Assist/, '1.2'],
-    ['uci', 'uci-assist-v1.23', /UCI Assist/, '1.2']
+    ['cx', 'cx-assist-v1.36', /Cx Assist/, '1.2'],
+    ['gyo', 'gyo-assist-v1.36', /GyO Assist/, '1.2'],
+    ['mi', 'mi-assist-v1.36', /MI Assist/, '1.2'],
+    ['pedi', 'pedi-assist-v1.40', /Pedi Assist/, '1.2'],
+    ['orl', 'orl-assist-v1.31', /ORL Assist/, '1.2'],
+    ['oftalmo', 'oftalmo-assist-v1.30', /Oftalmo Assist/, '1.2'],
+    ['radio', 'radio-assist-v1.26', /Radio Assist/, '1.2'],
+    ['derma', 'derma-assist-v1.23', /Derma Assist/, '1.2'],
+    ['uci', 'uci-assist-v1.24', /UCI Assist/, '1.2']
   ];
   const pagesA = {};
   for (const [id, cache, tit, sv] of extraA) {
@@ -606,10 +606,10 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await ctxB4b.close();
   // Fase 6b: Psiq, Urg, Geri y Anest (caché de ra-core-1.2.js, offline, bloqueo /core/** y falla atómica de sw.js sin núcleo)
   const fase5 = [
-    ['psiq', 'psiq-assist-v1.31', /Psiq Assist/],
-    ['urg', 'urg-assist-v1.30', /Urg Assist/],
-    ['geri', 'geri-assist-v1.32', /Geri Assist/],
-    ['anest', 'anest-assist-v1.34', /Anest Assist/]
+    ['psiq', 'psiq-assist-v1.32', /Psiq Assist/],
+    ['urg', 'urg-assist-v1.31', /Urg Assist/],
+    ['geri', 'geri-assist-v1.33', /Geri Assist/],
+    ['anest', 'anest-assist-v1.35', /Anest Assist/]
   ];
   const psiqPage = await page('/apps/psiq/');
   await psiqPage.waitForTimeout(400);
@@ -1297,7 +1297,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     }
     const cacheT3 = await hub.evaluate(async () => {
       const checks = [];
-      for (const cn of ['mi-assist-v1.35', 'cx-assist-v1.35', 'derma-assist-v1.22', 'uci-assist-v1.23']) {
+      for (const cn of ['mi-assist-v1.36', 'cx-assist-v1.36', 'derma-assist-v1.23', 'uci-assist-v1.24']) {
         try {
           const ps = (await (await caches.open(cn)).keys()).map((q) => new URL(q.url).pathname);
           checks.push(['/core/ra-hc-1.0.js', '/core/ra-hc-ui-1.0.js', '/core/ra-hc-ui-1.0.css'].every((a) => ps.includes(a)));
@@ -1356,7 +1356,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
           return ['/core/ra-study-link-1.0.js', '/core/ra-study-link-1.0.css'].every((a) => ps.includes(a));
         } catch (_) { return false; }
       };
-      return (await check('mi-assist-v1.35')) && (await check('cx-assist-v1.35'));
+      return (await check('mi-assist-v1.36')) && (await check('cx-assist-v1.36'));
     });
     await tyo.evaluate(() => {
       const t = document.querySelector('[data-tab="tab-notas"]');
@@ -1377,17 +1377,17 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     ok('RAStudyLink 1.0: montado y cacheado en TyO v75, MG v1.12, MI v1.22 y Cx v1.22; modal en TyO apunta a ../study/#mod=tyo&tema= sin escribir localStorage', Object.values(studyMounted).every(Boolean) && cacheMiCx && tyoModalOk && closedSl && JSON.stringify(lsBeforeSl) === JSON.stringify(lsAfterSl), JSON.stringify({ studyMounted, cacheMiCx, tyoModalOk, closedSl }));
 
     const slRestApps = [
-      ['gyo', 'gyo-assist-v1.35', pagesA.gyo],
-      ['pedi', 'pedi-assist-v1.39', pagesA.pedi],
-      ['orl', 'orl-assist-v1.30', pagesA.orl],
-      ['oftalmo', 'oftalmo-assist-v1.29', pagesA.oftalmo],
-      ['radio', 'radio-assist-v1.25', pagesA.radio],
-      ['derma', 'derma-assist-v1.22', pagesA.derma],
-      ['uci', 'uci-assist-v1.23', pagesA.uci],
-      ['psiq', 'psiq-assist-v1.31', pages5.psiq],
-      ['geri', 'geri-assist-v1.32', pages5.geri],
-      ['anest', 'anest-assist-v1.34', pages5.anest],
-      ['urg', 'urg-assist-v1.30', pages5.urg]
+      ['gyo', 'gyo-assist-v1.36', pagesA.gyo],
+      ['pedi', 'pedi-assist-v1.40', pagesA.pedi],
+      ['orl', 'orl-assist-v1.31', pagesA.orl],
+      ['oftalmo', 'oftalmo-assist-v1.30', pagesA.oftalmo],
+      ['radio', 'radio-assist-v1.26', pagesA.radio],
+      ['derma', 'derma-assist-v1.23', pagesA.derma],
+      ['uci', 'uci-assist-v1.24', pagesA.uci],
+      ['psiq', 'psiq-assist-v1.32', pages5.psiq],
+      ['geri', 'geri-assist-v1.33', pages5.geri],
+      ['anest', 'anest-assist-v1.35', pages5.anest],
+      ['urg', 'urg-assist-v1.31', pages5.urg]
     ];
     const studyRestMounted = {};
     for (const [id, , pg] of slRestApps) {

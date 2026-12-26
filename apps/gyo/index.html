@@ -46,7 +46,7 @@
   </script>
   <style>
     /* =======================================================
-       GyO Assist v1.35 · Tema "Base44" (Núcleo Resident Assist)
+       GyO Assist v1.36 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -687,7 +687,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Tococirugía y GyO</span>
-        <h1>GyO Assist <span class="spec-pill">GyO · v1.35</span></h1>
+        <h1>GyO Assist <span class="spec-pill">GyO · v1.36</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha obstétrica / ginecológica"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1274,7 +1274,7 @@
             </div>
             <div class="grid-2" style="margin-top:8px">
               <label class="field">TFG (mL/min)<input type="number" id="rx-tfg" placeholder="110" /></label>
-              <label class="field">Grupo / Rh<span class="select-wrap"><select id="rx-rh"><option value="pos">Rh Positivo</option><option value="neg">Rh Negativo (anti-D)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+              <label class="field">Grupo / Rh<span class="select-wrap"><select id="rx-rh"><option value="pos">Rh Positivo</option><option value="neg">Rh Negativo (anti-D)</option><option value="">Rh sin capturar</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
             </div>
             <div class="checks">
               <label class="check-pill danger-pill"><input type="checkbox" id="rx-alergia" /> Alergia betalactámicos</label>
@@ -1589,7 +1589,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>GyO Assist v1.35</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
+        <strong>GyO Assist v1.36</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; NOM-007<br/>
         Herramienta de apoyo clínico obstétrico/ginecológico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1637,13 +1637,13 @@
           <div class="ficha-mas-body">
             <div class="grid-2">
               <label class="field">FUM (calcula SDG)<input type="date" id="ficha-fum" /></label>
-              <label class="field">Grupo y Rh<span class="select-wrap"><select id="ficha-rh"><option value="O+">O Positivo</option><option value="A+">A Positivo</option><option value="B+">B Positivo</option><option value="AB+">AB Positivo</option><option value="O-">O Negativo (Anti-D)</option><option value="A-">A Negativo (Anti-D)</option><option value="B-">B Negativo (Anti-D)</option><option value="AB-">AB Negativo (Anti-D)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
+              <label class="field">Grupo y Rh<span class="select-wrap"><select id="ficha-rh"><option value="">Sin capturar</option><option value="O+">O Positivo</option><option value="A+">A Positivo</option><option value="B+">B Positivo</option><option value="AB+">AB Positivo</option><option value="O-">O Negativo (Anti-D)</option><option value="A-">A Negativo (Anti-D)</option><option value="B-">B Negativo (Anti-D)</option><option value="AB-">AB Negativo (Anti-D)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
             </div>
             <div class="grid-4" style="margin-top:10px">
-              <label class="field">G<input type="number" id="ficha-g" min="0" value="1" /></label>
-              <label class="field">P<input type="number" id="ficha-p" min="0" value="0" /></label>
-              <label class="field">C<input type="number" id="ficha-c" min="0" value="0" /></label>
-              <label class="field">A<input type="number" id="ficha-a" min="0" value="0" /></label>
+              <label class="field">G<input type="number" id="ficha-g" min="0" inputmode="numeric" placeholder="–" /></label>
+              <label class="field">P<input type="number" id="ficha-p" min="0" inputmode="numeric" placeholder="–" /></label>
+              <label class="field">C<input type="number" id="ficha-c" min="0" inputmode="numeric" placeholder="–" /></label>
+              <label class="field">A<input type="number" id="ficha-a" min="0" inputmode="numeric" placeholder="–" /></label>
             </div>
             <div class="grid-2" style="margin-top:10px">
               <label class="field">Talla (cm)<input type="number" id="ficha-talla" step="1" inputmode="numeric" placeholder="160" /></label>
@@ -1672,7 +1672,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.35</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · GyO Assist v1.36</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1712,8 +1712,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (98 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (98)</button>
+        <h4>Autodiagnóstico determinístico (99 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (99)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1830,7 +1830,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → GyO ASSIST)
       ======================================================= */
-      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.35", prefix: "ra_v1_" };
+      const APP_META = { id: "gyo-assist", name: "GyO Assist", specialty: "gine", version: "1.36", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -2044,6 +2044,7 @@
         return { weeks: Math.floor(totalDays / 7), remDays: totalDays % 7, totalDays, fpp };
       }
       function calcSdg() {
+        delete calcSummaries.sdg;
         const r = sdgMode === "fum"
           ? computeSdgFromFum($("sdg-fum").value)
           : computeSdgFromUsg($("sdg-usg-fecha").value, parseFloat($("sdg-usg-sem").value), parseFloat($("sdg-usg-dias").value));
@@ -2105,8 +2106,9 @@
         return { imc, cat, minT, maxT, wkRate, gain };
       }
       function calcIom() {
+        delete calcSummaries.iom;
         const r = computeIom(parseFloat($("iom-ppre").value), parseFloat($("iom-talla").value), parseFloat($("iom-pact").value), $("iom-gem").checked);
-        if (!r) { $("iom-imc").textContent = "--"; $("iom-gan").textContent = "--"; $("iom-badge").textContent = "--"; $("tile-iom-val").textContent = "--"; $("iom-res").innerHTML = ""; return; }
+        if (!r) { $("iom-imc").textContent = "--"; $("iom-gan").textContent = "--"; $("iom-badge").textContent = "--"; $("tile-iom-val").textContent = "--"; $("iom-cat").textContent = "--"; $("iom-meta").textContent = "Meta total"; $("iom-res").innerHTML = ""; return; }
         $("iom-imc").textContent = r.imc.toFixed(1); $("iom-cat").textContent = r.cat;
         $("iom-gan").textContent = r.gain !== null ? (r.gain >= 0 ? "+" : "") + r.gain.toFixed(1) + " kg" : "--";
         $("iom-meta").textContent = "Meta: " + r.minT + "–" + r.maxT + " kg";
@@ -2130,6 +2132,7 @@
         return { status: "Normal", cls: "ok", altered: [] };
       }
       function calcDmg() {
+        delete calcSummaries.dmg;
         const g0 = parseFloat($("dmg-0").value), g1 = parseFloat($("dmg-1").value), g2 = parseFloat($("dmg-2").value);
         const r = computeDmg(g0, g1, g2);
         if (!r) { $("dmg-badge").textContent = "--"; $("tile-dmg-val").textContent = "--"; $("dmg-res").innerHTML = ""; return; }
@@ -2193,6 +2196,7 @@
         return { valid: true, crcl, cr, level, obsMsg };
       }
       function calcRenal() {
+        delete calcSummaries.renal;
         const r = computeRenalObs(parseFloat($("ren-edad").value), parseFloat($("ren-peso").value), parseFloat($("ren-cr").value), $("ren-emb").checked);
         if (!r.valid) { $("ren-cg-val").textContent = "--"; $("ren-obs-val").textContent = "--"; $("ren-alerts").innerHTML = ""; $("tile-ren-val").textContent = "--"; renalState.valid = false; return; }
         Object.assign(renalState, r);
@@ -2212,6 +2216,7 @@
         return { u, rmi: u * m * ca125 };
       }
       function calcRmi() {
+        delete calcSummaries.rmi;
         const ca = parseFloat($("rmi-ca").value), m = Number($("rmi-m").value), uCnt = document.querySelectorAll(".rmi-u:checked").length;
         const r = computeRmi(ca, m, uCnt);
         if (!r) { $("rmi-badge").textContent = "--"; $("tile-rmi-val").textContent = "--"; $("rmi-res").innerHTML = ""; return; }
@@ -2275,6 +2280,7 @@
         return { si, cls, est, badge };
       }
       function calcHpp() {
+        delete calcSummaries.hpp;
         const fc = parseFloat($("hpp-fc").value), pas = parseFloat($("hpp-pas").value), ml = parseFloat($("hpp-ml").value) || 0, inest = $("hpp-inest").checked;
         if (!Number.isFinite(fc) || !Number.isFinite(pas) || pas <= 0) return;
         const r = computeHpp(fc, pas, ml, inest);
@@ -2308,6 +2314,7 @@
         return { esteroides, neuro, toco, cls: sdg < 34 ? "danger" : sdg < 37 ? "warn" : "ok" };
       }
       function calcApp() {
+        delete calcSummaries.app;
         const sdg = parseFloat($("app-sdg").value), dil = parseFloat($("app-dil").value), contra = $("app-contra").checked;
         const r = computeAppPlan(sdg, contra);
         if (!r) { $("app-badge").textContent = "--"; $("tile-app-val").textContent = "--"; $("app-res").innerHTML = ""; return; }
@@ -2322,6 +2329,7 @@
 
       // 12. RPM & CORIOAMNIONITIS
       function calcRpm() {
+        delete calcSummaries.rpm;
         const sdg = parseFloat($("rpm-sdg").value), hrs = parseFloat($("rpm-hrs").value) || 0;
         const infs = Array.from(document.querySelectorAll(".rpm-inf:checked")).map((e) => e.value);
         const corio = $("rpm-fieb").checked && infs.length >= 2;
@@ -2355,6 +2363,7 @@
         return { cat: "II", cls: "warn", rec: "<strong>CATEGORÍA II (Indeterminado):</strong> requiere vigilancia continua, corrección de causas reversibles (posición lateral, hidratación, ajustar oxitocina) y reevaluación seriada." };
       }
       function calcRctg() {
+        delete calcSummaries.rctg;
         const fcf = parseFloat($("rc-fcf").value); if (!Number.isFinite(fcf)) return;
         const r = computeRctg(fcf, $("rc-var").value, $("rc-acel").checked, $("rc-dt").checked, $("rc-dv").checked, $("rc-dla").checked, $("rc-sin").checked);
         $("rctg-badge").textContent = "Categoría " + r.cat; $("rctg-badge").className = "badge " + r.cls;
@@ -2408,6 +2417,7 @@
       // 16. APGAR & SILVERMAN-ANDERSEN
       let neoMode = "apgar";
       function calcNeo() {
+        delete calcSummaries.neo;
         if (neoMode === "apgar") {
           const pts = Array.from(document.querySelectorAll(".apg-in")).reduce((a, s) => a + Number(s.value), 0);
           const cls = pts <= 3 ? "danger" : pts <= 6 ? "warn" : "ok";
@@ -3052,7 +3062,7 @@
         const body = $("nota-expand-jerga").checked ? expandGlossary(raw) : raw;
         const v = (id) => ($(id).value || "").trim() || "[NO REFERIDO]";
         const vitals = "TA: " + v("nv-ta") + " mmHg | FC: " + v("nv-fc") + " lpm | FR: " + v("nv-fr") + " rpm | Temp: " + v("nv-temp") + " °C | SpO₂: " + v("nv-spo2") + " % | FCF: " + v("nv-fcf") + " lpm";
-        const obsRes = $("nota-obs-res").value.trim() || (f ? [f.edad ? f.edad + " años" : "", "G" + (f.g || 0) + " P" + (f.p || 0) + " C" + (f.c || 0) + " A" + (f.a || 0), f.sdg ? f.sdg + " SDG" : "", f.rh ? "Rh " + f.rh : ""].filter(Boolean).join(" · ") : "") || "[NO REFERIDO]";
+        const obsRes = $("nota-obs-res").value.trim() || (f ? [f.edad ? f.edad + " años" : "", gpcaTxt(f, " "), f.sdg ? f.sdg + " SDG" : "", f.rh ? "Rh " + f.rh : ""].filter(Boolean).join(" · ") : "") || "[NO REFERIDO]";
         const dx = $("nota-dx").value.trim() || "[NO REFERIDO]";
         const pron = $("nota-pron").value.trim() || "[NO REFERIDO]";
         const L = [
@@ -3447,7 +3457,7 @@
           const tag = initialsOf(f.nombre) + (f.sdg ? " · " + f.sdg + "s" : "");
           $("px-chip-label").textContent = tag; chip.classList.add("has-ficha");
           $("kpi-px-status").textContent = tag;
-          $("kpi-px-sub").textContent = [f.edad ? f.edad + " a" : "", "G" + (f.g || 0) + "P" + (f.p || 0) + "C" + (f.c || 0) + "A" + (f.a || 0), f.rh || "", f.dx || f.folio || ""].filter(Boolean).join(" · ");
+          $("kpi-px-sub").textContent = [f.edad ? f.edad + " a" : "", gpcaTxt(f, ""), f.rh || "", f.dx || f.folio || ""].filter(Boolean).join(" · ");
         } else {
           $("px-chip-label").textContent = "Px"; chip.classList.remove("has-ficha");
           $("kpi-px-status").textContent = "Sin Px"; $("kpi-px-sub").textContent = "Toca para Ficha Obstétrica";
@@ -3457,6 +3467,9 @@
         if (raPasos) raPasos.refresh(); /* v1.30 · barra guiada */
       }
 
+      /* v1.36 · Fórmula obstétrica: vacía es «sin capturar», no «G1 P0» */
+      function gpcaNum(id) { return $(id).value === "" ? "" : Number($(id).value) || 0; }
+      function gpcaTxt(f, sep) { return [f.g, f.p, f.c, f.a].some((x) => x !== "" && x != null) ? ["G" + (f.g || 0), "P" + (f.p || 0), "C" + (f.c || 0), "A" + (f.a || 0)].join(sep) : ""; }
       function syncFichaToApp(f) {
         if (!f) return;
         if (f.fum) $("sdg-fum").value = f.fum;
@@ -3467,7 +3480,7 @@
         if (f.cr) { $("ren-cr").value = f.cr; $("lab-cr").value = f.cr; }
         $("rx-estado").value = f.estado || "emb";
         $("ren-emb").checked = (f.estado || "emb") === "emb";
-        $("rx-rh").value = (f.rh || "").includes("-") ? "neg" : "pos";
+        $("rx-rh").value = !f.rh ? "" : f.rh.includes("-") ? "neg" : "pos";
         $("rx-alergia").checked = !!f.alergiaBL;
         $("rx-hepato").checked = !!f.hepato;
         $("rx-gastritis").checked = !!f.gastritis;
@@ -3475,7 +3488,7 @@
         if (f.folio && !$("nota-folio").value) $("nota-folio").value = f.folio;
         if (f.dx && !rxState.diag) rxState.diag = f.dx;
         raNotaOrigenRender();
-        $("nota-obs-res").value = [f.edad ? f.edad + " años" : "", "G" + (f.g || 0) + " P" + (f.p || 0) + " C" + (f.c || 0) + " A" + (f.a || 0), f.sdg ? f.sdg + " SDG" : "", f.rh || ""].filter(Boolean).join(" · ");
+        $("nota-obs-res").value = [f.edad ? f.edad + " años" : "", gpcaTxt(f, " "), f.sdg ? f.sdg + " SDG" : "", f.rh || ""].filter(Boolean).join(" · ");
         calcSdg(); calcRenal(); calcIom(); calcApp(); calcRpm(); renderProtocol();
       }
 
@@ -3488,9 +3501,9 @@
         const f = getActiveFicha();
         $("ficha-nombre").value = f?.nombre || ""; $("ficha-edad").value = f?.edad || "";
         $("ficha-folio").value = f?.folio || ""; $("ficha-estado").value = f?.estado || "emb";
-        $("ficha-rh").value = f?.rh || "O+"; $("ficha-fum").value = f?.fum || "";
-        $("ficha-sdg").value = f?.sdg || ""; $("ficha-g").value = f?.g ?? 1;
-        $("ficha-p").value = f?.p ?? 0; $("ficha-c").value = f?.c ?? 0; $("ficha-a").value = f?.a ?? 0;
+        $("ficha-rh").value = f?.rh || ""; $("ficha-fum").value = f?.fum || "";
+        $("ficha-sdg").value = f?.sdg || ""; $("ficha-g").value = f?.g ?? "";
+        $("ficha-p").value = f?.p ?? ""; $("ficha-c").value = f?.c ?? ""; $("ficha-a").value = f?.a ?? "";
         $("ficha-peso").value = f?.peso || ""; $("ficha-talla").value = f?.talla || "";
         $("ficha-cr").value = f?.cr || ""; $("ficha-dx").value = f?.dx || "";
         $("ficha-alergias").value = f?.alergias || "";
@@ -3556,7 +3569,7 @@
           nombre: $("ficha-nombre").value.trim(), edad: parseFloat($("ficha-edad").value) || "",
           folio: $("ficha-folio").value.trim(), estado: $("ficha-estado").value, rh: $("ficha-rh").value,
           fum: $("ficha-fum").value, sdg: parseFloat($("ficha-sdg").value) || "",
-          g: Number($("ficha-g").value) || 0, p: Number($("ficha-p").value) || 0, c: Number($("ficha-c").value) || 0, a: Number($("ficha-a").value) || 0,
+          g: gpcaNum("ficha-g"), p: gpcaNum("ficha-p"), c: gpcaNum("ficha-c"), a: gpcaNum("ficha-a"),
           peso: parseFloat($("ficha-peso").value) || "", talla: parseFloat($("ficha-talla").value) || "",
           cr: parseFloat($("ficha-cr").value) || "", dx: $("ficha-dx").value.trim(),
           alergias: $("ficha-alergias").value.trim(), alergiaBL: $("ficha-alergia-bl").checked,
@@ -3715,8 +3728,8 @@
         const lines = ["ENTREGA DE GUARDIA — TOCOCIRUGÍA / GyO · " + formatFechaMx()];
         if (!fichas.length) lines.push("Sin pacientes registradas en ficha.");
         else fichas.forEach((f, i) => {
-          const gpca = "G" + (f.g || 0) + "P" + (f.p || 0) + "C" + (f.c || 0) + "A" + (f.a || 0);
-          lines.push((i + 1) + ". " + initialsOf(f.nombre) + " (" + (f.edad || "--") + "a · " + gpca + (f.sdg ? " · " + f.sdg + " SDG" : "") + " · " + (f.rh || "") + ") " + "— " + (f.dx || "Por definir"));
+          const gpca = gpcaTxt(f, "");
+          lines.push((i + 1) + ". " + initialsOf(f.nombre) + " (" + (f.edad || "--") + "a" + (gpca ? " · " + gpca : "") + (f.sdg ? " · " + f.sdg + " SDG" : "") + (f.rh ? " · " + f.rh : "") + ") " + "— " + (f.dx || "Por definir"));
           if (Array.isArray(f.pendientes) && f.pendientes.length) lines.push("   Pendientes: " + f.pendientes.join("; ")); /* v1.17 */
         });
         $("entrega-output").textContent = lines.join("\n");
@@ -4571,5 +4584,6 @@
   window.RA_PV && window.RA_PV("rx-output");
 </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="gyo" data-ra-label="GyO Assist" data-ra-href="../gyo/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="gyo"></script>
 </body>
 </html>

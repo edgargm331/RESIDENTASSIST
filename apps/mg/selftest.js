@@ -1446,7 +1446,8 @@ window.RA_SELFTEST["mg"] = function (__raAmbito) {
               return cnts.urg === 12 && cnts.gastro === 12 && cnts.neuro === 11 && cnts.uro === 10 &&
                 JUMP_ITEMS.some((x) => /Cólico nefrítico/i.test(x.lbl)) && JUMP_ITEMS.some((x) => /Helicobacter pylori/i.test(x.lbl));
             } finally { sel.value = prev; mgRenderPlantillas(); }
-          }]
+          }],
+          ["v1.29 Captura rápida y sin datos inventados: botón (+), «Escríbelo todo junto», escalas por paciente y campos sin relleno (RACaptura 1.0)", () => { var C = window.RACaptura; if (!C || C.version !== "1.0.0" || !document.getElementById("ra-cap-t")) return false; var r = C.leer("Rosa Pérez 61 F 58 kg cama 4 alergia penicilina neumonía"); var n = C.leer("Ana 40 F no es alérgica a medicamentos"); if (r.nombre !== "Rosa Pérez" || r.edad !== 61 || r.sexo !== "F" || r.peso !== 58 || !r.betalactamico || n.alergias !== "Negadas" || n.betalactamico) return false; return !!document.getElementById("ra-mas") && !!document.getElementById("btn-ficha-guardar") && !!document.getElementById("btn-ficha-hc"); }]
         ];
         return tests;
   }

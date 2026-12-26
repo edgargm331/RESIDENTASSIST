@@ -46,7 +46,7 @@
   </script>
   <style>
     /* =======================================================
-       MI Assist v1.35 · Tema "Base44" (Núcleo Resident Assist)
+       MI Assist v1.36 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee; --bg-alt: #efeae2; --card: #ffffff; --card-2: #f3efe8; --inset: #f3f0ea;
@@ -565,7 +565,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · Medicina Interna</span>
-        <h1>MI Assist <span class="spec-pill">MI · v1.35</span></h1>
+        <h1>MI Assist <span class="spec-pill">MI · v1.36</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente en piso"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1482,7 +1482,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>MI Assist v1.35</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
+        <strong>MI Assist v1.36</strong> · Base Resident Assist · 100 % offline · NOM-004 &amp; LFPDPPP<br/>
         Herramienta de apoyo clínico para Medicina Interna. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1550,7 +1550,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.35</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · MI Assist v1.36</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
         <label class="field">Modo<span class="select-wrap"><select id="cfg-conn-mode"><option value="proxy">Puente Backend seguro (Cloudflare Worker)</option><option value="direct">Directo (solo pruebas locales)</option></select><svg class="ic"><use href="#i-chevron"/></svg></span></label>
@@ -1586,8 +1586,8 @@
         </div>
       </div>
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (99 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (99)</button>
+        <h4>Autodiagnóstico determinístico (100 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (100)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1701,7 +1701,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → MI ASSIST)
       ======================================================= */
-      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.35", prefix: "ra_v1_" };
+      const APP_META = { id: "mi-assist", name: "MI Assist", specialty: "mi", version: "1.36", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1944,8 +1944,9 @@
         return { ph, pco2, hco3, ag, agCorr, primary, cls, compTxt, compDetail, dd, ddTxt, lac };
       }
       function calcGaso() {
+        delete calcSummaries.gaso;
         const r = computeGaso(parseFloat($("gas-ph").value), parseFloat($("gas-pco2").value), parseFloat($("gas-hco3").value), parseFloat($("gas-na").value), parseFloat($("gas-cl").value), parseFloat($("gas-alb").value), parseFloat($("gas-lac").value), $("gas-cron").value);
-        if (!r) { $("gas-ag").textContent = "--"; $("gas-comp").textContent = "--"; $("gas-dd").textContent = "--"; $("gas-badge").textContent = "--"; $("tile-gas-val").textContent = "pH --"; $("gas-res").innerHTML = ""; return; }
+        if (!r) { $("gas-ag").textContent = "--"; $("gas-comp").textContent = "--"; $("gas-dd").textContent = "--"; $("gas-badge").textContent = "--"; $("tile-gas-val").textContent = "pH --"; $("gas-ag-raw").textContent = "Normal ≤12"; $("gas-comp-sub").textContent = "Winter / esperada"; $("gas-dd-sub").textContent = "Trastorno mixto"; $("gas-res").innerHTML = ""; return; }
         $("gas-ag").textContent = r.agCorr !== null ? r.agCorr.toFixed(1) : "--";
         $("gas-ag-raw").textContent = r.ag !== null ? "AG medido: " + r.ag.toFixed(1) : "Captura Na y Cl";
         $("gas-comp").textContent = r.compTxt;
@@ -1977,6 +1978,7 @@
         return { na, naCorr, osm, osmEf, act, deltaPerL, aguaDef };
       }
       function calcSodio() {
+        delete calcSummaries.sodio;
         const r = computeSodio(parseFloat($("na-val").value), parseFloat($("na-glu").value), parseFloat($("na-urea").value), parseFloat($("na-peso").value), parseFloat($("na-act").value), parseFloat($("na-sol").value));
         if (!r) { $("na-corr").textContent = "--"; $("na-osm").textContent = "--"; $("na-adrogue").textContent = "--"; $("na-badge").textContent = "--"; $("tile-na-val").textContent = "--"; $("na-res").innerHTML = ""; return; }
         $("na-corr").textContent = r.naCorr.toFixed(1);
@@ -2072,6 +2074,7 @@
         return { dtd, basal, prandialCada, fs };
       }
       function calcInsulina() {
+        delete calcSummaries.insulina;
         const p = parseFloat($("ins-peso").value), f = parseFloat($("ins-factor").value), ay = $("ins-ayuno").checked;
         const r = computeInsulina(p, f, ay);
         if (!r) { $("ins-dtd").textContent = "--"; $("ins-basal").textContent = "--"; $("ins-pran").textContent = "--"; $("ins-badge").textContent = "--"; $("tile-ins-val").textContent = "--"; $("ins-res").innerHTML = ""; return; }
@@ -2109,8 +2112,9 @@
         return { valid: true, egfr, crcl, stage, lra, fena, cr };
       }
       function calcRenal() {
+        delete calcSummaries.renal;
         const r = computeRenalMi(parseFloat($("ren-edad").value), $("ren-sexo").value, parseFloat($("ren-peso").value), parseFloat($("ren-cr").value), parseFloat($("ren-cr0").value), parseFloat($("ren-nas").value), parseFloat($("ren-nau").value), parseFloat($("ren-cru").value));
-        if (!r.valid) { $("ren-ckd").textContent = "--"; $("ren-cg").textContent = "--"; $("ren-lra").textContent = "--"; $("ren-alerts").innerHTML = ""; $("tile-ren-val").textContent = "--"; renalState.valid = false; return; }
+        if (!r.valid) { $("ren-ckd").textContent = "--"; $("ren-cg").textContent = "--"; $("ren-lra").textContent = "--"; $("ren-stage").textContent = "KDIGO"; $("ren-fena-sub").textContent = "--"; $("ren-alerts").innerHTML = ""; $("tile-ren-val").textContent = "--"; renalState.valid = false; return; }
         Object.assign(renalState, r);
         $("ren-ckd").textContent = r.egfr.toFixed(1);
         $("ren-stage").textContent = "KDIGO " + r.stage;
@@ -2150,8 +2154,9 @@
         return { cp, cpClass, meldNa, maddrey, gasa };
       }
       function calcHepato() {
+        delete calcSummaries.hepato;
         const r = computeHepatoMi(parseFloat($("hep-bil").value), parseFloat($("hep-inr").value), parseFloat($("hep-cr").value), parseFloat($("hep-na").value), parseFloat($("hep-alb").value), parseFloat($("hep-albl").value), $("hep-asc").value, $("hep-enc").value, parseFloat($("hep-tpp").value), parseFloat($("hep-tpc").value), $("hep-dial").checked);
-        if (!r.cp && !r.meldNa && r.maddrey === null && r.gasa === null) { $("hep-cp").textContent = "--"; $("hep-meld").textContent = "--"; $("hep-mad").textContent = "--"; $("hep-badge").textContent = "--"; $("tile-hep-val").textContent = "--"; $("hep-res").innerHTML = ""; return; }
+        if (!r.cp && !r.meldNa && r.maddrey === null && r.gasa === null) { $("hep-cp").textContent = "--"; $("hep-meld").textContent = "--"; $("hep-mad").textContent = "--"; $("hep-gasa-sub").textContent = "--"; $("hep-badge").textContent = "--"; $("tile-hep-val").textContent = "--"; $("hep-res").innerHTML = ""; return; }
         $("hep-cp").textContent = r.cp ? r.cpClass + " (" + r.cp + ")" : "--";
         $("hep-meld").textContent = r.meldNa !== null ? String(r.meldNa) : "--";
         $("hep-mad").textContent = r.maddrey !== null ? "DF " + r.maddrey.toFixed(0) : (r.gasa !== null ? "GASA " + r.gasa.toFixed(1) : "--");
@@ -2229,6 +2234,7 @@
         return { dx, cls, osmEf, blockIns, insRate, k, ehh };
       }
       function calcCad() {
+        delete calcSummaries.cad;
         const r = computeCad(parseFloat($("cad-glu").value), parseFloat($("cad-ph").value), parseFloat($("cad-hco3").value), parseFloat($("cad-k").value), parseFloat($("cad-na").value), parseFloat($("cad-peso").value), $("cad-cet").checked, $("cad-estup").checked, $("cad-dm").checked);
         if (!r) { $("cad-badge").textContent = "Evaluar"; $("tile-cad-val").textContent = "Evaluar"; $("cad-res").innerHTML = ""; return; }
         $("cad-badge").textContent = r.dx.slice(0, 14); $("cad-badge").className = "badge " + r.cls;
@@ -2384,6 +2390,7 @@
         return (ret * (hto / 45)) / fm;
       }
       function calcAnemia() {
+        delete calcSummaries.anemia;
         const hb = parseFloat($("ane-hb").value), hto = parseFloat($("ane-hto").value), vcm = parseFloat($("ane-vcm").value), ret = parseFloat($("ane-ret").value), ctx = $("ane-ctx").value;
         const ipr = computeIpr(ret, hto);
         const morf = Number.isFinite(vcm) ? (vcm < 80 ? "Microcítica" : vcm > 100 ? "Macrocítica" : "Normocítica") : "--";
@@ -3265,7 +3272,7 @@
         const v = (id) => ($(id).value || "").trim() || "[NO REFERIDO]";
         const vitals = "TA: " + v("nv-ta") + " mmHg | FC: " + v("nv-fc") + " lpm | FR: " + v("nv-fr") + " rpm | Temp: " + v("nv-temp") + " °C | SpO₂: " + v("nv-spo2") + " % | Gluc. cap.: " + v("nv-glu") + " mg/dL";
         const bal = "Uresis: " + v("nv-uresis") + " | Balance 24h: " + v("nv-bal");
-        const idTxt = $("nota-edadsexo").value.trim() || (f ? [(f.sexo === "F" ? "Femenino" : "Masculino"), f.edad ? f.edad + " años" : ""].filter(Boolean).join(", ") : "") || "[NO REFERIDO]";
+        const idTxt = $("nota-edadsexo").value.trim() || (f ? [f.sexo === "F" ? "Femenino" : f.sexo === "M" ? "Masculino" : "", f.edad ? f.edad + " años" : ""].filter(Boolean).join(", ") : "") || "[NO REFERIDO]";
         const dx = $("nota-dx").value.trim() || "[NO REFERIDO]";
         const pron = $("nota-pron").value.trim() || "[NO REFERIDO]";
         const L = [
@@ -3689,7 +3696,7 @@
         if (f.folio && !$("nota-folio").value) $("nota-folio").value = f.folio;
         if (f.dx && !rxState.diag) rxState.diag = f.dx;
         raNotaOrigenRender();
-        $("nota-edadsexo").value = [(f.sexo === "F" ? "Femenino" : "Masculino"), f.edad ? f.edad + " años" : ""].filter(Boolean).join(", ");
+        $("nota-edadsexo").value = [f.sexo === "F" ? "Femenino" : f.sexo === "M" ? "Masculino" : "", f.edad ? f.edad + " años" : ""].filter(Boolean).join(", ");
         calcRenal(); calcSodio(); calcInsulina(); calcHepato(); calcCad(); calcEvc(); renderProtocol();
       }
 
@@ -4433,5 +4440,6 @@
   window.RA_PV && window.RA_PV("rx-output");
 </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="mi" data-ra-label="MI Assist" data-ra-href="../mi/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="mi"></script>
 </body>
 </html>

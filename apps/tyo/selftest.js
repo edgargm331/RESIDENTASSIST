@@ -1640,6 +1640,10 @@ window.RA_SELFTEST["tyo"] = function (__raAmbito) {
               llena.length === 1 && llena[0].indexOf(String(FICHA_MAX_PATIENTS)) !== -1;
           })(), "mismas reglas que la ficha, más nombre o cama");
 
+        addTest("120. v88 Captura rápida en Nuevo ingreso: renglón «Escríbelo todo junto» y teclado numérico (RACaptura 1.0)",
+          (() => { var C = window.RACaptura; if (!C || C.version !== "1.0.0" || !document.getElementById("ra-cap-t")) return false; var r = C.leer("Rosa Pérez 61 F 58 kg cama 4 alergia penicilina neumonía"); var n = C.leer("Ana 40 F no es alérgica a medicamentos"); if (r.nombre !== "Rosa Pérez" || r.edad !== 61 || r.sexo !== "F" || r.peso !== 58 || !r.betalactamico || n.alergias !== "Negadas" || n.betalactamico) return false; return !!document.getElementById("btn-fab-ingreso") && !!C.APPS.tyo; })(),
+          "capa común core/ra-ds-1.0.css");
+
         const passed = tests.filter((t) => t.ok).length;
         const allOk = passed === tests.length;
         const rows = tests.map((t) => (t.ok ? "✅ " : "❌ ") + "<strong>" + escapeHtml(t.name) + "</strong>: " + escapeHtml(t.detail)).join("<br>");

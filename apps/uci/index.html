@@ -46,7 +46,7 @@
   </script>
   <style>
     /* =======================================================
-       UCI Assist v1.23 · Tema "Base44" (Núcleo Resident Assist)
+       UCI Assist v1.24 · Tema "Base44" (Núcleo Resident Assist)
     ======================================================= */
     body {
       --bg: #f6f3ee;
@@ -666,7 +666,7 @@
       <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
       <div class="brand-copy">
         <span class="greet" id="header-greeting">Buenos días · UCI</span>
-        <h1>UCI Assist <span class="spec-pill">UCI · v1.23</span></h1>
+        <h1>UCI Assist <span class="spec-pill">UCI · v1.24</span></h1>
       </div>
       <div class="header-actions">
         <button class="hbtn hbtn-px" id="btn-new-patient" type="button" title="Ficha del paciente"><svg class="ic"><use href="#i-user"/></svg><span id="px-chip-label">Px</span></button>
@@ -1219,7 +1219,7 @@
 
     <footer class="app-foot no-print">
       <div class="foot-card">
-        <strong>UCI Assist v1.23</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
+        <strong>UCI Assist v1.24</strong> · Base Resident Assist · 100 % offline · LFPDPPP &amp; NOM-004<br/>
         Herramienta de apoyo clínico. No sustituye el juicio médico.
       </div>
     </footer>
@@ -1287,7 +1287,7 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
       <div class="modal-grab"></div>
-      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.23</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <div class="modal-head"><h3 id="cfg-title">Ajustes · UCI Assist v1.24</h3><button type="button" class="icon-round" id="btn-close-settings" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 
       <div class="modal-section">
         <h4>Conexión IA (Puente Multipack)</h4>
@@ -1327,8 +1327,8 @@
       </div>
 
       <div class="modal-section">
-        <h4>Autodiagnóstico determinístico (109 pruebas)</h4>
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (109)</button>
+        <h4>Autodiagnóstico determinístico (110 pruebas)</h4>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg>Ejecutar pruebas (110)</button>
         <div id="selftest-output"></div>
       </div>
     </div>
@@ -1430,7 +1430,7 @@
       /* =======================================================
          CONFIGURACIÓN BASE (NÚCLEO RESIDENT ASSIST → UCI ASSIST)
       ======================================================= */
-      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.23", prefix: "ra_v1_" };
+      const APP_META = { id: "uci-assist", name: "UCI Assist", specialty: "medicina_critica", version: "1.24", prefix: "ra_v1_" };
       let RAC = window.RACore && /^1\./.test(RACore.version) ? RACore : null;
       const RA_CORE_MSG = "Recarga con internet para usar esta función.";
       function raNeedCore() { showToast(RA_CORE_MSG); throw new Error(RA_CORE_MSG); }
@@ -1684,6 +1684,7 @@
         return { valid: true, pediatric: false, crcl, egfr, stage };
       }
       function calcRenal() {
+        delete calcSummaries.renal;
         const age = parseFloat($("ren-edad").value), weight = parseFloat($("ren-peso").value), talla = parseFloat($("ren-talla").value), cr = parseFloat($("ren-cr").value), sex = $("ren-sexo").value;
         const r = computeRenal(age, weight, talla, cr, sex);
         if (!r.valid) {
@@ -1829,6 +1830,7 @@
         return { valid: true, total, parts, aado2 };
       }
       function calcApache() {
+        delete calcSummaries.apache;
         const o = { temp: nv("ap-temp"), pam: nv("ap-pam"), fc: nv("ap-fc"), fr: nv("ap-fr"), fio2: nv("ap-fio2"), pao2: nv("ap-pao2"), paco2: nv("ap-paco2"), pb: nv("ap-pb"), ph: nv("ap-ph"), na: nv("ap-na"), k: nv("ap-k"), cr: nv("ap-cr"), hct: nv("ap-hct"), wbc: nv("ap-wbc"), gcs: nv("ap-gcs"), edad: nv("ap-edad"), cronica: Number($("ap-cron").value), ira: $("ap-ira").checked };
         const r = computeApache(o);
         if (!r.valid) {
@@ -1850,6 +1852,7 @@
         return { intubado: false, total: O + V + M, texto: "O" + O + " V" + V + " M" + M };
       }
       function calcGcs() {
+        delete calcSummaries.gcs;
         const r = computeGcs($("gc-o").value, $("gc-v").value, $("gc-m").value);
         if (r.intubado) {
           $("gcs-total").textContent = r.texto; setBadge("gcs-badge", r.texto, "warn"); setTile("tile-gcs-val", r.texto);
@@ -1918,6 +1921,7 @@
         setTile("tile-sp-val", elapsedTxt(t0, now), resta <= 0 ? "danger" : "");
       }
       function calcSepsis() {
+        delete calcSummaries.sepsis;
         if (pedBlock()) { setAlert("sp-res", "danger", "Menor de 16 años: usa Pedi Assist."); return; }
         const r = computeSepsis({ peso: nv("sp-peso"), hipo: $("sp-hipo").checked, lac: nv("sp-lac"), ne: nv("sp-ne"), neh: nv("sp-neh"), choque: $("sp-choque").checked });
         const l = [];
@@ -1955,6 +1959,7 @@
         return r;
       }
       function calcSdra() {
+        delete calcSummaries.sdra;
         const r = computeSdra({ pao2: nv("sd-pao2"), spo2: nv("sd-spo2"), fio2: nv("sd-fio2"), peep: nv("sd-peep"), pb: nv("sd-pb"), modo: $("sd-modo").value, img: $("sd-img").checked, orig: $("sd-orig").checked });
         $("sd-pf").textContent = r.pf !== null ? Math.round(r.pf) : "--";
         $("sd-pfc").textContent = r.pfc !== null ? Math.round(r.pfc) : "--";
@@ -1988,6 +1993,7 @@
         return { pbw, vtMeta: pbw * (o.mlkg || 6), vtMin: pbw * 4, vtMax: pbw * 8, mlkg, dp, cdin: fin(dp) && dp > 0 && fin(o.vt) ? o.vt / dp : NaN, alertas };
       }
       function calcVent() {
+        delete calcSummaries.vent;
         if (pedBlock()) { setAlert("vt-res", "danger", "Menor de 16 años: usa Pedi Assist."); return; }
         const talla = nv("vt-talla");
         if (!(talla > 100)) { $("vt-pbw").textContent = "--"; $("vt-meta").textContent = "--"; $("vt-dp").textContent = "--"; setBadge("vt-badge", "--"); setTile("tile-vt-val", "--"); setAlert("vt-res", "", "Captura la talla (cm)."); return; }
@@ -2068,9 +2074,10 @@
         $("inf-peso-wrap").classList.toggle("hidden", !d.weight);
       }
       function renderInfusion() {
+        delete calcSummaries.inf;
         const key = $("inf-drug").value, d = UCI_INFUSIONES[key];
         $("inf-val-lbl").textContent = infMode === "dose" ? "Dosis (" + d.unit + ")" : "Velocidad de bomba (mL/h)";
-        $("inf-m1-l").textContent = infMode === "dose" ? "mL/h" : d.unit;
+        $("inf-m1-l").textContent = infMode === "dose" ? "mL/h" : d.unit; $("inf-m1-s").textContent = infMode === "dose" ? "velocidad de bomba" : d.unit;
         if (pedBlock()) { setAlert("inf-res", "danger", "Menor de 16 años: usa Pedi Assist."); $("inf-m1").textContent = "--"; return; }
         const amt = nv("inf-amt"), vol = nv("inf-vol"), peso = nv("inf-peso");
         $("inf-dil-sum").textContent = amt + " " + d.amtUnit + " / " + vol + " mL";
@@ -2146,8 +2153,9 @@
         return { ph, pco2, hco3, ag, agCorr, primary, cls, compTxt, compDetail, dd, ddTxt, lac };
       }
       function calcGaso() {
+        delete calcSummaries.gaso;
         const r = computeGaso(parseFloat($("gas-ph").value), parseFloat($("gas-pco2").value), parseFloat($("gas-hco3").value), parseFloat($("gas-na").value), parseFloat($("gas-cl").value), parseFloat($("gas-alb").value), parseFloat($("gas-lac").value), $("gas-cron").value);
-        if (!r) { $("gas-ag").textContent = "--"; $("gas-comp").textContent = "--"; $("gas-dd").textContent = "--"; $("gas-badge").textContent = "--"; $("tile-gas-val").textContent = "pH --"; $("gas-res").innerHTML = ""; return; }
+        if (!r) { $("gas-ag").textContent = "--"; $("gas-comp").textContent = "--"; $("gas-dd").textContent = "--"; $("gas-badge").textContent = "--"; $("tile-gas-val").textContent = "pH --"; $("gas-ag-raw").textContent = "Normal ≤12"; $("gas-comp-sub").textContent = "Winter / esperada"; $("gas-dd-sub").textContent = "Trastorno mixto"; $("gas-res").innerHTML = ""; return; }
         $("gas-ag").textContent = r.agCorr !== null ? r.agCorr.toFixed(1) : "--";
         $("gas-ag-raw").textContent = r.ag !== null ? "AG medido: " + r.ag.toFixed(1) : "Captura Na y Cl";
         $("gas-comp").textContent = r.compTxt;
@@ -2179,6 +2187,7 @@
         return { na, naCorr, osm, osmEf, act, deltaPerL, aguaDef };
       }
       function calcSodio() {
+        delete calcSummaries.sodio;
         const r = computeSodio(parseFloat($("na-val").value), parseFloat($("na-glu").value), parseFloat($("na-urea").value), parseFloat($("na-peso").value), parseFloat($("na-act").value), parseFloat($("na-sol").value));
         if (!r) { $("na-corr").textContent = "--"; $("na-osm").textContent = "--"; $("na-adrogue").textContent = "--"; $("na-badge").textContent = "--"; $("tile-na-val").textContent = "--"; $("na-res").innerHTML = ""; return; }
         $("na-corr").textContent = r.naCorr.toFixed(1);
@@ -2237,6 +2246,7 @@
         return { imc: im, ideal, kMin: Math.round(kMin), kMax: Math.round(kMax), pMin: Math.round(pMin), pMax: Math.round(pMax), regla, fase, propKcal: Math.round(prop), dexKcal: Math.round(dex), netoMin: Math.round(mn), netoMax: Math.round(mx), obeso: fin(im) && im >= 30 };
       }
       function calcNutri() {
+        delete calcSummaries.nutri;
         const peso = nv("nu-peso");
         if (!(peso > 20)) { $("nu-kcal").textContent = "--"; $("nu-prot").textContent = "--"; $("nu-neto").textContent = "--"; setBadge("nu-badge", "--"); setTile("tile-nu-val", "--"); setAlert("nu-res", "", "Captura el peso."); return; }
         const r = computeNutri({ peso, talla: nv("nu-talla"), sexo: $("nu-sexo").value, propMlH: nv("nu-prop"), dexG: nv("nu-dex"), fase: Number($("nu-fase").value) });
@@ -3598,5 +3608,6 @@
     })();
   </script>
   <script defer src="../../core/ra-ritmo-1.0.js" data-ra-app="uci" data-ra-label="UCI Assist" data-ra-href="../uci/"></script>
+  <script defer src="../../core/ra-captura-1.0.js" data-ra-app="uci"></script>
 </body>
 </html>
