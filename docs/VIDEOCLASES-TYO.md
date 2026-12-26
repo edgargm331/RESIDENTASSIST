@@ -1,4 +1,4 @@
-# Videoclases TyO: 135 de 140 en edición nueva
+# Videoclases TyO: 140 de 140 en edición nueva
 
 Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí (`vc.py lista tyo --simple --md …`).
 
@@ -192,8 +192,8 @@ Cada casilla es una clase. Se hacen de una en una; al publicarla se marca aquí 
 - [x] **135.** Regulación sanitaria en México
 
 ### R4 · Bloque 7 · Investigación, Docencia, Liderazgo y Certificación
-- [ ] **136.** Bioestadística avanzada y lectura crítica ortopédica
-- [ ] **137.** Culminación de tesis y publicación científica
-- [ ] **138.** Docencia quirúrgica y simulación en ortopedia
-- [ ] **139.** Liderazgo del Jefe de Residentes y trabajo interdisciplinario
-- [ ] **140.** Certificación profesional y bienestar del cirujano ortopedista
+- [x] **136.** Bioestadística avanzada y lectura crítica ortopédica
+- [x] **137.** Culminación de tesis y publicación científica
+- [x] **138.** Docencia quirúrgica y simulación en ortopedia
+- [x] **139.** Liderazgo del Jefe de Residentes y trabajo interdisciplinario
+- [x] **140.** Certificación profesional y bienestar del cirujano ortopedista
