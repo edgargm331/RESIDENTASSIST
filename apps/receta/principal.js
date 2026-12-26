@@ -51,7 +51,7 @@
     { practica: true, nombres: "Elena", apellidos: "Caso de práctica 3", edad: 78, sexo: "F", peso: 58, talla: 152 }
   ];
 
-  const S = { base: null, abierta: false, pausa: false, armada: false, capas: [], escalones: 0, ignoraPop: 0, turno: Promise.resolve(), reg: { paso: 0, pintado: -1 }, oauth: null, abrirRespaldo: false, borradores: {}, consulta: null, marcos: {}, orden: [], panel: null, firma: "", invitado: false, retomar: null, vuelve: null, auto: false, tGuarda: 0 };
+  const S = { base: null, abierta: false, pausa: false, armada: false, capas: [], escalones: 0, ignoraPop: 0, turno: Promise.resolve(), reg: { paso: 0, pintado: -1 }, oauth: null, accesos: null, abrirRespaldo: false, borradores: {}, consulta: null, marcos: {}, orden: [], panel: null, firma: "", invitado: false, retomar: null, vuelve: null, auto: false, tGuarda: 0 };
   const PROVS = { google: "Google", apple: "Apple", microsoft: "Microsoft" };
   const $ = (id) => document.getElementById(id);
   const lee = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
@@ -443,21 +443,30 @@
     if (cn && cn.email) {
       return av + '<div class="pr-oauth-msg ok" role="status">Conectado con ' + esc(PROVS[cn.provider] || "tu cuenta") + " · " + esc(cn.email) + ". Elige tu perfil para terminar.</div>";
     }
-    const b = (prov, ico, txt) => '<button type="button" class="pr-oauth-btn" data-pr="oauth" data-prov="' + prov + '"><svg aria-hidden="true"><use href="#' + ico + '"/></svg><span>' + txt + "</span></button>";
-    return av + '<div class="pr-oauth" aria-label="Entrar con Google, Apple o Microsoft">' +
-      b("google", "pr-i-google", "Continuar con Google") +
-      b("apple", "pr-i-apple", "Continuar con Apple") +
-      b("microsoft", "pr-i-microsoft", "Continuar con Microsoft") +
-      '</div><div class="pr-sep">o crea tu cuenta con PIN en este equipo</div>';
+    return av;
   }
+  /* v1.73 · Google, Apple, Microsoft y correo salen solo si la nube confirma que funcionan (RACloud.accesos): antes llevaban a una pantalla en blanco */
+  function otrosAccesosHtml() {
+    const a = S.accesos || {}, cn = S.base.cuentaNube ? S.base.cuentaNube() : null, L = cn && cn.email ? [] : Object.keys(PROVS).filter((p) => a[p]);
+    const b = (p) => '<button type="button" class="pr-oauth-btn" data-pr="oauth" data-prov="' + p + '"><svg aria-hidden="true"><use href="#pr-i-' + p + '"/></svg><span>Continuar con ' + PROVS[p] + "</span></button>";
+    return L.length ? '<div class="pr-sep">o entra con</div><div class="pr-oauth" aria-label="Entrar con ' + L.map((p) => PROVS[p]).join(", ") + '">' + L.map(b).join("") + "</div>" : "";
+  }
+  /* v1.73 · La app que se pidió antes de tener cuenta (la puerta de cada app y /acceso/ la dejan anotada en esta pestaña) */
+  function destino(quitar) {
+    let d = "";
+    try { d = sessionStorage.getItem("ra_v1_post_auth_next") || ""; if (quitar) sessionStorage.removeItem("ra_v1_post_auth_next"); } catch (_) {}
+    return destinoValido(d) ? d : "";
+  }
+  function destinoValido(d) { return /^\/apps\/[a-z0-9]{2,12}\/(?:[?#][A-Za-z0-9_=&%.\/-]{0,120})?$/.test(d) && !/^\/apps\/receta\//.test(d); }
+  const espDestino = () => { const m = /^\/apps\/([a-z0-9]+)\//.exec(destino()); return m && ES[m[1]] ? m[1] : ""; };
   function pintaRegistro() {
     const p = S.reg.paso, h = $("pr-registro"), cn = S.base.cuentaNube ? S.base.cuentaNube() : null;
-    const claveP = String(p) + "|" + (S.oauth ? S.oauth.msg : "") + "|" + (cn ? cn.email : "");
+    const ac = S.accesos || {}, claveP = String(p) + "|" + (S.oauth ? S.oauth.msg : "") + "|" + (cn ? cn.email : "") + "|" + (p ? "" : Object.keys(ac).filter((k) => ac[k]).join());
     if (S.reg.pintado === claveP) return;
     S.reg.pintado = claveP;
     const pasos = '<div class="pr-pasos" role="img" aria-label="Paso ' + (p + 1) + ' de 3">' + [0, 1, 2].map((i) => '<i class="' + (i <= p ? "ya" : "") + '"></i>').join("") + "</div>";
     const atras = p ? '<button type="button" class="btn btn-secondary btn-sm pr-atras" data-pr="reg-atras">' + ic("i-back") + " Atrás</button>" : "";
-    if (p === 0) h.innerHTML = "<div>" + pasos + '<h2 class="pr-h2">¿Quién eres?</h2><p class="pr-mut" style="margin-top:8px">Crea tu cuenta o inicia sesión para abrir tu especialidad y tu expediente.</p>' + avisoLugar() + oauthHtml() + rolesHtml("") + '<div class="pr-ligas"><a class="pr-liga" href="../../acceso/?modo=login">Ya tengo cuenta: iniciar sesión con correo</a><button type="button" class="pr-liga" data-pr="respaldo">Recuperar cuenta con mi respaldo</button></div></div>';
+    if (p === 0) h.innerHTML = "<div>" + pasos + '<h2 class="pr-h2">¿Quién eres?</h2><p class="pr-mut" style="margin-top:8px">Con esto armamos tu página principal. La puedes cambiar después.</p>' + avisoLugar() + oauthHtml() + rolesHtml("") + otrosAccesosHtml() + '<div class="pr-ligas"><button type="button" class="pr-liga" data-pr="respaldo">Ya tengo cuenta: recuperarla con mi respaldo</button>' + (ac.correo ? '<a class="pr-liga" href="../../acceso/?modo=login">Entrar con mi correo</a>' : "") + "</div></div>";
     else if (p === 1) h.innerHTML = "<div>" + pasos + atras + '<h2 class="pr-h2" style="margin-top:16px">' + (rol() === "estudiante" ? "¿Qué estás rotando?" : rol() === "residente" ? "¿Cuál es tu especialidad?" : "¿Con qué especialidad empiezas?") + '</h2><p class="pr-mut" style="margin-top:8px">Es la app que abrirás desde tu inicio. Puedes cambiar cuando quieras.</p>' + rejilla("reg-esp", lee(K.esp)) + "</div>";
     else {
       const m = S.base.medico(), nomIni = m.nombre || (cn && cn.name) || "";
@@ -484,6 +493,8 @@
       B.guardarMedico({ nombre, cedula: v("pr-r-cedula") });
       pon(K.rol, rol()); pon(K.esp, esp()); pon(K.activa, "1");
       await B.crearCuenta(pin);
+      const va = destino(true);
+      if (va && B.alCerrarCodigo) B.alCerrarCodigo(() => { window.location.href = "../.." + va; }); /* primero anota su código; luego, a donde iba */
       S.reg = { paso: 0, pintado: -1 };
       if (esEstudiante() && !B.pacientes().length) await B.sembrar(PRACTICA);
       B.renderAll();
@@ -1002,7 +1013,7 @@
     if (!b || !S.base || b === document.documentElement) return;
     const a = b.dataset.pr, B = S.base;
     if (a === "tab") ve(b.dataset.tab);
-    else if (a === "rol") { pon(K.rol, b.dataset.r); if (!B.hayCuenta()) { S.reg.paso = 1; pinta(); } else { const f = S.trasRol; S.trasRol = null; cierra("hoja"); if (f) f(); else { S.firma = ""; ["pr-mas", "pr-estudio"].forEach((x) => { $(x).dataset.f = ""; }); B.renderAll(); B.toast("Listo: " + ROLES[rol()][0] + "."); } } }
+    else if (a === "rol") { pon(K.rol, b.dataset.r); if (!B.hayCuenta()) { const e = espDestino(); if (e) pon(K.esp, e); S.reg.paso = e ? 2 : 1; pinta(); } else { const f = S.trasRol; S.trasRol = null; cierra("hoja"); if (f) f(); else { S.firma = ""; ["pr-mas", "pr-estudio"].forEach((x) => { $(x).dataset.f = ""; }); B.renderAll(); B.toast("Listo: " + ROLES[rol()][0] + "."); } } }
     else if (a === "reg-esp") { pon(K.esp, b.dataset.e); S.reg.paso = 2; pinta(); }
     else if (a === "reg-atras") { S.reg.paso = Math.max(0, S.reg.paso - 1); pinta(); }
     else if (a === "activar") { if (!B.abierta()) { B.setTab("inicio"); B.toast("Entra con tu PIN para activarla."); try { localStorage.removeItem(K.activa); } catch (_) {} S.invitado = false; } else window.RAPrincipal.invitar(); }
@@ -1125,7 +1136,7 @@
           S.oauth = {
             kind: err === "email_unverified" ? "danger" : "warn",
             msg: err === "provider_disabled" || err === "server_not_ready"
-              ? "El acceso con " + nom + " estará activo en cuanto se configuren sus llaves en Cloudflare. Mientras tanto, crea tu cuenta aquí abajo en 30 segundos."
+              ? "El acceso con " + nom + " todavía no está activo. Crea tu cuenta aquí abajo: tarda un minuto."
               : err === "cancelled"
               ? "Cancelaste el acceso con " + nom + ". Puedes intentarlo otra vez o crear tu cuenta aquí abajo."
               : "No se pudo completar el acceso con " + nom + ". Intenta de nuevo o crea tu cuenta aquí abajo."
@@ -1139,13 +1150,14 @@
       const m = /^#registro(?:=(general|residente|estudiante))?$/.exec(s);
       if (!m) return false;
       if (lee(K.activa) === "0") { try { localStorage.removeItem(K.activa); } catch (_) {} }
-      if (m[1] && !lee("ra_v1_receta_boveda")) { pon(K.rol, m[1]); S.reg.paso = aqui() ? 0 : Math.max(S.reg.paso, 1); }
+      if (m[1] && !lee("ra_v1_receta_boveda")) { pon(K.rol, m[1]); const e = espDestino(); if (e) pon(K.esp, e); S.reg.paso = aqui() ? 0 : Math.max(S.reg.paso, e ? 2 : 1); }
       try { window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search); } catch (_) {}
       return true;
     },
     invitar() { S.invitado = true; if (lee(K.activa) === "0") { try { localStorage.removeItem(K.activa); } catch (_) {} } invita(); },
     iniciar(base) {
       S.base = base; arma(); pinta();
+      if (!base.hayCuenta() && base.accesos) base.accesos().then((a) => { S.accesos = a; pinta(); }).catch(() => {});
       if (S.abrirRespaldo && !base.hayCuenta()) { S.abrirRespaldo = false; setTimeout(recuperar, 60); }
       if (S.oauth && S.oauth.pending && base.completarOauth) {
         const prov = S.oauth.prov;
@@ -1162,6 +1174,6 @@
       }
     },
     /* Puras, para el autodiagnóstico */
-    util: { saludo, nombreCorto, agregado, juntar, extraTxt, dondeEsta, mismasIniciales, distinto, esDe, FICHAS, ES, ESTUDIO, CAMPO_NOTA, ROLES, PRACTICA, K }
+    util: { saludo, nombreCorto, agregado, juntar, extraTxt, dondeEsta, mismasIniciales, distinto, esDe, destinoValido, FICHAS, ES, ESTUDIO, CAMPO_NOTA, ROLES, PRACTICA, K }
   };
 })();

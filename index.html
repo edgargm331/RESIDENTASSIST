@@ -17,6 +17,8 @@
         }
         var tieneCuenta = !!(localStorage.getItem("ra_v1_receta_boveda") || localStorage.getItem("ra_v1_cuenta_activa"));
         if (!tieneCuenta) {
+          /* v0.48 · Sin internet no se puede crear la cuenta: quien ya tenía sus apps en este equipo entra a ellas */
+          if (typeof navigator !== "undefined" && navigator.onLine === false) { d.dataset.sinRed = "1"; return; }
           d.dataset.sinCuenta = "1";
           d.dataset.nuevo = "1";
           return;
@@ -677,7 +679,8 @@
     html[data-sin-cuenta] main > :not(.hero),
     html[data-sin-cuenta] .ra-tabbar,
     html[data-sin-cuenta] .site-foot { display: none !important; }
-    .casa-que, .casa-priv, .casa-roles a small { display: none; }
+    .casa-que, .casa-priv, .casa-datos, .casa-roles a small { display: none; }
+    .casa-otras { display: flex; flex-direction: column; gap: 12px; }
     .casa-copy { display: flex; flex-direction: column; gap: 10px; }
     .casa-panel { display: flex; flex-direction: column; gap: 12px; }
     .casa-oauth { display: flex; flex-direction: column; gap: 9px; }
@@ -703,6 +706,7 @@
     html[data-nuevo] .hub-casa .casa-que { display: block; font-size: 14.5px; color: var(--gold-text); font-weight: 600; }
     html[data-nuevo] .hub-casa h3 { font-size: 36px; line-height: 1.05; }
     html[data-nuevo] .hub-casa p:not(.casa-que):not(.casa-priv) { font-size: 15.5px; line-height: 1.5; }
+    html[data-nuevo] .hub-casa[data-datos] .casa-datos { display: block; padding: 11px 14px; border: 1px solid var(--gold-line); border-radius: 14px; background: var(--gold-soft); color: var(--text); font-size: 14.5px; }
     html[data-nuevo] .hub-casa .casa-priv { display: block; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
     html[data-nuevo] .casa-panel { padding: 18px; border: 1px solid var(--line-2); border-radius: 24px; background: var(--card); box-shadow: 0 8px 28px rgba(40, 30, 15, 0.06); }
     html[data-nuevo] body.dark .casa-panel, body.dark html[data-nuevo] .casa-panel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 36px rgba(0, 0, 0, 0.34); }
@@ -1073,7 +1077,7 @@
       <div class="brand">
         <svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>
         <div class="brand-copy">
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.47</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.48</span></h1>
           <span class="domain-lbl" id="header-sub">Tu compañero de estudio y guardia</span>
         </div>
       </div>
@@ -1108,26 +1112,30 @@
       <div class="hub-casa hidden" id="hub-casa">
         <div class="casa-registro">
           <div class="casa-copy">
-            <p class="casa-que">Acceso obligatorio · Gratis y sin internet al entrar</p>
-            <h3>Inicia sesión o crea tu cuenta</h3>
-            <p>Entra con Google, Apple o Microsoft, o elige tu perfil para abrir la app de tu especialidad y tu expediente en una sola pantalla.</p>
-            <p class="casa-priv">Tus pacientes se cifran solo en tu equipo; Google, Apple o Microsoft únicamente verifican tu acceso.</p>
+            <p class="casa-que">Gratis · Funciona sin internet</p>
+            <h3>Crea tu cuenta</h3>
+            <p>Elige quién eres para abrir la app de tu especialidad y tu expediente en una sola pantalla. Tarda un minuto.</p>
+            <p class="casa-datos">Lo que ya tenías en este equipo (pacientes, notas y avance) sigue aquí. Crea tu cuenta y lo abres igual que antes.</p>
+            <p class="casa-priv">Tus pacientes se quedan solo en tu equipo.</p>
           </div>
           <div class="casa-panel">
-            <div class="casa-oauth">
-              <a class="casa-oauth-btn" data-hub-oauth="google" href="https://residentassist-cloud.edgargm331.workers.dev/v1/auth/oauth/google/start?return=%2Fapps%2Freceta%2F"><svg aria-hidden="true"><use href="#i-google"/></svg><span>Continuar con Google</span></a>
-              <a class="casa-oauth-btn" data-hub-oauth="apple" href="https://residentassist-cloud.edgargm331.workers.dev/v1/auth/oauth/apple/start?return=%2Fapps%2Freceta%2F"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>Continuar con Apple</span></a>
-              <a class="casa-oauth-btn" data-hub-oauth="microsoft" href="https://residentassist-cloud.edgargm331.workers.dev/v1/auth/oauth/microsoft/start?return=%2Fapps%2Freceta%2F"><svg aria-hidden="true"><use href="#i-microsoft"/></svg><span>Continuar con Microsoft</span></a>
-            </div>
-            <div class="casa-sep">o crea tu cuenta con tu perfil</div>
             <div class="casa-roles">
               <a href="./apps/receta/#registro=general">Médico general<small>Consulta, expediente y recetas</small></a>
               <a href="./apps/receta/#registro=residente">Residente<small>Tu especialidad, tus pacientes y tus guardias</small></a>
               <a href="./apps/receta/#registro=estudiante">Estudiante<small>ENARM, clases y casos de práctica</small></a>
             </div>
+            <!-- Ocultos hasta que la nube confirme que funcionan (RACloud.accesos) -->
+            <div class="casa-otras hidden" id="casa-otras">
+              <div class="casa-sep">o entra con</div>
+              <div class="casa-oauth">
+                <a class="casa-oauth-btn hidden" data-hub-oauth="google" href="https://residentassist-cloud.edgargm331.workers.dev/v1/auth/oauth/google/start?return=%2Fapps%2Freceta%2F"><svg aria-hidden="true"><use href="#i-google"/></svg><span>Continuar con Google</span></a>
+                <a class="casa-oauth-btn hidden" data-hub-oauth="apple" href="https://residentassist-cloud.edgargm331.workers.dev/v1/auth/oauth/apple/start?return=%2Fapps%2Freceta%2F"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>Continuar con Apple</span></a>
+                <a class="casa-oauth-btn hidden" data-hub-oauth="microsoft" href="https://residentassist-cloud.edgargm331.workers.dev/v1/auth/oauth/microsoft/start?return=%2Fapps%2Freceta%2F"><svg aria-hidden="true"><use href="#i-microsoft"/></svg><span>Continuar con Microsoft</span></a>
+              </div>
+            </div>
             <div class="casa-links">
-              <a href="./acceso/?modo=login">Entrar con correo o Face ID</a>
-              <a href="./apps/receta/#respaldo">Recuperar con mi respaldo</a>
+              <a class="hidden" id="casa-correo" href="./acceso/?modo=login">Entrar con mi correo</a>
+              <a href="./apps/receta/#respaldo">Ya tengo cuenta: recuperarla con mi respaldo</a>
             </div>
           </div>
         </div>
@@ -1139,7 +1147,10 @@
         <div class="casa-volver"><div class="casa-fila"><b>Tu página principal</b><a class="btn btn-secondary btn-sm" id="btn-casa-volver" href="./apps/receta/">Volver</a></div></div>
       </div>
       <script>/* v0.44 · Alguien nuevo: la pregunta sale con el primer pintado, sin esperar a los archivos del final */
-        if (document.documentElement.dataset.nuevo) (function (c) { c.dataset.modo = "registro"; c.classList.remove("hidden"); })(document.getElementById("hub-casa"));</script>
+        if (document.documentElement.dataset.nuevo) (function (c) {
+          c.dataset.modo = "registro"; c.classList.remove("hidden");
+          try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(ra_v1_|tyo_|anest_)/.test(k) && !/theme|principal|perfil_rol|cloud_url|_hub_|tyo_dark/.test(k) && (localStorage.getItem(k) || "").length > 60) { c.dataset.datos = "1"; break; } } } catch (_) {}
+        })(document.getElementById("hub-casa"));</script>
       <div class="hub-welcome-bar hidden" id="hub-welcome-bar">
         <div class="hub-welcome-txt">Perfil médico en 30 s<small>Guarda tu nombre, cédula y especialidad favorita solo en este dispositivo.</small></div>
         <div class="hub-welcome-act">
@@ -1386,7 +1397,7 @@
   <footer class="site-foot">
     <div class="foot-grid">
       <div>
-        <div class="foot-brand"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>Resident Assist <span class="foot-ver">v0.47</span></div>
+        <div class="foot-brand"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>Resident Assist <span class="foot-ver">v0.48</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -2380,7 +2391,7 @@
           id: "receta",
           name: "Recetario",
           appName: "Recetario",
-          version: "v1.72",
+          version: "v1.73",
           status: "live",
           group: "spec",
           href: "./apps/receta/",
@@ -4140,11 +4151,24 @@
       }
 
       /* v0.46 · Acceso obligatorio y tu página principal: sin cuenta activa no deja entrar al catálogo */
+      let accesosVistos = "";
+      /* v0.48 · Sale solo lo que la nube confirma. En localhost, solo si la prueba dice qué nube usar (?api=) */
+      function mostrarAccesos(api, isLocal, qApi) {
+        if (typeof window.RACloud.accesos !== "function" || accesosVistos === api || (isLocal && !qApi)) return;
+        accesosVistos = api;
+        window.RACloud.accesos(api).then((a) => {
+          let alguno = false;
+          document.querySelectorAll("[data-hub-oauth]").forEach((b) => { const si = !!a[b.getAttribute("data-hub-oauth")]; b.classList.toggle("hidden", !si); alguno = alguno || si; });
+          if ($("casa-otras")) $("casa-otras").classList.toggle("hidden", !alguno);
+          if ($("casa-correo")) $("casa-correo").classList.toggle("hidden", !a.correo);
+        });
+      }
       function syncHubOauthLinks() {
         const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
         const qApi = isLocal ? (new URLSearchParams(location.search).get("api") || "").trim() : "";
         const api = qApi || (isLocal ? getCloudUrlSaved() : "") || OFFICIAL_CLOUD_URL;
         if (!window.RACloud || typeof window.RACloud.createClient !== "function") return;
+        mostrarAccesos(api, isLocal, qApi);
         let cli;
         try { cli = window.RACloud.createClient({ baseUrl: api }); } catch { return; }
         document.querySelectorAll("[data-hub-oauth]").forEach((a) => {
@@ -4168,7 +4192,8 @@
         } catch {}
         const dentro = document.documentElement.dataset.raDentro === "1";
         const tieneCuenta = !!(boveda || cuentaNube);
-        if (!dentro && !tieneCuenta) {
+        if (!dentro && !tieneCuenta && document.documentElement.dataset.sinRed !== "1") {
+          try { sessionStorage.removeItem("ra_v1_post_auth_next"); } catch {} /* empezó de nuevo desde la portada: ya no va a la app que había pedido */
           document.documentElement.dataset.sinCuenta = "1";
           document.documentElement.dataset.nuevo = "1";
           c.dataset.modo = "registro";

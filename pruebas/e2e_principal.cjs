@@ -397,9 +397,9 @@ recorridos.hub = async ({ p, ok, foto }) => {
     barra: getComputedStyle(document.querySelector('.ra-tabbar')).display
   }));
   await foto('nuevo');
-  ok('Hub v0.46, sin cuenta: exige iniciar sesión o crear cuenta con Google, Apple, Microsoft o perfil; cero bypass y catálogo oculto',
+  ok('Hub sin cuenta: pide crearla eligiendo quién eres; cero bypass, catálogo oculto y ningún botón que todavía no funcione',
     (await seVe(p, '.casa-registro')) && !r.claves.length && r.sinCuenta === '1' &&
-    r.oauth.join(',') === 'google,apple,microsoft' && !r.hayBypass && !r.catVis && r.barra === 'none', r);
+    r.oauth.join(',') === 'google,apple,microsoft' && !(await seVe(p, '[data-hub-oauth]')) && !(await seVe(p, '#casa-correo')) && !r.hayBypass && !r.catVis && r.barra === 'none', r);
   ok('Cada opción de perfil dice qué te da', /Residente\s*Tu especialidad, tus pacientes y tus guardias/.test(await texto(p, '.casa-registro')));
 
   // ?apps sin cuenta tampoco deja entrar al catálogo
@@ -412,9 +412,21 @@ recorridos.hub = async ({ p, ok, foto }) => {
     const u = new URL(p.url());
     ok(`Sin cuenta, /apps/${id}/ redirige a /acceso/ con next=/apps/${id}/`, u.pathname === '/acceso/' && u.searchParams.get('next') === `/apps/${id}/`, p.url());
   }
-  ok('/acceso/ ofrece Google, Apple, Microsoft y crear cuenta con PIN, sin «entrar sin cuenta»',
-    (await seVe(p, '#btn-oauth-google')) && (await seVe(p, '#btn-oauth-apple')) && (await seVe(p, '#btn-oauth-microsoft')) &&
-    (await seVe(p, '#btn-auth-pin-account')) && !(await seVe(p, '#btn-auth-offline')));
+  const acc = await p.evaluate(() => ({ boton: document.getElementById('btn-auth-pin-account').getBoundingClientRect().bottom, alto: innerHeight, titulo: document.getElementById('auth-titulo').textContent }));
+  ok('/acceso/ pone «Crear mi cuenta» en la primera pantalla y no enseña lo que todavía no funciona ni «entrar sin cuenta»',
+    acc.boton < acc.alto && /Ritmo/.test(acc.titulo) && !(await seVe(p, '[data-oauth]')) && !(await seVe(p, '#reg-email')) && !(await seVe(p, '#login-email')) && !(await seVe(p, '#btn-auth-offline')), acc);
+
+  // Pidió TyO sin cuenta: la crea con su PIN y llega a TyO, sin que le vuelvan a preguntar su especialidad
+  await p.goto(BASE + '/apps/tyo/'); await p.waitForURL(/acceso/); await p.click('#btn-auth-pin-account'); await p.waitForSelector('[data-pr="rol"][data-r="residente"]'); await p.click('[data-pr="rol"][data-r="residente"]'); await pausa(p, 200);
+  const salta = await seVe(p, '#pr-r-nombre'); await p.fill('#pr-r-nombre', 'Dra. Eva Prueba Gil'); await p.fill('#pr-r-pin', PIN); await p.fill('#pr-r-pin2', PIN); await p.click('#pr-r-ok'); await p.waitForSelector('#modal-recovery.open', { timeout: 20000 });
+  await p.fill('#rec-confirm-4', (await p.textContent('#rec-code-display')).replace(/[^A-Z0-9]/gi, '').slice(-4)); await p.click('#btn-rec-ack'); await p.waitForURL(/apps\/tyo/, { timeout: 15000 }).catch(() => {}); await pausa(p, 900);
+  ok('Quien pidió TyO llega a TyO al crear su cuenta, sin elegir otra vez su especialidad', salta && /\/apps\/tyo\/$/.test(p.url()) && (await p.evaluate(() => localStorage.getItem('ra_v1_principal_esp') === 'tyo' && !sessionStorage.getItem('ra_v1_post_auth_next'))), p.url());
+  await p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+
+  // Ya usaba una app y no tiene cuenta: la puerta le dice que lo suyo sigue ahí
+  await p.evaluate(() => localStorage.setItem('ra_v1_mg_fichas', JSON.stringify([{ id: 'px_1', nombre: 'Rosa Ficticia Lara', edad: '61', peso: '58', dx: 'HTA' }]))); await p.goto(BASE + '/'); await pausa(p, 500); const enHub = await seVe(p, '.casa-datos'); await p.goto(BASE + '/acceso/'); await pausa(p, 300);
+  ok('Si el equipo ya guarda pacientes, la portada y /acceso/ dicen que siguen ahí', enHub && (await seVe(p, '#auth-datos')));
+  await p.evaluate(() => localStorage.clear());
 
   // Páginas públicas siguen abiertas sin cuenta
   for (const pub of ['/inicio/', '/citas/', '/diagnostico/']) {

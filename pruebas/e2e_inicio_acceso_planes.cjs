@@ -76,14 +76,14 @@ async function sendStripeWebhook(event) {
       offlineBypass: !!document.getElementById("btn-auth-offline")
     }));
     ok(
-      "/acceso/ carga sin red ni localStorage, ofrece Google, Apple, Microsoft y cuenta con PIN, sin bypass sin cuenta",
+      "/acceso/ carga sin red ni localStorage; Google, Apple y Microsoft esperan a que la nube los confirme; cuenta con PIN, sin bypass",
       cloudAccBoot === 0 && lsAccBoot.length === 0 &&
         accUi.oauth.join(",") === "google,apple,microsoft" &&
         accUi.pinLink === "../apps/receta/#registro" && !accUi.offlineBypass,
       JSON.stringify(accUi)
     );
 
-    // 2B. Hub v0.47 autenticado (vista clásica de _pw.cjs): 100 % gratis sin precios ni selector de cobro
+    // 2B. Hub v0.48 autenticado (vista clásica de _pw.cjs): 100 % gratis sin precios ni selector de cobro
     await pAccOff.goto(BASE + "/", { waitUntil: "networkidle" });
     const offStats = await pAccOff.evaluate(() => ({
       pill: (document.getElementById("hub-plan-pill") || {}).textContent || "",
@@ -101,7 +101,7 @@ async function sendStripeWebhook(event) {
     const recCount = await pAccOff.evaluate(() => document.querySelectorAll("#spec-grid [data-launch]").length);
     await pAccOff.click('#filter-pills [data-filter="all"]');
     ok(
-      "Hub v0.47 autenticado (sin precios MXN, 2/6 locales + 4 nube gratis opcionales, filtro Recomendadas funciona)",
+      "Hub v0.48 autenticado (sin precios MXN, 2/6 locales + 4 nube gratis opcionales, filtro Recomendadas funciona)",
       offStats.pill === "Cuenta gratuita" && !offStats.hasPrices && offStats.unlocked === 2 && offStats.locked === 4 &&
         offStats.lsCloud.length === 0 && offStats.launches === 21 &&
         /gratis|sin costo/i.test(lockMsg) && !/MXN/i.test(lockMsg) && recCount === 6,
@@ -534,7 +534,8 @@ async function sendStripeWebhook(event) {
     const pJ2 = await ctxJerga.newPage();
     pJ2.on("pageerror", (e) => errs.push("jergaAcceso: " + e.message));
     await pJ2.route("**/v1/auth/register/start", (r) => r.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ ok: false, error: "EMAIL_MODE disabled (503)" }) }));
-    await pJ2.goto(BASE + "/acceso/?modo=registro", { waitUntil: "networkidle" });
+    await pJ2.goto(BASE + "/acceso/?modo=registro&api=" + encodeURIComponent(CLOUD), { waitUntil: "networkidle" });
+    await pJ2.waitForSelector("#reg-email", { state: "visible", timeout: 10000 });
     const txtAcceso = await pJ2.evaluate(() => document.body.innerText);
     await pJ2.fill("#reg-email", "colega.piloto@ejemplo.mx");
     await pJ2.click("#btn-reg-otp");

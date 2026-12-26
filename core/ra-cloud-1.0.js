@@ -485,6 +485,25 @@
     };
   }
 
+  /* 26 dic 2026 - Que formas de entrar funcionan de verdad en ese servidor. Si no contesta a tiempo o es una version anterior, ninguna: la cuenta con
+     PIN no depende de el. Asi los botones de Google, Apple, Microsoft y correo salen solos el dia que se activan. No manda nada del medico. */
+  function accesos(rawBase, opts) {
+    var o = opts || {}, f = o.fetchImpl || (typeof fetch === "function" ? fetch : null);
+    var nada = { google: false, apple: false, microsoft: false, correo: false };
+    var base = "";
+    try { base = normalizeBaseUrl(rawBase); } catch (_) {}
+    if (!base || !f) return Promise.resolve(nada);
+    return new Promise(function (listo) {
+      var t = setTimeout(function () { listo(nada); }, Number(o.timeoutMs) || 5000);
+      f(base + "/v1/health", { method: "GET", credentials: "omit", cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (h) {
+        clearTimeout(t);
+        var p = (h && h.providers) || {}, m = (h && h.modes) || {};
+        var correo = p.emailOtp === undefined ? !!m.email && m.email !== "disabled" : p.emailOtp === true;
+        listo({ google: p.google === true, apple: p.apple === true, microsoft: p.microsoft === true, correo: correo });
+      }).then(null, function () { clearTimeout(t); listo(nada); });
+    });
+  }
+
   function selfTest() {
     var checks = [];
     checks.push({ name: "01. version 1.0.0", pass: VERSION === "1.0.0" });
@@ -509,6 +528,7 @@
     hasForbiddenBookingData: hasForbiddenBookingData,
     hasForbiddenClinicalData: hasForbiddenClinicalData,
     createClient: createClient,
+    accesos: accesos,
     selfTest: selfTest
   };
 

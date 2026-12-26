@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Iniciar sesión o crear tu cuenta gratuita en Resident Assist con Google, Apple, Microsoft, correo o PIN personal." />
+  <meta name="description" content="Crea tu cuenta gratuita de Resident Assist o entra a la que ya tienes." />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://residentassist-cloud.edgargm331.workers.dev https://*.residentassist.app http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
   <link rel="icon" href="../favicon.ico" sizes="48x48" />
@@ -147,7 +147,7 @@
     }
 
     main {
-      position: relative; z-index: 1; padding: 24px var(--gutter) calc(40px + env(safe-area-inset-bottom));
+      position: relative; z-index: 1; padding: 18px var(--gutter) calc(40px + env(safe-area-inset-bottom));
       display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start;
     }
     @media (min-width: 900px) { main { grid-template-columns: 0.92fr 1.08fr; gap: 28px; padding-top: 36px; } }
@@ -203,7 +203,7 @@
     .field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-2); margin-top: 12px; min-width: 0; }
     .field input {
       width: 100%; min-height: 44px; padding: 0 13px; border-radius: 13px; border: 1px solid var(--line-2);
-      background: var(--inset); color: var(--text); font-size: 14.5px; outline: none;
+      background: var(--inset); color: var(--text); font-size: 16px; outline: none; /* con menos de 16 px el iPhone agranda la pantalla al tocar el campo */
     }
     .field input:focus { border-color: var(--gold-line); box-shadow: 0 0 0 3px var(--gold-soft); }
     .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -221,6 +221,12 @@
     }
     .btn:hover { border-color: var(--gold-line); }
     .btn-primary { background: var(--gold); border-color: transparent; color: var(--gold-ink); }
+    .btn-ancho { width: 100%; min-height: 52px; margin-top: 10px; font-size: 15.5px; text-align: center; }
+    .btn-primary.btn-ancho { margin-top: 20px; }
+    .accion h1 { margin-top: 0; }
+    .accion .oauth-stack { margin-bottom: 0; }
+    #auth-included-box { margin-top: 0; }
+    @media (min-width: 900px) { .accion { order: 2; } }
     .btn-sm { min-height: 38px; padding: 6px 14px; font-size: 12.5px; }
 
     .pin-box {
@@ -263,12 +269,85 @@
   </header>
 
   <main>
-    <section class="card" id="auth-context-card">
-      <span class="kicker">Cuenta gratuita · Sin suscripciones</span>
-      <h1>Inicia sesión o crea tu cuenta</h1>
-      <p class="muted">Entra con Google, Apple, Microsoft, tu correo o tu PIN personal. Una vez que entras en este equipo, las 21 apps siguen funcionando sin internet.</p>
+    <section class="card accion" id="auth-action-card">
+      <h1 id="auth-titulo">Crea tu cuenta</h1>
+      <p class="muted" id="auth-sub">Es gratis y tarda un minuto. Después, todo funciona sin internet.</p>
       <div class="dest-pill hidden" id="auth-dest-pill"></div>
+      <div class="alert ok hidden" id="auth-datos">Lo que ya tenías en este equipo (pacientes, notas y avance) sigue aquí. Crea tu cuenta y lo abres igual que antes.</div>
 
+      <a class="btn btn-primary btn-ancho" id="btn-auth-pin-account" href="../apps/receta/#registro">Crear mi cuenta</a>
+      <a class="btn btn-ancho" id="btn-auth-respaldo" href="../apps/receta/#respaldo">Ya tengo cuenta: recuperarla con mi respaldo</a>
+
+      <!-- Ocultos hasta que la nube confirme que funcionan (RACloud.accesos) -->
+      <div class="hidden" id="auth-otras">
+        <div class="oauth-sep">o entra con</div>
+        <div class="oauth-stack" id="oauth-providers">
+          <button type="button" class="oauth-btn hidden" id="btn-oauth-google" data-oauth="google">
+            <svg aria-hidden="true"><use href="#i-google"/></svg><span>Continuar con Google</span>
+          </button>
+          <button type="button" class="oauth-btn hidden" id="btn-oauth-apple" data-oauth="apple">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Continuar con Apple</span>
+          </button>
+          <button type="button" class="oauth-btn hidden" id="btn-oauth-microsoft" data-oauth="microsoft">
+            <svg aria-hidden="true"><use href="#i-microsoft"/></svg><span>Continuar con Microsoft</span>
+          </button>
+        </div>
+      </div>
+      <div class="hidden" id="auth-correo">
+        <div class="oauth-sep">o con tu correo</div>
+        <div class="tab-row" role="tablist">
+          <button type="button" class="tab-btn active" id="tab-login" data-auth-tab="login">Iniciar sesión</button>
+          <button type="button" class="tab-btn" id="tab-register" data-auth-tab="register">Crear cuenta</button>
+        </div>
+        <div id="panel-login">
+          <label class="field">Correo profesional<input type="email" id="login-email" placeholder="medico@ejemplo.mx" autocomplete="email" /></label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-login-otp">Enviar código a mi correo</button>
+            <button type="button" class="btn btn-sm" id="btn-login-passkey">Entrar con Face ID / huella</button>
+          </div>
+          <div class="grid-2">
+            <label class="field">Código de 6 dígitos (enviado a tu correo)<input type="text" id="login-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
+            <label class="field">Código de seguridad adicional (opcional)<input type="text" id="login-totp" maxlength="6" placeholder="Opcional" inputmode="numeric" /></label>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-login-verify">Iniciar sesión y entrar</button>
+          </div>
+        </div>
+
+        <div id="panel-register" class="hidden">
+          <label class="field">Correo profesional<input type="email" id="reg-email" placeholder="medico@ejemplo.mx" autocomplete="email" /></label>
+          <div class="grid-2">
+            <label class="field">Nombre para recetas (opcional)<input type="text" id="reg-med-nombre" placeholder="Dr(a). Nombre Apellido" /></label>
+            <label class="field">Grado / Especialidad (opcional)<input type="text" id="reg-med-titulo" placeholder="Residente TyO / MG..." /></label>
+          </div>
+
+          <label class="chk-row">
+            <input type="checkbox" id="reg-consent" />
+            <span>Acepto el Aviso de Privacidad LFPDPPP y los Términos de uso (solo tú puedes abrir tus expedientes con tu clave personal).</span>
+          </label>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-reg-otp">Enviar código a mi correo</button>
+          </div>
+          <label class="field">Código de 6 dígitos recibido en tu correo<input type="text" id="reg-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-reg-verify">Crear cuenta gratis y entrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="auth-status" class="alert" role="status" aria-live="polite"></div>
+      <details class="srv-box hidden" id="auth-srv-details">
+        <summary>Servidor Resident ID · Avanzado</summary>
+        <label class="field">URL HTTPS del servidor nube<input type="text" id="auth-srv-url" placeholder="https://residentassist-cloud.edgargm331.workers.dev" /></label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" id="btn-auth-srv-official">Usar nube oficial</button>
+          <button type="button" class="btn btn-sm" id="btn-auth-srv-test">Probar conexión</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="auth-context-card">
       <div class="preview-box" id="auth-included-box">
         <div class="preview-head">
           <div>
@@ -286,82 +365,9 @@
       </div>
 
       <div class="trust-box">
-        <strong>Privacidad clínica primero</strong>
-        <span>Google, Apple o Microsoft solo verifican tu acceso. Tus expedientes, notas y recetas quedan cifrados únicamente en tu equipo.</span>
+        <strong>Tus pacientes, solo contigo</strong>
+        <span>Los expedientes, las notas y las recetas se quedan en tu equipo. Tu cuenta solo abre la puerta.</span>
       </div>
-    </section>
-
-    <section class="card">
-      <div class="tab-row" role="tablist">
-        <button type="button" class="tab-btn active" id="tab-login" data-auth-tab="login">Iniciar sesión</button>
-        <button type="button" class="tab-btn" id="tab-register" data-auth-tab="register">Crear cuenta</button>
-      </div>
-
-      <div class="oauth-stack" id="oauth-providers">
-        <button type="button" class="oauth-btn" id="btn-oauth-google" data-oauth="google">
-          <svg aria-hidden="true"><use href="#i-google"/></svg><span>Continuar con Google</span>
-        </button>
-        <button type="button" class="oauth-btn" id="btn-oauth-apple" data-oauth="apple">
-          <svg aria-hidden="true"><use href="#i-apple"/></svg><span>Continuar con Apple</span>
-        </button>
-        <button type="button" class="oauth-btn" id="btn-oauth-microsoft" data-oauth="microsoft">
-          <svg aria-hidden="true"><use href="#i-microsoft"/></svg><span>Continuar con Microsoft</span>
-        </button>
-      </div>
-
-      <div class="oauth-sep">o con tu correo profesional</div>
-
-      <div id="panel-login">
-        <label class="field">Correo profesional<input type="email" id="login-email" placeholder="medico@ejemplo.mx" autocomplete="email" /></label>
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-login-otp">Enviar código a mi correo</button>
-          <button type="button" class="btn btn-sm" id="btn-login-passkey">Entrar con Face ID / huella</button>
-        </div>
-        <div class="grid-2">
-          <label class="field">Código de 6 dígitos (enviado a tu correo)<input type="text" id="login-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
-          <label class="field">Código de seguridad adicional (opcional)<input type="text" id="login-totp" maxlength="6" placeholder="Opcional" inputmode="numeric" /></label>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="btn-login-verify">Iniciar sesión y entrar</button>
-        </div>
-      </div>
-
-      <div id="panel-register" class="hidden">
-        <label class="field">Correo profesional<input type="email" id="reg-email" placeholder="medico@ejemplo.mx" autocomplete="email" /></label>
-        <div class="grid-2">
-          <label class="field">Nombre para recetas (opcional)<input type="text" id="reg-med-nombre" placeholder="Dr(a). Nombre Apellido" /></label>
-          <label class="field">Grado / Especialidad (opcional)<input type="text" id="reg-med-titulo" placeholder="Residente TyO / MG..." /></label>
-        </div>
-
-        <label class="chk-row">
-          <input type="checkbox" id="reg-consent" />
-          <span>Acepto el Aviso de Privacidad LFPDPPP y los Términos de uso (solo tú puedes abrir tus expedientes con tu clave personal).</span>
-        </label>
-
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary btn-sm" id="btn-reg-otp">Enviar código a mi correo</button>
-        </div>
-        <label class="field">Código de 6 dígitos recibido en tu correo<input type="text" id="reg-otp" maxlength="6" placeholder="123456" inputmode="numeric" /></label>
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="btn-reg-verify">Crear cuenta gratis y entrar</button>
-        </div>
-      </div>
-
-      <div id="auth-status" class="alert" role="status" aria-live="polite"></div>
-
-      <div class="pin-box">
-        <p><strong>¿Sin señal o prefieres entrar solo con PIN?</strong>Crea tu cuenta cifrada en este equipo en 30 segundos y entra directo a tu especialidad.</p>
-        <a class="btn btn-sm" id="btn-auth-pin-account" href="../apps/receta/#registro">Crear cuenta con PIN</a>
-      </div>
-
-      <details class="srv-box hidden" id="auth-srv-details">
-        <summary>Servidor Resident ID · Avanzado</summary>
-        <label class="field">URL HTTPS del servidor nube<input type="text" id="auth-srv-url" placeholder="https://residentassist-cloud.edgargm331.workers.dev" /></label>
-        <div class="btn-row">
-          <button type="button" class="btn btn-sm" id="btn-auth-srv-official">Usar nube oficial</button>
-          <button type="button" class="btn btn-sm" id="btn-auth-srv-test">Probar conexión</button>
-        </div>
-      </details>
     </section>
   </main>
 
@@ -405,6 +411,23 @@
         var destNombre = mApp && APP_LABELS[mApp[1]] ? APP_LABELS[mApp[1]] : "tu app";
         $("auth-dest-pill").textContent = "Al entrar irás directo a " + destNombre;
         $("auth-dest-pill").classList.remove("hidden");
+        if (destNombre !== "tu app") { $("auth-titulo").textContent = "Crea tu cuenta para abrir " + destNombre; $("auth-dest-pill").classList.add("hidden"); }
+      }
+      /* 26 dic 2026 · Este equipo ya tiene cuenta: se entra con su PIN. O tiene pacientes de antes de la cuenta: siguen ahí */
+      var yaTieneCuenta = false;
+      try {
+        yaTieneCuenta = !!localStorage.getItem("ra_v1_receta_boveda");
+        for (var i = 0, k; !yaTieneCuenta && i < localStorage.length; i++) {
+          k = localStorage.key(i);
+          if (/^(ra_v1_|tyo_|anest_)/.test(k) && !/theme|principal|perfil_rol|cloud_url|_hub_|tyo_dark/.test(k) && (localStorage.getItem(k) || "").length > 60) { $("auth-datos").classList.remove("hidden"); break; }
+        }
+      } catch (_) {}
+      if (yaTieneCuenta) {
+        $("auth-titulo").textContent = "Ya tienes tu cuenta en este equipo";
+        $("auth-sub").textContent = "Ábrela con tu PIN, tu huella o Face ID.";
+        $("btn-auth-pin-account").textContent = "Entrar a mi cuenta";
+        $("btn-auth-pin-account").setAttribute("href", "../apps/receta/");
+        $("btn-auth-respaldo").classList.add("hidden");
       }
 
       var currentMode = qModo === "registro" ? "register" : "login";
@@ -446,7 +469,7 @@
         if (isPaused) {
           return {
             kind: "warn",
-            msg: "El envío de códigos por correo está en pausa temporal. Puedes entrar con Google, Apple o Microsoft, o crear tu cuenta con PIN aquí abajo."
+            msg: "El envío de códigos por correo está en pausa temporal. Usa «Crear mi cuenta», aquí arriba: no necesita correo."
           };
         }
         return { kind: "danger", msg: raw || fallbackMsg || "No se pudo completar la operación." };
@@ -634,7 +657,7 @@
         try {
           getCurrentBaseUrl();
           if (!window.PublicKeyCredential) {
-            setStatus("Face ID / huella no disponible en este navegador. Usa Google, Apple, Microsoft o tu correo.", "warn");
+            setStatus("Este navegador no tiene Face ID ni huella. Usa el código que llega a tu correo.", "warn");
             return;
           }
           var email = $("login-email").value.trim();
@@ -715,11 +738,11 @@
         try { history.replaceState(history.state, "", location.pathname + location.search); } catch (_) {}
         if (err) {
           if (err === "provider_disabled" || err === "server_not_ready") {
-            setStatus("El acceso con " + provLabel + " estará activo en cuanto se configuren sus llaves en Cloudflare. Mientras tanto, puedes crear tu cuenta con PIN aquí abajo o entrar con tu correo.", "warn");
+            setStatus("El acceso con " + provLabel + " todavía no está activo. Usa «Crear mi cuenta», aquí arriba: tarda un minuto.", "warn");
           } else if (err === "cancelled") {
             setStatus("Cancelaste el acceso con " + provLabel + ". Puedes intentarlo otra vez o elegir otra opción.", "warn");
           } else if (err === "email_unverified") {
-            setStatus("Tu cuenta de " + provLabel + " no tiene el correo verificado. Verifícalo o crea tu cuenta con PIN aquí abajo.", "danger");
+            setStatus("Tu cuenta de " + provLabel + " no tiene el correo verificado. Verifícalo o usa «Crear mi cuenta», aquí arriba.", "danger");
           } else {
             setStatus("No se pudo completar el inicio de sesión con " + provLabel + ". Intenta de nuevo.", "danger");
           }
@@ -733,6 +756,16 @@
             setStatus("No pudimos confirmar tu sesión con " + provLabel + ". Revisa que las cookies estén permitidas e intenta de nuevo.", "danger");
           });
         }
+      }
+
+      /* Sale solo lo que la nube confirma. En localhost, solo si la prueba dice qué nube usar (?api=) */
+      if (client && typeof window.RACloud.accesos === "function" && (!isLocal || qApi)) {
+        window.RACloud.accesos(activeSrvUrl).then(function (acc) {
+          var alguno = false, botones = document.querySelectorAll("[data-oauth]"), n;
+          for (n = 0; n < botones.length; n++) { var si = !!acc[botones[n].getAttribute("data-oauth")]; botones[n].classList.toggle("hidden", !si); alguno = alguno || si; }
+          $("auth-otras").classList.toggle("hidden", !alguno);
+          $("auth-correo").classList.toggle("hidden", !(acc.correo || qApi));
+        });
       }
 
       applyTheme(document.documentElement.dataset.initTheme !== "light", false);

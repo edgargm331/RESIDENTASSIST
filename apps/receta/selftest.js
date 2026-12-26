@@ -2222,6 +2222,10 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           return !document.querySelector(".pr-afuera") && !!cli && typeof cli.buildOauthStartUrl === "function" &&
             ["google", "apple", "microsoft"].every((p) => cli.buildOauthStartUrl(p, { returnPath: "/apps/receta/" }).includes("/v1/auth/oauth/" + p + "/start"));
         });
+        t("191. v1.73 El registro no enseña Google, Apple ni Microsoft mientras la nube no confirme que funcionan", () => {
+          return typeof window.RACloud.accesos === "function" && !document.querySelector("#pr-registro .pr-oauth-btn") && /^function/.test(String(window.RAPrincipal.util.destinoValido)) &&
+            window.RAPrincipal.util.destinoValido("/apps/tyo/") && window.RAPrincipal.util.destinoValido("/apps/ritmo/#guardias") && !window.RAPrincipal.util.destinoValido("https://malo.example/") && !window.RAPrincipal.util.destinoValido("/apps/receta/") && !window.RAPrincipal.util.destinoValido("//malo.example");
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0

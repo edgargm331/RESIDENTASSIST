@@ -71,21 +71,22 @@ test("nada sale del sitio y nada del paciente queda a la vista de otras páginas
   assert.deepEqual(Object.values(K).sort(), ["ra_v1_perfil_rol", "ra_v1_principal", "ra_v1_principal_esp", "ra_v1_principal_guia", "ra_v1_principal_invitada"]);
 });
 
-test("Hub v0.46: sin cuenta bloquea el catálogo y exige Google/Apple/Microsoft o perfil; con cuenta, ?apps deja el catálogo", () => {
+test("Hub: sin cuenta bloquea el catálogo; con cuenta, ?apps lo deja; sin internet, quien ya lo tenía entra", () => {
   assert.deepEqual([...hub.matchAll(/apps\/receta\/#registro=(\w+)"/g)].map((m) => m[1]), Object.keys(ROLES));
   for (const prov of ["google", "apple", "microsoft"]) {
     assert.ok(hub.includes(`data-hub-oauth="${prov}"`), "Hub debe ofrecer " + prov);
   }
   const guion = hub.match(/<script>\n\s*\/\* v0\.46[\s\S]*?<\/script>/)[0].replace(/<\/?script>/g, "");
-  const entra = ({ search = "", hash = "", principal = null, cuenta = null, nube = null, sesion = null, padre = null }) => {
+  const entra = ({ search = "", hash = "", principal = null, cuenta = null, nube = null, sesion = null, padre = null, red = true }) => {
     const memoria = { a: null }, w = { stop() { memoria.a = "se detuvo"; } }; w.parent = padre ? { RAPrincipal: { recibe: () => padre === "mia" } } : w;
     const s = { v: sesion };
     const ls = { ra_v1_principal: principal, ra_v1_receta_boveda: cuenta, ra_v1_cuenta_activa: nube };
-    vm.runInNewContext(guion, { window: w, document: { documentElement: { style: {}, dataset: (memoria.d = {}) } }, setTimeout() {}, location: { search, hash, replace: (u) => { memoria.a = u; } },
+    vm.runInNewContext(guion, { window: w, document: { documentElement: { style: {}, dataset: (memoria.d = {}) } }, setTimeout() {}, navigator: { onLine: red }, location: { search, hash, replace: (u) => { memoria.a = u; } },
       localStorage: { getItem: (k) => (ls[k] === undefined ? null : ls[k]) }, sessionStorage: { getItem: () => s.v, setItem: (k, v) => { s.v = v; } } });
     return memoria.a || (memoria.d.sinCuenta ? "bloqueado" : memoria.d.raDentro ? "catálogo adentro" : "Hub");
   };
   assert.equal(entra({}), "bloqueado", "visitante sin cuenta queda en la puerta de acceso");
+  assert.equal(entra({ red: false }), "Hub", "sin internet no se puede crear la cuenta: el catálogo guardado abre");
   assert.equal(entra({ search: "?apps" }), "bloqueado", "?apps sin cuenta NO salta el acceso");
   assert.equal(entra({ hash: "#sec-especialidades" }), "bloqueado", "#hash sin cuenta NO salta el acceso");
   assert.equal(entra({ cuenta: "{}", principal: "1" }), "./apps/receta/");
@@ -150,16 +151,53 @@ test("la portada muestra acceso obligatorio (Google, Apple, Microsoft y perfiles
   }
   for (const p of ["google", "apple", "microsoft"]) {
     assert.ok(acceso.includes(`data-oauth="${p}"`), "/acceso/ debe ofrecer " + p);
-    assert.ok(codigo.includes(`"${p}"`), "principal.js debe ofrecer " + p);
+    assert.match(codigo, new RegExp(`const PROVS = \\{[^}]*\\b${p}: "`), "principal.js debe ofrecer " + p); assert.ok(codigo.includes(`id="pr-i-${p}"`), "con su ícono: " + p);
   }
+});
+
+test("Google, Apple, Microsoft y correo nacen ocultos: solo salen si la nube confirma que funcionan", async () => {
+  const acceso = lee("acceso/index.html");
+  for (const p of ["google", "apple", "microsoft"]) {
+    assert.match(hub, new RegExp(`class="casa-oauth-btn hidden" data-hub-oauth="${p}"`), "portada: " + p);
+    assert.match(acceso, new RegExp(`class="oauth-btn hidden" id="btn-oauth-${p}"`), "/acceso/: " + p);
+  }
+  assert.match(hub, /class="hidden" id="casa-correo"/); assert.match(acceso, /<div class="hidden" id="auth-correo">/); assert.match(acceso, /<div class="hidden" id="auth-otras">/);
+  assert.match(codigo, /filter\(\(p\) => a\[p\]\)/, "Recetario: solo los que confirmó la nube");
+  // La regla, con el servidor de hoy (1.3.0), con el nuevo, sin red y si no contesta
+  const w = {}; vm.runInNewContext(lee("core/ra-cloud-1.0.js"), { window: w, setTimeout, clearTimeout, Promise, Number });
+  const nube = "https://residentassist-cloud.edgargm331.workers.dev", pide = [], con = (j, o) => w.RACloud.accesos(nube, Object.assign({ fetchImpl: (u, i) => { pide.push([u, i.method, i.credentials, i.body]); return Promise.resolve({ ok: true, json: () => Promise.resolve(j) }); } }, o)).then((a) => Object.keys(a).filter((k) => a[k]).join());
+  assert.equal(await con({ version: "1.3.0", modes: { email: "disabled" } }), "", "hoy: ninguno");
+  assert.equal(await con({ version: "1.6.0", providers: { google: true, apple: false, microsoft: true, emailOtp: false }, modes: { email: "resend" } }), "google,microsoft");
+  assert.equal(await con({ version: "1.6.0", providers: { emailOtp: true }, modes: { email: "resend" } }), "correo");
+  assert.equal(await con(null, { fetchImpl: () => Promise.reject(new Error("sin red")) }), "");
+  assert.equal(await con(null, { timeoutMs: 20, fetchImpl: () => new Promise(() => {}) }), "", "si no contesta, no se queda esperando");
+  assert.deepEqual(JSON.parse(JSON.stringify(pide[0])), [nube + "/v1/health", "GET", "omit", null], "pregunta sin mandar nada del médico");
+});
+
+test("la puerta de las 20 apps: con cuenta entra; sin cuenta manda a /acceso/; sin internet no deja a nadie fuera de sus pacientes", async () => {
+  const guion = lee("apps/tyo/index.html").match(/<script>\n\s*\/\* Puerta de cuenta[\s\S]*?<\/script>/)[0].replace(/<\/?script>/g, "");
+  const abre = async ({ cuenta = null, nube = null, red = true, contesta = true, adentro = false, espera = false }) => {
+    const m = { va: null }, d = { style: {} }, w = {}; w.parent = adentro ? { RAPrincipal: { activa: () => true } } : w; let reloj = null;
+    vm.runInNewContext(guion, { window: w, document: { documentElement: d }, navigator: { onLine: red }, location: { pathname: "/apps/tyo/", search: "", hash: "", replace: (u) => { m.va = u; } }, encodeURIComponent,
+      localStorage: { getItem: (k) => (k === "ra_v1_receta_boveda" ? cuenta : k === "ra_v1_cuenta_activa" ? nube : null) }, setTimeout: (f) => { reloj = f; return 1; }, clearTimeout: () => {},
+      fetch: () => (espera ? new Promise(() => {}) : contesta ? Promise.resolve({ ok: true }) : Promise.reject(new Error("sin red"))) });
+    await new Promise((s) => setImmediate(s)); if (espera && reloj) reloj();
+    return m.va || (d.style.visibility === "hidden" ? "en blanco" : "entra");
+  };
+  assert.equal(await abre({ cuenta: "{}" }), "entra"); assert.equal(await abre({ nube: "{}" }), "entra"); assert.equal(await abre({ adentro: true }), "entra", "dentro de la página principal");
+  assert.equal(await abre({}), "../../acceso/?next=%2Fapps%2Ftyo%2F");
+  assert.equal(await abre({ red: false }), "entra", "modo avión");
+  assert.equal(await abre({ contesta: false }), "entra", "con Wi-Fi pero sin internet");
+  assert.equal(await abre({ espera: true }), "entra", "si la red no contesta en 4 s");
 });
 
 test("las 20 apps fuera del Recetario tienen puerta de cuenta obligatoria en el <head>", () => {
   const todas = fs.readdirSync(path.join(RAIZ, "apps")).filter((d) => d !== "receta" && fs.existsSync(path.join(RAIZ, "apps", d, "index.html"))).sort();
   assert.equal(todas.length, 20);
-  const faltan = [];
+  const faltan = [], guion = (h) => (h.match(/<script>\n\s*\/\* Puerta de cuenta[\s\S]*?<\/script>/) || [""])[0];
   for (const app of todas) {
     const html = lee(`apps/${app}/index.html`);
+    assert.equal(guion(html), guion(lee("apps/tyo/index.html")), app + ": la misma puerta en todas");
     if (!html.includes("/* Puerta de cuenta (Hub v0.46 / Recetario v1.72)") || !html.includes('location.replace("../../acceso/?next=')) {
       faltan.push(app);
     }

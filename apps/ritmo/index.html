@@ -4,14 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
-    /* Puerta de cuenta (Hub v0.46 / Recetario v1.72): exige cuenta o sesión activa en este equipo */
+    /* Puerta de cuenta (Hub v0.46 / Recetario v1.72): exige cuenta o sesión activa en este equipo.
+       Hub v0.48 · Sin internet no se puede crear la cuenta: quien ya tenía la app en su equipo no se queda fuera de sus pacientes */
     (function () {
       try {
         if (window.parent !== window && window.parent.RAPrincipal && window.parent.RAPrincipal.activa && window.parent.RAPrincipal.activa()) return;
         if (localStorage.getItem("ra_v1_receta_boveda") || localStorage.getItem("ra_v1_cuenta_activa")) return;
-        document.documentElement.style.visibility = "hidden";
-        location.replace("../../acceso/?next=" + encodeURIComponent(location.pathname + location.search + location.hash));
-      } catch (_) {}
+        if (navigator.onLine === false) return;
+        var d = document.documentElement, ya = false, t, abre = function () { if (ya) return; ya = true; clearTimeout(t); d.style.visibility = ""; };
+        d.style.visibility = "hidden";
+        t = setTimeout(abre, 4000);
+        fetch("../../acceso/", { method: "HEAD", cache: "no-store" }).then(function (r) {
+          if (ya) return;
+          if (!r.ok) { abre(); return; }
+          ya = true; clearTimeout(t);
+          location.replace("../../acceso/?next=" + encodeURIComponent(location.pathname + location.search + location.hash));
+        }, abre);
+      } catch (_) { document.documentElement.style.visibility = ""; }
     })();
   </script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">

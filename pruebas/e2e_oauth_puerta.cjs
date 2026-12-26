@@ -1,4 +1,5 @@
-// Prueba E2E Acceso obligatorio + Google, Apple y Microsoft (Hub v0.46, Recetario v1.72, /acceso/, 20 apps y residentassist-cloud v1.6.0)
+// Prueba E2E Acceso obligatorio + Google, Apple y Microsoft (Hub, Recetario, /acceso/, 20 apps y residentassist-cloud v1.6.0)
+// Desde el Hub v0.48 los botones salen solo si la nube confirma que funcionan: con ?api= se le dice a cuál preguntar.
 // Uso: BASE=http://localhost:8175 CLOUD=http://localhost:8789 node pruebas/e2e_oauth_puerta.cjs
 "use strict";
 const fs = require("node:fs");
@@ -58,7 +59,7 @@ async function toggleOauth(flags) {
         sinCuenta: document.documentElement.dataset.sinCuenta,
         overflow: document.documentElement.scrollWidth <= window.innerWidth + 1,
         catHidden: document.getElementById("spec-grid").getClientRects().length === 0,
-        oauthN: document.querySelectorAll("[data-hub-oauth]").length,
+        oauthN: [...document.querySelectorAll("[data-hub-oauth]")].filter((e) => e.getClientRects().length).length,
         bypass: !!document.querySelector(".casa-registro [data-casa-no]")
       }));
       ok(`Puerta Hub (${label}): catálogo bloqueado, 3 botones OAuth, cero bypass y sin desbordamiento`,
@@ -153,20 +154,36 @@ async function toggleOauth(flags) {
       await ctx.close();
     }
 
-    // 6. Fail-closed: cuando faltan llaves en Cloudflare, muestra aviso claro en español (nunca JSON crudo ni pantalla rota)
+    // 6. Un proveedor sin llaves no se ofrece; y si alguien llega con su aviso, se lo explica en español (nunca JSON crudo ni pantalla rota)
     await toggleOauth({ google: false });
     {
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
       const p = await ctx.newPage();
       p.on("pageerror", (e) => errs.push("oauth-disabled: " + e.message));
       await p.goto(BASE + "/acceso/?api=" + encodeURIComponent(CLOUD), { waitUntil: "networkidle" });
-      await p.click("#btn-oauth-google");
-      await p.waitForFunction(() => /llaves en Cloudflare/.test((document.getElementById("auth-status") || {}).textContent || ""), null, { timeout: 10000 });
+      await p.waitForSelector("#btn-oauth-microsoft", { state: "visible", timeout: 10000 });
+      ok("El proveedor sin llaves no se ofrece; los demás sí", !(await p.isVisible("#btn-oauth-google")) && (await p.isVisible("#btn-oauth-apple")));
+      await p.goto(CLOUD + "/v1/auth/oauth/google/start?return=" + encodeURIComponent("/acceso/"));
+      await p.waitForFunction(() => /todavía no está activo/.test((document.getElementById("auth-status") || {}).textContent || ""), null, { timeout: 10000 });
       const msg = await p.textContent("#auth-status");
-      ok("Proveedor sin llaves falla cerrado y regresa a /acceso/ con aviso claro en español", /Google/.test(msg) && /PIN/.test(msg), msg);
+      ok("Si alguien llega con el aviso de un proveedor sin llaves, /acceso/ lo explica en español y dice qué hacer", /Google/.test(msg) && /Crear mi cuenta/.test(msg), msg);
       await ctx.close();
     }
     await toggleOauth({ google: true });
+
+    // 7. Con la nube que está publicada hoy (1.3.0, sin proveedores y con el correo en pausa): ni un botón que no funcione, en ninguna de las tres entradas
+    for (const [label, url, botones] of [["portada", "/", "[data-hub-oauth], #casa-correo"], ["/acceso/", "/acceso/", "[data-oauth], #login-email, #reg-email"], ["registro", "/apps/receta/", ".pr-oauth-btn, a[href*='acceso/?modo=login']"]]) {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+      const p = await ctx.newPage();
+      p.on("pageerror", (e) => errs.push("nube-hoy: " + e.message));
+      await ctx.route("**/v1/health", (r) => r.fulfill({ status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" }, body: JSON.stringify({ ok: true, version: "1.3.0", modes: { email: "disabled" } }) }));
+      await p.goto(BASE + url + "?api=" + encodeURIComponent(CLOUD), { waitUntil: "networkidle" });
+      await pausa(p, 400);
+      const ve = await p.evaluate((s) => [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length).map((e) => e.id || e.textContent.trim()), botones);
+      const quedan = label === "/acceso/" ? ve.filter((x) => !/email/.test(x)) : ve; // con ?api= (solo en localhost) /acceso/ deja el correo para probarlo
+      ok(`Nube de hoy, ${label}: no ofrece lo que no funciona`, quedan.length === 0, ve);
+      await ctx.close();
+    }
 
     ok("0 errores de JavaScript en todo el recorrido OAuth y puerta de cuenta", errs.length === 0, errs);
   } finally {
