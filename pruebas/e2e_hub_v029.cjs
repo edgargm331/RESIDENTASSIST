@@ -1,6 +1,6 @@
 // Prueba E2E Hub v0.29 «Guardia primero»: vistas con barra inferior en 390 px y Hub clásico en computadora.
 // Hub v0.33: modo Consultorio elegible (Plan Consultorio pasos 1 y 2). Hub v0.34: alta en 3 pantallas. Hub v0.35: Copiloto clínico.
-// Hub v0.44: primero pregunta quién eres (página principal, e2e_principal.cjs); la bienvenida en 30 s sale después de «Ahora no».
+// Hub v0.45: primero pregunta quién eres (página principal, e2e_principal.cjs); la bienvenida en 30 s sale después de «Ahora no».
 // Uso: BASE=http://localhost:8111 node pruebas/e2e_hub_v029.cjs
 const { launch } = require('./_pw.cjs');
 const BASE = process.env.BASE || 'http://localhost:8111';
@@ -30,7 +30,7 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
       launches: document.querySelectorAll('#spec-grid [data-launch]').length,
       ls: Object.keys(localStorage).filter((k) => !/^(ra_v1_theme|tyo_theme_v2|tyo_dark)$/.test(k)).length
     }));
-    ok('Hub v0.44 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.44' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
+    ok('Hub v0.45 en 390 px arranca en Inicio con barra de 5 pestañas', boot.ver === 'v0.45' && boot.tabs && boot.view === 'inicio' && boot.tabCount === 5, JSON.stringify(boot));
     ok('Hub v0.37: el buscador #global-search tiene nombre para lector de pantalla', await p.evaluate(() => { const g = document.getElementById('global-search'); return !!g && g.getAttribute('aria-label') === 'Buscar especialidad, escala o diagnóstico CIE-10'; }));
     ok('Hub v0.38: los buscadores de CIE-10, CIE-9-MC, CNIS y evidencia tienen nombre para lector de pantalla', await p.evaluate((esperado) => Object.keys(esperado).every((id) => { const el = document.getElementById(id); return !!el && el.getAttribute('aria-label') === esperado[id]; }), {"cie10-search": "Buscar diagnóstico CIE-10 por nombre, código o sigla", "dgis-cie9-q": "Buscar procedimiento CIE-9-MC por nombre o código", "dgis-cnis-q": "Buscar medicamento del CNIS por principio activo o clave", "f4-rag-q": "Buscar evidencia en los temas aprobados de Study"}));
     ok('Hub v0.38 carga RASheet 1.0 (teclado iOS y deslizar para cerrar) y sincroniza --ra-vvh', await p.evaluate(() => !!window.RASheet && window.RASheet.version === '1.0.0' && document.documentElement.style.getPropertyValue('--ra-vvh') !== ''));
@@ -194,7 +194,7 @@ const ok = (name, cond, extra) => { if (cond) pass++; else fail++; console.log((
     const pW = await ctxW.newPage();
     await pW.goto(BASE + '/', { waitUntil: 'networkidle' });
     const casa = await pW.evaluate(() => ({ modo: document.getElementById('hub-casa').dataset.modo, barra: document.getElementById('hub-welcome-bar').classList.contains('hidden'), claves: Object.keys(localStorage).filter((k) => !/^(ra_v1_theme|tyo_theme_v2|tyo_dark)$/.test(k)).length }));
-    ok('Hub v0.44: primero pregunta quién eres; una sola invitación a la vez y sin claves nuevas', casa.modo === 'registro' && casa.barra && casa.claves === 0, JSON.stringify(casa));
+    ok('Hub v0.45: primero pregunta quién eres; una sola invitación a la vez y sin claves nuevas', casa.modo === 'registro' && casa.barra && casa.claves === 0, JSON.stringify(casa));
     await pW.click('.casa-registro [data-casa-no]');
     const wCold = await pW.evaluate(() => ({
       barVisible: !document.getElementById('hub-welcome-bar').classList.contains('hidden'),

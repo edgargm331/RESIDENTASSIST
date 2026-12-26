@@ -1,4 +1,4 @@
-// Página principal del Recetario (v1.70; docs/PLAN-PAGINA-PRINCIPAL.md), como la usa un médico: del registro a la nota guardada.
+// Página principal del Recetario (v1.71; docs/PLAN-PAGINA-PRINCIPAL.md), como la usa un médico: del registro a la nota guardada.
 // Cada recorrido va en su propio navegador limpio y corren 5 a la vez (cerca de 1 min en total). Solo pacientes ficticios.
 // Uso: BASE=http://localhost:8111 node pruebas/e2e_principal.cjs [recorrido…]    (sin nombres, todos)
 //   TODAS=1            las 90 herramientas en vez de 2 por app (tarda cerca de 1 min más)
@@ -423,6 +423,40 @@ recorridos.acceso = async ({ p, ok }) => {
     await p.click('[data-pr="nueva"]'); await pausa(p, 250); await y('paciente nuevo'); await p.keyboard.press('Escape'); await pausa(p, 150); await paciente(p, 'Rosa', 'Ficticia', 61, 74, 'sulfonamida'); await y('consulta'); await p.click('#pr-consulta .pr-esp'); await pausa(p, 250); await y('cambiar'); await p.keyboard.press('Escape'); await pausa(p, 150); await p.click('[data-pr="c-atras"]'); await pausa(p, 150);
     for (const t of ['pacientes', 'estudio', 'mas']) { await p.click(`.pr-nav [data-tab="${t}"]`); await pausa(p, 150); await y(t); } ok(`Nombres, tamaños, contraste y ancho en ${tema === 'dark' ? 'oscuro' : 'claro'}`, !L.length, L.slice(0, 6));
   }
+};
+
+recorridos.escritorio = async ({ p, ok }) => {
+  await p.setViewportSize({ width: 1440, height: 900 });
+  await p.goto(BASE + '/'); await pausa(p, 500);
+  const hub2 = await p.evaluate(() => {
+    const h = document.querySelector('#hub-casa h3').getBoundingClientRect(), r = document.querySelector('#hub-casa .casa-roles').getBoundingClientRect();
+    return { dosCols: r.left > h.right + 16, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
+  });
+  ok('Escritorio 1440 px: primera visita del Hub en 2 columnas sin desbordamiento', hub2.dosCols && hub2.overflow, hub2);
+  await registra(p, 'residente', 'tyo', 'Dra. Sofía Márquez', '1234567');
+  await paciente(p, 'Juan', 'Ficticio Lara', 45, 80, 'betalactamico_penicilina');
+  const cons = await p.evaluate(() => {
+    const m = document.querySelector('.pr-c-main').getBoundingClientRect(), s = document.getElementById('pr-c-esp').getBoundingClientRect();
+    return { dosCols: s.left > m.right + 10, altoNota: document.getElementById('pr-nota').getBoundingClientRect().height, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
+  });
+  ok('Escritorio 1440 px: Consulta en 2 columnas (nota amplia a la izquierda, especialidad a la derecha)', cons.dosCols && cons.altoNota >= 200 && cons.overflow, cons);
+  await p.click('[data-pr="c-atras"]'); await pausa(p, 200);
+  const ini = await p.evaluate(() => {
+    const nav = document.querySelector('.pr-nav-brand').getBoundingClientRect(), main = document.querySelector('.pr-ini-main').getBoundingClientRect(), side = document.querySelector('.pr-ini-side').getBoundingClientRect();
+    return { marcaNav: nav.height > 20, dosCols: side.left > main.right + 10, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
+  });
+  ok('Escritorio 1440 px: barra lateral con R de Esculapio e Inicio en 2 columnas', ini.marcaNav && ini.dosCols && ini.overflow, ini);
+  await p.click('.pr-nav [data-tab="estudio"]'); await pausa(p, 150);
+  const est = await p.evaluate(() => {
+    const h = document.querySelector('.pr-est-hero').getBoundingClientRect(), l = document.querySelector('#pr-estudio .pr-lista').getBoundingClientRect();
+    return { dosCols: l.left > h.right + 10, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
+  });
+  await p.click('.pr-nav [data-tab="mas"]'); await pausa(p, 150);
+  const mas = await p.evaluate(() => {
+    const ls = [...document.querySelectorAll('#pr-mas .pr-lista')].map((e) => e.getBoundingClientRect());
+    return { dosCols: ls.length === 2 && ls[1].left > ls[0].right + 10, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
+  });
+  ok('Escritorio 1440 px: Estudio y Más en 2 columnas sin desbordamiento', est.dosCols && est.overflow && mas.dosCols && mas.overflow, { est, mas });
 };
 
 /* Las 15 apps: cada herramienta queda a la vista, sin errores. Se reparten en tres médicos para no tardar */

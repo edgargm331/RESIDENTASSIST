@@ -1,4 +1,4 @@
-# Página principal (Recetario v1.70 + Hub v0.44)
+# Página principal (Recetario v1.71 + Hub v0.45)
 
 **Qué pidió el médico (24 y 25 dic 2026):** una página principal hecha con el Recetario, que pida registrarse y decir si eres médico general, residente o estudiante; con el Expediente a la mano y la app de tu especialidad ahí mismo, que se pueda cambiar cuando quieras, «de una manera fluida y sin trabas»; y simplificarla para usuarios nuevos sin perder funcionalidad ni calidad. Vio la maqueta y respondió «IMPLEMENTALO».
 

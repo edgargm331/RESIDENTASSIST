@@ -170,13 +170,17 @@ body.pr-on .nav-bar:not(.pr-nav), body.pr-reg .nav-bar { display: none; }
 body.pr-on.pr-abierta .pr-nav { display: grid; }
 body.pr-on .pr-nav img { width: 24px; height: 24px; margin: -2px 0; border-radius: 7px; display: block; }
 body.pr-on:not(.dark) .pr-nav {
-  background: rgba(255, 255, 255, 0.94); border-color: var(--line-2);
+  background: rgba(255, 255, 255, 0.96); border-color: var(--line-2);
   box-shadow: 0 10px 30px rgba(40, 30, 15, 0.12), 0 1px 2px rgba(40, 30, 15, 0.06);
 }
 body.pr-on:not(.dark) .pr-nav .nav-btn { color: var(--muted); }
 body.pr-on:not(.dark) .pr-nav .nav-btn:hover { color: var(--text); background: var(--tint-1); }
 body.pr-on:not(.dark) .pr-nav .nav-btn.active { color: var(--gold-text); background: var(--gold-soft); box-shadow: none; }
-body.pr-on.dark .pr-nav { background: rgba(18, 17, 19, 0.94); border-color: rgba(255, 255, 255, 0.09); }
+body.pr-on.dark .pr-nav { background: rgba(18, 17, 19, 0.96); border-color: rgba(255, 255, 255, 0.09); }
+.pr-nav-brand, .pr-nav-foot { display: none; }
+.pr-ini-top, .pr-ini-grid, .pr-ini-main, .pr-ini-side, .pr-side-box, .pr-est-grid, .pr-mas-grid, .pr-px-bar, .pr-c-grid, .pr-c-main, .pr-c-actions { display: flex; flex-direction: column; gap: 12px; }
+.pr-ini-grid, .pr-ini-main, .pr-ini-side, .pr-est-grid, .pr-mas-grid { gap: 14px; }
+.pr-est-hero > .pr-h3, .pr-est-hero > .pr-mut { display: none; }
 body.pr-on #vault-unlock-card { margin-top: 6vh; }
 body.pr-on #btn-exp-nota, body.pr-on #exp-atender-app { display: none; }
 /* Estudiante: se quita lo que necesita cédula (recetar, consentir, referir) y lo del consultorio */
@@ -294,23 +298,73 @@ body.pr-on #pr-panel { display: flex; }
   .pr-hero-act .pr-cta { height: 100%; min-height: 70px; border-radius: 20px; }
 }
 
-/* ---------- Computadora: menú a la izquierda y lienzo proporcionado ---------- */
+/* ---------- Computadora: barra lateral con marca y espacio de trabajo a dos columnas ---------- */
 @media (min-width: 960px) {
   body.pr-reg { padding-left: 0; }
   body.pr-on:not(.pr-abierta) { padding-left: 0; }
-  body.pr-on.pr-abierta .app-header-in, body.pr-on.pr-abierta main { max-width: 780px; width: 100%; margin-left: auto; margin-right: auto; }
-  body.pr-on.pr-abierta main { padding-bottom: 48px; }
-  body.pr-on.pr-abierta .pr-nav { display: flex; width: 232px; }
-  body.pr-on .pr-nav::before { content: "Resident Assist"; font: 600 19px/1.2 var(--font-display); letter-spacing: -0.014em; text-transform: none; color: #f3efe6; }
-  body.pr-on:not(.dark) .pr-nav::before { color: var(--text); border-bottom-color: var(--line); }
+  body.pr-reg .app-header-in, body.pr-on:not(.pr-abierta) .app-header-in { max-width: 1120px; width: 100%; margin: 0 auto; }
+  body.pr-reg .pr-registro { max-width: 580px; margin: 28px auto 48px; }
+  body.pr-reg .pr-registro:has(.pr-rej) { max-width: 660px; }
+  body.pr-reg .pr-registro > div { padding: 36px 40px 38px; border: 1px solid var(--line); border-radius: 28px; background: var(--card); box-shadow: var(--pr-elev-hi); }
+  body.pr-on:not(.pr-abierta) #vault-unlock-card { margin-top: 9vh; }
+  body.pr-on:not(.pr-abierta) .pr-afuera { justify-content: center; }
+  body.pr-on.pr-abierta .app-header { background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.pr-on.pr-abierta .app-header-in { max-width: 1120px; width: 100%; margin: 0 auto; padding-top: 16px; padding-bottom: 6px; }
+  body.pr-on.pr-abierta main { max-width: 1120px; width: 100%; margin-left: auto; margin-right: auto; padding-top: 10px; padding-bottom: 52px; }
+  body.pr-on.pr-abierta .pr-nav { display: flex; width: 236px; padding: 18px 14px; }
+  body.pr-on .pr-nav::before { content: none; display: none; }
+  .pr-nav-brand {
+    display: flex; align-items: center; gap: 11px; padding: 4px 10px 16px; margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pr-nav-brand svg { height: 28px; width: 22px; flex: none; }
+  .pr-nav-brand path:first-child { fill: var(--text); }
+  .pr-nav-brand path:last-child { fill: var(--gold); }
+  .pr-nav-brand b { display: block; font: 600 18.5px/1.1 var(--font-display); letter-spacing: -0.016em; color: var(--text); }
+  .pr-nav-brand small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .pr-nav-foot {
+    display: block; margin-top: auto; padding: 14px 10px 2px; border-top: 1px solid var(--line);
+    font-size: 12px; line-height: 1.4; color: var(--muted);
+  }
   .pr-h2 { font-size: 36px; }
-  .pr-ini { gap: 16px; }
+  .pr-ini { gap: 18px; }
+  .pr-ini-top { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .pr-ini-top .pr-busca { width: 340px; flex: none; }
+  .pr-px-bar { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+  .pr-px-bar .pr-sec { flex: none; gap: 16px; align-items: center; }
+  .pr-px-bar .pr-search-wrap { width: 340px; max-width: 100%; }
+  .pr-est-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.25fr); gap: 20px; align-items: start; }
+  .pr-est-hero { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--pr-elev-hi); }
+  .pr-est-hero > .pr-h3 { display: block; font-size: 24px; }
+  .pr-est-hero > .pr-mut { display: block; font-size: 14.5px; line-height: 1.5; }
+  .pr-est-hero .pr-cta { margin-top: 6px; }
+  .pr-mas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
   .pr-herr { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .pr-rej { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .pr-capa .pr-cuerpo { padding-left: max(28px, calc((100% - 740px) / 2)); padding-right: max(28px, calc((100% - 740px) / 2)); }
+  .pr-rej { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 8px; }
+  .pr-tira { padding-left: 20px; padding-right: 20px; }
+  #pr-c-tira { padding-left: max(28px, calc((100% - 1120px) / 2)); padding-right: max(28px, calc((100% - 1120px) / 2)); }
+  .pr-capa .pr-cuerpo { padding: 22px max(28px, calc((100% - 1120px) / 2)) 44px; }
+  .pr-c-grid { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.92fr); gap: 24px; align-items: start; }
+  .pr-c-main { grid-column: 1; grid-row: 1; gap: 14px; }
+  #pr-c-esp { grid-column: 2; grid-row: 1; position: sticky; top: 0; }
+  #pr-c-esp .pr-herr-sm { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #pr-nota { min-height: 220px; }
+  #pr-plan { min-height: 108px !important; }
+  .pr-c-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; align-items: stretch; }
+  .pr-c-actions .pr-mut { grid-column: 1 / -1; }
   .pr-velo { align-items: center; padding: 28px; }
   .pr-hoja { border-bottom: 1px solid var(--line-2); border-radius: 28px; padding: 24px 26px 26px; }
   .pr-hoja::before { display: none; }
+}
+@media (min-width: 1120px) {
+  .pr-ini-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.95fr); gap: 22px; align-items: start; }
+  .pr-side-box { padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--pr-elev); gap: 12px; }
+  .pr-side-box .pr-sec { margin: 0; }
+  .pr-side-box .pr-herr { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); margin: 0 -18px -16px; }
+  .pr-side-box .pr-herr button { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; padding: 11px 16px 11px 18px; min-height: 54px; }
+  .pr-side-box .pr-herr button:first-child { border-top: 0; }
+  .pr-side-box .pr-herr button:last-child { border-radius: 0 0 21px 21px; }
+  .pr-side-box .pr-herr button:hover { background: var(--tint-1); }
 }
 
 /* v1.69 · Para qué sirve cada herramienta, debajo de su nombre */

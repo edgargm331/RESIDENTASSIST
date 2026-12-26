@@ -249,8 +249,10 @@
     $("pr-nav").dataset.f = f;
     const act = (document.querySelector(".tab-pane.active") || {}).id || "tab-inicio";
     const b = (tab, icn, txt) => '<button type="button" class="nav-btn' + (act === "tab-" + tab ? " active" : "") + '" data-tab="' + tab + '" data-pr="tab">' + icn + txt + "</button>";
-    $("pr-nav").innerHTML = b("inicio", ic("i-home"), "Inicio") + b("pacientes", ic("i-users"), "Pacientes") +
-      '<button type="button" class="nav-btn" data-pr="app">' + icono(f) + esc(corto) + "</button>" + b("estudio", ic("pr-i-libro"), "Estudio") + b("mas", ic("pr-i-mas"), "Más");
+    $("pr-nav").innerHTML = '<div class="pr-nav-brand" aria-hidden="true">' + SIMBOLO + '<span><b>Resident Assist</b><small>Tu página principal</small></span></div>' +
+      b("inicio", ic("i-home"), "Inicio") + b("pacientes", ic("i-users"), "Pacientes") +
+      '<button type="button" class="nav-btn" data-pr="app">' + icono(f) + esc(corto) + "</button>" + b("estudio", ic("pr-i-libro"), "Estudio") + b("mas", ic("pr-i-mas"), "Más") +
+      '<div class="pr-nav-foot" aria-hidden="true">Cifrado local · Sin internet</div>';
   }
   function ve(tab) {
     S.base.setTab(tab);
@@ -304,27 +306,30 @@
   }
   function pintaInicio() {
     const B = S.base, r = rol(), e = esp(), nom = nombreCorto(B.medico().nombre), h = new Date().getHours(), guia = guiaInicioHtml(e);
-    let x = "";
+    let top = "", izq = "", der = "";
     if (r === "estudiante") {
       const pila = String(B.medico().nombre || "").replace(/^(dra?|lic)\b\.?\s*/i, "").split(" ")[0];
-      x = '<h2 class="pr-h2">Hola' + (pila ? ", " + esc(pila) : "") + '.</h2><div class="pr-hero-act"><button type="button" class="btn btn-primary pr-cta" data-pr="pag" data-k="las5">Haz las 5 de hoy</button>' + appCardHtml(e) + "</div>" + guia + pendientesHtml() +
+      top = '<div class="pr-ini-top"><div class="pr-greet"><h2 class="pr-h2">Hola' + (pila ? ", " + esc(pila) : "") + ".</h2></div></div>";
+      izq = '<div class="pr-hero-act"><button type="button" class="btn btn-primary pr-cta" data-pr="pag" data-k="las5">Haz las 5 de hoy</button>' + appCardHtml(e) + "</div>" + guia + pendientesHtml() +
         '<div class="pr-sec"><h3 class="pr-h3">' + tituloExp() + '</h3><button type="button" class="pr-liga" data-pr="tab" data-tab="pacientes">Ver todos</button></div>' + (listaPx(3) || vacio()) +
-        '<p class="pr-mut pr-chico">Casos ficticios para practicar tu historia clínica y tu nota. No captures pacientes reales.</p>' +
-        '<div class="pr-sec"><h3 class="pr-h3">Para estudiar ' + ES[e][0] + '</h3></div><div class="pr-herr"><button type="button" data-pr="pag" data-k="enarm"><span>ENARM: bloque de 10</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + '</span></button><button type="button" data-pr="pag" data-k="study"><span>Temas y videoclases</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button></div>";
+        '<p class="pr-mut pr-chico">Casos ficticios para practicar tu historia clínica y tu nota. No captures pacientes reales.</p>';
+      der = '<div class="pr-side-box"><div class="pr-sec"><h3 class="pr-h3">Para estudiar ' + ES[e][0] + '</h3></div><div class="pr-herr"><button type="button" data-pr="pag" data-k="enarm"><span>ENARM: bloque de 10</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + '</span></button><button type="button" data-pr="pag" data-k="study"><span>Temas y videoclases</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button></div></div>";
     } else {
       const citas = r === "general" ? B.citasHoy() : [], g = r === "residente" ? guardiaTxt() : "", hayPx = B.pacientes().length > 0;
-      x = '<div class="pr-greet"><h2 class="pr-h2">' + saludo(h) + (nom ? ", " + esc(nom) : "") + "</h2>";
-      if (r === "residente") x += '<button type="button" class="pr-guardia-pill" data-pr="pag" data-k="ritmo">' + ic("i-cal") + "<span>" + esc(g || "Agrega tus guardias") + '</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
-      x += '</div><div class="pr-hero-act"><button type="button" class="btn btn-primary pr-cta" data-pr="nueva">Nueva consulta</button>' + appCardHtml(e) + '</div><button type="button" class="pr-busca" data-pr="buscar">' + ic("pr-i-lupa") + "Paciente, problema o medicamento</button>" + guia + pendientesHtml();
-      if (r === "general") x += '<div class="pr-sec"><h3 class="pr-h3">Hoy</h3><button type="button" class="pr-liga" data-pr="agenda">Ver agenda</button></div>';
-      if (r === "general" && citas.length) x += '<div class="pr-lista">' + citas.slice(0, 8).map((c) => {
+      top = '<div class="pr-ini-top"><div class="pr-greet"><h2 class="pr-h2">' + saludo(h) + (nom ? ", " + esc(nom) : "") + "</h2>" +
+        (r === "residente" ? '<button type="button" class="pr-guardia-pill" data-pr="pag" data-k="ritmo">' + ic("i-cal") + "<span>" + esc(g || "Agrega tus guardias") + '</span><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>" : "") +
+        '</div><button type="button" class="pr-busca" data-pr="buscar">' + ic("pr-i-lupa") + "Paciente, problema o medicamento</button></div>";
+      izq = '<div class="pr-hero-act"><button type="button" class="btn btn-primary pr-cta" data-pr="nueva">Nueva consulta</button>' + appCardHtml(e) + "</div>" + guia + pendientesHtml();
+      if (r === "general") izq += '<div class="pr-sec"><h3 class="pr-h3">Hoy</h3><button type="button" class="pr-liga" data-pr="agenda">Ver agenda</button></div>';
+      if (r === "general" && citas.length) izq += '<div class="pr-lista">' + citas.slice(0, 8).map((c) => {
         const p = B.pacientes().find((y) => y.id === c.pacienteId);
         return p ? filaPx(p, c.hora, c.motivo || "Consulta") : '<button type="button" class="pr-fila" data-pr="cita" data-id="' + esc(c.id) + '"><span class="pr-hora">' + esc(c.hora) + "</span><div><b>" + esc(B.nombreCita(c)) + '</b><span class="pr-l2">' + esc(c.motivo || "Consulta") + "</span></div></button>";
       }).join("") + "</div>";
-      else if (r === "general") x += '<p class="pr-mut">No tienes citas para hoy.</p>';
-      if ((r === "residente" || !citas.length) && (hayPx || !guia)) x += '<div class="pr-sec"><h3 class="pr-h3">' + (r === "residente" ? "Tus pacientes" : "Pacientes recientes") + "</h3>" + (hayPx ? '<button type="button" class="pr-liga" data-pr="tab" data-tab="pacientes">Ver todos</button>' : "") + "</div>" + (listaPx(r === "residente" ? 6 : 4) || vacio());
+      else if (r === "general") izq += '<p class="pr-mut">No tienes citas para hoy.</p>';
+      if ((r === "residente" || !citas.length) && (hayPx || !guia)) izq += '<div class="pr-sec"><h3 class="pr-h3">' + (r === "residente" ? "Tus pacientes" : "Pacientes recientes") + "</h3>" + (hayPx ? '<button type="button" class="pr-liga" data-pr="tab" data-tab="pacientes">Ver todos</button>' : "") + "</div>" + (listaPx(r === "residente" ? 6 : 4) || vacio());
     }
-    x += '<div class="pr-sec"><h3 class="pr-h3">En ' + ES[e][1] + '</h3><button type="button" class="pr-liga" data-pr="app">Abrir completa</button></div>' + herrHtml(e);
+    der += '<div class="pr-side-box"><div class="pr-sec"><h3 class="pr-h3">En ' + ES[e][1] + '</h3><button type="button" class="pr-liga" data-pr="app">Abrir completa</button></div>' + herrHtml(e) + "</div>";
+    const x = top + '<div class="pr-ini-grid"><div class="pr-ini-main">' + izq + '</div><div class="pr-ini-side">' + der + "</div></div>";
     if (x !== S.firma) { S.firma = x; $("pr-inicio").innerHTML = x; }
   }
   const vacio = () => '<div class="pr-lista"><p class="pr-vacio pr-mut">' + (esEstudiante() ? "Aquí van tus casos de práctica." : "Aquí van a aparecer tus pacientes. Toca «Nueva consulta» para registrar al primero.") + "</p></div>";
@@ -333,7 +338,7 @@
     const host = $("pr-pacientes"), B = S.base;
     if (!host) return;
     if (!host.firstChild) {
-      host.innerHTML = '<div class="pr-sec" style="margin-top:0"><h2 class="pr-h2" id="pr-px-t"></h2><button type="button" class="btn btn-secondary btn-sm" data-pr="nuevo">' + ic("i-plus") + ' Paciente</button></div><div class="pr-search-wrap">' + ic("pr-i-lupa") + '<input type="text" id="pr-px-q" placeholder="Buscar paciente" aria-label="Buscar paciente" autocomplete="off"></div><div id="pr-px-l"></div>';
+      host.innerHTML = '<div class="pr-px-bar"><div class="pr-sec" style="margin-top:0"><h2 class="pr-h2" id="pr-px-t"></h2><button type="button" class="btn btn-secondary btn-sm" data-pr="nuevo">' + ic("i-plus") + ' Paciente</button></div><div class="pr-search-wrap">' + ic("pr-i-lupa") + '<input type="text" id="pr-px-q" placeholder="Buscar paciente" aria-label="Buscar paciente" autocomplete="off"></div></div><div id="pr-px-l"></div>';
       $("pr-px-q").addEventListener("input", pintaPacientes);
     }
     $("pr-px-t").textContent = tituloExp();
@@ -345,8 +350,8 @@
     if (h.dataset.f === esp()) return;
     h.dataset.f = esp();
     const fila = (k, sub) => '<button type="button" class="pr-fila" data-pr="pag" data-k="' + k + '">' + icono(ESTUDIO[k][3]) + "<div><b>" + ESTUDIO[k][0] + '</b><span class="pr-l2">' + sub + '</span></div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
-    h.innerHTML = '<h2 class="pr-h2">Estudio</h2><button type="button" class="btn btn-primary pr-cta" data-pr="pag" data-k="las5">Haz las 5 de hoy</button><div class="pr-lista">' +
-      fila("enarm", ESTUDIO.enarm[1]) + fila("study", "Temas y videoclases de " + ES[esp()][0]) + fila("ritmo", ESTUDIO.ritmo[1]) + "</div>";
+    h.innerHTML = '<h2 class="pr-h2">Estudio</h2><div class="pr-est-grid"><div class="pr-est-hero"><h3 class="pr-h3">Las 5 de hoy</h3><p class="pr-mut">Cinco preguntas tipo ENARM con explicación inmediata, listas en menos de 3 minutos.</p><button type="button" class="btn btn-primary pr-cta" data-pr="pag" data-k="las5">Haz las 5 de hoy</button></div><div class="pr-lista">' +
+      fila("enarm", ESTUDIO.enarm[1]) + fila("study", "Temas y videoclases de " + ES[esp()][0]) + fila("ritmo", ESTUDIO.ritmo[1]) + "</div></div>";
   }
   function pintaMas() {
     const r = rol(), claro = !document.body.classList.contains("dark"), f = r + claro, h = $("pr-mas");
@@ -354,12 +359,12 @@
     h.dataset.f = f;
     $("pr-mas-todo").firstChild.textContent = r === "estudiante" ? "Historia clínica, respaldo y seguridad" : "Todo el Recetario: documentos, respaldo y seguridad";
     const fila = (a, icn, t, s) => '<button type="button" class="pr-fila" ' + a + '><span class="pr-ini-px">' + ic(icn) + "</span><div><b>" + t + "</b>" + (s ? '<span class="pr-l2">' + s + "</span>" : "") + '</div><span class="pr-chev" aria-hidden="true">' + ic("pr-i-chev") + "</span></button>";
-    h.innerHTML = '<h2 class="pr-h2">Más</h2><div class="pr-lista">' +
+    h.innerHTML = '<h2 class="pr-h2">Más</h2><div class="pr-mas-grid"><div class="pr-lista">' +
       (r === "estudiante" ? "" : fila('data-pr="tab" data-tab="receta"', "i-rx", "Nueva receta", "Catálogo, plantillas y PDF") + fila('data-pr="tab" data-tab="historial"', "i-hist", "Recetas y documentos", "Todo lo que has emitido") + fila('data-pr="agenda"', "i-cal", "Agenda", "") + fila('data-pr="caja"', "i-pdf", "Caja del consultorio", "")) +
       fila('data-pr="pag" data-k="apps"', "i-home", "Todas las apps", "Las 21, por especialidad") + '</div><div class="pr-lista">' +
       fila('data-pr="perfil"', "i-user", "Mi perfil", r === "estudiante" ? "Nombre y cédula" : "Datos, firma, papel y pruebas") + fila('data-pr="quien-soy"', "i-users", "Quién soy", ROLES[r][0]) +
       fila('data-pr="guia"', "pr-i-libro", "Cómo funciona esta página", "Guía rápida en 3 pasos") +
-      fila('data-pr="tema"', "i-sun", claro ? "Usar tema oscuro" : "Usar tema claro", "") + fila('data-pr="cerrar"', "i-lock", "Cerrar sesión", "") + "</div>";
+      fila('data-pr="tema"', "i-sun", claro ? "Usar tema oscuro" : "Usar tema claro", "") + fila('data-pr="cerrar"', "i-lock", "Cerrar sesión", "") + "</div></div>";
   }
 
   /* ==================================================== Capas y botón «atrás» del teléfono */
@@ -575,10 +580,10 @@
     const c = S.consulta, el = $("pr-consulta");
     if (!c) return;
     if (soloEsp && $("pr-c-esp")) { $("pr-c-esp").innerHTML = consultaEsp(); return; }
-    el.innerHTML = '<div class="pr-tira" id="pr-c-tira"></div><div class="pr-cuerpo"><div id="pr-c-esp" class="pr-pane">' + consultaEsp() + '</div><div class="pr-sec"><h3 class="pr-h3">Nota de hoy</h3><button type="button" class="pr-liga" data-pr="completa">Nota completa (signos, SOAP)</button></div>' +
+    el.innerHTML = '<div class="pr-tira" id="pr-c-tira"></div><div class="pr-cuerpo"><div class="pr-c-grid"><div id="pr-c-esp" class="pr-pane">' + consultaEsp() + '</div><div class="pr-c-main"><div class="pr-sec" style="margin-top:0"><h3 class="pr-h3">Nota de hoy</h3><button type="button" class="pr-liga" data-pr="completa">Nota completa (signos, SOAP)</button></div>' +
       '<textarea id="pr-nota" aria-label="Nota de hoy" placeholder="Motivo de consulta, evolución y exploración"></textarea><div id="pr-c-extra"></div>' +
       '<label class="pr-campo" style="margin-top:0"><span>Diagnóstico</span><input type="text" id="pr-dx" placeholder="Escribe para buscar código CIE-10" autocomplete="off"></label><input type="hidden" id="pr-cie10"><label class="pr-campo" style="margin-top:0"><span>Plan</span><textarea id="pr-plan" placeholder="Indicaciones, tratamiento y datos de alarma" style="min-height:76px"></textarea></label>' +
-      '<p class="pr-error" id="pr-c-error" role="alert" hidden></p><button type="button" class="btn btn-primary pr-cta" data-pr="guardar">Guardar en el expediente</button>' + (dePractica(c.pxId) ? '<p class="pr-mut pr-chico">Es un caso de práctica: la nota queda marcada así.</p>' : '<button type="button" class="btn btn-secondary" data-pr="guardar-rx">Guardar y recetar</button>') + "</div>";
+      '<p class="pr-error" id="pr-c-error" role="alert" hidden></p><div class="pr-c-actions"><button type="button" class="btn btn-primary pr-cta" data-pr="guardar">Guardar en el expediente</button>' + (dePractica(c.pxId) ? '<p class="pr-mut pr-chico">Es un caso de práctica: la nota queda marcada así.</p>' : '<button type="button" class="btn btn-secondary" data-pr="guardar-rx">Guardar y recetar</button>') + "</div></div></div></div>";
     pintaTira();
     $("pr-nota").value = c.nota; $("pr-dx").value = c.dx; $("pr-cie10").value = c.cie10; $("pr-plan").value = c.plan;
     pintaExtra();

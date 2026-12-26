@@ -686,6 +686,16 @@
       .hub-casa[data-modo="registro"] > .casa-registro { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 24px; }
       .hub-casa[data-modo="registro"] > .casa-registro h3, .hub-casa[data-modo="registro"] > .casa-registro p, .hub-casa[data-modo="registro"] > .casa-registro .casa-no { grid-column: 1; }
       .hub-casa[data-modo="registro"] > .casa-registro .casa-roles { grid-column: 2; grid-row: 1 / 4; min-width: 390px; }
+      html[data-nuevo] .hub-casa[data-modo="registro"] { padding: 36px 24px 48px; }
+      html[data-nuevo] .hub-casa[data-modo="registro"] > .casa-registro { max-width: 980px; grid-template-columns: minmax(0, 1fr) minmax(380px, 440px); gap: 12px 56px; align-items: center; }
+      html[data-nuevo] .hub-casa[data-modo="registro"] > .casa-registro .casa-que { grid-column: 1; font-size: 15.5px; }
+      html[data-nuevo] .hub-casa[data-modo="registro"] > .casa-registro h3 { grid-column: 1; font-size: 54px; line-height: 1.02; letter-spacing: -0.028em; }
+      html[data-nuevo] .hub-casa[data-modo="registro"] > .casa-registro p:not(.casa-que) { grid-column: 1; font-size: 17px; line-height: 1.5; max-width: 34ch; }
+      html[data-nuevo] .hub-casa[data-modo="registro"] > .casa-registro .casa-no { grid-column: 1; margin-top: 8px; }
+      html[data-nuevo] .hub-casa[data-modo="registro"] > .casa-registro .casa-roles { grid-column: 2; grid-row: 1 / 5; min-width: 0; gap: 12px; margin-top: 0; }
+      html[data-nuevo] .casa-roles a { min-height: 88px; padding: 18px 22px; box-shadow: 0 2px 12px rgba(40, 30, 15, 0.05); transition: border-color 0.16s ease, transform 0.14s ease, background-color 0.15s ease; }
+      body.dark html[data-nuevo] .casa-roles a, html[data-nuevo] body.dark .casa-roles a { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+      html[data-nuevo] .casa-roles a:hover { transform: translateY(-1px); border-color: var(--gold-line); }
     }
     html[data-ra-dentro] .app-header { display: none; } /* la página principal ya tiene el suyo */
     .hub-welcome-bar {
@@ -1031,7 +1041,7 @@
       <div class="brand">
         <svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>
         <div class="brand-copy">
-          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.44</span></h1>
+          <h1><span class="brand-name">Resident Assist</span> <span class="ver-pill">v0.45</span></h1>
           <span class="domain-lbl" id="header-sub">Tu compañero de estudio y guardia</span>
         </div>
       </div>
@@ -1331,7 +1341,7 @@
   <footer class="site-foot">
     <div class="foot-grid">
       <div>
-        <div class="foot-brand"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>Resident Assist <span class="foot-ver">v0.44</span></div>
+        <div class="foot-brand"><svg class="brand-sym" aria-hidden="true"><use href="#ra-simbolo"/></svg>Resident Assist <span class="foot-ver">v0.45</span></div>
         <p class="foot-copy">Herramienta de apoyo clínico determinístico para residentes y médicos en México. No sustituye el juicio clínico ni los protocolos institucionales. Privacidad LFPDPPP: los datos de pacientes permanecen únicamente en este dispositivo.</p>
       </div>
       <div class="foot-links">
@@ -2326,13 +2336,13 @@
           id: "receta",
           name: "Recetario",
           appName: "Recetario",
-          version: "v1.70",
+          version: "v1.71",
           status: "live",
           group: "spec",
           href: "./apps/receta/",
           icon: "./apps/receta/icon.svg",
           desc: "Tu página principal: expediente, recetas y la app de tu especialidad en una sola pantalla. Recetario médico offline con inicio de sesión por PIN o Face ID/huella (todo cifrado en el teléfono), firma, logo, sello y marca de agua cifrados, exportación local HL7 FHIR R4 (Bundle/document), catálogo de 403 genéricos (sin dosis sugeridas), 222 plantillas por padecimiento en 15 especialidades (adulto y pediatría por peso), autocompletado CIE-10 OMS, alertas RIS art. 29–30 / R1 / PDE5 / doble anticoagulante, solicitud de estudios, hoja de referencia (NOM-004), resultados cifrados (LAB), agenda cifrada y PDF en el dispositivo. Sin IA.",
-          tags: ["HL7 FHIR R4 local", "Expediente Fase 1–4", "Consultorio Lite", "Alertas R1 · PDE5 · Anticoag.", "403 genéricos", "222 plantillas · 15 esp.", "CIE-10 offline", "188 pruebas"],
+          tags: ["HL7 FHIR R4 local", "Expediente Fase 1–4", "Consultorio Lite", "Alertas R1 · PDE5 · Anticoag.", "403 genéricos", "222 plantillas · 15 esp.", "CIE-10 offline", "189 pruebas"],
           keywords: ["recetario", "pagina principal", "registro", "expediente", "historia clinica", "nota evolucion", "soap", "nom-004", "receta", "prescripcion", "plantillas", "especialidades", "medicamentos", "cofepris", "controlados", "pdf", "ris", "alergias"]
         },
         {

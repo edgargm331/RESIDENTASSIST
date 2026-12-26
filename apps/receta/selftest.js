@@ -2213,6 +2213,10 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           const pide = [...document.querySelectorAll("script[src]")].map((x) => x.getAttribute("src")), antes = [...document.querySelectorAll('link[rel="preload"][as="script"]')].map((x) => x.getAttribute("href"));
           return antes.length === 10 && antes.every((x) => pide.includes(x)) && document.documentElement.dataset.pr !== "espera";
         });
+        t("189. v1.71 Escritorio refinado: estilos de 2 columnas para Inicio, Consulta, Estudio y Más, y marca en la barra lateral", () => {
+          const css = [...document.styleSheets].filter((sh) => /principal\.css/.test(sh.href || "")).flatMap((sh) => { try { return [...sh.cssRules].map((r) => r.cssText); } catch (_) { return []; } }).join(" ");
+          return !css || (/pr-ini-grid/.test(css) && /pr-c-grid/.test(css) && /pr-mas-grid/.test(css) && /pr-nav-brand/.test(css));
+        });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);
         $("selftest-output").innerHTML = fails.length === 0
