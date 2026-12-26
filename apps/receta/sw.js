@@ -1,13 +1,13 @@
-// sw.js — Service Worker Offline-First para Recetario v1.73 (residentassist.app/apps/receta/)
+// sw.js — Service Worker Offline-First para Recetario v1.74 (residentassist.app/apps/receta/)
 // Candado LFPDPPP: solo cachea activos estáticos del mismo origen por GET; CERO caché de API o POST.
 // La página se guarda como "./" y nunca como "./index.html": Cloudflare lo redirige y la instalación completa fallaba (v1.0 a v1.63).
 // Lo propio que cambia con cada versión se pide con ?v=<versión>: con internet, página y catálogo son siempre de la misma versión;
 // sin internet se abre el juego completo que quedó instalado. Al subir de versión cambian CACHE_NAME, V y los ?v= de index.html.
 
-const CACHE_NAME = "receta-assist-v1.73";
-const V = "?v=1.73";
+const CACHE_NAME = "receta-assist-v1.74";
+const V = "?v=1.74";
 // Huella de esos archivos (la revisa pruebas/sw-sin-internet.test.cjs). Si uno cambia, sube la versión: con la misma, el teléfono ya no lo pide.
-// catalogo.js c28ceeb6383e · plantillas.js 0a7fcc18e123 · selftest.js b77c57ff2aee · principal.js c1a64989880c · principal.css 98bac13afb11
+// catalogo.js c28ceeb6383e · plantillas.js 0a7fcc18e123 · selftest.js fb22aef6e3b9 · principal.js 9d47efa0de09 · principal.css 9cae84e22e1b
 const CACHE_PREFIX = "receta-assist-";
 const CORE_ASSETS = [
   "./",
@@ -25,7 +25,8 @@ const CORE_ASSETS = [
   "../../core/ra-sheet-1.0.js",
   "../../core/ra-ritmo-1.0.js",
   "../../core/ra-cloud-1.0.js",
-  "../../core/ra-qr-1.0.js"
+  "../../core/ra-qr-1.0.js",
+  "../../core/ra-captura-1.0.js"
 ];
 // Los íconos de las apps que se abren desde la página principal
 const ICONOS = ["mg", "pedi", "gyo", "mi", "cx", "tyo", "urg", "anest", "uci", "psiq", "geri", "orl", "oftalmo", "derma", "radio", "enarm", "study", "ritmo"].map((a) => "../" + a + "/icon.svg");

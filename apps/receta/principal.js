@@ -51,7 +51,7 @@
     { practica: true, nombres: "Elena", apellidos: "Caso de práctica 3", edad: 78, sexo: "F", peso: 58, talla: 152 }
   ];
 
-  const S = { base: null, abierta: false, pausa: false, armada: false, capas: [], escalones: 0, ignoraPop: 0, turno: Promise.resolve(), reg: { paso: 0, pintado: -1 }, oauth: null, accesos: null, abrirRespaldo: false, borradores: {}, consulta: null, marcos: {}, orden: [], panel: null, firma: "", invitado: false, retomar: null, vuelve: null, auto: false, tGuarda: 0 };
+  const S = { base: null, abierta: false, pausa: false, armada: false, capas: [], escalones: 0, ignoraPop: 0, turno: Promise.resolve(), reg: { paso: 0, pintado: -1 }, oauth: null, accesos: null, abrirRespaldo: false, borradores: {}, consulta: null, ingreso: null, marcos: {}, orden: [], panel: null, firma: "", invitado: false, retomar: null, vuelve: null, auto: false, tGuarda: 0 };
   const PROVS = { google: "Google", apple: "Apple", microsoft: "Microsoft" };
   const $ = (id) => document.getElementById(id);
   const lee = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
@@ -149,7 +149,9 @@
     const nav = crea('<nav class="nav-bar pr-nav" id="pr-nav" aria-label="Navegación principal"></nav>');
     document.querySelector(".nav-bar").after(nav);
     document.body.append(
+      crea('<button type="button" class="pr-fab no-print" id="pr-fab-ingreso" data-pr="ingreso" aria-label="Nuevo ingreso" title="Nuevo ingreso" aria-haspopup="dialog" aria-controls="pr-ingreso"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>'),
       crea('<div class="pr-capa" id="pr-consulta" role="dialog" aria-modal="true" aria-label="Consulta"></div>'),
+      crea('<div class="pr-capa" id="pr-ingreso" role="dialog" aria-modal="true" aria-label="Nuevo ingreso"></div>'),
       crea('<div class="pr-capa" id="pr-panel" role="dialog" aria-modal="true" aria-label="App de tu especialidad"><div class="pr-tira" id="pr-p-tira"></div><div class="pr-marcos" id="pr-marcos"></div></div>'),
       crea('<div class="pr-velo" id="pr-velo"><div class="pr-hoja" id="pr-hoja" role="dialog" aria-modal="true" aria-label="Opciones" tabindex="-1"></div></div>')
     );
@@ -369,7 +371,7 @@
   }
 
   /* ==================================================== Capas y botón «atrás» del teléfono */
-  const EL = { consulta: "pr-consulta", panel: "pr-panel", hoja: "pr-velo", exp: "modal-expediente" };
+  const EL = { consulta: "pr-consulta", ingreso: "pr-ingreso", panel: "pr-panel", hoja: "pr-velo", exp: "modal-expediente" };
   const enCapa = (n) => S.capas.some((c) => c.n === n);
   function abre(n) {
     if (enCapa(n)) return;
@@ -384,6 +386,7 @@
     if (i < 0) return;
     if (n === "panel") cerrandoPanel();
     if (n === "consulta") guardaYa();
+    if (n === "ingreso" && $("pr-ni-form")) S.ingreso = leeIngreso();
     const c = S.capas.splice(i, 1)[0];
     $(EL[n]).classList.remove(n === "exp" ? "open" : "abierta");
     if (n === "hoja") $("pr-hoja").innerHTML = "";
@@ -394,8 +397,9 @@
   }
   function capasListas() {
     const hay = S.capas.length > 0, alta = hay ? S.capas[S.capas.length - 1].n : "";
-    document.querySelectorAll(".app-header, main, .nav-bar").forEach((e) => { e.inert = hay; });
-    ["consulta", "panel"].forEach((n) => { $(EL[n]).inert = enCapa(n) ? alta !== n : true; });
+    document.body.classList.toggle("pr-con-capa", hay);
+    document.querySelectorAll(".app-header, main, .nav-bar, #pr-fab-ingreso").forEach((e) => { e.inert = hay; });
+    ["consulta", "ingreso", "panel"].forEach((n) => { $(EL[n]).inert = enCapa(n) ? alta !== n : true; });
     document.body.style.overflow = S.capas.some((c) => c.n !== "exp") ? "hidden" : "";
     clearTimeout(S.tHist); S.tHist = setTimeout(ajustaAtras, 0);
   }
@@ -1007,6 +1011,436 @@
     });
   }
 
+  /* ==================================================== v1.74 · Nuevo ingreso con (+) en la página principal */
+  const NI_CHIPS = {
+    pa: ["Inicio súbito", "Inicio insidioso", "Evolución progresiva", "Sin tratamientos previos", "Automedicación previa"],
+    qx: ["Niega quirúrgicos", "Niega traumáticos", "Niega transfusiones"],
+    ahf: ["Interrogados y negados", "DM2", "HAS", "Cardiopatía", "Cáncer"],
+    ef: ["Alerta, orientado", "Cardiopulmonar sin compromiso", "Abdomen blando, depresible", "Sin datos de irritación peritoneal", "Neurovascular distal íntegro"],
+    pron: ["Bueno para la vida y la función", "Bueno para la vida, reservado para la función", "Reservado a evolución", "Malo para la vida y la función"]
+  };
+  const NI_CRON = ["Niega", "DM2", "HAS", "Dislipidemia", "Asma / EPOC", "Cardiopatía", "ERC"];
+  const NI_EJ = {
+    pedi: "Mateo Ruiz 3 años 14.5 kg niega alergias crup leve",
+    gyo: "María López 28 años 38.4 SDG G2 P1 cama 3 niega alergias trabajo de parto",
+    tyo: "Rosa Pérez López 61 F 58 kg cama 4 alergia penicilina fractura de cadera derecha"
+  };
+  function mapAlergiasIngreso(r) {
+    const clases = [], extras = [];
+    if (!r || !r.alergias || r.alergias === "Negadas") return { estado: r && r.alergias === "Negadas" ? "niega" : "", clases, texto: "" };
+    const reglas = [
+      [/penicil|amoxic|ampicil|diclox|piperacil|betalact/, "betalactamico_penicilina"],
+      [/cefalosp|ceftriax|cefalex|cefotax|cefepim|cefazol/, "betalactamico_cefalosporina"],
+      [/sulfa|trimetoprim|\btmp\b|bactrim/, "sulfonamida"],
+      [/\baine|ibuprof|ketorol|naprox|diclofen|meloxic|celecox|indomet/, "aine"],
+      [/aspirin|\baas\b|salicil/, "salicilato"],
+      [/metamiz|dipiron|pirazol/, "pirazolona"],
+      [/tramad|morfin|opioid|codein|fentanil|bupren/, "opioide"],
+      [/macrol|azitrom|claritrom|eritrom/, "macrolido"],
+      [/ciprofl|levofl|moxifl|quinol/, "fluoroquinolona"],
+      [/tetracic|doxicic/, "tetraciclina"],
+      [/gentam|amikac|aminogluc/, "aminoglucosido"],
+      [/clindam|lincom/, "lincosamida"],
+      [/paracetam|acetamin/, "paracetamol"],
+      [/benzodiac|diazep|clonazep|lorazep|alprazol|midazol/, "benzodiacepina"],
+      [/estatin|atorvast|rosuvast|simvast/, "estatina"],
+      [/cortic|dexamet|prednis|hidrocort/, "corticoide"],
+      [/lidocain|bupivac|ropivac|mepivac/, "anestesico_amida"],
+      [/heparin|enoxap/, "heparina"]
+    ];
+    String(r.alergias).split(/[,;]+|\s+y\s+/i).map((x) => x.trim()).filter(Boolean).forEach((t) => {
+      const k = norm(t);
+      let peg = false;
+      reglas.forEach(([re, c]) => { if (re.test(k)) { if (!clases.includes(c)) clases.push(c); peg = true; } });
+      if (!peg) extras.push(t);
+    });
+    if (r.betalactamico && !clases.includes("betalactamico_penicilina")) clases.push("betalactamico_penicilina");
+    return { estado: "si", clases, texto: extras.join(", ") };
+  }
+  function validarIngreso(f) {
+    const err = [];
+    const nom = String(f.nombres || "").trim(), ape = String(f.apellidos || "").trim();
+    if (!nom || !ape) err.push({ campo: nom ? "pr-ni-ape" : "pr-ni-nom", msg: "Escribe nombre y apellidos del paciente." });
+    const rango = (val, min, max, id, nomC) => {
+      const s = String(val === undefined || val === null ? "" : val).trim();
+      if (!s) return;
+      const n = Number(s);
+      if (!Number.isFinite(n) || n < min || n > max) err.push({ campo: id, msg: nomC + " fuera de rango (" + min + "–" + max + ")." });
+    };
+    rango(f.edad, 0, f.edadUnidad === "m" ? 240 : 125, "pr-ni-edad", "Edad");
+    rango(f.peso, 0.3, 350, "pr-ni-peso", "Peso (kg)");
+    rango(f.talla, 25, 250, "pr-ni-talla", "Talla (cm)");
+    rango(f.fc, 20, 260, "pr-ni-fc", "FC");
+    rango(f.fr, 4, 90, "pr-ni-fr", "FR");
+    rango(f.temp, 30, 44, "pr-ni-temp", "Temperatura");
+    rango(f.spo2, 40, 100, "pr-ni-spo2", "SatO₂");
+    rango(f.glu, 15, 1500, "pr-ni-glu", "Glucosa");
+    if (String(f.ta || "").trim() && !/^\d{2,3}\s*\/\s*\d{2,3}$/.test(String(f.ta).trim())) err.push({ campo: "pr-ni-ta", msg: "Escribe la TA como 120/80." });
+    if (f.alergiaEstado === "si" && !(f.alergiasClases || []).length && !String(f.alergiasTexto || "").trim()) err.push({ campo: "pr-ni-al-txt", msg: "Marca o escribe a qué es alérgico." });
+    return err;
+  }
+  function armarHcIngreso(f, hoy, appId, alLista) {
+    const n = (v) => { const s = String(v === undefined || v === null ? "" : v).trim(); if (!s) return null; const x = Number(s); return Number.isFinite(x) ? x : null; };
+    const neg = !!f.negResto;
+    const est = (tiene, niega) => (tiene ? "positivo" : (niega || neg ? "negado" : "no interrogado"));
+    const alNombres = (f.alergiasClases || []).map((c) => { const x = (alLista || []).find((a) => a[0] === c); return x ? x[1] : c; });
+    if (String(f.alergiasTexto || "").trim()) alNombres.push(String(f.alergiasTexto).trim());
+    const alStr = alNombres.join(", ");
+    const alEst = f.alergiaEstado === "si" && alStr ? "positivo" : f.alergiaEstado === "niega" ? "negadas" : (neg ? "negadas" : "no interrogado");
+    const cron = (f.cronicas || []).filter((x) => x !== "Niega");
+    const cronNiega = (f.cronicas || []).includes("Niega") && !cron.length && !String(f.enfOtras || "").trim();
+    const enfTxt = cron.concat(String(f.enfOtras || "").trim() ? [String(f.enfOtras).trim()] : []).join("; ");
+    const qxTxt = String(f.qx || "").trim(), medsTxt = String(f.meds || "").trim(), ahfTxt = String(f.ahf || "").trim();
+    const tabTxt = String(f.tabaco || "").trim(), alcTxt = String(f.alcohol || "").trim();
+    const tabPos = !!tabTxt && !/^negad/i.test(tabTxt), alcPos = !!alcTxt && !/^negad/i.test(alcTxt);
+    const apnpTiene = tabPos || alcPos, apnpNiega = (!apnpTiene) && (/^negad/i.test(tabTxt) || /^negad/i.test(alcTxt));
+    const appTiene = !!(enfTxt || qxTxt || medsTxt || alEst === "positivo");
+    const appNiega = !appTiene && (cronNiega || alEst === "negadas");
+    const g = n(f.g), p = n(f.p), c = n(f.c), a = n(f.a);
+    const embTxt = f.sexo === "F" && f.embarazo && f.embarazo !== "no" ? (f.embarazo === "embarazo" ? "Embarazo actual" + (f.sdg ? " (" + f.sdg + " SDG)" : "") : "Lactancia") : "";
+    const agoTiene = f.sexo === "F" && (g !== null || p !== null || c !== null || a !== null || !!embTxt);
+    const agoEst = f.sexo === "M" ? "no aplica" : (agoTiene ? "positivo" : (f.embarazo === "no" || neg ? "negado" : "no interrogado"));
+    const paTexto = [f.pa, f.tratPrevios ? "Tratamientos previos: " + f.tratPrevios : ""].filter((x) => String(x || "").trim()).join("\n");
+    const paCompleto = [f.motivo, paTexto].filter((x) => String(x || "").trim()).join("\n");
+    const taRaw = String(f.ta || "").trim(), taM = taRaw.match(/^(\d{2,3})\s*\/\s*(\d{2,3})$/);
+    const pesoKg = n(f.peso), tallaCm = n(f.talla);
+    const imc = pesoKg && tallaCm && tallaCm >= 40 ? Math.round((pesoKg / ((tallaCm / 100) * (tallaCm / 100))) * 10) / 10 : null;
+    const exReg = [f.ef, f.efOk ? "Resto de exploración física sin alteraciones." : ""].filter((x) => String(x || "").trim()).join("\n");
+    const exTiene = !!(taRaw || n(f.fc) || n(f.fr) || n(f.temp) || n(f.spo2) || n(f.glu) || pesoKg || tallaCm || String(f.mental || "").trim() || exReg);
+    const sisEst = neg ? "negado" : "no interrogado", sis = {};
+    ["cardiovascular", "respiratorio", "digestivo", "genitourinario", "endocrino", "hematologico", "musculoesqueletico", "nervioso", "piel", "psiquico", "sentidos"].forEach((k) => { sis[k] = { estado: sisEst, texto: "" }; });
+    const dxTxt = String(f.dx || "").trim(), estTxt = String(f.estudios || "").trim(), planTxt = String(f.plan || "").trim(), pronTxt = String(f.pron || "").trim();
+    const edadVal = n(f.edad);
+    return {
+      identificacion: {
+        fnac: String(f.fechaNac || "").trim(),
+        edad: { valor: edadVal, unidad: f.edadUnidad === "m" ? "m" : "a" },
+        sexo: String(f.sexo || ""),
+        interrogatorio: String(f.interrogatorio || "directo"),
+        ocupacion: String(f.ocupacion || "").trim(),
+        extendida: null
+      },
+      ahf: { estado: /^interrogados y negados$/i.test(ahfTxt) ? "negado" : est(!!ahfTxt, false), items: [], texto: ahfTxt },
+      apnp: {
+        estado: est(apnpTiene, apnpNiega),
+        tabaquismo: { estado: tabTxt, cigDia: null, anios: null, it: null },
+        alcohol: { estado: alcPos ? "positivo" : (/^negad/i.test(alcTxt) ? "negado" : ""), texto: alcTxt },
+        sustancias: { estado: "", texto: "" },
+        vivienda: "", alimentacion: "", actividadFisica: "", inmunizaciones: "", zoonosis: "", texto: ""
+      },
+      app: {
+        estado: est(appTiene, appNiega),
+        cronicos: enfTxt ? [{ texto: enfTxt, cie10: { codigo: "", texto: "" }, desde: "", tratamiento: "" }] : [],
+        quirurgicos: qxTxt ? [{ texto: qxTxt, fecha: "", detalle: "" }] : [],
+        traumaticos: [], transfusionales: [], hospitalizaciones: [],
+        alergias: { estado: alEst, items: alEst === "positivo" ? alNombres.map((ag) => ({ agente: ag, reaccion: "", gravedad: "" })) : [] },
+        medicamentos: medsTxt ? [{ nombre: medsTxt, dosis: "", via: "", frecuencia: "" }] : [],
+        texto: ""
+      },
+      ago: { estado: agoEst, menarca: null, ritmo: "", fum: "", ivsa: null, g, p, c, a, e: null, mpf: "", citologia: "", mastografia: "", menopausia: null, texto: embTxt },
+      padecimientoActual: { inicio: "", texto: paCompleto },
+      sistemas: sis,
+      exploracion: {
+        signos: { taS: taM ? Number(taM[1]) : null, taD: taM ? Number(taM[2]) : null, fc: n(f.fc), fr: n(f.fr), temp_c: n(f.temp), spo2: n(f.spo2), glucosa_mgdl: n(f.glu), peso_kg: pesoKg, talla_cm: tallaCm, imc },
+        habitus: String(f.mental || "").trim(), cabeza: "", cuello: "", torax: "", abdomen: "", genitales: "", extremidades: "", neurologico: "", piel: ""
+      },
+      resultadosPrevios: estTxt ? [{ fecha: hoy, estudio: "Estudios de ingreso", resultado: estTxt }] : [],
+      diagnosticos: dxTxt ? [{ texto: dxTxt, cie10: { codigo: String(f.cie10 || "").trim(), texto: dxTxt }, tipo: "principal", certeza: "presuntivo" }] : [],
+      plan: { texto: planTxt, estudios: "", interconsultas: "", tratamiento: "" },
+      pronostico: { vida: "", funcion: "", texto: pronTxt },
+      estadoSecciones: {
+        padecimientoActual: paCompleto ? "positivo" : "no interrogado",
+        exploracion: exTiene ? "positivo" : "no interrogado",
+        resultadosPrevios: estTxt ? "positivo" : "no interrogado",
+        diagnosticos: dxTxt ? "positivo" : "no interrogado",
+        plan: planTxt ? "positivo" : "no interrogado",
+        pronostico: pronTxt ? "positivo" : "no interrogado"
+      },
+      extensiones: {
+        contacto: { fechaNac: String(f.fechaNac || "").trim(), ocupacion: String(f.ocupacion || "").trim() },
+        pa: { motivo: String(f.motivo || "").trim(), evolucion: "", texto: paTexto },
+        sistemasEstado: sisEst, sistemasNota: "", taTexto: taRaw, exRegional: exReg, dxRazonamiento: "",
+        ingreso: { cama: String(f.cama || "").trim(), servicio: String(f.servicio || "").trim(), especialidad: appId || "" }
+      }
+    };
+  }
+  function niChipsHtml(clave, destinoId) {
+    return '<div class="pr-ni-chips">' + NI_CHIPS[clave].map((txt) => '<button type="button" class="pr-ni-chip" data-pr="ni-chip" data-dst="' + destinoId + '" data-txt="' + esc(txt) + '" aria-pressed="false">' + esc(txt) + "</button>").join("") + "</div>";
+  }
+  function abrirIngreso() {
+    const B = S.base, e = esp(), el = $("pr-ingreso");
+    if (!B || !B.abierta() || !el) return;
+    const alBtn = (a) => '<button type="button" class="pill" data-pr="ni-al" data-al="' + a[0] + '" aria-pressed="false">' + esc(a[1]) + "</button>";
+    const alTop = B.alergias.slice(0, 4), alMas = B.alergias.slice(4);
+    const ej = NI_EJ[e] || "Rosa Pérez López 61 F 58 kg 155 cm cama 4 alergia penicilina neumonía";
+    const sub = (esEstudiante() ? "Caso de práctica · " : "") + "Historia clínica NOM-004 · " + ES[e][0];
+    el.innerHTML =
+      '<div class="pr-tira" id="pr-ni-tira">' +
+        '<button type="button" class="pr-volver" data-pr="ni-atras" aria-label="Volver">' + ic("i-back") + "<span>Volver</span></button>" +
+        '<div><b>Nuevo ingreso</b><span class="pr-chico pr-mut">' + esc(sub) + "</span></div>" +
+        '<button type="button" class="btn btn-secondary btn-sm" data-pr="ni-limpiar">Limpiar hoja</button>' +
+      "</div>" +
+      '<div class="pr-cuerpo"><form id="pr-ni-form" class="pr-ni-wrap" autocomplete="off" novalidate>' +
+        '<p class="pr-ni-intro">Captura al paciente nuevo y su <strong>Historia clínica NOM-004</strong> en una sola hoja. Queda <strong>cifrada solo en este equipo</strong>; nada va a la IA.</p>' +
+        '<div class="pr-ni-cap"><label for="pr-ni-cap-t">Escríbelo todo junto</label><textarea id="pr-ni-cap-t" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="' + esc(ej) + '"></textarea><p class="pr-ni-cap-r" id="pr-ni-cap-r" role="status" aria-live="polite">Escribe o dicta con el micrófono de tu teclado: abajo se llena solo. Revísalo y guarda.</p></div>' +
+
+        '<section class="pr-ni-sec"><h4>1. Paciente</h4>' +
+          '<div class="pr-ni-g2"><label class="pr-campo"><span>Nombre(s)</span><input type="text" id="pr-ni-nom" maxlength="80" placeholder="Rosa María"></label><label class="pr-campo"><span>Apellidos</span><input type="text" id="pr-ni-ape" maxlength="80" placeholder="Pérez López"></label></div>' +
+          '<div class="pr-ni-g2"><label class="pr-campo"><span>Edad</span><input type="number" id="pr-ni-edad" inputmode="numeric" min="0" max="240" step="1" placeholder="45"></label><label class="pr-campo"><span>Unidad</span><select id="pr-ni-euni"><option value="a">años</option><option value="m">meses</option></select></label></div>' +
+          '<div class="pr-ni-g2"><label class="pr-campo"><span>Sexo</span><select id="pr-ni-sexo"><option value="">Sin capturar</option><option value="F">Femenino</option><option value="M">Masculino</option></select></label><label class="pr-campo"><span>Cama / Exp.</span><input type="text" id="pr-ni-cama" maxlength="40" placeholder="Cama 14 / Exp. 004521"></label></div>' +
+          '<div class="pr-ni-g2"><label class="pr-campo"><span>Servicio</span><input type="text" id="pr-ni-serv" maxlength="60" placeholder="' + esc("Urgencias / Piso de " + ES[e][0]) + '"></label><label class="pr-campo"><span>Interrogatorio</span><select id="pr-ni-interr"><option value="directo">Directo</option><option value="indirecto">Indirecto</option><option value="mixto">Mixto</option></select></label></div>' +
+          '<div class="pr-ni-g2"><label class="pr-campo"><span>Fecha de nacimiento (opcional)</span><input type="date" id="pr-ni-fnac"></label><label class="pr-campo"><span>Ocupación</span><input type="text" id="pr-ni-ocup" maxlength="60" placeholder="Estudiante, comerciante…"></label></div>' +
+        "</section>" +
+
+        '<section class="pr-ni-sec"><h4>2. Motivo y padecimiento actual</h4>' +
+          '<label class="pr-campo"><span>Motivo de ingreso</span><input type="text" id="pr-ni-motivo" placeholder="Dolor abdominal, disnea, traumatismo…"></label>' +
+          '<div class="pr-campo"><label for="pr-ni-pa" style="display:block;margin-bottom:6px;font-size:13.5px;font-weight:550;color:var(--muted)">Padecimiento actual</label>' + niChipsHtml("pa", "pr-ni-pa") + '<textarea id="pr-ni-pa" placeholder="Inicio, evolución, síntomas acompañantes…"></textarea></div>' +
+          '<label class="pr-campo"><span>Tratamientos previos</span><input type="text" id="pr-ni-trat" placeholder="Automedicación o manejo previo al ingreso"></label>' +
+        "</section>" +
+
+        '<section class="pr-ni-sec"><h4>3. Antecedentes</h4>' +
+          '<label class="pr-campo"><span>Alergias (avisa al recetar)</span><select id="pr-ni-al-est"><option value="">Sin preguntar</option><option value="niega">Niega alergias</option><option value="si">Sí, es alérgico</option></select></label>' +
+          '<div id="pr-ni-al-det" class="hidden" style="display:flex;flex-direction:column;gap:10px">' +
+            '<div class="pr-campo"><span id="pr-ni-al-lbl">Alergias frecuentes</span><div class="pill-wrap" role="group" aria-labelledby="pr-ni-al-lbl">' + alTop.map(alBtn).join("") + "</div></div>" +
+            '<details class="pr-mas-al" style="margin-top:0"><summary>Otras ' + alMas.length + ' alergias (metamizol, macrólidos, látex…)</summary><div class="pill-wrap" style="margin-top:8px">' + alMas.map(alBtn).join("") + "</div></details>" +
+            '<label class="pr-campo"><span>¿A qué otra sustancia?</span><input type="text" id="pr-ni-al-txt" maxlength="120" placeholder="Ej. látex, mariscos, contraste"></label>' +
+          "</div>" +
+          '<div class="pr-campo"><span id="pr-ni-cron-lbl">Enfermedades crónicas</span><div class="pr-ni-chips" role="group" aria-labelledby="pr-ni-cron-lbl">' + NI_CRON.map((c) => '<button type="button" class="pr-ni-chip" data-pr="ni-cron" data-v="' + esc(c) + '" aria-pressed="false">' + esc(c) + "</button>").join("") + "</div></div>" +
+          '<label class="pr-campo"><span>Otras enfermedades</span><input type="text" id="pr-ni-enf-otras" maxlength="120" placeholder="Ej. hipotiroidismo, epilepsia"></label>' +
+          '<label class="pr-campo"><span>Medicamentos actuales</span><input type="text" id="pr-ni-meds" maxlength="200" placeholder="Ninguno / metformina 850 mg c/12 h"></label>' +
+          '<div class="pr-campo"><label for="pr-ni-qx" style="display:block;margin-bottom:6px;font-size:13.5px;font-weight:550;color:var(--muted)">Quirúrgicos, traumáticos y transfusiones</label>' + niChipsHtml("qx", "pr-ni-qx") + '<input type="text" id="pr-ni-qx" placeholder="Apendicectomía, fracturas previas…"></div>' +
+          '<div class="pr-campo"><label for="pr-ni-ahf" style="display:block;margin-bottom:6px;font-size:13.5px;font-weight:550;color:var(--muted)">Heredofamiliares</label>' + niChipsHtml("ahf", "pr-ni-ahf") + '<input type="text" id="pr-ni-ahf" placeholder="Madre con DM2, padre con HAS…"></div>' +
+          '<div class="pr-ni-g2"><label class="pr-campo"><span>Tabaquismo</span><select id="pr-ni-tab"><option value="">Sin preguntar</option><option value="Negado">Negado</option><option value="Activo">Activo</option><option value="Exfumador">Exfumador</option></select></label><label class="pr-campo"><span>Alcoholismo</span><select id="pr-ni-alc"><option value="">Sin preguntar</option><option value="Negado">Negado</option><option value="Ocasional">Ocasional</option><option value="Frecuente">Frecuente</option></select></label></div>' +
+          '<div id="pr-ni-emb-wrap" class="hidden" style="display:flex;flex-direction:column;gap:10px">' +
+            '<div class="pr-ni-g2"><label class="pr-campo"><span>Embarazo / lactancia</span><select id="pr-ni-emb"><option value="">Sin preguntar</option><option value="no">No</option><option value="embarazo">Embarazo</option><option value="lactancia">Lactancia</option></select></label><label class="pr-campo"><span>SDG (si aplica)</span><input type="text" id="pr-ni-sdg" maxlength="12" placeholder="38.4"></label></div>' +
+            '<div class="pr-ni-g4"><label class="pr-campo"><span>Gestas</span><input type="number" id="pr-ni-g" inputmode="numeric" min="0" max="25"></label><label class="pr-campo"><span>Partos</span><input type="number" id="pr-ni-p" inputmode="numeric" min="0" max="25"></label><label class="pr-campo"><span>Cesáreas</span><input type="number" id="pr-ni-c" inputmode="numeric" min="0" max="25"></label><label class="pr-campo"><span>Abortos</span><input type="number" id="pr-ni-a" inputmode="numeric" min="0" max="25"></label></div>' +
+          "</div>" +
+          '<label class="pr-ni-chk"><input type="checkbox" id="pr-ni-neg"><span>Lo que no anoté del interrogatorio: interrogado y negado</span></label>' +
+        "</section>" +
+
+        '<section class="pr-ni-sec"><h4>4. Signos vitales y somatometría</h4>' +
+          '<div class="pr-ni-g4">' +
+            '<label class="pr-campo"><span>TA (mmHg)</span><input type="text" id="pr-ni-ta" placeholder="120/80"></label>' +
+            '<label class="pr-campo"><span>FC (lpm)</span><input type="number" id="pr-ni-fc" inputmode="numeric" placeholder="78"></label>' +
+            '<label class="pr-campo"><span>FR (rpm)</span><input type="number" id="pr-ni-fr" inputmode="numeric" placeholder="18"></label>' +
+            '<label class="pr-campo"><span>Temp (°C)</span><input type="number" id="pr-ni-temp" inputmode="decimal" step="0.1" placeholder="36.6"></label>' +
+            '<label class="pr-campo"><span>SatO₂ (%)</span><input type="number" id="pr-ni-spo2" inputmode="numeric" placeholder="96"></label>' +
+            '<label class="pr-campo"><span>Glucosa (mg/dL)</span><input type="number" id="pr-ni-glu" inputmode="numeric" placeholder="102"></label>' +
+            '<label class="pr-campo"><span>Peso (kg)</span><input type="number" id="pr-ni-peso" inputmode="decimal" step="0.1" placeholder="70"></label>' +
+            '<label class="pr-campo"><span>Talla (cm)</span><input type="number" id="pr-ni-talla" inputmode="numeric" step="1" placeholder="170"></label>' +
+          "</div>" +
+          '<p class="pr-ni-imc" id="pr-ni-imc" hidden></p>' +
+          '<label class="pr-campo"><span>Estado de alerta / Glasgow</span><input type="text" id="pr-ni-mental" placeholder="Alerta, orientado, Glasgow 15/15"></label>' +
+        "</section>" +
+
+        '<section class="pr-ni-sec"><h4>5. Exploración física</h4>' +
+          '<div class="pr-campo"><label for="pr-ni-ef" style="display:block;margin-bottom:6px;font-size:13.5px;font-weight:550;color:var(--muted)">Hallazgos de exploración física</label>' + niChipsHtml("ef", "pr-ni-ef") + '<textarea id="pr-ni-ef" placeholder="Hallazgos relevantes de la exploración…"></textarea></div>' +
+          '<label class="pr-ni-chk"><input type="checkbox" id="pr-ni-ef-ok"><span>Resto de exploración física sin alteraciones</span></label>' +
+        "</section>" +
+
+        '<section class="pr-ni-sec"><h4>6. Estudios, diagnóstico y plan</h4>' +
+          '<label class="pr-campo"><span>Estudios de laboratorio y gabinete</span><textarea id="pr-ni-estudios" placeholder="Biometría, química, radiografía, ECG…"></textarea></label>' +
+          '<label class="pr-campo"><span>Diagnóstico de ingreso</span><input type="text" id="pr-ni-dx" placeholder="Escribe para buscar código CIE-10"></label><input type="hidden" id="pr-ni-cie10">' +
+          '<label class="pr-campo"><span>Plan e indicaciones</span><textarea id="pr-ni-plan" placeholder="Ayuno, soluciones, analgesia, estudios, interconsultas…"></textarea></label>' +
+          '<div class="pr-campo"><label for="pr-ni-pron" style="display:block;margin-bottom:6px;font-size:13.5px;font-weight:550;color:var(--muted)">Pronóstico</label>' + niChipsHtml("pron", "pr-ni-pron") + '<input type="text" id="pr-ni-pron" placeholder="Bueno para la vida, reservado para la función"></div>' +
+        "</section>" +
+      "</form></div>" +
+      '<div class="pr-ni-foot"><div class="pr-ni-foot-in">' +
+        '<p class="pr-error" id="pr-ni-error" role="alert" hidden></p>' +
+        '<div class="pr-ni-btns">' +
+          '<button type="button" class="btn btn-primary" id="pr-ni-save" data-pr="ni-guardar">Guardar ingreso</button>' +
+          '<button type="button" class="btn btn-secondary" id="pr-ni-save-app" data-pr="ni-guardar-app">Guardar y abrir ' + esc(ES[e][1]) + "</button>" +
+        "</div>" +
+      "</div></div>";
+
+    const limpiaErr = () => { const er = $("pr-ni-error"); if (er) { er.textContent = ""; er.hidden = true; } };
+    const syncCond = () => {
+      const esAl = $("pr-ni-al-est").value === "si";
+      $("pr-ni-al-det").classList.toggle("hidden", !esAl);
+      const esF = $("pr-ni-sexo").value === "F";
+      $("pr-ni-emb-wrap").classList.toggle("hidden", !esF);
+      const p = Number($("pr-ni-peso").value), t = Number($("pr-ni-talla").value), im = $("pr-ni-imc");
+      if (Number.isFinite(p) && p > 0 && Number.isFinite(t) && t >= 40 && t <= 250) {
+        const v = (p / ((t / 100) * (t / 100))).toFixed(1);
+        im.textContent = "IMC calculado: " + v + " kg/m²"; im.hidden = false;
+      } else { im.textContent = ""; im.hidden = true; }
+    };
+    let poniendoCap = false, tCap = 0;
+    const ponCap = (id, val) => {
+      const c = $(id); if (!c || c.dataset.niMano === "1") return;
+      if (val === "" && c.dataset.niAuto !== "1") return;
+      if (c.value !== val) { poniendoCap = true; try { c.value = val; } finally { poniendoCap = false; } }
+      if (val === "") delete c.dataset.niAuto; else c.dataset.niAuto = "1";
+    };
+    const aplicaCap = () => {
+      const C = window.RACaptura, txt = $("pr-ni-cap-t").value, res = $("pr-ni-cap-r"), AYUDA = "Escribe o dicta con el micrófono de tu teclado: abajo se llena solo. Revísalo y guarda.";
+      if (!C || !txt.trim()) { res.textContent = AYUDA; res.className = "pr-ni-cap-r"; return; }
+      const r = C.leer(txt, { pedi: e === "pedi", gyo: e === "gyo" }), L = C.resumen(r);
+      if (r.nombre) { const sp = C.separaNombre(r.nombre); ponCap("pr-ni-nom", sp.nombres); ponCap("pr-ni-ape", sp.apellidos); }
+      if (r.fnac) ponCap("pr-ni-fnac", r.fnac);
+      if (r.edad !== null) {
+        const u = r.unidad === "d" ? "m" : r.unidad, n = r.unidad === "d" ? Math.floor(r.edad / 30.4375) : r.edad;
+        ponCap("pr-ni-edad", String(n)); ponCap("pr-ni-euni", u);
+      }
+      if (r.sexo) ponCap("pr-ni-sexo", r.sexo);
+      if (r.peso !== null) ponCap("pr-ni-peso", String(r.peso));
+      if (r.talla !== null) ponCap("pr-ni-talla", String(r.talla));
+      if (r.cama || r.expediente) ponCap("pr-ni-cama", [r.cama, r.expediente ? "Exp. " + r.expediente : ""].filter(Boolean).join(" / "));
+      if (r.sdg) { ponCap("pr-ni-sexo", "F"); ponCap("pr-ni-emb", "embarazo"); ponCap("pr-ni-sdg", r.sdg); }
+      [["g", "pr-ni-g"], ["p", "pr-ni-p"], ["c", "pr-ni-c"], ["a", "pr-ni-a"]].forEach(([k, id]) => { if (r[k] !== null) ponCap(id, String(r[k])); });
+      if (r.alergias) {
+        const al = mapAlergiasIngreso(r);
+        ponCap("pr-ni-al-est", al.estado);
+        if (al.estado === "si") {
+          document.querySelectorAll('#pr-ni-form [data-pr="ni-al"]').forEach((b) => {
+            if (b.dataset.niMano === "1") return;
+            const on = al.clases.includes(b.dataset.al);
+            b.setAttribute("aria-pressed", String(on)); b.classList.toggle("active", on);
+          });
+          ponCap("pr-ni-al-txt", al.texto);
+        }
+      }
+      if (r.dx) ponCap("pr-ni-dx", r.dx);
+      syncCond(); limpiaErr();
+      res.textContent = L.length ? L.join(" · ") : AYUDA;
+      res.className = "pr-ni-cap-r" + (L.length ? " ya" : "");
+      if (r.resto && r.resto.length) { const sp = document.createElement("span"); sp.className = "pr-ni-cap-no"; sp.textContent = "Esto no se llenó solo: " + r.resto.join(" · "); res.appendChild(sp); }
+    };
+    $("pr-ni-cap-t").addEventListener("input", () => { clearTimeout(tCap); tCap = setTimeout(aplicaCap, 180); });
+    $("pr-ni-cap-t").addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); clearTimeout(tCap); aplicaCap(); $("pr-ni-cap-t").blur(); } });
+    $("pr-ni-form").addEventListener("input", (ev) => {
+      const c = ev.target;
+      if (!poniendoCap && c && c.id && c.id !== "pr-ni-cap-t") { delete c.dataset.niAuto; if (c.value) c.dataset.niMano = "1"; else delete c.dataset.niMano; }
+      syncCond(); limpiaErr();
+    });
+    $("pr-ni-form").addEventListener("change", () => { syncCond(); limpiaErr(); });
+    $("pr-ni-dx").addEventListener("focus", () => B.cie10($("pr-ni-dx"), $("pr-ni-cie10")), { once: true });
+    if (S.ingreso) restauraIngreso(S.ingreso);
+    syncCond();
+    abre("ingreso");
+    $("pr-ni-cap-t").focus({ preventScroll: true });
+  }
+  function leeIngreso() {
+    const v = (id) => ($(id) ? $(id).value : "");
+    return {
+      cap: v("pr-ni-cap-t"),
+      nombres: v("pr-ni-nom").trim(), apellidos: v("pr-ni-ape").trim(),
+      edad: v("pr-ni-edad").trim(), edadUnidad: v("pr-ni-euni") || "a", fechaNac: v("pr-ni-fnac").trim(),
+      sexo: v("pr-ni-sexo"), cama: v("pr-ni-cama").trim(), servicio: v("pr-ni-serv").trim(),
+      interrogatorio: v("pr-ni-interr") || "directo", ocupacion: v("pr-ni-ocup").trim(),
+      motivo: v("pr-ni-motivo").trim(), pa: v("pr-ni-pa").trim(), tratPrevios: v("pr-ni-trat").trim(),
+      alergiaEstado: v("pr-ni-al-est"),
+      alergiasClases: [...document.querySelectorAll('#pr-ni-form [data-pr="ni-al"][aria-pressed="true"]')].map((x) => x.dataset.al),
+      alergiasTexto: v("pr-ni-al-txt").trim(),
+      cronicas: [...document.querySelectorAll('#pr-ni-form [data-pr="ni-cron"][aria-pressed="true"]')].map((x) => x.dataset.v),
+      enfOtras: v("pr-ni-enf-otras").trim(), meds: v("pr-ni-meds").trim(), qx: v("pr-ni-qx").trim(), ahf: v("pr-ni-ahf").trim(),
+      tabaco: v("pr-ni-tab"), alcohol: v("pr-ni-alc"),
+      embarazo: v("pr-ni-emb"), sdg: v("pr-ni-sdg").trim(), g: v("pr-ni-g").trim(), p: v("pr-ni-p").trim(), c: v("pr-ni-c").trim(), a: v("pr-ni-a").trim(),
+      negResto: !!($("pr-ni-neg") && $("pr-ni-neg").checked),
+      ta: v("pr-ni-ta").trim(), fc: v("pr-ni-fc").trim(), fr: v("pr-ni-fr").trim(), temp: v("pr-ni-temp").trim(),
+      spo2: v("pr-ni-spo2").trim(), glu: v("pr-ni-glu").trim(), peso: v("pr-ni-peso").trim(), talla: v("pr-ni-talla").trim(),
+      mental: v("pr-ni-mental").trim(), ef: v("pr-ni-ef").trim(), efOk: !!($("pr-ni-ef-ok") && $("pr-ni-ef-ok").checked),
+      estudios: v("pr-ni-estudios").trim(), dx: v("pr-ni-dx").trim(), cie10: v("pr-ni-cie10").trim(),
+      plan: v("pr-ni-plan").trim(), pron: v("pr-ni-pron").trim()
+    };
+  }
+  function restauraIngreso(d) {
+    const ponV = (id, val) => { const c = $(id); if (c && val !== undefined && val !== null) c.value = String(val); };
+    [["pr-ni-cap-t", d.cap], ["pr-ni-nom", d.nombres], ["pr-ni-ape", d.apellidos], ["pr-ni-edad", d.edad], ["pr-ni-euni", d.edadUnidad || "a"],
+      ["pr-ni-fnac", d.fechaNac], ["pr-ni-sexo", d.sexo], ["pr-ni-cama", d.cama], ["pr-ni-serv", d.servicio], ["pr-ni-interr", d.interrogatorio || "directo"],
+      ["pr-ni-ocup", d.ocupacion], ["pr-ni-motivo", d.motivo], ["pr-ni-pa", d.pa], ["pr-ni-trat", d.tratPrevios], ["pr-ni-al-est", d.alergiaEstado],
+      ["pr-ni-al-txt", d.alergiasTexto], ["pr-ni-enf-otras", d.enfOtras], ["pr-ni-meds", d.meds], ["pr-ni-qx", d.qx], ["pr-ni-ahf", d.ahf],
+      ["pr-ni-tab", d.tabaco], ["pr-ni-alc", d.alcohol], ["pr-ni-emb", d.embarazo], ["pr-ni-sdg", d.sdg], ["pr-ni-g", d.g], ["pr-ni-p", d.p],
+      ["pr-ni-c", d.c], ["pr-ni-a", d.a], ["pr-ni-ta", d.ta], ["pr-ni-fc", d.fc], ["pr-ni-fr", d.fr], ["pr-ni-temp", d.temp], ["pr-ni-spo2", d.spo2],
+      ["pr-ni-glu", d.glu], ["pr-ni-peso", d.peso], ["pr-ni-talla", d.talla], ["pr-ni-mental", d.mental], ["pr-ni-ef", d.ef], ["pr-ni-estudios", d.estudios],
+      ["pr-ni-dx", d.dx], ["pr-ni-cie10", d.cie10], ["pr-ni-plan", d.plan], ["pr-ni-pron", d.pron]].forEach(([id, v]) => ponV(id, v));
+    if ($("pr-ni-neg")) $("pr-ni-neg").checked = !!d.negResto;
+    if ($("pr-ni-ef-ok")) $("pr-ni-ef-ok").checked = !!d.efOk;
+    document.querySelectorAll('#pr-ni-form [data-pr="ni-al"]').forEach((b) => { const on = (d.alergiasClases || []).includes(b.dataset.al); b.setAttribute("aria-pressed", String(on)); b.classList.toggle("active", on); });
+    document.querySelectorAll('#pr-ni-form [data-pr="ni-cron"]').forEach((b) => { const on = (d.cronicas || []).includes(b.dataset.v); b.setAttribute("aria-pressed", String(on)); });
+  }
+  function limpiarIngreso() {
+    S.ingreso = null;
+    if (!enCapa("ingreso")) return;
+    $("pr-ni-form").reset();
+    document.querySelectorAll('#pr-ni-form [aria-pressed="true"]').forEach((b) => { b.setAttribute("aria-pressed", "false"); b.classList.remove("active"); });
+    document.querySelectorAll("#pr-ni-form [data-ni-auto], #pr-ni-form [data-ni-mano]").forEach((e) => { delete e.dataset.niAuto; delete e.dataset.niMano; });
+    $("pr-ni-al-det").classList.add("hidden");
+    $("pr-ni-emb-wrap").classList.add("hidden");
+    $("pr-ni-imc").hidden = true;
+    $("pr-ni-cap-r").textContent = "Escribe o dicta con el micrófono de tu teclado: abajo se llena solo. Revísalo y guarda.";
+    $("pr-ni-cap-r").className = "pr-ni-cap-r";
+    $("pr-ni-error").textContent = ""; $("pr-ni-error").hidden = true;
+    $("pr-ni-cap-t").focus({ preventScroll: true });
+  }
+  async function guardarIngreso(abrirEsp) {
+    const B = S.base, dice = (t) => { $("pr-ni-error").textContent = t; $("pr-ni-error").hidden = !t; };
+    if (!B || !B.abierta() || S.guardando) return;
+    const f = leeIngreso();
+    /* Si escribió nombre completo en un solo campo, se separa antes de validar */
+    if (f.nombres && !f.apellidos && /\s/.test(f.nombres) && window.RACaptura) {
+      const sp = window.RACaptura.separaNombre(f.nombres);
+      if (sp.nombres && sp.apellidos) { f.nombres = sp.nombres; f.apellidos = sp.apellidos; $("pr-ni-nom").value = sp.nombres; $("pr-ni-ape").value = sp.apellidos; }
+    }
+    const errs = validarIngreso(f);
+    if (errs.length) {
+      dice(errs[0].msg);
+      const tgt = $(errs[0].campo); if (tgt) { tgt.scrollIntoView({ block: "center" }); tgt.focus(); }
+      return;
+    }
+    dice("");
+    let px = null;
+    const igual = B.pacientes().find((p) => norm(nombrePx(p)) === norm(f.nombres + " " + f.apellidos));
+    if (igual) {
+      const usar = await B.confirmar("Ya tienes a " + nombrePx(igual), "Confirma para guardar este ingreso en su expediente. Si es otra persona, cancela y agrega su segundo apellido o su cama.");
+      if (!usar) { dice("Ese nombre ya existe. Agrega su segundo apellido o algo que lo distinga."); $("pr-ni-ape").focus(); return; }
+      px = igual;
+    }
+    S.guardando = true;
+    const btn1 = $("pr-ni-save"), btn2 = $("pr-ni-save-app");
+    if (btn1) btn1.disabled = true; if (btn2) btn2.disabled = true;
+    try {
+      if (!px) {
+        px = await B.guardarPaciente({
+          nombres: f.nombres, apellidos: f.apellidos,
+          edad: f.edadUnidad === "m" ? "" : f.edad,
+          edadMeses: f.edadUnidad === "m" ? f.edad : "",
+          fechaNac: f.fechaNac, sexo: f.sexo, peso: f.peso, talla: f.talla,
+          embarazo: f.sexo === "F" && f.embarazo === "embarazo",
+          lactancia: f.sexo === "F" && f.embarazo === "lactancia",
+          alergiasClases: f.alergiaEstado === "si" ? f.alergiasClases : [],
+          alergiasTexto: f.alergiaEstado === "si" ? f.alergiasTexto : "",
+          practica: esEstudiante()
+        });
+      }
+      const hcDoc = armarHcIngreso(f, B.hoy(), esp(), B.alergias);
+      const savedHc = await B.guardarHc(px.id, hcDoc);
+      S.ingreso = null;
+      $("pr-ingreso").innerHTML = "";
+      cierra("ingreso");
+      if (abrirEsp) {
+        atender(px.id, esp());
+        if (S.consulta && (f.dx || f.plan || f.motivo || f.ef)) {
+          if (f.dx && !S.consulta.dx) { S.consulta.dx = f.dx; S.consulta.cie10 = f.cie10; }
+          if (f.plan && !S.consulta.plan) S.consulta.plan = f.plan;
+          if (!S.consulta.nota && (f.motivo || f.pa)) S.consulta.nota = [f.motivo, f.pa].filter(Boolean).join("\n");
+          pintaConsulta(); marcaCambio();
+        }
+        abrirApp(esp());
+        B.toast("Ingreso guardado (" + savedHc.folio + "). Abriendo " + ES[esp()][1] + "…");
+      } else {
+        prepara(esp());
+        B.abrirExpediente(px.id);
+        B.toast("Ingreso guardado (" + savedHc.folio + ") en el expediente de " + nombrePx(px) + ".");
+      }
+    } catch (e) {
+      dice((e && e.message) || "No se pudo guardar el ingreso. Tus datos siguen aquí.");
+      if (btn1) btn1.disabled = false; if (btn2) btn2.disabled = false;
+    } finally {
+      S.guardando = false;
+    }
+  }
+
   /* ==================================================== Toques */
   function alToque(ev) {
     const b = ev.target.closest ? ev.target.closest("[data-pr]") : null;
@@ -1040,6 +1474,27 @@
     else if (a === "cita") B.abrirCita(b.dataset.id);
     else if (a === "nueva") quien();
     else if (a === "nuevo") quien(true);
+    else if (a === "ingreso") abrirIngreso();
+    else if (a === "ni-atras") cierra("ingreso");
+    else if (a === "ni-limpiar") limpiarIngreso();
+    else if (a === "ni-guardar") guardarIngreso(false);
+    else if (a === "ni-guardar-app") guardarIngreso(true);
+    else if (a === "ni-al") { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); b.classList.toggle("active", on); b.dataset.niMano = "1"; const er = $("pr-ni-error"); if (er) { er.textContent = ""; er.hidden = true; } }
+    else if (a === "ni-cron") {
+      const on = b.getAttribute("aria-pressed") !== "true";
+      if (b.dataset.v === "Niega" && on) document.querySelectorAll('#pr-ni-form [data-pr="ni-cron"]').forEach((x) => { if (x !== b) x.setAttribute("aria-pressed", "false"); });
+      else if (on) { const n = document.querySelector('#pr-ni-form [data-pr="ni-cron"][data-v="Niega"]'); if (n) n.setAttribute("aria-pressed", "false"); }
+      b.setAttribute("aria-pressed", String(on));
+    }
+    else if (a === "ni-chip") {
+      const dst = $(b.dataset.dst), txt = b.dataset.txt || "";
+      if (dst && txt) {
+        const cur = dst.value.trim(), ya = norm(cur).includes(norm(txt));
+        if (!ya) { dst.value = cur ? cur + (/[.;:]$/.test(cur) ? " " : "; ") + txt : txt; b.setAttribute("aria-pressed", "true"); }
+        else b.setAttribute("aria-pressed", "false");
+        dst.dataset.niMano = "1";
+      }
+    }
     else if (a === "q-nuevo") formNuevo();
     else if (a === "q-px") { cierra("hoja"); atender(b.dataset.id); }
     else if (a === "q-al" || a === "q-sexo") { const on = b.getAttribute("aria-pressed") !== "true"; if (a === "q-sexo") document.querySelectorAll('[data-pr="q-sexo"]').forEach((x) => { x.setAttribute("aria-pressed", "false"); x.classList.remove("active"); }); b.setAttribute("aria-pressed", String(on)); b.classList.toggle("active", on); }
@@ -1091,13 +1546,13 @@
   function alCerrar() {
     clearTimeout(S.tGuarda); clearTimeout(S.tPrepara);
     const queda = S.auto && S.panel && !S.panel.app && S.panel.clave !== "pag:apps";
-    S.consulta = null; S.borradores = {}; S.firma = "";
+    S.consulta = null; S.ingreso = null; S.borradores = {}; S.firma = "";
     S.capas = S.capas.filter((c) => { if (queda && c.n === "panel") return true; $(EL[c.n]).classList.remove(c.n === "exp" ? "open" : "abierta"); return false; });
     if (!queda) { S.panel = null; escondeMarcos(); }
     if (!S.auto) Object.keys(S.marcos).forEach(quitaMarco);
     capasListas();
-    ["pr-inicio", "pr-pacientes", "pr-consulta", "pr-hoja"].concat(queda ? [] : "pr-p-tira").forEach((id) => { if ($(id)) $(id).innerHTML = ""; });
-    $("pr-consulta").setAttribute("aria-label", "Consulta"); if (!queda) $("pr-panel").setAttribute("aria-label", "App de tu especialidad");
+    ["pr-inicio", "pr-pacientes", "pr-consulta", "pr-ingreso", "pr-hoja"].concat(queda ? [] : "pr-p-tira").forEach((id) => { if ($(id)) $(id).innerHTML = ""; });
+    $("pr-consulta").setAttribute("aria-label", "Consulta"); $("pr-ingreso").setAttribute("aria-label", "Nuevo ingreso"); if (!queda) $("pr-panel").setAttribute("aria-label", "App de tu especialidad");
     S.base.setTab("inicio");
   }
 
@@ -1174,6 +1629,6 @@
       }
     },
     /* Puras, para el autodiagnóstico */
-    util: { saludo, nombreCorto, agregado, juntar, extraTxt, dondeEsta, mismasIniciales, distinto, esDe, destinoValido, FICHAS, ES, ESTUDIO, CAMPO_NOTA, ROLES, PRACTICA, K }
+    util: { saludo, nombreCorto, agregado, juntar, extraTxt, dondeEsta, mismasIniciales, distinto, esDe, destinoValido, mapAlergiasIngreso, validarIngreso, armarHcIngreso, FICHAS, ES, ESTUDIO, CAMPO_NOTA, ROLES, PRACTICA, K }
   };
 })();

@@ -831,11 +831,11 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
   await recPage.waitForFunction(() => /\d+\/\d+ pruebas aprobadas/.test((document.getElementById('selftest-output') || {}).textContent || ''), null, { timeout: 60000 }).catch(() => {});
   const recSelfTxt = await recPage.evaluate(() => (document.getElementById('selftest-output') || {}).textContent || '');
   const recFase4Ui = await recPage.evaluate(() => !!document.getElementById('modal-resultado') && !!document.getElementById('btn-exp-res') && !!document.querySelector('#exp-filter [data-efilt="resultado"]') && !!document.getElementById('px-anafilaxia-bl'));
-  ok('Recetario v1.73: 222 plantillas en 15 esp., Expediente Fase 1–4 (#modal-resultado) y 191/191 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 15 && tplTyoN.n === 13 && /191\/191 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
+  ok('Recetario v1.74: 222 plantillas en 15 esp., Expediente Fase 1–4 (#modal-resultado) y 192/192 pruebas (Consultorio Lite/R1/PDE5/dosis canónicas)', recFase4Ui && tplDermaN.n === 15 && tplTyoN.n === 13 && /192\/192 pruebas aprobadas/.test(recSelfTxt), JSON.stringify({ recFase4Ui, tplDermaN, tplTyoN, recSelfTxt: recSelfTxt.slice(0, 80) }));
   await recPage.reload(); await recPage.waitForTimeout(800);
   await recPage.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready).catch(() => {});
   await recPage.waitForTimeout(800);
-  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.73')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
+  const recCacheKeys = await recPage.evaluate(async () => { try { return (await (await caches.open('receta-assist-v1.74')).keys()).map((q) => new URL(q.url).pathname); } catch (_) { return []; } });
   ok('Recetario: su caché incluye el módulo FHIR R4 y activos clínicos', ['/core/ra-core-1.1.js', '/core/ra-hc-1.0.js', '/core/ra-cie10-1.0.js', '/core/ra-cloud-1.0.js', '/core/ra-fhir-r4-1.0.js', '/apps/receta/catalogo.js', '/apps/receta/plantillas.js', '/apps/receta/jspdf.umd.min.js'].every((p) => recCacheKeys.includes(p)), recCacheKeys.join(', '));
   await ctx.setOffline(true);
   let recOff = 'sin datos';
@@ -851,7 +851,7 @@ const ok = (n, c, d) => { if (c) pass++; else fail++; console.log((c ? '✅ ' : 
     });
   } catch (x) { recOff = 'error: ' + x.message; }
   await ctx.setOffline(false);
-  ok('Recetario v1.73 sin red: recarga con RACore 1.1, RAHC 1.0, 403 genéricos y 194 plantillas adulto; abre sin esperar jsPDF ni CIE-10 y ambos cargan sin red desde la caché', /^object 1\.1\..* object 403 194 true true true$/.test(recOff), recOff);
+  ok('Recetario v1.74 sin red: recarga con RACore 1.1, RAHC 1.0, 403 genéricos y 194 plantillas adulto; abre sin esperar jsPDF ni CIE-10 y ambos cargan sin red desde la caché', /^object 1\.1\..* object 403 194 true true true$/.test(recOff), recOff);
   const recFhirOffline = await recPage.evaluate(() => Boolean(window.RAFhirR4 && window.RAFhirR4.VERSION === '1.0.1'));
   ok('Recetario: exportador FHIR R4 está cargado', recFhirOffline);
   const ctxRecSw = await b.newContext({ viewport: { width: 390, height: 844 } });

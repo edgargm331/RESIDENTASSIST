@@ -2209,9 +2209,9 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
           const ES = window.RAPrincipal.util.ES, L = Object.keys(ES).reduce((a, k) => a.concat(ES[k][2]), []), px = normalizePaciente({ nombres: "Elena", apellidos: "Caso", practica: true });
           return L.length === 90 && L.every((h) => typeof h[2] === "string" && h[2].length >= 4 && h[2].length <= 32) && buildResumenClinicoPdfDoc(px, { hc: null, notas: [], recetas: [], estudios: [], refs: [], consents: [], resultados: [] }, null, "marino", {}).output().includes("SIN VALIDEZ CL");
         });
-        t("188. v1.70 La página adelanta la descarga de sus 10 archivos, con la misma dirección que los pide", () => {
+        t("188. v1.70 La página adelanta la descarga de sus 11 archivos, con la misma dirección que los pide", () => {
           const pide = [...document.querySelectorAll("script[src]")].map((x) => x.getAttribute("src")), antes = [...document.querySelectorAll('link[rel="preload"][as="script"]')].map((x) => x.getAttribute("href"));
-          return antes.length === 10 && antes.every((x) => pide.includes(x)) && document.documentElement.dataset.pr !== "espera";
+          return antes.length === 11 && antes.every((x) => pide.includes(x)) && document.documentElement.dataset.pr !== "espera";
         });
         t("189. v1.71 Escritorio refinado: estilos de 2 columnas para Inicio, Consulta, Estudio y Más, y marca en la barra lateral", () => {
           const css = [...document.styleSheets].filter((sh) => /principal\.css/.test(sh.href || "")).flatMap((sh) => { try { return [...sh.cssRules].map((r) => r.cssText); } catch (_) { return []; } }).join(" ");
@@ -2225,6 +2225,18 @@ window.RA_SELFTEST["receta"] = function (__raAmbito) {
         t("191. v1.73 El registro no enseña Google, Apple ni Microsoft mientras la nube no confirme que funcionan", () => {
           return typeof window.RACloud.accesos === "function" && !document.querySelector("#pr-registro .pr-oauth-btn") && /^function/.test(String(window.RAPrincipal.util.destinoValido)) &&
             window.RAPrincipal.util.destinoValido("/apps/tyo/") && window.RAPrincipal.util.destinoValido("/apps/ritmo/#guardias") && !window.RAPrincipal.util.destinoValido("https://malo.example/") && !window.RAPrincipal.util.destinoValido("/apps/receta/") && !window.RAPrincipal.util.destinoValido("//malo.example");
+        });
+        t("192. v1.74 Botón (+) de Nuevo ingreso en la página principal: valida rangos, mapea alergias RIS y arma HC NOM-004 válida", () => {
+          const U = window.RAPrincipal && window.RAPrincipal.util;
+          if (!U || !window.RACaptura || !$("pr-fab-ingreso") || !$("pr-ingreso")) return false;
+          const al = U.mapAlergiasIngreso(window.RACaptura.leer("Rosa Pérez 61 F 58 kg alergia penicilina y látex neumonía"));
+          const eVacio = U.validarIngreso({ nombres: "", apellidos: "" });
+          const eRango = U.validarIngreso({ nombres: "Ana", apellidos: "Ruiz", peso: "999", ta: "mal", alergiaEstado: "si", alergiasClases: [], alergiasTexto: "" });
+          const fOk = { nombres: "Rosa", apellidos: "Pérez López", edad: "61", edadUnidad: "a", sexo: "F", peso: "58", talla: "155", cama: "Cama 4", servicio: "Medicina Interna", motivo: "Disnea", pa: "3 días de evolución", alergiaEstado: "si", alergiasClases: ["betalactamico_penicilina"], alergiasTexto: "látex", cronicas: ["HAS"], ta: "130/80", fc: "92", fr: "22", temp: "38.1", spo2: "93", dx: "Neumonía", cie10: "J18.9", plan: "Ceftriaxona y oxígeno", pron: "Reservado a evolución", negResto: true, efOk: true };
+          const hc = window.RAHC.normalizar(Object.assign(window.RAHC.nuevo({ app: "receta", appVersion: "1.74", fichaId: "px_ni", nombre: "Rosa Pérez López", iniciales: "RPL", edad: 61, sexo: "F", folio: "HC-000192" }), U.armarHcIngreso(fOk, "2026-12-26", "mi", ALLERGY_CLASSES)));
+          return al.estado === "si" && al.clases.includes("betalactamico_penicilina") && /látex/i.test(al.texto) &&
+            eVacio.length === 1 && eRango.length === 3 && U.validarIngreso(fOk).length === 0 &&
+            window.RAHC.validar(hc).ok && hc.app.alergias.estado === "positivo" && hc.exploracion.signos.imc === 24.1 && hc.diagnosticos[0].cie10.codigo === "J18.9" && hc.sistemas.cardiovascular.estado === "negado";
         });
         const passCount = res.filter((x) => x.pass).length;
         const fails = res.filter((x) => !x.pass).map((x) => x.name);

@@ -461,7 +461,7 @@ recorridos.lenta = async ({ p, c, ok, foto }) => {
 
 recorridos.acceso = async ({ p, ok }) => {
   const revisa = (n) => p.evaluate((donde) => {
-    const L = [], ve = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[inert]'), raiz = [...document.querySelectorAll('.pr-velo.abierta .pr-hoja, #pr-panel.abierta, #pr-consulta.abierta')].pop() || document;
+    const L = [], ve = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[inert]'), raiz = [...document.querySelectorAll('.pr-velo.abierta .pr-hoja, #pr-panel.abierta, #pr-ingreso.abierta, #pr-consulta.abierta')].pop() || document;
     const nombre = (e) => (e.getAttribute('aria-label') || [...(e.labels || [])].map((l) => l.textContent).join(' ') || (e.getAttribute('aria-labelledby') || '').split(' ').map((i) => (document.getElementById(i) || {}).textContent || '').join(' ') || (/^(BUTTON|A|SUMMARY)$/.test(e.tagName) ? e.textContent : '')).trim();
     raiz.querySelectorAll('button, a[href], input:not([type=hidden]), textarea, select, summary').forEach((e) => { if (!ve(e)) return; const r = e.getBoundingClientRect(); if (!nombre(e)) L.push(donde + ' sin nombre: ' + e.outerHTML.slice(0, 80)); if (e.tagName === 'BUTTON' && Math.min(r.width, r.height) < 34 && !e.classList.contains('pr-liga')) L.push(donde + ' chico: ' + nombre(e).slice(0, 30)); });
     const color = (c) => { const m = c.match(/[\d.]+/g).map(Number), f = m.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return [0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2], m[3] === undefined ? 1 : m[3]]; };
@@ -472,7 +472,7 @@ recorridos.acceso = async ({ p, ok }) => {
   for (const tema of ['dark', 'light']) {
     let L = []; const y = async (n) => { L = L.concat(await revisa(n)); }; await p.goto(BASE + '/apps/receta/'); await p.evaluate((t) => { Object.keys(localStorage).forEach((k) => localStorage.removeItem(k)); localStorage.setItem('ra_v1_theme', t); }, tema); await p.reload(); await pausa(p, 400); await y('quién eres');
     await p.click('[data-r="general"]'); await pausa(p, 150); await y('especialidad'); await p.click('[data-pr="reg-esp"][data-e="mg"]'); await pausa(p, 150); await y('PIN'); await p.fill('#pr-r-nombre', 'Dr. Luis Prueba'); await p.fill('#pr-r-cedula', '1234567'); await p.fill('#pr-r-pin', PIN); await p.fill('#pr-r-pin2', PIN); await p.click('#pr-r-ok'); await codigo(p); await y('inicio');
-    await p.click('[data-pr="nueva"]'); await pausa(p, 250); await y('paciente nuevo'); await p.keyboard.press('Escape'); await pausa(p, 150); await paciente(p, 'Rosa', 'Ficticia', 61, 74, 'sulfonamida'); await y('consulta'); await p.click('#pr-consulta .pr-esp'); await pausa(p, 250); await y('cambiar'); await p.keyboard.press('Escape'); await pausa(p, 150); await p.click('[data-pr="c-atras"]'); await pausa(p, 150);
+    await p.click('[data-pr="nueva"]'); await pausa(p, 250); await y('paciente nuevo'); await p.keyboard.press('Escape'); await pausa(p, 150); await p.click('#pr-fab-ingreso'); await pausa(p, 250); await y('nuevo ingreso'); await p.keyboard.press('Escape'); await pausa(p, 150); await paciente(p, 'Rosa', 'Ficticia', 61, 74, 'sulfonamida'); await y('consulta'); await p.click('#pr-consulta .pr-esp'); await pausa(p, 250); await y('cambiar'); await p.keyboard.press('Escape'); await pausa(p, 150); await p.click('[data-pr="c-atras"]'); await pausa(p, 150);
     for (const t of ['pacientes', 'estudio', 'mas']) { await p.click(`.pr-nav [data-tab="${t}"]`); await pausa(p, 150); await y(t); } ok(`Nombres, tamaños, contraste y ancho en ${tema === 'dark' ? 'oscuro' : 'claro'}`, !L.length, L.slice(0, 6));
   }
 };
@@ -495,9 +495,10 @@ recorridos.escritorio = async ({ p, ok }) => {
   await p.click('[data-pr="c-atras"]'); await pausa(p, 200);
   const ini = await p.evaluate(() => {
     const nav = document.querySelector('.pr-nav-brand').getBoundingClientRect(), main = document.querySelector('.pr-ini-main').getBoundingClientRect(), side = document.querySelector('.pr-ini-side').getBoundingClientRect();
-    return { marcaNav: nav.height > 20, dosCols: side.left > main.right + 10, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
+    const fab = document.getElementById('pr-fab-ingreso').getBoundingClientRect();
+    return { marcaNav: nav.height > 20, dosCols: side.left > main.right + 10, fabOk: fab.width >= 52 && innerWidth - fab.right <= 44 && innerHeight - fab.bottom <= 44, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
   });
-  ok('Escritorio 1440 px: barra lateral con R de Esculapio e Inicio en 2 columnas', ini.marcaNav && ini.dosCols && ini.overflow, ini);
+  ok('Escritorio 1440 px: barra lateral con R de Esculapio, Inicio en 2 columnas y botón (+) abajo a la derecha', ini.marcaNav && ini.dosCols && ini.fabOk && ini.overflow, ini);
   await p.click('.pr-nav [data-tab="estudio"]'); await pausa(p, 150);
   const est = await p.evaluate(() => {
     const h = document.querySelector('.pr-est-hero').getBoundingClientRect(), l = document.querySelector('#pr-estudio .pr-lista').getBoundingClientRect();
@@ -509,6 +510,77 @@ recorridos.escritorio = async ({ p, ok }) => {
     return { dosCols: ls.length === 2 && ls[1].left > ls[0].right + 10, overflow: document.documentElement.scrollWidth <= innerWidth + 1 };
   });
   ok('Escritorio 1440 px: Estudio y Más en 2 columnas sin desbordamiento', est.dosCols && est.overflow && mas.dosCols && mas.overflow, { est, mas });
+};
+
+/* v1.74 · Botón (+) de Nuevo ingreso en la página principal para cualquier especialidad */
+recorridos.ingreso = async ({ p, ok, foto }) => {
+  await registra(p, 'residente', 'mi', 'Dra. Sofía Márquez', '1234567');
+  const fabEnTabs = [];
+  for (const tab of ['inicio', 'pacientes', 'estudio', 'mas']) {
+    if (tab !== 'inicio') { await p.click(`.pr-nav [data-tab="${tab}"]`); await pausa(p, 120); }
+    const m = await p.evaluate(() => {
+      const b = document.getElementById('pr-fab-ingreso'), r = b && b.getBoundingClientRect(), nav = document.getElementById('pr-nav').getBoundingClientRect();
+      return !!r && r.width >= 52 && r.height >= 52 && r.right <= innerWidth && r.bottom <= nav.top + 2;
+    });
+    fabEnTabs.push(m);
+  }
+  await p.click('.pr-nav [data-tab="inicio"]'); await pausa(p, 120);
+  ok('Botón (+) visible abajo a la derecha (arriba de la barra) en Inicio, Pacientes, Estudio y Más aunque la especialidad sea MI (no solo TyO)', fabEnTabs.every(Boolean), fabEnTabs);
+  await p.click('#pr-fab-ingreso'); await pausa(p, 250);
+  const tAb = await texto(p, '#pr-ingreso');
+  ok('Tocar (+) abre «Nuevo ingreso» con la especialidad elegida y esconde el (+)', (await capas(p)) === 'pr-ingreso' && !(await seVe(p, '#pr-fab-ingreso')) && /Medicina Interna/.test(tAb) && /Guardar y abrir MI Assist/.test(tAb));
+  await foto('ni_abierto');
+  await p.click('#pr-ni-save'); await pausa(p, 120);
+  ok('Vacía no se guarda y avisa qué falta', /Escribe nombre y apellidos/.test(await texto(p, '#pr-ni-error')));
+  await p.fill('#pr-ni-cap-t', 'Rosa Pérez López 61 F 58 kg 155 cm cama 4 alergia penicilina neumonía adquirida');
+  await pausa(p, 350);
+  const auto = await p.evaluate(() => ({
+    nom: document.getElementById('pr-ni-nom').value,
+    ape: document.getElementById('pr-ni-ape').value,
+    edad: document.getElementById('pr-ni-edad').value,
+    sexo: document.getElementById('pr-ni-sexo').value,
+    peso: document.getElementById('pr-ni-peso').value,
+    talla: document.getElementById('pr-ni-talla').value,
+    imc: document.getElementById('pr-ni-imc').textContent,
+    alEst: document.getElementById('pr-ni-al-est').value,
+    pen: document.querySelector('#pr-ni-form [data-al="betalactamico_penicilina"]').getAttribute('aria-pressed'),
+    embVis: !document.getElementById('pr-ni-emb-wrap').classList.contains('hidden'),
+    dx: document.getElementById('pr-ni-dx').value
+  }));
+  ok('«Escríbelo todo junto» rellena ficha, IMC, alergia RIS (Penicilinas), diagnóstico y muestra embarazo en mujeres', auto.nom === 'Rosa' && /Pérez López/.test(auto.ape) && auto.edad === '61' && auto.sexo === 'F' && auto.peso === '58' && auto.talla === '155' && /24\.1/.test(auto.imc) && auto.alEst === 'si' && auto.pen === 'true' && auto.embVis && /neumonía/i.test(auto.dx), auto);
+  await p.keyboard.press('Escape'); await pausa(p, 150);
+  await p.click('#pr-fab-ingreso'); await pausa(p, 200);
+  ok('Al cerrar y volver a abrir, lo escrito sigue ahí', (await p.inputValue('#pr-ni-nom')) === 'Rosa');
+  await p.click('[data-pr="ni-limpiar"]'); await pausa(p, 120);
+  ok('«Limpiar hoja» la deja en blanco', (await p.inputValue('#pr-ni-nom')) === '' && (await p.inputValue('#pr-ni-cap-t')) === '');
+  await p.fill('#pr-ni-cap-t', 'Rosa Pérez López 61 F 58 kg 155 cm cama 4 alergia penicilina neumonía adquirida');
+  await pausa(p, 350);
+  await p.fill('#pr-ni-peso', '999'); await p.click('#pr-ni-save'); await pausa(p, 120);
+  ok('Valores fuera de rango no se guardan', /fuera de rango/.test(await texto(p, '#pr-ni-error')));
+  await p.fill('#pr-ni-peso', '58');
+  await p.fill('#pr-ni-motivo', 'Disnea y fiebre');
+  await p.click('#pr-ni-form [data-pr="ni-cron"][data-v="HAS"]');
+  await p.fill('#pr-ni-ta', '130/80'); await p.fill('#pr-ni-fc', '92');
+  await p.click('#pr-ni-neg'); await p.click('#pr-ni-ef-ok');
+  await p.fill('#pr-ni-plan', 'Ceftriaxona IV y oxígeno');
+  await p.click('#pr-ni-save');
+  await p.waitForSelector('#modal-expediente.open', { timeout: 15000 }); await pausa(p, 300);
+  const expTxt = await texto(p, '#modal-expediente');
+  const enClaro = await p.evaluate(() => Object.keys(localStorage).some((k) => /Rosa|Pérez/i.test(localStorage.getItem(k) || '')));
+  ok('«Guardar ingreso» guarda paciente y HC-000001 cifrados y abre su Expediente con alergias a la vista', /Rosa Pérez López/.test(expTxt) && /Penicilinas/.test(expTxt) && /HC-000001/.test(expTxt) && !enClaro, { enClaro, exp: expTxt.slice(0, 180) });
+  await cierraExpediente(p); await pausa(p, 200);
+  /* Cambia de especialidad a Pediatría: el (+) sigue ahí y «Guardar y abrir Pedi Assist» lleva al paciente directo adentro */
+  await p.click('#pr-cab .pr-esp'); await pausa(p, 150);
+  await p.click('[data-pr="elegir-esp"][data-e="pedi"]'); await pausa(p, 250);
+  await p.click('#pr-fab-ingreso'); await pausa(p, 250);
+  ok('Al cambiar a Pediatría, el (+) abre la hoja adaptada a Pediatría', /Pediatría/.test(await texto(p, '#pr-ingreso')) && /Guardar y abrir Pedi Assist/.test(await texto(p, '#pr-ingreso')));
+  await p.fill('#pr-ni-cap-t', 'Mateo Ruiz Soto 3 años 14.5 kg M niega alergias crup leve');
+  await pausa(p, 350);
+  await p.click('#pr-ni-save-app');
+  await abierta(p, '/pedi/'); await pausa(p, 500);
+  const tiraPedi = await texto(p, '#pr-p-tira');
+  const chipPedi = await dentro(p, 'pedi').evaluate(() => (document.querySelector('#px-chip-label, #px-chip-lbl') || {}).textContent || '');
+  ok('«Guardar y abrir Pedi Assist» guarda el ingreso y abre Pedi Assist con el paciente ya cargado adentro', /Mateo Ruiz Soto/.test(tiraPedi) && !/no tiene a este/.test(tiraPedi) && /M\.?R\.?S\.?/.test(chipPedi), { tiraPedi, chipPedi });
 };
 
 /* Las 15 apps: cada herramienta queda a la vista, sin errores. Se reparten en tres médicos para no tardar */

@@ -13,9 +13,10 @@
   <link rel="preload" as="script" href="../../core/ra-cloud-1.0.js" />
   <link rel="preload" as="script" href="../../core/ra-fhir-r4-1.0.js" />
   <link rel="preload" as="script" href="../../core/ra-qr-1.0.js" />
-  <link rel="preload" as="script" href="./catalogo.js?v=1.73" />
-  <link rel="preload" as="script" href="./plantillas.js?v=1.73" />
-  <link rel="preload" as="script" href="./principal.js?v=1.73" />
+  <link rel="preload" as="script" href="../../core/ra-captura-1.0.js" />
+  <link rel="preload" as="script" href="./catalogo.js?v=1.74" />
+  <link rel="preload" as="script" href="./plantillas.js?v=1.74" />
+  <link rel="preload" as="script" href="./principal.js?v=1.74" />
   <meta name="theme-color" content="#0b0b0c" id="meta-theme-color" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -627,7 +628,7 @@
     }
   </style>
   <link rel="stylesheet" href="../../core/ra-ds-1.0.css" />
-  <link rel="stylesheet" href="./principal.css?v=1.73" />
+  <link rel="stylesheet" href="./principal.css?v=1.74" />
 </head>
 <body>
   <script>/* v1.70 · el tema, desde el primer pintado */ document.body.classList.toggle("dark", document.documentElement.dataset.initTheme !== "light");</script>
@@ -655,7 +656,7 @@
       <div class="brand-left">
         <a href="../../" class="back-hub" aria-label="Volver al Hub de Resident Assist"><svg class="ic"><use href="#i-back"/></svg></a>
         <div class="brand-title">
-          <h1>Recetario <span class="spec-pill">v1.73</span></h1>
+          <h1>Recetario <span class="spec-pill">v1.74</span></h1>
           <span class="brand-sub" id="hdr-med-sub">Offline · Sesión cifrada · Sin IA</span>
         </div>
       </div>
@@ -1168,8 +1169,8 @@
 
       <div class="card">
         <div class="sec-head">
-          <h3>Autodiagnóstico determinístico (191 pruebas)</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (191)</button>
+          <h3>Autodiagnóstico determinístico (192 pruebas)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-run-selftest"><svg class="ic gold"><use href="#i-check"/></svg> Ejecutar pruebas (192)</button>
         </div>
         <div id="selftest-output"></div>
       </div>
@@ -2042,9 +2043,10 @@
   <script src="../../core/ra-cloud-1.0.js"></script>
   <script src="../../core/ra-fhir-r4-1.0.js"></script>
   <script src="../../core/ra-qr-1.0.js"></script>
-  <script src="./catalogo.js?v=1.73"></script>
-  <script src="./plantillas.js?v=1.73"></script>
-  <script src="./principal.js?v=1.73"></script>
+  <script src="../../core/ra-captura-1.0.js"></script>
+  <script src="./catalogo.js?v=1.74"></script>
+  <script src="./plantillas.js?v=1.74"></script>
+  <script src="./principal.js?v=1.74"></script>
   <!-- v1.62: ../../core/ra-cie10-1.0.js y ./jspdf.umd.min.js se cargan bajo demanda (cargarCie10 / cargarJsPdf) -->
   <script>
     (function () {
@@ -2875,6 +2877,7 @@
           apellidos: ape,
           sexo: r.sexo || "",
           edad: r.edad === "" || r.edad == null ? "" : String(r.edad),
+          ...(r.edadMeses !== "" && r.edadMeses != null ? { edadMeses: String(r.edadMeses) } : {}),
           fechaNac: r.fechaNac || "",
           peso: r.peso === "" || r.peso == null ? "" : String(r.peso),
           talla: r.talla === "" || r.talla == null ? "" : String(r.talla),
@@ -9810,7 +9813,7 @@
         return new Promise((listo, falla) => {
           if (raCargarPruebas.listo) { listo(); return; } /* solo lo que cargó este mismo onload */
           const s = document.createElement("script");
-          s.src = "./selftest.js?v=1.73";
+          s.src = "./selftest.js?v=1.74";
           s.onload = () => { raCargarPruebas.listo = true; listo(); };
           s.onerror = () => {
             const msj = "No se pudo cargar el autodiagnóstico (selftest.js). Abre la app con internet una vez para guardarlo sin conexión.";
@@ -9931,6 +9934,13 @@
           await persistSection("pacientes", nueva);
           statePacientes = nueva; activePxId = rec.id; renderAll();
           return rec;
+        },
+        guardarHc: async (pxId, docInput) => {
+          const px = statePacientes.find((p) => p.id === pxId);
+          if (!px) throw new Error("Selecciona un paciente.");
+          const saved = await saveHcRecord(px, docInput);
+          activePxId = px.id; renderAll();
+          return saved;
         },
         sembrar: async (lista) => { const nueva = lista.map((x) => normalizePaciente(x)).concat(statePacientes); await persistSection("pacientes", nueva); statePacientes = nueva; },
         guardarNota: async (n) => {
